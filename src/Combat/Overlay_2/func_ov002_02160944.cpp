@@ -21,8 +21,8 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
 
-// JPN: func_ov002_02160944
-extern "C" ARM void func_ov002_02160944(unsigned char *arg0, char *arg1, int arg2) {
+// JPN: BuildTacticsWindowText_ov002_0215f8b8
+extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *arg0, char *arg1, int arg2) {
     if (arg1 == NULL) return;
 
     int var0 = *(short *) (arg0 + 0x1a00 + 0xca);

@@ -44,8 +44,8 @@ extern "C" char data_ov002_0216d9be[];
 extern "C" char data_ov002_0216da1c[];
 extern "C" Struct_ov002_0216d088 data_ov002_0216d088;
 
-// JPN: func_ov002_02160d14
-extern "C" ARM void func_ov002_02160d14(Struct_ov002_02160d14 *arg0, char *arg1) {
+// JPN: BuildTacticsMemberStatsWindowText_ov002_0215fcc0
+extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov002_02160d14 *arg0, char *arg1) {
     if (arg1 == NULL) return;
     GameObject *var2;
     GameState *var13 = GameState::GetInstance();
