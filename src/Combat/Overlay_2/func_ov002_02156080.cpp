@@ -19,26 +19,26 @@ struct Struct_ov002_0216c9ae {
 };
 extern "C" const struct Struct_ov002_0216c9ae data_ov002_0216c9ae;
 
-// USA: func_ov002_02156080
-extern "C" ARM void func_ov002_02156080(void *arg0, short *arg1, short *arg2) {
-    char *var0               = func_0205ec34();
-    int var1                 = func_ov002_02161920(arg0);
-    struct Struct_ov002_0216c9ae var2 = data_ov002_0216c9ae;
-    short var3                  = 0;
+// USA: GetMiscMenuEntries_ov002_02156080
+extern "C" ARM void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount) {
+    char *flagManager               = func_0205ec34();
+    int wirelessMode                 = func_ov002_02161920(menu);
+    struct Struct_ov002_0216c9ae entryIds = data_ov002_0216c9ae;
+    short entryCount                  = 0;
     for (short var4 = 0; var4 < 9; var4++) {
-        int var5 = 1;
+        int isShown = 1;
         switch (var4) {
-            case 2: var5 = func_0206dfb0((int)var0, (unsigned char*)(var0 + 0x8c), 0x119c) != 0 ? 1 : 0; break;
-            case 6: var5 = 0; break;
+            case 2: isShown = func_0206dfb0((int)flagManager, (unsigned char*)(flagManager + 0x8c), 0x119c) != 0 ? 1 : 0; break;
+            case 6: isShown = 0; break;
             case 8:
-                if (var1 != 2) var5 = 0;
+                if (wirelessMode != 2) isShown = 0;
                 break;
         }
-        if (var5) {
-            var2.unknown_0_[var3] = var4;
-            var3++;
+        if (isShown) {
+            entryIds.unknown_0_[entryCount] = var4;
+            entryCount++;
         }
     }
-    memcpy(arg1, &var2, 0x12);
-    *arg2 = var3;
+    memcpy(outEntryIds, &entryIds, 0x12);
+    *outCount = entryCount;
 }

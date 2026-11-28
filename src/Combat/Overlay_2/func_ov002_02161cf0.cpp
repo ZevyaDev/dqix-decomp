@@ -24,7 +24,7 @@ extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc *curs
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc *cursor, int index);
 extern "C" void SetMenuCursorIndex_0205bb04(void *cursor, int index);
 extern "C" int func_020dc428();
-extern "C" void func_ov002_02156080(void *arg0, short *arg1, short *arg2);
+extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
 
 // USA: ConfigureMenuCursors_ov002_02161cf0
 extern "C" ARM void ConfigureMenuCursors_ov002_02161cf0(char *menu) {
@@ -185,7 +185,7 @@ extern "C" ARM void ConfigureMenuCursors_ov002_02161cf0(char *menu) {
         case K(21, 22): {
             short optionCount = 0;
             short optionIds[9];
-            func_ov002_02156080(menu, optionIds, &optionCount);
+            GetMiscMenuEntries_ov002_02156080(menu, optionIds, &optionCount);
             itemCount  = optionCount;
             columnCount   = 1;
             rowCount   = itemCount;
