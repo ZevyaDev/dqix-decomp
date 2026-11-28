@@ -21,7 +21,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void OpenItemCommandWindow_ov002_0215ccc4(char *arg0);
-extern "C" int func_ov002_0216364c(void *arg0);
+extern "C" int IsMemberDead_ov002_0216364c(void *member);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void func_ov002_021575d4(char *arg0);
 extern "C" int func_ov002_02157500(char *arg0, int, int);
@@ -81,7 +81,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
                     int var7 = 0;
                     int var8 = *(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8));
                     if (var8 >= 0 && var8 <= 3) var7 = 1;
-                    if (var7 && func_ov002_0216364c(
+                    if (var7 && IsMemberDead_ov002_0216364c(
                                   GameState::GetInstance()->GetPartyMemberByIndex(*(char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)))))
                     {
                         *(short *) (arg0 + RG(0x1c00 + 0x28, 0x1af0)) = 0x7aa8;

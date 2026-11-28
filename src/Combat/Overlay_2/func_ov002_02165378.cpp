@@ -18,7 +18,7 @@ extern "C" void OpenPartyListWindow_ov002_0215e900(char *arg0);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
-extern "C" void func_ov002_0216574c(void *arg0, int arg1);
+extern "C" void SetTextWindowPageArrows_ov002_0216574c(void *arg0, int hasPageArrows);
 extern "C" int SetTextWindowText_0205d5d0(struct TextWindowManager_0205d5d0 *, int, int, int, unsigned char);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 struct TextWindowManager_0205da38;
@@ -27,7 +27,7 @@ extern "C" int IsTextWindowTouched_0205df38(void *windowManager, int windowId);
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" int func_ov002_0216364c(void *arg0);
+extern "C" int IsMemberDead_ov002_0216364c(void *member);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 
@@ -59,7 +59,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
         }
         char *var2 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0xe20), 0x12);
         if (var2 != 0) {
-            func_ov002_0216574c(var2, var1);
+            SetTextWindowPageArrows_ov002_0216574c(var2, var1);
         }
         ((int (*)(struct TextWindowManager_0205d5d0*, int, int, int))SetTextWindowText_0205d5d0)((struct TextWindowManager_0205d5d0 *) (arg0 + 0xe20), 0x12,
                                                              *(int *) (arg0 + 0x1a98), 1);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
         }
         char *var5 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0xe20), 0x12);
         if (var5 != 0) {
-            func_ov002_0216574c(var5, var4);
+            SetTextWindowPageArrows_ov002_0216574c(var5, var4);
         }
         ((int (*)(struct TextWindowManager_0205d5d0*, int, int, int))SetTextWindowText_0205d5d0)((struct TextWindowManager_0205d5d0 *) (arg0 + 0xe20), 0x12,
                                                              *(int *) (arg0 + 0x1a98), 1);
@@ -103,7 +103,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
         *(int *) (arg0 + 0x1a80) = 0x12;
         *(int *) (arg0 + 0x1a88) = 0;
-        if (func_ov002_0216364c(
+        if (IsMemberDead_ov002_0216364c(
                 GameState::GetInstance()->GetPartyMemberByIndex(*(signed char *) (arg0 + 0x1ae8))))
         {
             *(short *) (arg0 + 0x1af0) = 0x2332;
@@ -152,7 +152,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
         }
         char *var11 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0x2c8 + 0xc00), 0x11);
         if (var11 != 0) {
-            func_ov002_0216574c(var11, var10);
+            SetTextWindowPageArrows_ov002_0216574c(var11, var10);
         }
         SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0 *) (arg0 + 0x2c8 + 0xc00), 0x11,
                                                              *(int *) (arg0 + 0x1bd0), 1, 0);
@@ -177,7 +177,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
         }
         char *var14 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0x2c8 + 0xc00), 0x11);
         if (var14 != 0) {
-            func_ov002_0216574c(var14, var13);
+            SetTextWindowPageArrows_ov002_0216574c(var14, var13);
         }
         SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0 *) (arg0 + 0x2c8 + 0xc00), 0x11,
                                                              *(int *) (arg0 + 0x1bd0), 1, 0);
@@ -196,7 +196,7 @@ extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
         *(int *) (arg0 + 0x1bb8) = 0x11;
         *(int *) (arg0 + 0x1bc0) = 0;
-        if (func_ov002_0216364c(
+        if (IsMemberDead_ov002_0216364c(
                 GameState::GetInstance()->GetPartyMemberByIndex(*(signed char *) (arg0 + 0x1c20))))
         {
             *(short *) (arg0 + 0x1c28) = 0x2332;
