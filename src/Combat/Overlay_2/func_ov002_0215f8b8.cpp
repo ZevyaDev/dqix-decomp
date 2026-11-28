@@ -38,19 +38,19 @@ struct Struct_02000c9c_64 {
     const char *unknown_134_;
 };
 // USA: BuildTacticsWindowText_ov002_0215f8b8
-extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, char *arg1, int hasFrame) {
-    char var0[8];
-    char var1[8];
-    if (arg1 == NULL) return;
+extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, char *buffer, int hasFrame) {
+    char positionEntryText[8];
+    char colorEntryText[8];
+    if (buffer == NULL) return;
 
     int cursorIndex = *(short *) (menu + 0x1c00 + 2);
     if (hasFrame) {
-        AppendFrameTag_02041c08(arg1, cursorIndex, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, cursorIndex);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
     int text = ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0xfa2));
-    AppendXPositionTag_02041a28(arg1, (0xf0 - func_020420e8(text, 0)) >> 1);
-    func_02041fac(arg1, text, 0xf);
+    AppendXPositionTag_02041a28(buffer, (0xf0 - func_020420e8(text, 0)) >> 1);
+    func_02041fac(buffer, text, 0xf);
 
     int entryIndex                    = 0;
     GameState *gameState            = GameState::GetInstance();
@@ -59,39 +59,39 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
     int language                 = func_0200fb08((struct Struct_02000c9c_8 *) gameState);
     struct Struct_ov002_0216ca70 *columnLayout = &data_ov002_0216ca70[language];
     signed char *columnOffsets          = &data_ov002_0216ca10[language * 2];
-    __clear(var0, 8);
-    __clear(var1, 8);
-    AppendXOffsetTag_02041acc(var0, columnOffsets[0]);
-    AppendXOffsetTag_02041acc(var1, columnOffsets[1]);
+    __clear(positionEntryText, 8);
+    __clear(colorEntryText, 8);
+    AppendXOffsetTag_02041acc(positionEntryText, columnOffsets[0]);
+    AppendXOffsetTag_02041acc(colorEntryText, columnOffsets[1]);
     int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
-    int var12 = memberCount + 1;
-    int var13 = var12 + memberCount + 1;
+    int positionEntryIndex = memberCount + 1;
+    int colorEntryIndex = positionEntryIndex + memberCount + 1;
     for (unsigned char i = 0; i < memberCount; i++) {
         int memberIndex        = memberList[i];
         GameObject *member = gameState->GetPartyMemberByIndex(memberIndex);
         if (member == NULL) continue;
-        AppendTextColorTag_02041e70(arg1, func_ov002_02159774(menu, memberIndex, 0, 1, 1));
+        AppendTextColorTag_02041e70(buffer, func_ov002_02159774(menu, memberIndex, 0, 1, 1));
         text = (int) member->baseStats_;
-        AppendText_02042058(arg1, (const char *) text);
-        AppendXPositionTag_02041a28(arg1, 0x4a);
-        AppendTextColorTag_02041e70(arg1, 0xf);
+        AppendText_02042058(buffer, (const char *) text);
+        AppendXPositionTag_02041a28(buffer, 0x4a);
+        AppendTextColorTag_02041e70(buffer, 0xf);
         short tacticStringId = (signed char) *(int *) (func_02053c6c((unsigned char *) member) + 0x94c) + 0x109c;
         if (memberIndex == protagonistIndex) tacticStringId = 0x109b;
         AppendMenuEntry_02041b70(
-            arg1, entryIndex,
+            buffer, entryIndex,
             (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(tacticStringId)));
-        AppendXPositionTag_02041a28(arg1, columnLayout->unknown_0_);
-        AppendMenuEntry_02041b70(arg1, var12, var0);
-        AppendXPositionTag_02041a28(arg1, columnLayout->unknown_2_);
-        AppendMenuEntry_02041b70(arg1, var13, var1);
-        AppendText_02042058(arg1, *(const char **) (menu + 0x1000 + 0xbdc));
+        AppendXPositionTag_02041a28(buffer, columnLayout->unknown_0_);
+        AppendMenuEntry_02041b70(buffer, positionEntryIndex, positionEntryText);
+        AppendXPositionTag_02041a28(buffer, columnLayout->unknown_2_);
+        AppendMenuEntry_02041b70(buffer, colorEntryIndex, colorEntryText);
+        AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + 0xbdc));
         entryIndex++;
-        var12++;
-        var13++;
+        positionEntryIndex++;
+        colorEntryIndex++;
     }
-    AppendPositionTag_02041a90(arg1, 0x4a, data_ov002_0216ca44[memberCount]);
+    AppendPositionTag_02041a90(buffer, 0x4a, data_ov002_0216ca44[memberCount]);
     AppendMenuEntry_02041b70(
-        arg1, entryIndex,
+        buffer, entryIndex,
         (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x11fa)));
-    AppendHorizontalLineTag_02041cc0(arg1, data_ov002_0216ca1c[memberCount]);
+    AppendHorizontalLineTag_02041cc0(buffer, data_ov002_0216ca1c[memberCount]);
 }

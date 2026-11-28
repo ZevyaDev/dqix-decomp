@@ -33,13 +33,13 @@ extern "C" char data_ov002_0216d2b3[];
 extern "C" struct Struct_ov002_0216ca30 data_ov002_0216ca30;
 
 // USA: BuildTacticsMemberStatsWindowText_ov002_0215fcc0
-extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu, char *arg1) {
+extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu, char *buffer) {
     char header[0x200];
     char levelText[0x100];
     char levelDigits[0x10];
     char plainLevelDigits[0x10];
     GameObject *member;
-    if (arg1 == NULL) return;
+    if (buffer == NULL) return;
     GameState *gameState = GameState::GetInstance();
     short labelStringId      = 0x10fe;
     short valueStringId      = 0x1112;
@@ -79,12 +79,12 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     if (revocationCount != 0) headerWidth += 9;
     int headerX                             = (0x80 - headerWidth) >> 1;
     *(short *) (menu + 0x2400 + 0x5c) = nameWidth + headerX + 1;
-    AppendXPositionTag_02041a28(arg1, headerX);
-    AppendText_02042058(arg1, header);
-    func_02041fac(arg1, (int) data_ov002_0216d2b3, 0x10);
+    AppendXPositionTag_02041a28(buffer, headerX);
+    AppendText_02042058(buffer, header);
+    func_02041fac(buffer, (int) data_ov002_0216d2b3, 0x10);
     unsigned char *messageWindow = (unsigned char *) GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
-    struct Struct_ov002_0216ca30 var17 = data_ov002_0216ca30;
+    struct Struct_ov002_0216ca30 valueXPositions = data_ov002_0216ca30;
     int statValues[7]         = {
         (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->unknown_4_,
         member->baseStats_->primaryStats.maxHP,
@@ -100,11 +100,11 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
         SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, i, statValues[i]);
     }
     for (int i = 0; i < 5; i++) {
-        AppendText_02042058(arg1, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(labelStringId++)));
-        AppendXPositionTag_02041a28(arg1, var17.unknown_0_[i]);
-        AppendText_02042058(arg1, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(valueStringId++)));
+        AppendText_02042058(buffer, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(labelStringId++)));
+        AppendXPositionTag_02041a28(buffer, valueXPositions.unknown_0_[i]);
+        AppendText_02042058(buffer, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(valueStringId++)));
         if (i != 4) {
-            AppendText_02042058(arg1, *(const char **) (menu + 0x1000 + 0xbdc));
+            AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + 0xbdc));
         }
     }
 }

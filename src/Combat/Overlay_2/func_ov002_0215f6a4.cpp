@@ -3,8 +3,8 @@
 
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
 extern "C" void BuildTacticsDescriptionWindowText_ov002_02160004(void *menu, void *buffer, int arg2);
-extern "C" void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(void *menu, void *arg1, int arg2);
-extern "C" void BuildTacticsWindowText_ov002_0215f8b8(void *menu, void *arg1, int hasFrame);
+extern "C" void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(void *menu, void *buffer, int arg2);
+extern "C" void BuildTacticsWindowText_ov002_0215f8b8(void *menu, void *buffer, int hasFrame);
 #if defined(jpn)
 #define RG(u, j) (j)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
