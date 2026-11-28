@@ -35,8 +35,8 @@ static inline void inline_ov002_0215ef60(struct Struct_ov002_02155960_4 *arg0, s
     arg0->unknown_ae_ = arg2;
 }
 
-// USA: func_ov002_0215ef60
-extern "C" ARM void func_ov002_0215ef60(char *arg0) {
+// USA: OpenMPRequiredWindow_ov002_0215ef60
+extern "C" ARM void OpenMPRequiredWindow_ov002_0215ef60(char *arg0) {
 #if defined(jpn)
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + 0xe20), 0, 2);
     SetNextTextWindow_ov002_0215be00(arg0, 0x14, 0x15, 8);

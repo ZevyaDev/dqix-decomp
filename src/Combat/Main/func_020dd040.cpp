@@ -10,8 +10,8 @@ extern const char data_020f29a8[];
 #endif
 
 // JPN: func_020dea34
-// USA: func_020dd040
-extern "C" ARM void func_020dd040(int arg0, char* arg1) {
+// USA: GetActionDescription_020dd040
+extern "C" ARM void GetActionDescription_020dd040(int arg0, char* arg1) {
     const char* var0;
 #if !defined(jpn)
     const char* var1;

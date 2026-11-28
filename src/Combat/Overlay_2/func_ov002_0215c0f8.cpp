@@ -13,8 +13,8 @@ enum { Enum_ov002_0215c0f8_3000 = 0xbb8, Enum_ov002_0215c0f8_3024 = 0xbd0, Enum_
 extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov002_0215c0f8
-extern "C" ARM void func_ov002_0215c0f8(unsigned char* arg0) {
+// USA: OpenMainMenuWindow_ov002_0215c0f8
+extern "C" ARM void OpenMainMenuWindow_ov002_0215c0f8(unsigned char* arg0) {
     SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + Enum_ov002_0215c0f8_3000)) & 0xff, 1, 1);
 
     memset(*(void**)(arg0 + 0x1000 + Enum_ov002_0215c0f8_3024), 0, Enum_ov002_0215c0f8_2400);

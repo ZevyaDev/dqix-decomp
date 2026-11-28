@@ -14,7 +14,7 @@ extern "C" void func_ov002_02157174(char *arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215e900(char *arg0);
+extern "C" void OpenPartyListWindow_ov002_0215e900(char *arg0);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         func_ov002_02157174(arg0, *(signed char *) (arg0 + *(short *) (arg0 + 0x1ac0) + 0x1b32));
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0xe20), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215e900(arg0);
+        OpenPartyListWindow_ov002_0215e900(arg0);
         *(short *) (arg0 + 0x1ac2)         = 0;
         *(short *) (arg0 + 0x1ac0)         = 0;
         *(unsigned char *) (arg0 + 0x1ae8) = *(signed char *) (arg0 + *(short *) (arg0 + 0x1ac0) + 0x1b32);
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         func_ov002_02157174(arg0, *(signed char *) (arg0 + *(short *) (arg0 + 0x1bf8) + 0x1c6e));
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0x2c8 + 0xc00), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215e900(arg0);
+        OpenPartyListWindow_ov002_0215e900(arg0);
         *(short *) (arg0 + 0x1bfa)         = 0;
         *(short *) (arg0 + 0x1bf8)         = 0;
         *(unsigned char *) (arg0 + 0x1c20) = *(signed char *) (arg0 + *(short *) (arg0 + 0x1bf8) + 0x1c6e);

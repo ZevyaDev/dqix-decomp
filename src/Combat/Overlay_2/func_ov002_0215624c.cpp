@@ -59,7 +59,7 @@ extern "C" void func_ov002_0215bf34(char *arg0);
 extern "C" void func_ov002_0215c028(char *arg0);
 extern "C" void func_ov002_0215bba8(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215c0f8(char *arg0);
+extern "C" void OpenMainMenuWindow_ov002_0215c0f8(char *arg0);
 extern "C" void func_ov002_0215a938(char *arg0);
 
 struct Struct_ov002_0215624c_12 {
@@ -237,7 +237,7 @@ extern "C" ARM void func_ov002_0215624c(char *arg0) {
             int var23   = S32(REGIONAL_OFFSET(0x1a80, 0x1bb8));
             S32(REGIONAL_OFFSET(0x1a80, 0x1bb8)) = 1;
             ConfigureMenuCursors_ov002_02161cf0(arg0);
-            func_ov002_0215c0f8(arg0);
+            OpenMainMenuWindow_ov002_0215c0f8(arg0);
             S32(REGIONAL_OFFSET(0x1a80, 0x1bb8)) = var23;
         }
 

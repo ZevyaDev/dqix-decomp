@@ -18,7 +18,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215eadc(void *arg0, int arg1);
+extern "C" void OpenActionListWindow_ov002_0215eadc(void *arg0, int arg1);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
         *(short *) (arg0 + 0x1ac2) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) OBJ, 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215eadc(arg0, 0);
+        OpenActionListWindow_ov002_0215eadc(arg0, 0);
         SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x12);
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x12, 0);
         *(int *) (arg0 + 0x1a88) += 1;
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
         *(short *) (arg0 + 0x1bfa) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) OBJ, 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215eadc(arg0, 0);
+        OpenActionListWindow_ov002_0215eadc(arg0, 0);
         SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x11);
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x11, 0);
         RebuildMenuWindowText_ov002_0215b9a4(arg0, *(int *) (arg0 + 0x1bb8) & 0xff, 0);

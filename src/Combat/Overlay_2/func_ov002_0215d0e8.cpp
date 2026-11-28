@@ -19,8 +19,8 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
 
-// USA: func_ov002_0215d0e8
-extern "C" ARM void func_ov002_0215d0e8(unsigned char *arg0, char *arg1, int arg2) {
+// USA: BuildTargetListWindowText_ov002_0215d0e8
+extern "C" ARM void BuildTargetListWindowText_ov002_0215d0e8(unsigned char *arg0, char *arg1, int arg2) {
     if (arg1 == NULL) return;
 
     int var0 = *(short *) (arg0 + RG(0x1bec, 0x1ab4));

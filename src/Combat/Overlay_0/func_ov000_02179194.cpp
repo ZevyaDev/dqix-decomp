@@ -51,7 +51,7 @@ struct TextWindowManager_0205d81c;
 struct TextWindowManager_0205d5d0;
 extern "C" Struct_ov000_02179194_5* GetMessageWindow_020421a0();
 extern "C" Struct_ov000_02179194* func_ov000_0217199c(void*, int);
-extern "C" void func_020dd040(int, char*);
+extern "C" void GetActionDescription_020dd040(int, char*);
 extern "C" void func_02046608(Struct_ov000_02179194_5*, int, char*, char*, int, int, unsigned char);
 extern "C" void ClearMessageParams_02046380(Struct_ov000_02179194_5*);
 extern "C" int func_ov000_02153a8c(GameObject*);
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
     if (!var7) return;
     GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var5, arg1->unknown_4c_);
     if (!var8) return;
-    func_020dd040(var6->unknown_4_0_, var4);
+    GetActionDescription_020dd040(var6->unknown_4_0_, var4);
 #if defined(jpn)
     var0 = var4;
 #else

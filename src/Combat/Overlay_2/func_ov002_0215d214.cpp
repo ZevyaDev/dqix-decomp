@@ -56,8 +56,8 @@ extern "C" unsigned char data_ov002_0216cac5[];
 extern "C" char data_ov002_0216d280[];
 extern "C" char data_ov002_0216d285[];
 
-// USA: func_ov002_0215d214
-extern "C" ARM void func_ov002_0215d214(char *arg0, char *arg1, int arg2) {
+// USA: BuildTargetStatWindowText_ov002_0215d214
+extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *arg1, int arg2) {
     char var0[4];
     Struct_ov002_0215d214_3 var1;
     char var2[0x200];

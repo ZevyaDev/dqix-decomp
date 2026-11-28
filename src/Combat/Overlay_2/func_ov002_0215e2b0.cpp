@@ -40,8 +40,8 @@ extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" void func_020474a8(void *arg0, int arg1, const char *arg2, char *arg3);
 
-// JPN: func_ov002_0215e2b0
-extern "C" ARM void func_ov002_0215e2b0(char *arg0, char *arg1) {
+// JPN: BuildTargetStatWindowText_ov002_0215d214
+extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *arg1) {
     if (arg1 == NULL) return;
     GameState *var3              = GameState::GetInstance();
     *(short *) (arg0 + 0x1a00 + 0xee) = -1;
