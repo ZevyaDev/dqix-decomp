@@ -40,8 +40,8 @@ extern "C" void func_020474a8(void *arg0, int arg1, const char *arg2, char *arg3
 
 static inline unsigned short inline_ov002_0215f7ac(char *arg0, int arg1) { return *(unsigned short *) (arg0 + arg1); }
 
-// JPN: func_ov002_0215f7ac
-extern "C" ARM void func_ov002_0215f7ac(char *arg0, char *arg1) {
+// JPN: BuildPartyMemberCardWindowText_ov002_0215e644
+extern "C" ARM void BuildPartyMemberCardWindowText_ov002_0215e644(char *arg0, char *arg1) {
     static const char data_ov002_0216d054 = 8;
     char var1[0x20];
     if (arg1 == NULL) return;
