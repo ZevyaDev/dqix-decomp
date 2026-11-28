@@ -34,7 +34,7 @@ extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
-extern "C" void func_ov002_0215b918(unsigned char *arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *arg0, int windowId, int page, int pageCount);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 
 extern "C" char data_ov002_0216d270[];
@@ -226,10 +226,10 @@ extern "C" ARM void func_ov002_0215c988(char *arg0, char *arg1, int arg2) {
     }
     int var48 = 0;
     if (var35 > 1) {
-        func_ov002_0215b918((unsigned char *) arg0, 5, var34, var35);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 5, var34, var35);
         var48 = 1;
     } else {
-        func_ov002_0215b918((unsigned char *) arg0, 5, var48, var48);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 5, var48, var48);
     }
     unsigned char *var49 =
         (unsigned char *) FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0x2c8 + 0xc00), 5);

@@ -2,10 +2,10 @@
 
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" void func_ov002_0215b918(unsigned char* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char* arg0, int windowId, int page, int pageCount);
 
-// USA: func_ov002_0215ece4
-extern "C" ARM void func_ov002_0215ece4(void* arg0, char* arg1, int arg2, int arg3, int arg4) {
+// USA: AppendActionListEntries_ov002_0215ece4
+extern "C" ARM void AppendActionListEntries_ov002_0215ece4(void* arg0, char* arg1, int arg2, int arg3, int arg4) {
     char* var0 = (char*)arg0;
     char* var1;
     int var2;
@@ -31,8 +31,8 @@ extern "C" ARM void func_ov002_0215ece4(void* arg0, char* arg1, int arg2, int ar
 
     unsigned char var8 = *(unsigned char*)(var0 + 0x2000 + 0x520);
     if (var8 == 0) {
-        func_ov002_0215b918((unsigned char*)var0, 0x11, 0, 0);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char*)var0, 0x11, 0, 0);
         return;
     }
-    func_ov002_0215b918((unsigned char*)var0, 0x11, arg3 / 8, (var8 + 7) / 8);
+    SetMenuWindowPageNumber_ov002_0215b918((unsigned char*)var0, 0x11, arg3 / 8, (var8 + 7) / 8);
 }

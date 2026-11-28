@@ -19,8 +19,8 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
 
-// USA: func_ov002_0215e9c4
-extern "C" ARM void func_ov002_0215e9c4(unsigned char *arg0, char *arg1, int arg2) {
+// USA: BuildPartyListWindowText_ov002_0215e9c4
+extern "C" ARM void BuildPartyListWindowText_ov002_0215e9c4(unsigned char *arg0, char *arg1, int arg2) {
     if (arg1 == NULL) return;
 
     GameState *var0 = GameState::GetInstance();

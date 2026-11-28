@@ -29,7 +29,7 @@ extern int data_ov002_0216d09c[];
 extern const char* data_ov002_0216d600[];
 extern char data_ov002_0216d92a;
 
-extern "C" ARM void func_ov002_0215c178(void* arg0, char* arg1, int arg2) {
+extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg1, int arg2) {
     if (arg1 == NULL) return;
     char* var0 = (char*)arg0 + 0x1a00;
     short var1 = *(short*)(var0 + 0xa8);
@@ -56,8 +56,8 @@ extern "C" ARM void func_ov002_0215c178(void* arg0, char* arg1, int arg2) {
     }
 }
 #else
-// USA: func_ov002_0215c178
-extern "C" ARM void func_ov002_0215c178(void* arg0, char* arg1, int arg2) {
+// USA: BuildMainMenuWindowText_ov002_0215c178
+extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg1, int arg2) {
     if (arg1 == NULL) return;
     char* var6 = (char*)arg0 + 0x1b00;
     short var7 = *(short*)(var6 + 0xe0);

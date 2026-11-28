@@ -20,8 +20,8 @@ extern "C" int func_020e12ec(char* arg0, const char* arg1);
 extern char data_ov002_0216d539[];
 #endif
 
-// USA: func_ov002_02156bc8
-extern "C" ARM void func_ov002_02156bc8(char* arg0) {
+// USA: QueueMenuTableLoads_ov002_02156bc8
+extern "C" ARM void QueueMenuTableLoads_ov002_02156bc8(char* arg0) {
     if (*(unsigned int*)(arg0 + RG(0x247c, 0x22ac)) & 0x10) {
         return;
     }

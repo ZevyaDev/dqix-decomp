@@ -16,7 +16,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205d
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215e900(char *arg0);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" void func_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
+extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 extern "C" void func_ov002_0216574c(void *arg0, int arg1);
 extern "C" int SetTextWindowText_0205d5d0(struct TextWindowManager_0205d5d0 *, int, int, int, unsigned char);
@@ -35,8 +35,7 @@ extern "C" char gSoundEffectManager_02108760;
 
 // USA: func_ov002_02165378
 #if defined(jpn)
-extern "C" void func_ov002_0215fe54(void *arg0, char *arg1, int arg2, int arg3, int arg4);
-#define func_ov002_0215ece4 func_ov002_0215fe54
+extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
 extern "C" ARM void func_ov002_02165378(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     if (var0 == 0) {
@@ -53,7 +52,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         *(short *) (arg0 + 0x1ac0)         = 0;
         *(unsigned char *) (arg0 + 0x1ae8) = *(signed char *) (arg0 + *(short *) (arg0 + 0x1ac0) + 0x1b32);
         memset(*(void **) (arg0 + 0x1a98), 0, 0x800);
-        func_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1a98), *(signed char *) (arg0 + 0x1ae8), 0, 8);
+        AppendActionListEntries_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1a98), *(signed char *) (arg0 + 0x1ae8), 0, 8);
         int var1 = 0;
         if ((short) ((*(unsigned char *) (arg0 + 0x2350) + 7) / 8) > 1) {
             var1 = 1;
@@ -78,7 +77,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
     if (var3 != *(short *) (arg0 + 0x1ac0)) {
         func_ov002_02157174(arg0, *(signed char *) (arg0 + 0x1ae8));
         memset(*(void **) (arg0 + 0x1a98), 0, 0x800);
-        func_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1a98), *(signed char *) (arg0 + 0x1ae8), 0, 8);
+        AppendActionListEntries_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1a98), *(signed char *) (arg0 + 0x1ae8), 0, 8);
         int var4 = 0;
         if ((short) ((*(unsigned char *) (arg0 + 0x2350) + 7) / 8) > 1) {
             var4 = 1;
@@ -146,7 +145,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         *(short *) (arg0 + 0x1bf8)         = 0;
         *(unsigned char *) (arg0 + 0x1c20) = *(signed char *) (arg0 + *(short *) (arg0 + 0x1bf8) + 0x1c6e);
         memset(*(void **) (arg0 + 0x1bd0), 0, 0x960);
-        func_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1bd0), *(signed char *) (arg0 + 0x1c20), 0, 8);
+        AppendActionListEntries_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1bd0), *(signed char *) (arg0 + 0x1c20), 0, 8);
         int var10 = 0;
         if ((short) ((*(unsigned char *) (arg0 + 0x2520) + 7) / 8) > 1) {
             var10 = 1;
@@ -171,7 +170,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
     if (var12 != *(short *) (arg0 + 0x1bf8)) {
         func_ov002_02157174(arg0, *(signed char *) (arg0 + 0x1c20));
         memset(*(void **) (arg0 + 0x1bd0), 0, 0x960);
-        func_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1bd0), *(signed char *) (arg0 + 0x1c20), 0, 8);
+        AppendActionListEntries_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1bd0), *(signed char *) (arg0 + 0x1c20), 0, 8);
         int var13 = 0;
         if ((short) ((*(unsigned char *) (arg0 + 0x2520) + 7) / 8) > 1) {
             var13 = 1;

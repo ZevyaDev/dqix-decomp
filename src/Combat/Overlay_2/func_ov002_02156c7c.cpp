@@ -30,8 +30,8 @@ extern "C" void BuildSpellTable_0209a8b4(struct SpellTable_02086f24_6 *table,
 extern "C" void LoadItemTableByCategories_020dea64(void *itemTable, void *allocator, void *fileData, unsigned int fileSize, const void *categories, int categoryCount);
 extern "C" char data_ov002_0216c96e[];
 
-// USA: func_ov002_02156c7c
-extern "C" ARM void func_ov002_02156c7c(char *arg0) {
+// USA: BuildLoadedMenuTables_ov002_02156c7c
+extern "C" ARM void BuildLoadedMenuTables_ov002_02156c7c(char *arg0) {
     void *var0;
     unsigned int var1;
     void *var2;

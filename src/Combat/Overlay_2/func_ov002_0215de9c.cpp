@@ -23,7 +23,7 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
-extern "C" void func_ov002_0215b918(unsigned char *arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *arg0, int windowId, int page, int pageCount);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
@@ -115,8 +115,8 @@ extern "C" ARM void func_ov002_0215de9c(char *arg0, char *arg1, int arg2) {
         }
     }
     if (var12 > 1) {
-        func_ov002_0215b918((unsigned char *) arg0, 0xd, var11, var12);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 0xd, var11, var12);
     } else {
-        func_ov002_0215b918((unsigned char *) arg0, 0xd, 0, 0);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 0xd, 0, 0);
     }
 }
