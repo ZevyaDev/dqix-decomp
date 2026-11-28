@@ -18,7 +18,7 @@ extern "C" void OpenPartyListWindow_ov002_0215e900(char *arg0);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
-extern "C" void SetTextWindowPageArrows_ov002_0216574c(void *arg0, int hasPageArrows);
+extern "C" void SetTextWindowPageArrows_ov002_0216574c(void *window, int hasPageArrows);
 extern "C" int SetTextWindowText_0205d5d0(struct TextWindowManager_0205d5d0 *, int, int, int, unsigned char);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 struct TextWindowManager_0205da38;
