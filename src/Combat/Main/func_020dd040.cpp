@@ -11,27 +11,27 @@ extern const char data_020f29a8[];
 
 // JPN: func_020dea34
 // USA: GetActionDescription_020dd040
-extern "C" ARM void GetActionDescription_020dd040(int arg0, char* arg1) {
-    const char* var0;
+extern "C" ARM void GetActionDescription_020dd040(int actionId, char* buffer) {
+    const char* natPath;
 #if !defined(jpn)
-    const char* var1;
+    const char* gp2Path;
 #endif
-    if (arg0 > 0 && arg1 != NULL) {
+    if (actionId > 0 && buffer != NULL) {
 #if defined(jpn)
-        var0 = data_020f2b82;
+        natPath = data_020f2b82;
 #else
-        var1 = data_020f2994;
-        var0 = data_020f29a8;
+        gp2Path = data_020f2994;
+        natPath = data_020f29a8;
 #endif
-        arg1[0] = 0;
-        StringList var2;
-        var2.Reset();
+        buffer[0] = 0;
+        StringList stringList;
+        stringList.Reset();
     } else {
         return;
     }
 #if defined(jpn)
-    GetStringFromNAT(arg1, var0, arg0, 0, true);
+    GetStringFromNAT(buffer, natPath, actionId, 0, true);
 #else
-    GetStringFromNAT((char*)((int)arg1), (const char*)((void*)var0), arg0, 0, 1, (const char*)((int)var1));
+    GetStringFromNAT((char*)((int)buffer), (const char*)((void*)natPath), actionId, 0, 1, (const char*)((int)gp2Path));
 #endif
 }

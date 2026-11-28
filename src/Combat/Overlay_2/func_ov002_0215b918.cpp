@@ -11,19 +11,19 @@ extern "C" void SetTextWindowPageCount_02050440(unsigned char* textWindow, int p
 
 // USA: SetMenuWindowPageNumber_ov002_0215b918
 extern "C" ARM void SetMenuWindowPageNumber_ov002_0215b918(unsigned char* arg0, int windowId, int page, int pageCount) {
-    struct TextWindowManager_0205d81c* var0 = (struct TextWindowManager_0205d81c*)(arg0 + 0x2c8 + 0xc00);
-    struct TextWindow_0205d0e0* var1 = FindTextWindow_0205d81c(var0, windowId);
-    if (var1 == 0) {
-        var1 = GetNextTextWindowSlot_0205e00c(var0, windowId);
-        if (var1 == 0) return;
+    struct TextWindowManager_0205d81c* windowManager = (struct TextWindowManager_0205d81c*)(arg0 + 0x2c8 + 0xc00);
+    struct TextWindow_0205d0e0* window = FindTextWindow_0205d81c(windowManager, windowId);
+    if (window == 0) {
+        window = GetNextTextWindowSlot_0205e00c(windowManager, windowId);
+        if (window == 0) return;
     }
     if (pageCount != 0) {
-        SetTextWindowPageNumberShown_02050400((unsigned char*)var1, 1);
-        SetTextWindowPage_0205042c((unsigned char*)var1, page & 0xff);
-        SetTextWindowPageCount_02050440((unsigned char*)var1, pageCount & 0xff);
+        SetTextWindowPageNumberShown_02050400((unsigned char*)window, 1);
+        SetTextWindowPage_0205042c((unsigned char*)window, page & 0xff);
+        SetTextWindowPageCount_02050440((unsigned char*)window, pageCount & 0xff);
     } else {
-        SetTextWindowPageNumberShown_02050400((unsigned char*)var1, 0);
-        SetTextWindowPage_0205042c((unsigned char*)var1, 0);
-        SetTextWindowPageCount_02050440((unsigned char*)var1, 0);
+        SetTextWindowPageNumberShown_02050400((unsigned char*)window, 0);
+        SetTextWindowPage_0205042c((unsigned char*)window, 0);
+        SetTextWindowPageCount_02050440((unsigned char*)window, 0);
     }
 }

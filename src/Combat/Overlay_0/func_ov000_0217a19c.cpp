@@ -28,7 +28,7 @@ struct Struct_ov000_02170cf8 {
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" struct Struct_ov000_02170cf8* func_ov000_02170cf8(char* arg0, int arg1);
-extern "C" void GetActionDescription_020dd040(int arg0, char* arg1);
+extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" void func_02046608(int arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 #if defined(jpn)

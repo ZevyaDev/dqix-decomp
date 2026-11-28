@@ -30,9 +30,9 @@ extern "C" ARM void OpenActionDescriptionWindow_ov002_0215ee04(char* arg0) {
     OpenTextWindow_0205d304(arg0 + 0xe20, *(void**)(arg0 + 0x1000 + 0xa98), 0, 0, 0, 1, 0);
 #else
     short var0 = 0x10;
-    struct Struct_ov002_02155960_4* var1 = FindTextWindow_0205d81c((struct Struct_ov002_02155960_2*)(arg0 + 0xec8), var0);
-    if (var1) {
-        var0 = *(short*)((char*)var1 + 0xac) + *(short*)((char*)var1 + 0xa8);
+    struct Struct_ov002_02155960_4* partyListWindow = FindTextWindow_0205d81c((struct Struct_ov002_02155960_2*)(arg0 + 0xec8), var0);
+    if (partyListWindow) {
+        var0 = *(short*)((char*)partyListWindow + 0xac) + *(short*)((char*)partyListWindow + 0xa8);
     }
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11*)(arg0 + 0xec8), 0, 2);
     SetNextTextWindow_ov002_0215be00(arg0, 0x12, var0, 0x11);

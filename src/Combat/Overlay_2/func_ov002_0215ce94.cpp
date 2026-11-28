@@ -6,7 +6,7 @@ extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 struct TextWindowManager_0205d81c;
 extern "C" unsigned char * FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void BuildTargetListWindowText_ov002_0215d0e8(unsigned char *arg0, void *arg1, int arg2);
+extern "C" void BuildTargetListWindowText_ov002_0215d0e8(unsigned char *arg0, void *buffer, int hasFrame);
 extern "C" void BuildTargetStatWindowText_ov002_0215d214(unsigned char *arg0, void *arg1, int arg2);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void *, void *, int, int, int, int, int);

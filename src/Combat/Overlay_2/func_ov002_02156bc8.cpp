@@ -26,18 +26,18 @@ extern "C" ARM void QueueMenuTableLoads_ov002_02156bc8(char* arg0) {
         return;
     }
 #if defined(jpn)
-    char var0[0x40];
-    func_020e12ec(var0, data_ov002_0216d539);
+    char path[0x40];
+    func_020e12ec(path, data_ov002_0216d539);
 #endif
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    var1->AddFence();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    loader->AddFence();
 #if defined(jpn)
-    *(int*)(arg0 + 0x1a6c) = var1->QueueLoadGP1(var0, 0);
+    *(int*)(arg0 + 0x1a6c) = loader->QueueLoadGP1(path, 0);
 #else
-    *(int*)(arg0 + 0x1ba4) = var1->QueueLoadFileInGP2(data_020f2a18, data_020f2a0c, 0);
+    *(int*)(arg0 + 0x1ba4) = loader->QueueLoadFileInGP2(data_020f2a18, data_020f2a0c, 0);
 #endif
-    *(int*)(arg0 + RG(0x1ba8, 0x1a70)) = var1->QueueLoadFile(data_ov002_0216cf21, 0);
-    *(int*)(arg0 + RG(0x1bac, 0x1a74)) = var1->QueueLoadFile(data_ov002_0216cf39, 0);
+    *(int*)(arg0 + RG(0x1ba8, 0x1a70)) = loader->QueueLoadFile(data_ov002_0216cf21, 0);
+    *(int*)(arg0 + RG(0x1bac, 0x1a74)) = loader->QueueLoadFile(data_ov002_0216cf39, 0);
     ClearSpellTable_0209a804((int*)(arg0 + RG(0x2444, 0x227c)));
     ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(arg0 + RG(0x243c, 0x2274)));
     *(unsigned int*)(arg0 + RG(0x247c, 0x22ac)) |= 0x10;
