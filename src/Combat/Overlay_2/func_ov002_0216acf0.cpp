@@ -37,7 +37,7 @@ extern "C" void PlaySoundEffect_0205eaa0(Struct_ov002_02157d40_7*, int, int);
 extern "C" void func_ov002_02157ce0(char* arg0);
 struct Struct_ov002_0215624c_11;
 extern "C" void SetNextTextWindowBGLayer_0205de24(Struct_ov002_0215624c_11*, unsigned char, unsigned char);
-extern "C" void func_ov002_02161174(char* arg0);
+extern "C" void StartMenuMessage_ov002_02161174(char* arg0);
 extern "C" void func_ov002_0216bfd4(char* arg0, int arg1);
 extern "C" int IsCancelPressed_ov002_02161b48(char* menu, int isTouchCancelAllowed);
 extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
@@ -230,7 +230,7 @@ extern "C" ARM void func_ov002_0216acf0(char* arg0) {
             S16(RG(0x1c16, 0x1ade)) = 0;
             S16(RG(0x1c18, 0x1ae0)) = 0;
             SetNextTextWindowBGLayer_0205de24((Struct_ov002_0215624c_11*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), 0, 3);
-            func_ov002_02161174(arg0);
+            StartMenuMessage_ov002_02161174(arg0);
             S32(RG(0x247c, 0x22ac)) &= ~4;
             S32(RG(0x1bc0, 0x1a88)) = 1;
             return;

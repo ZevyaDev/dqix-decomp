@@ -31,7 +31,7 @@ extern "C" int func_ov002_0215b7d0(char* arg0);
 extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov002_0215b814(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215ce94(char *arg0);
+extern "C" void OpenTargetListWindow_ov002_0215ce94(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
         func_ov002_0215b814(arg0);
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0xe20), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215ce94(arg0);
+        OpenTargetListWindow_ov002_0215ce94(arg0);
         *(int *) (arg0 + 0x1a88) += 1;
     } else if (var0 == 1) {
         *(unsigned int *) (arg0 + 0x22ac) |= 4;
@@ -193,7 +193,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
         func_ov002_0215b814(arg0);
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0x2c8 + 0xc00), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215ce94(arg0);
+        OpenTargetListWindow_ov002_0215ce94(arg0);
         *(int *) (arg0 + 0x1000 + 0xbc0) += 1;
     } else if (var17 == 1) {
         *(unsigned int *) (arg0 + 0x2000 + 0x47c) |= 4;

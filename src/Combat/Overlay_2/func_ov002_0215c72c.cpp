@@ -25,8 +25,8 @@ extern "C" void AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void AppendText_02042058(char *buffer, const char *text);
 
-// USA: func_ov002_0215c72c
-extern "C" ARM void func_ov002_0215c72c(char *arg0, char *arg1, int arg2) {
+// USA: BuildEverydayItemsWindowText_ov002_0215c72c
+extern "C" ARM void BuildEverydayItemsWindowText_ov002_0215c72c(char *arg0, char *arg1, int arg2) {
     if (arg1 == 0) return;
     func_0202ae18();
     void *var0 = GameState::GetInstance();

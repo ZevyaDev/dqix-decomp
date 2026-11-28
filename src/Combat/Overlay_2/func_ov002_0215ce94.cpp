@@ -20,8 +20,8 @@ struct TextWindowManager_0205dee8;
 extern "C" void SetCursorTextWindow_0205dee8(TextWindowManager_0205dee8*, int);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 
-// USA: func_ov002_0215ce94
-extern "C" ARM void func_ov002_0215ce94(unsigned char *arg0) {
+// USA: OpenTargetListWindow_ov002_0215ce94
+extern "C" ARM void OpenTargetListWindow_ov002_0215ce94(unsigned char *arg0) {
 #if defined(jpn)
     int var0 = 0x16;
     int var1 = 1;

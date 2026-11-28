@@ -21,8 +21,8 @@ struct Struct_ov002_0215c8a4_2 {
     int unknown_58_;
 };
 
-// USA: func_ov002_0215c8a4
-extern "C" ARM void func_ov002_0215c8a4(char *arg0) {
+// USA: OpenItemListWindow_ov002_0215c8a4
+extern "C" ARM void OpenItemListWindow_ov002_0215c8a4(char *arg0) {
     struct Struct_ov002_0215c8a4_2 *var0 = (struct Struct_ov002_0215c8a4_2 *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)) + 1;
     var0--;
     int var1 = 0;

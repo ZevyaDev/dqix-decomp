@@ -20,8 +20,8 @@ extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void AppendText_02042058(char *buffer, const char *text);
 
-// USA: func_ov002_0215c52c
-extern "C" ARM void func_ov002_0215c52c(unsigned char *arg0, char *arg1, int arg2) {
+// USA: BuildItemCategoryWindowText_ov002_0215c52c
+extern "C" ARM void BuildItemCategoryWindowText_ov002_0215c52c(unsigned char *arg0, char *arg1, int arg2) {
     if (arg1 == 0) return;
     short var0 = 0x3ea;
     int var1     = 3;
