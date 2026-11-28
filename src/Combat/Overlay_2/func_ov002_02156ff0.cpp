@@ -12,10 +12,10 @@ extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void* menu);
 #define KEY_02156ff0 0xbb8
 #endif
 
-// USA: func_ov002_02156ff0
-extern "C" ARM void func_ov002_02156ff0(unsigned char* arg0, int arg1) {
+// USA: ReturnToMenuWindow_ov002_02156ff0
+extern "C" ARM void ReturnToMenuWindow_ov002_02156ff0(unsigned char* arg0, int windowId) {
     while (func_0205d67c((struct Struct_0205d67c*)(arg0 + LIST_02156ff0))) {
-        if (*(int*)(arg0 + 0x1000 + KEY_02156ff0) == arg1) {
+        if (*(int*)(arg0 + 0x1000 + KEY_02156ff0) == windowId) {
             return;
         }
         ReturnToPreviousMenuWindow_ov002_02156e90(arg0);

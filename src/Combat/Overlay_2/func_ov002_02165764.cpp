@@ -32,7 +32,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *man
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
 extern "C" void func_ov002_02157d40(char *arg0);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void func_ov002_02156ff0(unsigned char *arg0, int arg1);
+extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *arg0, int windowId);
 extern "C" int func_ov002_0215b7d0(char* arg0);
 
 extern "C" char gSoundEffectManager_02108760;
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
             *(short *) (arg0 + 0x1ac2) = -1;
             *(short *) (arg0 + 0x1aee) = -1;
             *(int *) (arg0 + 0x1a80)   = 0x11;
-            func_ov002_02156ff0((unsigned char *) arg0, 0x12);
+            ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 0x12);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x12, 1);
             SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x11);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x11, 0);
@@ -199,7 +199,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
             *(short *) (arg0 + 0x1bfa) = -1;
             *(short *) (arg0 + 0x1c26) = -1;
             *(int *) (arg0 + 0x1bb8)   = 0x10;
-            func_ov002_02156ff0((unsigned char *) arg0, 0x11);
+            ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 0x11);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x11, 1);
             SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x10);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x10, 0);
