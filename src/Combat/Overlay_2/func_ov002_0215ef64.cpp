@@ -23,7 +23,7 @@ extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
-extern "C" int func_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov002_0215ef64(char *arg0, char *arg1, int arg2) {
         if (var13 == NULL) return;
         var9 = func_02053c6c((unsigned char *) var13);
         if (!IsInParty_02086ef0((Party_02048150 *) var6, *(signed char *) (arg0 + 0x1a00 + 0xe9))) return;
-        int var14     = func_ov002_02157108(arg0, *(signed char *) (arg0 + 0x1a00 + 0xe9));
+        int var14     = CountItemsInHolder_ov002_02157108(arg0, *(signed char *) (arg0 + 0x1a00 + 0xe9));
         int var15 = 0;
         if (var14 < 8) var15 = 1;
         for (int var16 = 0; var16 < var14 + var15; var16++) {
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov002_0215ef64(char *arg0, char *arg1, int arg2) {
         int var18;
         int var19 = var11 * 8;
         var18   = var19 + 8;
-        int var20 = func_ov002_02157108(arg0, var7);
+        int var20 = CountItemsInHolder_ov002_02157108(arg0, var7);
         if (var18 > var20) var18 = var20;
         var12 = (CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var6) + 7) / 8;
         for (; var19 < var18; var19++) {

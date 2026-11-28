@@ -18,7 +18,7 @@ extern "C" void EnableKeyMenuCursor_0205cf04(void *windowManager);
 extern "C" void DisableTouchMenuCursor_0205cf10(void *windowManager);
 extern "C" void DisableKeyMenuCursor_0205cf1c(struct TextWindowManager_0205cf1c *windowManager);
 extern "C" unsigned char GetTreasureMapCount_02011804(GameState* gameState);
-extern "C" int func_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68 *cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc *cursor, int itemCount);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc *cursor, int index);
@@ -85,7 +85,7 @@ extern "C" ARM void ConfigureMenuCursors_ov002_02161cf0(char *menu) {
             }
             columnCount  = 1;
             rowCount  = 8;
-            itemCount = func_ov002_02157108(menu, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)));
+            itemCount = CountItemsInHolder_ov002_02157108(menu, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)));
             pageCount = (itemCount + 7) / 8;
             if (itemCount < 8) rowCount = itemCount;
             if (itemCount <= *(short *) (menu + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0))) *(short *) (menu + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0)) = itemCount - 1;
@@ -132,7 +132,7 @@ extern "C" ARM void ConfigureMenuCursors_ov002_02161cf0(char *menu) {
         case K(13, 14):
             columnCount  = 1;
             rowCount  = 8;
-            itemCount = func_ov002_02157108(menu, *(signed char *) (menu + RG(0x1c00 + 0x21, 0x1a00 + 0xe9))) + 1;
+            itemCount = CountItemsInHolder_ov002_02157108(menu, *(signed char *) (menu + RG(0x1c00 + 0x21, 0x1a00 + 0xe9))) + 1;
             pageCount = 1;
             if (itemCount > 8) itemCount = 8;
             if (itemCount < 8) rowCount = itemCount;

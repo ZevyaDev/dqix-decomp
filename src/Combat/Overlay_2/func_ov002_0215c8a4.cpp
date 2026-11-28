@@ -3,7 +3,7 @@
 
 extern "C" void func_ov002_02157030(void *arg0, int arg1, short *arg2, short *arg3, short *arg4, short *arg5);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void func_ov002_0215c988(void *arg0, void *arg1, int arg2);
+extern "C" void BuildItemListWindowText_ov002_0215c988(void *arg0, void *arg1, int arg2);
 #if defined(jpn)
 #define RG(u, j) (j)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
@@ -35,7 +35,7 @@ extern "C" ARM void OpenItemListWindow_ov002_0215c8a4(char *arg0) {
     SetNextTextWindow_ov002_0215be00(arg0, 5, var2, 1);
 
     memset(((struct Struct_ov002_0215c8a4 *) (arg0 + 0x1000))->unknown_bd0_, 0, RG(0x960, 0x800));
-    func_ov002_0215c988(arg0, ((struct Struct_ov002_0215c8a4 *) (arg0 + 0x1000))->unknown_bd0_, 0);
+    BuildItemListWindowText_ov002_0215c988(arg0, ((struct Struct_ov002_0215c8a4 *) (arg0 + 0x1000))->unknown_bd0_, 0);
 
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0 + 0xe20, ((struct Struct_ov002_0215c8a4 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0, var1, 1, 0);

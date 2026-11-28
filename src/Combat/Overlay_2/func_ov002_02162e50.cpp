@@ -45,11 +45,11 @@ static inline int inline_02000c9c_6(int arg0) {
     return (arg0 >= 0 && arg0 <= 3) ? 1 : 0;
 }
 
-// USA: func_ov002_02162e50
+// USA: UpdateItemListWindow_ov002_02162e50
 #if defined(jpn)
 extern "C" void func_ov002_0215c618(char *arg0, int arg1);
 #define func_ov002_0215b458 func_ov002_0215c618
-extern "C" ARM void func_ov002_02162e50(char *arg0) {
+extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     char *var1 = arg0 + 0x38;
     if (var0 == 0) {
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov002_02162e50(char *arg0) {
     }
 }
 #else
-extern "C" ARM void func_ov002_02162e50(char *arg0) {
+extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
     int var9 = *(int *) (arg0 + 0x1000 + 0xbc0);
     if (var9 == 0) {
         *(short *) (arg0 + 0x1b00 + 0xfa) = -1;

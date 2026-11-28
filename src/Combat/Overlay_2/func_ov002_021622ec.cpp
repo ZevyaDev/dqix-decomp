@@ -46,8 +46,8 @@ static inline int inline_ov002_021622ec(char *arg0) {
             IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(arg0 + RG(0x2c8, 0) + RG(0xc00, 0xe20)), 0x14)) ? 1 : 0;
 }
 
-// USA: func_ov002_021622ec
-extern "C" ARM void func_ov002_021622ec(char *arg0) {
+// USA: UpdateMainMenuWindow_ov002_021622ec
+extern "C" ARM void UpdateMainMenuWindow_ov002_021622ec(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1000 + RG(0xbc0, 0xa88));
     if (var0 == 0) {
         *(unsigned char *) (arg0 + 0x1000 + RG(0xc2f, 0xaf7)) = 0;

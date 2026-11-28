@@ -13,8 +13,8 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 struct PartyMemberData_0207d300;
 extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberData);
 
-// USA: func_ov002_02157108
-extern "C" ARM int func_ov002_02157108(void* arg0, int arg1) {
+// USA: CountItemsInHolder_ov002_02157108
+extern "C" ARM int CountItemsInHolder_ov002_02157108(void* arg0, int arg1) {
     GameState* var0 = GameState::GetInstance();
     int var1 = 0;
     if (arg1 == 5) {

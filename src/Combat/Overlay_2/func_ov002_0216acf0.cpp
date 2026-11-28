@@ -51,7 +51,7 @@ extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(int memberIndex);
 struct Struct_ov002_0216acf0_2;
 extern "C" char* GetLastOpenedTextWindow_0205d888(Struct_ov002_0216acf0_2*);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char*, int);
-extern "C" int func_ov002_02157108(void*, int);
+extern "C" int CountItemsInHolder_ov002_02157108(void*, int);
 struct Struct_ov002_02164748_2;
 extern "C" void SetCursorTextWindow_0205dee8(Struct_ov002_02164748_2*, int);
 struct Struct_ov002_02155960_2;
@@ -59,7 +59,7 @@ extern "C" void SetTextWindowPalette_0205deb4(Struct_ov002_02155960_2*, int, int
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char* menu);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(char* panel);
 extern "C" void SetCursorIndex_0205d7a0(char* windowManager, int index);
-extern "C" void func_ov002_0215c988(char* arg0, void* arg1, int arg2);
+extern "C" void BuildItemListWindowText_ov002_0215c988(char* arg0, void* arg1, int arg2);
 struct Struct_ov002_0215bba8_3;
 #if defined(jpn)
 extern "C" void SetTextWindowText_0205d5d0(Struct_ov002_0215bba8_3*, int, int, int);
@@ -359,7 +359,7 @@ extern "C" ARM void func_ov002_0216acf0(char* arg0) {
             S32(RG(0x1bc0, 0x1a88)) = 1;
             if (S32(RG(0x1bb8, 0x1a80)) == 5) {
                 if (U8(RG(0x2478, 0x22a8)) != 0) {
-                    int var29 = func_ov002_02157108(arg0, S8(RG(0x1c20, 0x1ae8)));
+                    int var29 = CountItemsInHolder_ov002_02157108(arg0, S8(RG(0x1c20, 0x1ae8)));
                     if (var29 == 0) {
                         S16(RG(0x1c22, 0x1aea)) = -1;
                         S16(RG(0x1be8, 0x1ab0)) = -1;
@@ -378,7 +378,7 @@ extern "C" ARM void func_ov002_0216acf0(char* arg0) {
                         SetCursorIndex_0205d7a0(arg0 + RG(0x2c8 + 0xc00, 0xe20), S16(RG(0x1be8, 0x1ab0)));
                     }
                     memset(*(void**)(arg0 + RG(0x1bd0, 0x1a98)), 0, RG(0x960, 0x800));
-                    func_ov002_0215c988(arg0, *(void**)(arg0 + RG(0x1bd0, 0x1a98)), 0);
+                    BuildItemListWindowText_ov002_0215c988(arg0, *(void**)(arg0 + RG(0x1bd0, 0x1a98)), 0);
                     SetTextWindowText_0205d5d0((Struct_ov002_0215bba8_3*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), (unsigned char)S32(RG(0x1bb8, 0x1a80)), (int)(*(void**)(arg0 + RG(0x1bd0, 0x1a98))), 1 TAE_LAST(0));
                     U8(RG(0x2478, 0x22a8)) = 0;
                 }
@@ -501,7 +501,7 @@ extern "C" ARM void func_ov002_0216acf0(char* arg0) {
         }
         if (S32(RG(0x1bb8, 0x1a80)) == 5) {
             if (U8(RG(0x2478, 0x22a8)) != 0) {
-                int var35 = func_ov002_02157108(arg0, S8(RG(0x1c20, 0x1ae8)));
+                int var35 = CountItemsInHolder_ov002_02157108(arg0, S8(RG(0x1c20, 0x1ae8)));
                 if (var35 == 0) {
                     S16(RG(0x1c22, 0x1aea)) = -1;
                     S16(RG(0x1be8, 0x1ab0)) = -1;
@@ -520,7 +520,7 @@ extern "C" ARM void func_ov002_0216acf0(char* arg0) {
                     SetCursorIndex_0205d7a0(arg0 + RG(0x2c8 + 0xc00, 0xe20), S16(RG(0x1be8, 0x1ab0)));
                 }
                 memset(*(void**)(arg0 + RG(0x1bd0, 0x1a98)), 0, RG(0x960, 0x800));
-                func_ov002_0215c988(arg0, *(void**)(arg0 + RG(0x1bd0, 0x1a98)), 0);
+                BuildItemListWindowText_ov002_0215c988(arg0, *(void**)(arg0 + RG(0x1bd0, 0x1a98)), 0);
                 SetTextWindowText_0205d5d0((Struct_ov002_0215bba8_3*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), (unsigned char)S32(RG(0x1bb8, 0x1a80)), (int)(*(void**)(arg0 + RG(0x1bd0, 0x1a98))), 1 TAE_LAST(0));
                 U8(RG(0x2478, 0x22a8)) = 0;
             }

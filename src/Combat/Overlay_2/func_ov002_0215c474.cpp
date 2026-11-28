@@ -12,8 +12,8 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov002_0215c474
-extern "C" ARM void func_ov002_0215c474(char* arg0) {
+// USA: OpenItemCategoryWindow_ov002_0215c474
+extern "C" ARM void OpenItemCategoryWindow_ov002_0215c474(char* arg0) {
     short var0 = 0;
     short var1 = 0;
     short var2 = 1;

@@ -22,8 +22,8 @@ extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8* 
 struct Struct_ov002_0215c614 { char unknown_0_[RG(0xbd0, 0xa98)]; void* unknown_bd0_; };
 struct Struct_ov002_0215c614_2 { char unknown_0_[RG(0xbb8, 0xa80)]; int unknown_bb8_; };
 
-// USA: func_ov002_0215c614
-extern "C" ARM void func_ov002_0215c614(char* arg0) {
+// USA: OpenEverydayItemsWindow_ov002_0215c614
+extern "C" ARM void OpenEverydayItemsWindow_ov002_0215c614(char* arg0) {
     short var0 = 0, var1 = 0, var2 = 1, var3 = 1;
     func_ov002_02157030(arg0, 3, &var0, &var1, &var2, &var3);
     var1 = var1 + 3;

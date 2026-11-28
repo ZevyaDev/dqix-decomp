@@ -39,12 +39,12 @@ extern "C" char gSoundEffectManager_02108760;
 
 #define OBJ (arg0 + 0x2c8 + 0xc00)
 
-// USA: func_ov002_02165764
+// USA: UpdateActionListWindow_ov002_02165764
 #if defined(jpn)
 #undef OBJ
 #define OBJ (arg0 + 0xe20)
 
-extern "C" ARM void func_ov002_02165764(char *arg0) {
+extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     if (var0 == 0) {
         *(short *) (arg0 + 0x1ac2) = 0;
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
     }
 }
 #else
-extern "C" ARM void func_ov002_02165764(char *arg0) {
+extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     int var8 = *(int *) (arg0 + 0x1bc0);
     if (var8 == 0) {
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8 *) OBJ, 0, 0x29);
