@@ -33,7 +33,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
 extern "C" char *func_0205ec34(void);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
-extern "C" void OpenMainMenuWindow_ov002_0215c0f8(void *arg0);
+extern "C" void OpenMainMenuWindow_ov002_0215c0f8(void *menu);
 extern "C" void func_ov002_02161a8c(int arg0);
 extern "C" void func_ov017_021c05f4(int arg0, int arg1, int arg2, int arg3);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(void *panel);

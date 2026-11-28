@@ -23,7 +23,7 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
-extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *arg0, int windowId, int page, int pageCount);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);

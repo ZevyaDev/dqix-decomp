@@ -3,7 +3,7 @@
 extern "C" int func_ov002_0215a8cc(char* arg0);
 extern "C" void func_ov002_0215bf34(char* arg0);
 extern "C" void func_ov002_0215c028(char* arg0);
-extern "C" void OpenMainMenuWindow_ov002_0215c0f8(unsigned char* arg0);
+extern "C" void OpenMainMenuWindow_ov002_0215c0f8(unsigned char* menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char* menu);
 extern "C" void func_ov002_0215f3a0(char* arg0);
 

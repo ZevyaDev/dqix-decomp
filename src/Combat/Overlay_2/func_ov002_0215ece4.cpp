@@ -2,7 +2,7 @@
 
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char* arg0, int windowId, int page, int pageCount);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char* menu, int windowId, int page, int pageCount);
 
 // USA: AppendActionListEntries_ov002_0215ece4
 extern "C" ARM void AppendActionListEntries_ov002_0215ece4(void* arg0, char* arg1, int arg2, int arg3, int arg4) {

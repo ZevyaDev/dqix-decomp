@@ -59,7 +59,7 @@ extern "C" void func_ov002_0215bf34(char *arg0);
 extern "C" void func_ov002_0215c028(char *arg0);
 extern "C" void func_ov002_0215bba8(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void OpenMainMenuWindow_ov002_0215c0f8(char *arg0);
+extern "C" void OpenMainMenuWindow_ov002_0215c0f8(char *menu);
 extern "C" void func_ov002_0215a938(char *arg0);
 
 struct Struct_ov002_0215624c_12 {

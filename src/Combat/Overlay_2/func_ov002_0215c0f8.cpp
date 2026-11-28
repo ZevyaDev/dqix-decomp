@@ -14,12 +14,12 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2,
 #endif
 
 // USA: OpenMainMenuWindow_ov002_0215c0f8
-extern "C" ARM void OpenMainMenuWindow_ov002_0215c0f8(unsigned char* arg0) {
-    SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + Enum_ov002_0215c0f8_3000)) & 0xff, 1, 1);
+extern "C" ARM void OpenMainMenuWindow_ov002_0215c0f8(unsigned char* menu) {
+    SetNextTextWindow_ov002_0215be00(menu, (*(int*)(menu + 0x1000 + Enum_ov002_0215c0f8_3000)) & 0xff, 1, 1);
 
-    memset(*(void**)(arg0 + 0x1000 + Enum_ov002_0215c0f8_3024), 0, Enum_ov002_0215c0f8_2400);
+    memset(*(void**)(menu + 0x1000 + Enum_ov002_0215c0f8_3024), 0, Enum_ov002_0215c0f8_2400);
 
-    BuildMainMenuWindowText_ov002_0215c178(arg0, (char*)*(void**)(arg0 + 0x1000 + Enum_ov002_0215c0f8_3024), 0);
+    BuildMainMenuWindowText_ov002_0215c178(menu, (char*)*(void**)(menu + 0x1000 + Enum_ov002_0215c0f8_3024), 0);
 
-    OpenTextWindow_0205d304(arg0 + Enum_ov002_0215c0f8_3784, *(int*)(arg0 + 0x1000 + Enum_ov002_0215c0f8_3024), 0, 1, 0, 1, 0 FINAL_ARG_0215c0f8);
+    OpenTextWindow_0205d304(menu + Enum_ov002_0215c0f8_3784, *(int*)(menu + 0x1000 + Enum_ov002_0215c0f8_3024), 0, 1, 0, 1, 0 FINAL_ARG_0215c0f8);
 }

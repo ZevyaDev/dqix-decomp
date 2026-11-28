@@ -21,18 +21,18 @@ extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const cha
 extern "C" void AppendText_02042058(char *buffer, const char *text);
 
 // USA: BuildItemCategoryWindowText_ov002_0215c52c
-extern "C" ARM void BuildItemCategoryWindowText_ov002_0215c52c(unsigned char *arg0, char *buffer, int hasFrame) {
+extern "C" ARM void BuildItemCategoryWindowText_ov002_0215c52c(unsigned char *menu, char *buffer, int hasFrame) {
     if (buffer == 0) return;
     short stringId = 0x3ea;
     int entryCount     = 3;
-    short cursorIndex   = *(short *) (arg0 + RG(0x1be4, 0x1aac));
+    short cursorIndex   = *(short *) (menu + RG(0x1be4, 0x1aac));
     if (GetTreasureMapCount_02011804(GameState::GetInstance()) == 0) entryCount = 2;
     if (hasFrame) AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(buffer, cursorIndex);
     func_02041fac(
-        buffer, (int) ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(1000), 0x18);
+        buffer, (int) ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(1000), 0x18);
     for (int i = 0; i < entryCount; i++) {
-        AppendMenuEntry_02041b70(buffer, i, ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(stringId++));
-        if (i != entryCount - 1) AppendText_02042058(buffer, *(const char **) (arg0 + RG(0x1bdc, 0x1aa4)));
+        AppendMenuEntry_02041b70(buffer, i, ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(stringId++));
+        if (i != entryCount - 1) AppendText_02042058(buffer, *(const char **) (menu + RG(0x1bdc, 0x1aa4)));
     }
 }

@@ -8,12 +8,12 @@ struct Struct_ov002_0215624c_11;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_11 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void SetTextWindowPalette_0205deb4(struct Struct_ov002_02155960_2 *windowManager, int windowId, int palette);
-extern "C" void OpenActionDescriptionWindow_ov002_0215ee04(char *arg0);
+extern "C" void OpenActionDescriptionWindow_ov002_0215ee04(char *menu);
 
 extern "C" void OpenMPRequiredWindow_ov002_0215ef60(void *arg0);
 extern "C" void func_ov002_02157030(void *arg0, int arg1, short *arg2, short *arg3, short *arg4, short *arg5);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void BuildActionListWindowText_ov002_0215ec4c(void *arg0, void *buffer, int hasFrame);
+extern "C" void BuildActionListWindowText_ov002_0215ec4c(void *menu, void *buffer, int hasFrame);
 #if defined(jpn)
 #define RG(u, j) (j)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);

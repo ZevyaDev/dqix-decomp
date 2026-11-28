@@ -43,7 +43,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *man
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
-extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *arg0, int windowId);
+extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState *gameState);
 extern "C" GameObject *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
 extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);

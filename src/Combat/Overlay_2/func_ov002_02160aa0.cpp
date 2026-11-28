@@ -23,7 +23,7 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_ov002_0215a9b4(void *arg0, short arg1);
 extern "C" int func_0206e3d4(int arg0, int arg1);
-extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *arg0, int windowId, int page, int pageCount);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" char *func_0205ec34(void);
 extern "C" char data_ov002_0216d2b4[];
 

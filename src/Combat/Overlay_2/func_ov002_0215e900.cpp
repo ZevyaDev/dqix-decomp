@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
-extern "C" void BuildPartyListWindowText_ov002_0215e9c4(void* arg0, void* buffer, int hasFrame);
+extern "C" void BuildPartyListWindowText_ov002_0215e9c4(void* menu, void* buffer, int hasFrame);
 #if defined(jpn)
 #define RG(u, j) (j)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);

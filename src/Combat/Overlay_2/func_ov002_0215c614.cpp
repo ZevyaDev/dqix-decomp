@@ -13,7 +13,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 #endif
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
-extern "C" void OpenItemListWindow_ov002_0215c8a4(void* arg0);
+extern "C" void OpenItemListWindow_ov002_0215c8a4(void* menu);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 struct TextWindowManager_0205dee8;

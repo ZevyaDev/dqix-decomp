@@ -20,29 +20,29 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
 
 // USA: BuildPartyListWindowText_ov002_0215e9c4
-extern "C" ARM void BuildPartyListWindowText_ov002_0215e9c4(unsigned char *arg0, char *buffer, int hasFrame) {
+extern "C" ARM void BuildPartyListWindowText_ov002_0215e9c4(unsigned char *menu, char *buffer, int hasFrame) {
     if (buffer == NULL) return;
 
     GameState *gameState = GameState::GetInstance();
-    int cursorIndex    = *(short *) (arg0 + RG(0x1bf8, 0x1ac0));
+    int cursorIndex    = *(short *) (menu + RG(0x1bf8, 0x1ac0));
 
     if (hasFrame) {
         AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    int title = ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(3));
+    int title = ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(3));
     func_02041fac(buffer, title, 0x16);
 
-    for (int i = 0; i < *(signed char *) (arg0 + RG(0x1c73, 0x1b37)); i++) {
-        GameObject *member = gameState->GetPartyMemberByIndex(((signed char *) (arg0 + RG(0x1c6e, 0x1b32)))[i]);
+    for (int i = 0; i < *(signed char *) (menu + RG(0x1c73, 0x1b37)); i++) {
+        GameObject *member = gameState->GetPartyMemberByIndex(((signed char *) (menu + RG(0x1c6e, 0x1b32)))[i]);
         if (member != NULL) {
-            int color = func_ov002_02159774(arg0, ((signed char *) (arg0 + RG(0x1c6e, 0x1b32)))[i], 0, 1, 1);
+            int color = func_ov002_02159774(menu, ((signed char *) (menu + RG(0x1c6e, 0x1b32)))[i], 0, 1, 1);
             AppendTextColorTag_02041e70(buffer, color);
             AppendMenuEntry_02041b70(buffer, i, *(const char **) ((char *) member + 0x134));
             AppendTextColorTag_02041e70(buffer, 0xf);
-            if (i != *(signed char *) (arg0 + RG(0x1c73, 0x1b37)) - 1) {
-                AppendText_02042058(buffer, *(const char **) (arg0 + RG(0x1000 + 0xbdc, 0x1000 + 0xaa4)));
+            if (i != *(signed char *) (menu + RG(0x1c73, 0x1b37)) - 1) {
+                AppendText_02042058(buffer, *(const char **) (menu + RG(0x1000 + 0xbdc, 0x1000 + 0xaa4)));
             }
         }
     }

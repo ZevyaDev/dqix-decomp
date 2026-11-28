@@ -10,7 +10,7 @@ struct SoundEffectManager_02108760;
 struct TimedMessageQueue_020d7aa0_2;
 
 extern "C" int func_ov002_0215edc8(unsigned char *arg0);
-extern "C" void func_ov002_02157174(char *arg0, int arg1);
+extern "C" void BuildMemberActionList_ov002_02157174(char *arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
@@ -33,10 +33,10 @@ extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 
 extern "C" char gSoundEffectManager_02108760;
 
-// USA: func_ov002_02165378
+// USA: UpdatePartyListWindow_ov002_02165378
 #if defined(jpn)
 extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
-extern "C" ARM void func_ov002_02165378(char *arg0) {
+extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     if (var0 == 0) {
         if (!func_ov002_0215edc8((unsigned char *) arg0)) {
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         }
         *(short *) (arg0 + 0x1aee) = -1;
         *(short *) (arg0 + 0x1ac0) = 0;
-        func_ov002_02157174(arg0, *(signed char *) (arg0 + *(short *) (arg0 + 0x1ac0) + 0x1b32));
+        BuildMemberActionList_ov002_02157174(arg0, *(signed char *) (arg0 + *(short *) (arg0 + 0x1ac0) + 0x1b32));
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0xe20), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
         OpenPartyListWindow_ov002_0215e900(arg0);
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xe20));
     *(unsigned char *) (arg0 + 0x1ae8) = *(signed char *) (arg0 + *(short *) (arg0 + 0x1ac0) + 0x1b32);
     if (var3 != *(short *) (arg0 + 0x1ac0)) {
-        func_ov002_02157174(arg0, *(signed char *) (arg0 + 0x1ae8));
+        BuildMemberActionList_ov002_02157174(arg0, *(signed char *) (arg0 + 0x1ae8));
         memset(*(void **) (arg0 + 0x1a98), 0, 0x800);
         AppendActionListEntries_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1a98), *(signed char *) (arg0 + 0x1ae8), 0, 8);
         int var4 = 0;
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
     }
 }
 #else
-extern "C" ARM void func_ov002_02165378(char *arg0) {
+extern "C" ARM void UpdatePartyListWindow_ov002_02165378(char *arg0) {
     int var9 = *(int *) (arg0 + 0x1bc0);
     if (var9 == 0) {
         if (!func_ov002_0215edc8((unsigned char *) arg0)) {
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         }
         *(short *) (arg0 + 0x1c26) = -1;
         *(short *) (arg0 + 0x1bf8) = 0;
-        func_ov002_02157174(arg0, *(signed char *) (arg0 + *(short *) (arg0 + 0x1bf8) + 0x1c6e));
+        BuildMemberActionList_ov002_02157174(arg0, *(signed char *) (arg0 + *(short *) (arg0 + 0x1bf8) + 0x1c6e));
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0x2c8 + 0xc00), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
         OpenPartyListWindow_ov002_0215e900(arg0);
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov002_02165378(char *arg0) {
         GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0x2c8 + 0xc00));
     *(unsigned char *) (arg0 + 0x1c20) = *(signed char *) (arg0 + *(short *) (arg0 + 0x1bf8) + 0x1c6e);
     if (var12 != *(short *) (arg0 + 0x1bf8)) {
-        func_ov002_02157174(arg0, *(signed char *) (arg0 + 0x1c20));
+        BuildMemberActionList_ov002_02157174(arg0, *(signed char *) (arg0 + 0x1c20));
         memset(*(void **) (arg0 + 0x1bd0), 0, 0x960);
         AppendActionListEntries_ov002_0215ece4(arg0, *(char **) (arg0 + 0x1bd0), *(signed char *) (arg0 + 0x1c20), 0, 8);
         int var13 = 0;

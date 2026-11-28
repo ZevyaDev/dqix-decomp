@@ -32,7 +32,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *man
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
 extern "C" void func_ov002_02157d40(char *arg0);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *arg0, int windowId);
+extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int func_ov002_0215b7d0(char* arg0);
 
 extern "C" char gSoundEffectManager_02108760;
