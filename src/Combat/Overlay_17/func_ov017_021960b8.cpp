@@ -32,7 +32,7 @@ struct Struct_ov017_021960b8 {
     char unknown_8_[Enum_ov017_021960b8_13912 - 0x8];
     unsigned char unknown_3658_;
     char unknown_3659_[Enum_ov017_021960b8_14076 - (Enum_ov017_021960b8_13912 + 1)];
-    QueueNode_02015438** unknown_36fc_;
+    QueueNode_02015438** taskQueue_36fc_;
     char unknown_3700_[Enum_ov017_021960b8_17192 - (Enum_ov017_021960b8_14076 + 4)];
     unsigned char* unknown_4328_;
 };
@@ -67,55 +67,55 @@ extern int data_ov017_021d834c;
 extern int data_ov017_021d8348;
 extern int data_ov017_021d8350;
 
-// USA: func_ov017_021960b8
-extern "C" ARM void func_ov017_021960b8(Struct_ov017_021960b8* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov003_02174114* var1 = GetMessageWindow_020421a0();
-    Struct_020707c8* var2 = (Struct_020707c8*)GetColorFade_020704fc();
-    GameObject* var3 = var0->GetUnknownGameObject();
-    var0->GetTickCount();
+// USA: DrawField2D_ov017_021960b8
+extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov003_02174114* messageWindow = GetMessageWindow_020421a0();
+    Struct_020707c8* colorFade = (Struct_020707c8*)GetColorFade_020704fc();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    gameState->GetTickCount();
 
-    Vector3fix var4 = data_ov017_021d6408;
-    Vector3fix var5;
-    __clear(&var5, sizeof(var5));
-    Vector3fix var6 = data_ov017_021d6414;
+    Vector3fix targetPosition = data_ov017_021d6408;
+    Vector3fix eyePosition;
+    __clear(&eyePosition, sizeof(eyePosition));
+    Vector3fix upDirection = data_ov017_021d6414;
 
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
     *(volatile unsigned int*)0x04000440 = 0;
-    WriteAndLoadViewMatrix_020c57d4((int)&var5, (int)&var6, (int)&var4, 1, NULL);
+    WriteAndLoadViewMatrix_020c57d4((int)&eyePosition, (int)&upDirection, (int)&targetPosition, 1, NULL);
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, NULL);
     *(volatile unsigned int*)0x04000440 = 2;
-    DrawTaskQueue2D_ov017_021a3b30((int)arg0->unknown_36fc_);
+    DrawTaskQueue2D_ov017_021a3b30((int)resources->taskQueue_36fc_);
 
-    if (var2->unknown_0_ != 0) {
-        UpdateColorFade_020707c8(var2);
+    if (colorFade->unknown_0_ != 0) {
+        UpdateColorFade_020707c8(colorFade);
     }
 
-    if (GetQueueHeadType_02046b24(arg0->unknown_36fc_) != 2 &&
-        GetQueueHeadType_02046b24(arg0->unknown_36fc_) != 3 &&
-        GetQueueHeadType_02046b24(arg0->unknown_36fc_) != 10) {
-        if ((var1->unknown_998_ != 0 || var1->unknown_19cb_ != 0) &&
-            TestFlags04((GameResources*)(arg0->unknown_0_), 0x8000) == 0) {
-            DrawMessageWindow_020444e0((MessageWindow_020444e0*)var1);
+    if (GetQueueHeadType_02046b24(resources->taskQueue_36fc_) != 2 &&
+        GetQueueHeadType_02046b24(resources->taskQueue_36fc_) != 3 &&
+        GetQueueHeadType_02046b24(resources->taskQueue_36fc_) != 10) {
+        if ((messageWindow->unknown_998_ != 0 || messageWindow->unknown_19cb_ != 0) &&
+            TestFlags04((GameResources*)(resources->unknown_0_), 0x8000) == 0) {
+            DrawMessageWindow_020444e0((MessageWindow_020444e0*)messageWindow);
         }
-        func_ov017_0219ad84(arg0);
-        if (TestFlags04((GameResources*)(arg0->unknown_0_), 4) == 0) {
-            for (int var7 = 0; var7 < 4; var7++) {
-                GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var0, var7);
-                if (var8 != NULL && var8->obj3D_.GetFlag(1) == 0) {
-                    func_0205337c(var8);
+        func_ov017_0219ad84(resources);
+        if (TestFlags04((GameResources*)(resources->unknown_0_), 4) == 0) {
+            for (int i = 0; i < 4; i++) {
+                GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+                if (member != NULL && member->obj3D_.GetFlag(1) == 0) {
+                    func_0205337c(member);
                 }
             }
         }
     }
 
-    if (TestFlags04((GameResources*)(arg0->unknown_0_), 0x800) == 0) {
+    if (TestFlags04((GameResources*)(resources->unknown_0_), 0x800) == 0) {
         LightingManager::GetInstance()->DrawBackgroundGradient();
     }
 
-    if (TestFlags04((GameResources*)(arg0->unknown_0_), 0x80) == 0 && arg0->unknown_3658_ == 0 && var3 != NULL &&
-        (IsControllable_02039820(var3) != 0 || IsOnLadder_02039d7c((char*)var3) != 0)) {
+    if (TestFlags04((GameResources*)(resources->unknown_0_), 0x80) == 0 && resources->unknown_3658_ == 0 && currentLeader != NULL &&
+        (IsControllable_02039820(currentLeader) != 0 || IsOnLadder_02039d7c((char*)currentLeader) != 0)) {
         if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) {
             if (data_ov017_021d8340 == 0) {
                 data_ov017_021d8340 = 1;
@@ -125,11 +125,11 @@ extern "C" ARM void func_ov017_021960b8(Struct_ov017_021960b8* arg0) {
         } else {
             data_ov017_021d8340 = 0;
         }
-        func_02096824(arg0->unknown_4328_);
+        func_02096824(resources->unknown_4328_);
     }
 
     func_02093f68((char*)GetNoticeQueue_020936f8());
     if (((AtmosphericEffectSet*)((char*)GetZone3D_02012fe4() + Enum_ov017_021960b8_244))->Draw()) {
-        UpdateGameStateCamera_ov017_021959ec(arg0);
+        UpdateGameStateCamera_ov017_021959ec(resources);
     }
 }
