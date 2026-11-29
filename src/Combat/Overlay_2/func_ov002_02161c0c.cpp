@@ -19,8 +19,8 @@ extern "C" int func_02041bac(char *arg0, int arg1, int arg2, int arg3, int arg4,
 extern "C" int AppendHorizontalLineTag_02041cc0(char *arg0, int arg1);
 extern "C" void *__clear(void *arg0, int arg1);
 
-// JPN: func_ov002_02161c0c
-extern "C" ARM void func_ov002_02161c0c(unsigned char *arg0, char *arg1, int arg2) {
+// JPN: BuildVolumeSettingsWindowText_ov002_02160ce8
+extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *arg0, char *arg1, int arg2) {
     unsigned char *var0[3];
     short var1;
     int var8;
