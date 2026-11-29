@@ -7,7 +7,7 @@ struct ScriptValue_ov001_0216089c { int type_0_; int* pVariable_4_; };
 
 extern "C" ARM int GetScriptValueAsInt_ov017_021d60f4(ScriptValue_ov001_0215f344* value);
 extern "C" ARM void SetScriptRefInt_ov017_021d6134(ScriptValue_ov001_0216089c* value, int number);
-extern "C" GameObject* func_ov023_021e8f28(int arg0);
+extern "C" GameObject* GetScriptPartyMember_ov023_021e8f28(int memberRef);
 
 struct Struct_ov023_021e94cc {
     ScriptValue_ov001_0215f344 unknown_0_; // offset 0
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov023_021e94cc(Struct_ov023_021e94cc* arg0) {
 #endif
     GameState::GetInstance();
     int var0 = GetScriptValueAsInt_ov017_021d60f4(&arg0->unknown_0_);
-    GameObject* var1 = func_ov023_021e8f28(var0);
+    GameObject* var1 = GetScriptPartyMember_ov023_021e8f28(var0);
     if (var1 == 0) {
         return 0;
     }

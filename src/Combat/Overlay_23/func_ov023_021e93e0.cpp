@@ -12,10 +12,10 @@ struct Struct_0209cf44 {
 
 struct Struct_ov023_021e93e0 {
     char unknown_0_[0x464];
-    unsigned char unknown_464_[32];
+    unsigned char skillPoints_464_[32];
     char unknown_484_[4];
     short unknown_488_[10];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 
 struct Struct_ov023_021e93e0_2 {
@@ -24,19 +24,19 @@ struct Struct_ov023_021e93e0_2 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov023_021e93e0* unknown_150_;
+    Struct_ov023_021e93e0* pPartyMemberData_150_;
 };
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_0209cf44* value);
-extern "C" GameObject* func_ov023_021e8f28(int arg0);
+extern "C" GameObject* GetScriptPartyMember_ov023_021e8f28(int memberRef);
 extern "C" void SetScriptRefInt_ov017_021d6134(Struct_0209cf44* value, int number);
 
-extern "C" ARM int func_ov023_021e93e0(void* arg0) {
-    Struct_0209cf44* var0 = (Struct_0209cf44*)arg0;
+extern "C" ARM int SetScriptRefToMemberGender_ov023_021e93e0(void* params) {
+    Struct_0209cf44* values = (Struct_0209cf44*)params;
     GameState::GetInstance();
-    GameObject* var1 = func_ov023_021e8f28(GetScriptValueAsInt_ov017_021d60f4(&var0[0]));
-    if (var1 == NULL) return 0;
-    Struct_ov023_021e93e0* var2 = ((Struct_ov023_021e93e0_2*)var1)->unknown_150_;
-    SetScriptRefInt_ov017_021d6134(&var0[1], var2->unknown_49c_0_);
+    GameObject* member = GetScriptPartyMember_ov023_021e8f28(GetScriptValueAsInt_ov017_021d60f4(&values[0]));
+    if (member == NULL) return 0;
+    Struct_ov023_021e93e0* memberData = ((Struct_ov023_021e93e0_2*)member)->pPartyMemberData_150_;
+    SetScriptRefInt_ov017_021d6134(&values[1], memberData->gender_49c_0_);
     return 1;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" GameObject* func_ov023_021e8f28(int arg0);
+extern "C" GameObject* GetScriptPartyMember_ov023_021e8f28(int memberRef);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" void SetScriptRefInt_ov017_021d6134(void* value, int number);
 
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov023_021e9424(char* arg0, int arg1) {
     GameState::GetInstance();
     int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     arg0 += 8;
-    GameObject* var1 = func_ov023_021e8f28(var0);
+    GameObject* var1 = GetScriptPartyMember_ov023_021e8f28(var0);
     if (!var1) return 0;
 
     int var2 = 1;
