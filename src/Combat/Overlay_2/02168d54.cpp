@@ -43,7 +43,7 @@ int IsSubBrightnessTransitionActive(GameResources* resources);
 extern "C" int func_ov013_021870f0(char* arg0);
 extern "C" void func_ov013_02184360(char* arg0, int arg1);
 extern "C" void func_ov013_02184cf0(char* arg0, SafeAllocator* arg1);
-extern "C" int func_ov002_021574d4(void* arg0, int arg1);
+extern "C" int GetMemberListEntry_ov002_021574d4(void* menu, int listIndex);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void func_ov013_02184b4c(char* arg0, GameObject* arg1);
 extern "C" void func_ov002_02168354(char* arg0);
@@ -75,7 +75,7 @@ extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov002_0215a938(char* arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char* menu);
 extern "C" void SetNextTextWindowBGLayer_0205de24(Struct_ov002_0215624c_11* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
-extern "C" void func_ov002_02160274(char* arg0);
+extern "C" void OpenSkillPointsWindows_ov002_02160274(char* menu);
 
 extern char data_ov002_0216d350;
 extern char data_ov002_0216d368;
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov002_02168d54(char* arg0) {
             func_ov013_02184cf0(arg0 + REGION_VALUE(0x1c20, 0x1d70), (SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)));
             *(int*)(arg0 + REGION_VALUE(0x1c38, 0x1d88)) = *(int*)(arg0 + REGION_VALUE(0x19c0, 0x1a68));
             *(short*)(arg0 + REGION_VALUE(0x1c3c, 0x1d8c)) = 0;
-            GameObject* var5 = GetPartyMemberBaseByIndex_0200ff1c(var0, func_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08))));
+            GameObject* var5 = GetPartyMemberBaseByIndex_0200ff1c(var0, GetMemberListEntry_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08))));
             if (var5) {
                 func_ov013_02184b4c(arg0 + REGION_VALUE(0x1c20, 0x1d70), var5);
             }
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov002_02168d54(char* arg0) {
         func_ov002_02168354(arg0);
 #if !defined(jpn)
         int var6 = *(int*)(arg0 + 0x23cc);
-        int var7 = func_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08)));
+        int var7 = GetMemberListEntry_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08)));
         func_ov013_0218782c(arg0 + REGION_VALUE(0x1bc8, 0x1d04), (signed char)var7, (unsigned char)var6);
         func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
@@ -283,6 +283,6 @@ extern "C" ARM void func_ov002_02168d54(char* arg0) {
         *(int*)(arg0 + REGION_VALUE(0x1a80, 0x1bb8)) = REGION_VALUE(0x20, 0x1f);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
         SetNextTextWindowBGLayer_0205de24((Struct_ov002_0215624c_11*)(arg0 + REGION_VALUE(0xe20, 0xec8)), 0, 2);
-        func_ov002_02160274(arg0);
+        OpenSkillPointsWindows_ov002_02160274(arg0);
     }
 }

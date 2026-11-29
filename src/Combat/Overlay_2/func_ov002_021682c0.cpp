@@ -6,7 +6,7 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 struct Struct_ov002_021682c0;
 struct SafeAllocator;
 extern "C" void func_ov013_02186e74(Struct_ov002_021682c0*, SafeAllocator*);
-extern "C" int func_ov002_021574d4(void*, int);
+extern "C" int GetMemberListEntry_ov002_021574d4(void*, int);
 extern "C" void func_ov002_0215a878(char*);
 extern "C" void func_ov002_0215b428(unsigned char*);
 #if defined(jpn)
@@ -29,6 +29,6 @@ extern "C" ARM void func_ov002_021682c0(char* arg0) {
     ((SafeAllocator*)(arg0 + RG(0x850, 0x7b4)))->Reset();
     func_ov013_02186eec(arg0 + RG(0x1d04, 0x1bc8), 1);
     func_ov013_02186e74((Struct_ov002_021682c0*)(arg0 + RG(0x1d04, 0x1bc8)), (SafeAllocator*)(arg0 + RG(0x850, 0x7b4)));
-    *(unsigned char*)(arg0 + RG(0x1d6b, 0x1c1b)) = func_ov002_021574d4(arg0, *(short*)(arg0 + RG(0x1c08, 0x1ad0)));
+    *(unsigned char*)(arg0 + RG(0x1d6b, 0x1c1b)) = GetMemberListEntry_ov002_021574d4(arg0, *(short*)(arg0 + RG(0x1c08, 0x1ad0)));
     (*(int*)(arg0 + RG(0x1bc0, 0x1a88)))++;
 }

@@ -16,7 +16,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
 extern "C" void *FindNounInTable_020e5294(void *nounTable, int nounId);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" void func_020466c8(struct Struct_020466c8 *arg0, int arg1);
-extern "C" int func_ov002_021574d4(void *arg0, int arg1);
+extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void *FindSkillEntry_0209a594(void *table, int skillEntryId);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void ExpandInflectionTags_020e4864(void *text, void *buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov002_021685bc(unsigned char *arg0) {
                                             (*(short **) (arg0 + 0x2000 + 0x284))[*(arg0 + 0x2000 + 0x288)]);
         if (var1 != NULL) {
             GameState *var2  = GameState::GetInstance();
-            int var3         = func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1a00 + 0xd0));
+            int var3         = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1a00 + 0xd0));
             GameObject *var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, var3);
             if (var4 != NULL) {
                 unsigned char *var7 = (unsigned char *) GetMessageWindow_020421a0();
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov002_021685bc(unsigned char *arg0) {
         }
         if (var1 != NULL) {
             GameState *var2 = GameState::GetInstance();
-            int var3        = func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1c00 + 8));
+            int var3        = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1c00 + 8));
             GameObject *var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, var3);
             if (var4 != NULL) {
                 char var5[0xc];

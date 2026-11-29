@@ -2,10 +2,10 @@
 #include "std_library_functions.h"
 #include <globaldefs.h>
 
-extern "C" void func_ov002_02157480(void *arg0, int *arg1);
+extern "C" void GetMemberList_ov002_02157480(void *menu, int *memberList);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void func_ov002_021605d4(void *arg0, void *arg1, int arg2);
-extern "C" void func_ov002_0216049c(void *arg0, void *arg1, int arg2);
+extern "C" void BuildSkillPointsRemainingWindowText_ov002_021605d4(void *menu, void *buffer, int arg2);
+extern "C" void BuildSkillPointsMemberListWindowText_ov002_0216049c(void *menu, void *buffer, int hasFrame);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
@@ -47,59 +47,59 @@ static inline void inline_ov002_02160274_2(struct Struct_ov002_02155960_4 *arg0,
     arg0->unknown_ae_ = arg2;
 }
 
-// USA: func_ov002_02160274
-extern "C" ARM void func_ov002_02160274(char *arg0) {
-    int var0[4];
-    GameState *var1 = GameState::GetInstance();
-    func_ov002_02157480(arg0, var0);
-    int var2 = 0;
-    for (int var3 = 0; var3 < 4; var3++) {
-        if (inline_ov002_02160274(var0[var3]) && GetPartyMemberBaseByIndex_0200ff1c(var1, var0[var3]) != NULL) {
-            var2++;
+// USA: OpenSkillPointsWindows_ov002_02160274
+extern "C" ARM void OpenSkillPointsWindows_ov002_02160274(char *menu) {
+    int memberList[4];
+    GameState *gameState = GameState::GetInstance();
+    GetMemberList_ov002_02157480(menu, memberList);
+    int memberCount = 0;
+    for (int i = 0; i < 4; i++) {
+        if (inline_ov002_02160274(memberList[i]) && GetPartyMemberBaseByIndex_0200ff1c(gameState, memberList[i]) != NULL) {
+            memberCount++;
         }
     }
-    int var4 = var2 * 2;
-    if (var2 == 1) var4++;
+    int var4 = memberCount * 2;
+    if (memberCount == 1) var4++;
 #if defined(jpn)
-    SetNextTextWindow_ov002_0215be00(arg0, 0x21, 0x10, (short) (var4 + 10));
-    memset(*(char **) (arg0 + 0x1000 + 0xa98), 0, 0x800);
-    func_ov002_021605d4(arg0, *(char **) (arg0 + 0x1000 + 0xa98), 0);
-    OpenTextWindow_0205d304(arg0 + 0xe20, *(char **) (arg0 + 0x1000 + 0xa98), 0, 0, 0, 1, 0);
+    SetNextTextWindow_ov002_0215be00(menu, 0x21, 0x10, (short) (var4 + 10));
+    memset(*(char **) (menu + 0x1000 + 0xa98), 0, 0x800);
+    BuildSkillPointsRemainingWindowText_ov002_021605d4(menu, *(char **) (menu + 0x1000 + 0xa98), 0);
+    OpenTextWindow_0205d304(menu + 0xe20, *(char **) (menu + 0x1000 + 0xa98), 0, 0, 0, 1, 0);
 
-    SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + 0xe20), 0, 2);
-    SetNextTextWindow_ov002_0215be00(arg0, *(int *) (arg0 + 0x1000 + 0xa80) & 0xff, 0x10, 8);
-    memset(*(char **) (arg0 + 0x1000 + 0xa98), 0, 0x800);
-    func_ov002_0216049c(arg0, *(char **) (arg0 + 0x1000 + 0xa98), 0);
-    OpenTextWindow_0205d304(arg0 + 0xe20, *(char **) (arg0 + 0x1000 + 0xa98), 0, 1, 0, 1, 0);
+    SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + 0xe20), 0, 2);
+    SetNextTextWindow_ov002_0215be00(menu, *(int *) (menu + 0x1000 + 0xa80) & 0xff, 0x10, 8);
+    memset(*(char **) (menu + 0x1000 + 0xa98), 0, 0x800);
+    BuildSkillPointsMemberListWindowText_ov002_0216049c(menu, *(char **) (menu + 0x1000 + 0xa98), 0);
+    OpenTextWindow_0205d304(menu + 0xe20, *(char **) (menu + 0x1000 + 0xa98), 0, 1, 0, 1, 0);
 
-    SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (arg0 + 0xe20), 0x21, 0);
-    SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) (arg0 + 0xe20), 0, 0x2c);
+    SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (menu + 0xe20), 0x21, 0);
+    SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) (menu + 0xe20), 0, 0x2c);
 #else
-    SetNextTextWindow_ov002_0215be00(arg0, 0x20, 0x10, (short) (var4 + 10));
-    memset(((struct Struct_ov002_02160274 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0x960);
-    func_ov002_021605d4(arg0, ((struct Struct_ov002_02160274 *) (arg0 + 0x1000))->unknown_bd0_, 0);
-    OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_02160274 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0, 0);
+    SetNextTextWindow_ov002_0215be00(menu, 0x20, 0x10, (short) (var4 + 10));
+    memset(((struct Struct_ov002_02160274 *) (menu + 0x1000))->unknown_bd0_, 0, 0x960);
+    BuildSkillPointsRemainingWindowText_ov002_021605d4(menu, ((struct Struct_ov002_02160274 *) (menu + 0x1000))->unknown_bd0_, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_02160274 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0, 0);
 
-    SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + 0xec8), 0, 2);
-    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02160274_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, 0x10, 8);
-    memset(((struct Struct_ov002_02160274 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0x960);
-    func_ov002_0216049c(arg0, ((struct Struct_ov002_02160274 *) (arg0 + 0x1000))->unknown_bd0_, 0);
-    OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_02160274 *) (arg0 + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0, 0);
+    SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + 0xec8), 0, 2);
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160274_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff, 0x10, 8);
+    memset(((struct Struct_ov002_02160274 *) (menu + 0x1000))->unknown_bd0_, 0, 0x960);
+    BuildSkillPointsMemberListWindowText_ov002_0216049c(menu, ((struct Struct_ov002_02160274 *) (menu + 0x1000))->unknown_bd0_, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_02160274 *) (menu + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0, 0);
 
-    SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (arg0 + 0xec8), 0x20, 0);
-    SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) (arg0 + 0xec8), 0, 0x29);
-    struct Struct_ov002_02155960_4 *var5 =
-        FindTextWindow_0205d81c((struct Struct_ov002_02155960_2 *) (arg0 + 0xec8), 0x15);
-    if (var5 != NULL) {
-        int var6 = var5->unknown_ac_ + var5->unknown_a8_;
-        for (int var7 = 0; var7 < 2; var7++) {
-            struct Struct_ov002_02155960_4 *var8 = FindTextWindow_0205d81c(
-                (struct Struct_ov002_02155960_2 *) (arg0 + 0x2c8 + 0xc00), data_ov002_0216c9f9[var7]);
-            if (var8 != NULL) {
-                inline_ov002_02160274_2(var8, var6, var8->unknown_ae_);
+    SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (menu + 0xec8), 0x20, 0);
+    SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) (menu + 0xec8), 0, 0x29);
+    struct Struct_ov002_02155960_4 *miscWindow =
+        FindTextWindow_0205d81c((struct Struct_ov002_02155960_2 *) (menu + 0xec8), 0x15);
+    if (miscWindow != NULL) {
+        int x = miscWindow->unknown_ac_ + miscWindow->unknown_a8_;
+        for (int i = 0; i < 2; i++) {
+            struct Struct_ov002_02155960_4 *window = FindTextWindow_0205d81c(
+                (struct Struct_ov002_02155960_2 *) (menu + 0x2c8 + 0xc00), data_ov002_0216c9f9[i]);
+            if (window != NULL) {
+                inline_ov002_02160274_2(window, x, window->unknown_ae_);
             }
         }
     }
-    RebuildMenuWindowText_ov002_0215b9a4(arg0, ((struct Struct_ov002_02160274_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, 0);
+    RebuildMenuWindowText_ov002_0215b9a4(menu, ((struct Struct_ov002_02160274_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff, 0);
 #endif
 }

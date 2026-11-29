@@ -18,7 +18,7 @@ struct StringList_020727d8;
 
 extern "C" unsigned char func_ov013_021847c4(void *arg0, int arg1);
 extern "C" char *GetMessageWindow_020421a0();
-extern "C" int func_ov002_021574d4(void *arg0, int arg1);
+extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void func_ov013_02184c8c(void *arg0, void *arg1);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" unsigned char func_0209a678(char *arg0, void *arg1, unsigned short *arg2);
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov002_02168de4(char *arg0) {
         *(unsigned int *) (arg0 + 0x22ac) &= ~4;
         if (*(unsigned char *) (arg0 + 0x2289) == 0) {
             char *var2 =
-                (char *) GetPartyMemberBaseByIndex_0200ff1c(var1, func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0)));
+                (char *) GetPartyMemberBaseByIndex_0200ff1c(var1, GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0)));
             if (var2 != 0) {
                 func_ov013_02184c8c(arg0 + 0xc20 + 0x1000, var2);
             }
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov002_02168de4(char *arg0) {
                 *(unsigned char *) (arg0 + 0x2289) =
                     func_0209a678(arg0 + 0x274 + 0x2000, var2, *(unsigned short **) (arg0 + 0x2284));
                 if (IsLocalWirelessOn_0202b7d8((int *) func_0202ae18())) {
-                    int var3 = func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0));
+                    int var3 = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0));
                     QueuePartyMemberStatusPacket_ov017_021c9e00(var3, 0, 0, 0);
                     func_ov017_021ccc34(var3);
                     func_ov017_021cd0d8(var3, *(unsigned short **) (arg0 + 0x2284), *(unsigned char *) (arg0 + 0x2289));
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov002_02168de4(char *arg0) {
         *(int *) (arg0 + 0x1a88) += 1;
     } else {
         int var4 = *(int *) (arg0 + 0x2204);
-        int var5 = func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0));
+        int var5 = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0));
         func_ov013_0218782c(arg0 + 0x3c8 + 0x1800, (signed char) var5, (unsigned char) var4);
         func_ov013_021870c0(arg0 + 0x3c8 + 0x1800);
     }

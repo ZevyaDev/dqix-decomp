@@ -18,7 +18,7 @@ struct StringList_020727d8;
 
 extern "C" unsigned char func_ov013_021847c4(void *arg0, int arg1);
 extern "C" char *GetMessageWindow_020421a0();
-extern "C" int func_ov002_021574d4(void *arg0, int arg1);
+extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void func_ov013_02184c8c(void *arg0, void *arg1);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" unsigned char func_0209a678(char *arg0, void *arg1, unsigned short *arg2);
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov002_02168354(char *arg0) {
     *(unsigned int *) (arg0 + 0x247c) &= ~4;
     if (*(unsigned char *) (arg0 + 0x2455) == 0) {
         char *var2 =
-            (char *) GetPartyMemberBaseByIndex_0200ff1c(var1, func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1c08)));
+            (char *) GetPartyMemberBaseByIndex_0200ff1c(var1, GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1c08)));
         if (var2 != 0) {
             func_ov013_02184c8c(arg0 + 0xd70 + 0x1000, var2);
         }
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov002_02168354(char *arg0) {
             *(unsigned char *) (arg0 + 0x2455) =
                 func_0209a678(arg0 + 0x3c + 0x2400, var2, *(unsigned short **) (arg0 + 0x2450));
             if (IsLocalWirelessOn_0202b7d8((int *) func_0202ae18())) {
-                int var3 = func_ov002_021574d4(arg0, *(short *) (arg0 + 0x1c08));
+                int var3 = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1c08));
                 QueuePartyMemberStatusPacket_ov017_021c9e00(var3, 0, 0, 0);
                 func_ov017_021ccc34(var3);
                 func_ov017_021cd0d8(var3, *(unsigned short **) (arg0 + 0x2450), *(unsigned char *) (arg0 + 0x2455));
