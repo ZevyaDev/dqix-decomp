@@ -29,7 +29,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *man
 extern "C" int func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int mask);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void func_ov002_0215b814(char *arg0);
+extern "C" void RefreshPartyMemberEntries_ov002_0215b814(char *menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenAttributesMemberListWindow_ov002_0215e1d0(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
@@ -70,7 +70,7 @@ struct Struct_ov002_02164d14 {
 extern "C" ARM void UpdateAttributesMemberListWindow_ov002_02164d14(char *menu) {
     int step = *(int *) (menu + OFF_STATE_02164d14);
     if (step == 0) {
-        func_ov002_0215b814(menu);
+        RefreshPartyMemberEntries_ov002_0215b814(menu);
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (menu + OFF_LIST_02164d14), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(menu);
         OpenAttributesMemberListWindow_ov002_0215e1d0(menu);

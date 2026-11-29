@@ -27,7 +27,7 @@ extern "C" void func_ov002_021575d4(char *arg0);
 extern "C" int func_ov002_02157500(char *arg0, int, int);
 extern "C" int func_ov002_0215b7d0(char* arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215b814(char *arg0);
+extern "C" void RefreshPartyMemberEntries_ov002_0215b814(char *menu);
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
 extern "C" void func_ov002_02157634(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
@@ -67,7 +67,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
         int var3 = g_keyManager.TestKeysPressed(0x601);
         int var4 = IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), 0x14);
         if ((var3 | var4) ? 1 : 0) {
-            func_ov002_0215b814(arg0);
+            RefreshPartyMemberEntries_ov002_0215b814(arg0);
             *(unsigned char *) (arg0 + RG(0xf80, 0xed8)) = *(int *) (arg0 + RG(0x1000 + 0xbb8, 0x1a80));
             *(unsigned int *) (arg0 + RG(0x2000 + 0x47c, 0x22ac)) &= ~4;
             GameObject *var5 = GameState::GetInstance()->GetProtagonist();

@@ -125,7 +125,7 @@ struct Struct_ov002_021665b0_6 {
 };
 
 extern "C" void func_ov002_02157ce0(char*);
-extern "C" void func_ov002_0215b814(Struct_ov002_021665b0_2* arg0);
+extern "C" void RefreshPartyMemberEntries_ov002_0215b814(Struct_ov002_021665b0_2* menu);
 extern "C" Struct_ov002_021665b0_8* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" Struct_ov002_021665b0_9* func_02053c6c(unsigned char*);
 extern "C" int func_02083bc0(unsigned char*, int);
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
     if (var10 == 0) {
         unsigned short var12[4];
         int var13;
-        func_ov002_0215b814(arg0);
+        RefreshPartyMemberEntries_ov002_0215b814(arg0);
         arg0->unknown_1cb1_ = 0;
         arg0->unknown_1cae_ = 1;
         arg0->unknown_1c28_ = -1;

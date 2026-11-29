@@ -29,7 +29,7 @@ extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, 
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int func_ov002_0215b7d0(char* arg0);
 extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov002_0215b814(char *arg0);
+extern "C" void RefreshPartyMemberEntries_ov002_0215b814(char *menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenTargetListWindow_ov002_0215ce94(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
             }
         }
         if (*(short *) (arg0 + 0x1aee) != -1) *(short *) (arg0 + 0x1ab4) = 0;
-        func_ov002_0215b814(arg0);
+        RefreshPartyMemberEntries_ov002_0215b814(arg0);
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0xe20), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
         OpenTargetListWindow_ov002_0215ce94(arg0);
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
         int var10 = IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(arg0 + 0xe20), 0x14);
         if ((var9 | var10) ? 1 : 0) {
             if (!func_020dc920(var6[*(short *) (arg0 + 0x1ab4)], 1, 1, var8)) return;
-            func_ov002_0215b814(arg0);
+            RefreshPartyMemberEntries_ov002_0215b814(arg0);
             *(unsigned char *) (arg0 + 0xed8)          = *(int *) (arg0 + 0x1a80);
             *(unsigned char *) (arg0 + 0x1ae9) = var6[*(short *) (arg0 + 0x1ab4)];
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
@@ -190,7 +190,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
             if (!var21) *(short *) (arg0 + 0x1b00 + 0xec) = 0;
         }
         if (*(short *) (arg0 + 0x1c00 + 0x26) != -1) *(short *) (arg0 + 0x1b00 + 0xec) = 0;
-        func_ov002_0215b814(arg0);
+        RefreshPartyMemberEntries_ov002_0215b814(arg0);
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0x2c8 + 0xc00), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
         OpenTargetListWindow_ov002_0215ce94(arg0);
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
         int var30 = IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(arg0 + 0x2c8 + 0xc00), 0x14);
         if ((var29 | var30) ? 1 : 0) {
             if (!func_020dc920(var26[*(short *) (arg0 + 0x1b00 + 0xec)], 1, 1, var28)) return;
-            func_ov002_0215b814(arg0);
+            RefreshPartyMemberEntries_ov002_0215b814(arg0);
             *(unsigned char *) (arg0 + 0xf80)          = *(int *) (arg0 + 0x1000 + 0xbb8);
             *(unsigned char *) (arg0 + 0x1000 + 0xc21) = var26[*(short *) (arg0 + 0x1b00 + 0xec)];
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
