@@ -22,7 +22,7 @@ extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508 *cursor, int *outPageStartIndex, int *outPageEndIndex);
 extern "C" void *func_02053c6c(unsigned char *gameObject);
-extern "C" int func_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int index, int number);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
@@ -34,7 +34,7 @@ extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
-extern "C" void func_ov002_0215b918(unsigned char *arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 
 extern "C" char data_ov002_0216d270[];
@@ -50,8 +50,8 @@ extern "C" void AppendFontSizeTag_02041d9c(char *buffer, int fontSize);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 #endif
 
-// USA: func_ov002_0215c988
-extern "C" ARM void func_ov002_0215c988(char *arg0, char *arg1, int arg2) {
+// USA: BuildItemListWindowText_ov002_0215c988
+extern "C" ARM void BuildItemListWindowText_ov002_0215c988(char *arg0, char *arg1, int arg2) {
 #if defined(jpn)
     char var0[0x40];
     int var1;
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov002_0215c988(char *arg0, char *arg1, int arg2) {
         var7              = 0;
         var8             = 1;
         unsigned char *var11 = (unsigned char *) func_02053c6c((unsigned char *) GetPartyMemberBaseByIndex_0200ff1c(var4, var9));
-        int var12             = func_ov002_02157108(arg0, var9);
+        int var12             = CountItemsInHolder_ov002_02157108(arg0, var9);
         int var13             = 0;
         for (int var14 = 0; var14 < var12; var14++) {
             ClearMessageParams_02046380(var5);
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov002_0215c988(char *arg0, char *arg1, int arg2) {
         var34              = 0;
         var35             = 1;
         unsigned char *var38 = (unsigned char *) func_02053c6c((unsigned char *) GetPartyMemberBaseByIndex_0200ff1c(var31, var36));
-        int var39             = func_ov002_02157108(arg0, var36);
+        int var39             = CountItemsInHolder_ov002_02157108(arg0, var36);
         int var40             = 0;
         for (int var41 = 0; var41 < var39; var41++) {
             ClearMessageParams_02046380(var32);
@@ -226,10 +226,10 @@ extern "C" ARM void func_ov002_0215c988(char *arg0, char *arg1, int arg2) {
     }
     int var48 = 0;
     if (var35 > 1) {
-        func_ov002_0215b918((unsigned char *) arg0, 5, var34, var35);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 5, var34, var35);
         var48 = 1;
     } else {
-        func_ov002_0215b918((unsigned char *) arg0, 5, var48, var48);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 5, var48, var48);
     }
     unsigned char *var49 =
         (unsigned char *) FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0x2c8 + 0xc00), 5);

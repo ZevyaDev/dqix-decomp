@@ -86,7 +86,7 @@ extern "C" void SetTitleState_02012010(void* gameState, int state);
 struct GameState_02000c9c_12;
 extern "C" unsigned char GetRequestedMovie_020115a8(GameState_02000c9c_12*);
 struct Struct_02000c9c_14;
-extern "C" void func_020115c0(Struct_02000c9c_14*);
+extern "C" void ClearRequestedMovie_020115c0(Struct_02000c9c_14*);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 void SetMainBrightness(GameResources*, int, int);
 void SetSubBrightness(GameResources*, int, int);
@@ -128,11 +128,11 @@ extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" void SetGameMode_0200fb94(char*, unsigned char);
 extern "C" void func_0205facc(void* arg0);
 extern "C" void func_02095518(char*);
-extern "C" void func_020ac0dc();
+extern "C" void ClearAlchemyRecipeEntries_020ac0dc();
 extern "C" void func_02096524(void* arg0);
 extern "C" void* GetColorFade_020704fc();
 struct Struct_02108d5c;
-extern "C" void func_02070508(Struct_02108d5c*);
+extern "C" void ResetColorFade_02070508(Struct_02108d5c*);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" void* GetTimedMessageQueue_020d7a50();
@@ -161,7 +161,7 @@ extern "C" void func_0202ac74();
 extern "C" void SetPrintMode_02028d68(int mode);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_020100a0(GameState* arg0, int arg1);
+extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState);
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
@@ -220,11 +220,11 @@ extern "C" short GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void func_020a2770(void* arg0, short arg1);
 extern "C" int rand();
 extern "C" void func_0201206c(void* arg0, int arg1);
-extern "C" void func_0206dfe8(void* arg0, int arg1, int arg2);
+extern "C" void ClearFlagRange_0206dfe8(void* flagManager, int firstFlag, int flagCount);
 extern "C" void* GetEffectManager_02057924();
 struct Struct_02057930;
-extern "C" void func_02057930(Struct_02057930*);
-extern "C" void func_02057978(Struct_02057930*);
+extern "C" void ResetEffectManager_02057930(Struct_02057930*);
+extern "C" void ClearEffectManager_02057978(Struct_02057930*);
 extern "C" void* GetActiveZones_02027ca4();
 #if defined(jpn)
 extern "C" void func_02028894(void* arg0, void* arg1);
@@ -347,9 +347,9 @@ extern "C" void func_ov017_021a0f40(char*);
 extern "C" void func_ov017_021a1114(char*);
 extern "C" void func_ov017_021a0d6c(char*);
 extern "C" void func_ov017_021a0470(void* arg0);
-extern "C" void func_0200fd58(GameState* arg0);
-extern "C" void func_020a1edc();
-extern "C" void func_020a1de4();
+extern "C" void ClearGameObjects_0200fd58(GameState* gameState);
+extern "C" void ClearSubOverlayStack_020a1edc();
+extern "C" void ClearOverlayStack_020a1de4();
 extern "C" void func_ov004_0216e9cc();
 extern "C" void func_ov004_0216f854();
 
@@ -524,13 +524,13 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         if (GetTitleState_0201201c(var5) == 5 || GetGameMode_0200fb9c((char*)var5) == 4) {
             func_0205facc(var18);
             func_02095518((char*)var19);
-            func_020ac0dc();
+            ClearAlchemyRecipeEntries_020ac0dc();
         }
         func_02096524(var19);
     }
     *(int*)(var18 + 0x480) = 0;
     *(int*)(var18 + 0x47c) = 0;
-    func_02070508((Struct_02108d5c*)GetColorFade_020704fc());
+    ResetColorFade_02070508((Struct_02108d5c*)GetColorFade_020704fc());
     SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
     SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, 0x7f);
     gMusicManager_02109bf4.unknown_c8_ &= ~4;
@@ -583,10 +583,10 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
 
     UpdateLocalWirelessPlayerCount_0202c288(var15);
     if (IsLocalWirelessOn_0202b7d8((int*)var15) == 0) {
-        func_020100a0(GameState::GetInstance(), 0);
+        SetProtagonistObjectIndex_020100a0(GameState::GetInstance(), 0);
     } else {
         GameState* var22 = GameState::GetInstance();
-        func_020100a0(var22, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var15));
+        SetProtagonistObjectIndex_020100a0(var22, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var15));
     }
     func_020c555c((int)&data_ov017_021d615c);
     func_ov017_021a02f0(arg0);
@@ -778,11 +778,11 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var5) == 0) {
         func_0201206c(var5, rand());
         if (GetGameMode_0200fb9c((char*)var5) != 5) {
-            func_0206dfe8(var18, 0x79e, 0x2bc);
+            ClearFlagRange_0206dfe8(var18, 0x79e, 0x2bc);
         }
     }
     void* var48 = GetEffectManager_02057924();
-    func_02057930((Struct_02057930*)var48);
+    ResetEffectManager_02057930((Struct_02057930*)var48);
     void* var49 = GetActiveZones_02027ca4();
 #if defined(jpn)
     func_02028894(var49, arg0->unknown_d8_);
@@ -868,7 +868,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         AppendToQueue_020469b4((Queue_0201bdac_2*)arg0->unknown_36fc_, (QueueNode_0201bdac*)arg0->unknown_3b60_);
     }
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var5) != 0) {
-        func_020115c0((Struct_02000c9c_14*)var5);
+        ClearRequestedMovie_020115c0((Struct_02000c9c_14*)var5);
     }
     FontLoader_0208cb08* var59 = GetFontLoader_02094a00();
     func_0202ad30();
@@ -1016,7 +1016,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
     DestroyMessageWindow_02043000((char*)var51);
     func_020939ac(var52);
     ReleaseBattleNumberPopupSprites_0203a54c((BattleNumberPopups_0203a54c*)var50);
-    func_02057978((Struct_02057930*)var48);
+    ClearEffectManager_02057978((Struct_02057930*)var48);
     func_020287b4(var49);
     func_ov017_02190238(arg0);
     func_02013750(var9, 1);
@@ -1049,9 +1049,9 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         func_ov017_021a0d6c((char*)arg0);
     }
     func_ov017_021a0470(arg0);
-    func_0200fd58(var5);
-    func_020a1edc();
-    func_020a1de4();
+    ClearGameObjects_0200fd58(var5);
+    ClearSubOverlayStack_020a1edc();
+    ClearOverlayStack_020a1de4();
     *(volatile unsigned int*)0x4000000 &= ~0xe000;
     data_ov017_021d82e0.unknown_4_ = 0;
 #if !defined(jpn)

@@ -29,7 +29,7 @@ struct ItemData_02083508_2 { char unknown_0_[0x20]; };
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void*);
-extern "C" void func_02039880(unsigned char*, int);
+extern "C" void SetPartyLeaderObjectIndex_02039880(unsigned char*, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
@@ -41,7 +41,7 @@ extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
 extern "C" void func_0201206c(void*, int);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigned short, int);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_0206dfe8(void*, int, int);
+extern "C" void ClearFlagRange_0206dfe8(void*, int, int);
 extern "C" void func_0206e70c(char*);
 extern "C" void func_0206df14(unsigned char*);
 extern "C" float func_020103e8(GameState*);
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov017_021b0bc0(Struct_ov017_021b0bc0_4* arg0) {
     }
     GameObject* var11 = var5->GetPartyMemberByIndex(arg0->unknown_c_);
     if (var11 != NULL) {
-        func_02039880((unsigned char*)var11, var11->obj3D_.unknown_4_);
+        SetPartyLeaderObjectIndex_02039880((unsigned char*)var11, var11->obj3D_.unknown_4_);
     }
     short* var12 = var3;
     for (int var13 = 0; var13 < 4; var13++, var12++) {
@@ -247,8 +247,8 @@ extern "C" ARM void func_ov017_021b0bc0(Struct_ov017_021b0bc0_4* arg0) {
         }
 
         void* var21 = func_0205ec34();
-        func_0206dfe8(var21, 0x38e, 0x3e8);
-        func_0206dfe8(var21, 0x79e, 0x2bc);
+        ClearFlagRange_0206dfe8(var21, 0x38e, 0x3e8);
+        ClearFlagRange_0206dfe8(var21, 0x79e, 0x2bc);
         func_0206e70c((char*)var21);
         func_0206df14((unsigned char*)var21);
         var5->SetDayTimer(func_020103e8(var5));

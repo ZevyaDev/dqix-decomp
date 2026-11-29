@@ -39,8 +39,8 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char *memberData, int skil
 extern "C" Struct_ov002_02157174_2 *FindSkillEntry_0209a594(void *table, int skillEntryId);
 extern "C" void *func_02053c6c(unsigned char *gameObject);
 
-// USA: func_ov002_02157174
-extern "C" ARM void func_ov002_02157174(char *arg0, int arg1) {
+// USA: BuildMemberActionList_ov002_02157174
+extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
 #if defined(jpn)
     enum { Enum_ov002_02157174_9376 = 0x22d0, Enum_ov002_02157174_9504 = 0x2350, Enum_ov002_02157174_1184 = 0x2d0, Enum_ov002_02157174_68 = 0x27c, Enum_ov002_02157174_60 = 0x274, Enum_ov002_02157174_9216 = 0x2000, Enum_ov002_02157174_336 = 0x144, Enum_ov002_02157174_2384 = 0x8b8 };
 #else

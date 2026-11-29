@@ -22,8 +22,8 @@ extern "C" void func_020474a8(void *arg0, int arg1, int arg2, int arg3);
 struct Struct_020fdcb0 { int unknown_0_; int unknown_4_; char unknown_8_[0x18]; };
 extern Struct_020fdcb0 gPartyStatsCache_020fdcb0[];
 
-// USA: func_ov002_0215f084
-extern "C" ARM void func_ov002_0215f084(void *arg0, int arg1) {
+// USA: BuildMPRequiredWindowText_ov002_0215f084
+extern "C" ARM void BuildMPRequiredWindowText_ov002_0215f084(void *arg0, int arg1) {
     if (arg1 == 0) {
         return;
     }

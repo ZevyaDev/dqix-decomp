@@ -7,7 +7,7 @@ extern "C" int IsPoisoned_020885b4(struct Struct_020885b4* stats);
 struct Struct_02088514;
 extern "C" int IsEnvenomated_02088514(struct Struct_02088514* stats);
 struct Struct_02088644;
-extern "C" void func_02088644(struct Struct_02088644* arg0);
+extern "C" void ClearPoison_02088644(struct Struct_02088644* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -33,8 +33,8 @@ struct Struct_ov024_021dbc64 {
 };
 struct Struct_ov024_021dbc64_2 { char unknown_0_[0x24]; struct Struct_ov024_021dbc64_3 unknown_24_; };
 
-// USA: func_ov024_021dbc64
-extern "C" ARM void* func_ov024_021dbc64(struct Struct_ov024_021dbc64* arg0, int arg1, int arg2, struct Struct_ov024_021dbc64_2* arg3, int arg4, int arg5, unsigned char arg6) {
+// USA: ApplyCurePoisonEffect_ov024_021dbc64
+extern "C" ARM void* ApplyCurePoisonEffect_ov024_021dbc64(struct Struct_ov024_021dbc64* arg0, int arg1, int arg2, struct Struct_ov024_021dbc64_2* arg3, int arg4, int arg5, unsigned char arg6) {
 	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
 	if (!var0) return 0;
 	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var1;
@@ -43,7 +43,7 @@ extern "C" ARM void* func_ov024_021dbc64(struct Struct_ov024_021dbc64* arg0, int
 	int var2;
 	if ((IsPoisoned_020885b4((struct Struct_020885b4*)var0->currentStats_) || IsEnvenomated_02088514((struct Struct_02088514*)var0->currentStats_)) && arg6 != 0) {
 		var2 = 0x54;
-		func_02088644((struct Struct_02088644*)var0->currentStats_);
+		ClearPoison_02088644((struct Struct_02088644*)var0->currentStats_);
 		SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var1, 0x11);
 		arg0->unknown_14_++;
 	} else {

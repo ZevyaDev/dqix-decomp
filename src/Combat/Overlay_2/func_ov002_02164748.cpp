@@ -24,7 +24,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" void SetTextWindowPalette_0205deb4(struct Struct_ov002_02155960_2 *windowManager, int windowId, int palette);
 extern "C" void SetCursorTextWindow_0205dee8(struct Struct_ov002_02164748_2 *windowManager, int windowId);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
-extern "C" int func_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" void func_02083834(struct Struct_ov002_02164748_3 *arg0, int arg1);
@@ -34,7 +34,7 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215bba8(char *arg0);
 extern "C" void func_ov002_0215a7b4(char *arg0, int arg1, short arg2, int arg3, int arg4);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
-extern "C" void func_ov017_021c9e00(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" char gSoundEffectManager_02108760[];
 
 #if defined(jpn)
@@ -50,7 +50,7 @@ extern "C" char gSoundEffectManager_02108760[];
 extern "C" ARM void func_ov002_02164748(char *arg0) {
     int var0 = *(int *) (arg0 + RG(0x1000 + 0xbc0, 0x1a88));
     if (var0 == 0) {
-        *(short *) (arg0 + RG(0x1b00 + 0xf4, 0x1abc)) = func_ov002_02157108(arg0, *(signed char *) (arg0 + RG(0x1c00 + 0x21, 0x1ae9))) & 7;
+        *(short *) (arg0 + RG(0x1b00 + 0xf4, 0x1abc)) = CountItemsInHolder_ov002_02157108(arg0, *(signed char *) (arg0 + RG(0x1c00 + 0x21, 0x1ae9))) & 7;
         SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)), 0, 3);
         SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)), RG(9, 0xa), 1);
         SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)), RG(0xd, 0xe), 0);
@@ -146,14 +146,14 @@ extern "C" ARM void func_ov002_02164748(char *arg0) {
                         (struct Struct_ov002_02164748_4 *) func_02053c6c((unsigned char *) var7), 0x570a);
                     if (var16 == 0 || (var16 == 1 && var14)) {
                         *(unsigned char *) (*(char **) ((char *) var7 + 0x130) + 8) = 0;
-                        func_ov017_021c9e00(var7->obj3D_.unknown_4_, 0, 0, 1);
+                        QueuePartyMemberStatusPacket_ov017_021c9e00(var7->obj3D_.unknown_4_, 0, 0, 1);
                     }
                 }
                 if (*(short *) (arg0 + RG(0x1c00 + 0x24, 0x1aec)) == 0x570a) {
                     short var17 = GetHeldItemCount_02083994((struct Struct_ov002_02164748_4 *) var6, 0x570a);
                     if (var17 == 0 || (var17 == 1 && var14)) {
                         *(unsigned char *) (*(char **) ((char *) var5 + 0x130) + 8) = 0;
-                        func_ov017_021c9e00(var5->obj3D_.unknown_4_, 0, 0, 1);
+                        QueuePartyMemberStatusPacket_ov017_021c9e00(var5->obj3D_.unknown_4_, 0, 0, 1);
                     }
                 }
             }

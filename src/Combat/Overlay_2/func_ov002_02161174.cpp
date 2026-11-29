@@ -3,14 +3,13 @@
 
 #if defined(jpn)
 #define RG(u, j) (j)
-#define func_ov002_02161234 func_ov002_02162114
 #else
 #define RG(u, j) (u)
 #endif
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
-extern "C" void func_ov002_02161234(void* arg0, void* arg1, int arg2);
+extern "C" void BuildMenuMessageWindowText_ov002_02161234(void* arg0, void* arg1, int arg2);
 
 struct Struct_020466c8;
 extern "C" void func_020466c8(struct Struct_020466c8* arg0, int arg1);
@@ -26,8 +25,8 @@ struct Struct_ov002_02161174_2 { char unknown_0_[RG(0x998, 0x868)]; int unknown_
 struct Struct_ov002_02161174_3 { char unknown_0_[RG(0x9ca, 0x7fb)]; unsigned char unknown_9ca_; };
 struct Struct_ov002_02161174_4 { char unknown_0_[RG(0xbd0, 0xa98)]; void* unknown_bd0_; };
 
-// USA: func_ov002_02161174
-extern "C" ARM void func_ov002_02161174(char* arg0) {
+// USA: StartMenuMessage_ov002_02161174
+extern "C" ARM void StartMenuMessage_ov002_02161174(char* arg0) {
     int var0 = GetMessageWindow_020421a0();
 
     SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02161174*)(arg0 + 0x1000))->unknown_bb8_ & 0xff, 0, 0xf);
@@ -36,7 +35,7 @@ extern "C" ARM void func_ov002_02161174(char* arg0) {
         memcpy(((struct Struct_ov002_02161174_4*)(arg0 + 0x1000))->unknown_bd0_, *(void**)(arg0 + 0x1000 + RG(0xbd4, 0xa9c)), RG(0x960, 0x800));
     } else {
         memset(((struct Struct_ov002_02161174_4*)(arg0 + 0x1000))->unknown_bd0_, 0, RG(0x960, 0x800));
-        func_ov002_02161234(arg0, ((struct Struct_ov002_02161174_4*)(arg0 + 0x1000))->unknown_bd0_, 0);
+        BuildMenuMessageWindowText_ov002_02161234(arg0, ((struct Struct_ov002_02161174_4*)(arg0 + 0x1000))->unknown_bd0_, 0);
     }
 
     func_020466c8((struct Struct_020466c8*)var0, *(int*)(*(int*)arg0 + 0x10));

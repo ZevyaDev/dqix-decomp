@@ -289,7 +289,7 @@ struct Struct_02095924_2;
 extern "C" void* func_02099950(Struct_02095924_2*, int);
 extern "C" int func_0209cd50(int arg0);
 struct Struct_0209cae8;
-extern "C" int func_0209cae8(Struct_0209cae8*);
+extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
 struct MusicManager_02109bf4_4;
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
 extern "C" int func_0203adfc(void* arg0, void* arg1);
@@ -350,7 +350,7 @@ extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 struct Struct_0201bdac_4;
 extern "C" int func_02086b98(Struct_0201bdac_4*);
 struct Struct_0209caa0;
-extern "C" void func_0209caa0(Struct_0209caa0*, int);
+extern "C" void SetMusicVolumeHalved_0209caa0(Struct_0209caa0*, int);
 extern "C" void func_02064b98(unsigned char*, int);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
@@ -395,7 +395,7 @@ struct Struct_020a2868;
 extern "C" void func_020a2868(Struct_020a2868*);
 struct Struct_0204a170;
 extern "C" int func_020a3570(Struct_0204a170*);
-extern "C" void func_0202ec5c(char*, int*);
+extern "C" void SetCameraOrbitTarget_0202ec5c(char*, int*);
 extern "C" void func_ov017_021982ac(void* arg0);
 extern "C" void ResetFollowCameraAngle_020a2718(char*);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
@@ -471,7 +471,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			var28 = (unsigned char*)var6->pUnknownStruct_8_;
 			arg0->unknown_a_ = 1;
 			if (var27 != 0 && var28 != 0) {
-				if (func_0209cd50(var4->unknown_0_) == func_0209cae8((Struct_0209cae8*)&gMusicManager_02109bf4)) {
+				if (func_0209cd50(var4->unknown_0_) == GetMusicIndex_0209cae8((Struct_0209cae8*)&gMusicManager_02109bf4)) {
 					arg0->unknown_a_ = 0;
 				}
 			}
@@ -829,7 +829,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 				StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
 			}
 		}
-		func_0209caa0((Struct_0209caa0*)&gMusicManager_02109bf4, ((unsigned int)var60[0xd] << 24) >> 31);
+		SetMusicVolumeHalved_0209caa0((Struct_0209caa0*)&gMusicManager_02109bf4, ((unsigned int)var60[0xd] << 24) >> 31);
 		func_02064b98((unsigned char*)var11, *(unsigned short*)var60);
 		ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var15, 0x200000);
 		if (var4->unknown_a_ == 0) {
@@ -955,7 +955,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 				var18.unknown_54_ = *(Struct_02014900*)(var63 + 0x10);
 				Vector3fix_Subtract(&var17.unknown_0_.unknown1_0_, &var17.unknown_90_.unknown1_0_, &var18.unknown_60_.unknown1_0_);
 				Vector3fix_Add(&var18.unknown_54_.unknown1_0_, &var18.unknown_60_.unknown1_0_, &var18.unknown_54_.unknown1_0_);
-				func_0202ec5c((char*)var63, (int*)&var18.unknown_54_);
+				SetCameraOrbitTarget_0202ec5c((char*)var63, (int*)&var18.unknown_54_);
 			}
 			func_ov017_021982ac(var1);
 			ResetFollowCameraAngle_020a2718((char*)var63);

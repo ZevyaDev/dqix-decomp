@@ -138,7 +138,7 @@ extern "C" void RestoreMainBGControl_02074bd0(BGControlSave_02074bd0* save);
 extern "C" void RestoreSubBGControl_02074bf4(BGControlSave_02074bf4* save);
 extern "C" void func_02053c6c(unsigned char* gameObject);
 extern "C" void func_ov017_0218f79c(void* arg0);
-extern "C" void func_ov017_021a2840(GameResources* arg0);
+extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources* arg0);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void func_02058564(Struct_02058564_2* arg0);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
@@ -149,7 +149,7 @@ extern "C" void func_ov017_021b66b8(char* arg0);
 extern "C" void func_ov017_021b66f0(unsigned char* arg0);
 extern "C" void func_ov003_0217e67c(void* arg0);
 extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov017_0218f758(void* arg0);
+extern "C" void QueueAllPartyMemberModelLoads_ov017_0218f758(void* gameResources);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 
@@ -312,7 +312,7 @@ extern "C" ARM void func_ov003_0217e6b0(Struct_ov003_0217e6b0_2* arg0) {
         SetFlags04(var1, 2);
         func_02053c6c((unsigned char*)var0->GetProtagonist());
         func_ov017_0218f79c(var1);
-        func_ov017_021a2840(var1);
+        StageMonsterModelTemplateTextures_ov017_021a2840(var1);
         func_02058564((Struct_02058564_2*)GetEffectManager_02057924());
         SetCamera_020100c4(var0, (int)arg0->unknown_b0_);
         LoadFieldIcons_ov017_0219b624(var1);
@@ -339,7 +339,7 @@ extern "C" ARM void func_ov003_0217e6b0(Struct_ov003_0217e6b0_2* arg0) {
             return;
         }
         ClearFlags04(var1, 2);
-        func_ov017_0218f758(var1);
+        QueueAllPartyMemberModelLoads_ov017_0218f758(var1);
         SetMainBrightness(var1, 0, 0xf);
         arg0->unknown_20_++;
     } else {

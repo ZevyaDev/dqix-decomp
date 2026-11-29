@@ -71,7 +71,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" unsigned char* func_ov017_021b8478(unsigned char* battleManager);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, unsigned char* node);
-extern "C" int func_0209ca68(char*);
+extern "C" int GetMusicState_0209ca68(char*);
 extern "C" void func_0209c530(void* arg0);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void* GetEventSyncTable_020e3808();
@@ -100,7 +100,7 @@ extern "C" void func_ov017_021c178c(unsigned char* arg0);
 extern "C" void func_ov017_021b8bb0(unsigned short arg0);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void func_02017d68(void* arg0);
-extern "C" int func_020a1eb0();
+extern "C" int GetCurrentOverlay_020a1eb0();
 #if defined(jpn)
 extern "C" void func_ov001_02156b20(void*);
 #else
@@ -345,7 +345,7 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
             }
             if (var25) {
                 RemoveFromQueue_02046a8c(arg1, var14);
-                if (func_0209ca68((char*)gMusicManager_02109bf4) == 2) {
+                if (GetMusicState_0209ca68((char*)gMusicManager_02109bf4) == 2) {
                     func_0209c530(gMusicManager_02109bf4);
                 }
                 ClearFlags04(var1, 4);
@@ -490,7 +490,7 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
         SetBrightness(var1, -16, 0);
         func_02017d68(GetZone3D_02012fe4());
     } else {
-        if (func_020a1eb0() == 1) {
+        if (GetCurrentOverlay_020a1eb0() == 1) {
 #if defined(jpn)
             func_ov001_02156b20(arg0);
 #else

@@ -61,8 +61,8 @@ static inline int inline_ov002_02162114(int arg0) {
     return (arg0 >= 0 && arg0 <= 3) ? 1 : 0;
 }
 
-// JPN: func_ov002_02162114
-extern "C" ARM void func_ov002_02162114(Struct_ov002_02162114 *arg0, char *arg1) {
+// JPN: BuildMenuMessageWindowText_ov002_02161234
+extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(Struct_ov002_02162114 *arg0, char *arg1) {
     char var0[0x40];
     unsigned int var3;
     if (arg1 == 0) {

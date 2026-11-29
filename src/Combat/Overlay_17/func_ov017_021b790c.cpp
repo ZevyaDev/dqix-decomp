@@ -167,17 +167,17 @@ extern "C" Struct_ov017_021b790c_3* func_0202ae18(void);
 extern "C" Struct_ov017_021b790c_2* GetMessageWindow_020421a0(void);
 extern "C" unsigned int* func_020d6c00(void);
 extern "C" void func_020a1df8(int overlayEntry);
-extern "C" void func_020a1edc();
+extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void func_ov017_021b71d8(Struct_ov017_021b790c_4* arg0);
 extern "C" void func_ov017_021b7284(Struct_ov017_021b790c_4* arg0);
-extern "C" int func_0209ca68(char* arg0);
+extern "C" int GetMusicState_0209ca68(char* manager);
 extern "C" void func_ov017_021b621c(void* arg0, void* arg1, void* arg2);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" void func_ov000_02160620(void* arg0);
 extern "C" int func_ov000_02161264(void* arg0);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void func_02054248(void* arg0);
-extern "C" unsigned char func_02010750(char* arg0);
+extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
 extern "C" void SetPartyWipedOut_0201075c(char* gameState, unsigned char isWipedOut);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void func_ov017_021aa4cc(void* arg0, int arg1);
@@ -204,7 +204,7 @@ extern "C" void RevivePartyMember_02048150(GameObject* gameObject, int hp, int i
 extern "C" int SetMotion_02033b88(Struct_02010604* object, int motion);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov017_021cedf4(int arg0, int arg1, int arg2);
-extern "C" void func_ov017_021c9e00(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_02015438(void* arg0);
@@ -226,7 +226,7 @@ extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int 
 extern "C" int abs(int arg0);
 extern "C" void* GetColorFade_020704fc(void);
 extern "C" void func_02070900(Struct_02070900_2* arg0, Struct_02070900* arg1, unsigned int arg2);
-extern "C" void func_020707c8(Struct_020707c8* arg0);
+extern "C" void UpdateColorFade_020707c8(Struct_020707c8* colorFade);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
 #else
@@ -261,7 +261,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
 
     if (!(arg0->unknown_6b6_ & 0x100)) {
         func_020a1df8(0);
-        func_020a1edc();
+        ClearSubOverlayStack_020a1edc();
         arg0->unknown_6b6_ |= 0x800;
         func_ov017_021b71d8(arg0);
         func_ov017_021b7284(arg0);
@@ -269,7 +269,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
 
     unsigned short var6 = arg0->unknown_6b4_;
     if (var6 == 6) {
-        if (func_0209ca68(gMusicManager_02109bf4) != 2) {
+        if (GetMusicState_0209ca68(gMusicManager_02109bf4) != 2) {
             Queue_020469f8* var7 = *(Queue_020469f8**)(var1 + 0x3000 + SCENE_NODES_021b790c);
             QueueNode_020469f8_2* var8 = *(QueueNode_020469f8_2**)(var1 + 0x3000 + SCENE_NODE_021b790c);
             func_ov017_021b621c(var8, 0, 0);
@@ -293,7 +293,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
             }
         }
         if (arg0->unknown_6b0_->unknown_8e14_ == 2) {
-            if (func_02010750((char*)var0) == 0) {
+            if (IsPartyWipedOut_02010750((char*)var0) == 0) {
                 SetPartyWipedOut_0201075c((char*)var0, 1);
                 for (var12 = 0; var12 < 4; var12++) {
                     GameObject* var14 = var0->GetPartyMemberByIndex(var12);
@@ -303,7 +303,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
                     }
                 }
             }
-            if (func_02010750((char*)var0) == 0) {
+            if (IsPartyWipedOut_02010750((char*)var0) == 0) {
                 func_ov017_021aa4cc(var1, 1);
             }
         }
@@ -345,7 +345,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
                 }
             }
         }
-        if (func_02010750((char*)var0) != 0) {
+        if (IsPartyWipedOut_02010750((char*)var0) != 0) {
             if (IsScriptedBattle_020a3694((int*)arg0->unknown_1c_)) {
                 func_02010604(var0, 1, 1, arg0->unknown_3e_);
                 arg0->unknown_6b6_ |= 0x2000;
@@ -372,7 +372,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
                 }
                 unsigned char var26 = GetProtagonistObjectIndex_020100a8(var0);
                 func_ov017_021cedf4(var26, 1, 0);
-                func_ov017_021c9e00(var26, 0, 0, 1);
+                QueuePartyMemberStatusPacket_ov017_021c9e00(var26, 0, 0, 1);
             }
         }
         RebuildFieldPartyOrder_ov017_02191108(var1, 1, 1, 1, 1);
@@ -454,7 +454,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
                 __clear(&var39, sizeof(var39));
                 SetMainBrightness((GameResources*)var1, 0, 1);
                 func_02070900((Struct_02070900_2*)var38, (Struct_02070900*)&var39, 0);
-                func_020707c8((Struct_020707c8*)var38);
+                UpdateColorFade_020707c8((Struct_020707c8*)var38);
 #if defined(jpn)
                 StartMessage_0204500c(var3, var34, 0);
 #else

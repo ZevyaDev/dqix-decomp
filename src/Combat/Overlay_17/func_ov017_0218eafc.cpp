@@ -29,12 +29,12 @@ struct Struct_ov017_0218eafc {
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void DrawAttachedEffects_02057ab8(void* effectManager, int objectIndex);
 extern "C" int func_ov017_021922ac(void* arg0, unsigned int arg1);
-extern "C" int func_02039d68(unsigned char* arg0);
+extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
 extern "C" int func_02053cdc(int* arg0);
 extern "C" int func_02053cd4(unsigned char* arg0);
 extern "C" int func_02032fdc(void* arg0, int arg1, Vector3i* arg2);
 extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11* partyMember);
-extern "C" unsigned char func_02053eb4(void* arg0, int arg1);
+extern "C" unsigned char GetBoneIndexForSlot_02053eb4(void* object, int slot);
 extern "C" void func_02031234(int arg0);
 extern "C" Object3D* GetHaloObject_ov017_021bdbcc(void* gameResources);
 extern "C" Object3D* func_ov017_021bdbc0(unsigned char* arg0);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov017_0218eafc(Struct_ov017_0218eafc* arg0, int arg1) {
     int var4 = arg1 * 12 + 0x13;
     Object3D* var5 = (Object3D*)var0->GetGameObjectByIndex(var4);
     if (var3->obj3D_.GetFlag(0x200)) return;
-    if (func_02039d68((unsigned char*)var3)) return;
+    if (IsFadeInOnMove_02039d68((unsigned char*)var3)) return;
     if (var3->obj3D_.IsChild()) return;
     Model3D* var6 = var3->obj3D_.pModel_;
     if (var6 == NULL) return;
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov017_0218eafc(Struct_ov017_0218eafc* arg0, int arg1) {
         }
 
         if (!IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)var3)) {
-            int var22 = func_02053eb4(var3, 0);
+            int var22 = GetBoneIndexForSlot_02053eb4(var3, 0);
             Nitro3D_GetBonePosDirMatrices(var7, NULL, NULL, var22);
             Object3D* var23 = (Object3D*)var0->GetGameObjectByIndex(var14);
             if (var23) {
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov017_0218eafc(Struct_ov017_0218eafc* arg0, int arg1) {
                 var23->EnableFlag(0x8000);
                 var23->Draw(false);
             }
-            Nitro3D_GetBonePosDirMatrices(var7, NULL, NULL, func_02053eb4(var3, 3));
+            Nitro3D_GetBonePosDirMatrices(var7, NULL, NULL, GetBoneIndexForSlot_02053eb4(var3, 3));
             var23 = (Object3D*)var0->GetGameObjectByIndex(var18);
             if (var23 && var23->unknown_2_ > 0) {
                 var23->EnableFlag(0x8000);
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov017_0218eafc(Struct_ov017_0218eafc* arg0, int arg1) {
             if (arg1 == 0) {
                 Object3D* var26 = func_ov017_021bdbc0((unsigned char*)arg0);
                 if (var26) {
-                    Nitro3D_GetBonePosDirMatrices(var7, NULL, NULL, func_02053eb4(var3, 2));
+                    Nitro3D_GetBonePosDirMatrices(var7, NULL, NULL, GetBoneIndexForSlot_02053eb4(var3, 2));
                     var26->EnableFlag(0x8000);
                     var26->Draw(false);
                 }

@@ -408,7 +408,7 @@ extern "C" void SetEquippedItem_02052d7c(struct Struct_02052d7c*, int, short);
 extern "C" int AddEquipmentToBag_0207c378(struct EquipmentBag_020732cc*, int, int, int);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int, int);
 extern "C" void SendPartyMemberBodyAppearance_ov017_021c4418(int, int);
-extern "C" void func_ov017_021c9e00(int, int, int, int);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
 
@@ -419,7 +419,7 @@ extern "C" void DestroyItemContext_0207cc0c(char*);
 extern "C" void* GetParty_02010828(struct GameState*);
 extern "C" int GetEquippedItem_02052df8(Struct_02052df8*, int);
 extern "C" int RemoveEquipmentFromBag_0207c484(struct EquipmentBag_0207c484*, int, int, int);
-extern "C" void func_020483f0(unsigned char*, unsigned short);
+extern "C" void SetStatusFlags_020483f0(unsigned char*, unsigned short);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void UpdateTaskQueue_ov017_021a3498(Queue_0203d028_4*);
@@ -481,13 +481,13 @@ extern "C" ARM int func_ov004_02157a28(void* arg0, int arg1) {
         int var18 = 0;
         Struct_ov004_02157a28_2* var19 = ((Struct_ov004_02157a28_2*)FindItemData_020dedd0(var4, ((Struct_ov004_02157a28_3*)data_ov004_021707e0)->unknown_e_));
         if (var19 && var19->unknown_8_.unknown_2_2_) {
-            func_020483f0((unsigned char*)var3, 4);
+            SetStatusFlags_020483f0((unsigned char*)var3, 4);
             var18 = 1;
         }
         if (IsLocalWirelessOn_0202b7d8(var1)) {
             SendPartyMemberEquippedItems_ov017_021c3fb4(var0, 1);
             SendPartyMemberBodyAppearance_ov017_021c4418(var0, -1);
-            if (var18) func_ov017_021c9e00(var0, 0, 0, 1);
+            if (var18) QueuePartyMemberStatusPacket_ov017_021c9e00(var0, 0, 0, 1);
         }
         GameResources* var20 = GetGameResources();
         QueueNode_02015438** var21 = (QueueNode_02015438**)var20->unknown_ptr_array_36fc[1];
@@ -792,7 +792,7 @@ enum { Enum_ov004_02158298_108 = 0x6c, Enum_ov004_02158298_620 = 0x26c, Enum_ov0
 #endif
 
 struct Struct_0201e828;
-extern "C" void func_0201e828(Struct_0201e828*, unsigned short);
+extern "C" void SetZoneClearColor_0201e828(Struct_0201e828*, unsigned short);
 
 extern "C" void EnablePlayerControl_020397c0(void* object);
 
@@ -820,7 +820,7 @@ extern "C" ARM int func_ov004_02158298(void) {
     if (!var2) return 0;
     var2 = (char*)var2 + Enum_ov004_02158298_108;
     if (!var2) return 0;
-    func_0201e828((struct Struct_0201e828*)var2, ((Struct_ov004_02158298*)data_ov004_021707e0)->unknown_c_);
+    SetZoneClearColor_0201e828((struct Struct_0201e828*)var2, ((Struct_ov004_02158298*)data_ov004_021707e0)->unknown_c_);
 
     EnablePlayerControl_020397c0(var0->GetUnknownGameObject());
 
@@ -2368,7 +2368,7 @@ extern "C" int CountUsedBagSlots_020a0b8c(ItemBag_020a0b8c* bag);
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" int GetPartyMemberHPColor_020dcc98(signed char partyMemberIndex);
 typedef int (*Type_ov004_0215a31c)(Struct_ov004_0215a31c_2*, unsigned short, unsigned int, unsigned int);
-extern "C" void func_ov023_021f9ba8(Struct_ov004_0215a31c_2* arg0, int arg1);
+extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(Struct_ov004_0215a31c_2* grid, int row);
 extern "C" void* func_ov004_02157088(void* arg0, int arg1);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910*, int);
 
@@ -2452,7 +2452,7 @@ extern "C" ARM int func_ov004_0215a31c(void* arg0) {
             }
         }
     }
-    func_ov023_021f9ba8(var4, 0);
+    SetMenuGridCursorRow_ov023_021f9ba8(var4, 0);
     void* var17 = FindMenuWindow_ov004_02156f6c(arg0, 0x17);
     if (var17) RedrawMenuWindow_ov023_021f809c(var17, arg0);
     void* var18 = func_ov004_02157088(arg0, 7);
@@ -4439,7 +4439,7 @@ struct Struct_ov004_0216fb70 { int unknown_0_[4]; };
 extern Struct_ov004_0216fb70 data_ov004_0216fb70;
 struct Struct_ov004_0215cec4_2 { short unknown_0_; };
 struct Struct_ov004_0215cec4_3 { char unknown_0_[8]; unsigned int unknown_8_0_ : 4; };
-extern "C" int func_020dd718(int arg0, int arg1);
+extern "C" int IsItemEquippedByPartyMember_020dd718(int memberIndex, int itemId);
 
 typedef void (*Type_01ff8b48_16)(void*, int);
 struct Struct_ov004_0215cec4_4 { char unknown_0_[0xe0]; Type_01ff8b48_16 unknown_e0_; };
@@ -4508,7 +4508,7 @@ extern "C" ARM int func_ov004_0215cec4(void* arg0) {
             if (!var15) return 0;
             var15->unknown_20_ = var14->baseStats_;
             var15->inline_ov004_0215cec4_55(GetPartyMemberHPColor_020dcc98(var8.unknown_0_[var12]));
-            if (func_020dd718((signed char)var8.unknown_0_[var12], var2->unknown_0_)) {
+            if (IsItemEquippedByPartyMember_020dd718((signed char)var8.unknown_0_[var12], var2->unknown_0_)) {
                 func_ov023_021f65d4(arg0, var12 + 0x1c6, 8);
                 func_ov023_021f65d4(arg0, var12 + 0x1ce, 8);
                 func_ov023_021f65d4(arg0, var12 + 0x1ca, 8);

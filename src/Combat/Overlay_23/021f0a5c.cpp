@@ -107,7 +107,7 @@ extern "C" void CalculatePartyMemberStats_02083e28(Struct_ov000_0215d63c_2*, int
 extern "C" unsigned char func_0209aa54(void*, GameObject*, unsigned char*, int);
 struct Struct_ov023_021edf54;
 extern "C" int func_ov023_021eea98(Struct_ov023_021edf54*);
-extern "C" void func_ov023_021d8b6c(void*);
+extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void*);
 extern "C" void func_ov023_021d8af8(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8cb4(void*, void*);
@@ -124,7 +124,7 @@ extern "C" void StartMessage_0204500c(Struct_02092e0c*, char*, int, int);
 extern "C" void PlayJingle_0209c6d8(void*, int);
 extern "C" void func_ov017_021ce704(int);
 extern "C" void func_ov017_021cc730(int, int, int, int);
-extern "C" void func_ov017_021c9e00(int, int, int, int);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" int func_ov023_021f4fc8();
 extern "C" int func_ov023_021f5228(int);
 extern "C" void* func_0205ec34();
@@ -212,7 +212,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 2) {
         if (arg0->unknown_5588_) {
-            func_ov023_021d8b6c(arg0->unknown_5588_);
+            CloseAndRedrawTextWindows_ov023_021d8b6c(arg0->unknown_5588_);
             func_ov023_021d8af8(arg0->unknown_5588_);
             arg0->unknown_5588_ = 0;
             return arg0->unknown_eac_;
@@ -280,7 +280,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
             func_ov017_021ce704(var30);
             func_ov017_021cc730(var30, 0, 0, 1);
-            func_ov017_021c9e00(var30, 0, 0, 0);
+            QueuePartyMemberStatusPacket_ov017_021c9e00(var30, 0, 0, 0);
             var6->unknown_0_++;
         } else {
             var6->unknown_0_ += 2;

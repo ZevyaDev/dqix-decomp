@@ -115,7 +115,7 @@ struct TextureVRAMArea_0203d028;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
 struct Struct_02054664;
 extern "C" void func_02054664(Struct_02054664*);
-extern "C" void func_02053da0(char*, Struct_02053da0*);
+extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166e5c_7*, Struct_02000c9c_34*);
 extern "C" void func_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
 extern "C" void func_ov000_02165480(void*, int);
@@ -139,7 +139,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void func_0208936c(char*, char*, char*);
-extern "C" void func_020114c0(char*, int, void*);
+extern "C" void SetPartyOrder_020114c0(char*, int, void*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern const char data_ov000_02183aa5[], data_ov000_021839e2[], data_ov000_02183abe[];
 extern const char gStringFormat_020ef078[];
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov000_02166e5c(Struct_ov000_02166e5c* arg0) {
         return;
     }
     var6->unknown_0_.SetScale(0x10a, 0x10a, 0x10a);
-    func_02053da0((char*)var6, &arg0->unknown_5734_);
+    SetBattleCommand_02053da0((char*)var6, &arg0->unknown_5734_);
     SetCombatantBattleState_02049c88(var6, &arg0->unknown_5cac_);
     const void* var8;
     unsigned int var9;
@@ -255,7 +255,7 @@ extern "C" ARM void func_ov000_02166e5c(Struct_ov000_02166e5c* arg0) {
     if (var17) var17->unknown_56b_0_ = (unsigned char)var16;
     int var18 = 2;
     Struct_ov000_02183014 var19 = data_ov000_02183014;
-    func_020114c0((char*)var1, var18, &var19);
+    SetPartyOrder_020114c0((char*)var1, var18, &var19);
     SetBattleSceneFlags_ov000_02160fa8(arg0, 0x400000);
     BackgroundLoader::RemoveLockGlobal();
 #undef blocks_3

@@ -54,8 +54,8 @@ static inline int inline_ov002_02161234(int arg0) {
     return (arg0 >= 0 && arg0 <= 3) ? 1 : 0;
 }
 
-// USA: func_ov002_02161234
-extern "C" ARM void func_ov002_02161234(char *arg0, char *arg1) {
+// USA: BuildMenuMessageWindowText_ov002_02161234
+extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(char *arg0, char *arg1) {
     char var0[0x80];
     char var1[0x80];
     char var2[0x80];

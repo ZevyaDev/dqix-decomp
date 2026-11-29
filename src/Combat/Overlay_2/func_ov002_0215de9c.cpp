@@ -15,7 +15,7 @@ extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
-extern "C" int func_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void CopyCapitalizedText_0206819c(const char *text, char *outText, int font);
@@ -23,7 +23,7 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
-extern "C" void func_ov002_0215b918(unsigned char *arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov002_0215de9c(char *arg0, char *arg1, int arg2) {
         if (var13 == NULL) return;
         var9 = func_02053c6c((unsigned char *) var13);
         if (!IsInParty_02086ef0((Party_02048150 *) var6, *(signed char *) (arg0 + 0x1c00 + 0x21))) return;
-        int var14     = func_ov002_02157108(arg0, *(signed char *) (arg0 + 0x1c00 + 0x21));
+        int var14     = CountItemsInHolder_ov002_02157108(arg0, *(signed char *) (arg0 + 0x1c00 + 0x21));
         int var15 = 0;
         if (var14 < 8) var15 = 1;
         for (int var16 = 0; var16 < var14 + var15; var16++) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov002_0215de9c(char *arg0, char *arg1, int arg2) {
         int var18;
         int var19 = var11 * 8;
         var18   = var19 + 8;
-        int var20 = func_ov002_02157108(arg0, var7);
+        int var20 = CountItemsInHolder_ov002_02157108(arg0, var7);
         if (var18 > var20) var18 = var20;
         var12 = (CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var6) + 7) / 8;
         for (; var19 < var18; var19++) {
@@ -115,8 +115,8 @@ extern "C" ARM void func_ov002_0215de9c(char *arg0, char *arg1, int arg2) {
         }
     }
     if (var12 > 1) {
-        func_ov002_0215b918((unsigned char *) arg0, 0xd, var11, var12);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 0xd, var11, var12);
     } else {
-        func_ov002_0215b918((unsigned char *) arg0, 0xd, 0, 0);
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 0xd, 0, 0);
     }
 }

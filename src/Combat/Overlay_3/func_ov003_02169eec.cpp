@@ -40,8 +40,8 @@ extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc* cursor, in
 extern "C" void func_0205bd58(Struct_0205bd58* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
 extern "C" void func_ov003_0216a85c(Struct_ov003_02169eec_2* arg0);
 extern "C" unsigned char* GetCursorTextWindow_0205d8c4(TextWindowManager_0205d81c* windowManager);
-extern "C" void func_0204f138(unsigned char* arg0, unsigned char** arg1, unsigned char** arg2, unsigned char** arg3,
-                              unsigned char** arg4);
+extern "C" void GetTextWindowEntryRectArrays_0204f138(unsigned char* textWindow, unsigned char** outXs, unsigned char** outYs, unsigned char** outWidths,
+                              unsigned char** outHeights);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int func_0205bc2c(Struct_0205bc2c*, int);
 extern "C" int func_0205bd04(Struct_0205bd04* arg0);
@@ -50,7 +50,7 @@ extern "C" void func_ov003_02169658(void* arg0);
 extern "C" void func_0205bc10(Struct_0205bc10* arg0);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void func_ov003_021694b8(void* arg0, int arg1);
-extern "C" void func_0205bf3c(KeyMenuCursor_0205bf3c* arg0);
+extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c* cursor);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -167,7 +167,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
         arg0->unknown_5c0_.unknown_0_ = var5 << 3;
         arg0->unknown_5c0_.unknown_2_ = var6 << 3;
         arg0->unknown_5c0_.unknown_4_ = 4;
-        func_0204f138(var4, (unsigned char**)&arg0->unknown_5c0_.unknown_8_, (unsigned char**)&arg0->unknown_5c0_.unknown_c_,
+        GetTextWindowEntryRectArrays_0204f138(var4, (unsigned char**)&arg0->unknown_5c0_.unknown_8_, (unsigned char**)&arg0->unknown_5c0_.unknown_c_,
                                  (unsigned char**)&arg0->unknown_5c0_.unknown_10_, (unsigned char**)&arg0->unknown_5c0_.unknown_14_);
         arg0->unknown_4e9_++;
     } else if (arg0->unknown_4e9_ == 1) {
@@ -284,7 +284,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
                 g_keyManager.TestKeysReleased(0x40) || g_keyManager.TestKeysHeld(0x80) ||
                 g_keyManager.TestKeysPressed(0x80) ||
                 g_keyManager.TestKeysReleased(0x80)) {
-                func_0205bf3c((KeyMenuCursor_0205bf3c*)((char*)arg0 + Enum_ov003_02169eec_312));
+                ResetKeyMenuCursorInput_0205bf3c((KeyMenuCursor_0205bf3c*)((char*)arg0 + Enum_ov003_02169eec_312));
                 int var24 = var8[var7];
                 int var25 = GetMenuCursorItemCount_0205bafc(arg0->unknown_4fc_);
                 SetMenuCursorIndex_0205bb04(arg0->unknown_4fc_, var25 - 1 - var8[var7]);

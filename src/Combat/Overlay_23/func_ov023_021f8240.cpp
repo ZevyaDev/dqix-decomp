@@ -172,7 +172,7 @@ struct StringList_02072a68_2;
 struct Struct_ov023_021f8240_7;
 
 extern "C" Struct_ov023_021f68b8* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" Struct_ov023_021f8240* func_ov023_021f68b8(Struct_ov023_021f68b8* arg0, int arg1);
+extern "C" Struct_ov023_021f8240* GetMenuObjectByIndex_ov023_021f68b8(Struct_ov023_021f68b8* objectList, int index);
 extern "C" unsigned short func_ov023_021f6f10(Struct_ov023_021f8240* arg0);
 extern "C" Struct_ov023_021f8240* FindMenuObjectById_ov023_021f6880(Struct_ov023_021f68b8* objectList, int id);
 extern "C" StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(Struct_ov023_021f8240* object);
@@ -195,7 +195,7 @@ extern "C" unsigned short func_ov023_021fc4fc(Struct_ov023_021f8240_4* arg0);
 extern "C" unsigned short func_ov023_021fc504(Struct_ov023_021f8240_7* arg0);
 extern "C" void FillTextWindowRect_0204f914(Struct_ov023_021f8240_5* textWindow, unsigned char colorIndex, short left, short top, short right,
                               short bottom);
-extern "C" Struct_ov023_021f8240* func_ov023_021f6f18(void* arg0);
+extern "C" Struct_ov023_021f8240* GetNextMenuObject_ov023_021f6f18(void* object);
 
 #if defined(jpn)
 extern "C" int func_020d2ff0(const char*);
@@ -209,8 +209,8 @@ extern "C" ARM void func_ov023_021f8240(Struct_ov023_021f8240_6* arg0, void* arg
     short var0 = *(short*)((char*)arg0 + 0xc8) * 8;
 #endif
     Struct_ov023_021f68b8* var1 = GetMenuObjectList_ov011_021849c8(arg1);
-    for (Struct_ov023_021f8240* var2 = func_ov023_021f68b8(var1, 0); var2 != NULL;
-         var2 = func_ov023_021f6f18(var2))
+    for (Struct_ov023_021f8240* var2 = GetMenuObjectByIndex_ov023_021f68b8(var1, 0); var2 != NULL;
+         var2 = GetNextMenuObject_ov023_021f6f18(var2))
     {
         int var3 = 0;
         if (!(var2->unknown_c_ & 8))

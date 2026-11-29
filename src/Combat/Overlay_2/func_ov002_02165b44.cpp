@@ -43,7 +43,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *man
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
-extern "C" void func_ov002_02156ff0(unsigned char *arg0, int arg1);
+extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState *gameState);
 extern "C" GameObject *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
 extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
@@ -67,7 +67,7 @@ extern "C" char *GetZone3D_02012fe4(void);
 extern "C" int *func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int *wireless);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(char *panel);
-extern "C" void func_ov017_021c9e00(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void func_ov017_021d1a18(int arg0, int arg1, int arg2, int arg3);
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
                         SpendMP_02048350(
                             (struct PartyMember_02048350_2 *) GetGameObjectByIndex_0200ff94(var3, *(signed char *) (arg0 + 0x1ae8)),
                             ((struct Struct_ov002_02165b44 *) var12)->unknown_8_0_);
-                        if (IsLocalWirelessOn_0202b7d8(var11)) func_ov017_021c9e00(*(signed char *) (arg0 + 0x1ae8), 0, 0, 1);
+                        if (IsLocalWirelessOn_0202b7d8(var11)) QueuePartyMemberStatusPacket_ov017_021c9e00(*(signed char *) (arg0 + 0x1ae8), 0, 0, 1);
                     }
                     unsigned char *var13 = (unsigned char *) GetZoneEntry_0200fd0c(var3);
                     VectorizedMemset(var13, 0, 0x70);
@@ -214,10 +214,10 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
             *(short *) (arg0 + 0x1ac4) = -1;
             if (*(short *) (arg0 + 0x1aea) == 0x5603) {
                 *(short *) (arg0 + 0x1aea) = -1;
-                func_ov002_02156ff0((unsigned char *) arg0, 5);
+                ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 5);
             } else {
                 *(short *) (arg0 + 0x1aee) = -1;
-                func_ov002_02156ff0((unsigned char *) arg0, 0x14);
+                ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 0x14);
                 *(int *) (arg0 + 0x1a80) = 0x12;
                 SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) (arg0 + 0xe20), 0x12);
                 SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (arg0 + 0xe20), 0x12, 0);
@@ -287,7 +287,7 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
                         SpendMP_02048350(
                             (struct PartyMember_02048350_2 *) GetGameObjectByIndex_0200ff94(var22, *(signed char *) (arg0 + 0x1c00 + 0x20)),
                             ((struct Struct_ov002_02165b44 *) var31)->unknown_8_0_);
-                        if (IsLocalWirelessOn_0202b7d8(var30)) func_ov017_021c9e00(*(signed char *) (arg0 + 0x1c00 + 0x20), 0, 0, 1);
+                        if (IsLocalWirelessOn_0202b7d8(var30)) QueuePartyMemberStatusPacket_ov017_021c9e00(*(signed char *) (arg0 + 0x1c00 + 0x20), 0, 0, 1);
                     }
                     unsigned char *var32 = (unsigned char *) GetZoneEntry_0200fd0c(var22);
                     VectorizedMemset(var32, 0, 0x70);
@@ -368,10 +368,10 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
             *(short *) (arg0 + 0x1b00 + 0xfc) = -1;
             if (*(short *) (arg0 + 0x1c00 + 0x22) == 0x5603) {
                 *(short *) (arg0 + 0x1c00 + 0x22) = -1;
-                func_ov002_02156ff0((unsigned char *) arg0, 5);
+                ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 5);
             } else {
                 *(short *) (arg0 + 0x1c00 + 0x26) = -1;
-                func_ov002_02156ff0((unsigned char *) arg0, 0x13);
+                ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 0x13);
                 *(int *) (arg0 + 0x1000 + 0xbb8) = 0x11;
                 SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) (arg0 + 0x2c8 + 0xc00), 0x11);
                 SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (arg0 + 0x2c8 + 0xc00), 0x11, 0);

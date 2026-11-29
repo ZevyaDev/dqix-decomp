@@ -126,7 +126,7 @@ extern "C" void RebuildPartyOrders_ov017_02191234(int gameResources);
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(int gameResources, int isSet, int combatantIndex, int flags);
-extern "C" void func_ov017_021c9e00(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 
@@ -153,7 +153,7 @@ struct Party_02048150 {
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 
 struct BattleJoinRecord_0207d7f4;
-extern "C" void func_0207da7c(struct BattleJoinRecord_0207d7f4* arg0, unsigned short arg1);
+extern "C" void RemoveBattleJoinRecord_0207da7c(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_02053c6c(unsigned char* gameObject);
@@ -173,7 +173,7 @@ extern "C" void func_02049f50(struct Struct_02049f50* arg0, int arg1, int arg2);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" void ResumeAnimation_0203400c(Struct_02032e58* object);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
-extern "C" void func_02039d58(unsigned char* arg0);
+extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" void func_020398a4(unsigned char* arg0);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
@@ -233,7 +233,7 @@ extern const char data_ov000_02183b3b[];
 extern const char data_ov000_02183b55[];
 extern int gSoundEffectManager_02108760;
 
-extern "C" void func_020114c0(char* arg0, int arg1, void* arg2);
+extern "C" void SetPartyOrder_020114c0(char* gameState, int count, void* partyOrder);
 struct Struct_ov000_02164fac_2 { char unknown_0_[0x70]; };
 static inline SafeAllocator* inline_ov000_02164fac(GameResources* arg0, int arg1) { return &arg0->allocator_array_38[arg1]; }
 static inline Struct_ov000_02164fac_2* inline_ov000_021688dc(GameResources* arg0, int arg1) { return &((Struct_ov000_02164fac_2*)arg0->unknown_2cc_)[arg1]; }
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov000_021688dc(unsigned char* arg0) {
 
     func_ov017_0218d274((void*)var10);
     ClearFlags04((GameResources*)var10, 0x200000);
-    func_0207da7c((struct BattleJoinRecord_0207d7f4*)var18, *(unsigned short*)(*(unsigned char**)(arg0 + Enum_ov000_021688dc_672) + 8));
+    RemoveBattleJoinRecord_0207da7c((struct BattleJoinRecord_0207d7f4*)var18, *(unsigned short*)(*(unsigned char**)(arg0 + Enum_ov000_021688dc_672) + 8));
     *(unsigned char*)(var17 + Enum_ov000_021688dc_6590) = 0;
 
     if (func_ov000_02160fd4(arg0, 0x400000)) {
@@ -324,7 +324,7 @@ extern "C" ARM void func_ov000_021688dc(unsigned char* arg0) {
 
         int var28 = 1;
         var6 = data_ov000_02183218;
-        func_020114c0((char*)var9, var28, &var6);
+        SetPartyOrder_020114c0((char*)var9, var28, &var6);
 
         SafeAllocator* var29 = inline_ov000_02164fac((GameResources*)var10, 3);
         Struct_ov000_02164fac_2* var30 = inline_ov000_021688dc((GameResources*)var10, 3);
@@ -383,7 +383,7 @@ extern "C" ARM void func_ov000_021688dc(unsigned char* arg0) {
                         SetFacingInstantly_02033874((struct Struct_02033834*)var36, *(short*)(arg0 + var35 * 16 + Enum_ov000_021688dc_22784 + Enum_ov000_021688dc_28));
                     }
                     if (*(unsigned short*)((char*)var36 + Enum_ov000_021688dc_434) != 0) {
-                        func_02039d58((unsigned char*)var36);
+                        ClearFadeInOnMove_02039d58((unsigned char*)var36);
                     }
                 }
 
@@ -414,7 +414,7 @@ extern "C" ARM void func_ov000_021688dc(unsigned char* arg0) {
         GameObject* var39 = GetPartyMemberBaseByIndex_0200ff1c(var9, var14->memberObjectIndices_f78_[var38]);
         if (var39 != NULL) {
             func_02053ec8(var39, 0);
-            func_ov017_021c9e00(var14->memberObjectIndices_f78_[var38], 1, 0, 1);
+            QueuePartyMemberStatusPacket_ov017_021c9e00(var14->memberObjectIndices_f78_[var38], 1, 0, 1);
         }
     }
 

@@ -22,7 +22,7 @@ extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int in
 extern "C" char *FindItemData_020dedd0(ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void CopyCapitalizedText_0206819c(const char *text, char *outText, int font);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
-extern "C" void func_ov002_0215b918(unsigned char *arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern char data_ov002_0216d270[];
@@ -122,6 +122,6 @@ extern "C" ARM void func_ov002_0215d950(char *arg0, char *arg1, int arg2) {
         }
         var18++;
     }
-    if (var20 > 1) func_ov002_0215b918((unsigned char *) arg0, 10, var24, var20);
+    if (var20 > 1) SetMenuWindowPageNumber_ov002_0215b918((unsigned char *) arg0, 10, var24, var20);
 #endif
 }

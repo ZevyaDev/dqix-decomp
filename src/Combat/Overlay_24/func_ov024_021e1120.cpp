@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int func_02088cb8(unsigned char* arg0);
-extern "C" void func_02088ccc(unsigned char* arg0);
+extern "C" void SetHolyImpregnable_02088ccc(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -20,14 +20,14 @@ struct Struct_ov024_021e1120_2 { unsigned char unknown_0_0_ : 7; unsigned char u
 struct Struct_ov024_021e1120_3 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
 struct Struct_ov024_021e1120_4 { char unknown_0_[0x20]; struct Struct_ov024_021e1120 unknown_20_; struct Struct_ov024_021e1120 unknown_24_; };
 
-// USA: func_ov024_021e1120
-extern "C" ARM void* func_ov024_021e1120(struct Struct_ov024_021e1120_3* arg0, int arg1, int arg2, struct Struct_ov024_021e1120_4* arg3, int arg4, int arg5, unsigned char arg6) {
+// USA: ApplyHolyImpregnableEffect_ov024_021e1120
+extern "C" ARM void* ApplyHolyImpregnableEffect_ov024_021e1120(struct Struct_ov024_021e1120_3* arg0, int arg1, int arg2, struct Struct_ov024_021e1120_4* arg3, int arg4, int arg5, unsigned char arg6) {
 	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
 	if (!var0) return 0;
 	int var1 = func_02088cb8((unsigned char*)var0->currentStats_);
 	unsigned short var2;
 	if (var1 != 0 && arg6 != 0) {
-		func_02088ccc((unsigned char*)var0->currentStats_);
+		SetHolyImpregnable_02088ccc((unsigned char*)var0->currentStats_);
 		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
 	} else {
 		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);

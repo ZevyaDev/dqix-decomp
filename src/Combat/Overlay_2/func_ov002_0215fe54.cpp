@@ -11,8 +11,8 @@ extern "C" void SetMessageNumberAlignment_020465d8(void* window, int index, unsi
 extern "C" void SetMessageNumberWidth_020465f0(void* window, int index, unsigned char width);
 extern "C" void func_020474a8(void* arg0, int arg1, const char* arg2, char* arg3);
 
-// JPN: func_ov002_0215fe54
-extern "C" ARM void func_ov002_0215fe54(void* arg0, char* arg1, int arg2, int arg3, int arg4) {
+// JPN: AppendActionListEntries_ov002_0215ece4
+extern "C" ARM void AppendActionListEntries_ov002_0215ece4(void* arg0, char* arg1, int arg2, int arg3, int arg4) {
     char* var0 = (char*)arg0;
     char* var1;
     int var2;

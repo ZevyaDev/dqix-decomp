@@ -68,7 +68,7 @@ extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 extern "C" void ClearRage_02088e64(unsigned char* stats);
 extern "C" void func_020488cc(unsigned char* arg0, int arg1);
 extern "C" int HasFource_02088660(struct ModifiableCombatStats_02088660* stats);
-extern "C" void func_02088674(struct Struct_02088674* arg0);
+extern "C" void ClearFource_02088674(struct Struct_02088674* stats);
 void UpdateCombatantAttack(int random, int combatantId);
 void UpdateCombatantDefense(int random, int combatantId);
 void UpdateCombatantAgility(int random, int combatantId);
@@ -76,7 +76,7 @@ void UpdateCombatantCharm(int random, int combatantId);
 void UpdateCombatantMagicalMight(int random, int combatantId);
 void UpdateCombatantMagicalMending(int random, int combatantId);
 extern "C" int func_ov000_02156b20(GameObject* arg0);
-extern "C" void func_02088874(unsigned char* arg0);
+extern "C" void ClearDazzle_02088874(unsigned char* arg0);
 extern "C" int func_ov000_0215985c(GameObject* arg0);
 extern "C" void func_020888c4(unsigned char* arg0);
 extern "C" int func_ov000_02159874(GameObject* arg0);
@@ -199,7 +199,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         var0->unknown_82_ = var0->unknown_82_ - 1;
         if (data_ov000_02182bd4[var0->unknown_82_] > (float)NextRandomMax(arg0, 100) / 100.0f) {
             var0->unknown_82_ = 0;
-            func_02088874((unsigned char*)var1->currentStats_);
+            ClearDazzle_02088874((unsigned char*)var1->currentStats_);
             func_ov000_021584e8(arg0, var12, var1, arg2, 0x1c7, 0);
         }
     }
@@ -304,7 +304,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         if (data_ov000_02182bd4[var0->unknown_8d_] > (float)NextRandomMax(arg0, 100) / 100.0f) {
             var0->unknown_8d_ = 0;
             unsigned int var21 = AILMENTS(var1)->unknown_23_1_;
-            func_02088674((struct Struct_02088674*)var1->currentStats_);
+            ClearFource_02088674((struct Struct_02088674*)var1->currentStats_);
             switch (var21) {
             case 1:
                 func_ov000_021584e8(arg0, var20, var1, arg2, 0x219, 0);

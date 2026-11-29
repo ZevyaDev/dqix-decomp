@@ -20,19 +20,19 @@ extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void AppendText_02042058(char *buffer, const char *text);
 
-// USA: func_ov002_0215c52c
-extern "C" ARM void func_ov002_0215c52c(unsigned char *arg0, char *arg1, int arg2) {
-    if (arg1 == 0) return;
-    short var0 = 0x3ea;
-    int var1     = 3;
-    short var2   = *(short *) (arg0 + RG(0x1be4, 0x1aac));
-    if (GetTreasureMapCount_02011804(GameState::GetInstance()) == 0) var1 = 2;
-    if (arg2) AppendFrameTag_02041c08(arg1, var2, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(arg1, var2);
+// USA: BuildItemCategoryWindowText_ov002_0215c52c
+extern "C" ARM void BuildItemCategoryWindowText_ov002_0215c52c(unsigned char *menu, char *buffer, int hasFrame) {
+    if (buffer == 0) return;
+    short stringId = 0x3ea;
+    int entryCount     = 3;
+    short cursorIndex   = *(short *) (menu + RG(0x1be4, 0x1aac));
+    if (GetTreasureMapCount_02011804(GameState::GetInstance()) == 0) entryCount = 2;
+    if (hasFrame) AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
     func_02041fac(
-        arg1, (int) ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(1000), 0x18);
-    for (int var3 = 0; var3 < var1; var3++) {
-        AppendMenuEntry_02041b70(arg1, var3, ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(var0++));
-        if (var3 != var1 - 1) AppendText_02042058(arg1, *(const char **) (arg0 + RG(0x1bdc, 0x1aa4)));
+        buffer, (int) ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(1000), 0x18);
+    for (int i = 0; i < entryCount; i++) {
+        AppendMenuEntry_02041b70(buffer, i, ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(stringId++));
+        if (i != entryCount - 1) AppendText_02042058(buffer, *(const char **) (menu + RG(0x1bdc, 0x1aa4)));
     }
 }

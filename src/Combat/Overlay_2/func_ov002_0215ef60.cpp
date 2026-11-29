@@ -2,7 +2,7 @@
 #include <globaldefs.h>
 
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void func_ov002_0215f084(void *arg0, void *arg1, int arg2);
+extern "C" void BuildMPRequiredWindowText_ov002_0215f084(void *arg0, void *arg1, int arg2);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -35,14 +35,14 @@ static inline void inline_ov002_0215ef60(struct Struct_ov002_02155960_4 *arg0, s
     arg0->unknown_ae_ = arg2;
 }
 
-// USA: func_ov002_0215ef60
-extern "C" ARM void func_ov002_0215ef60(char *arg0) {
+// USA: OpenMPRequiredWindow_ov002_0215ef60
+extern "C" ARM void OpenMPRequiredWindow_ov002_0215ef60(char *arg0) {
 #if defined(jpn)
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + 0xe20), 0, 2);
     SetNextTextWindow_ov002_0215be00(arg0, 0x14, 0x15, 8);
 
     memset(*(void **) (arg0 + 0x1000 + 0xa98), 0, 0x800);
-    func_ov002_0215f084(arg0, *(void **) (arg0 + 0x1000 + 0xa98), 0);
+    BuildMPRequiredWindowText_ov002_0215f084(arg0, *(void **) (arg0 + 0x1000 + 0xa98), 0);
 
     OpenTextWindow_0205d304(arg0 + 0xe20, *(void **) (arg0 + 0x1000 + 0xa98), 0, 0, 0, 1, 0);
 #else
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov002_0215ef60(char *arg0) {
     SetNextTextWindow_ov002_0215be00(arg0, 0x13, var0, var1);
 
     memset(((struct Struct_ov002_0215ef60 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0x960);
-    func_ov002_0215f084(arg0, ((struct Struct_ov002_0215ef60 *) (arg0 + 0x1000))->unknown_bd0_, 0);
+    BuildMPRequiredWindowText_ov002_0215f084(arg0, ((struct Struct_ov002_0215ef60 *) (arg0 + 0x1000))->unknown_bd0_, 0);
 
     OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_0215ef60 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0, 0);
 

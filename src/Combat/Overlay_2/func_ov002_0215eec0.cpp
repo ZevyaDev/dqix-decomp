@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void func_020dd040(int arg0, char* arg1);
+extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, int arg3, int arg4, int arg5, unsigned char arg6);
 
@@ -10,9 +10,9 @@ struct Struct_ov002_0215eec0 {
     unsigned int unknown_1_4_ : 20;
 };
 
-// USA: func_ov002_0215eec0
+// USA: BuildActionDescriptionWindowText_ov002_0215eec0
 #if defined(jpn)
-extern "C" ARM void func_ov002_0215eec0(unsigned char* arg0, char* arg1) {
+extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned char* arg0, char* arg1) {
     if (arg1) {
         *(short*)(arg0 + 0x1a00 + 0xee) = -1;
 
@@ -23,11 +23,11 @@ extern "C" ARM void func_ov002_0215eec0(unsigned char* arg0, char* arg1) {
             *(short*)(arg0 + 0x1a00 + 0xee) = var3->unknown_0_0_;
         }
 
-        func_020dd040(*(short*)(arg0 + 0x1a00 + 0xee), arg1);
+        GetActionDescription_020dd040(*(short*)(arg0 + 0x1a00 + 0xee), arg1);
     }
 }
 #else
-extern "C" ARM void func_ov002_0215eec0(unsigned char* arg0, int arg1) {
+extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned char* arg0, int arg1) {
     char var0[0x100];
 
     if (arg1) {
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov002_0215eec0(unsigned char* arg0, int arg1) {
         }
 
         __clear(var0, 0x100);
-        func_020dd040(*(short*)(arg0 + 0x1c00 + 0x26), var0);
+        GetActionDescription_020dd040(*(short*)(arg0 + 0x1c00 + 0x26), var0);
 
         int var4 = GetMessageWindow_020421a0();
         func_02046608(var4, 0xc, var0, arg1, 0x74, 0, 0);

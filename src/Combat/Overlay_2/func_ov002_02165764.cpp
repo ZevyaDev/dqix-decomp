@@ -18,7 +18,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215eadc(void *arg0, int arg1);
+extern "C" void OpenActionListWindow_ov002_0215eadc(void *arg0, int arg1);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
@@ -32,25 +32,25 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *man
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
 extern "C" void func_ov002_02157d40(char *arg0);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void func_ov002_02156ff0(unsigned char *arg0, int arg1);
+extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int func_ov002_0215b7d0(char* arg0);
 
 extern "C" char gSoundEffectManager_02108760;
 
 #define OBJ (arg0 + 0x2c8 + 0xc00)
 
-// USA: func_ov002_02165764
+// USA: UpdateActionListWindow_ov002_02165764
 #if defined(jpn)
 #undef OBJ
 #define OBJ (arg0 + 0xe20)
 
-extern "C" ARM void func_ov002_02165764(char *arg0) {
+extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     if (var0 == 0) {
         *(short *) (arg0 + 0x1ac2) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) OBJ, 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215eadc(arg0, 0);
+        OpenActionListWindow_ov002_0215eadc(arg0, 0);
         SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x12);
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x12, 0);
         *(int *) (arg0 + 0x1a88) += 1;
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
             *(short *) (arg0 + 0x1ac2) = -1;
             *(short *) (arg0 + 0x1aee) = -1;
             *(int *) (arg0 + 0x1a80)   = 0x11;
-            func_ov002_02156ff0((unsigned char *) arg0, 0x12);
+            ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 0x12);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x12, 1);
             SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x11);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x11, 0);
@@ -135,14 +135,14 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
     }
 }
 #else
-extern "C" ARM void func_ov002_02165764(char *arg0) {
+extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     int var8 = *(int *) (arg0 + 0x1bc0);
     if (var8 == 0) {
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8 *) OBJ, 0, 0x29);
         *(short *) (arg0 + 0x1bfa) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) OBJ, 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215eadc(arg0, 0);
+        OpenActionListWindow_ov002_0215eadc(arg0, 0);
         SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x11);
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x11, 0);
         RebuildMenuWindowText_ov002_0215b9a4(arg0, *(int *) (arg0 + 0x1bb8) & 0xff, 0);
@@ -199,7 +199,7 @@ extern "C" ARM void func_ov002_02165764(char *arg0) {
             *(short *) (arg0 + 0x1bfa) = -1;
             *(short *) (arg0 + 0x1c26) = -1;
             *(int *) (arg0 + 0x1bb8)   = 0x10;
-            func_ov002_02156ff0((unsigned char *) arg0, 0x11);
+            ReturnToMenuWindow_ov002_02156ff0((unsigned char *) arg0, 0x11);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x11, 1);
             SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8 *) OBJ, 0x10);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x10, 0);

@@ -55,7 +55,7 @@ extern "C" Struct_ov000_02184294* GetMessageWindow_020421a0(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" Struct_ov000_0215767c* func_ov000_02171674(void*, int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void func_020dd040(int arg0, char* arg1);
+extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" void func_02046608(Struct_ov000_02184294* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void ClearMessageParams_02046380(Struct_ov000_02184294* window);
 extern "C" int func_ov000_02153a8c(GameObject* arg0);
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov000_02178d28(Struct_ov000_02178d28_2* arg0, Struct_ov
 #if !defined(jpn)
     char var8[0x800];
 #endif
-    func_020dd040(var2->unknown_4_0_, var6);
+    GetActionDescription_020dd040(var2->unknown_4_0_, var6);
 #if defined(jpn)
     var0 = var6;
 #else

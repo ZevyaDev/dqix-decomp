@@ -144,7 +144,7 @@ extern "C" void BuildSkillTable_0209a470(SkillTable_0209a470*, SafeAllocator*, S
 extern "C" void ClearSpellTable_0209a804(int*);
 extern "C" void BuildSpellTable_0209a8b4(SpellTable_02086f24_6*, SafeAllocator*, Struct_02013fb4*, int);
 extern "C" void UnloadExtraSoundSet_0205eb80(void*);
-extern "C" int func_0204671c(Struct_0204671c*);
+extern "C" int GetGlobalFlags_0204671c(Struct_0204671c*);
 extern "C" void func_ov000_02180b3c(void*);
 extern "C" Struct_ov026_021d8ba0_8* func_ov000_0216f208(void*);
 extern "C" void func_ov000_0216118c(void*, int);
@@ -233,7 +233,7 @@ int IsLocalWirelessGuest_0202c540(int*);
 void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
 int func_ov026_021ddd84(GameResources*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, int);
 void func_ov017_021c847c();
-void func_020dd0b0(int, void*);
+void GetBattleString_020dd0b0(int, void*);
 #if defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int);
 #else
@@ -604,7 +604,7 @@ state1:
         }
         arg0->unknown_7734_ = arg0->unknown_55f4_;
         arg0->unknown_7710_ = 0;
-        arg0->unknown_7738_ = func_0204671c((Struct_0204671c*)func_020d6c00());
+        arg0->unknown_7738_ = GetGlobalFlags_0204671c((Struct_0204671c*)func_020d6c00());
         arg0->unknown_eb4_ = 0;
         SetBattleSceneFlags_ov000_02160fa8(arg0, 0x80000);
         ClearFlags00(var18, 0x10);
@@ -931,7 +931,7 @@ state1:
 #else
                 void* var90 = GetMessageWindow_020421a0()->unknown_5c_;
                 memset(var90, 0, 0x960);
-                func_020dd0b0(0, var90);
+                GetBattleString_020dd0b0(0, var90);
                 StartMessage_0204500c(var21, var90, 0, 0xe3);
                 var21->unknown_998_ = 1;
 #endif

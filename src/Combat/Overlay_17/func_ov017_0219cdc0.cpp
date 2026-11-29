@@ -17,12 +17,12 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void RevivePartyMember_02048150(GameObject*, int, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void func_ov017_021cedf4(int, int, int);
-extern "C" void func_ov017_021c9e00(int, int, int, int);
+extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" void LinkPartyFollowers_ov017_021907dc(int, int, int, int, int);
-extern "C" void func_02039d58(unsigned char*);
+extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
 extern "C" void* GetParty_02010828(GameState*);
 
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_0219cdc0(unsigned short arg0, int arg1, signed ch
             SetMotion_02033b88((Struct_02010604*)var9, 0);
             if (arg1) {
                 func_ov017_021cedf4(var8, 1, 0);
-                func_ov017_021c9e00(var8, 0, 0, 1);
+                QueuePartyMemberStatusPacket_ov017_021c9e00(var8, 0, 0, 1);
                 RebuildFieldPartyOrder_ov017_02191108(var2, 1, 1, 1, 1);
             } else {
                 if (var0->GetPartyMemberByIndex(var8)) {
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov017_0219cdc0(unsigned short arg0, int arg1, signed ch
                     GameObject* var11 = (GameObject*)var0->GetPartyMemberByIndex(var8);
                     if (var11) {
                         var11->obj3D_.SetInheritedAlpha(31);
-                        func_02039d58((unsigned char*)var11);
+                        ClearFadeInOnMove_02039d58((unsigned char*)var11);
                     }
                 }
             }
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov017_0219cdc0(unsigned short arg0, int arg1, signed ch
                     (*(unsigned int*)((char*)var13 + Enum_ov017_0219cdc0_396)) &= ~1;
                     SetMotion_02033b88((Struct_02010604*)var13, 0);
                     func_ov017_021cedf4(var16, 1, 0);
-                    func_ov017_021c9e00(var16, 0, 0, 1);
+                    QueuePartyMemberStatusPacket_ov017_021c9e00(var16, 0, 0, 1);
                     RebuildFieldPartyOrder_ov017_02191108(var2, 1, 1, 1, 1);
                 }
             } else if (var16 && !(**(unsigned int**)((char*)var13 + 0x130) & 1)) var14 = 0;
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov017_0219cdc0(unsigned short arg0, int arg1, signed ch
                 (*(unsigned int*)((char*)var18 + Enum_ov017_0219cdc0_396)) &= ~1;
                 SetMotion_02033b88((Struct_02010604*)var18, 0);
                 func_ov017_021cedf4(0, 1, 0);
-                func_ov017_021c9e00(0, 0, 0, 1);
+                QueuePartyMemberStatusPacket_ov017_021c9e00(0, 0, 0, 1);
                 RebuildFieldPartyOrder_ov017_02191108(var2, 1, 1, 1, 1);
             }
         }

@@ -23,8 +23,8 @@ struct Struct_ov002_0215b8c8 {
 extern "C" void func_ov002_0215b8c8(struct Struct_ov002_0215b8c8 *arg0, const char *arg1,
                                                                         int arg2);
 
-// USA: func_ov002_0215cd98
-extern "C" ARM void func_ov002_0215cd98(unsigned char *arg0, char *arg1, int arg2) {
+// USA: BuildItemCommandWindowText_ov002_0215cd98
+extern "C" ARM void BuildItemCommandWindowText_ov002_0215cd98(unsigned char *arg0, char *arg1, int arg2) {
     if (arg1 == NULL) return;
 
     short var0   = 0x4b0;

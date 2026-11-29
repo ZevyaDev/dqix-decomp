@@ -84,8 +84,8 @@ extern "C" void func_ov002_02156178(unsigned char*);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void*);
 extern "C" int func_ov002_02154c30(void*);
 extern "C" void func_ov002_0215b648(unsigned char*);
-extern "C" void func_ov002_02156bc8(Struct_ov002_02155960_7*);
-extern "C" void func_ov002_02156c7c(Struct_ov002_02155960_7*);
+extern "C" void QueueMenuTableLoads_ov002_02156bc8(Struct_ov002_02155960_7*);
+extern "C" void BuildLoadedMenuTables_ov002_02156c7c(Struct_ov002_02155960_7*);
 extern "C" void func_ov002_021561b0(Struct_ov002_02155960_7*);
 extern "C" Struct_ov002_02155960_4* GetCursorTextWindow_0205d8c4(Struct_ov002_02155960_2*);
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char*);
@@ -125,8 +125,8 @@ extern "C" ARM int func_ov002_02155960(Struct_ov002_02155960_7* arg0, int arg1) 
         arg0->unknown_1cc4_ = func_ov002_02154c30(arg0->unknown_ec8_.unknown_ba8_);
         func_ov002_0215b648((unsigned char*)arg0);
         if ((arg0->unknown_247c_ & 0x20) == 0) {
-            func_ov002_02156bc8(arg0);
-            func_ov002_02156c7c(arg0);
+            QueueMenuTableLoads_ov002_02156bc8(arg0);
+            BuildLoadedMenuTables_ov002_02156c7c(arg0);
         }
         func_ov002_021561b0(arg0);
         Struct_ov002_02155960_4* var1 = GetCursorTextWindow_0205d8c4((Struct_ov002_02155960_2*)&arg0->unknown_ec8_);

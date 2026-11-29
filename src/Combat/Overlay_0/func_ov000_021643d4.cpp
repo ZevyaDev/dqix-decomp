@@ -178,10 +178,10 @@ extern "C" Struct_ov000_0215f7a8* FindFieldMonsterById_ov017_021a278c(void*, int
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" int IsOnLadder_02039d7c(char*);
 struct Struct_02039d84;
-extern "C" void func_02039d84(Struct_02039d84*);
+extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
 extern "C" void func_ov017_021d440c(int arg0);
 extern "C" void func_0203409c(unsigned char*);
-extern "C" void func_02039d58(unsigned char*);
+extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void*);
 void Vector3fixMultiplyScalar(const Vector3i* v, int s, Vector3i* out);
 extern "C" void FacePositionInstantly_020338d4(Struct_020338d4*, Struct_ov009_0218aa28*);
@@ -196,10 +196,10 @@ extern "C" void UnloadZone_ov017_0219bf74();
 extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
 extern "C" struct Struct_ov017_0219e384* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" void func_ov017_021a27e8(void* arg0);
+extern "C" void ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(void* gameResources);
 extern "C" void UnloadFieldIcons_ov017_0219b938(int gameResources);
 extern "C" int GetNPCManager_0203cf4c();
-extern "C" int func_0203e06c(void*);
+extern "C" int GetNPCCount_0203e06c(void*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
@@ -217,7 +217,7 @@ extern "C" void func_ov017_021a1114(char*);
 extern "C" void func_ov017_021a07f4(int arg0);
 extern "C" void func_ov017_0219dffc(void*, int);
 struct Struct_02053da0;
-extern "C" void func_02053da0(char*, Struct_02053da0*);
+extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void func_ov000_02161300(Struct_ov000_021643d4_7* arg0, int arg1);
 extern "C" void func_02039894(unsigned char*);
 extern "C" int IsLocalWirelessGuest_0202c540(int wireless);
@@ -264,7 +264,7 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
         Struct_ov000_0215f7a8* var13 = (Struct_ov000_0215f7a8*)var0->GetPartyMemberByIndex(var12);
         if (!var13) continue;
         if (IsOnLadder_02039d7c((char*)var13)) {
-            func_02039d84((Struct_02039d84*)var13);
+            StopLadderAction_02039d84((Struct_02039d84*)var13);
             func_ov017_021d440c(var12);
             if (var9) {
                 var13->unknown_44_ = var9->unknown_44_;
@@ -274,7 +274,7 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
         arg0->unknown_5910_[var12].unknown_c_ = var13->unknown_50_.y;
         func_0203409c((unsigned char*)var13);
         ((Object3D*)var13)->SetInheritedAlpha(0x1f);
-        func_02039d58((unsigned char*)var13);
+        ClearFadeInOnMove_02039d58((unsigned char*)var13);
         if (arg0->unknown_2a0_->unknown_c_ == 0x1b) {
             Struct_ov000_0215f7a8* var14 = (Struct_ov000_0215f7a8*)var0->GetPartyMemberByIndex(0);
             if (!var14) continue;
@@ -341,14 +341,14 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
         *(unsigned short*)var28 = var27;
         var28[0xa] = 0;
     }
-    func_ov017_021a27e8((void*)var3);
+    ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8((void*)var3);
     UnloadFieldIcons_ov017_0219b938(var3);
     for (int var29 = 0; var29 < 12; var29++) {
         Struct_ov000_0215f7a8* var30 = (Struct_ov000_0215f7a8*)var0->GetMaybeFieldMonsterByIndex(var29 + (var4->unknown_2_0_ * 12 + 0x70));
         if (var30) ((Object3D*)var30)->Destroy();
     }
     int var31 = GetNPCManager_0203cf4c();
-    if (func_0203e06c((void*)var31) > 0) {
+    if (GetNPCCount_0203e06c((void*)var31) > 0) {
         SetBattleSceneFlags_ov000_02160fa8(arg0, 0x1000);
     }
     ResetNPCManager_0203cfb4((NPCManager_0203cfb4*)var31);
@@ -412,7 +412,7 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
         var39->unknown_160_ = var39->unknown_44_;
         var39->unknown_16c_ = var39->unknown_50_;
         var39->unknown_15c_ = ((Object3D*)var39)->GetField06();
-        func_02053da0((char*)var39, (Struct_02053da0*)&arg0->unknown_5728_[var38]);
+        SetBattleCommand_02053da0((char*)var39, (Struct_02053da0*)&arg0->unknown_5728_[var38]);
         func_ov000_02161300(arg0, var38);
         func_02039894((unsigned char*)var39);
         if (var39->unknown_0_ & 0x1000) {
