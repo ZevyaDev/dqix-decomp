@@ -12,13 +12,13 @@
 struct GlobalFlags_02012de8;
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
-extern "C" int func_ov017_02191b58(void*, int);
+extern "C" int GetCombatantAppearanceFlags_ov017_02191b58(void*, int);
 extern "C" void func_ov017_02191e5c(int, int, short, unsigned char, unsigned short);
 extern "C" void func_ov017_02191f4c(int, int);
 static inline int inline_ov017_02191cc0(GameObject* arg0) { return arg0->obj3D_.GetField06(); }
 extern "C" void func_ov017_0219230c(unsigned char* arg0, int arg1, int arg2);
 extern "C" void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* gameResources, int memberIndex);
-extern "C" unsigned char* func_ov017_0219219c(unsigned char* arg0, int arg1);
+extern "C" unsigned char* FindCombatantAppearanceFlags_ov017_0219219c(unsigned char* gameResources, int combatantIndex);
 
 // USA: func_ov017_02191cc0
 extern "C" ARM void func_ov017_02191cc0(unsigned char* arg0) {
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov017_02191cc0(unsigned char* arg0) {
     unsigned short var2 = inline_ov017_02191cc0(var1);
 
     for (int var3 = 0; var3 <= 199; var3++) {
-        int var4 = func_ov017_02191b58(arg0, var3);
+        int var4 = GetCombatantAppearanceFlags_ov017_02191b58(arg0, var3);
         if (!(var4 & 1)) continue;
         GameObject* var5 = var0->GetGameObjectByIndex(var3);
         if (var5 != 0 && var2 != inline_ov017_02191cc0(var5)) continue;
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_02191cc0(unsigned char* arg0) {
             func_ov017_02191f4c((int)arg0, var3);
             RestorePartyMemberPolygonIDs_ov017_02192400(arg0, var3);
         }
-        unsigned char* var10 = func_ov017_0219219c(arg0, var3);
+        unsigned char* var10 = FindCombatantAppearanceFlags_ov017_0219219c(arg0, var3);
         if (var10 != 0) *var10 &= ~1;
     }
 }
