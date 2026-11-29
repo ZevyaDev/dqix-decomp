@@ -7,24 +7,24 @@ struct Struct_02012fa4;
 
 extern char data_020f14d0[];
 
-// USA: func_02096604
-extern "C" ARM void func_02096604(char* arg0, int arg1) {
-    int var0;
-    char var1[0x40];
-    for (var0 = 0; var0 < 4; var0++) {
-        sprintf(var1, data_020f14d0, var0);
-        ((SPRSprite*)((struct Struct_02012fa4*)(arg0 + var0 * 0x88)))->Reset();
-        ((SPRSprite*)((struct Struct_02012fa4*)(arg0 + var0 * 0x88)))->LoadAnimationFromFile((const char*)(var1), (SafeAllocator*)(arg1));
+// USA: LoadArrowSprites_02096604
+extern "C" ARM void LoadArrowSprites_02096604(char* arrowSprites, int allocator) {
+    int i;
+    char fileName[0x40];
+    for (i = 0; i < 4; i++) {
+        sprintf(fileName, data_020f14d0, i);
+        ((SPRSprite*)((struct Struct_02012fa4*)(arrowSprites + i * 0x88)))->Reset();
+        ((SPRSprite*)((struct Struct_02012fa4*)(arrowSprites + i * 0x88)))->LoadAnimationFromFile((const char*)(fileName), (SafeAllocator*)(allocator));
     }
-    *(unsigned char*)(arg0 + 0x220) = 0;
-    *(unsigned char*)(arg0 + 0x221) = 0;
-    *(unsigned char*)(arg0 + 0x222) = 0;
-    *(unsigned char*)(arg0 + 0x223) = 0;
-    *(unsigned char*)(arg0 + 0x224) = 0;
-    *(unsigned char*)(arg0 + 0x225) = 0;
-    *(unsigned short*)(arg0 + 0x228) = 0;
-    *(unsigned short*)(arg0 + 0x22a) = 0;
-    *(unsigned short*)(arg0 + 0x22c) = 0;
-    *(unsigned char*)(arg0 + 0x230) = 0;
-    *(unsigned char*)(arg0 + 0x226) = 0;
+    *(unsigned char*)(arrowSprites + 0x220) = 0;
+    *(unsigned char*)(arrowSprites + 0x221) = 0;
+    *(unsigned char*)(arrowSprites + 0x222) = 0;
+    *(unsigned char*)(arrowSprites + 0x223) = 0;
+    *(unsigned char*)(arrowSprites + 0x224) = 0;
+    *(unsigned char*)(arrowSprites + 0x225) = 0;
+    *(unsigned short*)(arrowSprites + 0x228) = 0;
+    *(unsigned short*)(arrowSprites + 0x22a) = 0;
+    *(unsigned short*)(arrowSprites + 0x22c) = 0;
+    *(unsigned char*)(arrowSprites + 0x230) = 0;
+    *(unsigned char*)(arrowSprites + 0x226) = 0;
 }

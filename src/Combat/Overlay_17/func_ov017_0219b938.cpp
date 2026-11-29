@@ -19,7 +19,7 @@ struct Struct_ov017_0219b938 {
 };
 
 extern "C" struct Struct_ov017_0219b938* GetZone3D_02012fe4(void);
-extern "C" void func_020966a0(struct Struct_020966a0* arg0);
+extern "C" void ReleaseArrowSprites_020966a0(struct Struct_020966a0* arrowSprites);
 extern "C" void* func_0208e9e8(void);
 extern "C" void func_0208f36c(void* arg0, int arg1);
 
@@ -57,7 +57,7 @@ extern "C" ARM void UnloadFieldIcons_ov017_0219b938(struct Struct_ov017_0219b938
     struct Struct_ov017_0219b938* zone = GetZone3D_02012fe4();
     zone->inline_ov017_0219b938(0)->Func0207e2e0();
     zone->inline_ov017_0219b938(1)->Func0207e2e0();
-    func_020966a0(gameResources->unknown_4328_);
+    ReleaseArrowSprites_020966a0(gameResources->unknown_4328_);
     struct Struct_ov017_021d64b0 spriteIndices = data_ov017_021d64b0;
     int i;
     for (i = 0; spriteIndices.indices_0_[i] >= 0; i++) {

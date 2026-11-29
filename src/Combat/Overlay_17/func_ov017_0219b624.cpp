@@ -30,7 +30,7 @@ extern const char data_ov017_021d751f[], data_ov017_021d7526[], data_ov017_021d7
 extern const char data_ov017_021d7544[], data_ov017_021d7555[], data_ov017_021d7567[];
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" void* func_0208e9e8();
-extern "C" void func_02096604(char*, int);
+extern "C" void LoadArrowSprites_02096604(char*, int);
 extern "C" {
 Zone3D* GetZone3D_02012fe4();
 void func_02018d28(Zone3D*, SafeAllocator*, void*, unsigned int);
@@ -119,7 +119,7 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
         }
     }
     BackgroundLoader::RemoveLockGlobal();
-    func_02096604(static_cast<char*>(gameResources->unknown_ptr_4328), (int)allocator);
+    LoadArrowSprites_02096604(static_cast<char*>(gameResources->unknown_ptr_4328), (int)allocator);
     ((TextureArena*)((char*)textureArena))->Save();
     ((Struct_02012fa4**)zone->unk_480)[0] = &gameResources->substruct_array_2b90[5];
     ((Struct_02012fa4**)zone->unk_480)[1] = &gameResources->substruct_array_2b90[6];

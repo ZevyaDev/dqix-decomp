@@ -8,10 +8,10 @@ struct Struct_020966a0 {
     unsigned char unknown_0_[0x88];
 };
 
-// USA: func_020966a0
-extern "C" ARM void func_020966a0(struct Struct_020966a0* arg0) {
-    int var0;
-    for (var0 = 0; var0 < 4; var0++) {
-        ((SPRSprite*)((struct Struct_02012fa4*)&arg0[var0]))->Release();
+// USA: ReleaseArrowSprites_020966a0
+extern "C" ARM void ReleaseArrowSprites_020966a0(struct Struct_020966a0* arrowSprites) {
+    int i;
+    for (i = 0; i < 4; i++) {
+        ((SPRSprite*)((struct Struct_02012fa4*)&arrowSprites[i]))->Release();
     }
 }
