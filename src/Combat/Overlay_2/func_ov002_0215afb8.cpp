@@ -12,7 +12,7 @@ struct TextWindow_0205d0e0 {
     short tileY_ae_;
     unsigned char unknown_b0_[0xc];
     short unknown_bc_;
-    short unknown_be_;
+    short cursorY_be_;
 };
 extern "C" struct TextWindow_0205d0e0 *GetCursorTextWindow_0205d8c4(struct TextWindowManager_0205d81c *windowManager);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char *textWindow);
@@ -38,45 +38,45 @@ enum { Enum_ov002_0215afb8_9340 = 0x247c, Enum_ov002_0215afb8_3784 = 0xec8, Enum
 namespace {
 struct Struct_ov002_0215afb8 {
     unsigned char unknown_0_[4];
-    YesNoWindow_020e28dc* unknown_4_;
+    YesNoWindow_020e28dc* yesNoWindow_4_;
     unsigned char unknown_8_[Enum_ov002_0215afb8_3784 - 8];
-    Struct_ov023_021d9c7c unknown_ec8_;
+    Struct_ov023_021d9c7c windowManager_ec8_;
     unsigned char unknown_f84_[Enum_ov002_0215afb8_6760 - Enum_ov002_0215afb8_3784 - sizeof(Struct_ov023_021d9c7c)];
-    void* unknown_1a68_;
-    SpriteAnimationList_0205a254* unknown_1a6c_;
+    void* spriteSet_1a68_;
+    SpriteAnimationList_0205a254* spriteList_1a6c_;
     unsigned char unknown_1a70_[Enum_ov002_0215afb8_7072 - Enum_ov002_0215afb8_6764 - 4];
-    int unknown_1ba0_;
+    int ticks_1ba0_;
     unsigned char unknown_1ba4_[Enum_ov002_0215afb8_9340 - Enum_ov002_0215afb8_7072 - 4];
-    int unknown_247c_;
+    int flags_247c_;
 };
 }
 
 // JPN: func_ov002_0215c318
-// USA: func_ov002_0215afb8
-extern "C" ARM void func_ov002_0215afb8(char *arg0) {
-    Struct_ov002_0215afb8* var0 = ((Struct_ov002_0215afb8*)(arg0));
-    struct SpriteAnimation_0205a254_2 *var1;
+// USA: DrawMenuCursorSprite_ov002_0215afb8
+extern "C" ARM void DrawMenuCursorSprite_ov002_0215afb8(char *menuBytes) {
+    Struct_ov002_0215afb8* menu = ((Struct_ov002_0215afb8*)(menuBytes));
+    struct SpriteAnimation_0205a254_2 *sprite;
 
-    if (!(var0->unknown_247c_ & 4)) return;
+    if (!(menu->flags_247c_ & 4)) return;
 
-    struct TextWindow_0205d0e0 *var2 = GetCursorTextWindow_0205d8c4(((TextWindowManager_0205d81c*)(&var0->unknown_ec8_)));
-    if (var2 == NULL) return;
-    if (!IsTextWindowOpen_0204c7e0(((unsigned char*)(var2)))) return;
-    struct YesNoWindow_020e28dc *var3 = var0->unknown_4_;
-    if (var3 == NULL) return;
-    if (IsYesNoWindowOpen_020e28dc(var3)) return;
+    struct TextWindow_0205d0e0 *cursorWindow = GetCursorTextWindow_0205d8c4(((TextWindowManager_0205d81c*)(&menu->windowManager_ec8_)));
+    if (cursorWindow == NULL) return;
+    if (!IsTextWindowOpen_0204c7e0(((unsigned char*)(cursorWindow)))) return;
+    struct YesNoWindow_020e28dc *yesNoWindow = menu->yesNoWindow_4_;
+    if (yesNoWindow == NULL) return;
+    if (IsYesNoWindowOpen_020e28dc(yesNoWindow)) return;
 
-    short var4 = (short) (var2->tileX_ac_ * 8);
-    short var5 = (short) (var2->tileY_ae_ * 8);
-    var4 += var2->unknown_bc_;
-    var5 += var2->unknown_be_;
-    struct SpriteAnimationList_0205a254 *var6 = var0->unknown_1a6c_;
-    ((OBJSpriteSet::List*)(var6))->PlaySpriteAnimation(0);
-    var1 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var6))->GetSprite(0));
-    if (var1 != NULL) {
-        var1->unknown_15_ |= 8;
+    short x = (short) (cursorWindow->tileX_ac_ * 8);
+    short y = (short) (cursorWindow->tileY_ae_ * 8);
+    x += cursorWindow->unknown_bc_;
+    y += cursorWindow->cursorY_be_;
+    struct SpriteAnimationList_0205a254 *spriteList = menu->spriteList_1a6c_;
+    ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
+    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != NULL) {
+        sprite->unknown_15_ |= 8;
     }
-    ((OBJSpriteSet::List*)(((SpriteAnimationList_0205a330*)(var6))))->UpdateAll(var0->unknown_1ba0_);
-    SetSpriteAnimationPosition_020e27ec(var6, 0, var4 - 8, var5 - 2);
-    ((OBJSpriteSet*)(var0->unknown_1a68_))->DrawAll();
+    ((OBJSpriteSet::List*)(((SpriteAnimationList_0205a330*)(spriteList))))->UpdateAll(menu->ticks_1ba0_);
+    SetSpriteAnimationPosition_020e27ec(spriteList, 0, x - 8, y - 2);
+    ((OBJSpriteSet*)(menu->spriteSet_1a68_))->DrawAll();
 }

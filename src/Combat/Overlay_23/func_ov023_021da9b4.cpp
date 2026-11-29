@@ -17,7 +17,7 @@ struct TextWindow_0205d0e0 {
     unsigned char unknown_0_[0xac];
     short tileX_ac_, tileY_ae_;
     unsigned char unknown_b0_[12];
-    short unknown_bc_, unknown_be_;
+    short unknown_bc_, cursorY_be_;
     unsigned char unknown_c0_[4];
     unsigned char unknown_c4_;
     unsigned char unknown_c5_[0x1b];
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov023_021da9b4(Struct_ov009_021842a0* arg0) {
     short var6 = (short)(var5->tileX_ac_ << 3);
     short var7 = (short)(var5->tileY_ae_ << 3);
     var6 = (short)(var6 + var5->unknown_bc_);
-    var7 = (short)(var7 + var5->unknown_be_);
+    var7 = (short)(var7 + var5->cursorY_be_);
     ((OBJSpriteSet::List*)(arg0->unknown_7ec_))->SetSpriteOBJIndex(0, 0x3f);
     ((OBJSpriteSet::List*)(arg0->unknown_7ec_))->PlaySpriteAnimation(0);
     SpriteAnimation_0205a254_2* var8 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_7ec_))->GetSprite(0));
