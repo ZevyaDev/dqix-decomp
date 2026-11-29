@@ -28,10 +28,10 @@ extern "C" int func_ov002_02168c00(unsigned char *arg0);
 extern "C" void ClearAccoladeTable_020a13c4(struct Struct_020a13c4 *table);
 extern "C" void func_020a13e4(void *arg0, void *arg1, int arg2, unsigned short arg3, unsigned char arg4);
 extern "C" void *FindAccolade_020a15bc(struct AccoladeTable_020a15bc *table, int accoladeId);
-extern "C" void func_ov002_02168c38(struct Struct_ov002_021688f8 *arg0);
-extern "C" void func_ov002_02168d10(unsigned char *arg0, int arg1);
+extern "C" void InitAccoladeEntry_ov002_02168c38(struct Struct_ov002_021688f8 *entry);
+extern "C" void SetAccoladeEntryName_ov002_02168d10(unsigned char *entry, int name);
 extern "C" int AwardAccolades_ov023_021ed724(void *table, short *accoladeIds, int idCount);
-extern "C" void func_ov002_02168ca8(unsigned char *arg0, void *arg1);
+extern "C" void CopyAccoladeEntry_ov002_02168ca8(unsigned char *entry, void *source);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" char data_ov002_0216d326[];
@@ -86,22 +86,22 @@ extern "C" ARM void func_ov002_021688f8(char *arg0) {
 #endif
         var5 = (unsigned char *) ((SafeAllocator *) (arg0 + REGION_VALUE(0x3c8, 0x64) + REGION_VALUE(0x400, 0x800)))->Allocate(50 * sizeof(Struct_ov002_021688f8));
         for (var6 = 0; var6 < var7; var6++) {
-            func_ov002_02168c38((struct Struct_ov002_021688f8 *) (var5 + var6 * sizeof(Struct_ov002_021688f8)));
+            InitAccoladeEntry_ov002_02168c38((struct Struct_ov002_021688f8 *) (var5 + var6 * sizeof(Struct_ov002_021688f8)));
             void *var12 =
                 FindAccolade_020a15bc(*(struct AccoladeTable_020a15bc **) (arg0 + 0x2000 + REGION_VALUE(0x294, 0x464)), var4[var6]);
             if (var12 == NULL) continue;
             int var13 = ((int)var0.GetString(var4[var6]));
             if (var13 == 0) continue;
-            func_ov002_02168ca8(var5 + var6 * sizeof(Struct_ov002_021688f8), var12);
-            func_ov002_02168d10(var5 + var6 * sizeof(Struct_ov002_021688f8), var13);
+            CopyAccoladeEntry_ov002_02168ca8(var5 + var6 * sizeof(Struct_ov002_021688f8), var12);
+            SetAccoladeEntryName_ov002_02168d10(var5 + var6 * sizeof(Struct_ov002_021688f8), var13);
         }
         *(void **) (arg0 + 0x2000 + REGION_VALUE(0x294, 0x464)) = NULL;
         ((SafeAllocator *) (arg0 + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800)))->Reset();
         *(void **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) = ((SafeAllocator *) (arg0 + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800)))->Allocate(var7 * sizeof(Struct_ov002_021688f8));
         for (int var14 = 0; var14 < var7; var14++) {
-            func_ov002_02168c38((struct Struct_ov002_021688f8 *) (*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) + var14 * sizeof(Struct_ov002_021688f8)));
-            func_ov002_02168ca8(*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) + var14 * sizeof(Struct_ov002_021688f8), var5 + var14 * sizeof(Struct_ov002_021688f8));
-            func_ov002_02168d10(*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) + var14 * sizeof(Struct_ov002_021688f8),
+            InitAccoladeEntry_ov002_02168c38((struct Struct_ov002_021688f8 *) (*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) + var14 * sizeof(Struct_ov002_021688f8)));
+            CopyAccoladeEntry_ov002_02168ca8(*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) + var14 * sizeof(Struct_ov002_021688f8), var5 + var14 * sizeof(Struct_ov002_021688f8));
+            SetAccoladeEntryName_ov002_02168d10(*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x29c, 0x46c)) + var14 * sizeof(Struct_ov002_021688f8),
                                                  (int) (var5 + var14 * sizeof(Struct_ov002_021688f8) + 0xc));
         }
         *(unsigned char *) (arg0 + 0x2000 + REGION_VALUE(0x2a0, 0x470)) = var7;

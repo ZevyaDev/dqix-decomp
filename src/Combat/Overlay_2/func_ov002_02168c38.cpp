@@ -13,16 +13,16 @@ struct Struct_ov002_021688f8 {
 #endif
 };
 
-// USA: func_ov002_02168c38
-extern "C" ARM void func_ov002_02168c38(struct Struct_ov002_021688f8* arg0) {
-    arg0->unknown_0_ &= ~0x1ff;
-    arg0->unknown_0_ &= 0xfffc01ff;
-    arg0->unknown_0_ &= 0xf803ffff;
-    arg0->unknown_0_ &= ~0x38000000;
-    arg0->unknown_0_ &= ~0xc0000000;
-    arg0->unknown_4_ = NULL;
-    arg0->unknown_8_ = 0;
-    memset(arg0->unknown_c_, 0, 0x38);
-    memset(arg0->unknown_44_, 0, sizeof(arg0->unknown_44_));
-    arg0->unknown_4_ = arg0->unknown_44_;
+// USA: InitAccoladeEntry_ov002_02168c38
+extern "C" ARM void InitAccoladeEntry_ov002_02168c38(struct Struct_ov002_021688f8* entry) {
+    entry->unknown_0_ &= ~0x1ff;
+    entry->unknown_0_ &= 0xfffc01ff;
+    entry->unknown_0_ &= 0xf803ffff;
+    entry->unknown_0_ &= ~0x38000000;
+    entry->unknown_0_ &= ~0xc0000000;
+    entry->unknown_4_ = NULL;
+    entry->unknown_8_ = 0;
+    memset(entry->unknown_c_, 0, 0x38);
+    memset(entry->unknown_44_, 0, sizeof(entry->unknown_44_));
+    entry->unknown_4_ = entry->unknown_44_;
 }
