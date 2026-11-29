@@ -27,7 +27,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void func_ov017_02195ecc(unsigned char* arg0, int arg1);
-extern "C" void func_ov017_021959ec(void* arg0);
+extern "C" void UpdateGameStateCamera_ov017_021959ec(void* arg0);
 extern "C" void func_020c3a0c(int arg0);
 extern "C" void func_ov017_02195bbc(unsigned char* arg0);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov017_02195a20(unsigned char* arg0) {
     if (arg0[Enum_ov017_02195a20_17546] == 0) {
         func_ov017_02195ecc(arg0, 1);
     }
-    func_ov017_021959ec(arg0);
+    UpdateGameStateCamera_ov017_021959ec(arg0);
     Nitro3DRenderConfig::SubmitToFifo();
     Nitro3D_FlushFifoQueue();
     LightingManager::GetInstance()->SubmitToRenderConfig();

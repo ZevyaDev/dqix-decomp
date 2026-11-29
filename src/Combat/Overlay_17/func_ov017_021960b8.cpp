@@ -56,7 +56,7 @@ extern "C" void func_02096824(unsigned char*);
 extern "C" int* GetNoticeQueue_020936f8();
 extern "C" void func_02093f68(char*);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_ov017_021959ec(void*);
+extern "C" void UpdateGameStateCamera_ov017_021959ec(void*);
 extern "C" Struct_ov003_02174114* GetMessageWindow_020421a0();
 
 extern Vector3fix data_ov017_021d6408;
@@ -130,6 +130,6 @@ extern "C" ARM void func_ov017_021960b8(Struct_ov017_021960b8* arg0) {
 
     func_02093f68((char*)GetNoticeQueue_020936f8());
     if (((AtmosphericEffectSet*)((char*)GetZone3D_02012fe4() + Enum_ov017_021960b8_244))->Draw()) {
-        func_ov017_021959ec(arg0);
+        UpdateGameStateCamera_ov017_021959ec(arg0);
     }
 }
