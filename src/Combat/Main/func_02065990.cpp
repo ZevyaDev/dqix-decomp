@@ -81,7 +81,7 @@ extern "C" void func_ov016_0218b5c0(int arg0, signed char arg1);
 extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(signed char memberIndex);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
-extern "C" void func_ov017_021a5ab0(void* arg0);
+extern "C" void RebuildFieldMenuMemberListWindows_ov017_021a5ab0(void* arg0);
 extern "C" void* GetNPCManager_0203cf4c();
 struct NPCManager_0203dce4_2;
 extern "C" void* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
@@ -333,7 +333,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                         RequestPartyMemberPanelRedraw_ov017_0218b5f8(var17);
                         unsigned char* var22 = ((unsigned char*)GetGameResources());
                         if (IsTypeInQueue_02046b60((Queue_02038598_5*)(*(void**)(var22 + REGION_VALUE(0x34ec, 0x36fc))), 0xc) != 0) {
-                            func_ov017_021a5ab0(*(void**)(var22 + REGION_VALUE(0x350c, 0x371c)));
+                            RebuildFieldMenuMemberListWindows_ov017_021a5ab0(*(void**)(var22 + REGION_VALUE(0x350c, 0x371c)));
                         }
                     }
                 }
