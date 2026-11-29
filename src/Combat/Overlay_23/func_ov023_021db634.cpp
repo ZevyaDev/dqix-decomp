@@ -107,7 +107,7 @@ extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void GetAlchemyRecipeStates_020ac2d4(int, short* recipeIds, void* states, int count);
 extern "C" int func_0206e384(unsigned char* arg0);
-extern "C" int func_0206e3d4(int arg0, int arg1);
+extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" unsigned int func_ov023_021db564(char* arg0);
 extern "C" void func_ov023_021dbb20(struct Struct_ov023_021db634_7* arg0, struct Struct_ov023_021db634_7* arg1);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
@@ -217,7 +217,7 @@ extern "C" ARM void func_ov023_021db634(Struct_ov023_021db634_3* arg0, Struct_ov
             {
                 void* var23 = func_0205ec34();
                 int var24 = func_0206e384((unsigned char*)var23);
-                if (!((1 << (func_0206e3d4((int)var23, 0x17) - 1)) & (var24 << 0x10)))
+                if (!((1 << (GetPartyTrickByListId_0206e3d4((int)var23, 0x17) - 1)) & (var24 << 0x10)))
                     continue;
                 var15.unknown_4_ = 3;
                 var16 = var2;

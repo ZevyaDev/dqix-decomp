@@ -2644,8 +2644,8 @@ IsQuestUnlocked_0206e2dc kind:function(arm,size=0x40) addr:0x0206e2dc
 func_0206e31c kind:function(arm,size=0x2c) addr:0x0206e31c
 func_0206e348 kind:function(arm,size=0x3c) addr:0x0206e348
 func_0206e384 kind:function(arm,size=0x50) addr:0x0206e384
-func_0206e3d4 kind:function(arm,size=0x14) addr:0x0206e3d4
-func_0206e3e8 kind:function(arm,size=0x3c) addr:0x0206e3e8
+GetPartyTrickByListId_0206e3d4 kind:function(arm,size=0x14) addr:0x0206e3d4
+FindPartyTrickListId_0206e3e8 kind:function(arm,size=0x3c) addr:0x0206e3e8
 func_0206e424 kind:function(arm,size=0x134) addr:0x0206e424
 func_0206e558 kind:function(arm,size=0x1b4) addr:0x0206e558
 func_0206e70c kind:function(arm,size=0x3c) addr:0x0206e70c
@@ -6413,7 +6413,7 @@ data_020e7f84 kind:data(any) addr:0x020e7f84
 data_020e80cc kind:data(any) addr:0x020e80cc
 data_020e833c kind:data(any) addr:0x020e833c
 data_020e87b4 kind:data(any) addr:0x020e87b4
-data_020e87c0 kind:data(any) addr:0x020e87c0
+gPartyTrickListOrder_020e87c0 kind:data(any) addr:0x020e87c0
 data_020e8804 kind:data(any) addr:0x020e8804
 data_020e8834 kind:data(any) addr:0x020e8834
 data_020e883c kind:data(any) addr:0x020e883c

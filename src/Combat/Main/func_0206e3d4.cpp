@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern short data_020e87c0[];
+extern short gPartyTrickListOrder_020e87c0[];
 
-// USA: func_0206e3d4
-extern "C" ARM short func_0206e3d4(int arg0, int arg1) {
-    return data_020e87c0[arg1];
+// USA: GetPartyTrickByListId_0206e3d4
+extern "C" ARM short GetPartyTrickByListId_0206e3d4(int flagManager, int listId) {
+    return gPartyTrickListOrder_020e87c0[listId];
 }
