@@ -26,7 +26,7 @@ extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned 
 extern "C" void* func_0202ae18(void);
 extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
-extern "C" void func_ov017_02195ecc(unsigned char* arg0, int arg1);
+extern "C" void DrawWithFixedView_ov017_02195ecc(unsigned char* resources, int drawFlags);
 extern "C" void UpdateGameStateCamera_ov017_021959ec(void* arg0);
 extern "C" void func_020c3a0c(int arg0);
 extern "C" void func_ov017_02195bbc(unsigned char* arg0);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_02195a20(unsigned char* arg0) {
         DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x20;
     }
     if (arg0[Enum_ov017_02195a20_17546] == 0) {
-        func_ov017_02195ecc(arg0, 1);
+        DrawWithFixedView_ov017_02195ecc(arg0, 1);
     }
     UpdateGameStateCamera_ov017_021959ec(arg0);
     Nitro3DRenderConfig::SubmitToFifo();
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov017_02195a20(unsigned char* arg0) {
         func_020c3a0c(0);
     }
     if (GetQueueHeadType_02046b24(*(QueueNode_02015438***)(arg0 + Enum_ov017_02195a20_14076)) == 0x16) {
-        func_ov017_02195ecc(arg0, 2);
+        DrawWithFixedView_ov017_02195ecc(arg0, 2);
     }
     if (var2) {
         while (1) {
@@ -85,6 +85,6 @@ extern "C" ARM void func_ov017_02195a20(unsigned char* arg0) {
     }
     DrawField2D_ov017_021960b8(arg0);
     if (arg0[Enum_ov017_02195a20_17546] != 0) {
-        func_ov017_02195ecc(arg0, 1);
+        DrawWithFixedView_ov017_02195ecc(arg0, 1);
     }
 }
