@@ -2,75 +2,75 @@
 #include "GameState/GameState.h"
 
 
-// USA: func_ov023_021ecbe8
-extern "C" ARM void func_ov023_021ecbe8(char* arg0) {
+// USA: UpdateAccoladeBanner_ov023_021ecbe8
+extern "C" ARM void UpdateAccoladeBanner_ov023_021ecbe8(char* accoladeDisplay) {
 #if defined(jpn)
     enum { Enum_ov023_021ecbe8_580 = 0x15c };
 #else
     enum { Enum_ov023_021ecbe8_580 = 0x244 };
 #endif
-    if (!(*(unsigned short*)(arg0 + 0x438) & 0x40)) return;
+    if (!(*(unsigned short*)(accoladeDisplay + 0x438) & 0x40)) return;
 
-    unsigned char var0 = *(unsigned char*)(arg0 + 0x433);
-    if (var0 == 0) {
-        unsigned char var1 = *(unsigned char*)(arg0 + 0x28);
-        char* var2 = *(char**)(arg0 + 0x20);
-        unsigned int var3 = (*(unsigned int*)(var2 + var1 * Enum_ov023_021ecbe8_580)) >> 30;
+    unsigned char bannerState = *(unsigned char*)(accoladeDisplay + 0x433);
+    if (bannerState == 0) {
+        unsigned char entryIndex = *(unsigned char*)(accoladeDisplay + 0x28);
+        char* entries = *(char**)(accoladeDisplay + 0x20);
+        unsigned int plateType = (*(unsigned int*)(entries + entryIndex * Enum_ov023_021ecbe8_580)) >> 30;
 
-        switch (var3) {
+        switch (plateType) {
         case 0:
-            *(unsigned char*)(arg0 + 0x43d) = 0;
-            *(short*)(arg0 + 0x440) = 3;
-            *(short*)(arg0 + 0x442) = 3;
-            *(short*)(arg0 + 0x444) = 0x1a;
-            *(short*)(arg0 + 0x446) = 7;
+            *(unsigned char*)(accoladeDisplay + 0x43d) = 0;
+            *(short*)(accoladeDisplay + 0x440) = 3;
+            *(short*)(accoladeDisplay + 0x442) = 3;
+            *(short*)(accoladeDisplay + 0x444) = 0x1a;
+            *(short*)(accoladeDisplay + 0x446) = 7;
             break;
         case 1:
-            *(unsigned char*)(arg0 + 0x43d) = 1;
-            *(short*)(arg0 + 0x440) = 3;
-            *(short*)(arg0 + 0x442) = 3;
-            *(short*)(arg0 + 0x444) = 0x1a;
-            *(short*)(arg0 + 0x446) = 7;
+            *(unsigned char*)(accoladeDisplay + 0x43d) = 1;
+            *(short*)(accoladeDisplay + 0x440) = 3;
+            *(short*)(accoladeDisplay + 0x442) = 3;
+            *(short*)(accoladeDisplay + 0x444) = 0x1a;
+            *(short*)(accoladeDisplay + 0x446) = 7;
             break;
         case 2:
-            *(unsigned char*)(arg0 + 0x43d) = 2;
-            *(short*)(arg0 + 0x440) = 0;
-            *(short*)(arg0 + 0x442) = 1;
-            *(short*)(arg0 + 0x444) = 0x20;
-            *(short*)(arg0 + 0x446) = 0xb;
+            *(unsigned char*)(accoladeDisplay + 0x43d) = 2;
+            *(short*)(accoladeDisplay + 0x440) = 0;
+            *(short*)(accoladeDisplay + 0x442) = 1;
+            *(short*)(accoladeDisplay + 0x444) = 0x20;
+            *(short*)(accoladeDisplay + 0x446) = 0xb;
             break;
         }
 
-        *(short*)(arg0 + 0x43a) = 0x60;
-        *(short*)(arg0 + 0x43e) = (short)((*(short*)(arg0 + 0x43a) - (*(short*)(arg0 + 0x442) << 3) - 0x41) / 8 + 2);
-        if (*(short*)(arg0 + 0x43e) <= 0) *(short*)(arg0 + 0x43e) = 0;
-        *(unsigned char*)(arg0 + 0x433) = *(unsigned char*)(arg0 + 0x433) + 1;
+        *(short*)(accoladeDisplay + 0x43a) = 0x60;
+        *(short*)(accoladeDisplay + 0x43e) = (short)((*(short*)(accoladeDisplay + 0x43a) - (*(short*)(accoladeDisplay + 0x442) << 3) - 0x41) / 8 + 2);
+        if (*(short*)(accoladeDisplay + 0x43e) <= 0) *(short*)(accoladeDisplay + 0x43e) = 0;
+        *(unsigned char*)(accoladeDisplay + 0x433) = *(unsigned char*)(accoladeDisplay + 0x433) + 1;
     }
 
-    if (var0 == 1) {
-        GameState* var4 = GameState::GetInstance();
-        unsigned int var5 = var4->GetTickCount();
+    if (bannerState == 1) {
+        GameState* gameState = GameState::GetInstance();
+        unsigned int tickCount = gameState->GetTickCount();
 
-        int var6 = *(unsigned char*)(arg0 + 0x43c) + (int)var5;
-        *(unsigned char*)(arg0 + 0x43c) = (unsigned char)var6;
-        float var7 = (float)(unsigned int)(var6 & 0xff) / 60.0f;
-        float var8 = 1.0f;
-        float var9 = (float)*(short*)(arg0 + 0x43a);
-        float var10 = var7 - var8;
-        float var11 = var9 * var10;
-        *(short*)(arg0 + 0x43a) = (short)(var11 * (var7 - var8));
+        int counter = *(unsigned char*)(accoladeDisplay + 0x43c) + (int)tickCount;
+        *(unsigned char*)(accoladeDisplay + 0x43c) = (unsigned char)counter;
+        float progress = (float)(unsigned int)(counter & 0xff) / 60.0f;
+        float one = 1.0f;
+        float slideOffset = (float)*(short*)(accoladeDisplay + 0x43a);
+        float var10 = progress - one;
+        float scaledOffset = slideOffset * var10;
+        *(short*)(accoladeDisplay + 0x43a) = (short)(scaledOffset * (progress - one));
 
-        *(short*)(arg0 + 0x43e) = (short)((*(short*)(arg0 + 0x43a) - (*(short*)(arg0 + 0x442) << 3) - 0x41) / 8 + 2);
-        if (*(short*)(arg0 + 0x43e) <= 0) *(short*)(arg0 + 0x43e) = 0;
+        *(short*)(accoladeDisplay + 0x43e) = (short)((*(short*)(accoladeDisplay + 0x43a) - (*(short*)(accoladeDisplay + 0x442) << 3) - 0x41) / 8 + 2);
+        if (*(short*)(accoladeDisplay + 0x43e) <= 0) *(short*)(accoladeDisplay + 0x43e) = 0;
 
-        if (*(short*)(arg0 + 0x43a) < 1) {
-            *(short*)(arg0 + 0x43a) = 0;
-            *(unsigned char*)(arg0 + 0x433) = *(unsigned char*)(arg0 + 0x433) + 1;
+        if (*(short*)(accoladeDisplay + 0x43a) < 1) {
+            *(short*)(accoladeDisplay + 0x43a) = 0;
+            *(unsigned char*)(accoladeDisplay + 0x433) = *(unsigned char*)(accoladeDisplay + 0x433) + 1;
         }
     }
 
-    if (var0 != 2) return;
+    if (bannerState != 2) return;
 
-    *(unsigned short*)(arg0 + 0x438) = *(unsigned short*)(arg0 + 0x438) & ~0x40;
-    *(unsigned char*)(arg0 + 0x433) = 0;
+    *(unsigned short*)(accoladeDisplay + 0x438) = *(unsigned short*)(accoladeDisplay + 0x438) & ~0x40;
+    *(unsigned char*)(accoladeDisplay + 0x433) = 0;
 }

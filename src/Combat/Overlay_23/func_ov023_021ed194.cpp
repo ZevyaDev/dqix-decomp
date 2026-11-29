@@ -3,7 +3,7 @@
 
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
-extern "C" void func_ov023_021ed254(void* arg0, void* arg1);
+extern "C" void BuildAccoladeText_ov023_021ed254(void* accoladeDisplay, void* buffer);
 #if defined(jpn)
 extern "C" ARM void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov023_021ed194(char* arg0) {
 
     memset(*(void**)(arg0 + 0x1c), 0, Enum_ov023_021ed194_2400);
 
-    func_ov023_021ed254(arg0, *(void**)(arg0 + 0x1c));
+    BuildAccoladeText_ov023_021ed254(arg0, *(void**)(arg0 + 0x1c));
 
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0 + 0xc4, *(void**)(arg0 + 0x1c), 0, 0, 0, 0, 0);

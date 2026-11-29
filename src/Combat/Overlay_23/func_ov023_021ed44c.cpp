@@ -3,7 +3,7 @@
 
 #include "std_library_functions.h"
 
-extern "C" void func_ov023_021ed254(void* arg0, void* arg1);
+extern "C" void BuildAccoladeText_ov023_021ed254(void* accoladeDisplay, void* buffer);
 struct TextWindowManager_0205d5d0;
 struct Struct_ov023_021ed44c {
     char unknown_0_[0x1c];
@@ -21,7 +21,7 @@ extern "C" ARM void RefreshAccoladeText_ov023_021ed44c(Struct_ov023_021ed44c* ac
 #else
         0x960);
 #endif
-    func_ov023_021ed254(accoladeDisplay, accoladeDisplay->unknown_1c_);
+    BuildAccoladeText_ov023_021ed254(accoladeDisplay, accoladeDisplay->unknown_1c_);
 #if defined(jpn)
     SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)((char*)accoladeDisplay + 0xc4), 0, (int)accoladeDisplay->unknown_1c_, 0);
 #else
