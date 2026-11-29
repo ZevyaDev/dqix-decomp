@@ -33,7 +33,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_ov002_0215624c_15 *windowMa
 extern "C" void func_ov002_0215bba8(char *arg0);
 struct Struct_ov002_02164748;
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748* windowManager, int arg1);
-extern "C" int func_ov002_0215a9b4(void *arg0, short arg1);
+extern "C" int GetPartyTrickListId_ov002_0215a9b4(void *menu, short listIndex);
 extern "C" int func_0206e3d4(int arg0, int arg1);
 extern "C" char *FindTextWindow_0205d81c(struct Struct_ov002_02155960_2 *windowManager, int windowId);
 extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7 *manager, int soundEffectIndex, int handle);
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov002_0216994c(char *arg0) {
     int var5  = IsEntryTouchedAgain_0205da38((struct Struct_ov002_02164748*)OBJ, 0x14);
     int var6 = (var4 | var5) ? 1 : 0;
     if (var6) {
-        int var7 = func_ov002_0215a9b4(arg0, *(short *) (arg0 + RG(0x1c0c, 0x1ad4)));
+        int var7 = GetPartyTrickListId_ov002_0215a9b4(arg0, *(short *) (arg0 + RG(0x1c0c, 0x1ad4)));
         int var8  = func_0206e3d4((int) func_0205ec34(), var7);
         int var9  = 1;
         int var10   = var9;

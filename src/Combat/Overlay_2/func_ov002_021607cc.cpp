@@ -48,9 +48,9 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     AppendHorizontalLineTag_02041cc0(buffer, 0x11);
     Struct_ov002_0216ca88 slotOffsets = data_ov002_0216ca88;
     char entryText[0x40];
-    int var5;
-    for (var5 = 0; var5 < 7; var5++) {
-        signed char trick = *(signed char *) (menu + slotOffsets.unknown_0_[var5] + 0x1b40);
+    int i;
+    for (i = 0; i < 7; i++) {
+        signed char trick = *(signed char *) (menu + slotOffsets.unknown_0_[i] + 0x1b40);
         int stringId;
         if (trick < 0) {
             stringId = 0x119d;
@@ -59,7 +59,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
             stringId += 0x119d;
         }
         __clear(entryText, 0x40);
-        AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[var5]);
+        AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
         if (stringId != 0x119d) {
             AppendText_02042058(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString((short) stringId)));
@@ -68,12 +68,12 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString((short) stringId)),
                 0x64, 0xa);
         }
-        AppendMenuEntry_02041b70(buffer, var5, entryText);
+        AppendMenuEntry_02041b70(buffer, i, entryText);
     }
     func_02041c64(buffer, 0, 2, 2, 2, 2);
     AppendHorizontalLineTag_02041cc0(buffer, 0xa2);
-    AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[var5]);
-    AppendMenuEntry_02041b70(buffer, var5, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(0x11fa)));
+    AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
+    AppendMenuEntry_02041b70(buffer, i, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(0x11fa)));
 }
 #else
 extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *menu, char *buffer, int hasFrame) {
@@ -92,9 +92,9 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     AppendHorizontalLineTag_02041cc0(buffer, 0x11);
     Struct_ov002_0216ca88 slotOffsets = data_ov002_0216ca88;
     char entryText[0x40];
-    int var13;
-    for (var13 = 0; var13 < 7; var13++) {
-        signed char trick = *(signed char *) (menu + slotOffsets.unknown_0_[var13] + 0x1c7c);
+    int i;
+    for (i = 0; i < 7; i++) {
+        signed char trick = *(signed char *) (menu + slotOffsets.unknown_0_[i] + 0x1c7c);
         int stringId;
         if (trick < 0) {
             stringId = 0x119d;
@@ -103,7 +103,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
             stringId += 0x119d;
         }
         __clear(entryText, 0x40);
-        AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[var13]);
+        AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
         if (stringId != 0x119d) {
             AppendText_02042058(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) stringId)));
@@ -112,11 +112,11 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) stringId)),
                 0x64, 0);
         }
-        AppendMenuEntry_02041b70(buffer, var13, entryText);
+        AppendMenuEntry_02041b70(buffer, i, entryText);
     }
     func_02041c64(buffer, 0, 2, 2, 2, 2);
     AppendHorizontalLineTag_02041cc0(buffer, 0xa2);
-    AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[var13]);
-    AppendMenuEntry_02041b70(buffer, var13, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x11fa)));
+    AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
+    AppendMenuEntry_02041b70(buffer, i, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x11fa)));
 }
 #endif

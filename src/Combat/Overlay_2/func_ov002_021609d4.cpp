@@ -3,7 +3,7 @@
 
 extern "C" void func_ov002_02157030(void* arg0, int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
-extern "C" void func_ov002_02160aa0(void* arg0, void* arg1, int arg2);
+extern "C" void BuildPartyTrickListWindowText_ov002_02160aa0(void* menu, void* buffer, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -22,8 +22,7 @@ struct Struct_ov002_021609d4_2 { char unknown_0_[0xbb8]; int unknown_bb8_; };
 #if defined(jpn)
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*, int, int);
-extern "C" void func_ov002_02161938(void* arg0, void* arg1, int arg2);
-#define func_ov002_02160aa0 func_ov002_02161938
+extern "C" void BuildPartyTrickListWindowText_ov002_02160aa0(void* arg0, void* arg1, int arg2);
 extern "C" ARM void OpenPartyTrickListWindow_ov002_021609d4(char* menu) {
     short x = 0, y = 0, width = 1, height = 1;
     func_ov002_02157030(menu, 0x24, &x, &y, &width, &height);
@@ -31,7 +30,7 @@ extern "C" ARM void OpenPartyTrickListWindow_ov002_021609d4(char* menu) {
     SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_021609d4_2*)(menu + 0x1000))->unknown_a80_ & 0xff, 4, y);
 
     memset(((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_a98_, 0, 0x800);
-    func_ov002_02160aa0(menu, ((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_a98_, 0);
+    BuildPartyTrickListWindowText_ov002_02160aa0(menu, ((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_a98_, 0);
 
     OpenTextWindow_0205d304(menu + 0xe20, ((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_a98_, 0, 0, 0, 1, 0);
     SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)(menu + 0xe20), 0x22, 0);
@@ -45,7 +44,7 @@ extern "C" ARM void OpenPartyTrickListWindow_ov002_021609d4(char* menu) {
     SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_021609d4_2*)(menu + 0x1000))->unknown_bb8_ & 0xff, 4, y);
 
     memset(((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_bd0_, 0, 0x960);
-    func_ov002_02160aa0(menu, ((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_bd0_, 0);
+    BuildPartyTrickListWindowText_ov002_02160aa0(menu, ((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_bd0_, 0);
 
     OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_021609d4*)(menu + 0x1000))->unknown_bd0_, 0, 0, 1, 1, 0, 0);
 }
