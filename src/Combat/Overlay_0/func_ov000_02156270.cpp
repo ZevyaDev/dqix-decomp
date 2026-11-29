@@ -22,7 +22,7 @@ struct Struct_02070b6c_4 {
 };
 struct Struct_02070b6c_3;
 extern "C" struct Struct_02070b6c_4* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3* table, int monsterId);
-extern "C" float func_02074988(int arg0);
+extern "C" float GetMonsterChanceRate_02074988(int rateClass);
 
 struct Struct_ov000_02156270 {
     char unknown_0_[0x8e18];
@@ -64,7 +64,7 @@ extern "C" ARM float func_ov000_02156270(struct Struct_ov000_02156270* arg0, int
         }
         struct Struct_02070b6c_4* var10 = FindMonsterBattleData_02070fd0(
             (struct Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var9->obj3D_.unknown_2_);
-        var0 = func_02074988((signed char)var10->unknown_11_5_);
+        var0 = GetMonsterChanceRate_02074988((signed char)var10->unknown_11_5_);
     }
     if (func_ov000_021563ec(var2)) {
         var0 = 2.0f * var0;

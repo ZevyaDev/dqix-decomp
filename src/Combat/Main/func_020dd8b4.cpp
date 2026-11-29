@@ -32,7 +32,7 @@ struct Struct_020dd8b4_4 {
 };
 extern "C" char* func_02053c6c(unsigned char*);
 extern "C" int func_02084fc8(char*);
-extern "C" int func_02084ee8(void*);
+extern "C" int GetEquipmentBlockChance_02084ee8(void*);
 extern "C" int func_02084f58(void*);
 extern "C" int func_02084e78(void*);
 extern "C" void CalculatePartyMemberStats_02083e28(char*, Struct_020dd8b4_3*);
@@ -49,7 +49,7 @@ extern "C" ARM void func_020dd8b4(Struct_020dd8b4_4* arg0, int arg1, int arg2, u
     arg0->unknown_3c_ = var0->unknown_134_->primaryStats.attack;
     arg0->unknown_40_ = var0->unknown_134_->primaryStats.defense;
     arg0->unknown_44_ = func_02084fc8(var1);
-    arg0->unknown_4c_ = func_02084ee8(var1);
+    arg0->unknown_4c_ = GetEquipmentBlockChance_02084ee8(var1);
     arg0->unknown_54_ = func_02084f58(var1);
     arg0->unknown_5c_ = func_02084e78(var1);
     arg0->unknown_64_ = var0->unknown_150_->unknown_4_0_;
