@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_020e12a8;
-extern "C" void func_020e12a8(struct Struct_020e12a8* arg0, short arg1, short arg2, short arg3, short arg4);
+extern "C" void SetEntryBounds_020e12a8(struct Struct_020e12a8* bounds, short left, short top, short right, short bottom);
 
 extern "C" int func_020420e8(int, unsigned char);
 #if defined(jpn)
@@ -24,7 +24,7 @@ extern "C" ARM void DrawCanvasEntryText_020e2310(char* canvasWindow, int entryIn
         int textScale = 1;
         int entryHeight = 0xc;
 #endif
-        func_020e12a8((struct Struct_020e12a8*)(canvasWindow + 0xa + entryIndex * 8), x, y, x + textExtent * textScale, y + entryHeight);
+        SetEntryBounds_020e12a8((struct Struct_020e12a8*)(canvasWindow + 0xa + entryIndex * 8), x, y, x + textExtent * textScale, y + entryHeight);
     }
     if ((signed char)canvasWindow[8] <= entryIndex) {
         canvasWindow[8] = entryIndex + 1;

@@ -9,12 +9,12 @@ struct Struct_020e1568 {
     unsigned char unknown_b_;
 };
 
-// USA: func_020e1568
-extern "C" ARM void func_020e1568(struct Struct_020e1568* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_9_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_b_ = 0;
-    arg0->unknown_a_ = 0;
+// USA: ClearCanvasRectDefinition_020e1568
+extern "C" ARM void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition) {
+    rectDefinition->unknown_0_ = 0;
+    rectDefinition->unknown_4_ = 0;
+    rectDefinition->unknown_9_ = 0;
+    rectDefinition->unknown_8_ = 0;
+    rectDefinition->unknown_b_ = 0;
+    rectDefinition->unknown_a_ = 0;
 }
