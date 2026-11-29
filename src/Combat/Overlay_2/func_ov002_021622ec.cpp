@@ -34,7 +34,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagInde
 extern "C" char *func_0205ec34(void);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenMainMenuWindow_ov002_0215c0f8(void *menu);
-extern "C" void func_ov002_02161a8c(int arg0);
+extern "C" void LoadPartyColorContrastColors_ov002_02161a8c(int arg0);
 extern "C" void func_ov017_021c05f4(int arg0, int arg1, int arg2, int arg3);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(void *panel);
 extern "C" void GetZone3D_02012fe4(void);
@@ -103,7 +103,7 @@ extern "C" ARM void UpdateMainMenuWindow_ov002_021622ec(char *arg0) {
                     break;
                 }
                 case 5:
-                    func_ov002_02161a8c(var3);
+                    LoadPartyColorContrastColors_ov002_02161a8c(var3);
                     *(int *) (arg0 + 0x1000 + RG(0xbb8, 0xa80)) = RG(0x15, 0x16);
                     *(int *) (arg0 + 0x1000 + RG(0xbc0, 0xa88)) = 0;
                     break;

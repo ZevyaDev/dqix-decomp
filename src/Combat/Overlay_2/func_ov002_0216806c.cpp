@@ -25,7 +25,7 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenColorWindows_ov002_02160068(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void *gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
-extern "C" void func_ov002_02161a8c();
+extern "C" void LoadPartyColorContrastColors_ov002_02161a8c();
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 extern "C" int *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
@@ -67,7 +67,7 @@ extern "C" ARM void UpdateColorWindow_ov002_0216806c(char *menu) {
                 QueuePartyMemberModelLoad_ov017_0218f5a4(GetGameResources(), memberIndex, 0, 0, 0);
             }
             memberData[0x56a] = *(short *) (menu + 0x1ace);
-            func_ov002_02161a8c();
+            LoadPartyColorContrastColors_ov002_02161a8c();
             LoadPartyMemberColors_020dc7e8(1, -1);
             LoadPartyMemberColors_020dc7e8(8, -1);
             LoadPartyMemberColors_020dc7e8(6, -1);
@@ -120,7 +120,7 @@ extern "C" ARM void UpdateColorWindow_ov002_0216806c(char *menu) {
                 QueuePartyMemberModelLoad_ov017_0218f5a4(GetGameResources(), memberIndex, 0, 0, 0);
             }
             memberData[0x56a] = *(short *) (menu + 0x1c06);
-            func_ov002_02161a8c();
+            LoadPartyColorContrastColors_ov002_02161a8c();
             LoadPartyMemberColors_020dc7e8(1, -1);
             LoadPartyMemberColors_020dc7e8(8, -1);
             LoadPartyMemberColors_020dc7e8(6, -1);
