@@ -29,7 +29,7 @@ extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" int GetOwnPartyOrder_02011494(char *gameState, void *outOwnPartyOrder);
 extern "C" char *func_0205ec34(void);
 extern "C" unsigned short func_0206e384(unsigned char *arg0);
-extern "C" short func_0206e3d4(int arg0, int arg1);
+extern "C" short GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" void CopyVolumeLevelsToMenu_ov002_0215b234(char *menu);
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4 *progress);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
@@ -200,7 +200,7 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     S32(0x22b0)       = 0;
     for (int var15 = 0; var15 < 0x20; var15++) {
         if (var14 & 1) {
-            short var16 = func_0206e3d4((int) var13, (short) (var15 + 1));
+            short var16 = GetPartyTrickByListId_0206e3d4((int) var13, (short) (var15 + 1));
             *(unsigned int *) (arg0 + 0x22b0) |= 1 << (var16 - 1);
         }
         var14 >>= 1;
@@ -401,7 +401,7 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     S32(0x2480)       = 0;
     for (int var33 = 0; var33 < 0x20; var33++) {
         if (var32 & 1) {
-            short var34 = func_0206e3d4((int) var31, (short) (var33 + 1));
+            short var34 = GetPartyTrickByListId_0206e3d4((int) var31, (short) (var33 + 1));
             *(unsigned int *) (arg0 + 0x2480) |= 1 << (var34 - 1);
         }
         var32 >>= 1;

@@ -22,7 +22,7 @@ extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_ov002_0215a9b4(void *arg0, short arg1);
-extern "C" int func_0206e3d4(int arg0, int arg1);
+extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" char *func_0205ec34(void);
 extern "C" char data_ov002_0216d2b4[];
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov002_02161938(unsigned char *arg0, char *arg1, int arg
     var3             = var4 + 0x10;
     char *var5      = func_0205ec34();
     for (; var4 < var3; var4++) {
-        var1 = func_0206e3d4((int) var5, func_ov002_0215a9b4(arg0, var4));
+        var1 = GetPartyTrickByListId_0206e3d4((int) var5, func_ov002_0215a9b4(arg0, var4));
         if (var1 == 0) {
             AppendTextColorTag_02041e70(arg1, 0xf);
             AppendMenuEntry_02041b70(arg1, var2,
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov002_02160aa0(unsigned char *arg0, char *arg1, int arg
     var3             = var4 + 0x10;
     char *var5      = func_0205ec34();
     for (; var4 < var3; var4++) {
-        var1 = func_0206e3d4((int) var5, func_ov002_0215a9b4(arg0, var4));
+        var1 = GetPartyTrickByListId_0206e3d4((int) var5, func_ov002_0215a9b4(arg0, var4));
         if (var1 == 0) {
             AppendTextColorTag_02041e70(arg1, 0xf);
             AppendMenuEntry_02041b70(arg1, var2,
