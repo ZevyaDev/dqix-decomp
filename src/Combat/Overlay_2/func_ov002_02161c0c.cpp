@@ -19,15 +19,15 @@ extern "C" int func_02041bac(char *arg0, int arg1, int arg2, int arg3, int arg4,
 extern "C" int AppendHorizontalLineTag_02041cc0(char *arg0, int arg1);
 extern "C" void *__clear(void *arg0, int arg1);
 
-// JPN: func_ov002_02161c0c
-extern "C" ARM void func_ov002_02161c0c(unsigned char *arg0, char *arg1, int arg2) {
+// JPN: BuildVolumeSettingsWindowText_ov002_02160ce8
+extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *arg0, char *arg1, int arg2) {
     unsigned char *var0[3];
     short var1;
     int var8;
     unsigned char var3;
     int var7;
     short var4;
-    unsigned char var6;
+    unsigned char levelIndex;
     int var9;
     if (arg1 == NULL) return;
     GameState::GetInstance();
@@ -57,9 +57,9 @@ extern "C" ARM void func_ov002_02161c0c(unsigned char *arg0, char *arg1, int arg
             AppendTextColorTag_02041e70(arg1, 3);
             AppendText_02042058(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(var4++)));
             AppendXOffsetTag_02041acc(arg1, 0xc);
-            for (var6 = 0; var6 < 5; var6++) {
+            for (levelIndex = 0; levelIndex < 5; levelIndex++) {
                 int var11 = 0xf;
-                if (var6 + 1 == *var0[var3]) {
+                if (levelIndex + 1 == *var0[var3]) {
                     AppendTextColorTag_02041e70(arg1, var11);
                     AppendText_02042058(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(0x1202)));
                     var11 = 5;

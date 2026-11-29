@@ -9,7 +9,7 @@ struct Struct_ov002_0215624c_11;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_11* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
-extern "C" void BuildActionDescriptionWindowText_ov002_0215eec0(void* arg0, void* arg1, int arg2);
+extern "C" void BuildActionDescriptionWindowText_ov002_0215eec0(void* menu, void* buffer, int arg2);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

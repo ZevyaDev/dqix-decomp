@@ -26,7 +26,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" int GetResources_0200fb8c(int *gameState);
 extern "C" void *func_02053c6c(unsigned char *gameObject);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void func_020d7978(char *arg0);

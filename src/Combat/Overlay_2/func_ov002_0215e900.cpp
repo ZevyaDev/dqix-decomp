@@ -10,7 +10,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2,
 #define RG(u, j) (u)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
-extern "C" void OpenActionListWindow_ov002_0215eadc(void* arg0, int arg1);
+extern "C" void OpenActionListWindow_ov002_0215eadc(void* menu, int isListOnly);
 
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);

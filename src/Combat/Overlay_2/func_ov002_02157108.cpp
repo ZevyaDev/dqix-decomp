@@ -14,21 +14,21 @@ struct PartyMemberData_0207d300;
 extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberData);
 
 // USA: CountItemsInHolder_ov002_02157108
-extern "C" ARM int CountItemsInHolder_ov002_02157108(void* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = 0;
-    if (arg1 == 5) {
-        void* var2 = (char*)GetParty_02010828(var0) + 0xe04;
-        var1 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)var2);
-    } else if (arg1 == 4) {
-        void* var3 = GetParty_02010828(var0);
-        var1 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)var3);
+extern "C" ARM int CountItemsInHolder_ov002_02157108(void* menu, int holder) {
+    GameState* gameState = GameState::GetInstance();
+    int itemCount = 0;
+    if (holder == 5) {
+        void* importantBag = (char*)GetParty_02010828(gameState) + 0xe04;
+        itemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)importantBag);
+    } else if (holder == 4) {
+        void* bag = GetParty_02010828(gameState);
+        itemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)bag);
     } else {
-        GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-        if (var4 != NULL) {
-            int var5 = func_02053c6c((unsigned char*)var4);
-            var1 = CountHeldItems_02083960((struct PartyMemberData_0207d300*)var5);
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, holder);
+        if (member != NULL) {
+            int memberData = func_02053c6c((unsigned char*)member);
+            itemCount = CountHeldItems_02083960((struct PartyMemberData_0207d300*)memberData);
         }
     }
-    return var1;
+    return itemCount;
 }

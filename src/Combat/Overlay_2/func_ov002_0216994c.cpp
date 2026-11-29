@@ -27,20 +27,20 @@ extern "C" short func_0206e3e8(int arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_11 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_021609d4(char *arg0);
+extern "C" void OpenPartyTrickListWindow_ov002_021609d4(char *menu);
 extern "C" void func_ov002_02161b98(char *arg0);
 extern "C" int GetCursorIndex_0205d794(struct Struct_ov002_0215624c_15 *windowManager);
 extern "C" void func_ov002_0215bba8(char *arg0);
 struct Struct_ov002_02164748;
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748* windowManager, int arg1);
-extern "C" int func_ov002_0215a9b4(void *arg0, short arg1);
+extern "C" int GetPartyTrickListId_ov002_0215a9b4(void *menu, short listIndex);
 extern "C" int func_0206e3d4(int arg0, int arg1);
 extern "C" char *FindTextWindow_0205d81c(struct Struct_ov002_02155960_2 *windowManager, int windowId);
 extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7 *manager, int soundEffectIndex, int handle);
 extern "C" void func_ov002_0215a9cc(void *arg0, int arg1);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" void func_ov002_021607cc(void *arg0, void *arg1, int arg2);
+extern "C" void BuildPartyTricksWindowText_ov002_021607cc(void *menu, void *buffer, int hasFrame);
 #if defined(jpn)
 struct Struct_ov002_02155960_3;
 extern "C" void SetTextWindowVisible_0205def8(struct Struct_ov002_02155960_3 *windowManager, int isVisible, int windowId);
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov002_0216994c(char *arg0) {
         }
         SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) OBJ, 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_021609d4(arg0);
+        OpenPartyTrickListWindow_ov002_021609d4(arg0);
         *(int *) (arg0 + RG(0x1bc0, 0x1a88)) += 1;
         return;
     }
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov002_0216994c(char *arg0) {
     int var5  = IsEntryTouchedAgain_0205da38((struct Struct_ov002_02164748*)OBJ, 0x14);
     int var6 = (var4 | var5) ? 1 : 0;
     if (var6) {
-        int var7 = func_ov002_0215a9b4(arg0, *(short *) (arg0 + RG(0x1c0c, 0x1ad4)));
+        int var7 = GetPartyTrickListId_ov002_0215a9b4(arg0, *(short *) (arg0 + RG(0x1c0c, 0x1ad4)));
         int var8  = func_0206e3d4((int) func_0205ec34(), var7);
         int var9  = 1;
         int var10   = var9;
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov002_0216994c(char *arg0) {
         func_ov002_0215a9cc(arg0, var8);
         void *var12 = *(void **) (GetMessageWindow_020421a0() + RG(0x5c, 0x28));
         memset(var12, 0, RG(0x960, 0x800));
-        func_ov002_021607cc(arg0, var12, (var11[0xc5] & 2) ? 1 : 0);
+        BuildPartyTricksWindowText_ov002_021607cc(arg0, var12, (var11[0xc5] & 2) ? 1 : 0);
         APPLY((struct Struct_ov002_0215bba8_3 *) OBJ, RG(0x21, 0x24), (int) var12);
         ReturnToPreviousMenuWindow_ov002_02156e90(arg0);
         return;

@@ -18,7 +18,7 @@ extern "C" void EnableKeyMenuCursor_0205cf04(void *windowManager);
 extern "C" void DisableTouchMenuCursor_0205cf10(void *windowManager);
 extern "C" void DisableKeyMenuCursor_0205cf1c(struct TextWindowManager_0205cf1c *windowManager);
 extern "C" unsigned char GetTreasureMapCount_02011804(GameState* gameState);
-extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68 *cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc *cursor, int itemCount);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc *cursor, int index);
