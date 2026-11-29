@@ -16,10 +16,10 @@ struct Struct_020e1cdc { char unknown_0_[0x38]; unsigned char unknown_38_, unkno
 struct Struct_020e1cdc_2 { const void* unknown_0_; Struct_020e1cdc* unknown_4_; unsigned char unknown_8_; };
 extern "C" int func_020420e8(int, unsigned char);
 extern "C" void func_020e1b2c(Struct_020e1cdc_2*, int);
-extern "C" int func_020e1f1c(Struct_020e1cdc_2*);
+extern "C" int BeginCanvasStaging_020e1f1c(Struct_020e1cdc_2*);
 extern "C" void func_020e2110(Struct_020e1cdc_2*);
 extern "C" void func_020e2310(char*, int, int, int, int, unsigned char, unsigned char);
-extern "C" void func_020e23f4(Struct_020e1cdc_2*);
+extern "C" void StageCanvasToVRAM_020e23f4(Struct_020e1cdc_2*);
 void FreeVRAMStagingMemory(const void*);
 // USA: func_020e1cdc
 extern "C" ARM int func_020e1cdc(Struct_020e1cdc_2* arg0, int arg1) {
@@ -39,7 +39,7 @@ extern "C" ARM int func_020e1cdc(Struct_020e1cdc_2* arg0, int arg1) {
     arg0->unknown_4_->unknown_3a_ = var4;
 #endif
     func_020e1b2c(arg0, arg1);
-    if (func_020e1f1c(arg0)) {
+    if (BeginCanvasStaging_020e1f1c(arg0)) {
         arg0->unknown_8_ = 0;
         func_020e2110(arg0);
 #if defined(jpn)
@@ -49,7 +49,7 @@ extern "C" ARM int func_020e1cdc(Struct_020e1cdc_2* arg0, int arg1) {
         func_020e2310((char*)arg0, 0, 12, 8, var0, Enum_020e1cdc_9_2, Enum_020e1cdc_1);
         func_020e2310((char*)arg0, 1, 12, 24, var1, Enum_020e1cdc_11_2, Enum_020e1cdc_1_2);
 #endif
-        func_020e23f4(arg0);
+        StageCanvasToVRAM_020e23f4(arg0);
         if (arg0->unknown_0_) FreeVRAMStagingMemory(arg0->unknown_0_);
         return 0;
     }
