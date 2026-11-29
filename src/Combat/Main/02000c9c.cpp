@@ -101,7 +101,7 @@ extern "C" int func_020d6bc8(void (*arg0)());
 extern "C" void func_020d6c34();
 extern "C" int func_020d6be4(void (*arg0)());
 extern "C" void func_020d6c68();
-extern "C" void func_02012bd8();
+extern "C" void HandleVBlankInterrupt_02012bd8();
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4[];
@@ -395,7 +395,7 @@ extern "C" ARM void main() {
                 g_touchInput.Unpause();
                 InitMusicManager_0209c174((MusicManager_02000c9c_16*)gMusicManager_02109bf4);
                 OpenMusicArchive_0209c290(gMusicManager_02109bf4);
-                SetInterruptHandler(1, (const void*)func_02012bd8);
+                SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
                 EnableSpecificInterrupts(1);
                 func_020d6c9c();
                 EnableIRQInterrupts();

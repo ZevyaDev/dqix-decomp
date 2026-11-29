@@ -65,7 +65,7 @@ extern "C" void ClearSoundHandle_020bc078(int*);
 extern "C" void func_0203aa44(void*);
 extern "C" int LoadSequence_0203aaf8(void*, void*, int*);
 extern "C" void func_ov016_0218be1c();
-extern "C" void func_02012bd8();
+extern "C" void HandleVBlankInterrupt_02012bd8();
 extern "C" int SetVBlankInterruptEnabled_020c3864(int);
 extern "C" int GetTitleState_0201201c(void*);
 extern "C" void SetSubBGMode_020c3984(unsigned int);
@@ -195,7 +195,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, 0);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, 0);
     func_ov016_0218ca98(arg0);
-    SetInterruptHandler(1, (const void*)func_02012bd8);
+    SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
 }
 #else
 // USA: func_ov016_0218caa8
@@ -325,6 +325,6 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, 0);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, 0);
     func_ov016_0218c04c(arg0, arg4);
-    SetInterruptHandler(1, (const void*)func_02012bd8);
+    SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
 }
 #endif

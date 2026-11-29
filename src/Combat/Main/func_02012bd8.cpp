@@ -7,8 +7,8 @@
 extern "C" int IsOverlayLoaded_020a18f4(unsigned int overlayId);
 extern char gDTCMData_027e0000;
 
-// USA: func_02012bd8
-extern "C" ARM void func_02012bd8() {
+// USA: HandleVBlankInterrupt_02012bd8
+extern "C" ARM void HandleVBlankInterrupt_02012bd8() {
     if (IsOverlayLoaded_020a18f4(OVERLAY_ID(17))) {
         GetGameResources();
         if (GetGameResources() != NULL) {

@@ -54,7 +54,7 @@ extern "C" int func_ov016_0218e72c(void* arg0);
 extern "C" void func_ov016_0218e640(void* arg0);
 extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
 extern "C" void func_ov016_0218e240(unsigned short* arg0, char* arg1, unsigned short arg2, int arg3, int arg4, unsigned char arg5, int arg6, int arg7);
-extern "C" void func_02012bd8(void);
+extern "C" void HandleVBlankInterrupt_02012bd8(void);
 extern "C" void func_020d1f0c(int arg0, int arg1, int arg2, int arg3);
 extern "C" void func_020d1fd0(int arg0, int arg1);
 extern "C" void SendSoundCommands_020d24c4(int flags);
@@ -579,5 +579,5 @@ extern "C" ARM void func_ov016_0218d2f4(const char* arg0, const char* arg1, Safe
 		}
 #endif
 	}
-	SetInterruptHandler(1, (const void*)func_02012bd8);
+	SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
 }
