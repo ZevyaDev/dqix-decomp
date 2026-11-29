@@ -29,7 +29,7 @@ extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds
 extern "C" int func_ov002_02161920(void *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void func_ov017_021c1798(GameResources *arg0, unsigned char arg1);
-extern "C" void func_ov002_0215a878(char *arg0);
+extern "C" void SaveMenuCursors_ov002_0215a878(char *menu);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" void func_ov017_021bff8c(int arg0, int arg1);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
                 case 4:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
                     func_ov017_021c1798(var1, 1);
-                    func_ov002_0215a878(arg0);
+                    SaveMenuCursors_ov002_0215a878(arg0);
                     *(int *) (arg0 + 0x1a80) = 0x2e;
                     *(int *) (arg0 + 0x1a88) = 0;
                     break;
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
                 case 4:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
                     func_ov017_021c1798(var15, 1);
-                    func_ov002_0215a878(arg0);
+                    SaveMenuCursors_ov002_0215a878(arg0);
                     *(int *) (arg0 + 0x1bb8) = 0x2b;
                     *(int *) (arg0 + 0x1bc0) = 0;
                     break;

@@ -34,8 +34,8 @@ extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStat
 extern "C" void func_ov013_0218782c(void *arg0, signed char arg1, unsigned char arg2);
 extern "C" void func_ov013_021870c0(void *arg0);
 
-// JPN: func_ov002_02168de4
-extern "C" ARM void func_ov002_02168de4(char *arg0) {
+// JPN: UpdateSkillPointAllocationScreen_ov002_02168354
+extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *arg0) {
     *(unsigned int *) (arg0 + 0x22ac) |= 4;
     if (func_ov013_021847c4(arg0 + 0xc20 + 0x1000, *(int *) (arg0 + 0x1a68)) == 6) {
         GameState *var1 = GameState::GetInstance();

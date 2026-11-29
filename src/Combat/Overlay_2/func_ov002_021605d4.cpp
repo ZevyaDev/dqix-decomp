@@ -76,10 +76,10 @@ extern "C" ARM void BuildSkillPointsRemainingWindowText_ov002_021605d4(char *men
     if (member == 0) return;
     unsigned char *memberData = func_02053c6c(member);
     if (memberData == 0) return;
-    const char *var19 = ((StringList*)((Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x1005);
+    const char *titleText = ((StringList*)((Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x1005);
     __clear(title, sizeof(title));
     titleBuffer.unknown_0_ = title;
-    func_ov002_0215b8c8(&titleBuffer, var19, 0);
+    func_ov002_0215b8c8(&titleBuffer, titleText, 0);
     func_02041fac(buffer, (int) title, 0x10);
     void *messageWindow = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
