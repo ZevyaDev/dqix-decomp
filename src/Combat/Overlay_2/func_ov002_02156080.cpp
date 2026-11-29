@@ -9,7 +9,6 @@
 #define func_0205ec34 func_0205ff20
 #endif
 
-
 extern "C" char *func_0205ec34(void);
 extern "C" int func_ov002_02161920(void *arg0);
 extern "C" int func_0206dfb0(int, unsigned char*, int);

@@ -1,7 +1,6 @@
 #include "GameState/GameState.h"
 #include <globaldefs.h>
 
-
 struct Struct_ov002_0216c9fb {
     signed char unknown_0_[4];
 };
