@@ -15,7 +15,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void SetRenderConfigView_ov017_02196048(int*, int*, int*);
 extern "C" Struct_02057a6c* GetEffectManager_02057924(void);
 extern "C" int func_020ca4b4(const void* arg0, void* arg1, int arg2);
-extern "C" void func_02057a6c(Struct_02057a6c* arg0);
+extern "C" void DrawFixedViewEffects_02057a6c(Struct_02057a6c* effectManager);
 extern "C" void func_ov017_021a3af0(int arg0);
 
 extern const Vector3fix data_ov017_021d6420;
@@ -56,7 +56,7 @@ extern "C" ARM void DrawWithFixedView_ov017_02195ecc(Struct_ov017_02195ecc* reso
     if (drawFlags & 1) {
         Struct_02057a6c* effectManager = GetEffectManager_02057924();
         if (TestFlags04((GameResources*)(resources->unknown_0_), 0x20) == 0) {
-            func_02057a6c(effectManager);
+            DrawFixedViewEffects_02057a6c(effectManager);
         }
     }
     if (drawFlags & 2) {

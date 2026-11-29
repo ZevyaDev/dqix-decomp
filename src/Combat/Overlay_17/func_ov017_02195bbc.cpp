@@ -31,7 +31,7 @@ extern "C" void func_0203de84(void* arg0);
 extern "C" void func_0203dde0(Struct_0203dde0_2* arg0);
 extern "C" void* func_0202ae18(void);
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
-extern "C" void func_02057a10(Struct_02057a10* arg0);
+extern "C" void DrawWorldEffects_02057a10(Struct_02057a10* effectManager);
 extern "C" void func_ov017_02196398(unsigned int* arg0);
 extern "C" void func_020a66a4(Struct_020a66a4_2* arg0);
 extern "C" void func_020aca30(Struct_020aca30* arg0);
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
     }
 
     if (arg0->unknown_4488_ != 0 && TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
-        func_02057a10(var2);
+        DrawWorldEffects_02057a10(var2);
     }
     func_ov017_02196398(arg0->unknown_0_);
     if (TestFlags04((GameResources*)(arg0->unknown_0_), 0x20000) == 0) {
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
         func_020aca30((Struct_020aca30*)arg0);
     }
     if (arg0->unknown_4488_ == 0 && TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
-        func_02057a10(var2);
+        DrawWorldEffects_02057a10(var2);
     }
     if (arg0->unknown_3718_[3] != 0) {
         func_ov017_021b8420(arg0->unknown_3718_);
