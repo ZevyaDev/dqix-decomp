@@ -45,8 +45,8 @@ extern "C" char data_ov002_0216da1c[];
 extern "C" Struct_ov002_0216d088 data_ov002_0216d088;
 
 // JPN: BuildTacticsMemberStatsWindowText_ov002_0215fcc0
-extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov002_02160d14 *arg0, char *buffer) {
-    if (buffer == NULL) return;
+extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov002_02160d14 *arg0, char *arg1) {
+    if (arg1 == NULL) return;
     GameObject *var2;
     GameState *var13 = GameState::GetInstance();
     short var0 = 0x10fe;
@@ -72,12 +72,12 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov00
         short var16 = func_ov002_02160fd8(var2) + 0x8fc;
         const char *var6 = ((StringList*)(arg0->unknown_8_))->GetString(var16);
         char *var14 = var2->baseStats_->unk;
-        sprintf(buffer, data_ov002_0216d94c, var15, var14, var3, var6, GetLevel_0202053c(var2));
+        sprintf(arg1, data_ov002_0216d94c, var15, var14, var3, var6, GetLevel_0202053c(var2));
     } else {
         char *var14 = var2->baseStats_->unk;
-        sprintf(buffer, data_ov002_0216d9be, var15, var14, var3, GetLevel_0202053c(var2));
+        sprintf(arg1, data_ov002_0216d9be, var15, var14, var3, GetLevel_0202053c(var2));
     }
-    func_02042638(buffer, data_ov002_0216da1c, 0x10);
+    func_02042638(arg1, data_ov002_0216da1c, 0x10);
     void *var7 = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(var7);
     Struct_ov002_0216d088 var8 = data_ov002_0216d088;
@@ -97,11 +97,11 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov00
         SetMessageNumber_020465c0(var7, var11, var10[var11]);
     }
     for (int var12 = 0; var12 < 5; var12++) {
-        AppendText_02042058(buffer, ((StringList*)(arg0->unknown_8_))->GetString(var0++));
-        AppendXPositionTag_02041a28(buffer, var8.unknown_0_[var12]);
-        AppendText_02042058(buffer, ((StringList*)(arg0->unknown_8_))->GetString(var1++));
+        AppendText_02042058(arg1, ((StringList*)(arg0->unknown_8_))->GetString(var0++));
+        AppendXPositionTag_02041a28(arg1, var8.unknown_0_[var12]);
+        AppendText_02042058(arg1, ((StringList*)(arg0->unknown_8_))->GetString(var1++));
         if (var12 != 4) {
-            AppendText_02042058(buffer, arg0->unknown_1aa4_);
+            AppendText_02042058(arg1, arg0->unknown_1aa4_);
         }
     }
 }

@@ -58,11 +58,11 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
     signed char *memberList         = (signed char *) (menu + 0x1c00 + 0x6e);
     int language                 = func_0200fb08((struct Struct_02000c9c_8 *) gameState);
     struct Struct_ov002_0216ca70 *columnLayout = &data_ov002_0216ca70[language];
-    signed char *columnOffsets          = &data_ov002_0216ca10[language * 2];
+    signed char *var10          = &data_ov002_0216ca10[language * 2];
     __clear(positionEntryText, 8);
     __clear(colorEntryText, 8);
-    AppendXOffsetTag_02041acc(positionEntryText, columnOffsets[0]);
-    AppendXOffsetTag_02041acc(colorEntryText, columnOffsets[1]);
+    AppendXOffsetTag_02041acc(positionEntryText, var10[0]);
+    AppendXOffsetTag_02041acc(colorEntryText, var10[1]);
     int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
     int positionEntryIndex = memberCount + 1;
     int colorEntryIndex = positionEntryIndex + memberCount + 1;

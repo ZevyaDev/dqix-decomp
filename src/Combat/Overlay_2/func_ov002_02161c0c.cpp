@@ -27,7 +27,7 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
     unsigned char var3;
     int var7;
     short var4;
-    unsigned char levelIndex;
+    unsigned char var6;
     int var9;
     if (arg1 == NULL) return;
     GameState::GetInstance();
@@ -57,9 +57,9 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
             AppendTextColorTag_02041e70(arg1, 3);
             AppendText_02042058(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(var4++)));
             AppendXOffsetTag_02041acc(arg1, 0xc);
-            for (levelIndex = 0; levelIndex < 5; levelIndex++) {
+            for (var6 = 0; var6 < 5; var6++) {
                 int var11 = 0xf;
-                if (levelIndex + 1 == *var0[var3]) {
+                if (var6 + 1 == *var0[var3]) {
                     AppendTextColorTag_02041e70(arg1, var11);
                     AppendText_02042058(arg1, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(0x1202)));
                     var11 = 5;

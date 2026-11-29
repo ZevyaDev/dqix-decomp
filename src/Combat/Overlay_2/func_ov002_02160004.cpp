@@ -18,8 +18,8 @@ struct Struct_ov002_02160004 {
 #endif
 
 // USA: BuildTacticsDescriptionWindowText_ov002_02160004
-extern "C" ARM void BuildTacticsDescriptionWindowText_ov002_02160004(char *menu, char *buffer) {
-    if (buffer == NULL) {
+extern "C" ARM void BuildTacticsDescriptionWindowText_ov002_02160004(char *menu, char *arg1) {
+    if (arg1 == NULL) {
         return;
     }
 
@@ -32,5 +32,5 @@ extern "C" ARM void BuildTacticsDescriptionWindowText_ov002_02160004(char *menu,
     }
 
     int description = ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + RG(0x20, 8))))->GetString((short) (column + 0xfbe)));
-    AppendText_02042058(buffer, (const char *) description);
+    AppendText_02042058(arg1, (const char *) description);
 }
