@@ -78,13 +78,13 @@ extern "C" void func_02066cc0(struct Struct_02066a6c_2* arg0, short* arg1, short
 struct Struct_02042b98_3;
 extern "C" void func_02042c24(struct Struct_02042b98_3* arg0, int arg1, int arg2);
 extern "C" void func_0202f404(void* arg0, int arg1, int arg2);
-extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5, unsigned char arg6);
+extern "C" void DrawCanvasEntryText_020e2310(char* canvasWindow, int entryIndex, int x, int y, int text, unsigned char arg5, unsigned char arg6);
 extern "C" void func_02044530(char* arg0, int arg1);
 
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void func_02066a6c(void* arg0, int arg1);
-extern "C" void func_020e2110(void* arg0);
+extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
 extern "C" void func_020675fc(void* arg0);
 extern "C" int func_02069408(Struct_02066cf0_3* arg0, unsigned short arg1);
 extern "C" int func_02069430(Struct_02066cf0_3* arg0, unsigned short arg1);
@@ -128,7 +128,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
 
         if (arg1 == 0) {
             if (arg0->unknown_4_) {
-                func_020e2110(arg0->unknown_4_);
+                DrawCanvasFrame_020e2110(arg0->unknown_4_);
             } else {
                 func_0202f404(arg0->unknown_1804_, 1, 1);
             }
@@ -281,7 +281,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
             char var27[3] = {0};
             var27[0] = var10->unknown_18_[0];
             var27[1] = var10->unknown_18_[1];
-            func_020e2310((char*)arg0->unknown_4_, 0, var24, var3 - 0x74, (int)var27, 0xc, 0xf);
+            DrawCanvasEntryText_020e2310((char*)arg0->unknown_4_, 0, var24, var3 - 0x74, (int)var27, 0xc, 0xf);
         } else {
             var10->unknown_c_ = var24;
             var10->unknown_10_ = var3;
@@ -380,7 +380,7 @@ extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, i
 extern "C" int GetMessageWindow_020421a0();
 struct Struct_020416cc_2;
 extern "C" int func_020416cc(struct Struct_020416cc_2* arg0);
-extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5, unsigned char arg6);
+extern "C" void DrawCanvasEntryText_020e2310(char* canvasWindow, int entryIndex, int x, int y, int text, unsigned char arg5, unsigned char arg6);
 struct Struct_02066a6c_4;
 extern "C" void func_02066ce0(struct Struct_02066a6c_4* arg0, int arg1, int arg2, short arg3);
 extern "C" void func_02044530(char* arg0, int arg1);
@@ -390,7 +390,7 @@ extern "C" void func_02044830(void*, int*, int*);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void func_02066a6c(void* arg0, int arg1);
-extern "C" void func_020e2110(void* arg0);
+extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
 extern "C" void func_020675fc(void* arg0);
 extern "C" void func_020654b8(void* arg0, int arg1, void* arg2, short arg3, short arg4, int arg5);
 extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
@@ -504,7 +504,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
 
         if (arg1 == 0) {
             if (arg0->unknown_38_) {
-                func_020e2110(arg0->unknown_38_);
+                DrawCanvasFrame_020e2110(arg0->unknown_38_);
             } else {
                 func_0202f404(arg0->unknown_19e0_, 1, 1);
             }
@@ -640,7 +640,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
             }
         } else if (arg0->unknown_38_) {
             int var67 = func_020416cc((Struct_020416cc_2*)var36);
-            func_020e2310((char*)arg0->unknown_38_, 0, var37, var38 - 0x74, var67, 0xf, arg0->unknown_19dc_);
+            DrawCanvasEntryText_020e2310((char*)arg0->unknown_38_, 0, var37, var38 - 0x74, var67, 0xf, arg0->unknown_19dc_);
         } else {
             func_02066ce0((Struct_02066a6c_4*)var36, var37, var38, 0);
             func_020417b0(var36, arg0->unknown_187c_, var45, var50);
