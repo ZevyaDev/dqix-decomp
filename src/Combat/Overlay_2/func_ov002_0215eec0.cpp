@@ -12,39 +12,39 @@ struct Struct_ov002_0215eec0 {
 
 // USA: BuildActionDescriptionWindowText_ov002_0215eec0
 #if defined(jpn)
-extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned char* arg0, char* arg1) {
-    if (arg1) {
-        *(short*)(arg0 + 0x1a00 + 0xee) = -1;
+extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned char* menu, char* buffer) {
+    if (buffer) {
+        *(short*)(menu + 0x1a00 + 0xee) = -1;
 
-        int var1 = *(short*)(arg0 + 0x1a00 + 0xc2);
-        if (var1 >= 0 && var1 < 0x20) {
-            void* var2 = *(void**)(arg0 + var1 * 4 + 0x22d0);
-            struct Struct_ov002_0215eec0* var3 = (struct Struct_ov002_0215eec0*)((char*)var2 + 4);
-            *(short*)(arg0 + 0x1a00 + 0xee) = var3->unknown_0_0_;
+        int cursorIndex = *(short*)(menu + 0x1a00 + 0xc2);
+        if (cursorIndex >= 0 && cursorIndex < 0x20) {
+            void* actionData = *(void**)(menu + cursorIndex * 4 + 0x22d0);
+            struct Struct_ov002_0215eec0* actionIdField = (struct Struct_ov002_0215eec0*)((char*)actionData + 4);
+            *(short*)(menu + 0x1a00 + 0xee) = actionIdField->unknown_0_0_;
         }
 
-        GetActionDescription_020dd040(*(short*)(arg0 + 0x1a00 + 0xee), arg1);
+        GetActionDescription_020dd040(*(short*)(menu + 0x1a00 + 0xee), buffer);
     }
 }
 #else
-extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned char* arg0, int arg1) {
-    char var0[0x100];
+extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned char* menu, int buffer) {
+    char description[0x100];
 
-    if (arg1) {
-        *(short*)(arg0 + 0x1c00 + 0x26) = -1;
+    if (buffer) {
+        *(short*)(menu + 0x1c00 + 0x26) = -1;
 
-        int var1 = *(short*)(arg0 + 0x1b00 + 0xfa);
-        if (var1 >= 0 && var1 < 0x20) {
-            void* var2 = *(void**)(arg0 + var1 * 4 + 0x24a0);
-            struct Struct_ov002_0215eec0* var3 = (struct Struct_ov002_0215eec0*)((char*)var2 + 4);
-            *(short*)(arg0 + 0x1c00 + 0x26) = var3->unknown_0_0_;
+        int cursorIndex = *(short*)(menu + 0x1b00 + 0xfa);
+        if (cursorIndex >= 0 && cursorIndex < 0x20) {
+            void* actionData = *(void**)(menu + cursorIndex * 4 + 0x24a0);
+            struct Struct_ov002_0215eec0* actionIdField = (struct Struct_ov002_0215eec0*)((char*)actionData + 4);
+            *(short*)(menu + 0x1c00 + 0x26) = actionIdField->unknown_0_0_;
         }
 
-        __clear(var0, 0x100);
-        GetActionDescription_020dd040(*(short*)(arg0 + 0x1c00 + 0x26), var0);
+        __clear(description, 0x100);
+        GetActionDescription_020dd040(*(short*)(menu + 0x1c00 + 0x26), description);
 
-        int var4 = GetMessageWindow_020421a0();
-        func_02046608(var4, 0xc, var0, arg1, 0x74, 0, 0);
+        int messageWindow = GetMessageWindow_020421a0();
+        func_02046608(messageWindow, 0xc, description, buffer, 0x74, 0, 0);
     }
 }
 #endif

@@ -28,7 +28,7 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
     unsigned char row;
     short levelStringId;
     int levelX;
-    unsigned char var6;
+    unsigned char levelIndex;
     if (buffer == NULL) return;
     GameState::GetInstance();
     int cursorIndex  = *(short *) (menu + 0x1c0e);
@@ -60,10 +60,10 @@ extern "C" ARM void BuildVolumeSettingsWindowText_ov002_02160ce8(unsigned char *
             AppendText_02042058(
                 buffer, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(levelStringId++)));
             levelX = 0x7d;
-            for (var6 = 0; var6 < 5; var6++) {
+            for (levelIndex = 0; levelIndex < 5; levelIndex++) {
                 AppendXPositionTag_02041a28(buffer, levelX);
                 int levelColor = 0xf;
-                if (var6 + 1 == *volumeLevels[row]) {
+                if (levelIndex + 1 == *volumeLevels[row]) {
                     levelColor  = 5;
                     levelMarkerX = levelX;
                 }

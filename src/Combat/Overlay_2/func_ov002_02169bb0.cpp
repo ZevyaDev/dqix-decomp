@@ -54,12 +54,12 @@ extern "C" ARM void UpdateVolumeSettingsWindow_ov002_02169bb0(char *menu) {
             g_touchInput.GetTouchPoint(&touchX, &touchY);
             char *window = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (menu + RG(0x2c8 + 0xc00, 0xe20)), RG(0x23, 0x26));
             if (window != NULL) {
-                short var9 = 3;
+                short levelEntryIndex = 3;
                 for (unsigned char row = 0; row < 2; row++) {
                     for (unsigned char level = 1; level <= 5; level++) {
                         short windowX = *(short *) (window + 0xac);
                         short windowY = *(short *) (window + 0xae);
-                        GetTextWindowEntryRect_0204c610((struct TextWindow_0204c610 *) window, var9++, &entryX, &entryY, &entryWidth, &entryHeight);
+                        GetTextWindowEntryRect_0204c610((struct TextWindow_0204c610 *) window, levelEntryIndex++, &entryX, &entryY, &entryWidth, &entryHeight);
                         entryX += (short) (windowX * 8);
                         entryY += (short) (windowY * 8);
                         if (touchX >= entryX && entryX + entryWidth > touchX && touchY >= entryY && entryY + entryHeight > touchY) {

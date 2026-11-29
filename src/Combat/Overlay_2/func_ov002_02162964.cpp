@@ -32,7 +32,7 @@ extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int func_ov002_021573f8(void *arg0, int arg1);
-extern "C" int CountItemsInHolder_ov002_02157108(void *arg0, int arg1);
+extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int FindBagItemSlot_020a0af4(struct Struct_020a095c *bag, int itemId);

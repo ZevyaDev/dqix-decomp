@@ -18,7 +18,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void OpenActionListWindow_ov002_0215eadc(void *arg0, int arg1);
+extern "C" void OpenActionListWindow_ov002_0215eadc(void *menu, int isListOnly);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
