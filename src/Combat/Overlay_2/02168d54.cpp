@@ -61,7 +61,7 @@ extern "C" void QueueSelectionScriptEntry_0209ff64(Struct_ov002_02168d54_5* scri
 extern "C" void UpdateSelectionScript_0209ff6c(Struct_ov002_02168d54_6* script);
 extern "C" int func_ov002_02168c00(unsigned char* arg0);
 extern "C" void func_ov013_02186fa0(char* arg0);
-extern "C" void func_ov002_021688f8(char* arg0);
+extern "C" void AwardScriptAccolades_ov002_021688f8(char* menu);
 extern "C" void DestroyStringList_020727ec(Struct_ov002_02168d54_8* stringList);
 extern "C" void func_020e5280(void* arg0);
 extern "C" void InitAccoladeDisplay_ov023_021eb138(char* display, int kind);
@@ -215,7 +215,7 @@ extern "C" ARM void func_ov002_02168d54(char* arg0) {
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 0xb) {
-        func_ov002_021688f8(arg0);
+        AwardScriptAccolades_ov002_021688f8(arg0);
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 0xc) {
 #if !defined(jpn)
         if (*(Struct_ov002_02168d54_8**)(arg0 + 0x2448) != NULL) {
