@@ -23,7 +23,7 @@ extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68 *cursor, i
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc *cursor, int itemCount);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc *cursor, int index);
 extern "C" void SetMenuCursorIndex_0205bb04(void *cursor, int index);
-extern "C" int func_020dc428();
+extern "C" int CountNonCompanionPartyMembers_020dc428();
 extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
 
 // USA: ConfigureMenuCursors_ov002_02161cf0
@@ -139,7 +139,7 @@ extern "C" ARM void ConfigureMenuCursors_ov002_02161cf0(char *menu) {
             cursorIndex = *(short *) (menu + RG(0x1b00 + 0xf4, 0x1a00 + 0xbc));
             break;
         case K(14, 15): {
-            signed char lastIndex = func_020dc428();
+            signed char lastIndex = CountNonCompanionPartyMembers_020dc428();
             itemCount         = lastIndex + 1;
             if (*(short *) (menu + RG(0x1b00 + 0xf6, 0x1a00 + 0xbe)) > lastIndex) *(short *) (menu + RG(0x1b00 + 0xf6, 0x1a00 + 0xbe)) = lastIndex;
             columnCount  = 1;
