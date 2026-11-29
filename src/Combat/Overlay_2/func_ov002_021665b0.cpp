@@ -137,7 +137,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_ov002_021536e0(char** arg0);
 extern "C" void* FindActionDamageData_02079ee0(void*, int);
 extern "C" short func_ov002_021538e4(char** arg0, Struct_ov002_021665b0_10* arg1, void* arg2, int arg3);
-extern "C" void func_ov002_021594e8(Struct_ov002_021665b0_2* arg0, int arg1, int arg2, int arg3);
+extern "C" void CastHealAllSpell_ov002_021594e8(Struct_ov002_021665b0_2* menu, int actionId, int casterIndex, int targetIndex);
 extern "C" char* GetMessageWindow_020421a0(void);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
@@ -496,7 +496,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
         }
         if (var59) {
             arg0->unknown_1cad_ = var60;
-            func_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[var60].unknown_0_, var55);
+            CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[var60].unknown_0_, var55);
             Struct_ov002_021665b0_8* var65 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var55);
             Struct_ov002_021665b0_8* var66 = GetGameObjectByIndex_0200ff94(var0, var55);
             var7[var55] = var65->unknown_130_->unknown_4_;
@@ -617,7 +617,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             }
         }
         if (var59) {
-            func_ov002_021594e8(arg0, arg0->unknown_1caa_ = 0x22, var53, 0);
+            CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_ = 0x22, var53, 0);
             for (int var84 = 0; var84 < var5; var84++) {
                 unsigned char var85 = arg0->unknown_1c54_[var84];
                 Struct_ov002_021665b0_8* var86 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var85);
@@ -691,7 +691,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
         }
     } else if (var10 == 4) {
         int var90 = arg0->unknown_1c54_[arg0->unknown_1cb0_];
-        func_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_, var90);
+        CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_, var90);
         Struct_ov002_021665b0_8* var91 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var90);
         Struct_ov002_021665b0_8* var92 = GetGameObjectByIndex_0200ff94(var0, var90);
         var7[var90] = var91->unknown_130_->unknown_4_;

@@ -15,67 +15,67 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int func_02042638(char* arg0, int arg1, int arg2);
 #endif
 
-// USA: func_ov002_0215fbd4
+// USA: BuildSetTacticsWindowText_ov002_0215fbd4
 #if defined(jpn)
-extern "C" ARM void func_ov002_0215fbd4(char* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
+extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    int var0 = *(short*)(arg0 + 0x1a00 + 0xcc);
-    short var1 = 0x109c;
+    int var0 = *(short*)(menu + 0x1a00 + 0xcc);
+    short nextStringId = 0x109c;
 
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    if (hasFrame) {
+        AppendFrameTag_02041c08(buffer, var0, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, var0);
 
-    AppendXPositionTag_02041a28(arg1, 0xf);
-    struct Struct_0201099c_3* var2 = (struct Struct_0201099c_3*)(arg0 + 0x8);
-    var0 = ((int)((StringList*)(var2))->GetString(0x109a));
-    func_02042638(arg1, var0, 0x10);
+    AppendXPositionTag_02041a28(buffer, 0xf);
+    struct Struct_0201099c_3* strings = (struct Struct_0201099c_3*)(menu + 0x8);
+    var0 = ((int)((StringList*)(strings))->GetString(0x109a));
+    func_02042638(buffer, var0, 0x10);
 
-    char* var3;
-    int var4;
-    var4 = 0;
-    for (; var4 < 6; var4++) {
-        var3 = arg0 + 0x1000;
-        short var5 = var1;
-        var1++;
-        int var6 = ((int)((StringList*)(var2))->GetString(var5));
-        AppendMenuEntry_02041b70(arg1, var4, (const char*)var6);
-        if (var4 != 5) {
-            AppendText_02042058(arg1, *(char**)(var3 + 0xaa4));
+    char* separatorBase;
+    int i;
+    i = 0;
+    for (; i < 6; i++) {
+        separatorBase = menu + 0x1000;
+        short stringId = nextStringId;
+        nextStringId++;
+        int tacticName = ((int)((StringList*)(strings))->GetString(stringId));
+        AppendMenuEntry_02041b70(buffer, i, (const char*)tacticName);
+        if (i != 5) {
+            AppendText_02042058(buffer, *(char**)(separatorBase + 0xaa4));
         }
     }
 }
 #else
-extern "C" ARM void func_ov002_0215fbd4(char* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
+extern "C" ARM void BuildSetTacticsWindowText_ov002_0215fbd4(char* menu, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    int var7 = *(short*)(arg0 + 0x1c00 + 0x4);
-    short var8 = 0x109c;
+    int var7 = *(short*)(menu + 0x1c00 + 0x4);
+    short nextStringId = 0x109c;
 
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var7, 8, 5, 5, 5);
+    if (hasFrame) {
+        AppendFrameTag_02041c08(buffer, var7, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var7);
+    AppendCursorTag_02041ea4(buffer, var7);
 
-    struct Struct_0201099c_3* var9 = (struct Struct_0201099c_3*)(arg0 + 0x20);
-    var7 = ((int)((StringList*)(var9))->GetString(0x109a));
-    int var10 = func_020420e8((const char*)var7, 0);
-    AppendXPositionTag_02041a28(arg1, (0x78 - var10) >> 1);
-    func_02041fac(arg1, var7, 0x10);
+    struct Struct_0201099c_3* strings = (struct Struct_0201099c_3*)(menu + 0x20);
+    var7 = ((int)((StringList*)(strings))->GetString(0x109a));
+    int titleWidth = func_020420e8((const char*)var7, 0);
+    AppendXPositionTag_02041a28(buffer, (0x78 - titleWidth) >> 1);
+    func_02041fac(buffer, var7, 0x10);
 
-    char* var11;
-    int var12;
-    var12 = 0;
-    var11 = arg0 + 0x1000;
-    for (; var12 < 6; var12++) {
-        short var13 = var8;
-        var8++;
-        int var14 = ((int)((StringList*)(var9))->GetString(var13));
-        AppendMenuEntry_02041b70(arg1, var12, (const char*)var14);
-        if (var12 != 5) {
-            AppendText_02042058(arg1, *(char**)(var11 + 0xbdc));
+    char* separatorBase;
+    int i;
+    i = 0;
+    separatorBase = menu + 0x1000;
+    for (; i < 6; i++) {
+        short stringId = nextStringId;
+        nextStringId++;
+        int tacticName = ((int)((StringList*)(strings))->GetString(stringId));
+        AppendMenuEntry_02041b70(buffer, i, (const char*)tacticName);
+        if (i != 5) {
+            AppendText_02042058(buffer, *(char**)(separatorBase + 0xbdc));
         }
     }
 }

@@ -17,7 +17,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205d
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
-extern "C" void func_ov002_021601e0(char *arg0, char *arg1, int);
+extern "C" void BuildColorNameWindowText_ov002_021601e0(char *menu, char *buffer, int);
 
 struct Struct_ov002_02160068 {
     char unknown_0_[Enum_ov002_02160068_3024];
@@ -28,19 +28,19 @@ struct Struct_ov002_02160068_2 {
     int unknown_bb8_;
 };
 
-// USA: func_ov002_02160068
-extern "C" ARM void func_ov002_02160068(char *arg0) {
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + Enum_ov002_02160068_3784), 0, 3);
-    SetNextTextWindow_ov002_0215be00(arg0, Enum_ov002_02160068_29, Enum_ov002_02160068_21, 0xb);
-    memset(((struct Struct_ov002_02160068 *) (arg0 + 0x1000))->unknown_bd0_, 0, Enum_ov002_02160068_2400);
-    func_ov002_021601e0(arg0, ((struct Struct_ov002_02160068 *) (arg0 + 0x1000))->unknown_bd0_, 0);
-    OpenTextWindow_0205d304(arg0 + Enum_ov002_02160068_3784, ((struct Struct_ov002_02160068 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0 FINAL_ARG_02160068);
+// USA: OpenColorWindows_ov002_02160068
+extern "C" ARM void OpenColorWindows_ov002_02160068(char *menu) {
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (menu + Enum_ov002_02160068_3784), 0, 3);
+    SetNextTextWindow_ov002_0215be00(menu, Enum_ov002_02160068_29, Enum_ov002_02160068_21, 0xb);
+    memset(((struct Struct_ov002_02160068 *) (menu + 0x1000))->unknown_bd0_, 0, Enum_ov002_02160068_2400);
+    BuildColorNameWindowText_ov002_021601e0(menu, ((struct Struct_ov002_02160068 *) (menu + 0x1000))->unknown_bd0_, 0);
+    OpenTextWindow_0205d304(menu + Enum_ov002_02160068_3784, ((struct Struct_ov002_02160068 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0 FINAL_ARG_02160068);
 
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + Enum_ov002_02160068_3784), 0, 3);
-    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02160068_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, Enum_ov002_02160068_4, 3);
-    memset(((struct Struct_ov002_02160068 *) (arg0 + 0x1000))->unknown_bd0_, 0, Enum_ov002_02160068_2400);
-    AppendCursorTag_02041ea4(((struct Struct_ov002_02160068 *) (arg0 + 0x1000))->unknown_bd0_, *(short *) (arg0 + Enum_ov002_02160068_7174));
-    OpenTextWindow_0205d304(arg0 + Enum_ov002_02160068_3784, ((struct Struct_ov002_02160068 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0 FINAL_ARG_02160068);
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (menu + Enum_ov002_02160068_3784), 0, 3);
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160068_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff, Enum_ov002_02160068_4, 3);
+    memset(((struct Struct_ov002_02160068 *) (menu + 0x1000))->unknown_bd0_, 0, Enum_ov002_02160068_2400);
+    AppendCursorTag_02041ea4(((struct Struct_ov002_02160068 *) (menu + 0x1000))->unknown_bd0_, *(short *) (menu + Enum_ov002_02160068_7174));
+    OpenTextWindow_0205d304(menu + Enum_ov002_02160068_3784, ((struct Struct_ov002_02160068 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0 FINAL_ARG_02160068);
 
-    SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (arg0 + Enum_ov002_02160068_3784), Enum_ov002_02160068_29, 0);
+    SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (menu + Enum_ov002_02160068_3784), Enum_ov002_02160068_29, 0);
 }
