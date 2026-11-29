@@ -57,9 +57,9 @@ extern "C" ARM void UpdateItemCategoryWindow_ov002_02162714(char *menu) {
         int isEntryTouchedAgain  = IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(menu + RG(0xec8, 0xe20)), 0x14);
         int isConfirmed = (isConfirmKeyPressed | isEntryTouchedAgain) ? 1 : 0;
         if (isConfirmed) {
-            int var5 = *(int *) (menu + RG(0x247c, 0x22ac));
-            if (var5 & 2) return;
-            if (!(var5 & 0x10)) return;
+            int flags = *(int *) (menu + RG(0x247c, 0x22ac));
+            if (flags & 2) return;
+            if (!(flags & 0x10)) return;
             GameState *gameState = GameState::GetInstance();
             GetResources_0200fb8c((int *) gameState);
             GameObject *protagonist = gameState->GetProtagonist();

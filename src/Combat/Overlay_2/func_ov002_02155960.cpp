@@ -98,7 +98,7 @@ extern "C" void* func_0205ec34();
 extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void*);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(void*);
-extern "C" void func_ov002_0215aa14(char*);
+extern "C" void SavePartyTrickSlots_ov002_0215aa14(char*);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" void SetTextWindowVisible_0205def8(Struct_ov002_02155960_3*, int, int);
 extern "C" void SetTextWindowPalette_0205deb4(Struct_ov002_02155960_2*, int, int);
@@ -197,7 +197,7 @@ extern "C" ARM int func_ov002_02155960(Struct_ov002_02155960_7* arg0, int arg1) 
         var0 = (Struct_ov002_02155960_5*)GetMessageWindow_020421a0();
         if (g_keyManager.TestKeysPressed(0x800) != 0 && var0->unknown_998_ == 0) {
             if (arg0->unknown_1bb8_ == RG(0x21, 0x24))
-                func_ov002_0215aa14((char*)arg0);
+                SavePartyTrickSlots_ov002_0215aa14((char*)arg0);
             if (arg0->unknown_1bb8_ == RG(0xf, 0x10)) {
                 func_ov002_02155024((unsigned char*)arg0);
             } else {
