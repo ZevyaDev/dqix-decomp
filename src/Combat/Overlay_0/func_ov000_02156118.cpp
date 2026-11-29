@@ -26,7 +26,7 @@ extern "C" float GetEquipmentBlockChance_02084ee8(void* memberData);
 extern "C" int GetSkillShieldBlockBonus_02085b88(unsigned char* memberData);
 extern "C" Struct_ov000_02156118* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);
 extern "C" float GetMonsterChanceRate_02074988(int rateClass);
-extern "C" int func_ov000_02156258(GameObject* arg0);
+extern "C" int HasBlockChanceBuff_ov000_02156258(GameObject* combatant);
 
 // USA: GetCombatantBlockChance_ov000_02156118
 extern "C" ARM float GetCombatantBlockChance_ov000_02156118(Struct_ov017_021d82e0* battle, int combatantIndex) {
@@ -65,7 +65,7 @@ extern "C" ARM float GetCombatantBlockChance_ov000_02156118(Struct_ov017_021d82e
         signed char blockClass = battleData->blockClass_12_0_;
         blockChance = GetMonsterChanceRate_02074988(blockClass);
     }
-    if (func_ov000_02156258(combatant) != 0) {
+    if (HasBlockChanceBuff_ov000_02156258(combatant) != 0) {
         blockChance = 2.0f * blockChance;
     }
     return blockChance;

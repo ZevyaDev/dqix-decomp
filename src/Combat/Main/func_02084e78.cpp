@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_02084e78 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
+    unsigned int blockChance_0_0_ : 10;
+    unsigned int evasionChance_1_2_ : 10;
     unsigned int unknown_2_4_ : 10;
 };
 

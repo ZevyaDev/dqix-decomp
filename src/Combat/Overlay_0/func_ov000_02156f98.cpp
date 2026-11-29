@@ -3,7 +3,7 @@
 #include "Util/Random.h"
 
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
-extern "C" float func_ov000_02156270(struct Random* arg0, int arg1);
+extern "C" float GetCombatantEvasionChance_ov000_02156270(struct Random* battle, int combatantIndex);
 extern "C" int func_ov000_02156404(GameObject* arg0);
 
 struct Struct_ov000_02156f98 {
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov000_02156f98(struct Random* arg0, int arg1, struct Str
         short var2 = *(short*)((char*)arg0 + 0x8e00 + 0x6e);
         return var2 < 0x32;
     }
-    float var3 = func_ov000_02156270(arg0, arg1);
+    float var3 = GetCombatantEvasionChance_ov000_02156270(arg0, arg1);
     int var4 = NextRandomMax(arg0, 100);
     return var4 < (int)var3;
 }
