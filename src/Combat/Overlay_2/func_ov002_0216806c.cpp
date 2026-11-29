@@ -20,9 +20,9 @@ struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void *func_02053c6c(unsigned char *gameObject);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" void func_ov002_0215af64(char *arg0);
+extern "C" void LoadColorPreviewPalette_ov002_0215af64(char *menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_02160068(char *arg0);
+extern "C" void OpenColorWindows_ov002_02160068(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void *gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 extern "C" void func_ov002_02161a8c();
@@ -42,15 +42,15 @@ extern "C" ARM void func_ov002_0216806c(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     if (var0 == 0) {
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_02160068(arg0);
+        OpenColorWindows_ov002_02160068(arg0);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215af64(arg0);
+        LoadColorPreviewPalette_ov002_0215af64(arg0);
         (*(int *) (arg0 + 0x1a88))++;
     } else if (var0 == 1) {
         short var1                  = *(short *) (arg0 + 0x1ace);
         *(short *) (arg0 + 0x1ace) = GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xe20));
         if (var1 != *(short *) (arg0 + 0x1ace)) {
-            func_ov002_0215af64(arg0);
+            LoadColorPreviewPalette_ov002_0215af64(arg0);
             RebuildMenuWindowText_ov002_0215b9a4(arg0, 0x1e, 0);
         }
         int var2  = g_keyManager.TestKeysPressed(0x601);
@@ -95,15 +95,15 @@ extern "C" ARM void func_ov002_0216806c(char *arg0) {
     int var9 = *(int *) (arg0 + 0x1bc0);
     if (var9 == 0) {
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_02160068(arg0);
+        OpenColorWindows_ov002_02160068(arg0);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215af64(arg0);
+        LoadColorPreviewPalette_ov002_0215af64(arg0);
         (*(int *) (arg0 + 0x1bc0))++;
     } else if (var9 == 1) {
         short var10                  = *(short *) (arg0 + 0x1c06);
         *(short *) (arg0 + 0x1c06) = GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xec8));
         if (var10 != *(short *) (arg0 + 0x1c06)) {
-            func_ov002_0215af64(arg0);
+            LoadColorPreviewPalette_ov002_0215af64(arg0);
             RebuildMenuWindowText_ov002_0215b9a4(arg0, 0x1d, 0);
         }
         int var11  = g_keyManager.TestKeysPressed(0x601);

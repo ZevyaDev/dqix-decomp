@@ -23,7 +23,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c 
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
-extern "C" void func_ov002_0215fb54(void *arg0);
+extern "C" void OpenSetTacticsWindow_ov002_0215fb54(void *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern char gSoundEffectManager_02108760[];
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov002_02167eb0(char *arg0) {
     if (var0 == 0) {
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0xe20), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215fb54(arg0);
+        OpenSetTacticsWindow_ov002_0215fb54(arg0);
         (*(int *) (arg0 + 0x1a88))++;
         return;
     }
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov002_02167eb0(char *arg0) {
     if (var6 == 0) {
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) (arg0 + 0xec8), 0, 3);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215fb54(arg0);
+        OpenSetTacticsWindow_ov002_0215fb54(arg0);
         (*(int *) (arg0 + 0x1bc0))++;
         return;
     }
