@@ -300,9 +300,9 @@ ResetFieldMenuTask_ov017_021a5568 kind:function(arm,size=0x3c) addr:0x021a5568
 func_ov017_021a55a4 kind:function(arm,size=0xc) addr:0x021a55a4
 func_ov017_021a55b0 kind:function(arm,size=0x50) addr:0x021a55b0
 func_ov017_021a5600 kind:function(arm,size=0x334) addr:0x021a5600
-func_ov017_021a5934 kind:function(arm,size=0x20) addr:0x021a5934
-func_ov017_021a5954 kind:function(arm,size=0x20) addr:0x021a5954
-func_ov017_021a5974 kind:function(arm,size=0xb4) addr:0x021a5974
+DrawFieldMenuTask_ov017_021a5934 kind:function(arm,size=0x20) addr:0x021a5934
+CopyFieldMenuTaskToVRAM_ov017_021a5954 kind:function(arm,size=0x20) addr:0x021a5954
+EndFieldMenuTask_ov017_021a5974 kind:function(arm,size=0xb4) addr:0x021a5974
 func_ov017_021a5a28 kind:function(arm,size=0x20) addr:0x021a5a28
 func_ov017_021a5a48 kind:function(arm,size=0x20) addr:0x021a5a48
 func_ov017_021a5a68 kind:function(arm,size=0x20) addr:0x021a5a68
@@ -1533,7 +1533,7 @@ data_ov017_021d8368 kind:bss addr:0x021d8368
 data_ov017_021d837c kind:bss addr:0x021d837c
 data_ov017_021d8394 kind:bss addr:0x021d8394
 data_ov017_021d83a8 kind:bss addr:0x021d83a8
-data_ov017_021d83ac kind:bss addr:0x021d83ac
+gFieldMenu_ov017_021d83ac kind:bss addr:0x021d83ac
 data_ov017_021d83b0 kind:bss addr:0x021d83b0
 data_ov017_021d83bc kind:bss addr:0x021d83bc
 data_ov017_021d83cc kind:bss addr:0x021d83cc

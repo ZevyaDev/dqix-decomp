@@ -65,9 +65,9 @@ extern "C" void func_0202ac74();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void func_ov017_021a01bc(unsigned char*);
 extern "C" void func_02039830(void*);
-extern "C" void func_ov017_021a5974(char*);
+extern "C" void EndFieldMenuTask_ov017_021a5974(char*);
 extern AllocatorUnion gMainHeap_02114e20;
-extern char* data_ov017_021d83ac;
+extern char* gFieldMenu_ov017_021d83ac;
 // USA: func_ov017_021a5600
 extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
     GameState* var0 = GameState::GetInstance();
@@ -95,30 +95,30 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
             arg0->unknown_c_.Reset();
             func_020a1df8(2);
             PushSubOverlay_020a1ef0(1);
-            data_ov017_021d83ac = (char*)arg0->unknown_c_.Allocate(Enum_ov017_021a5600_9552);
-            func_ov002_0215505c(data_ov017_021d83ac);
-            func_ov002_021556ec(data_ov017_021d83ac, arg0->unknown_20_, arg0->unknown_21_);
-            func_ov002_02154d40(data_ov017_021d83ac, &arg0->unknown_c_);
+            gFieldMenu_ov017_021d83ac = (char*)arg0->unknown_c_.Allocate(Enum_ov017_021a5600_9552);
+            func_ov002_0215505c(gFieldMenu_ov017_021d83ac);
+            func_ov002_021556ec(gFieldMenu_ov017_021d83ac, arg0->unknown_20_, arg0->unknown_21_);
+            func_ov002_02154d40(gFieldMenu_ov017_021d83ac, &arg0->unknown_c_);
             Struct_ov017_021a5600 var8 = arg0->unknown_24_;
-            char* var9 = data_ov017_021d83ac;
+            char* var9 = gFieldMenu_ov017_021d83ac;
             *reinterpret_cast<unsigned char*>(var9 + Enum_ov017_021a5600_9532) = var8.unknown_0_;
             *reinterpret_cast<int*>(var9 + Enum_ov017_021a5600_9532 + 4) = var8.unknown_4_;
             *reinterpret_cast<int*>(var9 + Enum_ov017_021a5600_9532 + 8) = var8.unknown_8_;
             ++arg0->unknown_8_;
         }
     } else if (arg0->unknown_8_ == 1) {
-        if (func_ov002_02155960(data_ov017_021d83ac, var5)) ++arg0->unknown_8_;
+        if (func_ov002_02155960(gFieldMenu_ov017_021d83ac, var5)) ++arg0->unknown_8_;
     } else if (arg0->unknown_8_ == 2) {
-        func_ov002_021556fc(data_ov017_021d83ac);
+        func_ov002_021556fc(gFieldMenu_ov017_021d83ac);
         FontLoader_0208cb08* var10 = GetFontLoader_02094a00();
         ClearLoadedFontSets_02094b40(var10);
         CancelFontLoad_02094ab0(var10);
         RequestFontLoad_02094b34(var10, 5000, 0x6f, 1, 1);
         ++arg0->unknown_8_;
     } else if (arg0->unknown_8_ == 3) {
-        unsigned int var11 = *reinterpret_cast<unsigned int*>(data_ov017_021d83ac + Enum_ov017_021a5600_76);
+        unsigned int var11 = *reinterpret_cast<unsigned int*>(gFieldMenu_ov017_021d83ac + Enum_ov017_021a5600_76);
         REG_DISPCNT = (var11 << 8) | (REG_DISPCNT & ~0x1f00);
-        data_ov017_021d83ac = 0;
+        gFieldMenu_ov017_021d83ac = 0;
         func_ov017_021a55b0(arg0);
         int var12 = 1;
         Queue_02038598_5* var13 = (Queue_02038598_5*)var1->unknown_ptr_array_36fc[0];
@@ -140,6 +140,6 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
         EnablePlayerControl_020397c0(var2);
         func_02039830(var2);
         arg0->unknown_1_ = 1;
-        func_ov017_021a5974((char*)arg0);
+        EndFieldMenuTask_ov017_021a5974((char*)arg0);
     }
 }
