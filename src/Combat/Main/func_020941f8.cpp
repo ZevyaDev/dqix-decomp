@@ -33,7 +33,7 @@ struct Struct_020941f8 {
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
-extern "C" unsigned char func_020938cc();
+extern "C" unsigned char IsMainScreenOnBottom_020938cc();
 extern "C" int func_020937f0(int arg0);
 extern const char data_020f1394[];
 
@@ -61,7 +61,7 @@ extern "C" ARM int func_020941f8(struct Struct_020941f8_2* arg0) {
         if (var1 == 1 && var0->GetTaskStatus(arg0->unknown_340_) != 0) {
             var0->GetLoadedFileByID(arg0->unknown_340_, &var3, &var4);
             int var6 = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)var3));
-            arg0->unknown_3c8_7_ = func_020938cc();
+            arg0->unknown_3c8_7_ = IsMainScreenOnBottom_020938cc();
             int var7 = func_020937f0(arg0->unknown_3c8_7_);
             if (var7 != 0) {
                 struct Struct_020941f8 var8;
