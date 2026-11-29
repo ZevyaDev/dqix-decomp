@@ -34,8 +34,8 @@ extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, i
 #if !defined(jpn)
 extern "C" void func_ov002_021619b4(int arg0, int arg1, int arg2);
 #endif
-extern "C" void func_ov002_0215ab60(void *arg0);
-extern "C" void func_ov002_0215ad70(void *arg0);
+extern "C" void DrawTacticsWindowSprites_ov002_0215ab60(void *menu);
+extern "C" void DrawColorWindowSprites_ov002_0215ad70(void *menuBytes);
 extern "C" void func_ov002_0215afb8(void *arg0);
 extern "C" void func_ov002_0215b0a8(void *arg0);
 extern "C" void func_ov002_0215b138(void *arg0);
@@ -73,8 +73,8 @@ extern "C" ARM void func_ov002_02155dbc(char *arg0) {
         }
 
 #endif
-        func_ov002_0215ab60(arg0);
-        func_ov002_0215ad70(arg0);
+        DrawTacticsWindowSprites_ov002_0215ab60(arg0);
+        DrawColorWindowSprites_ov002_0215ad70(arg0);
         func_ov002_0215afb8(arg0);
         func_ov002_0215b0a8(arg0);
         func_ov002_0215b138(arg0);

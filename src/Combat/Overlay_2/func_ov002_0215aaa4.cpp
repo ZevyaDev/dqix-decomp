@@ -9,7 +9,7 @@
 struct TextWindowManager_0205d81c;
 struct TextWindow_0205d0e0;
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
-extern "C" void func_ov002_02154bcc(int arg0, int arg1, void* arg2, int arg3, unsigned char arg4, unsigned char arg5);
+extern "C" void DrawSpriteSetMetatileAt_ov002_02154bcc(int x, int y, void* spriteSet, int metatileIndex, unsigned char objIndex, unsigned char paletteIndex);
 
 // USA: func_ov002_0215aaa4
 // KEEP-NAME
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov002_0215aaa4(char* arg0) {
         var6[3] = var5 + 0x62;
         for (var7 = 0; var7 < 4; var7++) {
             void* var8 = *(void**)(arg0 + REGION_VALUE(0x19c0, 0x1a68));
-            func_ov002_02154bcc(var3, var6[var7], var8, (unsigned short)(var7 + 7), 0xff, 0xff);
+            DrawSpriteSetMetatileAt_ov002_02154bcc(var3, var6[var7], var8, (unsigned short)(var7 + 7), 0xff, 0xff);
         }
     }
 }

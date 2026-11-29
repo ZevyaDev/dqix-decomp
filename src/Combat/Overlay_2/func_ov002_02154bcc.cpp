@@ -2,26 +2,26 @@
 #include "Graphics/OBJSpriteSet.h"
 
 
-// USA: func_ov002_02154bcc
-extern "C" ARM void func_ov002_02154bcc(int arg0, int arg1, void* arg2, int arg3, unsigned char arg4, unsigned char arg5) {
-    int var0 = *(int*)((char*)arg2 + 0x40);
-    char* var1 = NULL;
-    if (var0 != 0) {
-        unsigned short var2 = *(unsigned short*)((char*)arg2 + 0x4e);
-        if ((unsigned int)arg3 < var2) {
-            var1 = (char*)var0 + arg3 * 0x28;
+// USA: DrawSpriteSetMetatileAt_ov002_02154bcc
+extern "C" ARM void DrawSpriteSetMetatileAt_ov002_02154bcc(int x, int y, void* spriteSet, int metatileIndex, unsigned char objIndex, unsigned char paletteIndex) {
+    int metatiles = *(int*)((char*)spriteSet + 0x40);
+    char* metatile = NULL;
+    if (metatiles != 0) {
+        unsigned short metatileCount = *(unsigned short*)((char*)spriteSet + 0x4e);
+        if ((unsigned int)metatileIndex < metatileCount) {
+            metatile = (char*)metatiles + metatileIndex * 0x28;
         }
     }
-    if (var1 == NULL) {
+    if (metatile == NULL) {
         return;
     }
-    *(int*)(var1 + 0x14) = arg0 << 12;
-    *(int*)(var1 + 0x18) = arg1 << 12;
-    if (arg5 != 0xff) {
-        var1[0x25] = arg5;
+    *(int*)(metatile + 0x14) = x << 12;
+    *(int*)(metatile + 0x18) = y << 12;
+    if (paletteIndex != 0xff) {
+        metatile[0x25] = paletteIndex;
     }
-    if (arg4 != 0xff) {
-        var1[0x22] = arg4;
+    if (objIndex != 0xff) {
+        metatile[0x22] = objIndex;
     }
-    ((OBJSpriteSet*)(arg2))->DrawMetatile((OBJSpriteSet::Metatile*)(var1));
+    ((OBJSpriteSet*)(spriteSet))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 }
