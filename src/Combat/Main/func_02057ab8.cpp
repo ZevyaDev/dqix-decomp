@@ -10,7 +10,7 @@ struct Model3D;
 void* GetModel3DContext(Model3D*);
 Matrix4x3 RotationMatrixY(int angle);
 void Vector3fixMultiply(const Vector3fix* a, const Vector3fix* b, Vector3fix* out);
-extern "C" void func_02059f54(void* arg0, int arg1);
+extern "C" void DrawEffectSlot_02059f54(void* effectSlot, int objectIndex);
 
 struct Struct_02057ab8 {
     char unknown_0_[0xc4];
@@ -95,7 +95,7 @@ extern "C" ARM void DrawAttachedEffects_02057ab8(struct EffectManager_02057ab8_3
             slot->position_44_ = position;
             slot->rotation_50_ = rotation;
             ((Object3D*)slot)->SetScale(&scale);
-            func_02059f54(slot, i + 0xd0);
+            DrawEffectSlot_02059f54(slot, i + 0xd0);
             DrawAttachedEffects_02057ab8(effectManager, i + 0xd0);
             slot->position_44_ = localPosition;
             slot->rotation_50_ = localRotation;
@@ -118,7 +118,7 @@ extern "C" ARM void DrawAttachedEffects_02057ab8(struct EffectManager_02057ab8_3
                     effectInstance->transform_e8_ = boneMatrix;
                 }
             }
-            func_02059f54(slot, i + 0xd0);
+            DrawEffectSlot_02059f54(slot, i + 0xd0);
             DrawAttachedEffects_02057ab8(effectManager, i + 0xd0);
         }
     }

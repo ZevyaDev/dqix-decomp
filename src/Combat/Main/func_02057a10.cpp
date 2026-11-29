@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_02059f54(void* arg0, int arg1);
+extern "C" void DrawEffectSlot_02059f54(void* effectSlot, int objectIndex);
 
 struct Struct_02057a10_2 {
     char unknown_0_[0xb2];
@@ -27,7 +27,7 @@ extern "C" ARM void DrawWorldEffects_02057a10(struct Struct_02057a10* effectMana
     int i;
     for (i = 0; i < 16; i++) {
         if (!effectManager->unknown_8_[i].isFixedView_cc_1_ && effectManager->unknown_8_[i].unknown_b2_ <= -1) {
-            func_02059f54(&effectManager->unknown_8_[i], i + 0xd0);
+            DrawEffectSlot_02059f54(&effectManager->unknown_8_[i], i + 0xd0);
         }
     }
 }
