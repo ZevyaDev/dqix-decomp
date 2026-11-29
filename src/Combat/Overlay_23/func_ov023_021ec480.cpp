@@ -106,15 +106,15 @@ extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c* window
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2* manager, int jingleIndex);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
-extern "C" int func_ov023_021ed014(struct Struct_ov023_021ec480* arg0);
+extern "C" int IsAccoladeAdvancePressed_ov023_021ed014(struct Struct_ov023_021ec480* accoladeDisplay);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" void ResetMessageWindow_02043204(char* window);
 
 extern "C" {
-int func_ov023_021ed064(Struct_ov023_021ec480* arg0);
-void func_ov023_021ecbbc(Struct_ov023_021ec480* arg0);
+int TrySkipAccoladeAnimation_ov023_021ed064(Struct_ov023_021ec480* accoladeDisplay);
+void StartAccoladeBanner_ov023_021ecbbc(Struct_ov023_021ec480* accoladeDisplay);
 void func_ov023_021ed194(Struct_ov023_021ec480* arg0);
 void func_ov023_021ed354(Struct_ov023_021ec480* arg0);
 void func_ov023_021ed4b8(Struct_ov023_021ec480* arg0);
@@ -129,7 +129,7 @@ void StartMessage_0204500c(Struct_ov023_021ec480_4* window, const char* text, in
 
 static inline int inline_ov023_021ec480(Struct_ov023_021ec480* arg0)
 {
-    return func_ov023_021ed014(arg0);
+    return IsAccoladeAdvancePressed_ov023_021ed014(arg0);
 }
 
 // USA: func_ov023_021ec480
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov023_021ec480(Struct_ov023_021ec480* arg0)
 #endif
     GameResources* var0 = GetGameResources();
     Struct_ov023_021ec480_4* var1 = GetMessageWindow_020421a0();
-    if (arg0->unknown_432_ >= 1 && arg0->unknown_432_ <= 3 && func_ov023_021ed064(arg0))
+    if (arg0->unknown_432_ >= 1 && arg0->unknown_432_ <= 3 && TrySkipAccoladeAnimation_ov023_021ed064(arg0))
     {
         arg0->unknown_432_ = 4;
         return;
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov023_021ec480(Struct_ov023_021ec480* arg0)
         if (arg0->unknown_430_ == 2 || (arg0->unknown_430_ == 7 && (arg0->unknown_438_ & GUIDE_WINDOW_MAIN_SCREEN)))
             var3 = 0x1b4;
         LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760, var3, var3);
-        func_ov023_021ecbbc(arg0);
+        StartAccoladeBanner_ov023_021ecbbc(arg0);
         arg0->unknown_432_++;
     }
     if (var2 == 1)
@@ -216,7 +216,7 @@ extern "C" ARM void func_ov023_021ec480(Struct_ov023_021ec480* arg0)
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_c4_, 1);
             arg0->unknown_28_ = var7;
             arg0->unknown_432_ = 1;
-            func_ov023_021ecbbc(arg0);
+            StartAccoladeBanner_ov023_021ecbbc(arg0);
             return;
         }
         arg0->unknown_432_++;
