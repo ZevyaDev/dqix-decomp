@@ -17,7 +17,7 @@ struct Struct_02000c9c_29 {
 
 struct Struct_ov000_02156cc4 {
     char unknown_0_[4];
-    unsigned int unknown_4_0_ : 10;
+    unsigned int deftness_4_0_ : 10;
     unsigned int unknown_5_2_ : 22;
 };
 
@@ -34,10 +34,10 @@ struct Struct_02085ab8 {
 
 extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
-extern "C" float func_02084e78(void* arg0);
-extern "C" int func_02085ab8(unsigned char* arg0, Struct_02085ab8* arg1);
+extern "C" float GetEquipmentCritRate_02084e78(void* memberData);
+extern "C" int GetSkillCritRateBonus_02085ab8(unsigned char* memberData, Struct_02085ab8* actionData);
 float CalculateCritRate(int deftness, float accessoryBonus, float bookBonus, float skillBonus, unsigned char hitCount);
-extern "C" float func_020748f8(float arg0, unsigned int arg1);
+extern "C" float GetMonsterCritRate_020748f8(float actionCritScale, unsigned int hitCount);
 extern "C" float func_ov000_02155a04(GameObject* arg0);
 
 static inline unsigned char* inline_ov000_02156cc4(GameObject* arg0) {
@@ -48,28 +48,28 @@ static inline int inline_ov000_02156cc4_2(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
 }
 
-// USA: func_ov000_02156cc4
-extern "C" ARM int func_ov000_02156cc4(struct Random* arg0, int arg1, Struct_02085ab8* arg2, int arg3) {
-    if (arg2->unknown_b_5_) {
+// USA: RollCriticalHit_ov000_02156cc4
+extern "C" ARM int RollCriticalHit_ov000_02156cc4(struct Random* battle, int attackerIndex, Struct_02085ab8* actionData, int hitCount) {
+    if (actionData->unknown_b_5_) {
         return 1;
     }
-    GameState* var0 = GameState::GetInstance();
-    float var1;
-    if (inline_ov000_02156cc4_2(arg1)) {
-        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-        unsigned char* var3 = func_02053c6c((unsigned char*)var2);
-        int var4 = ((Struct_ov000_02156cc4*)var3)->unknown_4_0_;
-        float var5 = func_02084e78(var3);
-        float var6 = func_02085ab8(var3, arg2);
-        var1 = CalculateCritRate(var4, var5, var6, arg2->unknown_16_5_ / 100.0f, (unsigned char)arg3);
-        if (HasLearnedSkillEntry_02083b00(inline_ov000_02156cc4(var2), 0x11d)) {
-            if (func_ov000_02155a04(var2) < 0.25f) {
-                var1 *= 2.0f;
+    GameState* gameState = GameState::GetInstance();
+    float critRate;
+    if (inline_ov000_02156cc4_2(attackerIndex)) {
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, attackerIndex);
+        unsigned char* memberData = func_02053c6c((unsigned char*)member);
+        int deftness = ((Struct_ov000_02156cc4*)memberData)->deftness_4_0_;
+        float equipmentCritRate = GetEquipmentCritRate_02084e78(memberData);
+        float skillCritBonus = GetSkillCritRateBonus_02085ab8(memberData, actionData);
+        critRate = CalculateCritRate(deftness, equipmentCritRate, skillCritBonus, actionData->unknown_16_5_ / 100.0f, (unsigned char)hitCount);
+        if (HasLearnedSkillEntry_02083b00(inline_ov000_02156cc4(member), 0x11d)) {
+            if (func_ov000_02155a04(member) < 0.25f) {
+                critRate *= 2.0f;
             }
         }
     } else {
-        var1 = func_020748f8(arg2->unknown_16_5_ / 100.0f, (unsigned char)arg3);
+        critRate = GetMonsterCritRate_020748f8(actionData->unknown_16_5_ / 100.0f, (unsigned char)hitCount);
     }
-    var1 = 100.0f * var1;
-    return NextRandomMax(arg0, 10000) < (int)var1;
+    critRate = 100.0f * critRate;
+    return NextRandomMax(battle, 10000) < (int)critRate;
 }
