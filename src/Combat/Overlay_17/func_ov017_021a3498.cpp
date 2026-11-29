@@ -3,7 +3,7 @@
 
 struct Struct_02046968;
 extern "C" void func_02046968(struct Struct_02046968* arg0);
-extern "C" void func_ov017_021a3544(void* arg0, void* arg1);
+extern "C" void UpdateTask_ov017_021a3544(void* queue, void* task);
 
 struct Struct_ov017_021d6a34 {
     int unknown_0_[18];
@@ -38,5 +38,5 @@ extern "C" ARM void UpdateTaskQueue_ov017_021a3498(struct Queue_0203d028_4* queu
         }
     }
     func_02046968((struct Struct_02046968*)queue);
-    func_ov017_021a3544(queue, queue->pHead_0_);
+    UpdateTask_ov017_021a3544(queue, queue->pHead_0_);
 }

@@ -308,7 +308,7 @@ extern "C" void func_0203dd94(char*);
 extern "C" void func_ov017_0219a188(void* arg0);
 extern "C" void func_ov017_021a63cc(void* arg0);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
-extern "C" void func_ov017_021a4358(int arg0);
+extern "C" void CopyTaskQueueToVRAM_ov017_021a4358(int queue);
 struct OAMManager_0203bdb0;
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0*);
 extern "C" int* GetEquipMenu_ov017_021a193c(int*);
@@ -970,7 +970,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         }
         var57 = GetCurrentTimestamp();
         data_02114e50++;
-        func_ov017_021a4358((int)arg0->unknown_36fc_);
+        CopyTaskQueueToVRAM_ov017_021a4358((int)arg0->unknown_36fc_);
         UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)var13);
         int var66 = 1;
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)arg0->unknown_36fc_) == 2) {

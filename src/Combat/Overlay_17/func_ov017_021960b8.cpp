@@ -43,7 +43,7 @@ extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void WriteAndLoadViewMatrix_020c57d4(int, int, int, int, void*);
 extern "C" void SetOrthographicProjection_020c5770(int, int, int, int, int, int, int, int, void*);
-extern "C" void func_ov017_021a3b30(int);
+extern "C" void DrawTaskQueue2D_ov017_021a3b30(int);
 extern "C" void UpdateColorFade_020707c8(Struct_020707c8*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void DrawMessageWindow_020444e0(MessageWindow_020444e0*);
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov017_021960b8(Struct_ov017_021960b8* arg0) {
     WriteAndLoadViewMatrix_020c57d4((int)&var5, (int)&var6, (int)&var4, 1, NULL);
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, NULL);
     *(volatile unsigned int*)0x04000440 = 2;
-    func_ov017_021a3b30((int)arg0->unknown_36fc_);
+    DrawTaskQueue2D_ov017_021a3b30((int)arg0->unknown_36fc_);
 
     if (var2->unknown_0_ != 0) {
         UpdateColorFade_020707c8(var2);
