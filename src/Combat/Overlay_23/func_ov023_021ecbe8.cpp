@@ -56,8 +56,8 @@ extern "C" ARM void UpdateAccoladeBanner_ov023_021ecbe8(char* accoladeDisplay) {
         float progress = (float)(unsigned int)(counter & 0xff) / 60.0f;
         float one = 1.0f;
         float slideOffset = (float)*(short*)(accoladeDisplay + 0x43a);
-        float var10 = progress - one;
-        float scaledOffset = slideOffset * var10;
+        float easeFactor = progress - one;
+        float scaledOffset = slideOffset * easeFactor;
         *(short*)(accoladeDisplay + 0x43a) = (short)(scaledOffset * (progress - one));
 
         *(short*)(accoladeDisplay + 0x43e) = (short)((*(short*)(accoladeDisplay + 0x43a) - (*(short*)(accoladeDisplay + 0x442) << 3) - 0x41) / 8 + 2);

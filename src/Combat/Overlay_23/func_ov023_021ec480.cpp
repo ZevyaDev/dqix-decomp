@@ -115,7 +115,7 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" {
 int func_ov023_021ed064(Struct_ov023_021ec480* arg0);
 void func_ov023_021ecbbc(Struct_ov023_021ec480* arg0);
-void func_ov023_021ed194(Struct_ov023_021ec480* arg0);
+void OpenAccoladeTextWindow_ov023_021ed194(Struct_ov023_021ec480* accoladeDisplay);
 void func_ov023_021ed354(Struct_ov023_021ec480* arg0);
 void func_ov023_021ed4b8(Struct_ov023_021ec480* arg0);
 void func_ov023_021ed600(Struct_ov023_021ec480* arg0);
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov023_021ec480(Struct_ov023_021ec480* arg0)
     {
         if (arg0->unknown_438_ & GUIDE_WINDOW_OPENING)
             return;
-        func_ov023_021ed194(arg0);
+        OpenAccoladeTextWindow_ov023_021ed194(arg0);
         arg0->unknown_438_ |= GUIDE_WINDOW_TITLE_SCROLLING;
         PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 0, 0);
         arg0->unknown_432_++;

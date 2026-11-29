@@ -8,7 +8,7 @@ extern "C" ARM struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWi
 extern "C" ARM int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 extern "C" ARM void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 
-extern "C" void func_ov023_021ed194(char* arg0);
+extern "C" void OpenAccoladeTextWindow_ov023_021ed194(char* accoladeDisplay);
 extern "C" void func_ov023_021ed354(char* arg0);
 extern "C" void func_ov023_021ed4b8(void* arg0);
 
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov023_021ed064(void* arg0) {
     if (var0 != 0 && IsTextWindowOpen_0204c7e0((unsigned char*)var0) != 0) {
         *(unsigned short*)((char*)arg0 + 0x438) |= 0x1;
     } else {
-        func_ov023_021ed194((char*)arg0);
+        OpenAccoladeTextWindow_ov023_021ed194((char*)arg0);
     }
 
     if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)((char*)arg0 + 0xc4), 1) == 0) {
