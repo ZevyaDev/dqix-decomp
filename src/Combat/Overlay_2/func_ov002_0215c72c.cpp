@@ -26,29 +26,29 @@ extern "C" void AppendMenuEntry_02041b70(char *buffer, int entryIndex, const cha
 extern "C" void AppendText_02042058(char *buffer, const char *text);
 
 // USA: BuildEverydayItemsWindowText_ov002_0215c72c
-extern "C" ARM void BuildEverydayItemsWindowText_ov002_0215c72c(char *arg0, char *arg1, int arg2) {
-    if (arg1 == 0) return;
+extern "C" ARM void BuildEverydayItemsWindowText_ov002_0215c72c(char *menu, char *buffer, int hasFrame) {
+    if (buffer == 0) return;
     func_0202ae18();
-    void *var0 = GameState::GetInstance();
-    short var1  = *(short *) (arg0 + RG(0x1be6, 0x1aae));
-    int var2    = 0;
-    if (arg2) AppendFrameTag_02041c08(arg1, var1, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(arg1, var1);
+    void *gameState = GameState::GetInstance();
+    short cursorIndex  = *(short *) (menu + RG(0x1be6, 0x1aae));
+    int entryIndex    = 0;
+    if (hasFrame) AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
     func_02041fac(
-        arg1, (int) ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(0x44c), 0x18);
-    for (int var3 = 0; var3 < *(signed char *) (arg0 + RG(0x1c73, 0x1b37)); var3++) {
-        unsigned char *var4 = (unsigned char *)((GameState*)var0)->GetPartyMemberByIndex(((signed char *) (arg0 + RG(0x1c6e, 0x1b32)))[var3]);
-        if (var4 != 0) {
-            AppendTextColorTag_02041e70(arg1, func_ov002_02159774(arg0, ((signed char *) (arg0 + RG(0x1c6e, 0x1b32)))[var3], 0, 1, 1));
-            AppendMenuEntry_02041b70(arg1, var2, *(const char **) (var4 + 0x134));
-            AppendTextColorTag_02041e70(arg1, 0xf);
-            AppendText_02042058(arg1, *(const char **) (arg0 + RG(0x1bdc, 0x1aa4)));
-            var2++;
+        buffer, (int) ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(0x44c), 0x18);
+    for (int i = 0; i < *(signed char *) (menu + RG(0x1c73, 0x1b37)); i++) {
+        unsigned char *member = (unsigned char *)((GameState*)gameState)->GetPartyMemberByIndex(((signed char *) (menu + RG(0x1c6e, 0x1b32)))[i]);
+        if (member != 0) {
+            AppendTextColorTag_02041e70(buffer, func_ov002_02159774(menu, ((signed char *) (menu + RG(0x1c6e, 0x1b32)))[i], 0, 1, 1));
+            AppendMenuEntry_02041b70(buffer, entryIndex, *(const char **) (member + 0x134));
+            AppendTextColorTag_02041e70(buffer, 0xf);
+            AppendText_02042058(buffer, *(const char **) (menu + RG(0x1bdc, 0x1aa4)));
+            entryIndex++;
         }
     }
-    AppendMenuEntry_02041b70(arg1, var2, ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(0x44d));
-    if (*(unsigned char *) (arg0 + RG(0x2485, 0x22b5)) == 0) {
-        AppendText_02042058(arg1, *(const char **) (arg0 + RG(0x1bdc, 0x1aa4)));
-        AppendMenuEntry_02041b70(arg1, var2 + 1, ((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(0x44e));
+    AppendMenuEntry_02041b70(buffer, entryIndex, ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(0x44d));
+    if (*(unsigned char *) (menu + RG(0x2485, 0x22b5)) == 0) {
+        AppendText_02042058(buffer, *(const char **) (menu + RG(0x1bdc, 0x1aa4)));
+        AppendMenuEntry_02041b70(buffer, entryIndex + 1, ((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(0x44e));
     }
 }

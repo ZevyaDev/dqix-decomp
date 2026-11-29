@@ -31,64 +31,64 @@ extern "C" void LoadItemTableByCategories_020dea64(void *itemTable, void *alloca
 extern "C" char data_ov002_0216c96e[];
 
 // USA: BuildLoadedMenuTables_ov002_02156c7c
-extern "C" ARM void BuildLoadedMenuTables_ov002_02156c7c(char *arg0) {
-    void *var0;
-    unsigned int var1;
-    void *var2;
-    unsigned int var3;
-    void *var4;
-    unsigned int var5;
+extern "C" ARM void BuildLoadedMenuTables_ov002_02156c7c(char *menu) {
+    void *itemFile;
+    unsigned int itemFileSize;
+    void *spellFile;
+    unsigned int spellFileSize;
+    void *skillFile;
+    unsigned int skillFileSize;
 
-    if (!(*(unsigned int *) (arg0 + 0x2000 + RG(0x47c, 0x2ac)) & 0x10)) return;
+    if (!(*(unsigned int *) (menu + 0x2000 + RG(0x47c, 0x2ac)) & 0x10)) return;
 
-    BackgroundLoader *var6 = BackgroundLoader::GetInstance();
-    unsigned char var7          = 0;
-    for (unsigned char var8 = 0; var8 < 3; var8++) {
-        if (var6->GetTaskStatus(*(int *) (arg0 + var8 * 4 + 0x1000 + RG(0xba4, 0xa6c)))) {
-            var7++;
+    BackgroundLoader *loader = BackgroundLoader::GetInstance();
+    unsigned char doneCount          = 0;
+    for (unsigned char i = 0; i < 3; i++) {
+        if (loader->GetTaskStatus(*(int *) (menu + i * 4 + 0x1000 + RG(0xba4, 0xa6c)))) {
+            doneCount++;
         }
     }
-    if (var7 != 3) return;
+    if (doneCount != 3) return;
 
-    int *var9 = (int *) (arg0 + RG(0x3a4, 0x26c) + 0x1800);
-    if (var6->GetTaskStatus(*(int *) (arg0 + 0x1000 + RG(0xba4, 0xa6c)))) {
-        var6->GetLoadedFileByID(*var9, &var0, &var1);
-        ((SafeAllocator *) (arg0 + RG(0, 0x374) + RG(0x810, 0x400)))->Reset();
-        func_020de848(arg0 + RG(0x3ec, 0) + RG(0x400, 0x750));
-        LoadItemTableByCategories_020dea64(arg0 + RG(0x3ec, 0) + RG(0x400, 0x750), arg0 + RG(0, 0x374) + RG(0x810, 0x400), var0, var1, data_ov002_0216c96e, 2);
-        var6->RemoveTask(*var9);
-        *var9 = -1;
+    int *taskId = (int *) (menu + RG(0x3a4, 0x26c) + 0x1800);
+    if (loader->GetTaskStatus(*(int *) (menu + 0x1000 + RG(0xba4, 0xa6c)))) {
+        loader->GetLoadedFileByID(*taskId, &itemFile, &itemFileSize);
+        ((SafeAllocator *) (menu + RG(0, 0x374) + RG(0x810, 0x400)))->Reset();
+        func_020de848(menu + RG(0x3ec, 0) + RG(0x400, 0x750));
+        LoadItemTableByCategories_020dea64(menu + RG(0x3ec, 0) + RG(0x400, 0x750), menu + RG(0, 0x374) + RG(0x810, 0x400), itemFile, itemFileSize, data_ov002_0216c96e, 2);
+        loader->RemoveTask(*taskId);
+        *taskId = -1;
     }
-    var9 = (int *) (arg0 + RG(0x3a8, 0xa70) + RG(0x1800, 0x1000));
-    if (var6->GetTaskStatus(*(int *) (arg0 + 0x1000 + RG(0xba8, 0xa70)))) {
-        var6->GetLoadedFileByID(*var9, &var2, &var3);
-        ClearSpellTable_0209a804((int *) (arg0 + RG(0x44, 0x27c) + RG(0x2400, 0x2000)));
-        if (var2 != NULL && var3 != 0) {
+    taskId = (int *) (menu + RG(0x3a8, 0xa70) + RG(0x1800, 0x1000));
+    if (loader->GetTaskStatus(*(int *) (menu + 0x1000 + RG(0xba8, 0xa70)))) {
+        loader->GetLoadedFileByID(*taskId, &spellFile, &spellFileSize);
+        ClearSpellTable_0209a804((int *) (menu + RG(0x44, 0x27c) + RG(0x2400, 0x2000)));
+        if (spellFile != NULL && spellFileSize != 0) {
             BuildSpellTable_0209a8b4(
-                (struct SpellTable_02086f24_6 *) (arg0 + RG(0x44, 0x27c) + RG(0x2400, 0x2000)), (SafeAllocator *) (arg0 + RG(0x8c, 0x7f0) + RG(0x800, 0)),
-                (struct Struct_02013fb4 *) var2, var3);
+                (struct SpellTable_02086f24_6 *) (menu + RG(0x44, 0x27c) + RG(0x2400, 0x2000)), (SafeAllocator *) (menu + RG(0x8c, 0x7f0) + RG(0x800, 0)),
+                (struct Struct_02013fb4 *) spellFile, spellFileSize);
         }
-        var6->RemoveTask(*var9);
-        *var9 = -1;
+        loader->RemoveTask(*taskId);
+        *taskId = -1;
     }
-    var9 = (int *) (arg0 + RG(0x3ac, 0x274) + 0x1800);
-    if (var6->GetTaskStatus(*(int *) (arg0 + 0x1000 + RG(0xbac, 0xa74)))) {
+    taskId = (int *) (menu + RG(0x3ac, 0x274) + 0x1800);
+    if (loader->GetTaskStatus(*(int *) (menu + 0x1000 + RG(0xbac, 0xa74)))) {
 #if !defined(jpn)
-        if (*(unsigned char *) (arg0 + 0x2000 + 0x485) == 0) {
+        if (*(unsigned char *) (menu + 0x2000 + 0x485) == 0) {
 #endif
-            var6->GetLoadedFileByID(*var9, &var4, &var5);
-            ((SafeAllocator *) (arg0 + RG(0, 0x3b4) + RG(0x850, 0x400)))->Reset();
-            ClearSkillTable_0209a338((struct SkillTable_0200f3a4_8 *) (arg0 + RG(0x3c, 0x274) + RG(0x2400, 0x2000)));
-            if (var4 != NULL && var5 != 0) {
+            loader->GetLoadedFileByID(*taskId, &skillFile, &skillFileSize);
+            ((SafeAllocator *) (menu + RG(0, 0x3b4) + RG(0x850, 0x400)))->Reset();
+            ClearSkillTable_0209a338((struct SkillTable_0200f3a4_8 *) (menu + RG(0x3c, 0x274) + RG(0x2400, 0x2000)));
+            if (skillFile != NULL && skillFileSize != 0) {
                 BuildSkillTable_0209a470(
-                    (struct SkillTable_0209a470 *) (arg0 + RG(0x3c, 0x274) + RG(0x2400, 0x2000)), (SafeAllocator *) (arg0 + RG(0, 0x3b4) + RG(0x850, 0x400)),
-                    (struct Struct_02013fb4 *) var4, var5);
+                    (struct SkillTable_0209a470 *) (menu + RG(0x3c, 0x274) + RG(0x2400, 0x2000)), (SafeAllocator *) (menu + RG(0, 0x3b4) + RG(0x850, 0x400)),
+                    (struct Struct_02013fb4 *) skillFile, skillFileSize);
             }
 #if !defined(jpn)
         }
 #endif
-        var6->RemoveTask(*var9);
-        *var9 = -1;
+        loader->RemoveTask(*taskId);
+        *taskId = -1;
     }
-    *(unsigned int *) (arg0 + 0x2000 + RG(0x47c, 0x2ac)) |= 0x20;
+    *(unsigned int *) (menu + 0x2000 + RG(0x47c, 0x2ac)) |= 0x20;
 }
