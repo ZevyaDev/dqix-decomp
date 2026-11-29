@@ -14,7 +14,7 @@ extern "C" void GetZone3D_02012fe4(void);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215f3a0(void *arg0);
+extern "C" void OpenMiscMenuWindows_ov002_0215f3a0(void *menu);
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 *windowManager, int isVisible, int windowId);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
@@ -25,7 +25,7 @@ struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
-extern "C" void func_ov002_02156080(void *arg0, short *arg1, short *arg2);
+extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
 extern "C" int func_ov002_02161920(void *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void func_ov017_021c1798(GameResources *arg0, unsigned char arg1);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
         *(short *) (arg0 + 0x1ac6) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) OBJ, 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215f3a0(arg0);
+        OpenMiscMenuWindows_ov002_0215f3a0(arg0);
         *(int *) (arg0 + 0x1a88) += 1;
     } else if (var2 == 1) {
         *(unsigned int *) (arg0 + 0x22ac) |= 4;
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
             ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
             short var9 = 0;
             short var10[9];
-            func_ov002_02156080(arg0, var10, &var9);
+            GetMiscMenuEntries_ov002_02156080(arg0, var10, &var9);
             func_ov002_02161920(arg0);
             switch (var10[*(short *) (arg0 + 0x1ac6)]) {
                 case 0:
@@ -155,7 +155,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
         *(short *) (arg0 + 0x1bfe) = 0;
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) OBJ, 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215f3a0(arg0);
+        OpenMiscMenuWindows_ov002_0215f3a0(arg0);
         *(int *) (arg0 + 0x1bc0) += 1;
     } else if (var16 == 1) {
         *(unsigned int *) (arg0 + 0x247c) |= 4;
@@ -190,7 +190,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
             ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
             short var23 = 0;
             short var24[9];
-            func_ov002_02156080(arg0, var24, &var23);
+            GetMiscMenuEntries_ov002_02156080(arg0, var24, &var23);
             func_ov002_02161920(arg0);
             switch (var24[*(short *) (arg0 + 0x1bfe)]) {
                 case 0:

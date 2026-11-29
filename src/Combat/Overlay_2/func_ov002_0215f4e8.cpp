@@ -20,43 +20,43 @@ extern "C" int AppendHorizontalLineTag_02041cc0(char *buffer, int y);
 extern "C" int AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
-extern "C" void func_ov002_02156080(void *arg0, short *arg1, short *arg2);
+extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
 extern "C" int func_ov002_02161920(void *arg0);
 
-// USA: func_ov002_0215f4e8
-extern "C" ARM void func_ov002_0215f4e8(unsigned char *arg0, char *arg1, int arg2) {
-    if (arg1 == NULL) return;
+// USA: BuildMiscMenuWindowText_ov002_0215f4e8
+extern "C" ARM void BuildMiscMenuWindowText_ov002_0215f4e8(unsigned char *menu, char *buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    int var0 = *(short *) (arg0 + Enum_ov002_0215f4e8_7166);
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    int cursorIndex = *(short *) (menu + Enum_ov002_0215f4e8_7166);
+    if (hasFrame) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 #if defined(jpn)
-    AppendText_02042058(arg1, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + Enum_ov002_0215f4e8_32)))->GetString(0xfa0)));
+    AppendText_02042058(buffer, (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + Enum_ov002_0215f4e8_32)))->GetString(0xfa0)));
 #else
-    AppendText_02042058(arg1, GetGameString((eGameString)(0x16)));
+    AppendText_02042058(buffer, GetGameString((eGameString)(0x16)));
 #endif
-    AppendText_02042058(arg1, *(const char **) (arg0 + 0x1000 + Enum_ov002_0215f4e8_3036));
-    AppendHorizontalLineTag_02041cc0(arg1, 0x18);
-    AppendPositionTag_02041a90(arg1, 0xc, 0x1f);
+    AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + Enum_ov002_0215f4e8_3036));
+    AppendHorizontalLineTag_02041cc0(buffer, 0x18);
+    AppendPositionTag_02041a90(buffer, 0xc, 0x1f);
 
-    short var1 = 0;
-    short var2[9];
-    func_ov002_02156080(arg0, var2, &var1);
-    int var3 = func_ov002_02161920(arg0);
-    for (unsigned char var4 = 0; var4 < var1; var4++) {
-        short var5 = var2[var4];
-        if (var3 == 1 && var5 == 6) {
-            AppendTextColorTag_02041e70(arg1, 3);
+    short entryCount = 0;
+    short entryIds[9];
+    GetMiscMenuEntries_ov002_02156080(menu, entryIds, &entryCount);
+    int wirelessMode = func_ov002_02161920(menu);
+    for (unsigned char i = 0; i < entryCount; i++) {
+        short entryId = entryIds[i];
+        if (wirelessMode == 1 && entryId == 6) {
+            AppendTextColorTag_02041e70(buffer, 3);
         }
-        AppendMenuEntry_02041b70(arg1, var4,
-                      (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + Enum_ov002_0215f4e8_32)))->GetString((short) (var5 + 0xfa1))));
-        if (var4 != var1 - 1) {
-            AppendText_02042058(arg1, *(const char **) (arg0 + 0x1000 + Enum_ov002_0215f4e8_3036));
+        AppendMenuEntry_02041b70(buffer, i,
+                      (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + Enum_ov002_0215f4e8_32)))->GetString((short) (entryId + 0xfa1))));
+        if (i != entryCount - 1) {
+            AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + Enum_ov002_0215f4e8_3036));
         }
-        if (var3 == 1 && var5 == 6) {
-            AppendTextColorTag_02041e70(arg1, 0xf);
+        if (wirelessMode == 1 && entryId == 6) {
+            AppendTextColorTag_02041e70(buffer, 0xf);
         }
     }
 }

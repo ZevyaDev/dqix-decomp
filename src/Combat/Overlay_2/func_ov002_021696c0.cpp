@@ -18,7 +18,7 @@ extern "C" void func_ov002_0215aa14(char *arg0);
 extern "C" void func_ov002_02160734(unsigned char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
-extern "C" void func_ov002_0215f3a0(void *arg0);
+extern "C" void OpenMiscMenuWindows_ov002_0215f3a0(void *menu);
 extern "C" char gSoundEffectManager_02108760[];
 
 #if defined(jpn)
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov002_021696c0(char *arg0) {
         *(int *) (arg0 + 0x1000 + 0xbb8) = 0x15;
         SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + 0x2c8 + 0xc00), 0, 2);
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215f3a0(arg0);
+        OpenMiscMenuWindows_ov002_0215f3a0(arg0);
         *(int *) (arg0 + 0x1000 + 0xbc0) = 1;
     }
 }

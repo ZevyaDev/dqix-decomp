@@ -5,7 +5,7 @@ extern "C" void func_ov002_0215bf34(char* arg0);
 extern "C" void func_ov002_0215c028(char* arg0);
 extern "C" void OpenMainMenuWindow_ov002_0215c0f8(unsigned char* menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char* menu);
-extern "C" void func_ov002_0215f3a0(char* arg0);
+extern "C" void OpenMiscMenuWindows_ov002_0215f3a0(char* menu);
 
 // USA: func_ov002_0215a938
 extern "C" ARM void func_ov002_0215a938(char* arg0) {
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov002_0215a938(char* arg0) {
     if (*(short*)(arg0 + Enum_ov002_0215a938_7136) == 5) {
         *(int*)(arg0 + Enum_ov002_0215a938_7096) = Enum_ov002_0215a938_21;
         ConfigureMenuCursors_ov002_02161cf0(arg0);
-        func_ov002_0215f3a0(arg0);
+        OpenMiscMenuWindows_ov002_0215f3a0(arg0);
     }
 
     *(int*)(arg0 + Enum_ov002_0215a938_7104) = 1;

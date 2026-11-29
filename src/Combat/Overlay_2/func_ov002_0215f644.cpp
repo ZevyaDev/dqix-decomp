@@ -9,23 +9,23 @@ enum { Enum_ov002_0215f644_7166 = 0x1bfe, Enum_ov002_0215f644_32 = 0x20 };
 
 struct Struct_0201099c_3;
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" void func_ov002_02156080(void* arg0, short* arg1, short* arg2);
+extern "C" void GetMiscMenuEntries_ov002_02156080(void* menu, short* outEntryIds, short* outCount);
 
-struct Struct_ov002_0215f644 {
-    short unknown_0_;
-    short unknown_2_[9];
+struct MiscMenuEntryList_ov002_0215f644 {
+    short entryCount_0_;
+    short entryIds_2_[9];
 };
 
-// USA: func_ov002_0215f644
-extern "C" ARM void func_ov002_0215f644(void* arg0, char* arg1, int) {
-    if (arg1 == NULL) {
+// USA: BuildMiscDescriptionWindowText_ov002_0215f644
+extern "C" ARM void BuildMiscDescriptionWindowText_ov002_0215f644(void* menu, char* buffer, int) {
+    if (buffer == NULL) {
         return;
     }
-    struct Struct_ov002_0215f644 var0;
-    func_ov002_02156080(arg0, var0.unknown_2_, &var0.unknown_0_);
-    int var1 = *(short*)((char*)arg0 + Enum_ov002_0215f644_7166);
-    short var2 = var0.unknown_2_[var1];
-    int var3 = (short)(var2 + 0xfb4);
-    int var4 = ((int)((StringList*)((struct Struct_0201099c_3*)((char*)arg0 + Enum_ov002_0215f644_32)))->GetString(var3));
-    AppendText_02042058(arg1, (const char*)var4);
+    struct MiscMenuEntryList_ov002_0215f644 entryList;
+    GetMiscMenuEntries_ov002_02156080(menu, entryList.entryIds_2_, &entryList.entryCount_0_);
+    int cursorIndex = *(short*)((char*)menu + Enum_ov002_0215f644_7166);
+    short entryId = entryList.entryIds_2_[cursorIndex];
+    int stringId = (short)(entryId + 0xfb4);
+    int description = ((int)((StringList*)((struct Struct_0201099c_3*)((char*)menu + Enum_ov002_0215f644_32)))->GetString(stringId));
+    AppendText_02042058(buffer, (const char*)description);
 }

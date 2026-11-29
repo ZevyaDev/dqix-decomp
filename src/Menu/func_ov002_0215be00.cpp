@@ -27,7 +27,7 @@ struct Struct_ov002_0215be00_2 {
     int unknown_1bb8_;
 };
 extern "C" const TextWindowEntry_ov002_0216cb48 gTextWindowEntries_ov002_0216cb48[];
-extern "C" void func_ov002_02156080(void*, short*, short*);
+extern "C" void GetMiscMenuEntries_ov002_02156080(void*, short*, short*);
 
 // USA: SetNextTextWindow_ov002_0215be00
 // JPN: func_ov002_0215cf30
@@ -46,7 +46,7 @@ extern "C" ARM void SetNextTextWindow_ov002_0215be00(Struct_ov002_0215be00_2* me
         if (windowEntry->windowId_0_ == Enum_ov002_0215be00_21) {
             short menuEntries[9], menuEntryCount;
             short heightReduction = 0;
-            func_ov002_02156080(menu, menuEntries, &menuEntryCount);
+            GetMiscMenuEntries_ov002_02156080(menu, menuEntries, &menuEntryCount);
             if (menuEntryCount < 8) {
                 heightReduction = (8 - menuEntryCount) * 2;
             } else {
