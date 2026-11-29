@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov002_02157030(void* arg0, unsigned int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void* menu, unsigned int windowId, short* x, short* y, short* width, short* height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
 extern "C" void BuildItemCategoryWindowText_ov002_0215c52c(void* menu, void* buffer, int hasFrame);
 #if defined(jpn)
@@ -18,7 +18,7 @@ extern "C" ARM void OpenItemCategoryWindow_ov002_0215c474(char* arg0) {
     short var1 = 0;
     short var2 = 1;
     short var3 = 1;
-    func_ov002_02157030(arg0, 1, &var0, &var1, &var2, &var3);
+    GetMenuWindowRect_ov002_02157030(arg0, 1, &var0, &var1, &var2, &var3);
 
     SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, var0, var1);
 

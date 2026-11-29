@@ -26,7 +26,7 @@ struct Struct_02042c68_2;
 extern "C" void func_02045824(struct Struct_02042c68_2* arg0, int arg1, int arg2);
 
 struct Struct_02042b98_2;
-extern "C" void func_02042c54(struct Struct_02042b98_2* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetTextBounds_02042c54(struct Struct_02042b98_2* bounds, int left, int top, int right, int bottom);
 
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 
@@ -119,7 +119,7 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
     *(int*)(window + REGION_OFFSET(0x171c, 0x184c)) = 0;
     *(int*)(window + REGION_OFFSET(0x1720, 0x1850)) = 0x100;
     *(int*)(window + REGION_OFFSET(0x1724, 0x1854)) = 0xc0;
-    func_02042c54((struct Struct_02042b98_2*)(window + REGION_OFFSET(0x1718, 0x1848)), 0, 0x88, 0x100, 0xc0);
+    SetTextBounds_02042c54((struct Struct_02042b98_2*)(window + REGION_OFFSET(0x1718, 0x1848)), 0, 0x88, 0x100, 0xc0);
 
     *(unsigned char*)(window + REGION_OFFSET(0x17e9, 0x19b9)) = 1;
     *(int*)(window + REGION_OFFSET(0x1728, 0x1858)) = 0;

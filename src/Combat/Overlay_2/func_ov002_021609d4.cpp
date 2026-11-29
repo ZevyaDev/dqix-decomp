@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov002_02157030(void* arg0, int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void* menu, int windowId, short* x, short* y, short* width, short* height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
 extern "C" void BuildPartyTrickListWindowText_ov002_02160aa0(void* menu, void* buffer, int hasFrame);
 #if defined(jpn)
@@ -25,7 +25,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*
 extern "C" void BuildPartyTrickListWindowText_ov002_02160aa0(void* arg0, void* arg1, int arg2);
 extern "C" ARM void OpenPartyTrickListWindow_ov002_021609d4(char* menu) {
     short x = 0, y = 0, width = 1, height = 1;
-    func_ov002_02157030(menu, 0x24, &x, &y, &width, &height);
+    GetMenuWindowRect_ov002_02157030(menu, 0x24, &x, &y, &width, &height);
     x = x + 0xc;
     SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_021609d4_2*)(menu + 0x1000))->unknown_a80_ & 0xff, 4, y);
 
@@ -39,7 +39,7 @@ extern "C" ARM void OpenPartyTrickListWindow_ov002_021609d4(char* menu) {
 #else
 extern "C" ARM void OpenPartyTrickListWindow_ov002_021609d4(char* menu) {
     short x = 0, y = 0, width = 1, height = 1;
-    func_ov002_02157030(menu, 0x21, &x, &y, &width, &height);
+    GetMenuWindowRect_ov002_02157030(menu, 0x21, &x, &y, &width, &height);
     x = x + 0xc;
     SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_021609d4_2*)(menu + 0x1000))->unknown_bb8_ & 0xff, 4, y);
 

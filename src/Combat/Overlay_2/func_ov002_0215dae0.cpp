@@ -5,7 +5,7 @@ extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x
 extern "C" void func_ov002_0215db8c(void* arg0, void* arg1, int arg2);
 #if defined(jpn)
 #define RG(u, j) (j)
-extern "C" void func_ov002_02157030(void* arg0, int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void* menu, int windowId, short* x, short* y, short* width, short* height);
 extern "C" void OpenTextWindow_0205d304(void* windowManager, int text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
 #define RG(u, j) (u)
@@ -26,7 +26,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*
 extern "C" ARM void func_ov002_0215dae0(unsigned char* arg0) {
 #if defined(jpn)
     short var0 = 0, var1 = 0, var2 = 1, var3 = 1;
-    func_ov002_02157030(arg0, 4, &var0, &var1, &var2, &var3);
+    GetMenuWindowRect_ov002_02157030(arg0, 4, &var0, &var1, &var2, &var3);
     var0 = var0 + var2;
     var1 -= 3;
     var0 -= 2;

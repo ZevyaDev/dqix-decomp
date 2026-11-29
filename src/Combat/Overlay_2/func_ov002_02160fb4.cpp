@@ -1,7 +1,7 @@
 #include "std_library_functions.h"
 #include <globaldefs.h>
 
-extern "C" void func_ov002_02157030(void *arg0, int arg1, short *arg2, short *arg3, short *arg4, short *arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void *menu, int windowId, short *x, short *y, short *width, short *height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
 extern "C" void func_ov002_021610c4(void *arg0, void *arg1, int arg2);
 #if defined(jpn)
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov002_02160fb4(char *arg0) {
         (struct TextWindowManager_0205d81c *) (arg0 + 0xe20), ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff);
     if (var4 == NULL) return;
 
-    func_ov002_02157030(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, &var0, &var1, &var2, &var3);
+    GetMenuWindowRect_ov002_02157030(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, &var0, &var1, &var2, &var3);
     var0 = 0x20 - var2;
     var1 = 0xf - var3;
     inline_ov002_02160fb4(var4, var0, var1);
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov002_02160fb4(char *arg0) {
         (struct TextWindowManager_0205d81c *) (arg0 + 0xec8), ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff);
     if (var9 == NULL) return;
 
-    func_ov002_02157030(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, &var5, &var6, &var7, &var8);
+    GetMenuWindowRect_ov002_02157030(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, &var5, &var6, &var7, &var8);
     var5 = 0x20 - var7;
     var6 = 0xf - var8;
     inline_ov002_02160fb4(var9, var5, var6);

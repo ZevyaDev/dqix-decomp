@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov002_02157030(void* arg0, int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void* menu, int windowId, short* x, short* y, short* width, short* height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
 extern "C" void BuildEverydayItemsWindowText_ov002_0215c72c(void* menu, void* buffer, int hasFrame);
 #if defined(jpn)
@@ -25,7 +25,7 @@ struct Struct_ov002_0215c614_2 { char unknown_0_[RG(0xbb8, 0xa80)]; int unknown_
 // USA: OpenEverydayItemsWindow_ov002_0215c614
 extern "C" ARM void OpenEverydayItemsWindow_ov002_0215c614(char* arg0) {
     short var0 = 0, var1 = 0, var2 = 1, var3 = 1;
-    func_ov002_02157030(arg0, 3, &var0, &var1, &var2, &var3);
+    GetMenuWindowRect_ov002_02157030(arg0, 3, &var0, &var1, &var2, &var3);
     var1 = var1 + 3;
     SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_0215c614_2*)(arg0 + 0x1000))->unknown_bb8_ & 0xff, var0, var1);
 

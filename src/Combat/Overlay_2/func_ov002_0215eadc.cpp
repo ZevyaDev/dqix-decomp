@@ -11,7 +11,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct Struct_ov002_02155960_2 *wi
 extern "C" void OpenActionDescriptionWindow_ov002_0215ee04(char *menu);
 
 extern "C" void OpenMPRequiredWindow_ov002_0215ef60(void *menu);
-extern "C" void func_ov002_02157030(void *arg0, int arg1, short *arg2, short *arg3, short *arg4, short *arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void *menu, int windowId, short *x, short *y, short *width, short *height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
 extern "C" void BuildActionListWindowText_ov002_0215ec4c(void *menu, void *buffer, int hasFrame);
 #if defined(jpn)
@@ -47,7 +47,7 @@ extern "C" ARM void OpenActionListWindow_ov002_0215eadc(char *menu, int isListOn
     }
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + RG(0xec8, 0xe20)), 0, 2);
     short x = 0, y = 0, width = 1, height = 1;
-    func_ov002_02157030(menu, RG(0x10, 0x11), &x, &y, &width, &height);
+    GetMenuWindowRect_ov002_02157030(menu, RG(0x10, 0x11), &x, &y, &width, &height);
     x    = x + width;
     int windowId = ((struct Struct_ov002_0215eadc_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff;
     if (isListOnly != 0) windowId = RG(0x11, 0x12);
