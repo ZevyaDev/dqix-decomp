@@ -4,7 +4,7 @@ struct Struct_0202ef14_2 {
     int unknown_0_;
 };
 
-extern "C" int func_020a10a8(int*);
+extern "C" int IsCameraMotionActive_020a10a8(int*);
 extern "C" void func_020a0dec(struct Struct_0202ef14_2*);
 extern "C" void func_0202e894(void*, int);
 int fix32ReduceAngle0To2Pi(int);
@@ -35,7 +35,7 @@ extern "C" ARM void func_0202ef14(struct Struct_0202ef14* arg0) {
     if (var1 & 2) {
         struct Struct_020e73cc var4 = data_020e73e4;
         for (var3 = 0; var3 < 3; var3++) {
-            if (func_020a10a8((int*)var2[var3])) {
+            if (IsCameraMotionActive_020a10a8((int*)var2[var3])) {
                 func_020a0dec(var2[var3]);
                 void* var5 = (void*)((char*)var2[var3] + 4);
                 (arg0->*var4.unknown_0_[var3])(var5);
@@ -44,7 +44,7 @@ extern "C" ARM void func_0202ef14(struct Struct_0202ef14* arg0) {
     } else {
         struct Struct_020e73cc var6 = data_020e73cc;
         for (var3 = 0; var3 < 3; var3++) {
-            if (func_020a10a8((int*)var2[var3])) {
+            if (IsCameraMotionActive_020a10a8((int*)var2[var3])) {
                 func_020a0dec(var2[var3]);
                 void* var7 = (void*)((char*)var2[var3] + 4);
                 (arg0->*var6.unknown_0_[var3])(var7);

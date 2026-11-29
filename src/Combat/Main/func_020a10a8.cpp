@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020a10a8
-extern "C" ARM int func_020a10a8(int* arg0) {
-    return arg0[0] != 0;
+// USA: IsCameraMotionActive_020a10a8
+extern "C" ARM int IsCameraMotionActive_020a10a8(int* motion) {
+    return motion[0] != 0;
 }

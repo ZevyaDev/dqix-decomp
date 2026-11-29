@@ -4,7 +4,7 @@
 extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int distance);
 extern "C" void Mat3x3_WriteIdentity(void* obj);
-extern "C" void func_020a0d58(void* arg0);
+extern "C" void ResetCameraMotion_020a0d58(void* motion);
 
 struct Struct_0202df68;
 extern "C" void SetCameraFieldOfView_0202e9a4(struct Struct_0202df68* camera, int halfAngle);
@@ -38,9 +38,9 @@ extern "C" ARM void InitCamera_0202df68(void* camera) {
     *(int*)((char*)camera + 0x168) = 0;
 
     Mat3x3_WriteIdentity((char*)camera + 0x144);
-    func_020a0d58((char*)camera + 0x16c);
-    func_020a0d58((char*)camera + 0x194);
-    func_020a0d58((char*)camera + 0x1bc);
+    ResetCameraMotion_020a0d58((char*)camera + 0x16c);
+    ResetCameraMotion_020a0d58((char*)camera + 0x194);
+    ResetCameraMotion_020a0d58((char*)camera + 0x1bc);
 
     *(int*)((char*)camera + 0x1f0) = *(int*)((char*)camera + 0x58);
     *(int*)((char*)camera + 0x1f4) = 0;

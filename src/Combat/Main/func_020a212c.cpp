@@ -43,7 +43,7 @@ int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_0202e6a8(struct Struct_0202e6a8* arg0, int arg1);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
 extern "C" void SetCameraDistance_0202e71c(struct Camera_0202e71c* camera, int distance);
-extern "C" int func_020a10a8(int* arg0);
+extern "C" int IsCameraMotionActive_020a10a8(int* motion);
 extern "C" void func_020a0dec(struct Struct_0202ef14_2* arg0);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char* camera, int* target);
 void Vector3fixMultiplyScalar(const Vector3i* in, int scale, Vector3i* out);
@@ -145,7 +145,7 @@ extern "C" ARM void func_020a212c(Struct_020a212c_2* arg0, int arg1) {
         var11.y += var1->obj3D_.GetHeight() / 2;
         Vector3fix_Add(&var11, &arg0->unknown_22c_, &var11);
         Vector3i var13 = var11;
-        if (func_020a10a8(&arg0->unknown_248_.unknown_0_)) {
+        if (IsCameraMotionActive_020a10a8(&arg0->unknown_248_.unknown_0_)) {
             arg0->unknown_248_.unknown_10_ = var13;
             func_020a0dec((struct Struct_0202ef14_2*)&arg0->unknown_248_);
             var13 = arg0->unknown_248_.unknown_4_;
