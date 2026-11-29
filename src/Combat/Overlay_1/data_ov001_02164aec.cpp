@@ -5,7 +5,7 @@
 #if defined(jpn)
 extern float data_ov001_02164d14[8];
 #else
-extern float func_ov002_02164d14[8];
+extern float UpdateAttributesMemberListWindow_ov002_02164d14[8];
 #endif
 extern float data_ov001_02165880[8];
 
@@ -14,7 +14,7 @@ extern "C" __declspec(initcode) ARM void __sinit_ov001_02164aec(void) {
 #if defined(jpn)
     float *var0 = data_ov001_02164d14;
 #else
-    float *var0 = func_ov002_02164d14;
+    float *var0 = UpdateAttributesMemberListWindow_ov002_02164d14;
 #endif
     float var1;
     float var2;

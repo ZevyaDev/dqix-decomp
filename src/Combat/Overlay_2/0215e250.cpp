@@ -24,66 +24,66 @@ extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int func_ov002_02159774(void* arg0, int arg1, int arg2, int arg3, int arg4);
 
-// USA: func_ov002_0215e250
-extern "C" ARM void func_ov002_0215e250(unsigned char* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
+// USA: BuildAttributesMemberListWindowText_ov002_0215e250
+extern "C" ARM void BuildAttributesMemberListWindowText_ov002_0215e250(unsigned char* menu, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    GameState* var0 = GameState::GetInstance();
-    int var1 = *(short*)(arg0 + RG(0x1bf6, 0x1abe));
+    GameState* gameState = GameState::GetInstance();
+    int cursorIndex = *(short*)(menu + RG(0x1bf6, 0x1abe));
 
-    signed char var2[7];
-    signed char var3;
-    GetExistingPartyOrder_020dc4d0(var2, &var3);
+    signed char partyOrder[7];
+    signed char memberCount;
+    GetExistingPartyOrder_020dc4d0(partyOrder, &memberCount);
 
-    signed char var4 = 0;
-    for (int var5 = 0; var5 < var3; var5++) {
-        GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2[var5]);
-        if (var6 != NULL) {
-            if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)var6) != 0) {
-                var4++;
+    signed char companionCount = 0;
+    for (int i = 0; i < memberCount; i++) {
+        GameObject* memberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[i]);
+        if (memberBase != NULL) {
+            if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)memberBase) != 0) {
+                companionCount++;
             }
         }
     }
-    var3 = var3 - var4;
+    memberCount = memberCount - companionCount;
 
-    int var7 = 0;
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var1, 8, 5, 5, 5);
+    int orderIndex = 0;
+    if (hasFrame) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var1);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    int var8 = ((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + RG(0x20, 0x8))))->GetString(2));
-    func_02041fac(arg1, var8, 0x16);
+    int title = ((int)((StringList*)((struct Struct_0201099c_3*)(menu + RG(0x20, 0x8))))->GetString(2));
+    func_02041fac(buffer, title, 0x16);
 
-    for (int var9 = 0; var9 < var3; var9++) {
-        GameObject* var10 = var0->GetPartyMemberByIndex(var2[var7]);
-        if (var10 != NULL) {
-            GameObject* var11 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2[var7]);
-            if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)var11) != 0) {
-                for (int var12 = 0; var12 < 4; var12++) {
-                    var7 = (var7 + 1) % 4;
-                    if (var7 == 0) break;
-                    GameObject* var13 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2[var7]);
-                    if (var13 == NULL) continue;
-                    if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)var13) != 0) continue;
-                    var0->GetPartyMemberByIndex(var2[var7]);
+    for (int i = 0; i < memberCount; i++) {
+        GameObject* member = gameState->GetPartyMemberByIndex(partyOrder[orderIndex]);
+        if (member != NULL) {
+            GameObject* memberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[orderIndex]);
+            if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)memberBase) != 0) {
+                for (int j = 0; j < 4; j++) {
+                    orderIndex = (orderIndex + 1) % 4;
+                    if (orderIndex == 0) break;
+                    GameObject* candidateBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[orderIndex]);
+                    if (candidateBase == NULL) continue;
+                    if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)candidateBase) != 0) continue;
+                    gameState->GetPartyMemberByIndex(partyOrder[orderIndex]);
                     break;
                 }
             }
 
-            int var14 = func_ov002_02159774(arg0, var2[var7], 0, 1, 1);
-            AppendTextColorTag_02041e70(arg1, var14);
-            AppendMenuEntry_02041b70(arg1, var9, (const char*)(arg0 + RG(0x1ab0, 0x1a08) + var2[var7] * RG(0x3c, 0x18)));
-            AppendTextColorTag_02041e70(arg1, 0xf);
-            AppendText_02042058(arg1, *(const char**)(arg0 + 0x1000 + RG(0xbdc, 0xaa4)));
+            int color = func_ov002_02159774(menu, partyOrder[orderIndex], 0, 1, 1);
+            AppendTextColorTag_02041e70(buffer, color);
+            AppendMenuEntry_02041b70(buffer, i, (const char*)(menu + RG(0x1ab0, 0x1a08) + partyOrder[orderIndex] * RG(0x3c, 0x18)));
+            AppendTextColorTag_02041e70(buffer, 0xf);
+            AppendText_02042058(buffer, *(const char**)(menu + 0x1000 + RG(0xbdc, 0xaa4)));
 
-            var7++;
+            orderIndex++;
         }
     }
 
 #if defined(jpn)
-    AppendMenuEntry_02041b70(arg1, var3, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0x8)))->GetString(0x76d)));
+    AppendMenuEntry_02041b70(buffer, memberCount, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu + 0x8)))->GetString(0x76d)));
 #else
-    AppendMenuEntry_02041b70(arg1, var3, (const char*)((int)GetGameString((eGameString)(0x1a))));
+    AppendMenuEntry_02041b70(buffer, memberCount, (const char*)((int)GetGameString((eGameString)(0x1a))));
 #endif
 }
