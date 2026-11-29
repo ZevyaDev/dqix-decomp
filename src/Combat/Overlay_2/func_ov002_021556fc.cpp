@@ -67,62 +67,62 @@ extern "C" void func_ov002_0215b428(unsigned char *arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(void *display);
 
-// USA: func_ov002_021556fc
-extern "C" ARM void func_ov002_021556fc(char *arg0) {
+// USA: DestroyFieldMenu_ov002_021556fc
+extern "C" ARM void DestroyFieldMenu_ov002_021556fc(char *menu) {
     func_020466c8((Struct_020466c8 *) GetMessageWindow_020421a0(), 0);
-    unsigned char *var0 = (unsigned char *) GetParty_02010828(GameState::GetInstance());
-    for (int var1 = 0; var1 < var0[0xf7c]; var1++) {
-        func_ov017_021cff8c((var0 + var1)[0xf78], 0);
+    unsigned char *party = (unsigned char *) GetParty_02010828(GameState::GetInstance());
+    for (int i = 0; i < party[0xf7c]; i++) {
+        func_ov017_021cff8c((party + i)[0xf78], 0);
     }
     func_ov016_0218b5c0(1, -1);
-    BackgroundLoader *var2 = BackgroundLoader::GetInstance();
-    for (int var3 = 0; var3 < 5; var3++) {
-        if (((int *) (arg0 + FIELD_1ba4))[var3] >= 0) {
-            var2->RemoveTask(((int *) (arg0 + FIELD_1ba4))[var3]);
+    BackgroundLoader *backgroundLoader = BackgroundLoader::GetInstance();
+    for (int taskIndex = 0; taskIndex < 5; taskIndex++) {
+        if (((int *) (menu + FIELD_1ba4))[taskIndex] >= 0) {
+            backgroundLoader->RemoveTask(((int *) (menu + FIELD_1ba4))[taskIndex]);
         }
-        ((int *) (arg0 + FIELD_1ba4))[var3] = -1;
+        ((int *) (menu + FIELD_1ba4))[taskIndex] = -1;
     }
-    if (*(int *) (arg0 + FIELD_2458) >= 0) {
-        var2->RemoveTask(*(int *) (arg0 + FIELD_2458));
-        *(int *) (arg0 + FIELD_2458) = -1;
+    if (*(int *) (menu + FIELD_2458) >= 0) {
+        backgroundLoader->RemoveTask(*(int *) (menu + FIELD_2458));
+        *(int *) (menu + FIELD_2458) = -1;
     }
-    if (*(int *) (arg0 + FIELD_1bc4) >= 0) {
-        var2->RemoveTask(*(int *) (arg0 + FIELD_1bc4));
-        *(int *) (arg0 + FIELD_1bc4) = -1;
+    if (*(int *) (menu + FIELD_1bc4) >= 0) {
+        backgroundLoader->RemoveTask(*(int *) (menu + FIELD_1bc4));
+        *(int *) (menu + FIELD_1bc4) = -1;
     }
     CancelFontLoad_02094ab0(GetFontLoader_02094a00());
     *(volatile unsigned int *) 0x4000000   = (*(volatile unsigned int *) 0x4000000 & ~0x1f00) | 0x100;
     *(volatile unsigned short *) 0x4000050 = 0;
-    RestoreMainBGControl_02074bd0((BGControlSave_02074bd0 *) (arg0 + FIELD_38));
+    RestoreMainBGControl_02074bd0((BGControlSave_02074bd0 *) (menu + FIELD_38));
     ResetMessageWindow_02043204(GetMessageWindow_020421a0());
-    *(void **) (arg0 + FIELD_1bd0) = 0;
-    ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0 *) (arg0 + FIELD_ec8));
-    FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274 *) (arg0 + FIELD_ec8));
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc *) (arg0 + FIELD_ec8));
-    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048 *) (arg0 + FIELD_ec8));
-    if (*(void **) (arg0 + FIELD_1bd8) != 0) {
-        memset(*(void **) (arg0 + FIELD_1bd8), 0, 0x20);
-        CleanInvalidateCacheRange((const void*)(*(void **) (arg0 + FIELD_1bd8)), 0x20);
-        LoadToMainBG1CharacterData(*(void **) (arg0 + FIELD_1bd8), 0, 0x20);
+    *(void **) (menu + FIELD_1bd0) = 0;
+    ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0 *) (menu + FIELD_ec8));
+    FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274 *) (menu + FIELD_ec8));
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc *) (menu + FIELD_ec8));
+    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048 *) (menu + FIELD_ec8));
+    if (*(void **) (menu + FIELD_1bd8) != 0) {
+        memset(*(void **) (menu + FIELD_1bd8), 0, 0x20);
+        CleanInvalidateCacheRange((const void*)(*(void **) (menu + FIELD_1bd8)), 0x20);
+        LoadToMainBG1CharacterData(*(void **) (menu + FIELD_1bd8), 0, 0x20);
     }
-    *(void **) (arg0 + FIELD_1bd8) = 0;
+    *(void **) (menu + FIELD_1bd8) = 0;
 #if !defined(jpn)
-    func_ov002_0215b428((unsigned char *) arg0);
+    func_ov002_0215b428((unsigned char *) menu);
 #endif
     PopSubOverlay_020a1f4c(1);
-    if (*(void **) (arg0 + FIELD_2468) != 0) {
-        DestroyAccoladeDisplay_ov023_021eb26c(*(void **) (arg0 + FIELD_2468));
+    if (*(void **) (menu + FIELD_2468) != 0) {
+        DestroyAccoladeDisplay_ov023_021eb26c(*(void **) (menu + FIELD_2468));
     }
-    SafeAllocator *var4[8] = {
-        (SafeAllocator *) (arg0 + FIELD_810), (SafeAllocator *) (arg0 + FIELD_828), (SafeAllocator *) (arg0 + FIELD_83c),
-        (SafeAllocator *) (arg0 + FIELD_850), (SafeAllocator *) (arg0 + FIELD_864), (SafeAllocator *) (arg0 + FIELD_878),
-        (SafeAllocator *) (arg0 + FIELD_88c), (SafeAllocator *) (arg0 + FIELD_8a0),
+    SafeAllocator *allocators[8] = {
+        (SafeAllocator *) (menu + FIELD_810), (SafeAllocator *) (menu + FIELD_828), (SafeAllocator *) (menu + FIELD_83c),
+        (SafeAllocator *) (menu + FIELD_850), (SafeAllocator *) (menu + FIELD_864), (SafeAllocator *) (menu + FIELD_878),
+        (SafeAllocator *) (menu + FIELD_88c), (SafeAllocator *) (menu + FIELD_8a0),
     };
-    *(void **) (arg0 + FIELD_1bd4) = 0;
-    for (int var5 = 0; var5 < 8; var5++) {
-        SafeAllocator *var6 = var4[var5];
-        if (var6->GetSignedAllocator() != 0) {
-            var6->Destroy();
+    *(void **) (menu + FIELD_1bd4) = 0;
+    for (int allocatorIndex = 0; allocatorIndex < 8; allocatorIndex++) {
+        SafeAllocator *allocator = allocators[allocatorIndex];
+        if (allocator->GetSignedAllocator() != 0) {
+            allocator->Destroy();
         }
     }
 }
