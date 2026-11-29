@@ -74,9 +74,9 @@ struct Struct_0202f6a4;
 extern "C" void func_0202f6a4(struct Struct_0202f6a4* arg0);
 extern "C" void func_0202f380(void* arg0, int arg1);
 struct Struct_02066a6c_2;
-extern "C" void func_02066cc0(struct Struct_02066a6c_2* arg0, short* arg1, short* arg2);
+extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y);
 struct Struct_02042b98_3;
-extern "C" void func_02042c24(struct Struct_02042b98_3* arg0, int arg1, int arg2);
+extern "C" void SetWindowFramePosition_02042c24(struct Struct_02042b98_3* frame, int x, int y);
 extern "C" void func_0202f404(void* arg0, int arg1, int arg2);
 extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void func_02044530(char* arg0, int arg1);
@@ -123,8 +123,8 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
         }
 
         short var7, var8;
-        func_02066cc0((Struct_02066a6c_2*)arg0->unknown_1804_, &var7, &var8);
-        func_02042c24((Struct_02042b98_3*)arg0->unknown_1804_, (short)(var7 + var5), (short)(var8 + var6));
+        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)arg0->unknown_1804_, &var7, &var8);
+        SetWindowFramePosition_02042c24((Struct_02042b98_3*)arg0->unknown_1804_, (short)(var7 + var5), (short)(var8 + var6));
 
         if (arg1 == 0) {
             if (arg0->unknown_4_) {
@@ -134,7 +134,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
             }
         }
 
-        func_02042c24((Struct_02042b98_3*)arg0->unknown_1804_, var7, var8);
+        SetWindowFramePosition_02042c24((Struct_02042b98_3*)arg0->unknown_1804_, var7, var8);
     }
 
     if (!arg0->unknown_868_) return;
@@ -368,9 +368,9 @@ struct Struct_0202f6a4;
 extern "C" void func_0202f6a4(struct Struct_0202f6a4* arg0);
 extern "C" void func_0202f380(void* arg0, int arg1);
 struct Struct_02066a6c_2;
-extern "C" void func_02066cc0(struct Struct_02066a6c_2* arg0, short* arg1, short* arg2);
+extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y);
 struct Struct_02042b98_3;
-extern "C" void func_02042c24(struct Struct_02042b98_3* arg0, int arg1, int arg2);
+extern "C" void SetWindowFramePosition_02042c24(struct Struct_02042b98_3* frame, int x, int y);
 extern "C" void func_0202f404(void* arg0, int arg1, int arg2);
 extern "C" bool func_02067a9c(void* arg0, void* arg1);
 extern "C" void func_0206b6b8(unsigned char* arg0);
@@ -499,8 +499,8 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
         }
 
         short var43, var44;
-        func_02066cc0((Struct_02066a6c_2*)arg0->unknown_19e0_, &var43, &var44);
-        func_02042c24((Struct_02042b98_3*)arg0->unknown_19e0_, (short)(var43 + var41), (short)(var44 + var42));
+        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)arg0->unknown_19e0_, &var43, &var44);
+        SetWindowFramePosition_02042c24((Struct_02042b98_3*)arg0->unknown_19e0_, (short)(var43 + var41), (short)(var44 + var42));
 
         if (arg1 == 0) {
             if (arg0->unknown_38_) {
@@ -510,7 +510,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
             }
         }
 
-        func_02042c24((Struct_02042b98_3*)arg0->unknown_19e0_, var43, var44);
+        SetWindowFramePosition_02042c24((Struct_02042b98_3*)arg0->unknown_19e0_, var43, var44);
     }
 
     if (!arg0->unknown_998_) return;

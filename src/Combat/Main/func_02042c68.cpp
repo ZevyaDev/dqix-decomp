@@ -15,10 +15,10 @@ extern "C" void func_02042fcc(struct Struct_02042c68* arg0);
 extern "C" void func_0202f1a4(char* arg0);
 
 struct Struct_02042b98_3;
-extern "C" void func_02042c24(struct Struct_02042b98_3* arg0, int arg1, int arg2);
+extern "C" void SetWindowFramePosition_02042c24(struct Struct_02042b98_3* frame, int x, int y);
 
 struct Struct_02042b98;
-extern "C" void func_02042c3c(struct Struct_02042b98* arg0, int arg1, int arg2);
+extern "C" void SetWindowFrameSize_02042c3c(struct Struct_02042b98* frame, int width, int height);
 
 extern "C" void CloseMessageWindow_02043124(void* window);
 
@@ -85,8 +85,8 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
     func_0202f1a4(window + REGION_OFFSET(0x1804, 0x19e0));
 
     *(void**)(window + REGION_OFFSET(0x1c44, 0x1e20)) = (void*)(window + REGION_OFFSET(0x7e4, 0x914));
-    func_02042c24((struct Struct_02042b98_3*)(window + REGION_OFFSET(0x1804, 0x19e0)), 0, 0x80);
-    func_02042c3c((struct Struct_02042b98*)(window + REGION_OFFSET(0x1804, 0x19e0)), 0x100, 0x40);
+    SetWindowFramePosition_02042c24((struct Struct_02042b98_3*)(window + REGION_OFFSET(0x1804, 0x19e0)), 0, 0x80);
+    SetWindowFrameSize_02042c3c((struct Struct_02042b98*)(window + REGION_OFFSET(0x1804, 0x19e0)), 0x100, 0x40);
     *(unsigned char*)(window + REGION_OFFSET(0x17e1, 0x19b1)) = 1;
     *(int*)(window + REGION_OFFSET(0x1c4c, 0x1e28)) = 0;
     *(unsigned char*)(window + REGION_OFFSET(0x17fd, 0x19cc)) = 0;

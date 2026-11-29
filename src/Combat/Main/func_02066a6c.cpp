@@ -16,9 +16,9 @@ struct Struct_02066a6c_5 {
     char unknown_17f6_[0xe]; Struct_02066a6c unknown_1804_;
 };
 extern "C" void func_0206b804(char*, int*, int*);
-extern "C" void func_02066cc0(Struct_02066a6c_2*, short*, short*);
+extern "C" void GetWindowFramePosition_02066cc0(Struct_02066a6c_2*, short*, short*);
 struct Struct_02042b98_3;
-extern "C" void func_02042c24(Struct_02042b98_3*, int, int);
+extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
 extern "C" void func_0202f404(void*, int, int);
 extern "C" void func_020681b4(Struct_02066a6c_8*, int, int, short);
 extern "C" void func_020417b0(Struct_02066a6c_8*, int, int, int);
@@ -40,7 +40,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
         int var4, var5;
         short var6, var7;
         func_0206b804((char*)arg0, &var4, &var5);
-        func_02066cc0((Struct_02066a6c_2*)var0, &var6, &var7);
+        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)var0, &var6, &var7);
         var7 -= 19;
         var0->unknown_440_ = &arg0->unknown_800_;
         if (var0->unknown_440_) {
@@ -48,9 +48,9 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
             var0->unknown_440_->unknown_14_ = 4096;
         }
         if (var0->unknown_440_) var0->unknown_440_->unknown_8_ = 2;
-        if (arg1) func_02042c24((Struct_02042b98_3*)var0, var6, var7);
+        if (arg1) SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, var6, var7);
         else {
-            func_02042c24((Struct_02042b98_3*)var0, (short)(var6 + var4), (short)(var7 + var5));
+            SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, (short)(var6 + var4), (short)(var7 + var5));
             func_0202f404(var0, 1, 0);
         }
         short var8 = 8 - ((var1 * 10) & 7);
@@ -96,8 +96,8 @@ struct Struct_02066a6c_7 {
     char unknown_19dd_[3]; Struct_02042b98_3 unknown_19e0_;
 };
 extern "C" void func_0206b804(char*, int*, int*);
-extern "C" void func_02066cc0(Struct_02066a6c_2*, short*, short*);
-extern "C" void func_02042c24(Struct_02042b98_3*, int, int);
+extern "C" void GetWindowFramePosition_02066cc0(Struct_02066a6c_2*, short*, short*);
+extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
 extern "C" void func_0202f404(void*, int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 extern "C" void func_02066ce0(Struct_02066a6c_4*, int, int, short);
@@ -123,7 +123,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
         int var17, var18;
         short var19, var20;
         func_0206b804((char*)arg0, &var17, &var18);
-        func_02066cc0((Struct_02066a6c_2*)var11, &var19, &var20);
+        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)var11, &var19, &var20);
         var20 -= 19;
         var11->unknown_440_ = &arg0->unknown_930_;
         if (var11->unknown_440_) {
@@ -131,9 +131,9 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
             var11->unknown_440_->unknown_14_ = 4096;
         }
         if (var11->unknown_440_) var11->unknown_440_->unknown_8_ = 2;
-        if (arg1) func_02042c24(var11, var19, var20);
+        if (arg1) SetWindowFramePosition_02042c24(var11, var19, var20);
         else {
-            func_02042c24(var11, (short)(var19 + var17), (short)(var20 + var18));
+            SetWindowFramePosition_02042c24(var11, (short)(var19 + var17), (short)(var20 + var18));
             func_0202f404(var11, 1, 0);
         }
         short var21 = 8 - (arg0->unknown_1944_ & 7);
