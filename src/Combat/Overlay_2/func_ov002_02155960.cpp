@@ -80,13 +80,13 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov002_02155024(unsigned char*);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov023_021e7404(void*, int);
-extern "C" void func_ov002_02156178(unsigned char*);
+extern "C" void UpdateMenuItemInfoPanel_ov002_02156178(unsigned char*);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void*);
-extern "C" int func_ov002_02154c30(void*);
-extern "C" void func_ov002_0215b648(unsigned char*);
+extern "C" int UpdatePartyStatsCache_ov002_02154c30(void*);
+extern "C" void RebuildWindowsOnPartyStatsChange_ov002_0215b648(unsigned char*);
 extern "C" void QueueMenuTableLoads_ov002_02156bc8(Struct_ov002_02155960_7*);
 extern "C" void BuildLoadedMenuTables_ov002_02156c7c(Struct_ov002_02155960_7*);
-extern "C" void func_ov002_021561b0(Struct_ov002_02155960_7*);
+extern "C" void UpdateMenuFontReload_ov002_021561b0(Struct_ov002_02155960_7*);
 extern "C" Struct_ov002_02155960_4* GetCursorTextWindow_0205d8c4(Struct_ov002_02155960_2*);
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char*);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void*, int);
@@ -117,18 +117,18 @@ extern "C" ARM int func_ov002_02155960(Struct_ov002_02155960_7* arg0, int arg1) 
     arg0->unknown_1ba0_ = arg1;
     if (arg0->unknown_1cc3_ != 0)
         func_ov023_021e7404(arg0->unknown_8b4_, arg0->unknown_1ba0_);
-    func_ov002_02156178((unsigned char*)arg0);
+    UpdateMenuItemInfoPanel_ov002_02156178((unsigned char*)arg0);
     if (arg0->unknown_2468_ != 0)
         UpdateAccoladeDisplay_ov023_021eb43c(arg0->unknown_2468_);
     if (arg0->unknown_1bb8_ != 0) {
         arg0->unknown_1cc4_ = 0;
-        arg0->unknown_1cc4_ = func_ov002_02154c30(arg0->unknown_ec8_.unknown_ba8_);
-        func_ov002_0215b648((unsigned char*)arg0);
+        arg0->unknown_1cc4_ = UpdatePartyStatsCache_ov002_02154c30(arg0->unknown_ec8_.unknown_ba8_);
+        RebuildWindowsOnPartyStatsChange_ov002_0215b648((unsigned char*)arg0);
         if ((arg0->unknown_247c_ & 0x20) == 0) {
             QueueMenuTableLoads_ov002_02156bc8(arg0);
             BuildLoadedMenuTables_ov002_02156c7c(arg0);
         }
-        func_ov002_021561b0(arg0);
+        UpdateMenuFontReload_ov002_021561b0(arg0);
         Struct_ov002_02155960_4* var1 = GetCursorTextWindow_0205d8c4((Struct_ov002_02155960_2*)&arg0->unknown_ec8_);
         if (var1 != 0 && IsTextWindowReady_0204c7cc((unsigned char*)var1) != 0 && (var1->unknown_c5_ & 2) == 0)
             SetMenuCursorTouchedIndex_0205bc24(inline_ov002_02155960(arg0)->unknown_4_, -1);
