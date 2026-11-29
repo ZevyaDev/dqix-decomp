@@ -9,7 +9,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 
 struct ItemBag_020a0b8c;
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c* bag);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 struct PartyMemberData_0207d300;
 extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberData);
 

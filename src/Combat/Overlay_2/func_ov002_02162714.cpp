@@ -24,7 +24,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" int GetResources_0200fb8c(int *gameState);
-extern "C" void *func_02053c6c(unsigned char *gameObject);
+extern "C" void *func_02053c6c(unsigned char *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();

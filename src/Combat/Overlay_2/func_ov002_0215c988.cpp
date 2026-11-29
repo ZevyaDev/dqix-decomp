@@ -21,7 +21,7 @@ extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMar
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508 *cursor, int *outPageStartIndex, int *outPageEndIndex);
-extern "C" void *func_02053c6c(unsigned char *gameObject);
+extern "C" void *func_02053c6c(unsigned char *arg0);
 extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int index, int number);
@@ -41,7 +41,7 @@ extern "C" char data_ov002_0216d270[];
 #if defined(jpn)
 struct Struct_02046574_2;
 struct Struct_0201099c_3;
-extern "C" int func_020d2ff0(const char *string);
+extern "C" int func_020d2ff0(const char *arg0);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2 *window, int index, char *text);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);

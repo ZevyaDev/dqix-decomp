@@ -49,7 +49,7 @@ extern "C" void SetCursorIndex_0205d7a0(unsigned char *windowManager, int index)
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748 *windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7 *manager, int soundEffectIndex, int handle);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
+extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenTacticsWindows_ov002_0215f6a4(void *menu);
 extern "C" void func_ov002_02161a8c(void);

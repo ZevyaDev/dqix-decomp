@@ -18,7 +18,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
-extern "C" void *func_02053c6c(unsigned char *gameObject);
+extern "C" void *func_02053c6c(unsigned char *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void LoadColorPreviewPalette_ov002_0215af64(char *menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);

@@ -104,7 +104,7 @@ extern "C" long ParseDecimal_02005a94(const char* string);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" int HasVisitedZone_0201bb78(struct Zone3D_0201bb78* zone, unsigned int zoneId);
 extern "C" void* func_0205ec34();
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void GetAlchemyRecipeStates_020ac2d4(int, short* recipeIds, void* states, int count);
 extern "C" int func_0206e384(unsigned char* arg0);
 extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);

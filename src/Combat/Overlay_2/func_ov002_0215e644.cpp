@@ -12,7 +12,7 @@ struct MessageWindow_020465c0;
 struct Struct_0201099c_3;
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
-extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
+extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2 *window, int index, char *text);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);

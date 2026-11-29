@@ -16,7 +16,7 @@ struct SkillTable_0200f3a4_8;
 struct SkillTable_0209a470;
 struct SpellTable_02086f24_6;
 struct Struct_02013fb4;
-extern "C" void func_020de848(void *itemTable);
+extern "C" void func_020de848(void *arg0);
 extern "C" void ClearSpellTable_0209a804(int *table);
 extern "C" void ClearSkillTable_0209a338(struct SkillTable_0200f3a4_8 *table);
 extern "C" void BuildSkillTable_0209a470(struct SkillTable_0209a470 *table,
