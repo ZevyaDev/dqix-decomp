@@ -48,8 +48,8 @@ extern "C" void func_ov013_02184b4c(char* arg0, GameObject* arg1);
 extern "C" void UpdateSkillPointAllocationScreen_ov002_02168354(char* menu);
 extern "C" void func_ov013_0218782c(char* arg0, int arg1, int arg2);
 extern "C" void func_ov013_021870c0(void* arg0);
-extern "C" void func_ov002_021685bc(char* arg0);
-extern "C" void func_ov002_0216885c(char* arg0);
+extern "C" void ShowLearnedSkillMessage_ov002_021685bc(char* menu);
+extern "C" void UpdateLearnedSkillMessage_ov002_0216885c(char* menu);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -58,7 +58,7 @@ extern "C" void ResetSelectionScript_0209fe9c(char* script);
 extern "C" void LoadSelectionScript_0209fee4(Struct_ov002_02168d54_7* script, SafeAllocator* allocator, int scriptData, int scriptSize);
 extern "C" void QueueSelectionScriptEntry_0209ff64(Struct_ov002_02168d54_5* script, int entryId);
 extern "C" void UpdateSelectionScript_0209ff6c(Struct_ov002_02168d54_6* script);
-extern "C" int func_ov002_02168c00(unsigned char* arg0);
+extern "C" int IsSelectionScriptIdle_ov002_02168c00(unsigned char* script);
 extern "C" void func_ov013_02186fa0(char* arg0);
 extern "C" void func_ov002_021688f8(char* arg0);
 extern "C" void DestroyStringList_020727ec(Struct_ov002_02168d54_8* stringList);
@@ -149,12 +149,12 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* menu) {
 #if !defined(jpn)
         func_ov013_021870c0(menu + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
-        func_ov002_021685bc(menu);
+        ShowLearnedSkillMessage_ov002_021685bc(menu);
     } else if (*(int*)(menu + REGION_VALUE(0x1a88, 0x1bc0)) == 7) {
 #if !defined(jpn)
         func_ov013_021870c0(menu + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
-        func_ov002_0216885c(menu);
+        UpdateLearnedSkillMessage_ov002_0216885c(menu);
     } else if (*(int*)(menu + REGION_VALUE(0x1a88, 0x1bc0)) == 8) {
 #if !defined(jpn)
         func_ov013_021870c0(menu + REGION_VALUE(0x1bc8, 0x1d04));
@@ -201,7 +201,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* menu) {
             QueueSelectionScriptEntry_0209ff64(*(Struct_ov002_02168d54_5**)(menu + REGION_VALUE(0x2290, 0x2460)), 100);
             do {
                 UpdateSelectionScript_0209ff6c(*(Struct_ov002_02168d54_6**)(menu + REGION_VALUE(0x2290, 0x2460)));
-            } while (!func_ov002_02168c00(*(unsigned char**)(menu + REGION_VALUE(0x2290, 0x2460))));
+            } while (!IsSelectionScriptIdle_ov002_02168c00(*(unsigned char**)(menu + REGION_VALUE(0x2290, 0x2460))));
             (*(int*)(menu + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
     } else if (*(int*)(menu + REGION_VALUE(0x1a88, 0x1bc0)) == 0xa) {

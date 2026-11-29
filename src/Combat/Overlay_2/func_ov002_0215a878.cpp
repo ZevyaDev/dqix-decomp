@@ -15,8 +15,8 @@ extern "C" ARM void SaveMenuCursors_ov002_0215a878(char* menu) {
     *(unsigned int*)(menu + 0x2000 + RG(0x544, 0x36c)) = miscCursorIndex;
     *(unsigned char*)(menu + 0x2000 + RG(0x53c, 0x364)) = 1;
     char* resources = (char*)GetGameResources();
-    char* var3 = *(char**)(resources + 0x3000 + RG(0x71c, 0x50c));
-    *(unsigned char*)(var3 + 0x24) = *(unsigned char*)(menu + 0x2000 + RG(0x53c, 0x364));
-    *(unsigned int*)(var3 + 0x28) = *(unsigned int*)(menu + 0x2000 + RG(0x540, 0x368));
-    *(unsigned int*)(var3 + 0x2c) = *(unsigned int*)(menu + 0x2000 + RG(0x544, 0x36c));
+    char* fieldMenuTask = *(char**)(resources + 0x3000 + RG(0x71c, 0x50c));
+    *(unsigned char*)(fieldMenuTask + 0x24) = *(unsigned char*)(menu + 0x2000 + RG(0x53c, 0x364));
+    *(unsigned int*)(fieldMenuTask + 0x28) = *(unsigned int*)(menu + 0x2000 + RG(0x540, 0x368));
+    *(unsigned int*)(fieldMenuTask + 0x2c) = *(unsigned int*)(menu + 0x2000 + RG(0x544, 0x36c));
 }

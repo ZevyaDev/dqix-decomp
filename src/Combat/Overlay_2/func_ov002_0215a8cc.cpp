@@ -19,7 +19,7 @@ extern "C" ARM int RestoreMenuCursors_ov002_0215a8cc(char* menu) {
     *(short*)(menu + RG(0x1b00 + 0xfe, 0x1a00 + 0xc6)) = (short)miscCursorIndex;
     func_ov002_0215a920(savedCursors);
     char* resources = (char*)GetGameResources();
-    void* var4 = *(void**)(resources + 0x3000 + RG(0x71c, 0x50c));
-    func_ov002_0215a920((char*)var4 + 0x24);
+    void* fieldMenuTask = *(void**)(resources + 0x3000 + RG(0x71c, 0x50c));
+    func_ov002_0215a920((char*)fieldMenuTask + 0x24);
     return 1;
 }
