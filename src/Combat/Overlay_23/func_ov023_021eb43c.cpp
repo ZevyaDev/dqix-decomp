@@ -3,7 +3,7 @@
 
 extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" void func_ov023_021ecbe8(void* arg0);
-extern "C" void func_ov023_021ece9c(void* arg0);
+extern "C" void UpdateAccoladeSweep_ov023_021ece9c(void* accoladeDisplay);
 
 struct Struct_ov023_021fe0f0 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_ov023_021fe0f0 data_ov023_021fe0f0[];
@@ -27,5 +27,5 @@ extern "C" ARM void UpdateAccoladeDisplay_ov023_021eb43c(void* display) {
     }
     stateFunction(adjustedThis);
     func_ov023_021ecbe8(display);
-    func_ov023_021ece9c(display);
+    UpdateAccoladeSweep_ov023_021ece9c(display);
 }
