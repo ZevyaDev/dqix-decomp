@@ -19,7 +19,7 @@ extern "C" int HideMenuLayoutText_02080b2c(void* menuLayout, int textId);
 extern "C" int ShowMenuLayoutText_02080b40(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
 extern "C" int GetPartyMemberHPColor_020dcc98(int partyMemberIndex);
-extern "C" int* func_02053c6c(unsigned char* gameObject);
+extern "C" int* func_02053c6c(unsigned char* arg0);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
 extern "C" void func_02080fe0(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8*, int, int);

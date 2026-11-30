@@ -28,7 +28,7 @@ struct Struct_ov000_02156e30_2 {
     unsigned int unknown_10_;
 };
 
-extern "C" Struct_ov000_02156e30* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov000_02156e30* func_02053c6c(unsigned char* arg0);
 extern "C" int func_02085154(unsigned char* arg0);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);

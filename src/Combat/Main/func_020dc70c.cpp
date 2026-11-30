@@ -11,7 +11,7 @@ enum { Enum_020dc70c_3276 = 0xccc };
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetPartyMemberColorPalettes_020a6084(void);
 
 extern "C" int LoadToMainObjStandardPalette(int arg0, int arg1, unsigned int arg2);

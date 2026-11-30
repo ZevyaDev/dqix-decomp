@@ -35,10 +35,10 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int func_ov023_021f5228(int arg0);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int func_ov023_021f4438(void* arg0);
 extern "C" int func_ov023_021f4fc8(void);
 struct Struct_ov023_021eeaac_2;

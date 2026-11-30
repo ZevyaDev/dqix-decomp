@@ -11,7 +11,7 @@
 
 struct GlobalFlags_02012de8;
 extern "C" GlobalFlags_02012de8* func_020d6c00();
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int GetCombatantAppearanceFlags_ov017_02191b58(void*, int);
 extern "C" void func_ov017_02191e5c(int, int, short, unsigned char, unsigned short);
 extern "C" void func_ov017_02191f4c(int, int);

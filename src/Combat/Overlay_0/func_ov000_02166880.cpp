@@ -37,7 +37,7 @@ extern "C" void func_0202ae18(void);
 extern "C" void InitZone_02013718(char* zone, int allocator, int textureArena);
 extern "C" void GetZone3D_02012fe4(void);
 extern "C" int IsScriptedBattle_020a3694(int* battleSetup);
-extern "C" void* func_02011584(void* gameState);
+extern "C" void* func_02011584(void* arg0);
 struct Struct_02099950;
 struct Struct_02095924_2;
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);

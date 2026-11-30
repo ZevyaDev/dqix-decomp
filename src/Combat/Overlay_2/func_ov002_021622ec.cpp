@@ -30,7 +30,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" void func_ov002_0215bf34(char *arg0);
 extern "C" int GetResources_0200fb8c(int *gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
-extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);
 extern "C" char *func_0205ec34(void);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenMainMenuWindow_ov002_0215c0f8(void *menu);

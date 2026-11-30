@@ -21,7 +21,7 @@ struct Struct_ov017_021d82e0 {
 extern "C" int func_ov000_0215fc60(char* arg0);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" float GetEquipmentBlockChance_02084ee8(void* memberData);
 extern "C" int GetSkillShieldBlockBonus_02085b88(unsigned char* memberData);
 extern "C" Struct_ov000_02156118* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);

@@ -15,7 +15,7 @@ extern "C" int GetFieldIndex_02012f68(int zoneId);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" int func_0201b588(int arg0);
 extern "C" int FindZoneFieldIndex_02012f24(int zoneId);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 
 #if defined(jpn)
 enum { Enum_0201ba68_10272 = 0x2860 };

@@ -42,7 +42,7 @@ struct ItemData_0201099c_9 { char unknown_0_[8]; unsigned int unknown_8_0_ : 4; 
 struct ItemInfoPanel_ov003_02178910;
 struct ItemBag_0207cf30_3 { short* pItemIds_0_; signed char* pCounts_4_; short slotCount_8_; };
 
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);

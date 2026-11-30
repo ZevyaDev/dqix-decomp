@@ -604,7 +604,7 @@ extern "C" void func_020698d8(Struct_020698d8* arg0, int arg1, signed char* arg2
 extern "C" void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2);
 extern "C" void func_0206c570(void* arg0, const char* arg1);
 extern "C" int StringStartsWith_020d857c(const char* string, const char* prefix);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);

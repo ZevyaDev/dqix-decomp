@@ -11,9 +11,9 @@
 
 extern "C" unsigned char* func_0205ec34(void* arg0, int arg1);
 extern "C" int GetFieldIndex_02012f68(int zoneId);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int FindZoneFieldIndex_02012f24(int zoneId);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 
 struct Zone3D_0201bb78 { unsigned short currentZoneID_0_; };
 

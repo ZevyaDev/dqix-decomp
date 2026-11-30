@@ -103,7 +103,7 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, in
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2* manager, int jingleIndex);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern "C" int IsAccoladeAdvancePressed_ov023_021ed014(struct Struct_ov023_021ec480* arg0);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);

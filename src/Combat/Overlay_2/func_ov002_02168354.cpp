@@ -31,7 +31,7 @@ extern "C" void ResetStringList_020727d8(StringList_020727d8 *stringList);
 extern "C" void LoadStringList_020728ac(void *stringList, void *allocator, void *scriptData, unsigned int scriptSize, int idFilter, int idFilterCount, int skippedStringCount);
 extern "C" void InitNounTable_020e526c(void *nounTable);
 extern "C" void LoadNounTable_020e5604(void *nounTable, void *allocator, void *fileData, unsigned int fileSize);
-extern "C" void *func_02053c6c(unsigned char *gameObject);
+extern "C" void *func_02053c6c(unsigned char *arg0);
 extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStats);
 
 extern "C" const char data_ov002_0216d300[];

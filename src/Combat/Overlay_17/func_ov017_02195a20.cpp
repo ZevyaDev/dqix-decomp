@@ -22,7 +22,7 @@ struct QueueNode_02015438;
 
 unsigned long long GetCurrentTimestamp(void);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void* func_0202ae18(void);
 extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();

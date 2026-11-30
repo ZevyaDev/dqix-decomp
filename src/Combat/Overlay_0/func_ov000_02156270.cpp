@@ -6,7 +6,7 @@
 #endif
 
 extern "C" int func_ov000_0215fc60(char* arg0);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" float GetEquipmentEvasionChance_02084f58(void* memberData);
 extern "C" int GetSkillWeaponEvasionBonus_02085c08(unsigned char* memberData);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);

@@ -17,7 +17,7 @@
 
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
 extern "C" void func_0205308c(void* arg0, int arg1);
 extern "C" void func_ov017_021cc1f8(int arg0, void* arg1, int arg2, int arg3);

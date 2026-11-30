@@ -3,7 +3,7 @@
 
 extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int distance);
-extern "C" void Mat3x3_WriteIdentity(void* obj);
+extern "C" void Mat3x3_WriteIdentity(void* arg0);
 extern "C" void ResetCameraMotion_020a0d58(void* motion);
 
 struct Struct_0202df68;

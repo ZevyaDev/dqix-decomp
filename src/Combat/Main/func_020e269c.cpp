@@ -7,7 +7,7 @@ struct Struct_020e1e4c {
 };
 
 extern "C" int GetTouchedCanvasEntry_020e1e4c(struct Struct_020e1e4c* canvasWindow);
-extern "C" long long _s32_div_f(int a, int b);
+extern "C" long long _s32_div_f(int arg0, int arg1);
 
 struct YesNoWindow_020e269c {
     char unknown_0_[0x10];

@@ -12,8 +12,8 @@ struct TextWindowManager_0205d81c;
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" int GetTextWindowCharacterBase_02050064(void* textWindow);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_ov023_021e709c(void* arg0, void* arg1, int arg2);
 void CleanCacheRange(void const*, unsigned int);
 

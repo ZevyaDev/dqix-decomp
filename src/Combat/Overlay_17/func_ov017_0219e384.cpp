@@ -274,7 +274,7 @@ struct Struct_01ff91ac_20 { unsigned short unknown_0_; unsigned short unknown_2_
 
 extern "C" struct Struct_ov017_0219e384* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void* func_02011584(void* gameState);
+extern "C" void* func_02011584(void* arg0);
 extern "C" struct Struct_ov017_0219dc90_2* GetActiveZones_02027ca4(void);
 extern "C" void* func_0205ec34(void);
 extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
@@ -381,7 +381,7 @@ extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, struct St
 extern "C" int func_020649f4(void* arg0, void* arg1);
 struct Struct_02013fb4;
 extern "C" int func_0208dc00(Struct_02013fb4*, int, int);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_ov017_021bba08(struct Struct_ov017_0219e384_11* arg0, void* arg1);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" void func_ov017_021d23bc(unsigned short arg0);

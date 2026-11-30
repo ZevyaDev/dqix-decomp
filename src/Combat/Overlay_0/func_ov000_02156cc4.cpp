@@ -32,7 +32,7 @@ struct Struct_02085ab8 {
     unsigned int unknown_17_4_ : 4;
 };
 
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" float GetEquipmentCritRate_02084e78(void* memberData);
 extern "C" int GetSkillCritRateBonus_02085ab8(unsigned char* memberData, Struct_02085ab8* actionData);

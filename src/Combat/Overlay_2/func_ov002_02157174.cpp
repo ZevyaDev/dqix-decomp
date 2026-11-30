@@ -37,7 +37,7 @@ extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" int func_0209ab7c(void *arg0, void *arg1, unsigned char *arg2);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char *memberData, int skillEntryId);
 extern "C" Struct_ov002_02157174_2 *FindSkillEntry_0209a594(void *table, int skillEntryId);
-extern "C" void *func_02053c6c(unsigned char *gameObject);
+extern "C" void *func_02053c6c(unsigned char *arg0);
 
 // USA: BuildMemberActionList_ov002_02157174
 extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
