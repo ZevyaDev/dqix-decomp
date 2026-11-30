@@ -63,7 +63,7 @@ extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setu
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc* subScreenDisplay, int isHeld);
 extern "C" void func_02027bac(Struct_02027bac* arg0, unsigned char arg1);
-extern "C" void func_ov004_0216ae2c(SafeAllocator* arg0, void* arg1);
+extern "C" void SetupStorySoFarMenu_ov004_0216ae2c(SafeAllocator* allocator, void* menu);
 extern char gSoundEffectManager_02108760;
 extern char data_ov017_021d76dc;
 
@@ -225,7 +225,7 @@ extern "C" ARM void func_ov017_021a51a4(Struct_ov017_021a51a4_4* arg0) {
     var2 = arg0->unknown_3b4c_;
     ResetMenuTask_ov017_021b2174(var2);
     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var2, &data_ov017_021d76dc);
-    SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)func_ov004_0216ae2c, OVERLAY_ID(4));
+    SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)SetupStorySoFarMenu_ov004_0216ae2c, OVERLAY_ID(4));
     AppendToQueue_020469b4(arg0->unknown_36fc_, (QueueNode_0201bdac*)var2);
     RestartMapDisplay_020dc2d0(3);
     SetSubScreenFadeInHeld_020213fc(arg0->unknown_36d0_, 1);
