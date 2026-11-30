@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov023_021f6558(void* arg0, int arg1);
+extern "C" int GetMenuGridCursorCell_ov023_021f6558(void* menu, int gridId);
 extern "C" void func_ov004_021660f4(void);
 extern "C" void func_ov004_02165f2c(void);
 extern "C" void func_ov004_02165ef4(void* arg0);
@@ -28,7 +28,7 @@ extern struct Struct_ov004_02166b40* gQuestList_ov004_0217101c;
 #pragma optimize_for_size off
 extern "C" ARM int func_ov004_02166b40(void* arg0) {
     struct Struct_ov004_02166b40* var0 = CONTEXT_VALUE;
-    int var1 = func_ov023_021f6558(arg0, 0x5a);
+    int var1 = GetMenuGridCursorCell_ov023_021f6558(arg0, 0x5a);
     short var2;
     if (var1 != 0xb4 && var1 == 0xb5) {
         var0->unknown_50_6_ = 1;

@@ -16,7 +16,7 @@
 
 struct StringList_02072a68_2;
 struct MessageWindow_020465c0;
-struct Struct_ov004_021549e4_3;
+struct MenuGrid_ov004_021549e4_3;
 struct Struct_02046574_2;
 #if defined(jpn)
 extern "C" void* func_ov004_02168f08(void* arg0, int arg1);
@@ -33,7 +33,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void* func_02053c6c(unsigned char* gameObject);
 extern "C" void* func_0205ec34(void* arg0);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
-extern "C" unsigned int func_ov023_021f9b6c(struct Struct_ov004_021549e4_3* arg0, unsigned int arg1, unsigned int arg2);
+extern "C" unsigned int GetMenuGridCell_ov023_021f9b6c(struct MenuGrid_ov004_021549e4_3* grid, unsigned int row, unsigned int column);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(const char* arg0, char* arg1, int arg2);
 extern "C" void* func_ov004_02168a6c(void* arg0, int arg1);
@@ -176,7 +176,7 @@ extern "C" ARM int func_ov004_02169b4c(void* arg0) {
     short var9 = var1->unknown_5c_;
     int var10 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var1);
     int var11 = var10 + var9 * 8;
-    if (!func_ov023_021f9b6c((struct Struct_ov004_021549e4_3*)var1, (unsigned short)var10, 0)) return 0;
+    if (!GetMenuGridCell_ov023_021f9b6c((struct MenuGrid_ov004_021549e4_3*)var1, (unsigned short)var10, 0)) return 0;
 
     struct Struct_ov004_02169b4c_2* var12 = (struct Struct_ov004_02169b4c_2*)(var0 + 4) + var11;
 #if !defined(jpn)

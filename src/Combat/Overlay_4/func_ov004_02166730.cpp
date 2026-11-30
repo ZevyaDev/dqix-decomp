@@ -20,8 +20,8 @@ struct MenuGrid_ov004_021549e4_2;
 extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov004_021549e4_2* grid);
 struct Struct_ov004_021549e4_4;
 extern "C" unsigned short GetMenuGridCursorColumn_ov023_021f9bc0(struct Struct_ov004_021549e4_4* grid);
-struct Struct_ov004_021549e4_3;
-extern "C" unsigned int func_ov023_021f9b6c(struct Struct_ov004_021549e4_3* arg0, unsigned int arg1, unsigned int arg2);
+struct MenuGrid_ov004_021549e4_3;
+extern "C" unsigned int GetMenuGridCell_ov023_021f9b6c(struct MenuGrid_ov004_021549e4_3* grid, unsigned int row, unsigned int column);
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov004_02166730(void* arg0, short arg1) {
 
     unsigned int var6 = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)var4);
     unsigned short var7 = GetMenuGridCursorColumn_ov023_021f9bc0((struct Struct_ov004_021549e4_4*)var4);
-    unsigned int var8 = func_ov023_021f9b6c((struct Struct_ov004_021549e4_3*)var4, var6, var7);
+    unsigned int var8 = GetMenuGridCell_ov023_021f9b6c((struct MenuGrid_ov004_021549e4_3*)var4, var6, var7);
 
     void* var9 = GetMenuObjectList_ov011_021849c8(arg0);
     void* var10 = FindMenuObjectById_ov023_021f6880(var9, var8);
