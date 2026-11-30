@@ -11,7 +11,7 @@ from report_badges import badge
 
 SYMBOL = re.compile(r"(\S+) kind:(\w+)")
 PLAIN = re.compile(r"(?:func|data|Struct|Enum|Type)_(?:ov\d+_)?(?:jpn_|eur_)?[0-9a-f]{8}")
-PLAIN_FIELD = re.compile(r"unknown\d*_[0-9a-f]+_(?:\d+_)?|(?:arg|var)\d+")
+PLAIN_FIELD = re.compile(r"unknown\d*_[0-9a-f]+_(?:\d+_)?|unk\d*(?:_[0-9a-fA-F]+)?|(?:arg|var)\d+")
 GROUPS = {"function": "functions", "data": "data", "bss": "data"}
 
 
