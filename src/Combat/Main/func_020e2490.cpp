@@ -7,7 +7,7 @@ struct Struct_020200c0_3;
 extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
 struct Struct_020e1568;
 extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
-extern "C" void func_020e1588(unsigned char* arg0);
+extern "C" void ResetCanvasLayout_020e1588(unsigned char* layout);
 extern "C" void func_020e15f8(char* arg0, int arg1, int arg2);
 struct SpriteAnimationList_02043368;
 
@@ -51,7 +51,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
         ClearCanvasRectDefinition_020e1568((struct Struct_020e1568*)((char*)yesNoWindow->unknown_8_ + i * 0xc));
     }
 
-    func_020e1588(yesNoWindow->unknown_c_);
+    ResetCanvasLayout_020e1588(yesNoWindow->unknown_c_);
     *(void**)(yesNoWindow->unknown_c_ + 0x0) = yesNoWindow->unknown_0_;
     *(void**)(yesNoWindow->unknown_c_ + 0x4) = yesNoWindow->unknown_4_;
     *(void**)(yesNoWindow->unknown_c_ + 0x8) = yesNoWindow->unknown_8_;

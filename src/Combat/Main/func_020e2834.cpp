@@ -10,7 +10,7 @@ struct Struct_020e1674_2 {
 };
 extern "C" void func_020e1674(struct Struct_020e1674_2* arg0, int arg1, int arg2);
 
-extern "C" void func_020e1a74(struct Struct_020e1674_2* arg0);
+extern "C" void UpdateCanvasDisplayWindow_020e1a74(struct Struct_020e1674_2* canvasWindow);
 
 struct YesNoWindow_020e2834 {
     char unknown_0_[0x10];
@@ -39,5 +39,5 @@ extern "C" ARM void ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834(struct Y
         func_020e1674(yesNoWindow->pWindow_10_, 0xb, 0);
     }
 
-    func_020e1a74(yesNoWindow->pWindow_10_);
+    UpdateCanvasDisplayWindow_020e1a74(yesNoWindow->pWindow_10_);
 }

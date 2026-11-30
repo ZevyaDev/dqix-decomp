@@ -8,8 +8,8 @@
 #include <std_library_functions.h>
 #include <Graphics/VRAMStaging.h>
 #include <NitroSDK/BGBases.h>
-struct Struct_020e1cb8;
-extern "C" void func_020e1cb8(Struct_020e1cb8*);
+struct CanvasWindow_020e1cb8;
+extern "C" void CloseCanvasWindow_020e1cb8(CanvasWindow_020e1cb8*);
 #if defined(jpn)
 struct Struct_02107800_3 { char unknown_0_[0x30]; void* unknown_30_; };
 extern Struct_02107800_3 data_02107800;
@@ -18,7 +18,7 @@ extern void* data_02107800;
 #endif
 struct Struct_02043124 {
     char unknown_0_[IS_JPN ? 4 : 0x38];
-    Struct_020e1cb8* unknown_38_;
+    CanvasWindow_020e1cb8* unknown_38_;
     char unknown_3c_[IS_JPN ? 0x860 : 0x95c];
     int unknown_998_, unknown_99c_, unknown_9a0_;
     char unknown_9a4_[IS_JPN ? 0xf89 : 0x1028];
@@ -46,7 +46,7 @@ extern "C" ARM void CloseMessageWindow_02043124(Struct_02043124* window) {
         REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | 0x1300;
     }
     if (window->unknown_38_) {
-        func_020e1cb8(window->unknown_38_);
+        CloseCanvasWindow_020e1cb8(window->unknown_38_);
     }
     window->unknown_38_ = 0;
 }

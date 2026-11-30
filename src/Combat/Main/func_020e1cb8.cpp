@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
-struct Struct_020e1cb8_2 {
+struct CanvasLayout_020e1cb8_2 {
     char unknown_0_[0x3f];
-    unsigned char unknown_3f_;
+    unsigned char flags_3f_;
 };
 
-struct Struct_020e1cb8 {
+struct CanvasWindow_020e1cb8 {
     char unknown_0_[4];
-    struct Struct_020e1cb8_2* unknown_4_;
+    struct CanvasLayout_020e1cb8_2* pLayout_4_;
 };
 
-// USA: func_020e1cb8
-extern "C" ARM void func_020e1cb8(struct Struct_020e1cb8* arg0) {
-    arg0->unknown_4_->unknown_3f_ &= ~1;
-    arg0->unknown_4_->unknown_3f_ |= 2;
+// USA: CloseCanvasWindow_020e1cb8
+extern "C" ARM void CloseCanvasWindow_020e1cb8(struct CanvasWindow_020e1cb8* canvasWindow) {
+    canvasWindow->pLayout_4_->flags_3f_ &= ~1;
+    canvasWindow->pLayout_4_->flags_3f_ |= 2;
 }
