@@ -24,7 +24,7 @@ struct Struct_ov002_021688f8_2 {
     unsigned char unknown_0_[0x49c];
     unsigned char unknown_49c_0_ : 1;
 };
-extern "C" int func_ov002_02168c00(unsigned char *arg0);
+extern "C" int IsSelectionScriptIdle_ov002_02168c00(unsigned char *script);
 extern "C" void ClearAccoladeTable_020a13c4(struct Struct_020a13c4 *table);
 extern "C" void func_020a13e4(void *arg0, void *arg1, int arg2, unsigned short arg3, unsigned char arg4);
 extern "C" void *FindAccolade_020a15bc(struct AccoladeTable_020a15bc *table, int accoladeId);
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov002_021688f8(char *arg0) {
     int var7;
     GameState *var8 = GameState::GetInstance();
     BackgroundLoader::GetInstance();
-    if (!func_ov002_02168c00(*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x290, 0x460)))) return;
+    if (!IsSelectionScriptIdle_ov002_02168c00(*(unsigned char **) (arg0 + 0x2000 + REGION_VALUE(0x290, 0x460)))) return;
     var7 = *(short *) (*(char **) (arg0 + 0x2000 + REGION_VALUE(0x290, 0x460)) + 0x68);
     if (var7 > 0) {
         var4 = (short *) ((SafeAllocator *) (arg0 + REGION_VALUE(0x3c8, 0x64) + REGION_VALUE(0x400, 0x800)))->Allocate(var7 * 2);
