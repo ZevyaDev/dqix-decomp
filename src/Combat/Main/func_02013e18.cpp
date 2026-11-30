@@ -19,9 +19,9 @@ enum { Enum_02013e18_956 = 0x3bc };
 #endif
 
 extern "C" {
-    int func_02013fb4(void*);
+    int FinishZoneMapListLoad_02013fb4(void*);
     int _ZN6Zone3D13func_020146fcEv(void*);
-    int func_0201498c(void*);
+    int FinishZoneAtmosphericEffectsLoad_0201498c(void*);
     int func_0201a600(void*);
     void func_02017a94(Zone3D*);
     int func_0201b5b0(int);
@@ -38,10 +38,10 @@ extern "C" ARM int func_02013e18(Zone3D* arg0)
     if (arg0->unknown_424_ == 0)
         return 1;
 
-    if (!func_02013fb4(arg0))
+    if (!FinishZoneMapListLoad_02013fb4(arg0))
         return 0;
 
-    if (!func_02014108(arg0))
+    if (!FinishZoneAMBLLoad_02014108(arg0))
         return 0;
 
     if (!func_02014c04(arg0))
@@ -50,7 +50,7 @@ extern "C" ARM int func_02013e18(Zone3D* arg0)
     if (!func_020146fc(arg0))
         return 0;
 
-    if (!func_0201498c(arg0))
+    if (!FinishZoneAtmosphericEffectsLoad_0201498c(arg0))
         return 0;
 
     int var0 = arg0->pUnknownStruct_8_->unknown_0_;

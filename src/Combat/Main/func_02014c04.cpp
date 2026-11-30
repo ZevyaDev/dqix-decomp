@@ -19,7 +19,7 @@ extern "C" ARM int func_02014c04(Zone3D* arg0) {
     if (var0->GetDetailedTaskStatus(arg0->atsAMBLLoadHandle_) != 2) {
         var0->RemoveTask(arg0->atsAMBLLoadHandle_);
         arg0->atsAMBLLoadHandle_ = -1;
-        func_020145a8(arg0);
+        QueueZoneAMDJLoad_020145a8(arg0);
         return 1;
     }
     void* var1;
@@ -32,12 +32,12 @@ extern "C" ARM int func_02014c04(Zone3D* arg0) {
     if (!GetFileInNarc(var1, var5, &var3, &var4, 0)) {
         var0->RemoveTask(arg0->atsAMBLLoadHandle_);
         arg0->atsAMBLLoadHandle_ = -1;
-        func_020145a8(arg0);
+        QueueZoneAMDJLoad_020145a8(arg0);
         return 1;
     }
     func_02014414(arg0, var3, var4);
     var0->RemoveTask(arg0->atsAMBLLoadHandle_);
     arg0->atsAMBLLoadHandle_ = -1;
-    func_020145a8(arg0);
+    QueueZoneAMDJLoad_020145a8(arg0);
     return 1;
 }

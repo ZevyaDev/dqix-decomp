@@ -46,7 +46,7 @@ extern "C" ARM void _ZN6Zone3D13func_02014b04Ev(void* arg0) {
     }
 
     if (strlen(var0 + 0xc) == 0) {
-        func_020145a8((Zone3D*)arg0);
+        QueueZoneAMDJLoad_020145a8((Zone3D*)arg0);
         return;
     }
 

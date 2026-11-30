@@ -36,12 +36,12 @@ struct Struct_020236dc_3
 extern "C"
 {
     void func_0201403c(Zone3D* arg0);
-    int func_02014108(Zone3D* arg0);
+    int FinishZoneAMBLLoad_02014108(Zone3D* zone);
     int func_02014390(Zone3D* arg0, const void* arg1, unsigned int arg2);
     int func_020143d8(Zone3D* arg0, const void* arg1, unsigned int arg2);
     int func_02014414(Zone3D* arg0, const void* arg1, unsigned int arg2);
     bool func_0201445c(Zone3D* arg0, const void* arg1, unsigned int arg2, const char* arg3);
-    void func_020145a8(Zone3D* arg0);
+    void QueueZoneAMDJLoad_020145a8(Zone3D* zone);
     int func_020146fc(Zone3D* arg0);
     int func_02014c04(Zone3D* arg0);
 }

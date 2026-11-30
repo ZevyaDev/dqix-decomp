@@ -27,30 +27,30 @@ extern char data_020ef182[];
 extern char data_020ef18e[];
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
-// USA: func_020145a8
-extern "C" void func_020145a8(Zone3D* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    char var1[0x14];
+// USA: QueueZoneAMDJLoad_020145a8
+extern "C" void QueueZoneAMDJLoad_020145a8(Zone3D* zone) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    char path[0x14];
 
-    if (func_0201b5b0(arg0->currentZoneID_)) {
-        int var2 = arg0->grotto_.GetActiveGrottoEnviron();
-        if (var2 == 0) var2 = 1;
-        if (var2 > 5) var2 = 5;
-        sprintf(var1, data_020ef156, data_020ef116, var2);
-    } else if (func_0201b5d8(arg0->currentZoneID_)) {
-        int var3 = arg0->grotto_.GetActiveGrottoEnviron();
-        sprintf(var1, data_020ef166, data_020ef116, var3);
-    } else if (arg0->currentZoneID_ == 10000 || arg0->currentZoneID_ == 10100) {
-        if (arg0->unknown_42c_ == 0) {
-            sprintf(var1, data_020ef176, data_020ef116, arg0->pUnknownStruct_8_->mapShortName_);
-            arg0->unknown_42c_++;
-        } else if (arg0->unknown_42c_ == 1) {
-            sprintf(var1, data_020ef182, data_020ef116, arg0->pUnknownStruct_8_->mapShortName_);
-            arg0->unknown_42c_++;
+    if (func_0201b5b0(zone->currentZoneID_)) {
+        int environ = zone->grotto_.GetActiveGrottoEnviron();
+        if (environ == 0) environ = 1;
+        if (environ > 5) environ = 5;
+        sprintf(path, data_020ef156, data_020ef116, environ);
+    } else if (func_0201b5d8(zone->currentZoneID_)) {
+        int bossEnviron = zone->grotto_.GetActiveGrottoEnviron();
+        sprintf(path, data_020ef166, data_020ef116, bossEnviron);
+    } else if (zone->currentZoneID_ == 10000 || zone->currentZoneID_ == 10100) {
+        if (zone->unknown_42c_ == 0) {
+            sprintf(path, data_020ef176, data_020ef116, zone->pUnknownStruct_8_->mapShortName_);
+            zone->unknown_42c_++;
+        } else if (zone->unknown_42c_ == 1) {
+            sprintf(path, data_020ef182, data_020ef116, zone->pUnknownStruct_8_->mapShortName_);
+            zone->unknown_42c_++;
         }
     } else {
-        sprintf(var1, data_020ef18e, data_020ef116, arg0->pUnknownStruct_8_->mapShortName_);
+        sprintf(path, data_020ef18e, data_020ef116, zone->pUnknownStruct_8_->mapShortName_);
     }
 
-    arg0->mapAMDJLoadHandle_ = var0->QueueLoadFile(var1, NULL);
+    zone->mapAMDJLoadHandle_ = loader->QueueLoadFile(path, NULL);
 }
