@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-extern "C" void func_02059f54(void* arg0, int arg1);
+extern "C" void DrawEffectSlot_02059f54(void* effectSlot, int objectIndex);
 
 struct Struct_02057a10_2 {
     char unknown_0_[0xb2];
     short unknown_b2_;                 // 0xb2
     char unknown_b4_[0x18];            // 0xb4..0xcb
     unsigned char unknown_cc_0_ : 1;       // 0xcc bit0
-    unsigned char unknown_cc_1_ : 1;       // bit1 (0x2)
+    unsigned char isFixedView_cc_1_ : 1;       // bit1 (0x2)
     unsigned char unknown_cc_2_ : 1;
     unsigned char unknown_cc_3_ : 1;
     unsigned char unknown_cc_4_ : 1;
@@ -22,12 +22,12 @@ struct Struct_02057a10 {
     struct Struct_02057a10_2 unknown_8_[16];
 };
 
-// USA: func_02057a10
-extern "C" ARM void func_02057a10(struct Struct_02057a10* arg0) {
-    int var0;
-    for (var0 = 0; var0 < 16; var0++) {
-        if (!arg0->unknown_8_[var0].unknown_cc_1_ && arg0->unknown_8_[var0].unknown_b2_ <= -1) {
-            func_02059f54(&arg0->unknown_8_[var0], var0 + 0xd0);
+// USA: DrawWorldEffects_02057a10
+extern "C" ARM void DrawWorldEffects_02057a10(struct Struct_02057a10* effectManager) {
+    int i;
+    for (i = 0; i < 16; i++) {
+        if (!effectManager->unknown_8_[i].isFixedView_cc_1_ && effectManager->unknown_8_[i].unknown_b2_ <= -1) {
+            DrawEffectSlot_02059f54(&effectManager->unknown_8_[i], i + 0xd0);
         }
     }
 }

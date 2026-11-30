@@ -24,7 +24,7 @@ extern "C" {
     void func_020758a8(void);
     void func_020bbd14(void);
     void InitInputLock_020e1114(void);
-    void func_02012bd8(void);
+    void HandleVBlankInterrupt_02012bd8(void);
 }
 
 extern unsigned char data_02114e00;
@@ -44,7 +44,7 @@ extern "C" ARM void func_02012c34(void) {
     func_020c9288();
     _Z23InitializeResourceMutexv();
     _Z28SetSpecificInterruptsEnabledj(0);
-    _Z19SetInterruptHandlerjPKv(1, (const void*)func_02012bd8);
+    _Z19SetInterruptHandlerjPKv(1, (const void*)HandleVBlankInterrupt_02012bd8);
     _Z24EnableSpecificInterruptsj(1);
     _Z24EnableSpecificInterruptsj(0xf08);
     volatile unsigned short* var0 = (volatile unsigned short*)0x04000208;

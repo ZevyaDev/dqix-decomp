@@ -33,7 +33,7 @@ extern "C" char* GetZone3D_02012fe4(void);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" unsigned short func_ov017_021b8480(void* arg0);
 extern "C" unsigned char* func_ov017_021b8478(void* battleManager);
-extern "C" int func_ov017_02191b58(void*, int);
+extern "C" int GetCombatantAppearanceFlags_ov017_02191b58(void*, int);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void func_ov017_0218eafc(Struct_ov017_0218e8c8_2* arg0, int arg1);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov017_0218e8c8(Struct_ov017_0218e8c8_2* arg0, int arg1,
     }
 
     for (int var4 = 0; var4 < 4; var4++) {
-        unsigned char var5 = func_ov017_02191b58(arg0, var4) | 2;
+        unsigned char var5 = GetCombatantAppearanceFlags_ov017_02191b58(arg0, var4) | 2;
         if (arg2 == 1) {
             if (var5 != 0) continue;
         } else if (arg2 == 2 && var5 == 0) {

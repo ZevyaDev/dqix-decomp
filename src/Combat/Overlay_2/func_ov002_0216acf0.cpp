@@ -9,7 +9,6 @@
 #if defined(jpn)
 #define RG(u, j) (j)
 #define K(u, j) (j)
-#define func_ov002_0215b6c0 func_ov002_0215c914
 #else
 #define RG(u, j) (u)
 #define K(u, j) (u)
@@ -28,7 +27,7 @@ extern "C" char* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int in
 extern "C" void _ZN8Vector3iaSERKS_(int* arg0, const void* arg1);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(Struct_ov002_0216acf0_4* wireless, int protagonistObjectIndex);
 extern "C" int func_ov002_0216c628(unsigned char*, int);
-extern "C" void func_ov002_0215b6c0(char* arg0);
+extern "C" void RebuildMemberListWindows_ov002_0215b6c0(char* menu);
 extern "C" void func_ov002_0215a7b4(char* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void func_ov002_02159900(char* arg0, char* arg1, int arg2);
 extern "C" void func_ov002_0215a0a4(char* arg0, char* arg1, int arg2);
@@ -130,7 +129,7 @@ extern "C" ARM void func_ov002_0216acf0(char* arg0) {
     }
     if (!(S16(RG(0x2548, 0x2370)) == var3 && S16(RG(0x254a, 0x2372)) == var4 && S32(RG(0x254c, 0x2374)) == var5)) {
         if (S32(RG(0x1bc0, 0x1a88)) != 0) {
-            func_ov002_0215b6c0(arg0);
+            RebuildMemberListWindows_ov002_0215b6c0(arg0);
         }
     }
     S16(RG(0x2548, 0x2370)) = var3;

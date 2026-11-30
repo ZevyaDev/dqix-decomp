@@ -12,10 +12,10 @@
 struct Struct_02057a6c;
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_ov017_02196048(int*, int*, int*);
+extern "C" void SetRenderConfigView_ov017_02196048(int*, int*, int*);
 extern "C" Struct_02057a6c* GetEffectManager_02057924(void);
 extern "C" int func_020ca4b4(const void* arg0, void* arg1, int arg2);
-extern "C" void func_02057a6c(Struct_02057a6c* arg0);
+extern "C" void DrawFixedViewEffects_02057a6c(Struct_02057a6c* effectManager);
 extern "C" void func_ov017_021a3af0(int arg0);
 
 extern const Vector3fix data_ov017_021d6420;
@@ -31,40 +31,40 @@ struct Struct_ov017_02195ecc {
     int unknown_36fc_;
 };
 
-// USA: func_ov017_02195ecc
-extern "C" ARM void func_ov017_02195ecc(Struct_ov017_02195ecc* arg0, unsigned int arg1) {
-    if (arg1 == 0) {
+// USA: DrawWithFixedView_ov017_02195ecc
+extern "C" ARM void DrawWithFixedView_ov017_02195ecc(Struct_ov017_02195ecc* resources, unsigned int drawFlags) {
+    if (drawFlags == 0) {
         return;
     }
 
-    Vector3fix var0 = g_nitro3DRenderConfig.eyeVector;
-    Vector3fix var1 = g_nitro3DRenderConfig.upVector;
-    Vector3fix var2 = g_nitro3DRenderConfig.targetVector;
-    Matrix4x4 var3 = g_nitro3DRenderConfig.projectionMatrix;
-    Vector3fix var4 = data_ov017_021d6420;
-    Vector3fix var5;
-    __clear(&var5, sizeof(var5));
-    Vector3fix var6 = data_ov017_021d642c;
+    Vector3fix savedEye = g_nitro3DRenderConfig.eyeVector;
+    Vector3fix savedUp = g_nitro3DRenderConfig.upVector;
+    Vector3fix savedTarget = g_nitro3DRenderConfig.targetVector;
+    Matrix4x4 savedProjection = g_nitro3DRenderConfig.projectionMatrix;
+    Vector3fix fixedEye = data_ov017_021d6420;
+    Vector3fix fixedTarget;
+    __clear(&fixedTarget, sizeof(fixedTarget));
+    Vector3fix fixedUp = data_ov017_021d642c;
 
     Mat4x4_WriteProjectionUnknown(0xe000, -0x22000, -0x20000, 0x20000, 0x1000, 0x190000, 0x1000,
                                   &g_nitro3DRenderConfig.projectionMatrix);
     g_nitro3DRenderConfig.flags &= ~((1 << RENDER_CONFIG_FLAG_4) | (1 << RENDER_CONFIG_FLAG_6));
-    func_ov017_02196048((int*)&var4, (int*)&var6, (int*)&var5);
+    SetRenderConfigView_ov017_02196048((int*)&fixedEye, (int*)&fixedUp, (int*)&fixedTarget);
     Nitro3DRenderConfig::SubmitToFifo();
     Nitro3D_FlushFifoQueue();
 
-    if (arg1 & 1) {
-        Struct_02057a6c* var7 = GetEffectManager_02057924();
-        if (TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
-            func_02057a6c(var7);
+    if (drawFlags & 1) {
+        Struct_02057a6c* effectManager = GetEffectManager_02057924();
+        if (TestFlags04((GameResources*)(resources->unknown_0_), 0x20) == 0) {
+            DrawFixedViewEffects_02057a6c(effectManager);
         }
     }
-    if (arg1 & 2) {
-        func_ov017_021a3af0(arg0->unknown_36fc_);
+    if (drawFlags & 2) {
+        func_ov017_021a3af0(resources->unknown_36fc_);
     }
 
-    func_ov017_02196048((int*)&var0, (int*)&var1, (int*)&var2);
-    func_020ca4b4(&var3, &g_nitro3DRenderConfig.projectionMatrix, sizeof(Matrix4x4));
+    SetRenderConfigView_ov017_02196048((int*)&savedEye, (int*)&savedUp, (int*)&savedTarget);
+    func_020ca4b4(&savedProjection, &g_nitro3DRenderConfig.projectionMatrix, sizeof(Matrix4x4));
     g_nitro3DRenderConfig.flags &= ~((1 << RENDER_CONFIG_FLAG_4) | (1 << RENDER_CONFIG_FLAG_6));
     Nitro3DRenderConfig::SubmitToFifo();
     Nitro3D_FlushFifoQueue();

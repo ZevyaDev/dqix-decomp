@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov017_021a4368(int arg0, void* arg1);
+extern "C" void CopyTaskToVRAM_ov017_021a4368(int queue, void* task);
 
-// USA: func_ov017_021a4358
-extern "C" ARM void func_ov017_021a4358(int arg0) {
-	func_ov017_021a4368(arg0, *(void**)arg0);
+// USA: CopyTaskQueueToVRAM_ov017_021a4358
+extern "C" ARM void CopyTaskQueueToVRAM_ov017_021a4358(int queue) {
+	CopyTaskToVRAM_ov017_021a4368(queue, *(void**)queue);
 }

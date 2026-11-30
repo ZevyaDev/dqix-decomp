@@ -544,7 +544,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 extern "C" void func_ov016_0218b5c0(int arg0, signed char arg1);
 extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(signed char memberIndex);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
-extern "C" void func_ov017_021a5ab0(void* arg0);
+extern "C" void RebuildFieldMenuMemberListWindows_ov017_021a5ab0(void* arg0);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int angle);
@@ -1134,7 +1134,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                         RequestPartyMemberPanelRedraw_ov017_0218b5f8(var17);
                         unsigned char* var22 = ((unsigned char*)GetGameResources());
                         if (IsTypeInQueue_02046b60((Queue_02038598_5*)(*(void**)(var22 + 0x34ec)), 0xc) != 0) {
-                            func_ov017_021a5ab0(*(void**)(var22 + 0x350c));
+                            RebuildFieldMenuMemberListWindows_ov017_021a5ab0(*(void**)(var22 + 0x350c));
                         }
                     }
                 }

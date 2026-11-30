@@ -12,7 +12,7 @@ extern "C" void func_020a1e54(int isPreviousReloaded);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_ov017_021a55b0(void* arg0);
 
-extern int data_ov017_021d83ac;
+extern int gFieldMenu_ov017_021d83ac;
 
 // USA: func_ov017_021a5974
 extern "C" ARM void func_ov017_021a5974(char* arg0) {
@@ -21,10 +21,10 @@ extern "C" ARM void func_ov017_021a5974(char* arg0) {
 #else
  enum {Enum_ov017_021a5974_14076=0x36fc};
 #endif
-    int var0 = data_ov017_021d83ac;
+    int var0 = gFieldMenu_ov017_021d83ac;
     if (var0 != 0) {
         DestroyFieldMenu_ov002_021556fc(var0);
-        data_ov017_021d83ac = 0;
+        gFieldMenu_ov017_021d83ac = 0;
     }
     int var1 = (int)GetGameResources();
     struct Queue_02038598_5* var2 = *(struct Queue_02038598_5**)(var1 + Enum_ov017_021a5974_14076);
