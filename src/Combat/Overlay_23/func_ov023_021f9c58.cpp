@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-struct Struct_ov011_02186cb8 {
+struct MenuGrid_ov011_02186cb8 {
 	char unknown_0_[0x44];
-	short unknown_44_;
+	short cancelScriptEntryId_44_;
 };
 
-// USA: func_ov023_021f9c58
-extern "C" ARM void func_ov023_021f9c58(Struct_ov011_02186cb8* arg0, unsigned short arg1) {
-	arg0->unknown_44_ = arg1;
+// USA: SetMenuGridCancelScriptEntry_ov023_021f9c58
+extern "C" ARM void SetMenuGridCancelScriptEntry_ov023_021f9c58(MenuGrid_ov011_02186cb8* grid, unsigned short entryId) {
+	grid->cancelScriptEntryId_44_ = entryId;
 }
