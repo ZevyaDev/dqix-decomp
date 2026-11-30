@@ -4,10 +4,7 @@
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWindowManager_0205d2bc*);
 struct BGLayer_02020cb8_5;
-#if defined(jpn)
-#define func_ov023_021ed44c func_ov023_021ed394
-#endif
-extern "C" void func_ov023_021ed44c(void*);
+extern "C" void RefreshAccoladeText_ov023_021ed44c(void*);
 
 // USA: CopyAccoladeDisplayToVRAM_ov023_021eb4f4
 extern "C" ARM void CopyAccoladeDisplayToVRAM_ov023_021eb4f4(char* display) {
@@ -22,5 +19,5 @@ extern "C" ARM void CopyAccoladeDisplayToVRAM_ov023_021eb4f4(char* display) {
 		updatedFlags &= ~0x200;
 		*(unsigned short*)(display + 0x400 + 0x38) = updatedFlags;
 	}
-	func_ov023_021ed44c(display);
+	RefreshAccoladeText_ov023_021ed44c(display);
 }

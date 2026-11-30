@@ -19,34 +19,34 @@ extern "C" void LoadToMainBGStandardPalette(int src, int dstOffset, unsigned int
 extern "C" int LoadToSubObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 extern "C" void LoadToSubBGStandardPalette(int src, int dstOffset, unsigned int size);
 
-// USA: func_020dc70c
-extern "C" ARM void func_020dc70c(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned short arg5, unsigned int arg6) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetPartyMemberByIndex(arg0);
-    if (var1 == NULL)
+// USA: LoadPartyMemberColor_020dc70c
+extern "C" ARM void LoadPartyMemberColor_020dc70c(int partyMemberIndex, int sourceColorIndex, int isSubScreen, int isObj, unsigned short paletteIndex, unsigned short colorIndex, unsigned int size) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member = gameState->GetPartyMemberByIndex(partyMemberIndex);
+    if (member == NULL)
         return;
-    int var2 = func_02053c6c((unsigned char*)var1);
-    if (var2 == 0)
+    int memberData = func_02053c6c((unsigned char*)member);
+    if (memberData == 0)
         return;
-    unsigned char var3 = *(unsigned char*)(var2 + 0x56a);
-    unsigned int var4 = (arg4 << 4) + arg5;
-    unsigned int var5 = arg6 + (var4 << 1);
-    if (var5 > 0x200)
+    unsigned char colorSet = *(unsigned char*)(memberData + 0x56a);
+    unsigned int colorSlot = (paletteIndex << 4) + colorIndex;
+    unsigned int endOffset = size + (colorSlot << 1);
+    if (endOffset > 0x200)
         return;
-    unsigned int var6 = var4 << 1;
-    int var7 = (int)GetPartyMemberColorPalettes_020a6084();
-    int var8 = var7 + (var3 << 5) + (arg1 << 1);
-    CleanInvalidateCacheRange((const void*)((void*)var8), arg6);
-    if (arg2 == 0) {
-        if (arg3 != 0)
-            LoadToMainObjStandardPalette(var8, var6, arg6);
+    unsigned int destinationOffset = colorSlot << 1;
+    int palettes = (int)GetPartyMemberColorPalettes_020a6084();
+    int source = palettes + (colorSet << 5) + (sourceColorIndex << 1);
+    CleanInvalidateCacheRange((const void*)((void*)source), size);
+    if (isSubScreen == 0) {
+        if (isObj != 0)
+            LoadToMainObjStandardPalette(source, destinationOffset, size);
         else
-            LoadToMainBGStandardPalette(var8, var6, arg6);
+            LoadToMainBGStandardPalette(source, destinationOffset, size);
     } else {
-        if (arg3 != 0)
-            LoadToSubObjStandardPalette(var8, var6, arg6);
+        if (isObj != 0)
+            LoadToSubObjStandardPalette(source, destinationOffset, size);
         else
-            LoadToSubBGStandardPalette(var8, var6, arg6);
+            LoadToSubBGStandardPalette(source, destinationOffset, size);
     }
     *(int*)((unsigned char*)GameState::GetInstance() + 0x5000 + Enum_020dc70c_3276) &= ~2;
 }

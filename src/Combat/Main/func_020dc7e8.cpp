@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void func_020dc70c(int, int, int, int, unsigned short, unsigned short, unsigned int);
+extern "C" void LoadPartyMemberColor_020dc70c(int, int, int, int, unsigned short, unsigned short, unsigned int);
 static inline int inline_020dc7e8(unsigned int arg0) { return arg0 >= 6; }
 // USA: LoadPartyMemberColors_020dc7e8
 extern "C" ARM void LoadPartyMemberColors_020dc7e8(unsigned int destination, int partyMemberIndex) {
@@ -24,9 +24,9 @@ extern "C" ARM void LoadPartyMemberColors_020dc7e8(unsigned int destination, int
     if (partyMemberIndex < 0) {
         signed char i = 0;
         while (i < 4) {
-            func_020dc70c(i, sourceColorIndex, isSubScreen, isObj, paletteIndex, colorIndex, size);
+            LoadPartyMemberColor_020dc70c(i, sourceColorIndex, isSubScreen, isObj, paletteIndex, colorIndex, size);
             paletteIndex++;
             i++;
         }
-    } else func_020dc70c(partyMemberIndex, sourceColorIndex, isSubScreen, isObj, paletteIndex, colorIndex, size);
+    } else LoadPartyMemberColor_020dc70c(partyMemberIndex, sourceColorIndex, isSubScreen, isObj, paletteIndex, colorIndex, size);
 }

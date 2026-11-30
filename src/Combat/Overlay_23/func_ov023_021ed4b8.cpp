@@ -26,86 +26,86 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov023_021ed4b8 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
 
-// USA: func_ov023_021ed4b8
-extern "C" ARM void func_ov023_021ed4b8(char* arg0) {
+// USA: OpenAccoladeAwardWindow_ov023_021ed4b8
+extern "C" ARM void OpenAccoladeAwardWindow_ov023_021ed4b8(char* accoladeDisplay) {
 #if defined(jpn)
  enum {Enum_ov023_021ed4b8_580=0x15c, Enum_ov023_021ed4b8_2400=0x800};
 #else
  enum {Enum_ov023_021ed4b8_580=0x244, Enum_ov023_021ed4b8_2400=0x960};
 #endif
-    unsigned char var0 = ((struct Struct_ov023_021ed4b8*)(arg0 + 0xc0))->unknown_0_0_;
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + 0xc4), var0, 3);
+    unsigned char isSubScreen = ((struct Struct_ov023_021ed4b8*)(accoladeDisplay + 0xc0))->unknown_0_0_;
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(accoladeDisplay + 0xc4), isSubScreen, 3);
 
-    *(unsigned short*)(arg0 + 0x164) = 0x1e;
+    *(unsigned short*)(accoladeDisplay + 0x164) = 0x1e;
 #if defined(jpn)
-    *(unsigned short*)(arg0 + 0x166) = 6;
+    *(unsigned short*)(accoladeDisplay + 0x166) = 6;
 #else
-    *(unsigned short*)(arg0 + 0x166) = 0x7;
+    *(unsigned short*)(accoladeDisplay + 0x166) = 0x7;
 #endif
 
-    *(unsigned short*)(arg0 + 0x168) = 0x1;
-    *(unsigned short*)(arg0 + 0x16a) = 0x9;
+    *(unsigned short*)(accoladeDisplay + 0x168) = 0x1;
+    *(unsigned short*)(accoladeDisplay + 0x16a) = 0x9;
 #if defined(jpn)
-    *(unsigned short*)(arg0 + 0x16c) = 0xa;
+    *(unsigned short*)(accoladeDisplay + 0x16c) = 0xa;
 #else
-    *(unsigned short*)(arg0 + 0x16c) = 0x7;
+    *(unsigned short*)(accoladeDisplay + 0x16c) = 0x7;
 #endif
 
-    *(unsigned short*)(arg0 + 0x16e) = 0xa;
-    *(unsigned short*)(arg0 + 0x170) = 0xc;
+    *(unsigned short*)(accoladeDisplay + 0x16e) = 0xa;
+    *(unsigned short*)(accoladeDisplay + 0x170) = 0xc;
 #if defined(jpn)
-    *(unsigned short*)(arg0 + 0x172) = 0x14;
+    *(unsigned short*)(accoladeDisplay + 0x172) = 0x14;
 #else
-    *(unsigned short*)(arg0 + 0x172) = 0xc;
+    *(unsigned short*)(accoladeDisplay + 0x172) = 0xc;
 #endif
 
-    *(unsigned char*)(arg0 + 0x17b) = 0xc;
-    *(unsigned char*)(arg0 + 0x175) = 2;
-    unsigned char var1 = 0;
-    *(unsigned char*)(arg0 + 0x179) = var1;
-    *(unsigned char*)(arg0 + 0x17a) = var1;
+    *(unsigned char*)(accoladeDisplay + 0x17b) = 0xc;
+    *(unsigned char*)(accoladeDisplay + 0x175) = 2;
+    unsigned char clearValue = 0;
+    *(unsigned char*)(accoladeDisplay + 0x179) = clearValue;
+    *(unsigned char*)(accoladeDisplay + 0x17a) = clearValue;
 
-    unsigned char var2 = *(unsigned char*)(arg0 + 0x28);
-    char* var3 = *(char**)(arg0 + 0x20);
-    char* var4 = var3 + var2 * Enum_ov023_021ed4b8_580;
+    unsigned char entryIndex = *(unsigned char*)(accoladeDisplay + 0x28);
+    char* entries = *(char**)(accoladeDisplay + 0x20);
+    char* entry = entries + entryIndex * Enum_ov023_021ed4b8_580;
 
-    memset(*(void**)(arg0 + 0x1c), var1, Enum_ov023_021ed4b8_2400);
+    memset(*(void**)(accoladeDisplay + 0x1c), clearValue, Enum_ov023_021ed4b8_2400);
 
 #if defined(jpn)
-    int var5 = ((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 4)))->GetString(0x64));
-    AppendText_02042058(*(char**)(arg0 + 0x1c), (char*)var5);
-    GameState* var6 = GameState::GetInstance();
+    int awardText = ((int)((StringList*)((struct Struct_0201099c_3*)(accoladeDisplay + 4)))->GetString(0x64));
+    AppendText_02042058(*(char**)(accoladeDisplay + 0x1c), (char*)awardText);
+    GameState* gameState = GameState::GetInstance();
 #else
-    GameState* var6 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
 #endif
 
-    int var7 = GetProtagonistObjectIndex_020100a8(var6);
-    GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var6, var7);
-    if (var8 == NULL) return;
+    int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
+    GameObject* protagonist = GetPartyMemberBaseByIndex_0200ff1c(gameState, protagonistIndex);
+    if (protagonist == NULL) return;
 
-    int var9 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380((void*)var9);
+    int messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380((void*)messageWindow);
 
 #if defined(jpn)
-    SetMessageString_02046574((struct Struct_02046574_2*)var9, 0, *(char**)((char*)var8 + 0x134));
-    SetMessageString_02046574((struct Struct_02046574_2*)var9, 1, var4 + 0xc);
+    SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, *(char**)((char*)protagonist + 0x134));
+    SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 1, entry + 0xc);
 
 #else
-    char var10[0xc];
-    int var11 = var8->obj3D_.unknown_4_;
-    InitPartyMemberNoun_020e4bf4(var10, var11);
+    char protagonistNoun[0xc];
+    int memberIndex = protagonist->obj3D_.unknown_4_;
+    InitPartyMemberNoun_020e4bf4(protagonistNoun, memberIndex);
 
-    *(void**)((char*)var9 + 0x0) = var10;
-    SetMessageString_02046574((struct Struct_02046574_2*)var9, 1, var4 + 0xc);
+    *(void**)((char*)messageWindow + 0x0) = protagonistNoun;
+    SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 1, entry + 0xc);
 
-    int var12 = ((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0x4)))->GetString(0x64));
-    func_02046608(var9, 1, (void*)(long)var12, *(void**)(arg0 + 0x1c), 0xe3, 0, 1);
+    int awardText = ((int)((StringList*)((struct Struct_0201099c_3*)(accoladeDisplay + 0x4)))->GetString(0x64));
+    func_02046608(messageWindow, 1, (void*)(long)awardText, *(void**)(accoladeDisplay + 0x1c), 0xe3, 0, 1);
 
 #endif
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + 0xc4, *(void**)(arg0 + 0x1c), 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304(accoladeDisplay + 0xc4, *(void**)(accoladeDisplay + 0x1c), 0, 0, 0, 0, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + 0xc4, *(void**)(arg0 + 0x1c), 0, 0, 0, 0, 0, 1);
+    OpenTextWindow_0205d304(accoladeDisplay + 0xc4, *(void**)(accoladeDisplay + 0x1c), 0, 0, 0, 0, 0, 1);
 #endif
 
 }

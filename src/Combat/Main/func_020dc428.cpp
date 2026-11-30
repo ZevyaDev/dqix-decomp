@@ -20,32 +20,32 @@ struct Struct_020dc428_2 {
 };
 
 struct Struct_020dc428_3 {
-    signed char unknown_0_;
-    signed char unknown_1_[7];
+    signed char memberCount_0_;
+    signed char memberIndices_1_[7];
 };
 
-// USA: func_020dc428
-extern "C" ARM int func_020dc428(void) {
-    struct Struct_020dc428_3 var0;
-    GetExistingPartyOrder_020dc4d0(var0.unknown_1_, &var0.unknown_0_);
+// USA: CountNonCompanionPartyMembers_020dc428
+extern "C" ARM int CountNonCompanionPartyMembers_020dc428(void) {
+    struct Struct_020dc428_3 partyOrder;
+    GetExistingPartyOrder_020dc4d0(partyOrder.memberIndices_1_, &partyOrder.memberCount_0_);
 
-    signed char var1 = 0;
-    GameState* var2 = GameState::GetInstance();
-    for (int var3 = 0; var3 < var0.unknown_0_; var3++) {
-        GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, var0.unknown_1_[var3]);
-        if (var4 != 0) {
-            int var5;
-            struct Struct_020dc428* var6 = ((struct Struct_020dc428_2*)var4)->unknown_150_;
-            if (var6 != 0) {
-                var5 = var6->unknown_56b_0_ != 0;
+    signed char companionCount = 0;
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < partyOrder.memberCount_0_; i++) {
+        GameObject* memberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder.memberIndices_1_[i]);
+        if (memberBase != 0) {
+            int isCompanion;
+            struct Struct_020dc428* memberData = ((struct Struct_020dc428_2*)memberBase)->unknown_150_;
+            if (memberData != 0) {
+                isCompanion = memberData->unknown_56b_0_ != 0;
             } else {
-                var5 = 0;
+                isCompanion = 0;
             }
-            if (var5) {
-                var1 = (signed char)(var1 + 1);
+            if (isCompanion) {
+                companionCount = (signed char)(companionCount + 1);
             }
         }
     }
-    var0.unknown_0_ = var0.unknown_0_ - var1;
-    return var0.unknown_0_;
+    partyOrder.memberCount_0_ = partyOrder.memberCount_0_ - companionCount;
+    return partyOrder.memberCount_0_;
 }

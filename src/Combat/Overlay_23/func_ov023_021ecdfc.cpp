@@ -21,16 +21,16 @@ struct Struct_ov023_021ecdfc {
     short unknown_446_;
 };
 
-// USA: func_ov023_021ecdfc
-extern "C" ARM void func_ov023_021ecdfc(struct Struct_ov023_021ecdfc* arg0) {
-    if ((arg0->unknown_438_ & 0x40) != 0 || (arg0->unknown_438_ & 0x200) != 0) {
-        ((BGLayer*)((struct BGLayer_0204b010*)&arg0->unknown_64_))->PrepareIndexBuffer((void*)(NULL));
+// USA: DrawAccoladeBanner_ov023_021ecdfc
+extern "C" ARM void DrawAccoladeBanner_ov023_021ecdfc(struct Struct_ov023_021ecdfc* accoladeDisplay) {
+    if ((accoladeDisplay->unknown_438_ & 0x40) != 0 || (accoladeDisplay->unknown_438_ & 0x200) != 0) {
+        ((BGLayer*)((struct BGLayer_0204b010*)&accoladeDisplay->unknown_64_))->PrepareIndexBuffer((void*)(NULL));
 
-        short var0 = arg0->unknown1_43e_;
-        short var1 = arg0->unknown_442_ + var0;
-        short var2 = arg0->unknown_446_ - var0;
-        ((BGLayer*)((struct BGLayer_0204b8d0*)&arg0->unknown_64_))->BlitSpriteByIndex(arg0->unknown_43d_, 0, var0, arg0->unknown_440_, var1, arg0->unknown_444_, var2, 0xffff);
+        short sourceTileY = accoladeDisplay->unknown1_43e_;
+        short destTileY = accoladeDisplay->unknown_442_ + sourceTileY;
+        short height = accoladeDisplay->unknown_446_ - sourceTileY;
+        ((BGLayer*)((struct BGLayer_0204b8d0*)&accoladeDisplay->unknown_64_))->BlitSpriteByIndex(accoladeDisplay->unknown_43d_, 0, sourceTileY, accoladeDisplay->unknown_440_, destTileY, accoladeDisplay->unknown_444_, height, 0xffff);
 
-        ((BGLayer*)(&arg0->unknown_64_))->CleanIndexBufferCache((const void*)(NULL));
+        ((BGLayer*)(&accoladeDisplay->unknown_64_))->CleanIndexBufferCache((const void*)(NULL));
     }
 }

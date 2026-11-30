@@ -25,30 +25,30 @@ struct Struct_ov023_021ecf78_2 {
     short unknown_448_;
 };
 
-// USA: func_ov023_021ecf78
-extern "C" ARM void func_ov023_021ecf78(struct Struct_ov023_021ecf78_2* arg0) {
-    if ((arg0->unknown_438_ & 0x80) == 0) {
+// USA: DrawAccoladeSweep_ov023_021ecf78
+extern "C" ARM void DrawAccoladeSweep_ov023_021ecf78(struct Struct_ov023_021ecf78_2* accoladeDisplay) {
+    if ((accoladeDisplay->unknown_438_ & 0x80) == 0) {
         return;
     }
 
-    GameState* var0 = GameState::GetInstance();
-    ((OBJSpriteSet::List*)(arg0->unknown_42c_))->SetSpriteOBJIndex(0, 0x40);
-    ((OBJSpriteSet::List*)(arg0->unknown_42c_))->PlaySpriteAnimation(0);
+    GameState* gameState = GameState::GetInstance();
+    ((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->SetSpriteOBJIndex(0, 0x40);
+    ((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->PlaySpriteAnimation(0);
 
-    struct Struct_ov023_021ecf78* var1 = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(arg0->unknown_42c_))->GetSprite(0));
-    if (var1 != NULL) {
-        var1->unknown_15_ |= 8;
+    struct Struct_ov023_021ecf78* sprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->GetSprite(0));
+    if (sprite != NULL) {
+        sprite->unknown_15_ |= 8;
     }
 
-    unsigned int var2 = var0->GetTickCount();
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)arg0->unknown_42c_))->UpdateAll(var2);
+    unsigned int tickCount = gameState->GetTickCount();
+    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)accoladeDisplay->unknown_42c_))->UpdateAll(tickCount);
 
-    short var3 = arg0->unknown_448_;
-    struct Struct_ov023_021ecf78* var4 = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(arg0->unknown_42c_))->GetSprite(0));
-    if (var4 != NULL) {
-        var4->unknown_4_ = var3;
-        var4->unknown_6_ = 0x24;
+    short sweepX = accoladeDisplay->unknown_448_;
+    struct Struct_ov023_021ecf78* sweepSprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->GetSprite(0));
+    if (sweepSprite != NULL) {
+        sweepSprite->unknown_4_ = sweepX;
+        sweepSprite->unknown_6_ = 0x24;
     }
 
-    ((OBJSpriteSet*)(arg0->unknown_424_))->DrawAll();
+    ((OBJSpriteSet*)(accoladeDisplay->unknown_424_))->DrawAll();
 }
