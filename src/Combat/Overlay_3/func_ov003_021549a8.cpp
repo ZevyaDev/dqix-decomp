@@ -94,7 +94,7 @@ extern "C" ARM void func_ov003_021549a8(Struct_ov003_021549a8_2* arg0) {
         ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)var2);
         FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)var2);
         CopyMenuLayoutBGScreenDataToVRAM_0207fd88((struct MenuLayout_0207fd88*)var2);
-        func_0207f8bc(var2);
+        CancelMenuLayout_0207f8bc(var2);
     }
 
     if (arg0->unknown_c_ != NULL) {

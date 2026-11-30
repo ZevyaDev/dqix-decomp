@@ -4,22 +4,22 @@
 
 struct BackgroundLoader;
 
-// USA: func_0207f8bc
-extern "C" ARM void func_0207f8bc(MenuLayout_0207f7f0 *arg0) {
-	if (arg0->unknown_1c_ >= 0) {
-		BackgroundLoader *var0 = BackgroundLoader::GetInstance();
-		var0->RemoveTask(arg0->unknown_1c_);
+// USA: CancelMenuLayout_0207f8bc
+extern "C" ARM void CancelMenuLayout_0207f8bc(MenuLayout_0207f7f0 *menuLayout) {
+	if (menuLayout->pacLoadTaskId_1c_ >= 0) {
+		BackgroundLoader *loader = BackgroundLoader::GetInstance();
+		loader->RemoveTask(menuLayout->pacLoadTaskId_1c_);
 	}
 
 #if !defined(jpn)
-	for (int var1 = 0; var1 < 3; var1++) {
-		BackgroundLoader *var2 = BackgroundLoader::GetInstance();
-		int var3 = arg0->unknown_20_[var1];
-		if (var3 >= 0) {
-			var2->RemoveTask(var3);
+	for (int i = 0; i < 3; i++) {
+		BackgroundLoader *loader = BackgroundLoader::GetInstance();
+		int taskId = menuLayout->loadTaskIds_20_[i];
+		if (taskId >= 0) {
+			loader->RemoveTask(taskId);
 		}
 	}
 #endif
 
-	ResetMenuLayout_0207f84c(arg0);
+	ResetMenuLayout_0207f84c(menuLayout);
 }
