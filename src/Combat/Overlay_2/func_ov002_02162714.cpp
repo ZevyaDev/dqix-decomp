@@ -29,7 +29,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, i
 extern "C" int CountItemsInHolder_ov002_02157108(void *menu, int holder);
 extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
-extern "C" void func_020d7978(char *arg0);
+extern "C" void OpenTreasureMapMenu_020d7978(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenItemCategoryWindow_ov002_0215c474(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateItemCategoryWindow_ov002_02162714(char *menu) {
                     *(int *) (menu + RG(0x1bbc, 0x1a84))   = 3;
                     break;
                 case 2:
-                    func_020d7978(menu);
+                    OpenTreasureMapMenu_020d7978(menu);
                     *(int *) (menu + RG(0x1bb8, 0x1a80)) = RG(0x2b, 0x2e);
                     *(int *) (menu + RG(0x1bc0, 0x1a88)) = 0;
                     break;
