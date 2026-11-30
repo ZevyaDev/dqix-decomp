@@ -58,7 +58,7 @@ extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void func_02053f58(Struct_020236dc_7*, int*, int*);
 extern "C" unsigned char func_02053f74(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" int func_02039874(void*);
+extern "C" int GetFollowLineIndex_02039874(void*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int func_02021394(Struct_02021394_2*, int, int, short*, short*);
 #if defined(jpn)
@@ -124,9 +124,9 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
         var13->unknown_d_ = var9->obj3D_.unknown_4_ + 4;
         GameObject* var15 = var0->GetPartyMemberByIndex(var8);
         GameObject* var16 = GetCompanionByIndex_0200ff58(var0, var8);
-        if (var15 && (var9->obj3D_.unknown_4_ == 0 || var16)) var13->unknown_e_ = func_02039874(var15) + 0x58;
+        if (var15 && (var9->obj3D_.unknown_4_ == 0 || var16)) var13->unknown_e_ = GetFollowLineIndex_02039874(var15) + 0x58;
         else var13->unknown_e_ = var9->obj3D_.unknown_4_ + 0x5b;
-        if (var15) var13->unknown_13_ = func_02039874(var15);
+        if (var15) var13->unknown_13_ = GetFollowLineIndex_02039874(var15);
         if (var9->unknown_ac_.unknown_84_->unknown_0_ & 1) {
             var13->unknown_c_ = 6;
             var13->unknown_d_ = 6;

@@ -122,7 +122,7 @@ extern "C" void func_02037d88(GameObject* arg0);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void StopGesture_020531f0(GameObject* gameObject);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
-extern "C" int func_02039874(void* arg0);
+extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" void FacePositionInstantly_020338d4(struct Struct_020338d4* object, struct Struct_ov009_0218aa28* targetPosition);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 extern "C" void func_020338b0(unsigned char* arg0, int arg1);
@@ -253,7 +253,7 @@ extern "C" ARM void func_020e3f1c(struct Struct_020e3f1c_4* arg0) {
         for (int var17 = 0; var17 < var16->unknown_f7c_; var17++) {
             struct Struct_020e3f1c_8* var18 = (struct Struct_020e3f1c_8*)var1->GetPartyMemberByIndex(var16->unknown_f78_[var17]);
             if (var18 != NULL) {
-                if (func_02039874(var18) > 0) {
+                if (GetFollowLineIndex_02039874(var18) > 0) {
                     ((GameObject*)var18)->obj3D_.SetInheritedAlpha(0);
                 }
                 var18->unknown_44_.unknown_0_ = var15.unknown_0_;

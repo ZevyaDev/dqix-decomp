@@ -70,7 +70,7 @@ extern "C" int IsControlRequested_02039828(void* object);
 extern "C" int func_02010038(GameState* arg0, unsigned char* arg1);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
-extern "C" int func_02039874(void* arg0);
+extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void func_020340f4(unsigned char* arg0);
 extern "C" void SetFollowedObjectIndex_02039858(unsigned char*, int);
@@ -236,8 +236,8 @@ extern "C" ARM void func_ov017_02190884(int arg0, int* arg1, int* arg2, int arg3
     for (int var41 = 0; var41 < *arg2; var41++) {
         GameObject* var42 = var0->GetPartyMemberByIndex(arg1[var41]);
         if (var42 != NULL) {
-            var39[func_02039874(var42)] = var42->obj3D_.position_;
-            var40[func_02039874(var42)] = var42->obj3D_.rotation_.y;
+            var39[GetFollowLineIndex_02039874(var42)] = var42->obj3D_.position_;
+            var40[GetFollowLineIndex_02039874(var42)] = var42->obj3D_.rotation_.y;
         }
     }
 

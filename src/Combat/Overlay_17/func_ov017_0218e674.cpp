@@ -30,7 +30,7 @@ extern "C" void func_ov017_0218e210(int arg0, int arg1);
 extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
-extern "C" int func_02039874(void* arg0);
+extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" void func_ov017_02193428(void* arg0, void* arg1);
 extern "C" void func_02052ae8(struct Struct_02037d88_11* arg0);
 extern "C" Object3D* func_ov017_021bdbc0(unsigned char* arg0);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov017_0218e674(unsigned char* arg0) {
             var2[var8] = 1;
             func_02037d88(var9);
             func_ov017_02193428(var9, NULL);
-        } else if (func_02039874(var9) != 0) {
+        } else if (GetFollowLineIndex_02039874(var9) != 0) {
             func_02037d88(var9);
         } else {
             func_02052ae8((struct Struct_02037d88_11*)var9);

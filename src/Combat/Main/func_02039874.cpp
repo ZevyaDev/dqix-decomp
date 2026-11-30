@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02039874
-extern "C" ARM int func_02039874(void* arg0) {
+// USA: GetFollowLineIndex_02039874
+extern "C" ARM int GetFollowLineIndex_02039874(void* object) {
 #if defined(jpn)
-    return *(signed char*)((char*)arg0 + 0x1bd);
+    return *(signed char*)((char*)object + 0x1bd);
 #else
-    return *(signed char*)((char*)arg0 + 0x1c9);
+    return *(signed char*)((char*)object + 0x1c9);
 #endif
 }
