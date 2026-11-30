@@ -4,11 +4,11 @@ struct MenuLayoutTextEntry_0207f6ac;
 struct MenuLayoutTextEntryList_0207f524;
 extern "C" struct MenuLayoutTextEntry_0207f6ac* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524*, int);
 
-// USA: func_02080828
-extern "C" ARM void func_02080828(void* arg0, int arg1, short* arg2, short* arg3) {
-    struct MenuLayoutTextEntry_0207f6ac* var0 = FindMenuLayoutTextEntry_0207f6ac((struct MenuLayoutTextEntryList_0207f524*)((char*)arg0 + 0x4), arg1);
-    if (var0 != NULL) {
-        *arg2 = *(short*)((char*)var0 + 0x6);
-        *arg3 = *(short*)((char*)var0 + 0x8);
+// USA: GetMenuLayoutTextOffset_02080828
+extern "C" ARM void GetMenuLayoutTextOffset_02080828(void* menuLayout, int textId, short* outX, short* outY) {
+    struct MenuLayoutTextEntry_0207f6ac* textEntry = FindMenuLayoutTextEntry_0207f6ac((struct MenuLayoutTextEntryList_0207f524*)((char*)menuLayout + 0x4), textId);
+    if (textEntry != NULL) {
+        *outX = *(short*)((char*)textEntry + 0x6);
+        *outY = *(short*)((char*)textEntry + 0x8);
     }
 }

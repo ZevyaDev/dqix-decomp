@@ -33,16 +33,16 @@ extern "C" void func_020806c4(void*, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8*, int, int);
-extern "C" void func_02080828(void*, int, short*, short*);
+extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
 extern "C" void func_020808c8(void*, int, short*, short*);
-extern "C" void func_02080854(void*, int, int, int);
+extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void func_02080fe0(void*, int, int);
 struct MenuLayout_02080cc0;
 extern "C" void SetMenuLayoutTextColor_02080cc0(MenuLayout_02080cc0*, int, int);
-extern "C" void func_020807c4(void*, int, short*, short*);
-extern "C" void func_02080878(void*, int, short*, short*);
-extern "C" void func_020807fc(void*, int, int, int);
-extern "C" void func_020808a4(void*, int, int, int);
+extern "C" void GetMenuLayoutWindowPosition_020807c4(void*, int, short*, short*);
+extern "C" void GetMenuLayoutWindowSize_02080878(void*, int, short*, short*);
+extern "C" void SetMenuLayoutWindowPosition_020807fc(void*, int, int, int);
+extern "C" void SetMenuLayoutWindowSize_020808a4(void*, int, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
 
 // USA: func_ov003_02158480
@@ -94,12 +94,12 @@ extern "C" ARM void func_ov003_02158480(Struct_ov003_02158334_3* arg0) {
                     }
 
                     short var16, var17, var18, var19;
-                    func_02080828(var0, var1, &var16, &var17);
+                    GetMenuLayoutTextOffset_02080828(var0, var1, &var16, &var17);
                     func_020808c8(var0, var1, &var18, &var19);
 #if defined(jpn)
-                    func_02080854(var0, var4, (short)(var16 + var18 + 1), (short)(var17 + 2));
+                    SetMenuLayoutTextOffset_02080854(var0, var4, (short)(var16 + var18 + 1), (short)(var17 + 2));
 #else
-                    func_02080854(var0, var4, (short)(var16 + var18 + 1), var17);
+                    SetMenuLayoutTextOffset_02080854(var0, var4, (short)(var16 + var18 + 1), var17);
 #endif
                     ShowMenuLayoutText_02080b40(var0, var4);
                     func_02080fe0(var0, var4, var14);
@@ -115,12 +115,12 @@ extern "C" ARM void func_ov003_02158480(Struct_ov003_02158334_3* arg0) {
 
     if (var6 > 0) {
         short var20, var21, var22, var23;
-        func_020807c4(var0, var6, &var20, &var21);
-        func_02080878(var0, var6, &var22, &var23);
-        func_020807fc(var0, 6, var20, var21);
-        func_020808a4(var0, 6, var22, var23);
-        func_020807c4(var0, 6, &var20, &var21);
-        func_02080878(var0, 6, &var22, &var23);
+        GetMenuLayoutWindowPosition_020807c4(var0, var6, &var20, &var21);
+        GetMenuLayoutWindowSize_02080878(var0, var6, &var22, &var23);
+        SetMenuLayoutWindowPosition_020807fc(var0, 6, var20, var21);
+        SetMenuLayoutWindowSize_020808a4(var0, 6, var22, var23);
+        GetMenuLayoutWindowPosition_020807c4(var0, 6, &var20, &var21);
+        GetMenuLayoutWindowSize_02080878(var0, 6, &var22, &var23);
     }
     OpenMenuLayoutWindow_020813ec(var0, 6);
 }

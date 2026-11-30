@@ -18,8 +18,8 @@ extern "C" void SetMenuLayoutTextStringId_0208103c(void* menuLayout, int textId,
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
 extern "C" char* FindMenuLayoutTextStringIdString_02081010(void* menuLayout, int textId);
 extern "C" int func_020420e8(const char* arg0, int arg1);
-extern "C" void func_02080828(void* arg0, int arg1, short* arg2, short* arg3);
-extern "C" void func_02080854(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void GetMenuLayoutTextOffset_02080828(void* menuLayout, int textId, short* outX, short* outY);
+extern "C" void SetMenuLayoutTextOffset_02080854(void* menuLayout, int textId, int x, int y);
 extern "C" int HideMenuLayoutText_02080b2c(void* menuLayout, int textId);
 extern "C" int ShowMenuLayoutText_02080b40(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
@@ -52,19 +52,19 @@ extern "C" ARM void func_ov003_02167e28(struct Struct_ov003_02167e28* arg0, char
 #endif
     short var2;
     short var3;
-    func_02080828(var0, 2, &var2, &var3);
+    GetMenuLayoutTextOffset_02080828(var0, 2, &var2, &var3);
     var2 = 0x40;
     var2 -= var1 >> 1;
-    func_02080854(var0, 2, var2, var3);
+    SetMenuLayoutTextOffset_02080854(var0, 2, var2, var3);
     HideMenuLayoutText_02080b2c(var0, 0x2c);
     if (arg4 == 0) {
         return;
     }
     ShowMenuLayoutText_02080b40(var0, 0x2c);
 #if defined(jpn)
-    func_02080854(var0, 0x2c, (short)(var2 + var1 + 1), (short)(var3 + 2));
+    SetMenuLayoutTextOffset_02080854(var0, 0x2c, (short)(var2 + var1 + 1), (short)(var3 + 2));
 #else
-    func_02080854(var0, 0x2c, (short)(var2 + var1 + 1), var3);
+    SetMenuLayoutTextOffset_02080854(var0, 0x2c, (short)(var2 + var1 + 1), var3);
 #endif
     SetMenuLayoutTextStringId_0208103c(var0, 0x2c, (short)(arg4 + 0x1c));
     int var4 = 5;

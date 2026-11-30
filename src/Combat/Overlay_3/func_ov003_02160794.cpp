@@ -10,8 +10,8 @@ enum { Enum_ov003_02160794_804 = 0x324 };
 
 extern short data_ov003_0217f420[3];
 
-extern "C" void func_02080828(void* arg0, int arg1, short* arg2, short* arg3);
-extern "C" void func_02080854(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void GetMenuLayoutTextOffset_02080828(void* menuLayout, int textId, short* outX, short* outY);
+extern "C" void SetMenuLayoutTextOffset_02080854(void* menuLayout, int textId, int x, int y);
 
 struct Struct_020809a0;
 extern "C" ARM void func_020809a0(struct Struct_020809a0* arg0, int arg1, short arg2, short arg3);
@@ -35,8 +35,8 @@ extern "C" ARM void func_ov003_02160794(void* arg0) {
         }
         for (int var6 = 0; var6 < 4; var6++) {
             short var7, var8;
-            func_02080828(var1, var4, &var7, &var8);
-            func_02080854(var1, var4, var7, var8);
+            GetMenuLayoutTextOffset_02080828(var1, var4, &var7, &var8);
+            SetMenuLayoutTextOffset_02080854(var1, var4, var7, var8);
             func_020809a0((struct Struct_020809a0*)var1, var4, 0xd0, 0xa);
             var4 = (short)(var4 + 1);
         }
