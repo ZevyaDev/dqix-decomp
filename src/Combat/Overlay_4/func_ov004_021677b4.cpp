@@ -11,13 +11,13 @@ enum { Enum_ov004_021677b4_19 = 18 };
 enum { Enum_ov004_021677b4_19 = 19 };
 #endif
 
-struct Struct_ov004_0216ffac { unsigned int unknown_0_[Enum_ov004_021677b4_19]; };
-extern struct Struct_ov004_0216ffac data_ov004_0216ffac;
+struct QuestListMenuCallbacks_ov004_0216ffac { unsigned int unknown_0_[Enum_ov004_021677b4_19]; };
+extern struct QuestListMenuCallbacks_ov004_0216ffac data_ov004_0216ffac;
 
-// USA: func_ov004_021677b4
-extern "C" ARM void func_ov004_021677b4(SafeAllocator* arg0, void* arg1) {
-	struct Struct_ov004_0216ffac var0 = data_ov004_0216ffac;
-	void* var1 = arg0->Allocate(sizeof(Struct_ov004_0216ffac));
-	memcpy(var1, &var0, sizeof(Struct_ov004_0216ffac));
-	SetMenuCallbacks_ov011_02184a24(arg1, var1, Enum_ov004_021677b4_19);
+// USA: SetupQuestListMenu_ov004_021677b4
+extern "C" ARM void SetupQuestListMenu_ov004_021677b4(SafeAllocator* allocator, void* menu) {
+	struct QuestListMenuCallbacks_ov004_0216ffac callbackTemplate = data_ov004_0216ffac;
+	void* callbacks = allocator->Allocate(sizeof(QuestListMenuCallbacks_ov004_0216ffac));
+	memcpy(callbacks, &callbackTemplate, sizeof(QuestListMenuCallbacks_ov004_0216ffac));
+	SetMenuCallbacks_ov011_02184a24(menu, callbacks, Enum_ov004_021677b4_19);
 }

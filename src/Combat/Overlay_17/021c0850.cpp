@@ -173,10 +173,10 @@ struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_ov017_021c07d0(void* arg0);
-extern "C" int func_ov004_0215502c(SafeAllocator* arg0, int arg1);
-extern "C" int func_ov004_021560b0(SafeAllocator* arg0, int arg1);
-extern "C" int func_ov004_02156dc8(SafeAllocator* arg0, int arg1);
-extern "C" int func_ov004_021677b4(SafeAllocator* arg0, void* arg1);
+extern "C" int SetupWardrobeMenu_ov004_0215502c(SafeAllocator* allocator, int menu);
+extern "C" int SetupItemListMenu_ov004_021560b0(SafeAllocator* allocator, int menu);
+extern "C" int SetupAccoladesMenu_ov004_02156dc8(SafeAllocator* allocator, int menu);
+extern "C" int SetupQuestListMenu_ov004_021677b4(SafeAllocator* allocator, void* menu);
 extern "C" int func_ov004_0216aa70(SafeAllocator* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -404,10 +404,10 @@ extern "C" ARM void func_ov017_021c0850(Struct_ov017_021c0850_2* arg0) {
             PrependToQueue_020469f8(var17, var18);
             return;
         case 2:
-            func_ov017_021c0580(arg0, 1, data_ov017_021d7f00, (void*)func_ov004_0215502c);
+            func_ov017_021c0580(arg0, 1, data_ov017_021d7f00, (void*)SetupWardrobeMenu_ov004_0215502c);
             return;
         case 3:
-            func_ov017_021c0580(arg0, 2, data_ov017_021d7f07, (void*)func_ov004_021560b0);
+            func_ov017_021c0580(arg0, 2, data_ov017_021d7f07, (void*)SetupItemListMenu_ov004_021560b0);
             return;
         case 4:
             func_ov017_021c0820((Struct_ov017_021c0580*)arg0);
@@ -418,10 +418,10 @@ extern "C" ARM void func_ov017_021c0850(Struct_ov017_021c0850_2* arg0) {
             PrependToQueue_020469f8(var17, var18);
             return;
         case 5:
-            func_ov017_021c0580(arg0, 4, data_ov017_021d7f12, (void*)func_ov004_02156dc8);
+            func_ov017_021c0580(arg0, 4, data_ov017_021d7f12, (void*)SetupAccoladesMenu_ov004_02156dc8);
             return;
         case 6:
-            func_ov017_021c0580(arg0, 5, data_ov017_021d7f19, (void*)func_ov004_021677b4);
+            func_ov017_021c0580(arg0, 5, data_ov017_021d7f19, (void*)SetupQuestListMenu_ov004_021677b4);
             return;
         case 7:
             func_ov017_021c0580(arg0, 6, data_ov017_021d7f22, (void*)func_ov004_0216aa70);

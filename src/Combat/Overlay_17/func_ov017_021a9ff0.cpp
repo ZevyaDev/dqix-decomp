@@ -19,7 +19,7 @@ extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 void SetBrightness(GameResources* resources, int brightness, int frames);
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc* subScreenDisplay, int isHeld);
-extern "C" void func_ov004_02165df4(SafeAllocator* arg0, void* arg1);
+extern "C" void SetupTreasureMapMenu_ov004_02165df4(SafeAllocator* allocator, void* menu);
 extern char data_ov017_021d7831;
 
 // USA: func_ov017_021a9ff0
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021a9ff0(int arg0) {
     var2 = *(void**)((char*)var0 + Enum_ov017_021a9ff0_14076);
     ResetMenuTask_ov017_021b2174(var3);
     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var3, &data_ov017_021d7831);
-    SetMenuTaskSetupFunction_ov017_021b2bd0(var3, (int)func_ov004_02165df4, OVERLAY_ID(4));
+    SetMenuTaskSetupFunction_ov017_021b2bd0(var3, (int)SetupTreasureMapMenu_ov004_02165df4, OVERLAY_ID(4));
     if (arg0) {
         PrependToQueue_020469f8((Queue_020469f8*)var2, (QueueNode_020469f8_2*)var3);
     } else {

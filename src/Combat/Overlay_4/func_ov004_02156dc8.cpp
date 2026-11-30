@@ -9,16 +9,16 @@ enum { Enum_ov004_02156dc8_8 = 7 };
 enum { Enum_ov004_02156dc8_8 = 8 };
 #endif
 
-struct Struct_ov004_0216faec { unsigned int unknown_0_[Enum_ov004_02156dc8_8]; };
+struct AccoladesMenuCallbacks_ov004_0216faec { unsigned int unknown_0_[Enum_ov004_02156dc8_8]; };
 
-extern Struct_ov004_0216faec data_ov004_0216faec;
+extern AccoladesMenuCallbacks_ov004_0216faec data_ov004_0216faec;
 
 extern "C" int SetMenuCallbacks_ov011_02184a24(int, void*, int);
 
-// USA: func_ov004_02156dc8
-extern "C" ARM int func_ov004_02156dc8(SafeAllocator* arg0, int arg1) {
-    Struct_ov004_0216faec var0 = data_ov004_0216faec;
-    void* var1 = arg0->Allocate(sizeof(Struct_ov004_0216faec));
-    memcpy(var1, &var0, sizeof(Struct_ov004_0216faec));
-    return SetMenuCallbacks_ov011_02184a24(arg1, var1, Enum_ov004_02156dc8_8);
+// USA: SetupAccoladesMenu_ov004_02156dc8
+extern "C" ARM int SetupAccoladesMenu_ov004_02156dc8(SafeAllocator* allocator, int menu) {
+    AccoladesMenuCallbacks_ov004_0216faec callbackTemplate = data_ov004_0216faec;
+    void* callbacks = allocator->Allocate(sizeof(AccoladesMenuCallbacks_ov004_0216faec));
+    memcpy(callbacks, &callbackTemplate, sizeof(AccoladesMenuCallbacks_ov004_0216faec));
+    return SetMenuCallbacks_ov011_02184a24(menu, callbacks, Enum_ov004_02156dc8_8);
 }

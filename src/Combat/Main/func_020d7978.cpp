@@ -13,7 +13,7 @@ extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_ov004_02165df4(SafeAllocator* arg0, void* arg1);
+extern "C" void SetupTreasureMapMenu_ov004_02165df4(SafeAllocator* allocator, void* menu);
 extern char gSoundEffectManager_02108760;
 extern char data_020f2334;
 
@@ -26,6 +26,6 @@ extern "C" ARM void func_020d7978() {
     var1 = static_cast<Queue_0201bdac_2*>(var0->unknown_ptr_array_36fc[0]);
     ResetMenuTask_ov017_021b2174(var2);
     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var2, &data_020f2334);
-    SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)func_ov004_02165df4, OVERLAY_ID(4));
+    SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)SetupTreasureMapMenu_ov004_02165df4, OVERLAY_ID(4));
     AppendToQueue_020469b4(var1, (QueueNode_0201bdac*)var2);
 }
