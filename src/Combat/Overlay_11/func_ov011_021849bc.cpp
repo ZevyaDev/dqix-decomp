@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-struct Struct_ov011_021849bc { char unknown_0_[0x114]; int unknown_114_; };
+struct Menu_ov011_021849bc { char unknown_0_[0x114]; int fieldUnloadFlags_114_; };
 
-// USA: func_ov011_021849bc
-extern "C" ARM int func_ov011_021849bc(struct Struct_ov011_021849bc* arg0, int arg1) {
-    return arg0->unknown_114_ & arg1;
+// USA: TestMenuFieldUnloadFlags_ov011_021849bc
+extern "C" ARM int TestMenuFieldUnloadFlags_ov011_021849bc(struct Menu_ov011_021849bc* menu, int flags) {
+    return menu->fieldUnloadFlags_114_ & flags;
 }
