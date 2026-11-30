@@ -75,18 +75,18 @@ extern "C" ARM int FinishZoneAMBLLoad_02014108(Zone3D* zone) {
                 const void* entryData = narc.GetFileByIndex(fileIndex);
                 if (pass == 0) {
                     if (strcmp(&data_020ef13e, extension) == 0) {
-                        func_0201445c(zone, entryData, entrySize, filePath);
+                        LoadZoneTextureSet_0201445c(zone, entryData, entrySize, filePath);
                     }
                 } else if (pass == 1) {
                     if (strcmp(&data_020ef145, extension) == 0) {
-                        func_02014390(zone, entryData, entrySize);
+                        LoadZoneBMBL_02014390(zone, entryData, entrySize);
                     } else if (strcmp(&data_020ef14b, extension) == 0) {
                         SafeAllocator* allocator = zone->pAllocator_68_;
                         unsigned int decompressedSize;
                         void* decompressed = DecompressLZ77FileIntoScratchSpace(&(*allocator), entryData, &decompressedSize);
                         func_0205e104(zone->substruct_c_.buffer1, allocator, decompressed, decompressedSize);
                     } else if (strcmp(&data_020ef150, extension) == 0) {
-                        func_020143d8(zone, entryData, entrySize);
+                        LoadZoneBPOS_020143d8(zone, entryData, entrySize);
                     }
                 }
                 fileIndex++;

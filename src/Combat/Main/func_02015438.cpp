@@ -15,7 +15,7 @@ extern "C" void UpdateZoneLoad_02013e18(Zone3D* zone);
 extern "C" void func_02017208(struct Struct_02015438_2* arg0);
 extern "C" void func_020158cc(Zone3D* arg0);
 extern "C" void func_020a84e0();
-extern "C" void func_0201ba68(void*);
+extern "C" void MarkZoneVisited_0201ba68(void*);
 extern "C" void func_0201bdac(unsigned char*);
 
 // USA: UpdateZone_02015438
@@ -60,7 +60,7 @@ extern "C" ARM void UpdateZone_02015438(Zone3D* zone) {
     func_020158cc(zone);
     LightingManager::GetInstance()->RecomputeAdvancedLighting();
     func_020a84e0();
-    func_0201ba68(zone);
+    MarkZoneVisited_0201ba68(zone);
     func_0201bdac((unsigned char*)zone);
     func_0201bfd4(zone);
 }

@@ -22,89 +22,89 @@ extern char data_020ef13a[];
 extern char data_020ef199[];
 
 // KEEP-NAME
-// USA: func_020146fc
-// USA: _ZN6Zone3D13func_020146fcEv
-extern "C" ARM int func_020146fc(Zone3D* arg0)
+// USA: FinishZoneAMDJLoad_020146fc
+// USA: _ZN6Zone3D27FinishZoneAMDJLoad_020146fcEv
+extern "C" ARM int FinishZoneAMDJLoad_020146fc(Zone3D* zone)
 {
-    if (arg0->mapAMDJLoadHandle_ < 0)
+    if (zone->mapAMDJLoadHandle_ < 0)
         return 1;
 
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
 
-    if (var0->GetTaskStatus(arg0->mapAMDJLoadHandle_) == 0)
+    if (loader->GetTaskStatus(zone->mapAMDJLoadHandle_) == 0)
         return 0;
 
-    if (var0->GetDetailedTaskStatus(arg0->mapAMDJLoadHandle_) != BackgroundLoader::TaskStatus_Complete)
+    if (loader->GetDetailedTaskStatus(zone->mapAMDJLoadHandle_) != BackgroundLoader::TaskStatus_Complete)
     {
-        var0->RemoveTask(arg0->mapAMDJLoadHandle_);
-        arg0->mapAMDJLoadHandle_ = -1;
+        loader->RemoveTask(zone->mapAMDJLoadHandle_);
+        zone->mapAMDJLoadHandle_ = -1;
         return 1;
     }
 
-    void* var1;
-    unsigned int var2;
-    var0->GetLoadedFileByID(arg0->mapAMDJLoadHandle_, &var1, &var2);
+    void* fileData;
+    unsigned int fileSize;
+    loader->GetLoadedFileByID(zone->mapAMDJLoadHandle_, &fileData, &fileSize);
 
-    NarcHandle var3;
-    if (var3.Initialize(data_020ef13a, (const unsigned char*)var1))
+    NarcHandle narc;
+    if (narc.Initialize(data_020ef13a, (const unsigned char*)fileData))
     {
-        NitroVM var4;
-        unsigned int var5 = 0;
-        NitroVM_Initialize(&var4);
+        NitroVM machine;
+        unsigned int fileIndex = 0;
+        NitroVM_Initialize(&machine);
 
-        while (PrepareReadFileInNARCByID(&var4, &var3, var5))
+        while (PrepareReadFileInNARCByID(&machine, &narc, fileIndex))
         {
-            char var6[0x50];
-            NitroVM_WriteOutFilePath(&var4, var6, sizeof(var6));
-            const char* var7 = strrchr(var6, '.');
-            if (var7 == NULL)
+            char filePath[0x50];
+            NitroVM_WriteOutFilePath(&machine, filePath, sizeof(filePath));
+            const char* extension = strrchr(filePath, '.');
+            if (extension == NULL)
             {
-                NitroVM_FinishRead(&var4);
-                var5++;
+                NitroVM_FinishRead(&machine);
+                fileIndex++;
                 continue;
             }
 
-            unsigned int var8 = var4.fileInfo.endOffset - var4.fileInfo.startOffset;
-            NitroVM_FinishRead(&var4);
-            const void* var9 = var3.GetFileByIndex(var5);
+            unsigned int entrySize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
+            NitroVM_FinishRead(&machine);
+            const void* entryData = narc.GetFileByIndex(fileIndex);
 
-            if (strcmp(data_020ef199, var7) == 0)
+            if (strcmp(data_020ef199, extension) == 0)
             {
-                Struct_020134e0* var10 = (Struct_020134e0*)(((Struct_020134e0*)arg0->substruct_6c_));
-                int var11 = var10->unknown_4_;
-                for (int var12 = 0; var12 < var11; var12++)
+                Struct_020134e0* zoneFeatures = (Struct_020134e0*)(((Struct_020134e0*)zone->substruct_6c_));
+                int featureCount = zoneFeatures->unknown_4_;
+                for (int i = 0; i < featureCount; i++)
                 {
-                    Struct_020134e0::Struct_020146fc* var13 = var10->func_0201e2d8(var12);
-                    if (strstr(var6, var13->unknown_10_) != NULL)
-                        _ZN6Zone3D13func_02014900EPKvjPN12ZoneFeatures13Opcode64EntryE(arg0, var9, var8, var13);
+                    Struct_020134e0::Struct_020146fc* feature = zoneFeatures->func_0201e2d8(i);
+                    if (strstr(filePath, feature->unknown_10_) != NULL)
+                        _ZN6Zone3D13func_02014900EPKvjPN12ZoneFeatures13Opcode64EntryE(zone, entryData, entrySize, feature);
                 }
             }
-            var5++;
+            fileIndex++;
         }
 
-        BMDJStruct_02013454* var14 = (BMDJStruct_02013454*)(arg0->firstBMDJStruct_41c_);
-        while (var14 != NULL)
+        BMDJStruct_02013454* bmdj = (BMDJStruct_02013454*)(zone->firstBMDJStruct_41c_);
+        while (bmdj != NULL)
         {
-            func_02014a24(arg0, var14);
-            if (arg0->unknown_42c_ == 2)
+            func_02014a24(zone, bmdj);
+            if (zone->unknown_42c_ == 2)
                 break;
-            var14 = var14->pNext_54_;
+            bmdj = bmdj->pNext_54_;
         }
 
-        var3.Destroy();
+        narc.Destroy();
     }
 
-    var0->RemoveTask(arg0->mapAMDJLoadHandle_);
-    arg0->mapAMDJLoadHandle_ = -1;
+    loader->RemoveTask(zone->mapAMDJLoadHandle_);
+    zone->mapAMDJLoadHandle_ = -1;
 
-    if (arg0->unknown_42c_ == 1)
+    if (zone->unknown_42c_ == 1)
     {
-        QueueZoneAMDJLoad_020145a8(arg0);
+        QueueZoneAMDJLoad_020145a8(zone);
         return 0;
     }
 
-    if (arg0->substruct_c_.buffer2[0] != 0)
-        arg0->atmosphericEffects_.LoadArchive(arg0->substruct_c_.buffer2);
+    if (zone->substruct_c_.buffer2[0] != 0)
+        zone->atmosphericEffects_.LoadArchive(zone->substruct_c_.buffer2);
 
     return 1;
 }

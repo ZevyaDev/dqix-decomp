@@ -8,52 +8,52 @@
 #include "NitroSDK/Graphics3D/Graphics3D.h"
 
 
-// USA: func_0201445c
-extern "C" ARM bool func_0201445c(Zone3D* arg0, const void* arg1, unsigned int arg2, const char* arg3)
+// USA: LoadZoneTextureSet_0201445c
+extern "C" ARM bool LoadZoneTextureSet_0201445c(Zone3D* zone, const void* entryData, unsigned int entrySize, const char* filePath)
 {
-    SafeAllocator* var0 = arg0->pAllocator_68_;
-    char* var1 = (char*)arg0->textureArena_50_;
-    unsigned int var2;
-    void* var3;
-    Zone3D::Model3DListNode* var4 =
-        (Zone3D::Model3DListNode*)var0->Allocate(sizeof(Zone3D::Model3DListNode));
-    Model3D* var5;
+    SafeAllocator* allocator = zone->pAllocator_68_;
+    char* textureArena = (char*)zone->textureArena_50_;
+    unsigned int decompressedSize;
+    void* decompressed;
+    Zone3D::Model3DListNode* node =
+        (Zone3D::Model3DListNode*)allocator->Allocate(sizeof(Zone3D::Model3DListNode));
+    Model3D* model;
 
-    if (var4) {
-        var5 = &var4->model_;
-        var5->Clear();
-        var4->filename_ = 0;
-        var4->pNext_ = 0;
-        var4->filename_ = (char*)var0->Allocate(strlen(arg3) + 1);
-        if (var4->filename_) {
-            strcpy((char*)var4->filename_, arg3);
-            var4->pNext_ = arg0->firstModel_418_;
-            arg0->firstModel_418_ = var4;
-            var3 = DecompressLZ77FileIntoScratchSpace(&(*var0), arg1, &var2);
-            if (var3) {
-                ((TextureArena*)(var1))->Restore();
-                var5->SetRawFile(var3, var2);
-                var5->ClearRawFileCache();
-                var5->ProcessRawFile(Model3D::TextureStagingMode_Immediate);
-                ((TextureArena*)(var1))->Save();
+    if (node) {
+        model = &node->model_;
+        model->Clear();
+        node->filename_ = 0;
+        node->pNext_ = 0;
+        node->filename_ = (char*)allocator->Allocate(strlen(filePath) + 1);
+        if (node->filename_) {
+            strcpy((char*)node->filename_, filePath);
+            node->pNext_ = zone->firstModel_418_;
+            zone->firstModel_418_ = node;
+            decompressed = DecompressLZ77FileIntoScratchSpace(&(*allocator), entryData, &decompressedSize);
+            if (decompressed) {
+                ((TextureArena*)(textureArena))->Restore();
+                model->SetRawFile(decompressed, decompressedSize);
+                model->ClearRawFileCache();
+                model->ProcessRawFile(Model3D::TextureStagingMode_Immediate);
+                ((TextureArena*)(textureArena))->Save();
 
-                Nitro3DTextureSet* var6 = var5->GetTEX0();
-                if (var6) {
-                    arg0->textureImageMemory_ += Nitro3D_GetTextureBlock1Length((const Nitro3DTextureSet*)(var6));
-                    arg0->texturePaletteMemory_ += Nitro3D_GetTextureBlock4Length((const Nitro3DTextureSet*)(var6));
+                Nitro3DTextureSet* textureSet = model->GetTEX0();
+                if (textureSet) {
+                    zone->textureImageMemory_ += Nitro3D_GetTextureBlock1Length((const Nitro3DTextureSet*)(textureSet));
+                    zone->texturePaletteMemory_ += Nitro3D_GetTextureBlock4Length((const Nitro3DTextureSet*)(textureSet));
                 }
-                bool var7 = false;
-                if (var6) {
-                    unsigned int var8 = var6->block1Offset;
-                    void* var9 = var0->Allocate(var8);
-                    if (var9) {
-                        memcpy(var9, var6, var8);
-                        var5->SetTEX0((Nitro3DTextureSet*)var9);
-                        var7 = true;
+                bool hasTextureSetCopy = false;
+                if (textureSet) {
+                    unsigned int headerSize = textureSet->block1Offset;
+                    void* textureSetCopy = allocator->Allocate(headerSize);
+                    if (textureSetCopy) {
+                        memcpy(textureSetCopy, textureSet, headerSize);
+                        model->SetTEX0((Nitro3DTextureSet*)textureSetCopy);
+                        hasTextureSetCopy = true;
                     }
                 }
-                if (!var7) {
-                    var5->Clear();
+                if (!hasTextureSetCopy) {
+                    model->Clear();
                 }
             }
         }

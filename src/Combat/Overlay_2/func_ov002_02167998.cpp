@@ -43,7 +43,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_1
                                                                         unsigned char bgIndex);
 extern "C" struct Struct_ov002_02155960_4 *FindTextWindow_0205d81c(struct Struct_ov002_02155960_2 *windowManager, int windowId);
 extern "C" void GetTextWindowEntryRect_0204c610(struct Struct_ov002_02167998 *textWindow, int entryIndex, short *outX, short *outY, short *outWidth, short *outHeight);
-extern "C" void func_0204c654(Struct_ov002_02167998_2*, int, short, short, short, short);
+extern "C" void SetTextWindowEntryRect_0204c654(Struct_ov002_02167998_2*, int, short, short, short, short);
 extern "C" int GetCursorIndex_0205d794(struct Struct_ov002_0215624c_15 *windowManager);
 extern "C" void SetCursorIndex_0205d7a0(unsigned char *windowManager, int index);
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748 *windowManager, int arg1);
@@ -96,9 +96,9 @@ extern "C" ARM void UpdateTacticsWindow_ov002_02167998(char *menu) {
         short entryX, entryY, entryWidth, entryHeight;
         GetTextWindowEntryRect_0204c610((struct Struct_ov002_02167998 *) listWindow, lastRowEntryIndex, &entryX, &entryY, &entryWidth, &entryHeight);
         lastRowEntryIndex += *(signed char *) (menu + RG(0x1c73, 0x1b37)) + 1;
-        func_0204c654((struct Struct_ov002_02167998_2 *) listWindow, lastRowEntryIndex, entryX, entryY, entryWidth, entryHeight);
+        SetTextWindowEntryRect_0204c654((struct Struct_ov002_02167998_2 *) listWindow, lastRowEntryIndex, entryX, entryY, entryWidth, entryHeight);
         lastRowEntryIndex += *(signed char *) (menu + RG(0x1c73, 0x1b37)) + 1;
-        func_0204c654((struct Struct_ov002_02167998_2 *) listWindow, lastRowEntryIndex, entryX, entryY, entryWidth, entryHeight);
+        SetTextWindowEntryRect_0204c654((struct Struct_ov002_02167998_2 *) listWindow, lastRowEntryIndex, entryX, entryY, entryWidth, entryHeight);
     }
     int column;
     int row;

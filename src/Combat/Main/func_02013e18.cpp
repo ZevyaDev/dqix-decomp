@@ -20,7 +20,7 @@ enum { Enum_02013e18_956 = 0x3bc };
 
 extern "C" {
     int FinishZoneMapListLoad_02013fb4(void*);
-    int _ZN6Zone3D13func_020146fcEv(void*);
+    int _ZN6Zone3D27FinishZoneAMDJLoad_020146fcEv(void*);
     int FinishZoneAtmosphericEffectsLoad_0201498c(void*);
     int func_0201a600(void*);
     void func_02017a94(Zone3D*);
@@ -44,10 +44,10 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
     if (!FinishZoneAMBLLoad_02014108(zone))
         return 0;
 
-    if (!func_02014c04(zone))
+    if (!FinishZoneATSAMBLLoad_02014c04(zone))
         return 0;
 
-    if (!func_020146fc(zone))
+    if (!FinishZoneAMDJLoad_020146fc(zone))
         return 0;
 
     if (!FinishZoneAtmosphericEffectsLoad_0201498c(zone))

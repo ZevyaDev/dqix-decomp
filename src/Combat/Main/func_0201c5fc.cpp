@@ -11,14 +11,14 @@ enum { Enum_0201c5fc_52 = 0x34, Enum_0201c5fc_56 = 0x38, Enum_0201c5fc_60 = 0x3c
 
 int fix32ReduceAngle0To2Pi(int v);
 
-extern int data_020ef2bc;
+extern int gMapListZoneId_020ef2bc;
 extern int data_020fdc14;
 
 // USA: func_0201c5fc
 extern "C" ARM int func_0201c5fc(void* arg0) {
     const Script::Parameter* var0 = static_cast<const Script::Parameter*>(arg0);
 
-    if (data_020ef2bc != var0[0].ToInt())
+    if (gMapListZoneId_020ef2bc != var0[0].ToInt())
         return 1;
 
     var0[1].ToInt();
