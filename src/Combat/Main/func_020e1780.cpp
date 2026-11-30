@@ -26,7 +26,7 @@ extern "C" void func_020e197c(struct Struct_020e1780_2* arg0, int arg1, int arg2
         int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 struct CanvasRectDefinition_020e1780_3 {
-    unsigned int unknown_0_;
+    unsigned int oamSizeBits_0_;
     unsigned int characterOffset_4_;
     unsigned char x_8_;
     unsigned char y_9_;
@@ -38,10 +38,10 @@ struct CanvasLayout_020e1780_4 {
     char unknown_0_[8];
     struct CanvasRectDefinition_020e1780_3* pRectDefinitions_8_;
     char unknown_c_[0x24 - 0xc];
-    unsigned int unknown_24_;
+    unsigned int insetRectOAMSizeBits_24_;
     char unknown_28_[0x2e - 0x28];
-    unsigned char unknown_2e_;
-    unsigned char unknown_2f_;
+    unsigned char insetRectWidth_2e_;
+    unsigned char insetRectHeight_2f_;
     unsigned int characterDataOffset_30_;
     unsigned int characterDataSize_34_;
     unsigned char x_38_;
@@ -70,36 +70,36 @@ extern "C" ARM void DrawCanvasWindowSprites_020e1780(struct CanvasWindow_020e178
     int charBoundaryShift;
     unsigned int insetCharacterIndex;
     struct CanvasRectDefinition_020e1780_3* rectDefinitions;
-    int var9;
+    int i;
     int offsetY;
     int insetWidth;
     unsigned int characterDataOffset;
     int insetHeight;
-    void* var14;
+    void* oamManager;
 
     if (canvasWindow->pLayout_4_ == 0) return;
     if (!canvasWindow->pLayout_4_->isOpen_3f_0_ || (rectDefinitions = canvasWindow->pLayout_4_->pRectDefinitions_8_) == 0) return;
 
-    var14 = func_0203bd08();
-    func_0203be40(var14);
+    oamManager = func_0203bd08();
+    func_0203be40(oamManager);
     isSubScreen = canvasWindow->pLayout_4_->isSubScreen_3e_;
     x = canvasWindow->pLayout_4_->x_38_;
     y = canvasWindow->pLayout_4_->y_39_;
     GetOBJVRAMSize_020937f0(isSubScreen);
     charBoundaryShift = GetOBJCharBoundaryShift_0209378c(isSubScreen);
-    oamEntry = (struct Struct_020e1780_2*)func_0203be40(var14);
+    oamEntry = (struct Struct_020e1780_2*)func_0203be40(oamManager);
     if (isSubScreen != 0) {
-        oamEntry = (struct Struct_020e1780_2*)func_0203be4c(var14);
+        oamEntry = (struct Struct_020e1780_2*)func_0203be4c(oamManager);
     }
 
     oamEntry += canvasWindow->pLayout_4_->firstOAMIndex_3d_;
     characterDataOffset = canvasWindow->pLayout_4_->characterDataOffset_30_;
     rectCount = canvasWindow->pLayout_4_->rectCount_3c_;
-    for (var9 = 0; var9 < rectCount; var9++) {
-        struct CanvasRectDefinition_020e1780_3* rectDefinition = &rectDefinitions[var9];
+    for (i = 0; i < rectCount; i++) {
+        struct CanvasRectDefinition_020e1780_3* rectDefinition = &rectDefinitions[i];
         unsigned int characterIndex = characterDataOffset + rectDefinition->characterOffset_4_;
         characterIndex >>= charBoundaryShift;
-        func_020e197c(oamEntry, x + rectDefinition->x_8_, y + rectDefinition->y_9_, 0, 0, 0, 0, rectDefinition->unknown_0_, 0,
+        func_020e197c(oamEntry, x + rectDefinition->x_8_, y + rectDefinition->y_9_, 0, 0, 0, 0, rectDefinition->oamSizeBits_0_, 0,
                 characterIndex, 0xe, 0);
         oamEntry++;
     }
@@ -108,14 +108,14 @@ extern "C" ARM void DrawCanvasWindowSprites_020e1780(struct CanvasWindow_020e178
     insetCharacterIndex = (characterDataOffset + layout->characterDataSize_34_) >> charBoundaryShift;
     insetWidth = layout->width_3a_ - 4;
     insetHeight = layout->height_3b_ - 4;
-    var9 = 0;
-    for (offsetY = 0; offsetY < insetHeight; offsetY += layout->unknown_2f_) {
-        if (insetHeight < offsetY + layout->unknown_2f_) offsetY = insetHeight - layout->unknown_2f_;
-        for (; var9 < insetWidth; var9 += layout->unknown_2e_) {
-            if (insetWidth < var9 + layout->unknown_2e_) var9 = insetWidth - layout->unknown_2e_;
-            func_020e197c(oamEntry, x + var9 + 2, y + offsetY + 2, 0, 1, 0, 0, layout->unknown_24_, 0, insetCharacterIndex, 0xe, 0);
+    i = 0;
+    for (offsetY = 0; offsetY < insetHeight; offsetY += layout->insetRectHeight_2f_) {
+        if (insetHeight < offsetY + layout->insetRectHeight_2f_) offsetY = insetHeight - layout->insetRectHeight_2f_;
+        for (; i < insetWidth; i += layout->insetRectWidth_2e_) {
+            if (insetWidth < i + layout->insetRectWidth_2e_) i = insetWidth - layout->insetRectWidth_2e_;
+            func_020e197c(oamEntry, x + i + 2, y + offsetY + 2, 0, 1, 0, 0, layout->insetRectOAMSizeBits_24_, 0, insetCharacterIndex, 0xe, 0);
             oamEntry++;
         }
-        var9 = 0;
+        i = 0;
     }
 }

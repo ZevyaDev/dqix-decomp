@@ -4,11 +4,11 @@ struct CanvasRectSize_020ee958 {
     unsigned char width_0_;
     unsigned char height_1_;
     unsigned char unknown_2_[2];
-    unsigned int unknown_4_;
+    unsigned int oamSizeBits_4_;
 };
 
 struct CanvasRectDefinition_020e1438 {
-    unsigned int unknown_0_;
+    unsigned int oamSizeBits_0_;
     unsigned int unknown_4_;
     unsigned char x_8_;
     unsigned char y_9_;
@@ -55,7 +55,7 @@ extern "C" ARM unsigned int FillCanvasRectDefinitions_020e1438(CanvasRectDefinit
             rectDefinitions[rectCount].y_9_ = (unsigned char)(offsetY + y);
             rectDefinitions[rectCount].width_a_ = rectSize->width_0_;
             rectDefinitions[rectCount].height_b_ = rectSize->height_1_;
-            rectDefinitions[rectCount].unknown_0_ = rectSize->unknown_4_;
+            rectDefinitions[rectCount].oamSizeBits_0_ = rectSize->oamSizeBits_4_;
             rectCount++;
             offsetY += rectSize->height_1_;
         } else {

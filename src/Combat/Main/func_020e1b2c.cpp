@@ -61,28 +61,28 @@ extern "C" ARM int LayoutCanvasRects_020e1b2c(struct CanvasWindow_020e1b2c_3* ca
     unsigned int maxRectCount = canvasWindow->pLayout_4_->rectCount_3c_;
     unsigned int width = canvasWindow->pLayout_4_->width_3a_;
     unsigned int columnWidth;
-    int var5;
+    int rectIndex;
     unsigned int columnX;
     unsigned int alignedWidth;
     unsigned int alignedHeight;
 
     if (rectDefinitions == 0 || maxRectCount == 0 || width == 0 || height == 0) {
-        var5 = 0;
+        rectIndex = 0;
     } else {
-        var5 = 0;
+        rectIndex = 0;
         alignedWidth = (width + 7) & ~7u;
         columnX = 0;
         alignedHeight = (height + 7) & ~7u;
         while (columnX < alignedWidth) {
-            if (var5 >= maxRectCount) break;
+            if (rectIndex >= maxRectCount) break;
             columnWidth = 0x40;
             unsigned int remainingWidth = alignedWidth - columnX;
             while (columnWidth > 8 && columnWidth > remainingWidth) columnWidth >>= 1;
-            var5 += FillCanvasRectDefinitions_020e1438(&rectDefinitions[var5], maxRectCount - var5, columnX, 0, columnWidth, alignedHeight);
+            rectIndex += FillCanvasRectDefinitions_020e1438(&rectDefinitions[rectIndex], maxRectCount - rectIndex, columnX, 0, columnWidth, alignedHeight);
             columnX += columnWidth;
         }
     }
-    canvasWindow->pLayout_4_->rectCount_3c_ = var5;
+    canvasWindow->pLayout_4_->rectCount_3c_ = rectIndex;
 
     unsigned int characterOffset = 0;
     unsigned char isSubScreen = canvasWindow->pLayout_4_->isSubScreen_3e_;
@@ -90,8 +90,8 @@ extern "C" ARM int LayoutCanvasRects_020e1b2c(struct CanvasWindow_020e1b2c_3* ca
     struct CanvasRectDefinition_020e1b2c* builtRectDefinitions;
     unsigned int rectCount = canvasWindow->pLayout_4_->rectCount_3c_;
     builtRectDefinitions = canvasWindow->pLayout_4_->pRectDefinitions_8_;
-    for (var5 = 0; var5 < rectCount; var5++) {
-        struct CanvasRectDefinition_020e1b2c* rectDefinition = &builtRectDefinitions[var5];
+    for (rectIndex = 0; rectIndex < rectCount; rectIndex++) {
+        struct CanvasRectDefinition_020e1b2c* rectDefinition = &builtRectDefinitions[rectIndex];
         rectDefinition->characterOffset_4_ = characterOffset;
         pixelCount = rectDefinition->width_a_ * rectDefinition->height_b_;
         unsigned int boundaryMask = 1 << GetOBJCharBoundaryShift_0209378c(isSubScreen);
