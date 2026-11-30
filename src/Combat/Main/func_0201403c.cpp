@@ -16,25 +16,25 @@ extern char data_020ef116;
 extern char data_020ef11f;
 extern char data_020ef12f;
 
-// USA: func_0201403c
-extern "C" ARM void func_0201403c(Zone3D* arg0) {
-    Zone3D* var0 = arg0;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    char var2[0x14];
+// USA: QueueZoneAMBLLoad_0201403c
+extern "C" ARM void QueueZoneAMBLLoad_0201403c(Zone3D* zone) {
+    Zone3D* loadingZone = zone;
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    char path[0x14];
 
-    if (func_0201b5b0(var0->currentZoneID_)) {
-        ActiveGrottoClass* var3 = &var0->grotto_;
-        int var4 = var3->GetActiveGrottoEnviron();
-        if (var4 == 0) var4 = 1;
-        if (var4 > 5) var4 = 5;
-        sprintf(var2, &data_020ef106, &data_020ef116, var4);
-    } else if (func_0201b5d8(var0->currentZoneID_)) {
-        ActiveGrottoClass* var5 = &var0->grotto_;
-        int var6 = var5->GetActiveGrottoEnviron();
-        sprintf(var2, &data_020ef11f, &data_020ef116, var6);
+    if (func_0201b5b0(loadingZone->currentZoneID_)) {
+        ActiveGrottoClass* grotto = &loadingZone->grotto_;
+        int environ = grotto->GetActiveGrottoEnviron();
+        if (environ == 0) environ = 1;
+        if (environ > 5) environ = 5;
+        sprintf(path, &data_020ef106, &data_020ef116, environ);
+    } else if (func_0201b5d8(loadingZone->currentZoneID_)) {
+        ActiveGrottoClass* activeGrotto = &loadingZone->grotto_;
+        int bossEnviron = activeGrotto->GetActiveGrottoEnviron();
+        sprintf(path, &data_020ef11f, &data_020ef116, bossEnviron);
     } else {
-        sprintf(var2, &data_020ef12f, &data_020ef116, var0->pUnknownStruct_8_->mapShortName_);
+        sprintf(path, &data_020ef12f, &data_020ef116, loadingZone->pUnknownStruct_8_->mapShortName_);
     }
 
-    var0->mapAMBLLoadHandle_ = var1->QueueLoadFile(var2, NULL);
+    loadingZone->mapAMBLLoadHandle_ = loader->QueueLoadFile(path, NULL);
 }

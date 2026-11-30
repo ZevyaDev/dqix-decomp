@@ -25,6 +25,6 @@ extern "C" ARM int FinishZoneMapListLoad_02013fb4(Zone3D* zone) {
                  static_cast<Struct_02013fb4*>(fileData), fileSize);
     loader->RemoveTask(loadingZone->mapListLoadHandle_);
     loadingZone->mapListLoadHandle_ = -1;
-    func_0201403c(loadingZone);
+    QueueZoneAMBLLoad_0201403c(loadingZone);
     return 1;
 }

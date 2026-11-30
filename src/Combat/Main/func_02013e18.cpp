@@ -32,73 +32,73 @@ extern "C" {
     int GetFollowCamera_020100f8(char const*);
 }
 
-// USA: func_02013e18
-extern "C" ARM int func_02013e18(Zone3D* arg0)
+// USA: UpdateZoneLoad_02013e18
+extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
 {
-    if (arg0->unknown_424_ == 0)
+    if (zone->unknown_424_ == 0)
         return 1;
 
-    if (!FinishZoneMapListLoad_02013fb4(arg0))
+    if (!FinishZoneMapListLoad_02013fb4(zone))
         return 0;
 
-    if (!FinishZoneAMBLLoad_02014108(arg0))
+    if (!FinishZoneAMBLLoad_02014108(zone))
         return 0;
 
-    if (!func_02014c04(arg0))
+    if (!func_02014c04(zone))
         return 0;
 
-    if (!func_020146fc(arg0))
+    if (!func_020146fc(zone))
         return 0;
 
-    if (!FinishZoneAtmosphericEffectsLoad_0201498c(arg0))
+    if (!FinishZoneAtmosphericEffectsLoad_0201498c(zone))
         return 0;
 
-    int var0 = arg0->pUnknownStruct_8_->unknown_0_;
+    int zoneId = zone->pUnknownStruct_8_->unknown_0_;
 
-    if (func_0201b5b0(var0))
+    if (func_0201b5b0(zoneId))
     {
-        func_02019728(arg0, var0 % 20, 0, 0, 0);
-        func_0201a600(arg0);
+        func_02019728(zone, zoneId % 20, 0, 0, 0);
+        func_0201a600(zone);
     }
-    else if (func_0201b5d8(var0))
+    else if (func_0201b5d8(zoneId))
     {
-        func_0201a600(arg0);
+        func_0201a600(zone);
     }
 
-    LightingManager* var1 = LightingManager::GetInstance();
-    var1->ProcessZoneChange(arg0);
+    LightingManager* lightingManager = LightingManager::GetInstance();
+    lightingManager->ProcessZoneChange(zone);
 
-    int var2 = var1->lightingIndexOverride_;
-    int var3 = var1->timeOfDayIndex_;
-    if (var2)
-        var3 = var2;
+    int lightingIndexOverride = lightingManager->lightingIndexOverride_;
+    int lightingIndex = lightingManager->timeOfDayIndex_;
+    if (lightingIndexOverride)
+        lightingIndex = lightingIndexOverride;
 
-    int var4;
-    if (arg0->lighting_.maybeMode_ == 1)
-        var4 = arg0->lighting_.basic_.backgroundColor[var3];
+    int clearColor;
+    if (zone->lighting_.maybeMode_ == 1)
+        clearColor = zone->lighting_.basic_.backgroundColor[lightingIndex];
     else
-        var4 = arg0->lighting_.advanced_.backgroundColor[var3];
+        clearColor = zone->lighting_.advanced_.backgroundColor[lightingIndex];
 
-    Set3DClearColorAndDepth_020c5588(var4, 0x10, 0x7fff, 0, 0);
+    Set3DClearColorAndDepth_020c5588(clearColor, 0x10, 0x7fff, 0, 0);
 
-    GameResources* var5 = GetGameResources();
-    int var6 = (unsigned int)((unsigned char*)arg0->pUnknownStruct_8_)[0xe] << 24 >> 31;
-    if (!var6)
-        SetFlags04(var5, 0x800);
+    GameResources* gameResources = GetGameResources();
+    int hasBackgroundGradient = (unsigned int)((unsigned char*)zone->pUnknownStruct_8_)[0xe] << 24 >> 31;
+    if (!hasBackgroundGradient)
+        SetFlags04(gameResources, 0x800);
     else
-        ClearFlags04(var5, 0x800);
+        ClearFlags04(gameResources, 0x800);
 
-    func_02018f30((unsigned char*)arg0);
-    func_020181fc(arg0);
+    func_02018f30((unsigned char*)zone);
+    func_020181fc(zone);
     (void)GetFollowCamera_020100f8((char const*)GameState::GetInstance());
 
-    arg0->unk_830[1] = (char)var1->timeOfDayIndex_;
-    arg0->unk_830[2] = 0;
-    arg0->unknown_424_ = 0;
+    zone->unk_830[1] = (char)lightingManager->timeOfDayIndex_;
+    zone->unk_830[2] = 0;
+    zone->unknown_424_ = 0;
 
-    unsigned char* var7 = (unsigned char*)arg0 + 0x2000;
-    var7[Enum_02013e18_956] = 1;
-    func_02018ab8(arg0);
-    func_02017a94(arg0);
+    unsigned char* zoneTail = (unsigned char*)zone + 0x2000;
+    zoneTail[Enum_02013e18_956] = 1;
+    func_02018ab8(zone);
+    func_02017a94(zone);
     return 1;
 }

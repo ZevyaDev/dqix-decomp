@@ -43,7 +43,7 @@ void Stub(GameResources*);
 extern "C" void func_ov017_021941fc(GameResources*);
 extern "C" void func_02039830(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
-extern "C" void func_02015438(void*);
+extern "C" void UpdateZone_02015438(void*);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int);
 extern "C" void func_02022dc8(void*);
 extern "C" void func_ov017_021a624c(GameResources*);
@@ -120,10 +120,10 @@ extern "C" ARM void func_ov017_0218cbd4(GameResources* arg0) {
     }
     ResetInteractionPrompt_ov017_0219a674(arg0->unknown_36b4_);
     if (!TestFlags00(arg0, 4)) {
-        func_02015438(var2);
+        UpdateZone_02015438(var2);
         if (var12) SleepOrCycleCurrentContext_020d9834(1);
     }
-    if (!var11 && *var7) func_02015438(*var7);
+    if (!var11 && *var7) UpdateZone_02015438(*var7);
     func_02022dc8(arg0->unknown_ptr_36d0);
     func_ov017_021a624c(arg0);
     if (GetQueueHeadType_02046b24((QueueNode_02015438**)arg0->unknown_ptr_array_36fc[0]) != 3)
