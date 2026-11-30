@@ -59,7 +59,7 @@ struct ZoneFeatures_0201e830;
 struct BGControlSave_02074b64;
 struct BGControlSave_02074bd0;
 struct BGControlSave_02074bf4;
-struct Struct_02058564_2;
+struct EffectManager_02058564_2;
 
 struct Struct_ov003_0217e6b0 {
     unsigned int unknown_0_0_ : 24;
@@ -140,7 +140,7 @@ extern "C" void func_02053c6c(unsigned char* gameObject);
 extern "C" void func_ov017_0218f79c(void* arg0);
 extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources* arg0);
 extern "C" void* GetEffectManager_02057924(void);
-extern "C" void func_02058564(Struct_02058564_2* arg0);
+extern "C" void RestageEffectResourceTextures_02058564(EffectManager_02058564_2* effectManager);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -313,7 +313,7 @@ extern "C" ARM void func_ov003_0217e6b0(Struct_ov003_0217e6b0_2* arg0) {
         func_02053c6c((unsigned char*)var0->GetProtagonist());
         func_ov017_0218f79c(var1);
         StageMonsterModelTemplateTextures_ov017_021a2840(var1);
-        func_02058564((Struct_02058564_2*)GetEffectManager_02057924());
+        RestageEffectResourceTextures_02058564((EffectManager_02058564_2*)GetEffectManager_02057924());
         SetCamera_020100c4(var0, (int)arg0->unknown_b0_);
         LoadFieldIcons_ov017_0219b624(var1);
         LoadCommonFieldResources_ov017_0219ba0c(var1, 0);
