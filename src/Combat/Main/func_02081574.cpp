@@ -2,7 +2,7 @@
 
 struct MenuLayoutTextEntryList_0207f524;
 extern "C" void* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
-extern "C" void func_0204fa0c(void* arg0, short arg1, short arg2);
+extern "C" void DrawTextWindowCursorMark_0204fa0c(void* textWindow, short x, short y);
 
 struct Struct_02081574 {
     char unknown_0_[0x6];
@@ -69,7 +69,7 @@ extern "C" ARM void func_02081574(void* arg0, void* arg1, void* arg2) {
                     var5 = (short)(var5 + 1);
                     break;
                 }
-                func_0204fa0c(arg1, var6, var5);
+                DrawTextWindowCursorMark_0204fa0c(arg1, var6, var5);
             }
             if (!(var2->unknown_2a_ & 1)) {
                 (var0->*data_020e8a54[var2->unknown_12_])(arg1, var2);

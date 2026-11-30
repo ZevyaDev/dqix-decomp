@@ -12,7 +12,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int func_020a277c(void* arg0);
 extern "C" void func_020a2770(void* arg0, short arg1);
 typedef void (*Type_ov017_02191108)(void* obj, int value);
-extern "C" void func_0202c3e0(void* arg0);
+extern "C" void UpdateLocalWirelessPartyMemberCount_0202c3e0(void* wireless);
 
 struct PartyOrder_ov017_02191108 { int memberIndices_0_[4]; };
 extern "C" void func_ov017_02190884(int arg0, struct PartyOrder_ov017_02191108* arg1, int* arg2, int arg3, int arg4, int arg5);
@@ -61,5 +61,5 @@ extern "C" ARM void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, i
         orderSlot[0xf78] = (unsigned char)partyOrder.memberIndices_0_[i];
     }
     party[0xf7c] = (unsigned char)partyCount;
-    func_0202c3e0(func_0202ae18(party));
+    UpdateLocalWirelessPartyMemberCount_0202c3e0(func_0202ae18(party));
 }

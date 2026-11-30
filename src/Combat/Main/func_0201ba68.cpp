@@ -13,10 +13,10 @@
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_02012f68(int arg0);
+extern "C" int GetFieldIndex_02012f68(int zoneId);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" int func_0201b588(int arg0);
-extern "C" int func_02012f24(int arg0);
+extern "C" int FindZoneFieldIndex_02012f24(int zoneId);
 extern "C" int _s32_div_f(int a, int b);
 
 #if defined(jpn)
@@ -32,7 +32,7 @@ extern "C" ARM void MarkZoneVisited_0201ba68(void* zone) {
 
     void* flagManager = func_0205ec34();
     if (*(unsigned short*)zoneBytes >= 20000 && *(unsigned short*)zoneBytes <= 0x752f) {
-        int fieldIndex = func_02012f68(*(unsigned short*)zoneBytes);
+        int fieldIndex = GetFieldIndex_02012f68(*(unsigned short*)zoneBytes);
         if (fieldIndex < 0) return;
         SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, fieldIndex + 0x5a + 0xa00, 1);
         return;
@@ -47,7 +47,7 @@ extern "C" ARM void MarkZoneVisited_0201ba68(void* zone) {
         SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, 0x79d, 1);
         return;
     }
-    int currentFieldIndex = func_02012f24(*(unsigned short*)zoneBytes);
+    int currentFieldIndex = FindZoneFieldIndex_02012f24(*(unsigned short*)zoneBytes);
     if (currentFieldIndex < 0) return;
     SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, currentFieldIndex + 0x5a + 0xa00, 1);
 }

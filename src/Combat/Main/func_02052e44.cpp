@@ -25,8 +25,8 @@ extern "C" void func_ov017_021cc1f8(int arg0, void* arg1, int arg2, int arg3);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 
-struct Struct_02037d88_12;
-extern "C" int func_020a2c70(struct Struct_02037d88_12* arg0);
+struct FollowCamera_02037d88_12;
+extern "C" int StartFollowCameraZoomIn_020a2c70(struct FollowCamera_02037d88_12* camera);
 
 struct Struct_02037d88 {
     char unknown_0_[0x4];
@@ -93,7 +93,7 @@ extern "C" ARM int func_02052e44(Struct_02037d88* arg0, signed char arg1) {
         if (var5 == var4) {
             int var6 = GetFollowCamera_020100f8((char*)arg0);
             if (var6 != 0) {
-                func_020a2c70((struct Struct_02037d88_12*)var6);
+                StartFollowCameraZoomIn_020a2c70((struct FollowCamera_02037d88_12*)var6);
             }
         }
     }

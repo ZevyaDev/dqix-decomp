@@ -9,7 +9,7 @@
 struct QueueNode_02015438;
 struct Struct_02015438_2;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
-extern "C" void func_02015518(void* arg0, char* arg1);
+extern "C" void UpdateBMDJEntries_02015518(void* zone, char* bmdj);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UpdateZoneLoad_02013e18(Zone3D* zone);
 extern "C" void func_02017208(struct Struct_02015438_2* arg0);
@@ -36,7 +36,7 @@ extern "C" ARM void UpdateZone_02015438(Zone3D* zone) {
 
     char* bmdj = (char*)zone->firstBMDJStruct_41c_;
     while (bmdj != 0) {
-        func_02015518(zone, bmdj);
+        UpdateBMDJEntries_02015518(zone, bmdj);
         bmdj = *(char**)(bmdj + 0x54);
     }
 

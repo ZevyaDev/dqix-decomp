@@ -56,7 +56,7 @@ extern "C" int func_0204fc40(void* arg0, char** arg1, char* arg2, short* arg3, i
 extern "C" void func_0204f3bc(Struct_0204cd60* arg0, int arg1);
 extern "C" void func_0204df9c(Struct_0204cd60* arg0, Struct_0204cd60_2* arg1, int arg2, int arg3, int arg4, int arg5);
 extern "C" void func_0204fae8(Struct_0204cd60* arg0);
-extern "C" void func_0204fa0c(Struct_0204cd60* arg0, short arg1, short arg2);
+extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204cd60* textWindow, short x, short y);
 
 extern const unsigned char data_020e7bdc[];
 extern char data_020f0248[];
@@ -436,7 +436,7 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
             short var66 = arg0->unknown_30_[var23] - 1;
             arg0->unknown_bc_ = var65;
             arg0->unknown_be_ = var66;
-            func_0204fa0c(arg0, var65, var66);
+            DrawTextWindowCursorMark_0204fa0c(arg0, var65, var66);
         }
     }
     if (var15 > 0 && var16 > 0) {

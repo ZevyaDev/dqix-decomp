@@ -10,7 +10,7 @@
 
 struct TextWindowManager_0205d81c;
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
-extern "C" int func_02050064(void* arg0);
+extern "C" int GetTextWindowCharacterBase_02050064(void* textWindow);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
 extern "C" int func_020d2ff0(const char* string);
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov023_021e8270(char* arg0) {
     char* var2 = *(char**)((char*)var1 + 0x8);
     int var3 = *(int*)((char*)var1 + 0xa0);
     unsigned int var4 = *(unsigned int*)((char*)var1 + 0xa4);
-    char* var5 = (char*)func_02050064(var1);
+    char* var5 = (char*)GetTextWindowCharacterBase_02050064(var1);
     void* var6 = *(void**)((char*)var1 + 0x4);
     memcpy(var2, var5 + var3, var4);
 

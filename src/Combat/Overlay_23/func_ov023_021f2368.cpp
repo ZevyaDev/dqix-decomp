@@ -21,7 +21,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 struct SpellTable_0209a9dc_2;
-struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_; unsigned short unknown_2_; };
+struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_; unsigned short actionId_2_; };
 extern "C" struct SpellEntry_0209a9dc_3* FindSpellEntry_0209a9dc(struct SpellTable_0209a9dc_2* table, int spellId);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 struct StringList_02072a68_2;

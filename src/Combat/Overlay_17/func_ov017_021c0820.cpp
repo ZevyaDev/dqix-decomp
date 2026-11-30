@@ -8,7 +8,7 @@ struct Struct_ov017_021c0580 {
 	SafeAllocator unknown_8_;
 	int unknown_1c_;
 	int unknown_20_;
-	unsigned char unknown_24_;
+	unsigned char listId_24_;
 	unsigned char unknown_25_[0xbc - 0x25];
 	unsigned char unknown_bc_;
 };
@@ -17,7 +17,7 @@ struct Struct_ov017_021c0580 {
 extern "C" ARM void func_ov017_021c0820(Struct_ov017_021c0580* arg0) {
 	func_ov017_021c07d0(arg0);
 	arg0->unknown_20_ = 0;
-	arg0->unknown_24_ = 0;
+	arg0->listId_24_ = 0;
 	arg0->unknown_1c_ = 0;
 	arg0->unknown_8_.ResetAllocatorPointer();
 	arg0->unknown_bc_ = 0;

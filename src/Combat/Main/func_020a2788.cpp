@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020a2788
-extern "C" ARM void func_020a2788(void* arg0, short arg1) {
-    *(short*)((char*)arg0 + 0x246) = arg1;
+// USA: SetFollowCameraHomeAngle_020a2788
+extern "C" ARM void SetFollowCameraHomeAngle_020a2788(void* camera, short homeAngle) {
+    *(short*)((char*)camera + 0x246) = homeAngle;
 }

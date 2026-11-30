@@ -5,7 +5,7 @@ struct Struct_0204a120_2;
 extern "C" void InitKeyControlledCamera_020a2cf0(struct Struct_0204a120_2* camera);
 extern "C" void SetCameraClassFlags_0202e08c(unsigned int* camera, unsigned int flags);
 extern "C" void ResetCameraMotion_020a0d58(void* motion);
-extern "C" void func_020a2ca0(unsigned char* arg0);
+extern "C" void ResetFollowCameraZoom_020a2ca0(unsigned char* camera);
 extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
 
 // USA: InitFollowCamera_020a2010
@@ -46,6 +46,6 @@ extern "C" ARM void InitFollowCamera_020a2010(void* storage) {
 
     *(short*)(camera + 0x21e) = 0;
 
-    func_020a2ca0((unsigned char*)camera);
+    ResetFollowCameraZoom_020a2ca0((unsigned char*)camera);
     ResetFollowCameraAngle_020a2718(camera);
 }

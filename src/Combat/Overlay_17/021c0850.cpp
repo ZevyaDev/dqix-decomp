@@ -167,7 +167,7 @@ struct Struct_ov017_021b146c;
 extern "C" void func_ov017_021b14a0(Struct_ov017_021b146c*);
 extern "C" void func_ov017_021b1d3c(void* arg0, int arg1);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
-extern "C" void func_ov017_021c0580(void* arg0, int arg1, const char* arg2, void* arg3);
+extern "C" void OpenBattleRecordsList_ov017_021c0580(void* recordsMenu, int listId, const char* fileName, void* setupFunction);
 extern "C" int func_0209cd50(int arg0);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
@@ -404,10 +404,10 @@ extern "C" ARM void func_ov017_021c0850(Struct_ov017_021c0850_2* arg0) {
             PrependToQueue_020469f8(var17, var18);
             return;
         case 2:
-            func_ov017_021c0580(arg0, 1, data_ov017_021d7f00, (void*)func_ov004_0215502c);
+            OpenBattleRecordsList_ov017_021c0580(arg0, 1, data_ov017_021d7f00, (void*)func_ov004_0215502c);
             return;
         case 3:
-            func_ov017_021c0580(arg0, 2, data_ov017_021d7f07, (void*)func_ov004_021560b0);
+            OpenBattleRecordsList_ov017_021c0580(arg0, 2, data_ov017_021d7f07, (void*)func_ov004_021560b0);
             return;
         case 4:
             func_ov017_021c0820((Struct_ov017_021c0580*)arg0);
@@ -418,13 +418,13 @@ extern "C" ARM void func_ov017_021c0850(Struct_ov017_021c0850_2* arg0) {
             PrependToQueue_020469f8(var17, var18);
             return;
         case 5:
-            func_ov017_021c0580(arg0, 4, data_ov017_021d7f12, (void*)func_ov004_02156dc8);
+            OpenBattleRecordsList_ov017_021c0580(arg0, 4, data_ov017_021d7f12, (void*)func_ov004_02156dc8);
             return;
         case 6:
-            func_ov017_021c0580(arg0, 5, data_ov017_021d7f19, (void*)func_ov004_021677b4);
+            OpenBattleRecordsList_ov017_021c0580(arg0, 5, data_ov017_021d7f19, (void*)func_ov004_021677b4);
             return;
         case 7:
-            func_ov017_021c0580(arg0, 6, data_ov017_021d7f22, (void*)func_ov004_0216aa70);
+            OpenBattleRecordsList_ov017_021c0580(arg0, 6, data_ov017_021d7f22, (void*)func_ov004_0216aa70);
             return;
         case 0: {
             SetMainBrightness(var1, 0, 0xf);
