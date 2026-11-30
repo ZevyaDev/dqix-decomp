@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "Resource/StringList.h"
 
-extern "C" void func_0203c198(char* arg0);
+extern "C" void ClearSpriteText_0203c198(char* spriteText);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void __clear(void* arg0, int arg1);
 #if defined(jpn)
@@ -32,7 +32,7 @@ extern "C" ARM void ClearPanelCommand_ov000_0217f518(char* panel) {
     *(short*)(panel + 0x2c) = -1;
     *(char*)(panel + 0x2e) = -1;
     *(short*)(panel + 0x26) = 0;
-    func_0203c198(panel + 0x50);
+    ClearSpriteText_0203c198(panel + 0x50);
 #if defined(jpn)
     *(char*)(panel + 0x47d) = -1;
 #else
