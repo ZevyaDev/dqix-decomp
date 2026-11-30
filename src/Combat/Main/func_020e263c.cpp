@@ -5,7 +5,7 @@ struct SpriteAnimationList_0205a254;
 struct SpriteAnimationList_0205a330;
 struct YesNoWindow_020e2604;
 
-extern "C" void func_020e269c(void* arg0);
+extern "C" void UpdateYesNoWindowSelection_020e269c(void* yesNoWindow);
 extern "C" void UpdateYesNoWindowCursorPosition_020e2604(struct YesNoWindow_020e2604* yesNoWindow);
 
 struct SpriteAnimation_020e263c {
@@ -26,7 +26,7 @@ extern "C" ARM void UpdateYesNoWindow_020e263c(struct YesNoWindow_020e263c_2* ye
     if (yesNoWindow->pCursorAnimationList_20_ == NULL) {
         return;
     }
-    func_020e269c(yesNoWindow);
+    UpdateYesNoWindowSelection_020e269c(yesNoWindow);
     ((OBJSpriteSet::List*)(yesNoWindow->pCursorAnimationList_20_))->PlaySpriteAnimation(yesNoWindow->cursorAnimationIndex_1c_);
     unsigned char animationFlags = yesNoWindow->cursorAnimationFlags_1e_;
     struct SpriteAnimation_020e263c* animation = ((SpriteAnimation_020e263c*)((OBJSpriteSet::List*)(yesNoWindow->pCursorAnimationList_20_))->GetSprite(yesNoWindow->cursorAnimationIndex_1c_));

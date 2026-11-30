@@ -18,20 +18,20 @@ struct Struct_020e1e4c {
     struct Struct_020e1eb0_2* unknown_4_;
     signed char unknown_8_;
     char unknown_9_;
-    struct Struct_020e1eb0 unknown_a_[1];
+    struct Struct_020e1eb0 entryBounds_a_[1];
 };
 
-// USA: func_020e1eb0
-extern "C" ARM int func_020e1eb0(struct Struct_020e1e4c* arg0, int arg1, int arg2) {
-    int var0;
-    for (var0 = 0; var0 < arg0->unknown_8_; var0++) {
-        struct Struct_020e1eb0_2* var1 = arg0->unknown_4_;
-        int var2 = var1->unknown_38_ + arg0->unknown_a_[var0].unknown_0_;
-        int var3 = var1->unknown_39_ + arg0->unknown_a_[var0].unknown_2_;
-        int var4 = var1->unknown_38_ + arg0->unknown_a_[var0].unknown_4_;
-        int var5 = var1->unknown_39_ + arg0->unknown_a_[var0].unknown_6_;
-        if (var2 <= arg1 && arg1 <= var4 && var3 <= arg2 && arg2 <= var5) {
-            return var0;
+// USA: FindCanvasEntryAtPoint_020e1eb0
+extern "C" ARM int FindCanvasEntryAtPoint_020e1eb0(struct Struct_020e1e4c* canvasWindow, int x, int y) {
+    int i;
+    for (i = 0; i < canvasWindow->unknown_8_; i++) {
+        struct Struct_020e1eb0_2* layout = canvasWindow->unknown_4_;
+        int left = layout->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_0_;
+        int top = layout->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_2_;
+        int right = layout->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_4_;
+        int bottom = layout->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_6_;
+        if (left <= x && x <= right && top <= y && y <= bottom) {
+            return i;
         }
     }
     return -1;
