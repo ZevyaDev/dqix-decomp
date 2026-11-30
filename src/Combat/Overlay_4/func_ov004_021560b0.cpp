@@ -13,9 +13,9 @@ extern char data_ov004_02170360[Enum_ov004_021560b0_14 * 4];
 
 extern "C" int SetMenuCallbacks_ov011_02184a24(int, void*, int);
 
-// USA: func_ov004_021560b0
-extern "C" ARM int func_ov004_021560b0(SafeAllocator* arg0, int arg1) {
-    void* var0 = arg0->Allocate(Enum_ov004_021560b0_14 * 4);
-    memcpy(var0, data_ov004_02170360, Enum_ov004_021560b0_14 * 4);
-    return SetMenuCallbacks_ov011_02184a24(arg1, var0, Enum_ov004_021560b0_14);
+// USA: SetupItemListMenu_ov004_021560b0
+extern "C" ARM int SetupItemListMenu_ov004_021560b0(SafeAllocator* allocator, int menu) {
+    void* callbacks = allocator->Allocate(Enum_ov004_021560b0_14 * 4);
+    memcpy(callbacks, data_ov004_02170360, Enum_ov004_021560b0_14 * 4);
+    return SetMenuCallbacks_ov011_02184a24(menu, callbacks, Enum_ov004_021560b0_14);
 }

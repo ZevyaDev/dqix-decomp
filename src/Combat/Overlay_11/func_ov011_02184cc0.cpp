@@ -14,9 +14,9 @@ extern "C" void* GetNPCManager_0203cf4c(void);
 struct ScriptValue_ov011_02184c30;
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 
-struct Struct_ov011_021849bc;
-extern "C" int func_ov011_021849bc(struct Struct_ov011_021849bc* arg0, int arg1);
-extern "C" void func_ov011_021849ac(void* arg0, unsigned int arg1);
+struct Menu_ov011_021849bc;
+extern "C" int TestMenuFieldUnloadFlags_ov011_021849bc(struct Menu_ov011_021849bc* menu, int flags);
+extern "C" void SetMenuFieldUnloadFlags_ov011_021849ac(void* menu, unsigned int flags);
 
 extern "C" void SaveNPCStates_0203e0a0(void* manager, unsigned short zoneId);
 extern "C" void* UnloadZone_ov017_0219bf74(void);
@@ -29,35 +29,35 @@ extern "C" void UnloadFieldObjects_ov017_021a316c(int gameResources);
 
 extern "C" void UnloadFieldIcons_ov017_0219b938(int gameResources);
 
-// USA: func_ov011_02184cc0
-extern "C" ARM int func_ov011_02184cc0(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = (int)GetGameResources();
-    struct Struct_ov011_021849bc* var1 = (struct Struct_ov011_021849bc*)GetCurrentMenu_ov017_021b2164();
-    void* var2 = GetNPCManager_0203cf4c();
-    void* var3 = GetZone3D_02012fe4();
+// USA: UnloadFieldForCurrentMenu_ov011_02184cc0
+extern "C" ARM int UnloadFieldForCurrentMenu_ov011_02184cc0(struct ScriptValue_ov011_02184c30* params) {
+    int resources = (int)GetGameResources();
+    struct Menu_ov011_021849bc* menu = (struct Menu_ov011_021849bc*)GetCurrentMenu_ov017_021b2164();
+    void* npcManager = GetNPCManager_0203cf4c();
+    void* zone = GetZone3D_02012fe4();
 
-    switch (func_ov011_02184c30(arg0)) {
+    switch (func_ov011_02184c30(params)) {
     case 0:
-        if (func_ov011_021849bc(var1, 1)) return 1;
-        SaveNPCStates_0203e0a0(var2, *(unsigned short*)var3);
+        if (TestMenuFieldUnloadFlags_ov011_021849bc(menu, 1)) return 1;
+        SaveNPCStates_0203e0a0(npcManager, *(unsigned short*)zone);
         UnloadZone_ov017_0219bf74();
-        func_ov011_021849ac(var1, 1);
+        SetMenuFieldUnloadFlags_ov011_021849ac(menu, 1);
         break;
     case 1:
-        if (func_ov011_021849bc(var1, 2)) return 1;
-        SaveNPCStates_0203e0a0(var2, *(unsigned short*)var3);
-        ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8((void*)var0);
-        ResetNPCManager_0203cfb4((struct NPCManager_0203cfb4*)var2);
-        UnloadFieldObjects_ov017_021a316c(var0);
-        SetFlags04((GameResources*)var0, 8);
-        SetFlags04((GameResources*)var0, 0x10);
-        func_ov011_021849ac(var1, 2);
+        if (TestMenuFieldUnloadFlags_ov011_021849bc(menu, 2)) return 1;
+        SaveNPCStates_0203e0a0(npcManager, *(unsigned short*)zone);
+        ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8((void*)resources);
+        ResetNPCManager_0203cfb4((struct NPCManager_0203cfb4*)npcManager);
+        UnloadFieldObjects_ov017_021a316c(resources);
+        SetFlags04((GameResources*)resources, 8);
+        SetFlags04((GameResources*)resources, 0x10);
+        SetMenuFieldUnloadFlags_ov011_021849ac(menu, 2);
         break;
     case 2:
-        if (func_ov011_021849bc(var1, 4)) return 1;
-        UnloadFieldIcons_ov017_0219b938(var0);
-        ((SafeAllocator*)((void*)(var0 + 0x9c)))->Reset();
-        func_ov011_021849ac(var1, 4);
+        if (TestMenuFieldUnloadFlags_ov011_021849bc(menu, 4)) return 1;
+        UnloadFieldIcons_ov017_0219b938(resources);
+        ((SafeAllocator*)((void*)(resources + 0x9c)))->Reset();
+        SetMenuFieldUnloadFlags_ov011_021849ac(menu, 4);
         break;
     }
     return 1;

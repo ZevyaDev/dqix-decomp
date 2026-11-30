@@ -19,8 +19,8 @@ extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void QueueAllPartyMemberModelLoads_ov017_0218f758(void* gameResources);
 
-struct Struct_ov011_021849bc;
-extern "C" int func_ov011_021849bc(struct Struct_ov011_021849bc* arg0, int arg1);
+struct Menu_ov011_021849bc;
+extern "C" int TestMenuFieldUnloadFlags_ov011_021849bc(struct Menu_ov011_021849bc* menu, int flags);
 
 struct Struct_ov017_021a3ef0_12;
 extern "C" void func_ov017_021b2200(struct Struct_ov017_021a3ef0_12* arg0);
@@ -64,9 +64,9 @@ extern "C" ARM int func_ov017_021b2758(Struct_ov017_021b2758_3* arg0) {
     SetCamera_020100c4(var0, arg0->unknown_44_);
 
     if (data_ov017_021d83f0.unknown_4_ != 0) {
-        if (func_ov011_021849bc((struct Struct_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 1)) arg0->unknown_38_.unknown1_0_.unknown_0_0_ = 1;
-        if (func_ov011_021849bc((struct Struct_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 2)) arg0->unknown_38_.unknown_0_ |= 2;
-        if (func_ov011_021849bc((struct Struct_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 4)) arg0->unknown_38_.unknown_0_ |= 4;
+        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 1)) arg0->unknown_38_.unknown1_0_.unknown_0_0_ = 1;
+        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 2)) arg0->unknown_38_.unknown_0_ |= 2;
+        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 4)) arg0->unknown_38_.unknown_0_ |= 4;
         func_ov017_021b2200((struct Struct_ov017_021a3ef0_12*)arg0);
         LoadFileTables_020a0c0c();
     }

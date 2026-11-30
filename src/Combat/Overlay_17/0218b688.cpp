@@ -350,7 +350,7 @@ extern "C" void func_ov017_021a0470(void* arg0);
 extern "C" void ClearGameObjects_0200fd58(GameState* gameState);
 extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void ClearOverlayStack_020a1de4();
-extern "C" void func_ov004_0216e9cc();
+extern "C" void SetupTitleMenu_ov004_0216e9cc();
 extern "C" void func_ov004_0216f854();
 
 struct Struct_02109bf4_9 {
@@ -842,7 +842,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         ResetMenuTask_ov017_021b2174((unsigned char*)var56);
         if (GetGameMode_0200fb9c((char*)var5) == 6) {
             SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var56, (char*)&data_ov017_021d736c);
-            SetMenuTaskSetupFunction_ov017_021b2bd0(var56, (int)func_ov004_0216e9cc, OVERLAY_ID(4));
+            SetMenuTaskSetupFunction_ov017_021b2bd0(var56, (int)SetupTitleMenu_ov004_0216e9cc, OVERLAY_ID(4));
         } else if (GetGameMode_0200fb9c((char*)var5) == 9) {
             SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var56, (char*)&data_ov017_021d7378);
             SetMenuTaskSetupFunction_ov017_021b2bd0(var56, (int)func_ov004_0216f854, OVERLAY_ID(4));

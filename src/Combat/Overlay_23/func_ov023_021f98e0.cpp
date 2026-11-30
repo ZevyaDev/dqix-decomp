@@ -7,8 +7,8 @@ struct Struct_ov009_0218aa28 {
 };
 extern "C" void Vector3fix_Add(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
 
-struct Struct_ov011_02184a18;
-extern "C" unsigned short func_ov011_02184a18(struct Struct_ov011_02184a18* arg0);
+struct Menu_ov011_02184a18;
+extern "C" unsigned short GetMenuCursorObjectId_ov011_02184a18(struct Menu_ov011_02184a18* menu);
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void StartMenuCallback_ov011_02184a40(void* menu, int callbackIndex);
@@ -47,7 +47,7 @@ public:
 
 // USA: func_ov023_021f98e0
 extern "C" ARM void func_ov023_021f98e0(void* arg0, void* arg1) {
-    unsigned short var0 = func_ov011_02184a18((struct Struct_ov011_02184a18*)arg1);
+    unsigned short var0 = GetMenuCursorObjectId_ov011_02184a18((struct Menu_ov011_02184a18*)arg1);
     void* var1 = GetMenuObjectList_ov011_021849c8(arg1);
     Struct_ov023_021f98e0* var2 = (Struct_ov023_021f98e0*)FindMenuObjectById_ov023_021f6880(var1, var0);
 
