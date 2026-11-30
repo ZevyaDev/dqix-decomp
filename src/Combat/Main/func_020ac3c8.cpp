@@ -10,19 +10,19 @@ enum { Enum_020ac3c8_29696 = 0x7400 };
 #include "GameState/GameState.h"
 #include "std_library_functions.h"
 
-// USA: func_020ac3c8
-extern "C" ARM int func_020ac3c8(unsigned int* arg0, short* arg1, int arg2) {
-    char* var0;
-    int var1;
-    memset(arg0, 0, 0x3c);
-    var0 = (char*)GameState::GetInstance() + Enum_020ac3c8_260;
-    memcpy(arg0, var0 + Enum_020ac3c8_29696, 0x3c);
-    for (var1 = 0; var1 < arg2; var1++) {
-        short var2 = arg1[var1];
-        if (var2 > 0) {
-            arg0[var2 / 32] |= (1 << (var2 % 32));
+// USA: AddEarnedAccolades_020ac3c8
+extern "C" ARM int AddEarnedAccolades_020ac3c8(unsigned int* earnedBits, short* accoladeIds, int idCount) {
+    char* recordsBase;
+    int i;
+    memset(earnedBits, 0, 0x3c);
+    recordsBase = (char*)GameState::GetInstance() + Enum_020ac3c8_260;
+    memcpy(earnedBits, recordsBase + Enum_020ac3c8_29696, 0x3c);
+    for (i = 0; i < idCount; i++) {
+        short accoladeId = accoladeIds[i];
+        if (accoladeId > 0) {
+            earnedBits[accoladeId / 32] |= (1 << (accoladeId % 32));
         }
     }
-    memcpy(var0 + Enum_020ac3c8_29696, arg0, 0x3c);
+    memcpy(recordsBase + Enum_020ac3c8_29696, earnedBits, 0x3c);
     return 1;
 }

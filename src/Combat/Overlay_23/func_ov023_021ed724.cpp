@@ -4,7 +4,7 @@
 
 extern "C" int GetEarnedAccoladeBits_020ac460(void* earnedBits);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
-extern "C" int func_020ac3c8(unsigned int* arg0, short* arg1, int arg2);
+extern "C" int AddEarnedAccolades_020ac3c8(unsigned int* earnedBits, short* accoladeIds, int idCount);
 extern "C" int SetBattleRecords_020ac494(void* records);
 
 struct BattleRecords_020a03c4 {
@@ -30,7 +30,7 @@ extern "C" ARM int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds
     for (int i = 0; i < idCount; i++) {
         idCopy[i] = accoladeIds[i];
     }
-    func_020ac3c8(earnedBits, idCopy, idCount);
+    AddEarnedAccolades_020ac3c8(earnedBits, idCopy, idCount);
     GetBattleRecords_020ac4c0(records);
     if (((struct BattleRecords_020a03c4*)records)->accoladeCount_10_0_ == 0) {
         resultFlags |= 1;
