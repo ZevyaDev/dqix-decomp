@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-struct Struct_ov011_02184750;
-extern "C" ARM void func_ov023_021f69bc(struct Struct_ov011_02184750* arg0);
+struct MenuObjectList_ov011_02184750;
+extern "C" ARM void DrawMenuObjects2D_ov023_021f69bc(struct MenuObjectList_ov011_02184750* objectList);
 
 // USA: DrawMenu2D_ov011_02184750
 extern "C" ARM void DrawMenu2D_ov011_02184750(void* menu) {
-    func_ov023_021f69bc((struct Struct_ov011_02184750*)((char*)menu + 0x118));
+    DrawMenuObjects2D_ov023_021f69bc((struct MenuObjectList_ov011_02184750*)((char*)menu + 0x118));
 }

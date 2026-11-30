@@ -221,9 +221,9 @@ extern "C" void func_ov017_021a9a9c(void *arg0, unsigned char arg1, unsigned cha
 extern "C" void func_ov017_021a8614(void *arg0, short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5);
 extern "C" void func_ov017_021ce110(int arg0, unsigned short arg1, unsigned short arg2, unsigned char arg3);
 extern "C" void func_0206e748(void *arg0, int arg1, int arg2, int arg3, int arg4);
-struct Struct_02061c04_27;
-struct Struct_02061c04_28;
-extern "C" void func_02064af8(Struct_02061c04_28*, Struct_02061c04_27*);
+struct TriggerArea_02061c04_27;
+struct FlagManager_02061c04_28;
+extern "C" void AppendTriggerArea_02064af8(FlagManager_02061c04_28*, TriggerArea_02061c04_27*);
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11*);
 extern "C" void ClearStatusFlags_02048418(unsigned char*, unsigned short);
@@ -683,7 +683,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             *(int *)(var72 + 0x10) = var79 + var78;
             *(int *)(var72 + 0x2c) = 0;
 
-            func_02064af8((Struct_02061c04_28*)flagManager, (Struct_02061c04_27*)var70);
+            AppendTriggerArea_02064af8((FlagManager_02061c04_28*)flagManager, (TriggerArea_02061c04_27*)var70);
         }
         return 1;
     }
