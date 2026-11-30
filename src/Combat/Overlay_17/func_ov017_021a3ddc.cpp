@@ -3,8 +3,8 @@
 struct Struct_ov017_021a185c;
 extern "C" void func_ov017_021a185c(Struct_ov017_021a185c* arg0);
 
-struct Struct_ov017_021a3ddc;
-extern "C" void func_ov017_021b8408(Struct_ov017_021a3ddc* arg0);
+struct BattleManager_ov017_021a3ddc;
+extern "C" void DrawBattleManager3D_ov017_021b8408(BattleManager_ov017_021a3ddc* battleManager);
 
 struct Struct_ov017_021a3ddc_2;
 extern "C" void func_ov017_021b6b44(Struct_ov017_021a3ddc_2* arg0);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov017_021a3ddc(void* arg0, void* arg1) {
 		func_ov017_021a185c((Struct_ov017_021a185c*)arg1);
 		break;
 	case 0xa:
-		func_ov017_021b8408((Struct_ov017_021a3ddc*)arg1);
+		DrawBattleManager3D_ov017_021b8408((BattleManager_ov017_021a3ddc*)arg1);
 		break;
 	case 0x17:
 		func_ov017_021b6b44((Struct_ov017_021a3ddc_2*)arg1);

@@ -4,7 +4,7 @@ extern "C" void func_ov017_021adc30(void* arg0);
 extern "C" void func_ov017_021a1880(void* arg0);
 extern "C" void func_ov017_021bb930(void* arg0);
 extern "C" void func_ov017_021b9904(char* arg0);
-extern "C" void func_ov017_021b8438(void* arg0);
+extern "C" void DrawBattleManager2D_ov017_021b8438(void* battleManager);
 extern "C" void func_ov017_021a5934(void*);
 extern "C" void func_ov017_021bae80(void* arg0);
 extern "C" void func_ov017_021babc8(void* arg0);
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		func_ov017_021b9904((char*)arg1);
 		break;
 	case 0xa:
-		func_ov017_021b8438(arg1);
+		DrawBattleManager2D_ov017_021b8438(arg1);
 		break;
 	case 0xc:
 		func_ov017_021a5934(arg1);
