@@ -17,7 +17,7 @@ extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f4(void);
 extern "C" ARM void* FindHeapById_ov011_021842c8(unsigned char* heap, unsigned int id);
 extern "C" ARM void InitHeapNode_ov011_021842a0(void* heap);
-extern "C" ARM void* func_ov011_02184324(void* arg0, void* arg1);
+extern "C" ARM void* AppendHeapSibling_ov011_02184324(void* heap, void* sibling);
 
 // USA: func_ov011_02184de4
 extern "C" ARM int func_ov011_02184de4(struct Struct_ov011_02184de4* arg0) {
@@ -52,6 +52,6 @@ extern "C" ARM int func_ov011_02184de4(struct Struct_ov011_02184de4* arg0) {
 
     ((SafeAllocator*)((char*)var6 + 4))->CreateTypeB(var8, var7, 4);
 
-    func_ov011_02184324(var1, var6);
+    AppendHeapSibling_ov011_02184324(var1, var6);
     return 1;
 }
