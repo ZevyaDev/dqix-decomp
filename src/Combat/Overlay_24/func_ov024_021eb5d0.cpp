@@ -305,7 +305,7 @@ extern "C" struct Struct_ov024_021eb5d0_5* GetActionTarget_ov000_021600f8(Battle
 struct Struct_ov024_021ea4d0_2;
 extern "C" int func_ov024_021ea4d0(Struct_ov024_021ea4d0*, Struct_ov024_021ea4d0_2*);
 extern "C" int func_ov024_021ea500(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eaa50_2* arg1, int arg2);
-extern "C" int func_ov000_02156cc4(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
+extern "C" int RollCriticalHit_ov000_02156cc4(void* battle, int attackerIndex, struct Struct_ov024_021eaa50_2* actionData, int hitCount);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int func_ov024_021e6798(GameObject*);
@@ -579,7 +579,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
     if (func_ov024_021ea500(arg0, var15, var18) != 0) var36 = 1;
     if (var36 != 0) {
         var34 = 0;
-        if (func_ov000_02156cc4(arg0->unknown_10_, var18, var15, var22) != 0) {
+        if (RollCriticalHit_ov000_02156cc4(arg0->unknown_10_, var18, var15, var22) != 0) {
             var35 = 1;
             arg0->unknown_4_->unknown_a_ |= 1;
         }
@@ -665,12 +665,12 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
                 if (var15->unknown_4_.unknown_0_0_ == 0x70 || var15->unknown_4_.unknown_0_0_ == 0x48) {
                     if (NextRandomMax((Random*)arg0->unknown_10_, 2) == 0) arg0->unknown_4_->unknown_a_ |= 1;
                 } else {
-                    if (func_ov000_02156cc4(arg0->unknown_10_, var18, var15, var22) != 0) arg0->unknown_4_->unknown_a_ |= 1;
+                    if (RollCriticalHit_ov000_02156cc4(arg0->unknown_10_, var18, var15, var22) != 0) arg0->unknown_4_->unknown_a_ |= 1;
                 }
             } else {
                 if (var35 != 0) arg0->unknown_4_->unknown_a_ |= 1;
             }
-            if (func_ov000_02156cc4(arg0->unknown_10_, var3, var46, var22) != 0) {
+            if (RollCriticalHit_ov000_02156cc4(arg0->unknown_10_, var3, var46, var22) != 0) {
                 arg0->unknown_c_->unknown_1c_.unknown_0_7_ = 1;
                 if (var6 != 0) arg0->unknown_4_->unknown_a_ |= 0x40;
                 else arg0->unknown_4_->unknown_a_ |= 0x20;
@@ -678,7 +678,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
             }
         } else {
             if (var34 != 0) {
-                if (func_ov000_02156cc4(arg0->unknown_10_, var3, var46, var22) != 0) {
+                if (RollCriticalHit_ov000_02156cc4(arg0->unknown_10_, var3, var46, var22) != 0) {
                     arg0->unknown_c_->unknown_1c_.unknown_0_7_ = 1;
                     arg0->unknown_4_->unknown_a_ |= 1;
                 }

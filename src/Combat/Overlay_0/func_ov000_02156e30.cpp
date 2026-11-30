@@ -32,7 +32,7 @@ extern "C" Struct_ov000_02156e30* func_02053c6c(unsigned char* gameObject);
 extern "C" int func_02085154(unsigned char* arg0);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
-extern "C" float func_ov000_02156118(struct Random* arg0, int arg1);
+extern "C" float GetCombatantBlockChance_ov000_02156118(struct Random* battle, int combatantIndex);
 
 static inline unsigned char* inline_ov000_02156cc4(GameObject* arg0) {
     return ((Struct_02000c9c_30*)arg0)->unknown_150_;
@@ -62,7 +62,7 @@ extern "C" ARM int func_ov000_02156e30(struct Random* arg0, int arg1, int arg2, 
     if (GameState::GetInstance()->GetCombatantByIndex(arg2) == NULL) {
         return 0;
     }
-    float var2 = func_ov000_02156118(arg0, arg2);
+    float var2 = GetCombatantBlockChance_ov000_02156118(arg0, arg2);
     if (inline_ov000_02156cc4_2(arg2) && (arg3->unknown_4_0_ == 0xf4 || arg3->unknown_4_0_ == 0xf5)) {
         GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
         Struct_ov000_02156e30* var4 = func_02053c6c((unsigned char*)var3);

@@ -29,37 +29,37 @@ enum { Enum_02085ab8_2296 = 0x860 };
 enum { Enum_02085ab8_2296 = 0x8f8 };
 #endif
 
-// USA: func_02085ab8
-extern "C" ARM int func_02085ab8(unsigned char* arg0, struct Struct_02085ab8* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned int var1 = arg1->unknown_19_4_;
-    if (var1 == 2) {
-        if ((arg0[Enum_02085ab8_2296] & 0x80) == 0) {
+// USA: GetSkillCritRateBonus_02085ab8
+extern "C" ARM int GetSkillCritRateBonus_02085ab8(unsigned char* memberData, struct Struct_02085ab8* actionData) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned int actionType = actionData->unknown_19_4_;
+    if (actionType == 2) {
+        if ((memberData[Enum_02085ab8_2296] & 0x80) == 0) {
             return 0;
         }
-        return GetSkillEntryBonus_0201137c((char*)var0, 0x67);
+        return GetSkillEntryBonus_0201137c((char*)gameState, 0x67);
     }
 
-    int var2 = 0x21;
-    if (*(short*)(arg0 + 0x2ac) > 0) {
-        var2 = ((struct Struct_02085ab8_2*)(arg0 + 0x29c))->unknown_0_4_;
+    int weaponType = 0x21;
+    if (*(short*)(memberData + 0x2ac) > 0) {
+        weaponType = ((struct Struct_02085ab8_2*)(memberData + 0x29c))->unknown_0_4_;
     }
 
-    int var3 = -1;
-    struct Struct_020e8c00* var4 = data_020e8c00;
-    while (var4->unknown_0_ != var3) {
-        if (var4->unknown_0_ == var2) {
-            var3 = (short)var4->unknown_4_;
+    int skillEntryId = -1;
+    struct Struct_020e8c00* entry = data_020e8c00;
+    while (entry->unknown_0_ != skillEntryId) {
+        if (entry->unknown_0_ == weaponType) {
+            skillEntryId = (short)entry->unknown_4_;
             break;
         }
-        var4++;
+        entry++;
     }
 
-    int var5 = 0;
-    if (var3 != -1) {
-        if (HasLearnedSkillEntry_02083b00(arg0, var3)) {
-            var5 += GetSkillEntryBonus_0201137c((char*)var0, var3);
+    int bonus = 0;
+    if (skillEntryId != -1) {
+        if (HasLearnedSkillEntry_02083b00(memberData, skillEntryId)) {
+            bonus += GetSkillEntryBonus_0201137c((char*)gameState, skillEntryId);
         }
     }
-    return var5;
+    return bonus;
 }

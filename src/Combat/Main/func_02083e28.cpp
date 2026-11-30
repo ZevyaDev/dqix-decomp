@@ -125,9 +125,9 @@ extern "C" int GetSkillMagicalMendingBonus_020861d0(unsigned char*);
 extern "C" int GetSkillMagicalMightBonus_0208623c(unsigned char*);
 extern "C" int GetSkillMaxHPBonus_020862a8(unsigned char*);
 extern "C" int GetSkillMaxMPBonus_02086314(unsigned char*);
-extern "C" int func_02085cd0(unsigned char*, int);
-extern "C" int func_02085f1c(unsigned char*, int);
-extern "C" int func_02085b88(unsigned char*);
+extern "C" int GetSkillWeaponAttackBonus_02085cd0(unsigned char*, int);
+extern "C" int GetSkillWeaponMaxMPBonus_02085f1c(unsigned char*, int);
+extern "C" int GetSkillShieldBlockBonus_02085b88(unsigned char*);
 struct Struct_02083e28_6;
 extern "C" void ClampHPAndMPToMax_020863e0(Struct_02083e28_6*);
 extern "C" void CopyItemData_020836e4(struct ItemData_0208358c_2*, struct ItemData_0208358c_2*);
@@ -279,8 +279,8 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
                 defense += item->unknown_0_->unknown_8_.unknown_1_2_;
             }
         }
-        attack += func_02085cd0((unsigned char*)memberData, -1);
-        int var34 = func_02085f1c((unsigned char*)memberData, -1) + var31;
+        attack += GetSkillWeaponAttackBonus_02085cd0((unsigned char*)memberData, -1);
+        int var34 = GetSkillWeaponMaxMPBonus_02085f1c((unsigned char*)memberData, -1) + var31;
         if (attack > 999) attack = 999;
         if (defense > 999) defense = 999;
         if (var34 > 999) var34 = 999;
@@ -355,15 +355,15 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         unsigned char weaponType = 0x21;
         if (items[8]->unknown_18_ > 0) weaponType = items[8]->unknown_8_4_;
         signed char var46 = weaponType;
-        attack += func_02085cd0((unsigned char*)memberData, var46);
+        attack += GetSkillWeaponAttackBonus_02085cd0((unsigned char*)memberData, var46);
         if (outStats->unknown_34_ == 0) {
-            maxMP += func_02085f1c((unsigned char*)memberData, var46);
+            maxMP += GetSkillWeaponMaxMPBonus_02085f1c((unsigned char*)memberData, var46);
         }
         struct ItemData_0208358c_2* shield;
         if (outStats->unknown_34_ != 0 && (shield = items[9]) != NULL && shield->unknown_18_ > 0) {
             struct ItemData_0208358c_2 savedShield = memberData->equipment_194_[9];
             CopyItemData_020836e4(&memberData->equipment_194_[9], shield);
-            blockChance += func_02085b88((unsigned char*)memberData);
+            blockChance += GetSkillShieldBlockBonus_02085b88((unsigned char*)memberData);
             CopyItemData_020836e4(&memberData->equipment_194_[9], &savedShield);
         }
         if (attack > 999) attack = 999;
