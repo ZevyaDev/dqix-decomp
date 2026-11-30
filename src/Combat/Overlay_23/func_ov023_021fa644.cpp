@@ -3,7 +3,7 @@
 #include "Resource/StringList.h"
 
 extern "C" void* func_ov011_021845f8(void*, int);
-extern "C" void* func_ov011_0218466c(void* arg0, unsigned short arg1);
+extern "C" void* FindMenuTextureNode_ov011_0218466c(void* menu, unsigned short id);
 
 struct Struct_020e03b8;
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov023_021fa644(Struct_ov023_021fa644_2* arg0, void* arg
         return;
     }
     void* var0 = func_ov011_021845f8(arg1, arg0->unknown_8_);
-    void* var1 = func_ov011_0218466c(arg1, arg0->unknown_a_);
+    void* var1 = FindMenuTextureNode_ov011_0218466c(arg1, arg0->unknown_a_);
     if (var0 == 0 || var1 == 0) {
         return;
     }

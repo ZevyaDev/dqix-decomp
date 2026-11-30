@@ -4032,7 +4032,7 @@ extern "C" void* func_ov004_0215c448(void*);
 extern "C" void* func_ov004_0215c474(void*);
 extern "C" int func_ov023_021f6f20(void*, int, int, int, int, unsigned int);
 extern "C" void* GetMenuObjectSprite_ov023_021f7318(void*);
-extern "C" Struct_ov004_0215c774_3* func_ov011_0218466c(void*, unsigned short);
+extern "C" Struct_ov004_0215c774_3* FindMenuTextureNode_ov011_0218466c(void*, unsigned short);
 extern "C" void func_ov023_021f7320(void*);
 extern "C" void AppendMenuObject_ov023_021f67ac(MenuObjectList_ov004_0215c30c*, MenuObject_ov004_0215c30c_2*);
 
@@ -4075,7 +4075,7 @@ extern "C" ARM int func_ov004_0215c774(void* arg0) {
     void* var8 = ExtractFileFromGP2((const char*)(var5), (const char*)(var6), (unsigned int*)(&var7));
 #endif
     void* var9 = GetMenuObjectSprite_ov023_021f7318(var1);
-    Struct_ov004_0215c774_3* var10 = func_ov011_0218466c(arg0, 0);
+    Struct_ov004_0215c774_3* var10 = FindMenuTextureNode_ov011_0218466c(arg0, 0);
     char* var11 = var10->unknown_4_;
     ((TextureArena*)(var11))->Restore();
     ((SPRSprite*)(var9))->Reset();

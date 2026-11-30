@@ -28,7 +28,7 @@ extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void func_ov011_0218438c(char* arg0);
 extern "C" void func_ov011_02184550(char* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
 extern "C" void CreateMenuHeap_ov011_021845c8(char* menu, void* bufferStart, unsigned int bufferSize);
-extern "C" void func_ov011_02184640(char* arg0, char* arg1);
+extern "C" void InitMenuTextureArena_ov011_02184640(char* menu, char* parentArena);
 extern "C" void func_ov011_02184694(char* arg0);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 
@@ -98,7 +98,7 @@ extern "C" ARM int func_ov017_021b24d0(Struct_ov017_021b24d0_3* arg0) {
     }
     unsigned int var5 = arg0->unknown_10_.GetMaxPossibleAllocation();
     CreateMenuHeap_ov011_021845c8(data_ov017_021d83f0.unknown_4_, arg0->unknown_10_.Allocate(var5), var5);
-    func_ov011_02184640(data_ov017_021d83f0.unknown_4_, ((Struct_ov017_021b24d0_2*)((char*)var0 + Enum_ov017_021b24d0_716))->unknown_c40_);
+    InitMenuTextureArena_ov011_02184640(data_ov017_021d83f0.unknown_4_, ((Struct_ov017_021b24d0_2*)((char*)var0 + Enum_ov017_021b24d0_716))->unknown_c40_);
     var1->RemoveTask(arg0->unknown_c_);
 #if !defined(jpn)
     arg0->unknown_c_ = -1;
