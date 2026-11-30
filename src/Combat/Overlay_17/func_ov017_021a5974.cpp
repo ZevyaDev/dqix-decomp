@@ -7,7 +7,7 @@
 
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
-extern "C" void func_ov002_021556fc(int arg0);
+extern "C" void DestroyFieldMenu_ov002_021556fc(int menu);
 extern "C" void func_020a1e54(int isPreviousReloaded);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_ov017_021a55b0(void* arg0);
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov017_021a5974(char* arg0) {
 #endif
     int var0 = data_ov017_021d83ac;
     if (var0 != 0) {
-        func_ov002_021556fc(var0);
+        DestroyFieldMenu_ov002_021556fc(var0);
         data_ov017_021d83ac = 0;
     }
     int var1 = (int)GetGameResources();

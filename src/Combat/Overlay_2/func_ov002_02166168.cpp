@@ -19,7 +19,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
-extern "C" int func_ov002_0216197c(int arg0, struct TextWindowManager_0205d81c *arg1);
+extern "C" int HasWindowCursorMark_ov002_0216197c(int windowId, struct TextWindowManager_0205d81c *windowManager);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
         if (var18 != 0) {
             *(short *) (var18 + 0xc2) = 0;
         }
-        if (func_ov002_0216197c(*(int *) (arg0 + 0x1bb8) & 0xff,
+        if (HasWindowCursorMark_ov002_0216197c(*(int *) (arg0 + 0x1bb8) & 0xff,
                                                                   (struct TextWindowManager_0205d81c *) OBJ))
         {
             RebuildMenuWindowText_ov002_0215b9a4(arg0, *(int *) (arg0 + 0x1bb8) & 0xff, 0);

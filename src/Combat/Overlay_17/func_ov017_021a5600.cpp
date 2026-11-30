@@ -44,9 +44,9 @@ extern "C" void func_02027304(unsigned char*, int);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(int);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_ov002_0215505c(char*);
-extern "C" void func_ov002_02154d40(char*, SafeAllocator*);
+extern "C" void AllocateFieldMenuBuffers_ov002_02154d40(char*, SafeAllocator*);
 extern "C" int func_ov002_02155960(char*, int);
-extern "C" void func_ov002_021556fc(char*);
+extern "C" void DestroyFieldMenu_ov002_021556fc(char*);
 extern "C" void func_ov017_021a55b0(Struct_ov017_021a5600_2*);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
             data_ov017_021d83ac = (char*)arg0->unknown_c_.Allocate(Enum_ov017_021a5600_9552);
             func_ov002_0215505c(data_ov017_021d83ac);
             func_ov002_021556ec(data_ov017_021d83ac, arg0->unknown_20_, arg0->unknown_21_);
-            func_ov002_02154d40(data_ov017_021d83ac, &arg0->unknown_c_);
+            AllocateFieldMenuBuffers_ov002_02154d40(data_ov017_021d83ac, &arg0->unknown_c_);
             Struct_ov017_021a5600 var8 = arg0->unknown_24_;
             char* var9 = data_ov017_021d83ac;
             *reinterpret_cast<unsigned char*>(var9 + Enum_ov017_021a5600_9532) = var8.unknown_0_;
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
     } else if (arg0->unknown_8_ == 1) {
         if (func_ov002_02155960(data_ov017_021d83ac, var5)) ++arg0->unknown_8_;
     } else if (arg0->unknown_8_ == 2) {
-        func_ov002_021556fc(data_ov017_021d83ac);
+        DestroyFieldMenu_ov002_021556fc(data_ov017_021d83ac);
         FontLoader_0208cb08* var10 = GetFontLoader_02094a00();
         ClearLoadedFontSets_02094b40(var10);
         CancelFontLoad_02094ab0(var10);

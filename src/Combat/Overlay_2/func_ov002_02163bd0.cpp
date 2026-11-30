@@ -56,7 +56,7 @@ extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void func_ov002_0215b814(char *arg0);
+extern "C" void RefreshPartyMemberEntries_ov002_0215b814(char *menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215d654(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov002_02163bd0(char *arg0) {
                 }
             }
         }
-        func_ov002_0215b814(arg0);
+        RefreshPartyMemberEntries_ov002_0215b814(arg0);
         *(unsigned char *) (arg0 + 0x1000 + REGIONAL_OFFSET(0xae9, 0xc21)) =
             *(unsigned char *) (arg0 + *(short *) (arg0 + REGIONAL_OFFSET(0x1a00 + 0xb6, 0x1b00 + 0xee)) + 0x1000 + REGIONAL_OFFSET(0xb2c, 0xc68));
         SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2 *) L(arg0), 0, 3);

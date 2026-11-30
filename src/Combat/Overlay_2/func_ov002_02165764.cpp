@@ -24,7 +24,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c 
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 extern "C" void func_ov002_02161b98(char *arg0);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
-extern "C" int func_ov002_0216197c(int arg0, struct TextWindowManager_0205d81c *arg1);
+extern "C" int HasWindowCursorMark_ov002_0216197c(int windowId, struct TextWindowManager_0205d81c *windowManager);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" char *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
@@ -159,7 +159,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
         }
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x12, 0);
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) OBJ, 0x13, 0);
-        if (func_ov002_0216197c(*(int *) (arg0 + 0x1bb8) & 0xff,
+        if (HasWindowCursorMark_ov002_0216197c(*(int *) (arg0 + 0x1bb8) & 0xff,
                                                                   (struct TextWindowManager_0205d81c *) OBJ))
         {
             RebuildMenuWindowText_ov002_0215b9a4(arg0, *(int *) (arg0 + 0x1bb8) & 0xff, 0);
