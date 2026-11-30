@@ -26,7 +26,7 @@ extern "C" void func_ov017_021c1220(void*);
 extern "C" void func_ov003_0217f248(struct Struct_ov003_0217f248*);
 extern "C" void func_ov017_021b1d04(void*);
 extern "C" void func_ov017_021b1f9c(void*);
-extern "C" void func_ov017_021b2368(void*);
+extern "C" void CopyMenuTaskToVRAM_ov017_021b2368(void*);
 extern "C" void func_ov017_021c166c(void*);
 extern "C" void func_ov017_021c19e0(void*);
 extern "C" void func_ov017_021be3b4(void*);
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov017_021a4368(void* arg0, Struct_ov017_021a4368_2* arg
     case 42: func_ov003_0217f248((Struct_ov003_0217f248*)arg1); return;
     case 43: func_ov017_021b1d04(arg1); return;
     case 44: func_ov017_021b1f9c(arg1); return;
-    case 45: func_ov017_021b2368(arg1); return;
+    case 45: CopyMenuTaskToVRAM_ov017_021b2368(arg1); return;
     case 46: func_ov017_021c166c(arg1); return;
     case 47: func_ov017_021c19e0(arg1); return;
     case 51: func_ov017_021be3b4(arg1); return;

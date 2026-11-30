@@ -12,17 +12,17 @@ extern Type_02000c9c_3 data_ov017_021d79e0[];
 
 extern int data_ov017_021d83f0;
 
-// USA: func_ov017_021b228c
-extern "C" ARM void func_ov017_021b228c(unsigned char* arg0) {
-    GameObject* var0 = GameState::GetInstance()->GetUnknownGameObject();
-    if (var0 != NULL) {
-        DisablePlayerControl_020397cc((struct Struct_02018300_3*)var0, 1);
+// USA: UpdateMenuTask_ov017_021b228c
+extern "C" ARM void UpdateMenuTask_ov017_021b228c(unsigned char* node) {
+    GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+    if (currentLeader != NULL) {
+        DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
     }
     if (!(data_ov017_021d83f0 & 1)) {
         data_ov017_021d79e0[8] = gNullMemberFunctionPointer_020e6d5c;
         data_ov017_021d83f0 |= 1;
     }
-    int var1 = *(int*)(arg0 + 8);
-    if (data_ov017_021d79e0[var1] == 0) return;
-    *(int*)(arg0 + 8) = (((Struct_ov017_021b228c*)arg0)->*data_ov017_021d79e0[var1])();
+    int state = *(int*)(node + 8);
+    if (data_ov017_021d79e0[state] == 0) return;
+    *(int*)(node + 8) = (((Struct_ov017_021b228c*)node)->*data_ov017_021d79e0[state])();
 }

@@ -23,7 +23,7 @@ struct Struct_ov003_0217f218;
 extern "C" void func_ov003_0217f218(Struct_ov003_0217f218* arg0);
 extern "C" void func_ov017_021b1cc4(void*);
 extern "C" void func_ov017_021b1fa0(void*);
-extern "C" void func_ov017_021b2348(void*);
+extern "C" void DrawMenuTask2D_ov017_021b2348(void*);
 extern "C" void func_ov017_021c162c(void*);
 extern "C" void func_ov017_021c19f8(void* arg0);
 extern "C" void func_ov017_021bef48(void*);
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		func_ov017_021b1fa0(arg1);
 		break;
 	case 0x2d:
-		func_ov017_021b2348(arg1);
+		DrawMenuTask2D_ov017_021b2348(arg1);
 		break;
 	case 0x2e:
 		func_ov017_021c162c(arg1);

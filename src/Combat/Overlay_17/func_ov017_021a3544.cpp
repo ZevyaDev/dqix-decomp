@@ -33,7 +33,7 @@ extern "C" {
     void func_ov003_0217ef58(void*, void*);
     void func_ov017_021b1564(void*, void*);
     void func_ov017_021b1e24(void*, void*);
-    void func_ov017_021b228c(void*, void*);
+    void UpdateMenuTask_ov017_021b228c(void*, void*);
     void func_ov017_021c1404(void*, void*);
     void func_ov017_021c17fc(void*, void*);
     void func_ov017_021c16cc(void*, void*);
@@ -192,7 +192,7 @@ extern "C" ARM void func_ov017_021a3544(void* arg0, void* arg1) {
         func_ov017_021b1e24(arg1, arg0);
         break;
     case 45:
-        func_ov017_021b228c(arg1, arg0);
+        UpdateMenuTask_ov017_021b228c(arg1, arg0);
         break;
     case 46:
         func_ov017_021c1404(arg1, arg0);
