@@ -73,7 +73,7 @@ struct Struct_ov026_021dc8fc {
 };
 struct Struct_ov017_021af66c_5 { char unknown_0_[Enum_02000c9c_F_336]; Struct_ov026_021dc8fc* unknown_150_; };
 struct Struct_ov026_021dc8fc_2 { unsigned short unknown_0_, unknown_2_; char unknown_4_[6]; unsigned short unknown_a_; };
-struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_, unknown_2_; };
+struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_, actionId_2_; };
 struct Struct_0208ab34_3 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4]; unsigned char unknown_f7c_; };
 struct Struct_ov026_021dc8fc_3 {
     char unknown_0_[0x22];
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
     else var18 = func_0209ab7c(arg5, var1, var5);
     for (int var19 = 0; var19 < var18; ++var19) {
         SpellEntry_0209a9dc_3* var20 = FindSpellEntry_0209a9dc(arg5, var5[var19]);
-        if (var20 && var20->unknown_2_) var4[var8++] = var20->unknown_2_;
+        if (var20 && var20->actionId_2_) var4[var8++] = var20->actionId_2_;
     }
     ActionTables_02108e10* var21 = GetActionTables_020797dc();
     for (int var22 = 0; var22 < var8; ++var22) var6[var22] = FindActionData_02079e2c((char*)var21, var4[var22]);

@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 
 struct SpellTable_0209a9dc_2;
-struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_; unsigned short unknown_2_; };
+struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_; unsigned short actionId_2_; };
 
 extern "C" struct SpellEntry_0209a9dc_3* FindSpellEntry_0209a9dc(struct SpellTable_0209a9dc_2* table, int spellId);
 
-// USA: func_0209acdc
-extern "C" ARM int func_0209acdc(struct SpellTable_0209a9dc_2* arg0, unsigned char* arg1, unsigned int arg2, unsigned short* arg3) {
-    unsigned int var0;
-    int var1 = 0;
-    for (var0 = 0; var0 < arg2; var0++) {
-        struct SpellEntry_0209a9dc_3* var2 = FindSpellEntry_0209a9dc(arg0, arg1[var0]);
-        if (var2 != NULL) {
-            arg3[var1] = var2->unknown_2_;
-            var1++;
+// USA: GetSpellActionIds_0209acdc
+extern "C" ARM int GetSpellActionIds_0209acdc(struct SpellTable_0209a9dc_2* spellTable, unsigned char* spellIds, unsigned int spellCount, unsigned short* outActionIds) {
+    unsigned int i;
+    int actionCount = 0;
+    for (i = 0; i < spellCount; i++) {
+        struct SpellEntry_0209a9dc_3* spellEntry = FindSpellEntry_0209a9dc(spellTable, spellIds[i]);
+        if (spellEntry != NULL) {
+            outActionIds[actionCount] = spellEntry->actionId_2_;
+            actionCount++;
         }
     }
-    return var1;
+    return actionCount;
 }

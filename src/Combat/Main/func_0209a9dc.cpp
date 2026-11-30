@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_; unsigned short unknown_2_; };
+struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_; unsigned short actionId_2_; };
 struct SpellTableBlock_0209a9dc {
     struct SpellEntry_0209a9dc_3 entries_0_[0x42];
     int count_108_;
