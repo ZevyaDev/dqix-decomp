@@ -25,29 +25,29 @@ enum { Enum_0201ba68_10272 = 0x2860 };
 enum { Enum_0201ba68_10272 = 0x2820 };
 #endif
 
-// USA: func_0201ba68
-extern "C" ARM void func_0201ba68(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0 || var0[Enum_0201ba68_10272] != 0) return;
+// USA: MarkZoneVisited_0201ba68
+extern "C" ARM void MarkZoneVisited_0201ba68(void* zone) {
+    unsigned char* zoneBytes = (unsigned char*)zone;
+    if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0 || zoneBytes[Enum_0201ba68_10272] != 0) return;
 
-    void* var1 = func_0205ec34();
-    if (*(unsigned short*)var0 >= 20000 && *(unsigned short*)var0 <= 0x752f) {
-        int var2 = func_02012f68(*(unsigned short*)var0);
-        if (var2 < 0) return;
-        SetFlag_0206df6c(var1, (unsigned char*)var1 + 0x8c, var2 + 0x5a + 0xa00, 1);
+    void* flagManager = func_0205ec34();
+    if (*(unsigned short*)zoneBytes >= 20000 && *(unsigned short*)zoneBytes <= 0x752f) {
+        int fieldIndex = func_02012f68(*(unsigned short*)zoneBytes);
+        if (fieldIndex < 0) return;
+        SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, fieldIndex + 0x5a + 0xa00, 1);
         return;
     }
-    if (*(unsigned short*)var0 >= 100 && *(unsigned short*)var0 <= 0x270f) {
-        int var3 = _s32_div_f(*(unsigned short*)var0, 100);
-        if (var3 >= 100) return;
-        SetFlag_0206df6c(var1, (unsigned char*)var1 + 0x8c, var3 + 0x96 + 0xa00, 1);
+    if (*(unsigned short*)zoneBytes >= 100 && *(unsigned short*)zoneBytes <= 0x270f) {
+        int areaIndex = _s32_div_f(*(unsigned short*)zoneBytes, 100);
+        if (areaIndex >= 100) return;
+        SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, areaIndex + 0x96 + 0xa00, 1);
         return;
     }
-    if (func_0201b588(*(unsigned short*)var0)) {
-        SetFlag_0206df6c(var1, (unsigned char*)var1 + 0x8c, 0x79d, 1);
+    if (func_0201b588(*(unsigned short*)zoneBytes)) {
+        SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, 0x79d, 1);
         return;
     }
-    int var4 = func_02012f24(*(unsigned short*)var0);
-    if (var4 < 0) return;
-    SetFlag_0206df6c(var1, (unsigned char*)var1 + 0x8c, var4 + 0x5a + 0xa00, 1);
+    int currentFieldIndex = func_02012f24(*(unsigned short*)zoneBytes);
+    if (currentFieldIndex < 0) return;
+    SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, currentFieldIndex + 0x5a + 0xa00, 1);
 }
