@@ -2,18 +2,18 @@
 #include "Input/Input.h"
 
 struct Struct_020e1e4c;
-extern "C" ARM int func_020e1eb0(struct Struct_020e1e4c* arg0, int arg1, int arg2);
+extern "C" ARM int FindCanvasEntryAtPoint_020e1eb0(struct Struct_020e1e4c* canvasWindow, int x, int y);
 
-// USA: func_020e1e4c
-extern "C" ARM int func_020e1e4c(struct Struct_020e1e4c* arg0) {
+// USA: GetTouchedCanvasEntry_020e1e4c
+extern "C" ARM int GetTouchedCanvasEntry_020e1e4c(struct Struct_020e1e4c* canvasWindow) {
     if (!g_touchInput.pressed_) {
         goto no_flag;
     }
     {
-        int var0, var1;
-        g_touchInput.GetTouchPoint(&var0, &var1);
-        int var2 = func_020e1eb0(arg0, (short)var0, (short)var1);
-        return (var2 < 0) ? -2 : var2;
+        int touchX, touchY;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
+        int entryIndex = FindCanvasEntryAtPoint_020e1eb0(canvasWindow, (short)touchX, (short)touchY);
+        return (entryIndex < 0) ? -2 : entryIndex;
     }
 no_flag:
     return -1;

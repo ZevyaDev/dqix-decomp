@@ -3,8 +3,8 @@
 struct Struct_020e12a8;
 extern "C" void SetEntryBounds_020e12a8(struct Struct_020e12a8* bounds, short left, short top, short right, short bottom);
 
-struct Struct_020e2bd8;
-extern "C" void func_020e2bd8(struct Struct_020e2bd8* arg0, int arg1, int arg2);
+struct DisplayWindow_020e2bd8;
+extern "C" void InitDisplayWindow_020e2bd8(struct DisplayWindow_020e2bd8* displayWindow, int isSubScreen, int windowIndex);
 
 // USA: func_020e15f8
 extern "C" ARM void func_020e15f8(char* arg0, int arg1, int arg2) {
@@ -17,5 +17,5 @@ extern "C" ARM void func_020e15f8(char* arg0, int arg1, int arg2) {
     }
     *(short*)(arg0 + 0x22) = 0x7fff;
     *(short*)(arg0 + 0x24) = 0xf0a;
-    func_020e2bd8((struct Struct_020e2bd8*)(arg0 + 0x28), arg1, arg2);
+    InitDisplayWindow_020e2bd8((struct DisplayWindow_020e2bd8*)(arg0 + 0x28), arg1, arg2);
 }

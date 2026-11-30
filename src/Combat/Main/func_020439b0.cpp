@@ -37,11 +37,11 @@ struct Struct_0200f3a4_13;
 extern "C" void UploadGlyphTexture_02041754(Struct_0204166c* arg0);
 extern "C" void func_02042af4(int arg0, unsigned char* arg1, int arg2);
 
-struct Struct_020439b0_3;
-extern "C" void func_020e2d2c(struct Struct_020439b0_3* arg0, int arg1, int arg2, int arg3, int arg4);
+struct DisplayWindow_020439b0_3;
+extern "C" void SetDisplayWindowRect_020e2d2c(struct DisplayWindow_020439b0_3* displayWindow, int x, int y, int width, int height);
 
-struct Struct_020439b0_4;
-extern "C" void func_020e2c34(struct Struct_020439b0_4* arg0);
+struct DisplayWindow_020439b0_4;
+extern "C" void ApplyDisplayWindow_020e2c34(struct DisplayWindow_020439b0_4* displayWindow);
 
 struct Struct_020439b0_5 {
     short unknown_0_;
@@ -274,7 +274,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
     }
 
     if ((*(Struct_020439b0_5*)(window + Enum_020439b0_2324)).unknown_8_ >= 2) {
-        func_020e2d2c((Struct_020439b0_3*)&messageWindow->unknown_1964_[0], 4, 0x76, 0xf8, 0x46);
+        SetDisplayWindowRect_020e2d2c((DisplayWindow_020439b0_3*)&messageWindow->unknown_1964_[0], 4, 0x76, 0xf8, 0x46);
         if ((*(unsigned char*)(window + Enum_020439b0_6498)) != 0) {
             SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->unknown_1964_[0], 1);
         }
@@ -285,7 +285,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         int y = (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).y_2_;
         int width = (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).width_4_;
         int height = (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).height_6_;
-        func_020e2d2c((Struct_020439b0_3*)&messageWindow->unknown_1964_[1], x + 2, y + 2, width - 4, height - 4);
+        SetDisplayWindowRect_020e2d2c((DisplayWindow_020439b0_3*)&messageWindow->unknown_1964_[1], x + 2, y + 2, width - 4, height - 4);
         if ((*(unsigned char*)(window + Enum_020439b0_6498)) != 0) {
             SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)&messageWindow->unknown_1964_[1], 1);
         }
@@ -293,6 +293,6 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
 
     int i;
     for (i = 0; i < 2; i++) {
-        func_020e2c34((Struct_020439b0_4*)&messageWindow->unknown_1964_[i]);
+        ApplyDisplayWindow_020e2c34((DisplayWindow_020439b0_4*)&messageWindow->unknown_1964_[i]);
     }
 }

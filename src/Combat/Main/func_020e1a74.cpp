@@ -6,13 +6,13 @@ extern "C" ARM void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439
 struct Struct_020e13dc;
 extern "C" ARM void func_020e13dc(struct Struct_020e13dc*);
 
-extern "C" ARM void func_020e2d4c(unsigned char*, unsigned char);
+extern "C" ARM void SetDisplayWindowScreen_020e2d4c(unsigned char*, unsigned char);
 
-struct Struct_020439b0_3;
-extern "C" ARM void func_020e2d2c(struct Struct_020439b0_3*, int, int, int, int);
+struct DisplayWindow_020439b0_3;
+extern "C" ARM void SetDisplayWindowRect_020e2d2c(struct DisplayWindow_020439b0_3*, int, int, int, int);
 
-struct Struct_020439b0_4;
-extern "C" ARM void func_020e2c34(struct Struct_020439b0_4*);
+struct DisplayWindow_020439b0_4;
+extern "C" ARM void ApplyDisplayWindow_020e2c34(struct DisplayWindow_020439b0_4*);
 
 struct Struct_020e1a74 {
     unsigned char unknown_0_[0x38];
@@ -45,12 +45,12 @@ extern "C" ARM void func_020e1a74(struct Struct_020e1a74_2* arg0) {
         arg0->unknown_4_->unknown_3f_ &= ~2;
     }
     if (arg0->unknown_4_->unknown_3f_0_) {
-        func_020e2d4c((unsigned char*)((char*)arg0 + 0x28), arg0->unknown_4_->unknown_3e_);
+        SetDisplayWindowScreen_020e2d4c((unsigned char*)((char*)arg0 + 0x28), arg0->unknown_4_->unknown_3e_);
         int var0 = arg0->unknown_4_->unknown_38_ + 2;
         int var1 = arg0->unknown_4_->unknown_39_ + 2;
         int var2 = arg0->unknown_4_->unknown_3a_ - 4;
         int var3 = arg0->unknown_4_->unknown_3b_ - 4;
-        func_020e2d2c((struct Struct_020439b0_3*)((char*)arg0 + 0x28), var0, var1, var2, var3);
-        func_020e2c34((struct Struct_020439b0_4*)((char*)arg0 + 0x28));
+        SetDisplayWindowRect_020e2d2c((struct DisplayWindow_020439b0_3*)((char*)arg0 + 0x28), var0, var1, var2, var3);
+        ApplyDisplayWindow_020e2c34((struct DisplayWindow_020439b0_4*)((char*)arg0 + 0x28));
     }
 }

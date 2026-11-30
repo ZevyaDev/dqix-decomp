@@ -26,9 +26,9 @@ struct Struct_ov000_02160c84 {
     char unknown_5770_[0x5778 - 0x5770];
     struct Struct_ov023_021d8c60* unknown_5588_;
     char unknown_577c_[0x57bc - 0x577c];
-    void* unknown_55cc_;
+    void* pAccoladeDisplay_55cc_;
     char unknown_57c0_[0x57e4 - 0x57c0];
-    unsigned int unknown_55f4_;
+    unsigned int flags_55f4_;
     char unknown_57e8_[0x71ec - 0x57e8];
 #else
     char unknown1_0_[0xea8];
@@ -40,9 +40,9 @@ struct Struct_ov000_02160c84 {
     char unknown_557c_[0x5588 - 0x557c];
     struct Struct_ov023_021d8c60* unknown_5588_;
     char unknown_558c_[0x55cc - 0x558c];
-    void* unknown_55cc_;
+    void* pAccoladeDisplay_55cc_;
     char unknown_55d0_[0x55f4 - 0x55d0];
-    unsigned int unknown_55f4_;
+    unsigned int flags_55f4_;
     char unknown_55f8_[0x6ffc - 0x55f8];
 #endif
     char unknown_6ffc_[1];
@@ -62,35 +62,35 @@ extern "C" void func_0203a0b4(struct Struct_0203a588_2* arg0);
 extern "C" void func_ov000_0218251c(void* arg0);
 extern "C" void func_ov026_021dddcc(struct Struct_ov000_02160c84* arg0);
 
-// USA: func_ov000_02160c84
-extern "C" ARM void func_ov000_02160c84(struct Struct_ov000_02160c84* arg0) {
-    if (arg0->unknown_55f4_ & 0x200) {
-        if (arg0->unknown_55cc_) {
-            DrawAccoladeDisplay_ov023_021eb4b8(arg0->unknown_55cc_);
+// USA: DrawBattleScene2D_ov000_02160c84
+extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c84* battleScene) {
+    if (battleScene->flags_55f4_ & 0x200) {
+        if (battleScene->pAccoladeDisplay_55cc_) {
+            DrawAccoladeDisplay_ov023_021eb4b8(battleScene->pAccoladeDisplay_55cc_);
         }
-        if (arg0->unknown_5574_) {
-            func_ov000_02175480(arg0->unknown_3760_);
-            func_ov013_02184a58(arg0->unknown_5574_);
+        if (battleScene->unknown_5574_) {
+            func_ov000_02175480(battleScene->unknown_3760_);
+            func_ov013_02184a58(battleScene->unknown_5574_);
 #if !defined(jpn)
-            if (arg0->unknown_5578_) {
-                func_ov013_02187784(arg0->unknown_5578_);
+            if (battleScene->unknown_5578_) {
+                func_ov013_02187784(battleScene->unknown_5578_);
             }
 #endif
-        } else if (arg0->unknown_5588_) {
-            func_ov000_02175480(arg0->unknown_3760_);
-            RedrawTextWindows_ov023_021d8c60(arg0->unknown_5588_);
-        } else if (!(arg0->unknown_55f4_ & 0x40000)) {
-            func_ov000_02173954(arg0->unknown_3760_);
+        } else if (battleScene->unknown_5588_) {
+            func_ov000_02175480(battleScene->unknown_3760_);
+            RedrawTextWindows_ov023_021d8c60(battleScene->unknown_5588_);
+        } else if (!(battleScene->flags_55f4_ & 0x40000)) {
+            func_ov000_02173954(battleScene->unknown_3760_);
         }
         func_0203a0b4(GetBattleNumberPopups_02039e70());
-        func_ov000_0218251c(arg0->unknown_6ffc_);
-        if (arg0->unknown_ea8_ == 7 && GetCurrentSubOverlay_020a1fa8() == 3) {
-            func_ov026_021dddcc(arg0);
+        func_ov000_0218251c(battleScene->unknown_6ffc_);
+        if (battleScene->unknown_ea8_ == 7 && GetCurrentSubOverlay_020a1fa8() == 3) {
+            func_ov026_021dddcc(battleScene);
         }
     }
     GameState::GetInstance()->GetTickCount();
-    struct MessageWindow_020444e0* var0 = GetMessageWindow_020421a0();
-    if (var0->unknown_998_) {
-        DrawMessageWindow_020444e0(var0);
+    struct MessageWindow_020444e0* messageWindow = GetMessageWindow_020421a0();
+    if (messageWindow->unknown_998_) {
+        DrawMessageWindow_020444e0(messageWindow);
     }
 }

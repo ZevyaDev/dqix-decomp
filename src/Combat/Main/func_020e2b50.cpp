@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_020e2b50
-extern "C" ARM void func_020e2b50(unsigned int arg0, int arg1) {
-    volatile unsigned short* var0 = (volatile unsigned short*)0x400004a;
-    unsigned int var1 = (*var0 & ~0x3f) | arg0;
-    if (arg1) var1 |= 0x20;
-    *var0 = var1;
+// USA: SetMainWindowOutsideLayers_020e2b50
+extern "C" ARM void SetMainWindowOutsideLayers_020e2b50(unsigned int layers, int isEffectEnabled) {
+    volatile unsigned short* windowOutsideControl = (volatile unsigned short*)0x400004a;
+    unsigned int windowOutside = (*windowOutsideControl & ~0x3f) | layers;
+    if (isEffectEnabled) windowOutside |= 0x20;
+    *windowOutsideControl = windowOutside;
 }

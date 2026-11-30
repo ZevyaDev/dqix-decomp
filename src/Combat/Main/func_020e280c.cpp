@@ -3,8 +3,8 @@
 
 extern "C" void ResetYesNoWindowCursor_020e25cc(signed char* yesNoWindow);
 extern "C" void BuildYesNoWindowText_020e1cdc(void* canvasWindow, void* objVRAMEnd);
-struct Struct_020e2604;
-extern "C" void func_020e2604(struct Struct_020e2604* arg0);
+struct YesNoWindow_020e2604;
+extern "C" void UpdateYesNoWindowCursorPosition_020e2604(struct YesNoWindow_020e2604* yesNoWindow);
 
 struct YesNoWindow_020e280c {
     unsigned char unknown_0_[0x10];
@@ -15,5 +15,5 @@ struct YesNoWindow_020e280c {
 extern "C" ARM void OpenYesNoWindow_020e280c(struct YesNoWindow_020e280c* yesNoWindow, void* objVRAMEnd) {
     ResetYesNoWindowCursor_020e25cc((signed char*)yesNoWindow);
     BuildYesNoWindowText_020e1cdc(yesNoWindow->pWindow_10_, objVRAMEnd);
-    func_020e2604((struct Struct_020e2604*)yesNoWindow);
+    UpdateYesNoWindowCursorPosition_020e2604((struct YesNoWindow_020e2604*)yesNoWindow);
 }
