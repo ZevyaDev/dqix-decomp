@@ -14,20 +14,20 @@ extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0
 struct SpriteAnimationList_0205a330;
 
 
-// USA: func_ov002_0215b0a8
+// USA: DrawSaveQuillSprite_ov002_0215b0a8
 // KEEP-NAME
-extern "C" ARM void func_ov002_0215b0a8(char* arg0) {
-    if ((*(int*)(arg0 + REGION_VALUE(0x22ac, 0x247c)) & 8) == 0) {
+extern "C" ARM void DrawSaveQuillSprite_ov002_0215b0a8(char* menu) {
+    if ((*(int*)(menu + REGION_VALUE(0x22ac, 0x247c)) & 8) == 0) {
         return;
     }
-    struct SpriteAnimationList_0205a254* var0 = *(struct SpriteAnimationList_0205a254**)(*(char**)(arg0 + REGION_VALUE(0x19c0, 0x1a68)) + 0x3c);
-    ((OBJSpriteSet::List*)(var0))->PlaySpriteAnimation(0);
-    struct SpriteAnimation_0205a254_2* var1 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var0))->GetSprite(0));
-    if (var1 != 0) {
-        *(unsigned char*)((char*)var1 + 0x15) |= 8;
+    struct SpriteAnimationList_0205a254* spriteList = *(struct SpriteAnimationList_0205a254**)(*(char**)(menu + REGION_VALUE(0x19c0, 0x1a68)) + 0x3c);
+    ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
+    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != 0) {
+        *(unsigned char*)((char*)sprite + 0x15) |= 8;
     }
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)var0))->UpdateAll(*(int*)(arg0 + REGION_VALUE(0x1a68, 0x1ba0)));
-    SetSpriteAnimationPosition_020e27ec(var0, 0, 0xd7, 0x96);
-    ((OBJSpriteSet::List*)(var0))->SetSpriteOBJIndex(0, 0);
-    ((OBJSpriteSet*)(*(void**)(arg0 + REGION_VALUE(0x19c0, 0x1a68))))->DrawAll();
+    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)spriteList))->UpdateAll(*(int*)(menu + REGION_VALUE(0x1a68, 0x1ba0)));
+    SetSpriteAnimationPosition_020e27ec(spriteList, 0, 0xd7, 0x96);
+    ((OBJSpriteSet::List*)(spriteList))->SetSpriteOBJIndex(0, 0);
+    ((OBJSpriteSet*)(*(void**)(menu + REGION_VALUE(0x19c0, 0x1a68))))->DrawAll();
 }
