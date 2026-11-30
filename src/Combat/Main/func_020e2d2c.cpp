@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
-struct Struct_020439b0_3 {
+struct DisplayWindow_020439b0_3 {
     unsigned char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
-    int unknown_20_;
+    int left_14_;
+    int top_18_;
+    int right_1c_;
+    int bottom_20_;
 };
 
-// USA: func_020e2d2c
-extern "C" ARM void func_020e2d2c(struct Struct_020439b0_3* arg0, int arg1, int arg2, int arg3, int arg4) {
-    arg0->unknown_14_ = arg1;
-    arg0->unknown_18_ = arg2;
-    arg0->unknown_1c_ = arg1 + arg3;
-    arg0->unknown_20_ = arg2 + arg4;
+// USA: SetDisplayWindowRect_020e2d2c
+extern "C" ARM void SetDisplayWindowRect_020e2d2c(struct DisplayWindow_020439b0_3* displayWindow, int x, int y, int width, int height) {
+    displayWindow->left_14_ = x;
+    displayWindow->top_18_ = y;
+    displayWindow->right_1c_ = x + width;
+    displayWindow->bottom_20_ = y + height;
 }

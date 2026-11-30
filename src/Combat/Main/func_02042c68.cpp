@@ -6,8 +6,8 @@ extern "C" void InitChoiceList_0205c790(char* choiceList);
 struct Struct_0204166c;
 extern "C" void ClearGlyphEntry_0204166c(struct Struct_0204166c* arg0);
 
-struct Struct_020e2bd8;
-extern "C" void func_020e2bd8(struct Struct_020e2bd8* arg0, int arg1, int arg2);
+struct DisplayWindow_020e2bd8;
+extern "C" void InitDisplayWindow_020e2bd8(struct DisplayWindow_020e2bd8* displayWindow, int isSubScreen, int windowIndex);
 
 struct Struct_02042c68;
 extern "C" void func_02042fcc(struct Struct_02042c68* arg0);
@@ -76,9 +76,9 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
     *(int*)(window + REGION_OFFSET(0x824, 0x954)) = 0;
     *(int*)(window + REGION_OFFSET(0x828, 0x958)) = 0;
     *(unsigned char*)(window + REGION_OFFSET(0x1790, 0x1962)) = 0;
-    func_020e2bd8((struct Struct_020e2bd8*)(window + REGION_OFFSET(0x1794, 0x1964)), 0, 0);
+    InitDisplayWindow_020e2bd8((struct DisplayWindow_020e2bd8*)(window + REGION_OFFSET(0x1794, 0x1964)), 0, 0);
 
-    func_020e2bd8((struct Struct_020e2bd8*)(window + REGION_OFFSET(0x17b8, 0x1988)), 0, 1);
+    InitDisplayWindow_020e2bd8((struct DisplayWindow_020e2bd8*)(window + REGION_OFFSET(0x17b8, 0x1988)), 0, 1);
 
     func_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x7e4, 0x914)));
     func_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x800, 0x930)));
