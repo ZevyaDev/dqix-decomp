@@ -9,7 +9,7 @@ extern "C" void StopSoundEffect_0205eabc(void* manager, void* handle, int fadeDu
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_020a2c8c(unsigned char* arg0);
+extern "C" void StartFollowCameraZoomOut_020a2c8c(unsigned char* camera);
 extern "C" void* GetMessageWindow_020421a0(void);
 
 struct Struct_02010604;
@@ -109,7 +109,7 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
         if (camera != 0) {
             if (g_keyManager.TestKeysHeld(2) == 0
                 || ((unsigned char*)GetMessageWindow_020421a0())[Enum_020531f0_6577] != 0) {
-                func_020a2c8c((unsigned char*)camera);
+                StartFollowCameraZoomOut_020a2c8c((unsigned char*)camera);
             }
         }
     }

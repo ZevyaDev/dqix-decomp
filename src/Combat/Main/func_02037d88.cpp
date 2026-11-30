@@ -42,8 +42,8 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 
-struct Struct_02037d88_12;
-extern "C" int func_020a2c70(struct Struct_02037d88_12* arg0);
+struct FollowCamera_02037d88_12;
+extern "C" int StartFollowCameraZoomIn_020a2c70(struct FollowCamera_02037d88_12* camera);
 
 struct Struct_02037d88;
 extern "C" int func_02052e44(Struct_02037d88*, signed char);
@@ -61,7 +61,7 @@ extern "C" void func_020a0140(struct Struct_02037d88_4* arg0, unsigned int arg1)
 
 extern "C" int SetBattleRecords_020ac494(void* records);
 
-extern "C" void func_020a2c8c(unsigned char* arg0);
+extern "C" void StartFollowCameraZoomOut_020a2c8c(unsigned char* camera);
 
 #if defined(jpn)
 enum { Enum_02037d88_0 = 12, Enum_02037d88_0_2 = 0x2d4, Enum_02037d88_0_3 = 0x1d0,
@@ -177,7 +177,7 @@ extern "C" ARM void func_02037d88(struct Struct_02037d88_7* arg0) {
                 int var18 = GetFollowCamera_020100f8((char*)var15);
                 if (var18 != 0) {
                     if (func_ov017_0219a370(var1) != 0) {
-                        if (func_020a2c70((struct Struct_02037d88_12*)var18) != 0) {
+                        if (StartFollowCameraZoomIn_020a2c70((struct FollowCamera_02037d88_12*)var18) != 0) {
                             SetFlags04((GameResources*)var1, 0x80);
                         }
                     }
@@ -221,7 +221,7 @@ extern "C" ARM void func_02037d88(struct Struct_02037d88_7* arg0) {
                     if (var28 != 0) {
                         unsigned char var29 = var28[0];
                         if (var29 == 1) {
-                            func_020a2c8c((unsigned char*)var27);
+                            StartFollowCameraZoomOut_020a2c8c((unsigned char*)var27);
                         } else if (var29 == 2) {
                             short var30 = *(short*)(var28 + 2);
                             if (var30 < 0x199) {

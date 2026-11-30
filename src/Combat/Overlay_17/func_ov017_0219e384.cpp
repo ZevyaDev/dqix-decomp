@@ -399,8 +399,8 @@ extern "C" void SetCameraOrbitTarget_0202ec5c(char*, int*);
 extern "C" void func_ov017_021982ac(void* arg0);
 extern "C" void ResetFollowCameraAngle_020a2718(char*);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
-struct Struct_020a2cbc;
-extern "C" void func_020a2cbc(Struct_020a2cbc*, int);
+struct FollowCamera_020a2cbc;
+extern "C" void SetFollowCameraZoomAllowed_020a2cbc(FollowCamera_020a2cbc*, int);
 extern "C" void func_020ae53c(int arg0);
 extern "C" void func_020a8740(void);
 extern "C" void func_02026b7c(unsigned char*);
@@ -967,7 +967,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var15, 1);
 			RestartMapDisplay_020dc2d0(0);
 		}
-		func_020a2cbc((Struct_020a2cbc*)var63, ((struct Struct_ov017_0219e384_5*)(var60 + 4))->unknown_0_0_ == 0 ? 1 : 0);
+		SetFollowCameraZoomAllowed_020a2cbc((FollowCamera_020a2cbc*)var63, ((struct Struct_ov017_0219e384_5*)(var60 + 4))->unknown_0_0_ == 0 ? 1 : 0);
 		func_020ae53c(1);
 		func_020a8740();
 		func_02026b7c((unsigned char*)(*(void**)(var1 + Enum_ov017_0219e384_14032)));
