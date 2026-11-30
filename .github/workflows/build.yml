@@ -117,18 +117,17 @@ jobs:
 
       - run: ninja check sha1 report
 
-      - name: Progress summary
+      - run: python -m pip install libclang==18.1.1
+
+      - name: Progress summary and badge data
         run: |
           {
             echo '### Progress (${{ inputs.label }})'
             echo '```'
-            python tools/report_badges.py build/${{ inputs.version }}/report.json -l '${{ inputs.label }}'
+            python tools/report_badges.py build/${{ inputs.version }}/report.json -l '${{ inputs.label }}' -o badges/${{ inputs.version }}
+            python tools/naming_badges.py ${{ inputs.version }} --fields -l '${{ inputs.label }}' -o badges/${{ inputs.version }}
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Generate badge data
-        if: inputs.publish-badges
-        run: python tools/report_badges.py build/${{ inputs.version }}/report.json -l '${{ inputs.label }}' -o badges/${{ inputs.version }}
 
       - uses: actions/upload-artifact@v4
         if: inputs.publish-badges

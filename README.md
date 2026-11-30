@@ -7,6 +7,16 @@
 [![EUR functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Feur%2Ffunctions.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
 [![EUR bytes](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Feur%2Fbytes.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
 
+[![USA named functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Fusa%2Fnamed_functions.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![USA named data](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Fusa%2Fnamed_data.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![USA named fields](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Fusa%2Fnamed_fields.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![JPN named functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Fjpn%2Fnamed_functions.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![JPN named data](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Fjpn%2Fnamed_data.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![JPN named fields](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Fjpn%2Fnamed_fields.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![EUR named functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Feur%2Fnamed_functions.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![EUR named data](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Feur%2Fnamed_data.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+[![EUR named fields](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZevyaDev%2Fdqix-decomp%2Fbadges-matching%2Feur%2Fnamed_fields.json)](https://github.com/ZevyaDev/dqix-decomp/actions/workflows/match.yml)
+
 ## 📖 About
 This project aims to create a **1:1 disassembly and decompilation** of *Dragon Quest IX: Sentinels of the Starry Skies* for the Nintendo DS.  
 The primary focus is on the USA and Japanese versions of the game, with the goal of making it fully recompilable.
