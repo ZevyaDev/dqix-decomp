@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020a28d0
-extern "C" ARM void func_020a28d0(unsigned char* arg0) {
-    *(unsigned int*)(arg0 + 0x240) = 0;
+// USA: DisableZoneCameraTurning_020a28d0
+extern "C" ARM void DisableZoneCameraTurning_020a28d0(unsigned char* camera) {
+    *(unsigned int*)(camera + 0x240) = 0;
 }

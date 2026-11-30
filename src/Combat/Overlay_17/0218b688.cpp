@@ -217,7 +217,7 @@ extern "C" void func_020120f0(void* arg0);
 extern "C" int func_02032370(int arg0);
 extern "C" void func_02039768(GameObject* arg0, void* arg1);
 extern "C" short GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
-extern "C" void func_020a2770(void* arg0, short arg1);
+extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" int rand();
 extern "C" void func_0201206c(void* arg0, int arg1);
 extern "C" void ClearFlagRange_0206dfe8(void* flagManager, int firstFlag, int flagCount);
@@ -774,7 +774,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         RebuildFieldPartyOrder_ov017_02191108(arg0, 1, 1, 1, 1);
     }
 
-    func_020a2770(var0, GetOwnPartyLeaderObjectIndex_020100b0(var5));
+    SetCameraTargetObjectIndex_020a2770(var0, GetOwnPartyLeaderObjectIndex_020100b0(var5));
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var5) == 0) {
         func_0201206c(var5, rand());
         if (GetGameMode_0200fb9c((char*)var5) != 5) {

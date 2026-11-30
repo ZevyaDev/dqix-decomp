@@ -9,8 +9,8 @@
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
-extern "C" int func_020a277c(void* arg0);
-extern "C" void func_020a2770(void* arg0, short arg1);
+extern "C" int GetCameraTargetObjectIndex_020a277c(void* camera);
+extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 typedef void (*Type_ov017_02191108)(void* obj, int value);
 extern "C" void UpdateLocalWirelessPartyMemberCount_0202c3e0(void* wireless);
 
@@ -45,9 +45,9 @@ extern "C" ARM void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, i
 
     void* followCamera = (void*)GetFollowCamera_020100f8((char*)gameState);
     if (followCamera != 0) {
-        int cameraTargetIndex = func_020a277c(followCamera);
+        int cameraTargetIndex = GetCameraTargetObjectIndex_020a277c(followCamera);
         if (cameraTargetIndex != 0xc9 && cameraTargetIndex != 0xca) {
-            ((Type_ov017_02191108)func_020a2770)(followCamera, leaderIndex);
+            ((Type_ov017_02191108)SetCameraTargetObjectIndex_020a2770)(followCamera, leaderIndex);
             if (recomputeCameraOffset != 0 && cameraTargetIndex != leaderIndex) {
                 func_020a2be8(followCamera);
             }

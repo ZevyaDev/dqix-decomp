@@ -16,7 +16,7 @@ extern "C" int IsFollowCameraRecentering_020a2cc4(unsigned char* camera);
 extern "C" void SetFollowCameraRecentering_020a2cd8(unsigned char* camera, int isRecentering);
 extern "C" void func_020a2908(unsigned char* arg0, struct Struct_020a2908* arg1);
 extern "C" void func_020a296c(unsigned char* arg0, struct Struct_020a2908* arg1);
-extern "C" void func_020a28d0(unsigned char* arg0);
+extern "C" void DisableZoneCameraTurning_020a28d0(unsigned char* camera);
 extern "C" void EnableZoneCameraTurning_020a28c4(unsigned char* camera);
 extern "C" void func_020a28e0(struct Struct_020a28e0* arg0);
 extern "C" void func_020a298c(unsigned char* arg0);
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov017_021982ac(void) {
                 func_020a28dc(var5, var7, var4->unknown_30_, var4->unknown_5c_);
             }
             if (!var4->unknown_2c_7_) {
-                func_020a28d0(var5);
+                DisableZoneCameraTurning_020a28d0(var5);
             }
             break;
         }

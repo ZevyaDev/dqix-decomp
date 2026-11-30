@@ -153,8 +153,8 @@ extern "C" void StartMessage_0204500c(void* window, int text, int arg2, int arg3
 #endif
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
-extern "C" int func_020a277c(void* arg0);
-extern "C" void func_020a2770(void* arg0, short arg1);
+extern "C" int GetCameraTargetObjectIndex_020a277c(void* camera);
+extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" void func_0205ec20(void* arg0, void* arg1, int arg2);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -477,8 +477,8 @@ extern "C" ARM void func_ov017_021acdf4(Struct_ov017_021acdf4* arg0, Queue_02046
             unsigned char* var39 = (unsigned char*)GetFollowCamera_020100f8((char*)var0);
             ShakeCamera_0202ea10(var39, 0xcc, 0x3e8);
             arg0->unknown_20_ = *(Vector3i*)(var39 + 0x10);
-            arg0->unknown_1f_ = func_020a277c(var39);
-            func_020a2770(var39, -1);
+            arg0->unknown_1f_ = GetCameraTargetObjectIndex_020a277c(var39);
+            SetCameraTargetObjectIndex_020a2770(var39, -1);
             *(Vector3i*)(var39 + 0x10) = arg0->unknown_20_;
             func_0205ec20(&gSoundEffectManager_02108760, 0, 0);
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 1, 0);
@@ -507,7 +507,7 @@ extern "C" ARM void func_ov017_021acdf4(Struct_ov017_021acdf4* arg0, Queue_02046
         }
     } else if (arg0->unknown1_1c_ == 0xd) {
         char* var43 = (char*)GetMessageWindow_020421a0();
-        func_020a2770((void*)GetFollowCamera_020100f8((char*)var0), arg0->unknown_1f_);
+        SetCameraTargetObjectIndex_020a2770((void*)GetFollowCamera_020100f8((char*)var0), arg0->unknown_1f_);
         RemoveEffectResource_02057f00(var3, 8);
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
         for (int var44 = 0; var44 < 5; var44++) {
