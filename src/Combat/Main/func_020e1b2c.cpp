@@ -38,7 +38,7 @@ struct Struct_020e1b2c_3 {
     struct Struct_020e1b2c_2* unknown_4_;
 };
 
-struct Struct_020e1674_2;
+struct CanvasWindow_020e1674_2;
 struct Struct_020e1288;
 
 extern "C" unsigned int func_020e1438(struct Struct_020e1b2c* arg0, unsigned int arg1,
@@ -48,13 +48,13 @@ extern "C" unsigned int GetOBJCharBoundaryShift_0209378c(int isSubScreen);
 extern "C" int GetOBJVRAMSize_020937f0(int isSubScreen);
 extern "C" int func_020e1288(struct Struct_020e1288* arg0);
 extern "C" void func_020e1384(struct Struct_020e1384* arg0);
-extern "C" void func_020e16f4(struct Struct_020e1674_2* arg0);
+extern "C" void LoadCanvasWindowPalette_020e16f4(struct CanvasWindow_020e1674_2* canvasWindow);
 
 // USA: func_020e1b2c
 extern "C" ARM int func_020e1b2c(struct Struct_020e1b2c_3* arg0, int arg1) {
     if (arg0->unknown_4_ == 0) return 0;
 
-    func_020e16f4((struct Struct_020e1674_2*)arg0);
+    LoadCanvasWindowPalette_020e16f4((struct CanvasWindow_020e1674_2*)arg0);
 
     struct Struct_020e1b2c* var0 = arg0->unknown_4_->unknown_8_;
     unsigned int var1 = arg0->unknown_4_->unknown_3b_;

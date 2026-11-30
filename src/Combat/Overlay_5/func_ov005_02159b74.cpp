@@ -33,9 +33,9 @@ extern int gSoundEffectManager_02108760;
 
 struct YesNoWindow_020e280c;
 extern "C" void OpenYesNoWindow_020e280c(YesNoWindow_020e280c*, void*);
-extern "C" void func_020e16dc(unsigned char* arg0, int arg1, short arg2);
-struct Struct_020e1674_2;
-extern "C" void func_020e1674(Struct_020e1674_2*, int, int);
+extern "C" void SetCanvasWindowTextColor_020e16dc(unsigned char* canvasWindow, int textColorIndex, short textColor);
+struct CanvasWindow_020e1674_2;
+extern "C" void ApplyCanvasWindowTextColor_020e1674(CanvasWindow_020e1674_2*, int, int);
 struct Struct_020e1e24;
 extern "C" void func_020e1e24(Struct_020e1e24*, unsigned short*, unsigned short*, int);
 struct YesNoWindow_020e28f0;
@@ -57,8 +57,8 @@ extern "C" ARM void func_ov005_02159b74(Struct_ov005_02153954* arg0) {
     arg0->unknown_e64_->inline_ov005_02159b74()->unknown_39_ = 0x4c;
 #endif
     unsigned char* var3 = arg0->unknown_e64_->unknown_10_;
-    func_020e16dc(var3, 0, 0x18c6);
-    func_020e1674((Struct_020e1674_2*)var3, 1, 0);
+    SetCanvasWindowTextColor_020e16dc(var3, 0, 0x18c6);
+    ApplyCanvasWindowTextColor_020e1674((CanvasWindow_020e1674_2*)var3, 1, 0);
     func_020e1e24((Struct_020e1e24*)var3, (unsigned short*)&var0, (unsigned short*)&var1, 0);
     SetYesNoWindowCursorPosition_020e28f0((YesNoWindow_020e28f0*)arg0->unknown_e64_, var0, var1 + 4);
     int var4 = GameState::GetInstance()->GetTickCount();

@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 
-struct Struct_020e1674 {
+struct CanvasLayout_020e1674 {
     char unknown_0_[0x3e];
-    unsigned char unknown_3e_;
+    unsigned char isSubScreen_3e_;
 };
-struct Struct_020e1674_2 {
+struct CanvasWindow_020e1674_2 {
     char unknown_0_[4];
-    struct Struct_020e1674* unknown_4_;
+    struct CanvasLayout_020e1674* pLayout_4_;
 };
-extern "C" void func_020e1674(struct Struct_020e1674_2* arg0, int arg1, int arg2);
+extern "C" void ApplyCanvasWindowTextColor_020e1674(struct CanvasWindow_020e1674_2* canvasWindow, int paletteEntry, int textColorIndex);
 
-extern "C" void UpdateCanvasDisplayWindow_020e1a74(struct Struct_020e1674_2* canvasWindow);
+extern "C" void UpdateCanvasDisplayWindow_020e1a74(struct CanvasWindow_020e1674_2* canvasWindow);
 
 struct YesNoWindow_020e2834 {
     char unknown_0_[0x10];
-    struct Struct_020e1674_2* pWindow_10_;
+    struct CanvasWindow_020e1674_2* pWindow_10_;
     signed char cursorIndex_14_;
     char unknown_15_[0x17 - 0x15];
     unsigned char isTouchSelected_17_;
@@ -28,15 +28,15 @@ extern "C" ARM void ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834(struct Y
 
     if (yesNoWindow->isTouchSelected_17_ != 0) {
         if (yesNoWindow->cursorIndex_14_ == 0) {
-            func_020e1674(yesNoWindow->pWindow_10_, 9, 1);
-            func_020e1674(yesNoWindow->pWindow_10_, 0xb, 0);
+            ApplyCanvasWindowTextColor_020e1674(yesNoWindow->pWindow_10_, 9, 1);
+            ApplyCanvasWindowTextColor_020e1674(yesNoWindow->pWindow_10_, 0xb, 0);
         } else {
-            func_020e1674(yesNoWindow->pWindow_10_, 9, 0);
-            func_020e1674(yesNoWindow->pWindow_10_, 0xb, 1);
+            ApplyCanvasWindowTextColor_020e1674(yesNoWindow->pWindow_10_, 9, 0);
+            ApplyCanvasWindowTextColor_020e1674(yesNoWindow->pWindow_10_, 0xb, 1);
         }
     } else {
-        func_020e1674(yesNoWindow->pWindow_10_, 9, 0);
-        func_020e1674(yesNoWindow->pWindow_10_, 0xb, 0);
+        ApplyCanvasWindowTextColor_020e1674(yesNoWindow->pWindow_10_, 9, 0);
+        ApplyCanvasWindowTextColor_020e1674(yesNoWindow->pWindow_10_, 0xb, 0);
     }
 
     UpdateCanvasDisplayWindow_020e1a74(yesNoWindow->pWindow_10_);

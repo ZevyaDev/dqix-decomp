@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_020e16dc
-extern "C" ARM void func_020e16dc(unsigned char* arg0, int arg1, short arg2) {
-    if (arg1 < 0) return;
-    if (arg1 < 2) {
-        *(short*)(arg0 + 0x22 + arg1 * 2) = arg2;
+// USA: SetCanvasWindowTextColor_020e16dc
+extern "C" ARM void SetCanvasWindowTextColor_020e16dc(unsigned char* canvasWindow, int textColorIndex, short textColor) {
+    if (textColorIndex < 0) return;
+    if (textColorIndex < 2) {
+        *(short*)(canvasWindow + 0x22 + textColorIndex * 2) = textColor;
     }
 }
