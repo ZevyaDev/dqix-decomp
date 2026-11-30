@@ -1,130 +1,115 @@
 #include "rc4.h"
 
-#define RC4_KEY_SIZE  (16)
-
-#define RC4_SBOX_XOR  (0x01)
-
 typedef struct {
-	int  i;
-	int  j;
-	u8   S[256];
-} RC4_Ctx;
+	int  unknown_0_;
+	int  unknown_4_;
+	unsigned char   unknown_8_[256];
+} Struct_ov029_jpn_021d94b4;
 
-static void RC4_Init(RC4_Ctx* ctx, const void* key, u32 key_len);
-static u8 RC4_Byte(RC4_Ctx* ctx);
-static u32 RC4_InitSBox(u8* sbox);
-static u32 RC4_EncryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size);
-static u32 RC4_DecryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size);
+static void func_ov029_jpn_021d94b4(Struct_ov029_jpn_021d94b4* arg0, const void* arg1, unsigned long arg2);
+static unsigned char func_ov029_jpn_021d9528(Struct_ov029_jpn_021d94b4* arg0);
+static unsigned long func_ov029_jpn_021d9574(unsigned char* arg0);
+static unsigned long func_ov029_jpn_021d9598(Struct_ov029_jpn_021d94b4* arg0, void* arg1, void* arg2, unsigned long arg3);
+static unsigned long func_ov029_jpn_021d9634(Struct_ov029_jpn_021d94b4* arg0, void* arg1, void* arg2, unsigned long arg3);
 
+static void func_ov029_jpn_021d94b4(Struct_ov029_jpn_021d94b4* arg0, const void* arg1, unsigned long arg2) {
+	unsigned char   var0;
+	unsigned char   var1;
+	int  var2;
+	unsigned char   var3;
+	int  var4;
+	int  var5;
 
-static void RC4_Init(RC4_Ctx* ctx, const void* key, u32 key_len) {
-	u8   tmp1;
-	u8   tmp2;
-	int  Ki;
-	u8   Si;
-	int  i;
-	int  j;
-	
-	Ki = 0;
-	Si = 0;
-	ctx->i = 0;
-	ctx->j = 0;
-	
-	for (j = 0; j < 256; j++) {
-		ctx->S[j] = j;
+	var2 = 0;
+	var3 = 0;
+	arg0->unknown_0_ = 0;
+	arg0->unknown_4_ = 0;
+
+	for (var5 = 0; var5 < 256; var5++) {
+		arg0->unknown_8_[var5] = var5;
 	}
-	
-	// Modification to RC4: i = 255 -> 0, instead of 0 -> 255
-	for (i = 255; i >= 0; i--) {
-		tmp1 = ctx->S[i];
-		Si = Si + ((u8*)key)[Ki] + tmp1;
-		tmp2 = ctx->S[Si];
-		
-		ctx->S[Si] = tmp1;
-		ctx->S[i] = tmp2;
-		
-		Ki++;
-		if (Ki >= key_len) {
-			Ki = 0;
+
+	for (var4 = 255; var4 >= 0; var4--) {
+		var0 = arg0->unknown_8_[var4];
+		var3 = var3 + ((unsigned char*)arg1)[var2] + var0;
+		var1 = arg0->unknown_8_[var3];
+
+		arg0->unknown_8_[var3] = var0;
+		arg0->unknown_8_[var4] = var1;
+
+		var2++;
+		if (var2 >= arg2) {
+			var2 = 0;
 		}
 	}
 }
 
+static unsigned char func_ov029_jpn_021d9528(Struct_ov029_jpn_021d94b4* arg0) {
+	unsigned char  var0;
+	unsigned char  var1;
+	unsigned char  var2;
+	unsigned char  var3;
 
-static u8 RC4_Byte(RC4_Ctx* ctx) {
-	u8  i;
-	u8  ival;
-	u8  j;
-	u8  jval;
-	
-	i = ctx->i + 1;
-	ival = ctx->S[i];
-	j = ival + ctx->j;
-	jval = ctx->S[j];
-	
-	ctx->i = i;
-	ctx->j = j;
-	
-	ctx->S[j] = ival;
-	ctx->S[i] = jval;
-	
-	return ctx->S[(ival + jval) & 0xFF];
+	var0 = arg0->unknown_0_ + 1;
+	var1 = arg0->unknown_8_[var0];
+	var2 = var1 + arg0->unknown_4_;
+	var3 = arg0->unknown_8_[var2];
+
+	arg0->unknown_0_ = var0;
+	arg0->unknown_4_ = var2;
+
+	arg0->unknown_8_[var2] = var1;
+	arg0->unknown_8_[var0] = var3;
+
+	return arg0->unknown_8_[(var1 + var3) & 0xFF];
 }
 
-
-static u32 RC4_InitSBox(u8* sbox) {
-	int i;
-	for (i = 0; i < 256; i++) {
-		sbox[i] = (u8)i ^ RC4_SBOX_XOR;
+static unsigned long func_ov029_jpn_021d9574(unsigned char* arg0) {
+	int var0;
+	for (var0 = 0; var0 < 256; var0++) {
+		arg0[var0] = (unsigned char)var0 ^ 0x01;
 	}
-	
+
 	return 0;
 }
 
+static unsigned long func_ov029_jpn_021d9598(Struct_ov029_jpn_021d94b4* arg0, void* arg1, void* arg2, unsigned long arg3) {
+	unsigned char   var0[256];
+	unsigned long  var1;
+	unsigned char*  var2;
+	unsigned char*  var3;
 
-static u32 RC4_EncryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size) {
-	u8   sbox[256];
-	u32  offset;
-	u8*  src_bytes;
-	u8*  dst_bytes;
-	
-	if (size & 3) {
+	if (arg3 & 3) {
 		return -1;
 	}
-	
-	src_bytes = (u8*)src;
-	dst_bytes = (u8*)dst;
-	
-	RC4_InitSBox(&sbox[0]);
-	
-	for (offset = 0; offset < size; offset += 4) {
-		dst_bytes[offset]     = src_bytes[offset]     ^ RC4_Byte(ctx);
-		dst_bytes[offset + 1] = src_bytes[offset + 1] ^ RC4_Byte(ctx);
-		dst_bytes[offset + 2] = sbox[ src_bytes[offset + 2] ];
-		dst_bytes[offset + 3] = src_bytes[offset + 3];
+
+	var2 = (unsigned char*)arg1;
+	var3 = (unsigned char*)arg2;
+
+	func_ov029_jpn_021d9574(&var0[0]);
+
+	for (var1 = 0; var1 < arg3; var1 += 4) {
+		var3[var1]     = var2[var1]     ^ func_ov029_jpn_021d9528(arg0);
+		var3[var1 + 1] = var2[var1 + 1] ^ func_ov029_jpn_021d9528(arg0);
+		var3[var1 + 2] = var0[ var2[var1 + 2] ];
+		var3[var1 + 3] = var2[var1 + 3];
 	}
-	
+
 	return 0;
 }
 
-
-static u32 RC4_DecryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size) {
-	// Identical to encryption
-	return RC4_EncryptInstructions(ctx, src, dst, size);
+static unsigned long func_ov029_jpn_021d9634(Struct_ov029_jpn_021d94b4* arg0, void* arg1, void* arg2, unsigned long arg3) {
+	return func_ov029_jpn_021d9598(arg0, arg1, arg2, arg3);
 }
 
-
-u32 RC4_InitAndEncryptInstructions(void* key, void* dst, void* src, u32 size) {
-	RC4_Ctx ctx;
-	RC4_Init(&ctx, key, RC4_KEY_SIZE);
-	// Must coerce output to -1 or 0 like this to match
-	return RC4_EncryptInstructions(&ctx, dst, src, size) == -1 ? -1 : 0;
+unsigned long func_ov029_jpn_021d9640(void* arg0, void* arg1, void* arg2, unsigned long arg3) {
+	Struct_ov029_jpn_021d94b4 var0;
+	func_ov029_jpn_021d94b4(&var0, arg0, 16);
+	return func_ov029_jpn_021d9598(&var0, arg1, arg2, arg3) == -1 ? -1 : 0;
 }
 
-
-u32 RC4_InitAndDecryptInstructions(void* key, void* dst, void* src, u32 size) {
-	RC4_Ctx ctx;
-	RC4_Init(&ctx, key, RC4_KEY_SIZE);
-	// Must coerce output to -1 or 0 like this to match
-	return RC4_DecryptInstructions(&ctx, dst, src, size) == -1 ? -1 : 0;
+unsigned long func_ov029_jpn_021d9698(void* arg0, void* arg1, void* arg2, unsigned long arg3) {
+	Struct_ov029_jpn_021d94b4 var0;
+	func_ov029_jpn_021d94b4(&var0, arg0, 16);
+	return func_ov029_jpn_021d9634(&var0, arg1, arg2, arg3) == -1 ? -1 : 0;
 }

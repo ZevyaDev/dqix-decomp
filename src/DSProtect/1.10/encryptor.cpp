@@ -1,79 +1,68 @@
 extern "C" {
 #include "encryptor.h"
 
-#include "nitro_os.h"
 #include "rc4.h"
 }
 #include "NitroSDK/Cache.h"
 
+void func_ov029_jpn_021d9300(unsigned long* arg0) {
+	unsigned char   var0[16];
+	int  var1;
+	unsigned long  var2;
+	unsigned long  var3;
 
-void Encryptor_StartRange(u32* addr) {
-	u8   key[16];
-	int  i;
-	u32  key_ins;
-	u32  size;
-	
-	// First key is immediately prior to start address
-	key_ins = addr[-1];
-	
-	// Derive RC4 key
-	for (i = 0; i < 16; i++) {
-		key[i] = key_ins >> ((i % 4) * 8);
-		if (i % 15 == 0) {
-			key[i] ^= 0xFF;
+	var2 = arg0[-1];
+
+	for (var1 = 0; var1 < 16; var1++) {
+		var0[var1] = var2 >> ((var1 % 4) * 8);
+		if (var1 % 15 == 0) {
+			var0[var1] ^= 0xFF;
 		}
 	}
-	
-	// Search forward for second key to determine size
-	size = 0;
-	while (key_ins != addr[size]) {
-		size++;
+
+	var3 = 0;
+	while (var2 != arg0[var3]) {
+		var3++;
 	}
-	
-	if (size > 0) {
-		RC4_InitAndDecryptInstructions(&key[0], addr, addr, size * 4);
+
+	if (var3 > 0) {
+		func_ov029_jpn_021d9698(&var0[0], arg0, arg0, var3 * 4);
 	}
-	
-	CleanInvalidateCacheRange(addr, size * 4);
-	InvalidateInstructionCacheRange(addr, size * 4);
+
+	CleanInvalidateCacheRange(arg0, var3 * 4);
+	InvalidateInstructionCacheRange(arg0, var3 * 4);
 }
 
+void func_ov029_jpn_021d93cc(unsigned long* arg0) {
+	unsigned char   var0[16];
+	int  var1;
+	unsigned long  var2;
+	unsigned long  var3;
 
-void Encryptor_EndRange(u32* addr) {
-	u8   key[16];
-	int  i;
-	u32  key_ins;
-	u32  size;
-	
-	// Second key is immediately following the end address
-	key_ins = addr[1];
-	
-	// Derive RC4 key
-	for (i = 0; i < 16; i++) {
-		key[i] = key_ins >> ((i % 4) * 8);
-		if (i % 15 == 0) {
-			key[i] ^= 0xFF;
+	var2 = arg0[1];
+
+	for (var1 = 0; var1 < 16; var1++) {
+		var0[var1] = var2 >> ((var1 % 4) * 8);
+		if (var1 % 15 == 0) {
+			var0[var1] ^= 0xFF;
 		}
 	}
-	
-	// Search backward for first key
-	while (*addr != key_ins) {
-		addr--;
+
+	while (*arg0 != var2) {
+		arg0--;
 	}
-	
-	// The start address comes immediately after the first key
-	addr++;
-	
-	// Search forward from start to determine size
-	size = 0;
-	while (key_ins != addr[size]) {
-		size++;
+
+	arg0++;
+
+	var3 = 0;
+	while (var2 != arg0[var3]) {
+		var3++;
 	}
-	
-	if (size > 0) {
-		RC4_InitAndEncryptInstructions(&key[0], addr, addr, size * 4);
+
+	if (var3 > 0) {
+		func_ov029_jpn_021d9640(&var0[0], arg0, arg0, var3 * 4);
 	}
-	
-	CleanInvalidateCacheRange(addr, size * 4);
-	InvalidateInstructionCacheRange(addr, size * 4);
+
+	CleanInvalidateCacheRange(arg0, var3 * 4);
+	InvalidateInstructionCacheRange(arg0, var3 * 4);
 }

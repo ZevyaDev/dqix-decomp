@@ -2,13 +2,13 @@
 	.arm
 
 	.global __sinit_ov029_021d9a24
-	.extern Encryptor_DecodeFunctionTable
+	.extern func_ov029_021d9824
 
 // USA: func_ov029_021d9a24
 __sinit_ov029_021d9a24:
 	stmdb sp!, {lr}
 	add r0, pc, #4
-	bl Encryptor_DecodeFunctionTable
+	bl func_ov029_021d9824
 	ldmia sp!, {pc}
 .L_021d9a34:
 	.word 0x021dab94, 0x021dbb6c

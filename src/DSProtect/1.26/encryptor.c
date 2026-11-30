@@ -1,115 +1,93 @@
 #include "encryptor.h"
 
-#include "bss.h"
-#include "encoding_constants.h"
-#include "nitro_os.h"
-#include "rc4.h"
+static void func_ov029_021d97c0(register void* arg0, register unsigned long arg1);
 
-#define ROTL(x, a)  ((a) == 0 ? (x) : (((x) << (a)) | ((x) >> (32 - (a)))))
-
-static void clearDataAndInstructionCache(register void* start_addr, register u32 num_bytes);
-
-
-static asm void clearDataAndInstructionCache(register void* start_addr, register u32 num_bytes) {
-	/* This function is an inlining and combination of DC_FlushRange and IC_InvalidateRange. */
-	/* Both of these functions are implemented as asm functions in Nitro SDK: build/libraries/os/ARM9/src/os_cache.c */
-	
+static asm void func_ov029_021d97c0(register void* arg0, register unsigned long arg1) {
 	mov  ip, #0
 	add  r1, r1, r0
-	bic  r0, r0, #HW_CACHE_LINE_SIZE - 1
-	
+	bic  r0, r0, #31
 @1:
-	mcr  p15, 0, ip, c7, c10, 4  /* Wait write buffer empty */
-	
-	mcr  p15, 0, r0, c7, c14, 1  /* DC flush */
-	mcr  p15, 0, r0, c7, c5, 1   /* IC invalidate */
-	
-	add  r0, r0, #HW_CACHE_LINE_SIZE
+	mcr  p15, 0, ip, c7, c10, 4
+	mcr  p15, 0, r0, c7, c14, 1
+	mcr  p15, 0, r0, c7, c5, 1
+	add  r0, r0, #32
 	cmp  r0, r1
 	blt  @1
-	
 	bx   lr
 }
 
+unsigned long func_ov029_021d97e8(unsigned long arg0) {
+	unsigned char var0;
 
-u32 Encryptor_CategorizeInstruction(u32 instruction) {
-	u8 opcode;
-	
-	opcode = instruction >> INS_OPCODE_SHIFT;
-	
-	// Branch instruction
-	if ((opcode & 0x0E) == 0x0A) {
-		// BLX immediate type
-		if ((opcode & 0xF0) == 0xF0) {
-			return INS_TYPE_BLXIMM;
+	var0 = arg0 >> 24;
+
+	if ((var0 & 0x0E) == 0x0A) {
+		if ((var0 & 0xF0) == 0xF0) {
+			return Enum_ov029_021d97e8_1;
 		}
-		
-		// Link bit
-		if (opcode & INS_OPCODE_LINKBIT) {
-			return INS_TYPE_BL;
+
+		if (var0 & 0x01) {
+			return Enum_ov029_021d97e8_2;
 		} else {
-			return INS_TYPE_B;
+			return Enum_ov029_021d97e8_3;
 		}
 	}
-	
-	return INS_TYPE_OTHER;
+
+	return Enum_ov029_021d97e8_0;
 }
 
+void func_ov029_021d9824(Struct_ov029_021d9824* arg0) {
+	unsigned long*  var0;
+	unsigned long   var1;
+	unsigned long*  var2;
+	unsigned long   var3;
 
-void Encryptor_DecodeFunctionTable(FuncInfo* functions) {
-	u32*  addr;
-	u32   size;
-	u32*  end_addr;
-	u32   xorval;
-	
-	if (functions == NULL || functions->obfs_addr == 0) {
+	if (arg0 == 0 || arg0->unknown_0_ == 0) {
 		return;
 	}
-	
+
 	do {
-		xorval = ENC_XOR_START;
-		
-		addr = (u32*)functions->obfs_addr;
-		size = functions->obfs_size - (u32)&BSS - ENC_VAL_1;
-		
-		if (addr == NULL) {
+		var3 = 0xF03852CB;
+
+		var0 = (unsigned long*)arg0->unknown_0_;
+		var1 = arg0->unknown_4_ - (unsigned long)&data_ov029_021da8e0 - 0x1200;
+
+		if (var0 == 0) {
 			break;
 		}
-		
-		addr = (void*)addr - ENC_VAL_1;
-		end_addr = addr + (size / 4);
-		
-		for (; addr < end_addr; addr++) {
-			switch (Encryptor_CategorizeInstruction(*addr)) {
-				case INS_TYPE_BLXIMM:
-				case INS_TYPE_B:
+
+		var0 = (void*)var0 - 0x1200;
+		var2 = var0 + (var1 / 4);
+
+		for (; var0 < var2; var0++) {
+			switch (func_ov029_021d97e8(*var0)) {
+				case Enum_ov029_021d97e8_1:
+				case Enum_ov029_021d97e8_3:
 					{
-						u32 opcode = (*addr & INS_OPCODE_MASK) ^ (INS_OPCODE_LINKBIT << INS_OPCODE_SHIFT);
-						u32 operands = ((*addr & INS_OPERANDS_MASK) - ENC_VAL_2) & INS_OPERANDS_MASK;
-						
-						*addr = opcode | operands;
-						
-						xorval ^= *addr >> INS_OPCODE_SHIFT;
-						xorval &= ENC_XOR_MASK;
+						unsigned long var4 = (*var0 & 0xFF000000) ^ 0x01000000;
+						unsigned long var5 = ((*var0 & 0x00FFFFFF) - 0x482) & 0x00FFFFFF;
+
+						*var0 = var4 | var5;
+
+						var3 ^= *var0 >> 24;
+						var3 &= 0x00FFFFFF;
 					}
 					break;
-				
-				case INS_TYPE_BL:
-					// Link bit
-					*addr ^= (INS_OPCODE_LINKBIT << INS_OPCODE_SHIFT);
-					// Fall through
+
+				case Enum_ov029_021d97e8_2:
+					*var0 ^= 0x01000000;
 				default:
-					*addr ^= xorval;
-					
-					xorval ^= *addr;
-					xorval ^= *addr >> 8;
-					xorval &= ENC_XOR_MASK;
+					*var0 ^= var3;
+
+					var3 ^= *var0;
+					var3 ^= *var0 >> 8;
+					var3 &= 0x00FFFFFF;
 					break;
 			}
 		}
-		
-		clearDataAndInstructionCache((void*)(functions->obfs_addr - ENC_VAL_1), size);
-		
-		functions++;
-	} while (functions->obfs_addr != 0);
+
+		func_ov029_021d97c0((void*)(arg0->unknown_0_ - 0x1200), var1);
+
+		arg0++;
+	} while (arg0->unknown_0_ != 0);
 }

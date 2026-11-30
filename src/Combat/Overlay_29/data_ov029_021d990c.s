@@ -2,9 +2,9 @@
 
 #if defined(jpn)
 #else
-	.extern BSS
-	.global Encryptor_DecryptFunction
-Encryptor_DecryptFunction:
+	.extern data_ov029_021da8e0
+	.global data_ov029_021d990c
+data_ov029_021d990c:
 	.word 0x19151233
 	.word 0xe2b1ef63
 	.word 0xe5cc92c7
@@ -38,9 +38,9 @@ Encryptor_DecryptFunction:
 	.word 0xe20696cc
 	.word 0xe26903d0
 	.word 0xe8360ef8
-	.word BSS
-	.global Encryptor_EncryptFunction
-Encryptor_EncryptFunction:
+	.word data_ov029_021da8e0
+	.global data_ov029_021d9994
+data_ov029_021d9994:
 	.word 0x19151233
 	.word 0xe2b1ef63
 	.word 0xe5cc92cf
@@ -76,5 +76,5 @@ Encryptor_EncryptFunction:
 	.word 0xe0e3b6ff
 	.word 0xe28ee1ef
 	.word 0xe8d1ecc7
-	.word BSS
+	.word data_ov029_021da8e0
 #endif
