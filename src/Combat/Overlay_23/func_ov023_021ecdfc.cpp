@@ -5,7 +5,6 @@ struct BGLayer_0204b010;
 
 struct BGLayer_0204b8d0;
 
-
 struct Struct_ov023_021ecdfc {
     char unknown_0_[0x64];
     char unknown_64_[0x400 - 0x64];

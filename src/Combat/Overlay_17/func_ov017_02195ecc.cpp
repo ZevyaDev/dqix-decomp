@@ -8,7 +8,6 @@
 #define func_020ca4b4 func_020cbf80
 #endif
 
-
 struct Struct_02057a6c;
 
 extern "C" void __clear(void* arg0, int arg1);

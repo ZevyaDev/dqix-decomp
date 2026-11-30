@@ -20,7 +20,6 @@
 #define REGION_OFFSET_7 0x3000
 #endif
 
-
 extern "C" void func_ov000_021742c8(void* arg0);
 extern "C" void func_ov013_021870c0(void* arg0);
 struct Struct_ov000_02160ad0;

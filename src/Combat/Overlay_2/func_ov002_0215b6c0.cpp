@@ -1,6 +1,5 @@
 #include <globaldefs.h>
 
-
 struct Struct_ov002_0215b6c0 {
 #if defined(jpn)
     char unknown_0_[0x1a94];

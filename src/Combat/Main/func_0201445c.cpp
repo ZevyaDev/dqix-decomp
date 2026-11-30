@@ -7,7 +7,6 @@
 #include "Graphics/TextureArena.h"
 #include "NitroSDK/Graphics3D/Graphics3D.h"
 
-
 // USA: LoadZoneTextureSet_0201445c
 extern "C" ARM bool LoadZoneTextureSet_0201445c(Zone3D* zone, const void* entryData, unsigned int entrySize, const char* filePath)
 {

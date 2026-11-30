@@ -13,7 +13,6 @@
 #define func_020c9be0 func_020cb6ac
 #endif
 
-
 extern "C" {
     void func_020c9be0();
     void _ZN6Zone3D13func_02014b04Ev(void* arg0);

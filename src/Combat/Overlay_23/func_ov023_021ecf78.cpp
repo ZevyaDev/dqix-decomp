@@ -2,7 +2,6 @@
 #include "GameState/GameState.h"
 #include "Graphics/OBJSpriteSet.h"
 
-
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimationList_0205a330;
 

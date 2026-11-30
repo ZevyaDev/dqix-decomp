@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-
 // USA: UpdateAccoladeBanner_ov023_021ecbe8
 extern "C" ARM void UpdateAccoladeBanner_ov023_021ecbe8(char* arg0) {
 #if defined(jpn)

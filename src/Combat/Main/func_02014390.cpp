@@ -4,7 +4,6 @@
 #include "World/Zone3DTypes.h"
 #include "World/ZoneFeatures.h"
 
-
 // USA: LoadZoneBMBL_02014390
 extern "C" ARM int LoadZoneBMBL_02014390(Zone3D* zone, const void* entryData, unsigned int entrySize) {
     SafeAllocator* allocator = zone->pAllocator_68_;

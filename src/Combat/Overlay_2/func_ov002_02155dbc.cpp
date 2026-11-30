@@ -5,7 +5,6 @@
 #endif
 #include <globaldefs.h>
 
-
 struct TextWindowManager_0205d1e0;
 struct TextWindowManager_0205d228;
 struct TextWindowManager_0205d274;

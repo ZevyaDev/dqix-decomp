@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "Graphics/OBJSpriteSet.h"
 
-
 // USA: DrawSpriteSetMetatileAt_ov002_02154bcc
 extern "C" ARM void DrawSpriteSetMetatileAt_ov002_02154bcc(int x, int y, void* spriteSet, int metatileIndex, unsigned char objIndex, unsigned char paletteIndex) {
     int metatiles = *(int*)((char*)spriteSet + 0x40);

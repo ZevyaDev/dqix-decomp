@@ -2,7 +2,6 @@
 #include "NitroSDK/Matrix.h"
 #include "NitroSDK/Graphics3D/RenderConfig.h"
 
-
 // USA: SetRenderConfigView_ov017_02196048
 extern "C" ARM void SetRenderConfigView_ov017_02196048(int* eyePosition, int* upDirection, int* targetPosition) {
 	g_nitro3DRenderConfig.eyeVector = *(Vector3i*)eyePosition;

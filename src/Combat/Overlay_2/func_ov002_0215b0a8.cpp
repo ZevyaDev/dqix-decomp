@@ -13,7 +13,6 @@ extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0
 
 struct SpriteAnimationList_0205a330;
 
-
 // USA: DrawSaveQuillSprite_ov002_0215b0a8
 // KEEP-NAME
 extern "C" ARM void DrawSaveQuillSprite_ov002_0215b0a8(char* menu) {

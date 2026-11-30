@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-
 // USA: UpdateAccoladeSweep_ov023_021ece9c
 extern "C" ARM void UpdateAccoladeSweep_ov023_021ece9c(char* display) {
     unsigned short flags = *(unsigned short*)(display + 0x438);
