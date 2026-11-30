@@ -14,7 +14,7 @@ struct LocalWireless_0202b2f0 {
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void func_0202c3e0(void* arg0);
+extern "C" void UpdateLocalWirelessPartyMemberCount_0202c3e0(void* wireless);
 extern "C" void AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded);
 unsigned long long GetCurrentTimestamp(void);
 
@@ -34,7 +34,7 @@ extern "C" ARM void UpdateLocalWirelessPlayerCount_0202c288(struct LocalWireless
                 (*((unsigned char*)wireless + 0x100d))++;
             }
         }
-        func_0202c3e0(wireless);
+        UpdateLocalWirelessPartyMemberCount_0202c3e0(wireless);
     }
 
     if (*(int*)wireless == 5) {

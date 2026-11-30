@@ -13,7 +13,7 @@ struct Struct_0205d304_2;
 struct Struct_0204aa28;
 
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c*, int);
-extern "C" void func_0204c770(char*, void*);
+extern "C" void SetTextWindowMargins_0204c770(char*, void*);
 extern "C" void func_0205d594(struct Struct_0205d304_2*, unsigned char*, unsigned char*);
 #if defined(jpn)
 extern "C" void func_0204d790(void* arg0, const char* arg1, unsigned int arg2, int arg3, unsigned char arg4, unsigned char arg5);
@@ -96,7 +96,7 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
         textWindow->flags_c5_ &= ~0x10;
     }
     textWindow->fontSize_c7_ = windowManager->fontSize_b7_;
-    func_0204c770((char*)textWindow, margins);
+    SetTextWindowMargins_0204c770((char*)textWindow, margins);
 
     if (windowManager->textWindowCount_b4_ != 0) {
         hasSameLayerWindow = 0;

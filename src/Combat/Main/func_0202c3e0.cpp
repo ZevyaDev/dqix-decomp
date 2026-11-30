@@ -3,11 +3,11 @@
 
 extern "C" void GetPartyMemberObjectIndices_02010890(GameState* gameState, int* outMemberObjectIndices, int* outMemberCount);
 
-// USA: func_0202c3e0
-extern "C" ARM void func_0202c3e0(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1[4];
-    int var2;
-    GetPartyMemberObjectIndices_02010890(var0, var1, &var2);
-    *((unsigned char*)arg0 + 0x1027) = (unsigned char)var2;
+// USA: UpdateLocalWirelessPartyMemberCount_0202c3e0
+extern "C" ARM void UpdateLocalWirelessPartyMemberCount_0202c3e0(void* wireless) {
+    GameState* gameState = GameState::GetInstance();
+    int memberObjectIndices[4];
+    int memberCount;
+    GetPartyMemberObjectIndices_02010890(gameState, memberObjectIndices, &memberCount);
+    *((unsigned char*)wireless + 0x1027) = (unsigned char)memberCount;
 }
