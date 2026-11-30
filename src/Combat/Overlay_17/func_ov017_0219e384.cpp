@@ -385,7 +385,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" void func_ov017_021bba08(struct Struct_ov017_0219e384_11* arg0, void* arg1);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" void func_ov017_021d23bc(unsigned short arg0);
-extern "C" void func_020a2788(void* arg0, short arg1);
+extern "C" void SetFollowCameraHomeAngle_020a2788(void* camera, short homeAngle);
 struct Struct_020a27cc;
 extern "C" void func_020a27cc(Struct_020a27cc*);
 struct Struct_020a2800;
@@ -931,7 +931,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 		}
 		if (var4->unknown_a_ == 0) {
 			if (var61 != 0) {
-				func_020a2788(var63, *(short*)(var61 + Enum_ov017_0219e384_52));
+				SetFollowCameraHomeAngle_020a2788(var63, *(short*)(var61 + Enum_ov017_0219e384_52));
 			}
 			switch (((unsigned int)var60[0xc] << 25) >> 30) {
 			case 0:
