@@ -3,10 +3,10 @@
 
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimationList_0205a330;
-struct Struct_020e2604;
+struct YesNoWindow_020e2604;
 
 extern "C" void func_020e269c(void* arg0);
-extern "C" void func_020e2604(struct Struct_020e2604* arg0);
+extern "C" void UpdateYesNoWindowCursorPosition_020e2604(struct YesNoWindow_020e2604* yesNoWindow);
 
 struct SpriteAnimation_020e263c {
     char unknown_0_[0x15];
@@ -34,5 +34,5 @@ extern "C" ARM void UpdateYesNoWindow_020e263c(struct YesNoWindow_020e263c_2* ye
         animation->flags_15_ |= animationFlags;
     }
     ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)yesNoWindow->pCursorAnimationList_20_))->UpdateAll(ticks);
-    func_020e2604((struct Struct_020e2604*)yesNoWindow);
+    UpdateYesNoWindowCursorPosition_020e2604((struct YesNoWindow_020e2604*)yesNoWindow);
 }
