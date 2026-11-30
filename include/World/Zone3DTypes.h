@@ -37,11 +37,11 @@ extern "C"
 {
     void QueueZoneAMBLLoad_0201403c(Zone3D* zone);
     int FinishZoneAMBLLoad_02014108(Zone3D* zone);
-    int func_02014390(Zone3D* arg0, const void* arg1, unsigned int arg2);
-    int func_020143d8(Zone3D* arg0, const void* arg1, unsigned int arg2);
+    int LoadZoneBMBL_02014390(Zone3D* zone, const void* entryData, unsigned int entrySize);
+    int LoadZoneBPOS_020143d8(Zone3D* zone, const void* entryData, unsigned int entrySize);
     int func_02014414(Zone3D* arg0, const void* arg1, unsigned int arg2);
-    bool func_0201445c(Zone3D* arg0, const void* arg1, unsigned int arg2, const char* arg3);
+    bool LoadZoneTextureSet_0201445c(Zone3D* zone, const void* entryData, unsigned int entrySize, const char* filePath);
     void QueueZoneAMDJLoad_020145a8(Zone3D* zone);
     int func_020146fc(Zone3D* arg0);
-    int func_02014c04(Zone3D* arg0);
+    int FinishZoneATSAMBLLoad_02014c04(Zone3D* zone);
 }

@@ -5,13 +5,13 @@
 #include "World/ZoneFeatures.h"
 
 
-// USA: func_020143d8
-extern "C" ARM int func_020143d8(Zone3D* arg0, const void* arg1, unsigned int arg2) {
-    SafeAllocator* var0 = arg0->pAllocator_68_;
-    unsigned int var1;
-    void* var2 = DecompressLZ77FileIntoScratchSpace(var0, arg1, &var1);
-    Zone3D_StructPtr_8* var3 = arg0->pUnknownStruct_8_;
-    ((Struct_020134e0*)arg0->substruct_6c_)->func_0201e2b4(var0, var2, var1);
-    arg0->pUnknownStruct_8_ = var3;
+// USA: LoadZoneBPOS_020143d8
+extern "C" ARM int LoadZoneBPOS_020143d8(Zone3D* zone, const void* entryData, unsigned int entrySize) {
+    SafeAllocator* allocator = zone->pAllocator_68_;
+    unsigned int decompressedSize;
+    void* decompressed = DecompressLZ77FileIntoScratchSpace(allocator, entryData, &decompressedSize);
+    Zone3D_StructPtr_8* savedZoneRecord = zone->pUnknownStruct_8_;
+    ((Struct_020134e0*)zone->substruct_6c_)->func_0201e2b4(allocator, decompressed, decompressedSize);
+    zone->pUnknownStruct_8_ = savedZoneRecord;
     return 1;
 }

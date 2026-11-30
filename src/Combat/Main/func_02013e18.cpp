@@ -44,7 +44,7 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
     if (!FinishZoneAMBLLoad_02014108(zone))
         return 0;
 
-    if (!func_02014c04(zone))
+    if (!FinishZoneATSAMBLLoad_02014c04(zone))
         return 0;
 
     if (!func_020146fc(zone))
