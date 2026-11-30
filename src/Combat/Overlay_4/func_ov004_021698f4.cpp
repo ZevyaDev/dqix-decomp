@@ -14,7 +14,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
-extern "C" void func_ov023_021f6844(void* arg0, int arg1);
+extern "C" void RemoveMenuObjectsInHeap_ov023_021f6844(void* objectList, int heapId);
 struct Menu_ov004_02158dcc;
 extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* menu, unsigned short gridId);
 extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov004_021698f4(void* arg0) {
             func_ov023_021f8120(var2);
             void* var4 = func_ov011_021845f8(arg0, 2);
             if (var4) {
-                func_ov023_021f6844(GetMenuObjectList_ov011_021849c8(arg0), 2);
+                RemoveMenuObjectsInHeap_ov023_021f6844(GetMenuObjectList_ov011_021849c8(arg0), 2);
                 ((SafeAllocator*)((char*)var4 + 4))->Reset();
             }
             SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)arg0, 0);

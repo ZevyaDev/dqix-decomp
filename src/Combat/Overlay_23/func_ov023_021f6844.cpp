@@ -1,26 +1,26 @@
 #include <globaldefs.h>
 
-struct Struct_ov023_021f6844_2 {
+struct MenuObject_ov023_021f6844_2 {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short heapId_8_;
     char unknown_a_[0x18 - 0x8 - 0x2];
-    struct Struct_ov023_021f6844_2* unknown_18_;
+    struct MenuObject_ov023_021f6844_2* pNext_18_;
 };
 
-struct Struct_ov023_021f6844 {
-    struct Struct_ov023_021f6844_2* unknown_0_;
+struct MenuObjectList_ov023_021f6844 {
+    struct MenuObject_ov023_021f6844_2* pHead_0_;
 };
 
-extern "C" void RemoveMenuObject_ov023_021f67ec(struct Struct_ov023_021f6844* objectList, struct Struct_ov023_021f6844_2* object);
+extern "C" void RemoveMenuObject_ov023_021f67ec(struct MenuObjectList_ov023_021f6844* objectList, struct MenuObject_ov023_021f6844_2* object);
 
-// USA: func_ov023_021f6844
-extern "C" ARM void func_ov023_021f6844(struct Struct_ov023_021f6844* arg0, unsigned short arg1) {
-    struct Struct_ov023_021f6844_2* var0 = arg0->unknown_0_;
-    while (var0 != 0) {
-        struct Struct_ov023_021f6844_2* var1 = var0->unknown_18_;
-        if (var0->unknown_8_ == arg1) {
-            RemoveMenuObject_ov023_021f67ec(arg0, var0);
+// USA: RemoveMenuObjectsInHeap_ov023_021f6844
+extern "C" ARM void RemoveMenuObjectsInHeap_ov023_021f6844(struct MenuObjectList_ov023_021f6844* objectList, unsigned short heapId) {
+    struct MenuObject_ov023_021f6844_2* object = objectList->pHead_0_;
+    while (object != 0) {
+        struct MenuObject_ov023_021f6844_2* next = object->pNext_18_;
+        if (object->heapId_8_ == heapId) {
+            RemoveMenuObject_ov023_021f67ec(objectList, object);
         }
-        var0 = var1;
+        object = next;
     }
 }
