@@ -8,15 +8,15 @@
 #endif
 
 struct YesNoWindow_020e2490;
-struct Struct_020e1368;
-struct Struct_020e1374;
+struct VRAMBackup_020e1368;
+struct VRAMBackup_020e1374;
 
 extern "C" void InitYesNoWindow_020e2490(YesNoWindow_020e2490 *yesNoWindow, int isSubScreen,
                                                                                           int displayWindowIndex, void *cursorAnimationList, SafeAllocator *allocator,
                                                                                           int maxSpriteCount, unsigned char firstOAMIndex);
-extern "C" void func_020e1368(Struct_020e1368 *arg0, unsigned int arg1, unsigned int arg2,
-                                                                    unsigned char arg3);
-extern "C" void func_020e1374(Struct_020e1374 *arg0, unsigned int arg1, unsigned int arg2, int arg3);
+extern "C" void SetVRAMBackupSource_020e1368(VRAMBackup_020e1368 *backup, unsigned int offset, unsigned int size,
+                                                                    unsigned char vramArea);
+extern "C" void SetVRAMBackupDestination_020e1374(VRAMBackup_020e1374 *backup, unsigned int offset, unsigned int size, int vramArea);
 
 // USA: AllocateFieldMenuBuffers_ov002_02154d40
 extern "C" ARM void AllocateFieldMenuBuffers_ov002_02154d40(char *menu, SafeAllocator *allocator) {
@@ -40,6 +40,6 @@ extern "C" ARM void AllocateFieldMenuBuffers_ov002_02154d40(char *menu, SafeAllo
     InitYesNoWindow_020e2490(*(YesNoWindow_020e2490 **) (menu + 4), 0, 1,
                                                                               *(void **) (menu + RG(0x1a6c, 0x19c4)), allocator, RG(4, 3), 0x60);
     char *yesNoBuffer = *(char **) (*(char **) (menu + 0) + 0xc);
-    func_020e1368((Struct_020e1368 *) (yesNoBuffer + 0xc), 0, 0x3000, 5);
-    func_020e1374((Struct_020e1374 *) (yesNoBuffer + 0xc), 0x3800, 0x3000, 4);
+    SetVRAMBackupSource_020e1368((VRAMBackup_020e1368 *) (yesNoBuffer + 0xc), 0, 0x3000, 5);
+    SetVRAMBackupDestination_020e1374((VRAMBackup_020e1374 *) (yesNoBuffer + 0xc), 0x3800, 0x3000, 4);
 }

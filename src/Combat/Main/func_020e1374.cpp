@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
-struct Struct_020e1374 {
+struct VRAMBackup_020e1374 {
     char unknown_0_[0xc];
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
-    unsigned char unknown_14_;
+    unsigned int destinationOffset_c_;
+    unsigned int destinationSize_10_;
+    unsigned char destinationArea_14_;
 };
 
-// USA: func_020e1374
-extern "C" ARM void func_020e1374(struct Struct_020e1374* arg0, unsigned int arg1, unsigned int arg2, int arg3) {
-    arg0->unknown_c_ = arg1;
-    arg0->unknown_10_ = arg2;
-    arg0->unknown_14_ = (unsigned char)arg3;
+// USA: SetVRAMBackupDestination_020e1374
+extern "C" ARM void SetVRAMBackupDestination_020e1374(struct VRAMBackup_020e1374* backup, unsigned int offset, unsigned int size, int vramArea) {
+    backup->destinationOffset_c_ = offset;
+    backup->destinationSize_10_ = size;
+    backup->destinationArea_14_ = (unsigned char)vramArea;
 }
