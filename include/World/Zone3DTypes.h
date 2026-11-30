@@ -42,6 +42,6 @@ extern "C"
     int func_02014414(Zone3D* arg0, const void* arg1, unsigned int arg2);
     bool LoadZoneTextureSet_0201445c(Zone3D* zone, const void* entryData, unsigned int entrySize, const char* filePath);
     void QueueZoneAMDJLoad_020145a8(Zone3D* zone);
-    int func_020146fc(Zone3D* arg0);
+    int FinishZoneAMDJLoad_020146fc(Zone3D* zone);
     int FinishZoneATSAMBLLoad_02014c04(Zone3D* zone);
 }
