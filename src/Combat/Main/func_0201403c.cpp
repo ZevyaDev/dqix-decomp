@@ -29,8 +29,8 @@ extern "C" ARM void QueueZoneAMBLLoad_0201403c(Zone3D* zone) {
         if (environ > 5) environ = 5;
         sprintf(path, &data_020ef106, &data_020ef116, environ);
     } else if (func_0201b5d8(loadingZone->currentZoneID_)) {
-        ActiveGrottoClass* activeGrotto = &loadingZone->grotto_;
-        int bossEnviron = activeGrotto->GetActiveGrottoEnviron();
+        ActiveGrottoClass* var5 = &loadingZone->grotto_;
+        int bossEnviron = var5->GetActiveGrottoEnviron();
         sprintf(path, &data_020ef11f, &data_020ef116, bossEnviron);
     } else {
         sprintf(path, &data_020ef12f, &data_020ef116, loadingZone->pUnknownStruct_8_->mapShortName_);

@@ -27,53 +27,53 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 struct Struct_ov023_021ed4b8 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
 
 // USA: OpenAccoladeAwardWindow_ov023_021ed4b8
-extern "C" ARM void OpenAccoladeAwardWindow_ov023_021ed4b8(char* accoladeDisplay) {
+extern "C" ARM void OpenAccoladeAwardWindow_ov023_021ed4b8(char* display) {
 #if defined(jpn)
  enum {Enum_ov023_021ed4b8_580=0x15c, Enum_ov023_021ed4b8_2400=0x800};
 #else
  enum {Enum_ov023_021ed4b8_580=0x244, Enum_ov023_021ed4b8_2400=0x960};
 #endif
-    unsigned char isSubScreen = ((struct Struct_ov023_021ed4b8*)(accoladeDisplay + 0xc0))->unknown_0_0_;
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(accoladeDisplay + 0xc4), isSubScreen, 3);
+    unsigned char isSubScreen = ((struct Struct_ov023_021ed4b8*)(display + 0xc0))->unknown_0_0_;
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(display + 0xc4), isSubScreen, 3);
 
-    *(unsigned short*)(accoladeDisplay + 0x164) = 0x1e;
+    *(unsigned short*)(display + 0x164) = 0x1e;
 #if defined(jpn)
-    *(unsigned short*)(accoladeDisplay + 0x166) = 6;
+    *(unsigned short*)(display + 0x166) = 6;
 #else
-    *(unsigned short*)(accoladeDisplay + 0x166) = 0x7;
+    *(unsigned short*)(display + 0x166) = 0x7;
 #endif
 
-    *(unsigned short*)(accoladeDisplay + 0x168) = 0x1;
-    *(unsigned short*)(accoladeDisplay + 0x16a) = 0x9;
+    *(unsigned short*)(display + 0x168) = 0x1;
+    *(unsigned short*)(display + 0x16a) = 0x9;
 #if defined(jpn)
-    *(unsigned short*)(accoladeDisplay + 0x16c) = 0xa;
+    *(unsigned short*)(display + 0x16c) = 0xa;
 #else
-    *(unsigned short*)(accoladeDisplay + 0x16c) = 0x7;
+    *(unsigned short*)(display + 0x16c) = 0x7;
 #endif
 
-    *(unsigned short*)(accoladeDisplay + 0x16e) = 0xa;
-    *(unsigned short*)(accoladeDisplay + 0x170) = 0xc;
+    *(unsigned short*)(display + 0x16e) = 0xa;
+    *(unsigned short*)(display + 0x170) = 0xc;
 #if defined(jpn)
-    *(unsigned short*)(accoladeDisplay + 0x172) = 0x14;
+    *(unsigned short*)(display + 0x172) = 0x14;
 #else
-    *(unsigned short*)(accoladeDisplay + 0x172) = 0xc;
+    *(unsigned short*)(display + 0x172) = 0xc;
 #endif
 
-    *(unsigned char*)(accoladeDisplay + 0x17b) = 0xc;
-    *(unsigned char*)(accoladeDisplay + 0x175) = 2;
+    *(unsigned char*)(display + 0x17b) = 0xc;
+    *(unsigned char*)(display + 0x175) = 2;
     unsigned char clearValue = 0;
-    *(unsigned char*)(accoladeDisplay + 0x179) = clearValue;
-    *(unsigned char*)(accoladeDisplay + 0x17a) = clearValue;
+    *(unsigned char*)(display + 0x179) = clearValue;
+    *(unsigned char*)(display + 0x17a) = clearValue;
 
-    unsigned char entryIndex = *(unsigned char*)(accoladeDisplay + 0x28);
-    char* entries = *(char**)(accoladeDisplay + 0x20);
+    unsigned char entryIndex = *(unsigned char*)(display + 0x28);
+    char* entries = *(char**)(display + 0x20);
     char* entry = entries + entryIndex * Enum_ov023_021ed4b8_580;
 
-    memset(*(void**)(accoladeDisplay + 0x1c), clearValue, Enum_ov023_021ed4b8_2400);
+    memset(*(void**)(display + 0x1c), clearValue, Enum_ov023_021ed4b8_2400);
 
 #if defined(jpn)
-    int awardText = ((int)((StringList*)((struct Struct_0201099c_3*)(accoladeDisplay + 4)))->GetString(0x64));
-    AppendText_02042058(*(char**)(accoladeDisplay + 0x1c), (char*)awardText);
+    int awardText = ((int)((StringList*)((struct Struct_0201099c_3*)(display + 4)))->GetString(0x64));
+    AppendText_02042058(*(char**)(display + 0x1c), (char*)awardText);
     GameState* gameState = GameState::GetInstance();
 #else
     GameState* gameState = GameState::GetInstance();
@@ -98,14 +98,14 @@ extern "C" ARM void OpenAccoladeAwardWindow_ov023_021ed4b8(char* accoladeDisplay
     *(void**)((char*)messageWindow + 0x0) = protagonistNoun;
     SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 1, entry + 0xc);
 
-    int awardText = ((int)((StringList*)((struct Struct_0201099c_3*)(accoladeDisplay + 0x4)))->GetString(0x64));
-    func_02046608(messageWindow, 1, (void*)(long)awardText, *(void**)(accoladeDisplay + 0x1c), 0xe3, 0, 1);
+    int awardText = ((int)((StringList*)((struct Struct_0201099c_3*)(display + 0x4)))->GetString(0x64));
+    func_02046608(messageWindow, 1, (void*)(long)awardText, *(void**)(display + 0x1c), 0xe3, 0, 1);
 
 #endif
 #if defined(jpn)
-    OpenTextWindow_0205d304(accoladeDisplay + 0xc4, *(void**)(accoladeDisplay + 0x1c), 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304(display + 0xc4, *(void**)(display + 0x1c), 0, 0, 0, 0, 0);
 #else
-    OpenTextWindow_0205d304(accoladeDisplay + 0xc4, *(void**)(accoladeDisplay + 0x1c), 0, 0, 0, 0, 0, 1);
+    OpenTextWindow_0205d304(display + 0xc4, *(void**)(display + 0x1c), 0, 0, 0, 0, 0, 1);
 #endif
 
 }

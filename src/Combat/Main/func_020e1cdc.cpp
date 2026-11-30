@@ -15,7 +15,7 @@ extern "C" int func_020420e8(int, unsigned char);
 extern "C" void func_020e1b2c(Struct_020e1cdc_2*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(Struct_020e1cdc_2*);
 extern "C" void DrawCanvasFrame_020e2110(Struct_020e1cdc_2*);
-extern "C" void DrawCanvasEntryText_020e2310(char*, int, int, int, int, unsigned char, unsigned char);
+extern "C" void func_020e2310(char*, int, int, int, int, unsigned char, unsigned char);
 extern "C" void StageCanvasToVRAM_020e23f4(Struct_020e1cdc_2*);
 void FreeVRAMStagingMemory(const void*);
 // USA: BuildYesNoWindowText_020e1cdc
@@ -40,11 +40,11 @@ extern "C" ARM int BuildYesNoWindowText_020e1cdc(Struct_020e1cdc_2* canvasWindow
         canvasWindow->unknown_8_ = 0;
         DrawCanvasFrame_020e2110(canvasWindow);
 #if defined(jpn)
-        DrawCanvasEntryText_020e2310((char*)canvasWindow, 0, 12, 8, (int)data_020f2d2c, Enum_020e1cdc_12, Enum_020e1cdc_9);
-        DrawCanvasEntryText_020e2310((char*)canvasWindow, 1, 12, 24, (int)data_020f2d31, Enum_020e1cdc_12_2, Enum_020e1cdc_11);
+        func_020e2310((char*)canvasWindow, 0, 12, 8, (int)data_020f2d2c, Enum_020e1cdc_12, Enum_020e1cdc_9);
+        func_020e2310((char*)canvasWindow, 1, 12, 24, (int)data_020f2d31, Enum_020e1cdc_12_2, Enum_020e1cdc_11);
 #else
-        DrawCanvasEntryText_020e2310((char*)canvasWindow, 0, 12, 8, yesText, Enum_020e1cdc_9_2, Enum_020e1cdc_1);
-        DrawCanvasEntryText_020e2310((char*)canvasWindow, 1, 12, 24, noText, Enum_020e1cdc_11_2, Enum_020e1cdc_1_2);
+        func_020e2310((char*)canvasWindow, 0, 12, 8, yesText, Enum_020e1cdc_9_2, Enum_020e1cdc_1);
+        func_020e2310((char*)canvasWindow, 1, 12, 24, noText, Enum_020e1cdc_11_2, Enum_020e1cdc_1_2);
 #endif
         StageCanvasToVRAM_020e23f4(canvasWindow);
         if (canvasWindow->unknown_0_) FreeVRAMStagingMemory(canvasWindow->unknown_0_);

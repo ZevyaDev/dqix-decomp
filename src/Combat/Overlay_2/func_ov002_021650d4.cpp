@@ -33,7 +33,7 @@ extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberI
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenPartyMemberCardWindows_ov002_0215e44c(void *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
-extern "C" short CountNonCompanionPartyMembers_020dc428();
+extern "C" short func_020dc428();
 extern "C" void func_ov023_021e7220(void *arg0, int arg1);
 extern "C" int func_ov023_021e76c4(void *arg0);
 extern "C" void func_ov023_021e7b34(void *arg0, int arg1);
@@ -68,7 +68,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
             *(int *) (menu + 0x1000 + RG(0xbb8, 0xa80))  = RG(0xe, 0xf);
-            *(short *) (menu + RG(0x1b00, 0x1a00) + RG(0xf6, 0xbe)) = CountNonCompanionPartyMembers_020dc428();
+            *(short *) (menu + RG(0x1b00, 0x1a00) + RG(0xf6, 0xbe)) = func_020dc428();
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88))  = 0;
         }
     } else {

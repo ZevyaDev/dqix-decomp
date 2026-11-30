@@ -2,8 +2,8 @@
 #include "GameState/GameState.h"
 
 extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern "C" void UpdateAccoladeBanner_ov023_021ecbe8(void* accoladeDisplay);
-extern "C" void UpdateAccoladeSweep_ov023_021ece9c(void* accoladeDisplay);
+extern "C" void UpdateAccoladeBanner_ov023_021ecbe8(void* arg0);
+extern "C" void UpdateAccoladeSweep_ov023_021ece9c(void* display);
 
 struct Struct_ov023_021fe0f0 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_ov023_021fe0f0 data_ov023_021fe0f0[];

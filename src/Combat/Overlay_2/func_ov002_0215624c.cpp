@@ -60,7 +60,7 @@ extern "C" void func_ov002_0215c028(char *arg0);
 extern "C" void func_ov002_0215bba8(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenMainMenuWindow_ov002_0215c0f8(char *menu);
-extern "C" void RestoreMenuWindows_ov002_0215a938(char *menu);
+extern "C" void func_ov002_0215a938(char *arg0);
 
 struct Struct_ov002_0215624c_12 {
     int unknown_0_;
@@ -334,7 +334,7 @@ extern "C" ARM void func_ov002_0215624c(char *arg0) {
         S32(REGIONAL_OFFSET(0x22ac, 0x247c)) |= 2;
         U8(REGIONAL_OFFSET(0x22aa, 0x247a)) = 0;
         if (U8(REGIONAL_OFFSET(0x22b5, 0x2485)) == 0) {
-            RestoreMenuWindows_ov002_0215a938(arg0);
+            func_ov002_0215a938(arg0);
         }
         LoadPartyMemberColors_020dc7e8(1, -1);
         LoadPartyMemberColors_020dc7e8(8, -1);

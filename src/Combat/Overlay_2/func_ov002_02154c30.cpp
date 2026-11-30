@@ -47,28 +47,28 @@ static inline int inline_ov002_02154c30_2(unsigned short *arg0) { return *arg0; 
 static inline int inline_ov002_02154c30_3(unsigned int *arg0) { return *arg0; }
 static inline int inline_ov002_02154c30(int *arg0) { return *arg0; }
 
-// USA: UpdatePartyStatsCache_ov002_02154c30
-extern "C" ARM int UpdatePartyStatsCache_ov002_02154c30(Struct_ov002_02154c30_4 *statsCache) {
-    int isChanged = 0;
-    void *gameState    = GameState::GetInstance();
-    Struct_ov002_02154c30_3 *member;
-    Struct_ov002_02154c30_4 *entry;
-    int i;
-    for (i = 0; i < 4; i++) {
-        member = (Struct_ov002_02154c30_3 *)((GameState*)gameState)->GetPartyMemberByIndex(i);
-        if (member == 0) continue;
-        entry = &statsCache[i];
-        if (!(entry->currHP_4_ != inline_ov002_02154c30_2(&member->pStatus_130_->currHP_4_) || entry->maxHP_6_ != inline_ov002_02154c30_2(&member->pBaseStats_134_->maxHP_30_) || entry->currMP_8_ != inline_ov002_02154c30_2(&member->pStatus_130_->currMP_6_) || entry->maxMP_a_ != inline_ov002_02154c30_2(&member->pBaseStats_134_->maxMP_32_) ||
-              entry->vocation_d_ != inline_ov002_02154c30(&member->pPartyMemberData_150_->vocation_950_) || entry->level_c_ != GetLevel_0202053c(member) || entry->statusFlags_0_ != inline_ov002_02154c30_3(&member->pStatus_130_->statusFlags_0_)))
+// USA: func_ov002_02154c30
+extern "C" ARM int func_ov002_02154c30(Struct_ov002_02154c30_4 *arg0) {
+    int var0 = 0;
+    void *var1    = GameState::GetInstance();
+    Struct_ov002_02154c30_3 *var2;
+    Struct_ov002_02154c30_4 *var3;
+    int var4;
+    for (var4 = 0; var4 < 4; var4++) {
+        var2 = (Struct_ov002_02154c30_3 *)((GameState*)var1)->GetPartyMemberByIndex(var4);
+        if (var2 == 0) continue;
+        var3 = &arg0[var4];
+        if (!(var3->currHP_4_ != inline_ov002_02154c30_2(&var2->pStatus_130_->currHP_4_) || var3->maxHP_6_ != inline_ov002_02154c30_2(&var2->pBaseStats_134_->maxHP_30_) || var3->currMP_8_ != inline_ov002_02154c30_2(&var2->pStatus_130_->currMP_6_) || var3->maxMP_a_ != inline_ov002_02154c30_2(&var2->pBaseStats_134_->maxMP_32_) ||
+              var3->vocation_d_ != inline_ov002_02154c30(&var2->pPartyMemberData_150_->vocation_950_) || var3->level_c_ != GetLevel_0202053c(var2) || var3->statusFlags_0_ != inline_ov002_02154c30_3(&var2->pStatus_130_->statusFlags_0_)))
             continue;
-        entry->currHP_4_   = member->pStatus_130_->currHP_4_;
-        entry->maxHP_6_   = member->pBaseStats_134_->maxHP_30_;
-        entry->currMP_8_   = member->pStatus_130_->currMP_6_;
-        entry->maxMP_a_   = member->pBaseStats_134_->maxMP_32_;
-        entry->vocation_d_   = member->pPartyMemberData_150_->vocation_950_;
-        entry->level_c_   = GetLevel_0202053c(member);
-        entry->statusFlags_0_   = member->pStatus_130_->statusFlags_0_;
-        isChanged = 1;
+        var3->currHP_4_   = var2->pStatus_130_->currHP_4_;
+        var3->maxHP_6_   = var2->pBaseStats_134_->maxHP_30_;
+        var3->currMP_8_   = var2->pStatus_130_->currMP_6_;
+        var3->maxMP_a_   = var2->pBaseStats_134_->maxMP_32_;
+        var3->vocation_d_   = var2->pPartyMemberData_150_->vocation_950_;
+        var3->level_c_   = GetLevel_0202053c(var2);
+        var3->statusFlags_0_   = var2->pStatus_130_->statusFlags_0_;
+        var0 = 1;
     }
-    return isChanged;
+    return var0;
 }

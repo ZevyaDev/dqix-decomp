@@ -32,7 +32,7 @@ struct Struct_ov017_021960b8 {
     char unknown_8_[Enum_ov017_021960b8_13912 - 0x8];
     unsigned char unknown_3658_;
     char unknown_3659_[Enum_ov017_021960b8_14076 - (Enum_ov017_021960b8_13912 + 1)];
-    QueueNode_02015438** taskQueue_36fc_;
+    QueueNode_02015438** pTaskQueue_36fc_;
     char unknown_3700_[Enum_ov017_021960b8_17192 - (Enum_ov017_021960b8_14076 + 4)];
     unsigned char* unknown_4328_;
 };
@@ -86,15 +86,15 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
     WriteAndLoadViewMatrix_020c57d4((int)&eyePosition, (int)&upDirection, (int)&targetPosition, 1, NULL);
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, NULL);
     *(volatile unsigned int*)0x04000440 = 2;
-    DrawTaskQueue2D_ov017_021a3b30((int)resources->taskQueue_36fc_);
+    DrawTaskQueue2D_ov017_021a3b30((int)resources->pTaskQueue_36fc_);
 
     if (colorFade->unknown_0_ != 0) {
         UpdateColorFade_020707c8(colorFade);
     }
 
-    if (GetQueueHeadType_02046b24(resources->taskQueue_36fc_) != 2 &&
-        GetQueueHeadType_02046b24(resources->taskQueue_36fc_) != 3 &&
-        GetQueueHeadType_02046b24(resources->taskQueue_36fc_) != 10) {
+    if (GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 2 &&
+        GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 3 &&
+        GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 10) {
         if ((messageWindow->unknown_998_ != 0 || messageWindow->unknown_19cb_ != 0) &&
             TestFlags04((GameResources*)(resources->unknown_0_), 0x8000) == 0) {
             DrawMessageWindow_020444e0((MessageWindow_020444e0*)messageWindow);

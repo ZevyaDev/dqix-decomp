@@ -16,11 +16,11 @@ extern "C" int func_020d2ff0(const char*);
 #endif
 
 // USA: BuildAccoladeText_ov023_021ed254
-extern "C" ARM void BuildAccoladeText_ov023_021ed254(char* accoladeDisplay, char* buffer) {
+extern "C" ARM void BuildAccoladeText_ov023_021ed254(char* display, char* buffer) {
     if (buffer == 0) return;
 
-    unsigned char entryIndex = *(unsigned char*)(accoladeDisplay + 0x28);
-    char* entries = *(char**)(accoladeDisplay + 0x20);
+    unsigned char entryIndex = *(unsigned char*)(display + 0x28);
+    char* entries = *(char**)(display + 0x20);
 #if defined(jpn)
     char* entry = entries + entryIndex * 0x15c;
     char convertedName[0x80];
@@ -46,8 +46,8 @@ extern "C" ARM void BuildAccoladeText_ov023_021ed254(char* accoladeDisplay, char
 
     #endif
 
-    if (!(*(unsigned short*)(accoladeDisplay + 0x438) & 0x2)) {
-        short sweepX = *(short*)(accoladeDisplay + 0x448);
+    if (!(*(unsigned short*)(display + 0x438) & 0x2)) {
+        short sweepX = *(short*)(display + 0x448);
 #if defined(jpn)
         short boxX = sweepX - 0x1c;
         short boxWidth = 0x80 - boxX;
@@ -65,5 +65,5 @@ extern "C" ARM void BuildAccoladeText_ov023_021ed254(char* accoladeDisplay, char
 #endif
         }
     }
-    *(unsigned short*)(accoladeDisplay + 0x438) &= ~0x2;
+    *(unsigned short*)(display + 0x438) &= ~0x2;
 }

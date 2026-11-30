@@ -42,7 +42,7 @@ struct Struct_ov002_0215ab60 {
     Type_020b1300 unknown_0_[Enum_ov002_0215ab60_3784];
     TextWindowManager_0205d81c windowManager_ec8_;
     Type_020b1300 unknown_f80_[Enum_ov002_0215ab60_6760 - Enum_ov002_0215ab60_3784 - sizeof(TextWindowManager_0205d81c)];
-    void* spriteSet_1a68_;
+    void* pSpriteSet_1a68_;
     Type_020b1300 unknown_1a6c_[Enum_ov002_0215ab60_7278 - Enum_ov002_0215ab60_6760 - 4];
     Type_ov002_0215ab60 memberList_1c6e_[5];
     Type_020b1300 memberCount_1c73_;
@@ -54,7 +54,7 @@ struct Struct_ov002_0215ab60 {
 struct Struct_ov002_0215ab60_2 {
     Type_020b1300 unknown_0_[0x3c];
     Type_020b11c8 : 30;
-    Type_020b11c8 isBackRow_3f_6_ : 1;
+    Type_020b11c8 unknown_3f_6_ : 1;
     Type_020b11c8 : 1;
 };
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
@@ -81,7 +81,7 @@ extern "C" ARM void DrawTacticsWindowSprites_ov002_0215ab60(Struct_ov002_0215ab6
         short statsWindowX = inline_ov002_0215ab60(statsWindow) * 8;
         short iconY = statsWindowY + 3;
         short iconX = inline_ov002_0215ab60_5(inline_ov002_0215ab60_3(menu), statsWindowX);
-        DrawSpriteSetMetatileAt_ov002_02154bcc(iconX, iconY, menu->spriteSet_1a68_, 0x2a, 0xc, 0xff);
+        DrawSpriteSetMetatileAt_ov002_02154bcc(iconX, iconY, menu->pSpriteSet_1a68_, 0x2a, 0xc, 0xff);
     }
 #endif
     if (!FindTextWindow_0205d81c(&menu->windowManager_ec8_, Enum_ov002_0215ab60_25)) {
@@ -101,11 +101,11 @@ extern "C" ARM void DrawTacticsWindowSprites_ov002_0215ab60(Struct_ov002_0215ab6
                     GetTextWindowEntryRect_0204c610(tacticsWindow, entryIndex, &entryX, &entryY, &entryWidth, &entryHeight);
                     int x = inline_ov002_0215ab60_4(&entryX, windowX);
                     int y = inline_ov002_0215ab60_4(&entryY, windowY);
-                    Type_020b0a1c rowMetatileIndex = ((Struct_ov002_0215ab60_2*)member->baseStats_)->isBackRow_3f_6_;
-                    rowMetatileIndex = rowMetatileIndex + Enum_ov002_0215ab60_18;
-                    DrawSpriteSetMetatileAt_ov002_02154bcc(x, y, menu->spriteSet_1a68_, rowMetatileIndex, (Type_020b1300)(i + 0x4c), 0xff);
+                    Type_020b0a1c var20 = ((Struct_ov002_0215ab60_2*)member->baseStats_)->unknown_3f_6_;
+                    var20 = var20 + Enum_ov002_0215ab60_18;
+                    DrawSpriteSetMetatileAt_ov002_02154bcc(x, y, menu->pSpriteSet_1a68_, var20, (Type_020b1300)(i + 0x4c), 0xff);
                     GetTextWindowEntryRect_0204c610(tacticsWindow, (short)(entryIndex + memberCount + 1), &entryX, &entryY, &entryWidth, &entryHeight);
-                    DrawSpriteSetMetatileAt_ov002_02154bcc(entryX + windowX, entryY + windowY, menu->spriteSet_1a68_, Enum_ov002_0215ab60_21, (Type_020b1300)(memberIndex + 0x50), (Type_020b1300)(memberIndex + 9));
+                    DrawSpriteSetMetatileAt_ov002_02154bcc(entryX + windowX, entryY + windowY, menu->pSpriteSet_1a68_, Enum_ov002_0215ab60_21, (Type_020b1300)(memberIndex + 0x50), (Type_020b1300)(memberIndex + 9));
                 }
             }
         }

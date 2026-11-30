@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-extern "C" void DrawTask3D_ov017_021a3ddc(void* queue, void* task);
+extern "C" void func_ov017_021a3ddc(void* arg0, void* arg1);
 
 struct Struct_ov017_021a3ddc_3 { char unknown_0_[4]; void* unknown_4_; };
 
@@ -14,5 +14,5 @@ extern "C" ARM void func_ov017_021afa9c(Struct_ov017_021a3ddc_3* arg0) {
         + 0x3700
 #endif
 );
-	DrawTask3D_ov017_021a3ddc(var0, arg0->unknown_4_);
+	func_ov017_021a3ddc(var0, arg0->unknown_4_);
 }

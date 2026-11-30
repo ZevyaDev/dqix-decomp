@@ -79,7 +79,7 @@ extern "C" void func_ov006_021585c4(Struct_ov006_02157a60*);
 extern "C" void func_ov006_0215868c(Struct_ov006_02157a60*);
 extern "C" void func_ov006_021587d0(Struct_ov006_02157a60*);
 extern "C" void func_ov006_02158914(Struct_ov006_02157a60*);
-extern "C" void GetMenuLayoutWindowPosition_020807c4(void*, int, short*, short*);
+extern "C" void func_020807c4(void*, int, short*, short*);
 extern "C" void* func_0203bd08();
 extern "C" unsigned int func_0203be4c(void*);
 extern "C" void func_02076988(int*, int, int);
@@ -274,7 +274,7 @@ extern "C" ARM void func_ov006_021580b8(Struct_ov006_02157a60* arg0)
             return;
         short var7;
         short var8;
-        GetMenuLayoutWindowPosition_020807c4(arg0->unknown_14_, 0x12, &var7, &var8);
+        func_020807c4(arg0->unknown_14_, 0x12, &var7, &var8);
         Struct_ov006_021580b8* var9 = &arg0->unknown_24_[17];
         if (var9 != 0)
         {

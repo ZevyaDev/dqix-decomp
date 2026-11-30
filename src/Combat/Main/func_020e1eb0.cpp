@@ -25,11 +25,11 @@ struct Struct_020e1e4c {
 extern "C" ARM int FindCanvasEntryAtPoint_020e1eb0(struct Struct_020e1e4c* canvasWindow, int x, int y) {
     int i;
     for (i = 0; i < canvasWindow->unknown_8_; i++) {
-        struct Struct_020e1eb0_2* layout = canvasWindow->unknown_4_;
-        int left = layout->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_0_;
-        int top = layout->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_2_;
-        int right = layout->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_4_;
-        int bottom = layout->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_6_;
+        struct Struct_020e1eb0_2* var1 = canvasWindow->unknown_4_;
+        int left = var1->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_0_;
+        int top = var1->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_2_;
+        int right = var1->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_4_;
+        int bottom = var1->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_6_;
         if (left <= x && x <= right && top <= y && y <= bottom) {
             return i;
         }

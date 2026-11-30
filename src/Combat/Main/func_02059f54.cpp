@@ -19,7 +19,7 @@ struct Struct_02059f54_2 {
     char unknown_0_[0xcc];
     unsigned char unknown_cc_0_:1;
     unsigned char isFixedView_cc_1_:1;
-    unsigned char applyClipping_cc_2_:1;
+    unsigned char unknown_cc_2_:1;
     unsigned char isViewRelative_cc_3_:1;
     unsigned char unknown_cc_4_:1;
     unsigned char unknown_cc_5_:1;
@@ -50,7 +50,7 @@ extern "C" ARM void DrawEffectSlot_02059f54(unsigned char* effectSlot, int objec
     }
 
     if (*(int*)(effectSlot + 0xac) == 0) {
-        _ZN8Object3D4DrawEb(effectSlot, slot->applyClipping_cc_2_);
+        _ZN8Object3D4DrawEb(effectSlot, slot->unknown_cc_2_);
     } else {
         func_0205578c((int*)effectSlot);
     }

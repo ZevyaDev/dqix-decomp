@@ -54,7 +54,7 @@ int func_ov003_0215570c(void*);
 int FindMenuLayoutTextStringIdString_02081010(void*, int);
 void ClearTimedMessageQueue_020d7aa0(void*);
 void InitPartyMemberNoun_020e4bf4(void*, int);
-void GetMenuLayoutWindowPosition_020807c4(void*, int, short*, short*);
+void func_020807c4(void*, int, short*, short*);
 void func_0207f914(void*, void*, const char*, const char*);
 int func_ov003_02155f88(void*, int);
 void _ZN13SafeAllocator5ResetEv(void*);
@@ -298,7 +298,7 @@ extern "C" ARM void func_ov003_021560e4(Struct_ov003_021560e4* arg0) {
         void* var39 = arg0->unknown_18_;
 #if !defined(jpn)
         short var40, var41, var42, var43;
-        GetMenuLayoutWindowPosition_020807c4(var39, 2, &var40, &var41);
+        func_020807c4(var39, 2, &var40, &var41);
         GetMenuLayoutWindowSize_02080878(var39, 2, &var42, &var43);
         int var44 = 0;
         for (int var45 = 0; var45 < 2; var45++) {

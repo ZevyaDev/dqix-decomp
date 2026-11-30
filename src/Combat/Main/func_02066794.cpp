@@ -564,7 +564,7 @@ extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" int func_02042764(char* arg0);
 extern "C" void func_02066934(unsigned char* arg0, void* arg1, void* arg2, int arg3, short arg4, unsigned char arg5);
 extern "C" void func_02066794(void* arg0, int arg1, int arg2, char* arg3, short arg4, short arg5, unsigned char arg6);
-extern "C" void DrawCanvasEntryText_020e2310(char* canvasWindow, int entryIndex, int x, int y, char* text, unsigned char arg5, unsigned char arg6);
+extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, char* arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void func_020417b0(void* arg0, int arg1, void* arg2, int arg3);
 extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
 extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y);
@@ -1402,7 +1402,7 @@ extern "C" ARM int func_02067ea0(Struct_02067ea0* arg0, int arg1, int arg2, unsi
                 __clear(var17, 3);
                 var17[0] = var19->unknown_18_[0];
                 var17[1] = var19->unknown_18_[1];
-                DrawCanvasEntryText_020e2310(arg0->unknown_4_, 0, var0, var9, var17, 6, 6);
+                func_020e2310(arg0->unknown_4_, 0, var0, var9, var17, 6, 6);
             } else {
                 var19->unknown_c_ = var0;
                 var19->unknown_10_ = var7;
@@ -1669,7 +1669,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
             char var27[3] = {0};
             var27[0] = var10->unknown_18_[0];
             var27[1] = var10->unknown_18_[1];
-            DrawCanvasEntryText_020e2310((char*)arg0->unknown_4_, 0, var24, var3 - var36, var27, 0xc, 0xf);
+            func_020e2310((char*)arg0->unknown_4_, 0, var24, var3 - var36, var27, 0xc, 0xf);
         } else {
             var10->unknown_c_ = var24;
             var10->unknown_10_ = var3;

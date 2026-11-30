@@ -82,7 +82,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov023_021e7404(void*, int);
 extern "C" void UpdateMenuItemInfoPanel_ov002_02156178(unsigned char*);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void*);
-extern "C" int UpdatePartyStatsCache_ov002_02154c30(void*);
+extern "C" int func_ov002_02154c30(void*);
 extern "C" void RebuildWindowsOnPartyStatsChange_ov002_0215b648(unsigned char*);
 extern "C" void QueueMenuTableLoads_ov002_02156bc8(Struct_ov002_02155960_7*);
 extern "C" void BuildLoadedMenuTables_ov002_02156c7c(Struct_ov002_02155960_7*);
@@ -122,7 +122,7 @@ extern "C" ARM int func_ov002_02155960(Struct_ov002_02155960_7* arg0, int arg1) 
         UpdateAccoladeDisplay_ov023_021eb43c(arg0->unknown_2468_);
     if (arg0->unknown_1bb8_ != 0) {
         arg0->unknown_1cc4_ = 0;
-        arg0->unknown_1cc4_ = UpdatePartyStatsCache_ov002_02154c30(arg0->unknown_ec8_.unknown_ba8_);
+        arg0->unknown_1cc4_ = func_ov002_02154c30(arg0->unknown_ec8_.unknown_ba8_);
         RebuildWindowsOnPartyStatsChange_ov002_0215b648((unsigned char*)arg0);
         if ((arg0->unknown_247c_ & 0x20) == 0) {
             QueueMenuTableLoads_ov002_02156bc8(arg0);

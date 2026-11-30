@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_02057930;
-extern "C" unsigned char* InitEffectSlot_02059cb4(unsigned char* effectSlot);
+extern "C" unsigned char* InitEffectSlot_02059cb4(unsigned char* arg0);
 extern "C" void ResetEffectManager_02057930(struct Struct_02057930* effectManager);
 
 struct EffectSlot_02058704_2 { unsigned char unknown_0_[0xd4]; };

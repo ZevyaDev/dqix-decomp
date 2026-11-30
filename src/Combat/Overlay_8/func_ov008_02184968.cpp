@@ -23,7 +23,7 @@ struct Struct_ov008_02184968_2 {
     char unknown_bc_[0xb08 - 0xbc];
     char* pAccoladeDisplay_b08_;
     char unknown_b0c_[0xb10 - 0xb0c];
-    signed char state_b10_;
+    signed char unknown_b10_;
     char unknown_b11_[0xb18 - 0xb11];
     int flags_b18_;
     char unknown_b1c_[0xb24 - 0xb1c];
@@ -32,7 +32,7 @@ struct Struct_ov008_02184968_2 {
 
 // USA: func_ov008_02184968
 extern "C" ARM void func_ov008_02184968(struct Struct_ov008_02184968_2* arg0) {
-    if (arg0->state_b10_ == 0 || arg0->state_b10_ == 1 || arg0->state_b10_ == 0xe) return;
+    if (arg0->unknown_b10_ == 0 || arg0->unknown_b10_ == 1 || arg0->unknown_b10_ == 0xe) return;
 
     if (arg0->unknown_b24_ == 0) {
         ((BGLayer*)((char*)arg0 + 0xd0))->UploadIndexBuffer((const void*)(0));

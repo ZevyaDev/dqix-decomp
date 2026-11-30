@@ -14,7 +14,7 @@ struct Struct_02061c04_21 {
 };
 
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
-extern "C" void UpdatePartyStatsCache_ov002_02154c30(void* statsCache);
+extern "C" void func_ov002_02154c30(void* arg0);
 
 // USA: func_ov002_02154f4c
 extern "C" ARM int func_ov002_02154f4c(unsigned char* arg0) {
@@ -38,6 +38,6 @@ extern "C" ARM int func_ov002_02154f4c(unsigned char* arg0) {
     for (var5 = 0; var5 < 4; var5++) {
         memset(arg0 + RG(0xa70 + 0x1000, 0x19c8) + var5 * 16, 0, 4);
     }
-    UpdatePartyStatsCache_ov002_02154c30(arg0 + RG(0xa70 + 0x1000, 0x19c8));
+    func_ov002_02154c30(arg0 + RG(0xa70 + 0x1000, 0x19c8));
     return 0;
 }

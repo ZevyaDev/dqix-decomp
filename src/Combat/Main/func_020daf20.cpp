@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: WriteSubDisplayLayers_020daf20
-extern "C" ARM void WriteSubDisplayLayers_020daf20(int layers) {
-    volatile unsigned int* displayControl = (volatile unsigned int*)0x4001000;
-    *displayControl = (*displayControl & ~0x1f00) | (layers << 8);
+// USA: func_020daf20
+extern "C" ARM void func_020daf20(int arg0) {
+    volatile unsigned int* var0 = (volatile unsigned int*)0x4001000;
+    *var0 = (*var0 & ~0x1f00) | (arg0 << 8);
 }

@@ -23,8 +23,8 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 struct GameResources;
 void SetBrightness(GameResources*, int, int);
 extern "C" void func_ov011_021848a8(void* arg0);
-struct Menu_ov011_02184694_2;
-extern "C" void RunMenuCallbacks_ov011_02184a84(struct Menu_ov011_02184694_2* menu);
+struct Struct_ov011_02184694_2;
+extern "C" void func_ov011_02184a84(struct Struct_ov011_02184694_2* arg0);
 extern "C" void func_ov011_02184ae4(void* arg0);
 extern "C" void func_ov023_021f68dc(void* arg0, void* arg1);
 int IsBrightnessTransitionActive(GameResources*);
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov011_02184694(Struct_ov011_02184694* arg0) {
             }
         }
         func_ov011_021848a8(arg0);
-        RunMenuCallbacks_ov011_02184a84((struct Menu_ov011_02184694_2*)arg0);
+        func_ov011_02184a84((struct Struct_ov011_02184694_2*)arg0);
         func_ov011_02184ae4(arg0);
         func_ov023_021f68dc((char*)arg0 + 0x118, arg0);
     } else if (var0 != 0 && !IsBrightnessTransitionActive((GameResources*)var0)) {

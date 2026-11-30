@@ -61,8 +61,8 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
             if (strstr(filePath, data_020f04b8)) {
                 const void* beffFile = narc.GetFileByIndex(fileIndex);
                 unsigned int beffFileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
-                unsigned int beffSize = beffFileSize;
-                func_02055180((void*)&resource->unknown_c0_, allocator, (void*)beffFile, (void*)beffSize);
+                unsigned int var8 = beffFileSize;
+                func_02055180((void*)&resource->unknown_c0_, allocator, (void*)beffFile, (void*)var8);
                 resource->hasBeffFile_1e8_ = 1;
                 NitroVM_FinishRead(&machine);
                 break;

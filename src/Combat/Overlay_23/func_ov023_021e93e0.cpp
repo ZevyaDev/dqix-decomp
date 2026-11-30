@@ -31,8 +31,8 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_0209cf44* value);
 extern "C" GameObject* GetScriptPartyMember_ov023_021e8f28(int memberRef);
 extern "C" void SetScriptRefInt_ov017_021d6134(Struct_0209cf44* value, int number);
 
-extern "C" ARM int SetScriptRefToMemberGender_ov023_021e93e0(void* params) {
-    Struct_0209cf44* values = (Struct_0209cf44*)params;
+extern "C" ARM int SetScriptRefToMemberGender_ov023_021e93e0(void* arg0) {
+    Struct_0209cf44* values = (Struct_0209cf44*)arg0;
     GameState::GetInstance();
     GameObject* member = GetScriptPartyMember_ov023_021e8f28(GetScriptValueAsInt_ov017_021d60f4(&values[0]));
     if (member == NULL) return 0;

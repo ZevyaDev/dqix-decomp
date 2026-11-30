@@ -33,7 +33,7 @@ extern "C" short GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" void CopyVolumeLevelsToMenu_ov002_0215b234(char *menu);
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4 *progress);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
-extern "C" void RefreshPartyMemberEntries_ov002_0215b814(char *menu);
+extern "C" void func_ov002_0215b814(char *arg0);
 
 extern "C" unsigned char data_ov002_0216d3ac;
 
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     func_ov016_0218b5c0(1, -1);
     U8(0x22be) = 0;
     U8(0x22bf) = 0;
-    RefreshPartyMemberEntries_ov002_0215b814(arg0);
+    func_ov002_0215b814(arg0);
 #else
     unsigned char var18[4];
     InitNoun_020e46c4(arg0 + 8);
@@ -443,6 +443,6 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     func_ov016_0218b5c0(1, -1);
     U8(0x248e) = 0;
     U8(0x248f) = 0;
-    RefreshPartyMemberEntries_ov002_0215b814(arg0);
+    func_ov002_0215b814(arg0);
 #endif
 }

@@ -40,8 +40,8 @@ extern "C" ARM void CopyFieldMenuToVRAM_ov002_02155f4c(Struct_ov002_02155f4c_2 *
     if (*(char **) (menuBytes + REGIONAL_OFFSET(0x2298, 0x2468)) != 0) {
         CopyAccoladeDisplayToVRAM_ov023_021eb4f4(*(char **) (menuBytes + REGIONAL_OFFSET(0x2298, 0x2468)));
     }
-    int activeWindowId = *(int *) (menuBytes + REGIONAL_OFFSET(0x1a80, 0x1bb8));
-    if (activeWindowId != 0 && activeWindowId == REGIONAL_OFFSET(0x1f, 0x1e) && *(int *) (menuBytes + REGIONAL_OFFSET(0x1a88, 0x1bc0)) > 4) {
+    int var1 = *(int *) (menuBytes + REGIONAL_OFFSET(0x1a80, 0x1bb8));
+    if (var1 != 0 && var1 == REGIONAL_OFFSET(0x1f, 0x1e) && *(int *) (menuBytes + REGIONAL_OFFSET(0x1a88, 0x1bc0)) > 4) {
         func_ov013_02184aec(menuBytes + REGIONAL_OFFSET(0x1c20, 0x1d70));
     }
     if (*(int *) (menuBytes + REGIONAL_OFFSET(0x1a80, 0x1bb8)) != REGIONAL_OFFSET(0x1f, 0x1e)) {

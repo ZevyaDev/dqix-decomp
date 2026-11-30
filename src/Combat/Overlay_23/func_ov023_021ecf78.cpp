@@ -26,29 +26,29 @@ struct Struct_ov023_021ecf78_2 {
 };
 
 // USA: DrawAccoladeSweep_ov023_021ecf78
-extern "C" ARM void DrawAccoladeSweep_ov023_021ecf78(struct Struct_ov023_021ecf78_2* accoladeDisplay) {
-    if ((accoladeDisplay->unknown_438_ & 0x80) == 0) {
+extern "C" ARM void DrawAccoladeSweep_ov023_021ecf78(struct Struct_ov023_021ecf78_2* display) {
+    if ((display->unknown_438_ & 0x80) == 0) {
         return;
     }
 
     GameState* gameState = GameState::GetInstance();
-    ((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->SetSpriteOBJIndex(0, 0x40);
-    ((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->PlaySpriteAnimation(0);
+    ((OBJSpriteSet::List*)(display->unknown_42c_))->SetSpriteOBJIndex(0, 0x40);
+    ((OBJSpriteSet::List*)(display->unknown_42c_))->PlaySpriteAnimation(0);
 
-    struct Struct_ov023_021ecf78* sprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->GetSprite(0));
+    struct Struct_ov023_021ecf78* sprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(display->unknown_42c_))->GetSprite(0));
     if (sprite != NULL) {
         sprite->unknown_15_ |= 8;
     }
 
     unsigned int tickCount = gameState->GetTickCount();
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)accoladeDisplay->unknown_42c_))->UpdateAll(tickCount);
+    ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)display->unknown_42c_))->UpdateAll(tickCount);
 
-    short sweepX = accoladeDisplay->unknown_448_;
-    struct Struct_ov023_021ecf78* sweepSprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(accoladeDisplay->unknown_42c_))->GetSprite(0));
+    short sweepX = display->unknown_448_;
+    struct Struct_ov023_021ecf78* sweepSprite = ((Struct_ov023_021ecf78*)((OBJSpriteSet::List*)(display->unknown_42c_))->GetSprite(0));
     if (sweepSprite != NULL) {
         sweepSprite->unknown_4_ = sweepX;
         sweepSprite->unknown_6_ = 0x24;
     }
 
-    ((OBJSpriteSet*)(accoladeDisplay->unknown_424_))->DrawAll();
+    ((OBJSpriteSet*)(display->unknown_424_))->DrawAll();
 }

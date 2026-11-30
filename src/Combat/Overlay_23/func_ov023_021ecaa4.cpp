@@ -20,7 +20,7 @@ extern int gMusicManager_02109bf4;
 
 struct Struct_ov023_021ecaa4 {
     char unknown_0_[0x60];
-    unsigned char isSubScreen_60_0_ : 4;
+    unsigned char unknown_60_0_ : 4;
     unsigned char unknown_60_4_ : 4;
     char unknown_61_[0xc0 - 0x61];
     unsigned char isSubScreen_c0_0_ : 4;
@@ -36,32 +36,32 @@ struct Struct_ov023_021ecaa4 {
 };
 
 // USA: UpdateAccoladeClose_ov023_021ecaa4
-extern "C" ARM void UpdateAccoladeClose_ov023_021ecaa4(Struct_ov023_021ecaa4* accoladeDisplay) {
+extern "C" ARM void UpdateAccoladeClose_ov023_021ecaa4(Struct_ov023_021ecaa4* display) {
     GameResources* resources = GetGameResources();
-    unsigned char step = accoladeDisplay->step_432_;
+    unsigned char step = display->step_432_;
     if (step == 0) {
-        if (accoladeDisplay->isSubScreen_60_0_ == 0)
+        if (display->unknown_60_0_ == 0)
             SetMainBrightness(resources, -16, 15);
         else
             SetSubBrightness(resources, -16, 15);
-        accoladeDisplay->step_432_++;
+        display->step_432_++;
     }
     if (step != 1) return;
     if (IsBrightnessTransitionActive(resources)) return;
-    if (accoladeDisplay->isCloseRequested_44a_ != 0) {
-        if (!(accoladeDisplay->kind_430_ == 0 || accoladeDisplay->kind_430_ == 1)) {
+    if (display->isCloseRequested_44a_ != 0) {
+        if (!(display->kind_430_ == 0 || display->kind_430_ == 1)) {
             if (IsJinglePlaying_0209ca2c((void*)&gMusicManager_02109bf4)) return;
         }
-        if (!(accoladeDisplay->flags_438_ & 0x20)) {
-            if (accoladeDisplay->isSubScreen_c0_0_ == 0)
+        if (!(display->flags_438_ & 0x20)) {
+            if (display->isSubScreen_c0_0_ == 0)
                 ColorEffect_ConfigureBrightnessAdjust((unsigned short*)0x4000050, 0x17, 0);
             else
                 ColorEffect_ConfigureBrightnessAdjust((unsigned short*)0x4001050, 0x17, 0);
         }
     }
-    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)((char*)accoladeDisplay + 0xc4), 1);
-    accoladeDisplay->flags_438_ |= 4;
-    if (accoladeDisplay->flags_438_ & 0x10)
+    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)((char*)display + 0xc4), 1);
+    display->flags_438_ |= 4;
+    if (display->flags_438_ & 0x10)
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 1);
-    accoladeDisplay->step_432_++;
+    display->step_432_++;
 }

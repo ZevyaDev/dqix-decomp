@@ -82,8 +82,8 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
     Set3DClearColorAndDepth_020c5588(clearColor, 0x10, 0x7fff, 0, 0);
 
     GameResources* gameResources = GetGameResources();
-    int hasBackgroundGradient = (unsigned int)((unsigned char*)zone->pUnknownStruct_8_)[0xe] << 24 >> 31;
-    if (!hasBackgroundGradient)
+    int var6 = (unsigned int)((unsigned char*)zone->pUnknownStruct_8_)[0xe] << 24 >> 31;
+    if (!var6)
         SetFlags04(gameResources, 0x800);
     else
         ClearFlags04(gameResources, 0x800);

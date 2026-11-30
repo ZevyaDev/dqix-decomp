@@ -58,10 +58,10 @@ extern "C" ARM void OpenSkillPointsWindows_ov002_02160274(char *menu) {
             memberCount++;
         }
     }
-    int listHeight = memberCount * 2;
-    if (memberCount == 1) listHeight++;
+    int var4 = memberCount * 2;
+    if (memberCount == 1) var4++;
 #if defined(jpn)
-    SetNextTextWindow_ov002_0215be00(menu, 0x21, 0x10, (short) (listHeight + 10));
+    SetNextTextWindow_ov002_0215be00(menu, 0x21, 0x10, (short) (var4 + 10));
     memset(*(char **) (menu + 0x1000 + 0xa98), 0, 0x800);
     BuildSkillPointsRemainingWindowText_ov002_021605d4(menu, *(char **) (menu + 0x1000 + 0xa98), 0);
     OpenTextWindow_0205d304(menu + 0xe20, *(char **) (menu + 0x1000 + 0xa98), 0, 0, 0, 1, 0);
@@ -75,7 +75,7 @@ extern "C" ARM void OpenSkillPointsWindows_ov002_02160274(char *menu) {
     SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (menu + 0xe20), 0x21, 0);
     SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) (menu + 0xe20), 0, 0x2c);
 #else
-    SetNextTextWindow_ov002_0215be00(menu, 0x20, 0x10, (short) (listHeight + 10));
+    SetNextTextWindow_ov002_0215be00(menu, 0x20, 0x10, (short) (var4 + 10));
     memset(((struct Struct_ov002_02160274 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
     BuildSkillPointsRemainingWindowText_ov002_021605d4(menu, ((struct Struct_ov002_02160274 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
     OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_02160274 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 1, 0, 0);

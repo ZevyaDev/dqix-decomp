@@ -11,8 +11,8 @@ struct Struct_020e1e24 {
     struct Struct_020e1e24_2* unknown_4_;
 };
 
-// USA: GetCanvasEntryPosition_020e1e24
-extern "C" ARM void GetCanvasEntryPosition_020e1e24(struct Struct_020e1e24* canvasWindow, unsigned short* outX, unsigned short* outY, int entryIndex) {
-    *outX = canvasWindow->unknown_4_->unknown_38_ + 0xc;
-    *outY = canvasWindow->unknown_4_->unknown_39_ + 8 + (entryIndex << 4);
+// USA: func_020e1e24
+extern "C" ARM void func_020e1e24(struct Struct_020e1e24* arg0, unsigned short* arg1, unsigned short* arg2, int arg3) {
+    *arg1 = arg0->unknown_4_->unknown_38_ + 0xc;
+    *arg2 = arg0->unknown_4_->unknown_39_ + 8 + (arg3 << 4);
 }

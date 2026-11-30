@@ -68,7 +68,7 @@ extern "C" void func_020d9fc8(Struct_020d9e44* arg0);
 
 extern "C" void func_ov004_0216fa48(void* arg0);
 extern "C" void func_ov017_0219fc84(void* arg0);
-extern "C" void EndFieldMenuTask_ov017_021a5974(char*);
+extern "C" void func_ov017_021a5974(char*);
 extern "C" void func_ov017_021a7c1c(unsigned char*);
 extern "C" void func_ov017_021a9670(unsigned char*);
 extern "C" void func_ov017_021a9fa0(void* arg0);
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov017_021a3ef0(Struct_ov017_021a3ef0_14* arg0) {
 		case 3: func_ov017_0219fc84(var0); break;
 		case 5: func_ov017_021b98f8(var0); break;
 		case 10: func_ov017_021b83f0((Struct_ov017_021a3ef0_5*)var0); break;
-		case 12: EndFieldMenuTask_ov017_021a5974((char*)var0); break;
+		case 12: func_ov017_021a5974((char*)var0); break;
 		case 13: func_ov017_021bf5dc(var0); break;
 		case 14: func_ov017_021b8d18(var0); break;
 		case 15: func_ov017_021baeb0((Struct_ov017_021a3ef0_11*)var0); break;
