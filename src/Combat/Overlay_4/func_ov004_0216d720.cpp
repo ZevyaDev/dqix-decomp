@@ -3,7 +3,7 @@
 
 extern "C" void** GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
-extern "C" void func_ov023_021f9c60(void* arg0, unsigned short arg1);
+extern "C" void SetMenuGridCancelCallback_ov023_021f9c60(void* grid, unsigned short callbackIndex);
 
 class Struct_ov004_0216d720 {
 public:
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov004_0216d720(void* arg0) {
     }
     Struct_ov004_0216d720* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x12d);
     if (var2) {
-        func_ov023_021f9c60(var2, 0);
+        SetMenuGridCancelCallback_ov023_021f9c60(var2, 0);
     }
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x2bd);
     return 0;

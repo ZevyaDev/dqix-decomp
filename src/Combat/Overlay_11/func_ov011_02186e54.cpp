@@ -21,7 +21,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" void func_ov023_021f9c60(void* arg0, unsigned short arg1);
+extern "C" void SetMenuGridCancelCallback_ov023_021f9c60(void* grid, unsigned short callbackIndex);
 
 // USA: func_ov011_02186e54
 extern "C" ARM int func_ov011_02186e54(struct ScriptValue_ov011_02184c30* arg0) {
@@ -30,6 +30,6 @@ extern "C" ARM int func_ov011_02186e54(struct ScriptValue_ov011_02184c30* arg0) 
     void* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
     if (!var2) return 0;
     if (func_ov024_021f6f10(var2) != 7) return 0;
-    func_ov023_021f9c60(var2, (unsigned short)var1);
+    SetMenuGridCancelCallback_ov023_021f9c60(var2, (unsigned short)var1);
     return 0;
 }
