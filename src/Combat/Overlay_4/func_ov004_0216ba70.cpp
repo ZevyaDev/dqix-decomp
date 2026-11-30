@@ -67,7 +67,7 @@ struct Struct_ov004_02171034 {
 };
 
 struct Struct_02000c9c_8;
-extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
+extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 struct Menu_ov004_0216b7bc;
 extern "C" void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216b7bc* menu);
 extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);

@@ -11,7 +11,7 @@
 
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 extern "C" unsigned char IsTitleIdleTimeoutEnabled_02012034(void* gameState);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" int func_ov017_021d4df8(void* arg0, int arg1);
 extern "C" void StartScriptEntry_ov017_021d4ce4(void* scriptVM, int entryId);
 extern "C" void ResumeScript_ov017_021d4ccc(void* scriptVM);

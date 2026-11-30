@@ -13,7 +13,7 @@ extern "C" void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int musicI
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
 extern "C" void* func_ov004_0216b1c4(void* arg0, int arg1);
 extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
-extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
+extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 extern "C" void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216b7bc* menu);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 

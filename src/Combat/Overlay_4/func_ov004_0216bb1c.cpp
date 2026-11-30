@@ -80,7 +80,7 @@ extern "C" Struct_ov004_0216bb1c* FindMenuObjectById_ov023_021f6880(void* object
 extern "C" int func_ov023_021f6f10(Struct_ov004_0216bb1c* arg0);
 extern "C" void* GetMenuObjectStringList_ov023_021fa598(Struct_ov004_0216bb1c* object);
 extern "C" const char* FindStringInList_02072a68(void* stringList, int stringId);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void RequestMenuGridRefresh_ov011_02184ad8(void* menu);
 extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
 extern "C" void func_ov023_021f8120(void* arg0);
