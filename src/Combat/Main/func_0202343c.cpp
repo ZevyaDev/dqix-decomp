@@ -20,18 +20,18 @@
 #endif
 
 struct GlobalFlags_02012de8;
-struct Struct_0202343c;
-struct Struct_0202343c_2;
+struct NoticeQueue_0202343c;
+struct NoticeQueue_0202343c_2;
 struct Struct_0202343c_3;
 struct Struct_0202343c_4;
 
 extern "C" void *func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
 extern "C" int *GetNoticeQueue_020936f8();
-extern "C" int func_0209497c(Struct_0202343c *arg0, int arg1);
-extern "C" int func_020949bc(Struct_0202343c_2 *arg0, int arg1);
-extern "C" void func_02093a58(char *arg0);
-extern "C" void func_02093a98(char *arg0);
+extern "C" int func_0209497c(NoticeQueue_0202343c *arg0, int arg1);
+extern "C" int func_020949bc(NoticeQueue_0202343c_2 *arg0, int arg1);
+extern "C" void MoveQueuedNoticesToHeld_02093a58(char *noticeQueueBytes);
+extern "C" void MoveHeldNoticesToQueue_02093a98(char *noticeQueueBytes);
 extern "C" int func_020e0a78(void *arg0);
 extern "C" void func_020e0f74(void *arg0);
 extern "C" void func_02026f34(void *arg0);
@@ -61,13 +61,13 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
     GameResources *gameResources = GetGameResources();
     int *noticeQueue                = GetNoticeQueue_020936f8();
     if (subScreenDisplay->unknown_9c3_ || subScreenDisplay->unknown_9c2_ <= 0) {
-        if (func_0209497c(reinterpret_cast<Struct_0202343c *>(noticeQueue), 4)) {
-            func_02093a58(reinterpret_cast<char *>(noticeQueue));
+        if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
+            MoveQueuedNoticesToHeld_02093a58(reinterpret_cast<char *>(noticeQueue));
         }
         return;
     }
-    if (func_020949bc(reinterpret_cast<Struct_0202343c_2 *>(noticeQueue), 4)) {
-        func_02093a98(reinterpret_cast<char *>(noticeQueue));
+    if (func_020949bc(reinterpret_cast<NoticeQueue_0202343c_2 *>(noticeQueue), 4)) {
+        MoveHeldNoticesToQueue_02093a98(reinterpret_cast<char *>(noticeQueue));
     }
     if (subScreenDisplay->unknown_764_) {
         if (subScreenDisplay->unknown_778_) {
@@ -79,7 +79,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
         func_02026f34(display);
         func_020235c8(static_cast<Struct_0202343c_3 *>(display));
     }
-    if (func_0209497c(reinterpret_cast<Struct_0202343c *>(noticeQueue), 4)) {
+    if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
         subScreenDisplay->isSubScreenFadeInHeld_9c6_          = 0;
         subScreenDisplay->unknown_9c7_          = 0;
         subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;
