@@ -66,7 +66,6 @@ struct Struct_ov012_021894b4_2
 
 #if defined(jpn)
 #define func_02041fac func_02042638
-#define func_02041d48 func_020423d4
 #endif
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -77,9 +76,9 @@ extern "C" void func_02041fac(char* arg0, int arg1, int arg2);
 extern "C" void AppendYOffsetTag_02041b00(char* buffer, int yOffset);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
-extern "C" void func_02041b34(char* arg0, int arg1, int arg2);
-extern "C" void func_02041cf4(char* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_02041d48(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void AppendOffsetTag_02041b34(char* buffer, int xOffset, int yOffset);
+extern "C" void AppendHorizontalLineSegmentTag_02041cf4(char* buffer, int colorIndex, int left, int right, int y);
+extern "C" void AppendVerticalLineSegmentTag_02041d48(char* buffer, int colorIndex, int x, int top, int bottom);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
@@ -138,7 +137,7 @@ extern "C" ARM void func_ov012_021894b4(Struct_ov012_021894b4_2* arg0, char* arg
     var24 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, 6);
     AppendMenuEntry_02041b70(arg1, 4, var24);
     AppendText_02042058(arg1, arg0->unknown_1378_);
-    func_02041b34(arg1, 3, 3);
+    AppendOffsetTag_02041b34(arg1, 3, 3);
     var24 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, 0xc);
     AppendMenuEntry_02041b70(arg1, 5, var24);
 #else
@@ -151,12 +150,12 @@ extern "C" ARM void func_ov012_021894b4(Struct_ov012_021894b4_2* arg0, char* arg
             break;
         AppendText_02042058(arg1, arg0->unknown_1378_);
         if (var2 == 5)
-            func_02041b34(arg1, 3, 3);
+            AppendOffsetTag_02041b34(arg1, 3, 3);
         AppendMenuEntry_02041b70(arg1, var2, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, var4));
     }
 #endif
-    func_02041cf4(arg1, 0x7fff, 2, 0xdd, 0x66);
-    func_02041d48(arg1, 0x7fff, 0x58, 0x10, 0x66);
+    AppendHorizontalLineSegmentTag_02041cf4(arg1, 0x7fff, 2, 0xdd, 0x66);
+    AppendVerticalLineSegmentTag_02041d48(arg1, 0x7fff, 0x58, 0x10, 0x66);
 
     GameState* var5 = GameState::GetInstance();
     Struct_ov012_021894b4* var6 = inline_ov012_021894b4(var5);

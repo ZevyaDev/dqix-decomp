@@ -39,7 +39,7 @@ extern "C" int func_020420e8(void* arg0, int arg1);
 #if defined(jpn)
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7);
 extern "C" void InitTextWindow_0204c684(char* textWindow);
-extern "C" int func_0204fc40(void* arg0, char** arg1, char* arg2, short* arg3, int arg4);
+extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern char data_ov028_021da41d[];
 #else
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7, int arg8);
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
                 char* var27 = var26;
                 while (*var27 != 0) {
                     var10 = 0;
-                    if (func_0204fc40(var9, &var27, data_ov028_021da41d, &var10, 1)) {
+                    if (ParseTextTag_0204fc40(var9, &var27, data_ov028_021da41d, &var10, 1)) {
                         var5 += var10;
                     } else if (*var27 >= '0' && *var27 <= '9') {
                         ++var27;

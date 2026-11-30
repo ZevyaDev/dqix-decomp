@@ -31,7 +31,7 @@ extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void func_02041a5c(char* arg0, int arg1);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
-extern "C" void func_0204201c(char* arg0, int arg1, int);
+extern "C" void AppendRightAlignedText_0204201c(char* buffer, int text, int);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int GetDefeatedMonsterListCompletion_020a0870(BattleRecords_02061c04* records);
 extern "C" int GetWardrobeCompletion_020a08d8(BattleRecords_02061c04* records);
@@ -233,7 +233,7 @@ extern "C" ARM void func_ov008_02188408(Struct_ov008_021842a0_2* arg0, char* arg
             AppendText_02042058(arg1, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString((short)(var26 + 0x8c)));
 #else
             func_02041a5c(arg1, var26 * 15 + 4);
-            func_0204201c(arg1, (int)((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString((short)(var26 + 0x8c)), 0x18);
+            AppendRightAlignedText_0204201c(arg1, (int)((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString((short)(var26 + 0x8c)), 0x18);
 #endif
         }
     }

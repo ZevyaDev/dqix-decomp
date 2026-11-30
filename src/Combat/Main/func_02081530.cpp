@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0204f3bc(void* arg0, int arg1);
+extern "C" void DrawTextWindowHorizontalLine_0204f3bc(void* textWindow, int y);
 
 struct Struct_02081498 {
     char unknown_0_[4];
@@ -16,6 +16,6 @@ extern "C" ARM void func_02081530(void* arg0, void* arg1, struct Struct_02081498
         return;
     }
     for (var0 = 0; var0 < arg2->unknown_14_; var0++) {
-        func_0204f3bc(arg1, arg2->unknown_4_[var0]);
+        DrawTextWindowHorizontalLine_0204f3bc(arg1, arg2->unknown_4_[var0]);
     }
 }

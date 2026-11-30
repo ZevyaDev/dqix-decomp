@@ -61,7 +61,7 @@ extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char* te
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_ov012_0218ab34_2* textWindow, int tileX, int tileY, int width, int height, signed char* margins);
 extern "C" void func_0204f41c(Struct_ov012_0218ab34_2* arg0, short arg1, short arg2, const char* arg3, int arg4,
                               unsigned char arg5, short* arg6, short* arg7, int arg8);
-extern "C" void func_0204f3bc(Struct_ov012_0218ab34_2* arg0, int arg1);
+extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_ov012_0218ab34_2* textWindow, int y);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 extern "C" void FillTextWindowRect_0204f914(Struct_ov012_0218ab34_2* textWindow, int colorIndex, short left, short top, short right, short bottom);
 struct TextWindow_0204fbf8_2;
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
     SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)var0, var0->unknown_a0_, 0xe);
     DrawTextWindowFrame_0204ecb4(var0, 0, 0, 0x1e, 0x12, 0);
     func_0204f41c(var0, var4, 6, var3, 0xc, 0xf, &var13, &var14, var12);
-    func_0204f3bc(var0, 0x18);
+    DrawTextWindowHorizontalLine_0204f3bc(var0, 0x18);
 
     for (var11 = 0; var11 < var9; var11++, var10++) {
         if ((var10->unknown_c_ & var7) == 0)

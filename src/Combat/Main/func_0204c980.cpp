@@ -36,7 +36,7 @@ struct Struct_0204c980 {
     void* unknown_d4_;
 };
 
-extern "C" void func_0204f0ec(char*);
+extern "C" void ClearTextWindowEntryRects_0204f0ec(char*);
 extern "C" void* GetMessageWindow_020421a0();
 #if defined(jpn)
 extern "C" void func_020474a8(void*, unsigned char, const char*, char*);
@@ -60,7 +60,7 @@ extern "C" ARM void func_0204d790(Struct_0204c980* arg0, const char* arg1, unsig
 extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsigned int arg2, int arg3, unsigned char arg4, unsigned char arg5, unsigned char arg6) {
 #endif
     if (arg0->unknown_4_ && arg0->unknown_8_ && arg1) {
-        func_0204f0ec((char*)arg0);
+        ClearTextWindowEntryRects_0204f0ec((char*)arg0);
 #if defined(jpn)
         char var0[0x800] = {};
         func_020474a8(GetMessageWindow_020421a0(), arg0->unknown_c7_, arg1, var0);

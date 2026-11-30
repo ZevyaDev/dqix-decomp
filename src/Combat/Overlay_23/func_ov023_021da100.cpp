@@ -9,7 +9,7 @@ enum {Enum_ov023_021da100_3460=0xd84, Enum_ov023_021da100_48=0x30, Enum_ov023_02
 struct Struct_0201099c_3;
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" int func_02041bac(char* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int AppendFilledRectTag_02041bac(char* buffer, int colorIndex, int x, int y, int width, int height);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov023_021da100(char* arg0, char* arg1, int arg2) {
     }
     AppendCursorTag_02041ea4(arg1, var0);
 
-    func_02041bac(arg1, 0, 0, 0, Enum_ov023_021da100_48, 0x28);
+    AppendFilledRectTag_02041bac(arg1, 0, 0, 0, Enum_ov023_021da100_48, 0x28);
 
     struct Struct_0201099c_3* var1 = (struct Struct_0201099c_3*)(arg0 + Enum_ov023_021da100_224);
     for (int var2 = 0; var2 < 2; var2++) {

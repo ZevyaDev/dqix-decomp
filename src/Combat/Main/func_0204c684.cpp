@@ -8,7 +8,7 @@
 #include "std_library_functions.h"
 #include "Graphics/BGLayer.h"
 
-extern "C" void func_0204f0ec(char* arg0);
+extern "C" void ClearTextWindowEntryRects_0204f0ec(char* textWindow);
 struct BGScreenBlock_02020cb8_7;
 
 struct Struct_0204c684 {
@@ -27,7 +27,7 @@ extern "C" ARM void InitTextWindow_0204c684(char* textWindow) {
     *(int*)(textWindow + 0x0) = 0;
     *(int*)(textWindow + 0x4) = 0;
     *(int*)(textWindow + 0x8) = 0;
-    func_0204f0ec(textWindow);
+    ClearTextWindowEntryRects_0204f0ec(textWindow);
 
     *(int*)(textWindow + 0x9c) = 0;
     *(int*)(textWindow + 0xa0) = 0;

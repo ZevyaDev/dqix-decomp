@@ -15,7 +15,7 @@ struct Struct_0204f6a0
     short unknown_b8_;
 };
 
-extern "C" int func_0204fc40(Struct_0204f6a0*, char**, const char*, short*, int);
+extern "C" int ParseTextTag_0204fc40(Struct_0204f6a0*, char**, const char*, short*, int);
 extern const char data_020f0270[], data_020f0276[], data_020f0279[], data_020f027c[], data_020f0280[];
 extern const char data_020f0283[], data_020f0286[], data_020f02c0[], data_020f02fc[], data_020f0303[];
 
@@ -74,7 +74,7 @@ extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, 
         if (var15 == '<')
         {
             var13 = var12 + 1;
-            if (func_0204fc40(arg0, &var13, data_020f0270, var14, 1))
+            if (ParseTextTag_0204fc40(arg0, &var13, data_020f0270, var14, 1))
             {
                 switch (var14[0])
                 {
@@ -87,46 +87,46 @@ extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, 
                 }
                 if (arg0->unknown_b8_) var5 = arg0->unknown_b8_;
             }
-            else if (func_0204fc40(arg0, &var13, data_020f0276, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0276, var14, 1))
             {
                 if (var3 < var1) var3 = var1;
                 var1 = var14[0];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f0279, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0279, var14, 1))
             {
                 if (var4 < var2) var4 = var2;
                 var2 = var14[0];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f027c, var14, 2))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f027c, var14, 2))
             {
                 if (var3 < var1) var3 = var1;
                 if (var4 < var2) var4 = var2;
                 var1 = var14[0];
                 var2 = var14[1];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f0280, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0280, var14, 1))
             {
                 var1 += var14[0];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f0283, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0283, var14, 1))
             {
                 var2 += var14[0];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f0286, var14, 2))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0286, var14, 2))
             {
                 var1 += var14[0];
                 var2 += var14[1];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f02c0, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02c0, var14, 1))
             {
                 var8 = var14[0];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f02fc, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02fc, var14, 1))
             {
                 var7 = 1;
                 var0 = var14[0];
             }
-            else if (func_0204fc40(arg0, &var13, data_020f0303, var14, 0))
+            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0303, var14, 0))
             {
                 if (var7)
                 {

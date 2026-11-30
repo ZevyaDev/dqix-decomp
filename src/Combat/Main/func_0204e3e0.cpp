@@ -26,7 +26,7 @@ extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" char* func_020424ac(char* arg0);
 extern "C" Struct_0204e3e0* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
-extern "C" int func_0204fc40(void* arg0, char** arg1, char* arg2, short* arg3, int arg4);
+extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern const unsigned char data_020e7bd6[];
 extern char data_020f0248[];
 extern char data_020f024e[];
@@ -96,44 +96,44 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         if (*var12 == '<' && var20 < 0) {
             var13 = var12 + 1;
             var11 = func_020424ac(var12);
-            if (func_0204fc40(arg0, &var13, data_020f0248, var14, 1)) {
-            } else if (func_0204fc40(arg0, &var13, data_020f024e, var14, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var13, data_020f0248, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f024e, var14, 1)) {
                 if (var3 < var1) var3 = var1;
                 var1 = var14[0];
                 var5 = 0xff;
-            } else if (func_0204fc40(arg0, &var13, data_020f0251, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0251, var14, 1)) {
                 if (var4 < var2) var4 = var2;
                 var2 = var14[0];
                 var5 = 0xff;
-            } else if (func_0204fc40(arg0, &var13, data_020f0254, var14, 2)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0254, var14, 2)) {
                 if (var3 < var1) var3 = var1;
                 if (var4 < var2) var4 = var2;
                 var1 = var14[0];
                 var2 = var14[1];
                 var5 = 0xff;
-            } else if (func_0204fc40(arg0, &var13, data_020f0258, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0258, var14, 1)) {
                 var1 += var14[0];
                 var5 = 0xff;
-            } else if (func_0204fc40(arg0, &var13, data_020f025b, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f025b, var14, 1)) {
                 var2 += var14[0];
                 var5 = 0xff;
-            } else if (func_0204fc40(arg0, &var13, data_020f025e, var14, 2)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f025e, var14, 2)) {
                 var1 += var14[0];
                 var2 += var14[1];
                 var5 = 0xff;
-            } else if (func_0204fc40(arg0, &var13, data_020f0298, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0298, var14, 1)) {
                 var8 = var14[0];
-            } else if (func_0204fc40(arg0, &var13, data_020f02d4, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02d4, var14, 1)) {
                 var7 = 1;
                 var0 = var14[0];
-            } else if (func_0204fc40(arg0, &var13, data_020f02db, var14, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02db, var14, 0)) {
                 if (var7) {
                     if (var3 < var1) var3 = var1;
                     if (var4 < var2) var4 = var2;
                     var1 = arg0->unknown_b0_;
                     var2 = var0 + arg0->unknown_b2_;
                 }
-            } else if (func_0204fc40(arg0, &var13, data_020f02e7, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02e7, var14, 1)) {
                 if (var3 < var1) var3 = var1;
                 var1 = var14[0];
                 var5 = 0xff;
@@ -148,7 +148,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
                         var1 -= func_020420e8(var15, arg5);
                     }
                 }
-            } else if (func_0204fc40(arg0, &var13, data_020f02f1, var14, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02f1, var14, 0)) {
                 if (var3 < var1) var3 = var1;
                 var1 = var9;
                 var5 = 0xff;

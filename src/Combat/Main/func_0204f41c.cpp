@@ -11,7 +11,7 @@ struct Struct_0204f41c {
     signed char unknown_5_0_ : 6;
 };
 
-extern "C" int func_0204fc40(Struct_0204f41c_2* arg0, const char** arg1, const char* arg2, short* arg3, int arg4);
+extern "C" int ParseTextTag_0204fc40(Struct_0204f41c_2* textWindow, const char** readPosition, const char* keyword, short* values, int valueCount);
 extern "C" void func_0204df9c(Struct_0204f41c_2* arg0, Struct_0204f41c* arg1, short arg2, short arg3, unsigned char arg4, int arg5);
 extern "C" Struct_0204f41c* FindFontGlyph_0204254c(int text, int font);
 extern "C" Struct_0204f41c* GetFontGlyph_020425b4(int glyphIndex, int font);
@@ -59,34 +59,34 @@ extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg
         }
         if (var6 == '<') {
             var4++;
-            if (func_0204fc40(arg0, &var4, data_020f0248, var3, 1)) continue;
-            if (func_0204fc40(arg0, &var4, data_020f0258, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0248, var3, 1)) continue;
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0258, var3, 1)) {
                 arg1 += var3[0];
                 continue;
             }
-            if (func_0204fc40(arg0, &var4, data_020f025b, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f025b, var3, 1)) {
                 arg2 += var3[0];
                 continue;
             }
-            if (func_0204fc40(arg0, &var4, data_020f025e, var3, 2)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f025e, var3, 2)) {
                 arg1 += var3[0];
                 arg2 += var3[1];
                 continue;
             }
-            if (func_0204fc40(arg0, &var4, data_020f024e, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f024e, var3, 1)) {
                 arg1 = var3[0];
                 continue;
             }
-            if (func_0204fc40(arg0, &var4, data_020f0251, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0251, var3, 1)) {
                 arg2 = var3[0];
                 continue;
             }
-            if (func_0204fc40(arg0, &var4, data_020f0254, var3, 2)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0254, var3, 2)) {
                 arg1 = var3[0];
                 arg2 = var3[1];
                 continue;
             }
-            if (func_0204fc40(arg0, &var4, data_020f028c, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, data_020f028c, var3, 1)) {
                 var3[0] &= 0xf;
                 var5 = var3[0];
                 continue;
