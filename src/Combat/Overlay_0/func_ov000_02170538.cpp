@@ -27,7 +27,7 @@ extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 struct Struct_0201099c_3;
 #endif
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
-extern "C" void func_0203c198(char* arg0);
+extern "C" void ClearSpriteText_0203c198(char* spriteText);
 
 extern "C" void __clear(void* arg0, int arg1);
 
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
         return;
     }
     if (var10 != var11 && (arg0->unknown_3c_ & 0x80019)) {
-        func_0203c198((char*)&arg0->unknown_50_);
+        ClearSpriteText_0203c198((char*)&arg0->unknown_50_);
         arg0->unknown_3c_ = arg0->unknown_28_;
         arg0->unknown_1d_ = -1;
         arg0->unknown_2c_ = -1;

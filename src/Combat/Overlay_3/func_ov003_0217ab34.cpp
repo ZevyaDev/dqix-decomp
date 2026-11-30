@@ -3,7 +3,7 @@
 #include "Input/Input.h"
 
 struct MenuLayout_0207fdcc_2;
-struct Struct_0207fdf0_2;
+struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 struct ItemTable_0201099c_10;
@@ -64,7 +64,7 @@ extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int window
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" struct Struct_ov003_02179e18* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" void func_0207fdf0(struct Struct_0207fdf0_2* arg0, int arg1);
+extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" unsigned short func_ov003_0217b200(void** arg0);
 extern "C" int CountItemInBags_02086bf4(char* party, int itemId);
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
             SetMenuLayoutWindowPalette_02080c68(var1, arg0->unknown_ffe_, 1);
             arg0->unknown_103f_ = 2;
             if (arg0->unknown_8_->unknown_9_4_ == 0) {
-                func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
                 arg0->unknown_1036_ = 0x12;
                 arg0->unknown_103f_ = 0;
                 arg0->unknown_1046_ |= 0x20;
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
             }
             switch (func_ov003_02179da8(arg0->unknown_8_, 1)) {
             case 1:
-                func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
                 arg0->unknown_1036_ = 0xd;
                 arg0->unknown_103f_ = 6;
                 arg0->unknown_1046_ |= 0x2000;
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
                 }
                 break;
             case 2:
-                func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
                 arg0->unknown_1036_ = 0x1c;
                 arg0->unknown_103e_ = 1;
                 arg0->unknown_103f_ = 0;
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
         }
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
         arg0->unknown_ff8_ = 0;
-        func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
         arg0->unknown_103e_ = 4;
         arg0->unknown_103f_ = 1;
         arg0->unknown_1046_ |= 0x2000;
@@ -233,7 +233,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
         int var13 = func_ov003_021782a0(arg0);
         if (g_keyManager.TestKeysPressed(0x401) != 0 || var13 == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
             arg0->unknown_1036_ = 0xd;
             if (arg0->unknown_103c_ > 1) {
                 arg0->unknown_1036_ = 0x20;

@@ -9,7 +9,7 @@
 #endif
 
 struct MenuLayout_0207fdcc_2;
-struct Struct_0207fdf0_2;
+struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 struct ItemTable_0201099c_10;
@@ -36,7 +36,7 @@ struct ItemData_0201099c_9 {
     unsigned int unknown_8_;
 };
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
-extern "C" void func_0207fdf0(struct Struct_0207fdf0_2 *arg0, int arg1);
+extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2 *menuLayout, int windowId);
 extern "C" int func_ov003_02179da8(void *arg0, int arg1);
 extern "C" int func_ov003_021766e8(void *arg0);
 extern "C" void func_ov003_02177208(char *arg0);
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov003_0217b430(unsigned char *arg0) {
             SetMenuLayoutWindowPalette_02080c68(var2, 7, 1);
             *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 2;
             if (inline_ov003_0217b430(*(struct ItemData_0201099c_9 **) (arg0 + 8)) == 0) {
-                func_0207fdf0((struct Struct_0207fdf0_2 *) var2, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) var2, 0);
                 *(short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36)          = 0x12;
                 *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f)  = 0;
                 unsigned short var7                           = *(unsigned short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x46);
@@ -126,7 +126,7 @@ extern "C" ARM void func_ov003_0217b430(unsigned char *arg0) {
             int var8 = func_ov003_02179da8(*(void **) (arg0 + 8), 1);
             switch (var8) {
                 case 1:
-                    func_0207fdf0((struct Struct_0207fdf0_2 *) var2, 0);
+                    CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) var2, 0);
                     *(short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36)         = 0xd;
                     *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 6;
                     *(unsigned short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x46) =
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov003_0217b430(unsigned char *arg0) {
                     *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 4;
                     return;
                 case 2:
-                    func_0207fdf0((struct Struct_0207fdf0_2 *) var2, 0);
+                    CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) var2, 0);
                     *(short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36)         = 0x1c;
                     *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3e) = 1;
                     *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 0;
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov003_0217b430(unsigned char *arg0) {
         if (func_ov003_021766e8(arg0) == 0) return;
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2 *) (arg0 + REGIONAL_OFFSET(0x808, 0x88c)));
         *(void **) (arg0 + REGIONAL_OFFSET(0xf74, 0xff8)) = 0;
-        func_0207fdf0((struct Struct_0207fdf0_2 *) var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) var2, 0);
         *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3e)  = 7;
         *(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f)  = 1;
         *(unsigned short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x46) = (unsigned short) (*(unsigned short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x46) | 0x2000);
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov003_0217b430(unsigned char *arg0) {
         int var18 = func_ov003_021782a0((struct MenuLayout_0207fdcc_2 *) arg0);
         if (g_keyManager.TestKeysPressed(0x401) != 0 || var18 == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            func_0207fdf0((struct Struct_0207fdf0_2 *) var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) var2, 0);
             *(short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36) = 0xd;
             if (*(unsigned char *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3c) > 1) {
                 *(short *) (arg0 + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36) = 0x20;

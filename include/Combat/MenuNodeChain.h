@@ -15,9 +15,9 @@ struct MenuLayout_0207f7f0 {
     unsigned char unknown_c_[8];
     int unknown_14_;
     int unknown_18_;
-    int unknown_1c_;
+    int pacLoadTaskId_1c_;
 #if !defined(jpn)
-    int unknown_20_[3];
+    int loadTaskIds_20_[3];
 #endif
     BGLayer_02020cb8* unknown_2c_;
     TextWindow_0207f7f0_2* pWindows_30_;
@@ -33,4 +33,4 @@ struct MenuLayout_0207f7f0 {
 extern "C" void ResetMenuLayout_0207f84c(MenuLayout_0207f7f0*);
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWindow_0207f7f0_2*, int);
 
-extern "C" void func_0207f8bc(MenuLayout_0207f7f0*);
+extern "C" void CancelMenuLayout_0207f8bc(MenuLayout_0207f7f0*);

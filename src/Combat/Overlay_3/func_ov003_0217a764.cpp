@@ -8,7 +8,7 @@ enum { Enum_ov003_0217a764_0 = 0, Enum_ov003_0217a764_54 = 0x36 };
 #endif
 
 struct MenuLayout_0207fdcc_2;
-struct Struct_0207fdf0_2;
+struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 struct ItemTable_0201099c_10;
@@ -30,7 +30,7 @@ extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int window
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" void func_0207fdf0(struct Struct_0207fdf0_2* arg0, int arg1);
+extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" ARM int func_ov003_02175d78(char* arg0);
 
 extern "C" void func_ov003_02177820(char* arg0);
@@ -91,14 +91,14 @@ extern "C" ARM void func_ov003_0217a764(unsigned char* arg0) {
             if (var4 == 0) return;
             int var5 = func_ov003_02179da8(var4, 0);
             if (var5 == 2) {
-                func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
                 *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_0217a764_0)) = 0x1c;
                 *(unsigned char*)(arg0 + (0x1000 + 0x3e - Enum_ov003_0217a764_0)) = 1;
                 *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_0217a764_0)) = 0;
                 *(unsigned short*)(arg0 + (0x1000 + 0x46 - Enum_ov003_0217a764_0)) |= 0x2000;
                 return;
             }
-            func_0207fdf0((struct Struct_0207fdf0_2*)var1, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
             int var6 = ((struct Struct_ov003_0217a764*)*(void**)(arg0 + 8))->unknown_9_4_;
             short var7 = -1;
             unsigned char var8 = 0;

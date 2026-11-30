@@ -14,9 +14,9 @@ extern "C" ARM void ResetMenuLayout_0207f84c(MenuLayout_0207f7f0* menuLayout) {
     menuLayout->unknown_14_ = 0;
     menuLayout->unknown_18_ = 0;
 #if defined(jpn)
-    menuLayout->unknown_1c_ = -1;
+    menuLayout->pacLoadTaskId_1c_ = -1;
 #else
-    menuLayout->unknown_20_[0] = menuLayout->unknown_20_[1] = menuLayout->unknown_20_[2] = menuLayout->unknown_1c_ = -1;
+    menuLayout->loadTaskIds_20_[0] = menuLayout->loadTaskIds_20_[1] = menuLayout->loadTaskIds_20_[2] = menuLayout->pacLoadTaskId_1c_ = -1;
 #endif
     menuLayout->unknown_2c_ = 0;
     menuLayout->pWindows_30_ = 0;

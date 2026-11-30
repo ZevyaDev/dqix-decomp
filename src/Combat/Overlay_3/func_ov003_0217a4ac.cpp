@@ -12,12 +12,12 @@ struct MenuLayout_0207fdcc_2 {
     short unknown_36_;
 };
 
-struct Struct_0207fdf0_2;
+struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" void func_0207fdf0(struct Struct_0207fdf0_2* arg0, int arg1);
+extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" void func_ov003_021749c0(char* arg0);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void func_ov003_02177820(void* arg0);
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov003_0217a4ac(struct Struct_ov003_0217a4ac* arg0) {
     if (arg0->unknown_103f_ == 0) {
         arg0->unknown_1014_ = 0;
         arg0->unknown_1016_ = 0;
-        func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
         arg0->unknown_103f_++;
         return;
     }
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov003_0217a4ac(struct Struct_ov003_0217a4ac* arg0) {
                     var1 = 0x14;
                 }
                 arg0->unknown_1036_ = var1;
-                func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
                 arg0->unknown_103f_ = 0;
                 arg0->unknown_1046_ |= 0x20;
                 return;
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov003_0217a4ac(struct Struct_ov003_0217a4ac* arg0) {
             }
             if (var3 == 0) {
                 var2 = 6;
-                func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
             }
             arg0->unknown_103e_ = var2;
             arg0->unknown_103f_ = 0;
@@ -145,7 +145,7 @@ extern "C" ARM void func_ov003_0217a4ac(struct Struct_ov003_0217a4ac* arg0) {
 #if !defined(jpn)
         arg0->unknown_ff8_ = 0;
 #endif
-        func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
         arg0->unknown_103e_ = 3;
         arg0->unknown_103f_ = 0;
     }

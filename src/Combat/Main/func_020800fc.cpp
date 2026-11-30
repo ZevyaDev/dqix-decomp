@@ -51,7 +51,7 @@ struct Struct_020800fc {
     unsigned int unknown_0_;
 };
 
-extern "C" void* func_020810b4(unsigned char* arg0, short arg1);
+extern "C" void* FindMenuLayoutWindowEntryByTextId_020810b4(unsigned char* menuLayout, short textId);
 extern "C" int func_02080e40(void* arg0, int arg1, int arg2, int arg3);
 extern "C" struct MenuLayoutTextEntry_020800fc_3* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
 extern "C" struct MenuLayoutTextEntry_020800fc_3* func_0208036c(void* arg0, struct MenuLayoutTextEntry_020800fc_3* arg1, int arg2, struct Struct_020800fc* arg3, unsigned char arg4);
@@ -69,7 +69,7 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
     result.unknown_0_ = 0;
     *cursorTextId = currentTextId;
     if (g_touchInput.pressed_ != 0) {
-        windowEntry = (struct MenuLayoutWindowEntry_020800fc_4*)func_020810b4((unsigned char*)menuLayout, currentTextId);
+        windowEntry = (struct MenuLayoutWindowEntry_020800fc_4*)FindMenuLayoutWindowEntryByTextId_020810b4((unsigned char*)menuLayout, currentTextId);
         if (windowEntry != NULL) {
             g_touchInput.GetTouchPoint(&touchX, &touchY);
             touchedTextId = func_02080e40(menuLayout, windowEntry->windowId_8_, (short)touchX, (short)touchY);

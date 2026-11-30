@@ -63,7 +63,7 @@ extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progres
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" int func_020811e8(struct MenuLayout_0207fdcc_2* arg0, int arg1);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
-extern "C" void func_02080cec(void* arg0, int arg1, int arg2);
+extern "C" void SetMenuLayoutWindowTextColor_02080cec(void* menuLayout, int windowId, int color);
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
         } else {
             memset(arg0, 0, LO(0x226));
             *(short*)(arg0 + LO(0x226)) = 0;
-            func_02080cec(var4, 0xf, 0xf);
+            SetMenuLayoutWindowTextColor_02080cec(var4, 0xf, 0xf);
 #if !defined(jpn)
             CenterMenuLayoutText_0208108c(var4, 0x43);
             CenterMenuLayoutText_0208108c(var4, 0x44);
@@ -241,7 +241,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
             *(short*)(arg0 + HI(0x476)) = 0;
             *(unsigned short*)(arg0 + HI(0x478)) = *(unsigned short*)(arg0 + HI(0x478)) + *(int*)(arg0 + HI(0x460));
             if (*(unsigned short*)(arg0 + HI(0x478)) > 0x12c) {
-                func_02080cec(var4, 0xf, 2);
+                SetMenuLayoutWindowTextColor_02080cec(var4, 0xf, 2);
                 OpenMenuLayoutWindow_020813ec(var4, 0xf);
                 CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
                 *(unsigned int*)(arg0 + HI(0x464)) |= 0x80000;

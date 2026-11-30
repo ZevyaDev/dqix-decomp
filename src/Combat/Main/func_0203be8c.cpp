@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_0203be8c
-extern "C" ARM void func_0203be8c(char* arg0) {
+// USA: ClearSpriteTextSlot_0203be8c
+extern "C" ARM void ClearSpriteTextSlot_0203be8c(char* slot) {
 #if defined(jpn)
-    *(short*)arg0 = -1;
-    *(short*)(arg0 + 2) = -1;
-    memset(arg0 + 4, 0, 10);
-    arg0[0xe] = 0;
+    *(short*)slot = -1;
+    *(short*)(slot + 2) = -1;
+    memset(slot + 4, 0, 10);
+    slot[0xe] = 0;
 #else
-    memset(arg0, 0, 0x20);
-    arg0[0x20] = 0;
-    arg0[0x21] = 0;
-    *(short*)(arg0 + 0x22) = -1;
-    arg0[0x24] = 0;
+    memset(slot, 0, 0x20);
+    slot[0x20] = 0;
+    slot[0x21] = 0;
+    *(short*)(slot + 0x22) = -1;
+    slot[0x24] = 0;
 #endif
 }

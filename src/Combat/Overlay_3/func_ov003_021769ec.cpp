@@ -31,8 +31,8 @@ struct Struct_02052df8;
 extern "C" short GetEquippedItem_02052df8(Struct_02052df8* gameObject, int slot);
 struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
-struct Struct_02080fc4;
-extern "C" void func_02080fc4(struct Struct_02080fc4* arg0, int arg1, int arg2);
+struct MenuLayout_02080fc4;
+extern "C" void SetMenuLayoutTextValue_02080fc4(struct MenuLayout_02080fc4* menuLayout, int textId, int value);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
 extern "C" int GetPartyMemberHPColor_020dcc98(int partyMemberIndex);
 extern "C" int func_ov003_021753a0(void* arg0, int arg1, void* arg2, void* arg3);
@@ -188,8 +188,8 @@ extern "C" ARM void func_ov003_021769ec(Struct_ov003_021769ec_3* arg0) {
                             var26 = 9;
                         }
                         SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0*)var9, var8, var26);
-                        func_02080fc4((struct Struct_02080fc4*)var9, var7, *(int*)&var24);
-                        func_02080fc4((struct Struct_02080fc4*)var9, var8, *(int*)&var25);
+                        SetMenuLayoutTextValue_02080fc4((struct MenuLayout_02080fc4*)var9, var7, *(int*)&var24);
+                        SetMenuLayoutTextValue_02080fc4((struct MenuLayout_02080fc4*)var9, var8, *(int*)&var25);
                         ShowMenuLayoutText_02080b40(var9, var7);
                         ShowMenuLayoutText_02080b40(var9, var8);
                         ShowMenuLayoutText_02080b40(var9, var4);

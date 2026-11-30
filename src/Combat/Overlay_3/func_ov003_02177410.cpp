@@ -18,8 +18,8 @@ enum { Enum_ov003_02177410_4163 = 0x1043 };
 struct MenuLayout_0207fdcc_2;
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
-struct Struct_02081214;
-extern "C" void* func_02081214(struct Struct_02081214* arg0, int arg1);
+struct MenuLayout_02081214;
+extern "C" void* FindMenuLayoutString_02081214(struct MenuLayout_02081214* menuLayout, int stringId);
 extern "C" void func_0208077c(void* arg0, int arg1, short arg2);
 struct MenuLayout_02080cc0;
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
 
     Struct_ov003_0217faa4 var3 = data_ov003_0217faa4;
 #if !defined(jpn)
-    int var4 = (int)func_02081214((struct Struct_02081214*)var1, 0x14);
+    int var4 = (int)FindMenuLayoutString_02081214((struct MenuLayout_02081214*)var1, 0x14);
 #endif
     for (short var5 = 0; var5 < 8; var5++) {
         short var6 = var5 + 0x68;
