@@ -4,8 +4,8 @@
 #define data_020ee950 data_020eea14
 #endif
 
-struct Struct_020e1288;
-extern "C" int func_020e1288(struct Struct_020e1288* arg0);
+struct CanvasLayout_020e1288;
+extern "C" int GetFirstCanvasRectBytes_020e1288(struct CanvasLayout_020e1288* layout);
 
 extern VRAMSubregion data_020ee950[];
 
@@ -32,7 +32,7 @@ extern "C" ARM void StageCanvasToVRAM_020e23f4(struct Struct_020e23f4_3* canvasW
     ((struct Struct_020e23f4*)&layout->unknown_3f_)->unknown_0_0_ = 1;
     layout = canvasWindow->unknown_4_;
     int characterDataOffset = layout->unknown_30_;
-    int rectBytes = func_020e1288((struct Struct_020e1288*)layout);
+    int rectBytes = GetFirstCanvasRectBytes_020e1288((struct CanvasLayout_020e1288*)layout);
     StageMemoryToVRAM(
         data_020ee950[layout->unknown_3e_],
         canvasWindow->unknown_0_ + characterDataOffset,

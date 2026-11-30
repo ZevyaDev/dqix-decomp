@@ -21,7 +21,7 @@ extern "C" void func_020698d8(void*, int, const char*, char*);
 extern "C" void func_02069ecc(Struct_0204500c_5*, const char*, char*);
 extern "C" void func_0206c570(void*, const char*);
 extern "C" unsigned char* func_020e1b24(void*);
-extern "C" void func_020e1b2c(void*, int);
+extern "C" void LayoutCanvasRects_020e1b2c(void*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(void*);
 extern "C" void DrawCanvasFrame_020e2110(void*);
 extern "C" void StageCanvasToVRAM_020e23f4(void*);
@@ -54,7 +54,7 @@ extern "C" void func_020695f4(struct MessageWindow_02021b84* arg0, const char* a
 extern "C" void func_02069fec(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2);
 extern "C" void func_0206a974(struct Struct_0204500c_3*, const char*, int);
 extern "C" unsigned char* func_020e1b24(void*);
-extern "C" void func_020e1b2c(void*, int);
+extern "C" void LayoutCanvasRects_020e1b2c(void*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(void*);
 extern "C" void DrawCanvasFrame_020e2110(void*);
 extern "C" void StageCanvasToVRAM_020e23f4(void*);
@@ -174,7 +174,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
                 var6[0x39] = 0x74;
                 var6[0x3a] = 0xfc;
                 var6[0x3b] = 0x4a;
-                func_020e1b2c(window->unknown_4_, -1);
+                LayoutCanvasRects_020e1b2c(window->unknown_4_, -1);
                 if (BeginCanvasStaging_020e1f1c(window->unknown_4_) != 0) {
                     DrawCanvasFrame_020e2110(window->unknown_4_);
                     StageCanvasToVRAM_020e23f4(window->unknown_4_);
@@ -345,7 +345,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
                 var23[0x39] = 0x74;
                 var23[0x3a] = 0xfc;
                 var23[0x3b] = 0x4a;
-                func_020e1b2c(window->unknown_38_, -1);
+                LayoutCanvasRects_020e1b2c(window->unknown_38_, -1);
                 if (BeginCanvasStaging_020e1f1c(window->unknown_38_) != 0) {
                     DrawCanvasFrame_020e2110(window->unknown_38_);
                     StageCanvasToVRAM_020e23f4(window->unknown_38_);
