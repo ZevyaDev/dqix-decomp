@@ -29,7 +29,7 @@ extern "C" void func_ov011_0218438c(char* arg0);
 extern "C" void InitMenuScript_ov011_02184550(char* menu, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void CreateMenuHeap_ov011_021845c8(char* menu, void* bufferStart, unsigned int bufferSize);
 extern "C" void InitMenuTextureArena_ov011_02184640(char* menu, char* parentArena);
-extern "C" void func_ov011_02184694(char* arg0);
+extern "C" void UpdateMenu_ov011_02184694(char* menu);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 
 struct Struct_ov017_021b24d0 {
@@ -103,7 +103,7 @@ extern "C" ARM int func_ov017_021b24d0(Struct_ov017_021b24d0_3* arg0) {
 #if !defined(jpn)
     arg0->unknown_c_ = -1;
 #endif
-    func_ov011_02184694(data_ov017_021d83f0.unknown_4_);
+    UpdateMenu_ov011_02184694(data_ov017_021d83f0.unknown_4_);
     if (!arg0->unknown_38_5_) {
         SetFlags04(var0, 0x609fe);
     }

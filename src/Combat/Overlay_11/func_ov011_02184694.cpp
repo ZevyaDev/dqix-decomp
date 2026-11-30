@@ -30,31 +30,31 @@ extern "C" void func_ov023_021f68dc(void* arg0, void* arg1);
 int IsBrightnessTransitionActive(GameResources*);
 extern "C" void func_ov011_02184770(void* arg0);
 
-struct Struct_ov011_02184694 {
+struct Menu_ov011_02184694 {
     char unknown_0_[0x1cc];
-    unsigned char unknown_1cc_;
-    unsigned char unknown_1cd_;
+    unsigned char isFinished_1cc_;
+    unsigned char isHostDisconnected_1cd_;
 };
 
-// USA: func_ov011_02184694
-extern "C" ARM int func_ov011_02184694(Struct_ov011_02184694* arg0) {
-    int var0 = (int)GetGameResources();
+// USA: UpdateMenu_ov011_02184694
+extern "C" ARM int UpdateMenu_ov011_02184694(Menu_ov011_02184694* menu) {
+    int resources = (int)GetGameResources();
     func_0202ae18();
-    if (arg0->unknown_1cd_ == 0) {
-        int var1 = IsLocalWirelessHostDisconnected_ov017_021959b4();
-        if (var1) {
-            arg0->unknown_1cd_ = 1;
-            if (var0) {
-                SetBrightness((GameResources*)var0, -16, 10);
+    if (menu->isHostDisconnected_1cd_ == 0) {
+        int isHostDisconnected = IsLocalWirelessHostDisconnected_ov017_021959b4();
+        if (isHostDisconnected) {
+            menu->isHostDisconnected_1cd_ = 1;
+            if (resources) {
+                SetBrightness((GameResources*)resources, -16, 10);
             }
         }
-        RunMenuScript_ov011_021848a8(arg0);
-        func_ov011_02184a84((struct Struct_ov011_02184694_2*)arg0);
-        func_ov011_02184ae4(arg0);
-        func_ov023_021f68dc((char*)arg0 + 0x118, arg0);
-    } else if (var0 != 0 && !IsBrightnessTransitionActive((GameResources*)var0)) {
-        func_ov011_02184770(arg0);
-        arg0->unknown_1cc_ = 1;
+        RunMenuScript_ov011_021848a8(menu);
+        func_ov011_02184a84((struct Struct_ov011_02184694_2*)menu);
+        func_ov011_02184ae4(menu);
+        func_ov023_021f68dc((char*)menu + 0x118, menu);
+    } else if (resources != 0 && !IsBrightnessTransitionActive((GameResources*)resources)) {
+        func_ov011_02184770(menu);
+        menu->isFinished_1cc_ = 1;
     }
-    return arg0->unknown_1cc_ == 0;
+    return menu->isFinished_1cc_ == 0;
 }
