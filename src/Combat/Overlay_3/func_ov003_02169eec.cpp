@@ -16,7 +16,7 @@ struct Struct_0205bd58;
 struct Struct_ov003_02169eec_2;
 struct TextWindowManager_0205d81c;
 struct Struct_0205bc2c;
-struct Struct_0205bd04;
+struct MenuCursor_0205bd04;
 struct Struct_0205bc10;
 struct Struct_0205c570;
 struct KeyMenuCursor_0205bf3c;
@@ -44,7 +44,7 @@ extern "C" void GetTextWindowEntryRectArrays_0204f138(unsigned char* textWindow,
                               unsigned char** outHeights);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int func_0205bc2c(Struct_0205bc2c*, int);
-extern "C" int func_0205bd04(Struct_0205bd04* arg0);
+extern "C" int GetTouchedMenuCursorIndex_0205bd04(MenuCursor_0205bd04* cursor);
 extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" void func_ov003_02169658(void* arg0);
 extern "C" void func_0205bc10(Struct_0205bc10* arg0);
@@ -208,7 +208,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
                         arg0->unknown_59d_ = var10;
                         arg0->unknown_4ea_ = 2;
                         arg0->unknown_59e_ = 0x14;
-                        int var16 = func_0205bd04((Struct_0205bd04*)arg0->unknown_53c_);
+                        int var16 = GetTouchedMenuCursorIndex_0205bd04((MenuCursor_0205bd04*)arg0->unknown_53c_);
                         int var17 = (signed char)GetMenuCursorItemCount_0205bafc(arg0->unknown_4fc_);
                         if (var16 == 0) {
                             var8[var7]++;

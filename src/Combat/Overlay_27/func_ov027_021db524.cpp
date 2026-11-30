@@ -51,7 +51,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0);
 extern "C" void func_ov027_021db4e0(int arg0);
 extern "C" int func_ov027_021db430(void);
 extern "C" void func_ov027_021dd0cc(int arg0, int arg1);
-extern "C" void func_020d4770(int arg0, int arg1, int arg2);
+extern "C" void SetWirelessReceiveCallback_020d4770(int receiverIndex, int callback, int callbackData);
 extern "C" void BusyWait_020c976c(unsigned int cycles);
 extern "C" void func_020c9be0(void);
 
@@ -266,7 +266,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
                 func_ov027_021dd0cc(2, ShutDownWirelessDriver_020d503c((int)func_ov027_021db524));
             }
         } else {
-            func_020d4770(1, 0, 0);
+            SetWirelessReceiveCallback_020d4770(1, 0, 0);
             SetWirelessNotificationCallback_020d472c(0);
             if (arg0->unknown_2_ != 0) {
                 *(unsigned short*)(data_ov027_021e33e0.unknown_8_ + 0x526) = 0;

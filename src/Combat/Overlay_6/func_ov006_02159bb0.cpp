@@ -7,7 +7,7 @@ enum { Enum_ov006_02159bb0_256 = 0xf8 };
 enum { Enum_ov006_02159bb0_256 = 0x100 };
 #endif
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[Enum_ov006_02159bb0_256];
     char unknown_100_[0x4c];
 };
@@ -15,7 +15,7 @@ struct Struct_ov006_02157a60 {
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 
 // USA: func_ov006_02159bb0
-extern "C" ARM unsigned char func_ov006_02159bb0(Struct_ov006_02157a60* arg0) {
+extern "C" ARM unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0) {
     int var0 = 0;
     int var1 = 0;
     int var2 = 0;

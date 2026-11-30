@@ -64,7 +64,7 @@ extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleActio
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2* params);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
-extern "C" short func_ov000_0216352c(int arg0, float arg1, float arg2);
+extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov025_021e9778(void* arg0) {
             }
             int var16 = (var7 >= 0xc0 && var7 <= 0xc7);
             if (var16 != 0) {
-                short var17 = func_ov000_0216352c(var7, 1.0f, 0.5f);
+                short var17 = GetDampedEnemySizeScale_ov000_0216352c(var7, 1.0f, 0.5f);
                 var14.unknown_44_ = var17;
                 var14.unknown_48_ = var17;
                 var14.unknown_4c_ = var17;

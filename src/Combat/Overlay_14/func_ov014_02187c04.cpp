@@ -17,7 +17,7 @@ struct Struct_ov000_0217ab8c {
     char unknown_0_[REGION_MENU_LEADING_SIZE];
     void* unknown_2c_;
     char unknown_30_[6];
-    short unknown_36_;
+    short cursorTextId_36_;
     unsigned char unknown_38_;
     char unknown_39_;
     unsigned char unknown_3a_;
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov014_02187c04(Struct_ov014_02186bc8* arg0)
             arg0->unknown_170_ = 1;
             if (arg0->unknown_172_ < 0)
                 arg0->unknown_172_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->unknown_c0_, arg0->unknown_170_);
-            arg0->unknown_c0_->unknown_36_ = arg0->unknown_172_;
+            arg0->unknown_c0_->cursorTextId_36_ = arg0->unknown_172_;
             OpenMenuLayoutWindow_020813ec(arg0->unknown_c0_, arg0->unknown_170_);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_14c_);
             arg0->unknown_d0_ = NULL;

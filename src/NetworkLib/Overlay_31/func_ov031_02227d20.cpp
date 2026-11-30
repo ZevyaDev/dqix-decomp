@@ -9,7 +9,7 @@ extern "C" void func_ov031_02227688(void* arg0);
 extern "C" void func_ov031_0222761c(void);
 extern "C" int func_ov031_02235c5c(void);
 extern "C" void func_ov031_0222758c(void);
-extern void* data_ov031_02290c4c;
+extern void* gWifiSetupMessages_ov031_02290c4c;
 
 // USA: func_ov031_02227d20
 extern "C" ARM void func_ov031_02227d20(void) {
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_02227d20(void) {
     func_ov031_0223bd88(0);
     func_ov031_02223984();
     func_ov031_02223708();
-    func_ov031_02227688(data_ov031_02290c4c);
+    func_ov031_02227688(gWifiSetupMessages_ov031_02290c4c);
     func_ov031_0222761c();
     func_ov031_02235c5c();
     func_ov031_0222758c();

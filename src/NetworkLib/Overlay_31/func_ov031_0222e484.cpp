@@ -2,7 +2,7 @@
 #include <Resource/UiArrayEntry.h>
 
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
-extern "C" unsigned char func_ov031_02227548(void);
+extern "C" unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
 extern "C" void func_ov031_0223dd60(void*, const void*, int);
@@ -12,7 +12,7 @@ extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
 extern int data_ov031_02290c9c;
 extern unsigned char data_ov031_02248f2c[];
-extern Struct_ov031_022276b4* data_ov031_02290c4c;
+extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern const char data_ov031_0224bb08[];
 extern unsigned short data_ov031_02248f3e[];
 extern const unsigned short data_ov031_02248f3c[];
@@ -60,12 +60,12 @@ extern "C" ARM void func_ov031_0222e484(void) {
     else if (var3 >= -52999) var4 = 0;
     else if (var3 >= -53299) var4 = 2;
     else var4 = 0;
-    void* var5 = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[func_ov031_02227548()]);
-    int var6 = func_ov031_022276b4(data_ov031_02290c4c, var4);
+    void* var5 = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[GetWifiSetupLanguage_ov031_02227548()]);
+    int var6 = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, var4);
     FormatToSizedBuffer_020c7170(var1, 8, data_ov031_0224bb08, -data_ov031_02290c9c);
     func_ov031_0223dd60(var2, var1, 8);
-    unsigned short var7 = data_ov031_02248f3e[func_ov031_02227548() * 2];
-    unsigned short var8 = data_ov031_02248f3c[func_ov031_02227548() * 2];
+    unsigned short var7 = data_ov031_02248f3e[GetWifiSetupLanguage_ov031_02227548() * 2];
+    unsigned short var8 = data_ov031_02248f3c[GetWifiSetupLanguage_ov031_02227548() * 2];
     func_ov031_0223c8d4(var5, var8, var7, 2, 10, var2, 0);
     if (var4 != 0) DrawTextInBox_ov031_0223c980(var5, 13, 60, 230, 94, 2, func_ov031_022236d0(), var6);
     MarkTextLayerForUpload_ov031_0223caec(var5);

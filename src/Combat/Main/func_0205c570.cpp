@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-struct Struct_0205bd04;
-extern "C" int func_0205bd04(struct Struct_0205bd04*);
+struct MenuCursor_0205bd04;
+extern "C" int GetTouchedMenuCursorIndex_0205bd04(struct MenuCursor_0205bd04*);
 struct MenuCursor_0205bb84;
 extern "C" int GetMenuCursorIndex_0205bb84(struct MenuCursor_0205bb84*);
 
@@ -17,7 +17,7 @@ struct Struct_0205c570 {
 extern "C" ARM int GetMenuCursorsIndex_0205c570(struct Struct_0205c570* cursors) {
     int cursorIndex = -1;
     if (cursors->unknown_94_ != 0 && cursors->unknown_50_ != 0) {
-        cursorIndex = func_0205bd04((struct Struct_0205bd04*)((char*)cursors + 0x4));
+        cursorIndex = GetTouchedMenuCursorIndex_0205bd04((struct MenuCursor_0205bd04*)((char*)cursors + 0x4));
     }
     if (cursors->unknown_95_ == 0) {
         return cursorIndex;

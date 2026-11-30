@@ -13,7 +13,7 @@ extern "C" void* func_020d6c00(void);
 
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 
-extern "C" int func_020937f0(int arg0);
+extern "C" int GetOBJVRAMSize_020937f0(int isSubScreen);
 
 struct Struct_020db3a8;
 extern "C" int func_020db3a8(struct Struct_020db3a8* arg0);
@@ -72,7 +72,7 @@ extern "C" ARM void func_020db3f4(struct Struct_020db3f4* arg0) {
 
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x8000);
 
-    int var0 = func_020937f0(arg0->unknown_3c_);
+    int var0 = GetOBJVRAMSize_020937f0(arg0->unknown_3c_);
     int var1 = var0 - 0xb80;
     int var2 = 0x1e0;
     int var3 = var0 - 0x800;

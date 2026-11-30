@@ -49,7 +49,7 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" void func_ov003_021592d8(struct Struct_ov003_0215a5b4_4* arg0, struct Struct_ov003_0215a5b4_2* arg1, char* arg2);
-extern "C" void func_ov003_02159250(struct Struct_ov003_0215a5b4_4* arg0, char* arg1);
+extern "C" void StartChurchMessage_ov003_02159250(struct Struct_ov003_0215a5b4_4* church, char* text);
 extern "C" void func_ov003_0215c01c(struct Struct_ov003_0215a5b4_4* arg0, int arg1, int arg2);
 
 // USA: func_ov003_0215a5b4
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov003_0215a5b4(struct Struct_ov003_0215a5b4_4* arg0) {
         }
         AppendText_02042058(arg0->unknown_7c_,
                              (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(0x42e)));
-        func_ov003_02159250(arg0, arg0->unknown_7c_);
+        StartChurchMessage_ov003_02159250(arg0, arg0->unknown_7c_);
         arg0->unknown_580_++;
     }
     if (var1 == 1 && var0->unknown_9a0_ == 3) {

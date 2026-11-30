@@ -9,7 +9,7 @@ struct Struct_ov031_0224e6a0_3 {
     int unknown_4_;
     unsigned long unknown_8_;
 };
-extern Struct_ov031_0224e6a0_3 data_ov031_0224e6a0;
+extern Struct_ov031_0224e6a0_3 gConnectionSettingsStorage_ov031_0224e6a0;
 extern unsigned char data_ov031_0224e6c0[32] __attribute__((aligned(32)));
 extern "C" void WaitByLoop(int);
 
@@ -115,7 +115,7 @@ extern "C" ARM int func_ov031_0221b284(int arg0, unsigned long arg1, unsigned lo
 
     while (TRUE) {
         if (!var0) {
-            data_ov031_0224e6a0.unknown_4_ = 0;
+            gConnectionSettingsStorage_ov031_0224e6a0.unknown_4_ = 0;
             switch (arg0) {
             case NVRAM_CMD_READ:
                 var0 = inline_ov031_0221b284_6(arg1, arg2, (Type_020b11c8)arg3);
@@ -138,9 +138,9 @@ extern "C" ARM int func_ov031_0221b284(int arg0, unsigned long arg1, unsigned lo
                 var0 = inline_ov031_0221b284_5();
                 break;
             }
-        } else if (data_ov031_0224e6a0.unknown_4_ == 1) {
+        } else if (gConnectionSettingsStorage_ov031_0224e6a0.unknown_4_ == 1) {
             var0 = FALSE;
-            if (data_ov031_0224e6a0.unknown_0_ != 0) {
+            if (gConnectionSettingsStorage_ov031_0224e6a0.unknown_0_ != 0) {
                 break;
             }
             switch (arg0) {

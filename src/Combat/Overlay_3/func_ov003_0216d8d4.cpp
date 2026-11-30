@@ -46,6 +46,6 @@ extern "C" ARM void func_ov003_0216d8d4(char* arg0, int arg1, int arg2, int arg3
     StartMessage_0204500c(var0, var4, 0, 0xe3);
 #endif
 
-    var0->unknown_19b2_ = 1;
-    var0->unknown_99c_ = 2;
+    var0->hasTextSound_19b2_ = 1;
+    var0->textSoundType_99c_ = 2;
 }

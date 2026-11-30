@@ -144,7 +144,7 @@ extern "C" void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" int func_020426bc(const void* text, void* outGlyphIndices, int font);
 extern "C" void InitPartyMemberData_02082828(Struct_02086f24_2* memberData);
-extern "C" void func_02082d6c(Struct_02086f24_2* arg0, PattyMember_0201099c_20* arg1);
+extern "C" void BuildPartyMemberData_02082d6c(Struct_02086f24_2* memberData, PattyMember_0201099c_20* pattyMember);
 extern "C" void func_02082fc4(void* arg0, void* arg1);
 extern "C" void InitItemTable_020de824(void* itemTable);
 extern "C" void func_020de848(void* itemTable);
@@ -239,7 +239,7 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         var14->unknown_18_ = FX_F32_TO_FX16(var11->unknown_14_);
         var14->unknown_1a_ = FX_F32_TO_FX16(var11->unknown_18_);
         InitPartyMemberData_02082828(&var2);
-        func_02082d6c(&var2, &var0);
+        BuildPartyMemberData_02082d6c(&var2, &var0);
         func_02082fc4(&var2, &var1);
         BackgroundLoader::AddLockGlobal();
         var8 = 0;

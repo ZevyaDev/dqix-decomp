@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_0220bb24(unsigned short* arg0, int arg1);
+extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short* words, int wordCount);
 
 // USA: func_ov031_0220bb7c
 extern "C" ARM void func_ov031_0220bb7c(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3) {
-    int var0 = func_ov031_0220bb24(arg1, arg3);
-    int var1 = func_ov031_0220bb24(arg2, arg3);
+    int var0 = GetSignificantWordCount_ov031_0220bb24(arg1, arg3);
+    int var1 = GetSignificantWordCount_ov031_0220bb24(arg2, arg3);
     int var2 = var0;
     if (var2 < var1)
         var2 = var1;

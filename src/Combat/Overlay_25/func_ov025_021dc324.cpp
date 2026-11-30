@@ -52,7 +52,7 @@ extern "C" Struct_ov025_021dc324_4* GetCurrentBattleAction_ov000_02160f20(void*)
 extern "C" int func_ov025_021ea46c(void*);
 extern "C" int func_ov000_0216f0bc(void*);
 extern "C" Struct_ov025_021dc324_5* FindActionData_02079e2c(char*, int);
-extern "C" int func_ov000_02163690(int);
+extern "C" int IsAttackAction_ov000_02163690(int);
 extern "C" int func_ov000_0215fc60(char*);
 extern "C" void func_ov025_021df5e4(void*, int, int);
 extern "C" int func_ov025_021df9f4(GameObject*);
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov025_021dc324(Struct_ov025_021dc324_9* arg0) {
         var17->MakeHidden();
         int var6 = 0;
         Struct_ov025_021dc324_5* var7 = FindActionData_02079e2c((char*)var4, (short)var3->unknown_0_);
-        if (func_ov000_02163690(var3->unknown_0_)) var6 = 1;
+        if (IsAttackAction_ov000_02163690(var3->unknown_0_)) var6 = 1;
         else if (var7) {
             if (var7->unknown_17_4_ == 2) var6 = 1;
             if (var7->unknown_4_0_ == 0xae) var6 = 1;

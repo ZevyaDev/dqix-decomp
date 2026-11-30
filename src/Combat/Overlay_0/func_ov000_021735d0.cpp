@@ -40,7 +40,7 @@ void* FindPartyMemberPanel_ov000_02161318(void*,int);
 void func_ov000_0217f304(void*,int,int,void*);void func_ov000_0217c908(void*,int,int);
 void func_ov000_02176e3c(void*,void*,int,int,int,int);
 int func_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
-void func_ov000_0217f00c(void*,int,int);void func_ov000_02175258(void*);
+void func_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
 }
 extern int data_ov000_02183ff0;extern int data_ov000_02184288[];
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov000_021735d0(Struct_ov000_021682ec_5* arg0,int arg1)
         if(!(arg0->unknown_1d72_&0x200)){
             if(arg0->unknown_1d60_[arg0->unknown_1d68_]==13){if(!(arg0->unknown_1d72_&4))func_ov000_0217f00c(arg0,data_ov000_02183ff0,data_ov000_02184288[1]);}
             else func_ov000_0217c908(arg0,data_ov000_02183ff0,data_ov000_02184288[1]);
-            func_ov000_02175258(arg0);func_ov000_0218099c(arg0,arg1);func_ov000_02180a64(arg0);
+            ExpandSelectedMemberPanel_ov000_02175258(arg0);func_ov000_0218099c(arg0,arg1);func_ov000_02180a64(arg0);
         }
     }
 }

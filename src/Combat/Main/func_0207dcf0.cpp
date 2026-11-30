@@ -5,20 +5,20 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned int unknown_4_; unsigned int unknown_8_; };
-extern "C" int func_0207d978(struct BattleJoinRecord_0207d7f4* arg0, unsigned short arg1);
+struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short battleZoneId_2_; unsigned int unknown_4_; unsigned int unknown_8_; };
+extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" void func_ov017_021b848c(unsigned char* arg0, signed char* arg1, int arg2, int arg3, unsigned short arg4, signed char arg5, int arg6, int arg7);
 
 struct Struct_0207dcf0 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned char unknown_4_[4];
-    unsigned char unknown_8_;
+    unsigned short monsterId_0_;
+    unsigned short battleZoneId_2_;
+    unsigned char memberJoinFlags_4_[4];
+    unsigned char ownerObjectIndex_8_;
     unsigned char unknown_9_;
-    short unknown_a_;
+    short scriptedBattleId_a_;
 };
 extern "C" void func_ov017_021c60a4(struct Struct_0207dcf0* arg0);
 
@@ -30,43 +30,43 @@ enum { Enum_0207dcf0_14104 = 0x3508 };
 enum { Enum_0207dcf0_14104 = 0x3718 };
 #endif
 
-// USA: func_0207dcf0
-extern "C" ARM void func_0207dcf0(unsigned short arg0) {
-    struct BattleJoinRecord_0207d7f4* var0 = (struct BattleJoinRecord_0207d7f4*)&gBattleJoinTable_02108ea8;
-    if (!func_0207d978(var0, arg0)) return;
+// USA: StartJoinedBattle_0207dcf0
+extern "C" ARM void StartJoinedBattle_0207dcf0(unsigned short monsterId) {
+    struct BattleJoinRecord_0207d7f4* battleJoinTable = (struct BattleJoinRecord_0207d7f4*)&gBattleJoinTable_02108ea8;
+    if (!IsBattleJoinRecordComplete_0207d978(battleJoinTable, monsterId)) return;
 
-    struct BattleJoinRecord_0207d7f4* var1 = FindBattleJoinRecord_0207d9bc(var0, arg0);
-    if (!var1) return;
+    struct BattleJoinRecord_0207d7f4* record = FindBattleJoinRecord_0207d9bc(battleJoinTable, monsterId);
+    if (!record) return;
 
-    unsigned char* var2 = *(unsigned char**)((char*)GetGameResources() + Enum_0207dcf0_14104);
-    void* var3 = func_ov017_021b8478(var2);
-    GetBattle_ov017_021b8470(var2);
+    unsigned char* battleManager = *(unsigned char**)((char*)GetGameResources() + Enum_0207dcf0_14104);
+    void* battleSetup = func_ov017_021b8478(battleManager);
+    GetBattle_ov017_021b8470(battleManager);
 
-    if (((signed char*)var1)[8] != 0) {
+    if (((signed char*)record)[8] != 0) {
         func_ov017_021b848c(
-            var2,
-            (signed char*)var1 + 8,
-            ((signed char*)var1)[4],
+            battleManager,
+            (signed char*)record + 8,
+            ((signed char*)record)[4],
             0,
-            var1->unknown_2_,
-            ((signed char*)var1)[5],
+            record->battleZoneId_2_,
+            ((signed char*)record)[5],
             1,
-            *(int*)((char*)var3 + 0xc)
+            *(int*)((char*)battleSetup + 0xc)
         );
     }
 
-    struct Struct_0207dcf0 var4;
-    var4.unknown_0_ = arg0;
-    var4.unknown_8_ = ((signed char*)var1)[4];
-    var4.unknown_4_[0] = ((signed char*)var1)[8];
-    var4.unknown_4_[1] = ((signed char*)var1)[9];
-    var4.unknown_4_[2] = ((signed char*)var1)[0xa];
-    var4.unknown_4_[3] = ((signed char*)var1)[0xb];
-    var4.unknown_2_ = var1->unknown_2_;
-    var4.unknown_9_ = ((unsigned char*)var1)[5];
-    var4.unknown_a_ = -1;
-    if (((signed char*)var1)[4] == 0) {
-        var4.unknown_a_ = (short)*(int*)((char*)var3 + 0xc);
+    struct Struct_0207dcf0 battleStartNotice;
+    battleStartNotice.monsterId_0_ = monsterId;
+    battleStartNotice.ownerObjectIndex_8_ = ((signed char*)record)[4];
+    battleStartNotice.memberJoinFlags_4_[0] = ((signed char*)record)[8];
+    battleStartNotice.memberJoinFlags_4_[1] = ((signed char*)record)[9];
+    battleStartNotice.memberJoinFlags_4_[2] = ((signed char*)record)[0xa];
+    battleStartNotice.memberJoinFlags_4_[3] = ((signed char*)record)[0xb];
+    battleStartNotice.battleZoneId_2_ = record->battleZoneId_2_;
+    battleStartNotice.unknown_9_ = ((unsigned char*)record)[5];
+    battleStartNotice.scriptedBattleId_a_ = -1;
+    if (((signed char*)record)[4] == 0) {
+        battleStartNotice.scriptedBattleId_a_ = (short)*(int*)((char*)battleSetup + 0xc);
     }
-    func_ov017_021c60a4(&var4);
+    func_ov017_021c60a4(&battleStartNotice);
 }

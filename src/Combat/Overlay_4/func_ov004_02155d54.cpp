@@ -14,7 +14,7 @@ struct Struct_ov004_02155d54_2 {
     unsigned char unknown_0_[0xe];
     unsigned short unknown_e_;
 };
-extern Struct_ov004_02155d54_2* data_ov004_021707c4;
+extern Struct_ov004_02155d54_2* gItemListCompletion_ov004_021707c4;
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_02155d54_3* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov004_02155d54(void* arg0) {
     unsigned short var3;
     unsigned short var4 = 0xd;
     if (var0 == 0) {
-        var3 = (short)data_ov004_021707c4->unknown_e_;
+        var3 = (short)gItemListCompletion_ov004_021707c4->unknown_e_;
     } else if (var1 == 8) {
         var3 = func_ov004_02155090();
         var4 = 0xe;

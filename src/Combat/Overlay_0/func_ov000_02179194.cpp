@@ -50,11 +50,11 @@ struct MessageWindow_020465c0;
 struct TextWindowManager_0205d81c;
 struct TextWindowManager_0205d5d0;
 extern "C" Struct_ov000_02179194_5* GetMessageWindow_020421a0();
-extern "C" Struct_ov000_02179194* func_ov000_0217199c(void*, int);
+extern "C" Struct_ov000_02179194* GetPanelAbility_ov000_0217199c(void*, int);
 extern "C" void GetActionDescription_020dd040(int, char*);
 extern "C" void func_02046608(Struct_ov000_02179194_5*, int, char*, char*, int, int, unsigned char);
 extern "C" void ClearMessageParams_02046380(Struct_ov000_02179194_5*);
-extern "C" int func_ov000_02153a8c(GameObject*);
+extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject*);
 extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void*, unsigned int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" int AppendText_02042058(char*, const char*);
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
     memset(var4, 0, 0x960);
 #endif
     GameState* var5 = GameState::GetInstance();
-    Struct_ov000_02179194* var6 = func_ov000_0217199c(arg1, var3);
+    Struct_ov000_02179194* var6 = GetPanelAbility_ov000_0217199c(arg1, var3);
     if (!var6) return;
     GameObject* var7 = var5->GetCombatantByIndex(arg1->unknown_4c_);
     if (!var7) return;
@@ -100,7 +100,7 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
     var1 = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(var1);
     int var9;
-    if (func_ov000_02153a8c(var7)) var9 = 0;
+    if (HasZeroMPCost_ov000_02153a8c(var7)) var9 = 0;
     else {
         unsigned int var10 = var6->unknown_8_0_;
         if (var10 >= 0xff) var9 = arg1->unknown_e_;

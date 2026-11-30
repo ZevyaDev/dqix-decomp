@@ -3,12 +3,12 @@
 #include "World/LootableContainer.h"
 #include "Graphics/SPRSprite.h"
 
-struct Struct_02017098;
+struct Zone3D_02017098;
 struct Struct_02017098_2;
 struct SPRSprite_02017098_3;
 struct SoundEffectManager_02108760;
 
-extern "C" struct Struct_02017098_4* func_0201777c(struct Struct_02017098* arg0, int arg1);
+extern "C" struct Struct_02017098_4* GetPotOrBarrel_0201777c(struct Zone3D_02017098* zone, int index);
 extern "C" float _fflt(int value);
 extern "C" float _fmul(float a, float b);
 extern "C" int _ffix(float value);
@@ -35,8 +35,8 @@ struct Struct_02017098_4 {
 };
 
 // USA: func_02017098
-extern "C" ARM void func_02017098(struct Struct_02017098* arg0, int arg1) {
-    struct Struct_02017098_4* var0 = func_0201777c(arg0, arg1);
+extern "C" ARM void func_02017098(struct Zone3D_02017098* arg0, int arg1) {
+    struct Struct_02017098_4* var0 = GetPotOrBarrel_0201777c(arg0, arg1);
     if (var0 == NULL) return;
 
     var0->unknown_2_ = 3;

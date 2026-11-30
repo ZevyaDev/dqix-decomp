@@ -50,7 +50,7 @@ extern "C" int func_020dd3cc(int arg0);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov000_02178d28_2* battleUI, int delay);
 extern "C" int func_ov000_0217c514(int arg0, int arg1);
 extern "C" Struct_ov000_0217d674* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02178d28_2* battleUI, int memberIndex);
-extern "C" void func_ov000_02175258(Struct_ov000_02178d28_2* arg0);
+extern "C" void ExpandSelectedMemberPanel_ov000_02175258(Struct_ov000_02178d28_2* battleUI);
 extern "C" void func_ov000_02176634(Struct_ov000_02178d28_2* arg0, void* arg1, int arg2, int arg3, int arg4);
 extern "C" void func_ov000_0217c638(Struct_ov000_02178d28_2* arg0, int arg1, int arg2);
 
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov000_0217d674(Struct_ov000_02178d28_2* arg0, int arg1,
             return;
         }
         var1->unknown_10_[var1->unknown_18_] = 1;
-        func_ov000_02175258(arg0);
+        ExpandSelectedMemberPanel_ov000_02175258(arg0);
         arg0->unknown_1d68_ = arg0->unknown_1d68_ + 1;
         arg0->unknown_1d60_[arg0->unknown_1d68_] = 6;
         func_ov000_02176634(arg0, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0), 6, arg1, arg2);

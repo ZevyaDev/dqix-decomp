@@ -28,7 +28,7 @@ struct MenuLayout_0207fe44;
 struct GlobalFlags_02038598_4;
 struct KeyRepeat_02081f20_2;
 struct SaveProgress_020a9ea4;
-struct Struct_02081198;
+struct MenuLayout_02081198;
 struct MenuLayout_02081164;
 struct Struct_ov003_02164400;
 struct Queue_020469f8;
@@ -73,9 +73,9 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
-extern "C" void func_02081198(struct Struct_02081198* arg0, int arg1, int arg2);
+extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_02081198* menuLayout, int windowId, int isTransparent);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
-extern "C" int func_0202bae4(void* arg0);
+extern "C" int GetFoundHostCount_0202bae4(void* wireless);
 extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 struct Random* GetBTRandom(void);
 int NextRandomMax(struct Random* random, int maximum);
@@ -313,7 +313,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
 
         {
         short* var22 = (short*)0 + 7;
-        func_02081198((struct Struct_02081198*)var4, (int)var22, 1);
+        SetMenuLayoutWindowTransparent_02081198((struct MenuLayout_02081198*)var4, (int)var22, 1);
         SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)var4, (int)var22, 1);
         OpenMenuLayoutWindow_020813ec(var4, (int)var22);
         }
@@ -443,7 +443,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
         int var32;
         var0 = arg0 + (*(short*)(arg0 + HI(0x498))) * Enum_ov003_02164400_55;
         var30 = func_0202ae18();
-        var32 = func_0202bae4(var30);
+        var32 = GetFoundHostCount_0202bae4(var30);
         for (var31 = 0; var31 < var32; var31++) {
             struct FoundHost_0202bad4* var33 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var30, var31);
             if (memcmp((const void*)((int)(var0 + REGIONAL_OFFSET(0x15, 0x31))), (const void*)((int)((char*)var33 + 4)), 6) == 0) goto var28;

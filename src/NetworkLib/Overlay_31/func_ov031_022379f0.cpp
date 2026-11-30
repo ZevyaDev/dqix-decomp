@@ -22,13 +22,13 @@ struct Struct_ov031_022379f0 {
     unsigned char unknown_1b96_;
 };
 
-extern Struct_ov031_022379f0* data_ov031_02290d0c;
+extern Struct_ov031_022379f0* gUSBConnectorSearch_ov031_02290d0c;
 extern char data_ov031_02249280[];
 
 // USA: func_ov031_022379f0
 extern "C" ARM void func_ov031_022379f0(void* arg0) {
     unsigned long long var0 = GetCurrentTimestamp();
-    Struct_ov031_022379f0* var1 = data_ov031_02290d0c;
+    Struct_ov031_022379f0* var1 = gUSBConnectorSearch_ov031_02290d0c;
     int var2;
     int var3;
     int var4;
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov031_022379f0(void* arg0) {
             var1->unknown_1370_(0);
         }
     }
-    data_ov031_02290d0c->unknown_1b90_ = 0;
-    data_ov031_02290d0c->unknown_1b96_ = 1;
+    gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ = 0;
+    gUSBConnectorSearch_ov031_02290d0c->unknown_1b96_ = 1;
     QueueTaskRemoval_ov031_0223e2c0(0, arg0);
 }

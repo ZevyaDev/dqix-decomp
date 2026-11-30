@@ -141,7 +141,7 @@ void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 extern "C" int ComputeFixedPointCosine_020c32f8(int);
 extern "C" int ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(int);
-extern "C" short func_ov000_0216352c(int arg0, float arg1, float arg2);
+extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
 extern "C" int func_ov000_021635e4(int arg0, unsigned char arg1);
 extern "C" int func_ov000_02163c0c(void* arg0, int arg1);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
@@ -388,7 +388,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                             int var51 = 0x1000;
                             switch (var18->unknown_38_) {
                             case 0:
-                                var51 = func_ov000_0216352c(var47, var18->unknown_2e_ / 4096.0f, var18->unknown_30_ / 4096.0f);
+                                var51 = GetDampedEnemySizeScale_ov000_0216352c(var47, var18->unknown_2e_ / 4096.0f, var18->unknown_30_ / 4096.0f);
                                 break;
                             case 1:
                                 var51 = func_ov000_021635e4(var47, var18->unknown_2e_);
@@ -414,7 +414,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                             case 4: {
                                 var2.unknown_8_ = var18->unknown_32_;
                                 float var54 = var18->unknown_34_ / 4096.0f;
-                                var53 = (short)(func_ov000_0216352c(var47, var54, 1.0f) - (int)var54);
+                                var53 = (short)(GetDampedEnemySizeScale_ov000_0216352c(var47, var54, 1.0f) - (int)var54);
                                 if (var53 <= 0) var53 = 0;
                                 var2.unknown_4_ = 0;
                                 var2.unknown_0_ = 0;
@@ -438,7 +438,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                                 break;
                             }
                             case 2:
-                                var53 = func_ov000_0216352c(var47, 1.0f, 0.5f);
+                                var53 = GetDampedEnemySizeScale_ov000_0216352c(var47, 1.0f, 0.5f);
                                 var2.unknown_0_ = var18->unknown_32_;
                                 var2.unknown_4_ = var18->unknown_34_;
                                 var2.unknown_8_ = var18->unknown_36_;

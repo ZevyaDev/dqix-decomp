@@ -262,7 +262,7 @@ extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0* arg0);
-extern "C" int func_020ac020(void* arg0, short* arg1, int* arg2, int arg3);
+extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 extern "C" int IsDead_02010088(Struct_02010088* object);
 extern "C" int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
@@ -440,7 +440,7 @@ extern "C" ARM int func_ov023_021edf54(Struct_ov023_021edf54_16* arg0) {
         Struct_ov023_021ed7e0 var41;
         func_ov023_021ed7e0(&var41);
         short var42 = var36->unknown_4_;
-        if (func_020ac020(0, &var42, (int*)&var41, 1)) {
+        if (GetDefeatedMonsterListEntries_020ac020(0, &var42, (int*)&var41, 1)) {
             unsigned int var43 = var41.unknown_0_0_ + var36->unknown_0_3_;
             if (var43 > 999)
                 var43 = 999;

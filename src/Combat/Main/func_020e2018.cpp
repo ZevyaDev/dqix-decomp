@@ -18,7 +18,7 @@ extern "C" void func_02020520(Struct_020200c0_3*);
 extern "C" void InitCanvas_0205b20c(Canvas_020200c0_4*);
 extern "C" void SetCanvasCharacterData_0205b220(void*, int);
 extern "C" void SetCanvasRects_0205b228(void*, int, unsigned char);
-extern "C" void func_0205b734(Canvas_020200c0_4*, int, int, int, int, int);
+extern "C" void FillCanvasRect_0205b734(Canvas_020200c0_4*, int, int, int, int, int);
 // USA: func_020e2018
 extern "C" ARM void func_020e2018(Struct_020e2018_3* arg0) {
     Struct_020e2018_2* var0 = arg0->unknown_4_;
@@ -42,5 +42,5 @@ extern "C" ARM void func_020e2018(Struct_020e2018_3* arg0) {
     InitCanvas_0205b20c(&var5);
     SetCanvasCharacterData_0205b220(&var5, arg0->unknown_0_ + (arg0->unknown_4_->unknown_30_ + arg0->unknown_4_->unknown_34_));
     SetCanvasRects_0205b228(&var5, (int)&var4, 1);
-    func_0205b734(&var5, 0, 0, var0->unknown_24_.unknown_a_, var0->unknown_24_.unknown_b_, 1);
+    FillCanvasRect_0205b734(&var5, 0, 0, var0->unknown_24_.unknown_a_, var0->unknown_24_.unknown_b_, 1);
 }

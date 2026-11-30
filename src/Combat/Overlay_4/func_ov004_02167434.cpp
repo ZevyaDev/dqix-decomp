@@ -29,7 +29,7 @@ struct Struct_0205d594 {
 };
 
 struct QuestManager_02065990_3;
-struct Struct_02065990_2;
+struct QuestDisplay_02065990_2;
 
 extern "C" short func_ov004_02166684(int arg0);
 extern "C" short func_ov004_021666bc(void* arg0, char* arg1);
@@ -42,7 +42,7 @@ extern "C" void func_ov004_02165f2c(void);
 extern "C" void func_ov004_02165ef4(void* arg0);
 extern "C" void func_ov004_02166730(void* arg0, int arg1);
 extern "C" void* func_ov004_02165e70(void* arg0, int arg1);
-extern "C" void func_0208bf28(struct Struct_02065990_2* arg0, int arg1, unsigned char arg2);
+extern "C" void ReloadQuestDisplay_0208bf28(struct QuestDisplay_02065990_2* display, int questNumber, unsigned char isExtraQuest);
 extern "C" void func_ov004_02166bd8(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
@@ -95,7 +95,7 @@ extern "C" ARM int func_ov004_02167434(void* arg0) {
         var1 = var12->unknown_0_;
         void* var15 = func_ov004_02165e70(arg0, 7);
         if (var15 != 0) {
-            func_0208bf28((struct Struct_02065990_2*)((char*)var15 + 0x34), var1, var14);
+            ReloadQuestDisplay_0208bf28((struct QuestDisplay_02065990_2*)((char*)var15 + 0x34), var1, var14);
         }
         func_ov004_02166bd8(arg0);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x6c);
@@ -103,7 +103,7 @@ extern "C" ARM int func_ov004_02167434(void* arg0) {
         unsigned char var16 = var2;
         void* var17 = func_ov004_02165e70(arg0, 7);
         if (var17 != 0) {
-            func_0208bf28((struct Struct_02065990_2*)((char*)var17 + 0x34), 9999, var16);
+            ReloadQuestDisplay_0208bf28((struct QuestDisplay_02065990_2*)((char*)var17 + 0x34), 9999, var16);
         }
         func_ov004_02166bd8(arg0);
         if (var11->unknown_48_ == 0 && var11->unknown_4a_ == 0) {

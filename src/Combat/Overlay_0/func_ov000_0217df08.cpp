@@ -73,7 +73,7 @@ extern "C" void AppendText_02042058(char*, const char*);
 extern "C" void func_02046608(Struct_ov000_0217df08_8*, int, char*, char*, int, int, unsigned char);
 extern "C" void __clear(void*, int);
 extern "C" void func_ov000_0217aa08(char*, char*);
-extern "C" void func_020e4f18(Struct_ov000_0217df08*, Struct_ov000_0217df08*, int);
+extern "C" void CopyNoun_020e4f18(Struct_ov000_0217df08*, Struct_ov000_0217df08*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_ov000_0217df08_8*, char*, int, int);
 #endif
@@ -355,7 +355,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                     func_ov000_0217aa08(var32.unknown_4_, var48);
                     var32.unknown_0_ = var47;
                     var32.unknown_4_ = var48;
-                    func_020e4f18(&var33, &var32, 2);
+                    CopyNoun_020e4f18(&var33, &var32, 2);
                     var32.unknown_8_ &= ~0x80000000;
                     var23->unknown_20_ = &var32;
                     GetStringFromNAT((char*)(var36), (void*)(var25), var26, var46);

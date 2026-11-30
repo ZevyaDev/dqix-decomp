@@ -11,7 +11,7 @@
 #if defined(jpn)
 #define func_020d6c00 func_020d8608
 #endif
-struct Struct_ov009_021842a0;
+struct CompanionCreationMenu_ov009_021842a0;
 
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
@@ -31,7 +31,7 @@ extern "C" void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d04
 extern "C" void* __clear(void* arg0, int arg1);
 
 // USA: func_ov009_02184848
-extern "C" ARM void func_ov009_02184848(Struct_ov009_021842a0* arg0) {
+extern "C" ARM void func_ov009_02184848(CompanionCreationMenu_ov009_021842a0* arg0) {
     char* var0 = (char*)arg0;
     if (*(unsigned char*)(var0 + R(0xd59,0xd95)) == 1) {
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0xf);

@@ -21,27 +21,27 @@ struct Struct_ov006_02154614 {
     unsigned short unknown_1258_;
 };
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[R(8, 0x10)];
     Struct_ov006_02154614* unknown_10_;
     MenuLayout_0207fdcc_2* unknown_14_;
     char unknown_18_[0x2c];
-    short* unknown_44_;
+    short* pCursorTextId_44_;
     char unknown_48_[0xb8];
     char unknown_100_[R(0x286, 0x27e)];
-    short unknown_37e_;
+    short messageId_37e_;
     char unknown_380_[0xc];
     unsigned char unknown_38c_[3];
-    unsigned char unknown_38f_;
-    unsigned char unknown_390_;
+    unsigned char state_38f_;
+    unsigned char step_390_;
     unsigned char unknown_391_;
-    unsigned char unknown_392_;
-    unsigned char unknown_393_;
+    unsigned char messageStep_392_;
+    unsigned char touchRepeatTimer_393_;
     unsigned short unknown_394_;
 };
 
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
-extern "C" void func_ov006_0215f4dc(Struct_ov006_02157a60* arg0);
+extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
 extern "C" unsigned char PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -49,22 +49,22 @@ extern "C" unsigned char PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* m
 extern "C" char gSoundEffectManager_02108760[];
 
 // USA: func_ov006_021595b4
-extern "C" ARM int func_ov006_021595b4(Struct_ov006_02157a60* arg0) {
+extern "C" ARM int func_ov006_021595b4(KrakPotMenu_ov006_02157a60* arg0) {
     short var0 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
     int var1 = var0 == 0x78 ? 1 : 0;
     int var2 = var0 == 0x25 ? 1 : 0;
     if (arg0->unknown_38c_[0] > 1 || arg0->unknown_38c_[1] >= 1) {
         var1 = (var1 | g_keyManager.TestKeysPressed(0x400)) ? 1 : 0;
         if (var1) {
-            arg0->unknown_44_ = 0;
-            arg0->unknown_38f_ = 7;
-            arg0->unknown_390_ = 6;
-            func_ov006_0215f4dc(arg0);
+            arg0->pCursorTextId_44_ = 0;
+            arg0->state_38f_ = 7;
+            arg0->step_390_ = 6;
+            DrawIngredientListPage_ov006_0215f4dc(arg0);
             SetMenuLayoutWindowCursorMark_02081ea4(arg0->unknown_14_, 0x10, 1);
             arg0->unknown_394_ &= ~0x10;
             arg0->unknown_394_ |= 0x20;
-            arg0->unknown_37e_ = 0xa;
-            arg0->unknown_392_ = 0;
+            arg0->messageId_37e_ = 0xa;
+            arg0->messageStep_392_ = 0;
             return 1;
         }
     }

@@ -20,7 +20,7 @@ struct Struct_ov000_0217ab8c {
     char unknown_0_[0x2c];
     void* unknown_2c_;
     char unknown_30_[6];
-    short unknown_36_;
+    short cursorTextId_36_;
     unsigned char unknown_38_;
     char unknown_39_;
     unsigned char unknown_3a_;

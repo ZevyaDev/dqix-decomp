@@ -30,10 +30,10 @@ struct Struct_ov003_02171550 {
 };
 
 extern "C" void* func_0202ae18(void);
-extern "C" int func_0202b000(void* arg0);
+extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" int func_0202b7ec(void* arg0);
-extern "C" void func_0202c360(void* arg0, int arg1);
+extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
 extern "C" void func_0202b2f0(void* arg0);
 extern "C" void func_0202c410(void* arg0);
 extern "C" void func_0202b828(unsigned char* arg0);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov003_02171550(struct Struct_ov003_02171550* arg0) {
     void* var1 = func_0202ae18();
     GameObject* var2 = var0->GetProtagonist();
 
-    int var3 = func_0202b000(var1);
+    int var3 = StartLocalWireless_0202b000(var1);
     if (var3 != 0) {
         if (var3 == 3) return;
         StopLocalWireless_0202b0f4(var1);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov003_02171550(struct Struct_ov003_02171550* arg0) {
     }
 
     func_0202b7ec(var1);
-    func_0202c360(var1, *(int*)((char*)var2 + 0x134));
+    SetLocalWirelessPlayerName_0202c360(var1, *(int*)((char*)var2 + 0x134));
     func_0202b2f0(var1);
     func_0202c410(var1);
     func_0202b828((unsigned char*)var1);

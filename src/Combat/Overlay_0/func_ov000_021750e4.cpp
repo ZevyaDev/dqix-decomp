@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "Graphics/BGLayer.h"
 
-extern "C" int func_ov000_02170c7c(void* arg0);
+extern "C" int GetHPLevel_ov000_02170c7c(void* panel);
 extern short data_ov000_021833a0[];
 
 // USA: func_ov000_021750e4
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov000_021750e4(char* arg0) {
         int var5 = (var4 >= 0 && var4 <= 3) ? 1 : 0;
         if (!var5) continue;
         var2 = 0;
-        int var6 = func_ov000_02170c7c(var0);
+        int var6 = GetHPLevel_ov000_02170c7c(var0);
         switch (var6) {
         case 4: var2 = 1; break;
         case 5: var2 = 2; break;

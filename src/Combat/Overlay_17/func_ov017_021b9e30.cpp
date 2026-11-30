@@ -14,7 +14,7 @@ struct Struct_ov017_021d8438_3 {
     int unknown_18_, unknown_1c_, unknown_20_;
 };
 struct Struct_ov017_021d7c54_2 { signed char unknown_0_; signed char unknown_1_; };
-extern Struct_ov017_021d8438_3 data_ov017_021d8438;
+extern Struct_ov017_021d8438_3 gTalkScriptState_ov017_021d8438;
 extern Struct_ov017_021d7c54_2 data_ov017_021d7c54;
 struct FlagManager_0205faf4_3;
 struct Struct_0205faf4_4;
@@ -31,8 +31,8 @@ static inline int inline_ov017_021b9e30(FlagManager_0205faf4_3* arg0, int arg1, 
 
 // USA: func_ov017_021b9e30
 extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
-    if (data_ov017_021d8438.unknown_10_) return 1;
-    if (data_ov017_021d8438.unknown_1_) return 1;
+    if (gTalkScriptState_ov017_021d8438.unknown_10_) return 1;
+    if (gTalkScriptState_ov017_021d8438.unknown_1_) return 1;
     if (data_ov017_021d7c54.unknown_1_ > -1) return 1;
     FlagManager_0205faf4_3* var0 = func_0205ec34(GameState::GetInstance());
     int var1 = arg0->ToInt();
@@ -67,9 +67,9 @@ extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
         arg0++;
         if (var3) {
             if (GameState::GetInstance()->IsMorningDayOrEvening()) return 1;
-            data_ov017_021d8438.unknown_2_ = 1;
+            gTalkScriptState_ov017_021d8438.unknown_2_ = 1;
         }
-    } else if (data_ov017_021d8438.unknown_2_) return 0;
+    } else if (gTalkScriptState_ov017_021d8438.unknown_2_) return 0;
     int var4 = arg0->ToInt();
     const char* var5 = arg0[1].ToString();
     if (!var5) return 0;

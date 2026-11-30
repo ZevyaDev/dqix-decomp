@@ -4,8 +4,8 @@
 #include "GameState/GameState.h"
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" float func_02049fec(char*);
-struct Struct_02049f50;
-extern "C" void func_02049f50(Struct_02049f50*,int,int);
+struct Combatant_02049f50;
+extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50*,int,int);
 extern "C" { int CollectCombatantIndices_ov000_02153e40(void*,short*,int,int); int func_02049fc0(void*); }
 struct Struct_ov000_0215b278 { char unknown_0_[0x20]; unsigned short unknown_20_; char unknown_22_[0xe]; Struct_ov000_0215b278* unknown_30_; };
 struct Struct_ov000_0215440c_6 { char unknown_0_[0xe]; short unknown_e_[4]; unsigned char unknown_16_,unknown_17_; char unknown_18_[8]; Struct_ov000_0215440c_6* unknown_20_; };
@@ -54,11 +54,11 @@ extern "C" ARM void func_ov000_0216f3d4(Struct_ov000_0216df00* arg0) {
         }
         if(var14<=var9 && !var15) {
             if((!func_02049fc0(var6) && var6->obj3D_.GetOwnAlpha()>0) || (func_02049fc0(var6) && func_02049fec((char*)var6)>0.0f))
-                func_02049f50((Struct_02049f50*)var6,0,var3);
+                FadeCombatantAlpha_02049f50((Combatant_02049f50*)var6,0,var3);
         } else {
             if(var14>=var10 || var3==0 || var15) {
                 if(var3==0 || (!func_02049fc0(var6) && var6->obj3D_.GetOwnAlpha()<31) || (func_02049fc0(var6) && func_02049fec((char*)var6)<31.0f))
-                    func_02049f50((Struct_02049f50*)var6,31,var3);
+                    FadeCombatantAlpha_02049f50((Combatant_02049f50*)var6,31,var3);
             }
         }
     }

@@ -63,15 +63,15 @@ extern "C" int GetResources_0200fb8c(int*);
 extern "C" const char* GetScriptValueAsString_ov017_021d612c(void*);
 extern "C" int FindFreeNPCSlot_0203e03c(Struct_0203e03c*);
 extern "C" void SetScriptRefInt_ov017_021d6134(void*, int);
-extern "C" unsigned int func_ov001_0215a750(const char*, void**);
+extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char*, void**);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_0215f3fc_3*);
-extern "C" void func_020404c0(int*);
+extern "C" void InitNPC_020404c0(int*);
 extern "C" void func_0203c794(void*);
 extern "C" void* func_0203d004(void*);
 extern "C" void SetNPCPlacement_02040530(int*, int);
 extern "C" void SetNPCData_02040520(int*, int);
 extern "C" void func_0203f02c(Struct_0203d028_14*, int, int, char*, int, int);
-extern "C" void func_0203f138(Struct_0203d028_14*, int);
+extern "C" void SetNPCSpriteAnimation_0203f138(Struct_0203d028_14*, int);
 extern "C" void func_020408c8(Struct_0203d028_19*, short, short, short);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
 extern const char data_ov001_021657ad[];
@@ -120,7 +120,7 @@ extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
     {
         BackgroundLoader::AddLockGlobal();
         var9 = 1;
-        if (!func_ov001_0215a750(var6, &var7))
+        if (!LoadFileToScratchSpace_ov001_0215a750(var6, &var7))
         {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
@@ -146,7 +146,7 @@ extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
         }
         return 0;
     }
-    func_020404c0((int*)var13);
+    InitNPC_020404c0((int*)var13);
     NPCPlacement_0206bf2c* var14 = (NPCPlacement_0206bf2c*)var11->Allocate(0x78);
     if (!var14)
     {
@@ -216,7 +216,7 @@ extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
     }
     if (var13->unknown_14_)
     {
-        func_0203f138(var13->unknown_14_, 1);
+        SetNPCSpriteAnimation_0203f138(var13->unknown_14_, 1);
     }
     if (var9)
     {

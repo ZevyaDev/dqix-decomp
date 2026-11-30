@@ -29,7 +29,7 @@ struct Struct_ov031_02237448_2 {
     unsigned short unknown_1a_;
     unsigned char unknown_1c_[0x38];
 };
-Struct_ov031_02237448* data_ov031_02290d0c __attribute__((aligned(4)));
+Struct_ov031_02237448* gUSBConnectorSearch_ov031_02290d0c __attribute__((aligned(4)));
 extern const Struct_ov031_02249294 data_ov031_02249294;
 extern const unsigned char data_ov031_02249288[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
@@ -48,27 +48,27 @@ extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 // USA: func_ov031_02237448
 extern "C" ARM int func_ov031_02237448(int arg0) {
     Struct_ov031_02237448_2 var0;
-    data_ov031_02290d0c = (Struct_ov031_02237448*)AllocateZeroedMemory_ov031_0223cf4c(0x1ba0, 0x20);
-    data_ov031_02290d0c->unknown_1370_ = arg0;
+    gUSBConnectorSearch_ov031_02290d0c = (Struct_ov031_02237448*)AllocateZeroedMemory_ov031_0223cf4c(0x1ba0, 0x20);
+    gUSBConnectorSearch_ov031_02290d0c->unknown_1370_ = arg0;
     unsigned long long var1 = GetCurrentTimestamp();
-    data_ov031_02290d0c->unknown_1b88_ = var1;
-    if (StartWirelessDriver_020d4f7c((int)data_ov031_02290d0c, (int)func_ov031_022376fc, 3) == 2) {
+    gUSBConnectorSearch_ov031_02290d0c->unknown_1b88_ = var1;
+    if (StartWirelessDriver_020d4f7c((int)gUSBConnectorSearch_ov031_02290d0c, (int)func_ov031_022376fc, 3) == 2) {
         Struct_ov031_02237448* var2;
         do {
-            func_020d4848(&data_ov031_02290d0c->unknown_13b8_);
-        } while ((var2 = data_ov031_02290d0c)->unknown_13b8_ != 2);
+            func_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
+        } while ((var2 = gUSBConnectorSearch_ov031_02290d0c)->unknown_13b8_ != 2);
         var2->unknown1_1374_ = data_ov031_02249294;
         var2->unknown_1374_.unknown_0_ = var2->unknown_f00_;
-        data_ov031_02290d0c->unknown_1374_.unknown_8_ = func_020d4be8();
+        gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_8_ = func_020d4be8();
         GetUserSettings_020c99c8(&var0);
-        VectorizedInvertedMemcpy(data_ov031_02249288, data_ov031_02290d0c->unknown_1374_.unknown_14_, 8);
-        data_ov031_02290d0c->unknown_1374_.unknown_1d_ = 1;
-        VectorizedInvertedMemcpy(var0.unknown_4_, data_ov031_02290d0c->unknown_1374_.unknown_20_, var0.unknown_1a_ << 1);
+        VectorizedInvertedMemcpy(data_ov031_02249288, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_14_, 8);
+        gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_1d_ = 1;
+        VectorizedInvertedMemcpy(var0.unknown_4_, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_20_, var0.unknown_1a_ << 1);
         if (func_ov031_022375cc()) {
-            data_ov031_02290d0c->unknown_1b90_ = AddTask_ov031_0223e218(0, (void*)func_ov031_022379f0, 0, 0x78);
+            gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ = AddTask_ov031_0223e218(0, (void*)func_ov031_022379f0, 0, 0x78);
             return 1;
         }
     }
-    FreeAndClearPointer_ov031_0223cf70((void**)&data_ov031_02290d0c);
+    FreeAndClearPointer_ov031_0223cf70((void**)&gUSBConnectorSearch_ov031_02290d0c);
     return 0;
 }

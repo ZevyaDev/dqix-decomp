@@ -5,12 +5,12 @@ struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_
 
 struct Struct_0201d530 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
-struct Struct_02073ec4_2;
+struct FieldEncounterGroupList_02073ec4_2;
 struct Struct_0209ba70 { unsigned short unknown_0_; short unknown_2_; };
-extern "C" void func_0209be44(struct Struct_02073ec4_2* arg0, int arg1, struct Struct_0209ba70* arg2);
+extern "C" void func_0209be44(struct FieldEncounterGroupList_02073ec4_2* arg0, int arg1, struct Struct_0209ba70* arg2);
 
 struct Struct_0209ba2c {
-    struct Struct_02073ec4_2* unknown_0_;
+    struct FieldEncounterGroupList_02073ec4_2* unknown_0_;
     unsigned char unknown_4_[0x10];
     int unknown_14_;
     int unknown_18_;

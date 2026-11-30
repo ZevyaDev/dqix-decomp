@@ -42,13 +42,13 @@ struct Struct_02089b90_5 {
 
 extern "C" void func_02089edc(struct Struct_02089b90_5* arg0, struct Struct_02089b90_4* arg1);
 
-struct Struct_02108efc_4 {
-    struct Struct_02089b90_5* unknown_0_;
+struct PresetScriptContext_02108efc_4 {
+    struct Struct_02089b90_5* pPresetTable_0_;
     int unknown_4_;
     int unknown_8_;
-    SafeAllocator* unknown_c_;
+    SafeAllocator* pAllocator_c_;
 };
-extern struct Struct_02108efc_4 data_02108efc;
+extern struct PresetScriptContext_02108efc_4 gPresetScriptContext_02108efc;
 
 extern int data_020e8c58[5][5][2];
 extern int data_020e8c5c[5][5][2];
@@ -84,12 +84,12 @@ extern "C" ARM int func_02089b90(struct Struct_02089b90* arg0) {
     var0.unknown_3d_ = 0;
     var0.unknown_3e_ = 0;
     var0.unknown_3f_ = 0;
-    if (data_02108efc.unknown_0_->unknown_8_ == 1) {
+    if (gPresetScriptContext_02108efc.pPresetTable_0_->unknown_8_ == 1) {
         var0.unknown_0_ = (signed char)((Script::Parameter*)&arg0[0])->ToInt();
         var1 = (char*)(void*)((Script::Parameter*)&arg0[1])->ToString();
         if (var1 != 0) {
             int var5 = func_020d2ff0(var1);
-            var0.unknown_4_ = (int)data_02108efc.unknown_c_->Allocate(var5 + 1);
+            var0.unknown_4_ = (int)gPresetScriptContext_02108efc.pAllocator_c_->Allocate(var5 + 1);
             memset((void*)var0.unknown_4_, 0, var5 + 1);
             memcpy((void*)var0.unknown_4_, var1, var5);
         }
@@ -118,6 +118,6 @@ extern "C" ARM int func_02089b90(struct Struct_02089b90* arg0) {
         var0.unknown_3e_ = (unsigned char)((Script::Parameter*)&arg0[1])->ToInt();
         var0.unknown_3f_ = (unsigned char)((Script::Parameter*)&arg0[2])->ToInt();
     }
-    func_02089edc(data_02108efc.unknown_0_, &var0);
+    func_02089edc(gPresetScriptContext_02108efc.pPresetTable_0_, &var0);
     return 1;
 }

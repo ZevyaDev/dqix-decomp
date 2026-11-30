@@ -35,8 +35,8 @@ extern "C" void func_0203bb1c(struct Struct_02020fc4* arg0);
 struct Struct_02020fc4_2;
 extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
 
-struct Struct_02020fc4_3;
-extern "C" void func_0203bcb8(struct Struct_02020fc4_3* arg0, int arg1, int arg2);
+struct BGImage_02020fc4_3;
+extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
 
 struct Struct_0201f040 {
     int unknown_0_;
@@ -158,7 +158,7 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
     func_0203bb1c((struct Struct_02020fc4*)((char*)arg0->unknown_20_ + 8));
 
     func_0203bb3c((struct Struct_02020fc4_2*)((char*)arg0->unknown_20_ + 8), (char*)var8, var6, 1, 0);
-    func_0203bcb8((struct Struct_02020fc4_3*)((char*)arg0->unknown_20_ + 8), 0, 0);
+    DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)arg0->unknown_20_ + 8), 0, 0);
 
     BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a20_);
     arg0->unknown_a20_ = -1;

@@ -31,7 +31,7 @@ extern "C" unsigned int func_0205c710(unsigned char* arg0);
 extern "C" void SetTextWindowPage_0205042c(unsigned char* textWindow, unsigned char page);
 extern "C" unsigned int GetCursorPageCount_0205c6e4(unsigned char* windowManager);
 extern "C" void SetTextWindowPageCount_02050440(unsigned char* textWindow, int pageCount);
-extern "C" void func_0204c87c(void* arg0, int arg1);
+extern "C" void UpdateTextWindow_0204c87c(void* textWindow, int ticks);
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 struct TextWindow_0204ffc0_2;
 extern "C" void ShowTextWindowCursorMark_0204ffc0(struct TextWindow_0204ffc0_2* textWindow, int arg1);
@@ -59,7 +59,7 @@ extern "C" ARM int UpdateTextWindowManager_0205d0e0(void* windowManager, int tic
     }
 
     for (i = 0; i < textWindowManager->textWindowCapacity_b3_; i++) {
-        func_0204c87c((void*)&textWindowManager->pTextWindows_9c_[i], ticks);
+        UpdateTextWindow_0204c87c((void*)&textWindowManager->pTextWindows_9c_[i], ticks);
     }
 
     if (textWindowManager->unknown_b8_ != 0xff) {

@@ -14,9 +14,9 @@ extern "C" int func_0209bd38(char* arg0);
 
 extern "C" int func_02032370(int arg0);
 
-struct Struct_02073ec4_2;
-struct Struct_02073ec4_3;
-extern "C" struct Struct_02073ec4_3* func_0209bd94(struct Struct_02073ec4_2* arg0, int arg1);
+struct FieldEncounterGroupList_02073ec4_2;
+struct FieldEncounterGroup_02073ec4_3;
+extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 struct Struct_02073ec4_4 {
     unsigned short unknown_0_;
@@ -29,7 +29,7 @@ struct Struct_02073ec4_4 {
 };
 
 // USA: func_02073ec4
-extern "C" ARM struct Struct_02073ec4_3* func_02073ec4(int arg0, void* arg1) {
+extern "C" ARM struct FieldEncounterGroup_02073ec4_3* func_02073ec4(int arg0, void* arg1) {
     GameState* var0 = GameState::GetInstance();
     int var1[6];
     int var2[6];
@@ -57,9 +57,9 @@ extern "C" ARM struct Struct_02073ec4_3* func_02073ec4(int arg0, void* arg1) {
         int var9;
         if (var4 == 0) return NULL;
         var9 = var2[func_02032370(var4)];
-        return func_0209bd94((struct Struct_02073ec4_2*)arg1, var9);
+        return FindFieldEncounterGroup_0209bd94((struct FieldEncounterGroupList_02073ec4_2*)arg1, var9);
     } else {
         int var10 = var1[func_02032370(var3)];
-        return func_0209bd94((struct Struct_02073ec4_2*)arg1, var10);
+        return FindFieldEncounterGroup_0209bd94((struct FieldEncounterGroupList_02073ec4_2*)arg1, var10);
     }
 }

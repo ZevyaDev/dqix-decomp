@@ -51,7 +51,7 @@ struct TextWindowManager_0205d048;
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void func_020466c8(Struct_020466c8 *arg0, int arg1);
 extern "C" void *GetParty_02010828(GameState *gameState);
-extern "C" void func_ov017_021cff8c(int arg0, int arg1);
+extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void *GetFontLoader_02094a00();
 extern "C" void CancelFontLoad_02094ab0(void *loader);
@@ -72,7 +72,7 @@ extern "C" ARM void DestroyFieldMenu_ov002_021556fc(char *menu) {
     func_020466c8((Struct_020466c8 *) GetMessageWindow_020421a0(), 0);
     unsigned char *party = (unsigned char *) GetParty_02010828(GameState::GetInstance());
     for (int i = 0; i < party[0xf7c]; i++) {
-        func_ov017_021cff8c((party + i)[0xf78], 0);
+        SendPartyMemberHeldItems_ov017_021cff8c((party + i)[0xf78], 0);
     }
     func_ov016_0218b5c0(1, -1);
     BackgroundLoader *backgroundLoader = BackgroundLoader::GetInstance();

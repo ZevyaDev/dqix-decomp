@@ -60,8 +60,8 @@ extern const unsigned char data_ov031_02248d74[11];
 extern Struct_ov031_022493b8 gFullScreenTouchRect_ov031_022493b8;
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
-extern "C" Struct_020b0a1c_2* func_ov031_0223be44(int, int);
-extern "C" OAMAllocation_ov031_02222ce4* func_ov031_0223be70(int, int, int);
+extern "C" Struct_020b0a1c_2* CreateSpriteOAMEntry_ov031_0223be44(int, int);
+extern "C" OAMAllocation_ov031_02222ce4* CreateSprite_ov031_0223be70(int, int, int);
 extern "C" void func_ov031_0223bab4(void*, int, int, int);
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
 extern "C" void* func_ov031_0223c458(int, int, int, int, int*, int);
@@ -86,7 +86,7 @@ extern "C" void func_ov031_0223bb58(void* arg0, int arg1, int arg2, int arg3);
 extern "C" Struct_020b0a1c_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAllocation_ov031_022269d8* sprite, int entryIndex);
 extern "C" int CopySpriteOAMEntries_ov031_0223bdb0(int isSubScreen, int spriteId, int oamEntries);
 extern "C" void func_ov031_0223c534(Struct_ov031_02226d48*);
-extern "C" void func_ov031_0223da58(void*);
+extern "C" void FreeOAMEntry_ov031_0223da58(void*);
 extern "C" void FreeAndClearPointer_ov031_0223cf70(void*);
 
 extern "C" void func_ov031_02225c90(void* arg0);
@@ -163,17 +163,17 @@ extern "C" ARM void func_ov031_022258b4() {
     gNumericKeypad_ov031_02250c00->unknown_67_ = 1;
     gNumericKeypad_ov031_02250c00->unknown_68_ = 1;
     for (var3 = 0; var3 < 10; ++var3) {
-        gNumericKeypad_ov031_02250c00->keySprites_10_[var3] = func_ov031_0223be44(0, 0x36);
+        gNumericKeypad_ov031_02250c00->keySprites_10_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x36);
         gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_0_ = (gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_0_ & 0xc1fffcff) | 0x200;
         gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_4_ = (gNumericKeypad_ov031_02250c00->keySprites_10_[var3]->unknown_4_ & ~0xc00) | 0xc00;
     }
     for (var3 = 0; var3 < 2; ++var3) {
-        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3] = func_ov031_0223be44(0, data_ov031_02248c74[var3]);
+        gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, data_ov031_02248c74[var3]);
         gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_0_ = (gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_0_ & 0xc1fffcff) | 0x200;
         gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_4_ = (gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var3]->unknown_4_ & ~0xc00) | 0xc00;
     }
     for (var3 = 0; var3 < 2; ++var3) {
-        gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3] = func_ov031_0223be70(0, data_ov031_02248c78[var3], 1);
+        gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3] = CreateSprite_ov031_0223be70(0, data_ov031_02248c78[var3], 1);
         func_ov031_0223bab4(gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3], -1, 0x200, 0);
         SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gNumericKeypad_ov031_02250c00->buttonSprites_40_[var3], -1, 3);
     }
@@ -191,7 +191,7 @@ extern "C" ARM void func_ov031_022258b4() {
         }
         gNumericKeypad_ov031_02250c00->unknown_48_[var3] = func_ov031_0223b8c4(0, var1, 0);
     }
-    gNumericKeypad_ov031_02250c00->unknown_58_ = func_ov031_0223be70(0, 0x44, 1);
+    gNumericKeypad_ov031_02250c00->unknown_58_ = CreateSprite_ov031_0223be70(0, 0x44, 1);
     func_ov031_0223bab4(gNumericKeypad_ov031_02250c00->unknown_58_, -1, 0x200, 0);
     SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gNumericKeypad_ov031_02250c00->unknown_58_, -1, 2);
     gNumericKeypad_ov031_02250c00->unknown_5c_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02225c90, 0, 0x78);
@@ -748,11 +748,11 @@ extern "C" ARM void func_ov031_02226d48(void* arg0) {
     }
     {
         int var2 = 0;
-        do { func_ov031_0223da58(gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var2]); } while (++var2 < 2);
+        do { FreeOAMEntry_ov031_0223da58(gNumericKeypad_ov031_02250c00->specialKeySprites_38_[var2]); } while (++var2 < 2);
     }
     {
         int var3 = 0;
-        do { func_ov031_0223da58(gNumericKeypad_ov031_02250c00->keySprites_10_[var3]); } while (++var3 < 10);
+        do { FreeOAMEntry_ov031_0223da58(gNumericKeypad_ov031_02250c00->keySprites_10_[var3]); } while (++var3 < 10);
     }
     FreeAndClearPointer_ov031_0223cf70(&gNumericKeypad_ov031_02250c00);
 }

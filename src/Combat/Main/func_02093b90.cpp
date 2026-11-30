@@ -66,7 +66,7 @@ extern "C" int func_020941f8(Struct_02093b90_2*);
 extern "C" int func_020943dc(Struct_02093b90_2*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" int GetOBJCharBoundaryShift_0209378c(int);
-extern "C" int func_020937f0(int);
+extern "C" int GetOBJVRAMSize_020937f0(int);
 extern "C" void InitCanvas_0205b20c(Canvas_020200c0_4*);
 extern "C" void SetCanvasCharacterData_0205b220(void*, int);
 extern "C" void SetCanvasRects_0205b228(void*, int, unsigned char);
@@ -113,7 +113,7 @@ extern "C" ARM void func_02093b90(Struct_02093b90_2* arg0, int arg1) {
           unsigned char* var5 = inline_02093b90(arg0);
           if (var5) {
             GetOBJCharBoundaryShift_0209378c(var4);
-            int var6 = func_020937f0(var4);
+            int var6 = GetOBJVRAMSize_020937f0(var4);
             if (var6) {
                 memset(var3, 0x11111111, 0x800);
                 Struct_02093b90_3 var7[8];
@@ -173,7 +173,7 @@ extern "C" ARM void func_02093b90(Struct_02093b90_2* arg0, int arg1) {
     if (var15) {
         int var16=arg0->unknown_3c8_7_;
         if (var15) {
-            int var17=func_020937f0(var16);
+            int var17=GetOBJVRAMSize_020937f0(var16);
             if (var17) {
                 memset(var15,0x11111111,0x800);
                 CleanInvalidateCacheRange((const void*)(var15), 0x800);

@@ -54,7 +54,7 @@ struct Struct_ov003_0215917c;
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov017_021d243c(int arg0);
 extern "C" int ParseDecimal_02005a94(const char* string);
-extern "C" void func_ov003_02159250(void* arg0, void* arg1);
+extern "C" void StartChurchMessage_ov003_02159250(void* church, void* text);
 extern "C" void func_ov003_02159464(void* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         *(int*)(var1 + Enum_ov003_021594c4_2152) = 1;
         *(unsigned char*)(var1 + 0x17ef) = 1;
         *(unsigned char*)(var1 + 0x17ff) |= 2;
-        func_ov003_02159250(arg0, arg0->unknown_7c_);
+        StartChurchMessage_ov003_02159250(arg0, arg0->unknown_7c_);
         if (arg0->unknown_5a0_ == 2 || arg0->unknown_587_ == 1 || arg0->unknown_587_ == 2) {
             if (arg0->unknown_5a0_ == 2) {
                 arg0->unknown_5b4_ = 1;
@@ -309,7 +309,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         *(int*)(var35 + Enum_ov003_021594c4_2456) = 1;
         *(unsigned char*)(var35 + 0x19bf) = 1;
         *(unsigned char*)(var35 + 0x19cf) = 1;
-        func_ov003_02159250(arg0, arg0->unknown_7c_);
+        StartChurchMessage_ov003_02159250(arg0, arg0->unknown_7c_);
         if (arg0->unknown_5a0_ == 2 || arg0->unknown_587_ == 1 || arg0->unknown_587_ == 2) {
             if (arg0->unknown_5a0_ == 2) {
                 arg0->unknown_5b4_ = 1;

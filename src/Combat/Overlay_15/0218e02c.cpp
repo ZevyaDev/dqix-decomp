@@ -21,7 +21,7 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 struct Struct_02055718;
 extern "C" int func_02055718(struct Struct_02055718* arg0, int arg1, int arg2);
 
-extern "C" void func_02054f80(void* arg0);
+extern "C" void InitBeffResource_02054f80(void* beffResource);
 extern "C" int func_02055180(void* arg0, void* arg1, void* arg2, void* arg3);
 
 struct Struct_ov015_0218e02c {
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov015_0218e02c(void* arg0, int* arg1) {
                         memcpy(var11, var8, var10);
                         (*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_ =
                             (*(SafeAllocator**)((char*)arg0 + 8))->Allocate(0x128);
-                        func_02054f80((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_);
+                        InitBeffResource_02054f80((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_);
                         if (func_02055180((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_,
                                           (*(SafeAllocator**)((char*)arg0 + 8)),
                                           var11, (void*)var9) == 0) {

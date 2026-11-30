@@ -19,7 +19,7 @@ extern "C" ARM void func_0201874c(Zone3D* arg0, Struct_020134e0::Struct_02018300
     var0->flags_2_ &= ~4;
     for (int var1 = 0; var1 < arg0->unknown_82c_; var1++) {
         BMDJEntry_02016874_2* var2 = (*(BMDJEntry_02016874_2***)(arg0->unk_5f0 + 0x234))[var1];
-        if (var2->unknown_28_ == var0) {
+        if (var2->pParent_28_ == var0) {
             var2->flags_2_ &= ~1;
             break;
         }
@@ -28,15 +28,15 @@ extern "C" ARM void func_0201874c(Zone3D* arg0, Struct_020134e0::Struct_02018300
         Vector3fix var3;
         Vector3fix var4;
         Vector3fixMultiplyScalar(&var0->unknown_48_, arg1->unknown_2c_.unknown1_0_.unknown_40_, &var4);
-        Vector3fix_Add(&var0->unknown_8_, &var4, &var3);
+        Vector3fix_Add(&var0->position_8_, &var4, &var3);
         var0->unknown_48_.x = -var0->unknown_48_.x;
         var0->unknown_48_.y = -var0->unknown_48_.y;
         var0->unknown_48_.z = -var0->unknown_48_.z;
         var0->unknown_3c_ = var3;
         var0->unknown_3a_ = 0x266;
     } else {
-        if (arg1->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) var0->unknown_34_ = 128.68f + var0->unknown_6_;
-        else var0->unknown_34_ = var0->unknown_6_ - 128.68f;
+        if (arg1->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) var0->unknown_34_ = 128.68f + var0->rotation_6_;
+        else var0->unknown_34_ = var0->rotation_6_ - 128.68f;
         var0->unknown_36_ = 0x199;
         var0->unknown_4_0_ = 0x1f;
         var0->flags_2_ |= 0x80;

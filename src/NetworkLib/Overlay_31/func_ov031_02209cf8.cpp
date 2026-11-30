@@ -6,7 +6,7 @@ extern Struct_ov031_0224c9e8_2 data_ov031_0224c9e8;
 extern unsigned char data_ov031_0224e3b0;
 extern unsigned char data_ov031_0224e528[20];
 extern "C" void func_ov031_02209e28(void*, int);
-extern "C" void func_ov031_0220b8a0(unsigned int*);
+extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, void*, int);
 extern "C" void func_ov031_0220ba14(void*, void*);
 
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_02209cf8(unsigned char* arg0, int arg1) {
     if (arg1 <= 0) return;
     do {
             if (var4 == 20) {
-                func_ov031_0220b8a0(var2);
+                InitSHA1Hash_ov031_0220b8a0(var2);
                 int var5 = DisableIRQInterrupts();
                 UpdateSHA1Hash_ov031_0220b8f4(var2, data_ov031_0224e528, 20);
                 func_ov031_0220ba14(var2, var1);

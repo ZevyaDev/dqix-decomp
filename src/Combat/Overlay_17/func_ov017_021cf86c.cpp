@@ -44,7 +44,7 @@ extern "C" Struct_ov017_021cf86c_2* GetZone3D_02012fe4();
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
-extern "C" void func_0208f748(void*, int);
+extern "C" void ShowGrottoEntrance_0208f748(void*, int);
 extern "C" void func_020113e0(Struct_020113e0*);
 extern "C" int func_0201b588(int);
 
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov017_021cf86c(void*, Struct_ov017_021cf730_2* arg1, Ga
     }
     if (var1->unknown_0[0] && (var1->activeMapData.GetDiscoveryState() == 2 || var1->activeMapData.GetDiscoveryState() == 3)) {
         if (((Struct_ov017_021cf86c_3*)var1)->unknown_c_ == arg2->GetProtagonist()->obj3D_.GetField06() && GetQueueHeadType_02046b24((QueueNode_02015438**)var2) != 10) {
-            func_0208f748(var0->unknown_2664_, 0);
+            ShowGrottoEntrance_0208f748(var0->unknown_2664_, 0);
         }
     }
     if (var1->unknown_0[0] && arg1->unknown_7_.unknown1_0_.unknown_0_2_ && (var1->activeMapData.GetDiscoveryState() == 2 || var1->activeMapData.GetDiscoveryState() == 3)) func_020113e0((Struct_020113e0*)arg2);

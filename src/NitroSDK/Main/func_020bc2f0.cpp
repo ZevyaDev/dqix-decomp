@@ -64,7 +64,7 @@ extern "C" int func_020c0278(Struct_020bc2f0* arg0);
 extern "C" void func_020bc6fc(Struct_020bc2f0_2* arg0);
 extern "C" void func_020d1e30(int arg0);
 
-extern "C" SignedAllocatorList data_0210f3d8;
+extern "C" SignedAllocatorList gActiveSoundList_0210f3d8;
 extern "C" const short data_020ed82c[];
 
 static inline short inline_020bc2f0(int arg0)
@@ -74,7 +74,7 @@ static inline short inline_020bc2f0(int arg0)
 
 static inline Struct_020bc2f0_4* inline_020bc2f0_2(Struct_020bc2f0_4* arg0)
 {
-    return (Struct_020bc2f0_4*)data_0210f3d8.ElementAfter((SignedAllocatorHeader*)arg0);
+    return (Struct_020bc2f0_4*)gActiveSoundList_0210f3d8.ElementAfter((SignedAllocatorHeader*)arg0);
 }
 
 // USA: func_020bc2f0

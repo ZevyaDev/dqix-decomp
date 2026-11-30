@@ -3,9 +3,9 @@
 
 struct Struct_0201c1c8;
 
-struct Struct_02073ec4_3;
-struct Struct_02073ec4_2;
-extern "C" struct Struct_02073ec4_3* func_0209bd94(struct Struct_02073ec4_2* arg0, int arg1);
+struct FieldEncounterGroup_02073ec4_3;
+struct FieldEncounterGroupList_02073ec4_2;
+extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 struct Struct_0201c1c8_3 {
     unsigned char unknown_0_[0x4c];
@@ -20,7 +20,7 @@ struct Struct_0209ae9c {
 
 struct Struct_0209ae9c_2 {
     struct Struct_0209ae9c* unknown_0_;
-    struct Struct_02073ec4_2* unknown_4_;
+    struct FieldEncounterGroupList_02073ec4_2* unknown_4_;
     int unknown_8_;
 };
 extern struct Struct_0209ae9c_2* data_02109bac;
@@ -30,7 +30,7 @@ extern "C" ARM int func_0209ae9c(struct Struct_0201c1c8* arg0) {
     data_02109bac->unknown_8_ = 0;
 
     int var0 = ((Script::Parameter*)arg0)->ToInt();
-    if (func_0209bd94(data_02109bac->unknown_4_, var0) == NULL) {
+    if (FindFieldEncounterGroup_0209bd94(data_02109bac->unknown_4_, var0) == NULL) {
         return 1;
     }
 

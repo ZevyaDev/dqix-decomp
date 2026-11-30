@@ -6,14 +6,14 @@
 #include <globaldefs.h>
 
 extern "C" int _s32_div_f(int arg0, int arg1);
-extern char* data_ov004_021707c4;
+extern char* gItemListCompletion_ov004_021707c4;
 extern "C" void func_ov023_021f64a8(void* arg0, int arg1, int arg2, int arg3);
 extern "C" int func_ov023_021f6680(void* arg0, int arg1);
 
 // USA: func_ov004_0215571c
 extern "C" ARM int func_ov004_0215571c(void* arg0) {
-    short var0 = *(short*)(data_ov004_021707c4 + 0xe);
-    short var1 = *(short*)(data_ov004_021707c4 + 0xc);
+    short var0 = *(short*)(gItemListCompletion_ov004_021707c4 + 0xe);
+    short var1 = *(short*)(gItemListCompletion_ov004_021707c4 + 0xc);
     int var2 = _s32_div_f(var0 * 100, var1);
     var2 = (short)var2;
     if (var2 == 0 && var0 == 0) var2 = 0;

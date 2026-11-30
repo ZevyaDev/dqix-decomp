@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 
-extern "C" int Vector3fix_Distance(struct Struct_02028460_3* arg0, struct Struct_02028460_3* arg1);
+extern "C" int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
 
 struct Struct_ov001_02157570_2 {
     unsigned char unknown_0_[0x38c];
@@ -23,7 +23,7 @@ extern "C" int func_ov001_021573c0(void* arg0);
 extern "C" void func_ov001_02156c14(void* arg0, void* arg1, int* arg2, int arg3, int arg4);
 
 struct Struct_ov001_021579ac {
-    struct Struct_02028460_3 unknown_0_[16];
+    struct Position_02028460_3 unknown_0_[16];
     int unknown_c0_;
     int unknown_c4_;
 };
@@ -35,8 +35,8 @@ extern "C" ARM int func_ov001_021579ac(struct Struct_ov001_021579ac* arg0) {
     }
 
     int var0[32];
-    struct Struct_02028460_3 var1;
-    struct Struct_02028460_3 var2;
+    struct Position_02028460_3 var1;
+    struct Position_02028460_3 var2;
 
     int var3;
     int var4 = 0;

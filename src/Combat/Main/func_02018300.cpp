@@ -81,7 +81,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         Vector3fix_Normalize(&slideOffset, &slideDirection);
         doorEntry->unknown_48_ = slideDirection;
         Vector3i slideTarget;
-        Vector3fix_Add(&doorEntry->unknown_8_, &slideOffset, &slideTarget);
+        Vector3fix_Add(&doorEntry->position_8_, &slideOffset, &slideTarget);
         doorEntry->unknown_3c_ = slideTarget;
         doorEntry->unknown_3a_ = 0x266;
     } else {
@@ -90,19 +90,19 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
             if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 128) {
                 doorEntry->flags_2_ |= 16;
                 if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) {
-                    doorEntry->unknown_34_ = doorEntry->unknown_6_ - swingAngle;
+                    doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
                     doorEntry->unknown_38_ = doorEntry->unknown_34_;
                 } else {
-                    doorEntry->unknown_34_ = doorEntry->unknown_6_ + swingAngle;
+                    doorEntry->unknown_34_ = doorEntry->rotation_6_ + swingAngle;
                     doorEntry->unknown_38_ = doorEntry->unknown_34_;
                 }
             } else doorEntry->flags_2_ |= 4;
         } else {
             if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 128) doorEntry->flags_2_ |= 16;
             if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) {
-                doorEntry->unknown_34_ = doorEntry->unknown_6_ - swingAngle;
+                doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
             } else {
-                doorEntry->unknown_34_ = doorEntry->unknown_6_ + swingAngle;
+                doorEntry->unknown_34_ = doorEntry->rotation_6_ + swingAngle;
             }
         }
         doorEntry->unknown_36_ = 0x199;
@@ -111,7 +111,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     doorEntry->flags_2_ |= 1;
     for (int i = 0; i < zone->unknown_82c_; i++) {
         BMDJEntry_02016874_2* collisionEntry = (*(BMDJEntry_02016874_2***)(zone->unk_5f0 + 0x234))[i];
-        if (collisionEntry->unknown_28_ == doorEntry) {
+        if (collisionEntry->pParent_28_ == doorEntry) {
             collisionEntry->flags_2_ |= 1;
             break;
         }

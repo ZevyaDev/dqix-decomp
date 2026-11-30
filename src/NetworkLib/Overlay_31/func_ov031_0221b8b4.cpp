@@ -6,14 +6,14 @@ struct Struct_ov031_0224e6a0_4 {
 	int unknown_4_;
 };
 
-extern Struct_ov031_0224e6a0_4 data_ov031_0224e6a0;
+extern Struct_ov031_0224e6a0_4 gConnectionSettingsStorage_ov031_0224e6a0;
 
 // USA: func_ov031_0221b8b4
 extern "C" ARM unsigned int func_ov031_0221b8b4(int arg0, int arg1, int arg2) {
-	data_ov031_0224e6a0.unknown_0_ = (unsigned char)arg1;
-	data_ov031_0224e6a0.unknown_4_ = 1;
+	gConnectionSettingsStorage_ov031_0224e6a0.unknown_0_ = (unsigned char)arg1;
+	gConnectionSettingsStorage_ov031_0224e6a0.unknown_4_ = 1;
 	if (arg2 != 0) {
-		data_ov031_0224e6a0.unknown_0_ = 0xff;
+		gConnectionSettingsStorage_ov031_0224e6a0.unknown_0_ = 0xff;
 	}
-	return data_ov031_0224e6a0.unknown_0_;
+	return gConnectionSettingsStorage_ov031_0224e6a0.unknown_0_;
 }

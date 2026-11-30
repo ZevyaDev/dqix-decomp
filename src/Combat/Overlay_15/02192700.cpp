@@ -132,7 +132,7 @@ extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 struct Struct_02029634_3;
 extern "C" void func_0202a91c(Struct_02029634_3*);
-extern "C" void func_02029568(struct Struct_ov015_02192700_2* arg0);
+extern "C" void InitTextMenu_02029568(struct Struct_ov015_02192700_2* menu);
 extern "C" void func_020294cc(void* arg0, const char* arg1);
 extern "C" void InitTextMenuEntry_0202949c(char*);
 struct Struct_0202a944_2;
@@ -216,7 +216,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
     arg0->unknown_354_ = arg1;
     __clear(var0, 0x80);
     func_0202a91c((Struct_02029634_3*)&arg0->unknown_2c4_);
-    func_02029568(&arg0->unknown_2c4_);
+    InitTextMenu_02029568(&arg0->unknown_2c4_);
     arg0->unknown_2c4_.unknown_6d_ |= 6;
 
     if (arg0->unknown_194_ == 0 || arg0->unknown_194_ == 2) {

@@ -21,14 +21,14 @@
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" void* func_02011584(void* gameState);
 extern "C" int func_0201b5b0(int arg0);
-extern "C" void func_0209bffc(void* arg0);
-extern "C" void func_0209bc84(void* arg0);
-struct Struct_020287b4_2;
-extern "C" void func_0209af34(struct Struct_020287b4_2* arg0);
+extern "C" void ClearZoneMonsterIds_0209bffc(void* monsterIds);
+extern "C" void ClearFieldEncounterGroups_0209bc84(void* groups);
+struct BattleEncounterGroupList_020287b4_2;
+extern "C" void ResetBattleEncounterGroups_0209af34(struct BattleEncounterGroupList_020287b4_2* groups);
 extern "C" void ClearMonsterTable_0206efc4(void* monsterTable);
-struct Struct_020287b4_4;
-extern "C" void func_0206ee60(struct Struct_020287b4_4* arg0);
-extern "C" void func_020a8e88(void* arg0);
+struct FieldMonsterList_020287b4_4;
+extern "C" void ResetFieldMonsterList_0206ee60(struct FieldMonsterList_020287b4_4* fieldMonsterList);
+extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
 
 extern const char data_ov017_021d7afc[];
 extern const char data_ov017_021d7b06[];
@@ -79,12 +79,12 @@ extern "C" ARM void func_ov017_021b478c(Struct_ov017_021b478c* arg0) {
     var5 = func_02099950(var2, var4);
 
     var6 = (char*)arg0->unknown_8_;
-    func_0209bffc(var6 + Enum_ov017_021b478c_68);
-    func_0209bc84(var6 + Enum_ov017_021b478c_96);
-    func_0209af34((struct Struct_020287b4_2*)(var6 + Enum_ov017_021b478c_292));
+    ClearZoneMonsterIds_0209bffc(var6 + Enum_ov017_021b478c_68);
+    ClearFieldEncounterGroups_0209bc84(var6 + Enum_ov017_021b478c_96);
+    ResetBattleEncounterGroups_0209af34((struct BattleEncounterGroupList_020287b4_2*)(var6 + Enum_ov017_021b478c_292));
     ClearMonsterTable_0206efc4(var6 + Enum_ov017_021b478c_760);
-    func_0206ee60((struct Struct_020287b4_4*)(var6 + Enum_ov017_021b478c_772));
-    func_020a8e88(var6 + Enum_ov017_021b478c_780);
+    ResetFieldMonsterList_0206ee60((struct FieldMonsterList_020287b4_4*)(var6 + Enum_ov017_021b478c_772));
+    ClearMonsterBattleDataOverrides_020a8e88(var6 + Enum_ov017_021b478c_780);
 
     if (arg0->unknown_8_->unknown_0_ == 3 || arg0->unknown_8_->unknown_10_->GetSignedAllocator() == NULL) {
         arg0->unknown_1_ = 1;

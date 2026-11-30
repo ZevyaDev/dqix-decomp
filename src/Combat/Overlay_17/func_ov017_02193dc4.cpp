@@ -69,12 +69,12 @@ public:
 };
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_02031188(Struct_020312bc* arg0, short* arg1);
+extern "C" void UnpackCollisionTriangle_02031188(Struct_020312bc* triangle, short* packedTriangle);
 extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
 extern "C" int func_020312bc(Struct_020312bc* arg0, int arg1, Vector3fix* arg2, Vector3fix* arg3, Vector3fix* arg4);
-extern "C" int func_02017d90(Struct_ov017_02193dc4_3* arg0, int arg1, Struct_ov017_02193dc4_4* arg2, Struct_ov017_02193dc4 arg3, Struct_ov017_02193dc4_2* arg4);
+extern "C" int GetCollisionTriangles_02017d90(Struct_ov017_02193dc4_3* zone, int blockIndex, Struct_ov017_02193dc4_4* packedTriangles, Struct_ov017_02193dc4 searchBox, Struct_ov017_02193dc4_2* object);
 extern "C" void func_02033f2c(struct Struct_02033f2c* arg0);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
 
@@ -102,11 +102,11 @@ extern "C" ARM int func_ov017_02193dc4(Struct_ov017_02193dc4_2* arg0) {
     var5.unknown_c_.z -= arg0->GetRadius() / 2;
     func_02033f2c((Struct_02033f2c*)arg0);
     for (var4 = 0; var4 < var2->unknown_82c_; var4++) {
-        int var7 = func_02017d90(var2, var4, &var0, var5, arg0);
+        int var7 = GetCollisionTriangles_02017d90(var2, var4, &var0, var5, arg0);
         if (var7 > 0) {
             var3 += var7;
             for (int var8 = 0; var8 < var7; var8++) {
-                func_02031188(&var1[var8], var0.unknown_0_[var8]);
+                UnpackCollisionTriangle_02031188(&var1[var8], var0.unknown_0_[var8]);
                 Vector3fixMultiplyScalar(&var1[var8].unknown_0_[0], var0.unknown_904_ << 12, &var1[var8].unknown_0_[0]);
                 Vector3fixMultiplyScalar(&var1[var8].unknown_0_[1], var0.unknown_904_ << 12, &var1[var8].unknown_0_[1]);
                 Vector3fixMultiplyScalar(&var1[var8].unknown_0_[2], var0.unknown_904_ << 12, &var1[var8].unknown_0_[2]);

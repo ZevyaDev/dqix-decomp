@@ -12,7 +12,7 @@ enum { Enum_02077500_24 = 0x18 };
 #endif
 
 struct ActiveZone_020fdd44;
-struct Struct_0201a300_11;
+struct NodeGraph_0201a300_11;
 struct Struct_02039df4;
 struct Struct_02037d88_9;
 
@@ -44,7 +44,7 @@ struct Struct_02077500_3 {
 
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zones, int zoneId);
-extern "C" Struct_02077500_2* func_020283c0(Struct_0201a300_11* arg0, int arg1);
+extern "C" Struct_02077500_2* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11* graph, int nodeId);
 extern "C" void func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508();
 extern "C" void func_ov017_021c927c(int arg0, int arg1, int arg2, Struct_02077500 arg3, int arg4, int arg5, int arg6);
@@ -59,7 +59,7 @@ extern "C" ARM int func_02077500(Struct_02077500_3* arg0) {
     if (var1 == 0) {
         return 0;
     }
-    Struct_0201a300_11* var2 = (Struct_0201a300_11*)((char*)var1 + Enum_02077500_24);
+    NodeGraph_0201a300_11* var2 = (NodeGraph_0201a300_11*)((char*)var1 + Enum_02077500_24);
     if (var2 == 0) {
         return 0;
     }
@@ -68,7 +68,7 @@ extern "C" ARM int func_02077500(Struct_02077500_3* arg0) {
     ((Object3D*)((unsigned char*)arg0))->EnableFlag(0x80);
     func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508() != 0) {
-        Struct_02077500_2* var3 = func_020283c0(var2, arg0->unknown_164_);
+        Struct_02077500_2* var3 = FindNodeGraphNode_020283c0(var2, arg0->unknown_164_);
         if (var3 == 0) {
             return 0;
         }

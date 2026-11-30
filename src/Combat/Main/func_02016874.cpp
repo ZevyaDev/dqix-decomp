@@ -81,7 +81,7 @@ extern "C" ARM void DrawZone_02016874(Zone3D* zone) {
                 BMDJEntry_02016874_2* entry = tile->pBMDJStruct_0_->pEntries_44_;
                 if (entry->flags_2_ & 4) continue;
                 Model3D* model;
-                model = entry->unknown_24_->unknown1_4_;
+                model = entry->pResource_24_->unknown1_4_;
                 if (model == 0 || model->rawInternalModel_ == 0) continue;
                 LightingManager* lightingManager = LightingManager::GetInstance();
                 lightingManager->ApplyAmbientColorToModel(model->rawInternalModel_);
@@ -91,7 +91,7 @@ extern "C" ARM void DrawZone_02016874(Zone3D* zone) {
                 Nitro3DRenderConfig::SubmitToFifo();
                 model->Draw(true);
                 if (grottoEnviron == 4) {
-                    model = GetBMDJStructByIndex_020196fc(zone, 11)->pEntries_44_->unknown_24_->unknown1_4_;
+                    model = GetBMDJStructByIndex_020196fc(zone, 11)->pEntries_44_->pResource_24_->unknown1_4_;
                     Nitro3DModel* internalModel = model->rawInternalModel_;
                     if (model != 0 && internalModel != 0) {
                         Matrix3x3 rotation;
@@ -104,7 +104,7 @@ extern "C" ARM void DrawZone_02016874(Zone3D* zone) {
             }
         }
         if (grottoEnviron != 5) return;
-        Model3D* outsideModel = GetBMDJStructByIndex_020196fc(zone, 12)->pEntries_44_->unknown_24_->unknown1_4_;
+        Model3D* outsideModel = GetBMDJStructByIndex_020196fc(zone, 12)->pEntries_44_->pResource_24_->unknown1_4_;
         LightingManager* lightingManager = LightingManager::GetInstance();
         lightingManager->ApplyAmbientColorToModel(outsideModel->rawInternalModel_);
         if (leaderRow < 4) {

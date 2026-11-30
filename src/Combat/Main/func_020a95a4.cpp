@@ -147,7 +147,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" Struct_020a95a4_2* GetZone3D_02012fe4(void);
 extern "C" Struct_020a95a4_3* GetQuestManager_02094d6c(void);
 extern "C" void func_020a93e0(char* arg0);
-extern "C" void func_02082d6c(void* arg0, void* arg1);
+extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMember);
 extern "C" int func_020838c4(struct Struct_020838c4* arg0, int arg1);
 extern "C" void func_020a093c(struct Struct_0208660c* arg0, int arg1, int arg2, short arg3);
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
@@ -198,7 +198,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
             }
         }
         if (var7 != NULL) {
-            func_02082d6c(var7, var6);
+            BuildPartyMemberData_02082d6c(var7, var6);
             var7->unknown_568_ = var5;
             memcpy(var7->unknown_454_, &arg0->unknown_1d12_[var4], 0x10);
             func_020838c4((struct Struct_020838c4*)var7, 0x5612);

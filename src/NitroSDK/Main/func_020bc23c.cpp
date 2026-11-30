@@ -17,14 +17,14 @@ struct Struct_0210f824_2 {
     unsigned char unknown_20_;
 };
 
-extern SignedAllocatorList data_0210f3d8;
+extern SignedAllocatorList gActiveSoundList_0210f3d8;
 extern SignedAllocatorList data_0210f3cc;
 extern Struct_0210f3e4_2 data_0210f3e4[16];
 extern Struct_0210f824_2 data_0210f824[32];
 
 // USA: func_020bc23c
 extern "C" ARM void func_020bc23c(void) {
-    data_0210f3d8.Initialize(0x14);
+    gActiveSoundList_0210f3d8.Initialize(0x14);
     data_0210f3cc.Initialize(0x14);
 
     {

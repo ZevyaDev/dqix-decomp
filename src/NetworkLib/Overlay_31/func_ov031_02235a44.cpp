@@ -53,7 +53,7 @@ typedef struct Struct_ov031_02235a44
 
 extern "C" void func_020d4c7c(Struct_020d4c7c* arg0, const Struct_020d4c7c_2* arg1);
 
-extern char* data_ov031_02290cf8;
+extern char* gAccessPointSearch_ov031_02290cf8;
 extern unsigned char data_ov031_022491fc[6];
 extern unsigned char data_ov031_022491f8[4];
 
@@ -63,8 +63,8 @@ extern "C" ARM void func_ov031_02235a44(Struct_ov031_02235a44_2* arg0) {
     int var1, var2, var3, var4;
     Struct_ov031_02235a44* var5;
     Struct_020d4c7c var6;
-    Struct_ov031_02235a44* var7 = (Struct_ov031_02235a44*)(data_ov031_02290cf8 + 0x1300);
-    InvalidateDataCacheRange(data_ov031_02290cf8 + 0xf00, 0x400);
+    Struct_ov031_02235a44* var7 = (Struct_ov031_02235a44*)(gAccessPointSearch_ov031_02290cf8 + 0x1300);
+    InvalidateDataCacheRange(gAccessPointSearch_ov031_02290cf8 + 0xf00, 0x400);
     for (var1 = 0; var1 < arg0->unknown_e_; var1++) {
         var0 = arg0->unknown_10_[var1];
         if (var0->unknown_c_[0] == 0 || var0->unknown_3c_ != 0) continue;

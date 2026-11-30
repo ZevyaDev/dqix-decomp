@@ -24,7 +24,7 @@ extern Struct_ov031_02290c8c_4 gAccessPointListPage_ov031_02290c8c;
 extern const unsigned char data_ov031_02248eac[3];
 extern const unsigned char data_ov031_02248eb0[4];
 
-extern "C" ARM Struct_ov031_0222b918_2* func_ov031_0223be44(int arg0, int arg1);
+extern "C" ARM Struct_ov031_0222b918_2* CreateSpriteOAMEntry_ov031_0223be44(int isSubScreen, int spriteId);
 extern "C" int CopySpriteOAMEntries_ov031_0223bdb0(int, int, void*);
 
 // USA: func_ov031_0222b918
@@ -36,8 +36,8 @@ extern "C" ARM void func_ov031_0222b918(void) {
 		var0 = 5;
 	}
 	for (var1 = 0; var1 < var0; var1++) {
-		gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var1] = func_ov031_0223be44(0, 0x2e);
-		gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var1] = func_ov031_0223be44(0, 0x18);
+		gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var1] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x2e);
+		gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var1] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x18);
 	}
 	for (var1 = 0; var1 < sizeof(data_ov031_02248eac); var1++) {
 		CopySpriteOAMEntries_ov031_0223bdb0(0, data_ov031_02248eac[var1], gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[0]);

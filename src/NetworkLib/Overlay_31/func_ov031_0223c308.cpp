@@ -13,7 +13,7 @@ struct Struct_ov031_0223c308 {
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int size, int alignAndDir);
 extern "C" int func_ov031_0223beec(int arg0, int arg1, int arg2);
-extern "C" int func_ov031_02227548(void);
+extern "C" int GetWifiSetupLanguage_ov031_02227548(void);
 extern "C" void* LoadFile_ov031_0223b61c(int path, int outLength, int alignAndDir);
 extern "C" void func_020b0e48(Struct_020b0e48* arg0, void* arg1);
 
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0223c308(void) {
     data_ov031_02290d38 = var0;
     data_ov031_02290d38->unknown_670_ = (void*)func_ov031_0223beec(0x20, (int)var0->unknown_10_, 0x30);
 
-    switch (func_ov031_02227548()) {
+    switch (GetWifiSetupLanguage_ov031_02227548()) {
     case 6: {
         int var1 = 0;
         int var2 = 0;

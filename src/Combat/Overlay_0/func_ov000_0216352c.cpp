@@ -3,24 +3,24 @@
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 
-// USA: func_ov000_0216352c
-extern "C" ARM short func_ov000_0216352c(int arg0, float arg1, float arg2) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = (arg0 >= 0xc0 && arg0 <= 0xc7);
-    if (!(var1 && var0 != NULL)) {
+// USA: GetDampedEnemySizeScale_ov000_0216352c
+extern "C" ARM short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale) {
+    GameState* gameState = GameState::GetInstance();
+    int isEnemyIndex = (combatantIndex >= 0xc0 && combatantIndex <= 0xc7);
+    if (!(isEnemyIndex && gameState != NULL)) {
         return 0x10a;
     }
-    GameObject* var2 = GetEnemyByIndex_0200fea4(var0, arg0);
-    if (var2 == NULL) {
+    GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, combatantIndex);
+    if (enemy == NULL) {
         return 0x10a;
     }
-    short var3 = *(short*)((char*)var2 + 0x100 + 0x8e);
-    int var4 = (int)(arg1 * 4096.0f);
-    if (var3 <= var4) {
-        return var3;
+    short sizeScale = *(short*)((char*)enemy + 0x100 + 0x8e);
+    int fixedThreshold = (int)(threshold * 4096.0f);
+    if (sizeScale <= fixedThreshold) {
+        return sizeScale;
     }
-    int var5 = (int)(arg2 * 4096.0f);
-    int var6 = var3 - var4;
-    int var7 = (int)(((long long)var6 * var5 + 0x800) >> 12);
-    return (short)(var4 + var7);
+    int fixedExcessScale = (int)(excessScale * 4096.0f);
+    int excess = sizeScale - fixedThreshold;
+    int scaledExcess = (int)(((long long)excess * fixedExcessScale + 0x800) >> 12);
+    return (short)(fixedThreshold + scaledExcess);
 }

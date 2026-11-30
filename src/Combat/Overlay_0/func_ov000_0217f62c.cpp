@@ -9,8 +9,8 @@ extern "C" int func_ov000_0217f6bc(void* arg0);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 struct Struct_ov000_02170fd0;
 extern "C" void func_ov000_02170fd0(struct Struct_ov000_02170fd0* arg0, int arg1);
-extern "C" void func_ov000_02175258(void* arg0);
-extern "C" void func_ov000_0217a8f4(void* arg0);
+extern "C" void ExpandSelectedMemberPanel_ov000_02175258(void* battleUI);
+extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void* battleUI);
 
 // USA: func_ov000_0217f62c
 extern "C" ARM int func_ov000_0217f62c(void* arg0) {
@@ -29,8 +29,8 @@ extern "C" ARM int func_ov000_0217f62c(void* arg0) {
             unsigned short var4 = *(unsigned short*)(var0 + Enum_ov000_0217f62c_7538);
             var4 = var4 & ~0x38;
             *(unsigned short*)(var0 + Enum_ov000_0217f62c_7538) = var4;
-            func_ov000_02175258(var0);
-            func_ov000_0217a8f4(var0);
+            ExpandSelectedMemberPanel_ov000_02175258(var0);
+            PositionPanelMenuWindows_ov000_0217a8f4(var0);
             return 0;
         }
     }

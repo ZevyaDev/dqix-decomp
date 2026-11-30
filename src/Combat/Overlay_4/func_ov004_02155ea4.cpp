@@ -6,7 +6,7 @@ extern "C" int func_ov023_021f6f10(void*);
 extern "C" int func_ov004_02155090(void);
 extern "C" int func_ov004_02155104(void);
 
-extern char* data_ov004_021707c4;
+extern char* gItemListCompletion_ov004_021707c4;
 
 // Real virtual calls: index 0x3c/4=15 (MethodNotify), index 0xec/4=59 (CallEc).
 class Struct_ov004_02155ea4 {
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov004_02155ea4(void* arg0) {
     var0->inline_ov004_02155ea4_32();
     if (!var0) return 0;
 
-    if (*(short*)(data_ov004_021707c4 + 0xe) == 0) {
+    if (*(short*)(gItemListCompletion_ov004_021707c4 + 0xe) == 0) {
         Struct_ov004_02155ea4* var1 = (Struct_ov004_02155ea4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x1a);
         if (var1) var1->inline_ov004_02155ea4_48(0);
     }

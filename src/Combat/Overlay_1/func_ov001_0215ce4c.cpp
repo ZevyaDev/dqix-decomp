@@ -9,7 +9,7 @@ void Nitro3D_SetModelPolygonID(Nitro3DModel* model, int id);
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
-extern "C" unsigned int func_ov001_0215a750(const char* arg0, void** arg1);
+extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
 
 extern SafeAllocator* data_ov001_021658b8[8];
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov001_0215ce4c(char* arg0, int arg1) {
     if (var2 == NULL) {
         BackgroundLoader::AddLockGlobal();
         var8 = 1;
-        if (func_ov001_0215a750(var0, &var2) == 0) {
+        if (LoadFileToScratchSpace_ov001_0215a750(var0, &var2) == 0) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }

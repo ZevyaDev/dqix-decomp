@@ -39,7 +39,7 @@ extern "C" void func_ov017_021b8420(void* arg0);
 extern "C" void func_ov017_021c164c(void* arg0);
 extern "C" void func_ov017_021b65d8(void* arg0);
 extern "C" void func_0208f820(Struct_0208f820* arg0);
-extern "C" Struct_0208f410_3* func_0208e9e8();
+extern "C" Struct_0208f410_3* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void func_0208f410(Struct_0208f410_3* arg0);
 
 struct Struct_ov017_02195bbc {
@@ -167,5 +167,5 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
         func_0208f820((Struct_0208f820*)var1->unk_2664);
     }
     LightingManager::GetInstance()->MaybeComputeHorizonPosition();
-    func_0208f410(func_0208e9e8());
+    func_0208f410(GetFieldItemSpotMarkers_0208e9e8());
 }

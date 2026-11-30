@@ -20,7 +20,7 @@ struct LocalWireless_0202bad4_2;
 extern "C" void* func_0202ae18(void);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" int func_ov003_02171d78(void* arg0, unsigned char* arg1);
-extern "C" int func_0202bae4(void* arg0);
+extern "C" int GetFoundHostCount_0202bae4(void* wireless);
 extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 extern "C" int func_0202b840(int* arg0, int arg1);
 
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov003_0217193c(struct Struct_ov003_0217193c* arg0) {
 
     if (var3 < arg0->unknown_4_ && arg0->unknown_732_ > 0) {
         arg0->unknown_4_ -= var3;
-        var4 = func_0202bae4(var2);
+        var4 = GetFoundHostCount_0202bae4(var2);
         if (var4 == 0) return;
         var5 = 0;
         for (var6 = 0; var6 < var4; var6++) {

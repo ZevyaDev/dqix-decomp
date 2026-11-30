@@ -10,7 +10,7 @@ extern "C" unsigned short func_ov027_021dab38(unsigned short* arg0, int arg1);
 extern "C" void func_020ca390(int val, void* dst, unsigned int size);
 extern "C" void Memcpy16Bit_020ca3b8(int src, void* dst, int size);
 extern "C" void func_ov027_021db124(void);
-extern "C" int func_020d69cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned char arg5);
+extern "C" int SetWirelessHostInfo_020d69cc(int callback, int hostInfo, int hostInfoSize, int gameId, unsigned short sessionId, unsigned char hostFlags);
 
 struct Struct_0202bc00 { unsigned char unknown_0_[0x16]; };
 
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
         data_ov027_021dd940.unknown_24_ = 1;
     }
 
-    func_020d69cc(0, (int)&data_ov027_021dd980, 0x70, arg0, arg1, (unsigned char)(arg2 | 3));
+    SetWirelessHostInfo_020d69cc(0, (int)&data_ov027_021dd980, 0x70, arg0, arg1, (unsigned char)(arg2 | 3));
 
     if (data_ov027_021dd940.unknown_10_ != 1) return;
     if (data_ov027_021dd940.unknown_14_ == 0) return;

@@ -26,7 +26,7 @@ extern "C" int func_0207d7f4(void* arg0, unsigned short arg1, int arg2, int arg3
                              signed char arg4, unsigned short arg5, unsigned char arg6);
 extern "C" int func_ov017_021c5c5c(int arg0, int arg1, int arg2);
 extern "C" void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned int arg2, unsigned char arg3, unsigned char arg4);
-extern "C" void func_0207dcf0(unsigned short arg0);
+extern "C" void StartJoinedBattle_0207dcf0(unsigned short monsterId);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 struct Struct_ov017_021c530c;
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov017_021c530c(int arg0, Struct_ov017_021c530c_3* arg1,
                     if (var2) {
                         func_ov017_021c5b44(arg1->unknown_8_, arg1->unknown_4_, -1, arg1->unknown_c_, arg1->unknown_10_);
                     }
-                    func_0207dcf0(arg1->unknown_4_);
+                    StartJoinedBattle_0207dcf0(arg1->unknown_4_);
                     var3 = FindFieldMonsterById_ov017_021a278c(arg3, arg1->unknown_4_);
                     if (var3 != NULL) {
                         SetFieldMonsterState_02076ccc(var3, 9);

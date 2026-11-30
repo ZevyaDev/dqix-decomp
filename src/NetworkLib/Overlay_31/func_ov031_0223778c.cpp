@@ -60,7 +60,7 @@ struct Struct_ov031_0223778c {
 
 struct Struct_ov031_0223778c_2 { unsigned char unknown_0_[6]; unsigned char unknown_6_; };
 struct Struct_ov031_0223778c_3 { unsigned char unknown_0_[0x1300]; Struct_ov031_0223778c_2 unknown_1300_[16]; void (*unknown_1370_)(int); };
-extern Struct_ov031_0223778c_3* data_ov031_02290d0c;
+extern Struct_ov031_0223778c_3* gUSBConnectorSearch_ov031_02290d0c;
 extern unsigned char data_ov031_02249288[8];
 extern unsigned char data_ov031_02249280[6];
 
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
             int var2 = 0;
             Struct_ov031_0223778c_2* var3;
             Struct_ov031_0223778c_2* var4;
-            Struct_ov031_0223778c_3* const var5 = data_ov031_02290d0c;
+            Struct_ov031_0223778c_3* const var5 = gUSBConnectorSearch_ov031_02290d0c;
             var3 = var5->unknown_1300_;
             do {
                 if (memcmp(var0->unknown_4_, var3->unknown_0_, 6) == 0) {
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
             do {
                 if (memcmp(var4->unknown_0_, data_ov031_02249280, 6) == 0) {
                     VectorizedInvertedMemcpy(var0->unknown_4_, var5->unknown_1300_[var6].unknown_0_, 6);
-                    data_ov031_02290d0c->unknown_1300_[var6].unknown_6_ = (var0->unknown_c_[9] & 1) != 0;
+                    gUSBConnectorSearch_ov031_02290d0c->unknown_1300_[var6].unknown_6_ = (var0->unknown_c_[9] & 1) != 0;
                     break;
                 }
                 ++var6;

@@ -6,10 +6,10 @@
 #include "std_library_functions.h"
 #include "Graphics/OBJSpriteSet.h"
 
-struct Struct_02020fc4_3;
+struct BGImage_02020fc4_3;
 struct Struct_02024518_3 {
     char unknown_0_[8];
-    Struct_02020fc4_3* unknown_8_;
+    BGImage_02020fc4_3* unknown_8_;
 };
 struct Struct_02024518_2;
 struct Struct_0202441c;
@@ -57,7 +57,7 @@ extern "C" void* GetBGVRAMManager_0203b628();
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void FillBGScreenBuffer_0203b718(void*, int, int, int);
 extern "C" Struct_02024518_3* func_02027878(Struct_02024518_2*, int);
-extern "C" void func_0203bcb8(Struct_02020fc4_3*, int, int);
+extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3*, int, int);
 extern "C" void func_0202441c(Struct_0202441c*);
 extern "C" int func_020243b8(void*, int);
 extern "C" int func_02024d48(Struct_020236dc*, int);
@@ -137,7 +137,7 @@ extern "C" ARM void func_0202555c(Struct_0202555c_2* arg0) {
         for (var13 = 0; var13 < arg0->unknown_30_; ++var13) {
             var14 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var13].unknown_4_);
             if (var14) {
-                func_0203bcb8((Struct_02020fc4_3*)((char*)var14 + 8), arg0->unknown_2c_[var13].unknown_8_,
+                DrawBGImage_0203bcb8((BGImage_02020fc4_3*)((char*)var14 + 8), arg0->unknown_2c_[var13].unknown_8_,
                                     arg0->unknown_1c_ + arg0->unknown_2c_[var13].unknown_c_ - var12 + 16);
             }
         }

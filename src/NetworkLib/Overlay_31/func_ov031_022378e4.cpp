@@ -34,12 +34,12 @@ struct Struct_ov031_022378e4_4 {
     Struct_ov031_022378e4_3* unknown_10_[1];
 };
 
-extern Struct_ov031_022378e4_2* data_ov031_02290d0c;
+extern Struct_ov031_022378e4_2* gUSBConnectorSearch_ov031_02290d0c;
 extern char data_ov031_02249288[];
 
 // USA: func_ov031_022378e4
 extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
-    Struct_ov031_022378e4_2* var0 = data_ov031_02290d0c;
+    Struct_ov031_022378e4_2* var0 = gUSBConnectorSearch_ov031_02290d0c;
     unsigned char var1 = var0->unknown_1b95_;
     int var2;
     Struct_ov031_022378e4_3* var3;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
     if (var2 <= 0) {
         return;
     }
-    var7 = data_ov031_02290d0c;
+    var7 = gUSBConnectorSearch_ov031_02290d0c;
     do {
         var3 = arg0->unknown_10_[var4];
         if (memcmp(var3->unknown_c_, data_ov031_02249288, 8) == 0 && (var3->unknown_15_ & 1) != 0) {

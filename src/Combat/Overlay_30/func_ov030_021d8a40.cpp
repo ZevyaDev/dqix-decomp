@@ -5,7 +5,7 @@ struct GameResources;
 
 extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
 extern "C" void __cxa_vec_ctor(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
-extern "C" void* func_0201c0e8(void* arg0);
+extern "C" void* ConstructSPRSprite_0201c0e8(void* element);
 extern "C" void* DestroySPRSprite_0201c108(void* element);
 extern "C" void func_ov030_021d9340(GameResources* arg0);
 extern "C" void* func_ov030_021d9250(void* arg0);
@@ -294,9 +294,9 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
             var86++;
         } while (var86 < var0->unknown_12c8_ + 4);
         var0->unknown_2b0c_.ResetAllocatorPointer();
-        __cxa_vec_ctor(var0->unknown_2b90_, 0x12, 0x88, (void*)func_0201c0e8, (void*)DestroySPRSprite_0201c108);
-        func_0201c0e8(var0->unknown_3520_);
-        func_0201c0e8(var0->unknown_35a8_);
+        __cxa_vec_ctor(var0->unknown_2b90_, 0x12, 0x88, (void*)ConstructSPRSprite_0201c0e8, (void*)DestroySPRSprite_0201c108);
+        ConstructSPRSprite_0201c0e8(var0->unknown_3520_);
+        ConstructSPRSprite_0201c0e8(var0->unknown_35a8_);
 
         var0->unknown_36c8_ = var2;
         var0->unknown_36cc_ = var3;

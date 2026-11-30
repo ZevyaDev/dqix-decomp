@@ -30,7 +30,7 @@ extern "C" void func_ov017_021ccdac(int arg0);
 extern "C" void func_ov017_021ccfd0(int arg0);
 extern "C" ARM void func_ov017_021ce32c(int arg0);
 extern "C" ARM void SendObjectPosition_ov017_021cee78(int objectIndex, unsigned char isFacingInstant);
-extern "C" void func_ov017_021cff8c(int arg0, int arg1);
+extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" ARM void func_ov017_021cfed0(unsigned char arg0, unsigned char arg1);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov017_021cc4f8(signed char arg0, struct Struct_ov017_02
         SendObjectPosition_ov017_021cee78(var0, 0);
     }
     if (var3 & 0x800) {
-        func_ov017_021cff8c(var0, 0);
+        SendPartyMemberHeldItems_ov017_021cff8c(var0, 0);
     }
     if (var3 & 0x200) {
         func_ov017_021cfed0((unsigned char)arg0, (unsigned char)var0);

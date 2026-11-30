@@ -195,7 +195,7 @@ extern "C" int func_02064a08(void*, Struct_02064a08*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int IsScriptedBattle_020a3694(int* battleSetup);
 extern "C" void func_02010604(GameState* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_0209c530(void* arg0);
+extern "C" void EndBattleMusic_0209c530(void* manager);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void ResetMusic_0209c20c(Struct_02109bf4_3* manager);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
@@ -354,7 +354,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
                 arg0->unknown_6b6_ |= 0x2000;
             }
         }
-        func_0209c530(gMusicManager_02109bf4);
+        EndBattleMusic_0209c530(gMusicManager_02109bf4);
         if (arg0->unknown_6b0_->unknown_8e14_ == 2 || IsTypeInQueue_02046b60(arg1, 4) != 0) {
             ResetMusic_0209c20c((Struct_02109bf4_3*)gMusicManager_02109bf4);
         }

@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 #include <std_library_functions.h>
 
-extern "C" int func_ov031_0220bb24(unsigned short* arg0, int arg1);
+extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short* words, int wordCount);
 extern "C" unsigned long long func_ov031_0220c090(unsigned short* arg0);
 extern "C" unsigned long long func_ov031_0220c09c(volatile unsigned short* arg0);
 extern "C" unsigned long long func_ov031_0220c0ac(unsigned short* p);
@@ -26,8 +26,8 @@ extern "C" ARM void func_ov031_0220c0dc(unsigned short* arg0, unsigned short* ar
     var3 = arg5 + arg4;
     var4 = var3 + arg4;
     VectorizedMemset(var3, 0, arg4 * 4);
-    var5 = func_ov031_0220bb24(arg1, arg4);
-    var2 = func_ov031_0220bb24(arg2, arg4);
+    var5 = GetSignificantWordCount_ov031_0220bb24(arg1, arg4);
+    var2 = GetSignificantWordCount_ov031_0220bb24(arg2, arg4);
     if (var5 > 0 && var2 > 0) {
         var0 = arg4 - var5 + var2 - 1;
         if (var0 >= arg4) {

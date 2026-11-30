@@ -13,7 +13,7 @@ enum { Enum_02076fdc_24 = 0x18 };
 #endif
 
 struct ActiveZone_020fdd44;
-struct Struct_0201a300_11;
+struct NodeGraph_0201a300_11;
 struct Struct_02033834_2;
 struct Struct_02033b68;
 struct LocalWireless_0202c1a4;
@@ -28,7 +28,7 @@ struct Struct_02076fdc {
 
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone_020fdd44* zones, int zoneId);
-extern "C" struct Struct_02076fdc* func_020283c0(struct Struct_0201a300_11* arg0, int arg1);
+extern "C" struct Struct_02076fdc* FindNodeGraphNode_020283c0(struct NodeGraph_0201a300_11* graph, int nodeId);
 
 extern "C" int fix32_Atan2(int arg0, int arg1);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
@@ -48,11 +48,11 @@ extern "C" ARM int func_02076fdc(FieldMonster_02076a8c* arg0) {
     if (var1 == 0) {
         return 0;
     }
-    struct Struct_0201a300_11* var2 = (struct Struct_0201a300_11*)((char*)var1 + Enum_02076fdc_24);
+    struct NodeGraph_0201a300_11* var2 = (struct NodeGraph_0201a300_11*)((char*)var1 + Enum_02076fdc_24);
     if (var2 == 0) {
         return 0;
     }
-    struct Struct_02076fdc* var3 = func_020283c0(var2, arg0->unknown_164_);
+    struct Struct_02076fdc* var3 = FindNodeGraphNode_020283c0(var2, arg0->unknown_164_);
     if (var3 == 0) {
         return 0;
     }

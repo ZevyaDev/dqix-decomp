@@ -5,7 +5,7 @@ enum { Enum_0207fc6c_44 = 0x20 };
 enum { Enum_0207fc6c_44 = 0x2c };
 #endif
 
-extern "C" void func_0204c87c(void* arg0, int arg1);
+extern "C" void UpdateTextWindow_0204c87c(void* textWindow, int ticks);
 
 struct MenuLayout_0207fc6c {
     char unknown_0_[Enum_0207fc6c_44];
@@ -24,7 +24,7 @@ extern "C" ARM void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c*
         window = menuLayout->pWindows_30_;
         windowCount = menuLayout->windowCount_39_;
         for (i = 0; i < windowCount; i++) {
-            func_0204c87c(window, ticks);
+            UpdateTextWindow_0204c87c(window, ticks);
             window += 0xe0;
         }
     }

@@ -12,7 +12,7 @@ struct Struct_ov025_021e1c20_2 {
     unsigned char* unknown_8_;
 };
 
-extern "C" void func_ov000_0216f82c(Struct_ov025_021e1c20* arg0, const int* arg1);
+extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e1c20* outAdjacentCells, const int* cell);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" int GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov025_021e1c20(int arg0, unsigned char* arg1, unsigned 
     int var9;
     unsigned int var10;
     var9 = 0;
-    func_ov000_0216f82c(&var2, &var1);
+    GetAdjacentCells_ov000_0216f82c(&var2, &var1);
     var3 = var2;
     for (var4 = 0; var4 < 6; var4++) {
         var8 = var3.unknown_0_[var4];

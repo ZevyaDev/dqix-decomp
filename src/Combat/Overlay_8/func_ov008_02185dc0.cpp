@@ -145,7 +145,7 @@ extern "C" void func_020a05d8(Struct_020a05d8* arg0, unsigned int arg1);
 extern "C" void SetBattleRecords_020ac494(void* records);
 void* LoadFileIntoMemory(const char* path, void* archive, unsigned int* size);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
-extern "C" void func_02072928(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3, void* arg4, int arg5);
+extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, int skippedStringCount);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
@@ -237,9 +237,9 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
                     if (var15 != NULL)
                     {
                         ResetStringList_020727d8((StringList_020727d8*)&var13);
-                        func_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b16_, var10, 0);
+                        LoadStringById_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b16_, var10, 0);
                         ResetStringList_020727d8((StringList_020727d8*)&var13);
-                        func_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b16_, var11, 1);
+                        LoadStringById_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b16_, var11, 1);
                     }
                     var15 = ExtractFileFromGP2((const char*)(var10), (const char*)(var11), (unsigned int*)(&var14));
                     if (var15 != NULL)
@@ -247,7 +247,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
                         Struct_ov000_02179cdc_4* var16 = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(var0, GetProtagonistObjectIndex_020100a8(var0));
                         ResetStringList_020727d8((StringList_020727d8*)&var13);
                         int var17 = var16->unknown_150_->unknown_49c_0_;
-                        func_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b14_, var12, var17);
+                        LoadStringById_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b14_, var12, var17);
                     }
                     BackgroundLoader::RemoveLockGlobal();
 #endif
@@ -257,9 +257,9 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
 #else
                     StartMessage_0204500c(var2, var12, 0, 0xe3);
 #endif
-                    var2->unknown_19b2_ = 1;
+                    var2->hasTextSound_19b2_ = 1;
                     var2->unknown_19c8_ = 1;
-                    var2->unknown_99c_ = 2;
+                    var2->textSoundType_99c_ = 2;
                     if (arg0->unknown_b0c_ != NULL)
                     {
                         arg0->unknown_b18_ |= 0x200;
@@ -282,15 +282,15 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
 #else
                     StartMessage_0204500c(var2, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(10000), 0, 0xe3);
 #endif
-                    var2->unknown_19b2_ = 1;
+                    var2->hasTextSound_19b2_ = 1;
                     var2->unknown_19c8_ = 1;
-                    var2->unknown_99c_ = 2;
+                    var2->textSoundType_99c_ = 2;
                 }
             }
             if (REGION_FLAG(arg0, 0x20000))
             {
                 var2->unknown_19c5_ = 1;
-                var2->unknown_19b2_ = 0;
+                var2->hasTextSound_19b2_ = 0;
                 arg0->unknown_b18_ |= 0x200;
                 arg0->unknown_b11_ = 1;
                 return;

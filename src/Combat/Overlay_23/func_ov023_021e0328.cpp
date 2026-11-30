@@ -6,7 +6,7 @@ struct Struct_020534ac;
 struct Struct_02075d64;
 extern "C" void func_02075d64(struct Struct_02075d64* arg0);
 
-extern "C" void func_02076080(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void LoadOBJSPRSprite_02076080(void* sprite, void* allocator, int fileData, int fileSize);
 
 // USA: func_ov023_021e0328
 extern "C" ARM int func_ov023_021e0328(void* arg0) {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov023_021e0328(void* arg0) {
 #endif
 
             ((SafeAllocator*)(*(void**)((char*)arg0 + 0x40)))->Reset();
-            func_02076080(*(void**)((char*)arg0 + 0xc8), *(void**)((char*)arg0 + 0x40), var1, var2);
+            LoadOBJSPRSprite_02076080(*(void**)((char*)arg0 + 0xc8), *(void**)((char*)arg0 + 0x40), var1, var2);
             *(unsigned short*)((char*)arg0 + Enum_ov023_021e0328_1908) &= ~8;
         }
 

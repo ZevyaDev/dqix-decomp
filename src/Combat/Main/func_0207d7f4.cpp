@@ -10,7 +10,7 @@ struct Struct_0207d798;
 
 struct BattleJoinRecord_0207d7f4 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short battleZoneId_2_;
     signed char unknown_4_;
     unsigned char unknown_5_;
     char unknown_6_[2];
@@ -22,7 +22,7 @@ extern "C" void ResetBattleJoinRecord_0207d7c0(struct Struct_0207d798* record);
 extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" int func_0207d978(struct BattleJoinRecord_0207d7f4* arg0, unsigned short arg1);
+extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 
@@ -55,7 +55,7 @@ extern "C" ARM int func_0207d7f4(struct BattleJoinRecord_0207d7f4* arg0, unsigne
         }
     } else if (var1->GetGameObjectByIndex(arg2) == NULL) {
         var2->unknown_8_[arg2] = 0;
-        return func_0207d978(arg0, arg1);
+        return IsBattleJoinRecordComplete_0207d978(arg0, arg1);
     }
     var0 = (signed char)arg3;
     var2->unknown_8_[arg2] = var0;
@@ -66,8 +66,8 @@ extern "C" ARM int func_0207d7f4(struct BattleJoinRecord_0207d7f4* arg0, unsigne
     }
     if (arg3 != 0 && var2->unknown_4_ < 0 && arg4 >= 0) {
         var2->unknown_4_ = arg4;
-        var2->unknown_2_ = arg5;
+        var2->battleZoneId_2_ = arg5;
         var2->unknown_5_ = arg6;
     }
-    return func_0207d978(arg0, arg1);
+    return IsBattleJoinRecordComplete_0207d978(arg0, arg1);
 }

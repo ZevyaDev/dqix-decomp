@@ -11,12 +11,12 @@ struct Struct_02055558 {
     char unknown_c0_[4];
 };
 
-extern "C" void func_02054f80(void* arg0);
+extern "C" void InitBeffResource_02054f80(void* beffResource);
 
 // USA: func_02055558
 extern "C" ARM int func_02055558(struct Struct_02055558* arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     ((Object3D*)&arg0->unknown_14_)->Initialize();
-    func_02054f80(&arg0->unknown_c0_);
+    InitBeffResource_02054f80(&arg0->unknown_c0_);
     arg0->unknown_0_ = arg1;
     arg0->unknown_4_ = arg2;
     arg0->unknown_8_ = arg5;

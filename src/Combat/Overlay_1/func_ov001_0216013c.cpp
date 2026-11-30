@@ -5,8 +5,8 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(int value);
 
 struct Struct_0203cec4;
 extern "C" void func_0203cec4(struct Struct_0203cec4* arg0, int arg1);
-struct Struct_0203fc5c;
-extern "C" int func_0203fc5c(struct Struct_0203fc5c* arg0, float arg1);
+struct NPCSprite_0203fc5c;
+extern "C" int SetNPCSpriteAnimationSpeed_0203fc5c(struct NPCSprite_0203fc5c* sprite, float speed);
 
 struct Struct_ov001_0216013c {
     int unknown_0_;
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov001_0216013c(int arg0) {
             func_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 0);
         }
         if (((struct Struct_ov001_0216013c_2*)var1)->unknown_14_ != 0) {
-            func_0203fc5c((struct Struct_0203fc5c*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 1.0f);
+            SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 1.0f);
         }
     } else if (var0 == 1 || var0 == 0 || (unsigned int)(var0 - 4) <= 1) {
         void* var2 = 0;

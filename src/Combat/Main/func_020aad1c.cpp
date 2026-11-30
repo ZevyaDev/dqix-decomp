@@ -16,7 +16,7 @@ struct GlobalFlags_02038598_4;
 extern int data_02108e00;
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, int length, int isAsync);
-extern "C" void func_02075acc(int arg0, void* arg1, int arg2, int arg3);
+extern "C" void WriteSaveMemory_02075acc(int offset, void* source, int length, int isAsync);
 extern "C" int func_020a9eb8(void* arg0, int arg1, int arg2, int arg3);
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -86,7 +86,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
             return 1;
         } else {
             data_02108e00 = 0;
-            func_02075acc(isQuickSave ? 0x8010 : 0x10, (void*)(progress->saveBuffer_4_ + 0x10), 0x6fe4, 1);
+            WriteSaveMemory_02075acc(isQuickSave ? 0x8010 : 0x10, (void*)(progress->saveBuffer_4_ + 0x10), 0x6fe4, 1);
             progress->step_0_ = 2;
         }
     } else if (progress->step_0_ == 2) {
@@ -102,7 +102,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
             progress->step_0_ = 4;
             return 1;
         } else {
-            func_02075acc(0x8010, (void*)(progress->saveBuffer_4_ + 0x10), 0x6fe4, 1);
+            WriteSaveMemory_02075acc(0x8010, (void*)(progress->saveBuffer_4_ + 0x10), 0x6fe4, 1);
             progress->step_0_ = 3;
         }
     } else if (progress->step_0_ == 3) {

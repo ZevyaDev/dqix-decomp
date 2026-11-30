@@ -168,8 +168,8 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 
 struct PartyMember_02053f7c_3;
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
-struct Struct_02049f50;
-extern "C" void func_02049f50(struct Struct_02049f50* arg0, int arg1, int arg2);
+struct Combatant_02049f50;
+extern "C" void FadeCombatantAlpha_02049f50(struct Combatant_02049f50* combatant, int alpha, int duration);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" void ResumeAnimation_0203400c(GameObject_02032e58* object);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
@@ -360,7 +360,7 @@ extern "C" ARM void func_ov000_021688dc(unsigned char* arg0) {
             if (var36 != NULL) {
                 var36->obj3D_.MakeVisible();
                 SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var36, 0, 0);
-                func_02049f50((struct Struct_02049f50*)var36, 0x1f, 0);
+                FadeCombatantAlpha_02049f50((struct Combatant_02049f50*)var36, 0x1f, 0);
                 SetCombatantAppearanceFlags_ov017_02191aac(var10, 0, var35, 2);
                 SetCombatantAppearanceFlags_ov017_02191aac(var10, 0, var35, 4);
 

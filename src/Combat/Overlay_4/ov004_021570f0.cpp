@@ -188,7 +188,7 @@ extern "C" ARM void func_ov004_021571f4(void* arg0, int arg1) {
 struct StringListEntry_02072a68 { short id_0_; void* pText_4_; };
 struct StringList_02072a68_2 { struct StringListEntry_02072a68* unknown_0_; short capacity_4_; };
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2*, int);
-extern "C" int func_ov004_02157018(void*, int);
+extern "C" int FindMenuStringList_ov004_02157018(void*, int);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 struct MessageWindow_020465c0;
@@ -198,7 +198,7 @@ extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window,
 extern "C" ARM void func_ov004_02157374(void* arg0, int arg1, int arg2, char* arg3, unsigned char arg4) {
     if (arg1 <= 0) return;
 
-    struct StringList_02072a68_2* var0 = (struct StringList_02072a68_2*)func_ov004_02157018(arg0, 4);
+    struct StringList_02072a68_2* var0 = (struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4);
     int var1 = 0;
     const char* var2;
 
@@ -911,7 +911,7 @@ extern "C" ARM int func_ov004_021583a8(void* arg0) {
     void* var7;
     var6 = *(int*)((char*)var1 + Enum_ov004_021583a8_14076);
     var7 = *(void**)((char*)var1 + Enum_ov004_021583a8_15176);
-    var2 = ((StringList_02072a68_2*)func_ov004_02157018(arg0, 4));
+    var2 = ((StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4));
     var3 = (Struct_ov004_021583a8_8*)((void*)GetMessageWindow_020421a0());
     int var8 = ((Struct_ov004_021583a8_7*)data_ov004_021707e0)->unknown_13_;
     if (var8 == 2) {
@@ -2376,7 +2376,7 @@ extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_0
 extern "C" ARM int func_ov004_0215a31c(void* arg0) {
     signed char var0 = func_ov004_02157128(arg0);
     ItemTable_0201099c_10* var1 = ((ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-    StringList_02072a68_2* var2 = ((StringList_02072a68_2*)func_ov004_02157018(arg0, 3));
+    StringList_02072a68_2* var2 = ((StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 3));
     short* var3;
     Struct_ov004_0215a31c_2* var4 = ((Struct_ov004_0215a31c_2*)FindMenuGrid_ov004_02156ed0(arg0, 0x63));
     int var5;
@@ -3097,7 +3097,7 @@ extern "C" ARM int func_ov004_0215b360(void* arg0) {
     signed char* var1 = NULL;
     int var2 = 0;
     ItemTable_0201099c_10* var3 = ((ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-    StringList_02072a68_2* var4 = ((StringList_02072a68_2*)func_ov004_02157018(arg0, 3));
+    StringList_02072a68_2* var4 = ((StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 3));
     int var5 = GetMenuGridCursorIndex_ov004_02156e2c(arg0, 0x65);
     if (var5 < 0) return 0;
     Struct_ov004_0215b360_4* var6 = (Struct_ov004_0215b360_4*)GetParty_02010828(GameState::GetInstance());
@@ -3266,7 +3266,7 @@ extern "C" void func_02096660(FontLoader_0208cb08*, int, char*, int);
 
 // USA: func_ov004_0215b7f8
 extern "C" ARM int func_ov004_0215b7f8(void* arg0) {
-    if (!((struct StringList_02072a68_2*)func_ov004_02157018(arg0, 4))) return 0;
+    if (!((struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4))) return 0;
     GameState* var0 = GameState::GetInstance();
     Struct_ov004_0215b7f8_3* var1 = (Struct_ov004_0215b7f8_3*)((char*)var0 + Enum_ov004_0215b7f8_620 + 0x5c00);
     if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)(func_0202ae18())) && func_ov017_021b213c(var1->unknown_100_.unknown_0_, ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->unknown_18_)) {
@@ -3371,7 +3371,7 @@ extern "C" ARM int func_ov004_0215b934(void* arg0) {
                 var4 = 9999999 - var1->unknown_f6c_;
             }
             var1->unknown_f6c_ += var4;
-            struct StringList_02072a68_2* var8 = ((struct StringList_02072a68_2*)func_ov004_02157018(arg0, 9));
+            struct StringList_02072a68_2* var8 = ((struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 9));
 #if defined(jpn)
             char var9[80];
             ((StringList*)((((Struct_ov004_0215b934*)data_ov004_021707e0)->unknown_8c_)))->GetAndCopyString(var9, var2->unknown_18_);
@@ -3439,7 +3439,7 @@ extern "C" ARM int func_ov004_0215bb54(void* arg0) {
         *(int*)((char*)var0 + 0x38) = var3;
         data_ov004_021707e0[0x13]++;
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3aa);
-        void* var5 = (void*)func_ov004_02157018(arg0, 4);
+        void* var5 = (void*)FindMenuStringList_ov004_02157018(arg0, 4);
         int var6 = GetMessageWindow_020421a0();
         void* var7 = FindStringInList_02072a68((struct StringList_02072a68_2*)var5, 0x13);
 #if defined(jpn)
@@ -3479,7 +3479,7 @@ extern "C" ARM int func_ov004_0215bc9c(void* arg0) {
     GameResources* var1 = GetGameResources();
     void* var2 = var1->unknown_ptr_array_36fc[0];
     void* var3 = var1->unknown_ptr_array_3afc[19];
-    void* var4 = (void*)func_ov004_02157018(arg0, 4);
+    void* var4 = (void*)FindMenuStringList_ov004_02157018(arg0, 4);
     var0 = GetMessageWindow_020421a0();
     unsigned char var5 = data_ov004_021707e0[0x13];
 
@@ -4207,7 +4207,7 @@ extern "C" ARM int func_ov004_0215c974(void* arg0) {
 #else
     var2 = (char*)GameState::GetInstance() + Enum_ov004_0215c974_620;
 #endif
-    var5 = (struct StringList_02072a68_2*)func_ov004_02157018(arg0, 4);
+    var5 = (struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4);
 
     var6 = (const char*)FindStringInList_02072a68(var5, 0x21);
     var7 = strlen(var6);

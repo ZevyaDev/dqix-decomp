@@ -28,7 +28,7 @@ extern "C" void func_ov017_021ccb58(int arg0, int arg1);
 extern "C" void func_ov017_021ccc34(int arg0);
 extern "C" void func_ov017_021ccdac(int arg0);
 extern "C" void func_ov017_021ccfd0(int arg0);
-extern "C" void func_ov017_021cff8c(int arg0, int arg1);
+extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" void func_ov017_021d0e00(int arg0);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void func_ov017_021d25f4(int arg0);
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov017_021b0fe0(int arg0) {
 	func_ov017_021ccc34(arg0);
 	func_ov017_021ccdac(arg0);
 	func_ov017_021ccfd0(arg0);
-	func_ov017_021cff8c(arg0, 1);
+	SendPartyMemberHeldItems_ov017_021cff8c(arg0, 1);
 	func_ov017_021ce32c(arg0);
 	SendObjectPosition_ov017_021cee78(arg0, 0);
 	func_ov017_021d0e00(arg0);

@@ -28,11 +28,11 @@ struct Struct_ov000_02182a74 {
     unsigned char unknown_f7c_;
 };
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[R(0x40, 0x48)];
     short** unknown_48_;
     unsigned char** unknown_4c_;
-    unsigned short* unknown_50_;
+    unsigned short* pEntryCounts_50_;
     char unknown_54_[0x20];
     char unknown_74_[R(0xd4, 0xd8)];
     char unknown_14c_[0xc];
@@ -43,7 +43,7 @@ extern "C" void* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int in
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
-extern "C" void func_ov006_02158fd8(Struct_ov006_02157a60* arg0, unsigned int arg1, short arg2, unsigned char arg3);
+extern "C" void func_ov006_02158fd8(KrakPotMenu_ov006_02157a60* arg0, unsigned int arg1, short arg2, unsigned char arg3);
 extern "C" void func_ov006_0215373c(void* arg0, void* arg1);
 extern "C" void func_ov006_021537c8(void* arg0, short** arg1, unsigned char** arg2, unsigned short* arg3);
 
@@ -51,7 +51,7 @@ extern "C" const unsigned short data_ov006_0215fffe[9];
 extern "C" const int data_ov006_02160010[8];
 
 // USA: func_ov006_02158de0
-extern "C" ARM void func_ov006_02158de0(Struct_ov006_02157a60* arg0) {
+extern "C" ARM void func_ov006_02158de0(KrakPotMenu_ov006_02157a60* arg0) {
     unsigned short var0[9];
     memcpy(var0, data_ov006_0215fffe, sizeof(var0));
 
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov006_02158de0(Struct_ov006_02157a60* arg0) {
         unsigned short var2 = var0[var1];
         memset(arg0->unknown_48_[var1], -1, var2 * 2);
         memset(arg0->unknown_4c_[var1], 0, var2);
-        arg0->unknown_50_[var1] = 0;
+        arg0->pEntryCounts_50_[var1] = 0;
     }
     GameState* var3 = GameState::GetInstance();
     Struct_ov000_02182a74* var4 = GetParty_02010828(var3);
@@ -82,5 +82,5 @@ extern "C" ARM void func_ov006_02158de0(Struct_ov006_02157a60* arg0) {
             func_ov006_02158fd8(arg0, var10, var13[var15], var14[var15]);
     }
     func_ov006_0215373c(arg0->unknown_74_, arg0->unknown_14c_);
-    func_ov006_021537c8(arg0->unknown_74_, arg0->unknown_48_, arg0->unknown_4c_, arg0->unknown_50_);
+    func_ov006_021537c8(arg0->unknown_74_, arg0->unknown_48_, arg0->unknown_4c_, arg0->pEntryCounts_50_);
 }

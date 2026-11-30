@@ -287,7 +287,7 @@ extern "C" void func_0208f944(Struct_0208f944*);
 extern "C" void func_020a696c(void* arg0, int arg1, int arg2);
 struct Struct_02095924_2;
 extern "C" void* func_02099950(Struct_02095924_2*, int);
-extern "C" int func_0209cd50(int arg0);
+extern "C" int GetZoneMusicIndex_0209cd50(int zoneId);
 struct Struct_0209cae8;
 extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
 struct MusicManager_02109bf4_4;
@@ -343,7 +343,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" char* strcpy(char* arg0, const char* arg1);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" int IsQuestersRestLobbyZone_02098210(int, int);
-extern "C" void* func_0208e9e8(void);
+extern "C" void* GetFieldItemSpotMarkers_0208e9e8(void);
 extern "C" signed char* GetFollowCamera_020100f8(char*);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
@@ -367,7 +367,7 @@ extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
 extern "C" void func_0208fc30(void* arg0);
 struct Struct_020733c8;
 extern "C" void func_020733c8(Struct_020733c8*);
-extern "C" int func_02028460(int* arg0, int* arg1);
+extern "C" int FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
 extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void func_020a6aac(void* arg0, int arg1, int arg2);
 extern "C" void func_020acecc(void* arg0, int arg1, int arg2);
@@ -471,7 +471,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			var28 = (unsigned char*)var6->pUnknownStruct_8_;
 			arg0->unknown_a_ = 1;
 			if (var27 != 0 && var28 != 0) {
-				if (func_0209cd50(var4->unknown_0_) == GetMusicIndex_0209cae8((Struct_0209cae8*)&gMusicManager_02109bf4)) {
+				if (GetZoneMusicIndex_0209cd50(var4->unknown_0_) == GetMusicIndex_0209cae8((Struct_0209cae8*)&gMusicManager_02109bf4)) {
 					arg0->unknown_a_ = 0;
 				}
 			}
@@ -799,7 +799,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			}
 		}
 		var56 = *(void**)(var1 + Enum_ov017_0219e384_14076);
-		var57 = func_0208e9e8();
+		var57 = GetFieldItemSpotMarkers_0208e9e8();
 		var58 = var6->currentZoneID_;
 		var59 = var6->previousZoneID_;
 		var60 = (unsigned char*)var6->pUnknownStruct_8_;
@@ -824,7 +824,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			}
 		}
 		if (arg0->unknown_a_ != 0) {
-			PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, func_0209cd50(var58));
+			PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(var58));
 			if (IsLocalWirelessOn_0202b7d8((int*)var13) != 0 && func_02086b98((Struct_0201bdac_4*)var12) != 0) {
 				StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
 			}
@@ -862,7 +862,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 		if (var62 != 0) {
 			func_020733c8((Struct_020733c8*)var62);
 			if (var62->unknown_34_ != 0) {
-				var3->unknown_b8_ = func_02028460(var62->unknown_18_, var3->unknown_44_);
+				var3->unknown_b8_ = FindNearestNodeGraphNodeIndex_02028460(var62->unknown_18_, var3->unknown_44_);
 				var3->unknown_c2_ |= 0x40;
 			}
 		}

@@ -114,7 +114,7 @@ extern "C" void LoadToMainBG2CharacterData(void*, int, unsigned int);
 extern "C" void LoadToMainBG1ScreenData(void*, int, unsigned int);
 extern "C" void LoadToMainBG2ScreenData(void*, int, unsigned int);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
-extern "C" void func_ov017_0218f79c(void*);
+extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void*);
 void SetAndLockMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021921fc(Vector3i*, short, int);
 extern "C" void func_ov017_0219bd1c(int, int, int, int);
@@ -281,7 +281,7 @@ extern "C" ARM void func_ov017_021b1564(Struct_ov017_021b1564_7* arg0, Queue_020
         SetFlags00(var1, arg0->unknown_3c_);
         SetFlags04(var1, arg0->unknown_40_);
         SetFlags08(var1, arg0->unknown_44_);
-        func_ov017_0218f79c(var1);
+        StageAllPartyMemberTextures_ov017_0218f79c(var1);
         SetAndLockMainBrightness(var1, -16, 1);
         func_ov017_021921fc(&var5->obj3D_.position_, ((Struct_ov017_021b1564_4*)var5)->unknown_ae_, 1);
         func_ov017_0219bd1c(1, 0, 0, 0);

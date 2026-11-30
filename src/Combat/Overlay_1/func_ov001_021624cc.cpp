@@ -9,7 +9,7 @@
 extern "C" int GetScriptValueAsString_ov017_021d612c(void* value);
 extern char gDataPathFormat_ov001_02165745[];
 
-extern "C" unsigned int func_ov001_0215a750(const char* arg0, void** arg1);
+extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
 extern "C" void func_ov001_02162678(int arg0, int arg1, int arg2, int arg3);
 
 struct PacEntry_02020cb8_4;
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov001_021624cc(void* arg0) {
     if (var4 == NULL) {
         BackgroundLoader::AddLockGlobal();
         var8 = 1;
-        if (func_ov001_0215a750(var7, &var4) == 0) {
+        if (LoadFileToScratchSpace_ov001_0215a750(var7, &var4) == 0) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }

@@ -19,17 +19,17 @@ extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
 
 #if defined(jpn)
-extern "C" void func_ov023_021da274(Struct_ov009_021842a0* arg0);
+extern "C" void func_ov023_021da274(CompanionCreationMenu_ov009_021842a0* arg0);
 #else
 extern "C" void func_ov023_021da274(void* arg0);
 #endif
 #if defined(jpn)
-extern "C" void func_ov023_021da770(Struct_ov009_021842a0* arg0);
+extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
 #else
 extern "C" void func_ov023_021da770(void* arg0);
 #endif
 #if defined(jpn)
-extern "C" void func_ov023_021da9b4(Struct_ov009_021842a0* arg0);
+extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
 #else
 extern "C" void func_ov023_021da9b4(void* arg0);
 #endif
@@ -43,17 +43,17 @@ extern "C" ARM void func_ov009_02184bbc(void* arg0) {
     }
 
 #if defined(jpn)
-    func_ov023_021da274((Struct_ov009_021842a0*)arg0);
+    func_ov023_021da274((CompanionCreationMenu_ov009_021842a0*)arg0);
 #else
     func_ov023_021da274(var0);
 #endif
 #if defined(jpn)
-    func_ov023_021da770((Struct_ov009_021842a0*)arg0);
+    func_ov023_021da770((CompanionCreationMenu_ov009_021842a0*)arg0);
 #else
     func_ov023_021da770(var0);
 #endif
 #if defined(jpn)
-    func_ov023_021da9b4((Struct_ov009_021842a0*)arg0);
+    func_ov023_021da9b4((CompanionCreationMenu_ov009_021842a0*)arg0);
 #else
     func_ov023_021da9b4(var0);
 #endif

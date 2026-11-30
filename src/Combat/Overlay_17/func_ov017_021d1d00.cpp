@@ -5,7 +5,7 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct Struct_02039df4;
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 extern "C" void func_ov017_021a6b9c(void* arg0, int arg1);
 
 // USA: func_ov017_021d1d00
@@ -24,8 +24,8 @@ extern "C" ARM void func_ov017_021d1d00(int arg0, int arg1, GameState* arg2, uns
     if (!var1 || !var2) return;
     if (((Object3D*)((struct Struct_02039df4*)var1))->GetField06() != ((Object3D*)((struct Struct_02039df4*)var2))->GetField06()) return;
 
-    struct Struct_02028460_3 var3 = *(struct Struct_02028460_3*)((char*)var1 + 0x44);
-    struct Struct_02028460_3 var4 = *(struct Struct_02028460_3*)((char*)var2 + 0x44);
+    struct Position_02028460_3 var3 = *(struct Position_02028460_3*)((char*)var1 + 0x44);
+    struct Position_02028460_3 var4 = *(struct Position_02028460_3*)((char*)var2 + 0x44);
     if (Vector3fix_Distance((const Vector3fix*)&var3, (const Vector3fix*)&var4) >= 0x7800) return;
     func_ov017_021a6b9c(arg3, 0);
 }

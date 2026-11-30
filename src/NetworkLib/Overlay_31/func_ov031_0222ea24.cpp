@@ -40,13 +40,13 @@ extern "C" Struct_ov031_0222ea24_3* GetEditedConnectionSettings_ov031_02235c70()
 extern "C" Struct_ov031_0222ea24_2* AllocateZeroedMemory_ov031_0223cf4c(int, int);
 extern "C" void func_ov031_0222ee34();
 extern "C" void func_ov031_0222ec20();
-extern "C" int func_ov031_02227548();
+extern "C" int GetWifiSetupLanguage_ov031_02227548();
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" void ShowStepIndicator_ov031_02223518(int);
 extern "C" void func_ov031_02223a0c();
 extern "C" void func_ov031_022350bc(int, int, int, int, int);
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
-extern "C" Struct_ov031_0222ea24* func_ov031_0223be44(int, int);
+extern "C" Struct_ov031_0222ea24* CreateSpriteOAMEntry_ov031_0223be44(int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void func_ov031_02230778();
 extern "C" void func_ov031_02230cd8();
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov031_0222ea24() {
     func_ov031_0222ee34();
     func_ov031_0222ec20();
     if (gConnectionSettingsPage_ov031_02290ca0.unknown_1_ == 0) {
-        ShowSubScreenMessage_ov031_0222336c(0x30, data_ov031_02249034[func_ov031_02227548()], var0->unknown_f4_ + 1);
+        ShowSubScreenMessage_ov031_0222336c(0x30, data_ov031_02249034[GetWifiSetupLanguage_ov031_02227548()], var0->unknown_f4_ + 1);
     } else {
         ShowSubScreenMessage_ov031_0222336c(0x45, -1, 0);
     }
@@ -76,15 +76,15 @@ extern "C" ARM void func_ov031_0222ea24() {
     gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_ = OpenScreenTextLayer_ov031_0223c560(0, 1);
     int var3 = 0;
     do {
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_18_[var3] = func_ov031_0223be44(0, 0x29);
+        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_18_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x29);
     } while (++var3 < 7);
     switch (var0->unknown_e7_) {
     case 1:
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ = func_ov031_0223be44(0, 0x50);
+        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ = CreateSpriteOAMEntry_ov031_0223be44(0, 0x50);
         gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ = (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ & ~0xc00) | 0xc00;
         break;
     case 2:
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ = func_ov031_0223be44(0, 0x51);
+        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ = CreateSpriteOAMEntry_ov031_0223be44(0, 0x51);
         gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ = (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ & ~0xc00) | 0xc00;
         break;
     }

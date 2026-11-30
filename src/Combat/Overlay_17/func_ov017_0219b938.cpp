@@ -20,7 +20,7 @@ struct Struct_ov017_0219b938 {
 
 extern "C" struct Struct_ov017_0219b938* GetZone3D_02012fe4(void);
 extern "C" void ReleaseArrowSprites_020966a0(struct Struct_020966a0* arrowSprites);
-extern "C" void* func_0208e9e8(void);
+extern "C" void* GetFieldItemSpotMarkers_0208e9e8(void);
 extern "C" void func_0208f36c(void* arg0, int arg1);
 
 struct Struct_ov017_021d64b0 {
@@ -65,7 +65,7 @@ extern "C" ARM void UnloadFieldIcons_ov017_0219b938(struct Struct_ov017_0219b938
     }
     ((SPRSprite*)(&gameResources->unknown_2b90_[0x12]))->Reset();
     ((SPRSprite*)(&gameResources->unknown_2b90_[0x13]))->Reset();
-    func_0208f36c(func_0208e9e8(), 0);
+    func_0208f36c(GetFieldItemSpotMarkers_0208e9e8(), 0);
     gameResources->unknown_9c_.Reset();
     ((TextureArena*)((struct TextureVRAMArea_0203d028*)gameResources->unknown_4fc_))->Reset();
 }

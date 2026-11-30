@@ -45,7 +45,7 @@ func_ov017_0218f574 kind:function(arm,size=0x8) addr:0x0218f574
 func_ov017_0218f57c kind:function(arm,size=0x28) addr:0x0218f57c
 QueuePartyMemberModelLoad_ov017_0218f5a4 kind:function(arm,size=0x1b4) addr:0x0218f5a4
 QueueAllPartyMemberModelLoads_ov017_0218f758 kind:function(arm,size=0x44) addr:0x0218f758
-func_ov017_0218f79c kind:function(arm,size=0x70) addr:0x0218f79c
+StageAllPartyMemberTextures_ov017_0218f79c kind:function(arm,size=0x70) addr:0x0218f79c
 func_ov017_0218f80c kind:function(arm,size=0x120) addr:0x0218f80c
 func_ov017_0218f92c kind:function(arm,size=0x3c) addr:0x0218f92c
 func_ov017_0218f968 kind:function(arm,size=0x390) addr:0x0218f968
@@ -861,7 +861,7 @@ func_ov017_021c839c kind:function(arm,size=0x4) addr:0x021c839c
 func_ov017_021c83a0 kind:function(arm,size=0x6c) addr:0x021c83a0
 func_ov017_021c840c kind:function(arm,size=0x6c) addr:0x021c840c
 func_ov017_021c8478 kind:function(arm,size=0x4) addr:0x021c8478
-func_ov017_021c847c kind:function(arm,size=0x10c) addr:0x021c847c
+SendPartyTacticsAndPositions_ov017_021c847c kind:function(arm,size=0x10c) addr:0x021c847c
 func_ov017_021c8588 kind:function(arm,size=0xcc) addr:0x021c8588
 func_ov017_021c8654 kind:function(arm,size=0xa0) addr:0x021c8654
 func_ov017_021c86f4 kind:function(arm,size=0x64) addr:0x021c86f4
@@ -1054,7 +1054,7 @@ func_ov017_021cfe40 kind:function(arm,size=0x44) addr:0x021cfe40
 func_ov017_021cfe84 kind:function(arm,size=0x4c) addr:0x021cfe84
 func_ov017_021cfed0 kind:function(arm,size=0x3c) addr:0x021cfed0
 func_ov017_021cff0c kind:function(arm,size=0x80) addr:0x021cff0c
-func_ov017_021cff8c kind:function(arm,size=0x13c) addr:0x021cff8c
+SendPartyMemberHeldItems_ov017_021cff8c kind:function(arm,size=0x13c) addr:0x021cff8c
 func_ov017_021d00c8 kind:function(arm,size=0x9c) addr:0x021d00c8
 func_ov017_021d0164 kind:function(arm,size=0x34) addr:0x021d0164
 func_ov017_021d0198 kind:function(arm,size=0x4c) addr:0x021d0198
@@ -1069,7 +1069,7 @@ func_ov017_021d079c kind:function(arm,size=0x6c) addr:0x021d079c
 func_ov017_021d0808 kind:function(arm,size=0x58) addr:0x021d0808
 func_ov017_021d0860 kind:function(arm,size=0x6c) addr:0x021d0860
 func_ov017_021d08cc kind:function(arm,size=0x58) addr:0x021d08cc
-func_ov017_021d0924 kind:function(arm,size=0x58) addr:0x021d0924
+SendFlagManagerChange_ov017_021d0924 kind:function(arm,size=0x58) addr:0x021d0924
 func_ov017_021d097c kind:function(arm,size=0x48) addr:0x021d097c
 func_ov017_021d09c4 kind:function(arm,size=0x4) addr:0x021d09c4
 func_ov017_021d09c8 kind:function(arm,size=0x4) addr:0x021d09c8
@@ -1542,7 +1542,7 @@ data_ov017_021d83f0 kind:bss addr:0x021d83f0
 data_ov017_021d840c kind:bss addr:0x021d840c
 data_ov017_021d8410 kind:bss addr:0x021d8410
 data_ov017_021d8424 kind:bss addr:0x021d8424
-data_ov017_021d8438 kind:bss addr:0x021d8438
+gTalkScriptState_ov017_021d8438 kind:bss addr:0x021d8438
 data_ov017_021d845c kind:bss addr:0x021d845c
 data_ov017_021d8474 kind:bss addr:0x021d8474
 data_ov017_021d8478 kind:bss addr:0x021d8478

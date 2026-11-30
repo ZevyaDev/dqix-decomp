@@ -181,7 +181,7 @@ extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isParty
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(void* gameResources, int isSet, int combatantIndex, unsigned char flags);
 extern "C" void VectorizedMemset(void* dst, int value, int len);
 extern "C" char* GetNoticeQueue_020936f8(void);
-extern "C" void func_02093a14(char* arg0);
+extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" Struct_ov017_021c37a4_4* GetZone3D_02012fe4(void);
 extern "C" void func_ov017_02195748(unsigned char* arg0);
 extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
@@ -394,7 +394,7 @@ extern "C" ARM void func_ov017_021c37a4(void) {
         var41->unknown_9_ = -1;
     }
 
-    func_02093a14(GetNoticeQueue_020936f8());
+    ClearNoticeQueue_02093a14(GetNoticeQueue_020936f8());
     Struct_ov017_021c37a4_4* var43 = GetZone3D_02012fe4();
     Struct_ov017_021c37a4_3* var44 = var43->inline_ov017_021c37a4();
     var44->unknown_64_ = 0;

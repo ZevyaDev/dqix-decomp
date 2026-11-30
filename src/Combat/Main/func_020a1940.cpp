@@ -3,7 +3,7 @@
 #include "Resource/ResourceMutex.h"
 #include "NitroSDK/Mutex.h"
 
-extern "C" int func_020a1bb4(unsigned int arg0);
+extern "C" int UnloadOverlay_020a1bb4(unsigned int overlayId);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 bool LoadCompressedOverlay(const OverlayMetadata& overlay);
 void DecompressAndStaticInitializeOverlay(const OverlayMetadata& overlay);
@@ -35,7 +35,7 @@ extern "C" ARM int LoadOverlay_020a1940(int overlayId) {
         int slot = overlaySlots[overlayId].slot_0_;
         signed char loadedOverlayId = loadedOverlays->overlayIds_0_[slot];
         if (loadedOverlayId != overlayId) {
-            func_020a1bb4(loadedOverlayId);
+            UnloadOverlay_020a1bb4(loadedOverlayId);
             while (data_01ffd340 != 0) {
                 SleepOrCycleCurrentContext_020d9834(0);
             }

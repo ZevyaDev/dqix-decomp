@@ -19,7 +19,7 @@ struct EffectResource_020553ac {
     int pNext_1ec_;
 };
 
-extern "C" void func_02054f80(void* arg0);
+extern "C" void InitBeffResource_02054f80(void* beffResource);
 extern "C" ARM int func_02055180(void* arg0, void* arg1, void* arg2, void* arg3);
 
 extern const char data_020f04b4[];
@@ -37,7 +37,7 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
     resource->id_0_ = effectId;
     resource->hasBeffFile_1e8_ = 0;
     resource->unknown_14_.Initialize();
-    func_02054f80(&resource->unknown_c0_);
+    InitBeffResource_02054f80(&resource->unknown_c0_);
     if (allocator != 0) {
         resource->pAllocator_4_ = (int)allocator;
     }

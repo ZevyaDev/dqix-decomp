@@ -31,7 +31,7 @@
 
 struct Struct_02013fb4;
 struct Struct_020213fc;
-struct Struct_0204bd7c;
+struct GroundAttributes_0204bd7c;
 struct Struct_02071488 {
     unsigned char unknown_0_, unknown_1_;
     char unknown_2_[2];
@@ -119,8 +119,8 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void* func_0205ec34();
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
-extern "C" Struct_0204bd7c* func_02033fa0(void*);
-extern "C" int func_0204bd7c(Struct_0204bd7c*);
+extern "C" GroundAttributes_0204bd7c* func_02033fa0(void*);
+extern "C" int GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c*);
 extern "C" int IsLocalWirelessGuest_0202c540(int*);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
@@ -131,7 +131,7 @@ extern "C" void SetStoryStep_020107a8(char*, int);
 extern "C" void SetStorySubStep_020107dc(char*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
-extern "C" void func_ov017_021d0924(int, int, int, unsigned short);
+extern "C" void SendFlagManagerChange_ov017_021d0924(int, int, int, unsigned short);
 extern "C" void func_ov017_021bc6e0(Struct_ov017_021bbfc4_5*, int, int);
 extern "C" int func_0209c3ac(char*);
 extern "C" void SetMusicVolume_0209c2e0(void*, int, int);
@@ -222,7 +222,7 @@ extern "C" ARM int func_ov017_021bbfc4(Struct_ov017_021bbfc4_5* arg0) {
     var16 = 0;
     var17 = 0;
     if (arg0->unknown_98_) var15 = 1;
-    if (arg0->unknown_50_ & 0x80) arg0->unknown_c_.unknown_e_ = func_0204bd7c(func_02033fa0(var4));
+    if (arg0->unknown_50_ & 0x80) arg0->unknown_c_.unknown_e_ = GetBattleZoneId_0204bd7c(func_02033fa0(var4));
     if (arg0->unknown_c_.unknown_e_ != var5->currentZoneID_) var15 = 1;
     if (IsLocalWirelessGuest_0202c540(var3) && arg0->unknown_178_0_) {
         if (arg0->unknown_179_ != GetStoryChapter_0201079c((char*)var0) || arg0->unknown_17a_ != GetStoryStep_020107d0((char*)var0) || arg0->unknown_17b_ != GetStorySubStep_02010804((char*)var0) || ConvertToTimeOfDay(arg0->unknown_17c_) != var0->GetTimeOfDay()) {
@@ -254,7 +254,7 @@ extern "C" ARM int func_ov017_021bbfc4(Struct_ov017_021bbfc4_5* arg0) {
             int var27 = GetStoryChapter_0201079c((char*)var0);
             int var28 = GetStoryStep_020107d0((char*)var0);
             int var29 = GetStorySubStep_02010804((char*)var0);
-            func_ov017_021d0924(2, var19->unknown_332_, 0, (unsigned short)((var27 << 10) | (var28 << 5) | var29));
+            SendFlagManagerChange_ov017_021d0924(2, var19->unknown_332_, 0, (unsigned short)((var27 << 10) | (var28 << 5) | var29));
         }
         var15 = 1;
     }

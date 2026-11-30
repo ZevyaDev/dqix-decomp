@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" int Vector3fix_Distance(struct Struct_02028460_3* arg0, struct Struct_02028460_3* arg1);
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
+extern "C" int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
 
 extern "C" void __clear(void* arg0, int arg1);
 
@@ -18,7 +18,7 @@ struct Struct_020968d0 {
 extern "C" ARM int func_020968d0(struct Struct_020968d0* arg0, int* arg1) {
     int var0, var1, var2, var3;
     int var4;
-    struct Struct_02028460_3 var5, var6;
+    struct Position_02028460_3 var5, var6;
     int var7;
     float var8;
 
@@ -47,11 +47,11 @@ extern "C" ARM int func_020968d0(struct Struct_020968d0* arg0, int* arg1) {
     var3 = (int)var8;
 
     __clear(&var5, 0xc);
-    var5.unknown_0_ = var0;
-    var5.unknown_4_ = var1;
+    var5.x_0_ = var0;
+    var5.y_4_ = var1;
     __clear(&var6, 0xc);
-    var6.unknown_0_ = var2;
-    var6.unknown_4_ = var3;
+    var6.x_0_ = var2;
+    var6.y_4_ = var3;
 
     var4 = Vector3fix_Distance(&var5, &var6);
     if (arg1 != NULL) *arg1 = var4;

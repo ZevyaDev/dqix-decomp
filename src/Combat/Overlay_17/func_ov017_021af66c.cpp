@@ -109,7 +109,7 @@ extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_02093a14(char* arg0);
+extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov000_02163b14(void* arg0, void* arg1);
 extern "C" void func_ov000_02163b40(void* arg0);
@@ -189,7 +189,7 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
             func_ov017_0219577c(0, 0, 0);
             Struct_ov017_021af66c* var11 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
             if (var11->unknown_2_ != 0 && var11->unknown_cf_ == 2) {
-                func_02093a14(var5);
+                ClearNoticeQueue_02093a14(var5);
                 RestartMapDisplay_020dc2d0(0);
             }
         }

@@ -8,14 +8,14 @@ enum { Enum_02073dfc_348 = 0x15c, Enum_02073dfc_352 = 0x160 };
 #include "GameState/GameState.h"
 
 struct Struct_02073dfc { int unknown_0_; int unknown_4_; int unknown_8_; };
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 struct Struct_02039df4 { char unknown_0_[0x6]; unsigned short unknown_6_; };
 
 extern "C" struct Struct_02073dfc func_02034104(GameObject* arg0);
 struct Vector3i;
 
 // USA: func_02073dfc
-extern "C" ARM int func_02073dfc(unsigned short* arg0, struct Struct_02028460_3* arg1) {
+extern "C" ARM int func_02073dfc(unsigned short* arg0, struct Position_02028460_3* arg1) {
     GameState* var0 = GameState::GetInstance();
     GameObject* var1;
     for (int var2 = 0; var2 < 4; var2++) {
@@ -30,7 +30,7 @@ extern "C" ARM int func_02073dfc(unsigned short* arg0, struct Struct_02028460_3*
             }
         }
         if (*arg0 == var3) {
-            int var5 = Vector3fix_Distance((const Vector3fix*)arg1, (const Vector3fix*)((struct Struct_02028460_3*)&var4));
+            int var5 = Vector3fix_Distance((const Vector3fix*)arg1, (const Vector3fix*)((struct Position_02028460_3*)&var4));
             if (var5 < 0x3800) {
                 return 1;
             }

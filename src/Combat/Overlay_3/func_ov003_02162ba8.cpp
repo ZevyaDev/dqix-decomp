@@ -6,7 +6,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-struct Struct_02081198;
+struct MenuLayout_02081198;
 struct MenuLayout_02081164;
 struct KeyRepeat_02081f20_2;
 struct SoundEffectManager_02108760;
@@ -34,7 +34,7 @@ static inline void inline_02000c9c_10(Struct_ov003_02162ba8 *arg0) {
     arg0->unknown_400_ |= 0x800000;
 }
 
-extern "C" void func_02081198(Struct_02081198 *, int, int);
+extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198 *, int, int);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164 *, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(void *, int);
 extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov003_02162ba8(unsigned char *arg0) {
     if (var1 == 0) {
         *(short *) (arg0 + RO(0x482)) = -1;
         *(short *) (arg0 + RO(0x488)) = 0x13;
-        func_02081198((Struct_02081198 *) var2, 0x12, 1);
+        SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198 *) var2, 0x12, 1);
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164 *) var2, 0x12, 1);
         OpenMenuLayoutWindow_020813ec(var2, 0x12);
         *(short *) (arg0 + RO(0x48e))                = GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, *(short *) (arg0 + RO(0x488)));

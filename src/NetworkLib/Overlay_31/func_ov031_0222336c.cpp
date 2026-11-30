@@ -11,7 +11,7 @@ extern "C" ARM void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 
 extern unsigned char data_ov031_02250bac;
 extern int data_ov031_0224b1dc;
-extern void* data_ov031_02290c4c;
+extern void* gWifiSetupMessages_ov031_02290c4c;
 
 // USA: ShowSubScreenMessage_ov031_0222336c
 extern "C" ARM int ShowSubScreenMessage_ov031_0222336c(int messageIndex, int digitPosition, int digit) {
@@ -21,7 +21,7 @@ extern "C" ARM int ShowSubScreenMessage_ov031_0222336c(int messageIndex, int dig
 	LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224b1dc, (void*)LoadToSubBG0ScreenData);
 	*(int*)0x4001010 = 0x1920000;
 	int textLayer = OpenScreenTextLayer_ov031_0223c560(1, 0);
-	int text = func_ov031_022276cc(data_ov031_02290c4c, messageIndex, digitPosition, digit);
+	int text = func_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);
 	int drawFlags = func_ov031_022236d0();
 	DrawTextInBox_ov031_0223c980(textLayer, 0x14, 0, 0xd8, 0x40, 2, drawFlags, text);
 	MarkTextLayerForUpload_ov031_0223caec((void*)textLayer);

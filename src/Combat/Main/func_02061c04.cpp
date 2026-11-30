@@ -39,7 +39,7 @@ extern "C" void *func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4 *wireless);
-extern "C" void func_ov017_021d0924(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SendFlagManagerChange_ov017_021d0924(int changeType, int slot, int index, int value);
 extern "C" void func_0206ece8(int arg0, int arg1, unsigned char *arg2, unsigned arg3);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void *wireless);
 extern "C" void *GetZone3D_02012fe4(void);
@@ -293,14 +293,14 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 1);
         void *var18 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var18) && !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var18))
-            func_ov017_021d0924(0, 0, action->unknown_2_, 1);
+            SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_2_, 1);
         return 1;
     }
     case 0x65: {
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 0);
         void *var19 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var19) && !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var19))
-            func_ov017_021d0924(0, 0, action->unknown_2_, 0);
+            SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_2_, 0);
         return 1;
     }
     case 0x66: {
@@ -308,7 +308,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + var20 * 0x1c + 3, action->unknown_2_, 1);
         void *var21 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var21) && !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var21))
-            func_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
+            SendFlagManagerChange_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
         return 1;
     }
     case 0x67: {
@@ -316,7 +316,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + var22 * 0x1c + 3, action->unknown_2_, 0);
         void *var23 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var23) && !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var23))
-            func_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
+            SendFlagManagerChange_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
         return 1;
     }
     case 0x68: {
@@ -324,7 +324,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + var24 * 0x1c + 0x10, action->unknown_2_, 1);
         void *var25 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var25) && !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var25))
-            func_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
+            SendFlagManagerChange_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
         return 1;
     }
     case 0x69: {
@@ -332,7 +332,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + var26 * 0x1c + 0x10, action->unknown_2_, 0);
         void *var27 = func_0202ae18();
         if (IsLocalWirelessOn_0202b7d8((int *)var27) && !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var27))
-            func_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
+            SendFlagManagerChange_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
         return 1;
     }
     case 0x6a: {
@@ -490,7 +490,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             FindAcceptedQuest_02096134((QuestManager_0205faf4_7 *)GetQuestManager_02094d6c(), action->unknown_2_);
             if (!GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var49)) {
                 if (action->unknown_4_ < 0x400)
-                    func_ov017_021d0924(0, 0, action->unknown_4_, 1);
+                    SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_4_, 1);
                 func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
             } else {
                 func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
@@ -507,7 +507,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             if (!GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var50)) {
                 if (!(var51 != 0 && ((struct Struct_02061c04_32 *)var51)->unknown_1_2_ == 1) &&
                     action->unknown_4_ < 0x400)
-                    func_ov017_021d0924(0, 0, action->unknown_4_, 0);
+                    SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_4_, 0);
                 func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
             } else {
                 if (var51 != 0 && ((struct Struct_02061c04_32 *)var51)->unknown_1_2_ == 1)
@@ -540,13 +540,13 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         switch (action->unknown_4_) {
         case 3:
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 1);
-            func_ov017_021d0924(0, 0, action->unknown_2_, 1);
+            SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_2_, 1);
             if (IsLocalWirelessGuest_0202c540(var53))
                 func_0206e748(flagManager, 0, 0, action->unknown_2_, 1);
             break;
         case 4: {
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + *((unsigned char *)flagManager + 0x332) * 0x1c + 3, action->unknown_2_, 1);
-            func_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
+            SendFlagManagerChange_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
             if (IsLocalWirelessGuest_0202c540(var53)) {
                 int var54 = inline_02061c04_3(flagManager);
                 func_0206e748(flagManager, 3, var54, action->unknown_2_, 1);
@@ -555,7 +555,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         }
         case 5: {
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + *((unsigned char *)flagManager + 0x332) * 0x1c + 0x10, action->unknown_2_, 1);
-            func_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
+            SendFlagManagerChange_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 1);
             if (IsLocalWirelessGuest_0202c540(var53)) {
                 int var55 = inline_02061c04_3(flagManager);
                 func_0206e748(flagManager, 5, var55, action->unknown_2_, 1);
@@ -574,13 +574,13 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         switch (action->unknown_4_) {
         case 3:
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, action->unknown_2_, 0);
-            func_ov017_021d0924(0, 0, action->unknown_2_, 0);
+            SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_2_, 0);
             if (IsLocalWirelessGuest_0202c540(var56))
                 func_0206e748(flagManager, 0, 0, action->unknown_2_, 0);
             break;
         case 4: {
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + *((unsigned char *)flagManager + 0x332) * 0x1c + 3, action->unknown_2_, 0);
-            func_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
+            SendFlagManagerChange_ov017_021d0924(3, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
             if (IsLocalWirelessGuest_0202c540(var56)) {
                 int var57 = inline_02061c04_3(flagManager);
                 func_0206e748(flagManager, 3, var57, action->unknown_2_, 0);
@@ -589,7 +589,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         }
         case 5: {
             SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + *((unsigned char *)flagManager + 0x332) * 0x1c + 0x10, action->unknown_2_, 0);
-            func_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
+            SendFlagManagerChange_ov017_021d0924(5, *((unsigned char *)flagManager + 0x332), action->unknown_2_, 0);
             if (IsLocalWirelessGuest_0202c540(var56)) {
                 int var58 = inline_02061c04_3(flagManager);
                 func_0206e748(flagManager, 5, var58, action->unknown_2_, 0);

@@ -126,7 +126,7 @@ extern "C" int GetLevel_0202053c(void*);
 float CalculateTensionBonus(int tension, int level);
 extern "C" float func_ov024_021f875c(struct Struct_ov024_021fa7ec_3* arg0, struct Struct_ov024_021fa7ec_11* arg1, struct Struct_ov024_021fa7ec* arg2, int arg3);
 extern "C" int HasEnemyTrait_ov000_02156068(struct Struct_ov024_021fa7ec_2* battle, int combatantIndex, int kind, int traitType);
-extern "C" float func_ov000_02156b38(struct Struct_ov024_021fa7ec_2* arg0, int arg1, int arg2);
+extern "C" float GetAttributeSusceptibility_ov000_02156b38(struct Struct_ov024_021fa7ec_2* battle, int combatantIndex, int attribute);
 struct Struct_020886b0;
 extern "C" int HasFireFource_020886b0(Struct_020886b0*);
 struct Struct_020886f8;
@@ -300,7 +300,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
     }
     if (var20 && var21 && (var0->unknown_10_ & 0x40000) &&
         arg0->unknown_654_ >= 1 && arg0->unknown_654_ <= 7) {
-        var19 = func_ov000_02156b38(arg0->unknown_0_, arg8->unknown_4_, arg0->unknown_654_);
+        var19 = GetAttributeSusceptibility_ov000_02156b38(arg0->unknown_0_, arg8->unknown_4_, arg0->unknown_654_);
         var18 = 1;
     }
 

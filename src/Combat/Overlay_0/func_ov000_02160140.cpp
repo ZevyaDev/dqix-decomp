@@ -158,7 +158,7 @@ struct Struct_ov000_02160140_2 {
 
 struct Struct_ov000_02184220_3 { int unknown_0_; Struct_ov000_02160140_2* unknown_4_; };
 extern Struct_ov000_02184220_3 data_ov000_02184220;
-extern "C" void func_020134e0(void*);
+extern "C" void ResetZone_020134e0(void*);
 extern "C" void func_ov000_0216d2d0(void*);
 extern "C" void func_ov000_021723a8(void*, void*);
 extern "C" void func_ov000_02168230(char*);
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov000_02160140(Struct_ov000_02160140_2* arg0) {
     arg0->unknown_5710_ = 0;
     arg0->unknown_5711_ = 0;
     arg0->unknown_5724_ = 0;
-    func_020134e0(arg0->unknown_ec8_);
+    ResetZone_020134e0(arg0->unknown_ec8_);
     func_ov000_0216d2d0(arg0->unknown_c18_);
     func_ov000_021723a8(arg0->unknown_3760_, 0);
     memset(arg0->unknown_54f4_, 0, 0x10);

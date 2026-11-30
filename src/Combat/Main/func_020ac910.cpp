@@ -9,7 +9,7 @@ enum { Enum_020ac910_23752 = 0x5cc8 };
 #include "std_library_functions.h"
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
-extern "C" int func_02075acc(int arg0, void* arg1, unsigned int arg2, int arg3);
+extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync);
 extern "C" void func_020abb64(void);
 struct Struct_02011544;
 extern "C" void func_02011544(Struct_02011544* arg0);
@@ -29,7 +29,7 @@ extern "C" ARM int func_020ac910() {
     if (strcmp(var0, data_020f1bf8) != 0) {
         func_020abb64();
         memcpy(var0, data_020f1bf8, 0x10);
-        func_02075acc(0, var0, 0x10, 0);
+        WriteSaveMemory_02075acc(0, var0, 0x10, 0);
     }
     return 1;
 }

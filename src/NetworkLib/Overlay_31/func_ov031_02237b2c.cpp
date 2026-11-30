@@ -24,7 +24,7 @@ struct Struct_ov031_022492d8 {
 };
 struct Struct_ov031_0224931c { unsigned short unknown_0_, unknown_2_; };
 extern const Struct_ov031_022492d8 data_ov031_022492d8;
-extern Struct_ov031_022276b4* data_ov031_02290c4c;
+extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern Dialog_ov031_02237b2c* gDialog_ov031_02290d10;
 extern const unsigned char data_ov031_0224938c[];
 extern unsigned char data_ov031_02249394[];
@@ -32,7 +32,7 @@ extern const unsigned char data_ov031_022492fe[][2];
 extern const Struct_ov031_0224931c data_ov031_0224931c[];
 extern const Struct_ov031_022492e2 data_ov031_022492e2;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
-extern "C" OAMAllocation_ov031_02222ce4* func_ov031_0223be70(int, int, int);
+extern "C" OAMAllocation_ov031_02222ce4* CreateSprite_ov031_0223be70(int, int, int);
 extern "C" void SetSpritePosition_ov031_0223bbd8(OAMAllocation_ov031_02222ce4*, int, int, int);
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
 extern "C" void* func_ov031_0223c458(int, int, int, int, int*, int);
@@ -55,20 +55,20 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
         data_ov031_022492d8.unknown_4_[2], data_ov031_022492d8.unknown_4_[3],
         data_ov031_022492d8.unknown_4_[4], data_ov031_022492d8.unknown_4_[5]
     };
-    int text = func_ov031_022276cc(data_ov031_02290c4c, messageIndex, digitPosition, digit);
+    int text = func_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);
     gDialog_ov031_02290d10 = (Dialog_ov031_02237b2c*)AllocateZeroedMemory_ov031_0223cf4c(sizeof(Dialog_ov031_02237b2c), 4);
     gDialog_ov031_02290d10->layout_1c_ = layout;
     gDialog_ov031_02290d10->choice_1b_ = -2;
     gDialog_ov031_02290d10->isDimmed_1e_ = isDimmed;
     ColorEffect_ConfigureBrightnessAdjust(0x04000050, 31, 0);
-    gDialog_ov031_02290d10->pBackgroundSprite_0_ = func_ov031_0223be70(0, data_ov031_0224938c[layout], 0);
+    gDialog_ov031_02290d10->pBackgroundSprite_0_ = CreateSprite_ov031_0223be70(0, data_ov031_0224938c[layout], 0);
     SetSpritePosition_ov031_0223bbd8(gDialog_ov031_02290d10->pBackgroundSprite_0_, -1, 256, 0);
     SetSpritePriority_ov031_0223bcc8(gDialog_ov031_02290d10->pBackgroundSprite_0_, -1, 0);
     int i = 0;
     if (i < data_ov031_02249394[layout]) {
         const unsigned char* buttonSpriteIds = data_ov031_022492fe[layout];
         do {
-            gDialog_ov031_02290d10->buttonSprites_8_[i] = func_ov031_0223be70(0, *buttonSpriteIds++, 0);
+            gDialog_ov031_02290d10->buttonSprites_8_[i] = CreateSprite_ov031_0223be70(0, *buttonSpriteIds++, 0);
             SetSpritePosition_ov031_0223bbd8(gDialog_ov031_02290d10->buttonSprites_8_[i], -1, 256, 0);
             SetSpritePriority_ov031_0223bcc8(gDialog_ov031_02290d10->buttonSprites_8_[i], -1, 0);
             i++;

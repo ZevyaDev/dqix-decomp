@@ -27,7 +27,7 @@ extern "C" Struct_ov004_021557ac_6* func_020dec30(ItemTable_0201099c_10*, int, i
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void*);
 extern "C" void func_ov023_021e1474(Struct_ov002_0215b2c8*, ItemTable_0201099c_10*);
-extern Struct_ov004_021557ac_4* data_ov004_021707c4;
+extern Struct_ov004_021557ac_4* gItemListCompletion_ov004_021707c4;
 
 class Struct_ov004_021557ac {
 public:
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov004_021557ac(void* arg0) {
     Struct_ov004_021557ac_2* var0 = func_ov011_021845f8(arg0, 0);
     if (!var0) return 0;
     Struct_ov004_021557ac_4* var1 = (Struct_ov004_021557ac_4*)var0->unknown_4_.Allocate(0x12);
-    data_ov004_021707c4 = var1;
+    gItemListCompletion_ov004_021707c4 = var1;
     if (!var1) return 0;
     for (unsigned char var2 = 0; var2 < 2; var2++) {
         var1->unknown_0_[var2].unknown_0_ = -1;
@@ -86,13 +86,13 @@ extern "C" ARM int func_ov004_021557ac(void* arg0) {
                 }
             }
         }
-        var1 = data_ov004_021707c4;
+        var1 = gItemListCompletion_ov004_021707c4;
         var1->unknown_0_[var3].unknown_0_ = var4;
         var1->unknown_0_[var3].unknown_2_ = -1;
         var1->unknown_0_[var3].unknown_4_ = var7;
         var1->unknown_0_[var3].unknown_5_ = var6;
     }
-    Struct_ov004_021557ac_4* var13 = data_ov004_021707c4;
+    Struct_ov004_021557ac_4* var13 = gItemListCompletion_ov004_021707c4;
     for (unsigned char var14 = 0; var14 < 2; var14++) {
         Struct_ov004_021557ac_3* var15 = &var13->unknown_0_[var14];
         var13->unknown_c_ += var15->unknown_4_;

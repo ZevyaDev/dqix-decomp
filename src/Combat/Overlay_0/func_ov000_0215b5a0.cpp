@@ -43,7 +43,7 @@ extern "C" Struct_ov000_0215b5a0_4* GetNextActionActor_ov000_0215e918(void*);
 extern "C" Struct_ov000_0215b5a0_5* GetNextActionTarget_ov000_0215e938(void*);
 extern "C" void InitActionTarget_ov000_02157cdc(void*);
 extern "C" void SetSuperHighTension_02088150(void*);
-extern "C" void func_02088220(void*, int);
+extern "C" void SetTension_02088220(void*, int);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void*, void*, int);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 struct BattleAction_ov000_0215767c_7; struct ActionActor_ov000_0215767c_6; struct BattleAction_ov000_0215767c_5; struct ActionTarget_ov000_0215767c_4;
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov000_0215b5a0(Struct_ov000_0215b5a0_2* arg0, BattleAct
             SetSuperHighTension_02088150(var14->currentStats_);
             var16 |= 1ULL << 7;
         } else {
-            func_02088220(var14->currentStats_, var15 + 1);
+            SetTension_02088220(var14->currentStats_, var15 + 1);
         }
         int var17 = 0;
         switch (var15 + 1) {

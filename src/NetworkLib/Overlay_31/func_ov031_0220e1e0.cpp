@@ -2,7 +2,7 @@
 
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
 extern "C" void func_ov031_0220db6c(void);
-extern "C" void func_ov031_0220d984(int, int, int, int);
+extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 
 struct Struct_ov031_0220e1e0 { short unknown_0_; unsigned short unknown_2_; };
 
@@ -11,7 +11,7 @@ extern "C" ARM void func_ov031_0220e1e0(struct Struct_ov031_0220e1e0 *arg0) {
     switch (arg0->unknown_2_) {
         case 0:
             SetAccessPointConnectionState_ov031_0220da1c(3);
-            func_ov031_0220d984(0, 0, 0, 0x783);
+            ReportAccessPointRequestResult_ov031_0220d984(0, 0, 0, 0x783);
             break;
         case 1:
             func_ov031_0220db6c();
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_0220e1e0(struct Struct_ov031_0220e1e0 *arg0) {
         case 4:
         default:
             SetAccessPointConnectionState_ov031_0220da1c(0xb);
-            func_ov031_0220d984(7, 0, 0, 0x793);
+            ReportAccessPointRequestResult_ov031_0220d984(7, 0, 0, 0x793);
             break;
     }
 }

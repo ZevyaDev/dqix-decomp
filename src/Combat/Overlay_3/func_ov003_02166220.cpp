@@ -7,7 +7,7 @@
 struct MenuLayout_02080cc0;
 struct MenuLayout_02080f8c;
 struct MenuLayout_02080fa8;
-struct Struct_02081198;
+struct MenuLayout_02081198;
 struct MenuLayout_02081164;
 struct PattyMember_0201099c_16;
 struct Struct_ov003_0215f56c_3;
@@ -35,7 +35,7 @@ extern "C" void func_020808c8(void*, short, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void func_ov003_0215f5e8(void* arg0, int arg1, int arg2);
 extern "C" void func_ov003_02160c58(void* arg0, short* arg1, short* arg2);
-extern "C" void func_02081198(struct Struct_02081198* arg0, int arg1, int arg2);
+extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_02081198* menuLayout, int windowId, int isTransparent);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void func_ov003_02160678(void* arg0);
@@ -223,7 +223,7 @@ extern "C" ARM void func_ov003_02166220(Struct_ov003_02166220_4* arg0) {
     var22 = data_ov003_0217f3ec.unknown_20_;
     for (int var23 = 0; var23 < 2; var23++) {
         short var24 = var22.unknown_0_[var23];
-        func_02081198((struct Struct_02081198*)var0, var24, 1);
+        SetMenuLayoutWindowTransparent_02081198((struct MenuLayout_02081198*)var0, var24, 1);
         SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)var0, var24, 1);
         OpenMenuLayoutWindow_020813ec(var0, var24);
     }

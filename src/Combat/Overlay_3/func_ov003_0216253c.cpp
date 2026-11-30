@@ -62,8 +62,8 @@ struct Struct_ov003_0216253c {
 
 extern int gSoundEffectManager_02108760;
 extern "C" unsigned int *func_020d6c00();
-struct Struct_02081198;
-extern "C" void func_02081198(Struct_02081198*, int, int);
+struct MenuLayout_02081198;
+extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198*, int, int);
 struct MenuLayout_02081164;
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164*, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(void *, int);
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
         arg0->unknown_48c_   = -1;
         arg0->unknown_474_   = arg0->unknown_48c_;
         var0->unknown_36_ = arg0->unknown_48c_;
-        func_02081198((Struct_02081198*)var0, 0x15, 1);
+        SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198*)var0, 0x15, 1);
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 0x15, 1);
         OpenMenuLayoutWindow_020813ec(var0, 0x15);
         func_ov003_02165c9c(arg0);
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
         arg0->unknown_48c_   = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->unknown_488_);
         arg0->unknown_474_   = arg0->unknown_48c_;
         var0->unknown_36_ = arg0->unknown_48c_;
-        func_02081198((Struct_02081198*)var0, 0x15, 1);
+        SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198*)var0, 0x15, 1);
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 0x15, 1);
         OpenMenuLayoutWindow_020813ec(var0, 0x15);
         func_ov003_02165c9c(arg0);

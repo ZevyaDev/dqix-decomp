@@ -12,60 +12,60 @@ extern "C" ARM bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 
 #if defined(jpn)
-struct Struct_0206b104 {
- char unknown_0_[0x18]; unsigned short* unknown_4c_; int unknown_1c_; int unknown_20_; int unknown_24_;
- char unknown_28_[0x10]; int unknown_6c_; int unknown_70_; union { int unknown_74_; int unknown_88_; }; int unknown_78_;
+struct MessageWindow_0206b104 {
+ char unknown_0_[0x18]; unsigned short* pGlyphCodes_4c_; int unknown_1c_; int unknown_20_; int unknown_24_;
+ char unknown_28_[0x10]; int glyphCodeCount_6c_; int textCodeCount_70_; union { int firstShownCodeIndex_74_; int unknown_88_; }; int typingPosition_78_;
 };
 #else
-struct Struct_0206b104 {
+struct MessageWindow_0206b104 {
     char unknown_0_[0x4c];
-    unsigned short* unknown_4c_;
+    unsigned short* pGlyphCodes_4c_;
     char unknown_50_[0x54 - 0x50];
     int unknown_54_;
     int unknown_58_;
     char unknown_5c_[0x6c - 0x5c];
-    int unknown_6c_;
-    int unknown_70_;
-    int unknown_74_;
-    int unknown_78_;
+    int glyphCodeCount_6c_;
+    int textCodeCount_70_;
+    int firstShownCodeIndex_74_;
+    int typingPosition_78_;
     char unknown_7c_[0x88 - 0x7c];
     int unknown_88_;
 };
 
 #endif
-// USA: func_0206b104
-extern "C" ARM void func_0206b104(struct Struct_0206b104* arg0) {
+// USA: ReleaseMessageTextGlyphs_0206b104
+extern "C" ARM void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b104* window) {
 #if defined(jpn)
-    if ((arg0->unknown_20_ == 0) | (arg0->unknown_24_ == 0)) return;
+    if ((window->unknown_20_ == 0) | (window->unknown_24_ == 0)) return;
 #else
-    if (arg0->unknown_54_ == 0 || arg0->unknown_58_ == 0) return;
+    if (window->unknown_54_ == 0 || window->unknown_58_ == 0) return;
 #endif
-    if (arg0->unknown_6c_ == 0) return;
-    unsigned short* var0;
-    unsigned int var1 = arg0->unknown_88_;
-    for (; var1 < arg0->unknown_6c_; var1++) {
-        var0 = arg0->unknown_4c_ + var1;
+    if (window->glyphCodeCount_6c_ == 0) return;
+    unsigned short* code;
+    unsigned int i = window->unknown_88_;
+    for (; i < window->glyphCodeCount_6c_; i++) {
+        code = window->pGlyphCodes_4c_ + i;
         #if defined(jpn)
-        if (func_02069430(arg0, *var0)) {
+        if (func_02069430(window, *code)) {
 #else
-        if (IsControlCode_02044494(arg0, var0)) {
+        if (IsControlCode_02044494(window, code)) {
 #endif
             #if defined(jpn)
-            var1 += func_02069444(arg0, *var0);
+            i += func_02069444(window, *code);
 #else
-            var1 += GetControlCodeParamCount_02044420(arg0, var0);
+            i += GetControlCodeParamCount_02044420(window, code);
 #endif
         } else {
 #if defined(jpn)
-            func_0206cb14(arg0, 12, *var0);
-            func_0206cb14(arg0, 6, *var0);
+            func_0206cb14(window, 12, *code);
+            func_0206cb14(window, 6, *code);
 #else
-            func_0206b198((struct Struct_0204500c_4*)arg0, *var0);
+            func_0206b198((struct Struct_0204500c_4*)window, *code);
 #endif
         }
     }
-    arg0->unknown_6c_ = 0;
-    arg0->unknown_70_ = 0;
-    arg0->unknown_74_ = 0;
-    arg0->unknown_78_ = 0;
+    window->glyphCodeCount_6c_ = 0;
+    window->textCodeCount_70_ = 0;
+    window->firstShownCodeIndex_74_ = 0;
+    window->typingPosition_78_ = 0;
 }

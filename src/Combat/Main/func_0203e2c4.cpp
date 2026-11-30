@@ -88,14 +88,14 @@ extern "C" ARM void func_0203e2c4(void *arg0, unsigned short arg1) {
                 short var9 = var1->angle_6_;
                 if (var5->pSprite_14_ != NULL) {
                     *(Vector3i *) ((char*)var5->pSprite_14_ + 4) = var8;
-                } else if (var5->unknown_18_ != NULL) {
-                    *(Vector3i *) ((char*)var5->unknown_18_ + 0x44) = var8;
-                } else if (var5->unknown_1c_ != NULL) {
-                    *(Vector3i *) ((char*)var5->unknown_1c_ + 0x44) = var8;
-                    SetFacingInstantly_02033874((struct Struct_02033834 *) var5->unknown_1c_, var9);
+                } else if (var5->pModelObject_18_ != NULL) {
+                    *(Vector3i *) ((char*)var5->pModelObject_18_ + 0x44) = var8;
+                } else if (var5->pGameObject_1c_ != NULL) {
+                    *(Vector3i *) ((char*)var5->pGameObject_1c_ + 0x44) = var8;
+                    SetFacingInstantly_02033874((struct Struct_02033834 *) var5->pGameObject_1c_, var9);
                 }
                 SetNPCFacingInstantly_02040b2c((struct NPC_0203e2c4_2 *) var5, var9);
-                func_02040af0(var5, var9);
+                SetNPCFacing_02040af0(var5, var9);
                 if (var1->unknown_9_1_) {
                     var5->flags_0_ |= 0x8000;
                 }

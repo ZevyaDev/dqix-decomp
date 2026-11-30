@@ -2,8 +2,8 @@
 #include "std_library_functions.h"
 #include "NitroSDK/Memory.h"
 
-struct Struct_020827c4 { char unknown_0_[0x1c]; };
-extern "C" void func_020827c4(Struct_020827c4*);
+struct Appearance_020827c4 { char unknown_0_[0x1c]; };
+extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 
 struct Struct_02098364 {
     char unknown_0_[11];
@@ -20,7 +20,7 @@ struct Struct_02098364 {
     unsigned int unknown_10_0_ : 2;
     unsigned int unknown_10_2_ : 30;
     char unknown_14_[6];
-    Struct_020827c4 unknown_1a_;
+    Appearance_020827c4 unknown_1a_;
     char unknown_36_[2];
     char unknown_38_[0x18];
     char unknown_50_[0x1c];
@@ -74,7 +74,7 @@ extern "C" ARM void func_02098364(Struct_02098364* arg0) {
     arg0->unknown_71_1_ = 300;
     arg0->unknown_72_3_ = 706;
     arg0->unknown_74_ = 0;
-    func_020827c4(&arg0->unknown_1a_);
+    InitAppearance_020827c4(&arg0->unknown_1a_);
     VectorizedMemset(arg0->unknown_38_, 0, 0x18);
     VectorizedMemset(arg0->unknown_50_, 0, 0x1c);
 }

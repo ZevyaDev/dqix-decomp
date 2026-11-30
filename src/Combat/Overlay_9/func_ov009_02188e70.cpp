@@ -1,41 +1,41 @@
-// USA: func_ov009_02188e70
+// USA: SetCursorRectToItem_ov009_02188e70
 #include <globaldefs.h>
 #include "Resource/CharacterCreationUI.h"
 
-extern "C" ARM void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1) {
-    Struct_ov009_02188e70* var0 = &arg0->unknown_c2c_;
-    int var1;
-    int var2;
-    int var3;
-    int var4;
-    int var5 = var0->unknown_18_;
-    var1 = var0->unknown_4_;
-    var2 = var0->unknown_8_;
-    var3 = var0->unknown_c_;
-    var4 = var0->unknown_14_;
+extern "C" ARM void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index) {
+    CursorLayout_ov009_02188e70* layout = &menu->cursorLayout_c2c_;
+    int top;
+    int width;
+    int height;
+    int rowSpacing;
+    int columnCount = layout->columnCount_18_;
+    top = layout->top_4_;
+    width = layout->width_8_;
+    height = layout->height_c_;
+    rowSpacing = layout->rowSpacing_14_;
 #if defined(jpn)
-    int var6 = arg1 % var5;
-    int var7 = arg1 / var5;
-    arg0->unknown_c4c_ = var0->unknown_10_ * var6 + var0->unknown_0_;
-    arg0->unknown_c4e_ = var4 * var7 + var1;
+    int column = index % columnCount;
+    int row = index / columnCount;
+    menu->cursorX_c4c_ = layout->columnSpacing_10_ * column + layout->left_0_;
+    menu->cursorY_c4e_ = rowSpacing * row + top;
 #else
-    arg0->unknown_c4c_ = var0->unknown_10_ * (arg1 % var5) + var0->unknown_0_;
-    arg0->unknown_c4e_ = var4 * (arg1 / var5) + var1;
+    menu->cursorX_c4c_ = layout->columnSpacing_10_ * (index % columnCount) + layout->left_0_;
+    menu->cursorY_c4e_ = rowSpacing * (index / columnCount) + top;
 #endif
-    arg0->unknown_c50_ = var2;
-    arg0->unknown_c52_ = var3;
+    menu->cursorWidth_c50_ = width;
+    menu->cursorHeight_c52_ = height;
 #if defined(jpn)
-    if (arg0->unknown_c58_ == 8) {
-        if (var6 >= 5)
-            arg0->unknown_c4c_ += 8;
-        if (var6 == var5 - 1) {
-            arg0->unknown_c4c_ += 16;
-            arg0->unknown_c50_ += 8;
-            if (var7 == 5)
-                arg0->unknown_c50_ += 8;
+    if (menu->step_c58_ == 8) {
+        if (column >= 5)
+            menu->cursorX_c4c_ += 8;
+        if (column == columnCount - 1) {
+            menu->cursorX_c4c_ += 16;
+            menu->cursorWidth_c50_ += 8;
+            if (row == 5)
+                menu->cursorWidth_c50_ += 8;
         }
     }
 #endif
-    arg0->unknown_c54_ = arg0->unknown_c4c_;
-    arg0->unknown_c56_ = arg0->unknown_c4e_;
+    menu->pickX_c54_ = menu->cursorX_c4c_;
+    menu->pickY_c56_ = menu->cursorY_c4e_;
 }

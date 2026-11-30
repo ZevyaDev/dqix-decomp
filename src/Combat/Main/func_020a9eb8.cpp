@@ -192,7 +192,7 @@ struct ActiveZone_020fdd44 {
 };
 
 struct NPCManager_0203dce4_2;
-struct Struct_02028460_3;
+struct Position_02028460_3;
 struct Struct_0203e524 {
     short unknown_0_, unknown_2_, unknown_4_;
 };
@@ -348,7 +348,7 @@ extern "C" Struct_ov031_0224e6e0* func_0202ae18(void);
 extern "C" Struct_020a99d0_3* func_0205ec34(void);
 extern "C" int IsLocalWirelessGuest_0202c540(Struct_ov031_0224e6e0* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(Struct_ov031_0224e6e0* wireless);
-extern "C" int func_02075acc(int arg0, void* arg1, unsigned int arg2, int arg3);
+extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync);
 extern "C" void BuildPattyMember_020830cc(Struct_020a95a4_5* memberData, Struct_020a95a4_7* pattyMember);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
@@ -381,7 +381,7 @@ extern "C" void SendReturnZone_ov017_021d0d58(void);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zones, int zoneId);
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c(void);
-extern "C" int func_0203e524(NPCManager_0203dce4_2* arg0, Struct_02028460_3* arg1, Struct_0203e524* arg2);
+extern "C" int func_0203e524(NPCManager_0203dce4_2* arg0, Position_02028460_3* arg1, Struct_0203e524* arg2);
 extern "C" Struct_02087574_2* func_02087574(Struct_02087574* arg0, int arg1);
 
 extern char data_020f1bf0[];
@@ -463,7 +463,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
     var19.unknown_4_.unknown_0_ = arg3 != 0;
     var19.unknown_4_.unknown_1_ = 1;
     var19.unknown_0_ = inline_020a9eb8(&var19, sizeof(var19));
-    func_02075acc(0x10, &var19, sizeof(var19), 0);
+    WriteSaveMemory_02075acc(0x10, &var19, sizeof(var19), 0);
     func_020ac7b4(0);
 
 #if defined(jpn)
@@ -608,7 +608,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
 #if !defined(jpn)
             var22->unknown_2ca2_ = var6;
 #endif
-            func_02075acc((char*)&arg1->unknown_4_ - var21, var22, sizeof(Struct_020a95a4_6), 0);
+            WriteSaveMemory_02075acc((char*)&arg1->unknown_4_ - var21, var22, sizeof(Struct_020a95a4_6), 0);
             func_02012da4(&gMainHeap_02114e20, var22);
         }
         LoadFileTables_020a0c0c();
@@ -621,7 +621,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
         GameState* var38 = GameState::GetInstance();
         func_0202ae18();
         if (var14) {
-            func_02075acc((char*)&arg1->unknown_2cac_ - var21 + 0x1fb, var1->unknown_1eb_, sizeof(var1->unknown_1eb_), 0);
+            WriteSaveMemory_02075acc((char*)&arg1->unknown_2cac_ - var21 + 0x1fb, var1->unknown_1eb_, sizeof(var1->unknown_1eb_), 0);
         } else {
             Struct_020a9eb8_6 var39;
             var39.unknown_0_ = GetStoryChapter_0201079c((char*)var38);
@@ -629,7 +629,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
             var39.unknown_8_ = GetStorySubStep_02010804((char*)var38);
             var39.unknown_c_ = GetStoryProgress_0201081c((char*)var38);
             func_020a99d0(&var39.unknown_10_, var1);
-            func_02075acc((char*)&arg1->unknown_2cac_ - var21, &var39, sizeof(var39), 0);
+            WriteSaveMemory_02075acc((char*)&arg1->unknown_2cac_ - var21, &var39, sizeof(var39), 0);
         }
     }
 
@@ -639,12 +639,12 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
         if (var41 != NULL) {
             var41->unknown_0_ = var40->unknown_5cda_;
             memcpy(var41->unknown_4_, var40->unknown_5cdc_, sizeof(var41->unknown_4_));
-            func_02075acc((char*)&arg1->unknown_33c0_ - var21, var41, sizeof(Struct_020a9eb8_7), 0);
+            WriteSaveMemory_02075acc((char*)&arg1->unknown_33c0_ - var21, var41, sizeof(Struct_020a9eb8_7), 0);
             func_02012da4(&gMainHeap_02114e20, var41);
         }
         int var42 = (char*)arg1->unknown_3ec4_ - var21;
         Struct_020a95a4* var43 = &GetZone3D_02012fe4()->unknown_840_;
-        func_02075acc(var42, var43->unknown_0_, sizeof(var43->unknown_0_), 0);
+        WriteSaveMemory_02075acc(var42, var43->unknown_0_, sizeof(var43->unknown_0_), 0);
         ReleaseFileTablesForSpace_020a0cc4(sizeof(Struct_020a9eb8_8));
         Struct_020a9eb8_8* var44 = (Struct_020a9eb8_8*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(Struct_020a9eb8_8));
         if (var44 != NULL) {
@@ -655,7 +655,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
             var44->unknown_da4_ = var43->unknown_1b3c_;
             var44->unknown_da6_ = var43->unknown_1b61_;
             var44->unknown_da7_ = 0;
-            func_02075acc(var42 + sizeof(var43->unknown_0_), var44, sizeof(Struct_020a9eb8_8), 0);
+            WriteSaveMemory_02075acc(var42 + sizeof(var43->unknown_0_), var44, sizeof(Struct_020a9eb8_8), 0);
             func_02012da4(&gMainHeap_02114e20, var44);
         }
         LoadFileTables_020a0c0c();
@@ -664,13 +664,13 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
         var46.unknown_400_ = var45->unknown_5f7c_;
         memcpy(var46.unknown_0_, var45->unknown_5f80_, sizeof(var46.unknown_0_));
         memcpy(var46.unknown_200_, var45->unknown_6180_, sizeof(var46.unknown_200_));
-        func_02075acc((char*)&arg1->unknown_5a04_ - var21, &var46, sizeof(var46), 0);
-        func_02075acc((char*)arg1->unknown_6c3c_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_5e6c_, 0x110, 0);
+        WriteSaveMemory_02075acc((char*)&arg1->unknown_5a04_ - var21, &var46, sizeof(var46), 0);
+        WriteSaveMemory_02075acc((char*)arg1->unknown_6c3c_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_5e6c_, 0x110, 0);
     }
-    func_02075acc((char*)arg1->unknown_2ff0_ - var21, var2->unknown_0_, sizeof(var2->unknown_0_), 0);
-    func_02075acc((char*)arg1->unknown_3090_ - var21, GetQuestManager_02094d6c()->unknown_178_, 0x330, 0);
-    func_02075acc((char*)arg1->unknown_3554_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(var0)->unknown_75f0_, 0x4d0, 0);
-    func_02075acc((char*)arg1->unknown_3a24_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(var0)->unknown_7ac0_, 0x3b4, 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_2ff0_ - var21, var2->unknown_0_, sizeof(var2->unknown_0_), 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_3090_ - var21, GetQuestManager_02094d6c()->unknown_178_, 0x330, 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_3554_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(var0)->unknown_75f0_, 0x4d0, 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_3a24_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(var0)->unknown_7ac0_, 0x3b4, 0);
 
     Struct_ov031_0224e6e0* var47 = func_0202ae18();
     int var48 = GetLocalWirelessState_0202ba00(&var47->unknown_0_);
@@ -681,7 +681,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
     }
     AddElapsedPlayTime_020ac4f8(var50);
 
-    func_02075acc((char*)arg1->unknown_3dd8_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_7504_, 0xec, 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_3dd8_ - var21, reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_7504_, 0xec, 0);
 
     {
         int var51;
@@ -707,11 +707,11 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
                 var56++;
             }
         }
-        func_02075acc(var51, &var55, sizeof(var55), 0);
+        WriteSaveMemory_02075acc(var51, &var55, sizeof(var55), 0);
     }
 
     unsigned char* var57 = reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_569c_;
-    func_02075acc((char*)arg1->unknown_68e0_ - var21, var57, 0x7c, 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_68e0_ - var21, var57, 0x7c, 0);
 
     if (arg3) {
         Struct_020a9eb8_10 var58;
@@ -731,12 +731,12 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
             var58.unknown_10_ = var61->unknown_2_4_;
         }
         var58.unknown_14_ = gMusicManager_02109bf4.unknown_c8_2_;
-        var58.unknown_15_ = func_0203e524(GetNPCManager_0203cf4c(), (Struct_02028460_3*)&var59->obj3D_.position_, &var58.unknown_16_);
-        func_02075acc((char*)&arg1->unknown_695c_ - var21, &var58, sizeof(var58), 0);
+        var58.unknown_15_ = func_0203e524(GetNPCManager_0203cf4c(), (Position_02028460_3*)&var59->obj3D_.position_, &var58.unknown_16_);
+        WriteSaveMemory_02075acc((char*)&arg1->unknown_695c_ - var21, &var58, sizeof(var58), 0);
     }
 
     unsigned char* var62 = reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_71fc_;
-    func_02075acc((char*)arg1->unknown_6978_ - var21, var62, 0x2c4, 0);
+    WriteSaveMemory_02075acc((char*)arg1->unknown_6978_ - var21, var62, 0x2c4, 0);
 
     if (arg3) {
         if (arg3) {
@@ -750,7 +750,7 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
             if (var63->GetGrottoStruct()->unknown_0[3]) {
                 var65.unknown_200_ |= 1;
             }
-            func_02075acc((char*)&arg1->unknown_6d4c_ - var21, &var65, sizeof(var65), 0);
+            WriteSaveMemory_02075acc((char*)&arg1->unknown_6d4c_ - var21, &var65, sizeof(var65), 0);
         }
     } else if ((arg2 & 0x10) && arg3 == 0) {
         int var66;
@@ -770,13 +770,13 @@ extern "C" ARM int func_020a9eb8(Struct_020a9eb8_15* arg0, Struct_020a9eb8_13* a
             var69.unknown_0_ = 1;
             var69.unknown_2_ = var67;
         }
-        func_02075acc((char*)&arg1->unknown_6d4c_ - var21, &var69, sizeof(var69), 0);
+        WriteSaveMemory_02075acc((char*)&arg1->unknown_6d4c_ - var21, &var69, sizeof(var69), 0);
     }
 
     Struct_020a9eb8_14* var71 = arg0->unknown_4_;
     if (var71 != NULL) {
         arg1->unknown_0_ = inline_020a9eb8(&var71->unknown_84_, sizeof(var71->unknown_84_));
-        func_02075acc((char*)&arg1->unknown_0_ - var21, arg1, sizeof(arg1->unknown_0_), 0);
+        WriteSaveMemory_02075acc((char*)&arg1->unknown_0_ - var21, arg1, sizeof(arg1->unknown_0_), 0);
     }
     return 1;
 }

@@ -7,7 +7,7 @@ extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
 extern "C" int CanRaiseTension_020881c4(unsigned char*);
 extern "C" int func_0208810c(unsigned char*);
-extern "C" void func_02088220(void*, int);
+extern "C" void SetTension_02088220(void*, int);
 extern "C" int RaiseTension_02088208(void*, int);
 extern "C" void SetSuperHighTension_02088150(void*);
 extern "C" int func_ov024_021e8c48(void*, signed char);
@@ -81,7 +81,7 @@ extern "C" ARM void* ApplyTensionEffect_ov024_021dc93c(Struct_ov024_021dc93c_2* 
       AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_,var8,var3);
       func_ov000_0215af54(arg0->unknown_10_,arg2,0);
      }else{
-      func_02088220(var0->currentStats_, var7);
+      SetTension_02088220(var0->currentStats_, var7);
      }
     }
    }

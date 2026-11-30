@@ -17,7 +17,7 @@ extern "C" const char* GetLocalizedPath_ov031_02223478(const char* path);
 extern "C" void* LoadFile_ov031_0223b61c(const char* path, unsigned int* outLength, int alignAndDir);
 
 struct Struct_ov031_02290cc8_2 { unsigned char unknown_0_; signed char unknown_1_; unsigned char unknown_2_; int unknown_4_; };
-extern Struct_ov031_02290cc8_2 data_ov031_02290cc8;
+extern Struct_ov031_02290cc8_2 gSetupMethodPage_ov031_02290cc8;
 
 // USA: func_ov031_0223336c
 extern "C" ARM void func_ov031_0223336c(void) {
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_0223336c(void) {
 
     const char* var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
     void* var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
-    data_ov031_02290cc8.unknown_4_ = (int)var2;
+    gSetupMethodPage_ov031_02290cc8.unknown_4_ = (int)var2;
 
     volatile unsigned short* var3 = (volatile unsigned short*)0x4001008;
     volatile unsigned short* var4 = (volatile unsigned short*)0x400000a;

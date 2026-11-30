@@ -15,7 +15,7 @@ struct Struct_02082828 {
     unsigned char unknown_16_;
     unsigned char unknown_17_;
 };
-struct Struct_020827c4 {
+struct Appearance_020827c4 {
     unsigned char unknown_0_[0x1c];
 };
 struct Struct_02082828_2;
@@ -50,7 +50,7 @@ struct PartyMemberData_02082828_4 {
     unsigned char heldItems_454_[16];
     unsigned char unknown_464_[27];
     unsigned char unknown_47f_[9];
-    Struct_020827c4 unknown_488_;
+    Appearance_020827c4 unknown_488_;
     unsigned char unknown_4a4_[0xc0];
     unsigned short unknown_564_;
     unsigned short unknown_566_;
@@ -85,7 +85,7 @@ struct PartyMemberData_02082828_4 {
 };
 extern "C" void InitModifiableCombatStats_020891cc(void*);
 extern "C" void func_02082cdc(Struct_02082cdc*);
-extern "C" void func_020827c4(Struct_020827c4*);
+extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 extern "C" void func_02082d38(Struct_02082828*, Struct_02082828*);
 extern "C" void func_02083508(Struct_02082828_2*);
 extern "C" void GetMACAddress_020c99ac(void*);
@@ -124,7 +124,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memset(memberData->unknown_934_, 100, 22);
     InitModifiableCombatStats_020891cc(memberData->unknown_94_);
     for (int i = 0; i < 13; i++) func_02082cdc(&memberData->unknown_850_[i]);
-    func_020827c4(&memberData->unknown_488_);
+    InitAppearance_020827c4(&memberData->unknown_488_);
     memset(memberData->unknown_4a4_, -1, 192);
     memberData->unknown_91c_[0].unknown_0_0_ = 0;
     memberData->unknown_0_[0].unknown_0_0_ = memberData->unknown_91c_[0].unknown_0_0_;

@@ -19,7 +19,7 @@ extern "C" void func_ov031_0221d060(int);
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 extern "C" short func_ov031_0221df48(void*);
 extern "C" void func_ov031_0221c4ac(int);
-extern "C" unsigned short func_ov031_0221e5f8(unsigned short);
+extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
 extern "C" void func_ov031_0221dfd4(int, void*, const void*, short*, short*, signed char*);
 extern "C" int func_ov031_0221e354(void*, int, const char*, int);
 extern "C" void func_ov031_0221e028(void*, int, int, int, signed char, signed char, const void*);
@@ -46,7 +46,7 @@ extern "C" THUMB int func_ov031_0221dcbc(int arg0, const void* arg1, int arg2) {
         return -1;
     }
     var2->unknown_0_ = 0;
-    var2->unknown_2_ = func_ov031_0221e5f8(var0.unknown_4_);
+    var2->unknown_2_ = SwapBytes16_ov031_0221e5f8(var0.unknown_4_);
     var0.unknown_4_ += 4;
     func_ov031_0221dfd4(0, var3, var2, &var0.unknown_4_, &var0.unknown_2_, &var0.unknown_0_);
     var0.unknown_2_ |= 0x10;

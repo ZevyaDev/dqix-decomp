@@ -40,7 +40,7 @@ struct Struct_020130b0;
 extern "C" void* func_0205ec34();
 extern "C" int* func_0202ae18();
 extern "C" void* GetFieldItemSpots_0208e0a8();
-extern "C" int func_0208e824(void*, char*);
+extern "C" int HasFieldItemSpots_0208e824(void*, char*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" Struct_020130b0* func_0201e844(void*, int, int);
@@ -63,7 +63,7 @@ extern "C" ARM void func_0201647c(Zone3D* arg0) {
     Struct_0201647c_2* var4 = (Struct_0201647c_2*)GetFieldItemSpots_0208e0a8();
     LootableContainerManager::Container* var5 = var1->pContainerList_;
     bool var6 = false;
-    if (func_0208e824(var4, arg0->pUnknownStruct_8_->mapShortName_)) var6 = true;
+    if (HasFieldItemSpots_0208e824(var4, arg0->pUnknownStruct_8_->mapShortName_)) var6 = true;
     int var7 = 0;
     for (; var5; var5 = var5->pNext) {
         if (var5->containerType == 0 || var5->containerType == 4) var7++;

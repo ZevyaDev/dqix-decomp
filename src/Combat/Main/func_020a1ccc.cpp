@@ -18,7 +18,7 @@ extern Mutex data_01ffd34c;
 extern struct OverlayMetadata data_01ffd394[35];
 
 struct Struct_020e8f20 {
-    int unknown_0_;
+    int slot_0_;
     int unknown_4_;
 };
 extern struct Struct_020e8f20 data_020e8f20[];
@@ -39,7 +39,7 @@ extern "C" ARM int func_020a1ccc(unsigned int arg0) {
 #else
     signed char* var3 = ((__typeof__(&data_01ffd364))0x01FFD364) + var2 * 6;
 #endif
-    int var4 = var1[arg0].unknown_0_;
+    int var4 = var1[arg0].slot_0_;
     var3[var4] = arg0 | 0x40;
     if (data_01ffd344) {
         UnlockMutex(&data_01ffd34c);
@@ -58,7 +58,7 @@ extern "C" ARM int func_020a1ccc(unsigned int arg0) {
     if (data_01ffd344) {
         LockMutex(&data_01ffd34c);
     }
-    int var5 = var1[arg0].unknown_0_;
+    int var5 = var1[arg0].slot_0_;
     var3[var5] = -1;
     if (data_01ffd344) {
         UnlockMutex(&data_01ffd34c);

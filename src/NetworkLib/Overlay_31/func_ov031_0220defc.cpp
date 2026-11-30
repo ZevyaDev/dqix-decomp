@@ -15,7 +15,7 @@ struct Struct_ov031_0220defc_2 {
 };
 extern Struct_ov031_0220defc_2* gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" int func_ov031_0220d984(int, int, int, int);
+extern "C" int ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 extern "C" void InvalidateDataCacheRange(const void*, unsigned int);
 extern "C" void func_ov031_0220ec5c(int, unsigned short);
 extern "C" void func_ov031_0220d9c8(short, short, int, int, int);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
     case 0:
         if (gAccessPointConnection_ov031_0224e53c->unknown_2260_ == 5) {
             SetAccessPointConnectionState_ov031_0220da1c(6);
-            func_ov031_0220d984(0, 0, 0, 0x704);
+            ReportAccessPointRequestResult_ov031_0220d984(0, 0, 0, 0x704);
         }
         switch (gAccessPointConnection_ov031_0224e53c->unknown_2260_) {
         case 6:
@@ -81,12 +81,12 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
             return;
         case 8:
             SetAccessPointConnectionState_ov031_0220da1c(12);
-            func_ov031_0220d984(1, 0, 0, 0x753);
+            ReportAccessPointRequestResult_ov031_0220d984(1, 0, 0, 0x753);
             return;
         case 3:
         default:
             SetAccessPointConnectionState_ov031_0220da1c(11);
-            func_ov031_0220d984(7, 0, 0, 0x75c);
+            ReportAccessPointRequestResult_ov031_0220d984(7, 0, 0, 0x75c);
             return;
         }
         break;
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
     case 4:
     default:
         SetAccessPointConnectionState_ov031_0220da1c(11);
-        func_ov031_0220d984(7, 0, 0, 0x76d);
+        ReportAccessPointRequestResult_ov031_0220d984(7, 0, 0, 0x76d);
         return;
     }
 }

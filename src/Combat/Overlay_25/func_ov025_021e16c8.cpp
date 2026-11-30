@@ -16,11 +16,11 @@ extern "C" void func_ov025_021e169c(unsigned char*, int);
 extern "C" unsigned char GetCombatantCell_020493a4(unsigned char*);
 extern "C" unsigned int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" unsigned int GetCombatantReservedCell_020493ec(unsigned char*);
-extern "C" void func_020493b8(unsigned char*, unsigned char);
+extern "C" void SetCombatantDestinationCell_020493b8(unsigned char*, unsigned char);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 extern "C" int func_ov025_021e1540(int);
-extern "C" void func_ov000_0216f82c(Struct_ov025_021e16c8_7*, const int*);
+extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e16c8_7*, const int*);
 extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
 extern "C" void func_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
 extern "C" void func_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov025_021e16c8(Struct_ov025_021e16c8_3* arg0, Struct_ov
         if (var9 == 255) var9 = GetCombatantCell_020493a4((unsigned char*)arg1->unknown_8_);
     } else {
         int var10 = func_ov025_021e1540(arg1->unknown_0_);
-        func_ov000_0216f82c(&var6, &var10);
+        GetAdjacentCells_ov000_0216f82c(&var6, &var10);
         var4 = var6;
         func_ov025_021e1ff4(&var4, 6, arg2, arg0->unknown_8_, arg1->unknown_8_, arg5, arg6);
     }
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov025_021e16c8(Struct_ov025_021e16c8_3* arg0, Struct_ov
         }
     }
     if (var26 >= 81) var26 = GetCombatantCell_020493a4((unsigned char*)arg0->unknown_8_);
-    func_020493b8((unsigned char*)arg0->unknown_8_, var26);
+    SetCombatantDestinationCell_020493b8((unsigned char*)arg0->unknown_8_, var26);
     if (var26 < 81) inline_ov025_021e120c_2(arg2, var26, arg0->unknown_1_);
     if (var7) {
         unsigned int var29 = func_ov025_021e161c(var26, var9, var0, var12);

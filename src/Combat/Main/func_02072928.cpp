@@ -25,28 +25,28 @@ struct Struct_0201f040_3;
 extern int data_020f0cc8;
 
 struct Struct_02108db0_4 {
-    unsigned char unknown_0_;
+    unsigned char skippedStringCount_0_;
     char unknown_1_;
-    unsigned short unknown_2_;
-    void* unknown_4_;
-    void* unknown_8_;
-    int unknown_c_;
-    void* unknown_10_;
+    unsigned short idFilterCount_2_;
+    void* pDestination_4_;
+    void* pIdFilter_8_;
+    int allocator_c_;
+    void* pStringList_10_;
 };
 extern struct Struct_02108db0_4 data_02108db0;
 
-// USA: func_02072928
-extern "C" ARM void func_02072928(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, void* arg4, unsigned char arg5) {
-    data_02108db0.unknown_10_ = arg0;
-    data_02108db0.unknown_c_ = 0;
-    data_02108db0.unknown_8_ = &arg3;
-    data_02108db0.unknown_2_ = 1;
-    data_02108db0.unknown_4_ = arg4;
-    data_02108db0.unknown_0_ = arg5;
+// USA: LoadStringById_02072928
+extern "C" ARM void LoadStringById_02072928(void* stringList, struct Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount) {
+    data_02108db0.pStringList_10_ = stringList;
+    data_02108db0.allocator_c_ = 0;
+    data_02108db0.pIdFilter_8_ = &stringId;
+    data_02108db0.idFilterCount_2_ = 1;
+    data_02108db0.pDestination_4_ = destination;
+    data_02108db0.skippedStringCount_0_ = skippedStringCount;
 
-    struct Struct_0201f040 var0;
-    ((Script*)&var0)->Initialize();
-    ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0cc8);
-    ((Script*)((struct Struct_0201f040_2*)&var0))->Load(arg1, arg2);
-    ((Script*)((struct Struct_0201f040_3*)&var0))->Execute();
+    struct Struct_0201f040 script;
+    ((Script*)&script)->Initialize();
+    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0cc8);
+    ((Script*)((struct Struct_0201f040_2*)&script))->Load(scriptData, scriptSize);
+    ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
 }

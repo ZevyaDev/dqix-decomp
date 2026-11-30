@@ -13,7 +13,7 @@ extern Struct_ov031_0220d330* gAccessPointConnection_ov031_0224e53c;
 extern "C" int ResetWirelessDriver_020d5004(int);
 extern "C" void func_ov031_0220e7b0(void);
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" void func_ov031_0220d984(int, int, int, int);
+extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 
 // USA: func_ov031_0220db6c
 extern "C" ARM void func_ov031_0220db6c(void) {
@@ -22,5 +22,5 @@ extern "C" ARM void func_ov031_0220db6c(void) {
     var0->unknown_226b_ = 1;
     if (ResetWirelessDriver_020d5004((int)func_ov031_0220e7b0) == 2) return;
     SetAccessPointConnectionState_ov031_0220da1c(11);
-    func_ov031_0220d984(7, 0, 0, 0x610);
+    ReportAccessPointRequestResult_ov031_0220d984(7, 0, 0, 0x610);
 }

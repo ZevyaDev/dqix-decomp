@@ -55,7 +55,7 @@ union Struct_02065990_7 {
 
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimationList_0205a330;
-extern "C" void func_0206b104(void* arg0);
+extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void ResetMessageWindow_02043204(char*);
 struct Struct_02065758;
 extern "C" int func_02065758(Struct_02065758*, int);
@@ -92,8 +92,8 @@ int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_02065418(int arg0);
 extern "C" void func_020652d0(char* arg0, int arg1, int arg2, int arg3);
 extern "C" unsigned char* GetResources_0200fb8c(int*);
-struct Struct_02065990_2;
-extern "C" void func_0208bf28(Struct_02065990_2*, int, unsigned char);
+struct QuestDisplay_02065990_2;
+extern "C" void ReloadQuestDisplay_0208bf28(QuestDisplay_02065990_2*, int, unsigned char);
 extern "C" unsigned char* GetQuestManager_02094d6c();
 struct QuestManager_02065990_3;
 extern "C" int GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
@@ -134,7 +134,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
     if (REGION_FLAG(unknown_0_3_, unknown_19d1_) != 0) {
         arg0->unknown_1958_ = *(signed char*)(var0 + REGION_VALUE(0x1786, 0x1958)) - var9;
         if (*(signed char*)(var0 + REGION_VALUE(0x1786, 0x1958)) >= 0) return;
-        func_0206b104(var0);
+        ReleaseMessageTextGlyphs_0206b104(var0);
         ResetMessageWindow_02043204((char*)var0);
         return;
     }
@@ -484,7 +484,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 if (var37 != 0) {
 #endif
                     *(unsigned short*)(var37 + 0xda) = *(unsigned short*)(var37 + 0xda) | 0x40;
-                    func_0208bf28((Struct_02065990_2*)(arg0->unknown_8c_), *(short*)(var0 + REGION_VALUE(0x1776, 0x1948)), 0);
+                    ReloadQuestDisplay_0208bf28((QuestDisplay_02065990_2*)(arg0->unknown_8c_), *(short*)(var0 + REGION_VALUE(0x1776, 0x1948)), 0);
                     *&arg0->unknown_195b_ |= 1;
                     unsigned char* var38 = GetQuestManager_02094d6c();
                     int var39 = GetQuestIdByNumber_020965ac((QuestManager_02065990_3*)var38, (unsigned char)*(short*)(var0 + REGION_VALUE(0x1776, 0x1948)));

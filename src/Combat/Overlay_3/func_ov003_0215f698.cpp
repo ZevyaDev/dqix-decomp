@@ -35,7 +35,7 @@ struct Struct_ov003_0215f698_2 {
 };
 
 extern "C" void* func_0202ae18(void);
-extern "C" int func_0202bae4(void* arg0);
+extern "C" int GetFoundHostCount_0202bae4(void* wireless);
 extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(void* arg0, char* arg1, int arg2);
@@ -54,7 +54,7 @@ struct Struct_ov003_0215f698 {
 
 extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698* arg0, short* arg1) {
     void* var0 = func_0202ae18();
-    int var1 = func_0202bae4(var0);
+    int var1 = GetFoundHostCount_0202bae4(var0);
 
     struct Struct_ov003_0215f698* var2 = arg0;
     for (short var3 = 0; var3 < 10; var3++) {
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698* arg0, shor
 #else
 extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698_2* arg0, short* arg1) {
     void* var9 = func_0202ae18();
-    int var10 = func_0202bae4(var9);
+    int var10 = GetFoundHostCount_0202bae4(var9);
 
     struct Struct_ov003_0215f698_2* var11 = arg0;
     for (short var12 = 0; var12 < 10; var12++) {

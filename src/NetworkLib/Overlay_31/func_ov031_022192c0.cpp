@@ -87,7 +87,7 @@ extern "C" int func_ov031_02218710(Struct_ov031_022192c0_3* arg0, char* arg1);
 #define data_ov031_0224a170 data_ov031_0224ad70
 #define data_ov031_0224a198 data_ov031_0224ad98
 #endif
-extern Struct_ov031_0224e60c_3 data_ov031_0224e60c;
+extern Struct_ov031_0224e60c_3 gConnectionTest_ov031_0224e60c;
 extern Struct_ov031_0224e624 data_ov031_0224e624;
 extern Struct_ov031_0224e640 data_ov031_0224e640;
 extern const char* data_ov031_0224a010;
@@ -115,7 +115,7 @@ extern char data_ov031_0224a1a0[];
 extern char data_ov031_0224a1ac[];
 extern char data_ov031_0224a1b8[];
 
-#define G data_ov031_0224e60c
+#define G gConnectionTest_ov031_0224e60c
 
 #define FAIL(code)                          \
     {                                       \

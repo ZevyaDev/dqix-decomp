@@ -168,7 +168,7 @@ extern "C" ARM void func_ov017_021a86d0(Struct_ov017_021a86d0* arg0, void* arg1)
             if (var9 < 0) {
                 var9 += 0x6488;
             }
-            func_02040af0((NPC_0203dce4*)var5, var9);
+            SetNPCFacing_02040af0((NPC_0203dce4*)var5, var9);
         }
         FontLoader_0208cb08* var10 = GetFontLoader_02094a00();
         RequestSingleFontLoad_02094b30(var10, 0x205, 0);

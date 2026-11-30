@@ -2,7 +2,7 @@
 #include "Resource/ActionDataTables.h"
 
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" int func_ov000_02163690(int arg0);
+extern "C" int IsAttackAction_ov000_02163690(int actionId);
 
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 
@@ -13,7 +13,7 @@ extern "C" ARM int func_ov000_021627fc(void* arg0) {
         return 0;
     }
     int var1 = *(unsigned short*)var0;
-    if (func_ov000_02163690(var1)) {
+    if (IsAttackAction_ov000_02163690(var1)) {
         var1 = 1;
     }
     ActionTables_02108e10* var2 = GetActionTables_020797dc();

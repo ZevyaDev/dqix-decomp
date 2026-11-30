@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 #include "Util/Random.h"
 
-struct Struct_02088418;
+struct ModifiableCombatStats_02088418;
 
 struct Struct_ov000_0215704c {
     char unknown_0_[0x22];
@@ -45,9 +45,9 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
 extern "C" float func_ov000_0215641c(struct Random* arg0, int arg1);
 int NextRandomMax(struct Random* random, int maximum);
-extern "C" int func_02088418(struct Struct_02088418* arg0, int arg1, int arg2);
+extern "C" int CanBecomeInactive_02088418(struct ModifiableCombatStats_02088418* stats, int cause, int actionId);
 extern "C" int func_0208824c(unsigned char* arg0);
-extern "C" int func_020883ac(unsigned char* arg0);
+extern "C" int CanBeConfused_020883ac(unsigned char* stats);
 
 static inline int inline_ov000_02156cc4_2(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
@@ -81,11 +81,11 @@ extern "C" ARM int func_ov000_0215704c(struct Random* arg0, int arg1) {
         var5 *= var3->unknown_138_->unknown_53_ / 100.0f;
         if (var5 > NextRandomMax(arg0, 100)) {
             struct Struct_ov000_02182aa0 var6 = data_ov000_02182aa0;
-            var6.unknown_0_[0].unknown_3_ = func_02088418((struct Struct_02088418*)var3->unknown_138_, 10, 0);
+            var6.unknown_0_[0].unknown_3_ = CanBecomeInactive_02088418((struct ModifiableCombatStats_02088418*)var3->unknown_138_, 10, 0);
             var6.unknown_0_[1].unknown_1_ = var3->unknown_138_->unknown_4e_;
             var6.unknown_0_[1].unknown_3_ = func_0208824c((unsigned char*)var3->unknown_138_);
             var6.unknown_0_[2].unknown_1_ = var3->unknown_138_->unknown_4a_;
-            var6.unknown_0_[2].unknown_3_ = func_020883ac((unsigned char*)var3->unknown_138_);
+            var6.unknown_0_[2].unknown_3_ = CanBeConfused_020883ac((unsigned char*)var3->unknown_138_);
             int var7 = NextRandomMax(arg0, 100);
             for (int var8 = 0; var8 < 3; var8++) {
                 if (var6.unknown_0_[var8].unknown_0_ > var7) {

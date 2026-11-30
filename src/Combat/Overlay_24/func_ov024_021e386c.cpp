@@ -5,7 +5,7 @@
 
 struct Struct_ov024_021dd828;
 struct ActionRunner_ov024_021e2bd0;
-extern "C" int func_020883ac(unsigned char* arg0);
+extern "C" int CanBeConfused_020883ac(unsigned char* stats);
 extern "C" int func_ov024_021e9320(struct Struct_ov024_021dd828* arg0, int arg1, int arg2);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetConfusion_020883cc(unsigned char* stats);
@@ -49,7 +49,7 @@ extern "C" ARM unsigned long long func_ov024_021e386c(struct Struct_ov024_021e38
     GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
     if (!var0) return 0;
     if (inline_ov000_0215a908_5(var0)->unknown_4a_ == 0) return 0;
-    if (!func_020883ac((unsigned char*)inline_ov000_0215a908_5(var0))) return 0;
+    if (!CanBeConfused_020883ac((unsigned char*)inline_ov000_0215a908_5(var0))) return 0;
     int var1 = NextRandomMax((struct Random*)arg0->unknown_10_, 100);
     float var2 = 100.0f;
     if (!arg0->unknown_c_->unknown_1c_7_) {

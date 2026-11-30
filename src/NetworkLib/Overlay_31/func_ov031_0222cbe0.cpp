@@ -13,7 +13,7 @@ extern "C" void ShowPageTitle_ov031_02223998(int);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" void ShowStepIndicator_ov031_02223518(int);
 extern "C" int OpenScreenTextLayer_ov031_0223c560(int, int);
-extern "C" int func_ov031_0223be44(int, int);
+extern "C" int CreateSpriteOAMEntry_ov031_0223be44(int, int);
 extern "C" void func_ov031_0222d3b0(void);
 extern "C" void func_ov031_0222d2bc(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov031_0222cbe0(void) {
 	ShowStepIndicator_ov031_02223518(2);
 	int var4 = OpenScreenTextLayer_ov031_0223c560(0, 0);
 	*(int*)gTextEntryPage_ov031_02290c94 = var4;
-	int var5 = func_ov031_0223be44(0, 0x3e);
+	int var5 = CreateSpriteOAMEntry_ov031_0223be44(0, 0x3e);
 	*(int*)((char*)gTextEntryPage_ov031_02290c94 + 4) = var5;
 	Struct_ov031_0222cbe0* var6 = *(Struct_ov031_0222cbe0**)((char*)gTextEntryPage_ov031_02290c94 + 4);
 	var6->unknown_5_2_ = 3;

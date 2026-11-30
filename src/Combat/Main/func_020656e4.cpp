@@ -19,7 +19,7 @@ ARM int MessageWindow_02021b84::func_020656e4(int arg0) {
     if (var0 == NULL) return 0;
 
     int var1 = 1;
-    func_02040af0(var0,
+    SetNPCFacing_02040af0(var0,
         unknown_1844_);
 
     if (func_020409e0(var0) ==

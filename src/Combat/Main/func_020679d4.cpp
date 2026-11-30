@@ -9,7 +9,7 @@ enum { Enum_020679d4_88 = 0x58, Enum_020679d4_144 = 0x90, Enum_020679d4_6605 = 0
 
 struct SoundEffectManager_02108760;
 
-extern "C" void func_0206b104(void* arg0);
+extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 #if defined(jpn)
 extern "C" void func_0206cbe8(void*, unsigned short, unsigned short*);
 #else
@@ -34,7 +34,7 @@ extern "C" ARM void func_020679d4(char* arg0, int arg1) {
 #endif
     switch (arg1) {
     case 0:
-        func_0206b104(arg0);
+        ReleaseMessageTextGlyphs_0206b104(arg0);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
 #if defined(jpn)
         func_0206cbe8(arg0, 0xff16, arg0->unknown_24_);
@@ -59,7 +59,7 @@ extern "C" ARM void func_020679d4(char* arg0, int arg1) {
 #else
         *(int*)(arg0 + Enum_020679d4_2388) = 1;
 #endif
-        func_0206b104(arg0);
+        ReleaseMessageTextGlyphs_0206b104(arg0);
 #if defined(jpn)
         func_0206cbe8(arg0, 0xff17, arg0->unknown_24_);
 #else

@@ -18,7 +18,7 @@ extern "C" void func_ov031_02227468(void);
 extern int data_ov031_0224b608;
 
 struct Struct_ov031_02250c0c {
-	unsigned char unknown_0_;
+	unsigned char language_0_;
 	unsigned char unknown_1_;
 	char unknown_2_[4 - 2];
 	void* unknown_4_;

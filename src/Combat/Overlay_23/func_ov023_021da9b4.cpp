@@ -28,10 +28,10 @@ extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
 
-extern "C" ARM void func_ov023_021da9b4(Struct_ov009_021842a0* arg0) {
+extern "C" ARM void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0) {
     GameState* var0 = GameState::GetInstance();
     if (arg0->unknown_7d8_ != NULL) {
-        signed char var1 = arg0->unknown_c58_;
+        signed char var1 = arg0->step_c58_;
         if (var1 >= 1 && var1 <= 8) {
             short var2 = (short)(((var1 - 1) << 4) + 0x2b);
             ((OBJSpriteSet::List*)(arg0->unknown_7e0_))->SetSpriteOBJIndex(0, 0x78);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov023_021da9b4(Struct_ov009_021842a0* arg0) {
         }
     }
     if (arg0->unknown_7e4_ == NULL) return;
-    TextWindow_0205d0e0* var5 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->unknown_1f8_[1], 1);
+    TextWindow_0205d0e0* var5 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->windowManagers_1f8_[1], 1);
     if (var5 == NULL) return;
     if (!IsTextWindowOpen_0204c7e0((unsigned char*)var5)) return;
     short var6 = (short)(var5->tileX_ac_ << 3);

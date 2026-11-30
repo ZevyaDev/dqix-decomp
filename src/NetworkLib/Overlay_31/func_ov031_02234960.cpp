@@ -14,7 +14,7 @@ extern "C" void GetUserSettings_020c99c8(void* buffer);
 extern "C" void func_020ca390(int a, void* buf, unsigned int size);
 extern "C" int Memcpy16Bit_020ca3b8(int dst, int src, int size);
 extern "C" void func_ov031_02223614(void* arg0, int arg1);
-extern "C" void func_ov031_02222b0c(int);
+extern "C" void ShowWaitIndicator_ov031_02222b0c(int);
 extern "C" void func_ov031_02237448(void* arg0);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_022348cc(void) {
 	unsigned short var1 = *(unsigned short*)&var0[0x30];
 	Memcpy16Bit_020ca3b8((int)&var0[0x1a], (int)&var0[0], var1 * 2);
 	func_ov031_02223614(&var0[0], 0x28);
-	func_ov031_02222b0c(0);
+	ShowWaitIndicator_ov031_02222b0c(0);
 	func_ov031_02237448((void*)func_ov031_02234cac);
 	PlayWifiSetupSoundEffect_ov031_02236878(0xb);
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02234a08);

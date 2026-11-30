@@ -70,7 +70,7 @@ extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_020545b8*, SafeAll
 extern "C" int func_ov017_021925e0();
 extern "C" void* func_ov017_021a11b4(Struct_ov017_0218f064_6*);
 extern "C" void func_02054464(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
-extern "C" void func_02037d10(Struct_ov017_0218f064_5*);
+extern "C" void InitPartyMember_02037d10(Struct_ov017_0218f064_5*);
 extern "C" void func_02048104(Struct_02048104*);
 extern "C" void func_02054664(Struct_02054664*);
 extern "C" int func_ov017_02192548();
@@ -148,7 +148,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     Struct_ov017_0218f064_5* partyMember = 0;
     if (kind == 0x800) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_720);
-        func_02037d10(partyMember);
+        InitPartyMember_02037d10(partyMember);
     } else if (kind == 0x200) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_720);
         func_02048104((Struct_02048104*)partyMember);

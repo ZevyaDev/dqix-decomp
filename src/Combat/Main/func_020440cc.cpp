@@ -10,7 +10,7 @@ struct SoundEffectManager_02108760;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void* GetNPCManager_0203cf4c();
 extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
-extern "C" void func_0206b104(MessageWindow_02021b84*);
+extern "C" void ReleaseMessageTextGlyphs_0206b104(MessageWindow_02021b84*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void func_0208beb4(unsigned char*);
 extern "C" void CloseMessageWindow_02043124(MessageWindow_02021b84*);
@@ -53,7 +53,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
         if (unknown_19be_) return 0;
         if (func_020656d0() == 0xff02) {
             NPC_0203dce4* var3 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), unknown_1838_);
-            if (var3) func_02040af0(var3, unknown_183c_);
+            if (var3) SetNPCFacing_02040af0(var3, unknown_183c_);
         }
         return 1;
     case 1:
@@ -63,7 +63,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
         unknown_40_ = 0;
         unknown_44_ = 0;
         unknown_912_ = 0;
-        func_0206b104(this);
+        ReleaseMessageTextGlyphs_0206b104(this);
 #if defined(jpn)
         func_0206cba0(this);
         unknown_9a0_ = 5;

@@ -2,17 +2,17 @@
 #include "Resource/CharacterCreationUI.h"
 
 
-extern "C" void func_ov009_02188c2c(Struct_ov009_021842a0* arg0);
-extern "C" void func_ov009_02188d9c(Struct_ov009_021842a0* arg0);
-extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
-extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
-extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
+extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
+extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
+extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 #if defined(jpn)
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 #endif
-extern "C" void func_0202ee38(char* arg0, int arg1, int arg2);
+extern "C" void EaseCameraEyeTo_0202ee38(char* camera, int destination, int stepDivisor);
 extern "C" void func_0202ee58(char* arg0, int arg1, int arg2);
 
 #if defined(jpn)
@@ -33,32 +33,32 @@ extern const Vector3fix data_ov009_0218aa10;
 extern const Vector3fix data_ov009_0218aa1c;
 
 // USA: func_ov009_02186c00
-extern "C" ARM void func_ov009_02186c00(Struct_ov009_021842a0* arg0)
+extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* arg0)
 {
-    if (arg0->unknown_c59_ == 0)
+    if (arg0->subStep_c59_ == 0)
     {
-        func_ov009_02188c2c(arg0);
+        ConfigureStepCursor_ov009_02188c2c(arg0);
         func_ov009_02188d9c(arg0);
-        func_ov009_02188e70(arg0, arg0->unknown_da8_[arg0->unknown_da3_]);
+        SetCursorRectToItem_ov009_02188e70(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
         Vector3fix var0 = data_ov009_0218a9f8;
         Vector3fix var1 = data_ov009_0218aa04;
-        func_0202ee38((char*)arg0->unknown_924_, (int)&var0, 0x1e000);
-        func_0202ee58((char*)arg0->unknown_924_, (int)&var1, 0x1e000);
-        arg0->unknown_804_ = 0x1eb;
-        arg0->unknown_d9c_ = (arg0->unknown_d9c_ | 8) & ~1;
-        arg0->unknown_c59_++;
+        EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var0, 0x1e000);
+        func_0202ee58((char*)arg0->camera_924_, (int)&var1, 0x1e000);
+        arg0->targetFacing_804_ = 0x1eb;
+        arg0->flags_d9c_ = (arg0->flags_d9c_ | 8) & ~1;
+        arg0->subStep_c59_++;
     }
-    else if (arg0->unknown_c59_ == 1)
+    else if (arg0->subStep_c59_ == 1)
     {
-        if (arg0->unknown_d9c_ & 0x80)
+        if (arg0->flags_d9c_ & 0x80)
             return;
-        func_ov009_02188944(arg0, arg0->unknown_da8_[arg0->unknown_da3_]);
-        arg0->unknown_c59_++;
+        func_ov009_02188944(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
+        arg0->subStep_c59_++;
     }
-    else if (arg0->unknown_c59_ == 2)
+    else if (arg0->subStep_c59_ == 2)
     {
-        if (!(arg0->unknown_d9c_ & 1) && !(arg0->unknown_d9c_ & 8))
-            arg0->unknown_d9c_ |= 1;
+        if (!(arg0->flags_d9c_ & 1) && !(arg0->flags_d9c_ & 8))
+            arg0->flags_d9c_ |= 1;
         int var2 = func_ov009_02188ee8(arg0);
         int var3 = 0;
         if (var2 == -2)
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov009_02186c00(Struct_ov009_021842a0* arg0)
         else if (var2 >= 101 && var2 <= 108)
         {
             int var4 = var2 - 100;
-            if (var4 <= arg0->unknown_da0_[arg0->unknown_da3_] && var4 != arg0->unknown_c58_)
+            if (var4 <= arg0->furthestSteps_da0_[arg0->gender_da3_] && var4 != arg0->step_c58_)
             {
                 SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var4);
                 var3 = 1;
@@ -84,8 +84,8 @@ extern "C" ARM void func_ov009_02186c00(Struct_ov009_021842a0* arg0)
         {
             Vector3fix var5 = data_ov009_0218aa10;
             Vector3fix var6 = data_ov009_0218aa1c;
-            func_0202ee38((char*)arg0->unknown_924_, (int)&var5, 0x1e000);
-            func_0202ee58((char*)arg0->unknown_924_, (int)&var6, 0x1e000);
+            EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var5, 0x1e000);
+            func_0202ee58((char*)arg0->camera_924_, (int)&var6, 0x1e000);
         }
     }
 }

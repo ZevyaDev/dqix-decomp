@@ -14,54 +14,54 @@ enum Enum_ov023_021da274 {
     Enum_ov023_021da274_255 = 0xff
 };
 
-extern "C" ARM void func_ov023_021da274(Struct_ov009_021842a0* arg0) {
-    if (arg0->unknown_d9c_ & 0x1000) {
-        ((BGLayer*)((BGLayer_0204b010*)&arg0->unknown_158_[0]))->PrepareIndexBuffer((void*)(NULL));
-        int var0 = arg0->unknown_c58_;
+extern "C" ARM void func_ov023_021da274(CompanionCreationMenu_ov009_021842a0* arg0) {
+    if (arg0->flags_d9c_ & 0x1000) {
+        ((BGLayer*)((BGLayer_0204b010*)&arg0->bgLayers_158_[0]))->PrepareIndexBuffer((void*)(NULL));
+        int var0 = arg0->step_c58_;
         if (var0 >= 1 && var0 <= 8) {
             short var1 = (short)((var0 - 1) * 2);
             short var2 = var1 + 5;
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[0]))->BlitSpriteByIndex(0, 0, var1, 15, var2, 10, 2, 0xffff);
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[0]))->BlitSpriteByIndex(0, 0, var1, 15, var2, 10, 2, 0xffff);
         }
-        ((BGLayer*)(&arg0->unknown_158_[0]))->CleanIndexBufferCache((const void*)(NULL));
+        ((BGLayer*)(&arg0->bgLayers_158_[0]))->CleanIndexBufferCache((const void*)(NULL));
     }
-    if (arg0->unknown_d9c_ & 0x2000) {
-        ((BGLayer*)((BGLayer_0204b010*)&arg0->unknown_158_[3]))->PrepareIndexBuffer((void*)(NULL));
-        int var3 = arg0->unknown_c58_;
+    if (arg0->flags_d9c_ & 0x2000) {
+        ((BGLayer*)((BGLayer_0204b010*)&arg0->bgLayers_158_[3]))->PrepareIndexBuffer((void*)(NULL));
+        int var3 = arg0->step_c58_;
         if (var3 == 1) {
             unsigned int var4 = 0;
             short var5, var6;
-            if (arg0->unknown_da3_ == Enum_ov023_021da274_0) {
+            if (arg0->gender_da3_ == Enum_ov023_021da274_0) {
                 var5 = 7;
                 var6 = 5;
-            } else if (arg0->unknown_da3_ == Enum_ov023_021da274_1) {
+            } else if (arg0->gender_da3_ == Enum_ov023_021da274_1) {
                 var4 = 1;
                 var5 = 7;
                 var6 = 11;
             }
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(var4, 0, 0, var5, var6, 18, 6, 0xffff);
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(var4, 0, 0, var5, var6, 18, 6, 0xffff);
         } else if (var3 == 2) {
-            unsigned int var7 = ((unsigned char*)((int)arg0 + (int)offsetof(Struct_ov009_021842a0, unknown_da4_)))[arg0->unknown_da3_];
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(var7, 0, 0, (short)(var7 * 5 + 4), 5, 4, 9, 0xffff);
+            unsigned int var7 = ((unsigned char*)((int)arg0 + (int)offsetof(CompanionCreationMenu_ov009_021842a0, bodyTypes_da4_)))[arg0->gender_da3_];
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(var7, 0, 0, (short)(var7 * 5 + 4), 5, 4, 9, 0xffff);
         } else if (var3 == 5) {
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(0, 0, 0, 4, 5, 24, 9, 0xffff);
-            int var8 = ((unsigned char*)((int)arg0 + (int)offsetof(Struct_ov009_021842a0, unknown_da6_)))[arg0->unknown_da3_];
-            ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_158_[3]))->SetPaletteInRegion((short)(var8 % 5 * 5 + 4), (short)((var8 / 5 + 1) * 5), 4, 4, 2);
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(0, 0, 0, 4, 5, 24, 9, 0xffff);
+            int var8 = ((unsigned char*)((int)arg0 + (int)offsetof(CompanionCreationMenu_ov009_021842a0, faces_da6_)))[arg0->gender_da3_];
+            ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[3]))->SetPaletteInRegion((short)(var8 % 5 * 5 + 4), (short)((var8 / 5 + 1) * 5), 4, 4, 2);
         } else if (var3 == 3) {
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(0, 0, 0, 4, 5, 24, 9, 0xffff);
-            Enum_ov023_021da274 var9 = (Enum_ov023_021da274)arg0->unknown_da3_;
-            int var10 = ((unsigned char*)((int)arg0 + (int)offsetof(Struct_ov009_021842a0, unknown_dac_)))[var9];
-            ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_158_[3]))->SetPaletteInRegion((short)(var10 % 5 * 5 + 4), (short)((var10 / 5 + 1) * 5), 4, 4, 2);
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(0, 0, 0, 4, 5, 24, 9, 0xffff);
+            Enum_ov023_021da274 var9 = (Enum_ov023_021da274)arg0->gender_da3_;
+            int var10 = ((unsigned char*)((int)arg0 + (int)offsetof(CompanionCreationMenu_ov009_021842a0, hairstyles_dac_)))[var9];
+            ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[3]))->SetPaletteInRegion((short)(var10 % 5 * 5 + 4), (short)((var10 / 5 + 1) * 5), 4, 4, 2);
         } else if (var3 == 8) {
-            if (arg0->unknown_d9c_ & 0x400000) {
-                ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(3, 0, 0, 0, 14, 32, 10, 0xffff);
+            if (arg0->flags_d9c_ & 0x400000) {
+                ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(3, 0, 0, 0, 14, 32, 10, 0xffff);
             } else {
                 if (arg0->unknown_d8e_ != arg0->unknown_d8d_) {
-                    ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[2]))->BlitSpriteByIndex((unsigned char)arg0->unknown_d8d_, 0, 0, 0, 0, 32, 24, 0xffff);
+                    ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[2]))->BlitSpriteByIndex((unsigned char)arg0->unknown_d8d_, 0, 0, 0, 0, 32, 24, 0xffff);
                 }
                 arg0->unknown_d8e_ = arg0->unknown_d8d_;
-                ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_158_[2]))->SetPaletteInRegion(2, 7, 28, 12, 1);
-                if (arg0->unknown_bec_.unknown_c_ != 1) {
+                ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[2]))->SetPaletteInRegion(2, 7, 28, 12, 1);
+                if (arg0->keyCursor_bec_.unknown_c_ != 1) {
                     short var11 = arg0->unknown1_d8c_ / 11;
                     short var12 = arg0->unknown1_d8c_ % 11;
                     short var13 = var12 * 2 + 3;
@@ -74,23 +74,23 @@ extern "C" ARM void func_ov023_021da274(Struct_ov009_021842a0* arg0) {
                         if (var15) {
                             short var16 = 3;
                             if (var11 == 5) var16 = 4;
-                            ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_158_[2]))->SetPaletteInRegion(var13, var14, var16, 2, 0);
+                            ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[2]))->SetPaletteInRegion(var13, var14, var16, 2, 0);
                         }
                     } else {
-                        ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_158_[2]))->SetPaletteInRegion(var13, var14, 2, 2, 0);
+                        ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[2]))->SetPaletteInRegion(var13, var14, 2, 2, 0);
                     }
                 }
             }
-            ((BGLayer*)(&arg0->unknown_158_[2]))->CleanIndexBufferCache((const void*)(NULL));
+            ((BGLayer*)(&arg0->bgLayers_158_[2]))->CleanIndexBufferCache((const void*)(NULL));
         } else if (var3 == 9) {
             unsigned int var17 = 0;
             if (arg0->unknown_d95_ == 0) var17 = 1;
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(var17, 0, 0, 0, 14, 32, 10, 0xffff);
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_158_[3]))->BlitSpriteByIndex(2, 0, 0, 24, 9, 8, 7, 0xffff);
-            ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_158_[2]))->SetPaletteInRegion(2, 7, 28, 12, 1);
-            ((BGLayer*)(&arg0->unknown_158_[2]))->CleanIndexBufferCache((const void*)(NULL));
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(var17, 0, 0, 0, 14, 32, 10, 0xffff);
+            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(2, 0, 0, 24, 9, 8, 7, 0xffff);
+            ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[2]))->SetPaletteInRegion(2, 7, 28, 12, 1);
+            ((BGLayer*)(&arg0->bgLayers_158_[2]))->CleanIndexBufferCache((const void*)(NULL));
         }
-        ((BGLayer*)(&arg0->unknown_158_[3]))->CleanIndexBufferCache((const void*)(NULL));
+        ((BGLayer*)(&arg0->bgLayers_158_[3]))->CleanIndexBufferCache((const void*)(NULL));
     }
 }
 #else

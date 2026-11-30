@@ -13,32 +13,32 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[R(0x94, 0x9c)];
     char unknown_9c_[0x64];
     char unknown_100_[R(0x293, 0x28b)];
-    unsigned char unknown_38b_;
+    unsigned char quantity_38b_;
     char unknown_38c_[0x7];
-    unsigned char unknown_393_;
+    unsigned char touchRepeatTimer_393_;
     char unknown_394_[0x9c];
-    unsigned char unknown_430_;
-    unsigned char unknown_431_;
+    unsigned char isQuantityRaised_430_;
+    unsigned char isQuantityLowered_431_;
 };
 
 extern "C" short func_ov023_021e2868(void* arg0);
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" unsigned short func_ov006_021599ac(void** arg0);
-extern "C" void func_ov006_02159320(Struct_ov006_02157a60* arg0);
-extern "C" void func_ov006_021593b0(Struct_ov006_02157a60* arg0);
+extern "C" void func_ov006_02159320(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void func_ov006_021593b0(KrakPotMenu_ov006_02157a60* arg0);
 
 // USA: func_ov006_02159834
-extern "C" ARM int func_ov006_02159834(Struct_ov006_02157a60* arg0) {
+extern "C" ARM int func_ov006_02159834(KrakPotMenu_ov006_02157a60* arg0) {
     int var0 = 0;
     int var1 = 0;
     int var2 = 0;
-    if (arg0->unknown_393_ < 5) {
-        arg0->unknown_393_++;
+    if (arg0->touchRepeatTimer_393_ < 5) {
+        arg0->touchRepeatTimer_393_++;
     } else {
         short var3 = func_ov023_021e2868(arg0->unknown_100_);
         if (var3 == 0x76)
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov006_02159834(Struct_ov006_02157a60* arg0) {
         if (var3 == 0x77)
             var2 = -1;
         if (var2 != 0)
-            arg0->unknown_393_ = 0;
+            arg0->touchRepeatTimer_393_ = 0;
     }
     unsigned char var4 = 0;
     short var5 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
@@ -70,14 +70,14 @@ extern "C" ARM int func_ov006_02159834(Struct_ov006_02157a60* arg0) {
             var4 = 1;
     }
     if (var4 != 0) {
-        int var7 = arg0->unknown_38b_;
-        arg0->unknown_38b_ = var4;
+        int var7 = arg0->quantity_38b_;
+        arg0->quantity_38b_ = var4;
         if (var4 == 9)
             func_ov006_02159320(arg0);
         else
             func_ov006_021593b0(arg0);
-        arg0->unknown_430_ = var7 < arg0->unknown_38b_ ? 1 : 0;
-        arg0->unknown_431_ = arg0->unknown_38b_ < var7 ? 1 : 0;
+        arg0->isQuantityRaised_430_ = var7 < arg0->quantity_38b_ ? 1 : 0;
+        arg0->isQuantityLowered_431_ = arg0->quantity_38b_ < var7 ? 1 : 0;
         return 1;
     }
     if (var2 != 0) {

@@ -6,8 +6,8 @@
 #include "Graphics/SPRSprite.h"
 
 struct Struct_02047b40_5 {
-    int unknown_0_;
-    void* unknown_4_;
+    int animationCount_0_;
+    void* pAnimationNames_4_;
 };
 
 struct Struct_02076080;
@@ -15,197 +15,197 @@ extern "C" void func_02076928(struct Struct_02076080* arg0, int arg1);
 
 extern "C" void func_02076994(void* arg0, unsigned char* arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4);
 
-struct Struct_02076080_2 {
-    int** unknown_0_;
-    int** unknown_4_;
-    int** unknown_8_;
-    int** unknown_c_;
-    unsigned short* unknown_10_;
+struct OBJSPRSprite_02076080_2 {
+    int** pPieceCharOffsets_0_;
+    int** pPieceOAMShapeSizes_4_;
+    int** pPieceXs_8_;
+    int** pPieceYs_c_;
+    unsigned short* pPieceCounts_10_;
     char unknown_14_[4];
-    int* unknown_18_;
-    void** unknown_1c_;
-    void** unknown_20_;
-    void** unknown_24_;
+    int* pFrameCounts_18_;
+    void** pFrameNextIndices_1c_;
+    void** pFrameDurations_20_;
+    void** pFrameTextureIndices_24_;
     char unknown_28_[0xc];
-    int unknown_34_;
-    int unknown_38_;
-    int unknown_3c_;
+    int vramSize_34_;
+    int vramStart_38_;
+    int paletteIndex_3c_;
     char unknown_40_[0x10];
-    int unknown_50_;
-    struct Struct_02047b40_5 unknown_54_;
-    unsigned short unknown_5c_;
-    unsigned char unknown_5e_;
-    unsigned char unknown_5f_;
+    int is256Color_50_;
+    struct Struct_02047b40_5 animationNames_54_;
+    unsigned short textureCount_5c_;
+    unsigned char isSubScreen_5e_;
+    unsigned char isLoaded_5f_;
 };
 
-// USA: func_02076080
-extern "C" ARM int func_02076080(struct Struct_02076080_2* arg0, SafeAllocator* arg1, unsigned char* arg2) {
-    int var0;
-    if (arg0->unknown_5e_ == 0) {
-        var0 = DISPCNT & 0x300010;
+// USA: LoadOBJSPRSprite_02076080
+extern "C" ARM int LoadOBJSPRSprite_02076080(struct OBJSPRSprite_02076080_2* sprite, SafeAllocator* allocator, unsigned char* fileData) {
+    int objMappingBits;
+    if (sprite->isSubScreen_5e_ == 0) {
+        objMappingBits = DISPCNT & 0x300010;
     } else {
-        var0 = DISPCNTSUB & 0x300010;
+        objMappingBits = DISPCNTSUB & 0x300010;
     }
 
-    int var1;
-    switch (var0) {
+    int boundaryShift;
+    switch (objMappingBits) {
     case 0:        return 1;
-    case 0x10:     var1 = 5; break;
-    case 0x100010: var1 = 6; break;
-    case 0x200010: var1 = 7; break;
-    case 0x300010: var1 = 8; break;
+    case 0x10:     boundaryShift = 5; break;
+    case 0x100010: boundaryShift = 6; break;
+    case 0x200010: boundaryShift = 7; break;
+    case 0x300010: boundaryShift = 8; break;
     default: return 1;
     }
 
-    int var2 = 0;
-    memcpy(&arg0->unknown_5c_, arg2, 2);
-    memcpy(&var2, arg2 + 2, 2);
-    arg2 += 4;
+    int colorFormat = 0;
+    memcpy(&sprite->textureCount_5c_, fileData, 2);
+    memcpy(&colorFormat, fileData + 2, 2);
+    fileData += 4;
 
-    switch (var2) {
-    case 3: arg0->unknown_50_ = 0; break;
-    case 4: arg0->unknown_50_ = 1; break;
+    switch (colorFormat) {
+    case 3: sprite->is256Color_50_ = 0; break;
+    case 4: sprite->is256Color_50_ = 1; break;
     default: return 1;
     }
 
-    arg0->unknown_10_ = (unsigned short*)arg1->Allocate(arg0->unknown_5c_ * 2);
-    arg0->unknown_4_  = (int**)arg1->Allocate(arg0->unknown_5c_ * 4);
-    arg0->unknown_0_  = (int**)arg1->Allocate(arg0->unknown_5c_ * 4);
-    arg0->unknown_8_  = (int**)arg1->Allocate(arg0->unknown_5c_ * 4);
-    arg0->unknown_c_  = (int**)arg1->Allocate(arg0->unknown_5c_ * 4);
+    sprite->pPieceCounts_10_ = (unsigned short*)allocator->Allocate(sprite->textureCount_5c_ * 2);
+    sprite->pPieceOAMShapeSizes_4_  = (int**)allocator->Allocate(sprite->textureCount_5c_ * 4);
+    sprite->pPieceCharOffsets_0_  = (int**)allocator->Allocate(sprite->textureCount_5c_ * 4);
+    sprite->pPieceXs_8_  = (int**)allocator->Allocate(sprite->textureCount_5c_ * 4);
+    sprite->pPieceYs_c_  = (int**)allocator->Allocate(sprite->textureCount_5c_ * 4);
 
-    unsigned int var3 = arg0->unknown_38_;
-    for (unsigned short var4 = 0; var4 < arg0->unknown_5c_; var4++) {
-        unsigned short var5, var6;
-        unsigned int var7;
-        memcpy(&var5, arg2, 2);
-        memcpy(&var6, arg2 + 2, 2);
-        memcpy(&var7, arg2 + 4, 4);
-        arg0->unknown_10_[var4] = (unsigned short)var7;
-        arg2 += 8;
+    unsigned int vramOffset = sprite->vramStart_38_;
+    for (unsigned short i = 0; i < sprite->textureCount_5c_; i++) {
+        unsigned short width, height;
+        unsigned int pieceCount;
+        memcpy(&width, fileData, 2);
+        memcpy(&height, fileData + 2, 2);
+        memcpy(&pieceCount, fileData + 4, 4);
+        sprite->pPieceCounts_10_[i] = (unsigned short)pieceCount;
+        fileData += 8;
 
-        arg0->unknown_4_[var4] = (int*)arg1->Allocate(var7 * 4);
-        arg0->unknown_0_[var4] = (int*)arg1->Allocate(var7 * 4);
-        arg0->unknown_8_[var4] = (int*)arg1->Allocate(var7 * 4);
-        arg0->unknown_c_[var4] = (int*)arg1->Allocate(var7 * 4);
+        sprite->pPieceOAMShapeSizes_4_[i] = (int*)allocator->Allocate(pieceCount * 4);
+        sprite->pPieceCharOffsets_0_[i] = (int*)allocator->Allocate(pieceCount * 4);
+        sprite->pPieceXs_8_[i] = (int*)allocator->Allocate(pieceCount * 4);
+        sprite->pPieceYs_c_[i] = (int*)allocator->Allocate(pieceCount * 4);
 
-        for (int var8 = 0; var8 < var7; var8++) {
-            unsigned short var9, var10, var11, var12;
-            memcpy(&var9, arg2, 2);
-            memcpy(&var10, arg2 + 2, 2);
-            memcpy(&var11, arg2 + 4, 2);
-            memcpy(&var12, arg2 + 6, 2);
-            unsigned int var13 = 8u << var11;
-            unsigned int var14 = 8u << var12;
+        for (int j = 0; j < pieceCount; j++) {
+            unsigned short pieceX, pieceY, widthShift, heightShift;
+            memcpy(&pieceX, fileData, 2);
+            memcpy(&pieceY, fileData + 2, 2);
+            memcpy(&widthShift, fileData + 4, 2);
+            memcpy(&heightShift, fileData + 6, 2);
+            unsigned int pieceWidth = 8u << widthShift;
+            unsigned int pieceHeight = 8u << heightShift;
 
-            arg0->unknown_8_[var4][var8] = var9;
-            arg2 += 8;
-            arg0->unknown_c_[var4][var8] = var10;
+            sprite->pPieceXs_8_[i][j] = pieceX;
+            fileData += 8;
+            sprite->pPieceYs_c_[i][j] = pieceY;
 
-            int* var15 = arg0->unknown_4_[var4];
-            if (var13 == 8 && var14 == 8) {
-                var15[var8] = 0;
-            } else if (var13 == 0x10 && var14 == 0x10) {
-                var15[var8] = 0x40000000;
-            } else if (var13 == 0x20 && var14 == 0x20) {
-                var15[var8] = 0x80000000;
-            } else if (var13 == 0x40 && var14 == 0x40) {
-                var15[var8] = 0xc0000000;
-            } else if (var13 == 0x10 && var14 == 8) {
-                var15[var8] = 0x4000;
-            } else if (var13 == 0x20 && var14 == 8) {
-                var15[var8] = 0x40004000;
-            } else if (var13 == 0x20 && var14 == 0x10) {
-                var15[var8] = 0x80004000;
-            } else if (var13 == 0x40 && var14 == 0x20) {
-                var15[var8] = 0xc0004000;
-            } else if (var13 == 8 && var14 == 0x10) {
-                var15[var8] = 0x8000;
-            } else if (var13 == 8 && var14 == 0x20) {
-                var15[var8] = 0x40008000;
-            } else if (var13 == 0x10 && var14 == 0x20) {
-                var15[var8] = 0x80008000;
-            } else if (var13 == 0x20 && var14 == 0x40) {
-                var15[var8] = 0xc0008000;
+            int* oamShapeSizes = sprite->pPieceOAMShapeSizes_4_[i];
+            if (pieceWidth == 8 && pieceHeight == 8) {
+                oamShapeSizes[j] = 0;
+            } else if (pieceWidth == 0x10 && pieceHeight == 0x10) {
+                oamShapeSizes[j] = 0x40000000;
+            } else if (pieceWidth == 0x20 && pieceHeight == 0x20) {
+                oamShapeSizes[j] = 0x80000000;
+            } else if (pieceWidth == 0x40 && pieceHeight == 0x40) {
+                oamShapeSizes[j] = 0xc0000000;
+            } else if (pieceWidth == 0x10 && pieceHeight == 8) {
+                oamShapeSizes[j] = 0x4000;
+            } else if (pieceWidth == 0x20 && pieceHeight == 8) {
+                oamShapeSizes[j] = 0x40004000;
+            } else if (pieceWidth == 0x20 && pieceHeight == 0x10) {
+                oamShapeSizes[j] = 0x80004000;
+            } else if (pieceWidth == 0x40 && pieceHeight == 0x20) {
+                oamShapeSizes[j] = 0xc0004000;
+            } else if (pieceWidth == 8 && pieceHeight == 0x10) {
+                oamShapeSizes[j] = 0x8000;
+            } else if (pieceWidth == 8 && pieceHeight == 0x20) {
+                oamShapeSizes[j] = 0x40008000;
+            } else if (pieceWidth == 0x10 && pieceHeight == 0x20) {
+                oamShapeSizes[j] = 0x80008000;
+            } else if (pieceWidth == 0x20 && pieceHeight == 0x40) {
+                oamShapeSizes[j] = 0xc0008000;
             }
 
-            unsigned int var16 = var13 * var14;
-            unsigned int var17;
-            if (var2 == 3) {
-                var17 = var16 >> 1;
+            unsigned int pixelCount = pieceWidth * pieceHeight;
+            unsigned int byteCount;
+            if (colorFormat == 3) {
+                byteCount = pixelCount >> 1;
             } else {
-                var17 = var16;
+                byteCount = pixelCount;
             }
-            arg0->unknown_0_[var4][var8] = var3 >> var1;
-            func_02076994(arg0, arg2, arg0->unknown_0_[var4][var8] << var1, var13, var14);
-            arg2 += var17;
-            var3 += (var17 + ((1 << var1) - 1)) & ~((1 << var1) - 1);
+            sprite->pPieceCharOffsets_0_[i][j] = vramOffset >> boundaryShift;
+            func_02076994(sprite, fileData, sprite->pPieceCharOffsets_0_[i][j] << boundaryShift, pieceWidth, pieceHeight);
+            fileData += byteCount;
+            vramOffset += (byteCount + ((1 << boundaryShift) - 1)) & ~((1 << boundaryShift) - 1);
         }
     }
 
-    arg0->unknown_34_ = var3 - arg0->unknown_38_;
+    sprite->vramSize_34_ = vramOffset - sprite->vramStart_38_;
 
-    unsigned int var18;
-    memcpy(&var18, arg2, 4);
-    arg2 += 4;
+    unsigned int colorCount;
+    memcpy(&colorCount, fileData, 4);
+    fileData += 4;
 
-    if (var18 <= 0x10) {
-        int var19 = arg0->unknown_3c_ << 5;
-        if (arg0->unknown_5e_ == 0) {
-            LoadToMainObjStandardPalette(arg2, var19, 0x20);
+    if (colorCount <= 0x10) {
+        int paletteOffset = sprite->paletteIndex_3c_ << 5;
+        if (sprite->isSubScreen_5e_ == 0) {
+            LoadToMainObjStandardPalette(fileData, paletteOffset, 0x20);
         } else {
-            LoadToSubObjStandardPalette(arg2, var19, 0x20);
+            LoadToSubObjStandardPalette(fileData, paletteOffset, 0x20);
         }
-    } else if (var18 <= 0x100) {
-        int var20 = arg0->unknown_3c_ << 9;
-        if (arg0->unknown_5e_ == 0) {
-            LoadToMainObjStandardPalette(arg2, var20, 0x200);
+    } else if (colorCount <= 0x100) {
+        int paletteOffset = sprite->paletteIndex_3c_ << 9;
+        if (sprite->isSubScreen_5e_ == 0) {
+            LoadToMainObjStandardPalette(fileData, paletteOffset, 0x200);
         } else {
-            LoadToSubObjStandardPalette(arg2, var20, 0x200);
+            LoadToSubObjStandardPalette(fileData, paletteOffset, 0x200);
         }
     } else {
-        if (arg0->unknown_5e_ == 0) {
-            LoadToMainObjStandardPalette(arg2, 0, var18);
+        if (sprite->isSubScreen_5e_ == 0) {
+            LoadToMainObjStandardPalette(fileData, 0, colorCount);
         } else {
-            LoadToSubObjStandardPalette(arg2, 0, var18);
+            LoadToSubObjStandardPalette(fileData, 0, colorCount);
         }
     }
 
-    arg2 += var18 * 2;
-    memcpy(&arg0->unknown_54_.unknown_0_, arg2 + 0x1e, 4);
-    arg2 += 0x22;
-    ((SPRSprite::Names*)(&arg0->unknown_54_))->Allocate(arg0->unknown_54_.unknown_0_, (SafeAllocator*)(arg1));
+    fileData += colorCount * 2;
+    memcpy(&sprite->animationNames_54_.animationCount_0_, fileData + 0x1e, 4);
+    fileData += 0x22;
+    ((SPRSprite::Names*)(&sprite->animationNames_54_))->Allocate(sprite->animationNames_54_.animationCount_0_, (SafeAllocator*)(allocator));
 
-    int var21 = arg0->unknown_54_.unknown_0_;
-    if (arg0->unknown_54_.unknown_0_ > 0) {
-        for (int var22 = 0; var22 < var21; var22++) {
-            memcpy((char*)arg0->unknown_54_.unknown_4_ + var22 * 0x1e, arg2, 0x1e);
-            arg2 += 0x1e;
+    int animationCount = sprite->animationNames_54_.animationCount_0_;
+    if (sprite->animationNames_54_.animationCount_0_ > 0) {
+        for (int i = 0; i < animationCount; i++) {
+            memcpy((char*)sprite->animationNames_54_.pAnimationNames_4_ + i * 0x1e, fileData, 0x1e);
+            fileData += 0x1e;
         }
 
-        int var23 = var21 * 4;
-        arg0->unknown_18_ = (int*)arg1->Allocate(var23);
-        arg0->unknown_1c_ = (void**)arg1->Allocate(var23);
-        arg0->unknown_20_ = (void**)arg1->Allocate(var23);
-        arg0->unknown_24_ = (void**)arg1->Allocate(var23);
+        int arraySize = animationCount * 4;
+        sprite->pFrameCounts_18_ = (int*)allocator->Allocate(arraySize);
+        sprite->pFrameNextIndices_1c_ = (void**)allocator->Allocate(arraySize);
+        sprite->pFrameDurations_20_ = (void**)allocator->Allocate(arraySize);
+        sprite->pFrameTextureIndices_24_ = (void**)allocator->Allocate(arraySize);
 
-        for (int var24 = 0; var24 < var21; var24++) {
-            memcpy(&arg0->unknown_18_[var24], arg2, 4);
-            arg2 += 4;
-            int var25 = arg0->unknown_18_[var24] * 4;
-            arg0->unknown_1c_[var24] = arg1->Allocate(var25);
-            arg0->unknown_20_[var24] = arg1->Allocate(var25);
-            arg0->unknown_24_[var24] = arg1->Allocate(var25);
-            memcpy(arg0->unknown_1c_[var24], arg2, var25);
-            arg2 += var25;
-            memcpy(arg0->unknown_20_[var24], arg2, var25);
-            arg2 += var25;
-            memcpy(arg0->unknown_24_[var24], arg2, var25);
-            arg2 += var25;
+        for (int i = 0; i < animationCount; i++) {
+            memcpy(&sprite->pFrameCounts_18_[i], fileData, 4);
+            fileData += 4;
+            int frameArraySize = sprite->pFrameCounts_18_[i] * 4;
+            sprite->pFrameNextIndices_1c_[i] = allocator->Allocate(frameArraySize);
+            sprite->pFrameDurations_20_[i] = allocator->Allocate(frameArraySize);
+            sprite->pFrameTextureIndices_24_[i] = allocator->Allocate(frameArraySize);
+            memcpy(sprite->pFrameNextIndices_1c_[i], fileData, frameArraySize);
+            fileData += frameArraySize;
+            memcpy(sprite->pFrameDurations_20_[i], fileData, frameArraySize);
+            fileData += frameArraySize;
+            memcpy(sprite->pFrameTextureIndices_24_[i], fileData, frameArraySize);
+            fileData += frameArraySize;
         }
     }
 
-    arg0->unknown_5f_ = 1;
-    func_02076928((struct Struct_02076080*)arg0, 1);
+    sprite->isLoaded_5f_ = 1;
+    func_02076928((struct Struct_02076080*)sprite, 1);
     return 0;
 }

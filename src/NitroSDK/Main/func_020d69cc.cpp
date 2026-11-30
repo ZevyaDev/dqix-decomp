@@ -11,24 +11,24 @@ extern "C" int SendWirelessCommand_020d40bc(int, int, void*, int, int, int, int)
 extern char data_02114d80;
 
 
-// USA: func_020d69cc
-extern "C" ARM int func_020d69cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned char arg5) {
-    int var0 = CheckWirelessState_020d424c(2, 7, 9);
-    if (var0 != 0) {
-        return var0;
+// USA: SetWirelessHostInfo_020d69cc
+extern "C" ARM int SetWirelessHostInfo_020d69cc(int callback, int hostInfo, int hostInfoSize, int gameId, unsigned short sessionId, unsigned char hostFlags) {
+    int result = CheckWirelessState_020d424c(2, 7, 9);
+    if (result != 0) {
+        return result;
     }
-    if (arg1 == 0) {
+    if (hostInfo == 0) {
         return 6;
     }
-    if ((unsigned int)arg2 > 0x70) {
+    if ((unsigned int)hostInfoSize > 0x70) {
         return 6;
     }
-    Memcpy16Bit_020ca3b8(arg1, &data_02114d80, arg2);
-    CleanCacheRange(&data_02114d80, arg2);
-    SetWirelessCommandCallback_020d404c(0x18, arg0);
-    var0 = SendWirelessCommand_020d40bc(0x18, 5, &data_02114d80, arg2, arg3, arg4, arg5);
-    if (var0 == 0) {
-        var0 = 2;
+    Memcpy16Bit_020ca3b8(hostInfo, &data_02114d80, hostInfoSize);
+    CleanCacheRange(&data_02114d80, hostInfoSize);
+    SetWirelessCommandCallback_020d404c(0x18, callback);
+    result = SendWirelessCommand_020d40bc(0x18, 5, &data_02114d80, hostInfoSize, gameId, sessionId, hostFlags);
+    if (result == 0) {
+        result = 2;
     }
-    return var0;
+    return result;
 }

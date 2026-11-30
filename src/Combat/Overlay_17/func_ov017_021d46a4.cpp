@@ -10,7 +10,7 @@ struct Struct_02076cc4;
 struct Struct_02010604;
 struct Struct_020795e8;
 struct Struct_020795e8_2;
-struct Struct_02073ec4_2 { char unknown_0_[4]; };
+struct FieldEncounterGroupList_02073ec4_2 { char unknown_0_[4]; };
 struct Struct_0206ef40 {
     unsigned short unknown_0_;
     unsigned short unknown_2_0_ : 2;
@@ -20,7 +20,7 @@ struct Struct_0206ef40 {
 #else
     char unknown1_4_[0x60 - 4];
 #endif
-    Struct_02073ec4_2 unknown_60_;
+    FieldEncounterGroupList_02073ec4_2 unknown_60_;
     char unknown_64_[0x304 - 0x64];
     char unknown_304_[4];
 };
@@ -59,7 +59,7 @@ extern "C" int IsNodeInQueue_02046b38(Queue_02046b38*, QueueNode_02046b38_2*);
 extern "C" Struct_02072adc* FindMonsterModelTemplate_ov017_021a2738(void*, int);
 extern "C" void func_02072adc(Struct_02072adc*, Struct_02072adc*);
 extern "C" int GetGroundHeight_02018fbc(Struct_0208fa8c*, Vector3i*);
-extern "C" Struct_0209be84_2* func_0209be84(Struct_02073ec4_2*, unsigned int, int);
+extern "C" Struct_0209be84_2* func_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void func_02076cc4(Struct_02076cc4*, int);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);

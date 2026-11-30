@@ -12,7 +12,7 @@ struct Struct_ov006_02156e54_2 {
     char unknown_0_[0x70];
 };
 
-extern "C" void func_02076080(Struct_ov006_02156e54_2* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
+extern "C" void LoadOBJSPRSprite_02076080(Struct_ov006_02156e54_2* sprite, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 
 struct Struct_ov006_02156e54 {
     Struct_ov006_02156e54_2 unknown_0_;
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov006_02156fdc(Struct_ov006_02154614* arg0) {
                 var0->GetLoadedFileByID(var1->unknown_70_, &var3, &var4);
                 if (var3 != 0) {
                     arg0->unknown_a84_[var2].Reset();
-                    func_02076080(&var1->unknown_0_, &arg0->unknown_a84_[var2], var3, var4);
+                    LoadOBJSPRSprite_02076080(&var1->unknown_0_, &arg0->unknown_a84_[var2], var3, var4);
                 }
                 var0->RemoveTask(var1->unknown_70_);
                 var1->unknown_70_ = -1;

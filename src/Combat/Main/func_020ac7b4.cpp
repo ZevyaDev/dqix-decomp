@@ -11,7 +11,7 @@ enum { Enum_020ac7b4_23752 = 0x5cc8, Enum_020ac7b4_25472 = 0x6380 };
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, int length, int isAsync);
 extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
-extern "C" void func_02075acc(int arg0, void* arg1, int arg2, int arg3);
+extern "C" void WriteSaveMemory_02075acc(int offset, void* source, int length, int isAsync);
 struct Struct_02011544;
 extern "C" void func_02011544(Struct_02011544* arg0);
 
@@ -34,6 +34,6 @@ extern "C" ARM int func_020ac7b4(int arg0) {
     memset(&var2, 0, 0x60);
     memcpy(&var2, (char*)var0 + Enum_020ac7b4_25472, 0x54);
     var2.unknown_0_ = ComputeCRC32_01ff85b8((char*)&var2 + 4, 0x5c);
-    func_02075acc(arg0 ? 0x8024 : 0x24, &var2, 0x60, 0);
+    WriteSaveMemory_02075acc(arg0 ? 0x8024 : 0x24, &var2, 0x60, 0);
     return 1;
 }

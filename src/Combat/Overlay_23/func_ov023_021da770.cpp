@@ -5,12 +5,12 @@
 #include "Resource/CharacterCreationUI.h"
 #include "Graphics/SpriteAffineTransform.h"
 
-extern "C" void func_ov023_021dab5c(Struct_ov009_021842a0*, int, int, int, int);
+extern "C" void func_ov023_021dab5c(CompanionCreationMenu_ov009_021842a0*, int, int, int, int);
 
-extern "C" ARM void func_ov023_021da770(Struct_ov009_021842a0* arg0) {
-    if (!(arg0->unknown_d9c_ & 0x1000000)) {
-        if ((arg0->unknown_c58_ != 9 || arg0->unknown_c59_ < 1) && arg0->unknown_c58_ != 11 &&
-            !(arg0->unknown_d9c_ & 0x400000)) {
+extern "C" ARM void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0) {
+    if (!(arg0->flags_d9c_ & 0x1000000)) {
+        if ((arg0->step_c58_ != 9 || arg0->subStep_c59_ < 1) && arg0->step_c58_ != 11 &&
+            !(arg0->flags_d9c_ & 0x400000)) {
             fix32_t* var0 = arg0->unknown_7e8_[7].position_14_;
             var0[0] = 0xe000;
             var0[1] = 0xa9000;
@@ -34,14 +34,14 @@ extern "C" ARM void func_ov023_021da770(Struct_ov009_021842a0* arg0) {
         }
     }
     for (int var1 = 0; var1 < 8; ++var1) {
-        if (var1 > arg0->unknown_da0_[arg0->unknown_da3_] - 1) break;
+        if (var1 > arg0->furthestSteps_da0_[arg0->gender_da3_] - 1) break;
         int var2 = (var1 * 16 + 0x78) << 12;
-        if (arg0->unknown_c58_ == 9) {
-            if (arg0->unknown_c59_ >= 1 && arg0->unknown_c59_ != 0xff)
+        if (arg0->step_c58_ == 9) {
+            if (arg0->subStep_c59_ >= 1 && arg0->subStep_c59_ != 0xff)
                 arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 11;
-        } else if (arg0->unknown_c58_ == 11) {
+        } else if (arg0->step_c58_ == 11) {
             arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 11;
-        } else if (var1 == arg0->unknown_c58_ - 1) {
+        } else if (var1 == arg0->step_c58_ - 1) {
             arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 9;
         } else {
             arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 10;
@@ -51,28 +51,28 @@ extern "C" ARM void func_ov023_021da770(Struct_ov009_021842a0* arg0) {
         var3[1] = 0x8000;
         ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[var1 + 11]));
     }
-    if (arg0->unknown_d94_ == 1) return;
+    if (arg0->loadState_d94_ == 1) return;
     int var4 = -1;
     bool var5 = false;
-    switch (arg0->unknown_c58_) {
+    switch (arg0->step_c58_) {
     case 2: case 3: case 4: case 5: case 6: case 7:
         var4 = 20;
-        if (arg0->unknown_c58_ == 2) var4 = 19;
+        if (arg0->step_c58_ == 2) var4 = 19;
     case 1: case 8:
         var5 = true;
         break;
     }
     if (var4 >= 0) {
-        short var6 = arg0->unknown_c54_;
-        short var7 = arg0->unknown_c56_;
+        short var6 = arg0->pickX_c54_;
+        short var7 = arg0->pickY_c56_;
         fix32_t* var8 = arg0->unknown_7e8_[var4].position_14_;
         var8[0] = var6 << 12;
         var8[1] = var7 << 12;
         ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[var4]));
     }
-    if (!var5 || (arg0->unknown_d9c_ & 0x400000)) return;
-    func_ov023_021dab5c(arg0, arg0->unknown_c4c_, arg0->unknown_c4e_,
-                      arg0->unknown_c50_, arg0->unknown_c52_);
+    if (!var5 || (arg0->flags_d9c_ & 0x400000)) return;
+    func_ov023_021dab5c(arg0, arg0->cursorX_c4c_, arg0->cursorY_c4e_,
+                      arg0->cursorWidth_c50_, arg0->cursorHeight_c52_);
 }
 #else
 extern "C" void func_ov023_021dab5c(void*, int, int, int, int);

@@ -8,13 +8,13 @@ extern char data_020f1088;
 extern char data_020f109e;
 extern Script::OpcodeLookupEntry data_020f1048[];
 
-struct Struct_02108efc_4 {
-    void* unknown_0_;
+struct PresetScriptContext_02108efc_4 {
+    void* pPresetTable_0_;
     int unknown_4_;
     int unknown_8_;
-    void* unknown_c_;
+    void* pAllocator_c_;
 };
-extern struct Struct_02108efc_4 data_02108efc;
+extern struct PresetScriptContext_02108efc_4 gPresetScriptContext_02108efc;
 
 // USA: func_02089de8
 extern "C" ARM void func_02089de8(void* arg0, void* arg1, const char* arg2) {
@@ -34,10 +34,10 @@ extern "C" ARM void func_02089de8(void* arg0, void* arg1, const char* arg2) {
 #endif
     }
     if (var2 != 0) {
-        data_02108efc.unknown_0_ = arg0;
-        data_02108efc.unknown_c_ = arg1;
-        data_02108efc.unknown_8_ = 0;
-        data_02108efc.unknown_4_ = 0;
+        gPresetScriptContext_02108efc.pPresetTable_0_ = arg0;
+        gPresetScriptContext_02108efc.pAllocator_c_ = arg1;
+        gPresetScriptContext_02108efc.unknown_8_ = 0;
+        gPresetScriptContext_02108efc.unknown_4_ = 0;
         var1.Initialize();
         var1.SetOpcodeLookup(data_020f1048);
         var1.Load(var2, var0);

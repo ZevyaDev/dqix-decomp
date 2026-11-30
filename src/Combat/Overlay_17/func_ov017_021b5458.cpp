@@ -8,7 +8,7 @@
 
 extern "C" void* func_0202ae18(void);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_020a8e88(void* arg0);
+extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
 extern "C" void func_020a8fd0(void* arg0, void* arg1, void* arg2, unsigned int arg3, short* arg4, int arg5);
 extern "C" void func_ov017_021b5648(void* arg0);
 
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov017_021b5458(struct Struct_ov017_021b5458* arg0) {
                 }
             }
             var0 = arg0->unknown_8_;
-            func_020a8e88(var0->unknown_30c_);
+            ClearMonsterBattleDataOverrides_020a8e88(var0->unknown_30c_);
             func_020a8fd0(var0->unknown_30c_, arg0->unknown_8_->unknown_10_, var3, var2, var4, var5);
         }
     }

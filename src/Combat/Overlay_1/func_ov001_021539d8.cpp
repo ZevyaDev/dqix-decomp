@@ -166,7 +166,7 @@ void _ZN8Object3D8SetScaleEiii(struct Struct_ov001_021539d8_11* arg0, int arg1, 
 void _ZN8Object3D21MaybeSetBCFGAnimationEii(struct Struct_ov001_021539d8_11* arg0, int arg1, int arg2);
 void _ZN8Object3D16SetModelFromFileEP13SafeAllocatorPvjN7Model3D18TextureStagingModeE(struct Struct_ov001_021539d8_11* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3, int arg4);
 void GetZone3D_02012fe4(void);
-void func_020404c0(struct Struct_ov001_021539d8* arg0);
+void InitNPC_020404c0(struct Struct_ov001_021539d8* npc);
 void InitNPCPlacement_0206bf2c(void* placement);
 void func_0203c794(struct Struct_ov001_021539d8_12* arg0);
 char* strstr(const char* arg0, const char* arg1);
@@ -175,7 +175,7 @@ int sprintf(char* arg0, const char* arg1, ...);
 void SetNPCPlacement_02040530(struct Struct_ov001_021539d8* npc, void* placement);
 void SetNPCData_02040520(struct Struct_ov001_021539d8* npc, struct Struct_ov001_021539d8_2* npcData);
 void func_0203f02c(struct Struct_ov001_021539d8_12* arg0, char* arg1, SafeAllocator* arg2, struct Struct_ov001_021539d8_7* arg3, void* arg4, unsigned int arg5);
-void func_0203f138(struct Struct_ov001_021539d8_12* arg0, int arg1);
+void SetNPCSpriteAnimation_0203f138(struct Struct_ov001_021539d8_12* sprite, int animationIndex);
 void func_020408c8(struct Struct_ov001_021539d8* arg0, int arg1, int arg2, int arg3);
 int FindFreeNPCSlot_0203e03c(void* npcManager);
 void SetNPCByIndex_0203dd10(void* npcManager, int index, struct Struct_ov001_021539d8* npc);
@@ -194,7 +194,7 @@ static inline void inline_ov001_021539d8(struct Struct_ov001_021539d8* arg0, cha
 
 static inline void inline_ov001_021539d8_2(struct Struct_ov001_021539d8* arg0, int arg1) {
     if (arg0->unknown_14_ != 0) {
-        func_0203f138(arg0->unknown_14_, arg1);
+        SetNPCSpriteAnimation_0203f138(arg0->unknown_14_, arg1);
     }
 }
 
@@ -441,7 +441,7 @@ extern "C" ARM void func_ov001_021539d8(struct Struct_ov001_021539d8_6* arg0) {
                 var1->RemoveTask(var5->unknown_2c_);
                 break;
             }
-            func_020404c0(var19);
+            InitNPC_020404c0(var19);
             InitNPCPlacement_0206bf2c(var15);
             func_0203c794(var46);
             var20->unknown_2_ = 3;

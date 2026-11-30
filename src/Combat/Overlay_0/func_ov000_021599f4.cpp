@@ -8,7 +8,7 @@ extern "C" int func_ov000_02156038(GameObject*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" int func_ov000_021543f4(GameObject*);
 extern "C" int func_ov000_02156404(GameObject*);
-extern "C" int func_ov000_02153a8c(GameObject*);
+extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject*);
 extern "C" int func_ov000_02156b20(GameObject*);
 extern "C" int func_ov000_0215985c(GameObject*);
 extern "C" int func_ov000_02159874(GameObject*);
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
     }
     unsigned char var7[26];
     var7[0] = func_ov000_02156404(var0);
-    var7[1] = func_ov000_02153a8c(var0);
+    var7[1] = HasZeroMPCost_ov000_02153a8c(var0);
     var7[2] = func_ov000_02156b20(var0);
     var7[3] = func_ov000_0215985c(var0);
     var7[4] = func_ov000_02159874(var0);

@@ -7,11 +7,11 @@ struct Struct_ov000_0216fdf8;
 struct Struct_ov000_0216fd80;
 struct BattleAction_ov000_0215440c_2;
 struct BattleAction_ov000_0215440c;
-struct Struct_ov000_0215feb4;
+struct ActionResult_ov000_0215feb4;
 struct ActionActor_ov000_02160094;
-struct Struct_ov000_0215feb4;
+struct ActionResult_ov000_0215feb4;
 struct ActionTarget_ov000_021600f8 {
-    Struct_ov000_0215feb4* unknown_0_[3];
+    ActionResult_ov000_0215feb4* unknown_0_[3];
     short unknown_c_;
     short unknown_e_[3];
     unsigned char unknown_14_[3];
@@ -28,7 +28,7 @@ extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
 extern "C" void func_ov000_0216fd80(Struct_ov000_0216fd80*, int);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
-extern "C" Struct_ov000_0215feb4* func_ov000_0215feb4(char*, int, int);
+extern "C" ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char*, int, int);
 extern "C" void* func_ov000_0215fe2c(void*, int);
 extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
 extern "C" void func_ov025_021ed324(void*, const char*);
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
             if (var5 == 0) continue;
             for (int var6 = 0; var6 < 6; var6++) {
                 for (int var7 = 0; var7 < *((unsigned char*)var5 + 0x26 + var6); var7++) {
-                    Struct_ov000_0215feb4* var8 = func_ov000_0215feb4((char*)var5, var7, (unsigned char)var6);
+                    ActionResult_ov000_0215feb4* var8 = GetActorResult_ov000_0215feb4((char*)var5, var7, (unsigned char)var6);
                     if (var8 == 0) continue;
                     for (int var9 = 0; var9 < *((unsigned char*)var8 + 0x1f); var9++) {
                         short* var10 = (short*)func_ov000_0215fe2c(var8, var9);
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
             }
             for (int var22 = 0; var22 < 3; var22++) {
                 for (int var23 = 0; var23 < var12->unknown_18_[var22]; var23++) {
-                    Struct_ov000_0215feb4* var24 = (Struct_ov000_0215feb4*)GetTargetResult_ov000_0215fff4(var12, var23, (unsigned char)var22);
+                    ActionResult_ov000_0215feb4* var24 = (ActionResult_ov000_0215feb4*)GetTargetResult_ov000_0215fff4(var12, var23, (unsigned char)var22);
                     if (var24 == 0) continue;
                     for (int var25 = 0; var25 < *((unsigned char*)var24 + 0x1f); var25++) {
                         short* var26 = (short*)func_ov000_0215fe2c(var24, var25);

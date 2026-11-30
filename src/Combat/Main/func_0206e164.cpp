@@ -11,7 +11,7 @@ struct FlagManager_0205faf4_3 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov017_021d0924(unsigned char arg0, unsigned char arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void SendFlagManagerChange_ov017_021d0924(unsigned char changeType, unsigned char slot, unsigned short index, unsigned short value);
 
 // USA: func_0206e164
 extern "C" ARM void func_0206e164(struct FlagManager_0205faf4_3* arg0, int arg1, int arg2) {
@@ -36,5 +36,5 @@ extern "C" ARM void func_0206e164(struct FlagManager_0205faf4_3* arg0, int arg1,
     if (arg1 < 0xAE) {
         return;
     }
-    func_ov017_021d0924(7, 0, arg1, arg2);
+    SendFlagManagerChange_ov017_021d0924(7, 0, arg1, arg2);
 }

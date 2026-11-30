@@ -12,7 +12,7 @@ struct Struct_02028430_2 {
     Struct_02028430_2** unknown_c_;
 };
 struct Struct_02028430 { unsigned char unknown_0_[4]; Struct_02028430_2* unknown_4_; };
-struct Struct_020283fc;
+struct NodeGraph_020283fc;
 struct ActiveZone_020fdd44 {
     unsigned short zoneId_0_; char unknown_2_[Enum_020339c8_24 - 2];
     Struct_02028430 unknown_18_; char unknown_20_[0x34 - 0x20];
@@ -25,7 +25,7 @@ struct Struct_020339c8 : Object3D {
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" Struct_02028430_2* func_02028430(Struct_02028430*, int);
-extern "C" int func_020283fc(Struct_020283fc*, int);
+extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" Vector3fix func_02034104(void*);
 extern "C" int func_02028524(Struct_02028430*, const Vector3fix&);
 
@@ -56,7 +56,7 @@ extern "C" ARM void func_020339c8(Struct_020339c8* arg0) {
             if (Vector3fix_Distance(&var9, &var4) < var6) var7 = var2->unknown_c_[var8]->unknown_0_;
         }
         if (var7 >= 0) {
-            int var10 = func_020283fc((Struct_020283fc*)&var1->unknown_18_, var7);
+            int var10 = FindNodeGraphNodeIndex_020283fc((NodeGraph_020283fc*)&var1->unknown_18_, var7);
             if (var10 > -1) arg0->unknown_b8_ = var10;
         }
     }

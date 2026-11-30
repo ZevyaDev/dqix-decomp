@@ -15,7 +15,7 @@ struct Struct_0201099c_3;
 extern "C" void AppendText_02042058(char*, const char*);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
-extern "C" void func_ov003_02159250(void*, void*);
+extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 extern "C" void func_ov003_0215b478(void*);
 extern "C" void func_ov003_0215b8a0(void*);
 extern "C" void func_ov003_0215b5c4(void*);
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov003_02159b20(void* arg0) {
         AppendText_02042058(*(char**)(var0 + 0x7c), (const char*)var5);
 
         *(int*)(var1 + Enum_ov003_02159b20_2456) = 1;
-        func_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+        StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
 
         *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
     }

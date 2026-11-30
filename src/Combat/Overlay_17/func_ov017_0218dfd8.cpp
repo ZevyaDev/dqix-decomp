@@ -13,23 +13,23 @@ struct Struct_ov017_0218dfd8 {
     unsigned int unknown_18c_;
 };
 
-struct Struct_0201777c {
+struct PotOrBarrel_0201777c {
     char unknown_0_[0x2];
     short unknown_2_;
     char unknown_4_[0x20];
-    Vector3fix unknown_24_;
+    Vector3fix position_24_;
     char unknown_30_[0x368 - 0x30];
 };
 
-struct Struct_02017098 {
+struct Zone3D_02017098 {
 #if defined(jpn)
     char unknown_0_[0x496];
 #else
     char unknown1_0_[0x476];
 #endif
-    unsigned char unknown_476_;
+    unsigned char potOrBarrelCount_476_;
     char unknown_477_[0x1];
-    Struct_0201777c* unknown_478_;
+    PotOrBarrel_0201777c* pPotsOrBarrels_478_;
 };
 
 struct Struct_ov017_0218dfd8_2 {
@@ -37,7 +37,7 @@ struct Struct_ov017_0218dfd8_2 {
     unsigned char unknown_1_;
     short unknown_2_;
     unsigned char unknown_4_[4];
-    Struct_0201777c* unknown_8_;
+    PotOrBarrel_0201777c* unknown_8_;
     int unknown_c_;
     short unknown_10_;
     unsigned short unknown_12_;
@@ -48,8 +48,8 @@ struct Struct_ov017_0218dfd8_3 {
     unsigned char unknown_3_;
 };
 
-extern "C" Struct_02017098* GetZone3D_02012fe4(void);
-extern "C" Struct_0201777c* func_0201777c(Struct_02017098* arg0, int arg1);
+extern "C" Zone3D_02017098* GetZone3D_02012fe4(void);
+extern "C" PotOrBarrel_0201777c* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
 extern "C" unsigned int func_02039dcc(unsigned char* arg0);
 struct Struct_ov009_0218aa28;
 extern "C" short func_ov017_021a4754(Vector3fix*, int, Vector3fix*);
@@ -66,21 +66,21 @@ extern "C" ARM int func_ov017_0218dfd8(Struct_ov017_0218dfd8* arg0) {
     }
     Vector3fix var1 = arg0->unknown_0_.position_;
     int var2 = 0;
-    Struct_02017098* var3 = GetZone3D_02012fe4();
-    Struct_0201777c* var4 = func_0201777c(var3, 0);
+    Zone3D_02017098* var3 = GetZone3D_02012fe4();
+    PotOrBarrel_0201777c* var4 = GetPotOrBarrel_0201777c(var3, 0);
     if (var4 == NULL) {
         return 0;
     }
     int var5 = arg0->unknown_0_.GetRadius() / 2 + 0x800;
     int var6 = 0x3244;
     int var7 = -1;
-    Struct_0201777c* var8 = NULL;
-    for (int var9 = 0; var9 < var3->unknown_476_; var4++, var9++) {
+    PotOrBarrel_0201777c* var8 = NULL;
+    for (int var9 = 0; var9 < var3->potOrBarrelCount_476_; var4++, var9++) {
         if (var4->unknown_2_ != 0) {
             continue;
         }
         Vector3fix var10 = var1;
-        Vector3fix var11 = var4->unknown_24_;
+        Vector3fix var11 = var4->position_24_;
         if (fix32abs(var10.y - var11.y) >= 0x1000) {
             continue;
         }

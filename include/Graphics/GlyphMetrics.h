@@ -3,7 +3,7 @@
 #include "std_library_functions.h"
 
 // Shared text layout and display mode state. The first halfword is also
-// initialized by func_02029568; the following two bytes remain unidentified.
+// initialized by InitTextMenu_02029568; the following two bytes remain unidentified.
 struct PrintSettings_020ef74c {
     unsigned short unknown_0_;
     unsigned char unknown_2_[2];

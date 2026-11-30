@@ -68,7 +68,7 @@ extern "C" GlobalFlags_02038598_4* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void* GetNoticeQueue_020936f8();
 extern "C" void func_020939dc(void*);
-extern "C" void func_02093a14(char*);
+extern "C" void ClearNoticeQueue_02093a14(char*);
 extern "C" void QueueNotice_02094030(void*, int, int, int);
 extern "C" void func_ov000_0215fb04(void*, int);
 extern "C" int func_ov017_02195550(unsigned char*);
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov000_02160620(Struct_ov000_02160620_2* arg0) {
             ClearGlobalFlags_020466f4(func_020d6c00(), 0x8020);
             void* var4 = GetNoticeQueue_020936f8();
             func_020939dc(var4);
-            func_02093a14((char*)var4);
+            ClearNoticeQueue_02093a14((char*)var4);
             QueueNotice_02094030(var4, 4, -1, 0);
             arg0->unknown_77d0_ = 1;
         }

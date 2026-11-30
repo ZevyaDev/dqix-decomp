@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020c9b10(void *arg0);
+extern "C" void GatherRandomSeed_020c9b10(void *seed);
 extern "C" void func_ov031_02209e28(void *arg0, int arg1);
 struct Mutex;
 void* LockMutex(Mutex*);
@@ -12,7 +12,7 @@ void UnlockMutex(Mutex*);
 // USA: func_ov031_02217ecc
 extern "C" ARM int func_ov031_02217ecc(char *arg0) {
 	if (*(int*)(arg0 + 0x1000 + 0x130) == 1) {
-		func_020c9b10(arg0 + 0x1800 + 0x1d4);
+		GatherRandomSeed_020c9b10(arg0 + 0x1800 + 0x1d4);
 		func_ov031_02209e28(arg0 + 0x1800 + 0x1d4, 0x20);
 	}
 	LockMutex((Mutex*)(arg0 + 0x1800 + 0x3f8));

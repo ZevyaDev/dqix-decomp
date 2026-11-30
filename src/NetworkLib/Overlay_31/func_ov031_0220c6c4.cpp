@@ -4,7 +4,7 @@
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
-extern "C" int func_ov031_0220bb24(unsigned short*, int);
+extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short*, int);
 extern "C" void func_ov031_0220bd64(unsigned short*, unsigned short*, int, int);
 extern "C" void func_ov031_0220c450(unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void func_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_0220c6c4(unsigned short* arg0, unsigned short* ar
     var8 = var7 + arg3;
     var9 = var8 + arg3;
     var4 = var9 + arg3;
-    var2 = func_ov031_0220bb24(arg4, arg3);
+    var2 = GetSignificantWordCount_ov031_0220bb24(arg4, arg3);
     var1[var2] = 1;
     func_ov031_0220c450(var5, var1, arg4, arg3, var6);
     func_ov031_0220be38(var7, var1, var5, arg3);

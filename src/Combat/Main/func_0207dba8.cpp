@@ -12,7 +12,7 @@ struct LocalWireless_0202b2f0;
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void func_0207dcf0(int arg0);
+extern "C" void StartJoinedBattle_0207dcf0(int monsterId);
 extern "C" void func_ov017_021c9c64(int arg0, int arg1);
 
 struct Struct_0207d798 {
@@ -64,7 +64,7 @@ extern "C" ARM void func_0207dba8(struct Struct_0207d798* arg0) {
             if (var11->unknown_0_ == 0) continue;
             if (var13[var10] != var6) continue;
             var13[var10] = (signed char)var5;
-            func_0207dcf0(var11->unknown_0_);
+            StartJoinedBattle_0207dcf0(var11->unknown_0_);
         }
     }
 }

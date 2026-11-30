@@ -16,7 +16,7 @@ extern "C" void func_0205c77c(struct Struct_0205c77c* arg0, int arg1);
 extern "C" void OpenChoiceList_0205cd28(unsigned char* choiceList);
 extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
 struct SpriteAnimationList_0205a330;
-extern "C" int func_0205cde8(unsigned char* arg0);
+extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char* choiceList);
 extern "C" int GetChoiceListEntryTouchedAgain_0205cecc(void* choiceList);
 extern "C" int GetChoiceListCursorIndex_0205cb64(void* choiceList);
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov020_0218c840(struct Struct_ov020_0218c840* arg0) {
         ((OBJSpriteSet::List*)(var2))->UpdateAll(1);
     }
 
-    if (func_0205cde8((unsigned char*)arg0 + 0xc) != 0) {
+    if (IsChoiceListFrameExpanded_0205cde8((unsigned char*)arg0 + 0xc) != 0) {
         if (arg0->unknown_4_ > 5) {
             volatile unsigned int* var3 = (volatile unsigned int*)0x4000000;
             *var3 = (*var3 & ~0x1f00) | 0x1300;

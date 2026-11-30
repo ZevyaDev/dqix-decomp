@@ -8,7 +8,7 @@ struct Struct_02082cdc_2 {
     unsigned int unknown_3_6_ : 2;
 };
 struct Struct_02082cdc { Struct_02082cdc_2 unknown_0_[3]; };
-struct Struct_020827c4 { char unknown_0_[0x1c]; };
+struct Appearance_020827c4 { char unknown_0_[0x1c]; };
 struct PattyMember_0201099c_20 {
     signed char unknown_0_0_ : 6;
     unsigned char unknown_0_6_ : 1;
@@ -35,11 +35,11 @@ struct PattyMember_0201099c_20 {
     unsigned int unknown_15c_0_ : 10;
     unsigned int unknown_15d_2_ : 10;
     unsigned int unknown_15e_4_ : 12;
-    Struct_020827c4 unknown_160_;
+    Appearance_020827c4 unknown_160_;
     unsigned char unknown_17c_[0xc0];
 };
 extern "C" void func_02082cdc(Struct_02082cdc*);
-extern "C" void func_020827c4(Struct_020827c4*);
+extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 
 // USA: InitPattyMember_02086404
 extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember) {
@@ -75,7 +75,7 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
     pattyMember->unknown_14c_[3].unknown_2_4_ = 0;
     pattyMember->unknown_15c_0_ = 0;
     pattyMember->unknown_15d_2_ = 0;
-    func_020827c4(&pattyMember->unknown_160_);
+    InitAppearance_020827c4(&pattyMember->unknown_160_);
     memset(pattyMember->unknown_17c_, -1, sizeof(pattyMember->unknown_17c_));
     pattyMember->unknown_1_5_ = 0;
     pattyMember->unknown_13f_0_ = 0;

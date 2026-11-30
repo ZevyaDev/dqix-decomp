@@ -114,7 +114,7 @@ extern "C" void func_ov017_021a18c8(Struct_ov017_021a1284*);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources*);
 extern "C" void func_0203d018(unsigned char*);
 extern "C" void func_0203de2c(Struct_0203de2c_3*);
-extern "C" void func_ov017_0218f79c(void*);
+extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void*);
 extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources*);
 extern "C" void RestageEffectResourceTextures_02058564(EffectManager_02058564_2*);
 extern "C" void SetMessageWindowTextureArena_02042b30(void*, void*);
@@ -238,7 +238,7 @@ extern "C" ARM void func_ov017_021a1284(Struct_ov017_021a1284* arg0, void* arg1)
         LoadFieldIcons_ov017_0219b624(var7);
         func_0203d018((unsigned char*)var3);
         func_0203de2c((Struct_0203de2c_3*)var3);
-        func_ov017_0218f79c(var7);
+        StageAllPartyMemberTextures_ov017_0218f79c(var7);
         StageMonsterModelTemplateTextures_ov017_021a2840(var7);
         RestageEffectResourceTextures_02058564(var4);
         SetMessageWindowTextureArena_02042b30(var8, ((Struct_ov017_021a1284_3*)var7)->unknown_87c_);

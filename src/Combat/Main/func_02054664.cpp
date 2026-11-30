@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "World/Object3D.h"
 
-extern "C" void func_02037d10(void *arg0);
+extern "C" void InitPartyMember_02037d10(void *partyMember);
 
 struct Struct_02054664 {
     unsigned short unknown_0_;
@@ -17,7 +17,7 @@ struct Struct_02054664 {
 
 // USA: func_02054664
 extern "C" ARM void func_02054664(struct Struct_02054664 *arg0) {
-    func_02037d10(arg0);
+    InitPartyMember_02037d10(arg0);
     arg0->unknown_0_ |= 0x1000;
     arg0->unknown_2d0_ = -1;
     arg0->unknown_2d1_ = -1;

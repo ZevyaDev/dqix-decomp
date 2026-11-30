@@ -105,7 +105,7 @@ unsigned char data_ov031_02291e04;
 #endif
 extern SafeAllocator data_ov031_02291e3c;
 extern const Struct_ov031_022495d4 data_ov031_022495d4;
-extern Struct_ov031_02245fb0 data_ov031_02245fb0;
+extern Struct_ov031_02245fb0 gDefaultAccessPointAddress_ov031_02245fb0;
 extern Struct_ov031_022495d4 data_ov031_02291ea8;
 extern const Struct_ov031_02245fb0 data_ov031_0224957c;
 extern int data_ov031_0224e1c8;
@@ -153,7 +153,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
                     arg0->unknown_3a8_ = GetCurrentTimestamp() + ((33514000ULL * (unsigned int)var1->unknown_7d1c_.unknown_2_) >> 6);
                 else arg0->unknown_3a8_ = GetCurrentTimestamp() + 2618281ULL;
                 Struct_ov031_02245fb0 var4 = data_ov031_0224957c;
-                func_ov031_0220f368(data_ov031_02245fb0.unknown_0_, var4.unknown_0_);
+                func_ov031_0220f368(gDefaultAccessPointAddress_ov031_02245fb0.unknown_0_, var4.unknown_0_);
                 arg0->unknown_3b0_ = GetCurrentTimestamp();
                 inline_ov031_02244ad0() = 1;
             }
@@ -330,7 +330,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
                     arg0->unknown_3a8_ = GetCurrentTimestamp() + ((33514000ULL * (unsigned int)var1->unknown_7ff0_.unknown_2_) >> 6);
                 else arg0->unknown_3a8_ = GetCurrentTimestamp() + 2618281ULL;
                 Struct_ov031_02245fb0 var4 = data_ov031_0224957c;
-                func_ov031_0220f368(data_ov031_02245fb0.unknown_0_, var4.unknown_0_);
+                func_ov031_0220f368(gDefaultAccessPointAddress_ov031_02245fb0.unknown_0_, var4.unknown_0_);
                 arg0->unknown_3b0_ = GetCurrentTimestamp();
                 initialized = 1;
             }

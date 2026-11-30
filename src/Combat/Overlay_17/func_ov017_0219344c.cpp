@@ -9,7 +9,7 @@ struct Struct_02033f2c;
 struct Struct_02033f44;
 struct Struct_02010604;
 struct Struct_02018300_3;
-struct Struct_02017098;
+struct Zone3D_02017098;
 struct Struct_ov009_0218aa28;
 
 class Struct_ov017_0219344c_2 : public Object3D {
@@ -62,7 +62,7 @@ extern "C" int func_ov017_0218dfd8(Struct_ov017_0219344c_2* arg0);
 extern "C" int GetCollidedWallTriangle_02033f44(Struct_02033f44* object);
 extern "C" int func_02039dcc(unsigned char* arg0);
 extern "C" int func_ov017_02193290(Struct_ov017_0219344c_4* arg0, Struct_ov017_0219344c_2* arg1, Vector3i* arg2, Vector3i* arg3, int* arg4, int* arg5, int arg6);
-extern "C" int func_02017d90(Struct_ov017_0219344c_3* arg0, int arg1, Struct_ov017_0219344c_5* arg2, Struct_ov017_0219344c_4 arg3, Struct_ov017_0219344c_2* arg4);
+extern "C" int GetCollisionTriangles_02017d90(Struct_ov017_0219344c_3* zone, int blockIndex, Struct_ov017_0219344c_5* packedTriangles, Struct_ov017_0219344c_4 searchBox, Struct_ov017_0219344c_2* object);
 extern "C" int func_ov017_02192b48(Struct_ov017_0219344c_5* arg0, Struct_ov017_0219344c_4* arg1, int arg2, Struct_ov017_0219344c_2* arg3, int arg4, Vector3i* arg5, Vector3i* arg6, int* arg7, int* arg8, int arg9, int* arg10, int arg11, int arg12, int arg13);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -71,7 +71,7 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int sta
 extern "C" void StopGesture_020531f0(GameObject* gameObject);
 extern "C" unsigned char* func_020177a8(unsigned char* arg0, int arg1);
 extern "C" void func_ov017_0218daa8(void* arg0, Struct_ov009_0218aa28* arg1, int arg2, int arg3, unsigned char arg4);
-extern "C" unsigned char* func_0201777c(Struct_02017098* arg0, int arg1);
+extern "C" unsigned char* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
 
 #define SETUP_PROBE()                                          \
     do {                                                       \
@@ -222,7 +222,7 @@ extern "C" ARM int func_ov017_0219344c(Struct_ov017_0219344c_2* arg0, int arg1, 
                     continue;
                 }
             }
-            int var32 = func_02017d90(var5, var31, &var0, var22, arg0);
+            int var32 = GetCollisionTriangles_02017d90(var5, var31, &var0, var22, arg0);
             if (var32 > 0) {
                 var6 += var32;
                 var14 += func_ov017_02192b48(&var0, &var22, var32, arg0, arg1, var27, &var23, &var3, &var2, var8, &var1, var10, var31, var7);
@@ -276,7 +276,7 @@ extern "C" ARM int func_ov017_0219344c(Struct_ov017_0219344c_2* arg0, int arg1, 
                 func_ov017_0218daa8(var35, (Struct_ov009_0218aa28*)var39, 0xccc, 0, 0);
             }
         } else if (var12 == 0 && var13 == 0 && var38->unknown_0_ == 5) {
-            unsigned char* var40 = func_0201777c((Struct_02017098*)var36, var38->unknown_2_);
+            unsigned char* var40 = GetPotOrBarrel_0201777c((Zone3D_02017098*)var36, var38->unknown_2_);
             if (var40 != NULL) {
                 func_ov017_0218daa8(var35, (Struct_ov009_0218aa28*)(var40 + 0x24), 0xc51, 0, 0);
             }

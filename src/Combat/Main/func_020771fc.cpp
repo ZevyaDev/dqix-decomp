@@ -41,7 +41,7 @@ struct Struct_020771fc_2 {
 };
 
 struct ActiveZone_020fdd44;
-struct Struct_0201a300_11;
+struct NodeGraph_0201a300_11;
 struct Struct_02033b68;
 struct Struct_02033f44;
 struct Struct_02033834_2;
@@ -67,7 +67,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wir
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zones, int zoneId);
-extern "C" Struct_020771fc* func_020283c0(Struct_0201a300_11* arg0, int arg1);
+extern "C" Struct_020771fc* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11* graph, int nodeId);
 extern "C" void SetMotionIfDifferent_02033b68(Struct_02033b68* object, int motion);
 extern "C" void* GetCollidedWallTriangle_02033f44(Struct_02033f44* object);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
@@ -135,9 +135,9 @@ extern "C" ARM void func_020771fc(Struct_020771fc_2* arg0) {
             int var11 = ((Object3D*)arg0)->GetField06();
             ActiveZone_020fdd44* var12 = FindActiveZone_02028bd0(var10, var11);
             if (var12 != 0) {
-                Struct_0201a300_11* var13 = (Struct_0201a300_11*)((char*)var12 + Enum_020771fc_24);
+                NodeGraph_0201a300_11* var13 = (NodeGraph_0201a300_11*)((char*)var12 + Enum_020771fc_24);
                 if (var13 != 0) {
-                    Struct_020771fc* var14 = func_020283c0(var13, arg0->unknown_164_);
+                    Struct_020771fc* var14 = FindNodeGraphNode_020283c0(var13, arg0->unknown_164_);
                     if (var14 != 0) {
                         var9.y = var14->unknown_6_ << 0xc;
                         arg0->unknown_44_ = var9;

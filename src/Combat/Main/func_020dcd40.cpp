@@ -8,7 +8,7 @@
 
 struct Struct_02086e9c;
 struct Struct_02086e50;
-struct Struct_02086a04;
+struct Party_02086a04;
 struct Struct_02087574;
 struct PattyMember_0201099c_16;
 struct Struct_020dcd40 { unsigned char unknown_0_[0x30]; };
@@ -19,7 +19,7 @@ extern "C" Struct_02086e50* func_02086e50(Struct_02086e50* arg0, int arg1);
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void* gameState, int memberIndex);
 extern "C" char* FindFreePartyMemberData_02010954(char* gameState);
 extern "C" void func_02086380(unsigned char* arg0);
-extern "C" void func_02082d6c(void* arg0, void* arg1);
+extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMember);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void func_020875c4(Struct_02087574* arg0, int arg1, int arg2);
@@ -33,7 +33,7 @@ extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16* pattyMember);
 extern "C" void SetVocation_02083ca0(unsigned char* memberData, int vocation);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
-extern "C" void func_02086a04(Struct_02086a04* arg0, int arg1);
+extern "C" void RemovePattyMember_02086a04(Party_02086a04* party, int id);
 
 // USA: func_020dcd40
 extern "C" ARM int func_020dcd40() {
@@ -67,7 +67,7 @@ extern "C" ARM int func_020dcd40() {
         }
         *(short*)((char*)var9 + 0x568) = var7;
         func_02086380((unsigned char*)var9);
-        func_02082d6c(var9, var6);
+        BuildPartyMemberData_02082d6c(var9, var6);
         CreatePartyMemberObject_ov017_0218f064(var1, var7, 0x1000, 1, 0);
         GameObject* var10 = GetCompanionByIndex_0200ff58(var2, var7);
         if (var10 == NULL) {
@@ -102,7 +102,7 @@ extern "C" ARM int func_020dcd40() {
         *(unsigned short*)(var16 + var18 * 2 + 0x16c) = var19[2];
         SetVocation_02083ca0(var16, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var6));
         RebuildFieldPartyOrder_ov017_02191108(var1, 1, 1, 1, 1);
-        func_02086a04((Struct_02086a04*)var11, var5);
+        RemovePattyMember_02086a04((Party_02086a04*)var11, var5);
         var0++;
     }
     return var0;

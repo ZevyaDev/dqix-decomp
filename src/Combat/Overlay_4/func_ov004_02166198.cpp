@@ -49,7 +49,7 @@ extern "C" void* func_0205ec34();
 extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13*, int);
-extern "C" int func_02096088(void*, int);
+extern "C" int IsQuestCompleted_02096088(void*, int);
 extern "C" void func_ov004_021660f4();
 struct Struct_ov004_0217101c_2 {
 #if defined(jpn)
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov004_02166198() {
         } else {
             switch (var13) {
             case 1:
-                if (func_02096088(var5, var9->unknown_0_0_)) var7++;
+                if (IsQuestCompleted_02096088(var5, var9->unknown_0_0_)) var7++;
                 break;
             case 2:
             case 3:
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov004_02166198() {
                 break;
 #if !defined(jpn)
             case 0:
-                if (func_02096088(var5, var9->unknown_0_0_)) var7++;
+                if (IsQuestCompleted_02096088(var5, var9->unknown_0_0_)) var7++;
                 break;
 #endif
             }
@@ -137,12 +137,12 @@ extern "C" ARM void func_ov004_02166198() {
         if (var19->unknown_1_2_) {
             if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)(var6), var19->unknown_0_0_)) {
                 var21 = true;
-                if (var17 == 1 && func_02096088(var5, var19->unknown_0_0_)) var17 = 3;
+                if (var17 == 1 && IsQuestCompleted_02096088(var5, var19->unknown_0_0_)) var17 = 3;
             }
         } else {
             switch (var17) {
             case 1:
-                if (func_02096088(var5, var19->unknown_0_0_)) { var21 = true; var17 = 3; }
+                if (IsQuestCompleted_02096088(var5, var19->unknown_0_0_)) { var21 = true; var17 = 3; }
                 break;
             case 2:
             case 3:
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov004_02166198() {
                 break;
 #if !defined(jpn)
             case 0:
-                if (func_02096088(var5, var19->unknown_0_0_)) { var21 = true; var17 = 3; }
+                if (IsQuestCompleted_02096088(var5, var19->unknown_0_0_)) { var21 = true; var17 = 3; }
                 break;
 #endif
             }

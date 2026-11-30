@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
-extern "C" ARM int func_ov031_0223be44(int arg0, int arg1);
+extern "C" ARM int CreateSpriteOAMEntry_ov031_0223be44(int isSubScreen, int spriteId);
 extern "C" ARM void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_02223b60(void);
 
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_02223a64(int arg0) {
 	unsigned char var1 = *(unsigned char*)&data_ov031_022489a4[arg0 * 4];
 	data_ov031_02250bf8 = var0;
 	var0->unknown_8_ = (signed char)arg0;
-	int var2 = func_ov031_0223be44(0, var1);
+	int var2 = CreateSpriteOAMEntry_ov031_0223be44(0, var1);
 
 	var0 = data_ov031_02250bf8;
 	var0->unknown_0_ = (Struct_ov031_02223a64*)var2;

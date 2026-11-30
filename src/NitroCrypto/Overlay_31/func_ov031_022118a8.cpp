@@ -1,39 +1,39 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_022118a8 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+struct RC4State_ov031_022118a8 {
+    unsigned char counter_0_;
+    unsigned char swapIndex_1_;
     unsigned char unknown_2_[2];
-    unsigned char unknown_4_[256];
+    unsigned char permutation_4_[256];
 };
 
-// USA: func_ov031_022118a8
-extern "C" ARM void func_ov031_022118a8(Struct_ov031_022118a8* arg0, const void* arg1, unsigned int arg2) {
-    unsigned char* var0;
-    unsigned char var1, var2;
-    int var3;
+// USA: InitRC4State_ov031_022118a8
+extern "C" ARM void InitRC4State_ov031_022118a8(RC4State_ov031_022118a8* state, const void* key, unsigned int keyLength) {
+    unsigned char* permutation;
+    unsigned char keyIndex, swapIndex;
+    int i;
 
-    if (arg2 > 16) {
-        arg2 = 16;
+    if (keyLength > 16) {
+        keyLength = 16;
     }
 
-    arg0->unknown_0_ = 0;
-    arg0->unknown_1_ = 0;
+    state->counter_0_ = 0;
+    state->swapIndex_1_ = 0;
 
-    var0 = arg0->unknown_4_;
+    permutation = state->permutation_4_;
 
-    for (var3 = 0; var3 < 256; var3++) {
-        var0[var3] = var3;
+    for (i = 0; i < 256; i++) {
+        permutation[i] = i;
     }
 
-    var1 = var2 = 0;
-    for (var3 = 0; var3 < 256; var3++) {
-        unsigned char var4 = var0[var3];
-        var2 = (((unsigned char*)arg1)[var1] + var4 + var2);
-        if (++var1 == (unsigned char)arg2) {
-            var1 = 0;
+    keyIndex = swapIndex = 0;
+    for (i = 0; i < 256; i++) {
+        unsigned char entry = permutation[i];
+        swapIndex = (((unsigned char*)key)[keyIndex] + entry + swapIndex);
+        if (++keyIndex == (unsigned char)keyLength) {
+            keyIndex = 0;
         }
-        var0[var3] = var0[var2];
-        var0[var2] = var4;
+        permutation[i] = permutation[swapIndex];
+        permutation[swapIndex] = entry;
     }
 }

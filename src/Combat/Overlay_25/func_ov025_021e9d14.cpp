@@ -68,7 +68,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" int func_ov025_021def24(void* arg0);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" void* func_ov000_0215feb4(char* arg0, int arg1, int arg2);
+extern "C" void* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
 extern "C" struct Struct_ov025_021e9d14_3* func_ov025_021dafd0(char* arg0, int arg1);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
 struct Struct_0203a48c_2;
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov025_021e9d14(void) {
     GameState* var2 = GameState::GetInstance();
     char* var3 = (char*)GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
     struct Struct_ov025_021e9d14_5* var4 = var1->unknown_10_;
-    if (func_ov000_0215feb4((char*)var4, 0, 5) != NULL) {
+    if (GetActorResult_ov000_0215feb4((char*)var4, 0, 5) != NULL) {
         return;
     }
     for (; var4 != NULL; var4 = var4->unknown_30_) {

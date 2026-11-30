@@ -7,22 +7,22 @@
 #include <globaldefs.h>
 #include <std_library_functions.h>
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[R(0x40, 0x48)];
     short** unknown_48_;
     unsigned char** unknown_4c_;
-    unsigned short* unknown_50_;
+    unsigned short* pEntryCounts_50_;
 };
 
 extern "C" const unsigned short data_ov006_0215fffe[9];
 
 // USA: func_ov006_02158fd8
-extern "C" ARM void func_ov006_02158fd8(Struct_ov006_02157a60* arg0, unsigned int arg1, short arg2, unsigned char arg3) {
+extern "C" ARM void func_ov006_02158fd8(KrakPotMenu_ov006_02157a60* arg0, unsigned int arg1, short arg2, unsigned char arg3) {
     if (arg2 <= 0 || arg3 == 0)
         return;
     short* var0 = arg0->unknown_48_[arg1];
     unsigned char* var1 = arg0->unknown_4c_[arg1];
-    unsigned short* var2 = &arg0->unknown_50_[arg1];
+    unsigned short* var2 = &arg0->pEntryCounts_50_[arg1];
     unsigned short var3[9];
     memcpy(var3, data_ov006_0215fffe, sizeof(var3));
     unsigned short var4 = var3[arg1];

@@ -7,14 +7,14 @@ extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_022295ac(void);
 
 struct Struct_ov031_02290c5c_4 { unsigned char unknown_0_; unsigned char unknown_1_; };
-extern Struct_ov031_02290c5c_4 data_ov031_02290c5c;
+extern Struct_ov031_02290c5c_4 gOptionsPage_ov031_02290c5c;
 
 // USA: func_ov031_02229548
 extern "C" ARM void func_ov031_02229548(void) {
 	if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) {
 		return;
 	}
-	if (data_ov031_02290c5c.unknown_1_ != 0) {
+	if (gOptionsPage_ov031_02290c5c.unknown_1_ != 0) {
 		CloseButtonBar_ov031_02222ddc();
 	}
 	StartBrightnessFade_ov031_0223c078(3, 1, 1, 8);

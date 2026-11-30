@@ -17,7 +17,7 @@ struct Struct_ov025_021dffac_5 { char unknown_0_[0x29c]; Struct_ov025_021dffac_4
 union Struct_ov025_021dffac_6 { Vector3fix unknown_0_; int unknown1_0_[3]; };
 struct Struct_ov025_021dffac_7 { unsigned char unknown_0_; char unknown_1_[3]; int unknown_4_; GameObject* unknown_8_; };
 struct Struct_ov025_021dffac_8 { int unknown_0_, unknown_4_; };
-extern "C" int func_ov000_02163690(int);
+extern "C" int IsAttackAction_ov000_02163690(int);
 extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int func_ov000_021627fc(void*);
 extern "C" int func_ov025_021e1048(Struct_ov025_021dffac_4*, Struct_ov025_021dffac_7*);
@@ -25,7 +25,7 @@ extern "C" unsigned char GetCombatantCell_020493a4(unsigned char*);
 extern "C" unsigned char GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" unsigned char GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
-extern "C" void func_020493b8(unsigned char*, unsigned char);
+extern "C" void SetCombatantDestinationCell_020493b8(unsigned char*, unsigned char);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void func_02049400(unsigned char*, unsigned char);
 extern "C" int func_ov025_021e1540(int);
@@ -59,7 +59,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
     int var2;
     Struct_ov025_021dffac_3* var3 = inline_ov025_021dffac_3(var1, arg0->unknown_55d8_);
     int var4 = var3->unknown_0_;
-    if (func_ov000_02163690(var4)) var4 = 1;
+    if (IsAttackAction_ov000_02163690(var4)) var4 = 1;
     void* var5 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)var4);
     if (!var5) return 0;
     if (!func_ov000_021627fc(arg0)) return 0;
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
     int var9 = var1->unknown_8e24_;
     int var10 = arg0->unknown_55d8_;
     for (int var11 = 0; var11 < var7; ++var11) {
-        func_020493b8((unsigned char*)var6[var11].unknown_8_, GetCombatantCell_020493a4((unsigned char*)var6[var11].unknown_8_));
+        SetCombatantDestinationCell_020493b8((unsigned char*)var6[var11].unknown_8_, GetCombatantCell_020493a4((unsigned char*)var6[var11].unknown_8_));
         func_02049400((unsigned char*)var6[var11].unknown_8_, 0xff);
     }
     for (int var12 = 0; var12 < var7; ++var12) {
@@ -169,7 +169,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
             if (!var47 || !var29 || !func_ov025_021e1f40(var47, var16)) continue;
             unsigned char var48 = GetCombatantReservedCell_020493ec((unsigned char*)var47);
             if (var48 < 81 && (!inline_ov025_021dffac_2(var18[var48]) || var18[var48] == func_ov025_021dfbd4(var47->obj3D_.unknown_4_)))
-                func_020493b8((unsigned char*)var47, var48);
+                SetCombatantDestinationCell_020493b8((unsigned char*)var47, var48);
             else func_ov025_021e1d54(var29, var18);
             SetCombatantReservedCell_020493dc((unsigned char*)var47, 0xff);
             int var49 = func_ov025_021e1f08((unsigned char*)var47, (unsigned char*)var27);

@@ -15,7 +15,7 @@ struct Struct_ov017_021d8438 {
     unsigned char unknown_3_;
     int unknown_4_[];
 };
-extern struct Struct_ov017_021d8438 data_ov017_021d8438;
+extern struct Struct_ov017_021d8438 gTalkScriptState_ov017_021d8438;
 
 struct Struct_ov017_021d7c54_5 {
     signed char unknown_0_;
@@ -67,18 +67,18 @@ extern "C" ARM int func_ov017_021ba810(const void* arg0, unsigned int arg1, int 
     }
     arg0 = var0.GetFileByIndex(var7);
 #endif
-    data_ov017_021d8438.unknown_4_[0] = arg3;
-    data_ov017_021d8438.unknown_4_[6] = arg2;
-    data_ov017_021d8438.unknown_4_[1] = arg4;
-    data_ov017_021d8438.unknown_4_[3] = 0;
-    data_ov017_021d8438.unknown_4_[4] = 0;
-    data_ov017_021d8438.unknown_4_[5] = arg5;
-    data_ov017_021d8438.unknown_4_[7] = arg6;
-    data_ov017_021d8438.unknown_2_ = 0;
+    gTalkScriptState_ov017_021d8438.unknown_4_[0] = arg3;
+    gTalkScriptState_ov017_021d8438.unknown_4_[6] = arg2;
+    gTalkScriptState_ov017_021d8438.unknown_4_[1] = arg4;
+    gTalkScriptState_ov017_021d8438.unknown_4_[3] = 0;
+    gTalkScriptState_ov017_021d8438.unknown_4_[4] = 0;
+    gTalkScriptState_ov017_021d8438.unknown_4_[5] = arg5;
+    gTalkScriptState_ov017_021d8438.unknown_4_[7] = arg6;
+    gTalkScriptState_ov017_021d8438.unknown_2_ = 0;
     data_ov017_021d7c54.unknown_0_ = -1;
-    data_ov017_021d8438.unknown_0_ = 0;
-    data_ov017_021d8438.unknown_1_ = 0;
-    data_ov017_021d8438.unknown_4_[2] = 0;
+    gTalkScriptState_ov017_021d8438.unknown_0_ = 0;
+    gTalkScriptState_ov017_021d8438.unknown_1_ = 0;
+    gTalkScriptState_ov017_021d8438.unknown_4_[2] = 0;
     data_ov017_021d7c54.unknown_1_ = -1;
     var3.Initialize();
 #if defined(jpn)
@@ -95,8 +95,8 @@ extern "C" ARM int func_ov017_021ba810(const void* arg0, unsigned int arg1, int 
 #if defined(jpn)
     var0.Destroy();
 #endif
-    if (data_ov017_021d8438.unknown_4_[3] != 0) {
-        return data_ov017_021d8438.unknown_4_[3];
+    if (gTalkScriptState_ov017_021d8438.unknown_4_[3] != 0) {
+        return gTalkScriptState_ov017_021d8438.unknown_4_[3];
     }
-    return data_ov017_021d8438.unknown_4_[4];
+    return gTalkScriptState_ov017_021d8438.unknown_4_[4];
 }

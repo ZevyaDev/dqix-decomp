@@ -13,7 +13,7 @@ extern "C" int GetMenuCursorsIndex_0205c570(struct Struct_0205c570* cursors);
 extern "C" void func_02042b10(void* arg0, void* arg1);
 extern "C" void func_0202f404(void* arg0, int arg1, int arg2);
 extern "C" void func_02042b1c(unsigned char* arg0);
-extern "C" int func_0205cde8(unsigned char* arg0);
+extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char* choiceList);
 #if defined(jpn)
 extern "C" void func_02046c78(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
 #else
@@ -70,7 +70,7 @@ extern "C" ARM void DrawChoiceList_0205c96c(unsigned char* choiceList, int arg1)
         func_02042b1c(messageWindow);
     }
 
-    if (func_0205cde8(choiceList) == 0) {
+    if (IsChoiceListFrameExpanded_0205cde8(choiceList) == 0) {
         return;
     }
 

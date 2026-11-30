@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_0220bb24(unsigned short*, int);
+extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short*, int);
 extern "C" void func_ov031_0220be04(unsigned short*, int, int, int);
 
 // USA: func_ov031_0220bf5c
@@ -12,7 +12,7 @@ extern "C" ARM void func_ov031_0220bf5c(unsigned short* arg0, unsigned short* ar
     int var3;
     unsigned int var4;
     int var5;
-    var5 = func_ov031_0220bb24(arg1, arg2);
+    var5 = GetSignificantWordCount_ov031_0220bb24(arg1, arg2);
     if (arg2 > var5 * 2) VectorizedMemset(arg0 + var5 * 2, 0, (arg2 - var5 * 2) * 2);
     for (var0 = 0; var0 < var5; var0++) {
         var2 = var0 * 2;

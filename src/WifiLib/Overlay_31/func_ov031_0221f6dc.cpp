@@ -27,7 +27,7 @@ struct Struct_ov031_0224f670_3 {
 
 extern Struct_ov031_0224f670_3 data_ov031_0224f670;
 extern unsigned char data_ov031_0224fb28[6];
-extern unsigned char data_ov031_02245fb0[8];
+extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[8];
 extern unsigned char data_ov031_0224fb60[32];
 extern unsigned char data_ov031_02245fb8[32];
 extern "C" int func_ov031_0220cdd4(int, int, int);
@@ -46,7 +46,7 @@ extern "C" THUMB int func_ov031_0221f6dc(unsigned char* arg0, unsigned char* arg
         }
     } else {
         VectorizedMemset(data_ov031_0224fb28, 255, 6);
-        data_ov031_0224f670.unknown_44_ = data_ov031_02245fb0;
+        data_ov031_0224f670.unknown_44_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
     data_ov031_0224f670.unknown_48_ = data_ov031_0224fb60;
     if (arg1 != 0 && arg2 > 0 && arg2 < 32) {

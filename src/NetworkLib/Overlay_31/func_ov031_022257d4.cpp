@@ -6,15 +6,15 @@ extern "C" void FreeSprite_ov031_0223ba20(int sprite);
 struct Struct_ov031_02226d48;
 extern "C" void func_ov031_0223c534(Struct_ov031_02226d48* arg0);
 
-struct Struct_ov031_0223da58;
-extern "C" int func_ov031_0223da58(Struct_ov031_0223da58* arg0);
+struct OAMEntry_ov031_0223da58;
+extern "C" int FreeOAMEntry_ov031_0223da58(OAMEntry_ov031_0223da58* oamEntry);
 
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 
 struct Struct_ov031_022257d4 {
 	Struct_ov031_02226d48* unknown_0_[3][4];
-	Struct_ov031_0223da58* unknown_30_[0x2f];
-	Struct_ov031_0223da58* unknown_ec_[4];
+	OAMEntry_ov031_0223da58* unknown_30_[0x2f];
+	OAMEntry_ov031_0223da58* unknown_ec_[4];
 	int unknown_fc_[2];
 	int unknown_104_[4];
 };
@@ -45,11 +45,11 @@ extern "C" ARM void func_ov031_022257d4(void* arg0) {
 	}
 
 	for (var0 = 0; var0 < 4; var0++) {
-		func_ov031_0223da58(gKeyboard_ov031_02250bfc->unknown_ec_[var0]);
+		FreeOAMEntry_ov031_0223da58(gKeyboard_ov031_02250bfc->unknown_ec_[var0]);
 	}
 
 	for (var0 = 0; var0 < 0x2f; var0++) {
-		func_ov031_0223da58(gKeyboard_ov031_02250bfc->unknown_30_[var0]);
+		FreeOAMEntry_ov031_0223da58(gKeyboard_ov031_02250bfc->unknown_30_[var0]);
 	}
 
 	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gKeyboard_ov031_02250bfc);

@@ -4,7 +4,7 @@
 struct Struct_ov024_021dd028_5;
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" int CanRaiseTension_020881c4(unsigned char*);
-extern "C" void func_02088220(void*, int);
+extern "C" void SetTension_02088220(void*, int);
 extern "C" void SetSuperHighTension_02088150(void*);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
@@ -58,7 +58,7 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
    arg0->unknown_74_=1;
    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_,var7,var6);
   }
-  func_02088220(var0->currentStats_,3);
+  SetTension_02088220(var0->currentStats_,3);
   }
   if(arg0->unknown_6c_ || var4>=3){
    void* var8=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);

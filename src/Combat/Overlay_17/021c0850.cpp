@@ -154,7 +154,7 @@ extern "C" int func_ov008_02184754(void* arg0);
 extern "C" void RestoreMainBGControl_02074bd0(BGControlSave_02074bd0* save);
 extern "C" void RestoreSubBGControl_02074bf4(BGControlSave_02074bf4* save);
 extern "C" void* func_ov008_021845ac(void* arg0);
-extern "C" void func_ov017_0218f79c(void* arg0);
+extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void* gameResources);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
 extern "C" int GetMessageWindow_020421a0(void);
 struct TextureVRAMArea_0203d028;
@@ -168,7 +168,7 @@ extern "C" void func_ov017_021b14a0(Struct_ov017_021b146c*);
 extern "C" void func_ov017_021b1d3c(void* arg0, int arg1);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" void OpenBattleRecordsList_ov017_021c0580(void* recordsMenu, int listId, const char* fileName, void* setupFunction);
-extern "C" int func_0209cd50(int arg0);
+extern "C" int GetZoneMusicIndex_0209cd50(int zoneId);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -361,7 +361,7 @@ extern "C" ARM void func_ov017_021c0850(Struct_ov017_021c0850_2* arg0) {
         SetFlags00(var1, arg0->unknown_ac_);
         SetFlags04(var1, arg0->unknown_b0_);
         SetFlags08(var1, arg0->unknown_b4_);
-        func_ov017_0218f79c(var1);
+        StageAllPartyMemberTextures_ov017_0218f79c(var1);
         SetCamera_020100c4(var0, (int)arg0->unknown_b8_);
         GameState* var10 = GameState::GetInstance();
         int var11 = 0x70;
@@ -428,7 +428,7 @@ extern "C" ARM void func_ov017_021c0850(Struct_ov017_021c0850_2* arg0) {
             return;
         case 0: {
             SetMainBrightness(var1, 0, 0xf);
-            PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, func_0209cd50(*(unsigned short*)GetZone3D_02012fe4()));
+            PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*(unsigned short*)GetZone3D_02012fe4()));
             char* var19 = (char*)GetMessageWindow_020421a0();
             *(int*)(var19 + Enum_ov017_021c0850_728) = 0;
             *(unsigned char*)(var19 + Enum_ov017_021c0850_742) = 1;

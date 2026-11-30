@@ -2,7 +2,7 @@
 
 extern "C" int func_ov004_0215513c(void* arg0, short* arg1, short* arg2, short* arg3);
 extern "C" void func_ov023_021f645c(void* arg0, int arg1, unsigned short arg2, int arg3);
-extern unsigned char* data_ov004_021707c4;
+extern unsigned char* gItemListCompletion_ov004_021707c4;
 extern unsigned short data_ov004_0216fadc[];
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
@@ -43,11 +43,11 @@ extern "C" ARM int func_ov004_02155a3c(void* arg0) {
 
     func_ov023_021f645c(arg0, 0x34, var3, 0xf);
 
-    unsigned char var4 = data_ov004_021707c4[0x10];
+    unsigned char var4 = gItemListCompletion_ov004_021707c4[0x10];
     unsigned short var5 = data_ov004_0216fadc[var4];
     func_ov023_021f645c(arg0, 0x35, var5, 0xf);
 
-    int var6 = (data_ov004_021707c4[0x10] == 0) ? 1 : 0;
+    int var6 = (gItemListCompletion_ov004_021707c4[0x10] == 0) ? 1 : 0;
 
     Struct_ov004_02155a3c* var7 = (Struct_ov004_02155a3c*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
     if (var7) {

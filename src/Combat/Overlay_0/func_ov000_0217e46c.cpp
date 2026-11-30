@@ -19,7 +19,7 @@
 
 extern "C" void func_ov000_02180404(void* arg0);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(void* battleUI);
-extern "C" void func_ov000_0217a8f4(void* arg0);
+extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void* battleUI);
 
 struct TextWindowManager_0205d1e0;
 struct TextWindowManager_0205d274;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov000_0217e46c(char* arg0) {
 
     func_ov000_02180404(arg0);
     PositionPartyMemberPanels_ov000_02174b14(arg0);
-    func_ov000_0217a8f4(arg0);
+    PositionPanelMenuWindows_ov000_0217a8f4(arg0);
 
     *(int*)(arg0 + 0x920) = 0x100;
     *(int*)(arg0 + 0x92c) = 8;

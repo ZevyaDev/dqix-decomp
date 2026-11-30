@@ -12,8 +12,8 @@ struct GameResources;
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void* func_02033fa0(void* arg0);
-struct Struct_0204bd7c;
-extern "C" unsigned short func_0204bd7c(struct Struct_0204bd7c* arg0);
+struct GroundAttributes_0204bd7c;
+extern "C" unsigned short GetBattleZoneId_0204bd7c(struct GroundAttributes_0204bd7c* groundAttributes);
 extern "C" void* func_02011584(void* gameState);
 struct Struct_02099a68;
 extern "C" int func_02099a68(struct Struct_02099a68* arg0, unsigned short arg1);
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov017_021a26e8(GameResources* arg0, int arg1) {
 	if (var2 == NULL) {
 		return 0;
 	}
-	unsigned short var3 = func_0204bd7c((struct Struct_0204bd7c*)var2);
+	unsigned short var3 = GetBattleZoneId_0204bd7c((struct GroundAttributes_0204bd7c*)var2);
 	void* var4 = func_02011584(var0);
 	return func_02099a68((struct Struct_02099a68*)var4, var3);
 }

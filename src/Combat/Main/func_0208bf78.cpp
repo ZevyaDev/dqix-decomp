@@ -124,7 +124,7 @@ extern "C" QuestManager_02065990_3* GetQuestManager_02094d6c();
 extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int func_02095870(void*, Struct_02013fb4*, int, int, unsigned char*);
 extern "C" int func_0208d9e8(QuestMessageList_0208bf78_5*, int);
-extern "C" int func_02096088(void*, int);
+extern "C" int IsQuestCompleted_02096088(void*, int);
 extern "C" int IsQuestBitSet_02096100(int, unsigned char*, int);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 extern "C" unsigned char func_0209618c(QuestManager_0205faf4_7*, int);
@@ -275,7 +275,7 @@ extern "C" ARM void func_0208bf78(Struct_0208bf78_4* arg0) {
 #endif
             int var22 = func_0208d9e8((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
             bool var23 = 0;
-            if (arg0->unknown_dd_ && !func_02096088(var19, inline_0208bf78_2(var19, var20))) {
+            if (arg0->unknown_dd_ && !IsQuestCompleted_02096088(var19, inline_0208bf78_2(var19, var20))) {
                 if (!IsQuestBitSet_02096100((int)var19, var19->unknown_4a8_, inline_0208bf78_2(var19, var20))) var23 = 1;
             }
             if (var23) var22 = ((int)((StringList*)(&arg0->unknown_4_))->GetString(3));
@@ -290,12 +290,12 @@ extern "C" ARM void func_0208bf78(Struct_0208bf78_4* arg0) {
                 var22 = func_0208da18((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20,
                                                       func_0209618c((QuestManager_0205faf4_7*)var19, inline_0208bf78_2(var19, var20)));
                 var24 = 1;
-                if (func_02096088(var19, inline_0208bf78_2(var19, var20))) arg0->unknown_da_ |= 8;
+                if (IsQuestCompleted_02096088(var19, inline_0208bf78_2(var19, var20))) arg0->unknown_da_ |= 8;
             } else if (inline_0208bf78_4(inline_0208bf78_2(var19, var20), 3)) {
                 arg0->unknown_da_ |= 8;
                 var22 = func_0208dac4((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
                 var24 = 2;
-            } else if (arg0->unknown_df_ && func_02096088(var19, inline_0208bf78_2(var19, var20))) {
+            } else if (arg0->unknown_df_ && IsQuestCompleted_02096088(var19, inline_0208bf78_2(var19, var20))) {
                 arg0->unknown_da_ |= 8;
                 var22 = func_0208dac4((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
                 var24 = 2;

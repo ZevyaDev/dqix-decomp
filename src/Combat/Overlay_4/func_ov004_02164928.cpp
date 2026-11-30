@@ -33,7 +33,7 @@ extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(MenuGrid_ov004_02154
 extern "C" void func_0201165c(char*, const void*, int, Struct_0201165c);
 typedef void (*Type_ov004_02164928)(char*, const void*, int, Struct_ov004_02164928_2, unsigned int, unsigned int);
 extern "C" unsigned char func_02090294(ActiveGrottoClass*);
-extern "C" void func_0208f748(char*, int*);
+extern "C" void ShowGrottoEntrance_0208f748(char*, int*);
 extern "C" void func_ov017_021cfcec(unsigned char);
 extern "C" void func_02011408(void*);
 extern "C" int* func_0202ae18();
@@ -110,7 +110,7 @@ extern "C" ARM int func_ov004_02164928(void* arg0) {
     if (var16->unknown_0[0]) {
         if (var16->activeMapData.GetDiscoveryState() == DiscoveryState_Discovered ||
             var16->activeMapData.GetDiscoveryState() == DiscoveryState_Cleared) {
-            func_0208f748(var17, &var16->entranceX);
+            ShowGrottoEntrance_0208f748(var17, &var16->entranceX);
         }
     }
     var16->unknown_0[3] = 0;

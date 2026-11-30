@@ -200,7 +200,7 @@ struct Struct_02011544;
 extern "C" void func_02011544(Struct_02011544*);
 struct Struct_02000c9c_9;
 extern "C" int func_02011570(Struct_02000c9c_9*);
-extern "C" void* func_0208e9e8();
+extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void func_0208ea10(void* arg0, int arg1);
 unsigned long long GetCurrentTimestamp();
 extern "C" int GetOwnPartyOrder_02011494(char*, void*);
@@ -231,7 +231,7 @@ extern "C" void func_02028894(void* arg0, void* arg1);
 #else
 extern "C" void func_02028894(void* arg0, void* arg1, void* arg2);
 #endif
-extern "C" void func_020287b4(void* arg0);
+extern "C" void ResetActiveZones_020287b4(void* zones);
 extern "C" void* GetBattleNumberPopups_02039e70();
 extern "C" void ResetBattleNumberPopups_02039e7c(void* popups);
 struct BattleNumberPopups_0203a54c;
@@ -664,7 +664,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
                 }
             }
             if (GetGameMode_0200fb9c((char*)var5) != 5) {
-                func_0208ea10(func_0208e9e8(), 1);
+                func_0208ea10(GetFieldItemSpotMarkers_0208e9e8(), 1);
             }
             var5->mainTimestamp_ = GetCurrentTimestamp();
             var5->altTimestamp_ = GetCurrentTimestamp();
@@ -1017,7 +1017,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
     func_020939ac(var52);
     ReleaseBattleNumberPopupSprites_0203a54c((BattleNumberPopups_0203a54c*)var50);
     ClearEffectManager_02057978((Struct_02057930*)var48);
-    func_020287b4(var49);
+    ResetActiveZones_020287b4(var49);
     func_ov017_02190238(arg0);
     func_02013750(var9, 1);
     func_020998ac((int*)var16);

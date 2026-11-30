@@ -99,7 +99,7 @@ extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(struct MenuObject_ov004_0
 extern "C" int IsMenuGridRefreshPending_ov011_02184bd8(struct Menu_ov011_02184bd8* menu);
 extern "C" void ClearMenuGridRefreshPending_ov011_02184bcc(struct Menu_ov011_02184bcc* menu);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" void* func_ov023_021f9cb8(void* arg0, void* arg1, void* arg2);
+extern "C" void* FindMenuWindowForText_ov023_021f9cb8(void* grid, void* menu, void* textObject);
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
@@ -313,7 +313,7 @@ extern "C" ARM void func_ov023_021f8e1c(Struct_ov023_021f8e1c_2* arg0, void* arg
     if (var0 != arg0->unknown_28_ || var6 != arg0->unknown_2a_) {
         var17 = 1;
         Struct_ov023_021f8e1c_3* var23 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[GetMenuGridCursorIndex_ov023_021f9bc8(arg0)]);
-        void* var24 = func_ov023_021f9cb8(arg0, arg1, var23);
+        void* var24 = FindMenuWindowForText_ov023_021f9cb8(arg0, arg1, var23);
         if (var24 != 0) {
             func_ov023_021f88b8(var24, arg1, 0x8000);
         }
@@ -361,7 +361,7 @@ extern "C" ARM void func_ov023_021f8e1c(Struct_ov023_021f8e1c_2* arg0, void* arg
                     var0 = var2 / arg0->unknown_26_;
                     var32 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[var0 * arg0->unknown_26_ + var6]);
                     if (var32 != 0 && func_ov023_021f6f10(var32) == 8 && var32->inline_ov023_021f8e1c_34() == 0) {
-                        void* var36 = func_ov023_021f9cb8(arg0, arg1, var32);
+                        void* var36 = FindMenuWindowForText_ov023_021f9cb8(arg0, arg1, var32);
                         if (var36 != 0) {
                             func_ov023_021f88b8(var36, arg1, (unsigned short)GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)var32));
                         }

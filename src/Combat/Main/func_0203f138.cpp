@@ -2,58 +2,58 @@
 
 struct NPCSpriteCache_02040468;
 
-struct Struct_0203f138_3 {
+struct NPCSpriteSlot_0203f138_3 {
     char unknown_0_[0x28];
-    int unknown_28_;
+    int animationCount_28_;
 };
 
-struct Struct_0203f138 {
+struct NPCSpriteAnimation_0203f138 {
     char unknown_0_[0xc];
-    unsigned int* unknown_c_;
+    unsigned int* pFrameDurations_c_;
 };
 
-extern "C" struct Struct_0203f138_3* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
+extern "C" struct NPCSpriteSlot_0203f138_3* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 extern int data_02114e50;
 
-struct Struct_0203f138_2 {
-    struct NPCSpriteCache_02040468* unknown_0_;
+struct NPCSprite_0203f138_2 {
+    struct NPCSpriteCache_02040468* pSpriteCache_0_;
     char unknown_4_[0x28 - 4];
-    short unknown_28_;
+    short slotIndex_28_;
     char unknown_2a_[0x30 - 0x2a];
-    int unknown_30_;
-    int unknown_34_;
-    int unknown_38_;
-    unsigned int unknown_3c_;
+    int animationIndex_30_;
+    int currentFrameIndex_34_;
+    int frameStartTimestamp_38_;
+    unsigned int currentFrameDuration_3c_;
 };
 
-// USA: func_0203f138
-extern "C" ARM void func_0203f138(struct Struct_0203f138_2* arg0, int arg1) {
-    struct Struct_0203f138_3* var0;
-    struct Struct_0203f138* var1;
+// USA: SetNPCSpriteAnimation_0203f138
+extern "C" ARM void SetNPCSpriteAnimation_0203f138(struct NPCSprite_0203f138_2* sprite, int animationIndex) {
+    struct NPCSpriteSlot_0203f138_3* slot;
+    struct NPCSpriteAnimation_0203f138* animation;
 
-    if (arg0->unknown_28_ < 0) {
+    if (sprite->slotIndex_28_ < 0) {
         return;
     }
-    var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
-    if (var0 == 0 || var0->unknown_28_ == 0) {
+    slot = GetNPCSpriteSlot_02040468(sprite->pSpriteCache_0_, sprite->slotIndex_28_);
+    if (slot == 0 || slot->animationCount_28_ == 0) {
         return;
     }
-    if (arg1 < 0) {
+    if (animationIndex < 0) {
         return;
     }
-    if ((unsigned int)var0->unknown_28_ <= (unsigned int)arg1) {
+    if ((unsigned int)slot->animationCount_28_ <= (unsigned int)animationIndex) {
         return;
     }
-    if (arg0->unknown_30_ == arg1) {
+    if (sprite->animationIndex_30_ == animationIndex) {
         return;
     }
-    var1 = (struct Struct_0203f138*)func_0203f1c8((unsigned char*)var0 + 0x10, arg1);
-    if (var1 == 0) {
+    animation = (struct NPCSpriteAnimation_0203f138*)func_0203f1c8((unsigned char*)slot + 0x10, animationIndex);
+    if (animation == 0) {
         return;
     }
-    arg0->unknown_34_ = 0;
-    arg0->unknown_30_ = arg1;
-    arg0->unknown_38_ = data_02114e50;
-    arg0->unknown_3c_ = var1->unknown_c_[arg0->unknown_34_];
+    sprite->currentFrameIndex_34_ = 0;
+    sprite->animationIndex_30_ = animationIndex;
+    sprite->frameStartTimestamp_38_ = data_02114e50;
+    sprite->currentFrameDuration_3c_ = animation->pFrameDurations_c_[sprite->currentFrameIndex_34_];
 }

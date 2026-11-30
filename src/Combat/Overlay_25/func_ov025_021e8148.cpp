@@ -4,7 +4,7 @@
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern "C" void* GetEffectObjectSlot_ov025_021e8cf0(char* bactResources, int slotIndex);
-extern "C" short func_ov000_0216352c(int arg0, float arg1, float arg2);
+extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
 
 struct Struct_ov025_021ef988_33 {
 #if defined(jpn)
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov025_021e8148(Struct_ov025_021e8148* arg0, int arg1, in
     case 0:
         break;
     case 1:
-        var5 = func_ov000_0216352c(var2[0], 1.0f, 0.5f);
+        var5 = GetDampedEnemySizeScale_ov000_0216352c(var2[0], 1.0f, 0.5f);
         break;
     }
     var4->obj3D_.SetScale(var5, var5, var5);

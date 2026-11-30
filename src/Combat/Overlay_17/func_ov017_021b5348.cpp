@@ -21,8 +21,8 @@ struct Struct_0209c0c0 {
     unsigned short unknown_18_;
 };
 extern "C" ARM unsigned short func_0209c0c0(struct Struct_0209c0c0* arg0, struct Struct_0209c0c0* arg1);
-struct Struct_020287b4_4;
-extern "C" void func_0206ee60(struct Struct_020287b4_4* arg0);
+struct FieldMonsterList_020287b4_4;
+extern "C" void ResetFieldMonsterList_0206ee60(struct FieldMonsterList_020287b4_4* fieldMonsterList);
 struct Struct_02013fb4;
 extern "C" void func_0206ee80(void* arg0, void* arg1, struct Struct_02013fb4* arg2, int arg3, void* arg4, short arg5);
 extern "C" void func_ov017_021b5648(void* arg0);
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021b5348(struct Struct_ov017_021b5348_2* arg0) {
             unsigned short var5[12];
             __clear(var5, 0x18);
             short var6 = (short)func_0209c0c0((struct Struct_0209c0c0*)(var4 + Enum_ov017_021b5348_68), (struct Struct_0209c0c0*)var5);
-            func_0206ee60((struct Struct_020287b4_4*)((char*)var0 + Enum_ov017_021b5348_772));
+            ResetFieldMonsterList_0206ee60((struct FieldMonsterList_020287b4_4*)((char*)var0 + Enum_ov017_021b5348_772));
             void* var7 = *(void**)((char*)arg0->unknown_8_ + 0x10);
             func_0206ee80((char*)var0 + Enum_ov017_021b5348_772, var7, (struct Struct_02013fb4*)var3, (short)var2, var5, var6);
         }

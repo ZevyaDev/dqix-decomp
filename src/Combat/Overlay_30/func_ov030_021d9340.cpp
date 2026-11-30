@@ -101,8 +101,8 @@ struct Struct_020d8080;
 extern "C" void func_020d8080(Struct_020d8080*);
 struct Struct_020dbc5c;
 extern "C" void func_020dbc9c(Struct_020dbc5c*);
-struct Struct_020e3b8c_2;
-extern "C" void func_020e3c34(Struct_020e3b8c_2*);
+struct VocationLevelTask_020e3b8c_2;
+extern "C" void ResetVocationLevelTask_020e3c34(VocationLevelTask_020e3b8c_2*);
 struct Struct_ov017_021be40c;
 extern "C" void func_ov017_021be40c(Struct_ov017_021be40c*);
 extern "C" void func_ov017_021996fc(unsigned char* arg0);
@@ -316,7 +316,7 @@ extern "C" ARM void func_ov030_021d9340(GameResources* arg0) {
         func_020dbc9c((Struct_020dbc5c*)(var0 + R(0x39a8, (0x3800 + 0x3c8)) + var17 * 0x14));
     }
     for (int var18 = 0; var18 < 4; var18++) {
-        func_020e3c34((Struct_020e3b8c_2*)(var0 + R(0x39e4, (0x3c00 + 4)) + var18 * 0x28));
+        ResetVocationLevelTask_020e3c34((VocationLevelTask_020e3b8c_2*)(var0 + R(0x39e4, (0x3c00 + 4)) + var18 * 0x28));
     }
 
     func_ov017_021be40c((Struct_ov017_021be40c*)(*(void**)(var0 + R(0x3a84, (0x3000 + 0xca4)))));

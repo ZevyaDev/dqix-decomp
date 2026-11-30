@@ -29,7 +29,7 @@ extern const char data_ov017_021d7504[], data_ov017_021d7510[], data_ov017_021d7
 extern const char data_ov017_021d751f[], data_ov017_021d7526[], data_ov017_021d7530[], data_ov017_021d753a[];
 extern const char data_ov017_021d7544[], data_ov017_021d7555[], data_ov017_021d7567[];
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
-extern "C" void* func_0208e9e8();
+extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void LoadArrowSprites_02096604(char*, int);
 extern "C" {
 Zone3D* GetZone3D_02012fe4();
@@ -115,7 +115,7 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
             loadInfo.allocator = allocator;
             loadInfo.unk_10 = 1;
             object->LoadFromCHRArchive(&loadInfo);
-            func_0208f36c(func_0208e9e8(), object);
+            func_0208f36c(GetFieldItemSpotMarkers_0208e9e8(), object);
         }
     }
     BackgroundLoader::RemoveLockGlobal();

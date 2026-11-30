@@ -210,7 +210,7 @@ extern "C" void func_ov000_0216f700(void* arg0, int arg1);
 struct Struct_0202df68;
 extern "C" void SetCameraFieldOfView_0202e9a4(Struct_0202df68*, int);
 extern "C" void SetCamera_020100c4(GameState*, int);
-extern "C" void func_020134e0(void* arg0);
+extern "C" void ResetZone_020134e0(void* zone);
 extern "C" void func_ov017_021a050c(GameResources* arg0);
 extern "C" int func_ov017_0219e008(void*);
 extern "C" void func_ov017_021a1114(char*);
@@ -233,7 +233,7 @@ extern "C" void SetPartyWipedOut_0201075c(char*, unsigned char);
 extern "C" void func_ov017_021c894c(int arg0);
 extern "C" void func_ov017_021c8758(int arg0);
 extern "C" void func_ov017_021c8654();
-extern "C" void func_ov017_021c847c();
+extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
 extern "C" void func_02048994();
 
 extern Struct_ov000_02183034 data_ov000_02183034;
@@ -375,9 +375,9 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
     }
     SetCamera_020100c4(var0, (int)arg0->unknown_c18_);
 #if defined(jpn)
-    func_020134e0((char*)arg0 + 0x244 + 0xc00);
+    ResetZone_020134e0((char*)arg0 + 0x244 + 0xc00);
 #else
-    func_020134e0((char*)arg0 + 0x2c8 + 0xc00);
+    ResetZone_020134e0((char*)arg0 + 0x2c8 + 0xc00);
 #endif
     func_ov017_021a050c(var2);
     if (func_ov017_0219e008((void*)var3) == 4) {
@@ -458,7 +458,7 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
     func_ov017_021c894c(arg0->unknown_2a0_->unknown_8_);
     func_ov017_021c8758(arg0->unknown_2a0_->unknown_8_);
     func_ov017_021c8654();
-    func_ov017_021c847c();
+    SendPartyTacticsAndPositions_ov017_021c847c();
     arg0->unknown_77f0_ = -1;
     func_02048994();
     SetBattleSceneFlags_ov000_02160fa8(arg0, 1);

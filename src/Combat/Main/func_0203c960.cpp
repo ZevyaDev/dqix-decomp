@@ -4,11 +4,11 @@
 struct Struct_ov001_021592bc { int unknown_0_; int unknown_4_; int unknown_8_; };
 ARM void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 
-struct Struct_0203fc5c {
+struct NPCSprite_0203fc5c {
     char unknown_0_[0x40];
-    float unknown_40_;
+    float animationSpeed_40_;
 };
-extern "C" ARM int func_0203fc5c(struct Struct_0203fc5c* arg0, float arg1);
+extern "C" ARM int SetNPCSpriteAnimationSpeed_0203fc5c(struct NPCSprite_0203fc5c* sprite, float speed);
 
 extern "C" double _dflt(int);
 
@@ -36,7 +36,7 @@ extern "C" ARM void func_0203c960(struct Struct_0203c818* arg0) {
         arg0->unknown_4_ = var3;
         double var4 = _dflt(arg0->unknown_8c_);
         float var5 = (float)(var4 / 0.03 / 4096.0);
-        func_0203fc5c((struct Struct_0203fc5c*)arg0, var5);
+        SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)arg0, var5);
         return;
     }
     arg0->unknown_4_ = arg0->unknown_78_;

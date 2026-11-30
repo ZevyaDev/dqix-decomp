@@ -55,9 +55,9 @@ struct LocalWireless_0202c1a4;
 
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" Struct_0208e7d0* GetFieldItemSpots_0208e0a8(void);
-extern "C" int func_0208e824(void*, char*);
+extern "C" int HasFieldItemSpots_0208e824(void*, char*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
-extern "C" Struct_0208f3b4* func_0208e9e8(void);
+extern "C" Struct_0208f3b4* GetFieldItemSpotMarkers_0208e9e8(void);
 extern "C" void* func_020100bc(GameState*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(void*, Struct_ov017_021986fc_3*);
@@ -75,11 +75,11 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     Zone3D* var0 = GetZone3D_02012fe4();
     Zone3D_StructPtr_8* var1 = var0->pUnknownStruct_8_;
     Struct_0208e7d0* var2 = GetFieldItemSpots_0208e0a8();
-    if (!func_0208e824(var2, var1->mapShortName_)) return;
+    if (!HasFieldItemSpots_0208e824(var2, var1->mapShortName_)) return;
     GameState* var3 = GameState::GetInstance();
     GameObject* var4 = var3->GetUnknownGameObject();
     if (IsPerformingGesture_020535c8((signed char*)var4)) return;
-    func_0208e9e8();
+    GetFieldItemSpotMarkers_0208e9e8();
     Struct_ov017_021986fc_2* var5 = var2->unknown_4_;
     void* var6 = func_020100bc(var3);
 
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     var5->unknown_8_->unknown_0_.unknown_0_0_ = var5->unknown_8_->unknown_0_.unknown_3_1_ * 30;
     void* var19 = func_0205ec34();
     SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->unknown_2_0_ + 0xc12, 1);
-    func_0208f3b4(func_0208e9e8(), var10);
+    func_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);
     if (var5->unknown_2_0_ >= 0x62) var5->unknown_0_0_ = func_0208e7d0(var2);
     func_ov017_021ae800(((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_c_ = var5->unknown_0_0_;

@@ -3,12 +3,12 @@
 #include "Resource/FontGlyphTable.h"
 #endif
 
-struct Struct_0205b1ac { int unknown_0_; short unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
+struct CanvasRect_0205b1ac { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
 struct Struct_0205b36c { const char* unknown_0_; signed char unknown_4_; unsigned char unknown_5_; short unknown_6_; };
 struct Struct_0205b36c_2 { int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; int unknown_8_; unsigned char* unknown_c_; };
-struct Struct_0205b36c_3 { unsigned char* unknown_0_; Struct_0205b1ac* unknown_4_; unsigned char unknown_8_; };
+struct Struct_0205b36c_3 { unsigned char* unknown_0_; CanvasRect_0205b1ac* unknown_4_; unsigned char unknown_8_; };
 extern "C" int func_02042638(int);
-extern "C" Struct_0205b1ac* func_0205b1ac(Struct_0205b1ac*, unsigned int, int, int);
+extern "C" CanvasRect_0205b1ac* func_0205b1ac(CanvasRect_0205b1ac*, unsigned int, int, int);
 
 // USA: func_0205b36c
 #if defined(jpn)
@@ -22,7 +22,7 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, const unsigned char* 
     short var3 = var0->unknown_2_;
     short var4 = var0->unknown_3_;
     unsigned int var5 = arg0->unknown_8_;
-    Struct_0205b1ac* var6 = arg0->unknown_4_;
+    CanvasRect_0205b1ac* var6 = arg0->unknown_4_;
     unsigned char var7 = arg5 << 4;
     unsigned char var8 = arg5 & 15;
     for (; var2 < var4; ++var2) {
@@ -30,14 +30,14 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, const unsigned char* 
         for (short var10 = 0; var10 < var3; ++var10) {
             if (*arg1 & (1 << var1)) {
                 short var11 = arg2 + var10;
-                Struct_0205b1ac* var12 = func_0205b1ac(var6, var5, var11, var9);
+                CanvasRect_0205b1ac* var12 = func_0205b1ac(var6, var5, var11, var9);
                 if (var12) {
-                    unsigned char* var13 = arg0->unknown_0_ + var12->unknown_0_;
-                    short var14 = var11 - var12->unknown_4_;
-                    short var15 = var9 - var12->unknown_6_;
+                    unsigned char* var13 = arg0->unknown_0_ + var12->characterOffset_0_;
+                    short var14 = var11 - var12->x_4_;
+                    short var15 = var9 - var12->y_6_;
                     short var16 = var14 >> 3;
                     short var17 = var15 >> 3;
-                    short var18 = var12->unknown_8_ >> 3;
+                    short var18 = var12->width_8_ >> 3;
                     short var19 = var17 * var18 + var16;
                     var13 += var19 << 5;
                     short var20 = var14 & 7;
@@ -67,7 +67,7 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, Struct_0205b36c* arg1
     int var28 = var24->unknown_4_ >> 3;
     signed char var29 = 7 - (arg1->unknown_6_ & 7);
     unsigned int var30 = arg0->unknown_8_;
-    Struct_0205b1ac* var31 = arg0->unknown_4_;
+    CanvasRect_0205b1ac* var31 = arg0->unknown_4_;
     for (int var32 = 0; var32 < 12; ++var32) {
         short var33 = arg3 + var32;
         signed char var34 = var29;
@@ -75,14 +75,14 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, Struct_0205b36c* arg1
         for (int var36 = 0; var36 < arg1->unknown_4_; ++var36) {
             if (*var35 & (1 << var34)) {
                 short var37 = arg2 + var36;
-                Struct_0205b1ac* var38 = func_0205b1ac(var31, var30, var37, var33);
+                CanvasRect_0205b1ac* var38 = func_0205b1ac(var31, var30, var37, var33);
                 if (var38) {
-                    unsigned char* var39 = arg0->unknown_0_ + var38->unknown_0_;
-                    short var40 = var37 - var38->unknown_4_;
-                    short var41 = var33 - var38->unknown_6_;
+                    unsigned char* var39 = arg0->unknown_0_ + var38->characterOffset_0_;
+                    short var40 = var37 - var38->x_4_;
+                    short var41 = var33 - var38->y_6_;
                     short var42 = var40 >> 3;
                     short var43 = var41 >> 3;
-                    short var44 = var38->unknown_8_ >> 3;
+                    short var44 = var38->width_8_ >> 3;
                     short var45 = var43 * var44 + var42;
                     var39 += var45 << 5;
                     short var46 = var40 & 7;

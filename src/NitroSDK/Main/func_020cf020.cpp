@@ -9,8 +9,8 @@ extern "C" void func_020cf294(void);
 
 extern char gClockState_02111818;
 
-// USA: func_020cf020
-extern "C" ARM void func_020cf020(void) {
+// USA: InitializeClock_020cf020
+extern "C" ARM void InitializeClock_020cf020(void) {
     if (*(unsigned short*)(&gClockState_02111818 + 0x0) != 0) return;
     *(unsigned short*)(&gClockState_02111818 + 0x0) = 1;
     *(int*)(&gClockState_02111818 + 0xc) = 0;

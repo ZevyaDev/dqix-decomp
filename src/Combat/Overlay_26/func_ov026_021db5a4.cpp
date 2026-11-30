@@ -16,7 +16,7 @@
 
 struct Struct_ov000_02161e30;
 struct Struct_ov000_0217e870_2;
-struct Struct_02049f50;
+struct Combatant_02049f50;
 
 struct TextureVRAMArea_0203d028 {
     unsigned int unknown_0_[10];
@@ -120,7 +120,7 @@ extern "C" void PlayExtraSoundEffect_0205eb90(void* manager, int soundEffectInde
 extern "C" void UnloadExtraSoundSet_0205eb80(void* manager);
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2* params);
 extern "C" int PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
-extern "C" void func_02049f50(Struct_02049f50* arg0, int arg1, int arg2);
+extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50* combatant, int alpha, int duration);
 extern "C" void func_ov000_021637c8(void* arg0);
 extern "C" void func_ov000_021636ac(void* arg0);
 extern "C" void func_ov000_02163710(void* arg0, int arg1);
@@ -248,7 +248,7 @@ extern "C" ARM void func_ov026_021db5a4(BattleScene_ov000_02160da0* arg0) {
         for (int var17 = 0; var17 < 4; var17++) {
             GameObject* var18 = var16->GetCombatantByIndex(var17);
             if (var18 != NULL) {
-                func_02049f50((Struct_02049f50*)var18, 0x1f, 0);
+                FadeCombatantAlpha_02049f50((Combatant_02049f50*)var18, 0x1f, 0);
             }
             var15.unknown_14_ = var17;
             var15.unknown_10_ = 0;

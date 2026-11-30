@@ -157,7 +157,7 @@ extern "C" ARM void func_020200c0(int arg0, int arg1) {
 #else
 struct Struct_020200c0_2;
 
-extern "C" void func_0205b734(struct Canvas_020200c0_4* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void FillCanvasRect_0205b734(struct Canvas_020200c0_4* canvas, int left, int top, int right, int bottom, int pixelValue);
 extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
 extern "C" void func_0205b530(struct Canvas_020200c0_4* arg0, void* arg1, short arg2, short arg3, int arg4, int arg5);
@@ -192,9 +192,9 @@ extern "C" ARM void func_020200c0(int arg0, int arg1) {
     InitCanvas_0205b20c(&var7);
     SetCanvasCharacterData_0205b220(&var7, (int)var5);
     SetCanvasRects_0205b228(&var7, (int)&var6, 1);
-    func_0205b734(&var7, 7, 0x10, 0x17, 0x18, 1);
+    FillCanvasRect_0205b734(&var7, 7, 0x10, 0x17, 0x18, 1);
     DrawCanvasText_0205b234(&var7, 7, 0xe, GetGameString((eGameString)(0xc9)), 0xf, 0);
-    func_0205b734(&var7, 7, 0x1c, 0x17, 0x24, 1);
+    FillCanvasRect_0205b734(&var7, 7, 0x1c, 0x17, 0x24, 1);
     DrawCanvasText_0205b234(&var7, 7, 0x1a, GetGameString((eGameString)(0xca)), 0xf, 0);
 
     Struct_020200c0_8* var8 = (Struct_020200c0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);

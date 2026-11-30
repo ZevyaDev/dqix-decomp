@@ -18,7 +18,7 @@ extern "C" void func_020c9be0(void);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 
 extern void* data_ov031_02290c44;
-extern Struct_ov031_022276b4* data_ov031_02290c4c;
+extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 
 struct Struct_ov031_0224b66c { unsigned int unknown_0_[7]; };
 extern Struct_ov031_0224b66c data_ov031_0224b66c;
@@ -34,8 +34,8 @@ extern "C" ARM void func_ov031_022276f8(int arg0) {
 	*(unsigned char*)((char*)data_ov031_02290c44 + 0x1e000 + 0x2a1) = 0;
 
 	Struct_ov031_0224b66c var1 = data_ov031_0224b66c;
-	var1.unknown_0_[1] = func_ov031_022276b4(data_ov031_02290c4c, 0);
-	var1.unknown_0_[2] = func_ov031_022276b4(data_ov031_02290c4c, 1);
+	var1.unknown_0_[1] = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 0);
+	var1.unknown_0_[2] = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 1);
 	*(unsigned char*)&var1.unknown_0_[6] = (unsigned char)func_ov031_022275a0();
 
 	func_ov031_0223a4cc(data_ov031_02290c44, (Struct_ov031_022276f8*)&var1);

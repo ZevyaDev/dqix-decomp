@@ -12,7 +12,7 @@ enum { Enum_0203bdb0_4 = 4 };
 extern "C" int LoadToMainOAM(int arg0, int arg1, unsigned int arg2);
 extern "C" int LoadToSubOAM(int arg0, int arg1, unsigned int arg2);
 
-extern int data_021052b4;
+extern int gOAMBuffer_021052b4;
 extern int data_021056b4;
 
 struct OAMManager_0203bdb0 {
@@ -24,8 +24,8 @@ struct OAMManager_0203bdb0 {
 // USA: UploadOAMBuffers_0203bdb0
 extern "C" ARM void UploadOAMBuffers_0203bdb0(struct OAMManager_0203bdb0* oamManager) {
     if (oamManager->isMainOAMUploadEnabled_c_ != 0) {
-        LoadToMainOAM((int)&data_021052b4, 0, 0x400);
-        DMAMemsetSynchronous(3, (unsigned int)&data_021052b4, 0xc0, 0x400);
+        LoadToMainOAM((int)&gOAMBuffer_021052b4, 0, 0x400);
+        DMAMemsetSynchronous(3, (unsigned int)&gOAMBuffer_021052b4, 0xc0, 0x400);
     }
     if (oamManager->isSubOAMUploadEnabled_d_ != 0) {
         LoadToSubOAM((int)&data_021056b4, 0, 0x400);

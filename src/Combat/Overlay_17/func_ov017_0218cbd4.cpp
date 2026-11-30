@@ -69,7 +69,7 @@ extern "C" void func_ov017_021a476c(GameResources*);
 extern "C" void func_ov017_0219755c(unsigned char*);
 extern "C" void func_ov017_021a51a4(GameResources*);
 extern "C" void func_ov017_021c05f4(GameResources*, int, int, int);
-extern "C" void* func_0208e9e8();
+extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void func_0208ec78(void*);
 extern "C" void func_0208f4e4(unsigned char*);
 extern "C" void* func_0208a9b4();
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov017_0218cbd4(GameResources* arg0) {
             func_ov017_021c05f4(arg0, 1, 0, 1);
         }
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)arg0->unknown_ptr_array_36fc[0]) != 3) {
-            func_0208ec78(func_0208e9e8());
+            func_0208ec78(GetFieldItemSpotMarkers_0208e9e8());
             func_0208f4e4((unsigned char*)var2->unk_2664);
         }
         if (!((unsigned char*)arg0->unknown_ptr_array_3afc[13])[2]) func_0208b088((Struct_0208b088*)func_0208a9b4());

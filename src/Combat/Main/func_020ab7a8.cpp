@@ -11,7 +11,7 @@ extern "C" int func_02075ca0();
 extern "C" void func_02075cb8();
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
-extern "C" int func_02075acc(int arg0, void* arg1, unsigned int arg2, int arg3);
+extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync);
 extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
 extern "C" int strcmp(const char* arg0, const char* arg1);
 
@@ -95,7 +95,7 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
         if (ComputeCRC32_01ff85b8(&var5->unknown_74_.unknown_4_[0], 0x6f5c) != var5->unknown_74_.unknown_0_) {
             return 3;
         }
-        func_02075acc(arg1 ? 0x10 : 0x8010, var0->unknown_4_, 0x6fe4, 1);
+        WriteSaveMemory_02075acc(arg1 ? 0x10 : 0x8010, var0->unknown_4_, 0x6fe4, 1);
         var0->unknown_1_ = 2;
         return 4;
     } else if (var0->unknown_1_ == 2) {
@@ -107,7 +107,7 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
             if (func_020a94f8(&var3, 1) != 0) {
                 var3.unknown_4_[0] = 0;
                 var3.unknown_0_ = ComputeCRC32_01ff85b8((char*)&var3 + 4, 0x10);
-                func_02075acc(0x10, &var3, 0x14, 0);
+                WriteSaveMemory_02075acc(0x10, &var3, 0x14, 0);
             }
         }
         var0->unknown_1_ = 3;

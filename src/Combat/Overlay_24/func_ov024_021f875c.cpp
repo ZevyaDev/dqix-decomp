@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_ov000_02156b38(int arg0, int arg1, unsigned int arg2);
+extern "C" int GetAttributeSusceptibility_ov000_02156b38(int battle, int combatantIndex, unsigned int attribute);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 
 struct Struct_ov024_021f875c { unsigned short unknown_0_; unsigned short unknown_2_; short unknown_4_; };
@@ -28,5 +28,5 @@ extern "C" ARM int func_ov024_021f875c(int* arg0, struct Struct_ov024_021f875c* 
 	} else {
 		var3 = (unsigned int)(arg2->unknown_8_ << 5) >> 27;
 	}
-	return func_ov000_02156b38(*arg0, arg1->unknown_4_, var3);
+	return GetAttributeSusceptibility_ov000_02156b38(*arg0, arg1->unknown_4_, var3);
 }

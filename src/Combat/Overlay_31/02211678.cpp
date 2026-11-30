@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020c9b10(unsigned int* arg0);
+extern "C" void GatherRandomSeed_020c9b10(unsigned int* seed);
 
 struct Struct_ov031_02211678 {
 	unsigned int unknown_0_;
@@ -14,7 +14,7 @@ extern "C" ARM void func_ov031_02211678(Struct_ov031_02211678* arg0, unsigned in
 	unsigned int var1;
 	unsigned long long var2;
 
-	func_020c9b10(var0);
+	GatherRandomSeed_020c9b10(var0);
 	var1 = 1;
 	do {
 		var0[var1] = var0[var1] ^ *(unsigned int*)((char*)&var0[var1] - 4);

@@ -11,8 +11,8 @@ struct ActiveZone_020fdd44;
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 struct ActiveZone_02028bac { unsigned char unknown_0_[0x318]; };
 extern "C" struct ActiveZone_02028bac* GetActiveZoneByIndex_02028bac(struct ActiveZone_02028bac* zones, int index);
-struct Struct_020288e0;
-extern "C" void func_020289c4(struct Struct_020288e0* arg0);
+struct ActiveZone_020288e0;
+extern "C" void ResetActiveZone_020289c4(struct ActiveZone_020288e0* activeZone);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov017_0219fec0(void*) {
 	GetZone3D_02012fe4();
 	struct ActiveZone_020fdd44* var0 = GetActiveZones_02027ca4();
 	struct ActiveZone_02028bac* var1 = GetActiveZoneByIndex_02028bac((struct ActiveZone_02028bac*)var0, 0);
-	func_020289c4((struct Struct_020288e0*)var1);
+	ResetActiveZone_020289c4((struct ActiveZone_020288e0*)var1);
 	void* var2 = (void*)(*(SafeAllocator**)((unsigned char*)var1 + 0x10))->GetSignedAllocator();
 	if (var2) {
 		(*(SafeAllocator**)((unsigned char*)var1 + 0x10))->Destroy();

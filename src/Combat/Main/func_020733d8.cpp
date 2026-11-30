@@ -42,12 +42,12 @@ struct Struct_02028430_2 { unsigned char unknown_0_; unsigned char unknown_1_[0x
 struct Struct_02028430 { unsigned char unknown_0_[2]; unsigned char unknown_2_; unsigned char unknown_3_; struct Struct_02028430_2* unknown_4_; };
 extern "C" struct Struct_02028430_2* func_02028430(struct Struct_02028430* arg0, int arg1);
 
-struct Struct_020283c0 { unsigned char unknown_0_; unsigned char unknown_1_[0xF]; };
-struct Struct_0201a300_11 { unsigned char unknown_0_[2]; unsigned char unknown_2_; unsigned char unknown_3_; struct Struct_020283c0* unknown_4_; };
-extern "C" struct Struct_020283c0* func_020283c0(struct Struct_0201a300_11* arg0, int arg1);
+struct NodeGraphNode_020283c0 { unsigned char id_0_; unsigned char unknown_1_[0xF]; };
+struct NodeGraph_0201a300_11 { unsigned char unknown_0_[2]; unsigned char nodeCount_2_; unsigned char unknown_3_; struct NodeGraphNode_020283c0* pNodes_4_; };
+extern "C" struct NodeGraphNode_020283c0* FindNodeGraphNode_020283c0(struct NodeGraph_0201a300_11* graph, int nodeId);
 
-struct Struct_02028460_2 { unsigned char unknown_0_[2]; unsigned char unknown_2_; unsigned char unknown_3_[1]; void* unknown_4_; };
-extern "C" int func_02028460(struct Struct_02028460_2* arg0, Vector3i* arg1);
+struct NodeGraph_02028460_2 { unsigned char unknown_0_[2]; unsigned char nodeCount_2_; unsigned char unknown_3_[1]; void* pNodes_4_; };
+extern "C" int FindNearestNodeGraphNodeIndex_02028460(struct NodeGraph_02028460_2* graph, Vector3i* position);
 
 struct Struct_020733d8 { Vector3i unknown_0_; Vector3i unknown_c_; };
 extern "C" int IsPointInBoundingBox_02031118(Vector3i* point, struct Struct_020733d8* box);
@@ -97,7 +97,7 @@ struct Struct_020733d8_7 {
 };
 
 static inline int inline_020733d8(unsigned char* arg0) {
-    return ((struct Struct_0201a300_11*)(arg0 + Enum_020733d8_24))->unknown_2_;
+    return ((struct NodeGraph_0201a300_11*)(arg0 + Enum_020733d8_24))->nodeCount_2_;
 }
 
 #define SELF_MODE(self) (((struct Struct_020733d8_4*)((self) + 2))->unknown_0_0_)
@@ -333,7 +333,7 @@ extern "C" ARM void func_020733d8(unsigned char* arg0, int arg1) {
                 (struct Struct_02028430*)(arg0 + Enum_020733d8_24), *(unsigned short*)((char*)var75 + 0xb8));
             if (var74 == 0) {
                 func_02034104(&var49, var75);
-                var73 = func_02028460((struct Struct_02028460_2*)(arg0 + Enum_020733d8_24), &var49);
+                var73 = FindNearestNodeGraphNodeIndex_02028460((struct NodeGraph_02028460_2*)(arg0 + Enum_020733d8_24), &var49);
                 if (var73 < 0) {
                     var10 = -1;
                     break;
@@ -409,7 +409,7 @@ extern "C" ARM void func_020733d8(unsigned char* arg0, int arg1) {
                 var69 = var68[rand() % var70]->unknown_0_;
             }
 
-            var56 = (struct Struct_020733d8_7*)func_020283c0((struct Struct_0201a300_11*)(arg0 + Enum_020733d8_24), var69);
+            var56 = (struct Struct_020733d8_7*)FindNodeGraphNode_020283c0((struct NodeGraph_0201a300_11*)(arg0 + Enum_020733d8_24), var69);
             if (var56 == 0) {
                 var10 = -1;
                 break;
@@ -487,7 +487,7 @@ extern "C" ARM void func_020733d8(unsigned char* arg0, int arg1) {
             continue;
         }
 
-        var12 = (struct Struct_020733d8_7*)func_020283c0((struct Struct_0201a300_11*)(arg0 + Enum_020733d8_24), var10);
+        var12 = (struct Struct_020733d8_7*)FindNodeGraphNode_020283c0((struct NodeGraph_0201a300_11*)(arg0 + Enum_020733d8_24), var10);
         if (var12 == 0) {
             continue;
         }

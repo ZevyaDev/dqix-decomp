@@ -6,7 +6,7 @@ extern "C" void func_ov015_021933ac(struct Struct_ov015_02193294* arg0);
 
 struct GameResources;
 void InitializeBrightnessState(GameResources*);
-extern "C" unsigned int func_02029568(void* arg0);
+extern "C" unsigned int InitTextMenu_02029568(void* menu);
 
 // USA: func_ov015_02193294
 extern "C" ARM void func_ov015_02193294(void* arg0) {
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov015_02193294(void* arg0) {
     *(int*)(var0 + 0x2c0) = 0;
     *(int*)(var0 + 0x84) = 0;
 
-    func_02029568(var0 + 0x2c4);
+    InitTextMenu_02029568(var0 + 0x2c4);
 
     *(int*)(var0 + 0x304) = 1;
     *(int*)(var0 + 0x344) = 0;

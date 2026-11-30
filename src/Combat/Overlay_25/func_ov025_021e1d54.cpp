@@ -13,9 +13,9 @@ struct Struct_ov025_021e1d54_2 {
 };
 
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
-extern "C" void func_020493b8(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetCombatantDestinationCell_020493b8(unsigned char* combatant, unsigned char cell);
 extern "C" void func_ov025_021e169c(unsigned char* arg0, int arg1);
-extern "C" void func_ov000_0216f82c(Struct_ov025_021e1d54* arg0, const int* arg1);
+extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e1d54* outAdjacentCells, const int* cell);
 extern "C" void func_ov025_021e13e0(unsigned char* arg0, Struct_ov025_021e1d54_2* arg1);
 extern "C" void __clear(void* arg0, int arg1);
 
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned 
     Struct_ov025_021e1d54 var5;
     int var6;
     var4 = GetCombatantCell_020493a4(arg0->unknown_8_);
-    func_ov000_0216f82c(&var3, &var4);
+    GetAdjacentCells_ov000_0216f82c(&var3, &var4);
     var0 = var3;
     unsigned char var7 = 0;
     for (int var8 = 0; var8 < 6; var8++) {
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned 
         int var12 = var0.unknown_0_[var11];
         if (var12 == 0xff) continue;
         var6 = var12;
-        func_ov000_0216f82c(&var5, &var6);
+        GetAdjacentCells_ov000_0216f82c(&var5, &var6);
         var2 = var5;
         for (int var13 = 0; var13 < 6; var13++) {
             int var14 = var2.unknown_0_[var13];
@@ -67,6 +67,6 @@ extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned 
         if (var10 < 0x51) {
             func_ov025_021e13e0(arg1, arg0);
         }
-        func_020493b8(arg0->unknown_8_, var10);
+        SetCombatantDestinationCell_020493b8(arg0->unknown_8_, var10);
     }
 }

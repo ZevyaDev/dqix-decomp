@@ -10,7 +10,7 @@ extern Struct_ov031_02249198_2 data_ov031_02249198[];
 extern Struct_ov031_02249198_2 data_ov031_0224919a[];
 extern Struct_ov031_02249198_2 data_ov031_0224919c[];
 extern Struct_ov031_02249198_2 data_ov031_0224919e[];
-extern Struct_ov031_02290cc8_3 data_ov031_02290cc8;
+extern Struct_ov031_02290cc8_3 gSetupMethodPage_ov031_02290cc8;
 extern "C" int func_ov031_02227570(unsigned int);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
@@ -27,12 +27,12 @@ extern "C" ARM void func_ov031_02233524(void) {
         Struct_ov031_02233524_2* var2 = (Struct_ov031_02233524_2*)&data_ov031_02249158[func_ov031_02227570(1)].unknown1_0_[var1];
         if (IsTouchPressInRect_ov031_0223d49c(var2)) {
             SetButtonBarChoice_ov031_02222e20(1);
-            data_ov031_02290cc8.unknown_1_ = var0;
+            gSetupMethodPage_ov031_02290cc8.unknown_1_ = var0;
             ShowCornerCursor_ov031_022237dc(
-                data_ov031_02249198[func_ov031_02227570(1)].unknown_0_[data_ov031_02290cc8.unknown_1_].unknown_0_,
-                data_ov031_0224919c[func_ov031_02227570(1)].unknown_0_[data_ov031_02290cc8.unknown_1_].unknown_0_,
-                data_ov031_0224919a[func_ov031_02227570(1)].unknown_0_[data_ov031_02290cc8.unknown_1_].unknown_0_,
-                data_ov031_0224919e[func_ov031_02227570(1)].unknown_0_[data_ov031_02290cc8.unknown_1_].unknown_0_);
+                data_ov031_02249198[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
+                data_ov031_0224919c[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
+                data_ov031_0224919a[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
+                data_ov031_0224919e[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_);
             return;
         }
         ++var0;

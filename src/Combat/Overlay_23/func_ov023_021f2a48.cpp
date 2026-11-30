@@ -50,7 +50,7 @@ extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int, int);
 extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0*);
-extern "C" int func_020ac020(void*, short*, int*, int);
+extern "C" int GetDefeatedMonsterListEntries_020ac020(void*, short*, int*, int);
 extern "C" void func_020abe84(void*, short*, Struct_ov023_021ed7e0*, int);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
 
@@ -120,7 +120,7 @@ extern "C" ARM int func_ov023_021f2a48(Struct_ov023_021f2a48_6* arg0) {
             Struct_ov023_021ed7e0 var21;
             func_ov023_021ed7e0(&var21);
             short var22 = var12->unknown_10_;
-            if (func_020ac020(0, &var22, (int*)&var21, 1)) {
+            if (GetDefeatedMonsterListEntries_020ac020(0, &var22, (int*)&var21, 1)) {
                 switch (arg0->unknown_58d0_[var1->unknown_e4_].unknown_4_) {
                 case 1: { unsigned int var23 = var21.unknown_1_3_ + 1; if (var23 > 99) var23 = 99; var21.unknown_1_3_ = var23; break; }
                 case 2: { unsigned int var24 = var21.unknown_2_2_ + 1; if (var24 > 99) var24 = 99; var21.unknown_2_2_ = var24; break; }

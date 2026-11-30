@@ -53,7 +53,7 @@ extern "C" ARM void func_0202cb50(Struct_0202cb50* arg0)
                 break;
             } else if (gLocalWirelessLink_021015a0.unknown_34_ == 4) {
                 int var2 = 15;
-                int var3 = func_020d5d34(&data_02102be0, 13, var2, 0x74, data_020ef7a8);
+                int var3 = StartWirelessRecordShare_020d5d34(&data_02102be0, 13, var2, 0x74, data_020ef7a8);
                 if (var3) {
                     SetLocalWirelessLinkError_0202c848(var3);
                     gLocalWirelessLink_021015a0.unknown_10_ = 9;

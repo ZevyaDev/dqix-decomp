@@ -7,9 +7,9 @@ struct KeyRepeat_02081f20_2;
 struct SoundEffectManager_02108760;
 struct Struct_ov003_02162f40_3;
 struct Struct_02018300_3;
-struct Struct_02081198;
+struct MenuLayout_02081198;
 struct MenuLayout_02081164;
-struct Struct_02086a04;
+struct Party_02086a04;
 
 struct Struct_ov003_0216201c {
 #if defined(jpn)
@@ -92,14 +92,14 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int
 extern "C" void func_ov003_0217e5dc(Struct_ov003_02162f40_3 *, unsigned char);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" Struct_ov003_0216253c *func_ov003_02160bd0(void *, int);
-extern "C" void func_02081198(Struct_02081198 *, int, int);
+extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198 *, int, int);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164 *, int, int);
 extern "C" void func_ov003_02165c9c(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_02166f80(void *, int, int);
 extern "C" int func_ov003_02160b84(void *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02161344(Struct_ov003_02154af4_3 *);
-extern "C" void func_02086a04(Struct_02086a04 *, int);
+extern "C" void RemovePattyMember_02086a04(Party_02086a04 *, int);
 extern "C" int func_ov003_02166a90(Struct_ov003_02154af4_3 *, int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3 *, int);
 
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         }
         var1->unknown_36_ = arg0->unknown_492_;
         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
-        func_02081198((Struct_02081198 *) var1, 5, 1);
+        SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198 *) var1, 5, 1);
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164 *) var1, 5, 1);
         OpenMenuLayoutWindow_020813ec(var1, 5);
         func_ov003_02165c9c(arg0);
@@ -241,7 +241,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
     } else if (var0 == 7) {
         arg0->unknown_4a3_  = 7;
         arg0->unknown_4a4_ = 0;
-        func_02086a04((Struct_02086a04 *) inline_ov003_02162f40(), (signed char) arg0->unknown_480_);
+        RemovePattyMember_02086a04((Party_02086a04 *) inline_ov003_02162f40(), (signed char) arg0->unknown_480_);
     } else if (var0 == 10) {
         if (func_ov003_02166a90(arg0, arg0->unknown_480_) == 0) {
             return;

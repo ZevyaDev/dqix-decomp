@@ -124,10 +124,10 @@ struct Struct_ov017_0218e674;
 struct Struct_02033834_2;
 struct Struct_02033834;
 struct Struct_02033b68;
-struct Struct_02028460_3 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+struct Position_02028460_3 {
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
 
 struct Struct_02061c04_10 {
@@ -176,7 +176,7 @@ extern "C" void func_ov017_0219593c(void);
 extern "C" void func_020939dc(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
-extern "C" void func_02093a14(char* arg0);
+extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" void QueueNotice_02094030(int* noticeQueue, int noticeId, int arg2, signed char memberIndex);
 extern "C" int func_0209494c(struct Struct_0209494c* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -247,7 +247,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
     unsigned char var1[15];
     int var2[3];
     int var3[3];
-    struct Struct_02028460_3 var4;
+    struct Position_02028460_3 var4;
     unsigned char var5[4];
 
     GameState* var6;
@@ -302,7 +302,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
         }
         if (var15 != 0) {
             RestartMapDisplay_020dc2d0(0);
-            func_02093a14((char*)var13);
+            ClearNoticeQueue_02093a14((char*)var13);
             QueueNotice_02094030(var13, 4, -1, 0);
             *(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_738) = 0;
             *(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_739) = 0;
@@ -556,14 +556,14 @@ dispatched:
         var42 = var6->GetPartyMemberByIndex(GetPartyLeaderObjectIndex_02039888(var42));
         if (var42 == NULL) continue;
         if ((((struct Struct_ov017_021941fc_3*)((char*)var42 + 0xc1))->unknown_0_0_ & 1) == 0 && var41->unknown_3_4_) {
-            var4.unknown_0_ = var41->unknown_8_ << 7;
-            var4.unknown_4_ = var41->unknown_a_ << 7;
-            var4.unknown_8_ = var41->unknown_c_ << 7;
+            var4.x_0_ = var41->unknown_8_ << 7;
+            var4.y_4_ = var41->unknown_a_ << 7;
+            var4.z_8_ = var41->unknown_c_ << 7;
             int var43 = var41->unknown_e_;
             *(Vector3i*)((int*)((char*)var42 + 0xd4)) = *(Vector3i const*)((int*)&var4);
             *(unsigned char*)((char*)var42 + 0xe0) |= 0x10;
             SetFacing_02033834((struct Struct_02033834_2*)var42, var43);
-            struct Struct_02028460_3 var44 = *(struct Struct_02028460_3*)((char*)var42 + 0x44);
+            struct Position_02028460_3 var44 = *(struct Position_02028460_3*)((char*)var42 + 0x44);
             if (Vector3fix_Distance((const Vector3fix*)&var4, (const Vector3fix*)&var44) > 0x1000) {
                 *(Vector3i*)(&var42->obj3D_.position_.x) = *(Vector3i const*)((int*)&var4);
                 SetFacingInstantly_02033874((struct Struct_02033834*)var42, var43);

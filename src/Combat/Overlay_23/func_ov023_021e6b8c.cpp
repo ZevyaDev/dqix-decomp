@@ -58,7 +58,7 @@ void GetButtonSize_ov003_0215ec68(int, short*, short*);
 void func_0205b890(Struct_ov023_021e6b8c*, int, Struct_ov023_021e6b8c_4*);
 void* memcpy(void*, const void*, unsigned int);
 int func_020420e8(const char*, int);
-void func_0205b734(void*, short, short, short, short, short);
+void FillCanvasRect_0205b734(void*, short, short, short, short, short);
 int DrawCanvasText_0205b234(void*, short, short, const char*, unsigned char, unsigned char);
 void LoadToMainObjVRAM(const void*, unsigned int, unsigned int);
 }
@@ -100,7 +100,7 @@ extern "C" ARM void func_ov023_021e6b8c(Struct_ov023_021e6b8c_7* arg0, unsigned 
     InitCanvas_0205b20c(&var12);
     SetCanvasCharacterData_0205b220(&var12, (int)arg0->unknown_137c_);
     SetCanvasRects_0205b228(&var12, (int)var3, 3);
-    func_0205b734(&var12, 9, 9, (short)(var1 + 7), (short)(var2 + 7), 9);
+    FillCanvasRect_0205b734(&var12, 9, 9, (short)(var1 + 7), (short)(var2 + 7), 9);
     DrawCanvasText_0205b234(&var12, (short)(var11 + 8), 10, var10, 2, 1);
     CleanInvalidateCacheRange((const void*)(arg0->unknown_137c_), arg3);
     LoadToMainObjVRAM(arg0->unknown_137c_, arg1, arg3);

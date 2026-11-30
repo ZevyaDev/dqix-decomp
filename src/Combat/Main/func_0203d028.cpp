@@ -80,7 +80,7 @@ extern "C" unsigned int* func_020d6c00(void);
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 extern "C" int IsQuestersRestLobbyZone_02098210(int questersRest, int zoneId);
 
-extern "C" void func_020404c0(int* arg0);
+extern "C" void InitNPC_020404c0(int* npc);
 
 struct Struct_0203d028_9 {
     char unknown_0_[0xa];
@@ -145,7 +145,7 @@ extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped,
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" int func_020cede0(void);
-extern "C" int func_020cedc0(int arg0);
+extern "C" int SetScreenPower_020cedc0(int isOn);
 
 extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
 
@@ -168,7 +168,7 @@ extern "C" void func_0203db24(unsigned char* arg0, int arg1);
 struct Struct_0203d028_14;
 extern "C" void func_0203f02c(struct Struct_0203d028_14* arg0, int arg1, int arg2, char* arg3, int arg4, int arg5);
 
-extern "C" void func_0203f138(void* arg0, int arg1);
+extern "C" void SetNPCSpriteAnimation_0203f138(void* sprite, int animationIndex);
 
 extern "C" void func_0203e8f8(void* arg0, void* arg1, void* arg2);
 
@@ -364,7 +364,7 @@ extern "C" ARM void func_0203d028(struct Struct_0203d028_25* arg0, void* arg1, S
     while (var2 != 0) {
         struct Struct_0203d028_24* var10 = (struct Struct_0203d028_24*)arg2->Allocate(0x20);
         if (var10 == 0) goto abort_unlock;
-        func_020404c0((int*)var10);
+        InitNPC_020404c0((int*)var10);
         struct Struct_0203d028_9* var11 = FindNPCPlacement_0206db20(&arg0->unknown_94_, var2->unknown_0_);
         SetNPCData_02040520((int*)var10, (int)var2);
         SetNPCPlacement_02040530((int*)var10, (int)var11);
@@ -419,7 +419,7 @@ extern "C" ARM void func_0203d028(struct Struct_0203d028_25* arg0, void* arg1, S
                     }
                     SetGlobalFlags_020466e4(var5, 0x400000);
                     if (!func_020cede0()) {
-                        while (func_020cedc0(1) == 0) {
+                        while (SetScreenPower_020cedc0(1) == 0) {
                         }
                         SleepCurrentContext(1);
                     }
@@ -463,7 +463,7 @@ extern "C" ARM void func_0203d028(struct Struct_0203d028_25* arg0, void* arg1, S
                         func_0203f02c(*(struct Struct_0203d028_14**)((char*)var10 + 0x14), (int)var35, (int)arg2, arg3, 0, 0);
                     }
                     if (var10->unknown_14_ != 0) {
-                        func_0203f138(var10->unknown_14_, 1);
+                        SetNPCSpriteAnimation_0203f138(var10->unknown_14_, 1);
                     }
                     inline_0203d028_3(var10->unknown_14_, 0x3d);
                     inline_0203d028_4(var10->unknown_14_, 1);
@@ -569,7 +569,7 @@ extern "C" ARM void func_0203d028(struct Struct_0203d028_25* arg0, void* arg1, S
                     func_0203f02c(*(struct Struct_0203d028_14**)((char*)var10 + 0x14), (int)var45, (int)arg2, arg3, 0, 0);
                 }
                 if (var10->unknown_14_ != 0) {
-                    func_0203f138(var10->unknown_14_, 1);
+                    SetNPCSpriteAnimation_0203f138(var10->unknown_14_, 1);
                 }
                 inline_0203d028_3(var10->unknown_14_, 0x3d);
                 var12 = 1;

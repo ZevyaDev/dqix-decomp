@@ -60,7 +60,7 @@ struct Struct_ov000_02170538_2 {
 };
 
 extern "C" int func_ov000_0217f5dc(struct Struct_ov000_02170538_2* arg0);
-extern "C" int func_ov000_02170c7c(struct Struct_ov000_02170538_2* arg0);
+extern "C" int GetHPLevel_ov000_02170c7c(struct Struct_ov000_02170538_2* panel);
 #if defined(jpn)
 extern "C" int func_ov000_02171a74(struct Struct_ov000_02170538_2* arg0);
 #else
@@ -81,7 +81,7 @@ extern const struct Struct_ov000_021832f4 {
 extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, int arg1, int arg2, int arg3) {
     if (arg0->unknown_4c_ < 0) return;
     if (!func_ov000_0217f5dc(arg0)) return;
-    int var0 = func_ov000_02170c7c(arg0);
+    int var0 = GetHPLevel_ov000_02170c7c(arg0);
     if (arg0->unknown_24_ & 4) {
         int var1[2] = { arg0->unknown_44_ + 0x25, arg0->unknown_44_ + 0x26 };
         int var2[2] = { arg0->unknown_48_ + 0xb, arg0->unknown_48_ + 0xb };

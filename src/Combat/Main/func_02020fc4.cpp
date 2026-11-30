@@ -10,11 +10,11 @@
 
 struct Struct_02020fc4;
 struct Struct_02020fc4_2;
-struct Struct_02020fc4_3;
+struct BGImage_02020fc4_3;
 
 extern "C" void func_0203bb1c(struct Struct_02020fc4* arg0);
 extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
-extern "C" void func_0203bcb8(struct Struct_02020fc4_3* arg0, int arg1, int arg2);
+extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
 extern "C" int func_0203b784(int* arg0, int arg1, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
 extern "C" void* GetBGVRAMManager_0203b628(void);
 
@@ -52,7 +52,7 @@ extern "C" ARM void func_02020fc4(struct Struct_02020fc4_4* arg0, Type_02020fc4 
         for (var4 = 0; var4 < 0x20 / arg0->unknown_79_; var4++) {
             int var5;
             for (var5 = 0; var5 < 0x20 / arg0->unknown_78_; var5++) {
-                func_0203bcb8((struct Struct_02020fc4_3*)((char*)arg0 + 0x78),
+                DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)arg0 + 0x78),
                                     var5 * arg0->unknown_78_, var4 * arg0->unknown_79_);
             }
         }

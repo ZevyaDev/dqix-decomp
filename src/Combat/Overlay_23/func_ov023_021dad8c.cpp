@@ -27,7 +27,7 @@ struct Struct_ov023_021dad8c_3 {
     unsigned int unknown_7_5_ : 3;
 };
 struct Struct_ov023_021dad8c_2 { Struct_ov023_021dad8c_3* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
-extern "C" int func_020de574(Struct_020de5b0*, Struct_ov000_021700dc*);
+extern "C" int ResolveItemNamePointer_020de574(Struct_020de5b0*, Struct_ov000_021700dc*);
 extern "C" int func_020de5b0(Struct_020de5b0*);
 
 // USA: func_ov023_021dad8c
@@ -51,8 +51,8 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
             Struct_ov000_021700dc* var6 = var0.unknown_c_;
             int var7;
             unsigned short var8;
-            if (var6 && (var8 = var0.unknown_0_.unknown_0_) && (unsigned int)func_020de574) {
-                for (var7 = 0; var7 < var8; ++var7, ++var6) func_020de574(&var0, var6);
+            if (var6 && (var8 = var0.unknown_0_.unknown_0_) && (unsigned int)ResolveItemNamePointer_020de574) {
+                for (var7 = 0; var7 < var8; ++var7, ++var6) ResolveItemNamePointer_020de574(&var0, var6);
             }
             var0.unknown_0_.unknown_b_7_ = 1;
             arg2->unknown_b_7_ = 1;

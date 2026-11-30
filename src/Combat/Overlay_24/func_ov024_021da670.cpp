@@ -9,7 +9,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObje
 extern "C" void func_ov000_021554f4(void*,int,int,Struct_ov024_021da670_3*,int,int);
 struct Struct_02088f68;
 extern "C" void func_02088f68(Struct_02088f68*);
-extern "C" void func_02088474(void*,int,int);
+extern "C" void SetInactive_02088474(void*,int,int);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" void func_0208826c(unsigned char*);
@@ -18,7 +18,7 @@ struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(Struct_ov024_021da670_7*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 struct Struct_ov024_021da670_8;
-extern "C" int func_ov024_021da9c8(Struct_ov024_021da670_8*);
+extern "C" int IsInactive_ov024_021da9c8(Struct_ov024_021da670_8*);
 extern "C" unsigned short func_ov024_021e9018(Struct_ov024_021da670*,int,int,int);
 extern "C" void func_ov024_021e8cfc(Struct_ov024_021da670*,GameObject*,int,int);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
@@ -61,7 +61,7 @@ extern "C" ARM void* func_ov024_021da670(Struct_ov024_021da670* arg0,int arg1,in
         switch(inline_ov017_021c6d50_4((Struct_ov024_021da670_5*)var0->currentStats_)){
         case 1:
             var2=0x93;
-            func_02088474(var0->currentStats_,10,0);
+            SetInactive_02088474(var0->currentStats_,10,0);
             break;
         case 2:
             ((unsigned char*)arg0->unknown_10_)[0x8e96]=HasTension_ov024_021da998((Struct_ov024_021da670_6*)var0);
@@ -80,7 +80,7 @@ extern "C" ARM void* func_ov024_021da670(Struct_ov024_021da670* arg0,int arg1,in
         var2=0x70;
     }else if(IsAsleep_020882f8((unsigned char*)var0->currentStats_)){
         var2=0x44;
-    }else if(func_ov024_021da9c8((Struct_ov024_021da670_8*)var0)){
+    }else if(IsInactive_ov024_021da9c8((Struct_ov024_021da670_8*)var0)){
         var2=func_ov024_021e9018(arg0,arg2,((Struct_ov024_021da670_5*)var0->currentStats_)->unknown_22_.unknown_0_2_,1);
         SetActionResultFlag_ov000_02159eac(arg0->unknown_10_,&var3,0x27);
     }

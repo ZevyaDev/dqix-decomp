@@ -14,11 +14,11 @@ struct NPC_0203dce4 {
     int flags_0_;
     unsigned char unknown_4_[0x10];
     void* pSprite_14_;
-    void* unknown_18_;
-    void* unknown_1c_;
+    void* pModelObject_18_;
+    void* pGameObject_1c_;
 };
 
-extern "C" void func_02040af0(NPC_0203dce4* arg0, int arg1);
+extern "C" void SetNPCFacing_02040af0(NPC_0203dce4* npc, int angle);
 extern "C" int func_020409e0(NPC_0203dce4* arg0);
 extern "C" int func_02040a20(NPC_0203dce4* arg0);
 

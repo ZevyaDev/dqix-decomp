@@ -5,11 +5,11 @@ enum { Enum_ov003_02170b74_1120 = 0x35c };
 enum { Enum_ov003_02170b74_1120 = 0x460 };
 #endif
 
-struct Struct_020827c4;
+struct Appearance_020827c4;
 
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void VectorizedMemset(void* dst, int val, unsigned int len);
-extern "C" void func_020827c4(struct Struct_020827c4* arg0);
+extern "C" void InitAppearance_020827c4(struct Appearance_020827c4* appearance);
 
 struct Struct_ov003_02170b74_2 {
     char unknown_0_[0xb];
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov003_02170b74(struct Struct_ov003_02170b74* arg0) {
         var1->unknown_71_1_ = 300;
         var1->unknown_72_3_ = 706;
         arg0->unknown_460_[var0].unknown_74_ = 0;
-        func_020827c4((struct Struct_020827c4*)var1->unknown_1a_);
+        InitAppearance_020827c4((struct Appearance_020827c4*)var1->unknown_1a_);
         VectorizedMemset(var1->unknown_38_, 0, 0x18);
         VectorizedMemset(var1->unknown_50_, 0, 0x1c);
     }

@@ -82,7 +82,7 @@ extern "C" void func_ov017_021b2c0c(Struct_0206f81c_4* arg0, unsigned int arg1);
 extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
-extern "C" void func_02072928(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3, void* arg4, unsigned char arg5);
+extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount);
 extern "C" int CompareStrings_020d3018(const char* left, const char* right);
 extern "C" int ParseDecimal_02005a94(signed char* string);
 extern "C" void func_ov017_021ba90c(Struct_ov017_0219bfb4* arg0);
@@ -223,8 +223,8 @@ extern "C" ARM void func_ov017_0219bfb4(int arg0, unsigned short arg1) {
         __clear(var29, 8);
         char var30[8];
         __clear(var30, 8);
-        func_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var29, var27);
-        func_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var30, var28);
+        LoadStringById_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var29, var27);
+        LoadStringById_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var30, var28);
         int var31 = 0;
         int var32 = 0;
         if (CompareStrings_020d3018(var29, &data_ov017_021d75fa)) {
@@ -246,7 +246,7 @@ extern "C" ARM void func_ov017_0219bfb4(int arg0, unsigned short arg1) {
             } else {
                 var34 = (unsigned int)var26 * 4 + 3;
             }
-            func_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var23, var34);
+            LoadStringById_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var23, var34);
             break;
         }
     }

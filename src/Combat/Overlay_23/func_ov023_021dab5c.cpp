@@ -7,19 +7,19 @@
 
 extern "C" int GetMenuCursorItemCount_0205bafc(void*);
 
-extern "C" ARM void func_ov023_021dab5c(Struct_ov009_021842a0* arg0, int arg1, int arg2, int arg3, int arg4) {
+extern "C" ARM void func_ov023_021dab5c(CompanionCreationMenu_ov009_021842a0* arg0, int arg1, int arg2, int arg3, int arg4) {
     int var0 = arg4 << 12;
     int var1 = arg1 << 12;
     int var2 = arg2 << 12;
     int var3, var4, var5, var6;
-    if (arg0->unknown_c58_ == 1) {
+    if (arg0->step_c58_ == 1) {
         int var7 = var1 + (arg3 << 12);
         int var8 = var2 + var0;
         var3 = var1 - 0x7000;
         var5 = var2 - 0x7000;
         var4 = var7 - 0x1000;
         var6 = var8 - 0x1000;
-        if (GetMenuCursorItemCount_0205bafc(&arg0->unknown_bec_) == 8 && arg0->unknown_bec_.unknown_c_ == 1) {
+        if (GetMenuCursorItemCount_0205bafc(&arg0->keyCursor_bec_) == 8 && arg0->keyCursor_bec_.unknown_c_ == 1) {
             var3 = var1 - 0x4000;
             var5 = var2 - 0x4000;
             var4 = var7 - 0x4000;

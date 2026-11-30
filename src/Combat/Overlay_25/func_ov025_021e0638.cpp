@@ -106,7 +106,7 @@ extern "C" void func_ov025_021e20ec(void* arg0, SafeAllocator* arg1);
 extern "C" int func_ov025_021e2148(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern "C" void func_ov025_021e120c(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void func_020c9be0(void);
-extern "C" void func_ov000_0216f82c(Struct_ov025_021e0638_3* arg0, const int* arg1);
+extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e0638_3* outAdjacentCells, const int* cell);
 extern "C" void GetCellPosition_ov000_0216f74c(Struct_ov025_021e0638_5* cell, const int* arg1);
 struct Vector3i;
 extern "C" void __clear(void* arg0, int arg1);
@@ -280,10 +280,10 @@ found:
                 int var60;
                 Struct_ov025_021e0638_12* var61;
                 var19 = var51;
-                func_ov000_0216f82c(&var20, &var19);
+                GetAdjacentCells_ov000_0216f82c(&var20, &var19);
                 var22 = var20;
                 var17 = var50;
-                func_ov000_0216f82c(&var18, &var17);
+                GetAdjacentCells_ov000_0216f82c(&var18, &var17);
                 var21 = var18;
                 var54 = 0;
                 for (var53 = 0; var53 < 6; var53++) {

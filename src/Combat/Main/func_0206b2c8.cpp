@@ -9,7 +9,7 @@
 extern "C" unsigned short* func_0206c730(void*, unsigned short, unsigned short*);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void CloseMessageWindow_02043124(void*);
-extern "C" void func_0206b104(void*);
+extern "C" void ReleaseMessageTextGlyphs_0206b104(void*);
 extern "C" void func_0206aa28(void*);
 
 // JPN: func_0206cbe8
@@ -22,7 +22,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
         CloseMessageWindow_02043124(arg0);
         return;
     }
-    func_0206b104(arg0);
+    ReleaseMessageTextGlyphs_0206b104(arg0);
     memset(var0->unknown_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
     var0->unknown_24_ = var2;
@@ -35,7 +35,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
 extern "C" void* func_0206ac94(void* arg0);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
-extern "C" void func_0206b104(void* arg0);
+extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void func_0206aa28(void* arg0);
 extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 extern "C" int func_020d2ff0(const char* string);
@@ -61,7 +61,7 @@ extern "C" ARM void func_0206b2c8(Struct_020678bc* arg0, int, void*) {
         return;
     }
 
-    func_0206b104(arg0);
+    ReleaseMessageTextGlyphs_0206b104(arg0);
     memset(arg0->unknown_4c_, 0, 0x280);
     memset(arg0->unknown_50_, 0, 0x280);
     arg0->unknown_58_ = var0;

@@ -38,13 +38,13 @@ extern "C" ARM int GetGroundHeight_02018fbc(Zone3D* zone, Vector3fix* position) 
         if (zone->isInMainGrottoFloor_23b8_ == 0 || grottoTile == i) {
             Struct_02018fbc_3 packedTriangles;
             Struct_02018fbc_2 triangles[96];
-            int triangleCount = func_02017d90(zone, i, &packedTriangles, searchBox, 0);
+            int triangleCount = GetCollisionTriangles_02017d90(zone, i, &packedTriangles, searchBox, 0);
             if (triangleCount > 0) {
                 Struct_02018fbc_2* triangle = triangles;
                 int scale;
                 for (int j = 0; j < triangleCount; j++, triangle++) {
                     scale = packedTriangles.unknown_904_ << 12;
-                    func_02031188(triangle, &packedTriangles.unknown_0_[j][0]);
+                    UnpackCollisionTriangle_02031188(triangle, &packedTriangles.unknown_0_[j][0]);
                     Vector3fixMultiplyScalar(&triangle->unknown_0_, scale, &triangle->unknown_0_);
                     Vector3fixMultiplyScalar(&triangle->unknown_c_, scale, &triangle->unknown_c_);
                     Vector3fixMultiplyScalar(&triangle->unknown_18_, scale, &triangle->unknown_18_);

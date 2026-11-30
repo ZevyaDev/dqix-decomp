@@ -21,7 +21,7 @@ struct YesNoWindow_020e28dc;
 
 struct Struct_ov000_0217ab8c {
     char unknown_0_[Enum_ov003_021765b4_54];
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 extern "C" {
@@ -72,7 +72,7 @@ extern "C" ARM unsigned char func_ov003_021765b4(Struct_ov003_021765b4* arg0)
         short var6 = *arg0->unknown_ff8_;
         if (arg0->unknown_1000_ != var6)
         {
-            var4->unknown_36_ = var6;
+            var4->cursorTextId_36_ = var6;
             OpenMenuLayoutWindow_020813ec(var4, arg0->unknown_ffe_);
         }
     }

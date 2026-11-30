@@ -7,7 +7,7 @@ extern Struct_ov031_02248e12 data_ov031_02248e12[];
 extern Struct_ov031_02248e12 data_ov031_02248e16[];
 extern Struct_ov031_02248e12 data_ov031_02248e14[];
 extern Struct_ov031_02248e12 data_ov031_02248e18[];
-extern signed char data_ov031_02290c5c;
+extern signed char gOptionsPage_ov031_02290c5c;
 extern "C" int IsTouchPressInRect_ov031_0223d49c(TouchRect_ov031_02248d8e*);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_0222938c() {
             unsigned short var4 = data_ov031_02248e16[var2].unknown_0_;
             unsigned short var5 = data_ov031_02248e14[var2].unknown_0_;
             unsigned short var6 = data_ov031_02248e18[var2].unknown_0_;
-            data_ov031_02290c5c = var0;
+            gOptionsPage_ov031_02290c5c = var0;
             ShowCornerCursor_ov031_022237dc(var3, var4, var5, var6);
             return;
         }

@@ -223,7 +223,7 @@ void func_02046608(Struct_ov023_021f4c04*, int, char*, char*, int, int, int);
 void ClearPanelCommand_ov000_0217f518(Struct_ov026_021d8ba0_6*);
 void GetPartyMemberCommand_ov000_02162c14( BattleScene_ov000_02160da0*, int, void*);
 void func_ov000_0217fa60(void*);
-void func_ov000_02175258(void*);
+void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_02174c14(void*);
 void func_ov000_021814bc(void*);
 void func_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
@@ -232,7 +232,7 @@ void func_ov000_0217fcc4(void*, int);
 int IsLocalWirelessGuest_0202c540(int*);
 void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
 int func_ov026_021ddd84(GameResources*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, int);
-void func_ov017_021c847c();
+void SendPartyTacticsAndPositions_ov017_021c847c();
 void GetBattleString_020dd0b0(int, void*);
 #if defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int);
@@ -801,7 +801,7 @@ state1:
         GetPartyMemberCommand_ov000_02162c14(arg0, GetProtagonistObjectIndex_020100a8(var17), &arg0->unknown_54e4_);
         func_ov000_0217fa60(arg0->unknown_3760_);
         func_ov000_02176054(arg0->unknown_3760_);
-        func_ov000_02175258(arg0->unknown_3760_);
+        ExpandSelectedMemberPanel_ov000_02175258(arg0->unknown_3760_);
         func_ov000_02174c14(arg0->unknown_3760_);
         func_ov000_021814bc(arg0->unknown_3760_);
         arg0->unknown_54d2_ &= ~0x600;
@@ -894,7 +894,7 @@ state1:
             }
             func_ov017_021ca174(arg0->unknown_2a0_->unknown_8_);
             arg0->unknown_eac_ = 0x11;
-            func_ov017_021c847c();
+            SendPartyTacticsAndPositions_ov017_021c847c();
         }
     }
     if (arg0->unknown_eac_ == 0x11) {
@@ -1181,7 +1181,7 @@ state1:
                     func_ov017_021c894c(arg0->unknown_2a0_->unknown_8_);
                     func_ov017_021c8758(arg0->unknown_2a0_->unknown_8_);
                     func_ov017_021c8654();
-                    func_ov017_021c847c();
+                    SendPartyTacticsAndPositions_ov017_021c847c();
                     var119 = 1;
                     for (var120 = 0; var120 < 4; var120++) {
                         GameObject* var121;

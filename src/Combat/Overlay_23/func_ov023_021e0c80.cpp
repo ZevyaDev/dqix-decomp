@@ -8,7 +8,7 @@ extern "C" void func_ov023_021e0f44(void* arg0);
 
 struct Struct_020534ac;
 
-extern "C" int func_020ac020(void* arg0, short* arg1, int* arg2, int arg3);
+extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 
 struct Struct_ov023_021e0c80 {
     char unknown_0_;
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov023_021e0c80(void* arg0) {
     }
 
     if (var5 > 0) {
-        if (func_020ac020(0, var1, var0, var5)) {
+        if (GetDefeatedMonsterListEntries_020ac020(0, var1, var0, var5)) {
             int var14;
             for (var14 = 0; var14 < var5; var14++) {
                 short var15 = var1[var14];

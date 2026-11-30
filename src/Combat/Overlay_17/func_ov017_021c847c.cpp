@@ -27,60 +27,60 @@ extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int in
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
-struct Struct_ov017_021c847c {
+struct Party_ov017_021c847c {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberObjectIndices_f78_[4];
+    unsigned char memberCount_f7c_;
 };
 
-struct Struct_ov017_021c847c_2 {
-    unsigned char unknown_0_;
+struct PartyTacticsPacket_ov017_021c847c_2 {
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_[8];
+    unsigned char tacticsAndPositions_4_[8];
     unsigned char unknown_c_[8];
 };
 
-// USA: func_ov017_021c847c
-extern "C" ARM void func_ov017_021c847c(void) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    void* var2 = func_0202ae24();
+// USA: SendPartyTacticsAndPositions_ov017_021c847c
+extern "C" ARM void SendPartyTacticsAndPositions_ov017_021c847c(void) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    void* packetQueue = func_0202ae24();
 
-    struct Struct_ov017_021c847c_2 var3;
-    var3.unknown_0_ = 0x76;
-    char* var4 = (char*)var3.unknown_4_;
-    int var5;
-    for (var5 = 0; var5 < 4; var5++) {
-        var4[var5] = -1;
-        *(var4 + var5 + 4) = -1;
+    struct PartyTacticsPacket_ov017_021c847c_2 packet;
+    packet.kind_0_ = 0x76;
+    char* tacticsAndPositions = (char*)packet.tacticsAndPositions_4_;
+    int i;
+    for (i = 0; i < 4; i++) {
+        tacticsAndPositions[i] = -1;
+        *(tacticsAndPositions + i + 4) = -1;
     }
 
-    if (IsNotLocalWirelessGuest_0202c508((struct LocalWireless_0202c508*)var1)) {
-        int var6;
-        for (var6 = 0; var6 < 4; var6++) {
-            GameObject* var7 = GetCompanionByIndex_0200ff58(var0, var6);
-            if (var7 != NULL) {
-                int var8 = func_02053c6c((unsigned char*)var7);
-                if (var8 != 0) {
-                    var4[var6] = (unsigned char)*(int*)(var8 + Enum_ov017_021c847c_2380);
+    if (IsNotLocalWirelessGuest_0202c508((struct LocalWireless_0202c508*)wireless)) {
+        int companionIndex;
+        for (companionIndex = 0; companionIndex < 4; companionIndex++) {
+            GameObject* companion = GetCompanionByIndex_0200ff58(gameState, companionIndex);
+            if (companion != NULL) {
+                int memberData = func_02053c6c((unsigned char*)companion);
+                if (memberData != 0) {
+                    tacticsAndPositions[companionIndex] = (unsigned char)*(int*)(memberData + Enum_ov017_021c847c_2380);
                 }
             }
         }
     }
 
-    struct Struct_ov017_021c847c* var9 = (struct Struct_ov017_021c847c*)GetParty_02010828(var0);
-    int var10;
-    for (var10 = 0; var10 < var9->unknown_f7c_; var10++) {
-        unsigned char var11 = var9->unknown_f78_[var10];
-        GameObject* var12 = GetPartyMemberBaseByIndex_0200ff1c(var0, var11);
-        if (var12 != NULL) {
-            int var13 = func_02053c6c((unsigned char*)var12);
-            if (var13 != 0) {
-                unsigned int var14 = *(unsigned int*)(var13 + 0x78);
-                *(var4 + var11 + 4) = (unsigned char)((var14 << 1) >> 31);
+    struct Party_ov017_021c847c* party = (struct Party_ov017_021c847c*)GetParty_02010828(gameState);
+    int orderIndex;
+    for (orderIndex = 0; orderIndex < party->memberCount_f7c_; orderIndex++) {
+        unsigned char memberIndex = party->memberObjectIndices_f78_[orderIndex];
+        GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+        if (partyMemberBase != NULL) {
+            int memberData = func_02053c6c((unsigned char*)partyMemberBase);
+            if (memberData != 0) {
+                unsigned int positionWord = *(unsigned int*)(memberData + 0x78);
+                *(tacticsAndPositions + memberIndex + 4) = (unsigned char)((positionWord << 1) >> 31);
             }
         }
     }
 
-    QueueOutgoingPacket_0205e330(var2, &var3, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

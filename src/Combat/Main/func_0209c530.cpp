@@ -13,13 +13,13 @@ extern "C" void* func_020bc068(void* arg0, int arg1);
 extern "C" int func_0209c6bc(void* arg0);
 extern "C" void RestartMusic_0209c5e8(void* manager);
 
-struct Struct_0209c530 {
+struct MusicManager_0209c530 {
     char unknown_0_[0xb0];
-    int unknown_b0_;
-    int unknown_b4_;
-    short unknown_b8_;
-    short unknown_ba_;
-    void* unknown_bc_;
+    int musicState_b0_;
+    int heapState_b4_;
+    short musicIndex_b8_;
+    short battleMusicIndex_ba_;
+    void* musicHandle_bc_;
     void* unknown_c0_;
     void* unknown_c4_;
     unsigned char unknown_c8_;
@@ -27,34 +27,34 @@ struct Struct_0209c530 {
     short unknown_ca_;
     unsigned char unknown_cc_;
     unsigned char unknown_cd_;
-    short unknown_ce_;
+    short jingleIndex_ce_;
 };
 
-// USA: func_0209c530
-extern "C" ARM void func_0209c530(struct Struct_0209c530* arg0) {
-    if (arg0->unknown_b0_ != 2) return;
+// USA: EndBattleMusic_0209c530
+extern "C" ARM void EndBattleMusic_0209c530(struct MusicManager_0209c530* manager) {
+    if (manager->musicState_b0_ != 2) return;
 
-    StopMusic_0209c678((struct MusicManager_02109bf4_4*)arg0, 0);
-    arg0->unknown_b0_ = 1;
+    StopMusic_0209c678((struct MusicManager_02109bf4_4*)manager, 0);
+    manager->musicState_b0_ = 1;
 
-    if (func_0209c0f4(arg0->unknown_b8_, arg0->unknown_ba_) != 0) {
-        short var0 = arg0->unknown_b8_;
-        arg0->unknown_b8_ = -1;
-        PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)arg0, var0);
+    if (func_0209c0f4(manager->musicIndex_b8_, manager->battleMusicIndex_ba_) != 0) {
+        short musicIndex = manager->musicIndex_b8_;
+        manager->musicIndex_b8_ = -1;
+        PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)manager, musicIndex);
     } else {
-        if (arg0->unknown_b4_ > 0) {
-            RestoreSoundHeapState_0203aa80(arg0, arg0->unknown_b4_);
+        if (manager->heapState_b4_ > 0) {
+            RestoreSoundHeapState_0203aa80(manager, manager->heapState_b4_);
         }
-        func_0203ab6c(arg0, (void*)arg0->unknown_b8_);
+        func_0203ab6c(manager, (void*)manager->musicIndex_b8_);
         if (func_0209c140() != 0) {
-            StopMusic_0209c678((struct MusicManager_02109bf4_4*)arg0, 0);
+            StopMusic_0209c678((struct MusicManager_02109bf4_4*)manager, 0);
         } else {
-            func_020bc068(&arg0->unknown_bc_, 0);
-            if (func_0209c6bc(arg0) == 0) {
-                RestartMusic_0209c5e8(arg0);
+            func_020bc068(&manager->musicHandle_bc_, 0);
+            if (func_0209c6bc(manager) == 0) {
+                RestartMusic_0209c5e8(manager);
             }
         }
     }
 
-    arg0->unknown_ce_ = -1;
+    manager->jingleIndex_ce_ = -1;
 }

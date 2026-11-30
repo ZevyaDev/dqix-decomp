@@ -15,27 +15,27 @@ struct Struct_020d424c_2
     unsigned short unknown_16_;
     Type_020d42e0 unknown_18_[0x2c];
     Type_020d42e0 unknown_c8_;
-    Type_020d42e0 unknown_cc_[16];
-    void* unknown_10c_[16];
+    Type_020d42e0 receiveCallbacks_cc_[16];
+    void* receiveCallbackData_10c_[16];
     unsigned long unknown_14c_;
     unsigned short unknown_150_;
 };
 
 struct Struct_02114330
 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    void* unknown_8_;
-    void* unknown_c_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
-    unsigned char unknown_14_[6];
-    unsigned short unknown_1a_;
-    void* unknown_1c_;
-    unsigned short unknown_20_;
-    unsigned short unknown_22_;
+    unsigned short commandId_0_;
+    unsigned short result_2_;
+    unsigned short eventType_4_;
+    unsigned short receiverIndex_6_;
+    void* pReceiveBuffer_8_;
+    void* pPacket_c_;
+    unsigned short packetSize_10_;
+    unsigned short remoteConsoleIndex_12_;
+    unsigned char macAddress_14_[6];
+    unsigned short sequenceNumber_1a_;
+    void* pCallbackData_1c_;
+    unsigned short localConsoleIndex_20_;
+    unsigned short connectedMask_22_;
     unsigned char unknown_24_[24];
     unsigned short unknown_3c_;
     unsigned short unknown_3e_;
@@ -49,45 +49,45 @@ extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
 extern "C" unsigned short func_020d46fc();
 extern "C" unsigned short func_020d46cc();
 
-// USA: func_020d4770
-extern "C" ARM int func_020d4770(unsigned short arg0, Type_020d42e0 arg1, void* arg2)
+// USA: SetWirelessReceiveCallback_020d4770
+extern "C" ARM int SetWirelessReceiveCallback_020d4770(unsigned short receiverIndex, Type_020d42e0 callback, void* callbackData)
 {
-    int var0;
-    int var1;
-    Struct_02114330 var2;
-    if (arg1 != NULL)
+    int result;
+    int priorState;
+    Struct_02114330 notice;
+    if (callback != NULL)
     {
-        VectorizedMemset(&var2, 0, sizeof(Struct_02114330));
-        var2.unknown_0_ = 0x82;
-        var2.unknown_2_ = 0;
-        var2.unknown_4_ = 25;
-        var2.unknown_6_ = arg0;
-        var2.unknown_8_ = NULL;
-        var2.unknown_c_ = NULL;
-        var2.unknown_10_ = 0;
-        var2.unknown_1a_ = 0xffff;
-        var2.unknown_1c_ = arg2;
-        var2.unknown_12_ = 0;
-        GetMACAddress_020c99ac(var2.unknown_14_);
+        VectorizedMemset(&notice, 0, sizeof(Struct_02114330));
+        notice.commandId_0_ = 0x82;
+        notice.result_2_ = 0;
+        notice.eventType_4_ = 25;
+        notice.receiverIndex_6_ = receiverIndex;
+        notice.pReceiveBuffer_8_ = NULL;
+        notice.pPacket_c_ = NULL;
+        notice.packetSize_10_ = 0;
+        notice.sequenceNumber_1a_ = 0xffff;
+        notice.pCallbackData_1c_ = callbackData;
+        notice.remoteConsoleIndex_12_ = 0;
+        GetMACAddress_020c99ac(notice.macAddress_14_);
     }
-    var1 = DisableIRQInterrupts();
-    var0 = CheckWirelessDriverStarted_020d41e8();
-    if (var0 != 0)
+    priorState = DisableIRQInterrupts();
+    result = CheckWirelessDriverStarted_020d41e8();
+    if (result != 0)
     {
-        SetIRQInterruptState(var1);
-        return var0;
+        SetIRQInterruptState(priorState);
+        return result;
     }
     {
-        Struct_020d424c_2* const var3 = GetWirelessDriver_020d41d8();
-        var3->unknown_cc_[arg0] = arg1;
-        var3->unknown_10c_[arg0] = arg2;
+        Struct_020d424c_2* const wirelessDriver = GetWirelessDriver_020d41d8();
+        wirelessDriver->receiveCallbacks_cc_[receiverIndex] = callback;
+        wirelessDriver->receiveCallbackData_10c_[receiverIndex] = callbackData;
     }
-    if (arg1 != NULL)
+    if (callback != NULL)
     {
-        var2.unknown_22_ = func_020d46fc();
-        var2.unknown_20_ = func_020d46cc();
-        arg1(&var2);
+        notice.connectedMask_22_ = func_020d46fc();
+        notice.localConsoleIndex_20_ = func_020d46cc();
+        callback(&notice);
     }
-    SetIRQInterruptState(var1);
+    SetIRQInterruptState(priorState);
     return 0;
 }

@@ -108,7 +108,7 @@ extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" void func_ov000_0215fa70(void*, short, short, short);
 extern "C" int AddItemToPartyMember_0207ccf0(void* itemContext, int itemId, int count, int memberIndex, int isBagAllowed, int isOverflowToHeldItems, int arg6);
-extern "C" int func_020ac020(void* arg0, short* arg1, int* arg2, int arg3);
+extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" void func_020abe84(void* arg0, short* arg1, Struct_ov024_021df924_5* arg2, int arg3);
 extern "C" void GetBattleRecords_020ac4c0(void* records);
 extern "C" void func_020a0720(Struct_020a0720* arg0, unsigned int arg1);
@@ -193,7 +193,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
                 var13.unknown_2_2_ = 0;
                 if (var1->unknown_144_) {
                     short var23 = var1->unknown_144_->unknown_10_;
-                    if (func_020ac020(0, &var23, (int*)&var13, 1)) {
+                    if (GetDefeatedMonsterListEntries_020ac020(0, &var23, (int*)&var13, 1)) {
                         if (var15 == 0) {
                             unsigned int var24 = var13.unknown_1_3_ + 1;
                             if (var24 > 99) var24 = 99;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory/SignedAllocator.h"
 
-extern SignedAllocatorList data_0210f3d8;
+extern SignedAllocatorList gActiveSoundList_0210f3d8;
 extern SignedAllocatorList data_0210f3cc;
 
 struct Struct_020bc79c {
@@ -26,7 +26,7 @@ extern "C" ARM void func_020bc79c(struct Struct_020bc79c* arg0) {
         *(void**)((char*)arg0->unknown_8_ + 0xc) = NULL;
         arg0->unknown_8_ = NULL;
     }
-    data_0210f3d8.Remove((SignedAllocatorHeader*)arg0);
+    gActiveSoundList_0210f3d8.Remove((SignedAllocatorHeader*)arg0);
     data_0210f3cc.InsertAtEnd((SignedAllocatorHeader*)arg0);
     arg0->unknown_2c_ = 0;
 }

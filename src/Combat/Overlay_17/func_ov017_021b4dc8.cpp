@@ -18,7 +18,7 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" int func_0201b5b0(int arg0);
 extern "C" void func_0209c008(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, int arg4, int arg5);
-extern "C" void func_0209bffc(void* arg0);
+extern "C" void ClearZoneMonsterIds_0209bffc(void* monsterIds);
 extern "C" void func_0209c08c(Struct_0209c08c* arg0, unsigned short arg1);
 
 extern const char data_ov017_021d7b5d;
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov017_021b4dc8(struct Struct_ov017_021b4dc8_2* arg0) {
     }
 
     var0 = arg0->unknown_8_;
-    func_0209bffc(&var0->unknown_44_);
+    ClearZoneMonsterIds_0209bffc(&var0->unknown_44_);
     if (var2->GetDetailedTaskStatus(arg0->unknown_c_) == BackgroundLoader::TaskStatus_Complete) {
         unsigned int var5;
         void* var6;

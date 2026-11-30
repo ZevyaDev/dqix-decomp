@@ -25,11 +25,11 @@ struct ActiveZone_02028bac {
 	unsigned char unknown_30c_[0xc];
 };
 extern "C" struct ActiveZone_02028bac* GetActiveZoneByIndex_02028bac(struct ActiveZone_02028bac* zones, int index);
-struct Struct_020288e0;
-extern "C" void func_020289c4(struct Struct_020288e0* arg0);
+struct ActiveZone_020288e0;
+extern "C" void ResetActiveZone_020289c4(struct ActiveZone_020288e0* activeZone);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_020a8e88(void* arg0);
+extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 struct Struct_020a8e9c_3;
 extern "C" void func_020a8e9c(Struct_020a8e9c_3*, SafeAllocator*, void*, unsigned int);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov017_0219fda0(void) {
 	struct ActiveZone_020fdd44* var1 = GetActiveZones_02027ca4();
 	for (int var2 = 0; var2 < 4; var2++) {
 		struct ActiveZone_02028bac* var3 = GetActiveZoneByIndex_02028bac((struct ActiveZone_02028bac*)var1, var2);
-		func_020289c4((struct Struct_020288e0*)var3);
+		ResetActiveZone_020289c4((struct ActiveZone_020288e0*)var3);
 		void* var4 = (void*)var3->unknown_10_->GetSignedAllocator();
 		if (var4) {
 			var3->unknown_10_->Destroy();
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov017_0219fda0(void) {
 	void* var8 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var7);
 	var6->unknown_10_->CreateTypeA(var8, var7);
 	if (var6 == NULL) return;
-	func_020a8e88(var6->unknown_30c_);
+	ClearMonsterBattleDataOverrides_020a8e88(var6->unknown_30c_);
 	BackgroundLoader::AddLockGlobal();
 	unsigned int var9;
 	if (LoadFileIntoMemory(data_ov017_021d7638, g_fileScratchSpace, &var9) != NULL) {

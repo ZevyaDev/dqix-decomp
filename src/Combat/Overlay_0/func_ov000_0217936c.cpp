@@ -19,7 +19,7 @@ extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* curs
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" int* func_ov000_0217199c(void* arg0, int arg1);
+extern "C" int* GetPanelAbility_ov000_0217199c(void* panel, int index);
 extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" void __clear(void* arg0, int arg1);
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov000_0217936c(struct Struct_ov000_0217936c* arg0, stru
     }
     AppendCursorTag_02041ea4(arg2, var6 - var4);
     for (short var7 = var4; var7 < var5; var7++) {
-        int* var8 = func_ov000_0217199c(arg1, var7);
+        int* var8 = GetPanelAbility_ov000_0217199c(arg1, var7);
         if (var8 == NULL) {
             continue;
         }

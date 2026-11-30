@@ -19,7 +19,7 @@ enum { Enum_020703c8_17604 = 0x44c4 };
 extern "C" void* func_0205ec34(void);
 extern "C" int* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov017_021d0924(int arg0, unsigned char arg1, int arg2, unsigned short arg3);
+extern "C" void SendFlagManagerChange_ov017_021d0924(int changeType, unsigned char slot, int index, unsigned short value);
 
 struct Struct_0206dee8;
 struct Struct_0206dec8;
@@ -54,7 +54,7 @@ extern "C" ARM void func_020703c8(int arg0, int arg1, int arg2, int arg3) {
     }
     func_0206dec8((Struct_0206dec8*)var3, arg0, arg1, arg2, arg3);
     if (IsLocalWirelessOn_0202b7d8(var4) != 0 && IsNotLocalWirelessGuest_0202c508(var4) != 0) {
-        func_ov017_021d0924(2, arg0, 0, arg3 | (arg1 << 10 | arg2 << 5));
+        SendFlagManagerChange_ov017_021d0924(2, arg0, 0, arg3 | (arg1 << 10 | arg2 << 5));
     }
     func_0206df14((unsigned char*)var3);
 }

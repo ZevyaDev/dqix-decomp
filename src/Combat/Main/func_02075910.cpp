@@ -5,15 +5,15 @@ struct Struct_02108dfc {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short lockOwnerID_2_;
-    char* unknown_4_;
+    char* pSaveBuffer_4_;
 };
 
 extern struct Struct_02108dfc data_02108dfc;
 extern unsigned char data_020f0dc8;
 
-extern "C" void func_020d0040(int arg0);
+extern "C" void LockSaveMemoryAccess_020d0040(int lockOwnerID);
 extern "C" int func_020d06d4();
-extern "C" void func_020d0050(int arg0);
+extern "C" void UnlockSaveMemoryAccess_020d0050(int lockOwnerID);
 int GetCardReadManagerSharedStatus();
 extern "C" int func_020d0834();
 extern "C" void func_020758a0(void* arg0);
@@ -21,11 +21,11 @@ extern "C" void func_020d05ec(int arg0, int arg1, int arg2, void* arg3, int arg4
 
 // USA: ReadSaveMemory_02075910
 extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int length, int isAsync) {
-    if (data_02108dfc.unknown_4_) {
+    if (data_02108dfc.pSaveBuffer_4_) {
         if (offset >= 0x8000) {
             offset -= 0x8000;
         }
-        VectorizedInvertedMemcpy(data_02108dfc.unknown_4_ + offset, (void*)destination, (unsigned int)length);
+        VectorizedInvertedMemcpy(data_02108dfc.pSaveBuffer_4_ + offset, (void*)destination, (unsigned int)length);
         return 1;
     }
 
@@ -35,7 +35,7 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
 
     data_02108dfc.unknown_0_ = 0;
     int isSuccess = 1;
-    func_020d0040((int)data_02108dfc.lockOwnerID_2_);
+    LockSaveMemoryAccess_020d0040((int)data_02108dfc.lockOwnerID_2_);
 
     int isKnownSaveMemoryKind = ((func_020d06d4() & 0xff) == 1);
     if (isKnownSaveMemoryKind) {
@@ -61,7 +61,7 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
         if (GetCardReadManagerSharedStatus()) {
             isSuccess = 0;
         }
-        func_020d0050((int)data_02108dfc.lockOwnerID_2_);
+        UnlockSaveMemoryAccess_020d0050((int)data_02108dfc.lockOwnerID_2_);
         data_02108dfc.unknown_0_ = 1;
     }
 

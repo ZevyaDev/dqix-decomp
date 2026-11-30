@@ -3,7 +3,7 @@
 extern "C" void CloseSubScreenMessage_ov031_02223440(void);
 
 struct Struct_ov031_0222d1b8 { unsigned int unknown_0_; };
-extern "C" int func_ov031_0223da58(Struct_ov031_0222d1b8*);
+extern "C" int FreeOAMEntry_ov031_0223da58(Struct_ov031_0222d1b8*);
 
 extern "C" ARM void* CloseScreenTextLayer_ov031_0223c7c4(int isSubScreen);
 
@@ -29,7 +29,7 @@ extern int data_ov031_0224ba64;
 // USA: func_ov031_0222d1b8
 extern "C" ARM void func_ov031_0222d1b8(void) {
     CloseSubScreenMessage_ov031_02223440();
-    func_ov031_0223da58(*(Struct_ov031_0222d1b8**)((char*)gTextEntryPage_ov031_02290c94 + 4));
+    FreeOAMEntry_ov031_0223da58(*(Struct_ov031_0222d1b8**)((char*)gTextEntryPage_ov031_02290c94 + 4));
     CloseScreenTextLayer_ov031_0223c7c4(0);
     LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224ba64, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
     HideScreenLayers_ov031_0223cbbc(1, 1);

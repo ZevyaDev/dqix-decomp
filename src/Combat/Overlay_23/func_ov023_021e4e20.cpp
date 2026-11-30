@@ -9,7 +9,7 @@ struct Struct_ov005_0215690c {
 	void *unknown_128_;
 };
 
-extern "C" int func_ov023_021e6194(void *arg0);
+extern "C" int GetCharacterModelObject_ov023_021e6194(void *model);
 
 // USA: func_ov023_021e4e20
 extern "C" ARM int func_ov023_021e4e20(struct Struct_ov005_0215690c *arg0) {
@@ -17,5 +17,5 @@ extern "C" ARM int func_ov023_021e4e20(struct Struct_ov005_0215690c *arg0) {
 	if (var0 == NULL) {
 		return 0;
 	}
-	return func_ov023_021e6194(var0);
+	return GetCharacterModelObject_ov023_021e6194(var0);
 }

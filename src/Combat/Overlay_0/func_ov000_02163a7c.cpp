@@ -3,8 +3,8 @@
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(int battle, short* indices, int maxCount, int arg3);
-struct Struct_02049f50;
-extern "C" void func_02049f50(struct Struct_02049f50* arg0, int arg1, int arg2);
+struct Combatant_02049f50;
+extern "C" void FadeCombatantAlpha_02049f50(struct Combatant_02049f50* combatant, int alpha, int duration);
 
 struct BattleScene_ov000_02163a7c {
 #if defined(jpn)
@@ -26,7 +26,7 @@ extern "C" ARM void SetCombatantsOpaque_ov000_02163a7c(struct BattleScene_ov000_
     for (int i = 0; i < count; indexEntry++, i++) {
         GameObject* combatant = gameState->GetCombatantByIndex(*indexEntry);
         if (combatant) {
-            func_02049f50((struct Struct_02049f50*)combatant, 0x1f, 0);
+            FadeCombatantAlpha_02049f50((struct Combatant_02049f50*)combatant, 0x1f, 0);
         }
     }
 }

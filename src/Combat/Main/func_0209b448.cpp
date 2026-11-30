@@ -32,18 +32,18 @@ struct Struct_0209b448_5 {
     struct Struct_0209b448_4 unknown_34_[6];
 };
 
-struct Struct_02073ec4_3 {
-    unsigned short unknown_0_;
+struct FieldEncounterGroup_02073ec4_3 {
+    unsigned short groupId_0_;
     unsigned short unknown_2_;
     unsigned int unknown_4_0_ : 10;
-    unsigned int unknown_5_2_ : 3;
+    unsigned int maxMonsterCount_5_2_ : 3;
     unsigned int unknown_5_5_ : 19;
     unsigned char unknown_8_[0x18];
 };
 
-struct Struct_02073ec4_2 {
-    struct Struct_02073ec4_3 unknown_0_[6];
-    int unknown_c0_;
+struct FieldEncounterGroupList_02073ec4_2 {
+    struct FieldEncounterGroup_02073ec4_3 unknown_0_[6];
+    int groupCount_c0_;
 };
 
 struct Struct_0209b448 {
@@ -52,7 +52,7 @@ struct Struct_0209b448 {
 #else
     unsigned char unknown1_0_[0x60];
 #endif
-    struct Struct_02073ec4_2 unknown_60_;
+    struct FieldEncounterGroupList_02073ec4_2 unknown_60_;
 };
 
 struct Struct_0209b448_2 {
@@ -61,7 +61,7 @@ struct Struct_0209b448_2 {
 };
 
 extern "C" struct Struct_0209b448_3* func_0209b944(struct Struct_0209b448_5* arg0, int arg1, int arg2, int* arg3);
-extern "C" struct Struct_02073ec4_3* func_0209bd94(struct Struct_02073ec4_2* arg0, int arg1);
+extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 extern const int data_020e8e74[6][3];
 
@@ -82,7 +82,7 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
     int var12;
     int var13;
     int var14;
-    struct Struct_02073ec4_3* var15;
+    struct FieldEncounterGroup_02073ec4_3* var15;
     struct Struct_0209b448_4* var16;
     int var17;
     int var18;
@@ -162,9 +162,9 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
         }
     }
 
-    var15 = func_0209bd94(&arg3->unknown_60_, arg1);
+    var15 = FindFieldEncounterGroup_0209bd94(&arg3->unknown_60_, arg1);
     if (var15 != NULL) {
-        var4 = var15->unknown_5_2_;
+        var4 = var15->maxMonsterCount_5_2_;
     } else {
         var4 = 5;
     }

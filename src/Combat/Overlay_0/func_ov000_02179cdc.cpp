@@ -77,7 +77,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" void func_02046608(MessageWindow_020465c0* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0* window);
-extern "C" int func_ov000_02153a8c(GameObject* arg0);
+extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject* combatant);
 extern "C" int GetSkillAdjustedMPCost_020dd290(void*, unsigned int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
     var1 = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(var1);
     int var9;
-    if (func_ov000_02153a8c(var4) != 0) {
+    if (HasZeroMPCost_ov000_02153a8c(var4) != 0) {
         var9 = 0;
     } else if (var6->unknown_8_0_ >= 0xff) {
         var9 = arg1->unknown_e_;

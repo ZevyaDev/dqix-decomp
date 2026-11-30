@@ -33,18 +33,18 @@ struct Struct_0209afd4_5 {
 
 struct Struct_0209afd4_6;
 
-struct Struct_02073ec4_3 {
-    unsigned short unknown_0_;
+struct FieldEncounterGroup_02073ec4_3 {
+    unsigned short groupId_0_;
     unsigned short unknown_2_;
     unsigned int unknown_4_0_ : 10;
-    unsigned int unknown_5_2_ : 3;
+    unsigned int maxMonsterCount_5_2_ : 3;
     unsigned int unknown_5_5_ : 19;
     unsigned char unknown_8_[0x18];
 };
 
-struct Struct_02073ec4_2 {
-    struct Struct_02073ec4_3 unknown_0_[6];
-    int unknown_c0_;
+struct FieldEncounterGroupList_02073ec4_2 {
+    struct FieldEncounterGroup_02073ec4_3 unknown_0_[6];
+    int groupCount_c0_;
 };
 
 struct Struct_0209afd4 {
@@ -53,7 +53,7 @@ struct Struct_0209afd4 {
 #else
     unsigned char unknown1_0_[0x60];
 #endif
-    struct Struct_02073ec4_2 unknown_60_;
+    struct FieldEncounterGroupList_02073ec4_2 unknown_60_;
 };
 
 struct Struct_0209afd4_2 {
@@ -67,7 +67,7 @@ struct Struct_020e8e2c {
 
 extern "C" struct Struct_0209afd4_3* func_0209b8d4(struct Struct_0209afd4_6* arg0, int arg1, int arg2, int* arg3);
 extern "C" struct Struct_0209afd4_5* func_0209b9e4(struct Struct_0209afd4_5* arg0, int arg1);
-extern "C" struct Struct_02073ec4_3* func_0209bd94(struct Struct_02073ec4_2* arg0, int arg1);
+extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 extern struct Struct_020e8e2c data_020e8e2c;
 
@@ -77,7 +77,7 @@ extern "C" ARM void func_0209afd4(struct Struct_0209afd4_5* arg0, int arg1, int 
     struct Struct_0209afd4_3* var1;
     struct Struct_0209afd4_5* var2;
     struct Struct_0209afd4_4* var3;
-    struct Struct_02073ec4_3* var4;
+    struct FieldEncounterGroup_02073ec4_3* var4;
     int var5;
     int var6;
     int var7;
@@ -154,9 +154,9 @@ extern "C" ARM void func_0209afd4(struct Struct_0209afd4_5* arg0, int arg1, int 
         }
     }
 
-    var4 = func_0209bd94(&arg5->unknown_60_, arg2);
+    var4 = FindFieldEncounterGroup_0209bd94(&arg5->unknown_60_, arg2);
     if (var4 != NULL) {
-        var13 = var4->unknown_5_2_;
+        var13 = var4->maxMonsterCount_5_2_;
     } else {
         var13 = 5;
     }

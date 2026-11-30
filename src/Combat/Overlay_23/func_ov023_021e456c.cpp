@@ -10,7 +10,7 @@ enum {Enum_ov023_021e456c_1588=0x634, Enum_ov023_021e456c_1276=0x4fc, Enum_ov023
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_ov023_021e6194(int arg0);
+extern "C" int GetCharacterModelObject_ov023_021e6194(int model);
 
 struct Struct_0208f410;
 
@@ -27,8 +27,8 @@ extern "C" ARM void func_ov023_021e456c(void* arg0) {
     if (!var2) return;
     int var3 = 0;
     if (*(unsigned short*)(var0 + Enum_ov023_021e456c_1588) & 0x10) var3 = 1;
-    char* var4 = (char*)func_ov023_021e6194(*(int*)(var0 + Enum_ov023_021e456c_296));
-    char* var5 = (char*)func_ov023_021e6194(*(int*)(var0 + Enum_ov023_021e456c_300));
+    char* var4 = (char*)GetCharacterModelObject_ov023_021e6194(*(int*)(var0 + Enum_ov023_021e456c_296));
+    char* var5 = (char*)GetCharacterModelObject_ov023_021e6194(*(int*)(var0 + Enum_ov023_021e456c_300));
     ((Object3D*)var5)->MaybeSetRegularAnimation((char const*)(*(int*)(var4 + 0x14)), 0);
     ((Object3D*)((struct Struct_0208f410*)var5))->SetCurrentAnimationTime(*(unsigned int*)(var4 + 0x1c));
     int var6 = func_02053c6c((unsigned char*)var2);

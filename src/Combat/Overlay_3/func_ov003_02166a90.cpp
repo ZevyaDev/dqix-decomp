@@ -25,8 +25,8 @@ struct PattyMember_0201099c_16;
 struct Struct_02033834;
 struct GlobalFlags_02038598_4;
 struct QueueNode_02015438;
-struct Struct_02082d6c;
-struct Struct_02082d6c_2;
+struct PartyMemberData_02082d6c;
+struct PattyMember_02082d6c_2;
 struct Struct_ov003_02166a90_5 {
 #if defined(jpn)
     unsigned char unknown_0_[0x2ca];
@@ -76,7 +76,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void*, int);
 extern "C" void* FindFreePartyMemberData_02010954(char*);
 extern "C" void func_02086380(unsigned char*);
-extern "C" void func_02082d6c(Struct_02082d6c*, Struct_02082d6c_2*);
+extern "C" void BuildPartyMemberData_02082d6c(PartyMemberData_02082d6c*, PattyMember_02082d6c_2*);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(GameResources*, int, int, int, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
@@ -151,7 +151,7 @@ extern "C" ARM int func_ov003_02166a90(Struct_ov003_02166a90_5* arg0, int arg1) 
         }
         var7->unknown_568_ = arg0->unknown_4a2_;
         func_02086380((unsigned char*)var7);
-        func_02082d6c((Struct_02082d6c*)var7, (Struct_02082d6c_2*)var0);
+        BuildPartyMemberData_02082d6c((PartyMemberData_02082d6c*)var7, (PattyMember_02082d6c_2*)var0);
         CreatePartyMemberObject_ov017_0218f064(var3, arg0->unknown_4a2_, 0x1000, 1, 0);
         GameObject* var8 = GetCompanionByIndex_0200ff58(var2, arg0->unknown_4a2_);
         if (var8 == 0) {

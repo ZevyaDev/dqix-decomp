@@ -16,7 +16,7 @@
 extern "C" void func_020c9be0();
 extern "C" void func_020ca390(unsigned short value, void* dst, unsigned long size);
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned long size);
-extern "C" int func_020d3fdc();
+extern "C" int ReleaseWirelessDriver_020d3fdc();
 extern "C" void func_020d468c();
 
 typedef void (*Type_020d42e0)(void* arg);
@@ -40,8 +40,8 @@ struct Struct_020d424c_2
     unsigned short unknown_16_;
     Type_020d42e0 unknown_18_[0x2c];
     Type_020d42e0 unknown_c8_;
-    Type_020d42e0 unknown_cc_[16];
-    void* unknown_10c_[16];
+    Type_020d42e0 receiveCallbacks_cc_[16];
+    void* receiveCallbackData_10c_[16];
     unsigned long unknown_14c_;
     unsigned short unknown_150_;
 };
@@ -77,19 +77,19 @@ struct Struct_020d42e0_2
 
 struct Struct_02114330
 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    void* unknown_8_;
-    void* unknown_c_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
-    unsigned char unknown_14_[6];
-    unsigned short unknown_1a_;
-    void* unknown_1c_;
-    unsigned short unknown_20_;
-    unsigned short unknown_22_;
+    unsigned short commandId_0_;
+    unsigned short result_2_;
+    unsigned short eventType_4_;
+    unsigned short receiverIndex_6_;
+    void* pReceiveBuffer_8_;
+    void* pPacket_c_;
+    unsigned short packetSize_10_;
+    unsigned short remoteConsoleIndex_12_;
+    unsigned char macAddress_14_[6];
+    unsigned short sequenceNumber_1a_;
+    void* pCallbackData_1c_;
+    unsigned short localConsoleIndex_20_;
+    unsigned short connectedMask_22_;
     unsigned char unknown_24_[24];
     unsigned short unknown_3c_;
     unsigned short unknown_3e_;
@@ -174,12 +174,12 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         else if (var0->unknown_0_ == 0x82)
         {
             Struct_02114330* const var2 = (Struct_02114330*)var0;
-            if (var1->unknown_cc_[var2->unknown_6_] != NULL)
+            if (var1->receiveCallbacks_cc_[var2->receiverIndex_6_] != NULL)
             {
-                var2->unknown_1c_ = var1->unknown_10c_[var2->unknown_6_];
-                var2->unknown_22_ = var1->unknown_14c_;
-                InvalidateDataCacheRange(var2->unknown_8_, var1->unknown_4_->unknown_72_);
-                var1->unknown_cc_[var2->unknown_6_](var2);
+                var2->pCallbackData_1c_ = var1->receiveCallbackData_10c_[var2->receiverIndex_6_];
+                var2->connectedMask_22_ = var1->unknown_14c_;
+                InvalidateDataCacheRange(var2->pReceiveBuffer_8_, var1->unknown_4_->unknown_72_);
+                var1->receiveCallbacks_cc_[var2->receiverIndex_6_](var2);
             }
         }
         else if (var0->unknown_0_ == 0x81)
@@ -201,7 +201,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         if (var0->unknown_0_ == 2 && var0->unknown_2_ == 0)
         {
             const Type_020d42e0 var5 = var1->unknown_18_[var0->unknown_0_];
-            func_020d3fdc();
+            ReleaseWirelessDriver_020d3fdc();
             if (var5 != NULL)
                 var5(var0);
             return;
@@ -254,16 +254,16 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
                     var1->unknown_14c_ &= ~(1 << var7);
                 var1->unknown_150_ = var8;
                 VectorizedMemset(&data_02114330, 0, sizeof(Struct_02114330));
-                gWirelessIPC_021142e0.unknown_50_.unknown_0_ = 0x82;
-                gWirelessIPC_021142e0.unknown_50_.unknown_2_ = 0;
-                gWirelessIPC_021142e0.unknown_50_.unknown_4_ = var6;
-                gWirelessIPC_021142e0.unknown_50_.unknown_8_ = NULL;
-                gWirelessIPC_021142e0.unknown_50_.unknown_c_ = NULL;
-                gWirelessIPC_021142e0.unknown_50_.unknown_10_ = 0;
-                gWirelessIPC_021142e0.unknown_50_.unknown_12_ = var7;
-                gWirelessIPC_021142e0.unknown_50_.unknown_20_ = var8;
-                gWirelessIPC_021142e0.unknown_50_.unknown_22_ = var1->unknown_14c_;
-                gWirelessIPC_021142e0.unknown_50_.unknown_1a_ = 0xffff;
+                gWirelessIPC_021142e0.unknown_50_.commandId_0_ = 0x82;
+                gWirelessIPC_021142e0.unknown_50_.result_2_ = 0;
+                gWirelessIPC_021142e0.unknown_50_.eventType_4_ = var6;
+                gWirelessIPC_021142e0.unknown_50_.pReceiveBuffer_8_ = NULL;
+                gWirelessIPC_021142e0.unknown_50_.pPacket_c_ = NULL;
+                gWirelessIPC_021142e0.unknown_50_.packetSize_10_ = 0;
+                gWirelessIPC_021142e0.unknown_50_.remoteConsoleIndex_12_ = var7;
+                gWirelessIPC_021142e0.unknown_50_.localConsoleIndex_20_ = var8;
+                gWirelessIPC_021142e0.unknown_50_.connectedMask_22_ = var1->unknown_14c_;
+                gWirelessIPC_021142e0.unknown_50_.sequenceNumber_1a_ = 0xffff;
                 gWirelessIPC_021142e0.unknown_50_.unknown_3c_ = var9;
                 VectorizedInvertedMemcpy(var10, data_02114344, sizeof(data_02114344));
                 if (var11 != NULL)
@@ -274,11 +274,11 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
                 gWirelessIPC_021142e0.unknown_50_.unknown_42_ = var8 == 0 ? var13 : var12;
                 for (unsigned short var16 = 0; var16 < 16; var16++)
                 {
-                    gWirelessIPC_021142e0.unknown_50_.unknown_6_ = var16;
-                    if (var1->unknown_cc_[var16] != NULL)
+                    gWirelessIPC_021142e0.unknown_50_.receiverIndex_6_ = var16;
+                    if (var1->receiveCallbacks_cc_[var16] != NULL)
                     {
-                        gWirelessIPC_021142e0.unknown_50_.unknown_1c_ = var1->unknown_10c_[var16];
-                        var1->unknown_cc_[var16](&data_02114330);
+                        gWirelessIPC_021142e0.unknown_50_.pCallbackData_1c_ = var1->receiveCallbackData_10c_[var16];
+                        var1->receiveCallbacks_cc_[var16](&data_02114330);
                     }
                 }
             }

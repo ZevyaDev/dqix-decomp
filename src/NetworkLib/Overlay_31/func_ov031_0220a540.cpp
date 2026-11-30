@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" ARM void func_ov031_0220b8a0(unsigned int* arg0);
+extern "C" ARM void InitSHA1Hash_ov031_0220b8a0(unsigned int* state);
 extern "C" ARM void func_ov031_0220afe0(void* arg0);
 extern "C" int func_ov031_022032a4(void* arg0);
 extern "C" int func_ov031_0220a474(void* arg0);
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov031_0220a540(void* arg0) {
     *(unsigned char*)((char*)var1 + 0x455) = 0;
     *(int*)((char*)var1 + 0x1d4) = 0;
     *(unsigned char*)((char*)var1 + 0x454) = 0;
-    func_ov031_0220b8a0((unsigned int*)((char*)var1 + 0x2ec));
+    InitSHA1Hash_ov031_0220b8a0((unsigned int*)((char*)var1 + 0x2ec));
     func_ov031_0220afe0((char*)var1 + 0x3a4);
     return func_ov031_0220a474(arg0);
 }

@@ -6,7 +6,7 @@
 #include "Resource/CharacterCreationUI.h"
 
 extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
-    Struct_ov009_021842a0* var0 = (Struct_ov009_021842a0*)arg0;
+    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
     if (arg1 == NULL) return;
     var0->unknown_0_[0].CreateTypeA(arg1->Allocate(0x3800), 0x3800);
     var0->unknown_0_[1].CreateTypeA(arg1->Allocate(0x2800), 0x2800);

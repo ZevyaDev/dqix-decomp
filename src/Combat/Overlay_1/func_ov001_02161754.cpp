@@ -57,9 +57,9 @@ extern "C" ARM int func_ov001_02161754(void* arg0) {
         int var7 = FindNPCSpriteSlotByName_02040404(var5, var6);
         func_0204039c((struct Struct_0204039c*)var5, var7);
     } else {
-        if (var3->unknown_18_ != 0) {
-            ((Object3D*)((unsigned char*)var3->unknown_18_))->Destroy();
-            func_0204128c((struct Struct_0203d028_10*)var3->unknown_18_);
+        if (var3->pModelObject_18_ != 0) {
+            ((Object3D*)((unsigned char*)var3->pModelObject_18_))->Destroy();
+            func_0204128c((struct Struct_0203d028_10*)var3->pModelObject_18_);
         }
     }
 

@@ -47,7 +47,7 @@ extern "C" Vector3i GetCharacterModelRotation_ov023_021e613c(Struct_ov023_021fc7
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
 extern "C" void SetCameraFlags_020a28a0(unsigned char* camera, unsigned char flags);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
-extern "C" void func_0202ee38(char*, int, int);
+extern "C" void EaseCameraEyeTo_0202ee38(char*, int, int);
 extern "C" void func_0202ee58(char*, int, int);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
 
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov023_021fc7c8(Struct_ov023_021fc7c8_2* arg0, void* arg
         const Vector3i var8 = data_ov023_021fd9fc;
         char* var9 = GetFollowCamera_020100f8((char*)var0);
         SetCameraFlags_020a28a0((unsigned char*)var9, 2);
-        func_0202ee38(var9, (int)&var7, 0xa000);
+        EaseCameraEyeTo_0202ee38(var9, (int)&var7, 0xa000);
         func_0202ee58(var9, (int)&var8, 0xa000);
     }
     else if (g_keyManager.TestKeysHeld(0x80))
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov023_021fc7c8(Struct_ov023_021fc7c8_2* arg0, void* arg
         const Vector3i var11 = data_ov023_021fd9e4;
         char* var12 = GetFollowCamera_020100f8((char*)var0);
         ClearCameraFlags_020a28b0((unsigned char*)var12, 2);
-        func_0202ee38(var12, (int)&var10, 0xa000);
+        EaseCameraEyeTo_0202ee38(var12, (int)&var10, 0xa000);
         func_0202ee58(var12, (int)&var11, 0xa000);
     }
     if (arg0->unknown_1864_1_)

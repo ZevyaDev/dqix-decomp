@@ -9,8 +9,8 @@ extern const char data_ov023_021fd6a5[];
 #include "Resource/Script.h"
 
 extern "C" unsigned long long func_ov023_021f6324(int arg0, unsigned char* arg1);
-extern "C" void func_ov031_022118a8(void* arg0, unsigned char* arg1, int arg2);
-extern "C" void func_ov031_02211938(unsigned char* ctx, const unsigned char* in, int len, unsigned char* out);
+extern "C" void InitRC4State_ov031_022118a8(void* state, unsigned char* key, int keyLength);
+extern "C" void ApplyRC4Keystream_ov031_02211938(unsigned char* ctx, const unsigned char* in, int len, unsigned char* out);
 extern unsigned char data_ov023_021fe3c8[];
 
 struct Struct_0201f040;
@@ -31,8 +31,8 @@ extern "C" ARM int func_ov023_021f5d58(unsigned char* arg0, int arg1, unsigned c
     char var1[0x104];
     char* var2 = (char*)data_ov023_021fe3c8;
     int var3 = strlen(var2);
-    func_ov031_022118a8(var1, (unsigned char*)var2, var3);
-    func_ov031_02211938((unsigned char*)var1, arg0, arg1 - 4, arg2);
+    InitRC4State_ov031_022118a8(var1, (unsigned char*)var2, var3);
+    ApplyRC4Keystream_ov031_02211938((unsigned char*)var1, arg0, arg1 - 4, arg2);
     char* var4 = (char*)GameState::GetInstance();
 #if defined(jpn)
     data_ov023_021fff08.unknown_c_ = var4 + 0x5c0c;

@@ -20,7 +20,7 @@ extern "C" ARM void func_02018918(Zone3D* arg0, Struct_020134e0::Struct_02018300
         var0->flags_2_ &= ~4;
         for (int var1 = 0; var1 < arg0->unknown_82c_; ++var1) {
             BMDJEntry_02016874_2* var2 = (*(BMDJEntry_02016874_2***)(arg0->unk_5f0 + 0x234))[var1];
-            if (var2->unknown_28_ == var0) {
+            if (var2->pParent_28_ == var0) {
                 var2->flags_2_ &= ~1;
                 break;
             }
@@ -38,8 +38,8 @@ extern "C" ARM void func_02018918(Zone3D* arg0, Struct_020134e0::Struct_02018300
             Vector3fix_Normalize(&var5, &var6);
             var0->unknown_48_ = var6;
             Vector3fix var7;
-            Vector3fix_Add(&var0->unknown_8_, &var5, &var7);
-            var0->unknown_8_ = var7;
+            Vector3fix_Add(&var0->position_8_, &var5, &var7);
+            var0->position_8_ = var7;
         }
         arg1->unknown_2c_.unknown1_0_.unknown_2_4_ &= ~1;
         arg0->unk_830[0] = 15;

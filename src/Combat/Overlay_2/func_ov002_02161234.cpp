@@ -40,7 +40,7 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState *gameSt
 extern "C" void InitNounTable_020e526c(void *nounTable);
 extern "C" void LoadNounTableInPlace_020e56fc(void *nounTable, int fileData, int fileSize);
 extern "C" void *FindNounInTable_020e5294(void *nounTable, int nounId);
-extern "C" void func_020e4f18(void *arg0, void *arg1, int arg2);
+extern "C" void CopyNoun_020e4f18(void *source, void *noun, int copyMask);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_020d2ff0(const char *string);
@@ -148,11 +148,11 @@ extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(char *arg0, char *
         void *var24 = FindNounInTable_020e5294(&var9, *(short *) (arg0 + 0x1c22));
         void *var25 = FindNounInTable_020e5294(&var9, *(short *) (arg0 + 0x1c24));
         if (var24 != 0) {
-            func_020e4f18(var24, &var6, 3);
+            CopyNoun_020e4f18(var24, &var6, 3);
             *(void **) (var12 + 0x18) = &var6;
         }
         if (var25 != 0) {
-            func_020e4f18(var25, &var7, 3);
+            CopyNoun_020e4f18(var25, &var7, 3);
             *(void **) (var12 + 0x1c) = &var7;
         }
         if (var16 == 4) {

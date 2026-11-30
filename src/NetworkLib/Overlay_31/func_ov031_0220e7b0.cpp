@@ -18,7 +18,7 @@ struct Struct_ov031_0220e7b0 {
 };
 extern Struct_ov031_0220e7b0 *gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" void func_ov031_0220d984(short, int, int, int);
+extern "C" void ReportAccessPointRequestResult_ov031_0220d984(short, int, int, int);
 extern "C" int func_020d54d0(int, Struct_020d54d0 *, const void *, int, unsigned short);
 extern "C" int func_020d4f3c(int);
 extern "C" void func_ov031_0220e258();
@@ -34,11 +34,11 @@ extern "C" ARM void func_ov031_0220e7b0(Struct_ov031_0220e7b0_2 *arg0) {
         case 5:
         case 6:
             SetAccessPointConnectionState_ov031_0220da1c(3);
-            func_ov031_0220d984(1, 0, 0, 0x8f5);
+            ReportAccessPointRequestResult_ov031_0220d984(1, 0, 0, 0x8f5);
             return;
         case 7:
             SetAccessPointConnectionState_ov031_0220da1c(3);
-            func_ov031_0220d984(0, 0, 0, 0x8fb);
+            ReportAccessPointRequestResult_ov031_0220d984(0, 0, 0, 0x8fb);
             return;
         case 8: {
             unsigned short var1 = gAccessPointConnection_ov031_0224e53c->unknown_22f8_;
@@ -55,26 +55,26 @@ extern "C" ARM void func_ov031_0220e7b0(Struct_ov031_0220e7b0_2 *arg0) {
                     if (var4 == 3) goto failCompletion;
                     if (var4 != 8) goto failCompletion;
                     SetAccessPointConnectionState_ov031_0220da1c(12);
-                    func_ov031_0220d984(1, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, var1, 0x91c);
+                    ReportAccessPointRequestResult_ov031_0220d984(1, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, var1, 0x91c);
                     return;
                 failCompletion:
                     SetAccessPointConnectionState_ov031_0220da1c(11);
-                    func_ov031_0220d984(7, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, var1, 0x925);
+                    ReportAccessPointRequestResult_ov031_0220d984(7, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, var1, 0x925);
                     return;
                 }
             }
             SetAccessPointConnectionState_ov031_0220da1c(3);
-            func_ov031_0220d984(1, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, var1, 0x92d);
+            ReportAccessPointRequestResult_ov031_0220d984(1, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, var1, 0x92d);
             return;
         }
         case 9:
         case 12:
             SetAccessPointConnectionState_ov031_0220da1c(3);
-            func_ov031_0220d984(0, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, 1, 0x935);
+            ReportAccessPointRequestResult_ov031_0220d984(0, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, 1, 0x935);
             return;
         case 10:
             SetAccessPointConnectionState_ov031_0220da1c(3);
-            func_ov031_0220d984(0, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, 0, 0x93c);
+            ReportAccessPointRequestResult_ov031_0220d984(0, (int)&gAccessPointConnection_ov031_0224e53c->unknown_2140_, 0, 0x93c);
             return;
         case 13: {
             int var5 = func_020d4f3c((int)func_ov031_0220dc40);
@@ -82,11 +82,11 @@ extern "C" ARM void func_ov031_0220e7b0(Struct_ov031_0220e7b0_2 *arg0) {
             if (var5 == 3) goto failCommand;
             if (var5 != 8) goto failCommand;
             SetAccessPointConnectionState_ov031_0220da1c(12);
-            func_ov031_0220d984(1, 0, 0, 0x94a);
+            ReportAccessPointRequestResult_ov031_0220d984(1, 0, 0, 0x94a);
             return;
         failCommand:
             SetAccessPointConnectionState_ov031_0220da1c(11);
-            func_ov031_0220d984(7, 0, 0, 0x953);
+            ReportAccessPointRequestResult_ov031_0220d984(7, 0, 0, 0x953);
             return;
         }
         case 0:
@@ -97,10 +97,10 @@ extern "C" ARM void func_ov031_0220e7b0(Struct_ov031_0220e7b0_2 *arg0) {
         case 11:
         default:
             SetAccessPointConnectionState_ov031_0220da1c(11);
-            func_ov031_0220d984(7, 0, gAccessPointConnection_ov031_0224e53c->unknown_2260_, 0x959);
+            ReportAccessPointRequestResult_ov031_0220d984(7, 0, gAccessPointConnection_ov031_0224e53c->unknown_2260_, 0x959);
             return;
         }
     }
     SetAccessPointConnectionState_ov031_0220da1c(11);
-    func_ov031_0220d984(7, 0, 0, 0x960);
+    ReportAccessPointRequestResult_ov031_0220d984(7, 0, 0, 0x960);
 }

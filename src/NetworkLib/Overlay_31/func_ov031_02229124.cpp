@@ -17,7 +17,7 @@ extern Struct_ov031_02248dcc data_ov031_02248dcc;
 extern Struct_ov031_02248de2 data_ov031_02248de2;
 extern char data_ov031_0224b8f4[];
 extern char data_ov031_0224b90c[];
-extern Struct_ov031_02290c5c_2 data_ov031_02290c5c;
+extern Struct_ov031_02290c5c_2 gOptionsPage_ov031_02290c5c;
 // USA: func_ov031_02229124
 extern "C" ARM void func_ov031_02229124() {
     unsigned char* var0;
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_02229124() {
     unsigned int var6[5];
     LoadFileToVRAM_ov031_022234d8(data_ov031_0224b8f4, LoadToMainBG2CharacterData);
     LoadFileToVRAM_ov031_022234d8(data_ov031_0224b90c, LoadToMainBG2ScreenData);
-    data_ov031_02290c5c.unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var5.unknown_0_), 0, 4);
+    gOptionsPage_ov031_02290c5c.unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var5.unknown_0_), 0, 4);
     var3 = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var4.unknown_0_), 0, 4);
     UnpackWifiCredentials_ov031_0221ae00(var6);
     unsigned int var7 = var6[1];

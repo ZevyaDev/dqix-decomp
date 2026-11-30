@@ -11,26 +11,26 @@ extern "C" void func_02049e88(struct Struct_02049e88* arg0);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
-// USA: func_ov000_02167f10
-extern "C" ARM void func_ov000_02167f10(unsigned char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1;
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        if (IsPartyMemberInBattle_020a35e0(*(unsigned char**)(arg0 + Enum_ov000_02167f10_672), var2 & 0xff)) {
-            var1 = var0->GetCombatantByIndex(var2);
-            if (var1) {
-                func_02049e88((struct Struct_02049e88*)var1);
-                StopCombatantSidestep_02049ae4((unsigned char*)var1);
+// USA: PlaceAllCombatantsOnCells_ov000_02167f10
+extern "C" ARM void PlaceAllCombatantsOnCells_ov000_02167f10(unsigned char* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* combatant;
+    int combatantIndex;
+    for (combatantIndex = 0; combatantIndex < 4; combatantIndex++) {
+        if (IsPartyMemberInBattle_020a35e0(*(unsigned char**)(battleScene + Enum_ov000_02167f10_672), combatantIndex & 0xff)) {
+            combatant = gameState->GetCombatantByIndex(combatantIndex);
+            if (combatant) {
+                func_02049e88((struct Struct_02049e88*)combatant);
+                StopCombatantSidestep_02049ae4((unsigned char*)combatant);
             }
         }
     }
-    for (var2 = 0xc0; var2 < 0xc8; var2++) {
-        var1 = var0->GetCombatantByIndex(var2);
-        if (var1) {
-            func_02049e88((struct Struct_02049e88*)var1);
-            StopCombatantSidestep_02049ae4((unsigned char*)var1);
+    for (combatantIndex = 0xc0; combatantIndex < 0xc8; combatantIndex++) {
+        combatant = gameState->GetCombatantByIndex(combatantIndex);
+        if (combatant) {
+            func_02049e88((struct Struct_02049e88*)combatant);
+            StopCombatantSidestep_02049ae4((unsigned char*)combatant);
         }
     }
-    arg0[Enum_ov000_02167f10_22865] &= ~0x3;
+    battleScene[Enum_ov000_02167f10_22865] &= ~0x3;
 }

@@ -8,7 +8,7 @@ struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 
 struct Struct_ov024_021da670_8;
-extern "C" int func_ov024_021da9c8(struct Struct_ov024_021da670_8* arg0);
+extern "C" int IsInactive_ov024_021da9c8(struct Struct_ov024_021da670_8* combatant);
 
 struct Struct_ov024_021de124;
 extern "C" int IsConfused_ov024_021de25c(struct Struct_ov024_021de124* combatant);
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov024_021eb1ec(void* arg0, int arg1) {
     if (GetLevel_0202053c(var1) < 10) {
         return 0;
     }
-    if (func_ov024_021da9c8((struct Struct_ov024_021da670_8*)var1)) {
+    if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)var1)) {
         return 0;
     }
     if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var1)) {

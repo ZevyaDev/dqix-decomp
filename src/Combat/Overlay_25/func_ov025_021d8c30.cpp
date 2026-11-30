@@ -37,7 +37,7 @@ struct ActionTarget_ov000_021600f8 {
     unsigned char unknown_1c_7_ : 1;
 };
 
-struct Struct_ov000_0215feb4;
+struct ActionResult_ov000_0215feb4;
 
 struct Struct_ov025_021d8c30 {
     unsigned long long unknown_0_;
@@ -187,7 +187,7 @@ extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAct
 extern "C" void func_ov025_021dcc70(char* arg0, char* arg1);
 extern "C" void func_ov025_021dcde8(unsigned char* arg0, struct Struct_ov025_021d8c30_11* arg1);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
-extern "C" struct Struct_ov000_0215feb4* func_ov000_0215feb4(char* arg0, int arg1, int arg2);
+extern "C" struct ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" void func_ov000_02182498(void* arg0, int arg1);
@@ -393,17 +393,17 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
         if (var57) {
             var48 = var57->unknown_20_;
             if (arg3 == 0) {
-                var8 = (int)func_ov000_0215feb4((char*)var57, arg5, 0);
+                var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 0);
             } else if (arg3 == 1) {
-                var8 = (int)func_ov000_0215feb4((char*)var57, arg5, 2);
+                var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 2);
             } else if (arg3 == 2) {
-                var8 = (int)func_ov000_0215feb4((char*)var57, arg5, 3);
+                var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 3);
             } else if (arg3 == 3) {
-                var8 = (int)func_ov000_0215feb4((char*)var57, arg5, 5);
+                var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 5);
             } else if (arg3 == 4) {
-                var8 = (int)func_ov000_0215feb4((char*)var57, arg5, 4);
+                var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 4);
             } else if (arg3 == 5) {
-                var8 = (int)func_ov000_0215feb4((char*)var57, arg5, 1);
+                var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 1);
             }
         }
     } else if ((unsigned int)(arg2 - 1) <= 2) {

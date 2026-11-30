@@ -4,11 +4,11 @@
 struct Struct_021fa76c;
 extern "C" int func_ov024_021fa76c(struct Struct_021fa76c* arg0);
 
-struct Struct_02088418;
-extern "C" int func_02088418(struct Struct_02088418* arg0, int arg1, int arg2);
+struct ModifiableCombatStats_02088418;
+extern "C" int CanBecomeInactive_02088418(struct ModifiableCombatStats_02088418* stats, int cause, int actionId);
 
 struct Struct_ov024_021da670_8;
-extern "C" int func_ov024_021da9c8(struct Struct_ov024_021da670_8* arg0);
+extern "C" int IsInactive_ov024_021da9c8(struct Struct_ov024_021da670_8* combatant);
 
 struct Struct_ov024_021fd1bc;
 extern "C" void func_ov024_021fe6b4(struct Struct_ov024_021fd1bc* arg0, int arg1);
@@ -47,8 +47,8 @@ extern "C" ARM void func_ov024_021fd1bc(struct Struct_ov024_021fd1bc_5* arg0) {
 	struct Struct_ov024_021fd1bc_3* var1 = arg0->unknown_64c_;
 	int var2 = var1->unknown_32_ & 0xff;
 	unsigned short var3 = var1->unknown_4_0_;
-	if (!func_02088418((struct Struct_02088418*)var0->currentStats_, var2, var3)) return;
-	if (func_ov024_021da9c8((struct Struct_ov024_021da670_8*)var0)) return;
+	if (!CanBecomeInactive_02088418((struct ModifiableCombatStats_02088418*)var0->currentStats_, var2, var3)) return;
+	if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)var0)) return;
 	var1 = arg0->unknown_64c_;
 	if (var1->unknown_30_ == 2 && (var0->obj3D_.unknown_0_ & 0x400)) {
 		struct Struct_ov024_021fd1bc_4* var4 = *(struct Struct_ov024_021fd1bc_4**)((char*)var0 + 0x144);

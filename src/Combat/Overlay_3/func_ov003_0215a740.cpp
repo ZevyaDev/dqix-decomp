@@ -30,7 +30,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 struct Struct_0201099c_3;
-extern "C" void func_ov003_02159250(void*, void*);
+extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 extern "C" void func_ov003_02159290(void*, unsigned short, int);
 struct TextWindowManager_0205dee8;
 extern "C" void SetCursorTextWindow_0205dee8(TextWindowManager_0205dee8*, int);
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 0, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 1, 1);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 2, 0);
-        func_ov003_02159250(arg0,
+        StartChurchMessage_ov003_02159250(arg0,
             ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString((short)arg2)));
         *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
     }
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
             func_ov003_0215c01c(arg0, 1, 0);
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
             func_ov003_02159290(arg0, 0x424, 0x42e);
-            func_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+            StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 6;
         } else if (var4 >= 0) {
             func_ov003_0215c01c(arg0, 1, 1);
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
                 SetMessageNumberWidth_020465f0(var2, 0, 0);
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
                 func_ov003_02159290(arg0, 0x425, 0x42e);
-                func_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+                StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
                 *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
             } else {
 #if !defined(jpn)
@@ -175,7 +175,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
                 SetMessageString_02046574((Struct_02046574_2*)var2, 0, *(char**)(var0 + 0x5a4));
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
                 func_ov003_02159290(arg0, (arg2 + 2), 0x42e);
-                func_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+                StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
                 *(unsigned char*)(var0 + 0x580) = 6;
             }
         }
@@ -191,13 +191,13 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
         if (var12 == -2 || var12 == 1) {
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
             func_ov003_02159290(arg0, 0x426, 0x42e);
-            func_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+            StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 6;
         } else if (var12 == 0) {
             if (func_ov003_0215b580(arg0, -*(int*)(var0 + 0x5ac)) == 0) {
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
                 func_ov003_02159290(arg0, 0x427, 0x42e);
-                func_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+                StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
                 *(unsigned char*)(var0 + 0x580) = 6;
             } else {
                 *(unsigned char*)(var0 + 0x59f) = *(unsigned char*)(var0 + 0x59f) | 0x10;
@@ -209,7 +209,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
                     *(unsigned char*)(var0 + *(signed char*)(var0 + 0x5a1) + 0x591));
                 *(void**)(var2 + 0x10) = &var13;
 #endif
-                func_ov003_02159250(arg0,
+                StartChurchMessage_ov003_02159250(arg0,
                     ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString((short)(arg2 + 1))));
                 *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
             }
@@ -285,7 +285,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
         *(unsigned char*)(var0 + 0x583) = 1;
         RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);
         QueuePartyMemberStatusPacket_ov017_021c9e00(var14, 1, 0, 1);
-        func_ov003_02159250(arg0,
+        StartChurchMessage_ov003_02159250(arg0,
             ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x42e)));
         *(signed char*)(var0 + 0x585) = -1;
         func_ov003_0215c01c(arg0, 1, 0);

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020c9b10(void* arg0);
+extern "C" void GatherRandomSeed_020c9b10(void* seed);
 extern "C" void func_ov031_02209e28(void* arg0, int arg1);
 extern "C" ARM int func_ov031_02211848(void);
 
@@ -22,7 +22,7 @@ extern Struct_ov031_02211138* data_ov031_0224e590;
 // USA: func_ov031_02211138
 extern "C" ARM void func_ov031_02211138(void) {
 	unsigned int var0[0x20 / 4];
-	func_020c9b10(var0);
+	GatherRandomSeed_020c9b10(var0);
 	func_ov031_02209e28(var0, 0x20);
 	if (func_ov031_02211848()) return;
 

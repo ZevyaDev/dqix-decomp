@@ -142,8 +142,8 @@ void func_ov000_021675a0(BattleScene_ov000_02160da0*);
 void func_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
 void func_ov000_021676a8(BattleScene_ov000_02160da0*);
 void PositionPartyMemberPanels_ov000_02174b14(void*);
-void func_ov000_0217a8f4(void*);
-void func_ov017_021c847c();
+void PositionPanelMenuWindows_ov000_0217a8f4(void*);
+void SendPartyTacticsAndPositions_ov017_021c847c();
 void func_ov000_0217fcc4(void*, int);
 }
 
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             func_ov000_021676a8(arg1);
         }
         PositionPartyMemberPanels_ov000_02174b14(arg4);
-        func_ov000_0217a8f4(arg4);
+        PositionPanelMenuWindows_ov000_0217a8f4(arg4);
         if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)arg3)) {
             unsigned char var12 = 0;
             unsigned char var13 = 0;
@@ -268,7 +268,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             var0.unknown_2_ = arg3->unknown_2_;
             func_ov017_021cbc48(&var0);
             func_ov017_021cdf80((char*)arg2, 1);
-            func_ov017_021c847c();
+            SendPartyTacticsAndPositions_ov017_021c847c();
             if (arg3->unknown_35_ == 2) {
                 func_ov000_0217fcc4(arg4, -1);
             }

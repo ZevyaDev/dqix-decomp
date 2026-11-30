@@ -32,7 +32,7 @@ extern "C" void* InitNoun_020e46c4(void*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void InitEnemyNoun_020e4ce8(Struct_020200c0_5*, GameObject*, int);
 extern "C" void func_ov000_0217aa08(char*, char*);
-extern "C" void func_020e4f18(Struct_020200c0_5*, Struct_020200c0_5*, int);
+extern "C" void CopyNoun_020e4f18(Struct_020200c0_5*, Struct_020200c0_5*, int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
 extern "C" int AppendMenuEntry_02041b70(char*, int, const char*);
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov000_0217a688(Struct_ov000_02178938* arg0, void* arg1,
             func_ov000_0217aa08(var19.unknown_4_, var22);
             var19.unknown_0_ = var21;
             var19.unknown_4_ = var22;
-            func_020e4f18(&var23, &var19, 2);
+            CopyNoun_020e4f18(&var23, &var19, 2);
             var19.unknown_8_ &= ~0x80000000;
         }
         var7->unknown_20_ = &var19;

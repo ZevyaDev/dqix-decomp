@@ -3,11 +3,11 @@
 
 struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 
-struct Struct_02073ec4_2;
-extern "C" void func_0209be28(struct Struct_02073ec4_2* arg0, int arg1, int* arg2);
+struct FieldEncounterGroupList_02073ec4_2;
+extern "C" void func_0209be28(struct FieldEncounterGroupList_02073ec4_2* arg0, int arg1, int* arg2);
 
 struct Struct_0209ba2c {
-    struct Struct_02073ec4_2* unknown_0_;
+    struct FieldEncounterGroupList_02073ec4_2* unknown_0_;
     unsigned char unknown_4_[0x10];
     int unknown_14_;
     int unknown_18_;

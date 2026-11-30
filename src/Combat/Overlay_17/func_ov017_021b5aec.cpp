@@ -12,13 +12,13 @@
 #endif
 
 
-struct Struct_0201777c {
+struct PotOrBarrel_0201777c {
     unsigned short unknown_0_;
     char unknown_2_[0x22];
-    Vector3fix unknown_24_;
+    Vector3fix position_24_;
 };
 
-struct Struct_02017098 {
+struct Zone3D_02017098 {
     unsigned short unknown_0_;
 };
 
@@ -46,9 +46,9 @@ struct Struct_ov017_021b5aec_2 {
     int unknown_3c_;
 };
 
-extern "C" Struct_02017098* GetZone3D_02012fe4(void);
+extern "C" Zone3D_02017098* GetZone3D_02012fe4(void);
 extern "C" unsigned char* func_0205ec34(void);
-extern "C" Struct_0201777c* func_0201777c(Struct_02017098* arg0, int arg1);
+extern "C" PotOrBarrel_0201777c* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_ov017_021b5a30(Struct_ov017_021b5aec_2* arg0);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -65,10 +65,10 @@ extern "C" ARM int func_ov017_021b5aec(Struct_ov017_021b5aec_2* arg0) {
 #else
  enum { Enum_ov017_021b5aec_10068 = 0x2754 };
 #endif
-    Struct_02017098* var0 = GetZone3D_02012fe4();
+    Zone3D_02017098* var0 = GetZone3D_02012fe4();
     unsigned char* var1 = func_0205ec34();
     LootableContainerManager* var2 = LootableContainerManager::GetMainInstance();
-    Struct_0201777c* var3 = func_0201777c(var0, arg0->unknown_10_);
+    PotOrBarrel_0201777c* var3 = GetPotOrBarrel_0201777c(var0, arg0->unknown_10_);
     if (var2 == 0 || var1 == 0 || var3 == 0) {
         EnablePlayerControl_020397c0(arg0->unknown_1c_);
         func_ov017_021b5a30(arg0);
@@ -76,9 +76,9 @@ extern "C" ARM int func_ov017_021b5aec(Struct_ov017_021b5aec_2* arg0) {
         return 6;
     }
 
-    arg0->unknown_2c_.x = var3->unknown_24_.x;
-    arg0->unknown_2c_.y = var3->unknown_24_.y;
-    arg0->unknown_2c_.z = var3->unknown_24_.z;
+    arg0->unknown_2c_.x = var3->position_24_.x;
+    arg0->unknown_2c_.y = var3->position_24_.y;
+    arg0->unknown_2c_.z = var3->position_24_.z;
     int var4 = 1;
     int var5 = 0;
     unsigned short var6 = 0;

@@ -23,7 +23,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" int func_020bbdcc(int arg0);
 extern "C" int func_020ce89c(int arg0, int arg1, int arg2);
-extern "C" int func_020cedc0(int arg0);
+extern "C" int SetScreenPower_020cedc0(int isOn);
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void func_ov017_02199e98(void* arg0);
 extern "C" int func_020cede0(void);
@@ -48,7 +48,7 @@ extern "C" ARM void UpdateLidSleep_02012de8(void) {
         }
     skipFirst:
         if (!func_02046708(globalFlags, 0x400000)) {
-            func_020cedc0(0);
+            SetScreenPower_020cedc0(0);
         }
         if (!IsLocalWirelessOn_0202b7d8(wireless)) return;
         if (func_02046708(globalFlags, 0x1000000)) return;
@@ -61,7 +61,7 @@ extern "C" ARM void UpdateLidSleep_02012de8(void) {
     }
 
     if (func_020cede0()) return;
-    func_020cedc0(1);
+    SetScreenPower_020cedc0(1);
     {
         int gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
         if (gameResources == 0) return;

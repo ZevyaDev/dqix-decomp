@@ -56,13 +56,13 @@ extern "C" ARM Vector3fix func_02019210(Zone3D* arg0, const Vector3fix* arg1,
         if (!arg0->isInMainGrottoFloor_23b8_ || var6 == var7) {
             Struct_02018fbc_3 var8;
             Struct_02018fbc_2 var9[96];
-            int var10 = func_02017d90(arg0, var7, &var8, var1, 0);
+            int var10 = GetCollisionTriangles_02017d90(arg0, var7, &var8, var1, 0);
             if (var10 > 0) {
                 Struct_02018fbc_2* var11 = var9;
                 int var12;
                 for (int var13 = 0; var13 < var10; var13++, var11++) {
                     var12 = var8.unknown_904_ << 12;
-                    func_02031188(var11, &var8.unknown_0_[var13][0]);
+                    UnpackCollisionTriangle_02031188(var11, &var8.unknown_0_[var13][0]);
                     Vector3fixMultiplyScalar(&var11->unknown_0_, var12, &var11->unknown_0_);
                     Vector3fixMultiplyScalar(&var11->unknown_c_, var12, &var11->unknown_c_);
                     Vector3fixMultiplyScalar(&var11->unknown_18_, var12, &var11->unknown_18_);

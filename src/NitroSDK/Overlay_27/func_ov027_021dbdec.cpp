@@ -95,7 +95,7 @@ extern "C" int func_ov027_021db430(void);
 extern "C" int func_ov027_021db3c0(Struct_ov027_021e3400* arg0);
 extern "C" void func_ov027_021dcc8c(void);
 extern "C" void func_ov027_021dd0cc(int arg0, int arg1);
-extern "C" int func_020d4770(int arg0, int arg1, int arg2);
+extern "C" int SetWirelessReceiveCallback_020d4770(int receiverIndex, int callback, int callbackData);
 extern "C" int func_020d54d0(void* arg0, void* arg1, void* arg2, int arg3, unsigned short arg4);
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned int len);
 extern "C" void func_020c9be0(void);
@@ -254,7 +254,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                 var1->unknown_5e2_ = *(unsigned short*)var0->unknown_a_;
                 var1->unknown_51c_(6, var0);
                 var1->unknown_52a_ = 1;
-                if (func_020d4770(1, (int)func_ov027_021dbd7c, 0) != 0) return;
+                if (SetWirelessReceiveCallback_020d4770(1, (int)func_ov027_021dbd7c, 0) != 0) return;
                 func_ov027_021dd0cc(0xe, func_020d57f4((int)func_ov027_021dbdec,
                     var1->unknown_504_, var1->unknown_51a_, (int)var1->unknown_40_, var1->unknown_518_,
                     var1->unknown_52c_ ? Enum_ov027_021dbdec_0 : Enum_ov027_021dbdec_1, 0, 0, 0, 1, 1));

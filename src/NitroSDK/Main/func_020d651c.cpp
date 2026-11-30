@@ -3,19 +3,19 @@
 
 struct Struct_02114330
 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    void* unknown_8_;
-    void* unknown_c_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
-    unsigned char unknown_14_[6];
-    unsigned short unknown_1a_;
-    void* unknown_1c_;
-    unsigned short unknown_20_;
-    unsigned short unknown_22_;
+    unsigned short commandId_0_;
+    unsigned short result_2_;
+    unsigned short eventType_4_;
+    unsigned short receiverIndex_6_;
+    void* pReceiveBuffer_8_;
+    void* pPacket_c_;
+    unsigned short packetSize_10_;
+    unsigned short remoteConsoleIndex_12_;
+    unsigned char macAddress_14_[6];
+    unsigned short sequenceNumber_1a_;
+    void* pCallbackData_1c_;
+    unsigned short localConsoleIndex_20_;
+    unsigned short connectedMask_22_;
     unsigned char unknown_24_[24];
     unsigned short unknown_3c_;
     unsigned short unknown_3e_;
@@ -25,26 +25,26 @@ struct Struct_02114330
 
 struct Struct_020d5d34_2
 {
-    unsigned short unknown_0_;
+    unsigned short consoleMask_0_;
     unsigned short unknown_2_;
     unsigned short unknown_4_[254];
 };
 
-struct Struct_020d5d34
+struct WirelessRecordShare_020d5d34
 {
-    Struct_020d5d34_2 unknown_0_[4];
-    unsigned short unknown_800_[4];
-    unsigned short unknown_808_;
-    unsigned short unknown_80a_;
-    unsigned short unknown_80c_;
-    unsigned short unknown_80e_;
-    unsigned short unknown_810_;
-    unsigned short unknown_812_;
-    unsigned short unknown_814_;
-    unsigned short unknown_816_;
-    unsigned short unknown_818_;
-    unsigned short unknown_81a_;
-    unsigned short unknown_81c_;
+    Struct_020d5d34_2 buffers_0_[4];
+    unsigned short sequenceNumbers_800_[4];
+    unsigned short receiveIndex_808_;
+    unsigned short sendIndex_80a_;
+    unsigned short readIndex_80c_;
+    unsigned short consoleMask_80e_;
+    unsigned short recordSize_810_;
+    unsigned short consoleCount_812_;
+    unsigned short packetSize_814_;
+    unsigned short receiverIndex_816_;
+    unsigned short isDoubleBuffered_818_;
+    unsigned short readSequenceNumber_81a_;
+    unsigned short state_81c_;
     unsigned short unknown_81e_[1];
 };
 
@@ -55,12 +55,12 @@ extern "C" unsigned short func_020d46cc();
 extern "C" ARM void func_020d651c(void* arg0)
 {
     Struct_02114330* const var0 = (Struct_02114330*)arg0;
-    Struct_020d5d34* const var1 = (Struct_020d5d34*)var0->unknown_1c_;
+    WirelessRecordShare_020d5d34* const var1 = (WirelessRecordShare_020d5d34*)var0->pCallbackData_1c_;
     if (var1 == NULL)
         return;
-    if (var0->unknown_2_ == 0)
+    if (var0->result_2_ == 0)
     {
-        switch (var0->unknown_4_)
+        switch (var0->eventType_4_)
         {
         case 21:
         {
@@ -68,11 +68,11 @@ extern "C" ARM void func_020d651c(void* arg0)
             unsigned short var3;
             unsigned short var4;
             Struct_020d5d34_2* var5;
-            var5 = (Struct_020d5d34_2*)var0->unknown_c_;
-            var2 = var0->unknown_10_;
-            var3 = var5->unknown_0_;
+            var5 = (Struct_020d5d34_2*)var0->pPacket_c_;
+            var2 = var0->packetSize_10_;
+            var3 = var5->consoleMask_0_;
             var4 = func_020d46cc();
-            if (var2 != var1->unknown_814_)
+            if (var2 != var1->packetSize_814_)
             {
                 if (var2 > sizeof(Struct_020d5d34_2))
                     var2 = sizeof(Struct_020d5d34_2);
@@ -81,9 +81,9 @@ extern "C" ARM void func_020d651c(void* arg0)
                 return;
             if (!(var3 & (1 << var4)))
                 return;
-            Memcpy16Bit_020ca3b8(var5, &var1->unknown_0_[var1->unknown_808_], var2);
-            var1->unknown_800_[var1->unknown_808_] = var0->unknown_1a_ >> 1;
-            var1->unknown_808_ = (var1->unknown_808_ + 1) & 3;
+            Memcpy16Bit_020ca3b8(var5, &var1->buffers_0_[var1->receiveIndex_808_], var2);
+            var1->sequenceNumbers_800_[var1->receiveIndex_808_] = var0->sequenceNumber_1a_ >> 1;
+            var1->receiveIndex_808_ = (var1->receiveIndex_808_ + 1) & 3;
             break;
         }
         case 7:
@@ -95,6 +95,6 @@ extern "C" ARM void func_020d651c(void* arg0)
     }
     else
     {
-        var1->unknown_81c_ = 5;
+        var1->state_81c_ = 5;
     }
 }

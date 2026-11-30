@@ -24,7 +24,7 @@ struct Struct_ov025_021e9778_9 {
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" Struct_ov025_021eb6fc* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" int func_ov000_02163690(int arg0);
+extern "C" int IsAttackAction_ov000_02163690(int actionId);
 extern "C" unsigned char* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov025_021eb6fc(Struct_ov025_021e9778_9* arg0, int arg1)
     }
     short* var0 = (short*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
     Struct_ov025_021eb6fc* var1 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), *var0);
-    if (func_ov000_02163690(*(unsigned short*)var0)) {
+    if (IsAttackAction_ov000_02163690(*(unsigned short*)var0)) {
         arg1 = 1;
     } else if (var1 != 0 && var1->unknown_9_0_ == 1 && var1->unknown_18_5_ == 1 && var1->unknown_19_4_ != 2) {
         arg1 = 1;

@@ -2,7 +2,7 @@
 
 extern "C" void func_020c3898(void);
 extern "C" int func_ov031_0223dffc(void);
-extern "C" int func_020cedc0(int arg0);
+extern "C" int SetScreenPower_020cedc0(int isOn);
 extern "C" void func_ov031_0223d06c(void);
 extern "C" void func_ov031_0223d7f4(void);
 extern "C" void func_ov031_0223684c(void);
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_02227468(void) {
 	volatile unsigned int* var0 = (volatile unsigned int*)0x4001000;
 	*var0 &= ~0x10000;
 	func_ov031_0223dffc();
-	func_020cedc0(1);
+	SetScreenPower_020cedc0(1);
 	func_ov031_0223d06c();
 	func_ov031_0223d7f4();
 	func_ov031_0223684c();

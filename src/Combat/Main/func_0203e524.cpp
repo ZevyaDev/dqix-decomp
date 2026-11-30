@@ -11,9 +11,9 @@ extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce
 
 extern "C" void* GetNPCPlacement_02040538(struct NPC_0203e0a0* npc);
 
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 
-extern "C" extern int Vector3fix_Distance(struct Struct_02028460_3* arg0, struct Struct_02028460_3* arg1);
+extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
 
 struct Struct_0203de84 {
     unsigned int unknown_0_[3];
@@ -45,7 +45,7 @@ struct Struct_0203e524 {
 };
 
 // USA: func_0203e524
-extern "C" ARM int func_0203e524(struct NPCManager_0203dce4_2* arg0, struct Struct_02028460_3* arg1, struct Struct_0203e524* arg2) {
+extern "C" ARM int func_0203e524(struct NPCManager_0203dce4_2* arg0, struct Position_02028460_3* arg1, struct Struct_0203e524* arg2) {
     int var0 = 0x400000;
     int var1 = -1;
     int var2;
@@ -55,7 +55,7 @@ extern "C" ARM int func_0203e524(struct NPCManager_0203dce4_2* arg0, struct Stru
         if (var3->flags_0_ & 0x8000) continue;
         void* var4 = GetNPCPlacement_02040538((struct NPC_0203e0a0*)var3);
         if (var4 == 0) continue;
-        int var5 = Vector3fix_Distance(arg1, (struct Struct_02028460_3*)((char*)var4 + 0x10));
+        int var5 = Vector3fix_Distance(arg1, (struct Position_02028460_3*)((char*)var4 + 0x10));
         if (var5 >= var0) continue;
         var0 = var5;
         {

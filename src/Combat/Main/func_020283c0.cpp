@@ -1,24 +1,24 @@
 #include <globaldefs.h>
 
-struct Struct_020283c0 {
-    unsigned char unknown_0_;
+struct NodeGraphNode_020283c0 {
+    unsigned char id_0_;
     unsigned char unknown_1_[0xF];
 };
 
-struct Struct_0201a300_11 {
+struct NodeGraph_0201a300_11 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char nodeCount_2_;
     unsigned char unknown_3_;
-    struct Struct_020283c0* unknown_4_;
+    struct NodeGraphNode_020283c0* pNodes_4_;
 };
 
-// USA: func_020283c0
-extern "C" ARM struct Struct_020283c0* func_020283c0(struct Struct_0201a300_11* arg0, int arg1) {
-    int var0;
-    for (var0 = 0; var0 < arg0->unknown_2_; var0++) {
-        struct Struct_020283c0* var1 = arg0->unknown_4_;
-        if (arg1 == var1[var0].unknown_0_) {
-            return &var1[var0];
+// USA: FindNodeGraphNode_020283c0
+extern "C" ARM struct NodeGraphNode_020283c0* FindNodeGraphNode_020283c0(struct NodeGraph_0201a300_11* graph, int nodeId) {
+    int i;
+    for (i = 0; i < graph->nodeCount_2_; i++) {
+        struct NodeGraphNode_020283c0* nodes = graph->pNodes_4_;
+        if (nodeId == nodes[i].id_0_) {
+            return &nodes[i];
         }
     }
     return NULL;

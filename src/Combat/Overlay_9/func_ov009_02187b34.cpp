@@ -59,12 +59,12 @@ struct Struct_0201099c_3;
 struct TextureVRAMArea_0203d028;
 struct GlobalFlags_02038598_4;
 
-extern "C" Object3D* func_ov023_021e6194(void* arg0);
+extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(void* model);
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void func_ov023_021dac40(void* arg0, unsigned int arg1);
 extern "C" int func_ov009_0218a930(void* arg0, unsigned int arg1);
-extern "C" void func_0202ee38(char* arg0, int arg1, int arg2);
+extern "C" void EaseCameraEyeTo_0202ee38(char* camera, int destination, int stepDivisor);
 extern "C" void func_0202ee58(char* arg0, int arg1, int arg2);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" int func_0202eeb4(char* arg0);
@@ -134,7 +134,7 @@ extern "C" ARM void func_ov009_02187b34(Struct_ov009_021842a0_2* arg0)
 {
     GameState* var0 = GameState::GetInstance();
     GameResources* var1 = GetResources_0200fb8c((int*)var0);
-    Object3D* var2 = func_ov023_021e6194(arg0->unknown_7f8_);
+    Object3D* var2 = GetCharacterModelObject_ov023_021e6194(arg0->unknown_7f8_);
     unsigned int* var3 = func_020d6c00();
     BackgroundLoader* var4 = BackgroundLoader::GetInstance();
     if (var4 == NULL)
@@ -155,7 +155,7 @@ extern "C" ARM void func_ov009_02187b34(Struct_ov009_021842a0_2* arg0)
         arg0->unknown_d9c_ |= 8;
         Struct_ov009_0218aa28 var6 = data_ov009_0218aa28;
         Struct_ov009_0218aa28 var7 = data_ov009_0218aa34;
-        func_0202ee38(arg0->unknown_924_, (int)&var6, 0x1e000);
+        EaseCameraEyeTo_0202ee38(arg0->unknown_924_, (int)&var6, 0x1e000);
         func_0202ee58(arg0->unknown_924_, (int)&var7, 0x1e000);
         arg0->unknown_d98_ = 90;
         arg0->unknown_d9c_ |= 0x10000;
@@ -175,7 +175,7 @@ extern "C" ARM void func_ov009_02187b34(Struct_ov009_021842a0_2* arg0)
         if (func_0202eeb4(arg0->unknown_924_) != 0)
             break;
         arg0->unknown_d9c_ |= 0x800000;
-        if (func_ov023_021e6194(arg0->unknown_7f8_)->normalizedAnimationTime_ >= 0xccc)
+        if (GetCharacterModelObject_ov023_021e6194(arg0->unknown_7f8_)->normalizedAnimationTime_ >= 0xccc)
         {
             LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760, 0x6f, 0x6f);
             arg0->unknown_c59_ = 2;

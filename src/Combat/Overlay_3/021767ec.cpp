@@ -24,7 +24,7 @@ struct MenuLayout_0207fdcc_2;
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void* menuLayout, int windowId);
-extern "C" void func_02080608(void* arg0, int arg1);
+extern "C" void SetMenuLayoutWindowTextsUnselectable_02080608(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPageArrows_02081130(void* menuLayout, int windowId, int hasPageArrows);
 
 struct ItemTable_0201099c_10;
@@ -49,7 +49,7 @@ extern "C" void SetMenuLayoutTextString_02080f8c(struct MenuLayout_02080f8c* men
 struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
 
-extern "C" void func_020806c4(void* arg0, int arg1);
+extern "C" void SetMenuLayoutTextSelectable_020806c4(void* menuLayout, int textId);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
 // USA: func_ov003_021767ec
@@ -62,7 +62,7 @@ extern "C" ARM int func_ov003_021767ec(char* arg0) {
     ShowMenuLayoutWindow_02080c20(var0, 3);
     SetMenuLayoutWindowPalette_02080c68(var0, 3, 0);
     HideMenuLayoutWindowTexts_02080b54(var0, 3);
-    func_02080608(var0, 3);
+    SetMenuLayoutWindowTextsUnselectable_02080608(var0, 3);
 
     unsigned short var4 = *(unsigned short*)(arg0 + Enum_ov003_021767ec_4166);
     SetMenuLayoutWindowPageArrows_02081130(var0, 3, (var4 & 0x400) != 0);
@@ -95,7 +95,7 @@ extern "C" ARM int func_ov003_021767ec(char* arg0) {
 #endif
             SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var0, var1, var8);
             SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, var2, var9);
-            func_020806c4(var0, var1);
+            SetMenuLayoutTextSelectable_020806c4(var0, var1);
         }
         var1 = var1 + 1;
         var2 = var2 + 1;

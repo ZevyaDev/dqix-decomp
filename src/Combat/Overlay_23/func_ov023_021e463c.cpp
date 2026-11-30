@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-extern "C" void func_ov023_021e6194(void* arg0);
+extern "C" void GetCharacterModelObject_ov023_021e6194(void* model);
 struct Struct_ov009_02188454 { unsigned int unknown_0_[3]; };
 extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* model);
 int fix32ReduceAngle0To2Pi(int angle);
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov023_021e463c(void* arg0, unsigned int arg1) {
     Struct_ov009_02188454 var2;
     Struct_ov009_02188454 var3;
     Struct_ov009_02188454 var4;
-    func_ov023_021e6194(*(void**)(var0 + Enum_ov023_021e463c_296));
+    GetCharacterModelObject_ov023_021e6194(*(void**)(var0 + Enum_ov023_021e463c_296));
     unsigned short var5 = *(unsigned short*)(var0 + Enum_ov023_021e463c_1588);
     if (var5 & 2) {
         int var6 = 0;

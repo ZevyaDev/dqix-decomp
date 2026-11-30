@@ -16,7 +16,7 @@ struct Struct_02016874 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
     union {
-        void* unknown_4_;
+        void* pCollision_4_;
         Model3D* unknown1_4_;
     };
 };
@@ -27,12 +27,12 @@ struct BMDJEntry_02016874_2 {
     signed char unknown_4_0_ : 7;
     signed char unknown_4_7_ : 1;
     char unknown_5_;
-    short unknown_6_;
-    Vector3i unknown_8_;
+    short rotation_6_;
+    Vector3i position_8_;
     unsigned char unknown_14_[0x10];
-    Struct_02016874* unknown_24_;
-    BMDJEntry_02016874_2* unknown_28_;
-    BMDJEntry_02016874_2* unknown_2c_;
+    Struct_02016874* pResource_24_;
+    BMDJEntry_02016874_2* pParent_28_;
+    BMDJEntry_02016874_2* pFirstChild_2c_;
     unsigned char unknown_30_[4];
     short unknown_34_;
     short unknown_36_;
@@ -41,8 +41,8 @@ struct BMDJEntry_02016874_2 {
     Vector3i unknown_3c_;
     Vector3i unknown_48_;
     unsigned char unknown_54_[4];
-    Vector3i unknown_58_;
-    Vector3i unknown_64_;
+    Vector3i lowerMargin_58_;
+    Vector3i upperMargin_64_;
 };
 
 struct Struct_02018b34 {
@@ -70,7 +70,7 @@ struct GrottoTile_02013490 {
     BMDJStruct_02013454* pBMDJStruct_0_;
     TileFeaturePlacementData unknown_4_;
     Matrix3x3 rotation_14_;
-    int unknown_38_;
+    int rotationAngle_38_;
     Vector3i position_3c_;
 };
 

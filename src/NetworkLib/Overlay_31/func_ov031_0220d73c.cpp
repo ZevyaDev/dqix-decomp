@@ -6,7 +6,7 @@ extern "C" unsigned short func_020d4be8(void);
 extern "C" void* VectorizedInvertedMemcpy(void* p0, void* p1, int n);
 
 extern int gAccessPointConnection_ov031_0224e53c;
-extern int data_ov031_02245fb0;
+extern int gDefaultAccessPointAddress_ov031_02245fb0;
 extern int data_ov031_02245fb8;
 
 // USA: func_ov031_0220d73c
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov031_0220d73c(void* arg0, char* arg1, int arg2) {
     *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x98) = ((*(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x264) & 0x300000) != 0x300000);
 
     if (arg0 == 0) {
-        VectorizedInvertedMemcpy(&data_ov031_02245fb0, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
+        VectorizedInvertedMemcpy(&gDefaultAccessPointAddress_ov031_02245fb0, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
     } else {
         VectorizedInvertedMemcpy(arg0, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
     }

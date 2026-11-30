@@ -50,7 +50,7 @@ struct MenuLayout_0207fdcc_2;
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *menuLayout, int windowId, int palette);
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void *menuLayout, int windowId);
-extern "C" void func_02080608(void *arg0, int arg1);
+extern "C" void SetMenuLayoutWindowTextsUnselectable_02080608(void *menuLayout, int windowId);
 extern "C" unsigned char func_0207ca94(int arg0);
 extern "C" int CountUsedEquipmentBagSlots_0207c638(void *bag, unsigned int category);
 extern "C" int func_0207c6b8(unsigned char *arg0, unsigned int arg1, int arg2);
@@ -77,7 +77,7 @@ struct ItemData_0201099c_9 {
 };
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void *menuLayout, int textId);
-extern "C" void func_020806c4(void *arg0, int arg1);
+extern "C" void SetMenuLayoutTextSelectable_020806c4(void *menuLayout, int textId);
 extern "C" void func_ov003_0217818c(void *arg0, struct ItemData_0201099c_9 *arg1, int arg2, int arg3);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void *menuLayout, int textId, int stringId);
 extern "C" void CenterMenuLayoutText_0208108c(void *menuLayout, int textId);
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov003_02177938(Struct_ov003_02177938 *arg0) {
     ShowMenuLayoutWindow_02080c20(var2, 0x15);
     SetMenuLayoutWindowPalette_02080c68(var2, 0x15, 0);
     HideMenuLayoutWindowTexts_02080b54(var2, 0x15);
-    func_02080608(var2, 0x15);
+    SetMenuLayoutWindowTextsUnselectable_02080608(var2, 0x15);
     var8 = 0;
     memset(var9, 0xff, sizeof(var9));
 
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov003_02177938(Struct_ov003_02177938 *arg0) {
 #if !defined(jpn)
             CapitalizeMenuLayoutText_020805f4(var2, var4);
 #endif
-            func_020806c4(var2, var4);
+            SetMenuLayoutTextSelectable_020806c4(var2, var4);
             SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) var2, var4, var22);
             SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) var2, var5, var23);
             ShowMenuLayoutText_02080b40(var2, var4);

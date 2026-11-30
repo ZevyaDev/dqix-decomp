@@ -13,7 +13,7 @@ extern "C" int func_020de7d0(Struct_020de714* arg0, Type_020de714 arg1);
 struct Struct_020de5b0;
 extern "C" int func_020de5b0(Struct_020de5b0* arg0);
 
-extern "C" ARM int func_020de574(void* arg0, void* arg1);
+extern "C" ARM int ResolveItemNamePointer_020de574(void* itemTable, void* itemData);
 
 struct Struct_020de888 {
     unsigned int unknown_0_0_ : 31;
@@ -54,7 +54,7 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
         if (arg0->unknown_10_ != 0) {
             memcpy(arg0->unknown_10_, (char*)arg2 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);
         }
-        var2 = (Type_020de714)func_020de574;
+        var2 = (Type_020de714)ResolveItemNamePointer_020de574;
         if (var2 != 0) {
             func_020de7d0((Struct_020de714*)arg0, var2);
         }

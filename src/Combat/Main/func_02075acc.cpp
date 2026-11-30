@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" void func_020d0040(int arg0);
+extern "C" void LockSaveMemoryAccess_020d0040(int lockOwnerID);
 extern "C" int func_020d06d4();
-extern "C" void func_020d0050(int arg0);
+extern "C" void UnlockSaveMemoryAccess_020d0050(int lockOwnerID);
 extern "C" void func_020758a4(void* arg0);
 int GetCardReadManagerSharedStatus();
 extern "C" int func_020d0834();
@@ -13,24 +13,24 @@ struct Struct_02108dfc {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short lockOwnerID_2_;
-    void* unknown_4_;
+    void* pSaveBuffer_4_;
 };
 
 extern struct Struct_02108dfc data_02108dfc;
 extern unsigned char data_020f0dc8;
 
-// USA: func_02075acc
-extern "C" ARM int func_02075acc(int arg0, void* arg1, unsigned int arg2, int arg3) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
+// USA: WriteSaveMemory_02075acc
+extern "C" ARM int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync) {
+    int isSuccess;
+    int isSaveMemoryKind1;
+    int isSaveMemoryKind2;
+    int isSaveMemoryKind3;
 
-    if (data_02108dfc.unknown_4_ != 0) {
-        if (arg0 >= 0x8000) {
-            arg0 -= 0x8000;
+    if (data_02108dfc.pSaveBuffer_4_ != 0) {
+        if (offset >= 0x8000) {
+            offset -= 0x8000;
         }
-        VectorizedInvertedMemcpy(arg1, (void*)((unsigned char*)data_02108dfc.unknown_4_ + arg0), arg2);
+        VectorizedInvertedMemcpy(source, (void*)((unsigned char*)data_02108dfc.pSaveBuffer_4_ + offset), length);
         return 1;
     }
 
@@ -39,36 +39,36 @@ extern "C" ARM int func_02075acc(int arg0, void* arg1, unsigned int arg2, int ar
     }
 
     data_02108dfc.unknown_0_ = 0;
-    var0 = 1;
-    func_020d0040((int)data_02108dfc.lockOwnerID_2_);
+    isSuccess = 1;
+    LockSaveMemoryAccess_020d0040((int)data_02108dfc.lockOwnerID_2_);
 
-    var1 = (func_020d06d4() & 0xff) == 1;
-    if (var1) {
-        func_020d05ec(arg1, arg0, arg2, func_020758a4, 0, 1, 8, 10, 2);
+    isSaveMemoryKind1 = (func_020d06d4() & 0xff) == 1;
+    if (isSaveMemoryKind1) {
+        func_020d05ec(source, offset, length, func_020758a4, 0, 1, 8, 10, 2);
     } else {
-        var2 = (func_020d06d4() & 0xff) == 2;
-        if (var2) {
-            func_020d05ec(arg1, arg0, arg2, func_020758a4, 0, 1, 7, 10, 2);
+        isSaveMemoryKind2 = (func_020d06d4() & 0xff) == 2;
+        if (isSaveMemoryKind2) {
+            func_020d05ec(source, offset, length, func_020758a4, 0, 1, 7, 10, 2);
         } else {
-            var3 = (func_020d06d4() & 0xff) == 3;
-            if (var3) {
-                func_020d05ec(arg1, arg0, arg2, func_020758a4, 0, 1, 8, 10, 2);
+            isSaveMemoryKind3 = (func_020d06d4() & 0xff) == 3;
+            if (isSaveMemoryKind3) {
+                func_020d05ec(source, offset, length, func_020758a4, 0, 1, 8, 10, 2);
             }
         }
     }
 
-    if (arg3 != 0) {
+    if (isAsync != 0) {
         if (GetCardReadManagerSharedStatus() != 0) {
-            var0 = 0;
+            isSuccess = 0;
         }
     } else {
         func_020d0834();
         if (GetCardReadManagerSharedStatus() != 0) {
-            var0 = 0;
+            isSuccess = 0;
         }
-        func_020d0050((int)data_02108dfc.lockOwnerID_2_);
+        UnlockSaveMemoryAccess_020d0050((int)data_02108dfc.lockOwnerID_2_);
         data_02108dfc.unknown_0_ = 1;
     }
 
-    return var0;
+    return isSuccess;
 }

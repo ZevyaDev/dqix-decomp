@@ -15,37 +15,37 @@ struct Struct_ov031_02237600 {
 	volatile unsigned char unknown_1b94_;
 };
 
-extern "C" Struct_ov031_02237600* data_ov031_02290d0c;
+extern "C" Struct_ov031_02237600* gUSBConnectorSearch_ov031_02290d0c;
 namespace DuplicatePool {
-	extern "C" Struct_ov031_02237600* data_ov031_02290d0c;
+	extern "C" Struct_ov031_02237600* gUSBConnectorSearch_ov031_02290d0c;
 }
 
 // USA: func_ov031_02237600
 extern "C" ARM int func_ov031_02237600(void) {
-	data_ov031_02290d0c->unknown_1b94_ = 1;
-	func_020d4848(&data_ov031_02290d0c->unknown_13b8_);
+	gUSBConnectorSearch_ov031_02290d0c->unknown_1b94_ = 1;
+	func_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
 
-	if (data_ov031_02290d0c->unknown_13b8_ != 2) {
+	if (gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_ != 2) {
 		if (ResetWirelessDriver_020d5004((int)func_ov031_022376fc) != 2) {
 			return 0;
 		}
 		do {
-			func_020d4848(&data_ov031_02290d0c->unknown_13b8_);
-		} while (data_ov031_02290d0c->unknown_13b8_ != 2);
+			func_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
+		} while (gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_ != 2);
 	}
 
 	if (ShutDownWirelessDriver_020d503c((int)func_ov031_022376fc) != 2) {
 		return 0;
 	}
 
-	if (data_ov031_02290d0c->unknown_1b90_ != 0) {
-		RemoveTask_ov031_0223e2e0(0, data_ov031_02290d0c->unknown_1b90_);
+	if (gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ != 0) {
+		RemoveTask_ov031_0223e2e0(0, gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_);
 	}
 
-	Struct_ov031_02237600* var0 = data_ov031_02290d0c;
+	Struct_ov031_02237600* var0 = gUSBConnectorSearch_ov031_02290d0c;
 	while (var0->unknown_1b94_ != 2) {
 	}
 
-	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::data_ov031_02290d0c);
+	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gUSBConnectorSearch_ov031_02290d0c);
 	return 1;
 }

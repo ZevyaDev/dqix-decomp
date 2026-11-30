@@ -27,7 +27,7 @@ struct Struct_ov031_0220963c {
 
 extern "C" void func_ov031_0220afe0(void*);
 extern "C" void func_ov031_0220b0e0(void*, void*);
-extern "C" void func_ov031_0220b8a0(unsigned int*);
+extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void func_ov031_0220b9ac(void*, void*);
 extern "C" void func_ov031_022093d0(unsigned char*);
 extern "C" void func_ov031_0220b028(void*, const void*, unsigned int);
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov0
         var2 += 16;
         break;
     case 5:
-        func_ov031_0220b8a0(arg0->unknown_348_);
+        InitSHA1Hash_ov031_0220b8a0(arg0->unknown_348_);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->unknown_bc_, 20);
         VectorizedMemset(var0, 0x36, 0x28);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var0, 0x28);
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov0
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg1, 1);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, &arg1->unknown_3_, var2 + 2);
         func_ov031_0220b9ac(arg0->unknown_348_, var1 + var2);
-        func_ov031_0220b8a0(arg0->unknown_348_);
+        InitSHA1Hash_ov031_0220b8a0(arg0->unknown_348_);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->unknown_bc_, 20);
         VectorizedMemset(var0, 0x5c, 0x28);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var0, 0x28);

@@ -13,7 +13,7 @@ struct EffectResource_020553ac {
     int pNext_1ec_;
 };
 
-extern "C" void func_02054f80(void* arg0);
+extern "C" void InitBeffResource_02054f80(void* beffResource);
 
 // USA: ResetEffectResource_020553ac
 extern "C" ARM void ResetEffectResource_020553ac(struct EffectResource_020553ac* effect) {
@@ -25,5 +25,5 @@ extern "C" ARM void ResetEffectResource_020553ac(struct EffectResource_020553ac*
     effect->unknown_10_ = 0;
     effect->hasBeffFile_1e8_ = 0;
     ((Object3D*)&effect->unknown_14_)->Initialize();
-    func_02054f80(&effect->unknown_c0_);
+    InitBeffResource_02054f80(&effect->unknown_c0_);
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_0205b1ac { int unknown_0_; short unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
+struct CanvasRect_0205b1ac { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
 struct Struct_0205b890_2 { unsigned short unknown_0_, unknown_2_, unknown_4_; };
 struct Struct_0205b890 {
     unsigned short unknown_0_, unknown_2_;
@@ -9,7 +9,7 @@ struct Struct_0205b890 {
 };
 
 // USA: func_0205b890
-extern "C" ARM void func_0205b890(Struct_0205b1ac* arg0, int arg1, Struct_0205b890* arg2) {
+extern "C" ARM void func_0205b890(CanvasRect_0205b1ac* arg0, int arg1, Struct_0205b890* arg2) {
     unsigned short var0;
     int var1;
     Struct_0205b890_2* var2;
@@ -58,17 +58,17 @@ extern "C" ARM void func_0205b890(Struct_0205b1ac* arg0, int arg1, Struct_0205b8
             var3 = var1;
         }
 #if defined(jpn)
-        arg0[var6].unknown_0_ = var1 - var3;
-        arg0[var6].unknown_4_ = var7 - var4;
-        arg0[var6].unknown_6_ = var8 - var5;
+        arg0[var6].characterOffset_0_ = var1 - var3;
+        arg0[var6].x_4_ = var7 - var4;
+        arg0[var6].y_6_ = var8 - var5;
 #else
-        arg0[var6].unknown_0_ = (var1 - var3) << 5;
+        arg0[var6].characterOffset_0_ = (var1 - var3) << 5;
         var7 -= var4;
         var8 -= var5;
-        arg0[var6].unknown_4_ = var7;
-        arg0[var6].unknown_6_ = var8;
+        arg0[var6].x_4_ = var7;
+        arg0[var6].y_6_ = var8;
 #endif
-        arg0[var6].unknown_8_ = var9;
-        arg0[var6].unknown_a_ = var10;
+        arg0[var6].width_8_ = var9;
+        arg0[var6].height_a_ = var10;
     }
 }

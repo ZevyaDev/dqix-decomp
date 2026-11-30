@@ -5,7 +5,7 @@
 #include "NitroSDK/Memory.h"
 #include "std_library_functions.h"
 
-struct Struct_02020fc4_3;
+struct BGImage_02020fc4_3;
 struct Struct_02024518_3;
 struct Struct_02024518_2;
 struct Struct_0202441c;
@@ -20,7 +20,7 @@ extern "C" void* GetBGVRAMManager_0203b628();
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void FillBGScreenBuffer_0203b718(void*, int, int, int);
 extern "C" Struct_02024518_3* func_02027878(Struct_02024518_2*, int);
-extern "C" void func_0203bcb8(Struct_02020fc4_3*, int, int);
+extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3*, int, int);
 extern "C" void func_0202441c(Struct_0202441c*);
 extern "C" int func_020243b8(void*, int);
 extern "C" int func_02024d48(Struct_020236dc*, int);
@@ -61,7 +61,7 @@ extern "C" ARM void func_02025b0c(Struct_02020554* arg0) {
         if (var12) {
             int var13 = arg0->unknown_1c_ + arg0->unknown_2c_[var11].unknown_c_;
             int var14 = arg0->unknown_18_ + arg0->unknown_2c_[var11].unknown_8_;
-            func_0203bcb8(reinterpret_cast<Struct_02020fc4_3*>(reinterpret_cast<unsigned char*>(var12) + 8), var14 + 16, var10 + var13 + 16);
+            DrawBGImage_0203bcb8(reinterpret_cast<BGImage_02020fc4_3*>(reinterpret_cast<unsigned char*>(var12) + 8), var14 + 16, var10 + var13 + 16);
         }
     }
     func_0202441c((Struct_0202441c*)arg0);

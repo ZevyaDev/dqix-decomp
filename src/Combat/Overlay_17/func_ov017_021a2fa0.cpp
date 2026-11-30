@@ -34,7 +34,7 @@ extern "C" void func_ov017_021a2c14(unsigned char* arg0, int arg1, void* arg2);
 extern "C" void func_020a6728(unsigned char* arg0, unsigned short arg1);
 extern "C" void func_020aca88(unsigned char* arg0, unsigned short arg1);
 extern "C" int func_0208f588(Struct_ov017_021a2fa0* arg0, void* arg1, char* arg2);
-extern "C" int func_0208f748(Struct_ov017_021a2fa0* arg0, int arg1);
+extern "C" int ShowGrottoEntrance_0208f748(Struct_ov017_021a2fa0* grottoEntrance, int arg1);
 extern "C" void func_ov017_021a28a8(unsigned char* arg0);
 extern "C" void func_ov017_021913d0(unsigned char* arg0, int arg1);
 extern "C" void func_ov017_021ce494(void);
@@ -67,7 +67,7 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
             || grotto->activeMapData.GetDiscoveryState() == DiscoveryState_Cleared)
         && *(int*)&grotto->entranceZoneId == zone->unknown_0_) {
         grottoEntrance->unknown_b6_ = 1;
-        func_0208f748(grottoEntrance, 0);
+        ShowGrottoEntrance_0208f748(grottoEntrance, 0);
     } else {
         grottoEntrance->unknown_b6_ = 0;
     }

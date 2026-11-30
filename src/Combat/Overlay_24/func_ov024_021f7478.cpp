@@ -192,7 +192,7 @@ extern "C" void* func_ov024_021f69b4(char* arg0, int arg1);
 extern "C" int func_ov000_021719c0(struct Struct_ov000_02171968* arg0);
 extern "C" void func_ov000_0217c32c(void* arg0);
 extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
-extern "C" struct Struct_ov024_021f7478* func_ov000_0217199c(void* arg0, int arg1);
+extern "C" struct Struct_ov024_021f7478* GetPanelAbility_ov000_0217199c(void* panel, int index);
 extern "C" int func_ov000_02171698(struct Struct_ov000_02171640* arg0);
 extern "C" struct Struct_ov024_021f7478* func_ov000_02171674(void* arg0, int arg1);
 extern "C" int CountPanelItems_ov000_02171bc0(void* panel);
@@ -375,7 +375,7 @@ extern "C" ARM void func_ov024_021f7478(struct Struct_ov024_021f7478_7* arg0) {
         }
         for (int var37 = 0; var37 < var36; var37++) {
             if (!func_ov000_0217c4e8(var35, var37)) continue;
-            struct Struct_ov024_021f7478* var38 = func_ov000_0217199c(var35, var37);
+            struct Struct_ov024_021f7478* var38 = GetPanelAbility_ov000_0217199c(var35, var37);
             if (var38 == 0) continue;
             if (!var38->unknown_b_3_) continue;
             struct Struct_ov024_021f7478_6* var39 = &var31[arg0->unknown_174_];

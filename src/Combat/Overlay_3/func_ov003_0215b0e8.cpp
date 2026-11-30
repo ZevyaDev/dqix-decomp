@@ -15,7 +15,7 @@ enum { Enum_ov003_0215b0e8_2478 = 0x9ae };
 
 extern "C" void* GetMessageWindow_020421a0(void);
 struct Struct_0201099c_3;
-extern "C" void func_ov003_02159250(void*, void*);
+extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 extern "C" void CloseMessageWindow_02043124(void*);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov003_0215b0e8(void* arg0) {
         if (var3 != 0 && strlen((char*)var3) != 0) {
             *(int*)(var1 + Enum_ov003_0215b0e8_2456) = 1;
             void* var4 = ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x44c));
-            func_ov003_02159250(arg0, var4);
+            StartChurchMessage_ov003_02159250(arg0, var4);
         } else {
             CloseMessageWindow_02043124(var1);
         }

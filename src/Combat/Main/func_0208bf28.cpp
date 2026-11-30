@@ -2,29 +2,29 @@
 #include "Filesystem/BackgroundLoader.h"
 
 
-struct Struct_02065990_2 {
+struct QuestDisplay_02065990_2 {
     char unknown_0_[0xbc];
-    int unknown_bc_;              // 0xbc
+    int loadTaskId_bc_;              // 0xbc
     char unknown_c0_[0x12];         // 0xc0..0xd1
-    short unknown_d2_;          // 0xd2
+    short questNumber_d2_;          // 0xd2
     char unknown_d4_[2];            // 0xd4..0xd5
-    unsigned char unknown_d6_;  // 0xd6
+    unsigned char loadStep_d6_;  // 0xd6
     char unknown_d7_[3];            // 0xd7..0xd9
-    unsigned short unknown_da_; // 0xda
+    unsigned short displayFlags_da_; // 0xda
     char unknown_dc_[1];            // 0xdc
-    unsigned char unknown_dd_;  // 0xdd
+    unsigned char isExtraQuest_dd_;  // 0xdd
 };
 
-// USA: func_0208bf28
-extern "C" ARM void func_0208bf28(struct Struct_02065990_2* arg0, int arg1, unsigned char arg2) {
-    if (arg1 < 0) return;
-    arg0->unknown_d2_ = arg1;
-    arg0->unknown_dd_ = arg2;
-    if (arg0->unknown_bc_ >= 0) {
-        int var0 = (int)BackgroundLoader::GetInstance();
-        ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->unknown_bc_));
-        arg0->unknown_bc_ = -1;
+// USA: ReloadQuestDisplay_0208bf28
+extern "C" ARM void ReloadQuestDisplay_0208bf28(struct QuestDisplay_02065990_2* display, int questNumber, unsigned char isExtraQuest) {
+    if (questNumber < 0) return;
+    display->questNumber_d2_ = questNumber;
+    display->isExtraQuest_dd_ = isExtraQuest;
+    if (display->loadTaskId_bc_ >= 0) {
+        int backgroundLoader = (int)BackgroundLoader::GetInstance();
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(display->loadTaskId_bc_));
+        display->loadTaskId_bc_ = -1;
     }
-    arg0->unknown_da_ |= 0x20;
-    arg0->unknown_d6_ = 0;
+    display->displayFlags_da_ |= 0x20;
+    display->loadStep_d6_ = 0;
 }

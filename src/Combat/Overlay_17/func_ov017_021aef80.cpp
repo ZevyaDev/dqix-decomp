@@ -14,7 +14,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int func_0202b900(void* arg0, void* arg1);
 struct LocalWireless_0202bad4_2;
 struct FoundHost_0202bad4;
-extern "C" int func_0202bae4(void* arg0);
+extern "C" int GetFoundHostCount_0202bae4(void* wireless);
 extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -34,7 +34,7 @@ extern "C" ARM unsigned char func_ov017_021aef80(void* arg0) {
     for (var3 = 0; var3 < 6; var3++);
 
     if (var2 >= 0) {
-        int var4 = func_0202bae4(var1);
+        int var4 = GetFoundHostCount_0202bae4(var1);
         int var5;
         for (var5 = 0; var5 < var4; var5++) {
             struct FoundHost_0202bad4* var6 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var1, var5);

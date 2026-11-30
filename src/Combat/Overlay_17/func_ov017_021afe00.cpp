@@ -78,7 +78,7 @@ struct Struct_ov017_021afe00_2 {
 extern "C" void* func_0202ae18();
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void StopGesture_020531f0(void* gameObject);
-extern "C" void func_ov017_021cff8c(int arg0, int arg1);
+extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
 
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -178,7 +178,7 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
         }
     }
     if (arg0->unknown_9_ == 1) {
-        func_ov017_021cff8c(GetProtagonistObjectIndex_020100a8(var0), 0);
+        SendPartyMemberHeldItems_ov017_021cff8c(GetProtagonistObjectIndex_020100a8(var0), 0);
     }
     if (arg0->unknown_9_ == 2 || arg0->unknown_9_ == 0) {
         arg0->unknown_288_ = (Struct_ov017_021afe00_4*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x2e0);

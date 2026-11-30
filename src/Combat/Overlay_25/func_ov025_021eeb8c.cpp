@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 struct Struct_ov001_021592bc { int unknown_0_; int unknown_4_; int unknown_8_; };
 struct Struct_02059cfc_2;
 struct Struct_02059cfc_3;
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov025_021eeb8c(struct Struct_ov025_021eeb8c* arg0) {
         return 1;
     }
     struct Struct_ov009_0218aa28 var3 = ((struct Struct_ov025_021eeb8c_2*)var2)->unknown_44_;
-    int var4 = Vector3fix_Distance((const Vector3fix*)((struct Struct_02028460_3*)&var3), (const Vector3fix*)((struct Struct_02028460_3*)&arg0->unknown_c_));
+    int var4 = Vector3fix_Distance((const Vector3fix*)((struct Position_02028460_3*)&var3), (const Vector3fix*)((struct Position_02028460_3*)&arg0->unknown_c_));
     float var5 = (float)(unsigned int)var1 / (float)arg0->unknown_a_;
     int var6 = (int)(((long long)var4 * (int)(var5 * 4096.0f) + 0x800) >> 12);
     struct Struct_ov009_0218aa28 var7;

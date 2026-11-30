@@ -10,13 +10,13 @@
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
 
-// USA: func_ov001_0215a750
-extern "C" ARM unsigned int func_ov001_0215a750(const char* arg0, void** arg1) {
+// USA: LoadFileToScratchSpace_ov001_0215a750
+extern "C" ARM unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile) {
     BackgroundLoader::AddLockGlobal();
-    unsigned int var0 = 0;
-    void* var1 = LoadFileIntoMemory(arg0, g_fileScratchSpace, &var0);
-    if (var1 == NULL) return 0;
+    unsigned int length = 0;
+    void* loadedFile = LoadFileIntoMemory(path, g_fileScratchSpace, &length);
+    if (loadedFile == NULL) return 0;
     BackgroundLoader::RemoveLockGlobal();
-    *arg1 = g_fileScratchSpace;
-    return var0;
+    *outFile = g_fileScratchSpace;
+    return length;
 }

@@ -79,7 +79,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" int func_0206eb98(unsigned char* arg0, int arg1);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* GetQuestManager_02094d6c(void);
-extern "C" int func_02096088(void* arg0, int arg1);
+extern "C" int IsQuestCompleted_02096088(void* questManager, int questId);
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* FindNPCById_0203df78(void* npcManager, int id);
 struct NPC_0203e0a0;
@@ -354,13 +354,13 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         return 0;
     }
     case 37: {
-        if (func_02096088(GetQuestManager_02094d6c(), CU16(2))) {
+        if (IsQuestCompleted_02096088(GetQuestManager_02094d6c(), CU16(2))) {
             if (func_0206e31c((int)flagManager, CU16(2))) return 1;
         }
         return 0;
     }
     case 38: {
-        if (!func_02096088(GetQuestManager_02094d6c(), CU16(2))) {
+        if (!IsQuestCompleted_02096088(GetQuestManager_02094d6c(), CU16(2))) {
             if (func_0206e31c((int)flagManager, CU16(2))) return 1;
         }
         return 0;

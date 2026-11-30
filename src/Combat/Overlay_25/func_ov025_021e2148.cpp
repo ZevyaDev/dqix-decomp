@@ -49,7 +49,7 @@ extern "C" int func_ov025_021e2494(void* arg0);
 extern "C" Struct_ov025_021e2148_4* func_ov025_021e23e8(Struct_ov000_02171738* arg0);
 extern "C" void func_ov025_021e244c(Struct_ov000_0217179c* arg0, Struct_ov000_0217179c_2* arg1);
 extern "C" int func_ov025_021e24a8(Struct_ov025_021e2148* arg0, Struct_ov025_021e2148_4* arg1);
-extern "C" void func_ov000_0216f82c(Struct_ov025_021e2148_3* arg0, const int* arg1);
+extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e2148_3* outAdjacentCells, const int* cell);
 
 // USA: func_ov025_021e2148
 extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, int arg2, unsigned char* arg3, int arg4) {
@@ -102,7 +102,7 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
         Struct_ov025_021e2148_3 var7;
         Struct_ov025_021e2148_3 var8;
         int var9 = var6->unknown_0_;
-        func_ov000_0216f82c(&var8, &var9);
+        GetAdjacentCells_ov000_0216f82c(&var8, &var9);
         var7 = var8;
 
         for (int var10 = 0; var10 < 6; var10++) {

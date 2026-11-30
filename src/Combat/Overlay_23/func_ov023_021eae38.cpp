@@ -3,7 +3,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void SetScriptRefInt_ov017_021d6134(void*, int);
-extern "C" int func_020ac020(void* arg0, short* arg1, int* arg2, int arg3);
+extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 
 struct Struct_ov023_021eae38 {
 	unsigned int unknown_0_0_ : 10;
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov023_021eae38(void *arg0) {
 	var1.unknown_0_.unknown_1_3_ = 0;
 	var1.unknown_0_.unknown_2_2_ = 0;
 	var0[0] = (short)GetScriptValueAsInt_ov017_021d60f4(arg0);
-	func_020ac020(0, var0, &var1.unknown1_0_, 1);
+	GetDefeatedMonsterListEntries_020ac020(0, var0, &var1.unknown1_0_, 1);
 	SetScriptRefInt_ov017_021d6134((char*)arg0 + 8, (int)var1.unknown_0_.unknown_0_0_);
 	return 1;
 }

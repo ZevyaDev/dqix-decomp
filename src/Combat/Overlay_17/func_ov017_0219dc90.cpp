@@ -84,7 +84,7 @@ extern "C" int func_02028a54(Struct_ov017_0219dc90_2* arg0, int arg1);
 extern "C" void func_ov017_0219e180(Struct_ov017_0219dc90* arg0, int arg1);
 struct ActiveZone_020fdd44;
 extern "C" Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
-extern "C" unsigned short func_02028460(int* arg0, int* arg1);
+extern "C" unsigned short FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
 extern "C" int func_0201b588(int arg0);
 struct Struct_ov017_0219dc90_3;
 extern "C" void func_ov017_021b46d8(Struct_ov017_0219dc90_3*);
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov017_0219dc90(Struct_ov017_0219dc90* arg0, int arg1, i
     Struct_ov017_0219dc90_2* var5 = FindActiveZone_02028bd0((ActiveZone_020fdd44*)var2, arg2);
     Struct_ov017_0219dc90_6* var6 = &arg0->unknown_44b4_;
     if (var5 != NULL) {
-        var3->unknown_b8_ = var5->unknown_34_ != 0 ? func_02028460(var5->unknown_18_, var3->unknown_44_) : 0;
+        var3->unknown_b8_ = var5->unknown_34_ != 0 ? FindNearestNodeGraphNodeIndex_02028460(var5->unknown_18_, var3->unknown_44_) : 0;
         signed char* var7 = (signed char*)var0->GetGrottoStruct();
         if (func_0201b588(arg2) && var4) {
             var5->unknown_d_ = var7[8];

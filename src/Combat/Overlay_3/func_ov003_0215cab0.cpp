@@ -21,6 +21,6 @@ extern "C" ARM void func_ov003_0215cab0(Struct_ov003_0215cab0* arg0, const char*
 #else
     StartMessage_0204500c(var0, arg1, 0, 0xe3);
 #endif
-    var0->unknown_19b2_ = arg0->unknown_3ef_;
-    var0->unknown_99c_ = arg0->unknown_3ee_;
+    var0->hasTextSound_19b2_ = arg0->unknown_3ef_;
+    var0->textSoundType_99c_ = arg0->unknown_3ee_;
 }

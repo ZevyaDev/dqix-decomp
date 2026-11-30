@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-struct Struct_020287b4_4 {
-    unsigned int unknown_0_;
-    unsigned char unknown_4_;
+struct FieldMonsterList_020287b4_4 {
+    unsigned int pHead_0_;
+    unsigned char count_4_;
 };
 
-// USA: func_0206ee60
-extern "C" ARM void func_0206ee60(struct Struct_020287b4_4* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
+// USA: ResetFieldMonsterList_0206ee60
+extern "C" ARM void ResetFieldMonsterList_0206ee60(struct FieldMonsterList_020287b4_4* fieldMonsterList) {
+    fieldMonsterList->pHead_0_ = 0;
+    fieldMonsterList->count_4_ = 0;
 }

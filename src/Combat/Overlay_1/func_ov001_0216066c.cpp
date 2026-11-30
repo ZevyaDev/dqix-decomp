@@ -8,7 +8,7 @@
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 extern "C" int func_ov017_021bbbe4(void* arg0);
-extern "C" unsigned int func_ov001_0215a750(const char* arg0, void** arg1);
+extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
 extern SafeAllocator* data_ov001_021658b8[8];
 extern char data_ov001_021657df[];
 struct ObjectArchiveLoadInfo;
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov001_0216066c(void* arg0) {
     var7 = func_ov017_021bbbe4((void*)var7);
     sprintf(var0, data_ov001_021657df, var7 + 0x4);
     BackgroundLoader::AddLockGlobal();
-    var3 = func_ov001_0215a750(var0, &var2);
+    var3 = LoadFileToScratchSpace_ov001_0215a750(var0, &var2);
     if (var3 == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return 0;

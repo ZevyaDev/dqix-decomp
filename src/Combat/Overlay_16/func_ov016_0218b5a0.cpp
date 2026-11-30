@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Memory/SafeAllocator.h"
 
-extern "C" unsigned int func_02029568(void*);
+extern "C" unsigned int InitTextMenu_02029568(void*);
 
 struct Struct_ov016_0218b5a0
 {
@@ -13,7 +13,7 @@ struct Struct_ov016_0218b5a0
 // USA: func_ov016_0218b5a0
 extern "C" ARM unsigned int func_ov016_0218b5a0(Struct_ov016_0218b5a0* arg0) {
     arg0->unknown_0_.ResetAllocatorPointer();
-    func_02029568(arg0->unknown_14_);
+    InitTextMenu_02029568(arg0->unknown_14_);
     arg0->unknown_94_ = 1;
     return 1;
 }

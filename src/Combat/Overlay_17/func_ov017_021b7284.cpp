@@ -92,7 +92,7 @@ struct Struct_ov017_021b7284_4 {
 
 struct Struct_0209afd4_5;
 struct Struct_0209bdc8;
-struct Struct_0204bd7c;
+struct GroundAttributes_0204bd7c;
 struct Struct_02099a68;
 struct Struct_0205859c;
 
@@ -139,7 +139,7 @@ struct LocalWireless_0202c1a4 {
 
 struct BattleJoinRecord_0207d7f4 {
     unsigned char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short battleZoneId_2_;
     signed char unknown_4_;
     signed char unknown_5_;
     unsigned char unknown_6_[2];
@@ -153,8 +153,8 @@ extern "C" int func_ov017_021b8a34(Struct_0209afd4_5* arg0, int arg1, int arg2);
 extern "C" int func_ov017_021b8abc(int arg0, Struct_ov017_021b7284* arg1);
 extern "C" void func_ov017_021b8b34(Struct_ov017_021b7284_2* arg0);
 extern "C" void func_0209b448(Struct_0209afd4_5* arg0, int arg1, Struct_ov017_021b7284_2* arg2, Struct_ov017_021b7284_6* arg3);
-extern "C" Struct_0204bd7c* func_02033fa0(void* arg0);
-extern "C" unsigned short func_0204bd7c(Struct_0204bd7c* arg0);
+extern "C" GroundAttributes_0204bd7c* func_02033fa0(void* arg0);
+extern "C" unsigned short GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c* groundAttributes);
 extern "C" Struct_02099a68* func_02011584(void* gameState);
 extern "C" int func_02099a68(Struct_02099a68* arg0, unsigned short arg1);
 extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
@@ -175,7 +175,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov017_021b848c(Struct_ov017_021b7284_9* arg0, signed char* arg1, signed char arg2, int arg3, unsigned short arg4, signed char arg5, int arg6, int arg7);
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c(void);
-extern "C" int func_0207d978(BattleJoinRecord_0207d7f4* arg0, unsigned short arg1);
+extern "C" int IsBattleJoinRecordComplete_0207d978(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" int func_0207da30(unsigned char* arg0, int arg1, int arg2);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void func_0207d7f4(BattleJoinRecord_0207d7f4* arg0, unsigned short arg1, int arg2, int arg3, signed char arg4, unsigned short arg5, unsigned char arg6);
@@ -195,7 +195,7 @@ struct Struct_ov017_021b7284_10 {
 };
 
 extern "C" void func_ov017_021c5284(Struct_ov017_021b7284_10* arg0);
-extern "C" void func_ov017_021cff8c(int arg0, int arg1);
+extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 
 // USA: func_ov017_021b7284
 // JPN: func_ov017_021b7834
@@ -260,7 +260,7 @@ extern "C" ARM void func_ov017_021b7284(Struct_ov017_021b7284_9* arg0) {
                 goto done;
             }
             int var26 = var22->unknown_2_;
-            unsigned short var27 = func_0204bd7c(func_02033fa0(var25));
+            unsigned short var27 = GetBattleZoneId_0204bd7c(func_02033fa0(var25));
             int var28 = func_02099a68(func_02011584(var16), var27);
             Struct_ov017_021b7284_5* var29 = func_0209bdc8((Struct_0209bdc8*)var24->unknown_60_, var23->timeOfDayIndex_, var28);
             unsigned short var30;
@@ -314,7 +314,7 @@ done:
         Struct_ov017_021b7284_8* var35 = (Struct_ov017_021b7284_8*)GetParty_02010828(var3);
         DisablePlayerControl_020397cc(var33, 1);
         var33->unknown_b2_ = 0;
-        Struct_0204bd7c* var36;
+        GroundAttributes_0204bd7c* var36;
         if (arg0->unknown_42_ != 0 && var34 != NULL) {
             var36 = func_02033fa0(var34);
         } else {
@@ -329,21 +329,21 @@ done:
                 var12[var35->unknown_f78_[var38]] = 1;
             }
             int var39 = GetProtagonistObjectIndex_020100a8(var3);
-            func_ov017_021b848c(arg0, var12, var39, 0, func_0204bd7c(var36), arg0->unknown_51_, 1, arg0->unknown_28_);
+            func_ov017_021b848c(arg0, var12, var39, 0, GetBattleZoneId_0204bd7c(var36), arg0->unknown_51_, 1, arg0->unknown_28_);
         } else {
             BattleJoinRecord_0207d7f4* var40 = GetBattleJoinTable_0207d78c();
-            int var41 = func_0207d978(var40, arg0->unknown_24_) != 0 ? 1 : 0;
+            int var41 = IsBattleJoinRecordComplete_0207d978(var40, arg0->unknown_24_) != 0 ? 1 : 0;
             if (func_0207da30((unsigned char*)var40, arg0->unknown_24_, GetProtagonistObjectIndex_020100a8(var3))) {
                 var41 = 0;
             }
             if (GetOwnProtagonistObjectIndex_0202c1a4(var32) == 0) {
                 int var42 = GetProtagonistObjectIndex_020100a8(var3);
                 int var43 = GetProtagonistObjectIndex_020100a8(var3);
-                func_0207d7f4(var40, arg0->unknown_24_, var42, 1, var43, func_0204bd7c(var36), arg0->unknown_51_);
-                if (func_0207d978(var40, arg0->unknown_24_)) {
+                func_0207d7f4(var40, arg0->unknown_24_, var42, 1, var43, GetBattleZoneId_0204bd7c(var36), arg0->unknown_51_);
+                if (IsBattleJoinRecordComplete_0207d978(var40, arg0->unknown_24_)) {
                     BattleJoinRecord_0207d7f4* var44 = FindBattleJoinRecord_0207d9bc(var40, arg0->unknown_24_);
                     if (var44 != NULL) {
-                        func_ov017_021b848c(arg0, var44->unknown_8_, var44->unknown_4_, var41, var44->unknown_2_, var44->unknown_5_, var41 == 0, arg0->unknown_28_);
+                        func_ov017_021b848c(arg0, var44->unknown_8_, var44->unknown_4_, var41, var44->battleZoneId_2_, var44->unknown_5_, var41 == 0, arg0->unknown_28_);
                     }
                 }
             }
@@ -356,7 +356,7 @@ done:
                 } else {
                     var7.unknown_4_ = arg0->unknown_22_;
                     var7.unknown_0_ = arg0->unknown_24_;
-                    var7.unknown_2_ = func_0204bd7c(var36);
+                    var7.unknown_2_ = GetBattleZoneId_0204bd7c(var36);
                     var7.unknown_5_ = arg0->unknown_42_;
                     var7.unknown_6_ = arg0->unknown_44_;
                     var7.unknown_8_ = arg0->unknown_51_;
@@ -376,7 +376,7 @@ done:
     if (IsLocalWirelessOn_0202b7d8(&var32->unknown_0_)) {
         Struct_ov017_021b7284_8* var46 = (Struct_ov017_021b7284_8*)GetParty_02010828(var3);
         for (int var47 = 0; var47 < var46->unknown_f7c_; var47++) {
-            func_ov017_021cff8c(var46->unknown_f78_[var47], 0);
+            SendPartyMemberHeldItems_ov017_021cff8c(var46->unknown_f78_[var47], 0);
         }
     }
     arg0->unknown_6b6_ |= 0x100;

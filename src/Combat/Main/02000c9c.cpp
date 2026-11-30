@@ -29,7 +29,7 @@ extern "C" void func_02012c34();
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_020a1838();
 extern "C" void LoadOverlay_020a1940(unsigned int* overlayId);
-extern "C" int func_020a1bb4(unsigned int* arg0);
+extern "C" int UnloadOverlay_020a1bb4(unsigned int* overlayId);
 extern "C" unsigned int func_ov029_021d8e1c(void* arg0, void* arg1, int arg2);
 extern "C" unsigned int func_ov029_021d8f0c(void* arg0, void* arg1, int arg2);
 extern "C" unsigned int func_ov029_021d8ffc(void* arg0, void* arg1, int arg2);
@@ -140,7 +140,7 @@ extern "C" void func_020d8614();
         func_ov019_0218b5a8(scene); \
         func_ov019_0218b5a4(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, TITLE_SCENE_SIZE); \
-        func_020a1bb4(&OVERLAY_19_ID); \
+        UnloadOverlay_020a1bb4(&OVERLAY_19_ID); \
     } while (0)
 
 #define RUNOV20() \
@@ -152,7 +152,7 @@ extern "C" void func_020d8614();
         func_ov020_0218b710(scene); \
         func_ov020_0218b700(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, WORLD_SCENE_SIZE); \
-        func_020a1bb4(&OVERLAY_20_ID); \
+        UnloadOverlay_020a1bb4(&OVERLAY_20_ID); \
     } while (0)
 
 #define RUNOV16(again16) \
@@ -175,7 +175,7 @@ extern "C" void func_020d8614();
         func_ov021_0218b5fc(scene); \
         func_ov021_0218b5c4((Struct_02000c9c_10*)scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, 0xbc); \
-        func_020a1bb4(&OVERLAY_21_ID); \
+        UnloadOverlay_020a1bb4(&OVERLAY_21_ID); \
     } while (0)
 
 #define RUNOV15() \
@@ -187,7 +187,7 @@ extern "C" void func_020d8614();
         func_ov015_021934f8(scene); \
         func_ov015_021933bc(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, 0x358); \
-        func_020a1bb4(&OVERLAY_15_ID); \
+        UnloadOverlay_020a1bb4(&OVERLAY_15_ID); \
     } while (0)
 
 #if !defined(jpn)
@@ -215,7 +215,7 @@ inline void inline_02000c9c_4(GameState* arg0) {
     do { \
         LoadOverlay_020a1940(&OVERLAY_17_ID); \
         func_020d6cb4(); \
-        func_020a1bb4(&OVERLAY_17_ID); \
+        UnloadOverlay_020a1bb4(&OVERLAY_17_ID); \
     } while (0)
 
 // USA: func_02000c9c
@@ -239,7 +239,7 @@ extern "C" ARM void main() {
         LoadOverlay_020a1940(&OVERLAY_33_ID);
         PopulateOv33BackgroundLoader(g_fileScratchSpace, 0x30000, 0x14);
     }
-    func_020a1bb4(&OVERLAY_29_ID);
+    UnloadOverlay_020a1bb4(&OVERLAY_29_ID);
     LoadOverlay_020a1940(&OVERLAY_32_ID);
     func_020dc034();
     Struct_02000c9c_18* var2 = func_020daf90();
@@ -287,7 +287,7 @@ extern "C" ARM void main() {
                     while (var6) {
                         RUNOV16(var6);
                     }
-                    func_020a1bb4(&OVERLAY_16_ID);
+                    UnloadOverlay_020a1bb4(&OVERLAY_16_ID);
                     ClearRequestedMovie_020115c0((Struct_02000c9c_14*)var0);
                 } else {
                     *(unsigned char*)&var0->unk_6fc0[SCENE_SKIP_MEMBER_INDEX] = 0;
@@ -348,7 +348,7 @@ extern "C" ARM void main() {
                 while (var8) {
                     RUNOV16(var8);
                 }
-                func_020a1bb4(&OVERLAY_16_ID);
+                UnloadOverlay_020a1bb4(&OVERLAY_16_ID);
                 if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var0)) {
                     SetGameMode_0200fb94((char*)var0, 0);
                     var7 = true;

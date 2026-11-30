@@ -14,8 +14,8 @@ extern "C" void* func_0205ec34(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
 extern "C" void* GetZone3D_02012fe4(void);
 
-struct Struct_02020fc4_3;
-extern "C" void func_0203bcb8(struct Struct_02020fc4_3* arg0, int arg1, int arg2);
+struct BGImage_02020fc4_3;
+extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
 
 struct Zone3D_0201bb78 { unsigned short currentZoneID_0_; };
 extern "C" int HasVisitedZone_0201bb78(struct Zone3D_0201bb78* zone, unsigned int zoneId);
@@ -69,7 +69,7 @@ extern "C" ARM void func_02025f28(unsigned char* arg0) {
 
     if (*(unsigned char*)(arg0 + 0x55c) != 0) {
         *(unsigned char*)(arg0 + 0x55c) = 0;
-        func_0203bcb8((struct Struct_02020fc4_3*)(*(char**)(arg0 + 0x20) + 8), 0, 0);
+        DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)(*(char**)(arg0 + 0x20) + 8), 0, 0);
     }
 
     var6 = 1;

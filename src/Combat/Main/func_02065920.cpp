@@ -6,7 +6,7 @@
 #endif
 
 
-extern "C" void func_0206b104(void* arg0);
+extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 #if defined(jpn)
 extern "C" void func_0206cba0(void* arg0);
 struct Struct_02065920 { unsigned char unknown_0_0_:2; unsigned char unknown_0_2_:1; };
@@ -34,7 +34,7 @@ extern "C" ARM void func_02065920(unsigned char* arg0, unsigned int arg1) {
     (arg0 + 0x1000)[(IS_JPN ? 0x7fe : 0x9cd)] = 1;
     *(int*)(arg0 + (IS_JPN ? 0xc : 0x40)) = 0;
     *(int*)(arg0 + (IS_JPN ? 0x10 : 0x44)) = 0;
-    func_0206b104(arg0);
+    ReleaseMessageTextGlyphs_0206b104(arg0);
 #if defined(jpn)
     func_0206cba0(arg0);
     *(int*)(arg0 + 0x870) = 5;

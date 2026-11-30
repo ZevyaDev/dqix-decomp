@@ -20,7 +20,7 @@ extern "C" int func_ov000_0217c5f4(void* arg0);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void func_ov000_02176e3c(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
 extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021c847c(void);
+extern "C" void SendPartyTacticsAndPositions_ov017_021c847c(void);
 
 extern char gSoundEffectManager_02108760[];
 
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov000_0217dcf0(char* arg0, int arg1, int arg2) {
                 var6 %= 2;
                 var5->unknown_3f_6_ = var6;
                 func_ov000_02176e3c(arg0, 0, *(signed char*)(arg0 + *(signed char*)(arg0 + Enum_ov000_0217dcf0_7528) + Enum_ov000_0217dcf0_7520), arg1, arg2, 0);
-                func_ov017_021c847c();
+                SendPartyTacticsAndPositions_ov017_021c847c();
             }
         }
     } else if (func_ov000_0217c5f4(arg0)) {

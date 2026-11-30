@@ -18,7 +18,7 @@ struct Struct_ov017_021d8438 {
     char unknown_1c_[4];
     int unknown_20_;
 };
-extern struct Struct_ov017_021d8438 data_ov017_021d8438;
+extern struct Struct_ov017_021d8438 gTalkScriptState_ov017_021d8438;
 
 // USA: func_ov017_021b9bcc
 extern "C" ARM int func_ov017_021b9bcc(int arg0, void* arg1) {
@@ -27,38 +27,38 @@ extern "C" ARM int func_ov017_021b9bcc(int arg0, void* arg1) {
     int var2 = var1 / 16;
     int var3 = var1 % 16;
     int var4 = arg0 / 80;
-    int var5 = data_ov017_021d8438.unknown_8_;
+    int var5 = gTalkScriptState_ov017_021d8438.unknown_8_;
     if (var4 != var5 / 80) return 0;
 
     if (var2 == 0) {
-        if (var3 <= data_ov017_021d8438.unknown_18_) {
-            data_ov017_021d8438.unknown_14_ = arg1;
+        if (var3 <= gTalkScriptState_ov017_021d8438.unknown_18_) {
+            gTalkScriptState_ov017_021d8438.unknown_14_ = arg1;
         } else {
             return 0;
         }
     } else if (var2 == 1) {
-        if (var3 <= data_ov017_021d8438.unknown_20_) {
-            data_ov017_021d8438.unknown_14_ = arg1;
+        if (var3 <= gTalkScriptState_ov017_021d8438.unknown_20_) {
+            gTalkScriptState_ov017_021d8438.unknown_14_ = arg1;
         } else {
             return 0;
         }
     } else if (var2 == 2) {
         if (arg0 == var5) {
-            data_ov017_021d8438.unknown_14_ = arg1;
+            gTalkScriptState_ov017_021d8438.unknown_14_ = arg1;
         } else {
             return 0;
         }
     } else if (var2 == 3) {
         if (arg0 == var5) {
-            data_ov017_021d8438.unknown_14_ = arg1;
+            gTalkScriptState_ov017_021d8438.unknown_14_ = arg1;
         } else {
             return 0;
         }
     } else if (var2 == 4) {
         int var6 = GetStorySubStep_02010804((char*)var0);
-        if (var3 <= var6 && var3 >= data_ov017_021d8438.unknown_c_) {
-            data_ov017_021d8438.unknown_14_ = arg1;
-            data_ov017_021d8438.unknown_c_ = var3;
+        if (var3 <= var6 && var3 >= gTalkScriptState_ov017_021d8438.unknown_c_) {
+            gTalkScriptState_ov017_021d8438.unknown_14_ = arg1;
+            gTalkScriptState_ov017_021d8438.unknown_c_ = var3;
         } else {
             return 0;
         }

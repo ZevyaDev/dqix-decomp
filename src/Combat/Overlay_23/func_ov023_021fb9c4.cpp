@@ -11,7 +11,7 @@ struct Struct_02076080;
 extern "C" void func_02076928(struct Struct_02076080* arg0, int arg1);
 
 extern "C" {
-    void func_02076080(void* arg0, void* arg1, int arg2, int arg3);
+    void LoadOBJSPRSprite_02076080(void* sprite, void* allocator, int fileData, int fileSize);
 }
 
 // USA: func_ov023_021fb9c4
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov023_021fb9c4(void* arg0, void* arg1, int arg2, int ar
 
     SafeAllocator* var4 = (SafeAllocator*)((char*)var0 + 4);
     var4->GetSizeWithLargestBlockRemoved();
-    func_02076080((char*)arg0 + 0x20, (char*)var0 + 4, arg2, arg3);
+    LoadOBJSPRSprite_02076080((char*)arg0 + 0x20, (char*)var0 + 4, arg2, arg3);
     func_02076928((struct Struct_02076080*)((char*)arg0 + 0x20), 1);
     var4->GetSizeWithLargestBlockRemoved();
 }

@@ -20,51 +20,51 @@ extern "C" void func_ov006_021547c8(Struct_ov006_02154614*);
 extern "C" void func_ov006_02153730(Struct_ov006_021536e0*);
 extern "C" char* GetMessageWindow_020421a0();
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
 #if !defined(jpn)
     int unknown_0_;
-    char** unknown_4_;
+    char** pRowNames_4_;
 #endif
     void* unknown_8_;
-    SafeAllocator* unknown_c_;
+    SafeAllocator* pAllocators_c_;
     Struct_ov006_02154614* unknown_10_;
     void* unknown_14_;
     void* unknown_18_;
     void* unknown_1c_;
-    void* unknown_20_;
-    void* unknown_24_;
-    void* unknown_28_;
-    void* unknown_2c_;
-    void* unknown_30_;
-    void* unknown_34_;
+    void* pTextWindows_20_;
+    void* pMetatiles_24_;
+    void* pSpriteList_28_;
+    void* pFirstRecipe_2c_;
+    void* pPageFirstRecipe_30_;
+    void* pRecipe_34_;
     void* unknown_38_;
     char unknown_3c_[8];
-    short* unknown_44_;
+    short* pCursorTextId_44_;
     short** unknown_48_;
     unsigned char** unknown_4c_;
-    unsigned short* unknown_50_;
+    unsigned short* pEntryCounts_50_;
     int unknown_54_[0x20 / 4];
     int unknown_74_[0x28 / 4];
     int unknown_9c_[0xc / 4];
-    unsigned short unknown_a8_;
+    unsigned short repeatedKey_a8_;
     unsigned char unknown_aa_;
-    int unknown_ac_[0x54 / 4];
+    int spriteSet_ac_[0x54 / 4];
     int unknown_100_[0x4c / 4];
     int unknown_14c_[0xc / 4];
-    int unknown_158_[0x18 / 4];
-    char unknown_170_[0xc];
+    int stringList_158_[0x18 / 4];
+    char itemNames_170_[0xc];
     int unknown_17c_[4][0x74 / 4];
 #if defined(jpn)
     char unknown_344_[8];
 #endif
     int unknown_34c_;
-    int unknown_350_;
-    int unknown_354_;
+    int cursorFlags_350_;
+    int loadTaskId_354_;
     int unknown_358_;
 };
 
 // USA: func_ov006_02157cc0
-extern "C" ARM void func_ov006_02157cc0(Struct_ov006_02157a60* arg0)
+extern "C" ARM void func_ov006_02157cc0(KrakPotMenu_ov006_02157a60* arg0)
 {
     if (arg0->unknown_10_ != 0)
     {
@@ -72,10 +72,10 @@ extern "C" ARM void func_ov006_02157cc0(Struct_ov006_02157a60* arg0)
         arg0->unknown_10_ = 0;
     }
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_354_ >= 0)
+    if (arg0->loadTaskId_354_ >= 0)
     {
-        var0->RemoveTask(arg0->unknown_354_);
-        arg0->unknown_354_ = -1;
+        var0->RemoveTask(arg0->loadTaskId_354_);
+        arg0->loadTaskId_354_ = -1;
     }
     if (arg0->unknown_358_ >= 0)
     {
@@ -84,11 +84,11 @@ extern "C" ARM void func_ov006_02157cc0(Struct_ov006_02157a60* arg0)
     }
     func_ov006_02153730((Struct_ov006_021536e0*)arg0->unknown_74_);
     *(int*)(GetMessageWindow_020421a0() + R(0x228, 0x2d8)) = 0;
-    if (arg0->unknown_c_ == 0)
+    if (arg0->pAllocators_c_ == 0)
         return;
     for (unsigned char var1 = 0; var1 < 10; var1++)
     {
-        if (arg0->unknown_c_[var1].GetSignedAllocator() != 0)
-            arg0->unknown_c_[var1].Destroy();
+        if (arg0->pAllocators_c_[var1].GetSignedAllocator() != 0)
+            arg0->pAllocators_c_[var1].Destroy();
     }
 }

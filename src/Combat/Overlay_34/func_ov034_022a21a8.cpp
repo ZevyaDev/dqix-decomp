@@ -19,7 +19,7 @@ extern "C"
     void func_020a1a40(int);
     void func_020a1ccc(int);
 
-    void func_020c9b10(void* arg0);
+    void GatherRandomSeed_020c9b10(void* seed);
 }
 
 struct AllocatorUnion;
@@ -282,7 +282,7 @@ int Struct_ov034_022a2a6c::Process()
             inFlightTask.status_ = TaskStatus_Complete;
 #if !defined(jpn)
             unsigned int sig[8];
-            func_020c9b10(sig);
+            GatherRandomSeed_020c9b10(sig);
             unsigned int x = sig[0] ^ sig[1] ^ sig[2] ^ sig[3] ^ sig[4] ^ sig[5] ^ sig[6] ^ sig[7];
             unsigned int y = x ^ ((x >> 24) ^ (x >> 16) ^ (x >> 8));
             int b = (int)(y & 0xff);

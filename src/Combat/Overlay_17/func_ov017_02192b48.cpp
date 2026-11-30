@@ -72,15 +72,15 @@ struct Struct_ov017_02192b48_2 {
     unsigned char unknown_23b8_;
 };
 
-struct Struct_02017d90 {
-    short unknown_0_[96][12];
+struct PackedTriangles_02017d90 {
+    short triangles_0_[96][12];
     int unknown_900_;
-    int unknown_904_;
-    Vector3i unknown_908_;
+    int scale_904_;
+    Vector3i origin_908_;
     int unknown_914_;
-    int unknown_918_;
+    int rotation_918_;
     int unknown_91c_;
-    unsigned char unknown_920_[96];
+    unsigned char groundAttributeIndices_920_[96];
 };
 
 struct Struct_ov017_02192b48_3 {
@@ -100,7 +100,7 @@ extern int data_ov017_021d62d8[8];
 extern int data_ov017_021d62f8[8];
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_02031188(Struct_020312bc* arg0, short* arg1);
+extern "C" void UnpackCollisionTriangle_02031188(Struct_020312bc* triangle, short* packedTriangle);
 extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
@@ -111,7 +111,7 @@ extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
 extern "C" void func_02033edc(Struct_02033edc_2* arg0, Struct_02033edc* arg1);
 
 // USA: func_ov017_02192b48
-extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192b48_3* arg1, int arg2, Struct_ov017_02192b48_4* arg3, unsigned char arg4, Vector3i* arg5, Vector3i* arg6, int* arg7, int* arg8, int arg9, int* arg10, unsigned char arg11, int arg12, int arg13) {
+extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov017_02192b48_3* arg1, int arg2, Struct_ov017_02192b48_4* arg3, unsigned char arg4, Vector3i* arg5, Vector3i* arg6, int* arg7, int* arg8, int arg9, int* arg10, unsigned char arg11, int arg12, int arg13) {
     Struct_020312bc var0[96];
     GameState* var1;
     Struct_ov017_02192b48_2* var2;
@@ -124,18 +124,18 @@ extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192
     var2 = (Struct_ov017_02192b48_2*)GetZone3D_02012fe4();
     var3 = 0;
     for (var5 = 0; var5 < arg2; var5++) {
-        func_02031188(&var0[var5], arg0->unknown_0_[var5]);
-        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[0], arg0->unknown_904_ << 12, &var0[var5].unknown_0_[0]);
-        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[1], arg0->unknown_904_ << 12, &var0[var5].unknown_0_[1]);
-        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[2], arg0->unknown_904_ << 12, &var0[var5].unknown_0_[2]);
+        UnpackCollisionTriangle_02031188(&var0[var5], arg0->triangles_0_[var5]);
+        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[0], arg0->scale_904_ << 12, &var0[var5].unknown_0_[0]);
+        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[1], arg0->scale_904_ << 12, &var0[var5].unknown_0_[1]);
+        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[2], arg0->scale_904_ << 12, &var0[var5].unknown_0_[2]);
     }
     Vector3i var6 = *arg6;
     Matrix3x3 var7;
     Vector3i var8;
     Vector3i var9;
     Vector3i var10;
-    Vector3fix_Subtract(&var6, &arg0->unknown_908_, &var6);
-    int var11 = -(arg0->unknown_918_ - 25735);
+    Vector3fix_Subtract(&var6, &arg0->origin_908_, &var6);
+    int var11 = -(arg0->rotation_918_ - 25735);
     int var12 = (int)(4096.0f * (ConvertInt64ToFloat_0200c700(ComputeFixedPointCosine_020c32f8(var11)) / 4294967296.0f));
     int var13 = (int)(4096.0f * (ConvertInt64ToFloat_0200c700(ComputeFixedPointSine_020c3260(var11)) / 4294967296.0f));
     Mat3x3_WriteRotationY(&var7, var13, var12);
@@ -149,7 +149,7 @@ extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192
         int var14 = func_020312bc(var0, arg2, &var8, &var9, &var10);
         if (var14 != -1) {
             var10.y += 0x199;
-            Vector3fix_Add(&var10, &arg0->unknown_908_, &var10);
+            Vector3fix_Add(&var10, &arg0->origin_908_, &var10);
             if (*arg8 < var10.y) {
                 var4 = 0x800;
                 if (var2->unknown_0_ == 0x1131) {
@@ -185,7 +185,7 @@ extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192
                             Struct_ov017_02192b48_6* var18;
                             if (var16 != NULL && (var17 = var16->unknown_24_) != NULL && (var18 = var17->unknown_4_) != NULL) {
                                 if (var18->unknown_0_->unknown_0_ == 3) {
-                                    Struct_02033f6c var19 = var18->unknown_14_[arg0->unknown_920_[var14]];
+                                    Struct_02033f6c var19 = var18->unknown_14_[arg0->groundAttributeIndices_920_[var14]];
                                     func_02033f6c(arg3, &var19);
                                 }
                             }
@@ -205,7 +205,7 @@ extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192
                         Vector3i var26;
                         if (func_020312bc(var0, arg2, &var24, &var25, &var26) != -1) {
                             var26.y += 0x199;
-                            Vector3fix_Add(&var26, &arg0->unknown_908_, &var26);
+                            Vector3fix_Add(&var26, &arg0->origin_908_, &var26);
                             if (*arg7 > var26.y && *arg7 - var26.y < var4) {
                                 var20 = 0;
                             }
@@ -233,14 +233,14 @@ extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192
         if (var30 >= 0) {
             Mat3x3_Invert(&var7, &var7);
             Mat3x3_ApplyToVector(&var10, &var7, &var10);
-            arg6->x = var10.x + arg0->unknown_908_.x;
-            arg6->z = var10.z + arg0->unknown_908_.z;
+            arg6->x = var10.x + arg0->origin_908_.x;
+            arg6->z = var10.z + arg0->origin_908_.z;
             arg3->position_ = *arg6;
             var3++;
             Struct_02033edc var31;
-            Vector3fix_Add(&var0[var30].unknown_0_[0], &arg0->unknown_908_, &var31.unknown_0_[0]);
-            Vector3fix_Add(&var0[var30].unknown_0_[1], &arg0->unknown_908_, &var31.unknown_0_[1]);
-            Vector3fix_Add(&var0[var30].unknown_0_[2], &arg0->unknown_908_, &var31.unknown_0_[2]);
+            Vector3fix_Add(&var0[var30].unknown_0_[0], &arg0->origin_908_, &var31.unknown_0_[0]);
+            Vector3fix_Add(&var0[var30].unknown_0_[1], &arg0->origin_908_, &var31.unknown_0_[1]);
+            Vector3fix_Add(&var0[var30].unknown_0_[2], &arg0->origin_908_, &var31.unknown_0_[2]);
             var31.unknown_24_ = var0[var30].unknown_24_;
             func_02033edc((Struct_02033edc_2*)arg3, &var31);
             if (arg4 && arg11) {
@@ -254,7 +254,7 @@ extern "C" ARM int func_ov017_02192b48(Struct_02017d90* arg0, Struct_ov017_02192
                 Struct_ov017_02192b48_6* var34;
                 if (var32 != NULL && (var33 = var32->unknown_24_) != NULL && (var34 = var33->unknown_4_) != NULL) {
                     if (var34->unknown_0_->unknown_0_ == 3) {
-                        Struct_02033f6c var35 = var34->unknown_14_[arg0->unknown_920_[var30]];
+                        Struct_02033f6c var35 = var34->unknown_14_[arg0->groundAttributeIndices_920_[var30]];
                         func_02033fa8(arg3, &var35);
                     }
                 }

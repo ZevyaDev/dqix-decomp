@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int useSubScreen);
-extern "C" void func_ov031_02222bdc(void);
+extern "C" void RemoveWaitIndicator_ov031_02222bdc(void);
 extern "C" int CloseSubScreenMessage_ov031_02223440(void);
 extern "C" int HideScreenLayers_ov031_0223cbbc(int, int);
 extern "C" void func_ov031_02233248(void);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_022317a8(void) {
 	if (func_ov031_02222e54() == 0) {
 		return;
 	}
-	func_ov031_02222bdc();
+	RemoveWaitIndicator_ov031_02222bdc();
 	CloseScreenTextLayer_ov031_0223c7c4(0);
 	if (data_ov031_02290cb0 == 0) {
 		CloseSubScreenMessage_ov031_02223440();

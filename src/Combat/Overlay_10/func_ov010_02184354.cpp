@@ -58,8 +58,8 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, in
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 
-struct Struct_0204bd7c;
-extern "C" unsigned short func_0204bd7c(struct Struct_0204bd7c* arg0);
+struct GroundAttributes_0204bd7c;
+extern "C" unsigned short GetBattleZoneId_0204bd7c(struct GroundAttributes_0204bd7c* groundAttributes);
 
 struct Struct_02099950 {
     unsigned short unknown_0_;
@@ -242,7 +242,7 @@ extern "C" ARM int func_ov010_02184354(struct Struct_ov010_02184354_8* arg0) {
             if (var17 != NULL) {
                 struct Struct_02095924_2* var18 = (struct Struct_02095924_2*)func_02011584(var2);
                 struct Struct_02099950* var19 = func_02099950(var18,
-                    func_0204bd7c((struct Struct_0204bd7c*)var17));
+                    GetBattleZoneId_0204bd7c((struct GroundAttributes_0204bd7c*)var17));
                 if (var19 != NULL) {
                     if (var19->unknown_e_2_ != 0) arg0->unknown_1_ = 0;
                 }

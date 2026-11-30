@@ -93,7 +93,7 @@ struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov025_021e3178* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct BattleAction_ov000_0215440c;
 extern "C" struct Struct_ov025_021e3178* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
-extern "C" struct Struct_ov025_021e3178* func_ov000_0215feb4(char*, int, int);
+extern "C" struct Struct_ov025_021e3178* GetActorResult_ov000_0215feb4(char*, int, int);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" int func_020850d0(unsigned char* arg0);
 extern "C" void __clear(void* arg0, int arg1);
@@ -290,7 +290,7 @@ extern "C" ARM int func_ov025_021e3178(struct Struct_ov025_021e3178_6* arg0, str
                 for (int var44 = 0; var44 < 6; var44++) {
                     int var45 = 0;
                     for (int var46 = 0; var46 < var43->unknown_26_[var44]; var46++) {
-                        void* var47 = func_ov000_0215feb4((char*)var43, var46, var44 & 0xff);
+                        void* var47 = GetActorResult_ov000_0215feb4((char*)var43, var46, var44 & 0xff);
                         if (var47) {
                             if (HasActionResultFlag_ov000_0215fd90(var47, 0x22) && arg0->unknown_a_ == 0xc) {
                                 NOTIFY();

@@ -41,7 +41,7 @@ struct Struct_ov017_021d8438 {
     unsigned char unknown_8_[8];
     int unknown_10_;
 };
-extern struct Struct_ov017_021d8438 data_ov017_021d8438;
+extern struct Struct_ov017_021d8438 gTalkScriptState_ov017_021d8438;
 
 struct Struct_ov017_021d7c54_5 {
     signed char unknown_0_;
@@ -51,7 +51,7 @@ extern struct Struct_ov017_021d7c54_5 data_ov017_021d7c54;
 
 // USA: func_ov017_021ba524
 extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
-    if (data_ov017_021d8438.unknown_10_ != 0) return 1;
+    if (gTalkScriptState_ov017_021d8438.unknown_10_ != 0) return 1;
 
     GameState* var0 = GameState::GetInstance();
     if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) return 1;
@@ -104,10 +104,10 @@ extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
         arg0++;
         if (var8 != 0) {
             if (GameState::GetInstance()->IsMorningDayOrEvening()) return 1;
-            data_ov017_021d8438.unknown_2_ = 1;
+            gTalkScriptState_ov017_021d8438.unknown_2_ = 1;
         }
     } else {
-        if (data_ov017_021d8438.unknown_2_ != 0) return 0;
+        if (gTalkScriptState_ov017_021d8438.unknown_2_ != 0) return 0;
     }
 
     int var9 = arg0[0].ToInt();

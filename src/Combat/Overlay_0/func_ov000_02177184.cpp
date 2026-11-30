@@ -19,7 +19,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 #else
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
-extern "C" void func_ov000_0217a8f4(void* arg0);
+extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void* battleUI);
 
 struct Struct_ov000_02177184 {
     char unknown_0_[0x54];
@@ -114,5 +114,5 @@ extern "C" ARM void func_ov000_02177184(struct Struct_ov000_02177184_2* arg0, in
 #else
     OpenTextWindow_0205d304(var0, var5, 0, 1, 0, 1, 0, 0);
 #endif
-    func_ov000_0217a8f4(arg0);
+    PositionPanelMenuWindows_ov000_0217a8f4(arg0);
 }

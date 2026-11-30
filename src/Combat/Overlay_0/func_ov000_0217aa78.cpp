@@ -18,7 +18,7 @@
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int func_ov000_02171674(void* arg0, int arg1);
-extern "C" int func_ov000_0217199c(void* arg0, int arg1);
+extern "C" int GetPanelAbility_ov000_0217199c(void* panel, int index);
 
 // USA: func_ov000_0217aa78
 extern "C" ARM int func_ov000_0217aa78(void* arg0, int arg1, int arg2) {
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov000_0217aa78(void* arg0, int arg1, int arg2) {
     for (var5 = 0; var5 < arg1; var5 = (short)(var5 + 1)) {
         int* var6 = (int*)func_ov000_02171674(arg0, var5);
         if (arg2 != 0) {
-            var6 = (int*)func_ov000_0217199c(arg0, var5);
+            var6 = (int*)GetPanelAbility_ov000_0217199c(arg0, var5);
         }
         if (var6 != 0) {
             int var7 = var6[1];

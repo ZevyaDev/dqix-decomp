@@ -3,7 +3,7 @@
 unsigned int DisableIRQInterrupts(void);
 void SetIRQInterruptState(int mask);
 extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
-extern "C" int func_020d3fdc(void);
+extern "C" int ReleaseWirelessDriver_020d3fdc(void);
 extern "C" int func_020d4ebc(int arg0);
 extern "C" int func_020d4f3c(int arg0);
 extern "C" int ResetWirelessDriver_020d5004(int callback);
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov031_0220d330(void) {
 				InvalidateDataCacheRange(var2, 2);
 				switch (*var2) {
 					case 0:
-						var1 = func_020d3fdc();
+						var1 = ReleaseWirelessDriver_020d3fdc();
 						if (var1 != 0) break;
 						SetAccessPointConnectionState_ov031_0220da1c(1);
 						gAccessPointConnection_ov031_0224e53c->unknown_2280_ = 0;

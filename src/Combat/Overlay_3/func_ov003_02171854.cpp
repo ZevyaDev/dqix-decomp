@@ -25,10 +25,10 @@ enum { Enum_ov003_02171854_1828 = 0x724 };
 #endif
 
 extern "C" void* func_0202ae18(void);
-extern "C" int func_0202b000(void* arg0);
+extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" int func_0202b800(int* arg0);
-extern "C" void func_0202c360(void* arg0, int arg1);
+extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
 extern "C" void func_0202b2f0(void* arg0);
 extern "C" void func_0202c410(void* arg0);
 
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov003_02171854(char* arg0) {
     void* var1 = func_0202ae18();
     GameObject* var2 = var0->GetProtagonist();
 
-    int var3 = func_0202b000(var1);
+    int var3 = StartLocalWireless_0202b000(var1);
     if (var3 != 0) {
         if (var3 == 3) {
             return;
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_02171854(char* arg0) {
     }
 
     func_0202b800((int*)var1);
-    func_0202c360(var1, *(int*)((char*)var2 + 0x134));
+    SetLocalWirelessPlayerName_0202c360(var1, *(int*)((char*)var2 + 0x134));
     func_0202b2f0(var1);
     func_0202c410(var1);
     RemoveLocalWirelessPlayer_0202c21c((struct LocalWireless_0202b2f0*)var1, 0xf);

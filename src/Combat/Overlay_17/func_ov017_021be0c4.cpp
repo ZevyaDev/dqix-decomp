@@ -53,7 +53,7 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
 extern "C" void UnloadExtraSoundSet_0205ebec(void*);
 extern char gSoundEffectManager_02108760[];
-extern "C" int func_0208f748(void*, int*);
+extern "C" int ShowGrottoEntrance_0208f748(void*, int*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_020426bc(BaseCombatStats*, char*, int);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov017_021be0c4(Struct_ov017_021be0c4* arg0) {
         arg0->unknown_8_ = 2;
     } else if (arg0->unknown_8_ == 2) {
         if (!IsMainBrightnessTransitionActive(var1)) {
-            if (func_0208f748(GetZone3D_02012fe4()->unknown_2664_, &var3->entranceX)) {
+            if (ShowGrottoEntrance_0208f748(GetZone3D_02012fe4()->unknown_2664_, &var3->entranceX)) {
                 var3->activeMapData.SetDiscoveryState(DiscoveryState_Discovered);
                 if (var3->activeMapData.DiscoveredBy[0] == 0) {
 #if defined(jpn)

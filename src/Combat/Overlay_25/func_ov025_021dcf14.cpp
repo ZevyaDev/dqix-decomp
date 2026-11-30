@@ -95,7 +95,7 @@ extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void SetCameraOrbitFromArray_0202e694(void*, int*);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 struct Vector3i;
-extern "C" void func_ov000_02167f10(void* arg0);
+extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void func_ov025_021de110(void* arg0);
@@ -221,7 +221,7 @@ extern "C" ARM int func_ov025_021dcf14(unsigned char* arg0) {
         if (var10) {
             var11 = var10->obj3D_.position_;
         }
-        func_ov000_02167f10(arg0);
+        PlaceAllCombatantsOnCells_ov000_02167f10(arg0);
         if (var10) {
             var10->obj3D_.position_ = var11;
             int var12 = var10->obj3D_.GetRadius();
@@ -689,7 +689,7 @@ extern "C" void func_ov000_0216df00(void* arg0, int arg1, int arg2, int arg3, fl
 extern "C" void func_ov000_0216dbf0(void* arg0, int* arg1, int arg2, int arg3);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
-extern "C" void func_ov000_02167f10(void* arg0);
+extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
 extern "C" int func_ov025_021ed444(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
 extern "C" int func_ov025_021ed564(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
 extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
@@ -705,7 +705,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(int window);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params);
-extern "C" short func_ov000_0216352c(int arg0, float arg1, float arg2);
+extern "C" short GetDampedEnemySizeScale_ov000_0216352c(int combatantIndex, float threshold, float excessScale);
 extern "C" int func_ov000_021635e4(int arg0, int arg1);
 
 extern Vector3fix data_ov025_021eef04;
@@ -957,7 +957,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
                     int var46 = 0x1000;
                     switch (var43->unknown_38_) {
                     case 0:
-                        var46 = func_ov000_0216352c(var44, var43->unknown_2e_ / 4096.0f, var43->unknown_30_ / 4096.0f);
+                        var46 = GetDampedEnemySizeScale_ov000_0216352c(var44, var43->unknown_2e_ / 4096.0f, var43->unknown_30_ / 4096.0f);
                         break;
                     case 1:
                         var46 = func_ov000_021635e4(var44, (unsigned char)var43->unknown_2e_);
@@ -992,7 +992,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
             SetObjectsVisibleBySelector_ov000_021626a0(arg0, 4, 0);
             GameObject* var49 = var0->GetCombatantByIndex(var48);
             if (var49) {
-                func_ov000_02167f10(arg0);
+                PlaceAllCombatantsOnCells_ov000_02167f10(arg0);
                 Vector3fix var50 = data_ov025_021eef04;
                 var49->obj3D_.position_ = var50;
                 var49->obj3D_.MakeVisible();

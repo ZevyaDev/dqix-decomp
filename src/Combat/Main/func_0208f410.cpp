@@ -13,7 +13,7 @@ extern "C" void* GetFieldItemSpots_0208e0a8(void);
 
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
-extern "C" int func_0208e824(void* arg0, char* arg1);
+extern "C" int HasFieldItemSpots_0208e824(void* itemSpots, char* mapShortName);
 struct Struct_0208f410;
 struct Vector3i;
 
@@ -43,7 +43,7 @@ extern "C" ARM void func_0208f410(Struct_0208f410_3* arg0) {
     char* var3 = *(char**)((char*)var2 + 8);
     void* var4 = GetFieldItemSpots_0208e0a8();
     if (var3 == 0) return;
-    if (func_0208e824(var4, var3 + 5) == 0) return;
+    if (HasFieldItemSpots_0208e824(var4, var3 + 5) == 0) return;
 
     Struct_0208f410_2* var5 = arg0->unknown_c_;
     int var6 = 1;

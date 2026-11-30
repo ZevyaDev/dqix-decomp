@@ -13,9 +13,9 @@ enum { Enum_ov004_0216e0c0_84 = 0x54, Enum_ov004_0216e0c0_32625 = 0x7f71 };
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 #if defined(jpn)
-extern "C" void func_ov023_021f745c(void* arg0, void* arg1, int arg2, int arg3, void* arg4, int arg5, int arg6, int arg7);
+extern "C" void InitBackgroundMenuObject_ov023_021f745c(void* object, void* menu, int id, int heapId, void* arg4, int fileName, int isSubScreen, int bgIndex);
 #else
-extern "C" void func_ov023_021f745c(void* arg0, void* arg1, int arg2, int arg3, void* arg4, void* arg5, int arg6, int arg7, int arg8);
+extern "C" void InitBackgroundMenuObject_ov023_021f745c(void* object, void* menu, int id, int heapId, void* arg4, void* fileName, int isSubScreen, int bgIndex, int priority);
 #endif
 
 struct MenuObjectList_ov004_0215c30c;
@@ -72,9 +72,9 @@ extern "C" ARM int AddTitleUpperBackground_ov004_0216e0c0(void* menu) {
     memcpy(object, &objectTemplate, sizeof(BackgroundMenuObject_ov004_0216e0c0));
 
 #if defined(jpn)
-    func_ov023_021f745c(object, menu, 0x69, 3, fileName, 1, 2, 0);
+    InitBackgroundMenuObject_ov023_021f745c(object, menu, 0x69, 3, fileName, 1, 2, 0);
 #else
-    func_ov023_021f745c(object, menu, 0x69, 3, archivePath, fileName, 1, 2, 0);
+    InitBackgroundMenuObject_ov023_021f745c(object, menu, 0x69, 3, archivePath, fileName, 1, 2, 0);
 #endif
 
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)object);

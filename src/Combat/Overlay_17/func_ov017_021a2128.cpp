@@ -6,9 +6,9 @@
 #endif
 
 struct ActiveZone_020fdd44;
-struct Struct_02073ec4_2;
+struct FieldEncounterGroupList_02073ec4_2;
 struct Struct_0206f01c_2;
-struct Struct_020283fc;
+struct NodeGraph_020283fc;
 struct Struct_02072adc;
 struct Struct_02033834;
 struct Struct_020795e8;
@@ -62,9 +62,9 @@ extern "C" void InitFieldMonster_02076a8c(void*);
 extern "C" Struct_02072adc* FindMonsterModelTemplate_ov017_021a2738(void*, int);
 extern "C" void func_02072adc(Struct_02072adc*, Struct_02072adc*);
 struct Struct_ov017_021a2128_2 { short unknown_0_; short unknown_2_; };
-extern "C" Struct_ov017_021a2128_2* func_0209be84(Struct_02073ec4_2*, unsigned int, int);
+extern "C" Struct_ov017_021a2128_2* func_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
 extern "C" int GetGroundHeight_02018fbc(void*, Vector3fix*);
-extern "C" int func_020283fc(Struct_020283fc*, int);
+extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void func_020795e8(Struct_020795e8*, Struct_020795e8_2*);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov017_021a2128(Struct_ov017_021a2128* arg0, unsigned sho
     Struct_02072adc* var8 = FindMonsterModelTemplate_ov017_021a2738(arg0, arg2);
     if (arg1 == *var4 && var8) func_02072adc(var8, (Struct_02072adc*)var7);
     int var9 = 0x1000;
-    Struct_ov017_021a2128_2* var10 = func_0209be84((Struct_02073ec4_2*)var0->unknown_60_, arg2, arg3);
+    Struct_ov017_021a2128_2* var10 = func_0209be84((FieldEncounterGroupList_02073ec4_2*)var0->unknown_60_, arg2, arg3);
     if (var10) var9 = var10->unknown_2_;
     Vector3fix var11 __attribute__((aligned(4))) = *arg4;
     if (arg1 == *var4) var11.y = GetGroundHeight_02018fbc(var4, &var11);
@@ -102,7 +102,7 @@ extern "C" ARM int func_ov017_021a2128(Struct_ov017_021a2128* arg0, unsigned sho
     var7->unknown_168_ = arg3;
     var7->unknown_180_ = var1;
     var7->unknown_184_ = var2;
-    var7->unknown_b8_ = func_020283fc((Struct_020283fc*)var0->unknown_18_, arg6);
+    var7->unknown_b8_ = FindNodeGraphNodeIndex_020283fc((NodeGraph_020283fc*)var0->unknown_18_, arg6);
     var7->unknown_164_ = arg6;
     var7->unknown_0_.position_ = var11;
     SetFacingInstantly_02033874((Struct_02033834*)var7, arg5);

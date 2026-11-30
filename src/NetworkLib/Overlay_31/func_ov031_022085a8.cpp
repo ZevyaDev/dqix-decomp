@@ -3,7 +3,7 @@
 extern "C" void func_ov031_0220afe0(void* arg0);
 extern "C" void func_ov031_0220b028(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void func_ov031_0220b0e0(void* arg0, void* arg1);
-extern "C" void func_ov031_0220b8a0(unsigned int* arg0);
+extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int* state);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void* state, const void* hashInput, unsigned int length);
 extern "C" void func_ov031_0220b9ac(void* arg0, void* arg1);
 extern "C" void* func_ov031_02207d88(void* arg0, const char* arg1);
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov031_022085a8(void* arg0) {
 		break;
 	}
 	case 4: {
-		func_ov031_0220b8a0((unsigned int*)((char*)arg0 + 0x348));
+		InitSHA1Hash_ov031_0220b8a0((unsigned int*)((char*)arg0 + 0x348));
 		unsigned int var6 = *(unsigned int*)((char*)arg0 + 0x460);
 		unsigned int var7 = *(unsigned int*)((char*)arg0 + 0x464);
 		UpdateSHA1Hash_ov031_0220b8f4((char*)arg0 + 0x348, (const void*)var6, var7 - var6);

@@ -9,8 +9,8 @@
 #endif
 
 
-struct Struct_020deb08;
-extern "C" short func_020deb08(struct Struct_020deb08* arg0);
+struct ItemTable_020deb08;
+extern "C" short GetItemTableSlotCount_020deb08(struct ItemTable_020deb08* itemTable);
 
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
@@ -43,7 +43,7 @@ struct Struct_ov002_0215b2c8 {
 extern "C" ARM void func_ov023_021e1474(Struct_ov002_0215b2c8* arg0, struct ItemTable_0201099c_10* arg1) {
     if (!arg1) return;
 
-    func_020deb08((struct Struct_020deb08*)arg1);
+    GetItemTableSlotCount_020deb08((struct ItemTable_020deb08*)arg1);
 
     Struct_ov023_021e1474_2* var0;
     Struct_ov023_021e1474_2* var1 = arg0->unknown_4_;

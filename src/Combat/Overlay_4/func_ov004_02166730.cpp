@@ -30,7 +30,7 @@ extern "C" unsigned int func_ov023_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" void* func_ov023_021f9cb8(void* arg0, void* arg1, void* arg2);
+extern "C" void* FindMenuWindowForText_ov023_021f9cb8(void* grid, void* menu, void* textObject);
 extern "C" int func_ov023_021f88b8(void* arg0, void* arg1, int arg2);
 
 // USA: func_ov004_02166730
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov004_02166730(void* arg0, short arg1) {
 #endif
     if (var11 != 8) return var11;
 
-    void* var12 = func_ov023_021f9cb8(var4, arg0, var10);
+    void* var12 = FindMenuWindowForText_ov023_021f9cb8(var4, arg0, var10);
     if (!var12) return (int)var12;
 
     return func_ov023_021f88b8(var12, arg0, 0x8000);

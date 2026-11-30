@@ -52,7 +52,7 @@ struct Struct_ov000_021716d0_4 {
 };
 
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
-extern "C" int func_ov000_02153a8c(GameObject* arg0);
+extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject* combatant);
 extern "C" int GetSkillAdjustedMPCost_020dd290(void* member, unsigned int mpCost);
 extern "C" int func_ov000_02171210(void* arg0, void* arg1);
 extern "C" int* func_ov000_02170cf8(void* arg0, int arg1);
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov000_021716d0(Struct_ov000_021716d0_4* arg0) {
     GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var2, arg0->unknown_4c_);
     int var4 = arg0->unknown_1a4_[var1]->unknown_8_0_;
     int var5 = arg0->unknown_8_.unknown_6_;
-    if (var3 != NULL && func_ov000_02153a8c(var3)) {
+    if (var3 != NULL && HasZeroMPCost_ov000_02153a8c(var3)) {
         var4 = 0;
     } else if (arg0->unknown_1a4_[var1]->unknown_8_0_ >= 0xff) {
         var4 = 1;

@@ -9,10 +9,10 @@ extern int data_02107820;
 
 // USA: func_020455f8
 ARM void MessageWindow_02021b84::func_020455f8() {
-    if (unknown_19b3_ == 1 || unknown_19b2_ == 0) {
+    if (unknown_19b3_ == 1 || hasTextSound_19b2_ == 0) {
         return;
     }
-    switch (unknown_99c_) {
+    switch (textSoundType_99c_) {
         case 0:
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0xa, (int)&data_02107820);
             break;

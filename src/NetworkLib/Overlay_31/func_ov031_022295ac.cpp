@@ -2,7 +2,7 @@
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int useSubScreen);
 extern "C" int func_ov031_02222e54(void);
-extern "C" void func_ov031_0223da58(void* arg0);
+extern "C" void FreeOAMEntry_ov031_0223da58(void* oamEntry);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" void CloseSubScreenMessage_ov031_02223440(void);
 extern "C" void FreeLoadedFile_ov031_0223b710(void* fileData);
@@ -21,7 +21,7 @@ struct Struct_ov031_02290c5c_5 {
 	void* unknown_4_;
 	void* unknown_8_;
 };
-extern Struct_ov031_02290c5c_5 data_ov031_02290c5c;
+extern Struct_ov031_02290c5c_5 gOptionsPage_ov031_02290c5c;
 
 // USA: func_ov031_022295ac
 extern "C" ARM void func_ov031_022295ac(void) {
@@ -29,20 +29,20 @@ extern "C" ARM void func_ov031_022295ac(void) {
 	if (IsBrightnessFadeActive_ov031_0223c054(0)) return;
 	if (!func_ov031_02222e54()) return;
 
-	func_ov031_0223da58(data_ov031_02290c5c.unknown_8_);
+	FreeOAMEntry_ov031_0223da58(gOptionsPage_ov031_02290c5c.unknown_8_);
 	FreeCursorSprites_ov031_022238cc();
 	CloseSubScreenMessage_ov031_02223440();
-	FreeLoadedFile_ov031_0223b710(data_ov031_02290c5c.unknown_4_);
+	FreeLoadedFile_ov031_0223b710(gOptionsPage_ov031_02290c5c.unknown_4_);
 	HideScreenLayers_ov031_0223cbbc(1, 1);
 	HideScreenLayers_ov031_0223cbbc(0, 0x14);
 
-	if (data_ov031_02290c5c.unknown_1_ == 0) {
+	if (gOptionsPage_ov031_02290c5c.unknown_1_ == 0) {
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228024);
 		return;
 	}
 
-	switch (data_ov031_02290c5c.unknown_0_) {
+	switch (gOptionsPage_ov031_02290c5c.unknown_0_) {
 	case 0:
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228bac);

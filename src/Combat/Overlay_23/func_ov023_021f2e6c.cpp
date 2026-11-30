@@ -75,8 +75,8 @@ extern "C" void func_020d784c(Struct_020d784c*);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_02013fb4;
 extern "C" void func_020d7870(void*, void*, Struct_02013fb4*, int, unsigned char);
-struct Struct_020deb08;
-extern "C" short func_020deb08(Struct_020deb08*);
+struct ItemTable_020deb08;
+extern "C" short GetItemTableSlotCount_020deb08(ItemTable_020deb08*);
 extern "C" void func_020de868(void* arg0);
 extern "C" int LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, int fileSize, void* categories, int categoryCount);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
@@ -299,9 +299,9 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
 #endif
 
 #if defined(jpn)
-            if (func_020deb08((Struct_020deb08*)(var36 + 0x3400)) <= 0) {
+            if (GetItemTableSlotCount_020deb08((ItemTable_020deb08*)(var36 + 0x3400)) <= 0) {
 #else
-            if (func_020deb08((Struct_020deb08*)(var37 + 0x3000)) <= 0) {
+            if (GetItemTableSlotCount_020deb08((ItemTable_020deb08*)(var37 + 0x3000)) <= 0) {
 #endif
 
 #if defined(jpn)

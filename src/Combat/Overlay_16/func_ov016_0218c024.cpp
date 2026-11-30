@@ -9,8 +9,8 @@
 #define data_ov016_0219d0c8 data_ov016_0219d0c0
 #endif
 
-extern "C" unsigned int func_020c8534(int arg0);
-extern "C" unsigned int func_020c8520(int arg0);
+extern "C" unsigned int GetFreeMemoryStart_020c8534(int regionIndex);
+extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
 extern "C" unsigned int func_ov016_0218fc78(void);
 extern "C" unsigned int func_ov016_0218fc84(void);
 extern "C" void func_ov016_0218fc8c(void*, unsigned int);
@@ -147,18 +147,18 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 	var12 = 0;
 	var3 = 0;
 	var4 = false;
-	var16 = func_020c8534(3);
-	var14 = func_020c8520(3) - var16;
+	var16 = GetFreeMemoryStart_020c8534(3);
+	var14 = GetFreeMemoryEnd_020c8520(3) - var16;
 	if (var14 >= func_ov016_0218fc78()) {
 		var14 = func_ov016_0218fc78();
 	}
-	var17 = func_020c8534(4);
-	var15 = func_020c8520(4) - var17;
+	var17 = GetFreeMemoryStart_020c8534(4);
+	var15 = GetFreeMemoryEnd_020c8520(4) - var17;
 	if (var15 >= func_ov016_0218fc84()) {
 		var15 = func_ov016_0218fc84();
 	}
-	func_ov016_0218fc8c((void*)func_020c8534(3), var14);
-	func_ov016_0218fcac((void*)func_020c8534(4), var15);
+	func_ov016_0218fc8c((void*)GetFreeMemoryStart_020c8534(3), var14);
+	func_ov016_0218fcac((void*)GetFreeMemoryStart_020c8534(4), var15);
 	NitroVM_Initialize((NitroVM*)var0);
 
 	if (NitroVM_PrepareReadFileByPath((NitroVM*)var0, arg0)) {

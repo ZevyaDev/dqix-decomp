@@ -136,7 +136,7 @@ struct Struct_ov024_021e6a90_7;
 extern "C" int func_ov024_021ea7fc(void*, Struct_ov024_021e6a90_7*, int);
 struct Random;
 extern "C" float func_02074838(int, int, Random*);
-extern "C" float func_ov000_02156b38(struct Struct_ov024_021e6a90_4* arg0, int arg1, int arg2);
+extern "C" float GetAttributeSusceptibility_ov000_02156b38(struct Struct_ov024_021e6a90_4* battle, int combatantIndex, int attribute);
 extern "C" int func_02085748(unsigned char* arg0);
 struct Struct_020886b0;
 extern "C" int HasFireFource_020886b0(Struct_020886b0*);
@@ -284,7 +284,7 @@ extern "C" ARM int func_ov024_021e6a90(struct Struct_ov024_021e6a90_5* arg0, int
         }
     }
 
-    var4 = var4 * func_ov000_02156b38(arg0->unknown_10_, arg2, arg3->unknown_a_6_);
+    var4 = var4 * GetAttributeSusceptibility_ov000_02156b38(arg0->unknown_10_, arg2, arg3->unknown_a_6_);
 
     int var16 = 0;
     signed char* var17 = data_ov024_021fe798;
@@ -302,7 +302,7 @@ extern "C" ARM int func_ov024_021e6a90(struct Struct_ov024_021e6a90_5* arg0, int
     float var20 = 0;
     if (inline_ov000_02169850(arg1) && GetPartyMemberBaseByIndex_0200ff1c(var0, arg1) &&
         (arg3->unknown_10_ & 0x40000) && var16 >= 1 && var16 <= 7) {
-        var20 = var4 * func_ov000_02156b38(arg0->unknown_10_, arg2, var16);
+        var20 = var4 * GetAttributeSusceptibility_ov000_02156b38(arg0->unknown_10_, arg2, var16);
         var19 = 1;
     }
 
@@ -481,10 +481,10 @@ extern "C" ARM int func_ov024_021e6a90(struct Struct_ov024_021e6a90_5* arg0, int
         if (arg3->unknown_4_0_ == 0x48) {
             var33 = 0;
         }
-        if (func_ov000_02156b38(arg0->unknown_10_, arg2, arg3->unknown_a_6_) <= 0) {
+        if (GetAttributeSusceptibility_ov000_02156b38(arg0->unknown_10_, arg2, arg3->unknown_a_6_) <= 0) {
             var33 = 0;
         }
-        if (func_ov000_02156b38(arg0->unknown_10_, arg2, var16) <= 0) {
+        if (GetAttributeSusceptibility_ov000_02156b38(arg0->unknown_10_, arg2, var16) <= 0) {
             var33 = 0;
         }
         if (arg3->unknown_4_0_ == 0x1b) {

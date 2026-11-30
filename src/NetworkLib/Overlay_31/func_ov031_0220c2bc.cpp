@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_0220bb24(unsigned short*, int);
+extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short*, int);
 extern "C" void func_ov031_0220bf5c(unsigned short*, unsigned short*, int);
 extern "C" void func_ov031_0220c0dc(unsigned short*, unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void func_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov031_0220c2bc(unsigned short* arg0, unsigned short* ar
     unsigned short* var1 = var0 + arg3;
     VectorizedMemset(arg0 + 1, 0, (arg3 - 1) * 2);
     arg0[0] = 1;
-    int var2 = (arg3 - func_ov031_0220bb24(arg2, arg3)) * 16;
+    int var2 = (arg3 - GetSignificantWordCount_ov031_0220bb24(arg2, arg3)) * 16;
     if ((unsigned int)var2 < (unsigned int)(arg3 << 4)) { do {
         if ((arg2 + (arg3 - (var2 >> 4)))[-1] & (0x8000u >> (var2 & 15))) {
             VectorizedInvertedMemcpy(arg1, arg0, arg3 * 2);

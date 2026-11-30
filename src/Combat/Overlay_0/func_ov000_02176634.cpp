@@ -141,7 +141,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" Struct_ov000_02176634_4* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02176634_11*, int);
-extern "C" Struct_ov000_02176634_2* func_ov000_0217199c(void*, int);
+extern "C" Struct_ov000_02176634_2* GetPanelAbility_ov000_0217199c(void*, int);
 extern "C" int func_ov000_021815c8(void*);
 extern "C" Struct_ov000_02176634_3* func_ov000_021815e4(char*);
 extern "C" Struct_ov000_02176634_8* func_02053c6c(unsigned char*);
@@ -297,7 +297,7 @@ extern "C" ARM void func_ov000_02176634(Struct_ov000_02176634_11* arg0, Struct_o
     }
     case 0x1a: {
         short var16 = 0x7544;
-        Struct_ov000_02176634_2* var17 = func_ov000_0217199c(arg1, arg1->unknown_1e_);
+        Struct_ov000_02176634_2* var17 = GetPanelAbility_ov000_0217199c(arg1, arg1->unknown_1e_);
         if (var17 != NULL && var17->unknown_2d_2_ == 6) var16 = 0x22;
         var32 = 0x1a;
         AppendText_02042058(var0, ((char*)((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(var16)));
@@ -322,7 +322,7 @@ extern "C" ARM void func_ov000_02176634(Struct_ov000_02176634_11* arg0, Struct_o
         break;
     case 0x1e: {
         short var18 = 0x18;
-        Struct_ov000_02176634_2* var19 = func_ov000_0217199c(arg1, arg1->unknown_1e_);
+        Struct_ov000_02176634_2* var19 = GetPanelAbility_ov000_0217199c(arg1, arg1->unknown_1e_);
         if (var19 != NULL) {
             for (int var20 = 0; data_ov000_0218352a[var20].unknown_0_ != 0; var20++) {
                 if (data_ov000_0218352a[var20].unknown_0_ == var19->unknown_4_0_) {
@@ -468,7 +468,7 @@ extern "C" ARM void func_ov000_02176634(Struct_ov000_02176634_11* arg0, Struct_o
     }
     case 0x1a: {
         var33 = 0x7544;
-        Struct_ov000_02176634_2* var35 = func_ov000_0217199c(arg1, arg1->unknown_1e_);
+        Struct_ov000_02176634_2* var35 = GetPanelAbility_ov000_0217199c(arg1, arg1->unknown_1e_);
         if (var35 != NULL && var35->unknown_2d_2_ == 6) {
             var33 = 0x22;
         }
@@ -491,7 +491,7 @@ extern "C" ARM void func_ov000_02176634(Struct_ov000_02176634_11* arg0, Struct_o
         break;
     case 0x1e: {
         var33 = 0x18;
-        Struct_ov000_02176634_2* var36 = func_ov000_0217199c(arg1, arg1->unknown_1e_);
+        Struct_ov000_02176634_2* var36 = GetPanelAbility_ov000_0217199c(arg1, arg1->unknown_1e_);
         if (var36 != NULL) {
             for (int var37 = 0; data_ov000_0218352a[var37].unknown_0_ != 0; var37++) {
                 if (data_ov000_0218352a[var37].unknown_0_ == var36->unknown_4_0_) {

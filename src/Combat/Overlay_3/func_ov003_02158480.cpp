@@ -23,13 +23,13 @@ struct Struct_ov003_02158334_3 {
 };
 
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void*, int);
-extern "C" void func_02080608(void*, int);
+extern "C" void SetMenuLayoutWindowTextsUnselectable_02080608(void*, int);
 extern "C" void ShowMenuLayoutText_02080b40(void*, int);
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
 struct Struct_ov003_0215570c;
 extern "C" int func_ov003_0215570c(Struct_ov003_0215570c*);
 extern "C" unsigned char* func_02053c6c(unsigned char*);
-extern "C" void func_020806c4(void*, int);
+extern "C" void SetMenuLayoutTextSelectable_020806c4(void*, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8*, int, int);
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_02158480(Struct_ov003_02158334_3* arg0) {
     short var4 = 0x37;
 
     HideMenuLayoutWindowTexts_02080b54(var0, 6);
-    func_02080608(var0, 6);
+    SetMenuLayoutWindowTextsUnselectable_02080608(var0, 6);
     ShowMenuLayoutText_02080b40(var0, 0x43);
 #if !defined(jpn)
     CenterMenuLayoutText_0208108c(var0, 0x43);
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov003_02158480(Struct_ov003_02158334_3* arg0) {
         for (unsigned char var10 = 0; var10 < 12; var10++) {
             int var11 = arg0->unknown_20_[var10];
             if (var11 != 0) {
-                func_020806c4(var0, var1);
+                SetMenuLayoutTextSelectable_020806c4(var0, var1);
                 ShowMenuLayoutText_02080b40(var0, var1);
                 ShowMenuLayoutText_02080b40(var0, var2);
                 ShowMenuLayoutText_02080b40(var0, var3);

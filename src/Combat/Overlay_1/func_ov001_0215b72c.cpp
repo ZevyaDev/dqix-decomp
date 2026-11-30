@@ -8,7 +8,7 @@ extern "C" const char* GetScriptValueAsString_ov017_021d612c(Struct_ov001_0215b7
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_0215b72c*);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int);
 extern "C" int func_ov001_0215ad3c(const char*, char*, char*);
-extern "C" unsigned int func_ov001_0215a750(const char*, void**);
+extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char*, void**);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern SafeAllocator* data_ov001_021658b8[];
 extern const char gDataPathFormat_ov001_02165745[];
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov001_0215b72c(Struct_ov001_0215b72c* arg0, int arg1) {
     if (!var10) {
         BackgroundLoader::AddLockGlobal();
         var2 = 1;
-        if (!func_ov001_0215a750(var8, &var10)) {
+        if (!LoadFileToScratchSpace_ov001_0215a750(var8, &var10)) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }

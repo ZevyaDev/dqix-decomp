@@ -8,7 +8,7 @@ struct NPCManager_0203dce4_2;
 struct QueueNode_02015438;
 struct GameResources;
 struct Struct_0203cec4;
-struct Struct_0203fc5c;
+struct NPCSprite_0203fc5c;
 struct NPC_0203de84_2;
 struct Struct_0203de84 { int unknown_0_; int unknown_4_; int unknown_8_; };
 struct NPC_0203d028_15;
@@ -34,7 +34,7 @@ extern "C" void SetNPCPosition_02040774(struct NPC_0203d028_15*, int, int, int);
 extern "C" void SetNPCFacingInstantly_02040b2c(struct NPC_0203e2c4_2*, int);
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84*, struct NPC_0203de84_2*);
 extern "C" void func_0203cec4(struct Struct_0203cec4*, int);
-extern "C" void func_0203fc5c(struct Struct_0203fc5c*, float);
+extern "C" void SetNPCSpriteAnimationSpeed_0203fc5c(struct NPCSprite_0203fc5c*, float);
 extern "C" void func_020409b0(struct Struct_020409b0*, int);
 
 // USA: func_020aeb34
@@ -110,7 +110,7 @@ extern "C" ARM void func_020aeb34(void) {
         Vector3fix_Add((const Vector3i*)(&var13), (const Vector3i*)(&var12), (Vector3i*)(&var14));
 
         if ((var16->pSprite_14_) != NULL) func_0203cec4((struct Struct_0203cec4*)(var16->pSprite_14_), 1);
-        if ((var16->pSprite_14_) != NULL) func_0203fc5c((struct Struct_0203fc5c*)(var16->pSprite_14_), 0.8f);
+        if ((var16->pSprite_14_) != NULL) SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)(var16->pSprite_14_), 0.8f);
         func_020409b0((struct Struct_020409b0*)var16, (int)&var14);
         SetNPCPosition_02040774((struct NPC_0203d028_15*)var16, var14.unknown_0_, var14.unknown_4_, var14.unknown_8_);
     }

@@ -16,7 +16,7 @@ struct Struct_020407c4 { unsigned int unknown_0_[3]; };
 struct Struct_020407c4_2;
 struct Struct_02040c2c_4;
 struct Struct_02040c2c_5;
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 struct QueueNode_02015438;
 
 struct Struct_02040c2c_3 {
@@ -61,7 +61,7 @@ extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" void* func_0202ed6c(void* arg0);
 
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
-extern "C" void func_0204117c(struct Struct_02040c2c_5* arg0, struct Struct_02028460_3* arg1);
+extern "C" void func_0204117c(struct Struct_02040c2c_5* arg0, struct Position_02028460_3* arg1);
 extern "C" void func_02041298(struct Struct_02040c2c_4* arg0, int arg1);
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);
 extern "C" void func_020407c4(struct Struct_020407c4* arg0, struct Struct_020407c4_2* arg1);
@@ -93,7 +93,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
                             break;
                         case 9:
                         case 10:
-                            func_0204117c((struct Struct_02040c2c_5*)arg0, (struct Struct_02028460_3*)&var0);
+                            func_0204117c((struct Struct_02040c2c_5*)arg0, (struct Position_02028460_3*)&var0);
                             break;
                         }
                         if (arg0->unknown_0_ & 8) {
@@ -125,7 +125,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
                                 break;
                             case 9:
                             case 10:
-                                func_0204117c((struct Struct_02040c2c_5*)arg0, (struct Struct_02028460_3*)&var7->unknown_0_.position_);
+                                func_0204117c((struct Struct_02040c2c_5*)arg0, (struct Position_02028460_3*)&var7->unknown_0_.position_);
                                 break;
                             }
                             if (arg0->unknown_0_ & 8) {

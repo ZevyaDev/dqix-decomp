@@ -27,7 +27,7 @@ struct Struct_ov025_021e6cf4 {
 extern "C" unsigned char* GetBattleScene_ov000_02160130(void);
 extern "C" void func_ov000_02167e6c(unsigned char* arg0);
 extern "C" void func_ov000_02167dd8(unsigned char* arg0);
-extern "C" void func_ov000_02167f10(unsigned char* arg0);
+extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(unsigned char* battleScene);
 extern "C" void func_ov025_021def64(unsigned char* arg0, void* arg1, int arg2);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov025_021e6cf4(Struct_ov025_021e6cf4* arg0, void* arg1) 
         Vector3fix var12;
         Vector3fixMultiplyScalar(&var9, -var10 / 2, &var11);
         Vector3fixMultiplyScalar(&var9, var10 / 2, &var12);
-        func_ov000_02167f10(var0);
+        PlaceAllCombatantsOnCells_ov000_02167f10(var0);
         var11.y = 0xcc;
         var12.y = 0xcc;
         var4->obj3D_.position_ = var11;
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov025_021e6cf4(Struct_ov025_021e6cf4* arg0, void* arg1) 
             FacePositionInstantly_020338d4((Struct_020338d4*)var5, (Struct_ov009_0218aa28*)&var11);
         }
     } else if (arg0->unknown_8_0_ == 3) {
-        func_ov000_02167f10(var0);
+        PlaceAllCombatantsOnCells_ov000_02167f10(var0);
         func_ov025_021def64(var0, arg1, arg0->unknown_9_);
     }
     return 1;

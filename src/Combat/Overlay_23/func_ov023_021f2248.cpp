@@ -68,7 +68,7 @@ extern "C" Struct_ov023_021f2248_8 _ZZ21inline_ov023_021f4c04vE1s;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" Struct_02081870* GetMessageWindow_020421a0();
 extern "C" void func_020de968(int, char*);
-extern "C" int func_020ac020(void*, short*, int*, int);
+extern "C" int GetDefeatedMonsterListEntries_020ac020(void*, short*, int*, int);
 extern "C" void func_020abe84(void*, short*, Struct_ov023_021ed7e0*, int);
 extern "C" Struct_ov023_021f2248_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
@@ -121,7 +121,7 @@ extern "C" ARM int func_ov023_021f2248(Struct_ov023_021f2248_6* arg0) {
             Struct_ov023_021ed7e0 var15;
             func_ov023_021ed7e0(&var15);
             short var16 = var10->unknown_10_;
-            if (func_020ac020(0, &var16, (int*)&var15, 1)) {
+            if (GetDefeatedMonsterListEntries_020ac020(0, &var16, (int*)&var15, 1)) {
                 switch (arg0->unknown_5ac0_[var1->unknown_e4_].unknown_4_) {
                 case 1: { unsigned int var17 = var15.unknown_1_3_ + 1; if (var17 > 99) var17 = 99; var15.unknown_1_3_ = var17; break; }
                 case 2: { unsigned int var18 = var15.unknown_2_2_ + 1; if (var18 > 99) var18 = 99; var15.unknown_2_2_ = var18; break; }

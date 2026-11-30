@@ -64,7 +64,7 @@ struct Struct_ov024_021da670_6;
 struct Struct_ov024_021dd028_5;
 struct Struct_ov024_021e4604;
 struct Struct_ov024_021dced0_2;
-struct Struct_02088418;
+struct ModifiableCombatStats_02088418;
 struct Struct_02087860;
 struct Struct_ov024_021dbd84_6;
 struct Struct_ov024_021dd828;
@@ -90,7 +90,7 @@ extern "C" void func_02087704(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" int func_02088840(unsigned char*);
 extern "C" int func_0208830c(unsigned char*);
-extern "C" int func_020883ac(unsigned char*);
+extern "C" int CanBeConfused_020883ac(unsigned char*);
 extern "C" int func_02088540(unsigned char*);
 extern "C" int func_0208824c(unsigned char*);
 extern "C" void SetDazzle_02088854(unsigned char*);
@@ -98,8 +98,8 @@ extern "C" void SetSleep_02088338(unsigned char*);
 extern "C" void ClearAlmaMater_02088b34(unsigned char*);
 extern "C" void SetConfusion_020883cc(unsigned char*);
 extern "C" void func_020888a4(unsigned char*);
-extern "C" int func_02088418(Struct_02088418*, int, int);
-extern "C" void func_02088474(void*, int, int);
+extern "C" int CanBecomeInactive_02088418(ModifiableCombatStats_02088418*, int, int);
+extern "C" void SetInactive_02088474(void*, int, int);
 extern "C" void SetEnvenomated_02088560(unsigned char*);
 extern "C" void func_0208826c(unsigned char*);
 extern "C" int func_0208776c(void*, int);
@@ -223,7 +223,7 @@ extern "C" ARM void func_ov024_021e4c04(Struct_ov024_021e4c04_5* arg0, int arg1,
         }
 
         if (func_020856c8(var10->unknown_150_)
-            && func_020883ac((unsigned char*)var1->currentStats_)
+            && CanBeConfused_020883ac((unsigned char*)var1->currentStats_)
             && inline_ov000_0215a908_5(var1)->unknown_4a_ != 0) {
             if ((float)var9 < (arg0->unknown_c_->unknown_1c_7_ ? 100.0f : 10.5f)) {
                 int var14 = func_ov024_021e9320((Struct_ov024_021dd828*)arg0, arg2, 1);
@@ -246,7 +246,7 @@ extern "C" ARM void func_ov024_021e4c04(Struct_ov024_021e4c04_5* arg0, int arg1,
         }
 
         if (func_02085720(var10->unknown_150_)
-            && func_02088418((Struct_02088418*)var1->currentStats_, 5, 0)
+            && CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)var1->currentStats_, 5, 0)
             && inline_ov000_0215a908_5(var1)->unknown_4c_ != 0) {
             if ((float)var9 < (arg0->unknown_c_->unknown_1c_7_ ? 100.0f : 12.5f)) {
                 var3 = HasTension_ov024_021da998((Struct_ov024_021da670_6*)var1);
@@ -254,7 +254,7 @@ extern "C" ARM void func_ov024_021e4c04(Struct_ov024_021e4c04_5* arg0, int arg1,
                 if (inline_ov000_0215a908_5(var1)->unknown_22_2_ == 5) var16 = 0x60;
                 AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, var16);
                 var6 = 1;
-                func_02088474(var1->currentStats_, 5, 0);
+                SetInactive_02088474(var1->currentStats_, 5, 0);
             }
         }
 

@@ -4,21 +4,21 @@
 struct Struct_0203cdd8;
 extern "C" void func_0203cdd8(Struct_0203cdd8*, int);
 
-// USA: func_02040af0
-extern "C" ARM void func_02040af0(NPC_0203dce4* arg0, int arg1) {
-    if (arg0->pSprite_14_) {
-        func_0203cdd8((Struct_0203cdd8*)arg0->pSprite_14_, arg1);
+// USA: SetNPCFacing_02040af0
+extern "C" ARM void SetNPCFacing_02040af0(NPC_0203dce4* npc, int angle) {
+    if (npc->pSprite_14_) {
+        func_0203cdd8((Struct_0203cdd8*)npc->pSprite_14_, angle);
         return;
     }
-    if (arg0->unknown_18_) {
-        *(int*)((char*)arg0->unknown_18_ + 0xb0) = arg1;
+    if (npc->pModelObject_18_) {
+        *(int*)((char*)npc->pModelObject_18_ + 0xb0) = angle;
         return;
     }
-    if (arg0->unknown_1c_) {
+    if (npc->pGameObject_1c_) {
 #if defined(jpn)
-        *(int*)((char*)arg0->unknown_1c_ + 0x2c8) = arg1;
+        *(int*)((char*)npc->pGameObject_1c_ + 0x2c8) = angle;
 #else
-        *(int*)((char*)arg0->unknown_1c_ + 0x2d4) = arg1;
+        *(int*)((char*)npc->pGameObject_1c_ + 0x2d4) = angle;
 #endif
     }
 }

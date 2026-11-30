@@ -71,7 +71,7 @@ FindMenuNumber_ov004_02156f38 kind:function(arm,size=0x34) addr:0x02156f38
 FindMenuWindow_ov004_02156f6c kind:function(arm,size=0x34) addr:0x02156f6c
 func_ov004_02156fa0 kind:function(arm,size=0x34) addr:0x02156fa0
 FindMenuItemTable_ov004_02156fd4 kind:function(arm,size=0x44) addr:0x02156fd4
-func_ov004_02157018 kind:function(arm,size=0x3c) addr:0x02157018
+FindMenuStringList_ov004_02157018 kind:function(arm,size=0x3c) addr:0x02157018
 func_ov004_02157054 kind:function(arm,size=0x34) addr:0x02157054
 func_ov004_02157088 kind:function(arm,size=0x1c) addr:0x02157088
 GetDQVCEntry_ov004_021570a4 kind:function(arm,size=0x4c) addr:0x021570a4
@@ -623,7 +623,7 @@ data_ov004_02170790 kind:data(any) addr:0x02170790
 data_ov004_021707a0 kind:data(any) addr:0x021707a0
 data_ov004_021707b0 kind:data(any) addr:0x021707b0
 gWardrobeCompletion_ov004_021707c0 kind:bss addr:0x021707c0
-data_ov004_021707c4 kind:bss addr:0x021707c4
+gItemListCompletion_ov004_021707c4 kind:bss addr:0x021707c4
 data_ov004_021707c8 kind:bss addr:0x021707c8
 sShown0$1602 kind:bss addr:0x021707d8 local
 sShown1$1603 kind:bss addr:0x021707d9 local

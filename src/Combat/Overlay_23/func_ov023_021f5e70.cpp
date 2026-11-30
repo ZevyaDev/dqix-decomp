@@ -66,8 +66,8 @@ struct Struct_ov023_021f5e70_2
 };
 
 extern "C" unsigned long long func_ov023_021f6324(int arg0, unsigned char* arg1);
-extern "C" void func_ov031_022118a8(Struct_ov023_021f5e70_2* arg0, const char* arg1, int arg2);
-extern "C" void func_ov031_02211938(Struct_ov023_021f5e70_2* context, const void* input, int size, void* output);
+extern "C" void InitRC4State_ov031_022118a8(Struct_ov023_021f5e70_2* state, const char* key, int keyLength);
+extern "C" void ApplyRC4Keystream_ov031_02211938(Struct_ov023_021f5e70_2* context, const void* input, int size, void* output);
 
 extern "C" Struct_ov023_021fff08_12 data_ov023_021fff08;
 extern "C" unsigned char data_ov023_021fff1c[];
@@ -84,8 +84,8 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     int var2;
     Struct_ov023_021f5e70_2 var3;
     const char* var4 = (const char*)data_ov023_021fe3c8;
-    func_ov031_022118a8(&var3, var4, strlen(var4));
-    func_ov031_02211938(&var3, arg0, arg1 - 4, arg2);
+    InitRC4State_ov031_022118a8(&var3, var4, strlen(var4));
+    ApplyRC4Keystream_ov031_02211938(&var3, arg0, arg1 - 4, arg2);
     arg0 = (unsigned char*)arg2;
     Struct_ov023_021f5e70_4* var5 = &((Struct_ov023_021f5e70*)GameState::GetInstance())->unknown_5e6c_;
     data_ov023_021fff08.unknown_2_ = 0;

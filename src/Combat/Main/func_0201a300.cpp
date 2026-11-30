@@ -9,7 +9,7 @@ struct Struct_0201a300_7;
 struct Struct_0201a300_8;
 struct Struct_0201a300_9;
 struct Struct_0201a300_10;
-struct Struct_0201a300_11;
+struct NodeGraph_0201a300_11;
 struct Struct_0201a300_12;
 struct Struct_020105a8;
 extern "C" void func_020280f8(Struct_0201a300_5*);
@@ -20,7 +20,7 @@ extern "C" void func_0202834c(Struct_0201a300_8*, SafeAllocator*, int);
 extern "C" void func_02028378(Struct_0201a300_9*, Struct_0201a300_2*);
 int GenerateGrottoObjectPositionOrientation(void*, int, int, int*, int*, const TileFeaturePlacementData*, bool);
 extern "C" void func_02028170(Struct_0201a300_10*, Struct_0201a300_3*);
-extern "C" Struct_0201a300_3* func_020283c0(Struct_0201a300_11*, int);
+extern "C" Struct_0201a300_3* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11*, int);
 extern "C" void func_020281d8(Struct_0201a300_12*, Struct_0201a300*);
 extern "C" void func_02028214(Struct_01ff87a4*, SafeAllocator*);
 extern "C" void func_020105a8(Struct_020105a8*, int*);
@@ -98,15 +98,15 @@ extern "C" ARM int func_0201a300(Zone3D* arg0, int arg1, Struct_0201a300_4* arg2
             if (var23 != 1 && var23 != 3) {
                 var18.unknown_4_ = 0;
                 var18.unknown_0_ = 0;
-                var18.unknown_0_ = func_020283c0((Struct_0201a300_11*)&arg2->unknown_18_, inline_0201a300(var15, var13));
-                var18.unknown_4_ = func_020283c0((Struct_0201a300_11*)&arg2->unknown_18_, var22);
+                var18.unknown_0_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&arg2->unknown_18_, inline_0201a300(var15, var13));
+                var18.unknown_4_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&arg2->unknown_18_, var22);
                 func_020281d8((Struct_0201a300_12*)&arg2->unknown_18_, &var18);
             }
             if (var25 != 1 && var25 != 3) {
                 var18.unknown_4_ = 0;
                 var18.unknown_0_ = 0;
-                var18.unknown_0_ = func_020283c0((Struct_0201a300_11*)&arg2->unknown_18_, var17);
-                var18.unknown_4_ = func_020283c0((Struct_0201a300_11*)&arg2->unknown_18_, var24);
+                var18.unknown_0_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&arg2->unknown_18_, var17);
+                var18.unknown_4_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&arg2->unknown_18_, var24);
                 func_020281d8((Struct_0201a300_12*)&arg2->unknown_18_, &var18);
             }
         }

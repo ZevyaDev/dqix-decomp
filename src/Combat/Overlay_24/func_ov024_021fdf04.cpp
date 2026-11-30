@@ -117,7 +117,7 @@ extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 struct Struct_ov024_021de124;
 extern "C" int IsConfused_ov024_021de25c(Struct_ov024_021de124*);
 struct Struct_ov024_021da670_8;
-extern "C" int func_ov024_021da9c8(Struct_ov024_021da670_8*);
+extern "C" int IsInactive_ov024_021da9c8(Struct_ov024_021da670_8*);
 struct Struct_021fa76c;
 extern "C" int func_ov024_021fa76c(Struct_021fa76c*);
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
@@ -230,7 +230,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
                 isAbleTargetRequired = 1;
                 minChance = 35.0f;
             } else if (statusEffect == 8) {
-                if (func_ov024_021da9c8((Struct_ov024_021da670_8*)enemy) == 0) isNeeded = 1;
+                if (IsInactive_ov024_021da9c8((Struct_ov024_021da670_8*)enemy) == 0) isNeeded = 1;
                 isAbleTargetRequired = 1;
                 if (action->unknown_30_ == 2) {
                     Struct_ov024_021fdf04_7* monsterData = enemy->unknown_144_;

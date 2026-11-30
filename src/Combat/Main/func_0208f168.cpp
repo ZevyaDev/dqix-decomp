@@ -8,7 +8,7 @@ extern "C" void* GetEffectManager_02057924(void);
 extern "C" int rand(void);
 extern "C" int _s32_div_f(int a, int b);
 extern "C" int GetGroundHeight_02018fbc(int zone, void* position);
-extern "C" int func_0208e824(void* arg0, char* arg1);
+extern "C" int HasFieldItemSpots_0208e824(void* itemSpots, char* mapShortName);
 
 struct Struct_0208f168_2 {
     unsigned int unknown_0_0_ : 9;
@@ -65,7 +65,7 @@ extern "C" ARM void func_0208f168(struct Struct_0208f168* arg0, void* arg1) {
     if (var1 == 0) {
         return;
     }
-    if (func_0208e824(var2, var1 + 5) == 0) {
+    if (HasFieldItemSpots_0208e824(var2, var1 + 5) == 0) {
         return;
     }
 

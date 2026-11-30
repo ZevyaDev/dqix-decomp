@@ -27,7 +27,7 @@ struct Struct_ov000_0217ab8c {
     char unknown_0_[R(0x20, 0x2c)];
     void* unknown_2c_;
     char unknown_30_[6];
-    short unknown_36_;
+    short cursorTextId_36_;
     unsigned char unknown_38_;
     char unknown_39_;
     unsigned char unknown_3a_;
@@ -122,7 +122,7 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
             if (arg0->unknown_17a_ == 4)
                 var0 = func_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) > 16;
             arg0->unknown_160_ = UpdateMenuLayoutCursor_020800fc(arg0->unknown_c0_, arg0->unknown_d0_, arg0->unknown_178_, arg0->unknown_158_, arg0->unknown_15a_, var0);
-            arg0->unknown_c0_->unknown_36_ = *arg0->unknown_d0_;
+            arg0->unknown_c0_->cursorTextId_36_ = *arg0->unknown_d0_;
             if (arg0->unknown_160_ != 0)
                 ClearMenuLayoutWindowHighlights_020804fc(arg0->unknown_c0_, arg0->unknown_170_);
             if (arg0->unknown_178_ != *arg0->unknown_d0_)

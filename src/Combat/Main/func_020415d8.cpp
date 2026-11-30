@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_02037d10(void*);
+extern "C" void InitPartyMember_02037d10(void*);
 
 struct Struct_020415d8 {
     unsigned short unknown_0_;
@@ -24,7 +24,7 @@ struct Struct_020415d8 {
 
 // USA: func_020415d8
 extern "C" ARM void func_020415d8(struct Struct_020415d8* arg0) {
-    func_02037d10(arg0);
+    InitPartyMember_02037d10(arg0);
     arg0->unknown_2d0_ = 0;
     arg0->unknown_2d4_ = 0;
     arg0->unknown_2e4_ = 0;

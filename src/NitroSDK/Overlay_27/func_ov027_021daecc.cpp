@@ -3,7 +3,7 @@
 extern "C" unsigned int func_ov027_021dd024(void);
 extern "C" unsigned short func_ov027_021dd038(void);
 extern "C" void func_ov027_021dae1c(void);
-extern "C" int func_020d69cc(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned char arg5);
+extern "C" int SetWirelessHostInfo_020d69cc(int callback, int hostInfo, int hostInfoSize, int gameId, unsigned short sessionId, unsigned char hostFlags);
 
 struct Struct_ov027_021daecc {
     unsigned char unknown_0_[0x4b4];
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov027_021daecc(void) {
     Struct_ov027_021daecc* var0 = data_ov027_021dd940.unknown_18_;
     if (var0 == 0) {
         unsigned int var1 = func_ov027_021dd024();
-        func_020d69cc(0, (int)&data_ov027_021dd980, 0x70, var1, func_ov027_021dd038(), 8);
+        SetWirelessHostInfo_020d69cc(0, (int)&data_ov027_021dd980, 0x70, var1, func_ov027_021dd038(), 8);
         return 0;
     }
     Struct_ov027_021daecc* var2 = data_ov027_021dd940.unknown_1c_;

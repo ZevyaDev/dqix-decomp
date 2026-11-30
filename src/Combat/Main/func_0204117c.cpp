@@ -2,8 +2,8 @@
 
 extern "C" int rand(void);
 
-struct Struct_02028460_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" extern int Vector3fix_Distance(struct Struct_02028460_3* arg0, struct Struct_02028460_3* arg1);
+struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
+extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
 
 struct Struct_020409b0 {
     char unknown_0_[0x14];
@@ -33,11 +33,11 @@ struct Struct_02040c2c_5 {
 };
 
 // USA: func_0204117c
-extern "C" ARM void func_0204117c(struct Struct_02040c2c_5* arg0, struct Struct_02028460_3* arg1) {
+extern "C" ARM void func_0204117c(struct Struct_02040c2c_5* arg0, struct Position_02028460_3* arg1) {
     struct Struct_0204117c* var0 = arg0->unknown_c_->unknown_34_;
     while (var0 != NULL) {
         if (var0->unknown_c_ != 0) {
-            if (Vector3fix_Distance((struct Struct_02028460_3*)var0, arg1) != 0) {
+            if (Vector3fix_Distance((struct Position_02028460_3*)var0, arg1) != 0) {
                 func_020409b0((struct Struct_020409b0*)arg0, (int)var0);
                 goto epilogue;
             }
@@ -56,10 +56,10 @@ extern "C" ARM void func_0204117c(struct Struct_02040c2c_5* arg0, struct Struct_
         }
     }
     {
-        struct Struct_02028460_3 var3;
-        var3.unknown_0_ = var0->unknown_0_;
-        var3.unknown_4_ = var0->unknown_4_;
-        var3.unknown_8_ = var0->unknown_8_;
+        struct Position_02028460_3 var3;
+        var3.x_0_ = var0->unknown_0_;
+        var3.y_4_ = var0->unknown_4_;
+        var3.z_8_ = var0->unknown_8_;
         var0->unknown_c_ = 1;
         func_020409b0((struct Struct_020409b0*)arg0, (int)&var3);
     }

@@ -37,19 +37,19 @@ struct Struct_ov006_0215ffda {
 
 struct Struct_ov006_02154614;
 
-struct Struct_ov006_02157a60 {
+struct KrakPotMenu_ov006_02157a60 {
     char unknown_0_[Enum_ov006_0215a384_12];
-    SafeAllocator* unknown_c_;
+    SafeAllocator* pAllocators_c_;
     Struct_ov006_02154614* unknown_10_;
     char unknown_14_[0x20];
-    Struct_ov006_021537d0* unknown_34_;
+    Struct_ov006_021537d0* pRecipe_34_;
     char unknown_38_[Enum_ov006_0215a384_332-Enum_ov006_0215a384_12-0x2c];
     char unknown_14c_[0x17c-Enum_ov006_0215a384_332];
     Struct_ov006_02156f04 unknown_17c_[4];
     char unknown_34c_[0x8];
-    int unknown_354_;
+    int loadTaskId_354_;
     char unknown_358_[0x20];
-    short unknown_378_[3];
+    short ingredientIds_378_[3];
 };
 
 extern "C" void func_ov006_02157c78(Struct_ov006_02157a60_2* arg0);
@@ -61,14 +61,14 @@ extern "C" void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02
 extern "C" const Struct_ov006_0215ffda data_ov006_0215ffda;
 
 // USA: func_ov006_0215a384
-extern "C" ARM unsigned char func_ov006_0215a384(Struct_ov006_02157a60* arg0, int arg1) {
+extern "C" ARM unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg0, int arg1) {
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (var0->GetTaskStatus(arg0->unknown_354_)) {
+    if (var0->GetTaskStatus(arg0->loadTaskId_354_)) {
         void* var1;
         unsigned int var2;
-        var0->GetLoadedFileByID(arg0->unknown_354_, &var1, &var2);
+        var0->GetLoadedFileByID(arg0->loadTaskId_354_, &var1, &var2);
         if (var1 != 0) {
-            arg0->unknown_c_[8].Reset();
+            arg0->pAllocators_c_[8].Reset();
             Struct_ov006_0215ffda var3 = data_ov006_0215ffda;
             ItemData_0208358c_2 var4[4];
             unsigned char var5;
@@ -76,7 +76,7 @@ extern "C" ARM unsigned char func_ov006_0215a384(Struct_ov006_02157a60* arg0, in
                 func_ov006_02157c78((Struct_ov006_02157a60_2*)&arg0->unknown_17c_[var5]);
                 CopyItemData_020836e4(&var4[var5], &arg0->unknown_17c_[var5].unknown_0_);
             }
-            Struct_ov006_021537d0* var6 = arg0->unknown_34_;
+            Struct_ov006_021537d0* var6 = arg0->pRecipe_34_;
             if (var6 != 0) {
                 if (arg1)
                     var6 = func_02071d60((Struct_02071d60*)arg0->unknown_14c_, var6->unknown_14_);
@@ -84,28 +84,28 @@ extern "C" ARM unsigned char func_ov006_0215a384(Struct_ov006_02157a60* arg0, in
                 arg0->unknown_17c_[0].unknown_70_ = var7;
                 var3.unknown_0_[0] = var7;
             }
-            short var8 = arg0->unknown_378_[0];
+            short var8 = arg0->ingredientIds_378_[0];
             arg0->unknown_17c_[1].unknown_70_ = var8;
             var3.unknown_0_[1] = var8;
-            short var9 = arg0->unknown_378_[1];
+            short var9 = arg0->ingredientIds_378_[1];
             arg0->unknown_17c_[2].unknown_70_ = var9;
             var3.unknown_0_[2] = var9;
-            short var10 = arg0->unknown_378_[2];
+            short var10 = arg0->ingredientIds_378_[2];
             arg0->unknown_17c_[3].unknown_70_ = var10;
             var3.unknown_0_[3] = var10;
-            if (arg0->unknown_34_ != 0) {
+            if (arg0->pRecipe_34_ != 0) {
                 if (var3.unknown_0_[1] < 0) {
-                    short var11 = arg0->unknown_34_->unknown_4_[0];
+                    short var11 = arg0->pRecipe_34_->unknown_4_[0];
                     arg0->unknown_17c_[1].unknown_70_ = var11;
                     var3.unknown_0_[1] = var11;
                 }
                 if (var3.unknown_0_[2] < 0) {
-                    short var12 = arg0->unknown_34_->unknown_4_[1];
+                    short var12 = arg0->pRecipe_34_->unknown_4_[1];
                     arg0->unknown_17c_[2].unknown_70_ = var12;
                     var3.unknown_0_[2] = var12;
                 }
                 if (var3.unknown_0_[3] < 0) {
-                    short var13 = arg0->unknown_34_->unknown_4_[2];
+                    short var13 = arg0->pRecipe_34_->unknown_4_[2];
                     arg0->unknown_17c_[3].unknown_70_ = var13;
                     var3.unknown_0_[3] = var13;
                 }
@@ -121,10 +121,10 @@ extern "C" ARM unsigned char func_ov006_0215a384(Struct_ov006_02157a60* arg0, in
                 CopyItemData_020836e4(&arg0->unknown_17c_[var5].unknown_0_, &var4[var5]);
             func_ov006_02156f04(arg0->unknown_10_, arg0->unknown_17c_);
         }
-        var0->RemoveTask(arg0->unknown_354_);
-        arg0->unknown_354_ = -1;
+        var0->RemoveTask(arg0->loadTaskId_354_);
+        arg0->loadTaskId_354_ = -1;
     }
-    if (arg0->unknown_354_ == -1)
+    if (arg0->loadTaskId_354_ == -1)
         return 1;
     return 0;
 }

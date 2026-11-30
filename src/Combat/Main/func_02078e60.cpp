@@ -7,13 +7,13 @@ extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone
 
 struct Struct_02039df4;
 
-struct Struct_020283fc;
-extern "C" int func_020283fc(struct Struct_020283fc* arg0, int arg1);
+struct NodeGraph_020283fc;
+extern "C" int FindNodeGraphNodeIndex_020283fc(struct NodeGraph_020283fc* graph, int nodeId);
 
 extern "C" int func_02073d58(int arg0, void* arg1, int arg2);
 
 struct Struct_02003d14;
-struct Struct_02073ec4_2;
+struct FieldEncounterGroupList_02073ec4_2;
 struct Struct_02078e60_2 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
@@ -23,7 +23,7 @@ struct Struct_02078e60_2 {
     unsigned int unknown_6_5_ : 11;
     unsigned char unknown_8_[0x20 - 8];
 };
-extern "C" struct Struct_02078e60_2* func_0209bd94(struct Struct_02073ec4_2* arg0, int arg1);
+extern "C" struct Struct_02078e60_2* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 struct Struct_02078e60_3 {
     unsigned char unknown_0_;
@@ -95,9 +95,9 @@ extern "C" ARM unsigned short func_02078e60(void* arg0, char* arg1) {
         return var3->unknown_0_;
     }
 #if defined(jpn)
-    var4 = func_0209bd94((struct Struct_02073ec4_2*)((char*)var2 + 0x5c), var0->unknown_168_);
+    var4 = FindFieldEncounterGroup_0209bd94((struct FieldEncounterGroupList_02073ec4_2*)((char*)var2 + 0x5c), var0->unknown_168_);
 #else
-    var4 = func_0209bd94((struct Struct_02073ec4_2*)((char*)var2 + 0x60), var0->unknown_168_);
+    var4 = FindFieldEncounterGroup_0209bd94((struct FieldEncounterGroupList_02073ec4_2*)((char*)var2 + 0x60), var0->unknown_168_);
 #endif
     var8 = 0;
     var10 = 0;
@@ -116,9 +116,9 @@ extern "C" ARM unsigned short func_02078e60(void* arg0, char* arg1) {
     }
     if (var10 == 1 && var8 == 0) {
 #if defined(jpn)
-        var11 = func_020283fc((struct Struct_020283fc*)((char*)var2 + 0x14), var3->unknown_0_);
+        var11 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var2 + 0x14), var3->unknown_0_);
 #else
-        var11 = func_020283fc((struct Struct_020283fc*)((char*)var2 + 0x18), var3->unknown_0_);
+        var11 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var2 + 0x18), var3->unknown_0_);
 #endif
         if (var11 != -1) {
             var0->unknown_b8_ = var11;
@@ -131,9 +131,9 @@ extern "C" ARM unsigned short func_02078e60(void* arg0, char* arg1) {
     }
     if (var7 == 0) {
 #if defined(jpn)
-        var11 = func_020283fc((struct Struct_020283fc*)((char*)var2 + 0x14), var3->unknown_0_);
+        var11 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var2 + 0x14), var3->unknown_0_);
 #else
-        var11 = func_020283fc((struct Struct_020283fc*)((char*)var2 + 0x18), var3->unknown_0_);
+        var11 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var2 + 0x18), var3->unknown_0_);
 #endif
         if (var11 != -1) {
             var0->unknown_b8_ = var11;
@@ -141,9 +141,9 @@ extern "C" ARM unsigned short func_02078e60(void* arg0, char* arg1) {
         return var3->unknown_0_;
     }
 #if defined(jpn)
-    var11 = func_020283fc((struct Struct_020283fc*)((char*)var2 + 0x14), var7->unknown_0_);
+    var11 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var2 + 0x14), var7->unknown_0_);
 #else
-    var11 = func_020283fc((struct Struct_020283fc*)((char*)var2 + 0x18), var7->unknown_0_);
+    var11 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var2 + 0x18), var7->unknown_0_);
 #endif
     if (var11 != -1) {
         var0->unknown_b8_ = var11;

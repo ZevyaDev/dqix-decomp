@@ -26,8 +26,8 @@ extern "C" {
     int GetMenuCursorItemCount_0205bafc(void*);
     int GetMenuCursorIndex_0205bb84(void*);
     void SetMenuCursorIndex_0205bb04(void*, int);
-    void func_ov009_02188c2c(Struct_ov009_02189854_2*);
-    void func_ov009_02188e70(Struct_ov009_02189854_2*, int);
+    void ConfigureStepCursor_ov009_02188c2c(Struct_ov009_02189854_2*);
+    void SetCursorRectToItem_ov009_02188e70(Struct_ov009_02189854_2*, int);
 
     int func_ov009_02189854(Struct_ov009_02189854_2* arg0, int arg1, int arg2) {
 #if defined(jpn)
@@ -106,11 +106,11 @@ extern "C" {
         int var17 = arg0->unknown_bf8_;
         int var18 = GetMenuCursorItemCount_0205bafc(arg0->unknown_bec_);
         if (var17 == 1 && var18 == 8 && var10 >= 0 && var10 != 0x65 && var10 != 0x6c) {
-            func_ov009_02188c2c(arg0);
+            ConfigureStepCursor_ov009_02188c2c(arg0);
             SetMenuCursorIndex_0205bb04(arg0->unknown_bec_, var10);
             arg0->unknown_d9c_ |= 0x2000;
             int var19 = GetMenuCursorIndex_0205bb84(arg0->unknown_bec_);
-            func_ov009_02188e70(arg0, var19);
+            SetCursorRectToItem_ov009_02188e70(arg0, var19);
         }
         return var10;
     }

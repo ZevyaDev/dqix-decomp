@@ -12,14 +12,14 @@ extern Struct_ov009_0218a9bc data_ov009_0218a9bc;
 #endif
 
 extern "C" ARM int func_ov009_02188b14(void* arg0, int arg1, int arg2) {
-    Struct_ov009_021842a0* var0 = (Struct_ov009_021842a0*)arg0;
+    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
 #if defined(jpn)
     Struct_ov009_0218a9bc var1 = data_ov009_0218b998;
 #else
     Struct_ov009_0218a9bc var1 = data_ov009_0218a9bc;
 #endif
     if (arg1 == 5) {
-        if (var0->unknown_da3_) {
+        if (var0->gender_da3_) {
             var1.unknown_0_[0] = 1;
             var1.unknown_0_[1] = 0;
         } else {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov009_02188b14(void* arg0, int arg1, int arg2) {
         return var1.unknown_0_[arg2];
     }
     if (arg1 == 3) {
-        if (var0->unknown_da3_) {
+        if (var0->gender_da3_) {
             var1.unknown_0_[0] = 6;
             var1.unknown_0_[1] = 0;
             var1.unknown_0_[2] = 1;

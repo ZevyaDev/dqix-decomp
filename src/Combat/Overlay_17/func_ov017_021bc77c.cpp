@@ -72,7 +72,7 @@ extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" unsigned char* func_ov017_021b8478(unsigned char* battleManager);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, unsigned char* node);
 extern "C" int GetMusicState_0209ca68(char*);
-extern "C" void func_0209c530(void* arg0);
+extern "C" void EndBattleMusic_0209c530(void* manager);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void* GetEventSyncTable_020e3808();
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -85,7 +85,7 @@ struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
 void SetBrightness(GameResources*, int, int);
-extern "C" int func_0209cd50(unsigned short arg0);
+extern "C" int GetZoneMusicIndex_0209cd50(unsigned short zoneId);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void func_ov017_021bd704(void* arg0);
@@ -346,7 +346,7 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
             if (var25) {
                 RemoveFromQueue_02046a8c(arg1, var14);
                 if (GetMusicState_0209ca68((char*)gMusicManager_02109bf4) == 2) {
-                    func_0209c530(gMusicManager_02109bf4);
+                    EndBattleMusic_0209c530(gMusicManager_02109bf4);
                 }
                 ClearFlags04(var1, 4);
                 ClearFlags04(var1, 0x10);
@@ -380,7 +380,7 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
     if (var27[2]) {
         SetBrightness(var1, -16, 0);
     } else if (var10[2]) {
-        PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, func_0209cd50(*var12));
+        PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*var12));
         func_ov017_021bd704(&arg0->unknown_c_);
         SetMainBrightness(var1, 0, 0x28);
     } else if (var14[2]) {
@@ -497,7 +497,7 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
             func_ov000_02156b20((GameObject*)arg0);
 #endif
         }
-        PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, func_0209cd50(*var12));
+        PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*var12));
         func_ov017_021bd704(&arg0->unknown_c_);
         func_ov017_021a01bc((unsigned char*)var1);
         if (var11[2]) {

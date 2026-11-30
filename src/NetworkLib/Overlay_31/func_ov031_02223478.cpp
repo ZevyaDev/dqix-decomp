@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" unsigned char func_ov031_02227548(void);
+extern "C" unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 
 extern char data_ov031_02250bb0[0x40];
 extern unsigned char data_ov031_02248990[];
@@ -12,7 +12,7 @@ extern "C" ARM char* GetLocalizedPath_ov031_02223478(unsigned char* path) {
     if (path[5] == 'x') {
         return data_ov031_02250bb0;
     }
-    unsigned char language = func_ov031_02227548();
+    unsigned char language = GetWifiSetupLanguage_ov031_02227548();
     if (path[5] == 'y') {
         if (language != 0) {
             return data_ov031_02250bb0;

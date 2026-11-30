@@ -52,9 +52,9 @@ extern "C" void* func_ov031_022112e4();
 extern "C" int func_ov031_0221126c();
 extern "C" int func_ov031_02212184();
 extern "C" int func_ov031_02211644(void*);
-extern "C" void func_020d0040(int);
+extern "C" void LockSaveMemoryAccess_020d0040(int);
 extern "C" int func_020d06fc(void*);
-extern "C" void func_020d0050(int);
+extern "C" void UnlockSaveMemoryAccess_020d0050(int);
 extern "C" void func_ov031_02211658(Struct_ov031_02211658*);
 extern "C" void func_ov031_02245528(Struct_02245528*, int);
 extern "C" void func_ov031_0224342c(int);
@@ -151,9 +151,9 @@ extern "C" ARM void func_ov031_02244660(Struct_02245528* arg0) {
                     var12 = 0;
                 } else {
                     (*(unsigned short*)(data_ov031_02291e04 + 0xa)) = var11;
-                    func_020d0040((*(unsigned short*)(data_ov031_02291e04 + 0xa)));
+                    LockSaveMemoryAccess_020d0040((*(unsigned short*)(data_ov031_02291e04 + 0xa)));
                     var12 = func_020d06fc((void*)0x1001);
-                    func_020d0050((*(unsigned short*)(data_ov031_02291e04 + 0xa)));
+                    UnlockSaveMemoryAccess_020d0050((*(unsigned short*)(data_ov031_02291e04 + 0xa)));
                 }
                 if (var12) {
                     func_ov031_02211658((Struct_ov031_02211658*)&data_ov031_02291e68);

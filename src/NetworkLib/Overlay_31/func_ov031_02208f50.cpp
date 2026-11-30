@@ -88,7 +88,7 @@ struct Struct_ov031_0220871c_2 {
     long unknown_828_;
     long unknown_82c_;
 };
-extern "C" void func_ov031_0220b8a0(unsigned int*);
+extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
 extern "C" void func_ov031_0220b9ac(void*, void*);
 extern "C" void func_ov031_0220afe0(void*);
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
         var3 = 0;
         do {
             Struct_ov031_02208f50* var10 = &arg0->unknown_348_;
-            func_ov031_0220b8a0((unsigned int*)var10->unknown_0_);
+            InitSHA1Hash_ov031_0220b8a0((unsigned int*)var10->unknown_0_);
             var8 = var1 + 'A';
             var2 = 0;
             var0 = var1 + 1;

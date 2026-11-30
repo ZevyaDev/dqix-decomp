@@ -45,7 +45,7 @@ extern "C" unsigned int func_020e1438(struct Struct_020e1b2c* arg0, unsigned int
                                       unsigned int arg2, unsigned int arg3,
                                       unsigned int arg4, unsigned int arg5);
 extern "C" unsigned int GetOBJCharBoundaryShift_0209378c(int isSubScreen);
-extern "C" int func_020937f0(int arg0);
+extern "C" int GetOBJVRAMSize_020937f0(int isSubScreen);
 extern "C" int func_020e1288(struct Struct_020e1288* arg0);
 extern "C" void func_020e1384(struct Struct_020e1384* arg0);
 extern "C" void func_020e16f4(struct Struct_020e1674_2* arg0);
@@ -100,7 +100,7 @@ extern "C" ARM int func_020e1b2c(struct Struct_020e1b2c_3* arg0, int arg1) {
     }
     arg0->unknown_4_->unknown_34_ = var10;
 
-    int var17 = func_020937f0(arg0->unknown_4_->unknown_3e_);
+    int var17 = GetOBJVRAMSize_020937f0(arg0->unknown_4_->unknown_3e_);
     if (arg1 != -1) var17 = arg1;
     arg0->unknown_4_->unknown_30_ =
         var17 - (arg0->unknown_4_->unknown_34_ + func_020e1288((struct Struct_020e1288*)arg0->unknown_4_));

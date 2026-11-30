@@ -3,7 +3,7 @@
 
 extern "C" void SetScriptRefInt_ov017_021d6134(void* value, int number);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
-extern "C" int func_020a1bb4(unsigned int arg0);
+extern "C" int UnloadOverlay_020a1bb4(unsigned int overlayId);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" int func_ov029_021d8e94(void* arg0, void* arg1, int arg2);
 extern "C" int func_ov029_021d8f84(void* arg0, void* arg1, int arg2);
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov001_02162338(void* arg0, int arg1) {
         SetScriptRefInt_ov017_021d6134(arg0, 0);
     }
     *(unsigned int*)(&data_ov001_02165880 + 0x28) = 0;
-    func_020a1bb4(var0);
+    UnloadOverlay_020a1bb4(var0);
     return 1;
 #else
     SetScriptRefInt_ov017_021d6134(arg0, 1);
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov001_02162338(void* arg0, int arg1) {
         SetScriptRefInt_ov017_021d6134(arg0, 0);
     }
     *(unsigned int*)(&data_ov001_02165880 + 0x28) = 0;
-    func_020a1bb4(var1);
+    UnloadOverlay_020a1bb4(var1);
     return 1;
 #endif
 }

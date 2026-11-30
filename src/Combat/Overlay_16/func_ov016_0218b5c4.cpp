@@ -80,7 +80,7 @@ extern "C" int func_ov016_0218bc70(int arg0);
 extern "C" void func_ov016_0218e00c(Struct_ov016_0218b5c4_3* arg0);
 struct Struct_ov016_0218b5c4_4;
 extern "C" void func_ov016_0218e098(Struct_ov016_0218b5c4_4*, int);
-extern "C" void func_02029568(Struct_ov016_0218b5c4_8* arg0);
+extern "C" void InitTextMenu_02029568(Struct_ov016_0218b5c4_8* menu);
 extern "C" void func_020294cc(void* arg0, const char* arg1);
 extern "C" int func_ov016_0218e174(int*);
 extern "C" void InitTextMenuEntry_0202949c(char*);
@@ -183,7 +183,7 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
 
     func_ov016_0218e00c(&var2);
     func_ov016_0218e098((Struct_ov016_0218b5c4_4*)&var2, (int)arg0);
-    func_02029568(&arg0->unknown_14_);
+    InitTextMenu_02029568(&arg0->unknown_14_);
     func_020294cc(&arg0->unknown_14_, data_ov016_0219cfc0);
     Struct_ov016_0218b5c4_7* var11 = (Struct_ov016_0218b5c4_7*)arg0->unknown_0_.Allocate(func_ov016_0218e174((int*)&var2) * sizeof(Struct_ov016_0218b5c4_7));
     if (var11 != 0) {

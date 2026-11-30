@@ -13,8 +13,8 @@ extern "C" void* func_ov003_02160bf8(void* arg0, int arg1);
 struct EquipmentBag_020732cc;
 extern "C" int AddEquipmentToBag_0207c378(struct EquipmentBag_020732cc* bag, int itemId, int count, int category);
 
-struct Struct_02086a04;
-extern "C" int func_02086a04(struct Struct_02086a04* arg0, int arg1);
+struct Party_02086a04;
+extern "C" int RemovePattyMember_02086a04(struct Party_02086a04* party, int id);
 
 extern unsigned short data_ov003_0217f494[9];
 extern unsigned short data_ov003_0217f4a6[9];
@@ -61,5 +61,5 @@ extern "C" ARM void func_ov003_021668fc(char* arg0) {
         var12 = (unsigned char)(var12 + 1);
     }
 
-    func_02086a04((struct Struct_02086a04*)var1, (signed char)*(short*)(arg0 + Enum_ov003_021668fc_1152));
+    RemovePattyMember_02086a04((struct Party_02086a04*)var1, (signed char)*(short*)(arg0 + Enum_ov003_021668fc_1152));
 }

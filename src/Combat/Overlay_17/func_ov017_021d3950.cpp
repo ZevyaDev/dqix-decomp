@@ -38,7 +38,7 @@ struct Struct_0208f3b4;
 extern "C" Struct_0208e7a4* GetFieldItemSpots_0208e0a8(void);
 extern "C" Struct_ov017_021d3950* func_020120b8(char* arg0, int arg1);
 extern "C" Struct_ov017_021d3950_2* func_0208e7a4(Struct_0208e7a4* arg0, unsigned int arg1);
-extern "C" Struct_0208f3b4* func_0208e9e8(void);
+extern "C" Struct_0208f3b4* GetFieldItemSpotMarkers_0208e9e8(void);
 extern "C" void func_0208f3b4(Struct_0208f3b4* arg0, int arg1);
 
 // USA: func_ov017_021d3950
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov017_021d3950(Struct_ov017_021d3950_3* arg0) {
             }
         }
         if (var4 != NULL && var6 < 8) {
-            func_0208f3b4(func_0208e9e8(), var6 + var5 * 8);
+            func_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var6 + var5 * 8);
         }
         return 1;
     }

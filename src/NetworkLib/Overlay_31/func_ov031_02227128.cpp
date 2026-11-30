@@ -13,7 +13,7 @@ extern "C" int SetVBlankInterruptEnabled_020c3864(int isEnabled);
 extern "C" void func_020c36ec(void);
 void InitializeROMFilesystem(int dmaChannel);
 extern "C" void func_020c9be0(void);
-extern "C" ARM void func_020cf020(void);
+extern "C" ARM void InitializeClock_020cf020(void);
 
 extern "C" void func_ov031_0223dda8(void);
 extern int gWifiSetup_ov031_02250c0c;
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_02227128(void) {
     func_020c36ec();
     InitializeROMFilesystem(-1);
     InitializeTouchSystem();
-    func_020cf020();
+    InitializeClock_020cf020();
     func_020c3898();
     *(volatile unsigned int*)0x4001000 &= ~0x10000;
     func_ov031_0223dda8();

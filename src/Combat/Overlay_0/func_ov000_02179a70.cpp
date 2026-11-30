@@ -29,7 +29,7 @@ struct Struct_ov000_02179a70_3 {
 #endif
 };
 
-extern "C" int func_ov000_02170c7c(struct Struct_ov000_02179a70_3* arg0);
+extern "C" int GetHPLevel_ov000_02170c7c(struct Struct_ov000_02179a70_3* panel);
 
 struct Struct_ov000_02179a70 {
     char unknown_0_[0x74];
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov000_02179a70(struct Struct_ov000_02179a70* arg0, stru
             if (var1 != 0) {
                 AppendText_02042058(arg3, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0)));
             }
-            AppendHPColorTag_02041dd0(arg3, func_ov000_02170c7c(var2));
+            AppendHPColorTag_02041dd0(arg3, GetHPLevel_ov000_02170c7c(var2));
 #if defined(jpn)
             char var4[0x20];
 #else

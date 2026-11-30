@@ -18,7 +18,7 @@ struct Struct_ov000_0215767c {char unknown_0_[0x18];unsigned int unknown_18_0_:5
 struct Struct_ov000_02182ae4 {short unknown_0_[8];};struct Struct_ov000_02182a74 {short unknown_0_[4];};struct Struct_ov000_0215767c_3 {char unknown_0_[0x678];};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*,int);
 extern "C" int func_ov000_02159c58(void*,int);extern "C" int func_0208555c(unsigned char*);struct Random;int NextRandomMax(Random*,int);
-struct Struct_02088418;extern "C" int func_02088418(Struct_02088418*,int,int);extern "C" int func_ov000_02157cc4(GameObject*);extern "C" void func_02088474(void*,int,int);
+struct ModifiableCombatStats_02088418;extern "C" int CanBecomeInactive_02088418(ModifiableCombatStats_02088418*,int,int);extern "C" int func_ov000_02157cc4(GameObject*);extern "C" void SetInactive_02088474(void*,int,int);
 extern "C" int func_ov000_02159d94(void*, int);extern "C" void func_0208a910(int*);struct Struct_02070b6c_3;extern "C" void* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*,int);
 struct Struct_0204887c;extern "C" void func_0204887c(Struct_0204887c*,char*);extern "C" Struct_ov000_0215767c* FindActionData_02079e2c(char*,int);
 extern "C" void InitActionTarget_ov000_02157cdc(void*);extern "C" void* GetNextActionActor_ov000_0215e918(void*);extern "C" void func_02089758(unsigned char*);
@@ -44,8 +44,8 @@ extern "C" ARM void func_ov000_0215767c(Struct_ov000_0215767c_2* arg0,Struct_ov0
    else {var7=true;for(int var10=0;var10<var9;var10++){int var11=var8.unknown_0_[var10];if(var4.unknown_0_[0]!=var11)var4.unknown_0_[var5++]=var11;}}
   }else{
    var4.unknown_0_[var5++]=var2;GameObject* var12=GetPartyMemberBaseByIndex_0200ff1c(var0,var2);int var13=0;
-   if(var12&&func_0208555c(var12->unknown_150_)&&!IsCombatantIncapacitated_ov000_02155f9c(arg0,var2,0)&&!NextRandomMax((Random*)arg0,4)&&func_02088418((Struct_02088418*)var12->unknown_138_,9,0)){
-    arg0->unknown_8e96_=func_ov000_02157cc4(var12);func_02088474(var12->unknown_138_,9,0);var13=1;
+   if(var12&&func_0208555c(var12->unknown_150_)&&!IsCombatantIncapacitated_ov000_02155f9c(arg0,var2,0)&&!NextRandomMax((Random*)arg0,4)&&CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)var12->unknown_138_,9,0)){
+    arg0->unknown_8e96_=func_ov000_02157cc4(var12);SetInactive_02088474(var12->unknown_138_,9,0);var13=1;
    }
    if(!var13&&arg1->unknown_0_!=0x1f6){Struct_ov000_0215767c_3 var14;func_ov024_021f73b8(&var14);func_ov024_021f8f20(&var14,arg0,var2,arg1);}
   }
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov000_0215767c(Struct_ov000_0215767c_2* arg0,Struct_ov0
   GameObject* var29=GameState::GetInstance()->GetCombatantByIndex(var27);if(var29)func_02089758((unsigned char*)var29->unknown_138_);
   if(!var28){
    if(IsCombatantIncapacitated_ov000_02155f9c(arg0,var27,0)){arg1->unknown_0_=0x1f7;arg1->unknown_9_=0;if(func_ov000_02156050(var3))var3->unknown_138_->unknown_3b_|=2;}
-   else if(var6){arg1->unknown_0_=0x1f7;arg1->unknown_9_=0;if((unsigned char)var3->unknown_138_->unknown_23_4_==1){arg0->unknown_8e96_=func_ov000_02157cc4(var3);func_02088474(var3->unknown_138_,10,0);var3->unknown_138_->unknown_3b_|=2;}}
+   else if(var6){arg1->unknown_0_=0x1f7;arg1->unknown_9_=0;if((unsigned char)var3->unknown_138_->unknown_23_4_==1){arg0->unknown_8e96_=func_ov000_02157cc4(var3);SetInactive_02088474(var3->unknown_138_,10,0);var3->unknown_138_->unknown_3b_|=2;}}
    else if(func_ov000_021543f4(var3)){arg1->unknown_0_=func_ov000_0215f67c(arg0,var27);arg1->unknown_9_=0;}
   }
   AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)arg2,(ActionActor_ov000_0215767c_6*)var26);arg0->unknown_8e00_++;

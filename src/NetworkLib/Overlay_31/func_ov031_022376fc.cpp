@@ -17,7 +17,7 @@ struct Struct_ov031_022376fc {
     unsigned char unknown_1b95_;
     unsigned char unknown_1b96_;
 };
-extern Struct_ov031_022376fc* data_ov031_02290d0c;
+extern Struct_ov031_022376fc* gUSBConnectorSearch_ov031_02290d0c;
 extern "C" void func_ov031_022378e4(Struct_ov031_022376fc_2*);
 extern "C" void func_ov031_0223778c(Struct_ov031_022376fc_2*);
 extern "C" int func_ov031_022375cc();
@@ -26,7 +26,7 @@ extern "C" void func_020c9be0(Struct_ov031_022376fc_2*);
 // USA: func_ov031_022376fc
 extern "C" ARM void func_ov031_022376fc(Struct_ov031_022376fc_2* arg0) {
     if (arg0->unknown_2_) return;
-    Struct_ov031_022376fc* var0 = data_ov031_02290d0c;
+    Struct_ov031_022376fc* var0 = gUSBConnectorSearch_ov031_02290d0c;
     if (var0->unknown_1b94_) {
         if (arg0->unknown_0_ == 2) var0->unknown_1b94_ = 2;
         return;

@@ -78,7 +78,7 @@ void UpdateCombatantMagicalMending(int random, int combatantId);
 extern "C" int func_ov000_02156b20(GameObject* arg0);
 extern "C" void ClearDazzle_02088874(unsigned char* arg0);
 extern "C" int func_ov000_0215985c(GameObject* arg0);
-extern "C" void func_020888c4(unsigned char* arg0);
+extern "C" void ClearSpellcastingBlock_020888c4(unsigned char* stats);
 extern "C" int func_ov000_02159874(GameObject* arg0);
 extern "C" void func_02088914(unsigned char* arg0);
 extern "C" int func_ov000_0215516c(GameObject* arg0);
@@ -119,7 +119,7 @@ extern "C" int HasBlockChanceBuff_ov000_02156258(GameObject* combatant);
 extern "C" void ClearBlockChanceBuff_020880e4(void* stats);
 extern "C" int HasEvasionBuff_ov000_021563ec(GameObject* combatant);
 extern "C" void ClearEvasionBuff_02087ff0(void* stats);
-extern "C" int func_ov000_02153a8c(GameObject* arg0);
+extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject* combatant);
 extern "C" void func_020890f4(unsigned char* arg0);
 extern "C" int func_ov000_02156404(GameObject* arg0);
 extern "C" void func_02089144(unsigned char* arg0);
@@ -212,7 +212,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         var0->unknown_83_ = var0->unknown_83_ - 1;
         if (data_ov000_02182ad4[var0->unknown_83_] > (float)NextRandomMax(arg0, 100) / 100.0f) {
             var0->unknown_83_ = 0;
-            func_020888c4((unsigned char*)var1->currentStats_);
+            ClearSpellcastingBlock_020888c4((unsigned char*)var1->currentStats_);
             func_ov000_021584e8(arg0, var13, var1, arg2, 0x1d6, 0x2d);
         }
     }
@@ -513,7 +513,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_02153a8c(var1) != 0 && var0->unknown_9b_ != 0) {
+    if (HasZeroMPCost_ov000_02153a8c(var1) != 0 && var0->unknown_9b_ != 0) {
         void* var36 = GetNextActionResult_ov000_0215e958(arg0);
         if (var36 == 0) {
             return;

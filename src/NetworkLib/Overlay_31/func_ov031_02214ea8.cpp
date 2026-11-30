@@ -6,7 +6,7 @@ extern "C" int func_ov031_02214afc(unsigned int);
 extern "C" int func_ov031_02214fc8(void* arg0, int arg1);
 extern "C" int func_ov031_022151b0(void*, void*, int, int);
 
-extern int data_ov031_02245fb0;
+extern int gDefaultAccessPointAddress_ov031_02245fb0;
 
 struct Struct_ov031_02214ea8 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
 
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov031_02214ea8(char* arg0) {
 
 	*(unsigned long long*)(arg0 + 0xcb0) = GetCurrentTimestamp();
 	var8 = *(unsigned char*)(arg0 + 0xd0f);
-	func_ov031_022151b0(&data_ov031_02245fb0, arg0 + 0x304 + var8 * 0x24, *(signed char*)(arg0 + 0xd11), 0x300000);
+	func_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, arg0 + 0x304 + var8 * 0x24, *(signed char*)(arg0 + 0xd11), 0x300000);
 ret5:
 	return 5;
 }

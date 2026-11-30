@@ -18,42 +18,42 @@ extern "C" int CompareStrings_020d3018(const char*, const char*);
 extern "C" const char data_ov023_021fcd20[];
 
 extern "C" ARM void func_ov023_021d9a6c(char* arg0) {
-    Struct_ov009_021842a0* var0 = (Struct_ov009_021842a0*)arg0;
-    unsigned int var1 = var0->unknown_d9c_;
+    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
+    unsigned int var1 = var0->flags_d9c_;
     if (!(var1 & 0x100)) return;
-    if (var0->unknown_c58_ >= 11) {
-        var0->unknown_d9c_ = var1 & ~0x100;
+    if (var0->step_c58_ >= 11) {
+        var0->flags_d9c_ = var1 & ~0x100;
         return;
     }
 
-    unsigned char var2 = var0->unknown_da3_;
+    unsigned char var2 = var0->gender_da3_;
     short var3 = (short)(var2 * 100);
     short var4[7];
     var4[0] = (short)(var3 + 0x2710);
-    var4[1] = (short)(var0->unknown_da4_[var2] + 0x2af8);
-    var4[2] = (short)(var3 + 0x3a98 + var0->unknown_dac_[var2]);
-    var4[3] = (short)(var0->unknown_dae_[var2] + 0x3e80);
-    var4[4] = (short)(var3 + 0x2ee0 + var0->unknown_da6_[var2]);
-    var4[5] = (short)(var0->unknown_daa_[var2] + 0x36b0);
-    var4[6] = (short)(var0->unknown_da8_[var2] + 0x32c8);
-    memset(var0->unknown_f8_, 0, 0x800);
+    var4[1] = (short)(var0->bodyTypes_da4_[var2] + 0x2af8);
+    var4[2] = (short)(var3 + 0x3a98 + var0->hairstyles_dac_[var2]);
+    var4[3] = (short)(var0->hairColors_dae_[var2] + 0x3e80);
+    var4[4] = (short)(var3 + 0x2ee0 + var0->faces_da6_[var2]);
+    var4[5] = (short)(var0->skinColors_daa_[var2] + 0x36b0);
+    var4[6] = (short)(var0->eyeColors_da8_[var2] + 0x32c8);
+    memset(var0->pTextBuffer_f8_, 0, 0x800);
 
-    for (int var5 = 0; var5 < var0->unknown_da0_[var0->unknown_da3_]; var5++) {
-        if (var5 == var0->unknown_c58_ - 1)
-            AppendTextColorTag_02041e70(var0->unknown_f8_, 14);
+    for (int var5 = 0; var5 < var0->furthestSteps_da0_[var0->gender_da3_]; var5++) {
+        if (var5 == var0->step_c58_ - 1)
+            AppendTextColorTag_02041e70(var0->pTextBuffer_f8_, 14);
         else
-            AppendTextColorTag_02041e70(var0->unknown_f8_, 15);
+            AppendTextColorTag_02041e70(var0->pTextBuffer_f8_, 15);
         if (var5 < 7) {
             short var6 = var4[var5];
-            AppendXOffsetTag_02041acc(var0->unknown_f8_, (10 - func_020d2ff0((const char*)((int)((StringList*)(&var0->unknown_e0_))->GetString(var6)))) * 5);
-            AppendText_02042058(var0->unknown_f8_, (const char*)((int)((StringList*)(&var0->unknown_e0_))->GetString(var6)));
-            AppendText_02042058(var0->unknown_f8_, (const char*)((int)((StringList*)(&var0->unknown_e0_))->GetString(0x4273)));
+            AppendXOffsetTag_02041acc(var0->pTextBuffer_f8_, (10 - func_020d2ff0((const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var6)))) * 5);
+            AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var6)));
+            AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4273)));
         } else if (var5 == 7) {
-            if (CompareStrings_020d3018(var0->unknown_d74_[var0->unknown_da3_], (const char*)((int)((StringList*)(&var0->unknown_e0_))->GetString(0x4272))) == 0) {
-                AppendText_02042058(var0->unknown_f8_, (const char*)((int)((StringList*)(&var0->unknown_e0_))->GetString(0x4274)));
+            if (CompareStrings_020d3018(var0->unknown_d74_[var0->gender_da3_], (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4272))) == 0) {
+                AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4274)));
             } else {
                 char var7[11] = {};
-                memcpy(var7, var0->unknown_d74_[var0->unknown_da3_], sizeof(var7));
+                memcpy(var7, var0->unknown_d74_[var0->gender_da3_], sizeof(var7));
                 char var8[3] = {};
                 for (int var9 = 1; var9 < 5; var9++) {
                     memcpy(var8, &var7[var9 * 2], 2);
@@ -62,13 +62,13 @@ extern "C" ARM void func_ov023_021d9a6c(char* arg0) {
                         break;
                     }
                 }
-                AppendXOffsetTag_02041acc(var0->unknown_f8_, (10 - func_020d2ff0(var7)) * 5);
-                AppendText_02042058(var0->unknown_f8_, var7);
+                AppendXOffsetTag_02041acc(var0->pTextBuffer_f8_, (10 - func_020d2ff0(var7)) * 5);
+                AppendText_02042058(var0->pTextBuffer_f8_, var7);
             }
         }
     }
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&var0->unknown_1f8_[0], 0, (int)var0->unknown_f8_, 0);
-    var0->unknown_d9c_ &= ~0x100;
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&var0->windowManagers_1f8_[0], 0, (int)var0->pTextBuffer_f8_, 0);
+    var0->flags_d9c_ &= ~0x100;
 }
 #else
 #include <globaldefs.h>

@@ -15,8 +15,8 @@ extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone
 
 extern "C" int func_02028638(void* arg0, void* arg1);
 
-struct Struct_020283fc;
-extern "C" int func_020283fc(struct Struct_020283fc* arg0, int arg1);
+struct NodeGraph_020283fc;
+extern "C" int FindNodeGraphNodeIndex_020283fc(struct NodeGraph_020283fc* graph, int nodeId);
 
 struct Struct_02076df4 {
     char unknown_0_[0x44];
@@ -39,7 +39,7 @@ extern "C" ARM unsigned short func_02079040(struct Struct_02076df4* arg0, unsign
         return 0;
     }
     var3 = func_02028638((char*)var1 + Enum_02079040_24, (char*)arg0 + 0x44);
-    var4 = func_020283fc((struct Struct_020283fc*)((char*)var1 + Enum_02079040_24), var3);
+    var4 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var1 + Enum_02079040_24), var3);
     if (var4 != -1) {
         arg0->unknown_b8_ = var4;
     }

@@ -71,7 +71,7 @@ extern char data_ov008_0218c0fc[];
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
-extern "C" void func_02072928(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3, void* arg4, unsigned char arg5);
+extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount);
 extern "C" void SetMessageString_02046574(MessageWindow_02021b84* window, int index, const void* text);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" void ClearMessageParams_02046380(MessageWindow_02021b84* window);
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
                 void* var21 = LoadFileIntoMemory(var17, g_fileScratchSpace, &var16);
                 if (var21 != NULL)
                 {
-                    func_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);
+                    LoadStringById_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);
                     var15 = var4;
                 }
                 BackgroundLoader::RemoveLockGlobal();
@@ -330,7 +330,7 @@ extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void InitMemberNoun_020e4c74(void* noun, GameObject* member);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
-extern "C" void func_02072928(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3, void* arg4, unsigned char arg5);
+extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount);
 extern "C" void SetMessageString_02046574(Struct_02046574_2* window, int index, char* text);
 extern "C" char* func_020d2f88(char* arg0, char* arg1);
 extern "C" void func_02041a5c(char* arg0, int arg1);
@@ -437,7 +437,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
                 void* var21 = ExtractFileFromGP2((const char*)(data_ov008_0218b49b), (const char*)(data_ov008_0218b4b0), (unsigned int*)(&var16));
                 if (var21 != NULL)
                 {
-                    func_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);
+                    LoadStringById_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);
                     var15 = var4;
                 }
                 BackgroundLoader::RemoveLockGlobal();

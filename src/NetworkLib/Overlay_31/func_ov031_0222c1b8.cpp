@@ -33,7 +33,7 @@ extern unsigned char data_ov031_02290c90;
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
 extern "C" int func_ov031_02222e54();
 extern "C" void RemoveTask_ov031_0223e2e0(int, void*);
-extern "C" void func_ov031_0223da58(void*);
+extern "C" void FreeOAMEntry_ov031_0223da58(void*);
 extern "C" void func_ov031_0223c760(void*);
 extern "C" void func_ov031_02235194();
 extern "C" void FreeCursorSprites_ov031_022238cc();
@@ -64,8 +64,8 @@ extern "C" ARM void func_ov031_0222c1b8() {
     RemoveTask_ov031_0223e2e0(1, gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_3c_);
     int var0 = 0;
     do {
-        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var0]) func_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var0]);
-        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var0]) func_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var0]);
+        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var0]) FreeOAMEntry_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var0]);
+        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var0]) FreeOAMEntry_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var0]);
     } while (++var0 < 5);
     func_ov031_0223c760(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_c_);
     func_ov031_02235194();

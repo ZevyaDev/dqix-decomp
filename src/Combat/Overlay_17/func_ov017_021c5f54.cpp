@@ -9,9 +9,9 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 
-struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned int unknown_4_; unsigned int unknown_8_; };
+struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short battleZoneId_2_; unsigned int unknown_4_; unsigned int unknown_8_; };
 extern "C" BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
-extern "C" int func_0207d978(BattleJoinRecord_0207d7f4* arg0, unsigned short arg1);
+extern "C" int IsBattleJoinRecordComplete_0207d978(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" int func_0207da30(unsigned char* arg0, int arg1, int arg2);
 
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
@@ -19,7 +19,7 @@ extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, 
 extern "C" void func_ov017_021c5e28(int arg0, int arg1);
 
 extern "C" void func_0207d7f4(BattleJoinRecord_0207d7f4* arg0, unsigned short arg1, int arg2, unsigned char arg3, int arg4, unsigned short arg5, int arg6);
-extern "C" void func_0207dcf0(int arg0);
+extern "C" void StartJoinedBattle_0207dcf0(int monsterId);
 
 struct Struct_ov017_021c5f54 {
     char unknown_0_[4];
@@ -42,10 +42,10 @@ extern "C" ARM void func_ov017_021c5f54(int arg0, Struct_ov017_021c5f54* arg1, i
         ((void(*)(int, unsigned short))func_ov017_021c5e28)(arg0, arg1->unknown_4_);
         return;
     }
-    if (func_0207d978(var0, arg1->unknown_4_))
+    if (IsBattleJoinRecordComplete_0207d978(var0, arg1->unknown_4_))
         return;
     if (func_0207da30((unsigned char*)var0, arg1->unknown_4_, arg0))
         return;
     func_0207d7f4(var0, arg1->unknown_4_, arg0, arg1->unknown_8_, -1, arg1->unknown_6_, 0);
-    func_0207dcf0(arg1->unknown_4_);
+    StartJoinedBattle_0207dcf0(arg1->unknown_4_);
 }

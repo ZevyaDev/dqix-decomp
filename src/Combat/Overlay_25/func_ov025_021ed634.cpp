@@ -142,7 +142,7 @@ extern "C" void func_020464e8(char*, char*);
 extern "C" void func_02047410(void*, int);
 extern "C" int func_ov025_021ed5a4(int, char*);
 extern "C" void* func_ov000_02171674(void*, int);
-extern "C" void* func_ov000_0217199c(void*, int);
+extern "C" void* GetPanelAbility_ov000_0217199c(void*, int);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" void func_020474a8(void*, int, char*, char*);
@@ -488,7 +488,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var28);
 found_entry:
             if (var73 != 0) {
                 void* var75 = func_ov000_02171674(var73, *(signed char*)(var73 + 0x20));
-                void* var76 = func_ov000_0217199c(var73, *(short*)(var73 + 0x1e));
+                void* var76 = GetPanelAbility_ov000_0217199c(var73, *(short*)(var73 + 0x1e));
                 if (*(signed char*)arg0->unknown_16c_ != 0) {
                     func_02046504(var1, arg0->unknown_16c_);
                     if (*(short*)((char*)arg0->unknown_164_ + 4) != 0)

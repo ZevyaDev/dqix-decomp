@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_020bc0a4(int arg0);
+extern "C" int CountPlayingSequences_020bc0a4(int sequenceIndex);
 struct Struct_0209c2e0_2;
 extern "C" void func_020bc180(struct Struct_0209c2e0_2* arg0, int arg1, int arg2);
 extern "C" void* func_020bc068(void* arg0, int arg1);
@@ -39,7 +39,7 @@ extern "C" ARM void func_0209c840(struct Struct_0209c840* arg0) {
     if (arg0->unknown_c9_ == 1) {
         arg0->unknown_ca_ = 0x320;
         if (arg0->unknown_b0_ == 1) {
-            int var1 = func_020bc0a4(arg0->unknown_b8_);
+            int var1 = CountPlayingSequences_020bc0a4(arg0->unknown_b8_);
             if (var1 <= 0) {
                 arg0->unknown_ca_ = 0;
             } else {
@@ -76,7 +76,7 @@ extern "C" ARM void func_0209c840(struct Struct_0209c840* arg0) {
         return;
     }
 
-    if (arg0->unknown_ce_ > -1 && func_020bc0a4(arg0->unknown_ce_) > 0) {
+    if (arg0->unknown_ce_ > -1 && CountPlayingSequences_020bc0a4(arg0->unknown_ce_) > 0) {
         return;
     }
 

@@ -35,8 +35,8 @@ extern "C" void MapVRAMBanksToSubObj(int banks);
 extern "C" void MapVRAMBanksToSubBG(int banks);
 extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
 extern "C" void WaitForVBlank_020c9820(void);
-extern "C" unsigned int func_020c8534(int arg0);
-extern "C" unsigned int func_020c8520(int arg0);
+extern "C" unsigned int GetFreeMemoryStart_020c8534(int regionIndex);
+extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
 extern "C" unsigned int func_ov016_0218fc78(void);
 extern "C" unsigned int func_ov016_0218fc84(void);
 extern "C" void func_ov016_0218fc8c(unsigned int arg0, unsigned int arg1);
@@ -91,11 +91,11 @@ struct Struct_ov016_0218d2f4_2 {
 	unsigned int unknown_14_;
 };
 
-struct Struct_021052b4 {
-	int unknown_0_;
+struct OAMEntry_021052b4 {
+	int words01_0_;
 	union {
 		int unknown_4_;
-		unsigned short unknown1_4_;
+		unsigned short word2_4_;
 	};
 };
 
@@ -141,7 +141,7 @@ extern int data_ov016_0219d0c0;
 extern SafeAllocator* data_ov016_0219d0c8;
 #endif
 extern char gMusicManager_02109bf4;
-extern Struct_021052b4 data_021052b4[];
+extern OAMEntry_021052b4 gOAMBuffer_021052b4[];
 extern char gDTCMData_027e0000;
 
 // USA: func_ov016_0218cf34
@@ -302,18 +302,18 @@ extern "C" ARM void func_ov016_0218d2f4(const char* arg0, const char* arg1, Safe
 	*(volatile unsigned int*)0x4001000 = (*(volatile unsigned int*)0x4001000 & ~0x60) | 0x20;
 
 	for (var2 = 0; var2 < 0x80; var2++) {
-		data_021052b4[var2].unknown_0_ = 0;
-		data_021052b4[var2].unknown_4_ = 0;
+		gOAMBuffer_021052b4[var2].words01_0_ = 0;
+		gOAMBuffer_021052b4[var2].unknown_4_ = 0;
 	}
 	var3 = 0;
 	for (int var6 = 0; var6 < 0xc0; var6 += 0x40) {
 		for (int var7 = 0; var7 < 0x100; var7 += 0x40, var3++) {
-			data_021052b4[var3].unknown_0_ = (var6 & 0xff) | 0xc0000c00 | ((var7 & 0x1ff) << 16);
-			data_021052b4[var3].unknown1_4_ = (var7 / 8 + (var6 / 8) * 32) | 0xf000;
+			gOAMBuffer_021052b4[var3].words01_0_ = (var6 & 0xff) | 0xc0000c00 | ((var7 & 0x1ff) << 16);
+			gOAMBuffer_021052b4[var3].word2_4_ = (var7 / 8 + (var6 / 8) * 32) | 0xf000;
 		}
 	}
-	CleanInvalidateCacheRange((const void*)(data_021052b4), 0x400);
-	LoadToSubOAM(data_021052b4, 0, 0x400);
+	CleanInvalidateCacheRange((const void*)(gOAMBuffer_021052b4), 0x400);
+	LoadToSubOAM(gOAMBuffer_021052b4, 0, 0x400);
 	ReleaseSubBGVRAMBanks();
 	ReleaseSubObjVRAMBanks();
 	MapVRAMBanksToSubObj(8);
@@ -352,18 +352,18 @@ extern "C" ARM void func_ov016_0218d2f4(const char* arg0, const char* arg1, Safe
 	var24 = 0;
 	var19 = 0;
 	var18 = 0;
-	var21 = func_020c8534(3);
-	var21 = func_020c8520(3) - var21;
+	var21 = GetFreeMemoryStart_020c8534(3);
+	var21 = GetFreeMemoryEnd_020c8520(3) - var21;
 	if (var21 >= func_ov016_0218fc78()) {
 		var21 = func_ov016_0218fc78();
 	}
-	var22 = func_020c8534(4);
-	var22 = func_020c8520(4) - var22;
+	var22 = GetFreeMemoryStart_020c8534(4);
+	var22 = GetFreeMemoryEnd_020c8520(4) - var22;
 	if (var22 >= func_ov016_0218fc84()) {
 		var22 = func_ov016_0218fc84();
 	}
-	func_ov016_0218fc8c(func_020c8534(3), var21);
-	func_ov016_0218fcac(func_020c8534(4), var22);
+	func_ov016_0218fc8c(GetFreeMemoryStart_020c8534(3), var21);
+	func_ov016_0218fcac(GetFreeMemoryStart_020c8534(4), var22);
 	NitroVM_Initialize(&var1);
 	NitroVM_Initialize(&var0);
 

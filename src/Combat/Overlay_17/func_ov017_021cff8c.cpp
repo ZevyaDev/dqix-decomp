@@ -13,62 +13,62 @@ extern "C" void* func_0202ae24(void);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
-struct Struct_ov017_021cff8c {
-    int unknown_0_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    short unknown_6_[4];
+struct HeldItemsBody_ov017_021cff8c {
+    int memberIndex_0_;
+    unsigned char startSlot_4_;
+    unsigned char count_5_;
+    short itemIds_6_[4];
 };
 
-struct Struct_ov017_021cff8c_2 {
-    unsigned char unknown_0_;
+struct HeldItemsPacket_ov017_021cff8c_2 {
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021cff8c unknown_4_;
+    struct HeldItemsBody_ov017_021cff8c body_4_;
 };
 
-// USA: func_ov017_021cff8c
-extern "C" ARM void func_ov017_021cff8c(int arg0, int arg1) {
-    void* var0 = func_0202ae24();
-    GameState* var1 = GameState::GetInstance();
-    unsigned char* var2 = (unsigned char*)GetParty_02010828(var1);
+// USA: SendPartyMemberHeldItems_ov017_021cff8c
+extern "C" ARM void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced) {
+    void* packetQueue = func_0202ae24();
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
 
-    int var3 = 0;
-    if (arg1) {
-        var3 = 1;
+    int isSendAllowed = 0;
+    if (isForced) {
+        isSendAllowed = 1;
     } else {
-        int var4;
-        for (var4 = 0; var4 < var2[0xf7c]; var4++) {
-            unsigned char* var5 = var2 + var4;
-            if (arg0 == var5[0xf78]) { var3 = 1; break; }
+        int i;
+        for (i = 0; i < party[0xf7c]; i++) {
+            unsigned char* partyEntry = party + i;
+            if (memberIndex == partyEntry[0xf78]) { isSendAllowed = 1; break; }
         }
     }
-    if (!var3) return;
+    if (!isSendAllowed) return;
 
-    GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(var1, arg0);
-    if (!var6) return;
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMemberBase) return;
 
-    int var7 = func_02053c6c((unsigned char*)var6);
-    if (!var7) return;
+    int memberData = func_02053c6c((unsigned char*)partyMemberBase);
+    if (!memberData) return;
 
-    short* var8 = (short*)(var7 + 0x454);
+    short* heldItems = (short*)(memberData + 0x454);
 
-    struct Struct_ov017_021cff8c_2 var9;
-    struct Struct_ov017_021cff8c* var10 = &var9.unknown_4_;
-    var9.unknown_0_ = 0xa8;
-    var10->unknown_0_ = arg0;
-    var10->unknown_5_ = 4;
-    var10->unknown_4_ = 0;
-    int var11;
-    for (var11 = 0; var11 < var10->unknown_5_; var11++) {
-        var10->unknown_6_[var11] = var8[var10->unknown_4_ + var11];
+    struct HeldItemsPacket_ov017_021cff8c_2 packet;
+    struct HeldItemsBody_ov017_021cff8c* body = &packet.body_4_;
+    packet.kind_0_ = 0xa8;
+    body->memberIndex_0_ = memberIndex;
+    body->count_5_ = 4;
+    body->startSlot_4_ = 0;
+    int itemIndex;
+    for (itemIndex = 0; itemIndex < body->count_5_; itemIndex++) {
+        body->itemIds_6_[itemIndex] = heldItems[body->startSlot_4_ + itemIndex];
     }
-    QueueOutgoingPacket_0205e330(var0, &var9, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 
-    unsigned char var12 = var10->unknown_5_;
-    int var13 = 0;
-    var10->unknown_4_ = var12;
-    for (; var13 < var10->unknown_5_; var13++) {
-        var10->unknown_6_[var13] = var8[var10->unknown_4_ + var13];
+    unsigned char nextStartSlot = body->count_5_;
+    int nextItemIndex = 0;
+    body->startSlot_4_ = nextStartSlot;
+    for (; nextItemIndex < body->count_5_; nextItemIndex++) {
+        body->itemIds_6_[nextItemIndex] = heldItems[body->startSlot_4_ + nextItemIndex];
     }
-    QueueOutgoingPacket_0205e330(var0, &var9, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

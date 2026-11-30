@@ -26,7 +26,7 @@ extern "C" void func_ov000_0217f5e4(struct Struct_ov000_02173954*, int);
 
 extern "C" void* func_0202ae18(void*);
 extern "C" void func_0203bd08(void*);
-extern "C" void func_ov000_0217a8f4(void*);
+extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void*);
 extern "C" void func_ov000_021750e4(void*);
 extern "C" void func_ov000_02175544(void*);
 extern "C" void func_ov000_02180bac(void*);
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov000_02173954(char* arg0) {
         ((BGLayer*)(arg0 + 0x8c4))->CleanIndexBufferCache((const void*)(0));
         return;
     }
-    func_ov000_0217a8f4(arg0);
+    PositionPanelMenuWindows_ov000_0217a8f4(arg0);
     func_ov000_021750e4(arg0);
     ((BGLayer*)((struct BGLayer_0204b010*)(arg0 + 0x8a4)))->PrepareIndexBuffer((void*)(0));
     ((BGLayer*)((struct BGLayer_0204b8d0*)(arg0 + 0x8c4)))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x19, 0xffff);

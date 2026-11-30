@@ -5,7 +5,7 @@ extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int size, int alignAndDir);
 struct Struct_ov031_022350bc_2 { unsigned short unknown_0_; unsigned short unknown_2_; };
 extern "C" void func_ov031_0223cb10(unsigned short arg0, unsigned short arg1, Struct_ov031_022350bc_2* arg2);
 
-extern "C" int func_ov031_0223be70(int, int, int);
+extern "C" int CreateSprite_ov031_0223be70(int, int, int);
 extern unsigned char data_ov031_022491f0[];
 
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_022350bc(int arg0, int arg1, unsigned short arg2,
     gScrollBar_ov031_02290cf4->unknown_19_ = (unsigned char)arg1;
     gScrollBar_ov031_02290cf4->unknown_1a_ = (unsigned char)arg4;
     func_ov031_0223cb10((unsigned short)arg2, (unsigned short)arg3, (Struct_ov031_022350bc_2*)((char*)gScrollBar_ov031_02290cf4 + 0x10));
-    gScrollBar_ov031_02290cf4->unknown_0_ = func_ov031_0223be70(0, data_ov031_022491f0[arg0], 1);
+    gScrollBar_ov031_02290cf4->unknown_0_ = CreateSprite_ov031_0223be70(0, data_ov031_022491f0[arg0], 1);
     SetSpritePosition_ov031_0223bbd8((void*)gScrollBar_ov031_02290cf4->unknown_0_, -1, arg2, arg3 + arg4);
     SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gScrollBar_ov031_02290cf4->unknown_0_, -1, 1);
     gScrollBar_ov031_02290cf4->unknown_c_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_02235234, 0, 0x80);

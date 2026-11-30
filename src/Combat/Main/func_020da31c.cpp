@@ -31,7 +31,7 @@ struct Struct_0205a180 {
 extern "C" void* GetEffectManager_02057924();
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2*);
 extern "C" void PlayEffect_02057fb4(void*, int, void*);
-extern "C" void* func_02058658(void*, int);
+extern "C" void* GetEffectSlotByObjectIndex_02058658(void*, int);
 extern "C" void func_0205a180(Struct_0205a180*);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
 extern char data_020f2884[], data_020f2887[], gSoundEffectManager_02108760[];
@@ -114,7 +114,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
         GameObject* var12 = var1->GetMaybeWanderingMonsterByIndex(arg0->unknown_8_);
         if (!var12) return;
         EffectParams_02078398_2 var13;
-        Struct_0205a180* var14 = (Struct_0205a180*)func_02058658(var0, 0xd0);
+        Struct_0205a180* var14 = (Struct_0205a180*)GetEffectSlotByObjectIndex_02058658(var0, 0xd0);
         if (var14 && var14->unknown_4_) {
             Struct_020da31c_2* var15 = var14->unknown_4_;
             Matrix4x3 var16, var17, var18, var19;
@@ -150,7 +150,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
                 arg0->unknown_11_ = 1;
                 PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 1, 0);
             } else {
-                Struct_0205a180* var20 = (Struct_0205a180*)func_02058658(var0, 0xd0);
+                Struct_0205a180* var20 = (Struct_0205a180*)GetEffectSlotByObjectIndex_02058658(var0, 0xd0);
                 if (var20) {
                     func_0205a180(var20);
                     PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 1, 0);

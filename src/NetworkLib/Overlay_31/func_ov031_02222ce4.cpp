@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
-extern "C" int func_ov031_0223be70(int arg0, int arg1, int arg2);
+extern "C" int CreateSprite_ov031_0223be70(int isSubScreen, int spriteId, int isFromFront);
 extern unsigned char data_ov031_02248940[];
 extern unsigned char data_ov031_02248924[];
 extern void* gButtonBar_ov031_02250ba8;
@@ -28,14 +28,14 @@ extern "C" ARM void func_ov031_02222ce4(int arg0) {
 		int var5 = 1;
 		do {
 			unsigned char var6 = *var4++;
-			int var7 = func_ov031_0223be70(0, var6, var5);
+			int var7 = CreateSprite_ov031_0223be70(0, var6, var5);
 			((int*)gButtonBar_ov031_02250ba8)[var3] = var7;
 			SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)((int*)gButtonBar_ov031_02250ba8)[var3], var2 + 1, var5);
 			var3++;
 		} while (var3 < var0);
 	}
 
-	int var8 = func_ov031_0223be70(0, 1, 1);
+	int var8 = CreateSprite_ov031_0223be70(0, 1, 1);
 	((int*)gButtonBar_ov031_02250ba8)[2] = var8;
 	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)((int*)gButtonBar_ov031_02250ba8)[2], var2 + 1, 1);
 

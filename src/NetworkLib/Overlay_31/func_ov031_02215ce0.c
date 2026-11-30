@@ -127,8 +127,8 @@ struct Struct_ov031_02215ce0_5 {
 };
 
 extern Struct_ov031_02215ce0_5* data_ov031_0224e5d8;
-void func_ov031_022118a8(Struct_0200f3a4_17*, const void*, unsigned long);
-void func_ov031_02211938(Struct_0200f3a4_17*, const void*, unsigned long, void*);
+void InitRC4State_ov031_022118a8(Struct_0200f3a4_17*, const void*, unsigned long);
+void ApplyRC4Keystream_ov031_02211938(Struct_0200f3a4_17*, const void*, unsigned long, void*);
 void func_020d1be4(const unsigned short*, unsigned short*, const unsigned char*, unsigned int);
 unsigned short func_020d1cc8(const unsigned short*, const unsigned char*, unsigned int);
 int func_ov031_02215ccc(int);
@@ -174,8 +174,8 @@ ARM void func_ov031_02215ce0(void* arg0) {
                             &data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_], 0x70);
                         VectorizedInvertedMemcpy(&magic, var6, 4);
                         VectorizedInvertedMemcpy(var0->unknown_10_[var1]->unknown_4_ + 2, var6 + 4, 4);
-                        func_ov031_022118a8(&data_ov031_0224e5d8->unknown_1c96_, var6, 8);
-                        func_ov031_02211938(&data_ov031_0224e5d8->unknown_1c96_,
+                        InitRC4State_ov031_022118a8(&data_ov031_0224e5d8->unknown_1c96_, var6, 8);
+                        ApplyRC4Keystream_ov031_02211938(&data_ov031_0224e5d8->unknown_1c96_,
                             &data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_], 0x70,
                             &data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_]);
                         var7 = (unsigned char*)&data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_];

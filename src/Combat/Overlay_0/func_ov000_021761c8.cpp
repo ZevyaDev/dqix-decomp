@@ -6,11 +6,11 @@ struct Struct_ov000_021761c8 {
 #else
     char unknown_0_[0xd1c];
 #endif
-    int unknown_d1c_[8];
+    int enemyTargetGroupIndices_d1c_[8];
 };
 
-// USA: func_ov000_021761c8
-extern "C" ARM int func_ov000_021761c8(char* arg0, int arg1) {
-    if (arg1 < 0 || arg1 >= 8) arg1 = 0;
-    return ((struct Struct_ov000_021761c8*)(arg0 + 0x1000))->unknown_d1c_[arg1];
+// USA: GetEnemyTargetGroupIndex_ov000_021761c8
+extern "C" ARM int GetEnemyTargetGroupIndex_ov000_021761c8(char* battleUI, int enemyTargetSlot) {
+    if (enemyTargetSlot < 0 || enemyTargetSlot >= 8) enemyTargetSlot = 0;
+    return ((struct Struct_ov000_021761c8*)(battleUI + 0x1000))->enemyTargetGroupIndices_d1c_[enemyTargetSlot];
 }

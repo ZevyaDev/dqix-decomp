@@ -14,7 +14,7 @@ struct Struct_ov000_0215bf5c_4 { unsigned short unknown_0_; char unknown_2_[9]; 
 struct Struct_ov000_0215bf5c_5 { char unknown_0_[0xe]; unsigned short unknown_e_; char unknown_10_[7]; unsigned char unknown_17_; };
 struct Struct_ov000_0215bf5c_6 { char unknown_0_[0x20]; int unknown_20_; };
 extern "C" Struct_ov000_0215bf5c_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*,int);
-extern "C" Struct_ov000_0215bf5c_3* func_ov000_0215feb4(char*,int,int);
+extern "C" Struct_ov000_0215bf5c_3* GetActorResult_ov000_0215feb4(char*,int,int);
 extern "C" void* GetNextBattleAction_ov000_0215e9d8(void*);
 extern "C" void InitBattleAction_ov000_02160030(void*);
 extern "C" void* GetNextActionActor_ov000_0215e918(void*);
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov000_0215bf5c(Struct_ov000_0215bf5c* arg0,BattleAction
         GameObject* var10=var9->GetCombatantByIndex(var8);
         if (!var10) continue;
         int var11=inline_ov000_0215bf5c_3(var1);
-        var2=func_ov000_0215feb4((char*)var1,var0,2);
+        var2=GetActorResult_ov000_0215feb4((char*)var1,var0,2);
         var3=false; var4=0;
         if (var2 && (HasActionResultFlag_ov000_0215fd90(var2,0x22) || HasActionResultFlag_ov000_0215fd90(var2,0x25))) var3=true;
         if (!var3 && !var1->unknown_29_) { var4=1;var11+=var1->unknown_2a_; }

@@ -9,7 +9,7 @@ struct Struct_ov031_0224e6a0_2 {
 	unsigned char unknown_0_[8];
 	int unknown_8_;
 };
-extern Struct_ov031_0224e6a0_2 data_ov031_0224e6a0;
+extern Struct_ov031_0224e6a0_2 gConnectionSettingsStorage_ov031_0224e6a0;
 
 struct Struct_ov031_0221b0ac {
 	unsigned char unknown_0_[0xfe];
@@ -26,7 +26,7 @@ struct Struct_ov031_0221b0ac_2 {
 extern "C" ARM int func_ov031_0221b0ac(int arg0) {
 	Struct_ov031_0221b0ac_2* var0 = (Struct_ov031_0221b0ac_2*)arg0;
 	int var1;
-	int var2 = data_ov031_0224e6a0.unknown_8_;
+	int var2 = gConnectionSettingsStorage_ov031_0224e6a0.unknown_8_;
 
 	for (var1 = 0; var1 < 4; var1++) {
 		Struct_ov031_0221b0ac* var3 = &var0->unknown_0_[var1];

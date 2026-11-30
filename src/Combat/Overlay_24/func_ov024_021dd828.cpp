@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_020883ac(unsigned char* arg0);
+extern "C" int CanBeConfused_020883ac(unsigned char* stats);
 struct Struct_ov024_021dd828;
 extern "C" int func_ov024_021e9320(struct Struct_ov024_021dd828* arg0, int arg1, int arg2);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
@@ -22,7 +22,7 @@ extern "C" ARM void* func_ov024_021dd828(struct Struct_ov024_021dd828_4* arg0, i
 	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
 	if (!var0) return 0;
 	int var1 = 0;
-	if (func_020883ac((unsigned char*)var0->currentStats_) && arg6) {
+	if (CanBeConfused_020883ac((unsigned char*)var0->currentStats_) && arg6) {
 		var1 = 1;
 	} else {
 		arg0->unknown_75_ = 0;

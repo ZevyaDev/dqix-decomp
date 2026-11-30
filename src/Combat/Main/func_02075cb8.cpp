@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void func_020d0050(int);
+extern "C" void UnlockSaveMemoryAccess_020d0050(int);
 
 
 struct Struct_02108dfc {
@@ -12,6 +12,6 @@ extern struct Struct_02108dfc data_02108dfc;
 
 // USA: func_02075cb8
 extern "C" ARM void func_02075cb8(void) {
-    func_020d0050((int)(data_02108dfc.lockOwnerID_2_));
+    UnlockSaveMemoryAccess_020d0050((int)(data_02108dfc.lockOwnerID_2_));
     data_02108dfc.unknown_0_ = 1;
 }

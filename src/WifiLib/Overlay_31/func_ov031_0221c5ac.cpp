@@ -98,7 +98,7 @@ extern "C" void func_ov031_0221d354(int arg0, void* arg1, void* arg2);
 extern "C" int func_ov031_0221e5b4(int arg0, int arg1, int arg2);
 extern "C" int func_ov031_0221e5b0(int arg0, int arg1, int arg2, void* arg3, int arg4);
 extern "C" unsigned int func_ov031_0221e5d0(unsigned int arg0);
-extern "C" unsigned short func_ov031_0221e5f8(short arg0);
+extern "C" unsigned short SwapBytes16_ov031_0221e5f8(short value);
 extern "C" int func_ov031_0221e5bc(int arg0, Struct_ov031_0221c5ac_3* arg1, int arg2);
 extern "C" int func_ov031_0221e5c8(int arg0);
 extern "C" int func_ov031_0221e4d8(void);
@@ -279,7 +279,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
     Memset_ov031_0221e52c(&var11, 0, 8);
     var11.unknown_1_ = 2;
     var11.unknown_4_ = func_ov031_0221e5d0(0xc0a80b65);
-    var11.unknown_2_ = func_ov031_0221e5f8(0x5790);
+    var11.unknown_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
     if (func_ov031_0221e5bc(data_ov031_0224b070.unknown_0_, &var11, 8) < 0) {
         arg0->unknown_116_ = 0xf;
         func_ov031_0221cfdc();
@@ -398,7 +398,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                 Memset_ov031_0221e52c(&var11, 0, 8);
                 var11.unknown_1_ = 2;
                 var11.unknown_4_ = func_ov031_0221e5d0(var15);
-                var11.unknown_2_ = func_ov031_0221e5f8(0x5790);
+                var11.unknown_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
                 if (func_ov031_0221e5bc(data_ov031_0224b070.unknown_0_, &var11, 8) < 0) {
                     arg0->unknown_116_ = 0xf;
                     func_ov031_0221cfdc();
@@ -540,7 +540,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                 Memset_ov031_0221e52c(&var11, 0, 8);
                 var11.unknown_1_ = 2;
                 var11.unknown_4_ = func_ov031_0221e5d0(var15);
-                var11.unknown_2_ = func_ov031_0221e5f8(0x5790);
+                var11.unknown_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
                 if (func_ov031_0221e5bc(data_ov031_0224b070.unknown_0_, &var11, 8) < 0) {
                     arg0->unknown_116_ = 0xf;
                     func_ov031_0221cfdc();
