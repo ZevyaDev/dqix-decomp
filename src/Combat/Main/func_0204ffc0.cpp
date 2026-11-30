@@ -3,44 +3,44 @@
 #include <std_library_functions.h>
 #include "Graphics/BGLayer.h"
 
-extern "C" int func_02050064(void* arg0);
-extern "C" void func_0204fa0c(void* arg0, short arg1, short arg2);
+extern "C" int GetTextWindowCharacterBase_02050064(void* textWindow);
+extern "C" void DrawTextWindowCursorMark_0204fa0c(void* textWindow, short x, short y);
 
-struct Struct_0204ffc0 {
+struct BGLayer_0204ffc0 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
 };
 
-struct Struct_0204ffc0_2 {
+struct TextWindow_0204ffc0_2 {
     char unknown_0_[0x4];
-    Struct_0204ffc0* unknown_4_;      // 0x4
-    void* unknown_8_;                  // 0x8
+    BGLayer_0204ffc0* pBGLayer_4_;      // 0x4
+    void* pCharacterData_8_;                  // 0x8
     char unknown_c_[0xa0-0xc];
-    int unknown_a0_;                 // 0xa0
-    int unknown_a4_;                    // 0xa4
+    int characterDataOffset_a0_;                 // 0xa0
+    int characterDataSize_a4_;                    // 0xa4
     char unknown_a8_[0xbc-0xa8];
-    short unknown_bc_;                   // 0xbc
-    short unknown_be_;                   // 0xbe
+    short cursorMarkX_bc_;                   // 0xbc
+    short cursorMarkY_be_;                   // 0xbe
     char unknown_c0_[0xc5-0xc0];
-    unsigned char unknown_c5_;        // 0xc5
+    unsigned char flags_c5_;        // 0xc5
 };
 
-// USA: func_0204ffc0
-extern "C" ARM void func_0204ffc0(Struct_0204ffc0_2* arg0, int) {
-    if (arg0->unknown_4_ == NULL || arg0->unknown_8_ == NULL)
+// USA: ShowTextWindowCursorMark_0204ffc0
+extern "C" ARM void ShowTextWindowCursorMark_0204ffc0(TextWindow_0204ffc0_2* textWindow, int) {
+    if (textWindow->pBGLayer_4_ == NULL || textWindow->pCharacterData_8_ == NULL)
         return;
-    unsigned char var0 = arg0->unknown_4_->unknown_1c_0_;
-    unsigned char var1 = arg0->unknown_4_->unknown_1c_4_;
-    int var2 = func_02050064(arg0);
-    if (!var2)
+    unsigned char isSubScreen = textWindow->pBGLayer_4_->isSubScreen_1c_0_;
+    unsigned char bgIndex = textWindow->pBGLayer_4_->bgIndex_1c_4_;
+    int characterBase = GetTextWindowCharacterBase_02050064(textWindow);
+    if (!characterBase)
         return;
-    if (var2) {
-        memcpy(arg0->unknown_8_, (void*)(var2 + arg0->unknown_a0_), arg0->unknown_a4_);
+    if (characterBase) {
+        memcpy(textWindow->pCharacterData_8_, (void*)(characterBase + textWindow->characterDataOffset_a0_), textWindow->characterDataSize_a4_);
     }
-    arg0->unknown_c5_ |= 0x40;
-    func_0204fa0c(arg0, arg0->unknown_bc_, arg0->unknown_be_);
-    void (*var3)(void*, int, unsigned int) = (void(*)(void*, int, unsigned int))((int)GetCharVRAMLoadProc(var0, var1));
-    CleanInvalidateCacheRange((const void*)(arg0->unknown_8_), arg0->unknown_a4_);
-    var3(arg0->unknown_8_, arg0->unknown_a0_, arg0->unknown_a4_);
+    textWindow->flags_c5_ |= 0x40;
+    DrawTextWindowCursorMark_0204fa0c(textWindow, textWindow->cursorMarkX_bc_, textWindow->cursorMarkY_be_);
+    void (*loadProc)(void*, int, unsigned int) = (void(*)(void*, int, unsigned int))((int)GetCharVRAMLoadProc(isSubScreen, bgIndex));
+    CleanInvalidateCacheRange((const void*)(textWindow->pCharacterData_8_), textWindow->characterDataSize_a4_);
+    loadProc(textWindow->pCharacterData_8_, textWindow->characterDataOffset_a0_, textWindow->characterDataSize_a4_);
 }

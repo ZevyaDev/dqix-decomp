@@ -31,7 +31,7 @@ struct Struct_02050100_2 {
 struct Struct_02050100_3 { int unknown_0_; signed char unknown_4_; };
 extern "C" Struct_02050100_3* FindFontGlyph_0204254c(int, int);
 extern char data_020e7bda[];
-extern "C" char* func_02050064(Struct_02050100_2*);
+extern "C" char* GetTextWindowCharacterBase_02050064(Struct_02050100_2*);
 extern "C" void func_0204f41c(Struct_02050100_2*, short, short, char*, int, int, short*, short*, int);
 extern "C" void FillTextWindowRect_0204f914(Struct_02050100_2*, int, short, short, short, short);
 extern "C" void func_0204f7e8(Struct_02050100_2*, short, short, int, unsigned char, unsigned char, short*, short*, unsigned char, unsigned char, unsigned char, unsigned char);
@@ -52,7 +52,7 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     int var1 = arg0->unknown_4_->unknown_1c_0_;
     int var2 = arg0->unknown_4_->unknown_1c_4_;
     if (arg1) {
-        char* var3 = func_02050064(arg0);
+        char* var3 = GetTextWindowCharacterBase_02050064(arg0);
         if (!var3) return;
         if (var3) memcpy(arg0->unknown_8_, var3 + arg0->unknown_a0_, arg0->unknown_a4_);
     }

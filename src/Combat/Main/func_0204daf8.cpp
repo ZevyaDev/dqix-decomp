@@ -40,7 +40,7 @@ extern "C" void DrawTextWindowFrame_0204ecb4(Struct_0204daf8* textWindow, int ti
 extern "C" int func_0204fc40(void* arg0, char** arg1, char* arg2, short* arg3, int arg4);
 extern "C" void func_0204f3bc(Struct_0204daf8* arg0, int arg1);
 extern "C" void func_0204fae8(Struct_0204daf8* arg0);
-extern "C" void func_0204fa0c(Struct_0204daf8* arg0, short arg1, short arg2);
+extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204daf8* textWindow, short x, short y);
 extern "C" void func_0204f284(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, int arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void func_0204e038(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, short arg4, short arg5, unsigned char arg6, unsigned char arg7);
 
@@ -485,7 +485,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
             short var82 = arg0->unknown_30_[var21] - 1;
             arg0->unknown_bc_ = var81;
             arg0->unknown_be_ = var82;
-            func_0204fa0c(arg0, var81, var82);
+            DrawTextWindowCursorMark_0204fa0c(arg0, var81, var82);
         }
     }
     if (var22 >= 0) {
