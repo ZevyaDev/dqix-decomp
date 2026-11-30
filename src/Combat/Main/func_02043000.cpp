@@ -13,14 +13,14 @@
 #if defined(jpn)
 #define func_02043224 func_02043998
 #endif
-extern "C" void func_0202f1dc(char*);
+extern "C" void ReleaseWindowFrame_0202f1dc(char*);
 
 extern "C" void func_02043224(void* arg0);
 extern "C" void CloseMessageWindow_02043124(void* window);
 
 // USA: DestroyMessageWindow_02043000
 extern "C" ARM void DestroyMessageWindow_02043000(char* window) {
-    func_0202f1dc((char*)(window + CONTROLLER_SUBOBJECT_OFFSET));
+    ReleaseWindowFrame_0202f1dc((char*)(window + CONTROLLER_SUBOBJECT_OFFSET));
     func_02043224(window);
     MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)window;
     func_02043040(messageWindow);

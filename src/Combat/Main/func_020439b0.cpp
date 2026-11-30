@@ -7,7 +7,7 @@
 #define REG_DISPLAY_020439b0 (*(volatile unsigned int*)0x04000000)
 
 extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
-extern "C" void func_02044c74(void* arg0, void* arg1);
+extern "C" void InitMessageTextWindow_02044c74(void* messageWindow, void* textWindow);
 extern "C" void func_02066cf0(void* arg0, int arg1);
 #if defined(jpn)
 #define func_02044074 func_0204483c
@@ -92,7 +92,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
 
     if (messageWindow->unknown_19cc_ != 0) {
         func_0206b804(window, &offsetX, &offsetY);
-        func_02044c74(window, (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)));
+        InitMessageTextWindow_02044c74(window, (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)));
 
         TextWindow_020439b0_6* textWindow = (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52));
         int characterData = textWindow->pCharacterData_8_;
