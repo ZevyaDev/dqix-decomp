@@ -23,7 +23,7 @@ struct Struct_ov000_02162aac {
     unsigned short unknown_8_;
 };
 
-extern "C" int func_ov000_021761ec(char* arg0, int arg1);
+extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
 extern "C" void func_ov000_02174428(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
 
 // USA: func_ov000_02162aac
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov000_02162aac(void* arg0, int arg1, struct Struct_ov00
     int var3 = -1;
     int var4 = 0;
     while (var4 < 12) {
-        int var5 = func_ov000_021761ec((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, var4);
+        int var5 = GetEnemyTargetCombatantIndex_ov000_021761ec((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, var4);
         if (arg2->unknown_3_ == var5) {
             var3 = var4;
             break;

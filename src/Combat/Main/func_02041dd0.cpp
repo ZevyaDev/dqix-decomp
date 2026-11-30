@@ -12,24 +12,24 @@ extern char data_020eff57;
 extern char data_020eff61;
 extern char data_020eff6b;
 
-// USA: func_02041dd0
-extern "C" ARM int func_02041dd0(char* arg0, int arg1) {
-    char* var0 = arg0 + func_020d2ff0(arg0);
-    switch (arg1) {
+// USA: AppendHPColorTag_02041dd0
+extern "C" ARM int AppendHPColorTag_02041dd0(char* buffer, int hpLevel) {
+    char* end = buffer + func_020d2ff0(buffer);
+    switch (hpLevel) {
         case 0:
-            var0 += sprintf(var0, &data_020eff4d);
+            end += sprintf(end, &data_020eff4d);
             break;
         case 5:
-            var0 += sprintf(var0, &data_020eff57);
+            end += sprintf(end, &data_020eff57);
             break;
         case 4:
-            var0 += sprintf(var0, &data_020eff61);
+            end += sprintf(end, &data_020eff61);
             break;
         case 6:
-            var0 += sprintf(var0, &data_020eff6b);
+            end += sprintf(end, &data_020eff6b);
             break;
         default:
             break;
     }
-    return var0 - arg0;
+    return end - buffer;
 }

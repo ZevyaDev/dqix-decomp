@@ -120,7 +120,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* func_020d6c00(void);
 extern "C" void func_02019568(void* arg0, int arg1);
-extern "C" Object3D* func_ov017_021bdbc0(unsigned char* arg0);
+extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc* subScreenDisplay, int isHeld);
@@ -288,7 +288,7 @@ extern "C" ARM int func_ov001_021552a8(Struct_ov001_021552a8* arg0) {
     int var24;
     BMDJStruct_02013454* var25;
     Struct_ov001_021552a8_2* var26 = func_0205ec34();
-    var25 = func_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
+    var25 = GetBMDJStructByIndex_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
     var24 = var25->unknown_4_.entryCount_10_;
     if (var25 != NULL) {
         memset(var26->unknown_45b_, 0, sizeof(var26->unknown_45b_));
@@ -313,7 +313,7 @@ extern "C" ARM int func_ov001_021552a8(Struct_ov001_021552a8* arg0) {
     }
     *((char*)func_0205ec34() + 0x490) = -1;
     if (var29.unknown_7_ != 0) {
-        Object3D* var33 = func_ov017_021bdbc0((unsigned char*)var31);
+        Object3D* var33 = GetWingsObject_ov017_021bdbc0((unsigned char*)var31);
         if (var33 != NULL) {
             var33->MakeHidden();
         }

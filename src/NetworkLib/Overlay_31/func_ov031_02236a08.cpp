@@ -4,7 +4,7 @@ struct OAMAllocation_ov031_02222f44_2;
 extern "C" void GetSpritePosition_ov031_0223bd28(OAMAllocation_ov031_02222f44_2* sprite, int entryIndex, unsigned int* outX, unsigned int* outY);
 
 struct Struct_ov031_0224926a { unsigned short unknown_0_; unsigned short unknown_2_; };
-extern Struct_ov031_0224926a data_ov031_0224926a[];
+extern Struct_ov031_0224926a gStepIndicatorPositions_ov031_0224926a[];
 
 struct Struct_ov031_02236a08 { void* unknown_0_[5]; int unknown_14_; };
 struct Struct_ov031_02290d04_2 { char unknown_0_[4]; Struct_ov031_02236a08* unknown_4_; };
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_02236a08(void* arg0) {
     if (var0 < 0x20 || var0 > 0x100) {
         int var2 = 0;
         do {
-            Struct_ov031_0224926a* var3 = &data_ov031_0224926a[var2];
+            Struct_ov031_0224926a* var3 = &gStepIndicatorPositions_ov031_0224926a[var2];
             void* var4 = gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2];
             unsigned short var5 = var3->unknown_2_;
             SetSpritePosition_ov031_0223bbd8(var4, -1, var0, var5);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_02236a08(void* arg0) {
     var0 = 0x20;
     int var6 = 0;
     do {
-        Struct_ov031_0224926a* var7 = &data_ov031_0224926a[var6];
+        Struct_ov031_0224926a* var7 = &gStepIndicatorPositions_ov031_0224926a[var6];
         void* var8 = gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var6];
         unsigned short var9 = var7->unknown_2_;
         SetSpritePosition_ov031_0223bbd8(var8, -1, var0, var9);

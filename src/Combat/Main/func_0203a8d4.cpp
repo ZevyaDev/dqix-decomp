@@ -3,13 +3,13 @@
 struct BattleNumberPopups_0203a54c;
 
 extern "C" void ReleaseBattleNumberPopupSprites_0203a54c(struct BattleNumberPopups_0203a54c* popups);
-extern "C" void* func_0201c108(void* arg0);
+extern "C" void* DestroySPRSprite_0201c108(void* element);
 extern "C" void func_0200ef44(void* arg0, int arg1, int arg2, void* (*arg3)(void*));
 
 // USA: func_0203a8d4
 extern "C" ARM struct BattleNumberPopups_0203a54c* func_0203a8d4(struct BattleNumberPopups_0203a54c* arg0) {
     ReleaseBattleNumberPopupSprites_0203a54c(arg0);
-    func_0200ef44((char*)arg0 + 0x2a8, 5, 0x88, func_0201c108);
-    func_0200ef44(arg0, 5, 0x88, func_0201c108);
+    func_0200ef44((char*)arg0 + 0x2a8, 5, 0x88, DestroySPRSprite_0201c108);
+    func_0200ef44(arg0, 5, 0x88, DestroySPRSprite_0201c108);
     return arg0;
 }

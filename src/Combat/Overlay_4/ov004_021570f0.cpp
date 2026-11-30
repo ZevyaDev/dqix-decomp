@@ -62,8 +62,8 @@ extern "C" int func_ov024_021f6f10(void*);
 #else
 extern "C" int func_ov024_021f6f10(void*);
 #endif
-struct Struct_ov004_02153978;
-extern "C" unsigned int func_ov023_021f6f08(struct Struct_ov004_02153978* arg0);
+struct MenuObject_ov004_02153978;
+extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(struct MenuObject_ov004_02153978* object);
 extern "C" signed char func_ov004_021570f0(int arg0);
 
 // USA: func_ov004_02157128
@@ -78,7 +78,7 @@ extern "C" ARM signed char func_ov004_02157128(void* arg0) {
     }
 
     int var1 = 0;
-    unsigned int var2 = func_ov023_021f6f08((struct Struct_ov004_02153978*)var0);
+    unsigned int var2 = GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)var0);
     switch (var2) {
         case 0x322: var1 = 0; break;
         case 0x323: var1 = 1; break;
@@ -3870,12 +3870,12 @@ extern "C" ARM int func_ov004_0215c30c(void* arg0) {
     return var8;
 }
 
-struct Struct_0204719c;
+struct SPRSpriteNames_0204719c;
 extern int data_ov023_021fe3e4;
 
 // USA: func_ov004_0215c448
 extern "C" ARM void* func_ov004_0215c448(void* arg0) {
-    Struct_0204719c* var0 = (Struct_0204719c*)((char*)arg0 + 0x34);
+    SPRSpriteNames_0204719c* var0 = (SPRSpriteNames_0204719c*)((char*)arg0 + 0x34);
     void* var1 = (char*)arg0 + 0x20;
     *(void**)arg0 = &data_ov023_021fe3e4;
     ((SPRSprite::Names*)(var0))->Reset();
@@ -3888,7 +3888,7 @@ struct Struct_02012fa4;
 // USA: func_ov004_0215c474
 extern "C" ARM void* func_ov004_0215c474(void* arg0) {
     ((SPRSprite*)((struct Struct_02012fa4*)((int)arg0 + 0x20)))->Release();
-    ((SPRSprite::Names*)((struct Struct_0204719c*)((int)arg0 + 0x34)))->Reset();
+    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((int)arg0 + 0x34)))->Reset();
     return arg0;
 }
 

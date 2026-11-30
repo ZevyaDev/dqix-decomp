@@ -178,7 +178,7 @@ func_ov031_02207108 kind:function(arm,size=0x18) addr:0x022078e8
 func_ov031_02207120 kind:function(arm,size=0x1c) addr:0x02207900
 func_ov031_0220713c kind:function(arm,size=0x2c) addr:0x0220791c
 func_ov031_02207168 kind:function(arm,size=0x18) addr:0x02207948
-func_ov031_02207180 kind:function(arm,size=0x34) addr:0x02207960
+IsSocketInvalid_ov031_02207180 kind:function(arm,size=0x34) addr:0x02207960
 func_ov031_022071b4 kind:function(arm,size=0x24) addr:0x02207994
 func_ov031_022071d8 kind:function(arm,size=0x2c) addr:0x022079b8
 func_ov031_02207204 kind:function(arm,size=0x2c) addr:0x022079e4
@@ -276,7 +276,7 @@ func_ov031_0220b18c kind:function(arm,size=0x44) addr:0x0220b96c
 func_ov031_0220b1d0 kind:function(arm,size=0x48) addr:0x0220b9b0
 func_ov031_0220b218 kind:function(arm,size=0x688) addr:0x0220b9f8
 func_ov031_0220b8a0 kind:function(arm,size=0x54) addr:0x0220c080
-func_ov031_0220b8f4 kind:function(arm,size=0xb8) addr:0x0220c0d4
+UpdateSHA1Hash_ov031_0220b8f4 kind:function(arm,size=0xb8) addr:0x0220c0d4
 func_ov031_0220b9ac kind:function(arm,size=0x68) addr:0x0220c18c
 func_ov031_0220ba14 kind:function(arm,size=0x30) addr:0x0220c1f4
 func_ov031_0220ba44 kind:function(arm,size=0x74) addr:0x0220c224
@@ -314,7 +314,7 @@ func_ov031_0220cf6c kind:function(arm,size=0xa4) addr:0x0220d74c
 func_ov031_0220d010 kind:function(arm,size=0x204) addr:0x0220d7f0
 func_ov031_0220d214 kind:function(arm,size=0x11c) addr:0x0220d9f4
 func_ov031_0220d330 kind:function(arm,size=0x210) addr:0x0220db10
-func_ov031_0220d540 kind:function(arm,size=0x30) addr:0x0220dd20
+GetAccessPointConnectionState_ov031_0220d540 kind:function(arm,size=0x30) addr:0x0220dd20
 func_ov031_0220d570 kind:function(arm,size=0x9c) addr:0x0220dd50
 GetAccessPointConnection_ov031_0220d60c kind:function(arm,size=0x10) addr:0x0220ddec
 func_ov031_0220d61c kind:function(arm,size=0x120) addr:0x0220ddfc
@@ -504,7 +504,7 @@ func_ov031_02213270 kind:function(arm,size=0x64) addr:0x02213a50
 func_ov031_022132d4 kind:function(arm,size=0x124) addr:0x02213ab4
 GetWifiConnectionBuffer_ov031_022133f8 kind:function(arm,size=0x58) addr:0x02213bd8
 func_ov031_02213450 kind:function(arm,size=0x60) addr:0x02213c30
-func_ov031_022134b0 kind:function(arm,size=0x1c) addr:0x02213c90
+GetWifiConnectionStep_ov031_022134b0 kind:function(arm,size=0x1c) addr:0x02213c90
 func_ov031_022134cc kind:function(arm,size=0x24) addr:0x02213cac
 func_ov031_022134f0 kind:function(arm,size=0x14) addr:0x02213cd0
 func_ov031_02213504 kind:function(arm,size=0xa8) addr:0x02213ce4
@@ -745,7 +745,7 @@ func_ov031_0221e480 kind:function(thumb,size=0x58) addr:0x0221ec60
 func_ov031_0221e4d8 kind:function(thumb,size=0x22) addr:0x0221ecb8
 func_ov031_0221e4fc kind:function(thumb,size=0x20) addr:0x0221ecdc
 Memcpy_ov031_0221e51c kind:function(thumb,size=0x10) addr:0x0221ecfc
-func_ov031_0221e52c kind:function(thumb,size=0xc) addr:0x0221ed0c
+Memset_ov031_0221e52c kind:function(thumb,size=0xc) addr:0x0221ed0c
 func_ov031_0221e538 kind:function(thumb,size=0x12) addr:0x0221ed18
 func_ov031_0221e54c kind:function(thumb,size=0x54) addr:0x0221ed2c
 func_ov031_0221e5a0 kind:function(thumb,size=0x10) addr:0x0221ed80
@@ -869,7 +869,7 @@ func_ov031_02223268 kind:function(arm,size=0xf0) addr:0x02223a48
 func_ov031_02223358 kind:function(arm,size=0x14) addr:0x02223b38
 ShowSubScreenMessage_ov031_0222336c kind:function(arm,size=0xd4) addr:0x02223b4c
 CloseSubScreenMessage_ov031_02223440 kind:function(arm,size=0x38) addr:0x02223c20
-func_ov031_02223478 kind:function(arm,size=0x60) addr:0x02223c58
+GetLocalizedPath_ov031_02223478 kind:function(arm,size=0x60) addr:0x02223c58
 LoadFileToVRAM_ov031_022234d8 kind:function(arm,size=0x40) addr:0x02223cb8
 ShowStepIndicator_ov031_02223518 kind:function(arm,size=0x50) addr:0x02223cf8
 CreateButtonBarIfEnabled_ov031_02223568 kind:function(arm,size=0x38) addr:0x02223d48
@@ -879,12 +879,12 @@ func_ov031_022236d0 kind:function(arm,size=0x18) addr:0x02223eb0
 func_ov031_022236e8 kind:function(arm,size=0x20) addr:0x02223ec8
 func_ov031_02223708 kind:function(arm,size=0x18) addr:0x02223ee8
 func_ov031_02223720 kind:function(arm,size=0xbc) addr:0x02223f00
-func_ov031_022237dc kind:function(arm,size=0xf0) addr:0x02223fbc
+ShowCornerCursor_ov031_022237dc kind:function(arm,size=0xf0) addr:0x02223fbc
 FreeCursorSprites_ov031_022238cc kind:function(arm,size=0x40) addr:0x022240ac
 func_ov031_0222390c kind:function(arm,size=0x78) addr:0x022240ec
 func_ov031_02223984 kind:function(arm,size=0x14) addr:0x02224164
 ShowPageTitle_ov031_02223998 kind:function(arm,size=0x5c) addr:0x02224178
-func_ov031_022239f4 kind:function(arm,size=0x18) addr:0x022241d4
+ShowConnectionSetupTitle_ov031_022239f4 kind:function(arm,size=0x18) addr:0x022241d4
 func_ov031_02223a0c kind:function(arm,size=0x18) addr:0x022241ec
 func_ov031_02223a24 kind:function(arm,size=0x40) addr:0x02224204
 func_ov031_02223a64 kind:function(arm,size=0xb8) addr:0x02224244
@@ -938,7 +938,7 @@ func_ov031_02226108 kind:function(arm,size=0x1d0) addr:0x022268e8
 func_ov031_022262d8 kind:function(arm,size=0x1f0) addr:0x02226ab8
 func_ov031_022264c8 kind:function(arm,size=0x4c) addr:0x02226ca8
 func_ov031_02226514 kind:function(arm,size=0x19c) addr:0x02226cf4
-func_ov031_022266b0 kind:function(arm,size=0x260) addr:0x02226e90
+SetNumericKeypadRowY_ov031_022266b0 kind:function(arm,size=0x260) addr:0x02226e90
 func_ov031_02226910 kind:function(arm,size=0xc8) addr:0x022270f0
 func_ov031_022269d8 kind:function(arm,size=0x8c) addr:0x022271b8
 func_ov031_02226a64 kind:function(arm,size=0xac) addr:0x02227244
@@ -1696,7 +1696,7 @@ func_ov031_0223b744 kind:function(arm,size=0x58) addr:0x0223bf24
 func_ov031_0223b79c kind:function(arm,size=0xd4) addr:0x0223bf7c
 func_ov031_0223b870 kind:function(arm,size=0x54) addr:0x0223c050
 func_ov031_0223b8c4 kind:function(arm,size=0x15c) addr:0x0223c0a4
-func_ov031_0223ba20 kind:function(arm,size=0x80) addr:0x0223c200
+FreeSprite_ov031_0223ba20 kind:function(arm,size=0x80) addr:0x0223c200
 GetSpriteOAMEntry_ov031_0223baa0 kind:function(arm,size=0xc) addr:0x0223c280
 func_ov031_0223baac kind:function(arm,size=0x8) addr:0x0223c28c
 func_ov031_0223bab4 kind:function(arm,size=0xa4) addr:0x0223c294
@@ -1725,17 +1725,17 @@ func_ov031_0223c308 kind:function(arm,size=0x104) addr:0x0223cae8
 func_ov031_0223c40c kind:function(arm,size=0x4c) addr:0x0223cbec
 func_ov031_0223c458 kind:function(arm,size=0xdc) addr:0x0223cc38
 func_ov031_0223c534 kind:function(arm,size=0x2c) addr:0x0223cd14
-func_ov031_0223c560 kind:function(arm,size=0x178) addr:0x0223cd40
+OpenScreenTextLayer_ov031_0223c560 kind:function(arm,size=0x178) addr:0x0223cd40
 func_ov031_0223c6d8 kind:function(arm,size=0x88) addr:0x0223ceb8
 func_ov031_0223c760 kind:function(arm,size=0x64) addr:0x0223cf40
 CloseScreenTextLayer_ov031_0223c7c4 kind:function(arm,size=0x24) addr:0x0223cfa4
 func_ov031_0223c7e8 kind:function(arm,size=0xb0) addr:0x0223cfc8
 func_ov031_0223c898 kind:function(arm,size=0x3c) addr:0x0223d078
 func_ov031_0223c8d4 kind:function(arm,size=0xac) addr:0x0223d0b4
-func_ov031_0223c980 kind:function(arm,size=0xc0) addr:0x0223d160
+DrawTextInBox_ov031_0223c980 kind:function(arm,size=0xc0) addr:0x0223d160
 func_ov031_0223ca40 kind:function(arm,size=0x14) addr:0x0223d220
 func_ov031_0223ca54 kind:function(arm,size=0x98) addr:0x0223d234
-func_ov031_0223caec kind:function(arm,size=0x24) addr:0x0223d2cc
+MarkTextLayerForUpload_ov031_0223caec kind:function(arm,size=0x24) addr:0x0223d2cc
 func_ov031_0223cb10 kind:function(arm,size=0xc) addr:0x0223d2f0
 func_ov031_0223cb1c kind:function(arm,size=0x18) addr:0x0223d2fc
 func_ov031_0223cb34 kind:function(arm,size=0x34) addr:0x0223d314
@@ -1796,7 +1796,7 @@ AddTask_ov031_0223e218 kind:function(arm,size=0x14) addr:0x0223e9f8
 func_ov031_0223e22c kind:function(arm,size=0x8c) addr:0x0223ea0c
 SetTaskCallback_ov031_0223e2b8 kind:function(arm,size=0x8) addr:0x0223ea98
 QueueTaskRemoval_ov031_0223e2c0 kind:function(arm,size=0x20) addr:0x0223eaa0
-func_ov031_0223e2e0 kind:function(arm,size=0xc) addr:0x0223eac0
+RemoveTask_ov031_0223e2e0 kind:function(arm,size=0xc) addr:0x0223eac0
 func_ov031_0223e2ec kind:function(arm,size=0x44) addr:0x0223eacc
 func_ov031_0223e330 kind:function(arm,size=0x18) addr:0x0223eb10
 func_ov031_0223e348 kind:function(arm,size=0x44) addr:0x0223eb28
@@ -2126,7 +2126,7 @@ data_ov031_02249204 kind:data(any) addr:0x02249df8
 data_ov031_02249248 kind:data(any) addr:0x02249e3c
 data_ov031_0224924c kind:data(any) addr:0x02249e40
 data_ov031_0224925b kind:data(any) addr:0x02249e4f
-data_ov031_0224926a kind:data(any) addr:0x02249e5e
+gStepIndicatorPositions_ov031_0224926a kind:data(any) addr:0x02249e5e
 data_ov031_02249280 kind:data(any) addr:0x02249e74
 data_ov031_02249288 kind:data(any) addr:0x02249e7c
 data_ov031_02249294 kind:data(any) addr:0x02249e88
@@ -2152,7 +2152,7 @@ data_ov031_022493a0 kind:data(any) addr:0x02249f94
 data_ov031_022493ac kind:data(any) addr:0x02249fa0
 data_ov031_022493b0 kind:data(any) addr:0x02249fa4
 data_ov031_022493b2 kind:data(any) addr:0x02249fa6
-data_ov031_022493b8 kind:data(any) addr:0x02249fac
+gFullScreenTouchRect_ov031_022493b8 kind:data(any) addr:0x02249fac
 data_ov031_022493c0 kind:data(any) addr:0x02249fb4
 data_ov031_022493c4 kind:data(any) addr:0x02249fb8
 data_ov031_02249408 kind:data(any) addr:0x02249ffc
@@ -2687,7 +2687,7 @@ data_ov031_0224c981 kind:bss addr:0x0224d581 local
 data_ov031_0224c982 kind:bss addr:0x0224d582 local
 pingseq$96 kind:bss(size=0x2) addr:0x0224d584 local
 data_ov031_0224c986 kind:bss(size=0x2) addr:0x0224d586 local
-data_ov031_0224c994 kind:bss addr:0x0224d594
+gIPStackAllocateFunction_ov031_0224c994 kind:bss addr:0x0224d594
 data_ov031_0224c99c kind:bss addr:0x0224d59c
 data_ov031_0224c9ac kind:bss addr:0x0224d5ac
 gIPStackFreeFunction_ov031_0224c9c0 kind:bss addr:0x0224d5c0
@@ -2700,7 +2700,7 @@ data_ov031_0224cac4 kind:bss addr:0x0224d6c4
 data_ov031_0224cb28 kind:bss addr:0x0224d728
 data_ov031_0224cbe8 kind:bss addr:0x0224d7e8
 data_ov031_0224cca8 kind:bss addr:0x0224d8a8
-data_ov031_0224ce68 kind:bss addr:0x0224da68
+gMACAddress_ov031_0224ce68 kind:bss addr:0x0224da68
 data_ov031_0224ce92 kind:bss addr:0x0224da92
 data_ov031_0224ceac kind:bss addr:0x0224daac
 data_ov031_0224ced6 kind:bss addr:0x0224dad6
@@ -2842,7 +2842,7 @@ data_ov031_02290c70 kind:bss addr:0x02291870
 data_ov031_02290c74 kind:bss addr:0x02291874
 data_ov031_02290c78 kind:bss addr:0x02291878
 data_ov031_02290c7c kind:bss addr:0x0229187c
-data_ov031_02290c80 kind:bss addr:0x02291880
+gAOSSPage_ov031_02290c80 kind:bss addr:0x02291880
 data_ov031_02290c88 kind:bss addr:0x02291888
 gAccessPointListPage_ov031_02290c8c kind:bss addr:0x0229188c
 data_ov031_02290c90 kind:bss addr:0x02291890

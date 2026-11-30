@@ -25,7 +25,7 @@ struct Struct_ov017_021b04e0 {
 
 extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
 extern "C" void* func_ov017_021b0fe0(int arg0, int arg1);
-extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, int arg2, int arg3);
+extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, int isForStoredRecords, int arg3);
 extern "C" void func_ov017_021d1014(int arg0, int arg1, int arg2);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* func_0202ae24(void);

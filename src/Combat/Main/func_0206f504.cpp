@@ -5,7 +5,7 @@
 #endif
 extern char data_02108d18;
 
-// USA: func_0206f504
-extern "C" ARM void* func_0206f504(void) {
+// USA: GetFacilityTags_0206f504
+extern "C" ARM void* GetFacilityTags_0206f504(void) {
     return &data_02108d18;
 }

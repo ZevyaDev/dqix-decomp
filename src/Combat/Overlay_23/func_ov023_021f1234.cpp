@@ -153,7 +153,7 @@ extern "C" void func_020de868(void* arg0);
 extern "C" void func_ov013_02186e74(Struct_ov002_021682c0* arg0, SafeAllocator* arg1);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 
 extern "C" {
 void* func_0205ec34();
@@ -167,7 +167,7 @@ void StartMessage_0204500c(Struct_ov023_021f1234_4* window, const char* text, in
 #if defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021f1234_4*,const char*,int);
 #endif
-int func_ov023_021f4fc8();
+int IsMessageDismissed_ov023_021f4fc8();
 void func_ov013_02186eec(Struct_ov023_021f1234* arg0, int arg1);
 void func_ov013_02184b4c(Struct_ov023_021f1234_5* arg0, void* arg1);
 int func_ov013_021870f0(Struct_ov023_021f1234* arg0);
@@ -248,7 +248,7 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
         {
             if (var5->unknown_9a0_ == 3)
                 var5->unknown_19af_ = 0;
-            if (func_ov023_021f4fc8())
+            if (IsMessageDismissed_ov023_021f4fc8())
             {
                 ResetMessageWindow_02043204((char*)var5);
                 SetMainBrightness(var2, -0x10, 0x10);
@@ -352,7 +352,7 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
                 if (var1->unknown_e2_ != 0)
                 {
                     arg0->unknown_5574_ = NULL;
-                    func_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
+                    ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
                     var1->unknown_e3_ = 0;
                     func_ov017_021cd0d8(var6, var1->unknown_74_, var1->unknown_e2_);
                     return 9;
@@ -372,7 +372,7 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
             if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()))
             {
                 arg0->unknown_5574_ = NULL;
-                func_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
+                ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
                 return 7;
             }
         }

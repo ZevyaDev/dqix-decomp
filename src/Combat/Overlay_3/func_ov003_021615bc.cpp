@@ -41,7 +41,7 @@ extern "C" void func_ov003_021602bc(void* arg0);
 extern "C" void func_ov003_021672e4(void* arg0, int arg1, int arg2);
 struct Struct_0205563c;
 extern "C" void func_0205563c(Struct_0205563c*);
-extern "C" void func_02032e58(void* arg0);
+extern "C" void InitGameObject_02032e58(void* object);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void* menuLayout);
 extern "C" void func_02081224(void* arg0, int arg1);
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov003_021615bc(Struct_ov003_021615bc_3* arg0) {
         func_ov003_021602bc(arg0);
         func_ov003_021672e4(arg0->unknown_318_, 0, -1);
         func_0205563c((Struct_0205563c*)arg0->unknown_31c_);
-        func_02032e58(arg0->unknown_320_);
+        InitGameObject_02032e58(arg0->unknown_320_);
         ResetMenuLayout_0207f84c(arg0->unknown_324_);
         for (int var5 = 0; var5 < 3; var5++) {
             ((BGLayer*)((BGLayer_02020cb8*)(arg0->unknown_328_ + var5)))->Reset();

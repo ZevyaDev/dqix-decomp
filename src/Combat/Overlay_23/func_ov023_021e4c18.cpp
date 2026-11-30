@@ -3,7 +3,7 @@
 #include "Input/Input.h"
 #include "Graphics/BGLayer.h"
 
-extern "C" int func_ov023_021e29d0(char* arg0);
+extern "C" int FindTouchedLayoutGroup_ov023_021e29d0(char* layout);
 extern "C" void func_ov023_021e2ce8(int arg0, void* arg1);
 struct BGLayer_0204af14;
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
@@ -11,7 +11,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void func_ov005_021551d4(void* arg0);
-extern "C" void func_ov005_021551fc(char* arg0, int arg1, int arg2);
+extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char* equipMenuUI, int memberIndex, int isRestart);
 typedef void (*Type_ov023_021e4c18)(char*, int, int);
 
 struct Struct_ov023_021e4c18 {
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov023_021e4c18(struct Struct_ov023_021e4c18* arg0) {
 
     int var4 = 0;
     if (g_touchInput.pressed_ != 0) {
-        if (func_ov023_021e29d0((char*)arg0 + 0xd4) == 0x21) var4 = 1;
+        if (FindTouchedLayoutGroup_ov023_021e29d0((char*)arg0 + 0xd4) == 0x21) var4 = 1;
     }
     if (!var4) {
         if (g_keyManager.TestKeysPressed(0x800) != 0) var4 = 1;
@@ -118,6 +118,6 @@ extern "C" ARM void func_ov023_021e4c18(struct Struct_ov023_021e4c18* arg0) {
 
         func_ov005_021551d4(arg0->unknown_0_);
         *(int*)((char*)arg0->unknown_0_ + Enum_ov023_021e4c18_15820) |= 0x200;
-        ((Type_ov023_021e4c18)(void*)&func_ov005_021551fc)((char*)arg0->unknown_0_, arg0->unknown_4fc_, 1);
+        ((Type_ov023_021e4c18)(void*)&ShowSelectedEquipItemInfo_ov005_021551fc)((char*)arg0->unknown_0_, arg0->unknown_4fc_, 1);
     }
 }

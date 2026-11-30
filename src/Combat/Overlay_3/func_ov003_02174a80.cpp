@@ -110,7 +110,7 @@ struct Struct_02072488;
 extern "C" void func_02072488(Struct_02072488*);
 struct Struct_02013fb4;
 extern "C" void func_0207249c(int, int, Struct_02013fb4*, int);
-extern "C" void* func_0206f504(void);
+extern "C" void* GetFacilityTags_0206f504(void);
 struct Struct_0206f7f4;
 extern "C" short func_0206f7f4(Struct_0206f7f4*, int);
 struct Struct_020725d8;
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov003_02174a80(Struct_ov003_02174a80_5* arg0) {
             var12->unknown_0_[1].Reset();
             func_02072488((Struct_02072488*)&var9);
             func_0207249c((int)&var9, (int)&var12->unknown_0_[1], (Struct_02013fb4*)((int)var7), var8);
-            arg0->unknown_1034_ = func_0206f7f4((Struct_0206f7f4*)func_0206f504(), 0);
+            arg0->unknown_1034_ = func_0206f7f4((Struct_0206f7f4*)GetFacilityTags_0206f504(), 0);
             Struct_ov003_02174a80_4* var13 = func_020725d8((Struct_020725d8*)&var9, arg0->unknown_1034_);
             func_ov003_02174408((Struct_ov003_02174114_4*)&arg0->unknown_834_);
             arg0->unknown_834_ = 0x63;

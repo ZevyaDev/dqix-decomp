@@ -88,7 +88,7 @@ extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" void ReleaseWirelessLock_020e3428(void *, int);
 struct WirelessLock_0208ab34_2;
 extern "C" void func_020e3468(WirelessLock_0208ab34_2*, int);
-extern "C" void func_ov017_021a2fa0(void *);
+extern "C" void ReloadFieldObjects_ov017_021a2fa0(void *);
 extern "C" void GetZone3D_02012fe4();
 extern "C" void func_ov017_0219bd1c(int, int, int, int);
 extern "C" void func_ov017_021921fc(void *, int, int);
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov003_0215d4fc(Struct_ov003_02154af4_3 *arg0) {
     }
     if (var7 == 5) {
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() <= 0) {
-            func_ov017_021a2fa0((void *) GetGameResources());
+            ReloadFieldObjects_ov017_021a2fa0((void *) GetGameResources());
             GetZone3D_02012fe4();
             func_ov017_0219bd1c(1, 0, 0, 0);
             func_ov017_021921fc((char *) var5 + 0x44, *(short *) ((char *) var5 + 0xae), 1);

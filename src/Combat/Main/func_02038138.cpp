@@ -53,7 +53,7 @@ struct Struct_02038138_4 {
 };
 
 extern "C" char* GetZone3D_02012fe4();
-extern "C" struct Struct_02038138_3* func_ov017_0218d268(void*);
+extern "C" struct Struct_02038138_3* GetArrowSprites_ov017_0218d268(void*);
 extern "C" void SetMotion_02033b88(struct Struct_02010604*, int);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68*, int);
 extern "C" void SetMotionKeepingAnimation_02033b58(struct Struct_02033b58*, unsigned char);
@@ -104,7 +104,7 @@ extern "C" ARM void func_02038138(struct Struct_02038138_4* arg0) {
         var3 = 1;
     }
 
-    struct Struct_02038138_3* var4 = func_ov017_0218d268(var2);
+    struct Struct_02038138_3* var4 = GetArrowSprites_ov017_0218d268(var2);
     if (g_touchInput.timeHeld_ >= 5 && var4->unknown_225_ != 0 && var4->unknown_224_ != 0) {
         var3 = 2;
         int var5;

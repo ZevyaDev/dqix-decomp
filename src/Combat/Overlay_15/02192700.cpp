@@ -134,7 +134,7 @@ struct Struct_02029634_3;
 extern "C" void func_0202a91c(Struct_02029634_3*);
 extern "C" void func_02029568(struct Struct_ov015_02192700_2* arg0);
 extern "C" void func_020294cc(void* arg0, const char* arg1);
-extern "C" void func_0202949c(char*);
+extern "C" void InitTextMenuEntry_0202949c(char*);
 struct Struct_0202a944_2;
 struct Struct_0202a944;
 extern "C" void func_0202a944(Struct_0202a944_2*, Struct_0202a944*);
@@ -363,7 +363,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
                 arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var4 * sizeof(struct Struct_ov015_02192700));
             }
             if (var4 == 0) {
-                func_0202949c((char*)arg0->unknown_344_);
+                InitTextMenuEntry_0202949c((char*)arg0->unknown_344_);
 #if defined(jpn)
                 func_020294cc(arg0->unknown_344_, data_ov015_021950f0);
 #else
@@ -374,7 +374,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
             } else {
                 struct Struct_ov015_02192700_4* var6 = arg0->unknown_2c_;
                 for (var4 = 0; var6 != 0; var4++) {
-                    func_0202949c((char*)&arg0->unknown_344_[var4]);
+                    InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var4]);
                     func_020294cc(&arg0->unknown_344_[var4], inline_ov015_02192700(var6->unknown_0_));
                     func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var4]);
                     var6 = var6->unknown_4_;
@@ -384,7 +384,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
             arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, arg0->unknown_3c_.unknown_c_ * sizeof(struct Struct_ov015_02192700));
             for (; var4 < arg0->unknown_3c_.unknown_c_; var4++) {
                 struct Struct_ov015_0218bb14* var7 = func_ov015_0218bb14(&arg0->unknown_3c_, var4);
-                func_0202949c((char*)&arg0->unknown_344_[var4]);
+                InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var4]);
                 func_020294cc(&arg0->unknown_344_[var4], var7->unknown_0_);
                 func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var4]);
             }
@@ -403,7 +403,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
             var3 = 0;
             var8 = func_ov015_02193160(arg0, arg0->unknown_1a4_, &var3);
             while (var8 != 0) {
-                func_0202949c((char*)&arg0->unknown_344_[var4]);
+                InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var4]);
                 if (arg0->unknown_1a4_ == 6) {
                     struct Struct_ov015_02192700_6* var9 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)arg0->unknown_64_, var8->unknown_8_);
                     if (var9 != 0) {
@@ -490,7 +490,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
                 for (int var17 = 0; var17 < var16; var17++) {
                     const char* var18 = (const char*)var15->GetAnimationRecord(var17);
                     if (var18 != 0) {
-                        func_0202949c((char*)&arg0->unknown_344_[var3]);
+                        InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var3]);
                         func_020294cc(&arg0->unknown_344_[var3], var18);
                         func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var3++]);
                     }

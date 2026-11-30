@@ -360,7 +360,7 @@ extern "C" void LoadZoneTriggers_0206461c(void* flagManager, void* currentMap);
 extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" void func_02095b30(void* arg0, int arg1);
 extern "C" void func_02097ec8(void* arg0);
-extern "C" void func_ov017_021a2fa0(void* arg0);
+extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" void func_ov017_0219e180(void* arg0, int arg1);
 extern "C" void func_0208f168(void* arg0, void* arg1);
 extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
@@ -376,7 +376,7 @@ extern "C" void func_ov017_0219fc88(void* arg0, int arg1);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" void func_ov017_021b6e70(struct Struct_ov017_0219e384_7* arg0, int arg1);
+extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(struct Struct_ov017_0219e384_7* request, int monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, struct Struct_ov017_0219e384_7* request);
 extern "C" int func_020649f4(void* arg0, void* arg1);
 struct Struct_02013fb4;
@@ -403,7 +403,7 @@ struct FollowCamera_020a2cbc;
 extern "C" void SetFollowCameraZoomAllowed_020a2cbc(FollowCamera_020a2cbc*, int);
 extern "C" void func_020ae53c(int arg0);
 extern "C" void func_020a8740(void);
-extern "C" void func_02026b7c(unsigned char*);
+extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char*);
 extern "C" void func_ov017_021a3338(void* arg0);
 extern "C" void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
@@ -849,7 +849,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 		}
 		func_02097ec8((char*)var6 + Enum_ov017_0219e384_2112);
 		if ((var4->unknown_6e_ & 2) == 0) {
-			func_ov017_021a2fa0(var1);
+			ReloadFieldObjects_ov017_021a2fa0(var1);
 		}
 		func_ov017_0219e180(var1, var58);
 		if (var4->unknown_a_ == 0) {
@@ -889,7 +889,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			var17.unknown_6c_.unknown_2_ = 0xffff;
 			var17.unknown_6c_.unknown_8_ = var4->unknown_28_;
 			var17.unknown_6c_.unknown_12_ = var16[0x26];
-			func_ov017_021b6e70(&var17.unknown_6c_, var17.unknown_6c_.unknown_2_);
+			SetTreasureMapBossFlags_ov017_021b6e70(&var17.unknown_6c_, var17.unknown_6c_.unknown_2_);
 			ApplyBattleRequest_ov017_021b7104(var69, &var17.unknown_6c_);
 			AppendToQueue_020469b4((Queue_0201bdac_2*)var56, (QueueNode_0201bdac*)var69);
 			var4->unknown_28_ = -1;
@@ -970,7 +970,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 		SetFollowCameraZoomAllowed_020a2cbc((FollowCamera_020a2cbc*)var63, ((struct Struct_ov017_0219e384_5*)(var60 + 4))->unknown_0_0_ == 0 ? 1 : 0);
 		func_020ae53c(1);
 		func_020a8740();
-		func_02026b7c((unsigned char*)(*(void**)(var1 + Enum_ov017_0219e384_14032)));
+		InvalidatePartyMapIcons_02026b7c((unsigned char*)(*(void**)(var1 + Enum_ov017_0219e384_14032)));
 		func_ov017_021a3338(var1);
 		if ((var4->unknown_6e_ & 8) != 0) {
 			arg0->unknown_8_ = 9;
@@ -1078,7 +1078,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 			var18.unknown_24_.unknown_e_ = 1;
 			var18.unknown_24_.unknown_14_ = 1;
 			var18.unknown_24_.unknown_12_ = var85[0x26];
-			func_ov017_021b6e70(&var18.unknown_24_, -1);
+			SetTreasureMapBossFlags_ov017_021b6e70(&var18.unknown_24_, -1);
 			func_ov017_021a7a74(var86, &var18.unknown_24_);
 		} else if (var4->unknown_63_ != 0) {
 			int var88;
@@ -1136,7 +1136,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 							var18.unknown_c_.unknown_1_ = GetProtagonistObjectIndex_020100a8(var95);
 							var18.unknown_c_.unknown_4_ = var90;
 							var18.unknown_c_.unknown_2_ = var89;
-							func_ov017_021b6e70(&var18.unknown_c_, var89);
+							SetTreasureMapBossFlags_ov017_021b6e70(&var18.unknown_c_, var89);
 							var18.unknown_c_.unknown_12_ = var94[0x26];
 							func_ov017_021a7a74(var96, &var18.unknown_c_);
 						}

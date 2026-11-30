@@ -89,7 +89,7 @@ extern "C" int GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" int func_0202663c(unsigned char* arg0);
 extern "C" void InsertAfterQueueHead_02046a3c(struct Struct_ov002_02157d40_9* queue, struct Struct_ov002_02157d40_10* node);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
-extern "C" void func_02026644(char* arg0);
+extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 extern "C" void func_ov017_021c2744(struct Struct_ov002_02157d40_13* arg0);
 extern "C" void ClearLevelEntries_0208247c(void* levelEntries);
 extern "C" void SpendMP_02048350(struct Struct_ov002_02157d40_8* member, int mpCost);
@@ -650,7 +650,7 @@ extern "C" ARM void func_ov002_02157d40(struct Struct_ov002_02157634_2* arg0) {
                     arg0->unknown_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)var50);
                     arg0->unknown_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)var50);
                 } else {
-                    func_02026644((char*)var50);
+                    ClearTreasureMarkers_02026644((char*)var50);
                     BackgroundLoader::AddLockGlobal();
                     var0.unknown_8_ = 0;
                     void* var51 = LoadFileIntoMemory((const char*)&data_ov002_0216cf66, &g_fileScratchSpace, &var0.unknown_8_);

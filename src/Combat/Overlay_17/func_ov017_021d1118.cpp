@@ -117,7 +117,7 @@ struct Struct_ov017_021d1118_7 {
 };
 
 // USA: SendBattleRecords_ov017_021d1118
-extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, bool arg2, unsigned char arg3) {
+extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, bool isForStoredRecords, unsigned char arg3) {
     GameState* gameState;
     void* packetQueue;
     BattleRecordsBody_ov017_021d1118_9* body;
@@ -139,7 +139,7 @@ extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sec
     body = &packet.unknown_4_;
     packet.unknown_0_ = 0x1a;
     body->unknown_e_2_ = arg3;
-    body->unknown_f_7_ = arg2;
+    body->unknown_f_7_ = isForStoredRecords;
     body->recipientIndex_e_0_ = recipientIndex;
     profile = &((Struct_ov017_021d1118_4*)gameState)->profile_569c_;
     if (sectionMask & 4) {

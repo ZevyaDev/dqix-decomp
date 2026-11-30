@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* GetWirelessDriver_020d41d8(void);
-extern "C" int func_020d41e8(void);
+extern "C" int CheckWirelessDriverStarted_020d41e8(void);
 extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
 
 struct WirelessDriver_020d4ac8 {
@@ -12,7 +12,7 @@ struct WirelessDriver_020d4ac8 {
 // USA: GetWirelessSignalStrength_020d4ac8
 extern "C" ARM int GetWirelessSignalStrength_020d4ac8(void) {
     struct WirelessDriver_020d4ac8* wirelessDriver = (struct WirelessDriver_020d4ac8*)GetWirelessDriver_020d41d8();
-    if (func_020d41e8() != 0) return 0;
+    if (CheckWirelessDriverStarted_020d41e8() != 0) return 0;
 
     InvalidateDataCacheRange((const void*)wirelessDriver->pStatus_4_, 2);
     unsigned short state = *(unsigned short*)wirelessDriver->pStatus_4_;

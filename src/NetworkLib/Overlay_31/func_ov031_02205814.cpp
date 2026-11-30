@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02207180(void* arg0);
+extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" ARM int func_ov031_02205814(void* arg0);
 
 struct Struct_ov031_022056bc {
@@ -13,7 +13,7 @@ struct Struct_ov031_022056bc {
 
 // USA: func_ov031_022056bc
 extern "C" ARM int func_ov031_022056bc(Struct_ov031_022056bc* arg0, int arg1) {
-    if (func_ov031_02207180(arg0)) {
+    if (IsSocketInvalid_ov031_02207180(arg0)) {
         return ~0x1b;
     }
     int var0 = 0;

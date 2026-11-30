@@ -34,12 +34,12 @@ extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" void func_0203b66c(char* arg0);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
-extern "C" void func_0203b718(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_0203ba74(void* arg0);
+extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
+extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 struct Sprite_02043368_2;
 
 extern "C" int func_02020b98(void* arg0);
-extern "C" void func_02026644(char* arg0);
+extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 #if defined(jpn)
 extern "C" void func_020211b0(char* arg0, int arg1);
 #else
@@ -59,8 +59,8 @@ extern "C" void func_020210f8(char* arg0, int* arg1, SafeAllocator* arg2);
 extern "C" void func_0202445c(void* arg0);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void WaitForVBlank_020c9820(void);
-extern "C" void func_0202343c(void* arg0);
-extern "C" void func_02026b7c(unsigned char* arg0);
+extern "C" void DrawSubScreenDisplay_0202343c(void* display);
+extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
 extern "C" void func_02026bdc(void* arg0, int arg1);
 
 extern const char* data_020ef460[];
@@ -148,9 +148,9 @@ extern "C" ARM void func_02021578(Struct_02020554* arg0) {
         var12->Reset();
         func_0203bd78(var10);
         ResetOAMManager_0203bd24(var10);
-        func_0203b718(var11, 1, 0, 0);
-        func_0203b718(var11, 1, 1, 0);
-        func_0203ba74(var11);
+        FillBGScreenBuffer_0203b718(var11, 1, 0, 0);
+        FillBGScreenBuffer_0203b718(var11, 1, 1, 0);
+        UploadBGScreenBuffers_0203ba74(var11);
         for (var6 = 0; var6 < 0x1c; var6++) {
             ((OBJSpriteSet::Metatile*)(&arg0->unknown_e8_[var6]))->Reset();
         }
@@ -196,7 +196,7 @@ extern "C" ARM void func_02021578(Struct_02020554* arg0) {
         if (arg0->unknown_779_ != 0) {
             arg0->unknown_9b8_ = 1;
             arg0->unknown_9b9_ = 0;
-            func_02026644((char*)arg0);
+            ClearTreasureMarkers_02026644((char*)arg0);
         }
         var4->AddFence();
         sprintf(var2, &data_020ef5b9, arg0->unknown_548_);
@@ -259,9 +259,9 @@ extern "C" ARM void func_02021578(Struct_02020554* arg0) {
         arg0->unknown_9c3_ = 0;
         arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
         WaitForVBlank_020c9820();
-        func_0202343c(arg0);
+        DrawSubScreenDisplay_0202343c(arg0);
         func_0202445c(arg0);
-        func_02026b7c((unsigned char*)arg0);
+        InvalidatePartyMapIcons_02026b7c((unsigned char*)arg0);
         func_02026bdc(arg0, 0);
     }
 }

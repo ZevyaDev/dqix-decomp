@@ -12,13 +12,13 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index)
 extern "C" void func_ov000_02167c28(unsigned char* arg0, int arg1);
 extern "C" unsigned char* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3* table, int monsterId);
 extern "C" struct Struct_02048850_2* FindMonsterData_0206f4f0(struct Struct_0206f01c_2* monsterTable, int monsterId);
-extern "C" void func_02048614(unsigned char* arg0);
+extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(unsigned char* combatant, int battleState);
 extern "C" void func_02048850(struct Struct_02048850* arg0, struct Struct_02048850_2* arg1);
 extern "C" void func_02048588(unsigned char* arg0, unsigned char* arg1);
 extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" void func_ov000_02161dfc(unsigned char* arg0, unsigned char* arg1);
-extern "C" void func_020488ec(char* arg0);
+extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void func_ov000_02161274(GameObject* arg0);
 extern "C" void func_ov000_02166784(struct Struct_ov000_02161c0c_3* arg0, unsigned char* arg1, unsigned char* arg2);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov000_02161c0c(unsigned char* arg0, int arg1) {
     struct Struct_02048850_2* var14 = FindMonsterData_0206f4f0(var4, (short)var9);
     unsigned char* var15 = *(unsigned char**)(arg0 + Enum_ov000_02161c0c_672) + 0x158 + (arg1 - 0xc0) * 0xa4;
 
-    func_02048614(var1);
+    InitEnemy_02048614(var1);
     *(short*)(var1 + 4) = arg1;
     SetCombatantBattleState_02049c88(var1, var12);
     *(unsigned char**)(var1 + 0x148) = var13;
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov000_02161c0c(unsigned char* arg0, int arg1) {
     *(unsigned char**)(var1 + 0x138) = var15;
     func_ov000_02161dfc(var15, var13 + 0x6c);
     (*(unsigned char**)(var1 + 0x138))[0x25] = var11;
-    func_020488ec((char*)var1);
+    BuildEnemyName_020488ec((char*)var1);
     var1[0xc2] |= 0x20;
     var1[0x18d] = var11;
     if (var11 == 2) {

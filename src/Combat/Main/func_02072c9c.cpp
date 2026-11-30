@@ -7,7 +7,7 @@
 #endif
 
 extern "C" void SetEquippedItem_02052d7c(void* gameObject, int slot, int itemId);
-extern "C" void func_02072afc(int arg0, void* arg1, void* arg2);
+extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, void* partObjectIndices, void* partModelIds);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern char data_020f0cf4[];
 
@@ -31,13 +31,13 @@ extern "C" ARM void FormatPartyMemberAnimationName_02072c9c(int memberIndex, cha
 
     char partObjectIndices[0x2c];
     char partModelIds[0x18];
-    func_02072afc(memberIndex, partObjectIndices, partModelIds);
+    GetPartyMemberModelParts_02072afc(memberIndex, partObjectIndices, partModelIds);
 
     struct ItemData_02072c9c* weaponItemData = (struct ItemData_02072c9c*)(memberDataBytes + 0x294);
     struct ItemData_02072c9c* bodyItemData = (struct ItemData_02072c9c*)(memberDataBytes + 0x194);
     if (bodyItemData == NULL) {
         SetEquippedItem_02052d7c(partyMemberBase, 0, -1);
-        func_02072afc(memberIndex, partObjectIndices, partModelIds);
+        GetPartyMemberModelParts_02072afc(memberIndex, partObjectIndices, partModelIds);
         bodyItemData = (struct ItemData_02072c9c*)(memberDataBytes + 0x194);
     }
 

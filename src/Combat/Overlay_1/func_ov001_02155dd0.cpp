@@ -35,8 +35,8 @@ extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* func_0203d004(void* arg0);
 extern "C" void* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" int* GetNPCData_02040528(int* npc);
-struct Struct_0204027c_2;
-extern "C" int func_02040404(Struct_0204027c_2*, char const*);
+struct NPCSpriteCache_0204027c_2;
+extern "C" int FindNPCSpriteSlotByName_02040404(NPCSpriteCache_0204027c_2*, char const*);
 extern "C" void func_0204039c(Struct_0204039c* arg0, int arg1);
 extern "C" void func_02040504(int* arg0);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
@@ -140,7 +140,7 @@ extern "C" ARM unsigned short func_ov001_02155dd0(Struct_ov001_02155dd0* arg0) {
 #else
                 sprintf(var16, var15, var18 + 4);
 #endif
-                int var20 = func_02040404((Struct_0204027c_2*)var19, var16);
+                int var20 = FindNPCSpriteSlotByName_02040404((NPCSpriteCache_0204027c_2*)var19, var16);
                 func_0204039c(var19, var20);
                 func_02040504(var17);
                 SetNPCByIndex_0203dd10((Struct_0203dd10*)var13, var8, 0);
@@ -175,7 +175,7 @@ extern "C" ARM unsigned short func_ov001_02155dd0(Struct_ov001_02155dd0* arg0) {
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
 
     void* var21 = func_0205ec34();
-    BMDJStruct_02013454* var22 = func_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
+    BMDJStruct_02013454* var22 = GetBMDJStructByIndex_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
     BMDJEntry_02016874_2* var23;
     int var24 = var22->unknown_4_.entryCount_10_;
     if (var22 != 0) {

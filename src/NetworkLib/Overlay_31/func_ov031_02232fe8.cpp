@@ -32,7 +32,7 @@ extern "C" OAMEntry_ov031_02223268_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAlloca
 extern "C" int CopySpriteOAMEntries_ov031_0223bdb0(int, int, int);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
-extern "C" void func_ov031_0223ba20(void*);
+extern "C" void FreeSprite_ov031_0223ba20(void*);
 extern "C" void CloseDialog_ov031_02237e58();
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02233154();
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov031_02232fe8() {
         SetSpritePosition_ov031_0223bbd8(gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_4_[var0].unknown_0_, -1,
             data_ov031_02249082[var0].unknown_0_, data_ov031_02249084[var0].unknown_0_);
         SetSpritePriority_ov031_0223bcc8(gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_4_[var0].unknown2_0_, -1, 3);
-        func_ov031_0223ba20(gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_10_[var0].unknown_0_);
+        FreeSprite_ov031_0223ba20(gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_10_[var0].unknown_0_);
         gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_10_[var0].unknown_0_ = 0;
         break;
     case 0:

@@ -7,7 +7,7 @@ struct Struct_020885e0;
 extern "C" int func_020885e0(struct Struct_020885e0* arg0);
 struct Struct_ov024_021dbaf4_4;
 extern "C" int func_ov024_021e939c(struct Struct_ov024_021dbaf4_4* arg0, int arg1, int arg2, int arg3);
-extern "C" int func_ov024_021eb4b0(int arg0, int arg1, int arg2);
+extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void SetEnvenomated_02088560(unsigned char* stats);
 struct Struct_02088624;
@@ -43,7 +43,7 @@ extern "C" ARM void* func_ov024_021dbaf4(struct Struct_ov024_021dbaf4* arg0, int
 	var4.unknown_0_ = 0;
 	var4.unknown_4_ = 0;
 	if (var1) {
-		if (func_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dbaf4_3*)var0->currentStats_)->unknown_14_, 2)) {
+		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dbaf4_3*)var0->currentStats_)->unknown_14_, 2)) {
 			SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var4, 0x2b);
 		}
 		if (var2) {

@@ -6,8 +6,8 @@ extern "C" void func_020e5204(void*, struct Struct_020e5204*);
 
 // USA: LoadNounTableInPlace_020e56fc
 extern "C" ARM int LoadNounTableInPlace_020e56fc(void* nounTable, int fileData, int fileSize) {
-    int var0;
+    int useless;
     if (fileData == 0 || fileSize == 0) return 0;
-    func_020e53bc(nounTable, fileData, &var0, (void*)func_020e5204);
+    func_020e53bc(nounTable, fileData, &useless, (void*)func_020e5204);
     return 1;
 }

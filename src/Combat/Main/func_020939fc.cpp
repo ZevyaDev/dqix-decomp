@@ -2,12 +2,12 @@
 
 extern "C" void func_020939ac(void*);
 
-// USA: func_020939fc
-extern "C" ARM void func_020939fc(unsigned char* arg0) {
+// USA: StopNoticeQueue_020939fc
+extern "C" ARM void StopNoticeQueue_020939fc(unsigned char* noticeQueue) {
 #if defined(jpn)
-    arg0[0x139] &= ~1;
+    noticeQueue[0x139] &= ~1;
 #else
-    arg0[0x3c9] &= ~1;
+    noticeQueue[0x3c9] &= ~1;
 #endif
-    func_020939ac(arg0);
+    func_020939ac(noticeQueue);
 }

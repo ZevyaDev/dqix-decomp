@@ -22,7 +22,7 @@ struct Struct_ov031_0224e6e0_9 {
 };
 extern Struct_ov031_0224e6e0_9 gAOSSSession_ov031_0224e6e0;
 extern char data_ov031_0224b0dc[];
-extern "C" void func_ov031_0221e52c(void*, int, unsigned int);
+extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 extern "C" void func_ov031_0221d060(int);
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 extern "C" unsigned short func_ov031_0221e5f8(unsigned short);
@@ -41,8 +41,8 @@ extern "C" THUMB int func_ov031_0221de00(int arg0, const void* arg1, int arg2) {
     var2.unknown_4_ = 0;
     var2.unknown_2_ = 0;
     unsigned char* var3 = gAOSSSession_ov031_0224e6e0.unknown_14_;
-    func_ov031_0221e52c(&var1, 0, 8);
-    func_ov031_0221e52c(var3, 0, 1500);
+    Memset_ov031_0221e52c(&var1, 0, 8);
+    Memset_ov031_0221e52c(var3, 0, 1500);
     var1.unknown_0_ = 2;
     var1.unknown_1_ = 0;
     var1.unknown_2_ = func_ov031_0221e5f8(4);

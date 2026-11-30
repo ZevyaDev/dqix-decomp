@@ -9,11 +9,11 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
 struct WirelessLock_0208ab34_2 {
     unsigned char ownerObjectIndex_0_;
-    unsigned char unknown_1_;
+    unsigned char lockId_1_;
     unsigned char state_2_;
     unsigned char unknown_3_;
 };
-extern "C" WirelessLock_0208ab34_2* func_020e3054(WirelessLock_0208ab34_2* arg0, int arg1);
+extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
 
 struct Struct_020e3004_2 {
     unsigned char unknown_0_;
@@ -38,7 +38,7 @@ extern "C" void func_ov017_021ceae4(unsigned char arg0, unsigned char arg1, unsi
 extern "C" ARM void func_020e33b4(WirelessLock_0208ab34_2* arg0, int arg1, int arg2) {
     void* var0 = func_0202ae18();
     if (!IsLocalWirelessOn_0202b7d8((int*)var0)) return;
-    WirelessLock_0208ab34_2* var1 = func_020e3054(arg0, arg1);
+    WirelessLock_0208ab34_2* var1 = FindWirelessLock_020e3054(arg0, arg1);
     if (var1 == NULL) return;
     if (var1->ownerObjectIndex_0_ != arg2) return;
     func_020e303c((Struct_020e3004_2*)var1);

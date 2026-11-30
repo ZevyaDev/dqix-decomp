@@ -30,14 +30,14 @@ struct Struct_ov025_021e509c_2 {
 
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" Struct_ov025_021e509c_2* func_02058658(void* arg0, int arg1);
-extern "C" int* func_ov025_021e8cf0(char* arg0, int arg1);
+extern "C" int* GetEffectObjectSlot_ov025_021e8cf0(char* bactResources, int slotIndex);
 extern Struct_ov025_021ef988_14 data_ov025_021ef988;
 
 // USA: func_ov025_021e509c
 extern "C" ARM int func_ov025_021e509c(Struct_ov025_021e509c* arg0) {
     void* var0 = GetEffectManager_02057924();
-    int* var1 = func_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_8_);
-    int* var2 = func_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_9_);
+    int* var1 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_8_);
+    int* var2 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, arg0->unknown_9_);
     if (var1 == 0 || var2 == 0) {
         return 1;
     }

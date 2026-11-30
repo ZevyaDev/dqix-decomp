@@ -3,7 +3,7 @@
 extern "C" ARM int func_020d4848(void* arg0);
 extern "C" ARM int ResetWirelessDriver_020d5004(int callback);
 extern "C" ARM int ShutDownWirelessDriver_020d503c(int callback);
-extern "C" ARM int func_ov031_0223e2e0(int arg0, void* arg1);
+extern "C" ARM int RemoveTask_ov031_0223e2e0(int listIndex, void* task);
 extern "C" ARM unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 extern "C" void func_ov031_022376fc(void);
 
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov031_02237600(void) {
 	}
 
 	if (data_ov031_02290d0c->unknown_1b90_ != 0) {
-		func_ov031_0223e2e0(0, data_ov031_02290d0c->unknown_1b90_);
+		RemoveTask_ov031_0223e2e0(0, data_ov031_02290d0c->unknown_1b90_);
 	}
 
 	Struct_ov031_02237600* var0 = data_ov031_02290d0c;

@@ -9,7 +9,7 @@ enum { Enum_ov000_02166978_22289 = 0x5711, Enum_ov000_02166978_14176 = 0x3760, E
 #include "NitroSDK/Graphics.h"
 #include "Resource/GameResources.h"
 
-extern "C" void func_02012de8(void);
+extern "C" void UpdateLidSleep_02012de8(void);
 extern "C" void func_ov000_021723a8(void* arg0, void* arg1);
 extern "C" void func_ov000_02172128(void* arg0, void* arg1);
 extern "C" int func_ov000_021729ac(void* arg0);
@@ -34,14 +34,14 @@ extern "C" ARM void func_ov000_02166978(unsigned char* arg0) {
             }
         }
         var1->RemoveAllLocks();
-        func_02012de8();
+        UpdateLidSleep_02012de8();
     }
     func_ov000_021723a8(arg0 + Enum_ov000_02166978_14176, var0 + 0x128);
     func_ov000_02172128(arg0 + Enum_ov000_02166978_14176, arg0 + 0x1c);
     *(unsigned char**)(arg0 + Enum_ov000_02166978_21076) = arg0 + 0x30;
     while (func_ov000_021729ac(arg0 + Enum_ov000_02166978_14176) == 0) {
         var1->RemoveAllLocks();
-        func_02012de8();
+        UpdateLidSleep_02012de8();
     }
     DISPCNT = (DISPCNT & ~0x1f00) | 0x1100;
     *(int*)(arg0 + Enum_ov000_02166978_22008) = 1;

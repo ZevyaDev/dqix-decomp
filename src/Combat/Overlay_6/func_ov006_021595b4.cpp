@@ -40,7 +40,7 @@ struct Struct_ov006_02157a60 {
     unsigned short unknown_394_;
 };
 
-extern "C" short func_ov023_021e29d0(void* arg0);
+extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" void func_ov006_0215f4dc(Struct_ov006_02157a60* arg0);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
@@ -50,7 +50,7 @@ extern "C" char gSoundEffectManager_02108760[];
 
 // USA: func_ov006_021595b4
 extern "C" ARM int func_ov006_021595b4(Struct_ov006_02157a60* arg0) {
-    short var0 = func_ov023_021e29d0(arg0->unknown_100_);
+    short var0 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
     int var1 = var0 == 0x78 ? 1 : 0;
     int var2 = var0 == 0x25 ? 1 : 0;
     if (arg0->unknown_38c_[0] > 1 || arg0->unknown_38c_[1] >= 1) {

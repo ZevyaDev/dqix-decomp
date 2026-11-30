@@ -3,7 +3,7 @@
 #include <globaldefs.h>
 #include "Graphics/SPRSprite.h"
 
-struct Struct_0204719c
+struct SPRSpriteNames_0204719c
 {
     int unknown_0_;
     void* unknown_4_;
@@ -17,7 +17,7 @@ struct Struct_02012fa4
     unsigned int unknown_8_;
     unsigned int unknown_c_;
     unsigned int unknown_10_;
-    Struct_0204719c unknown_14_;
+    SPRSpriteNames_0204719c unknown_14_;
     unsigned int unknown_1c_[25];
     unsigned short unknown_80_;
     unsigned short unknown_82_;

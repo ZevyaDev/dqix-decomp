@@ -52,7 +52,7 @@ extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int, int);
 extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0*);
 extern "C" int func_020ac020(void*, short*, int*, int);
 extern "C" void func_020abe84(void*, short*, Struct_ov023_021ed7e0*, int);
-extern "C" int func_ov023_021f4fc8();
+extern "C" int IsMessageDismissed_ov023_021f4fc8();
 
 // USA: func_ov023_021f2a48
 extern "C" ARM int func_ov023_021f2a48(Struct_ov023_021f2a48_6* arg0) {
@@ -130,7 +130,7 @@ extern "C" ARM int func_ov023_021f2a48(Struct_ov023_021f2a48_6* arg0) {
         }
         ++var1->unknown_0_;
     } else if (var1->unknown_0_ == 1) {
-        if (func_ov023_021f4fc8()) var1->unknown_0_ = 0;
+        if (IsMessageDismissed_ov023_021f4fc8()) var1->unknown_0_ = 0;
     }
     return arg0->unknown_eac_;
 }

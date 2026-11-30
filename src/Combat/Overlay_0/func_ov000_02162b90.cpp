@@ -11,7 +11,7 @@
 #endif
 
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" int func_ov000_021761ec(char* arg0, int arg1);
+extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
 
 // USA: func_ov000_02162b90
 extern "C" ARM void func_ov000_02162b90(void* arg0, int arg1, int arg2, int arg3, int arg4, signed char arg5, signed char arg6) {
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov000_02162b90(void* arg0, int arg1, int arg2, int arg3
     int var1 = -1;
     int var2 = 0;
     while (var2 < 12) {
-        int var3 = func_ov000_021761ec((char*)arg0 + REGION_OFFSET_1 + REGION_OFFSET_2, var2);
+        int var3 = GetEnemyTargetCombatantIndex_ov000_021761ec((char*)arg0 + REGION_OFFSET_1 + REGION_OFFSET_2, var2);
         if (arg4 == var3) {
             var1 = var2;
             break;

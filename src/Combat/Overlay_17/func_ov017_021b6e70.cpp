@@ -12,35 +12,35 @@ struct BattleRequest_ov017_021b6e70 {
     unsigned char isLegacyMapBoss_d_;
 };
 
-// USA: func_ov017_021b6e70
-extern "C" ARM bool func_ov017_021b6e70(struct BattleRequest_ov017_021b6e70* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetMaybeFieldMonsterByIndex(arg1);
-    if (var1) {
-        unsigned char var2 = *((unsigned char*)var1 + 0x17d);
-        if (var2 & 0x2) {
-            arg0->isRegularMapBoss_c_ = 1;
-        } else if (var2 & 0x4) {
-            arg0->isLegacyMapBoss_d_ = 1;
+// USA: SetTreasureMapBossFlags_ov017_021b6e70
+extern "C" ARM bool SetTreasureMapBossFlags_ov017_021b6e70(struct BattleRequest_ov017_021b6e70* request, int monsterIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* monster = gameState->GetMaybeFieldMonsterByIndex(monsterIndex);
+    if (monster) {
+        unsigned char monsterFlags = *((unsigned char*)monster + 0x17d);
+        if (monsterFlags & 0x2) {
+            request->isRegularMapBoss_c_ = 1;
+        } else if (monsterFlags & 0x4) {
+            request->isLegacyMapBoss_d_ = 1;
         }
     }
 
-    void* var3 = GetZone3D_02012fe4();
-    struct GrottoStruct* var4 = var0->GetGrottoStruct();
+    void* zone = GetZone3D_02012fe4();
+    struct GrottoStruct* grotto = gameState->GetGrottoStruct();
 #if defined(jpn)
-    int var5 = var4->activeMapData.GetMapType();
+    int mapType = grotto->activeMapData.GetMapType();
 #else
-    int var5 = var4->activeMapData.GetMapType();
+    int mapType = grotto->activeMapData.GetMapType();
 #endif
-    int var6 = *(unsigned short*)var3;
+    int zoneId = *(unsigned short*)zone;
 
-    if (func_0201b5d8(var6)) {
-        if (var5 == 1) {
-            arg0->isRegularMapBoss_c_ = 1;
-        } else if (var5 == 2) {
-            arg0->isLegacyMapBoss_d_ = 1;
+    if (func_0201b5d8(zoneId)) {
+        if (mapType == 1) {
+            request->isRegularMapBoss_c_ = 1;
+        } else if (mapType == 2) {
+            request->isLegacyMapBoss_d_ = 1;
         }
     }
 
-    return arg0->isRegularMapBoss_c_ != 0 || arg0->isLegacyMapBoss_d_ != 0;
+    return request->isRegularMapBoss_c_ != 0 || request->isLegacyMapBoss_d_ != 0;
 }

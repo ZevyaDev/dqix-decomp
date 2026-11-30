@@ -10,7 +10,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 
 struct WirelessLock_0208ab34_2 {
     unsigned char ownerObjectIndex_0_;
-    unsigned char unknown_1_;
+    unsigned char lockId_1_;
     unsigned char state_2_;
     unsigned char unknown_3_;
 };
@@ -20,7 +20,7 @@ struct Struct_020e30f0 {
     int unknown_fc0_;
 };
 
-extern "C" WirelessLock_0208ab34_2* func_020e3054(WirelessLock_0208ab34_2* arg0, int arg1);
+extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
 extern "C" void func_020e3328(void* arg0, int arg1);
 
@@ -37,9 +37,9 @@ extern "C" ARM void func_020e30f0(WirelessLock_0208ab34_2* arg0) {
                 var1->unknown_3_ = var1->unknown_3_ + 1;
             } else {
                 unsigned char var3 = var1->ownerObjectIndex_0_;
-                unsigned char var4 = var1->unknown_1_;
+                unsigned char var4 = var1->lockId_1_;
                 ReleaseWirelessLock_020e3428(arg0, var4);
-                var1->unknown_1_ = var4;
+                var1->lockId_1_ = var4;
                 var1->ownerObjectIndex_0_ = var3;
                 var1->state_2_ = 4;
             }
@@ -51,7 +51,7 @@ extern "C" ARM void func_020e30f0(WirelessLock_0208ab34_2* arg0) {
     for (var6 = 0; var6 < 8; var6++, var5++) {
         int var7 = *var5;
         if (var7 == 0) continue;
-        WirelessLock_0208ab34_2* var8 = func_020e3054(arg0, var7);
+        WirelessLock_0208ab34_2* var8 = FindWirelessLock_020e3054(arg0, var7);
         if (var8 != NULL) {
             unsigned char var9 = var8->state_2_;
             int var10 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);

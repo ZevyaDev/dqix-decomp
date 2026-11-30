@@ -2,7 +2,7 @@
 
 unsigned int DisableIRQInterrupts(void);
 unsigned int SetIRQInterruptState(int mask);
-extern "C" int func_020d41e8(void);
+extern "C" int CheckWirelessDriverStarted_020d41e8(void);
 extern "C" int CheckWirelessState_020d424c(int stateCount, int arg1);
 #include "NitroSDK/IPC.h"
 
@@ -20,7 +20,7 @@ extern struct Struct_021142e0_2 gWirelessIPC_021142e0;
 // USA: func_020d3fdc
 extern "C" ARM int func_020d3fdc(void) {
     unsigned int var0 = DisableIRQInterrupts();
-    if (func_020d41e8() != 0) {
+    if (CheckWirelessDriverStarted_020d41e8() != 0) {
         SetIRQInterruptState(var0);
         return 3;
     }

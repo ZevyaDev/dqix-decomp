@@ -14,7 +14,7 @@ extern "C" void func_020889b4(void* arg0);
 extern "C" void func_02088a04(void* arg0);
 extern "C" void func_02088a54(unsigned char* arg0);
 extern "C" void func_02088aa8(unsigned char* arg0);
-extern "C" void func_02088b34(unsigned char* arg0);
+extern "C" void ClearAlmaMater_02088b34(unsigned char* stats);
 extern "C" void func_02088964(unsigned char* arg0);
 extern "C" void func_02088b84(unsigned char* arg0);
 extern "C" void func_020888c4(unsigned char* arg0);
@@ -66,7 +66,7 @@ extern "C" ARM void* func_ov024_021ea85c(struct Struct_ov024_021ea85c* arg0, int
 	func_02088a04(var0->currentStats_);
 	func_02088a54((unsigned char*)var0->currentStats_);
 	func_02088aa8((unsigned char*)var0->currentStats_);
-	func_02088b34((unsigned char*)var0->currentStats_);
+	ClearAlmaMater_02088b34((unsigned char*)var0->currentStats_);
 	func_02088964((unsigned char*)var0->currentStats_);
 	func_02088b84((unsigned char*)var0->currentStats_);
 	func_020888c4((unsigned char*)var0->currentStats_);

@@ -43,13 +43,13 @@ struct Struct_ov009_02188454;
 
 extern "C" void func_020c54a4(int, unsigned int, unsigned int, unsigned short);
 extern "C" void func_ov023_021e5020(Struct_ov023_021fc7c8* arg0);
-extern "C" Vector3i func_ov023_021e613c(Struct_ov023_021fc7c8* arg0);
+extern "C" Vector3i GetCharacterModelRotation_ov023_021e613c(Struct_ov023_021fc7c8* rotation);
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
 extern "C" void SetCameraFlags_020a28a0(unsigned char* camera, unsigned char flags);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 extern "C" void func_0202ee38(char*, int, int);
 extern "C" void func_0202ee58(char*, int, int);
-extern "C" void func_ov023_021e6088(void* arg0, Struct_ov009_02188454* arg1);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
 
 extern const Vector3i data_ov023_021fda08;
 extern const Vector3i data_ov023_021fd9fc;
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov023_021fc7c8(Struct_ov023_021fc7c8_2* arg0, void* arg
         }
     }
     Struct_ov023_021fc7c8* var3 = &arg0->unknown_20_[arg0->unknown_1864_0_];
-    Vector3i var4 = func_ov023_021e613c(var3);
+    Vector3i var4 = GetCharacterModelRotation_ov023_021e613c(var3);
     int var5 = fix32ReduceAngle0To2Pi(0x1eb - var4.y);
     int var6 = 0;
     if (g_keyManager.TestKeysHeld(0x200) && g_keyManager.TestKeysHeld(0x100))
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov023_021fc7c8(Struct_ov023_021fc7c8_2* arg0, void* arg
         if (arg0->unknown_1868_ != NULL)
         {
             (*arg0->unknown_1868_)(arg1);
-            var4 = func_ov023_021e613c(var3);
+            var4 = GetCharacterModelRotation_ov023_021e613c(var3);
         }
         else
         {
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov023_021fc7c8(Struct_ov023_021fc7c8_2* arg0, void* arg
         if (arg0->unknown_186c_ != NULL)
         {
             (*arg0->unknown_186c_)(arg1);
-            var4 = func_ov023_021e613c(var3);
+            var4 = GetCharacterModelRotation_ov023_021e613c(var3);
         }
         else
         {
@@ -160,5 +160,5 @@ extern "C" ARM void func_ov023_021fc7c8(Struct_ov023_021fc7c8_2* arg0, void* arg
             var4.y = fix32ReduceAngle0To2Pi(var4.y);
         }
     }
-    func_ov023_021e6088(var3, (Struct_ov009_02188454*)&var4);
+    SetCharacterModelRotation_ov023_021e6088(var3, (Struct_ov009_02188454*)&var4);
 }

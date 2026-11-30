@@ -33,8 +33,8 @@ struct MenuLayout_02081164;
 struct Struct_ov003_02164400;
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
-struct Struct_0202bad4_2;
-struct Struct_0202bad4;
+struct LocalWireless_0202bad4_2;
+struct FoundHost_0202bad4;
 struct Random;
 struct SoundEffectManager_02108760;
 
@@ -57,7 +57,7 @@ extern "C" void func_ov017_021aeedc(struct Struct_ov003_02164400* arg0);
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
-extern "C" void func_020939fc(unsigned char* arg0);
+extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -76,7 +76,7 @@ extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLay
 extern "C" void func_02081198(struct Struct_02081198* arg0, int arg1, int arg2);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
 extern "C" int func_0202bae4(void* arg0);
-extern "C" struct Struct_0202bad4* func_0202bad4(struct Struct_0202bad4_2* arg0, int arg1);
+extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 struct Random* GetBTRandom(void);
 int NextRandomMax(struct Random* random, int maximum);
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void* menuLayout, int windowId);
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
             if (var8 == 1) {
                 arg0[HI(0x4a4)] = 2;
                 CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-                func_020939fc((unsigned char*)var2);
+                StopNoticeQueue_020939fc((unsigned char*)var2);
             }
         } else {
             *(short*)(arg0 + HI(0x488)) = 0x19;
@@ -216,7 +216,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
             *(void**)(arg0 + HI(0x470)) = 0;
             arg0[HI(0x4a4)] = 6;
             StopLocalWireless_0202b0f4((int*)var3);
-            func_020939fc((unsigned char*)var2);
+            StopNoticeQueue_020939fc((unsigned char*)var2);
             func_ov017_021c36a0();
             *(short*)(arg0 + HI(0x476)) = 0;
             *(short*)(arg0 + HI(0x478)) = 0;
@@ -250,7 +250,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
                 arg0[HI(0x4a3)] = 0xa;
                 arg0[HI(0x4a4)] = 0;
                 StopLocalWireless_0202b0f4((int*)var3);
-                func_020939fc((unsigned char*)var2);
+                StopNoticeQueue_020939fc((unsigned char*)var2);
                 return;
             }
         }
@@ -265,7 +265,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
         arg0[HI(0x4a3)] = 0xa;
         arg0[HI(0x4a4)] = 0;
         StopLocalWireless_0202b0f4((int*)var3);
-        func_020939fc((unsigned char*)var2);
+        StopNoticeQueue_020939fc((unsigned char*)var2);
         return;
     }
     if (var6 == 7) {
@@ -380,7 +380,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
         arg0[HI(0x4a4)] = 0;
         *(unsigned int*)(arg0 + HI(0x464)) = (*(unsigned int*)(arg0 + HI(0x464)) | 0x80000) & ~0xf00000u;
         StopLocalWireless_0202b0f4((int*)var3);
-        func_020939fc((unsigned char*)var2);
+        StopNoticeQueue_020939fc((unsigned char*)var2);
         return;
     }
     if (var6 == 9) {
@@ -445,7 +445,7 @@ extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
         var30 = func_0202ae18();
         var32 = func_0202bae4(var30);
         for (var31 = 0; var31 < var32; var31++) {
-            struct Struct_0202bad4* var33 = func_0202bad4((struct Struct_0202bad4_2*)var30, var31);
+            struct FoundHost_0202bad4* var33 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var30, var31);
             if (memcmp((const void*)((int)(var0 + REGIONAL_OFFSET(0x15, 0x31))), (const void*)((int)((char*)var33 + 4)), 6) == 0) goto var28;
         }
         var31 = -1;

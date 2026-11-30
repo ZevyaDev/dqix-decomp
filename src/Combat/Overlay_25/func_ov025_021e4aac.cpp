@@ -3,7 +3,7 @@
 #include "std_library_functions.h"
 #include "GameState/GameState.h"
 
-extern "C" void* func_ov025_021e8a54(char* arg0);
+extern "C" void* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" int ResolveCharaPackPath_ov025_021e24d0(char* path, char* outArchivePath, char* outEntryName);
 
 struct Struct_ov025_021e4aac;
@@ -33,7 +33,7 @@ enum { Enum_ov025_021e4aac_12 = 0xc };
 extern "C" ARM int func_ov025_021e4aac(struct Struct_ov025_021e4aac_2* arg0, int arg1, int arg2, void* arg3) {
     GameState::GetInstance();
     int var0 = (int)BackgroundLoader::GetInstance();
-    func_ov025_021e8a54(*(char**)((char*)&data_ov025_021ef988 + Enum_ov025_021e4aac_12));
+    GetCurrentAllocator_ov025_021e8a54(*(char**)((char*)&data_ov025_021ef988 + Enum_ov025_021e4aac_12));
 
     char var1[0x50];
     int var2 = 0x50;

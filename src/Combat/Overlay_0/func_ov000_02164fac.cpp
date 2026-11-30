@@ -24,7 +24,7 @@ struct ObjectArchiveLoadInfo_0203d028_11;
 struct TextureVRAMArea_02015ef4_5;
 
 extern "C" void* func_0202ae18(void);
-extern "C" void func_02012de8(void);
+extern "C" void UpdateLidSleep_02012de8(void);
 
 extern "C" void func_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -145,7 +145,7 @@ extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
     var15->Reset();
     ((TextureArena*)((TextureVRAMArea_0203d028*)&var11[7]))->Reset();
     BackgroundLoader::AddLockGlobal();
-    func_02012de8();
+    UpdateLidSleep_02012de8();
     ActionTables_02108e10* var16 = GetActionTables_020797dc();
 #if defined(jpn)
     func_0207ab68(var16, var15);
@@ -153,12 +153,12 @@ extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
     arg0->unknown_58_.Reset();
     func_02079cf8(var16, var15, &arg0->unknown_58_);
 #endif
-    func_02012de8();
+    UpdateLidSleep_02012de8();
 
     if (LoadFileIntoMemory(data_ov000_02183960, g_fileScratchSpace, &var4)) {
         GetFileInNarc(g_fileScratchSpace, data_ov000_02183976, &var5, &var6, 0);
         if (var5 != NULL) {
-            func_02012de8();
+            UpdateLidSleep_02012de8();
             func_ov000_0216d1c4(arg0->unknown_4_, (Struct_02013fb4*)var5, var6, &arg0->unknown_5724_);
         }
     }
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
             }
 
             SafeAllocator* var23;
-            func_02012de8();
+            UpdateLidSleep_02012de8();
             if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)var21)) {
                 var21->unknown_0_.Destroy();
                 if (var21->unknown_1c4_ != NULL) {
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
             }
 
             SetCombatantBattleState_02049c88(var21, &arg0->unknown_5c3c_[var20]);
-            func_02012de8();
+            UpdateLidSleep_02012de8();
             if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)var21)) {
                 ((TextureArena*)((char*)(var22 + 0xcc)))->Save();
                 if (var21->unknown_1c4_ != NULL) {
@@ -265,7 +265,7 @@ extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    func_02012de8();
+    UpdateLidSleep_02012de8();
     func_ov000_02166a94(arg0);
 #if defined(jpn)
     unsigned int var25 = var15->GetMaxPossibleAllocation();

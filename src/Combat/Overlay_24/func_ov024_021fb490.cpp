@@ -34,11 +34,11 @@ struct Struct_ov024_021fb490_8 {
     Struct_ov024_021fb490_7 unknown_9_;
     unsigned char unknown_a_[2];
 };
-struct Struct_ov024_021f6a1c {
+struct ActionEffectList_ov024_021f6a1c {
     Struct_ov024_021fb490_8 unknown_0_[16];
-    int unknown_c0_;
+    int count_c0_;
     float unknown_c4_;
-    Struct_ov024_021f6a1c() { memset(this, 0, sizeof(*this)); }
+    ActionEffectList_ov024_021f6a1c() { memset(this, 0, sizeof(*this)); }
 };
 struct Struct_ov024_021fb490_2 {
     unsigned char unknown_0_[0xa];
@@ -63,7 +63,7 @@ struct Struct_ov024_021fb490_4 {
     unsigned char unknown_3f4_[5];
     unsigned char unknown_3f9_;
     unsigned char unknown_3fa_[2];
-    Struct_ov024_021f6a1c* unknown_3fc_;
+    ActionEffectList_ov024_021f6a1c* unknown_3fc_;
     Struct_ov024_021fb490_8 unknown_400_;
     Struct_ov024_021fb490_3* unknown_40c_;
     int unknown_410_;
@@ -93,7 +93,7 @@ extern "C" float _fmul(float, float);
 extern "C" int _fgeq(float, float);
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
-extern "C" void func_ov024_021f6a1c(Struct_ov024_021f6a1c*, void*);
+extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, void*);
 extern "C" void func_ov024_021fa7ec(void*, float*, float*, float*, int*, float, float, void*, void*, int);
 extern "C" void func_ov024_021f8d80(void*, int*, void*, void*, int, float*, float*, int, void*);
@@ -180,7 +180,7 @@ extern "C" ARM void func_ov024_021fb490(Struct_ov024_021fb490_5* arg0) {
     if (var18 == 2 && var22 == 1) {
         func_ov024_021f8d80(arg0, &var26, var3, arg0->unknown_7c_, arg0->unknown_9c_, var2, var1, var25, var7);
     }
-    Struct_ov024_021f6a1c var27;
+    ActionEffectList_ov024_021f6a1c var27;
     memset(&var27, 0, sizeof(var27));
     int var28 = 0;
     int var29 = 0;
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov024_021fb490(Struct_ov024_021fb490_5* arg0) {
         var34.unknown_6_ = var31;
         var34.unknown_9_.unknown_0_0_ = var32;
         var34.unknown_9_.unknown_0_6_ = var24;
-        func_ov024_021f6a1c(&var27, &var34);
+        AppendActionEffect_ov024_021f6a1c(&var27, &var34);
         if (var0[var31] >= 0.1f && !HasTension_ov024_021da998((Struct_ov024_021da670_6*)var7) &&
             !HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var7)) {
             arg0->unknown_25c_.unknown_3fc_ = &var27;

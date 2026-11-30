@@ -87,7 +87,7 @@ extern "C" int func_ov031_02245750(Struct_02245528*, Struct_ov031_02244e44_4*);
 extern "C" int func_ov031_02207434(Struct_ov031_022075a4*);
 extern "C" void func_ov031_022077c0();
 extern "C" void func_ov031_02245938();
-extern "C" int func_ov031_0220d540();
+extern "C" int GetAccessPointConnectionState_ov031_0220d540();
 extern "C" void func_ov031_02245528(Struct_02245528*, int);
 
 // USA: func_ov031_02244e44
@@ -231,7 +231,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         arg0->unknown_35_ = 6;
         break;
     case 6:
-        if (!func_ov031_0220d540()) {
+        if (!GetAccessPointConnectionState_ov031_0220d540()) {
             GetCurrentTimestamp();
             func_ov031_02245528(arg0, 0);
             arg0->unknown_391_ = 1;

@@ -181,7 +181,7 @@ extern "C" void QueueNotice_02094030(int* noticeQueue, int noticeId, int arg2, s
 extern "C" int func_0209494c(struct Struct_0209494c* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" unsigned int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
-extern "C" void func_020939fc(unsigned char* arg0);
+extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void func_ov017_021c37a4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202b2f0* wireless);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -198,15 +198,15 @@ extern "C" int func_ov017_0219531c(void* arg0, void* arg1);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void func_ov017_02195250(void* arg0, void* arg1);
-extern "C" int func_0202bd34(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021cc198(unsigned char arg0, int arg1);
 extern "C" void func_ov017_021d0b30(int arg0, int arg1, void* arg2);
 extern "C" void func_0202c69c(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void func_0202c718(struct LocalWireless_0202b2f0* arg0, int arg1);
-extern "C" void func_0202c660(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" GameObject* func_0200fee0(GameState* arg0, int arg1);
+extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 extern "C" void func_ov017_02195494(void* arg0, int arg1, int arg2);
 extern "C" int func_0202bd68(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void func_ov003_02167240(void* arg0);
@@ -216,7 +216,7 @@ extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct Que
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void func_ov017_021905b8(unsigned char* arg0, int arg1, int arg2);
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
-extern "C" void* func_0202c19c(void* arg0);
+extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
 extern "C" int func_02053ed0(void* arg0);
 extern "C" int func_0203402c(struct Struct_0203402c* arg0);
 extern "C" int fix32_Divide(int arg0, int arg1);
@@ -312,7 +312,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
         func_0209494c((struct Struct_0209494c*)var13) != 0 &&
         IsLocalWirelessOn_0202b7d8((int*)var7) == 0 &&
         func_02046708((struct GlobalFlags_02012de8*)var9, 0x1000) == 0) {
-        func_020939fc((unsigned char*)var13);
+        StopNoticeQueue_020939fc((unsigned char*)var13);
     }
     if (TestFlags00((GameResources*)arg0, 2) != 0) return;
     if (IsLocalWirelessOn_0202b7d8((int*)var7) == 0) return;
@@ -360,7 +360,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
                 func_ov017_02195250(arg0, var1);
                 var20 = 0;
             }
-            if (func_0202bd34(var7, var1[0]) == 0) var20 = 0;
+            if (IsLocalWirelessPlayerConnected_0202bd34(var7, var1[0]) == 0) var20 = 0;
             if (var1[0xe] != 0) var20 = 0;
             if (var20 != 0) {
                 SetGlobalFlags_020466e4((unsigned int*)var9, 0x800);
@@ -375,7 +375,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
                 *(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_741) = 1;
             } else {
                 func_ov017_021cc198(var1[0], 0);
-                func_0202c660(var7, var1[0]);
+                SetLocalWirelessPlayerOutOfParty_0202c660(var7, var1[0]);
                 if (*(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_752) == 0) {
                     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var9, 0x800);
                 }
@@ -391,7 +391,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
                 }
             }
             int var24;
-            if (func_0200fee0(var6,
+            if (GetPlayerByIndex_0200fee0(var6,
                     GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var7)) != NULL) {
                 var24 = 1;
             } else {
@@ -413,7 +413,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
                 (*(unsigned char**)(arg0 + 0x4000 + Enum_ov017_021941fc_1052))[0] = 2;
             } else {
                 if (IsNotLocalWirelessGuest_0202c508(var7) != 0 && *(int*)((char*)var7 + 0xfc0) == 0) {
-                    if (func_0202bd34(var7,
+                    if (IsLocalWirelessPlayerConnected_0202bd34(var7,
                             (*(unsigned char**)(arg0 + 0x4000 + Enum_ov017_021941fc_1052))[2]) == 0) {
                         unsigned char* var26 = *(unsigned char**)(arg0 + 0x4000 + Enum_ov017_021941fc_1052);
                         var26[0] = 0;
@@ -462,7 +462,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
 dispatched:
     if (TestFlags00((GameResources*)arg0, 2) != 0) return;
     if (IsLocalWirelessOn_0202b7d8((int*)var7) == 0) return;
-    struct Struct_ov017_021941fc_2* var30 = (struct Struct_ov017_021941fc_2*)func_0202c19c(var7);
+    struct Struct_ov017_021941fc_2* var30 = (struct Struct_ov017_021941fc_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(var7);
     if (TestFlags00((GameResources*)arg0, 0x40) == 0) {
         int var31 = 0;
         unsigned char var32 = 0;

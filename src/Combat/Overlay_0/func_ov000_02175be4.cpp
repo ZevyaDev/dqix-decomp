@@ -5,7 +5,7 @@
 extern "C" void* GetCompanionByIndex_0200ff58(GameState*,int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int func_ov000_021761c8(char*,int);
-extern "C" int func_ov000_021761ec(char*,int);
+extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char*,int);
 extern "C" void func_ov017_021c6a9c(unsigned short, int, int, unsigned char, unsigned char, signed char);
 struct Struct_ov000_02175be4 {
     char unknown_0_[0x1d]; signed char unknown_1d_; char unknown_1e_[8]; unsigned short unknown_26_;
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
         Struct_ov000_02175be4* var30=FindPartyMemberPanel_ov000_02161318(arg0,var29);
         if (var30) {
             unsigned char var31=func_ov000_021761c8((char*)arg0,var30->unknown_1d_);
-            unsigned char var32=func_ov000_021761ec((char*)arg0,var30->unknown_1d_);
+            unsigned char var32=GetEnemyTargetCombatantIndex_ov000_021761ec((char*)arg0,var30->unknown_1d_);
             func_ov017_021c6a9c(arg0->unknown_24_, var29, (unsigned short)inline_ov000_02175be4(var30), var31, var32, var30->unknown_2e_);
         }
     }

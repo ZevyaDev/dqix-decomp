@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654();
-extern "C" void func_0202dd28();
+extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_0202b1f4(int* arg0, int arg1);
 extern "C" void ResetLocalWireless_0202aec0(void* wireless);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
@@ -19,7 +19,7 @@ extern "C" ARM unsigned char StopLocalWireless_0202b0f4(int* wireless) {
         while (GetLocalWirelessLinkState_0202d6a8() == 3) {
             waitCount++;
             if (waitCount > 5000) {
-                func_0202dd28();
+                ResetLocalWirelessLink_0202dd28();
                 status = func_0202b1f4(wireless, 1);
                 if (status == 3) {
                     ResetLocalWireless_0202aec0(wireless);
@@ -39,7 +39,7 @@ extern "C" ARM unsigned char StopLocalWireless_0202b0f4(int* wireless) {
             return (unsigned char)status;
         }
         if (status != 0) {
-            func_0202dd28();
+            ResetLocalWirelessLink_0202dd28();
             status = func_0202b1f4(wireless, 1);
             if (status == 3) {
                 ResetLocalWireless_0202aec0(wireless);

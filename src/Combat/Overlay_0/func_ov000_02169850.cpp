@@ -50,8 +50,8 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void GetPartyMemberCommand_ov000_02162c14(Struct_ov000_02169850_2*, int, Struct_ov000_02169850_4*);
 extern "C" Struct_ov000_0215767c_8* func_ov000_02171d90(Struct_ov000_02169850*, int);
 extern "C" int func_ov000_021761c8(char*, int);
-extern "C" int func_ov000_021761ec(char*, int);
-extern "C" void func_02049458(unsigned char*, unsigned char);
+extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char*, int);
+extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 static inline int inline_ov000_02169850(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
 // USA: func_ov000_02169850
@@ -104,8 +104,8 @@ extern "C" ARM void func_ov000_02169850(Struct_ov000_02169850_2* arg0) {
             var3->unknown_2_ = 0;
         } else {
             var3->unknown_3_ = func_ov000_021761c8(arg0->unknown_3760_, var10);
-            var3->unknown_2_ = func_ov000_021761ec(arg0->unknown_3760_, var10);
+            var3->unknown_2_ = GetEnemyTargetCombatantIndex_ov000_021761ec(arg0->unknown_3760_, var10);
         }
-        func_02049458((unsigned char*)var2, var3->unknown_2_);
+        SetCombatantTarget_02049458((unsigned char*)var2, var3->unknown_2_);
     }
 }

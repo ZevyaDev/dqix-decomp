@@ -11,7 +11,7 @@ struct Struct_0200fd14_2 {
 };
 struct Struct_ov031_0220a87c { unsigned char unknown_0_[0x8]; unsigned char unknown_8_, unknown_9_; unsigned char unknown_a_[2]; void* unknown_c_; };
 
-extern void* (*data_ov031_0224c994)(unsigned int);
+extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 extern "C" int func_ov031_0220963c(void* arg0, Struct_0200fd14_2* arg1);
 extern "C" unsigned int func_ov031_022037a8(const void* arg0, unsigned int arg1, const void* arg2, unsigned int arg3, Struct_ov031_0220a87c* arg4);
@@ -24,7 +24,7 @@ static inline int inline_ov031_0220a87c(const unsigned char* arg0, unsigned int 
     int var4 = arg1 + arg3;
     do {
         var0 = var4 > 0xb4f ? 0xb4f : var4;
-        Struct_0200fd14_2* var5 = (Struct_0200fd14_2*)data_ov031_0224c994(var0 + 0x19);
+        Struct_0200fd14_2* var5 = (Struct_0200fd14_2*)gIPStackAllocateFunction_ov031_0224c994(var0 + 0x19);
         if (var5 == NULL) return var3;
         var1 = arg1 >= var0 ? var0 : arg1;
         var2 = var0 - var1;

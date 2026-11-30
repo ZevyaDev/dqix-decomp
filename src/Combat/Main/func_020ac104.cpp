@@ -29,38 +29,38 @@ struct Struct_020a0434 {
 extern "C" int GetBattleRecords_020ac4c0(void*);
 extern "C" void func_020a0434(Struct_020a0434*, unsigned int);
 extern "C" int SetBattleRecords_020ac494(void*);
-// USA: func_020ac104
-extern "C" ARM int func_020ac104(int arg0, AlchemyRecipeState_020ac104* arg1, int arg2) {
-    GameState_020ac104_3* var0 = (GameState_020ac104_3*)GameState::GetInstance();
-    int var1 = 0;
-    AlchemyRecipeEntry_020ac104_2* var2 = var0->recipeEntries_7ac4_;
-    for (int var3 = 0; var3 < arg2; var3++) {
-        AlchemyRecipeState_020ac104* var4 = &arg1[var3];
-        if (var4->recipeId_0_ < 0) continue;
-        AlchemyRecipeEntry_020ac104_2* var5 = var2;
-        unsigned int var6 = 0;
-        unsigned int var7;
-        int var8 = var4->recipeId_0_;
-        for (var7 = 0; var7 < 0x1d7; var7++) {
-            var6 = var7;
-            int var9 = (var5->idAndFlags_0_ & 0xfffc) >> 2;
-            if (var9 <= 0) {
-                if (var4->isMade_2_0_ == 1) var1++;
+// USA: SetAlchemyRecipeStates_020ac104
+extern "C" ARM int SetAlchemyRecipeStates_020ac104(int scratchBuffer, AlchemyRecipeState_020ac104* states, int count) {
+    GameState_020ac104_3* gameState = (GameState_020ac104_3*)GameState::GetInstance();
+    int newlyMadeCount = 0;
+    AlchemyRecipeEntry_020ac104_2* recipeEntries = gameState->recipeEntries_7ac4_;
+    for (int i = 0; i < count; i++) {
+        AlchemyRecipeState_020ac104* state = &states[i];
+        if (state->recipeId_0_ < 0) continue;
+        AlchemyRecipeEntry_020ac104_2* entry = recipeEntries;
+        unsigned int slotIndex = 0;
+        unsigned int j;
+        int recipeId = state->recipeId_0_;
+        for (j = 0; j < 0x1d7; j++) {
+            slotIndex = j;
+            int entryRecipeId = (entry->idAndFlags_0_ & 0xfffc) >> 2;
+            if (entryRecipeId <= 0) {
+                if (state->isMade_2_0_ == 1) newlyMadeCount++;
                 break;
             }
-            if (var9 == var8) {
-                if (!((var5->idAndFlags_0_ & 2) >> 1) && var4->isMade_2_0_ == 1) var1++;
+            if (entryRecipeId == recipeId) {
+                if (!((entry->idAndFlags_0_ & 2) >> 1) && state->isMade_2_0_ == 1) newlyMadeCount++;
                 break;
             }
-            var5++;
+            entry++;
         }
-        AlchemyRecipeEntry_020ac104_2 var10;
-        var10.idAndFlags_0_ = (var8 << 2) | (var4->isMade_2_0_ << 1) | var4->isKnown_2_1_;
-        memcpy(&var0->recipeEntries_7ac4_[var6], &var10, 2);
+        AlchemyRecipeEntry_020ac104_2 updatedEntry;
+        updatedEntry.idAndFlags_0_ = (recipeId << 2) | (state->isMade_2_0_ << 1) | state->isKnown_2_1_;
+        memcpy(&gameState->recipeEntries_7ac4_[slotIndex], &updatedEntry, 2);
     }
-    Struct_020a0434 var11;
-    GetBattleRecords_020ac4c0(&var11);
-    func_020a0434(&var11, var1);
-    SetBattleRecords_020ac494(&var11);
+    Struct_020a0434 records;
+    GetBattleRecords_020ac4c0(&records);
+    func_020a0434(&records, newlyMadeCount);
+    SetBattleRecords_020ac494(&records);
     return 1;
 }

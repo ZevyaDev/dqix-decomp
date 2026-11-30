@@ -13,7 +13,7 @@ struct Struct_0201f8d0_3;
 extern "C" void func_020264a0(struct Struct_0201f8d0_3* arg0, unsigned int arg1, unsigned short arg2, const char* arg3);
 #endif
 
-extern "C" void func_02026644(char* arg0);
+extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 extern "C" void func_02026b0c(struct Struct_0201f8d0_2* arg0, int arg1);
 #if !defined(jpn)
 extern "C" void func_02026b3c(Struct_0201f8d0_3*, unsigned int, unsigned short, const char*);
@@ -23,7 +23,7 @@ extern "C" void func_02026b3c(Struct_0201f8d0_3*, unsigned int, unsigned short, 
 extern "C" ARM int func_0201f8d0(struct Struct_0201f8d0* arg0, int arg1) {
     int var0 = arg1 / 2;
     void* var1 = data_020fdc4c.unknown_10_;
-    func_02026644((char*)var1);
+    ClearTreasureMarkers_02026644((char*)var1);
     var1 = data_020fdc4c.unknown_10_;
     func_02026b0c((struct Struct_0201f8d0_2*)var1, var0 & 0xff);
     struct Struct_0201f8d0* var2 = arg0;

@@ -109,7 +109,7 @@ extern Struct_ov031_02245fb0 data_ov031_02245fb0;
 extern Struct_ov031_022495d4 data_ov031_02291ea8;
 extern const Struct_ov031_02245fb0 data_ov031_0224957c;
 extern int data_ov031_0224e1c8;
-extern "C" int func_ov031_0220d540();
+extern "C" int GetAccessPointConnectionState_ov031_0220d540();
 extern "C" void func_ov031_02245858(int, unsigned char);
 extern "C" void func_ov031_0224586c(int);
 extern "C" void func_ov031_0224587c(Struct_ov031_022495d4*);
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
     Struct_ov031_02244ad0_2* var1 = (Struct_ov031_02244ad0_2*)var0;
     switch (arg0->unknown_35_) {
     case 0:
-        switch (func_ov031_0220d540()) {
+        switch (GetAccessPointConnectionState_ov031_0220d540()) {
         case 0:
             if (!inline_ov031_02244ad0()) {
                 int var2 = 22;
@@ -299,7 +299,7 @@ checkProgress:
         arg0->unknown_35_ = 6;
         return;
     case 6:
-        if (!func_ov031_0220d540()) {
+        if (!GetAccessPointConnectionState_ov031_0220d540()) {
             func_ov031_02245528(arg0, 0);
             arg0->unknown_391_ = 1;
         }
@@ -316,7 +316,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
     Struct_ov031_02244ad0_2* var1 = (Struct_ov031_02244ad0_2*)var0;
     switch (arg0->unknown_35_) {
     case 0:
-        switch (func_ov031_0220d540()) {
+        switch (GetAccessPointConnectionState_ov031_0220d540()) {
         case 0:
             if (!initialized) {
                 int var2 = 22;
@@ -384,7 +384,7 @@ checkProgress:
         arg0->unknown_35_ = 6;
         return;
     case 6:
-        if (!func_ov031_0220d540()) {
+        if (!GetAccessPointConnectionState_ov031_0220d540()) {
             func_ov031_02245528(arg0, 0);
             arg0->unknown_391_ = 1;
         }

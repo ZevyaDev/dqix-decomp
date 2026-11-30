@@ -15,7 +15,7 @@ extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 extern "C" void func_ov017_021b2bf4(Struct_0206f81c_3* arg0, unsigned int arg1);
 extern "C" void func_ov017_021b2c0c(Struct_0206f81c_4* arg0, unsigned int arg1);
-extern "C" void func_ov017_021b2bdc(Struct_0206f81c_5* arg0, unsigned int arg1);
+extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
 extern char data_ov017_021d75d0;
@@ -36,6 +36,6 @@ extern "C" ARM void func_ov017_0219c520() {
     SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)func_ov004_021689d8, OVERLAY_ID(4));
     func_ov017_021b2bf4((Struct_0206f81c_3*)var2, 1);
     func_ov017_021b2c0c((Struct_0206f81c_4*)var2, 1);
-    func_ov017_021b2bdc((Struct_0206f81c_5*)var2, 0);
+    SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)var2, 0);
     AppendToQueue_020469b4(var1, (QueueNode_0201bdac*)var2);
 }

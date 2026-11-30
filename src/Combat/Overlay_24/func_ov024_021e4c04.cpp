@@ -95,7 +95,7 @@ extern "C" int func_02088540(unsigned char*);
 extern "C" int func_0208824c(unsigned char*);
 extern "C" void SetDazzle_02088854(unsigned char*);
 extern "C" void SetSleep_02088338(unsigned char*);
-extern "C" void func_02088b34(unsigned char*);
+extern "C" void ClearAlmaMater_02088b34(unsigned char*);
 extern "C" void SetConfusion_020883cc(unsigned char*);
 extern "C" void func_020888a4(unsigned char*);
 extern "C" int func_02088418(Struct_02088418*, int, int);
@@ -204,7 +204,7 @@ extern "C" ARM void func_ov024_021e4c04(Struct_ov024_021e4c04_5* arg0, int arg1,
                 GameObject* var13 = GetCombatantByID((int)arg0->unknown_10_, arg2);
                 if (func_ov024_021e47dc((Struct_ov024_021e4604*)var13)) {
                     SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var8, 0x29);
-                    func_02088b34((unsigned char*)var13->currentStats_);
+                    ClearAlmaMater_02088b34((unsigned char*)var13->currentStats_);
                     ApplyDamage_ov000_0215a004(arg0->unknown_10_, arg1, arg2, inline_ov000_0215a908_2(var13) - 1, &var8, arg3, arg0->unknown_c_->unknown_1c_7_ != 0, 0);
                     AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, 200);
                 } else {

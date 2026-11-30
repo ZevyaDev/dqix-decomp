@@ -8,7 +8,7 @@ extern unsigned short data_ov031_02248e18[];
 
 extern "C" int FastIntModulus(int arg0, int arg1);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
-extern "C" void func_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
+extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
 
 // USA: func_ov031_022296b8
 extern "C" ARM void func_ov031_022296b8(int arg0) {
@@ -25,5 +25,5 @@ extern "C" ARM void func_ov031_022296b8(int arg0) {
 	unsigned short var4 = *(unsigned short*)((char*)data_ov031_02248e16 + var2);
 	unsigned short var5 = *(unsigned short*)((char*)data_ov031_02248e14 + var2);
 	unsigned short var6 = *(unsigned short*)((char*)data_ov031_02248e18 + var2);
-	func_ov031_022237dc(var3, var4, var5, var6);
+	ShowCornerCursor_ov031_022237dc(var3, var4, var5, var6);
 }

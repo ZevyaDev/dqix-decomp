@@ -26,9 +26,9 @@ extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(struct LocalWireless_0202b2f0*, int);
 extern "C" void StopLocalWireless_0202b0f4(void*);
 
-struct Struct_0202bad4;
-struct Struct_0202bad4_2;
-extern "C" Struct_0202bad4* func_0202bad4(struct Struct_0202bad4_2*, int);
+struct FoundHost_0202bad4;
+struct LocalWireless_0202bad4_2;
+extern "C" FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2*, int);
 
 extern "C" void func_ov003_02171e1c(void*, void*);
 extern "C" int func_0205e488(void*);
@@ -60,13 +60,13 @@ extern "C" ARM void func_ov003_02171ba0(struct Struct_ov003_02171ba0* arg0) {
         return;
     }
     if (IsLocalWirelessPlayerDisconnected_0202c578(var1, 0) && arg0->unknown_71c_ == 0) {
-        func_0202bad4((struct Struct_0202bad4_2*)var1, arg0->unknown_199_);
+        GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var1, arg0->unknown_199_);
         StopLocalWireless_0202b0f4(var1);
         arg0->unknown_0_ = 0;
         return;
     }
     if (arg0->unknown_720_ != 0 && arg0->unknown_71c_ != 0) {
-        struct Struct_0202bad4* var3 = func_0202bad4((struct Struct_0202bad4_2*)var1, arg0->unknown_199_);
+        struct FoundHost_0202bad4* var3 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var1, arg0->unknown_199_);
         func_ov003_02171e1c(arg0, (char*)var3 + 0x68);
         StopLocalWireless_0202b0f4(var1);
         arg0->unknown_0_ = 0;

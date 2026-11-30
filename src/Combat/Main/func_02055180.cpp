@@ -2,7 +2,7 @@
 
 struct Struct_020546c8;
 
-extern "C" void* func_02055080(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffFile_02055080(struct Struct_020546c8* beffResource);
 extern "C" void* func_02055090(struct Struct_020546c8* arg0);
 extern "C" void* func_020550a8(struct Struct_020546c8* arg0);
 extern "C" void* func_020550c0(struct Struct_020546c8* arg0);
@@ -57,7 +57,7 @@ extern "C" ARM int func_02055180(struct Struct_020546c8* arg0, void* arg1, void*
     arg0->unknown_0_    = arg1;
     arg0->unknown_4_ = arg2;
 
-    struct Struct_02055180* var0 = (struct Struct_02055180*)func_02055080(arg0);
+    struct Struct_02055180* var0 = (struct Struct_02055180*)GetBeffFile_02055080(arg0);
     if (var0 == 0) {
         return 0;
     }

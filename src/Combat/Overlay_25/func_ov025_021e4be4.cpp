@@ -5,7 +5,7 @@
 #include "World/Object3D.h"
 #include "std_library_functions.h"
 
-extern "C" SafeAllocator* func_ov025_021e8a54(char* arg0);
+extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 struct Struct_ov025_021e27c8;
 extern "C" void RemoveBACTLoadTask_ov025_021eb084(struct Struct_ov025_021e27c8* arg0, int taskId);
 struct ObjectArchiveLoadInfo_0203d028_11;
@@ -54,7 +54,7 @@ extern const char data_ov025_021ef7fb[];
 extern "C" ARM int func_ov025_021e4be4(struct Struct_ov025_021e4be4* arg0) {
     GameState* var0 = GameState::GetInstance();
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    SafeAllocator* var2 = func_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
+    SafeAllocator* var2 = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
 
     char var3[0x28];
     int var4 = 0x28;

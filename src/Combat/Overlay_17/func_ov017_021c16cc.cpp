@@ -4,7 +4,7 @@
 
 int IsBrightnessTransitionActive(GameResources*);
 void SetBrightness(GameResources*, int, int);
-extern "C" void func_ov017_021a2fa0(void* arg0);
+extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 
 struct Struct_ov017_021c16cc {
     unsigned char unknown_0_[0x1];
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov017_021c16cc(Struct_ov017_021c16cc* arg0) {
     if (((BackgroundLoader*)((void*)var1))->GetNumQueuedTasks() > 0) {
         return;
     }
-    func_ov017_021a2fa0(var0);
+    ReloadFieldObjects_ov017_021a2fa0(var0);
     void* var3 = *(void**)((char*)var0 + 0x3000 + Enum_ov017_021c16cc_1844);
     if (((unsigned char*)var3)[2] == 0) {
         SetBrightness(var0, 0, 0xf);

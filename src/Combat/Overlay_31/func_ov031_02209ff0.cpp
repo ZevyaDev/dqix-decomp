@@ -4,7 +4,7 @@
 struct Struct_ov031_02209ff0_3 { unsigned char unknown_0_[0x30]; unsigned char unknown_30_; char unknown_31_[3]; unsigned char unknown_34_[0x20]; char unknown_54_[0x20]; unsigned char unknown_74_[0x20]; char unknown_94_[0x3c1]; unsigned char unknown_455_; };
 struct Struct_ov031_02209ff0 { char unknown_0_[0xc]; Struct_ov031_02209ff0_3* unknown_c_; char unknown_10_[8]; unsigned short unknown_18_; char unknown_1a_[2]; void* unknown_1c_; };
 struct Struct_ov031_02209ff0_2 { unsigned char unknown_0_, unknown_1_, unknown_2_, unknown_3_[2], unknown_5_, unknown_6_[3], unknown_9_, unknown_a_, unknown_b_[32], unknown_2b_, unknown_2c_[32]; };
-extern void* (*data_ov031_0224c994)(unsigned int);
+extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 extern unsigned short data_ov031_022496fc[] __attribute__((aligned(4)));
 extern "C" unsigned int func_ov031_02207c98();
@@ -16,7 +16,7 @@ extern "C" void func_ov031_022098ac(void*,int,int);
 // USA: func_ov031_02209ff0
 extern "C" ARM void func_ov031_02209ff0(Struct_ov031_02209ff0* arg0) {
     Struct_ov031_02209ff0_3* var0=arg0->unknown_c_;
-    Struct_ov031_02209ff0_2* var1=(Struct_ov031_02209ff0_2*)data_ov031_0224c994(0x98);
+    Struct_ov031_02209ff0_2* var1=(Struct_ov031_02209ff0_2*)gIPStackAllocateFunction_ov031_0224c994(0x98);
     if(!var1) { var0->unknown_455_=9; return; }
     var1->unknown_9_=3; var1->unknown_a_=0;
     unsigned int var2=func_ov031_02207c98();

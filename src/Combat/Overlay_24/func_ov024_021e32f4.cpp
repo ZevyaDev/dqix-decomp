@@ -4,7 +4,7 @@
 
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
-extern "C" void func_020882dc(void* arg0);
+extern "C" void ClearParalysis_020882dc(void* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
@@ -21,7 +21,7 @@ extern "C" ARM unsigned long long func_ov024_021e32f4(struct Struct_ov024_021e32
 	var1.unknown_0_ = 0;
 	var1.unknown_4_ = 0;
 	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) {
-		func_020882dc((void*)var0->currentStats_);
+		ClearParalysis_020882dc((void*)var0->currentStats_);
 		SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var1, 0x1a);
 		((struct Struct_ov024_021e32f4_2*)((char*)var0->currentStats_ + 0x3b))->unknown_0_0_ = 1;
 		void* var2 = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)arg0, 0x1f9);

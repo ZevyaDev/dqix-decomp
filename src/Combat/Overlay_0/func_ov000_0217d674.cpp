@@ -47,7 +47,7 @@ extern "C" void func_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
 struct TextWindowManager_0205def8;
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8*, int, int);
 extern "C" int func_020dd3cc(int arg0);
-extern "C" int func_ov000_0217c594(Struct_ov000_02178d28_2* arg0, int arg1);
+extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov000_02178d28_2* battleUI, int delay);
 extern "C" int func_ov000_0217c514(int arg0, int arg1);
 extern "C" Struct_ov000_0217d674* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02178d28_2* battleUI, int memberIndex);
 extern "C" void func_ov000_02175258(Struct_ov000_02178d28_2* arg0);
@@ -58,7 +58,7 @@ extern "C" void func_ov000_0217c638(Struct_ov000_02178d28_2* arg0, int arg1, int
 extern "C" ARM void func_ov000_0217d674(Struct_ov000_02178d28_2* arg0, int arg1, int arg2) {
     arg0->unknown_1d72_ |= 0x100;
     arg0->unknown_1d6b_ = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_188_);
-    if (func_ov000_0217c594(arg0, 0) != 0) {
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         int var0 = arg0->unknown_70_[arg0->unknown_1d6b_];
         arg0->unknown_1d6e_ = 0;

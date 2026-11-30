@@ -12,7 +12,7 @@ struct Struct_ov031_0222481c {
     unsigned char unknown_123_;
 };
 extern Struct_ov031_0222481c* gKeyboard_ov031_02250bfc;
-extern Struct_ov031_022493b8_3 data_ov031_022493b8;
+extern Struct_ov031_022493b8_3 gFullScreenTouchRect_ov031_022493b8;
 extern Struct_ov031_022489c4_3 data_ov031_02248a0c[47];
 extern Struct_ov031_022489c4_3 data_ov031_022489c8;
 extern Struct_ov031_022489c4_3 data_ov031_022489fc[2];
@@ -27,7 +27,7 @@ extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 // USA: func_ov031_0222481c
 extern "C" ARM void func_ov031_0222481c() {
     Struct_ov031_022493b8_3 var0;
-    if (!func_ov031_0223d414(&data_ov031_022493b8)) goto clear;
+    if (!func_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) goto clear;
     {
         int var1 = 0;
         Struct_ov031_022489c4_3* var2 = data_ov031_02248a0c;

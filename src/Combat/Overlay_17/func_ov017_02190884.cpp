@@ -55,10 +55,10 @@ struct Struct_ov017_021d61dc {
 
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
-extern "C" void func_020dc548(signed char arg0, signed char* arg1, signed char* arg2);
+extern "C" void GetLeaderGroupOfMember_020dc548(signed char memberIndex, signed char* outMembers, signed char* outCount);
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" LocalWireless_0202c1a4* func_0202ae18();
-extern "C" GameObject* func_0200fee0(GameState* arg0, int arg1);
+extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 extern "C" char* GetZone3D_02012fe4();
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov017_02190884(int arg0, int* arg1, int* arg2, int arg3
     signed char var4[6];
     unsigned char var5[5];
     var3 = 0;
-    func_020dc548((signed char)arg0, var4, &var3);
+    GetLeaderGroupOfMember_020dc548((signed char)arg0, var4, &var3);
     for (int var6 = 0; var6 < var3; var6++) {
         GameObject* var7 = var0->GetPartyMemberByIndex(var4[var6]);
         if (var7 != NULL && IsOnLadder_02039d7c((char*)var7) != 0) {
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov017_02190884(int arg0, int* arg1, int* arg2, int arg3
     if (var9 == NULL) {
         return;
     }
-    Struct_ov017_02190884_2* var10 = (Struct_ov017_02190884_2*)func_0200fee0(var0, arg0);
+    Struct_ov017_02190884_2* var10 = (Struct_ov017_02190884_2*)GetPlayerByIndex_0200fee0(var0, arg0);
     if (var10 == NULL) {
         return;
     }

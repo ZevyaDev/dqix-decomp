@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_ov017_021c9d2c(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" int SendPartyMemberStatusValues_ov017_021c9d2c(int memberIndex, int currHP, int maxHP, int currMP, int maxMP, int statusFlags, int keptTension, int updateDeathState, int recalculateStats);
 
 // USA: SendPartyMemberPanelStats_ov000_0217616c
 extern "C" ARM void SendPartyMemberPanelStats_ov000_0217616c(char* panel) {
@@ -9,6 +9,6 @@ extern "C" ARM void SendPartyMemberPanelStats_ov000_0217616c(char* panel) {
     if (member == 0) {
         return;
     }
-    func_ov017_021c9d2c(*(int*)(panel + 0x4c), *(short*)(panel + 0xc), *(short*)(panel + 0x8), *(short*)(panel + 0xe),
+    SendPartyMemberStatusValues_ov017_021c9d2c(*(int*)(panel + 0x4c), *(short*)(panel + 0xc), *(short*)(panel + 0x8), *(short*)(panel + 0xe),
                          *(short*)(panel + 0xa), *(int*)(panel + 0x28), 0, 0, 0);
 }

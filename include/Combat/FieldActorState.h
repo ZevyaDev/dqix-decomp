@@ -6,7 +6,7 @@
 // by func_02076b58. The type name is part of the existing
 // dispatcher and member-function-table ABI.
 struct FieldMonster_02076a8c_2 {
-    Struct_02032e58 unknown_0_;
+    GameObject_02032e58 unknown_0_;
     int state_130_;
     int previousState_134_;
     unsigned char unknown_138_;

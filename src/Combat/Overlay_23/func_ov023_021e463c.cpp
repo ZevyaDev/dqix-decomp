@@ -3,11 +3,11 @@
 
 extern "C" void func_ov023_021e6194(void* arg0);
 struct Struct_ov009_02188454 { unsigned int unknown_0_[3]; };
-extern "C" void func_ov023_021e613c(Struct_ov009_02188454* arg0, char* arg1);
+extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* model);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
-extern "C" void func_ov023_021e6088(void* arg0, Struct_ov009_02188454* arg1);
-extern "C" int func_ov023_021e29d0(char* arg0);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
+extern "C" int FindTouchedLayoutGroup_ov023_021e29d0(char* layout);
 
 // USA: func_ov023_021e463c
 extern "C" ARM void func_ov023_021e463c(void* arg0, unsigned int arg1) {
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov023_021e463c(void* arg0, unsigned int arg1) {
     unsigned short var5 = *(unsigned short*)(var0 + Enum_ov023_021e463c_1588);
     if (var5 & 2) {
         int var6 = 0;
-        func_ov023_021e613c(&var3, *(char**)(var0 + Enum_ov023_021e463c_296));
+        GetCharacterModelRotation_ov023_021e613c(&var3, *(char**)(var0 + Enum_ov023_021e463c_296));
         var1 = var3;
         int var7 = var1.unknown_0_[1];
         int var8 = 0x1eb;
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov023_021e463c(void* arg0, unsigned int arg1) {
     } else if (var5 & 1) {
         int var23 = 0, var24 = 0, var25 = 0;
         if (g_touchInput.pressed_) {
-            int var26 = func_ov023_021e29d0(var0 + 0xd4);
+            int var26 = FindTouchedLayoutGroup_ov023_021e29d0(var0 + 0xd4);
             if (var26 == 0x22) var23 = 1;
             if (var26 == 0x23) var24 = 1;
             var25 = 1;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov023_021e463c(void* arg0, unsigned int arg1) {
         if (var23 && var24) {
             *(unsigned short*)(var0 + Enum_ov023_021e463c_1588) |= 2;
         } else if (var23 || var24) {
-            func_ov023_021e613c(&var4, *(char**)(var0 + Enum_ov023_021e463c_296));
+            GetCharacterModelRotation_ov023_021e613c(&var4, *(char**)(var0 + Enum_ov023_021e463c_296));
             var2 = var4;
             if (var23) {
                 var2.unknown_0_[1] += (int)((float)arg1 * 0.08f * 4096.0f);
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov023_021e463c(void* arg0, unsigned int arg1) {
                 var2.unknown_0_[1] -= (int)((float)arg1 * 0.08f * 4096.0f);
             }
             var2.unknown_0_[1] = fix32ReduceAngle0To2Pi(var2.unknown_0_[1]);
-            func_ov023_021e6088(*(void**)(var0 + Enum_ov023_021e463c_296), &var2);
+            SetCharacterModelRotation_ov023_021e6088(*(void**)(var0 + Enum_ov023_021e463c_296), &var2);
         }
         if (var23) {
             *(unsigned short*)(var0 + Enum_ov023_021e463c_1588) |= 0x100;

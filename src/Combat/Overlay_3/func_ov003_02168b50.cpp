@@ -58,7 +58,7 @@ struct Struct_ov003_02168b50_4 {
 };
 
 extern "C" struct Struct_ov003_02168b50* GetMessageWindow_020421a0();
-extern "C" struct Struct_ov003_02168b50_2* func_0206f504();
+extern "C" struct Struct_ov003_02168b50_2* GetFacilityTags_0206f504();
 extern "C" int func_02041fe8(char* arg0, int arg1);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" void ClearMessageParams_02046380(void* window);
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov003_02168b50(struct Struct_ov003_02168b50_4* arg0) {
     struct Struct_0201099c_3* var1 = (struct Struct_0201099c_3*)arg0->unknown_64_;
     if (arg0->unknown_4e8_ == 0) {
         memset(arg0->unknown_7c_, 0, Enum_ov003_02168b50_2400);
-        struct Struct_ov003_02168b50_2* var2 = func_0206f504();
+        struct Struct_ov003_02168b50_2* var2 = GetFacilityTags_0206f504();
         if (var2->unknown_10_[0] != 0) {
             func_02041fe8(arg0->unknown_7c_, (int)var2->unknown_10_);
         }

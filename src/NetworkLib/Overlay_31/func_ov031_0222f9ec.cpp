@@ -10,7 +10,7 @@ extern "C" void func_ov031_0222faac(int, int);
 extern "C" void func_ov031_02234f4c(unsigned short*, int, int, int);
 extern "C" void func_ov031_0222fc48(int, int);
 extern "C" void func_ov031_02234f34();
-extern "C" void func_ov031_0223caec(void*);
+extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
 extern "C" void func_ov031_02230120();
 
 // USA: func_ov031_0222f9ec
@@ -32,6 +32,6 @@ extern "C" ARM void func_ov031_0222f9ec() {
         ++var0;
     } while (var3 < 5);
     func_ov031_02234f34();
-    func_ov031_0223caec(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_);
+    MarkTextLayerForUpload_ov031_0223caec(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_);
     func_ov031_02230120();
 }

@@ -28,7 +28,7 @@ union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int unknown_4_; }; unsi
 extern "C" int HasEnemyTrait_ov000_02156068(void*, int, int, int);
 extern "C" int func_0208824c(unsigned char*);
 extern "C" int func_ov024_021e9464(Struct_ov024_021ddc80_4*, int, int);
-extern "C" int func_ov024_021eb4b0(int, int, int);
+extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, Struct_ov024_021e2bd0_6*, int);
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" void func_0208826c(unsigned char*);
@@ -70,7 +70,7 @@ extern "C" ARM unsigned long long func_ov024_021e3a34(Struct_ov024_021e2bd0_3* a
     Struct_ov024_021e2bd0_6 var5;
     var5.unknown_0_ = 0;
     var5.unknown_4_ = 0;
-    if (func_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_14_, 8))
+    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_14_, 8))
         SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x2b);
     int var6 = HasTension_ov024_021da998((Struct_ov024_021da670_6*)var0);
     func_0208826c((unsigned char*)var0->currentStats_);

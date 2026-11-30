@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 #include "Graphics/itcm/VRAMStaging.h"
 
-struct Struct_02040468;
+struct NPCSpriteCache_02040468;
 struct Struct_0203f370_4 {
     char unknown_0_[0x10];
 };
-extern "C" struct Struct_0203f370_4* func_02040468(struct Struct_02040468* arg0, int arg1);
+extern "C" struct Struct_0203f370_4* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 
 struct Struct_0203f370 {
     char unknown_0_[0x10];
@@ -29,7 +29,7 @@ int StageMemoryToVRAM(VRAMSubregion subregion, const void* data, unsigned int of
     unsigned int length, bool highPriority, bool allocateStagingSpace);
 
 struct Struct_0203f370_3 {
-    struct Struct_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* unknown_0_;
     char unknown_4_[0x28 - 4];
     short unknown_28_;
     char unknown_2a_[0x30 - 0x2a];
@@ -47,7 +47,7 @@ struct Struct_0203f370_3 {
 extern "C" ARM void func_0203f370(struct Struct_0203f370_3* arg0) {
     if (arg0->unknown_34_ == arg0->unknown_48_ && arg0->unknown_30_ == arg0->unknown_44_) return;
 
-    struct Struct_0203f370_4* var0 = func_02040468(arg0->unknown_0_, arg0->unknown_28_);
+    struct Struct_0203f370_4* var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (var0 == 0) return;
 
     struct Struct_0203f370* var1 = (struct Struct_0203f370*)func_0203f1c8((unsigned char*)var0 + 0x10, arg0->unknown_30_);

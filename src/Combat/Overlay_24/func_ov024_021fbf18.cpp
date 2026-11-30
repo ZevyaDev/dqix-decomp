@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int TrySelectTacticOption_ov024_021fe698(void* tacticAI, int option);
-extern "C" void func_ov024_021fdf04(void* arg0, int arg1);
+extern "C" void EvaluateEnemyStatusAction_ov024_021fdf04(void* tacticAI, int statusEffect);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
 struct Struct_ov024_021fbf18 {
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov024_021fbf18(struct Struct_ov024_021fbf18_2* arg0) {
 		RankCandidateAction_ov024_021f9874(arg0, var2, 0, 0);
 	} else {
 		if (TrySelectTacticOption_ov024_021fe698(arg0, 1)) {
-			func_ov024_021fdf04(arg0, 8);
+			EvaluateEnemyStatusAction_ov024_021fdf04(arg0, 8);
 		}
 	}
 }

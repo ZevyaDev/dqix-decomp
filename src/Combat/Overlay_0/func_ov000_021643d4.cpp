@@ -179,7 +179,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" int IsOnLadder_02039d7c(char*);
 struct Struct_02039d84;
 extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
-extern "C" void func_ov017_021d440c(int arg0);
+extern "C" void SendStopLadderAction_ov017_021d440c(int memberIndex);
 extern "C" void func_0203409c(unsigned char*);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void*);
@@ -265,7 +265,7 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
         if (!var13) continue;
         if (IsOnLadder_02039d7c((char*)var13)) {
             StopLadderAction_02039d84((Struct_02039d84*)var13);
-            func_ov017_021d440c(var12);
+            SendStopLadderAction_ov017_021d440c(var12);
             if (var9) {
                 var13->unknown_44_ = var9->unknown_44_;
             }

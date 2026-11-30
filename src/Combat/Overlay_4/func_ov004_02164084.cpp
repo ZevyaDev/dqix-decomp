@@ -111,7 +111,7 @@ extern "C" Struct_ov004_02162dd8* func_ov011_021845f8(void*, int);
 extern "C" void func_ov004_021634b8(void*, int, int);
 extern "C" void SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20*, unsigned short, unsigned short, unsigned int);
 extern "C" void func_ov023_021f6600(void*, int, int);
-extern "C" int func_020119f8(char*, void*);
+extern "C" int GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 struct Struct_02011930;
 extern "C" int func_02011930(void*, Struct_02011930*, void*, void*);
 #if defined(jpn)
@@ -206,7 +206,7 @@ extern "C" ARM int func_ov004_02164084(void* arg0) {
             var20->inline_ov004_02164084_47(7);
             var20->unknown_20_ = data_ov004_02170e3a;
         }
-        if (func_020119f8((char*)var13, 0)) {
+        if (GetCanvassMapAndChoosingFlag_020119f8((char*)var13, 0)) {
             if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var8].discoveryState_ == 1) {
                 var10->inline_ov004_02164084_47(4);
                 var11->inline_ov004_02164084_47(4);
@@ -241,7 +241,7 @@ extern "C" ARM int func_ov004_02164084(void* arg0) {
         } else if (var12->discoveryState_ == 3) {
             func_ov023_021f6600(arg0, var8 + 0x23a, 8);
         }
-        if (func_020119f8((char*)var13, 0)) {
+        if (GetCanvassMapAndChoosingFlag_020119f8((char*)var13, 0)) {
             if (var12->discoveryState_ == 1) {
                 var10->inline_ov004_02164084_47(4);
                 var11->inline_ov004_02164084_47(4);

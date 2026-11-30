@@ -26,7 +26,7 @@ struct Struct_020fdc60_3 {
 
 extern "C" void func_0201f9b8(Struct_020fdcb0_3 *arg0);
 extern "C" void func_0201f9e8(Struct_020fdc60_3 *arg0);
-extern "C" void func_02026644(char *arg0);
+extern "C" void ClearTreasureMarkers_02026644(char *subScreenDisplay);
 
 extern Struct_020fdcb0_3 gPartyStatsCache_020fdcb0[4];
 #if defined(jpn)
@@ -71,7 +71,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_9ba_ = 0;
     arg0->unknown_77c_ = 0;
     arg0->unknown_780_ = 0;
-    func_02026644((char *) arg0);
+    ClearTreasureMarkers_02026644((char *) arg0);
 
     arg0->unknown_9b8_  = 0;
     arg0->unknown_9b9_  = 0;

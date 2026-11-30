@@ -2,7 +2,7 @@
 
 struct Struct_02109bf4_5;
 extern "C" void StopJingleAndResumeMusic_0209c73c(struct Struct_02109bf4_5* manager);
-extern "C" void func_0203aa44(void* arg0);
+extern "C" void RestoreInitialSoundHeapState_0203aa44(void* manager);
 extern "C" int LoadSequence_0203aaf8(void* manager, void* sequenceIndex, int* heapState);
 struct MusicManager_0203aba8;
 extern "C" int PlaySequence_0203aba8(struct MusicManager_0203aba8* manager, void* sequenceIndex, void* handle);
@@ -42,7 +42,7 @@ extern "C" ARM void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int mu
         StopJingleAndResumeMusic_0209c73c((struct Struct_02109bf4_5*)manager);
     }
     manager->musicState_b0_ = 1;
-    func_0203aa44(manager);
+    RestoreInitialSoundHeapState_0203aa44(manager);
     if (musicIndex > 0) {
         LoadSequence_0203aaf8(manager, (void*)musicIndex, &manager->unknown_b4_);
         PlaySequence_0203aba8((struct MusicManager_0203aba8*)manager, (void*)musicIndex, &manager->unknown_bc_);

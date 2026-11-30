@@ -101,7 +101,7 @@ struct FieldMonster_02076a8c_2;
 struct Struct_02010604;
 struct Struct_02018300_3;
 struct Struct_020338d4;
-struct Struct_0202e6a8;
+struct Camera_0202e6a8;
 struct Camera_0202e5c0;
 struct Struct_0202ea4c;
 struct TimedMessageQueue_020d7aa0_2;
@@ -126,7 +126,7 @@ extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" void FacePositionInstantly_020338d4(struct Struct_020338d4* object, struct Struct_ov009_0218aa28* targetPosition);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 extern "C" void func_020338b0(unsigned char* arg0, int arg1);
-extern "C" void func_0202e6a8(struct Struct_0202e6a8* arg0, int arg1);
+extern "C" void SetCameraYaw_0202e6a8(struct Camera_0202e6a8* camera, int yaw);
 extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" void SetCameraEye_0202e5c0(struct Camera_0202e5c0* camera, int x, int y, int z);
 extern "C" void func_0202ea4c(struct Struct_0202ea4c* arg0);
@@ -264,7 +264,7 @@ extern "C" ARM void func_020e3f1c(struct Struct_020e3f1c_4* arg0) {
             }
         }
         func_020338b0((unsigned char*)var10, (int)&var6->unknown_44_);
-        func_0202e6a8((struct Struct_0202e6a8*)var5, 0);
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)var5, 0);
         int var19 = GetCameraDistance_0202e800(var5);
         struct Struct_ov009_0218aa28 var20 = var5->unknown_10_;
         if (arg0->unknown_e_ == 1) {

@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
-struct Struct_02032e58;
+struct GameObject_02032e58;
 
 struct Struct_02010604;
 extern "C" void func_02048c50(unsigned char*);
-extern "C" void ResumeAnimation_0203400c(Struct_02032e58*);
+extern "C" void ResumeAnimation_0203400c(GameObject_02032e58*);
 extern "C" void func_020d76d8(unsigned char* arg0, int arg1);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void* battle, unsigned long long flags, unsigned int flagIndex);
 extern "C" void SetMotion_02033b88(Struct_02010604* object, int motion);
-extern "C" void func_02033fec(Struct_02032e58*);
+extern "C" void func_02033fec(GameObject_02032e58*);
 extern "C" void func_02048c38(unsigned char*);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
 extern "C" void func_020d6f9c(void* arg0, int arg1, int arg2);
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov000_02162dc4(Struct_ov000_02162dc4* arg0, Struct_ov00
     if (arg2 == NULL || (var2 = arg0->unknown_ea4_) == NULL) return;
     var3 = arg2->unknown_4_;
     func_02048c50((unsigned char*)arg2);
-    ResumeAnimation_0203400c((Struct_02032e58*)arg2);
+    ResumeAnimation_0203400c((GameObject_02032e58*)arg2);
     if (arg3 & 1) {
         func_020d76d8(var2, var3);
         return;
@@ -92,14 +92,14 @@ extern "C" ARM void func_ov000_02162dc4(Struct_ov000_02162dc4* arg0, Struct_ov00
         if (var6 == Enum_ov000_02162dc4_5) var6 = Enum_ov000_02162dc4_3;
         arg2->unknown_c1_4_ = 0;
         if (var4) SetMotion_02033b88((Struct_02010604*)arg2, 0);
-        func_02033fec((Struct_02032e58*)arg2);
+        func_02033fec((GameObject_02032e58*)arg2);
         func_02048c38((unsigned char*)arg2);
     }
     if (inline_ov000_02162dc4(arg0, arg6, arg3, 0x10, 0x10, 0xe)) {
         if (var5 == Enum_ov000_02162dc4_B_0) var5 = Enum_ov000_02162dc4_B_2;
         if (var6 == Enum_ov000_02162dc4_5) var6 = Enum_ov000_02162dc4_1;
         func_02048c38((unsigned char*)arg2);
-        if (inline_ov000_02162dc4_2(var3)) func_02033fec((Struct_02032e58*)arg2);
+        if (inline_ov000_02162dc4_2(var3)) func_02033fec((GameObject_02032e58*)arg2);
     } else if (arg2->unknown_c1_4_ == 2) {
         arg2->unknown_c1_4_ = 0;
     }

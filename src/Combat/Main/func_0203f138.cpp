@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_02040468;
+struct NPCSpriteCache_02040468;
 
 struct Struct_0203f138_3 {
     char unknown_0_[0x28];
@@ -12,12 +12,12 @@ struct Struct_0203f138 {
     unsigned int* unknown_c_;
 };
 
-extern "C" struct Struct_0203f138_3* func_02040468(struct Struct_02040468* arg0, int arg1);
+extern "C" struct Struct_0203f138_3* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 extern int data_02114e50;
 
 struct Struct_0203f138_2 {
-    struct Struct_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* unknown_0_;
     char unknown_4_[0x28 - 4];
     short unknown_28_;
     char unknown_2a_[0x30 - 0x2a];
@@ -35,7 +35,7 @@ extern "C" ARM void func_0203f138(struct Struct_0203f138_2* arg0, int arg1) {
     if (arg0->unknown_28_ < 0) {
         return;
     }
-    var0 = func_02040468(arg0->unknown_0_, arg0->unknown_28_);
+    var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (var0 == 0 || var0->unknown_28_ == 0) {
         return;
     }

@@ -102,7 +102,7 @@ char* GetPartyMemberColorPalettes_020a6084();
 Struct_ov026_021d8ba0_6* func_ov026_021dae60(Struct_ov026_021d8ba0_4* arg0, int arg1);
 int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 int func_ov000_021761c8(char* arg0, int arg1);
-int func_ov000_021761ec(char* arg0, int arg1);
+int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
 Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 void* func_020100bc(GameState* gameState);
 int _ZNK8Object3D9GetHeightEv(Struct_ov000_0215ab88* arg0);
@@ -204,7 +204,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
         var21 = var18->unknown_1d_;
         if (var21 < 0) continue;
         var20 = func_ov000_021761c8(arg0->unknown_3760_, var21);
-        var21 = func_ov000_021761ec(arg0->unknown_3760_, var21);
+        var21 = GetEnemyTargetCombatantIndex_ov000_021761ec(arg0->unknown_3760_, var21);
         switch (func_ov000_02171ffc(var18)) {
         case 3:
             var5[var12] = var11;
@@ -285,7 +285,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
         var33 = var31->unknown_1d_;
         if (var33 < 0) continue;
         var34 = func_ov000_021761c8(arg0->unknown_3760_, var33);
-        var33 = func_ov000_021761ec(arg0->unknown_3760_, var33);
+        var33 = GetEnemyTargetCombatantIndex_ov000_021761ec(arg0->unknown_3760_, var33);
         var35 = func_ov000_02171ffc(var31);
         Struct_ov026_021de802 var38;
         var38 = data_ov026_021de822;

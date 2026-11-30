@@ -76,7 +76,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" signed char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equipMenuUI);
-extern "C" void func_ov005_021579ec(Struct_ov005_02153954* arg0, unsigned int arg1, unsigned char arg2);
+extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
 // USA: func_ov005_02156ecc
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
             arg0->unknown_3dbb_ = var3;
         }
     }
-    func_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
     SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
     var0->unknown_634_ |= 0x1 | 0x80;
     arg0->unknown_3dcc_ |= 0x4 | 0x8;

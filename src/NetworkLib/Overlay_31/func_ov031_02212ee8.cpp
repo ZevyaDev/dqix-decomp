@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_022134b0(void);
+extern "C" int GetWifiConnectionStep_ov031_022134b0(void);
 extern "C" int func_ov031_02214334(void);
 extern "C" int func_ov031_022151d4(void);
 extern "C" int func_ov031_02214a04(void);
@@ -15,7 +15,7 @@ void SetIRQInterruptState(int);
 
 // USA: func_ov031_02212ee8
 extern "C" ARM int func_ov031_02212ee8(void) {
-	unsigned int var0 = func_ov031_022134b0();
+	unsigned int var0 = GetWifiConnectionStep_ov031_022134b0();
 	if (var0 == 1) {
 		var0 = func_ov031_022151d4();
 	} else if (var0 < 7) {

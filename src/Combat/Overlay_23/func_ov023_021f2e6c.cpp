@@ -69,10 +69,10 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int func_ov023_021ed92c(void);
 struct Struct_ov023_021eeaac_2;
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2*);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 struct Struct_020d784c;
 extern "C" void func_020d784c(Struct_020d784c*);
-extern "C" int func_ov023_021f4fc8(void);
+extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_02013fb4;
 extern "C" void func_020d7870(void*, void*, Struct_02013fb4*, int, unsigned char);
 struct Struct_020deb08;
@@ -95,7 +95,7 @@ extern "C" int func_ov023_021f3a8c(Struct_ov023_021f2e6c_2*);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" unsigned char* func_ov000_02162d88(void* arg0, unsigned short arg1);
-extern "C" void func_02048614(unsigned char* arg0);
+extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(unsigned char* combatant, int battleState);
 struct Struct_02048850;
 struct Struct_02048850_2;
@@ -242,7 +242,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
             }
         }
         if (var25 == 0) {
-            func_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
             return 0xf;
         }
         *(Struct_ov023_021f2e6c_5**)(arg0 + Enum_ov023_021f2e6c_21908) = (Struct_ov023_021f2e6c_5*)((SafeAllocator*)(arg0 + 0x30))->Allocate(0x18);
@@ -255,7 +255,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
         RequestSingleFontLoad_02094b30(var27, 0x210, 1);
         var1[0] = 1;
     } else if (var5 == 10) {
-        if (func_ov023_021f4fc8() != 0) {
+        if (IsMessageDismissed_ov023_021f4fc8() != 0) {
             var1[0] = 0;
         }
     } else if (var5 == 11) {
@@ -345,7 +345,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
             }
         }
         if (var41 == 0) {
-            func_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
             return 0xf;
         }
         char var43[0x40];
@@ -358,7 +358,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
             void* var45 = 0;
             var2->GetLoadedFileByID(var1[1], &var45, &var44);
             if (var45 == 0) {
-                func_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
+                ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
                 return 0xf;
             }
             void* var46;
@@ -428,7 +428,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
                         if (var57 != 0 && var58 != 0) {
                             int var59 = *(int*)(var57 + 0x13c);
                             int var60 = *(int*)(var57 + 0x144);
-                            func_02048614(var57);
+                            InitEnemy_02048614(var57);
                             *(short*)(var57 + 4) = var54;
                             SetCombatantBattleState_02049c88(var57, var59);
                             func_02048850((Struct_02048850*)var57, (Struct_02048850_2*)var60);
@@ -467,7 +467,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
         }
     } else if (var5 == 5) {
         int var66 = 0;
-        if (func_ov023_021f4fc8() != 0 || *(unsigned char*)(arg0 + Enum_ov023_021f2e6c_21950) != 0) {
+        if (IsMessageDismissed_ov023_021f4fc8() != 0 || *(unsigned char*)(arg0 + Enum_ov023_021f2e6c_21950) != 0) {
             Struct_ov023_021f2e6c_6* var67 = *(Struct_ov023_021f2e6c_6**)(arg0 + Enum_ov023_021f2e6c_21904);
             if (var67->unknown_84_ > 0 && *(short*)(arg0 + Enum_ov023_021f2e6c_21946) > 0) {
                 if (var67->unknown_88_ != 0) {
@@ -487,7 +487,7 @@ extern "C" ARM int func_ov023_021f2e6c(char* arg0) {
                             Struct_ov023_021f2e6c_9 var72 = *func_0202ed64(var71);
                             func_ov000_0216d2d0(var71);
                             func_0202ed0c((Struct_0202ed0c_2*)var71, (Struct_0202ed0c*)&var72);
-                            func_02048614(var69);
+                            InitEnemy_02048614(var69);
                             *(short*)(arg0 + Enum_ov023_021f2e6c_21946) = 0;
                             var66 = 1;
                         }

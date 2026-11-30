@@ -7,18 +7,18 @@
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
-struct Struct_ov017_021d440c {
-	unsigned char unknown_0_;
+struct StopLadderActionPacket_ov017_021d440c {
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	unsigned char unknown_4_;
+	unsigned char memberIndex_4_;
 	unsigned char unknown_5_[15];
 };
 
-// USA: func_ov017_021d440c
-extern "C" ARM void func_ov017_021d440c(int arg0) {
-	Struct_ov017_021d440c var0;
-	void* var1 = func_0202ae24();
-	var0.unknown_0_ = 0x3c;
-	var0.unknown_4_ = (unsigned char)arg0;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendStopLadderAction_ov017_021d440c
+extern "C" ARM void SendStopLadderAction_ov017_021d440c(int memberIndex) {
+	StopLadderActionPacket_ov017_021d440c packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 0x3c;
+	packet.memberIndex_4_ = (unsigned char)memberIndex;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

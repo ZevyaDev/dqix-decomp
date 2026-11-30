@@ -38,7 +38,7 @@ extern "C" int func_ov000_0217c5f4(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*,int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" {
-void GetZone3D_02012fe4();int func_ov000_0217c594(void*,int);
+void GetZone3D_02012fe4();int IsBattleMenuConfirmPressed_ov000_0217c594(void*,int);
 void* FindPartyMemberPanel_ov000_02161318(void*,int);int func_ov000_0217f5dc(void*);
 void func_ov000_02177038(void*,int,int,int,int);
 void func_ov000_02176634(void*,void*,int,int,int);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,i
     int var0=GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_188_);
     if(var0<0)var0=0;
     arg0->unknown_1d6a_=var0;
-    if(func_ov000_0217c594(arg0,5)){
+    if(IsBattleMenuConfirmPressed_ov000_0217c594(arg0,5)){
         arg0->unknown_956_=0;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760,1,0);
         GameState* var1=GameState::GetInstance();

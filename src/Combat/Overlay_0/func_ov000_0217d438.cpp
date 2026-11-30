@@ -53,7 +53,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" int func_ov000_0217c5f4(void* arg0);
-extern "C" int func_ov000_0217c594(void* arg0, int arg1);
+extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* gameObject);
@@ -72,7 +72,7 @@ static inline int inline_ov000_02156cc4_2(signed char arg0) {
 extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, int arg1, int arg2) {
     arg0->unknown_1d72_ |= 0x100;
     arg0->unknown_1d6c_ = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_188_);
-    if (func_ov000_0217c594(arg0, 0) != 0) {
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         GameState* var0 = GameState::GetInstance();
         arg0->unknown_1d72_ |= 0x100;

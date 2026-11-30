@@ -114,7 +114,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_ov025_021e20d8(void* arg0);
 extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
-extern "C" int func_020493c8(unsigned char*);
+extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" int func_02049444(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void func_ov025_021e2114(unsigned char*, void*, int);
@@ -237,7 +237,7 @@ found:
             } else {
                 var42 = GetCombatantCell_020493a4(var37);
             }
-            var38 = func_020493c8(var37);
+            var38 = GetCombatantDestinationCell_020493c8(var37);
             if (var42 == var38) {
                 continue;
             }
@@ -424,7 +424,7 @@ found:
                 }
                 func_ov025_021e120c(var7, GetCombatantCell_020493a4(var79), 1, var81 & 0xff, 0);
                 for (int var83 = 0; var83 < var0; var83++) {
-                    int var84 = func_020493c8(var5[var83].unknown_8_);
+                    int var84 = GetCombatantDestinationCell_020493c8(var5[var83].unknown_8_);
                     if (var84 < 0x51 && var7[var84] == 1) {
                         StopCombatantSidestep_02049ae4(var79);
                         func_0204950c(var79);
@@ -440,7 +440,7 @@ found:
         unsigned char* var87 = (unsigned char*)var2->GetCombatantByIndex(*(unsigned short*)(var85 + 0x20));
         unsigned char* var88 = (unsigned char*)var2->GetCombatantByIndex(*(short*)(var86 + 0xe));
         if (var87 != 0 && var88 != 0) {
-            unsigned int var89 = func_020493c8(var87);
+            unsigned int var89 = GetCombatantDestinationCell_020493c8(var87);
             if (var89 >= 0x51) {
                 var89 = GetCombatantCell_020493a4(var87);
             }

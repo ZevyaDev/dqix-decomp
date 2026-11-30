@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_ov025_021e8cf0
-extern "C" ARM void* func_ov025_021e8cf0(char* arg0, int arg1) {
-    if (arg1 < 0 || arg1 >= 0x10) {
+// USA: GetEffectObjectSlot_ov025_021e8cf0
+extern "C" ARM void* GetEffectObjectSlot_ov025_021e8cf0(char* bactResources, int slotIndex) {
+    if (slotIndex < 0 || slotIndex >= 0x10) {
         return NULL;
     }
-    return arg0 + 0x1dc + arg1 * 4;
+    return bactResources + 0x1dc + slotIndex * 4;
 }

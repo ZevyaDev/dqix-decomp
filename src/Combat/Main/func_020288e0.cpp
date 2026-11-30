@@ -26,7 +26,7 @@ struct Struct_020288e0_2 {
     int unknown_15c_;
 };
 
-extern "C" GameObject* func_0200fee0(GameState* arg0, int arg1);
+extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 extern "C" int func_02053ed0(void* arg0);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" void func_020289c4(Struct_020288e0*);
@@ -41,7 +41,7 @@ extern "C" ARM void func_020288e0(Struct_020288e0* arg0)
         if (!var2->unknown_2_2_) continue;
         bool var4 = false;
         for (int var5 = 0; var5 < 4; ++var5) {
-            GameObject* var6 = func_0200fee0(var0, var5);
+            GameObject* var6 = GetPlayerByIndex_0200fee0(var0, var5);
             if (var6 == NULL) continue;
             if (!func_02053ed0(var6)) {
                 if (((Object3D*)var6)->GetField06() != var3) continue;

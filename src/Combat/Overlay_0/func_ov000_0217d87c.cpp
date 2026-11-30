@@ -77,7 +77,7 @@ extern "C" int func_ov000_0218158c(void* arg0, int arg1);
 extern "C" void func_020de848(void* itemTable);
 extern "C" int LoadItemTableByIds_020de9a4(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, void* itemIds, unsigned short itemIdCount);
 extern "C" int func_0207c984(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
-extern "C" int func_ov000_0217c594(Struct_ov000_02178d28_2* arg0, int arg1);
+extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov000_02178d28_2* battleUI, int delay);
 extern "C" Struct_ov000_0217d674* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02178d28_2* battleUI, int memberIndex);
 extern "C" void func_ov000_02175258(Struct_ov000_02178d28_2* arg0);
 extern "C" void func_ov000_02176634(Struct_ov000_02178d28_2* arg0, void* arg1, int arg2, int arg3, int arg4);
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov000_0217d87c(Struct_ov000_02178d28_2* arg0, int arg1,
     if (var0 != var1) {
         return;
     }
-    if (func_ov000_0217c594(arg0, 5) != 0) {
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 5) != 0) {
         arg0->unknown_956_ = 0;
         GameState* var3 = GameState::GetInstance();
         unsigned char* var4 = (unsigned char*)GetParty_02010828(var3);

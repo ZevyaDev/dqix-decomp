@@ -23,9 +23,9 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
 #else
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
-extern "C" int func_ov023_021f4fc8(void);
+extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_ov023_021eeaac_2;
-extern "C" void func_ov023_021eefac(struct Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState);
 
 extern "C" int* _ZZ21inline_ov023_021f4c04vE1s;
 
@@ -63,11 +63,11 @@ extern "C" ARM int func_ov023_021f2638(unsigned char* arg0) {
         }
         *var1 = *var1 + 1;
     } else if (var5 == 1) {
-        if (func_ov023_021f4fc8() != 0 || *(int*)(var3 + 0x868) == 0) {
+        if (IsMessageDismissed_ov023_021f4fc8() != 0 || *(int*)(var3 + 0x868) == 0) {
             *var1 = *var1 + 1;
         }
     } else if (var5 == 2) {
-        func_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var1);
+        ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var1);
         if (*(unsigned char*)(arg0 + 0x5af0) != 0 || *(int*)(arg0 + 0x7014) != 0) {
             int var11 = func_ov023_021f4438(arg0);
             if (var11 != 0) return 0xd;
@@ -126,11 +126,11 @@ extern "C" ARM int func_ov023_021f2638(unsigned char* arg0) {
         }
         *var13 = *var13 + 1;
     } else if (var17 == 1) {
-        if (func_ov023_021f4fc8() != 0 || *(int*)(var15 + 0x998) == 0) {
+        if (IsMessageDismissed_ov023_021f4fc8() != 0 || *(int*)(var15 + 0x998) == 0) {
             *var13 = *var13 + 1;
         }
     } else if (var17 == 2) {
-        func_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var13);
+        ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var13);
         if (*(unsigned char*)(arg0 + 0x5900) != 0 || *(int*)(arg0 + 0x6e24) != 0) {
             int var30 = func_ov023_021f4438(arg0);
             if (var30 != 0) return 0xd;

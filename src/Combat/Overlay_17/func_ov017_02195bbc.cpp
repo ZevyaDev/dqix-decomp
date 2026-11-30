@@ -25,7 +25,7 @@ extern "C" void DrawTaskQueue3D_ov017_021a3dcc(int queue);
 extern "C" void DrawZone_02016874(Zone3D* zone);
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 extern "C" int GetTitleState_0201201c(void* gameState);
-extern "C" void func_0202343c(void* arg0);
+extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" Struct_0203dde0_2* GetNPCManager_0203cf4c();
 extern "C" void func_0203de84(void* arg0);
 extern "C" void func_0203dde0(Struct_0203dde0_2* arg0);
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
         }
     }
     if (GetGameMode_0200fb9c((char*)var3) != 6 && GetTitleState_0201201c(var3) != 5) {
-        func_0202343c(arg0->unknown_36d0_);
+        DrawSubScreenDisplay_0202343c(arg0->unknown_36d0_);
     }
     if (IsBrightnessOutsideValidRange((GameResources*)arg0, false) != 0) {
         return;

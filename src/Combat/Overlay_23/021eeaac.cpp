@@ -40,7 +40,7 @@ extern "C" void ClearSkillTable_0209a338(SkillTable_0200f3a4_8* table);
 extern "C" void BuildSkillTable_0209a470(SkillTable_0209a470* table, SafeAllocator* allocator, Struct_02013fb4* scriptData, int scriptSize);
 extern "C" void ClearSpellTable_0209a804(int* table);
 extern "C" void BuildSpellTable_0209a8b4(SpellTable_02086f24_6* table, SafeAllocator* allocator, Struct_02013fb4* scriptData, int scriptSize);
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 
 extern "C" int* _ZZ21inline_ov023_021f4c04vE1s;
 extern const char* gItemDataPath_020f2a38;
@@ -222,7 +222,7 @@ extern "C" ARM int func_ov023_021eeaac(char* arg0) {
         ClearSpellTable_0209a804(var2 + 0xf0 / 4);
         BuildSpellTable_0209a8b4((SpellTable_02086f24_6*)(var2 + 0xf0 / 4), var3, (Struct_02013fb4*)var32, var31);
         var1->RemoveTask(var2[1]);
-        func_ov023_021eefac((Struct_ov023_021eeaac_2*)var2);
+        ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var2);
         return 3;
     }
     return *(int*)(arg0 + Enum_ov023_021eeaac_3756);

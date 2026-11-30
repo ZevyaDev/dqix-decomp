@@ -43,7 +43,7 @@ extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void func_ov000_02163b60(void*);
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2*);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 extern "C" Struct_ov000_0217964c_2* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
@@ -65,7 +65,7 @@ Struct_ov023_021ef6f4* GetZone3D_02012fe4();
 void __clear(void*, unsigned int);
 void InitEnemyNoun_020e4ce8(void*, Struct_ov000_0217964c_2*, int);
 void StartMessage_0204500c(MessageWindow_020465c0*, const char*, int, int);
-int func_ov023_021f4fc8();
+int IsMessageDismissed_ov023_021f4fc8();
 void ResetBattleCamera_ov000_0216d370(void*, int, int, int);
 void SetBattlingPartyMembersVisible_ov000_02163b90(Struct_ov023_021ef6f4_3*, int);
 int GetMessageChoice_020457e0(MessageWindow_020465c0*);
@@ -86,7 +86,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
         if (!IsLocalWirelessOn_0202b7d8((int*)var3) || arg0->unknown_2a0_->unknown_2a_ == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var3)) {
             func_ov000_02163b60(arg0);
             var1->unknown_0_ = 1;
-        } else { func_ov023_021eefac(var1); return 5; }
+        } else { ResetBattleEndPhaseState_ov023_021eefac(var1); return 5; }
     } else if (var1->unknown_0_ == 1) {
         int var7 = 1;
         if (var4->legacy_.bossID_ == 9) var7 = 3;
@@ -111,7 +111,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             var1->unknown_0_ = 2;
         } else var1->unknown_0_ = 3;
     } else if (var1->unknown_0_ == 2) {
-        if (!IsJinglePlaying_0209ca2c(gMusicManager_02109bf4) && func_ov023_021f4fc8()) var1->unknown_0_ = 3;
+        if (!IsJinglePlaying_0209ca2c(gMusicManager_02109bf4) && IsMessageDismissed_ov023_021f4fc8()) var1->unknown_0_ = 3;
     } else if (var1->unknown_0_ == 3) {
         ResetBattleCamera_ov000_0216d370(&arg0->unknown_c18_, 1, 1, 1);
         int var11 = 0x3000;
@@ -158,7 +158,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
         var2->unknown_998_ = 1;
         var1->unknown_0_ = 4;
     } else if (var1->unknown_0_ == 4) {
-        if (func_ov023_021f4fc8()) {
+        if (IsMessageDismissed_ov023_021f4fc8()) {
             if (var4->legacy_.level_ >= 99) {
                 sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1d));
                 Struct_ov000_0217964c_2* var22 = GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0]);
@@ -182,7 +182,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             }
         }
     } else if (var1->unknown_0_ == 5) {
-        if (func_ov023_021f4fc8()) {
+        if (IsMessageDismissed_ov023_021f4fc8()) {
             GetPartyMemberBaseByIndex_0200ff1c(var0, GetProtagonistObjectIndex_020100a8(var0));
             sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1e));
             Struct_ov000_0217964c_2* var24 = GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0]);
@@ -200,7 +200,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
         if (var2->unknown_9a0_ != 3) return arg0->unknown_eac_;
         if (!GetMessageChoice_020457e0(var2)) var1->unknown_0_ = 7; else var1->unknown_0_ = 8;
     } else if (var1->unknown_0_ == 7) {
-        if (func_ov023_021f4fc8()) {
+        if (IsMessageDismissed_ov023_021f4fc8()) {
             arg0->unknown_576c_ = 1;
             sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1f));
             Struct_ov000_0217964c_2* var25 = GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0]);
@@ -225,7 +225,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
         func_02011744(var0);
         var1->unknown_0_ = 10;
     } else if (var1->unknown_0_ == 9) {
-        if (func_ov023_021f4fc8()) {
+        if (IsMessageDismissed_ov023_021f4fc8()) {
             int var26 = var4->legacy_.GetLearnedMove(var4->legacy_.level_, 1);
             if (var26) {
                 Struct_ov023_021ef6f4_2* var27 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)var26);
@@ -244,7 +244,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
     } else if (var1->unknown_0_ == 10) {
         if (!GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0])->GetInheritedAlpha() || !arg0->unknown_6e2e_) var1->unknown_0_ = 11;
     } else if (var1->unknown_0_ == 11) {
-        if (func_ov023_021f4fc8()) { func_ov023_021eefac(var1); return 5; }
+        if (IsMessageDismissed_ov023_021f4fc8()) { ResetBattleEndPhaseState_ov023_021eefac(var1); return 5; }
     }
     return arg0->unknown_eac_;
 }

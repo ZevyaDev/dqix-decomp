@@ -2,8 +2,8 @@
 
 struct Struct_ov009_02188454 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
-extern "C" void func_ov023_021e6088(void* arg0, Struct_ov009_02188454* arg1);
-extern "C" void func_ov023_021e613c(Struct_ov009_02188454* arg0, char* arg1);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
+extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* model);
 extern "C" void func_ov023_021e6158(void* arg0, int arg1);
 
 struct Struct_ov023_021e447c {
@@ -31,8 +31,8 @@ extern "C" ARM void func_ov023_021e447c(Struct_ov023_021e447c* arg0) {
         SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_12c_, 0x1eb);
     } else {
         Struct_ov009_02188454 var0;
-        func_ov023_021e613c(&var0, (char*)arg0->unknown_128_);
-        func_ov023_021e6088(arg0->unknown_12c_, &var0);
+        GetCharacterModelRotation_ov023_021e613c(&var0, (char*)arg0->unknown_128_);
+        SetCharacterModelRotation_ov023_021e6088(arg0->unknown_12c_, &var0);
     }
     void* var1 = arg0->unknown_128_;
     arg0->unknown_128_ = arg0->unknown_12c_;

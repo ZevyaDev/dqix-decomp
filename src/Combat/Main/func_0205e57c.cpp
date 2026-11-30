@@ -40,7 +40,7 @@ extern "C" int func_0205e830(struct Struct_0205e57c_6* arg0, int arg1);
 
 struct LocalWireless_0202c1a4;
 extern "C" void* func_0202ae18(void);
-extern "C" void* func_0202c19c(void* arg0);
+extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 
@@ -89,7 +89,7 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
         return;
     }
 
-    struct Struct_0205e57c_2* var1 = (struct Struct_0205e57c_2*)func_0202c19c(var0);
+    struct Struct_0205e57c_2* var1 = (struct Struct_0205e57c_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(var0);
     for (int var2 = 0; var2 < 5; var2++) {
         if (var1->unknown_10_[var2].unknown_0_ != 0xff) {
             data_0210874c += 0x10;
@@ -104,7 +104,7 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
         if (var5 == NULL) continue;
         if (var5->unknown_16_ & 1) {
             var4 = 1;
-            struct Struct_0205e57c_2* var6 = (struct Struct_0205e57c_2*)func_0202c19c(func_0202ae18());
+            struct Struct_0205e57c_2* var6 = (struct Struct_0205e57c_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(func_0202ae18());
             for (int var7 = 0; var7 < 5; var7++) {
                 if (var6->unknown_10_[var7].unknown_0_ != 0xff) {
                     var4 = 0;

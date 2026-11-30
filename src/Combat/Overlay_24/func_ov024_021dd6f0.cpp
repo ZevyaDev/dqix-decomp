@@ -5,7 +5,7 @@
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
-extern "C" void func_020882dc(void* arg0);
+extern "C" void ClearParalysis_020882dc(void* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -33,7 +33,7 @@ extern "C" ARM void* func_ov024_021dd6f0(struct Struct_ov024_021dd6f0_4* arg0, i
 	unsigned short var2;
 	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0) && arg6 != 0) {
 		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
-		func_020882dc((void*)var0->currentStats_);
+		ClearParalysis_020882dc((void*)var0->currentStats_);
 		SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var1, 0x1a);
 		((struct Struct_ov024_021dd6f0_3*)((char*)var0->currentStats_ + 0x3b))->unknown_0_0_ = 1;
 		arg0->unknown_14_++;

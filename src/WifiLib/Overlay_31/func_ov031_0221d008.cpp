@@ -26,13 +26,13 @@ extern unsigned char data_ov031_0224f440[8];
 extern Struct_ov031_0224e6e0_5 gAOSSSession_ov031_0224e6e0;
 extern unsigned char data_ov031_0224e704[0x1c];
 extern Struct_ov031_0224e700_2 data_ov031_0224e700;
-extern "C" void func_ov031_0221e52c(void*, int, unsigned int);
+extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 
 // USA: func_ov031_0221d008
 extern "C" THUMB void func_ov031_0221d008(Struct_ov017_021d1118* arg0) {
-    func_ov031_0221e52c(data_ov031_0224f440, 0, 8);
+    Memset_ov031_0221e52c(data_ov031_0224f440, 0, 8);
     gAOSSSession_ov031_0224e6e0.unknown_10_ = 1;
-    func_ov031_0221e52c(data_ov031_0224e704, 0, 0x1c);
+    Memset_ov031_0221e52c(data_ov031_0224e704, 0, 0x1c);
     gAOSSSession_ov031_0224e6e0.unknown_24_ = arg0->unknown_6_;
     gAOSSSession_ov031_0224e6e0.unknown_28_ = arg0->unknown_4_;
     gAOSSSession_ov031_0224e6e0.unknown_2c_ = arg0->unknown_0_ & 0xf;

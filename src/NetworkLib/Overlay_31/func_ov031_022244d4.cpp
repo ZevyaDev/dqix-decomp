@@ -20,7 +20,7 @@ struct Struct_ov031_022244d4 {
 };
 extern Struct_ov031_022244d4* gKeyboard_ov031_02250bfc;
 
-extern Struct_ov031_022493b8_2 data_ov031_022493b8;
+extern Struct_ov031_022493b8_2 gFullScreenTouchRect_ov031_022493b8;
 extern Struct_ov031_022489c4_2 data_ov031_02248a0c[47];
 extern Struct_ov031_022489c4_2 data_ov031_022489c8;
 extern unsigned char* data_ov031_0224b424[];
@@ -38,7 +38,7 @@ extern Struct_ov031_022489c4_2 data_ov031_022489f8;
 // USA: func_ov031_022244d4
 extern "C" ARM void func_ov031_022244d4(void) {
     gKeyboard_ov031_02250bfc->unknown_11c_ = 0;
-    if (!func_ov031_0223d5ac(&data_ov031_022493b8)) return;
+    if (!func_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) return;
     Struct_ov031_022493b8_2 var0;
     int var1;
     for (var1 = 0; var1 < 47; var1++) {

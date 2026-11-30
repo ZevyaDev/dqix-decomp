@@ -46,7 +46,7 @@ struct Struct_02024d48;
 
 extern "C" void *GetBGVRAMManager_0203b628();
 extern "C" void *GetZone3D_02012fe4();
-extern "C" void func_0203b718(void *arg0, int arg1, int arg2, int arg3);
+extern "C" void FillBGScreenBuffer_0203b718(void *bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void func_0203bcb8(Struct_02020fc4_3 *arg0, int arg1, int arg2);
 extern "C" void func_0202441c(Struct_0202441c *arg0);
@@ -74,7 +74,7 @@ extern "C" ARM void func_02024e78(void *arg0) {
 
     if (var0->unknown_55c_) {
         var0->unknown_55c_ = 0;
-        func_0203b718(var2, 1, 0, 0);
+        FillBGScreenBuffer_0203b718(var2, 1, 0, 0);
         for (int var10 = 0; var10 < var0->unknown_30_; var10++) {
             Struct_02024518_3 *var11 = func_02027878(static_cast<Struct_02024518_2 *>(arg0), var0->unknown_2c_[var10].unknown_4_);
             if (var11) {
@@ -161,7 +161,7 @@ extern "C" ARM void func_020251bc(void *arg0) {
 
     if (var0->unknown_55c_) {
         var0->unknown_55c_ = 0;
-        func_0203b718(var2, 1, 0, var0->unknown_74_);
+        FillBGScreenBuffer_0203b718(var2, 1, 0, var0->unknown_74_);
         for (int var12 = 0; var12 < var0->unknown_30_; var12++) {
             Struct_02024518_3 *var13 =
                 func_02027878(reinterpret_cast<Struct_02024518_2 *>(arg0), var0->unknown_2c_[var12].unknown_4_);

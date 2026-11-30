@@ -34,8 +34,8 @@ extern "C" void func_020209d0(void* arg0);
 extern "C" void func_0203b66c(char* arg0);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
-extern "C" void func_0203b718(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_0203ba74(void* arg0);
+extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
+extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void WaitForVBlank_020c9820(void);
 #if defined(jpn)
 extern "C" void func_02020cb8(void* arg0, int arg1);
@@ -58,8 +58,8 @@ extern "C" void func_02026898(void* arg0);
 extern "C" void func_02026f34(void* arg0);
 #endif
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
-extern "C" void func_0202343c(void* arg0);
-extern "C" void func_02026b7c(unsigned char* arg0);
+extern "C" void DrawSubScreenDisplay_0202343c(void* display);
+extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
 extern "C" void func_02026bdc(void* arg0, int arg1);
 extern "C" int func_02020b98(void* arg0);
 
@@ -143,9 +143,9 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
         func_0203b66c(var7);
         func_0203bd78(var6);
         ResetOAMManager_0203bd24(var6);
-        func_0203b718(var7, 1, 0, 0);
-        func_0203b718(var7, 1, 1, 0);
-        func_0203ba74(var7);
+        FillBGScreenBuffer_0203b718(var7, 1, 0, 0);
+        FillBGScreenBuffer_0203b718(var7, 1, 1, 0);
+        UploadBGScreenBuffers_0203ba74(var7);
         WaitForVBlank_020c9820();
 #if defined(jpn)
         func_02020cb8(arg0, arg0->unknown_9fc_);
@@ -238,8 +238,8 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
         arg0->unknown_9c3_ = 0;
         arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
         WaitForVBlank_020c9820();
-        func_0202343c(arg0);
-        func_02026b7c((unsigned char*)arg0);
+        DrawSubScreenDisplay_0202343c(arg0);
+        InvalidatePartyMapIcons_02026b7c((unsigned char*)arg0);
         func_02026bdc(arg0, 0);
     }
 }

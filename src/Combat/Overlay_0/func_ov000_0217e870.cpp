@@ -47,7 +47,7 @@ extern int data_ov000_02184294[2];
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" Struct_ov000_0217e870* FindPartyMemberPanel_ov000_02161318(Struct_ov004_021707e8*, int);
-extern "C" int func_ov000_0217c594(Struct_ov004_021707e8*, int);
+extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov004_021707e8*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void func_ov000_02176e3c(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int, int);
 extern "C" void func_ov000_02170db0(Struct_ov000_0217e870*);
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov000_0217e870(Struct_ov004_021707e8* arg0, int arg1, i
     GameState* var0 = GameState::GetInstance();
     Struct_ov000_0217e870_2* var1 = (Struct_ov000_0217e870_2*)GetParty_02010828(var0);
     Struct_ov000_0217e870* var2 = FindPartyMemberPanel_ov000_02161318(arg0, GetProtagonistObjectIndex_020100a8(var0));
-    if (func_ov000_0217c594(arg0, 0)) {
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0)) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         if (!var2) return;
         func_ov000_02176e3c(arg0, var2, arg0->unknown_1d60_[arg0->unknown_1d68_], G02184294(1), G02184294(0), 1);

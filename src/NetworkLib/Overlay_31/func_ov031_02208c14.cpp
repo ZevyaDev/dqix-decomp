@@ -26,7 +26,7 @@ extern "C" void func_ov031_0220bb7c(unsigned short* arg0, unsigned short* arg1, 
 extern "C" void func_ov031_0220bc7c(unsigned short* arg0, int arg1);
 extern "C" void func_ov031_0220c0dc(unsigned short* arg0, unsigned short* arg1,
     unsigned short* arg2, unsigned short* arg3, int arg4, unsigned short* arg5);
-extern void* (*data_ov031_0224c994)(unsigned int);
+extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
 // USA: func_ov031_02208c14
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_02208c14(unsigned char* arg0, unsigned char* arg1
     if (arg2 == 0 || arg2->unknown_0_.unknown_0_ == 0)
         return;
     var0 = (arg2->unknown_0_.unknown_0_ * 2) / 2 + 1;
-    var1 = (unsigned short*)data_ov031_0224c994(var0 * 0x14);
+    var1 = (unsigned short*)gIPStackAllocateFunction_ov031_0224c994(var0 * 0x14);
     if (var1 == 0)
         return;
     var2 = var1 + var0;

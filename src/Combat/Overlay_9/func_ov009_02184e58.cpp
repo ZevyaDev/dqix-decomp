@@ -498,22 +498,22 @@ struct CompanionCreationMenu_ov009_021855dc {
     unsigned char unknown_da3_;
 };
 
-// USA: func_ov009_021855dc
+// USA: SetCompanionCreationStep_ov009_021855dc
 #if defined(jpn)
-extern "C" ARM void func_ov009_021867bc(unsigned char* arg0, int arg1) {
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step) {
 #else
-extern "C" ARM void func_ov009_021855dc(unsigned char* arg0, int arg1) {
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step) {
 #endif
-    CompanionCreationMenu_ov009_021855dc* var0 = (CompanionCreationMenu_ov009_021855dc*)arg0;
-    signed char var1 = (signed char)arg1;
-    var0->step_c58_ = var1;
-    var0->unknown_c59_ = 0;
-    int var2 = var0->unknown_da3_;
-    if (var0->furthestSteps_da0_[var2] < arg1)
-        var0->furthestSteps_da0_[var2] = var1;
-    var0->unknown_d9c_ |= 0x1100;
-    if (arg1 != 9 && arg1 != 11 && arg1 != 12)
-        var0->unknown_d9c_ |= 0x80;
+    CompanionCreationMenu_ov009_021855dc* companionCreationMenu = (CompanionCreationMenu_ov009_021855dc*)menu;
+    signed char stepByte = (signed char)step;
+    companionCreationMenu->step_c58_ = stepByte;
+    companionCreationMenu->unknown_c59_ = 0;
+    int gender = companionCreationMenu->unknown_da3_;
+    if (companionCreationMenu->furthestSteps_da0_[gender] < step)
+        companionCreationMenu->furthestSteps_da0_[gender] = stepByte;
+    companionCreationMenu->unknown_d9c_ |= 0x1100;
+    if (step != 9 && step != 11 && step != 12)
+        companionCreationMenu->unknown_d9c_ |= 0x80;
 }
 
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
@@ -719,7 +719,7 @@ extern "C" void func_ov023_021d99a4(void* arg0);
 extern "C" void func_ov023_021d9c7c(void* arg0);
 extern "C" void func_ov023_021d9da4(void* arg0);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c* windowManager, int windowId, int palette);
-extern "C" void func_ov009_021855dc(unsigned char* arg0, int arg1);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 
 #if defined(jpn)
 #define data_ov009_0218acb0 data_ov009_0218bc25
@@ -754,12 +754,11 @@ extern const char data_ov009_0218ad26[];
 extern const char data_ov009_0218ad28[];
 
 #if defined(jpn)
-#define func_ov009_021855dc func_ov009_021867bc
 extern "C" void func_020e0484(void* arg0, SafeAllocator* arg1, const char* arg2, const void* arg3, int arg4, int arg5);
 extern "C" void func_ov009_02185888(void* arg0);
 extern "C" void func_ov009_02185850(void* arg0);
 extern "C" int func_ov009_02185c58(void* arg0);
-extern "C" void func_ov009_021867bc(unsigned char* arg0, int arg1);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 #define MODEL0 arg0->unknown_7f0_[0]
 #define MODEL1 arg0->unknown_7f0_[1]
 #define TABLE_A arg0->unknown_7d8_
@@ -1240,7 +1239,7 @@ extern "C" ARM void func_ov009_02185634(Struct_ov009_02185634_6* arg0)
         arg0->unknown_ee_ = 1;
         func_ov009_02185c58(arg0->unknown_dc_);
 #endif
-        func_ov009_021855dc((unsigned char*)arg0, 1);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 1);
     }
 }
 
@@ -1256,10 +1255,9 @@ extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
 extern "C" void func_ov023_021e6158(Struct_ov009_021863d0* arg0, int arg1);
 #if defined(jpn)
-extern "C" void func_ov009_021867bc(unsigned char*, int);
-#define func_ov009_021855dc func_ov009_021867bc
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
-extern "C" void func_ov009_021855dc(unsigned char* arg0, int arg1);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 #endif
 
 // USA: func_ov009_021863d0
@@ -1318,7 +1316,7 @@ extern "C" ARM void func_ov009_021863d0(Struct_ov009_021842a0* arg0)
         }
         if (var2 == -2)
         {
-            func_ov009_021855dc((unsigned char*)arg0, 2);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 2);
             return;
         }
         if (var2 == -3)
@@ -1331,14 +1329,14 @@ extern "C" ARM void func_ov009_021863d0(Struct_ov009_021842a0* arg0)
 #else
                 *((unsigned char*)var0 + 0x63d4) = 0;
 #endif
-            func_ov009_021855dc((unsigned char*)arg0, 11);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
             return;
         }
         if (var2 >= 101 && var2 <= 108)
         {
             int var4 = var2 - 100;
             if (var4 <= arg0->unknown_da0_[arg0->unknown_da3_] && var4 != arg0->unknown_c58_)
-                func_ov009_021855dc((unsigned char*)arg0, (unsigned char)var4);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var4);
         }
     }
 }
@@ -1349,10 +1347,9 @@ extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
 #if defined(jpn)
-extern "C" ARM void func_ov009_021867bc(unsigned char *arg0, int arg1);
-#define func_ov009_021855dc func_ov009_021867bc
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #else
-extern "C" ARM void func_ov009_021855dc(unsigned char *arg0, int arg1);
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #endif
 
 // USA: func_ov009_021865dc
@@ -1383,11 +1380,11 @@ extern "C" ARM void func_ov009_021865dc(Struct_ov009_021842a0* arg0) {
 	}
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
-		func_ov009_021855dc((unsigned char*)arg0, 3);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 3);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021855dc((unsigned char*)arg0, 1);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 1);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -1402,7 +1399,7 @@ extern "C" ARM void func_ov009_021865dc(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" void func_ov009_02188c2c(Struct_ov009_021842a0* arg0);
@@ -1411,10 +1408,9 @@ extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
 #if defined(jpn)
-extern "C" ARM void func_ov009_021867bc(unsigned char* arg0, int arg1);
-#define func_ov009_021855dc func_ov009_021867bc
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 #else
-extern "C" ARM void func_ov009_021855dc(unsigned char* arg0, int arg1);
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 #endif
 
 extern "C" int func_0202ee38(char* arg0, int arg1, int arg2);
@@ -1473,10 +1469,10 @@ extern "C" ARM void func_ov009_021866f0(Struct_ov009_021842a0* arg0) {
     int var7 = func_ov009_02188ee8(arg0);
     int var8 = 0;
     if (var7 == -2) {
-        func_ov009_021855dc((unsigned char*)arg0, 6);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 6);
         var8 = 1;
     } else if (var7 == -3) {
-        func_ov009_021855dc((unsigned char*)arg0, 4);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 4);
         var8 = 1;
     } else if (var7 >= 0x65 && var7 <= 0x6c) {
         int var9 = arg0->unknown_da3_;
@@ -1485,7 +1481,7 @@ extern "C" ARM void func_ov009_021866f0(Struct_ov009_021842a0* arg0) {
         if (var10 <= var11) {
             signed char var12 = arg0->unknown_c58_;
             if (var10 != var12) {
-                func_ov009_021855dc((unsigned char*)arg0, var10 & 0xff);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var10 & 0xff);
                 var8 = 1;
             }
         }
@@ -1505,10 +1501,9 @@ extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
 #if defined(jpn)
-extern "C" ARM void func_ov009_021867bc(unsigned char *arg0, int arg1);
-#define func_ov009_021855dc func_ov009_021867bc
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #else
-extern "C" ARM void func_ov009_021855dc(unsigned char *arg0, int arg1);
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #endif
 
 // USA: func_ov009_021868c4
@@ -1539,11 +1534,11 @@ extern "C" ARM void func_ov009_021868c4(Struct_ov009_021842a0* arg0) {
 	}
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
-		func_ov009_021855dc((unsigned char*)arg0, 4);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 4);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021855dc((unsigned char*)arg0, 2);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 2);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -1558,7 +1553,7 @@ extern "C" ARM void func_ov009_021868c4(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" void func_ov009_02188c2c(Struct_ov009_021842a0* arg0);
@@ -1567,10 +1562,9 @@ extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
 #if defined(jpn)
-extern "C" ARM void func_ov009_021867bc(unsigned char *arg0, int arg1);
-#define func_ov009_021855dc func_ov009_021867bc
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #else
-extern "C" ARM void func_ov009_021855dc(unsigned char *arg0, int arg1);
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #endif
 
 // USA: func_ov009_021869d8
@@ -1601,11 +1595,11 @@ extern "C" ARM void func_ov009_021869d8(Struct_ov009_021842a0* arg0) {
 	}
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
-		func_ov009_021855dc((unsigned char*)arg0, 5);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 5);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021855dc((unsigned char*)arg0, 3);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 3);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -1620,7 +1614,7 @@ extern "C" ARM void func_ov009_021869d8(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" void func_ov009_02188c2c(Struct_ov009_021842a0* arg0);
@@ -1629,10 +1623,9 @@ extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" void func_ov009_02188944(Struct_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0* arg0);
 #if defined(jpn)
-extern "C" ARM void func_ov009_021867bc(unsigned char *arg0, int arg1);
-#define func_ov009_021855dc func_ov009_021867bc
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #else
-extern "C" ARM void func_ov009_021855dc(unsigned char *arg0, int arg1);
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
 #endif
 
 // USA: func_ov009_02186aec
@@ -1664,11 +1657,11 @@ extern "C" ARM void func_ov009_02186aec(Struct_ov009_021842a0* arg0) {
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
 		const unsigned char var9 = 7;
-		func_ov009_021855dc((unsigned char*)arg0, var9);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var9);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021855dc((unsigned char*)arg0, 5);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 5);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -1683,5 +1676,5 @@ extern "C" ARM void func_ov009_02186aec(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }

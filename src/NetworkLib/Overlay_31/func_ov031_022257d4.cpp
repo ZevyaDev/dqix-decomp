@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int listIndex, void* task);
-extern "C" void func_ov031_0223ba20(int arg0);
+extern "C" void FreeSprite_ov031_0223ba20(int sprite);
 
 struct Struct_ov031_02226d48;
 extern "C" void func_ov031_0223c534(Struct_ov031_02226d48* arg0);
@@ -35,13 +35,13 @@ extern "C" ARM void func_ov031_022257d4(void* arg0) {
 		for (var1 = 0; var1 < 4; var1++) {
 			func_ov031_0223c534(gKeyboard_ov031_02250bfc->unknown_0_[var0][var1]);
 			if (var0 == 0) {
-				func_ov031_0223ba20(gKeyboard_ov031_02250bfc->unknown_104_[var1]);
+				FreeSprite_ov031_0223ba20(gKeyboard_ov031_02250bfc->unknown_104_[var1]);
 			}
 		}
 	}
 
 	for (var0 = 0; var0 < 2; var0++) {
-		func_ov031_0223ba20(gKeyboard_ov031_02250bfc->unknown_fc_[var0]);
+		FreeSprite_ov031_0223ba20(gKeyboard_ov031_02250bfc->unknown_fc_[var0]);
 	}
 
 	for (var0 = 0; var0 < 4; var0++) {

@@ -38,7 +38,7 @@ extern "C" void func_02026f34(void *arg0);
 extern "C" void func_020235c8(Struct_0202343c_3 *arg0);
 extern "C" void func_02027438(Struct_0202343c_4 *arg0);
 
-struct Struct_0202343c_5 {
+struct SubScreenDisplay_0202343c_5 {
     unsigned char unknown_0_[IS_JPN ? 0x6b8 : 0x764];
     unsigned char unknown_764_;
     unsigned char unknown_765_[0x778 - 0x765];
@@ -46,56 +46,56 @@ struct Struct_0202343c_5 {
     unsigned char unknown_779_[0x9c2 - 0x779];
     signed char unknown_9c2_;
     unsigned char unknown_9c3_;
-    unsigned char unknown_9c4_;
+    unsigned char isSubScreenFadeInPending_9c4_;
     unsigned char unknown_9c5_;
-    unsigned char unknown_9c6_;
+    unsigned char isSubScreenFadeInHeld_9c6_;
     unsigned char unknown_9c7_;
-    unsigned char unknown_9c8_;
+    unsigned char subScreenFadeInDelay_9c8_;
 };
 
-// USA: func_0202343c
-extern "C" ARM void func_0202343c(void *arg0) {
-    Struct_0202343c_5 *var0 = static_cast<Struct_0202343c_5 *>(arg0);
+// USA: DrawSubScreenDisplay_0202343c
+extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
+    SubScreenDisplay_0202343c_5 *subScreenDisplay = static_cast<SubScreenDisplay_0202343c_5 *>(display);
     if (func_02046708(static_cast<GlobalFlags_02012de8 *>(func_020d6c00()), 0x41)) return;
 
-    GameResources *var1 = GetGameResources();
-    int *var2                = GetNoticeQueue_020936f8();
-    if (var0->unknown_9c3_ || var0->unknown_9c2_ <= 0) {
-        if (func_0209497c(reinterpret_cast<Struct_0202343c *>(var2), 4)) {
-            func_02093a58(reinterpret_cast<char *>(var2));
+    GameResources *gameResources = GetGameResources();
+    int *noticeQueue                = GetNoticeQueue_020936f8();
+    if (subScreenDisplay->unknown_9c3_ || subScreenDisplay->unknown_9c2_ <= 0) {
+        if (func_0209497c(reinterpret_cast<Struct_0202343c *>(noticeQueue), 4)) {
+            func_02093a58(reinterpret_cast<char *>(noticeQueue));
         }
         return;
     }
-    if (func_020949bc(reinterpret_cast<Struct_0202343c_2 *>(var2), 4)) {
-        func_02093a98(reinterpret_cast<char *>(var2));
+    if (func_020949bc(reinterpret_cast<Struct_0202343c_2 *>(noticeQueue), 4)) {
+        func_02093a98(reinterpret_cast<char *>(noticeQueue));
     }
-    if (var0->unknown_764_) {
-        if (var0->unknown_778_) {
-            func_020e0a78(arg0);
-            var0->unknown_778_ = 0;
+    if (subScreenDisplay->unknown_764_) {
+        if (subScreenDisplay->unknown_778_) {
+            func_020e0a78(display);
+            subScreenDisplay->unknown_778_ = 0;
         }
-        func_020e0f74(arg0);
+        func_020e0f74(display);
     } else {
-        func_02026f34(arg0);
-        func_020235c8(static_cast<Struct_0202343c_3 *>(arg0));
+        func_02026f34(display);
+        func_020235c8(static_cast<Struct_0202343c_3 *>(display));
     }
-    if (func_0209497c(reinterpret_cast<Struct_0202343c *>(var2), 4)) {
-        var0->unknown_9c6_          = 0;
-        var0->unknown_9c7_          = 0;
-        var0->unknown_9c4_ = 1;
-        var0->unknown_9c8_   = 0;
+    if (func_0209497c(reinterpret_cast<Struct_0202343c *>(noticeQueue), 4)) {
+        subScreenDisplay->isSubScreenFadeInHeld_9c6_          = 0;
+        subScreenDisplay->unknown_9c7_          = 0;
+        subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;
+        subScreenDisplay->subScreenFadeInDelay_9c8_   = 0;
     }
-    if (IsBrightnessWithinValidRange((GameResources*)var1, false) && IsBrightnessOutsideValidRange((GameResources*)var1, true)) {
-        if (var0->unknown_9c6_ || var0->unknown_9c7_) return;
-        if (!var0->unknown_9c4_) return;
-        if (var0->unknown_9c8_) {
-            var0->unknown_9c8_--;
+    if (IsBrightnessWithinValidRange((GameResources*)gameResources, false) && IsBrightnessOutsideValidRange((GameResources*)gameResources, true)) {
+        if (subScreenDisplay->isSubScreenFadeInHeld_9c6_ || subScreenDisplay->unknown_9c7_) return;
+        if (!subScreenDisplay->isSubScreenFadeInPending_9c4_) return;
+        if (subScreenDisplay->subScreenFadeInDelay_9c8_) {
+            subScreenDisplay->subScreenFadeInDelay_9c8_--;
             return;
         }
-        func_02027438(static_cast<Struct_0202343c_4 *>(arg0));
-        SetSubBrightness(var1, 0, 25);
-        var0->unknown_9c4_ = 0;
+        func_02027438(static_cast<Struct_0202343c_4 *>(display));
+        SetSubBrightness(gameResources, 0, 25);
+        subScreenDisplay->isSubScreenFadeInPending_9c4_ = 0;
     } else {
-        if (IsBrightnessZero((GameResources*)var1, true)) var0->unknown_9c4_ = 0;
+        if (IsBrightnessZero((GameResources*)gameResources, true)) subScreenDisplay->isSubScreenFadeInPending_9c4_ = 0;
     }
 }

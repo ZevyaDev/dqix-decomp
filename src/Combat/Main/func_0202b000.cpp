@@ -21,7 +21,7 @@ extern "C" int func_0202d9e0();
 extern "C" int SetWirelessNotificationCallback_020d472c(void*);
 extern "C" void func_0202d688(int);
 extern "C" int func_0202b1f4(Struct_0202b000_2*, int);
-extern "C" void func_0202dd28();
+extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_020d5974(void*, int, int);
 extern "C" void RestoreVCounterInterrupt_020d8694();
 extern "C" void func_0202ae30(void*);
@@ -42,7 +42,7 @@ extern "C" ARM unsigned char func_0202b000(Struct_0202b000_2* arg0) {
     arg0->unknown_0_ = 1;
     int var1 = func_0202b1f4(arg0, 1);
     if (var1) {
-        func_0202dd28();
+        ResetLocalWirelessLink_0202dd28();
         func_0202b1f4(arg0, 1);
     }
     func_020d5974(0, 255, 235);

@@ -235,12 +235,12 @@ extern "C" int func_02041598(struct Struct_0203d028_20* arg0, int arg1, int arg2
 
 extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y, int z);
 
-struct Struct_0203d028_21 {
+struct NPCModel_0203d028_21 {
     char unknown_0_[0xcc];
     int unknown_cc_;
-    int unknown_d0_;
+    int animationFlags_d0_;
 };
-extern "C" int func_020415b0(Struct_0203d028_21*, int, int);
+extern "C" int SetNPCModelAnimation_020415b0(NPCModel_0203d028_21*, int, int);
 
 extern "C" void func_0203db44(void* arg0, void* arg1, void* arg2);
 
@@ -654,7 +654,7 @@ extern "C" ARM void func_0203d028(struct Struct_0203d028_25* arg0, void* arg1, S
                     SetObject3DRotation_0203db34((unsigned char*)var10->unknown_18_, 0x4b5c, var11->unknown_1c_, 0);
                 }
                 if (var11->unknown_58_ != 0) {
-                    func_020415b0((struct Struct_0203d028_21*)var10->unknown_18_, var11->unknown_58_, 0);
+                    SetNPCModelAnimation_020415b0((struct NPCModel_0203d028_21*)var10->unknown_18_, var11->unknown_58_, 0);
                 }
                 if (var11->unknown_a_7_) {
                     func_0203db44(arg0, var10, arg2);

@@ -39,7 +39,7 @@ extern Struct_ov031_0224eda8 data_ov031_0224eed8;
 extern Struct_ov031_0224f008 data_ov031_0224f008;
 extern Struct_ov031_0224f008 data_ov031_0224f078;
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
-extern "C" void func_ov031_0221e52c(void*, int, unsigned int);
+extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 extern "C" int func_ov031_0221e650(const char*);
 extern "C" int func_ov031_0221d270(const char*, int);
 
@@ -54,7 +54,7 @@ extern "C" THUMB int func_ov031_0221d078(Struct_ov031_0221d078_2* arg0) {
         return -1;
     }
     arg0->unknown_0_ = gAOSSSession_ov031_0224e6e0.unknown_2c_ & gAOSSSession_ov031_0224e6e0.unknown_30_;
-    func_ov031_0221e52c(var0, 0, sizeof(Struct_ov031_0221d078));
+    Memset_ov031_0221e52c(var0, 0, sizeof(Struct_ov031_0221d078));
     if (arg0->unknown_0_ & 1) {
         Memcpy_ov031_0221e51c(var0->unknown_0_[0], var1->unknown_30_[0], var1->unknown_4_);
         Memcpy_ov031_0221e51c(var0->unknown_0_[1], var1->unknown_30_[1], var1->unknown_4_);
@@ -98,6 +98,6 @@ extern "C" THUMB int func_ov031_0221d078(Struct_ov031_0221d078_2* arg0) {
     arg0->unknown_116_ = 0;
     return 0;
 fail:
-    func_ov031_0221e52c(var0, 0, sizeof(Struct_ov031_0221d078));
+    Memset_ov031_0221e52c(var0, 0, sizeof(Struct_ov031_0221d078));
     return -1;
 }

@@ -3,13 +3,13 @@
 
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
 extern "C" unsigned char func_ov031_02227548(void);
-extern "C" void* func_ov031_0223c560(int, int);
+extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
 extern "C" void func_ov031_0223dd60(void*, const void*, int);
 extern "C" void func_ov031_0223c8d4(void*, int, int, int, int, void*, int);
 extern "C" int func_ov031_022236d0(void);
-extern "C" void func_ov031_0223c980(void*, int, int, int, int, int, int, int);
-extern "C" void func_ov031_0223caec(void*);
+extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, int);
+extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
 extern int data_ov031_02290c9c;
 extern unsigned char data_ov031_02248f2c[];
 extern Struct_ov031_022276b4* data_ov031_02290c4c;
@@ -60,13 +60,13 @@ extern "C" ARM void func_ov031_0222e484(void) {
     else if (var3 >= -52999) var4 = 0;
     else if (var3 >= -53299) var4 = 2;
     else var4 = 0;
-    void* var5 = func_ov031_0223c560(0, data_ov031_02248f2c[func_ov031_02227548()]);
+    void* var5 = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[func_ov031_02227548()]);
     int var6 = func_ov031_022276b4(data_ov031_02290c4c, var4);
     FormatToSizedBuffer_020c7170(var1, 8, data_ov031_0224bb08, -data_ov031_02290c9c);
     func_ov031_0223dd60(var2, var1, 8);
     unsigned short var7 = data_ov031_02248f3e[func_ov031_02227548() * 2];
     unsigned short var8 = data_ov031_02248f3c[func_ov031_02227548() * 2];
     func_ov031_0223c8d4(var5, var8, var7, 2, 10, var2, 0);
-    if (var4 != 0) func_ov031_0223c980(var5, 13, 60, 230, 94, 2, func_ov031_022236d0(), var6);
-    func_ov031_0223caec(var5);
+    if (var4 != 0) DrawTextInBox_ov031_0223c980(var5, 13, 60, 230, 94, 2, func_ov031_022236d0(), var6);
+    MarkTextLayerForUpload_ov031_0223caec(var5);
 }

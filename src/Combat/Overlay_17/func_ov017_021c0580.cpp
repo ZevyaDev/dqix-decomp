@@ -12,7 +12,7 @@ extern "C" void func_ov017_021c0820(Struct_ov017_021c0580* arg0);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
-extern "C" void func_ov017_021b2bdc(Struct_0206f81c_5* arg0, unsigned int arg1);
+extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 
 // USA: OpenBattleRecordsList_ov017_021c0580
@@ -31,6 +31,6 @@ extern "C" ARM void OpenBattleRecordsList_ov017_021c0580(Struct_ov017_021c0580* 
     ResetMenuTask_ov017_021b2174(menuTask);
     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, fileName);
     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, setupFunction, OVERLAY_ID(4));
-    func_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
+    SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
     PrependToQueue_020469f8(queue, (QueueNode_020469f8_2*)menuTask);
 }

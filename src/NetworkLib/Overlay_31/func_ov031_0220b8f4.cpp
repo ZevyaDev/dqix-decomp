@@ -1,32 +1,32 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-struct Struct_ov031_0220b8f4 {
+struct SHA1State_ov031_0220b8f4 {
     unsigned char unknown_0_[0x14];
-    unsigned int unknown_14_;
-    unsigned int unknown_18_;
-    unsigned char unknown_1c_[0x40];
+    unsigned int bitCountHigh_14_;
+    unsigned int bitCountLow_18_;
+    unsigned char blockBuffer_1c_[0x40];
 };
 
-extern "C" void func_ov031_0220b218(Struct_ov031_0220b8f4*, const void*);
+extern "C" void func_ov031_0220b218(SHA1State_ov031_0220b8f4*, const void*);
 
-// USA: func_ov031_0220b8f4
-extern "C" ARM void func_ov031_0220b8f4(Struct_ov031_0220b8f4* arg0, const void* arg1, unsigned int arg2) {
-    int var0;
-    unsigned int var1, var2;
-    var1 = (arg0->unknown_18_ >> 3) & 0x3f;
-    if ((arg0->unknown_18_ += (arg2 << 3)) < (arg2 << 3)) arg0->unknown_14_++;
-    arg0->unknown_14_ += (arg2 >> 29);
-    var2 = 0x40 - var1;
-    if (arg2 >= var2) {
-        VectorizedInvertedMemcpy(arg1, arg0->unknown_1c_ + var1, var2);
-        var1 = 0;
-        func_ov031_0220b218(arg0, arg0->unknown_1c_);
-        for (var0 = var2; var0 + 63 < arg2; var0 += 64) {
-            func_ov031_0220b218(arg0, (const void*)((unsigned int)arg1 + var0));
+// USA: UpdateSHA1Hash_ov031_0220b8f4
+extern "C" ARM void UpdateSHA1Hash_ov031_0220b8f4(SHA1State_ov031_0220b8f4* state, const void* hashInput, unsigned int length) {
+    int offset;
+    unsigned int bufferedLength, spaceLeft;
+    bufferedLength = (state->bitCountLow_18_ >> 3) & 0x3f;
+    if ((state->bitCountLow_18_ += (length << 3)) < (length << 3)) state->bitCountHigh_14_++;
+    state->bitCountHigh_14_ += (length >> 29);
+    spaceLeft = 0x40 - bufferedLength;
+    if (length >= spaceLeft) {
+        VectorizedInvertedMemcpy(hashInput, state->blockBuffer_1c_ + bufferedLength, spaceLeft);
+        bufferedLength = 0;
+        func_ov031_0220b218(state, state->blockBuffer_1c_);
+        for (offset = spaceLeft; offset + 63 < length; offset += 64) {
+            func_ov031_0220b218(state, (const void*)((unsigned int)hashInput + offset));
         }
     } else {
-        var0 = 0;
+        offset = 0;
     }
-    VectorizedInvertedMemcpy((const void*)((unsigned int)arg1 + var0), arg0->unknown_1c_ + var1, arg2 - var0);
+    VectorizedInvertedMemcpy((const void*)((unsigned int)hashInput + offset), state->blockBuffer_1c_ + bufferedLength, length - offset);
 }

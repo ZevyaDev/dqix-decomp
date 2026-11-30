@@ -12,7 +12,7 @@ extern "C" void func_02075cb8();
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
 extern "C" int func_02075acc(int arg0, void* arg1, unsigned int arg2, int arg3);
-extern "C" int func_01ff85b8(void* arg0, int arg1);
+extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
 extern "C" int strcmp(const char* arg0, const char* arg1);
 
 struct Struct_020a94f8_2 {
@@ -78,7 +78,7 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
         if (ReadSaveMemory_02075910(0, &var2, 1, 0) == 0) {
             return 2;
         }
-        if (func_01ff85b8(&var0->unknown_4_->unknown_0_.unknown_4_[0], 0x10) != var0->unknown_4_->unknown_0_.unknown_0_) {
+        if (ComputeCRC32_01ff85b8(&var0->unknown_4_->unknown_0_.unknown_4_[0], 0x10) != var0->unknown_4_->unknown_0_.unknown_0_) {
             return 3;
         }
         if (var0->unknown_4_->unknown_0_.unknown_4_[1] == 0) {
@@ -88,11 +88,11 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
             return 3;
         }
         struct Struct_020ab7a8_5* var4 = var0->unknown_4_;
-        if (func_01ff85b8(&var4->unknown_14_.unknown_4_[0], 0x5c) != var4->unknown_14_.unknown_0_) {
+        if (ComputeCRC32_01ff85b8(&var4->unknown_14_.unknown_4_[0], 0x5c) != var4->unknown_14_.unknown_0_) {
             return 3;
         }
         struct Struct_020ab7a8_5* var5 = var0->unknown_4_;
-        if (func_01ff85b8(&var5->unknown_74_.unknown_4_[0], 0x6f5c) != var5->unknown_74_.unknown_0_) {
+        if (ComputeCRC32_01ff85b8(&var5->unknown_74_.unknown_4_[0], 0x6f5c) != var5->unknown_74_.unknown_0_) {
             return 3;
         }
         func_02075acc(arg1 ? 0x10 : 0x8010, var0->unknown_4_, 0x6fe4, 1);
@@ -106,7 +106,7 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
         if (arg1) {
             if (func_020a94f8(&var3, 1) != 0) {
                 var3.unknown_4_[0] = 0;
-                var3.unknown_0_ = func_01ff85b8((char*)&var3 + 4, 0x10);
+                var3.unknown_0_ = ComputeCRC32_01ff85b8((char*)&var3 + 4, 0x10);
                 func_02075acc(0x10, &var3, 0x14, 0);
             }
         }

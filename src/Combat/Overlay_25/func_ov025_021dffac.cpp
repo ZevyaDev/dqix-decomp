@@ -22,7 +22,7 @@ extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int func_ov000_021627fc(void*);
 extern "C" int func_ov025_021e1048(Struct_ov025_021dffac_4*, Struct_ov025_021dffac_7*);
 extern "C" unsigned char GetCombatantCell_020493a4(unsigned char*);
-extern "C" unsigned char func_020493c8(unsigned char*);
+extern "C" unsigned char GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" unsigned char GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" void func_020493b8(unsigned char*, unsigned char);
@@ -138,7 +138,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
         if (!func_ov025_021e1f40(var34, var16)) continue;
         if (var10 == var31) {
             func_ov025_021e16c8(var15, var17, var18, &var8[var10], var5, var6, var7);
-            func_02049400((unsigned char*)var15->unknown_8_, func_020493c8((unsigned char*)var17->unknown_8_));
+            func_02049400((unsigned char*)var15->unknown_8_, GetCombatantDestinationCell_020493c8((unsigned char*)var17->unknown_8_));
         } else {
             Struct_ov025_021dffac_7* var40 = func_ov025_021e1010((unsigned char*)var6, var7, var30->unknown_20_);
             if (var40 && var40->unknown_4_) func_ov025_021e1d54(var40, var18);
@@ -147,7 +147,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
                 Struct_ov025_021dffac_7* var42 = func_ov025_021e1010((unsigned char*)var6, var7, var41);
                 if (!var42) continue;
                 func_ov025_021e16c8(var40, var42, var18, &var8[var10], var5, var6, var7);
-                func_02049400((unsigned char*)var40->unknown_8_, func_020493c8((unsigned char*)var42->unknown_8_));
+                func_02049400((unsigned char*)var40->unknown_8_, GetCombatantDestinationCell_020493c8((unsigned char*)var42->unknown_8_));
             }
         }
     }
@@ -174,7 +174,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
             SetCombatantReservedCell_020493dc((unsigned char*)var47, 0xff);
             int var49 = func_ov025_021e1f08((unsigned char*)var47, (unsigned char*)var27);
             GameObject* var50 = var0->GetCombatantByIndex(var49);
-            if (var50) func_02049400((unsigned char*)var47, func_020493c8((unsigned char*)var50));
+            if (var50) func_02049400((unsigned char*)var47, GetCombatantDestinationCell_020493c8((unsigned char*)var50));
         }
     }
     return 1;

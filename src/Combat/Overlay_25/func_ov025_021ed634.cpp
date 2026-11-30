@@ -115,7 +115,7 @@ extern "C" void func_02046504(char* arg0, char* arg1);
 extern "C" void func_020464dc(void*, signed char);
 extern "C" void func_0204653c(void* arg0, char* arg1);
 extern "C" int func_ov000_0215fb9c(int arg0, unsigned short arg1);
-extern "C" void func_020488ec(char* arg0);
+extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void func_02046558(void* arg0, char* arg1);
 extern "C" Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void func_020e4e38(void* arg0, Struct_020e4e38* arg1);
@@ -414,7 +414,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var28);
             Struct_ov025_021ed634_8* var65 = (Struct_ov025_021ed634_8*)GetEnemyByIndex_0200fea4(var0, var20);
             if (var65 != 0) {
                 var65->unknown_138_[0x25] = var65->unknown_18d_;
-                func_020488ec((char*)var65);
+                BuildEnemyName_020488ec((char*)var65);
                 COPY_FIELD(var1, (char*)var65 + 0x14c);
             }
 #if defined(jpn)

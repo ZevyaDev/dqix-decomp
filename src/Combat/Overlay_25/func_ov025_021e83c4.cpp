@@ -9,7 +9,7 @@ enum { Enum_ov025_021e83c4_336 = 0x150, Enum_ov025_021e83c4_12 = 0xc };
 #include "std_library_functions.h"
 #include "GameState/GameState.h"
 
-extern "C" void* func_ov025_021e8a54(char* arg0);
+extern "C" void* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" int ResolveCharaPackPath_ov025_021e24d0(char* path, char* outArchivePath, char* outEntryName);
 
 struct Struct_ov025_021e4aac;
@@ -36,7 +36,7 @@ struct Struct_ov025_021e83c4 { char unknown_0_[0x49c]; unsigned char unknown_49c
 extern "C" ARM int func_ov025_021e83c4(struct Struct_ov025_021e83c4_2* arg0, struct Struct_ov025_021e83c4_3* arg1, int arg2, void* arg3) {
     GameState* var0 = GameState::GetInstance();
     int var1 = (int)BackgroundLoader::GetInstance();
-    func_ov025_021e8a54((char*)data_ov025_021ef988.unknown_c_);
+    GetCurrentAllocator_ov025_021e8a54((char*)data_ov025_021ef988.unknown_c_);
 
     int var2 = *(unsigned short*)((char*)arg1->unknown_10_ + 0x20);
     GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);

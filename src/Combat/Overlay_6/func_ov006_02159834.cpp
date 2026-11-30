@@ -26,7 +26,7 @@ struct Struct_ov006_02157a60 {
 };
 
 extern "C" short func_ov023_021e2868(void* arg0);
-extern "C" short func_ov023_021e29d0(void* arg0);
+extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" unsigned short func_ov006_021599ac(void** arg0);
 extern "C" void func_ov006_02159320(Struct_ov006_02157a60* arg0);
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov006_02159834(Struct_ov006_02157a60* arg0) {
             arg0->unknown_393_ = 0;
     }
     unsigned char var4 = 0;
-    short var5 = func_ov023_021e29d0(arg0->unknown_100_);
+    short var5 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
     if (var5 >= 0) {
         if (var5 == 0x76)
             var2 = 1;

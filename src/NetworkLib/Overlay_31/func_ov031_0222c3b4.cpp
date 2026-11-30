@@ -2,7 +2,7 @@
 
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
 extern "C" void func_ov031_0223ca40(void* arg0, int arg1);
-extern "C" void func_ov031_0223caec(void* arg0);
+extern "C" void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 extern "C" void func_ov031_0222c45c(int, int);
 extern "C" void func_ov031_0222c5d4(int, int);
 extern "C" void func_ov031_0222c660(void);
@@ -46,6 +46,6 @@ extern "C" ARM void func_ov031_0222c3b4(void) {
         } while (var5 < var1);
     }
 
-    func_ov031_0223caec(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_c_);
+    MarkTextLayerForUpload_ov031_0223caec(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_c_);
     func_ov031_0222c660();
 }

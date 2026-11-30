@@ -10,15 +10,15 @@ extern "C"
 {
     unsigned long func_01ff85f0(unsigned char arg0, unsigned long arg1);
 
-    unsigned long func_01ff85b8(const unsigned char* arg0, unsigned long arg1)
+    unsigned long ComputeCRC32_01ff85b8(const unsigned char* bytes, unsigned long length)
     {
-        unsigned long var0 = 0xffffffff;
-        if (arg0 != NULL)
+        unsigned long crc = 0xffffffff;
+        if (bytes != NULL)
         {
-            for (; arg1 != 0; arg1--)
-                var0 = func_01ff85f0(*arg0++, var0);
+            for (; length != 0; length--)
+                crc = func_01ff85f0(*bytes++, crc);
         }
-        return ~var0;
+        return ~crc;
     }
 
     unsigned long func_01ff85f0(unsigned char arg0, unsigned long arg1)

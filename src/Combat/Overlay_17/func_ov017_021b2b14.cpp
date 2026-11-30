@@ -2,7 +2,7 @@
 #include "Filesystem/BackgroundLoader.h"
 #include "Resource/Brightness.h"
 
-extern "C" void func_ov017_021a2fa0(int arg0);
+extern "C" void ReloadFieldObjects_ov017_021a2fa0(int gameResources);
 
 struct Struct_ov017_021b2b14 {
     unsigned char unknown_0_[8];
@@ -17,7 +17,7 @@ extern "C" ARM int func_ov017_021b2b14(Struct_ov017_021b2b14* arg0) {
         return arg0->unknown_8_;
     }
     int var0 = (int)GetGameResources();
-    func_ov017_021a2fa0(var0);
+    ReloadFieldObjects_ov017_021a2fa0(var0);
     ClearFlags04((GameResources*)var0, 8);
     ClearFlags04((GameResources*)var0, 0x10);
     arg0->unknown_38_ &= ~2;

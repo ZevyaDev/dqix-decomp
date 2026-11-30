@@ -10,7 +10,7 @@ enum { Enum_020ac864_3272 = 0xcc8, Enum_020ac864_25472 = 0x6380 };
 #include "std_library_functions.h"
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
-extern "C" int func_01ff85b8(void* arg0, int arg1);
+extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
 
 struct Struct_020ac864 {
     int unknown_0_;
@@ -29,7 +29,7 @@ extern "C" ARM int func_020ac864(int arg0) {
         var2 = 0;
     }
     if (var2) {
-        if (func_01ff85b8((char*)&var4 + 4, 0x5c) != var4.unknown_0_) {
+        if (ComputeCRC32_01ff85b8((char*)&var4 + 4, 0x5c) != var4.unknown_0_) {
             ((unsigned char*)var0 + 0x5000)[Enum_020ac864_3272] = arg0 ? 3 : 2;
             var2 = 0;
         } else {

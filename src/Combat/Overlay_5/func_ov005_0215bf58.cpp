@@ -42,7 +42,7 @@ extern "C" void func_ov005_0215730c(Struct_ov005_02153954* arg0);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, ItemData_0201099c_9* item);
-extern "C" void func_ov005_021551fc(char*, int, int);
+extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 
 // USA: func_ov005_0215bf58
 extern "C" ARM void func_ov005_0215bf58(Struct_ov005_02153954* arg0)
@@ -65,5 +65,5 @@ extern "C" ARM void func_ov005_0215bf58(Struct_ov005_02153954* arg0)
         else
             arg0->unknown_19b8_ &= ~0x100;
     }
-    func_ov005_021551fc((char*)arg0, var1, 0);
+    ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, var1, 0);
 }

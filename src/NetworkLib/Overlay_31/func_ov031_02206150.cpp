@@ -13,7 +13,7 @@ struct Struct_ov031_02206150 {
     signed char unknown_72_;
     signed char unknown_73_;
 };
-extern "C" int func_ov031_02207180(void* arg0);
+extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int func_ov031_02206264(Struct_ov031_02206150* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned long arg4, long arg5);
 
 // USA: func_ov031_02206150
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov031_02206150(Struct_ov031_02206150* arg0, const unsign
     int var1;
     int var2;
 
-    if (func_ov031_02207180(arg0)) return -28;
+    if (IsSocketInvalid_ov031_02207180(arg0)) return -28;
     {
         int var3 = 0;
         if (arg0 != NULL) var3 = (arg0->unknown_70_ & 1) != 0;

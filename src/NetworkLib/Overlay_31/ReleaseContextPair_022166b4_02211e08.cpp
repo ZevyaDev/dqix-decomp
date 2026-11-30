@@ -4,7 +4,7 @@ extern "C" ARM void func_ov031_022166b4(void);
 extern "C" int func_ov031_02216360(void);
 extern "C" ARM void func_ov031_02211d54(int, int, int, int, int);
 extern "C" int func_ov031_02212ee8(void);
-extern "C" int func_ov031_0220d540(void);
+extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 
 struct Struct_ov031_02211e08 {
     int unknown_0_;
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov031_02211e08(void) {
     }
     if (var1 != 4) return;
     if (data_ov031_0224e5b4.unknown_4_->unknown_6_ == 0) return;
-    if (func_ov031_0220d540() == 9) return;
+    if (GetAccessPointConnectionState_ov031_0220d540() == 9) return;
     data_ov031_0224e5b4.unknown_4_->unknown_6_ = 0;
     data_ov031_0224e5b4.unknown_4_->unknown_4_ = 6;
 }

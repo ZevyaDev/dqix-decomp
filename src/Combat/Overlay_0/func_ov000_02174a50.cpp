@@ -17,28 +17,28 @@ struct PartyMemberPanel_ov000_02174a50 {
 #endif
 };
 
-// USA: func_ov000_02174a50
-extern "C" ARM void func_ov000_02174a50(void* arg0, int arg1) {
-    int var0 = (arg1 >= 0 && arg1 <= 3) ? 1 : 0;
-    if (!var0) {
+// USA: RemovePartyMemberPanel_ov000_02174a50
+extern "C" ARM void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int memberIndex) {
+    int isPartyMemberIndex = (memberIndex >= 0 && memberIndex <= 3) ? 1 : 0;
+    if (!isPartyMemberIndex) {
         return;
     }
-    struct PartyMemberPanel_ov000_02174a50* var1 = (struct PartyMemberPanel_ov000_02174a50*)((char*)arg0 + 0x958);
-    for (int var2 = 0; var2 < 4; var2++) {
-        signed char var3 = *(signed char*)((char*)arg0 + var2 + 0x6c);
-        struct PartyMemberPanel_ov000_02174a50* var4 = var1 + var3;
-        if (arg1 == var4->memberIndex_4c_) {
-            func_0203c0f0((struct Struct_0203c0cc*)((char*)var4 + 0x50));
+    struct PartyMemberPanel_ov000_02174a50* panels = (struct PartyMemberPanel_ov000_02174a50*)((char*)battleUI + 0x958);
+    for (int i = 0; i < 4; i++) {
+        signed char panelIndex = *(signed char*)((char*)battleUI + i + 0x6c);
+        struct PartyMemberPanel_ov000_02174a50* panel = panels + panelIndex;
+        if (memberIndex == panel->memberIndex_4c_) {
+            func_0203c0f0((struct Struct_0203c0cc*)((char*)panel + 0x50));
 #if defined(jpn)
             enum { Enum_ov000_02174a50_104 = 0x88 };
 #else
             enum { Enum_ov000_02174a50_104 = 0x68 };
 #endif
-            func_0203c0f0((struct Struct_0203c0cc*)((char*)var4 + Enum_ov000_02174a50_104));
-            func_ov000_0216fe9c((char*)var4 + 0x8);
-            func_ov000_021710ac(var4, -1, 0);
+            func_0203c0f0((struct Struct_0203c0cc*)((char*)panel + Enum_ov000_02174a50_104));
+            func_ov000_0216fe9c((char*)panel + 0x8);
+            func_ov000_021710ac(panel, -1, 0);
             data_ov000_02183ff0 -= 1;
-            PositionPartyMemberPanels_ov000_02174b14(arg0);
+            PositionPartyMemberPanels_ov000_02174b14(battleUI);
             if (data_ov000_02183ff0 <= 0) {
                 data_ov000_02183ff0 = 1;
             }

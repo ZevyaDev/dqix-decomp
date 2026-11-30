@@ -18,7 +18,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
 extern "C" int func_ov023_021f4438(void* arg0);
-extern "C" int func_ov023_021f4fc8(void);
+extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 extern "C" int func_ov023_021f5228(int arg0);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
@@ -32,7 +32,7 @@ struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window, int index, int number);
 
 struct Struct_ov023_021eeaac_2;
-extern "C" void func_ov023_021eefac(struct Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState);
 
 struct Struct_ov023_021f288c_2 {
     int unknown_0_;
@@ -121,8 +121,8 @@ extern "C" ARM int func_ov023_021f288c(unsigned char* arg0) {
             var5[Enum_ov023_021f288c_6602] = 0;
             var5[Enum_ov023_021f288c_6575] = 0;
         }
-        if (func_ov023_021f4fc8()) {
-            func_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var2);
+        if (IsMessageDismissed_ov023_021f4fc8()) {
+            ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var2);
             return var6 ? 8 : 7;
         }
     }

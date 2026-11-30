@@ -29,7 +29,7 @@ struct Struct_ov031_0224c980_2 {
     unsigned long long unknown_78_;
 };
 extern Struct_ov031_0224c980_2 gIPStack_ov031_0224c980;
-extern unsigned char data_ov031_0224ce68[];
+extern unsigned char gMACAddress_ov031_0224ce68[];
 extern const char data_ov031_02249698[];
 
 enum Enum_ov031_02203fdc {
@@ -57,7 +57,7 @@ extern "C" ARM unsigned char* func_ov031_02203fdc(void* arg0, int arg1, int* arg
     var1->unknown_c_.unknown_0_ = (var5 >> 8) | (var5 << 8);
     int var6 = (unsigned short)gIPStack_ov031_0224c980.unknown_50_;
     var1->unknown_c_.unknown_2_ = (var6 >> 8) | (var6 << 8);
-    VectorizedInvertedMemcpy(data_ov031_0224ce68, var1->unknown_1c_, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var1->unknown_1c_, 6);
     ((unsigned short*)(var0 + sizeof(Struct_ov031_02203fdc)))[0] = 0x8263;
     ((unsigned short*)(var0 + sizeof(Struct_ov031_02203fdc)))[1] = 0x6353;
     ((unsigned short*)(var0 + sizeof(Struct_ov031_02203fdc)))[2] = Enum_ov031_02203fdc_53 | (1 << 8);
@@ -65,7 +65,7 @@ extern "C" ARM unsigned char* func_ov031_02203fdc(void* arg0, int arg1, int* arg
     var0[0xf3] = Enum_ov031_02203fdc_61;
     var0[0xf4] = 7;
     var0[0xf5] = 1;
-    VectorizedInvertedMemcpy(data_ov031_0224ce68, var0 + 0xf6, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 + 0xf6, 6);
     var0[0xfc] = Enum_ov031_02203fdc_12;
     var0[0xfd] = 10;
     VectorizedInvertedMemcpy(data_ov031_02249698, var0 + 0xfe, 10);

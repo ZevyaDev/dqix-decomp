@@ -118,7 +118,7 @@ extern "C" void func_ov017_0218f79c(void*);
 void SetAndLockMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021921fc(Vector3i*, short, int);
 extern "C" void func_ov017_0219bd1c(int, int, int, int);
-extern "C" void func_ov017_021a2fa0(GameResources*);
+extern "C" void ReloadFieldObjects_ov017_021a2fa0(GameResources*);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources*);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources*, int);
 extern "C" void InitMessageGlyphs_020432c4(void*);
@@ -285,7 +285,7 @@ extern "C" ARM void func_ov017_021b1564(Struct_ov017_021b1564_7* arg0, Queue_020
         SetAndLockMainBrightness(var1, -16, 1);
         func_ov017_021921fc(&var5->obj3D_.position_, ((Struct_ov017_021b1564_4*)var5)->unknown_ae_, 1);
         func_ov017_0219bd1c(1, 0, 0, 0);
-        func_ov017_021a2fa0(var1);
+        ReloadFieldObjects_ov017_021a2fa0(var1);
         LoadFieldIcons_ov017_0219b624(var1);
         LoadCommonFieldResources_ov017_0219ba0c(var1, 0);
         Struct_ov017_021b1564_5* var14 = (Struct_ov017_021b1564_5*)var1->unknown_2cc_;

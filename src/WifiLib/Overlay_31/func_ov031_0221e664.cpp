@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0221e52c(void* arg0, int arg1, int arg2);
+extern "C" void Memset_ov031_0221e52c(void* destination, int value, int length);
 extern "C" int GetCurrentTime_020cf1a8(int time);
 
 struct Struct_ov031_0224e6e0_10 {
@@ -19,7 +19,7 @@ extern "C" THUMB unsigned short func_ov031_0221e664() {
     if (gAOSSSession_ov031_0224e6e0.unknown_8_ == 0) {
         int var0 = 0;
         int var1[3];
-        func_ov031_0221e52c(var1, 0, 12);
+        Memset_ov031_0221e52c(var1, 0, 12);
         if (GetCurrentTime_020cf1a8((int)var1) == 0) {
             var0 += var1[0] << 10;
             var0 += var1[1] << 3;

@@ -48,8 +48,8 @@ union Struct_ov024_021fefd6 { Struct_ov024_021fc754_2 unknown_0_[10]; signed cha
 extern const Struct_ov024_021ff026 data_ov024_021ff026;
 extern const Struct_ov024_021fefd6 data_ov024_021fefd6;
 struct Struct_ov024_021fc754_3 { float unknown_0_; unsigned char unknown_4_, unknown_5_, unknown_6_, unknown_7_, unknown_8_; };
-struct Struct_ov024_021f6a1c { Struct_ov024_021fc754_3 unknown_0_[16]; int unknown_c0_; float unknown_c4_; };
-extern "C" void func_ov024_021f6a1c(Struct_ov024_021f6a1c*, void*);
+struct ActionEffectList_ov024_021f6a1c { Struct_ov024_021fc754_3 unknown_0_[16]; int count_c0_; float unknown_c4_; };
+extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 struct Struct_ov024_021fc754_4 {
     unsigned char unknown_0_[4];
     short unknown_4_;
@@ -58,7 +58,7 @@ struct Struct_ov024_021fc754_4 {
     int unknown_9c_;
 };
 extern "C" int TrySelectTacticOption_ov024_021fe698(Struct_ov024_021fc754_4*, int);
-extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fc754_4*, Struct_ov024_021f6a1c*, int, int);
+extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fc754_4*, ActionEffectList_ov024_021f6a1c*, int, int);
 
 // USA: func_ov024_021fc754
 extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         var0 += var3;
     }
     if (var0 > 0) {
-        Struct_ov024_021f6a1c var12;
+        ActionEffectList_ov024_021f6a1c var12;
         memset(&var12, 0, sizeof(var12));
         Struct_ov024_021fc754_3 var13;
         var13.unknown_0_ = var0;
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         var13.unknown_6_ = 0;
         var13.unknown_7_ = 100;
         var13.unknown_8_ = 6;
-        func_ov024_021f6a1c(&var12, &var13);
+        AppendActionEffect_ov024_021f6a1c(&var12, &var13);
         RankCandidateAction_ov024_021f9874(arg0, &var12, 0, (unsigned char)arg0->unknown_4_);
     }
 }

@@ -106,7 +106,7 @@ extern "C" void* func_020d6c00();
 extern "C" void* GetNoticeQueue_020936f8();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
-extern "C" int func_0202bd34(LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void func_02093a14(char* arg0);
@@ -161,7 +161,7 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
         arg0->unknown_1_ = 1;
     }
     if (arg0->unknown_9_ != 2 && *reinterpret_cast<int*>(reinterpret_cast<char*>(var2) + 0xfc0) == 0) {
-        if (func_0202bd34(var2, arg0->unknown_c_) == 0) {
+        if (IsLocalWirelessPlayerConnected_0202bd34(var2, arg0->unknown_c_) == 0) {
             arg0->unknown_1_ = 1;
         }
     }

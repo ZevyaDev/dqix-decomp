@@ -8,7 +8,7 @@ struct Struct_ov031_022231f0 {
 };
 
 extern "C" ARM void QueueTaskRemoval_ov031_0223e2c0(int listIndex, int task);
-extern "C" ARM void func_ov031_0223ba20(void* arg0);
+extern "C" ARM void FreeSprite_ov031_0223ba20(void* sprite);
 extern "C" ARM void FreeAndClearPointer_ov031_0223cf70(Struct_ov031_022231f0** pointer);
 
 #if defined(jpn)
@@ -31,12 +31,12 @@ extern "C" ARM void func_ov031_022231f0(int arg0) {
 	int var0 = 0;
 	do {
 		if (gButtonBar_ov031_02250ba8->unknown_0_[var0]) {
-			func_ov031_0223ba20(gButtonBar_ov031_02250ba8->unknown_0_[var0]);
+			FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->unknown_0_[var0]);
 		}
 		var0++;
 	} while (var0 < 2);
 
-	func_ov031_0223ba20(gButtonBar_ov031_02250ba8->unknown_8_);
+	FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->unknown_8_);
 
 #if defined(jpn)
 	FreeAndClearPointer_ov031_0223cf70(&DuplicatePool::gButtonBar_ov031_02250ba8);

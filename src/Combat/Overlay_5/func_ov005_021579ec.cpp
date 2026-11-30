@@ -26,27 +26,27 @@ extern "C" void func_ov005_02154d18(Struct_ov005_021579ec* arg0, int arg1, int a
 extern "C" void func_ov005_02154d50(Struct_ov005_021579ec* arg0, int arg1, int arg2);
 extern "C" void func_ov005_021553b4(Struct_ov005_02153954* arg0, int arg1, int* arg2, int* arg3);
 
-// USA: func_ov005_021579ec
-extern "C" ARM void func_ov005_021579ec(Struct_ov005_02153954* arg0, unsigned int arg1, unsigned char arg2) {
-    int var0 = 0;
-    int var1 = 0;
-    switch (arg1) {
+// USA: PlaceEquipMenuSelectionFrame_ov005_021579ec
+extern "C" ARM void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex) {
+    int x = 0;
+    int y = 0;
+    switch (mode) {
     case 2:
-        var0 = arg2 * 16 + 0x81;
-        if (arg2 == 7)
-            var0--;
-        func_ov005_02154d18((Struct_ov005_021579ec*)arg0->unknown_1a34_, var0 << 12, 0x1000);
-        func_ov005_02154d50((Struct_ov005_021579ec*)arg0->unknown_1a34_, 0xf000, 0x11000);
+        x = selectionIndex * 16 + 0x81;
+        if (selectionIndex == 7)
+            x--;
+        func_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, 0x1000);
+        func_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0xf000, 0x11000);
         break;
     case 3:
-        func_ov005_02154d18((Struct_ov005_021579ec*)arg0->unknown_1a34_, 0x85000, 0x17000);
-        func_ov005_02154d50((Struct_ov005_021579ec*)arg0->unknown_1a34_, 0x76000, 0x16000);
+        func_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x85000, 0x17000);
+        func_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x76000, 0x16000);
         break;
     case 4:
     case 6:
-        func_ov005_021553b4(arg0, arg2, &var0, &var1);
-        func_ov005_02154d18((Struct_ov005_021579ec*)arg0->unknown_1a34_, var0 << 12, var1 << 12);
-        func_ov005_02154d50((Struct_ov005_021579ec*)arg0->unknown_1a34_, 0x18000, 0x18000);
+        func_ov005_021553b4(equipMenuUI, selectionIndex, &x, &y);
+        func_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, y << 12);
+        func_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x18000, 0x18000);
         break;
     }
 }

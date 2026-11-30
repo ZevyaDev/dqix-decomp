@@ -4,12 +4,12 @@ extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int size, int alignAndDir);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" int func_ov031_02235984(void* arg0);
 extern "C" void func_ov031_0222b71c(void);
-extern "C" void func_ov031_022239f4(void);
+extern "C" void ShowConnectionSetupTitle_ov031_022239f4(void);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int messageIndex, int digitPosition, int digit);
 extern "C" void ShowStepIndicator_ov031_02223518(int step);
 extern "C" void func_ov031_0222b870(void);
 extern "C" void func_ov031_0222b918(void);
-extern "C" void* func_ov031_0223c560(int arg0, int arg1);
+extern "C" void* OpenScreenTextLayer_ov031_0223c560(int isSubScreen, int fontIndex);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_0222c870(void);
 extern "C" void func_ov031_0222c3b4(void);
@@ -46,13 +46,13 @@ extern "C" ARM void func_ov031_0222b644(void) {
 	gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_51_ = (unsigned char)func_ov031_02235984(gAccessPointListPage_ov031_02290c8c.unknown_4_);
 
 	func_ov031_0222b71c();
-	func_ov031_022239f4();
+	ShowConnectionSetupTitle_ov031_022239f4();
 	ShowSubScreenMessage_ov031_0222336c(0x34, -1, 0);
 	ShowStepIndicator_ov031_02223518(2);
 	func_ov031_0222b870();
 	func_ov031_0222b918();
 
-	gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_c_ = func_ov031_0223c560(0, 0);
+	gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_c_ = OpenScreenTextLayer_ov031_0223c560(0, 0);
 	gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_3c_ = (int)AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0222c870, NULL, 0x6e);
 
 	func_ov031_0222c3b4();

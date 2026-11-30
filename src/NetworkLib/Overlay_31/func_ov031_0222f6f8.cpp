@@ -25,7 +25,7 @@ extern int data_ov031_0224bb64;
 extern void* data_ov031_02290ca8;
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
-extern "C" ARM int func_ov031_0223e2e0(int, void*);
+extern "C" ARM int RemoveTask_ov031_0223e2e0(int, void*);
 extern "C" int func_ov031_0223da58(void* arg0);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" void* CloseScreenTextLayer_ov031_0223c7c4(int isSubScreen);
@@ -57,8 +57,8 @@ extern "C" ARM void func_ov031_0222f6f8(void) {
     if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
 
-    func_ov031_0223e2e0(0, gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_0_);
-    func_ov031_0223e2e0(1, gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_3c_);
+    RemoveTask_ov031_0223e2e0(0, gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_0_);
+    RemoveTask_ov031_0223e2e0(1, gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_3c_);
 
     int var0 = 0;
     do {

@@ -9,7 +9,7 @@ struct Struct_02032fb8 {
     unsigned short unknown_6_;
 };
 
-struct Struct_02032e58 {
+struct GameObject_02032e58 {
     Object3D unknown_0_;
     unsigned short unknown_ac_;
     unsigned short unknown_ae_;
@@ -55,4 +55,4 @@ struct Struct_02032e58 {
 
 
 extern "C" void func_02032fb8(Struct_02032fb8 *arg0);
-extern "C" void func_02032e58(void *arg0);
+extern "C" void InitGameObject_02032e58(void *object);

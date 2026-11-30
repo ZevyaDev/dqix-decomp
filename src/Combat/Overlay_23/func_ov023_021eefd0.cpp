@@ -167,7 +167,7 @@ extern "C" void func_020a0388(Struct_020a0388* arg0, unsigned int arg1);
 extern "C" void SetBattleRecords_020ac494(void* records);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 extern "C" void func_ov017_021cfc74(unsigned char arg0);
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 extern "C" int func_0201b588(int arg0);
 extern "C" void func_020117cc(char* arg0, DetailedTreasureMapData* arg1);
 
@@ -181,7 +181,7 @@ void StartMessage_0204500c(Struct_ov023_021eefd0_9* window, const char* text, in
 void* func_0202ae18();
 int IsNotLocalWirelessGuest_0202c508(void* wireless);
 int IsLocalWirelessGuest_0202c540(void* wireless);
-int func_ov023_021f4fc8();
+int IsMessageDismissed_ov023_021f4fc8();
 Struct_ov023_021eefd0_2* GetZone3D_02012fe4();
 void func_020426bc(void* text, char* outGlyphIndices, int font);
 void VectorizedMemset(void* dst, int value, unsigned int size);
@@ -411,20 +411,20 @@ extern "C" ARM int func_ov023_021eefd0(Struct_ov023_021eefd0_7* arg0)
     else if (var0->unknown_0_ == 100)
     {
         arg0->unknown_6e4a_++;
-        if (func_ov023_021f4fc8() || arg0->unknown_6e4a_ > 30)
+        if (IsMessageDismissed_ov023_021f4fc8() || arg0->unknown_6e4a_ > 30)
         {
-            func_ov023_021eefac((Struct_ov023_021eeaac_2*)var0);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var0);
             return 0x10;
         }
     }
     else if (var0->unknown_0_ == 1)
     {
-        if (func_ov023_021f4fc8())
+        if (IsMessageDismissed_ov023_021f4fc8())
             var0->unknown_0_ = 2;
     }
     else if (var0->unknown_0_ == 2)
     {
-        func_ov023_021eefac((Struct_ov023_021eeaac_2*)var0);
+        ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var0);
         void* var23 = func_0202ae18();
         Struct_ov023_021eefd0_2* var24 = GetZone3D_02012fe4();
         DetailedTreasureMapData* var25 = var24->unknown_23ec_.GetDetailedData();

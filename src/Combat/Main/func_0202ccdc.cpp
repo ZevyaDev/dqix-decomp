@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
-extern "C" void func_0202dd28(void);
+extern "C" void ResetLocalWirelessLink_0202dd28(void);
 extern "C" int func_020d5214(int arg0);
 extern "C" int func_0202cd28(unsigned short*);
 
@@ -14,7 +14,7 @@ struct Struct_0202ccdc {
 extern "C" ARM void func_0202ccdc(struct Struct_0202ccdc* arg0) {
     if (arg0->unknown_2_ != 0) {
         SetLocalWirelessLinkError_0202c848(arg0->unknown_2_);
-        func_0202dd28();
+        ResetLocalWirelessLink_0202dd28();
         return;
     }
     int var0 = func_020d5214((int)func_0202cd28);
@@ -26,5 +26,5 @@ extern "C" ARM void func_0202ccdc(struct Struct_0202ccdc* arg0) {
         var1 = 0;
     }
     if (var1) return;
-    func_0202dd28();
+    ResetLocalWirelessLink_0202dd28();
 }

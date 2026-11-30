@@ -7,7 +7,7 @@
 #if defined(jpn)
 #define func_0202ae18 func_0202a9d0
 #endif
-struct Struct_02032e58;
+struct GameObject_02032e58;
 
 struct Party_02048150;
 struct BattleScene_ov000_02163a7c;
@@ -109,7 +109,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
-extern "C" void ResumeAnimation_0203400c(Struct_02032e58*);
+extern "C" void ResumeAnimation_0203400c(GameObject_02032e58*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
@@ -129,8 +129,8 @@ extern "C" void StartMessage_0204500c(Struct_02092e0c*, char*, int, int);
 extern "C" Struct_ov023_021f03a0* func_ov023_021f0360(void*, int);
 extern "C" int ReadLevelEntries_02082490(Struct_ov023_021f0a5c_3*, void*, unsigned int, unsigned char, int);
 extern "C" int func_ov023_021f4438(BattleScene_ov000_02160da0*);
-extern "C" int func_ov023_021f4fc8();
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2*);
+extern "C" int IsMessageDismissed_ov023_021f4fc8();
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_02092e0c*,char*,int);
@@ -181,7 +181,7 @@ extern "C" ARM int func_ov023_021f03a0(BattleScene_ov000_02160da0* arg0) {
                     ((Struct_020391ac*)var17)->unknown_c1_ &= ~0xf0;
                     SetMotion_02033b88((Struct_02010604*)var17, 0);
                     var17->obj3D_.SkipAnimationTransition();
-                    ResumeAnimation_0203400c((Struct_02032e58*)var17);
+                    ResumeAnimation_0203400c((GameObject_02032e58*)var17);
                     var17->obj3D_.MakeVisible();
                 }
             }
@@ -324,8 +324,8 @@ extern "C" ARM int func_ov023_021f03a0(BattleScene_ov000_02160da0* arg0) {
             var7->unknown_19ca_ = 0;
             var7->unknown_19af_ = 0;
         }
-        if (func_ov023_021f4fc8()) {
-            func_ov023_021eefac(var6);
+        if (IsMessageDismissed_ov023_021f4fc8()) {
+            ResetBattleEndPhaseState_ov023_021eefac(var6);
             return 7;
         }
     }

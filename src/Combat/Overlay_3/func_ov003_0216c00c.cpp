@@ -68,7 +68,7 @@ extern "C" void func_ov003_02170d88(void* arg0);
 extern "C" int func_ov003_021727c8(char* arg0);
 extern "C" void func_ov003_02173d40(char* arg0);
 
-extern "C" void func_020119f8(char*, void*);
+extern "C" void GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void func_02011a40(char*);
 extern "C" void* func_02053c6c(unsigned char*);
@@ -186,7 +186,7 @@ extern "C" ARM void func_ov003_0216c00c(char* arg0) {
         *(short*)(arg0 + 0xa) = 0;
     } else if (var7 == 2) {
         struct TreasureMapMetadata var8;
-        func_020119f8((char*)var0, &var8);
+        GetCanvassMapAndChoosingFlag_020119f8((char*)var0, &var8);
         if (var8.GetMapType() != 0) {
             func_ov003_0216d8d4(arg0, 0x4a);
         } else {
@@ -320,7 +320,7 @@ extern "C" ARM void func_ov003_0216c00c(char* arg0) {
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0, 0x12);
         func_ov003_02170d88(arg0 + 0x368 + 0x400);
         struct TreasureMapMetadata var14;
-        func_020119f8((char*)var0, &var14);
+        GetCanvassMapAndChoosingFlag_020119f8((char*)var0, &var14);
         int var15 = var14.GetMapType();
         if (var15 != 0) {
             *(unsigned char*)(arg0 + 0x911) = 1;
@@ -696,7 +696,7 @@ extern "C" ARM void func_ov003_0216c00c(char* arg0) {
         *(short*)(arg0 + 0xa) = 0;
     } else if (var74 == 2) {
         struct TreasureMapMetadata var75;
-        func_020119f8((char*)var68, &var75);
+        GetCanvassMapAndChoosingFlag_020119f8((char*)var68, &var75);
         if (var75.GetMapType() != 0) {
             func_ov003_0216d8d4(arg0, 0x4a, -1, -1, -1);
         } else {
@@ -831,7 +831,7 @@ extern "C" ARM void func_ov003_0216c00c(char* arg0) {
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0, 0x12);
         func_ov003_02170d88(arg0 + 0x7e0);
         struct TreasureMapMetadata var82;
-        func_020119f8((char*)var68, &var82);
+        GetCanvassMapAndChoosingFlag_020119f8((char*)var68, &var82);
         int var83 = var82.GetMapType();
         if (var83 != 0) {
             *(unsigned char*)(arg0 + 0x9ad) = 1;

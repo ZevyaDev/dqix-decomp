@@ -15,7 +15,7 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int func_ov000_02155154(GameObject*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
-extern "C" void func_020488cc(unsigned char*, int);
+extern "C" void SetEnemyRageSubsided_020488cc(unsigned char*, int);
 extern "C" void ClearRage_02088e64(unsigned char*);
 extern "C" void* GetNextBattleAction_ov000_0215e9d8(void*);
 extern "C" void InitBattleAction_ov000_02160030(void*);
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov000_0215c4cc(Struct_ov000_0215a908* arg0) {
         short var8 = inline_ov000_0215a908(var7);
         GameObject* var9 = GameState::GetInstance()->GetCombatantByIndex(var8);
         if (var9 && !IsDead_02010088((Struct_02010088*)var9) && !HasLeftBattle_ov000_02153c0c(var9)) continue;
-        func_020488cc((unsigned char*)var7, 1);
+        SetEnemyRageSubsided_020488cc((unsigned char*)var7, 1);
         ClearRage_02088e64((unsigned char*)var7->currentStats_);
         BattleAction_ov000_0215767c_7* var10 = (BattleAction_ov000_0215767c_7*)GetNextBattleAction_ov000_0215e9d8(arg0);
         if (!var10) continue;

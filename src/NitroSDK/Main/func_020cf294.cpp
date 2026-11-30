@@ -101,7 +101,7 @@ struct Struct_02111818_4 {
     unsigned char unknown_0_[0xc];
     Struct_020cf294_7 unknown_c_;
 };
-extern Struct_02111818_4 data_02111818;
+extern Struct_02111818_4 gClockState_02111818;
 
 extern "C" int func_020cf7e4(unsigned int arg0);
 extern "C" int func_020cfc00(Struct_020cf294* arg0);
@@ -117,16 +117,16 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
     Type_020cf294 var3;
 
     if (arg2) {
-        if (data_02111818.unknown_c_.unknown_18_) {
-            data_02111818.unknown_c_.unknown_18_ = 0;
+        if (gClockState_02111818.unknown_c_.unknown_18_) {
+            gClockState_02111818.unknown_c_.unknown_18_ = 0;
         }
-        if (data_02111818.unknown_c_.unknown_0_ != 0) {
-            data_02111818.unknown_c_.unknown_0_ = 0;
+        if (gClockState_02111818.unknown_c_.unknown_0_ != 0) {
+            gClockState_02111818.unknown_c_.unknown_0_ = 0;
         }
-        if (data_02111818.unknown_c_.unknown_4_) {
-            var3 = data_02111818.unknown_c_.unknown_4_;
-            data_02111818.unknown_c_.unknown_4_ = 0;
-            var3(6, data_02111818.unknown_c_.unknown_10_);
+        if (gClockState_02111818.unknown_c_.unknown_4_) {
+            var3 = gClockState_02111818.unknown_c_.unknown_4_;
+            gClockState_02111818.unknown_c_.unknown_4_ = 0;
+            var3(6, gClockState_02111818.unknown_c_.unknown_10_);
         }
         return;
     }
@@ -135,17 +135,17 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
     var1 = (int)(arg1 & 0xff);
 
     if (var2 == 0x30) {
-        if (data_02111818.unknown_c_.unknown_1c_) {
-            data_02111818.unknown_c_.unknown_1c_();
+        if (gClockState_02111818.unknown_c_.unknown_1c_) {
+            gClockState_02111818.unknown_c_.unknown_1c_();
         }
         return;
     }
 
     if (var1 == 0) {
         var0 = 0;
-        switch (data_02111818.unknown_c_.unknown_14_) {
+        switch (gClockState_02111818.unknown_c_.unknown_14_) {
         case 0: {
-            Struct_020cf294* var4 = data_02111818.unknown_c_.unknown_8_[0].unknown_0_;
+            Struct_020cf294* var4 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown_0_;
             Struct_020cf294_9* var5 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var4->unknown_0_ = func_020cf7e4(var5->unknown_0_0_);
@@ -154,7 +154,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             var4->unknown_c_ = func_020cfc00(var4);
         } break;
         case 1: {
-            Struct_020cf294_2* var6 = data_02111818.unknown_c_.unknown_8_[0].unknown1_0_;
+            Struct_020cf294_2* var6 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown1_0_;
             Struct_020cf294_10* var7 = &RTC_BUF->unknown_0_.unknown_4_;
 
             var6->unknown_0_ = func_020cf7e4(var7->unknown_0_0_);
@@ -162,7 +162,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             var6->unknown_8_ = func_020cf7e4(var7->unknown_2_0_);
         } break;
         case 2: {
-            Struct_020cf294* var8 = data_02111818.unknown_c_.unknown_8_[0].unknown_0_;
+            Struct_020cf294* var8 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown_0_;
             Struct_020cf294_9* var9 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var8->unknown_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
@@ -171,7 +171,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             var8->unknown_c_ = func_020cfc00(var8);
         }
             {
-                Struct_020cf294_2* var10 = data_02111818.unknown_c_.unknown_8_[1].unknown1_0_;
+                Struct_020cf294_2* var10 = gClockState_02111818.unknown_c_.unknown_8_[1].unknown1_0_;
                 Struct_020cf294_10* var11 = &RTC_BUF->unknown_0_.unknown_4_;
 
                 var10->unknown_0_ = func_020cf7e4(var11->unknown_0_0_);
@@ -184,7 +184,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
         case 5:
             break;
         case 6: {
-            int* var12 = data_02111818.unknown_c_.unknown_8_[0].unknown3_0_;
+            int* var12 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_;
             Struct_020cf294_3* var13 = &RTC_BUF->unknown1_0_.unknown_2_;
 
             switch (var13->unknown_0_0_) {
@@ -196,7 +196,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             }
         } break;
         case 7: {
-            int* var14 = data_02111818.unknown_c_.unknown_8_[0].unknown3_0_;
+            int* var14 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_;
             Struct_020cf294_3* var15 = &RTC_BUF->unknown1_0_.unknown_2_;
 
             if (var15->unknown_0_6_) {
@@ -206,7 +206,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             }
         } break;
         case 8: {
-            Struct_020cf294_8* var16 = data_02111818.unknown_c_.unknown_8_[0].unknown2_0_;
+            Struct_020cf294_8* var16 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown2_0_;
             Struct_020cf294_4* var17 = &RTC_BUF->unknown1_0_.unknown_4_;
 
             var16->unknown_0_ = (int)var17->unknown_0_0_;
@@ -221,57 +221,57 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
                 var16->unknown_c_ += 4;
         } break;
         case 9:
-            if (data_02111818.unknown_c_.unknown_18_ == 0) {
+            if (gClockState_02111818.unknown_c_.unknown_18_ == 0) {
                 Struct_020cf294_3* var18 = &RTC_BUF->unknown1_0_.unknown_2_;
 
-                if (*data_02111818.unknown_c_.unknown_8_[0].unknown3_0_ == 1) {
+                if (*gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_ == 1) {
                     if (var18->unknown_0_0_ != 4) {
-                        data_02111818.unknown_c_.unknown_18_++;
+                        gClockState_02111818.unknown_c_.unknown_18_++;
                         var18->unknown_0_0_ = 4;
                         if (!func_020cf8ac()) {
-                            data_02111818.unknown_c_.unknown_18_ = 0;
+                            gClockState_02111818.unknown_c_.unknown_18_ = 0;
                             var0 = 3;
                         }
                     }
                 } else {
                     if (var18->unknown_0_0_ != 0) {
-                        data_02111818.unknown_c_.unknown_18_++;
+                        gClockState_02111818.unknown_c_.unknown_18_++;
                         var18->unknown_0_0_ = 0;
                         if (!func_020cf8ac()) {
-                            data_02111818.unknown_c_.unknown_18_ = 0;
+                            gClockState_02111818.unknown_c_.unknown_18_ = 0;
                             var0 = 3;
                         }
                     }
                 }
             } else {
-                data_02111818.unknown_c_.unknown_18_ = 0;
+                gClockState_02111818.unknown_c_.unknown_18_ = 0;
             }
             break;
         case 10:
-            if (data_02111818.unknown_c_.unknown_18_ == 0) {
+            if (gClockState_02111818.unknown_c_.unknown_18_ == 0) {
                 Struct_020cf294_3* var19 = &RTC_BUF->unknown1_0_.unknown_2_;
 
-                if (*data_02111818.unknown_c_.unknown_8_[0].unknown3_0_ == 1) {
+                if (*gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_ == 1) {
                     if (!var19->unknown_0_6_) {
-                        data_02111818.unknown_c_.unknown_18_++;
+                        gClockState_02111818.unknown_c_.unknown_18_++;
                         var19->unknown_0_6_ = 1;
                         if (!func_020cf8ac()) {
-                            data_02111818.unknown_c_.unknown_18_ = 0;
+                            gClockState_02111818.unknown_c_.unknown_18_ = 0;
                             var0 = 3;
                         }
                     }
                 } else {
                     if (var19->unknown_0_6_) {
-                        data_02111818.unknown_c_.unknown_18_++;
+                        gClockState_02111818.unknown_c_.unknown_18_++;
                         var19->unknown_0_6_ = 0;
                         if (!func_020cf8ac()) {
-                            data_02111818.unknown_c_.unknown_18_ = 0;
+                            gClockState_02111818.unknown_c_.unknown_18_ = 0;
                             var0 = 3;
                         }
                     }
                 }
             } else {
-                data_02111818.unknown_c_.unknown_18_ = 0;
+                gClockState_02111818.unknown_c_.unknown_18_ = 0;
             }
             break;
         case 11:
@@ -282,10 +282,10 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             break;
         default:
             var0 = 4;
-            data_02111818.unknown_c_.unknown_18_ = 0;
+            gClockState_02111818.unknown_c_.unknown_18_ = 0;
         }
     } else {
-        data_02111818.unknown_c_.unknown_18_ = 0;
+        gClockState_02111818.unknown_c_.unknown_18_ = 0;
 
         switch (var1) {
         case 1:
@@ -303,14 +303,14 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
         }
     }
 
-    if (data_02111818.unknown_c_.unknown_18_ == 0) {
-        if (data_02111818.unknown_c_.unknown_0_ != 0) {
-            data_02111818.unknown_c_.unknown_0_ = 0;
+    if (gClockState_02111818.unknown_c_.unknown_18_ == 0) {
+        if (gClockState_02111818.unknown_c_.unknown_0_ != 0) {
+            gClockState_02111818.unknown_c_.unknown_0_ = 0;
         }
-        if (data_02111818.unknown_c_.unknown_4_) {
-            var3 = data_02111818.unknown_c_.unknown_4_;
-            data_02111818.unknown_c_.unknown_4_ = 0;
-            var3(var0, data_02111818.unknown_c_.unknown_10_);
+        if (gClockState_02111818.unknown_c_.unknown_4_) {
+            var3 = gClockState_02111818.unknown_c_.unknown_4_;
+            gClockState_02111818.unknown_c_.unknown_4_ = 0;
+            var3(var0, gClockState_02111818.unknown_c_.unknown_10_);
         }
     }
 }

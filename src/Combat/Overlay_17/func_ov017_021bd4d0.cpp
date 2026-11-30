@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_020dc548(int arg0, signed char* arg1, signed char* arg2);
+extern "C" void GetLeaderGroupOfMember_020dc548(int memberIndex, signed char* outMembers, signed char* outCount);
 
 struct Struct_ov017_0218e674;
 extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov017_021bd4d0(struct Struct_ov017_021bd4d0* arg0, int 
         }
         if (var6 != 0) {
             if (arg3 == 0 || !func_ov017_021bd3a4((struct Struct_ov017_0218e674*)arg0)) {
-                func_020dc548((signed char)arg1, var3, &var4);
+                GetLeaderGroupOfMember_020dc548((signed char)arg1, var3, &var4);
                 for (var5 = 0; var5 < var4; var5++) {
                     var2 = var0->GetPartyMemberByIndex(var3[var5]);
                     if (var2 != 0) {

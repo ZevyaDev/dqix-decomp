@@ -30,10 +30,10 @@ extern "C" void func_02048934(void* arg0, Struct_02048934* arg1, Random* arg2);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 extern "C" void func_02089630(void* arg0, void* arg1, int arg2);
 extern "C" void func_ov000_02161bec(unsigned char* arg0);
-extern "C" void func_02048614(unsigned char* arg0);
+extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void func_02048850(Struct_02048850* arg0, Struct_02048850_2* arg1);
-extern "C" void func_020488ec(char* arg0);
+extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -300,7 +300,7 @@ extern "C" ARM int func_ov000_02161380(Struct_ov000_02161380_10* arg0, int arg1,
         var15 = &arg0->unknown_5e24_[var35];
         InitModifiableCombatStats_020891cc(var7);
         if (var15) {
-            func_02048614((unsigned char*)var15);
+            InitEnemy_02048614((unsigned char*)var15);
             SetCombatantBattleState_02049c88(var15, &arg0->unknown_6aa4_[var35]);
             func_02089630(var7, var12 + 0x2c, 0);
             var15->unknown_0_.SetField06(arg0->unknown_ec8_);
@@ -321,7 +321,7 @@ extern "C" ARM int func_ov000_02161380(Struct_ov000_02161380_10* arg0, int arg1,
             var15->unknown_0_.unknown_2_ = arg1;
             var15->unknown_17c_ = arg2;
             var15->unknown_138_->unknown_25_ = var39;
-            func_020488ec((char*)var15);
+            BuildEnemyName_020488ec((char*)var15);
             var15->unknown_186_ = arg1;
             var15->unknown_18c_ = arg2;
             var15->unknown_18d_ = var39;

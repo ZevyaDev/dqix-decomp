@@ -7,7 +7,7 @@ enum { Enum_ov017_021d03a0_17237 = 0x4355 };
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_020dc548(int arg0, signed char* arg1, signed char* arg2);
+extern "C" void GetLeaderGroupOfMember_020dc548(int memberIndex, signed char* outMembers, signed char* outCount);
 extern "C" void func_0203979c(unsigned char* arg0, unsigned int arg1);
 extern "C" int func_02039790(void* arg0, int arg1);
 extern "C" void func_020397ac(unsigned char* arg0, unsigned int arg1);
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021d03a0(int arg0, struct Struct_ov017_021d03a0* 
         return;
     }
 
-    func_020dc548((signed char)arg0, var2, &var3);
+    GetLeaderGroupOfMember_020dc548((signed char)arg0, var2, &var3);
     for (var4 = 0; var4 < var3; var4++) {
         var1 = arg2->GetPartyMemberByIndex(var2[var4]);
         if (var1 != 0) {

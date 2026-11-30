@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" char* GetWifiConnectionBuffer_ov031_022133f8(int);
-extern "C" int func_ov031_0220d540(void);
+extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 extern "C" int func_ov031_02214b64(int);
 extern "C" void func_ov031_0220cf6c(void);
 extern "C" void func_ov031_0220d214(void);
@@ -13,7 +13,7 @@ extern "C" ARM int func_ov031_02214928(void) {
 	char* var0 = GetWifiConnectionBuffer_ov031_022133f8(0x10);
 	unsigned int var1 = 9;
 
-	switch (func_ov031_0220d540()) {
+	switch (GetAccessPointConnectionState_ov031_0220d540()) {
 	case 3: {
 		unsigned char var2 = var0[0xd0c];
 		var1 = *(unsigned char*)(var0 + 0xd0e);

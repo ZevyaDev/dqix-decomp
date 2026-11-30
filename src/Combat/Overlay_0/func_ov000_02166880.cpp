@@ -41,7 +41,7 @@ extern "C" void* func_02011584(void* arg0);
 struct Struct_02099950;
 struct Struct_02095924_2;
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);
-extern "C" void func_02012de8(void);
+extern "C" void UpdateLidSleep_02012de8(void);
 struct Struct_ov000_02166880;
 extern "C" void UpdateZone_02015438(void* zone);
 extern "C" void func_020d84f4(void);
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov000_02166880(unsigned char* arg0) {
 
     GetCurrentTimestamp();
     for (;;) {
-        func_02012de8();
+        UpdateLidSleep_02012de8();
         ((BackgroundLoader*)(var1))->RemoveAllLocks();
         UpdateZone_02015438(arg0 + REGION_OFFSET_0 + 0xc00);
         if (*(int*)(arg0 + 0x1000 + REGION_OFFSET_4) == 0) break;

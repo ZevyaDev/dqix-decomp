@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_0209c0f4(int arg0, int arg1);
-extern "C" void func_0203aa44(void* arg0);
+extern "C" void RestoreInitialSoundHeapState_0203aa44(void* manager);
 extern "C" int func_0203aa64(void* arg0);
 extern "C" void* func_020bc068(void* arg0, int);
 extern "C" void RestoreSoundHeapState_0203aa80(void* manager, int heapState);
@@ -32,7 +32,7 @@ extern "C" ARM void func_0209c480(struct Struct_0209c480* arg0, int arg1) {
     if (arg0->unknown_b0_ == 2) return;
     arg0->unknown_b0_ = 2;
     if (func_0209c0f4(arg0->unknown_b8_, arg1)) {
-        func_0203aa44(arg0);
+        RestoreInitialSoundHeapState_0203aa44(arg0);
         arg0->unknown_b4_ = func_0203aa64(arg0);
     } else {
         func_020bc068(&arg0->unknown_bc_, 1);

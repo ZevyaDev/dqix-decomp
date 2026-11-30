@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_ov024_021f6a1c;
-extern "C" void func_ov024_021f6a1c(struct Struct_ov024_021f6a1c* arg0, void* arg1);
+struct ActionEffectList_ov024_021f6a1c;
+extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_021f6a1c* effects, void* effect);
 
 struct Struct_ov024_021fd7b8 { unsigned int unknown_0_[3]; };
 
@@ -20,5 +20,5 @@ extern "C" ARM void func_ov024_021fd7b8(void* arg0) {
 	float var8 = (float)var7 * var4 / 100.0f;
 	((unsigned char*)&var5)[7] = (unsigned char)(int)var8;
 	((unsigned char*)&var5)[8] = 2;
-	func_ov024_021f6a1c(*(struct Struct_ov024_021f6a1c**)(var0 + 0x658), &var5);
+	AppendActionEffect_ov024_021f6a1c(*(struct ActionEffectList_ov024_021f6a1c**)(var0 + 0x658), &var5);
 }

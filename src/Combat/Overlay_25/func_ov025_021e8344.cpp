@@ -11,7 +11,7 @@ struct Struct_ov025_021ef988_36 { char unknown_0_[0xc]; void* unknown_c_; };
 extern struct Struct_ov025_021ef988_36 data_ov025_021ef988;
 extern char data_ov025_021ef87f;
 
-extern "C" void* func_ov025_021e8a54(char* arg0);
+extern "C" void* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" int QueueBACTFileLoad_ov025_021e25a4(char* path);
 extern "C" void AddBACTLoadTask_ov025_021eb05c(void* arg0, int taskId);
 
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov025_021e8344(void* arg0, struct Struct_ov025_021e8344*
 #endif
     char var0[0x50];
     (int)BackgroundLoader::GetInstance();
-    func_ov025_021e8a54((char*)data_ov025_021ef988.unknown_c_);
+    GetCurrentAllocator_ov025_021e8a54((char*)data_ov025_021ef988.unknown_c_);
     GameState* var1 = GameState::GetInstance();
     int var2 = *(unsigned short*)((char*)arg1->unknown_10_ + 0x20);
     GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var1, var2);

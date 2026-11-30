@@ -20,7 +20,7 @@ struct Struct_ov000_0216e3c4 {
     unsigned char unknown_c2_4_ : 1;
 };
 struct Struct_ov000_0216d368 { int unknown_0_, unknown_4_, unknown_8_; };
-struct Struct_0202e6a8;
+struct Camera_0202e6a8;
 extern "C" void ResetBattleCamera_ov000_0216d370(Struct_020a212c_2*, int, int, int);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Random*, short*, int, int);
 extern "C" void SetCameraOrbit_0202e5d8(Struct_020a212c_2*, int, int, int);
@@ -28,7 +28,7 @@ extern "C" Struct_ov000_0216e3c4* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char*, int, int, int);
 extern "C" void func_ov000_0216d368(Struct_ov000_0216d368*, int, int, int);
 extern "C" fix32_t func_020c3544(fix32_t arg0, fix32_t arg1);
-extern "C" void func_0202e6a8(Struct_0202e6a8*, int);
+extern "C" void SetCameraYaw_0202e6a8(Camera_0202e6a8*, int);
 
 // USA: func_ov000_0216e3c4
 extern "C" ARM void func_ov000_0216e3c4(Struct_020a212c_2* arg0) {
@@ -90,6 +90,6 @@ extern "C" ARM void func_ov000_0216e3c4(Struct_020a212c_2* arg0) {
         Vector3i var22;
         var22 = arg0->unknown_10_;
         int var23 = func_020c3544(var17.unknown_8_ - var22.z, var17.unknown_0_ - var22.x);
-        func_0202e6a8((Struct_0202e6a8*)arg0, -0x999 + ((var23 / 0xffff) << 12));
+        SetCameraYaw_0202e6a8((Camera_0202e6a8*)arg0, -0x999 + ((var23 / 0xffff) << 12));
     }
 }

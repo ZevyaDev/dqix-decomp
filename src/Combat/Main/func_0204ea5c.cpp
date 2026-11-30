@@ -39,42 +39,42 @@ struct Struct_0204cd60 {
     signed char unknown_db_[4];
 };
 
-extern "C" int func_0204fd00(Struct_0204cd60* arg0, int arg1);
+extern "C" int GetTextWindowCornerOverlap_0204fd00(Struct_0204cd60* textWindow, int cornerMask);
 extern "C" void FillTextWindowRect_0204f914(Struct_0204cd60* textWindow, int colorIndex, short left, short top, short right, short bottom);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
-extern "C" void func_0204e1c8(Struct_0204cd60* arg0, char* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void DrawTextWindowTile_0204e1c8(Struct_0204cd60* textWindow, char* tile, int left, int y, int width, int height, int oddPixelMask, int evenPixelMask);
 
 // USA: func_0204ea5c
 extern "C" ARM void func_0204ea5c(Struct_0204cd60* arg0) {
     if (arg0->unknown_c5_ & 0x10) {
         return;
     }
-    if (!func_0204fd00(arg0, 1)) {
+    if (!GetTextWindowCornerOverlap_0204fd00(arg0, 1)) {
         FillTextWindowRect_0204f914(arg0, 0, 0, 0, 8, 8);
         char* var0 = (char*)GetWindowTile_020421b0(Enum_0204ea5c_21);
         if (var0) {
-            func_0204e1c8(arg0, var0, 0, 0, 8, 8, 0xf0, 0xf);
+            DrawTextWindowTile_0204e1c8(arg0, var0, 0, 0, 8, 8, 0xf0, 0xf);
         }
     }
-    if (!func_0204fd00(arg0, 2)) {
+    if (!GetTextWindowCornerOverlap_0204fd00(arg0, 2)) {
         FillTextWindowRect_0204f914(arg0, 0, (short)((arg0->unknown_a8_ - 1) << 3), 0, (short)(arg0->unknown_a8_ << 3), 8);
         char* var1 = (char*)GetWindowTile_020421b0(Enum_0204ea5c_22);
         if (var1) {
-            func_0204e1c8(arg0, var1, (short)((arg0->unknown_a8_ - 1) << 3), 0, 8, 8, 0xf0, 0xf);
+            DrawTextWindowTile_0204e1c8(arg0, var1, (short)((arg0->unknown_a8_ - 1) << 3), 0, 8, 8, 0xf0, 0xf);
         }
     }
-    if (!func_0204fd00(arg0, 4)) {
+    if (!GetTextWindowCornerOverlap_0204fd00(arg0, 4)) {
         FillTextWindowRect_0204f914(arg0, 0, 0, (short)((arg0->unknown_aa_ - 1) << 3), 8, (short)(arg0->unknown_aa_ << 3));
         char* var2 = (char*)GetWindowTile_020421b0(Enum_0204ea5c_24);
         if (var2) {
-            func_0204e1c8(arg0, var2, 0, (short)((arg0->unknown_aa_ - 1) << 3), 8, 8, 0xf0, 0xf);
+            DrawTextWindowTile_0204e1c8(arg0, var2, 0, (short)((arg0->unknown_aa_ - 1) << 3), 8, 8, 0xf0, 0xf);
         }
     }
-    if (!func_0204fd00(arg0, 8)) {
+    if (!GetTextWindowCornerOverlap_0204fd00(arg0, 8)) {
         FillTextWindowRect_0204f914(arg0, 0, (short)((arg0->unknown_a8_ - 1) << 3), (short)((arg0->unknown_aa_ - 1) << 3), (short)(arg0->unknown_a8_ << 3), (short)(arg0->unknown_aa_ << 3));
         char* var3 = (char*)GetWindowTile_020421b0(Enum_0204ea5c_23);
         if (var3) {
-            func_0204e1c8(arg0, var3, (short)((arg0->unknown_a8_ - 1) << 3), (short)((arg0->unknown_aa_ - 1) << 3), 8, 8, 0xf0, 0xf);
+            DrawTextWindowTile_0204e1c8(arg0, var3, (short)((arg0->unknown_a8_ - 1) << 3), (short)((arg0->unknown_aa_ - 1) << 3), 8, 8, 0xf0, 0xf);
         }
     }
 }

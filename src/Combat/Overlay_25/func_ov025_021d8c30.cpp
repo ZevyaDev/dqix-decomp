@@ -221,7 +221,7 @@ extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, 
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char* combatant);
 extern "C" void func_02048588(unsigned char* arg0, unsigned char* arg1);
 extern "C" void func_ov000_02166784(struct Struct_ov000_02161c0c_3* arg0, unsigned char* arg1, unsigned char* arg2);
-extern "C" void func_ov000_021677fc(void* arg0);
+extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char* combatantSlots, int combatantIndex);
@@ -239,7 +239,7 @@ extern "C" void func_ov000_02176134(struct Struct_ov000_02176134* arg0, short ar
 extern "C" void SetPartyMemberPanelMP_ov000_02176150(struct Struct_ov000_021537b8_6* panel, short mp);
 extern "C" void func_ov000_0216ff20(char* arg0, unsigned char arg1);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov017_021c9d2c(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" void SendPartyMemberStatusValues_ov017_021c9d2c(int memberIndex, int currHP, int maxHP, int currMP, int maxMP, int statusFlags, int keptTension, int updateDeathState, int recalculateStats);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern char data_ov025_021ef3d0[];
@@ -794,7 +794,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
                     func_02048588(var91, (unsigned char*)var59);
                 }
                 func_ov000_02166784((struct Struct_ov000_02161c0c_3*)arg0, var91, (unsigned char*)var59);
-                func_ov000_021677fc(arg0);
+                ArrangeEnemyLineup_ov000_021677fc(arg0);
             }
         }
         SetMotion_02033b88((struct Struct_02010604*)var59, 0);
@@ -1125,7 +1125,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
 
     if ((*(signed char**)(arg0 + Enum_ov025_021d8c30_672))[0x2a] == GetProtagonistObjectIndex_020100a8(var1) && inline_ov000_02169850(var48) &&
         GetPartyMemberBaseByIndex_0200ff1c(var1, var48)) {
-        func_ov017_021c9d2c(var48, var49->unknown_e_, var49->unknown_12_, var49->unknown_10_, var49->unknown_14_, var49->unknown_18_, 0, 0, 0);
+        SendPartyMemberStatusValues_ov017_021c9d2c(var48, var49->unknown_e_, var49->unknown_12_, var49->unknown_10_, var49->unknown_14_, var49->unknown_18_, 0, 0, 0);
     }
 
     *(unsigned int*)(arg0 + Enum_ov025_021d8c30_1132) |= 0x10;

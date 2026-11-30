@@ -14,7 +14,7 @@ enum { Enum_ov017_02195658_1052 = 0x41c, Enum_ov017_02195658_2864 = 0xb30 };
 struct LocalWireless_0202b2f0;
 extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" GameObject* func_0200fee0(GameState* arg0, int arg1);
+extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 extern "C" void func_ov017_021905b8(void* arg0, int arg1, int arg2);
 
 // USA: RemoveDepartedPlayer_ov017_02195658
@@ -24,7 +24,7 @@ extern "C" ARM int RemoveDepartedPlayer_ov017_02195658(unsigned char* gameResour
     for (int i = 1; i < 4; i++) {
         int isRemoving = 0;
         int isJoinCleared = 1;
-        GameObject* member = func_0200fee0(gameState, i);
+        GameObject* member = GetPlayerByIndex_0200fee0(gameState, i);
         unsigned char* joinRecord = *(unsigned char**)(gameResources + 0x4000 + Enum_ov017_02195658_1052);
         if (joinRecord[0] == 1 && joinRecord[2] == i) {
             if (member != NULL) {

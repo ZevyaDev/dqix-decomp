@@ -40,7 +40,7 @@ int IsBrightnessTransitionActive(GameResources* resources);
 int fix32SignedAngleDistance(int a, int b);
 int fix32abs(int x);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void func_0202e6a8(struct Struct_0202e6a8* arg0, int arg1);
+extern "C" void SetCameraYaw_0202e6a8(struct Camera_0202e6a8* camera, int yaw);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
 extern "C" void SetCameraDistance_0202e71c(struct Camera_0202e71c* camera, int distance);
 extern "C" int IsCameraMotionActive_020a10a8(int* motion);
@@ -107,14 +107,14 @@ extern "C" ARM void func_020a212c(Struct_020a212c_2* arg0, int arg1) {
             var9 = var8 >> 1;
         }
         if (var8 < 0x28) {
-            func_0202e6a8((struct Struct_0202e6a8*)arg0, arg0->unknown_246_);
+            SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, arg0->unknown_246_);
             arg0->unknown_220_.x = arg0->unknown_246_;
         } else {
             if (var7 < 0) {
                 var9 = -var9;
             }
             int var10 = fix32ReduceAngle0To2Pi(var3 + var9);
-            func_0202e6a8((struct Struct_0202e6a8*)arg0, var10);
+            SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var10);
             arg0->unknown_220_.x = var10;
         }
     } else if (var5 && var4) {
@@ -126,14 +126,14 @@ extern "C" ARM void func_020a212c(Struct_020a212c_2* arg0, int arg1) {
         if (var3 > 0xc91 && var3 < 0x57f7) {
             var3 = 0xc91;
         }
-        func_0202e6a8((struct Struct_0202e6a8*)arg0, var3);
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var3);
         arg0->unknown_220_.x = var3;
     } else if (var5) {
         var3 = fix32ReduceAngle0To2Pi(var3 - (int)(4096.0f * (0.0015f * (float)var6)));
         if (var3 > 0xc91 && var3 < 0x57f7) {
             var3 = 0x57f7;
         }
-        func_0202e6a8((struct Struct_0202e6a8*)arg0, var3);
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var3);
         arg0->unknown_220_.x = var3;
     }
 

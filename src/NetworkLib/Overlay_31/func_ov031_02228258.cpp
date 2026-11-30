@@ -11,7 +11,7 @@ extern "C" int IsTouchPressInRect_ov031_0223d49c(TouchRect_ov031_02248d8e*);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
 extern "C" int func_ov031_0223d394(int);
-extern "C" void func_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
+extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
 extern "C" void func_ov031_022284ec(int);
 
 // USA: func_ov031_02228258
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_02228258() {
             unsigned short var5 = data_ov031_02248da0[var2];
             unsigned short var6 = data_ov031_02248da4[var2];
             data_ov031_02290c50 = var0;
-            func_ov031_022237dc(var3, var4, var5, var6);
+            ShowCornerCursor_ov031_022237dc(var3, var4, var5, var6);
             return;
         }
         var0++;

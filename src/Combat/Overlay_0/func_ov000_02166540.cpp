@@ -78,10 +78,10 @@ struct Struct_ov000_02166540_3 {
     unsigned char unknown_0_[0xc];
     short unknown_c_;
 };
-extern "C" void func_02048614(unsigned char*);
+extern "C" void InitEnemy_02048614(unsigned char*);
 extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166540_7*, Struct_ov000_02166540_8*);
 extern "C" void func_02048588(unsigned char*, unsigned char*);
-extern "C" void func_020488ec(char*);
+extern "C" void BuildEnemyName_020488ec(char*);
 extern "C" char* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
 extern "C" void func_0204887c(Struct_0204887c*, char*);
 extern "C" void func_02048bb8(unsigned char*);
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov000_02166540(Struct_ov000_02161c0c_3* arg0, int arg1,
     if (!var4) return;
     Struct_ov000_02166540_7* var7 = &arg0->unknown_5e24_[var3];
     if (!var7) return;
-    func_02048614((unsigned char*)var7);
+    InitEnemy_02048614((unsigned char*)var7);
     Struct_ov000_02166540_8* var8 = &arg0->unknown_6aa4_[var3];
     if (!var8) return;
     SetCombatantBattleState_02049c88(var7, var8);
@@ -120,7 +120,7 @@ extern "C" ARM void func_ov000_02166540(Struct_ov000_02161c0c_3* arg0, int arg1,
     var7->unknown_0_.SetField06(arg0->unknown_ec8_);
     var7->unknown_17c_ = arg3;
     var7->unknown_138_ = &arg0->unknown_2a0_->unknown_158_[var3];
-    func_020488ec((char*)var7);
+    BuildEnemyName_020488ec((char*)var7);
     if (var7->unknown_138_->unknown_36_) {
         char* var9 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)arg0->unknown_2a0_->unknown_684_, var7->unknown_138_->unknown_36_);
         if (var9) func_0204887c((Struct_0204887c*)var7, var9);

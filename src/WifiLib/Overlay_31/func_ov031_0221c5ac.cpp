@@ -81,7 +81,7 @@ struct Struct_ov031_0221c5ac {
     unsigned char unknown_116_;
 };
 
-extern "C" void func_ov031_0221e52c(void* arg0, int arg1, unsigned int arg2);
+extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int length);
 extern "C" void func_ov031_0221d008(Struct_ov031_0221c5ac* arg0);
 extern "C" void func_ov031_0221d060(int arg0);
 extern "C" void func_ov031_0221cfdc(void);
@@ -155,7 +155,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
     var5 = 1;
     var6 = 0;
     var15 = 0;
-    func_ov031_0221e52c(var0, 0, 0x18);
+    Memset_ov031_0221e52c(var0, 0, 0x18);
 
     var3.unknown_0_ = arg0->unknown_106_;
     if (var3.unknown_0_ == -1) {
@@ -218,7 +218,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
     }
 
     func_ov031_0221d384(1);
-    func_ov031_0221e52c(var1, 0, 0x3c);
+    Memset_ov031_0221e52c(var1, 0, 0x3c);
     if (func_ov031_0221d310(var1) != 0) {
         arg0->unknown_116_ = 0xf;
         func_ov031_0221cfdc();
@@ -230,7 +230,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
         func_ov031_0221cfdc();
         return -1;
     }
-    func_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
+    Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
     var21 = 0;
     if (var3.unknown_0_ > 0) {
         do {
@@ -276,7 +276,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
         func_ov031_0221cfdc();
         return -1;
     }
-    func_ov031_0221e52c(&var11, 0, 8);
+    Memset_ov031_0221e52c(&var11, 0, 8);
     var11.unknown_1_ = 2;
     var11.unknown_4_ = func_ov031_0221e5d0(0xc0a80b65);
     var11.unknown_2_ = func_ov031_0221e5f8(0x5790);
@@ -288,7 +288,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
 
     for (;;) {
         var16 = gAOSSSession_ov031_0224e6e0.unknown_14_;
-        func_ov031_0221e52c(&var2, 0, 0x14);
+        Memset_ov031_0221e52c(&var2, 0, 0x14);
         var2.unknown_10_ = 0xc0a80b65;
         var2.unknown_0_ = 0xc0a80b01;
         var17 = var19 / 1000;
@@ -349,7 +349,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                func_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
+                Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
                 var21 = 0;
                 if (var3.unknown_0_ > 0) {
                     do {
@@ -395,7 +395,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                func_ov031_0221e52c(&var11, 0, 8);
+                Memset_ov031_0221e52c(&var11, 0, 8);
                 var11.unknown_1_ = 2;
                 var11.unknown_4_ = func_ov031_0221e5d0(var15);
                 var11.unknown_2_ = func_ov031_0221e5f8(0x5790);
@@ -412,7 +412,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                 func_ov031_0221cfdc();
                 return -1;
             }
-            func_ov031_0221e52c(var16, 0, 0x5f8);
+            Memset_ov031_0221e52c(var16, 0, 0x5f8);
             func_ov031_0221e6d4(&var9);
             func_ov031_0221e6e0(data_ov031_0224b070.unknown_0_, &var9);
             var10.unknown_0_ = var17;
@@ -493,7 +493,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                func_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
+                Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
                 var21 = 0;
                 if (var3.unknown_0_ > 0) {
                     do {
@@ -537,7 +537,7 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                func_ov031_0221e52c(&var11, 0, 8);
+                Memset_ov031_0221e52c(&var11, 0, 8);
                 var11.unknown_1_ = 2;
                 var11.unknown_4_ = func_ov031_0221e5d0(var15);
                 var11.unknown_2_ = func_ov031_0221e5f8(0x5790);

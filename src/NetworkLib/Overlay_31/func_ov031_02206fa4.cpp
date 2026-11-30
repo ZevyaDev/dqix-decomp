@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02207180(void* arg0);
+extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 struct Struct_ov031_02206fa4;
@@ -19,7 +19,7 @@ struct Struct_ov031_02206fa4_2 {
 // USA: func_ov031_02206fa4
 extern "C" ARM int func_ov031_02206fa4(Struct_ov031_02206fa4_2* arg0) {
     int var0 = 0;
-    if (func_ov031_02207180(arg0)) {
+    if (IsSocketInvalid_ov031_02207180(arg0)) {
         var0 |= 0x80;
         goto end;
     }

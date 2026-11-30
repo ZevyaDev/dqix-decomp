@@ -13,7 +13,7 @@ extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
 extern "C" int func_ov031_0223d394(int);
 extern "C" void func_ov031_022296b8(int);
-extern "C" void func_ov031_022237dc(int, int, int, int);
+extern "C" void ShowCornerCursor_ov031_022237dc(int, int, int, int);
 
 // USA: func_ov031_0222938c
 extern "C" ARM void func_ov031_0222938c() {
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0222938c() {
             unsigned short var5 = data_ov031_02248e14[var2].unknown_0_;
             unsigned short var6 = data_ov031_02248e18[var2].unknown_0_;
             data_ov031_02290c5c = var0;
-            func_ov031_022237dc(var3, var4, var5, var6);
+            ShowCornerCursor_ov031_022237dc(var3, var4, var5, var6);
             return;
         }
         ++var0;

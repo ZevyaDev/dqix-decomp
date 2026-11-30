@@ -14,7 +14,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void ResetFollowTrail_02039d24(unsigned char*);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
-extern "C" void func_ov017_021d440c(int);
+extern "C" void SendStopLadderAction_ov017_021d440c(int);
 int fix32cos(int);
 int fix32sin(int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -70,7 +70,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     }
     if (*reinterpret_cast<short*>(var0 + 0x6c) == 9999) {
         arg0->obj3D_.DisableFlag(0x1000);
-        func_ov017_021d440c(-1);
+        SendStopLadderAction_ov017_021d440c(-1);
         func_ov017_021d3f00((LadderAction_02037d10*)((char*)arg0 + 0x26c - Enum_020399b0_0), 0, 1);
         return;
     }

@@ -15,8 +15,8 @@ struct Struct_0204027c {
     struct Struct_0204027c_3* unknown_8_;
 };
 
-struct Struct_0204027c_2;
-extern "C" int func_02040404(struct Struct_0204027c_2* arg0, const char* arg1);
+struct NPCSpriteCache_0204027c_2;
+extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name);
 extern "C" void func_0203fce0(void* arg0, char* arg1, int arg2);
 extern "C" void func_0203fd5c(void* arg0, void* arg1, int arg2, void* arg3);
 
@@ -31,7 +31,7 @@ extern "C" ARM int func_0204027c(struct Struct_0204027c* arg0, const char* arg1,
     var2 = arg0->unknown_5_;
     var0 = -1;
     if (var2 == 0) {
-        var0 = func_02040404((struct Struct_0204027c_2*)arg0, arg1);
+        var0 = FindNPCSpriteSlotByName_02040404((struct NPCSpriteCache_0204027c_2*)arg0, arg1);
     }
     if (var0 > -1) {
         arg0->unknown_8_[var0].unknown_38_++;

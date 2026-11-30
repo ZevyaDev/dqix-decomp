@@ -117,7 +117,7 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 struct Struct_02053dc0;
 extern "C" Struct_ov000_0215d63c* GetBattleCommand_02053dc0(Struct_02053dc0*);
-extern "C" void func_020dc548(signed char arg0, signed char* arg1, signed char* arg2);
+extern "C" void GetLeaderGroupOfMember_020dc548(signed char memberIndex, signed char* outMembers, signed char* outCount);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
 struct Struct_ov000_02157d14;
 extern "C" void InitActionActor_ov000_02157d14(Struct_ov000_02157d14*);
@@ -275,7 +275,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var20 != 0 && (var20->unknown_4_ & 1)) {
                     Struct_ov000_02182a60 var21 = data_ov000_02182a60;
                     signed char var22 = 0;
-                    func_020dc548(var3.unknown_0_[var17], var21.unknown_0_, &var22);
+                    GetLeaderGroupOfMember_020dc548(var3.unknown_0_[var17], var21.unknown_0_, &var22);
                     for (unsigned int var23 = 0; var23 < var22; var23++) {
                         Struct_ov000_0215ab88* var24 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var21.unknown_0_[var23]);
                         if (var24 != 0) {

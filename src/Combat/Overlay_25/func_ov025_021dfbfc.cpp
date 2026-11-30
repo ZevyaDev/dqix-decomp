@@ -15,7 +15,7 @@ struct Struct_ov025_021dfbfc_4 {
 };
 
 extern "C" struct Struct_ov025_021dfbfc_4* func_02053c6c(unsigned char* gameObject);
-extern "C" void func_02049458(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetCombatantTarget_02049458(unsigned char* combatant, unsigned char targetIndex);
 
 struct Struct_ov025_021dfbfc {
     char unknown_0_[0xe];
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov025_021dfbfc(Struct_ov025_021dfbfc_6* arg0) {
             if (var6) {
                 GameObject* var9 = var0->GetCombatantByIndex(var5);
                 if (var9 != 0 && var3->unknown_14_ != 0) {
-                    func_02049458((unsigned char*)var9, var3->unknown_14_->unknown_e_);
+                    SetCombatantTarget_02049458((unsigned char*)var9, var3->unknown_14_->unknown_e_);
                 }
             }
         }

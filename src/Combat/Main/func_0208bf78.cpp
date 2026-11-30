@@ -45,7 +45,7 @@ struct Struct_0208bf78_6 {
     unsigned int unknown_2_5_ : 6;
 };
 
-struct Struct_02065990_3 {
+struct QuestManager_02065990_3 {
     unsigned char unknown_0_[0x178];
     Struct_0208bf78_6 unknown_178_[204];
     unsigned char unknown_4a8_[0x20];
@@ -120,8 +120,8 @@ struct Struct_0208bf78_4 {
 };
 
 extern "C" void func_0208d854(Struct_0208b9a0*);
-extern "C" Struct_02065990_3* GetQuestManager_02094d6c();
-extern "C" unsigned char func_020965ac(Struct_02065990_3*, unsigned char);
+extern "C" QuestManager_02065990_3* GetQuestManager_02094d6c();
+extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int func_02095870(void*, Struct_02013fb4*, int, int, unsigned char*);
 extern "C" int func_0208d9e8(QuestMessageList_0208bf78_5*, int);
 extern "C" int func_02096088(void*, int);
@@ -157,11 +157,11 @@ extern char data_020f1120[], data_020f113b[], data_020f1197[];
 
 extern char data_020f114d[], data_020f116b[], data_020f117f[], data_020f1192[];
 
-static inline unsigned char inline_0208bf78_2(Struct_02065990_3* arg0, int arg1) {
-    return func_020965ac(arg0, arg1);
+static inline unsigned char inline_0208bf78_2(QuestManager_02065990_3* arg0, int arg1) {
+    return GetQuestIdByNumber_020965ac(arg0, arg1);
 }
 
-static inline Struct_0208bf78_6 inline_0208bf78_3(Struct_02065990_3* arg0, unsigned char arg1) {
+static inline Struct_0208bf78_6 inline_0208bf78_3(QuestManager_02065990_3* arg0, unsigned char arg1) {
     return arg0->unknown_178_[arg1];
 }
 
@@ -220,7 +220,7 @@ extern "C" ARM void func_0208bf78(Struct_0208bf78_4* arg0) {
         unsigned int var5;
         var0->GetLoadedFileByID(arg0->unknown_bc_, &var4, &var5);
         if (var4) {
-            Struct_02065990_3* var6 = GetQuestManager_02094d6c();
+            QuestManager_02065990_3* var6 = GetQuestManager_02094d6c();
             unsigned char var7 = 0;
             func_02095870(var6, (Struct_02013fb4*)var4, var5, inline_0208bf78_2(var6, arg0->unknown_d2_), &var7);
             arg0->unknown_dd_ = var7;
@@ -264,7 +264,7 @@ extern "C" ARM void func_0208bf78(Struct_0208bf78_4* arg0) {
         arg0->unknown_da_ &= ~8;
         if (arg0->unknown_d2_ != 9999) {
             func_0205ec34();
-            Struct_02065990_3* var19 = GetQuestManager_02094d6c();
+            QuestManager_02065990_3* var19 = GetQuestManager_02094d6c();
             short var20 = arg0->unknown_d2_;
             char var21[8] = {0};
             sprintf(var21, data_020f1192, var20);

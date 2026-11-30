@@ -3,7 +3,7 @@
 #include "Graphics/Vector.h"
 #include "Input/Input.h"
 
-struct Struct_0202e6a8;
+struct Camera_0202e6a8;
 struct Struct_0202ea4c;
 struct Struct_ov009_0218aa28;
 
@@ -19,7 +19,7 @@ struct Struct_0202e6c0 {
     int unknown_218_;
 };
 
-extern "C" void func_0202e784(struct Struct_0202e6a8* arg0, int arg1);
+extern "C" void func_0202e784(struct Camera_0202e6a8* arg0, int arg1);
 extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" int func_0202e7f8(void* arg0);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
@@ -83,10 +83,10 @@ extern "C" ARM void func_020a2d14(struct Struct_0202e6c0* arg0) {
 
     if ((arg0->unknown_218_ == 1 && var5 == 0 && arg0->unknown_218_ == 1 && var4 == 0) || (arg0->unknown_218_ == 2 && var3 == 0)) {
         if (var8) {
-            func_0202e784((struct Struct_0202e6a8*)arg0, -(int)(4096.0f * (0.05f * var11)));
+            func_0202e784((struct Camera_0202e6a8*)arg0, -(int)(4096.0f * (0.05f * var11)));
         }
         if (var9) {
-            func_0202e784((struct Struct_0202e6a8*)arg0, (int)(4096.0f * (0.05f * var11)));
+            func_0202e784((struct Camera_0202e6a8*)arg0, (int)(4096.0f * (0.05f * var11)));
         }
         if (var6) {
             fix32_t var16 = GetCameraDistance_0202e800(arg0);

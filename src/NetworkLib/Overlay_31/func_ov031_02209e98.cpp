@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern void* (*data_ov031_0224c994)(unsigned int);
+extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
 extern "C" void func_ov031_02209158(void* arg0, void* arg1, int arg2);
@@ -13,7 +13,7 @@ extern "C" void func_ov031_022037a8(void* arg0, void* arg1, int arg2, int arg3, 
 // USA: func_ov031_02209e98
 extern "C" ARM int func_ov031_02209e98(void* arg0) {
 	void* var0 = *(void**)((char*)arg0 + 0xc);
-	unsigned char* var1 = (unsigned char*)data_ov031_0224c994(0x83);
+	unsigned char* var1 = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(0x83);
 	if (var1 == NULL) {
 		*(unsigned char*)((char*)var0 + 0x455) = 9;
 		return 9;

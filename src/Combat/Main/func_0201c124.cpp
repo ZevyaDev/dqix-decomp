@@ -25,7 +25,7 @@ extern "C" void func_02013750(void* arg0, int arg1);
 extern "C" void func_02094d00(Struct_020134e0_2* arg0);
 extern "C" void func_0208f7ec(Struct_0201c014* arg0);
 extern "C" void func_020984ac(void* arg0);
-extern "C" void func_0201c108(void* arg0);
+extern "C" void DestroySPRSprite_0201c108(void* element);
 extern "C" void* _ZN7Model3DD1Ev(void* arg0);
 
 extern "C" void func_0200ef44(void* arg0, int arg1, int arg2, void* arg3);
@@ -38,7 +38,7 @@ extern "C" ARM void* func_0201c124(Zone3D* arg0) {
     arg0->grotto_.BlankFunction2();
     arg0->grotto_.floorMap_.Clear2();
     func_020984ac((char*)arg0 + Enum_0201c124_2112);
-    func_0200ef44((char*)arg0 + Enum_0201c124_1536, 4, 0x88, (void*)func_0201c108);
+    func_0200ef44((char*)arg0 + Enum_0201c124_1536, 4, 0x88, (void*)DestroySPRSprite_0201c108);
     func_0200ef44(arg0->models_498_, 2, 0xac, (void*)_ZN7Model3DD1Ev);
     arg0->lighting_.Initialize();
     func_0201e248((Struct_020134e0*)(&arg0->substruct_6c_));

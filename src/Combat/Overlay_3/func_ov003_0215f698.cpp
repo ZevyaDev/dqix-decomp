@@ -5,7 +5,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_0202bad4 {
+struct FoundHost_0202bad4 {
     char unknown_0_[4];
     unsigned char unknown_4_[6];
     char unknown_a_[0x43 - 0xa];
@@ -24,7 +24,7 @@ struct Struct_0202bad4 {
     unsigned char unknown_65_7_ : 1;
     char unknown_66_[0xc0 - 0x66];
 };
-struct Struct_0202bad4_2;
+struct LocalWireless_0202bad4_2;
 
 struct Struct_ov003_0215f698_2 {
     unsigned char unknown_0_0_ : 1;
@@ -36,7 +36,7 @@ struct Struct_ov003_0215f698_2 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" int func_0202bae4(void* arg0);
-extern "C" struct Struct_0202bad4* func_0202bad4(struct Struct_0202bad4_2* arg0, int arg1);
+extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(void* arg0, char* arg1, int arg2);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698* arg0, shor
     }
 
     for (int var4 = 0; var4 < var1; var4++) {
-        struct Struct_0202bad4* var5 = func_0202bad4((struct Struct_0202bad4_2*)var0, var4);
+        struct FoundHost_0202bad4* var5 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var0, var4);
         int var6 = 0;
         for (short var7 = 0; var7 < *arg1; var7++) {
             var2 = &arg0[var7];
@@ -100,7 +100,7 @@ extern "C" ARM void func_ov003_0215f698(struct Struct_ov003_0215f698_2* arg0, sh
     }
 
     for (int var13 = 0; var13 < var10; var13++) {
-        struct Struct_0202bad4* var14 = func_0202bad4((struct Struct_0202bad4_2*)var9, var13);
+        struct FoundHost_0202bad4* var14 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var9, var13);
         int var15 = 0;
         for (short var16 = 0; var16 < *arg1; var16++) {
             var11 = &arg0[var16];

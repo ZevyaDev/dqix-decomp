@@ -12,10 +12,10 @@
 
 extern "C" void* func_0202ae18(void);
 extern "C" int func_0202b900(void* arg0, void* arg1);
-struct Struct_0202bad4_2;
-struct Struct_0202bad4;
+struct LocalWireless_0202bad4_2;
+struct FoundHost_0202bad4;
 extern "C" int func_0202bae4(void* arg0);
-extern "C" struct Struct_0202bad4* func_0202bad4(struct Struct_0202bad4_2* arg0, int arg1);
+extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void* func_020d6c00(void);
@@ -37,7 +37,7 @@ extern "C" ARM unsigned char func_ov017_021aef80(void* arg0) {
         int var4 = func_0202bae4(var1);
         int var5;
         for (var5 = 0; var5 < var4; var5++) {
-            struct Struct_0202bad4* var6 = func_0202bad4((struct Struct_0202bad4_2*)var1, var5);
+            struct FoundHost_0202bad4* var6 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var1, var5);
             if (var6 != NULL) {
                 int var7;
                 for (var7 = 0; var7 < 6; var7++);

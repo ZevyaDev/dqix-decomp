@@ -12,8 +12,8 @@ extern "C" int GetNPCData_02040528(int* npc);
 extern "C" void* func_0203d004(void*);
 extern const char data_ov001_021657d4[];
 
-struct Struct_0204027c_2;
-extern "C" int func_02040404(struct Struct_0204027c_2* arg0, const char* arg1);
+struct NPCSpriteCache_0204027c_2;
+extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name);
 struct Struct_0204039c;
 extern "C" void func_0204039c(struct Struct_0204039c* arg0, int arg1);
 
@@ -43,14 +43,14 @@ extern "C" ARM int func_ov001_0215f740(void* arg0) {
     }
     if (*(int*)((char*)var2 + 0x14) != 0) {
         int var3 = GetNPCData_02040528(&var2->flags_0_);
-        struct Struct_0204027c_2* var4 = (struct Struct_0204027c_2*)func_0203d004(var1);
+        struct NPCSpriteCache_0204027c_2* var4 = (struct NPCSpriteCache_0204027c_2*)func_0203d004(var1);
         char var5[0x10];
 #if defined(jpn)
         sprintf(var5, data_ov001_021657d4, var3 + 16);
 #else
         sprintf(var5, data_ov001_021657d4, var3 + 4);
 #endif
-        int var6 = func_02040404(var4, var5);
+        int var6 = FindNPCSpriteSlotByName_02040404(var4, var5);
         func_0204039c((struct Struct_0204039c*)var4, var6);
     } else {
         if (var2->unknown_18_ != 0) {

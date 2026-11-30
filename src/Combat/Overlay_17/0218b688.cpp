@@ -233,7 +233,7 @@ extern "C" void func_02028894(void* arg0, void* arg1, void* arg2);
 #endif
 extern "C" void func_020287b4(void* arg0);
 extern "C" void* GetBattleNumberPopups_02039e70();
-extern "C" void func_02039e7c(void* arg0);
+extern "C" void ResetBattleNumberPopups_02039e7c(void* popups);
 struct BattleNumberPopups_0203a54c;
 extern "C" void ReleaseBattleNumberPopupSprites_0203a54c(BattleNumberPopups_0203a54c*);
 extern "C" void* GetMessageWindow_020421a0();
@@ -275,7 +275,7 @@ extern "C" void func_020c3a0c(int arg0);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void func_0206e424(void* arg0, int arg1);
-extern "C" void func_ov017_021bdbf0(unsigned char*);
+extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void func_0202ad30();
 extern "C" void func_0202adf0();
 extern "C" void UpdateInput_02012efc();
@@ -317,7 +317,7 @@ struct Struct_020579ec;
 extern "C" void func_020579ec(Struct_020579ec**);
 extern "C" void func_ov017_021a63d0(void* arg0);
 extern "C" void func_ov017_0219a18c(void* arg0);
-extern "C" void func_0203ba74(void* arg0);
+extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void func_02027438(void* arg0);
 struct Struct_020275e4;
 extern "C" void func_020275e4(Struct_020275e4*);
@@ -790,7 +790,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
     func_02028894(var49, arg0->unknown_d8_, arg0->unknown_27c_);
 #endif
     void* var50 = GetBattleNumberPopups_02039e70();
-    func_02039e7c(var50);
+    ResetBattleNumberPopups_02039e7c(var50);
     void* var51 = GetMessageWindow_020421a0();
     InitMessageWindow_02042c68(var51);
     CloseMessageWindow_02043124(var51);
@@ -863,7 +863,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
     }
     func_0206e424(var18, 0);
     if (var32 != 0) {
-        func_ov017_021bdbf0((unsigned char*)arg0->unknown_3b60_);
+        ResetWingsAndHaloTask_ov017_021bdbf0((unsigned char*)arg0->unknown_3b60_);
         arg0->unknown_3b60_[0x11] = 2;
         AppendToQueue_020469b4((Queue_0201bdac_2*)arg0->unknown_36fc_, (QueueNode_0201bdac*)arg0->unknown_3b60_);
     }
@@ -983,7 +983,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         func_020579ec((Struct_020579ec**)var48);
         func_ov017_021a63d0(arg0);
         func_ov017_0219a18c(arg0);
-        func_0203ba74(var12);
+        UploadBGScreenBuffers_0203ba74(var12);
         func_02027438(arg0->unknown_36d0_);
 #if !defined(jpn)
         func_020275e4((Struct_020275e4*)arg0->unknown_36d0_);

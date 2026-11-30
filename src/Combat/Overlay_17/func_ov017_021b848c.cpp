@@ -49,7 +49,7 @@ extern "C" void* func_020d6c00(void);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
-extern "C" void AddPartyMemberToBattle_020a35cc(unsigned char* arg0, unsigned char partyMemberIndex);
+extern "C" void AddPartyMemberToBattle_020a35cc(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void func_020c9be0(void);
 extern "C" void func_ov017_021c3f70(unsigned short arg0);

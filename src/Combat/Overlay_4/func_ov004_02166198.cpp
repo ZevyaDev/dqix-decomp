@@ -15,7 +15,7 @@ struct Struct_ov004_02166198 {
     unsigned short unknown_1_4_ : 1;
     unsigned short unknown_1_5_ : 3;
 };
-struct Struct_02065990_3 {
+struct QuestManager_02065990_3 {
     unsigned char unknown_0_[0xa8];
     Struct_ov004_02166198* unknown_a8_;
     unsigned char unknown_ac_[0xcc];
@@ -46,7 +46,7 @@ struct Struct_ov004_02166198_2 {
 };
 extern "C" int* GetQuestManager_02094d6c();
 extern "C" void* func_0205ec34();
-extern "C" unsigned char func_020965ac(Struct_02065990_3*, unsigned char);
+extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13*, int);
 extern "C" int func_02096088(void*, int);
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov004_02166198() {
     Struct_ov004_02166198* var2;
     Struct_ov004_02166198_2* var3 = gQuestList_ov004_0217101c.inline_ov004_02166198();
     short var4 = var3->unknown_4e_;
-    Struct_02065990_3* var5 = (Struct_02065990_3*)(GetQuestManager_02094d6c());
+    QuestManager_02065990_3* var5 = (QuestManager_02065990_3*)(GetQuestManager_02094d6c());
     var2 = var5->unknown_a8_;
     void* var6 = func_0205ec34();
     short var7 = 0;
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov004_02166198() {
     Struct_ov004_02166198* var9;
     short var10;
     for (var10 = 1; var10 <= var4; var10++) {
-        int var11 = func_020965ac(var5, (unsigned char)(var10));
+        int var11 = GetQuestIdByNumber_020965ac(var5, (unsigned char)(var10));
         var9 = var2;
         int var12;
         for (var12 = 0; var12 < 0xcc; var12++, var9++) {
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov004_02166198() {
     var1 = var3->unknown_4_;
     for (short var16 = 1; var16 <= var4; var16++) {
         int var17;
-        int var18 = func_020965ac(var5, (unsigned char)(var16));
+        int var18 = GetQuestIdByNumber_020965ac(var5, (unsigned char)(var16));
         Struct_ov004_02166198* var19 = var2;
         int var20;
         for (var20 = 0; var20 < 0xcc; var20++, var19++) {

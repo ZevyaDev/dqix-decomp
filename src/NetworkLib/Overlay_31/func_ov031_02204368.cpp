@@ -31,7 +31,7 @@ struct Struct_ov031_0224c980_15 {
     unsigned int unknown_64_;
 };
 extern Struct_ov031_0224c980_15 gIPStack_ov031_0224c980;
-extern unsigned short data_ov031_0224ce68[3];
+extern unsigned short gMACAddress_ov031_0224ce68[3];
 extern "C" int func_ov031_02203b1c();
 extern "C" void func_ov031_02200264();
 extern "C" int func_ov031_0220357c(unsigned int *);
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
         if (var3 > 0xf0 && var5->unknown_0_ == 2 &&
             arg0 == ((unsigned int)SWAP_NETWORK16_02204368(var5->unknown_4_) << 16 |
                              SWAP_NETWORK16_02204368(var5->unknown_6_)) &&
-            !func_ov031_02200824(var5->unknown_1c_, data_ov031_0224ce68)) {
+            !func_ov031_02200824(var5->unknown_1c_, gMACAddress_ov031_0224ce68)) {
             unsigned char* var6;
             unsigned int var7 = READ_NETWORK32_02204368(var5->unknown_10_);
             var6 = var4 + var3;

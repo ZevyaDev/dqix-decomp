@@ -44,7 +44,7 @@ struct Struct_02114330
 };
 
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
-extern "C" int func_020d41e8();
+extern "C" int CheckWirelessDriverStarted_020d41e8();
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
 extern "C" unsigned short func_020d46fc();
 extern "C" unsigned short func_020d46cc();
@@ -71,7 +71,7 @@ extern "C" ARM int func_020d4770(unsigned short arg0, Type_020d42e0 arg1, void* 
         GetMACAddress_020c99ac(var2.unknown_14_);
     }
     var1 = DisableIRQInterrupts();
-    var0 = func_020d41e8();
+    var0 = CheckWirelessDriverStarted_020d41e8();
     if (var0 != 0)
     {
         SetIRQInterruptState(var1);

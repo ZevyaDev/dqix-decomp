@@ -30,7 +30,7 @@ struct Struct_ov031_02290c8c_5 {
     Struct_ov031_0222bb58* unknown_4_;
 };
 extern Struct_ov031_02290c8c_5 gAccessPointListPage_ov031_02290c8c;
-extern unsigned char data_ov031_022493b8;
+extern unsigned char gFullScreenTouchRect_ov031_022493b8;
 extern unsigned char data_ov031_02248e5c;
 
 // USA: func_ov031_0222bb58
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
 
-    if (IsTouchPressInRect_ov031_0223d49c(&data_ov031_022493b8)) {
+    if (IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) {
         gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_50_ = -1;
         int var0 = 0;
         unsigned char* var1 = &data_ov031_02248e5c;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         } while ((unsigned int)var0 < 5);
     }
 
-    if (func_ov031_0223d5ac(&data_ov031_022493b8)) {
+    if (func_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) {
         unsigned char* var2 = &data_ov031_02248e5c;
         int var3 = 0;
         do {

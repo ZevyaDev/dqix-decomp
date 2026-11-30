@@ -132,9 +132,9 @@ extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, G
 extern "C" void func_ov000_02161274(GameObject* arg0);
 extern "C" void func_02048934(void* arg0, Struct_02048934* arg1, Random* arg2);
 extern "C" void func_ov000_02161bec(unsigned char* arg0);
-extern "C" void func_02048614(unsigned char* arg0);
+extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void func_02048850(Struct_02048850* arg0, Struct_02048850_2* arg1);
-extern "C" void func_020488ec(char* arg0);
+extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 
 extern const short data_ov000_02182ff8[][3];
@@ -182,7 +182,7 @@ extern "C" ARM void func_ov000_021620f0(Struct_ov000_021620f0_6* arg0, int arg1)
             if (!var2) {
                 func_ov000_02167c28((unsigned char*)arg0, var1 + 0xc0);
                 var2 = &arg0->unknown_5e24_[var1];
-                func_02048614((unsigned char*)var2);
+                InitEnemy_02048614((unsigned char*)var2);
                 SetCombatantBattleState_02049c88(var2, &arg0->unknown_6aa4_[var1]);
                 func_02089630(var16, var12->unknown_2c_, 0);
                 var2->unknown_0_.SetField06(arg0->unknown_ec8_);
@@ -210,7 +210,7 @@ extern "C" ARM void func_ov000_021620f0(Struct_ov000_021620f0_6* arg0, int arg1)
             var2->unknown_0_.unknown_2_ = var14;
             var2->unknown_17c_ = var11;
             var2->unknown_138_->unknown_25_ = var19;
-            func_020488ec((char*)var2);
+            BuildEnemyName_020488ec((char*)var2);
             var2->unknown_186_ = var0;
             var2->unknown_18c_ = var11;
             var2->unknown_18d_ = var19;

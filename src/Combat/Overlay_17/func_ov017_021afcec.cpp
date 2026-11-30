@@ -19,7 +19,7 @@ extern "C" void func_02042764(char* arg0, void* arg1, int arg2);
 extern "C" void func_ov017_0218b5c0(int arg0, int arg1);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" void func_ov017_0219aa5c(unsigned char* arg0);
-extern "C" int func_ov017_0218d268(void* arg0);
+extern "C" int GetArrowSprites_ov017_0218d268(void* gameResources);
 struct Struct_020966cc;
 extern "C" void func_020966cc(struct Struct_020966cc* arg0);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov017_021afcec(unsigned char* arg0) {
 #endif
 
     func_ov017_0219aa5c((unsigned char*)var1);
-    func_020966cc((struct Struct_020966cc*)func_ov017_0218d268(var1));
+    func_020966cc((struct Struct_020966cc*)GetArrowSprites_ov017_0218d268(var1));
     SetGlobalFlags_020466e4(var3, 0x40000);
     return 1;
 }

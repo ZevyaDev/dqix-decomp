@@ -26,7 +26,7 @@ struct Struct_02112780 {
     int unknown_1c_;
     int unknown_20_;
 };
-extern struct Struct_02112780 data_02112780;
+extern struct Struct_02112780 gSoundCommandQueue_02112780;
 
 struct Struct_02113780 {
     unsigned char unknown_0_[0xac8];
@@ -51,19 +51,19 @@ extern "C" ARM void func_020d2220(void) {
     int var0;
     struct Struct_020d2220* var1;
     func_020d2820();
-    data_02112780.unknown_0_ = data_02112a60;
+    gSoundCommandQueue_02112780.unknown_0_ = data_02112a60;
     for (var0 = 0; var0 < 255; var0++) {
         data_02112a60[var0].unknown_0_ = &data_02112a60[var0 + 1];
     }
     data_02113780.unknown_ac8_ = 0;
-    data_02112780.unknown_10_ = &data_02114248;
-    data_02112780.unknown_8_ = 0;
-    data_02112780.unknown_c_ = 0;
-    data_02112780.unknown_1c_ = 0;
-    data_02112780.unknown_14_ = 0;
-    data_02112780.unknown_18_ = 0;
-    data_02112780.unknown_20_ = 1;
-    data_02112780.unknown_4_ = 0;
+    gSoundCommandQueue_02112780.unknown_10_ = &data_02114248;
+    gSoundCommandQueue_02112780.unknown_8_ = 0;
+    gSoundCommandQueue_02112780.unknown_c_ = 0;
+    gSoundCommandQueue_02112780.unknown_1c_ = 0;
+    gSoundCommandQueue_02112780.unknown_14_ = 0;
+    gSoundCommandQueue_02112780.unknown_18_ = 0;
+    gSoundCommandQueue_02112780.unknown_20_ = 1;
+    gSoundCommandQueue_02112780.unknown_4_ = 0;
     data_021142c0 = &data_021127e0;
     func_020d2a48(&data_021127e0);
     var1 = (struct Struct_020d2220*)func_020d2404(1);

@@ -38,7 +38,7 @@
 #if defined(jpn)
 #define func_0202ae18 func_0202a9d0
 #endif
-struct Struct_02032e58;
+struct GameObject_02032e58;
 
 #if defined(jpn)
 enum {
@@ -171,7 +171,7 @@ extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, 
 struct Struct_02049f50;
 extern "C" void func_02049f50(struct Struct_02049f50* arg0, int arg1, int arg2);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
-extern "C" void ResumeAnimation_0203400c(Struct_02032e58* object);
+extern "C" void ResumeAnimation_0203400c(GameObject_02032e58* object);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" void func_020398a4(unsigned char* arg0);
@@ -366,7 +366,7 @@ extern "C" ARM void func_ov000_021688dc(unsigned char* arg0) {
 
                 if (func_ov000_02160fd4(arg0, 1) && arg0[Enum_ov000_021688dc_30674] != 0) {
                     func_02048b0c(var36, HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)var36 + Enum_ov000_021688dc_336), 0x99) ? 1 : 0);
-                    ResumeAnimation_0203400c((Struct_02032e58*)var36);
+                    ResumeAnimation_0203400c((GameObject_02032e58*)var36);
                 }
 
                 if (IsInParty_02086ef0(var14, inline_ov000_021688dc_2(var36))) {

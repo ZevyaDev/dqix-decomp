@@ -22,7 +22,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
 extern "C" int func_ov004_021634dc(void* arg0);
-extern "C" unsigned char func_020119f8(char* arg0, void* arg1);
+extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char* gameState, void* canvassMap);
 extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov004_021549e4_2* grid);
 extern "C" unsigned int GetMenuGridRowCount_ov023_021f9ba0(void* grid);
 extern "C" int IsInGrotto_020117f0(GameState* arg0);
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov004_02165630(void* arg0) {
             return 0;
         }
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x68);
-    } else if (func_020119f8((char*)var1, NULL) != 0) {
+    } else if (GetCanvassMapAndChoosingFlag_020119f8((char*)var1, NULL) != 0) {
         unsigned int var4 = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)var2);
         if (*(unsigned char*)(gTreasureMapScreen_ov004_02171010 + var4 * Enum_ov004_02165630_452 + 0xad4) != 3) {
             var0->unknown_61_ = 0;

@@ -38,29 +38,29 @@ extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 #define REG_SUB_BG0CNT (*(volatile unsigned short*)0x04001008)
 #define REG_MAIN_BG0CNT (*(volatile unsigned short*)0x04000008)
 
-// USA: func_ov031_0223c560
-extern "C" ARM Struct_020b1d48_2* func_ov031_0223c560(int arg0, int arg1) {
-    unsigned short var0 = data_ov031_022493b2[arg0].unknown_0_;
-    unsigned short var1 = data_ov031_022493b0[arg0].unknown_0_;
-    Struct_020b1d48_2* var2 = &data_ov031_02290d38->unknown_610_[arg0];
-    var2->unknown_28_ = AllocateZeroedMemory_ov031_0223cf4c(var1 * var0 * 0x20, 0x20);
-    if (arg0 == 1) {
+// USA: OpenScreenTextLayer_ov031_0223c560
+extern "C" ARM Struct_020b1d48_2* OpenScreenTextLayer_ov031_0223c560(int isSubScreen, int fontIndex) {
+    unsigned short heightInTiles = data_ov031_022493b2[isSubScreen].unknown_0_;
+    unsigned short widthInTiles = data_ov031_022493b0[isSubScreen].unknown_0_;
+    Struct_020b1d48_2* textLayer = &data_ov031_02290d38->unknown_610_[isSubScreen];
+    textLayer->unknown_28_ = AllocateZeroedMemory_ov031_0223cf4c(widthInTiles * heightInTiles * 0x20, 0x20);
+    if (isSubScreen == 1) {
         REG_SUB_BG0CNT &= ~0x40;
         REG_SUB_BG0CNT = (REG_SUB_BG0CNT & 0x43) | 0xc00;
     } else {
         REG_MAIN_BG0CNT &= ~0x40;
         REG_MAIN_BG0CNT = (REG_MAIN_BG0CNT & 0x43) | 0xc00;
     }
-    func_020b1e94(var2, var2->unknown_28_, var1, var0, 4);
-    void* var3 = &data_ov031_02290d38->unknown_0_[arg1];
-    var2->unknown_18_ = var2;
-    var2->unknown_1c_ = var3;
-    var2->unknown_20_ = 1;
-    var2->unknown_24_ = 1;
-    void* var4 = arg0 == 1 ? GetSubBG0ScreenBase() : GetMainBG0ScreenBase();
-    int var5 = data_ov031_022493ac[arg0];
-    func_020b1f48(var4, var1, var0, 0, 0, 0x20, var5, 0xf);
-    func_ov031_0223ca40(var2, 0);
-    var2->unknown_2c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0223c6d8, &data_ov031_02290d38->unknown_67c_[arg0], 0xc8);
-    return var2;
+    func_020b1e94(textLayer, textLayer->unknown_28_, widthInTiles, heightInTiles, 4);
+    void* font = &data_ov031_02290d38->unknown_0_[fontIndex];
+    textLayer->unknown_18_ = textLayer;
+    textLayer->unknown_1c_ = font;
+    textLayer->unknown_20_ = 1;
+    textLayer->unknown_24_ = 1;
+    void* screenBase = isSubScreen == 1 ? GetSubBG0ScreenBase() : GetMainBG0ScreenBase();
+    int firstCharacter = data_ov031_022493ac[isSubScreen];
+    func_020b1f48(screenBase, widthInTiles, heightInTiles, 0, 0, 0x20, firstCharacter, 0xf);
+    func_ov031_0223ca40(textLayer, 0);
+    textLayer->unknown_2c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0223c6d8, &data_ov031_02290d38->unknown_67c_[isSubScreen], 0xc8);
+    return textLayer;
 }

@@ -69,7 +69,7 @@ extern "C" void InitFieldMonster_02076a8c(void* monster);
 extern "C" Struct_ov017_021c9954_3* func_ov017_021b8478(Struct_ov017_021c9954_2* battleManager);
 extern "C" Struct_ov017_021c9954_3* func_ov017_021b8468(Struct_ov017_021c9954_2* battleManager);
 extern "C" void func_ov000_02163778(void* arg0);
-extern "C" void func_020dc548(signed char arg0, signed char* arg1, signed char* arg2);
+extern "C" void GetLeaderGroupOfMember_020dc548(signed char memberIndex, signed char* outMembers, signed char* outCount);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" Struct_ov017_021c9954* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void func_ov017_021c98f4(int arg0, int arg1);
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov017_021c9954(int arg0, int arg1, int arg2, int arg3) 
     if (arg3 > -1 && var2->unknown_3_ == 0) {
         signed char var8;
         signed char var9[7];
-        func_020dc548(arg3, var9, &var8);
+        GetLeaderGroupOfMember_020dc548(arg3, var9, &var8);
         for (int var10 = 0; var10 < var8; var10++) {
             AttachPartyMemberWeapon_ov017_021917f0(var9[var10], 0);
         }

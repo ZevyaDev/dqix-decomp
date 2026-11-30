@@ -6,20 +6,20 @@ extern "C" void LoadToSubBG1ScreenData(int data, int offset, unsigned int length
 extern char data_02105fd8[] __attribute__((aligned(4)));
 extern char data_021065d8[];
 
-// USA: func_0203ba74
-extern "C" ARM void func_0203ba74(void* arg0) {
-    char* var0 = (char*)arg0;
-    for (int var1 = 0; var1 < 2; var1++) {
-        for (int var2 = 0; var2 < 4; var2++) {
-            unsigned char var3 = 0;
-            var3 = var3 + 0;
-            int* var4 = (int*)(var0 + (var2 + var1 * 4) * 4 + 0x40);
-            if (*var4 != 0) {
-                *var4 = var3;
-                if (var1 == 1) {
-                    switch (var2) {
-                    case 0: LoadToSubBG0ScreenData((int)data_021065d8, var3, 0x1000); break;
-                    case 1: LoadToSubBG1ScreenData((int)data_02105fd8, var3, 0x600); break;
+// USA: UploadBGScreenBuffers_0203ba74
+extern "C" ARM void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager) {
+    char* bgVRAMManagerBytes = (char*)bgVRAMManager;
+    for (int screen = 0; screen < 2; screen++) {
+        for (int bg = 0; bg < 4; bg++) {
+            unsigned char offset = 0;
+            offset = offset + 0;
+            int* isUploadPending = (int*)(bgVRAMManagerBytes + (bg + screen * 4) * 4 + 0x40);
+            if (*isUploadPending != 0) {
+                *isUploadPending = offset;
+                if (screen == 1) {
+                    switch (bg) {
+                    case 0: LoadToSubBG0ScreenData((int)data_021065d8, offset, 0x1000); break;
+                    case 1: LoadToSubBG1ScreenData((int)data_02105fd8, offset, 0x600); break;
                     }
                 }
             }

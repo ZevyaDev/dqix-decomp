@@ -15,21 +15,21 @@ struct Struct_02111818 {
     unsigned int unknown_24_;
 };
 
-extern struct Struct_02111818 data_02111818;
+extern struct Struct_02111818 gClockState_02111818;
 
 // USA: func_020cf08c
 extern "C" ARM int func_020cf08c(int arg0, int arg1, int arg2) {
     unsigned int var0 = DisableIRQInterrupts();
-    if (data_02111818.unknown_c_ != 0) {
+    if (gClockState_02111818.unknown_c_ != 0) {
         SetIRQInterruptState(var0);
         return 1;
     }
-    data_02111818.unknown_c_ = 1;
+    gClockState_02111818.unknown_c_ = 1;
     SetIRQInterruptState(var0);
-    data_02111818.unknown_20_ = 0;
-    data_02111818.unknown_24_ = 0;
-    data_02111818.unknown_14_ = arg0;
-    data_02111818.unknown_10_ = arg1;
-    data_02111818.unknown_1c_ = arg2;
+    gClockState_02111818.unknown_20_ = 0;
+    gClockState_02111818.unknown_24_ = 0;
+    gClockState_02111818.unknown_14_ = arg0;
+    gClockState_02111818.unknown_10_ = arg1;
+    gClockState_02111818.unknown_1c_ = arg2;
     return func_020cf88c() ? 0 : 3;
 }

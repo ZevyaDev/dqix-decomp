@@ -97,7 +97,7 @@ extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void* GetParty_02010828(GameState*);
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 struct Struct_ov023_021eeaac_2;
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2*);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 extern "C" Struct_ov023_021f03a0* func_ov023_021f0360(void*, int);
 extern "C" int ReadLevelEntries_02082490(Struct_ov023_021f0a5c_3*, void*, unsigned int, unsigned char, unsigned int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
@@ -125,7 +125,7 @@ extern "C" void PlayJingle_0209c6d8(void*, int);
 extern "C" void func_ov017_021ce704(int);
 extern "C" void func_ov017_021cc730(int, int, int, int);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
-extern "C" int func_ov023_021f4fc8();
+extern "C" int IsMessageDismissed_ov023_021f4fc8();
 extern "C" int func_ov023_021f5228(int);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
@@ -152,7 +152,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
     if (var6->unknown_0_ == 0) {
         var6->unknown_18_++;
         if (var6->unknown_18_ >= 4) {
-            func_ov023_021eefac((Struct_ov023_021eeaac_2*)var6);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var6);
             return 0xb;
         }
         Struct_ov023_021f03a0* var11 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
@@ -286,7 +286,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             var6->unknown_0_ += 2;
         }
     } else if (var6->unknown_0_ == 5) {
-        if (func_ov023_021f4fc8()) {
+        if (IsMessageDismissed_ov023_021f4fc8()) {
 #if defined(jpn)
             Struct_ov023_021f03a0* var36 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
             if (var36) {
@@ -334,9 +334,9 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 7) {
         if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4)) return arg0->unknown_eac_;
-        if (func_ov023_021f4fc8()) {
+        if (IsMessageDismissed_ov023_021f4fc8()) {
             signed char var44 = var6->unknown_e5_;
-            func_ov023_021eefac((Struct_ov023_021eeaac_2*)var6);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var6);
             if (var44 >= 0) return var44;
         }
         return arg0->unknown_eac_;

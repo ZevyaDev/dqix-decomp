@@ -11,7 +11,7 @@ extern "C" void func_ov031_02233a8c(void);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" int ShowStepIndicator_ov031_02223518(void* step);
-extern "C" void func_ov031_022239f4(void);
+extern "C" void ShowConnectionSetupTitle_ov031_022239f4(void);
 extern "C" void ShowMainScreenMessage_ov031_022235a0(void* messageIndex);
 extern "C" void func_ov031_02222b0c(int);
 extern "C" void func_ov031_02233b34(void);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_02233a00(void) {
 skipInit:
 	ShowStepIndicator_ov031_02223518((void*)2);
 	if (var0 != 0) goto skipCall;
-	func_ov031_022239f4();
+	ShowConnectionSetupTitle_ov031_022239f4();
 skipCall:
 	ShowMainScreenMessage_ov031_022235a0((void*)0x2c);
 	func_ov031_02222b0c(0);

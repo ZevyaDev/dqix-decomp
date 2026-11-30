@@ -33,7 +33,7 @@ extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" void func_ov017_02193428(void* arg0, void* arg1);
 extern "C" void func_02052ae8(struct Struct_02037d88_11* arg0);
-extern "C" Object3D* func_ov017_021bdbc0(unsigned char* arg0);
+extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 
 // USA: func_ov017_0218e674
 extern "C" ARM void func_ov017_0218e674(unsigned char* arg0) {
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov017_0218e674(unsigned char* arg0) {
         }
     }
 
-    Object3D* var10 = func_ov017_021bdbc0(arg0);
+    Object3D* var10 = GetWingsObject_ov017_021bdbc0(arg0);
     if (var10 != NULL) var10->AdvanceEffects();
 
     if (var0->GetPartyMemberByIndex(0xce) == NULL) return;

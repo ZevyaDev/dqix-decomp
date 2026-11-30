@@ -39,53 +39,53 @@ extern "C" void func_ov017_021a28a8(unsigned char* arg0);
 extern "C" void func_ov017_021913d0(unsigned char* arg0, int arg1);
 extern "C" void func_ov017_021ce494(void);
 
-// USA: func_ov017_021a2fa0
-extern "C" ARM void func_ov017_021a2fa0(unsigned char* arg0) {
+// USA: ReloadFieldObjects_ov017_021a2fa0
+extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021a2fa0_4676=0x1034, Enum_ov017_021a2fa0_1500=0x58c, Enum_ov017_021a2fa0_4696=0x1048, Enum_ov017_021a2fa0_4412=0xf2c, Enum_ov017_021a2fa0_4432=0xf40, Enum_ov017_021a2fa0_4544=0xfb0, Enum_ov017_021a2fa0_4564=0xfc4};
 #else
  enum {Enum_ov017_021a2fa0_4676=0x1244, Enum_ov017_021a2fa0_1500=0x5dc, Enum_ov017_021a2fa0_4696=0x1258, Enum_ov017_021a2fa0_4412=0x113c, Enum_ov017_021a2fa0_4432=0x1150, Enum_ov017_021a2fa0_4544=0x11c0, Enum_ov017_021a2fa0_4564=0x11d4};
 #endif
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov017_021a2fa0_2* var1 = GetZone3D_02012fe4();
-    UnloadFieldObjects_ov017_021a316c(arg0);
-    func_ov017_021a2c14(arg0, var1->unknown_8_, var1->unknown_c_);
-    func_020a6728(arg0, var1->unknown_0_);
-    func_020aca88(arg0, var1->unknown_0_);
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov017_021a2fa0_2* zone = GetZone3D_02012fe4();
+    UnloadFieldObjects_ov017_021a316c(gameResources);
+    func_ov017_021a2c14(gameResources, zone->unknown_8_, zone->unknown_c_);
+    func_020a6728(gameResources, zone->unknown_0_);
+    func_020aca88(gameResources, zone->unknown_0_);
 
-    unsigned int var2 = ((SafeAllocator*)(arg0 + 0xc4))->GetMaxPossibleAllocation();
-    void* var3 = ((SafeAllocator*)(arg0 + 0xc4))->Allocate(var2);
-    ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4676))->CreateTypeA(var3, var2);
-    ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(arg0 + Enum_ov017_021a2fa0_1500)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(arg0 + Enum_ov017_021a2fa0_4696)));
+    unsigned int freeSize = ((SafeAllocator*)(gameResources + 0xc4))->GetMaxPossibleAllocation();
+    void* block = ((SafeAllocator*)(gameResources + 0xc4))->Allocate(freeSize);
+    ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4676))->CreateTypeA(block, freeSize);
+    ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_1500)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4696)));
 
-    Struct_ov017_021a2fa0* var4 = &var1->unknown_2664_;
-    func_0208f588(var4, arg0 + Enum_ov017_021a2fa0_4676, (char*)(arg0 + Enum_ov017_021a2fa0_4696));
+    Struct_ov017_021a2fa0* grottoEntrance = &zone->unknown_2664_;
+    func_0208f588(grottoEntrance, gameResources + Enum_ov017_021a2fa0_4676, (char*)(gameResources + Enum_ov017_021a2fa0_4696));
 
-    GrottoStruct* var5 = var0->GetGrottoStruct();
-    if (var5->unknown_0[0] != 0
-        && (var5->activeMapData.GetDiscoveryState() == DiscoveryState_Discovered
-            || var5->activeMapData.GetDiscoveryState() == DiscoveryState_Cleared)
-        && *(int*)&var5->entranceZoneId == var1->unknown_0_) {
-        var4->unknown_b6_ = 1;
-        func_0208f748(var4, 0);
+    GrottoStruct* grotto = gameState->GetGrottoStruct();
+    if (grotto->unknown_0[0] != 0
+        && (grotto->activeMapData.GetDiscoveryState() == DiscoveryState_Discovered
+            || grotto->activeMapData.GetDiscoveryState() == DiscoveryState_Cleared)
+        && *(int*)&grotto->entranceZoneId == zone->unknown_0_) {
+        grottoEntrance->unknown_b6_ = 1;
+        func_0208f748(grottoEntrance, 0);
     } else {
-        var4->unknown_b6_ = 0;
+        grottoEntrance->unknown_b6_ = 0;
     }
 
-    var2 = ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4676))->GetMaxPossibleAllocation();
-    var3 = ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4676))->Allocate(var2);
-    ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4412))->CreateTypeA(var3, var2);
-    ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(arg0 + Enum_ov017_021a2fa0_4696)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(arg0 + Enum_ov017_021a2fa0_4432)));
-    func_ov017_021a28a8(arg0);
+    freeSize = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4676))->GetMaxPossibleAllocation();
+    block = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4676))->Allocate(freeSize);
+    ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4412))->CreateTypeA(block, freeSize);
+    ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4696)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4432)));
+    func_ov017_021a28a8(gameResources);
 
-    var2 = ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4412))->GetMaxPossibleAllocation();
-    var3 = ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4412))->Allocate(var2);
-    ((SafeAllocator*)(arg0 + Enum_ov017_021a2fa0_4544))->CreateTypeA(var3, var2);
-    ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(arg0 + Enum_ov017_021a2fa0_4432)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(arg0 + Enum_ov017_021a2fa0_4564)));
+    freeSize = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4412))->GetMaxPossibleAllocation();
+    block = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4412))->Allocate(freeSize);
+    ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4544))->CreateTypeA(block, freeSize);
+    ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4432)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4564)));
 
-    Struct_ov017_021a2fa0_3* var6 = (Struct_ov017_021a2fa0_3*)GetParty_02010828(var0);
-    if (var6->unknown_f7d_ != 0) {
-        func_ov017_021913d0(arg0, var6->unknown_f7d_);
+    Struct_ov017_021a2fa0_3* party = (Struct_ov017_021a2fa0_3*)GetParty_02010828(gameState);
+    if (party->unknown_f7d_ != 0) {
+        func_ov017_021913d0(gameResources, party->unknown_f7d_);
     } else {
         func_ov017_021ce494();
     }

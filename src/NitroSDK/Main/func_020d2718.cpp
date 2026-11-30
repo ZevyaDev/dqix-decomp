@@ -7,13 +7,13 @@ struct Struct_02112780_6 {
     unsigned int unknown_0_;
     unsigned int unknown_4_;
 };
-extern struct Struct_02112780_6 data_02112780;
+extern struct Struct_02112780_6 gSoundCommandQueue_02112780;
 
 
 // USA: func_020d2718
 extern "C" ARM int func_020d2718(unsigned int arg0) {
     unsigned int var0 = DisableIRQInterrupts();
-    unsigned int var1 = data_02112780.unknown_4_;
+    unsigned int var1 = gSoundCommandQueue_02112780.unknown_4_;
     int var2;
     if (arg0 > var1) {
         if ((arg0 - var1) < 0x80000000u) {

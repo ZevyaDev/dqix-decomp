@@ -7,7 +7,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
 
 struct Struct_ov024_021df454_2;
-extern "C" int func_ov024_021df6ec(struct Struct_ov024_021df454_2* arg0);
+extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatant);
 
 extern unsigned short data_ov024_021feb2c;
 
@@ -15,7 +15,7 @@ extern unsigned short data_ov024_021feb2c;
 extern "C" ARM int func_ov024_021edfa0(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	GameObject* var0 = GetCombatantByID(*arg0, arg1);
 	if (!var0) return 0;
-	if (func_ov024_021df6ec((struct Struct_ov024_021df454_2*)var0)) return 0;
+	if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)var0)) return 0;
 
 	short var1[4];
 	short* var2 = var1;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-struct Struct_ov024_021f6a1c;
-extern "C" void func_ov024_021f6a1c(struct Struct_ov024_021f6a1c* arg0, void* arg1);
+struct ActionEffectList_ov024_021f6a1c;
+extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_021f6a1c* effects, void* effect);
 
 struct Struct_ov024_021fd160 { unsigned int unknown_0_[3]; };
 struct Struct_ov024_021fd160_2 {
@@ -28,5 +28,5 @@ extern "C" ARM void func_ov024_021fd160(char* arg0, unsigned char arg1) {
     var0.unknown1_0_.unknown_7_ = 0x64;
     var0.unknown1_0_.unknown_8_ = 8;
     var0.unknown1_0_.unknown_0_ = var2;
-    func_ov024_021f6a1c(*(struct Struct_ov024_021f6a1c**)(arg0 + 0x658), &var0);
+    AppendActionEffect_ov024_021f6a1c(*(struct ActionEffectList_ov024_021f6a1c**)(arg0 + 0x658), &var0);
 }

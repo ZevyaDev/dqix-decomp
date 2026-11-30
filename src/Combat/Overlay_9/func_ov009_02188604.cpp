@@ -13,10 +13,10 @@ struct Vector3fix {
 
 struct Struct_ov009_02188454;
 
-extern "C" Vector3fix func_ov023_021e613c(void* arg0);
+extern "C" Vector3fix GetCharacterModelRotation_ov023_021e613c(void* rotation);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
-extern "C" void func_ov023_021e6088(void* arg0, Struct_ov009_02188454* arg1);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
 
 struct Struct_ov009_021842a0_2 {
 #if defined(jpn)
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov009_02188604(Struct_ov009_021842a0_2* arg0, unsigned 
     if (arg0->unknown_d9c_ & 8)
     {
         int var0 = 0;
-        Vector3fix var1 = func_ov023_021e613c(arg0->unknown_7f8_);
+        Vector3fix var1 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
         int var2;
         int var3 = var1.unknown_4_;
         int var4 = fix32ReduceAngle0To2Pi(arg0->unknown_804_ - var3);
@@ -101,13 +101,13 @@ extern "C" ARM void func_ov009_02188604(Struct_ov009_021842a0_2* arg0, unsigned 
         }
         else if (var8 != 0 || var9 != 0)
         {
-            Vector3fix var13 = func_ov023_021e613c(arg0->unknown_7f8_);
+            Vector3fix var13 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
             if (var8 != 0)
                 var13.unknown_4_ += (int)(4096.0f * (0.08f * arg1));
             if (var9 != 0)
                 var13.unknown_4_ -= (int)(4096.0f * (0.08f * arg1));
             var13.unknown_4_ = fix32ReduceAngle0To2Pi(var13.unknown_4_);
-            func_ov023_021e6088(arg0->unknown_7f8_, (Struct_ov009_02188454*)&var13);
+            SetCharacterModelRotation_ov023_021e6088(arg0->unknown_7f8_, (Struct_ov009_02188454*)&var13);
         }
     }
 }

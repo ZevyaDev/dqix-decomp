@@ -33,8 +33,8 @@ extern "C" ARM int func_02017d90(Zone3D* arg0, int arg1, Struct_02017d90* arg2, 
             var3 = var5->position_3c_.z;
             var4 = var5->unknown_38_;
         } else {
-            if (func_020196fc(arg0, 4))
-                var1 = func_020196fc(arg0, 4)->pEntries_44_->unknown_2c_;
+            if (GetBMDJStructByIndex_020196fc(arg0, 4))
+                var1 = GetBMDJStructByIndex_020196fc(arg0, 4)->pEntries_44_->unknown_2c_;
             else return 0;
             var2 = var0->upStairWorldX;
             var3 = var0->upStairWorldZ;

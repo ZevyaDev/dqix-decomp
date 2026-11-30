@@ -22,7 +22,7 @@ struct Struct_ov017_021d3fa8_2 {
 struct Struct_ov017_021d6cfc { signed char unknown_0_[4]; };
 extern const Struct_ov017_021d6cfc data_ov017_021d6cfc, data_ov017_021d6d08;
 extern const char data_ov017_021d82b1[], data_ov017_021d82bb[], data_ov017_021d82c6[];
-extern "C" void func_020dc548(signed char, Struct_ov017_021d6cfc*, signed char*);
+extern "C" void GetLeaderGroupOfMember_020dc548(signed char, Struct_ov017_021d6cfc*, signed char*);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
 extern "C" void ResetFollowTrail_02039d24(unsigned char*);
 extern "C" int IsLocalWirelessGuest_0202c540(void*);
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
         ResetLadderAction_02038508(var2);
         Struct_ov017_021d6cfc var7 = data_ov017_021d6cfc;
         signed char var8 = 0;
-        func_020dc548((signed char)arg1->unknown_7_, &var7, &var8);
+        GetLeaderGroupOfMember_020dc548((signed char)arg1->unknown_7_, &var7, &var8);
         for (int var9 = 0; var9 < var8; var9++) {
             if (var7.unknown_0_[var9] == arg1->unknown_7_) continue;
             GameObject* var10 = arg2->GetPartyMemberByIndex(var7.unknown_0_[var9]);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
         if (var4 != 0) {
             Struct_ov017_021d6cfc var13 = data_ov017_021d6d08;
             signed char var14 = 0;
-            func_020dc548((signed char)arg1->unknown_7_, &var13, &var14);
+            GetLeaderGroupOfMember_020dc548((signed char)arg1->unknown_7_, &var13, &var14);
             for (int var15 = 0; var15 < var14; var15++) {
                 if (var13.unknown_0_[var15] == arg1->unknown_7_) continue;
                 GameObject* var16 = arg2->GetPartyMemberByIndex(var13.unknown_0_[var15]);

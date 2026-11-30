@@ -108,7 +108,7 @@ extern "C" int func_ov005_0215840c(Struct_ov005_02157b74_2* arg0, int arg1);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void AddEquipmentToBag_0207c378(char* bag, short itemId, int count, int category);
-extern "C" void func_ov005_021551fc(char*, int, int);
+extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 extern "C" void func_ov005_02155544(Struct_ov005_02157b74_2* arg0);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02157b74_2* equipMenuUI);
 struct SoundEffectManager_02108760;
@@ -191,7 +191,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
             AddEquipmentToBag_0207c378(var0 + 0x1d4, var7, 1, data_ov005_0215cd38[arg0->unknown_3dbc_]);
         }
         arg0->unknown_2d90_[arg0->unknown_3dbb_].unknown_0_ = -1;
-        func_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
+        ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
         func_ov005_02155544(arg0);
         arg0->unknown_3dcc_ |= 0x10;
         arg0->unknown_3da8_ = 0;
@@ -284,7 +284,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         if (var13->unknown_8_0_ == 7) {
             func_ov005_021583fc((Struct_ov005_02157b74_3*)var5, 1);
         }
-        func_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
+        ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
     }
 
     if (var14 == 0x62) {

@@ -2,7 +2,7 @@
 
 struct Struct_ov031_022489c4 { unsigned short unknown_0_, unknown_2_; };
 struct Struct_ov031_022493b8 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
-extern Struct_ov031_022493b8 data_ov031_022493b8;
+extern Struct_ov031_022493b8 gFullScreenTouchRect_ov031_022493b8;
 extern "C" void func_ov031_0223cb34(Struct_ov031_022489c4*, Struct_ov031_022489c4*, Struct_ov031_022493b8*);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 
@@ -26,7 +26,7 @@ extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_022493b8*);
 // USA: func_ov031_022242ec
 extern "C" ARM void func_ov031_022242ec() {
     Struct_ov031_022493b8 var0;
-    if (!IsTouchPressInRect_ov031_0223d49c(&data_ov031_022493b8)) return;
+    if (!IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) return;
     gKeyboard_ov031_02250bfc->unknown_11e_ = -1;
     {
         Struct_ov031_022489c4* var1;

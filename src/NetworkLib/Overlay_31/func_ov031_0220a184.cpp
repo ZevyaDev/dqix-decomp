@@ -29,7 +29,7 @@ extern "C" void func_ov031_0220c2bc(unsigned short*, unsigned short*, unsigned s
 extern "C" void func_ov031_02207d3c(unsigned int);
 extern "C" void func_ov031_022098ac(void*, int, int);
 extern unsigned char data_ov031_02245fa8[8];
-extern void* (*data_ov031_0224c994)(unsigned int);
+extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
 // USA: func_ov031_0220a184
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     func_ov031_02209cf8(var0->unknown_2_, 0x2e);
     var5 = var0->unknown_594_;
     var3 = (var5 * 2) / 2;
-    var4 = (unsigned char*)data_ov031_0224c994(var5);
+    var4 = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(var5);
     if (var4 == 0) {
         var0->unknown_455_ = 9;
         return 9;
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     func_ov031_02209cf8(var4 + 2, var5 - 0x33);
     var4[var5 - 0x31] = 0;
     VectorizedInvertedMemcpy(var0, var4 + var5 - 0x30, 0x30);
-    var1 = (unsigned short*)data_ov031_0224c994(var3 * 8);
+    var1 = (unsigned short*)gIPStackAllocateFunction_ov031_0224c994(var3 * 8);
     if (var1 == 0) {
         gIPStackFreeFunction_ov031_0224c9c0(var4);
         var0->unknown_455_ = 9;
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     unsigned int var8 = func_ov031_02207cf0();
     func_ov031_0220c2bc(var1, var6, var7, var3, var2);
     func_ov031_02207d3c(var8);
-    unsigned char* var9 = (unsigned char*)data_ov031_0224c994(var5 + 0x49);
+    unsigned char* var9 = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(var5 + 0x49);
     if (var9 == 0) {
         gIPStackFreeFunction_ov031_0224c9c0(var4);
         gIPStackFreeFunction_ov031_0224c9c0(var1);

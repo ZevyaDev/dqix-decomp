@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_02026644(char* arg0);
+extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 
 // USA: func_02026678
 extern "C" ARM void func_02026678(char* arg0) {
@@ -11,5 +11,5 @@ extern "C" ARM void func_02026678(char* arg0) {
     *(unsigned char*)(arg0 + 0x9b8) = 1;
     *(unsigned char*)(arg0 + 0x9b9) = 0;
 #endif
-    func_02026644(arg0);
+    ClearTreasureMarkers_02026644(arg0);
 }

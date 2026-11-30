@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "NitroSDK/Cache.h"
 
-struct Struct_0203f008_2;
-struct Struct_02040468;
-extern "C" struct Struct_0203f008_2* func_02040468(struct Struct_02040468* arg0, int arg1);
+struct NPCSpriteSlot_0203f008_2;
+struct NPCSpriteCache_02040468;
+extern "C" struct NPCSpriteSlot_0203f008_2* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 
 extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 
@@ -28,7 +28,7 @@ extern "C" struct Struct_0203f2b0_4* func_0203f354(struct Struct_0203f2b0_2* arg
 
 
 struct Struct_0203f2b0_5 {
-    struct Struct_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* unknown_0_;
     char unknown_4_[0x28 - 4];
     short unknown_28_;
     char unknown_2a_[0x30 - 0x2a];
@@ -45,7 +45,7 @@ extern "C" ARM void func_0203f2b0(struct Struct_0203f2b0_5* arg0) {
     if (var0 < 0) return;
     if (arg0->unknown_34_ == arg0->unknown_48_ && arg0->unknown_30_ == arg0->unknown_44_) return;
 
-    struct Struct_0203f008_2* var1 = func_02040468(arg0->unknown_0_, var0);
+    struct NPCSpriteSlot_0203f008_2* var1 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, var0);
     if (var1 == 0) return;
 
     struct Struct_0203f2b0* var2 = (struct Struct_0203f2b0*)func_0203f1c8((unsigned char*)var1 + 0x10, arg0->unknown_30_);

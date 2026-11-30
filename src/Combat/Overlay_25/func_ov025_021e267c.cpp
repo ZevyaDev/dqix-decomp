@@ -9,7 +9,7 @@ enum { Enum_ov025_021e267c_12 = 0xc };
 #include "GameState/GameState.h"
 #include "World/Object3D.h"
 
-extern "C" void* func_ov025_021e8a54(char* arg0);
+extern "C" void* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" unsigned char func_ov025_021e8ba4(void* arg0);
 struct ObjectArchiveLoadInfo;
 
@@ -44,7 +44,7 @@ extern int data_ov025_021ef988;
 extern "C" ARM void func_ov025_021e267c(int arg0, int arg1, int arg2, int arg3) {
     GameState* var0 = GameState::GetInstance();
     void* var1 = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
-    void* var2 = func_ov025_021e8a54((char*)var1);
+    void* var2 = GetCurrentAllocator_ov025_021e8a54((char*)var1);
     GameObject* var3 = var0->GetGameObjectByIndex(arg0);
     if (!var3) return;
     struct Struct_ov025_021e267c_3* var4 = (struct Struct_ov025_021e267c_3*)((SafeAllocator*)var2)->Allocate(0xc);

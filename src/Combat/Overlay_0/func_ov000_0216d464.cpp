@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0204a170;
-struct Struct_0202e6a8;
+struct Camera_0202e6a8;
 struct Camera_0202e71c;
 
 extern "C" void func_020a2d14(void* arg0);
@@ -11,7 +11,7 @@ extern "C" void func_ov000_0216ea38(void* arg0);
 extern "C" void func_ov000_0216f0d0(void* arg0);
 extern "C" int GetCameraYaw_0202e7f0(void* camera);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void func_0202e6a8(struct Struct_0202e6a8* arg0, int arg1);
+extern "C" void SetCameraYaw_0202e6a8(struct Camera_0202e6a8* camera, int yaw);
 extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" void SetCameraDistance_0202e71c(struct Camera_0202e71c* camera, int distance);
 extern "C" void func_ov000_0216f2b8(void* arg0);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov000_0216d464(struct Struct_ov000_0216d464* arg0) {
     if (arg0->unknown_238_ != 0) {
         int var0 = GetCameraYaw_0202e7f0(arg0);
         int var1 = fix32ReduceAngle0To2Pi(var0 + arg0->unknown_238_);
-        func_0202e6a8((struct Struct_0202e6a8*)arg0, var1);
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var1);
     }
     if (arg0->unknown_23c_ != 0) {
         int var2 = GetCameraDistance_0202e800(arg0);

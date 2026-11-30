@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_020488ec(char* arg0);
+extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 
 // USA: func_ov000_02161274
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov000_02161274(GameObject* arg0) {
                     if (var7[0x25] == 0 && *((unsigned char*)var4 + 0x18d) == 0) {
                         var7[0x25] = 1;
                         *((unsigned char*)var4 + 0x18d) = 1;
-                        func_020488ec((char*)var4);
+                        BuildEnemyName_020488ec((char*)var4);
                         return;
                     }
                 }

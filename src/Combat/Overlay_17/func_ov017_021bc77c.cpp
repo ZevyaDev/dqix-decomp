@@ -49,7 +49,7 @@ extern "C" unsigned char* func_0205ec34();
 extern "C" unsigned int* func_020d6c00();
 extern "C" void func_02019678(unsigned short* arg0, int arg1);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
-extern "C" Object3D* func_ov017_021bdbc0(unsigned char*);
+extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char*);
 extern "C" int func_0201bfc0(unsigned char*, int);
 extern "C" void DisableInputForDuration_020e1154(void*);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
@@ -58,7 +58,7 @@ extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void LoadFieldIcons_ov017_0219b624(void* gameResources);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_ov017_021a2fa0(void* arg0);
+extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 struct Struct_02011590;
 extern "C" int func_02011590(Struct_02011590*);
@@ -267,7 +267,7 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
             }
         }
         ((Struct_ov017_021bc77c_5*)var17)->unknown_3000_.unknown_630_ = 0;
-        Object3D* var20 = func_ov017_021bdbc0((unsigned char*)var17);
+        Object3D* var20 = GetWingsObject_ov017_021bdbc0((unsigned char*)var17);
         if (var20 != 0) {
             var20->MakeVisible();
         }
@@ -299,10 +299,10 @@ extern "C" ARM int func_ov017_021bc77c(Struct_ov017_021bc77c_3* arg0, void* arg1
         if (var22) {
             SafeAllocator* var23 = inline_ov017_021bc77c(var1, 7);
             var23->CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var22), var22);
-            func_ov017_021a2fa0(var1);
+            ReloadFieldObjects_ov017_021a2fa0(var1);
             arg0->unknown_90_ = 0;
         } else if (arg0->unknown_c_.unknown_44_ & 4) {
-            func_ov017_021a2fa0(var1);
+            ReloadFieldObjects_ov017_021a2fa0(var1);
         }
     }
     if (!IsLocalWirelessOn_0202b7d8((int*)var2) && func_02011590((Struct_02011590*)var0)) {

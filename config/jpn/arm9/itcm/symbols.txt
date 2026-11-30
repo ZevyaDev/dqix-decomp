@@ -9,7 +9,7 @@ _Z26ConfigureDMATransferAtomicijjj kind:function(arm,size=0x40) addr:0x01ff8480
 _Z30ConfigureDMATransferSafeAtomicijjj kind:function(arm,size=0x70) addr:0x01ff84c0
 _Z20ConfigureDMATransferijjj kind:function(arm,size=0x24) addr:0x01ff8530
 _Z24ConfigureDMATransferSafeijjj kind:function(arm,size=0x64) addr:0x01ff8554
-func_01ff85b8 kind:function(arm,size=0x38) addr:0x01ff85b8
+ComputeCRC32_01ff85b8 kind:function(arm,size=0x38) addr:0x01ff85b8
 func_01ff85f0 kind:function(arm,size=0x1c) addr:0x01ff85f0
 func_01ff860c kind:function(arm,size=0x34) addr:0x01ff860c
 cachedFilePaths kind:bss addr:0x01ff8640

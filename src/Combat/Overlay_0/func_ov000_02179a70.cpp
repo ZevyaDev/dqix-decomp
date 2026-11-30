@@ -7,7 +7,7 @@ extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_02041dd0(char* arg0, int arg1);
+extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 #if defined(jpn)
 extern "C" void func_0203bdf4(char* arg0, int arg1);
 #define func_0203c248 func_0203bdf4
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov000_02179a70(struct Struct_ov000_02179a70* arg0, stru
             if (var1 != 0) {
                 AppendText_02042058(arg3, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0)));
             }
-            func_02041dd0(arg3, func_ov000_02170c7c(var2));
+            AppendHPColorTag_02041dd0(arg3, func_ov000_02170c7c(var2));
 #if defined(jpn)
             char var4[0x20];
 #else

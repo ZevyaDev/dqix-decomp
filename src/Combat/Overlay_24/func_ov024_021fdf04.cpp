@@ -77,11 +77,11 @@ struct Struct_ov024_021fdf04_4 {
     Struct_ov024_021fdf04_3 unknown_9_;
     unsigned char unknown_a_[2];
 };
-struct Struct_ov024_021f6a1c {
+struct ActionEffectList_ov024_021f6a1c {
     Struct_ov024_021fdf04_4 unknown_0_[16];
-    int unknown_c0_;
+    int count_c0_;
     float unknown_c4_;
-    Struct_ov024_021f6a1c() { memset(this, 0, sizeof(*this)); }
+    ActionEffectList_ov024_021f6a1c() { memset(this, 0, sizeof(*this)); }
 };
 struct Struct_ov024_021fdf04_5 {
     unsigned char unknown_0_[8];
@@ -120,196 +120,196 @@ struct Struct_ov024_021da670_8;
 extern "C" int func_ov024_021da9c8(Struct_ov024_021da670_8*);
 struct Struct_021fa76c;
 extern "C" int func_ov024_021fa76c(Struct_021fa76c*);
-extern "C" void func_ov024_021f6a1c(Struct_ov024_021f6a1c*, void*);
-extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fdf04_5*, Struct_ov024_021f6a1c*, int, int);
+extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
+extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fdf04_5*, ActionEffectList_ov024_021f6a1c*, int, int);
 
-// USA: func_ov024_021fdf04
-extern "C" ARM void func_ov024_021fdf04(Struct_ov024_021fdf04_5* arg0, int arg1) {
-    Struct_ov024_021fdf04_8* var0 = arg0->unknown_8_;
-    func_02053c6c((unsigned char*)var0);
+// USA: EvaluateEnemyStatusAction_ov024_021fdf04
+extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf04_5* tacticAI, int statusEffect) {
+    Struct_ov024_021fdf04_8* actor = tacticAI->unknown_8_;
+    func_02053c6c((unsigned char*)actor);
     GetActionTables_020797dc();
 
-    Struct_ov024_021fdf04_2* var1 = arg0->unknown_64c_;
-    if (var1->unknown_9_0_ == 2) return;
+    Struct_ov024_021fdf04_2* action = tacticAI->unknown_64c_;
+    if (action->unknown_9_0_ == 2) return;
 
-    float var2 = 1.0f;
-    func_ov024_021f8bd8(arg0, &var2, var0, var1);
+    float baseChance = 1.0f;
+    func_ov024_021f8bd8(tacticAI, &baseChance, actor, action);
 
-    int var3 = arg0->unknown_9c_;
-    float var4[8];
-    Struct_ov024_021fdf04_8** var5 = arg0->unknown_7c_;
-    __clear(var4, sizeof(var4));
+    int enemyCount = tacticAI->unknown_9c_;
+    float chances[8];
+    Struct_ov024_021fdf04_8** enemies = tacticAI->unknown_7c_;
+    __clear(chances, sizeof(chances));
 
-    for (int var6 = 0; var6 < var3; var6++) {
-        Struct_ov024_021fdf04_8* var7 = var5[var6];
-        float var8 = 1.0f;
-        float var9 = var2;
+    for (int i = 0; i < enemyCount; i++) {
+        Struct_ov024_021fdf04_8* enemy = enemies[i];
+        float chanceFactor = 1.0f;
+        float enemyBaseChance = baseChance;
 
-        if (var1->unknown_10_ & 1) {
-            if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)var7) && var1->unknown_18_5_ != 2) {
-                var8 = var8 * func_020748d0((signed char)var7->unknown_138_->unknown_5a_2_);
+        if (action->unknown_10_ & 1) {
+            if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && action->unknown_18_5_ != 2) {
+                chanceFactor = chanceFactor * func_020748d0((signed char)enemy->unknown_138_->unknown_5a_2_);
             }
         }
-        if (var1->unknown_10_ & 4) {
-            if (func_ov024_021fb478((Struct_ov024_021fa7ec_8*)var7)) {
-                var8 = var8 * func_020748a8((signed char)var7->unknown_138_->unknown_5a_5_);
+        if (action->unknown_10_ & 4) {
+            if (func_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
+                chanceFactor = chanceFactor * func_020748a8((signed char)enemy->unknown_138_->unknown_5a_5_);
             }
         }
-        if (var1->unknown_10_ & 0x10) {
-            if (var7->unknown_138_->unknown_21_ <= 3) {
-                var8 = var8 * func_02074938((signed char)var7->unknown_138_->unknown_21_);
-            } else if (func_ov024_021e67b0((GameObject*)var7)) {
-                var8 = var8 * func_02074938(1);
+        if (action->unknown_10_ & 0x10) {
+            if (enemy->unknown_138_->unknown_21_ <= 3) {
+                chanceFactor = chanceFactor * func_02074938((signed char)enemy->unknown_138_->unknown_21_);
+            } else if (func_ov024_021e67b0((GameObject*)enemy)) {
+                chanceFactor = chanceFactor * func_02074938(1);
             }
         }
-        var8 = var8 * func_ov024_021f875c(arg0, var7, var1, 1);
-        var4[var6] = var9 * var8;
+        chanceFactor = chanceFactor * func_ov024_021f875c(tacticAI, enemy, action, 1);
+        chances[i] = enemyBaseChance * chanceFactor;
     }
 
-    int var10 = var1->unknown_17_4_;
-    if (var10 == 5) {
-        unsigned char* var11 = var0->unknown_150_ + 0x2f4;
-        if (var11) {
-            Struct_ov024_021fdf04_6* var12 = (Struct_ov024_021fdf04_6*)var11;
-            if (var12->unknown_0_1_) var10 = 3;
-            else if (var12->unknown_0_0_) var10 = 4;
-            else var10 = 2;
+    int targetScope = action->unknown_17_4_;
+    if (targetScope == 5) {
+        unsigned char* scopeChoiceBytes = actor->unknown_150_ + 0x2f4;
+        if (scopeChoiceBytes) {
+            Struct_ov024_021fdf04_6* scopeChoice = (Struct_ov024_021fdf04_6*)scopeChoiceBytes;
+            if (scopeChoice->unknown_0_1_) targetScope = 3;
+            else if (scopeChoice->unknown_0_0_) targetScope = 4;
+            else targetScope = 2;
         }
     }
-    if (var10 != 2 && var10 != 4 && var10 != 3) return;
+    if (targetScope != 2 && targetScope != 4 && targetScope != 3) return;
 
-    unsigned int var13 = var1->unknown_1d_6_;
-    unsigned char var14;
-    unsigned char var15;
-    if (var13 <= 11) {
-        var15 = data_ov024_021fefea[var13].unknown_1_;
-        var14 = data_ov024_021fefea[var13].unknown_0_;
+    unsigned int pickMode = action->unknown_1d_6_;
+    unsigned char pickCount;
+    unsigned char isRandomPick;
+    if (pickMode <= 11) {
+        isRandomPick = data_ov024_021fefea[pickMode].unknown_1_;
+        pickCount = data_ov024_021fefea[pickMode].unknown_0_;
     } else {
         return;
     }
 
-    Struct_ov024_021f6a1c var16;
-    memset(&var16, 0, sizeof(var16));
-    Struct_ov024_021fdf04_4 var17;
+    ActionEffectList_ov024_021f6a1c effects;
+    memset(&effects, 0, sizeof(effects));
+    Struct_ov024_021fdf04_4 effect;
 
-    int var18 = 0;
-    int var19 = 0;
+    int groupEnemyCount = 0;
+    int isRankingSkipped = 0;
 
-    for (long var20 = 0; var20 < arg0->unknown_9c_; var20++) {
-        int var21 = 1;
-        var18++;
-        Struct_ov024_021fdf04_8* var22 = var5[var20];
+    for (long i = 0; i < tacticAI->unknown_9c_; i++) {
+        int hasEnoughChance = 1;
+        groupEnemyCount++;
+        Struct_ov024_021fdf04_8* enemy = enemies[i];
 
-        if (var1->unknown_10_ & 0x400) {
-            if (var22->unknown_138_->unknown_14_ & 0x200) var19 = 1;
+        if (action->unknown_10_ & 0x400) {
+            if (enemy->unknown_138_->unknown_14_ & 0x200) isRankingSkipped = 1;
         }
-        if (var4[var20] < 30.0f) var21 = 0;
+        if (chances[i] < 30.0f) hasEnoughChance = 0;
 
-        if (var21) {
-            int var23 = 5;
-            int var24 = 0;
-            int var25 = 0;
-            float var26 = 33.3f;
+        if (hasEnoughChance) {
+            int kind = 5;
+            int isNeeded = 0;
+            int isAbleTargetRequired = 0;
+            float minChance = 33.3f;
 
-            if (arg1 == 4) {
-                if (IsAsleep_020882f8((unsigned char*)var22->unknown_138_) == 0) var24 = 1;
-                var25 = 1;
-                var26 = 35.0f;
-            } else if (arg1 == 5) {
-                if ((var22->unknown_138_->unknown_14_ & 0x40) == 0) var24 = 1;
-                var25 = 1;
-                var26 = 35.0f;
-            } else if (arg1 == 3) {
-                if (IsParalysed_ov024_021da9b0((Struct_ov024_021da670_7*)var22) == 0) var24 = 1;
-                var25 = 1;
-            } else if (arg1 == 6) {
-                if (IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)var22) == 0) var24 = 1;
-                var25 = 1;
-            } else if (arg1 == 7) {
-                if (IsConfused_ov024_021de25c((Struct_ov024_021de124*)var22) == 0) var24 = 1;
-                var25 = 1;
-                var26 = 35.0f;
-            } else if (arg1 == 8) {
-                if (func_ov024_021da9c8((Struct_ov024_021da670_8*)var22) == 0) var24 = 1;
-                var25 = 1;
-                if (var1->unknown_30_ == 2) {
-                    Struct_ov024_021fdf04_7* var27 = var22->unknown_144_;
-                    if (var27 != 0) {
-                        if (var27->unknown_b_3_) var24 = 0;
+            if (statusEffect == 4) {
+                if (IsAsleep_020882f8((unsigned char*)enemy->unknown_138_) == 0) isNeeded = 1;
+                isAbleTargetRequired = 1;
+                minChance = 35.0f;
+            } else if (statusEffect == 5) {
+                if ((enemy->unknown_138_->unknown_14_ & 0x40) == 0) isNeeded = 1;
+                isAbleTargetRequired = 1;
+                minChance = 35.0f;
+            } else if (statusEffect == 3) {
+                if (IsParalysed_ov024_021da9b0((Struct_ov024_021da670_7*)enemy) == 0) isNeeded = 1;
+                isAbleTargetRequired = 1;
+            } else if (statusEffect == 6) {
+                if (IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)enemy) == 0) isNeeded = 1;
+                isAbleTargetRequired = 1;
+            } else if (statusEffect == 7) {
+                if (IsConfused_ov024_021de25c((Struct_ov024_021de124*)enemy) == 0) isNeeded = 1;
+                isAbleTargetRequired = 1;
+                minChance = 35.0f;
+            } else if (statusEffect == 8) {
+                if (func_ov024_021da9c8((Struct_ov024_021da670_8*)enemy) == 0) isNeeded = 1;
+                isAbleTargetRequired = 1;
+                if (action->unknown_30_ == 2) {
+                    Struct_ov024_021fdf04_7* monsterData = enemy->unknown_144_;
+                    if (monsterData != 0) {
+                        if (monsterData->unknown_b_3_) isNeeded = 0;
                     }
                 }
-                var26 = 50.0f;
-            } else if (arg1 == 9) {
-                if (var4[var20] >= 30.0f) var24 = 1;
-                var23 = 2;
-            } else if (arg1 == 0x11) {
-                Struct_ov024_021fdf04* var28 = var22->unknown_138_;
-                if (var28->unknown_58_0_ >= -1) var24 = 1;
-                if (var28->unknown_0_.attack <= 40) var24 = 0;
-                var23 = 5;
-            } else if (arg1 == 0x12) {
-                Struct_ov024_021fdf04* var29 = var22->unknown_138_;
-                if (var29->unknown_58_3_ >= -1) var24 = 1;
-                if (var29->unknown_0_.defense <= 20) var24 = 0;
-                var23 = 5;
-            } else if (arg1 == 0x13) {
-                Struct_ov024_021fdf04* var30 = var22->unknown_138_;
-                if (var30->unknown_58_6_ >= -1) var24 = 1;
-                if (var30->unknown_0_.agility <= 40) var24 = 0;
-                var23 = 5;
-            } else if (arg1 == 0x14) {
-                Struct_ov024_021fdf04* var31 = var22->unknown_138_;
-                if (var31->unknown_59_4_ >= -1) var24 = 1;
-                if ((unsigned short)var31->unknown_0_.magicalMight <= 100) var24 = 0;
-                var23 = 5;
-            } else if (arg1 == 0x15) {
-                Struct_ov024_021fdf04* var32 = var22->unknown_138_;
-                if (var32->unknown_59_7_ >= -1) var24 = 1;
-                if ((unsigned short)var32->unknown_0_.magicalMending <= 100) var24 = 0;
-                var23 = 5;
-            } else if (arg1 == 0x16) {
-                if (var22->unknown_138_->unknown_5a_2_ >= -1) var24 = 1;
-                var23 = 5;
+                minChance = 50.0f;
+            } else if (statusEffect == 9) {
+                if (chances[i] >= 30.0f) isNeeded = 1;
+                kind = 2;
+            } else if (statusEffect == 0x11) {
+                Struct_ov024_021fdf04* stats = enemy->unknown_138_;
+                if (stats->unknown_58_0_ >= -1) isNeeded = 1;
+                if (stats->unknown_0_.attack <= 40) isNeeded = 0;
+                kind = 5;
+            } else if (statusEffect == 0x12) {
+                Struct_ov024_021fdf04* stats = enemy->unknown_138_;
+                if (stats->unknown_58_3_ >= -1) isNeeded = 1;
+                if (stats->unknown_0_.defense <= 20) isNeeded = 0;
+                kind = 5;
+            } else if (statusEffect == 0x13) {
+                Struct_ov024_021fdf04* stats = enemy->unknown_138_;
+                if (stats->unknown_58_6_ >= -1) isNeeded = 1;
+                if (stats->unknown_0_.agility <= 40) isNeeded = 0;
+                kind = 5;
+            } else if (statusEffect == 0x14) {
+                Struct_ov024_021fdf04* stats = enemy->unknown_138_;
+                if (stats->unknown_59_4_ >= -1) isNeeded = 1;
+                if ((unsigned short)stats->unknown_0_.magicalMight <= 100) isNeeded = 0;
+                kind = 5;
+            } else if (statusEffect == 0x15) {
+                Struct_ov024_021fdf04* stats = enemy->unknown_138_;
+                if (stats->unknown_59_7_ >= -1) isNeeded = 1;
+                if ((unsigned short)stats->unknown_0_.magicalMending <= 100) isNeeded = 0;
+                kind = 5;
+            } else if (statusEffect == 0x16) {
+                if (enemy->unknown_138_->unknown_5a_2_ >= -1) isNeeded = 1;
+                kind = 5;
             }
 
-            if (!var25 || func_ov024_021fa76c((Struct_021fa76c*)var22)) {
-                if (var4[var20] < var26) var24 = 0;
-                if (var24) {
-                    var17.unknown_0_ = var1->unknown_30_;
-                    var17.unknown_6_ = var20;
-                    var17.unknown_4_ = arg1;
-                    var17.unknown_5_ = 1;
-                    var17.unknown_7_ = var4[var20];
-                    var17.unknown_8_ = var23;
-                    var17.unknown_9_.unknown_0_0_ = var14;
-                    var17.unknown_9_.unknown_0_6_ = var15;
-                    func_ov024_021f6a1c(&var16, &var17);
+            if (!isAbleTargetRequired || func_ov024_021fa76c((Struct_021fa76c*)enemy)) {
+                if (chances[i] < minChance) isNeeded = 0;
+                if (isNeeded) {
+                    effect.unknown_0_ = action->unknown_30_;
+                    effect.unknown_6_ = i;
+                    effect.unknown_4_ = statusEffect;
+                    effect.unknown_5_ = 1;
+                    effect.unknown_7_ = chances[i];
+                    effect.unknown_8_ = kind;
+                    effect.unknown_9_.unknown_0_0_ = pickCount;
+                    effect.unknown_9_.unknown_0_6_ = isRandomPick;
+                    AppendActionEffect_ov024_021f6a1c(&effects, &effect);
                 }
             } else {
                 continue;
             }
         }
 
-        int var33 = 0;
-        if (var20 == arg0->unknown_9c_ - 1) var33 = 1;
-        else if (var10 == 2) var33 = 1;
-        else if (var10 == 4) {
-            if (var22->inline_ov024_021fdf04() != var5[(int)var20 + 1]->inline_ov024_021fdf04()) var33 = 1;
+        int isGroupEnd = 0;
+        if (i == tacticAI->unknown_9c_ - 1) isGroupEnd = 1;
+        else if (targetScope == 2) isGroupEnd = 1;
+        else if (targetScope == 4) {
+            if (enemy->inline_ov024_021fdf04() != enemies[(int)i + 1]->inline_ov024_021fdf04()) isGroupEnd = 1;
         }
-        if (!var33) continue;
-        if (var18 >= 2) {
-            if (var15) var19 = 1;
+        if (!isGroupEnd) continue;
+        if (groupEnemyCount >= 2) {
+            if (isRandomPick) isRankingSkipped = 1;
         }
-        if (var18 <= 1) var15 = 0;
-        if (!var19) {
-            int var34 = (unsigned char)var22->unknown_4_;
-            int var35 = var22->inline_ov024_021fdf04();
-            if (var10 == 4) var34 = 0xff;
-            else if (var10 == 3) { var34 = 0xff; var35 = var34; }
-            RankCandidateAction_ov024_021f9874(arg0, &var16, var35, var34);
+        if (groupEnemyCount <= 1) isRandomPick = 0;
+        if (!isRankingSkipped) {
+            int targetIndex = (unsigned char)enemy->unknown_4_;
+            int targetGroup = enemy->inline_ov024_021fdf04();
+            if (targetScope == 4) targetIndex = 0xff;
+            else if (targetScope == 3) { targetIndex = 0xff; targetGroup = targetIndex; }
+            RankCandidateAction_ov024_021f9874(tacticAI, &effects, targetGroup, targetIndex);
         }
-        memset(&var16, 0, sizeof(var16));
-        var18 = 0;
-        var19 = 0;
+        memset(&effects, 0, sizeof(effects));
+        groupEnemyCount = 0;
+        isRankingSkipped = 0;
     }
 }

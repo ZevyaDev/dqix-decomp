@@ -11,13 +11,13 @@ struct Struct_02112780_8 {
     struct Struct_020d27a4* unknown_4_;
     struct Struct_020d27a4* unknown_8_;
 };
-extern struct Struct_02112780_8 data_02112780;
+extern struct Struct_02112780_8 gSoundCommandQueue_02112780;
 
 // USA: func_020d27a4
 // Kept as extern "C" func_020d27a4: func_020d27e0 references this symbol.
 extern "C" ARM int func_020d27a4(void) {
     unsigned int var0 = DisableIRQInterrupts();
-    struct Struct_020d27a4* var1 = data_02112780.unknown_8_;
+    struct Struct_020d27a4* var1 = gSoundCommandQueue_02112780.unknown_8_;
     int var2 = 0;
     if (var1 != NULL) {
         do {

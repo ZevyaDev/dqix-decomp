@@ -8,43 +8,43 @@ struct PartyMember_02052e14;
 extern "C" short* GetAppearance_02052e2c(Struct_02052e2c* gameObject);
 extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14* gameObject);
 
-struct Struct_020e8878 {
-    int unknown_0_[11];
+struct PartObjectIndices_020e8878 {
+    int indices_0_[11];
 };
-extern Struct_020e8878 data_020e8878;
+extern PartObjectIndices_020e8878 data_020e8878;
 
-// USA: func_02072afc
-extern "C" ARM void func_02072afc(int arg0, int* arg1, short* arg2) {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0);
-    if (var0 == NULL) return;
-    short* var1 = GetAppearance_02052e2c((Struct_02052e2c*)var0);
-    if (var1 == NULL) return;
-    short* var2 = GetEquippedItems_02052e14((PartyMember_02052e14*)var0);
-    Struct_020e8878 var3 = data_020e8878;
-    int var4 = arg0 * 12;
-    var3.unknown_0_[0] = arg0;
-    var3.unknown_0_[1] = var4 + 19;
-    var3.unknown_0_[2] = var4 + 20;
-    var3.unknown_0_[3] = var4 + 21;
-    var3.unknown_0_[4] = var4 + 22;
-    var3.unknown_0_[5] = var4 + 23;
-    var3.unknown_0_[6] = var4 + 25;
-    var3.unknown_0_[7] = var4 + 27;
-    var3.unknown_0_[8] = var4 + 28;
-    var3.unknown_0_[9] = var4 + 29;
-    short var5[11] = {
-        var2[0], var2[1], var2[2], var2[3], var2[3],
-        var2[4], var2[5], var2[6], var2[7], var2[8], var2[9]
+// USA: GetPartyMemberModelParts_02072afc
+extern "C" ARM void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds) {
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (partyMemberBase == NULL) return;
+    short* appearance = GetAppearance_02052e2c((Struct_02052e2c*)partyMemberBase);
+    if (appearance == NULL) return;
+    short* equippedItems = GetEquippedItems_02052e14((PartyMember_02052e14*)partyMemberBase);
+    PartObjectIndices_020e8878 objectIndices = data_020e8878;
+    int partIndexBase = memberIndex * 12;
+    objectIndices.indices_0_[0] = memberIndex;
+    objectIndices.indices_0_[1] = partIndexBase + 19;
+    objectIndices.indices_0_[2] = partIndexBase + 20;
+    objectIndices.indices_0_[3] = partIndexBase + 21;
+    objectIndices.indices_0_[4] = partIndexBase + 22;
+    objectIndices.indices_0_[5] = partIndexBase + 23;
+    objectIndices.indices_0_[6] = partIndexBase + 25;
+    objectIndices.indices_0_[7] = partIndexBase + 27;
+    objectIndices.indices_0_[8] = partIndexBase + 28;
+    objectIndices.indices_0_[9] = partIndexBase + 29;
+    short modelIds[11] = {
+        equippedItems[0], equippedItems[1], equippedItems[2], equippedItems[3], equippedItems[3],
+        equippedItems[4], equippedItems[5], equippedItems[6], equippedItems[7], equippedItems[8], equippedItems[9]
     };
-    for (int var6 = 0; var6 < 11; var6++) {
-        arg1[var6] = var3.unknown_0_[var6];
-        arg2[var6] = var5[var6];
+    for (int i = 0; i < 11; i++) {
+        partObjectIndices[i] = objectIndices.indices_0_[i];
+        partModelIds[i] = modelIds[i];
     }
-    if (arg2[0] < 0) arg2[0] = 1000;
-    if (arg2[1] < 0) arg2[1] = 8001;
-    if (arg2[6] < 0) arg2[6] = 994;
-    if (arg2[5] < 0) {
-        arg2[5] = var1[11];
-        if (arg2[5] < 0) arg2[5] = 8010;
+    if (partModelIds[0] < 0) partModelIds[0] = 1000;
+    if (partModelIds[1] < 0) partModelIds[1] = 8001;
+    if (partModelIds[6] < 0) partModelIds[6] = 994;
+    if (partModelIds[5] < 0) {
+        partModelIds[5] = appearance[11];
+        if (partModelIds[5] < 0) partModelIds[5] = 8010;
     }
 }

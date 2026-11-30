@@ -22,11 +22,11 @@ extern "C" unsigned short SwapBytes16_ov031_0221e638(unsigned short);
 extern "C" unsigned int func_ov031_0221e610(unsigned int);
 extern "C" unsigned int func_ov031_0221d8e8(unsigned char*, int);
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
-extern "C" void func_ov031_0221e52c(void*, int, unsigned int);
+extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 
 // USA: func_ov031_0221d82c
 extern "C" THUMB int func_ov031_0221d82c(unsigned char* arg0, Struct_ov031_0224e720* arg1) {
-    func_ov031_0221e52c(arg1, 0, sizeof(Struct_ov031_0224e720));
+    Memset_ov031_0221e52c(arg1, 0, sizeof(Struct_ov031_0224e720));
     Struct_ov031_0221d82c* var0 = (Struct_ov031_0221d82c*)arg0;
     for (;;) {
         int var1 = SwapBytes16_ov031_0221e638(var0->unknown_2_);

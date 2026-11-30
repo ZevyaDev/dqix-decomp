@@ -72,12 +72,12 @@ struct Struct_ov005_0215c058_4
 };
 
 extern "C" Struct_ov005_0215c058_2* GetEquipMenu_ov017_021a193c(int*);
-extern "C" void func_ov005_021551fc(char*, int, int);
+extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 extern "C" GameState* _ZN9GameState11GetInstanceEv();
 extern "C" void func_ov005_02156658(Struct_ov005_0215c058_4* arg0, int arg1, int arg2);
 extern "C" int func_ov005_02155670(Struct_ov005_0215c058_4* arg0, int arg1, int arg2);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
-extern "C" void func_ov005_021579ec(Struct_ov005_0215c058_4* arg0, unsigned int arg1, unsigned char arg2);
+extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215c058_4* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" unsigned int _ZNK9GameState12GetTickCountEv(GameState* arg0);
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 extern "C" int func_ov005_021585fc(Struct_ov005_0215c058_4* arg0, int arg1);
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
     else if (arg0->unknown_3dba_ == 1)
     {
         Struct_ov005_0215c058_2* var0 = GetEquipMenu_ov017_021a193c(((Struct_ov005_0215c058*)GetGameResources())->unknown_3708_);
-        func_ov005_021551fc((char*)arg0, var0->unknown_4fc_, 0);
+        ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, var0->unknown_4fc_, 0);
         GameState* var1 = _ZN9GameState11GetInstanceEv();
         int var2 = 0;
         int var3 = 0;
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
                 arg0->unknown_3dbb_ = var6;
                 var3 = 1;
                 SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
-                func_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+                PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
             }
         }
         else if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0)
@@ -204,7 +204,7 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
         {
             arg0->unknown_3dbb_ = var17;
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
-            func_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+            PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
         }
         else if (var17 == arg0->unknown_3dbb_)
         {

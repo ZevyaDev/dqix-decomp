@@ -21,7 +21,7 @@ struct Combatant_02048cf0_3 {
 };
 
 extern "C" int GetCombatantReservedCell_020493ec(unsigned char*);
-extern "C" int func_020493c8(unsigned char*);
+extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" void func_020493b8(unsigned char*, unsigned char);
@@ -40,7 +40,7 @@ extern Struct_020e7b48 data_020e7b48;
 extern "C" ARM void PlaceCombatantOnCell_02048cf0(struct Combatant_02048cf0_3* combatant, int isCurrentCellKept) {
     int cell = GetCombatantReservedCell_020493ec((unsigned char*)combatant);
     if (cell == 0xff) {
-        cell = func_020493c8((unsigned char*)combatant);
+        cell = GetCombatantDestinationCell_020493c8((unsigned char*)combatant);
     }
     if (cell == 0xff) {
         cell = GetCombatantCell_020493a4((unsigned char*)combatant);

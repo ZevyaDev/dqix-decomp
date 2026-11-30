@@ -82,11 +82,11 @@ extern "C" void func_ov017_021acc8c(void*, Struct_02013fb4*, int, int);
 extern "C" Struct_ov017_021ac3b0_4* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void AppendText_02042058(char*, const char*);
-extern "C" char* func_0206f504();
+extern "C" char* GetFacilityTags_0206f504();
 extern "C" void func_0206f510(char*);
 extern "C" void func_0206f550(char*, char*, char*);
 extern "C" int GetAlchemyRecipeStates_020ac2d4(int, void*, Struct_ov017_021ac3b0*, int);
-extern "C" void func_020ac104(int, Struct_ov017_021ac3b0*, int);
+extern "C" void SetAlchemyRecipeStates_020ac104(int, Struct_ov017_021ac3b0*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" int RunTrigger_020649b0(void*, int, void*);
@@ -189,7 +189,7 @@ extern "C" ARM void func_ov017_021ac3b0(Struct_ov017_021ac3b0_2* arg0) {
         } else AppendText_02042058(var16, GetGameString((eGameString)(0x53)));
 #endif
         if (strlen(var16) >= Enum_ov017_021ac3b0_2400) var16[Enum_ov017_021ac3b0_2400 - 1] = 0;
-        char* var19 = func_0206f504();
+        char* var19 = GetFacilityTags_0206f504();
         func_0206f510(var19); func_0206f550(var19, var16, var15);
 #if defined(jpn)
         StartMessage_0204500c(var3, var15, 0);
@@ -210,7 +210,7 @@ extern "C" ARM void func_ov017_021ac3b0(Struct_ov017_021ac3b0_2* arg0) {
                 }
                 if (GetAlchemyRecipeStates_020ac2d4(0, arg0->unknown_c_->unknown_c_, var22, var21)) {
                     for (unsigned char var24 = 0; var24 < var21; var24++) var22[var24].unknown_2_1_ = 1;
-                    func_020ac104(0, var22, var21);
+                    SetAlchemyRecipeStates_020ac104(0, var22, var21);
                 }
             }
             SetFlag_0206df6c(var20, var20->unknown_8c_, arg0->unknown_c_->unknown_15_ + 0x114c, 1);

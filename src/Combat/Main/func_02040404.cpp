@@ -1,30 +1,30 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_02040404 {
+struct NPCSpriteSlot_02040404 {
     char unknown_0_[0x38];
-    int unknown_38_;
+    int useCount_38_;
 };
 
-struct Struct_0204027c_2 {
-    unsigned int unknown_0_;
+struct NPCSpriteCache_0204027c_2 {
+    unsigned int slotCount_0_;
     int unknown_4_;
-    struct Struct_02040404* unknown_8_;
+    struct NPCSpriteSlot_02040404* pSlots_8_;
 };
 
-// USA: func_02040404
-extern "C" ARM int func_02040404(struct Struct_0204027c_2* arg0, const char* arg1) {
-    unsigned int var0;
-    struct Struct_02040404* var1 = arg0->unknown_8_;
-    if (var1 == NULL) {
+// USA: FindNPCSpriteSlotByName_02040404
+extern "C" ARM int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name) {
+    unsigned int i;
+    struct NPCSpriteSlot_02040404* slots = spriteCache->pSlots_8_;
+    if (slots == NULL) {
         return -1;
     }
-    for (var0 = 0; var0 < arg0->unknown_0_; var0++) {
-        if (var1[var0].unknown_38_ < 0) {
+    for (i = 0; i < spriteCache->slotCount_0_; i++) {
+        if (slots[i].useCount_38_ < 0) {
             continue;
         }
-        if (strcmp((char*)&var1[var0], arg1) == 0) {
-            return var0;
+        if (strcmp((char*)&slots[i], name) == 0) {
+            return i;
         }
     }
     return -1;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_ov031_022071b4(void* arg0);
-extern "C" int func_ov031_02207180(void* arg0);
+extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int func_ov031_022051a8(void* arg0, void* arg1);
 extern "C" void* func_ov031_02205134(void* arg0, void* arg1, int arg2);
 struct Struct_ov031_02205194;
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov031_02206900(void* arg0) {
 	if (func_ov031_022071b4(arg0) != 0) {
 		return ~0x19;
 	}
-	if (func_ov031_02207180(arg0) != 0) {
+	if (IsSocketInvalid_ov031_02207180(arg0) != 0) {
 		return 0;
 	}
 	int var0 = 0;

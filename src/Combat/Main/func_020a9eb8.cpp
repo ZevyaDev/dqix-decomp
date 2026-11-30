@@ -342,7 +342,7 @@ struct Struct_020a9eb8_15 {
     Struct_020a9eb8_14* unknown_4_;
 };
 
-extern "C" int func_01ff85b8(void* arg0, int arg1);
+extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
 extern "C" Struct_020a95a4_2* GetZone3D_02012fe4(void);
 extern "C" Struct_ov031_0224e6e0* func_0202ae18(void);
 extern "C" Struct_020a99d0_3* func_0205ec34(void);
@@ -390,7 +390,7 @@ extern Struct_02109bf4_7 gMusicManager_02109bf4;
 extern unsigned char gSoundEffectManager_02108760[];
 
 static inline int inline_020a9eb8(void* arg0, unsigned int arg1) {
-    return func_01ff85b8((unsigned char*)arg0 + 4, arg1 - 4);
+    return ComputeCRC32_01ff85b8((unsigned char*)arg0 + 4, arg1 - 4);
 }
 
 // USA: func_020a9eb8

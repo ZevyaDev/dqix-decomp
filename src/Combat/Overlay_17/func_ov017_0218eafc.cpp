@@ -37,7 +37,7 @@ extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11* partyMember);
 extern "C" unsigned char GetBoneIndexForSlot_02053eb4(void* object, int slot);
 extern "C" void func_02031234(int arg0);
 extern "C" Object3D* GetHaloObject_ov017_021bdbcc(void* gameResources);
-extern "C" Object3D* func_ov017_021bdbc0(unsigned char* arg0);
+extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 extern "C" void func_ov017_0218dba0(int arg0);
 
 // USA: func_ov017_0218eafc
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov017_0218eafc(Struct_ov017_0218eafc* arg0, int arg1) {
             }
             if (var3->obj3D_.IsParent()) var3->obj3D_.DrawChildren(&var3->obj3D_);
             if (arg1 == 0) {
-                Object3D* var26 = func_ov017_021bdbc0((unsigned char*)arg0);
+                Object3D* var26 = GetWingsObject_ov017_021bdbc0((unsigned char*)arg0);
                 if (var26) {
                     Nitro3D_GetBonePosDirMatrices(var7, NULL, NULL, GetBoneIndexForSlot_02053eb4(var3, 2));
                     var26->EnableFlag(0x8000);

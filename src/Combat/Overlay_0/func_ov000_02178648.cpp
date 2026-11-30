@@ -7,7 +7,7 @@ struct Struct_0201099c_3;
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" int func_02041dd0(char* arg0, int arg1);
+extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov000_02178648(char* arg0, char* arg1) {
         struct Struct_ov000_02178648_2* var5 = &((struct Struct_ov000_02178648_2*)(arg0 + 0x958))[*(signed char*)(arg0 + var4 + 0x70)];
         GameObject* var6 = var3->GetPartyMemberByIndex((signed char)var5->unknown_4c_);
         if (var6 != NULL) {
-            func_02041dd0(arg1, func_ov000_02170c7c(var5));
+            AppendHPColorTag_02041dd0(arg1, func_ov000_02170c7c(var5));
             AppendMenuEntry_02041b70(arg1, var1, (const char*)var6->baseStats_);
             AppendTextColorTag_02041e70(arg1, 0xf);
             AppendXPositionTag_02041a28(arg1, 0x46);

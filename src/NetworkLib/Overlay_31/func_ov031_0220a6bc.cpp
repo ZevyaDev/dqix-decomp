@@ -7,7 +7,7 @@ struct Struct_ov031_0220a6bc_2 {
 };
 struct Struct_ov031_0220a6bc { unsigned char unknown_0_[0xc]; Struct_ov031_0220a6bc_2* unknown_c_; unsigned char unknown_10_[0x34]; unsigned int unknown_44_; };
 extern "C" unsigned char* func_ov031_02203500(unsigned int*, void*);
-extern unsigned char* (*data_ov031_0224c994)(unsigned int);
+extern unsigned char* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern "C" void func_ov031_022035e0(unsigned int, void*);
 extern "C" void func_ov031_022098d8(Struct_ov031_0220a6bc_2*, unsigned char*);
 
@@ -20,7 +20,7 @@ extern "C" ARM void func_ov031_0220a6bc(Struct_ov031_0220a6bc* arg0) {
         unsigned char* var2 = func_ov031_02203500(&var1, arg0);
         var1 = (var2[3] << 8) + var2[4] + 5;
         if (var1 > 0x4805) { var0->unknown_455_ = 9; return; }
-        var0->unknown_824_ = data_ov031_0224c994(var1);
+        var0->unknown_824_ = gIPStackAllocateFunction_ov031_0224c994(var1);
         if (var0->unknown_824_ == NULL) { var0->unknown_455_ = 9; return; }
         var0->unknown_828_ = var1;
         var0->unknown_82c_ = 0;

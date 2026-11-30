@@ -46,7 +46,7 @@ extern "C" void *func_0202ae24(void);
 extern "C" void StopLocalWireless_0202b0f4(void *wireless);
 extern "C" void func_ov017_02195748(unsigned char *arg0);
 extern "C" void func_ov017_02192594(unsigned char* arg0);
-extern "C" void func_020939fc(unsigned char *arg0);
+extern "C" void StopNoticeQueue_020939fc(unsigned char *noticeQueue);
 struct Struct_0205e854;
 extern "C" void *func_0205e854(Struct_0205e854 *arg0);
 struct Struct_ov003_021549a8;
@@ -97,7 +97,7 @@ extern "C" ARM int func_ov003_0215fce8(unsigned char *arg0, int arg1) {
             StopLocalWireless_0202b0f4(var4);
             func_ov017_02195748(var3);
             func_ov017_02192594(var3);
-            func_020939fc((unsigned char *) var2);
+            StopNoticeQueue_020939fc((unsigned char *) var2);
             func_0205e854((Struct_0205e854 *) var5);
             ClearFlags00((GameResources*)var3, 0x40);
             var3[RG(0x42e3, 0x40c3)]               = 0;

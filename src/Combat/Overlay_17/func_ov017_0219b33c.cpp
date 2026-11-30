@@ -51,8 +51,8 @@ extern "C" ARM void SubmitInteractionPrompt_ov017_0219b33c(char* gameResources, 
     if (candidate->spriteIndex_1_ != 0x12) return;
 
     struct Struct_ov017_0219b33c_3 defaultSpriteTable;
-    unsigned char* var2 = defaultSpriteTable.unknown_0_;
+    unsigned char* defaultSpriteIndices = defaultSpriteTable.unknown_0_;
     defaultSpriteTable = *(struct Struct_ov017_0219b33c_3*)data_ov017_021d64a0;
 
-    *(unsigned char*)(gameResources + Enum_ov017_0219b33c_14005) = var2[candidate->kind_0_];
+    *(unsigned char*)(gameResources + Enum_ov017_0219b33c_14005) = defaultSpriteIndices[candidate->kind_0_];
 }

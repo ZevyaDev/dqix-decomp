@@ -61,11 +61,11 @@ extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf3
         int countToBag = count;
         short placedCount = 0;
         if (isOverflowToHeldItems) {
-            int var7 = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)GetParty_02010828(gameState), itemId);
-            var7 = 99 - var7;
-            if (var7 > count)
-                var7 = count;
-            countToBag = (short)var7;
+            int spaceLeft = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)GetParty_02010828(gameState), itemId);
+            spaceLeft = 99 - spaceLeft;
+            if (spaceLeft > count)
+                spaceLeft = count;
+            countToBag = (short)spaceLeft;
         }
         result = AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)bag, itemId, (signed char)countToBag);
         placedCount += countToBag;

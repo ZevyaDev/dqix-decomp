@@ -4,7 +4,7 @@
 
 struct Struct_ov017_021b3444;
 extern "C" unsigned char func_ov017_021b354c(Struct_ov017_021b3444* arg0);
-extern "C" void func_02072afc(int arg0, int* arg1, short* arg2);
+extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
 
 extern int gItemDataPath_020f2a38;
 extern int data_020f2a30;
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov017_021b3444(struct Struct_ov017_021b3444_2* arg0) {
 
     int var3[11];
     short var4[11];
-    func_02072afc(arg0->unknown_8_, var3, var4);
+    GetPartyMemberModelParts_02072afc(arg0->unknown_8_, var3, var4);
     int var5 = arg0->unknown_b_ & 1;
 
     int var6;

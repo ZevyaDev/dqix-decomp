@@ -12,12 +12,12 @@ struct Struct_ov023_021eeaac_2 {
 	signed char unknown_e5_;
 };
 
-// USA: func_ov023_021eefac
-extern "C" ARM void func_ov023_021eefac(struct Struct_ov023_021eeaac_2* arg0) {
-	arg0->unknown_0_ = 0;
-	arg0->unknown_4_ = -1;
-	arg0->unknown_8_ = -1;
-	arg0->unknown_70_ = 0;
-	arg0->unknown_e3_ = 0;
-	arg0->unknown_e5_ = -1;
+// USA: ResetBattleEndPhaseState_ov023_021eefac
+extern "C" ARM void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState) {
+	phaseState->unknown_0_ = 0;
+	phaseState->unknown_4_ = -1;
+	phaseState->unknown_8_ = -1;
+	phaseState->unknown_70_ = 0;
+	phaseState->unknown_e3_ = 0;
+	phaseState->unknown_e5_ = -1;
 }

@@ -17,7 +17,7 @@ extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_ov000_02170c7c(void* arg0);
-extern "C" int func_02041dd0(char* arg0, int arg1);
+extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" Struct_ov000_02177d04* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
@@ -51,10 +51,10 @@ extern "C" ARM void func_ov000_02177d04(char* arg0, char* arg1) {
         if (var7 == 0) {
             continue;
         }
-        func_02041dd0(arg1, func_ov000_02170c7c(var6));
+        AppendHPColorTag_02041dd0(arg1, func_ov000_02170c7c(var6));
         AppendMenuEntry_02041b70(arg1, var4, var7->baseStats_->unk);
         AppendXPositionTag_02041a28(arg1, 0x46);
-        func_02041dd0(arg1, 0);
+        AppendHPColorTag_02041dd0(arg1, 0);
         Struct_ov000_02177d04* var8 = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)var7);
         if (var8 != 0) {
 #if defined(jpn)

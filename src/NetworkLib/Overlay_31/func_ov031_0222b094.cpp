@@ -11,10 +11,10 @@ extern "C" void DisableButtonBarInput_ov031_02222e98(void);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_0222b3d4(void);
 extern "C" ARM void func_ov031_0222b388(void);
-extern "C" ARM int func_ov031_0223e2e0(int, void*);
+extern "C" ARM int RemoveTask_ov031_0223e2e0(int, void*);
 
 struct Struct_ov031_02290c80 { unsigned char unknown_0_; unsigned char unknown_1_[3]; int unknown_4_; };
-extern Struct_ov031_02290c80 data_ov031_02290c80;
+extern Struct_ov031_02290c80 gAOSSPage_ov031_02290c80;
 
 // USA: func_ov031_0222b094
 extern "C" ARM void func_ov031_0222b094(void) {
@@ -27,20 +27,20 @@ extern "C" ARM void func_ov031_0222b094(void) {
     if (var0 == 2) goto state2;
     return;
 state1:
-    if (data_ov031_02290c80.unknown_4_ == 0) return;
-    data_ov031_02290c80.unknown_0_ = 1;
-    func_ov031_0223e2e0(1, (void*)data_ov031_02290c80.unknown_4_);
-    data_ov031_02290c80.unknown_4_ = 0;
+    if (gAOSSPage_ov031_02290c80.unknown_4_ == 0) return;
+    gAOSSPage_ov031_02290c80.unknown_0_ = 1;
+    RemoveTask_ov031_0223e2e0(1, (void*)gAOSSPage_ov031_02290c80.unknown_4_);
+    gAOSSPage_ov031_02290c80.unknown_4_ = 0;
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222b3d4);
     return;
 state2:
-    if (data_ov031_02290c80.unknown_4_ == 0) return;
+    if (gAOSSPage_ov031_02290c80.unknown_4_ == 0) return;
     StopWifiSetupSoundEffect_ov031_022368e0();
     OpenDialog_ov031_02237b2c(0xc, 1, 1, -1, 0);
     PlayWifiSetupSoundEffect_ov031_02236878(9);
     DisableButtonBarInput_ov031_02222e98();
-    func_ov031_0223e2e0(1, (void*)data_ov031_02290c80.unknown_4_);
-    data_ov031_02290c80.unknown_4_ = 0;
+    RemoveTask_ov031_0223e2e0(1, (void*)gAOSSPage_ov031_02290c80.unknown_4_);
+    gAOSSPage_ov031_02290c80.unknown_4_ = 0;
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222b388);
     return;
 }

@@ -150,7 +150,7 @@ extern "C" void* memset(void*, int, unsigned int);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" Struct_ov005_0215c530_7* func_ov023_021db08c(void*, int);
 extern "C" int GetEquipRestrictions_020dd4c4(int, Struct_ov005_0215c530_6*);
-extern "C" void func_ov005_021579ec(Struct_ov005_0215c530_3*, unsigned int, unsigned char);
+extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215c530_3*, unsigned int, unsigned char);
 extern "C" void SetMenuCursorIndex_0205bb04(void*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_0215c530_3*);
@@ -299,7 +299,7 @@ extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
                 arg0->unknown_3dbb_ = var22 % 16 + 8;
                 if (var24 != arg0->unknown_3dbb_)
                 {
-                    func_ov005_021579ec(arg0, 4, (unsigned char)arg0->unknown_3dbb_);
+                    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, 4, (unsigned char)arg0->unknown_3dbb_);
                     SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
                 }
             }

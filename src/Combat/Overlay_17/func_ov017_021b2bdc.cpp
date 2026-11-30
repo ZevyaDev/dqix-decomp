@@ -14,7 +14,7 @@ struct Struct_0206f81c_5 {
 	};
 };
 
-// USA: func_ov017_021b2bdc
-extern "C" ARM void func_ov017_021b2bdc(Struct_0206f81c_5* arg0, unsigned int arg1) {
-	arg0->unknown_38_.unknown_0_3_ = arg1;
+// USA: SetMenuTaskScreenResetOnClose_ov017_021b2bdc
+extern "C" ARM void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset) {
+	menuTask->unknown_38_.unknown_0_3_ = isScreenReset;
 }

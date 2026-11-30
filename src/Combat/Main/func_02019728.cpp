@@ -126,7 +126,7 @@ extern "C" ARM int func_02019728(Zone3D* arg0, int arg1, Struct_020134e0* arg2, 
             }
 
             if (arg3 == 0) {
-                var8->pBMDJStruct_0_ = func_020196fc(arg0, var3);
+                var8->pBMDJStruct_0_ = GetBMDJStructByIndex_020196fc(arg0, var3);
                 var9 = func_0201e434(var1, var0);
                 if (var9 != 0) {
                     func_02019f24(&var8->unknown_4_, var9);

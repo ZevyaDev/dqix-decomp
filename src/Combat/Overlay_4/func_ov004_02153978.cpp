@@ -12,9 +12,9 @@
 #endif
 #include <globaldefs.h>
 
-struct Struct_ov004_02153978;
+struct MenuObject_ov004_02153978;
 extern "C" void* func_ov023_021f6590(void*);
-extern "C" unsigned int func_ov023_021f6f08(Struct_ov004_02153978*);
+extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(MenuObject_ov004_02153978*);
 typedef void* (*Type_ov004_02153978)(void*, int);
 
 // USA: func_ov004_02153978
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, sh
     *arg1 = var0;
     void* var1 = ((Type_ov004_02153978)func_ov023_021f6590)(arg0, 5);
     if (!var1) return;
-    switch (func_ov023_021f6f08((Struct_ov004_02153978*)var1)) {
+    switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
         case 0x1a:
             *arg1 = 0;
             return;
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, sh
             *arg2 = 0;
             var1 = ((Type_ov004_02153978)func_ov023_021f6590)(arg0, 0x2a);
             if (!var1) return;
-            switch (func_ov023_021f6f08((Struct_ov004_02153978*)var1)) {
+            switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
                 case 0x1a: *arg3 = 0; return;
                 case 0x20: *arg3 = 1; return;
                 case 0x1b: *arg3 = 2; return;
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, sh
         case 0x1c:
             var1 = ((Type_ov004_02153978)func_ov023_021f6590)(arg0, 0x2b);
             if (!var1) return;
-            switch (func_ov023_021f6f08((Struct_ov004_02153978*)var1)) {
+            switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
                 case 0x1a: *arg2 = 1; return;
                 case 0x1b: *arg2 = 2; return;
                 case 0x1c: *arg2 = 3; return;

@@ -33,7 +33,7 @@ struct Struct_ov025_021ef988_3 {
 
 };
 
-extern "C" SafeAllocator* func_ov025_021e8a54(char* arg0);
+extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" char* func_ov025_021e8a64(char* arg0);
 extern "C" EffectManager_02057de0_2* GetEffectManager_02057924(void);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8* gameState);
@@ -58,7 +58,7 @@ extern "C" ARM void LoadBACTEffectResource_ov025_021e27c8(char* path, int effect
     void* var3;
     unsigned int var4;
     BackgroundLoader* var5 = BackgroundLoader::GetInstance();
-    func_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
+    GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
     func_ov025_021e8a64(data_ov025_021ef988.unknown_c_);
     GetEffectManager_02057924();
 #if defined(jpn)
@@ -94,7 +94,7 @@ extern "C" ARM void LoadBACTEffectResource_ov025_021e27c8(char* path, int effect
         SafeAllocator* var11;
         void* var12;
         EffectManager_02057de0_2* var13;
-        var11 = func_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
+        var11 = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
         var10 = func_ov025_021e8a64(data_ov025_021ef988.unknown_c_);
         var13 = GetEffectManager_02057924();
         var12 = var11->Allocate(var9);

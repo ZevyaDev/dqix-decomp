@@ -77,8 +77,7 @@ struct Struct_ov009_0218742c_6 {
 };
 #if defined(jpn)
 struct Struct_ov009_0218742c_8 { char unknown_0_[0x6174]; unsigned char unknown_63d4_; };
-#define func_ov009_021855dc func_ov009_021867bc
-extern "C" void func_ov009_021867bc(unsigned char*, int);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
 struct Struct_ov009_0218742c_8 { char unknown_0_[0x63d4]; unsigned char unknown_63d4_; };
 #endif
@@ -97,7 +96,7 @@ extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_02
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228*);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
-extern "C" void func_ov009_021855dc(unsigned char*, int);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 extern "C" void InitPattyMember_02086404(Struct_ov009_0218742c*);
 extern "C" void SetVocation_02083ca0(unsigned char*, int);
 extern "C" int sprintf(char*, const char*, ...);
@@ -184,7 +183,7 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
             DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_2b4_);
             FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_2b4_);
             CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)arg0->unknown_2b4_);
-            func_ov009_021855dc((unsigned char*)arg0, 10);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 10);
 #if defined(jpn)
         } else if (arg0->unknown_d95_ == 1) {
             void* var7 = GetParty_02010828(var0);
@@ -242,7 +241,7 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
             BuildPattyMember_020830cc(arg0->unknown_d88_, &var8);
             AddPattyMember_02086778(var7, &var8, 0, 0);
             arg0->unknown_d9c_ |= 0x400;
-            func_ov009_021855dc((unsigned char*)arg0, 11);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
         }
 #else
         } else if (arg0->unknown_d95_ == 1) {
@@ -301,7 +300,7 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
             BuildPattyMember_020830cc(var25, &var27);
             AddPattyMember_02086778(var26, &var27, 0, 0);
             arg0->unknown_d9c_ |= 0x400;
-            func_ov009_021855dc((unsigned char*)arg0, 11);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
         }
 #endif
     } else if (var1 == 255) {
@@ -313,13 +312,13 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 3, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 2, 0);
 #if defined(jpn)
-        func_ov009_021855dc((unsigned char*)arg0, 8);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 8);
 #else
         void* var43 = func_ov003_0215f4fc(arg0->unknown_c0_, data_ov009_0218ad26);
         if (var43) arg0->unknown_c0_->unknown_0_ = var43;
         arg0->unknown_c0_->inline_ov009_0218742c(1);
         arg0->unknown_c0_->inline_ov009_0218742c_2(0);
-        func_ov009_021855dc((unsigned char*)arg0, 8);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 8);
         arg0->unknown_c59_ = 1;
 #endif
     }

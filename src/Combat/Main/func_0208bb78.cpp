@@ -30,7 +30,7 @@ extern Struct_020e8ce4 data_020e8ce4;
 extern Type_01ff8b48_6 gNullMemberFunctionPointer_020e6d5c;
 struct QueueNode_02015438;
 struct Struct_02000c9c_8;
-struct Struct_02065990_3;
+struct QuestManager_02065990_3;
 extern "C" int UpdateQuestDisplayShake_0208ca00(QuestDisplay_0208bb78*, int);
 extern "C" void func_0208bf78(QuestDisplay_0208bb78*);
 extern "C" void func_0208b788(int, float, Struct_0208baec*, int);
@@ -39,7 +39,7 @@ extern "C" int GetResources_0200fb8c(int*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" int* GetQuestManager_02094d6c();
-extern "C" unsigned char func_020965ac(Struct_02065990_3*, unsigned char);
+extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int func_02096088(void*, int);
 
 // USA: UpdateQuestDisplay_0208bb78
@@ -102,7 +102,7 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
     }
     if (display->unknown_d2_ != 9999 && display->unknown_d2_ >= 0 && display->unknown_d4_ != 0 && display->unknown_d4_ != 3 && GetQueueHeadType_02046b24(queue) != 0x2d) {
         int* questManager = GetQuestManager_02094d6c();
-        int questId = func_020965ac((Struct_02065990_3*)questManager, (unsigned char)display->unknown_d2_);
+        int questId = GetQuestIdByNumber_020965ac((QuestManager_02065990_3*)questManager, (unsigned char)display->unknown_d2_);
         if (func_02096088(questManager, questId)) {
             Struct_0208baec markPlacement;
             func_0208b788(1, 1.0f, &markPlacement, 0);

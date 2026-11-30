@@ -32,7 +32,7 @@
 #define REG_SCALE_0203f53c (*(volatile int*)0x0400046c)
 #define REG_MATRIX_POP_0203f53c (*(volatile int*)0x04000448)
 
-struct Struct_02040468;
+struct NPCSpriteCache_02040468;
 struct Struct_0203f2b0_2 {
     unsigned int unknown_0_;
     unsigned short unknown_4_, unknown_6_;
@@ -57,7 +57,7 @@ struct Struct_0203f53c_5 {
     Struct_0203f53c_4* unknown_8_;
 };
 struct Struct_0203f53c {
-    Struct_02040468* unknown_0_;
+    NPCSpriteCache_02040468* unknown_0_;
     Vector3i unknown_4_;
     unsigned char unknown_10_[0xc];
     Vector3i unknown_1c_;
@@ -72,7 +72,7 @@ union Struct_020e79cc {
     struct { short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; } unknown_0_;
     unsigned int unknown1_0_[3];
 };
-extern "C" Struct_0203f53c_2* func_02040468(Struct_02040468*, int);
+extern "C" Struct_0203f53c_2* GetNPCSpriteSlot_02040468(NPCSpriteCache_02040468*, int);
 extern "C" void* func_0203f1c8(unsigned char*, unsigned int);
 extern "C" Struct_0203f53c_5* func_0203f354(Struct_0203f2b0_2*, unsigned int);
 extern "C" void* func_0202ed74(void*);
@@ -94,7 +94,7 @@ static inline int inline_0203f53c(int arg0, int arg1) { return FIX32_MULTIPLY(ar
 extern "C" ARM int func_0203f53c(Struct_0203f53c* arg0, void* arg1, int arg2) {
     if (arg0->unknown_50_ & 1) return 0;
     if (arg0->unknown_28_ < 0) return 0;
-    Struct_0203f53c_2* var0 = func_02040468(arg0->unknown_0_, arg0->unknown_28_);
+    Struct_0203f53c_2* var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (!var0) return 0;
     Struct_0203f53c_3* var1 = (Struct_0203f53c_3*)func_0203f1c8((unsigned char*)&var0->unknown_10_, arg0->unknown_44_);
     if (!var1) return 0;

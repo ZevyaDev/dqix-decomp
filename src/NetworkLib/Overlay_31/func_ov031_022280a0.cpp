@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void LoadFileToVRAM_ov031_022234d8(void* path, void* loadToVRAM);
-extern "C" int func_ov031_02223478(void* arg0);
+extern "C" int GetLocalizedPath_ov031_02223478(void* path);
 extern "C" int LoadFile_ov031_0223b61c(int path, int outLength, int alignAndDir);
 
 extern "C" void LoadToMainBG2CharacterData(int, int, unsigned int);
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov031_022280a0(void) {
 	LoadFileToVRAM_ov031_022234d8(data_ov031_0224b844, (void*)LoadToMainBGStandardPalette);
 	LoadFileToVRAM_ov031_022234d8(data_ov031_0224b85c, (void*)LoadToMainBG2ScreenData);
 
-	int var1 = func_ov031_02223478(var0.unknown_0_);
+	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
 	int var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
 	*(int*)(data_ov031_02290c50 + 4) = var2;
 

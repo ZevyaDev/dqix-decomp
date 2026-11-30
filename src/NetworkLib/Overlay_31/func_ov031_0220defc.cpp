@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_02101680 { void* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct WirelessSearchSettings_02101680 { void* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
 struct Struct_ov031_0220defc {
     short unknown_0_; unsigned short unknown_2_; int unknown_4_;
     unsigned short unknown_8_, unknown_a_, unknown_c_;
@@ -11,7 +11,7 @@ struct Struct_ov031_0220defc_2 {
     unsigned char unknown_0_[0x2260]; int unknown_2260_; unsigned int unknown_2264_;
     unsigned char unknown_2268_[0x18]; short unknown_2280_;
     unsigned short unknown_2282_; unsigned int unknown_2284_;
-    Struct_02101680 unknown_2288_;
+    WirelessSearchSettings_02101680 unknown_2288_;
 };
 extern Struct_ov031_0220defc_2* gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
@@ -22,7 +22,7 @@ extern "C" void func_ov031_0220d9c8(short, short, int, int, int);
 extern "C" unsigned int func_ov031_0220db38(unsigned int);
 extern "C" unsigned int func_ov031_0220db64(unsigned int);
 extern "C" int func_ov031_0220d8f4(unsigned short);
-extern "C" int func_020d5340(int, Struct_02101680*);
+extern "C" int StartWirelessSearch_020d5340(int, WirelessSearchSettings_02101680*);
 extern "C" int func_020d5490(int);
 extern "C" int func_ov031_0220db6c();
 extern "C" void func_ov031_0220e1e0(Struct_ov031_0220defc*);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
             InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_0_,
                                     gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_4_);
             ++gAccessPointConnection_ov031_0224e53c->unknown_2284_;
-            var0 = func_020d5340((int)func_ov031_0220defc, &gAccessPointConnection_ov031_0224e53c->unknown_2288_);
+            var0 = StartWirelessSearch_020d5340((int)func_ov031_0220defc, &gAccessPointConnection_ov031_0224e53c->unknown_2288_);
             break;
         case 7:
             var0 = func_020d5490((int)func_ov031_0220e1e0);

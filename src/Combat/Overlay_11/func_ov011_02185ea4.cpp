@@ -37,7 +37,7 @@ extern char data_ov023_021fee68;
 
 struct Struct_ov011_02185ea4 {
     char unknown_0_[0x54];
-    Struct_0204719c unknown_54_;
+    SPRSpriteNames_0204719c unknown_54_;
 };
 
 struct Struct_ov011_02185ea4_2 {
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov011_02185ea4(struct Struct_ov011_02185ea4_3* arg0) {
     struct Struct_ov011_02185ea4_2 var7;
     struct Struct_ov011_02185ea4* var8 = &var7.unknown_20_;
     var7.unknown_0_ = &data_ov023_021fee68;
-    ((SPRSprite::Names*)((struct Struct_0204719c*)((char*)var8 + 0x54)))->Reset();
+    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)var8 + 0x54)))->Reset();
     memcpy(var6, &var7, sizeof(Struct_ov011_02185ea4_2));
 
     if (func_ov023_021fb534(var6, var4, var0, var1, var2, var3) == 0) {

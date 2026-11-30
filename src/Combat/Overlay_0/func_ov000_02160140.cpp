@@ -162,7 +162,7 @@ extern "C" void func_020134e0(void*);
 extern "C" void func_ov000_0216d2d0(void*);
 extern "C" void func_ov000_021723a8(void*, void*);
 extern "C" void func_ov000_02168230(char*);
-extern "C" void func_02048614(unsigned char*);
+extern "C" void InitEnemy_02048614(unsigned char*);
 extern "C" void func_ov000_02163b60(void*);
 extern "C" void func_ov000_02163454(void*);
 
@@ -231,7 +231,7 @@ extern "C" ARM void func_ov000_02160140(Struct_ov000_02160140_2* arg0) {
     arg0->unknown_58ce_ = 0;
     for (int var2 = 0; var2 < NUM_SLOTS_02160140; ++var2) arg0->unknown_8_[var2].ResetAllocatorPointer();
     for (int var3 = 0; var3 < NUM_SLOTS_02160140; ++var3) {
-        func_02048614(arg0->unknown_5e24_[var3]);
+        InitEnemy_02048614(arg0->unknown_5e24_[var3]);
         memset(arg0->unknown_6aa4_[var3], 0, 0x70);
     }
     data_ov000_02184220.unknown_0_ = 0;

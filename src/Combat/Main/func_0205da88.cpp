@@ -2,7 +2,7 @@
 #include "Graphics/BGLayer.h"
 
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
-extern "C" int func_0204fd00(void* arg0, int arg1);
+extern "C" int GetTextWindowCornerOverlap_0204fd00(void* textWindow, int cornerMask);
 
 struct BGLayer_0205da88 {
     char unknown_0_[0x1c];
@@ -70,13 +70,13 @@ extern "C" ARM void FillBGUnderTextWindows_0205da88(struct TextWindowManager_020
             short height = textWindow->shownRows_c0_;
             ((BGLayer*)(fillLayer))->SetTileInRectangle(screenEntry, x, y, width, height, 0);
             if (height == 0 || screenEntry == 0) continue;
-            if (!func_0204fd00(textWindow, 1))
+            if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 1))
                 ((BGLayer*)(fillLayer))->SetTileInRectangle(2, x, y, 1, 1, 0);
-            if (!func_0204fd00(textWindow, 2))
+            if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 2))
                 ((BGLayer*)(fillLayer))->SetTileInRectangle(0x402, (short)(x + width - 1), y, 1, 1, 0);
-            if (!func_0204fd00(textWindow, 4))
+            if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 4))
                 ((BGLayer*)(fillLayer))->SetTileInRectangle(0x802, x, (short)(y + height - 1), 1, 1, 0);
-            if (!func_0204fd00(textWindow, 8))
+            if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 8))
                 ((BGLayer*)(fillLayer))->SetTileInRectangle(0xc02, (short)(x + width - 1), (short)(y + height - 1), 1, 1, 0);
         }
     }

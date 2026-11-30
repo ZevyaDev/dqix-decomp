@@ -45,7 +45,7 @@ extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" void ShowStepIndicator_ov031_02223518(int);
 extern "C" void func_ov031_02223a0c();
 extern "C" void func_ov031_022350bc(int, int, int, int, int);
-extern "C" void* func_ov031_0223c560(int, int);
+extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" Struct_ov031_0222ea24* func_ov031_0223be44(int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void func_ov031_02230778();
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov031_0222ea24() {
     int var1 = gConnectionSettingsPage_ov031_02290ca0.unknown_4_ * 55;
     int var2 = var1 / 145;
     func_ov031_022350bc(2, 0x55, 0xf1, 0x41, var2);
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_ = func_ov031_0223c560(0, 1);
+    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_ = OpenScreenTextLayer_ov031_0223c560(0, 1);
     int var3 = 0;
     do {
         gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_18_[var3] = func_ov031_0223be44(0, 0x29);

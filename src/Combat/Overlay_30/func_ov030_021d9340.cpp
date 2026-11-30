@@ -74,7 +74,7 @@ extern "C" void func_ov017_021c17cc(void* arg0);
 extern "C" void func_ov017_021c16a8(unsigned char*);
 struct Struct_ov017_021b61e4;
 extern "C" void func_ov017_021b61e4(Struct_ov017_021b61e4*);
-extern "C" void func_ov017_021bdbf0(unsigned char*);
+extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void func_ov017_021be0a0(unsigned char*);
 extern "C" void func_ov017_021a9bc4(void* arg0, int arg1);
 extern "C" void func_ov017_021beba4(char*);
@@ -286,7 +286,7 @@ extern "C" ARM void func_ov030_021d9340(GameResources* arg0) {
     func_ov017_021c17cc(*(void**)(var0 + R(0x3934, (0x3000 + 0xb54))));
     func_ov017_021c16a8((unsigned char*)(*(void**)(var0 + R(0x3938, (0x3000 + 0xb58)))));
     func_ov017_021b61e4((Struct_ov017_021b61e4*)(*(void**)(var0 + R(0x393c, (0x3000 + 0xb5c)))));
-    func_ov017_021bdbf0((unsigned char*)(*(void**)(var0 + R(0x3940, (0x3000 + 0xb60)))));
+    ResetWingsAndHaloTask_ov017_021bdbf0((unsigned char*)(*(void**)(var0 + R(0x3940, (0x3000 + 0xb60)))));
     func_ov017_021be0a0((unsigned char*)(*(void**)(var0 + R(0x3944, (0x3000 + 0xb64)))));
     func_ov017_021a9bc4(*(void**)(var0 + R(0x3948, (0x3000 + 0xb68))), 0);
     func_ov017_021beba4((char*)(*(void**)(var0 + R(0x394c, (0x3000 + 0xb6c)))));

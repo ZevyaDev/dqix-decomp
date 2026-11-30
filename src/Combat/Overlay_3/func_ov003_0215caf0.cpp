@@ -20,7 +20,7 @@ struct PacEntry_02020cb8_4;
 struct Struct_0201099c_3;
 struct Struct_0206f7f4;
 
-extern "C" Struct_0206f7f4 *func_0206f504();
+extern "C" Struct_0206f7f4 *GetFacilityTags_0206f504();
 extern "C" short func_0206f7f4(Struct_0206f7f4 *, int);
 extern "C" char *strcpy(char *arg0, const char *arg1);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov003_0215caf0(char *arg0) {
     if (var1 == 0) {
 #if defined(jpn)
         S32(0x3b4) = (int) ((SafeAllocator *) (arg0 + 0x3c))->Allocate(0x10);
-        int var2    = (short) (func_0206f7f4(func_0206f504(), 0) - 1);
+        int var2    = (short) (func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1);
         if (var2 < 0) {
             var2 = 0;
         }
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov003_0215caf0(char *arg0) {
         ((int *) S32(0x3b4))[3] = var0->QueueLoadFile(data_ov003_0217e73c, 0);
 #else
         S32(0x3b4) = (int) ((SafeAllocator *) (arg0 + 0x3c))->Allocate(0xc);
-        int var4    = (short) (func_0206f7f4(func_0206f504(), 0) - 1);
+        int var4    = (short) (func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1);
         if (var4 < 0) {
             var4 = 0;
         }

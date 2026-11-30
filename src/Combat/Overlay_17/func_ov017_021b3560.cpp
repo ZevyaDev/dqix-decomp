@@ -13,7 +13,7 @@ extern "C" void func_02083508(struct Struct_02082828_2* arg0);
 extern "C" int func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4);
 
 extern "C" {
-    void func_02072afc(int arg0, int* arg1, short* arg2);
+    void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
     void SetEquippedItem_02052d7c(void* gameObject, int slot, int itemId);
 }
 
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov017_021b3560(struct Struct_ov017_021b3560* arg0) {
 
     int var4[11];
     short var5[12];
-    func_02072afc(arg0->unknown_8_, var4, var5);
+    GetPartyMemberModelParts_02072afc(arg0->unknown_8_, var4, var5);
 
     int var6, var7;
     ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(arg0->unknown_10_), (void**)(&var6), (unsigned int*)(&var7));

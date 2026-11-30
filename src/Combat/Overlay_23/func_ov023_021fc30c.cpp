@@ -10,7 +10,7 @@ struct Struct_020534ac_2;
 struct Struct_020534ac;
 
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
-extern "C" ARM void func_ov023_021e133c(void* arg0, void* arg1, int arg2, int arg3, int arg4, short arg5);
+extern "C" ARM void LoadItemSortList_ov023_021e133c(void* sortList, void* allocator, int scriptData, int scriptSize, int idFilter, short idFilterCount);
 
 struct Struct_ov023_021fc30c {
     char unknown_0_[0x8];
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov023_021fc30c(struct Struct_ov023_021fc30c* arg0, void*
                 SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);
                 return 2;
             }
-            func_ov023_021e133c((char*)arg0 + 0x20, (char*)var5 + 4, var3, var4, 0, 0);
+            LoadItemSortList_ov023_021e133c((char*)arg0 + 0x20, (char*)var5 + 4, var3, var4, 0, 0);
         }
         ((BackgroundLoader*)(var1))->RemoveTask((int)(var2));
         SetMenuLoadTaskId_ov023_021f6bb0(var0, -1);

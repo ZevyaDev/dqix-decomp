@@ -7,7 +7,7 @@ typedef char* Type_02001bdc;
 #define va_arg(ap, type) (*(type*)(((ap) += __va_align(sizeof(type))) - __va_align(sizeof(type))))
 #define va_end(ap) ((void)0)
 
-extern "C" int func_020d41e8();
+extern "C" int CheckWirelessDriverStarted_020d41e8();
 
 struct Struct_020d424c
 {
@@ -31,7 +31,7 @@ extern Struct_021142e0_3 gWirelessIPC_021142e0;
 // USA: CheckWirelessState_020d424c
 extern "C" ARM int CheckWirelessState_020d424c(int stateCount, ...)
 {
-    int result = func_020d41e8();
+    int result = CheckWirelessDriverStarted_020d41e8();
     unsigned short state;
     Type_02001bdc allowedStates;
     if (result != 0)

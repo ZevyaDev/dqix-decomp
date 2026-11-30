@@ -85,7 +85,7 @@ struct Struct_ov023_021f8e1c_2 {
 struct Struct_ov011_02184a00;
 struct Menu_ov011_02184bd8;
 struct Menu_ov011_02184bcc;
-struct Struct_ov004_02153978;
+struct MenuObject_ov004_02153978;
 struct Struct_02047a5c;
 struct Struct_02047a3c;
 struct SoundEffectManager_02108760;
@@ -95,7 +95,7 @@ extern "C" int ReadBrightnessRegister_020c39c8(volatile unsigned short* reg);
 extern "C" void* GetMenuObjectSprite_ov023_021f7318(void* object);
 extern "C" unsigned short func_ov023_021f8c50(unsigned char* arg0);
 extern "C" unsigned short func_ov023_021f8c60(unsigned char* arg0);
-extern "C" unsigned int func_ov023_021f6f08(struct Struct_ov004_02153978* arg0);
+extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(struct MenuObject_ov004_02153978* object);
 extern "C" int IsMenuGridRefreshPending_ov011_02184bd8(struct Menu_ov011_02184bd8* menu);
 extern "C" void ClearMenuGridRefreshPending_ov011_02184bcc(struct Menu_ov011_02184bcc* menu);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -363,7 +363,7 @@ extern "C" ARM void func_ov023_021f8e1c(Struct_ov023_021f8e1c_2* arg0, void* arg
                     if (var32 != 0 && func_ov023_021f6f10(var32) == 8 && var32->inline_ov023_021f8e1c_34() == 0) {
                         void* var36 = func_ov023_021f9cb8(arg0, arg1, var32);
                         if (var36 != 0) {
-                            func_ov023_021f88b8(var36, arg1, (unsigned short)func_ov023_021f6f08((struct Struct_ov004_02153978*)var32));
+                            func_ov023_021f88b8(var36, arg1, (unsigned short)GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)var32));
                         }
                     } else if (var0 == arg0->unknown_28_ && var6 == arg0->unknown_2a_) {
                         var5 = 1;

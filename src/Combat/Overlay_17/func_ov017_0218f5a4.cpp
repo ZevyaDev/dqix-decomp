@@ -22,7 +22,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
-extern "C" void func_02072afc(int arg0, int* arg1, short* arg2);
+extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
 extern "C" void* GetPartyMemberModelLoadTask_ov017_021a4658(void* gameResources, int memberIndex);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -56,7 +56,7 @@ extern "C" ARM int QueuePartyMemberModelLoad_ov017_0218f5a4(char* gameResources,
             if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)partyMemberBase) == 0) {
                 int partObjectIndices[0xb];
                 short partModelIds[0xb];
-                func_02072afc(memberIndex, partObjectIndices, partModelIds);
+                GetPartyMemberModelParts_02072afc(memberIndex, partObjectIndices, partModelIds);
                 int hasChangedPart = 0;
                 int i;
                 for (i = 0; i < 0xb; i++) {

@@ -67,7 +67,7 @@ extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenu
 extern "C" void func_ov005_02156658(Struct_ov005_02153954* arg0, int arg1, int arg2);
 extern "C" void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2);
 extern "C" void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, int arg2);
-extern "C" void func_ov005_021579ec(Struct_ov005_02153954* arg0, unsigned int arg1, unsigned char arg2);
+extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" void func_ov005_02156e1c(Struct_ov005_02153954* arg0, int arg1, int arg2);
 extern "C" void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, int arg2);
 
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov005_021562b8(Struct_ov005_02153954* arg0) {
         if (var0 > 0x83 && var1 > 0x15 && var1 < 0x2e) {
             SetEquipMenuMode_ov005_0215792c(arg0, 3);
             arg0->unknown_3dbb_ = arg0->unknown_3dbc_;
-            func_ov005_021579ec(arg0, arg0->unknown_3db8_, 0);
+            PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, 0);
         }
         if (arg0->unknown_3d78_ < 0)
             return;

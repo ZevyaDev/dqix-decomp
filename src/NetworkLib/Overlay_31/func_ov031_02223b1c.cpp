@@ -9,7 +9,7 @@ namespace DuplicatePool {
 extern void* data_ov031_02250bf8;
 #endif
 
-extern "C" int func_ov031_0223e2e0(int arg0, void* arg1);
+extern "C" int RemoveTask_ov031_0223e2e0(int listIndex, void* task);
 extern "C" int func_ov031_0223da58(void* arg0);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov031_02223b1c(void) {
 		return;
 	}
 	void* var0 = *(void**)((char*)data_ov031_02250bf8 + 4);
-	func_ov031_0223e2e0(0, var0);
+	RemoveTask_ov031_0223e2e0(0, var0);
 	func_ov031_0223da58(*(void**)data_ov031_02250bf8);
 #if defined(jpn)
 	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::data_ov031_02250bf8);

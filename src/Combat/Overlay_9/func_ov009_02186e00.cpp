@@ -13,7 +13,7 @@ extern "C" void func_ov009_02188e70(Struct_ov009_021842a0*, int);
 extern "C" int func_ov009_02185c58(void*);
 extern "C" int func_ov009_02188ee8(Struct_ov009_021842a0*);
 extern "C" void func_ov009_0218ad0c(void*);
-extern "C" void func_ov009_021867bc(unsigned char*, int);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern char data_ov009_0218bc59[];
 extern const char gStringFormat_020ef078[];
@@ -48,11 +48,11 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0* arg0)
         if (var2 == -2) {
             func_ov009_0218ad0c(arg0);
         } else if (var2 == -3) {
-            func_ov009_021867bc((unsigned char*)arg0, 7);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 7);
         } else if (var2 >= 101 && var2 <= 108) {
             var2 -= 100;
             if (var2 <= arg0->unknown_da0_[arg0->unknown_da3_] && var2 != arg0->unknown_c58_)
-                func_ov009_021867bc((unsigned char*)arg0, (unsigned char)var2);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var2);
         }
         if (arg0->unknown_d9c_ & 0x400000) {
             arg0->unknown_d9c_ |= 0x2000;
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0* arg0)
                 arg0->unknown_d9c_ |= 0x1000000;
             Struct_ov005_0215840c_2* var3 = (Struct_ov005_0215840c_2*)arg0->unknown_d88_;
             sprintf(var3->unknown_3c_, gStringFormat_020ef078, arg0->unknown_d74_[arg0->unknown_da3_]);
-            func_ov009_021867bc((unsigned char*)arg0, 9);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 9);
         }
     } else if (arg0->unknown_c59_ == 2) {
         if (g_keyManager.TestKeysPressed(0x401) || g_touchInput.pressed_ != 0) {
@@ -145,7 +145,7 @@ extern "C" Struct_ov009_02186e00* FindFontGlyph_0204254c(int text, int font);
 extern "C" int func_ov003_0215f000(Struct_ov003_0215f4e4* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(void* arg0);
 extern "C" void func_ov009_02189a4c(void* arg0);
-extern "C" void func_ov009_021855dc(unsigned char* arg0, int arg1);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void func_ov023_021d9e60(char* arg0);
 extern "C" Struct_ov003_0215f4e4_2* func_ov003_0215f4a4(Struct_ov003_0215f4e4* arg0, int arg1);
@@ -235,7 +235,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
         }
         else if (var5 == -3)
         {
-            func_ov009_021855dc((unsigned char*)arg0, 7);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 7);
             return;
         }
         else if (var5 >= 101 && var5 <= 108)
@@ -243,7 +243,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
             var5 -= 100;
             if (var5 <= arg0->unknown_da0_[arg0->unknown_da3_] && var5 != arg0->unknown_c58_)
             {
-                func_ov009_021855dc((unsigned char*)arg0, (unsigned char)var5);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var5);
                 return;
             }
         }
@@ -256,7 +256,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
             break;
         case 9:
             if (!g_keyManager.TestKeysPressed(1) && g_touchInput.pressed_ == 0)
-                func_ov009_021855dc((unsigned char*)arg0, 7);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 7);
             else
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             arg0->unknown_d9c_ |= 0x8100;
@@ -347,7 +347,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
             func_ov003_0215f4e4(arg0->unknown_c0_, 6);
             arg0->unknown_d9c_ |= 0x1000000;
             sprintf(arg0->unknown_d88_->unknown_3c_, gStringFormat_020ef078, arg0->unknown_db0_[arg0->unknown_da3_]);
-            func_ov009_021855dc((unsigned char*)arg0, 9);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 9);
         }
     }
     else if (arg0->unknown_c59_ == 3)

@@ -27,14 +27,14 @@ extern "C" void ClearSleep_02088390(void*);
 extern "C" int IsConfused_ov024_021de25c(Struct_ov024_021de124*);
 extern "C" void ClearConfusion_020883fc(void*);
 extern "C" int IsParalysed_ov024_021da9b0(Struct_ov024_021da670_7*);
-extern "C" void func_020882dc(void*);
+extern "C" void ClearParalysis_020882dc(void*);
 extern "C" int func_ov024_021da9c8(Struct_ov024_021da670_8*);
 extern "C" void func_020884f8(unsigned char*);
 extern "C" int IsPoisoned_020885b4(Struct_020885b4*);
 extern "C" void ClearPoison_02088644(Struct_02088644*);
 extern "C" int IsEnvenomated_02088514(Struct_02088514*);
 extern "C" void ClearEnvenomation_02088598(unsigned char*);
-extern "C" int func_ov024_021df6ec(Struct_ov024_021df454_2*);
+extern "C" int IsDazzled_ov024_021df6ec(Struct_ov024_021df454_2*);
 extern "C" void ClearDazzle_02088874(unsigned char*);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 extern "C" void func_020888c4(unsigned char*);
@@ -65,7 +65,7 @@ extern "C" ARM int func_ov024_021eae14(Struct_ov017_021d82e0* arg0, int arg1) {
         ClearConfusion_020883fc(var0->currentStats_); var1++; var2 = 1;
     }
     if (IsParalysed_ov024_021da9b0((Struct_ov024_021da670_7*)var0)) {
-        func_020882dc(var0->currentStats_); var1++; var2 = 1;
+        ClearParalysis_020882dc(var0->currentStats_); var1++; var2 = 1;
     }
     if (func_ov024_021da9c8((Struct_ov024_021da670_8*)var0)) {
         func_020884f8((unsigned char*)var0->currentStats_); var1++; var2 = 1;
@@ -76,7 +76,7 @@ extern "C" ARM int func_ov024_021eae14(Struct_ov017_021d82e0* arg0, int arg1) {
     if (IsEnvenomated_02088514((Struct_02088514*)var0->currentStats_)) {
         ClearEnvenomation_02088598((unsigned char*)var0->currentStats_); var1++;
     }
-    if (func_ov024_021df6ec((Struct_ov024_021df454_2*)var0)) {
+    if (IsDazzled_ov024_021df6ec((Struct_ov024_021df454_2*)var0)) {
         ClearDazzle_02088874((unsigned char*)var0->currentStats_); var1++;
     }
     if (IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)var0)) {

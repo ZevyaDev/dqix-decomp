@@ -62,7 +62,7 @@ struct Struct_02000c9c_8;
 
 extern "C" void WriteBrightnessRegister_020c39a0(short*, int);
 extern "C" void ClearSoundHandle_020bc078(int*);
-extern "C" void func_0203aa44(void*);
+extern "C" void RestoreInitialSoundHeapState_0203aa44(void*);
 extern "C" int LoadSequence_0203aaf8(void*, void*, int*);
 extern "C" void func_ov016_0218be1c();
 extern "C" void HandleVBlankInterrupt_02012bd8();
@@ -211,7 +211,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     ClearSoundHandle_020bc078(&data_ov016_0219d0cc);
     if (data_ov016_0219d0c0.unknown_34_->unknown_10_ == 0)
     {
-        func_0203aa44(&gMusicManager_02109bf4);
+        RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);
         LoadSequence_0203aaf8(&gMusicManager_02109bf4, (void*)(int)data_ov016_0219d0c0.unknown_34_->unknown_12_, NULL);
     }
     SetInterruptHandler(1, (const void*)func_ov016_0218be1c);

@@ -3,7 +3,7 @@
 #include "std_library_functions.h"
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, int length, int isAsync);
-extern "C" int func_01ff85b8(void* arg0, int arg1);
+extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
 
 struct Struct_020a94f8 {
     unsigned char unknown_0_[4];
@@ -26,7 +26,7 @@ extern "C" ARM int func_020a94f8(struct Struct_020a94f8_2* arg0, int arg1) {
         var1->unknown_5cc8_ = arg1 ? 3 : 2;
         return 0;
     }
-    if (func_01ff85b8(&arg0->unknown_4_, sizeof(arg0->unknown_4_)) != arg0->unknown_0_) {
+    if (ComputeCRC32_01ff85b8(&arg0->unknown_4_, sizeof(arg0->unknown_4_)) != arg0->unknown_0_) {
         var1->unknown_5cc8_ = arg1 ? 3 : 2;
         return 0;
     }

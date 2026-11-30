@@ -71,7 +71,7 @@ extern "C" int func_0201b5b0(int arg0);
 extern "C" void func_02027974(void *arg0, const unsigned char* arg1, int arg2);
 extern "C" void func_0203b8bc(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
                               unsigned short arg8);
-extern "C" void func_0203b718(void *arg0, int arg1, int arg2, int arg3);
+extern "C" void FillBGScreenBuffer_0203b718(void *bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void func_0203bcb8(Struct_02020fc4_3 *arg0, int arg1, int arg2);
 extern "C" void func_0202441c(Struct_0202441c *arg0);
@@ -167,14 +167,14 @@ extern "C" ARM void func_02024518(Struct_02024518_4 *arg0) {
             func_02027974(arg0, var26->floorMap_.pMapAdjacencyData, arg0->unknown_6c_);
         }
         arg0->unknown_55c_ = 0;
-        func_0203b718(var4, 1, 0, arg0->unknown_74_);
+        FillBGScreenBuffer_0203b718(var4, 1, 0, arg0->unknown_74_);
         int var27        = arg0->unknown_18_ - var16;
         int var28        = arg0->unknown_1c_ - var17 + 16;
         void *var29  = GetBGVRAMManager_0203b628();
         func_0203b8bc(var29, 1, 0, var27 + 32, var28, arg0->unknown_6c_, 32, 32, arg0->unknown_70_);
     } else {
         arg0->unknown_55c_ = 0;
-        func_0203b718(var4, 1, 0, arg0->unknown_74_);
+        FillBGScreenBuffer_0203b718(var4, 1, 0, arg0->unknown_74_);
         for (int var30 = 0; var30 < arg0->unknown_30_; var30++) {
             Struct_02024518_3 *var31 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var30].unknown_4_);
             if (var31) {

@@ -2,14 +2,14 @@
 #include "Graphics/itcm/VRAMStaging.h"
 #include "NitroSDK/Cache.h"
 
-struct Struct_02040468;
+struct NPCSpriteCache_02040468;
 struct Struct_0203f430_5 {
     char unknown_0_[0x1c];
     int unknown_1c_;
     void* unknown_20_;
     int unknown_24_;
 };
-extern "C" struct Struct_0203f430_5* func_02040468(struct Struct_02040468* arg0, int arg1);
+extern "C" struct Struct_0203f430_5* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 
 struct Struct_0203f430_2 {
     char unknown_0_[0x10];
@@ -39,7 +39,7 @@ int StageMemoryToVRAM(VRAMSubregion subregion, const void* data, unsigned int of
     unsigned int length, bool highPriority, bool allocateStagingSpace);
 
 struct Struct_0203f430 {
-    struct Struct_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* unknown_0_;
     char unknown_4_[0x28 - 4];
     short unknown_28_;
     char unknown_2a_[0x30 - 0x2a];
@@ -56,7 +56,7 @@ struct Struct_0203f430 {
 
 // USA: func_0203f430
 extern "C" ARM void func_0203f430(struct Struct_0203f430* arg0) {
-    struct Struct_0203f430_5* var0 = func_02040468(arg0->unknown_0_, arg0->unknown_28_);
+    struct Struct_0203f430_5* var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (var0 == 0) return;
 
     struct Struct_0203f430_2* var1 = (struct Struct_0203f430_2*)func_0203f1c8((unsigned char*)var0 + 0x10, arg0->unknown_30_);

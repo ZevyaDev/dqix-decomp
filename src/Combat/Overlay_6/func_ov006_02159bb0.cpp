@@ -12,7 +12,7 @@ struct Struct_ov006_02157a60 {
     char unknown_100_[0x4c];
 };
 
-extern "C" short func_ov023_021e29d0(void* arg0);
+extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 
 // USA: func_ov006_02159bb0
 extern "C" ARM unsigned char func_ov006_02159bb0(Struct_ov006_02157a60* arg0) {
@@ -20,7 +20,7 @@ extern "C" ARM unsigned char func_ov006_02159bb0(Struct_ov006_02157a60* arg0) {
     int var1 = 0;
     int var2 = 0;
     int var3 = 0;
-    short var4 = func_ov023_021e29d0(arg0->unknown_100_);
+    short var4 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
     if (var4 >= 0) {
         if (var4 == 0x41)
             var0 = 1;

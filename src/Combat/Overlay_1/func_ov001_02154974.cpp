@@ -52,7 +52,7 @@ struct Struct_ov001_02154974_4* GetNPCManager_0203cf4c(void);
 void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 struct Struct_ov001_02154974_5* FindNPCById_0203df78(void* npcManager, int id);
 int* GetNPCByIndex_0203dce4(void* npcManager, int index);
-int func_02040404(void* arg0, const char* arg1);
+int FindNPCSpriteSlotByName_02040404(void* spriteCache, const char* name);
 void func_0204039c(void* arg0, int arg1);
 void func_02040504(int* arg0);
 void SetNPCByIndex_0203dd10(void* npcManager, int index, int npc);
@@ -130,7 +130,7 @@ extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
             if (var13 != 0) {
                 void* var14 = func_0203d004(var1);
                 func_0204039c(
-                    var14, func_02040404(var14, var4->unknown_11_));
+                    var14, FindNPCSpriteSlotByName_02040404(var14, var4->unknown_11_));
                 func_02040504(var13);
                 SetNPCByIndex_0203dd10(var1, var4->unknown_2_, var6);
             }

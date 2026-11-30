@@ -2,7 +2,7 @@
 
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void* func_02058658(void* arg0, int arg1);
-extern "C" void* func_ov025_021e8cf0(char* arg0, int arg1);
+extern "C" void* GetEffectObjectSlot_ov025_021e8cf0(char* bactResources, int slotIndex);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern int data_ov025_021ef988;
 
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov025_021e5014(struct Struct_ov025_021e5014* arg0, int a
 #else
  enum {Enum_ov025_021e5014_12=0xc};
 #endif
-    void* var0 = func_ov025_021e8cf0(*(char**)((char*)&data_ov025_021ef988 + Enum_ov025_021e5014_12), arg0->unknown_9_);
+    void* var0 = GetEffectObjectSlot_ov025_021e8cf0(*(char**)((char*)&data_ov025_021ef988 + Enum_ov025_021e5014_12), arg0->unknown_9_);
     if (!var0) {
         return 1;
     }

@@ -5,7 +5,7 @@ extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 extern "C" int GetWirelessChannelMask_020d4aa8(void);
 extern "C" unsigned short func_020d4be8(void);
 
-struct Struct_02101680 {
+struct WirelessSearchSettings_02101680 {
     int unknown_0_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
@@ -14,10 +14,10 @@ struct Struct_02101680 {
     unsigned short unknown_10_;
     unsigned short unknown_12_;
 };
-extern "C" int func_020d5340(int arg0, struct Struct_02101680* arg1);
+extern "C" int StartWirelessSearch_020d5340(int callback, struct WirelessSearchSettings_02101680* searchSettings);
 
 extern unsigned char gLocalWirelessLink_021015a0[0xc];
-extern struct Struct_02101680 data_02101680;
+extern struct WirelessSearchSettings_02101680 data_02101680;
 extern int data_02101b80;
 extern unsigned char data_02101694[0x20];
 extern "C" void func_0202cefc(void);
@@ -62,7 +62,7 @@ extern "C" ARM int func_0202cddc(void) {
     data_02101680.unknown_12_ = 0;
     VectorizedMemset(data_02101694, 0xff, 0x20);
 
-    int var8 = func_020d5340((int)func_0202cefc, &data_02101680);
+    int var8 = StartWirelessSearch_020d5340((int)func_0202cefc, &data_02101680);
     if (var8 == 2) return 1;
     SetLocalWirelessLinkError_0202c848(var8);
     return 0;

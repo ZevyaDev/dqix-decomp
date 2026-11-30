@@ -16,7 +16,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" GameObject* func_ov000_02162d88(void* arg0, unsigned short arg1);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" void func_02048588(unsigned char* arg0, unsigned char* arg1);
-extern "C" void func_ov000_021677fc(void* arg0);
+extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 
 // USA: func_ov025_021e7ec0
 extern "C" ARM int func_ov025_021e7ec0(struct Struct_ov025_021e7ec0* arg0, int arg1, int arg2, void* arg3) {
@@ -39,6 +39,6 @@ extern "C" ARM int func_ov025_021e7ec0(struct Struct_ov025_021e7ec0* arg0, int a
             StageTexFilePaletteData(var5, true);
         }
     }
-    func_ov000_021677fc(var3);
+    ArrangeEnemyLineup_ov000_021677fc(var3);
     return 1;
 }

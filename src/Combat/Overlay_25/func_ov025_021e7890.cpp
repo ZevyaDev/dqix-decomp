@@ -79,7 +79,7 @@ extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index)
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int func_ov025_021e771c(short* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov000_02161c0c(void* arg0, int arg1);
-extern "C" void func_ov000_021677fc(void* arg0);
+extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" void func_ov000_02167e6c(unsigned char*);
 struct Vector3i;
 
@@ -152,7 +152,7 @@ extern "C" ARM int func_ov025_021e7890(int arg0, Struct_ov025_021e7890_2* arg1) 
         short var19 = (short)(var3 + 0xc0);
         if (var8->unknown_20_ != var19) ClearGameObjectByIndex_0200fd48(var6, var19);
     }
-    func_ov000_021677fc(var7);
+    ArrangeEnemyLineup_ov000_021677fc(var7);
     func_ov000_02167e6c((unsigned char*)var7);
     Struct_ov025_021e7890* var20 = (Struct_ov025_021e7890*)var6->GetCombatantByIndex(var8->unknown_20_);
     if (var20 != 0) {

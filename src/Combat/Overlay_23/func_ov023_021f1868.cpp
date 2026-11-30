@@ -208,7 +208,7 @@ extern "C" void func_ov023_021f2348(void* arg0, int arg1);
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 void SetMainBrightness(GameResources* resources, int brightness, int duration);
 int IsBrightnessTransitionActive(GameResources* resources);
-extern "C" void func_ov023_021eefac(Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
@@ -222,7 +222,7 @@ void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int arg2
 #else
 void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int arg2, int arg3);
 #endif
-int func_ov023_021f4fc8();
+int IsMessageDismissed_ov023_021f4fc8();
 int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds, int idCount);
 void func_ov023_021f229c(Struct_ov023_021f1868_5* arg0, void* arg1);
 void InitAccoladeDisplay_ov023_021eb138(Struct_ov023_021f1868_6* display, int kind);
@@ -312,7 +312,7 @@ extern "C" ARM int func_ov023_021f1868(Struct_ov023_021f1868_9* arg0)
             if (arg0->unknown_57b4_->unknown_68_ > 0)
                 var0->unknown_17fb_ = 0;
         }
-        if (func_ov023_021f4fc8())
+        if (IsMessageDismissed_ov023_021f4fc8())
         {
             if (var20->unknown_e2_ <= var20->unknown_e3_)
                 var20->unknown_0_++;
@@ -490,7 +490,7 @@ extern "C" ARM int func_ov023_021f1868(Struct_ov023_021f1868_9* arg0)
             if (arg0->unknown_55c4_->unknown_68_ > 0)
                 var21->unknown_19ca_ = 0;
         }
-        if (func_ov023_021f4fc8())
+        if (IsMessageDismissed_ov023_021f4fc8())
         {
             if (var20->unknown_e2_ <= var20->unknown_e3_)
                 var20->unknown_0_++;
@@ -610,7 +610,7 @@ extern "C" ARM int func_ov023_021f1868(Struct_ov023_021f1868_9* arg0)
     {
         if (!IsBrightnessTransitionActive(GetResources_0200fb8c((int*)var19)))
         {
-            func_ov023_021eefac((Struct_ov023_021eeaac_2*)var20);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var20);
             return 7;
         }
     }

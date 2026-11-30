@@ -89,7 +89,7 @@ struct Struct_ov031_0220871c_2 {
     long unknown_82c_;
 };
 extern "C" void func_ov031_0220b8a0(unsigned int*);
-extern "C" void func_ov031_0220b8f4(void*, const void*, unsigned int);
+extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
 extern "C" void func_ov031_0220b9ac(void*, void*);
 extern "C" void func_ov031_0220afe0(void*);
 extern "C" void func_ov031_0220b028(void*, const void*, unsigned int);
@@ -129,12 +129,12 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
             var2 = 0;
             var0 = var1 + 1;
             if (var0 > 0) do {
-                func_ov031_0220b8f4(var10, &var8, 1);
+                UpdateSHA1Hash_ov031_0220b8f4(var10, &var8, 1);
                 var2++;
             } while (var2 < var0);
-            func_ov031_0220b8f4(var10, arg0->unknown_0_, 48);
-            func_ov031_0220b8f4(var10, arg0->unknown_54_, 32);
-            func_ov031_0220b8f4(var10, arg0->unknown_34_, 32);
+            UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_0_, 48);
+            UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_54_, 32);
+            UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_34_, 32);
             func_ov031_0220b9ac(var10, var9);
             Struct_ov031_02208f50_2* var11 = &arg0->unknown_3fc_;
             func_ov031_0220afe0(var11);

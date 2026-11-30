@@ -14,7 +14,7 @@ struct Struct_ov031_022058f0 {
     signed char unknown_72_;
     signed char unknown_73_;
 };
-extern "C" int func_ov031_02207180(void*);
+extern "C" int IsSocketInvalid_ov031_02207180(void*);
 extern "C" int func_ov031_02205a38(Struct_ov031_022058f0*, int, int, int, int, int, int);
 
 enum { Enum_ov031_022058f0_1 = 1 };
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov031_022058f0(Struct_ov031_022058f0* arg0, int arg1, in
     int var4;
     int var5;
 
-    if (func_ov031_02207180(arg0)) return -28;
+    if (IsSocketInvalid_ov031_02207180(arg0)) return -28;
     if ((arg5 & 4) || arg0->unknown_72_ == 0) {
         if (arg0->unknown_73_ == 4) return -28;
         var1 = 0;

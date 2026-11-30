@@ -207,8 +207,8 @@ struct NPC_0203e0a0;
 extern "C" void * GetNPCPlacement_02040538(NPC_0203e0a0*);
 extern "C" void GetCurrentDate_020cf0fc(int date);
 extern "C" int GetAlchemyRecipeStates_020ac2d4(int arg0, void *recipeIds, void *states, int count);
-extern "C" void func_020ac104(void *arg0, void *arg1, int arg2);
-extern "C" void * func_ov017_021bdbf0(unsigned char*);
+extern "C" void SetAlchemyRecipeStates_020ac104(void *scratchBuffer, void *states, int count);
+extern "C" void * ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void * func_ov017_021beba4(char*);
 struct Zone3D_02019508_3;
 extern "C" void * FindBMDJEntry_02019508(Zone3D_02019508_3*, int, int);
@@ -753,7 +753,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var89 = GetGameResources();
         void *var90 = *(void **)((char *)var89 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var91 = *(void **)((char *)var89 + 0x3000 + REGION_VALUE(0x940, 0xb60));
-        func_ov017_021bdbf0((unsigned char*)var91);
+        ResetWingsAndHaloTask_ov017_021bdbf0((unsigned char*)var91);
         *((unsigned char *)var91 + 0x11) = action->unknown_2_;
         PrependToQueue_020469f8((Queue_020469f8*)var90, (QueueNode_020469f8_2*)var91);
         return 1;
@@ -807,7 +807,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var17.unknown_0_ = action->unknown_2_;
         if (GetAlchemyRecipeStates_020ac2d4(0, &var17.unknown_0_, &var17.unknown_14_.unknown_0_, 1)) {
             var17.unknown_14_.unknown_2_ |= 2;
-            func_020ac104(&g_fileScratchSpace, &var17.unknown_14_.unknown_0_, 1);
+            SetAlchemyRecipeStates_020ac104(&g_fileScratchSpace, &var17.unknown_14_.unknown_0_, 1);
         }
         return 1;
     }

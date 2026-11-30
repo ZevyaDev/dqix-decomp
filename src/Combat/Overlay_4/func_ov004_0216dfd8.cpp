@@ -26,7 +26,7 @@ extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215
 extern char data_ov004_02170708;
 extern char data_ov004_02170720;
 extern char data_ov004_02170739;
-extern char data_ov023_021fe4f0;
+extern char gBackgroundMenuObjectVtable_ov023_021fe4f0;
 
 struct Struct_ov004_0216dfd8 { void* unknown_0_; char unknown_4_[Enum_ov004_0216dfd8_84 - 4]; };
 
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov004_0216dfd8(void* arg0) {
     }
 
     struct Struct_ov004_0216dfd8 var4;
-    var4.unknown_0_ = &data_ov023_021fe4f0;
+    var4.unknown_0_ = &gBackgroundMenuObjectVtable_ov023_021fe4f0;
     memcpy(var3, &var4, sizeof(Struct_ov004_0216dfd8));
 
 #if defined(jpn)

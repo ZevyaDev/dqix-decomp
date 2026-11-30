@@ -74,7 +74,7 @@ struct GrottoTile_02013490 {
     Vector3i position_3c_;
 };
 
-extern "C" BMDJStruct_02013454* func_020196fc(Zone3D* arg0, int arg1);
+extern "C" BMDJStruct_02013454* GetBMDJStructByIndex_020196fc(Zone3D* zone, int index);
 extern "C" void func_02013490(GrottoTile_02013490* arg0);
 extern "C" void func_02013454(BMDJStruct_02013454* arg0);
 extern "C" void func_0201f01c(Struct_02018b34* arg0);

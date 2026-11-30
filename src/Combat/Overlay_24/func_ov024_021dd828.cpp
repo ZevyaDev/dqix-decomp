@@ -5,7 +5,7 @@
 extern "C" int func_020883ac(unsigned char* arg0);
 struct Struct_ov024_021dd828;
 extern "C" int func_ov024_021e9320(struct Struct_ov024_021dd828* arg0, int arg1, int arg2);
-extern "C" int func_ov024_021eb4b0(int arg0, int arg1, int arg2);
+extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void SetConfusion_020883cc(unsigned char* stats);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -32,7 +32,7 @@ extern "C" ARM void* func_ov024_021dd828(struct Struct_ov024_021dd828_4* arg0, i
 	var3.unknown_0_ = 0;
 	var3.unknown_4_ = 0;
 	if (var1) {
-		if (func_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dd828_3*)var0->currentStats_)->unknown_14_, 0x20)) {
+		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dd828_3*)var0->currentStats_)->unknown_14_, 0x20)) {
 			SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var3, 0x2b);
 		}
 		SetConfusion_020883cc((unsigned char*)var0->currentStats_);

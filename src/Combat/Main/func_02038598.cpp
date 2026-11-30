@@ -100,7 +100,7 @@ extern "C" void SetMotionKeepingAnimation_02033b58(Struct_02033b58*, unsigned ch
 extern "C" int func_02033ec8(Struct_02033ec8*);
 extern "C" void func_02038500(Struct_02038500*, int, int, int);
 extern "C" void func_02033e18(void*, int*, short);
-extern "C" int func_ov017_0218d268(void*);
+extern "C" int GetArrowSprites_ov017_0218d268(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
@@ -219,7 +219,7 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         Vector3fix var23, var24;
 
         GameResources* var25 = GetGameResources();
-        Struct_02038598_3* var26 = (Struct_02038598_3*)func_ov017_0218d268(var25);
+        Struct_02038598_3* var26 = (Struct_02038598_3*)GetArrowSprites_ov017_0218d268(var25);
 
         var5 = 0;
         if (g_keyManager.IsDownHeld()) {

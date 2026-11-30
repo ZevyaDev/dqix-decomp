@@ -35,7 +35,7 @@ extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void func_020939dc(void* arg0);
 extern "C" void QueueNotice_02094030(int*, short, short, signed char);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
-extern "C" int func_0202bd34(LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" void func_ov017_02195748(unsigned char* arg0);
 extern "C" void func_ov017_02192594(unsigned char* arg0);
@@ -75,7 +75,7 @@ extern "C" ARM unsigned char func_ov017_021af2f8(Struct_ov017_021af2f8* arg0) {
             if (var5 == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1)) {
                 continue;
             }
-            if (func_0202bd34(var1, var5) == 0) {
+            if (IsLocalWirelessPlayerConnected_0202bd34(var1, var5) == 0) {
                 continue;
             }
             Struct_0202b2f0_2* var6 = GetLocalWirelessPlayerRecord_0202c178(var1, var5);

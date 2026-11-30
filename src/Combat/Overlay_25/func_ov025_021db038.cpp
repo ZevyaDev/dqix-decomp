@@ -103,7 +103,7 @@ extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
 extern "C" void func_ov000_0216fd0c(Struct_ov000_0216fd0c*);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void func_ov000_0216fd38(Struct_ov000_0216fd38*);
-extern "C" int func_ov025_021e8a54(char*);
+extern "C" int GetCurrentAllocator_ov025_021e8a54(char*);
 extern "C" void func_ov000_0216fd80(Struct_ov000_0216fd80*, int);
 extern "C" char* func_ov000_0216fcfc(void*, int);
 #if !defined(jpn)
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
         if (!var13->unknown_a0_) {
             func_ov000_0216fd38((Struct_ov000_0216fd38*)var13);
             if (!var13->unknown_a0_) return;
-            func_ov000_0216fd80((Struct_ov000_0216fd80*)var13, func_ov025_021e8a54(arg0->unknown_2a8_));
+            func_ov000_0216fd80((Struct_ov000_0216fd80*)var13, GetCurrentAllocator_ov025_021e8a54(arg0->unknown_2a8_));
             var11 = GetPartyMemberBaseByIndex_0200ff1c(var9, 0);
             var10 = 0;
             if (func_ov000_0215fc60((char*)var1) == 1) var10 = func_ov000_0216fcfc(var13, 0x1ee);

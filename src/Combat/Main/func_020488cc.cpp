@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_020488cc
-extern "C" ARM void func_020488cc(unsigned char* arg0, int arg1) {
-    arg0[0x180] = arg1 != 0;
-    if (arg1) {
-        arg0[0x17f] = 0;
+// USA: SetEnemyRageSubsided_020488cc
+extern "C" ARM void SetEnemyRageSubsided_020488cc(unsigned char* enemy, int hasRageSubsided) {
+    enemy[0x180] = hasRageSubsided != 0;
+    if (hasRageSubsided) {
+        enemy[0x17f] = 0;
     }
 }

@@ -79,7 +79,7 @@ extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 extern "C" void func_ov017_021b2bf4(Struct_0206f81c_3* arg0, unsigned int arg1);
 extern "C" void func_ov017_021b2c0c(Struct_0206f81c_4* arg0, unsigned int arg1);
-extern "C" void func_ov017_021b2bdc(Struct_0206f81c_5* arg0, unsigned int arg1);
+extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" void func_02072928(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3, void* arg4, unsigned char arg5);
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov017_0219bfb4(int arg0, unsigned short arg1) {
         SetMenuTaskSetupFunction_ov017_021b2bd0(var20, (int)func_ov004_021689d8, OVERLAY_ID(4));
         func_ov017_021b2bf4((Struct_0206f81c_3*)var20, 1);
         func_ov017_021b2c0c((Struct_0206f81c_4*)var20, 1);
-        func_ov017_021b2bdc((Struct_0206f81c_5*)var20, 0);
+        SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)var20, 0);
         AppendToQueue_020469b4(var8, (QueueNode_0201bdac*)var20);
         return;
     }

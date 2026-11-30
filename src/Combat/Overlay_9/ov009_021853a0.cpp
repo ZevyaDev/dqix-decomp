@@ -762,9 +762,9 @@ extern "C" void func_ov023_021d99a4(void* arg0);
 extern "C" void func_ov023_021d9c7c(void* arg0);
 extern "C" void func_ov023_021d9da4(void* arg0);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
-extern "C" void func_ov009_021855dc(unsigned char* arg0, int arg1);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void func_020e0484(void* arg0, SafeAllocator* arg1, const char* arg2, const void* arg3, int arg4, int arg5);
-extern "C" void func_ov009_021867bc(unsigned char* arg0, int arg1);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void func_ov009_02188c2c(Struct_ov009_021842a0* arg0);
 extern "C" void func_ov009_02188d9c(void *arg0);
 extern "C" void func_ov009_02188e70(Struct_ov009_021842a0* arg0, int arg1);
@@ -803,8 +803,8 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, in
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" void WriteBrightnessRegister_020c39a0(short* arg0, int arg1);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
-extern "C" Vector3i func_ov023_021e613c(void* arg0);
-extern "C" void func_ov023_021e6088(void*, Struct_ov009_02188454*);
+extern "C" Vector3i GetCharacterModelRotation_ov023_021e613c(void* rotation);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void*, Struct_ov009_02188454*);
 extern "C" int func_020d2ff0(const char*);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_ov023_021e540c(void* arg0);
@@ -1499,17 +1499,17 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_02184e58_2* arg0)
     DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | 0x1700;
 }
 
-extern "C" ARM void func_ov009_021867bc(unsigned char* arg0, int arg1) {
-    Struct_ov009_021842a0_5* var0 = (Struct_ov009_021842a0_5*)arg0;
-    signed char var1 = (signed char)arg1;
-    var0->unknown_c58_ = var1;
-    var0->unknown_c59_ = 0;
-    int var2 = var0->unknown_da3_;
-    if (var0->unknown_da0_[var2] < arg1)
-        var0->unknown_da0_[var2] = var1;
-    var0->unknown_d9c_ |= 0x1100;
-    if (arg1 != 9 && arg1 != 11 && arg1 != 12)
-        var0->unknown_d9c_ |= 0x80;
+extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step) {
+    Struct_ov009_021842a0_5* companionCreationMenu = (Struct_ov009_021842a0_5*)menu;
+    signed char stepByte = (signed char)step;
+    companionCreationMenu->unknown_c58_ = stepByte;
+    companionCreationMenu->unknown_c59_ = 0;
+    int gender = companionCreationMenu->unknown_da3_;
+    if (companionCreationMenu->unknown_da0_[gender] < step)
+        companionCreationMenu->unknown_da0_[gender] = stepByte;
+    companionCreationMenu->unknown_d9c_ |= 0x1100;
+    if (step != 9 && step != 11 && step != 12)
+        companionCreationMenu->unknown_d9c_ |= 0x80;
 }
 
 extern "C" ARM void func_ov009_02185634(Struct_ov009_021842a0_6* arg0)
@@ -1860,7 +1860,7 @@ extern "C" ARM void func_ov009_02185634(Struct_ov009_021842a0_6* arg0)
         arg0->unknown_f8_ = &arg0->unknown_0_[7];
         arg0->unknown_ee_ = 1;
         func_ov009_02185c58((Struct_ov009_02185c58*)arg0->unknown_dc_);
-        func_ov009_021867bc((unsigned char*)arg0, 1);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 1);
     }
 }
 
@@ -1912,7 +1912,7 @@ extern "C" ARM void func_ov009_021863d0(Struct_ov009_021842a0* arg0)
         }
         if (var2 == -2)
         {
-            func_ov009_021867bc((unsigned char*)arg0, 2);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 2);
             return;
         }
         if (var2 == -3)
@@ -1921,14 +1921,14 @@ extern "C" ARM void func_ov009_021863d0(Struct_ov009_021842a0* arg0)
                 arg0->unknown_d9c_ &= ~0x400;
             else if (arg0->unknown_d95_ == 0)
                 *((unsigned char*)var0 + 0x6174) = 0;
-            func_ov009_021867bc((unsigned char*)arg0, 11);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
             return;
         }
         if (var2 >= 101 && var2 <= 108)
         {
             int var4 = var2 - 100;
             if (var4 <= arg0->unknown_da0_[arg0->unknown_da3_] && var4 != arg0->unknown_c58_)
-                func_ov009_021867bc((unsigned char*)arg0, (unsigned char)var4);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var4);
         }
     }
 }
@@ -1960,11 +1960,11 @@ extern "C" ARM void func_ov009_021865dc(Struct_ov009_021842a0* arg0) {
 	}
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
-		func_ov009_021867bc((unsigned char*)arg0, 3);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 3);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021867bc((unsigned char*)arg0, 1);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 1);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -1979,7 +1979,7 @@ extern "C" ARM void func_ov009_021865dc(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021867bc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" ARM void func_ov009_021866f0(Struct_ov009_021842a0* arg0) {
@@ -2017,10 +2017,10 @@ extern "C" ARM void func_ov009_021866f0(Struct_ov009_021842a0* arg0) {
     int var7 = func_ov009_02188ee8(arg0);
     int var8 = 0;
     if (var7 == -2) {
-        func_ov009_021867bc((unsigned char*)arg0, 6);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 6);
         var8 = 1;
     } else if (var7 == -3) {
-        func_ov009_021867bc((unsigned char*)arg0, 4);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 4);
         var8 = 1;
     } else if (var7 >= 0x65 && var7 <= 0x6c) {
         int var9 = arg0->unknown_da3_;
@@ -2029,7 +2029,7 @@ extern "C" ARM void func_ov009_021866f0(Struct_ov009_021842a0* arg0) {
         if (var10 <= var11) {
             signed char var12 = arg0->unknown_c58_;
             if (var10 != var12) {
-                func_ov009_021867bc((unsigned char*)arg0, var10 & 0xff);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var10 & 0xff);
                 var8 = 1;
             }
         }
@@ -2070,11 +2070,11 @@ extern "C" ARM void func_ov009_021868c4(Struct_ov009_021842a0* arg0) {
 	}
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
-		func_ov009_021867bc((unsigned char*)arg0, 4);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 4);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021867bc((unsigned char*)arg0, 2);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 2);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -2089,7 +2089,7 @@ extern "C" ARM void func_ov009_021868c4(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021867bc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" ARM void func_ov009_021869d8(Struct_ov009_021842a0* arg0) {
@@ -2119,11 +2119,11 @@ extern "C" ARM void func_ov009_021869d8(Struct_ov009_021842a0* arg0) {
 	}
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
-		func_ov009_021867bc((unsigned char*)arg0, 5);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 5);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021867bc((unsigned char*)arg0, 3);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 3);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -2138,7 +2138,7 @@ extern "C" ARM void func_ov009_021869d8(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021867bc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" ARM void func_ov009_02186aec(Struct_ov009_021842a0* arg0) {
@@ -2169,11 +2169,11 @@ extern "C" ARM void func_ov009_02186aec(Struct_ov009_021842a0* arg0) {
 	int var5 = func_ov009_02188ee8(arg0);
 	if (var5 == -2) {
 		const unsigned char var98 = 7;
-		func_ov009_021867bc((unsigned char*)arg0, var98);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var98);
 		return;
 	}
 	if (var5 == -3) {
-		func_ov009_021867bc((unsigned char*)arg0, 5);
+		SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 5);
 		return;
 	}
 	if (var5 < 0x65 || var5 > 0x6c) {
@@ -2188,7 +2188,7 @@ extern "C" ARM void func_ov009_02186aec(Struct_ov009_021842a0* arg0) {
 	if (var7 == arg0->unknown_c58_) {
 		return;
 	}
-	func_ov009_021867bc((unsigned char*)arg0, var7 & 0xff);
+	SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, var7 & 0xff);
 }
 
 extern "C" ARM void func_ov009_02186c00(Struct_ov009_021842a0* arg0)
@@ -2221,12 +2221,12 @@ extern "C" ARM void func_ov009_02186c00(Struct_ov009_021842a0* arg0)
         int var3 = 0;
         if (var2 == -2)
         {
-            func_ov009_021867bc((unsigned char*)arg0, 8);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 8);
             var3 = 1;
         }
         else if (var2 == -3)
         {
-            func_ov009_021867bc((unsigned char*)arg0, 6);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 6);
             var3 = 1;
         }
         else if (var2 >= 101 && var2 <= 108)
@@ -2234,7 +2234,7 @@ extern "C" ARM void func_ov009_02186c00(Struct_ov009_021842a0* arg0)
             int var4 = var2 - 100;
             if (var4 <= arg0->unknown_da0_[arg0->unknown_da3_] && var4 != arg0->unknown_c58_)
             {
-                func_ov009_021867bc((unsigned char*)arg0, (unsigned char)var4);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var4);
                 var3 = 1;
             }
         }
@@ -2277,11 +2277,11 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0* arg0)
         if (var2 == -2) {
             func_ov009_0218ad0c((Struct_ov009_0218ad0c*)arg0);
         } else if (var2 == -3) {
-            func_ov009_021867bc((unsigned char*)arg0, 7);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 7);
         } else if (var2 >= 101 && var2 <= 108) {
             var2 -= 100;
             if (var2 <= arg0->unknown_da0_[arg0->unknown_da3_] && var2 != arg0->unknown_c58_)
-                func_ov009_021867bc((unsigned char*)arg0, (unsigned char)var2);
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var2);
         }
         if (arg0->unknown_d9c_ & 0x400000) {
             arg0->unknown_d9c_ |= 0x2000;
@@ -2292,7 +2292,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0* arg0)
                 arg0->unknown_d9c_ |= 0x1000000;
             Struct_ov005_0215840c_2* var3 = (Struct_ov005_0215840c_2*)arg0->unknown_d88_;
             sprintf(var3->unknown_3c_, gStringFormat_020ef078, arg0->unknown_d74_[arg0->unknown_da3_]);
-            func_ov009_021867bc((unsigned char*)arg0, 9);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 9);
         }
     } else if (arg0->unknown_c59_ == 2) {
         if (g_keyManager.TestKeysPressed(0x401) || g_touchInput.pressed_ != 0) {
@@ -2361,7 +2361,7 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
             DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_2b4_);
             FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_2b4_);
             CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)arg0->unknown_2b4_);
-            func_ov009_021867bc((unsigned char*)arg0, 10);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 10);
         } else if (arg0->unknown_d95_ == 1) {
             void* var7 = GetParty_02010828(var0);
             Struct_ov009_0218742c var8;
@@ -2418,7 +2418,7 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
             BuildPattyMember_020830cc(arg0->unknown_d88_, &var8);
             AddPattyMember_02086778(var7, &var8, 0, 0);
             arg0->unknown_d9c_ |= 0x400;
-            func_ov009_021867bc((unsigned char*)arg0, 11);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
         }
     } else if (var1 == 255) {
         ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_1b8_))->PrepareIndexBuffer((void*)(0));
@@ -2428,7 +2428,7 @@ extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
         ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 3, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 2, 0);
-        func_ov009_021867bc((unsigned char*)arg0, 8);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 8);
     }
 }
 
@@ -2637,7 +2637,7 @@ extern "C" ARM void func_ov009_02187b34(Struct_ov009_021842a0_7* arg0)
         break;
     case 11:
         arg0->unknown_c59_ = 0xff;
-        func_ov009_021867bc((unsigned char*)arg0, 11);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
         break;
     }
 }
@@ -2656,7 +2656,7 @@ extern "C" ARM void func_ov009_021883cc(unsigned char* arg0) {
     CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&var0->unknown_1f8_[0], 1);
     CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&var0->unknown_1f8_[1], 1);
     ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
-    func_ov009_021867bc(arg0, 12);
+    SetCompanionCreationStep_ov009_021855dc(arg0, 12);
 }
 
 extern "C" ARM void func_ov009_02189214(Struct_ov009_021842a0_8* arg0) {
@@ -2669,8 +2669,8 @@ extern "C" ARM void func_ov009_02189214(Struct_ov009_021842a0_8* arg0) {
             SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_7f8_, 0x1eb);
             arg0->unknown_d9c_ &= ~0x40000;
         }
-        const Vector3i& var1 = func_ov023_021e613c(arg0->unknown_7f8_);
-        func_ov023_021e6088(arg0->unknown_7fc_, (Struct_ov009_02188454*)&var1);
+        const Vector3i& var1 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
+        SetCharacterModelRotation_ov023_021e6088(arg0->unknown_7fc_, (Struct_ov009_02188454*)&var1);
 
         Object3D* var2 = func_ov023_021e6194(arg0->unknown_7f8_);
         Object3D* var3 = func_ov023_021e6194(arg0->unknown_7fc_);
@@ -2719,7 +2719,7 @@ extern "C" ARM void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned 
     if (arg0->unknown_d9c_ & 8)
     {
         int var0 = 0;
-        Vector3i var1 = func_ov023_021e613c(arg0->unknown_7f8_);
+        Vector3i var1 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
         int var2;
         int var3 = var1.y;
         int var4 = fix32ReduceAngle0To2Pi(arg0->unknown_804_ - var3);
@@ -2782,13 +2782,13 @@ extern "C" ARM void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned 
         }
         else if (var8 != 0 || var9 != 0)
         {
-            Vector3i var13 = func_ov023_021e613c(arg0->unknown_7f8_);
+            Vector3i var13 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
             if (var8 != 0)
                 var13.y += (int)(4096.0f * (0.08f * arg1));
             if (var9 != 0)
                 var13.y -= (int)(4096.0f * (0.08f * arg1));
             var13.y = fix32ReduceAngle0To2Pi(var13.y);
-            func_ov023_021e6088(arg0->unknown_7f8_, (Struct_ov009_02188454*)&var13);
+            SetCharacterModelRotation_ov023_021e6088(arg0->unknown_7f8_, (Struct_ov009_02188454*)&var13);
         }
     }
 }

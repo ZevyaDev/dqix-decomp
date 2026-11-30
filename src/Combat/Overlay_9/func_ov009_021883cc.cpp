@@ -9,9 +9,9 @@ extern "C" int GetResources_0200fb8c(int*);
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 #if defined(jpn)
-extern "C" void func_ov009_021867bc(unsigned char*, int);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
-extern "C" void func_ov009_021855dc(unsigned char*, int);
+extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #endif
 
 extern "C" ARM void func_ov009_021883cc(unsigned char* arg0) {
@@ -29,8 +29,8 @@ extern "C" ARM void func_ov009_021883cc(unsigned char* arg0) {
     CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&var0->unknown_1f8_[1], 1);
     ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
 #if defined(jpn)
-    func_ov009_021867bc(arg0, 12);
+    SetCompanionCreationStep_ov009_021855dc(arg0, 12);
 #else
-    func_ov009_021855dc(arg0, 12);
+    SetCompanionCreationStep_ov009_021855dc(arg0, 12);
 #endif
 }

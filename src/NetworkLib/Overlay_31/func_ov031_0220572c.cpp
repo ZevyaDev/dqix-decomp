@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02207180(void* arg0);
+extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int func_ov031_02205814(void* arg0);
 extern int data_ov031_022496a8;
 
 // USA: func_ov031_0220572c
 extern "C" ARM int func_ov031_0220572c(void* arg0, short arg1, int arg2) {
-	if (func_ov031_02207180(arg0) != 0) {
+	if (IsSocketInvalid_ov031_02207180(arg0) != 0) {
 		goto errorNeg28;
 	}
 	if ((*(volatile short*)((char*)arg0 + 0x70) & 8) == 0) {

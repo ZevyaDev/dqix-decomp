@@ -175,7 +175,7 @@ extern "C" int GetWardrobeCompletion_020a08d8(BattleRecords_02061c04*);
 extern "C" int GetAlchenomiconCompletion_020a090c(BattleRecords_02061c04*);
 extern "C" Struct_ov003_02170d88_7* func_02053c6c(unsigned char*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
-extern "C" unsigned char func_020119f8(char*, void*);
+extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 extern "C" void func_ov003_02171f80(Struct_ov003_02170d88_13*);
 extern "C" void ResetWirelessTask_ov017_021b1d44(void*, int, int);
 extern const char* data_ov003_021805e4[5];
@@ -294,7 +294,7 @@ extern "C" ARM void func_ov003_02170d88(Struct_ov003_02170d88_4* arg0) {
     arg0->unknown_380_.unknown_14_.unknown_0_.unknown_6_3_ = var19;
     var18->unknown_0_.unknown_14_ = var19;
     TreasureMapMetadata var21;
-    func_020119f8((char*)var3, &var21);
+    GetCanvassMapAndChoosingFlag_020119f8((char*)var3, &var21);
     if (var21.GetMapType() != TreasureMapType_Invalid) {
         arg0->unknown_380_.unknown_d_ = 1;
         arg0->unknown_380_.unknown_c4_.unknown_0_.DiscoveryStateAndMapTypeAndUnknown = var21.DiscoveryStateAndMapTypeAndUnknown;

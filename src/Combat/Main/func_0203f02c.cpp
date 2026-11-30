@@ -6,7 +6,7 @@
 extern "C" int func_0204027c(void* arg0, int arg1, int arg2, int arg3, int arg4);
 
 
-struct Struct_02040468;
+struct NPCSpriteCache_02040468;
 struct Struct_0203f02c {
     char unknown_0_[0x1c];
     int unknown_1c_;
@@ -15,14 +15,14 @@ struct Struct_0203f02c {
     char unknown_28_[0xc];
     int unknown_34_;
 };
-extern "C" struct Struct_0203f02c* func_02040468(struct Struct_02040468* arg0, int arg1);
+extern "C" struct Struct_0203f02c* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 
 int CancelVRAMStagingOperation(int value);
 int StageMemoryToVRAM(VRAMSubregion subregion, const void* data, unsigned int offset,
     unsigned int length, bool highPriority, bool allocateStagingSpace);
 
 struct Struct_0203d028_14 {
-    struct Struct_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* unknown_0_;
     char unknown_4_[0x24];
     short unknown_28_;
     char unknown_2a_[0x22];
@@ -43,7 +43,7 @@ extern "C" ARM void func_0203f02c(struct Struct_0203d028_14* arg0, int arg1, int
     }
     arg0->unknown_28_ = var0;
 
-    struct Struct_0203f02c* var1 = func_02040468(arg0->unknown_0_, arg0->unknown_28_);
+    struct Struct_0203f02c* var1 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (var1 != NULL) {
         int var2 = ((int)FrameAllocateTextureImageVRAM(var1->unknown_34_, 0, 0));
         arg0->unknown_4c_ = ((unsigned int)var2 << 16) >> 13;

@@ -3,7 +3,7 @@
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
 extern "C" ARM int func_ov031_02237388(void);
 extern "C" int func_ov031_02222e54(void);
-extern "C" void func_ov031_0223ba20(int arg0);
+extern "C" void FreeSprite_ov031_0223ba20(int sprite);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" void CloseSubScreenMessage_ov031_02223440(void);
 extern "C" void FreeLoadedFile_ov031_0223b710(int fileData);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_02232b44(void) {
 	do {
 		int var2 = var0->unknown_4_->unknown_4_[var1];
 		if (var2 != 0) {
-			func_ov031_0223ba20(var2);
+			FreeSprite_ov031_0223ba20(var2);
 		}
 		var1++;
 	} while (var1 < 3);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_02232b44(void) {
 	do {
 		int var3 = var0->unknown_4_->unknown_10_[var1];
 		if (var3 != 0) {
-			func_ov031_0223ba20(var3);
+			FreeSprite_ov031_0223ba20(var3);
 		}
 		var1++;
 	} while (var1 < 3);

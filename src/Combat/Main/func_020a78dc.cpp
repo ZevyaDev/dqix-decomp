@@ -51,7 +51,7 @@ struct Struct_020a78dc {
 struct Struct_020e90a8 { int unknown_0_[8]; };
 
 extern "C" char* GetZone3D_02012fe4();
-extern "C" struct Struct_02038138_3* func_ov017_0218d268(void*);
+extern "C" struct Struct_02038138_3* GetArrowSprites_ov017_0218d268(void*);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void SetMotion_02033b88(struct Struct_02010604*, int);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68*, int);
@@ -86,7 +86,7 @@ extern "C" ARM void func_020a78dc(struct Struct_020a78dc* arg0) {
 #endif
     var4 = *(void***)(var2 + Enum_020a78dc_14076);
     var0 = GetZone3D_02012fe4();
-    var3 = func_ov017_0218d268(var2);
+    var3 = GetArrowSprites_ov017_0218d268(var2);
     struct Struct_020e90a8 var5 = data_020e90a8;
 
     arg0->unknown_134_ = 0;
@@ -185,7 +185,7 @@ extern "C" ARM void func_020a78dc(struct Struct_020a78dc* arg0) {
         } else {
             SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)arg0, 1);
         }
-        struct Struct_02038138_3* var18 = func_ov017_0218d268(var2);
+        struct Struct_02038138_3* var18 = GetArrowSprites_ov017_0218d268(var2);
         if (var18->unknown_224_ != 0) {
             SetFacing_02033834((struct Struct_02033834_2*)arg0, func_020968c4((struct Struct_02038138*)var18));
         }

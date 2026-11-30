@@ -20,7 +20,7 @@ struct Struct_ov004_02166bd8 {
     short unknown_46_;
 };
 
-struct Struct_02065990_3 {
+struct QuestManager_02065990_3 {
     char unknown_0_[0xa8];
     unsigned char unknown_a8_[1];
 };
@@ -64,7 +64,7 @@ struct Struct_ov004_0217101c_3 {
 extern "C" void* func_0205ec34();
 extern "C" void func_ov004_02166608(void*);
 extern "C" MenuGrid_ov004_02153e20* func_ov023_021f6524(void*, int);
-extern "C" Struct_02065990_3* GetQuestManager_02094d6c();
+extern "C" QuestManager_02065990_3* GetQuestManager_02094d6c();
 extern "C" void GetMessageWindow_020421a0();
 extern "C" void func_ov023_021f65d4(void*, int, int);
 extern "C" Struct_ov004_02166bd8_3* FindQuestMessage_0208d994(QuestMessageList_0208bf78_5*, int);
@@ -72,7 +72,7 @@ extern "C" void SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20*, unsigne
 extern "C" Struct_ov004_02166bd8* func_ov004_02165ea4(void*, int, int);
 struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
-extern "C" unsigned int func_020965ac(Struct_02065990_3*, unsigned char);
+extern "C" unsigned int GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int IsQuestBitSet_02096100(int, unsigned char*, int);
 extern "C" const char* func_ov023_021f63ac(void*, int, int);
 extern "C" void* memset(void*, int, unsigned int);
@@ -137,7 +137,7 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
         var9--;
         var3 = var3->unknown_8_;
     }
-    Struct_02065990_3* var10 = GetQuestManager_02094d6c();
+    QuestManager_02065990_3* var10 = GetQuestManager_02094d6c();
     GetMessageWindow_020421a0();
 #if !defined(jpn)
     unsigned char* var11 = var10->unknown_a8_;
@@ -189,7 +189,7 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
 #if defined(jpn)
                 unsigned short var21 = 5;
                 unsigned short var24 = 0xf;
-                unsigned int var19 = func_020965ac(var10, (unsigned char)var3->unknown_0_);
+                unsigned int var19 = GetQuestIdByNumber_020965ac(var10, (unsigned char)var3->unknown_0_);
                 int var20 = IsQuestBitSet_02096100((int)var10, var10->unknown_a8_ + 0x400, var19);
                 if (var3->unknown_2_2_ && !var20)
                     var21 = 10;
@@ -211,7 +211,7 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
                     break;
                 }
 #else
-                unsigned int var19 = func_020965ac(var10, (unsigned char)var3->unknown_0_);
+                unsigned int var19 = GetQuestIdByNumber_020965ac(var10, (unsigned char)var3->unknown_0_);
                 int var20 = IsQuestBitSet_02096100((int)var10, var11 + 0x400, var19);
                 int var21 = 10;
                 const char* var22 = var14->unknown_4_;

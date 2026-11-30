@@ -7,8 +7,8 @@ extern "C" int GetWirelessChannelMask_020d4aa8(void);
 extern "C" unsigned short func_020d4be8(void);
 extern "C" void func_ov031_02215ce0(void);
 
-struct Struct_02101680;
-extern "C" int func_020d5340(int arg0, struct Struct_02101680* arg1);
+struct WirelessSearchSettings_02101680;
+extern "C" int StartWirelessSearch_020d5340(int callback, struct WirelessSearchSettings_02101680* searchSettings);
 
 // USA: func_ov031_022160b0
 extern "C" ARM int func_ov031_022160b0(int arg0) {
@@ -25,6 +25,6 @@ extern "C" ARM int func_ov031_022160b0(int arg0) {
     VectorizedMemset((char*)data_ov031_0224e5d8 + 0x1300 + 0xa, 0xff, 6);
     *(int*)((char*)data_ov031_0224e5d8 + 0x1000 + 0x344) = arg0;
     *(int*)((char*)data_ov031_0224e5d8 + 0x1000 + 0xa90) = 1;
-    int var2 = func_020d5340((int)func_ov031_02215ce0, (struct Struct_02101680*)((char*)data_ov031_0224e5d8 + 0x1300));
+    int var2 = StartWirelessSearch_020d5340((int)func_ov031_02215ce0, (struct WirelessSearchSettings_02101680*)((char*)data_ov031_0224e5d8 + 0x1300));
     return (var2 == 2) ? 0 : var2;
 }

@@ -55,7 +55,7 @@ struct Struct_0202555c_2 {
 };
 extern "C" void* GetBGVRAMManager_0203b628();
 extern "C" void* GetZone3D_02012fe4();
-extern "C" void func_0203b718(void*, int, int, int);
+extern "C" void FillBGScreenBuffer_0203b718(void*, int, int, int);
 extern "C" Struct_02024518_3* func_02027878(Struct_02024518_2*, int);
 extern "C" void func_0203bcb8(Struct_02020fc4_3*, int, int);
 extern "C" void func_0202441c(Struct_0202441c*);
@@ -133,7 +133,7 @@ extern "C" ARM void func_0202555c(Struct_0202555c_2* arg0) {
     arg0->unknown_40_ = var12;
     if (arg0->unknown_55c_) {
         arg0->unknown_55c_ = 0;
-        func_0203b718(var2, 1, 0, arg0->unknown_74_);
+        FillBGScreenBuffer_0203b718(var2, 1, 0, arg0->unknown_74_);
         for (var13 = 0; var13 < arg0->unknown_30_; ++var13) {
             var14 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var13].unknown_4_);
             if (var14) {

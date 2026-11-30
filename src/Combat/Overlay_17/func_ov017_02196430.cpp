@@ -143,7 +143,7 @@ extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c();
 extern "C" Struct_ov017_02196430_6* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char* arg0);
-extern "C" void func_ov017_021b6e70(Struct_ov017_02196430_5* arg0, int arg1);
+extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(Struct_ov017_02196430_5* request, int monsterIndex);
 extern "C" int func_ov017_021970a0(int arg0);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, Struct_ov017_02196430_5* request);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
@@ -376,7 +376,7 @@ extern "C" ARM int func_ov017_02196430(GameResources* arg0) {
         var18.unknown_1_ = GetProtagonistObjectIndex_020100a8(var1);
         var18.unknown_4_ = var26;
         var18.unknown_2_ = var12;
-        func_ov017_021b6e70(&var18, var12);
+        SetTreasureMapBossFlags_ov017_021b6e70(&var18, var12);
         if (var25) {
             var18.unknown_f_ = 0;
         } else {

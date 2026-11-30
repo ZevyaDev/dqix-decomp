@@ -66,7 +66,7 @@ extern "C" int func_ov000_02155154(GameObject* arg0);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 extern "C" void ClearRage_02088e64(unsigned char* stats);
-extern "C" void func_020488cc(unsigned char* arg0, int arg1);
+extern "C" void SetEnemyRageSubsided_020488cc(unsigned char* enemy, int hasRageSubsided);
 extern "C" int HasFource_02088660(struct ModifiableCombatStats_02088660* stats);
 extern "C" void ClearFource_02088674(struct Struct_02088674* stats);
 void UpdateCombatantAttack(int random, int combatantId);
@@ -90,7 +90,7 @@ extern "C" void func_02088a54(unsigned char* arg0);
 extern "C" int func_ov000_021598bc(GameObject* arg0);
 extern "C" void func_02088964(unsigned char* arg0);
 extern "C" int func_ov000_021598d4(GameObject* arg0);
-extern "C" void func_02088b34(unsigned char* arg0);
+extern "C" void ClearAlmaMater_02088b34(unsigned char* stats);
 extern "C" int func_ov000_02156c94(GameObject* arg0);
 extern "C" void ClearHolyImpregnable_02088cf4(unsigned char* stats);
 extern "C" int func_ov000_02156cac(GameObject* arg0);
@@ -184,7 +184,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
                 ClearRage_02088e64((unsigned char*)var1->currentStats_);
                 int var11 = (arg1 >= 0 && arg1 <= 3);
                 if (var11 == 0) {
-                    func_020488cc((unsigned char*)var1, 1);
+                    SetEnemyRageSubsided_020488cc((unsigned char*)var1, 1);
                 }
                 func_ov000_021584e8(arg0, var3, var1, arg2, 0x164, 0);
             }
@@ -290,7 +290,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         var0->unknown_8a_ = var0->unknown_8a_ - 1;
         if (data_ov000_02182ad4[var0->unknown_8a_] > (float)NextRandomMax(arg0, 100) / 100.0f) {
             var0->unknown_8a_ = 0;
-            func_02088b34((unsigned char*)var1->currentStats_);
+            ClearAlmaMater_02088b34((unsigned char*)var1->currentStats_);
             func_ov000_021584e8(arg0, var19, var1, arg2, 0x1cb, 0);
         }
     }

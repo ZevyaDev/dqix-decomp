@@ -11,6 +11,6 @@
 // USA: func_ov011_0218513c
 extern "C" ARM void* func_ov011_0218513c(void* arg0) {
     ((SPRSprite*)((struct Struct_02012fa4*)((char*)arg0 + 0x20)))->Release();
-    ((SPRSprite::Names*)((struct Struct_0204719c*)((char*)arg0 + 0x34)))->Reset();
+    ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)arg0 + 0x34)))->Reset();
     return arg0;
 }

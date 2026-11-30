@@ -108,7 +108,7 @@ func_ov023_021e12cc kind:function(arm,size=0x4c) addr:0x021e17e0
 ClearItemSortList_ov023_021e1318 kind:function(arm,size=0x18) addr:0x021e182c
 func_ov023_021e1330 kind:function(arm,size=0xc) addr:0x021e1844
 func_ov023_021e1850 kind:function(arm,size=0xa0) addr:0x021e1850
-func_ov023_021e133c kind:function(arm,size=0x74) addr:0x021e18f0
+LoadItemSortList_ov023_021e133c kind:function(arm,size=0x74) addr:0x021e18f0
 func_ov023_021e13b0 kind:function(arm,size=0x60) addr:0x021e1964
 func_ov023_021e1410 kind:function(arm,size=0x64) addr:0x021e19c4
 func_ov023_021e1474 kind:function(arm,size=0xa4) addr:0x021e1a28
@@ -137,7 +137,7 @@ SetLayoutGroupNumber_ov023_021e24b0 kind:function(arm,size=0xa0) addr:0x021e29cc
 DrawLayoutElements_ov023_021e257c kind:function(arm,size=0x234) addr:0x021e2a6c
 func_ov023_021e27f8 kind:function(arm,size=0x70) addr:0x021e2ca0
 func_ov023_021e2868 kind:function(arm,size=0x150) addr:0x021e2d10
-func_ov023_021e29d0 kind:function(arm,size=0xfc) addr:0x021e2e60
+FindTouchedLayoutGroup_ov023_021e29d0 kind:function(arm,size=0xfc) addr:0x021e2e60
 func_ov023_021e2acc kind:function(arm,size=0x90) addr:0x021e2f5c
 func_ov023_021e2b5c kind:function(arm,size=0x80) addr:0x021e2fec
 GetLayoutGroupFirstElementPosition_ov023_021e2bdc kind:function(arm,size=0x5c) addr:0x021e306c
@@ -183,10 +183,10 @@ func_ov023_021e5628 kind:function(arm,size=0x34c) addr:0x021e580c
 func_ov023_021e5974 kind:function(arm,size=0x4f4) addr:0x021e5b58
 func_ov023_021e5e68 kind:function(arm,size=0x174) addr:0x021e604c
 func_ov023_021e5fdc kind:function(arm,size=0xac) addr:0x021e61c0
-func_ov023_021e6088 kind:function(arm,size=0x3c) addr:0x021e626c
+SetCharacterModelRotation_ov023_021e6088 kind:function(arm,size=0x3c) addr:0x021e626c
 SetObject3DRotationFromVector_ov023_021e60c4 kind:function(arm,size=0x1c) addr:0x021e62a8
 SetCharacterModelFacing_ov023_021e60e0 kind:function(arm,size=0x5c) addr:0x021e62c4
-func_ov023_021e613c kind:function(arm,size=0x14) addr:0x021e6320
+GetCharacterModelRotation_ov023_021e613c kind:function(arm,size=0x14) addr:0x021e6320
 func_ov023_021e6150 kind:function(arm,size=0x8) addr:0x021e6334
 func_ov023_021e6158 kind:function(arm,size=0x14) addr:0x021e633c
 func_ov023_021e616c kind:function(arm,size=0x28) addr:0x021e6350
@@ -382,7 +382,7 @@ func_ov023_021edc08 kind:function(arm,size=0x2cc) addr:0x021ed9ec
 func_ov023_021edf54 kind:function(arm,size=0xb44) addr:0x021edcb8
 func_ov023_021eea98 kind:function(arm,size=0x14) addr:0x021ee7fc
 func_ov023_021eeaac kind:function(arm,size=0x4ec) addr:0x021ee810
-func_ov023_021eefac kind:function(arm,size=0x24) addr:0x021eecfc
+ResetBattleEndPhaseState_ov023_021eefac kind:function(arm,size=0x24) addr:0x021eecfc
 func_ov023_021eefd0 kind:function(arm,size=0x804) addr:0x021eed20
 func_ov023_021ef524 kind:function(arm,size=0x7dc) addr:0x021ef524
 func_ov023_021f00f4 kind:function(arm,size=0x8) addr:0x021efd00
@@ -411,7 +411,7 @@ func_ov023_021f4438 kind:function(arm,size=0x98) addr:0x021f3ac4
 func_ov023_021f44d0 kind:function(arm,size=0x7c) addr:0x021f3b5c
 func_ov023_021f454c kind:function(arm,size=0x6b0) addr:0x021f3bd8
 func_ov023_021f4c04 kind:function(arm,size=0x318) addr:0x021f4288
-func_ov023_021f4fc8 kind:function(arm,size=0x134) addr:0x021f45a0
+IsMessageDismissed_ov023_021f4fc8 kind:function(arm,size=0x134) addr:0x021f45a0
 func_ov023_021f50fc kind:function(arm,size=0x54) addr:0x021f46d4
 func_ov023_021f5150 kind:function(arm,size=0xd8) addr:0x021f4728
 func_ov023_021f5228 kind:function(arm,size=0x78) addr:0x021f4800
@@ -495,7 +495,7 @@ func_ov023_021f6e5c kind:function(arm,size=0x34) addr:0x021f6398
 func_ov023_021f6e90 kind:function(arm,size=0x28) addr:0x021f63cc
 func_ov023_021f6eb8 kind:function(arm,size=0x20) addr:0x021f63f4
 InitMenuObjectBase_ov023_021f6ed8 kind:function(arm,size=0x30) addr:0x021f6414
-func_ov023_021f6f08 kind:function(arm,size=0x8) addr:0x021f6444
+GetMenuObjectId_ov023_021f6f08 kind:function(arm,size=0x8) addr:0x021f6444
 func_ov023_021f6f10 kind:function(arm,size=0x8) addr:0x021f644c
 GetNextMenuObject_ov023_021f6f18 kind:function(arm,size=0x8) addr:0x021f6454
 func_ov023_021f6f20 kind:function(arm,size=0x60) addr:0x021f645c
@@ -953,7 +953,7 @@ data_ov023_021fd69d kind:data(any) addr:0x021fd69d
 data_ov023_021fd6a5 kind:data(any) addr:0x021fd6a5
 data_ov023_021fe3e4 kind:data(any) addr:0x021fd6b8
 data_ov023_021fe4e0 kind:data(any) addr:0x021fd7b0
-data_ov023_021fe4f0 kind:data(any) addr:0x021fd7c0
+gBackgroundMenuObjectVtable_ov023_021fe4f0 kind:data(any) addr:0x021fd7c0
 data_ov023_021fd8b8 kind:data(any) addr:0x021fd8b8
 data_ov023_021fe5f4 kind:data(any) addr:0x021fd8c0
 data_ov023_021fd8d0 kind:data(any) addr:0x021fd8d0 ambiguous

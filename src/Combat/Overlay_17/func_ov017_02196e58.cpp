@@ -16,7 +16,7 @@ extern "C" void func_ov004_0216fa74(void* arg0, unsigned char arg1);
 extern "C" int func_ov004_0216f990(int arg0, int arg1, int arg2);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char* arg0);
-extern "C" bool func_ov017_021b6e70(void* arg0, int arg1);
+extern "C" bool SetTreasureMapBossFlags_ov017_021b6e70(void* request, int monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* request);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov017_02196e58(struct Struct_ov017_02196e58* arg0) {
     if (var5 != NULL) {
         var6 = var5->GetDetailedData();
     }
-    func_ov017_021b6e70(&var3, var3.unknown_2_);
+    SetTreasureMapBossFlags_ov017_021b6e70(&var3, var3.unknown_2_);
     if (var3.unknown_c_) {
         if (var6 != NULL) {
             var3.unknown_8_ = func_ov004_0216f990(1, var6->regular_.bossMonsterID_, 0);

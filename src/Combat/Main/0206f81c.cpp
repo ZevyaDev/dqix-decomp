@@ -67,7 +67,7 @@ extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 struct Vector3i;
 
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
-extern "C" void func_ov017_021b6e70(void* arg0, unsigned short arg1);
+extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(void* request, unsigned short monsterIndex);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* request);
 
@@ -114,7 +114,7 @@ extern "C" void func_ov017_021b2bf4(Struct_0206f81c_3* arg0, unsigned int arg1);
 struct Struct_0206f81c_4;
 extern "C" void func_ov017_021b2c0c(Struct_0206f81c_4* arg0, unsigned int arg1);
 struct Struct_0206f81c_5;
-extern "C" void func_ov017_021b2bdc(Struct_0206f81c_5* arg0, unsigned int arg1);
+extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
@@ -325,7 +325,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                 var30.unknown_4_ = *(unsigned short*)(action + 2) + 5 + 0x8000;
                 var30.unknown_2_ = 0xffff;
                 var30.unknown_8_ = *(unsigned short*)(action + 2);
-                func_ov017_021b6e70(&var30, var30.unknown_2_);
+                SetTreasureMapBossFlags_ov017_021b6e70(&var30, var30.unknown_2_);
                 var30.unknown_12_ = *(int*)((char*)lightingManager + 0x98);
 
                 if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
@@ -540,7 +540,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                     ResetMenuTask_ov017_021b2174(menuTask);
                     func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
                     func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
-                    func_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
+                    SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
                     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, data_020f0b56);
                     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);

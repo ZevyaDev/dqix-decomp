@@ -9,7 +9,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" GameObject* func_ov017_021bdbc0(unsigned char* arg0);
+extern "C" GameObject* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov017_0218fd34(unsigned char* arg0, int arg1, unsigned 
     for (var9 = 0; (var10 = var1.unknown_0_[var9]) > -1; var9++) {
         GameObject* var11;
         if (var10 == 0xff) {
-            var11 = func_ov017_021bdbc0(arg0);
+            var11 = GetWingsObject_ov017_021bdbc0(arg0);
         } else {
             var11 = var0->GetGameObjectByIndex(var10);
         }

@@ -51,7 +51,7 @@ struct Struct_ov031_0224cca8 {
 };
 
 extern unsigned char data_ov031_0224968c[8];
-extern unsigned char data_ov031_0224ce68[6];
+extern unsigned char gMACAddress_ov031_0224ce68[6];
 extern unsigned char data_ov031_0224ced6[0x12c] __attribute__((aligned(2)));
 
 unsigned char gIPStack_ov031_0224c980;
@@ -81,7 +81,7 @@ static unsigned char* lan_buf;
 static unsigned int yield_wait;
 static int cps_state;
 unsigned int data_ov031_0224c99c;
-void* (*data_ov031_0224c994)(unsigned long);
+void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned long);
 static volatile unsigned int recv_head;
 static volatile unsigned int recv_tail;
 static int (*link_is_on)(void);
@@ -227,10 +227,10 @@ extern "C" ARM void func_ov031_02200298(Struct_ov031_02200298* arg0) {
         inline_ov031_02200298(&data_ov031_0224c9e8, GetCurrentTimestamp());
     }
     if (arg0->unknown_4_ && arg0->unknown_8_) {
-        data_ov031_0224c994 = arg0->unknown_4_;
+        gIPStackAllocateFunction_ov031_0224c994 = arg0->unknown_4_;
         gIPStackFreeFunction_ov031_0224c9c0 = arg0->unknown_8_;
     } else {
-        data_ov031_0224c994 = (void* (*)(Type_020b11c8))func_ov031_0220028c;
+        gIPStackAllocateFunction_ov031_0224c994 = (void* (*)(Type_020b11c8))func_ov031_0220028c;
         gIPStackFreeFunction_ov031_0224c9c0 = (void (*)(void*))func_ov031_0220028c;
     }
     cps_mode = arg0->unknown_0_;
@@ -247,7 +247,7 @@ extern "C" ARM void func_ov031_02200298(Struct_ov031_02200298* arg0) {
     recv_tail = 0;
     recv_head = 0;
     ephemeral_port = 0x400 + inline_ov031_02200298_2(&data_ov031_0224c9e8, 0xf88);
-    GetMACAddress_020c99ac(data_ov031_0224ce68);
+    GetMACAddress_020c99ac(gMACAddress_ov031_0224ce68);
     data_ov031_0224c981 = 0;
     PopulateContext(&data_ov031_0224cbe8, (unsigned int)func_ov031_02203008, 0, (unsigned int)data_ov031_0224e1c0, 0x800, data_ov031_02249680);
     PopulateContext(&data_ov031_0224cb28, (unsigned int)func_ov031_02203c6c, 0, (unsigned int)data_ov031_0224d9c0, 0x800, data_ov031_02249680);
@@ -537,7 +537,7 @@ extern "C" ARM unsigned char* func_ov031_02200bfc(unsigned int arg0) {
     unsigned int var0;
     int var1 = DisableIRQInterrupts();
     unsigned char* var2 = NULL;
-    if (arg0 == 0x7f000001 || arg0 == data_ov031_0224c9d0) var2 = data_ov031_0224ce68;
+    if (arg0 == 0x7f000001 || arg0 == data_ov031_0224c9d0) var2 = gMACAddress_ov031_0224ce68;
     else if (func_ov031_02200754(arg0) || func_ov031_02200790(arg0)) var2 = data_ov031_02249684;
     else {
         Struct_ov031_02200bfc* var3 = (Struct_ov031_02200bfc*)data_ov031_0224ca00;
@@ -583,13 +583,13 @@ extern "C" ARM void func_ov031_02200ccc(unsigned int arg0) {
     Struct_ov031_02200ccc var0;
     VectorizedMemset(&var0, 0, 42);
     VectorizedMemset(var0.unknown_0_, 255, 6);
-    VectorizedInvertedMemcpy(data_ov031_0224ce68, var0.unknown_6_, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0.unknown_6_, 6);
     var0.unknown_c_ = 0x0608;
     var0.unknown_f_ = 1;
     var0.unknown_10_ = 8;
     var0.unknown_12_ = 0x0406;
     var0.unknown_15_ = 1;
-    VectorizedInvertedMemcpy(data_ov031_0224ce68, var0.unknown_16_, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0.unknown_16_, 6);
     unsigned short var1;
     unsigned short var2;
     unsigned int var3 = data_ov031_0224c9d0;
@@ -696,7 +696,7 @@ extern "C" ARM void func_ov031_02200f74(unsigned char* arg0, unsigned int arg1, 
 		arg0[-9] = (unsigned char)arg4;
 	}
 
-	VectorizedInvertedMemcpy(data_ov031_0224ce68, arg0 - 8, 6);
+	VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, arg0 - 8, 6);
 	func_ov031_02200850(arg0 - 0xe, arg1 + 0xe, (void*)arg2, arg3);
 }
 
@@ -733,7 +733,7 @@ extern "C" ARM void func_ov031_02201044(unsigned char* arg0, int arg1, void* arg
     }
     VectorizedInvertedMemcpy(data_ov031_0224968c, ((Struct_ov017_021d1118*)arg0)[-1].unknown_0_, 8);
     int var2 = DisableIRQInterrupts();
-    func_ov031_022008ac(data_ov031_0224ce68, data_ov031_0224ce68, (unsigned char*)((Struct_ov017_021d1118*)arg0 - 1), arg1 + 0x1c, arg2, arg3);
+    func_ov031_022008ac(gMACAddress_ov031_0224ce68, gMACAddress_ov031_0224ce68, (unsigned char*)((Struct_ov017_021d1118*)arg0 - 1), arg1 + 0x1c, arg2, arg3);
     SetIRQInterruptState(var2);
 }
 
@@ -959,7 +959,7 @@ extern "C" ARM void func_ov031_022017c4(void* arg0) {
     char* var0 = (char*)arg0;
     *(unsigned short*)(var0 + 0x6) = 0x200;
     VectorizedInvertedMemcpy(var0 + 0x8, var0 + 0x12, 0xa);
-    VectorizedInvertedMemcpy(data_ov031_0224ce68, var0 + 0x8, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 + 0x8, 6);
 
     unsigned int var1 = data_ov031_0224c9d0;
     unsigned short var2 = (unsigned short)(var1 >> 16);
@@ -972,7 +972,7 @@ extern "C" ARM void func_ov031_022017c4(void* arg0) {
     *(unsigned short*)(var0 + 0x10) = var4;
 
     VectorizedInvertedMemcpy(var0 + 0x12, var0 - 0xe, 6);
-    VectorizedInvertedMemcpy(data_ov031_0224ce68, var0 - 0x8, 6);
+    VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 - 0x8, 6);
     func_ov031_02200850(var0 - 0xe, 0x2a, NULL, 0);
 }
 
@@ -994,7 +994,7 @@ struct Struct_ov031_0220186c {
 // USA: func_ov031_0220186c
 extern "C" ARM void func_ov031_0220186c(Struct_ov031_0220186c* arg0, unsigned int arg1) {
     if (arg1 < 0x1c) return;
-    if (func_ov031_02200824((unsigned short*)arg0->unknown_8_, (unsigned short*)data_ov031_0224ce68) == 0 ||
+    if (func_ov031_02200824((unsigned short*)arg0->unknown_8_, (unsigned short*)gMACAddress_ov031_0224ce68) == 0 ||
         data_ov031_0224c9d0 == 0) return;
 
     if (arg0->unknown_0_ != 0x100 || arg0->unknown_2_ != 8 || arg0->unknown_4_ != 0x406) return;

@@ -18,7 +18,7 @@ extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int 
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
 extern "C" void func_ov000_02161c0c(void* arg0, int arg1);
 extern "C" void func_ov000_02167fb0(void* arg0, GameObject* arg1);
-extern "C" void func_ov000_021677fc(void* arg0);
+extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void __clear(void* arg0, int arg1);
@@ -59,7 +59,7 @@ extern "C" ARM int func_ov025_021e604c(void* arg0, int arg1, int arg2, void* arg
             var16->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef802, 1);
         }
     }
-    func_ov000_021677fc(var13);
+    ArrangeEnemyLineup_ov000_021677fc(var13);
     struct Struct_ov025_021e604c* var17 = (struct Struct_ov025_021e604c*)GetBattleCamera_ov000_02160f14(var13);
     var11 = GameState::GetInstance();
     GetResources_0200fb8c((int*)var11);

@@ -10,13 +10,13 @@ extern "C" Struct_ov031_02235194* gScrollBar_ov031_02290cf4;
 namespace DuplicatePool {
     extern "C" Struct_ov031_02235194* gScrollBar_ov031_02290cf4;
 }
-extern "C" int func_ov031_0223e2e0(int, void*);
-extern "C" void func_ov031_0223ba20(void*);
+extern "C" int RemoveTask_ov031_0223e2e0(int, void*);
+extern "C" void FreeSprite_ov031_0223ba20(void*);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 
 // USA: func_ov031_02235194
 extern "C" ARM void func_ov031_02235194(void) {
-    func_ov031_0223e2e0(0, gScrollBar_ov031_02290cf4->unknown_c_);
-    func_ov031_0223ba20(gScrollBar_ov031_02290cf4->unknown_0_);
+    RemoveTask_ov031_0223e2e0(0, gScrollBar_ov031_02290cf4->unknown_c_);
+    FreeSprite_ov031_0223ba20(gScrollBar_ov031_02290cf4->unknown_0_);
     FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gScrollBar_ov031_02290cf4);
 }

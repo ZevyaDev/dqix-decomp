@@ -32,7 +32,7 @@ extern Struct_ov000_02182b04 data_ov000_02182bc4;
 struct GameState;
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void func_020488ac(unsigned char*, int);
-extern "C" void func_020488cc(unsigned char*, int);
+extern "C" void SetEnemyRageSubsided_020488cc(unsigned char*, int);
 extern "C" void func_0208979c(unsigned char*);
 extern "C" int func_ov000_0215fc60(char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
                     if (var8 != NULL) {
                         var8->unknown_184_ = 0;
                         func_020488ac((unsigned char*)var8, 0);
-                        func_020488cc((unsigned char*)var8, 0);
+                        SetEnemyRageSubsided_020488cc((unsigned char*)var8, 0);
                     }
                 }
                 func_0208979c((unsigned char*)var5->unknown_138_);

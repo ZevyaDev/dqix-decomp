@@ -68,7 +68,7 @@ extern "C" int ReadSaveMemory_02075910(int, void*, unsigned int, int);
 extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
 extern "C" int func_020ac864(int);
 extern "C" void func_02011544(Struct_02011544*);
-extern "C" int func_01ff85b8(void*, int);
+extern "C" int ComputeCRC32_01ff85b8(void*, int);
 extern "C" void* func_0205ec34();
 extern "C" Struct_020ab314_3* GetQuestManager_02094d6c();
 extern "C" void* func_020108d8(char*, int);
@@ -109,7 +109,7 @@ extern "C" ARM int func_020ab314(int* arg0, int arg1, int arg2) {
     if (!ReadSaveMemory_02075910(var3, &var4->unknown_84_, 0x6f60, 0)) var2 = 0;
     Struct_020ab314_4* var6 = &var4->unknown_84_;
     if (!strcmp(var5.unknown_8_, data_020f1bf0) && var2) {
-        if (func_01ff85b8(var6->unknown_4_, 0x6f5c) != var6->unknown_0_) {
+        if (ComputeCRC32_01ff85b8(var6->unknown_4_, 0x6f5c) != var6->unknown_0_) {
             var1->unknown_5cc8_ = arg2 ? 3 : 2;
             var2 = 0;
         }

@@ -12,7 +12,7 @@ struct Struct_ov000_021735d0_2;
 struct Struct_ov000_021735d0_3;
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
-extern "C" int func_ov000_0217c594(void* arg0, int arg1);
+extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void* func_ov000_021815e4(char* arg0);
 extern "C" int func_ov000_021815c8(void* arg0);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov000_0217db4c(struct Struct_ov000_0217db4c* arg0, int 
     if (var0 != var1) {
         return;
     }
-    if (func_ov000_0217c594(arg0, 5)) {
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 5)) {
         arg0->unknown_956_ = 0;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         arg0->unknown_240_ = 7;

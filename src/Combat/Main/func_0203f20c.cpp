@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-struct Struct_02040468;
-struct Struct_0203f008_2;
-extern "C" struct Struct_0203f008_2* func_02040468(struct Struct_02040468*, int);
+struct NPCSpriteCache_02040468;
+struct NPCSpriteSlot_0203f008_2;
+extern "C" struct NPCSpriteSlot_0203f008_2* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468*, int);
 extern "C" void* func_0203f1c8(unsigned char*, unsigned int);
 
 extern int data_02114e50;
@@ -14,7 +14,7 @@ struct Struct_0203f20c {
 };
 
 struct Struct_0203c818_3 {
-    struct Struct_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* unknown_0_;
     char unknown_4_[0x28 - 4];
     short unknown_28_;
     char unknown_2a_[0x30 - 0x2a];
@@ -30,14 +30,14 @@ struct Struct_0203c818_3 {
 // USA: func_0203f20c
 extern "C" ARM void func_0203f20c(struct Struct_0203c818_3* arg0) {
     int var0;
-    struct Struct_0203f008_2* var1;
+    struct NPCSpriteSlot_0203f008_2* var1;
     struct Struct_0203f20c* var2;
 
     var0 = arg0->unknown_28_;
     if (var0 < 0) {
         return;
     }
-    var1 = func_02040468(arg0->unknown_0_, var0);
+    var1 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, var0);
     if (var1 == 0) {
         return;
     }

@@ -36,13 +36,13 @@ struct Struct_ov017_021b11d8_2 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" void func_ov017_021c37a4(void);
-extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, int arg2, int arg3);
+extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, int isForStoredRecords, int arg3);
 extern "C" void func_ov017_021d1014(int arg0, int arg1, int arg2);
 extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
-extern "C" int func_0202c660(LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int SetLocalWirelessPlayerOutOfParty_0202c660(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" int func_0202bd34(LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int func_0202c648(int* arg0);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov017_021b11d8(void* arg0, void* arg1) {
     }
     if (var4 == 2) {
         func_ov017_021d0b30(9, 0, 0);
-        func_0202c660(var3, 0);
+        SetLocalWirelessPlayerOutOfParty_0202c660(var3, 0);
         var0->unknown_8_++;
         return;
     }
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov017_021b11d8(void* arg0, void* arg1) {
     if (var3->unknown_fc0_ == 0) {
         for (int var9 = 1; var9 < 4; var9++) {
             if ((var0->unknown_a_ & (1 << var9)) != 0) {
-                if (func_0202bd34(var3, var9) == 0) {
+                if (IsLocalWirelessPlayerConnected_0202bd34(var3, var9) == 0) {
                     var0->unknown_a_ &= ~(1 << var9);
                 }
             }

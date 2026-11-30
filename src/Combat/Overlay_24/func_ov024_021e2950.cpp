@@ -7,7 +7,7 @@ struct Struct_ov024_021e2950_4 { int unknown_0_; int unknown_4_; };
 
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
-extern "C" void func_020882dc(void* arg0);
+extern "C" void ClearParalysis_020882dc(void* stats);
 struct Struct_020885b4;
 extern "C" int IsPoisoned_020885b4(struct Struct_020885b4* stats);
 struct Struct_02088514;
@@ -64,7 +64,7 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021e2950(struct St
         arg0->unknown_14_++;
     }
     if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) {
-        func_020882dc(var0->currentStats_);
+        ClearParalysis_020882dc(var0->currentStats_);
         ((struct Struct_ov024_021e2950_3*)((char*)var0->currentStats_ + 0x3b))->unknown_0_0_ = 1;
         SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var2, 0x1a);
         AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, 0x1f9);

@@ -13,7 +13,7 @@ extern int data_ov031_0224bd04;
 extern int data_ov031_0224bd1c;
 extern int data_ov031_0224bd34;
 
-extern "C" const char* func_ov031_02223478(const char* arg0);
+extern "C" const char* GetLocalizedPath_ov031_02223478(const char* path);
 extern "C" void* LoadFile_ov031_0223b61c(const char* path, unsigned int* outLength, int alignAndDir);
 
 struct Struct_ov031_02290cc8_2 { unsigned char unknown_0_; signed char unknown_1_; unsigned char unknown_2_; int unknown_4_; };
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_0223336c(void) {
     LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224bd1c, (VRAMLoader_ov031_022234d8)LoadToMainBGStandardPalette);
     LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224bd34, (VRAMLoader_ov031_022234d8)LoadToMainBG2ScreenData);
 
-    const char* var1 = func_ov031_02223478(var0.unknown_0_);
+    const char* var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
     void* var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
     data_ov031_02290cc8.unknown_4_ = (int)var2;
 

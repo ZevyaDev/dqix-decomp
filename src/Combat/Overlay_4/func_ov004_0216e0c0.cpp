@@ -28,7 +28,7 @@ extern char data_ov004_02170770;
 extern char data_ov004_02170780;
 extern char data_ov004_02170790;
 extern char data_ov004_021707a0;
-extern char data_ov023_021fe4f0;
+extern char gBackgroundMenuObjectVtable_ov023_021fe4f0;
 
 struct BackgroundMenuObject_ov004_0216e0c0 { void* pVtable_0_; char unknown_4_[Enum_ov004_0216e0c0_84 - 4]; };
 
@@ -68,7 +68,7 @@ extern "C" ARM int AddTitleUpperBackground_ov004_0216e0c0(void* menu) {
     }
 
     struct BackgroundMenuObject_ov004_0216e0c0 objectTemplate;
-    objectTemplate.pVtable_0_ = &data_ov023_021fe4f0;
+    objectTemplate.pVtable_0_ = &gBackgroundMenuObjectVtable_ov023_021fe4f0;
     memcpy(object, &objectTemplate, sizeof(BackgroundMenuObject_ov004_0216e0c0));
 
 #if defined(jpn)

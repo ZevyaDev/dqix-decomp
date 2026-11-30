@@ -38,7 +38,7 @@ struct MenuLayout_0207fe80_3 {
 };
 
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char*);
-extern "C" int func_0204fd00(struct TextWindow_0207fe80* arg0, int arg1);
+extern "C" int GetTextWindowCornerOverlap_0204fd00(struct TextWindow_0207fe80* textWindow, int cornerMask);
 
 // USA: FillBGUnderMenuLayoutWindows_0207fe80
 extern "C" ARM void FillBGUnderMenuLayoutWindows_0207fe80(struct MenuLayout_0207fe80_3* menuLayout, int fillBGIndex, int windowBGIndex, unsigned short screenEntry) {
@@ -83,16 +83,16 @@ extern "C" ARM void FillBGUnderMenuLayoutWindows_0207fe80(struct MenuLayout_0207
                 height = textWindow->shownRows_c0_;
                 ((BGLayer*)(fillLayer))->SetTileInRectangle(screenEntry, x, y, width, height, 0);
                 if (height && screenEntry) {
-                    if (!func_0204fd00(textWindow, 1)) {
+                    if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 1)) {
                         ((BGLayer*)(fillLayer))->SetTileInRectangle(2, x, y, 1, 1, 0);
                     }
-                    if (!func_0204fd00(textWindow, 2)) {
+                    if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 2)) {
                         ((BGLayer*)(fillLayer))->SetTileInRectangle(0x402, (short)(x + width - 1), y, 1, 1, 0);
                     }
-                    if (!func_0204fd00(textWindow, 4)) {
+                    if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 4)) {
                         ((BGLayer*)(fillLayer))->SetTileInRectangle(0x802, x, (short)(y + height - 1), 1, 1, 0);
                     }
-                    if (!func_0204fd00(textWindow, 8)) {
+                    if (!GetTextWindowCornerOverlap_0204fd00(textWindow, 8)) {
                         ((BGLayer*)(fillLayer))->SetTileInRectangle(0xc02, (short)(x + width - 1), (short)(y + height - 1), 1, 1, 0);
                     }
                 }

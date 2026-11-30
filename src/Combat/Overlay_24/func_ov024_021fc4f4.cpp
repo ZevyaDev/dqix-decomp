@@ -12,8 +12,8 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-struct Struct_ov024_021f6a1c;
-extern "C" void func_ov024_021f6a1c(struct Struct_ov024_021f6a1c* arg0, void* arg1);
+struct ActionEffectList_ov024_021f6a1c;
+extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_021f6a1c* effects, void* effect);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
 struct Struct_ov024_021fc4f4_4 {
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov024_021fc4f4(struct Struct_ov024_021fc4f4_3* arg0) {
         var2++;
         var6.unknown_7_ = (int)var7;
         var6.unknown_8_ = 5;
-        func_ov024_021f6a1c((struct Struct_ov024_021f6a1c*)&var3, &var6);
+        AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&var3, &var6);
     }
     if (var2 >= 2 && arg0->unknown_134_ + var2 >= 3) {
         GetCombatantByID((int)arg0->unknown_0_, 0);

@@ -6,7 +6,7 @@ extern Struct_ov031_0224e720 data_ov031_0224e720;
 extern unsigned char gAOSSSession_ov031_0224e6e0[];
 extern "C" unsigned int func_ov031_0221e610(unsigned int arg0);
 extern "C" void func_ov031_0221d060(int arg0);
-extern "C" void func_ov031_0221e52c(void* arg0, int arg1, unsigned int arg2);
+extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int length);
 extern "C" int func_ov031_0221db48(int arg0, Struct_ov031_0221d450* arg1, int arg2, void* arg3, void* arg4);
 
 // USA: func_ov031_0221d52c
@@ -35,7 +35,7 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
             func_ov031_0221d060(24);
         return -1;
     }
-    func_ov031_0221e52c(data_ov031_0224eda0, 0, 0x6a0);
+    Memset_ov031_0221e52c(data_ov031_0224eda0, 0, 0x6a0);
     if (func_ov031_0221db48(0, var1, SwapBytes16_ov031_0221e638(var0->unknown_a_),
             data_ov031_0224eda0, &data_ov031_0224e720) < 0) {
         ++*arg2;

@@ -10,11 +10,11 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 
 struct WirelessLock_0208ab34_2 {
     unsigned char ownerObjectIndex_0_;
-    unsigned char unknown_1_;
+    unsigned char lockId_1_;
     unsigned char state_2_;
     unsigned char unknown_3_;
 };
-extern "C" struct WirelessLock_0208ab34_2* func_020e3054(struct WirelessLock_0208ab34_2* arg0, int arg1);
+extern "C" struct WirelessLock_0208ab34_2* FindWirelessLock_020e3054(struct WirelessLock_0208ab34_2* locks, int lockId);
 
 struct Struct_ov017_021ceb28 {
     unsigned char unknown_0_[4];
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021ceb28(int arg0, struct Struct_ov017_021ceb28* 
     if (arg0 != 0) return;
     signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (arg1->unknown_7_ != var2) return;
-    struct WirelessLock_0208ab34_2* var3 = func_020e3054((struct WirelessLock_0208ab34_2*)var0, arg1->unknown_5_);
+    struct WirelessLock_0208ab34_2* var3 = FindWirelessLock_020e3054((struct WirelessLock_0208ab34_2*)var0, arg1->unknown_5_);
     if (var3 == NULL) return;
     if (arg1->unknown_4_ != 0) {
         var3->state_2_ = 1;

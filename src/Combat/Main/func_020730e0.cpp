@@ -25,7 +25,7 @@ extern "C" void* FindEquippedItem_02083554(struct PartyMemberData_0206f81c* memb
 struct Struct_020730e0_2;
 extern "C" int func_020de2a4(struct Struct_020730e0_2* arg0, int arg1, int arg2);
 
-extern "C" void func_02072afc(int arg0, int* arg1, short* arg2);
+extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
 extern "C" void func_02099d34(void* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_02099e18(void* arg0, int arg1, int arg2, int arg3);
 
@@ -73,7 +73,7 @@ extern "C" ARM void func_020730e0(int arg0, int arg1) {
     var3 = (struct Struct_020730e0*)GetAppearance_02052e2c((struct Struct_02052e2c*)var1);
     GetCharacterPalettes_02099cac();
 
-    func_02072afc(arg0, var7, var8);
+    GetPartyMemberModelParts_02072afc(arg0, var7, var8);
     if (var8[arg1] < 0) {
         return;
     }

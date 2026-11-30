@@ -125,7 +125,7 @@ extern "C" int func_0206ec1c(int arg0, int arg1, unsigned char* arg2, unsigned i
 extern "C" void func_0206ec64(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
 extern "C" int func_ov017_021ba810(const void* arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" unsigned char* func_0206f504(void);
+extern "C" unsigned char* GetFacilityTags_0206f504(void);
 extern "C" void func_0206f510(char* arg0);
 extern "C" int func_0206f550(unsigned char* arg0, char* arg1, char* arg2);
 extern "C" int func_0206f6cc(unsigned char* arg0, int arg1);
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov017_021b8e8c(Struct_ov017_021b8e8c_5* arg0, Queue_020
         AppendText_02042058(var30, var28);
         var2->RemoveTask(arg0->unknown_120_);
         arg0->unknown_120_ = -1;
-        unsigned char* var32 = func_0206f504();
+        unsigned char* var32 = GetFacilityTags_0206f504();
         func_0206f510((char*)var32);
         if (func_0206f550(var32, var30, var29) != 0 && func_0206f6cc(var32, 0) == 0) {
             arg0->unknown_11c_ = 8;

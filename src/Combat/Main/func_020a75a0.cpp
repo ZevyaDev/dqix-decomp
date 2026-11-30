@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern "C" void func_02032e58(void*);
+extern "C" void InitGameObject_02032e58(void*);
 
 // USA: func_020a75a0
 extern "C" ARM void func_020a75a0(char* arg0) {
-    func_02032e58(arg0);
+    InitGameObject_02032e58(arg0);
     *(unsigned short*)arg0 |= 0x8000;
     *(int*)(arg0 + 0x134) = 0;
     *(int*)(arg0 + 0x138) = 0;

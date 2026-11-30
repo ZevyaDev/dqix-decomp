@@ -52,12 +52,12 @@ extern "C" void func_0202c04c(LocalWireless_0202b2f0*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202b2f0*);
 extern "C" unsigned short GetConnectedConsoleMask_0202bc8c(LocalWireless_0202b2f0*);
 extern "C" signed char FindConsoleByProtagonistObjectIndex_0202bcbc(LocalWireless_0202b2f0*, int);
-extern "C" int func_0202bd34(LocalWireless_0202b2f0*, int);
+extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0*, int);
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(LocalWireless_0202b2f0*, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 extern "C" void func_0202c5bc(LocalWireless_0202b2f0*, int);
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(LocalWireless_0202b2f0*, int);
-extern "C" void func_0202c660(LocalWireless_0202b2f0*, int);
+extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(LocalWireless_0202b2f0*, int);
 extern "C" int func_0202d6b8();
 
 // USA: func_0202b2f0
@@ -161,16 +161,16 @@ selectorFound:
             for (int var17 = 1; var17 < 4; var17++) {
                 int var18 = FindConsoleByProtagonistObjectIndex_0202bcbc(arg0, var17);
                 if ((arg0->unknown_100f_ & (1 << var18)) && !(var0->unknown_2_1_ & (1 << var17))) {
-                    if (!func_0202bd34(arg0, var17)) {
+                    if (!IsLocalWirelessPlayerConnected_0202bd34(arg0, var17)) {
                         RemoveLocalWirelessPlayer_0202c21c(arg0, var17);
                     }
                 } else if (IsLocalWirelessPlayerJoined_0202c1c0(arg0, var17)) {
-                    if (!func_0202bd34(arg0, var17)) {
+                    if (!IsLocalWirelessPlayerConnected_0202bd34(arg0, var17)) {
                         func_0202c5bc(arg0, var17);
                     }
-                } else if (func_0202bd34(arg0, var17)) {
+                } else if (IsLocalWirelessPlayerConnected_0202bd34(arg0, var17)) {
                     SetLocalWirelessPlayerJoined_0202c1e8(arg0, var17);
-                    func_0202c660(arg0, var17);
+                    SetLocalWirelessPlayerOutOfParty_0202c660(arg0, var17);
                     if (arg0->inline_0202b2f0()) {
                         GameResources* var19 = GetGameResources();
                         memset(var19->unknown_435c_[var17], 0, sizeof(var19->unknown_435c_[var17]));
@@ -179,7 +179,7 @@ selectorFound:
             }
         } else {
             for (int var20 = 1; var20 < 4; var20++) {
-                if (IsLocalWirelessPlayerJoined_0202c1c0(arg0, var20) && !func_0202bd34(arg0, var20)) {
+                if (IsLocalWirelessPlayerJoined_0202c1c0(arg0, var20) && !IsLocalWirelessPlayerConnected_0202bd34(arg0, var20)) {
                     RemoveLocalWirelessPlayer_0202c21c(arg0, var20);
                 }
             }

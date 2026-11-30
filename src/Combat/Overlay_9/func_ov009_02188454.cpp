@@ -45,9 +45,9 @@ struct Struct_ov009_021842a0_2 {
 };
 
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void*, unsigned int);
-extern "C" Vector3i func_ov023_021e613c(Struct_ov009_021863d0* arg0);
+extern "C" Vector3i GetCharacterModelRotation_ov023_021e613c(Struct_ov009_021863d0* rotation);
 struct Struct_ov009_02188454;
-extern "C" void func_ov023_021e6088(void*, Struct_ov009_02188454*);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void*, Struct_ov009_02188454*);
 extern "C" Object3D* func_ov023_021e6194(Struct_ov009_021863d0* arg0);
 extern "C" void func_ov009_02188bf8(unsigned char*, int, short*, short*);
 extern "C" void func_ov023_021e5e68(Struct_ov009_021863d0* arg0, int arg1, int arg2);
@@ -64,8 +64,8 @@ extern "C" ARM void func_ov009_02188454(Struct_ov009_021842a0_2* arg0) {
             SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_7f8_, 0x1eb);
             arg0->unknown_d9c_ &= ~0x40000;
         }
-        const Vector3i& var1 = func_ov023_021e613c(arg0->unknown_7f8_);
-        func_ov023_021e6088(arg0->unknown_7fc_, (Struct_ov009_02188454*)&var1);
+        const Vector3i& var1 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
+        SetCharacterModelRotation_ov023_021e6088(arg0->unknown_7fc_, (Struct_ov009_02188454*)&var1);
 
         Object3D* var2 = func_ov023_021e6194(arg0->unknown_7f8_);
         Object3D* var3 = func_ov023_021e6194(arg0->unknown_7fc_);

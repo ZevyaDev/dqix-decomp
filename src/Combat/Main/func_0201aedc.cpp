@@ -28,7 +28,7 @@ extern "C" ARM void func_0201aedc(Zone3D* arg0) {
 
     char* var0 = (char*)arg0 + Enum_0201aedc_9652;
 
-    BMDJStruct_02013454* var1 = func_020196fc(arg0, 5);
+    BMDJStruct_02013454* var1 = GetBMDJStructByIndex_020196fc(arg0, 5);
     if (var1 != 0) {
         BMDJEntry_02016874_2* var2 = var1->pEntries_44_;
         unsigned short var3 = var2->flags_2_;
@@ -47,7 +47,7 @@ extern "C" ARM void func_0201aedc(Zone3D* arg0) {
         }
     }
 
-    BMDJStruct_02013454* var8 = func_020196fc(arg0, 4);
+    BMDJStruct_02013454* var8 = GetBMDJStructByIndex_020196fc(arg0, 4);
     if (var8 == 0) return;
     BMDJEntry_02016874_2* var9 = var8->pEntries_44_;
     unsigned short var10 = var9->flags_2_;

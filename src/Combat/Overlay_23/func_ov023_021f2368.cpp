@@ -40,9 +40,9 @@ extern "C" int func_ov023_021f5228(int arg0);
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int func_ov023_021f4438(void* arg0);
-extern "C" int func_ov023_021f4fc8(void);
+extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_ov023_021eeaac_2;
-extern "C" void func_ov023_021eefac(struct Struct_ov023_021eeaac_2* arg0);
+extern "C" void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState);
 extern "C" void func_ov017_021ccea4(int arg0, unsigned char* arg1, int arg2);
 
 struct Struct_ov023_021f2368 { unsigned char unknown_0_[0x14]; };
@@ -160,10 +160,10 @@ extern "C" ARM int func_ov023_021f2368(unsigned char* arg0) {
         }
         var1->unknown_0_ = var1->unknown_0_ + 1;
     } else if (var1->unknown_0_ == 1) {
-        if (func_ov023_021f4fc8() != 0) {
+        if (IsMessageDismissed_ov023_021f4fc8() != 0) {
             signed char var28 = var1->unknown_e5_;
             if (var28 >= 0) {
-                func_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var1);
+                ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var1);
                 func_ov017_021ccea4(var4, (unsigned char*)&var1->unknown_1c_[var4], var1->unknown_6c_[var4]);
                 return var28;
             } else {

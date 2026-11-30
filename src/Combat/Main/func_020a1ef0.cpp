@@ -13,14 +13,14 @@ struct OverlayStacks_02109da4 {
     signed char subOverlayEntries_2_[8];
     signed char overlayEntries_a_[8];
 };
-extern OverlayStacks_02109da4 data_02109da4;
+extern OverlayStacks_02109da4 gOverlayStacks_02109da4;
 extern signed char data_020f1977[];
 
 // USA: PushSubOverlay_020a1ef0
 extern "C" ARM void PushSubOverlay_020a1ef0(int subOverlayEntry) {
-    if (data_02109da4.subOverlayCount_1_ >= 8) func_020c9be0();
+    if (gOverlayStacks_02109da4.subOverlayCount_1_ >= 8) func_020c9be0();
     if ((unsigned int)subOverlayEntry >= 7) return;
     LoadOverlay_020a1940(data_020f1977[subOverlayEntry]);
-    data_02109da4.subOverlayEntries_2_[data_02109da4.subOverlayCount_1_] = subOverlayEntry;
-    data_02109da4.subOverlayCount_1_++;
+    gOverlayStacks_02109da4.subOverlayEntries_2_[gOverlayStacks_02109da4.subOverlayCount_1_] = subOverlayEntry;
+    gOverlayStacks_02109da4.subOverlayCount_1_++;
 }

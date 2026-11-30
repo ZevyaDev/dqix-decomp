@@ -4,7 +4,7 @@
 
 // USA: InitFieldMonster_02076a8c
 extern "C" ARM void InitFieldMonster_02076a8c(FieldMonster_02076a8c* monster) {
-    func_02032e58(&monster->unknown_0_.unknown_0_);
+    InitGameObject_02032e58(&monster->unknown_0_.unknown_0_);
 
     monster->unknown_0_.unknown_0_.unknown_0_.unknown_0_ |= 0x20;
     monster->unknown_0_.unknown_0_.unknown_b4_ = 0x1c2;

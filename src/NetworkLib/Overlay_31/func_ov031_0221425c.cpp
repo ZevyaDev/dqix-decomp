@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0220d540(void);
+extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 extern "C" void func_ov031_0220ca88(void);
 extern "C" void func_ov031_0220cce4(void);
 extern "C" void func_ov031_0220cf6c(void);
@@ -11,7 +11,7 @@ extern "C" void func_ov031_022134cc(int);
 // USA: func_ov031_0221425c
 extern "C" ARM int func_ov031_0221425c(void)
 {
-	switch (func_ov031_0220d540()) {
+	switch (GetAccessPointConnectionState_ov031_0220d540()) {
 	case 0:
 		return 1;
 	case 1:

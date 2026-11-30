@@ -35,11 +35,11 @@ struct Struct_02029568 {
     int unknown_78_[2];
 };
 
-extern "C" void func_0202949c(char* arg0);
+extern "C" void InitTextMenuEntry_0202949c(char* entry);
 
 // USA: func_02029568
 extern "C" ARM void func_02029568(struct Struct_02029568* arg0) {
-    func_0202949c((char*)arg0);
+    InitTextMenuEntry_0202949c((char*)arg0);
     arg0->unknown_0_ = 1;
     arg0->unknown_50_ = 0;
     arg0->unknown_52_ = 0;

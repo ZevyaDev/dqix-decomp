@@ -35,7 +35,7 @@ struct Struct_ov031_02205ef8_4 {
 };
 
 extern Struct_ov031_02205ef8_4* gIPStackConfig_ov031_022496a4;
-extern "C" int func_ov031_02207180(void*);
+extern "C" int IsSocketInvalid_ov031_02207180(void*);
 
 // USA: func_ov031_02205ef8
 extern "C" ARM int func_ov031_02205ef8(Struct_ov031_02205ef8_3* arg0, void* arg1, int arg2,
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov031_02205ef8(Struct_ov031_02205ef8_3* arg0, void* arg1
                 break;
             }
             BlockCurrentContext(&var0->unknown_10c_);
-            if (!func_ov031_02207180(arg0)) {
+            if (!IsSocketInvalid_ov031_02207180(arg0)) {
                 int var5 = 0;
                 if (arg0 != NULL) var5 = (arg0->unknown_70_ & 1) != 0;
                 if (var5) {

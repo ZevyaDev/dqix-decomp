@@ -64,7 +64,7 @@ void func_0207da94(void* arg0, unsigned char arg1);
 void func_ov017_02191b40(GameResources* arg0, int arg1);
 int* func_0202ae18();
 int IsNotLocalWirelessGuest_0202c508(int*);
-void func_ov000_02174a50(Struct_ov026_021d8ba0_4*, int);
+void RemovePartyMemberPanel_ov000_02174a50(Struct_ov026_021d8ba0_4*, int);
 void func_ov017_021c9b90(unsigned short, int);
 void func_ov000_0215fb04(Struct_ov000_02161e30*, int);
 void func_ov026_021dbf04(BattleScene_ov000_02160da0*);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov026_021dbd1c(BattleScene_ov000_02160da0* arg0, int ar
         var7 = 1;
         arg0->unknown_7748_ = 1;
     }
-    func_ov000_02174a50(var2, arg1);
+    RemovePartyMemberPanel_ov000_02174a50(var2, arg1);
     func_020a367c(var1, arg1);
     func_0207da94(var4, arg1);
     func_ov017_02191b40(var6, arg1);

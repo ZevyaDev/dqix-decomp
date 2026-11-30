@@ -24,7 +24,7 @@ extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
 extern "C" int func_02049468(unsigned char*);
 extern "C" int func_0204948c(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
-extern "C" void func_02049458(unsigned char*, unsigned char);
+extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 extern "C" void func_0204947c(unsigned char*, unsigned char);
 extern "C" int func_ov000_02162864(void*, int);
 extern "C" int func_ov000_02162908(void*, int, int*);
@@ -43,8 +43,8 @@ extern "C" ARM void func_ov025_021dfce0(Struct_ov023_021edc08* arg0) {
         ClearCombatantPath_02048c90((Combatant_02048c90*)var4);
         if (func_02049468((unsigned char*)var4) != 0xff) {
             GameObject* var5 = var0->GetCombatantByIndex(func_02049468((unsigned char*)var4));
-            if (!var5) func_02049458((unsigned char*)var4, 0xff);
-            else if (!IsCombatantOnBattlefield_02049ee8((unsigned char*)var5)) func_02049458((unsigned char*)var4, 0xff);
+            if (!var5) SetCombatantTarget_02049458((unsigned char*)var4, 0xff);
+            else if (!IsCombatantOnBattlefield_02049ee8((unsigned char*)var5)) SetCombatantTarget_02049458((unsigned char*)var4, 0xff);
         }
         if (func_0204948c((unsigned char*)var4) != 0xff) {
             GameObject* var6 = var0->GetCombatantByIndex(func_0204948c((unsigned char*)var4));
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov025_021dfce0(Struct_ov023_021edc08* arg0) {
         if (arg0->unknown_55d8_ <= func_ov000_02162864(arg0, var1[var7].unknown_0_)) {
             if (func_ov000_02162908(arg0, func_ov000_02162864(arg0, var1[var7].unknown_0_), var10) > 0) {
                 var9 = var10[0];
-                func_02049458((unsigned char*)var8, var9);
+                SetCombatantTarget_02049458((unsigned char*)var8, var9);
             }
         }
         if (var9 != 0xff) continue;

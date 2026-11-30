@@ -28,7 +28,7 @@ extern float data_ov000_02182bd4[];
 
 int NextRandomMax(struct Random* random, int max);
 extern "C" int func_ov000_02156038(GameObject* arg0);
-extern "C" void func_020882dc(void* arg0);
+extern "C" void ClearParalysis_020882dc(void* stats);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" void ClearSleep_02088390(void* stats);
 extern "C" int func_ov000_021543f4(GameObject* arg0);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov000_0215833c(struct Random* arg0, int arg1, Struct_ov0
             var0[0] = var3;
             if (var4 > var2) {
                 var0[0] = 0;
-                func_020882dc(var1->currentStats_);
+                ClearParalysis_020882dc(var1->currentStats_);
                 arg2->unknown_0_ = 0x384;
                 arg2->unknown_9_ = 0;
                 return 1;

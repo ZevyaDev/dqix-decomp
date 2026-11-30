@@ -13,7 +13,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* GetZone3D_02012fe4(void);
 
-extern "C" void func_02026644(char* arg0);
+extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 extern "C" void func_020269e4(char* arg0, const void* arg1);
 
 struct Struct_02026780_4 {
@@ -85,7 +85,7 @@ extern "C" ARM int func_02026780(Struct_02020554* arg0, void* arg1, unsigned int
     }
 
     if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
-        func_02026644((char*)var0);
+        ClearTreasureMarkers_02026644((char*)var0);
         return 0;
     }
 
