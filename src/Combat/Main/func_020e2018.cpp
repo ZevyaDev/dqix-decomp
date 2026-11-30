@@ -13,7 +13,7 @@ struct Struct_020e2018_2 {
     unsigned char unknown_3a_, unknown_3b_;
 };
 struct Struct_020e2018_3 { int unknown_0_; Struct_020e2018_2* unknown_4_; };
-extern "C" void func_020e1568(Struct_020e1568*);
+extern "C" void ClearCanvasRectDefinition_020e1568(Struct_020e1568*);
 extern "C" void func_02020520(Struct_020200c0_3*);
 extern "C" void InitCanvas_0205b20c(Canvas_020200c0_4*);
 extern "C" void SetCanvasCharacterData_0205b220(void*, int);
@@ -23,7 +23,7 @@ extern "C" void func_0205b734(Canvas_020200c0_4*, int, int, int, int, int);
 extern "C" ARM void func_020e2018(Struct_020e2018_3* arg0) {
     Struct_020e2018_2* var0 = arg0->unknown_4_;
     Struct_020e2018* var1 = var0->unknown_8_;
-    func_020e1568(&var0->unknown_24_);
+    ClearCanvasRectDefinition_020e1568(&var0->unknown_24_);
     var0->unknown_24_.unknown_0_ = var1->unknown_0_;
     var0->unknown_24_.unknown_4_ = 0;
     var0->unknown_24_.unknown_8_ = 0;

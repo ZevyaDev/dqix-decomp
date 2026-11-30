@@ -2,9 +2,9 @@
 
 int FreeVRAMStagingMemory(void const*);
 
-// USA: func_020e2478
-extern "C" ARM int func_020e2478(int* arg0) {
-    int var0 = arg0[0];
-    if (var0 == 0) return var0;
-    return FreeVRAMStagingMemory((void const*)var0);
+// USA: FreeCanvasStaging_020e2478
+extern "C" ARM int FreeCanvasStaging_020e2478(int* canvasWindow) {
+    int staging = canvasWindow[0];
+    if (staging == 0) return staging;
+    return FreeVRAMStagingMemory((void const*)staging);
 }

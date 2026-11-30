@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_020a0d58
-extern "C" ARM void func_020a0d58(void* arg0) {
-    memset(arg0, 0, 0x28);
+// USA: ResetCameraMotion_020a0d58
+extern "C" ARM void ResetCameraMotion_020a0d58(void* motion) {
+    memset(motion, 0, 0x28);
 }

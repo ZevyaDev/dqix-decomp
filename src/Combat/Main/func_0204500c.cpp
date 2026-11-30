@@ -22,10 +22,10 @@ extern "C" void func_02069ecc(Struct_0204500c_5*, const char*, char*);
 extern "C" void func_0206c570(void*, const char*);
 extern "C" unsigned char* func_020e1b24(void*);
 extern "C" void func_020e1b2c(void*, int);
-extern "C" int func_020e1f1c(void*);
-extern "C" void func_020e2110(void*);
-extern "C" void func_020e23f4(void*);
-extern "C" void func_020e2478(int*);
+extern "C" int BeginCanvasStaging_020e1f1c(void*);
+extern "C" void DrawCanvasFrame_020e2110(void*);
+extern "C" void StageCanvasToVRAM_020e23f4(void*);
+extern "C" void FreeCanvasStaging_020e2478(int*);
 extern "C" void SetDisplayWindowEnabled_020e2cc4(DisplayWindow_020439b0*, int);
 extern int gSoundEffectManager_02108760;
 
@@ -55,10 +55,10 @@ extern "C" void func_02069fec(struct MessageWindow_02021b84* arg0, const char* a
 extern "C" void func_0206a974(struct Struct_0204500c_3*, const char*, int);
 extern "C" unsigned char* func_020e1b24(void*);
 extern "C" void func_020e1b2c(void*, int);
-extern "C" int func_020e1f1c(void*);
-extern "C" void func_020e2110(void*);
-extern "C" void func_020e23f4(void*);
-extern "C" void func_020e2478(int*);
+extern "C" int BeginCanvasStaging_020e1f1c(void*);
+extern "C" void DrawCanvasFrame_020e2110(void*);
+extern "C" void StageCanvasToVRAM_020e23f4(void*);
+extern "C" void FreeCanvasStaging_020e2478(int*);
 extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0*, int);
 
 extern int gSoundEffectManager_02108760;
@@ -175,10 +175,10 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
                 var6[0x3a] = 0xfc;
                 var6[0x3b] = 0x4a;
                 func_020e1b2c(window->unknown_4_, -1);
-                if (func_020e1f1c(window->unknown_4_) != 0) {
-                    func_020e2110(window->unknown_4_);
-                    func_020e23f4(window->unknown_4_);
-                    func_020e2478((int*)window->unknown_4_);
+                if (BeginCanvasStaging_020e1f1c(window->unknown_4_) != 0) {
+                    DrawCanvasFrame_020e2110(window->unknown_4_);
+                    StageCanvasToVRAM_020e23f4(window->unknown_4_);
+                    FreeCanvasStaging_020e2478((int*)window->unknown_4_);
                 }
             }
         }
@@ -346,10 +346,10 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
                 var23[0x3a] = 0xfc;
                 var23[0x3b] = 0x4a;
                 func_020e1b2c(window->unknown_38_, -1);
-                if (func_020e1f1c(window->unknown_38_) != 0) {
-                    func_020e2110(window->unknown_38_);
-                    func_020e23f4(window->unknown_38_);
-                    func_020e2478((int*)window->unknown_38_);
+                if (BeginCanvasStaging_020e1f1c(window->unknown_38_) != 0) {
+                    DrawCanvasFrame_020e2110(window->unknown_38_);
+                    StageCanvasToVRAM_020e23f4(window->unknown_38_);
+                    FreeCanvasStaging_020e2478((int*)window->unknown_38_);
                 }
             }
         }

@@ -2,7 +2,7 @@
 
 struct Struct_020e1568;
 extern "C" void func_020e1354(unsigned char* arg0);
-extern "C" void func_020e1568(struct Struct_020e1568* arg0);
+extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
 
 // USA: func_020e1588
 extern "C" ARM void func_020e1588(unsigned char* arg0) {
@@ -11,7 +11,7 @@ extern "C" ARM void func_020e1588(unsigned char* arg0) {
     *(int*)(arg0 + 0x8) = 0;
     func_020e1354(arg0 + 0xc);
     func_020e1354(arg0 + 0x18);
-    func_020e1568((struct Struct_020e1568*)(arg0 + 0x24));
+    ClearCanvasRectDefinition_020e1568((struct Struct_020e1568*)(arg0 + 0x24));
     *(int*)(arg0 + 0x30) = 0;
     *(int*)(arg0 + 0x34) = 0;
     arg0[0x39] = 0;

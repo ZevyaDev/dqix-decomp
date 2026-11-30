@@ -6,7 +6,7 @@ extern "C" void ResetYesNoWindowCursor_020e25cc(signed char* yesNoWindow);
 struct Struct_020200c0_3;
 extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
 struct Struct_020e1568;
-extern "C" void func_020e1568(struct Struct_020e1568* arg0);
+extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
 extern "C" void func_020e1588(unsigned char* arg0);
 extern "C" void func_020e15f8(char* arg0, int arg1, int arg2);
 struct SpriteAnimationList_02043368;
@@ -48,7 +48,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
     int i;
     for (i = 0; i < maxSpriteCount; i++) {
         func_02020520((struct Struct_020200c0_3*)((char*)yesNoWindow->unknown_0_ + i * 0xc));
-        func_020e1568((struct Struct_020e1568*)((char*)yesNoWindow->unknown_8_ + i * 0xc));
+        ClearCanvasRectDefinition_020e1568((struct Struct_020e1568*)((char*)yesNoWindow->unknown_8_ + i * 0xc));
     }
 
     func_020e1588(yesNoWindow->unknown_c_);
