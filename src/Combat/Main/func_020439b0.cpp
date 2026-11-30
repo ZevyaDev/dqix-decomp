@@ -12,7 +12,7 @@ extern "C" void func_02066cf0(void* arg0, int arg1);
 #if defined(jpn)
 #define func_02044074 func_0204483c
 #endif
-extern "C" void func_02044074(struct Struct_02044074* arg0);
+extern "C" void func_02044074(struct Rect_02044074* arg0);
 #if defined(jpn)
 #define func_02043600 func_02043de0
 #endif
@@ -57,9 +57,9 @@ struct Struct_02042b98_3 {
 };
 
 struct TextWindow_020439b0_6 { char unknown_0_[8]; int pCharacterData_8_; char unknown_c_[0xa8-0xc]; short width_a8_, height_aa_, tileX_ac_, tileY_ae_; };
-struct Struct_02044074 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
+struct Rect_02044074 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 struct Struct_020439b0_7 { short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
-union Struct_020439b0_8 { Struct_02044074 unknown_0_; Struct_020439b0_7 unknown1_0_; };
+union Struct_020439b0_8 { Rect_02044074 unknown_0_; Struct_020439b0_7 unknown1_0_; };
 #if defined(jpn)
 enum { Enum_020439b0_52 = 0, Enum_020439b0_324 = 0x104, Enum_020439b0_332 = 0x10c,
        Enum_020439b0_707 = 0x213, Enum_020439b0_2324 = 0x7e4,

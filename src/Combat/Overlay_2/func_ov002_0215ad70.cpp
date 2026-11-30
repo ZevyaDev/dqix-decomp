@@ -6,7 +6,7 @@ struct TextWindow_0205d0e0 {
     unsigned char unknown_0_[0xac];
     short tileX_ac_, tileY_ae_;
 };
-struct Struct_0204c654;
+struct TextWindow_0204c654;
 
 struct Struct_ov002_0216c98a {
     short unknown_0_[4];
@@ -14,7 +14,7 @@ struct Struct_ov002_0216c98a {
 
 extern "C" struct TextWindow_0205d0e0 *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 extern "C" void func_ov002_02154bcc(int arg0, int arg1, void *arg2, int arg3, unsigned char arg4, unsigned char arg5);
-extern "C" void func_0204c654(Struct_0204c654 *arg0, int arg1, short arg2, short arg3, short arg4, short arg5);
+extern "C" void SetTextWindowEntryRect_0204c654(TextWindow_0204c654 *textWindow, int entryIndex, short x, short y, short width, short height);
 
 #if defined(jpn)
 enum { Enum_ov002_0215ad70_3784 = 0xe20, Enum_ov002_0215ad70_6760 = 0x19c0, Enum_ov002_0215ad70_7174 = 0x1ace,
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov002_0215ad70(unsigned char *arg0) {
             if (var0->unknown_1c06_ == var9) {
                 func_ov002_02154bcc(var13, var10, var0->unknown_1a68_, Enum_ov002_0215ad70_17, 8, 0xff);
             }
-            func_0204c654(((Struct_0204c654*)(var1)), var9, var11, var12, 0x18, 0x18);
+            SetTextWindowEntryRect_0204c654(((TextWindow_0204c654*)(var1)), var9, var11, var12, 0x18, 0x18);
             var5++;
         }
     }
