@@ -8,15 +8,15 @@
 
 class GameState;
 struct Struct_0201099c_3;
-struct Struct_ov002_0215b8c8 {
-    char *unknown_0_;
+struct TextBuffer_ov002_0215b8c8 {
+    char *pBuffer_0_;
 };
 struct MessageWindow_020465c0;
 
 extern "C" void GetMemberList_ov002_02157480(void *menu, int *memberList);
 extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" void __clear(void *arg0, unsigned long arg1);
-extern "C" void func_ov002_0215b8c8(Struct_ov002_0215b8c8 *arg0, const char *arg1, int arg2);
+extern "C" void AppendCenteredText_ov002_0215b8c8(TextBuffer_ov002_0215b8c8 *textBuffer, const char *text, int font);
 extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" void *GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void *window);
@@ -64,7 +64,7 @@ extern "C" ARM void BuildSkillPointsRemainingWindowText_ov002_021605d4(char *men
     char title[0x80];
     int memberList[4];
     char pointsText[0x40];
-    Struct_ov002_0215b8c8 titleBuffer;
+    TextBuffer_ov002_0215b8c8 titleBuffer;
     if (buffer == 0) return;
     GameState *gameState = GameState::GetInstance();
     short cursorIndex     = *(short *) (menu + 0x1c08);
@@ -78,8 +78,8 @@ extern "C" ARM void BuildSkillPointsRemainingWindowText_ov002_021605d4(char *men
     if (memberData == 0) return;
     const char *titleText = ((StringList*)((Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x1005);
     __clear(title, sizeof(title));
-    titleBuffer.unknown_0_ = title;
-    func_ov002_0215b8c8(&titleBuffer, titleText, 0);
+    titleBuffer.pBuffer_0_ = title;
+    AppendCenteredText_ov002_0215b8c8(&titleBuffer, titleText, 0);
     func_02041fac(buffer, (int) title, 0x10);
     void *messageWindow = GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-extern "C" void func_ov002_0215a920(void*);
+extern "C" void ClearSavedMenuCursors_ov002_0215a920(void*);
 
 #if defined(jpn)
 #define RG(usa, jpn) (jpn)
@@ -17,9 +17,9 @@ extern "C" ARM int RestoreMenuCursors_ov002_0215a8cc(char* menu) {
     void* savedCursors = (void*)(menu + RG(0x13c + 0x2400, 0x364 + 0x2000));
     unsigned int miscCursorIndex = *(unsigned int*)(menu + 0x2000 + RG(0x544, 0x36c));
     *(short*)(menu + RG(0x1b00 + 0xfe, 0x1a00 + 0xc6)) = (short)miscCursorIndex;
-    func_ov002_0215a920(savedCursors);
+    ClearSavedMenuCursors_ov002_0215a920(savedCursors);
     char* resources = (char*)GetGameResources();
     void* fieldMenuTask = *(void**)(resources + 0x3000 + RG(0x71c, 0x50c));
-    func_ov002_0215a920((char*)fieldMenuTask + 0x24);
+    ClearSavedMenuCursors_ov002_0215a920((char*)fieldMenuTask + 0x24);
     return 1;
 }
