@@ -43,7 +43,7 @@ struct Struct_02095924_2;
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);
 extern "C" void func_02012de8(void);
 struct Struct_ov000_02166880;
-extern "C" void func_02015438(void* arg0);
+extern "C" void UpdateZone_02015438(void* zone);
 extern "C" void func_020d84f4(void);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov000_02166880(unsigned char* arg0) {
     for (;;) {
         func_02012de8();
         ((BackgroundLoader*)(var1))->RemoveAllLocks();
-        func_02015438(arg0 + REGION_OFFSET_0 + 0xc00);
+        UpdateZone_02015438(arg0 + REGION_OFFSET_0 + 0xc00);
         if (*(int*)(arg0 + 0x1000 + REGION_OFFSET_4) == 0) break;
         func_020d84f4();
     }

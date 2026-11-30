@@ -53,7 +53,7 @@ struct Struct_ov000_02160620 {
 };
 
 extern "C" LocalWireless_0202b2f0* func_0202ae18();
-extern "C" void func_02015438(void*);
+extern "C" void UpdateZone_02015438(void*);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void*);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov000_021735d0(void*, unsigned int);
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov000_02160620(Struct_ov000_02160620_2* arg0) {
     LocalWireless_0202b2f0* var1 = func_0202ae18();
     unsigned char* var2 = (unsigned char*)GetGameResources();
     if (arg0->unknown_55f4_ & 0x200) {
-        func_02015438(arg0->unknown_ec8_);
+        UpdateZone_02015438(arg0->unknown_ec8_);
         if (arg0->unknown_55cc_)
             UpdateAccoladeDisplay_ov023_021eb43c(arg0->unknown_55cc_);
         if (arg0->unknown_5574_ == 0 && (arg0->unknown_55f4_ & 0x40000) == 0 && (arg0->unknown_55f4_ & 0x80000) != 0 &&

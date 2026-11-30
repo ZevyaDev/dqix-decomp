@@ -8,23 +8,23 @@ struct Struct_02013fb4;
 
 extern "C" void func_0201c724(int arg0, void* arg1, Struct_02013fb4* arg2, int arg3);
 
-// USA: func_02013fb4
-extern "C" ARM int func_02013fb4(Zone3D* arg0) {
-    Zone3D* var0 = arg0;
-    if (var0->mapListLoadHandle_ < 0)
+// USA: FinishZoneMapListLoad_02013fb4
+extern "C" ARM int FinishZoneMapListLoad_02013fb4(Zone3D* zone) {
+    Zone3D* loadingZone = zone;
+    if (loadingZone->mapListLoadHandle_ < 0)
         return 1;
 
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    if (!var1->GetTaskStatus(var0->mapListLoadHandle_))
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (!loader->GetTaskStatus(loadingZone->mapListLoadHandle_))
         return 0;
 
-    void* var2;
-    unsigned int var3;
-    var1->GetLoadedFileByID(var0->mapListLoadHandle_, &var2, &var3);
-    func_0201c724(var0->currentZoneID_, &var0->substruct_c_,
-                 static_cast<Struct_02013fb4*>(var2), var3);
-    var1->RemoveTask(var0->mapListLoadHandle_);
-    var0->mapListLoadHandle_ = -1;
-    func_0201403c(var0);
+    void* fileData;
+    unsigned int fileSize;
+    loader->GetLoadedFileByID(loadingZone->mapListLoadHandle_, &fileData, &fileSize);
+    func_0201c724(loadingZone->currentZoneID_, &loadingZone->substruct_c_,
+                 static_cast<Struct_02013fb4*>(fileData), fileSize);
+    loader->RemoveTask(loadingZone->mapListLoadHandle_);
+    loadingZone->mapListLoadHandle_ = -1;
+    QueueZoneAMBLLoad_0201403c(loadingZone);
     return 1;
 }

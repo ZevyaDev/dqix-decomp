@@ -34,81 +34,81 @@ extern char data_020ef14b;
 extern char data_020ef150;
 
 // KEEP-NAME
-// USA: func_02014108
-extern "C" ARM int func_02014108(Zone3D* arg0) {
-    if (arg0->mapAMBLLoadHandle_ < 0) {
+// USA: FinishZoneAMBLLoad_02014108
+extern "C" ARM int FinishZoneAMBLLoad_02014108(Zone3D* zone) {
+    if (zone->mapAMBLLoadHandle_ < 0) {
         return 1;
     }
 
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (!var0->GetTaskStatus(arg0->mapAMBLLoadHandle_)) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (!loader->GetTaskStatus(zone->mapAMBLLoadHandle_)) {
         return 0;
     }
 
-    if (var0->GetDetailedTaskStatus(arg0->mapAMBLLoadHandle_) != 2) {
-        var0->RemoveTask(arg0->mapAMBLLoadHandle_);
-        arg0->mapAMBLLoadHandle_ = -1;
+    if (loader->GetDetailedTaskStatus(zone->mapAMBLLoadHandle_) != 2) {
+        loader->RemoveTask(zone->mapAMBLLoadHandle_);
+        zone->mapAMBLLoadHandle_ = -1;
         return 1;
     }
 
-    void* var1;
-    unsigned int var2;
-    var0->GetLoadedFileByID(arg0->mapAMBLLoadHandle_, &var1, &var2);
+    void* fileData;
+    unsigned int fileSize;
+    loader->GetLoadedFileByID(zone->mapAMBLLoadHandle_, &fileData, &fileSize);
 
-    for (int var3 = 0; var3 < 2; var3++) {
-        NarcHandle var4;
-        if (var4.Initialize(&data_020ef13a, static_cast<const unsigned char*>(var1))) {
-            NitroVM var5;
-            unsigned int var6 = 0;
-            NitroVM_Initialize(&var5);
-            while (PrepareReadFileInNARCByID(&var5, &var4, var6)) {
-                char var7[0x50];
-                NitroVM_WriteOutFilePath(&var5, var7, 0x50);
-                char* var8 = strrchr(var7, '.');
-                if (var8 == 0) {
-                    NitroVM_FinishRead(&var5);
-                    var6++;
+    for (int pass = 0; pass < 2; pass++) {
+        NarcHandle narc;
+        if (narc.Initialize(&data_020ef13a, static_cast<const unsigned char*>(fileData))) {
+            NitroVM machine;
+            unsigned int fileIndex = 0;
+            NitroVM_Initialize(&machine);
+            while (PrepareReadFileInNARCByID(&machine, &narc, fileIndex)) {
+                char filePath[0x50];
+                NitroVM_WriteOutFilePath(&machine, filePath, 0x50);
+                char* extension = strrchr(filePath, '.');
+                if (extension == 0) {
+                    NitroVM_FinishRead(&machine);
+                    fileIndex++;
                     continue;
                 }
-                unsigned int var9 = var5.fileInfo.endOffset - var5.fileInfo.startOffset;
-                NitroVM_FinishRead(&var5);
-                const void* var10 = var4.GetFileByIndex(var6);
-                if (var3 == 0) {
-                    if (strcmp(&data_020ef13e, var8) == 0) {
-                        func_0201445c(arg0, var10, var9, var7);
+                unsigned int entrySize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
+                NitroVM_FinishRead(&machine);
+                const void* entryData = narc.GetFileByIndex(fileIndex);
+                if (pass == 0) {
+                    if (strcmp(&data_020ef13e, extension) == 0) {
+                        func_0201445c(zone, entryData, entrySize, filePath);
                     }
-                } else if (var3 == 1) {
-                    if (strcmp(&data_020ef145, var8) == 0) {
-                        func_02014390(arg0, var10, var9);
-                    } else if (strcmp(&data_020ef14b, var8) == 0) {
-                        SafeAllocator* var11 = arg0->pAllocator_68_;
-                        unsigned int var12;
-                        void* var13 = DecompressLZ77FileIntoScratchSpace(&(*var11), var10, &var12);
-                        func_0205e104(arg0->substruct_c_.buffer1, var11, var13, var12);
-                    } else if (strcmp(&data_020ef150, var8) == 0) {
-                        func_020143d8(arg0, var10, var9);
+                } else if (pass == 1) {
+                    if (strcmp(&data_020ef145, extension) == 0) {
+                        func_02014390(zone, entryData, entrySize);
+                    } else if (strcmp(&data_020ef14b, extension) == 0) {
+                        SafeAllocator* allocator = zone->pAllocator_68_;
+                        unsigned int decompressedSize;
+                        void* decompressed = DecompressLZ77FileIntoScratchSpace(&(*allocator), entryData, &decompressedSize);
+                        func_0205e104(zone->substruct_c_.buffer1, allocator, decompressed, decompressedSize);
+                    } else if (strcmp(&data_020ef150, extension) == 0) {
+                        func_020143d8(zone, entryData, entrySize);
                     }
                 }
-                var6++;
+                fileIndex++;
             }
-            var4.Destroy();
+            narc.Destroy();
         }
 
-        if (var3 == 0) {
-            unsigned int var14 = arg0->pAllocator_4c_->GetMaxPossibleAllocation();
-            void* var15 = arg0->pAllocator_4c_->Allocate(var14);
-            if (var15 == 0) {
+        if (pass == 0) {
+            unsigned int blockSize = zone->pAllocator_4c_->GetMaxPossibleAllocation();
+            void* block = zone->pAllocator_4c_->Allocate(blockSize);
+            if (block == 0) {
                 func_020c9be0();
             }
-            arg0->internalAllocator_.ResetAllocatorPointer();
-            arg0->internalAllocator_.CreateTypeA(var15, var14);
-            arg0->pAllocator_68_ = &arg0->internalAllocator_;
-            arg0->internalAllocator_.Reset();
+            zone->internalAllocator_.ResetAllocatorPointer();
+            zone->internalAllocator_.CreateTypeA(block, blockSize);
+            zone->pAllocator_68_ = &zone->internalAllocator_;
+            zone->internalAllocator_.Reset();
         }
     }
 
-    var0->RemoveTask(arg0->mapAMBLLoadHandle_);
-    arg0->mapAMBLLoadHandle_ = -1;
-    _ZN6Zone3D13func_02014b04Ev(arg0);
+    loader->RemoveTask(zone->mapAMBLLoadHandle_);
+    zone->mapAMBLLoadHandle_ = -1;
+    _ZN6Zone3D13func_02014b04Ev(zone);
     return 1;
 }

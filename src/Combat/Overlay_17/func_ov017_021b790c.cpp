@@ -207,7 +207,7 @@ extern "C" void func_ov017_021cedf4(int arg0, int arg1, int arg2);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_02015438(void* arg0);
+extern "C" void UpdateZone_02015438(void* zone);
 extern "C" Struct_0205859c* GetEffectManager_02057924(void);
 extern "C" void func_0205859c(Struct_0205859c* arg0);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -385,7 +385,7 @@ extern "C" ARM void func_ov017_021b790c(Struct_ov017_021b790c_4* arg0, Queue_020
             ((Zone3D*)var27)->SwitchZone(*(unsigned short*)var27, 0);
             while (*(int*)(var27 + SCENE_ZONE_LOCKS_021b790c) != 0) {
                 var28->RemoveAllLocks();
-                func_02015438(var27);
+                UpdateZone_02015438(var27);
             }
         }
         func_0205859c(GetEffectManager_02057924());

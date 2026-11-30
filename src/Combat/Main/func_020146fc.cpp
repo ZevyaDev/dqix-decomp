@@ -99,7 +99,7 @@ extern "C" ARM int func_020146fc(Zone3D* arg0)
 
     if (arg0->unknown_42c_ == 1)
     {
-        func_020145a8(arg0);
+        QueueZoneAMDJLoad_020145a8(arg0);
         return 0;
     }
 

@@ -24,7 +24,7 @@ enum { Enum_ov017_021a1284_1253 = 0x4e5, Enum_ov017_021a1284_1276 = 0x4fc, Enum_
 struct TextureVRAMArea_0203d028;
 struct Struct_02018300_3;
 struct Struct_0203de2c_3;
-struct Struct_02058564_2;
+struct EffectManager_02058564_2;
 struct Party_02048150;
 struct Struct_ov017_021a1284_7;
 struct Struct_ov017_021a1284_8 {
@@ -79,7 +79,7 @@ struct Struct_ov017_021a1284_6 { char unknown_0_[0x56b]; unsigned char unknown_5
 struct NPCManager_0203dce4_2;
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c();
 extern "C" Zone3D* GetZone3D_02012fe4();
-extern "C" Struct_02058564_2* GetEffectManager_02057924();
+extern "C" EffectManager_02058564_2* GetEffectManager_02057924();
 extern "C" int* func_0202ae18();
 extern "C" GameResources* GetResources_0200fb8c(int*);
 extern "C" void* GetMessageWindow_020421a0();
@@ -116,7 +116,7 @@ extern "C" void func_0203d018(unsigned char*);
 extern "C" void func_0203de2c(Struct_0203de2c_3*);
 extern "C" void func_ov017_0218f79c(void*);
 extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources*);
-extern "C" void func_02058564(Struct_02058564_2*);
+extern "C" void RestageEffectResourceTextures_02058564(EffectManager_02058564_2*);
 extern "C" void SetMessageWindowTextureArena_02042b30(void*, void*);
 extern "C" void InitMessageGlyphs_020432c4(void*);
 extern "C" int QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov017_021a1284(Struct_ov017_021a1284* arg0, void* arg1)
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
     Zone3D* var2 = GetZone3D_02012fe4();
     NPCManager_0203dce4_2* var3 = GetNPCManager_0203cf4c();
-    Struct_02058564_2* var4 = GetEffectManager_02057924();
+    EffectManager_02058564_2* var4 = GetEffectManager_02057924();
     int* var5 = func_0202ae18();
     GameObject* var6 = var0->GetUnknownGameObject();
     GameResources* var7 = GetResources_0200fb8c((int*)var0);
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov017_021a1284(Struct_ov017_021a1284* arg0, void* arg1)
         func_0203de2c((Struct_0203de2c_3*)var3);
         func_ov017_0218f79c(var7);
         StageMonsterModelTemplateTextures_ov017_021a2840(var7);
-        func_02058564(var4);
+        RestageEffectResourceTextures_02058564(var4);
         SetMessageWindowTextureArena_02042b30(var8, ((Struct_ov017_021a1284_3*)var7)->unknown_87c_);
         ((TextureArena*)((TextureVRAMArea_0203d028*)((Struct_ov017_021a1284_3*)var7)->unknown_87c_))->Reset();
         ((TextureArena*)(((Struct_ov017_021a1284_3*)var7)->unknown_87c_))->Restore();
