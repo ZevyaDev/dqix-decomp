@@ -20,7 +20,7 @@ struct MenuLayout_0207fdcc_2;
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int func_020811d0(struct MenuLayout_0207fdcc_2* arg0, int arg1);
-extern "C" void func_02080a6c(void* arg0, int arg1, short arg2, short* arg3, short* arg4, short* arg5, short* arg6);
+extern "C" void GetMenuLayoutTextRect_02080a6c(void* menuLayout, int windowId, short textId, short* outX, short* outY, short* outWidth, short* outHeight);
 extern "C" void func_ov003_021604f4(char* arg0, int arg1, int arg2, short arg3, unsigned char arg4);
 
 struct Struct_ov003_0216052c {
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
                 short var6 = data_ov003_0217f448[var2][var5];
                 if (var6 >= 0) {
                     short var7, var8, var9, var10;
-                    func_02080a6c(var0, var3, var6, &var7, &var8, &var9, &var10);
+                    GetMenuLayoutTextRect_02080a6c(var0, var3, var6, &var7, &var8, &var9, &var10);
 #if !defined(jpn)
                     var10 = (16 - var10) >> 1;
 #endif

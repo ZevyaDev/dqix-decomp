@@ -2,23 +2,23 @@
 
 extern "C" void* GetMenuLayoutWindowEntryByIndex_0207f100(unsigned char* windowEntries, short index);
 
-// USA: func_020810b4
-extern "C" ARM void* func_020810b4(unsigned char* arg0, short arg1) {
-    short var0 = *(short*)(arg0 + 0x10);
-    short var1;
-    for (var1 = 0; var1 < var0; var1++) {
-        unsigned char* var2 = (unsigned char*)GetMenuLayoutWindowEntryByIndex_0207f100(arg0 + 0xc, var1);
-        if (var2 == NULL) {
+// USA: FindMenuLayoutWindowEntryByTextId_020810b4
+extern "C" ARM void* FindMenuLayoutWindowEntryByTextId_020810b4(unsigned char* menuLayout, short textId) {
+    short windowCount = *(short*)(menuLayout + 0x10);
+    short i;
+    for (i = 0; i < windowCount; i++) {
+        unsigned char* windowEntry = (unsigned char*)GetMenuLayoutWindowEntryByIndex_0207f100(menuLayout + 0xc, i);
+        if (windowEntry == NULL) {
             continue;
         }
         {
-            unsigned char var3 = 0;
-            while (var3 < var2[0x13]) {
-                short* var4 = *(short**)(var2 + 0);
-                if (arg1 == var4[var3]) {
-                    return var2;
+            unsigned char j = 0;
+            while (j < windowEntry[0x13]) {
+                short* textIds = *(short**)(windowEntry + 0);
+                if (textId == textIds[j]) {
+                    return windowEntry;
                 }
-                var3 = var3 + 1;
+                j = j + 1;
             }
         }
     }

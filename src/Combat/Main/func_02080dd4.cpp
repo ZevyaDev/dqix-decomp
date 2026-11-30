@@ -17,7 +17,7 @@ struct MenuLayout_02080dd4 {
 extern "C" int func_02080e40(void* arg0, int arg1, int arg2, int arg3);
 extern "C" struct MenuLayoutTextEntry_0207f6ac* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
 
-extern "C" void func_02080558(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void HighlightMenuLayoutText_02080558(void* menuLayout, int windowId, int textId, int isExclusive, unsigned char isRedrawn);
 
 // USA: HighlightTouchedMenuLayoutText_02080dd4
 extern "C" ARM int HighlightTouchedMenuLayoutText_02080dd4(void* layout, int windowId, int x, int y,
@@ -34,6 +34,6 @@ extern "C" ARM int HighlightTouchedMenuLayoutText_02080dd4(void* layout, int win
     if (textEntry->unknown_2a_ & 4) {
         *isTouchedAgain = 1;
     }
-    func_02080558(menuLayout, windowId, textId, 1, isRedrawn);
+    HighlightMenuLayoutText_02080558(menuLayout, windowId, textId, 1, isRedrawn);
     return textId;
 }
