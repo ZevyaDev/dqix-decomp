@@ -18,21 +18,21 @@ struct Notice_02093ad8 {
     unsigned char unknown_33_;
 };
 
-extern "C" void func_02093980(char* arg0);
-extern "C" void func_02093b54(Notice_02093ad8* arg0, Notice_02093ad8* arg1);
+extern "C" void ResetNotice_02093980(char* noticeBytes);
+extern "C" void CopyNotice_02093b54(Notice_02093ad8* destination, Notice_02093ad8* source);
 
-// USA: func_02093ad8
-extern "C" ARM void func_02093ad8(void* arg0, Notice_02093ad8* arg1, Notice_02093ad8* arg2, int arg3) {
-    int var0;
-    for (var0 = 0; var0 < 8; var0++) {
-        func_02093980((char*)(arg2 + var0));
+// USA: MoveNotices_02093ad8
+extern "C" ARM void MoveNotices_02093ad8(void* noticeQueue, Notice_02093ad8* source, Notice_02093ad8* destination, int count) {
+    int destinationIndex;
+    for (destinationIndex = 0; destinationIndex < 8; destinationIndex++) {
+        ResetNotice_02093980((char*)(destination + destinationIndex));
     }
-    int var1;
-    for (var1 = 0; var1 < arg3; var1++) {
-        func_02093b54(arg2 + var1, arg1 + var1);
+    int copyIndex;
+    for (copyIndex = 0; copyIndex < count; copyIndex++) {
+        CopyNotice_02093b54(destination + copyIndex, source + copyIndex);
     }
-    int var2;
-    for (var2 = 0; var2 < 8; var2++) {
-        func_02093980((char*)(arg1 + var2));
+    int sourceIndex;
+    for (sourceIndex = 0; sourceIndex < 8; sourceIndex++) {
+        ResetNotice_02093980((char*)(source + sourceIndex));
     }
 }

@@ -21,14 +21,14 @@ struct Struct_020938f0 {
     unsigned char unknown_3cd_;
 };
 
-extern "C" void func_02093980(char* arg0);
+extern "C" void ResetNotice_02093980(char* noticeBytes);
 
 // USA: func_020938f0
 extern "C" ARM void func_020938f0(char* arg0) {
     int var0;
     for (var0 = 0; var0 < 8; var0++) {
-        func_02093980(arg0 + var0 * (IS_JPN ? 0x10 : 0x34));
-        func_02093980(arg0 + (IS_JPN ? 0x80 : 0x1a0) + var0 * (IS_JPN ? 0x10 : 0x34));
+        ResetNotice_02093980(arg0 + var0 * (IS_JPN ? 0x10 : 0x34));
+        ResetNotice_02093980(arg0 + (IS_JPN ? 0x80 : 0x1a0) + var0 * (IS_JPN ? 0x10 : 0x34));
     }
     struct Struct_020938f0* var1 = (struct Struct_020938f0*)arg0;
     var1->unknown_340_ = -1;

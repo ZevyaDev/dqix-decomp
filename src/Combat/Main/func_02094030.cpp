@@ -37,9 +37,9 @@ struct NoticeQueue_02094030 {
     unsigned char unknown_3cd_;
 };
 
-extern "C" void func_02093980(char* arg0);
-extern "C" void func_02093b54(struct Notice_02093ad8* arg0, struct Notice_02093ad8* arg1);
-extern "C" int func_0209372c(int arg0);
+extern "C" void ResetNotice_02093980(char* noticeBytes);
+extern "C" void CopyNotice_02093b54(struct Notice_02093ad8* destination, struct Notice_02093ad8* source);
+extern "C" int GetNoticeCategory_0209372c(int noticeId);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 
@@ -56,7 +56,7 @@ extern "C" ARM int QueueNotice_02094030(struct NoticeQueue_02094030* noticeQueue
     if (noticeQueue->noticeCount_3cb_ >= 8) return 1;
 
     struct Notice_02093ad8* notice = &noticeQueue->notices_0_[noticeQueue->noticeCount_3cb_];
-    func_02093980((char*)notice);
+    ResetNotice_02093980((char*)notice);
 
     if (member == 0 || noticeId == 3) {
         char* storedName = gameResources->unknown_435c_[memberIndex];
@@ -72,16 +72,16 @@ extern "C" ARM int QueueNotice_02094030(struct NoticeQueue_02094030* noticeQueue
         noticeQueue->unknown_3cd_ |= 1;
     }
 
-    unsigned int category = (unsigned int)func_0209372c(notice->noticeId_30_);
+    unsigned int category = (unsigned int)GetNoticeCategory_0209372c(notice->noticeId_30_);
     noticeQueue->noticeCount_3cb_++;
 
     int i;
     for (i = noticeQueue->noticeCount_3cb_ - 1; i >= 2; i--) {
-        if (func_0209372c(noticeQueue->notices_0_[i - 1].noticeId_30_) <= category) break;
+        if (GetNoticeCategory_0209372c(noticeQueue->notices_0_[i - 1].noticeId_30_) <= category) break;
         struct Notice_02093ad8 noticeCopy;
-        func_02093b54(&noticeCopy, &noticeQueue->notices_0_[i]);
-        func_02093b54(&noticeQueue->notices_0_[i], &noticeQueue->notices_0_[i - 1]);
-        func_02093b54(&noticeQueue->notices_0_[i - 1], &noticeCopy);
+        CopyNotice_02093b54(&noticeCopy, &noticeQueue->notices_0_[i]);
+        CopyNotice_02093b54(&noticeQueue->notices_0_[i], &noticeQueue->notices_0_[i - 1]);
+        CopyNotice_02093b54(&noticeQueue->notices_0_[i - 1], &noticeCopy);
     }
     return 0;
 }

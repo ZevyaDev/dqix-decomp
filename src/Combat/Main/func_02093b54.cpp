@@ -18,13 +18,13 @@ struct Notice_02093ad8 {
     unsigned char unknown_33_;
 };
 
-// USA: func_02093b54
-extern "C" ARM void func_02093b54(struct Notice_02093ad8* arg0, struct Notice_02093ad8* arg1) {
-    arg0->name_0_ = arg1->name_0_;
+// USA: CopyNotice_02093b54
+extern "C" ARM void CopyNotice_02093b54(struct Notice_02093ad8* destination, struct Notice_02093ad8* source) {
+    destination->name_0_ = source->name_0_;
 #if defined(jpn)
-    arg0->unknown_b_ = arg1->unknown_b_;
+    destination->unknown_b_ = source->unknown_b_;
 #endif
-    arg0->noticeId_30_ = arg1->noticeId_30_;
-    arg0->memberIndex_32_ = arg1->memberIndex_32_;
-    arg0->unknown_33_ = arg1->unknown_33_;
+    destination->noticeId_30_ = source->noticeId_30_;
+    destination->memberIndex_32_ = source->memberIndex_32_;
+    destination->unknown_33_ = source->unknown_33_;
 }
