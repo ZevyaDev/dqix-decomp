@@ -34,7 +34,7 @@ struct GameState;
 extern "C" void* GetParty_02010828(GameState*);
 
 struct MenuLayout_0207fdcc_2;
-struct Struct_0207fdf0_2;
+struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 struct ItemTable_0201099c_10;
@@ -52,7 +52,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
-extern "C" void func_0207fdf0(struct Struct_0207fdf0_2* arg0, int arg1);
+extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" signed char GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3* bag, int itemId);
 extern "C" unsigned int func_ov003_02175898(char* arg0, void* arg1);
 extern "C" int func_ov003_021758cc(char* arg0, int arg1);
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
     int var3 = *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0));
 
     if (var3 == 0) {
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         (*(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)))++;
         return;
     }
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
             int var10 = var9->unknown_8_0_;
             int var11 = func_ov003_021784bc(var1, *(short*)(arg0 + (0x1000 + 0x3a - Enum_ov003_02178910_0)), var10, *(int*)(arg0 + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
             if (var11 == 0) {
-                func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
                 *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x1b;
                 *(short*)(arg0 + (0x1000 + 0x38 - Enum_ov003_02178910_0)) = 4;
                 *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
@@ -190,7 +190,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
                     var21 = (var23 < (var22 << 1)) ? 1 : 0;
                 }
                 if (var21 != 0) {
-                    func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+                    CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
                     *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 2;
                     *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 5;
                     return;
@@ -302,7 +302,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
         int var40 = g_keyManager.TestKeysPressed(0x401);
         if (var40 != 0 || var39 == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x1f;
             if (*(unsigned char*)(arg0 + (0x1000 + 0x3c - Enum_ov003_02178910_0)) == 1) {
                 *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 2;
@@ -335,7 +335,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
 
             *(unsigned short*)(arg0 + (0x1000 + 0x46 - Enum_ov003_02178910_0)) &= ~0x1000;
             func_ov003_02175924((char*)arg0);
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             struct ItemData_0201099c_9* var43 = *(struct ItemData_0201099c_9**)(arg0 + 8);
             if (inline_ov003_02178910_2(var43)) {
                 *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 3;
@@ -367,7 +367,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
 
         CloseMenuLayoutWindow_0207fdcc(var2, 9);
         CloseMenuLayoutWindow_0207fdcc(var2, 0xa);
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x2f;
         *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
         *(unsigned short*)(arg0 + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
@@ -417,7 +417,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
         }
 
         func_ov003_02175cb0((char*)arg0, 0);
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
         *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
         *(unsigned short*)(arg0 + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
@@ -481,7 +481,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + (0x88c - Enum_ov003_02178910_0)));
             *(void**)(arg0 + (0xff8 - Enum_ov003_02178910_0)) = 0;
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             int var63 = GetEquipRestrictions_020dd4c4(*(signed char*)(arg0 + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(arg0 + 8));
             if (var63 != 0) {
                 *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x19;
@@ -523,7 +523,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
         if (var68 == 0) return;
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(arg0 + (0xff8 - Enum_ov003_02178910_0)) = 0;
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         func_ov003_02175cb0((char*)arg0, 0);
         *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
         *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
@@ -572,7 +572,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
             short var76 = *(short*)(arg0 + (0x1000 + 0xa - Enum_ov003_02178910_0)) - var75;
             int var77 = ((int*)(arg0 + (0x1000 + 0x1c - Enum_ov003_02178910_0)))[var76];
             *(unsigned char*)(arg0 + (0x1000 + 0x43 - Enum_ov003_02178910_0)) = var77;
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
 
             struct Struct_0203d028_2* var78 = (Struct_0203d028_2*)GameState::GetInstance();
             struct Struct_0203d028_3* var79 = (Struct_0203d028_3*)((GameState*)var78)->GetPartyMemberByIndex(*(signed char*)(arg0 + (0x1000 + 0x43 - Enum_ov003_02178910_0)));
@@ -629,7 +629,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
                 return;
             }
 
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x18;
             *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;
             *(unsigned short*)(arg0 + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
@@ -644,7 +644,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
 
         int var91 = func_ov003_021766e8(arg0);
         if (var91 == 0) return;
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(arg0 + (0xff8 - Enum_ov003_02178910_0)) = 0;
         *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x18;
@@ -704,7 +704,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
             *(unsigned short*)(arg0 + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
             return;
         }
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         func_ov003_02175cb0((char*)arg0, 0);
         *(short*)(arg0 + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 9;
         *(unsigned char*)(arg0 + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 1;

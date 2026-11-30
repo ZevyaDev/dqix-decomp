@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-struct Struct_0207fdf0_2;
+struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 
-extern "C" void func_0207fdf0(struct Struct_0207fdf0_2* arg0, int arg1);
+extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
     if (var1 == 0) {
         *(short*)(arg0 + 0xf00 + 0x90) = 0;
         *(short*)(arg0 + 0xf00 + 0x92) = 0;
-        func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
         (*(unsigned char*)(arg0 + 0xf00 + 0xbb))++;
         return;
     }
@@ -59,12 +59,12 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             *(void**)(arg0 + 0xf74) = 0;
             if (func_ov003_02175f90(arg0) == 0) {
                 *(short*)(arg0 + 0xf00 + 0xb2) = 0x24;
-                func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
                 *(unsigned char*)(arg0 + 0xf00 + 0xbb) = 0;
                 *(unsigned short*)(arg0 + 0xf00 + 0xc2) |= 0x20;
                 return;
             }
-            func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
             *(unsigned char*)(arg0 + 0xf00 + 0xba) = 8;
             *(unsigned char*)(arg0 + 0xf00 + 0xbb) = 0;
             SetMenuLayoutWindowPalette_02080c68(var0, *(short*)(arg0 + 0xf00 + 0x7a), 1);
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             return;
         }
         if (func_ov003_021766e8(arg0)) {
-            func_0207fdf0((struct Struct_0207fdf0_2*)var0, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
             *(unsigned char*)(arg0 + 0xf00 + 0xba) = 3;
             *(unsigned char*)(arg0 + 0xf00 + 0xbb) = 0;
         }
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
     if (var3 == 0) {
         *(short*)(arg0 + 0x1000 + 0x14) = 0;
         *(short*)(arg0 + 0x1000 + 0x16) = 0;
-        func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
         (*(unsigned char*)(arg0 + 0x1000 + 0x3f))++;
         return;
     }
@@ -120,12 +120,12 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             *(void**)(arg0 + 0xff8) = 0;
             if (func_ov003_02175f90(arg0) == 0) {
                 *(short*)(arg0 + 0x1000 + 0x36) = 0x24;
-                func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
                 *(unsigned char*)(arg0 + 0x1000 + 0x3f) = 0;
                 *(unsigned short*)(arg0 + 0x1000 + 0x46) |= 0x20;
                 return;
             }
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             *(unsigned char*)(arg0 + 0x1000 + 0x3e) = 8;
             *(unsigned char*)(arg0 + 0x1000 + 0x3f) = 0;
             SetMenuLayoutWindowPalette_02080c68(var2, *(short*)(arg0 + 0xf00 + 0xfe), 1);
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             return;
         }
         if (func_ov003_021766e8(arg0)) {
-            func_0207fdf0((struct Struct_0207fdf0_2*)var2, 0);
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             *(unsigned char*)(arg0 + 0x1000 + 0x3e) = 3;
             *(unsigned char*)(arg0 + 0x1000 + 0x3f) = 0;
             *(void**)(arg0 + 0xff8) = 0;

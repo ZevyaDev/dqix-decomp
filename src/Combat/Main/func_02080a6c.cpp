@@ -5,7 +5,7 @@ struct MenuLayoutTextEntryList_0207f524;
 extern "C" void* FindMenuLayoutWindowEntry_0207f0ac(struct MenuLayoutWindowEntryList_0207f0ac* windowEntries, int windowId);
 extern "C" void* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
 
-struct Struct_02080a6c {
+struct MenuLayoutWindowEntry_02080a6c {
     short* pTextIds_0_;
     char unknown_4_[0xa - 4];
     short tileX_a_;
@@ -14,7 +14,7 @@ struct Struct_02080a6c {
     unsigned char textCount_13_;
 };
 
-struct Struct_02080a6c_2 {
+struct MenuLayoutTextEntry_02080a6c_2 {
     char unknown_0_[6];
     short x_6_;
     short y_8_;
@@ -24,7 +24,7 @@ struct Struct_02080a6c_2 {
 
 // USA: GetMenuLayoutTextRect_02080a6c
 extern "C" ARM void GetMenuLayoutTextRect_02080a6c(void* menuLayout, int windowId, short textId, short* outX, short* outY, short* outWidth, short* outHeight) {
-    struct Struct_02080a6c* windowEntry = (struct Struct_02080a6c*)FindMenuLayoutWindowEntry_0207f0ac((struct MenuLayoutWindowEntryList_0207f0ac*)((char*)menuLayout + 0xc), windowId);
+    struct MenuLayoutWindowEntry_02080a6c* windowEntry = (struct MenuLayoutWindowEntry_02080a6c*)FindMenuLayoutWindowEntry_0207f0ac((struct MenuLayoutWindowEntryList_0207f0ac*)((char*)menuLayout + 0xc), windowId);
     if (!windowEntry) {
         return;
     }
@@ -33,7 +33,7 @@ extern "C" ARM void GetMenuLayoutTextRect_02080a6c(void* menuLayout, int windowI
     unsigned char i;
     for (i = 0; i < windowEntry->textCount_13_; i++) {
         if (windowEntry->pTextIds_0_[i] == textId) {
-            struct Struct_02080a6c_2* textEntry = (struct Struct_02080a6c_2*)FindMenuLayoutTextEntry_0207f6ac((struct MenuLayoutTextEntryList_0207f524*)((char*)menuLayout + 4), textId);
+            struct MenuLayoutTextEntry_02080a6c_2* textEntry = (struct MenuLayoutTextEntry_02080a6c_2*)FindMenuLayoutTextEntry_0207f6ac((struct MenuLayoutTextEntryList_0207f524*)((char*)menuLayout + 4), textId);
             if (!textEntry) {
                 return;
             }
