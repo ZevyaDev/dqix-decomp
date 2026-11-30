@@ -6,8 +6,8 @@ struct Struct_ov004_0216e8f0 {
     unsigned char unknown_c_;
 };
 
-struct Struct_ov004_0216b7bc;
-extern "C" void func_ov011_02184ad8(struct Struct_ov004_0216b7bc* arg0);
+struct Menu_ov004_0216b7bc;
+extern "C" void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216b7bc* menu);
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_0216e8f0* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov004_0216e8f0(void* arg0) {
             var1->unknown_c_ &= ~0x10;
         }
     }
-    func_ov011_02184ad8((struct Struct_ov004_0216b7bc*)arg0);
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
     GameState* var2 = GameState::GetInstance();
     if (data_ov004_02171034[Enum_ov004_0216e8f0_3] != 6) {
         Struct_ov004_0216e8f0* var3 = FindMenuObjectById_ov023_021f6880(var0, 1);

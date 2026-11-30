@@ -5,7 +5,7 @@ struct SoundEffectManager_02108760_2;
 struct Struct_0209c3b4_2;
 struct StringList_02072a68_2;
 struct Struct_02000c9c_8;
-struct Struct_ov004_0216b7bc;
+struct Menu_ov004_0216b7bc;
 
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
@@ -14,7 +14,7 @@ extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned ch
 extern "C" void* func_ov004_0216b1c4(void* arg0, int arg1);
 extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
-extern "C" void func_ov011_02184ad8(struct Struct_ov004_0216b7bc* arg0);
+extern "C" void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216b7bc* menu);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 
 class Struct_ov004_0216c810_3 {
@@ -236,7 +236,7 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
         return 0;
     }
 
-    func_ov011_02184ad8((struct Struct_ov004_0216b7bc*)arg0);
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
     int var17;
     void* var18 = func_ov004_0216ae9c(arg0, 0xd2);
     func_ov023_021f8120(var18);
@@ -274,7 +274,7 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
         break;
     }
     data_ov004_02171034.unknown_c_ = var17;
-    func_ov011_02184ad8((struct Struct_ov004_0216b7bc*)arg0);
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
     if (var2 == 1 && data_ov004_02171034.unknown_3_ != 5) {
         func_ov004_0216ba70(arg0);
     }
