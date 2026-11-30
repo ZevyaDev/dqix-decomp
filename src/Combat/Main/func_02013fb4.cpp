@@ -6,7 +6,7 @@
 struct Struct_02000c9c_19;
 struct Struct_02013fb4;
 
-extern "C" void func_0201c724(int arg0, void* arg1, Struct_02013fb4* arg2, int arg3);
+extern "C" void RunMapListScript_0201c724(int zoneId, void* mapListRecord, Struct_02013fb4* fileData, int fileSize);
 
 // USA: FinishZoneMapListLoad_02013fb4
 extern "C" ARM int FinishZoneMapListLoad_02013fb4(Zone3D* zone) {
@@ -21,7 +21,7 @@ extern "C" ARM int FinishZoneMapListLoad_02013fb4(Zone3D* zone) {
     void* fileData;
     unsigned int fileSize;
     loader->GetLoadedFileByID(loadingZone->mapListLoadHandle_, &fileData, &fileSize);
-    func_0201c724(loadingZone->currentZoneID_, &loadingZone->substruct_c_,
+    RunMapListScript_0201c724(loadingZone->currentZoneID_, &loadingZone->substruct_c_,
                  static_cast<Struct_02013fb4*>(fileData), fileSize);
     loader->RemoveTask(loadingZone->mapListLoadHandle_);
     loadingZone->mapListLoadHandle_ = -1;

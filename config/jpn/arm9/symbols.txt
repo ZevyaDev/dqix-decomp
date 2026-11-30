@@ -586,7 +586,7 @@ func_0201c5f4 kind:function(arm,size=0x8) addr:0x0201c36c
 func_0201c5fc kind:function(arm,size=0x12c) addr:0x0201c374
 func_0201c714 kind:function(arm,size=0x8) addr:0x0201c4a0
 func_0201c71c kind:function(arm,size=0x8) addr:0x0201c4a8
-func_0201c724 kind:function(arm,size=0x78) addr:0x0201c4b0
+RunMapListScript_0201c724 kind:function(arm,size=0x78) addr:0x0201c4b0
 func_0201c79c kind:function(arm,size=0x28) addr:0x0201c528
 func_0201c7c4 kind:function(arm,size=0xe4) addr:0x0201c550
 func_0201c8a8 kind:function(arm,size=0x28) addr:0x0201c634
@@ -6558,7 +6558,7 @@ data_020ef2a6 kind:data(any) addr:0x020ef1e2
 data_020ef2ab kind:data(any) addr:0x020ef1e7
 data_020ef2b0 kind:data(any) addr:0x020ef1ec
 data_020ef2b5 kind:data(any) addr:0x020ef1f1
-data_020ef2bc kind:data(any) addr:0x020ef1f8
+gMapListZoneId_020ef2bc kind:data(any) addr:0x020ef1f8
 data_020ef2c0 kind:data(any) addr:0x020ef1fc
 data_020ef378 kind:data(any) addr:0x020ef2b4
 data_020ef388 kind:data(any) addr:0x020ef2c4
