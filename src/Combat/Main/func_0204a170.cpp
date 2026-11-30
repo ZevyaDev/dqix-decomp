@@ -9,7 +9,7 @@ extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 int fix32ReduceAngle0To2Pi(int angle);
 
 struct Struct_0204a170;
-extern "C" int func_020a3570(struct Struct_0204a170* arg0);
+extern "C" int GetKeyControlledCameraMode_020a3570(struct Struct_0204a170* camera);
 
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
@@ -56,7 +56,7 @@ extern "C" ARM void func_0204a170(struct Struct_0204a170_3* arg0) {
     }
 
     func_020a2d14(arg0);
-    if (func_020a3570((struct Struct_0204a170*)arg0) != 0) return;
+    if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)arg0) != 0) return;
     func_0204a4ac(arg0);
 
     const Vector3fix& var5 = ((Object3D*)arg0->unknown_21c_)->GetScale();
