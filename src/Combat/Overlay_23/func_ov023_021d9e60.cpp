@@ -12,8 +12,8 @@ struct TextWindow_0205d0e0 {
     unsigned short unknown_b8_;
     unsigned short unknown_ba_;
     unsigned char unknown_bc_[8];
-    unsigned char unknown_c4_;
-    unsigned char unknown_c5_[0xe0 - 0xc5];
+    unsigned char id_c4_;
+    unsigned char flags_c5_[0xe0 - 0xc5];
 };
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" int AppendText_02042058(char*, const char*);
