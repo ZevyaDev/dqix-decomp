@@ -8,12 +8,12 @@
 extern "C" int func_020d2ff0(const char* string);
 extern char data_ov002_0216d2fc[];
 
-// USA: func_ov002_02168d10
-extern "C" ARM void func_ov002_02168d10(unsigned char* arg0, int arg1) {
-    if (arg1 == 0) {
+// USA: SetAccoladeEntryName_ov002_02168d10
+extern "C" ARM void SetAccoladeEntryName_ov002_02168d10(unsigned char* entry, int name) {
+    if (name == 0) {
         return;
     }
-    memset(arg0 + 0xc, 0, 0x38);
-    int var0 = func_020d2ff0((const char*)(arg0 + 0xc));
-    sprintf((char*)(arg0 + 0xc) + var0, data_ov002_0216d2fc, arg1);
+    memset(entry + 0xc, 0, 0x38);
+    int nameLength = func_020d2ff0((const char*)(entry + 0xc));
+    sprintf((char*)(entry + 0xc) + nameLength, data_ov002_0216d2fc, name);
 }

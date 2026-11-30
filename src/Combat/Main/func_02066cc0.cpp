@@ -10,10 +10,10 @@ struct Struct_02066a6c_2 {
     struct Struct_02066cc0* unknown_440_;
 };
 
-// USA: func_02066cc0
-extern "C" ARM void func_02066cc0(struct Struct_02066a6c_2* arg0, short* arg1, short* arg2) {
-    if (arg0->unknown_440_ != NULL) {
-        *arg1 = arg0->unknown_440_->unknown_0_;
-        *arg2 = arg0->unknown_440_->unknown_2_;
+// USA: GetWindowFramePosition_02066cc0
+extern "C" ARM void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y) {
+    if (frame->unknown_440_ != NULL) {
+        *x = frame->unknown_440_->unknown_0_;
+        *y = frame->unknown_440_->unknown_2_;
     }
 }

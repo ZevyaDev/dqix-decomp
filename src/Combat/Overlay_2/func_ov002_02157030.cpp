@@ -9,14 +9,14 @@ extern "C" unsigned int FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int
 #define LIST_02157030 0xec8
 #endif
 
-// USA: func_ov002_02157030
-extern "C" ARM void func_ov002_02157030(unsigned int arg0, unsigned int arg1, short* arg2, short* arg3, short* arg4, short* arg5) {
-    char* var0 = (char*)FindTextWindow_0205d81c((TextWindowManager_0205d81c*)(arg0 + LIST_02157030), arg1);
-    if (var0 == 0) {
+// USA: GetMenuWindowRect_ov002_02157030
+extern "C" ARM void GetMenuWindowRect_ov002_02157030(unsigned int menu, unsigned int windowId, short* x, short* y, short* width, short* height) {
+    char* window = (char*)FindTextWindow_0205d81c((TextWindowManager_0205d81c*)(menu + LIST_02157030), windowId);
+    if (window == 0) {
         return;
     }
-    *arg2 = *(short*)(var0 + 0xac);
-    *arg3 = *(short*)(var0 + 0xae);
-    *arg4 = *(short*)(var0 + 0xa8);
-    *arg5 = *(short*)(var0 + 0xaa);
+    *x = *(short*)(window + 0xac);
+    *y = *(short*)(window + 0xae);
+    *width = *(short*)(window + 0xa8);
+    *height = *(short*)(window + 0xaa);
 }

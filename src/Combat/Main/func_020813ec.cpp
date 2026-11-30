@@ -10,7 +10,7 @@ extern "C" int FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2*, int);
 struct MenuLayoutWindowEntryList_0207f0ac;
 extern "C" int FindMenuLayoutWindowEntry_0207f0ac(MenuLayoutWindowEntryList_0207f0ac*, int);
 struct Struct_020813ec;
-extern "C" unsigned int func_02081e18(Struct_020813ec*, int);
+extern "C" unsigned int FindNextCharacterDataOffset_02081e18(Struct_020813ec*, int);
 struct Struct_020813ec_2;
 extern "C" int FindFreeMenuLayoutWindow_02081de0(Struct_020813ec_2*);
 extern "C" int ClearMenuLayoutWindowHighlights_020804fc(void *menuLayout, int windowId);
@@ -34,7 +34,7 @@ extern "C" ARM int OpenMenuLayoutWindow_020813ec(void *menuLayout, int windowId)
     }
 
     unsigned char bgIndex = *((unsigned char *)menuLayout + (IS_JPN ? 0x2e : 0x3a));
-    unsigned int characterDataOffset = func_02081e18((Struct_020813ec*)menuLayout, bgIndex);
+    unsigned int characterDataOffset = FindNextCharacterDataOffset_02081e18((Struct_020813ec*)menuLayout, bgIndex);
 
     if (window == 0) {
         window = FindFreeMenuLayoutWindow_02081de0((Struct_020813ec_2*)menuLayout);

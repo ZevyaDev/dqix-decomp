@@ -1,7 +1,7 @@
 #include "std_library_functions.h"
 #include <globaldefs.h>
 
-extern "C" void func_ov002_02157030(void *arg0, int arg1, short *arg2, short *arg3, short *arg4, short *arg5);
+extern "C" void GetMenuWindowRect_ov002_02157030(void *menu, int windowId, short *x, short *y, short *width, short *height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
 extern "C" void BuildItemListWindowText_ov002_0215c988(void *arg0, void *arg1, int arg2);
 #if defined(jpn)
@@ -30,7 +30,7 @@ extern "C" ARM void OpenItemListWindow_ov002_0215c8a4(char *menu) {
         hasPageArrows = 1;
     }
     short x = 0, y = 0, width = 1, height = 1;
-    func_ov002_02157030(menu, 4, &x, &y, &width, &height);
+    GetMenuWindowRect_ov002_02157030(menu, 4, &x, &y, &width, &height);
     x = x + width;
     SetNextTextWindow_ov002_0215be00(menu, 5, x, 1);
 

@@ -8,28 +8,28 @@
 extern "C" int func_020d2ff0(const char* string);
 extern char data_ov002_0216d2fc[];
 
-struct Struct_ov002_02168ca8 { int unknown_0_; char* unknown_4_; int unknown_8_; };
+struct Struct_ov002_02168ca8 { int unknown_0_; char* pText_4_; int unknown_8_; };
 struct Struct_ov002_02168ca8_2 {
     int unknown_0_;
-    char* unknown_4_;
+    char* pText_4_;
     int unknown_8_;
     char unknown_c_[0x38];
 #if defined(jpn)
-    char unknown_44_[0x118];
+    char textBuffer_44_[0x118];
 #else
-    char unknown_44_[0x200];
+    char textBuffer_44_[0x200];
 #endif
 };
 
-// USA: func_ov002_02168ca8
-extern "C" ARM void func_ov002_02168ca8(Struct_ov002_02168ca8_2* arg0, Struct_ov002_02168ca8* arg1) {
-    if (arg1 == 0) return;
-    arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->unknown_4_ = arg1->unknown_4_;
-    arg0->unknown_8_ = arg1->unknown_8_;
-    arg0->unknown_4_ = arg0->unknown_44_;
-    const char* var0 = arg1->unknown_4_;
-    if (var0 == 0) return;
-    memset(arg0->unknown_44_, 0, sizeof(arg0->unknown_44_));
-    sprintf(arg0->unknown_44_ + func_020d2ff0((const char*)arg0->unknown_44_), data_ov002_0216d2fc, var0);
+// USA: CopyAccoladeEntry_ov002_02168ca8
+extern "C" ARM void CopyAccoladeEntry_ov002_02168ca8(Struct_ov002_02168ca8_2* entry, Struct_ov002_02168ca8* source) {
+    if (source == 0) return;
+    entry->unknown_0_ = source->unknown_0_;
+    entry->pText_4_ = source->pText_4_;
+    entry->unknown_8_ = source->unknown_8_;
+    entry->pText_4_ = entry->textBuffer_44_;
+    const char* text = source->pText_4_;
+    if (text == 0) return;
+    memset(entry->textBuffer_44_, 0, sizeof(entry->textBuffer_44_));
+    sprintf(entry->textBuffer_44_ + func_020d2ff0((const char*)entry->textBuffer_44_), data_ov002_0216d2fc, text);
 }
