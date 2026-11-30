@@ -26,9 +26,9 @@ extern "C" ARM void RunMenuScript_ov011_021848a8(void* menu) {
             if (idleTicks > 0xe10) {
                 *(unsigned int*)((char*)menu + 0x1d0) = 0;
                 *(int*)((char*)menu + 0x10c) = 999;
-                unsigned char* pTitleBackgroundIndex = (unsigned char*)gameState + R(0x7c9d, 0x7f71);
-                unsigned char nextTitleBackgroundIndex = *pTitleBackgroundIndex + 1;
-                *pTitleBackgroundIndex = nextTitleBackgroundIndex % 3;
+                unsigned char* var2 = (unsigned char*)gameState + R(0x7c9d, 0x7f71);
+                unsigned char nextTitleBackgroundIndex = *var2 + 1;
+                *var2 = nextTitleBackgroundIndex % 3;
             }
         } else {
             *(unsigned int*)((char*)menu + 0x1d0) = 0;
