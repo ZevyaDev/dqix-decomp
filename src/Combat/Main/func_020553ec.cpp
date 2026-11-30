@@ -7,16 +7,16 @@
 #include "Resource/ResourceMutex.h"
 #include "std_library_functions.h"
 
-struct Struct_020553ac {
-    int unknown_0_;
-    int unknown_4_;
+struct EffectResource_020553ac {
+    int id_0_;
+    int pAllocator_4_;
     int unknown_8_;
     int unknown_c_;
     int unknown_10_;
     Object3D unknown_14_;
     char unknown_c0_[0x1e8 - 0xc0];
-    int unknown_1e8_;
-    int unknown_1ec_;
+    int hasBeffFile_1e8_;
+    int pNext_1ec_;
 };
 
 extern "C" void func_02054f80(void* arg0);
@@ -25,55 +25,55 @@ extern "C" ARM int func_02055180(void* arg0, void* arg1, void* arg2, void* arg3)
 extern const char data_020f04b4[];
 extern const char data_020f04b8[];
 
-// USA: func_020553ec
-extern "C" ARM int func_020553ec(void* arg0, int arg1, void* arg2, void* arg3, unsigned int arg4) {
-    Struct_020553ac* var0 = (Struct_020553ac*)arg0;
+// USA: LoadEffectResourceArchive_020553ec
+extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId, void* allocator, void* fileData, unsigned int fileSize) {
+    EffectResource_020553ac* resource = (EffectResource_020553ac*)effect;
 
-    ObjectArchiveLoadInfo var1;
-    NarcHandle var2;
-    NitroVM var3;
-    char var4[0x50];
+    ObjectArchiveLoadInfo loadInfo;
+    NarcHandle narc;
+    NitroVM machine;
+    char filePath[0x50];
 
-    var0->unknown_0_ = arg1;
-    var0->unknown_1e8_ = 0;
-    var0->unknown_14_.Initialize();
-    func_02054f80(&var0->unknown_c0_);
-    if (arg2 != 0) {
-        var0->unknown_4_ = (int)arg2;
+    resource->id_0_ = effectId;
+    resource->hasBeffFile_1e8_ = 0;
+    resource->unknown_14_.Initialize();
+    func_02054f80(&resource->unknown_c0_);
+    if (allocator != 0) {
+        resource->pAllocator_4_ = (int)allocator;
     }
 
-    var1.unk_0 = 0;
-    var1.unk_10 = 0;
-    var1.unk_14 = 0;
-    var1.unk_18 = 0;
-    var1.packageID = 0;
-    var1.fileData = arg3;
-    var1.unk_8 = (int)arg4;
-    var1.allocator = (SafeAllocator*)arg2;
-    var0->unknown_14_.LoadFromCHRArchive(&var1);
+    loadInfo.unk_0 = 0;
+    loadInfo.unk_10 = 0;
+    loadInfo.unk_14 = 0;
+    loadInfo.unk_18 = 0;
+    loadInfo.packageID = 0;
+    loadInfo.fileData = fileData;
+    loadInfo.unk_8 = (int)fileSize;
+    loadInfo.allocator = (SafeAllocator*)allocator;
+    resource->unknown_14_.LoadFromCHRArchive(&loadInfo);
 
     LockResourceMutex();
-    if (var2.Initialize(data_020f04b4, (const unsigned char*)arg3)) {
-        NitroVM_Initialize(&var3);
-        unsigned int var5;
-        for (var5 = 0; PrepareReadFileInNARCByID(&var3, &var2, var5); var5++) {
-            NitroVM_WriteOutFilePath(&var3, var4, sizeof(var4));
-            if (strstr(var4, data_020f04b8)) {
-                const void* var6 = var2.GetFileByIndex(var5);
-                unsigned int var7 = var3.fileInfo.endOffset - var3.fileInfo.startOffset;
-                unsigned int var8 = var7;
-                func_02055180((void*)&var0->unknown_c0_, arg2, (void*)var6, (void*)var8);
-                var0->unknown_1e8_ = 1;
-                NitroVM_FinishRead(&var3);
+    if (narc.Initialize(data_020f04b4, (const unsigned char*)fileData)) {
+        NitroVM_Initialize(&machine);
+        unsigned int fileIndex;
+        for (fileIndex = 0; PrepareReadFileInNARCByID(&machine, &narc, fileIndex); fileIndex++) {
+            NitroVM_WriteOutFilePath(&machine, filePath, sizeof(filePath));
+            if (strstr(filePath, data_020f04b8)) {
+                const void* beffFile = narc.GetFileByIndex(fileIndex);
+                unsigned int beffFileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
+                unsigned int beffSize = beffFileSize;
+                func_02055180((void*)&resource->unknown_c0_, allocator, (void*)beffFile, (void*)beffSize);
+                resource->hasBeffFile_1e8_ = 1;
+                NitroVM_FinishRead(&machine);
                 break;
             }
-            NitroVM_FinishRead(&var3);
+            NitroVM_FinishRead(&machine);
         }
-        var2.Destroy();
+        narc.Destroy();
     }
     UnlockResourceMutex();
-    if (var0->unknown_1e8_ == 0) {
-        var0->unknown_14_.MaybeSetBCFGAnimation(0, 0);
+    if (resource->hasBeffFile_1e8_ == 0) {
+        resource->unknown_14_.MaybeSetBCFGAnimation(0, 0);
     }
     return 1;
 }

@@ -5,9 +5,9 @@
 #include "Graphics/TextureArena.h"
 
 
-struct Struct_020553ac;
-extern "C" void func_020553ac(struct Struct_020553ac* arg0);
-extern "C" int func_020553ec(void* arg0, int arg1, void* arg2, void* arg3, unsigned int arg4);
+struct EffectResource_020553ac;
+extern "C" void ResetEffectResource_020553ac(struct EffectResource_020553ac* effect);
+extern "C" int LoadEffectResourceArchive_020553ec(void* effect, int effectId, void* allocator, void* fileData, unsigned int fileSize);
 
 struct Struct_020d6d90 {
     unsigned char unknown_0_[0x1ec];
@@ -56,8 +56,8 @@ extern "C" ARM int func_020d6d90(Struct_020d6d90_3* arg0, const void* arg1, Safe
             void* var8 = arg2->Allocate(var5);
             if (var7 != NULL && var8 != NULL) {
                 memcpy(var8, (void*)var6, var5);
-                func_020553ac((struct Struct_020553ac*)var7);
-                if (func_020553ec(var7, *var3, arg2, var8, var5) != 0) {
+                ResetEffectResource_020553ac((struct EffectResource_020553ac*)var7);
+                if (LoadEffectResourceArchive_020553ec(var7, *var3, arg2, var8, var5) != 0) {
                     if (var4 != NULL) {
                         var4->unknown_1ec_ = var7;
                     } else {
