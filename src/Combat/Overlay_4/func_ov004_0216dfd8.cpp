@@ -28,38 +28,38 @@ extern char data_ov004_02170720;
 extern char data_ov004_02170739;
 extern char data_ov023_021fe4f0;
 
-struct Struct_ov004_0216dfd8 { void* unknown_0_; char unknown_4_[Enum_ov004_0216dfd8_84 - 4]; };
+struct BackgroundMenuObject_ov004_0216dfd8 { void* vtable_0_; char unknown_4_[Enum_ov004_0216dfd8_84 - 4]; };
 
-// USA: func_ov004_0216dfd8
-extern "C" ARM int func_ov004_0216dfd8(void* arg0) {
-    void* var0 = 0;
-    unsigned char var1 = *((unsigned char*)GameState::GetInstance() + Enum_ov004_0216dfd8_32625);
-    switch (var1) {
-        case 0: var0 = &data_ov004_02170708; break;
-        case 1: var0 = &data_ov004_02170720; break;
-        case 2: var0 = &data_ov004_02170739; break;
+// USA: AddTitleUnderBackground_ov004_0216dfd8
+extern "C" ARM int AddTitleUnderBackground_ov004_0216dfd8(void* menu) {
+    void* fileName = 0;
+    unsigned char titleBackgroundIndex = *((unsigned char*)GameState::GetInstance() + Enum_ov004_0216dfd8_32625);
+    switch (titleBackgroundIndex) {
+        case 0: fileName = &data_ov004_02170708; break;
+        case 1: fileName = &data_ov004_02170720; break;
+        case 2: fileName = &data_ov004_02170739; break;
     }
 
-    void* var2 = func_ov011_021845f8(arg0, 3);
-    if (!var2) {
+    void* heap = func_ov011_021845f8(menu, 3);
+    if (!heap) {
         return 0;
     }
-    ((SafeAllocator*)((char*)var2 + 4))->GetSizeWithLargestBlockRemoved();
-    void* var3 = ((SafeAllocator*)((char*)var2 + 4))->Allocate(Enum_ov004_0216dfd8_84);
-    if (!var3) {
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    void* object = ((SafeAllocator*)((char*)heap + 4))->Allocate(Enum_ov004_0216dfd8_84);
+    if (!object) {
         return 0;
     }
 
-    struct Struct_ov004_0216dfd8 var4;
-    var4.unknown_0_ = &data_ov023_021fe4f0;
-    memcpy(var3, &var4, sizeof(Struct_ov004_0216dfd8));
+    struct BackgroundMenuObject_ov004_0216dfd8 objectTemplate;
+    objectTemplate.vtable_0_ = &data_ov023_021fe4f0;
+    memcpy(object, &objectTemplate, sizeof(BackgroundMenuObject_ov004_0216dfd8));
 
 #if defined(jpn)
-    func_ov023_021f745c(var3, arg0, 0x67, 3, var0, 0, 3, 2);
+    func_ov023_021f745c(object, menu, 0x67, 3, fileName, 0, 3, 2);
 #else
-    func_ov023_021f745c(var3, arg0, 0x67, 3, 0, var0, 0, 3, 2);
+    func_ov023_021f745c(object, menu, 0x67, 3, 0, fileName, 0, 3, 2);
 #endif
 
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(arg0), (struct MenuObject_ov004_0215c30c_2*)var3);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)object);
     return 0;
 }

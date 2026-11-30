@@ -4,8 +4,8 @@ extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void DrawMenuWindow_ov023_021f7eb8(void* window, void* menu, int characterDataOffset, int x, int y, int width, int height, int palette, int isTransparent, int isFrameless);
 extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
-struct Struct_ov004_0216b7bc;
-extern "C" ARM void func_ov011_02184ad8(Struct_ov004_0216b7bc* arg0);
+struct Menu_ov004_0216b7bc;
+extern "C" ARM void RequestMenuGridRefresh_ov011_02184ad8(Menu_ov004_0216b7bc* menu);
 
 extern unsigned char data_ov004_02171034;
 
@@ -52,6 +52,6 @@ extern "C" ARM int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3)
 		}
 		break;
 	}
-	func_ov011_02184ad8((Struct_ov004_0216b7bc*)arg0);
+	RequestMenuGridRefresh_ov011_02184ad8((Menu_ov004_0216b7bc*)arg0);
 	return arg2;
 }

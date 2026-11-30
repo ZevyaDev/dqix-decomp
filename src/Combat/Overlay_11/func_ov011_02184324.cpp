@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
-struct Struct_ov011_02184324 { char unknown_0_[0x18]; Struct_ov011_02184324* unknown_18_; };
+struct HeapNode_ov011_02184324 { char unknown_0_[0x18]; HeapNode_ov011_02184324* pNextSibling_18_; };
 
-// USA: func_ov011_02184324
-extern "C" ARM void func_ov011_02184324(Struct_ov011_02184324* arg0, Struct_ov011_02184324* arg1) {
-    if (arg0->unknown_18_ != 0) {
-        Struct_ov011_02184324* var0 = arg0->unknown_18_;
-        while (var0->unknown_18_ != 0) {
-            var0 = var0->unknown_18_;
+// USA: AppendHeapSibling_ov011_02184324
+extern "C" ARM void AppendHeapSibling_ov011_02184324(HeapNode_ov011_02184324* heap, HeapNode_ov011_02184324* sibling) {
+    if (heap->pNextSibling_18_ != 0) {
+        HeapNode_ov011_02184324* lastSibling = heap->pNextSibling_18_;
+        while (lastSibling->pNextSibling_18_ != 0) {
+            lastSibling = lastSibling->pNextSibling_18_;
         }
-        var0->unknown_18_ = arg1;
+        lastSibling->pNextSibling_18_ = sibling;
     } else {
-        arg0->unknown_18_ = arg1;
+        heap->pNextSibling_18_ = sibling;
     }
 }

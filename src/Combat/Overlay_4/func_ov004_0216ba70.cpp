@@ -68,8 +68,8 @@ struct Struct_ov004_02171034 {
 
 struct Struct_02000c9c_8;
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
-struct Struct_ov004_0216b7bc;
-extern "C" void func_ov011_02184ad8(struct Struct_ov004_0216b7bc* arg0);
+struct Menu_ov004_0216b7bc;
+extern "C" void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216b7bc* menu);
 extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
@@ -356,7 +356,7 @@ extern "C" ARM int func_ov004_0216ba70(void* arg0) {
         DrawMenuWindow_ov023_021f7eb8(var42, arg0, var43, 6, var44->unknown_0_, 0x1a, var44->unknown_2_, 0, 1, 0);
     }
 
-    func_ov011_02184ad8((struct Struct_ov004_0216b7bc*)arg0);
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
     return 0;
 }
 #endif

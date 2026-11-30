@@ -16,44 +16,44 @@ extern "C" int func_ov017_021d4df8(void* arg0, int arg1);
 extern "C" void StartScriptEntry_ov017_021d4ce4(void* scriptVM, int entryId);
 extern "C" void ResumeScript_ov017_021d4ccc(void* scriptVM);
 
-// USA: func_ov011_021848a8
-extern "C" ARM void func_ov011_021848a8(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    if (GetGameMode_0200fb9c((char*)var0) == 6) {
-        if (IsTitleIdleTimeoutEnabled_02012034(var0) == 1) {
-            unsigned int var1 = *(unsigned int*)((char*)arg0 + 0x1d0) + var0->GetTickCount();
-            *(unsigned int*)((char*)arg0 + 0x1d0) = var1;
-            if (var1 > 0xe10) {
-                *(unsigned int*)((char*)arg0 + 0x1d0) = 0;
-                *(int*)((char*)arg0 + 0x10c) = 999;
-                unsigned char* var2 = (unsigned char*)var0 + R(0x7c9d, 0x7f71);
-                unsigned char var3 = *var2 + 1;
-                *var2 = var3 % 3;
+// USA: RunMenuScript_ov011_021848a8
+extern "C" ARM void RunMenuScript_ov011_021848a8(void* menu) {
+    GameState* gameState = GameState::GetInstance();
+    if (GetGameMode_0200fb9c((char*)gameState) == 6) {
+        if (IsTitleIdleTimeoutEnabled_02012034(gameState) == 1) {
+            unsigned int idleTicks = *(unsigned int*)((char*)menu + 0x1d0) + gameState->GetTickCount();
+            *(unsigned int*)((char*)menu + 0x1d0) = idleTicks;
+            if (idleTicks > 0xe10) {
+                *(unsigned int*)((char*)menu + 0x1d0) = 0;
+                *(int*)((char*)menu + 0x10c) = 999;
+                unsigned char* pTitleBackgroundIndex = (unsigned char*)gameState + R(0x7c9d, 0x7f71);
+                unsigned char nextTitleBackgroundIndex = *pTitleBackgroundIndex + 1;
+                *pTitleBackgroundIndex = nextTitleBackgroundIndex % 3;
             }
         } else {
-            *(unsigned int*)((char*)arg0 + 0x1d0) = 0;
+            *(unsigned int*)((char*)menu + 0x1d0) = 0;
         }
     }
 
-    if (*(int*)((char*)arg0 + 0x10c) >= 0) {
-        if (func_ov017_021d4df8((char*)arg0 + 0xb8, *(int*)((char*)arg0 + 0x10c)) == 0) {
-            *(int*)((char*)arg0 + 0x10c) = -1;
+    if (*(int*)((char*)menu + 0x10c) >= 0) {
+        if (func_ov017_021d4df8((char*)menu + 0xb8, *(int*)((char*)menu + 0x10c)) == 0) {
+            *(int*)((char*)menu + 0x10c) = -1;
             return;
         }
-        *(int*)((char*)arg0 + 0x110) = *(int*)((char*)arg0 + 0x10c);
-        *(int*)((char*)arg0 + 0x10c) = -1;
-        StartScriptEntry_ov017_021d4ce4((char*)arg0 + 0xb8, *(int*)((char*)arg0 + 0x110));
-        if (*(int*)((char*)arg0 + 0xf4) != 0) {
-            *(int*)((char*)arg0 + 0x110) = -1;
+        *(int*)((char*)menu + 0x110) = *(int*)((char*)menu + 0x10c);
+        *(int*)((char*)menu + 0x10c) = -1;
+        StartScriptEntry_ov017_021d4ce4((char*)menu + 0xb8, *(int*)((char*)menu + 0x110));
+        if (*(int*)((char*)menu + 0xf4) != 0) {
+            *(int*)((char*)menu + 0x110) = -1;
         }
         return;
     }
 
-    if (*(int*)((char*)arg0 + 0x110) < 0) {
+    if (*(int*)((char*)menu + 0x110) < 0) {
         return;
     }
-    ResumeScript_ov017_021d4ccc((char*)arg0 + 0xb8);
-    if (*(int*)((char*)arg0 + 0xf4) != 0) {
-        *(int*)((char*)arg0 + 0x110) = -1;
+    ResumeScript_ov017_021d4ccc((char*)menu + 0xb8);
+    if (*(int*)((char*)menu + 0xf4) != 0) {
+        *(int*)((char*)menu + 0x110) = -1;
     }
 }

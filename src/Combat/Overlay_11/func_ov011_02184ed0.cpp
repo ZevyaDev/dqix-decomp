@@ -12,8 +12,8 @@ extern "C" ARM void* func_ov011_021845f4(void);
 extern "C" ARM void* FindHeapById_ov011_021842c8(unsigned char* heap, unsigned int id);
 extern "C" ARM void InitHeapNode_ov011_021842a0(void* heap);
 
-struct Struct_ov011_02184354;
-extern "C" int func_ov011_02184354(Struct_ov011_02184354* arg0, int arg1);
+struct HeapNode_ov011_02184354;
+extern "C" int AddHeapChild_ov011_02184354(HeapNode_ov011_02184354* heap, int child);
 
 struct Struct_ov011_02184ed0 {
     int unknown_0_;
@@ -56,6 +56,6 @@ extern "C" ARM int func_ov011_02184ed0(struct ScriptValue_ov011_02184c30* arg0, 
         return 0;
 
     arg2->unknown_4_.CreateTypeB(var4, var0, 4);
-    func_ov011_02184354((Struct_ov011_02184354*)var3, (int)arg2);
+    AddHeapChild_ov011_02184354((HeapNode_ov011_02184354*)var3, (int)arg2);
     return 1;
 }
