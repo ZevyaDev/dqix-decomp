@@ -8,9 +8,9 @@ extern "C" void* GetMenuLayoutTextEntryByIndex_0207f700(unsigned char* textEntri
 struct Struct_02108ee0 { void* unknown_0_; void* unknown_4_; };
 extern struct Struct_02108ee0 data_02108ee0;
 
-struct Struct_0207f12c {
-    void* unknown_0_;
-    short unknown_4_;
+struct MenuLayoutTextEntryList_0207f12c {
+    void* pEntries_0_;
+    short count_4_;
 };
 
 struct Struct_0207f4a8 {
@@ -24,15 +24,15 @@ struct Struct_0207f4a8 {
     short unknown_24_;
 };
 
-// USA: func_0207f4a8
-extern "C" ARM int func_0207f4a8(struct Struct_0201c1c8* arg0) {
-    struct Struct_0207f12c* var0 = (struct Struct_0207f12c*)data_02108ee0.unknown_4_;
-    struct Struct_0207f4a8* var1 = (struct Struct_0207f4a8*)GetMenuLayoutTextEntryByIndex_0207f700((unsigned char*)var0, (short)(var0->unknown_4_ - 1));
-    if (var1 != NULL) {
-        var1->unknown_18_ = ((Script::Parameter*)arg0)->ToInt();
-        var1->unknown_1c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-        var1->unknown_20_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
-        var1->unknown_24_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
+// USA: RunSetMenuLayoutTextEntryLinksCommand_0207f4a8
+extern "C" ARM int RunSetMenuLayoutTextEntryLinksCommand_0207f4a8(struct Struct_0201c1c8* params) {
+    struct MenuLayoutTextEntryList_0207f12c* textEntries = (struct MenuLayoutTextEntryList_0207f12c*)data_02108ee0.unknown_4_;
+    struct Struct_0207f4a8* textEntry = (struct Struct_0207f4a8*)GetMenuLayoutTextEntryByIndex_0207f700((unsigned char*)textEntries, (short)(textEntries->count_4_ - 1));
+    if (textEntry != NULL) {
+        textEntry->unknown_18_ = ((Script::Parameter*)params)->ToInt();
+        textEntry->unknown_1c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+        textEntry->unknown_20_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
+        textEntry->unknown_24_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x18)))->ToInt();
     }
     return 1;
 }

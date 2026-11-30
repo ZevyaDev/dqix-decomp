@@ -2,19 +2,19 @@
 
 struct MenuLayoutWindowEntryList_0207f0ac;
 
-struct Struct_020807c4 {
+struct MenuLayoutWindowEntry_020807c4 {
     char unknown_0_[0xa];
-    short unknown_a_;
-    short unknown_c_;
+    short tileX_a_;
+    short tileY_c_;
 };
 
-extern "C" struct Struct_020807c4* FindMenuLayoutWindowEntry_0207f0ac(struct MenuLayoutWindowEntryList_0207f0ac* windowEntries, int windowId);
+extern "C" struct MenuLayoutWindowEntry_020807c4* FindMenuLayoutWindowEntry_0207f0ac(struct MenuLayoutWindowEntryList_0207f0ac* windowEntries, int windowId);
 
-// USA: func_020807c4
-extern "C" ARM void func_020807c4(void* arg0, int arg1, short* arg2, short* arg3) {
-    struct Struct_020807c4* var0 = FindMenuLayoutWindowEntry_0207f0ac((struct MenuLayoutWindowEntryList_0207f0ac*)((char*)arg0 + 0xc), arg1);
-    if (var0 != NULL) {
-        *arg2 = var0->unknown_a_ << 3;
-        *arg3 = var0->unknown_c_ << 3;
+// USA: GetMenuLayoutWindowPosition_020807c4
+extern "C" ARM void GetMenuLayoutWindowPosition_020807c4(void* menuLayout, int windowId, short* outX, short* outY) {
+    struct MenuLayoutWindowEntry_020807c4* windowEntry = FindMenuLayoutWindowEntry_0207f0ac((struct MenuLayoutWindowEntryList_0207f0ac*)((char*)menuLayout + 0xc), windowId);
+    if (windowEntry != NULL) {
+        *outX = windowEntry->tileX_a_ << 3;
+        *outY = windowEntry->tileY_c_ << 3;
     }
 }

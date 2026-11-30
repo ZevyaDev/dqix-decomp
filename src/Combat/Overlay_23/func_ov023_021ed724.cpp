@@ -12,7 +12,7 @@ struct BattleRecords_020a03c4 {
     unsigned int accoladeCount_10_0_ : 9;
     unsigned int unknown_11_1_ : 23;
 };
-extern "C" void func_020a03c4(struct BattleRecords_020a03c4* arg0, unsigned int arg1);
+extern "C" void AddAccoladeCount_020a03c4(struct BattleRecords_020a03c4* records, unsigned int count);
 
 // USA: AwardAccolades_ov023_021ed724
 extern "C" ARM int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds, int idCount) {
@@ -35,7 +35,7 @@ extern "C" ARM int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds
     if (((struct BattleRecords_020a03c4*)records)->accoladeCount_10_0_ == 0) {
         resultFlags |= 1;
     }
-    func_020a03c4((struct BattleRecords_020a03c4*)records, idCount);
+    AddAccoladeCount_020a03c4((struct BattleRecords_020a03c4*)records, idCount);
     SetBattleRecords_020ac494(records);
     return resultFlags;
 }

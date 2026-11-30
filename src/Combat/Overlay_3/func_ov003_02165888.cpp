@@ -24,9 +24,9 @@ extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int)
 extern "C" void func_02080fe0(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8*, int, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
-extern "C" void func_02080828(void*, int, short*, short*);
+extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
 extern "C" void func_020808c8(void*, short, short*, short*);
-extern "C" void func_02080854(void*, int, int, int);
+extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void func_02081198(struct Struct_02081198* arg0, int arg1, int arg2);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
@@ -136,9 +136,9 @@ extern "C" ARM void func_ov003_02165888(Struct_ov003_02165888* arg0) {
                     SetMenuLayoutTextColor_02080cc0(var0, var3, var2);
                     ShowMenuLayoutText_02080b40(var0, var3);
                     var5 = var15 + 0x59;
-                    func_02080828(var0, (short)var5, &var11, &var12);
+                    GetMenuLayoutTextOffset_02080828(var0, (short)var5, &var11, &var12);
                     func_020808c8(var0, var5, &var13, &var14);
-                    func_02080854(var0, var3, (short)(var11 + var13 + 1), (short)(var12 + 2));
+                    SetMenuLayoutTextOffset_02080854(var0, var3, (short)(var11 + var13 + 1), (short)(var12 + 2));
                     SetMenuLayoutTextColor_02080cc0(var0, var3, var2);
                     ShowMenuLayoutText_02080b40(var0, var3);
                 }
@@ -271,9 +271,9 @@ extern "C" ARM void func_ov003_02165888(Struct_ov003_02165888* arg0) {
                     SetMenuLayoutTextColor_02080cc0(var21, var24, var23);
                     ShowMenuLayoutText_02080b40(var21, var24);
                     var26 = var36 + 0x59;
-                    func_02080828(var21, (short)var26, &var32, &var33);
+                    GetMenuLayoutTextOffset_02080828(var21, (short)var26, &var32, &var33);
                     func_020808c8(var21, var26, &var34, &var35);
-                    func_02080854(var21, var24, (short)(var32 + var34 + 1), var33);
+                    SetMenuLayoutTextOffset_02080854(var21, var24, (short)(var32 + var34 + 1), var33);
                     SetMenuLayoutTextColor_02080cc0(var21, var24, var23);
                     ShowMenuLayoutText_02080b40(var21, var24);
                 }

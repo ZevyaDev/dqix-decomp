@@ -34,73 +34,73 @@ struct Struct_0207f158_2;
 extern "C" void AppendMenuLayoutTextEntry_0207f5d0(Struct_0207f158_2*, Struct_0207f158*);
 extern void* data_02108ee0[2];
 
-// USA: func_0207f158
-extern "C" ARM int func_0207f158(Script::Parameter* arg0) {
-    Struct_0207f158 var0;
-    var0.unknown_0_ = 0;
-    var0.unknown_4_ = -1;
-    var0.unknown_8_ = 0;
-    var0.unknown_6_ = 0;
-    var0.unknown_c_ = 0;
-    var0.unknown_a_ = 0;
-    var0.unknown_e_ = -1;
-    var0.unknown_10_ = -1;
-    var0.unknown_12_ = 0;
-    var0.unknown_13_0_ = 10;
-    var0.unknown_13_4_ = 0;
-    var0.unknown_14_0_ = 0;
-    var0.unknown_14_2_ = 3;
-    var0.unknown_18_ = -1;
-    var0.unknown_1c_ = -1;
-    var0.unknown_20_ = -1;
-    var0.unknown_24_ = -1;
-    var0.unknown_28_ = 0;
-    var0.unknown_2a_ = 0;
+// USA: RunAppendMenuLayoutTextEntryCommand_0207f158
+extern "C" ARM int RunAppendMenuLayoutTextEntryCommand_0207f158(Script::Parameter* params) {
+    Struct_0207f158 textEntry;
+    textEntry.unknown_0_ = 0;
+    textEntry.unknown_4_ = -1;
+    textEntry.unknown_8_ = 0;
+    textEntry.unknown_6_ = 0;
+    textEntry.unknown_c_ = 0;
+    textEntry.unknown_a_ = 0;
+    textEntry.unknown_e_ = -1;
+    textEntry.unknown_10_ = -1;
+    textEntry.unknown_12_ = 0;
+    textEntry.unknown_13_0_ = 10;
+    textEntry.unknown_13_4_ = 0;
+    textEntry.unknown_14_0_ = 0;
+    textEntry.unknown_14_2_ = 3;
+    textEntry.unknown_18_ = -1;
+    textEntry.unknown_1c_ = -1;
+    textEntry.unknown_20_ = -1;
+    textEntry.unknown_24_ = -1;
+    textEntry.unknown_28_ = 0;
+    textEntry.unknown_2a_ = 0;
 #if !defined(jpn)
-    var0.unknown_2b_ = 0;
-    var0.unknown_2c_ = 0;
+    textEntry.unknown_2b_ = 0;
+    textEntry.unknown_2c_ = 0;
 #endif
-    var0.unknown_4_ = arg0[0].ToInt();
-    var0.unknown_6_ = arg0[1].ToInt();
-    var0.unknown_8_ = arg0[2].ToInt();
-    var0.unknown_12_ = arg0[3].ToInt();
-    switch (var0.unknown_12_) {
+    textEntry.unknown_4_ = params[0].ToInt();
+    textEntry.unknown_6_ = params[1].ToInt();
+    textEntry.unknown_8_ = params[2].ToInt();
+    textEntry.unknown_12_ = params[3].ToInt();
+    switch (textEntry.unknown_12_) {
     case 0:
-        var0.unknown_13_0_ = arg0[4].ToInt();
-        var0.unknown_13_4_ = arg0[5].ToInt();
-        var0.unknown_e_ = arg0[6].ToInt();
+        textEntry.unknown_13_0_ = params[4].ToInt();
+        textEntry.unknown_13_4_ = params[5].ToInt();
+        textEntry.unknown_e_ = params[6].ToInt();
         break;
     case 1:
-        var0.unknown_a_ = arg0[4].ToInt();
-        var0.unknown_c_ = arg0[5].ToInt();
-        var0.unknown_13_4_ = arg0[6].ToInt();
+        textEntry.unknown_a_ = params[4].ToInt();
+        textEntry.unknown_c_ = params[5].ToInt();
+        textEntry.unknown_13_4_ = params[6].ToInt();
         break;
     case 2:
-        var0.unknown_13_0_ = arg0[4].ToInt();
-        var0.unknown_13_4_ = arg0[5].ToInt();
-        var0.unknown_e_ = arg0[6].ToInt();
-        var0.unknown_10_ = arg0[7].ToInt();
+        textEntry.unknown_13_0_ = params[4].ToInt();
+        textEntry.unknown_13_4_ = params[5].ToInt();
+        textEntry.unknown_e_ = params[6].ToInt();
+        textEntry.unknown_10_ = params[7].ToInt();
         break;
     case 3:
-        var0.unknown_13_0_ = arg0[4].ToInt();
-        var0.unknown_13_4_ = arg0[5].ToInt();
-        var0.unknown_e_ = arg0[6].ToInt();
-        var0.unknown_14_0_ = arg0[7].ToInt();
-        var0.unknown_14_2_ = arg0[8].ToInt();
-        var0.unknown_10_ = arg0[9].ToInt();
+        textEntry.unknown_13_0_ = params[4].ToInt();
+        textEntry.unknown_13_4_ = params[5].ToInt();
+        textEntry.unknown_e_ = params[6].ToInt();
+        textEntry.unknown_14_0_ = params[7].ToInt();
+        textEntry.unknown_14_2_ = params[8].ToInt();
+        textEntry.unknown_10_ = params[9].ToInt();
         break;
     case 4:
-        var0.unknown_13_0_ = arg0[4].ToInt();
-        var0.unknown_13_4_ = arg0[5].ToInt();
+        textEntry.unknown_13_0_ = params[4].ToInt();
+        textEntry.unknown_13_4_ = params[5].ToInt();
         break;
     case 5:
-        var0.unknown_13_0_ = arg0[4].ToInt();
-        var0.unknown_13_4_ = arg0[5].ToInt();
-        var0.unknown_14_0_ = arg0[6].ToInt();
-        var0.unknown_14_2_ = arg0[7].ToInt();
-        var0.unknown_10_ = arg0[8].ToInt();
+        textEntry.unknown_13_0_ = params[4].ToInt();
+        textEntry.unknown_13_4_ = params[5].ToInt();
+        textEntry.unknown_14_0_ = params[6].ToInt();
+        textEntry.unknown_14_2_ = params[7].ToInt();
+        textEntry.unknown_10_ = params[8].ToInt();
         break;
     }
-    AppendMenuLayoutTextEntry_0207f5d0((Struct_0207f158_2*)data_02108ee0[1], &var0);
+    AppendMenuLayoutTextEntry_0207f5d0((Struct_0207f158_2*)data_02108ee0[1], &textEntry);
     return 1;
 }

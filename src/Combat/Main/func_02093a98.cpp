@@ -30,11 +30,11 @@ struct Struct_02093a58 {
     unsigned char unknown_3cd_;
 };
 
-extern "C" void func_02093ad8(void*, Notice_02093ad8* arg1, Notice_02093ad8* arg2, int arg3);
+extern "C" void MoveNotices_02093ad8(void*, Notice_02093ad8* source, Notice_02093ad8* destination, int count);
 
 extern "C" ARM void func_02093a98(char* arg0) {
     Struct_02093a58* var0 = reinterpret_cast<Struct_02093a58*>(arg0);
-    func_02093ad8(var0, var0->unknown_1a0_, var0->unknown_0_, var0->unknown_3cc_);
+    MoveNotices_02093ad8(var0, var0->unknown_1a0_, var0->unknown_0_, var0->unknown_3cc_);
     var0->unknown_3cb_ = var0->unknown_3cc_;
     var0->unknown_3cc_ = 0;
     var0->unknown_3cd_ &= ~4;

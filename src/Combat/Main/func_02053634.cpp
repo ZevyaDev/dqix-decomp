@@ -12,7 +12,7 @@
 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
-extern "C" int func_02039874(void* arg0);
+extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" int func_02053604(signed char* arg0);
 
 extern "C" void StopGesture_020531f0(void* gameObject);
@@ -79,7 +79,7 @@ extern "C" ARM void func_02053634(void* arg0) {
     GameObject* var5 = var1->GetPartyMemberByIndex(*(short*)(var0 + 4));
     int var6 = var0[OBJECT_OFFSET(0x17c)] > 0 ? 1 : 0;
     if (var6 != 0) {
-        if (func_02039874(var5) > 0) {
+        if (GetFollowLineIndex_02039874(var5) > 0) {
             StopGesture_020531f0(var0);
             return;
         }

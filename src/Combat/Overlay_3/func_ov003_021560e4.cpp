@@ -40,13 +40,13 @@ int func_0206dfb0(void*, void*, int);
 void func_ov023_021e20c0(void*);
 void SetTextWindowBuffers_0204c7a8(void*, void*, int, int);
 void ClearMenuLayoutBGScreenData_0207fcb8(void*);
-void func_020807fc(void*, int, int, int);
+void SetMenuLayoutWindowPosition_020807fc(void*, int, int, int);
 void* GetTimedMessageQueue_020d7a50(void);
 void* GetMessageWindow_020421a0(void);
-void func_02080828(void*, short, short*, short*);
-void func_02080878(void*, int, short*, short*);
-void func_02080854(void*, short, int, int);
-void func_020808a4(void*, int, int, int);
+void GetMenuLayoutTextOffset_02080828(void*, short, short*, short*);
+void GetMenuLayoutWindowSize_02080878(void*, int, short*, short*);
+void SetMenuLayoutTextOffset_02080854(void*, short, int, int);
+void SetMenuLayoutWindowSize_020808a4(void*, int, int, int);
 void FlushMenuLayoutBGScreenData_0207fd44(void*);
 void CopyMenuLayoutBGScreenDataToVRAM_0207fd88(void*);
 void CloseMenuLayoutWindows_0207fe44(void*);
@@ -54,7 +54,7 @@ int func_ov003_0215570c(void*);
 int FindMenuLayoutTextStringIdString_02081010(void*, int);
 void ClearTimedMessageQueue_020d7aa0(void*);
 void InitPartyMemberNoun_020e4bf4(void*, int);
-void func_020807c4(void*, int, short*, short*);
+void GetMenuLayoutWindowPosition_020807c4(void*, int, short*, short*);
 void func_0207f914(void*, void*, const char*, const char*);
 int func_ov003_02155f88(void*, int);
 void _ZN13SafeAllocator5ResetEv(void*);
@@ -298,8 +298,8 @@ extern "C" ARM void func_ov003_021560e4(Struct_ov003_021560e4* arg0) {
         void* var39 = arg0->unknown_18_;
 #if !defined(jpn)
         short var40, var41, var42, var43;
-        func_020807c4(var39, 2, &var40, &var41);
-        func_02080878(var39, 2, &var42, &var43);
+        GetMenuLayoutWindowPosition_020807c4(var39, 2, &var40, &var41);
+        GetMenuLayoutWindowSize_02080878(var39, 2, &var42, &var43);
         int var44 = 0;
         for (int var45 = 0; var45 < 2; var45++) {
             int var46 = func_020420e8(FindMenuLayoutTextStringIdString_02081010(var39, data_ov003_0217f2a0[var45]), 0);
@@ -310,16 +310,16 @@ extern "C" ARM void func_ov003_021560e4(Struct_ov003_021560e4* arg0) {
         if (var42 & 1) var42 = var42 + 1;
         var40 = (0x20 - var42) >> 1;
         var40 = var40 << 3;
-        func_020807fc(var39, 2, var40, var41);
-        func_020808a4(var39, 2, var42, var43);
+        SetMenuLayoutWindowPosition_020807fc(var39, 2, var40, var41);
+        SetMenuLayoutWindowSize_020808a4(var39, 2, var42, var43);
 #endif
         if (func_ov003_0215570c(arg0) >= 9) {
             for (unsigned char var47 = 0; var47 < 12; var47++) {
                 for (int var48 = 0; var48 < 3; var48++) {
                     int var49 = var47 + data_ov003_0217f2ae[var48];
                     short var50, var51;
-                    func_02080828(var39, var49, &var50, &var51);
-                    func_02080854(var39, var49, var50, (short)(var51 - 1));
+                    GetMenuLayoutTextOffset_02080828(var39, var49, &var50, &var51);
+                    SetMenuLayoutTextOffset_02080854(var39, var49, var50, (short)(var51 - 1));
                 }
             }
         }
