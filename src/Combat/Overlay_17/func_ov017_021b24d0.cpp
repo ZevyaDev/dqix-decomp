@@ -26,7 +26,7 @@ extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void func_ov011_0218438c(char* arg0);
-extern "C" void func_ov011_02184550(char* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
+extern "C" void InitMenuScript_ov011_02184550(char* menu, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void CreateMenuHeap_ov011_021845c8(char* menu, void* bufferStart, unsigned int bufferSize);
 extern "C" void InitMenuTextureArena_ov011_02184640(char* menu, char* parentArena);
 extern "C" void func_ov011_02184694(char* arg0);
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov017_021b24d0(Struct_ov017_021b24d0_3* arg0) {
         func_020c9be0();
     }
     func_ov011_0218438c(data_ov017_021d83f0.unknown_4_);
-    func_ov011_02184550(data_ov017_021d83f0.unknown_4_, &arg0->unknown_10_, var4, var3);
+    InitMenuScript_ov011_02184550(data_ov017_021d83f0.unknown_4_, &arg0->unknown_10_, var4, var3);
     if (arg0->unknown_30_ != NULL) {
         arg0->unknown_30_(&arg0->unknown_10_, data_ov017_021d83f0.unknown_4_);
     }
