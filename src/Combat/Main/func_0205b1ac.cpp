@@ -8,15 +8,15 @@ struct CanvasRect_0205b1ac {
     short height_a_;
 };
 
-// USA: func_0205b1ac
-extern "C" ARM struct CanvasRect_0205b1ac* func_0205b1ac(struct CanvasRect_0205b1ac* arg0, unsigned int arg1, int arg2, int arg3) {
-    struct CanvasRect_0205b1ac* var0 = arg0;
-    unsigned char var1;
-    for (var1 = 0; var1 < arg1; var1++) {
-        if (var0->x_4_ <= arg2 && arg2 < var0->x_4_ + var0->width_8_ && var0->y_6_ <= arg3 && arg3 < var0->y_6_ + var0->height_a_) {
-            return var0;
+// USA: FindCanvasRect_0205b1ac
+extern "C" ARM struct CanvasRect_0205b1ac* FindCanvasRect_0205b1ac(struct CanvasRect_0205b1ac* rects, unsigned int rectCount, int x, int y) {
+    struct CanvasRect_0205b1ac* rect = rects;
+    unsigned char i;
+    for (i = 0; i < rectCount; i++) {
+        if (rect->x_4_ <= x && x < rect->x_4_ + rect->width_8_ && rect->y_6_ <= y && y < rect->y_6_ + rect->height_a_) {
+            return rect;
         }
-        var0++;
+        rect++;
     }
     return NULL;
 }

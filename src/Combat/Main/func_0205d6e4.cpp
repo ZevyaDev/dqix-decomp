@@ -4,49 +4,49 @@ extern "C" void CloseTextWindow_0204c804(void* textWindow);
 
 struct Struct_0205d6e4_2 {
     char unknown_0_[0x98];
-    int unknown_98_;
-    int unknown_9c_;
+    int pBGLayers_98_;
+    int pTextWindows_9c_;
     char unknown_a0_[0xb0 - 0xa0];
-    unsigned char unknown_b0_;
+    unsigned char cursorWindowId_b0_;
     char unknown_b1_[0xb4 - 0xb1];
-    unsigned char unknown_b4_;
+    unsigned char textWindowCount_b4_;
 };
 
 struct Struct_0205d6e4 {
     char unknown_0_[0xc2];
-    unsigned short unknown_c2_;
-    unsigned char unknown_c4_;
+    unsigned short palette_c2_;
+    unsigned char id_c4_;
 };
 
-// USA: func_0205d6e4
-extern "C" ARM void func_0205d6e4(Struct_0205d6e4_2* arg0, unsigned int arg1) {
-    unsigned char var0;
+// USA: CloseTopTextWindows_0205d6e4
+extern "C" ARM void CloseTopTextWindows_0205d6e4(Struct_0205d6e4_2* windowManager, unsigned int count) {
+    unsigned char i;
 
-    if (arg0->unknown_98_ == 0) return;
-    if (arg0->unknown_9c_ == 0) return;
-    if (arg0->unknown_b4_ == 0) return;
+    if (windowManager->pBGLayers_98_ == 0) return;
+    if (windowManager->pTextWindows_9c_ == 0) return;
+    if (windowManager->textWindowCount_b4_ == 0) return;
 
-    for (var0 = 0; var0 < arg1; var0++) {
-        int var1 = arg0->unknown_b4_ - 1;
-        void* var2 = (void*)arg0->unknown_9c_;
-        Struct_0205d6e4* var3 = (Struct_0205d6e4*)((char*)var2 + var1 * 0xe0);
-        var3->unknown_c2_ = 0;
-        var3->unknown_c4_ = 0;
-        CloseTextWindow_0204c804(var3);
+    for (i = 0; i < count; i++) {
+        int topIndex = windowManager->textWindowCount_b4_ - 1;
+        void* textWindows = (void*)windowManager->pTextWindows_9c_;
+        Struct_0205d6e4* topWindow = (Struct_0205d6e4*)((char*)textWindows + topIndex * 0xe0);
+        topWindow->palette_c2_ = 0;
+        topWindow->id_c4_ = 0;
+        CloseTextWindow_0204c804(topWindow);
 
-        int var4 = arg0->unknown_b4_ - 1;
-        arg0->unknown_b4_ = var4;
-        int var5 = var4 & 0xff;
-        if (var5 == 0) return;
+        int newCount = windowManager->textWindowCount_b4_ - 1;
+        windowManager->textWindowCount_b4_ = newCount;
+        int remainingCount = newCount & 0xff;
+        if (remainingCount == 0) return;
 
-        void* var6 = (void*)arg0->unknown_9c_;
-        int var7 = var5 - 1;
-        Struct_0205d6e4* var8 = (Struct_0205d6e4*)((char*)var6 + var7 * 0xe0);
-        var8->unknown_c2_ = 0;
+        void* textWindowsForNewTop = (void*)windowManager->pTextWindows_9c_;
+        int newTopIndex = remainingCount - 1;
+        Struct_0205d6e4* newTopWindow = (Struct_0205d6e4*)((char*)textWindowsForNewTop + newTopIndex * 0xe0);
+        newTopWindow->palette_c2_ = 0;
 
-        int var9 = arg0->unknown_b4_ - 1;
-        void* var10 = (void*)arg0->unknown_9c_;
-        Struct_0205d6e4* var11 = (Struct_0205d6e4*)((char*)var10 + var9 * 0xe0);
-        arg0->unknown_b0_ = var11->unknown_c4_;
+        int cursorIndex = windowManager->textWindowCount_b4_ - 1;
+        void* textWindowsForCursor = (void*)windowManager->pTextWindows_9c_;
+        Struct_0205d6e4* cursorWindow = (Struct_0205d6e4*)((char*)textWindowsForCursor + cursorIndex * 0xe0);
+        windowManager->cursorWindowId_b0_ = cursorWindow->id_c4_;
     }
 }

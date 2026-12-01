@@ -15,7 +15,7 @@ extern "C" int func_ov003_02169eec(void*, void*);
 extern "C" void ClearMessageParams_02046380(void*);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned char);
-extern "C" void func_0205d6e4(TextWindowManager_0205d81c*, int);
+extern "C" void CloseTopTextWindows_0205d6e4(TextWindowManager_0205d81c*, int);
 extern "C" void* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" int func_ov003_02169938(int, int);
 #if defined(jpn)
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov003_02168d3c(Struct_ov003_02168d3c* arg0, void* arg1,
         int var19=func_ov003_02169eec(arg0,arg1);
         if(var19==-1) return;
         if(var19==-2) {
-            func_0205d6e4((TextWindowManager_0205d81c*)arg0->unknown_e4_,1);
+            CloseTopTextWindows_0205d6e4((TextWindowManager_0205d81c*)arg0->unknown_e4_,1);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_e4_,1,1);
             memset(arg0->unknown_7c_,0,Enum_ov003_02168d3c_2400);
             int var20=((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(0x406));
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov003_02168d3c(Struct_ov003_02168d3c* arg0, void* arg1,
             return;
         }
         if(var19!=0) return;
-        func_0205d6e4((TextWindowManager_0205d81c*)arg0->unknown_e4_,1);
+        CloseTopTextWindows_0205d6e4((TextWindowManager_0205d81c*)arg0->unknown_e4_,1);
         void* var21=FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_e4_,1);
         *(unsigned short*)((char*)var21+0xc2)=1;
         bool var22=false;

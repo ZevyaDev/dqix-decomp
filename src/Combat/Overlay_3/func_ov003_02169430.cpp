@@ -19,7 +19,7 @@ extern "C" void StartMessage_0204500c(void*, void*, int);
 #include "std_library_functions.h"
 
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" int func_0205d6e4(void* arg0, int arg1);
+extern "C" int CloseTopTextWindows_0205d6e4(void* windowManager, int count);
 extern "C" void func_ov003_0216abd8(void* arg0, void* arg1);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov003_02169430(void* arg0) {
     int var1 = GetMessageWindow_020421a0();
     unsigned char var2 = *(unsigned char*)(var0 + Enum_ov003_02169430_1256);
     if (var2 == 0) {
-        func_0205d6e4(var0 + Enum_ov003_02169430_228, 1);
+        CloseTopTextWindows_0205d6e4(var0 + Enum_ov003_02169430_228, 1);
         memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_02169430_2400);
         func_ov003_0216abd8(var0, *(void**)(var0 + 0x7c));
 #if defined(jpn)

@@ -65,7 +65,7 @@ struct Struct_020200c0_8 : GameObject {
 extern "C" Struct_020200c0_6* GetMessageWindow_020421a0(void);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
-extern "C" void func_0205b890(struct Struct_020200c0_3* arg0, int arg1, int arg2);
+extern "C" void BuildCanvasRectsFromMetatile_0205b890(struct Struct_020200c0_3* rects, int rectCapacity, int metatile);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
@@ -102,7 +102,7 @@ extern "C" ARM void func_020200c0(int arg0, int arg1) {
 
     Struct_020200c0_3 var6;
     func_02020520(&var6);
-    func_0205b890(&var6, 1, arg1);
+    BuildCanvasRectsFromMetatile_0205b890(&var6, 1, arg1);
     Canvas_020200c0_4 var7;
     InitCanvas_0205b20c(&var7);
     SetCanvasCharacterData_0205b220(&var7, (int)var5);
@@ -187,7 +187,7 @@ extern "C" ARM void func_020200c0(int arg0, int arg1) {
 
     Struct_020200c0_3 var6;
     func_02020520(&var6);
-    func_0205b890(&var6, 1, arg1);
+    BuildCanvasRectsFromMetatile_0205b890(&var6, 1, arg1);
     Canvas_020200c0_4 var7;
     InitCanvas_0205b20c(&var7);
     SetCanvasCharacterData_0205b220(&var7, (int)var5);

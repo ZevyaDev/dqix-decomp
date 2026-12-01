@@ -3,7 +3,7 @@ extern "C" void SetTouchMenuCursorEntryRects_0205d904(unsigned char*);
 
 struct KeyMenuCursor_0205bf3c;
 
-extern "C" void func_0205d6e4(void* arg0, int arg1);
+extern "C" void CloseTopTextWindows_0205d6e4(void* windowManager, int count);
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(struct KeyMenuCursor_0205bf3c* cursor);
 
 struct TextWindowManager_0205d6a0 {
@@ -20,7 +20,7 @@ extern "C" ARM void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0*
     if (windowManager->unknown_98_ == 0 || windowManager->unknown_9c_ == 0) return;
     count = 1;
     if (isAll) count = windowManager->textWindowCapacity_b3_;
-    func_0205d6e4(windowManager, count);
+    CloseTopTextWindows_0205d6e4(windowManager, count);
     ResetKeyMenuCursorInput_0205bf3c((struct KeyMenuCursor_0205bf3c*)((char*)windowManager + 0x54));
     SetTouchMenuCursorEntryRects_0205d904((unsigned char*)(windowManager));
 }
