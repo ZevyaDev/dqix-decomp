@@ -188,7 +188,7 @@ extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
 extern "C" void func_020e3004(Struct_020e3004* arg0);
 extern "C" void func_020e358c(Struct_020e358c* arg0);
 extern "C" void func_020e3814(EventSyncEntry_020e3814* arg0);
-extern "C" int func_0209c3ac(char* arg0);
+extern "C" int GetMusicVolume_0209c3ac(char* manager);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void UpdateSound_020bbd9c(void);
@@ -406,7 +406,7 @@ extern "C" ARM void func_ov017_021c37a4(void) {
     func_020e3814((EventSyncEntry_020e3814*)var7);
     var43->unknown_2820_ = 1;
 
-    if (func_0209c3ac((char*)&gMusicManager_02109bf4) != 0x7f) {
+    if (GetMusicVolume_0209c3ac((char*)&gMusicManager_02109bf4) != 0x7f) {
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
         StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
         UpdateSound_020bbd9c();

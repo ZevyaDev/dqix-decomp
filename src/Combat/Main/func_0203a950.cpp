@@ -2,7 +2,7 @@
 
 struct Struct_0203a950;
 extern "C" void func_020bd984(struct Struct_0203a950*);
-extern "C" void func_0203a914(void*);
+extern "C" void ResetSoundManager_0203a914(void*);
 
 // USA: CloseSoundArchive_0203a950
 extern "C" ARM void CloseSoundArchive_0203a950(void* manager) {
@@ -10,5 +10,5 @@ extern "C" ARM void CloseSoundArchive_0203a950(void* manager) {
     if (heap != NULL) {
         func_020bd984((struct Struct_0203a950*)heap);
     }
-    func_0203a914(manager);
+    ResetSoundManager_0203a914(manager);
 }

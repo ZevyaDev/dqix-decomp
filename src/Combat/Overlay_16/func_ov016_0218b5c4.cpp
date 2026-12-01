@@ -115,7 +115,7 @@ extern "C" void CloseSoundEffectArchive_0205e8d4(void* manager);
 extern "C" void CloseSoundArchive_0203a950(void* manager);
 extern "C" void InitSoundEffectManager_0205e88c(SoundEffectManager_02000c9c_17* manager);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
-extern "C" void func_0209c2b8(void* arg0);
+extern "C" void OpenMusicArchiveWithLargeHeap_0209c2b8(void* manager);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
@@ -291,7 +291,7 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
                 CloseSoundArchive_0203a950(&gMusicManager_02109bf4);
                 InitSoundEffectManager_0205e88c((SoundEffectManager_02000c9c_17*)&gSoundEffectManager_02108760);
                 InitMusicManager_0209c174((MusicManager_02000c9c_16*)&gMusicManager_02109bf4);
-                func_0209c2b8(&gMusicManager_02109bf4);
+                OpenMusicArchiveWithLargeHeap_0209c2b8(&gMusicManager_02109bf4);
             }
 #endif
             if (var19->unknown_8_ != 0 && var19->unknown_c_ != 0) {

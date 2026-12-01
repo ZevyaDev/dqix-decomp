@@ -3,14 +3,14 @@ extern "C" void func_020bec74(int*);
 extern "C" void ClearSoundHandle_020bc078(int*);
 
 
-// USA: func_0203a914
-extern "C" ARM void func_0203a914(void* arg0) {
-    char* var0 = (char*)arg0;
-    *(int*)(var0 + 0x0) = 0;
-    ClearSoundHandle_020bc078((int*)(var0 + 0x98));
-    func_020bec74((int*)(var0 + 0x9c));
-    *(short*)(var0 + 0xa4) = -1;
-    *(int*)(var0 + 0xa8) = 0;
-    *(short*)(var0 + 0xac) = -1;
-    *(short*)(var0 + 0xae) = -1;
+// USA: ResetSoundManager_0203a914
+extern "C" ARM void ResetSoundManager_0203a914(void* manager) {
+    char* managerBytes = (char*)manager;
+    *(int*)(managerBytes + 0x0) = 0;
+    ClearSoundHandle_020bc078((int*)(managerBytes + 0x98));
+    func_020bec74((int*)(managerBytes + 0x9c));
+    *(short*)(managerBytes + 0xa4) = -1;
+    *(int*)(managerBytes + 0xa8) = 0;
+    *(short*)(managerBytes + 0xac) = -1;
+    *(short*)(managerBytes + 0xae) = -1;
 }

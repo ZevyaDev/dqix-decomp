@@ -2,7 +2,7 @@
 
 struct SoundEffectManager_02108760_2;
 
-extern "C" void func_0203a914(void* arg0);
+extern "C" void ResetSoundManager_0203a914(void* manager);
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
 extern "C" void SetSoundEffectVolume_0205e944(void*, int);
 
@@ -20,7 +20,7 @@ struct SoundEffectManager_02000c9c_17 {
 
 // USA: InitSoundEffectManager_0205e88c
 extern "C" ARM void InitSoundEffectManager_0205e88c(struct SoundEffectManager_02000c9c_17* manager) {
-    func_0203a914(manager);
+    ResetSoundManager_0203a914(manager);
     manager->unknown_b0_ = 0;
     manager->loadedSoundSet_b4_ = -1;
     manager->baseSetHeapState_b8_ = 0;

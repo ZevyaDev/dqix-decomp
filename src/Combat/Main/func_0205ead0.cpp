@@ -2,7 +2,7 @@
 
 extern "C" void RestoreSoundHeapState_0203aa80(void* manager, int heapState);
 extern "C" int func_0203aa64(void* arg0);
-extern "C" int func_0203aa98(void*, int);
+extern "C" int LoadSoundSet_0203aa98(void*, int);
 
 struct Struct_02108760_3 {
     char unknown_0_[0xb8];
@@ -15,7 +15,7 @@ struct Struct_02108760_3 {
 // USA: func_0205ead0
 extern "C" ARM void func_0205ead0(struct Struct_02108760_3* arg0, int arg1, int arg2) {
     RestoreSoundHeapState_0203aa80(arg0, arg0->unknown_b8_);
-    func_0203aa98(arg0, arg1);
+    LoadSoundSet_0203aa98(arg0, arg1);
     arg0->unknown_bc_ = arg2;
     arg0->unknown_c0_ = func_0203aa64(arg0);
 }

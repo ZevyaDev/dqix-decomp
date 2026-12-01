@@ -322,7 +322,7 @@ extern "C" void func_02027438(void* arg0);
 struct Struct_020275e4;
 extern "C" void func_020275e4(Struct_020275e4*);
 struct Struct_0205eac8;
-extern "C" int func_0205eac8(Struct_0205eac8*);
+extern "C" int GetLoadedSoundSet_0205eac8(Struct_0205eac8*);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 struct Struct_02109bf4_3;
 extern "C" void ResetMusic_0209c20c(Struct_02109bf4_3*);
@@ -998,7 +998,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
         SetSubBrightness((GameResources*)arg0, -16, 0);
     }
     if (GetGameMode_0200fb9c((char*)var5) != 2) {
-        if (func_0205eac8((Struct_0205eac8*)&gSoundEffectManager_02108760) != 100) {
+        if (GetLoadedSoundSet_0205eac8((Struct_0205eac8*)&gSoundEffectManager_02108760) != 100) {
             LoadSoundEffectSet_0205ea20(&gSoundEffectManager_02108760, 100);
         }
         ResetMusic_0209c20c((Struct_02109bf4_3*)&gMusicManager_02109bf4);

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0203a914(void* arg0);
+extern "C" void ResetSoundManager_0203a914(void* manager);
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
@@ -24,7 +24,7 @@ struct MusicManager_02000c9c_16 {
 
 // USA: InitMusicManager_0209c174
 extern "C" ARM void InitMusicManager_0209c174(struct MusicManager_02000c9c_16* manager) {
-    func_0203a914(manager);
+    ResetSoundManager_0203a914(manager);
     manager->musicState_b0_ = 0;
     manager->unknown_b4_ = 0;
     manager->musicIndex_b8_ = -1;

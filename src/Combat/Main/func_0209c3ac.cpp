@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_0209c3ac
-extern "C" ARM unsigned char func_0209c3ac(char* arg0) {
-    return *(unsigned char*)(arg0 + 0xcd);
+// USA: GetMusicVolume_0209c3ac
+extern "C" ARM unsigned char GetMusicVolume_0209c3ac(char* manager) {
+    return *(unsigned char*)(manager + 0xcd);
 }
