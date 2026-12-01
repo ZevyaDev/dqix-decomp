@@ -45,15 +45,15 @@ struct Struct_ov025_021dcf14_4 {
 };
 
 struct Struct_ov025_021dcf14_5 {
-    int unknown_0_;
-    int unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
+    int motionType_0_;
+    int delayMs_4_;
+    short combatantIndex_8_;
+    short durationMs_a_;
     union {
-        Vector3fix unknown_c_;
-        short unknown1_c_;
+        Vector3fix goalPosition_c_;
+        short goalAngle_c_;
     };
-    void* unknown_18_;
+    void* pNext_18_;
 };
 
 struct Struct_ov025_021dcf14_6 {
@@ -98,10 +98,10 @@ struct Vector3i;
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_ov025_021de110(void* arg0);
+extern "C" void ClearCombatantMotion_ov025_021de110(void* motion);
 struct Struct_ov025_021dcf14_7;
 struct Struct_ov025_021dcf14_8;
-extern "C" void func_ov025_021eee48(Struct_ov025_021dcf14_7*, Struct_ov025_021dcf14_8*);
+extern "C" void QueueCombatantMotion_ov025_021eee48(Struct_ov025_021dcf14_7*, Struct_ov025_021dcf14_8*);
 struct Struct_02033fcc;
 extern "C" void PauseMovementUpdate_02033fcc(Struct_02033fcc*);
 struct Struct_02033fdc;
@@ -278,12 +278,12 @@ extern "C" ARM int func_ov025_021dcf14(unsigned char* arg0) {
                 var2[var15]->obj3D_.position_ = var23;
                 SetFacingInstantly_02033874((Struct_02033834*)var2[var15], var25);
                 struct Struct_ov025_021dcf14_5 var26;
-                func_ov025_021de110(&var26);
-                var26.unknown_0_ = 0;
-                var26.unknown_8_ = ((short*)(arg0 + Enum_ov025_021dcf14_28400))[var15];
-                var26.unknown_a_ = 0x96;
-                var26.unknown_c_ = var20;
-                func_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var26);
+                ClearCombatantMotion_ov025_021de110(&var26);
+                var26.motionType_0_ = 0;
+                var26.combatantIndex_8_ = ((short*)(arg0 + Enum_ov025_021dcf14_28400))[var15];
+                var26.durationMs_a_ = 0x96;
+                var26.goalPosition_c_ = var20;
+                QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var26);
                 var2[var15]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
                 PauseMovementUpdate_02033fcc((Struct_02033fcc*)var2[var15]);
             }
@@ -548,18 +548,18 @@ extern "C" ARM int func_ov025_021dcf14(unsigned char* arg0) {
                         Vector3fix var77;
                         Vector3fix_Add(&var76, &var74, &var77);
                         struct Struct_ov025_021dcf14_5 var78;
-                        func_ov025_021de110(&var78);
-                        var78.unknown_0_ = 1;
-                        var78.unknown_8_ = var1->unknown_18_;
-                        var78.unknown_a_ = 0x64;
-                        var78.unknown1_c_ = fix32ReduceAngle0To2Pi(var71 + data_ov025_021eeef8[var70]);
-                        func_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var78);
-                        func_ov025_021de110(&var78);
-                        var78.unknown_0_ = 0;
-                        var78.unknown_8_ = ((short*)(arg0 + Enum_ov025_021dcf14_28400))[var70];
-                        var78.unknown_a_ = 0x12c;
-                        var78.unknown_c_ = var77;
-                        func_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var78);
+                        ClearCombatantMotion_ov025_021de110(&var78);
+                        var78.motionType_0_ = 1;
+                        var78.combatantIndex_8_ = var1->unknown_18_;
+                        var78.durationMs_a_ = 0x64;
+                        var78.goalAngle_c_ = fix32ReduceAngle0To2Pi(var71 + data_ov025_021eeef8[var70]);
+                        QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var78);
+                        ClearCombatantMotion_ov025_021de110(&var78);
+                        var78.motionType_0_ = 0;
+                        var78.combatantIndex_8_ = ((short*)(arg0 + Enum_ov025_021dcf14_28400))[var70];
+                        var78.durationMs_a_ = 0x12c;
+                        var78.goalPosition_c_ = var77;
+                        QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var78);
                         var2[var70]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
                         PauseMovementUpdate_02033fcc((Struct_02033fcc*)var2[var70]);
                     }
@@ -652,11 +652,11 @@ extern "C" ARM int func_ov025_021dcf14(unsigned char* arg0) {
     return 0;
 }
 
-// USA: func_ov025_021de110
-extern "C" ARM void func_ov025_021de110(void* arg0) {
-    *(int*)((char*)arg0 + 0x0) = 0;
-    *(int*)((char*)arg0 + 0x4) = 0;
-    *(int*)((char*)arg0 + 0x18) = 0;
+// USA: ClearCombatantMotion_ov025_021de110
+extern "C" ARM void ClearCombatantMotion_ov025_021de110(void* motion) {
+    *(int*)((char*)motion + 0x0) = 0;
+    *(int*)((char*)motion + 0x4) = 0;
+    *(int*)((char*)motion + 0x18) = 0;
 }
 
 struct Struct_ov025_021de124 {

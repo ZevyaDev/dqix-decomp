@@ -5,43 +5,43 @@
 struct Struct_02000c9c_80 { unsigned int unknown_0_[4]; };
 
 struct Struct_ov025_021eedb0 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int motionType_0_;
+    unsigned int delayMs_4_;
     struct Struct_02000c9c_80 unknown_8_;
-    struct Struct_ov025_021eedb0* unknown_18_;
+    struct Struct_ov025_021eedb0* pNext_18_;
 };
 
 struct Struct_ov025_021eedb0_2 {
     char unknown_0_[0xe0];
-    struct Struct_ov025_021eedb0* unknown_e0_;
-    struct Struct_ov025_021eedb0* unknown_e4_;
+    struct Struct_ov025_021eedb0* pActiveMotions_e0_;
+    struct Struct_ov025_021eedb0* pFreeMotions_e4_;
 };
 
 typedef int (*Type_02000c9c_4)(struct Struct_ov025_021eedb0*);
 extern Type_02000c9c_4 data_ov025_021ef93c[];
 
-// USA: func_ov025_021eedb0
-extern "C" ARM void func_ov025_021eedb0(struct Struct_ov025_021eedb0_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned int var1 = var0->GetEffectiveDeltaTime();
-    struct Struct_ov025_021eedb0* var2 = arg0->unknown_e0_;
-    struct Struct_ov025_021eedb0* var3 = 0;
-    while (var2 != 0) {
-        if (var1 < var2->unknown_4_) {
-            var2->unknown_4_ -= var1;
+// USA: UpdateCombatantMotions_ov025_021eedb0
+extern "C" ARM void UpdateCombatantMotions_ov025_021eedb0(struct Struct_ov025_021eedb0_2* queue) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+    struct Struct_ov025_021eedb0* motion = queue->pActiveMotions_e0_;
+    struct Struct_ov025_021eedb0* prevMotion = 0;
+    while (motion != 0) {
+        if (deltaTime < motion->delayMs_4_) {
+            motion->delayMs_4_ -= deltaTime;
         } else {
-            var2->unknown_4_ = 0;
-            if (data_ov025_021ef93c[var2->unknown_0_](var2) != 0) {
-                if (var3 != 0) var3->unknown_18_ = var2->unknown_18_;
-                else arg0->unknown_e0_ = var2->unknown_18_;
-                struct Struct_ov025_021eedb0* var4 = var2->unknown_18_;
-                var2->unknown_18_ = arg0->unknown_e4_;
-                arg0->unknown_e4_ = var2;
-                var2 = var4;
+            motion->delayMs_4_ = 0;
+            if (data_ov025_021ef93c[motion->motionType_0_](motion) != 0) {
+                if (prevMotion != 0) prevMotion->pNext_18_ = motion->pNext_18_;
+                else queue->pActiveMotions_e0_ = motion->pNext_18_;
+                struct Struct_ov025_021eedb0* nextMotion = motion->pNext_18_;
+                motion->pNext_18_ = queue->pFreeMotions_e4_;
+                queue->pFreeMotions_e4_ = motion;
+                motion = nextMotion;
                 continue;
             }
         }
-        var3 = var2;
-        var2 = var2->unknown_18_;
+        prevMotion = motion;
+        motion = motion->pNext_18_;
     }
 }

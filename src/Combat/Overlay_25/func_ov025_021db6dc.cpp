@@ -10,7 +10,7 @@ extern "C" void func_ov025_021ed124(unsigned char* arg0);
 extern "C" void func_ov025_021e8a4c(char* arg0, int arg1);
 extern "C" void func_ov025_021e8d14(void* arg0);
 extern "C" void func_ov025_021df9b0(void* arg0);
-extern "C" void func_ov025_021eed58(char* arg0);
+extern "C" void InitCombatantMotionQueue_ov025_021eed58(char* queue);
 
 extern "C" ARM void func_ov025_021e88d8(void* arg0);
 extern "C" ARM void func_ov025_021dfbfc(void* arg0);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov025_021db6dc(void* arg0) {
     func_ov025_021e8a4c(var0 + Enum_ov025_021db6dc_680, *(int*)(var0 + Enum_ov025_021db6dc_668));
     func_ov025_021e8d14(var0 + Enum_ov025_021db6dc_680);
     func_ov025_021df9b0(var0 + Enum_ov025_021db6dc_23216);
-    func_ov025_021eed58(var0 + Enum_ov025_021db6dc_2864);
+    InitCombatantMotionQueue_ov025_021eed58(var0 + Enum_ov025_021db6dc_2864);
     *(int*)(var0 + Enum_ov025_021db6dc_3760) = 0;
     func_ov017_02195540((unsigned char*)var3);
     *(unsigned char*)((char*)var2 + Enum_ov025_021db6dc_6590) = 1;

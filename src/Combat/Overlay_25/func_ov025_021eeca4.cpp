@@ -7,24 +7,24 @@ extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int 
 
 struct Struct_ov025_021eeca4 {
     char unknown_0_[8];
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    short unknown_c_;
+    unsigned short combatantIndex_8_;
+    unsigned short durationMs_a_;
+    short goalAngle_c_;
 };
 
-// USA: func_ov025_021eeca4
-extern "C" ARM int func_ov025_021eeca4(struct Struct_ov025_021eeca4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned int var1 = var0->GetEffectiveDeltaTime();
-    GameObject* var2 = var0->GetCombatantByIndex(arg0->unknown_8_);
-    if (arg0->unknown_a_ <= var1) {
-        SetFacingInstantly_02033874((struct Struct_02033834*)var2, arg0->unknown_c_);
+// USA: RunCombatantTurnMotion_ov025_021eeca4
+extern "C" ARM int RunCombatantTurnMotion_ov025_021eeca4(struct Struct_ov025_021eeca4* motion) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+    GameObject* combatant = gameState->GetCombatantByIndex(motion->combatantIndex_8_);
+    if (motion->durationMs_a_ <= deltaTime) {
+        SetFacingInstantly_02033874((struct Struct_02033834*)combatant, motion->goalAngle_c_);
         return 1;
     }
-    fix32_t var3 = var2->obj3D_.rotation_.y;
-    float var4 = fix32SignedAngleDistance(var3, arg0->unknown_c_);
-    float var5 = (float)var1 / (float)arg0->unknown_a_;
-    SetFacingInstantly_02033874((struct Struct_02033834*)var2, fix32ReduceAngle0To2Pi(var3 + (int)(var4 * var5)));
-    arg0->unknown_a_ -= var1;
+    fix32_t facing = combatant->obj3D_.rotation_.y;
+    float remainingAngle = fix32SignedAngleDistance(facing, motion->goalAngle_c_);
+    float stepFraction = (float)deltaTime / (float)motion->durationMs_a_;
+    SetFacingInstantly_02033874((struct Struct_02033834*)combatant, fix32ReduceAngle0To2Pi(facing + (int)(remainingAngle * stepFraction)));
+    motion->durationMs_a_ -= deltaTime;
     return 0;
 }

@@ -8,10 +8,10 @@ struct Struct_01ff8b48_2;
 extern "C" void* __clear(void* arg0, int arg1);
 struct Vector3i;
 void Vector3fixDivideScalar(Vector3i const*, int, Vector3i*);
-extern "C" void func_ov025_021de110(void* arg0);
+extern "C" void ClearCombatantMotion_ov025_021de110(void* motion);
 struct Struct_ov025_021dcf14_7;
 struct Struct_ov025_021dcf14_8;
-extern "C" void func_ov025_021eee48(struct Struct_ov025_021dcf14_7* arg0, struct Struct_ov025_021dcf14_8* arg1);
+extern "C" void QueueCombatantMotion_ov025_021eee48(struct Struct_ov025_021dcf14_7* queue, struct Struct_ov025_021dcf14_8* motion);
 extern char data_ov025_021ef834[];
 
 struct Struct_ov025_021e75a4 {
@@ -65,13 +65,13 @@ extern "C" ARM int func_ov025_021e75a4(void* arg0, void* arg1, struct Struct_ov0
         if (!var14) {
             continue;
         }
-        func_ov025_021de110(&var12);
+        ClearCombatantMotion_ov025_021de110(&var12);
         var12.unknown_0_ = 0;
         var12.unknown_4_ = 0x12c;
         var12.unknown_8_ = var13;
         var12.unknown_a_ = 0x12c;
         *(Vector3i*)((int*)var12.unknown_c_) = *(Vector3i const*)((int*)&var5);
-        func_ov025_021eee48(arg2, (struct Struct_ov025_021dcf14_8*)&var12);
+        QueueCombatantMotion_ov025_021eee48(arg2, (struct Struct_ov025_021dcf14_8*)&var12);
         ((Object3D*)var14)->MaybeSetRegularAnimation((char const*)data_ov025_021ef834, 0);
     }
     return 1;

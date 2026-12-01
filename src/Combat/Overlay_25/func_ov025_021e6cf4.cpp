@@ -9,7 +9,7 @@ struct Struct_ov009_0218aa28;
 
 struct ActionActor_ov000_02160094 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct ActionTarget_ov000_021600f8 {
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov025_021e6cf4(Struct_ov025_021e6cf4* arg0, void* arg1) 
         if (var2 == NULL || var3 == NULL) {
             return 1;
         }
-        GameObject* var4 = var1->GetCombatantByIndex(var2->unknown_20_);
+        GameObject* var4 = var1->GetCombatantByIndex(var2->combatantIndex_20_);
         GameObject* var5 = var1->GetCombatantByIndex(var3->unknown_e_);
         if (var4 == NULL || var5 == NULL) {
             return 1;

@@ -65,7 +65,7 @@ struct Struct_ov000_021537b8 {
 };
 struct BattleAction_ov000_0215440c_2;
 struct BattleAction_ov000_0215440c;
-struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short unknown_20_; };
+struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };
 struct ActionTarget_ov000_021600f8 { int unknown_0_; char unknown_4_[8]; int unknown_c_; char unknown_10_[8]; unsigned char unknown_18_; char unknown_19_[2]; unsigned char unknown_1b_; };
 #if defined(jpn)
 struct MessageWindow_02021b84 { char unknown_0_[0x868]; int unknown_998_; };
@@ -109,7 +109,7 @@ extern "C" char* func_ov000_0216fcfc(void*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(MessageWindow_02021b84*, char*, int, int);
 #endif
-extern "C" void func_ov025_021eedb0(char*);
+extern "C" void UpdateCombatantMotions_ov025_021eedb0(char*);
 extern "C" void func_ov025_021dcf14(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021de124(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021e9fc4(char*);
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
             var7 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var2, 0);
             var6 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var2, 0);
             if (var7) {
-                var5 = var7->unknown_20_;
+                var5 = var7->combatantIndex_20_;
                 if (var1->unknown_8e20_ == 1 && var5 == 0xc0) {
                     func_ov025_021e88d8(arg0->unknown_2a8_);
                     func_ov025_021e8a40(arg0->unknown_2a8_, (int)&arg0->unknown_30_, (int)arg0->unknown_14c_);
@@ -161,7 +161,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
                     if (func_ov000_0215fc60((char*)var1) == 1) var8 = 0x1ee;
                     else if (func_ov000_0215fc60((char*)var1) == 2) var8 = 0x211;
                 }
-                if (var7->unknown_20_ == 0) {
+                if (var7->combatantIndex_20_ == 0) {
                     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 7, 0);
                     if (var6) { var6->unknown_0_ = 0; var6->unknown_18_ = 0; var6->unknown_c_ = 0; var6->unknown_1b_ = 0; }
                 }
@@ -210,7 +210,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
         ClearBattleSceneFlags_ov000_02160fbc(arg0, 0x1000000);
         return;
     }
-    func_ov025_021eedb0(arg0->unknown_b30_);
+    UpdateCombatantMotions_ov025_021eedb0(arg0->unknown_b30_);
     func_ov025_021dcf14(arg0);
     func_ov025_021de124(arg0);
     func_ov025_021e9fc4(arg0->unknown_2a8_);

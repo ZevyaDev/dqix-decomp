@@ -67,7 +67,7 @@ struct ActionTarget_ov000_021600f8 {
 struct BattleAction_ov000_0215440c_2;
 struct ActionActor_ov000_02160094 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
     char unknown_22_[4];
     unsigned char unknown_26_, unknown_27_, unknown_28_, unknown_29_, unknown_2a_, unknown_2b_;
 };
@@ -265,8 +265,8 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
             if (var26 == 0 || (var26->unknown_14_ >> 28 != 3 && var26->unknown_14_ >> 28 != 4)) {
                 struct ActionActor_ov000_02160094* var32 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->unknown_0_[var17].unknown_0_, 0);
                 int var33 = 0;
-                if (var32 != 0 && var32 != 0 && inline_ov025_021ebb90(var32->unknown_20_)) {
-                    GameObject* var34 = GetPartyMemberBaseByIndex_0200ff1c(var11, var32->unknown_20_);
+                if (var32 != 0 && var32 != 0 && inline_ov025_021ebb90(var32->combatantIndex_20_)) {
+                    GameObject* var34 = GetPartyMemberBaseByIndex_0200ff1c(var11, var32->combatantIndex_20_);
                     if (var34 != 0 &&
                         (func_02085078(*(unsigned char**)((char*)var34 + Enum_ov025_021ebb90_336)) != 0 ||
                          func_020850a4(*(unsigned char**)((char*)var34 + Enum_ov025_021ebb90_336)) != 0)) {
@@ -312,7 +312,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                         if (var42 != 0) var41 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var42);
                     } else if (var40 == 0) {
                         struct ActionActor_ov000_02160094* var43 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->unknown_0_[var17].unknown_0_, var39);
-                        if (var43 != 0) var41 = var43->unknown_20_;
+                        if (var43 != 0) var41 = var43->combatantIndex_20_;
                     }
                     if (var41 >= 0) {
                         func_ov000_0216df00(GetBattleCamera_ov000_02160f14(var12), var41, 0, 0, 1.8f);
@@ -339,7 +339,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
         if (!(arg0->unknown_0_[var17].unknown_6_ & 2)) {
             int var45 = -1;
             struct ActionActor_ov000_02160094* var46 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->unknown_0_[var17].unknown_0_, 0);
-            if (var46 != 0) var45 = var46->unknown_20_;
+            if (var46 != 0) var45 = var46->combatantIndex_20_;
 
             if (var24 <= arg0->unknown_0_[var17].unknown_10_ && arg0->unknown_0_[var17].unknown_10_ < var25) {
                 int var47 = 0;
