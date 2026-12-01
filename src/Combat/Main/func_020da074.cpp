@@ -14,7 +14,7 @@ extern "C" unsigned int GetMaxPossibleAllocation_02012dd0(AllocatorTypeB_02114e2
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void func_020da034(Struct_020da034*, int);
-extern "C" void func_02095d30(int*, int, int);
+extern "C" void CancelQuest_02095d30(int*, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: func_020da074
@@ -31,7 +31,7 @@ extern "C" ARM void func_020da074(Struct_020da034* arg0) {
         var4.CreateTypeA(var5, 0x400);
         var4.Reset();
         RunQuestCancelScript_0209576c((Struct_020956b8*)var1, &var4, var2, var3, 0);
-        func_02095d30(var1, arg0->unknown_10_, 0);
+        CancelQuest_02095d30(var1, arg0->unknown_10_, 0);
         SignedAllocatorHeader* var6 = var4.GetSignedAllocator();
         if (var6) {
             var4.Destroy();
