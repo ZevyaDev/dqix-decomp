@@ -1,74 +1,74 @@
 #include <globaldefs.h>
 
 struct CanvasRect_0205b1ac { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
-struct Struct_0205b890_2 { unsigned short unknown_0_, unknown_2_, unknown_4_; };
+struct Struct_0205b890_2 { unsigned short word0_0_, word1_2_, word2_4_; };
 struct Struct_0205b890 {
-    unsigned short unknown_0_, unknown_2_;
+    unsigned short numObjs_0_, unknown_2_;
     Struct_0205b890_2* unknown_4_;
-    Struct_0205b890_2* unknown_8_;
+    Struct_0205b890_2* pOAMEntries_8_;
 };
 
-// USA: func_0205b890
-extern "C" ARM void func_0205b890(CanvasRect_0205b1ac* arg0, int arg1, Struct_0205b890* arg2) {
-    unsigned short var0;
-    int var1;
-    Struct_0205b890_2* var2;
-    int var3;
-    int var4;
-    int var5;
-    unsigned short var6;
-    short var7;
-    short var8;
-    short var9;
-    short var10;
-    if (!arg0 || !arg2) return;
-    var0 = arg2->unknown_0_;
-    if (arg1 < var0) return;
-    var2 = arg2->unknown_8_;
-    if (!var2) return;
-    for (var6 = 0; var6 < var0; var2++, var6++) {
-        var7 = var2->unknown_2_ & 0x1f;
-        var8 = var2->unknown_0_ & 0xf;
-        unsigned short var11 = (var2->unknown_0_ & 0xc000) >> 14;
-        unsigned short var12 = (var2->unknown_2_ & 0xc000) >> 14;
-        switch (var11) {
+// USA: BuildCanvasRectsFromMetatile_0205b890
+extern "C" ARM void BuildCanvasRectsFromMetatile_0205b890(CanvasRect_0205b1ac* rects, int rectCapacity, Struct_0205b890* metatile) {
+    unsigned short numObjs;
+    int characterIndex;
+    Struct_0205b890_2* oamEntry;
+    int firstCharacterIndex;
+    int firstX;
+    int firstY;
+    unsigned short i;
+    short x;
+    short y;
+    short width;
+    short height;
+    if (!rects || !metatile) return;
+    numObjs = metatile->numObjs_0_;
+    if (rectCapacity < numObjs) return;
+    oamEntry = metatile->pOAMEntries_8_;
+    if (!oamEntry) return;
+    for (i = 0; i < numObjs; oamEntry++, i++) {
+        x = oamEntry->word1_2_ & 0x1f;
+        y = oamEntry->word0_0_ & 0xf;
+        unsigned short shape = (oamEntry->word0_0_ & 0xc000) >> 14;
+        unsigned short size = (oamEntry->word1_2_ & 0xc000) >> 14;
+        switch (shape) {
         case 0:
-            if (var12 == 0) { var9 = 8; var10 = 8; }
-            else if (var12 == 1) { var9 = 16; var10 = 16; }
-            else if (var12 == 2) { var9 = 32; var10 = 32; }
-            else if (var12 == 3) { var9 = 64; var10 = 64; }
+            if (size == 0) { width = 8; height = 8; }
+            else if (size == 1) { width = 16; height = 16; }
+            else if (size == 2) { width = 32; height = 32; }
+            else if (size == 3) { width = 64; height = 64; }
             break;
         case 1:
-            if (var12 == 0) { var9 = 16; var10 = 8; }
-            else if (var12 == 1) { var9 = 32; var10 = 8; }
-            else if (var12 == 2) { var9 = 32; var10 = 16; }
-            else if (var12 == 3) { var9 = 64; var10 = 32; }
+            if (size == 0) { width = 16; height = 8; }
+            else if (size == 1) { width = 32; height = 8; }
+            else if (size == 2) { width = 32; height = 16; }
+            else if (size == 3) { width = 64; height = 32; }
             break;
         case 2:
-            if (var12 == 0) { var9 = 8; var10 = 16; }
-            else if (var12 == 1) { var9 = 8; var10 = 32; }
-            else if (var12 == 2) { var9 = 16; var10 = 32; }
-            else if (var12 == 3) { var9 = 32; var10 = 64; }
+            if (size == 0) { width = 8; height = 16; }
+            else if (size == 1) { width = 8; height = 32; }
+            else if (size == 2) { width = 16; height = 32; }
+            else if (size == 3) { width = 32; height = 64; }
             break;
         }
-        var1 = var2->unknown_4_ & 0x3ff;
-        if (var6 == 0) {
-            var4 = var7;
-            var5 = var8;
-            var3 = var1;
+        characterIndex = oamEntry->word2_4_ & 0x3ff;
+        if (i == 0) {
+            firstX = x;
+            firstY = y;
+            firstCharacterIndex = characterIndex;
         }
 #if defined(jpn)
-        arg0[var6].characterOffset_0_ = var1 - var3;
-        arg0[var6].x_4_ = var7 - var4;
-        arg0[var6].y_6_ = var8 - var5;
+        rects[i].characterOffset_0_ = characterIndex - firstCharacterIndex;
+        rects[i].x_4_ = x - firstX;
+        rects[i].y_6_ = y - firstY;
 #else
-        arg0[var6].characterOffset_0_ = (var1 - var3) << 5;
-        var7 -= var4;
-        var8 -= var5;
-        arg0[var6].x_4_ = var7;
-        arg0[var6].y_6_ = var8;
+        rects[i].characterOffset_0_ = (characterIndex - firstCharacterIndex) << 5;
+        x -= firstX;
+        y -= firstY;
+        rects[i].x_4_ = x;
+        rects[i].y_6_ = y;
 #endif
-        arg0[var6].width_8_ = var9;
-        arg0[var6].height_a_ = var10;
+        rects[i].width_8_ = width;
+        rects[i].height_a_ = height;
     }
 }

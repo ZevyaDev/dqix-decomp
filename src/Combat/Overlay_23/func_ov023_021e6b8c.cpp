@@ -55,7 +55,7 @@ extern "C" void SetCanvasCharacterData_0205b220(void*, int);
 extern "C" void SetCanvasRects_0205b228(void*, int, unsigned char);
 extern "C" {
 void GetButtonSize_ov003_0215ec68(int, short*, short*);
-void func_0205b890(Struct_ov023_021e6b8c*, int, Struct_ov023_021e6b8c_4*);
+void BuildCanvasRectsFromMetatile_0205b890(Struct_ov023_021e6b8c*, int, Struct_ov023_021e6b8c_4*);
 void* memcpy(void*, const void*, unsigned int);
 int func_020420e8(const char*, int);
 void FillCanvasRect_0205b734(void*, short, short, short, short, short);
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov023_021e6b8c(Struct_ov023_021e6b8c_7* arg0, unsigned 
         var3[var4].unknown_8_ = 0;
         var3[var4].unknown_a_ = 0;
     }
-    func_0205b890(var3, 3, var0);
+    BuildCanvasRectsFromMetatile_0205b890(var3, 3, var0);
     int var5 = 0;
     arg3 = 0;
     for (int var6 = 0; var6 < 3; var6++) {

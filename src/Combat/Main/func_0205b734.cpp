@@ -12,7 +12,7 @@ struct Canvas_0205b734 {
     CanvasRect_0205b1ac* pRects_4_;
     unsigned char rectCount_8_;
 };
-extern "C" CanvasRect_0205b1ac* func_0205b1ac(CanvasRect_0205b1ac*, unsigned int, int, int);
+extern "C" CanvasRect_0205b1ac* FindCanvasRect_0205b1ac(CanvasRect_0205b1ac*, unsigned int, int, int);
 
 // USA: FillCanvasRect_0205b734
 extern "C" ARM void FillCanvasRect_0205b734(Canvas_0205b734* canvas, short left, short top, short right, short bottom, unsigned char pixelValue) {
@@ -33,7 +33,7 @@ extern "C" ARM void FillCanvasRect_0205b734(Canvas_0205b734* canvas, short left,
     for (i = 0; i < height; i++) {
         x = left;
         for (j = 0; j < width; x++, j++) {
-            CanvasRect_0205b1ac* rect = func_0205b1ac(rects, rectCount, x, top);
+            CanvasRect_0205b1ac* rect = FindCanvasRect_0205b1ac(rects, rectCount, x, top);
             if (rect) {
                 unsigned char* tile = characterData + rect->characterOffset_0_;
                 short rectX = x - rect->x_4_;

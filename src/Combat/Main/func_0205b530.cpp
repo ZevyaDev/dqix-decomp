@@ -4,7 +4,7 @@
 #endif
 struct CanvasRect_0205b1ac { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
 struct Struct_0205b530 { unsigned char* unknown_0_; CanvasRect_0205b1ac* unknown_4_; unsigned char unknown_8_; };
-extern "C" CanvasRect_0205b1ac* func_0205b1ac(CanvasRect_0205b1ac*, unsigned int, int, int);
+extern "C" CanvasRect_0205b1ac* FindCanvasRect_0205b1ac(CanvasRect_0205b1ac*, unsigned int, int, int);
 // USA: func_0205b530
 #if defined(jpn)
 extern "C" ARM void func_0205b530(Struct_0205b530* arg0, unsigned char* arg1, short arg2, short arg3, unsigned char arg4) {
@@ -30,7 +30,7 @@ extern "C" ARM void func_0205b530(Struct_0205b530* arg0, unsigned char* arg1, sh
         var3 = arg2;
         for (short var5 = 0; var5 < 8; var3++, var5++) {
 #endif
-            CanvasRect_0205b1ac* var6 = func_0205b1ac(var2, var0, var3, arg3);
+            CanvasRect_0205b1ac* var6 = FindCanvasRect_0205b1ac(var2, var0, var3, arg3);
             if (var6) {
                 unsigned char* var14 = var1 + var6->characterOffset_0_;
                 short var7 = var3 - var6->x_4_;
