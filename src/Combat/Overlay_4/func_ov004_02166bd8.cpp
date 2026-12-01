@@ -74,7 +74,7 @@ struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" unsigned int GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
 extern "C" int IsQuestBitSet_02096100(int, unsigned char*, int);
-extern "C" const char* func_ov023_021f63ac(void*, int, int);
+extern "C" const char* FindMenuObjectString_ov023_021f63ac(void*, int, int);
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" void AppendXPositionTag_02041a28(char*, int);
 extern "C" void AppendText_02042058(char*, const char*);
@@ -219,7 +219,7 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
                 case 0:
                 case 1:
                     if (!var20)
-                        var22 = func_ov023_021f63ac(arg0, 3, 10);
+                        var22 = FindMenuObjectString_ov023_021f63ac(arg0, 3, 10);
                     break;
                 case 2:
                     var21 = 11;

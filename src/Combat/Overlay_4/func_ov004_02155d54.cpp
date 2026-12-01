@@ -23,7 +23,7 @@ extern "C" int func_ov004_0215513c(void* arg0, short* arg1, short* arg2, short* 
 extern "C" int func_ov004_02155090(void);
 extern "C" int func_ov004_02155104(void);
 extern "C" int func_ov023_021f6378(void* arg0, int arg1);
-extern "C" void* func_ov023_021f63ac(void* arg0, int arg1, int arg2);
+extern "C" void* FindMenuObjectString_ov023_021f63ac(void* menu, int objectId, int stringId);
 extern "C" void func_ov023_021f645c(void* arg0, int arg1, unsigned short arg2, int arg3);
 extern "C" void func_ov023_021f64a8(void* arg0, int arg1, unsigned short arg2, int arg3);
 extern "C" int func_ov023_021f6680(void* arg0, int arg1);
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov004_02155d54(void* arg0) {
 #if !defined(jpn)
     Struct_ov004_02155d54_3* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x14);
     if (var5) {
-        char* var6 = (char*)func_ov023_021f63ac(arg0, 4, func_ov023_021f6378(arg0, 0x19));
+        char* var6 = (char*)FindMenuObjectString_ov023_021f63ac(arg0, 4, func_ov023_021f6378(arg0, 0x19));
         if (var6 == 0 || *var6 == 0) {
             Struct_ov004_02155d54_3* var7 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x19);
             if (var7) {

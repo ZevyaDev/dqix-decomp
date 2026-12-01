@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020a277c
-extern "C" ARM int func_020a277c(void* arg0) {
-    return *(short*)((char*)arg0 + 0x21c);
+// USA: GetCameraTargetObjectIndex_020a277c
+extern "C" ARM int GetCameraTargetObjectIndex_020a277c(void* camera) {
+    return *(short*)((char*)camera + 0x21c);
 }

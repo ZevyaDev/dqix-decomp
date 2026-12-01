@@ -34,7 +34,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 
 extern "C" void func_020da77c(void* arg0, int arg1, void* arg2);
 
-extern "C" void func_020a2770(void* arg0, short arg1);
+extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 
 extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y, int z);
 
@@ -158,7 +158,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
             var9.unknown_0_ = 0xc9;
             func_020da77c(&data_ov017_021d82fc, 1, &var9);
         }
-        func_020a2770(var3, 0xc9);
+        SetCameraTargetObjectIndex_020a2770(var3, 0xc9);
         var4->unknown_0_.DisableFlag(0x100);
         var4->unknown_0_.MakeVisible();
         var4->unknown_154_ = 1;
@@ -204,7 +204,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
                     (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_10_ = var12->unknown_2c_;
                     (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_ = (unsigned short)arg1;
                 }
-                func_020a2770(var3, var5->obj3D_.unknown_4_);
+                SetCameraTargetObjectIndex_020a2770(var3, var5->obj3D_.unknown_4_);
                 ClearFlags04((GameResources*)arg0, 0x10004);
                 (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_ = 0;
                 short var14 = (short)(*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_;
@@ -221,7 +221,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
                         func_ov017_0219c598(&var18.x, &var17->unknown_2e_, 0);
                     }
                 }
-                func_020a2770(var3, var5->obj3D_.unknown_4_);
+                SetCameraTargetObjectIndex_020a2770(var3, var5->obj3D_.unknown_4_);
                 ClearFlags04((GameResources*)arg0, 0x10004);
             }
             unsigned short var19 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_;
@@ -244,7 +244,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
     } else if (arg1 == 0x170c) {
         if (arg2 == 0x2710) {
             GameObject* var23 = var0->GetUnknownGameObject();
-            func_020a2770(var3, var23->obj3D_.unknown_4_);
+            SetCameraTargetObjectIndex_020a2770(var3, var23->obj3D_.unknown_4_);
             ClearFlags04((GameResources*)arg0, 0x10004);
             ClearGameObjectByIndex_0200fd48(var0, 0xc9);
             if (IsLocalWirelessGuest_0202c540(var2) != 0) {
@@ -283,7 +283,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
             (*(Struct_020236dc_3*)(var26->unk_276c + 8)).unknown_10_ = 0;
             (*(Struct_020236dc_3*)(var26->unk_276c + 8)).unknown_12_ = (unsigned short)arg1;
             short var30 = var0->GetUnknownGameObject()->obj3D_.unknown_4_;
-            func_020a2770(var3, var30);
+            SetCameraTargetObjectIndex_020a2770(var3, var30);
             ClearFlags04((GameResources*)arg0, 0x10004);
             struct BMDJEntry_0201b600* var31 = FindFirstBMDJEntry_0201b600((struct Struct_02017a94*)var26, 0, 4);
             if (var31 != 0)
@@ -327,7 +327,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
             ClearFlags04((GameResources*)arg0, 0x10004);
             ClearGameObjectByIndex_0200fd48(var0, 0xc9);
             short var38 = var0->GetUnknownGameObject()->obj3D_.unknown_4_;
-            func_020a2770(var3, var38);
+            SetCameraTargetObjectIndex_020a2770(var3, var38);
             short var39 = (short)(*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_;
             short var40 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_10_;
             unsigned char var41 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_;

@@ -15,7 +15,7 @@ extern "C" void* func_0200ffd0(struct Struct_0200ffd0* arg0);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void func_020da77c(void* arg0, int arg1, void* arg2);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
-extern "C" void func_020a2770(void* arg0, short arg1);
+extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
 extern "C" int func_0201b868(void* arg0, int arg1);
 struct Struct_020acecc_7;
@@ -120,7 +120,7 @@ extern "C" ARM void func_020acecc(unsigned int* arg0, int arg1, int arg2)
         var8.unknown_0_ = var3->unknown_0_.unknown_4_;
         func_020da77c(&data_ov017_021d82fc, 3, &var8);
         LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0xa0, 0xa0);
-        func_020a2770(var2, 0xca);
+        SetCameraTargetObjectIndex_020a2770(var2, 0xca);
         var3->unknown_19c_ = 1;
         var3->unknown_13c_ = 0;
         func_ov017_021d1c2c(0, 1);
@@ -147,7 +147,7 @@ extern "C" ARM void func_020acecc(unsigned int* arg0, int arg1, int arg2)
     } else if (arg1 >= 0x4e20 && arg1 <= 0x752f && arg2 == 0x2774) {
         func_ov017_021d1c2c(var1->unknown_27b4_.unknown_0_, (unsigned char)var1->unknown_27b4_.unknown_2_);
         short var10 = var0->GetUnknownGameObject()->obj3D_.unknown_4_;
-        func_020a2770(var2, var10);
+        SetCameraTargetObjectIndex_020a2770(var2, var10);
         ClearFlags04((GameResources*)arg0, 0x10044);
         SetFlags04((GameResources*)arg0, 0x40000);
     } else if (arg1 != 0x2774 && arg2 == 0x2774) {
@@ -156,7 +156,7 @@ extern "C" ARM void func_020acecc(unsigned int* arg0, int arg1, int arg2)
         }
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
         func_ov017_021d1c2c(var1->unknown_27b4_.unknown_0_, (unsigned char)var1->unknown_27b4_.unknown_2_);
-        func_020a2770(var2, GetProtagonistObjectIndex_020100a8(var0));
+        SetCameraTargetObjectIndex_020a2770(var2, GetProtagonistObjectIndex_020100a8(var0));
         ClearFlags04((GameResources*)arg0, 0x10044);
         SetFlags04((GameResources*)arg0, 0x40000);
     }

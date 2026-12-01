@@ -166,7 +166,7 @@ extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectI
 extern "C" void SetFollowedObjectIndex_02039858(unsigned char* object, int index);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 extern "C" void* GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_020a2770(void* arg0, short arg1);
+extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" void* func_0205ec34(void);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13* flagManager, int questId);
 extern "C" void func_020abd20(int arg0);
@@ -313,7 +313,7 @@ extern "C" ARM void func_ov017_021c37a4(void) {
 
     void* var27 = GetFollowCamera_020100f8((char*)var0);
     if (var27) {
-        func_020a2770(var27, 0);
+        SetCameraTargetObjectIndex_020a2770(var27, 0);
     }
     RebuildFieldPartyOrder_ov017_02191108(var3, 1, 0, 1, 1);
     RebuildPartyOrders_ov017_02191234(var3);

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov023_021f9c60
-extern "C" ARM void func_ov023_021f9c60(void* arg0, unsigned short arg1) {
-    *(short*)((char*)arg0 + 0x46) = arg1;
+// USA: SetMenuGridCancelCallback_ov023_021f9c60
+extern "C" ARM void SetMenuGridCancelCallback_ov023_021f9c60(void* grid, unsigned short callbackIndex) {
+    *(short*)((char*)grid + 0x46) = callbackIndex;
 }
