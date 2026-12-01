@@ -189,9 +189,9 @@ extern "C" ARM void func_02021578(Struct_02020554* arg0) {
             return;
         }
 #if defined(jpn)
-        func_02020c18(arg0, arg0->unknown_9d0_, var12);
+        RunMinimapScript_02020c18(arg0, arg0->unknown_9d0_, var12);
 #else
-        func_02020c18(arg0, &arg0->unknown_9d0_, var12);
+        RunMinimapScript_02020c18(arg0, &arg0->unknown_9d0_, var12);
 #endif
         if (arg0->unknown_779_ != 0) {
             arg0->unknown_9b8_ = 1;

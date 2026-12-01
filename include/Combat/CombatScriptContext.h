@@ -12,7 +12,7 @@ struct Struct_020fdc4c {
 #endif
     SafeAllocator* unknown_8_;
     unsigned int unknown_c_;
-    char* unknown_10_;
+    char* pSubScreenDisplay_10_;
 };
 
 extern Struct_020fdc4c data_020fdc4c;

@@ -58,7 +58,7 @@ extern "C" void func_02026bdc(void* arg0, int arg1);
 extern "C" int func_02020b98(void* arg0);
 extern "C" int func_0201b5d8(int arg0);
 extern "C" int func_0201b5b0(int arg0);
-extern "C" void func_02023b0c(char* arg0, char* arg1);
+extern "C" void SetMinimapName_02023b0c(char* subScreenDisplay, char* minimapName);
 
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern int data_020ef460;
@@ -169,7 +169,7 @@ extern "C" ARM void func_02021f88(Struct_02020554* arg0) {
             __clear(var1, 0x10);
 #endif
             sprintf(var1, data_020ef642, *var12);
-            func_02023b0c((char*)arg0, var1);
+            SetMinimapName_02023b0c((char*)arg0, var1);
         }
         arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
     } else if (var16 == 1) {
@@ -247,9 +247,9 @@ extern "C" ARM void func_02021f88(Struct_02020554* arg0) {
             arg0->unknown_754_ = var24;
         } else {
 #if defined(jpn)
-            func_02020c18(arg0, arg0->unknown_9d0_, var17);
+            RunMinimapScript_02020c18(arg0, arg0->unknown_9d0_, var17);
 #else
-            func_02020c18(arg0, &arg0->unknown_9d0_, var17);
+            RunMinimapScript_02020c18(arg0, &arg0->unknown_9d0_, var17);
 #endif
         }
         var11->AddFence();
