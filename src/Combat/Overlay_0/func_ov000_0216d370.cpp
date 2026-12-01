@@ -3,7 +3,7 @@
 #include "NitroSDK/Matrix.h"
 
 struct Struct_0202ecfc;
-extern "C" void func_0202ecfc(struct Struct_0202ecfc* arg0);
+extern "C" void DisableCameraTransform_0202ecfc(struct Struct_0202ecfc* camera);
 extern "C" void SetCameraRoll_0202e874(unsigned char* camera, unsigned short roll);
 struct Struct_0202df68;
 extern "C" void SetCameraFieldOfView_0202e9a4(struct Struct_0202df68* camera, int halfAngle);
@@ -27,7 +27,7 @@ extern "C" ARM void ResetBattleCamera_ov000_0216d370(char* camera, int resetRoll
     *(int*)(camera + 0x224) = -1;
     *(int*)(camera + 0x238) = 0;
     *(int*)(camera + 0x23c) = 0;
-    func_0202ecfc((struct Struct_0202ecfc*)camera);
+    DisableCameraTransform_0202ecfc((struct Struct_0202ecfc*)camera);
     *(unsigned char*)(camera + 0x260) = 0;
 
     if (resetRoll) {

@@ -6,10 +6,10 @@ struct Struct_0202ecc8 {
 
 struct Struct_0202ecc8_2 {
     char unknown_0_[0xf0];
-    struct Struct_0202ecc8 unknown_f0_;
+    struct Struct_0202ecc8 transform_f0_;
 };
 
-// USA: func_0202ecc8
-extern "C" ARM void func_0202ecc8(struct Struct_0202ecc8_2* arg0, struct Struct_0202ecc8* arg1) {
-    arg0->unknown_f0_ = *arg1;
+// USA: SetCameraTransform_0202ecc8
+extern "C" ARM void SetCameraTransform_0202ecc8(struct Struct_0202ecc8_2* camera, struct Struct_0202ecc8* transform) {
+    camera->transform_f0_ = *transform;
 }

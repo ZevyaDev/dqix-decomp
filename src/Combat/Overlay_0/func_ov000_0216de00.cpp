@@ -6,7 +6,7 @@ extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, in
 
 struct Struct_0202ecc8 { unsigned int unknown_0_[12]; };
 struct Struct_0202ecc8_2;
-extern "C" void func_0202ecc8(struct Struct_0202ecc8_2* arg0, struct Struct_0202ecc8* arg1);
+extern "C" void SetCameraTransform_0202ecc8(struct Struct_0202ecc8_2* camera, struct Struct_0202ecc8* transform);
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
 extern "C" void func_ov000_0216d234(void* arg0, void* arg1, void* arg2);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov000_0216de00(struct Struct_ov000_0216de00* arg0, int 
     Vector3fix_Normalize(&var5, &var5);
     struct Struct_0202ecc8 var6;
     func_ov000_0216d234(&var5, &var4, &var6);
-    func_0202ecc8((struct Struct_0202ecc8_2*)arg0, &var6);
+    SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)arg0, &var6);
     Vector3i var7 = data_ov000_0218328c;
     int var8[3];
     var8[0] = 0x3244;
