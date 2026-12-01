@@ -120,7 +120,7 @@ extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166e5c_7*, Struc
 extern "C" void func_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
 extern "C" void func_ov000_02165480(void*, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
-extern "C" void func_02053c74(char*, int);
+extern "C" void AssignPartyMemberData_02053c74(char*, int);
 extern "C" Struct_ov000_02166e5c_6* func_02053c6c(unsigned char*);
 extern "C" void ClearNPCCompanionTable_020d3c08(char*);
 struct Struct_02061c04_12;
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov000_02166e5c(Struct_ov000_02166e5c* arg0) {
         return;
     }
     SetGameObjectByIndex_0200fd38(var1, 1, (GameObject*)var6);
-    func_02053c74((char*)var6, 1);
+    AssignPartyMemberData_02053c74((char*)var6, 1);
     Struct_ov000_02166e5c_6* var11 = func_02053c6c((unsigned char*)var6);
     if (!var11) {
         BackgroundLoader::RemoveLockGlobal();

@@ -66,7 +66,7 @@ extern "C" void* func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
 extern "C" void InitPartyMemberData_02082828(void*);
 extern "C" void func_02054664(Struct_02054664*);
-extern "C" void func_02053c4c(char*, char*);
+extern "C" void AttachPartyMemberData_02053c4c(char*, char*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" void SetLeaderObjectIndex_020546a0(void*, int);
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov017_021c1e6c(Struct_ov017_021c1e6c_6* arg0) {
 #endif
             if (!var14) goto configureCombatant;
             func_02054664((Struct_02054664*)var14);
-            func_02053c4c((char*)var14, (char*)var13);
+            AttachPartyMemberData_02053c4c((char*)var14, (char*)var13);
             unsigned char var15 = var12->unknown_10_0_;
             if (var14->unknown_150_) var14->unknown_150_->inline_ov017_021c1e6c_2(var15);
             var14->unknown_1c4_ = var12;
