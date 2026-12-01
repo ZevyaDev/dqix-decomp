@@ -1,5 +1,4 @@
-    .text       start:0x021d9300 end:0x021d96f0 kind:code align:32
-    .rodata     start:0x021d96f0 end:0x021da088 kind:rodata align:4
+    .text       start:0x021d9300 end:0x021da088 kind:code align:32
     .ctor       start:0x021da088 end:0x021da08c kind:rodata align:4
     .bss        start:0x021da0a0 end:0x021da0a0 kind:bss align:32
 
@@ -10,3 +9,7 @@ src/DSProtect/1.10/rc4.c:
 src/DSProtect/1.10/encryptor.cpp:
     complete
     .text start:0x021d9300 end:0x021d94b4
+
+src/DSProtect/1.10/data_ov029_021d96f0.s:
+    complete
+    .text start:0x021d96f0 end:0x021da088
