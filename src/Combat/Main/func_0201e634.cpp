@@ -4,15 +4,15 @@
 
 struct Struct_0201e634 {
     char unknown_0_[0x24];
-    void* unknown_24_;
-    int unknown_28_;
-    int unknown_2c_;
+    void* pFeatures_24_;
+    int featureCount_28_;
+    int featureCapacity_2c_;
 };
 
-// USA: func_0201e634
-ARM void Struct_020134e0::func_0201e634(int arg0, SafeAllocator* arg1) {
-    struct Struct_0201e634* var0 = (struct Struct_0201e634*)this;
-    var0->unknown_24_ = arg1->Allocate(arg0 * 0x74);
-    var0->unknown_28_ = 0;
-    var0->unknown_2c_ = arg0;
+// USA: AllocateZoneFeatures_0201e634
+ARM void Struct_020134e0::AllocateZoneFeatures_0201e634(int capacity, SafeAllocator* allocator) {
+    struct Struct_0201e634* zoneFeatures = (struct Struct_0201e634*)this;
+    zoneFeatures->pFeatures_24_ = allocator->Allocate(capacity * 0x74);
+    zoneFeatures->featureCount_28_ = 0;
+    zoneFeatures->featureCapacity_2c_ = capacity;
 }

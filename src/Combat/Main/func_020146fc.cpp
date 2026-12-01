@@ -71,12 +71,12 @@ extern "C" ARM int FinishZoneAMDJLoad_020146fc(Zone3D* zone)
             if (strcmp(data_020ef199, extension) == 0)
             {
                 Struct_020134e0* zoneFeatures = (Struct_020134e0*)(((Struct_020134e0*)zone->substruct_6c_));
-                int featureCount = zoneFeatures->unknown_4_;
-                for (int i = 0; i < featureCount; i++)
+                int bmdjPlacementCount = zoneFeatures->bmdjPlacementCount_4_;
+                for (int i = 0; i < bmdjPlacementCount; i++)
                 {
-                    Struct_020134e0::Struct_020146fc* feature = zoneFeatures->func_0201e2d8(i);
-                    if (strstr(filePath, feature->unknown_10_) != NULL)
-                        _ZN6Zone3D13func_02014900EPKvjPN12ZoneFeatures13Opcode64EntryE(zone, entryData, entrySize, feature);
+                    Struct_020134e0::Struct_020146fc* placement = zoneFeatures->GetBMDJPlacement_0201e2d8(i);
+                    if (strstr(filePath, placement->fileName_10_) != NULL)
+                        _ZN6Zone3D13func_02014900EPKvjPN12ZoneFeatures13Opcode64EntryE(zone, entryData, entrySize, placement);
                 }
             }
             fileIndex++;

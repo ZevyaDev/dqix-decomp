@@ -4,18 +4,18 @@
 
 extern Script::OpcodeLookupEntry data_020ef388[];
 
-// USA: func_0201e1d0
-extern "C" ARM void func_0201e1d0(const void* arg0, unsigned int arg1, Struct_020134e0* arg2, SafeAllocator* arg3) {
-    if (arg1 == 0) return;
-    gZoneFeatureScriptContext_020fdc20.unknown_8_ = arg2;
-    gZoneFeatureScriptContext_020fdc20.unknown_4_ = arg3;
-    gZoneFeatureScriptContext_020fdc20.unknown_0_ = 0;
-    Script var0;
-    var0.Initialize();
-    var0.SetOpcodeLookup(data_020ef388);
-    var0.Load(arg0, arg1);
-    var0.Execute();
-    gZoneFeatureScriptContext_020fdc20.unknown_8_ = 0;
-    gZoneFeatureScriptContext_020fdc20.unknown_4_ = 0;
-    gZoneFeatureScriptContext_020fdc20.unknown_0_ = 0;
+// USA: RunZoneFeatureScript_0201e1d0
+extern "C" ARM void RunZoneFeatureScript_0201e1d0(const void* fileData, unsigned int fileSize, Struct_020134e0* zoneFeatures, SafeAllocator* allocator) {
+    if (fileSize == 0) return;
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_ = zoneFeatures;
+    gZoneFeatureScriptContext_020fdc20.pAllocator_4_ = allocator;
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = 0;
+    Script runner;
+    runner.Initialize();
+    runner.SetOpcodeLookup(data_020ef388);
+    runner.Load(fileData, fileSize);
+    runner.Execute();
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_ = 0;
+    gZoneFeatureScriptContext_020fdc20.pAllocator_4_ = 0;
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = 0;
 }

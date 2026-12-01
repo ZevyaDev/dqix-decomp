@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "World/ZoneFeatures.h"
 
-// USA: func_0201e548
-extern "C" ARM void* func_0201e548(Struct_020134e0* arg0, int arg1) {
-    if (arg1 < 0 || arg0->unknown_1c_ <= arg1) {
+// USA: GetZoneExit_0201e548
+extern "C" ARM void* GetZoneExit_0201e548(Struct_020134e0* zoneFeatures, int index) {
+    if (index < 0 || zoneFeatures->exitCount_1c_ <= index) {
         return NULL;
     }
-    return &arg0->unknown_18_[arg1];
+    return &zoneFeatures->pExits_18_[index];
 }

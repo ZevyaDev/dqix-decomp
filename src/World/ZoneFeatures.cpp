@@ -25,58 +25,58 @@ extern "C"
 
 }
 
-extern "C" int func_0201c79c(Script::Parameter* arg0, int arg1)
+extern "C" int RunAllocateBMDJPlacementsCommand_0201c79c(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e25c(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.unknown_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AllocateBMDJPlacements_0201e25c(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
-extern "C" int func_0201c7c4(Script::Parameter* arg0, int arg1)
+extern "C" int RunAppendBMDJPlacementCommand_0201c7c4(Script::Parameter* params, int numParams)
 {
     const char* var0;
     const char* var1;
-    int var2 = arg0[0].ToInt();
+    int id = params[0].ToInt();
     Vector3fix var3;
-    Script::Parameter* var4 = arg0[1].ToVec3fix(&var3);
-    arg0 = var4 + 1;
-    const char* var5 = var4->ToString();
+    Script::Parameter* fileNameParam = params[1].ToVec3fix(&var3);
+    params = fileNameParam + 1;
+    const char* fileName = fileNameParam->ToString();
     var0 = NULL;
     var1 = NULL;
 
-    if (arg1 >= 6)
+    if (numParams >= 6)
     {
-        var0 = arg0->ToString();
-        arg0++;
+        var0 = params->ToString();
+        params++;
     }
-    if (arg1 >= 7)
+    if (numParams >= 7)
     {
-        var1 = arg0->ToString();
-        arg0++;
+        var1 = params->ToString();
+        params++;
     }
 
-    if (var5 == NULL)
+    if (fileName == NULL)
         return 0;
 
-    Struct_020134e0::Struct_020146fc var6;
-    var6.unknown_0_ = var2;
-    var6.unknown_4_.unknown1_0_ = var3;
-    strcpy(var6.unknown_10_, var5);
+    Struct_020134e0::Struct_020146fc placement;
+    placement.id_0_ = id;
+    placement.unknown_4_.unknown1_0_ = var3;
+    strcpy(placement.fileName_10_, fileName);
     if (var0 == NULL)
-        var6.unknown_20_[0] = '\0';
+        placement.unknown_20_[0] = '\0';
     else
-        strcpy(var6.unknown_20_, var0);
+        strcpy(placement.unknown_20_, var0);
     if (var1 == NULL)
-        var6.unknown_30_[0] = '\0';
+        placement.unknown_30_[0] = '\0';
     else
-        strcpy(var6.unknown_30_, var1);
+        strcpy(placement.unknown_30_, var1);
 
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e304(var6);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AppendBMDJPlacement_0201e304(placement);
     return 1;
 }
 
 extern "C" int func_0201c8a8(Script::Parameter* arg0, int arg1)
 {
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e288(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.unknown_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e288(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
@@ -89,19 +89,19 @@ extern "C" int func_0201c8d0(Script::Parameter* arg0, int arg1)
     for (int var1 = 0; var1 < 9; var1++)
         var0.directionBitmasks[var1] = (arg0++)->ToInt();
 
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e3c4(var0);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e3c4(var0);
     return 1;
 }
 
 extern "C" int func_0201c944(Script::Parameter* arg0, int arg1)
 {
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e480(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.unknown_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e480(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
-extern "C" int func_0201cb38(Script::Parameter* arg0, int arg1)
+extern "C" int RunAllocateZoneExitsCommand_0201cb38(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e518(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.unknown_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AllocateZoneExits_0201e518(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
@@ -132,9 +132,9 @@ void Struct_020134e0::Struct_0201cb60_3::func_0201ce10()
     unknown_6c_ = -1;
 }
 
-extern "C" int func_0201d01c(Script::Parameter* arg0, int arg1)
+extern "C" int RunAllocateZoneFeaturesCommand_0201d01c(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e634(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.unknown_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AllocateZoneFeatures_0201e634(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
@@ -247,7 +247,7 @@ extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
         var1.unknown_2c_.unknown4_0_.unknown_4_ = 0;
     }
 
-    Struct_020134e0* var17 = gZoneFeatureScriptContext_020fdc20.unknown_8_;
+    Struct_020134e0* var17 = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
     var1.unknown_70_ = NULL;
     var17->func_0201e710(var1);
     return 1;
@@ -279,24 +279,24 @@ Struct_0201d044 &Struct_0201d044::func_0201d474(const Struct_0201d044 &arg0)
     return *this;
 }
 
-extern "C" int func_0201d494(Script::Parameter* arg0, int arg1)
+extern "C" int RunSetZoneDefaultPositionAndFacingCommand_0201d494(Script::Parameter* params, int numParams)
 {
-    Vector3fix var0;
-    arg0 = arg0->ToVec3fix(&var0);
-    fix32_t var1 = _Z22fix32ReduceAngle0To2Pii(4096.0f * (arg0++)->ToFloat());
+    Vector3fix position;
+    params = params->ToVec3fix(&position);
+    fix32_t facing = _Z22fix32ReduceAngle0To2Pii(4096.0f * (params++)->ToFloat());
 
-    Struct_020134e0* var2 = gZoneFeatureScriptContext_020fdc20.unknown_8_;
-    var2->unknown_70_ = var0;
-    var2->unknown_7c_ = var1;
+    Struct_020134e0* zoneFeatures = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
+    zoneFeatures->defaultPosition_70_ = position;
+    zoneFeatures->defaultFacing_7c_ = facing;
     return 1;
 }
 
-extern "C" int func_0201d4ec(Script::Parameter* arg0, int arg1)
+extern "C" int RunSetZoneClearColorCommand_0201d4ec(Script::Parameter* params, int numParams)
 {
-    int var0 = (arg0++)->ToInt();
-    int var1 = (arg0++)->ToInt();
-    int var2 = (arg0++)->ToInt();
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->unknown_7e_ = var0 | (var1 << 5) | (var2 << 10);
+    int colorParams = (params++)->ToInt();
+    int red = (params++)->ToInt();
+    int green = (params++)->ToInt();
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->clearColor_7e_ = colorParams | (red << 5) | (green << 10);
     return 1;
 }
 
@@ -321,53 +321,53 @@ extern "C" int func_0201d530(Script::Parameter* arg0, int arg1)
     var0.unknown_24_ = var5;
     var0.unknown_24_ = var4 + var5;
 
-    gZoneFeatureScriptContext_020fdc20.unknown_0_ = gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e710(var0);
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(var0);
     return 1;
 }
 
 extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
 {
-    if (gZoneFeatureScriptContext_020fdc20.unknown_0_ == NULL)
+    if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ == NULL)
         return 0;
     void* var0 = func_02011584(GameState::GetInstance());
-    switch (gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_4_)
+    switch (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_4_)
     {
     case 0:
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown_0_.unknown_0_ = 0;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown_0_.unknown_0_ = 0;
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_0_ = arg0->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = arg0->ToInt();
         break;
     case 6:
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_4_ = 0;
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown_0_.unknown_0_ = 1;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_4_ = 0;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown_0_.unknown_0_ = 1;
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_0_ = arg0->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = arg0->ToInt();
         break;
     case 1:
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_0_ = arg0->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = arg0->ToInt();
         break;
     case 2:
         if (arg1 == 3)
         {
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_2_0_ = 0;
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_2_0_ = 0;
         }
         else
         {
             int var1 = 0;
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
             var1++;
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
             var1++;
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
             var1++;
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_2_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_2_0_ = (arg0++)->ToInt();
             var1++;
 
-            if (gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_2_4_ & 8)
+            if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_2_4_ & 8)
             {
                 if (arg0->type == 0)
                 {
@@ -377,31 +377,31 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
 
                     if (var3 == NULL)
                         return 0;
-                    gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_4_ = *var3;
+                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_4_ = *var3;
                 }
                 else
                 {
-                    gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_4_ = (arg0++)->ToInt();
+                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_4_ = (arg0++)->ToInt();
                     var1++;
                 }
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_6_ = (arg0++)->ToInt();
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_6_ = (arg0++)->ToInt();
                 var1++;
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_8_ = (arg0++)->ToInt();
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_8_ = (arg0++)->ToInt();
                 var1++;
                 Vector3fix var4;
                 arg0 = arg0->ToVec3fix(&var4);
                 var1 += 3;
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_c_[0] = var4;
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_3c_ = 4096.0f * (arg0++)->ToFloat();
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_c_[0] = var4;
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_3c_ = 4096.0f * (arg0++)->ToFloat();
                 var1++;
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_3e_ = 4096.0f * (arg0++)->ToFloat();
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_3e_ = 4096.0f * (arg0++)->ToFloat();
                 var1++;
 
                 for (int var5 = 1; var5 < 4; var5++)
                 {
                     arg0 = arg0->ToVec3fix(&var4);
                     var1 += 3;
-                    gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_c_[var5] = var4;
+                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_c_[var5] = var4;
                 }
             }
             if (var1 < arg1)
@@ -414,20 +414,20 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
                 (void)((arg0++)->ToInt());
                 var1++;
             }
-            if (gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_2_4_ & 0x20)
+            if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_2_4_ & 0x20)
             {
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown1_0_.unknown_40_ = 4096.0f * (arg0++)->ToFloat();
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown1_0_.unknown_40_ = 4096.0f * (arg0++)->ToFloat();
             }
         }
         break;
     case 3:
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown2_0_.unknown_0_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown2_0_.unknown_0_ = (arg0++)->ToInt();
         break;
     case 4:
     {
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_0_0_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_1_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_0_7_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_0_0_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_1_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_0_7_ = (arg0++)->ToInt();
         Vector3fix var6;
         Vector3fix var7;
         arg0 = arg0->ToVec3fix(&var6);
@@ -438,7 +438,7 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
         Vector3fix_Normalize(&var8.unknown_0_.unknown1_0_, &var8.unknown_0_.unknown1_0_);
         var8.unknown_c_ = Vector3fix_InnerProduct(&var8.unknown_0_.unknown1_0_, &var6);
         Vector3fix var10 = { 0, 0, 0 };
-        if (gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_0_0_ == 4)
+        if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_0_0_ == 4)
         {
             arg0 = arg0->ToVec3fix(&var10);
         }
@@ -449,28 +449,28 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
         }
         Vector3fix var11;
         arg0 = arg0->ToVec3fix(&var11);
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_4_.func_0201d474(var8);
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_14_ = var9;
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_18_ = var10;
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown3_0_.unknown_24_ = var11;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_4_.func_0201d474(var8);
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_14_ = var9;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_18_ = var10;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown3_0_.unknown_24_ = var11;
         break;
     }
     case 5:
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
         if (arg1 > 2)
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = (arg0++)->ToInt();
         break;
     case 8:
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = (arg0++)->ToInt();
         break;
     case 9:
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_0_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_2_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_4_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_5_ = (arg0++)->ToInt();
-        if (gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_5_ & 2)
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_0_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_2_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_4_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_5_ = (arg0++)->ToInt();
+        if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_5_ & 2)
         {
             if (arg0->type == 0)
             {
@@ -479,44 +479,44 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
 
                 if (var13 == NULL)
                     return 0;
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_6_ = *var13;
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_6_ = *var13;
             }
             else
             {
-                gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_6_ = (arg0++)->ToInt();
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_6_ = (arg0++)->ToInt();
             }
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_8_ = (arg0++)->ToInt();
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_a_ = (arg0++)->ToInt();
-            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_c_);
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_3c_ = 4096.0f * (arg0++)->ToFloat();
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_3e_ = 4096.0f * (arg0++)->ToFloat();
-            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_18_);
-            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_24_);
-            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_30_);
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_40_ = 4096.0f * (arg0++)->ToFloat();
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown5_0_.unknown_42_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_8_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_a_ = (arg0++)->ToInt();
+            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_c_);
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_3c_ = 4096.0f * (arg0++)->ToFloat();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_3e_ = 4096.0f * (arg0++)->ToFloat();
+            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_18_);
+            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_24_);
+            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_30_);
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_40_ = 4096.0f * (arg0++)->ToFloat();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_42_ = (arg0++)->ToInt();
         }
         break;
     case 10:
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown6_0_.unknown_0_ = (arg0++)->ToInt();
-        arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown6_0_.unknown_4_);
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown6_0_.unknown_2_ = 4096.0f * (arg0++)->ToFloat();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown6_0_.unknown_10_ = 4096.0f * (arg0++)->ToFloat();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown6_0_.unknown_0_ = (arg0++)->ToInt();
+        arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown6_0_.unknown_4_);
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown6_0_.unknown_2_ = 4096.0f * (arg0++)->ToFloat();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown6_0_.unknown_10_ = 4096.0f * (arg0++)->ToFloat();
         if (arg1 > 6)
         {
-            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown6_0_.unknown_14_);
-            gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown6_0_.unknown_20_ = 4096.0f * (arg0++)->ToFloat();
+            arg0 = arg0->ToVec3fix(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown6_0_.unknown_14_);
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown6_0_.unknown_20_ = 4096.0f * (arg0++)->ToFloat();
         }
         break;
     case 12:
     {
-        VectorizedMemset(&gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown7_0_,
-            0, sizeof(gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown7_0_));
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown7_0_.unknown_0_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown7_0_.unknown_1_ = (arg0++)->ToInt();
-        gZoneFeatureScriptContext_020fdc20.unknown_0_->unknown_2c_.unknown7_0_.unknown_2_ = (arg0++)->ToInt();
+        VectorizedMemset(&gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown7_0_,
+            0, sizeof(gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown7_0_));
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown7_0_.unknown_0_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown7_0_.unknown_1_ = (arg0++)->ToInt();
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown7_0_.unknown_2_ = (arg0++)->ToInt();
 
-        Struct_020134e0::Struct_02018300* var14 = gZoneFeatureScriptContext_020fdc20.unknown_0_;
+        Struct_020134e0::Struct_02018300* var14 = gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_;
         switch (var14->unknown_2c_.unknown7_0_.unknown_0_)
         {
         case 1:
@@ -555,10 +555,10 @@ extern "C" int func_0201dfcc(Script::Parameter* arg0, int arg1)
 {
     int var0 = arg0[0].ToInt();
     Struct_020134e0::Struct_0201dfcc* var1 =
-        (Struct_020134e0::Struct_0201dfcc*)gZoneFeatureScriptContext_020fdc20.unknown_4_->Allocate(var0 * sizeof(Struct_020134e0::Struct_0201dfcc));
+        (Struct_020134e0::Struct_0201dfcc*)gZoneFeatureScriptContext_020fdc20.pAllocator_4_->Allocate(var0 * sizeof(Struct_020134e0::Struct_0201dfcc));
     if (var1 == NULL)
         return 0;
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e878(var1, var0);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e878(var1, var0);
     return 1;
 }
 
@@ -625,27 +625,27 @@ extern "C" int func_0201e018(Script::Parameter* arg0, int arg1)
     var0.unknown_20_ = var11;
     var0.unknown_24_ = var10;
     var0.unknown_28_ = var12;
-    gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e88c(var0);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e88c(var0);
     return 1;
 }
 
-extern "C" void func_0201e1d0(const void* arg0, unsigned int arg1, Struct_020134e0* arg2, SafeAllocator* arg3)
+extern "C" void RunZoneFeatureScript_0201e1d0(const void* fileData, unsigned int fileSize, Struct_020134e0* zoneFeatures, SafeAllocator* allocator)
 {
-    if (arg1 == 0)
+    if (fileSize == 0)
         return;
-    gZoneFeatureScriptContext_020fdc20.unknown_8_ = arg2;
-    gZoneFeatureScriptContext_020fdc20.unknown_4_ = arg3;
-    gZoneFeatureScriptContext_020fdc20.unknown_0_ = NULL;
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_ = zoneFeatures;
+    gZoneFeatureScriptContext_020fdc20.pAllocator_4_ = allocator;
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = NULL;
 
-    Script var0;
-    var0.Initialize();
-    var0.SetOpcodeLookup(data_020ef388);
-    var0.Load(arg0, arg1);
-    var0.Execute();
+    Script runner;
+    runner.Initialize();
+    runner.SetOpcodeLookup(data_020ef388);
+    runner.Load(fileData, fileSize);
+    runner.Execute();
 
-    gZoneFeatureScriptContext_020fdc20.unknown_8_ = NULL;
-    gZoneFeatureScriptContext_020fdc20.unknown_4_ = NULL;
-    gZoneFeatureScriptContext_020fdc20.unknown_0_ = NULL;
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_ = NULL;
+    gZoneFeatureScriptContext_020fdc20.pAllocator_4_ = NULL;
+    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = NULL;
 }
 
 extern "C" void func_0201e248(Struct_020134e0* arg0)
@@ -653,11 +653,11 @@ extern "C" void func_0201e248(Struct_020134e0* arg0)
     VectorizedMemset(arg0, 0, sizeof(Struct_020134e0));
 }
 
-void Struct_020134e0::func_0201e25c(int arg0, SafeAllocator *arg1)
+void Struct_020134e0::AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator *allocator)
 {
-    unknown_0_ = (Struct_020146fc*)arg1->Allocate(arg0 * sizeof(Struct_020146fc));
-    unknown_4_ = 0;
-    unknown_8_ = arg0;
+    pBMDJPlacements_0_ = (Struct_020146fc*)allocator->Allocate(capacity * sizeof(Struct_020146fc));
+    bmdjPlacementCount_4_ = 0;
+    bmdjPlacementCapacity_8_ = capacity;
 }
 
 void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
@@ -667,31 +667,31 @@ void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
     unknown_38_ = arg0;
 }
 
-void Struct_020134e0::func_0201e2b4(SafeAllocator* arg0, const void* arg1, unsigned int arg2)
+void Struct_020134e0::RunFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize)
 {
-    func_0201e1d0(arg1, arg2, this, arg0);
+    RunZoneFeatureScript_0201e1d0(fileData, fileSize, this, allocator);
 }
 
-Struct_020134e0::Struct_020146fc* Struct_020134e0::func_0201e2d8(int arg0)
+Struct_020134e0::Struct_020146fc* Struct_020134e0::GetBMDJPlacement_0201e2d8(int index)
 {
-    if (arg0 < 0 || unknown_4_ <= arg0)
+    if (index < 0 || bmdjPlacementCount_4_ <= index)
         return NULL;
-    return &unknown_0_[arg0];
+    return &pBMDJPlacements_0_[index];
 }
 
-void Struct_020134e0::func_0201e304(const Struct_020146fc& arg0)
+void Struct_020134e0::AppendBMDJPlacement_0201e304(const Struct_020146fc& placement)
 {
-    if (unknown_4_ >= unknown_8_)
+    if (bmdjPlacementCount_4_ >= bmdjPlacementCapacity_8_)
         return;
-    Struct_020146fc& var0 = unknown_0_[unknown_4_];
+    Struct_020146fc& slot = pBMDJPlacements_0_[bmdjPlacementCount_4_];
 
-    var0.unknown_0_ = arg0.unknown_0_;
-    var0.unknown_4_ = arg0.unknown_4_;
-    COPY_ARRAY(var0.unknown_10_, arg0.unknown_10_);
-    COPY_ARRAY(var0.unknown_20_, arg0.unknown_20_);
-    COPY_ARRAY(var0.unknown_30_, arg0.unknown_30_);
-    COPY_ARRAY(var0.unknown_40_, arg0.unknown_40_);
-    unknown_4_++;
+    slot.id_0_ = placement.id_0_;
+    slot.unknown_4_ = placement.unknown_4_;
+    COPY_ARRAY(slot.fileName_10_, placement.fileName_10_);
+    COPY_ARRAY(slot.unknown_20_, placement.unknown_20_);
+    COPY_ARRAY(slot.unknown_30_, placement.unknown_30_);
+    COPY_ARRAY(slot.unknown_40_, placement.unknown_40_);
+    bmdjPlacementCount_4_++;
 }
 
 void Struct_020134e0::func_0201e3c4(const TileFeaturePlacementData& arg0)
@@ -727,18 +727,18 @@ void Struct_020134e0::func_0201e4b0(const Struct_0201c96c& arg0)
     unknown_10_++;
 }
 
-void Struct_020134e0::func_0201e518(int arg0, SafeAllocator* arg1)
+void Struct_020134e0::AllocateZoneExits_0201e518(int capacity, SafeAllocator* allocator)
 {
-    unknown_18_ = (Struct_0201cb60_3*)arg1->Allocate(arg0 * sizeof(Struct_0201cb60_3));
-    unknown_1c_ = 0;
-    unknown_20_ = arg0;
+    pExits_18_ = (Struct_0201cb60_3*)allocator->Allocate(capacity * sizeof(Struct_0201cb60_3));
+    exitCount_1c_ = 0;
+    exitCapacity_20_ = capacity;
 }
 
 void Struct_020134e0::func_0201e574(const Struct_0201cb60_3& arg0)
 {
-    if (unknown_1c_ >= unknown_20_)
+    if (exitCount_1c_ >= exitCapacity_20_)
         return;
-    Struct_0201cb60_3& var0 = unknown_18_[unknown_1c_];
+    Struct_0201cb60_3& var0 = pExits_18_[exitCount_1c_];
 
     var0.unknown_0_ = arg0.unknown_0_;
     COPY_ARRAY(var0.unknown_4_, arg0.unknown_4_);
@@ -751,14 +751,14 @@ void Struct_020134e0::func_0201e574(const Struct_0201cb60_3& arg0)
     COPY_ARRAY(var0.unknown_64_, arg0.unknown_64_);
     var0.unknown_6c_ = arg0.unknown_6c_;
 
-    unknown_1c_++;
+    exitCount_1c_++;
 }
 
-void Struct_020134e0::func_0201e634(int arg0, SafeAllocator *arg1)
+void Struct_020134e0::AllocateZoneFeatures_0201e634(int capacity, SafeAllocator *allocator)
 {
-    unknown_24_ = (Struct_02018300*)arg1->Allocate(arg0 * sizeof(Struct_02018300));
-    unknown_28_ = 0;
-    unknown_2c_ = arg0;
+    pFeatures_24_ = (Struct_02018300*)allocator->Allocate(capacity * sizeof(Struct_02018300));
+    featureCount_28_ = 0;
+    featureCapacity_2c_ = capacity;
 }
 
 void Struct_020134e0::func_0201e878(Struct_0201dfcc* arg0, unsigned short arg1)

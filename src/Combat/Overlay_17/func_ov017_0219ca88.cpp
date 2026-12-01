@@ -95,9 +95,9 @@ extern "C" ARM void func_ov017_0219ca88(GameResources* arg0) {
         if (var7) {
             var4 = (Vector3fix*)&var1->obj3D_.position_;
             Vector3fix var8 = *var4;
-            for (int var9 = 0; var9 < ((Struct_020134e0*)var2->substruct_6c_)->unknown_1c_; ++var9) {
+            for (int var9 = 0; var9 < ((Struct_020134e0*)var2->substruct_6c_)->exitCount_1c_; ++var9) {
                 GetProtagonistObjectIndex_020100a8(var0);
-                Struct_ov017_0219ca88_2* var10 = (Struct_ov017_0219ca88_2*)func_0201e548((Struct_020134e0*)(((Struct_020134e0*)var2->substruct_6c_)), var9);
+                Struct_ov017_0219ca88_2* var10 = (Struct_ov017_0219ca88_2*)GetZoneExit_0201e548((Struct_020134e0*)(((Struct_020134e0*)var2->substruct_6c_)), var9);
                 if (IsPointInRotatedBoundingBox_020321e0(&var8, &var10->unknown_4_, var10->unknown_52_, &var10->unknown_58_, var10->unknown_54_)) {
                     func_ov017_0219c6f4(var10);
                     var5 = 1;
