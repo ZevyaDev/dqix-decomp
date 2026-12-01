@@ -25,7 +25,7 @@ struct Struct_0209afd4_4 {
 };
 
 struct Struct_0209afd4_5 {
-    unsigned short unknown_0_;
+    unsigned short groupId_0_;
     unsigned short unknown_2_;
     struct Struct_0209afd4_3 unknown_4_[6];
     struct Struct_0209afd4_4 unknown_34_[6];
@@ -66,7 +66,7 @@ struct Struct_020e8e2c {
 };
 
 extern "C" struct Struct_0209afd4_3* func_0209b8d4(struct Struct_0209afd4_6* arg0, int arg1, int arg2, int* arg3);
-extern "C" struct Struct_0209afd4_5* func_0209b9e4(struct Struct_0209afd4_5* arg0, int arg1);
+extern "C" struct Struct_0209afd4_5* FindBattleEncounterGroup_0209b9e4(struct Struct_0209afd4_5* groups, int groupId);
 extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
 extern struct Struct_020e8e2c data_020e8e2c;
@@ -112,7 +112,7 @@ extern "C" ARM void func_0209afd4(struct Struct_0209afd4_5* arg0, int arg1, int 
             var6 = 3;
         }
         if (var6 != 1) {
-            var2 = func_0209b9e4(arg0, arg2);
+            var2 = FindBattleEncounterGroup_0209b9e4(arg0, arg2);
             var8 = 0;
             for (var9 = 0; var9 < 6; var9++) {
                 var3 = &var2->unknown_34_[var9];

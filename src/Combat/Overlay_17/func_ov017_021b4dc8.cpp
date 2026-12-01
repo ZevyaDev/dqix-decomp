@@ -9,17 +9,17 @@
 
 struct Struct_02013fb4;
 struct Struct_0209c08c {
-    unsigned short unknown_0_[0xc];
-    unsigned short unknown_18_;
+    unsigned short ids_0_[0xc];
+    unsigned short count_18_;
 };
 
 extern "C" char* GetZone3D_02012fe4(void);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" int func_0201b5b0(int arg0);
-extern "C" void func_0209c008(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void RunZoneMonsterIdsScript_0209c008(void* monsterIds, struct Struct_02013fb4* fileData, int fileSize, int zoneId, int storyChapter, int storyStep);
 extern "C" void ClearZoneMonsterIds_0209bffc(void* monsterIds);
-extern "C" void func_0209c08c(Struct_0209c08c* arg0, unsigned short arg1);
+extern "C" void AddZoneMonsterId_0209c08c(Struct_0209c08c* monsterIds, unsigned short monsterId);
 
 extern const char data_ov017_021d7b5d;
 
@@ -75,17 +75,17 @@ extern "C" ARM void func_ov017_021b4dc8(struct Struct_ov017_021b4dc8_2* arg0) {
                 int var11 = var3->GetActiveGrottoEnviron();
                 var9 = var10 + (var11 * 100 + 0x9c40);
             }
-            func_0209c008(&var0->unknown_44_, (struct Struct_02013fb4*)var6, var5, var9, var7, var8);
+            RunZoneMonsterIdsScript_0209c008(&var0->unknown_44_, (struct Struct_02013fb4*)var6, var5, var9, var7, var8);
         }
     }
 
     if (arg0->unknown_12_ != 0) {
-        func_0209c08c(&var0->unknown_44_, arg0->unknown_12_);
+        AddZoneMonsterId_0209c08c(&var0->unknown_44_, arg0->unknown_12_);
     }
     if (func_0201b5b0(var4)) {
-        func_0209c08c(&var0->unknown_44_, 0x26);
-        func_0209c08c(&var0->unknown_44_, 0x27);
-        func_0209c08c(&var0->unknown_44_, 0x28);
+        AddZoneMonsterId_0209c08c(&var0->unknown_44_, 0x26);
+        AddZoneMonsterId_0209c08c(&var0->unknown_44_, 0x27);
+        AddZoneMonsterId_0209c08c(&var0->unknown_44_, 0x28);
     }
 
     var2->RemoveTask(arg0->unknown_c_);

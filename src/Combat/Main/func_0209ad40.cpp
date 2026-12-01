@@ -9,7 +9,7 @@ extern "C" void func_0209b988(struct Struct_0209ad40_2 *arg0, int arg1, int arg2
                        struct Struct_0209ad40 *arg3);
 
 struct Struct_0209ad40_3;
-extern "C" struct Struct_0209ad40_3* func_0209b9c0(struct Struct_0209ad40_3* arg0, int arg1);
+extern "C" struct Struct_0209ad40_3* GetBattleEncounterGroupByIndex_0209b9c0(struct Struct_0209ad40_3* groups, int index);
 
 struct Struct_0209ad40_4 {
     unsigned int unknown_0_;
@@ -43,7 +43,7 @@ extern "C" ARM int func_0209ad40(struct Struct_0201c1c8* arg0) {
     *(int*)(*(char**)((char*)data_02109bac + 0x0) + 0x1cc) = var3 + 1;
 
     var1 = *(char**)((char*)data_02109bac + 0x0);
-    struct Struct_0209ad40_3* var6 = func_0209b9c0((struct Struct_0209ad40_3*)var1, var2);
+    struct Struct_0209ad40_3* var6 = GetBattleEncounterGroupByIndex_0209b9c0((struct Struct_0209ad40_3*)var1, var2);
     if (var6 != 0) {
         unsigned char* var7 = (unsigned char*)var6 + 2;
         *var7 = *var7 + 1;

@@ -11,10 +11,10 @@ enum { Enum_ov017_021b5250_68 = 0x44, Enum_ov017_021b5250_760 = 0x2f8 };
 
 extern "C" void __clear(void* arg0, int arg1);
 struct Struct_0209c0c0 {
-    unsigned short unknown_0_[12];
-    unsigned short unknown_18_;
+    unsigned short ids_0_[12];
+    unsigned short count_18_;
 };
-extern "C" ARM unsigned short func_0209c0c0(struct Struct_0209c0c0* arg0, struct Struct_0209c0c0* arg1);
+extern "C" ARM unsigned short CopyZoneMonsterIds_0209c0c0(struct Struct_0209c0c0* source, struct Struct_0209c0c0* destination);
 extern "C" void* ClearMonsterTable_0206efc4(void* monsterTable);
 struct Struct_0206efd8;
 #if defined(jpn)
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021b5250(Struct_ov017_021b5250* arg0) {
             Struct_ov017_021b5250_2* var3 = arg0->unknown_8_;
             unsigned short var4[12];
             __clear(var4, sizeof(var4));
-            short var5 = (short)func_0209c0c0(&var3->unknown_44_, (Struct_0209c0c0*)var4);
+            short var5 = (short)CopyZoneMonsterIds_0209c0c0(&var3->unknown_44_, (Struct_0209c0c0*)var4);
             char* var6 = arg0->unknown_8_->unknown_2f8_;
             ClearMonsterTable_0206efc4(var6);
             Struct_ov017_021b5250_2* var7 = arg0->unknown_8_;

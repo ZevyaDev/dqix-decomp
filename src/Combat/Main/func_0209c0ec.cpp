@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_0209c0ec
-extern "C" ARM unsigned short func_0209c0ec(char* arg0) {
-    return *(unsigned short*)(arg0 + 0x18);
+// USA: GetZoneMonsterIdCount_0209c0ec
+extern "C" ARM unsigned short GetZoneMonsterIdCount_0209c0ec(char* monsterIds) {
+    return *(unsigned short*)(monsterIds + 0x18);
 }

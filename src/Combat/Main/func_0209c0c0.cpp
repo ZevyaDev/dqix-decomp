@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
 struct Struct_0209c0c0 {
-    unsigned short unknown_0_[12];
-    unsigned short unknown_18_;
+    unsigned short ids_0_[12];
+    unsigned short count_18_;
 };
 
-// USA: func_0209c0c0
-extern "C" ARM unsigned short func_0209c0c0(struct Struct_0209c0c0* arg0, struct Struct_0209c0c0* arg1) {
-    int var0;
-    for (var0 = 0; var0 < arg0->unknown_18_; var0++) {
-        arg1->unknown_0_[var0] = arg0->unknown_0_[var0];
+// USA: CopyZoneMonsterIds_0209c0c0
+extern "C" ARM unsigned short CopyZoneMonsterIds_0209c0c0(struct Struct_0209c0c0* source, struct Struct_0209c0c0* destination) {
+    int i;
+    for (i = 0; i < source->count_18_; i++) {
+        destination->ids_0_[i] = source->ids_0_[i];
     }
-    return arg0->unknown_18_;
+    return source->count_18_;
 }
