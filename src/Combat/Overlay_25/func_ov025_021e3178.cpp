@@ -95,7 +95,7 @@ struct BattleAction_ov000_0215440c;
 extern "C" struct Struct_ov025_021e3178* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" struct Struct_ov025_021e3178* GetActorResult_ov000_0215feb4(char*, int, int);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
-extern "C" int func_020850d0(unsigned char* arg0);
+extern "C" int IsDoubleAttackWeaponEquipped_020850d0(unsigned char* memberData);
 extern "C" void __clear(void* arg0, int arg1);
 
 #define NOTIFY() SetBACTSkipLabel_ov025_021eb044(*(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e3178_12), arg0->unknown_8_)
@@ -358,7 +358,7 @@ extern "C" ARM int func_ov025_021e3178(struct Struct_ov025_021e3178_6* arg0, str
         if (!var57) break;
         struct Struct_ov025_021e3178_4* var58 = (Struct_ov025_021e3178_4*)GetPartyMemberBaseByIndex_0200ff1c(var57, var56);
         if (!var58) break;
-        if (func_020850d0(var58->unknown_150_)) {
+        if (IsDoubleAttackWeaponEquipped_020850d0(var58->unknown_150_)) {
             NOTIFY();
             return 1;
         }
