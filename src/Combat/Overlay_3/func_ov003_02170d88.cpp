@@ -236,12 +236,12 @@ extern "C" ARM void func_ov003_02170d88(Struct_ov003_02170d88_4* arg0) {
     var7->unknown_0_.unknown_8_0_ = var0->unknown_3c_.playTimes_0_.playTime_0_.minutes_2_;
     var7->unknown_0_.unknown_4_0_ = var0->unknown_3c_.playTimes_0_.multiplayerTime_4_.hours_0_;
     var7->unknown_0_.unknown_8_7_ = var0->unknown_3c_.playTimes_0_.multiplayerTime_4_.minutes_2_;
-    var7->unknown_0_.unknown_5_6_ = var0->unknown_3c_.unknown_8_0_;
+    var7->unknown_0_.unknown_5_6_ = var0->unknown_3c_.battleVictoryCount_8_0_;
     var7->unknown_0_.unknown_1_6_ = var8;
-    var7->unknown_0_.unknown_c_0_ = var0->unknown_3c_.unknown_10_0_;
-    var7->unknown_0_.unknown_10_0_ = var0->unknown_3c_.unknown_b_0_;
-    var7->unknown_0_.unknown_d_2_ = var0->unknown_3c_.unknown_d_6_;
-    var7->unknown_0_.unknown_11_1_ = var0->unknown_3c_.unknown_11_1_;
+    var7->unknown_0_.unknown_c_0_ = var0->unknown_3c_.accoladeCount_10_0_;
+    var7->unknown_0_.unknown_10_0_ = var0->unknown_3c_.completedQuestCount_b_0_;
+    var7->unknown_0_.unknown_d_2_ = var0->unknown_3c_.completedGrottoCount_d_6_;
+    var7->unknown_0_.unknown_11_1_ = var0->unknown_3c_.canvassedGuestCount_11_1_;
     var7->unknown_0_.unknown_9_6_ = (unsigned char)GetDefeatedMonsterListCompletion_020a0870(&var0->unknown_3c_);
     var7->unknown_0_.unknown_a_5_ = (unsigned char)GetItemListCompletion_020a08a4(&var0->unknown_3c_);
     var7->unknown_0_.unknown_f_0_ = (unsigned char)GetWardrobeCompletion_020a08d8(&var0->unknown_3c_);

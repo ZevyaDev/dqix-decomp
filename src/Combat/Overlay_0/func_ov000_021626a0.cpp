@@ -24,7 +24,7 @@ struct BattleScene_ov000_02160da0 {
     char* pBattle_29c_;
     unsigned char* unknown_2a0_;
     char unknown_2a4_[0xea4 - 0x2a4];
-    struct Struct_020d76b8* unknown_ea4_;
+    struct Struct_020d76b8* pCombatantSlots_ea4_;
 };
 
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
@@ -53,7 +53,7 @@ extern "C" ARM void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000
 
     gameState = GameState::GetInstance();
     battle = battleScene->pBattle_29c_;
-    combatantSlots = battleScene->unknown_ea4_;
+    combatantSlots = battleScene->pCombatantSlots_ea4_;
     action = GetCurrentBattleAction_ov000_02160f20(battleScene);
     if (combatantSlots == NULL) {
         return;

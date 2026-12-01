@@ -24,7 +24,7 @@ extern "C" ARM int func_ov004_02156760(void* arg0) {
     const unsigned int var2 = 12;
 #endif
     unsigned int var3;
-    unsigned int var4 = var0.unknown_10_0_;
+    unsigned int var4 = var0.accoladeCount_10_0_;
     var3 = var4 / var2;
     unsigned int var5 = var4 % var2;
     if (var5 != 0) {

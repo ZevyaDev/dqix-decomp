@@ -38,7 +38,7 @@ struct MenuLayout_0207fdf0_2;
 struct SoundEffectManager_02108760;
 struct KeyRepeat_02081f20_2;
 struct ItemTable_0201099c_10;
-struct ItemData_0201099c_9 { char unknown_0_[8]; unsigned int unknown_8_0_ : 4; };
+struct ItemData_0201099c_9 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
 struct ItemInfoPanel_ov003_02178910;
 struct ItemBag_0207cf30_3 { short* pItemIds_0_; signed char* pCounts_4_; short slotCount_8_; };
 
@@ -103,7 +103,7 @@ static inline void inline_ov003_02178910(unsigned char* arg0, signed char arg1) 
     func_ov023_021ddf5c(arg0 + 0x3c);
 }
 
-static inline int inline_ov003_02178910_2(struct ItemData_0201099c_9* arg0) { return arg0->unknown_8_0_ <= 7; }
+static inline int inline_ov003_02178910_2(struct ItemData_0201099c_9* arg0) { return arg0->category_8_0_ <= 7; }
 
 // USA: func_ov003_02178910
 extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
             struct ItemData_0201099c_9* var9 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + (0x874 - Enum_ov003_02178910_0)), *(short*)(arg0 + (0x1000 + 0x3a - Enum_ov003_02178910_0)));
             *(void**)(arg0 + 8) = var9;
             if (var9 == 0) return;
-            int var10 = var9->unknown_8_0_;
+            int var10 = var9->category_8_0_;
             int var11 = func_ov003_021784bc(var1, *(short*)(arg0 + (0x1000 + 0x3a - Enum_ov003_02178910_0)), var10, *(int*)(arg0 + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
             if (var11 == 0) {
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
@@ -179,7 +179,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
                 int var16 = GetItemBuyPrice_020de194(var13);
                 int var17 = var14 * var16;
                 void* var18 = GetParty_02010828((GameState*)(Struct_0203d028_2*)GameState::GetInstance());
-                int var19 = var13->unknown_8_0_;
+                int var19 = var13->category_8_0_;
                 int var20 = func_ov003_021784bc(var18, *(short*)((char*)var13 + 0x18), var19, var15);
                 int var21;
                 if (var20 == 1) {
@@ -286,7 +286,7 @@ extern "C" ARM void func_ov003_02178910(unsigned char* arg0) {
             int var35 = _u32_div_f(*(unsigned int*)((char*)var1 + 0xf6c), var34);
             struct ItemData_0201099c_9* var36 = *(struct ItemData_0201099c_9**)(arg0 + 8);
             int var37 = 0xa;
-            if (var36 != 0) var37 = var36->unknown_8_0_;
+            if (var36 != 0) var37 = var36->category_8_0_;
             int var38 = func_ov003_021784bc(var1, *(short*)(arg0 + (0x1000 + 0x3a - Enum_ov003_02178910_0)), var37, *(int*)(arg0 + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
             if (var35 < var38) var38 = var35;
             if (var38 < var32) var32 = var38;

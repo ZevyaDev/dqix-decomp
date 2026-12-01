@@ -14,7 +14,7 @@ struct ActionData_ov000_02154a04 {
     unsigned int targetScope_17_4_ : 4;
     int unknown_18_;
     unsigned int unknown_1c_0_ : 14;
-    unsigned int unknown_1d_6_ : 5;
+    unsigned int pickMode_1d_6_ : 5;
     unsigned int unknown_1e_3_ : 13;
 };
 struct Enemy_ov000_02154a04_2 { char unknown_0_[0x17c]; unsigned char groupIndex_17c_; };
@@ -72,7 +72,7 @@ extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int 
     unsigned short* destination = (unsigned short*)picks;
     do { *destination = *source++; destination++; } while (--remaining);
     short* pickList = picks;
-    int pickCount = func_ov000_0215fbe0(battle, (signed char)action->unknown_1d_6_);
+    int pickCount = func_ov000_0215fbe0(battle, (signed char)action->pickMode_1d_6_);
     if (pickCount > 0) {
         for (int i = 0; i < pickCount; i++) pickList[i] = targetIndices[NextRandomMax(battle, count)];
         memset(targetIndices, 0, count * 2);

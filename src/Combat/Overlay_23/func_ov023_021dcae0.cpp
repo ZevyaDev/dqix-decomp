@@ -15,19 +15,19 @@ struct ItemInfoPanel_ov003_02178910 {
 #else
     char unknown1_50_[0x704];
 #endif
-    int unknown_754_;
+    int loadStep_754_;
     char unknown_758_[0x18];
     short shownItemId_770_;
     unsigned short requestedItemId_772_;
-    unsigned short unknown_774_;
-    unsigned char unknown_776_;
+    unsigned short flags_774_;
+    unsigned char state_776_;
 };
 
 // USA: SetItemInfoPanelItem_ov023_021dcae0
 extern "C" ARM void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId) {
-    if (panel->unknown_776_ == 0 || (panel->unknown_774_ & 4) == 0) {
+    if (panel->state_776_ == 0 || (panel->flags_774_ & 4) == 0) {
         panel->requestedItemId_772_ = itemId;
-        if (panel->unknown_754_ <= 0 || panel->unknown_776_ == 0) {
+        if (panel->loadStep_754_ <= 0 || panel->state_776_ == 0) {
             panel->shownItemId_770_ = itemId;
             return;
         }

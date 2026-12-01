@@ -26,15 +26,15 @@ struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_; void* unknown_4_; };
 extern struct Struct_ov023_021ff9e0_4 data_ov023_021ff9e0;
 
 struct ItemInfoPanel_ov023_021dc354 {
-    SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
-    SafeAllocator unknown_28_;
-    SafeAllocator* unknown_3c_;
-    SafeAllocator* unknown_40_;
-    SafeAllocator* unknown_44_;
+    SafeAllocator layoutAllocator_0_;
+    SafeAllocator stringAllocator_14_;
+    SafeAllocator itemTextAllocator_28_;
+    SafeAllocator* pItemSpriteAllocator_3c_;
+    SafeAllocator* pNextItemSpriteAllocator_40_;
+    SafeAllocator* pSpriteSetAllocator_44_;
     unsigned char unknown_48_[0xc4 - 0x48];
-    struct Struct_02075cdc* unknown_c4_;
-    struct Struct_02075cdc* unknown_c8_;
+    struct Struct_02075cdc* pItemSprite_c4_;
+    struct Struct_02075cdc* pNextItemSprite_c8_;
 #if defined(jpn)
     unsigned char unknown_cc_[0x6b0 - 0xcc];
 #else
@@ -48,17 +48,17 @@ struct ItemInfoPanel_ov023_021dc354 {
     unsigned char unknown_776_[0x77b - 0x776];
     signed char isEmbedded_77b_;
     unsigned char unknown_77c_[0x77e - 0x77c];
-    signed char unknown_77e_;
+    signed char requestedSpriteSet_77e_;
     unsigned char unknown_77f_[0x780 - 0x77f];
     int spriteLoadTaskId_780_;
     unsigned char unknown_784_[0x79b - 0x784];
-    unsigned char unknown_79b_0_ : 1;
+    unsigned char hasExternalBuffer_79b_0_ : 1;
 };
 
 // USA: ReleaseItemInfoPanel_ov023_021dc354
 extern "C" ARM void ReleaseItemInfoPanel_ov023_021dc354(struct ItemInfoPanel_ov023_021dc354* panel) {
     RemoveLoadTask_ov023_021db2e4((volatile int*)&panel->spriteLoadTaskId_780_);
-    panel->unknown_77e_ = -1;
+    panel->requestedSpriteSet_77e_ = -1;
 
     if (!(panel->flags_774_ & 0x10)) {
         CancelFontLoad_02094ab0((void*)GetFontLoader_02094a00());
@@ -69,32 +69,32 @@ extern "C" ARM void ReleaseItemInfoPanel_ov023_021dc354(struct ItemInfoPanel_ov0
         RemoveLoadTask_ov023_021db2e4((volatile int*)&panel->loadTaskIds_738_[i]);
     }
 
-    if (panel->unknown_c8_) {
-        func_02075d58(panel->unknown_c8_);
+    if (panel->pNextItemSprite_c8_) {
+        func_02075d58(panel->pNextItemSprite_c8_);
     }
-    if (panel->unknown_c4_) {
-        func_02075d58(panel->unknown_c4_);
+    if (panel->pItemSprite_c4_) {
+        func_02075d58(panel->pItemSprite_c4_);
     }
 
     if (panel->isEmbedded_77b_ != 1) {
         RestoreSavedBGControlAndLayers_ov023_021dcd18(panel);
     }
 
-    if (panel->unknown_44_) {
-        panel->unknown_44_->Destroy();
+    if (panel->pSpriteSetAllocator_44_) {
+        panel->pSpriteSetAllocator_44_->Destroy();
     }
-    if (panel->unknown_40_) {
-        panel->unknown_40_->Destroy();
+    if (panel->pNextItemSpriteAllocator_40_) {
+        panel->pNextItemSpriteAllocator_40_->Destroy();
     }
-    if (panel->unknown_3c_) {
-        panel->unknown_3c_->Destroy();
+    if (panel->pItemSpriteAllocator_3c_) {
+        panel->pItemSpriteAllocator_3c_->Destroy();
     }
-    panel->unknown_28_.Destroy();
-    panel->unknown_14_.Destroy();
-    panel->unknown_0_.Destroy();
+    panel->itemTextAllocator_28_.Destroy();
+    panel->stringAllocator_14_.Destroy();
+    panel->layoutAllocator_0_.Destroy();
 
     if (data_ov023_021ff9e0.unknown_4_) {
-        if (!panel->unknown_79b_0_) {
+        if (!panel->hasExternalBuffer_79b_0_) {
             func_02012da4(&gMainHeap_02114e20, data_ov023_021ff9e0.unknown_4_);
         }
         data_ov023_021ff9e0.unknown_4_ = 0;

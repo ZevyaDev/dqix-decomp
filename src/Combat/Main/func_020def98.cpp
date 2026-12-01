@@ -16,7 +16,7 @@ struct ItemData_0208358c_2 {
     int unknown_10_;
     unsigned short unknown_14_;
     unsigned short unknown_16_;
-    short unknown_18_;
+    short itemId_18_;
     unsigned short unknown_1a_;
     unsigned short unknown_1c_;
 };
@@ -135,7 +135,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
                     var28 = -1;
                     var27 = var21->unknown_c_ + var31;
                     for (var23 = var31; var23 < var30; var23++) {
-                        if (var27[0].unknown_18_ > var27[1].unknown_18_) {
+                        if (var27[0].itemId_18_ > var27[1].itemId_18_) {
                             var28 = var23;
                             inline_020def98(var27, var27 + 1);
                         }
@@ -147,7 +147,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
                     var25 = var21->unknown_c_ + var30;
                     for (var29 = var30; var29 > var31; var29--) {
                         var24 = var25 - 1;
-                        if (var24->unknown_18_ > var25->unknown_18_) {
+                        if (var24->itemId_18_ > var25->itemId_18_) {
                             var26 = var29;
                             ItemData_0208358c_2 var32 = *var25;
                             CopyItemData_020836e4(var25, var24);

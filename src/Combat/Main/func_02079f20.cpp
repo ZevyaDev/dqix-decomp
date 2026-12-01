@@ -6,9 +6,9 @@ struct ActionDamageData_02079ee0 {
 };
 
 struct ActionDamageTable_02079ee0_2 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
     unsigned int unknown_1_4_ : 20;
-    struct ActionDamageData_02079ee0* unknown_4_;
+    struct ActionDamageData_02079ee0* pEntries_4_;
 };
 
 typedef int (*Type_02079ee0)(struct ActionDamageData_02079ee0*);
@@ -23,9 +23,9 @@ extern "C" ARM struct ActionDamageData_02079ee0* BinarySearchActionDamageTable_0
     struct ActionDamageData_02079ee0* var5;
     int var6;
 
-    var0 = table->unknown_4_;
+    var0 = table->pEntries_4_;
     if (var0 == NULL || getKey == NULL) return NULL;
-    var1 = table->unknown_0_0_;
+    var1 = table->entryCount_0_0_;
     if (var1 == 0) return NULL;
     var3 = var1 - 1;
     var2 = 0;

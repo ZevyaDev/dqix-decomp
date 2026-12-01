@@ -12,7 +12,7 @@ struct TextWindow_0207fdcc;
 
 struct MenuLayout_0207fdcc_2 {
     char unknown_0_[Enum_ov003_02155580_48];
-    struct TextWindow_0207fdcc* unknown_30_;
+    struct TextWindow_0207fdcc* pWindows_30_;
     short unknown_34_;
     short unknown_36_;
 };

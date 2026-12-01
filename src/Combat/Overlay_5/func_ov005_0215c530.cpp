@@ -75,12 +75,12 @@ struct ItemInfoPanel_ov003_02178910 {
 #else
     char unknown1_50_[0x704];
 #endif
-    int unknown_754_;
+    int loadStep_754_;
     char unknown_758_[0x18];
     short shownItemId_770_;
     unsigned short requestedItemId_772_;
-    unsigned short unknown_774_;
-    unsigned char unknown_776_;
+    unsigned short flags_774_;
+    unsigned char state_776_;
 };
 
 struct Struct_01ff8b48_22 {

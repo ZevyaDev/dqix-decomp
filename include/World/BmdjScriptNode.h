@@ -36,10 +36,10 @@ struct BMDJEntry_02016874_2 {
     unsigned char unknown_30_[4];
     short unknown_34_;
     short unknown_36_;
-    short unknown_38_;
-    short unknown_3a_;
-    Vector3i unknown_3c_;
-    Vector3i unknown_48_;
+    short currentRotation_38_;
+    short slideSpeed_3a_;
+    Vector3i slideTarget_3c_;
+    Vector3i slideDirection_48_;
     unsigned char unknown_54_[4];
     Vector3i lowerMargin_58_;
     Vector3i upperMargin_64_;

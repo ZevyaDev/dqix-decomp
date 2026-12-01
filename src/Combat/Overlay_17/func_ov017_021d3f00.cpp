@@ -44,11 +44,11 @@ extern "C" ARM void func_ov017_021d3f00(LadderAction_02037d10* arg0, unsigned ch
     struct Struct_ov017_021d3f00_2 var3;
     struct Struct_ov017_021d3f00* var4 = &var3.unknown_4_;
     var3.unknown_0_ = 0x3b;
-    var4->unknown_0_ = arg0->unknown_1_;
+    var4->unknown_0_ = arg0->phase_1_;
     var4->unknown_1_ = arg0->unknown_3_;
     var4->unknown_2_0_ = arg1;
     var4->unknown_2_4_ = arg2;
-    var4->unknown_4_ = arg0->unknown_48_;
+    var4->unknown_4_ = arg0->pausedAnimationTime_48_;
     var4->unknown_3_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
     QueueOutgoingPacket_0205e330(var2, &var3, 0);
 }

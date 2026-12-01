@@ -7,7 +7,7 @@ extern "C" int func_ov000_02154f30(struct Random* arg0, int arg1, int arg2, shor
 struct ActionData_ov024_021ed8c0 {
 	char unknown_0_[0x1c];
 	unsigned int unknown_1c_0_ : 14;
-	unsigned int unknown_1d_6_ : 5;
+	unsigned int pickMode_1d_6_ : 5;
 	unsigned int unknown_1e_3_ : 13;
 };
 
@@ -18,7 +18,7 @@ extern struct Struct_ov024_021fec5c data_ov024_021fec5c;
 extern "C" ARM void ChooseEnemyActionTargets_ov024_021ed8c0(struct Random** targetSelector, int actorIndex, struct ActionData_ov024_021ed8c0* action, int* count, short* targetIndices) {
 	struct Random* battle = *targetSelector;
 	int pickCount = 1;
-	switch (action->unknown_1d_6_) {
+	switch (action->pickMode_1d_6_) {
 	case 0:
 	case 10:
 		break;

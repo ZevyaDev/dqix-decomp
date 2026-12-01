@@ -13,7 +13,7 @@ extern "C" short* GetAppearance_02052e2c(Struct_02052e2c* gameObject);
 struct ItemData_02015ef4_4 {
     int unknown_0_, unknown_4_, unknown_8_, unknown_c_;
     unsigned int unknown_10_0_ : 10;
-    unsigned int unknown_11_2_ : 10;
+    unsigned int femaleGraphicNumber_11_2_ : 10;
     unsigned int unknown_12_4_ : 8;
     unsigned int unknown_13_4_ : 4;
     short unknown_14_, unknown_16_, itemId_18_, unknown_1a_, unknown_1c_;

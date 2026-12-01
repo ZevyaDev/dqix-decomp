@@ -2,7 +2,7 @@
 #include <std_library_functions.h>
 
 struct ItemData_02083738_2 {
-    void* unknown_0_;
+    void* pEquipData_0_;
     void* pName_4_;
     char unknown_8_[0x18];
 };
@@ -42,7 +42,7 @@ extern "C" ARM void UnequipCategory_02083738(struct PartyMemberData_02083738* me
     }
     if (recordIndex >= 0 && slot >= 0) {
         struct ItemData_02083738_2* equippedItem = &memberData->equipment_194_[recordIndex];
-        void* itemParameters = equippedItem->unknown_0_;
+        void* itemParameters = equippedItem->pEquipData_0_;
         void* name = equippedItem->pName_4_;
         *(short*)((char*)memberData + slot * 2 + 0x488) = -1;
         memset(itemParameters, 0, 0x20);
@@ -52,7 +52,7 @@ extern "C" ARM void UnequipCategory_02083738(struct PartyMemberData_02083738* me
         *(unsigned char*)name = 0;
 #endif
         InitItemData_020de1d4((struct ItemData_02083508_2*)equippedItem);
-        equippedItem->unknown_0_ = &memberData->unknown_6f0_[recordIndex];
+        equippedItem->pEquipData_0_ = &memberData->unknown_6f0_[recordIndex];
 #if defined(jpn)
         equippedItem->pName_4_ = (unsigned char*)memberData + 0x56f + recordIndex * 0x15;
 #else

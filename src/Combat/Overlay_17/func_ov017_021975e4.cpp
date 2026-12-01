@@ -37,7 +37,7 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
     Queue_02038598_5* var7 = (Queue_02038598_5*)var6->unknown_ptr_array_36fc[0];
 
     if (g_keyManager.TestKeysHeld(0x402)) return;
-    if (IsPerformingGesture_020535c8((signed char*)var3) || var5->unknown_0_) return;
+    if (IsPerformingGesture_020535c8((signed char*)var3) || var5->isOnLadder_0_) return;
     if (func_0203402c((Struct_0203402c*)var3)) return;
     if (IsTypeInQueue_02046b60(var7, 0xc)) return;
     if (IsTypeInQueue_02046b60(var7, 0x2d)) return;
@@ -103,8 +103,8 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
             Struct_02018300* var20 = func_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), var9->unknown_2c_.unknown5_0_.unknown_2_);
             if (!var20) return;
 
-            var10.unknown_0_ = 1;
-            var10.unknown_6_ = var9->unknown_20_;
+            var10.isOnLadder_0_ = 1;
+            var10.facing_6_ = var9->unknown_20_;
             if (var9->unknown_2c_.unknown5_0_.unknown_5_ & 1) {
                 var10.unknown_5c_ = var9;
                 var10.unknown_58_ = var20;

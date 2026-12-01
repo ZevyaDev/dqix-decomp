@@ -32,22 +32,22 @@ struct Struct_02083e28_8 {
 struct EquipData_02083e28_9 {
     int unknown_0_;
     int unknown_4_;
-    struct Struct_02083e28_7 unknown_8_;
-    struct Struct_02083e28_10 unknown_c_;
-    struct Struct_02083e28_4 unknown_10_;
-    struct Struct_02083e28_4 unknown_14_;
-    struct Struct_02083e28_4 unknown_18_;
-    struct Struct_02083e28_4 unknown_1c_;
+    struct Struct_02083e28_7 attackDefenseAndMPAbsorption_8_;
+    struct Struct_02083e28_10 chances_c_;
+    struct Struct_02083e28_4 deftnessAgilityAndMagicalMight_10_;
+    struct Struct_02083e28_4 magicalMendingMaxHPAndMaxMP_14_;
+    struct Struct_02083e28_4 styleBonuses_18_;
+    struct Struct_02083e28_4 styleBonuses_1c_;
 };
 
 struct ItemData_0208358c_2 {
     struct EquipData_02083e28_9* unknown_0_;
     char* unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 5;
     unsigned int : 23;
     char unknown_c_[0xc];
-    short unknown_18_;
+    short itemId_18_;
     char unknown_1a_[6];
 };
 
@@ -191,7 +191,7 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
     }
     struct ItemData_0208358c_2* candidateItem;
     if (outStats != NULL && (candidateItem = outStats->pCandidateItem_0_) != NULL) {
-        switch (candidateItem->unknown_8_0_) {
+        switch (candidateItem->category_8_0_) {
         case 0: items[8] = candidateItem; break;
         case 1: items[9] = candidateItem; break;
         case 4: items[7] = candidateItem; break;
@@ -205,23 +205,23 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
     for (int i = 0; i < 11; i++) {
         struct ItemData_0208358c_2* item = items[i];
         struct EquipData_02083e28_9* equipData;
-        if (item != NULL && item->unknown_18_ > 0 && (equipData = item->unknown_0_) != NULL) {
-            agility += equipData->unknown_10_.unknown_1_2_;
-            deftness += equipData->unknown_10_.unknown_0_0_;
-            magicalMight += equipData->unknown_10_.unknown_2_4_;
-            magicalMending += equipData->unknown_14_.unknown_0_0_;
-            maxHP += equipData->unknown_14_.unknown_1_2_;
-            maxMP += equipData->unknown_14_.unknown_2_4_;
-            var9 += equipData->unknown_8_.unknown_2_4_ / 10.0f;
-            blockChance += equipData->unknown_c_.unknown_0_0_ / 10.0f;
-            var11 += equipData->unknown_c_.unknown_1_2_ / 10.0f;
-            var12 += equipData->unknown_c_.unknown_2_4_ / 10.0f;
-            styles[0] += equipData->unknown_18_.unknown_1_2_;
-            styles[1] += equipData->unknown_18_.unknown_2_4_;
-            styles[2] += equipData->unknown_1c_.unknown_0_0_;
-            styles[3] += equipData->unknown_1c_.unknown_1_2_;
-            styles[4] += equipData->unknown_1c_.unknown_2_4_;
-            styles[5] += equipData->unknown_18_.unknown_0_0_;
+        if (item != NULL && item->itemId_18_ > 0 && (equipData = item->unknown_0_) != NULL) {
+            agility += equipData->deftnessAgilityAndMagicalMight_10_.unknown_1_2_;
+            deftness += equipData->deftnessAgilityAndMagicalMight_10_.unknown_0_0_;
+            magicalMight += equipData->deftnessAgilityAndMagicalMight_10_.unknown_2_4_;
+            magicalMending += equipData->magicalMendingMaxHPAndMaxMP_14_.unknown_0_0_;
+            maxHP += equipData->magicalMendingMaxHPAndMaxMP_14_.unknown_1_2_;
+            maxMP += equipData->magicalMendingMaxHPAndMaxMP_14_.unknown_2_4_;
+            var9 += equipData->attackDefenseAndMPAbsorption_8_.unknown_2_4_ / 10.0f;
+            blockChance += equipData->chances_c_.unknown_0_0_ / 10.0f;
+            var11 += equipData->chances_c_.unknown_1_2_ / 10.0f;
+            var12 += equipData->chances_c_.unknown_2_4_ / 10.0f;
+            styles[0] += equipData->styleBonuses_18_.unknown_1_2_;
+            styles[1] += equipData->styleBonuses_18_.unknown_2_4_;
+            styles[2] += equipData->styleBonuses_1c_.unknown_0_0_;
+            styles[3] += equipData->styleBonuses_1c_.unknown_1_2_;
+            styles[4] += equipData->styleBonuses_1c_.unknown_2_4_;
+            styles[5] += equipData->styleBonuses_18_.unknown_0_0_;
         }
     }
     if (agility > 999) agility = 999;
@@ -274,9 +274,9 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         int var31 = memberData->stats_0_[2].unknown_2_4_;
         for (int i = 0; i < 11; i++) {
             struct ItemData_0208358c_2* item = &memberData->equipment_194_[i];
-            if (item != NULL && item->unknown_18_ > 0 && item->unknown_0_ != NULL) {
-                attack += item->unknown_0_->unknown_8_.unknown_0_0_;
-                defense += item->unknown_0_->unknown_8_.unknown_1_2_;
+            if (item != NULL && item->itemId_18_ > 0 && item->unknown_0_ != NULL) {
+                attack += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_0_0_;
+                defense += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_1_2_;
             }
         }
         attack += GetSkillWeaponAttackBonus_02085cd0((unsigned char*)memberData, -1);
@@ -347,20 +347,20 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         int defense = resilience;
         for (int i = 0; i < 11; i++) {
             struct ItemData_0208358c_2* item = items[i];
-            if (item != NULL && item->unknown_18_ > 0 && item->unknown_0_ != NULL) {
-                attack += item->unknown_0_->unknown_8_.unknown_0_0_;
-                defense += item->unknown_0_->unknown_8_.unknown_1_2_;
+            if (item != NULL && item->itemId_18_ > 0 && item->unknown_0_ != NULL) {
+                attack += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_0_0_;
+                defense += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_1_2_;
             }
         }
         unsigned char weaponType = 0x21;
-        if (items[8]->unknown_18_ > 0) weaponType = items[8]->unknown_8_4_;
+        if (items[8]->itemId_18_ > 0) weaponType = items[8]->unknown_8_4_;
         signed char var46 = weaponType;
         attack += GetSkillWeaponAttackBonus_02085cd0((unsigned char*)memberData, var46);
         if (outStats->unknown_34_ == 0) {
             maxMP += GetSkillWeaponMaxMPBonus_02085f1c((unsigned char*)memberData, var46);
         }
         struct ItemData_0208358c_2* shield;
-        if (outStats->unknown_34_ != 0 && (shield = items[9]) != NULL && shield->unknown_18_ > 0) {
+        if (outStats->unknown_34_ != 0 && (shield = items[9]) != NULL && shield->itemId_18_ > 0) {
             struct ItemData_0208358c_2 savedShield = memberData->equipment_194_[9];
             CopyItemData_020836e4(&memberData->equipment_194_[9], shield);
             blockChance += GetSkillShieldBlockBonus_02085b88((unsigned char*)memberData);

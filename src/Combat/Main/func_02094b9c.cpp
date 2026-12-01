@@ -11,7 +11,7 @@ struct ZoneFeature_02094b9c_2 {
 };
 
 struct BoundingBox_02094b9c {
-    int unknown_0_[6];
+    int corners_0_[6];
 };
 
 struct Struct_02032148 {
@@ -35,12 +35,12 @@ extern "C" ARM int IsInsideZoneFeature_02094b9c(struct ZoneFeature_02094b9c_2* f
     struct Struct_02032148 cylinder;
     struct BoundingBox_02094b9c corners;
 
-    corners.unknown_0_[0] = feature->center_8_[0] + (feature->size_14_[0] >> 1);
-    corners.unknown_0_[1] = feature->center_8_[1] + (feature->size_14_[1] >> 1);
-    corners.unknown_0_[2] = feature->center_8_[2] + (feature->size_14_[2] >> 1);
-    corners.unknown_0_[3] = feature->center_8_[0] - (feature->size_14_[0] >> 1);
-    corners.unknown_0_[4] = feature->center_8_[1] - (feature->size_14_[1] >> 1);
-    corners.unknown_0_[5] = feature->center_8_[2] - (feature->size_14_[2] >> 1);
+    corners.corners_0_[0] = feature->center_8_[0] + (feature->size_14_[0] >> 1);
+    corners.corners_0_[1] = feature->center_8_[1] + (feature->size_14_[1] >> 1);
+    corners.corners_0_[2] = feature->center_8_[2] + (feature->size_14_[2] >> 1);
+    corners.corners_0_[3] = feature->center_8_[0] - (feature->size_14_[0] >> 1);
+    corners.corners_0_[4] = feature->center_8_[1] - (feature->size_14_[1] >> 1);
+    corners.corners_0_[5] = feature->center_8_[2] - (feature->size_14_[2] >> 1);
 
     box = corners;
 

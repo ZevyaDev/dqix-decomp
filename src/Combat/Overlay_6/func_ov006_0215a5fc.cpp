@@ -417,11 +417,11 @@ extern "C" ARM void func_ov006_0215a5fc(Struct_ov003_02154af4_3* arg0) {
         func_020810a0(arg0->unknown_14_, 1);
         {
             MenuLayout_0207f7f0* var26 = arg0->unknown_14_;
-            var26->unknown_2c_ = arg0->unknown_1c_;
-            var26->unknown_38_ = 2;
+            var26->pBGLayers_2c_ = arg0->unknown_1c_;
+            var26->bgLayerCount_38_ = 2;
         }
         SetMenuLayoutWindowArray_0207f7f0(arg0->unknown_14_, arg0->unknown_20_, 7);
-        arg0->unknown_14_->unknown_3a_ = 1;
+        arg0->unknown_14_->windowBGIndex_3a_ = 1;
 #if !defined(jpn)
         CenterMenuLayoutText_0208108c(arg0->unknown_14_, 0x20);
         CenterMenuLayoutText_0208108c(arg0->unknown_14_, 0x3e);

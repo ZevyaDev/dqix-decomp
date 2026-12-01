@@ -8,8 +8,8 @@
 
 struct DisplayWindow_020439b0 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char isSubScreen_1_;
+    unsigned char windowIndex_2_;
 };
 struct Struct_0204500c {
     DisplayWindow_020439b0 unknown_0_;

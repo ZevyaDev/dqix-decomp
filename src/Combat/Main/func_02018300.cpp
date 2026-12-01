@@ -79,11 +79,11 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         Vector3fixMultiplyScalar(&slideOffset, door->unknown_2c_.unknown1_0_.unknown_40_, &slideOffset);
         Vector3i slideDirection;
         Vector3fix_Normalize(&slideOffset, &slideDirection);
-        doorEntry->unknown_48_ = slideDirection;
+        doorEntry->slideDirection_48_ = slideDirection;
         Vector3i slideTarget;
         Vector3fix_Add(&doorEntry->position_8_, &slideOffset, &slideTarget);
-        doorEntry->unknown_3c_ = slideTarget;
-        doorEntry->unknown_3a_ = 0x266;
+        doorEntry->slideTarget_3c_ = slideTarget;
+        doorEntry->slideSpeed_3a_ = 0x266;
     } else {
         int swingAngle = (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 64) ? 0x1922 : 0x141b;
         if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 256) {
@@ -91,10 +91,10 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
                 doorEntry->flags_2_ |= 16;
                 if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) {
                     doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
-                    doorEntry->unknown_38_ = doorEntry->unknown_34_;
+                    doorEntry->currentRotation_38_ = doorEntry->unknown_34_;
                 } else {
                     doorEntry->unknown_34_ = doorEntry->rotation_6_ + swingAngle;
-                    doorEntry->unknown_38_ = doorEntry->unknown_34_;
+                    doorEntry->currentRotation_38_ = doorEntry->unknown_34_;
                 }
             } else doorEntry->flags_2_ |= 4;
         } else {

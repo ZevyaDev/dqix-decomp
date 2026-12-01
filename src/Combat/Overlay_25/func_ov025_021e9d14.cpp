@@ -9,18 +9,18 @@ struct Struct_ov000_021537b8_6;
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
+    unsigned char animationFlags_10_;
     unsigned char unknown_11_;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
     int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    int velocityY_24_;
+    int velocityZ_28_;
     Vector3fix unknown_2c_;
     Vector3fix unknown_38_;
     Vector3fix unknown_44_;
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov025_021e9d14(void) {
                 struct EffectParams_02078398_2 var13;
                 InitEffectParams_02078484(&var13);
                 var13.unknown_2c_.y += var8->obj3D_.GetHeight() / 2;
-                var13.unknown_14_ = var5;
+                var13.parentObjectIndex_14_ = var5;
                 PlayEffect_02057fb4(var12, 0x10, &var13);
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x65, 0);
             }

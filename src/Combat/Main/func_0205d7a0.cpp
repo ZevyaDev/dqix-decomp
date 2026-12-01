@@ -5,7 +5,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 struct MenuCursor_0205bcdc {
     int itemCount_0_;
     char unknown_4_[0x2c];
-    int unknown_30_;
+    int touchedIndex_30_;
 };
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc* cursor, int index);
 

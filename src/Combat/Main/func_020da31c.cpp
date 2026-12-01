@@ -10,10 +10,10 @@ struct Struct_020da31c_3 {
 };
 struct EffectParams_02078398_2 {
     char unknown_0_[16];
-    unsigned char unknown_10_, unknown_11_;
-    short unknown_12_, unknown_14_, unknown_16_, unknown_18_, unknown_1a_, unknown_1c_;
+    unsigned char animationFlags_10_, unknown_11_;
+    short startDelay_12_, parentObjectIndex_14_, parentBoneIndex_16_, lifetime_18_, soundEffectIndex_1a_, soundEffectTime_1c_;
     short unknown_1e_;
-    int unknown_20_, unknown_24_, unknown_28_;
+    int unknown_20_, velocityY_24_, velocityZ_28_;
     Vector3i unknown_2c_, unknown_38_, unknown_44_;
 };
 struct Struct_020da31c {
@@ -50,8 +50,8 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
             arg0->unknown_d_ |= 8;
             InitEffectParams_02078484(&var3);
             int var4 = arg0->unknown_8_;
-            var3.unknown_14_ = var4;
-            var3.unknown_10_ = 0;
+            var3.parentObjectIndex_14_ = var4;
+            var3.animationFlags_10_ = 0;
             sprintf(var3.unknown_0_, data_020f2884, data_020f2887);
             var3.unknown_2c_.x = 0;
             var3.unknown_2c_.y = 0;
@@ -86,8 +86,8 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
             arg0->unknown_d_ |= 8;
             InitEffectParams_02078484(&var9);
             int var10 = arg0->unknown_8_;
-            var9.unknown_14_ = var10;
-            var9.unknown_10_ = 0;
+            var9.parentObjectIndex_14_ = var10;
+            var9.animationFlags_10_ = 0;
             sprintf(var9.unknown_0_, data_020f2884, data_020f2887);
             var9.unknown_2c_.x = 0;
             var9.unknown_2c_.y = 0;
@@ -140,7 +140,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
                 InitEffectParams_02078484(&var13);
                 var13.unknown_2c_ = var12->obj3D_.position_;
                 var13.unknown_38_ = var12->obj3D_.rotation_;
-                var13.unknown_18_ = 90;
+                var13.lifetime_18_ = 90;
                 var13.unknown_44_.x = 0x199;
                 var13.unknown_44_.y = 0x199;
                 var13.unknown_44_.z = 0x199;

@@ -2,7 +2,7 @@
 
 struct MenuLayoutWindowEntry_0207f0ac_2 {
     char unknown_0_[8];
-    short unknown_8_;
+    short windowId_8_;
     char unknown_a_[0x18 - 0xa];
 };
 
@@ -24,7 +24,7 @@ extern "C" ARM struct MenuLayoutWindowEntry_0207f0ac_2* FindMenuLayoutWindowEntr
     }
     for (i = 0; i < windowEntries->count_4_; i++) {
         windowEntry = inline_0207f0ac(windowEntries, i);
-        if (windowId == windowEntry->unknown_8_) {
+        if (windowId == windowEntry->windowId_8_) {
             return windowEntry;
         }
     }

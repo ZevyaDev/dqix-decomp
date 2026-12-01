@@ -7,7 +7,7 @@ struct ItemData_0208358c_2 {
     int unknown_10_;
     unsigned short unknown_14_;
     unsigned short unknown_16_;
-    short unknown_18_;
+    short itemId_18_;
     unsigned short unknown_1a_;
     unsigned short unknown_1c_;
 };
@@ -20,7 +20,7 @@ extern "C" ARM void CopyItemData_020836e4(struct ItemData_0208358c_2* dst, struc
     dst->unknown_10_ = src->unknown_10_;
     dst->unknown_14_ = src->unknown_14_;
     dst->unknown_16_ = src->unknown_16_;
-    dst->unknown_18_ = src->unknown_18_;
+    dst->itemId_18_ = src->itemId_18_;
     dst->unknown_1a_ = src->unknown_1a_;
     dst->unknown_1c_ = src->unknown_1c_;
 }

@@ -32,14 +32,14 @@ extern AllocatorUnion gMainHeap_02114e20;
 struct ItemContext_0207ccf0 {
     char unknown_0_[0x2c];
     struct ItemTable_0201099c_10* pItemTable_2c_;
-    void* unknown_30_;
-    int unknown_34_;
+    void* pItemName_30_;
+    int pRecipientStats_34_;
 };
 
 struct ItemData_0207ccf0_2 {
     char unknown_0_[4];
-    void* unknown_4_;
-    unsigned int unknown_8_0_ : 4, unknown_8_4_ : 21, unknown_b_1_ : 1, unknown_b_2_ : 6;
+    void* pName_4_;
+    unsigned int category_8_0_ : 4, unknown_8_4_ : 21, isStoredInBag_b_1_ : 1, unknown_b_2_ : 6;
 };
 
 struct Struct_0207ccf0_3 {
@@ -64,29 +64,29 @@ extern "C" ARM int AddItemToPartyMember_0207ccf0(struct ItemContext_0207ccf0* it
         if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)partyMemberBase)) return -1;
         short* heldItems = (short*)(func_02053c6c((unsigned char*)partyMemberBase) + 0x454);
         int placedCount = 0;
-        if (isBagAllowed && arg6 && item->unknown_b_1_) {
+        if (isBagAllowed && arg6 && item->isStoredInBag_b_1_) {
             if (AddItemToBagThenHeldItems_0207cf30(itemContext, itemId, count, isOverflowToHeldItems)) {
                 placedCount = count;
                 result = 1;
             }
-        } else if (item->unknown_8_0_ == 8) {
+        } else if (item->category_8_0_ == 8) {
             for (int i = 0; i < 8; i++) {
                 if (heldItems[i] <= 0) {
                     heldItems[i] = itemId;
                     placedCount = (short)(placedCount + 1);
                     result = 0;
                     func_0207cc18(itemContext, (struct ItemData_0201099c_9*)item);
-                    itemContext->unknown_30_ = item->unknown_4_;
-                    itemContext->unknown_34_ = partyMemberBase->unknown_134_;
+                    itemContext->pItemName_30_ = item->pName_4_;
+                    itemContext->pRecipientStats_34_ = partyMemberBase->unknown_134_;
                     if (placedCount == count) break;
                 }
             }
         }
         if ((result == 0 && placedCount < count) || isBagAllowed) {
             short remainingCount = (short)(count - placedCount);
-            if (inline_0207ccf0(item->unknown_8_0_)) {
+            if (inline_0207ccf0(item->category_8_0_)) {
                 if (AddItemToEquipmentBag_0207d134(itemContext, itemId, (signed char)remainingCount)) result = 1;
-            } else if (item->unknown_8_0_ == 9) {
+            } else if (item->category_8_0_ == 9) {
                 if (func_0207d200((struct Struct_0207ccf0_4*)itemContext, itemId, (signed char)remainingCount)) result = 1;
             } else {
                 if (AddItemToBagThenHeldItems_0207cf30(itemContext, itemId, remainingCount, isOverflowToHeldItems)) result = 1;

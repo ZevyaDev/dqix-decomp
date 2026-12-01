@@ -15,7 +15,7 @@ struct Struct_ov017_021cdaa0 {
 struct DayTimerPacket_ov017_021cdaa0_2 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021cdaa0 unknown_4_;
+    Struct_ov017_021cdaa0 body_4_;
     unsigned char unknown_8_[12];
 };
 
@@ -25,7 +25,7 @@ extern "C" ARM void SendDayTimer_ov017_021cdaa0(void) {
     DayTimerPacket_ov017_021cdaa0_2 packet;
     void* packetQueue = func_0202ae24();
     packet.kind_0_ = 0x93;
-    Struct_ov017_021cdaa0* body = &packet.unknown_4_;
+    Struct_ov017_021cdaa0* body = &packet.body_4_;
     body->dayTimer_0_ = gameState->GetDayTimer();
     QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

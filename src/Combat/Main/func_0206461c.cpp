@@ -11,7 +11,7 @@
 
 struct FlagManager_0206461c {
     unsigned char unknown_0_[0x47c];
-    int unknown_47c_;
+    int pTriggers_47c_;
     unsigned char unknown_480_[0x14];
     int unknown_494_;
 };
@@ -46,7 +46,7 @@ extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, 
     int storyChapter = GetStoryChapter_0201079c((char*)gameState);
     int storyStep = GetStoryStep_020107d0((char*)gameState);
     allocator->Reset();
-    flagManager->unknown_47c_ = 0;
+    flagManager->pTriggers_47c_ = 0;
     flagManager->unknown_494_ = 0;
     memcpy(mapPrefix, currentMap->mapShortName_5_, 3);
     mapPrefix[3] = 0;

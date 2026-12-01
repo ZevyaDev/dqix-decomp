@@ -8,7 +8,7 @@ struct Struct_020e7b48 { int unknown_0_[3]; };
 
 struct CombatantBattleState_02048cf0_2 {
     char unknown_0_[0x20];
-    unsigned int unknown_20_;
+    unsigned int flags_20_;
 };
 
 struct Combatant_02048cf0_3 {
@@ -53,9 +53,9 @@ extern "C" ARM void PlaceCombatantOnCell_02048cf0(struct Combatant_02048cf0_3* c
         struct Struct_020e7b48 position = data_020e7b48;
         position.unknown_0_[0] = cellPosition.x_0_;
         position.unknown_0_[2] = cellPosition.z_4_;
-        unsigned int flags = combatant->pBattleState_13c_->unknown_20_;
+        unsigned int flags = combatant->pBattleState_13c_->flags_20_;
         SetCombatantCellPosition_02049bd4((unsigned char*)combatant, position.unknown_0_);
-        combatant->pBattleState_13c_->unknown_20_ = flags;
+        combatant->pBattleState_13c_->flags_20_ = flags;
         if (flags & 0x21) {
             *(Vector3i*)combatant->position_44_ = *(Vector3i const*)position.unknown_0_;
         }

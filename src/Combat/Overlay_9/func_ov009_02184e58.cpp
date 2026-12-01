@@ -490,12 +490,12 @@ struct CompanionCreationMenu_ov009_021855dc {
     char unknown_0_[0xc58];
 #endif
     signed char step_c58_;
-    unsigned char unknown_c59_;
+    unsigned char subStep_c59_;
     char unknown_c5a_[0xd9c - 0xc5a];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     signed char furthestSteps_da0_[2];
     unsigned char unknown_da2_;
-    unsigned char unknown_da3_;
+    unsigned char gender_da3_;
 };
 
 // USA: SetCompanionCreationStep_ov009_021855dc
@@ -507,13 +507,13 @@ extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu,
     CompanionCreationMenu_ov009_021855dc* companionCreationMenu = (CompanionCreationMenu_ov009_021855dc*)menu;
     signed char stepByte = (signed char)step;
     companionCreationMenu->step_c58_ = stepByte;
-    companionCreationMenu->unknown_c59_ = 0;
-    int gender = companionCreationMenu->unknown_da3_;
+    companionCreationMenu->subStep_c59_ = 0;
+    int gender = companionCreationMenu->gender_da3_;
     if (companionCreationMenu->furthestSteps_da0_[gender] < step)
         companionCreationMenu->furthestSteps_da0_[gender] = stepByte;
-    companionCreationMenu->unknown_d9c_ |= 0x1100;
+    companionCreationMenu->flags_d9c_ |= 0x1100;
     if (step != 9 && step != 11 && step != 12)
-        companionCreationMenu->unknown_d9c_ |= 0x80;
+        companionCreationMenu->flags_d9c_ |= 0x80;
 }
 
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));

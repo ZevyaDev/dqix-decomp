@@ -9,7 +9,7 @@ struct BattleAction_ov000_0215440c_2 {
     char unknown_0_[8];
     unsigned char actorCount_8_;
     char unknown_9_[7];
-    struct ActionActor_ov000_02160094* unknown_10_;
+    struct ActionActor_ov000_02160094* pFirstActor_10_;
 };
 
 // USA: GetActionActor_ov000_02160094
@@ -17,7 +17,7 @@ extern "C" ARM struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(
     struct ActionActor_ov000_02160094* actor;
     int i;
     if (action->actorCount_8_ <= index) return 0;
-    actor = action->unknown_10_;
+    actor = action->pFirstActor_10_;
     i = 0;
     while (i < index && actor != 0) {
         actor = actor->pNext_30_;

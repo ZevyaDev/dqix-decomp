@@ -11,11 +11,11 @@
 struct BGControlSave_02074af4 {
     unsigned short unknown_0_;
     char unknown_2_[2];
-    unsigned short unknown_4_;
+    unsigned short bg1Control_4_;
     char unknown_6_[2];
-    unsigned short unknown_8_;
+    unsigned short bg2Control_8_;
     char unknown_a_[2];
-    unsigned short unknown_c_;
+    unsigned short bg3Control_c_;
     char unknown_e_[2];
     unsigned char isMainSaved_10_;
     unsigned char unknown_11_;

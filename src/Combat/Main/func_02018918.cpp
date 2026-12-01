@@ -36,7 +36,7 @@ extern "C" ARM void func_02018918(Zone3D* arg0, Struct_020134e0::Struct_02018300
             Vector3fixMultiplyScalar(&var5, -arg1->unknown_2c_.unknown1_0_.unknown_40_, &var5);
             Vector3fix var6;
             Vector3fix_Normalize(&var5, &var6);
-            var0->unknown_48_ = var6;
+            var0->slideDirection_48_ = var6;
             Vector3fix var7;
             Vector3fix_Add(&var0->position_8_, &var5, &var7);
             var0->position_8_ = var7;

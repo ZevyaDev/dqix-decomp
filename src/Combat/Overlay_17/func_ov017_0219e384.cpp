@@ -446,7 +446,7 @@ extern "C" ARM void func_ov017_0219e384(struct Struct_ov017_0219e384_2* arg0, vo
 
 	if (arg0->unknown_8_ == 0) {
 		LadderAction_02037d10* var19 = GetLadderAction_020399a8(var3);
-		if (IsOnLadder_02039d7c((char*)var3) != 0 && var19->unknown_1_ != 2 && var4->unknown_6c_ != 9999) {
+		if (IsOnLadder_02039d7c((char*)var3) != 0 && var19->phase_1_ != 2 && var4->unknown_6c_ != 9999) {
 			if (var4->unknown_67_ != 0) {
 				*(Vector3i*)var4->unknown_10_ = *(Vector3i const*)var3->unknown_44_;
 			}

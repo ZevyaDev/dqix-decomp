@@ -8,11 +8,11 @@ struct LayoutElement_ov023_021e257c_2 {
 	char unknown_4_[4];
 	short width_8_;
 	short height_a_;
-	void* unknown_c_;
-	unsigned char unknown_10_0_ : 4;
-	unsigned char unknown_10_4_ : 1;
-	unsigned char unknown_10_5_ : 1;
-	unsigned char unknown_10_6_ : 1;
+	void* content_c_;
+	unsigned char digitCount_10_0_ : 4;
+	unsigned char isRightAligned_10_4_ : 1;
+	unsigned char hasPlusSign_10_5_ : 1;
+	unsigned char isZeroPadded_10_6_ : 1;
 	unsigned char unknown_10_7_ : 1;
 	char unknown_11_[3];
 };
@@ -89,12 +89,12 @@ extern "C" ARM void DrawLayoutElements_ov023_021e257c(struct Layout_ov023_021e25
 #if defined(jpn)
 			char taggedText[0x400];
 			__clear(taggedText,0x400);
-			sprintf(taggedText,data_ov023_021fcf44,*(short*)((char*)group+0x14),element->unknown_c_);
+			sprintf(taggedText,data_ov023_021fcf44,*(short*)((char*)group+0x14),element->content_c_);
 			func_02050678(layout->pTextWindow_4_,x,y,taggedText,element->fontSize_3_0_,element->colorIndex_3_4_,&element->width_8_,&element->height_a_);
 #else
-			if (*((unsigned char*)group + 0x16) & 0x8) x -= func_020420e8(element->unknown_c_, 0) >> 1;
-			if (*((unsigned char*)group + 0x16) & 0x10) x -= func_020420e8(element->unknown_c_, 0);
-			func_0204f41c(layout->pTextWindow_4_, x, y, element->unknown_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_, 0);
+			if (*((unsigned char*)group + 0x16) & 0x8) x -= func_020420e8(element->content_c_, 0) >> 1;
+			if (*((unsigned char*)group + 0x16) & 0x10) x -= func_020420e8(element->content_c_, 0);
+			func_0204f41c(layout->pTextWindow_4_, x, y, element->content_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_, 0);
 #endif
 			break;
 		}
@@ -104,13 +104,13 @@ extern "C" ARM void DrawLayoutElements_ov023_021e257c(struct Layout_ov023_021e25
 #else
 			func_0204f7e8
 #endif
-			(layout->pTextWindow_4_, x, y, element->unknown_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_,
-				element->unknown_10_4_, element->unknown_10_0_, element->unknown_10_5_, element->unknown_10_6_);
+			(layout->pTextWindow_4_, x, y, element->content_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_,
+				element->isRightAligned_10_4_, element->digitCount_10_0_, element->hasPlusSign_10_5_, element->isZeroPadded_10_6_);
 			break;
 		}
 #if !defined(jpn)
 		case 3:
-			func_ov023_021e2030((int)layout->pTextWindow_4_, x, y, element->unknown_c_);
+			func_ov023_021e2030((int)layout->pTextWindow_4_, x, y, element->content_c_);
 			break;
 #endif
 		}

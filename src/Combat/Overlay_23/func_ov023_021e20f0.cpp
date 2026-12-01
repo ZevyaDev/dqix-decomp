@@ -9,9 +9,9 @@ struct LayoutFile_ov023_021e20f0_4 {
     char unknown_0_[4];
     int groupsOffset_4_;
     char unknown_8_[0xc - 0x8];
-    int unknown_c_;
+    int elementsOffset_c_;
     char unknown_10_[0x14 - 0x10];
-    int unknown_14_;
+    int elementIdsOffset_14_;
     int groupCount_18_;
 };
 
@@ -44,12 +44,12 @@ struct LayoutGroup_ov023_021e20f0_7 {
     void* pElementIds_4_;
     signed short x_8_;
     signed short y_a_;
-    signed short unknown_c_;
-    signed short unknown_e_;
-    signed short unknown_10_;
-    signed short unknown_12_;
+    signed short parentId_c_;
+    signed short firstChildId_e_;
+    signed short prevSiblingId_10_;
+    signed short nextSiblingId_12_;
     unsigned short unknown_14_;
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
     unsigned char unknown_17_;
 };
 
@@ -68,13 +68,13 @@ struct Struct_ov023_021e20f0_2 { unsigned char unknown_0_0_ : 4; unsigned char u
 struct LayoutElement_ov023_021e20f0_3 {
     short id_0_;
     unsigned char type_2_;
-    unsigned char unknown_3_;
+    unsigned char textFormat_3_;
     signed short x_4_;
     signed short y_6_;
     signed short width_8_;
     signed short height_a_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    int content_c_;
+    unsigned char numberFormat_10_;
 };
 
 // USA: LoadLayout_ov023_021e20f0
@@ -89,8 +89,8 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
         return 1;
     }
 
-    fileData->unknown_c_ = (int)((char*)fileData + fileData->unknown_c_);
-    fileData->unknown_14_ = (int)((char*)fileData + fileData->unknown_14_);
+    fileData->elementsOffset_c_ = (int)((char*)fileData + fileData->elementsOffset_c_);
+    fileData->elementIdsOffset_14_ = (int)((char*)fileData + fileData->elementIdsOffset_14_);
     layout->groupCount_14_ = 0;
     layout->elementCount_16_ = 0;
     layout->groupCount_14_ = fileData->groupCount_18_;
@@ -108,32 +108,32 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
         group->pElementIds_4_ = 0;
         group->y_a_ = 0;
         group->x_8_ = group->y_a_;
-        group->unknown_c_ = invalidId;
-        group->unknown_e_ = invalidId;
-        group->unknown_10_ = invalidId;
-        group->unknown_12_ = invalidId;
+        group->parentId_c_ = invalidId;
+        group->firstChildId_e_ = invalidId;
+        group->prevSiblingId_10_ = invalidId;
+        group->nextSiblingId_12_ = invalidId;
         group->unknown_14_ = 0;
-        group->unknown_16_ = 3;
+        group->flags_16_ = 3;
         group->unknown_17_ = 0xff;
 
         group->x_8_ = fileGroup->unknown_8_;
         group->y_a_ = fileGroup->unknown_a_;
         group->elementCount_2_ = fileGroup->unknown_e_;
         group->pElementIds_4_ = allocator->Allocate(fileGroup->unknown_e_ * 2);
-        char* fileElementIds = (char*)fileData->unknown_14_ + fileGroup->unknown_4_;
+        char* fileElementIds = (char*)fileData->elementIdsOffset_14_ + fileGroup->unknown_4_;
         if (fileElementIds != 0) {
             memcpy(group->pElementIds_4_, fileElementIds, fileGroup->unknown_e_ * 2);
         }
         group->id_0_ = fileGroup->unknown_10_;
-        group->unknown_c_ = fileGroup->unknown_12_;
-        group->unknown_e_ = fileGroup->unknown_14_;
-        group->unknown_10_ = fileGroup->unknown_16_;
-        group->unknown_12_ = fileGroup->unknown_18_;
+        group->parentId_c_ = fileGroup->unknown_12_;
+        group->firstChildId_e_ = fileGroup->unknown_14_;
+        group->prevSiblingId_10_ = fileGroup->unknown_16_;
+        group->nextSiblingId_12_ = fileGroup->unknown_18_;
         layout->elementCount_16_ = layout->elementCount_16_ + group->elementCount_2_;
     }
 
     layout->pElements_c_ = allocator->Allocate(layout->elementCount_16_ * 0x14);
-    struct Struct_ov023_021e20f0* fileElements = (struct Struct_ov023_021e20f0*)fileData->unknown_c_;
+    struct Struct_ov023_021e20f0* fileElements = (struct Struct_ov023_021e20f0*)fileData->elementsOffset_c_;
 
     unsigned short elementIndex;
     for (elementIndex = 0; elementIndex < layout->elementCount_16_; elementIndex++) {
@@ -142,15 +142,15 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
 
         element->id_0_ = -1;
         element->type_2_ = 0;
-        struct Struct_ov023_021e20f0_2* textFormat = (struct Struct_ov023_021e20f0_2*)&element->unknown_3_;
+        struct Struct_ov023_021e20f0_2* textFormat = (struct Struct_ov023_021e20f0_2*)&element->textFormat_3_;
         textFormat->unknown_0_0_ = 0xa;
         textFormat->unknown_0_4_ = 0xf;
         element->y_6_ = 0;
         element->x_4_ = element->y_6_;
         element->height_a_ = 0;
         element->width_8_ = element->height_a_;
-        element->unknown_c_ = 0;
-        element->unknown_10_ = 0;
+        element->content_c_ = 0;
+        element->numberFormat_10_ = 0;
 
         element->x_4_ = fileElement->unknown_4_;
         element->y_6_ = fileElement->unknown_6_;

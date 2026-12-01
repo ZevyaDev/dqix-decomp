@@ -6,12 +6,12 @@
 // by func_02076b58. The type name is part of the existing
 // dispatcher and member-function-table ABI.
 struct FieldMonster_02076a8c_2 {
-    GameObject_02032e58 unknown_0_;
+    GameObject_02032e58 gameObject_0_;
     int state_130_;
     int previousState_134_;
     unsigned char unknown_138_;
-    unsigned char unknown_139_;
-    unsigned char unknown_13a_;
+    unsigned char speedLevel_139_;
+    unsigned char detectionMode_13a_;
     unsigned char unknown_13b_;
     unsigned char unknown_13c_;
     unsigned char unknown_13d_[3];
@@ -31,11 +31,11 @@ struct Struct_02078998;
 
 // Extent initialized by InitFieldMonster_02076a8c. This does not assert the full actor size.
 struct FieldMonster_02076a8c {
-    FieldMonster_02076a8c_2 unknown_0_;
-    Vector3fix unknown_158_;
-    unsigned short unknown_164_;
-    unsigned short unknown_166_;
-    unsigned short unknown_168_;
+    FieldMonster_02076a8c_2 base_0_;
+    Vector3fix targetPosition_158_;
+    unsigned short targetNodeId_164_;
+    unsigned short targetObjectIndex_166_;
+    unsigned short encounterGroupId_168_;
     unsigned short id_16a_;
     unsigned char unknown_16c_[4];
     fix32_t unknown_170_;
@@ -45,11 +45,11 @@ struct FieldMonster_02076a8c {
     unsigned char unknown_17a_;
     unsigned char unknown_17b_;
     unsigned char unknown_17c_;
-    unsigned char unknown_17d_;
+    unsigned char monsterFlags_17d_;
     unsigned char unknown_17e_;
     unsigned char unknown_17f_;
-    Struct_ov017_021a1d98* unknown_180_;
-    Struct_02078998* unknown_184_;
+    Struct_ov017_021a1d98* pMonsterData_180_;
+    Struct_02078998* pFieldMonsterData_184_;
 };
 
 

@@ -7,7 +7,7 @@ struct FontGlyph_0204254c {
     char unknown_4_;
     signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 1;
-    signed char unknown_5_7_ : 1;
+    signed char isLowercase_5_7_ : 1;
     char unknown_6_[2];
 };
 
@@ -20,6 +20,6 @@ extern "C" ARM void CopyCapitalizedText_0206819c(const char *text, char *outText
     sprintf(outText, text);
     if (*text == 0) return;
     FontGlyph_0204254c *glyph = FindFontGlyph_0204254c(reinterpret_cast<int>(text), font);
-    if (glyph == NULL || !glyph->unknown_5_7_) return;
+    if (glyph == NULL || !glyph->isLowercase_5_7_) return;
     func_02067f5c(reinterpret_cast<signed char *>(outText), glyph->codeLength_5_0_);
 }

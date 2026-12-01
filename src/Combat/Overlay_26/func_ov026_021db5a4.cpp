@@ -30,25 +30,25 @@ struct TextureVRAMArea_0203d028 {
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char animationFlags_10_;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
     unsigned char unknown_11_7_ : 1;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
     int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    int velocityY_24_;
+    int velocityZ_28_;
     Vector3fix unknown_2c_;
     Vector3fix unknown_38_;
     Vector3fix unknown_44_;
@@ -197,8 +197,8 @@ extern "C" ARM void func_ov026_021db5a4(BattleScene_ov000_02160da0* arg0) {
         SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x27, 0);
         SetFlags04((GameResources*)var0, 0x100000);
         InitEffectParams_02078484(&var9);
-        var9.unknown_11_0_ = 1;
-        var9.unknown_10_ = 1;
+        var9.isFixedView_11_0_ = 1;
+        var9.animationFlags_10_ = 1;
         var9.unknown_44_.x = 0x800;
         var9.unknown_44_.y = 0x800;
         var9.unknown_44_.z = 0x800;
@@ -250,8 +250,8 @@ extern "C" ARM void func_ov026_021db5a4(BattleScene_ov000_02160da0* arg0) {
             if (var18 != NULL) {
                 FadeCombatantAlpha_02049f50((Combatant_02049f50*)var18, 0x1f, 0);
             }
-            var15.unknown_14_ = var17;
-            var15.unknown_10_ = 0;
+            var15.parentObjectIndex_14_ = var17;
+            var15.animationFlags_10_ = 0;
             arg0->unknown_7716_[var17] = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x12, &var15);
         }
         func_ov000_02175808(arg0->unknown_3760_);

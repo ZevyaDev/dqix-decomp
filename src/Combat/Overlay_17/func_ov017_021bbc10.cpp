@@ -120,7 +120,7 @@ extern "C" ARM int func_ov017_021bbc10(Struct_ov017_021bbc10* arg0) {
         return arg0->unknown_a_;
     }
     LadderAction_02037d10* var6 = GetLadderAction_020399a8(var2);
-    if (IsOnLadder_02039d7c((char*)var2) != 0 && var6->unknown_1_ != 2) {
+    if (IsOnLadder_02039d7c((char*)var2) != 0 && var6->phase_1_ != 2) {
         return arg0->unknown_a_;
     }
     if (arg0->unknown_fd_ == 0 && IsQueueEmpty_02046b08((void**)var4->unknown_ptr_array_36fc[1]) == 0) {
@@ -154,7 +154,7 @@ extern "C" ARM int func_ov017_021bbc10(Struct_ov017_021bbc10* arg0) {
         GameObject* var13 = var0->GetPartyMemberByIndex(var11[var12]);
         if (var13 != NULL) {
             PauseMovementUpdate_02033fcc((Struct_02033fcc*)var13);
-            if (IsOnLadder_02039d7c((char*)var13) == 0 || GetLadderAction_020399a8(var13)->unknown_1_ != 2) {
+            if (IsOnLadder_02039d7c((char*)var13) == 0 || GetLadderAction_020399a8(var13)->phase_1_ != 2) {
                 var13->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d6c, 0x10);
             }
             ResetFollowTrail_02039d24((unsigned char*)var13);

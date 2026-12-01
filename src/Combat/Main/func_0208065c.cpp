@@ -3,11 +3,11 @@
 struct MenuLayoutWindowEntry_0207f0ac_2 {
     short* unknown_0_;
     char unknown_4_[4];
-    short unknown_8_;
+    short windowId_8_;
     short unknown_a_;
     short unknown_c_;
     char unknown_e_[5];
-    unsigned char unknown_13_;
+    unsigned char textCount_13_;
     char unknown_14_[4];
 };
 struct MenuLayoutTextEntry_0207f6ac;
@@ -27,7 +27,7 @@ extern "C" ARM void SetMenuLayoutWindowTextsSelectable_0208065c(void* layout, in
     MenuLayout_0208065c* menuLayout = (MenuLayout_0208065c*)layout;
     MenuLayoutWindowEntry_0207f0ac_2* windowEntry = FindMenuLayoutWindowEntry_0207f0ac(&menuLayout->windowEntries_c_, windowId);
     if (windowEntry == NULL) return;
-    for (unsigned char i = 0; i < windowEntry->unknown_13_; i++) {
+    for (unsigned char i = 0; i < windowEntry->textCount_13_; i++) {
         ClearMenuLayoutTextEntryFlags_0207f7cc(&menuLayout->textEntries_4_, windowEntry->unknown_0_[i], 2);
     }
 }

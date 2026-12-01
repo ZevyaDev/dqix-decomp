@@ -151,18 +151,18 @@ struct Struct_ov025_021d8c30_11 {
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
+    unsigned char animationFlags_10_;
     unsigned char unknown_11_;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
     int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    int velocityY_24_;
+    int velocityZ_28_;
     Vector3fix unknown_2c_;
     Vector3fix unknown_38_;
     Vector3fix unknown_44_;
@@ -544,7 +544,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
                 var66.y = var67.y + (var25->obj3D_.GetHeight() >> 1);
                 var66.z = var25->obj3D_.GetRadius() >> 1;
                 var65.unknown_2c_ = var66;
-                var65.unknown_14_ = var25->obj3D_.unknown_4_;
+                var65.parentObjectIndex_14_ = var25->obj3D_.unknown_4_;
                 PlayEffect_02057fb4(var64, var16, &var65);
                 int var68;
                 if (var26) {
@@ -615,7 +615,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
             var75.x = 0;
             var75.y = var17->obj3D_.position_.y + (var17->obj3D_.GetHeight() >> 1);
             var75.z = var17->obj3D_.GetRadius();
-            var74.unknown_14_ = var17->obj3D_.unknown_4_;
+            var74.parentObjectIndex_14_ = var17->obj3D_.unknown_4_;
             if (var46 & 2) {
                 var75.z = 0;
                 var75.y = 0;
@@ -1079,7 +1079,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
         if (var46 & 1) {
             var110.x = 0;
             var110.z = var17->obj3D_.GetRadius() >> 1;
-            var108.unknown_14_ = var17->obj3D_.unknown_4_;
+            var108.parentObjectIndex_14_ = var17->obj3D_.unknown_4_;
         } else {
             var108.unknown_38_ = var17->obj3D_.rotation_;
             var108.unknown_44_ = var13->obj3D_.GetScale();

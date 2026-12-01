@@ -3,17 +3,17 @@
 struct MenuLayoutWindowEntry_0207f0ac_2 {
     short* unknown_0_;
     char unknown_4_[4];
-    short unknown_8_;
+    short windowId_8_;
     short unknown_a_;
     short unknown_c_;
     char unknown_e_[5];
-    unsigned char unknown_13_;
+    unsigned char textCount_13_;
     char unknown_14_[4];
 };
 
 struct MenuLayoutTextEntry_0207f6ac {
     char unknown_0_[4];
-    short unknown_4_;
+    short textId_4_;
     short unknown_6_;
     short unknown_8_;
     short unknown_a_;
@@ -26,7 +26,7 @@ struct MenuLayoutTextEntry_0207f6ac {
     MenuLayoutTextEntry_0207f6ac* unknown_20_;
     MenuLayoutTextEntry_0207f6ac* unknown_24_;
     short unknown_28_;
-    unsigned char unknown_2a_;
+    unsigned char flags_2a_;
     char unknown_2b_[5];
 };
 
@@ -50,11 +50,11 @@ extern "C" ARM int func_02080e40(MenuLayout_0207fdcc_2* arg0, int arg1, int arg2
     if (!var0) return -1;
     short var1 = var0->unknown_a_ * 8;
     short var2 = var0->unknown_c_ * 8;
-    for (unsigned char var3 = 0; var3 < var0->unknown_13_; var3++) {
+    for (unsigned char var3 = 0; var3 < var0->textCount_13_; var3++) {
         int var4 = var0->unknown_0_[var3];
         MenuLayoutTextEntry_0207f6ac* var5 = FindMenuLayoutTextEntry_0207f6ac(&arg0->unknown_4_, var4);
         if (!var5 || var5->unknown_12_ == 1) continue;
-        if (var5->unknown_2a_ & 1) continue;
+        if (var5->flags_2a_ & 1) continue;
         if (!var5->unknown_18_ && !var5->unknown_1c_ && !var5->unknown_20_ && !var5->unknown_24_) continue;
         short var6 = var5->unknown_6_ + var5->unknown_28_;
         short var7 = var5->unknown_8_;

@@ -87,40 +87,40 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
         var1->obj3D_.DisableFlag(0x1000);
         var1->obj3D_.EnableFlag(0x10);
         var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82b1, 1);
-        var2->unknown_0_ = 1;
-        var2->unknown_1_ = 0;
+        var2->isOnLadder_0_ = 1;
+        var2->phase_1_ = 0;
     } else if (var5 == 1) {
         var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82b1, 1);
-        var2->unknown_0_ = 1;
-        var2->unknown_1_ = 1;
+        var2->isOnLadder_0_ = 1;
+        var2->phase_1_ = 1;
     } else if (var5 == 5) {
         var1->obj3D_.DisableFlag(0x1010);
         SetMotion_02033b88((Struct_02010604*)var1, 1);
-        var2->unknown_0_ = 1;
-        var2->unknown_1_ = 5;
+        var2->isOnLadder_0_ = 1;
+        var2->phase_1_ = 5;
     } else if (var5 == 4) {
         var1->obj3D_.DisableFlag(0x1010);
         var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82bb, 1);
-        var2->unknown_0_ = 1;
-        var2->unknown_1_ = 4;
+        var2->isOnLadder_0_ = 1;
+        var2->phase_1_ = 4;
     } else if (var5 == 2) {
         if (var3 == 1) {
             var1->obj3D_.DisableFlag(0x1000);
             var1->obj3D_.EnableFlag(0x10);
             var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82c6, 0);
             if (var6) var1->obj3D_.SetCurrentAnimationTime(var6);
-            var2->unknown_0_ = 1;
+            var2->isOnLadder_0_ = 1;
         } else if (var3 == 2) {
             var1->obj3D_.DisableFlag(0x1000);
             var1->obj3D_.EnableFlag(0x10);
             var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82c6, 4);
             if (var6) var1->obj3D_.SetCurrentAnimationTime(var6);
-            var2->unknown_0_ = 1;
+            var2->isOnLadder_0_ = 1;
         } else {
             var1->obj3D_.EnableFlag(0x1010);
             var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82c6, 0);
             if (var6) var1->obj3D_.SetCurrentAnimationTime(var6);
-            var2->unknown_0_ = 1;
+            var2->isOnLadder_0_ = 1;
         }
     }
 }

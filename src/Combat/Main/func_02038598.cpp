@@ -128,9 +128,9 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
     var4 = (unsigned int*)func_020d6c00();
 
     if (arg0->unknown_0_.obj3D_.unknown_4_ != arg0->unknown_1ca_) return;
-    if (var3->unknown_0_ == 0) return;
+    if (var3->isOnLadder_0_ == 0) return;
 
-    unsigned char var7 = var3->unknown_1_;
+    unsigned char var7 = var3->phase_1_;
 
     if (var7 == 0) {
         Struct_020134e0::Struct_02018300* var8 = (var3->unknown_3_ == 0) ? var3->unknown_58_ : var3->unknown_5c_;
@@ -143,12 +143,12 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         var2->unknown_34_.unknown_0_0_ = 1;
         arg0->unknown_0_.obj3D_.EnableFlag(0x180);
         SetMotion_02033b88((struct Struct_02010604*)arg0, 0);
-        var3->unknown_4c_ = var3->unknown_58_->unknown_8_.unknown1_0_.y;
-        var3->unknown_50_ = var1->substruct_c_.unknown_30_;
+        var3->shadowY_4c_ = var3->unknown_58_->unknown_8_.unknown1_0_.y;
+        var3->shadowAlpha_50_ = var1->substruct_c_.unknown_30_;
         if (fix32abs(var2->unknown_2_) - var10 >= 0x333) goto Exit;
         func_ov017_021d3f00(var3, 0, 0);
-        var3->unknown_1_ = 1;
-        var3->unknown_24_.unknown1_0_ = arg0->unknown_0_.obj3D_.position_;
+        var3->phase_1_ = 1;
+        var3->fromPosition_24_.unknown1_0_ = arg0->unknown_0_.obj3D_.position_;
         if (var3->unknown_3_ == 0) {
             arg0->unknown_0_.obj3D_.MaybeSetRegularAnimation(data_020efb44, 1);
             goto Exit;
@@ -159,7 +159,7 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
     }
 
     if (var7 == 1) {
-        SetFacing_02033834((struct Struct_02033834_2*)arg0, var3->unknown_6_);
+        SetFacing_02033834((struct Struct_02033834_2*)arg0, var3->facing_6_);
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)arg0, 1);
         int var11 = arg0->unknown_0_.obj3D_.normalizedAnimationTime_;
 
@@ -175,8 +175,8 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         if (var3->unknown_3_ == 1) {
             int var12 = var1->substruct_c_.unknown_30_;
             int var13 = (int)(((float)var11 / 4096.0f) * (float)(unsigned int)var12);
-            var3->unknown_50_ = var12 - (var13 << 2);
-            if (var3->unknown_50_ < 0) var3->unknown_50_ = 0;
+            var3->shadowAlpha_50_ = var12 - (var13 << 2);
+            if (var3->shadowAlpha_50_ < 0) var3->shadowAlpha_50_ = 0;
         }
 
         Vector3fix var14;
@@ -188,20 +188,20 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         }
 
         if (!arg0->unknown_0_.obj3D_.HasAnimationStopped()) {
-            int var16 = var15.z - var3->unknown_24_.unknown_0_[2];
-            int var17 = var15.y - var3->unknown_24_.unknown_0_[1];
-            int var18 = var15.x - var3->unknown_24_.unknown_0_[0];
+            int var16 = var15.z - var3->fromPosition_24_.unknown_0_[2];
+            int var17 = var15.y - var3->fromPosition_24_.unknown_0_[1];
+            int var18 = var15.x - var3->fromPosition_24_.unknown_0_[0];
             int var19 = inline_02038598(var16, var11);
             int var20 = inline_02038598(var17, var11);
             int var21 = inline_02038598(var18, var11);
-            func_02038500((Struct_02038500*)&var14, var3->unknown_24_.unknown_0_[0] + var21, var3->unknown_24_.unknown_0_[1] + var20, var3->unknown_24_.unknown_0_[2] + var19);
+            func_02038500((Struct_02038500*)&var14, var3->fromPosition_24_.unknown_0_[0] + var21, var3->fromPosition_24_.unknown_0_[1] + var20, var3->fromPosition_24_.unknown_0_[2] + var19);
             arg0->unknown_0_.obj3D_.position_ = var14;
         }
 
         if (arg0->unknown_0_.obj3D_.HasAnimationStopped()) {
             func_02038500((Struct_02038500*)&var14, var15.x, var15.y, var15.z);
             arg0->unknown_0_.obj3D_.position_ = var14;
-            var3->unknown_1_ = 2;
+            var3->phase_1_ = 2;
             arg0->unknown_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
             goto Exit;
         }
@@ -212,7 +212,7 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
 
     if (var7 == 2) {
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var4, 0x400);
-        SetFacingInstantly_02033874((struct Struct_02033834*)arg0, var3->unknown_6_);
+        SetFacingInstantly_02033874((struct Struct_02033834*)arg0, var3->facing_6_);
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)arg0, 1);
 
         Vector3fix var22 = arg0->unknown_0_.obj3D_.position_;
@@ -261,7 +261,7 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
             var5 = 0;
         }
 
-        if (var3->unknown_53_ == 0) var5 = 0;
+        if (var3->isClimbEnabled_53_ == 0) var5 = 0;
 
         if (var5 == 1) {
             var22.y -= 0xf5;
@@ -275,50 +275,50 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
             var3->unknown_c_.unknown_0_[2] + inline_02038598(var3->unknown_18_.unknown_0_[2] - var3->unknown_c_.unknown_0_[2], var32));
         arg0->unknown_0_.obj3D_.position_ = var22;
 
-        int var33 = arg0->unknown_0_.obj3D_.MaybeGetShadowSource().y - var3->unknown_4c_;
+        int var33 = arg0->unknown_0_.obj3D_.MaybeGetShadowSource().y - var3->shadowY_4c_;
         int var34 = inline_02038598(var33, 0x14000);
         int var35 = (int)((float)var34 / 4096.0f);
         int var36 = var1->substruct_c_.unknown_30_;
-        var3->unknown_50_ = var36 - var35;
-        if (var3->unknown_50_ < 0) var3->unknown_50_ = 0;
+        var3->shadowAlpha_50_ = var36 - var35;
+        if (var3->shadowAlpha_50_ < 0) var3->shadowAlpha_50_ = 0;
 
         if (var3->unknown_58_->unknown_2c_.unknown5_0_.unknown_5_ & 2) {
-            var3->unknown_50_ = 0;
+            var3->shadowAlpha_50_ = 0;
         }
 
-        var3->unknown_4_ = (unsigned short)(var3->unknown_4_ + GameState::GetInstance()->GetTickCount());
+        var3->ticksSinceSend_4_ = (unsigned short)(var3->ticksSinceSend_4_ + GameState::GetInstance()->GetTickCount());
 
         if (var5 == 1) {
             arg0->unknown_0_.obj3D_.DisableFlag(0x1000);
             arg0->unknown_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
-            if (var3->unknown_54_ != var5 || var3->unknown_4_ > 6) {
+            if (var3->lastClimbDirection_54_ != var5 || var3->ticksSinceSend_4_ > 6) {
                 func_ov017_021d3f00(var3, var5, 0);
-                var3->unknown_4_ = 0;
+                var3->ticksSinceSend_4_ = 0;
             }
-            if (var3->unknown_48_ != 0) {
-                arg0->unknown_0_.obj3D_.SetCurrentAnimationTime(var3->unknown_48_);
-                var3->unknown_48_ = 0;
+            if (var3->pausedAnimationTime_48_ != 0) {
+                arg0->unknown_0_.obj3D_.SetCurrentAnimationTime(var3->pausedAnimationTime_48_);
+                var3->pausedAnimationTime_48_ = 0;
             }
         } else if (var5 == 2) {
             arg0->unknown_0_.obj3D_.DisableFlag(0x1000);
             arg0->unknown_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 4);
-            if (var3->unknown_54_ != var5 || var3->unknown_4_ > 6) {
+            if (var3->lastClimbDirection_54_ != var5 || var3->ticksSinceSend_4_ > 6) {
                 func_ov017_021d3f00(var3, var5, 0);
-                var3->unknown_4_ = 0;
+                var3->ticksSinceSend_4_ = 0;
             }
-            if (var3->unknown_48_ != 0) {
-                arg0->unknown_0_.obj3D_.SetCurrentAnimationTime(var3->unknown_48_);
-                var3->unknown_48_ = 0;
+            if (var3->pausedAnimationTime_48_ != 0) {
+                arg0->unknown_0_.obj3D_.SetCurrentAnimationTime(var3->pausedAnimationTime_48_);
+                var3->pausedAnimationTime_48_ = 0;
             }
         } else {
             arg0->unknown_0_.obj3D_.EnableFlag(0x1000);
-            var3->unknown_48_ = arg0->unknown_0_.obj3D_.animationTime_;
-            if (var3->unknown_54_ != var5 || var3->unknown_4_ > 6) {
+            var3->pausedAnimationTime_48_ = arg0->unknown_0_.obj3D_.animationTime_;
+            if (var3->lastClimbDirection_54_ != var5 || var3->ticksSinceSend_4_ > 6) {
                 func_ov017_021d3f00(var3, var5, 0);
-                var3->unknown_4_ = 0;
+                var3->ticksSinceSend_4_ = 0;
             }
         }
-        var3->unknown_54_ = (unsigned char)var5;
+        var3->lastClimbDirection_54_ = (unsigned char)var5;
 
         if (var31 != 0) goto Exit;
 
@@ -326,12 +326,12 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
             SetGlobalFlags_020466e4(var4, 0x400);
             Struct_020134e0::Struct_02018300* var37 = var3->unknown_58_;
             if (var37->unknown_2c_.unknown5_0_.unknown_5_ & 2) {
-                var3->unknown_60_ = var37;
-                var3->unknown_1_ = 6;
+                var3->pZoneChangeFeature_60_ = var37;
+                var3->phase_1_ = 6;
                 goto Exit;
             }
-            var3->unknown_1_ = 5;
-            var3->unknown_24_.unknown1_0_ = var3->unknown_30_.unknown1_0_;
+            var3->phase_1_ = 5;
+            var3->fromPosition_24_.unknown1_0_ = var3->unknown_30_.unknown1_0_;
             func_02033e18(arg0, var3->unknown_30_.unknown_0_, var2->unknown_8_);
             SetMotion_02033b88((struct Struct_02010604*)arg0, 1);
             SetFacing_02033834((struct Struct_02033834_2*)arg0, var3->unknown_8_);
@@ -344,15 +344,15 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         SetGlobalFlags_020466e4(var4, 0x400);
         Struct_020134e0::Struct_02018300* var38 = var3->unknown_5c_;
         if (var38->unknown_2c_.unknown5_0_.unknown_5_ & 2) {
-            var3->unknown_60_ = var38;
-            var3->unknown_1_ = 6;
+            var3->pZoneChangeFeature_60_ = var38;
+            var3->phase_1_ = 6;
             goto Exit;
         }
         var22.y = var3->unknown_18_.unknown_0_[1];
         arg0->unknown_0_.obj3D_.position_ = var22;
-        var3->unknown_24_.unknown1_0_ = var22;
+        var3->fromPosition_24_.unknown1_0_ = var22;
         arg0->unknown_0_.obj3D_.MaybeSetRegularAnimation(data_020efb5a, 1);
-        var3->unknown_1_ = 4;
+        var3->phase_1_ = 4;
         func_ov017_021d3f00(var3, 0, 0);
         goto Exit;
     }
@@ -363,19 +363,19 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         if (var39 != 0) {
             Vector3fix var40;
             var40 = arg0->unknown_0_.obj3D_.position_;
-            var40.y = var3->unknown_24_.unknown_0_[1] + inline_02038598(var3->unknown_3c_.unknown_0_[1] - var3->unknown_24_.unknown_0_[1], 0x199);
+            var40.y = var3->fromPosition_24_.unknown_0_[1] + inline_02038598(var3->unknown_3c_.unknown_0_[1] - var3->fromPosition_24_.unknown_0_[1], 0x199);
             arg0->unknown_0_.obj3D_.position_ = var40;
-            var3->unknown_24_.unknown1_0_ = var40;
+            var3->fromPosition_24_.unknown1_0_ = var40;
 
             int var41 = var1->substruct_c_.unknown_30_;
-            var3->unknown_50_ = (int)((float)(unsigned int)var41 *
+            var3->shadowAlpha_50_ = (int)((float)(unsigned int)var41 *
                 (((float)var39 / 4096.0f) * ((float)var39 / 4096.0f)));
-            if (var3->unknown_50_ < 0) var3->unknown_50_ = 0;
+            if (var3->shadowAlpha_50_ < 0) var3->shadowAlpha_50_ = 0;
         }
 
         if (arg0->unknown_0_.obj3D_.HasAnimationStopped()) {
-            var3->unknown_1_ = 5;
-            var3->unknown_24_.unknown1_0_ = var3->unknown_3c_.unknown1_0_;
+            var3->phase_1_ = 5;
+            var3->fromPosition_24_.unknown1_0_ = var3->unknown_3c_.unknown1_0_;
             func_02033e18(arg0, var3->unknown_3c_.unknown_0_, var2->unknown_8_);
             SetMotion_02033b88((struct Struct_02010604*)arg0, 1);
             SetFacing_02033834((struct Struct_02033834_2*)arg0, var3->unknown_a_);
@@ -426,19 +426,19 @@ extern "C" ARM void func_02038598(Struct_02038598_6* arg0) {
         var45->unknown_c_ = 0;
         var45->unknown_6c_ = -1;
 
-        var45->unknown_0_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_6_;
-        var45->unknown_10_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_c_;
-        var45->unknown_1c_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_3c_;
-        var45->unknown_b_ = (unsigned char)var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_3e_;
-        var45->unknown_30_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_c_;
-        var45->unknown_3c_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_18_;
-        var45->unknown_48_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_24_;
-        var45->unknown_54_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_30_;
+        var45->unknown_0_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_6_;
+        var45->unknown_10_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_c_;
+        var45->unknown_1c_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_3c_;
+        var45->unknown_b_ = (unsigned char)var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_3e_;
+        var45->unknown_30_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_c_;
+        var45->unknown_3c_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_18_;
+        var45->unknown_48_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_24_;
+        var45->unknown_54_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_30_;
         var45->unknown_c_ = 1;
 
-        if (var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_5_ & 4) {
-            var45->unknown_6c_ = (const short&)var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_42_;
-            var45->unknown_6a_ = var3->unknown_60_->unknown_2c_.unknown5_0_.unknown_40_;
+        if (var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_5_ & 4) {
+            var45->unknown_6c_ = (const short&)var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_42_;
+            var45->unknown_6a_ = var3->pZoneChangeFeature_60_->unknown_2c_.unknown5_0_.unknown_40_;
         }
         if (var45->unknown_6c_ == -1) {
             var45->unknown_6c_ = 9999;

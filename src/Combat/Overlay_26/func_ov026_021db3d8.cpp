@@ -31,25 +31,25 @@ struct Struct_ov023_021f4c04 {
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char animationFlags_10_;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
     unsigned char unknown_11_7_ : 1;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
     int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    int velocityY_24_;
+    int velocityZ_28_;
     Vector3fix unknown_2c_;
     Vector3fix unknown_38_;
     Vector3fix unknown_44_;
@@ -123,8 +123,8 @@ extern "C" ARM void func_ov026_021db3d8(BattleScene_ov000_02160da0* arg0) {
         } else if (arg0->unknown_7728_ == 2 && arg0->unknown_772e_ == 2) {
             EffectParams_02078398_2 var4;
             InitEffectParams_02078484(&var4);
-            var4.unknown_11_1_ = 1;
-            var4.unknown_10_ = 0;
+            var4.isViewRelative_11_1_ = 1;
+            var4.animationFlags_10_ = 0;
             var4.unknown_2c_.z = -0x3000;
             var4.unknown_44_.x = 0x10a;
             var4.unknown_44_.y = 0x10a;

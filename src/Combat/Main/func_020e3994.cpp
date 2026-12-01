@@ -11,7 +11,7 @@ struct EventSyncEntry_020e385c {
 struct EventSyncEntry_020e3814 {
     int eventId_0_;
     unsigned char type_4_;
-    unsigned char unknown_5_;
+    unsigned char playerMask_5_;
     unsigned char unknown_6_;
 };
 

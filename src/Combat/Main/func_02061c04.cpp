@@ -1411,7 +1411,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         SetFlag_0206df6c(flagManager, (unsigned char *)flagManager + 0x8c, 0x796, action->unknown_2_);
         char *var211 = (char*)GameState::GetInstance();
         BattleRecords_02061c04* var212 = (BattleRecords_02061c04*)((char *)&((struct Struct_02061c04_5 *)inline_02061c04(var211))[1] + 0x3c);
-        Struct_02061c04_3* var213 = &var212->unknown_90_;
+        Struct_02061c04_3* var213 = &var212->snapshot_90_;
         if (!var213->unknown_1b_0_) {
             void *var214 = GetParty_02010828((GameState*)var211);
             int var215 = 0;
@@ -1422,16 +1422,16 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             GetAlchemyCount_020ac0b4((void *)&var17.unknown_4_);
             func_020643e0((Struct_02061c04_24*)&var213->unknown_0_, (Struct_02061c04_24*)&var212->playTimes_0_.playTime_0_);
             func_020643e0((Struct_02061c04_24*)&var213->unknown_4_, (Struct_02061c04_24*)&var212->playTimes_0_.multiplayerTime_4_);
-            var213->unknown_8_0_ = var212->unknown_8_0_;
+            var213->unknown_8_0_ = var212->battleVictoryCount_8_0_;
             var213->unknown_a_1_ = GetDefeatedMonsterListCompletion_020a0870(var212);
             var213->unknown_b_0_ = GetAlchenomiconCompletion_020a090c(var212);
             var213->unknown_c_0_ = var17.unknown_4_;
             var213->unknown_e_1_ = GetItemListCompletion_020a08a4(var212);
             var213->unknown_f_0_ = GetWardrobeCompletion_020a08d8(var212);
-            var213->unknown_10_0_ = var212->unknown_10_0_;
-            var213->unknown_11_1_ = var212->unknown_d_6_;
-            var213->unknown_14_0_ = var212->unknown_b_0_;
-            var213->unknown_15_0_ = var212->unknown_11_1_;
+            var213->unknown_10_0_ = var212->accoladeCount_10_0_;
+            var213->unknown_11_1_ = var212->completedGrottoCount_d_6_;
+            var213->unknown_14_0_ = var212->completedQuestCount_b_0_;
+            var213->unknown_15_0_ = var212->canvassedGuestCount_11_1_;
             var213->unknown_16_6_ = var215;
             var213->unknown_18_0_ = var212->unknown_40_0_;
             var213->unknown_1c_ = *(unsigned int *)((char *)var214 + 0xf6c) + *(unsigned int *)((char *)var214 + 0xf68);

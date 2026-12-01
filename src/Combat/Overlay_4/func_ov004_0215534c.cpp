@@ -23,9 +23,9 @@
 
 struct MenuGrid_ov004_02153e20 {
     char unknown_0_[0x20];
-    short* unknown_20_;
-    unsigned short unknown_24_;
-    unsigned short unknown_26_;
+    short* pCells_20_;
+    unsigned short rowCount_24_;
+    unsigned short columnCount_26_;
     char unknown_28_[0x34];
     short unknown_5c_;
     short unknown_5e_;

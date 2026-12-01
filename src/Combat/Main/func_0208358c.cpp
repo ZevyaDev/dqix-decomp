@@ -7,8 +7,8 @@
 #if defined(jpn)
 extern "C" int func_020d2ff0(const char*);
 #endif
-struct EquipData_0208358c { int unknown_0_, unknown_4_, unknown_8_, unknown_c_, unknown_10_, unknown_14_, unknown_18_, unknown_1c_; };
-struct ItemData_0208358c_2 { EquipData_0208358c* unknown_0_; char* unknown_4_; unsigned int unknown_8_0_:4; unsigned int unknown_8_4_:28; char unknown_c_[20]; };
+struct EquipData_0208358c { int unknown_0_, unknown_4_, attackDefenseAndMPAbsorption_8_, chances_c_, deftnessAgilityAndMagicalMight_10_, magicalMendingMaxHPAndMaxMP_14_, styleBonuses_18_, styleBonuses_1c_; };
+struct ItemData_0208358c_2 { EquipData_0208358c* unknown_0_; char* unknown_4_; unsigned int category_8_0_:4; unsigned int unknown_8_4_:28; char unknown_c_[20]; };
 struct PartyMemberData_0208358c_3 { char unknown_0_[0x194]; ItemData_0208358c_2 equipment_194_[11];
 #if defined(jpn)
     char unknown_2f4_[0x364];
@@ -24,7 +24,7 @@ extern "C" unsigned char* func_0208349c(unsigned char*, int);
 extern "C" ARM void SetEquipment_0208358c(PartyMemberData_0208358c_3* memberData, ItemData_0208358c_2* item, int explicitRecordIndex) {
     if (!item) return;
     int recordIndex = -1;
-    switch (item->unknown_8_0_) {
+    switch (item->category_8_0_) {
     case 0: recordIndex = 8; break;
     case 1: recordIndex = 9; break;
     case 4: recordIndex = 7; break;
@@ -40,8 +40,8 @@ extern "C" ARM void SetEquipment_0208358c(PartyMemberData_0208358c_3* memberData
     EquipData_0208358c* slotEquipData = equippedItem->unknown_0_;
     char* name = equippedItem->unknown_4_;
     EquipData_0208358c* itemEquipData = item->unknown_0_;
-    slotEquipData->unknown_0_ = itemEquipData->unknown_0_; slotEquipData->unknown_4_ = itemEquipData->unknown_4_; slotEquipData->unknown_8_ = itemEquipData->unknown_8_; slotEquipData->unknown_c_ = itemEquipData->unknown_c_;
-    slotEquipData->unknown_10_ = itemEquipData->unknown_10_; slotEquipData->unknown_14_ = itemEquipData->unknown_14_; slotEquipData->unknown_18_ = itemEquipData->unknown_18_; slotEquipData->unknown_1c_ = itemEquipData->unknown_1c_;
+    slotEquipData->unknown_0_ = itemEquipData->unknown_0_; slotEquipData->unknown_4_ = itemEquipData->unknown_4_; slotEquipData->attackDefenseAndMPAbsorption_8_ = itemEquipData->attackDefenseAndMPAbsorption_8_; slotEquipData->chances_c_ = itemEquipData->chances_c_;
+    slotEquipData->deftnessAgilityAndMagicalMight_10_ = itemEquipData->deftnessAgilityAndMagicalMight_10_; slotEquipData->magicalMendingMaxHPAndMaxMP_14_ = itemEquipData->magicalMendingMaxHPAndMaxMP_14_; slotEquipData->styleBonuses_18_ = itemEquipData->styleBonuses_18_; slotEquipData->styleBonuses_1c_ = itemEquipData->styleBonuses_1c_;
 #if defined(jpn)
     memset(name, 0, 0x14);
     if (item->unknown_4_) { memcpy(name, item->unknown_4_, func_020d2ff0(item->unknown_4_)); }

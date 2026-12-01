@@ -2,7 +2,7 @@
 
 struct MenuLayoutTextEntry_0207f6ac {
     unsigned char unknown_0_[0x2a];
-    unsigned char unknown_2a_;
+    unsigned char flags_2a_;
     unsigned char unknown_2b_[5];
 };
 struct MenuLayoutTextEntryList_0207f524 {
@@ -31,7 +31,7 @@ extern "C" ARM int HighlightTouchedMenuLayoutText_02080dd4(void* layout, int win
     }
     *isTouchedAgain = 0;
     textEntry = FindMenuLayoutTextEntry_0207f6ac(&menuLayout->textEntries_4_, textId);
-    if (textEntry->unknown_2a_ & 4) {
+    if (textEntry->flags_2a_ & 4) {
         *isTouchedAgain = 1;
     }
     HighlightMenuLayoutText_02080558(menuLayout, windowId, textId, 1, isRedrawn);

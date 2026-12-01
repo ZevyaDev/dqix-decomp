@@ -111,7 +111,7 @@ extern "C" ARM int func_ov001_021557e0(struct Struct_ov001_021557e0_2* arg0) {
                 continue;
             }
             PauseMovementUpdate_02033fcc((struct Struct_02033fcc*)var5);
-            if (IsOnLadder_02039d7c((char*)var5) == 0 || GetLadderAction_020399a8(var5)->unknown_1_ != 2) {
+            if (IsOnLadder_02039d7c((char*)var5) == 0 || GetLadderAction_020399a8(var5)->phase_1_ != 2) {
                 var5->obj3D_.MaybeSetRegularAnimation(data_ov001_02164bd1, 0x10);
             }
             ResetFollowTrail_02039d24((unsigned char*)var5);

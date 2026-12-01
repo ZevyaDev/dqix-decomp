@@ -53,15 +53,15 @@ extern "C" ARM void func_ov017_0218dba0(int arg0) {
 
     if (var1 != 0) {
         LadderAction_02037d10* var11 = GetLadderAction_020399a8(var1);
-        if (var11->unknown_0_ != 0) {
+        if (var11->isOnLadder_0_ != 0) {
             var11 = GetLadderAction_020399a8(var1);
-            unsigned char var12 = var11->unknown_1_;
+            unsigned char var12 = var11->phase_1_;
             if (var12 == 1 || var12 == 4) {
-                var10 = var11->unknown_50_;
+                var10 = var11->shadowAlpha_50_;
             }
             if (var12 == 2 || var12 == 6) {
-                var10 = var11->unknown_50_;
-                var7.y = var11->unknown_4c_;
+                var10 = var11->shadowAlpha_50_;
+                var7.y = var11->shadowY_4c_;
             }
         }
     }

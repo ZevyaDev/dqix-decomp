@@ -10,7 +10,7 @@ struct MenuLayoutWindowEntry_02080c68_2 {
     union {
         unsigned char unknown_0_;
         struct { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; } unknown1_0_;
-    } unknown_12_;
+    } paletteAndTransparency_12_;
 };
 
 struct TextWindow_02080c68 {
@@ -28,9 +28,9 @@ extern "C" ARM void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int wi
     if (windowEntry == NULL) {
         return;
     }
-    windowEntry->unknown_12_.unknown_0_ = (windowEntry->unknown_12_.unknown_0_ & ~0xf) | (palette & 0xf);
+    windowEntry->paletteAndTransparency_12_.unknown_0_ = (windowEntry->paletteAndTransparency_12_.unknown_0_ & ~0xf) | (palette & 0xf);
     window = FindMenuLayoutWindow_02081da8((struct MenuLayout_0207fdcc_2*)menuLayout, windowEntry->windowId_8_);
     if (window != NULL) {
-        window->palette_c2_ = windowEntry->unknown_12_.unknown1_0_.unknown_0_0_ & 0xf;
+        window->palette_c2_ = windowEntry->paletteAndTransparency_12_.unknown1_0_.unknown_0_0_ & 0xf;
     }
 }

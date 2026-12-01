@@ -72,7 +72,7 @@ struct ActionData_ov024_021fd954_4 {
     unsigned int flags_10_;
     unsigned int unknown_14_0_ : 28;
     unsigned int targetScope_17_4_ : 4;
-    unsigned int unknown_18_0_ : 5;
+    unsigned int addedEffect_18_0_ : 5;
     unsigned int unknown_18_5_ : 27;
 };
 struct Struct_ov024_021fd954_5 {
@@ -199,7 +199,7 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
         effect.chance_7_ = chance;
         effect.kind_8_ = kind;
         AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&effects, &effect);
-        if (action->unknown_18_0_ != 0) {
+        if (action->addedEffect_18_0_ != 0) {
             tacticAI->pEffects_658_ = &effects;
             func_ov024_021f6a4c(&tacticAI->effect_65c_, &effect);
             tacticAI->pTarget_668_ = member;

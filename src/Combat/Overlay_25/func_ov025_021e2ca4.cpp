@@ -3,7 +3,7 @@
 
 struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short unknown_20_; };
 struct ActionTarget_ov000_021600f8 { char unknown_0_[0xe]; short unknown_e_; };
-struct BattleAction_ov000_0215440c_2 { char unknown_0_[0x10]; ActionActor_ov000_02160094* unknown_10_; };
+struct BattleAction_ov000_0215440c_2 { char unknown_0_[0x10]; ActionActor_ov000_02160094* pFirstActor_10_; };
 struct BattleAction_ov000_0215440c;
 struct Struct_ov025_021e2ca4 { char unknown_0_[8]; short unknown_8_; short unknown_a_; int unknown_c_; };
 struct Struct_ov025_021dcf14_8 {
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov025_021e2ca4(Struct_ov025_021e2ca4* arg0, BattleAction
         var21.unknown_0_ = 1;
         var21.unknown_a_ = var23;
         var21.unknown_c_.unknown1_0_ = var22;
-        if (arg1->unknown_10_) var21.unknown_8_ = arg1->unknown_10_->unknown_20_;
+        if (arg1->pFirstActor_10_) var21.unknown_8_ = arg1->pFirstActor_10_->unknown_20_;
         else var21.unknown_8_ = 0;
         func_ov025_021eee48(arg2, &var21);
         var21.unknown_0_ = 1;

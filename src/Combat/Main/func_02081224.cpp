@@ -5,7 +5,7 @@ struct MenuLayoutWindowEntry_0207f0ac_2 {
     char unknown_4_[0xc];
     short unknown_10_;
     unsigned char unknown_12_;
-    unsigned char unknown_13_;
+    unsigned char textCount_13_;
     char unknown_14_[4];
 };
 struct MenuLayoutTextEntry_0207f6ac {
@@ -36,7 +36,7 @@ extern "C" ARM void func_02081224(MenuLayout_0207fdcc_2* arg0, int arg1) {
     if (!var3) return;
     OpenMenuLayoutWindow_020813ec(arg0, arg1);
     int var4 = 0;
-    int var5 = var3->unknown_13_;
+    int var5 = var3->textCount_13_;
     int var6 = 0;
     for (; var6 < var5; var6++) {
         int var7 = var3->unknown_0_[var6];

@@ -17,10 +17,10 @@ struct ActionResult_ov000_021584e8 {
     short maxHP_12_;
     short maxMP_14_;
     char unknown_16_[0x18 - 0x16];
-    int unknown_18_;
+    int statusFlags_18_;
     unsigned char isCriticalHit_1c_;
-    unsigned char unknown_1d_;
-    unsigned char unknown_1e_;
+    unsigned char inactiveCause_1d_;
+    unsigned char poisonType_1e_;
 };
 
 // USA: SetActionResult_ov000_0215ccbc
@@ -32,9 +32,9 @@ extern "C" ARM void SetActionResult_ov000_0215ccbc(int battle, struct ActionResu
     result->currMP_10_ = currMP;
     result->maxHP_12_ = combatant->currentStats_->primaryStats.maxHP;
     result->maxMP_14_ = combatant->currentStats_->primaryStats.maxMP;
-    result->unknown_18_ = *(int*)((char*)combatant->currentStats_->unk1 + 0);
-    result->unknown_1d_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->unknown_0_2_;
-    result->unknown_1e_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->unknown_0_0_;
+    result->statusFlags_18_ = *(int*)((char*)combatant->currentStats_->unk1 + 0);
+    result->inactiveCause_1d_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->unknown_0_2_;
+    result->poisonType_1e_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->unknown_0_0_;
     result->unknown_0_ = flags;
     result->unknown_4_ = flags >> 32;
     result->isCriticalHit_1c_ = isCriticalHit;

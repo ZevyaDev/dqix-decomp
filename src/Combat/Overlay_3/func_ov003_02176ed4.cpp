@@ -21,7 +21,7 @@ extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int window
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
 };
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov003_02176ed4(char* arg0) {
     int var2 = 0;
     struct ItemData_0201099c_9* var3 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + Enum_ov003_02176ed4_2164), *(short*)(arg0 + Enum_ov003_02176ed4_4154));
     if (var3 != NULL) {
-        int var4 = (var3->unknown_8_0_ <= 7) ? 1 : var2;
+        int var4 = (var3->category_8_0_ <= 7) ? 1 : var2;
         var2 = (var4 != 0);
     }
     if (var2 != 0) {

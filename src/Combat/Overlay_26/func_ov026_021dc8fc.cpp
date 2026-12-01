@@ -39,7 +39,7 @@ struct Struct_ov026_021dc8fc_5 {
 };
 struct ItemData_0201099c_9 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 5;
     unsigned int unknown_9_1_ : 23;
     char unknown_c_[8];
@@ -48,7 +48,7 @@ struct ItemData_0201099c_9 {
 };
 struct ItemData_0206f81c_8 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     char unknown_c_[0xc];
     short itemId_18_;
@@ -205,7 +205,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
             if (var34 == 0xff) continue;
             ItemData_0206f81c_8* var35 = FindEquippedItem_02083554((PartyMemberData_0206f81c*)var2, var29[var34]);
             if (var35 && var35->itemId_18_ > 0) {
-                int var36 = var35->unknown_8_0_ <= 7 ? 1 : 0;
+                int var36 = var35->category_8_0_ <= 7 ? 1 : 0;
                 if (var36) {
                     SetPanelItem_ov000_02171b68(var3, var30, var35);
                     ++var30;

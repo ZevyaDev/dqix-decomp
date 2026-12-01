@@ -276,10 +276,10 @@ extern "C" ARM void func_ov017_021aa59c(Struct_ov017_021aa59c_3* arg0, Queue_020
         }
     } else if (var6 == 3) {
         MenuLayout_0207f7f0* var21 = arg0->unknown_18_;
-        var21->unknown_2c_ = arg0->unknown_1c_;
-        var21->unknown_38_ = 2;
+        var21->pBGLayers_2c_ = arg0->unknown_1c_;
+        var21->bgLayerCount_38_ = 2;
         SetMenuLayoutWindowArray_0207f7f0(var21, arg0->unknown_20_, 2);
-        var21->unknown_3a_ = 1;
+        var21->windowBGIndex_3a_ = 1;
         ClearMenuLayoutBGScreenData_0207fcb8((MenuLayout_0207fcb8*)var21);
         FlushMenuLayoutBGScreenData_0207fd44((MenuLayout_0207fd44_2*)var21);
         CopyMenuLayoutBGScreenDataToVRAM_0207fd88((MenuLayout_0207fd88*)var21);
@@ -313,7 +313,7 @@ extern "C" ARM void func_ov017_021aa59c(Struct_ov017_021aa59c_3* arg0, Queue_020
                     UpdateKeyRepeat_02081f20(arg0->unknown_3c_, var26);
                     arg0->unknown_4e_ = *arg0->unknown_44_;
                     arg0->unknown_38_ = UpdateMenuLayoutCursor_020800fc(var25, arg0->unknown_44_, arg0->unknown_4e_, arg0->unknown_40_->unknown_0_, arg0->unknown_40_->unknown_2_, false);
-                    var25->unknown_36_ = *arg0->unknown_44_;
+                    var25->cursorTextId_36_ = *arg0->unknown_44_;
                     if (arg0->unknown_38_ != 0) {
                         ClearMenuLayoutWindowHighlights_020804fc(var25, arg0->unknown_48_);
                     }

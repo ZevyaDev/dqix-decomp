@@ -67,18 +67,18 @@ struct Struct_ov025_021dcf14_6 {
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
+    unsigned char animationFlags_10_;
     unsigned char unknown_11_;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
     int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    int velocityY_24_;
+    int velocityZ_28_;
     Vector3fix unknown_2c_;
     Vector3fix unknown_38_;
     Vector3fix unknown_44_;
@@ -587,7 +587,7 @@ extern "C" ARM int func_ov025_021dcf14(unsigned char* arg0) {
                     void* var83 = GetEffectManager_02057924();
                     struct EffectParams_02078398_2 var84;
                     InitEffectParams_02078484(&var84);
-                    var84.unknown_14_ = var81;
+                    var84.parentObjectIndex_14_ = var81;
                     if (var82.unknown_28_ & 1) {
                         var84.unknown_2c_.y += var79->obj3D_.GetHeight() / 2;
                     }
@@ -798,7 +798,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
             void* var15 = GetEffectManager_02057924();
             struct EffectParams_02078398_2 var16;
             InitEffectParams_02078484(&var16);
-            var16.unknown_14_ = var13;
+            var16.parentObjectIndex_14_ = var13;
             if (*(unsigned int*)(arg0 + Enum_ov025_021dcf14_28576) & 1) {
                 var16.unknown_2c_.y += var14->obj3D_.GetHeight() / 2;
             }
@@ -941,7 +941,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
             if (!func_ov025_021dce7c((unsigned char*)arg0, (Struct_ov025_021dce7c*)var1, *(short*)(arg0 + Enum_ov025_021dcf14_28412))) {
                 func_ov000_0216df00(arg0 + Enum_ov025_021dcf14_3096, *(short*)(arg0 + Enum_ov025_021dcf14_28412), 0, 0, 1.8f);
             }
-            var42.unknown_14_ = *(short*)(arg0 + Enum_ov025_021dcf14_28412);
+            var42.parentObjectIndex_14_ = *(short*)(arg0 + Enum_ov025_021dcf14_28412);
             if (*(unsigned int*)(arg0 + Enum_ov025_021dcf14_28576) & 1) {
                 var42.unknown_2c_.y += var36->obj3D_.GetHeight() / 2;
             }
@@ -998,7 +998,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
                 var49->obj3D_.MakeVisible();
             }
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, *(unsigned short*)(arg0 + Enum_ov025_021dcf14_28420), 0);
-            var42.unknown_14_ = var48;
+            var42.parentObjectIndex_14_ = var48;
             PlayEffect_02057fb4(var41, *(unsigned short*)(arg0 + Enum_ov025_021dcf14_28418), &var42);
             TIMER = *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28624);
             if (TIMER == 0) {

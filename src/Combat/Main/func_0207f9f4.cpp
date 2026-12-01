@@ -20,7 +20,7 @@ struct MenuLayout_0207f9f4 {
     char textEntries_4_[8];
     char windowEntries_c_[8];
     SafeAllocator* pAllocator_14_;
-    int unknown_18_;
+    int pTextBuffer_18_;
     int pacLoadTaskId_1c_;
 #ifndef jpn
     int loadTaskIds_20_[3];
@@ -76,7 +76,7 @@ extern "C" ARM int UpdateMenuLayoutLoad_0207f9f4(MenuLayout_0207f9f4* menuLayout
     #ifdef jpn
         menuLayout->field18 = *(int*)(GetMessageWindow_020421a0() + 0x28);
 #else
-        menuLayout->unknown_18_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
+        menuLayout->pTextBuffer_18_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
 #endif
             return 0;
         }
@@ -104,9 +104,9 @@ extern "C" ARM int UpdateMenuLayoutLoad_0207f9f4(MenuLayout_0207f9f4* menuLayout
         backgroundLoader->RemoveTask(menuLayout->pacLoadTaskId_1c_);
         menuLayout->pacLoadTaskId_1c_ = -1;
 #ifdef jpn
-        menuLayout->unknown_18_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
+        menuLayout->pTextBuffer_18_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
 #else
-        menuLayout->unknown_18_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
+        menuLayout->pTextBuffer_18_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
 #endif
         return 0;
     }

@@ -27,7 +27,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 struct ItemContext_0207d134 {
     char unknown_0_[0x2c];
     struct ItemTable_0201099c_10* pItemTable_2c_;
-    void* unknown_30_;
+    void* pItemName_30_;
 };
 
 struct ItemData_0207d134_2 {
@@ -51,7 +51,7 @@ extern "C" ARM int AddItemToEquipmentBag_0207d134(struct ItemContext_0207d134* i
         isAdded = AddEquipmentToBag_0207c378((struct EquipmentBag_020732cc*)equipmentBag, itemId, count, category);
         if (isAdded) {
             func_0207cc18(itemContext, item);
-            itemContext->unknown_30_ = *(void**)((char*)item + 4);
+            itemContext->pItemName_30_ = *(void**)((char*)item + 4);
         }
     }
     if (hasLoadedItemTable) {

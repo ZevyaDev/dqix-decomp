@@ -61,12 +61,12 @@ struct ItemInfoPanel_ov003_02178910 {
     ItemTable_0201099c_10* pItemTable_48_;
     ItemData_0201099c_9* pItemData_4c_;
     char unknown_50_[REGION(0x680,0x704)];
-    int unknown_754_;
+    int loadStep_754_;
     char unknown_758_[0x18];
     short shownItemId_770_;
     unsigned short requestedItemId_772_;
-    unsigned short unknown_774_;
-    unsigned char unknown_776_;
+    unsigned short flags_774_;
+    unsigned char state_776_;
 };
 struct Struct_ov005_02153ba4 {
     short itemId_0_;
@@ -294,7 +294,7 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
 #if defined(jpn)
     GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
     short var25 = arg0->unknown_2d90_[arg0->unknown_3dbb_].itemId_0_;
-    arg0->unknown_1244_.unknown_774_ |= 0x80;
+    arg0->unknown_1244_.flags_774_ |= 0x80;
     func_ov023_021dcba4(&arg0->unknown_1244_, var25);
 #endif
 

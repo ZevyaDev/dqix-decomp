@@ -31,7 +31,7 @@ struct SPRSprite_0203a46c;
 struct SPRSprite_02015ef4_2;
 struct ItemTable_0201099c_10 { unsigned int unknown_0_[4]; };
 struct ItemData_02015ef4_4 {
-    int unknown_0_[4]; unsigned int unknown_10_0_:10, unknown_11_2_:10, unknown_12_4_:8, unknown_13_4_:4;
+    int unknown_0_[4]; unsigned int unknown_10_0_:10, femaleGraphicNumber_11_2_:10, unknown_12_4_:8, unknown_13_4_:4;
 };
 struct TextureVRAMArea_02015ef4_5 { unsigned int unknown_0_[28]; };
 struct Struct_ov017_021ae85c_4 { char unknown_0_[0x230]; TextureVRAMArea_02015ef4_5 unknown_230_; };

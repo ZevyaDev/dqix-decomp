@@ -6,10 +6,10 @@ struct MenuLayoutWindowEntry_020800fc_4 {
     short* unknown_0_;
     unsigned int unknown_4_;
     short windowId_8_;
-    short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
-    short unknown_10_;
+    short tileX_a_;
+    short tileY_c_;
+    short width_e_;
+    short height_10_;
     unsigned char unknown_12_;
     unsigned char unknown_13_;
     char unknown_14_[4];
@@ -37,7 +37,7 @@ struct MenuLayout_020800fc_2 {
 
 struct MenuLayoutTextEntry_020800fc_3 {
     char unknown_0_[4];
-    short unknown_4_;
+    short textId_4_;
     char unknown_6_[0x18 - 6];
     struct MenuLayoutTextEntry_020800fc_3* pUpEntry_18_;
     struct MenuLayoutTextEntry_020800fc_3* pDownEntry_1c_;
@@ -77,10 +77,10 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
                 *cursorTextId = (short)touchedTextId;
             }
             if (hasPages != 0) {
-                short rightColumn = (short)(windowEntry->unknown_a_ + windowEntry->unknown_e_);
-                short bottomRow = (short)(windowEntry->unknown_c_ + windowEntry->unknown_10_);
+                short rightColumn = (short)(windowEntry->tileX_a_ + windowEntry->width_e_);
+                short bottomRow = (short)(windowEntry->tileY_c_ + windowEntry->height_10_);
                 if ((short)(bottomRow << 3) - menuLayout->unknown_3c_ <= touchY && touchY < (short)(bottomRow << 3)) {
-                    short leftX = (short)(windowEntry->unknown_a_ << 3);
+                    short leftX = (short)(windowEntry->tileX_a_ << 3);
                     if (leftX <= touchX && touchX < leftX + menuLayout->unknown_3b_) {
                         result.unknown_0_ |= 0x20;
                     }
@@ -124,7 +124,7 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
             nextEntry = func_0208036c(menuLayout, textEntry, key, &result, hasPages);
         }
         if (nextEntry != NULL) {
-            *cursorTextId = nextEntry->unknown_4_;
+            *cursorTextId = nextEntry->textId_4_;
         }
     } else {
         if (keyEvent == 1) {
@@ -139,7 +139,7 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
                 break;
             }
         }
-        *cursorTextId = textEntry->unknown_4_;
+        *cursorTextId = textEntry->textId_4_;
     }
     return result.unknown_0_;
 }

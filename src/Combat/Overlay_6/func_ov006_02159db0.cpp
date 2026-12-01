@@ -16,9 +16,9 @@ struct Struct_02015554_2 {
 struct KeyRepeat_02081f20_2 {
     Struct_02015554_2* unknown_0_;
     unsigned short unknown_4_;
-    signed char unknown_6_;
-    signed char unknown_7_;
-    signed char unknown_8_;
+    signed char repeatDelay_6_;
+    signed char repeatInterval_7_;
+    signed char repeatTimer_8_;
 };
 struct Struct_ov006_02159db0_2 {
     unsigned char unknown_0_[0x38];

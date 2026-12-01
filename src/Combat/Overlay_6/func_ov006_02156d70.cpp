@@ -14,8 +14,8 @@ enum { Enum_ov006_02156d70_1908 = 0x774 };
 
 struct EffectLoader_020dbd9c {
     char unknown_0_[0x10];
-    int unknown_10_;
-    unsigned char unknown_14_;
+    int loadState_10_;
+    unsigned char isPlaying_14_;
 };
 
 struct Struct_ov006_02154614_2 {
@@ -128,7 +128,7 @@ extern char data_ov006_02160092[];
 // USA: func_ov006_02156d70
 extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
     func_020dbdc0(&arg0->unknown_12a0_);
-    if (arg0->unknown_12a0_.unknown_14_ == 0 && arg0->unknown_12bc_ != 0) {
+    if (arg0->unknown_12a0_.isPlaying_14_ == 0 && arg0->unknown_12bc_ != 0) {
         Struct_ov006_02156d70_2 var0;
         InitEffectParams_02078484((EffectParams_02078398_2*)&var0);
         var0.unknown_11_ &= ~4;

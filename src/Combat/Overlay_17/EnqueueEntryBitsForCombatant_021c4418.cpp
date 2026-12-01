@@ -19,8 +19,8 @@ struct Appearance_ov017_021c4418 {
     unsigned char unknown_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct BodyAppearancePacket_ov017_021c4418_2 {
@@ -33,8 +33,8 @@ struct BodyAppearancePacket_ov017_021c4418_2 {
     unsigned char gender_8_;
     unsigned char unknown_9_;
     short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
+    short widthScale_c_;
+    short heightScale_e_;
     signed char recipientIndex_10_;
 };
 
@@ -55,8 +55,8 @@ extern "C" ARM void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex
     packet.unknown_7_ = appearance->unknown_14_1_;
     packet.gender_8_ = appearance->gender_14_0_;
     packet.unknown_a_ = appearance->unknown_16_;
-    packet.unknown_c_ = appearance->unknown_18_;
-    packet.unknown_e_ = appearance->unknown_1a_;
+    packet.widthScale_c_ = appearance->widthScale_18_;
+    packet.heightScale_e_ = appearance->heightScale_1a_;
     packet.recipientIndex_10_ = recipientIndex;
     QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

@@ -498,10 +498,10 @@ extern "C" ARM void func_ov006_02155e28(struct Struct_ov006_02155e28_4* arg0) {
         func_ov006_021542f4(arg0->unknown_5cc_);
         SetCamera_020100c4(var67, (int)arg0->unknown_5cc_);
         struct MenuLayout_0207f7f0* var68 = arg0->unknown_1d4_;
-        var68->unknown_2c_ = arg0->unknown_1cc_;
-        var68->unknown_38_ = 2;
+        var68->pBGLayers_2c_ = arg0->unknown_1cc_;
+        var68->bgLayerCount_38_ = 2;
         SetMenuLayoutWindowArray_0207f7f0(arg0->unknown_1d4_, (struct TextWindow_0207f7f0_2*)arg0->unknown_1d0_, 1);
-        arg0->unknown_1d4_->unknown_3a_ = 1;
+        arg0->unknown_1d4_->windowBGIndex_3a_ = 1;
         volatile unsigned int* var69 = (volatile unsigned int*)0x4000000;
         *var69 = (*var69 & ~0x1f00) | 0x1f00;
         ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050, 4, 1, 10, 6);

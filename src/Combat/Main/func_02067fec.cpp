@@ -5,7 +5,7 @@ struct FontGlyph_0204254c
     char unknown_0_[5];
     signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 1;
-    signed char unknown_5_7_ : 1;
+    signed char isLowercase_5_7_ : 1;
 };
 struct Struct_02067fec
 {

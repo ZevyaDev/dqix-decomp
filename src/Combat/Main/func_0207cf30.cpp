@@ -42,8 +42,8 @@ struct PartyMemberData_0207cf30 {
 struct ItemContext_0207cf30_2 {
     char unknown_0_[0x2c];
     struct ItemTable_0201099c_10* pItemTable_2c_;
-    void* unknown_30_;
-    void* unknown_34_;
+    void* pItemName_30_;
+    void* pRecipientStats_34_;
 };
 
 // USA: AddItemToBagThenHeldItems_0207cf30
@@ -71,8 +71,8 @@ extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf3
         placedCount += countToBag;
         if (result) {
             func_0207cc18(itemContext, item);
-            itemContext->unknown_30_ = *(void**)((char*)item + 4);
-            itemContext->unknown_34_ = gameState->GetProtagonist()->baseStats_;
+            itemContext->pItemName_30_ = *(void**)((char*)item + 4);
+            itemContext->pRecipientStats_34_ = gameState->GetProtagonist()->baseStats_;
         }
         if (placedCount < count && isOverflowToHeldItems) {
             char* party = (char*)GetParty_02010828(gameState);

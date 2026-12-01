@@ -91,9 +91,9 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     } else {
         SET_ACTION_POINTS(var3, var6, 0);
     }
-    var2.unknown_1_ = 2;
-    var2.unknown_0_ = 1;
-    var2.unknown_6_ = var3->unknown_20_;
+    var2.phase_1_ = 2;
+    var2.isOnLadder_0_ = 1;
+    var2.facing_6_ = var3->unknown_20_;
     func_020398b4(arg0, &var2);
     int var7 = var2.unknown_18_.unknown1_0_.y - var2.unknown_c_.unknown1_0_.y;
     int var8 = var2.unknown_c_.unknown1_0_.y + FIX32_MULTIPLY(var7, *reinterpret_cast<short*>(var0 + 0x6a));

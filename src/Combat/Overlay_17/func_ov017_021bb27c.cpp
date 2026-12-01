@@ -127,7 +127,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         if (!partyMember) continue;
         ResumeMovementUpdate_02033fdc((Struct_02033fdc*)partyMember);
         SetMotionKeepingAnimation_02033b58((Struct_02033b58*)partyMember, 0);
-        if (!IsOnLadder_02039d7c((char*)partyMember) || GetLadderAction_020399a8(partyMember)->unknown_1_ != 2) {
+        if (!IsOnLadder_02039d7c((char*)partyMember) || GetLadderAction_020399a8(partyMember)->phase_1_ != 2) {
                 partyMember->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d6c, 0x10);
         } else if (eventTask->unknown_11_) {
                 ((Struct_ov017_021bb27c_2*)partyMember)->unknown_e0_ &= ~1;

@@ -292,8 +292,8 @@ extern "C" ARM void func_ov003_021615bc(Struct_ov003_021615bc_3* arg0) {
     if (arg0->unknown_4a4_ == 6) {
 #if defined(jpn)
         MenuLayout_0207f7f0* var22 = arg0->unknown_324_;
-        var22->unknown_3b_ = 0x12;
-        var22->unknown_3c_ = 0x10;
+        var22->pageArrowWidth_3b_ = 0x12;
+        var22->pageArrowHeight_3c_ = 0x10;
 #endif
         if (arg0->unknown_464_ & 0x20000) {
             Struct_ov003_021615bc_2* var23 = (Struct_ov003_021615bc_2*)GetMessageWindow_020421a0();
@@ -304,8 +304,8 @@ extern "C" ARM void func_ov003_021615bc(Struct_ov003_021615bc_3* arg0) {
         }
 #if !defined(jpn)
         MenuLayout_0207f7f0* var24 = arg0->unknown_324_;
-        var24->unknown_3b_ = 0x12;
-        var24->unknown_3c_ = 0x10;
+        var24->pageArrowWidth_3b_ = 0x12;
+        var24->pageArrowHeight_3c_ = 0x10;
         CenterMenuLayoutText_0208108c(var24, 0);
         CenterMenuLayoutText_0208108c(var24, 1);
         short* var25 = data_ov003_0217f46c;
@@ -372,10 +372,10 @@ extern "C" ARM void func_ov003_021615bc(Struct_ov003_021615bc_3* arg0) {
         BG3CNT = (BG3CNT & ~3) | 2;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x1f00;
         ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050, 2, 9, 0xa, 6);
-        var36->unknown_2c_ = arg0->unknown_328_;
-        var36->unknown_38_ = 2;
+        var36->pBGLayers_2c_ = arg0->unknown_328_;
+        var36->bgLayerCount_38_ = 2;
         SetMenuLayoutWindowArray_0207f7f0(var36, arg0->unknown_32c_, 4);
-        var36->unknown_3a_ = 2;
+        var36->windowBGIndex_3a_ = 2;
 #if !defined(jpn)
         func_02081224(var36, 0x19);
         func_02081224(var36, 0x1a);

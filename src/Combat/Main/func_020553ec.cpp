@@ -10,11 +10,11 @@
 struct EffectResource_020553ac {
     int id_0_;
     int pAllocator_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    int pTextureArena_8_;
+    int pFileData_c_;
+    int fileSize_10_;
     Object3D unknown_14_;
-    char unknown_c0_[0x1e8 - 0xc0];
+    char beffResource_c0_[0x1e8 - 0xc0];
     int hasBeffFile_1e8_;
     int pNext_1ec_;
 };
@@ -37,7 +37,7 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
     resource->id_0_ = effectId;
     resource->hasBeffFile_1e8_ = 0;
     resource->unknown_14_.Initialize();
-    InitBeffResource_02054f80(&resource->unknown_c0_);
+    InitBeffResource_02054f80(&resource->beffResource_c0_);
     if (allocator != 0) {
         resource->pAllocator_4_ = (int)allocator;
     }
@@ -62,7 +62,7 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
                 const void* beffFile = narc.GetFileByIndex(fileIndex);
                 unsigned int beffFileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
                 unsigned int var8 = beffFileSize;
-                func_02055180((void*)&resource->unknown_c0_, allocator, (void*)beffFile, (void*)var8);
+                func_02055180((void*)&resource->beffResource_c0_, allocator, (void*)beffFile, (void*)var8);
                 resource->hasBeffFile_1e8_ = 1;
                 NitroVM_FinishRead(&machine);
                 break;

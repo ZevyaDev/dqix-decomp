@@ -8,21 +8,21 @@ extern "C" int HasPartyMemberLearnedEquipmentTypeSkill_020dd200(int, int);
 extern "C" int HasPartyMemberVocationSkillForEquipmentType_020dd154(int, int);
 struct EquipData_020dd4c4_2 {
     unsigned int : 7;
-    unsigned int unknown_0_7_ : 4;
+    unsigned int equipmentType_0_7_ : 4;
     unsigned int : 18;
     unsigned int isHeroOnly_3_5_ : 1;
     unsigned int requiredRevocations_3_6_ : 2;
     unsigned int vocationMask_4_0_ : 12;
     unsigned int : 15;
-    unsigned int unknown_7_3_ : 1;
-    unsigned int unknown_7_4_ : 1;
-    unsigned int unknown_7_5_ : 1;
+    unsigned int isEquippableByMale_7_3_ : 1;
+    unsigned int isEquippableByFemale_7_4_ : 1;
+    unsigned int isGenderLockedWithAward_7_5_ : 1;
     unsigned int : 2;
 };
 struct ItemData_020dd4c4_3 {
     EquipData_020dd4c4_2* pEquipData_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int : 28;
     char unknown_c_[0xc];
     short itemId_18_;
@@ -62,23 +62,23 @@ extern "C" ARM int GetEquipRestrictions_020dd4c4(int memberIndex, ItemData_020dd
     Struct_020dd4c4* member = inline_020dd4c4_2(memberIndex);
     if (!member) return 0x20;
     if (!member->pPartyMemberData_150_->vocation_950_) return 0;
-    int isEquipment = item->unknown_8_0_ <= 7;
+    int isEquipment = item->category_8_0_ <= 7;
     if (!isEquipment) return 8;
     if (!item->pEquipData_0_) return 8;
     int restrictions = 0;
     GameState* gameState = GameState::GetInstance();
     restrictions |= (item->pEquipData_0_->isHeroOnly_3_5_ && memberIndex != GetProtagonistObjectIndex_020100a8(gameState)) ? 0x100 : 0;
     int skillFlag;
-    if (item->unknown_8_0_ != 0 && item->unknown_8_0_ != 1) skillFlag = 0;
-    else if (HasPartyMemberLearnedEquipmentTypeSkill_020dd200(memberIndex & 0xff, item->pEquipData_0_->unknown_0_7_ & 0xff)) skillFlag = 0;
+    if (item->category_8_0_ != 0 && item->category_8_0_ != 1) skillFlag = 0;
+    else if (HasPartyMemberLearnedEquipmentTypeSkill_020dd200(memberIndex & 0xff, item->pEquipData_0_->equipmentType_0_7_ & 0xff)) skillFlag = 0;
     else {
-        if (HasPartyMemberVocationSkillForEquipmentType_020dd154(memberIndex, item->pEquipData_0_->unknown_0_7_ & 0xff)) skillFlag = 0;
+        if (HasPartyMemberVocationSkillForEquipmentType_020dd154(memberIndex, item->pEquipData_0_->equipmentType_0_7_ & 0xff)) skillFlag = 0;
         else skillFlag = 1;
     }
     restrictions |= skillFlag;
     int vocationFlag;
-    if (item->unknown_8_0_ == 0) vocationFlag = 0;
-    else if (item->unknown_8_0_ == 1) vocationFlag = 0;
+    if (item->category_8_0_ == 0) vocationFlag = 0;
+    else if (item->category_8_0_ == 1) vocationFlag = 0;
     else {
         int vocation = inline_020dd4c4_2(memberIndex)->pPartyMemberData_150_->vocation_950_;
         if (vocation == 0) vocationFlag = 2;
@@ -95,9 +95,9 @@ extern "C" ARM int GetEquipRestrictions_020dd4c4(int memberIndex, ItemData_020dd
     EquipData_020dd4c4_2* equipData = item->pEquipData_0_;
     unsigned int gender = member->pPartyMemberData_150_->gender_49c_0_;
     int genderFlag;
-    if (GetEquippedItem_02052df8((Struct_02052df8*)member, 9) == 0x4680 && !equipData->unknown_7_5_) genderFlag = 0;
+    if (GetEquippedItem_02052df8((Struct_02052df8*)member, 9) == 0x4680 && !equipData->isGenderLockedWithAward_7_5_) genderFlag = 0;
     else {
-        unsigned int allowedByGender[2] = { equipData->unknown_7_3_, equipData->unknown_7_4_ };
+        unsigned int allowedByGender[2] = { equipData->isEquippableByMale_7_3_, equipData->isEquippableByFemale_7_4_ };
         genderFlag = allowedByGender[gender] ? 0 : 0x80;
     }
     restrictions |= genderFlag;

@@ -317,10 +317,10 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
         DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (0x17 << 8);
         ColorEffect_ConfigureAlphaBlend(0x04001050, BLEND_TARGET_BG1, 4, 10, 6);
         MenuLayout_0207f7f0* var22 = arg0->unknown_c0_;
-        var22->unknown_2c_ = arg0->unknown_c4_;
-        var22->unknown_38_ = 2;
+        var22->pBGLayers_2c_ = arg0->unknown_c4_;
+        var22->bgLayerCount_38_ = 2;
         SetMenuLayoutWindowArray_0207f7f0(arg0->unknown_c0_, arg0->unknown_c8_, 4);
-        arg0->unknown_c0_->unknown_3a_ = 0;
+        arg0->unknown_c0_->windowBGIndex_3a_ = 0;
         func_020974b0(&arg0->unknown_a4_, -1, -1, false, 0, &arg0->unknown_180_);
         short var23 = 0;
         arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->unknown_17e_ & 8) != 0, 0x10, &var23);

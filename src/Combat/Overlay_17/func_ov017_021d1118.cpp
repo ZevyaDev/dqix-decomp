@@ -174,12 +174,12 @@ extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sec
         summary.playTimeMinutes_8_0_ = records.playTimes_0_.playTime_0_.minutes_2_;
         summary.multiplayerTimeHours_4_0_ = records.playTimes_0_.multiplayerTime_4_.hours_0_;
         summary.multiplayerTimeMinutes_8_7_ = records.playTimes_0_.multiplayerTime_4_.minutes_2_;
-        summary.unknown_5_6_ = records.unknown_8_0_;
+        summary.unknown_5_6_ = records.battleVictoryCount_8_0_;
         summary.alchemyCount_1_6_ = alchemyCount;
-        summary.unknown_c_0_ = records.unknown_10_0_;
-        summary.unknown_10_0_ = records.unknown_b_0_;
-        summary.unknown_d_2_ = records.unknown_d_6_;
-        summary.unknown_11_1_ = records.unknown_11_1_;
+        summary.unknown_c_0_ = records.accoladeCount_10_0_;
+        summary.unknown_10_0_ = records.completedQuestCount_b_0_;
+        summary.unknown_d_2_ = records.completedGrottoCount_d_6_;
+        summary.unknown_11_1_ = records.canvassedGuestCount_11_1_;
         summary.defeatedMonsterListCompletion_9_6_ = (unsigned char)GetDefeatedMonsterListCompletion_020a0870(&records);
         summary.itemListCompletion_a_5_ = (unsigned char)GetItemListCompletion_020a08a4(&records);
         summary.wardrobeCompletion_f_0_ = (unsigned char)GetWardrobeCompletion_020a08d8(&records);

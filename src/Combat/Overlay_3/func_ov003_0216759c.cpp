@@ -148,9 +148,9 @@ extern "C" ARM int func_ov003_0216759c(Struct_ov003_0216759c* arg0) {
         _Z15CleanCacheRangePKvj(data_ov003_0217f4dc,2);
         SetMenuLayoutWindowArray_0207f7f0(arg0->unknown_10_,arg0->unknown_c_,4);
         MenuLayout_0207f7f0* var21=arg0->unknown_10_;
-        var21->unknown_2c_=arg0->unknown_8_;
-        var21->unknown_38_=1;
-        arg0->unknown_10_->unknown_3a_=0;
+        var21->pBGLayers_2c_=arg0->unknown_8_;
+        var21->bgLayerCount_38_=1;
+        arg0->unknown_10_->windowBGIndex_3a_=0;
         arg0->unknown_74_=1;
         arg0->unknown_75_=0;
         if (arg0->unknown_70_ != 0 && arg0->unknown_76_>=0) {

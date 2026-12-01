@@ -27,13 +27,13 @@ extern "C" ARM void func_0201874c(Zone3D* arg0, Struct_020134e0::Struct_02018300
     if (arg1->unknown_2c_.unknown1_0_.unknown_2_4_ & 0x20) {
         Vector3fix var3;
         Vector3fix var4;
-        Vector3fixMultiplyScalar(&var0->unknown_48_, arg1->unknown_2c_.unknown1_0_.unknown_40_, &var4);
+        Vector3fixMultiplyScalar(&var0->slideDirection_48_, arg1->unknown_2c_.unknown1_0_.unknown_40_, &var4);
         Vector3fix_Add(&var0->position_8_, &var4, &var3);
-        var0->unknown_48_.x = -var0->unknown_48_.x;
-        var0->unknown_48_.y = -var0->unknown_48_.y;
-        var0->unknown_48_.z = -var0->unknown_48_.z;
-        var0->unknown_3c_ = var3;
-        var0->unknown_3a_ = 0x266;
+        var0->slideDirection_48_.x = -var0->slideDirection_48_.x;
+        var0->slideDirection_48_.y = -var0->slideDirection_48_.y;
+        var0->slideDirection_48_.z = -var0->slideDirection_48_.z;
+        var0->slideTarget_3c_ = var3;
+        var0->slideSpeed_3a_ = 0x266;
     } else {
         if (arg1->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) var0->unknown_34_ = 128.68f + var0->rotation_6_;
         else var0->unknown_34_ = var0->rotation_6_ - 128.68f;

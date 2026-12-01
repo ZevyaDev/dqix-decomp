@@ -18,10 +18,10 @@ struct MenuLayoutTextEntry_02080468_2 {
     char unknown_0_[4];
     short textId_4_;
     char unknown_6_[0x18 - 6];
-    int unknown_18_;
-    int unknown_1c_;
-    int unknown_20_;
-    int unknown_24_;
+    int pUpEntry_18_;
+    int pDownEntry_1c_;
+    int pLeftEntry_20_;
+    int pRightEntry_24_;
     char unknown_28_[0x2a - 0x28];
     unsigned char flags_2a_;
 };
@@ -37,7 +37,7 @@ extern "C" ARM short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* men
             MenuLayoutTextEntry_02080468_2* textEntry = (MenuLayoutTextEntry_02080468_2*)FindMenuLayoutTextEntry_0207f6ac((MenuLayoutTextEntryList_0207f524*)((char*)menuLayout + 4), textId);
             if (textEntry == NULL) continue;
             if (textEntry->flags_2a_ & 2) continue;
-            if (textEntry->unknown_18_ == 0 && textEntry->unknown_1c_ == 0 && textEntry->unknown_20_ == 0 && textEntry->unknown_24_ == 0) continue;
+            if (textEntry->pUpEntry_18_ == 0 && textEntry->pDownEntry_1c_ == 0 && textEntry->pLeftEntry_20_ == 0 && textEntry->pRightEntry_24_ == 0) continue;
             textId = textEntry->textId_4_;
             break;
         }

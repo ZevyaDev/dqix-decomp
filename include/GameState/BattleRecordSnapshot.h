@@ -41,13 +41,13 @@ struct Struct_02061c04_3 {
 
 struct BattleRecords_02061c04 {
     PlayTimes_02061c04_2 playTimes_0_;
-    unsigned int unknown_8_0_ : 24;
-    unsigned int unknown_b_0_ : 8;
+    unsigned int battleVictoryCount_8_0_ : 24;
+    unsigned int completedQuestCount_b_0_ : 8;
     unsigned int unknown_c_0_ : 14;
-    unsigned int unknown_d_6_ : 14;
+    unsigned int completedGrottoCount_d_6_ : 14;
     unsigned int unknown_f_4_ : 4;
-    unsigned int unknown_10_0_ : 9;
-    unsigned int unknown_11_1_ : 14;
+    unsigned int accoladeCount_10_0_ : 9;
+    unsigned int canvassedGuestCount_11_1_ : 14;
     unsigned int alchenomiconCount_12_7_ : 9;
     unsigned int defeatedMonsterListCount_14_0_ : 9;
     unsigned int itemListCount_15_1_ : 9;
@@ -89,7 +89,7 @@ struct BattleRecords_02061c04 {
     unsigned int unknown_8b_0_ : 8;
     unsigned int unknown_8c_0_ : 24;
     unsigned int unknown_8f_0_ : 8;
-    Struct_02061c04_3 unknown_90_;
+    Struct_02061c04_3 snapshot_90_;
 };
 
 

@@ -11,7 +11,7 @@ struct EventSyncEntry_020e385c {
 };
 struct EventSyncEntry_020e3814 {
     int eventId_0_;
-    unsigned char type_4_, unknown_5_, unknown_6_;
+    unsigned char type_4_, playerMask_5_, unknown_6_;
 };
 struct LocalWireless_0202b2f0;
 

@@ -13,7 +13,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 struct BattleRequest_ov017_021b7104 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short monsterIndex_2_;
     unsigned short battleId_4_;
     unsigned char unknown_6_[2];
     unsigned int scriptedBattleId_8_;
@@ -41,7 +41,7 @@ struct BattleManager_ov017_021b7104_2 {
     unsigned char unknown_42_;
     unsigned char unknown_43_[1];
     unsigned short unknown_44_;
-    unsigned char unknown_46_;
+    unsigned char ownerObjectIndex_46_;
     unsigned char unknown_47_[1];
     unsigned int unknown_48_;
     unsigned char unknown_4c_[0x51 - 0x4c];
@@ -55,7 +55,7 @@ extern "C" ARM void ApplyBattleRequest_ov017_021b7104(BattleManager_ov017_021b71
 
     battleManager->unknown_22_ = request->unknown_1_;
     battleManager->battleId_24_ = request->battleId_4_;
-    battleManager->unknown_26_ = request->unknown_2_;
+    battleManager->unknown_26_ = request->monsterIndex_2_;
     battleManager->unknown_20_ = request->unknown_0_;
     int protagonistIndex;
     if (request->unknown_0_ == 0) {
@@ -63,7 +63,7 @@ extern "C" ARM void ApplyBattleRequest_ov017_021b7104(BattleManager_ov017_021b71
     } else {
         protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
     }
-    battleManager->unknown_46_ = (unsigned char)protagonistIndex;
+    battleManager->ownerObjectIndex_46_ = (unsigned char)protagonistIndex;
     battleManager->scriptedBattleId_28_ = request->scriptedBattleId_8_;
     battleManager->isLegacyMapBoss_41_ = request->isLegacyMapBoss_d_;
     battleManager->isRegularMapBoss_40_ = request->isRegularMapBoss_c_;

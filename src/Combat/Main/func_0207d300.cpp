@@ -24,9 +24,9 @@ struct Struct_0207ccf0_4 {
 
 struct ItemData_0201099c_9 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 21;
-    unsigned int unknown_b_1_ : 1;
+    unsigned int isStoredInBag_b_1_ : 1;
 };
 
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
@@ -44,7 +44,7 @@ extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
 
 static inline int inline_0207d300(struct ItemData_0201099c_9* arg0) {
-    return arg0->unknown_8_0_ <= 7;
+    return arg0->category_8_0_ <= 7;
 }
 
 // USA: AddItem_0207d300
@@ -61,10 +61,10 @@ extern "C" ARM int AddItem_0207d300(struct Struct_0207ccf0_4* itemContext, short
     } else if (inline_0207d300(item) != 0) {
         AddItemToEquipmentBag_0207d134(itemContext, itemId, count);
         result = 3;
-    } else if (item->unknown_8_0_ == 9) {
+    } else if (item->category_8_0_ == 9) {
         func_0207d200(itemContext, itemId, count);
         result = 5;
-    } else if (item->unknown_b_1_) {
+    } else if (item->isStoredInBag_b_1_) {
         if (AddItemToBagThenHeldItems_0207cf30(itemContext, itemId, count, 0) != 0) {
             result = 2;
         }

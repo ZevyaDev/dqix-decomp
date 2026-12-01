@@ -8,13 +8,13 @@ struct FontLoader_02094ab0 {
     int requestedFontSetId_34_;
     int nextRequestedFontSetId_38_;
     unsigned char unknown_3c_[0x54 - 0x3c];
-    unsigned char unknown_54_;
-    unsigned char unknown_55_;
+    unsigned char loadTaskCount_54_;
+    unsigned char nextLoadTaskCount_55_;
     unsigned char loadState_56_;
-    unsigned char unknown_57_;
+    unsigned char loadStep_57_;
     unsigned char unknown_58_[0x61 - 0x58];
-    unsigned char unknown_61_;
-    unsigned char unknown_62_;
+    unsigned char isPackArchive_61_;
+    unsigned char isNextPackArchive_62_;
 };
 
 // USA: CancelFontLoad_02094ab0
@@ -29,5 +29,5 @@ extern "C" ARM void CancelFontLoad_02094ab0(struct FontLoader_02094ab0* loader) 
     }
     loader->requestedFontSetId_34_ = loader->nextRequestedFontSetId_38_ = -1;
     loader->loadState_56_ = 1;
-    loader->unknown_54_ = loader->unknown_55_ = loader->unknown_61_ = loader->unknown_62_ = loader->unknown_57_ = 0;
+    loader->loadTaskCount_54_ = loader->nextLoadTaskCount_55_ = loader->isPackArchive_61_ = loader->isNextPackArchive_62_ = loader->loadStep_57_ = 0;
 }

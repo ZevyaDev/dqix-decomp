@@ -5,15 +5,15 @@ struct Struct_02075cdc;
 extern "C" void func_02075cdc(struct Struct_02075cdc* arg0);
 
 struct ItemInfoPanel_ov023_021dbfd0 {
-    SafeAllocator unknown_0_;                  // 0x00
-    SafeAllocator unknown_14_;                  // 0x14
-    SafeAllocator unknown_28_;                  // 0x28
-    SafeAllocator* unknown_3c_;                    // 0x3c
-    SafeAllocator* unknown_40_;                    // 0x40
-    SafeAllocator* unknown_44_;                    // 0x44
+    SafeAllocator layoutAllocator_0_;                  // 0x00
+    SafeAllocator stringAllocator_14_;                  // 0x14
+    SafeAllocator itemTextAllocator_28_;                  // 0x28
+    SafeAllocator* pItemSpriteAllocator_3c_;                    // 0x3c
+    SafeAllocator* pNextItemSpriteAllocator_40_;                    // 0x40
+    SafeAllocator* pSpriteSetAllocator_44_;                    // 0x44
     unsigned char unknown_48_[0xc4 - 0x48];
-    struct Struct_02075cdc* unknown_c4_;    // 0xc4
-    struct Struct_02075cdc* unknown_c8_;    // 0xc8
+    struct Struct_02075cdc* pItemSprite_c4_;    // 0xc4
+    struct Struct_02075cdc* pNextItemSprite_c8_;    // 0xc8
 };
 
 struct Struct_ov023_021dbfd0_2 {
@@ -33,26 +33,26 @@ extern "C" ARM void AllocateItemInfoPanelBuffers_ov023_021dbfd0(ItemInfoPanel_ov
 #endif
     if (allocator == NULL) return;
 
-    panel->unknown_0_.CreateTypeA(allocator->Allocate(0xd33), 0xd33);
-    panel->unknown_14_.CreateTypeA(allocator->Allocate(0x4cc), 0x4cc);
-    panel->unknown_28_.CreateTypeA(allocator->Allocate(0x400), 0x400);
+    panel->layoutAllocator_0_.CreateTypeA(allocator->Allocate(0xd33), 0xd33);
+    panel->stringAllocator_14_.CreateTypeA(allocator->Allocate(0x4cc), 0x4cc);
+    panel->itemTextAllocator_28_.CreateTypeA(allocator->Allocate(0x400), 0x400);
 
-    panel->unknown_c4_ = (struct Struct_02075cdc*)allocator->Allocate(0x70);
-    panel->unknown_c8_ = (struct Struct_02075cdc*)allocator->Allocate(0x70);
-    panel->unknown_3c_ = (SafeAllocator*)allocator->Allocate(0x14);
-    panel->unknown_40_ = (SafeAllocator*)allocator->Allocate(0x14);
-    panel->unknown_44_ = (SafeAllocator*)allocator->Allocate(0x14);
-    panel->unknown_44_->CreateTypeA(allocator->Allocate(0x180), 0x180);
+    panel->pItemSprite_c4_ = (struct Struct_02075cdc*)allocator->Allocate(0x70);
+    panel->pNextItemSprite_c8_ = (struct Struct_02075cdc*)allocator->Allocate(0x70);
+    panel->pItemSpriteAllocator_3c_ = (SafeAllocator*)allocator->Allocate(0x14);
+    panel->pNextItemSpriteAllocator_40_ = (SafeAllocator*)allocator->Allocate(0x14);
+    panel->pSpriteSetAllocator_44_ = (SafeAllocator*)allocator->Allocate(0x14);
+    panel->pSpriteSetAllocator_44_->CreateTypeA(allocator->Allocate(0x180), 0x180);
 
-    func_02075cdc(panel->unknown_c4_);
-    func_02075cdc(panel->unknown_c8_);
+    func_02075cdc(panel->pItemSprite_c4_);
+    func_02075cdc(panel->pNextItemSprite_c8_);
 
-    ((Struct_ov023_021dbfd0_2*)panel->unknown_c4_)->unknown_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
-    ((Struct_ov023_021dbfd0_2*)panel->unknown_c4_)->unknown_3c_ = 0;
-    ((Struct_ov023_021dbfd0_2*)panel->unknown_c8_)->unknown_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
-    ((Struct_ov023_021dbfd0_2*)panel->unknown_c8_)->unknown_38_ = 0x120;
-    ((Struct_ov023_021dbfd0_2*)panel->unknown_c8_)->unknown_3c_ = 1;
+    ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->unknown_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
+    ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->unknown_3c_ = 0;
+    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->unknown_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
+    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->unknown_38_ = 0x120;
+    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->unknown_3c_ = 1;
 
-    panel->unknown_3c_->CreateTypeA(allocator->Allocate(0x280), 0x280);
-    panel->unknown_40_->CreateTypeA(allocator->Allocate(0x280), 0x280);
+    panel->pItemSpriteAllocator_3c_->CreateTypeA(allocator->Allocate(0x280), 0x280);
+    panel->pNextItemSpriteAllocator_40_->CreateTypeA(allocator->Allocate(0x280), 0x280);
 }

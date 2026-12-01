@@ -367,10 +367,10 @@ extern "C" ARM void func_ov003_021560e4(Struct_ov003_021560e4* arg0) {
         char* var58 = (char*)GetMessageWindow_020421a0();
         if (*(int*)(var58 + Enum_ov003_021560e4_2456 + 8) == 3) {
             MenuLayout_0207f7f0* var59 = arg0->unknown_18_;
-            var59->unknown_2c_ = arg0->unknown_10_;
-            var59->unknown_38_ = 2;
+            var59->pBGLayers_2c_ = arg0->unknown_10_;
+            var59->bgLayerCount_38_ = 2;
             SetMenuLayoutWindowArray_0207f7f0(var59, arg0->unknown_14_, 3);
-            var59->unknown_3a_ = 1;
+            var59->windowBGIndex_3a_ = 1;
             ClearMenuLayoutBGScreenData_0207fcb8(var59);
             FlushMenuLayoutBGScreenData_0207fd44(var59);
             CopyMenuLayoutBGScreenDataToVRAM_0207fd88(var59);

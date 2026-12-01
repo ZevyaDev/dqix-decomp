@@ -143,7 +143,7 @@ struct ItemContext_0206f81c_7 {
 struct ItemData_0206f81c_8 {
     int unknown_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
 };
 
 struct Struct_0206f81c_9 {
@@ -397,7 +397,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                                 if (memberData != 0) {
                                     struct ItemData_0206f81c_8* equippedItem = (struct ItemData_0206f81c_8*)FindEquippedItem_02083554((struct PartyMemberData_0206f81c*)memberData, *(unsigned short*)(action + 2));
                                     if (equippedItem != NULL) {
-                                        UnequipCategory_02083738((void*)memberData, equippedItem->unknown_8_0_);
+                                        UnequipCategory_02083738((void*)memberData, equippedItem->category_8_0_);
                                         unequippedMembers[unequippedCount] = ownPartyOrder[i];
                                         unequippedCount++;
                                         removedCount++;
@@ -448,7 +448,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                                 if (memberData != 0) {
                                     struct ItemData_0206f81c_8* equippedItem = (struct ItemData_0206f81c_8*)FindEquippedItem_02083554((struct PartyMemberData_0206f81c*)memberData, *(short*)(action + 4));
                                     if (equippedItem != NULL) {
-                                        UnequipCategory_02083738((void*)memberData, equippedItem->unknown_8_0_);
+                                        UnequipCategory_02083738((void*)memberData, equippedItem->category_8_0_);
                                         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18())) {
                                             SendPartyMemberEquippedItems_ov017_021c3fb4(memberIndex, 1);
                                             SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, -1);

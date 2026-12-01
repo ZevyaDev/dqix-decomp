@@ -2,7 +2,7 @@
 
 struct EventSyncEntry_020e3814 {
     int eventId_0_;
-    unsigned char type_4_, unknown_5_, unknown_6_;
+    unsigned char type_4_, playerMask_5_, unknown_6_;
 };
 extern "C" void ResetEventSyncEntry_020e3840(struct EventSyncEntry_020e3814* entry);
 

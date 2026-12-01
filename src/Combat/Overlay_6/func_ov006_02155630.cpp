@@ -14,8 +14,8 @@ enum { Enum_ov006_02155630_1908 = 0x774 };
 
 struct EffectLoader_020dbd9c {
     char unknown_0_[0x10];
-    int unknown_10_;
-    unsigned char unknown_14_;
+    int loadState_10_;
+    unsigned char isPlaying_14_;
 };
 
 struct Struct_ov006_02154614_2 {

@@ -9,25 +9,25 @@
 struct EffectParams_02078398_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char animationFlags_10_;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
     unsigned char unknown_11_7_ : 1;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
-    int unknown_20_; int unknown_24_; int unknown_28_; int unknown_2c_; int unknown_30_;
-    int unknown_34_; int unknown_38_; int unknown_3c_; int unknown_40_;
-    int unknown_44_; int unknown_48_; int unknown_4c_;
+    int unknown_20_; int velocityY_24_; int velocityZ_28_; int unknown_2c_; int positionY_30_;
+    int positionZ_34_; int unknown_38_; int rotationY_3c_; int rotationZ_40_;
+    int unknown_44_; int scaleY_48_; int scaleZ_4c_;
 };
 
 struct Struct_ov025_021e9778_7 {
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov025_021e9778(void* arg0) {
             void* var13 = GetEffectManager_02057924();
             struct EffectParams_02078398_2 var14;
             InitEffectParams_02078484(&var14);
-            var14.unknown_14_ = *(unsigned short*)((char*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var4, 0) + 0x20);
+            var14.parentObjectIndex_14_ = *(unsigned short*)((char*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var4, 0) + 0x20);
             if (var4->unknown_a_ & 1) {
                 strcpy((char*)&var14, data_ov025_021ef8de);
                 unsigned char* var15 = (unsigned char*)GetBattleCamera_ov000_02160f14(var2);
@@ -170,8 +170,8 @@ extern "C" ARM void func_ov025_021e9778(void* arg0) {
             if (var16 != 0) {
                 short var17 = GetDampedEnemySizeScale_ov000_0216352c(var7, 1.0f, 0.5f);
                 var14.unknown_44_ = var17;
-                var14.unknown_48_ = var17;
-                var14.unknown_4c_ = var17;
+                var14.scaleY_48_ = var17;
+                var14.scaleZ_4c_ = var17;
             }
             PlayEffect_02057fb4(var13, 4, &var14);
             data_ov025_021ef9a4 |= 0x400;

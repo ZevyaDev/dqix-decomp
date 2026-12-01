@@ -164,12 +164,12 @@ extern "C" ARM int func_ov004_02168b44(void* arg0) {
         data_ov004_02171030->unknown_194_->unknown_8_0_ = var9.playTimes_0_.playTime_0_.minutes_2_;
         data_ov004_02171030->unknown_194_->unknown_4_0_ = var9.playTimes_0_.multiplayerTime_4_.hours_0_;
         data_ov004_02171030->unknown_194_->unknown_8_7_ = var9.playTimes_0_.multiplayerTime_4_.minutes_2_;
-        data_ov004_02171030->unknown_194_->unknown_5_6_ = var9.unknown_8_0_;
+        data_ov004_02171030->unknown_194_->unknown_5_6_ = var9.battleVictoryCount_8_0_;
         data_ov004_02171030->unknown_194_->unknown_1_6_ = var11;
-        data_ov004_02171030->unknown_194_->unknown_c_0_ = var9.unknown_10_0_;
-        data_ov004_02171030->unknown_194_->unknown_10_0_ = var9.unknown_b_0_;
-        data_ov004_02171030->unknown_194_->unknown_d_2_ = var9.unknown_d_6_;
-        data_ov004_02171030->unknown_194_->unknown_11_1_ = var9.unknown_11_1_;
+        data_ov004_02171030->unknown_194_->unknown_c_0_ = var9.accoladeCount_10_0_;
+        data_ov004_02171030->unknown_194_->unknown_10_0_ = var9.completedQuestCount_b_0_;
+        data_ov004_02171030->unknown_194_->unknown_d_2_ = var9.completedGrottoCount_d_6_;
+        data_ov004_02171030->unknown_194_->unknown_11_1_ = var9.canvassedGuestCount_11_1_;
         data_ov004_02171030->unknown_194_->unknown_9_6_ =
             (unsigned char)GetDefeatedMonsterListCompletion_020a0870(&var9);
         data_ov004_02171030->unknown_194_->unknown_a_5_ =

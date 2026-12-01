@@ -18,17 +18,17 @@ struct Struct_ov025_021e41a0_4 {
 };
 struct EffectParams_02078398_2 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char animationFlags_10_;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 5;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
     Vector3i unknown_20_;
     Vector3i unknown_2c_;
@@ -75,7 +75,7 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
     if (command->unknown_18_ > 0 && var5 < command->unknown_18_) return 0;
     EffectParams_02078398_2 var6;
     InitEffectParams_02078484(&var6);
-    var6.unknown_11_2_ = 0;
+    var6.isClipped_11_2_ = 0;
     int var7 = 1;
     if (command->unknown_10_ & 1) {
         Vector3i var8 = {};
@@ -108,12 +108,12 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
         var6.unknown_38_.y = var18 ? 0x3244 : 0;
         var7 = 0;
     }
-    if (var7) var6.unknown_14_ = var3;
+    if (var7) var6.parentObjectIndex_14_ = var3;
     if (command->unknown_8_) strcpy(var6.unknown_0_, command->unknown_8_);
-    var6.unknown_10_ = command->unknown_c_;
-    var6.unknown_11_0_ = command->unknown_1a_;
-    if (var6.unknown_11_0_) {
-        var6.unknown_14_ = -1;
+    var6.animationFlags_10_ = command->unknown_c_;
+    var6.isFixedView_11_0_ = command->unknown_1a_;
+    if (var6.isFixedView_11_0_) {
+        var6.parentObjectIndex_14_ = -1;
         var6.unknown_44_.x = 0x800;
         var6.unknown_44_.y = 0x800;
         var6.unknown_44_.z = 0x800;

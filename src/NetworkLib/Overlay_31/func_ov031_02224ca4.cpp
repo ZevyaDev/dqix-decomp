@@ -13,11 +13,11 @@ struct Struct_ov031_022489cc {
     unsigned char unknown_0_[5];
 };
 struct Keyboard_ov031_02224ca4 {
-    void* unknown_0_[3][4];
+    void* rowTextLayers_0_[3][4];
     Struct_020b0a1c* keySprites_30_[47];
     Struct_020b0a1c* specialKeySprites_ec_[4];
     void* buttonSprites_fc_[2];
-    void* unknown_104_[4];
+    void* rowTextSprites_104_[4];
 };
 
 extern Keyboard_ov031_02224ca4* gKeyboard_ov031_02250bfc;
@@ -71,7 +71,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
     }
     if (row < 4) {
         Keyboard_ov031_02224ca4* keyboard = gKeyboard_ov031_02250bfc;
-        func_ov031_0223ca54(keyboard->unknown_0_[characterSet][row], data_ov031_02248a0c[firstKey].unknown_0_, y, keyboard->unknown_104_[row], 2);
+        func_ov031_0223ca54(keyboard->rowTextLayers_0_[characterSet][row], data_ov031_02248a0c[firstKey].unknown_0_, y, keyboard->rowTextSprites_104_[row], 2);
     }
     specialKey = FastIntModulus(row + 3, 4);
     {

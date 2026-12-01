@@ -8,9 +8,9 @@ struct RepeatedKey_02081ee4_2 {
 struct KeyRepeat_02081ee4 {
     struct RepeatedKey_02081ee4_2 *unknown_0_;
     unsigned short unknown_4_;
-    signed char unknown_6_;
-    signed char unknown_7_;
-    signed char unknown_8_;
+    signed char repeatDelay_6_;
+    signed char repeatInterval_7_;
+    signed char repeatTimer_8_;
 };
 
 // USA: InitKeyRepeat_02081ee4
@@ -22,7 +22,7 @@ extern "C" ARM void InitKeyRepeat_02081ee4(struct KeyRepeat_02081ee4 *keyRepeat,
         repeatedKey->unknown_2_ = 0;
     }
     keyRepeat->unknown_4_ = 0;
-    keyRepeat->unknown_6_ = 20;
-    keyRepeat->unknown_7_ = 10;
-    keyRepeat->unknown_8_ = keyRepeat->unknown_6_;
+    keyRepeat->repeatDelay_6_ = 20;
+    keyRepeat->repeatInterval_7_ = 10;
+    keyRepeat->repeatTimer_8_ = keyRepeat->repeatDelay_6_;
 }

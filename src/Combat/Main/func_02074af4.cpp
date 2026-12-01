@@ -3,11 +3,11 @@
 struct BGControlSave_02074af4 {
     volatile unsigned short unknown_0_;
     char unknown_2_[2];
-    volatile unsigned short unknown_4_;
+    volatile unsigned short bg1Control_4_;
     char unknown_6_[2];
-    volatile unsigned short unknown_8_;
+    volatile unsigned short bg2Control_8_;
     char unknown_a_[2];
-    volatile unsigned short unknown_c_;
+    volatile unsigned short bg3Control_c_;
     char unknown_e_[2];
     unsigned char isMainSaved_10_;
 };
@@ -26,7 +26,7 @@ extern "C" ARM void SaveMainBGControl_02074af4(struct BGControlSave_02074af4* sa
     }
     {
         unsigned short bg1Control = *(volatile unsigned short*)&bGControl[1];
-        save->unknown_4_ = bg1Control;
+        save->bg1Control_4_ = bg1Control;
         bg1ControlCopy = bg1Control;
         bg1ControlCopy;
     }
@@ -34,12 +34,12 @@ extern "C" ARM void SaveMainBGControl_02074af4(struct BGControlSave_02074af4* sa
         unsigned short bg2Control = *(volatile unsigned short*)&bGControl[2];
         bg2ControlCopy = bg2Control;
         bg2ControlCopy;
-        save->unknown_8_ = bg2Control;
+        save->bg2Control_8_ = bg2Control;
         bg2ControlCopy;
     }
     {
         unsigned short bg3Control = *(volatile unsigned short*)&bGControl[3];
-        save->unknown_c_ = bg3Control;
+        save->bg3Control_c_ = bg3Control;
         bg3ControlCopy = bg3Control;
         bg3ControlCopy;
     }
