@@ -2,21 +2,21 @@
 #include "Resource/Script.h"
 
 struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
-extern "C" void func_0209bd40(char* arg0, int arg1);
+extern "C" void AddFieldEncounterGroup_0209bd40(char* groups, int groupId);
 
 struct Struct_0209bb1c {
-    char* unknown_0_;
+    char* pGroups_0_;
     unsigned char unknown_4_[0x10];
-    int unknown_14_;
-    int unknown_18_;
+    int isCollecting_14_;
+    int currentGroupId_18_;
 };
 extern struct Struct_0209bb1c* data_02109bb0;
 
-// USA: func_0209bb1c
-extern "C" ARM int func_0209bb1c(struct Struct_0201c1c8* arg0) {
-    if (data_02109bb0->unknown_14_ == 0) return 1;
-    int var0 = ((Script::Parameter*)arg0)->ToInt();
-    func_0209bd40(data_02109bb0->unknown_0_, var0);
-    data_02109bb0->unknown_18_ = var0;
+// USA: RunAddFieldEncounterGroupCommand_0209bb1c
+extern "C" ARM int RunAddFieldEncounterGroupCommand_0209bb1c(struct Struct_0201c1c8* params) {
+    if (data_02109bb0->isCollecting_14_ == 0) return 1;
+    int groupId = ((Script::Parameter*)params)->ToInt();
+    AddFieldEncounterGroup_0209bd40(data_02109bb0->pGroups_0_, groupId);
+    data_02109bb0->currentGroupId_18_ = groupId;
     return 1;
 }

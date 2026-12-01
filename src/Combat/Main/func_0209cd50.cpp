@@ -22,10 +22,10 @@ extern "C" int _s32_div_f(int a, int b);
 struct Struct_02095924_2;
 struct Struct_02099950;
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);
-extern "C" int func_0209caf0(int arg0);
-extern "C" int func_0209cc3c(void* arg0, int arg1);
+extern "C" int ResolveBaseMusicIndex_0209caf0(int baseMusicIndex);
+extern "C" int FindZoneMusicOverride_0209cc3c(void* overrides, int zoneId);
 
-extern int data_02109be0;
+extern int gZoneMusicOverrides_02109be0;
 
 struct Struct_0209cd50 {
     char unknown_0_[0xd];
@@ -49,9 +49,9 @@ extern "C" ARM int GetZoneMusicIndex_0209cd50(int zoneId) {
     struct Struct_02099950* zoneMap = func_02099950(zoneList, zoneId);
     if (zoneMap != 0) {
         unsigned int baseMusicIndex = ((struct Struct_0209cd50*)zoneMap)->baseMusicIndex_d_0_;
-        musicIndex = func_0209caf0(baseMusicIndex);
+        musicIndex = ResolveBaseMusicIndex_0209caf0(baseMusicIndex);
     }
-    int overrideMusicIndex = func_0209cc3c(&data_02109be0, zoneId);
+    int overrideMusicIndex = FindZoneMusicOverride_0209cc3c(&gZoneMusicOverrides_02109be0, zoneId);
     if (overrideMusicIndex >= 0) {
         musicIndex = overrideMusicIndex;
     }
