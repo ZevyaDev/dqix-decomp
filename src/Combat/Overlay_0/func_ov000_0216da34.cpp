@@ -8,8 +8,8 @@ extern "C" void func_ov000_0216d234(void* arg0, void* arg1, void* arg2);
 
 struct Struct_0202ecc8 { unsigned int unknown_0_[12]; };
 struct Struct_0202ecc8_2;
-extern "C" void func_0202ecc8(struct Struct_0202ecc8_2* arg0, struct Struct_0202ecc8* arg1);
-extern "C" void func_0202ecec(unsigned char* arg0);
+extern "C" void SetCameraTransform_0202ecc8(struct Struct_0202ecc8_2* camera, struct Struct_0202ecc8* transform);
+extern "C" void EnableCameraTransform_0202ecec(unsigned char* camera);
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
 extern Vector3i data_ov000_02183274;
@@ -51,8 +51,8 @@ extern "C" ARM void func_ov000_0216da34(struct Struct_ov000_0216da34* arg0, int 
     }
     struct Struct_0202ecc8 var9;
     func_ov000_0216d234(&var5, &var6, &var9);
-    func_0202ecc8((struct Struct_0202ecc8_2*)arg0, &var9);
-    func_0202ecec((unsigned char*)arg0);
+    SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)arg0, &var9);
+    EnableCameraTransform_0202ecec((unsigned char*)arg0);
     Vector3i var10 = data_ov000_02183274;
     int var11;
     struct Random* var12 = arg0->unknown_21c_;
