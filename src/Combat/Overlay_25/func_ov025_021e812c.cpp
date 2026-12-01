@@ -14,12 +14,12 @@ struct Struct_ov025_021ef988_7 {
 #else
     char unknown1_0_[0xc];
 #endif
-    Struct_ov025_021e3c3c* unknown_c_;
+    Struct_ov025_021e3c3c* pBACTState_c_;
 };
 extern Struct_ov025_021ef988_7 data_ov025_021ef988;
 
 // USA: func_ov025_021e812c
 extern "C" ARM int func_ov025_021e812c(Struct_ov000_02175808* arg0) {
-    data_ov025_021ef988.unknown_c_->unknown_228_ = arg0->unknown_8_;
+    data_ov025_021ef988.pBACTState_c_->unknown_228_ = arg0->unknown_8_;
     return 1;
 }
