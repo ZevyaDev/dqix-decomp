@@ -24,7 +24,7 @@ struct Struct_ov016_0218f340 {
     int unknown_d0_;
 };
 extern "C" int func_ov016_0219000c(Struct_ov016_0218f340_2*);
-extern "C" void func_ov016_021909cc_unk(Struct_ov016_0218f340_2*);
+extern "C" void func_ov016_021909cc(Struct_ov016_0218f340_2*);
 extern "C" void func_ov016_0218fea0(Struct_ov016_0218f340_2*, unsigned char*);
 extern "C" void func_ov016_0218feb4(Struct_ov016_0218f340_2*, unsigned char*, int, void*);
 extern "C" void Memcpy16Bit_020ca3b8(void*, void*, int);
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov016_0218f340(Struct_ov016_0218f340* arg0, void* arg1) 
     {
         arg0->unknown_58_[arg0->unknown_d0_].unknown_0_ = *arg0->unknown_34_;
         arg0->unknown_58_[arg0->unknown_d0_].unknown_4_ = arg1;
-        func_ov016_021909cc_unk(&arg0->unknown_58_[arg0->unknown_d0_]);
+        func_ov016_021909cc(&arg0->unknown_58_[arg0->unknown_d0_]);
         *arg0->unknown_34_ += 0x28;
     }
 #if !defined(jpn)

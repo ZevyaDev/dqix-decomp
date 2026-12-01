@@ -7960,7 +7960,6 @@ g_fileScratchSpace kind:bss addr:0x0211e33c
 data_0212020d kind:bss addr:0x0212020d
 data_0212633c kind:bss addr:0x0212633c
 data_02130f02 kind:bss addr:0x02130f02
-data_02140214 kind:bss addr:0x02140214
 data_02141110 kind:bss addr:0x02141110
 data_0214e33c kind:bss addr:0x0214e33c
 data_0214e34c kind:bss addr:0x0214e34c

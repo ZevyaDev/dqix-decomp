@@ -2826,7 +2826,6 @@ data_ov031_02250c08 kind:bss addr:0x02251808
 gWifiSetup_ov031_02250c0c kind:bss addr:0x0225180c
 data_ov031_02250c40 kind:bss addr:0x02251840
 data_ov031_02257960 kind:bss addr:0x02257960 ambiguous
-data_ov031_02270227 kind:bss addr:0x02270227 ambiguous
 data_ov031_02270fdb kind:bss addr:0x02270fdb ambiguous
 data_ov031_0227f025 kind:bss addr:0x0227f025 ambiguous
 data_ov031_02290c40 kind:bss addr:0x02291840

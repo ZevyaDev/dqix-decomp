@@ -100,11 +100,11 @@ func_ov016_0219000c kind:function(arm,size=0x9c0) addr:0x02190008
 .L_021908ac kind:label(arm) addr:0x021908a8
 .L_02190924 kind:data(word[2]) addr:0x02190920
 .L_0219092c kind:label(arm) addr:0x02190928
-func_ov016_021909cc_unk kind:function(arm,size=0x0,unknown) addr:0x021909c8
+func_ov016_021909cc kind:function(arm,size=0x13ac,unknown) addr:0x021909c8
 data_ov016_02191d78 kind:data(any) addr:0x02191d74
 data_ov016_02193e78 kind:data(any) addr:0x02193e74
 data_ov016_02195f78 kind:data(any) addr:0x02195f74
-func_ov016_0219c514_unk kind:function(arm,size=0x0,unknown) addr:0x0219c510
+func_ov016_0219c514 kind:function(arm,size=0x54c,unknown) addr:0x0219c510
 data_ov016_0219ca60 kind:data(any) addr:0x0219ca5c
 data_ov016_0219cbe0 kind:data(any) addr:0x0219cbdc
 data_ov016_0219cee0 kind:data(any) addr:0x0219cee0
