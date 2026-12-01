@@ -51,7 +51,7 @@ extern "C" int FindNearestNodeGraphNodeIndex_02028460(struct NodeGraph_02028460_
 
 struct Struct_020733d8 { Vector3i unknown_0_; Vector3i unknown_c_; };
 extern "C" int IsPointInBoundingBox_02031118(Vector3i* point, struct Struct_020733d8* box);
-extern "C" int func_02031468(Vector3i* arg0, Vector3i* arg1, Vector3i* arg2, Vector3i* arg3);
+extern "C" int GetDistanceToSegment_02031468(Vector3i* segmentStart, Vector3i* segmentEnd, Vector3i* point, Vector3i* nearestPoint);
 
 extern "C" void func_02073d50(struct Struct_020733d8_2* arg0, int arg1, int arg2, int arg3);
 extern "C" int func_02073d58(int arg0, void* arg1, int arg2);
@@ -421,7 +421,7 @@ extern "C" ARM void func_020733d8(unsigned char* arg0, int arg1) {
             var5 = var55;
 
             if (var74 != var56 && Vector3fix_Distance(&var55, (Vector3fix*)&var72) > 0xa000) {
-                var53 = func_02031468(&var55, &var66, (Vector3fix*)&var72, &var54);
+                var53 = GetDistanceToSegment_02031468(&var55, &var66, (Vector3fix*)&var72, &var54);
                 if (var53 > 0) {
                     if (var53 < 0xa000) {
                         var52 = FIX32_MULTIPLY(fix32_Sqrt(0x1000 - fix32_Divide(FIX32_MULTIPLY(var53, var53), 0x64000)), 0xa000);

@@ -34,7 +34,7 @@ extern "C" void func_ov025_021e110c(unsigned char*, Struct_ov025_021dffac_7*, in
 extern "C" int func_02048bd0(unsigned char*);
 extern "C" Struct_ov025_021dffac_8 GetCellPosition_ov000_0216f74c(int*);
 extern "C" void __clear(void*, int);
-extern "C" int func_02031468(const Vector3fix*, const Vector3fix*, const Vector3fix*, Vector3fix*);
+extern "C" int GetDistanceToSegment_02031468(const Vector3fix*, const Vector3fix*, const Vector3fix*, Vector3fix*);
 extern "C" void func_ov025_021e1ff4(unsigned char*, unsigned char, unsigned char*, GameObject*, GameObject*, Struct_ov025_021dffac_7*, int);
 extern "C" int func_ov025_021e1f40(GameObject*, int);
 extern "C" void func_ov025_021e16c8(Struct_ov025_021dffac_7*, Struct_ov025_021dffac_7*, unsigned char*, Struct_ov025_021dffac_3*, void*, Struct_ov025_021dffac_7*, int);
@@ -129,7 +129,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
                     __clear(&var22, 12);
                     var22.unknown_0_.x = var39.unknown_0_;
                     var22.unknown_0_.z = var39.unknown_4_;
-                    if (func_02031468(&var25.unknown_0_, &var24.unknown_0_, &var22.unknown_0_, &var23.unknown_0_) < 0x1800)
+                    if (GetDistanceToSegment_02031468(&var25.unknown_0_, &var24.unknown_0_, &var22.unknown_0_, &var23.unknown_0_) < 0x1800)
                         var19[var37++] = var38;
                 }
                 func_ov025_021e1ff4(var19, (unsigned char)var37, var18, var34, var35, var6, var7);

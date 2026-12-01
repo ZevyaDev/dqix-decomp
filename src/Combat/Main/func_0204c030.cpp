@@ -77,7 +77,7 @@ struct Struct_0204c030_2 {
     unsigned char unknown_920_[96];
 };
 
-extern "C" bool func_0203109c(const Struct_0204c030_3* arg0, const Struct_0204c030_3* arg1);
+extern "C" bool AreBoundingBoxesOverlapping_0203109c(const Struct_0204c030_3* box, const Struct_0204c030_3* otherBox);
 
 // USA: func_0204c030
 extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1, Struct_0204c030_3 arg2) {
@@ -85,7 +85,7 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
     Struct_0204c030_5* var0[192];
     Vector3fix_Subtract((Vector3i*)&arg2.unknown_c_, &arg0->unknown_30_, (Vector3i*)&arg2.unknown_c_);
     Vector3fix_Subtract((Vector3i*)&arg2.unknown_0_, &arg0->unknown_30_, (Vector3i*)&arg2.unknown_0_);
-    if (!func_0203109c(&arg2, &arg0->unknown_18_)) return 0;
+    if (!AreBoundingBoxesOverlapping_0203109c(&arg2, &arg0->unknown_18_)) return 0;
     arg2.unknown_c_.unknown_0_ >>= arg0->unknown_0_->unknown_4_;
     arg2.unknown_c_.unknown_4_ >>= arg0->unknown_0_->unknown_4_;
     arg2.unknown_c_.unknown_8_ >>= arg0->unknown_0_->unknown_4_;
@@ -154,7 +154,7 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
                 var0[var13++] = var20;
                 if (var13 == 192) break;
                 Struct_0204c030_3 var21 = var20->inline_0204c030_6();
-                if (func_0203109c(&var21, &arg2)) {
+                if (AreBoundingBoxesOverlapping_0203109c(&var21, &arg2)) {
                     Vector3fix16Copy(&arg1->unknown_0_[var14][0], &var20->unknown_0_[0]);
                     Vector3fix16Copy(&arg1->unknown_0_[var14][1], &var20->unknown_0_[1]);
                     Vector3fix16Copy(&arg1->unknown_0_[var14][2], &var20->unknown_0_[2]);

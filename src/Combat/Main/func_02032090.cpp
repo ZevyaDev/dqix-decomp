@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 #include "Graphics/Vector.h"
 
-// USA: func_02032090
-extern "C" ARM int func_02032090(const Vector3fix* arg0, const Vector3fix* arg1,
-                                 const Vector4fix* arg2, fix32_t* arg3, Vector3fix* arg4)
+// USA: ComputeSegmentPlaneHit_02032090
+extern "C" ARM int ComputeSegmentPlaneHit_02032090(const Vector3fix* segmentStart, const Vector3fix* segmentEnd,
+                                 const Vector4fix* plane, fix32_t* hitFraction, Vector3fix* hitPoint)
 {
-    Vector3fix var0;
+    Vector3fix segment;
 
-    Vector3fix_Subtract(arg1, arg0, &var0);
-    *arg3 = fix32_Divide(arg2->w - Vector3fix_InnerProduct(&arg2->xyz, arg0),
-                              Vector3fix_InnerProduct(&arg2->xyz, &var0));
-    if (*arg3 >= 0 && *arg3 <= 0x1000) {
-        Vector3fixMultiplyScalar(&var0, *arg3, arg4);
-        Vector3fix_Add(arg0, arg4, arg4);
+    Vector3fix_Subtract(segmentEnd, segmentStart, &segment);
+    *hitFraction = fix32_Divide(plane->w - Vector3fix_InnerProduct(&plane->xyz, segmentStart),
+                              Vector3fix_InnerProduct(&plane->xyz, &segment));
+    if (*hitFraction >= 0 && *hitFraction <= 0x1000) {
+        Vector3fixMultiplyScalar(&segment, *hitFraction, hitPoint);
+        Vector3fix_Add(segmentStart, hitPoint, hitPoint);
         return 1;
     }
     return 0;

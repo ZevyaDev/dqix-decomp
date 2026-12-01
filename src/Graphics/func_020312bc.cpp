@@ -1,56 +1,56 @@
 #include <globaldefs.h>
 #include "Graphics/Vector.h"
 
-struct Struct_020312bc { Vector3fix unknown_0_[3]; Vector3fix unknown_24_; };
+struct Struct_020312bc { Vector3fix vertices_0_[3]; Vector3fix normal_24_; };
 extern "C" {
-    int func_02031b84(const Vector3fix*, const Vector3fix*, const Vector3fix*,
+    int ComputeSegmentTriangleHit_02031b84(const Vector3fix*, const Vector3fix*, const Vector3fix*,
                     const Vector3fix*, const Vector3fix*, const Vector3fix*,
                     fix32_t*, fix32_t*, fix32_t*, fix32_t*);
-    int func_02032090(const Vector3fix*, const Vector3fix*, const Vector4fix*, fix32_t*, Vector3fix*);
+    int ComputeSegmentPlaneHit_02032090(const Vector3fix*, const Vector3fix*, const Vector4fix*, fix32_t*, Vector3fix*);
 }
-extern "C" ARM int func_020312bc(const Struct_020312bc* arg0, int arg1,
-                                 const Vector3fix* arg2, const Vector3fix* arg3, Vector3fix* arg4)
+extern "C" ARM int FindHighestFloorTriangleHit_020312bc(const Struct_020312bc* triangles, int triangleCount,
+                                 const Vector3fix* segmentStart, const Vector3fix* segmentEnd, Vector3fix* hitPoint)
 {
-    int var0 = -1;
-    fix32_t var1;
-    for (int var2 = 0; var2 < arg1; ++var2) {
-        const Struct_020312bc* var3 = &arg0[var2];
-        if (var3->unknown_24_.y > 0x800) {
-            fix32_t var4, var5, var6, var7;
-            if (func_02031b84(arg2, arg3, &var3->unknown_0_[0], &var3->unknown_0_[1],
-                             &var3->unknown_0_[2], &var3->unknown_24_, &var4, &var5, &var6, &var7) == 1) {
-                int64_t var8 = (int64_t)var3->unknown_0_[1].y * var5 + 0x800;
-                int64_t var9 = (int64_t)var3->unknown_0_[0].y * var4 + 0x800;
-                int64_t var10 = (int64_t)var3->unknown_0_[2].y * var6 + 0x800;
-                fix32_t var11 = (fix32_t)(var8 >> 12);
-                fix32_t var12 = (fix32_t)(var9 >> 12);
-                fix32_t var13 = (fix32_t)(var10 >> 12);
-                fix32_t var14 = var12 + var11;
-                fix32_t var15 = var12 + var11 + var13;
-                if (var0 < 0 || var1 < var15) {
-                    var1 = var15;
-                    var0 = var2;
+    int bestIndex = -1;
+    fix32_t bestHeight;
+    for (int i = 0; i < triangleCount; ++i) {
+        const Struct_020312bc* triangle = &triangles[i];
+        if (triangle->normal_24_.y > 0x800) {
+            fix32_t firstVertexWeight, secondVertexWeight, thirdVertexWeight, hitFraction;
+            if (ComputeSegmentTriangleHit_02031b84(segmentStart, segmentEnd, &triangle->vertices_0_[0], &triangle->vertices_0_[1],
+                             &triangle->vertices_0_[2], &triangle->normal_24_, &firstVertexWeight, &secondVertexWeight, &thirdVertexWeight, &hitFraction) == 1) {
+                int64_t secondVertexWeightedY = (int64_t)triangle->vertices_0_[1].y * secondVertexWeight + 0x800;
+                int64_t firstVertexWeightedY = (int64_t)triangle->vertices_0_[0].y * firstVertexWeight + 0x800;
+                int64_t thirdVertexWeightedY = (int64_t)triangle->vertices_0_[2].y * thirdVertexWeight + 0x800;
+                fix32_t secondVertexHeightShare = (fix32_t)(secondVertexWeightedY >> 12);
+                fix32_t firstVertexHeightShare = (fix32_t)(firstVertexWeightedY >> 12);
+                fix32_t thirdVertexHeightShare = (fix32_t)(thirdVertexWeightedY >> 12);
+                fix32_t partialHeight = firstVertexHeightShare + secondVertexHeightShare;
+                fix32_t height = firstVertexHeightShare + secondVertexHeightShare + thirdVertexHeightShare;
+                if (bestIndex < 0 || bestHeight < height) {
+                    bestHeight = height;
+                    bestIndex = i;
                 }
             }
         }
     }
-    if (var0 >= 0) {
-        const Struct_020312bc* var16 = &arg0[var0];
-        Vector4fix var17;
-        Vector3fix var18;
-        Vector3fix var19;
-        Vector4fix var20;
-        fix32_t var21;
-        var17.xyz = var16->unknown_24_;
-        var17.w = Vector3fix_InnerProduct(&var17.xyz, &var16->unknown_0_[0]);
-        Vector3fix_Subtract(&var16->unknown_0_[1], &var16->unknown_0_[0], &var19);
-        Vector3fix_Subtract(&var16->unknown_0_[2], &var16->unknown_0_[0], &var18);
-        Vector3fix_CrossProduct(&var19, &var18, &var20.xyz);
-        var20.w = Vector3fix_InnerProduct(&var20.xyz, &var16->unknown_0_[0]);
-        if (func_02032090(arg2, arg3, &var20, &var21, arg4) == 0)
-            var0 = -1;
+    if (bestIndex >= 0) {
+        const Struct_020312bc* bestTriangle = &triangles[bestIndex];
+        Vector4fix normalPlane;
+        Vector3fix secondEdge;
+        Vector3fix firstEdge;
+        Vector4fix plane;
+        fix32_t planeHitFraction;
+        normalPlane.xyz = bestTriangle->normal_24_;
+        normalPlane.w = Vector3fix_InnerProduct(&normalPlane.xyz, &bestTriangle->vertices_0_[0]);
+        Vector3fix_Subtract(&bestTriangle->vertices_0_[1], &bestTriangle->vertices_0_[0], &firstEdge);
+        Vector3fix_Subtract(&bestTriangle->vertices_0_[2], &bestTriangle->vertices_0_[0], &secondEdge);
+        Vector3fix_CrossProduct(&firstEdge, &secondEdge, &plane.xyz);
+        plane.w = Vector3fix_InnerProduct(&plane.xyz, &bestTriangle->vertices_0_[0]);
+        if (ComputeSegmentPlaneHit_02032090(segmentStart, segmentEnd, &plane, &planeHitFraction, hitPoint) == 0)
+            bestIndex = -1;
     }
-    return var0;
+    return bestIndex;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

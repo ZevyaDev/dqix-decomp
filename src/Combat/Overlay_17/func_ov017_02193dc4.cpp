@@ -5,8 +5,8 @@
 #include "World/Object3D.h"
 
 struct Struct_020312bc {
-    Vector3fix unknown_0_[3];
-    Vector3fix unknown_24_;
+    Vector3fix vertices_0_[3];
+    Vector3fix normal_24_;
 };
 
 struct Struct_02033f6c {
@@ -73,7 +73,7 @@ extern "C" void UnpackCollisionTriangle_02031188(Struct_020312bc* triangle, shor
 extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
-extern "C" int func_020312bc(Struct_020312bc* arg0, int arg1, Vector3fix* arg2, Vector3fix* arg3, Vector3fix* arg4);
+extern "C" int FindHighestFloorTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int GetCollisionTriangles_02017d90(Struct_ov017_02193dc4_3* zone, int blockIndex, Struct_ov017_02193dc4_4* packedTriangles, Struct_ov017_02193dc4 searchBox, Struct_ov017_02193dc4_2* object);
 extern "C" void func_02033f2c(struct Struct_02033f2c* arg0);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
@@ -107,9 +107,9 @@ extern "C" ARM int func_ov017_02193dc4(Struct_ov017_02193dc4_2* arg0) {
             var3 += var7;
             for (int var8 = 0; var8 < var7; var8++) {
                 UnpackCollisionTriangle_02031188(&var1[var8], var0.unknown_0_[var8]);
-                Vector3fixMultiplyScalar(&var1[var8].unknown_0_[0], var0.unknown_904_ << 12, &var1[var8].unknown_0_[0]);
-                Vector3fixMultiplyScalar(&var1[var8].unknown_0_[1], var0.unknown_904_ << 12, &var1[var8].unknown_0_[1]);
-                Vector3fixMultiplyScalar(&var1[var8].unknown_0_[2], var0.unknown_904_ << 12, &var1[var8].unknown_0_[2]);
+                Vector3fixMultiplyScalar(&var1[var8].vertices_0_[0], var0.unknown_904_ << 12, &var1[var8].vertices_0_[0]);
+                Vector3fixMultiplyScalar(&var1[var8].vertices_0_[1], var0.unknown_904_ << 12, &var1[var8].vertices_0_[1]);
+                Vector3fixMultiplyScalar(&var1[var8].vertices_0_[2], var0.unknown_904_ << 12, &var1[var8].vertices_0_[2]);
             }
             Vector3i var9 = var6;
             Matrix3x3 var10;
@@ -126,7 +126,7 @@ extern "C" ARM int func_ov017_02193dc4(Struct_ov017_02193dc4_2* arg0) {
             var11.y += 0x800;
             var12 = var9;
             var12.y -= 0x28000;
-            int var17 = func_020312bc(var1, var7, &var11, &var12, &var13);
+            int var17 = FindHighestFloorTriangleHit_020312bc(var1, var7, &var11, &var12, &var13);
             if (var17 != -1) {
                 var13.y += 0x199;
                 Vector3fix_Add(&var13, &var0.unknown_908_, &var13);
