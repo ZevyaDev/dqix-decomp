@@ -3,14 +3,14 @@
 
 struct Struct_0201f500 {
     char unknown_0_[0x20];
-    void* unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    void* pImages_20_;
+    int imageCount_24_;
+    int imageCapacity_28_;
 };
 
-// USA: func_020277c4
-extern "C" ARM void func_020277c4(struct Struct_0201f500* arg0, int arg1, SafeAllocator* arg2) {
-    arg0->unknown_20_ = arg2->Allocate(arg1 * 0x24);
-    arg0->unknown_24_ = 0;
-    arg0->unknown_28_ = arg1;
+// USA: AllocateMinimapImages_020277c4
+extern "C" ARM void AllocateMinimapImages_020277c4(struct Struct_0201f500* subScreenDisplay, int capacity, SafeAllocator* allocator) {
+    subScreenDisplay->pImages_20_ = allocator->Allocate(capacity * 0x24);
+    subScreenDisplay->imageCount_24_ = 0;
+    subScreenDisplay->imageCapacity_28_ = capacity;
 }

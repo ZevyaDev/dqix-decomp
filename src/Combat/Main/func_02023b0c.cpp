@@ -9,17 +9,17 @@ enum { Enum_02023b0c_2490 = 0x9ba };
 
 #include "std_library_functions.h"
 
-// USA: func_02023b0c
-extern "C" ARM void func_02023b0c(char* arg0, char* arg1) {
-    if (arg1 == NULL) return;
-    if (strcmp(arg1, arg0 + 2) == 0) {
-        ((unsigned char*)arg0)[0x12] = 0;
+// USA: SetMinimapName_02023b0c
+extern "C" ARM void SetMinimapName_02023b0c(char* subScreenDisplay, char* minimapName) {
+    if (minimapName == NULL) return;
+    if (strcmp(minimapName, subScreenDisplay + 2) == 0) {
+        ((unsigned char*)subScreenDisplay)[0x12] = 0;
     } else {
-        ((unsigned char*)arg0)[0x12] = 1;
+        ((unsigned char*)subScreenDisplay)[0x12] = 1;
     }
-    if (((unsigned char*)arg0)[0x12] != 0) {
-        arg0[Enum_02023b0c_1913] = 0;
-        arg0[Enum_02023b0c_2490] = 0;
+    if (((unsigned char*)subScreenDisplay)[0x12] != 0) {
+        subScreenDisplay[Enum_02023b0c_1913] = 0;
+        subScreenDisplay[Enum_02023b0c_2490] = 0;
     }
-    strcpy(arg0 + 2, arg1);
+    strcpy(subScreenDisplay + 2, minimapName);
 }

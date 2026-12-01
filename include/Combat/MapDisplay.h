@@ -185,4 +185,4 @@ extern "C" void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDisplay
 // The caller supplies its display context; this global screen setup does not read it.
 extern "C" void func_02020838(Struct_02020554* arg0);
 extern "C" void func_02020aec(Struct_02020554* arg0, Type_02020aec arg1, SafeAllocator* arg2);
-extern "C" void func_02020c18(Struct_02020554* arg0, Type_02020aec arg1, SafeAllocator* arg2);
+extern "C" void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay, Type_02020aec loadTask, SafeAllocator* allocator);

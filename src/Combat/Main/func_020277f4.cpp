@@ -3,24 +3,24 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_020277f4 {
-    int unknown_0_;
-    char* unknown_4_;
+    int id_0_;
+    char* pName_4_;
     char unknown_8_[0x1c];
 };
 
 struct Struct_020277f4_2 {
     char unknown_0_[0x20];
-    Struct_020277f4* unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
+    Struct_020277f4* pImages_20_;
+    int imageCount_24_;
+    int imageCapacity_28_;
 };
 
-// USA: func_020277f4
-extern "C" ARM void func_020277f4(Struct_020277f4_2* arg0, int arg1, const char* arg2, void* arg3) {
-    if (arg0->unknown_28_ <= arg0->unknown_24_) return;
-    arg0->unknown_20_[arg0->unknown_24_].unknown_0_ = arg1;
-    char* var0 = (char*)((SafeAllocator*)arg3)->Allocate(strlen(arg2) + 1);
-    arg0->unknown_20_[arg0->unknown_24_].unknown_4_ = var0;
-    strcpy(arg0->unknown_20_[arg0->unknown_24_].unknown_4_, arg2);
-    arg0->unknown_24_ = arg0->unknown_24_ + 1;
+// USA: AddMinimapImage_020277f4
+extern "C" ARM void AddMinimapImage_020277f4(Struct_020277f4_2* subScreenDisplay, int id, const char* name, void* allocator) {
+    if (subScreenDisplay->imageCapacity_28_ <= subScreenDisplay->imageCount_24_) return;
+    subScreenDisplay->pImages_20_[subScreenDisplay->imageCount_24_].id_0_ = id;
+    char* nameCopy = (char*)((SafeAllocator*)allocator)->Allocate(strlen(name) + 1);
+    subScreenDisplay->pImages_20_[subScreenDisplay->imageCount_24_].pName_4_ = nameCopy;
+    strcpy(subScreenDisplay->pImages_20_[subScreenDisplay->imageCount_24_].pName_4_, name);
+    subScreenDisplay->imageCount_24_ = subScreenDisplay->imageCount_24_ + 1;
 }

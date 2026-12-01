@@ -162,7 +162,7 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
         int var11 = var4->GetTaskStatus(arg0->unknown_9d0_);
         if (var11 == 0) return;
         if (var11 > 0) {
-            func_02020c18(arg0,
+            RunMinimapScript_02020c18(arg0,
 #if defined(jpn)
                 arg0->unknown_9d0_,
 #else

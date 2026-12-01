@@ -6,8 +6,8 @@ struct Struct_0201c1c8 {
     union { int unknown_0_; float unknown1_0_; } unknown_4_;
 };
 struct Struct_0201c3a4;
-extern "C" void func_02023b0c(char* arg0, char* arg1);
-extern "C" void func_020277f4(void* arg0, int arg1, void* arg2, void* arg3);
+extern "C" void SetMinimapName_02023b0c(char* subScreenDisplay, char* minimapName);
+extern "C" void AddMinimapImage_020277f4(void* subScreenDisplay, int id, void* name, void* allocator);
 
 struct Struct_020fdc4c_3 {
     int unknown_0_;
@@ -15,18 +15,18 @@ struct Struct_020fdc4c_3 {
 #if !defined(jpn)
     int unknown_4_;
 #endif
-    void* unknown_8_;
+    void* pAllocator_8_;
     int unknown_c_;
-    void* unknown_10_;
+    void* pSubScreenDisplay_10_;
 };
 extern struct Struct_020fdc4c_3 data_020fdc4c;
 
-// USA: func_0201f528
-extern "C" ARM int func_0201f528(struct Struct_0201c1c8* arg0) {
-    int var0 = ((Script::Parameter*)arg0)->ToInt();
-    void* var1 = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)arg0 + 0x8)))->ToString();
-    if (var1 == 0) return 0;
-    func_02023b0c((char*)data_020fdc4c.unknown_10_, (char*)var1);
-    func_020277f4(data_020fdc4c.unknown_10_, var0, var1, data_020fdc4c.unknown_8_);
+// USA: RunAddMinimapImageCommand_0201f528
+extern "C" ARM int RunAddMinimapImageCommand_0201f528(struct Struct_0201c1c8* params) {
+    int id = ((Script::Parameter*)params)->ToInt();
+    void* name = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)params + 0x8)))->ToString();
+    if (name == 0) return 0;
+    SetMinimapName_02023b0c((char*)data_020fdc4c.pSubScreenDisplay_10_, (char*)name);
+    AddMinimapImage_020277f4(data_020fdc4c.pSubScreenDisplay_10_, id, name, data_020fdc4c.pAllocator_8_);
     return 1;
 }

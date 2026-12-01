@@ -22,32 +22,32 @@ char* data_020fdc5c;
 #endif
 extern Script::OpcodeLookupEntry data_020ef510[];
 
-// USA: func_02020c18
-extern "C" ARM void func_02020c18(Struct_02020554* arg0, Type_02020aec arg1, SafeAllocator* arg2) {
-    Script var0;
-    void* var1;
-    unsigned int var2;
-    BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-    void* var4 = 0;
-    unsigned int var5 = 0;
+// USA: RunMinimapScript_02020c18
+extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay, Type_02020aec loadTask, SafeAllocator* allocator) {
+    Script runner;
+    void* fileData;
+    unsigned int fileSize;
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    void* loadedData = 0;
+    unsigned int loadedSize = 0;
 #if defined(jpn)
-    var3->GetLoadedFileByID(arg1, &var4, &var5);
+    loader->GetLoadedFileByID(loadTask, &loadedData, &loadedSize);
 #else
-    var3->GetLoadedFileByID(*arg1, &var4, &var5);
+    loader->GetLoadedFileByID(*loadTask, &loadedData, &loadedSize);
 #endif
-    var2 = var5;
-    data_020fdc5c = (char*)arg0;
-    var1 = var4;
-    data_020fdc54 = arg2;
-    var0.Initialize();
-    var0.SetOpcodeLookup(data_020ef510);
-    var0.Load(var1, var2);
-    var0.Execute();
+    fileSize = loadedSize;
+    data_020fdc5c = (char*)subScreenDisplay;
+    fileData = loadedData;
+    data_020fdc54 = allocator;
+    runner.Initialize();
+    runner.SetOpcodeLookup(data_020ef510);
+    runner.Load(fileData, fileSize);
+    runner.Execute();
 #if defined(jpn)
-    BackgroundLoader::GetInstance()->RemoveTask(arg1);
+    BackgroundLoader::GetInstance()->RemoveTask(loadTask);
 #else
-    BackgroundLoader::GetInstance()->RemoveTask(*arg1);
-    *arg1 = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(*loadTask);
+    *loadTask = -1;
 #endif
 }
 
