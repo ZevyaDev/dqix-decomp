@@ -26,7 +26,7 @@ struct Struct_02018fbc_3 {
 
 extern "C" int GetCollisionTriangles_02017d90(Zone3D*, int, Struct_02018fbc_3*, BoundingBox_02018fbc, Object3D*);
 extern "C" void UnpackCollisionTriangle_02031188(Struct_02018fbc_2*, short*);
-extern "C" int FindHighestFloorTriangleHit_020312bc(Struct_02018fbc_2*, int, Vector3fix*, Vector3fix*, Vector3fix*);
+extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_02018fbc_2*, int, Vector3fix*, Vector3fix*, Vector3fix*);
 extern "C" int func_020319d8(Struct_02018fbc_2*, int, Vector3fix*, Vector3fix*, Vector3fix*);
 extern "C" int func_020315b8(Struct_02018fbc_2*, int, Vector3fix*, int, Vector3fix*, int);
 

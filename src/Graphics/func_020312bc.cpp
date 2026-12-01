@@ -8,7 +8,7 @@ extern "C" {
                     fix32_t*, fix32_t*, fix32_t*, fix32_t*);
     int ComputeSegmentPlaneHit_02032090(const Vector3fix*, const Vector3fix*, const Vector4fix*, fix32_t*, Vector3fix*);
 }
-extern "C" ARM int FindHighestFloorTriangleHit_020312bc(const Struct_020312bc* triangles, int triangleCount,
+extern "C" ARM int FindHighestGroundTriangleHit_020312bc(const Struct_020312bc* triangles, int triangleCount,
                                  const Vector3fix* segmentStart, const Vector3fix* segmentEnd, Vector3fix* hitPoint)
 {
     int bestIndex = -1;

@@ -25,7 +25,7 @@ struct Struct_020332ac_2 {
     char unknown_b2_[0xc];
     unsigned char motion_be_;
     char unknown_bf_[5];
-    struct Struct_02033710_3 stopTimerAndTurnFlag_c4_;
+    struct Struct_02033710_3 unknown_c4_;
 };
 
 // USA: UpdateGameObjectTurn_02033710
@@ -58,9 +58,9 @@ extern "C" ARM void UpdateGameObjectTurn_02033710(struct Struct_020332ac_2* obje
     rotation.y_4_ = fix32ReduceAngle0To2Pi(rotation.y_4_);
     *(Vector3i*)((int*)&object->rotation_50_) = *(Vector3i const*)((int*)&rotation);
     if (isFacingTarget) {
-        if (object->stopTimerAndTurnFlag_c4_.isTurnAnimated_1_7_) {
+        if (object->unknown_c4_.isTurnAnimated_1_7_) {
             if (!((Object3D*)((struct Struct_02033710*)object))->IsTransitioningAnimations()) {
-                object->stopTimerAndTurnFlag_c4_.isTurnAnimated_1_7_ = 0;
+                object->unknown_c4_.isTurnAnimated_1_7_ = 0;
                 if (object->motion_be_ == 0) {
                     if (object->pActiveAnimationRecord_14_ != NULL) {
                         if (strcmp(object->pActiveAnimationRecord_14_, &data_020efa3c) == 0) {

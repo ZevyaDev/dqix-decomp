@@ -10,7 +10,7 @@ enum { Enum_ov003_0217e1e4_144 = 0x90 };
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xa8];
     short width_a8_;
-    short height_aa_;
+    short unknown_aa_;
     short tileX_ac_;
     short tileY_ae_;
 };
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov003_0217e1e4(struct Struct_ov003_0217e1e4_2* arg0) {
     }
     short var3 = var2->tileX_ac_;
     short var4 = var2->tileY_ae_;
-    short var5 = var2->height_aa_;
+    short var5 = var2->unknown_aa_;
     var3 += var2->width_a8_;
     var4 += var5;
     var4 <<= 3;

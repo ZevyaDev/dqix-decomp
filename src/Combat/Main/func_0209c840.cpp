@@ -81,9 +81,9 @@ extern "C" ARM void UpdateJingle_0209c840(struct Struct_0209c840* manager) {
     }
 
     {
-        unsigned int elapsedTime = gameState->GetEffectiveDeltaTime();
-        if (elapsedTime < manager->jingleDelay_ca_) {
-            manager->jingleDelay_ca_ = manager->jingleDelay_ca_ - elapsedTime;
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        if (deltaTime < manager->jingleDelay_ca_) {
+            manager->jingleDelay_ca_ = manager->jingleDelay_ca_ - deltaTime;
             return;
         }
     }

@@ -13,7 +13,7 @@ struct TextWindow_0205d0e0 {
     short unknown_bc_;
     short unknown_be_;
     unsigned char unknown_c0_[0x5];
-    unsigned char flags_c5_;
+    unsigned char unknown_c5_;
 };
 extern "C" struct TextWindow_0205d0e0* GetCursorTextWindow_0205d8c4(struct TextWindowManager_0205d81c* windowManager);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov003_0215c32c(char* arg0) {
 		struct TextWindow_0205d0e0* var2 = GetCursorTextWindow_0205d8c4((struct TextWindowManager_0205d81c*)(arg0 + 0xf4));
 		if (var2 == NULL) return;
 		if (!IsTextWindowOpen_0204c7e0((unsigned char*)var2)) return;
-		if (var2->flags_c5_ & 0x20) return;
+		if (var2->unknown_c5_ & 0x20) return;
 
 		short var3 = (short)(var2->tileX_ac_ * 8);
 		short var4 = (short)(var2->tileY_ae_ * 8);

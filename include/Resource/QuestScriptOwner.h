@@ -10,6 +10,6 @@ struct Struct_020956b8 {
     Struct_020951d8* pCancelRecords_a4_;
 };
 
-extern "C" void LoadAllQuestRecords_020956b8(Struct_020956b8* questManager, SafeAllocator* allocator);
+extern "C" void LoadQuestRecords_020956b8(Struct_020956b8* questManager, SafeAllocator* allocator);
 extern "C" void RunQuestCancelScript_0209576c(Struct_020956b8* questManager, SafeAllocator* allocator,
                              const void* fileData, unsigned int fileSize, unsigned char isAllQuestsIncluded);

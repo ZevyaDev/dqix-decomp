@@ -20,7 +20,7 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" int func_0201b5b0(int arg0);
 extern "C" void RunFieldEncounterScript_0209bc98(
-    void* groups, struct Struct_02013fb4* fileData, int fileSize, int arg3,
+    void* groups, struct Struct_02013fb4* fileData, int fileSize, int monsterAllocator,
     int zoneId, int storyChapter, int storyStep);
 
 extern const char data_ov017_021d7b71;

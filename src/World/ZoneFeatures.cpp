@@ -27,50 +27,50 @@ extern "C"
 
 extern "C" int RunAllocateBMDJPlacementsCommand_0201c79c(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AllocateBMDJPlacements_0201e25c(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e25c(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
-extern "C" int RunAppendBMDJPlacementCommand_0201c7c4(Script::Parameter* params, int numParams)
+extern "C" int func_0201c7c4(Script::Parameter* arg0, int arg1)
 {
     const char* var0;
     const char* var1;
-    int id = params[0].ToInt();
+    int var2 = arg0[0].ToInt();
     Vector3fix var3;
-    Script::Parameter* fileNameParam = params[1].ToVec3fix(&var3);
-    params = fileNameParam + 1;
-    const char* fileName = fileNameParam->ToString();
+    Script::Parameter* var4 = arg0[1].ToVec3fix(&var3);
+    arg0 = var4 + 1;
+    const char* var5 = var4->ToString();
     var0 = NULL;
     var1 = NULL;
 
-    if (numParams >= 6)
+    if (arg1 >= 6)
     {
-        var0 = params->ToString();
-        params++;
+        var0 = arg0->ToString();
+        arg0++;
     }
-    if (numParams >= 7)
+    if (arg1 >= 7)
     {
-        var1 = params->ToString();
-        params++;
+        var1 = arg0->ToString();
+        arg0++;
     }
 
-    if (fileName == NULL)
+    if (var5 == NULL)
         return 0;
 
-    Struct_020134e0::Struct_020146fc placement;
-    placement.id_0_ = id;
-    placement.unknown_4_.unknown1_0_ = var3;
-    strcpy(placement.fileName_10_, fileName);
+    Struct_020134e0::Struct_020146fc var6;
+    var6.id_0_ = var2;
+    var6.unknown_4_.unknown1_0_ = var3;
+    strcpy(var6.fileName_10_, var5);
     if (var0 == NULL)
-        placement.unknown_20_[0] = '\0';
+        var6.unknown_20_[0] = '\0';
     else
-        strcpy(placement.unknown_20_, var0);
+        strcpy(var6.unknown_20_, var0);
     if (var1 == NULL)
-        placement.unknown_30_[0] = '\0';
+        var6.unknown_30_[0] = '\0';
     else
-        strcpy(placement.unknown_30_, var1);
+        strcpy(var6.unknown_30_, var1);
 
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AppendBMDJPlacement_0201e304(placement);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e304(var6);
     return 1;
 }
 
@@ -653,11 +653,11 @@ extern "C" void func_0201e248(Struct_020134e0* arg0)
     VectorizedMemset(arg0, 0, sizeof(Struct_020134e0));
 }
 
-void Struct_020134e0::AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator *allocator)
+void Struct_020134e0::func_0201e25c(int arg0, SafeAllocator *arg1)
 {
-    pBMDJPlacements_0_ = (Struct_020146fc*)allocator->Allocate(capacity * sizeof(Struct_020146fc));
+    pBMDJPlacements_0_ = (Struct_020146fc*)arg1->Allocate(arg0 * sizeof(Struct_020146fc));
     bmdjPlacementCount_4_ = 0;
-    bmdjPlacementCapacity_8_ = capacity;
+    bmdjPlacementCapacity_8_ = arg0;
 }
 
 void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
@@ -667,9 +667,9 @@ void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
     unknown_38_ = arg0;
 }
 
-void Struct_020134e0::RunFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize)
+void Struct_020134e0::func_0201e2b4(SafeAllocator* arg0, const void* arg1, unsigned int arg2)
 {
-    RunZoneFeatureScript_0201e1d0(fileData, fileSize, this, allocator);
+    RunZoneFeatureScript_0201e1d0(arg1, arg2, this, arg0);
 }
 
 Struct_020134e0::Struct_020146fc* Struct_020134e0::GetBMDJPlacement_0201e2d8(int index)
@@ -679,18 +679,18 @@ Struct_020134e0::Struct_020146fc* Struct_020134e0::GetBMDJPlacement_0201e2d8(int
     return &pBMDJPlacements_0_[index];
 }
 
-void Struct_020134e0::AppendBMDJPlacement_0201e304(const Struct_020146fc& placement)
+void Struct_020134e0::func_0201e304(const Struct_020146fc& arg0)
 {
     if (bmdjPlacementCount_4_ >= bmdjPlacementCapacity_8_)
         return;
-    Struct_020146fc& slot = pBMDJPlacements_0_[bmdjPlacementCount_4_];
+    Struct_020146fc& var0 = pBMDJPlacements_0_[bmdjPlacementCount_4_];
 
-    slot.id_0_ = placement.id_0_;
-    slot.unknown_4_ = placement.unknown_4_;
-    COPY_ARRAY(slot.fileName_10_, placement.fileName_10_);
-    COPY_ARRAY(slot.unknown_20_, placement.unknown_20_);
-    COPY_ARRAY(slot.unknown_30_, placement.unknown_30_);
-    COPY_ARRAY(slot.unknown_40_, placement.unknown_40_);
+    var0.id_0_ = arg0.id_0_;
+    var0.unknown_4_ = arg0.unknown_4_;
+    COPY_ARRAY(var0.fileName_10_, arg0.fileName_10_);
+    COPY_ARRAY(var0.unknown_20_, arg0.unknown_20_);
+    COPY_ARRAY(var0.unknown_30_, arg0.unknown_30_);
+    COPY_ARRAY(var0.unknown_40_, arg0.unknown_40_);
     bmdjPlacementCount_4_++;
 }
 

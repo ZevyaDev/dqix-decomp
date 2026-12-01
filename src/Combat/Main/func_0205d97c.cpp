@@ -8,7 +8,7 @@ struct TextWindowManager_0205d81c {
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xa8];
     short width_a8_;
-    short height_aa_;
+    short unknown_aa_;
     short tileX_ac_;
     short tileY_ae_;
 };
@@ -27,7 +27,7 @@ extern "C" ARM int HitTestCursorWindowTouch_0205d97c(TextWindowManager_0205d81c*
     int left = cursorWindow->tileX_ac_;
     int top = cursorWindow->tileY_ae_;
     int width = cursorWindow->width_a8_;
-    int height = cursorWindow->height_aa_;
+    int height = cursorWindow->unknown_aa_;
     left = (short)(left << 3);
     top = (short)(top << 3);
     width = (short)(width << 3);

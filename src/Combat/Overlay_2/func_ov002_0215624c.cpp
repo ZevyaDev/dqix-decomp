@@ -55,7 +55,7 @@ extern "C" void LoadToMainBG3CharacterData(const void *data, unsigned int offset
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_11 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
-extern "C" void OpenGoldWindow_ov002_0215bf34(char *menu);
+extern "C" void OpenGoldWindow_ov002_0215bf34(char *menuBytes);
 extern "C" void func_ov002_0215c028(char *arg0);
 extern "C" void func_ov002_0215bba8(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);

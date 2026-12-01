@@ -26,8 +26,8 @@ extern Script::OpcodeLookupEntry data_020f141c[];
 extern Script::OpcodeLookupEntry data_020f1444[];
 extern char data_020f13dc[];
 
-// USA: LoadAllQuestRecords_020956b8
-extern "C" ARM void LoadAllQuestRecords_020956b8(struct Struct_020956b8* questManager, SafeAllocator* allocator) {
+// USA: LoadQuestRecords_020956b8
+extern "C" ARM void LoadQuestRecords_020956b8(struct Struct_020956b8* questManager, SafeAllocator* allocator) {
     unsigned int fileSize;
 
     if (allocator == 0) {

@@ -9,7 +9,7 @@ struct Struct_0201fbac {
     unsigned short unknown_6_;      // +6
     int unknown_8_;                 // +8
     int unknown_c_;                 // +0xc
-    int unknown_10_;                // +0x10
+    int y_10_;                // +0x10
 };
 
 // USA: ShowPartyMemberPanel_0201fbac
@@ -18,7 +18,7 @@ extern "C" ARM void ShowPartyMemberPanel_0201fbac(struct Struct_0201fbac* panel)
     if (slideState == 1 || slideState == 4) {
         panel->requestedState_1_ = 3;
     } else if (slideState == 2) {
-        panel->unknown_10_ = 0x43080000;
+        panel->y_10_ = 0x43080000;
     }
     panel->showTime_4_ = 0;
 }

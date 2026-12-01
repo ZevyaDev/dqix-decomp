@@ -44,9 +44,9 @@ extern "C" ARM void CloseTopTextWindows_0205d6e4(Struct_0205d6e4_2* windowManage
         Struct_0205d6e4* newTopWindow = (Struct_0205d6e4*)((char*)textWindowsForNewTop + newTopIndex * 0xe0);
         newTopWindow->palette_c2_ = 0;
 
-        int cursorIndex = windowManager->textWindowCount_b4_ - 1;
+        int cursorWindowIndex = windowManager->textWindowCount_b4_ - 1;
         void* textWindowsForCursor = (void*)windowManager->pTextWindows_9c_;
-        Struct_0205d6e4* cursorWindow = (Struct_0205d6e4*)((char*)textWindowsForCursor + cursorIndex * 0xe0);
+        Struct_0205d6e4* cursorWindow = (Struct_0205d6e4*)((char*)textWindowsForCursor + cursorWindowIndex * 0xe0);
         windowManager->cursorWindowId_b0_ = cursorWindow->id_c4_;
     }
 }

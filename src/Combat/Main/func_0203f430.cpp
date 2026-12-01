@@ -15,7 +15,7 @@ struct Struct_0203f430_2 {
     char unknown_0_[0x10];
     unsigned int* unknown_10_;
 };
-extern "C" void* GetNPCSpriteAnimation_0203f1c8(unsigned char* spriteData, unsigned int animationIndex);
+extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 
 struct Struct_0203f430_3 {
     char unknown_0_[8];
@@ -32,7 +32,7 @@ struct Struct_0203f430_4 {
     int unknown_c_;
     const void* unknown_10_;
 };
-extern "C" struct Struct_0203f430_4* GetNPCSpriteTexture_0203f354(struct Struct_0203f2b0_2* spriteData, unsigned int textureIndex);
+extern "C" struct Struct_0203f430_4* func_0203f354(struct Struct_0203f2b0_2* arg0, unsigned int arg1);
 
 int CancelVRAMStagingOperation(int value);
 int StageMemoryToVRAM(VRAMSubregion subregion, const void* data, unsigned int offset,
@@ -59,11 +59,11 @@ extern "C" ARM void func_0203f430(struct Struct_0203f430* arg0) {
     struct Struct_0203f430_5* var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (var0 == 0) return;
 
-    struct Struct_0203f430_2* var1 = (struct Struct_0203f430_2*)GetNPCSpriteAnimation_0203f1c8((unsigned char*)var0 + 0x10, arg0->unknown_30_);
+    struct Struct_0203f430_2* var1 = (struct Struct_0203f430_2*)func_0203f1c8((unsigned char*)var0 + 0x10, arg0->unknown_30_);
     if (var1 == 0) return;
 
     unsigned int var2 = var1->unknown_10_[arg0->unknown_34_];
-    struct Struct_0203f430_4* var3 = GetNPCSpriteTexture_0203f354((struct Struct_0203f2b0_2*)((char*)var0 + 0x10), var2);
+    struct Struct_0203f430_4* var3 = func_0203f354((struct Struct_0203f2b0_2*)((char*)var0 + 0x10), var2);
     if (var3 == 0 || var3->unknown_8_ == 0) return;
 
     struct Struct_0203f430_3* var4 = var3->unknown_8_;

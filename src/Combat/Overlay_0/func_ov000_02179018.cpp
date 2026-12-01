@@ -5,8 +5,8 @@
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xC2];
     short palette_c2_;
-    unsigned char id_c4_;
-    char flags_c5_[0xE0 - 0xC5];
+    unsigned char unknown_c4_;
+    char unknown_c5_[0xE0 - 0xC5];
 };
 
 struct TextWindowManager_0205d81c {

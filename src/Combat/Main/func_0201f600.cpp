@@ -4,10 +4,10 @@
 
 struct Struct_0201d530;
 
-// USA: RunSetMinimapScaleCommand_0201f600
-extern "C" ARM int RunSetMinimapScaleCommand_0201f600(Script::Parameter* params) {
-    const Script::Parameter* paramList = params;
-    float scale = 4096.0f * paramList[0].ToFloat();
-    *(int*)(data_020fdc4c.pSubScreenDisplay_10_ + 0x38) = (int)scale;
+// USA: func_0201f600
+extern "C" ARM int func_0201f600(Script::Parameter* arg0) {
+    const Script::Parameter* var0 = arg0;
+    float var1 = 4096.0f * var0[0].ToFloat();
+    *(int*)(data_020fdc4c.pSubScreenDisplay_10_ + 0x38) = (int)var1;
     return 1;
 }

@@ -37,8 +37,8 @@ extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera)
         for (i = 0; i < 3; i++) {
             if (IsCameraMotionActive_020a10a8((int*)motions[i])) {
                 func_020a0dec(motions[i]);
-                void* slotValue = (void*)((char*)motions[i] + 4);
-                (camera->*orbitTargetSetters.setters_0_[i])(slotValue);
+                void* motionValue = (void*)((char*)motions[i] + 4);
+                (camera->*orbitTargetSetters.setters_0_[i])(motionValue);
             }
         }
     } else {

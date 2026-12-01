@@ -23,7 +23,7 @@ char* data_020fdc5c;
 extern Script::OpcodeLookupEntry data_020ef510[];
 
 // USA: RunMinimapScript_02020c18
-extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay, Type_02020aec loadTask, SafeAllocator* allocator) {
+extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay, Type_02020aec loadTaskId, SafeAllocator* allocator) {
     Script runner;
     void* fileData;
     unsigned int fileSize;
@@ -31,9 +31,9 @@ extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay,
     void* loadedData = 0;
     unsigned int loadedSize = 0;
 #if defined(jpn)
-    loader->GetLoadedFileByID(loadTask, &loadedData, &loadedSize);
+    loader->GetLoadedFileByID(loadTaskId, &loadedData, &loadedSize);
 #else
-    loader->GetLoadedFileByID(*loadTask, &loadedData, &loadedSize);
+    loader->GetLoadedFileByID(*loadTaskId, &loadedData, &loadedSize);
 #endif
     fileSize = loadedSize;
     data_020fdc5c = (char*)subScreenDisplay;
@@ -44,10 +44,10 @@ extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay,
     runner.Load(fileData, fileSize);
     runner.Execute();
 #if defined(jpn)
-    BackgroundLoader::GetInstance()->RemoveTask(loadTask);
+    BackgroundLoader::GetInstance()->RemoveTask(loadTaskId);
 #else
-    BackgroundLoader::GetInstance()->RemoveTask(*loadTask);
-    *loadTask = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(*loadTaskId);
+    *loadTaskId = -1;
 #endif
 }
 

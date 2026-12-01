@@ -3,7 +3,7 @@
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xc2];
     unsigned short palette_c2_;
-    char id_c4_[0xe0 - 0xc4];
+    char unknown_c4_[0xe0 - 0xc4];
 };
 
 struct TextWindowManager_0205d81c {

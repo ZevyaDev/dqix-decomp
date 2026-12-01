@@ -19,8 +19,8 @@ struct TextWindow_0205d0e0 {
     unsigned char unknown_b0_[12];
     short unknown_bc_, unknown_be_;
     unsigned char unknown_c0_[4];
-    unsigned char id_c4_;
-    unsigned char flags_c5_[0x1b];
+    unsigned char unknown_c4_;
+    unsigned char unknown_c5_[0x1b];
 };
 struct TextWindowManager_0205d81c;
 struct SpriteAnimationList_0205a330;

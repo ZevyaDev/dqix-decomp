@@ -3,7 +3,7 @@
 struct NPCSpriteCache_02040468;
 struct NPCSpriteSlot_0203f008_2;
 extern "C" struct NPCSpriteSlot_0203f008_2* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468*, int);
-extern "C" void* GetNPCSpriteAnimation_0203f1c8(unsigned char*, unsigned int);
+extern "C" void* func_0203f1c8(unsigned char*, unsigned int);
 
 extern int data_02114e50;
 
@@ -41,7 +41,7 @@ extern "C" ARM void AdvanceNPCSpriteAnimation_0203f20c(struct Struct_0203c818_3*
     if (slot == 0) {
         return;
     }
-    animation = (struct Struct_0203f20c*)GetNPCSpriteAnimation_0203f1c8((unsigned char*)slot + 0x10, sprite->animationIndex_30_);
+    animation = (struct Struct_0203f20c*)func_0203f1c8((unsigned char*)slot + 0x10, sprite->animationIndex_30_);
     if (animation == 0) {
         return;
     }

@@ -47,9 +47,9 @@ extern "C" void OpenTextWindow_0205d304(void*, const char*, int, unsigned char, 
 
 // USA: OpenGoldWindow_ov002_0215bf34
 // JPN: func_ov002_0215d060
-extern "C" ARM void OpenGoldWindow_ov002_0215bf34(char* menu) {
-    Struct_ov002_0215bf34* fieldMenu = ((Struct_ov002_0215bf34*)(menu));
-    SetNextTextWindow_ov002_0215be00(fieldMenu, Enum_ov002_0215bf34_41, 0x15, 0x15);
+extern "C" ARM void OpenGoldWindow_ov002_0215bf34(char* menuBytes) {
+    Struct_ov002_0215bf34* menu = ((Struct_ov002_0215bf34*)(menuBytes));
+    SetNextTextWindow_ov002_0215be00(menu, Enum_ov002_0215bf34_41, 0x15, 0x15);
 
     Struct_ov002_0215bf34_2* party = static_cast<Struct_ov002_0215bf34_2*>(GetParty_02010828(GameState::GetInstance()));
     MessageWindow_020465c0* messageWindow = ((MessageWindow_020465c0*)(GetMessageWindow_020421a0()));
@@ -58,18 +58,18 @@ extern "C" ARM void OpenGoldWindow_ov002_0215bf34(char* menu) {
     unsigned char* messageWindowBytes = ((unsigned char*)(messageWindow));
     SetMessageNumberAlignment_020465d8(messageWindowBytes, 0, 1);
     SetMessageNumberWidth_020465f0(messageWindowBytes, 0, 7);
-    memset(fieldMenu->pTextBuffer_1bd0_, 0, Enum_ov002_0215bf34_2400);
+    memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215bf34_2400);
 #if defined(jpn)
-    func_020474a8(messageWindow, 8, data_ov002_0216d908, fieldMenu->pTextBuffer_1bd0_);
+    func_020474a8(messageWindow, 8, data_ov002_0216d908, menu->pTextBuffer_1bd0_);
 #else
     int goldFormat = ((int)GetGameString((eGameString)(0x3f1)));
-    func_02046608(messageWindow, 8, goldFormat, ((int)(fieldMenu->pTextBuffer_1bd0_)), 0x100, 0, 0);
+    func_02046608(messageWindow, 8, goldFormat, ((int)(menu->pTextBuffer_1bd0_)), 0x100, 0, 0);
 #endif
-    OpenTextWindow_0205d304(&fieldMenu->windowManager_ec8_, fieldMenu->pTextBuffer_1bd0_, 0, 0, 0,
+    OpenTextWindow_0205d304(&menu->windowManager_ec8_, menu->pTextBuffer_1bd0_, 0, 0, 0,
 #if defined(jpn)
                  1, 0);
 #else
                  0, 0, 0);
 #endif
-    UpdateTextWindowManager_0205d0e0(&fieldMenu->windowManager_ec8_, 4);
+    UpdateTextWindowManager_0205d0e0(&menu->windowManager_ec8_, 4);
 }

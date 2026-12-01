@@ -2,8 +2,8 @@
 
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xC4];
-    unsigned char id_c4_;
-    char flags_c5_[0xE0 - 0xC5];
+    unsigned char unknown_c4_;
+    char unknown_c5_[0xE0 - 0xC5];
 };
 
 struct TextWindowManager_0205d81c {
@@ -22,7 +22,7 @@ extern "C" ARM struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWi
     if (windowManager->pTextWindows_9c_ == 0) return 0;
     for (i = 0; i < windowManager->textWindowCapacity_b3_; i++) {
         if (i == windowManager->unknown_b4_) break;
-        if (windowId == windowManager->pTextWindows_9c_[i].id_c4_) return &windowManager->pTextWindows_9c_[i];
+        if (windowId == windowManager->pTextWindows_9c_[i].unknown_c4_) return &windowManager->pTextWindows_9c_[i];
     }
     return 0;
 }

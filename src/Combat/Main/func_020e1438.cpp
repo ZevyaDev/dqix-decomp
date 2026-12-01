@@ -38,15 +38,15 @@ extern "C" ARM unsigned int FillCanvasRectDefinitions_020e1438(CanvasRectDefinit
     while (offsetY < height) {
         CanvasRectSize_020ee958* rectSize = 0;
         CanvasRectSize_020ee958* sizeEntry = data_020ee958;
-        unsigned int sizeIndex = 0;
+        unsigned int i = 0;
         unsigned int remainingHeight = height - offsetY;
 
-        while (sizeIndex < 12) {
+        while (i < 12) {
             if (sizeEntry->width_0_ == width && sizeEntry->height_1_ <= remainingHeight) {
                 rectSize = sizeEntry;
                 break;
             }
-            sizeIndex++;
+            i++;
             sizeEntry++;
         }
 

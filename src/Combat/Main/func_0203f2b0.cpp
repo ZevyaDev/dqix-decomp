@@ -5,7 +5,7 @@ struct NPCSpriteSlot_0203f008_2;
 struct NPCSpriteCache_02040468;
 extern "C" struct NPCSpriteSlot_0203f008_2* GetNPCSpriteSlot_02040468(struct NPCSpriteCache_02040468* spriteCache, int slotIndex);
 
-extern "C" void* GetNPCSpriteAnimation_0203f1c8(unsigned char* spriteData, unsigned int animationIndex);
+extern "C" void* func_0203f1c8(unsigned char* arg0, unsigned int arg1);
 
 struct Struct_0203f2b0 {
     char unknown_0_[0x10];
@@ -24,7 +24,7 @@ struct Struct_0203f2b0_4 {
     char unknown_6_[2];
     struct Struct_0203f2b0_3* pPieces_8_;
 };
-extern "C" struct Struct_0203f2b0_4* GetNPCSpriteTexture_0203f354(struct Struct_0203f2b0_2* spriteData, unsigned int textureIndex);
+extern "C" struct Struct_0203f2b0_4* func_0203f354(struct Struct_0203f2b0_2* arg0, unsigned int arg1);
 
 
 struct Struct_0203f2b0_5 {
@@ -48,11 +48,11 @@ extern "C" ARM void FlushNPCSpriteTexture_0203f2b0(struct Struct_0203f2b0_5* spr
     struct NPCSpriteSlot_0203f008_2* slot = GetNPCSpriteSlot_02040468(sprite->pSpriteCache_0_, slotIndex);
     if (slot == 0) return;
 
-    struct Struct_0203f2b0* animation = (struct Struct_0203f2b0*)GetNPCSpriteAnimation_0203f1c8((unsigned char*)slot + 0x10, sprite->animationIndex_30_);
+    struct Struct_0203f2b0* animation = (struct Struct_0203f2b0*)func_0203f1c8((unsigned char*)slot + 0x10, sprite->animationIndex_30_);
     if (animation == 0) return;
 
     unsigned int textureIndex = animation->pFrameTextureIndices_10_[sprite->currentFrameIndex_34_];
-    struct Struct_0203f2b0_4* texture = GetNPCSpriteTexture_0203f354((struct Struct_0203f2b0_2*)((char*)slot + 0x10), textureIndex);
+    struct Struct_0203f2b0_4* texture = func_0203f354((struct Struct_0203f2b0_2*)((char*)slot + 0x10), textureIndex);
     if (texture == 0 || texture->pPieces_8_ == 0) return;
 
     struct Struct_0203f2b0_3* piece = texture->pPieces_8_;

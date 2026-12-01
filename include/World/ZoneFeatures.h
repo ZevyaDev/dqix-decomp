@@ -224,13 +224,13 @@ public:
     unsigned short unknown_82_;
     Struct_0201dfcc* unknown_84_;
 
-    void AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator* allocator);
+    void func_0201e25c(int arg0, SafeAllocator* arg1);
     void func_0201e288(int arg0, SafeAllocator* arg1);
 
-    void RunFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize);
+    void func_0201e2b4(SafeAllocator* arg0, const void* arg1, unsigned int arg2);
     Struct_020146fc* GetBMDJPlacement_0201e2d8(int index);
 
-    void AppendBMDJPlacement_0201e304(const Struct_020146fc& placement);
+    void func_0201e304(const Struct_020146fc& arg0);
     void func_0201e3c4(const TileFeaturePlacementData& arg0);
 
     void func_0201e480(int arg0, SafeAllocator* arg1);

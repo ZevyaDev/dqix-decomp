@@ -27,7 +27,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void OpenGoldWindow_ov002_0215bf34(char *menu);
+extern "C" void OpenGoldWindow_ov002_0215bf34(char *menuBytes);
 extern "C" int GetResources_0200fb8c(int *gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);

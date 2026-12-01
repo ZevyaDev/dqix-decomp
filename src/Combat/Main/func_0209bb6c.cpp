@@ -39,12 +39,12 @@ extern "C" ARM int RunStartFieldEncounterSectionCommand_0209bb6c(struct Struct_0
     {
         int rangeStart = fromChapter * 100 + fromStep;
         int rangeEnd = toChapter * 100 + toStep;
-        int progress = data_02109bb0->storyChapter_8_ * 100 + data_02109bb0->storyStep_c_;
+        int chapterStep = data_02109bb0->storyChapter_8_ * 100 + data_02109bb0->storyStep_c_;
 
         if (fromChapter == 0 && fromStep == 0 && toChapter == 0 && toStep == 0) {
             data_02109bb0->isCollecting_14_ = 1;
             data_02109bb0->pGroups_0_->groupCount_c0_ = 0;
-        } else if (rangeStart <= progress && progress <= rangeEnd) {
+        } else if (rangeStart <= chapterStep && chapterStep <= rangeEnd) {
             data_02109bb0->isCollecting_14_ = 1;
             data_02109bb0->isSearching_10_ = 0;
             data_02109bb0->pGroups_0_->groupCount_c0_ = 0;

@@ -4,7 +4,7 @@ struct TextWindowManager_0205d81c;
 
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xc5];
-    unsigned char flags_c5_;
+    unsigned char unknown_c5_;
 };
 
 struct Struct_ov000_02176e3c {
@@ -42,15 +42,15 @@ extern "C" ARM void func_ov000_02176e3c(Struct_ov000_02176e3c* arg0, int arg1, i
         return;
     }
     int var1 = arg0->unknown_118_;
-    int var2 = (var0->flags_c5_ & 2) ? 1 : 0;
+    int var2 = (var0->unknown_c5_ & 2) ? 1 : 0;
     arg0->unknown_118_ = 1;
     if (var2) {
         arg0->unknown_118_ = 2;
     }
     if (arg5) {
-        var0->flags_c5_ |= 0x40;
+        var0->unknown_c5_ |= 0x40;
     } else {
-        var0->flags_c5_ &= ~0x40;
+        var0->unknown_c5_ &= ~0x40;
     }
     switch (arg2) {
     case 1:

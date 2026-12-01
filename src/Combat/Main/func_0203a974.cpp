@@ -17,30 +17,30 @@ struct Struct_0203a974_3 {
     int initialHeapState_a0_;
 };
 
-// USA: OpenSoundArchive_0203a974
-extern "C" ARM void OpenSoundArchive_0203a974(struct Struct_0203a974_3* manager, const char* path, void* heapBuffer, unsigned int heapSize, void* useStreams) {
-    void* heap;
-    if (heapSize <= 1) {
+// USA: func_0203a974
+extern "C" ARM void func_0203a974(struct Struct_0203a974_3* arg0, const char* arg1, void* arg2, unsigned int arg3, void* arg4) {
+    void* var0;
+    if (arg3 <= 1) {
         return;
     }
-    heap = manager->pHeap_0_;
-    if (heap == 0) {
+    var0 = arg0->pHeap_0_;
+    if (var0 == 0) {
         goto skip_both;
     }
-    if (heap == 0) {
+    if (var0 == 0) {
         goto skip_destroy;
     }
-    func_020bd984((struct Struct_0203a950*)heap);
+    func_020bd984((struct Struct_0203a950*)var0);
 skip_destroy:
-    ResetSoundManager_0203a914(manager);
+    ResetSoundManager_0203a914(arg0);
 skip_both:
-    manager->pHeap_0_ = func_020bd914(heapBuffer, heapSize);
-    func_020bd110((struct Struct_0203a974*)((char*)manager + 4), path, (int)manager->pHeap_0_, 0);
-    if (func_020be6c4(manager->pHeap_0_) == 0) {
+    arg0->pHeap_0_ = func_020bd914(arg2, arg3);
+    func_020bd110((struct Struct_0203a974*)((char*)arg0 + 4), arg1, (int)arg0->pHeap_0_, 0);
+    if (func_020be6c4(arg0->pHeap_0_) == 0) {
         return;
     }
-    if (useStreams != 0) {
-        func_020be9e8(0, manager->pHeap_0_);
+    if (arg4 != 0) {
+        func_020be9e8(0, arg0->pHeap_0_);
     }
-    manager->initialHeapState_a0_ = func_020bdac0((struct Struct_0203a974_2*)manager->pHeap_0_);
+    arg0->initialHeapState_a0_ = func_020bdac0((struct Struct_0203a974_2*)arg0->pHeap_0_);
 }

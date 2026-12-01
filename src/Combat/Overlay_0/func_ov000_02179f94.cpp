@@ -4,13 +4,13 @@
 
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xAA];
-    short height_aa_;
+    short unknown_aa_;
     short tileX_ac_;
     short tileY_ae_;
     char unknown_b0_[0xC2 - 0xB0];
     short palette_c2_;
-    unsigned char id_c4_;
-    char flags_c5_[0xE0 - 0xC5];
+    unsigned char unknown_c4_;
+    char unknown_c5_[0xE0 - 0xC5];
 };
 
 struct TextWindowManager_0205d81c {
@@ -48,7 +48,7 @@ extern "C" void OpenTextWindow_0205d304(struct TextWindowManager_0205d81c* windo
 extern "C" void OpenTextWindow_0205d304(struct TextWindowManager_0205d81c* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-static inline short inline_ov000_02179f94(const struct TextWindow_0205d0e0* arg0) { return arg0->height_aa_; }
+static inline short inline_ov000_02179f94(const struct TextWindow_0205d0e0* arg0) { return arg0->unknown_aa_; }
 static inline short inline_ov000_02179f94_2(const struct TextWindow_0205d0e0* arg0) { return arg0->tileX_ac_; }
 static inline short inline_ov000_02179f94_3(const struct TextWindow_0205d0e0* arg0) { return arg0->tileY_ae_; }
 

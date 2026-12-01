@@ -14,7 +14,7 @@
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xa8];
     short width_a8_;
-    char height_aa_[0xac - 0xaa];
+    char unknown_aa_[0xac - 0xaa];
     short tileX_ac_;
     short tileY_ae_;
 };

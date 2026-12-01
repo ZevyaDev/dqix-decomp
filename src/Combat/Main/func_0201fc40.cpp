@@ -9,7 +9,7 @@ struct Struct_0201fc40 {
     unsigned char unknown_3_;
     unsigned short showTime_4_;
     unsigned short unknown_6_;
-    long long unknown_8_;
+    long long showStartTimestamp_8_;
 };
 
 // USA: ShowPartyMemberPanelForTime_0201fc40
@@ -18,11 +18,11 @@ extern "C" ARM void ShowPartyMemberPanelForTime_0201fc40(struct Struct_0201fc40*
     if (panel->slideState_0_ == 1 || panel->slideState_0_ == 4) {
         panel->requestedState_1_ = 3;
         panel->showTime_4_ = showTime;
-        panel->unknown_8_ = GetCurrentTimestamp();
+        panel->showStartTimestamp_8_ = GetCurrentTimestamp();
         return;
     }
     if (panel->slideState_0_ == 3 || panel->slideState_0_ == 2) {
         panel->showTime_4_ = showTime;
-        panel->unknown_8_ = GetCurrentTimestamp();
+        panel->showStartTimestamp_8_ = GetCurrentTimestamp();
     }
 }

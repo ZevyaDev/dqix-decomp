@@ -104,7 +104,7 @@ extern "C" void UnpackCollisionTriangle_02031188(Struct_020312bc* triangle, shor
 extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
-extern "C" int FindHighestFloorTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
+extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int func_020315b8(Struct_020312bc* arg0, int arg1, Vector3fix* arg2, fix32_t arg3, Vector3fix* arg4, Vector3i* arg5);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
 extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
@@ -146,7 +146,7 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
     var9.y -= 0xa000;
 
     if (!(arg3->GetFlags() & 0x100)) {
-        int var14 = FindHighestFloorTriangleHit_020312bc(var0, arg2, &var8, &var9, &var10);
+        int var14 = FindHighestGroundTriangleHit_020312bc(var0, arg2, &var8, &var9, &var10);
         if (var14 != -1) {
             var10.y += 0x199;
             Vector3fix_Add(&var10, &arg0->origin_908_, &var10);
@@ -203,7 +203,7 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
                         var25.x += var22;
                         var24.z += var23;
                         Vector3i var26;
-                        if (FindHighestFloorTriangleHit_020312bc(var0, arg2, &var24, &var25, &var26) != -1) {
+                        if (FindHighestGroundTriangleHit_020312bc(var0, arg2, &var24, &var25, &var26) != -1) {
                             var26.y += 0x199;
                             Vector3fix_Add(&var26, &arg0->origin_908_, &var26);
                             if (*arg7 > var26.y && *arg7 - var26.y < var4) {

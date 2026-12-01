@@ -14,7 +14,7 @@ struct TextWindowManager_0205d81c;
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xa8];
     short width_a8_;
-    short height_aa_;
+    short unknown_aa_;
     short tileX_ac_;
     short tileY_ae_;
 };
@@ -44,7 +44,7 @@ static inline void inline_ov002_02160fb4(struct TextWindow_0205d0e0 *arg0, short
 }
 static inline void inline_ov002_02160fb4_2(struct TextWindow_0205d0e0 *arg0, short arg1, short arg2) {
     arg0->width_a8_ = arg1;
-    arg0->height_aa_ = arg2;
+    arg0->unknown_aa_ = arg2;
 }
 
 // USA: func_ov002_02160fb4

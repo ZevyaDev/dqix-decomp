@@ -39,7 +39,7 @@ extern struct Struct_02109bb0 data_02109bb0;
 extern int data_020f16c0;
 
 // USA: RunFieldEncounterScript_0209bc98
-extern "C" ARM void RunFieldEncounterScript_0209bc98(void* groups, struct Struct_02013fb4* fileData, int fileSize, int arg3, int zoneId, int storyChapter, int storyStep) {
+extern "C" ARM void RunFieldEncounterScript_0209bc98(void* groups, struct Struct_02013fb4* fileData, int fileSize, int monsterAllocator, int zoneId, int storyChapter, int storyStep) {
     if (fileData != 0) {
         struct Struct_0209bc98 context;
         data_02109bb0.pContext_0_ = &context;

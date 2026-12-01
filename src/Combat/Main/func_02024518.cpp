@@ -72,7 +72,7 @@ extern "C" void func_02027974(void *arg0, const unsigned char* arg1, int arg2);
 extern "C" void func_0203b8bc(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
                               unsigned short arg8);
 extern "C" void FillBGScreenBuffer_0203b718(void *bgVRAMManager, int screen, int bg, int fillByte);
-extern "C" Struct_02024518_3 *GetMinimapImage_02027878(Struct_02024518_2 *subScreenDisplay, int index);
+extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3 *image, int x, int y);
 extern "C" void func_0202441c(Struct_0202441c *arg0);
 extern "C" int func_020243b8(void *arg0, int arg1);
@@ -176,7 +176,7 @@ extern "C" ARM void func_02024518(Struct_02024518_4 *arg0) {
         arg0->unknown_55c_ = 0;
         FillBGScreenBuffer_0203b718(var4, 1, 0, arg0->unknown_74_);
         for (int var30 = 0; var30 < arg0->unknown_30_; var30++) {
-            Struct_02024518_3 *var31 = GetMinimapImage_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var30].unknown_4_);
+            Struct_02024518_3 *var31 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var30].unknown_4_);
             if (var31) {
                 DrawBGImage_0203bcb8((BGImage_02020fc4_3*)((char*)var31 + 8),
                                     arg0->unknown_18_ + arg0->unknown_2c_[var30].unknown_8_ - var16 + 32,
