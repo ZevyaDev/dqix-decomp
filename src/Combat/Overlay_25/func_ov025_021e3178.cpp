@@ -84,7 +84,7 @@ struct Struct_ov025_021e3178_4 {
 extern int data_ov025_021ef988;
 extern int data_ov025_021eef40[];
 
-extern "C" void func_ov025_021eb044(void* arg0, ...);
+extern "C" void SetBACTSkipLabel_ov025_021eb044(void* state, ...);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, unsigned char flagIndex);
 extern "C" void GetPartyMemberCommand_ov000_02162c14(void* battleScene, int memberIndex, struct Struct_ov025_021e3178_3* command);
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -98,7 +98,7 @@ extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int lis
 extern "C" int func_020850d0(unsigned char* arg0);
 extern "C" void __clear(void* arg0, int arg1);
 
-#define NOTIFY() func_ov025_021eb044(*(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e3178_12), arg0->unknown_8_)
+#define NOTIFY() SetBACTSkipLabel_ov025_021eb044(*(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e3178_12), arg0->unknown_8_)
 
 // USA: func_ov025_021e3178
 extern "C" ARM int func_ov025_021e3178(struct Struct_ov025_021e3178_6* arg0, struct Struct_ov025_021e3178_9* arg1) {
@@ -414,7 +414,7 @@ extern "C" ARM int func_ov025_021e3178(struct Struct_ov025_021e3178_6* arg0, str
     }
     default:
     case 0:
-        func_ov025_021eb044(*(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e3178_12));
+        SetBACTSkipLabel_ov025_021eb044(*(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e3178_12));
         break;
     }
     return 1;
