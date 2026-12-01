@@ -82,13 +82,13 @@ extern "C" unsigned int _ZNK9GameState12GetTickCountEv(GameState* arg0);
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 extern "C" int func_ov005_021585fc(Struct_ov005_0215c058_4* arg0, int arg1);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_0215c058_4* equipMenuUI);
-extern "C" void func_ov005_021536e0(Struct_ov005_0215c058_3* arg0);
+extern "C" void InitSelectionFrame_ov005_021536e0(Struct_ov005_0215c058_3* frame);
 extern "C" void func_ov005_021553b4(Struct_ov005_0215c058_4* arg0, int arg1, int* arg2, int* arg3);
-extern "C" void func_ov005_02154d18(Struct_ov005_0215c058_3* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d34(Struct_ov005_0215c058_3* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d50(Struct_ov005_0215c058_3* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d7c(Struct_ov005_0215c058_3* arg0, int arg1, int arg2);
-extern "C" void func_ov005_021537bc(Struct_ov005_0215c058_3* arg0, int arg1, unsigned short arg2);
+extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(Struct_ov005_0215c058_3* frame, int x, int y);
+extern "C" void SetSelectionFramePosition_ov005_02154d34(Struct_ov005_0215c058_3* frame, int x, int y);
+extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(Struct_ov005_0215c058_3* frame, int width, int height);
+extern "C" void SetSelectionFrameSize_ov005_02154d7c(Struct_ov005_0215c058_3* frame, int width, int height);
+extern "C" void DrawSelectionFrame_ov005_021537bc(Struct_ov005_0215c058_3* frame, int cornerKind, unsigned short tint);
 struct MenuCursor_0205bb84;
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -177,7 +177,7 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
             Struct_ov005_0215c058_3 var12;
             int var13;
             int var14;
-            func_ov005_021536e0(&var12);
+            InitSelectionFrame_ov005_021536e0(&var12);
 #if defined(jpn)
             var12.unknown_0_ = (char*)arg0 + 0x27b8;
 #else
@@ -191,12 +191,12 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
             func_ov005_021553b4(arg0, arg0->unknown_3de0_ % 16 + 8, &var13, &var14);
             int var15 = var13 << 12;
             int var16 = var14 << 12;
-            func_ov005_02154d18(&var12, var15, var16);
-            func_ov005_02154d34(&var12, var15, var16);
-            func_ov005_02154d50(&var12, 0x18000, 0x18000);
-            func_ov005_02154d7c(&var12, 0x18000, 0x18000);
+            SetSelectionFrameTargetPosition_ov005_02154d18(&var12, var15, var16);
+            SetSelectionFramePosition_ov005_02154d34(&var12, var15, var16);
+            SetSelectionFrameTargetSize_ov005_02154d50(&var12, 0x18000, 0x18000);
+            SetSelectionFrameSize_ov005_02154d7c(&var12, 0x18000, 0x18000);
             var12.unknown_38_ = 0x4800;
-            func_ov005_021537bc(&var12, 0, 0x7fff);
+            DrawSelectionFrame_ov005_021537bc(&var12, 0, 0x7fff);
         }
 
         int var17 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_) + 8;

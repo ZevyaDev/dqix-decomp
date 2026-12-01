@@ -22,10 +22,10 @@ struct ItemTable_0201099c_10;
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" int GetEquipRestrictions_020dd4c4(char memberIndex, void* item);
-extern "C" void func_ov005_02154d18(void* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d34(void* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d50(void* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d7c(void* arg0, int arg1, int arg2);
+extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(void* frame, int x, int y);
+extern "C" void SetSelectionFramePosition_ov005_02154d34(void* frame, int x, int y);
+extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(void* frame, int width, int height);
+extern "C" void SetSelectionFrameSize_ov005_02154d7c(void* frame, int width, int height);
 
 #define G3_MTX_PUSH  (*(volatile int*)0x04000444)
 #define G3_MTX_POP   (*(volatile int*)0x04000448)
@@ -209,10 +209,10 @@ extern "C" ARM void func_ov005_02159c88(Struct_ov005_02159c88_4* arg0) {
         ((SPRSprite*)((SPRSprite_02015ef4_2*)&arg0->unknown_3cf0_))->DrawAnimatedNoRotation(1);
         G3_MTX_POP = 1;
         Struct_ov005_02159c88 var35 = arg0->unknown_3cf0_.unknown_1c_;
-        func_ov005_02154d18(&arg0->unknown_1a34_, var35.unknown_0_, var35.unknown_4_);
-        func_ov005_02154d34(&arg0->unknown_1a34_, var35.unknown_0_, var35.unknown_4_);
-        func_ov005_02154d50(&arg0->unknown_1a34_, 0x18000, 0x18000);
-        func_ov005_02154d7c(&arg0->unknown_1a34_, 0x18000, 0x18000);
+        SetSelectionFrameTargetPosition_ov005_02154d18(&arg0->unknown_1a34_, var35.unknown_0_, var35.unknown_4_);
+        SetSelectionFramePosition_ov005_02154d34(&arg0->unknown_1a34_, var35.unknown_0_, var35.unknown_4_);
+        SetSelectionFrameTargetSize_ov005_02154d50(&arg0->unknown_1a34_, 0x18000, 0x18000);
+        SetSelectionFrameSize_ov005_02154d7c(&arg0->unknown_1a34_, 0x18000, 0x18000);
         if (arg0->unknown_3d78_ < 8 && arg0->unknown_3dab_ == 0) {
             Struct_ov005_02159c88 var36 = arg0->unknown_3cf0_.unknown_1c_;
             G3_MTX_PUSH = 0;

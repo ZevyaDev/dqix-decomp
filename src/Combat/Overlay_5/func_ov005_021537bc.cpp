@@ -11,55 +11,55 @@ struct Struct_02075db0;
 extern "C" int func_02075db0(Struct_02075db0* arg0, int arg1, int arg2);
 
 struct Struct_ov005_021537bc {
-    unsigned char* unknown_0_;
-    unsigned int unknown_4_;
+    unsigned char* pCorners_0_;
+    unsigned int cornerSize_4_;
     unsigned char unknown_8_[0x28 - 8];
-    unsigned int unknown_28_;
-    unsigned int unknown_2c_;
-    unsigned int unknown_30_;
-    unsigned int unknown_34_;
-    int unknown_38_;
+    unsigned int x_28_;
+    unsigned int y_2c_;
+    unsigned int width_30_;
+    unsigned int height_34_;
+    int depth_38_;
 };
 
-// USA: func_ov005_021537bc
-extern "C" ARM void func_ov005_021537bc(void* arg0, int arg1, unsigned short arg2) {
-    Struct_ov005_021537bc* var0 = (Struct_ov005_021537bc*)arg0;
-    if (var0->unknown_0_ == 0) return;
-    unsigned int var1 = var0->unknown_28_;
-    unsigned int var2 = var0->unknown_2c_;
-    int var3 = (int)(var1 & ~0xfffU);
-    int var4 = (int)(var2 & ~0xfffU);
-    int var5 = (int)((var1 + var0->unknown_30_ - var0->unknown_4_) & ~0xfffU);
-    int var6 = (int)((var2 + var0->unknown_34_ - var0->unknown_4_) & ~0xfffU);
-    int var7[4][2] = {
-        { var3, var4 },
-        { var5, var4 },
-        { var3, var6 },
-        { var5, var6 }
+// USA: DrawSelectionFrame_ov005_021537bc
+extern "C" ARM void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKind, unsigned short tint) {
+    Struct_ov005_021537bc* selectionFrame = (Struct_ov005_021537bc*)frame;
+    if (selectionFrame->pCorners_0_ == 0) return;
+    unsigned int x = selectionFrame->x_28_;
+    unsigned int y = selectionFrame->y_2c_;
+    int left = (int)(x & ~0xfffU);
+    int top = (int)(y & ~0xfffU);
+    int right = (int)((x + selectionFrame->width_30_ - selectionFrame->cornerSize_4_) & ~0xfffU);
+    int bottom = (int)((y + selectionFrame->height_34_ - selectionFrame->cornerSize_4_) & ~0xfffU);
+    int cornerPositions[4][2] = {
+        { left, top },
+        { right, top },
+        { left, bottom },
+        { right, bottom }
     };
-    for (int var8 = 0; var8 < 4; ++var8) {
-        int var9 = var7[var8][0];
-        int var10 = var7[var8][1];
-        switch (arg1) {
+    for (int i = 0; i < 4; ++i) {
+        int cornerX = cornerPositions[i][0];
+        int cornerY = cornerPositions[i][1];
+        switch (cornerKind) {
         case 0: {
             GXFIFO_MATRIX_PUSH = 0;
-            int var11 = var0->unknown_38_;
-            GXFIFO_MATRIX_TRANSLATE = var9;
-            GXFIFO_MATRIX_TRANSLATE = var10;
-            GXFIFO_MATRIX_TRANSLATE = var11;
-            *(unsigned short*)(var0->unknown_0_ + var8 * 0x88 + 0x80) = arg2;
-            ((SPRSprite*)(var0->unknown_0_ + var8 * 0x88))->DrawTextureScaleTranslate(0, 1);
+            int depth = selectionFrame->depth_38_;
+            GXFIFO_MATRIX_TRANSLATE = cornerX;
+            GXFIFO_MATRIX_TRANSLATE = cornerY;
+            GXFIFO_MATRIX_TRANSLATE = depth;
+            *(unsigned short*)(selectionFrame->pCorners_0_ + i * 0x88 + 0x80) = tint;
+            ((SPRSprite*)(selectionFrame->pCorners_0_ + i * 0x88))->DrawTextureScaleTranslate(0, 1);
             GXFIFO_MATRIX_POP = 1;
             break;
         }
         case 1:
-            func_02075db0((Struct_02075db0*)(var0->unknown_0_ + var8 * 0x70),
-                var9 >> 12, var10 >> 12);
+            func_02075db0((Struct_02075db0*)(selectionFrame->pCorners_0_ + i * 0x70),
+                cornerX >> 12, cornerY >> 12);
             break;
         case 2: {
-            unsigned char* var12 = var0->unknown_0_ + var8 * 0x28;
-            *(int*)(var12 + 0x14) = var9;
-            *(int*)(var12 + 0x18) = var10;
+            unsigned char* corner = selectionFrame->pCorners_0_ + i * 0x28;
+            *(int*)(corner + 0x14) = cornerX;
+            *(int*)(corner + 0x18) = cornerY;
             break;
         }
         }

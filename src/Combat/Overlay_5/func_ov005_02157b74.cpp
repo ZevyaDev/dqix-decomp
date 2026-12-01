@@ -123,8 +123,8 @@ extern "C" void RemoveEquipmentFromBag_0207c484(char* bag, short itemId, int cou
 struct Struct_0207cb38;
 extern "C" void func_0207cb38(Struct_0207cb38*, int, int, int, char);
 extern "C" void func_ov023_021e4e1c(void* arg0, int arg1, short arg2, int arg3);
-extern "C" void func_ov005_02154d18(void* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d50(void* arg0, int arg1, int arg2);
+extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(void* frame, int x, int y);
+extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(void* frame, int width, int height);
 
 extern signed char data_ov005_0215cd40[];
 extern unsigned char data_ov005_0215cd38[];
@@ -334,8 +334,8 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     arg0->unknown_3da8_ = 0;
     arg0->unknown_3dac_ = arg0->unknown_3dbc_;
     arg0->unknown_3dbb_ = arg0->unknown_3dbc_;
-    func_ov005_02154d18(arg0->unknown_1a34_, 0x85000, 0x17000);
-    func_ov005_02154d50(arg0->unknown_1a34_, 0x76000, 0x16000);
+    SetSelectionFrameTargetPosition_ov005_02154d18(arg0->unknown_1a34_, 0x85000, 0x17000);
+    SetSelectionFrameTargetSize_ov005_02154d50(arg0->unknown_1a34_, 0x76000, 0x16000);
     FillEquipMenuItemGrid_ov005_021555c0(arg0);
     for (int var25 = 8; var25 < 0x18; var25++) {
         if (var17 == arg0->unknown_2d90_[var25].unknown_0_ && arg0->unknown_2d90_[var25].unknown_2_ == 1) {
