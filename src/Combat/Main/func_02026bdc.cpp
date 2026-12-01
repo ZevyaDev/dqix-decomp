@@ -9,8 +9,8 @@
 
 extern "C" void *GetZone3D_02012fe4(void);
 struct Struct_02053f4c;
-extern "C" void func_02053f4c(Struct_020236dc_2*, int, int);
-extern "C" void func_02053f6c(void *, unsigned char);
+extern "C" void SetPartyMemberMinimapMarkerPosition_02053f4c(Struct_020236dc_2*, int, int);
+extern "C" void SetPartyMemberMinimapZoneGroupNumber_02053f6c(void *, unsigned char);
 extern "C" int func_0201b5d8(int);
 
 struct Struct_02021f88 {
@@ -88,8 +88,8 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
                             var3->unknown_18c_ &= ~0x10;
                         } else {
                             var3->unknown_18c_ |= 0x10;
-                            func_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
-                            func_02053f6c(var3, var5->unknown_1_);
+                            SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
+                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->unknown_1_);
                         }
                         var6 = 1;
                     }
@@ -115,8 +115,8 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
                             var3->unknown_18c_ &= ~0x10;
                         } else {
                             var3->unknown_18c_ |= 0x10;
-                            func_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
-                            func_02053f6c(var3, var5->unknown_1_);
+                            SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
+                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->unknown_1_);
                         }
                         var6 = 1;
                     }

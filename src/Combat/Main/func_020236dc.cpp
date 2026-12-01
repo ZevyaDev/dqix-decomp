@@ -55,8 +55,8 @@ extern "C" void* func_0205ec34();
 extern "C" void* func_020d6c00();
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
-extern "C" void func_02053f58(Struct_020236dc_7*, int*, int*);
-extern "C" unsigned char func_02053f74(void*);
+extern "C" void GetPartyMemberMinimapMarkerPosition_02053f58(Struct_020236dc_7*, int*, int*);
+extern "C" unsigned char GetPartyMemberMinimapZoneGroupNumber_02053f74(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int GetFollowLineIndex_02039874(void*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
@@ -105,8 +105,8 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
         var13->unknown_11_ = var9->unknown_1b2_ && !func_02046708(var5, 0x80000) ? 1 : 0;
         var13->unknown_12_ = var2 ? var2->obj3D_.GetField06() == var9->obj3D_.GetField06() : 0;
         if (var9->unknown_18c_ & 0x10) {
-            func_02053f58((Struct_020236dc_7*)var9, &var13->unknown_0_.x, &var13->unknown_0_.z);
-            var13->unknown_10_ = func_02053f74(var9);
+            GetPartyMemberMinimapMarkerPosition_02053f58((Struct_020236dc_7*)var9, &var13->unknown_0_.x, &var13->unknown_0_.z);
+            var13->unknown_10_ = GetPartyMemberMinimapZoneGroupNumber_02053f74(var9);
             var13->unknown_f_ = arg1[var13->unknown_10_];
             ++arg1[var13->unknown_10_];
             if (var8 == GetProtagonistObjectIndex_020100a8(var0)) {
