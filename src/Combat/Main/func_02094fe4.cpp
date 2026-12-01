@@ -44,7 +44,7 @@ struct Struct_02094d88 {
 };
 extern "C" void AddQuestRecord_020958fc(struct Struct_02109418* questManager, struct Struct_02094d88* record);
 
-struct Struct_02109404_2 { unsigned char unknown_0_[0xc]; SafeAllocator* unknown_c_; };
+struct Struct_02109404_2 { unsigned char unknown_0_[0xc]; SafeAllocator* pAllocator_c_; };
 extern Struct_02109404_2 data_02109404;
 extern Struct_02109418 data_02109418;
 
@@ -65,7 +65,7 @@ extern "C" ARM int func_02094fe4(struct Struct_0201c1c8* arg0, int arg1) {
         }
     }
 
-    struct Struct_02094d88* var9 = (struct Struct_02094d88*)data_02109404.unknown_c_->Allocate(0x10);
+    struct Struct_02094d88* var9 = (struct Struct_02094d88*)data_02109404.pAllocator_c_->Allocate(0x10);
     var9->unknown_0_ = var1;
     var9->unknown_2_0_ = var0;
     var9->unknown_4_0_ = var2;
@@ -86,7 +86,7 @@ extern "C" ARM int func_02094fe4(struct Struct_0201c1c8* arg0, int arg1) {
     var9->pNext_c_ = 0;
 
     int var14 = 0;
-    func_0205ec70(data_02109404.unknown_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
+    func_0205ec70(data_02109404.pAllocator_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
 
     AddQuestRecord_020958fc(&data_02109418, var9);
     return 1;

@@ -56,7 +56,7 @@ extern "C" void func_020d9ae8(Struct_02061c04_7 *arg0, int arg1);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2 *queue, QueueNode_0201bdac *node);
-extern "C" void func_0206e164(void *arg0, int arg1, int arg2);
+extern "C" void SetQuestState_0206e164(void *flagManager, int questId, int state);
 struct QuestManager_0205faf4_7;
 extern "C" void *FindAcceptedQuest_02096134(QuestManager_0205faf4_7 *questManager, int questId);
 extern "C" void func_0206eb64(unsigned char *arg0, int arg1, int arg2);
@@ -482,7 +482,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
         return 1;
     case 0x81:
-        func_0206e164(flagManager, action->unknown_2_, 1);
+        SetQuestState_0206e164(flagManager, action->unknown_2_, 1);
         return 1;
     case 0x82: {
         void *var49 = func_0202ae18();
