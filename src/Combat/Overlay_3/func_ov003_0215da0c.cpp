@@ -28,7 +28,7 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov003_0215cab0(void* arg0, int arg1);
+extern "C" void StartInnMessage_ov003_0215cab0(void* inn, int text);
 
 struct Struct_ov003_0215da0c {
     char unknown_0_[0x64];
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov003_0215da0c(struct Struct_ov003_0215da0c* arg0) {
                 var6 = 0x73;
             }
         }
-        func_ov003_0215cab0(arg0, ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(var6)));
+        StartInnMessage_ov003_0215cab0(arg0, ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(var6)));
         arg0->unknown_3b8_++;
     }
     if (var3 == 1 && *(int*)(var0 + Enum_ov003_0215da0c_2456) == 0) {

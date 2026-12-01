@@ -77,7 +77,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(int *wireless);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" void func_ov003_0215cab0(char *arg0, void *arg1);
+extern "C" void StartInnMessage_ov003_0215cab0(char *inn, void *text);
 extern "C" void func_ov003_0215ddc0(char *arg0);
 extern "C" void func_ov003_0215df1c(void *arg0);
 extern "C" void func_ov003_0215dd3c(char *arg0);
@@ -91,7 +91,7 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 extern "C" void DisableTouchMenuCursor_0205cf10(void *windowManager);
 extern "C" void DisableKeyMenuCursor_0205cf1c(TextWindowManager_0205cf1c *);
-extern "C" int func_ov003_0215dcb8(char *arg0);
+extern "C" int IsInnMenuConfirmPressed_ov003_0215dcb8(char *inn);
 extern "C" ARM int func_ov003_0215dd00(char *arg0);
 
 extern int gSoundEffectManager_02108760;
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
             AppendText_02042058(var7, ((StringList*)(&arg0->unknown_64_))->GetString((short)var10));
         }
 
-        func_ov003_0215cab0((char *) arg0, var7);
+        StartInnMessage_ov003_0215cab0((char *) arg0, var7);
         arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
     }
 
@@ -193,7 +193,7 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
     if (var4 == 4) {
         arg0->unknown_3c2_ = 1;
         arg0->unknown_3c1_ = GetCursorIndex_0205d794((Struct_0205c570 *) arg0->unknown_98_);
-        if (func_ov003_0215dcb8((char *) arg0) != 0) {
+        if (IsInnMenuConfirmPressed_ov003_0215dcb8((char *) arg0) != 0) {
             arg0->unknown_3c2_ = 0;
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_98_, 0);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);

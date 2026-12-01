@@ -8,19 +8,19 @@ struct Struct_ov003_0215cab0 {
 #else
     char unknown1_0_[0x3ee];
 #endif
-    unsigned char unknown_3ee_;
-    unsigned char unknown_3ef_;
+    unsigned char textSoundType_3ee_;
+    unsigned char hasTextSound_3ef_;
 };
 
-// USA: func_ov003_0215cab0
-extern "C" ARM void func_ov003_0215cab0(Struct_ov003_0215cab0* arg0, const char* arg1) {
-    if (arg1 == 0) return;
-    MessageWindow_02021b84* var0 = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
+// USA: StartInnMessage_ov003_0215cab0
+extern "C" ARM void StartInnMessage_ov003_0215cab0(Struct_ov003_0215cab0* inn, const char* text) {
+    if (text == 0) return;
+    MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
 #if defined(jpn)
-    StartMessage_0204500c(var0, arg1, 0);
+    StartMessage_0204500c(messageWindow, text, 0);
 #else
-    StartMessage_0204500c(var0, arg1, 0, 0xe3);
+    StartMessage_0204500c(messageWindow, text, 0, 0xe3);
 #endif
-    var0->hasTextSound_19b2_ = arg0->unknown_3ef_;
-    var0->textSoundType_99c_ = arg0->unknown_3ee_;
+    messageWindow->hasTextSound_19b2_ = inn->hasTextSound_3ef_;
+    messageWindow->textSoundType_99c_ = inn->textSoundType_3ee_;
 }

@@ -12,29 +12,29 @@ extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwn
 
 struct Struct_ov003_0215e1ec {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
 
 struct Struct_ov003_0215e1ec_2 {
     char unknown_0_[Enum_ov003_0215e1ec_963];
-    unsigned char unknown_3c3_;
-    unsigned char unknown_3c4_[4];
+    unsigned char guestCount_3c3_;
+    unsigned char guests_3c4_[4];
 };
 
-// USA: func_ov003_0215e1ec
-extern "C" ARM void func_ov003_0215e1ec(struct Struct_ov003_0215e1ec_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char var1[4];
-    __clear(var1, 4);
-    int var2 = GetOwnPartyOrder_02011494((char*)var0, var1);
-    arg0->unknown_3c3_ = 0;
-    for (int var3 = 0; var3 < var2; var3++) {
-        GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, var1[var3]);
-        if (var4 != NULL) {
-            struct Struct_ov003_0215e1ec* var5 = *(struct Struct_ov003_0215e1ec**)((char*)var4 + 0x130);
-            int var6 = var5->unknown_4_;
-            if (var6 > 0) {
-                arg0->unknown_3c4_[arg0->unknown_3c3_++] = var1[var3];
+// USA: CollectInnGuests_ov003_0215e1ec
+extern "C" ARM void CollectInnGuests_ov003_0215e1ec(struct Struct_ov003_0215e1ec_2* inn) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char partyOrder[4];
+    __clear(partyOrder, 4);
+    int orderCount = GetOwnPartyOrder_02011494((char*)gameState, partyOrder);
+    inn->guestCount_3c3_ = 0;
+    for (int i = 0; i < orderCount; i++) {
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[i]);
+        if (member != NULL) {
+            struct Struct_ov003_0215e1ec* status = *(struct Struct_ov003_0215e1ec**)((char*)member + 0x130);
+            int currHP = status->currHP_4_;
+            if (currHP > 0) {
+                inn->guests_3c4_[inn->guestCount_3c3_++] = partyOrder[i];
             }
         }
     }

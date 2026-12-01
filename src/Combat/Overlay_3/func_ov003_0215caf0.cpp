@@ -26,8 +26,8 @@ extern "C" char *strcpy(char *arg0, const char *arg1);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int ParseDecimal_02005a94();
-extern "C" void func_ov003_0215e1ec(char *arg0);
-extern "C" void func_ov003_0215ca90(void *arg0, int arg1);
+extern "C" void CollectInnGuests_ov003_0215e1ec(char *inn);
+extern "C" void SetInnPricePerGuest_ov003_0215ca90(void *inn, int pricePerGuest);
 extern "C" void ColorEffect_ConfigureAlphaBlend(int reg, int a, int b, int c, int d);
 extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8 *window, SafeAllocator *allocator,
                                                                            int characterData, unsigned int screenDataSize);
@@ -259,16 +259,16 @@ extern "C" ARM void func_ov003_0215caf0(char *arg0) {
     }
 
     if (var1 == 2) {
-        func_ov003_0215e1ec(arg0);
+        CollectInnGuests_ov003_0215e1ec(arg0);
         if (U8(0x3f0) != 0) {
-            func_ov003_0215ca90(arg0, 3);
+            SetInnPricePerGuest_ov003_0215ca90(arg0, 3);
         } else {
             int var36 = ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 0x64)))->GetString(0x2710));
             int var37 = 1;
             if (var36 != 0) {
                 var37 = ParseDecimal_02005a94();
             }
-            func_ov003_0215ca90(arg0, var37);
+            SetInnPricePerGuest_ov003_0215ca90(arg0, var37);
             if (var37 == 0) {
                 U8(0x3f2) = 1;
             }
