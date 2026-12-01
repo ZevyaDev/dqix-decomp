@@ -19,9 +19,9 @@ extern "C" char* GetZone3D_02012fe4(void);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" int func_0201b5b0(int arg0);
-extern "C" void func_0209bc98(
-    void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3,
-    int arg4, int arg5, int arg6);
+extern "C" void RunFieldEncounterScript_0209bc98(
+    void* groups, struct Struct_02013fb4* fileData, int fileSize, int arg3,
+    int zoneId, int storyChapter, int storyStep);
 
 extern const char data_ov017_021d7b71;
 
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021b4f48(struct Struct_ov017_021b4f48_2* arg0) {
                 int var9 = var2->GetActiveGrottoEnviron();
                 var5 = var8 + (var9 * 100 + 0x9c40);
             }
-            func_0209bc98(
+            RunFieldEncounterScript_0209bc98(
                 (char*)arg0->unknown_8_ + Enum_ov017_021b4f48_96, (struct Struct_02013fb4*)var4, var3,
                 arg0->unknown_8_->unknown_10_, var5, var6, var7);
         }

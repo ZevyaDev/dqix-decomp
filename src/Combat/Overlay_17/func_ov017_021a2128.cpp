@@ -62,7 +62,7 @@ extern "C" void InitFieldMonster_02076a8c(void*);
 extern "C" Struct_02072adc* FindMonsterModelTemplate_ov017_021a2738(void*, int);
 extern "C" void func_02072adc(Struct_02072adc*, Struct_02072adc*);
 struct Struct_ov017_021a2128_2 { short unknown_0_; short unknown_2_; };
-extern "C" Struct_ov017_021a2128_2* func_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
+extern "C" Struct_ov017_021a2128_2* FindFieldEncounterMonster_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
 extern "C" int GetGroundHeight_02018fbc(void*, Vector3fix*);
 extern "C" int FindNodeGraphNodeIndex_020283fc(NodeGraph_020283fc*, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov017_021a2128(Struct_ov017_021a2128* arg0, unsigned sho
     Struct_02072adc* var8 = FindMonsterModelTemplate_ov017_021a2738(arg0, arg2);
     if (arg1 == *var4 && var8) func_02072adc(var8, (Struct_02072adc*)var7);
     int var9 = 0x1000;
-    Struct_ov017_021a2128_2* var10 = func_0209be84((FieldEncounterGroupList_02073ec4_2*)var0->unknown_60_, arg2, arg3);
+    Struct_ov017_021a2128_2* var10 = FindFieldEncounterMonster_0209be84((FieldEncounterGroupList_02073ec4_2*)var0->unknown_60_, arg2, arg3);
     if (var10) var9 = var10->unknown_2_;
     Vector3fix var11 __attribute__((aligned(4))) = *arg4;
     if (arg1 == *var4) var11.y = GetGroundHeight_02018fbc(var4, &var11);
