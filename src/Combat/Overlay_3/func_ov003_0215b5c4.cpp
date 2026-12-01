@@ -16,7 +16,7 @@ struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void func_ov003_0215b6f0(char* arg0, char* arg1, int arg2);
+extern "C" void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char* buffer, int hasFrame);
 #if !defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov003_0215b5c4(Struct_ov003_0215b5c4* arg0) {
     arg0->unknown_1a9_ = 1;
     arg0->unknown_584_ = 0;
     memset(arg0->unknown_7c_, 0, Enum_ov003_0215b5c4_2400);
-    func_ov003_0215b6f0((char*)arg0, arg0->unknown_7c_, 0);
+    BuildChurchServiceMenuText_ov003_0215b6f0((char*)arg0, arg0->unknown_7c_, 0);
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0->unknown_f4_, arg0->unknown_7c_, 0, 1, 0, 1, 0);
 #else

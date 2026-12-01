@@ -31,7 +31,7 @@ struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 struct Struct_0201099c_3;
 extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
-extern "C" void func_ov003_02159290(void*, unsigned short, int);
+extern "C" void AppendChurchStrings_ov003_02159290(void*, unsigned short, int);
 struct TextWindowManager_0205dee8;
 extern "C" void SetCursorTextWindow_0205dee8(TextWindowManager_0205dee8*, int);
 extern "C" void func_ov003_0215be20(void*);
@@ -46,7 +46,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned cha
 extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
-extern "C" int func_ov003_0215bf18(void*, int);
+extern "C" int RunChurchYesNoWindow_ov003_0215bf18(void*, int);
 extern "C" int func_ov003_0215b580(void*, int);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
         if (var4 == -2) {
             func_ov003_0215c01c(arg0, 1, 0);
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
-            func_ov003_02159290(arg0, 0x424, 0x42e);
+            AppendChurchStrings_ov003_02159290(arg0, 0x424, 0x42e);
             StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 6;
         } else if (var4 >= 0) {
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
                 SetMessageNumber_020465c0((MessageWindow_020465c0*)var2, 0, *(int*)(var0 + 0x5ac));
                 SetMessageNumberWidth_020465f0(var2, 0, 0);
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
-                func_ov003_02159290(arg0, 0x425, 0x42e);
+                AppendChurchStrings_ov003_02159290(arg0, 0x425, 0x42e);
                 StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
                 *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
             } else {
@@ -174,7 +174,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
 #endif
                 SetMessageString_02046574((Struct_02046574_2*)var2, 0, *(char**)(var0 + 0x5a4));
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
-                func_ov003_02159290(arg0, (arg2 + 2), 0x42e);
+                AppendChurchStrings_ov003_02159290(arg0, (arg2 + 2), 0x42e);
                 StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
                 *(unsigned char*)(var0 + 0x580) = 6;
             }
@@ -183,20 +183,20 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
 
     if (var3 == 3) {
         if (*(int*)(var2 + Enum_ov003_0215a740_2464) != 3) return;
-        int var12 = func_ov003_0215bf18(arg0, 0);
+        int var12 = RunChurchYesNoWindow_ov003_0215bf18(arg0, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 0, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 1, 1);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 2, 1);
         if (var12 == -1) return;
         if (var12 == -2 || var12 == 1) {
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
-            func_ov003_02159290(arg0, 0x426, 0x42e);
+            AppendChurchStrings_ov003_02159290(arg0, 0x426, 0x42e);
             StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 6;
         } else if (var12 == 0) {
             if (func_ov003_0215b580(arg0, -*(int*)(var0 + 0x5ac)) == 0) {
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
-                func_ov003_02159290(arg0, 0x427, 0x42e);
+                AppendChurchStrings_ov003_02159290(arg0, 0x427, 0x42e);
                 StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
                 *(unsigned char*)(var0 + 0x580) = 6;
             } else {

@@ -59,7 +59,7 @@ extern "C" void func_ov003_02159464(void* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 extern "C" int CompareStrings_020d3018(const char* left, const char* right);
-extern "C" void func_ov003_0215917c(Struct_ov003_0215917c* arg0, int arg1);
+extern "C" void SetChurchServiceMenuOptions_ov003_0215917c(Struct_ov003_0215917c* church, int optionMask);
 extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 
 #if defined(jpn)
@@ -268,7 +268,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
                 var31 &= ~(1 << var32);
             }
         }
-        func_ov003_0215917c((Struct_ov003_0215917c*)arg0, var31);
+        SetChurchServiceMenuOptions_ov003_0215917c((Struct_ov003_0215917c*)arg0, var31);
         arg0->unknown_590_ = GetOwnPartyOrder_02011494((char*)GameState::GetInstance(), arg0->unknown_591_);
         arg0->unknown_588_ = 1;
         arg0->unknown_580_ = 1;
@@ -430,7 +430,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
                 var66 &= ~(1 << var67);
             }
         }
-        func_ov003_0215917c((Struct_ov003_0215917c*)arg0, var66);
+        SetChurchServiceMenuOptions_ov003_0215917c((Struct_ov003_0215917c*)arg0, var66);
         arg0->unknown_590_ = GetOwnPartyOrder_02011494((char*)GameState::GetInstance(), arg0->unknown_591_);
         arg0->unknown_588_ = 1;
         arg0->unknown_580_ = 1;

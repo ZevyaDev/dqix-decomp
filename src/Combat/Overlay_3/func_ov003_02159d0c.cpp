@@ -35,14 +35,14 @@ enum { Enum_ov003_02159d0c_13504 = 0x34c0 };
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void* func_020d6c00(void);
 extern "C" void* func_0202ae18(void);
-extern "C" void func_ov003_02159290(void*, unsigned short, int);
+extern "C" void AppendChurchStrings_ov003_02159290(void*, unsigned short, int);
 extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsLocalWirelessGuest_0202c540(void*);
 struct Struct_0201099c_3;
-extern "C" int func_ov003_0215bf18(void*, int);
+extern "C" int RunChurchYesNoWindow_ov003_0215bf18(void*, int);
 extern "C" int GetMessageChoice_020457e0(void*);
 extern "C" void* func_0205ec34(void);
 extern "C" int RunTrigger_020649b0(void*, int, void*);
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov003_02159d0c(void* arg0) {
         if (*(unsigned char*)(var0 + 0x5b4) != 0) {
             if (*(unsigned char*)(var0 + 0x59d) != 0) return;
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_02159d0c_2400);
-            func_ov003_02159290(arg0, 0x3e8, 0x64);
+            AppendChurchStrings_ov003_02159290(arg0, 0x3e8, 0x64);
             StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x5b3) = 5;
             *(unsigned char*)(var0 + 0x580) = 2;
@@ -106,11 +106,11 @@ extern "C" ARM void func_ov003_02159d0c(void* arg0) {
 
     if (var5 == 1) {
         if (*(int*)(var1 + Enum_ov003_02159d0c_2464) != 3) return;
-        int var7 = func_ov003_0215bf18(arg0, 0);
+        int var7 = RunChurchYesNoWindow_ov003_0215bf18(arg0, 0);
         if (var7 == -1) return;
         if (var7 == -2 || var7 == 1) {
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_02159d0c_2400);
-            func_ov003_02159290(arg0, 0x3f4, 0x3f5);
+            AppendChurchStrings_ov003_02159290(arg0, 0x3f4, 0x3f5);
             StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 4;
         } else if (var7 == 0) {
@@ -207,7 +207,7 @@ extern "C" ARM void func_ov003_02159d0c(void* arg0) {
             SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)(*(void**)(var15 + 0x134)));
             AppendText_02042058((char*)(*(void**)(var0 + 0x7c)), (char const*)((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x3f3)));
         } else {
-            func_ov003_02159290(arg0, 0x3f3, 0x3f5);
+            AppendChurchStrings_ov003_02159290(arg0, 0x3f3, 0x3f5);
         }
         StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var2, 0x80);
@@ -221,7 +221,7 @@ extern "C" ARM void func_ov003_02159d0c(void* arg0) {
 
     if (var5 == 4) {
         if (*(int*)(var1 + Enum_ov003_02159d0c_2464) != 3) return;
-        int var16 = func_ov003_0215bf18(arg0, 0);
+        int var16 = RunChurchYesNoWindow_ov003_0215bf18(arg0, 0);
         if (var16 == -1) return;
         if (var16 == -2 || var16 == 1) {
             if (*(unsigned char*)(var0 + 0x59c) == 0) {
@@ -255,7 +255,7 @@ extern "C" ARM void func_ov003_02159d0c(void* arg0) {
 
     if (var5 == 5) {
         if (*(int*)(var1 + Enum_ov003_02159d0c_2464) != 3) return;
-        int var17 = func_ov003_0215bf18(arg0, 1);
+        int var17 = RunChurchYesNoWindow_ov003_0215bf18(arg0, 1);
         if (var17 == -1) return;
         if (var17 == -2 || var17 == 1) {
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 0, 1);
@@ -284,7 +284,7 @@ extern "C" ARM void func_ov003_02159d0c(void* arg0) {
 
     if (var5 == 6) {
         if (*(int*)(var1 + Enum_ov003_02159d0c_2464) != 3) return;
-        int var18 = func_ov003_0215bf18(arg0, 1);
+        int var18 = RunChurchYesNoWindow_ov003_0215bf18(arg0, 1);
         if (var18 == -1) return;
         if (var18 == -2 || var18 == 1) {
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)(var0 + 0xf4), 1);

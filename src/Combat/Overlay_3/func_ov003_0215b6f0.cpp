@@ -9,25 +9,25 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 extern char data_ov003_0217fe7f;
 
-// USA: func_ov003_0215b6f0
-extern "C" ARM void func_ov003_0215b6f0(char* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
+// USA: BuildChurchServiceMenuText_ov003_0215b6f0
+extern "C" ARM void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    signed char var0 = *(signed char*)(arg0 + 0x584);
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    signed char cursorIndex = *(signed char*)(church + 0x584);
+    if (hasFrame) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    struct Struct_0201099c_3* var1 = (struct Struct_0201099c_3*)(arg0 + 0x64);
-    int var2 = 0;
-    while (var2 < *(unsigned char*)(arg0 + 0x589)) {
-        signed char var3 = *(signed char*)(arg0 + var2 + 0x58a);
-        int var4 = ((int)((StringList*)(var1))->GetString(var3));
-        AppendMenuEntry_02041b70(arg1, var2, (const char*)var4);
-        if (var2 != *(unsigned char*)(arg0 + 0x589) - 1) {
-            AppendText_02042058(arg1, &data_ov003_0217fe7f);
+    struct Struct_0201099c_3* strings = (struct Struct_0201099c_3*)(church + 0x64);
+    int i = 0;
+    while (i < *(unsigned char*)(church + 0x589)) {
+        signed char option = *(signed char*)(church + i + 0x58a);
+        int optionName = ((int)((StringList*)(strings))->GetString(option));
+        AppendMenuEntry_02041b70(buffer, i, (const char*)optionName);
+        if (i != *(unsigned char*)(church + 0x589) - 1) {
+            AppendText_02042058(buffer, &data_ov003_0217fe7f);
         }
-        var2++;
+        i++;
     }
 }

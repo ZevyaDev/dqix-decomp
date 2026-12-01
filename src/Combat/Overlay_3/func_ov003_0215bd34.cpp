@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov003_0215b3bc(void* arg0);
-extern "C" int func_ov003_0215b328(void* arg0);
+extern "C" void SetupChurchMenuCursors_ov003_0215b3bc(void* church);
+extern "C" int IsChurchMenuConfirmPressed_ov003_0215b328(void* church);
 
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov003_0215bd34(void* arg0) {
     char* var0 = (char*)arg0;
     unsigned char var1 = *(unsigned char*)(var0 + 0x581);
     if (var1 == 0) {
-        func_ov003_0215b3bc(var0);
+        SetupChurchMenuCursors_ov003_0215b3bc(var0);
         EnableTouchMenuCursor_0205cef8(var0 + 0xf4);
         EnableKeyMenuCursor_0205cf04(var0 + 0xf4);
         *(unsigned char*)(var0 + 0x581) = *(unsigned char*)(var0 + 0x581) + 1;
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov003_0215bd34(void* arg0) {
         *(unsigned char*)(var0 + 0x59f) |= 1;
         int var2 = GetCursorIndex_0205d794((struct Struct_0205c570*)(var0 + 0xf4));
         *(unsigned char*)(var0 + 0x585) = (unsigned char)var2;
-        if (func_ov003_0215b328(var0) != 0) {
+        if (IsChurchMenuConfirmPressed_ov003_0215b328(var0) != 0) {
             unsigned char var3 = *(unsigned char*)(var0 + 0x59f);
             int var4 = var3 & ~1;
             *(unsigned char*)(var0 + 0x59f) = var4;

@@ -39,7 +39,7 @@ struct Struct_ov003_0215c0ec_3 {
 struct TextWindowManager_0205d5d0;
 struct MessageWindow_020465c0;
 
-extern "C" void func_ov003_0215b6f0(struct Struct_ov003_0215c0ec_3* arg0, char* arg1, int arg2);
+extern "C" void BuildChurchServiceMenuText_ov003_0215b6f0(struct Struct_ov003_0215c0ec_3* church, char* buffer, int hasFrame);
 extern "C" void func_ov003_0215b964(struct Struct_ov003_0215c0ec_3* arg0, char* arg1, int arg2);
 extern "C" void func_ov003_0215be70(struct Struct_ov003_0215c0ec_3* arg0, char* arg1, int arg2);
 extern "C" int GetMessageWindow_020421a0();
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov003_0215c0ec(struct Struct_ov003_0215c0ec_3* arg0) {
         unsigned char var2 = arg0->unknown_1a4_;
         switch (var2) {
         case 1:
-            func_ov003_0215b6f0(arg0, arg0->unknown_7c_, var0);
+            BuildChurchServiceMenuText_ov003_0215b6f0(arg0, arg0->unknown_7c_, var0);
             break;
         case 2:
             func_ov003_0215b964(arg0, arg0->unknown_7c_, var0);

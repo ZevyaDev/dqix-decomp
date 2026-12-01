@@ -14,7 +14,7 @@ extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindow
 struct TextWindowManager_0205d5d0;
 #if defined(jpn)
 #endif
-extern "C" void func_ov003_0215b6f0(char* arg0, char* arg1, int arg2);
+extern "C" void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char* buffer, int hasFrame);
 extern "C" void func_ov003_0215b964(void* arg0, void* arg1, int arg2);
 extern "C" void func_ov003_0215be70(char* arg0, char* arg1, int arg2);
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov003_0215c01c(unsigned char* arg0, int arg1, int arg2)
     memset(*(void**)(arg0 + 0x7c), 0, Enum_ov003_0215c01c_2400);
 
     switch (arg1) {
-    case 1: func_ov003_0215b6f0((char*)arg0, *(char**)(arg0 + 0x7c), arg2); break;
+    case 1: BuildChurchServiceMenuText_ov003_0215b6f0((char*)arg0, *(char**)(arg0 + 0x7c), arg2); break;
     case 2: func_ov003_0215b964(arg0, *(void**)(arg0 + 0x7c), arg2); break;
     case 3: func_ov003_0215be70((char*)arg0, *(char**)(arg0 + 0x7c), arg2); break;
     }
