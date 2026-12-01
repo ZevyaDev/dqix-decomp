@@ -12,11 +12,11 @@ struct Struct_0205faf4_9 {
     void* unknown_c_;
 };
 
-// USA: func_020deb24
-extern "C" ARM void* func_020deb24(struct Struct_0205faf4_9* arg0, int arg1) {
-    int var0 = GetItemTableSlotCount_020deb08((struct ItemTable_020deb08*)arg0);
-    if (arg1 < 0 || arg1 >= var0) {
+// USA: GetItemTableEntry_020deb24
+extern "C" ARM void* GetItemTableEntry_020deb24(struct Struct_0205faf4_9* itemTable, int index) {
+    int slotCount = GetItemTableSlotCount_020deb08((struct ItemTable_020deb08*)itemTable);
+    if (index < 0 || index >= slotCount) {
         return NULL;
     }
-    return (char*)arg0->unknown_c_ + arg1 * 0x20;
+    return (char*)itemTable->unknown_c_ + index * 0x20;
 }

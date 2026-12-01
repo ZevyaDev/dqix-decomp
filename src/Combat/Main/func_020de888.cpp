@@ -8,7 +8,7 @@ extern "C" int func_020de7a4(Struct_020de714_3* arg0);
 struct Struct_020de714;
 struct Struct_020de7d0;
 typedef void (*Type_020de714)(Struct_020de714*, Struct_020de7d0*);
-extern "C" int func_020de7d0(Struct_020de714* arg0, Type_020de714 arg1);
+extern "C" int ForEachItemFileEntry_020de7d0(Struct_020de714* fileTable, Type_020de714 callback);
 
 struct Struct_020de5b0;
 extern "C" int func_020de5b0(Struct_020de5b0* arg0);
@@ -56,7 +56,7 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
         }
         var2 = (Type_020de714)ResolveItemNamePointer_020de574;
         if (var2 != 0) {
-            func_020de7d0((Struct_020de714*)arg0, var2);
+            ForEachItemFileEntry_020de7d0((Struct_020de714*)arg0, var2);
         }
         arg0->unknown_8_.unknown_0_ = (arg0->unknown_8_.unknown_0_ & ~0x80000000u) | 0x80000000u;
     }

@@ -114,7 +114,7 @@ struct Struct_0205faf4_9 { int unknown_0_[6]; };
 struct Struct_0205faf4_10 { int unknown_0_; int unknown_4_; unsigned int unknown_8_0_:9, unknown_9_1_:3; };
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void func_020de848(void* itemTable);
-extern "C" struct Struct_0205faf4_10* func_020deb24(struct Struct_0205faf4_9* arg0, int arg1);
+extern "C" struct Struct_0205faf4_10* GetItemTableEntry_020deb24(struct Struct_0205faf4_9* itemTable, int index);
 extern "C" int LoadItemTableByIds_020de9a4(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, void* itemIds, unsigned short itemIdCount);
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
@@ -766,7 +766,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         int var118 = 0;
         signed char var119;
         for (var119 = 0; var119 < var116; var119++) {
-            struct Struct_0205faf4_10* var120 = func_020deb24(&var112, var119);
+            struct Struct_0205faf4_10* var120 = GetItemTableEntry_020deb24(&var112, var119);
             if (var120 == NULL) continue;
             if (var120->unknown_9_1_ >= CU16(4)) {
                 var118 = 1;
