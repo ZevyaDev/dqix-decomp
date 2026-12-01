@@ -28,14 +28,14 @@ struct Struct_02026780_4 {
 };
 
 struct Struct_02026780_5 {
-    unsigned char unknown_0_;
+    unsigned char hasMapPosition_0_;
     unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char zoneCount_2_;
     unsigned char unknown_3_;
-    char* unknown_4_;
-    fix32_t unknown_8_;
-    fix32_t unknown_c_;
-    struct Struct_02026780_5* unknown_10_;
+    char* pZoneIds_4_;
+    fix32_t mapX_8_;
+    fix32_t mapZ_c_;
+    struct Struct_02026780_5* pNext_10_;
 };
 
 struct Struct_02026780 {
@@ -106,19 +106,19 @@ extern "C" ARM int func_02026780(Struct_02020554* arg0, void* arg1, unsigned int
         var6 = 1;
 
         while (var9 != 0 && var6) {
-            if (var9->unknown_0_ == 1) {
+            if (var9->hasMapPosition_0_ == 1) {
                 int var10 = 0;
-                while (var10 < var9->unknown_2_ && var6) {
-                    if (*(unsigned short*)(var9->unknown_4_ + var10 * 2)
+                while (var10 < var9->zoneCount_2_ && var6) {
+                    if (*(unsigned short*)(var9->pZoneIds_4_ + var10 * 2)
                         == *(unsigned short*)(var0->unknown_77c_ + var5 * 0x1a)) {
-                        var7 = var9->unknown_8_;
-                        var8 = var9->unknown_c_;
+                        var7 = var9->mapX_8_;
+                        var8 = var9->mapZ_c_;
                         var6 = 0;
                     }
                     var10++;
                 }
             }
-            var9 = var9->unknown_10_;
+            var9 = var9->pNext_10_;
         }
 
         var2.Reset();
