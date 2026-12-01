@@ -6,7 +6,6 @@ enum { Enum_02027304_1880 = 0x6ac };
 enum { Enum_02027304_1880 = 0x758 };
 #endif
 
-
 #include "Combat/ActionState.h"
 
 // USA: HidePartyMemberPanels_02027304

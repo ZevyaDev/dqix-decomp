@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-
 extern int gPartyStatsCache_020fdcb0[][8];
 extern int data_020fdcb8[][8];
 

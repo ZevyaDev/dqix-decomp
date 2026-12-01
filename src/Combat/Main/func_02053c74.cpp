@@ -5,7 +5,6 @@
 #define func_020c9be0 func_020cb6ac
 #endif
 
-
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void* gameState, int memberIndex);
 extern "C" void* FindFreePartyMemberData_02010954(char* gameState);
 extern "C" void AttachPartyMemberData_02053c4c(char* member, char* memberData);

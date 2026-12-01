@@ -2,7 +2,6 @@
 extern "C" void func_020bec74(int*);
 extern "C" void ClearSoundHandle_020bc078(int*);
 
-
 // USA: ResetSoundManager_0203a914
 extern "C" ARM void ResetSoundManager_0203a914(void* manager) {
     char* managerBytes = (char*)manager;

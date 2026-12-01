@@ -14,7 +14,6 @@ struct Struct_02013fb4;
 
 struct Struct_0201f040_3;
 
-
 extern char data_020f1744;
 extern char data_020f1718;
 

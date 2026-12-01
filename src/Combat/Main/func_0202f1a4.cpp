@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "Graphics/SPRSprite.h"
 
-
 // USA: ResetWindowFrame_0202f1a4
 extern "C" ARM void ResetWindowFrame_0202f1a4(char* frame) {
     int i;

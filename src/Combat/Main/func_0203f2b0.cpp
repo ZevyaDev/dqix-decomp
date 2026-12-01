@@ -26,7 +26,6 @@ struct Struct_0203f2b0_4 {
 };
 extern "C" struct Struct_0203f2b0_4* func_0203f354(struct Struct_0203f2b0_2* arg0, unsigned int arg1);
 
-
 struct Struct_0203f2b0_5 {
     struct NPCSpriteCache_02040468* pSpriteCache_0_;
     char unknown_4_[0x28 - 4];
