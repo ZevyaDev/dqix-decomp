@@ -7,57 +7,57 @@ struct MenuCursor_0205bcdc;
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc*, int);
 
 struct Struct_0205bd78 {
-    int unknown_0_;
+    int itemCount_0_;
     char unknown_4_[0x1c];
-    int* unknown_20_;
-    int* unknown_24_;
-    int* unknown_28_;
-    int* unknown_2c_;
+    int* pMajorCount_20_;
+    int* pMinorCount_24_;
+    int* pMajorIndex_28_;
+    int* pMinorIndex_2c_;
     char unknown_30_[0x4];
-    int unknown_34_;
-    short unknown_38_;
-    short unknown_3a_;
-    short* unknown_3c_;
-    short* unknown_40_;
-    short* unknown_44_;
-    short* unknown_48_;
+    int entryCount_34_;
+    short originX_38_;
+    short originY_3a_;
+    short* pEntryXs_3c_;
+    short* pEntryYs_40_;
+    short* pEntryWidths_44_;
+    short* pEntryHeights_48_;
 };
 
-// USA: func_0205bd78
-extern "C" ARM int func_0205bd78(struct Struct_0205bd78* arg0, int arg1, int arg2) {
-    if (arg0->unknown_34_ == 0) return -1;
-    if (arg0->unknown_3c_ == 0) return -1;
-    if (arg0->unknown_40_ == 0) return -1;
-    if (arg0->unknown_44_ == 0) return -1;
-    if (arg0->unknown_48_ == 0) return -1;
+// USA: MoveMenuCursorToTouchedEntry_0205bd78
+extern "C" ARM int MoveMenuCursorToTouchedEntry_0205bd78(struct Struct_0205bd78* cursor, int x, int y) {
+    if (cursor->entryCount_34_ == 0) return -1;
+    if (cursor->pEntryXs_3c_ == 0) return -1;
+    if (cursor->pEntryYs_40_ == 0) return -1;
+    if (cursor->pEntryWidths_44_ == 0) return -1;
+    if (cursor->pEntryHeights_48_ == 0) return -1;
 
-    arg1 -= arg0->unknown_38_;
-    arg2 -= arg0->unknown_3a_;
+    x -= cursor->originX_38_;
+    y -= cursor->originY_3a_;
 
-    int var0 = 0;
-    while (var0 < *arg0->unknown_24_) {
-        int var1 = 0;
-        while (var1 < *arg0->unknown_20_) {
-            int var2 = var1 * *arg0->unknown_24_ + var0;
-            if (arg0->unknown_34_ > var2) {
-                short var3 = arg0->unknown_3c_[var2];
-                short var4 = arg0->unknown_40_[var2];
-                short var5 = arg0->unknown_44_[var2];
-                short var6 = arg0->unknown_48_[var2];
-                int var7 = var3 + var5;
-                int var8 = var4 + var6;
-                if (arg1 >= var3 && var7 >= arg1 && arg2 >= var4 && var8 >= arg2) {
-                    *arg0->unknown_2c_ = var0;
-                    *arg0->unknown_28_ = var1;
-                    int var9 = GetTouchedMenuCursorIndex_0205bd04((struct MenuCursor_0205bd04*)arg0);
-                    if (arg0->unknown_0_ <= var9) var9 = -1;
-                    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)arg0, var9);
-                    return var9;
+    int minorIndex = 0;
+    while (minorIndex < *cursor->pMinorCount_24_) {
+        int majorIndex = 0;
+        while (majorIndex < *cursor->pMajorCount_20_) {
+            int entry = majorIndex * *cursor->pMinorCount_24_ + minorIndex;
+            if (cursor->entryCount_34_ > entry) {
+                short entryX = cursor->pEntryXs_3c_[entry];
+                short entryY = cursor->pEntryYs_40_[entry];
+                short entryWidth = cursor->pEntryWidths_44_[entry];
+                short entryHeight = cursor->pEntryHeights_48_[entry];
+                int entryRight = entryX + entryWidth;
+                int entryBottom = entryY + entryHeight;
+                if (x >= entryX && entryRight >= x && y >= entryY && entryBottom >= y) {
+                    *cursor->pMinorIndex_2c_ = minorIndex;
+                    *cursor->pMajorIndex_28_ = majorIndex;
+                    int touchedIndex = GetTouchedMenuCursorIndex_0205bd04((struct MenuCursor_0205bd04*)cursor);
+                    if (cursor->itemCount_0_ <= touchedIndex) touchedIndex = -1;
+                    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)cursor, touchedIndex);
+                    return touchedIndex;
                 }
             }
-            var1++;
+            majorIndex++;
         }
-        var0++;
+        minorIndex++;
     }
     return -1;
 }

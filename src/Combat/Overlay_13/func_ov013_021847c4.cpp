@@ -25,7 +25,7 @@ extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
 struct SpriteAnimationList_0205a330;
 
 struct Struct_0205bc10;
-extern "C" void func_0205bc10(struct Struct_0205bc10* arg0);
+extern "C" void ResetTouchMenuCursorInput_0205bc10(struct Struct_0205bc10* cursor);
 
 struct MenuCursor_0205ba68;
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
@@ -83,7 +83,7 @@ extern "C" ARM unsigned char func_ov013_021847c4(void* arg0, int arg1) {
 
     if (var0[R(0x5cb,0x63f)] != 0) {
         if (var0[R(0x5cc,0x640)] != 0) {
-            func_0205bc10((struct Struct_0205bc10*)(var0 + R(0x38,0x3c)));
+            ResetTouchMenuCursorInput_0205bc10((struct Struct_0205bc10*)(var0 + R(0x38,0x3c)));
         }
         if (var0[R(0x5c8,0x63c)] == 1) {
             var0[R(0xe5,0xe9)] = 0;

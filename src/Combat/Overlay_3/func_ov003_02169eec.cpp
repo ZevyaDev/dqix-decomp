@@ -33,7 +33,7 @@ extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);
-extern "C" void func_0205bbcc(Struct_0205bbcc* arg0);
+extern "C" void InitTouchMenuCursor_0205bbcc(Struct_0205bbcc* cursor);
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc* cursor, int index);
@@ -43,11 +43,11 @@ extern "C" unsigned char* GetCursorTextWindow_0205d8c4(TextWindowManager_0205d81
 extern "C" void GetTextWindowEntryRectArrays_0204f138(unsigned char* textWindow, unsigned char** outXs, unsigned char** outYs, unsigned char** outWidths,
                               unsigned char** outHeights);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
-extern "C" int func_0205bc2c(Struct_0205bc2c*, int);
+extern "C" int UpdateTouchMenuCursor_0205bc2c(Struct_0205bc2c*, int);
 extern "C" int GetTouchedMenuCursorIndex_0205bd04(MenuCursor_0205bd04* cursor);
 extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" void func_ov003_02169658(void* arg0);
-extern "C" void func_0205bc10(Struct_0205bc10* arg0);
+extern "C" void ResetTouchMenuCursorInput_0205bc10(Struct_0205bc10* cursor);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void func_ov003_021694b8(void* arg0, int arg1);
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c* cursor);
@@ -139,7 +139,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
         EnableTouchMenuCursor_0205cef8(arg0->unknown_e4_);
         EnableKeyMenuCursor_0205cf04(arg0->unknown_e4_);
         func_ov003_021696f4(arg0, arg0->unknown_4ee_);
-        func_0205bbcc((Struct_0205bbcc*)arg0->unknown_53c_);
+        InitTouchMenuCursor_0205bbcc((Struct_0205bbcc*)arg0->unknown_53c_);
         SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)arg0->unknown_53c_, 1, 2, 0);
         arg0->unknown_540_ = 1;
         SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)arg0->unknown_53c_, 2);
@@ -204,7 +204,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
                 SetMenuCursorTouchedIndex_0205bc24(arg0->unknown_53c_, func_ov003_02169674(arg0, var0, var1, &arg0->unknown_5a8_));
                 if (func_ov003_02169674(arg0, var0, var1, &arg0->unknown_5a8_) >= 0) {
                     var10 = 1;
-                    if (func_0205bc2c((Struct_0205bc2c*)arg0->unknown_53c_, arg1) != 0) {
+                    if (UpdateTouchMenuCursor_0205bc2c((Struct_0205bc2c*)arg0->unknown_53c_, arg1) != 0) {
                         arg0->unknown_59d_ = var10;
                         arg0->unknown_4ea_ = 2;
                         arg0->unknown_59e_ = 0x14;
@@ -259,7 +259,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
                                 arg0->unknown_4ea_ = 3;
                             }
                             func_ov003_02169658(arg0);
-                            func_0205bc10((Struct_0205bc10*)arg0->unknown_53c_);
+                            ResetTouchMenuCursorInput_0205bc10((Struct_0205bc10*)arg0->unknown_53c_);
                         }
                     }
                 }

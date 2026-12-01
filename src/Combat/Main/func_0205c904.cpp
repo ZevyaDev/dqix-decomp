@@ -14,7 +14,7 @@ extern "C" void func_02042b10(void* arg0, void* arg1);
 extern "C" void func_0202f380(void* arg0, int arg1);
 extern "C" void func_02042b1c(unsigned char* arg0);
 extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char* choiceList);
-extern "C" int func_0205c5b0(void* arg0, void* arg1);
+extern "C" int UpdateMenuCursors_0205c5b0(void* cursors, void* ticks);
 
 // USA: UpdateChoiceList_0205c904
 extern "C" ARM void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks) {
@@ -35,5 +35,5 @@ extern "C" ARM void UpdateChoiceList_0205c904(unsigned char* choiceList, int tic
         return;
     }
 
-    func_0205c5b0(choiceList + 0x1c, (void*)ticks);
+    UpdateMenuCursors_0205c5b0(choiceList + 0x1c, (void*)ticks);
 }
