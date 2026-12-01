@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0205ba2c;
-extern "C" void func_0205ba2c(struct Struct_0205ba2c*);
+extern "C" void InitMenuCursor_0205ba2c(struct Struct_0205ba2c*);
 
 struct KeyMenuCursor_0205bef8 {
     char unknown_0_[0x30];
@@ -19,7 +19,7 @@ struct KeyMenuCursor_0205bef8 {
 
 // USA: InitKeyMenuCursor_0205bef8
 extern "C" ARM void InitKeyMenuCursor_0205bef8(struct KeyMenuCursor_0205bef8* cursor) {
-    func_0205ba2c((struct Struct_0205ba2c*)cursor);
+    InitMenuCursor_0205ba2c((struct Struct_0205ba2c*)cursor);
     cursor->step_30_ = 0;
     cursor->heldKey_34_ = 0;
     cursor->isVerticalKeyHeld_36_ = 0;

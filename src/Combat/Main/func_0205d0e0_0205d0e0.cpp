@@ -2,8 +2,8 @@
 
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xc4];
-    unsigned char id_c4_;
-    char flags_c5_[0xd8 - 0xc5];
+    unsigned char unknown_c4_;
+    char unknown_c5_[0xd8 - 0xc5];
     unsigned char isPageNumberShown_d8_0_ : 1;
     unsigned char unknown_d8_1_ : 7;
     unsigned char unknown_d9_;
@@ -26,7 +26,7 @@ struct TextWindowManager_0205d81c {
 struct TextWindowManager_0205d0e0_2;
 extern "C" void* GetLastOpenedTextWindow_0205d888(struct TextWindowManager_0205d0e0_2* windowManager);
 
-extern "C" int func_0205c5b0(void* arg0, int arg1);
+extern "C" int UpdateMenuCursors_0205c5b0(void* cursors, int ticks);
 extern "C" unsigned int func_0205c710(unsigned char* arg0);
 extern "C" void SetTextWindowPage_0205042c(unsigned char* textWindow, unsigned char page);
 extern "C" unsigned int GetCursorPageCount_0205c6e4(unsigned char* windowManager);
@@ -49,8 +49,8 @@ extern "C" ARM int UpdateTextWindowManager_0205d0e0(void* windowManager, int tic
     cursorChange = 0;
     textWindow = (struct TextWindow_0205d0e0*)GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)windowManager);
     if (textWindow != 0) {
-        cursorChange = func_0205c5b0(windowManager, ticks);
-        if (textWindowManager->cursorWindowId_b0_ == textWindow->id_c4_) {
+        cursorChange = UpdateMenuCursors_0205c5b0(windowManager, ticks);
+        if (textWindowManager->cursorWindowId_b0_ == textWindow->unknown_c4_) {
             if (textWindow->isPageNumberShown_d8_0_) {
                 SetTextWindowPage_0205042c((unsigned char*)textWindow, func_0205c710((unsigned char*)windowManager));
                 SetTextWindowPageCount_02050440((unsigned char*)textWindow, (unsigned char)GetCursorPageCount_0205c6e4((unsigned char*)windowManager));

@@ -1,42 +1,42 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-extern "C" int func_0205bd78(void* arg0, int arg1, int arg2);
+extern "C" int MoveMenuCursorToTouchedEntry_0205bd78(void* cursor, int x, int y);
 
 struct Struct_0205bc2c {
-    int unknown_0_;
+    int itemCount_0_;
     char unknown_4_[0x30 - 0x4];
-    int unknown_30_;
+    int touchedIndex_30_;
     char unknown_34_[0x4c - 0x34];
-    unsigned char unknown_4c_;
+    unsigned char isTouchedAgain_4c_;
     unsigned char unknown_4d_;
-    unsigned char unknown_4e_;
+    unsigned char isTouched_4e_;
 };
 
-// USA: func_0205bc2c
-extern "C" ARM int func_0205bc2c(Struct_0205bc2c* arg0, int) {
-    int var0, var1;
+// USA: UpdateTouchMenuCursor_0205bc2c
+extern "C" ARM int UpdateTouchMenuCursor_0205bc2c(Struct_0205bc2c* cursor, int) {
+    int touchX, touchY;
 
-    if (arg0->unknown_0_ == 0) return 0;
+    if (cursor->itemCount_0_ == 0) return 0;
 
-    g_touchInput.GetTouchPoint(&var0, &var1);
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
 
-    if (g_touchInput.pressed_ != 0 && arg0->unknown_4e_ == 0) {
-        int var2;
+    if (g_touchInput.pressed_ != 0 && cursor->isTouched_4e_ == 0) {
+        int previousTouchedIndex;
 
-        arg0->unknown_4e_ = 1;
-        var2 = arg0->unknown_30_;
-        arg0->unknown_30_ = func_0205bd78(arg0, var0, var1);
-        if (arg0->unknown_30_ < 0) {
-            arg0->unknown_4e_ = 0;
+        cursor->isTouched_4e_ = 1;
+        previousTouchedIndex = cursor->touchedIndex_30_;
+        cursor->touchedIndex_30_ = MoveMenuCursorToTouchedEntry_0205bd78(cursor, touchX, touchY);
+        if (cursor->touchedIndex_30_ < 0) {
+            cursor->isTouched_4e_ = 0;
             return 0;
         }
-        arg0->unknown_4c_ = 1;
-        if (var2 != arg0->unknown_30_) arg0->unknown_4c_ = 0;
+        cursor->isTouchedAgain_4c_ = 1;
+        if (previousTouchedIndex != cursor->touchedIndex_30_) cursor->isTouchedAgain_4c_ = 0;
         return 1;
     }
 
-    arg0->unknown_4c_ = 0;
-    arg0->unknown_4e_ = 0;
+    cursor->isTouchedAgain_4c_ = 0;
+    cursor->isTouched_4e_ = 0;
     return 0;
 }
