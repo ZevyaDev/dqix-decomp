@@ -7,10 +7,10 @@ struct Struct_0201c1c8 {
 };
 
 struct Struct_0209c08c {
-    unsigned short unknown_0_[0xc];
-    unsigned short unknown_18_;
+    unsigned short ids_0_[0xc];
+    unsigned short count_18_;
 };
-extern "C" void func_0209c08c(struct Struct_0209c08c* arg0, unsigned short arg1);
+extern "C" void AddZoneMonsterId_0209c08c(struct Struct_0209c08c* monsterIds, unsigned short monsterId);
 
 struct Struct_0209bed8 {
     struct Struct_0209c08c* unknown_0_;
@@ -55,10 +55,10 @@ extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
             unsigned short var12 = (unsigned short)(var11 >> 16);
             unsigned short var13 = (unsigned short)var11;
             if (var12 != 0) {
-                func_0209c08c(data_02109bc8->unknown_0_, var12);
+                AddZoneMonsterId_0209c08c(data_02109bc8->unknown_0_, var12);
             }
             if (var13 != 0) {
-                func_0209c08c(data_02109bc8->unknown_0_, var13);
+                AddZoneMonsterId_0209c08c(data_02109bc8->unknown_0_, var13);
             }
         }
     }

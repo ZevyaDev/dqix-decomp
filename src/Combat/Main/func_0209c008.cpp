@@ -25,25 +25,25 @@ struct Struct_0201f040_3;
 extern int data_020f16f8;
 
 struct Struct_0209c008 {
-    void* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    int unknown_8_;
+    void* pMonsterIds_0_;
+    unsigned short chapterStep_4_;
+    unsigned short zoneId_6_;
+    int isSearching_8_;
 };
 extern struct Struct_0209c008* data_02109bc8;
 
-// USA: func_0209c008
-extern "C" ARM void func_0209c008(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, int arg4, int arg5) {
-    struct Struct_0209c008 var0;
-    var0.unknown_0_ = arg0;
-    var0.unknown_4_ = arg4 * 100 + arg5;
-    var0.unknown_6_ = arg3;
-    var0.unknown_8_ = 1;
-    data_02109bc8 = &var0;
+// USA: RunZoneMonsterIdsScript_0209c008
+extern "C" ARM void RunZoneMonsterIdsScript_0209c008(void* monsterIds, struct Struct_02013fb4* fileData, int fileSize, int zoneId, int storyChapter, int storyStep) {
+    struct Struct_0209c008 context;
+    context.pMonsterIds_0_ = monsterIds;
+    context.chapterStep_4_ = storyChapter * 100 + storyStep;
+    context.zoneId_6_ = zoneId;
+    context.isSearching_8_ = 1;
+    data_02109bc8 = &context;
 
-    struct Struct_0201f040 var1;
-    ((Script*)&var1)->Initialize();
-    ((Script*)&var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f16f8);
-    ((Script*)((struct Struct_0201f040_2*)&var1))->Load(arg1, arg2);
-    ((Script*)((struct Struct_0201f040_3*)&var1))->Execute();
+    struct Struct_0201f040 runner;
+    ((Script*)&runner)->Initialize();
+    ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f16f8);
+    ((Script*)((struct Struct_0201f040_2*)&runner))->Load(fileData, fileSize);
+    ((Script*)((struct Struct_0201f040_3*)&runner))->Execute();
 }

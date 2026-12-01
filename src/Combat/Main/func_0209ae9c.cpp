@@ -13,32 +13,32 @@ struct Struct_0201c1c8_3 {
 
 struct Struct_0209ae9c {
     struct Struct_0201c1c8_3 unknown_0_[6];
-    int unknown_1c8_;
-    int unknown_1cc_;
-    int unknown_1d0_;
+    int lastGroupIndex_1c8_;
+    int fieldMonsterEntryCount_1cc_;
+    int extraMonsterEntryCount_1d0_;
 };
 
 struct Struct_0209ae9c_2 {
-    struct Struct_0209ae9c* unknown_0_;
-    struct FieldEncounterGroupList_02073ec4_2* unknown_4_;
-    int unknown_8_;
+    struct Struct_0209ae9c* pBattleEncounterGroups_0_;
+    struct FieldEncounterGroupList_02073ec4_2* pFieldEncounterGroups_4_;
+    int isCollecting_8_;
 };
 extern struct Struct_0209ae9c_2* data_02109bac;
 
-// USA: func_0209ae9c
-extern "C" ARM int func_0209ae9c(struct Struct_0201c1c8* arg0) {
-    data_02109bac->unknown_8_ = 0;
+// USA: RunAddBattleEncounterGroupCommand_0209ae9c
+extern "C" ARM int RunAddBattleEncounterGroupCommand_0209ae9c(struct Struct_0201c1c8* params) {
+    data_02109bac->isCollecting_8_ = 0;
 
-    int var0 = ((Script::Parameter*)arg0)->ToInt();
-    if (FindFieldEncounterGroup_0209bd94(data_02109bac->unknown_4_, var0) == NULL) {
+    int groupId = ((Script::Parameter*)params)->ToInt();
+    if (FindFieldEncounterGroup_0209bd94(data_02109bac->pFieldEncounterGroups_4_, groupId) == NULL) {
         return 1;
     }
 
-    struct Struct_0209ae9c* var1 = data_02109bac->unknown_0_;
-    int var2 = ++var1->unknown_1c8_;
-    data_02109bac->unknown_0_->unknown_1cc_ = 0;
-    data_02109bac->unknown_0_->unknown_1d0_ = 0;
-    *(short*)((char*)data_02109bac->unknown_0_ + var2 * 0x4c) = (short)var0;
-    data_02109bac->unknown_8_ = 1;
+    struct Struct_0209ae9c* battleEncounterGroups = data_02109bac->pBattleEncounterGroups_0_;
+    int groupIndex = ++battleEncounterGroups->lastGroupIndex_1c8_;
+    data_02109bac->pBattleEncounterGroups_0_->fieldMonsterEntryCount_1cc_ = 0;
+    data_02109bac->pBattleEncounterGroups_0_->extraMonsterEntryCount_1d0_ = 0;
+    *(short*)((char*)data_02109bac->pBattleEncounterGroups_0_ + groupIndex * 0x4c) = (short)groupId;
+    data_02109bac->isCollecting_8_ = 1;
     return 1;
 }

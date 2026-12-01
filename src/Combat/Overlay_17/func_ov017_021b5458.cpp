@@ -29,7 +29,7 @@ struct Struct_0209ad40_3 {
     struct Struct_ov017_021b5458_3 unknown_34_[6];
 };
 
-extern "C" struct Struct_0209ad40_3* func_0209b9c0(struct Struct_0209ad40_3* arg0, int arg1);
+extern "C" struct Struct_0209ad40_3* GetBattleEncounterGroupByIndex_0209b9c0(struct Struct_0209ad40_3* groups, int index);
 
 struct Struct_ov017_021b5458_4 {
     char unknown_0_[0x10];
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov017_021b5458(struct Struct_ov017_021b5458* arg0) {
             short var5 = 0;
             var0 = arg0->unknown_8_;
             for (int var6 = 0; var6 < 6; var6++) {
-                struct Struct_0209ad40_3* var7 = func_0209b9c0(var0->unknown_124_, var6);
+                struct Struct_0209ad40_3* var7 = GetBattleEncounterGroupByIndex_0209b9c0(var0->unknown_124_, var6);
                 if (var7 == 0) {
                     continue;
                 }

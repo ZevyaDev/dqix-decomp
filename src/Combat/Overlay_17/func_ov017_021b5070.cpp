@@ -7,8 +7,8 @@
 struct Struct_02013fb4;
 
 struct Struct_0209c0c0 {
-    unsigned short unknown_0_[12];
-    unsigned short unknown_18_;
+    unsigned short ids_0_[12];
+    unsigned short count_18_;
 };
 
 struct Struct_ov017_021b5070 {
@@ -38,8 +38,8 @@ struct Struct_ov017_021b5070_2 {
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" unsigned short func_0209c0c0(Struct_0209c0c0* arg0, Struct_0209c0c0* arg1);
-extern "C" void func_0209af58(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3, int arg4);
+extern "C" unsigned short CopyZoneMonsterIds_0209c0c0(Struct_0209c0c0* source, Struct_0209c0c0* destination);
+extern "C" void RunBattleEncounterScript_0209af58(void* battleEncounterGroups, Struct_02013fb4* fileData, int fileSize, int monsterAllocator, int fieldEncounterGroups);
 
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
 
@@ -63,9 +63,9 @@ extern "C" ARM void func_ov017_021b5070(Struct_ov017_021b5070_2* arg0) {
         if (var2 != NULL) {
             Struct_ov017_021b5070* var3 = arg0->unknown_8_;
 #if defined(jpn)
-            func_0209af58(var3->unknown_124_, (Struct_02013fb4*)var2, var1, var3->unknown_10_, (int)var3->unknown_60_);
+            RunBattleEncounterScript_0209af58(var3->unknown_124_, (Struct_02013fb4*)var2, var1, var3->unknown_10_, (int)var3->unknown_60_);
 #else
-            func_0209af58(var3->unknown_124_, (Struct_02013fb4*)var2, var1, arg0->unknown_8_->unknown_10_, (int)var3->unknown_60_);
+            RunBattleEncounterScript_0209af58(var3->unknown_124_, (Struct_02013fb4*)var2, var1, arg0->unknown_8_->unknown_10_, (int)var3->unknown_60_);
 #endif
 
         }
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov017_021b5070(Struct_ov017_021b5070_2* arg0) {
     Struct_ov017_021b5070* var4 = arg0->unknown_8_;
     unsigned short var5[12];
     __clear(var5, sizeof(var5));
-    short var6 = func_0209c0c0(&var4->unknown_44_, (Struct_0209c0c0*)var5);
+    short var6 = CopyZoneMonsterIds_0209c0c0(&var4->unknown_44_, (Struct_0209c0c0*)var5);
     SafeAllocator* var7 = arg0->unknown_8_->unknown_14_;
     unsigned char* var8;
     if (var7 == NULL) {
