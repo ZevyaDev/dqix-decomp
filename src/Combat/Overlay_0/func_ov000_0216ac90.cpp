@@ -15,23 +15,23 @@ struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 struct Struct_0201c3a4 { unsigned char unknown_0_[0x8]; };
 
 struct Struct_ov000_0216ac90 {
-    int unknown_0_;
-    int unknown_4_;
-    unsigned char unknown_8_;
-    char* unknown_c_;
+    int opcode_0_;
+    int pNext_4_;
+    unsigned char selector_8_;
+    char* pFileName_c_;
 };
 
-// USA: func_ov000_0216ac90
-extern "C" ARM int func_ov000_0216ac90(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216ac90* var0 = (struct Struct_ov000_0216ac90*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216ac90));
-    var0->unknown_0_ = 0;
-    var0->unknown_4_ = 0;
-    var0->unknown_0_ = 0x21;
-    var0->unknown_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
-    char* var1 = (char*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)arg0 + 8)))->ToString();
-    char* var2 = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(strlen(var1) + 1);
-    var0->unknown_c_ = var2;
-    strcpy(var2, var1);
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTApplyCharaFileCommand_ov000_0216ac90
+extern "C" ARM int AppendBACTApplyCharaFileCommand_ov000_0216ac90(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216ac90* command = (struct Struct_ov000_0216ac90*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216ac90));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x21;
+    command->selector_8_ = (unsigned char)((Script::Parameter*)params)->ToInt();
+    char* fileName = (char*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)params + 8)))->ToString();
+    char* fileNameCopy = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(strlen(fileName) + 1);
+    command->pFileName_c_ = fileNameCopy;
+    strcpy(fileNameCopy, fileName);
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

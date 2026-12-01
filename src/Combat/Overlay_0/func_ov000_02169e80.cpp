@@ -12,7 +12,7 @@ struct Struct_ov000_02169e80 {
 struct Struct_ov000_02184264_4 {
     void* unknown_0_;
     void* unknown_4_;
-    SafeAllocator* unknown_8_;
+    SafeAllocator* pAllocator_8_;
 };
 extern "C" {
     extern Struct_ov000_02184264_4 gBACTParseState_ov000_02184264;
@@ -23,7 +23,7 @@ extern "C" {
 extern "C" ARM int func_ov000_02169e80(Script::Parameter* arg0, int arg1)
 {
     Struct_ov000_02169e80* var0 = static_cast<Struct_ov000_02169e80*>(
-        gBACTParseState_ov000_02184264.unknown_8_->Allocate(sizeof(Struct_ov000_02169e80)));
+        gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(Struct_ov000_02169e80)));
     var0->unknown_0_ = 5;
     if (arg0->type == 2) {
         float var1 = arg0->ToFloat();
