@@ -34,7 +34,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" int AreConditionsMet_02064704(void*, Struct_02064490_3*, void*);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" int func_02095ae0(FlagManager_0205faf4_3*, int);
+extern "C" int IsQuestNotYetAccepted_02095ae0(FlagManager_0205faf4_3*, int);
 extern "C" void func_0206e164(FlagManager_0205faf4_3*, int, int);
 
 static inline int inline_02095924(FlagManager_0205faf4_3* arg0, int arg1, int arg2) {
@@ -55,7 +55,7 @@ extern "C" ARM int func_02095924(Struct_02095924_2* arg0, int arg1) {
             if (inline_02095924(var0, var3->unknown_2_0_, 3)) {
                 if (!var3->unknown_3_1_ || var3->unknown_3_3_) continue;
             }
-            if (!func_02095ae0(var0, var3->unknown_2_0_)) continue;
+            if (!IsQuestNotYetAccepted_02095ae0(var0, var3->unknown_2_0_)) continue;
             func_0206e164(var0, var3->unknown_2_0_, 1);
             return var3->unknown_2_0_;
         } else {

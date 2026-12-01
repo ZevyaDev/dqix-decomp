@@ -10,13 +10,13 @@ extern "C" void AppendBACTCommand_ov000_02169b78(void* command);
 
 struct Struct_ov000_02184264_6 {
     char unknown_0_[0x8];
-    SafeAllocator* unknown_8_;
+    SafeAllocator* pAllocator_8_;
 };
 extern struct Struct_ov000_02184264_6 gBACTParseState_ov000_02184264;
 
 // USA: func_ov000_0216a95c
 extern "C" ARM int func_ov000_0216a95c(char* arg0) {
-    char* var0 = (char*)gBACTParseState_ov000_02184264.unknown_8_->Allocate(0x14);
+    char* var0 = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x14);
     int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
     float var2 = ((Script::Parameter*)((struct Struct_0201d530*)(arg0 + 8)))->ToFloat();
     int var3 = (int)(var2 * 4096.0f);
