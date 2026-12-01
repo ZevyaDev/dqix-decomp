@@ -52,7 +52,7 @@ extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void func_ov003_021694b8(void* arg0, int arg1);
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c* cursor);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
-extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
+extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void DisableTouchMenuCursor_0205cf10(void* windowManager);
 extern "C" void DisableKeyMenuCursor_0205cf1c(TextWindowManager_0205cf1c* windowManager);

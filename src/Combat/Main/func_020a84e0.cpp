@@ -28,7 +28,7 @@ extern "C" void* func_020d6c00(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int func_02094b5c(void* arg0, int arg1);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void func_020a8ac8(unsigned char* arg0, int arg1);
@@ -47,7 +47,7 @@ struct Struct_020a84e0 {
 extern "C" void func_020a8874(struct Struct_020a84e0* arg0);
 extern "C" void func_020a88e8(void* arg0);
 extern "C" void func_020aeb34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 // USA: func_020a84e0
 extern "C" ARM void func_020a84e0() {

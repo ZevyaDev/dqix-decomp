@@ -10,7 +10,7 @@
 
 struct Struct_02012fa4;
 extern "C" void ResetWindowFrame_0202f1a4(char* frame);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
 

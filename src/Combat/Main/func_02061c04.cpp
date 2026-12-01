@@ -50,7 +50,7 @@ extern "C" void DeferTriggerAction_0206445c(int flagManager, Struct_02061c04_25 
 extern "C" void SendDayTimer_ov017_021cdaa0();
 extern "C" void *GetQuestManager_02094d6c(void);
 extern "C" int func_020961b0(void *arg0, int arg1);
-extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);
 struct Struct_02061c04_7;
 extern "C" void func_020d9ae8(Struct_02061c04_7 *arg0, int arg1);
 struct Queue_0201bdac_2;
@@ -70,7 +70,7 @@ extern "C" void func_020ae880(int arg0);
 extern "C" void SendReturnZone_ov017_021d0d58();
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
-extern "C" void *func_ov017_021b8478(void *battleManager);
+extern "C" void *func_ov017_021b8478(void *arg0);
 extern "C" int IsScriptedBattle_020a3694(int*);
 struct Struct_02061c04_8;
 extern "C" void func_ov017_021aa16c(Struct_02061c04_8*);
@@ -150,7 +150,7 @@ extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
 extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void *AllocateRoundedSize_02012d88(AllocatorUnion *allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion *allocator, void *block);
+extern "C" void func_02012da4(AllocatorUnion *arg0, void *arg1);
 extern "C" void *func_02086f24(void *arg0, unsigned char arg1, SafeAllocator *arg2);
 extern "C" void func_020aee04(unsigned short arg0, unsigned char arg1);
 extern struct Struct_02109bf4 {

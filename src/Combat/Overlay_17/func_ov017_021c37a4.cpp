@@ -179,7 +179,7 @@ extern "C" void func_ov017_0218d500(void* arg0);
 extern "C" void StopFollowingTreasureMap_020116c8(void* gameState);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(void* gameResources, int isSet, int combatantIndex, unsigned char flags);
-extern "C" void VectorizedMemset(void* dst, int value, int len);
+extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" char* GetNoticeQueue_020936f8(void);
 extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" Struct_ov017_021c37a4_4* GetZone3D_02012fe4(void);

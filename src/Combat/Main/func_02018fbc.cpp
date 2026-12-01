@@ -6,9 +6,9 @@
 #include "World/Bounds3D.h"
 #include "Graphics/Vector.h"
 
-extern "C" float _fflt(int v);
+extern "C" float _fflt(int arg0);
 extern "C" float _fdiv(float arg0, float arg1);
-extern "C" int _ffix(float v);
+extern "C" int _ffix(float arg0);
 
 // USA: GetGroundHeight_02018fbc
 extern "C" ARM int GetGroundHeight_02018fbc(Zone3D* zone, Vector3fix* position) {

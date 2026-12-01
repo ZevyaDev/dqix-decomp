@@ -26,7 +26,7 @@ struct Struct_0202343c_3;
 struct Struct_0202343c_4;
 
 extern "C" void *func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
+extern "C" int func_02046708(GlobalFlags_02012de8 *arg0, unsigned int arg1);
 extern "C" int *GetNoticeQueue_020936f8();
 extern "C" int func_0209497c(NoticeQueue_0202343c *arg0, int arg1);
 extern "C" int func_020949bc(NoticeQueue_0202343c_2 *arg0, int arg1);

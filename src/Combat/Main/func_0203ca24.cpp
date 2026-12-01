@@ -8,9 +8,9 @@ extern char data_020efd6c[];
 extern char data_020efd78[];
 extern char data_020efd84[];
 
-extern "C" float _fflt(int v);
+extern "C" float _fflt(int arg0);
 extern "C" float _fsub(float arg0, float arg1);
-extern "C" int _ffix(float v);
+extern "C" int _ffix(float arg0);
 
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" int GetCameraYaw_0202e7f0(void* camera);

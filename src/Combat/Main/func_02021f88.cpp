@@ -39,7 +39,7 @@ extern "C" void* GetSpriteTextManager_0203bd14();
 extern "C" void* func_0203be4c(void);
 struct PacEntry_02020aec;
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void VectorizedInvertedMemcpy(void* dst, void* src, int size);
+extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void func_02020aa0(void* arg0);
 extern "C" void func_02027974(void* arg0, int arg1, void* arg2);

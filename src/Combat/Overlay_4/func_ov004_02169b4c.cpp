@@ -30,7 +30,7 @@ extern "C" struct StringList_02072a68_2* func_ov004_02169040(void* arg0, int arg
 extern "C" struct StringList_02072a68_2* func_ov004_02168b08(void* arg0, int arg1);
 #endif
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void* func_0205ec34(void* arg0);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
 extern "C" unsigned int GetMenuGridCell_ov023_021f9b6c(struct MenuGrid_ov004_021549e4_3* grid, unsigned int row, unsigned int column);
@@ -44,7 +44,7 @@ extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int 
 extern "C" char* func_020d2f88(char* arg0, char* arg1);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window, int index, int number);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char* window, int index, unsigned char alignment);
 #if defined(jpn)

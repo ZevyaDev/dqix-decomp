@@ -8,7 +8,7 @@
 #define data_020efec0 data_020efec8
 #endif
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern const char data_020efec0;
 

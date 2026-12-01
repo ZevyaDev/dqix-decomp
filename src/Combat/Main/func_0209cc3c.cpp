@@ -10,7 +10,7 @@
 #endif
 
 extern "C" ARM void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 struct Struct_0209cc3c {
     unsigned int zoneId_0_0_ : 16;

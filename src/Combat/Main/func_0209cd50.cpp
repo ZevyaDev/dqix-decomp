@@ -17,8 +17,8 @@ enum { Enum_0209cd50_10120 = 0x2788, Enum_0209cd50_10118 = 0x2786 };
 #endif
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void* func_02011584(void* gameState);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" void* func_02011584(void* arg0);
+extern "C" int _s32_div_f(int arg0, int arg1);
 struct Struct_02095924_2;
 struct Struct_02099950;
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);

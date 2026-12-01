@@ -76,7 +76,7 @@ extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void LoadToSubObjVRAM(const void* src, unsigned int offset, unsigned int size);
 
 #if defined(jpn)
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_0205c9ac(struct Canvas_020200c0_4* arg0, short arg1, short arg2, int arg3, int arg4, int arg5,
                               unsigned char arg6, unsigned char arg7);
 extern char data_020ef464[];

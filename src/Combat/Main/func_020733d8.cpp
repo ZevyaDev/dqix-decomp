@@ -25,11 +25,11 @@ enum { Enum_020733d8_24 = 0x18, Enum_020733d8_96 = 0x60 };
 #endif
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int func_ov017_021a20c0(int arg0, int arg1, int arg2);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void* func_0202ae18(void);
-extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int length);
+extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
 struct LocalWireless_0202b2f0;

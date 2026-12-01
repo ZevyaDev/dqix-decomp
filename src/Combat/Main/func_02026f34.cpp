@@ -16,7 +16,7 @@
 struct GlobalFlags_02012de8;
 
 extern "C" void* func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
 
 struct Struct_020fdc60_4 {
     unsigned char slideState_0_;

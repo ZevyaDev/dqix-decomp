@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 
 // USA: GetEnemyLineupGap_ov000_02167b5c
 extern "C" ARM int GetEnemyLineupGap_ov000_02167b5c(int lineupWidth, int enemyCount) {

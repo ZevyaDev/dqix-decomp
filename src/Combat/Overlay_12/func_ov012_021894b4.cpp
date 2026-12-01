@@ -91,7 +91,7 @@ extern "C" void SetMessageNumberWidth_020465f0(void* window, int index, int widt
 extern "C" void func_020474a8(void* arg0, int arg1, const char* arg2, char* arg3);
 #else
 extern "C" int func_020420e8(const char* arg0, int arg1);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 
 extern "C" const short data_ov012_0218af92[];
