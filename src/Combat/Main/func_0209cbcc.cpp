@@ -18,17 +18,17 @@ struct Struct_0201f040_3;
 extern char data_020f1744;
 extern char data_020f1718;
 
-// USA: func_0209cbcc
-extern "C" ARM void func_0209cbcc(void*) {
-    int var0;
-    char var1[0x430];
+// USA: LoadZoneMusicOverrides_0209cbcc
+extern "C" ARM void LoadZoneMusicOverrides_0209cbcc(void*) {
+    int fileSize;
+    char runner[0x430];
 
     BackgroundLoader::AddLockGlobal();
-    if (LoadFileIntoMemory(&data_020f1744, &g_fileScratchSpace, (unsigned int*)&var0) != 0) {
-        ((Script*)((struct Struct_0201f040*)var1))->Initialize();
-        ((Script*)var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1718);
-        ((Script*)((struct Struct_0201f040_2*)var1))->Load((struct Struct_02013fb4*)&g_fileScratchSpace, var0);
-        ((Script*)((struct Struct_0201f040_3*)var1))->Execute();
+    if (LoadFileIntoMemory(&data_020f1744, &g_fileScratchSpace, (unsigned int*)&fileSize) != 0) {
+        ((Script*)((struct Struct_0201f040*)runner))->Initialize();
+        ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1718);
+        ((Script*)((struct Struct_0201f040_2*)runner))->Load((struct Struct_02013fb4*)&g_fileScratchSpace, fileSize);
+        ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
     }
     BackgroundLoader::RemoveLockGlobal();
 }

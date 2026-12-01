@@ -35,7 +35,7 @@ extern "C" void SaveBMDJEntryVisibility_02017c58(void*);
 extern "C" int func_02046cc8(Struct_02046f84*);
 extern "C" int func_0204700c(Struct_02046f84*);
 extern "C" void* func_ov017_021b8478(void*);
-extern "C" void func_0209c480(MusicManager_02109bf4_4*, int);
+extern "C" void StartBattleMusic_0209c480(MusicManager_02109bf4_4*, int);
 extern "C" void SetMusicVolume_0209c2e0(MusicManager_02109bf4_4*, int, int);
 extern "C" void SetSoundEffectVolume_0205e944(void*, int);
 extern "C" void CloseMessageWindow_02043124(void*);
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov017_021b6290(Struct_ov017_021b6290* arg0) {
                 var4->RemoveTask(arg0->unknown_100_);
                 arg0->unknown_100_ = BackgroundLoader::TaskStatus_Invalid;
             }
-            func_0209c480(&gMusicManager_02109bf4, var6);
+            StartBattleMusic_0209c480(&gMusicManager_02109bf4, var6);
             SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 127, 0);
             SetSoundEffectVolume_0205e944(gSoundEffectManager_02108760, 127);
             SetFlags04(var1, 0x40);

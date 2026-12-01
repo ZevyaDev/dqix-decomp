@@ -5,16 +5,16 @@ struct Struct_0209cb94_2 {
 };
 
 struct Struct_0209cb94 {
-    struct Struct_0209cb94_2* unknown_0_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    struct Struct_0209cb94_2* pEntries_0_;
+    unsigned char count_4_;
+    unsigned char capacity_5_;
 };
 
-// USA: func_0209ccc8
-extern "C" ARM void func_0209ccc8(struct Struct_0209cb94* arg0, struct Struct_0209cb94_2* arg1) {
-    unsigned char var0 = arg0->unknown_4_;
-    if (var0 < (unsigned int)arg0->unknown_5_) {
-        arg0->unknown_4_ = var0 + 1;
-        arg0->unknown_0_[var0] = *arg1;
+// USA: AppendZoneMusicOverride_0209ccc8
+extern "C" ARM void AppendZoneMusicOverride_0209ccc8(struct Struct_0209cb94* overrides, struct Struct_0209cb94_2* override) {
+    unsigned char count = overrides->count_4_;
+    if (count < (unsigned int)overrides->capacity_5_) {
+        overrides->count_4_ = count + 1;
+        overrides->pEntries_0_[count] = *override;
     }
 }
