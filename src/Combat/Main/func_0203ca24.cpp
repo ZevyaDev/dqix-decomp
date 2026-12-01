@@ -18,7 +18,7 @@ extern "C" void EnableCameraTurning_020a27ac(void* camera);
 struct Struct_0203ca24;
 extern "C" void func_0203cedc(struct Struct_0203ca24* arg0, int arg1, int arg2);
 struct Struct_0203ca24_2;
-extern "C" void func_0203f1e4(struct Struct_0203ca24_2* arg0, const char* arg1);
+extern "C" void SetNPCSpriteAnimationByName_0203f1e4(struct Struct_0203ca24_2* sprite, const char* animationName);
 
 enum { Enum_0203ca24_m1 = -1 };
 
@@ -98,5 +98,5 @@ tail:
         }
     }
 
-    func_0203f1e4((struct Struct_0203ca24_2*)arg0, var0);
+    SetNPCSpriteAnimationByName_0203f1e4((struct Struct_0203ca24_2*)arg0, var0);
 }

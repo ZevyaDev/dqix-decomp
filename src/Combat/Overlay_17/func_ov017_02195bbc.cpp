@@ -28,7 +28,7 @@ extern "C" int GetTitleState_0201201c(void* gameState);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" Struct_0203dde0_2* GetNPCManager_0203cf4c();
 extern "C" void func_0203de84(void* arg0);
-extern "C" void func_0203dde0(Struct_0203dde0_2* arg0);
+extern "C" void UploadNPCSpriteTextures_0203dde0(Struct_0203dde0_2* npcManager);
 extern "C" void* func_0202ae18(void);
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
 extern "C" void DrawWorldEffects_02057a10(Struct_02057a10* effectManager);
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
         TestFlags04((GameResources*)(arg0->unknown_0_), 8) == 0) {
         var5 = GetNPCManager_0203cf4c();
         func_0203de84(var5);
-        func_0203dde0(var5);
+        UploadNPCSpriteTextures_0203dde0(var5);
     }
     if (GetGameMode_0200fb9c((char*)var3) == 6 || GetTitleState_0201201c(var3) == 5) {
         return;

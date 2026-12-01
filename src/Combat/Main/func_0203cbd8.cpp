@@ -9,7 +9,7 @@ struct Struct_0203cbd8 {
 };
 struct Struct_0203ca24_2;
 extern "C" int GetCameraYaw_0202e7f0(void*);
-extern "C" void func_0203f1e4(Struct_0203ca24_2*, const char*);
+extern "C" void SetNPCSpriteAnimationByName_0203f1e4(Struct_0203ca24_2*, const char*);
 extern Struct_020e7918 data_020e7920[4], data_020e7918[4], data_020e7938[8], data_020e7928[8];
 extern const char* data_020efd00[];
 static inline Struct_020e7918* inline_0203cbd8(Struct_020e7918* arg0, int arg1) { return &arg0[arg1]; }
@@ -40,5 +40,5 @@ extern "C" ARM void func_0203cbd8(Struct_0203cbd8* arg0, void* arg1) {
     if (!var2) return;
     if (var2->unknown_1_) arg0->unknown_50_ |= 2;
     else arg0->unknown_50_ &= ~2;
-    func_0203f1e4((Struct_0203ca24_2*)arg0, data_020efd00[var2->unknown_0_]);
+    SetNPCSpriteAnimationByName_0203f1e4((Struct_0203ca24_2*)arg0, data_020efd00[var2->unknown_0_]);
 }
