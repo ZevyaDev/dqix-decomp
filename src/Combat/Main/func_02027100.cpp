@@ -45,8 +45,8 @@ extern "C" ARM void func_02027100(unsigned char* arg0) {
             continue;
         }
         Struct_020fdc60_2* var5 = &data_020fdc60[var1];
-        func_0201fca0(var5, var1, var3);
-        func_0201fd38(var5, var1, var3);
+        DrawPartyMemberPanelHP_0201fca0(var5, var1, var3);
+        DrawPartyMemberPanelMP_0201fd38(var5, var1, var3);
         int var6 = (int)var5->unknown_10_;
         DrawMetatileAt_0202756c(arg0, var1 << 18, var6 << 12, (var3 + 1) & 0xff,
             (var3 + 0x3c) & 0xff, 0, (unsigned short)var3, 0xff, 0x1000, 0x1000);

@@ -9,24 +9,24 @@ enum { Enum_0201fca0_24 = 0x18 };
 
 #include "GameState/GameState.h"
 
-// USA: func_0201fca0
+// USA: DrawPartyMemberPanelHP_0201fca0
 
 struct Struct_020fdcb0_4 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int currHP_0_;
+    int currMP_4_;
+    int maxHP_8_;
+    int maxMP_c_;
     int unknown_10_[4];
 };
 
 extern struct Struct_020fdcb0_4 gPartyStatsCache_020fdcb0[];
 
-extern "C" ARM void func_0201fca0(Struct_020fdc60_2* arg0, int arg1, int arg2) {
-    if (GameState::GetInstance()->GetPartyMemberByIndex(arg2) != NULL) {
-        struct Struct_020fdcb0_4* var0 = &gPartyStatsCache_020fdcb0[arg2];
-        int var1 = var0->unknown_0_;
-        if (var1 >= 0) {
-            func_0201fdd0(arg0, arg1, arg2, var1, var0->unknown_8_, 0x30, 0x10, 7, Enum_0201fca0_24, 9, 0xa, 0);
+extern "C" ARM void DrawPartyMemberPanelHP_0201fca0(Struct_020fdc60_2* panel, int panelIndex, int memberIndex) {
+    if (GameState::GetInstance()->GetPartyMemberByIndex(memberIndex) != NULL) {
+        struct Struct_020fdcb0_4* stats = &gPartyStatsCache_020fdcb0[memberIndex];
+        int currHP = stats->currHP_0_;
+        if (currHP >= 0) {
+            func_0201fdd0(panel, panelIndex, memberIndex, currHP, stats->maxHP_8_, 0x30, 0x10, 7, Enum_0201fca0_24, 9, 0xa, 0);
         }
     }
 }

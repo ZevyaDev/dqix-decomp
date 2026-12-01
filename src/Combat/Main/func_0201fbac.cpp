@@ -1,24 +1,24 @@
 #include <globaldefs.h>
 
 struct Struct_0201fbac {
-    unsigned char unknown_0_;    // +0
-    unsigned char unknown_1_;       // +1
+    unsigned char slideState_0_;    // +0
+    unsigned char requestedState_1_;       // +1
     unsigned char unknown_2_;       // +2
     unsigned char unknown_3_;       // +3
-    unsigned short unknown_4_;      // +4
+    unsigned short showTime_4_;      // +4
     unsigned short unknown_6_;      // +6
     int unknown_8_;                 // +8
     int unknown_c_;                 // +0xc
     int unknown_10_;                // +0x10
 };
 
-// USA: func_0201fbac
-extern "C" ARM void func_0201fbac(struct Struct_0201fbac* arg0) {
-    unsigned char var0 = arg0->unknown_0_;
-    if (var0 == 1 || var0 == 4) {
-        arg0->unknown_1_ = 3;
-    } else if (var0 == 2) {
-        arg0->unknown_10_ = 0x43080000;
+// USA: ShowPartyMemberPanel_0201fbac
+extern "C" ARM void ShowPartyMemberPanel_0201fbac(struct Struct_0201fbac* panel) {
+    unsigned char slideState = panel->slideState_0_;
+    if (slideState == 1 || slideState == 4) {
+        panel->requestedState_1_ = 3;
+    } else if (slideState == 2) {
+        panel->unknown_10_ = 0x43080000;
     }
-    arg0->unknown_4_ = 0;
+    panel->showTime_4_ = 0;
 }

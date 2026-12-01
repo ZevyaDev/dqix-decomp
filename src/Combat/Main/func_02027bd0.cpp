@@ -5,42 +5,42 @@
 extern int gPartyStatsCache_020fdcb0[][8];
 extern int data_020fdcb8[][8];
 
-// USA: func_02027bd0
-extern "C" ARM int func_02027bd0(int arg0) {
-    int var0, var1;
-    GameState* var2;
-    GameObject* var3;
-    float var4;
-    int var5;
+// USA: GetPartyMemberHPLevel_02027bd0
+extern "C" ARM int GetPartyMemberHPLevel_02027bd0(int memberIndex) {
+    int currHP, maxHP;
+    GameState* gameState;
+    GameObject* member;
+    float hpRatio;
+    int isValidIndex;
 
-    var5 = (arg0 >= 0) && (arg0 <= 3);
-    if (!var5) {
+    isValidIndex = (memberIndex >= 0) && (memberIndex <= 3);
+    if (!isValidIndex) {
         return 1;
     }
 
-    var0 = gPartyStatsCache_020fdcb0[arg0][0];
-    var1 = data_020fdcb8[arg0][0];
-    if (var0 < 0) {
+    currHP = gPartyStatsCache_020fdcb0[memberIndex][0];
+    maxHP = data_020fdcb8[memberIndex][0];
+    if (currHP < 0) {
         return 1;
     }
-    if (var1 <= 0) {
-        return 1;
-    }
-
-    var2 = GameState::GetInstance();
-    var3 = var2->GetPartyMemberByIndex(arg0);
-    if (var3 == NULL) {
+    if (maxHP <= 0) {
         return 1;
     }
 
-    var4 = (float)var0 / (float)var1;
-    if (var4 <= 0.0f) {
+    gameState = GameState::GetInstance();
+    member = gameState->GetPartyMemberByIndex(memberIndex);
+    if (member == NULL) {
+        return 1;
+    }
+
+    hpRatio = (float)currHP / (float)maxHP;
+    if (hpRatio <= 0.0f) {
         return 2;
     }
-    if (var4 <= 0.08f) {
+    if (hpRatio <= 0.08f) {
         return 3;
     }
-    if (var4 <= 0.25f) {
+    if (hpRatio <= 0.25f) {
         return 4;
     }
     return 1;

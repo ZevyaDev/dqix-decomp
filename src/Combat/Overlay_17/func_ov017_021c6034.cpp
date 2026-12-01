@@ -8,8 +8,8 @@
 extern "C" void* func_0202ae18(void);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_02027288(unsigned char* arg0, int arg1);
-extern "C" void func_0202738c(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void ShowPartyMemberPanels_02027288(unsigned char* subScreenDisplay, int memberIndex);
+extern "C" void SetPartyMemberPanelFlags_0202738c(void* subScreenDisplay, int isSet, int flagBits, int memberIndex);
 
 // USA: func_ov017_021c6034
 extern "C" ARM void func_ov017_021c6034(signed char* arg0) {
@@ -25,8 +25,8 @@ extern "C" ARM void func_ov017_021c6034(signed char* arg0) {
     unsigned char* var3 = *(unsigned char**)(var2 + Enum_ov017_021c6034_1744);
     for (int var4 = 0; var4 < 4; var4++) {
         if (arg0[var4] == 1) {
-            func_02027288(var3, var4);
-            func_0202738c(var3, 1, 1, var4);
+            ShowPartyMemberPanels_02027288(var3, var4);
+            SetPartyMemberPanelFlags_0202738c(var3, 1, 1, var4);
         }
     }
 }

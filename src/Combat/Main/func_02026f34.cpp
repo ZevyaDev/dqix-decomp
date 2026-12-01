@@ -19,36 +19,36 @@ extern "C" void* func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
 
 struct Struct_020fdc60_4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char slideState_0_;
+    unsigned char requestedState_1_;
+    unsigned char flags_2_;
     unsigned char unknown_3_;
-    unsigned short unknown_4_;
+    unsigned short showTime_4_;
     char unknown_6_[0x14 - 6];
 };
 
 struct Struct_0201fc40 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char slideState_0_;
+    unsigned char requestedState_1_;
+    unsigned char flags_2_;
     unsigned char unknown_3_;
-    unsigned short unknown_4_;
+    unsigned short showTime_4_;
     char unknown_6_[0x14 - 6];
 };
 
 struct Struct_0201fbac {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char slideState_0_;
+    unsigned char requestedState_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
-    unsigned short unknown_4_;
+    unsigned short showTime_4_;
     char unknown_6_[0x14 - 6];
 };
 
 struct Struct_020fdcb0_5 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_;
-    unsigned char unknown_1d_;
+    unsigned char hasStatsChanged_1c_;
+    unsigned char hasLabelChanged_1d_;
 };
 
 struct Struct_02026f34 {
@@ -57,15 +57,15 @@ struct Struct_02026f34 {
 #else
     char unknown_0_[0x1b2];
 #endif
-    unsigned short unknown_1b2_;
+    unsigned short battleId_1b2_;
 };
 
 extern Struct_020fdc60_4 data_020fdc60[4];
 extern Struct_020fdcb0_5 gPartyStatsCache_020fdcb0[4];
 
-extern "C" void func_0201fbac(struct Struct_0201fbac* arg0);
-extern "C" void func_0201fc40(struct Struct_0201fc40* arg0, int arg1);
-extern "C" void func_0201fa2c(Struct_020fdc60_4* arg0, unsigned int arg1);
+extern "C" void ShowPartyMemberPanel_0201fbac(struct Struct_0201fbac* panel);
+extern "C" void ShowPartyMemberPanelForTime_0201fc40(struct Struct_0201fc40* panel, int showTime);
+extern "C" void UpdatePartyMemberPanelSlide_0201fa2c(Struct_020fdc60_4* panel, unsigned int deltaTime);
 extern "C" void func_020200c0(int arg0, void* arg1);
 
 typedef void (*Type_02026f34)(Struct_020fdc60_4* obj, unsigned int arg, unsigned char id);
@@ -99,32 +99,32 @@ extern "C" ARM void func_02026f34(void* arg0) {
         if (var9 == NULL) continue;
 
         int var10 = 0;
-        if (var7->unknown_1c_) var10 = 0x7d0;
+        if (var7->hasStatsChanged_1c_) var10 = 0x7d0;
 
-        if (var7->unknown_1d_ || (var0[0x55e] & var8)) {
+        if (var7->hasLabelChanged_1d_ || (var0[0x55e] & var8)) {
             func_020200c0((signed char)var5, (char*)var0 + 0xe8 + var5 * 0x28);
             var0[0x55e] &= ~var8;
         }
 
-        if (data_020fdc60[0].unknown_2_ & 2) {
-            func_0201fbac((struct Struct_0201fbac*)var6);
+        if (data_020fdc60[0].flags_2_ & 2) {
+            ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)var6);
         } else {
-            if ((var6->unknown_2_ & 1) && ((Struct_02026f34*)var9)->unknown_1b2_ == 0) {
-                var6->unknown_2_ &= ~1;
-                var6->unknown_4_ = 0x7d0;
-            } else if (((Struct_02026f34*)var9)->unknown_1b2_ != 0) {
-                func_0201fbac((struct Struct_0201fbac*)var6);
-                var6->unknown_2_ |= 1;
+            if ((var6->flags_2_ & 1) && ((Struct_02026f34*)var9)->battleId_1b2_ == 0) {
+                var6->flags_2_ &= ~1;
+                var6->showTime_4_ = 0x7d0;
+            } else if (((Struct_02026f34*)var9)->battleId_1b2_ != 0) {
+                ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)var6);
+                var6->flags_2_ |= 1;
             } else if (var10 > 0 && (var0 + var5)[0x558]) {
-                func_0201fc40((struct Struct_0201fc40*)var6, var10);
+                ShowPartyMemberPanelForTime_0201fc40((struct Struct_0201fc40*)var6, var10);
             }
         }
-        ((Type_02026f34)func_0201fa2c)(var6, var2, var5);
+        ((Type_02026f34)UpdatePartyMemberPanelSlide_0201fa2c)(var6, var2, var5);
 
-        if (var7->unknown_1c_) {
+        if (var7->hasStatsChanged_1c_) {
             (var0 + var5)[0x558] = 1;
         }
-        var7->unknown_1d_ = 0;
-        var7->unknown_1c_ = 0;
+        var7->hasLabelChanged_1d_ = 0;
+        var7->hasStatsChanged_1c_ = 0;
     }
 }

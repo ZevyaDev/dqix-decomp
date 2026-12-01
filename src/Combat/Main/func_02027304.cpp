@@ -9,23 +9,23 @@ enum { Enum_02027304_1880 = 0x758 };
 
 #include "Combat/ActionState.h"
 
-// USA: func_02027304
-extern "C" ARM void func_02027304(unsigned char *arg0, int arg1) {
-    if (arg1 < 0) {
-        int var0;
-        for (var0 = 0; var0 < 4; var0++) {
-            func_0201fbe0(&data_020fdc60[var0], 0);
+// USA: HidePartyMemberPanels_02027304
+extern "C" ARM void HidePartyMemberPanels_02027304(unsigned char *subScreenDisplay, int memberIndex) {
+    if (memberIndex < 0) {
+        int i;
+        for (i = 0; i < 4; i++) {
+            HidePartyMemberPanel_0201fbe0(&data_020fdc60[i], 0);
         }
         return;
     }
-    if (arg1 >= 4) return;
+    if (memberIndex >= 4) return;
     {
-        int var1;
-        unsigned char *var2;
-        for (var1 = 0; var1 < 4; var1++) {
-            var2 = arg0 + var1;
-            if (arg1 == var2[Enum_02027304_1880]) {
-                func_0201fbe0(&data_020fdc60[var1], 0);
+        int panelIndex;
+        unsigned char *slotBase;
+        for (panelIndex = 0; panelIndex < 4; panelIndex++) {
+            slotBase = subScreenDisplay + panelIndex;
+            if (memberIndex == slotBase[Enum_02027304_1880]) {
+                HidePartyMemberPanel_0201fbe0(&data_020fdc60[panelIndex], 0);
                 return;
             }
         }

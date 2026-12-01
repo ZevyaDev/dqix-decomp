@@ -8,34 +8,34 @@ enum { Enum_0202738c_1880 = 0x6ac };
 enum { Enum_0202738c_1880 = 0x758 };
 #endif
 
-// USA: func_0202738c
-extern "C" ARM void func_0202738c(unsigned char *arg0, int arg1, int arg2, int arg3) {
-    if (arg3 < 0) {
-        int var0;
-        for (var0 = 0; var0 < 4; var0++) {
-            Struct_020fdc60 *var1 = &data_020fdc60[var0];
-            if (arg1) {
-                var1->unknown_2_ = var1->unknown_2_ | arg2;
+// USA: SetPartyMemberPanelFlags_0202738c
+extern "C" ARM void SetPartyMemberPanelFlags_0202738c(unsigned char *subScreenDisplay, int isSet, int flagBits, int memberIndex) {
+    if (memberIndex < 0) {
+        int i;
+        for (i = 0; i < 4; i++) {
+            Struct_020fdc60 *panel = &data_020fdc60[i];
+            if (isSet) {
+                panel->flags_2_ = panel->flags_2_ | flagBits;
             } else {
-                var1->unknown_2_ = var1->unknown_2_ & ~arg2;
+                panel->flags_2_ = panel->flags_2_ & ~flagBits;
             }
         }
         return;
     }
-    if (arg3 >= 4) return;
+    if (memberIndex >= 4) return;
     {
-        int var2;
-        unsigned char *var3;
-        Struct_020fdc60 *var4;
-        for (var2 = 0; var2 < 4; var2++) {
-            var3 = arg0 + var2;
-            var4 = &data_020fdc60[var2];
-            if (arg3 == var3[Enum_0202738c_1880]) {
-                if (arg1) {
-                    var4->unknown_2_ = var4->unknown_2_ | arg2;
+        int panelIndex;
+        unsigned char *slotBase;
+        Struct_020fdc60 *slotPanel;
+        for (panelIndex = 0; panelIndex < 4; panelIndex++) {
+            slotBase = subScreenDisplay + panelIndex;
+            slotPanel = &data_020fdc60[panelIndex];
+            if (memberIndex == slotBase[Enum_0202738c_1880]) {
+                if (isSet) {
+                    slotPanel->flags_2_ = slotPanel->flags_2_ | flagBits;
                     return;
                 }
-                var4->unknown_2_ = var4->unknown_2_ & ~arg2;
+                slotPanel->flags_2_ = slotPanel->flags_2_ & ~flagBits;
                 return;
             }
         }
