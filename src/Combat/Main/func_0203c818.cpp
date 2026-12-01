@@ -2,7 +2,7 @@
 #include "NitroSDK/Matrix.h"
 
 struct Struct_0203c818_3;
-extern "C" void func_0203f20c(Struct_0203c818_3*);
+extern "C" void AdvanceNPCSpriteAnimation_0203f20c(Struct_0203c818_3*);
 extern "C" void func_0203ca24(void* arg0, void* arg1);
 struct Struct_0203c818;
 extern "C" void func_0203c960(Struct_0203c818*);
@@ -23,7 +23,7 @@ struct Struct_0203c818_2 {
 
 // USA: func_0203c818
 extern "C" ARM void func_0203c818(Struct_0203c818_2* arg0, void* arg1, int arg2, int arg3) {
-    func_0203f20c((Struct_0203c818_3*)arg0);
+    AdvanceNPCSpriteAnimation_0203f20c((Struct_0203c818_3*)arg0);
 
     if ((arg0->unknown_5c_ & 0x10) || (arg0->unknown_5c_ & 0x20)) {
         func_0203ca24(arg0, arg1);

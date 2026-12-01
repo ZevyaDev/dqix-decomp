@@ -35,7 +35,7 @@
 struct NPCSpriteCache_02040468;
 struct Struct_0203f2b0_2 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_, unknown_6_;
+    unsigned short unknown_4_, numTextures_6_;
     unsigned char unknown_8_[0xc];
     unsigned int unknown_14_;
 };
@@ -73,8 +73,8 @@ union Struct_020e79cc {
     unsigned int unknown1_0_[3];
 };
 extern "C" Struct_0203f53c_2* GetNPCSpriteSlot_02040468(NPCSpriteCache_02040468*, int);
-extern "C" void* func_0203f1c8(unsigned char*, unsigned int);
-extern "C" Struct_0203f53c_5* func_0203f354(Struct_0203f2b0_2*, unsigned int);
+extern "C" void* GetNPCSpriteAnimation_0203f1c8(unsigned char*, unsigned int);
+extern "C" Struct_0203f53c_5* GetNPCSpriteTexture_0203f354(Struct_0203f2b0_2*, unsigned int);
 extern "C" void* func_0202ed74(void*);
 extern "C" int func_020c56b0(int*);
 extern "C" int GetCameraYaw_0202e7f0(void*);
@@ -96,9 +96,9 @@ extern "C" ARM int func_0203f53c(Struct_0203f53c* arg0, void* arg1, int arg2) {
     if (arg0->unknown_28_ < 0) return 0;
     Struct_0203f53c_2* var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
     if (!var0) return 0;
-    Struct_0203f53c_3* var1 = (Struct_0203f53c_3*)func_0203f1c8((unsigned char*)&var0->unknown_10_, arg0->unknown_44_);
+    Struct_0203f53c_3* var1 = (Struct_0203f53c_3*)GetNPCSpriteAnimation_0203f1c8((unsigned char*)&var0->unknown_10_, arg0->unknown_44_);
     if (!var1) return 0;
-    Struct_0203f53c_5* var2 = func_0203f354(&var0->unknown_10_, var1->unknown_10_[arg0->unknown_48_]);
+    Struct_0203f53c_5* var2 = GetNPCSpriteTexture_0203f354(&var0->unknown_10_, var1->unknown_10_[arg0->unknown_48_]);
     if (!var2) return 0;
     if (!var2->unknown_8_) return 0;
     Matrix3x3* var3 = (Matrix3x3*)func_0202ed74(arg1);

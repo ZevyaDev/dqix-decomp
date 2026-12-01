@@ -111,7 +111,7 @@ extern "C" void ResetGeometryEngine_020c52e8(void);
 extern "C" void ResetMatrixStacks_020c5414(void);
 extern "C" void func_ov017_0218eafc(GameResources* arg0, int arg1);
 extern "C" int func_0203e7b4(Struct_0203e624* arg0, void* arg1, unsigned char* arg2, void* arg3, unsigned int arg4, int arg5, int arg6, int arg7, int arg8);
-extern "C" unsigned int func_02040184(void* arg0, const char* arg1);
+extern "C" unsigned int FindNPCSpriteDataAnimation_02040184(void* spriteData, const char* animationName);
 extern "C" unsigned int func_020d8524(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 
@@ -279,7 +279,7 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
             var25 = data_020e7990;
             for (var26 = 0; var26 < 3; var26++, var25++)
             {
-                unsigned int var27 = func_02040184(&var14->unknown_10_, var25->unknown_0_);
+                unsigned int var27 = FindNPCSpriteDataAnimation_02040184(&var14->unknown_10_, var25->unknown_0_);
                 Struct_0203e8f8_5* var28 = (var14->unknown_28_ <= var27) ? 0 : &var14->unknown_2c_[var27];
                 if (var28 != 0 && var28->unknown_10_ != 0)
                 {

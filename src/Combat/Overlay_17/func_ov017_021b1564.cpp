@@ -101,7 +101,7 @@ extern "C" void SaveNPCStates_0203e0a0(void*, unsigned short);
 extern "C" void UnloadZone_ov017_0219bf74();
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" void UnloadFieldObjects_ov017_021a316c(GameResources*);
-extern "C" void func_0203d008(unsigned char*);
+extern "C" void SuspendNPCGraphics_0203d008(unsigned char*);
 extern "C" int func_ov006_02157d7c(Struct_ov017_021b1564*, unsigned int);
 extern "C" void func_ov006_02157cc0(Struct_ov017_021b1564*);
 extern "C" void func_02097b34(VRAMBankSwitch_020979c0*);
@@ -235,11 +235,11 @@ extern "C" ARM void func_ov017_021b1564(Struct_ov017_021b1564_7* arg0, Queue_020
             UnloadFieldObjects_ov017_021a316c(var1);
             var1->allocator_array_38[7].Reset();
         }
-        func_0203d008((unsigned char*)var10);
+        SuspendNPCGraphics_0203d008((unsigned char*)var10);
         SetFlags00(var1, 16);
         return;
     } else if (arg0->unknown_48_ == 4) {
-        func_0203d008((unsigned char*)GetNPCManager_0203cf4c());
+        SuspendNPCGraphics_0203d008((unsigned char*)GetNPCManager_0203cf4c());
         unsigned int var12 = GameState::GetInstance()->GetTickCount();
         if (!func_ov006_02157d7c(data_ov017_021d83ec, var12)) return;
         arg0->unknown_4a_ = data_ov017_021d83ec->unknown_434_;

@@ -91,7 +91,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void func_ov017_021a1178(GameResources*, int);
 extern "C" void func_0203983c(unsigned char*, int);
 extern "C" void ResetMessageWindow_02043204(char*);
-extern "C" void func_0203d008(unsigned char*);
+extern "C" void SuspendNPCGraphics_0203d008(unsigned char*);
 extern "C" void SaveNPCStates_0203e0a0(NPCManager_0203dce4_2*, unsigned short);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
@@ -112,7 +112,7 @@ extern "C" void func_ov023_021e338c(char*);
 extern "C" void func_ov023_021e3030(Struct_ov017_021a1284_8*);
 extern "C" void func_ov017_021a18c8(Struct_ov017_021a1284*);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources*);
-extern "C" void func_0203d018(unsigned char*);
+extern "C" void ResumeNPCGraphics_0203d018(unsigned char*);
 extern "C" void func_0203de2c(Struct_0203de2c_3*);
 extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void*);
 extern "C" void StageMonsterModelTemplateTextures_ov017_021a2840(GameResources*);
@@ -169,7 +169,7 @@ extern "C" ARM void func_ov017_021a1284(Struct_ov017_021a1284* arg0, void* arg1)
         StartMessage_0204500c((MessageWindow_02021b84*)var8, (char*)&var9, 0, 0xe3);
 #endif
         ResetMessageWindow_02043204((char*)var8);
-        func_0203d008((unsigned char*)var3);
+        SuspendNPCGraphics_0203d008((unsigned char*)var3);
         SaveNPCStates_0203e0a0(var3, var2->currentZoneID_);
         SetFlags00(var7, 0x10);
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021a1284_95744);
@@ -236,7 +236,7 @@ extern "C" ARM void func_ov017_021a1284(Struct_ov017_021a1284* arg0, void* arg1)
         UnloadFieldObjects_ov017_021a316c(var7);
         var7->allocator_array_38[7].Reset();
         LoadFieldIcons_ov017_0219b624(var7);
-        func_0203d018((unsigned char*)var3);
+        ResumeNPCGraphics_0203d018((unsigned char*)var3);
         func_0203de2c((Struct_0203de2c_3*)var3);
         StageAllPartyMemberTextures_ov017_0218f79c(var7);
         StageMonsterModelTemplateTextures_ov017_021a2840(var7);

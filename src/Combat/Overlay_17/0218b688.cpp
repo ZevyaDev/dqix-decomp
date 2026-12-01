@@ -304,7 +304,7 @@ extern "C" void PlayPendingSound_0203aa08(void* manager);
 extern "C" void UpdateSound_020bbd9c();
 extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
-extern "C" void func_0203dd94(char*);
+extern "C" void FlushNPCSpriteTextures_0203dd94(char*);
 extern "C" void func_ov017_0219a188(void* arg0);
 extern "C" void func_ov017_021a63cc(void* arg0);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
@@ -950,7 +950,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
             SleepOrCycleCurrentContext_020d9834(0);
         }
         var8->RemoveAllLocks();
-        func_0203dd94((char*)var14);
+        FlushNPCSpriteTextures_0203dd94((char*)var14);
         func_ov017_0219a188(arg0);
         func_ov017_021a63cc(arg0);
         if (data_ov017_021d82e0.unknown_0_ == 0) {
