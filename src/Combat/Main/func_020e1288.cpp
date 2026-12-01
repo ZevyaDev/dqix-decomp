@@ -1,21 +1,21 @@
 #include <globaldefs.h>
 
-struct Struct_020e1288_2 {
+struct CanvasRectDefinition_020e1288_2 {
     unsigned char unknown_0_[0xa];
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char width_a_;
+    unsigned char height_b_;
 };
 
-struct Struct_020e1288 {
+struct CanvasLayout_020e1288 {
     unsigned char unknown_0_[8];
-    struct Struct_020e1288_2* unknown_8_;
+    struct CanvasRectDefinition_020e1288_2* pRectDefinitions_8_;
 };
 
-// USA: func_020e1288
-extern "C" ARM int func_020e1288(struct Struct_020e1288* arg0) {
-    struct Struct_020e1288_2* var0 = arg0->unknown_8_;
-    if (var0 != NULL) {
-        return (var0->unknown_a_ * var0->unknown_b_) >> 1;
+// USA: GetFirstCanvasRectBytes_020e1288
+extern "C" ARM int GetFirstCanvasRectBytes_020e1288(struct CanvasLayout_020e1288* layout) {
+    struct CanvasRectDefinition_020e1288_2* firstRectDefinition = layout->pRectDefinitions_8_;
+    if (firstRectDefinition != NULL) {
+        return (firstRectDefinition->width_a_ * firstRectDefinition->height_b_) >> 1;
     }
     return 0;
 }

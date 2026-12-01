@@ -6,30 +6,30 @@ extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" extern int LoadToMainObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 extern "C" extern int LoadToSubObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 
-struct Struct_020e1674 {
+struct CanvasLayout_020e1674 {
     char unknown_0_[0x3e];
-    unsigned char unknown_3e_;
+    unsigned char isSubScreen_3e_;
 };
-struct Struct_020e1674_2 {
+struct CanvasWindow_020e1674_2 {
     char unknown_0_[4];
-    struct Struct_020e1674* unknown_4_;
+    struct CanvasLayout_020e1674* pLayout_4_;
 };
-extern "C" void func_020e1674(struct Struct_020e1674_2* arg0, int arg1, int arg2);
+extern "C" void ApplyCanvasWindowTextColor_020e1674(struct CanvasWindow_020e1674_2* canvasWindow, int paletteEntry, int textColorIndex);
 
-// USA: func_020e16f4
-extern "C" ARM void func_020e16f4(struct Struct_020e1674_2* arg0) {
-    int var0;
+// USA: LoadCanvasWindowPalette_020e16f4
+extern "C" ARM void LoadCanvasWindowPalette_020e16f4(struct CanvasWindow_020e1674_2* canvasWindow) {
+    int paletteData;
 
-    if (arg0->unknown_4_ == NULL) return;
-    var0 = *(int*)(GetResources_0200fb8c((int*)GameState::GetInstance()) + 0x2c);
-    if (var0 == 0) return;
-    CleanInvalidateCacheRange((const void*)((void*)(var0 + 0xc)), 0x20);
-    if (arg0->unknown_4_->unknown_3e_ == 0) {
-        LoadToMainObjStandardPalette(var0 + 0xc, 0x1c0, 0x20);
+    if (canvasWindow->pLayout_4_ == NULL) return;
+    paletteData = *(int*)(GetResources_0200fb8c((int*)GameState::GetInstance()) + 0x2c);
+    if (paletteData == 0) return;
+    CleanInvalidateCacheRange((const void*)((void*)(paletteData + 0xc)), 0x20);
+    if (canvasWindow->pLayout_4_->isSubScreen_3e_ == 0) {
+        LoadToMainObjStandardPalette(paletteData + 0xc, 0x1c0, 0x20);
     } else {
-        LoadToSubObjStandardPalette(var0 + 0xc, 0x1c0, 0x20);
+        LoadToSubObjStandardPalette(paletteData + 0xc, 0x1c0, 0x20);
     }
-    CleanCacheRange((void*)(var0 + 0xc), 0x20);
-    func_020e1674(arg0, 9, 0);
-    func_020e1674(arg0, 0xb, 0);
+    CleanCacheRange((void*)(paletteData + 0xc), 0x20);
+    ApplyCanvasWindowTextColor_020e1674(canvasWindow, 9, 0);
+    ApplyCanvasWindowTextColor_020e1674(canvasWindow, 0xb, 0);
 }

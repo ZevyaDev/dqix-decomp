@@ -1,75 +1,75 @@
 #include <globaldefs.h>
 
-struct Struct_020ee958 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+struct CanvasRectSize_020ee958 {
+    unsigned char width_0_;
+    unsigned char height_1_;
     unsigned char unknown_2_[2];
-    unsigned int unknown_4_;
+    unsigned int oamSizeBits_4_;
 };
 
-struct Struct_020e1438 {
-    unsigned int unknown_0_;
+struct CanvasRectDefinition_020e1438 {
+    unsigned int oamSizeBits_0_;
     unsigned int unknown_4_;
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char x_8_;
+    unsigned char y_9_;
+    unsigned char width_a_;
+    unsigned char height_b_;
 };
 
-extern Struct_020ee958 data_020ee958[];
+extern CanvasRectSize_020ee958 data_020ee958[];
 
 #pragma opt_common_subs off
 
-// USA: func_020e1438
-extern "C" ARM unsigned int func_020e1438(Struct_020e1438* arg0, unsigned int arg1,
-                                                      unsigned int arg2, unsigned int arg3,
-                                                      unsigned int arg4, unsigned int arg5) {
-    unsigned int var0;
-    unsigned int var1;
-    unsigned char var2;
+// USA: FillCanvasRectDefinitions_020e1438
+extern "C" ARM unsigned int FillCanvasRectDefinitions_020e1438(CanvasRectDefinition_020e1438* rectDefinitions, unsigned int maxRectCount,
+                                                      unsigned int x, unsigned int y,
+                                                      unsigned int width, unsigned int height) {
+    unsigned int rectCount;
+    unsigned int offsetY;
+    unsigned char rectX;
 
-    if (arg1 == 0) {
+    if (maxRectCount == 0) {
         return 0;
     }
-    var0 = 0;
-    var1 = 0;
-    var2 = (unsigned char)arg2;
+    rectCount = 0;
+    offsetY = 0;
+    rectX = (unsigned char)x;
 
-    while (var1 < arg5) {
-        Struct_020ee958* var3 = 0;
-        Struct_020ee958* var4 = data_020ee958;
-        unsigned int var5 = 0;
-        unsigned int var6 = arg5 - var1;
+    while (offsetY < height) {
+        CanvasRectSize_020ee958* rectSize = 0;
+        CanvasRectSize_020ee958* sizeEntry = data_020ee958;
+        unsigned int sizeIndex = 0;
+        unsigned int remainingHeight = height - offsetY;
 
-        while (var5 < 12) {
-            if (var4->unknown_0_ == arg4 && var4->unknown_1_ <= var6) {
-                var3 = var4;
+        while (sizeIndex < 12) {
+            if (sizeEntry->width_0_ == width && sizeEntry->height_1_ <= remainingHeight) {
+                rectSize = sizeEntry;
                 break;
             }
-            var5++;
-            var4++;
+            sizeIndex++;
+            sizeEntry++;
         }
 
-        if (var3 != 0) {
-            arg0[var0].unknown_8_ = var2;
-            arg0[var0].unknown_9_ = (unsigned char)(var1 + arg3);
-            arg0[var0].unknown_a_ = var3->unknown_0_;
-            arg0[var0].unknown_b_ = var3->unknown_1_;
-            arg0[var0].unknown_0_ = var3->unknown_4_;
-            var0++;
-            var1 += var3->unknown_1_;
+        if (rectSize != 0) {
+            rectDefinitions[rectCount].x_8_ = rectX;
+            rectDefinitions[rectCount].y_9_ = (unsigned char)(offsetY + y);
+            rectDefinitions[rectCount].width_a_ = rectSize->width_0_;
+            rectDefinitions[rectCount].height_b_ = rectSize->height_1_;
+            rectDefinitions[rectCount].oamSizeBits_0_ = rectSize->oamSizeBits_4_;
+            rectCount++;
+            offsetY += rectSize->height_1_;
         } else {
-            unsigned int var7 = arg4 >> 1;
-            unsigned int var8 = arg5 - var1;
-            var0 += func_020e1438(arg0 + var0, arg1 - var0, arg2, var1, var7, var8);
-            var0 += func_020e1438(arg0 + var0, arg1 - var0, arg2 + (arg4 >> 1), var1,
-                                               var7, var8);
+            unsigned int halfWidth = width >> 1;
+            unsigned int splitHeight = height - offsetY;
+            rectCount += FillCanvasRectDefinitions_020e1438(rectDefinitions + rectCount, maxRectCount - rectCount, x, offsetY, halfWidth, splitHeight);
+            rectCount += FillCanvasRectDefinitions_020e1438(rectDefinitions + rectCount, maxRectCount - rectCount, x + (width >> 1), offsetY,
+                                               halfWidth, splitHeight);
             break;
         }
 
-        if (var0 >= arg1) {
+        if (rectCount >= maxRectCount) {
             break;
         }
     }
-    return var0;
+    return rectCount;
 }

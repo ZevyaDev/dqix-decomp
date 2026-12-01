@@ -12,7 +12,7 @@ enum { Enum_020e1cdc_9_2 = 9, Enum_020e1cdc_1 = 1, Enum_020e1cdc_11_2 = 11, Enum
 struct Struct_020e1cdc { char unknown_0_[0x38]; unsigned char unknown_38_, unknown_39_, unknown_3a_, unknown_3b_; };
 struct Struct_020e1cdc_2 { const void* unknown_0_; Struct_020e1cdc* unknown_4_; unsigned char unknown_8_; };
 extern "C" int func_020420e8(int, unsigned char);
-extern "C" void func_020e1b2c(Struct_020e1cdc_2*, int);
+extern "C" void LayoutCanvasRects_020e1b2c(Struct_020e1cdc_2*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(Struct_020e1cdc_2*);
 extern "C" void DrawCanvasFrame_020e2110(Struct_020e1cdc_2*);
 extern "C" void func_020e2310(char*, int, int, int, int, unsigned char, unsigned char);
@@ -35,7 +35,7 @@ extern "C" ARM int BuildYesNoWindowText_020e1cdc(Struct_020e1cdc_2* canvasWindow
     canvasWindow->unknown_4_->unknown_38_ = 256 - (width + 2);
     canvasWindow->unknown_4_->unknown_3a_ = width;
 #endif
-    func_020e1b2c(canvasWindow, objVRAMEnd);
+    LayoutCanvasRects_020e1b2c(canvasWindow, objVRAMEnd);
     if (BeginCanvasStaging_020e1f1c(canvasWindow)) {
         canvasWindow->unknown_8_ = 0;
         DrawCanvasFrame_020e2110(canvasWindow);

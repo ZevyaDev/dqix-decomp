@@ -8,7 +8,7 @@
 
 struct Struct_ov017_021d83f0_7 { int unknown_0_; int unknown_4_; };
 extern Struct_ov017_021d83f0_7 data_ov017_021d83f0;
-extern "C" int func_ov011_02184694(int arg0);
+extern "C" int UpdateMenu_ov011_02184694(int menu);
 extern "C" int func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void);
 extern "C" int func_ov017_0219bddc(unsigned char* arg0);
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov017_021b2698(Struct_ov017_021b2698* arg0) {
     if (g_keyManager.TestKeysPressed(0x2000) != 0) {
         return 3;
     }
-    if (func_ov011_02184694(data_ov017_021d83f0.unknown_4_) != 0) {
+    if (UpdateMenu_ov011_02184694(data_ov017_021d83f0.unknown_4_) != 0) {
         return arg0->unknown_8_;
     }
     GameResources* var0 = GetGameResources();

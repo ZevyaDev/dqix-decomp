@@ -5,27 +5,27 @@ void CleanCacheRange(const void* addr, unsigned int size);
 extern "C" int LoadToMainObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 extern "C" int LoadToSubObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 
-struct Struct_020e1674 {
+struct CanvasLayout_020e1674 {
     char unknown_0_[0x3e];
-    unsigned char unknown_3e_;
+    unsigned char isSubScreen_3e_;
 };
-struct Struct_020e1674_2 {
+struct CanvasWindow_020e1674_2 {
     char unknown_0_[4];
-    struct Struct_020e1674* unknown_4_;
+    struct CanvasLayout_020e1674* pLayout_4_;
 };
 
-// USA: func_020e1674
-extern "C" ARM void func_020e1674(struct Struct_020e1674_2* arg0, int arg1, int arg2) {
-    int var0, var1;
-    if (arg2 < 0 || arg2 >= 2) return;
-    var1 = (int)((char*)arg0 + 0x22 + arg2 * 2);
-    var0 = arg1 * 2;
-    CleanInvalidateCacheRange((const void*)((const void*)(var1)), 2);
-    var0 += 0x1c0;
-    if (arg0->unknown_4_->unknown_3e_ == 0) {
-        LoadToMainObjStandardPalette(var1, var0, 2);
+// USA: ApplyCanvasWindowTextColor_020e1674
+extern "C" ARM void ApplyCanvasWindowTextColor_020e1674(struct CanvasWindow_020e1674_2* canvasWindow, int paletteEntry, int textColorIndex) {
+    int paletteOffset, textColorAddress;
+    if (textColorIndex < 0 || textColorIndex >= 2) return;
+    textColorAddress = (int)((char*)canvasWindow + 0x22 + textColorIndex * 2);
+    paletteOffset = paletteEntry * 2;
+    CleanInvalidateCacheRange((const void*)((const void*)(textColorAddress)), 2);
+    paletteOffset += 0x1c0;
+    if (canvasWindow->pLayout_4_->isSubScreen_3e_ == 0) {
+        LoadToMainObjStandardPalette(textColorAddress, paletteOffset, 2);
     } else {
-        LoadToSubObjStandardPalette(var1, var0, 2);
+        LoadToSubObjStandardPalette(textColorAddress, paletteOffset, 2);
     }
-    CleanCacheRange((const void*)(var1), 2);
+    CleanCacheRange((const void*)(textColorAddress), 2);
 }
