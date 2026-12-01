@@ -30,7 +30,7 @@ extern "C" ARM void func_020da074(Struct_020da034* arg0) {
         void* var5 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x400);
         var4.CreateTypeA(var5, 0x400);
         var4.Reset();
-        func_0209576c((Struct_020956b8*)var1, &var4, var2, var3, 0);
+        RunQuestCancelScript_0209576c((Struct_020956b8*)var1, &var4, var2, var3, 0);
         func_02095d30(var1, arg0->unknown_10_, 0);
         SignedAllocatorHeader* var6 = var4.GetSignedAllocator();
         if (var6) {

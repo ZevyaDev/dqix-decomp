@@ -37,9 +37,9 @@ extern char data_ov004_021705c0[];
 extern char data_ov004_021705d2[];
 #endif
 extern "C" int* GetQuestManager_02094d6c();
-extern "C" int func_020957f4(void*, Struct_02013fb4*, int);
-extern "C" int func_02095e90(Struct_02095e90*, SafeAllocator*);
-extern "C" int func_02095ee0(Struct_02095ee0*);
+extern "C" int CountQuestMessages_020957f4(void*, Struct_02013fb4*, int);
+extern "C" int QueueQuestSummaryLoad_02095e90(Struct_02095e90*, SafeAllocator*);
+extern "C" int FinishQuestSummaryLoad_02095ee0(Struct_02095ee0*);
 extern "C" void func_ov004_02166198();
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
 extern "C" int func_ov004_02166b40(void*);
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
             unsigned int var5;
             var1->GetLoadedFileByID(var0->unknown_44_, &var4, &var5);
             if (var4) {
-                var0->unknown_4e_ = func_020957f4(var2, (Struct_02013fb4*)var4, var5);
+                var0->unknown_4e_ = CountQuestMessages_020957f4(var2, (Struct_02013fb4*)var4, var5);
                 func_0208d860(&var0->unknown_c_, &var0->unknown_1c_, var4, var5, NULL, 0, 1);
             }
             var1->RemoveTask(var0->unknown_44_);
@@ -74,10 +74,10 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
             var0->unknown_50_0_ = 2;
         }
     } else if (var0->unknown_50_0_ == 2) {
-        func_02095e90((Struct_02095e90*)var2, &var0->unknown_1c_);
+        QueueQuestSummaryLoad_02095e90((Struct_02095e90*)var2, &var0->unknown_1c_);
         var0->unknown_50_0_ = 3;
     } else if (var0->unknown_50_0_ == 3) {
-        if (func_02095ee0((Struct_02095ee0*)var2) != 1) return var3;
+        if (FinishQuestSummaryLoad_02095ee0((Struct_02095ee0*)var2) != 1) return var3;
 #if defined(jpn)
         var0->unknown_44_ = var1->QueueLoadFile(data_ov004_02170e7d, 0);
 #else
@@ -89,7 +89,7 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
             void* var6;
             unsigned int var7;
             var1->GetLoadedFileByID(var0->unknown_44_, &var6, &var7);
-            if (var6) func_0209576c((Struct_020956b8*)var2, &var0->unknown_1c_, var6, var7, 0);
+            if (var6) RunQuestCancelScript_0209576c((Struct_020956b8*)var2, &var0->unknown_1c_, var6, var7, 0);
             var1->RemoveTask(var0->unknown_44_);
             var0->unknown_44_ = -1;
             var0->unknown_50_0_ = 5;

@@ -1,6 +1,5 @@
 #include <globaldefs.h>
 #if defined(jpn)
-#define func_02095578 func_020971c8
 #define data_020f05dc data_020f0644
 #endif
 #include <GameState/GameState.h>
@@ -28,7 +27,7 @@ extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
 extern "C" void func_02064574(Struct_02108844*, int, Struct_02013fb4*, int, int, int, int);
 extern "C" void* GetQuestManager_02094d6c();
-extern "C" void func_02095578(void*);
+extern "C" void LoadZoneQuestRecords_02095578(void*);
 
 static inline SafeAllocator* inline_0206461c(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
@@ -56,6 +55,6 @@ extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, 
     Struct_02013fb4* triggerScript = (Struct_02013fb4*)LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
     if (triggerScript) func_02064574(staticFlagManager, (int)allocator, triggerScript, fileSize, currentMap->unknown_0_, storyChapter, storyStep);
     BackgroundLoader::RemoveLockGlobal();
-    func_02095578(GetQuestManager_02094d6c());
+    LoadZoneQuestRecords_02095578(GetQuestManager_02094d6c());
     return 1;
 }
