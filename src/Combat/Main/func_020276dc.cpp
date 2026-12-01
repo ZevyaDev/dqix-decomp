@@ -3,7 +3,7 @@
 #include "NitroSDK/Cache.h"
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02027bd0(int arg0);
+extern "C" int GetPartyMemberHPLevel_02027bd0(int memberIndex);
 extern "C" int LoadToSubObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 
 extern unsigned char data_020e703e[];
@@ -37,7 +37,7 @@ extern "C" ARM void func_020276dc(Struct_020276dc* arg0) {
         int var7;
 
         if (GetPartyMemberBaseByIndex_0200ff1c(var0, var1) == 0) continue;
-        var6 = data_020e703e[func_02027bd0(var1)];
+        var6 = data_020e703e[GetPartyMemberHPLevel_02027bd0(var1)];
         var3 = arg0->unknown_0_;
         var4 = var1 << 1;
         var5 = (var3 >> var4) & 3;

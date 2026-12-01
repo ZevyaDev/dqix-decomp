@@ -4,7 +4,7 @@
 #include "NitroSDK/Matrix.h"
 #include "Resource/GameResources.h"
 
-extern "C" int func_02027bd0(int);
+extern "C" int GetPartyMemberHPLevel_02027bd0(int);
 extern "C" void DrawMetatileAt_0202756c(void*, int, int, int, unsigned char, unsigned char, unsigned short, unsigned char, int, int);
 #if defined(jpn)
 #define data_020e7034 data_020e78d5
@@ -28,7 +28,7 @@ extern "C" ARM void func_0201fdd0(Struct_020fdc60_2* arg0, int arg1, int arg2, i
     var6 = arg6;
     var1 = 0;
     var0 = arg3;
-    var7 = data_020e7034[func_02027bd0(arg2)];
+    var7 = data_020e7034[GetPartyMemberHPLevel_02027bd0(arg2)];
     do {
         var3 = arg11 * 12;
         var4 = arg2 * 3 + 20;

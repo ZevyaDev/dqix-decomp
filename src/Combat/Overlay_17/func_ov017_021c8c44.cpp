@@ -33,8 +33,8 @@ extern const Struct_ov017_021d6d18 data_ov017_021d6d18;
 
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" void func_0202738c(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_02027304(void* arg0, int arg1);
+extern "C" void SetPartyMemberPanelFlags_0202738c(void* subScreenDisplay, int isSet, int flagBits, int memberIndex);
+extern "C" void HidePartyMemberPanels_02027304(void* subScreenDisplay, int memberIndex);
 extern "C" void func_ov017_021b86f8(void* arg0, int arg1, int arg2, int arg3);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c(void);
@@ -65,8 +65,8 @@ extern "C" ARM void func_ov017_021c8c44(int arg0, Struct_ov017_021c8c44* arg1, G
             }
         }
         if (var0) {
-            func_0202738c(var5, 0, 1, var6);
-            func_02027304(var5, var6);
+            SetPartyMemberPanelFlags_0202738c(var5, 0, 1, var6);
+            HidePartyMemberPanels_02027304(var5, var6);
         }
     }
 

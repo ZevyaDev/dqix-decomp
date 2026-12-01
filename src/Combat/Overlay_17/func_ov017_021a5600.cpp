@@ -39,8 +39,8 @@ struct Struct_ov017_021a5600_2 {
     char unknown_22_[2];
     Struct_ov017_021a5600 unknown_24_;
 };
-extern "C" void func_0202738c(unsigned char*, int, int, int);
-extern "C" void func_02027304(unsigned char*, int);
+extern "C" void SetPartyMemberPanelFlags_0202738c(unsigned char*, int, int, int);
+extern "C" void HidePartyMemberPanels_02027304(unsigned char*, int);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(int);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_ov002_0215505c(char*);
@@ -54,7 +54,7 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" unsigned char* GetFollowCamera_020100f8(char*);
 extern "C" void SetCameraFlags_020a28a0(unsigned char*, unsigned char);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char*, int);
-extern "C" void func_02027288(unsigned char*, int);
+extern "C" void ShowPartyMemberPanels_02027288(unsigned char*, int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void func_020a1df8(int);
 extern "C" void PushSubOverlay_020a1ef0(int);
@@ -83,8 +83,8 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
     if (var5 < 0) var5 = 1;
     if (arg0->unknown_8_ == 0) {
         unsigned char* var6 = (unsigned char*)var1->unknown_ptr_36d0;
-        func_02027288(var6, -1);
-        func_0202738c(var6, 1, 2, -1);
+        ShowPartyMemberPanels_02027288(var6, -1);
+        SetPartyMemberPanelFlags_0202738c(var6, 1, 2, -1);
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021a5600_179632);
         void* var7 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a5600_173456);
         if (!var7) {
@@ -133,8 +133,8 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
         LoadFileTables_020a0c0c();
         if (!func_02046708(var3, 0x100000)) {
             unsigned char* var14 = (unsigned char*)var1->unknown_ptr_36d0;
-            func_0202738c(var14, 0, 2, -1);
-            func_02027304(var14, -1);
+            SetPartyMemberPanelFlags_0202738c(var14, 0, 2, -1);
+            HidePartyMemberPanels_02027304(var14, -1);
         }
         func_ov017_021a01bc((unsigned char*)var1);
         EnablePlayerControl_020397c0(var2);
