@@ -127,7 +127,7 @@ extern "C" void func_02042764(const void* arg0, char* arg1, int arg2);
 extern "C" void* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
-extern "C" void func_02041cf4(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void AppendHorizontalLineSegmentTag_02041cf4(char* buffer, int colorIndex, int left, int right, int y);
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char*, int, unsigned char);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned char);
@@ -193,7 +193,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
     AppendPositionTag_02041a90(arg0->unknown_2a0_, func_ov008_0218bb28(arg0, var7), 3);
     AppendText_02042058(arg0->unknown_2a0_, var7);
-    func_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, 0x56, 0xf);
+    AppendHorizontalLineSegmentTag_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, 0x56, 0xf);
 
     char* var13 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)var3);
     int var14 = func_ov008_0218bb28(arg0, var13);
@@ -221,7 +221,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     func_020474a8(var1, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f6), var0);
     AppendPositionTag_02041a90(arg0->unknown_2a0_, 0x1f, 0x1b);
     AppendText_02042058(arg0->unknown_2a0_, var0);
-    func_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, 0x56, 0x28);
+    AppendHorizontalLineSegmentTag_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, 0x56, 0x28);
     memset(var0, 0, 0x80);
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, arg0->unknown_e1d_4_);
     SetMessageNumberAlignment_020465d8((unsigned char*)var1, 1, 1);
@@ -308,7 +308,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
     AppendPositionTag_02041a90(arg0->unknown_2a0_, (var21 - func_020420e8(var18, 0)) / 2, 3);
     AppendText_02042058(arg0->unknown_2a0_, var18);
-    func_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, var21 - 2, 0xf);
+    AppendHorizontalLineSegmentTag_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, var21 - 2, 0xf);
 
     char* var33;
     if (var24) {
@@ -341,7 +341,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f6), var16, 0x100, 0, 0);
     AppendPositionTag_02041a90(arg0->unknown_2a0_, (var21 >> 1) - 13, 0x1e);
     AppendText_02042058(arg0->unknown_2a0_, var16);
-    func_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, var21 - 2, 0x28);
+    AppendHorizontalLineSegmentTag_02041cf4(arg0->unknown_2a0_, 0x7fff, 2, var21 - 2, 0x28);
     memset(var16, 0, 0x80);
     SetMessageString_02046574((Struct_02046574_2*)var19, 0, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)(arg0->unknown_e1d_4_ + 0x1f9)));
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var19, 2, arg0->unknown_e1e_0_);

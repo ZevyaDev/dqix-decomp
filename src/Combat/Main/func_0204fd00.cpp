@@ -18,7 +18,7 @@ struct TextWindow_0204fd00 {
     unsigned char flags_c5_;
 };
 
-extern "C" int func_0204ea28(short arg0, short arg1, short arg2, short arg3, short arg4, short arg5);
+extern "C" int IsPointInRect_0204ea28(short x, short y, short left, short top, short right, short bottom);
 
 // USA: GetTextWindowCornerOverlap_0204fd00
 extern "C" ARM int GetTextWindowCornerOverlap_0204fd00(TextWindow_0204fd00* textWindow, int cornerMask) {
@@ -64,7 +64,7 @@ extern "C" ARM int GetTextWindowCornerOverlap_0204fd00(TextWindow_0204fd00* text
         earlierRight = earlierLeft + earlierWindow->width_a8_;
         earlierBottom = earlierTop + earlierWindow->height_aa_;
         if (cornerMask & 1) {
-            if (func_0204ea28(left, top, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
+            if (IsPointInRect_0204ea28(left, top, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
                 if (left != earlierLeft || top != earlierTop) {
                     overlap = 5;
                     if (left == earlierLeft) {
@@ -77,7 +77,7 @@ extern "C" ARM int GetTextWindowCornerOverlap_0204fd00(TextWindow_0204fd00* text
             }
         }
         if (cornerMask & 2) {
-            if (func_0204ea28(right - 1, top, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
+            if (IsPointInRect_0204ea28(right - 1, top, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
                 if (right != earlierRight || top != earlierTop) {
                     overlap = 5;
                     if (right == earlierRight) {
@@ -90,7 +90,7 @@ extern "C" ARM int GetTextWindowCornerOverlap_0204fd00(TextWindow_0204fd00* text
             }
         }
         if (cornerMask & 4) {
-            if (func_0204ea28(left, bottom - 1, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
+            if (IsPointInRect_0204ea28(left, bottom - 1, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
                 if (left != earlierLeft || bottom != earlierBottom) {
                     overlap = 5;
                     if (left == earlierLeft) {
@@ -103,7 +103,7 @@ extern "C" ARM int GetTextWindowCornerOverlap_0204fd00(TextWindow_0204fd00* text
             }
         }
         if (cornerMask & 8) {
-            if (func_0204ea28(right - 1, bottom - 1, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
+            if (IsPointInRect_0204ea28(right - 1, bottom - 1, earlierLeft, earlierTop, earlierRight, earlierBottom)) {
                 if (right != earlierRight || bottom != earlierBottom) {
                     overlap = 5;
                     if (right == earlierRight) {

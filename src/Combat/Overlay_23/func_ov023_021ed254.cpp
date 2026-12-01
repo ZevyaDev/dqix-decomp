@@ -7,7 +7,7 @@
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_02041bac(char* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int AppendFilledRectTag_02041bac(char* buffer, int colorIndex, int x, int y, int width, int height);
 
 #if defined(jpn)
 extern "C" void __clear(void*, int);
@@ -56,12 +56,12 @@ extern "C" ARM void BuildAccoladeText_ov023_021ed254(char* display, char* buffer
         short boxWidth = 0xa0 - boxX;
 #endif
         if (boxX > 0 && boxWidth > 0) {
-            func_02041bac(buffer, 1, boxX, 1, boxWidth, 0x16);
+            AppendFilledRectTag_02041bac(buffer, 1, boxX, 1, boxWidth, 0x16);
         } else if (boxX <= 0) {
 #if defined(jpn)
-            func_02041bac(buffer, 1, 1, 1, 0x7e, 0x16);
+            AppendFilledRectTag_02041bac(buffer, 1, 1, 1, 0x7e, 0x16);
 #else
-            func_02041bac(buffer, 1, 1, 1, 0x9e, 0x16);
+            AppendFilledRectTag_02041bac(buffer, 1, 1, 1, 0x9e, 0x16);
 #endif
         }
     }

@@ -13,7 +13,7 @@ struct Struct_ov002_0216ca88 {
 
 extern "C" int AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char *buffer, int entryIndex);
-extern "C" int func_02041c64(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int AppendEntryOutlineTag_02041c64(char *buffer, int entryWidth, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int func_020420e8(const char *arg0, int arg1);
 extern "C" int AppendXPositionTag_02041a28(char *buffer, int x);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
@@ -42,7 +42,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
         AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
-    func_02041c64(buffer, 0x64, 2, 2, 2, 2);
+    AppendEntryOutlineTag_02041c64(buffer, 0x64, 2, 2, 2, 2);
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(0x1194));
     AppendText_02042058(buffer, title);
     AppendHorizontalLineTag_02041cc0(buffer, 0x11);
@@ -70,7 +70,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
         }
         AppendMenuEntry_02041b70(buffer, i, entryText);
     }
-    func_02041c64(buffer, 0, 2, 2, 2, 2);
+    AppendEntryOutlineTag_02041c64(buffer, 0, 2, 2, 2, 2);
     AppendHorizontalLineTag_02041cc0(buffer, 0xa2);
     AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
     AppendMenuEntry_02041b70(buffer, i, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(0x11fa)));
@@ -85,7 +85,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
         AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
-    func_02041c64(buffer, 0x64, 2, 2, 2, 2);
+    AppendEntryOutlineTag_02041c64(buffer, 0x64, 2, 2, 2, 2);
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x1194));
     AppendXPositionTag_02041a28(buffer, (0x98 - func_020420e8(title, 0)) >> 1);
     AppendText_02042058(buffer, title);
@@ -114,7 +114,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
         }
         AppendMenuEntry_02041b70(buffer, i, entryText);
     }
-    func_02041c64(buffer, 0, 2, 2, 2, 2);
+    AppendEntryOutlineTag_02041c64(buffer, 0, 2, 2, 2, 2);
     AppendHorizontalLineTag_02041cc0(buffer, 0xa2);
     AppendPositionTag_02041a90(buffer, 0x2b, rowY.unknown_0_[i]);
     AppendMenuEntry_02041b70(buffer, i, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x11fa)));
