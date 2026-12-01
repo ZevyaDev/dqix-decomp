@@ -10,9 +10,9 @@
 struct Struct_0205c570;
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int GetMenuCursorsIndex_0205c570(struct Struct_0205c570* cursors);
-extern "C" void func_02042b10(void* arg0, void* arg1);
-extern "C" void func_0202f404(void* arg0, int arg1, int arg2);
-extern "C" void func_02042b1c(unsigned char* arg0);
+extern "C" void SetMessageWindowFrameRect_02042b10(void* messageWindow, void* frameRect);
+extern "C" void DrawWindowFrame_0202f404(void* frame, int isBorderDrawn, int arg2);
+extern "C" void ResetMessageWindowFrameRect_02042b1c(unsigned char* messageWindow);
 extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char* choiceList);
 #if defined(jpn)
 extern "C" void func_02046c78(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
@@ -65,9 +65,9 @@ extern "C" ARM void DrawChoiceList_0205c96c(unsigned char* choiceList, int arg1)
 
     if (arg1 == 0) {
         *(short*)(choiceList + 0xcc) = textColor;
-        func_02042b10(messageWindow, choiceList + 0xb4);
-        func_0202f404(messageWindow + RG(0x19e0, 0x1804), 1, 1);
-        func_02042b1c(messageWindow);
+        SetMessageWindowFrameRect_02042b10(messageWindow, choiceList + 0xb4);
+        DrawWindowFrame_0202f404(messageWindow + RG(0x19e0, 0x1804), 1, 1);
+        ResetMessageWindowFrameRect_02042b1c(messageWindow);
     }
 
     if (IsChoiceListFrameExpanded_0205cde8(choiceList) == 0) {

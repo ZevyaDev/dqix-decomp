@@ -9,18 +9,18 @@
 
 struct Struct_0202f6a4;
 
-extern "C" void func_02042b10(void*, void*);
-extern "C" void func_02042b1c(unsigned char*);
-extern "C" void func_0202f6a4(Struct_0202f6a4*);
-extern "C" int func_0205cd6c(unsigned char*);
+extern "C" void SetMessageWindowFrameRect_02042b10(void*, void*);
+extern "C" void ResetMessageWindowFrameRect_02042b1c(unsigned char*);
+extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4*);
+extern "C" int IsWindowFrameExpanded_0205cd6c(unsigned char*);
 extern "C" unsigned char* GetMessageWindow_020421a0();
 
 // USA: OpenChoiceList_0205cd28
 extern "C" ARM void OpenChoiceList_0205cd28(unsigned char* choiceList) {
     unsigned char* messageWindow = GetMessageWindow_020421a0();
-    func_02042b10(messageWindow, choiceList + 0xb4);
-    if (func_0205cd6c(messageWindow + CONTROLLER_OFFSET_LO + CONTROLLER_OFFSET_HI) == 0) {
-        func_0202f6a4((Struct_0202f6a4*)(messageWindow + CONTROLLER_OFFSET_LO + CONTROLLER_OFFSET_HI));
+    SetMessageWindowFrameRect_02042b10(messageWindow, choiceList + 0xb4);
+    if (IsWindowFrameExpanded_0205cd6c(messageWindow + CONTROLLER_OFFSET_LO + CONTROLLER_OFFSET_HI) == 0) {
+        OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(messageWindow + CONTROLLER_OFFSET_LO + CONTROLLER_OFFSET_HI));
     }
-    func_02042b1c(messageWindow);
+    ResetMessageWindowFrameRect_02042b1c(messageWindow);
 }

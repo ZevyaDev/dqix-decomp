@@ -42,7 +42,7 @@ extern "C" void func_0206b198(struct Struct_0204500c_4*, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" void func_020416c0(struct Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(struct MessageWindow_02021b84* window, int x, int y, int width, int height);
-extern "C" void func_02042fcc(struct Struct_02042c68*);
+extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68*);
 extern "C" void func_02045824(struct Struct_02042c68_2*, int, int);
 extern "C" void func_02044d0c(void);
 extern "C" void func_0204394c(struct Struct_0204394c*);
@@ -283,7 +283,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_187c_ = 0x7fff;
         window->unknown_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
-        func_02042fcc(&window->unknown_930_);
+        InitFrameRect_02042fcc(&window->unknown_930_);
         window->unknown_19b8_ = 0;
         window->unknown_19b1_ = 1;
         window->unknown_990_ = 0x80;

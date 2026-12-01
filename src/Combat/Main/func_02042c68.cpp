@@ -10,7 +10,7 @@ struct DisplayWindow_020e2bd8;
 extern "C" void InitDisplayWindow_020e2bd8(struct DisplayWindow_020e2bd8* displayWindow, int isSubScreen, int windowIndex);
 
 struct Struct_02042c68;
-extern "C" void func_02042fcc(struct Struct_02042c68* arg0);
+extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68* frameRect);
 
 extern "C" void ResetWindowFrame_0202f1a4(char* frame);
 
@@ -80,8 +80,8 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
 
     InitDisplayWindow_020e2bd8((struct DisplayWindow_020e2bd8*)(window + REGION_OFFSET(0x17b8, 0x1988)), 0, 1);
 
-    func_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x7e4, 0x914)));
-    func_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x800, 0x930)));
+    InitFrameRect_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x7e4, 0x914)));
+    InitFrameRect_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x800, 0x930)));
     ResetWindowFrame_0202f1a4(window + REGION_OFFSET(0x1804, 0x19e0));
 
     *(void**)(window + REGION_OFFSET(0x1c44, 0x1e20)) = (void*)(window + REGION_OFFSET(0x7e4, 0x914));

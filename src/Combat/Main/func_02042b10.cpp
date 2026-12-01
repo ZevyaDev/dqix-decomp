@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02042b10
-extern "C" ARM void func_02042b10(void* arg0, void* arg1) {
+// USA: SetMessageWindowFrameRect_02042b10
+extern "C" ARM void SetMessageWindowFrameRect_02042b10(void* messageWindow, void* frameRect) {
 #if defined(jpn)
-    *(void**)((char*)arg0 + 0x1c44) = arg1;
+    *(void**)((char*)messageWindow + 0x1c44) = frameRect;
 #else
-    *(void**)((char*)arg0 + 0x1e20) = arg1;
+    *(void**)((char*)messageWindow + 0x1e20) = frameRect;
 #endif
 }

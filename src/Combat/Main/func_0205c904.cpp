@@ -10,9 +10,9 @@
 #endif
 
 extern "C" unsigned char* GetMessageWindow_020421a0(void);
-extern "C" void func_02042b10(void* arg0, void* arg1);
-extern "C" void func_0202f380(void* arg0, int arg1);
-extern "C" void func_02042b1c(unsigned char* arg0);
+extern "C" void SetMessageWindowFrameRect_02042b10(void* messageWindow, void* frameRect);
+extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
+extern "C" void ResetMessageWindowFrameRect_02042b1c(unsigned char* messageWindow);
 extern "C" int IsChoiceListFrameExpanded_0205cde8(unsigned char* choiceList);
 extern "C" int UpdateMenuCursors_0205c5b0(void* cursors, void* ticks);
 
@@ -27,9 +27,9 @@ extern "C" ARM void UpdateChoiceList_0205c904(unsigned char* choiceList, int tic
     }
 
     unsigned char* messageWindow = GetMessageWindow_020421a0();
-    func_02042b10(messageWindow, choiceList + 0xb4);
-    func_0202f380(messageWindow + TIMED_STATE, ticks);
-    func_02042b1c(messageWindow);
+    SetMessageWindowFrameRect_02042b10(messageWindow, choiceList + 0xb4);
+    UpdateWindowFrame_0202f380(messageWindow + TIMED_STATE, ticks);
+    ResetMessageWindowFrameRect_02042b1c(messageWindow);
 
     if (IsChoiceListFrameExpanded_0205cde8(choiceList) == 0) {
         return;

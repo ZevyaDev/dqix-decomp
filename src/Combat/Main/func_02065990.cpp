@@ -59,11 +59,11 @@ extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void ResetMessageWindow_02043204(char*);
 struct Struct_02065758;
 extern "C" int func_02065758(Struct_02065758*, int);
-extern "C" void func_0202f380(void* arg0, int arg1);
+extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
 struct Struct_0205ce28_2;
 extern "C" int func_0205ce28(Struct_0205ce28_2*);
 struct Struct_0202f6a4;
-extern "C" void func_0202f6a4(Struct_0202f6a4*);
+extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4*);
 struct Struct_02065990;
 extern "C" void func_0206b61c(Struct_02065990*);
 extern "C" int func_020657c8(void* arg0, int arg1);
@@ -143,9 +143,9 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
     if (func_02065758((Struct_02065758*)var0, var9) != 0) return;
 
     if (arg0->unknown_19b1_ != 0) {
-        func_0202f380(var0 + REGION_VALUE(0x1804, 0x19e0), var9);
+        UpdateWindowFrame_0202f380(var0 + REGION_VALUE(0x1804, 0x19e0), var9);
         if (func_0205ce28((Struct_0205ce28_2*)(var0 + REGION_VALUE(0x1804, 0x19e0))) != 0) {
-            func_0202f6a4((Struct_0202f6a4*)(var0 + REGION_VALUE(0x1804, 0x19e0)));
+            OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(var0 + REGION_VALUE(0x1804, 0x19e0)));
         }
         unsigned char* var10 = *(unsigned char**)(var0 + REGION_VALUE(0x1c44, 0x1e20));
         int var11;
