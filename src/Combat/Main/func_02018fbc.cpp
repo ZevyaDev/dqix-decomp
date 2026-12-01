@@ -54,7 +54,7 @@ extern "C" ARM int GetGroundHeight_02018fbc(Zone3D* zone, Vector3fix* position) 
                 segmentTop.y += 0x1000;
                 segmentBottom = localPosition;
                 segmentBottom.y -= 0xa000;
-                if (func_020312bc(triangles, triangleCount, &segmentTop, &segmentBottom, &hit) != -1) {
+                if (FindHighestFloorTriangleHit_020312bc(triangles, triangleCount, &segmentTop, &segmentBottom, &hit) != -1) {
                     hit.y += 0x199;
                     snappedPosition.y = hit.y;
                     localPosition.y = hit.y;

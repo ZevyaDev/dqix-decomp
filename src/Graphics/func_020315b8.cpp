@@ -3,11 +3,11 @@
 #include "NitroSDK/Matrix.h"
 
 struct Struct_020312bc {
-    Vector3fix unknown_0_[3];
-    Vector3fix unknown_24_;
+    Vector3fix vertices_0_[3];
+    Vector3fix normal_24_;
 };
 
-extern "C" int func_02031b84(const Vector3fix*, const Vector3fix*, const Vector3fix*,
+extern "C" int ComputeSegmentTriangleHit_02031b84(const Vector3fix*, const Vector3fix*, const Vector3fix*,
                               const Vector3fix*, const Vector3fix*, const Vector3fix*,
                               fix32_t*, fix32_t*, fix32_t*, fix32_t*);
 extern "C" Vector3fix func_02031d20(const Vector3fix*, const Vector3fix*,
@@ -35,18 +35,18 @@ extern "C" ARM int func_020315b8(const Struct_020312bc* arg0, int arg1,
             var3 = false;
             const Struct_020312bc* var13 = &arg0[var12];
             Vector3fix var14 = *arg4;
-            if (var13->unknown_24_.y > 0x800)
+            if (var13->normal_24_.y > 0x800)
                 continue;
             Vector3fix var15, var16, var17, var18, var19, var20, var21;
             var15 = *arg4;
-            Vector3fixMultiplyScalar(&var13->unknown_24_, var1, &var21);
+            Vector3fixMultiplyScalar(&var13->normal_24_, var1, &var21);
             Vector3fix_Add(&var15, &var21, &var16);
-            var17 = var13->unknown_0_[0];
-            var18 = var13->unknown_0_[1];
-            var19 = var13->unknown_0_[2];
-            var20 = var13->unknown_24_;
+            var17 = var13->vertices_0_[0];
+            var18 = var13->vertices_0_[1];
+            var19 = var13->vertices_0_[2];
+            var20 = var13->normal_24_;
             fix32_t var22, var23, var24, var25;
-            int var26 = func_02031b84(&var15, &var16, &var17, &var18, &var19, &var20,
+            int var26 = ComputeSegmentTriangleHit_02031b84(&var15, &var16, &var17, &var18, &var19, &var20,
                                         &var22, &var23, &var24, &var25);
             if (var26 == 1 && var9 == 0) {
                 Vector3fix var27;
@@ -80,7 +80,7 @@ extern "C" ARM int func_020315b8(const Struct_020312bc* arg0, int arg1,
             }
             if (!var2)
                 continue;
-            var20 = var13->unknown_24_;
+            var20 = var13->normal_24_;
             if (arg5) {
                 Vector3fix var36 = *arg5;
                 var36.y = arg2->y;

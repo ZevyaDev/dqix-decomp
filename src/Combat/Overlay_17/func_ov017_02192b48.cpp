@@ -5,8 +5,8 @@
 #include "World/Object3D.h"
 
 struct Struct_020312bc {
-    Vector3fix unknown_0_[3];
-    Vector3fix unknown_24_;
+    Vector3fix vertices_0_[3];
+    Vector3fix normal_24_;
 };
 
 struct Struct_02033edc {
@@ -104,7 +104,7 @@ extern "C" void UnpackCollisionTriangle_02031188(Struct_020312bc* triangle, shor
 extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
-extern "C" int func_020312bc(Struct_020312bc* arg0, int arg1, Vector3fix* arg2, Vector3fix* arg3, Vector3fix* arg4);
+extern "C" int FindHighestFloorTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int func_020315b8(Struct_020312bc* arg0, int arg1, Vector3fix* arg2, fix32_t arg3, Vector3fix* arg4, Vector3i* arg5);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
 extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
@@ -125,9 +125,9 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
     var3 = 0;
     for (var5 = 0; var5 < arg2; var5++) {
         UnpackCollisionTriangle_02031188(&var0[var5], arg0->triangles_0_[var5]);
-        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[0], arg0->scale_904_ << 12, &var0[var5].unknown_0_[0]);
-        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[1], arg0->scale_904_ << 12, &var0[var5].unknown_0_[1]);
-        Vector3fixMultiplyScalar(&var0[var5].unknown_0_[2], arg0->scale_904_ << 12, &var0[var5].unknown_0_[2]);
+        Vector3fixMultiplyScalar(&var0[var5].vertices_0_[0], arg0->scale_904_ << 12, &var0[var5].vertices_0_[0]);
+        Vector3fixMultiplyScalar(&var0[var5].vertices_0_[1], arg0->scale_904_ << 12, &var0[var5].vertices_0_[1]);
+        Vector3fixMultiplyScalar(&var0[var5].vertices_0_[2], arg0->scale_904_ << 12, &var0[var5].vertices_0_[2]);
     }
     Vector3i var6 = *arg6;
     Matrix3x3 var7;
@@ -146,7 +146,7 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
     var9.y -= 0xa000;
 
     if (!(arg3->GetFlags() & 0x100)) {
-        int var14 = func_020312bc(var0, arg2, &var8, &var9, &var10);
+        int var14 = FindHighestFloorTriangleHit_020312bc(var0, arg2, &var8, &var9, &var10);
         if (var14 != -1) {
             var10.y += 0x199;
             Vector3fix_Add(&var10, &arg0->origin_908_, &var10);
@@ -203,7 +203,7 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
                         var25.x += var22;
                         var24.z += var23;
                         Vector3i var26;
-                        if (func_020312bc(var0, arg2, &var24, &var25, &var26) != -1) {
+                        if (FindHighestFloorTriangleHit_020312bc(var0, arg2, &var24, &var25, &var26) != -1) {
                             var26.y += 0x199;
                             Vector3fix_Add(&var26, &arg0->origin_908_, &var26);
                             if (*arg7 > var26.y && *arg7 - var26.y < var4) {
@@ -238,10 +238,10 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
             arg3->position_ = *arg6;
             var3++;
             Struct_02033edc var31;
-            Vector3fix_Add(&var0[var30].unknown_0_[0], &arg0->origin_908_, &var31.unknown_0_[0]);
-            Vector3fix_Add(&var0[var30].unknown_0_[1], &arg0->origin_908_, &var31.unknown_0_[1]);
-            Vector3fix_Add(&var0[var30].unknown_0_[2], &arg0->origin_908_, &var31.unknown_0_[2]);
-            var31.unknown_24_ = var0[var30].unknown_24_;
+            Vector3fix_Add(&var0[var30].vertices_0_[0], &arg0->origin_908_, &var31.unknown_0_[0]);
+            Vector3fix_Add(&var0[var30].vertices_0_[1], &arg0->origin_908_, &var31.unknown_0_[1]);
+            Vector3fix_Add(&var0[var30].vertices_0_[2], &arg0->origin_908_, &var31.unknown_0_[2]);
+            var31.unknown_24_ = var0[var30].normal_24_;
             func_02033edc((Struct_02033edc_2*)arg3, &var31);
             if (arg4 && arg11) {
                 Struct_ov017_02192b48_8* var32;

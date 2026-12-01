@@ -24,7 +24,7 @@ extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" int func_020494a0(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void func_020494c0(Struct_02048f64_2*);
-extern "C" int func_02031468(Vector3i*, Vector3i*, Vector3i*, Vector3i*);
+extern "C" int GetDistanceToSegment_02031468(Vector3i*, Vector3i*, Vector3i*, Vector3i*);
 extern "C" Struct_02107850 data_02107850;
 namespace ClipAlias0204956c { extern "C" Struct_02107850 data_02107850; }
 extern const Vector3i data_020e7b3c;
@@ -71,7 +71,7 @@ extern "C" ARM void func_0204956c(Struct_0204956c_2* arg0) {
             Vector3i var11 = var9->unknown_c_;
             Vector3i var12 = var3->position_;
             Vector3i var13;
-            int var14 = func_02031468(&var10, &var11, &var12, &var13);
+            int var14 = GetDistanceToSegment_02031468(&var10, &var11, &var12, &var13);
             if (var14 < var9->unknown_18_ + (var3->GetRadius() >> 1) + 0x2000) {
                 StopCombatantSidestep_02049ae4(var0);
                 return;
