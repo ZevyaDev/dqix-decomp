@@ -2,10 +2,10 @@
 
 struct Struct_0205eac8 {
     char unknown_0_[0xb4];
-    short unknown_b4_;
+    short loadedSoundSet_b4_;
 };
 
-// USA: func_0205eac8
-extern "C" ARM int func_0205eac8(struct Struct_0205eac8* arg0) {
-    return arg0->unknown_b4_;
+// USA: GetLoadedSoundSet_0205eac8
+extern "C" ARM int GetLoadedSoundSet_0205eac8(struct Struct_0205eac8* manager) {
+    return manager->loadedSoundSet_b4_;
 }

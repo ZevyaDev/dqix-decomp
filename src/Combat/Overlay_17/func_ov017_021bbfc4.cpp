@@ -133,7 +133,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
 extern "C" void SendFlagManagerChange_ov017_021d0924(int, int, int, unsigned short);
 extern "C" void func_ov017_021bc6e0(Struct_ov017_021bbfc4_5*, int, int);
-extern "C" int func_0209c3ac(char*);
+extern "C" int GetMusicVolume_0209c3ac(char*);
 extern "C" void SetMusicVolume_0209c2e0(void*, int, int);
 void SetMainBrightness(GameResources*, int, int);
 extern char gMusicManager_02109bf4[];
@@ -279,7 +279,7 @@ extern "C" ARM int func_ov017_021bbfc4(Struct_ov017_021bbfc4_5* arg0) {
         return arg0->unknown_a_;
     }
     if (IsLocalWirelessOn_0202b7d8(var3) && arg0->unknown_c_.unknown_6_ && arg0->unknown_116_ < 0 && IsNotLocalWirelessGuest_0202c508(var3)) func_ov017_021bc6e0(arg0, -1, arg0->unknown_50_);
-    arg0->unknown_94_ = func_0209c3ac(gMusicManager_02109bf4);
+    arg0->unknown_94_ = GetMusicVolume_0209c3ac(gMusicManager_02109bf4);
     if (arg0->unknown_c_.unknown_4_ == 3) SetMusicVolume_0209c2e0(gMusicManager_02109bf4, 0, 0);
     if (((arg0->unknown_50_ & 1) || (arg0->unknown_50_ & 4)) && !arg0->unknown_fd_) {
         int var32 = GetBrightness((GameResources*)var2, false);
