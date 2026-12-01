@@ -10,7 +10,7 @@ extern "C" ARM void func_020a8740(void) {
     Zone3D* var0 = (Zone3D*)GetZone3D_02012fe4();
     int var1 = 0;
     for (;;) {
-        Struct_020134e0::Struct_02018300* var2 = func_0201e664((Struct_020134e0*)(&var0->substruct_6c_), var1);
+        Struct_020134e0::Struct_02018300* var2 = GetZoneFeature_0201e664((Struct_020134e0*)(&var0->substruct_6c_), var1);
         var1++;
         if (!var2) return;
         if (var2->unknown_4_ != 0xc) continue;

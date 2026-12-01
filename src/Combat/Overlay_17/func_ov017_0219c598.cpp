@@ -19,8 +19,8 @@ struct Vector3i;
 struct Struct_0201e80c;
 struct Struct_0201e820;
 struct Struct_0201e80c_2 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" Struct_0201e80c_2 func_0201e80c(Struct_0201e80c* arg0);
-extern "C" int func_0201e820(Struct_0201e820* arg0);
+extern "C" Struct_0201e80c_2 GetZoneDefaultPosition_0201e80c(Struct_0201e80c* zoneFeatures);
+extern "C" int GetZoneDefaultFacing_0201e820(Struct_0201e820* zoneFeatures);
 
 // USA: func_ov017_0219c598
 extern "C" ARM void func_ov017_0219c598(int* arg0, short* arg1, int arg2) {
@@ -50,8 +50,8 @@ extern "C" ARM void func_ov017_0219c598(int* arg0, short* arg1, int arg2) {
         *(Vector3i*)var5 = *(Vector3i const*)((int*)(var1 + 0x10));
         var6 = *(short*)(var1 + 0x1c);
     } else {
-        *(Vector3i*)var5 = *(Vector3i const*)((int*)&func_0201e80c((Struct_0201e80c*)((char*)var2 + Enum_ov017_0219c598_108)));
-        var6 = func_0201e820((Struct_0201e820*)((char*)var2 + Enum_ov017_0219c598_108));
+        *(Vector3i*)var5 = *(Vector3i const*)((int*)&GetZoneDefaultPosition_0201e80c((Struct_0201e80c*)((char*)var2 + Enum_ov017_0219c598_108)));
+        var6 = GetZoneDefaultFacing_0201e820((Struct_0201e820*)((char*)var2 + Enum_ov017_0219c598_108));
     }
 
     int var8 = fix32ReduceAngle0To2Pi(var6);

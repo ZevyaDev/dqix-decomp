@@ -110,7 +110,7 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
     }
 
     arg0->unknown_47c_ = (int)((Struct_020133fc*)arg0->pAllocator_68_->Allocate(arg0->numChests_ * sizeof(Struct_020133fc)));
-    var0->func_0201e634(arg0->numChests_, arg0->pAllocator_68_);
+    var0->AllocateZoneFeatures_0201e634(arg0->numChests_, arg0->pAllocator_68_);
     srand(inline_0201afd0_4(var2, arg0->currentGrottoFloor_23ba_));
 
     for (var3 = 0; var3 < arg0->numChests_; var3++) {

@@ -1,14 +1,14 @@
 #include "World/ZoneWarpScript.h"
 #include <globaldefs.h>
 
-// USA: func_0201d494
-extern "C" ARM int func_0201d494(Script::Parameter* arg0, int arg1) {
-    Vector3fix var0;
-    arg0 = arg0->ToVec3fix(&var0);
-    fix32_t var1 = fix32ReduceAngle0To2Pi((int)(4096.0f * arg0->ToFloat()));
-    Struct_020134e0* var2 = gZoneFeatureScriptContext_020fdc20.unknown_8_;
-    var2->unknown_70_ = var0;
-    var2->unknown_7c_ = var1;
+// USA: RunSetZoneDefaultPositionAndFacingCommand_0201d494
+extern "C" ARM int RunSetZoneDefaultPositionAndFacingCommand_0201d494(Script::Parameter* params, int numParams) {
+    Vector3fix position;
+    params = params->ToVec3fix(&position);
+    fix32_t facing = fix32ReduceAngle0To2Pi((int)(4096.0f * params->ToFloat()));
+    Struct_020134e0* zoneFeatures = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
+    zoneFeatures->defaultPosition_70_ = position;
+    zoneFeatures->defaultFacing_7c_ = facing;
     return 1;
 }
 

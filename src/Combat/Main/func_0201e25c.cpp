@@ -3,15 +3,15 @@
 #include "World/ZoneFeatures.h"
 
 struct Struct_0201e25c {
-    void* unknown_0_;
-    int   unknown_4_;
-    int   unknown_8_;
+    void* pBMDJPlacements_0_;
+    int   bmdjPlacementCount_4_;
+    int   bmdjPlacementCapacity_8_;
 };
 
-// USA: func_0201e25c
-ARM void Struct_020134e0::func_0201e25c(int arg0, SafeAllocator* arg1) {
-    struct Struct_0201e25c* var0 = (struct Struct_0201e25c*)this;
-    var0->unknown_0_ = arg1->Allocate(arg0 * 0x58);
-    var0->unknown_4_ = 0;
-    var0->unknown_8_ = arg0;
+// USA: AllocateBMDJPlacements_0201e25c
+ARM void Struct_020134e0::AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator* allocator) {
+    struct Struct_0201e25c* zoneFeatures = (struct Struct_0201e25c*)this;
+    zoneFeatures->pBMDJPlacements_0_ = allocator->Allocate(capacity * 0x58);
+    zoneFeatures->bmdjPlacementCount_4_ = 0;
+    zoneFeatures->bmdjPlacementCapacity_8_ = capacity;
 }

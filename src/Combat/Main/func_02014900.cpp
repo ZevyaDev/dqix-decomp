@@ -15,7 +15,7 @@ extern "C" ARM int _ZN6Zone3D13func_02014900EPKvjPN12ZoneFeatures13Opcode64Entry
     BMDJStruct_02013454* var1 = (BMDJStruct_02013454*)var0->Allocate(sizeof(BMDJStruct_02013454));
     if (var1 == NULL) return 0;
     func_02013454(var1);
-    var1->id_0_ = arg3->unknown_0_;
+    var1->id_0_ = arg3->id_0_;
     var1->unknown_48_ = arg3->unknown_4_.unknown1_0_;
     unsigned int var2;
     void* var3 = DecompressLZ77FileIntoScratchSpace(&(*var0), arg1, &var2);

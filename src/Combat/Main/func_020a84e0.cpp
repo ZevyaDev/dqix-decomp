@@ -61,7 +61,7 @@ extern "C" ARM void func_020a84e0() {
     GameObject* var6;
     int var7 = 0;
     for (;;) {
-        Struct_020134e0::Struct_02018300* var8 = func_0201e664((Struct_020134e0*)(&var2->substruct_6c_), var7);
+        Struct_020134e0::Struct_02018300* var8 = GetZoneFeature_0201e664((Struct_020134e0*)(&var2->substruct_6c_), var7);
         var7++;
         if (!var8) {
             break;

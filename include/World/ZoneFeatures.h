@@ -37,9 +37,9 @@ class Struct_020134e0
 public:
     struct Struct_020146fc
     {
-        int unknown_0_;
+        int id_0_;
         Struct_02014900 unknown_4_;
-        char unknown_10_[0x10];
+        char fileName_10_[0x10];
         char unknown_20_[0x10];
         char unknown_30_[0x10];
         int unknown_40_[6];
@@ -192,21 +192,21 @@ public:
         fix32_t unknown_28_;
     };
 
-    Struct_020146fc* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    Struct_020146fc* pBMDJPlacements_0_;
+    int bmdjPlacementCount_4_;
+    int bmdjPlacementCapacity_8_;
 
     Struct_0201c96c* unknown_c_;
     int unknown_10_;
     int unknown_14_;
 
-    Struct_0201cb60_3* unknown_18_;
-    int unknown_1c_;
-    int unknown_20_;
+    Struct_0201cb60_3* pExits_18_;
+    int exitCount_1c_;
+    int exitCapacity_20_;
 
-    Struct_02018300* unknown_24_;
-    int unknown_28_;
-    int unknown_2c_;
+    Struct_02018300* pFeatures_24_;
+    int featureCount_28_;
+    int featureCapacity_2c_;
 
     TileFeaturePlacementData* unknown_30_;
     int unknown_34_;
@@ -214,32 +214,32 @@ public:
 
     Struct_02018300* unknown_3c_[13];
 
-    Vector3fix unknown_70_;
-    fix16_t unknown_7c_;
+    Vector3fix defaultPosition_70_;
+    fix16_t defaultFacing_7c_;
     // not sure what this is used for. In outdoor areas it tends to be blue
     // (0, 5, 30) but in caves it's black. It isn't background color though
-    uint16_t unknown_7e_;
+    uint16_t clearColor_7e_;
 
     unsigned short unknown_80_;
     unsigned short unknown_82_;
     Struct_0201dfcc* unknown_84_;
 
-    void func_0201e25c(int arg0, SafeAllocator* arg1);
+    void AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator* allocator);
     void func_0201e288(int arg0, SafeAllocator* arg1);
 
-    void func_0201e2b4(SafeAllocator* arg0, const void* arg1, unsigned int arg2);
-    Struct_020146fc* func_0201e2d8(int arg0);
+    void RunFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize);
+    Struct_020146fc* GetBMDJPlacement_0201e2d8(int index);
 
-    void func_0201e304(const Struct_020146fc& arg0);
+    void AppendBMDJPlacement_0201e304(const Struct_020146fc& placement);
     void func_0201e3c4(const TileFeaturePlacementData& arg0);
 
     void func_0201e480(int arg0, SafeAllocator* arg1);
     void func_0201e4b0(const Struct_0201c96c& arg0);
 
-    void func_0201e518(int arg0, SafeAllocator* arg1);
+    void AllocateZoneExits_0201e518(int capacity, SafeAllocator* allocator);
     void func_0201e574(const Struct_0201cb60_3& arg0);
 
-    void func_0201e634(int arg0, SafeAllocator* arg1);
+    void AllocateZoneFeatures_0201e634(int capacity, SafeAllocator* allocator);
     Struct_02018300* func_0201e710(const Struct_02018300& arg0);
     // not real, just here for testing purposes
     Struct_02018300* func_0201e710(const Struct_02018300& arg0, int arg1);
@@ -250,5 +250,5 @@ public:
 
 extern "C" void func_0201e248(Struct_020134e0* arg0);
 extern "C" Struct_020134e0::Struct_02018300* func_0201e6d4(Struct_020134e0* arg0, int arg1);
-extern "C" Struct_020134e0::Struct_02018300* func_0201e664(Struct_020134e0* arg0, int arg1);
-extern "C" void* func_0201e548(Struct_020134e0* arg0, int arg1);
+extern "C" Struct_020134e0::Struct_02018300* GetZoneFeature_0201e664(Struct_020134e0* zoneFeatures, int index);
+extern "C" void* GetZoneExit_0201e548(Struct_020134e0* zoneFeatures, int index);
