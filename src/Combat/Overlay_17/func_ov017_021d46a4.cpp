@@ -24,7 +24,7 @@ struct Struct_0206ef40 {
     char unknown_64_[0x304 - 0x64];
     char unknown_304_[4];
 };
-struct Struct_0209be84_2 { unsigned short unknown_0_; short unknown_2_; };
+struct Struct_0209be84_2 { unsigned short unknown_0_; short scale_2_; };
 struct Struct_ov017_021d46a4_4 {
     unsigned char unknown_0_; unsigned char unknown_1_; unsigned short unknown_2_;
     unsigned short unknown_4_; unsigned short unknown_6_;
@@ -59,7 +59,7 @@ extern "C" int IsNodeInQueue_02046b38(Queue_02046b38*, QueueNode_02046b38_2*);
 extern "C" Struct_02072adc* FindMonsterModelTemplate_ov017_021a2738(void*, int);
 extern "C" void func_02072adc(Struct_02072adc*, Struct_02072adc*);
 extern "C" int GetGroundHeight_02018fbc(Struct_0208fa8c*, Vector3i*);
-extern "C" Struct_0209be84_2* func_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
+extern "C" Struct_0209be84_2* FindFieldEncounterMonster_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void func_02076cc4(Struct_02076cc4*, int);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
@@ -100,8 +100,8 @@ extern "C" ARM void func_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* arg1) {
     var9.z = arg1->unknown_1a_ << 7;
     if (arg1->unknown_6_ == var2->unknown_0_) var9.y = GetGroundHeight_02018fbc(var2, &var9);
     int var10 = 0x1000;
-    Struct_0209be84_2* var11 = func_0209be84(&var4->unknown_60_, arg1->unknown_a_, arg1->unknown_8_7_);
-    if (var11) var10 = var11->unknown_2_;
+    Struct_0209be84_2* var11 = FindFieldEncounterMonster_0209be84(&var4->unknown_60_, arg1->unknown_a_, arg1->unknown_8_7_);
+    if (var11) var10 = var11->scale_2_;
     var10 = (var10 * 266LL + 0x800) >> 12;
     var6->obj3D_.unknown_4_ = var5;
     var6->obj3D_.unknown_2_ = arg1->unknown_a_;

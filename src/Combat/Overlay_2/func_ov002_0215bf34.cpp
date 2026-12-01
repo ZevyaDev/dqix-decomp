@@ -14,14 +14,14 @@ enum { Enum_ov002_0215bf34_3784 = 0xec8, Enum_ov002_0215bf34_7120 = 0x1bd0, Enum
 namespace {
 struct Struct_ov002_0215bf34 {
     unsigned char unknown_0_[Enum_ov002_0215bf34_3784];
-    Struct_ov023_021d9c7c unknown_ec8_;
+    Struct_ov023_021d9c7c windowManager_ec8_;
     unsigned char unknown_f84_[Enum_ov002_0215bf34_7120 - Enum_ov002_0215bf34_3784 - sizeof(Struct_ov023_021d9c7c)];
-    char* unknown_1bd0_;
+    char* pTextBuffer_1bd0_;
 };
 
 struct Struct_ov002_0215bf34_2 {
     unsigned char unknown_0_[0xf6c];
-    int unknown_f6c_;
+    int gold_f6c_;
 };
 }
 
@@ -45,31 +45,31 @@ extern "C" void OpenTextWindow_0205d304(void*, const char*, int, unsigned char, 
 #endif
 );
 
-// USA: func_ov002_0215bf34
+// USA: OpenGoldWindow_ov002_0215bf34
 // JPN: func_ov002_0215d060
-extern "C" ARM void func_ov002_0215bf34(char* arg0) {
-    Struct_ov002_0215bf34* var0 = ((Struct_ov002_0215bf34*)(arg0));
-    SetNextTextWindow_ov002_0215be00(var0, Enum_ov002_0215bf34_41, 0x15, 0x15);
+extern "C" ARM void OpenGoldWindow_ov002_0215bf34(char* menu) {
+    Struct_ov002_0215bf34* fieldMenu = ((Struct_ov002_0215bf34*)(menu));
+    SetNextTextWindow_ov002_0215be00(fieldMenu, Enum_ov002_0215bf34_41, 0x15, 0x15);
 
-    Struct_ov002_0215bf34_2* var1 = static_cast<Struct_ov002_0215bf34_2*>(GetParty_02010828(GameState::GetInstance()));
-    MessageWindow_020465c0* var2 = ((MessageWindow_020465c0*)(GetMessageWindow_020421a0()));
-    ClearMessageParams_02046380(var2);
-    SetMessageNumber_020465c0(var2, 0, var1->unknown_f6c_);
-    unsigned char* var3 = ((unsigned char*)(var2));
-    SetMessageNumberAlignment_020465d8(var3, 0, 1);
-    SetMessageNumberWidth_020465f0(var3, 0, 7);
-    memset(var0->unknown_1bd0_, 0, Enum_ov002_0215bf34_2400);
+    Struct_ov002_0215bf34_2* party = static_cast<Struct_ov002_0215bf34_2*>(GetParty_02010828(GameState::GetInstance()));
+    MessageWindow_020465c0* messageWindow = ((MessageWindow_020465c0*)(GetMessageWindow_020421a0()));
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0(messageWindow, 0, party->gold_f6c_);
+    unsigned char* messageWindowBytes = ((unsigned char*)(messageWindow));
+    SetMessageNumberAlignment_020465d8(messageWindowBytes, 0, 1);
+    SetMessageNumberWidth_020465f0(messageWindowBytes, 0, 7);
+    memset(fieldMenu->pTextBuffer_1bd0_, 0, Enum_ov002_0215bf34_2400);
 #if defined(jpn)
-    func_020474a8(var2, 8, data_ov002_0216d908, var0->unknown_1bd0_);
+    func_020474a8(messageWindow, 8, data_ov002_0216d908, fieldMenu->pTextBuffer_1bd0_);
 #else
-    int var4 = ((int)GetGameString((eGameString)(0x3f1)));
-    func_02046608(var2, 8, var4, ((int)(var0->unknown_1bd0_)), 0x100, 0, 0);
+    int goldFormat = ((int)GetGameString((eGameString)(0x3f1)));
+    func_02046608(messageWindow, 8, goldFormat, ((int)(fieldMenu->pTextBuffer_1bd0_)), 0x100, 0, 0);
 #endif
-    OpenTextWindow_0205d304(&var0->unknown_ec8_, var0->unknown_1bd0_, 0, 0, 0,
+    OpenTextWindow_0205d304(&fieldMenu->windowManager_ec8_, fieldMenu->pTextBuffer_1bd0_, 0, 0, 0,
 #if defined(jpn)
                  1, 0);
 #else
                  0, 0, 0);
 #endif
-    UpdateTextWindowManager_0205d0e0(&var0->unknown_ec8_, 4);
+    UpdateTextWindowManager_0205d0e0(&fieldMenu->windowManager_ec8_, 4);
 }

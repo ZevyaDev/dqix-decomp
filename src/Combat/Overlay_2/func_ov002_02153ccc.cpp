@@ -41,7 +41,7 @@ struct Struct_ov002_02153ccc_3 {
 extern "C" void func_ov002_02153e90(Struct_ov002_02153ccc *arg0);
 extern "C" int func_ov002_02154a6c(void *arg0, int arg1, int arg2);
 extern "C" int func_ov002_021538e4(void *arg0, Struct_ov002_02153ccc_3 *arg1, void *arg2, int arg3);
-extern "C" unsigned short func_ov002_021548c4(void *arg0, int arg1, int arg2, Struct_ov002_02153ccc *arg3);
+extern "C" unsigned short RestorePartyMemberHP_ov002_021548c4(void *actionContext, int memberIndex, int amount, Struct_ov002_02153ccc *outResult);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
 // USA: func_ov002_02153ccc
@@ -81,7 +81,7 @@ extern "C" ARM int func_ov002_02153ccc(void **arg0, Struct_ov002_02153ccc_2 *arg
             var6->unknown_2_ = var8;
             var6->unknown_0_ = 3;
         } else {
-            var6->unknown_2_ = func_ov002_021548c4(arg0, var7, var8, var6);
+            var6->unknown_2_ = RestorePartyMemberHP_ov002_021548c4(arg0, var7, var8, var6);
         }
         if (var6->unknown_0_ == 0) continue;
         if (IsLocalWirelessOn_0202b7d8(var1) && IsInParty_02086ef0(var0, var7)) {

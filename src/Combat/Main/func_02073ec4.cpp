@@ -7,9 +7,9 @@
 
 struct Struct_0209bd80;
 struct Struct_02073ec4;
-extern "C" struct Struct_0209bd80* func_0209bd80(struct Struct_02073ec4* arg0, int arg1);
+extern "C" struct Struct_0209bd80* GetFieldEncounterGroupByIndex_0209bd80(struct Struct_02073ec4* groups, int index);
 
-extern "C" int func_0209bd38(char* arg0);
+extern "C" int GetFieldEncounterGroupCount_0209bd38(char* groups);
 
 
 extern "C" int func_02032370(int arg0);
@@ -37,8 +37,8 @@ extern "C" ARM struct FieldEncounterGroup_02073ec4_3* func_02073ec4(int arg0, vo
     int var4 = 0;
     int var5;
 
-    for (var5 = 0; var5 < func_0209bd38((char*)arg1); var5++) {
-        struct Struct_02073ec4_4* var6 = (struct Struct_02073ec4_4*)func_0209bd80((struct Struct_02073ec4*)arg1, var5);
+    for (var5 = 0; var5 < GetFieldEncounterGroupCount_0209bd38((char*)arg1); var5++) {
+        struct Struct_02073ec4_4* var6 = (struct Struct_02073ec4_4*)GetFieldEncounterGroupByIndex_0209bd80((struct Struct_02073ec4*)arg1, var5);
         if (!var6) continue;
 
         if (var6->unknown_4_0_ == 0 && var0->GetTimeOfDay() == 0) continue;

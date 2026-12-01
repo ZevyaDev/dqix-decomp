@@ -55,7 +55,7 @@ extern "C" void LoadToMainBG3CharacterData(const void *data, unsigned int offset
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_11 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
-extern "C" void func_ov002_0215bf34(char *arg0);
+extern "C" void OpenGoldWindow_ov002_0215bf34(char *menu);
 extern "C" void func_ov002_0215c028(char *arg0);
 extern "C" void func_ov002_0215bba8(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov002_0215624c(char *arg0) {
         SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (arg0 + REGIONAL_OFFSET(0xe20, 0xec8)), 0, 2);
 
         if (U8(REGIONAL_OFFSET(0x22b5, 0x2485)) == 0 && U8(REGIONAL_OFFSET(0x2364, 0x253c)) == 0) {
-            func_ov002_0215bf34(arg0);
+            OpenGoldWindow_ov002_0215bf34(arg0);
             func_ov002_0215c028(arg0);
             int var23   = S32(REGIONAL_OFFSET(0x1a80, 0x1bb8));
             S32(REGIONAL_OFFSET(0x1a80, 0x1bb8)) = 1;

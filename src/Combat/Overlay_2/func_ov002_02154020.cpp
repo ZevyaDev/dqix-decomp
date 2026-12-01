@@ -17,7 +17,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void func_ov002_02153e90(char *arg0);
 extern "C" int func_ov002_02154a6c(char *arg0, int arg1, int arg2);
 extern "C" int func_ov002_021538e4(char *arg0, char *arg1, void *arg2, int arg3);
-extern "C" int func_ov002_021548c4(char *arg0, int arg1, int arg2, unsigned char *arg3);
+extern "C" int RestorePartyMemberHP_ov002_021548c4(char *actionContext, int memberIndex, int amount, unsigned char *outResult);
 extern "C" int func_ov002_021549c8(char *arg0, int arg1, int arg2, unsigned char *arg3);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov002_02154020(char *arg0, char *arg1, char *arg2) {
             *(short *) (var7 + 2) = var11;
             var7[0]               = 3;
         } else {
-            *(short *) (var7 + 2) = func_ov002_021548c4(arg0, var9, var11, var7);
+            *(short *) (var7 + 2) = RestorePartyMemberHP_ov002_021548c4(arg0, var9, var11, var7);
         }
         if (var8[4]) {
             *(short *) (var8 + 2) = 1;
