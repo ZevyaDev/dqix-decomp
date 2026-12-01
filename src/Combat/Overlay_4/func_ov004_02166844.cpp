@@ -104,7 +104,7 @@ extern "C" ARM int func_ov004_02166844(void* arg0) {
 
     memcpy(((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_51_, var2 + 0x2cc, 0x66);
     ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_b8_ = *(int*)((char*)var1 + 0xa0);
-    func_020956b8((Struct_020956b8*)var1, (SafeAllocator*)(var0 + 4));
+    LoadAllQuestRecords_020956b8((Struct_020956b8*)var1, (SafeAllocator*)(var0 + 4));
     func_02095b30(var1, 1);
 
     gQuestList_ov004_0217101c[Enum_ov004_02166844_1] = 0;

@@ -32,13 +32,13 @@ struct Struct_020951d8 {
     unsigned short unknown_2_[13];
     unsigned short unknown_1c_;
     unsigned short unknown_1e_[5];
-    void* unknown_28_;
+    void* pNext_28_;
 };
 struct Struct_020951d8_2 {
     unsigned char unknown_0_[0xa4];
-    void* unknown_a4_;
+    void* pCancelRecords_a4_;
 };
-extern "C" void func_02095910(struct Struct_020951d8_2* arg0, struct Struct_020951d8* arg1);
+extern "C" void AddQuestCancelRecord_02095910(struct Struct_020951d8_2* questManager, struct Struct_020951d8* record);
 
 // USA: func_020951d8
 extern "C" ARM int func_020951d8(struct Struct_0201c1c8* arg0, int arg1) {
@@ -68,7 +68,7 @@ extern "C" ARM int func_020951d8(struct Struct_0201c1c8* arg0, int arg1) {
     int var8 = 0;
     int var9 = 0;
     int var10;
-    var0->unknown_28_ = 0;
+    var0->pNext_28_ = 0;
     for (var10 = 0; var10 < arg1 - 3; var10++) {
         int var11 = ((Script::Parameter*)arg0)->ToInt();
         arg0++;
@@ -86,6 +86,6 @@ extern "C" ARM int func_020951d8(struct Struct_0201c1c8* arg0, int arg1) {
     }
     var0->unknown_1_3_ = var8;
     var0->unknown_1c_ = var9;
-    func_02095910((struct Struct_020951d8_2*)&data_02109418, var0);
+    AddQuestCancelRecord_02095910((struct Struct_020951d8_2*)&data_02109418, var0);
     return 1;
 }
