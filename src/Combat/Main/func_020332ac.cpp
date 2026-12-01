@@ -23,8 +23,8 @@ struct Struct_020332ac : Object3D {
 };
 struct Struct_020ef9d0 { signed char unknown_0_; char unknown_1_[12]; };
 extern Struct_020ef9d0 data_020ef9d0[];
-extern "C" void func_02033710(Struct_020332ac_2*);
-extern "C" void func_02033e38(void*);
+extern "C" void UpdateGameObjectTurn_02033710(Struct_020332ac_2*);
+extern "C" void MoveGameObjectTowardStepTarget_02033e38(void*);
 extern "C" void func_0203348c(Struct_020332ac*);
 extern "C" void func_02033ce8(Struct_020332ac*);
 extern "C" void func_020339c8(Struct_020332ac*);
@@ -32,7 +32,7 @@ extern "C" void func_020339c8(Struct_020332ac*);
 // USA: func_020332ac
 extern "C" ARM void func_020332ac(Struct_020332ac* arg0) {
     if (!arg0->unknown_e0_2_) {
-        func_02033710((Struct_020332ac_2*)arg0);
+        UpdateGameObjectTurn_02033710((Struct_020332ac_2*)arg0);
         func_0203348c(arg0);
         if (arg0->unknown_e0_4_) {
             arg0->unknown_e0_4_ = 0;
@@ -65,7 +65,7 @@ extern "C" ARM void func_020332ac(Struct_020332ac* arg0) {
                 } else arg0->unknown_b2_ = 0;
             }
         }
-        func_02033e38(arg0);
+        MoveGameObjectTowardStepTarget_02033e38(arg0);
         if (arg0->HasAnimationStopped() || arg0->HasAnimationReachedEnd()) {
             arg0->unknown_bf_ = arg0->unknown_be_;
             int var8 = data_020ef9d0[(short)arg0->unknown_be_].unknown_0_;

@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int func_02033f5c(unsigned char* arg0);
-extern "C" void* func_02033fc4(void* arg0);
+extern "C" void* GetWallAttributes_02033fc4(void* object);
 extern "C" int func_0204be78(unsigned short* arg0);
 struct Struct_02033f44;
 extern "C" void* GetCollidedWallTriangle_02033f44(Struct_02033f44*);
@@ -32,7 +32,7 @@ extern "C" ARM int func_020a7d74(struct Struct_020a7d74_2* arg0, int* arg1, int*
     if (func_02033f5c((unsigned char*)arg0) == 0) {
         var1 = 0;
     }
-    unsigned short* var2 = (unsigned short*)func_02033fc4(arg0);
+    unsigned short* var2 = (unsigned short*)GetWallAttributes_02033fc4(arg0);
     if (var2 == 0) {
         var1 = 0;
     }

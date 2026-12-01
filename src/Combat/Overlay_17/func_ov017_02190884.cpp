@@ -72,14 +72,14 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
-extern "C" void func_020340f4(unsigned char* arg0);
+extern "C" void ClearRemoteLeaderFlag_020340f4(unsigned char* object);
 extern "C" void SetFollowedObjectIndex_02039858(unsigned char*, int);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
-extern "C" void func_020340e4(unsigned char* arg0);
+extern "C" void SetRemoteLeaderFlag_020340e4(unsigned char* object);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 extern "C" void SetFollowLineIndex_0203986c(unsigned char*, int);
 extern "C" void SetPartyLeaderObjectIndex_02039880(unsigned char*, int);
@@ -260,7 +260,7 @@ extern "C" ARM void func_ov017_02190884(int arg0, int* arg1, int* arg2, int arg3
         if (var46 == NULL) {
             continue;
         }
-        func_020340f4((unsigned char*)var46);
+        ClearRemoteLeaderFlag_020340f4((unsigned char*)var46);
         if (var45 == 0) {
             SetFollowedObjectIndex_02039858((unsigned char*)var46, -1);
             var46->unknown_b6_ = 0x28;
@@ -276,7 +276,7 @@ extern "C" ARM void func_ov017_02190884(int arg0, int* arg1, int* arg2, int arg3
             ClearFadeInOnMove_02039d58((unsigned char*)var46);
             var46->unknown_0_.SetInheritedAlpha(0x1f);
             if (IsLocalWirelessOn_0202b7d8((int*)var8) && arg0 != GetOwnProtagonistObjectIndex_0202c1a4(var8)) {
-                func_020340e4((unsigned char*)var46);
+                SetRemoteLeaderFlag_020340e4((unsigned char*)var46);
             }
         } else {
             SetFollowedObjectIndex_02039858((unsigned char*)var46, arg1[var44 - 1]);
