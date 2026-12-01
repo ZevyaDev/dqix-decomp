@@ -3,13 +3,13 @@
 #include "Resource/GameResources.h"
 
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
-extern "C" int func_ov000_021681f8(int arg0, int arg1);
-extern "C" int func_ov000_02167b5c(int arg0, int arg1);
+extern "C" int GetEnemyLineupWidthScale_ov000_021681f8(int monsterId, int enemyCount);
+extern "C" int GetEnemyLineupGap_ov000_02167b5c(int lineupWidth, int enemyCount);
 extern "C" void func_ov000_02167b54(int* arg0, int arg1, int arg2, int arg3);
 extern "C" void SetCombatantLineupPosition_02049b20(unsigned char* combatant, int* position);
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
-extern "C" void func_ov000_0216f718(void* arg0, int arg1);
-extern "C" void func_ov000_0216f720(void* arg0, int arg1);
+extern "C" void SetCameraEnemyLineupWidth_ov000_0216f718(void* camera, int lineupWidth);
+extern "C" void SetCameraEnemyLineupHeight_ov000_0216f720(void* camera, int lineupHeight);
 
 struct Struct_ov000_021677fc_2 {
     unsigned char unknown_0_;
@@ -114,7 +114,7 @@ done:
         if (enemy != 0) {
             int radius = enemy->obj3D_.GetRadius();
             int height = enemy->obj3D_.GetHeight();
-            int widthScale = func_ov000_021681f8(enemy->obj3D_.unknown_2_, enemyCount);
+            int widthScale = GetEnemyLineupWidthScale_ov000_021681f8(enemy->obj3D_.unknown_2_, enemyCount);
             battleScene->enemyLineupWidth_55dc_ += inline_ov000_021677fc(radius, widthScale);
             if (battleScene->enemyLineupHeight_55e0_ < height) {
                 battleScene->enemyLineupHeight_55e0_ = height;
@@ -122,14 +122,14 @@ done:
         }
     }
     battleScene->enemyLineupHeight_55e0_ += 0x800;
-    int gap = func_ov000_02167b5c(battleScene->enemyLineupWidth_55dc_, enemyCount & 0xff);
+    int gap = GetEnemyLineupGap_ov000_02167b5c(battleScene->enemyLineupWidth_55dc_, enemyCount & 0xff);
     battleScene->enemyLineupWidth_55dc_ += gap * (enemyCount - 1);
     int x = -(battleScene->enemyLineupWidth_55dc_ / 2);
     for (int slot = 0; slot < 8; slot++) {
         GameObject* enemy = gameState->GetCombatantByIndex(battleScene->pBattle_29c_->enemyLineup_8de0_[slot] & 0xff);
         if (enemy != 0) {
             int radius = enemy->obj3D_.GetRadius();
-            int widthScale = func_ov000_021681f8(enemy->obj3D_.unknown_2_, enemyCount);
+            int widthScale = GetEnemyLineupWidthScale_ov000_021681f8(enemy->obj3D_.unknown_2_, enemyCount);
             int width = inline_ov000_021677fc(radius, widthScale);
             int halfWidth = width / 2;
             int position[3];
@@ -143,6 +143,6 @@ done:
             x += gap;
         }
     }
-    func_ov000_0216f718(camera, battleScene->enemyLineupWidth_55dc_);
-    func_ov000_0216f720(camera, battleScene->enemyLineupHeight_55e0_);
+    SetCameraEnemyLineupWidth_ov000_0216f718(camera, battleScene->enemyLineupWidth_55dc_);
+    SetCameraEnemyLineupHeight_ov000_0216f720(camera, battleScene->enemyLineupHeight_55e0_);
 }

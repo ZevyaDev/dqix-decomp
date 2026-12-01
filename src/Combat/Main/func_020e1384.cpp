@@ -2,7 +2,7 @@
 #include "NitroSDK/Cache.h"
 
 void CleanCacheRange(const void* addr, unsigned int size);
-extern "C" int func_020e12c0(void*);
+extern "C" int GetVRAMAreaBase_020e12c0(void*);
 
 typedef void (*Type_020e1384)(int, int, int);
 extern Type_020e1384 data_020f2bb0[];
@@ -18,7 +18,7 @@ struct Struct_020e1384 {
 
 // USA: func_020e1384
 extern "C" ARM void func_020e1384(struct Struct_020e1384* arg0) {
-    int var0 = func_020e12c0(arg0);
+    int var0 = GetVRAMAreaBase_020e12c0(arg0);
     if (var0 == 0) {
         return;
     }

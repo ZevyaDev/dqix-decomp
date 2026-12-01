@@ -17,11 +17,11 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" void __clear(void *arg0, int arg1);
 
-struct Struct_ov002_0215b8c8 {
-    char *unknown_0_;
+struct TextBuffer_ov002_0215b8c8 {
+    char *pBuffer_0_;
 };
-extern "C" void func_ov002_0215b8c8(struct Struct_ov002_0215b8c8 *arg0, const char *arg1,
-                                                                        int arg2);
+extern "C" void AppendCenteredText_ov002_0215b8c8(struct TextBuffer_ov002_0215b8c8 *textBuffer, const char *text,
+                                                                        int font);
 
 // USA: BuildItemCommandWindowText_ov002_0215cd98
 extern "C" ARM void BuildItemCommandWindowText_ov002_0215cd98(unsigned char *arg0, char *arg1, int arg2) {
@@ -42,9 +42,9 @@ extern "C" ARM void BuildItemCommandWindowText_ov002_0215cd98(unsigned char *arg
 #else
     char var3[0x80];
     __clear(var3, 0x80);
-    struct Struct_ov002_0215b8c8 var4;
-    var4.unknown_0_ = var3;
-    func_ov002_0215b8c8(&var4, var2, 0);
+    struct TextBuffer_ov002_0215b8c8 var4;
+    var4.pBuffer_0_ = var3;
+    AppendCenteredText_ov002_0215b8c8(&var4, var2, 0);
     func_02041fac(arg1, (int) var3, 0x10);
 #endif
 

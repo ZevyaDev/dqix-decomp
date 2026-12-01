@@ -5,13 +5,13 @@ extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendXOffsetTag_02041acc(char* buffer, int xOffset);
 
-struct Struct_ov002_0215b8c8 { char* unknown_0_; };
+struct TextBuffer_ov002_0215b8c8 { char* pBuffer_0_; };
 
-// USA: func_ov002_0215b8c8
-extern "C" ARM void func_ov002_0215b8c8(struct Struct_ov002_0215b8c8* arg0, const char* arg1, int arg2) {
-    int var0 = func_020420e8(arg1, arg2 & 0xff);
-    int var1 = (((var0 + 0x17) & ~7) - var0) >> 1;
-    AppendXPositionTag_02041a28(arg0->unknown_0_, var1);
-    AppendText_02042058(arg0->unknown_0_, arg1);
-    AppendXOffsetTag_02041acc(arg0->unknown_0_, var1 - 5);
+// USA: AppendCenteredText_ov002_0215b8c8
+extern "C" ARM void AppendCenteredText_ov002_0215b8c8(struct TextBuffer_ov002_0215b8c8* textBuffer, const char* text, int font) {
+    int textWidth = func_020420e8(text, font & 0xff);
+    int padding = (((textWidth + 0x17) & ~7) - textWidth) >> 1;
+    AppendXPositionTag_02041a28(textBuffer->pBuffer_0_, padding);
+    AppendText_02042058(textBuffer->pBuffer_0_, text);
+    AppendXOffsetTag_02041acc(textBuffer->pBuffer_0_, padding - 5);
 }

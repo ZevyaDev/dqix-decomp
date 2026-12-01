@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-struct Struct_ov011_02184760;
-extern "C" ARM void func_ov023_021f69ec(struct Struct_ov011_02184760* arg0);
+struct MenuObjectList_ov011_02184760;
+extern "C" ARM void CopyMenuObjectsToVRAM_ov023_021f69ec(struct MenuObjectList_ov011_02184760* objectList);
 
 // USA: CopyMenuToVRAM_ov011_02184760
 extern "C" ARM void CopyMenuToVRAM_ov011_02184760(void* menu) {
-    func_ov023_021f69ec((struct Struct_ov011_02184760*)((char*)menu + 0x118));
+    CopyMenuObjectsToVRAM_ov023_021f69ec((struct MenuObjectList_ov011_02184760*)((char*)menu + 0x118));
 }

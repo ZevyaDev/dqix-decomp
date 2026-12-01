@@ -28,8 +28,8 @@ struct TextWindowManager_0205d81c;
 struct TextWindow_0205d0e0 {
     char unknown_0_[0xc2];
     short palette_c2_;
-    unsigned char unknown_c4_;
-    unsigned char unknown_c5_;
+    unsigned char id_c4_;
+    unsigned char flags_c5_;
 };
 
 struct Struct_ov000_0217a0a4 {
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov000_0217a0a4(struct Struct_ov000_0217a0a4* arg0) {
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)arg0->unknown_188_, 0, 0x19);
         struct TextWindow_0205d0e0* var1 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->unknown_188_, 0x17);
         if (var1) {
-            var1->unknown_c5_ &= ~0x40;
+            var1->flags_c5_ &= ~0x40;
             var1->palette_c2_ = 0;
         }
         arg0->unknown_1d72_ &= ~0x100;

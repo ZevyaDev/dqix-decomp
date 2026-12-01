@@ -18,7 +18,7 @@ struct TextWindow_0205d0e0 : TextWindow_0204c610 {
     short tileX_ac_;
     short tileY_ae_;
     Type_020b1300 unknown_b0_[0xc5 - 0xb0];
-    Type_020b1300 unknown_c5_;
+    Type_020b1300 flags_c5_;
     Type_020b1300 unknown_c6_[0xe0 - 0xc6];
 };
 struct TextWindowManager_0205d81c {
@@ -76,7 +76,7 @@ static inline short inline_ov002_0215ab60_5(short arg0, short arg1) { return arg
 extern "C" ARM void DrawTacticsWindowSprites_ov002_0215ab60(Struct_ov002_0215ab60* menu) {
 #if !defined(jpn)
     TextWindow_0205d0e0* statsWindow = FindTextWindow_0205d81c(&menu->windowManager_ec8_, 0x1a);
-    if (statsWindow && !(statsWindow->unknown_c5_ & 0x20)) {
+    if (statsWindow && !(statsWindow->flags_c5_ & 0x20)) {
         short statsWindowY = inline_ov002_0215ab60_2(statsWindow) * 8;
         short statsWindowX = inline_ov002_0215ab60(statsWindow) * 8;
         short iconY = statsWindowY + 3;

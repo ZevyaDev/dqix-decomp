@@ -40,8 +40,8 @@ extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 struct TextWindowManager_0205d81c;
 struct TextWindow_0205d0e0 {
     unsigned char unknown_0_[0xc4];
-    unsigned char unknown_c4_;
-    unsigned char unknown_c5_;
+    unsigned char id_c4_;
+    unsigned char flags_c5_;
     unsigned char unknown_c6_[0xe0 - 0xc6];
 };
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
@@ -54,12 +54,12 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
         return;
     }
     if (hasCursorMark) {
-        window->unknown_c5_ |= 0x40;
+        window->flags_c5_ |= 0x40;
     } else {
-        window->unknown_c5_ &= ~0x40;
+        window->flags_c5_ &= ~0x40;
     }
     int hasFrame = 0;
-    if (window->unknown_c5_ & 2) {
+    if (window->flags_c5_ & 2) {
         hasFrame = 1;
     }
     memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215b9a4_2400);

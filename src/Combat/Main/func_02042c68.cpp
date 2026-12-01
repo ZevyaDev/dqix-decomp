@@ -12,7 +12,7 @@ extern "C" void InitDisplayWindow_020e2bd8(struct DisplayWindow_020e2bd8* displa
 struct Struct_02042c68;
 extern "C" void func_02042fcc(struct Struct_02042c68* arg0);
 
-extern "C" void func_0202f1a4(char* arg0);
+extern "C" void ResetWindowFrame_0202f1a4(char* frame);
 
 struct Struct_02042b98_3;
 extern "C" void SetWindowFramePosition_02042c24(struct Struct_02042b98_3* frame, int x, int y);
@@ -82,7 +82,7 @@ extern "C" ARM void InitMessageWindow_02042c68(char* window) {
 
     func_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x7e4, 0x914)));
     func_02042fcc((struct Struct_02042c68*)(window + REGION_OFFSET(0x800, 0x930)));
-    func_0202f1a4(window + REGION_OFFSET(0x1804, 0x19e0));
+    ResetWindowFrame_0202f1a4(window + REGION_OFFSET(0x1804, 0x19e0));
 
     *(void**)(window + REGION_OFFSET(0x1c44, 0x1e20)) = (void*)(window + REGION_OFFSET(0x7e4, 0x914));
     SetWindowFramePosition_02042c24((struct Struct_02042b98_3*)(window + REGION_OFFSET(0x1804, 0x19e0)), 0, 0x80);
