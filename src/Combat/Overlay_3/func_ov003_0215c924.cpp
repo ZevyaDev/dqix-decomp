@@ -16,10 +16,10 @@ enum { Enum_ov003_0215c924_156 = 0x9c };
 enum { Enum_ov003_0215c924_954 = 0x3ba };
 #endif
 
-extern "C" void func_ov003_0215dc20(void* arg0);
+extern "C" void UpdateInnFontLoad_ov003_0215dc20(void* inn);
 
 struct Struct_ov003_0215c924;
-extern "C" int func_ov003_0215e27c(struct Struct_ov003_0215c924* arg0, int arg1);
+extern "C" int UpdateInnJingleWait_ov003_0215e27c(struct Struct_ov003_0215c924* inn, int ticks);
 
 struct Struct_ov003_0215c924_2;
 extern "C" void func_ov003_0215e3fc(struct Struct_ov003_0215c924_2* arg0);
@@ -44,9 +44,9 @@ extern "C" ARM int func_ov003_0215c924(unsigned char* arg0, int arg1) {
         return 1;
     }
 
-    func_ov003_0215dc20(arg0);
+    UpdateInnFontLoad_ov003_0215dc20(arg0);
 
-    if (func_ov003_0215e27c((struct Struct_ov003_0215c924*)arg0, arg1) != 0) {
+    if (UpdateInnJingleWait_ov003_0215e27c((struct Struct_ov003_0215c924*)arg0, arg1) != 0) {
         return 0;
     }
 

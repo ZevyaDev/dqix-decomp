@@ -24,8 +24,8 @@ struct TextWindowManager_0205d5d0;
 #endif
 #if !defined(jpn)
 #endif
-extern "C" void func_ov003_0215e13c(char* arg0, char* arg1, int arg2);
-extern "C" void func_ov003_0215de6c(char* arg0, void* arg1);
+extern "C" void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int hasFrame);
+extern "C" void BuildInnGoldText_ov003_0215de6c(char* inn, void* buffer);
 
 struct Struct_ov003_0215db2c {
     char unknown_0_[0x30];
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov003_0215db2c(char* arg0) {
         memset(*(void**)(arg0 + Enum_ov003_0215db2c_124), 0, Enum_ov003_0215db2c_2400);
         unsigned char var2 = *(unsigned char*)(arg0 + Enum_ov003_0215db2c_328);
         if (var2 == 1) {
-            func_ov003_0215e13c(arg0, *(char**)(arg0 + Enum_ov003_0215db2c_124), var1);
+            BuildInnMenuText_ov003_0215e13c(arg0, *(char**)(arg0 + Enum_ov003_0215db2c_124), var1);
         }
         if (var2 != 0) {
 #if defined(jpn)
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov003_0215db2c(char* arg0) {
     }
     if (*(unsigned char*)(arg0 + Enum_ov003_0215db2c_955) != 0) {
         memset(*(void**)(arg0 + Enum_ov003_0215db2c_124), 0, Enum_ov003_0215db2c_2400);
-        func_ov003_0215de6c(arg0, *(void**)(arg0 + Enum_ov003_0215db2c_124));
+        BuildInnGoldText_ov003_0215de6c(arg0, *(void**)(arg0 + Enum_ov003_0215db2c_124));
 #if defined(jpn)
         SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(arg0 + Enum_ov003_0215db2c_152), 0, *(int*)(arg0 + Enum_ov003_0215db2c_124), 1);
 #else
