@@ -39,7 +39,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" int AreConditionsMet_02064704(void*, Struct_02064490_3*, void*);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" int func_02095ae0(FlagManager_0205faf4_3*, int);
+extern "C" int IsQuestNotYetAccepted_02095ae0(FlagManager_0205faf4_3*, int);
 extern "C" void func_0206dee8(Struct_0206dee8*, unsigned char, unsigned char*, unsigned char*, unsigned char*);
 extern "C" void func_0206e164(FlagManager_0205faf4_3*, int, int);
 
@@ -65,7 +65,7 @@ extern "C" ARM void func_02095b30(Struct_02095924_2* arg0, int arg1) {
         var3.unknown_c_ = *GetZone3D_02012fe4();
         if (!AreConditionsMet_02064704(var0, var4->unknown_8_, &var3)) continue;
         if (inline_02095924(var0, var4->unknown_2_0_, 3) && !var4->unknown_3_1_) continue;
-        if (!func_02095ae0(var0, var4->unknown_2_0_)) {
+        if (!IsQuestNotYetAccepted_02095ae0(var0, var4->unknown_2_0_)) {
             if (!inline_02095924(var0, var4->unknown_2_0_, 3) || !var4->unknown_3_3_) continue;
         }
         func_0206e164(var0, var4->unknown_2_0_, 1);

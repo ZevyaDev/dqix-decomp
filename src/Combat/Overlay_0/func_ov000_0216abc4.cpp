@@ -7,13 +7,13 @@ extern "C" void AppendBACTCommand_ov000_02169b78(void* command);
 
 struct Struct_ov000_02184264_6 {
     char unknown_0_[0x8];
-    SafeAllocator* unknown_8_;
+    SafeAllocator* pAllocator_8_;
 };
 extern struct Struct_ov000_02184264_6 gBACTParseState_ov000_02184264;
 
 // USA: AppendBACTLoadEffectFileResourceCommand_ov000_0216abc4
 extern "C" ARM int AppendBACTLoadEffectFileResourceCommand_ov000_0216abc4(char* params, int numParams) {
-    char* var0 = (char*)gBACTParseState_ov000_02184264.unknown_8_->Allocate(0x10);
+    char* var0 = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x10);
 
     if (numParams == 1) {
         *(int*)(var0 + 0x0) = 0;
