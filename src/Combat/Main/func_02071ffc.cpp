@@ -4,8 +4,8 @@ struct Struct_02071ffc_2;
 struct Struct_02071ffc_3;
 struct Struct_02071ffc_5;
 
-extern "C" void func_0207214c(struct Struct_02071ffc_2* arg0);
-extern "C" void func_020721f8(struct Struct_02071ffc_3* arg0);
+extern "C" void SortAlchemyRecipeListByType_0207214c(struct Struct_02071ffc_2* recipeList);
+extern "C" void SortAlchemyRecipeListByName_020721f8(struct Struct_02071ffc_3* recipeList);
 extern "C" void func_020722a4(struct Struct_02071ffc_5** arg0, int arg1);
 
 struct Struct_02071ffc {
@@ -55,9 +55,9 @@ extern "C" ARM struct Struct_02071ffc* func_02071ffc(struct Struct_02071ffc_4* a
         }
     }
     if (arg3 == 0) {
-        func_0207214c((struct Struct_02071ffc_2*)arg0);
+        SortAlchemyRecipeListByType_0207214c((struct Struct_02071ffc_2*)arg0);
     } else {
-        func_020721f8((struct Struct_02071ffc_3*)arg0);
+        SortAlchemyRecipeListByName_020721f8((struct Struct_02071ffc_3*)arg0);
     }
 
     *arg5 = 0;
