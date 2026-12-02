@@ -102,7 +102,7 @@ extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f8
 extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" int func_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
 extern "C" Struct_ov026_021dc8fc_2* FindSkillEntry_0209a594(void*, int);
-extern "C" int func_0209ab7c(SpellTable_0209a9dc_2*, GameObject*, unsigned char*);
+extern "C" int CollectVocationSpellIds_0209ab7c(SpellTable_0209a9dc_2*, GameObject*, unsigned char*);
 
 // USA: func_ov026_021dc8fc
 extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8ba0_4* arg3,
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
     int var18;
     if (((Struct_ov017_021af66c_5*)var1)->unknown_150_->unknown_950_ == 0)
         var18 = CollectLearnedSpellIds_020839dc((PartyMemberData_020839dc*)var2, var5, 0x80);
-    else var18 = func_0209ab7c(arg5, var1, var5);
+    else var18 = CollectVocationSpellIds_0209ab7c(arg5, var1, var5);
     for (int var19 = 0; var19 < var18; ++var19) {
         SpellEntry_0209a9dc_3* var20 = FindSpellEntry_0209a9dc(arg5, var5[var19]);
         if (var20 && var20->actionId_2_) var4[var8++] = var20->actionId_2_;

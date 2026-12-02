@@ -1,32 +1,32 @@
 #include <globaldefs.h>
 
 struct Struct_0209a77c_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short spellId_0_;
+    unsigned short actionId_2_;
 };
 struct Struct_0209a93c_2 {
-    struct Struct_0209a77c_2 unknown_0_[0x42];
-    int unknown_108_;
+    struct Struct_0209a77c_2 entries_0_[0x42];
+    int count_108_;
 };
 struct Struct_0209a93c {
-    struct Struct_0209a93c_2* unknown_0_;
+    struct Struct_0209a93c_2* pBlock_0_;
 };
 
-// USA: func_0209a93c
-extern "C" ARM void func_0209a93c(struct Struct_0209a93c* arg0, struct Struct_0209a77c_2* arg1) {
-    struct Struct_0209a93c_2* var0 = arg0->unknown_0_;
-    int var1;
-    if (var0 == NULL) {
+// USA: AppendSpellTableEntry_0209a93c
+extern "C" ARM void AppendSpellTableEntry_0209a93c(struct Struct_0209a93c* table, struct Struct_0209a77c_2* entry) {
+    struct Struct_0209a93c_2* block = table->pBlock_0_;
+    int count;
+    if (block == NULL) {
         return;
     }
-    var1 = var0->unknown_108_;
-    if (var1 >= 0x42) {
+    count = block->count_108_;
+    if (count >= 0x42) {
         return;
     }
-    var0->unknown_108_ = var1 + 1;
+    block->count_108_ = count + 1;
     {
-        struct Struct_0209a77c_2* var2 = &arg0->unknown_0_->unknown_0_[var1];
-        var2->unknown_0_ = arg1->unknown_0_;
-        var2->unknown_2_ = arg1->unknown_2_;
+        struct Struct_0209a77c_2* spellEntry = &table->pBlock_0_->entries_0_[count];
+        spellEntry->spellId_0_ = entry->spellId_0_;
+        spellEntry->actionId_2_ = entry->actionId_2_;
     }
 }
