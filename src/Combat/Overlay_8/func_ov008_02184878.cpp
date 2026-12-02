@@ -25,22 +25,22 @@ extern "C" void func_ov008_021889f8(struct Struct_ov008_02184878* arg0);
 extern "C" void func_ov008_02188870(void* arg0);
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void* display);
 
-// USA: func_ov008_02184878
-extern "C" ARM void func_ov008_02184878(char* arg0) {
-    signed char var0 = *(signed char*)(arg0 + 0xb10);
-    if (var0 == 0 || var0 == 1 || var0 == 0xe) return;
-    if (*(void**)(arg0 + 0xb08) == 0) {
-        ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(arg0 + 0x130));
-        DrawTextWindows_0205d228((TextWindowManager_0205d228*)(arg0 + 0x130));
-        FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(arg0 + 0x130));
+// USA: DrawBattleRecords2D_ov008_02184878
+extern "C" ARM void DrawBattleRecords2D_ov008_02184878(char* battleRecords) {
+    signed char state = *(signed char*)(battleRecords + 0xb10);
+    if (state == 0 || state == 1 || state == 0xe) return;
+    if (*(void**)(battleRecords + 0xb08) == 0) {
+        ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(battleRecords + 0x130));
+        DrawTextWindows_0205d228((TextWindowManager_0205d228*)(battleRecords + 0x130));
+        FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(battleRecords + 0x130));
     }
-    if (*(int*)(arg0 + 0xb24) == 1) return;
-    if (*(signed char*)(arg0 + 0xb10) == 3 && *(unsigned char*)(arg0 + 0xb11) < 1) return;
-    func_ov008_02188730(arg0);
-    func_ov008_02188934(arg0);
-    func_ov008_021889f8((struct Struct_ov008_02184878*)arg0);
-    func_ov008_02188870(arg0);
-    if (*(void**)(arg0 + 0xb08) != 0) {
-        DrawAccoladeDisplay_ov023_021eb4b8(*(void**)(arg0 + 0xb08));
+    if (*(int*)(battleRecords + 0xb24) == 1) return;
+    if (*(signed char*)(battleRecords + 0xb10) == 3 && *(unsigned char*)(battleRecords + 0xb11) < 1) return;
+    func_ov008_02188730(battleRecords);
+    func_ov008_02188934(battleRecords);
+    func_ov008_021889f8((struct Struct_ov008_02184878*)battleRecords);
+    func_ov008_02188870(battleRecords);
+    if (*(void**)(battleRecords + 0xb08) != 0) {
+        DrawAccoladeDisplay_ov023_021eb4b8(*(void**)(battleRecords + 0xb08));
     }
 }

@@ -97,18 +97,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_74c_;
     char unknown_74d_[3];
     char unknown_750_[0x40];
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    void* unknown_b08_;
+    void* pSelectionScript_b04_;
+    void* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -125,7 +125,7 @@ struct Struct_ov008_021842a0_2 {
     PlayTime_020ac4f8 unknown_b40_[2];
 };
 
-extern "C" void func_ov008_02186cec(Struct_ov008_021842a0_2* arg0);
+extern "C" void BuildBattleRecordsMenuEntries_ov008_02186cec(Struct_ov008_021842a0_2* battleRecords);
 
 // USA: func_ov008_021843f8
 extern "C" ARM void func_ov008_021843f8(Struct_ov008_021842a0_2* arg0)
@@ -155,18 +155,18 @@ extern "C" ARM void func_ov008_021843f8(Struct_ov008_021842a0_2* arg0)
     arg0->unknown_73c_ = NULL;
     arg0->unknown_734_ = NULL;
     InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)arg0->unknown_750_);
-    arg0->unknown_790_.Initialize();
+    arg0->obj3D_790_.Initialize();
     InitFollowCamera_020a2010(arg0->unknown_83c_);
-    arg0->unknown_b04_ = NULL;
-    arg0->unknown_b08_ = NULL;
+    arg0->pSelectionScript_b04_ = NULL;
+    arg0->pAccoladeDisplay_b08_ = NULL;
     arg0->unknown_b0c_ = NULL;
-    arg0->unknown_b10_ = 0;
+    arg0->state_b10_ = 0;
     arg0->unknown_b11_ = 0;
     arg0->unknown_b12_ = 0;
     arg0->unknown_b13_ = 0;
     arg0->unknown_b14_ = -1;
     arg0->unknown_b16_ = -1;
-    arg0->unknown_b18_ = 0;
+    arg0->flags_b18_ = 0;
     arg0->unknown_b1c_ = 0;
     arg0->unknown_b20_ = 0;
     arg0->unknown_b24_ = 0;
@@ -184,8 +184,8 @@ extern "C" ARM void func_ov008_021843f8(Struct_ov008_021842a0_2* arg0)
     ClearPlayTime_ov008_02184598(&arg0->unknown_b40_[1]);
     Struct_ov008_021843f8* var1 = inline_ov008_021843f8(GameState::GetInstance());
     if (var1->unknown_3c_.unknown_10_0_ != 0)
-        arg0->unknown_b18_ |= 0x2000;
+        arg0->flags_b18_ |= 0x2000;
     if (var1->unknown_3c_.unknown_90_.unknown_12_7_ != 0)
-        arg0->unknown_b18_ |= 4;
-    func_ov008_02186cec(arg0);
+        arg0->flags_b18_ |= 4;
+    BuildBattleRecordsMenuEntries_ov008_02186cec(arg0);
 }

@@ -120,7 +120,7 @@ extern "C" void ResetBattleRecordsTask_ov017_021a967c(QueueNode_0201bdac* node, 
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" int func_ov017_0218d2c4(int arg0);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
-extern "C" void func_ov008_02184754(void* arg0);
+extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
 extern "C" int func_0206ec1c(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
 extern "C" void func_0206ec64(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
 extern "C" int func_ov017_021ba810(const void* arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
@@ -250,7 +250,7 @@ extern "C" ARM void func_ov017_021b8e8c(Struct_ov017_021b8e8c_5* arg0, Queue_020
     }
     case 1: {
         if (arg0->unknown_128_ != 0) {
-            func_ov008_02184754(arg0->unknown_118_);
+            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
         }
         if (var2->GetTaskStatus(arg0->unknown_120_) == 0) {
             break;
@@ -331,7 +331,7 @@ extern "C" ARM void func_ov017_021b8e8c(Struct_ov017_021b8e8c_5* arg0, Queue_020
         break;
     case 3: {
         if (arg0->unknown_128_ != 0) {
-            func_ov008_02184754(arg0->unknown_118_);
+            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
         }
         FontLoader_0208cb08* var33 = GetFontLoader_02094a00();
         if (arg0->unknown_128_ != 0) {
@@ -345,7 +345,7 @@ extern "C" ARM void func_ov017_021b8e8c(Struct_ov017_021b8e8c_5* arg0, Queue_020
     }
     case 4:
         if (arg0->unknown_128_ != 0) {
-            func_ov008_02184754(arg0->unknown_118_);
+            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
         }
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
             arg0->unknown_11c_ = 2;
@@ -410,7 +410,7 @@ extern "C" ARM void func_ov017_021b8e8c(Struct_ov017_021b8e8c_5* arg0, Queue_020
         }
         UpdateQuestDisplay_0208bb78(arg0->unknown_30_, var0->GetTickCount());
         if (arg0->unknown_128_ != 0) {
-            func_ov008_02184754(arg0->unknown_118_);
+            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
         }
         if (*(int*)(var4 + Enum_ov017_021b8e8c_2464) == 3) {
             ResetMessageWindow_02043204(var4);

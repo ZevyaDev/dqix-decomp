@@ -54,18 +54,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_744_[8];
     unsigned char unknown_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    void* unknown_b08_;
+    void* pSelectionScript_b04_;
+    void* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -80,72 +80,72 @@ struct Struct_ov008_021842a0_2 {
     Struct_01ff8b48_26 unknown_b40_[2];
 };
 
-// USA: func_ov008_02186e4c
-extern "C" ARM void func_ov008_02186e4c(Struct_ov008_021842a0_2* arg0, unsigned int arg1)
+// USA: UpdateBattleRecordsModelRotation_ov008_02186e4c
+extern "C" ARM void UpdateBattleRecordsModelRotation_ov008_02186e4c(Struct_ov008_021842a0_2* battleRecords, unsigned int tickCount)
 {
-    int var0 = arg0->unknown_b18_;
-    if (var0 & 0x40)
+    int flags = battleRecords->flags_b18_;
+    if (flags & 0x40)
     {
-        Vector3fix var1 = arg0->unknown_790_.rotation_;
-        int var2 = 0;
-        int var3;
-        int var4 = fix32ReduceAngle0To2Pi(0x5ccc - var1.y);
-        if (var4 >= 0 && var4 < 0x3244)
+        Vector3fix rotation = battleRecords->obj3D_790_.rotation_;
+        int isFacingFront = 0;
+        int angle;
+        int angleToFront = fix32ReduceAngle0To2Pi(0x5ccc - rotation.y);
+        if (angleToFront >= 0 && angleToFront < 0x3244)
         {
-            var3 = var1.y + var4 / 12;
-            for (unsigned int var5 = 0; var5 < arg1 - 1; var5++)
-                var3 += fix32ReduceAngle0To2Pi(0x5ccc - var3) / 12;
+            angle = rotation.y + angleToFront / 12;
+            for (unsigned int i = 0; i < tickCount - 1; i++)
+                angle += fix32ReduceAngle0To2Pi(0x5ccc - angle) / 12;
         }
-        else if (var4 >= 0x3244 && var4 < 0x6488)
+        else if (angleToFront >= 0x3244 && angleToFront < 0x6488)
         {
-            var3 = var1.y - (0x6488 - var4) / 12;
-            for (unsigned int var6 = 0; var6 < arg1 - 1; var6++)
-                var3 -= (0x6488 - fix32ReduceAngle0To2Pi(0x5ccc - var3)) / 12;
+            angle = rotation.y - (0x6488 - angleToFront) / 12;
+            for (unsigned int i = 0; i < tickCount - 1; i++)
+                angle -= (0x6488 - fix32ReduceAngle0To2Pi(0x5ccc - angle)) / 12;
         }
-        var1.y = fix32ReduceAngle0To2Pi(var3);
-        arg0->unknown_790_.rotation_ = var1;
-        int var7 = fix32ReduceAngle0To2Pi(0x5ccc - var1.y);
-        int var8 = var7 < 0 ? -var7 : var7;
-        if (var8 < 0x28)
+        rotation.y = fix32ReduceAngle0To2Pi(angle);
+        battleRecords->obj3D_790_.rotation_ = rotation;
+        int remainingAngle = fix32ReduceAngle0To2Pi(0x5ccc - rotation.y);
+        int angleDistance = remainingAngle < 0 ? -remainingAngle : remainingAngle;
+        if (angleDistance < 0x28)
         {
-            var2 = 1;
+            isFacingFront = 1;
         }
         else
         {
-            var8 = 0x6488 - var7;
-            if (var8 < 0)
-                var8 = -var8;
-            if (var8 < 0x28)
-                var2 = 1;
+            angleDistance = 0x6488 - remainingAngle;
+            if (angleDistance < 0)
+                angleDistance = -angleDistance;
+            if (angleDistance < 0x28)
+                isFacingFront = 1;
         }
-        if (var2)
+        if (isFacingFront)
         {
-            var1.y = fix32ReduceAngle0To2Pi(0x5ccc);
-            arg0->unknown_790_.rotation_ = var1;
-            arg0->unknown_b18_ &= ~0x40;
+            rotation.y = fix32ReduceAngle0To2Pi(0x5ccc);
+            battleRecords->obj3D_790_.rotation_ = rotation;
+            battleRecords->flags_b18_ &= ~0x40;
         }
     }
-    else if (var0 & 0x20)
+    else if (flags & 0x20)
     {
-        int var9 = 0;
-        int var10 = 0;
+        int isLHeld = 0;
+        int isRHeld = 0;
         if (g_keyManager.TestKeysHeld(0x200))
-            var9 = 1;
+            isLHeld = 1;
         if (g_keyManager.TestKeysHeld(0x100))
-            var10 = 1;
-        if (var9 && var10)
+            isRHeld = 1;
+        if (isLHeld && isRHeld)
         {
-            arg0->unknown_b18_ |= 0x40;
+            battleRecords->flags_b18_ |= 0x40;
             return;
         }
-        if (!var9 && !var10)
+        if (!isLHeld && !isRHeld)
             return;
-        Vector3fix var11 = arg0->unknown_790_.rotation_;
-        if (var9)
-            var11.y += (int)(4096.0f * (0.08f * arg1));
-        if (var10)
-            var11.y -= (int)(4096.0f * (0.08f * arg1));
-        var11.y = fix32ReduceAngle0To2Pi(var11.y);
-        arg0->unknown_790_.rotation_ = var11;
+        Vector3fix newRotation = battleRecords->obj3D_790_.rotation_;
+        if (isLHeld)
+            newRotation.y += (int)(4096.0f * (0.08f * tickCount));
+        if (isRHeld)
+            newRotation.y -= (int)(4096.0f * (0.08f * tickCount));
+        newRotation.y = fix32ReduceAngle0To2Pi(newRotation.y);
+        battleRecords->obj3D_790_.rotation_ = newRotation;
     }
 }

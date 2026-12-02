@@ -71,18 +71,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_744_[8];
     unsigned char unknown_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    Struct_ov008_02185a70* unknown_b08_;
+    void* pSelectionScript_b04_;
+    Struct_ov008_02185a70* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -98,7 +98,7 @@ struct Struct_ov008_021842a0_2 {
 
     int inline_ov008_02185a70(int arg0)
     {
-        return unknown_b18_ & arg0 ? 1 : 0;
+        return flags_b18_ & arg0 ? 1 : 0;
     }
 };
 
@@ -125,7 +125,7 @@ int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1);
 void func_ov008_0218712c(Struct_ov008_021842a0_2* arg0, void* arg1);
 void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, void* arg1);
 void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, void* arg1);
-void func_ov008_02186cec(Struct_ov008_021842a0_2* arg0);
+void BuildBattleRecordsMenuEntries_ov008_02186cec(Struct_ov008_021842a0_2* battleRecords);
 }
 
 // USA: func_ov008_02185a70
@@ -148,13 +148,13 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
         arg0->unknown_b11_++;
     if (var3 == 2)
     {
-        arg0->unknown_b08_ = (Struct_ov008_02185a70*)arg0->unknown_78_.Allocate(sizeof(Struct_ov008_02185a70));
-        InitAccoladeDisplay_ov023_021eb138(arg0->unknown_b08_, 0);
-        AllocateAccoladeDisplayBuffers_ov023_021eb080(arg0->unknown_b08_, &arg0->unknown_78_);
-        SetAccoladeDisplayEntries_ov023_021eb564(arg0->unknown_b08_, arg0->unknown_b0c_, 1);
+        arg0->pAccoladeDisplay_b08_ = (Struct_ov008_02185a70*)arg0->unknown_78_.Allocate(sizeof(Struct_ov008_02185a70));
+        InitAccoladeDisplay_ov023_021eb138(arg0->pAccoladeDisplay_b08_, 0);
+        AllocateAccoladeDisplayBuffers_ov023_021eb080(arg0->pAccoladeDisplay_b08_, &arg0->unknown_78_);
+        SetAccoladeDisplayEntries_ov023_021eb564(arg0->pAccoladeDisplay_b08_, arg0->unknown_b0c_, 1);
         {
             int var4 = arg0->inline_ov008_02185a70(0x8000);
-            Struct_ov008_02185a70* var5 = arg0->unknown_b08_;
+            Struct_ov008_02185a70* var5 = arg0->pAccoladeDisplay_b08_;
             if (var4)
                 var5->unknown_438_ |= 0x400;
             else
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
         }
         {
             int var6 = arg0->inline_ov008_02185a70(2);
-            Struct_ov008_02185a70* var7 = arg0->unknown_b08_;
+            Struct_ov008_02185a70* var7 = arg0->pAccoladeDisplay_b08_;
             if (var6)
                 var7->unknown_438_ |= 0x800;
             else
@@ -170,20 +170,20 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
         }
         arg0->unknown_b11_++;
     }
-    if (var3 == 3 && (arg0->unknown_b08_->unknown_438_ & 4))
+    if (var3 == 3 && (arg0->pAccoladeDisplay_b08_->unknown_438_ & 4))
         arg0->unknown_b11_++;
     if (var3 == 4)
     {
-        DestroyAccoladeDisplay_ov023_021eb26c(arg0->unknown_b08_);
+        DestroyAccoladeDisplay_ov023_021eb26c(arg0->pAccoladeDisplay_b08_);
         arg0->unknown_78_.Reset();
-        arg0->unknown_b08_ = NULL;
+        arg0->pAccoladeDisplay_b08_ = NULL;
         arg0->unknown_b0c_ = NULL;
-        arg0->unknown_b18_ &= ~0x200000;
+        arg0->flags_b18_ &= ~0x200000;
         func_ov008_02186964(arg0);
-        int var8 = arg0->unknown_b18_;
+        int var8 = arg0->flags_b18_;
         if ((var8 & 0x8000) || (var8 & 2))
-            arg0->unknown_b18_ &= ~0x200;
-        arg0->unknown_b18_ &= ~0x8000;
+            arg0->flags_b18_ &= ~0x200;
+        arg0->flags_b18_ &= ~0x8000;
         arg0->unknown_b11_++;
     }
     if (var3 == 5)
@@ -220,12 +220,12 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
     }
     if (var3 == 8 && !IsBrightnessTransitionActive(var1))
     {
-        arg0->unknown_b18_ |= 0x2000;
-        func_ov008_02186cec(arg0);
-        arg0->unknown_b10_ = 3;
+        arg0->flags_b18_ |= 0x2000;
+        BuildBattleRecordsMenuEntries_ov008_02186cec(arg0);
+        arg0->state_b10_ = 3;
         arg0->unknown_b11_ = 0;
-        arg0->unknown_b18_ |= 0x20000;
-        if (arg0->unknown_b18_ & 2)
+        arg0->flags_b18_ |= 0x20000;
+        if (arg0->flags_b18_ & 2)
             arg0->unknown_b28_ = 7;
         func_ov008_02186964(arg0);
         arg0->unknown_b11_ = 1;

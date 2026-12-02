@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define REGION_LAYOUT(j,u) j
-#define REGION_FLAG(obj,flag) ((obj)->unknown_b18_ & (flag))
-#define REGION_MESSAGE(obj,shown) (!((obj)->unknown_b18_ & 0x200))
+#define REGION_FLAG(obj,flag) ((obj)->flags_b18_ & (flag))
+#define REGION_MESSAGE(obj,shown) (!((obj)->flags_b18_ & 0x200))
 #define data_ov008_0218b400 data_ov008_0218c080
 #else
 #define REGION_LAYOUT(j,u) u
@@ -81,18 +81,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_744_[8];
     unsigned char unknown_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    void* unknown_b08_;
+    void* pSelectionScript_b04_;
+    void* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -109,9 +109,9 @@ struct Struct_ov008_021842a0_2 {
     int inline_ov008_02185a70(int arg0)
     {
 #if defined(jpn)
-        return unknown_b18_ & arg0 ? 1 : 0;
+        return flags_b18_ & arg0 ? 1 : 0;
 #else
-        return *(int*)&unknown_b18_ & arg0 ? 1 : 0;
+        return *(int*)&flags_b18_ & arg0 ? 1 : 0;
 #endif
     }
 };
@@ -182,7 +182,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
         {
             if (var2->unknown_9a0_ != 3)
                 return;
-            arg0->unknown_b18_ &= ~0x20000;
+            arg0->flags_b18_ &= ~0x20000;
         }
         if (REGION_FLAG(arg0, 0x20000))
             var3++;
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
             if (arg0->unknown_b14_ > 0)
             {
 #if !defined(jpn)
-                if (!(arg0->unknown_b18_ & 0x200))
+                if (!(arg0->flags_b18_ & 0x200))
                     var4 = 0;
 #endif
                 if (REGION_MESSAGE(arg0, var4))
@@ -262,8 +262,8 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
                     var2->textSoundType_99c_ = 2;
                     if (arg0->unknown_b0c_ != NULL)
                     {
-                        arg0->unknown_b18_ |= 0x200;
-                        arg0->unknown_b10_ = 2;
+                        arg0->flags_b18_ |= 0x200;
+                        arg0->state_b10_ = 2;
                         arg0->unknown_b11_ = 0;
                         return;
                     }
@@ -272,7 +272,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
             else
             {
 #if !defined(jpn)
-                if (!(arg0->unknown_b18_ & 0x200))
+                if (!(arg0->flags_b18_ & 0x200))
                     var4 = 0;
 #endif
                 if (REGION_MESSAGE(arg0, var4))
@@ -291,13 +291,13 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
             {
                 var2->unknown_19c5_ = 1;
                 var2->hasTextSound_19b2_ = 0;
-                arg0->unknown_b18_ |= 0x200;
+                arg0->flags_b18_ |= 0x200;
                 arg0->unknown_b11_ = 1;
                 return;
             }
-            arg0->unknown_b18_ |= 0x20;
+            arg0->flags_b18_ |= 0x20;
         }
-        arg0->unknown_b18_ |= 8;
+        arg0->flags_b18_ |= 8;
         arg0->unknown_b11_++;
     }
     if (var3 == 3)
@@ -324,19 +324,19 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
             if (!IsLocalWirelessGuest_0202c540(func_0202ae18()) || var22 != 5)
             {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-                arg0->unknown_b10_ = var22 + 5;
+                arg0->state_b10_ = var22 + 5;
                 arg0->unknown_b11_ = 0;
-                arg0->unknown_b18_ &= ~8;
-                arg0->unknown_b18_ &= ~0x20;
+                arg0->flags_b18_ &= ~8;
+                arg0->flags_b18_ &= ~0x20;
                 return;
             }
         }
         else if (g_keyManager.TestKeysPressed(0x806) || var18 == -2)
         {
-            arg0->unknown_b10_ = 13;
+            arg0->state_b10_ = 13;
             arg0->unknown_b11_ = 0;
-            arg0->unknown_b18_ &= ~8;
-            arg0->unknown_b18_ &= ~0x20;
+            arg0->flags_b18_ &= ~8;
+            arg0->flags_b18_ &= ~0x20;
         }
     }
 }
