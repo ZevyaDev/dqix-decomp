@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_ov017_021d4a38_2 {
-	int unknown_0_;
-	union { int unknown_4_; float unknown1_4_; };
+	int type_0_;
+	union { int value_4_; float unknown1_4_; };
 };
 
 struct Struct_ov017_021d4e38 {
@@ -41,17 +41,17 @@ struct Struct_ov017_021d4bc8;
 struct Struct_ov017_021d4af8_2;
 struct Struct_ov017_021d4af8;
 
-extern "C" void func_ov017_021d4a38(Struct_ov017_021d4a38* arg0, Struct_ov017_021d4a38_2 arg1);
-extern "C" void func_ov017_021d4a64(Struct_ov017_021d4a38_2* arg0, Struct_ov017_021d4a38_2* arg1);
-extern "C" void func_ov017_021d4a78(Struct_ov017_021d4a78_2* arg0, int arg1);
-extern "C" void func_ov017_021d4a98(Struct_ov017_021d4a98_2* arg0, int arg1);
-extern "C" void func_ov017_021d4ab8(Struct_ov017_021d4ab8_2* arg0, int arg1);
-extern "C" int func_ov017_021d4b9c(Struct_ov017_021d4b9c_2* arg0);
-extern "C" void func_ov017_021d4bc8(Struct_ov017_021d4bc8_2* arg0, Struct_ov017_021d4bc8* arg1, int arg2);
-extern "C" int func_ov017_021d4af8(Struct_ov017_021d4af8_2* arg0, Struct_ov017_021d4af8* arg1, int arg2);
+extern "C" void PushScriptValue_ov017_021d4a38(Struct_ov017_021d4a38* scriptVM, Struct_ov017_021d4a38_2 value);
+extern "C" void CopyScriptValue_ov017_021d4a64(Struct_ov017_021d4a38_2* destination, Struct_ov017_021d4a38_2* source);
+extern "C" void PushScriptInt_ov017_021d4a78(Struct_ov017_021d4a78_2* scriptVM, int number);
+extern "C" void PushScriptString_ov017_021d4a98(Struct_ov017_021d4a98_2* scriptVM, int string);
+extern "C" void PushScriptRef_ov017_021d4ab8(Struct_ov017_021d4ab8_2* scriptVM, int variable);
+extern "C" int LeaveScriptFunction_ov017_021d4b9c(Struct_ov017_021d4b9c_2* scriptVM);
+extern "C" void CallScriptNative_ov017_021d4bc8(Struct_ov017_021d4bc8_2* scriptVM, Struct_ov017_021d4bc8* values, int valueCount);
+extern "C" int EnterScriptFunction_ov017_021d4af8(Struct_ov017_021d4af8_2* scriptVM, Struct_ov017_021d4af8* function, int callInstruction);
 
-extern "C" int func_ov017_021d49ac(Struct_ov017_021d4a38_2 arg0);
-extern "C" int func_ov017_021d4980(Struct_ov017_021d4a38_2 arg0, void* arg1);
+extern "C" int IsScriptValueTrue_ov017_021d49ac(Struct_ov017_021d4a38_2 value);
+extern "C" int GetCheckedScriptInt_ov017_021d4980(Struct_ov017_021d4a38_2 value, void* function);
 extern "C" void func_ov017_021d4ad8(Struct_ov017_021d4e38_2* arg0, float arg1);
 
 extern "C" void func_0200159c(int arg0) __attribute__((noreturn));
@@ -61,13 +61,13 @@ extern "C" double ComputeSine_02009424(double angle);
 extern "C" double func_02008dcc(double arg0);
 extern int data_020eec2c;
 
-#define IsTruthy func_ov017_021d49ac
-#define Resolve func_ov017_021d4980
+#define IsTruthy IsScriptValueTrue_ov017_021d49ac
+#define Resolve GetCheckedScriptInt_ov017_021d4980
 #define PushFloat func_ov017_021d4ad8
-#define PushInt(s, v) func_ov017_021d4a78((Struct_ov017_021d4a78_2*)(s), (v))
-#define PushCode(s, v) func_ov017_021d4a98((Struct_ov017_021d4a98_2*)(s), (v))
-#define PushRef(s, v) func_ov017_021d4ab8((Struct_ov017_021d4ab8_2*)(s), (v))
-#define Push(s, v) func_ov017_021d4a38((Struct_ov017_021d4a38*)(s), (v))
+#define PushInt(s, v) PushScriptInt_ov017_021d4a78((Struct_ov017_021d4a78_2*)(s), (v))
+#define PushCode(s, v) PushScriptString_ov017_021d4a98((Struct_ov017_021d4a98_2*)(s), (v))
+#define PushRef(s, v) PushScriptRef_ov017_021d4ab8((Struct_ov017_021d4ab8_2*)(s), (v))
+#define Push(s, v) PushScriptValue_ov017_021d4a38((Struct_ov017_021d4a38*)(s), (v))
 
 #define SlotPtr(base, idx) (((Struct_ov017_021d4a38_2*)(base)) + (idx))
 #define Slot(base, idx) (*SlotPtr((base), (idx)))
@@ -101,27 +101,27 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			}
 			case 4: {
 				int var4 = Resolve(inline_ov017_021d4e38(arg0), arg0->unknown_34_);
-				Push(arg0, Slot(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).unknown_4_, var4));
+				Push(arg0, Slot(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).value_4_, var4));
 				break;
 			}
 			case 8:
-				Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).unknown_0_ = 1;
+				Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).type_0_ = 1;
 				Push(arg0, Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_));
 				break;
 			case 0x200:
-				Slot(arg0->unknown_1c_, arg0->unknown_38_->unknown_4_).unknown_0_ = 1;
+				Slot(arg0->unknown_1c_, arg0->unknown_38_->unknown_4_).type_0_ = 1;
 				Push(arg0, Slot(arg0->unknown_1c_, arg0->unknown_38_->unknown_4_));
 				break;
 			case 0x10: {
 				int var5 = Resolve(inline_ov017_021d4e38(arg0), arg0->unknown_34_);
-				SlotPtr(arg0->unknown_30_, arg0->unknown_38_->unknown_4_)[var5].unknown_0_ = 1;
+				SlotPtr(arg0->unknown_30_, arg0->unknown_38_->unknown_4_)[var5].type_0_ = 1;
 				Push(arg0, SlotPtr(arg0->unknown_30_, arg0->unknown_38_->unknown_4_)[var5]);
 				break;
 			}
 			case 0x20: {
 				int var6 = Resolve(inline_ov017_021d4e38(arg0), arg0->unknown_34_);
-				Slot(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).unknown_4_, var6).unknown_0_ = 1;
-				Push(arg0, Slot(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).unknown_4_, var6));
+				Slot(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).value_4_, var6).type_0_ = 1;
+				Push(arg0, Slot(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).value_4_, var6));
 				break;
 			}
 			}
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			}
 			case 4: {
 				int var8 = Resolve(inline_ov017_021d4e38(arg0), arg0->unknown_34_);
-				PushRef(arg0, (int)SlotPtr(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).unknown_4_, var8));
+				PushRef(arg0, (int)SlotPtr(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).value_4_, var8));
 				break;
 			}
 			case 8:
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			}
 			case 0x20: {
 				int var10 = Resolve(inline_ov017_021d4e38(arg0), arg0->unknown_34_);
-				PushRef(arg0, (int)SlotPtr(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).unknown_4_, var10));
+				PushRef(arg0, (int)SlotPtr(Slot(arg0->unknown_30_, arg0->unknown_38_->unknown_4_).value_4_, var10));
 				break;
 			}
 			}
@@ -166,7 +166,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 5:
 			var0 = inline_ov017_021d4e38(arg0);
-			func_ov017_021d4a64((Struct_ov017_021d4a38_2*)inline_ov017_021d4e38(arg0).unknown_4_, &var0);
+			CopyScriptValue_ov017_021d4a64((Struct_ov017_021d4a38_2*)inline_ov017_021d4e38(arg0).value_4_, &var0);
 			Push(arg0, var0);
 			break;
 
@@ -220,25 +220,25 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 14:
 			var1 = inline_ov017_021d4e38(arg0);
 			var2 = inline_ov017_021d4e38(arg0);
-			if (var2.unknown_0_ == 0 && var1.unknown_0_ == 0) {
+			if (var2.type_0_ == 0 && var1.type_0_ == 0) {
 				switch (arg0->unknown_38_->unknown_4_) {
-				case 0x28: PushInt(arg0, var1.unknown_4_ == var2.unknown_4_); break;
-				case 0x29: PushInt(arg0, var1.unknown_4_ != var2.unknown_4_); break;
-				case 0x2a: PushInt(arg0, var2.unknown_4_ < var1.unknown_4_); break;
-				case 0x2b: PushInt(arg0, var2.unknown_4_ <= var1.unknown_4_); break;
-				case 0x2c: PushInt(arg0, var2.unknown_4_ > var1.unknown_4_); break;
-				case 0x2d: PushInt(arg0, var2.unknown_4_ >= var1.unknown_4_); break;
+				case 0x28: PushInt(arg0, var1.value_4_ == var2.value_4_); break;
+				case 0x29: PushInt(arg0, var1.value_4_ != var2.value_4_); break;
+				case 0x2a: PushInt(arg0, var2.value_4_ < var1.value_4_); break;
+				case 0x2b: PushInt(arg0, var2.value_4_ <= var1.value_4_); break;
+				case 0x2c: PushInt(arg0, var2.value_4_ > var1.value_4_); break;
+				case 0x2d: PushInt(arg0, var2.value_4_ >= var1.value_4_); break;
 				}
 			} else {
 				float var11, var12;
-				if (var2.unknown_0_ == 1 && var1.unknown_0_ == 1) {
+				if (var2.type_0_ == 1 && var1.type_0_ == 1) {
 					var11 = var1.unknown1_4_;
 					var12 = var2.unknown1_4_;
-				} else if (var2.unknown_0_ == 0 && var1.unknown_0_ == 1) {
+				} else if (var2.type_0_ == 0 && var1.type_0_ == 1) {
 					var11 = var1.unknown1_4_;
-					var12 = (float)var2.unknown_4_;
-				} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 0) {
-					var11 = (float)var1.unknown_4_;
+					var12 = (float)var2.value_4_;
+				} else if (var2.type_0_ == 1 && var1.type_0_ == 0) {
+					var11 = (float)var1.value_4_;
 					var12 = var2.unknown1_4_;
 				} else {
 					func_0200159c(-1);
@@ -257,14 +257,14 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 6:
 			var1 = inline_ov017_021d4e38(arg0);
 			var2 = inline_ov017_021d4e38(arg0);
-			if (var2.unknown_0_ == 0 && var1.unknown_0_ == 0) {
-				PushInt(arg0, var2.unknown_4_ + var1.unknown_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 1) {
+			if (var2.type_0_ == 0 && var1.type_0_ == 0) {
+				PushInt(arg0, var2.value_4_ + var1.value_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 1) {
 				PushFloat(arg0, var2.unknown1_4_ + var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 0 && var1.unknown_0_ == 1) {
-				PushFloat(arg0, (float)var2.unknown_4_ + var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 0) {
-				PushFloat(arg0, var2.unknown1_4_ + (float)var1.unknown_4_);
+			} else if (var2.type_0_ == 0 && var1.type_0_ == 1) {
+				PushFloat(arg0, (float)var2.value_4_ + var1.unknown1_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 0) {
+				PushFloat(arg0, var2.unknown1_4_ + (float)var1.value_4_);
 			} else {
 				func_0200159c(-1);
 			}
@@ -273,14 +273,14 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 7:
 			var1 = inline_ov017_021d4e38(arg0);
 			var2 = inline_ov017_021d4e38(arg0);
-			if (var2.unknown_0_ == 0 && var1.unknown_0_ == 0) {
-				PushInt(arg0, var2.unknown_4_ - var1.unknown_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 1) {
+			if (var2.type_0_ == 0 && var1.type_0_ == 0) {
+				PushInt(arg0, var2.value_4_ - var1.value_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 1) {
 				PushFloat(arg0, var2.unknown1_4_ - var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 0 && var1.unknown_0_ == 1) {
-				PushFloat(arg0, (float)var2.unknown_4_ - var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 0) {
-				PushFloat(arg0, var2.unknown1_4_ - (float)var1.unknown_4_);
+			} else if (var2.type_0_ == 0 && var1.type_0_ == 1) {
+				PushFloat(arg0, (float)var2.value_4_ - var1.unknown1_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 0) {
+				PushFloat(arg0, var2.unknown1_4_ - (float)var1.value_4_);
 			} else {
 				func_0200159c(-1);
 			}
@@ -289,14 +289,14 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 8:
 			var1 = inline_ov017_021d4e38(arg0);
 			var2 = inline_ov017_021d4e38(arg0);
-			if (var2.unknown_0_ == 0 && var1.unknown_0_ == 0) {
-				PushInt(arg0, var2.unknown_4_ * var1.unknown_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 1) {
+			if (var2.type_0_ == 0 && var1.type_0_ == 0) {
+				PushInt(arg0, var2.value_4_ * var1.value_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 1) {
 				PushFloat(arg0, var2.unknown1_4_ * var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 0 && var1.unknown_0_ == 1) {
-				PushFloat(arg0, (float)var2.unknown_4_ * var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 0) {
-				PushFloat(arg0, var2.unknown1_4_ * (float)var1.unknown_4_);
+			} else if (var2.type_0_ == 0 && var1.type_0_ == 1) {
+				PushFloat(arg0, (float)var2.value_4_ * var1.unknown1_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 0) {
+				PushFloat(arg0, var2.unknown1_4_ * (float)var1.value_4_);
 			} else {
 				func_0200159c(-1);
 			}
@@ -305,14 +305,14 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 9:
 			var1 = inline_ov017_021d4e38(arg0);
 			var2 = inline_ov017_021d4e38(arg0);
-			if (var2.unknown_0_ == 0 && var1.unknown_0_ == 0) {
-				PushInt(arg0, var2.unknown_4_ / var1.unknown_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 1) {
+			if (var2.type_0_ == 0 && var1.type_0_ == 0) {
+				PushInt(arg0, var2.value_4_ / var1.value_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 1) {
 				PushFloat(arg0, var2.unknown1_4_ / var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 0 && var1.unknown_0_ == 1) {
-				PushFloat(arg0, (float)var2.unknown_4_ / var1.unknown1_4_);
-			} else if (var2.unknown_0_ == 1 && var1.unknown_0_ == 0) {
-				PushFloat(arg0, var2.unknown1_4_ / (float)var1.unknown_4_);
+			} else if (var2.type_0_ == 0 && var1.type_0_ == 1) {
+				PushFloat(arg0, (float)var2.value_4_ / var1.unknown1_4_);
+			} else if (var2.type_0_ == 1 && var1.type_0_ == 0) {
+				PushFloat(arg0, var2.unknown1_4_ / (float)var1.value_4_);
 			} else {
 				func_0200159c(-1);
 			}
@@ -341,9 +341,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 11:
 			var1 = inline_ov017_021d4e38(arg0);
-			if (var1.unknown_0_ == 0) {
-				PushInt(arg0, -var1.unknown_4_);
-			} else if (var1.unknown_0_ == 1) {
+			if (var1.type_0_ == 0) {
+				PushInt(arg0, -var1.value_4_);
+			} else if (var1.type_0_ == 1) {
 				PushFloat(arg0, -var1.unknown1_4_);
 			} else {
 				func_0200159c(-1);
@@ -352,9 +352,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 29:
 			var1 = inline_ov017_021d4e38(arg0);
-			if (var1.unknown_0_ == 0) {
-				PushFloat(arg0, _d2f(ComputeSine_02009424((double)((float)var1.unknown_4_))));
-			} else if (var1.unknown_0_ == 1) {
+			if (var1.type_0_ == 0) {
+				PushFloat(arg0, _d2f(ComputeSine_02009424((double)((float)var1.value_4_))));
+			} else if (var1.type_0_ == 1) {
 				PushFloat(arg0, _d2f(ComputeSine_02009424((double)(var1.unknown1_4_))));
 			} else {
 				func_0200159c(-1);
@@ -363,9 +363,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 30:
 			var1 = inline_ov017_021d4e38(arg0);
-			if (var1.unknown_0_ == 0) {
-				PushFloat(arg0, _d2f(func_02008dcc((double)((float)var1.unknown_4_))));
-			} else if (var1.unknown_0_ == 1) {
+			if (var1.type_0_ == 0) {
+				PushFloat(arg0, _d2f(func_02008dcc((double)((float)var1.value_4_))));
+			} else if (var1.type_0_ == 1) {
 				PushFloat(arg0, _d2f(func_02008dcc((double)(var1.unknown1_4_))));
 			} else {
 				func_0200159c(-1);
@@ -374,8 +374,8 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 26:
 			var1 = inline_ov017_021d4e38(arg0);
-			if (var1.unknown_0_ == 0) {
-				PushInt(arg0, var1.unknown_4_ == 0);
+			if (var1.type_0_ == 0) {
+				PushInt(arg0, var1.value_4_ == 0);
 			} else {
 				func_0200159c(-1);
 			}
@@ -383,9 +383,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 12:
 			var1 = inline_ov017_021d4e38(arg0);
-			if (var1.unknown_0_ == 0) {
-				PushFloat(arg0, (float)var1.unknown_4_);
-			} else if (var1.unknown_0_ == 1) {
+			if (var1.type_0_ == 0) {
+				PushFloat(arg0, (float)var1.value_4_);
+			} else if (var1.type_0_ == 1) {
 				PushFloat(arg0, var1.unknown1_4_);
 			} else {
 				func_0200159c(-1);
@@ -394,9 +394,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 
 		case 13:
 			var1 = inline_ov017_021d4e38(arg0);
-			if (var1.unknown_0_ == 0) {
-				PushInt(arg0, var1.unknown_4_);
-			} else if (var1.unknown_0_ == 1) {
+			if (var1.type_0_ == 0) {
+				PushInt(arg0, var1.value_4_);
+			} else if (var1.type_0_ == 1) {
 				PushInt(arg0, (int)var1.unknown1_4_);
 			} else {
 				func_0200159c(-1);
@@ -416,7 +416,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 21:
 			arg0->unknown_14_ -= arg0->unknown_38_->unknown_4_;
 			if (arg0->unknown_40_ == 0) {
-				func_ov017_021d4bc8((Struct_ov017_021d4bc8_2*)arg0, (Struct_ov017_021d4bc8*)arg0->unknown_14_,
+				CallScriptNative_ov017_021d4bc8((Struct_ov017_021d4bc8_2*)arg0, (Struct_ov017_021d4bc8*)arg0->unknown_14_,
 				                                arg0->unknown_38_->unknown_4_);
 			}
 			break;
@@ -427,7 +427,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			return;
 
 		case 19:
-			arg0->unknown_38_ = (Struct_ov017_021d4e38*)(func_ov017_021d4af8((Struct_ov017_021d4af8_2*)arg0,
+			arg0->unknown_38_ = (Struct_ov017_021d4e38*)(EnterScriptFunction_ov017_021d4af8((Struct_ov017_021d4af8_2*)arg0,
 			                                               (Struct_ov017_021d4af8*)(arg0->unknown_48_ + arg0->unknown_38_->unknown_8_),
 			                                               (int)arg0->unknown_38_) - 0xc);
 			break;
@@ -436,9 +436,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			var0 = inline_ov017_021d4e38(arg0);
 			if (arg0->unknown_28_ != arg0->unknown_24_) {
 				arg0->unknown_14_ = (Struct_ov017_021d4a38_2*)arg0->unknown_30_;
-				arg0->unknown_38_ = (Struct_ov017_021d4e38*)func_ov017_021d4b9c((Struct_ov017_021d4b9c_2*)arg0);
+				arg0->unknown_38_ = (Struct_ov017_021d4e38*)LeaveScriptFunction_ov017_021d4b9c((Struct_ov017_021d4b9c_2*)arg0);
 			} else {
-				arg0->unknown_4c_ = var0.unknown_4_;
+				arg0->unknown_4c_ = var0.value_4_;
 				Push(arg0, var0);
 				arg0->unknown_38_ = NULL;
 				arg0->unknown_3c_ = 1;
