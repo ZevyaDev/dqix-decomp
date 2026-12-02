@@ -12,11 +12,11 @@ struct Struct_02055f5c_3;
 struct Struct_02055ed0_3;
 
 extern "C" int rand(void);
-extern "C" Struct_02055f5c_2* func_02055ed0(Struct_02055f5c_3*);
+extern "C" Struct_02055f5c_2* GetFreeBeffParticle_02055ed0(Struct_02055f5c_3*);
 extern "C" void func_02058d40(Struct_02055f5c_2*, void*, Object3D*, int);
 extern "C" void* __clear(void*, unsigned);
 extern "C" void func_020ca528(const void*, Matrix3x3*);
-extern "C" void func_02059720(Struct_02055f5c_2*);
+extern "C" void UpdateBeffParticle_02059720(Struct_02055f5c_2*);
 
 struct Struct_020546c8 {
     unsigned char unknown_0_[0x11c];
@@ -104,7 +104,7 @@ extern "C" ARM void func_02055f5c(struct Struct_02055f5c_3* arg0, int arg1, int 
 
         struct SignedAllocatorHeader* var1 = arg0->unknown_30_->unknown_11c_.GetNthElement(arg0->unknown_3c_);
 
-        struct Struct_02055f5c_2* var2 = func_02055ed0(arg0);
+        struct Struct_02055f5c_2* var2 = GetFreeBeffParticle_02055ed0(arg0);
         if (var2 == 0) return;
 
         if (arg0->unknown_2c_ != 0 && arg0->unknown_40_.x == 0 && arg0->unknown_40_.y == 0 && arg0->unknown_40_.z == 0) {
@@ -163,7 +163,7 @@ extern "C" ARM void func_02055f5c(struct Struct_02055f5c_3* arg0, int arg1, int 
         var18 = 0;
 
         for (; var18 < var17; var18++) {
-            var20 = func_02055ed0(arg0);
+            var20 = GetFreeBeffParticle_02055ed0(arg0);
             if (var20 == 0) continue;
 
             func_02058c88((struct Struct_02055ed0_3*)var20);
@@ -323,7 +323,7 @@ extern "C" ARM void func_02055f5c(struct Struct_02055f5c_3* arg0, int arg1, int 
             var20->unknown_2c_ = 1;
 
             for (int var87 = 0; var87 < var19; var87++) {
-                func_02059720(var20);
+                UpdateBeffParticle_02059720(var20);
             }
         }
     }

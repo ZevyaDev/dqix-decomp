@@ -7,9 +7,9 @@ extern "C" void* func_02055090(struct Struct_020546c8* arg0);
 extern "C" void* func_020550a8(struct Struct_020546c8* arg0);
 extern "C" void* func_020550c0(struct Struct_020546c8* arg0);
 extern "C" void* func_020550d8(struct Struct_020546c8* arg0);
-extern "C" void* func_02055120(struct Struct_020546c8* arg0);
-extern "C" void* func_02055138(struct Struct_020546c8* arg0);
-extern "C" void* func_02055150(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
 extern "C" void* func_02055168(struct Struct_020546c8* arg0);
 extern "C" void func_020546c8(struct Struct_020546c8* arg0);
 
@@ -96,7 +96,7 @@ extern "C" ARM int func_02055180(struct Struct_020546c8* arg0, void* arg1, void*
         RELOCATE(var6->unknown_0_[var7]);
     }
 
-    struct Struct_02055180_2* var8 = (struct Struct_02055180_2*)func_02055120(arg0);
+    struct Struct_02055180_2* var8 = (struct Struct_02055180_2*)GetBeffParticleColorKeys_02055120(arg0);
     if (var8 == 0) {
         return 0;
     }
@@ -104,7 +104,7 @@ extern "C" ARM int func_02055180(struct Struct_020546c8* arg0, void* arg1, void*
         RELOCATE(var8->unknown_0_[var9]);
     }
 
-    struct Struct_02055180_2* var10 = (struct Struct_02055180_2*)func_02055138(arg0);
+    struct Struct_02055180_2* var10 = (struct Struct_02055180_2*)GetBeffParticleScaleKeys_02055138(arg0);
     if (var10 == 0) {
         return 0;
     }
@@ -112,7 +112,7 @@ extern "C" ARM int func_02055180(struct Struct_020546c8* arg0, void* arg1, void*
         RELOCATE(var10->unknown_0_[var11]);
     }
 
-    struct Struct_02055180_2* var12 = (struct Struct_02055180_2*)func_02055150(arg0);
+    struct Struct_02055180_2* var12 = (struct Struct_02055180_2*)GetBeffParticleAngleKeys_02055150(arg0);
     if (var12 == 0) {
         return 0;
     }

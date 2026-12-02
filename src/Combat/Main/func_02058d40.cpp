@@ -6,11 +6,11 @@
 extern "C" int rand(void);
 
 struct Struct_020546c8;
-extern "C" void* func_02055108(struct Struct_020546c8* arg0);
-extern "C" void* func_02055120(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffParticleSettings_02055108(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffResource);
 extern "C" void* func_020550d8(struct Struct_020546c8* arg0);
-extern "C" void* func_02055138(struct Struct_020546c8* arg0);
-extern "C" void* func_02055150(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
 
 struct Struct_020546c8 {
     SafeAllocator* unknown_0_;
@@ -128,7 +128,7 @@ extern "C" ARM void func_02058d40(struct Struct_02058d40_10* arg0, struct Struct
     arg2->ShallowCloneTo(&arg0->unknown_7c_);
     arg0->unknown_7c_.SetFlag16();
 
-    struct Struct_02058d40_11* var0 = (struct Struct_02058d40_11*)func_02055108(arg0->unknown_28_);
+    struct Struct_02058d40_11* var0 = (struct Struct_02058d40_11*)GetBeffParticleSettings_02055108(arg0->unknown_28_);
     if (var0->unknown_3_ != 0) {
         arg0->unknown_c_ = 1;
     } else {
@@ -143,7 +143,7 @@ extern "C" ARM void func_02058d40(struct Struct_02058d40_10* arg0, struct Struct
         arg0->unknown_30_ = (float)(unsigned int)arg0->unknown_8_ / (float)var0->unknown_0_;
     }
 
-    struct Struct_02058d40* var7 = (struct Struct_02058d40*)func_02055120(arg0->unknown_28_);
+    struct Struct_02058d40* var7 = (struct Struct_02058d40*)GetBeffParticleColorKeys_02055120(arg0->unknown_28_);
     struct Struct_02058d40_5* var8 = (struct Struct_02058d40_5*)arg0->unknown_28_->unknown_b0_[0].ElementAfter(NULL);
     arg0->unknown_12c_ = (float)(var8->unknown_0_->unknown_4_ & 0x1f);
     arg0->unknown_130_ = (float)((var8->unknown_0_->unknown_4_ & 0x3e0) >> 5);
@@ -179,7 +179,7 @@ extern "C" ARM void func_02058d40(struct Struct_02058d40_10* arg0, struct Struct
         }
     }
 
-    struct Struct_02058d40* var18 = (struct Struct_02058d40*)func_02055138(arg0->unknown_28_);
+    struct Struct_02058d40* var18 = (struct Struct_02058d40*)GetBeffParticleScaleKeys_02055138(arg0->unknown_28_);
     struct Struct_02058d40_7* var19 = (struct Struct_02058d40_7*)arg0->unknown_28_->unknown_c8_[0].ElementAfter(NULL);
     struct Struct_02058d40_7* var20 = NULL;
     if (var19 != NULL) {
@@ -289,7 +289,7 @@ extern "C" ARM void func_02058d40(struct Struct_02058d40_10* arg0, struct Struct
         }
     }
 
-    struct Struct_02058d40_3* var77 = (struct Struct_02058d40_3*)func_02055150(arg0->unknown_28_);
+    struct Struct_02058d40_3* var77 = (struct Struct_02058d40_3*)GetBeffParticleAngleKeys_02055150(arg0->unknown_28_);
     struct SignedAllocatorHeader* var78 = arg0->unknown_28_->unknown_e0_.ElementAfter(NULL);
     {
         int var79 = (rand() & (var77->unknown_2_ << 1)) - var77->unknown_2_;
@@ -322,7 +322,7 @@ extern "C" ARM void func_02058d40(struct Struct_02058d40_10* arg0, struct Struct
         }
     }
 
-    struct Struct_02058d40_11* var92 = (struct Struct_02058d40_11*)func_02055108(arg0->unknown_28_);
+    struct Struct_02058d40_11* var92 = (struct Struct_02058d40_11*)GetBeffParticleSettings_02055108(arg0->unknown_28_);
     if (var92->unknown_4_ != 0) {
         arg0->unknown_7c_.MaybeSetBCFGAnimation(0, 0);
     } else {

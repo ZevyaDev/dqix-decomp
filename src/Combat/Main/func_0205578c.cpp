@@ -6,5 +6,5 @@
 extern "C" ARM void func_0205578c(int *arg0) {
     int var0 = arg0[1];
     if (var0 == 0) return;
-    func_0205765c(var0);
+    DrawBeffParticles_0205765c(var0);
 }

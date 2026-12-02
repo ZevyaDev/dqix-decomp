@@ -21,11 +21,11 @@ extern "C" ARM void func_02056c3c(void* arg0, struct Struct_02056c3c* arg1, cons
             break;
         }
         int var3 = arg1[var0].unknown1_4_;
-        void* var4 = arg1[var0].unknown_0_;
+        void* var4 = arg1[var0].pParticle_0_;
         arg1[var0].unknown1_4_ = arg1[var1].unknown1_4_;
-        arg1[var0].unknown_0_ = arg1[var1].unknown_0_;
+        arg1[var0].pParticle_0_ = arg1[var1].pParticle_0_;
         arg1[var1].unknown1_4_ = var3;
-        arg1[var1].unknown_0_ = var4;
+        arg1[var1].pParticle_0_ = var4;
         var0++;
         var1--;
     }

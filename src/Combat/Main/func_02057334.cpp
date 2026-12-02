@@ -56,7 +56,7 @@ extern "C" void func_02056d80(Struct_02057334_2*);
 extern "C" void func_020557a4(Struct_02057334_2*);
 extern "C" void func_020559cc(Struct_02057334_2*);
 extern "C" void func_02055ccc(Struct_02057334_2*);
-extern "C" void func_02059720(Struct_02055ed0_3*);
+extern "C" void UpdateBeffParticle_02059720(Struct_02055ed0_3*);
 extern "C" void func_02055f5c(Struct_02057334_2*, int, int);
 
 // USA: func_02057334
@@ -128,7 +128,7 @@ extern "C" ARM int func_02057334(Struct_02057334_2* arg0)
         Struct_02055ed0_3* var6 = arg0->unknown_34_;
         while (var6)
         {
-            func_02059720(var6);
+            UpdateBeffParticle_02059720(var6);
             var6 = var6->unknown_148_;
         }
     }

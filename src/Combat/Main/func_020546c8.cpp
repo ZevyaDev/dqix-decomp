@@ -8,9 +8,9 @@ extern "C" void* func_02055090(struct Struct_020546c8* arg0);
 extern "C" void* func_020550a8(struct Struct_020546c8* arg0);
 extern "C" void* func_020550c0(struct Struct_020546c8* arg0);
 extern "C" void* func_020550d8(struct Struct_020546c8* arg0);
-extern "C" void* func_02055120(struct Struct_020546c8* arg0);
-extern "C" void* func_02055138(struct Struct_020546c8* arg0);
-extern "C" void* func_02055150(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
 extern "C" int func_02055168(struct Struct_020546c8* arg0);
 
 struct Struct_020546c8_9;
@@ -198,7 +198,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_6* var20 = (struct Struct_020546c8_6*)func_02055120(arg0);
+    struct Struct_020546c8_6* var20 = (struct Struct_020546c8_6*)GetBeffParticleColorKeys_02055120(arg0);
     if (var20 != NULL) {
         for (int var21 = 0; var21 < 2; var21++) {
             if (var20->unknown_8_[var21] != 0) {
@@ -218,7 +218,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_6* var24 = (struct Struct_020546c8_6*)func_02055138(arg0);
+    struct Struct_020546c8_6* var24 = (struct Struct_020546c8_6*)GetBeffParticleScaleKeys_02055138(arg0);
     if (var24 != NULL) {
         for (int var25 = 0; var25 < 2; var25++) {
             if (var24->unknown_8_[var25] != 0) {
@@ -238,7 +238,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_7* var28 = (struct Struct_020546c8_7*)func_02055150(arg0);
+    struct Struct_020546c8_7* var28 = (struct Struct_020546c8_7*)GetBeffParticleAngleKeys_02055150(arg0);
     if (var28 != NULL && var28->unknown_8_ != 0) {
         struct Struct_020546c8_12* var29 = NULL;
         if (func_02054e70(&var29, arg0->unknown_0_)) {
