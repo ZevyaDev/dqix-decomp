@@ -21,7 +21,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
-extern "C" int func_ov004_021634dc(void* arg0);
+extern "C" int GetSelectedTreasureMapIndex_ov004_021634dc(void* menu);
 extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char* gameState, void* canvassMap);
 extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov004_021549e4_2* grid);
 extern "C" unsigned int GetMenuGridRowCount_ov023_021f9ba0(void* grid);
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov004_02165630(void* arg0) {
     if (func_ov023_021f6f10(var2) != 7) return 0;
 
     if (func_02011930(var1, NULL, NULL, NULL) != 0) {
-        int var3 = func_ov004_021634dc(arg0);
+        int var3 = GetSelectedTreasureMapIndex_ov004_021634dc(arg0);
         if (((TreasureMapMetadata*)(gTreasureMapScreen_ov004_02171010 + var3 * 0x1c))->GetInitialByteUnknownBit()) {
             var0->unknown_61_ = 0;
             return 0;
