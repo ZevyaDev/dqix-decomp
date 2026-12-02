@@ -9,7 +9,7 @@ struct DisplayWindow_020439b0;
 
 extern "C" void func_ov023_021e76a8(Struct_ov002_02155f4c *arg0);
 extern "C" void CopyAccoladeDisplayToVRAM_ov023_021eb4f4(char *display);
-extern "C" void func_ov013_02184aec(void *arg0);
+extern "C" void CopySkillPointAllocationWindowsToVRAM_ov013_02184aec(void *allocationWindows);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc *windowManager);
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int *displayWindow, int layers, int isEffectEnabled);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc *yesNoWindow);
@@ -42,7 +42,7 @@ extern "C" ARM void CopyFieldMenuToVRAM_ov002_02155f4c(Struct_ov002_02155f4c_2 *
     }
     int var1 = *(int *) (menuBytes + REGIONAL_OFFSET(0x1a80, 0x1bb8));
     if (var1 != 0 && var1 == REGIONAL_OFFSET(0x1f, 0x1e) && *(int *) (menuBytes + REGIONAL_OFFSET(0x1a88, 0x1bc0)) > 4) {
-        func_ov013_02184aec(menuBytes + REGIONAL_OFFSET(0x1c20, 0x1d70));
+        CopySkillPointAllocationWindowsToVRAM_ov013_02184aec(menuBytes + REGIONAL_OFFSET(0x1c20, 0x1d70));
     }
     if (*(int *) (menuBytes + REGIONAL_OFFSET(0x1a80, 0x1bb8)) != REGIONAL_OFFSET(0x1f, 0x1e)) {
         CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc *) (menuBytes + REGIONAL_OFFSET(0xe20, 0xec8)));

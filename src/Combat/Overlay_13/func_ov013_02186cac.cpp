@@ -20,59 +20,59 @@ struct SpriteAnimationList_0205a330;
 
 struct Struct_ov013_02186cac {
     char unknown_0_[0x3c];
-    void* unknown_3c_;
+    void* pSpriteList_3c_;
 };
 
-// USA: func_ov013_02186cac
-extern "C" ARM void func_ov013_02186cac(void* arg0) {
+// USA: DrawSkillPointAllocationCursorSprite_ov013_02186cac
+extern "C" ARM void DrawSkillPointAllocationCursorSprite_ov013_02186cac(void* allocationWindows) {
 #if defined(jpn)
     enum { Enum_ov013_02186cac_1724 = 0x644, Enum_ov013_02186cac_56 = 0x34, Enum_ov013_02186cac_1596 = 0x5c8 };
 #else
     enum { Enum_ov013_02186cac_1724 = 0x6bc, Enum_ov013_02186cac_56 = 0x38, Enum_ov013_02186cac_1596 = 0x63c };
 #endif
-    unsigned char* var0 = (unsigned char*)arg0;
-    TextWindow_0205d0e0* var1;
-    short var2, var3;
-    unsigned char var4;
-    Struct_ov013_02186cac* var5;
-    SpriteAnimationList_0205a254* var6;
-    unsigned char* var7;
+    unsigned char* allocationWindowsBytes = (unsigned char*)allocationWindows;
+    TextWindow_0205d0e0* cursorWindow;
+    short x, y;
+    unsigned char state;
+    Struct_ov013_02186cac* spriteSet;
+    SpriteAnimationList_0205a254* spriteList;
+    unsigned char* sprite;
 
-    if (*(void**)(var0 + 0x18) == 0) return;
-    if (!(var0[Enum_ov013_02186cac_1724] & 1)) return;
+    if (*(void**)(allocationWindowsBytes + 0x18) == 0) return;
+    if (!(allocationWindowsBytes[Enum_ov013_02186cac_1724] & 1)) return;
 
-    var1 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)(var0 + Enum_ov013_02186cac_56));
-    if (var1 == 0) return;
-    if (!IsTextWindowOpen_0204c7e0((unsigned char*)var1)) return;
+    cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)(allocationWindowsBytes + Enum_ov013_02186cac_56));
+    if (cursorWindow == 0) return;
+    if (!IsTextWindowOpen_0204c7e0((unsigned char*)cursorWindow)) return;
 
-    var2 = var1->tileX_ac_ * 8;
-    var3 = var1->tileY_ae_ * 8;
-    var2 += var1->unknown_bc_;
-    var3 += var1->unknown_be_;
-    var4 = var0[Enum_ov013_02186cac_1596];
+    x = cursorWindow->tileX_ac_ * 8;
+    y = cursorWindow->tileY_ae_ * 8;
+    x += cursorWindow->unknown_bc_;
+    y += cursorWindow->unknown_be_;
+    state = allocationWindowsBytes[Enum_ov013_02186cac_1596];
 
-    if (var4 != 3 && var4 != 4) {
-        var2 = var2 - 8;
-        var3 = var3 - 2;
+    if (state != 3 && state != 4) {
+        x = x - 8;
+        y = y - 2;
     } else {
-        var2 = var2 - 8;
+        x = x - 8;
     }
 
-    var5 = *(Struct_ov013_02186cac**)(var0 + 0x18);
-    var6 = (SpriteAnimationList_0205a254*)var5->unknown_3c_;
-    if (var6 == 0) return;
+    spriteSet = *(Struct_ov013_02186cac**)(allocationWindowsBytes + 0x18);
+    spriteList = (SpriteAnimationList_0205a254*)spriteSet->pSpriteList_3c_;
+    if (spriteList == 0) return;
 
-    ((OBJSpriteSet::List*)(var6))->PlaySpriteAnimation(*(unsigned short*)(var0 + 0x1c));
-    var7 = ((unsigned char*)((OBJSpriteSet::List*)(var6))->GetSprite(*(unsigned short*)(var0 + 0x1c)));
-    if (var7 != 0) var7[0x15] |= 8;
+    ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(*(unsigned short*)(allocationWindowsBytes + 0x1c));
+    sprite = ((unsigned char*)((OBJSpriteSet::List*)(spriteList))->GetSprite(*(unsigned short*)(allocationWindowsBytes + 0x1c)));
+    if (sprite != 0) sprite[0x15] |= 8;
 
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var6))->UpdateAll(*(int*)(var0 + 0x14));
+    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(*(int*)(allocationWindowsBytes + 0x14));
 
-    var7 = ((unsigned char*)((OBJSpriteSet::List*)(var6))->GetSprite(*(unsigned short*)(var0 + 0x1c)));
-    if (var7 != 0) {
-        *(short*)(var7 + 4) = var2;
-        *(short*)(var7 + 6) = var3;
+    sprite = ((unsigned char*)((OBJSpriteSet::List*)(spriteList))->GetSprite(*(unsigned short*)(allocationWindowsBytes + 0x1c)));
+    if (sprite != 0) {
+        *(short*)(sprite + 4) = x;
+        *(short*)(sprite + 6) = y;
     }
 
-    ((OBJSpriteSet*)(*(void**)(var0 + 0x18)))->DrawAll();
+    ((OBJSpriteSet*)(*(void**)(allocationWindowsBytes + 0x18)))->DrawAll();
 }

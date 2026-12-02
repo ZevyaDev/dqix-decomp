@@ -20,7 +20,7 @@ struct Struct_ov013_02185cc0_3 {
     char unknown_0_[8];
     unsigned short* unknown_8_;
 };
-extern "C" Struct_ov013_02185cc0_3* func_ov013_02184338(void* arg0, unsigned int arg1);
+extern "C" Struct_ov013_02185cc0_3* GetSpriteSetMetatile_ov013_02184338(void* spriteSet, unsigned int metatileIndex);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
 void CleanCacheRange(const void* start, unsigned int size);
 extern "C" void LoadToSubObjVRAM(const void* src, unsigned int offset, unsigned int size);
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov013_02185cc0(Struct_ov013_02185cc0_2* arg0) {
         const int* var4 = data_ov013_02187da4;
         if (var0)
             var4 = data_ov013_02187d9c;
-        Struct_ov013_02185cc0_3* var5 = func_ov013_02184338(var1, (unsigned short)var4[0]);
+        Struct_ov013_02185cc0_3* var5 = GetSpriteSetMetatile_ov013_02184338(var1, (unsigned short)var4[0]);
         unsigned short* var6;
         if (var5 != NULL && (var6 = var5->unknown_8_) != NULL)
         {

@@ -16,7 +16,7 @@
 struct Struct_0201099c_3;
 struct StringList_020727d8;
 
-extern "C" unsigned char func_ov013_021847c4(void *arg0, int arg1);
+extern "C" unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void *allocationWindows, int ticks);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void func_ov013_02184c8c(void *arg0, void *arg1);
@@ -41,7 +41,7 @@ extern "C" const char data_ov002_0216d315[];
 extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *menu) {
     unsigned int fileSize;
     *(unsigned int *) (menu + 0x247c) |= 4;
-    if (func_ov013_021847c4(menu + 0xd70 + 0x1000, *(int *) (menu + 0x1ba0)) != 6) {
+    if (UpdateSkillPointAllocationWindows_ov013_021847c4(menu + 0xd70 + 0x1000, *(int *) (menu + 0x1ba0)) != 6) {
         return;
     }
     GameState *gameState = GameState::GetInstance();

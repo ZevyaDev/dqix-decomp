@@ -12,7 +12,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" void func_ov013_02187a58(void* arg0, void* arg1);
+extern "C" void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* textWindow);
 
 struct BGLayer_0204af14;
 struct Struct_0204ae44;
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov013_021878b0(Struct_ov013_021878b0* arg0) {
                 var8.unknown_b6_ = 0xb;
                 var8.unknown_a8_ = 0x20;
                 var8.unknown_aa_ = 0x18;
-                func_ov013_02187a58(arg0, &var8);
+                DrawSkillEntriesPanelText_ov013_02187a58(arg0, &var8);
                 ((BGLayer*)arg0->unknown_28_)->ProcessGraphicsFile((const void*)var7, (SafeAllocator*)0, var6);
             }
             var0->RemoveTask(arg0->unknown_5c_);

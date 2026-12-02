@@ -32,7 +32,7 @@ struct BGLayer_02020cb8_5;
 struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" void func_ov013_02187a58(void* arg0, void* arg1);
+extern "C" void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* textWindow);
 struct BGLayer_0204af14;
 struct Struct_0204ae44;
 struct BGLayer_0204b988;
@@ -320,7 +320,7 @@ extern "C" ARM bool func_ov013_021870f0(Struct_ov013_021870f0_6* arg0) {
                         var36.unknown_a8_ = 0x20;
                         var36.unknown_aa_ = 0x18;
                         var36.unknown_8_ = (char*)var29 + 0x10;
-                        func_ov013_02187a58(arg0, &var36);
+                        DrawSkillEntriesPanelText_ov013_02187a58(arg0, &var36);
                     }
                     ((BGLayer*)(&arg0->unknown_28_))->ProcessGraphicsFile((const void*)var29, (SafeAllocator*)(&var0[1]), var35);
                 }

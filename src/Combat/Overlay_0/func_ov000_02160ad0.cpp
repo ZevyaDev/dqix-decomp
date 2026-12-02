@@ -21,11 +21,11 @@
 #endif
 
 extern "C" void func_ov000_021742c8(void* arg0);
-extern "C" void func_ov013_021870c0(void* arg0);
+extern "C" void UpdateSkillEntriesPanel_ov013_021870c0(void* panel);
 struct Struct_ov000_02160ad0;
 extern "C" void CopyTextWindowsToVRAM_ov023_021d8c94(struct Struct_ov000_02160ad0* panel);
 extern "C" void CopyAccoladeDisplayToVRAM_ov023_021eb4f4(char* display);
-extern "C" void func_ov013_02184aec(void* arg0);
+extern "C" void CopySkillPointAllocationWindowsToVRAM_ov013_02184aec(void* allocationWindows);
 
 // USA: CopyBattleSceneToVRAM_ov000_02160ad0
 extern "C" ARM void CopyBattleSceneToVRAM_ov000_02160ad0(char* battleScene) {
@@ -34,9 +34,9 @@ extern "C" ARM void CopyBattleSceneToVRAM_ov000_02160ad0(char* battleScene) {
         CopyAccoladeDisplayToVRAM_ov023_021eb4f4(*(char**)(battleScene + 0x5000 + REGION_OFFSET_1));
     }
     if (*(void**)(battleScene + 0x5000 + REGION_OFFSET_2) != 0) {
-        func_ov013_02184aec(*(void**)(battleScene + 0x5000 + REGION_OFFSET_2));
+        CopySkillPointAllocationWindowsToVRAM_ov013_02184aec(*(void**)(battleScene + 0x5000 + REGION_OFFSET_2));
         if (*(void**)(battleScene + 0x5000 + REGION_OFFSET_3) == 0) return;
-        func_ov013_021870c0(*(void**)(battleScene + 0x5000 + REGION_OFFSET_3));
+        UpdateSkillEntriesPanel_ov013_021870c0(*(void**)(battleScene + 0x5000 + REGION_OFFSET_3));
         return;
     }
     if (*(struct Struct_ov000_02160ad0**)(battleScene + 0x5000 + REGION_OFFSET_4) != 0) {

@@ -43,10 +43,10 @@ extern char data_ov013_02188e56[];
 extern char data_ov013_02188e61[];
 extern char data_ov013_02188e64[];
 
-// USA: func_ov013_02187a58
-extern "C" ARM void func_ov013_02187a58(void* arg0, void* arg1) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    if (!arg1) return;
+// USA: DrawSkillEntriesPanelText_ov013_02187a58
+extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* textWindow) {
+    unsigned char* var0 = (unsigned char*)panel;
+    if (!textWindow) return;
     GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), *(signed char*)(var0 + 0x53));
     if (!var1) return;
     int var2;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov013_02187a58(void* arg0, void* arg1) {
     char var12[32];
     char var13[16];
 
-    func_02050678(arg1, (short)(128 - (func_020d2ff0(var7) >> 2) * 10), 12, var7, 10, 15, &var8, &var9);
+    func_02050678(textWindow, (short)(128 - (func_020d2ff0(var7) >> 2) * 10), 12, var7, 10, 15, &var8, &var9);
     memset(var10, 0, sizeof(var10));
     for (unsigned char var14 = 0; var14 < 10; var14++) {
         Struct_ov013_02187a58_2* var15 = &var10[var14];
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov013_02187a58(void* arg0, void* arg1) {
             int var20 = 33;
             if ((unsigned int)var19 < 100) var20 += 10;
             if ((unsigned int)var19 < 10) var20 += 10;
-            func_02050678(arg1, (short)var20, (short)var6, var12, 10, (unsigned char)var2, &var8, &var9);
+            func_02050678(textWindow, (short)var20, (short)var6, var12, 10, (unsigned char)var2, &var8, &var9);
             __clear(var11, sizeof(var11));
             sprintf(var11, data_ov013_02188e56, var18->unknown_8_, var18->unknown_4_);
             char* var21 = strstr(var11, data_ov013_02188e61);
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov013_02187a58(void* arg0, void* arg1) {
                 memcpy(var21, data_ov013_02188e64, 18);
                 memcpy(var21 + 18, var13, var22 + 1);
             }
-            func_02050678(arg1, 84, (short)var6, var11, 10, (unsigned char)var2, &var8, &var9);
+            func_02050678(textWindow, 84, (short)var6, var11, 10, (unsigned char)var2, &var8, &var9);
             var6 += 15;
         }
     }
@@ -105,12 +105,12 @@ extern "C" ARM void func_ov013_02187a58(void* arg0, void* arg1) {
 #include "GameState/GameState.h"
 
 struct Struct_ov013_02187a58_3 {
-    short unknown_0_;
+    short id_0_;
     unsigned short unknown_2_0_ : 2;
-    unsigned short unknown_2_2_ : 7;
-    unsigned short unknown_3_1_ : 6;
-    unsigned short unknown_3_7_ : 1;
-    int unknown_4_;
+    unsigned short requiredPoints_2_2_ : 7;
+    unsigned short skill_3_1_ : 6;
+    unsigned short hasSkillIcon_3_7_ : 1;
+    int pName_4_;
     struct Struct_ov013_02187a58_3* unknown_8_;
 };
 
@@ -139,95 +139,95 @@ extern signed char data_ov013_02187dc8[];
 extern char data_ov013_02187ec3;
 
 struct Struct_ov013_02187a58_4 {
-    int unknown_0_;
-    float unknown_4_;
+    int id_0_;
+    float key_4_;
 };
 
-// USA: func_ov013_02187a58
-extern "C" ARM void func_ov013_02187a58(void* arg0, void* arg1) {
-    unsigned char* var23 = (unsigned char*)arg0;
-    if (arg1 == 0) {
+// USA: DrawSkillEntriesPanelText_ov013_02187a58
+extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* textWindow) {
+    unsigned char* panelBytes = (unsigned char*)panel;
+    if (textWindow == 0) {
         return;
     }
 
-    GameObject* var24 =
-        GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), *(signed char*)(var23 + 0x67));
-    if (var24 == 0) {
+    GameObject* member =
+        GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), *(signed char*)(panelBytes + 0x67));
+    if (member == 0) {
         return;
     }
 
-    int var25;
-    unsigned char* var26 = (unsigned char*)func_02053c6c((unsigned char*)var24);
-    if (var26 == 0) {
+    int textColor;
+    unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)member);
+    if (memberData == 0) {
         return;
     }
 
-    int var27 = GetVocationSkill_020dd11c(*(unsigned int*)(var26 + 0x950) & 0xff, var23[0x68]);
-    int var28 = (var26 + var27)[0x464];
-    int var29 = 0x1e;
-    void* var30 = FindStringInList_02072a68((struct StringList_02072a68_2*)(var23 + 4), var27);
+    int skill = GetVocationSkill_020dd11c(*(unsigned int*)(memberData + 0x950) & 0xff, panelBytes[0x68]);
+    int skillPoints = (memberData + skill)[0x464];
+    int y = 0x1e;
+    void* skillName = FindStringInList_02072a68((struct StringList_02072a68_2*)(panelBytes + 4), skill);
 
-    short var31;
-    short var32;
-    char var33[0x20];
-    struct Struct_ov013_02187a58_4 var34[10];
-    char var35[0x100];
-    char var36[0x100];
+    short textWidth;
+    short textHeight;
+    char pointsText[0x20];
+    struct Struct_ov013_02187a58_4 sortEntries[10];
+    char formattedName[0x100];
+    char entryName[0x100];
 
-    func_0204f41c(arg1, (short)((0x100 - func_020420e8(var30, 0)) >> 1), 0xc, var30,
-                  0xa, 0xf, &var31, &var32, 0);
+    func_0204f41c(textWindow, (short)((0x100 - func_020420e8(skillName, 0)) >> 1), 0xc, skillName,
+                  0xa, 0xf, &textWidth, &textHeight, 0);
 
-    memset((void*)var34, (int)(0), (unsigned int)(0x50));
-    for (unsigned char var37 = 0; var37 < 10; var37++) {
-        struct Struct_ov013_02187a58_4* var38 = &var34[var37];
-        struct Struct_ov013_02187a58_3* var39 = func_0208e024((struct Struct_0208e024*)(var23 + 0xc), var27, var37);
-        if (var39 != 0) {
-            var38->unknown_0_ = var39->unknown_0_;
-            var38->unknown_4_ = _ffltu(var39->unknown_2_2_);
+    memset((void*)sortEntries, (int)(0), (unsigned int)(0x50));
+    for (unsigned char i = 0; i < 10; i++) {
+        struct Struct_ov013_02187a58_4* sortEntry = &sortEntries[i];
+        struct Struct_ov013_02187a58_3* skillEntry = func_0208e024((struct Struct_0208e024*)(panelBytes + 0xc), skill, i);
+        if (skillEntry != 0) {
+            sortEntry->id_0_ = skillEntry->id_0_;
+            sortEntry->key_4_ = _ffltu(skillEntry->requiredPoints_2_2_);
         }
     }
-    QuickSortByKey_020749ac(var34, 0, 9, 0);
+    QuickSortByKey_020749ac(sortEntries, 0, 9, 0);
 
-    struct Struct_ov013_02187a58_3* var40 =
-        func_0208e06c((struct Struct_0208e06c*)(var23 + 0xc), (short)var34[0].unknown_0_);
-    int var41 = 0;
-    while (data_ov013_02187dc8[var41] >= 0) {
-        if (data_ov013_02187dc8[var41] == var40->unknown_3_1_) {
-            var23[0x6a] = (unsigned char)var41;
+    struct Struct_ov013_02187a58_3* firstEntry =
+        func_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[0].id_0_);
+    int iconIndex = 0;
+    while (data_ov013_02187dc8[iconIndex] >= 0) {
+        if (data_ov013_02187dc8[iconIndex] == firstEntry->skill_3_1_) {
+            panelBytes[0x6a] = (unsigned char)iconIndex;
             break;
         }
-        var41++;
+        iconIndex++;
     }
 
-    for (unsigned char var42 = 0; var42 < 10; var42++) {
-        var25 = 3;
-        struct Struct_ov013_02187a58_3* var43 =
-            func_0208e06c((struct Struct_0208e06c*)(var23 + 0xc), (short)var34[var42].unknown_0_);
-        if (var43 != 0) {
-            int var44 = var43->unknown_2_2_;
-            if (var28 >= var44) {
-                var25 = 0xf;
+    for (unsigned char line = 0; line < 10; line++) {
+        textColor = 3;
+        struct Struct_ov013_02187a58_3* lineEntry =
+            func_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[line].id_0_);
+        if (lineEntry != 0) {
+            int requiredPoints = lineEntry->requiredPoints_2_2_;
+            if (skillPoints >= requiredPoints) {
+                textColor = 0xf;
             }
-            __clear(var33, 0x20);
-            sprintf(var33, &data_ov013_02187ec3, var44);
-            func_0204f41c(arg1, (short)(0x22 - func_020420e8(var33, 0)), (short)var29, var33,
-                          0xa, (unsigned char)var25, &var31, &var32, 0);
+            __clear(pointsText, 0x20);
+            sprintf(pointsText, &data_ov013_02187ec3, requiredPoints);
+            func_0204f41c(textWindow, (short)(0x22 - func_020420e8(pointsText, 0)), (short)y, pointsText,
+                          0xa, (unsigned char)textColor, &textWidth, &textHeight, 0);
 
-            __clear(var35, 0x100);
-            __clear(var36, 0x100);
-            func_02046608(GetMessageWindow_020421a0(), 0xa, var43->unknown_4_, var35, 0x100, 0, 0);
-            ExpandInflectionTags_020e4864(var35, var36, 1, 0, 0, 0);
+            __clear(formattedName, 0x100);
+            __clear(entryName, 0x100);
+            func_02046608(GetMessageWindow_020421a0(), 0xa, lineEntry->pName_4_, formattedName, 0x100, 0, 0);
+            ExpandInflectionTags_020e4864(formattedName, entryName, 1, 0, 0, 0);
 
-            if (var43->unknown_3_7_ != 0 && *(signed char*)(var23 + 0x6a) >= 0) {
-                (*(short**)(var23 + 0x50))[var42] = (short)(func_020420e8(var36, 0) + 0x2e);
-                (*(short**)(var23 + 0x54))[var42] = (short)(var29 - 2);
-                if (var25 == 0xf) {
-                    (*(unsigned char**)(var23 + 0x58))[var42] = 1;
+            if (lineEntry->hasSkillIcon_3_7_ != 0 && *(signed char*)(panelBytes + 0x6a) >= 0) {
+                (*(short**)(panelBytes + 0x50))[line] = (short)(func_020420e8(entryName, 0) + 0x2e);
+                (*(short**)(panelBytes + 0x54))[line] = (short)(y - 2);
+                if (textColor == 0xf) {
+                    (*(unsigned char**)(panelBytes + 0x58))[line] = 1;
                 }
             }
 
-            func_0204f41c(arg1, 0x2e, (short)var29, var36, 0xa, (unsigned char)var25, &var31, &var32, 0);
-            var29 += 0xf;
+            func_0204f41c(textWindow, 0x2e, (short)y, entryName, 0xa, (unsigned char)textColor, &textWidth, &textHeight, 0);
+            y += 0xf;
         }
     }
 }
