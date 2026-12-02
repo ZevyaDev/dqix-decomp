@@ -54,7 +54,7 @@ struct KrakPotMenu_ov006_02157a60 {
 
 extern "C" void func_ov006_02157c78(Struct_ov006_02157a60_2* arg0);
 extern "C" void CopyItemData_020836e4(ItemData_0208358c_2* dst, ItemData_0208358c_2* src);
-extern "C" Struct_ov006_021537d0* func_02071d60(Struct_02071d60* arg0, int arg1);
+extern "C" Struct_ov006_021537d0* FindAlchemyRecipe_02071d60(Struct_02071d60* recipeList, int recipeId);
 extern "C" void func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4);
 extern "C" void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1);
 
@@ -79,7 +79,7 @@ extern "C" ARM unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg
             Struct_ov006_021537d0* var6 = arg0->pRecipe_34_;
             if (var6 != 0) {
                 if (arg1)
-                    var6 = func_02071d60((Struct_02071d60*)arg0->unknown_14c_, var6->unknown_14_);
+                    var6 = FindAlchemyRecipe_02071d60((Struct_02071d60*)arg0->unknown_14c_, var6->unknown_14_);
                 short var7 = var6->unknown_2_;
                 arg0->unknown_17c_[0].unknown_70_ = var7;
                 var3.unknown_0_[0] = var7;
