@@ -10,11 +10,11 @@ extern "C" ARM void* BinarySearchMonsterTable_0206f470(struct Struct_0206f01c_2*
     int mid;
     int midKey;
 
-    entries = monsterTable->unknown_4_;
+    entries = monsterTable->pEntries_4_;
     if (entries == NULL || getKey == NULL) {
         return NULL;
     }
-    count = monsterTable->unknown_0_.unknown_0_0_;
+    count = monsterTable->header_0_.entryCount_0_0_;
     if (count == 0) {
         return NULL;
     }

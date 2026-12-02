@@ -3,8 +3,8 @@
 
 struct Struct_0201c1c8;
 
-// USA: func_0206ed34
-extern "C" ARM int func_0206ed34(struct Struct_0201c1c8* arg0) {
-    ((Script::Parameter*)arg0)->ToInt();
+// USA: RunFieldMonsterDataScriptEntryCountCommand_0206ed34
+extern "C" ARM int RunFieldMonsterDataScriptEntryCountCommand_0206ed34(struct Struct_0201c1c8* params) {
+    ((Script::Parameter*)params)->ToInt();
     return 1;
 }

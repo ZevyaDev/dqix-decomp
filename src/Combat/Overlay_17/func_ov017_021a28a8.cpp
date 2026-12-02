@@ -38,7 +38,7 @@ extern "C" Struct_ov017_021a28a8* FindCurrentActiveZone_02027cb0();
 extern "C" int GetZoneMonsterIdCount_0209c0ec(char*);
 extern "C" int GetZoneMonsterId_0209c0a8(void*, int);
 extern "C" Struct_ov017_021a28a8_2* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
-extern "C" void* func_0206ef18(void*, int);
+extern "C" void* FindFieldMonsterData_0206ef18(void*, int);
 extern "C" void func_0209953c(unsigned short);
 extern "C" void func_02072ac4(void*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_021a28a8(Struct_ov017_021a28a8_4* arg0) {
         for (int var10 = 0; var10 < GetZoneMonsterIdCount_0209c0ec(var3->unknown_44_); ++var10) {
             int var11 = GetZoneMonsterId_0209c0a8(var3->unknown_44_, var10);
             Struct_ov017_021a28a8_2* var12 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var3->unknown_2f8_, (short)var11);
-            void* var13 = func_0206ef18(var3->unknown_304_, (short)var11);
+            void* var13 = FindFieldMonsterData_0206ef18(var3->unknown_304_, (short)var11);
             if (var12 && var13) {
                 char var14[16];
                 sprintf(var14, data_ov017_021d7680, var12->unknown_4_);

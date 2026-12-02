@@ -40,11 +40,11 @@ extern "C" ARM void func_0206f230(struct Struct_0206f01c_2* arg0, SafeAllocator*
         return;
     }
     var4 = 0;
-    func_0206f170(&var5, arg2, &var4, func_0206ef48);
+    InitMonsterTableFromFile_0206f170(&var5, arg2, &var4, ResolveMonsterDataStrings_0206ef48);
     var7 = 0;
     for (var0 = arg4, var1 = 0; var1 < arg5; var1++, var0++) {
         var11 = *var0;
-        if (BinarySearchMonsterTable_0206f470(&var5.unknown_0_, var11,
+        if (BinarySearchMonsterTable_0206f470(&var5.table_0_, var11,
                                      GetMonsterDataId_0206ef40) != NULL) {
             var12 = var6;
             var2 = true;
@@ -68,8 +68,8 @@ extern "C" ARM void func_0206f230(struct Struct_0206f01c_2* arg0, SafeAllocator*
         }
     }
 
-    arg0->unknown_4_ = (struct Struct_0206ef40*)arg1->Allocate(var7 * sizeof(struct Struct_0206ef40));
-    if (arg0->unknown_4_ == NULL) {
+    arg0->pEntries_4_ = (struct Struct_0206ef40*)arg1->Allocate(var7 * sizeof(struct Struct_0206ef40));
+    if (arg0->pEntries_4_ == NULL) {
         return;
     }
 #if !defined(jpn)
@@ -79,10 +79,10 @@ extern "C" ARM void func_0206f230(struct Struct_0206f01c_2* arg0, SafeAllocator*
 #endif
 
     var3 = 0;
-    var9 = arg0->unknown_4_;
+    var9 = arg0->pEntries_4_;
     for (var10 = var6, var13 = 0; var13 < var7; var13++, var10++) {
         var14 = (struct Struct_0206ef40*)BinarySearchMonsterTable_0206f470(
-            &var5.unknown_0_, *var10, GetMonsterDataId_0206ef40);
+            &var5.table_0_, *var10, GetMonsterDataId_0206ef40);
         if (var14 == NULL) {
             continue;
         }
@@ -103,5 +103,5 @@ extern "C" ARM void func_0206f230(struct Struct_0206f01c_2* arg0, SafeAllocator*
         var9++;
         var3 = (short)(var3 + 1);
     }
-    arg0->unknown_0_.unknown_0_0_ = var3;
+    arg0->header_0_.entryCount_0_0_ = var3;
 }
