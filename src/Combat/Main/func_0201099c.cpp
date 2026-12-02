@@ -93,23 +93,23 @@ struct Struct_0201099c_5 {
 
 struct Struct_0201099c_6 {
     Struct_0201099c_5* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
+    short count_4_;
+    short capacity_6_;
+    short version_8_;
     char unknown_a_[2];
 #if defined(jpn)
     const char** unknown_c_;
 #else
     int unknown1_c_;
 #endif
-    short unknown_10_;
+    short maleNameCount_10_;
     char unknown_12_[2];
 #if defined(jpn)
     const char** unknown_14_;
 #else
     int unknown1_14_;
 #endif
-    short unknown_18_;
+    short femaleNameCount_18_;
 };
 
 struct Struct_0201099c_7 {
@@ -180,9 +180,9 @@ struct SpellTable_0201099c_18 {
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern "C" void func_02089db4(Struct_0201099c_6* arg0);
-extern "C" void func_02089ddc(Struct_0201099c_6* arg0);
-extern "C" void func_02089de8(void* arg0, void* arg1, const char* arg2);
+extern "C" void ClearPresetTable_02089db4(Struct_0201099c_6* table);
+extern "C" void ResetPresetTable_02089ddc(Struct_0201099c_6* table);
+extern "C" void LoadPresetTable_02089de8(void* table, void* allocator, const char* path);
 extern "C" void* func_0208a018(unsigned char* arg0, int arg1);
 extern "C" void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember);
 extern "C" void func_02086598(Struct_0201099c_15* arg0, int arg1);
@@ -289,9 +289,9 @@ extern "C" ARM void func_0201099c(Struct_0201099c_4* arg0) {
     var15.ResetAllocatorPointer();
     var15.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x800), 0x800);
 #endif
-    func_02089db4(&var14);
-    func_02089de8(&var14, &var15, NULL);
-    int var16 = var14.unknown_4_;
+    ClearPresetTable_02089db4(&var14);
+    LoadPresetTable_02089de8(&var14, &var15, NULL);
+    int var16 = var14.count_4_;
 
     for (var5 = 0; var5 < 3; var5++) {
         var3 = (Struct_0201099c_5*)func_0208a018((unsigned char*)&var14, var7[var5]);
@@ -381,7 +381,7 @@ extern "C" ARM void func_0201099c(Struct_0201099c_4* arg0) {
         arg0->unknown_5690_++;
     }
 
-    func_02089ddc(&var14);
+    ResetPresetTable_02089ddc(&var14);
     SignedAllocatorHeader* var30 = var15.GetSignedAllocator();
     var15.Destroy();
     func_02012da4(&gMainHeap_02114e20, var30);

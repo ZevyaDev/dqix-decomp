@@ -16,32 +16,32 @@ struct PresetScriptContext_02108efc_4 {
 };
 extern struct PresetScriptContext_02108efc_4 gPresetScriptContext_02108efc;
 
-// USA: func_02089de8
-extern "C" ARM void func_02089de8(void* arg0, void* arg1, const char* arg2) {
+// USA: LoadPresetTable_02089de8
+extern "C" ARM void LoadPresetTable_02089de8(void* table, void* allocator, const char* path) {
     BackgroundLoader::AddLockGlobal();
-    unsigned int var0;
-    Script var1;
-    void* var2;
-    void* var3 = g_fileScratchSpace;
-    unsigned int* var4 = &var0;
-    if (arg2 != 0) {
-        var2 = LoadFileIntoMemory(arg2, var3, var4);
+    unsigned int scriptSize;
+    Script runner;
+    void* scriptData;
+    void* buffer = g_fileScratchSpace;
+    unsigned int* outSize = &scriptSize;
+    if (path != 0) {
+        scriptData = LoadFileIntoMemory(path, buffer, outSize);
     } else {
         #if defined(jpn)
-        var2 = LoadFileIntoMemory(&data_020f1088, var3, var4);
+        scriptData = LoadFileIntoMemory(&data_020f1088, buffer, outSize);
 #else
-        var2 = ExtractFileFromGP2((const char*)(&data_020f1088), (const char*)(&data_020f109e), (unsigned int*)(var4));
+        scriptData = ExtractFileFromGP2((const char*)(&data_020f1088), (const char*)(&data_020f109e), (unsigned int*)(outSize));
 #endif
     }
-    if (var2 != 0) {
-        gPresetScriptContext_02108efc.pPresetTable_0_ = arg0;
-        gPresetScriptContext_02108efc.pAllocator_c_ = arg1;
+    if (scriptData != 0) {
+        gPresetScriptContext_02108efc.pPresetTable_0_ = table;
+        gPresetScriptContext_02108efc.pAllocator_c_ = allocator;
         gPresetScriptContext_02108efc.unknown_8_ = 0;
         gPresetScriptContext_02108efc.unknown_4_ = 0;
-        var1.Initialize();
-        var1.SetOpcodeLookup(data_020f1048);
-        var1.Load(var2, var0);
-        var1.Execute();
+        runner.Initialize();
+        runner.SetOpcodeLookup(data_020f1048);
+        runner.Load(scriptData, scriptSize);
+        runner.Execute();
     }
     BackgroundLoader::RemoveLockGlobal();
 }

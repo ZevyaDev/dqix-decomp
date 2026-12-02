@@ -5,7 +5,7 @@
 struct Struct_0201c1c8;
 struct Struct_02089ea0;
 
-extern "C" void func_02089ea0(struct Struct_02089ea0* arg0, SafeAllocator* arg1, int arg2);
+extern "C" void AllocatePresetEntries_02089ea0(struct Struct_02089ea0* table, SafeAllocator* allocator, int capacity);
 
 struct PresetScriptContext_02108efc_3 {
     struct Struct_02089ea0* pPresetTable_0_;
@@ -15,8 +15,8 @@ struct PresetScriptContext_02108efc_3 {
 };
 extern PresetScriptContext_02108efc_3 gPresetScriptContext_02108efc;
 
-// USA: func_02089b64
-extern "C" ARM int func_02089b64(struct Struct_0201c1c8* arg0) {
-    func_02089ea0(gPresetScriptContext_02108efc.pPresetTable_0_, gPresetScriptContext_02108efc.pAllocator_c_, (short)((Script::Parameter*)arg0)->ToInt());
+// USA: RunAllocatePresetEntriesCommand_02089b64
+extern "C" ARM int RunAllocatePresetEntriesCommand_02089b64(struct Struct_0201c1c8* params) {
+    AllocatePresetEntries_02089ea0(gPresetScriptContext_02108efc.pPresetTable_0_, gPresetScriptContext_02108efc.pAllocator_c_, (short)((Script::Parameter*)params)->ToInt());
     return 1;
 }

@@ -82,15 +82,15 @@ struct Struct_02086f24 {
 
 struct Struct_0201099c_6 {
     Struct_02086f24* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
+    short count_4_;
+    short capacity_6_;
+    short version_8_;
     char unknown_a_[2];
     int unknown_c_;
-    short unknown_10_;
+    short maleNameCount_10_;
     char unknown_12_[2];
     int unknown_14_;
-    short unknown_18_;
+    short femaleNameCount_18_;
 };
 
 struct Struct_01ff8b48 {
@@ -136,10 +136,10 @@ struct SpellTable_02086f24_6 { void* pBlock_0_; };
 struct Struct_02086f24_7;
 struct Struct_02013fb4;
 
-extern "C" void func_02089db4(Struct_0201099c_6* arg0);
-extern "C" void func_02089ddc(Struct_0201099c_6* arg0);
-extern "C" void func_02089de8(void* arg0, void* arg1, const char* arg2);
-extern "C" Struct_02086f24* func_02089fb0(Struct_02086f24_5* arg0, int arg1);
+extern "C" void ClearPresetTable_02089db4(Struct_0201099c_6* table);
+extern "C" void ResetPresetTable_02089ddc(Struct_0201099c_6* table);
+extern "C" void LoadPresetTable_02089de8(void* table, void* allocator, const char* path);
+extern "C" Struct_02086f24* FindPresetEntry_02089fb0(Struct_02086f24_5* table, int id);
 extern "C" void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" int func_020426bc(const void* text, void* outGlyphIndices, int font);
@@ -210,9 +210,9 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
     var4.ResetAllocatorPointer();
     var4.CreateTypeA(arg2->Allocate(HEAP_SIZE_02086f24), HEAP_SIZE_02086f24);
     var4.Reset();
-    func_02089db4(&var3);
-    func_02089de8(&var3, &var4, NULL);
-    Struct_02086f24* var11 = func_02089fb0((Struct_02086f24_5*)&var3, (short)(arg1 + 7));
+    ClearPresetTable_02089db4(&var3);
+    LoadPresetTable_02089de8(&var3, &var4, NULL);
+    Struct_02086f24* var11 = FindPresetEntry_02089fb0((Struct_02086f24_5*)&var3, (short)(arg1 + 7));
     InitPattyMember_02086404(&var0);
     int var12 = 0;
     int var13;
@@ -280,7 +280,7 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
     } else {
         var13 = 0;
     }
-    func_02089ddc(&var3);
+    ResetPresetTable_02089ddc(&var3);
     var4.Reset();
     if (var13) {
         void* var18 = LoadFileIntoMemory(data_020f102e, g_fileScratchSpace, &var9);
