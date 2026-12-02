@@ -21,55 +21,55 @@ extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
 
 extern "C" int _s32_div_f(int a, int b);
 
-// USA: func_ov023_021e8fe8
-extern "C" ARM struct PlayTime_020ac4f8 func_ov023_021e8fe8(struct PlayTime_020ac4f8 arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    struct PlayTime_020ac4f8 var1;
-    unsigned short var2;
-    unsigned char var3;
-    unsigned char var4;
+// USA: GetPlayTimeWithElapsedTime_ov023_021e8fe8
+extern "C" ARM struct PlayTime_020ac4f8 GetPlayTimeWithElapsedTime_ov023_021e8fe8(struct PlayTime_020ac4f8 playTime, int isMultiplayerTime) {
+    GameState* gameState = GameState::GetInstance();
+    struct PlayTime_020ac4f8 totalTime;
+    unsigned short hours;
+    unsigned char minutes;
+    unsigned char seconds;
 
-    var2 = 0;
-    var3 = 0;
-    var4 = 0;
-    var1.hours_0_ = 0;
-    var1.minutes_2_ = 0;
-    var1.seconds_3_ = 0;
+    hours = 0;
+    minutes = 0;
+    seconds = 0;
+    totalTime.hours_0_ = 0;
+    totalTime.minutes_2_ = 0;
+    totalTime.seconds_3_ = 0;
 
-    if (arg1 == 0) {
-        GetElapsedPlayTime_020103f0((struct GameState_020103f0*)var0, &var2, &var3, &var4);
+    if (isMultiplayerTime == 0) {
+        GetElapsedPlayTime_020103f0((struct GameState_020103f0*)gameState, &hours, &minutes, &seconds);
     } else {
-        void* var5 = func_0202ae18();
-        int var6 = GetLocalWirelessState_0202ba00((int*)var5);
-        int var7 = *((unsigned char*)var5 + 0x100d);
-        if ((var6 == 5 && var7 > 1) || var6 == 6) {
-            GetElapsedMultiplayerTime_020104cc((struct GameState_020104cc*)var0, &var2, &var3, &var4);
+        void* wireless = func_0202ae18();
+        int wirelessState = GetLocalWirelessState_0202ba00((int*)wireless);
+        int playerCount = *((unsigned char*)wireless + 0x100d);
+        if ((wirelessState == 5 && playerCount > 1) || wirelessState == 6) {
+            GetElapsedMultiplayerTime_020104cc((struct GameState_020104cc*)gameState, &hours, &minutes, &seconds);
         } else {
-            var2 = 0;
-            var3 = 0;
-            var4 = 0;
+            hours = 0;
+            minutes = 0;
+            seconds = 0;
         }
     }
 
-    AddPlayTimeHours_020ac614(&var1, (unsigned short)(arg0.hours_0_ + var2));
-    AddPlayTimeMinutes_020ac644(&var1, (unsigned char)(arg0.minutes_2_ + var3));
+    AddPlayTimeHours_020ac614(&totalTime, (unsigned short)(playTime.hours_0_ + hours));
+    AddPlayTimeMinutes_020ac644(&totalTime, (unsigned char)(playTime.minutes_2_ + minutes));
 
-    var1.seconds_3_ = var1.seconds_3_ + (unsigned char)(arg0.seconds_3_ + var4);
-    unsigned char var8 = var1.seconds_3_;
-    if (var8 > 0x3b) {
-        unsigned char var9 = var8 / 0x3c;
-        if (var1.hours_0_ == 0x270f) {
-            int var10 = var1.minutes_2_ + var9;
-            if (var10 > 0x3b) {
-                var1.hours_0_ = 0x270f;
-                var1.minutes_2_ = 0x3b;
-                var1.seconds_3_ = 0x3b;
+    totalTime.seconds_3_ = totalTime.seconds_3_ + (unsigned char)(playTime.seconds_3_ + seconds);
+    unsigned char totalSeconds = totalTime.seconds_3_;
+    if (totalSeconds > 0x3b) {
+        unsigned char carriedMinutes = totalSeconds / 0x3c;
+        if (totalTime.hours_0_ == 0x270f) {
+            int totalMinutes = totalTime.minutes_2_ + carriedMinutes;
+            if (totalMinutes > 0x3b) {
+                totalTime.hours_0_ = 0x270f;
+                totalTime.minutes_2_ = 0x3b;
+                totalTime.seconds_3_ = 0x3b;
                 goto done;
             }
         }
-        AddPlayTimeMinutes_020ac644(&var1, var9);
-        var1.seconds_3_ = var1.seconds_3_ % 0x3c;
+        AddPlayTimeMinutes_020ac644(&totalTime, carriedMinutes);
+        totalTime.seconds_3_ = totalTime.seconds_3_ % 0x3c;
     }
 done:
-    return var1;
+    return totalTime;
 }
