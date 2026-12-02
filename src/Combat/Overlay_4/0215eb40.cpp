@@ -21,7 +21,7 @@ struct Struct_ov004_02170b90 {
     unsigned char unknown_23f_;
 };
 
-struct Struct_0209a348 { void* unknown_0_; void* unknown_4_; };
+struct Struct_0209a348 { void* pEntries_0_; void* unknown_4_; };
 struct SkillTable_0200f3a4_8 { int unknown_0_; int unknown_4_; };
 struct Struct_0209a670 { char unknown_0_[4]; int unknown_4_; };
 
@@ -40,7 +40,7 @@ struct Struct_ov004_0215eb40_4 {
     unsigned int unknown_8_;
 };
 
-struct Struct_0209a654_2 { struct Struct_ov004_0215eb40_4* unknown_0_; int unknown_4_; };
+struct Struct_0209a654_2 { struct Struct_ov004_0215eb40_4* pEntries_0_; int count_4_; };
 
 struct ItemData_0201099c_9 {
     unsigned int unknown_0_;
@@ -83,9 +83,9 @@ extern unsigned char data_ov004_0216fdd0[];
 extern char data_0212633c[];
 
 extern "C" void ClearSkillTable_0209a338(struct SkillTable_0200f3a4_8*);
-extern "C" void func_0209a348(struct Struct_0209a348*, void*);
+extern "C" void LoadSkillTable_0209a348(struct Struct_0209a348*, void*);
 extern "C" int func_0209a670(struct Struct_0209a670*);
-extern "C" struct Struct_ov004_0215eb40_4* func_0209a654(struct Struct_0209a654_2*, unsigned int);
+extern "C" struct Struct_ov004_0215eb40_4* GetSkillTableEntry_0209a654(struct Struct_0209a654_2*, unsigned int);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
 extern "C" void ClearLearnedSkillEntry_02083b28(unsigned char*, int);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char*, int);
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov004_0215eb40(void* arg0) {
     var4->MaybeWaitIdle();
     char* var14 = data_0212633c;
     ClearSkillTable_0209a338((struct SkillTable_0200f3a4_8*)&var0);
-    func_0209a348(&var0, var14);
+    LoadSkillTable_0209a348(&var0, var14);
     GetParty_02010828(var1);
 
     var5 = 0;
@@ -168,7 +168,7 @@ afterSlots:
     var13[0] = data_ov004_0216fdd0[0];
     var13[1] = data_ov004_0216fdd0[1];
     var10 = func_0209a670((struct Struct_0209a670*)&var0);
-    var12 = func_0209a654((struct Struct_0209a654_2*)&var0, 0);
+    var12 = GetSkillTableEntry_0209a654((struct Struct_0209a654_2*)&var0, 0);
     for (var11 = 0; var11 < var10; var12++, var11++) {
         signed char var17 = var12->unknown_4_0_;
         int var18 = (signed char)(var17 - 1);

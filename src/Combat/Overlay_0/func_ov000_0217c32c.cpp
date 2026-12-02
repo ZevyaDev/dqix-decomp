@@ -44,7 +44,7 @@ extern "C" void* func_02053c6c(unsigned char* gameObject);
 struct SkillTable_0200f3a4_8;
 extern "C" void ClearSkillTable_0209a338(struct SkillTable_0200f3a4_8* table);
 struct Struct_0209a348;
-extern "C" void func_0209a348(struct Struct_0209a348* arg0, void* arg1);
+extern "C" void LoadSkillTable_0209a348(struct Struct_0209a348* table, void* entries);
 
 struct Struct_0209a614_2 {
 #if defined(jpn)
@@ -54,16 +54,16 @@ struct Struct_0209a614_2 {
     unsigned short unknown_0_0_ : 11;
     unsigned short unknown_1_3_ : 5;
 #endif
-    unsigned short unknown_2_;
+    unsigned short actionId_2_;
     unsigned int unknown_4_0_ : 5;
     unsigned int unknown_4_5_ : 27;
     int unknown_8_;
 };
 struct Struct_0209a614 {
-    struct Struct_0209a614_2* unknown_0_;
-    int unknown_4_;
+    struct Struct_0209a614_2* pEntries_0_;
+    int count_4_;
 };
-extern "C" struct Struct_0209a614_2* func_0209a614(struct Struct_0209a614* arg0, int arg1);
+extern "C" struct Struct_0209a614_2* FindSkillEntryByActionId_0209a614(struct Struct_0209a614* table, int actionId);
 
 struct Struct_ov000_0217c32c_2 {
     int unknown_0_;
@@ -108,13 +108,13 @@ extern "C" ARM void func_ov000_0217c32c(struct Struct_ov000_0217c32c_3* arg0) {
     struct Struct_0209a614 var4;
     struct Struct_0209a614_2 var5[287];
     ClearSkillTable_0209a338((struct SkillTable_0200f3a4_8*)&var4);
-    func_0209a348((struct Struct_0209a348*)&var4, var5);
+    LoadSkillTable_0209a348((struct Struct_0209a348*)&var4, var5);
     for (unsigned short var6 = 0; var6 < 0x93; var6++) {
         struct Struct_ov000_0217c32c_2* var7 = arg0->unknown_1a4_[var6];
         if (var7 == NULL) {
             return;
         }
-        struct Struct_0209a614_2* var8 = func_0209a614(&var4, var7->unknown_4_0_);
+        struct Struct_0209a614_2* var8 = FindSkillEntryByActionId_0209a614(&var4, var7->unknown_4_0_);
         if (var8 == NULL) {
             continue;
         }
