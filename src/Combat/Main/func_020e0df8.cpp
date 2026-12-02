@@ -40,25 +40,25 @@ enum { Enum_020e0df8_7 = 7, Enum_020e0df8_2 = 2, Enum_020e0df8_15 = 15, Enum_020
 #endif
 
 // JPN: func_020e29f0
-// USA: func_020e0df8
-extern "C" ARM void func_020e0df8(void* arg0, int arg1, int arg2, int) {
-    struct Struct_020200c0_3 var0[Enum_020e0df8_7];
+// USA: DrawTreasureMapTitle_020e0df8
+extern "C" ARM void DrawTreasureMapTitle_020e0df8(void* display, int characterData, int characterDataOffset, int) {
+    struct Struct_020200c0_3 rects[Enum_020e0df8_7];
 #if defined(jpn)
-    func_02023064(var0, Enum_020e0df8_7, data_020ee980, data_020ee938, data_020ee950, data_020ee968);
+    func_02023064(rects, Enum_020e0df8_7, data_020ee980, data_020ee938, data_020ee950, data_020ee968);
 #else
-    func_02023064(var0, Enum_020e0df8_7, data_020ee82c, data_020ee848, data_020ee856, data_020ee83a);
+    func_02023064(rects, Enum_020e0df8_7, data_020ee82c, data_020ee848, data_020ee856, data_020ee83a);
 #endif
-    struct Canvas_020200c0_4 var1;
-    InitCanvas_0205b20c(&var1);
-    SetCanvasCharacterData_0205b220(&var1, arg1 + arg2);
-    SetCanvasRects_0205b228(&var1, (int)var0, Enum_020e0df8_7);
+    struct Canvas_020200c0_4 canvas;
+    InitCanvas_0205b20c(&canvas);
+    SetCanvasCharacterData_0205b220(&canvas, characterData + characterDataOffset);
+    SetCanvasRects_0205b228(&canvas, (int)rects, Enum_020e0df8_7);
 #if defined(jpn)
-    DrawCanvasText_0205b234((void*)&var1, (short)6, (short)Enum_020e0df8_2, (int)((char*)arg0 + 0x1b4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
-    int var2 = func_020d2ff0((char*)arg0 + 0x1b4 + 0x400);
-    short var4 = (var2 / 2) * 10 + 7;
+    DrawCanvasText_0205b234((void*)&canvas, (short)6, (short)Enum_020e0df8_2, (int)((char*)display + 0x1b4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
+    int var2 = func_020d2ff0((char*)display + 0x1b4 + 0x400);
+    short levelX = (var2 / 2) * 10 + 7;
 #else
-    int var3 = DrawCanvasText_0205b234((void*)&var1, (short)6, (short)Enum_020e0df8_2, (int)((char*)arg0 + 0x1b4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
-    short var4 = var3 + 9;
+    int titleWidth = DrawCanvasText_0205b234((void*)&canvas, (short)6, (short)Enum_020e0df8_2, (int)((char*)display + 0x1b4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
+    short levelX = titleWidth + 9;
 #endif
-    DrawCanvasText_0205b234((void*)&var1, var4, (short)Enum_020e0df8_2, (int)((char*)arg0 + 0x1f4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
+    DrawCanvasText_0205b234((void*)&canvas, levelX, (short)Enum_020e0df8_2, (int)((char*)display + 0x1f4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
 }

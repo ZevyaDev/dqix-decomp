@@ -51,29 +51,29 @@ enum {
 #endif
 
 // JPN: func_020e2788
-// USA: func_020e0b4c
-extern "C" ARM void func_020e0b4c(void* arg0, void* arg1, int arg2, int) {
-    struct Struct_020200c0_3 var0[13];
+// USA: DrawTreasureMapTreasureList_020e0b4c
+extern "C" ARM void DrawTreasureMapTreasureList_020e0b4c(void* display, void* characterData, int characterDataOffset, int) {
+    struct Struct_020200c0_3 rects[13];
 #if defined(jpn)
-    func_02023064(var0, 13, data_020ee9e6, data_020ee998, data_020ee9b2, data_020ee8b2);
+    func_02023064(rects, 13, data_020ee9e6, data_020ee998, data_020ee9b2, data_020ee8b2);
 #else
-    func_02023064(var0, 13, data_020ee864, data_020ee87e, data_020ee898, data_020ee8b2);
+    func_02023064(rects, 13, data_020ee864, data_020ee87e, data_020ee898, data_020ee8b2);
 #endif
-    struct Canvas_020200c0_4 var1;
-    InitCanvas_0205b20c(&var1);
-    SetCanvasCharacterData_0205b220(&var1, (int)arg1 + arg2);
-    SetCanvasRects_0205b228(&var1, (int)var0, 13);
-    for (int var2 = 0; var2 < 3; var2++) {
-        DrawCanvasText_0205b234(&var1, (short)0xa, (short)(var2 * 13 + 0x10), (int)((char*)arg0 + 0x1fc + 0x400 + var2 * Enum_020e0b4c_72), (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
-        char* var3 = (char*)arg0 + Enum_020e0b4c_1748 + var2 * 8;
-        if (func_020d2ff0(var3) == 3) {
-            DrawCanvasText_0205b234(&var1, (short)Enum_020e0b4c_116, (short)(var2 * 13 + 0x10), (int)var3, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
-        } else if (func_020d2ff0(var3) == 2) {
-            DrawCanvasText_0205b234(&var1, (short)Enum_020e0b4c_120, (short)(var2 * 13 + 0x10), (int)var3, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
-        } else if (func_020d2ff0(var3) == 1) {
-            DrawCanvasText_0205b234(&var1, (short)Enum_020e0b4c_125, (short)(var2 * 13 + Enum_020e0b4c_15), (int)var3, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
+    struct Canvas_020200c0_4 canvas;
+    InitCanvas_0205b20c(&canvas);
+    SetCanvasCharacterData_0205b220(&canvas, (int)characterData + characterDataOffset);
+    SetCanvasRects_0205b228(&canvas, (int)rects, 13);
+    for (int row = 0; row < 3; row++) {
+        DrawCanvasText_0205b234(&canvas, (short)0xa, (short)(row * 13 + 0x10), (int)((char*)display + 0x1fc + 0x400 + row * Enum_020e0b4c_72), (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
+        char* dropRateText = (char*)display + Enum_020e0b4c_1748 + row * 8;
+        if (func_020d2ff0(dropRateText) == 3) {
+            DrawCanvasText_0205b234(&canvas, (short)Enum_020e0b4c_116, (short)(row * 13 + 0x10), (int)dropRateText, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
+        } else if (func_020d2ff0(dropRateText) == 2) {
+            DrawCanvasText_0205b234(&canvas, (short)Enum_020e0b4c_120, (short)(row * 13 + 0x10), (int)dropRateText, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
+        } else if (func_020d2ff0(dropRateText) == 1) {
+            DrawCanvasText_0205b234(&canvas, (short)Enum_020e0b4c_125, (short)(row * 13 + Enum_020e0b4c_15), (int)dropRateText, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
         } else {
-            DrawCanvasText_0205b234(&var1, (short)Enum_020e0b4c_116, (short)(var2 * 13 + 0x10), (int)var3, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
+            DrawCanvasText_0205b234(&canvas, (short)Enum_020e0b4c_116, (short)(row * 13 + 0x10), (int)dropRateText, (unsigned char)Enum_020e0b4c_15_2, (unsigned char)Enum_020e0b4c_0);
         }
     }
 }
