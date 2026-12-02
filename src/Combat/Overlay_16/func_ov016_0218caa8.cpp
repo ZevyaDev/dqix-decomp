@@ -64,7 +64,7 @@ extern "C" void WriteBrightnessRegister_020c39a0(short*, int);
 extern "C" void ClearSoundHandle_020bc078(int*);
 extern "C" void RestoreInitialSoundHeapState_0203aa44(void*);
 extern "C" int LoadSequence_0203aaf8(void*, void*, int*);
-extern "C" void func_ov016_0218be1c();
+extern "C" void HandleMovieVBlankInterrupt_ov016_0218be1c();
 extern "C" void HandleVBlankInterrupt_02012bd8();
 extern "C" int SetVBlankInterruptEnabled_020c3864(int);
 extern "C" int GetTitleState_0201201c(void*);
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     data_ov016_0219d0c0.unknown_14_ = arg3;
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, -16);
-    SetInterruptHandler(1, (const void*)func_ov016_0218be1c);
+    SetInterruptHandler(1, (const void*)HandleMovieVBlankInterrupt_ov016_0218be1c);
     EnableSpecificInterrupts(0x60078);
     unsigned short var0 = IRQ_MASTER_ENABLE;
     IRQ_MASTER_ENABLE = 1;
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
         RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);
         LoadSequence_0203aaf8(&gMusicManager_02109bf4, (void*)(int)data_ov016_0219d0c0.unknown_34_->unknown_12_, NULL);
     }
-    SetInterruptHandler(1, (const void*)func_ov016_0218be1c);
+    SetInterruptHandler(1, (const void*)HandleMovieVBlankInterrupt_ov016_0218be1c);
     EnableSpecificInterrupts(0x60078);
     unsigned short var13 = IRQ_MASTER_ENABLE;
     IRQ_MASTER_ENABLE = 1;

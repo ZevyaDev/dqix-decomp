@@ -99,7 +99,7 @@ struct Struct_ov016_0218e800_2 {
     int unknown_d4_;
 };
 
-extern "C" void* func_ov016_0218bc8c(unsigned int);
+extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
 extern "C" void* func_ov016_0218fcd4(void);
 extern "C" void* func_ov016_0218fd50(void);
 extern "C" void* func_ov016_0218fdc0(void);
@@ -137,7 +137,7 @@ extern "C" ARM int func_ov016_0218e800(Struct_ov016_0218e800_2* arg0, Struct_ov0
         )
         return 0;
 
-    arg0->unknown_34_ = (Struct_ov016_0218e800_3*)func_ov016_0218bc8c(sizeof(Struct_ov016_0218e800_3));
+    arg0->unknown_34_ = (Struct_ov016_0218e800_3*)AllocateMovieMemory_ov016_0218bc8c(sizeof(Struct_ov016_0218e800_3));
     func_020ca458(0, arg0->unknown_34_, sizeof(Struct_ov016_0218e800_3));
     arg0->unknown_38_ = (int (*)(Struct_ov016_0218e800_3*))func_ov016_0218fcd4();
     arg0->unknown_34_->unknown_3c_ = func_ov016_0218fd50();
@@ -153,22 +153,22 @@ extern "C" ARM int func_ov016_0218e800(Struct_ov016_0218e800_2* arg0, Struct_ov0
     if (arg2 < 6) return 0;
 
     arg0->unknown_a8_ = arg2;
-    arg0->unknown_5c_ = (unsigned char**)func_ov016_0218bc8c(arg2 * 4);
+    arg0->unknown_5c_ = (unsigned char**)AllocateMovieMemory_ov016_0218bc8c(arg2 * 4);
     if (!arg0->unknown_5c_) return 0;
-    arg0->unknown_60_ = (unsigned char**)func_ov016_0218bc8c(arg0->unknown_a8_ * 4);
+    arg0->unknown_60_ = (unsigned char**)AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_a8_ * 4);
     if (!arg0->unknown_60_) return 0;
 
     unsigned int var3;
     for (var3 = 0; var3 < arg0->unknown_a8_; var3++) {
-        arg0->unknown_5c_[var3] = (unsigned char*)func_ov016_0218bc8c(arg0->unknown_4_.unknown_10_ << 8);
+        arg0->unknown_5c_[var3] = (unsigned char*)AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_4_.unknown_10_ << 8);
         if (!arg0->unknown_5c_[var3]) return 0;
-        arg0->unknown_60_[var3] = (unsigned char*)func_ov016_0218bc8c((arg0->unknown_4_.unknown_10_ >> 1) << 8);
+        arg0->unknown_60_[var3] = (unsigned char*)AllocateMovieMemory_ov016_0218bc8c((arg0->unknown_4_.unknown_10_ >> 1) << 8);
         if (!arg0->unknown_60_[var3]) return 0;
         func_020ca458(0, arg0->unknown_5c_[var3], arg0->unknown_4_.unknown_10_ << 8);
         VectorizedMemset(arg0->unknown_60_[var3], 0x80, (arg0->unknown_4_.unknown_10_ >> 1) << 8);
     }
 
-    arg0->unknown_64_ = (unsigned int*)func_ov016_0218bc8c(arg0->unknown_a8_ * 4);
+    arg0->unknown_64_ = (unsigned int*)AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_a8_ * 4);
     if (!arg0->unknown_64_) return 0;
 
     arg0->unknown_98_ = 0;
@@ -181,19 +181,19 @@ extern "C" ARM int func_ov016_0218e800(Struct_ov016_0218e800_2* arg0, Struct_ov0
     arg0->unknown_9c_ = 0;
 
     for (int var5 = 0; var5 < 2; var5++) {
-        arg0->unknown_70_[var5] = (unsigned char*)func_ov016_0218bc8c(arg0->unknown_4_.unknown_20_ + 0x400);
+        arg0->unknown_70_[var5] = (unsigned char*)AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_4_.unknown_20_ + 0x400);
         if (!arg0->unknown_70_[var5]) return 0;
     }
 
     if (arg0->unknown_4_.unknown_18_ != 0) {
-        arg0->unknown_58_ = (Struct_ov016_0218e800_4*)func_ov016_0218bc8c(arg0->unknown_4_.unknown_1a_ * sizeof(Struct_ov016_0218e800_4));
+        arg0->unknown_58_ = (Struct_ov016_0218e800_4*)AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_4_.unknown_1a_ * sizeof(Struct_ov016_0218e800_4));
         if (!arg0->unknown_58_) return 0;
         func_020ca458(0, arg0->unknown_58_, arg0->unknown_4_.unknown_1a_ * sizeof(Struct_ov016_0218e800_4));
     }
 
     int var6 = arg0->unknown_0_->inline_ov016_0218e800_6();
     arg0->unknown_0_->inline_ov016_0218e800_2(arg0->unknown_4_.unknown_28_ + arg0->unknown_d4_);
-    arg0->unknown_94_ = func_ov016_0218bc8c(arg0->unknown_4_.unknown_2c_ << 3);
+    arg0->unknown_94_ = AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_4_.unknown_2c_ << 3);
     if (!arg0->unknown_0_->inline_ov016_0218e800_3(arg0->unknown_94_, arg0->unknown_4_.unknown_2c_ << 3)) return 0;
     arg0->unknown_0_->inline_ov016_0218e800_2(var6);
 

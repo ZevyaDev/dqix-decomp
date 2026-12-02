@@ -76,16 +76,16 @@ extern "C" void func_02028ddc(void* arg0);
 extern "C" void func_02028dec(int);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void SetOrthographicProjection_020c5770(int top, int bottom, int left, int right, int nearPlane, int farPlane, int matrixScale, int isLoadedAsProjection, void* projectionMatrix);
-extern "C" int func_ov016_0218bc70(int arg0);
-extern "C" void func_ov016_0218e00c(Struct_ov016_0218b5c4_3* arg0);
+extern "C" int SetMainScreenOnTop_ov016_0218bc70(int isOnTop);
+extern "C" void InitMovieList_ov016_0218e00c(Struct_ov016_0218b5c4_3* list);
 struct Struct_ov016_0218b5c4_4;
-extern "C" void func_ov016_0218e098(Struct_ov016_0218b5c4_4*, int);
+extern "C" void LoadMovieList_ov016_0218e098(Struct_ov016_0218b5c4_4*, int);
 extern "C" void InitTextMenu_02029568(Struct_ov016_0218b5c4_8* menu);
 extern "C" void func_020294cc(void* arg0, const char* arg1);
-extern "C" int func_ov016_0218e174(int*);
+extern "C" int GetMovieEntryCount_ov016_0218e174(int*);
 extern "C" void InitTextMenuEntry_0202949c(char*);
 struct Struct_ov016_0218b5c4_5;
-extern "C" Struct_ov016_0218b5c4_2* func_ov016_0218e14c(Struct_ov016_0218b5c4_5**, int);
+extern "C" Struct_ov016_0218b5c4_2* GetMovieEntryByIndex_ov016_0218e14c(Struct_ov016_0218b5c4_5**, int);
 struct Struct_0202a944_2;
 struct Struct_0202a944;
 extern "C" void func_0202a944(Struct_0202a944_2*, Struct_0202a944*);
@@ -107,7 +107,7 @@ extern "C" void func_020e57e0(Struct_020e57e0* arg0);
 extern "C" void func_020e57f4(int, int, Struct_02013fb4*, int);
 extern "C" int GetTitleState_0201201c(void* gameState);
 struct Struct_ov016_0218b5c4_6;
-extern "C" Struct_ov016_0218b5c4_2* func_ov016_0218e124(Struct_ov016_0218b5c4_6**, int);
+extern "C" Struct_ov016_0218b5c4_2* FindMovieEntryById_ov016_0218e124(Struct_ov016_0218b5c4_6**, int);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 extern "C" void UpdateSound_020bbd9c();
@@ -179,17 +179,17 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
     Set3DClearColorAndDepth_020c5588(0, 0x10, 0x7fff, 0x3f, 0);
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
     *(volatile unsigned int*)0x400044c = 0;
-    func_ov016_0218bc70(0);
+    SetMainScreenOnTop_ov016_0218bc70(0);
 
-    func_ov016_0218e00c(&var2);
-    func_ov016_0218e098((Struct_ov016_0218b5c4_4*)&var2, (int)arg0);
+    InitMovieList_ov016_0218e00c(&var2);
+    LoadMovieList_ov016_0218e098((Struct_ov016_0218b5c4_4*)&var2, (int)arg0);
     InitTextMenu_02029568(&arg0->unknown_14_);
     func_020294cc(&arg0->unknown_14_, data_ov016_0219cfc0);
-    Struct_ov016_0218b5c4_7* var11 = (Struct_ov016_0218b5c4_7*)arg0->unknown_0_.Allocate(func_ov016_0218e174((int*)&var2) * sizeof(Struct_ov016_0218b5c4_7));
+    Struct_ov016_0218b5c4_7* var11 = (Struct_ov016_0218b5c4_7*)arg0->unknown_0_.Allocate(GetMovieEntryCount_ov016_0218e174((int*)&var2) * sizeof(Struct_ov016_0218b5c4_7));
     if (var11 != 0) {
-        for (unsigned int var12 = 0; var12 < func_ov016_0218e174((int*)&var2); var12++) {
+        for (unsigned int var12 = 0; var12 < GetMovieEntryCount_ov016_0218e174((int*)&var2); var12++) {
             InitTextMenuEntry_0202949c((char*)&var11[var12]);
-            Struct_ov016_0218b5c4_2* var13 = func_ov016_0218e14c((Struct_ov016_0218b5c4_5**)&var2, var12);
+            Struct_ov016_0218b5c4_2* var13 = GetMovieEntryByIndex_ov016_0218e14c((Struct_ov016_0218b5c4_5**)&var2, var12);
             if (var13 != 0) {
                 sprintf(var3, data_ov016_0219cfc6, var13->unknown_0_, var13->unknown_4_);
                 func_020294cc(&var11[var12], var3);
@@ -198,7 +198,7 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
         }
     }
     func_0202a6c4(&arg0->unknown_14_);
-    int var14 = func_ov016_0218e174((int*)&var2);
+    int var14 = GetMovieEntryCount_ov016_0218e174((int*)&var2);
     arg0->unknown_14_.unknown_5c_ = 0;
     arg0->unknown_14_.unknown_60_ = 0;
     arg0->unknown_14_.unknown_5e_ = var14 - 1;
@@ -226,7 +226,7 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
         ResetMatrixStacks_020c5414();
         DISP3DCNT &= (unsigned short)~0x3020;
         if (g_keyManager.TestKeysPressed(1)) {
-            Struct_ov016_0218b5c4_2* var16 = func_ov016_0218e14c((Struct_ov016_0218b5c4_5**)&var2, arg0->unknown_14_.unknown_60_);
+            Struct_ov016_0218b5c4_2* var16 = GetMovieEntryByIndex_ov016_0218e14c((Struct_ov016_0218b5c4_5**)&var2, arg0->unknown_14_.unknown_60_);
             if (var16 != 0) {
                 var15 = var16->unknown_0_;
             }
@@ -280,7 +280,7 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
     if (var15 >= 0) {
         WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
         WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
-        Struct_ov016_0218b5c4_2* var19 = func_ov016_0218e124((Struct_ov016_0218b5c4_6**)&var2, var15);
+        Struct_ov016_0218b5c4_2* var19 = FindMovieEntryById_ov016_0218e124((Struct_ov016_0218b5c4_6**)&var2, var15);
         if (var19 != 0) {
 #if !defined(jpn)
             if (var19->unknown_11_ != 0) {
@@ -295,16 +295,16 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
             }
 #endif
             if (var19->unknown_8_ != 0 && var19->unknown_c_ != 0) {
-                func_ov016_0218bc70(1);
+                SetMainScreenOnTop_ov016_0218bc70(1);
                 sprintf(var0, data_ov016_0219d022, var19->unknown_8_);
                 sprintf(var1, data_ov016_0219d022, var19->unknown_c_);
                 func_ov016_0218d2f4(var0, var1, arg0, var19, var18 SCRIPT_ARG_0218b5c4);
             } else if (var19->unknown_8_ != 0 && var19->unknown_c_ == 0) {
-                func_ov016_0218bc70(1);
+                SetMainScreenOnTop_ov016_0218bc70(1);
                 sprintf(var5, data_ov016_0219d022, var19->unknown_8_);
                 func_ov016_0218caa8(var5, arg0, var19, var18 SCRIPT_ARG_0218b5c4);
             } else if (var19->unknown_8_ == 0 && var19->unknown_c_ != 0) {
-                func_ov016_0218bc70(0);
+                SetMainScreenOnTop_ov016_0218bc70(0);
                 sprintf(var6, data_ov016_0219d022, var19->unknown_c_);
                 func_ov016_0218caa8(var6, arg0, var19, var18 SCRIPT_ARG_0218b5c4);
             }

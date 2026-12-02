@@ -9,8 +9,8 @@ static const int allocatorOffset = 0;
 static const int allocatorOffset = 8;
 #endif
 
-// USA: func_ov016_0218bc8c
-extern "C" ARM void* func_ov016_0218bc8c(unsigned int arg0) {
-    SafeAllocator* var0 = *(SafeAllocator**)(data_ov016_0219d0c0 + allocatorOffset);
-    return var0->Allocate(arg0);
+// USA: AllocateMovieMemory_ov016_0218bc8c
+extern "C" ARM void* AllocateMovieMemory_ov016_0218bc8c(unsigned int size) {
+    SafeAllocator* allocator = *(SafeAllocator**)(data_ov016_0219d0c0 + allocatorOffset);
+    return allocator->Allocate(size);
 }
