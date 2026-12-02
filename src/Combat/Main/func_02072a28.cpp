@@ -1,24 +1,24 @@
 #include <globaldefs.h>
 
 struct Struct_0207267c {
-    short unknown_0_;
-    int unknown_4_;
+    short id_0_;
+    int pText_4_;
 };
 
 struct Struct_02072a28 {
-    struct Struct_0207267c* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
+    struct Struct_0207267c* pEntries_0_;
+    short capacity_4_;
+    short count_6_;
 };
 
-// USA: func_02072a28
-extern "C" ARM void func_02072a28(struct Struct_02072a28* arg0, struct Struct_0207267c* arg1) {
-    struct Struct_0207267c* var0;
-    if (arg0->unknown_4_ <= arg0->unknown_6_) {
+// USA: AppendStringListEntry_02072a28
+extern "C" ARM void AppendStringListEntry_02072a28(struct Struct_02072a28* stringList, struct Struct_0207267c* entry) {
+    struct Struct_0207267c* slot;
+    if (stringList->capacity_4_ <= stringList->count_6_) {
         return;
     }
-    var0 = &arg0->unknown_0_[arg0->unknown_6_];
-    var0->unknown_0_ = arg1->unknown_0_;
-    var0->unknown_4_ = arg1->unknown_4_;
-    arg0->unknown_6_++;
+    slot = &stringList->pEntries_0_[stringList->count_6_];
+    slot->id_0_ = entry->id_0_;
+    slot->pText_4_ = entry->pText_4_;
+    stringList->count_6_++;
 }
