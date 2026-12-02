@@ -3,7 +3,7 @@
 struct Struct_0208da00 {
     short unknown_0_;
     int unknown_4_;
-    int unknown_8_;
+    int pDescription_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -16,8 +16,8 @@ struct QuestMessageList_0208bf78_5 {
 
 extern "C" struct Struct_0208da00* FindQuestMessage_0208d994(struct QuestMessageList_0208bf78_5* questMessages, int questNumber);
 
-// USA: func_0208da00
-extern "C" ARM int func_0208da00(struct QuestMessageList_0208bf78_5* arg0, int arg1) {
-    struct Struct_0208da00* var0 = FindQuestMessage_0208d994(arg0, arg1);
-    return var0 ? var0->unknown_8_ : 0;
+// USA: GetQuestMessageDescription_0208da00
+extern "C" ARM int GetQuestMessageDescription_0208da00(struct QuestMessageList_0208bf78_5* questMessages, int questNumber) {
+    struct Struct_0208da00* message = FindQuestMessage_0208d994(questMessages, questNumber);
+    return message ? message->pDescription_8_ : 0;
 }

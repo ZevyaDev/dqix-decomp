@@ -6,7 +6,7 @@
 struct StringTable_0201099c_14;
 
 struct Struct_0208b9a0;
-extern "C" ARM void func_0208d82c(struct Struct_0208b9a0*);
+extern "C" ARM void InitQuestMessages_0208d82c(struct Struct_0208b9a0*);
 
 struct BGLayer_02020cb8;
 
@@ -15,7 +15,7 @@ struct BGLayer_02020cb8;
 extern "C" ARM void ResetQuestDisplay_0208b9a0(char* display, unsigned char arg1) {
     *(int*)(display + 0x0) = 0;
     ((StringList*)((struct StringTable_0201099c_14*)(display + 0x4)))->Reset();
-    func_0208d82c((struct Struct_0208b9a0*)(display + 0x1c));
+    InitQuestMessages_0208d82c((struct Struct_0208b9a0*)(display + 0x1c));
     *(unsigned char*)(display + 0x3c) = 0;
     *(unsigned char*)(display + 0x3d) = 0;
     ((BGLayer*)((struct BGLayer_02020cb8*)(display + 0x40)))->Reset();

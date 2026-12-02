@@ -4,7 +4,7 @@ struct QuestMessage_0208d994 {
     short questNumber_0_;
     int unknown_4_;
     int unknown_8_;
-    int unknown_c_;
+    int pProgressTexts_c_;
     int unknown_10_;
     int unknown_14_;
 };
@@ -16,50 +16,50 @@ struct QuestMessageList_0208bf78_5 {
 
 extern "C" struct QuestMessage_0208d994* FindQuestMessage_0208d994(struct QuestMessageList_0208bf78_5* questMessages, int questNumber);
 
-// USA: func_0208da18
-extern "C" ARM int func_0208da18(struct QuestMessageList_0208bf78_5* arg0, int arg1, int arg2) {
-    int var0;
-    struct QuestMessage_0208d994* var1;
-    int* var2;
-    var0 = 0;
-    var1 = FindQuestMessage_0208d994(arg0, arg1);
-    if (var1 != NULL) {
-    switch (arg2) {
+// USA: GetQuestMessageProgressText_0208da18
+extern "C" ARM int GetQuestMessageProgressText_0208da18(struct QuestMessageList_0208bf78_5* questMessages, int questNumber, int stage) {
+    int progressText;
+    struct QuestMessage_0208d994* message;
+    int* progressTexts;
+    progressText = 0;
+    message = FindQuestMessage_0208d994(questMessages, questNumber);
+    if (message != NULL) {
+    switch (stage) {
         case 1:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[0];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[0];
             break;
         case 2:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[1];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[1];
             break;
         case 3:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[2];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[2];
             break;
         case 4:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[3];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[3];
             break;
         case 5:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[4];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[4];
             break;
         case 6:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[5];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[5];
             break;
         case 7:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[6];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[6];
             break;
         case 8:
-            var2 = (int*)var1->unknown_c_;
-            var0 = var2[7];
+            progressTexts = (int*)message->pProgressTexts_c_;
+            progressText = progressTexts[7];
             break;
         default:
             break;
     }
     }
-    return var0;
+    return progressText;
 }
