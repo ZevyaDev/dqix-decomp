@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-struct Struct_ov003_0217f248 { char unknown_0_[0xc]; void* unknown_c_; };
+struct Struct_ov003_0217f248 { char unknown_0_[0xc]; void* pReception_c_; };
 
-extern "C" void func_ov003_0216d53c(void*);
+extern "C" void CopyInnReceptionToVRAM_ov003_0216d53c(void*);
 
-// USA: func_ov003_0217f248
-extern "C" ARM void func_ov003_0217f248(struct Struct_ov003_0217f248* arg0) {
-    if (arg0->unknown_c_) {
-        func_ov003_0216d53c(arg0->unknown_c_);
+// USA: CopyInnReceptionTaskToVRAM_ov003_0217f248
+extern "C" ARM void CopyInnReceptionTaskToVRAM_ov003_0217f248(struct Struct_ov003_0217f248* task) {
+    if (task->pReception_c_) {
+        CopyInnReceptionToVRAM_ov003_0216d53c(task->pReception_c_);
     }
 }
