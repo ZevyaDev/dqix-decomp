@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
 extern "C" void* func_ov016_0218f4f0(unsigned int arg0);
-extern "C" int func_ov016_0218f508(void* arg0, void* arg1);
+extern "C" int InitMovieFileReader_ov016_0218f508(void* reader, void* machine);
 extern "C" void* func_ov016_0218e7a4(unsigned int arg0);
-extern "C" void* func_ov016_0218e7bc(void* arg0);
-extern "C" int func_ov016_0218e528(int arg0, int arg1, int arg2);
-extern "C" void func_ov016_0218e7ec(void* arg0);
+extern "C" void* InitMovieDecoder_ov016_0218e7bc(void* decoder);
+extern "C" int OpenMovieDecoder_ov016_0218e528(int decoder, int reader, int pictureBufferCount);
+extern "C" void DestroyMovieDecoder_ov016_0218e7ec(void* decoder);
 extern "C" void func_ov016_0218e7b0(void* arg0);
 
 extern int data_ov016_0219d07c;
-extern int data_ov016_0219d0a0;
+extern int gMovieFileReaderVtable_ov016_0219d0a0;
 
 struct Struct_ov016_0218e558 {
     virtual void inline_ov016_0218e558();
@@ -25,14 +25,14 @@ extern "C" ARM int func_ov016_0218e558(void* arg0, int arg1) {
         *(void**)var0 = &data_ov016_0219d07c;
         var0->unknown_4_ = 0;
         var0->unknown_8_ = 0;
-        *(void**)var0 = &data_ov016_0219d0a0;
+        *(void**)var0 = &gMovieFileReaderVtable_ov016_0219d0a0;
     }
 
     if (var0 == 0) {
         return 0;
     }
 
-    int var1 = func_ov016_0218f508(var0, arg0);
+    int var1 = InitMovieFileReader_ov016_0218f508(var0, arg0);
     if (var1 == 0) {
         if (var0 != 0) {
             var0->inline_ov016_0218e558_2();
@@ -48,13 +48,13 @@ extern "C" ARM int func_ov016_0218e558(void* arg0, int arg1) {
 #endif
     );
     if (var2 != 0) {
-        var2 = func_ov016_0218e7bc(var2);
+        var2 = InitMovieDecoder_ov016_0218e7bc(var2);
     }
-    var1 = func_ov016_0218e528((int)var2, (int)var0, arg1);
+    var1 = OpenMovieDecoder_ov016_0218e528((int)var2, (int)var0, arg1);
     switch (var1) {
     case 0:
         if (var2 != 0) {
-            func_ov016_0218e7ec(var2);
+            DestroyMovieDecoder_ov016_0218e7ec(var2);
             func_ov016_0218e7b0(var2);
         }
         return 0;

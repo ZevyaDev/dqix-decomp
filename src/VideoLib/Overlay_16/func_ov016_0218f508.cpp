@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-// USA: func_ov016_0218f508
-extern "C" ARM int func_ov016_0218f508(void* arg0, void* arg1) {
-	char* var0 = (char*)arg0;
-	char* var1 = (char*)arg1;
-	*(void**)(var0 + 0xc) = var1;
-	*(int*)(var0 + 0x4) = *(int*)(var1 + 0x28) - *(int*)(var1 + 0x24);
-	char* var2 = *(char**)(var0 + 0xc);
-	*(int*)(var0 + 0x8) = *(int*)(var2 + 0x2c) - *(int*)(var2 + 0x24);
-	*(char*)(var0 + 0x10) = 0;
+// USA: InitMovieFileReader_ov016_0218f508
+extern "C" ARM int InitMovieFileReader_ov016_0218f508(void* reader, void* machine) {
+	char* readerBytes = (char*)reader;
+	char* machineBytes = (char*)machine;
+	*(void**)(readerBytes + 0xc) = machineBytes;
+	*(int*)(readerBytes + 0x4) = *(int*)(machineBytes + 0x28) - *(int*)(machineBytes + 0x24);
+	char* readerMachineBytes = *(char**)(readerBytes + 0xc);
+	*(int*)(readerBytes + 0x8) = *(int*)(readerMachineBytes + 0x2c) - *(int*)(readerMachineBytes + 0x24);
+	*(char*)(readerBytes + 0x10) = 0;
 	return 1;
 }
