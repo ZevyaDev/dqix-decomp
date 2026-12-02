@@ -44,8 +44,8 @@ extern "C" void func_02020e58(void* arg0, int arg1);
 extern "C" void func_02020cb8(void* arg0, int* arg1);
 extern "C" void func_02020e58(void* arg0, int* arg1);
 #endif
-extern "C" void func_02026428(void* arg0, const char* arg1);
-extern "C" void func_02026470(void* arg0, int arg1);
+extern "C" void SetSubScreenMapName_02026428(void* display, const char* mapName);
+extern "C" void SetSubScreenMapLevel_02026470(void* display, int level);
 struct Sprite_02043368_2;
 struct PacEntry_02020aec;
 extern "C" void* GetSpriteTextManager_0203bd14();
@@ -183,8 +183,8 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
         arg0->unknown_bec_ = 0;
         arg0->unknown_bee_ = 0;
 #endif
-        func_02026428(arg0, var9->activeMapNameNoLevel);
-        func_02026470(arg0, var9->activeMapLevel);
+        SetSubScreenMapName_02026428(arg0, var9->activeMapNameNoLevel);
+        SetSubScreenMapLevel_02026470(arg0, var9->activeMapLevel);
         strcpy((char*)arg0->unknown_a55_, var9->activeMapNameNoLevel);
         arg0->unknown_a95_ = var9->activeMapLevel;
         var1 = 0;

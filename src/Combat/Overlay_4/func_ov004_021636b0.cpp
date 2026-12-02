@@ -39,18 +39,18 @@ extern "C" void* __clear(void* arg0, int arg1);
 
 extern "C" unsigned int func_ov023_021f6f10(void* arg0);
 extern "C" int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov004_021549e4_2* grid);
-extern "C" void func_02026428(void* arg0, const char* arg1);
-extern "C" void func_02026470(void* arg0, int arg1);
-extern "C" void func_020264e4(char* arg0, char* arg1);
-extern "C" void func_02026528(char* arg0, char* arg1);
-extern "C" void func_0202656c(struct Struct_0202656c* arg0, int arg1);
+extern "C" void SetSubScreenMapName_02026428(void* display, const char* mapName);
+extern "C" void SetSubScreenMapLevel_02026470(void* display, int level);
+extern "C" void SetTreasureMapInfoDiscoveredBy_020264e4(char* display, char* discoveredBy);
+extern "C" void SetTreasureMapInfoClearedBy_02026528(char* display, char* clearedBy);
+extern "C" void SetTreasureMapInfoMinTurns_0202656c(struct Struct_0202656c* display, int minTurns);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void func_020265a8(char* arg0, int arg1, const char* arg2, int arg3);
+extern "C" void SetTreasureMapInfoTreasure_020265a8(char* display, int row, const char* treasureName, int dropRate);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 extern "C" void* FindNounInTable_020e5294(void* nounTable, int nounId);
-extern "C" void func_020263c8(unsigned char* arg0, int arg1);
-extern "C" void func_02026418(unsigned char* arg0, unsigned char arg1);
+extern "C" void SetTreasureMapInfoRedrawPending_020263c8(unsigned char* display, int isPending);
+extern "C" void SetTreasureMapInfoVisible_02026418(unsigned char* display, unsigned char isVisible);
 extern "C" void func_020dc3d4(void);
 
 #if defined(jpn)
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
     var7 = (unsigned char*)var8->unknown_ptr_36d0;
     strcpy(var2 + 0x26, arg1);
     func_020dc3d4();
-    func_02026418(var7, 1);
+    SetTreasureMapInfoVisible_02026418(var7, 1);
     *(int*)(var7 + 0x14) = 1;
 
     void* var9 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xa);
@@ -91,30 +91,30 @@ extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
 
 #if defined(jpn)
     if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].mapType_ == 1) {
-        func_02026428(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->inline_ov004_021636b0(var10)->nameNoLevel_);
-        func_02026470(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].regular_.level_);
+        SetSubScreenMapName_02026428(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->inline_ov004_021636b0(var10)->nameNoLevel_);
+        SetSubScreenMapLevel_02026470(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].regular_.level_);
     } else if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].mapType_ == 2) {
-        func_02026428(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->inline_ov004_021636b0_2(var10)->mapNameNoLevel_);
-        func_02026470(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].legacy_.level_);
+        SetSubScreenMapName_02026428(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->inline_ov004_021636b0_2(var10)->mapNameNoLevel_);
+        SetSubScreenMapLevel_02026470(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].legacy_.level_);
     }
-    func_020264e4((char*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].discoveredBy_);
-    func_02026528((char*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].clearedBy_);
+    SetTreasureMapInfoDiscoveredBy_020264e4((char*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].discoveredBy_);
+    SetTreasureMapInfoClearedBy_02026528((char*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].clearedBy_);
     if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].mapType_ == 2) {
-        func_0202656c((struct Struct_0202656c*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].legacy_.minTurns_);
+        SetTreasureMapInfoMinTurns_0202656c((struct Struct_0202656c*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].legacy_.minTurns_);
     }
 
 #else
     if (var3->mapType_ == 1) {
-        func_02026428(var7, var3->regular_.nameNoLevel_);
-        func_02026470(var7, var3->regular_.level_);
+        SetSubScreenMapName_02026428(var7, var3->regular_.nameNoLevel_);
+        SetSubScreenMapLevel_02026470(var7, var3->regular_.level_);
     } else if (var3->mapType_ == 2) {
-        func_02026428(var7, var3->legacy_.mapNameNoLevel_);
-        func_02026470(var7, var3->legacy_.level_);
+        SetSubScreenMapName_02026428(var7, var3->legacy_.mapNameNoLevel_);
+        SetSubScreenMapLevel_02026470(var7, var3->legacy_.level_);
     }
-    func_020264e4((char*)var7, var3->discoveredBy_);
-    func_02026528((char*)var7, var3->clearedBy_);
+    SetTreasureMapInfoDiscoveredBy_020264e4((char*)var7, var3->discoveredBy_);
+    SetTreasureMapInfoClearedBy_02026528((char*)var7, var3->clearedBy_);
     if (var3->mapType_ == 2) {
-        func_0202656c((struct Struct_0202656c*)var7, var3->legacy_.minTurns_);
+        SetTreasureMapInfoMinTurns_0202656c((struct Struct_0202656c*)var7, var3->legacy_.minTurns_);
     }
 
 #endif
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
     for (int var12 = 0; var12 < 3; var12++) {
         __clear(var1, sizeof(var1));
         if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].discoveredTreasures_[var12] == 0) {
-            func_020265a8((char*)var7, (unsigned char)var12, NULL, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureDropRates_[var12]);
+            SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var12, NULL, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureDropRates_[var12]);
             continue;
         }
         if (!func_ov004_0216ff54(gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureItemIDs_[var12], var1)) {
@@ -138,7 +138,7 @@ extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
             }
         }
         unsigned char var14 = gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureDropRates_[var12];
-        func_020265a8((char*)var7, (unsigned char)var12, var1, var14);
+        SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var12, var1, var14);
     }
 #else
     memset(gTreasureMapScreen_ov004_02171010.unknown_4_, 0, 0x333);
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
         __clear(var1, 0x80);
         int var16 = GetMessageWindow_020421a0();
         if (var3->discoveredTreasures_[var15] == 0) {
-            func_020265a8((char*)var7, (unsigned char)var15, NULL, var3->treasureDropRates_[var15]);
+            SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var15, NULL, var3->treasureDropRates_[var15]);
             continue;
         }
 
@@ -167,9 +167,9 @@ extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
             CopyCapitalizedText_0206819c(*var20, var1, 0);
             func_02046608(var16, 0, var1, var5, 0x60, 0, 0);
         }
-        func_020265a8((char*)var7, (unsigned char)var15, var5, var3->treasureDropRates_[var15]);
+        SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var15, var5, var3->treasureDropRates_[var15]);
     }
 
 #endif
-    func_020263c8(var7, 1);
+    SetTreasureMapInfoRedrawPending_020263c8(var7, 1);
 }

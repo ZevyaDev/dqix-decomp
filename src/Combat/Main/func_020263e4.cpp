@@ -7,17 +7,17 @@ struct Struct_020263e4 {
 #else
     char unknown1_0_[0x76c];
 #endif
-    SafeAllocator* unknown_76c_;
-    void* unknown_770_;
-    int unknown_774_;
+    SafeAllocator* pAllocator_76c_;
+    void* pBaseCharacterData_770_;
+    int characterDataSize_774_;
 };
 
-// USA: func_020263e4
-extern "C" ARM void func_020263e4(struct Struct_020263e4* arg0) {
-    if (arg0->unknown_76c_ != NULL && arg0->unknown_770_ != NULL) {
-        arg0->unknown_76c_->Free(arg0->unknown_770_);
+// USA: FreeTreasureMapInfoCharacterData_020263e4
+extern "C" ARM void FreeTreasureMapInfoCharacterData_020263e4(struct Struct_020263e4* display) {
+    if (display->pAllocator_76c_ != NULL && display->pBaseCharacterData_770_ != NULL) {
+        display->pAllocator_76c_->Free(display->pBaseCharacterData_770_);
     }
-    arg0->unknown_76c_ = NULL;
-    arg0->unknown_770_ = NULL;
-    arg0->unknown_774_ = 0;
+    display->pAllocator_76c_ = NULL;
+    display->pBaseCharacterData_770_ = NULL;
+    display->characterDataSize_774_ = 0;
 }
