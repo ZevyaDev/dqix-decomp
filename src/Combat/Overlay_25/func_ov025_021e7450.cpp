@@ -8,7 +8,7 @@ enum { Enum_ov025_021e7450_12 = 0xc };
 
 struct Struct_ov025_021e7450 {
     char unknown_0_[0x26];
-    unsigned short unknown_26_;
+    unsigned short displayFlags_26_;
 };
 
 struct Struct_ov025_021e7450_2 {
@@ -20,12 +20,12 @@ struct Struct_ov025_021e7450_2 {
 
 struct Struct_ov025_021ef988_28 {
     char unknown_0_[Enum_ov025_021e7450_12];
-    struct Struct_ov025_021e7450_2* unknown_c_;
+    struct Struct_ov025_021e7450_2* pBACTState_c_;
 };
 extern struct Struct_ov025_021ef988_28 data_ov025_021ef988;
 
-// USA: func_ov025_021e7450
-extern "C" ARM int func_ov025_021e7450(void* arg0) {
-    data_ov025_021ef988.unknown_c_->inline_ov025_021e7450()->unknown_26_ = *(unsigned short*)((char*)arg0 + 8);
+// USA: RunBACTSetResultDisplayFlagsCommand_ov025_021e7450
+extern "C" ARM int RunBACTSetResultDisplayFlagsCommand_ov025_021e7450(void* command) {
+    data_ov025_021ef988.pBACTState_c_->inline_ov025_021e7450()->displayFlags_26_ = *(unsigned short*)((char*)command + 8);
     return 1;
 }

@@ -21,7 +21,7 @@ extern "C" void* GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" void func_ov025_021ed124(unsigned char* arg0);
-extern "C" void func_ov025_021ebab4(char* arg0);
+extern "C" void ClearResultDisplays_ov025_021ebab4(char* resultDisplays);
 extern "C" void func_ov025_021ed31c(char*, int);
 extern "C" void func_ov025_021ed324(void* arg0, const char* arg1);
 extern "C" void func_ov025_021ed314(char*, int);
@@ -234,7 +234,7 @@ extern "C" ARM void func_ov025_021e8d20(char* arg0, char* arg1) {
     data_ov025_021ef9a8[4] = 0;
     data_ov025_021ef9a8[5] = 0;
     func_ov025_021ed124((unsigned char*)(arg0 + 0x5e8));
-    func_ov025_021ebab4(arg0 + 0x22c);
+    ClearResultDisplays_ov025_021ebab4(arg0 + 0x22c);
     *(char**)(arg0 + 0x538) = arg0 + 0x5e8;
     *(int*)(arg0 + 0x540) = 0;
     *(int*)(arg0 + 0x544) = 0;

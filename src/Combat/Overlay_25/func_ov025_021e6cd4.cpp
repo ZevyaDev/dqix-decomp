@@ -8,7 +8,7 @@ enum { Enum_ov025_021e6cd4_12 = 0xc };
 
 struct Struct_ov025_021e6cd4 {
     char unknown_0_[0x24];
-    unsigned short unknown_24_;
+    unsigned short isCameraFocusedOnCombatant_24_;
 };
 
 struct Struct_ov025_021e6cd4_2 {
@@ -20,12 +20,12 @@ struct Struct_ov025_021e6cd4_2 {
 
 struct Struct_ov025_021ef988_25 {
     char unknown_0_[Enum_ov025_021e6cd4_12];
-    struct Struct_ov025_021e6cd4_2* unknown_c_;
+    struct Struct_ov025_021e6cd4_2* pBACTState_c_;
 };
 extern struct Struct_ov025_021ef988_25 data_ov025_021ef988;
 
-// USA: func_ov025_021e6cd4
-extern "C" ARM int func_ov025_021e6cd4(void* arg0) {
-    data_ov025_021ef988.unknown_c_->inline_ov025_021e6cd4()->unknown_24_ = (unsigned short)*(unsigned int*)((char*)arg0 + 8);
+// USA: RunBACTSetResultCameraFocusCommand_ov025_021e6cd4
+extern "C" ARM int RunBACTSetResultCameraFocusCommand_ov025_021e6cd4(void* command) {
+    data_ov025_021ef988.pBACTState_c_->inline_ov025_021e6cd4()->isCameraFocusedOnCombatant_24_ = (unsigned short)*(unsigned int*)((char*)command + 8);
     return 1;
 }
