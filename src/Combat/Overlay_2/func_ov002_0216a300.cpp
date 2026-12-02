@@ -29,7 +29,7 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_02160fb4(char *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 *windowManager, int isVisible, int windowId);
-extern "C" char *func_020e1b24(void *arg0);
+extern "C" char *GetCanvasWindowLayout_020e1b24(void *canvasWindow);
 extern "C" void OpenYesNoWindow_020e280c(struct YesNoWindow_020e280c *yesNoWindow, void *objVRAMEnd);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" char *GetFollowCamera_020100f8(char *gameState);
@@ -125,7 +125,7 @@ extern "C" ARM void func_ov002_0216a300(char *arg0) {
         func_ov002_02160fb4(arg0);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 5, 0);
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8 *) LST(arg0), 0, K(0x25, 0x28));
-        char *var2 = func_020e1b24(*(void **) (*(char **) arg0 + 0x10));
+        char *var2 = GetCanvasWindowLayout_020e1b24(*(void **) (*(char **) arg0 + 0x10));
         if (((struct Struct_ov002_0216a300 *) var2)->unknown_3f_0_) {
             OpenYesNoWindow_020e280c(*(struct YesNoWindow_020e280c **) (arg0 + 4), *(void **) (var2 + 0x30));
         } else {
