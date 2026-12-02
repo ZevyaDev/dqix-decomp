@@ -25,7 +25,7 @@ extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* win
 
 extern "C" void OpenSkillPointAllocationChoiceList_ov013_02185990(void* allocationWindows);
 extern "C" void SetSkillPointAllocationWindowCursorMark_ov013_02186c64(void* allocationWindows, int windowId, int hasCursorMark);
-extern "C" void func_ov013_02185cc0(void* arg0);
+extern "C" void OpenSkillPointAllocationStatusWindow_ov013_02185cc0(void* allocationWindows);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
@@ -104,5 +104,5 @@ caseInvalidate:
     func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
     allocationWindowsBytes[R(0x5c5,0x639)] = 0;
     SetSkillPointAllocationWindowCursorMark_ov013_02186c64(allocationWindows, 0, 0);
-    func_ov013_02185cc0(allocationWindows);
+    OpenSkillPointAllocationStatusWindow_ov013_02185cc0(allocationWindows);
 }

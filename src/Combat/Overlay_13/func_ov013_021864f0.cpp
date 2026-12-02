@@ -12,7 +12,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void ResetMessageWindow_02043204(char* window);
 
 extern "C" void SetSkillPointAllocationWindowCursorMark_ov013_02186c64(void* allocationWindows, int windowId, int hasCursorMark);
-extern "C" void func_ov013_02185cc0(void* arg0);
+extern "C" void OpenSkillPointAllocationStatusWindow_ov013_02185cc0(void* allocationWindows);
 
 // USA: func_ov013_021864f0
 extern "C" ARM void func_ov013_021864f0(void* arg0) {
@@ -33,5 +33,5 @@ extern "C" ARM void func_ov013_021864f0(void* arg0) {
     ResetMessageWindow_02043204((char*)var2);
     var0[LOW_REGION(0x5c5, 0x639)] = 0;
     SetSkillPointAllocationWindowCursorMark_ov013_02186c64(arg0, 0, 0);
-    func_ov013_02185cc0(arg0);
+    OpenSkillPointAllocationStatusWindow_ov013_02185cc0(arg0);
 }

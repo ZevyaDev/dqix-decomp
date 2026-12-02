@@ -170,7 +170,7 @@ void StartMessage_0204500c(Struct_ov023_021f1234_4*,const char*,int);
 int IsMessageDismissed_ov023_021f4fc8();
 void InitSkillEntriesPanel_ov013_02186eec(Struct_ov023_021f1234* panel, int engine);
 void SetSkillPointAllocationMember_ov013_02184b4c(Struct_ov023_021f1234_5* allocationWindows, void* member);
-int func_ov013_021870f0(Struct_ov023_021f1234* arg0);
+int LoadSkillEntriesPanel_ov013_021870f0(Struct_ov023_021f1234* panel);
 unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void* allocationWindows, int ticks);
 void SetSkillEntriesPanelSkill_ov013_0218782c(Struct_ov023_021f1234* panel, int memberIndex, int skillRow);
 void DestroySkillEntriesPanel_ov013_02186fa0(Struct_ov023_021f1234* panel);
@@ -282,7 +282,7 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
         }
         else if (var1->unknown_0_ == 2)
         {
-            if (func_ov013_021870f0(arg0->unknown_5578_))
+            if (LoadSkillEntriesPanel_ov013_021870f0(arg0->unknown_5578_))
                 var1->unknown_0_++;
         }
         else if (var1->unknown_0_ == 3)

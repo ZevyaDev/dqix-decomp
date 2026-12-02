@@ -39,7 +39,7 @@ extern "C" void SuspendMapDisplay_020dc2bc(void);
 extern "C" void ClearSkillTable_0209a338(Struct_ov002_02168d54_2* table);
 extern "C" void BuildSkillTable_0209a470(Struct_ov002_02168d54_3* table, SafeAllocator* allocator, Struct_ov002_02168d54_4* scriptData, int scriptSize);
 int IsSubBrightnessTransitionActive(GameResources* resources);
-extern "C" int func_ov013_021870f0(char* arg0);
+extern "C" int LoadSkillEntriesPanel_ov013_021870f0(char* panel);
 extern "C" void InitSkillPointAllocationWindows_ov013_02184360(char* allocationWindows, int battleUI);
 extern "C" void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(char* allocationWindows, SafeAllocator* allocator);
 extern "C" int GetMemberListEntry_ov002_021574d4(void* menu, int listIndex);
@@ -118,7 +118,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 2) {
-        if (func_ov013_021870f0(arg0 + REGION_VALUE(0x1bc8, 0x1d04))) {
+        if (LoadSkillEntriesPanel_ov013_021870f0(arg0 + REGION_VALUE(0x1bc8, 0x1d04))) {
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 3) {

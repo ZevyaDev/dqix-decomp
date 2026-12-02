@@ -16,7 +16,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);
 extern "C" void OpenSkillPointAllocationWindow_ov013_02185310(unsigned char* allocationWindows);
-extern "C" void func_ov013_02185cc0(void* arg0);
+extern "C" void OpenSkillPointAllocationStatusWindow_ov013_02185cc0(void* allocationWindows);
 struct BGLayer_0204b12c;
 struct BGLayer_02020cb8_5;
 struct PacEntry_02020cb8_4;
@@ -134,7 +134,7 @@ extern "C" ARM void LoadSkillPointAllocationWindows_ov013_02184d80(Struct_ov013_
             EnableTouchMenuCursor_0205cef8(&allocationWindows->windowManager_38_);
             EnableKeyMenuCursor_0205cf04(&allocationWindows->windowManager_38_);
             OpenSkillPointAllocationWindow_ov013_02185310((unsigned char*)allocationWindows);
-            func_ov013_02185cc0(allocationWindows);
+            OpenSkillPointAllocationStatusWindow_ov013_02185cc0(allocationWindows);
             allocationWindows->step_63e_ = 0;
             allocationWindows->state_63c_ = 1;
         }
@@ -258,7 +258,7 @@ extern "C" ARM void LoadSkillPointAllocationWindows_ov013_02184d80(Struct_ov013_
             EnableTouchMenuCursor_0205cef8(&allocationWindows->windowManager_38_);
             EnableKeyMenuCursor_0205cf04(&allocationWindows->windowManager_38_);
             OpenSkillPointAllocationWindow_ov013_02185310((unsigned char*)allocationWindows);
-            func_ov013_02185cc0(allocationWindows);
+            OpenSkillPointAllocationStatusWindow_ov013_02185cc0(allocationWindows);
             allocationWindows->step_63e_ = 0;
             allocationWindows->state_63c_ = 1;
         }

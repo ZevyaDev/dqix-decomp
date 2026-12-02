@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov013_02186160 func_ov013_02187178
 #define func_ov013_0218678c func_ov013_02187ab8
 #define func_ov013_0218683c func_ov013_02187b68
 #else
@@ -41,7 +40,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" void RefreshSkillPointAllocationWindowText_ov013_02186bd4(void* allocationWindows);
 extern "C" void LoadSkillPointAllocationWindows_ov013_02184d80(void* allocationWindows);
-extern "C" void func_ov013_02186160(void* arg0);
+extern "C" void UpdateSkillPointAllocationRows_ov013_02186160(void* allocationWindows);
 extern "C" void func_ov013_0218678c(void* arg0);
 extern "C" void func_ov013_021864f0(void* arg0);
 extern "C" void func_ov013_0218683c(void* arg0);
@@ -116,7 +115,7 @@ extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(vo
             LoadSkillPointAllocationWindows_ov013_02184d80(allocationWindows);
             break;
         case 1:
-            func_ov013_02186160(allocationWindows);
+            UpdateSkillPointAllocationRows_ov013_02186160(allocationWindows);
             break;
         case 2:
             if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) func_ov013_0218678c(allocationWindows);

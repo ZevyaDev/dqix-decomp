@@ -18,7 +18,7 @@ struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 
 extern "C" void SetSkillPointAllocationWindowCursorMark_ov013_02186c64(void* allocationWindows, int windowId, int hasCursorMark);
-extern "C" void func_ov013_02185cc0(void* arg0);
+extern "C" void OpenSkillPointAllocationStatusWindow_ov013_02185cc0(void* allocationWindows);
 
 struct Struct_ov013_021846a0_2 {
 #if defined(jpn)
@@ -59,12 +59,12 @@ struct Struct_ov013_021846a0_2 {
     char unknown_6a1_[8];
     unsigned char skills_6a9_[5];
     char unknown_6ae_[0xe];
-    unsigned char unknown_6bc_;
+    unsigned char cursorSpriteFlags_6bc_;
 };
 
 // USA: func_ov013_0218678c
 extern "C" ARM void func_ov013_0218678c(Struct_ov013_021846a0_2* arg0) {
-    arg0->unknown_6bc_ &= ~1;
+    arg0->cursorSpriteFlags_6bc_ &= ~1;
     arg0->unknown_638_[2] = 0;
 
     if (arg0->unknown_63d_ != arg0->unknown_63c_) return;
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov013_0218678c(Struct_ov013_021846a0_2* arg0) {
     SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)arg0->unknown_38_, 2);
     CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_38_, 0);
     arg0->unknown_638_[1] = 0;
-    arg0->unknown_6bc_ &= ~1;
+    arg0->cursorSpriteFlags_6bc_ &= ~1;
     SetSkillPointAllocationWindowCursorMark_ov013_02186c64(arg0, 0, 0);
-    func_ov013_02185cc0(arg0);
+    OpenSkillPointAllocationStatusWindow_ov013_02185cc0(arg0);
 }

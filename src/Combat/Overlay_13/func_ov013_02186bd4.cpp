@@ -51,7 +51,7 @@ struct Struct_ov013_021846a0_2 {
     char unknown_6a1_[8];
     unsigned char skills_6a9_[5];
     char unknown_6ae_[0xe];
-    unsigned char unknown_6bc_;
+    unsigned char cursorSpriteFlags_6bc_;
 };
 
 // USA: RefreshSkillPointAllocationWindowText_ov013_02186bd4
