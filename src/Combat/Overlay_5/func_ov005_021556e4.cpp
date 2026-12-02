@@ -28,7 +28,7 @@ extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" int GetItemGraphicNumber_020de234(ItemData_02015ef4_4* item, int gender);
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c* sprite, int x, int y, int z);
-extern "C" void func_ov005_02155d38(Struct_ov005_021556e4_2* arg0);
+extern "C" void ReleaseEquipMenuCellSprite_ov005_02155d38(Struct_ov005_021556e4_2* cell);
 
 struct Struct_ov005_02153ba4 {
     short itemId_0_;
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
     } else if (arg0->unknown_3dcc_ & 0x20) {
         if (arg0->unknown_3da9_ == 0) {
             for (int var10 = 0; var10 < 8; var10++) {
-                func_ov005_02155d38((Struct_ov005_021556e4_2*)&arg0->unknown_2d90_[var10]);
+                ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)&arg0->unknown_2d90_[var10]);
                 arg0->unknown_2d90_[var10].unknown_14_ = -1;
             }
             arg0->unknown_3dae_ = 0;
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
             for (int var19 = 8; var19 < 24; var19++) {
                 Struct_ov005_02153ba4* var20 = &arg0->unknown_2d90_[var19];
                 if (var20->unknown_3_ == 0) {
-                    func_ov005_02155d38((Struct_ov005_021556e4_2*)var20);
+                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var20);
                     var20->unknown_14_ = -1;
                 }
             }

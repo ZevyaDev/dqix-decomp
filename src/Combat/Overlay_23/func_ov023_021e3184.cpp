@@ -11,7 +11,7 @@ struct Struct_ov023_021e3134 {
     signed char unknown_4e6_;
 };
 
-extern "C" void func_ov005_02155108(void* arg0);
+extern "C" void CopyEquipMenuToVRAM_ov005_02155108(void* equipMenuUI);
 
 // USA: func_ov023_021e3184
 extern "C" ARM void func_ov023_021e3184(Struct_ov023_021e3134* arg0) {
@@ -19,5 +19,5 @@ extern "C" ARM void func_ov023_021e3184(Struct_ov023_021e3134* arg0) {
     if (arg0->unknown_4e6_ == -1) return;
     Struct_ov005_02153954* var0 = arg0->unknown_0_;
     if (var0 == NULL) return;
-    func_ov005_02155108(var0);
+    CopyEquipMenuToVRAM_ov005_02155108(var0);
 }

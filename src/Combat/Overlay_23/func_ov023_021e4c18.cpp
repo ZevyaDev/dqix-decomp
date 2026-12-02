@@ -10,7 +10,7 @@ extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberI
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern "C" void func_ov005_021551d4(void* arg0);
+extern "C" void ReloadEquipMenuEquippedItems_ov005_021551d4(void* equipMenuUI);
 extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char* equipMenuUI, int memberIndex, int isRestart);
 typedef void (*Type_ov023_021e4c18)(char*, int, int);
 
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov023_021e4c18(struct Struct_ov023_021e4c18* arg0) {
         if (arg0->unknown_4e5_ != 3) return;
         if (arg0->unknown_0_ == 0) return;
 
-        func_ov005_021551d4(arg0->unknown_0_);
+        ReloadEquipMenuEquippedItems_ov005_021551d4(arg0->unknown_0_);
         *(int*)((char*)arg0->unknown_0_ + Enum_ov023_021e4c18_15820) |= 0x200;
         ((Type_ov023_021e4c18)(void*)&ShowSelectedEquipItemInfo_ov005_021551fc)((char*)arg0->unknown_0_, arg0->unknown_4fc_, 1);
     }
