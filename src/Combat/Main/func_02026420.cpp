@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02026420
-extern "C" ARM void func_02026420(unsigned char* arg0, unsigned char arg1) {
+// USA: SetTreasureMapInfoTextShown_02026420
+extern "C" ARM void SetTreasureMapInfoTextShown_02026420(unsigned char* display, unsigned char isShown) {
 #if defined(jpn)
-    arg0[0x6b9] = arg1;
+    display[0x6b9] = isShown;
 #else
-    arg0[0x765] = arg1;
+    display[0x765] = isShown;
 #endif
 }
