@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov013_021846a0 func_ov013_021856dc
-#define func_ov013_02184d80 func_ov013_02185db4
 #define func_ov013_02186160 func_ov013_02187178
 #define func_ov013_0218678c func_ov013_02187ab8
 #define func_ov013_0218683c func_ov013_02187b68
@@ -41,14 +39,14 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*
 
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern "C" void func_ov013_02186bd4(void* arg0);
-extern "C" void func_ov013_02184d80(void* arg0);
+extern "C" void RefreshSkillPointAllocationWindowText_ov013_02186bd4(void* allocationWindows);
+extern "C" void LoadSkillPointAllocationWindows_ov013_02184d80(void* allocationWindows);
 extern "C" void func_ov013_02186160(void* arg0);
 extern "C" void func_ov013_0218678c(void* arg0);
 extern "C" void func_ov013_021864f0(void* arg0);
 extern "C" void func_ov013_0218683c(void* arg0);
-extern "C" void func_ov013_02186590(void* arg0);
-extern "C" void func_ov013_021846a0(void* arg0);
+extern "C" void UpdateSkillPointAllocationChoice_ov013_02186590(void* allocationWindows);
+extern "C" void DestroySkillPointAllocationWindows_ov013_021846a0(void* allocationWindows);
 
 // USA: UpdateSkillPointAllocationWindows_ov013_021847c4
 extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void* allocationWindows, int ticks) {
@@ -96,7 +94,7 @@ extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(vo
             var3 = *(int*)(allocationWindowsBytes + R(0x5e4,0x65c));
             SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(allocationWindowsBytes + R(0x38,0x3c)), var3);
             SetMenuCursorIndex_0205bb04(allocationWindowsBytes + R(0x88,0x8c), var3);
-            func_ov013_02186bd4(allocationWindows);
+            RefreshSkillPointAllocationWindowText_ov013_02186bd4(allocationWindows);
         }
         if (allocationWindowsBytes[R(0x5c8,0x63c)] == 3 && allocationWindowsBytes[R(0x5cc,0x640)] != 0) {
             allocationWindowsBytes[R(0xe5,0xe9)] = 3;
@@ -115,7 +113,7 @@ extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(vo
 
     switch (allocationWindowsBytes[R(0x5c8,0x63c)]) {
         case 0:
-            func_ov013_02184d80(allocationWindows);
+            LoadSkillPointAllocationWindows_ov013_02184d80(allocationWindows);
             break;
         case 1:
             func_ov013_02186160(allocationWindows);
@@ -127,10 +125,10 @@ extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(vo
         case 3:
         case 4:
             if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) func_ov013_0218683c(allocationWindows);
-            else func_ov013_02186590(allocationWindows);
+            else UpdateSkillPointAllocationChoice_ov013_02186590(allocationWindows);
             break;
         case 5:
-            func_ov013_021846a0(allocationWindows);
+            DestroySkillPointAllocationWindows_ov013_021846a0(allocationWindows);
             break;
     }
 

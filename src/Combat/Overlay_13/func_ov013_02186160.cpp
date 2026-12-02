@@ -15,7 +15,7 @@ struct Struct_ov013_021846a0_2 {
     unsigned char unknown_38_[0xbc];
     char unknown_f4_[0x620 - 0xf4];
 #endif
-    char unknown_620_[0x18];
+    char stringList_620_[0x18];
     unsigned char unknown_638_[4];
     unsigned char unknown_63c_;
     unsigned char unknown_63d_;
@@ -42,7 +42,7 @@ struct Struct_ov013_021846a0_2 {
     int unknown_688_[5];
     unsigned char unknown_69c_[5];
     char unknown_6a1_[8];
-    unsigned char unknown_6a9_[5];
+    unsigned char skills_6a9_[5];
     char unknown_6ae_[0xe];
     unsigned char unknown_6bc_;
 #if defined(jpn)
@@ -67,8 +67,8 @@ extern "C" void func_ov013_02185774(void* arg0);
 extern "C" void func_ov013_02185828(unsigned char* arg0);
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
-extern "C" void func_ov013_02186c64(void* arg0, int arg1, int arg2);
-extern "C" void func_ov013_02186bd4(void* arg0);
+extern "C" void SetSkillPointAllocationWindowCursorMark_ov013_02186c64(void* allocationWindows, int windowId, int hasCursorMark);
+extern "C" void RefreshSkillPointAllocationWindowText_ov013_02186bd4(void* allocationWindows);
 
 #if defined(jpn)
 inline void Struct_ov013_021846a0_2::inline_ov013_02186160() {
@@ -215,9 +215,9 @@ extern "C" ARM void func_ov013_02186160(Struct_ov013_021846a0_2* arg0) {
         var7 += arg0->unknown_688_[var8];
     arg0->unknown_66c_ = arg0->unknown_668_ - var7;
     if (var3)
-        func_ov013_02186c64(arg0, 0, 1);
+        SetSkillPointAllocationWindowCursorMark_ov013_02186c64(arg0, 0, 1);
     else if (var2)
-        func_ov013_02186bd4(arg0);
+        RefreshSkillPointAllocationWindowText_ov013_02186bd4(arg0);
 #else
 
     arg0->unknown_6bc_ |= 1;
@@ -334,9 +334,9 @@ extern "C" ARM void func_ov013_02186160(Struct_ov013_021846a0_2* arg0) {
     arg0->unknown_66c_ = arg0->unknown_668_ - var20;
 
     if (var12 != 0) {
-        func_ov013_02186c64(arg0, 0, 1);
+        SetSkillPointAllocationWindowCursorMark_ov013_02186c64(arg0, 0, 1);
     } else if (var11 != 0) {
-        func_ov013_02186bd4(arg0);
+        RefreshSkillPointAllocationWindowText_ov013_02186bd4(arg0);
     }
 #endif
 }

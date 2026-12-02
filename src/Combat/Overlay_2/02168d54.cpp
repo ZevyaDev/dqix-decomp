@@ -40,11 +40,11 @@ extern "C" void ClearSkillTable_0209a338(Struct_ov002_02168d54_2* table);
 extern "C" void BuildSkillTable_0209a470(Struct_ov002_02168d54_3* table, SafeAllocator* allocator, Struct_ov002_02168d54_4* scriptData, int scriptSize);
 int IsSubBrightnessTransitionActive(GameResources* resources);
 extern "C" int func_ov013_021870f0(char* arg0);
-extern "C" void func_ov013_02184360(char* arg0, int arg1);
-extern "C" void func_ov013_02184cf0(char* arg0, SafeAllocator* arg1);
+extern "C" void InitSkillPointAllocationWindows_ov013_02184360(char* allocationWindows, int battleUI);
+extern "C" void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(char* allocationWindows, SafeAllocator* allocator);
 extern "C" int GetMemberListEntry_ov002_021574d4(void* menu, int listIndex);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void func_ov013_02184b4c(char* arg0, GameObject* arg1);
+extern "C" void SetSkillPointAllocationMember_ov013_02184b4c(char* allocationWindows, GameObject* member);
 extern "C" void UpdateSkillPointAllocationScreen_ov002_02168354(char* menu);
 extern "C" void SetSkillEntriesPanelSkill_ov013_0218782c(char* panel, int memberIndex, int skillRow);
 extern "C" void UpdateSkillEntriesPanel_ov013_021870c0(void* panel);
@@ -127,13 +127,13 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 4) {
         if (!IsSubBrightnessTransitionActive(resources)) {
             ((SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)))->Reset();
-            func_ov013_02184360(arg0 + REGION_VALUE(0x1c20, 0x1d70), 0);
-            func_ov013_02184cf0(arg0 + REGION_VALUE(0x1c20, 0x1d70), (SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)));
+            InitSkillPointAllocationWindows_ov013_02184360(arg0 + REGION_VALUE(0x1c20, 0x1d70), 0);
+            CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(arg0 + REGION_VALUE(0x1c20, 0x1d70), (SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)));
             *(int*)(arg0 + REGION_VALUE(0x1c38, 0x1d88)) = *(int*)(arg0 + REGION_VALUE(0x19c0, 0x1a68));
             *(short*)(arg0 + REGION_VALUE(0x1c3c, 0x1d8c)) = 0;
             GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, GetMemberListEntry_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08))));
             if (member) {
-                func_ov013_02184b4c(arg0 + REGION_VALUE(0x1c20, 0x1d70), member);
+                SetSkillPointAllocationMember_ov013_02184b4c(arg0 + REGION_VALUE(0x1c20, 0x1d70), member);
             }
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }

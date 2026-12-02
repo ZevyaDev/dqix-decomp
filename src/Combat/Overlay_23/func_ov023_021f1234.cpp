@@ -159,8 +159,8 @@ extern "C" {
 void* func_0205ec34();
 void func_ov023_021f1818(void* arg0, int arg1);
 void func_ov023_021d8af8(void* arg0);
-void func_ov013_02184360(Struct_ov023_021f1234_5* arg0, void* arg1);
-void func_ov013_02184cf0(Struct_ov023_021f1234_5* arg0, SafeAllocator* arg1);
+void InitSkillPointAllocationWindows_ov013_02184360(Struct_ov023_021f1234_5* allocationWindows, void* battleUI);
+void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(Struct_ov023_021f1234_5* allocationWindows, SafeAllocator* allocator);
 #if !defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021f1234_4* window, const char* text, int arg2, int arg3);
 #endif
@@ -169,12 +169,12 @@ void StartMessage_0204500c(Struct_ov023_021f1234_4*,const char*,int);
 #endif
 int IsMessageDismissed_ov023_021f4fc8();
 void InitSkillEntriesPanel_ov013_02186eec(Struct_ov023_021f1234* panel, int engine);
-void func_ov013_02184b4c(Struct_ov023_021f1234_5* arg0, void* arg1);
+void SetSkillPointAllocationMember_ov013_02184b4c(Struct_ov023_021f1234_5* allocationWindows, void* member);
 int func_ov013_021870f0(Struct_ov023_021f1234* arg0);
 unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void* allocationWindows, int ticks);
 void SetSkillEntriesPanelSkill_ov013_0218782c(Struct_ov023_021f1234* panel, int memberIndex, int skillRow);
 void DestroySkillEntriesPanel_ov013_02186fa0(Struct_ov023_021f1234* panel);
-void func_ov013_02184c8c(Struct_ov023_021f1234_5* arg0, void* arg1);
+void ApplySkillPointAllocation_ov013_02184c8c(Struct_ov023_021f1234_5* allocationWindows, void* member);
 unsigned char func_0209a678(char* arg0, void* arg1, unsigned short* arg2);
 void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
 void func_ov017_021cc730(int arg0, int arg1, int arg2, int arg3);
@@ -210,8 +210,8 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
 #else
         arg0->unknown_5574_ = (Struct_ov023_021f1234_5*)arg0->unknown_30_.Allocate(0x6cc);
 #endif
-        func_ov013_02184360(arg0->unknown_5574_, arg0->unknown_3760_);
-        func_ov013_02184cf0(arg0->unknown_5574_, &arg0->unknown_30_);
+        InitSkillPointAllocationWindows_ov013_02184360(arg0->unknown_5574_, arg0->unknown_3760_);
+        CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(arg0->unknown_5574_, &arg0->unknown_30_);
         Struct_ov023_021f1234_5* var8 = arg0->unknown_5574_;
         var8->unknown_18_ = &arg0->unknown_3760_[0x11c];
         var8->unknown_1c_ = 0;
@@ -275,7 +275,7 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
                 GameObject* var10 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
                 if (var10 != NULL)
                 {
-                    func_ov013_02184b4c(arg0->unknown_5574_, var10);
+                    SetSkillPointAllocationMember_ov013_02184b4c(arg0->unknown_5574_, var10);
                     arg0->unknown_5578_->unknown_67_ = var10->obj3D_.unknown_4_;
                 }
             }
@@ -342,7 +342,7 @@ extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
                 GameObject* var13 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
                 if (var13 != NULL)
                 {
-                    func_ov013_02184c8c(arg0->unknown_5574_, var13);
+                    ApplySkillPointAllocation_ov013_02184c8c(arg0->unknown_5574_, var13);
                     var1->unknown_e2_ = func_0209a678(var1->unknown_e8_, var13, var1->unknown_74_);
                     CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char*)var13), 0);
                 }

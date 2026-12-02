@@ -19,7 +19,7 @@ struct StringList_020727d8;
 extern "C" unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void *allocationWindows, int ticks);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
-extern "C" void func_ov013_02184c8c(void *arg0, void *arg1);
+extern "C" void ApplySkillPointAllocation_ov013_02184c8c(void *allocationWindows, void *member);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" unsigned char func_0209a678(char *arg0, void *arg1, unsigned short *arg2);
 extern "C" void *func_0202ae18();
@@ -45,7 +45,7 @@ extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *arg0) 
             char *var2 =
                 (char *) GetPartyMemberBaseByIndex_0200ff1c(var1, GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0)));
             if (var2 != 0) {
-                func_ov013_02184c8c(arg0 + 0xc20 + 0x1000, var2);
+                ApplySkillPointAllocation_ov013_02184c8c(arg0 + 0xc20 + 0x1000, var2);
             }
             if (var2 != 0) {
                 ((SafeAllocator *) (arg0 + 0x3c8 + 0x400))->Reset();

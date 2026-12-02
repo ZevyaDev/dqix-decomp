@@ -11,7 +11,7 @@ struct Struct_ov013_021846a0_2 {
 #else
     char unknown1_0_[0x620];
 #endif
-    char unknown_620_[0x18];
+    char stringList_620_[0x18];
     unsigned char unknown_638_[4];
     unsigned char unknown_63c_;
 };
@@ -31,10 +31,10 @@ extern "C" ARM void func_ov013_02185900(Struct_ov013_021846a0_2* arg0, char* arg
 
     unsigned char var0 = arg0->unknown_63c_;
     if (var0 == 4) {
-        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(Enum_ov013_02185900_1000)));
+        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(Enum_ov013_02185900_1000)));
     } else if (var0 == 3) {
-        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(Enum_ov013_02185900_1001)));
+        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(Enum_ov013_02185900_1001)));
     } else if (var0 == 2) {
-        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(Enum_ov013_02185900_1002)));
+        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(Enum_ov013_02185900_1002)));
     }
 }

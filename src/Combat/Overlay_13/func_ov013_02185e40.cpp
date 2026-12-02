@@ -27,7 +27,7 @@ struct Struct_ov013_021846a0_2 {
 #else
     char unknown1_20_[0x620 - 0x20];
 #endif
-    char unknown_620_[0x18];
+    char stringList_620_[0x18];
 #if defined(jpn)
     char unknown_5c4_[0x62c - 0x5c4];
 #else
@@ -35,7 +35,7 @@ struct Struct_ov013_021846a0_2 {
 #endif
     const char* unknown_6a4_;
     unsigned char unknown_6a8_;
-    unsigned char unknown_6a9_[5];
+    unsigned char skills_6a9_[5];
     char unknown_6ae_[2];
     int unknown_6b0_;
     unsigned char unknown_6b4_;
@@ -96,8 +96,8 @@ extern "C" ARM void func_ov013_02185e40(Struct_ov013_021846a0_2* arg0, char* arg
     var5 = 5;
     if (var6 == 0xa) var5 = 0xd;
     int var7 = 0x31 - (int)(((float)var2 / 4.0f) * 10.0f);
-    int var8 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString((short)(var6 + 0x12c)));
-    int var9 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString((short)(arg0->unknown_6a8_ + 0xc8)));
+    int var8 = ((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString((short)(var6 + 0x12c)));
+    int var9 = ((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString((short)(arg0->unknown_6a8_ + 0xc8)));
     sprintf(arg1, data_ov013_02188d4c, var7, arg0->unknown_6a4_, var9, var3, var5, var8, var4, arg0->unknown_6b0_);
 #else
     char var10[0x200];
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov013_02185e40(Struct_ov013_021846a0_2* arg0, char* arg
     int var11 = func_020420e8((void*)arg0->unknown_6a4_, 0);
     if (arg0->unknown_6b8_ != 0) {
         int var12 = (short)(arg0->unknown_6b8_ + 0x12c);
-        int var13 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(var12));
+        int var13 = ((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(var12));
         int var14 = 5;
         if (arg0->unknown_6b8_ == 0xa) var14 = 0xd;
 
@@ -177,13 +177,13 @@ extern "C" ARM void func_ov013_02185e40(Struct_ov013_021846a0_2* arg0, char* arg
     }
 
     for (int var26 = 0; var26 < 5; var26++) {
-        int var27 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(var0++));
+        int var27 = ((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(var0++));
         AppendText_02042058(arg1, (const char*)var27);
 
         short var28 = data_ov013_02187dac[var26];
         AppendXPositionTag_02041a28(arg1, var28);
 
-        int var29 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(var1++));
+        int var29 = ((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(var1++));
         AppendText_02042058(arg1, (const char*)var29);
 
         if (var26 != 4) {
