@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_02088adc
-extern "C" ARM void func_02088adc(unsigned char* arg0) {
-    unsigned int* var0 = (unsigned int*)(arg0 + 0x14);
-    *var0 = (*var0 | 0x200000) & ~0x100000;
+// USA: SetMistMe_02088adc
+extern "C" ARM void SetMistMe_02088adc(unsigned char* stats) {
+    unsigned int* statusFlags = (unsigned int*)(stats + 0x14);
+    *statusFlags = (*statusFlags | 0x200000) & ~0x100000;
 }
