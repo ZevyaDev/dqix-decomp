@@ -5,7 +5,7 @@
 extern "C" int func_0208824c(unsigned char* arg0);
 extern "C" void func_0208826c(unsigned char* arg0);
 struct Struct_ov024_021ddc80_4;
-extern "C" int func_ov024_021e9464(struct Struct_ov024_021ddc80_4* arg0, int arg1, int arg2);
+extern "C" int SelectParalysisMessage_ov024_021e9464(struct Struct_ov024_021ddc80_4* actionRunner, int targetIndex, int isApplied);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combatant);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
@@ -31,7 +31,7 @@ extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int
 	if (var2 != 0 && arg6 != 0) {
 		var1 = 1;
 	}
-	unsigned short var3 = func_ov024_021e9464((struct Struct_ov024_021ddc80_4*)arg0, arg2, var1);
+	unsigned short var3 = SelectParalysisMessage_ov024_021e9464((struct Struct_ov024_021ddc80_4*)arg0, arg2, var1);
 	if (arg3->unknown_4_0_ == 0x393) {
 		var3 = 0;
 	}
