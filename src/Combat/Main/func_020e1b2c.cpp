@@ -10,12 +10,12 @@ struct CanvasRectDefinition_020e1b2c {
 };
 
 struct Struct_020e1384 {
-    int unknown_0_;
-    int unknown_4_;
+    int sourceOffset_0_;
+    int sourceSize_4_;
     char unknown_8_[4];
-    int unknown_c_;
+    int destinationOffset_c_;
     char unknown_10_[4];
-    unsigned char unknown_14_;
+    unsigned char destinationArea_14_;
 };
 
 struct CanvasLayout_020e1b2c_2 {
@@ -47,7 +47,7 @@ extern "C" unsigned int FillCanvasRectDefinitions_020e1438(struct CanvasRectDefi
 extern "C" unsigned int GetOBJCharBoundaryShift_0209378c(int isSubScreen);
 extern "C" int GetOBJVRAMSize_020937f0(int isSubScreen);
 extern "C" int GetFirstCanvasRectBytes_020e1288(struct CanvasLayout_020e1288* layout);
-extern "C" void func_020e1384(struct Struct_020e1384* arg0);
+extern "C" void SaveVRAMBackup_020e1384(struct Struct_020e1384* backup);
 extern "C" void LoadCanvasWindowPalette_020e16f4(struct CanvasWindow_020e1674_2* canvasWindow);
 
 // USA: LayoutCanvasRects_020e1b2c
@@ -104,6 +104,6 @@ extern "C" ARM int LayoutCanvasRects_020e1b2c(struct CanvasWindow_020e1b2c_3* ca
     if (objVRAMEnd != -1) characterDataEnd = objVRAMEnd;
     canvasWindow->pLayout_4_->characterDataOffset_30_ =
         characterDataEnd - (canvasWindow->pLayout_4_->characterDataSize_34_ + GetFirstCanvasRectBytes_020e1288((struct CanvasLayout_020e1288*)canvasWindow->pLayout_4_));
-    func_020e1384((struct Struct_020e1384*)((char*)canvasWindow->pLayout_4_ + 0xc));
+    SaveVRAMBackup_020e1384((struct Struct_020e1384*)((char*)canvasWindow->pLayout_4_ + 0xc));
     return canvasWindow->pLayout_4_->characterDataOffset_30_;
 }

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_020e1354
-extern "C" ARM void func_020e1354(unsigned char* arg0) {
-    *(int*)(arg0 + 0) = 0;
-    *(int*)(arg0 + 4) = 0;
-    arg0[8] = 0;
+// USA: ClearVRAMAreaRange_020e1354
+extern "C" ARM void ClearVRAMAreaRange_020e1354(unsigned char* areaRange) {
+    *(int*)(areaRange + 0) = 0;
+    *(int*)(areaRange + 4) = 0;
+    areaRange[8] = 0;
 }
