@@ -67,7 +67,7 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
             var1->GetLoadedFileByID(var0->unknown_44_, &var4, &var5);
             if (var4) {
                 var0->unknown_4e_ = CountQuestMessages_020957f4(var2, (Struct_02013fb4*)var4, var5);
-                func_0208d860(&var0->unknown_c_, &var0->unknown_1c_, var4, var5, NULL, 0, 1);
+                LoadQuestMessages_0208d860(&var0->unknown_c_, &var0->unknown_1c_, var4, var5, NULL, 0, 1);
             }
             var1->RemoveTask(var0->unknown_44_);
             var0->unknown_44_ = -1;

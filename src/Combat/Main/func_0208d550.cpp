@@ -6,15 +6,15 @@
 struct Struct_0201c1c8;
 
 struct Struct_0208d550_2;
-extern "C" void func_0208d8ec(struct Struct_0208d550_2* arg0, SafeAllocator* arg1, int arg2);
+extern "C" void AllocateQuestMessages_0208d8ec(struct Struct_0208d550_2* questMessages, SafeAllocator* allocator, int capacity);
 
-// USA: func_0208d550
-extern "C" ARM int func_0208d550(struct Struct_0201c1c8* arg0) {
-    short var0 = (short)((Script::Parameter*)arg0)->ToInt();
-    if (data_02108fc0.unknown_4_->unknown_c_ != 0) {
-        func_0208d8ec((struct Struct_0208d550_2*)data_02108fc0.unknown_4_, data_02108fc0.unknown_0_, data_02108fc0.unknown_4_->unknown_c_);
+// USA: RunAllocateQuestMessagesCommand_0208d550
+extern "C" ARM int RunAllocateQuestMessagesCommand_0208d550(struct Struct_0201c1c8* params) {
+    short messageCount = (short)((Script::Parameter*)params)->ToInt();
+    if (data_02108fc0.pQuestMessages_4_->questNumberCount_c_ != 0) {
+        AllocateQuestMessages_0208d8ec((struct Struct_0208d550_2*)data_02108fc0.pQuestMessages_4_, data_02108fc0.pAllocator_0_, data_02108fc0.pQuestMessages_4_->questNumberCount_c_);
     } else {
-        func_0208d8ec((struct Struct_0208d550_2*)data_02108fc0.unknown_4_, data_02108fc0.unknown_0_, var0);
+        AllocateQuestMessages_0208d8ec((struct Struct_0208d550_2*)data_02108fc0.pQuestMessages_4_, data_02108fc0.pAllocator_0_, messageCount);
     }
     return 1;
 }

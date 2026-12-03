@@ -18,12 +18,12 @@ enum { Enum_ov004_02166844_0 = 0, Enum_ov004_02166844_1 = 1, Enum_ov004_02166844
 
 
 struct Struct_0208b9a0 {
-    unsigned int unknown_0_;
-    unsigned short unknown_4_, unknown_6_;
-    unsigned int unknown_8_;
-    unsigned short unknown_c_, unknown_e_;
+    unsigned int pEntries_0_;
+    unsigned short count_4_, capacity_6_;
+    unsigned int pQuestNumbers_8_;
+    unsigned short questNumberCount_c_, textMask_e_;
 };
-extern "C" void func_0208d82c(struct Struct_0208b9a0* arg0);
+extern "C" void InitQuestMessages_0208d82c(struct Struct_0208b9a0* questMessages);
 extern "C" int* GetQuestManager_02094d6c(void);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int layers, int isEffectEnabled);
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov004_02166844(void* arg0) {
     var4->unknown_0_ = 0;
     var4->unknown_4_ = 0;
     var4->unknown_8_ = 0;
-    func_0208d82c(&var4->unknown_c_);
+    InitQuestMessages_0208d82c(&var4->unknown_c_);
     var4->unknown_1c_[0].ResetAllocatorPointer();
     var4->unknown_44_ = -1;
     var4->unknown_48_ = 0;

@@ -4,7 +4,7 @@ struct QuestMessage_0208d994 {
     short questNumber_0_;
     int unknown_4_;
     int unknown_8_;
-    int unknown_c_;
+    int pProgressTexts_c_;
     int unknown_10_;
     int unknown_14_;
 };

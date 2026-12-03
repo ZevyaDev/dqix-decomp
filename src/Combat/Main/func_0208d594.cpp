@@ -8,10 +8,10 @@
 #endif
 
 struct Struct_0208d51c;
-extern "C" void func_0208d51c(struct Struct_0208d51c* arg0);
+extern "C" void InitQuestMessage_0208d51c(struct Struct_0208d51c* message);
 
 struct Struct_0208d594 {
-    short unknown_0_;
+    short questNumber_0_;
     char* unknown_4_;
     char* unknown_8_;
     char** unknown_c_;
@@ -20,107 +20,107 @@ struct Struct_0208d594 {
 };
 
 struct Struct_0208d594_2;
-extern "C" void func_0208d928(struct Struct_0208d594_2* arg0, struct Struct_0208d594* arg1);
+extern "C" void AppendQuestMessage_0208d928(struct Struct_0208d594_2* questMessages, struct Struct_0208d594* message);
 
 extern const char data_020f1244[];
 
 extern "C" int func_020d2ff0(const char* string);
 
-// USA: func_0208d594
-extern "C" ARM int func_0208d594(Script::Parameter* arg0) {
-    struct Struct_0208d594 var0;
-    unsigned short var1 = data_02108fc0.unknown_4_->unknown_e_;
-    unsigned int var2;
-    unsigned char var3;
-    unsigned char var4;
-    int var5;
-    const char* var6;
-    unsigned int var7;
-    Script::Parameter* var8;
-    char* var9;
+// USA: RunAppendQuestMessageCommand_0208d594
+extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* params) {
+    struct Struct_0208d594 message;
+    unsigned short textMask = data_02108fc0.pQuestMessages_4_->textMask_e_;
+    unsigned int progressTextBit;
+    unsigned char stageIndex;
+    unsigned char slot;
+    int isListed;
+    const char* text;
+    unsigned int length;
+    Script::Parameter* descriptionParam;
+    char* progressText;
 
-    func_0208d51c((struct Struct_0208d51c*)&var0);
-    var0.unknown_0_ = (short)arg0->ToInt();
-    if (data_02108fc0.unknown_4_->unknown_c_ != 0) {
-        const short* var10 = data_02108fc0.unknown_4_->unknown_8_;
-        short var11 = data_02108fc0.unknown_4_->unknown_c_;
-        var5 = 0;
-        for (short var12 = 0; var12 < var11; var12++) {
-            if (var0.unknown_0_ == *var10) {
-                var5 = 1;
+    InitQuestMessage_0208d51c((struct Struct_0208d51c*)&message);
+    message.questNumber_0_ = (short)params->ToInt();
+    if (data_02108fc0.pQuestMessages_4_->questNumberCount_c_ != 0) {
+        const short* listedQuestNumber = data_02108fc0.pQuestMessages_4_->pQuestNumbers_8_;
+        short questNumberCount = data_02108fc0.pQuestMessages_4_->questNumberCount_c_;
+        isListed = 0;
+        for (short i = 0; i < questNumberCount; i++) {
+            if (message.questNumber_0_ == *listedQuestNumber) {
+                isListed = 1;
             }
-            var10++;
+            listedQuestNumber++;
         }
-        if (!var5) {
+        if (!isListed) {
             return 1;
         }
     }
 
-    var6 = (arg0 + 1)->ToString();
-    if (var1 & 1) {
-        var7 = func_020d2ff0(var6);
-        if (var7 != 0) {
-            var0.unknown_4_ = (char*)data_02108fc0.unknown_0_->Allocate(var7 + 1);
-            var0.unknown_4_[var7] = 0;
-            sprintf(var0.unknown_4_, data_020f1244, var6);
+    text = (params + 1)->ToString();
+    if (textMask & 1) {
+        length = func_020d2ff0(text);
+        if (length != 0) {
+            message.unknown_4_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
+            message.unknown_4_[length] = 0;
+            sprintf(message.unknown_4_, data_020f1244, text);
         }
     }
 
-    var8 = arg0 + 2;
-    arg0 += 3;
-    var6 = var8->ToString();
-    if (var1 & 2) {
-        var7 = func_020d2ff0(var6);
-        if (var7 != 0) {
-            var0.unknown_8_ = (char*)data_02108fc0.unknown_0_->Allocate(var7 + 1);
-            var0.unknown_8_[var7] = 0;
-            sprintf(var0.unknown_8_, data_020f1244, var6);
+    descriptionParam = params + 2;
+    params += 3;
+    text = descriptionParam->ToString();
+    if (textMask & 2) {
+        length = func_020d2ff0(text);
+        if (length != 0) {
+            message.unknown_8_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
+            message.unknown_8_[length] = 0;
+            sprintf(message.unknown_8_, data_020f1244, text);
         }
     }
 
-    if (var1 & 0x3fc) {
-        var0.unknown_c_ = (char**)data_02108fc0.unknown_0_->Allocate(0x20);
-        for (var4 = 0; var4 < 8; var4++) {
-            var0.unknown_c_[var4] = 0;
+    if (textMask & 0x3fc) {
+        message.unknown_c_ = (char**)data_02108fc0.pAllocator_0_->Allocate(0x20);
+        for (slot = 0; slot < 8; slot++) {
+            message.unknown_c_[slot] = 0;
         }
     }
 
-    var2 = 4;
-    for (var3 = 0; var3 < 8; var3++) {
-        var6 = arg0->ToString();
-        arg0++;
-        if (var1 & var2) {
-            var7 = func_020d2ff0(var6);
-            if (var7 != 0) {
-                var0.unknown_c_[var3] = (char*)data_02108fc0.unknown_0_->Allocate(var7 + 1);
-                var9 = var0.unknown_c_[var3];
-                var9[var7] = 0;
-                sprintf(var9, data_020f1244, var6);
+    progressTextBit = 4;
+    for (stageIndex = 0; stageIndex < 8; stageIndex++) {
+        text = params->ToString();
+        params++;
+        if (textMask & progressTextBit) {
+            length = func_020d2ff0(text);
+            if (length != 0) {
+                message.unknown_c_[stageIndex] = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
+                progressText = message.unknown_c_[stageIndex];
+                progressText[length] = 0;
+                sprintf(progressText, data_020f1244, text);
             }
         }
-        var2 <<= 1;
+        progressTextBit <<= 1;
     }
 
-    var6 = arg0->ToString();
-    if (var1 & 0x400) {
-        var7 = func_020d2ff0(var6);
-        if (var7 != 0) {
-            var0.unknown_10_ = (char*)data_02108fc0.unknown_0_->Allocate(var7 + 1);
-            var0.unknown_10_[var7] = 0;
-            sprintf(var0.unknown_10_, data_020f1244, var6);
+    text = params->ToString();
+    if (textMask & 0x400) {
+        length = func_020d2ff0(text);
+        if (length != 0) {
+            message.unknown_10_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
+            message.unknown_10_[length] = 0;
+            sprintf(message.unknown_10_, data_020f1244, text);
         }
     }
 
-    var6 = (arg0 + 1)->ToString();
-    if (var1 & 0x800) {
-        var7 = func_020d2ff0(var6);
-        if (var7 != 0) {
-            var0.unknown_14_ = (char*)data_02108fc0.unknown_0_->Allocate(var7 + 1);
-            var0.unknown_14_[var7] = 0;
-            sprintf(var0.unknown_14_, data_020f1244, var6);
+    text = (params + 1)->ToString();
+    if (textMask & 0x800) {
+        length = func_020d2ff0(text);
+        if (length != 0) {
+            message.unknown_14_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
+            message.unknown_14_[length] = 0;
+            sprintf(message.unknown_14_, data_020f1244, text);
         }
     }
 
-    func_0208d928((struct Struct_0208d594_2*)data_02108fc0.unknown_4_, &var0);
+    AppendQuestMessage_0208d928((struct Struct_0208d594_2*)data_02108fc0.pQuestMessages_4_, &message);
     return 1;
 }
