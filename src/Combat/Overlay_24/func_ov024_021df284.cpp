@@ -5,7 +5,7 @@
 struct Struct_02087b3c;
 extern "C" int func_02087b3c(struct Struct_02087b3c* arg0, int arg1);
 struct Struct_02087b90;
-extern "C" int func_02087b90(struct Struct_02087b90* arg0, int arg1);
+extern "C" int ChangeMagicalMightBuff_02087b90(struct Struct_02087b90* stats, int stages);
 void UpdateCombatantMagicalMight(int unused, int combatantId);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -48,7 +48,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
         if (var5 > 2) var5 = 2;
         if (var5 < 0) var2 = 1;
         if (func_02087b3c((struct Struct_02087b3c*)var0->currentStats_, (unsigned char)var2)) {
-            int var6 = func_02087b90((struct Struct_02087b90*)var0->currentStats_, (signed char)var5);
+            int var6 = ChangeMagicalMightBuff_02087b90((struct Struct_02087b90*)var0->currentStats_, (signed char)var5);
             UpdateCombatantMagicalMight((int)arg0->unknown_10_, arg2);
             var1 = true;
             var4 = func_ov024_021e9904(arg0, arg2, arg3, var2, (signed char)var6);
