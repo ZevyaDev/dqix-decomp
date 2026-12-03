@@ -225,7 +225,7 @@ extern "C" void func_ov017_0219c774(int arg0, int arg1, int arg2);
 extern "C" void SendDayTimer_ov017_021cdaa0();
 extern "C" void GetBattleRecords_020ac4c0(void*);
 struct Struct_020a07e0;
-extern "C" void func_020a07e0(Struct_020a07e0*, unsigned int);
+extern "C" void AddBattleCount_020a07e0(Struct_020a07e0*, unsigned int);
 struct Struct_020a00d4;
 extern "C" void func_020a00d4(Struct_020a00d4*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
@@ -450,7 +450,7 @@ extern "C" ARM void func_ov000_021643d4(Struct_ov000_021643d4_7* arg0) {
     ClearFlags00((GameResources*)var3, 0x800);
     Struct_ov000_021643d4_3 var42;
     GetBattleRecords_020ac4c0(&var42);
-    func_020a07e0((Struct_020a07e0*)&var42, 1);
+    AddBattleCount_020a07e0((Struct_020a07e0*)&var42, 1);
     func_020a00d4((Struct_020a00d4*)&var42.unknown_68_, 1);
     SetBattleRecords_020ac494(&var42);
     ((Struct_ov000_021643d4_5*)var0)->unknown_5728_ = 0;

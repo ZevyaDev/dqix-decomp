@@ -161,7 +161,7 @@ extern "C" void* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int m
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a0330(Struct_020a0330* arg0, unsigned int arg1);
+extern "C" void AddBattleVictoryCount_020a0330(Struct_020a0330* records, unsigned int count);
 extern "C" void func_020a0110(Struct_020a0110* arg0, unsigned int arg1);
 extern "C" void func_020a0388(Struct_020a0388* arg0, unsigned int arg1);
 extern "C" void SetBattleRecords_020ac494(void* records);
@@ -392,7 +392,7 @@ extern "C" ARM int func_ov023_021eefd0(Struct_ov023_021eefd0_7* arg0)
         {
             Struct_ov023_021eefd0 var21;
             GetBattleRecords_020ac4c0(&var21);
-            func_020a0330((Struct_020a0330*)&var21, 1);
+            AddBattleVictoryCount_020a0330((Struct_020a0330*)&var21, 1);
             func_020a0110((Struct_020a0110*)var21.unknown_68_, 1);
             SetBattleRecords_020ac494(&var21);
         }

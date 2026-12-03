@@ -2,15 +2,15 @@
 
 struct Struct_020a0330 {
     char unknown_0_[0x8];
-    unsigned int unknown_8_0_ : 24;
+    unsigned int battleVictoryCount_8_0_ : 24;
     unsigned int unknown_b_0_ : 8;
 };
 
-// USA: func_020a0330
-extern "C" ARM void func_020a0330(struct Struct_020a0330* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->unknown_8_0_ + arg1;
-    if (var0 > 0x1869f) {
-        var0 = 0x1869f;
+// USA: AddBattleVictoryCount_020a0330
+extern "C" ARM void AddBattleVictoryCount_020a0330(struct Struct_020a0330* records, unsigned int count) {
+    unsigned int newCount = records->battleVictoryCount_8_0_ + count;
+    if (newCount > 0x1869f) {
+        newCount = 0x1869f;
     }
-    arg0->unknown_8_0_ = var0;
+    records->battleVictoryCount_8_0_ = newCount;
 }

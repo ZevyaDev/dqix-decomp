@@ -2,15 +2,15 @@
 
 struct Struct_020a0840 {
     char unknown_0_[0x44];
-    unsigned int unknown_44_;
+    unsigned int defeatedMonsterCount_44_;
 };
 
-// USA: func_020a0840
-extern "C" ARM void func_020a0840(struct Struct_020a0840* arg0, unsigned int arg1) {
-    unsigned int var0 = arg0->unknown_44_;
-    unsigned int var1 = arg1 + var0;
-    if (var1 < var0) {
-        var1 = 0xffffffff;
+// USA: AddDefeatedMonsterCount_020a0840
+extern "C" ARM void AddDefeatedMonsterCount_020a0840(struct Struct_020a0840* records, unsigned int count) {
+    unsigned int oldCount = records->defeatedMonsterCount_44_;
+    unsigned int newCount = count + oldCount;
+    if (newCount < oldCount) {
+        newCount = 0xffffffff;
     }
-    arg0->unknown_44_ = var1;
+    records->defeatedMonsterCount_44_ = newCount;
 }
