@@ -13,7 +13,7 @@ struct Struct_ov000_0216fe48;
 
 extern int data_ov025_021ef990;
 
-extern "C" void func_ov025_021ebab4(char* arg0);
+extern "C" void ClearResultDisplays_ov025_021ebab4(char* resultDisplays);
 extern "C" void func_ov025_021ed124(unsigned char* arg0);
 extern "C" void func_ov000_0216fe48(struct Struct_ov000_0216fe48* arg0);
 extern "C" void func_ov025_021e8a20(struct Struct_ov025_021e88d8* arg0);
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov025_021e88d8(void* arg0) {
     *(short*)(var0 + 0x21c) = 1;
     *(short*)(var0 + 0x21e) = 0;
     *(int*)(var0 + 0x224) = 0;
-    func_ov025_021ebab4(var0 + 0x22c);
+    ClearResultDisplays_ov025_021ebab4(var0 + 0x22c);
 
     func_ov025_021ed124((unsigned char*)(var0 + 0x5e8));
 
