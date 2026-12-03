@@ -107,9 +107,9 @@ extern "C" int func_02087860(Struct_02087860*, unsigned char);
 void UpdateCombatantAttack(int, int);
 void UpdateCombatantDefense(int, int);
 extern "C" int func_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
-extern "C" int func_ov024_021e9320(Struct_ov024_021dd828*, int, int);
+extern "C" int SelectConfusionMessage_ov024_021e9320(Struct_ov024_021dd828*, int, int);
 extern "C" int func_ov024_021e939c(Struct_ov024_021dbaf4_4*, int, int, int);
-extern "C" int func_ov024_021e9464(Struct_ov024_021ddc80_4*, int, int);
+extern "C" int SelectParalysisMessage_ov024_021e9464(Struct_ov024_021ddc80_4*, int, int);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void*, void*, int);
 struct Struct_ov024_021da9e0_4;
 extern "C" void func_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
@@ -226,7 +226,7 @@ extern "C" ARM void func_ov024_021e4c04(Struct_ov024_021e4c04_5* arg0, int arg1,
             && CanBeConfused_020883ac((unsigned char*)var1->currentStats_)
             && inline_ov000_0215a908_5(var1)->unknown_4a_ != 0) {
             if ((float)var9 < (arg0->unknown_c_->unknown_1c_7_ ? 100.0f : 10.5f)) {
-                int var14 = func_ov024_021e9320((Struct_ov024_021dd828*)arg0, arg2, 1);
+                int var14 = SelectConfusionMessage_ov024_021e9320((Struct_ov024_021dd828*)arg0, arg2, 1);
                 AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, var14);
                 var6 = 1;
                 SetConfusion_020883cc((unsigned char*)var1->currentStats_);
@@ -274,7 +274,7 @@ extern "C" ARM void func_ov024_021e4c04(Struct_ov024_021e4c04_5* arg0, int arg1,
             && inline_ov000_0215a908_5(var1)->unknown_4e_ != 0) {
             if ((float)var9 < (arg0->unknown_c_->unknown_1c_7_ ? 100.0f : 10.0f)) {
                 var3 = HasTension_ov024_021da998((Struct_ov024_021da670_6*)var1);
-                int var18 = func_ov024_021e9464((Struct_ov024_021ddc80_4*)arg0, arg2, 1);
+                int var18 = SelectParalysisMessage_ov024_021e9464((Struct_ov024_021ddc80_4*)arg0, arg2, 1);
                 AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, var18);
                 var6 = 1;
                 func_0208826c((unsigned char*)var1->currentStats_);

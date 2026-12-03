@@ -4,7 +4,7 @@
 
 extern "C" int CanBeConfused_020883ac(unsigned char* stats);
 struct Struct_ov024_021dd828;
-extern "C" int func_ov024_021e9320(struct Struct_ov024_021dd828* arg0, int arg1, int arg2);
+extern "C" int SelectConfusionMessage_ov024_021e9320(struct Struct_ov024_021dd828* actionRunner, int targetIndex, int isApplied);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void SetConfusion_020883cc(unsigned char* stats);
@@ -27,7 +27,7 @@ extern "C" ARM void* func_ov024_021dd828(struct Struct_ov024_021dd828_4* arg0, i
 	} else {
 		arg0->unknown_75_ = 0;
 	}
-	unsigned short var2 = func_ov024_021e9320((struct Struct_ov024_021dd828*)arg0, arg2, var1);
+	unsigned short var2 = SelectConfusionMessage_ov024_021e9320((struct Struct_ov024_021dd828*)arg0, arg2, var1);
 	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var3;
 	var3.unknown_0_ = 0;
 	var3.unknown_4_ = 0;
