@@ -34,7 +34,7 @@ extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int GetSpellActionIds_0209acdc(SpellTable_0209a9dc_2 *spellTable, unsigned char *spellIds, unsigned int spellCount, unsigned short *outActionIds);
 extern "C" Struct_ov002_02157174 *FindActionData_02079e2c(char *actionTables, int actionId);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" int func_0209ab7c(void *arg0, void *arg1, unsigned char *arg2);
+extern "C" int CollectVocationSpellIds_0209ab7c(void *table, void *partyMemberBase, unsigned char *spellIds);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char *memberData, int skillEntryId);
 extern "C" Struct_ov002_02157174_2 *FindSkillEntry_0209a594(void *table, int skillEntryId);
 extern "C" void *func_02053c6c(unsigned char *arg0);
@@ -90,7 +90,7 @@ extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
         var6 = CollectLearnedSpellIds_020839dc((struct PartyMemberData_020839dc *) var5, var0, 0x42);
     } else {
         memset(var0, 0, 0x42);
-        var6 = func_0209ab7c(arg0 + Enum_ov002_02157174_68 + Enum_ov002_02157174_9216, var4, var0);
+        var6 = CollectVocationSpellIds_0209ab7c(arg0 + Enum_ov002_02157174_68 + Enum_ov002_02157174_9216, var4, var0);
     }
     memset(var1, 0, 0x84);
     var6 = GetSpellActionIds_0209acdc((SpellTable_0209a9dc_2 *) (arg0 + Enum_ov002_02157174_68 + Enum_ov002_02157174_9216), var0, var6, (unsigned short *) var1);

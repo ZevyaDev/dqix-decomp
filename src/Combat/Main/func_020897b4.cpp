@@ -32,7 +32,7 @@ extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStat
 extern "C" void LearnSpells_02083b8c(unsigned char* memberData, unsigned char* spellIds, unsigned int spellCount);
 extern "C" void ClearSpellTable_0209a804(int* table);
 extern "C" void BuildSpellTable_0209a8b4(SpellTable_02086f24_6* table, SafeAllocator* allocator, Struct_02013fb4* scriptData, int scriptSize);
-extern "C" int func_0209aa54(void* arg0, unsigned char* arg1, unsigned char* arg2, int arg3);
+extern "C" int LearnVocationSpellsAboveLevel_0209aa54(void* table, unsigned char* partyMemberBase, unsigned char* learnedSpellIds, int previousLevel);
 extern "C" void func_ov017_021ce614(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 
 struct Struct_020897b4 {
@@ -114,7 +114,7 @@ extern "C" ARM void func_020897b4(unsigned char arg0, unsigned char arg1, int ar
         var3.CreateTypeA(var2, 0x600);
         ClearSpellTable_0209a804((int*)&var6);
         BuildSpellTable_0209a8b4(&var6, &var3, (Struct_02013fb4*)arg7, arg8);
-        unsigned int var11 = func_0209aa54(&var6, (unsigned char*)var7, var4, 0);
+        unsigned int var11 = LearnVocationSpellsAboveLevel_0209aa54(&var6, (unsigned char*)var7, var4, 0);
         LearnSpells_02083b8c(reinterpret_cast<unsigned char*>(var9), var4, var11);
         var3.Destroy();
     }

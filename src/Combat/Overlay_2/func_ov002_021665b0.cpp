@@ -129,7 +129,7 @@ extern "C" void func_ov002_0215b814(Struct_ov002_021665b0_2* arg0);
 extern "C" Struct_ov002_021665b0_8* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" Struct_ov002_021665b0_9* func_02053c6c(unsigned char*);
 extern "C" int func_02083bc0(unsigned char*, int);
-extern "C" int func_0209ac28(char* arg0, Struct_ov002_021665b0_8* arg1, int arg2);
+extern "C" int IsSpellAvailableInVocation_0209ac28(char* table, Struct_ov002_021665b0_8* partyMemberBase, int spellId);
 extern "C" Struct_ov002_021665b0_10* FindActionData_02079e2c(char*, int);
 struct Struct_02048448_2;
 extern "C" int func_02048448(Struct_02048448_2*, int);
@@ -228,7 +228,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
                 continue;
             }
             for (int var17 = 0x1a; var17 < 0x1f; var17++) {
-                if (func_02083bc0((unsigned char*)var2, var17) && func_0209ac28((char*)arg0 + SPELLS_021665b0, var11, var17)) {
+                if (func_02083bc0((unsigned char*)var2, var17) && IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, var17)) {
                     if (var11->unknown_130_->unknown_6_ >= 2) {
                         var8[var13]++;
                     }
@@ -348,11 +348,11 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             }
             var29->unknown_0_ = var29->unknown_0_ + var8[var31] * 4;
             if (func_02083bc0((unsigned char*)var2, 0x1f)) {
-                if (func_0209ac28((char*)arg0 + SPELLS_021665b0, var11, 0x1f)) {
+                if (IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, 0x1f)) {
                     var29->unknown_0_ += 200;
                 }
             } else if (func_02083bc0((unsigned char*)var2, 0x1e)) {
-                if (func_0209ac28((char*)arg0 + SPELLS_021665b0, var11, 0x1e)) {
+                if (IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, 0x1e)) {
                     var29->unknown_0_ += 100;
                 }
             }
@@ -424,7 +424,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             if (!func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)var44)), var46)) {
                 continue;
             }
-            if (!func_0209ac28((char*)arg0 + SPELLS_021665b0, var44, var46)) {
+            if (!IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var44, var46)) {
                 continue;
             }
             if (var44->unknown_130_->unknown_6_ < 2) {
@@ -475,7 +475,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
                     continue;
                 }
                 if (func_02083bc0((unsigned char*)var62, 0x20)) {
-                    if (!func_0209ac28((char*)arg0 + SPELLS_021665b0, var61, 0x20)) {
+                    if (!IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var61, 0x20)) {
                         var60++;
                         continue;
                     }

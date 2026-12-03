@@ -104,7 +104,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" Struct_ov000_0215d63c_2* func_02053c6c(unsigned char*);
 extern "C" void SetLevelStats_02083cbc(Struct_ov000_0215d63c_2*, Struct_ov023_021f0a5c_2*, Struct_ov023_021f0a5c_2*);
 extern "C" void CalculatePartyMemberStats_02083e28(Struct_ov000_0215d63c_2*, int);
-extern "C" unsigned char func_0209aa54(void*, GameObject*, unsigned char*, int);
+extern "C" unsigned char LearnVocationSpellsAboveLevel_0209aa54(void*, GameObject*, unsigned char*, int);
 struct Struct_ov023_021edf54;
 extern "C" int func_ov023_021eea98(Struct_ov023_021edf54*);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void*);
@@ -187,7 +187,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
                     var22->unknown_564_ += var17->unknown_4_7_;
                     SetLevelStats_02083cbc(var22, &arg0->unknown_5770_[var14].unknown_14_, &arg0->unknown_5770_[var14].unknown_3c_);
                     CalculatePartyMemberStats_02083e28(var22, 0);
-                    var6->unknown_6c_[var14] = func_0209aa54(var6->unknown_f0_, var21, var6->unknown_1c_[var14], var18);
+                    var6->unknown_6c_[var14] = LearnVocationSpellsAboveLevel_0209aa54(var6->unknown_f0_, var21, var6->unknown_1c_[var14], var18);
                 }
             }
         } else {
