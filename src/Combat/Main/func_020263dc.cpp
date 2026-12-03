@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_020263dc
-extern "C" ARM void func_020263dc(unsigned char* arg0, void* arg1) {
+// USA: SetTreasureMapInfoAllocator_020263dc
+extern "C" ARM void SetTreasureMapInfoAllocator_020263dc(unsigned char* display, void* allocator) {
 #if defined(jpn)
-    *(void**)(arg0 + 0x6c0) = arg1;
+    *(void**)(display + 0x6c0) = allocator;
 #else
-    *(void**)(arg0 + 0x76c) = arg1;
+    *(void**)(display + 0x76c) = allocator;
 #endif
 }
