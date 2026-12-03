@@ -15,7 +15,7 @@ extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, 
 struct TextWindowManager_0205dee8;
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8* windowManager, int windowId);
 
-extern "C" int func_ov003_0215b7a4(void* arg0);
+extern "C" int RunChurchServiceMenu_ov003_0215b7a4(void* church);
 
 // USA: func_ov003_02159c04
 extern "C" ARM void func_ov003_02159c04(void* arg0) {
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov003_02159c04(void* arg0) {
 
     if (var2 != 1) return;
 
-    int var3 = func_ov003_0215b7a4(arg0);
+    int var3 = RunChurchServiceMenu_ov003_0215b7a4(arg0);
     switch (var3) {
     case -1:
         return;

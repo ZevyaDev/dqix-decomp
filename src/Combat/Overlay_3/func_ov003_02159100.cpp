@@ -10,21 +10,21 @@ extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0* 
 struct YesNoWindow_020e2834;
 extern "C" void ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834(struct YesNoWindow_020e2834* yesNoWindow);
 
-// USA: func_ov003_02159100
-extern "C" ARM void func_ov003_02159100(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: CopyChurchWindowsToVRAM_ov003_02159100
+extern "C" ARM void CopyChurchWindowsToVRAM_ov003_02159100(void* church) {
+    unsigned char* churchBytes = (unsigned char*)church;
 
-    if (*(signed char*)(var0 + 0x588) == 0) return;
-    if (*(unsigned char*)(var0 + 0x587) != 0) return;
+    if (*(signed char*)(churchBytes + 0x588) == 0) return;
+    if (*(unsigned char*)(churchBytes + 0x587) != 0) return;
 
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)(var0 + 0xf4));
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)(churchBytes + 0xf4));
 
-    if (*(void**)(var0 + 0x570) == NULL) return;
+    if (*(void**)(churchBytes + 0x570) == NULL) return;
 
-    unsigned char* var1 = *(unsigned char**)((char*)(*(void**)(var0 + 0x570)) + 0x10);
-    int var2;
-    SetDisplayWindowInsideLayers_020e2d24((int*)(var1 + 0x28), 0x11, 1);
-    var2 = IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(var0 + 0x570));
-    SetDisplayWindowEnabled_020e2cc4((struct DisplayWindow_020439b0*)(var1 + 0x28), var2);
-    ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((struct YesNoWindow_020e2834*)*(void**)(var0 + 0x570));
+    unsigned char* window = *(unsigned char**)((char*)(*(void**)(churchBytes + 0x570)) + 0x10);
+    int isYesNoWindowOpen;
+    SetDisplayWindowInsideLayers_020e2d24((int*)(window + 0x28), 0x11, 1);
+    isYesNoWindowOpen = IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(churchBytes + 0x570));
+    SetDisplayWindowEnabled_020e2cc4((struct DisplayWindow_020439b0*)(window + 0x28), isYesNoWindowOpen);
+    ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((struct YesNoWindow_020e2834*)*(void**)(churchBytes + 0x570));
 }

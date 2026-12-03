@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov003_0215916c
-extern "C" ARM int func_ov003_0215916c(void* arg0) {
-    return *(int*)((char*)arg0 + 0x94);
+// USA: GetChurchSavedScreenLayers_ov003_0215916c
+extern "C" ARM int GetChurchSavedScreenLayers_ov003_0215916c(void* church) {
+    return *(int*)((char*)church + 0x94);
 }

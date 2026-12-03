@@ -35,7 +35,7 @@ extern "C" void func_ov003_02159240(void*);
 extern "C" int func_ov003_02158e94(Struct_ov017_021ba998*, int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int);
 extern "C" void func_ov003_02158d4c(Struct_ov017_021ba998*);
-extern "C" int func_ov003_0215916c(void*);
+extern "C" int GetChurchSavedScreenLayers_ov003_0215916c(void*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_ov017_021ba94c(Struct_ov017_021ba998_2*);
 extern AllocatorUnion gMainHeap_02114e20;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov017_021ba998(Struct_ov017_021ba998_2* arg0) {
         func_ov003_02158d4c(arg0->unknown_1c_);
         ++arg0->unknown_22_;
     } else if (arg0->unknown_22_ == 3) {
-        int var7 = func_ov003_0215916c(arg0->unknown_1c_);
+        int var7 = GetChurchSavedScreenLayers_ov003_0215916c(arg0->unknown_1c_);
         REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | var7 << 8;
         ClearFlags04((GameResources*)var1, 0xc0);
         EnablePlayerControl_020397c0(var2);

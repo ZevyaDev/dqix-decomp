@@ -26,34 +26,34 @@ extern "C" int IsYesNoWindowCancelPressed_020e2984(struct YesNoWindow_020e28dc* 
 struct YesNoWindow_020e25e8;
 extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWindow);
 
-// USA: func_ov003_0215bf18
-extern "C" ARM int func_ov003_0215bf18(void* arg0, int arg1) {
-    char* var0 = (char*)arg0;
-    if (*(void**)(var0 + 0x570) != 0 && IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(var0 + 0x570)) != 0) {
-        GameState* var1 = GameState::GetInstance();
-        int var2 = var1->GetTickCount();
-        UpdateYesNoWindow_020e263c((struct YesNoWindow_020e263c_2*)*(void**)(var0 + 0x570), var2);
+// USA: RunChurchYesNoWindow_ov003_0215bf18
+extern "C" ARM int RunChurchYesNoWindow_ov003_0215bf18(void* church, int defaultCursor) {
+    char* churchBytes = (char*)church;
+    if (*(void**)(churchBytes + 0x570) != 0 && IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(churchBytes + 0x570)) != 0) {
+        GameState* gameState = GameState::GetInstance();
+        int tickCount = gameState->GetTickCount();
+        UpdateYesNoWindow_020e263c((struct YesNoWindow_020e263c_2*)*(void**)(churchBytes + 0x570), tickCount);
     }
-    unsigned char var3 = *(unsigned char*)(var0 + 0x581);
-    if (var3 == 0) {
+    unsigned char step = *(unsigned char*)(churchBytes + 0x581);
+    if (step == 0) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
-        SetYesNoWindowDefaultCursor_020e29a8((struct Struct_020e29a8*)*(void**)(var0 + 0x570), (signed char)arg1);
-        OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)*(void**)(var0 + 0x570), (void*)-1);
-        *(unsigned char*)(var0 + 0x581) = *(unsigned char*)(var0 + 0x581) + 1;
+        SetYesNoWindowDefaultCursor_020e29a8((struct Struct_020e29a8*)*(void**)(churchBytes + 0x570), (signed char)defaultCursor);
+        OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)*(void**)(churchBytes + 0x570), (void*)-1);
+        *(unsigned char*)(churchBytes + 0x581) = *(unsigned char*)(churchBytes + 0x581) + 1;
     }
-    if (var3 == 1) {
-        *(unsigned char*)(var0 + 0x59f) |= 1;
-        int var4 = GetYesNoWindowChoice_020e2918((signed char*)*(void**)(var0 + 0x570));
-        if (var4 >= 0) {
-            *(unsigned char*)(var0 + 0x581) = 0;
-            *(unsigned char*)(var0 + 0x59f) &= ~1;
-            CloseYesNoWindow_020e25e8((struct YesNoWindow_020e25e8*)*(void**)(var0 + 0x570));
-            return var4;
+    if (step == 1) {
+        *(unsigned char*)(churchBytes + 0x59f) |= 1;
+        int choice = GetYesNoWindowChoice_020e2918((signed char*)*(void**)(churchBytes + 0x570));
+        if (choice >= 0) {
+            *(unsigned char*)(churchBytes + 0x581) = 0;
+            *(unsigned char*)(churchBytes + 0x59f) &= ~1;
+            CloseYesNoWindow_020e25e8((struct YesNoWindow_020e25e8*)*(void**)(churchBytes + 0x570));
+            return choice;
         }
-        if (IsYesNoWindowCancelPressed_020e2984(*(struct YesNoWindow_020e28dc**)(var0 + 0x570))) {
-            *(unsigned char*)(var0 + 0x581) = 0;
-            *(unsigned char*)(var0 + 0x59f) &= ~1;
-            CloseYesNoWindow_020e25e8((struct YesNoWindow_020e25e8*)*(void**)(var0 + 0x570));
+        if (IsYesNoWindowCancelPressed_020e2984(*(struct YesNoWindow_020e28dc**)(churchBytes + 0x570))) {
+            *(unsigned char*)(churchBytes + 0x581) = 0;
+            *(unsigned char*)(churchBytes + 0x59f) &= ~1;
+            CloseYesNoWindow_020e25e8((struct YesNoWindow_020e25e8*)*(void**)(churchBytes + 0x570));
             return -2;
         }
     }
