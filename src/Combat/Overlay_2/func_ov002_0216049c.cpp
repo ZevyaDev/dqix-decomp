@@ -10,7 +10,7 @@ extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 extern "C" void GetMemberList_ov002_02157480(void *menu, int *memberList);
 
 #if defined(jpn)
@@ -56,7 +56,7 @@ extern "C" ARM void BuildSkillPointsMemberListWindowText_ov002_0216049c(unsigned
         if (i != 0) {
             AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + RG(0xbdc, 0xaa4)));
         }
-        int color = func_ov002_02159774(menu, memberIndex, 0, 1, 1);
+        int color = GetPartyMemberTextColor_ov002_02159774(menu, memberIndex, 0, 1, 1);
         AppendTextColorTag_02041e70(buffer, color);
         AppendMenuEntry_02041b70(buffer, i, *(const char **) ((char *) member + 0x134));
         AppendTextColorTag_02041e70(buffer, 0xf);

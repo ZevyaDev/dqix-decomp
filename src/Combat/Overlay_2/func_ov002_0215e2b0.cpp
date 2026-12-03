@@ -36,7 +36,7 @@ extern "C" char *GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
 extern "C" void func_020474a8(void *arg0, int arg1, const char *arg2, char *arg3);
 
@@ -126,7 +126,7 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
     } else if (*(short *) (arg0 + 0x1a00 + 0xee) >= 0) {
         var16 = 0;
     }
-    int var17    = func_ov002_02159774(arg0, var6, 1, 1, 1);
+    int var17    = GetPartyMemberTextColor_ov002_02159774(arg0, var6, 1, 1, 1);
     int var18  = 0xf;
     if (!var16) {
         int var21    = **(int **) (var7 + 0x130);

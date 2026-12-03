@@ -43,7 +43,7 @@ extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, 
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 extern "C" int func_0200fb08(Struct_02000c9c_8 *gameState);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" char *strstr(const char *arg0, const char *arg1);
@@ -144,7 +144,7 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
     } else if (*(short *) (arg0 + 0x1c26) >= 0) {
         var16 = 0;
     }
-    int var17    = func_ov002_02159774(arg0, var6, 1, 1, 1);
+    int var17    = GetPartyMemberTextColor_ov002_02159774(arg0, var6, 1, 1, 1);
     int var18  = 0xf;
     int var19 = 0;
     if (!var16) {

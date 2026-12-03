@@ -17,7 +17,7 @@ extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 
 // USA: BuildTargetListWindowText_ov002_0215d0e8
 extern "C" ARM void BuildTargetListWindowText_ov002_0215d0e8(unsigned char *menu, char *buffer, int hasFrame) {
@@ -43,7 +43,7 @@ extern "C" ARM void BuildTargetListWindowText_ov002_0215d0e8(unsigned char *menu
 
     for (int i = 0; i < targetCount; i++) {
         unsigned char memberIndex = memberList[i];
-        int color          = func_ov002_02159774(menu, memberIndex, 1, 1, 1);
+        int color          = GetPartyMemberTextColor_ov002_02159774(menu, memberIndex, 1, 1, 1);
         AppendTextColorTag_02041e70(buffer, color);
         AppendMenuEntry_02041b70(buffer, i, (const char *) (menu + RG(0x1ab0, 0x1a08) + memberIndex * RG(0x3c, 0x18)));
         AppendTextColorTag_02041e70(buffer, 0xf);

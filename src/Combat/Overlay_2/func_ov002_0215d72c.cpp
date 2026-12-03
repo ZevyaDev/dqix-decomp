@@ -17,7 +17,7 @@ extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 
 // USA: func_ov002_0215d72c
 extern "C" ARM void func_ov002_0215d72c(unsigned char *arg0, char *arg1, int arg2) {
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov002_0215d72c(unsigned char *arg0, char *arg1, int arg
                           (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(0x515)));
             return;
         }
-        int var4 = func_ov002_02159774(arg0, var3, 1, 0, 0);
+        int var4 = GetPartyMemberTextColor_ov002_02159774(arg0, var3, 1, 0, 0);
         AppendTextColorTag_02041e70(arg1, var4);
         AppendMenuEntry_02041b70(arg1, var2, (const char *) (arg0 + RG(0x1ab0, 0x1a08) + var3 * RG(0x3c, 0x18)));
         AppendTextColorTag_02041e70(arg1, 0xf);

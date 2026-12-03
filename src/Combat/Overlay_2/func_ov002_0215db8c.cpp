@@ -13,7 +13,7 @@ extern "C" void func_02042638(char *arg0, int arg1, int arg2);
 struct Struct_0201099c_3;
 
 extern "C" void func_ov002_02157424(void *arg0, int *arg1);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 extern "C" void AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" void func_02041fac(char *arg0, int arg1, int arg2);
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov002_0215db8c(char *arg0, char *arg1, int arg2) {
         if (var7) {
             unsigned char *var8 = (unsigned char *)((GameState*)var1)->GetPartyMemberByIndex(var4);
             if (var8 != 0) {
-                AppendTextColorTag_02041e70(arg1, func_ov002_02159774(arg0, var4, 0, 1, 1));
+                AppendTextColorTag_02041e70(arg1, GetPartyMemberTextColor_ov002_02159774(arg0, var4, 0, 1, 1));
                 AppendMenuEntry_02041b70(arg1, var6, *(const char **) (var8 + 0x134));
                 AppendTextColorTag_02041e70(arg1, 0xf);
             }

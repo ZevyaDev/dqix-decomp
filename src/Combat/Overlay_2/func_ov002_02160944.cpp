@@ -19,7 +19,7 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 
 // JPN: BuildTacticsWindowText_ov002_0215f8b8
 extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *arg0, char *arg1, int arg2) {
@@ -44,7 +44,7 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *arg0, c
         int var10 = var4[var9];
         GameObject *var11 = var2->GetPartyMemberByIndex(var10);
         if (var11 == NULL) continue;
-        AppendTextColorTag_02041e70(arg1, func_ov002_02159774(arg0, var10, 0, 1, 1));
+        AppendTextColorTag_02041e70(arg1, GetPartyMemberTextColor_ov002_02159774(arg0, var10, 0, 1, 1));
         var13 = (int) var11->baseStats_;
         AppendText_02042058(arg1, (const char *) var13);
         AppendXPositionTag_02041a28(arg1, 0x4a);
