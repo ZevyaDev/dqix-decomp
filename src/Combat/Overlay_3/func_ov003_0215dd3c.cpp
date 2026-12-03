@@ -27,20 +27,20 @@ struct MenuCursor_0205bcdc;
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc* cursor, int index);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
-// USA: func_ov003_0215dd3c
-extern "C" ARM void func_ov003_0215dd3c(char* arg0) {
-    int var0, var1, var2;
-    if (*(unsigned char*)(arg0 + Enum_ov003_0215dd3c_328) == 1) {
-        var0 = *(unsigned char*)(arg0 + Enum_ov003_0215dd3c_960);
-        var1 = 1;
-        var2 = *(signed char*)(arg0 + Enum_ov003_0215dd3c_961);
+// USA: SetupInnMenuCursors_ov003_0215dd3c
+extern "C" ARM void SetupInnMenuCursors_ov003_0215dd3c(char* inn) {
+    int entryCount, columnCount, cursorIndex;
+    if (*(unsigned char*)(inn + Enum_ov003_0215dd3c_328) == 1) {
+        entryCount = *(unsigned char*)(inn + Enum_ov003_0215dd3c_960);
+        columnCount = 1;
+        cursorIndex = *(signed char*)(inn + Enum_ov003_0215dd3c_961);
     }
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(arg0 + Enum_ov003_0215dd3c_156), var1, var0, 0);
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(arg0 + Enum_ov003_0215dd3c_236), var1, var0, 0);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(arg0 + Enum_ov003_0215dd3c_156), var0);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(arg0 + Enum_ov003_0215dd3c_236), var0);
-    *(int*)(arg0 + Enum_ov003_0215dd3c_160) = var1;
-    *(int*)(arg0 + Enum_ov003_0215dd3c_240) = var1;
-    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(arg0 + Enum_ov003_0215dd3c_156), var2);
-    SetMenuCursorIndex_0205bb04((void*)(arg0 + Enum_ov003_0215dd3c_236), var2);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(inn + Enum_ov003_0215dd3c_156), columnCount, entryCount, 0);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(inn + Enum_ov003_0215dd3c_236), columnCount, entryCount, 0);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(inn + Enum_ov003_0215dd3c_156), entryCount);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(inn + Enum_ov003_0215dd3c_236), entryCount);
+    *(int*)(inn + Enum_ov003_0215dd3c_160) = columnCount;
+    *(int*)(inn + Enum_ov003_0215dd3c_240) = columnCount;
+    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(inn + Enum_ov003_0215dd3c_156), cursorIndex);
+    SetMenuCursorIndex_0205bb04((void*)(inn + Enum_ov003_0215dd3c_236), cursorIndex);
 }

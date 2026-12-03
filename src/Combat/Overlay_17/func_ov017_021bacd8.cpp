@@ -31,9 +31,9 @@ extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 
 extern "C" void func_ov003_0215c650(void* arg0);
-extern "C" void func_ov003_0215c568(void* arg0, void* arg1);
+extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, void* allocator);
 extern "C" void func_ov003_0215caa4(void* arg0);
-extern "C" int func_ov003_0215c924(void* arg0, int arg1);
+extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
 extern "C" void func_ov003_0215c800(void* arg0);
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov017_021bacd8(Struct_ov017_021bacd8* arg0) {
         }
         func_020a1df8(3);
         func_ov003_0215c650(arg0->unknown_20_);
-        func_ov003_0215c568(arg0->unknown_20_, &arg0->unknown_c_);
+        CreateInnAllocators_ov003_0215c568(arg0->unknown_20_, &arg0->unknown_c_);
         arg0->unknown_8_ += 1;
         return;
     }
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov017_021bacd8(Struct_ov017_021bacd8* arg0) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
             func_ov003_0215caa4(arg0->unknown_20_);
         }
-        if (func_ov003_0215c924(arg0->unknown_20_, var4) != 0) {
+        if (UpdateInn_ov003_0215c924(arg0->unknown_20_, var4) != 0) {
             arg0->unknown_8_ += 1;
         }
         return;

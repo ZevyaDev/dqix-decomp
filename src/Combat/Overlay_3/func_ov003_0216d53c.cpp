@@ -17,7 +17,7 @@ struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc* windowManager);
 
 extern "C" void func_ov003_02170280(void* arg0);
-extern "C" void func_ov003_0215ca68(void* arg0);
+extern "C" void CopyInnWindowsToVRAM_ov003_0215ca68(void* inn);
 extern "C" void func_ov003_02173f04(void* arg0);
 
 struct Struct_ov003_0216d53c {
@@ -49,7 +49,7 @@ extern "C" ARM void CopyInnReceptionToVRAM_ov003_0216d53c(Struct_ov003_0216d53c*
     }
     if (reception->state_4_ == 3) {
         if (reception->step_6_ == 1) {
-            func_ov003_0215ca68((char*)reception + 0x14);
+            CopyInnWindowsToVRAM_ov003_0215ca68((char*)reception + 0x14);
         }
         return;
     }

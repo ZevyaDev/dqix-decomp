@@ -8,10 +8,10 @@ enum { Enum_ov003_0215dd00_152 = 0x98 };
 
 extern "C" int HitTestCursorWindowTouch_0205d97c(void* windowManager);
 
-// USA: func_ov003_0215dd00
-extern "C" ARM int func_ov003_0215dd00(char* arg0) {
+// USA: IsInnMenuCancelPressed_ov003_0215dd00
+extern "C" ARM int IsInnMenuCancelPressed_ov003_0215dd00(char* inn) {
     if (g_keyManager.TestKeysPressed(2)) {
         return 1;
     }
-    return HitTestCursorWindowTouch_0205d97c(arg0 + Enum_ov003_0215dd00_152) == 2;
+    return HitTestCursorWindowTouch_0205d97c(inn + Enum_ov003_0215dd00_152) == 2;
 }
