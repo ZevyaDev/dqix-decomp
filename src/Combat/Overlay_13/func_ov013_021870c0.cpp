@@ -8,17 +8,17 @@ enum { Enum_ov013_021870c0_105 = 0x69 };
 #endif
 
 extern "C" void func_ov013_021878b0(void* arg0);
-extern "C" void func_ov013_02187784(void* arg0);
+extern "C" void DrawSkillEntriesPanelSkillIcons_ov013_02187784(void* panel);
 
-// USA: func_ov013_021870c0
-extern "C" ARM void func_ov013_021870c0(void* arg0) {
-	unsigned char* var0 = (unsigned char*)arg0;
-	if (var0[Enum_ov013_021870c0_105] & 1) {
-		func_ov013_021878b0(arg0);
+// USA: UpdateSkillEntriesPanel_ov013_021870c0
+extern "C" ARM void UpdateSkillEntriesPanel_ov013_021870c0(void* panel) {
+	unsigned char* panelBytes = (unsigned char*)panel;
+	if (panelBytes[Enum_ov013_021870c0_105] & 1) {
+		func_ov013_021878b0(panel);
 	}
 #if !defined(jpn)
-	if (var0[0x64] == 1) {
-		func_ov013_02187784(arg0);
+	if (panelBytes[0x64] == 1) {
+		DrawSkillEntriesPanelSkillIcons_ov013_02187784(panel);
 	}
 #endif
 }

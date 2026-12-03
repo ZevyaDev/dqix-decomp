@@ -5,7 +5,7 @@ struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 struct Struct_ov002_021682c0;
 struct SafeAllocator;
-extern "C" void func_ov013_02186e74(Struct_ov002_021682c0*, SafeAllocator*);
+extern "C" void CreateSkillEntriesPanelAllocators_ov013_02186e74(Struct_ov002_021682c0*, SafeAllocator*);
 extern "C" int GetMemberListEntry_ov002_021574d4(void*, int);
 extern "C" void SaveMenuCursors_ov002_0215a878(char*);
 extern "C" void func_ov002_0215b428(unsigned char*);
@@ -14,7 +14,7 @@ extern "C" void func_ov002_0215b428(unsigned char*);
 #else
 #define RG(usa, jpn) (usa)
 #endif
-extern "C" void func_ov013_02186eec(void*, int);
+extern "C" void InitSkillEntriesPanel_ov013_02186eec(void*, int);
 
 // USA: InitSkillPointAllocation_ov002_021682c0
 extern "C" ARM void InitSkillPointAllocation_ov002_021682c0(char* menu) {
@@ -27,8 +27,8 @@ extern "C" ARM void InitSkillPointAllocation_ov002_021682c0(char* menu) {
     func_ov002_0215b428((unsigned char*)menu);
 #endif
     ((SafeAllocator*)(menu + RG(0x850, 0x7b4)))->Reset();
-    func_ov013_02186eec(menu + RG(0x1d04, 0x1bc8), 1);
-    func_ov013_02186e74((Struct_ov002_021682c0*)(menu + RG(0x1d04, 0x1bc8)), (SafeAllocator*)(menu + RG(0x850, 0x7b4)));
+    InitSkillEntriesPanel_ov013_02186eec(menu + RG(0x1d04, 0x1bc8), 1);
+    CreateSkillEntriesPanelAllocators_ov013_02186e74((Struct_ov002_021682c0*)(menu + RG(0x1d04, 0x1bc8)), (SafeAllocator*)(menu + RG(0x850, 0x7b4)));
     *(unsigned char*)(menu + RG(0x1d6b, 0x1c1b)) = GetMemberListEntry_ov002_021574d4(menu, *(short*)(menu + RG(0x1c08, 0x1ad0)));
     (*(int*)(menu + RG(0x1bc0, 0x1a88)))++;
 }

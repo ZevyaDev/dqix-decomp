@@ -39,15 +39,15 @@ extern "C" void SuspendMapDisplay_020dc2bc(void);
 extern "C" void ClearSkillTable_0209a338(Struct_ov002_02168d54_2* table);
 extern "C" void BuildSkillTable_0209a470(Struct_ov002_02168d54_3* table, SafeAllocator* allocator, Struct_ov002_02168d54_4* scriptData, int scriptSize);
 int IsSubBrightnessTransitionActive(GameResources* resources);
-extern "C" int func_ov013_021870f0(char* arg0);
-extern "C" void func_ov013_02184360(char* arg0, int arg1);
-extern "C" void func_ov013_02184cf0(char* arg0, SafeAllocator* arg1);
+extern "C" int LoadSkillEntriesPanel_ov013_021870f0(char* panel);
+extern "C" void InitSkillPointAllocationWindows_ov013_02184360(char* allocationWindows, int battleUI);
+extern "C" void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(char* allocationWindows, SafeAllocator* allocator);
 extern "C" int GetMemberListEntry_ov002_021574d4(void* menu, int listIndex);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void func_ov013_02184b4c(char* arg0, GameObject* arg1);
+extern "C" void SetSkillPointAllocationMember_ov013_02184b4c(char* allocationWindows, GameObject* member);
 extern "C" void UpdateSkillPointAllocationScreen_ov002_02168354(char* menu);
-extern "C" void func_ov013_0218782c(char* arg0, int arg1, int arg2);
-extern "C" void func_ov013_021870c0(void* arg0);
+extern "C" void SetSkillEntriesPanelSkill_ov013_0218782c(char* panel, int memberIndex, int skillRow);
+extern "C" void UpdateSkillEntriesPanel_ov013_021870c0(void* panel);
 extern "C" void ShowLearnedSkillMessage_ov002_021685bc(char* menu);
 extern "C" void UpdateLearnedSkillMessage_ov002_0216885c(char* menu);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -59,7 +59,7 @@ extern "C" void LoadSelectionScript_0209fee4(Struct_ov002_02168d54_7* script, Sa
 extern "C" void QueueSelectionScriptEntry_0209ff64(Struct_ov002_02168d54_5* script, int entryId);
 extern "C" void UpdateSelectionScript_0209ff6c(Struct_ov002_02168d54_6* script);
 extern "C" int IsSelectionScriptIdle_ov002_02168c00(unsigned char* script);
-extern "C" void func_ov013_02186fa0(char* arg0);
+extern "C" void DestroySkillEntriesPanel_ov013_02186fa0(char* panel);
 extern "C" void AwardScriptAccolades_ov002_021688f8(char* menu);
 extern "C" void DestroyStringList_020727ec(Struct_ov002_02168d54_8* stringList);
 extern "C" void func_020e5280(void* arg0);
@@ -118,7 +118,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 2) {
-        if (func_ov013_021870f0(arg0 + REGION_VALUE(0x1bc8, 0x1d04))) {
+        if (LoadSkillEntriesPanel_ov013_021870f0(arg0 + REGION_VALUE(0x1bc8, 0x1d04))) {
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 3) {
@@ -127,13 +127,13 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 4) {
         if (!IsSubBrightnessTransitionActive(resources)) {
             ((SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)))->Reset();
-            func_ov013_02184360(arg0 + REGION_VALUE(0x1c20, 0x1d70), 0);
-            func_ov013_02184cf0(arg0 + REGION_VALUE(0x1c20, 0x1d70), (SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)));
+            InitSkillPointAllocationWindows_ov013_02184360(arg0 + REGION_VALUE(0x1c20, 0x1d70), 0);
+            CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(arg0 + REGION_VALUE(0x1c20, 0x1d70), (SafeAllocator*)(arg0 + REGION_VALUE(0x78c, 0x828)));
             *(int*)(arg0 + REGION_VALUE(0x1c38, 0x1d88)) = *(int*)(arg0 + REGION_VALUE(0x19c0, 0x1a68));
             *(short*)(arg0 + REGION_VALUE(0x1c3c, 0x1d8c)) = 0;
             GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, GetMemberListEntry_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08))));
             if (member) {
-                func_ov013_02184b4c(arg0 + REGION_VALUE(0x1c20, 0x1d70), member);
+                SetSkillPointAllocationMember_ov013_02184b4c(arg0 + REGION_VALUE(0x1c20, 0x1d70), member);
             }
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }
@@ -142,22 +142,22 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
 #if !defined(jpn)
         int skillRow = *(int*)(arg0 + 0x23cc);
         int memberIndex = GetMemberListEntry_ov002_021574d4(arg0, *(short*)(arg0 + REGION_VALUE(0x1ad0, 0x1c08)));
-        func_ov013_0218782c(arg0 + REGION_VALUE(0x1bc8, 0x1d04), (signed char)memberIndex, (unsigned char)skillRow);
-        func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+        SetSkillEntriesPanelSkill_ov013_0218782c(arg0 + REGION_VALUE(0x1bc8, 0x1d04), (signed char)memberIndex, (unsigned char)skillRow);
+        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 6) {
 #if !defined(jpn)
-        func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
         ShowLearnedSkillMessage_ov002_021685bc(arg0);
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 7) {
 #if !defined(jpn)
-        func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
         UpdateLearnedSkillMessage_ov002_0216885c(arg0);
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 8) {
 #if !defined(jpn)
-        func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
         char* messageWindow = (char*)GetMessageWindow_020421a0();
         if (*(int*)(messageWindow + REGION_VALUE(0x868, 0x998)) != 0) {
@@ -186,7 +186,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
         *(int*)(arg0 + REGION_VALUE(0x228c, 0x2458)) = loader->QueueLoadFile(&data_ov002_0216d368, NULL);
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 9) {
 #if !defined(jpn)
-        func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
         if (loader->GetTaskStatus(*(int*)(arg0 + REGION_VALUE(0x228c, 0x2458))) != 0) {
             void* scriptFile;
@@ -206,10 +206,10 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
         }
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 0xa) {
 #if !defined(jpn)
-        func_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
 #endif
         if (!IsSubBrightnessTransitionActive(resources)) {
-            func_ov013_02186fa0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
+            DestroySkillEntriesPanel_ov013_02186fa0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));
             ((SafeAllocator*)(arg0 + REGION_VALUE(0x7b4, 0x850)))->Reset();
             (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)))++;
         }

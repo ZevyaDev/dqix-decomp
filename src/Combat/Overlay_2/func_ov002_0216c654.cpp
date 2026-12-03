@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define func_ov013_021846a0 func_ov013_021856dc
-#endif
 
 #include "GameState/GameState.h"
 #include "Memory/SafeAllocator.h"
@@ -32,8 +29,8 @@ extern "C" void RestartMapDisplay_020dc2d0(int);
 extern "C" void func_ov023_021e7340(char *);
 extern "C" void func_ov023_021eb414(char *);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(char *);
-extern "C" void func_ov013_02186fa0(char *);
-extern "C" void func_ov013_021846a0(char *);
+extern "C" void DestroySkillEntriesPanel_ov013_02186fa0(char *);
+extern "C" void DestroySkillPointAllocationWindows_ov013_021846a0(char *);
 extern "C" void *func_020d6c00();
 extern "C" int func_02046708(struct GlobalFlags_02012de8 *, unsigned int);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4 *, unsigned int);
@@ -106,9 +103,9 @@ extern "C" ARM void func_ov002_0216c654(char *arg0) {
         S32(0x1bc0 + Enum_ov002_0216c654_0)                        = 7;
     } else if (var1 == 6) {
         if (IsSubBrightnessTransitionActive(var0)) return;
-        func_ov013_02186fa0(arg0 + 0x104 + 0x1c00 + Enum_ov002_0216c654_0_2);
+        DestroySkillEntriesPanel_ov013_02186fa0(arg0 + 0x104 + 0x1c00 + Enum_ov002_0216c654_0_2);
         ((SafeAllocator *) (arg0 + 0x850 + Enum_ov002_0216c654_0_6))->Reset();
-        func_ov013_021846a0(arg0 + 0xd70 + 0x1000 + Enum_ov002_0216c654_0_7);
+        DestroySkillPointAllocationWindows_ov013_021846a0(arg0 + 0xd70 + 0x1000 + Enum_ov002_0216c654_0_7);
         S32(0x1bc0 + Enum_ov002_0216c654_0) = 7;
     } else if (var1 == 7) {
         void *var2 = func_020d6c00();

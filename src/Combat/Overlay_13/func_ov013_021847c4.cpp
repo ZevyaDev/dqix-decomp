@@ -1,8 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov013_021846a0 func_ov013_021856dc
-#define func_ov013_02184d80 func_ov013_02185db4
-#define func_ov013_02186160 func_ov013_02187178
 #define func_ov013_0218678c func_ov013_02187ab8
 #define func_ov013_0218683c func_ov013_02187b68
 #else
@@ -41,107 +38,107 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*
 
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern "C" void func_ov013_02186bd4(void* arg0);
-extern "C" void func_ov013_02184d80(void* arg0);
-extern "C" void func_ov013_02186160(void* arg0);
+extern "C" void RefreshSkillPointAllocationWindowText_ov013_02186bd4(void* allocationWindows);
+extern "C" void LoadSkillPointAllocationWindows_ov013_02184d80(void* allocationWindows);
+extern "C" void UpdateSkillPointAllocationRows_ov013_02186160(void* allocationWindows);
 extern "C" void func_ov013_0218678c(void* arg0);
 extern "C" void func_ov013_021864f0(void* arg0);
 extern "C" void func_ov013_0218683c(void* arg0);
-extern "C" void func_ov013_02186590(void* arg0);
-extern "C" void func_ov013_021846a0(void* arg0);
+extern "C" void UpdateSkillPointAllocationChoice_ov013_02186590(void* allocationWindows);
+extern "C" void DestroySkillPointAllocationWindows_ov013_021846a0(void* allocationWindows);
 
-// USA: func_ov013_021847c4
-extern "C" ARM unsigned char func_ov013_021847c4(void* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    GameState* var1;
-    void* var2;
+// USA: UpdateSkillPointAllocationWindows_ov013_021847c4
+extern "C" ARM unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void* allocationWindows, int ticks) {
+    unsigned char* allocationWindowsBytes = (unsigned char*)allocationWindows;
+    GameState* gameState;
+    void* lastOpenedWindow;
     int var3;
 
-    *(int*)(var0 + 0x14) = arg1;
-    var1 = GameState::GetInstance();
-    *(int*)(var0 + R(0x5d0,0x644)) = var1->GetTickCount();
+    *(int*)(allocationWindowsBytes + 0x14) = ticks;
+    gameState = GameState::GetInstance();
+    *(int*)(allocationWindowsBytes + R(0x5d0,0x644)) = gameState->GetTickCount();
 
-    var2 = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)(var0 + R(0x34,0x38)));
-    if (var2 != 0) {
-        if (IsTextWindowReady_0204c7cc((unsigned char*)var2) != 0) {
-            if ((((unsigned char*)var2)[0xc5] & 2) == 0) {
-                SetMenuCursorTouchedIndex_0205bc24(var0 + R(0x38,0x3c), -1);
+    lastOpenedWindow = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)(allocationWindowsBytes + R(0x34,0x38)));
+    if (lastOpenedWindow != 0) {
+        if (IsTextWindowReady_0204c7cc((unsigned char*)lastOpenedWindow) != 0) {
+            if ((((unsigned char*)lastOpenedWindow)[0xc5] & 2) == 0) {
+                SetMenuCursorTouchedIndex_0205bc24(allocationWindowsBytes + R(0x38,0x3c), -1);
             }
         }
     }
 
-    *(int*)(var0 + R(0x5d4,0x648)) = UpdateTextWindowManager_0205d0e0(var0 + R(0x34,0x38), *(int*)(var0 + R(0x5d0,0x644)));
-    UpdateChoiceList_0205c904(var0 + R(0x3d0,0x3d4), *(int*)(var0 + R(0x5d0,0x644)));
+    *(int*)(allocationWindowsBytes + R(0x5d4,0x648)) = UpdateTextWindowManager_0205d0e0(allocationWindowsBytes + R(0x34,0x38), *(int*)(allocationWindowsBytes + R(0x5d0,0x644)));
+    UpdateChoiceList_0205c904(allocationWindowsBytes + R(0x3d0,0x3d4), *(int*)(allocationWindowsBytes + R(0x5d0,0x644)));
 
     {
-        int var4 = GetMessageWindow_020421a0();
-        struct SpriteAnimationList_0205a330* var5 = *(struct SpriteAnimationList_0205a330**)(var4 + R(0x230,0x2e0));
-        if (var5 != 0) {
-            ((OBJSpriteSet::List*)(var5))->UpdateAll(var1->GetTickCount());
+        int messageWindow = GetMessageWindow_020421a0();
+        struct SpriteAnimationList_0205a330* spriteList = *(struct SpriteAnimationList_0205a330**)(messageWindow + R(0x230,0x2e0));
+        if (spriteList != 0) {
+            ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount());
         }
     }
 
-    if (var0[R(0x5cb,0x63f)] != 0) {
-        if (var0[R(0x5cc,0x640)] != 0) {
-            ResetTouchMenuCursorInput_0205bc10((struct Struct_0205bc10*)(var0 + R(0x38,0x3c)));
+    if (allocationWindowsBytes[R(0x5cb,0x63f)] != 0) {
+        if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) {
+            ResetTouchMenuCursorInput_0205bc10((struct Struct_0205bc10*)(allocationWindowsBytes + R(0x38,0x3c)));
         }
-        if (var0[R(0x5c8,0x63c)] == 1) {
-            var0[R(0xe5,0xe9)] = 0;
-            *(int*)(var0 + R(0x3c,0x40)) = 1;
-            *(int*)(var0 + R(0x8c,0x90)) = 1;
-            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var0 + R(0x38,0x3c)), 1, 6, 0);
-            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var0 + R(0x88,0x8c)), 1, 6, 0);
-            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + R(0x38,0x3c)), 6);
-            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + R(0x88,0x8c)), 6);
-            var3 = *(int*)(var0 + R(0x5e4,0x65c));
-            SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(var0 + R(0x38,0x3c)), var3);
-            SetMenuCursorIndex_0205bb04(var0 + R(0x88,0x8c), var3);
-            func_ov013_02186bd4(arg0);
+        if (allocationWindowsBytes[R(0x5c8,0x63c)] == 1) {
+            allocationWindowsBytes[R(0xe5,0xe9)] = 0;
+            *(int*)(allocationWindowsBytes + R(0x3c,0x40)) = 1;
+            *(int*)(allocationWindowsBytes + R(0x8c,0x90)) = 1;
+            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(allocationWindowsBytes + R(0x38,0x3c)), 1, 6, 0);
+            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(allocationWindowsBytes + R(0x88,0x8c)), 1, 6, 0);
+            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(allocationWindowsBytes + R(0x38,0x3c)), 6);
+            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(allocationWindowsBytes + R(0x88,0x8c)), 6);
+            var3 = *(int*)(allocationWindowsBytes + R(0x5e4,0x65c));
+            SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(allocationWindowsBytes + R(0x38,0x3c)), var3);
+            SetMenuCursorIndex_0205bb04(allocationWindowsBytes + R(0x88,0x8c), var3);
+            RefreshSkillPointAllocationWindowText_ov013_02186bd4(allocationWindows);
         }
-        if (var0[R(0x5c8,0x63c)] == 3 && var0[R(0x5cc,0x640)] != 0) {
-            var0[R(0xe5,0xe9)] = 3;
-            *(int*)(var0 + R(0x3c,0x40)) = 1;
-            *(int*)(var0 + R(0x8c,0x90)) = 1;
-            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var0 + R(0x38,0x3c)), 1, 2, 0);
-            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var0 + R(0x88,0x8c)), 1, 2, 0);
-            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + R(0x38,0x3c)), 2);
-            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + R(0x88,0x8c)), 2);
-            SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(var0 + R(0x38,0x3c)), 0);
-            SetMenuCursorIndex_0205bb04(var0 + R(0x88,0x8c), 0);
+        if (allocationWindowsBytes[R(0x5c8,0x63c)] == 3 && allocationWindowsBytes[R(0x5cc,0x640)] != 0) {
+            allocationWindowsBytes[R(0xe5,0xe9)] = 3;
+            *(int*)(allocationWindowsBytes + R(0x3c,0x40)) = 1;
+            *(int*)(allocationWindowsBytes + R(0x8c,0x90)) = 1;
+            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(allocationWindowsBytes + R(0x38,0x3c)), 1, 2, 0);
+            SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(allocationWindowsBytes + R(0x88,0x8c)), 1, 2, 0);
+            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(allocationWindowsBytes + R(0x38,0x3c)), 2);
+            SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(allocationWindowsBytes + R(0x88,0x8c)), 2);
+            SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(allocationWindowsBytes + R(0x38,0x3c)), 0);
+            SetMenuCursorIndex_0205bb04(allocationWindowsBytes + R(0x88,0x8c), 0);
         }
-        var0[R(0x5cb,0x63f)] = 0;
-        return var0[R(0x5c8,0x63c)];
+        allocationWindowsBytes[R(0x5cb,0x63f)] = 0;
+        return allocationWindowsBytes[R(0x5c8,0x63c)];
     }
 
-    switch (var0[R(0x5c8,0x63c)]) {
+    switch (allocationWindowsBytes[R(0x5c8,0x63c)]) {
         case 0:
-            func_ov013_02184d80(arg0);
+            LoadSkillPointAllocationWindows_ov013_02184d80(allocationWindows);
             break;
         case 1:
-            func_ov013_02186160(arg0);
+            UpdateSkillPointAllocationRows_ov013_02186160(allocationWindows);
             break;
         case 2:
-            if (var0[R(0x5cc,0x640)] != 0) func_ov013_0218678c(arg0);
-            else func_ov013_021864f0(arg0);
+            if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) func_ov013_0218678c(allocationWindows);
+            else func_ov013_021864f0(allocationWindows);
             break;
         case 3:
         case 4:
-            if (var0[R(0x5cc,0x640)] != 0) func_ov013_0218683c(arg0);
-            else func_ov013_02186590(arg0);
+            if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) func_ov013_0218683c(allocationWindows);
+            else UpdateSkillPointAllocationChoice_ov013_02186590(allocationWindows);
             break;
         case 5:
-            func_ov013_021846a0(arg0);
+            DestroySkillPointAllocationWindows_ov013_021846a0(allocationWindows);
             break;
     }
 
     for (var3 = 0; var3 < 4; var3++) {
-        unsigned char* var6 = var0 + var3;
-        unsigned char var7 = var6[R(0x5c4,0x638)];
-        struct TextWindowManager_0205d81c* var8 = (struct TextWindowManager_0205d81c*)(var0 + R(0x34,0x38));
-        SetTextWindowPalette_0205deb4(var8, (unsigned char)var3, var7);
+        unsigned char* paletteBase = allocationWindowsBytes + var3;
+        unsigned char palette = paletteBase[R(0x5c4,0x638)];
+        struct TextWindowManager_0205d81c* windowManager = (struct TextWindowManager_0205d81c*)(allocationWindowsBytes + R(0x34,0x38));
+        SetTextWindowPalette_0205deb4(windowManager, (unsigned char)var3, palette);
     }
 
-    var0[R(0x5cb,0x63f)] = (var0[R(0x5c8,0x63c)] != var0[R(0x5c9,0x63d)]) ? 1 : 0;
-    var0[R(0x5c9,0x63d)] = var0[R(0x5c8,0x63c)];
-    return var0[R(0x5c8,0x63c)];
+    allocationWindowsBytes[R(0x5cb,0x63f)] = (allocationWindowsBytes[R(0x5c8,0x63c)] != allocationWindowsBytes[R(0x5c9,0x63d)]) ? 1 : 0;
+    allocationWindowsBytes[R(0x5c9,0x63d)] = allocationWindowsBytes[R(0x5c8,0x63c)];
+    return allocationWindowsBytes[R(0x5c8,0x63c)];
 }

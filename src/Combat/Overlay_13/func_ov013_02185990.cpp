@@ -7,9 +7,6 @@
 #include <globaldefs.h>
 #include "Resource/StringList.h"
 
-#if defined(jpn)
-#define func_ov013_02185990 func_ov013_02186b88
-#endif
 
 struct MenuCursor_0205ba68;
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
@@ -40,9 +37,9 @@ extern "C" void InitChoiceList_0205c790(char* choiceList);
 
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov013_02185990
-extern "C" ARM void func_ov013_02185990(unsigned char* arg0) {
-    unsigned char* var0 = arg0 + LOW_REGION(0, 0x3d4);
+// USA: OpenSkillPointAllocationChoiceList_ov013_02185990
+extern "C" ARM void OpenSkillPointAllocationChoiceList_ov013_02185990(unsigned char* allocationWindows) {
+    unsigned char* var0 = allocationWindows + LOW_REGION(0, 0x3d4);
 
     InitChoiceList_0205c790((char*)(var0 + LOW_REGION(0x3d0, 0)));
 
@@ -54,11 +51,11 @@ extern "C" ARM void func_ov013_02185990(unsigned char* arg0) {
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + LOW_REGION(0x3f0, 0x20)), 2);
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + LOW_REGION(0x440, 0x70)), 2);
 
-    int var1 = ((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + LOW_REGION(0x5ac, 0x620))))->GetString(0xa));
-    AddChoiceListEntry_0205cb74((char*)(var0 + LOW_REGION(0x3d0, 0)), var1);
+    int yesText = ((int)((StringList*)((struct Struct_0201099c_3*)(allocationWindows + LOW_REGION(0x5ac, 0x620))))->GetString(0xa));
+    AddChoiceListEntry_0205cb74((char*)(var0 + LOW_REGION(0x3d0, 0)), yesText);
 
-    int var2 = ((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + LOW_REGION(0x5ac, 0x620))))->GetString(0xb));
-    AddChoiceListEntry_0205cb74((char*)(var0 + LOW_REGION(0x3d0, 0)), var2);
+    int noText = ((int)((StringList*)((struct Struct_0201099c_3*)(allocationWindows + LOW_REGION(0x5ac, 0x620))))->GetString(0xb));
+    AddChoiceListEntry_0205cb74((char*)(var0 + LOW_REGION(0x3d0, 0)), noText);
 
     *(unsigned short*)(var0 + LOW_REGION(0x484, 0xb4)) = 0xc2;
     *(unsigned short*)(var0 + LOW_REGION(0x486, 0xb6)) = 0x92;
@@ -82,10 +79,10 @@ extern "C" ARM void func_ov013_02185990(unsigned char* arg0) {
     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
 
 #if !defined(jpn)
-    short var3 = *(short*)(var0 + 0xb6);
-    short var4 = *(short*)(var0 + 0xb8);
-    *(unsigned short*)(var0 + 0xb4) = 0xfe - var4;
-    *(unsigned short*)(var0 + 0xb6) = var3;
+    short frameY = *(short*)(var0 + 0xb6);
+    short frameWidth = *(short*)(var0 + 0xb8);
+    *(unsigned short*)(var0 + 0xb4) = 0xfe - frameWidth;
+    *(unsigned short*)(var0 + 0xb6) = frameY;
     func_0205cc50(var0, 0, -4);
 #endif
 }

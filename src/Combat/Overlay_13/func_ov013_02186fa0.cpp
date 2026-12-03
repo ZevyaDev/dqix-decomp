@@ -26,45 +26,45 @@ extern "C" void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* sav
 struct BGControlSave_02074bf4;
 extern "C" void RestoreSubBGControl_02074bf4(struct BGControlSave_02074bf4* save);
 
-// USA: func_ov013_02186fa0
-extern "C" ARM void func_ov013_02186fa0(unsigned char* arg0) {
-    FontLoader_0208cb08* var0 = GetFontLoader_02094a00();
-    ClearLoadedFontSet_02094b38(var0, 0x68);
-    CancelFontLoad_02094ab0(var0);
+// USA: DestroySkillEntriesPanel_ov013_02186fa0
+extern "C" ARM void DestroySkillEntriesPanel_ov013_02186fa0(unsigned char* panel) {
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    ClearLoadedFontSet_02094b38(fontLoader, 0x68);
+    CancelFontLoad_02094ab0(fontLoader);
 
-    if (arg0[R(0x50,0x64)] == 0) {
-        void* var1 = ((void*)((BGLayer*)((struct BGLayer_0204af14*)(arg0 + 0x28)))->GetSprite(0));
-        void* var2;
-        if (var1 != 0 && (var2 = *(void**)((char*)var1 + 0xc)) != 0) {
-            memset(var2, 0, 0x600);
-            CleanInvalidateCacheRange((const void*)(var2), 0x20);
-            LoadToMainBG1CharacterData((const void*)((int)var2), 0, 0x20);
-            ((BGLayer*)((struct BGLayer_02020cb8_2*)(arg0 + 0x28)))->CleanCacheAndUploadIndexBuffer((const void*)(var2));
+    if (panel[R(0x50,0x64)] == 0) {
+        void* sprite = ((void*)((BGLayer*)((struct BGLayer_0204af14*)(panel + 0x28)))->GetSprite(0));
+        void* indexBuffer;
+        if (sprite != 0 && (indexBuffer = *(void**)((char*)sprite + 0xc)) != 0) {
+            memset(indexBuffer, 0, 0x600);
+            CleanInvalidateCacheRange((const void*)(indexBuffer), 0x20);
+            LoadToMainBG1CharacterData((const void*)((int)indexBuffer), 0, 0x20);
+            ((BGLayer*)((struct BGLayer_02020cb8_2*)(panel + 0x28)))->CleanCacheAndUploadIndexBuffer((const void*)(indexBuffer));
         }
 
-        RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(arg0 + 0x14));
+        RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(panel + 0x14));
         {
-            volatile unsigned int* var3 = (unsigned int*)0x4000000;
-            *var3 = (*var3 & ~0x1f00) | (*(unsigned int*)(arg0 + R(0x4c,0x60)) << 8);
+            volatile unsigned int* mainDisplayControl = (unsigned int*)0x4000000;
+            *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | (*(unsigned int*)(panel + R(0x4c,0x60)) << 8);
         }
     } else {
-        RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)(arg0 + 0x14));
+        RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)(panel + 0x14));
         {
-            volatile unsigned int* var4 = (unsigned int*)0x4001000;
-            *var4 = (*var4 & ~0x1f00) | (*(unsigned int*)(arg0 + R(0x4c,0x60)) << 8);
+            volatile unsigned int* subDisplayControl = (unsigned int*)0x4001000;
+            *subDisplayControl = (*subDisplayControl & ~0x1f00) | (*(unsigned int*)(panel + R(0x4c,0x60)) << 8);
         }
     }
 
-    if (*(int*)(arg0 + R(0x48,0x5c)) >= 0) {
-        int var5 = (int)BackgroundLoader::GetInstance();
-        ((BackgroundLoader*)(var5))->RemoveTask((int)(*(int*)(arg0 + R(0x48,0x5c))));
-        *(int*)(arg0 + R(0x48,0x5c)) = -1;
+    if (*(int*)(panel + R(0x48,0x5c)) >= 0) {
+        int loader = (int)BackgroundLoader::GetInstance();
+        ((BackgroundLoader*)(loader))->RemoveTask((int)(*(int*)(panel + R(0x48,0x5c))));
+        *(int*)(panel + R(0x48,0x5c)) = -1;
     }
 
-    if (*(void**)(arg0 + 0x0) == 0) return;
+    if (*(void**)(panel + 0x0) == 0) return;
 
-    unsigned char var6;
-    for (var6 = 0; var6 < R(4,5); var6++) {
-        ((SafeAllocator*)(*(void**)(arg0 + 0x0)))[var6].Destroy();
+    unsigned char i;
+    for (i = 0; i < R(4,5); i++) {
+        ((SafeAllocator*)(*(void**)(panel + 0x0)))[i].Destroy();
     }
 }

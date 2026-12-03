@@ -50,13 +50,13 @@ struct Struct_ov000_02160c84 {
 
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void* display);
 extern "C" void func_ov000_02175480(void* arg0);
-extern "C" void func_ov013_02184a58(void* arg0);
+extern "C" void DrawSkillPointAllocationWindows_ov013_02184a58(void* allocationWindows);
 extern "C" void RedrawTextWindows_ov023_021d8c60(struct Struct_ov023_021d8c60* panel);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
 extern "C" int GetCurrentSubOverlay_020a1fa8(void);
 extern "C" struct MessageWindow_020444e0* GetMessageWindow_020421a0();
 extern "C" void DrawMessageWindow_020444e0(struct MessageWindow_020444e0* window);
-extern "C" void func_ov013_02187784(void* arg0);
+extern "C" void DrawSkillEntriesPanelSkillIcons_ov013_02187784(void* panel);
 extern "C" void func_ov000_02173954(char* arg0);
 extern "C" void func_0203a0b4(struct Struct_0203a588_2* arg0);
 extern "C" void func_ov000_0218251c(void* arg0);
@@ -70,10 +70,10 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
         }
         if (battleScene->unknown_5574_) {
             func_ov000_02175480(battleScene->unknown_3760_);
-            func_ov013_02184a58(battleScene->unknown_5574_);
+            DrawSkillPointAllocationWindows_ov013_02184a58(battleScene->unknown_5574_);
 #if !defined(jpn)
             if (battleScene->unknown_5578_) {
-                func_ov013_02187784(battleScene->unknown_5578_);
+                DrawSkillEntriesPanelSkillIcons_ov013_02187784(battleScene->unknown_5578_);
             }
 #endif
         } else if (battleScene->unknown_5588_) {

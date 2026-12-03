@@ -12,7 +12,7 @@ struct Struct_ov013_021846a0_2 {
 #else
     char unknown1_0_[0x620];
 #endif
-    char unknown_620_[0x18];
+    char stringList_620_[0x18];
     unsigned char unknown_638_[4];
     unsigned char unknown_63c_;
     unsigned char unknown_63d_;
@@ -37,7 +37,7 @@ struct Struct_ov013_021846a0_2 {
     int unknown_688_[5];
     unsigned char unknown_69c_[5];
     char unknown_6a1_[8];
-    unsigned char unknown_6a9_[5];
+    unsigned char skills_6a9_[5];
 };
 
 struct Struct_0201099c_3;
@@ -54,147 +54,147 @@ extern "C" int AppendHorizontalLineTag_02041cc0(char* buffer, int y);
 extern "C" int AppendVerticalLineSegmentTag_02041d48(char* buffer, int colorIndex, int x, int top, int bottom);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
-// USA: func_ov013_02185424
-extern "C" ARM void func_ov013_02185424(Struct_ov013_021846a0_2* arg0, char* arg1) {
-    char var0[0x100];
-    __clear(var0, 0x100);
+// USA: BuildSkillPointAllocationWindowText_ov013_02185424
+extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov013_021846a0_2* allocationWindows, char* buffer) {
+    char lineText[0x100];
+    __clear(lineText, 0x100);
 
 #if defined(jpn)
     int var1 = 0x10;
     int var2 = 0x78 - (int)(((float)var1 / 4.0f) * 12.0f);
-    int var3 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2718));
-    sprintf(var0, (const char*)var3, var2);
-    AppendText_02042058(arg1, var0);
+    int var3 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2718));
+    sprintf(lineText, (const char*)var3, var2);
+    AppendText_02042058(buffer, lineText);
 #else
-    char* var4 = (char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2718));
-    int var5 = func_020420e8(var4, 0);
-    AppendXPositionTag_02041a28(var0, (0xf0 - var5) >> 1);
-    AppendText_02042058(var0, var4);
-    func_02041fac(arg1, (int)var0, 0x10);
+    char* title = (char*)((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2718));
+    int titleWidth = func_020420e8(title, 0);
+    AppendXPositionTag_02041a28(lineText, (0xf0 - titleWidth) >> 1);
+    AppendText_02042058(lineText, title);
+    func_02041fac(buffer, (int)lineText, 0x10);
 
 #endif
 
-    if (arg0->unknown_648_ == 2) {
-        AppendFrameTag_02041c08(arg1, arg0->unknown_65c_, 8, 3, 6, 2);
+    if (allocationWindows->unknown_648_ == 2) {
+        AppendFrameTag_02041c08(buffer, allocationWindows->unknown_65c_, 8, 3, 6, 2);
     }
-    AppendCursorTag_02041ea4(arg1, arg0->unknown_65c_);
+    AppendCursorTag_02041ea4(buffer, allocationWindows->unknown_65c_);
 
-    for (unsigned char var6 = 0; var6 < 5; var6++) {
-        if (arg0->unknown_69c_[var6] == 0) {
-            AppendTextColorTag_02041e70(arg1, 0xf);
+    for (unsigned char i = 0; i < 5; i++) {
+        if (allocationWindows->unknown_69c_[i] == 0) {
+            AppendTextColorTag_02041e70(buffer, 0xf);
         } else {
-            AppendTextColorTag_02041e70(arg1, 3);
+            AppendTextColorTag_02041e70(buffer, 3);
         }
-        int var7 = (short)(arg0->unknown_6a9_[var6] + 0x64);
-        int var8 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(var7));
-        int var9 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2711));
-        sprintf(var0, (const char*)var9, var6, var8);
-        AppendText_02042058(arg1, var0);
-        if (var6 != 4) {
-            int var10 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0));
-            sprintf(var0, (const char*)var10);
+        int skillNameId = (short)(allocationWindows->skills_6a9_[i] + 0x64);
+        int skillName = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(skillNameId));
+        int nameFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2711));
+        sprintf(lineText, (const char*)nameFormat, i, skillName);
+        AppendText_02042058(buffer, lineText);
+        if (i != 4) {
+            int newline = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0));
+            sprintf(lineText, (const char*)newline);
         }
-        AppendText_02042058(arg1, var0);
+        AppendText_02042058(buffer, lineText);
     }
 
 #if defined(jpn)
-    func_020420e8(arg1, 0x15);
+    func_020420e8(buffer, 0x15);
 #else
-    func_02041a5c(arg1, 0x15);
+    func_02041a5c(buffer, 0x15);
 #endif
 
 #if defined(jpn)
     for (int var11 = 0; var11 < 5; var11++) {
         int var12;
-        if (arg0->unknown_69c_[var11] == 1) {
-            var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2712));
-            sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, arg0->unknown_688_[var11], arg0->unknown_674_[var11]);
-        } else if (var11 == arg0->unknown_65c_) {
-            if (arg0->unknown_688_[var11] == 0x64) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2713));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, arg0->unknown_688_[var11], var11 + 0xa, arg0->unknown_674_[var11], arg0->unknown_674_[var11] + arg0->unknown_688_[var11]);
+        if (allocationWindows->unknown_69c_[var11] == 1) {
+            var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2712));
+            sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11]);
+        } else if (var11 == allocationWindows->unknown_65c_) {
+            if (allocationWindows->unknown_688_[var11] == 0x64) {
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
             }
-            else if (arg0->unknown_688_[var11] >= 0xa) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2713));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, arg0->unknown_688_[var11], var11 + 0xa, arg0->unknown_674_[var11], arg0->unknown_674_[var11] + arg0->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[var11] >= 0xa) {
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
             }
-            else if (arg0->unknown_688_[var11] != 0) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2713));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, arg0->unknown_688_[var11], var11 + 0xa, arg0->unknown_674_[var11], arg0->unknown_674_[var11] + arg0->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[var11] != 0) {
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
             }
             else {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2714));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, arg0->unknown_688_[var11], var11 + 0xa, arg0->unknown_674_[var11]);
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2714));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11]);
             }
         } else {
-            if (arg0->unknown_688_[var11] == 0x64) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2715));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, arg0->unknown_688_[var11], arg0->unknown_674_[var11], arg0->unknown_674_[var11] + arg0->unknown_688_[var11]);
+            if (allocationWindows->unknown_688_[var11] == 0x64) {
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
             }
-            else if (arg0->unknown_688_[var11] >= 0xa) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2715));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, arg0->unknown_688_[var11], arg0->unknown_674_[var11], arg0->unknown_674_[var11] + arg0->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[var11] >= 0xa) {
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
             }
-            else if (arg0->unknown_688_[var11] != 0) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2715));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, arg0->unknown_688_[var11], arg0->unknown_674_[var11], arg0->unknown_674_[var11] + arg0->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[var11] != 0) {
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
             }
             else {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2716));
-                sprintf(var0, (const char*)var12, var11 * 0xd + 0x16, arg0->unknown_688_[var11], arg0->unknown_674_[var11]);
+                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2716));
+                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11]);
             }
         }
-        AppendText_02042058(arg1, var0);
+        AppendText_02042058(buffer, lineText);
         if (var11 != 4) {
-            int var13 = ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0));
-            AppendText_02042058(arg1, (const char*)var13);
+            int var13 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0));
+            AppendText_02042058(buffer, (const char*)var13);
         }
     }
 
 #else
-    int var14, var15;
-    for (var15 = 0; var15 < 5; var15++) {
-        var14 = var15 * 0xd;
-        int var16 = arg0->unknown_674_[var15];
-        int var17 = arg0->unknown_688_[var15];
-        int var18;
-        if (arg0->unknown_69c_[var15] == 1) {
-            var18 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2712));
-            sprintf(var0, (const char*)var18, var14 + 0x16, var17, var16);
-        } else if (var15 == arg0->unknown_65c_) {
-            if (var17 == 0) {
-                var18 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2714));
-                sprintf(var0, (const char*)var18, var14 + 0x16, 0xa, var17, 0xb, var16);
+    int rowY, row;
+    for (row = 0; row < 5; row++) {
+        rowY = row * 0xd;
+        int skillPoints = allocationWindows->unknown_674_[row];
+        int addedPoints = allocationWindows->unknown_688_[row];
+        int pointsFormat;
+        if (allocationWindows->unknown_69c_[row] == 1) {
+            pointsFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2712));
+            sprintf(lineText, (const char*)pointsFormat, rowY + 0x16, addedPoints, skillPoints);
+        } else if (row == allocationWindows->unknown_65c_) {
+            if (addedPoints == 0) {
+                pointsFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2714));
+                sprintf(lineText, (const char*)pointsFormat, rowY + 0x16, 0xa, addedPoints, 0xb, skillPoints);
             } else {
-                var18 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2713));
-                sprintf(var0, (const char*)var18, var14 + 0x16, 0xa, var17, 0xb, var16, var16 + var17);
+                pointsFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)pointsFormat, rowY + 0x16, 0xa, addedPoints, 0xb, skillPoints, skillPoints + addedPoints);
             }
         } else {
-            if (var17 == 0) {
-                var18 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2716));
-                sprintf(var0, (const char*)var18, var14 + 0x16, var17, var16);
+            if (addedPoints == 0) {
+                pointsFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2716));
+                sprintf(lineText, (const char*)pointsFormat, rowY + 0x16, addedPoints, skillPoints);
             } else {
-                var18 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2715));
-                sprintf(var0, (const char*)var18, var14 + 0x16, var17, var16, var16 + var17);
+                pointsFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)pointsFormat, rowY + 0x16, addedPoints, skillPoints, skillPoints + addedPoints);
             }
         }
-        AppendText_02042058(arg1, var0);
-        if (var15 != 4) {
-            int var19 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0));
-            AppendText_02042058(arg1, (const char*)var19);
+        AppendText_02042058(buffer, lineText);
+        if (row != 4) {
+            int newline = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0));
+            AppendText_02042058(buffer, (const char*)newline);
         }
     }
 
 #endif
 #if defined(jpn)
-    AppendHorizontalLineTag_02041cc0(arg1, 0x57);
-    AppendVerticalLineSegmentTag_02041d48(arg1, 0x7fff, 0x4a, 0x10, 0x57);
+    AppendHorizontalLineTag_02041cc0(buffer, 0x57);
+    AppendVerticalLineSegmentTag_02041d48(buffer, 0x7fff, 0x4a, 0x10, 0x57);
 #else
-    AppendHorizontalLineTag_02041cc0(arg1, 0x57);
-    AppendVerticalLineSegmentTag_02041d48(arg1, 0x7fff, 0x5a, 0x10, 0x57);
+    AppendHorizontalLineTag_02041cc0(buffer, 0x57);
+    AppendVerticalLineSegmentTag_02041d48(buffer, 0x7fff, 0x5a, 0x10, 0x57);
 #endif
 
-    int var20 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_620_))->GetString(0x2717));
-    sprintf(var0, (const char*)var20, arg0->unknown_66c_);
-    AppendText_02042058(arg1, var0);
+    int footerFormat = ((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2717));
+    sprintf(lineText, (const char*)footerFormat, allocationWindows->unknown_66c_);
+    AppendText_02042058(buffer, lineText);
 }

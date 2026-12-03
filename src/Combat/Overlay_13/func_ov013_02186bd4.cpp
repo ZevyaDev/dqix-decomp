@@ -10,7 +10,7 @@
 #include "std_library_functions.h"
 
 struct TextWindowManager_0205d5d0;
-extern "C" void func_ov013_02185424(void*, void*);
+extern "C" void BuildSkillPointAllocationWindowText_ov013_02185424(void*, void*);
 
 struct Struct_ov013_021846a0_2 {
 #if defined(jpn)
@@ -22,7 +22,7 @@ struct Struct_ov013_021846a0_2 {
     unsigned char unknown_38_[0xbc];
     char unknown_f4_[0x620 - 0xf4];
 #endif
-    char unknown_620_[0x18];
+    char stringList_620_[0x18];
     unsigned char unknown_638_[4];
     unsigned char unknown_63c_;
     unsigned char unknown_63d_;
@@ -49,18 +49,18 @@ struct Struct_ov013_021846a0_2 {
     int unknown_688_[5];
     unsigned char unknown_69c_[5];
     char unknown_6a1_[8];
-    unsigned char unknown_6a9_[5];
+    unsigned char skills_6a9_[5];
     char unknown_6ae_[0xe];
-    unsigned char unknown_6bc_;
+    unsigned char cursorSpriteFlags_6bc_;
 };
 
-// USA: func_ov013_02186bd4
-extern "C" ARM void func_ov013_02186bd4(Struct_ov013_021846a0_2* arg0) {
-    memset(arg0->unknown_658_, 0, LOW_REGION(0x800, 0x960));
-    func_ov013_02185424(arg0, arg0->unknown_658_);
+// USA: RefreshSkillPointAllocationWindowText_ov013_02186bd4
+extern "C" ARM void RefreshSkillPointAllocationWindowText_ov013_02186bd4(Struct_ov013_021846a0_2* allocationWindows) {
+    memset(allocationWindows->unknown_658_, 0, LOW_REGION(0x800, 0x960));
+    BuildSkillPointAllocationWindowText_ov013_02185424(allocationWindows, allocationWindows->unknown_658_);
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)arg0->unknown_34_, 0, (int)arg0->unknown_658_, 1);
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)allocationWindows->unknown_34_, 0, (int)allocationWindows->unknown_658_, 1);
 #else
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)arg0->unknown_38_, 0, (int)arg0->unknown_658_, 1, 0);
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)allocationWindows->unknown_38_, 0, (int)allocationWindows->unknown_658_, 1, 0);
 #endif
 }

@@ -16,7 +16,7 @@ extern "C" void func_ov023_021e7868(void *arg0);
 extern "C" void func_ov023_021e761c(void *arg0);
 #endif
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void *display);
-extern "C" void func_ov013_02184a58(void *arg0);
+extern "C" void DrawSkillPointAllocationWindows_ov013_02184a58(void *allocationWindows);
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(struct TextWindowManager_0205d1e0 *windowManager);
 extern "C" void DrawTextWindows_0205d228(struct TextWindowManager_0205d228 *windowManager);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274 *windowManager);
@@ -49,7 +49,7 @@ extern "C" ARM void DrawFieldMenu_ov002_02155dbc(char *menu) {
         DrawAccoladeDisplay_ov023_021eb4b8(*(void **) (menu + 0x2000 + LOW_REGION(0x298, 0x468)));
     }
     if (*(int *) (menu + 0x1000 + LOW_REGION(0xa80, 0xbb8)) == LOW_REGION(0x1f, 0x1e) && *(int *) (menu + 0x1000 + LOW_REGION(0xa88, 0xbc0)) > 4) {
-        func_ov013_02184a58(menu + LOW_REGION(0xc20, 0xd70) + 0x1000);
+        DrawSkillPointAllocationWindows_ov013_02184a58(menu + LOW_REGION(0xc20, 0xd70) + 0x1000);
     } else {
         char *windowBase = menu + LOW_REGION(0x220, 0x2c8);
         ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0 *) (windowBase + 0xc00));

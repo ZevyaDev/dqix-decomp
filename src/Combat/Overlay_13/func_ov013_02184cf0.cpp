@@ -10,20 +10,20 @@
 #include <globaldefs.h>
 #include "Memory/SafeAllocator.h"
 
-// USA: func_ov013_02184cf0
-extern "C" ARM void func_ov013_02184cf0(void* arg0, SafeAllocator* arg1) {
-    if (arg1 == 0) return;
+// USA: CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0
+extern "C" ARM void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(void* allocationWindows, SafeAllocator* allocator) {
+    if (allocator == 0) return;
 
-    if (*(unsigned char*)((char*)arg0 + R(0x5cc,0x640)) != 0) {
-        void* var0 = arg1->Allocate(0xc00);
-        ((SafeAllocator*)((char*)arg0 + R(0x598,0x60c)))->CreateTypeA(var0, 0xc00);
+    if (*(unsigned char*)((char*)allocationWindows + R(0x5cc,0x640)) != 0) {
+        void* stringListBuffer = allocator->Allocate(0xc00);
+        ((SafeAllocator*)((char*)allocationWindows + R(0x598,0x60c)))->CreateTypeA(stringListBuffer, 0xc00);
         return;
     }
 
-    unsigned int var1 = arg1->GetMaxPossibleAllocation();
-    void* var2 = arg1->Allocate(var1);
-    ((SafeAllocator*)arg0)->CreateTypeA(var2, var1);
-    ((SafeAllocator*)arg0)->Reset();
-    void* var3 = ((SafeAllocator*)arg0)->Allocate(0xc00);
-    ((SafeAllocator*)((char*)arg0 + R(0x598,0x60c)))->CreateTypeA(var3, 0xc00);
+    unsigned int freeSize = allocator->GetMaxPossibleAllocation();
+    void* buffer = allocator->Allocate(freeSize);
+    ((SafeAllocator*)allocationWindows)->CreateTypeA(buffer, freeSize);
+    ((SafeAllocator*)allocationWindows)->Reset();
+    void* stringListBuffer = ((SafeAllocator*)allocationWindows)->Allocate(0xc00);
+    ((SafeAllocator*)((char*)allocationWindows + R(0x598,0x60c)))->CreateTypeA(stringListBuffer, 0xc00);
 }

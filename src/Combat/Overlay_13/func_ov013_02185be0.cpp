@@ -12,7 +12,7 @@ struct Struct_ov013_021846a0_2 {
 #else
     char unknown1_0_[0x620];
 #endif
-    char unknown_620_[0x18];
+    char stringList_620_[0x18];
     unsigned char unknown_638_[4];
     unsigned char unknown_63c_;
     unsigned char unknown_63d_;
@@ -37,7 +37,7 @@ struct Struct_ov013_021846a0_2 {
     int unknown_688_[5];
     unsigned char unknown_69c_[5];
     char unknown_6a1_[8];
-    unsigned char unknown_6a9_[5];
+    unsigned char skills_6a9_[5];
 };
 
 struct Struct_0201099c_3;
@@ -61,10 +61,10 @@ extern "C" ARM void func_ov013_02185be0(Struct_ov013_021846a0_2* arg0, char* arg
     for (var1 = 0; var1 < 2; var1++) {
         __clear(var0, 0x20);
         AppendFontSizeTag_02041d9c(var0, 0xc);
-        AppendText_02042058(var0, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString((short)(var1 + 0xa))));
+        AppendText_02042058(var0, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString((short)(var1 + 0xa))));
         AppendMenuEntry_02041b70(arg1, var1, var0);
         if (var1 < 1) {
-            AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_620_))->GetString(0)));
+            AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(0)));
         }
     }
 }

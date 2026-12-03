@@ -15,17 +15,17 @@
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
-// USA: func_ov013_02184c8c
-extern "C" ARM void func_ov013_02184c8c(unsigned char* arg0, unsigned char* arg1) {
-    if (arg1 == 0 || *(unsigned char*)(arg0 + R(0x5ec,0x664)) == 0) return;
+// USA: ApplySkillPointAllocation_ov013_02184c8c
+extern "C" ARM void ApplySkillPointAllocation_ov013_02184c8c(unsigned char* allocationWindows, unsigned char* member) {
+    if (member == 0 || *(unsigned char*)(allocationWindows + R(0x5ec,0x664)) == 0) return;
 
-    unsigned char* var0 = (unsigned char*)func_02053c6c(arg1);
-    *(unsigned short*)(var0 + 0x564) = *(int*)(arg0 + R(0x5f4,0x66c));
+    unsigned char* memberData = (unsigned char*)func_02053c6c(member);
+    *(unsigned short*)(memberData + 0x564) = *(int*)(allocationWindows + R(0x5f4,0x66c));
 
-    for (int var1 = 0; var1 < 5; var1++) {
-        unsigned char* var2 = arg0 + var1;
-        unsigned char var3 = var2[R(0x631,0x6a9)];
-        int var4 = *(int*)(arg0 + R(0x5fc,0x674) + var1 * 4) + *(int*)(arg0 + R(0x610,0x688) + var1 * 4);
-        *(unsigned char*)(var0 + var3 + 0x464) = (unsigned char)var4;
+    for (int row = 0; row < 5; row++) {
+        unsigned char* skillBase = allocationWindows + row;
+        unsigned char skill = skillBase[R(0x631,0x6a9)];
+        int newSkillPoints = *(int*)(allocationWindows + R(0x5fc,0x674) + row * 4) + *(int*)(allocationWindows + R(0x610,0x688) + row * 4);
+        *(unsigned char*)(memberData + skill + 0x464) = (unsigned char)newSkillPoints;
     }
 }
