@@ -22,8 +22,8 @@ struct Struct_ov005_02153954 {
     char unknown_1a34_[4];
 };
 
-extern "C" void func_ov005_02154d18(Struct_ov005_021579ec* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d50(Struct_ov005_021579ec* arg0, int arg1, int arg2);
+extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(Struct_ov005_021579ec* frame, int x, int y);
+extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(Struct_ov005_021579ec* frame, int width, int height);
 extern "C" void func_ov005_021553b4(Struct_ov005_02153954* arg0, int arg1, int* arg2, int* arg3);
 
 // USA: PlaceEquipMenuSelectionFrame_ov005_021579ec
@@ -35,18 +35,18 @@ extern "C" ARM void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_021
         x = selectionIndex * 16 + 0x81;
         if (selectionIndex == 7)
             x--;
-        func_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, 0x1000);
-        func_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0xf000, 0x11000);
+        SetSelectionFrameTargetPosition_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, 0x1000);
+        SetSelectionFrameTargetSize_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0xf000, 0x11000);
         break;
     case 3:
-        func_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x85000, 0x17000);
-        func_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x76000, 0x16000);
+        SetSelectionFrameTargetPosition_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x85000, 0x17000);
+        SetSelectionFrameTargetSize_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x76000, 0x16000);
         break;
     case 4:
     case 6:
         func_ov005_021553b4(equipMenuUI, selectionIndex, &x, &y);
-        func_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, y << 12);
-        func_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x18000, 0x18000);
+        SetSelectionFrameTargetPosition_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, y << 12);
+        SetSelectionFrameTargetSize_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x18000, 0x18000);
         break;
     }
 }

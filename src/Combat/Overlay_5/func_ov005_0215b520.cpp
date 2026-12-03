@@ -35,8 +35,8 @@ struct BGLayer_0204b8d0 {
 struct BGLayer_0204b010;
 extern "C" void SetEquipMenuMode_ov005_0215792c(void* equipMenuUI, unsigned char mode);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(void* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
-extern "C" void func_ov005_02154d34(void* arg0, int arg1, int arg2);
-extern "C" void func_ov005_02154d7c(void* arg0, int arg1, int arg2);
+extern "C" void SetSelectionFramePosition_ov005_02154d34(void* frame, int x, int y);
+extern "C" void SetSelectionFrameSize_ov005_02154d7c(void* frame, int width, int height);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 struct GameState;
 struct PartyMember_02052e14;
@@ -199,8 +199,8 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
         SetEquipMenuMode_ov005_0215792c(arg0, 3);
         arg0->unknown_3dcc_ |= 0x100;
         PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
-        func_ov005_02154d34(arg0->unknown_1a34_, 0x85000, 0x17000);
-        func_ov005_02154d7c(arg0->unknown_1a34_, 0x76000, 0x16000);
+        SetSelectionFramePosition_ov005_02154d34(arg0->unknown_1a34_, 0x85000, 0x17000);
+        SetSelectionFrameSize_ov005_02154d7c(arg0->unknown_1a34_, 0x76000, 0x16000);
         arg0->unknown_3dcc_ |= 0x800;
     } else if (var0 == 0 && arg0->unknown_3dec_ == 1) {
         arg0->unknown_3dcc_ |= 0x800;

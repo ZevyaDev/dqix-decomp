@@ -43,7 +43,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3e04_;
 };
 
-extern "C" void func_ov005_021537bc(void* arg0, int arg1, int arg2);
+extern "C" void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKind, int tint);
 extern "C" void func_ov005_0215a37c(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215a720(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215a2c8(Struct_ov005_02153954* arg0);
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
             }
         }
         if (!(arg0->unknown_3dcc_ & 0x1000))
-            func_ov005_021537bc(arg0->unknown_1a34_, 0, 0x7fff);
+            DrawSelectionFrame_ov005_021537bc(arg0->unknown_1a34_, 0, 0x7fff);
         if (!(arg0->unknown_3dcc_ & 0x2000))
             func_ov005_0215a37c(arg0);
         func_ov005_0215a720(arg0);
