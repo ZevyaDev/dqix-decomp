@@ -2,7 +2,7 @@
 
 struct ActionActor_ov000_02160094 {
     char unknown_0_[0x20];
-    short unknown_20_;
+    short combatantIndex_20_;
 };
 struct BattleAction_ov000_0215440c_2;
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov000_0218177c(void* arg0, void* arg1, int arg2, int arg
         if (var2 == 0) {
             return 0;
         }
-        var1 = var2->unknown_20_;
+        var1 = var2->combatantIndex_20_;
     } else {
         ActionTarget_ov000_021600f8* var3 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
         if (var3 == 0) {

@@ -4,7 +4,7 @@ struct ActionActor_ov000_02160094 {
     char unknown_0_[0x1c];
     short unknown_1c_;
     char unknown_1e_[2];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 struct BattleAction_ov000_0215440c_2;
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov025_021eaf48(char* arg0, int arg1, int arg2, struct S
     if (var0 == 0) {
         return;
     }
-    int var1 = var0->unknown_20_;
+    int var1 = var0->combatantIndex_20_;
     if (arg3 == 0) {
         return;
     }

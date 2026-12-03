@@ -13,33 +13,33 @@ void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 
 struct Struct_ov025_021eeb8c {
     char unknown_0_[8];
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    struct Struct_ov009_0218aa28 unknown_c_;
+    unsigned short combatantIndex_8_;
+    unsigned short durationMs_a_;
+    struct Struct_ov009_0218aa28 goalPosition_c_;
 };
 
-struct Struct_ov025_021eeb8c_2 { char unknown_0_[0x44]; struct Struct_ov009_0218aa28 unknown_44_; };
+struct Struct_ov025_021eeb8c_2 { char unknown_0_[0x44]; struct Struct_ov009_0218aa28 position_44_; };
 
-// USA: func_ov025_021eeb8c
-extern "C" ARM int func_ov025_021eeb8c(struct Struct_ov025_021eeb8c* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = var0->GetEffectiveDeltaTime();
-    GameObject* var2 = var0->GetGameObjectByIndex(arg0->unknown_8_);
-    if (!var2) return 1;
-    if (arg0->unknown_a_ <= (unsigned int)var1) {
-        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)var2, (struct Struct_02059cfc_3*)&arg0->unknown_c_);
+// USA: RunCombatantMoveMotion_ov025_021eeb8c
+extern "C" ARM int RunCombatantMoveMotion_ov025_021eeb8c(struct Struct_ov025_021eeb8c* motion) {
+    GameState* gameState = GameState::GetInstance();
+    int deltaTime = gameState->GetEffectiveDeltaTime();
+    GameObject* object = gameState->GetGameObjectByIndex(motion->combatantIndex_8_);
+    if (!object) return 1;
+    if (motion->durationMs_a_ <= (unsigned int)deltaTime) {
+        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)object, (struct Struct_02059cfc_3*)&motion->goalPosition_c_);
         return 1;
     }
-    struct Struct_ov009_0218aa28 var3 = ((struct Struct_ov025_021eeb8c_2*)var2)->unknown_44_;
-    int var4 = Vector3fix_Distance((const Vector3fix*)((struct Position_02028460_3*)&var3), (const Vector3fix*)((struct Position_02028460_3*)&arg0->unknown_c_));
-    float var5 = (float)(unsigned int)var1 / (float)arg0->unknown_a_;
-    int var6 = (int)(((long long)var4 * (int)(var5 * 4096.0f) + 0x800) >> 12);
-    struct Struct_ov009_0218aa28 var7;
-    Vector3fix_Subtract((const Vector3fix*)&arg0->unknown_c_, (const Vector3fix*)&var3, (Vector3fix*)&var7);
-    int var8 = fix32_Divide((fix32_t)var6, (fix32_t)var4);
-    Vector3fixMultiplyScalar((Vector3i const*)&var7, var8, (Vector3i*)&var7);
-    Vector3fix_Add((const Vector3fix*)&var3, (const Vector3fix*)&var7, (Vector3fix*)&var3);
-    SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)var2, (struct Struct_02059cfc_3*)&var3);
-    arg0->unknown_a_ -= var1;
+    struct Struct_ov009_0218aa28 position = ((struct Struct_ov025_021eeb8c_2*)object)->position_44_;
+    int remainingDistance = Vector3fix_Distance((const Vector3fix*)((struct Position_02028460_3*)&position), (const Vector3fix*)((struct Position_02028460_3*)&motion->goalPosition_c_));
+    float stepFraction = (float)(unsigned int)deltaTime / (float)motion->durationMs_a_;
+    int stepDistance = (int)(((long long)remainingDistance * (int)(stepFraction * 4096.0f) + 0x800) >> 12);
+    struct Struct_ov009_0218aa28 step;
+    Vector3fix_Subtract((const Vector3fix*)&motion->goalPosition_c_, (const Vector3fix*)&position, (Vector3fix*)&step);
+    int stepScale = fix32_Divide((fix32_t)stepDistance, (fix32_t)remainingDistance);
+    Vector3fixMultiplyScalar((Vector3i const*)&step, stepScale, (Vector3i*)&step);
+    Vector3fix_Add((const Vector3fix*)&position, (const Vector3fix*)&step, (Vector3fix*)&position);
+    SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)object, (struct Struct_02059cfc_3*)&position);
+    motion->durationMs_a_ -= deltaTime;
     return 0;
 }

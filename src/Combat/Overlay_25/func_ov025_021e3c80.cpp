@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct BattleAction_ov000_0215440c_2;
-struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short unknown_20_; };
+struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };
 struct BattleAction_ov000_0215440c { char unknown_0_[9]; unsigned char targetCount_9_; };
 struct ActionTarget_ov000_021600f8 { char unknown_0_[0xe]; short unknown_e_; };
 
@@ -76,12 +76,12 @@ extern "C" ARM int func_ov025_021e3c80(Struct_ov025_021e3c80* arg0, BattleAction
         break;
     case 1:
         if (var5 == 0) return 1;
-        func_ov000_0216d90c(var3, var5->unknown_20_);
+        func_ov000_0216d90c(var3, var5->combatantIndex_20_);
         func_ov025_021eba60(var4);
         break;
     case 2:
         if (var5 == 0 || var6 == 0) return 1;
-        func_ov000_0216da34(var3, var5->unknown_20_, var6->unknown_e_);
+        func_ov000_0216da34(var3, var5->combatantIndex_20_, var6->unknown_e_);
         break;
     case 3:
     case 11: {
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov025_021e3c80(Struct_ov025_021e3c80* arg0, BattleAction
     }
     case 4:
         if (var5 == 0 || var6 == 0) return 1;
-        func_ov000_0216de00(var3, var5->unknown_20_, var6->unknown_e_);
+        func_ov000_0216de00(var3, var5->combatantIndex_20_, var6->unknown_e_);
         var7 = 1;
         break;
     case 5:
@@ -102,7 +102,7 @@ extern "C" ARM int func_ov025_021e3c80(Struct_ov025_021e3c80* arg0, BattleAction
         if (arg0->unknown_8_ == 13) var7 = 1;
         float var10 = arg0->unknown_14_;
         float var11 = arg0->unknown_10_;
-        func_ov000_0216df00(var3, var5->unknown_20_, var7, var11, var10);
+        func_ov000_0216df00(var3, var5->combatantIndex_20_, var7, var11, var10);
         func_ov025_021eba60(var4);
         var7 = 1;
         break;
@@ -147,7 +147,7 @@ extern "C" ARM int func_ov025_021e3c80(Struct_ov025_021e3c80* arg0, BattleAction
     }
     case 8: {
         if (var5 == 0) return 1;
-        int var20 = var5->unknown_20_ > 3 ? 1 : 0;
+        int var20 = var5->combatantIndex_20_ > 3 ? 1 : 0;
         unsigned char var21 = var20 ? 1 : 0;
         func_ov000_0216d600(var3, var21, 0, arg0->unknown_a_, arg0->unknown_c_, arg0->unknown_10_, arg0->unknown_14_, 0);
         var7 = 1;

@@ -3,7 +3,7 @@
 
 struct BattleAction_ov000_0215440c_2;
 struct BattleAction_ov000_0215440c;
-struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short unknown_20_; };
+struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };
 struct ActionTarget_ov000_021600f8 { char unknown_0_[0xe]; short unknown_e_; };
 struct Struct_ov025_021ef9a8 { int unknown_0_[6]; };
 struct Struct_ov025_021ef988_24 { char unknown_0_[0x20]; int unknown_20_; };
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov025_021e6a08(Struct_ov025_021e6a08* arg0, BattleAction
     ActionActor_ov000_02160094* var1 = GetActionActor_ov000_02160094(arg1, 0);
     ActionTarget_ov000_021600f8* var2 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
     if (!var1 || !var2) { ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8); return 1; }
-    GameObject* var3 = var0->GetCombatantByIndex(var1->unknown_20_);
+    GameObject* var3 = var0->GetCombatantByIndex(var1->combatantIndex_20_);
     GameObject* var4 = var0->GetCombatantByIndex(var2->unknown_e_);
     if (!var3 || !var4) { ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8); return 1; }
     int var5 = 0;
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov025_021e6a08(Struct_ov025_021e6a08* arg0, BattleAction
         StopCombatantSidestep_02049ae4((unsigned char*)var3);
         var5 = 1;
         if (!func_02048c10((unsigned char*)var4) && !(((Struct_ov023_021f2a48*)var4->currentStats_)->unknown_14_ & 8) && !IsAsleep_020882f8((unsigned char*)var4->currentStats_)) {
-            FaceGameObject_02033920(var4, var1->unknown_20_, var5);
+            FaceGameObject_02033920(var4, var1->combatantIndex_20_, var5);
         }
         data_ov025_021ef988.unknown_20_ = 1;
     }

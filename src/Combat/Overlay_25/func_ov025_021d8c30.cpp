@@ -23,7 +23,7 @@ enum { Enum_ov025_021d8c30_336 = 0x150, Enum_ov025_021d8c30_2540 = 0x9ec, Enum_o
 struct BattleAction_ov000_0215440c_2;
 struct ActionActor_ov000_02160094 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct BattleAction_ov000_0215440c;
@@ -391,7 +391,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
     if (arg2 == 0) {
         ActionActor_ov000_02160094* var57 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, arg4);
         if (var57) {
-            var48 = var57->unknown_20_;
+            var48 = var57->combatantIndex_20_;
             if (arg3 == 0) {
                 var8 = (int)GetActorResult_ov000_0215feb4((char*)var57, arg5, 0);
             } else if (arg3 == 1) {
@@ -444,7 +444,7 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
     var13 = 0;
     var14 = 0;
     if (var0) {
-        var12 = var0->unknown_20_;
+        var12 = var0->combatantIndex_20_;
         var13 = var1->GetCombatantByIndex(var12);
         var14 = var0;
     }
@@ -557,8 +557,8 @@ extern "C" ARM int func_ov025_021d8c30(unsigned char* arg0, struct Struct_ov025_
                 var21 = 1;
                 if (var50->unknown_14_[2] == 1 || var50->unknown_14_[2] == 2) continue;
                 var27 = 0;
-                if (var14 && inline_ov000_02156cc4_2(var14->unknown_20_)) {
-                    GameObject* var69 = GetPartyMemberBaseByIndex_0200ff1c(var1, var14->unknown_20_);
+                if (var14 && inline_ov000_02156cc4_2(var14->combatantIndex_20_)) {
+                    GameObject* var69 = GetPartyMemberBaseByIndex_0200ff1c(var1, var14->combatantIndex_20_);
                     if (var69 && (func_02085078(*(unsigned char**)((unsigned char*)var69 + Enum_ov025_021d8c30_336)) ||
                                  func_020850a4(*(unsigned char**)((unsigned char*)var69 + Enum_ov025_021d8c30_336)))) {
                         if (var6 && var6->unknown_17_4_ != 2) var27 = 1;

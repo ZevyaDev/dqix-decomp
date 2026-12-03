@@ -26,7 +26,7 @@ func_ov025_021dcd98 kind:function(arm,size=0x50) addr:0x021dd68c
 func_ov025_021dcde8 kind:function(arm,size=0x94) addr:0x021dd6dc
 func_ov025_021dce7c kind:function(arm,size=0x98) addr:0x021dd770
 func_ov025_021dcf14 kind:function(arm,size=0x1208) addr:0x021dd808
-func_ov025_021de110 kind:function(arm,size=0x14) addr:0x021dea10
+ClearCombatantMotion_ov025_021de110 kind:function(arm,size=0x14) addr:0x021dea10
 func_ov025_021de124 kind:function(arm,size=0xc3c) addr:0x021dea24
 func_ov025_021ded50 kind:function(arm,size=0x34) addr:0x021df660
 func_ov025_021ded84 kind:function(arm,size=0x1c) addr:0x021df694
@@ -73,7 +73,7 @@ FormatEffectFileName_ov025_021e278c kind:function(arm,size=0x3c) addr:0x021e2ca4
 LoadBACTEffectResource_ov025_021e27c8 kind:function(arm,size=0x190) addr:0x021e2ce0
 RunBACTSetAnimationCommand_ov025_021e2980 kind:function(arm,size=0x2b4) addr:0x021e2e70
 func_ov025_021e2c34 kind:function(arm,size=0x70) addr:0x021e3124
-func_ov025_021e2ca4 kind:function(arm,size=0x2a8) addr:0x021e3194
+RunBACTApproachTargetCommand_ov025_021e2ca4 kind:function(arm,size=0x2a8) addr:0x021e3194
 func_ov025_021e2f4c kind:function(arm,size=0x8) addr:0x021e343c
 func_ov025_021e2f54 kind:function(arm,size=0xf4) addr:0x021e3444
 func_ov025_021e3048 kind:function(arm,size=0x3c) addr:0x021e3538
@@ -286,11 +286,11 @@ func_ov025_021ed5f0 kind:function(arm,size=0x44) addr:0x021edaf4
 func_ov025_021ed634 kind:function(arm,size=0xbec) addr:0x021edb38
 func_ov025_021ee438 kind:function(arm,size=0x50) addr:0x021ee724
 func_ov025_021ee488 kind:function(arm,size=0x704) addr:0x021ee774
-func_ov025_021eeb8c kind:function(arm,size=0x118) addr:0x021eee78
-func_ov025_021eeca4 kind:function(arm,size=0xb4) addr:0x021eef90
-func_ov025_021eed58 kind:function(arm,size=0x58) addr:0x021ef044
-func_ov025_021eedb0 kind:function(arm,size=0x98) addr:0x021ef09c
-func_ov025_021eee48 kind:function(arm,size=0x58) addr:0x021ef134
+RunCombatantMoveMotion_ov025_021eeb8c kind:function(arm,size=0x118) addr:0x021eee78
+RunCombatantTurnMotion_ov025_021eeca4 kind:function(arm,size=0xb4) addr:0x021eef90
+InitCombatantMotionQueue_ov025_021eed58 kind:function(arm,size=0x58) addr:0x021ef044
+UpdateCombatantMotions_ov025_021eedb0 kind:function(arm,size=0x98) addr:0x021ef09c
+QueueCombatantMotion_ov025_021eee48 kind:function(arm,size=0x58) addr:0x021ef134
 data_ov025_021eeea4 kind:data(any) addr:0x021ef190
 data_ov025_021eeebc kind:data(any) addr:0x021ef1a8
 data_ov025_021eeed4 kind:data(any) addr:0x021ef1c0
