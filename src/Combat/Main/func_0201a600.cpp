@@ -103,7 +103,7 @@ Struct_0201a600_10* _ZN9GameState15GetGrottoStructEv(GameState* arg0);
 int _ZNK19TreasureMapMetadata10GetMapTypeEv(void* arg0);
 void* _ZN9GameState20GetUnknownGameObjectEv(GameState* arg0);
 void _ZN15Struct_020134e026AllocateZoneExits_0201e518EiP13SafeAllocator(void* arg0, int arg1, SafeAllocator* arg2);
-void _ZN15Struct_020134e013func_0201e574ERKNS_17Struct_0201cb60_3E(void* arg0, const Struct_0201a600* arg1);
+void _ZN15Struct_020134e023AppendZoneExit_0201e574ERKNS_17Struct_0201cb60_3E(void* arg0, const Struct_0201a600* arg1);
 int func_0201b5d8(int arg0);
 int func_0201b588(int arg0);
 unsigned short _ZNK17ActiveGrottoClass19GetActiveGrottoSeedEv(const Struct_0201a600_9* arg0);
@@ -327,7 +327,7 @@ extern "C" ARM int func_0201a600(Struct_0201a600_3* arg0) {
             }
         }
     }
-    _ZN15Struct_020134e013func_0201e574ERKNS_17Struct_0201cb60_3E(arg0->unknown_6c_, &var9);
+    _ZN15Struct_020134e023AppendZoneExit_0201e574ERKNS_17Struct_0201cb60_3E(arg0->unknown_6c_, &var9);
 
     if (!func_0201b5d8(var7)) {
         Struct_0201a600_6 var38;
@@ -425,7 +425,7 @@ extern "C" ARM int func_0201a600(Struct_0201a600_3* arg0) {
             var39->unknown_10_ = var41;
             var39->unknown_7_ = 1;
         }
-        _ZN15Struct_020134e013func_0201e574ERKNS_17Struct_0201cb60_3E(arg0->unknown_6c_, &var9);
+        _ZN15Struct_020134e023AppendZoneExit_0201e574ERKNS_17Struct_0201cb60_3E(arg0->unknown_6c_, &var9);
     }
     return 1;
 }

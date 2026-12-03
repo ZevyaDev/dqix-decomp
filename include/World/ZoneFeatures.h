@@ -55,17 +55,17 @@ public:
     struct Struct_0201cb60_3
     {
         int unknown_0_;
-        int unknown_4_[6];
-        int unknown_1c_;
+        int corners_4_[6];
+        int destinationZoneId_1c_;
         Vector3fix unknown_20_[4];
-        short unknown_50_;
-        short unknown_52_;
-        int unknown_54_;
-        int unknown_58_[3];
+        short arrivalFacing_50_;
+        short angle_52_;
+        int maxDistanceSq_54_;
+        int center_58_[3];
         int unknown_64_[2];
         int unknown_6c_;
 
-        void func_0201ce10();
+        void InitZoneExit_0201ce10();
     };
 
     // Used by opcodes 6a, 6b, 73, 74
@@ -224,20 +224,20 @@ public:
     unsigned short unknown_82_;
     Struct_0201dfcc* unknown_84_;
 
-    void func_0201e25c(int arg0, SafeAllocator* arg1);
+    void AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator* allocator);
     void func_0201e288(int arg0, SafeAllocator* arg1);
 
-    void func_0201e2b4(SafeAllocator* arg0, const void* arg1, unsigned int arg2);
+    void RunZoneFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize);
     Struct_020146fc* GetBMDJPlacement_0201e2d8(int index);
 
-    void func_0201e304(const Struct_020146fc& arg0);
+    void AppendBMDJPlacement_0201e304(const Struct_020146fc& placement);
     void func_0201e3c4(const TileFeaturePlacementData& arg0);
 
     void func_0201e480(int arg0, SafeAllocator* arg1);
     void func_0201e4b0(const Struct_0201c96c& arg0);
 
     void AllocateZoneExits_0201e518(int capacity, SafeAllocator* allocator);
-    void func_0201e574(const Struct_0201cb60_3& arg0);
+    void AppendZoneExit_0201e574(const Struct_0201cb60_3& zoneExit);
 
     void AllocateZoneFeatures_0201e634(int capacity, SafeAllocator* allocator);
     Struct_02018300* func_0201e710(const Struct_02018300& arg0);

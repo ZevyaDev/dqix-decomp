@@ -5,7 +5,7 @@
 #endif
 
 struct MapListEntry_0201cb60 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned short unknown_2_;
     unsigned char unknown_4_;
     char mapShortName_5_[7];

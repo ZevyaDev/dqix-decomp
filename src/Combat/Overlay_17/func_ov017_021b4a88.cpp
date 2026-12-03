@@ -83,7 +83,7 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
                         unsigned int var13;
                         void* var14 = DecompressLZ77FileIntoScratchSpace(&var6, var12, &var13);
                         func_0201e248(&var3);
-                        var3.func_0201e2b4(&var6, var14, var13);
+                        var3.RunZoneFeatureScript_0201e2b4(&var6, var14, var13);
                     }
                     var10++;
                 }

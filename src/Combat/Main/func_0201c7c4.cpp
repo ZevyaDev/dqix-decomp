@@ -1,38 +1,38 @@
 #include "World/ZoneWarpScript.h"
 #include <globaldefs.h>
 
-// USA: func_0201c7c4
-extern "C" ARM int func_0201c7c4(Script::Parameter *arg0, int arg1) {
+// USA: RunAppendBMDJPlacementCommand_0201c7c4
+extern "C" ARM int RunAppendBMDJPlacementCommand_0201c7c4(Script::Parameter *params, int numParams) {
     const char* var0;
     const char* var1;
-    int var2;
+    int id;
     Vector3fix var3;
-    Script::Parameter *var4;
-    const char* var5;
+    Script::Parameter *fileNameParam;
+    const char* fileName;
 
-    var2 = arg0->ToInt();
-    var4 = arg0[1].ToVec3fix(&var3);
-    arg0 = var4 + 1;
-    var5 = var4->ToString();
+    id = params->ToInt();
+    fileNameParam = params[1].ToVec3fix(&var3);
+    params = fileNameParam + 1;
+    fileName = fileNameParam->ToString();
     var0 = NULL;
     var1 = NULL;
-    if (arg1 >= 6) {
-        var0 = arg0->ToString();
-        arg0++;
+    if (numParams >= 6) {
+        var0 = params->ToString();
+        params++;
     }
-    if (arg1 >= 7) {
-        var1 = arg0->ToString();
+    if (numParams >= 7) {
+        var1 = params->ToString();
     }
-    if (var5 == NULL) return 0;
+    if (fileName == NULL) return 0;
 
     {
-        Struct_020134e0::Struct_020146fc var6;
-        var6.id_0_ = var2;
-        var6.unknown_4_.unknown1_0_ = var3;
-        strcpy(var6.fileName_10_, var5);
-        if (var0 == NULL) var6.unknown_20_[0] = 0; else strcpy(var6.unknown_20_, var0);
-        if (var1 == NULL) var6.unknown_30_[0] = 0; else strcpy(var6.unknown_30_, var1);
-        gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e304(var6);
+        Struct_020134e0::Struct_020146fc placement;
+        placement.id_0_ = id;
+        placement.unknown_4_.unknown1_0_ = var3;
+        strcpy(placement.fileName_10_, fileName);
+        if (var0 == NULL) placement.unknown_20_[0] = 0; else strcpy(placement.unknown_20_, var0);
+        if (var1 == NULL) placement.unknown_30_[0] = 0; else strcpy(placement.unknown_30_, var1);
+        gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AppendBMDJPlacement_0201e304(placement);
     }
     return 1;
 }

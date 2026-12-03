@@ -15,7 +15,7 @@ extern Script::OpcodeLookupEntry data_020ef388[];
 extern "C"
 {
     extern "C" void* func_02011584(GameState*);
-    void _ZN15Struct_020134e017Struct_0201cb60_313func_0201ce10Ev(void*);
+    void _ZN15Struct_020134e017Struct_0201cb60_321InitZoneExit_0201ce10Ev(void*);
 
     Matrix4x3 _Z15RotationMatrixYi(fix32_t);
 
@@ -27,50 +27,50 @@ extern "C"
 
 extern "C" int RunAllocateBMDJPlacementsCommand_0201c79c(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e25c(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AllocateBMDJPlacements_0201e25c(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
-extern "C" int func_0201c7c4(Script::Parameter* arg0, int arg1)
+extern "C" int RunAppendBMDJPlacementCommand_0201c7c4(Script::Parameter* params, int numParams)
 {
     const char* var0;
     const char* var1;
-    int var2 = arg0[0].ToInt();
+    int id = params[0].ToInt();
     Vector3fix var3;
-    Script::Parameter* var4 = arg0[1].ToVec3fix(&var3);
-    arg0 = var4 + 1;
-    const char* var5 = var4->ToString();
+    Script::Parameter* fileNameParam = params[1].ToVec3fix(&var3);
+    params = fileNameParam + 1;
+    const char* fileName = fileNameParam->ToString();
     var0 = NULL;
     var1 = NULL;
 
-    if (arg1 >= 6)
+    if (numParams >= 6)
     {
-        var0 = arg0->ToString();
-        arg0++;
+        var0 = params->ToString();
+        params++;
     }
-    if (arg1 >= 7)
+    if (numParams >= 7)
     {
-        var1 = arg0->ToString();
-        arg0++;
+        var1 = params->ToString();
+        params++;
     }
 
-    if (var5 == NULL)
+    if (fileName == NULL)
         return 0;
 
-    Struct_020134e0::Struct_020146fc var6;
-    var6.id_0_ = var2;
-    var6.unknown_4_.unknown1_0_ = var3;
-    strcpy(var6.fileName_10_, var5);
+    Struct_020134e0::Struct_020146fc placement;
+    placement.id_0_ = id;
+    placement.unknown_4_.unknown1_0_ = var3;
+    strcpy(placement.fileName_10_, fileName);
     if (var0 == NULL)
-        var6.unknown_20_[0] = '\0';
+        placement.unknown_20_[0] = '\0';
     else
-        strcpy(var6.unknown_20_, var0);
+        strcpy(placement.unknown_20_, var0);
     if (var1 == NULL)
-        var6.unknown_30_[0] = '\0';
+        placement.unknown_30_[0] = '\0';
     else
-        strcpy(var6.unknown_30_, var1);
+        strcpy(placement.unknown_30_, var1);
 
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e304(var6);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AppendBMDJPlacement_0201e304(placement);
     return 1;
 }
 
@@ -105,18 +105,18 @@ extern "C" int RunAllocateZoneExitsCommand_0201cb38(Script::Parameter* params, i
     return 1;
 }
 
-void Struct_020134e0::Struct_0201cb60_3::func_0201ce10()
+void Struct_020134e0::Struct_0201cb60_3::InitZoneExit_0201ce10()
 {
     unknown_0_ = 0;
-    unknown_1c_ = -1;
-    unknown_50_ = 0;
-    unknown_52_ = 0;
-    unknown_54_ = 0;
+    destinationZoneId_1c_ = -1;
+    arrivalFacing_50_ = 0;
+    angle_52_ = 0;
+    maxDistanceSq_54_ = 0;
     unknown_64_[0] = 0;
     unknown_64_[1] = 0;
-    unknown_58_[0] = 0;
-    unknown_58_[1] = 0;
-    unknown_58_[2] = 0;
+    center_58_[0] = 0;
+    center_58_[1] = 0;
+    center_58_[2] = 0;
     unknown_20_[0].x = 0;
     unknown_20_[0].y = 0;
     unknown_20_[0].z = 0;
@@ -653,11 +653,11 @@ extern "C" void func_0201e248(Struct_020134e0* arg0)
     VectorizedMemset(arg0, 0, sizeof(Struct_020134e0));
 }
 
-void Struct_020134e0::func_0201e25c(int arg0, SafeAllocator *arg1)
+void Struct_020134e0::AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator *allocator)
 {
-    pBMDJPlacements_0_ = (Struct_020146fc*)arg1->Allocate(arg0 * sizeof(Struct_020146fc));
+    pBMDJPlacements_0_ = (Struct_020146fc*)allocator->Allocate(capacity * sizeof(Struct_020146fc));
     bmdjPlacementCount_4_ = 0;
-    bmdjPlacementCapacity_8_ = arg0;
+    bmdjPlacementCapacity_8_ = capacity;
 }
 
 void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
@@ -667,9 +667,9 @@ void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
     unknown_38_ = arg0;
 }
 
-void Struct_020134e0::func_0201e2b4(SafeAllocator* arg0, const void* arg1, unsigned int arg2)
+void Struct_020134e0::RunZoneFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize)
 {
-    RunZoneFeatureScript_0201e1d0(arg1, arg2, this, arg0);
+    RunZoneFeatureScript_0201e1d0(fileData, fileSize, this, allocator);
 }
 
 Struct_020134e0::Struct_020146fc* Struct_020134e0::GetBMDJPlacement_0201e2d8(int index)
@@ -679,18 +679,18 @@ Struct_020134e0::Struct_020146fc* Struct_020134e0::GetBMDJPlacement_0201e2d8(int
     return &pBMDJPlacements_0_[index];
 }
 
-void Struct_020134e0::func_0201e304(const Struct_020146fc& arg0)
+void Struct_020134e0::AppendBMDJPlacement_0201e304(const Struct_020146fc& placement)
 {
     if (bmdjPlacementCount_4_ >= bmdjPlacementCapacity_8_)
         return;
-    Struct_020146fc& var0 = pBMDJPlacements_0_[bmdjPlacementCount_4_];
+    Struct_020146fc& slot = pBMDJPlacements_0_[bmdjPlacementCount_4_];
 
-    var0.id_0_ = arg0.id_0_;
-    var0.unknown_4_ = arg0.unknown_4_;
-    COPY_ARRAY(var0.fileName_10_, arg0.fileName_10_);
-    COPY_ARRAY(var0.unknown_20_, arg0.unknown_20_);
-    COPY_ARRAY(var0.unknown_30_, arg0.unknown_30_);
-    COPY_ARRAY(var0.unknown_40_, arg0.unknown_40_);
+    slot.id_0_ = placement.id_0_;
+    slot.unknown_4_ = placement.unknown_4_;
+    COPY_ARRAY(slot.fileName_10_, placement.fileName_10_);
+    COPY_ARRAY(slot.unknown_20_, placement.unknown_20_);
+    COPY_ARRAY(slot.unknown_30_, placement.unknown_30_);
+    COPY_ARRAY(slot.unknown_40_, placement.unknown_40_);
     bmdjPlacementCount_4_++;
 }
 
@@ -734,22 +734,22 @@ void Struct_020134e0::AllocateZoneExits_0201e518(int capacity, SafeAllocator* al
     exitCapacity_20_ = capacity;
 }
 
-void Struct_020134e0::func_0201e574(const Struct_0201cb60_3& arg0)
+void Struct_020134e0::AppendZoneExit_0201e574(const Struct_0201cb60_3& zoneExit)
 {
     if (exitCount_1c_ >= exitCapacity_20_)
         return;
-    Struct_0201cb60_3& var0 = pExits_18_[exitCount_1c_];
+    Struct_0201cb60_3& slot = pExits_18_[exitCount_1c_];
 
-    var0.unknown_0_ = arg0.unknown_0_;
-    COPY_ARRAY(var0.unknown_4_, arg0.unknown_4_);
-    var0.unknown_1c_ = arg0.unknown_1c_;
-    COPY_ARRAY(var0.unknown_20_, arg0.unknown_20_);
-    var0.unknown_50_ = arg0.unknown_50_;
-    var0.unknown_52_ = arg0.unknown_52_;
-    var0.unknown_54_ = arg0.unknown_54_;
-    COPY_ARRAY(var0.unknown_58_, arg0.unknown_58_);
-    COPY_ARRAY(var0.unknown_64_, arg0.unknown_64_);
-    var0.unknown_6c_ = arg0.unknown_6c_;
+    slot.unknown_0_ = zoneExit.unknown_0_;
+    COPY_ARRAY(slot.corners_4_, zoneExit.corners_4_);
+    slot.destinationZoneId_1c_ = zoneExit.destinationZoneId_1c_;
+    COPY_ARRAY(slot.unknown_20_, zoneExit.unknown_20_);
+    slot.arrivalFacing_50_ = zoneExit.arrivalFacing_50_;
+    slot.angle_52_ = zoneExit.angle_52_;
+    slot.maxDistanceSq_54_ = zoneExit.maxDistanceSq_54_;
+    COPY_ARRAY(slot.center_58_, zoneExit.center_58_);
+    COPY_ARRAY(slot.unknown_64_, zoneExit.unknown_64_);
+    slot.unknown_6c_ = zoneExit.unknown_6c_;
 
     exitCount_1c_++;
 }
