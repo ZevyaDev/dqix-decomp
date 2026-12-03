@@ -2,27 +2,27 @@
 
 struct Struct_0209a104_2 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short actionId_2_;
     int unknown_4_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short fieldActionId_8_;
+    unsigned short listOrder_a_;
 };
 
-extern "C" void func_0209a530(struct Struct_0209a104_2* arg0, struct Struct_0209a104_2* arg1);
+extern "C" void CopySkillTableEntry_0209a530(struct Struct_0209a104_2* destination, struct Struct_0209a104_2* source);
 
 struct Struct_0209a55c {
-    struct Struct_0209a104_2* unknown_0_;
-    int unknown_4_;
+    struct Struct_0209a104_2* pEntries_0_;
+    int count_4_;
 };
 
-// USA: func_0209a55c
-extern "C" ARM void func_0209a55c(struct Struct_0209a55c* arg0, struct Struct_0209a104_2* arg1) {
-    struct Struct_0209a104_2* var0;
-    int var1;
-    var0 = arg0->unknown_0_;
-    if (var0 == NULL) return;
-    var1 = arg0->unknown_4_;
-    if (var1 >= 0x74) return;
-    arg0->unknown_4_ = var1 + 1;
-    func_0209a530(&arg0->unknown_0_[var1], arg1);
+// USA: AppendSkillBonusTableEntry_0209a55c
+extern "C" ARM void AppendSkillBonusTableEntry_0209a55c(struct Struct_0209a55c* table, struct Struct_0209a104_2* entry) {
+    struct Struct_0209a104_2* entries;
+    int count;
+    entries = table->pEntries_0_;
+    if (entries == NULL) return;
+    count = table->count_4_;
+    if (count >= 0x74) return;
+    table->count_4_ = count + 1;
+    CopySkillTableEntry_0209a530(&table->pEntries_0_[count], entry);
 }

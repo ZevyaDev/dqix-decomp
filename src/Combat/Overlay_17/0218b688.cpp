@@ -93,7 +93,7 @@ void SetSubBrightness(GameResources*, int, int);
 extern "C" void SetResources_0200fb84(int*, int);
 extern "C" char* GetZone3D_02012fe4();
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" void func_0201133c(char*);
+extern "C" void InitSkillBonusTable_0201133c(char*);
 extern "C" void* GetPartyMemberColorPalettes_020a6084();
 extern "C" void func_020a6180(void* arg0);
 extern "C" void func_020a6194(void* arg0);
@@ -494,7 +494,7 @@ extern "C" ARM void func_ov017_0218b688(Struct_ov017_0218b688_5* arg0) {
     char* var9 = GetZone3D_02012fe4();
     Struct_ov017_0218b688* var10 = (Struct_ov017_0218b688*)GetZoneEntry_0200fd0c(var5);
     var8->MaybeReset();
-    func_0201133c((char*)var5);
+    InitSkillBonusTable_0201133c((char*)var5);
     void* var11 = GetPartyMemberColorPalettes_020a6084();
     func_020a6180(var11);
     func_020a6194(var11);

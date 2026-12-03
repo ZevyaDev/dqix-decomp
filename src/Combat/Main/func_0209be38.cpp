@@ -19,7 +19,7 @@ struct Struct_0209be38 {
 };
 
 struct Struct_0209a4f0;
-extern "C" void func_0209a4f0(struct Struct_0209a4f0* arg0, struct Struct_0209be38* arg1);
+extern "C" void AppendSkillTableEntry_0209a4f0(struct Struct_0209a4f0* table, struct Struct_0209be38* entry);
 
 extern struct Struct_0209a4f0* data_02109ba4;
 
@@ -41,7 +41,7 @@ extern "C" ARM int func_0209be38(char* arg0) {
     var0.unknown_8_ = inline_0209be38(arg0, 0x40);
     var0.unknown_a_ = inline_0209be38(arg0, 0x48);
 
-    func_0209a4f0(data_02109ba4, &var0);
+    AppendSkillTableEntry_0209a4f0(data_02109ba4, &var0);
     return 1;
 }
 #endif
