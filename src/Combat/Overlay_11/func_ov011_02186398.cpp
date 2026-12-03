@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_ov011_02186398
-extern "C" ARM int func_ov011_02186398(int arg0) {
-    volatile unsigned short* var0 = (volatile unsigned short*)0x400100a;
-    int var1 = (*var0 & ~3) | arg0;
-    *var0 = var1;
-    return var1;
+// USA: SetBG1SubPriority_ov011_02186398
+extern "C" ARM int SetBG1SubPriority_ov011_02186398(int to) {
+    volatile unsigned short* controlRegister = (volatile unsigned short*)0x400100a;
+    int value = (*controlRegister & ~3) | to;
+    *controlRegister = value;
+    return value;
 }

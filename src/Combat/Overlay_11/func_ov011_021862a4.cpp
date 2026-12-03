@@ -9,26 +9,26 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 typedef int (*Type_ov011_021862a4)(int, int, int, int, int);
 typedef int (*Type_ov011_021862a4_2)(int, int, int, int);
 
-struct Struct_ov011_021862a4 { void* unknown_0_[4]; };
-struct Struct_ov011_02188914 { struct Struct_ov011_021862a4 unknown_0_[2]; };
+struct Struct_ov011_021862a4 { void* setters_0_[4]; };
+struct Struct_ov011_02188914 { struct Struct_ov011_021862a4 engines_0_[2]; };
 extern struct Struct_ov011_02188914 data_ov011_02188914;
 
-// USA: func_ov011_021862a4
-extern "C" ARM int func_ov011_021862a4(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(&arg0[0]);
-    int var1 = func_ov011_02184c30(&arg0[1]);
-    int var2 = func_ov011_02184c30(&arg0[2]);
-    int var3 = func_ov011_02184c30(&arg0[3]);
-    int var4 = func_ov011_02184c30(&arg0[4]);
-    int var5 = func_ov011_02184c30(&arg0[5]);
-    int var6 = func_ov011_02184c30(&arg0[6]);
+// USA: SetBGControl_ov011_021862a4
+extern "C" ARM int SetBGControl_ov011_021862a4(struct ScriptValue_ov011_02184c30* params) {
+    int engine = func_ov011_02184c30(&params[0]);
+    int bgIndex = func_ov011_02184c30(&params[1]);
+    int screenSize = func_ov011_02184c30(&params[2]);
+    int colorMode = func_ov011_02184c30(&params[3]);
+    int screenBase = func_ov011_02184c30(&params[4]);
+    int var5 = func_ov011_02184c30(&params[5]);
+    int extPaletteSlot = func_ov011_02184c30(&params[6]);
 
-    struct Struct_ov011_02188914 var7 = data_ov011_02188914;
-    void* var8 = var7.unknown_0_[var0].unknown_0_[var1];
-    if (var1 < 2) {
-        ((Type_ov011_021862a4)var8)(var2, var3, var4, var5, var6);
+    struct Struct_ov011_02188914 controlSetters = data_ov011_02188914;
+    void* setter = controlSetters.engines_0_[engine].setters_0_[bgIndex];
+    if (bgIndex < 2) {
+        ((Type_ov011_021862a4)setter)(screenSize, colorMode, screenBase, var5, extPaletteSlot);
     } else {
-        ((Type_ov011_021862a4_2)var8)(var2, var3, var4, var5);
+        ((Type_ov011_021862a4_2)setter)(screenSize, colorMode, screenBase, var5);
     }
     return 1;
 }
