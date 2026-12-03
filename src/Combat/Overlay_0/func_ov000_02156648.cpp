@@ -11,7 +11,7 @@ unsigned char* unknown_150_;
 class GameState {public:static GameState* GetInstance();GameObject* GetCombatantByIndex(int);};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
 extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int func_ov000_02156b20(GameObject*);
-extern "C" void func_02088aa8(unsigned char*);extern "C" void func_02088af0(unsigned char*);
+extern "C" void ClearSchizofanic_02088aa8(unsigned char*);extern "C" void ClearMistMe_02088af0(unsigned char*);
 extern "C" int func_020851d8(unsigned char*);extern "C" int func_02085204(unsigned char*);
 struct Random {char unknown_0_[0x8e95];unsigned char unknown_8e95_;};int NextRandomMax(Random*,int);float NextRandomFloatBetween(Random*,float,float);
 struct Struct_ov000_02156648 {char unknown_0_[0x1c];unsigned char unknown_1c_;};
@@ -30,8 +30,8 @@ extern "C" ARM int func_ov000_02156648(Random* arg0,int arg1,int arg2,Struct_ov0
   if(var1&&func_ov000_02156b08(var1)&&arg4->unknown_9_0_==1){arg3->unknown_1c_|=0x20;return 0;}
  }
  if((arg4->unknown_10_&0x40)&&var1){
-  if(var1->unknown_138_->unknown_14_&0x100000){arg5->unknown_a_|=8;arg3->unknown_1c_|=8;func_02088aa8((unsigned char*)var1->unknown_138_);return 0;}
-  if(var1->unknown_138_->unknown_14_&0x200000){arg5->unknown_a_|=0x10;arg3->unknown_1c_|=0x10;func_02088af0((unsigned char*)var1->unknown_138_);return 0;}
+  if(var1->unknown_138_->unknown_14_&0x100000){arg5->unknown_a_|=8;arg3->unknown_1c_|=8;ClearSchizofanic_02088aa8((unsigned char*)var1->unknown_138_);return 0;}
+  if(var1->unknown_138_->unknown_14_&0x200000){arg5->unknown_a_|=0x10;arg3->unknown_1c_|=0x10;ClearMistMe_02088af0((unsigned char*)var1->unknown_138_);return 0;}
  }
  if(arg6)return 1;
  if(HasEnemyTrait_ov000_02156068(arg0,arg2,0,1)&&!(arg4->unknown_10_&0x1000000))return 0;

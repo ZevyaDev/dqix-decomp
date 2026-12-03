@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_02088d7c
-extern "C" ARM void func_02088d7c(unsigned char* arg0) {
-    arg0[0x7d] = 5;
-    arg0[0xa0] = 0;
-    *(int*)(arg0 + 0x18) |= 0x100;
+// USA: SetTwocusPocus_02088d7c
+extern "C" ARM void SetTwocusPocus_02088d7c(unsigned char* stats) {
+    stats[0x7d] = 5;
+    stats[0xa0] = 0;
+    *(int*)(stats + 0x18) |= 0x100;
 }

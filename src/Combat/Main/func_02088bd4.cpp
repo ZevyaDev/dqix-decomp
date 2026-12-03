@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_02088bd4
-extern "C" ARM void func_02088bd4(unsigned char* arg0) {
-    ((int*)arg0)[5] &= ~0x80000000;
-    arg0[0x69] = 0;
-    arg0[0x8c] = 0;
+// USA: ClearRightAsRain_02088bd4
+extern "C" ARM void ClearRightAsRain_02088bd4(unsigned char* stats) {
+    ((int*)stats)[5] &= ~0x80000000;
+    stats[0x69] = 0;
+    stats[0x8c] = 0;
 }

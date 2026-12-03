@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" void func_ov024_021ea85c(void* arg0, int arg1, int arg2);
+extern "C" void RemoveMagicalEffects_ov024_021ea85c(void* actionRunner, int targetIndex, int addRemovedMessage);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
@@ -14,7 +14,7 @@ struct Struct_ov024_021e3cec { char unknown_0_[0x10]; void* unknown_10_; };
 extern "C" ARM unsigned long long func_ov024_021e3cec(struct Struct_ov024_021e3cec* arg0, int arg1, int arg2) {
 	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
 	if (!var0) return 0;
-	func_ov024_021ea85c(arg0, arg2, 1);
+	RemoveMagicalEffects_ov024_021ea85c(arg0, arg2, 1);
 	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var1;
 	var1.unknown_0_ = 0;
 	var1.unknown_4_ = 0;

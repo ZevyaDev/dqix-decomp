@@ -44,13 +44,13 @@ extern "C" void __clear(void* arg0, unsigned int arg1);
 int NextRandomMax(struct Random* random, int max);
 extern "C" void func_02088dc8(unsigned char* arg0);
 extern "C" int func_ov000_0215830c(GameObject* arg0);
-extern "C" void func_02088b84(unsigned char* arg0);
+extern "C" void ClearFocusPocus_02088b84(unsigned char* stats);
 extern "C" int func_ov000_02158324(GameObject* arg0);
-extern "C" void func_02088bd4(unsigned char* arg0);
+extern "C" void ClearRightAsRain_02088bd4(unsigned char* stats);
 extern "C" int func_ov000_02156af0(GameObject* arg0);
 extern "C" void func_02089194(unsigned char* arg0);
 extern "C" int func_ov000_02156b08(GameObject* arg0);
-extern "C" void func_020890a4(unsigned char* arg0);
+extern "C" void ClearSoulAsylum_020890a4(unsigned char* stats);
 extern "C" int func_ov000_0215fd24(int arg0, int arg1);
 
 static inline short inline_ov000_0215440c(short* arg0, int arg1) { return arg0[arg1]; }
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov000_02157e1c(struct Random* arg0) {
                 var6->unknown_8b_--;
                 if (data_ov000_02182ad4[var6->unknown_8b_] > var17) {
                     var6->unknown_8b_ = 0;
-                    func_02088b84((unsigned char*)var13->currentStats_);
+                    ClearFocusPocus_02088b84((unsigned char*)var13->currentStats_);
                     var11[var9] = 0x1c8;
                     var9++;
                     var12[var2]++;
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov000_02157e1c(struct Random* arg0) {
                 var6->unknown_8c_--;
                 if (data_ov000_02182ad4[var6->unknown_8c_] > var18) {
                     var6->unknown_8c_ = 0;
-                    func_02088bd4((unsigned char*)var13->currentStats_);
+                    ClearRightAsRain_02088bd4((unsigned char*)var13->currentStats_);
                     var11[var9] = 0x24c;
                     var9++;
                     var12[var2]++;
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov000_02157e1c(struct Random* arg0) {
                 var6->unknown_9d_--;
                 if (data_ov000_02182bd4[var6->unknown_9d_] > var14) {
                     var6->unknown_9d_ = 0;
-                    func_020890a4((unsigned char*)var13->currentStats_);
+                    ClearSoulAsylum_020890a4((unsigned char*)var13->currentStats_);
                     var11[var9] = 0x1c6;
                     var9++;
                     var12[var2]++;
