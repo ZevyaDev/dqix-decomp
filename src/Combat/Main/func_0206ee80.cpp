@@ -9,24 +9,24 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
 struct Struct_02108d04 {
-    short unknown_0_;
+    short monsterIdCount_0_;
     short unknown_2_;
-    void* unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_;
+    void* pMonsterAllocator_4_;
+    void* pMonsterIds_8_;
+    void* pFieldMonsterList_c_;
 };
 extern struct Struct_02108d04 data_02108d04;
 extern int data_020f0a3c;
 
-// USA: func_0206ee80
-extern "C" ARM void func_0206ee80(void* arg0, void* arg1, struct Struct_02013fb4* arg2, int arg3, void* arg4, short arg5) {
-    char var0[0x430];
-    data_02108d04.unknown_c_ = arg0;
-    data_02108d04.unknown_8_ = arg4;
-    data_02108d04.unknown_0_ = arg5;
-    data_02108d04.unknown_4_ = arg1;
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0a3c);
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg2, arg3);
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+// USA: RunFieldMonsterDataScript_0206ee80
+extern "C" ARM void RunFieldMonsterDataScript_0206ee80(void* fieldMonsterList, void* monsterAllocator, struct Struct_02013fb4* fileData, int fileSize, void* monsterIds, short monsterIdCount) {
+    char runner[0x430];
+    data_02108d04.pFieldMonsterList_c_ = fieldMonsterList;
+    data_02108d04.pMonsterIds_8_ = monsterIds;
+    data_02108d04.monsterIdCount_0_ = monsterIdCount;
+    data_02108d04.pMonsterAllocator_4_ = monsterAllocator;
+    ((Script*)((struct Struct_0201f040*)runner))->Initialize();
+    ((Script*)((struct Struct_0201f040*)runner))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0a3c);
+    ((Script*)((struct Struct_0201f040_2*)runner))->Load(fileData, fileSize);
+    ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 }

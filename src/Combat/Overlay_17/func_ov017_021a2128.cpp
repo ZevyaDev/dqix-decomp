@@ -54,7 +54,7 @@ struct Struct_ov017_021a2128 { char unknown_0_[0x31f0]; int unknown_31f0_; };
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" Struct_ov017_021a2128_4* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" Struct_ov017_021a2128_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
-extern "C" void* func_0206ef18(void*, int);
+extern "C" void* FindFieldMonsterData_0206ef18(void*, int);
 extern "C" int func_ov017_021a20c0(int, int, int);
 extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" int* func_0202ae18();
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov017_021a2128(Struct_ov017_021a2128* arg0, unsigned sho
     Struct_ov017_021a2128_4* var0 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), arg1);
     if (!var0) return 0;
     Struct_ov017_021a2128_3* var1 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var0->unknown_2f8_, (short)arg2);
-    void* var2 = func_0206ef18(var0->unknown_304_, (short)arg2);
+    void* var2 = FindFieldMonsterData_0206ef18(var0->unknown_304_, (short)arg2);
     if (!var1) return 0;
     if (!var2) return 0;
     GameState* var3 = GameState::GetInstance();
@@ -108,7 +108,7 @@ extern "C" ARM int func_ov017_021a2128(Struct_ov017_021a2128* arg0, unsigned sho
     SetFacingInstantly_02033874((Struct_02033834*)var7, arg5);
     var7->unknown_0_.SetRadius(var1->unknown_c_ << 2);
     var7->unknown_0_.SetHeight(var1->unknown_e_);
-    Struct_020795e8_2* var12 = (Struct_020795e8_2*)func_0206ef18(var0->unknown_304_, (short)arg2);
+    Struct_020795e8_2* var12 = (Struct_020795e8_2*)FindFieldMonsterData_0206ef18(var0->unknown_304_, (short)arg2);
     if (var12) func_020795e8((Struct_020795e8*)var7, var12);
     int var13 = (int)(((long long)var9 * 0x10a + 0x800) >> 12);
     var7->unknown_0_.SetScale(var13, var13, var13);

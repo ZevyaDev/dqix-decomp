@@ -10,25 +10,25 @@ extern "C" ARM void func_0206f01c(Struct_0206ef48* arg0, SafeAllocator* arg1,
     int var1;
     if (arg1 == NULL || arg2 == NULL) return;
 
-    memcpy(&arg0->unknown_0_.unknown_0_, &arg2->unknown_0_, sizeof(Struct_0206f01c));
-    var0 = func_0206f0f8(&arg0->unknown_0_.unknown_0_);
-    var1 = arg0->unknown_0_.unknown_0_.unknown_1_4_;
+    memcpy(&arg0->table_0_.header_0_, &arg2->header_0_, sizeof(Struct_0206f01c));
+    var0 = GetMonsterTableEntriesSize_0206f0f8(&arg0->table_0_.header_0_);
+    var1 = arg0->table_0_.header_0_.unknown_1_4_;
     if (var0) {
-        arg0->unknown_0_.unknown_4_ = static_cast<Struct_0206ef40*>(arg1->Allocate(var0));
+        arg0->table_0_.pEntries_4_ = static_cast<Struct_0206ef40*>(arg1->Allocate(var0));
     } else {
-        arg0->unknown_0_.unknown_4_ = NULL;
+        arg0->table_0_.pEntries_4_ = NULL;
     }
-    arg0->unknown_8_ = var1 ? static_cast<char*>(arg1->Allocate(var1)) : NULL;
-    if (arg0->unknown_0_.unknown_4_ != NULL) {
-        memcpy(arg0->unknown_0_.unknown_4_, arg2 + 1, var0);
+    arg0->pStrings_8_ = var1 ? static_cast<char*>(arg1->Allocate(var1)) : NULL;
+    if (arg0->table_0_.pEntries_4_ != NULL) {
+        memcpy(arg0->table_0_.pEntries_4_, arg2 + 1, var0);
     }
-    if (arg0->unknown_8_ != NULL) {
-        memcpy(arg0->unknown_8_, reinterpret_cast<char*>(arg2) +
-               (func_0206f0f8(&arg0->unknown_0_.unknown_0_) + sizeof(Struct_0206f01c)), var1);
+    if (arg0->pStrings_8_ != NULL) {
+        memcpy(arg0->pStrings_8_, reinterpret_cast<char*>(arg2) +
+               (GetMonsterTableEntriesSize_0206f0f8(&arg0->table_0_.header_0_) + sizeof(Struct_0206f01c)), var1);
     }
 
-    if (reinterpret_cast<void*>(func_0206ef48) != NULL) {
-        func_0206f110(arg0, func_0206ef48);
+    if (reinterpret_cast<void*>(ResolveMonsterDataStrings_0206ef48) != NULL) {
+        ForEachMonsterData_0206f110(arg0, ResolveMonsterDataStrings_0206ef48);
     }
-    arg0->unknown_0_.unknown_0_.unknown_3_7_ = 1;
+    arg0->table_0_.header_0_.isResolved_3_7_ = 1;
 }

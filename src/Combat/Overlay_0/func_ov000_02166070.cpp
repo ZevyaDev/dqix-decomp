@@ -76,7 +76,7 @@ extern "C" void _ZN8Object3D10SetField7aEt(Object3D*, unsigned int);
 // USA: func_ov000_02166070
 extern "C" ARM void func_ov000_02166070(Struct_ov000_02166070_2* arg0, GPCReadPair* arg1, int arg2, int arg3, int arg4, unsigned int arg5) {
     Struct_ov000_02166070* var0 = arg0->unknown_2a0_;
-    Struct_0206f01c_2* var1 = &var0->unknown_678_.unknown_0_;
+    Struct_0206f01c_2* var1 = &var0->unknown_678_.table_0_;
     SafeAllocator* var2 = &arg0->unknown_44_;
     Struct_02070b6c_3* var3 = &var0->unknown_684_;
     char var4[0x10];
