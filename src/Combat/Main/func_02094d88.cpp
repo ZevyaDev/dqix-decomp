@@ -52,7 +52,7 @@ struct Struct_02109404_2 {
     unsigned char unknown_5_[3];
     unsigned short unknown_8_;
     unsigned char unknown_a_[2];
-    SafeAllocator* unknown_c_;
+    SafeAllocator* pAllocator_c_;
 };
 extern Struct_02109404_2 data_02109404;
 extern Struct_02109418 data_02109418;
@@ -93,7 +93,7 @@ tail:
         }
     }
 
-    struct Struct_02094d88* var9 = (struct Struct_02094d88*)data_02109404.unknown_c_->Allocate(0x10);
+    struct Struct_02094d88* var9 = (struct Struct_02094d88*)data_02109404.pAllocator_c_->Allocate(0x10);
     var9->unknown_0_ = var1;
     var9->unknown_2_0_ = var0;
     var9->unknown_4_0_ = var2;
@@ -114,7 +114,7 @@ tail:
     var9->pNext_c_ = 0;
 
     int var14 = 0;
-    func_0205ec70(data_02109404.unknown_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
+    func_0205ec70(data_02109404.pAllocator_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
 
     AddQuestRecord_020958fc(&data_02109418, var9);
     return 1;
