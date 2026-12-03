@@ -99,21 +99,21 @@ extern "C" int func_ov000_021598ec(GameObject* arg0);
 extern "C" void ClearFireBarrier_02088c38(unsigned char* stats);
 extern "C" int func_ov000_02159904(GameObject* arg0);
 extern "C" void ClearIceBarrier_02088c9c(unsigned char* stats);
-extern "C" int func_ov000_0215991c(GameObject* arg0);
+extern "C" int HasAttackBuff_ov000_0215991c(GameObject* combatant);
 extern "C" void ClearAttackBuff_02087838(void* stats);
-extern "C" int func_ov000_02159934(GameObject* arg0);
+extern "C" int HasDefenseBuff_ov000_02159934(GameObject* combatant);
 extern "C" void ClearDefenseBuff_0208792c(void* stats);
-extern "C" int func_ov000_0215994c(GameObject* arg0);
+extern "C" int HasAgilityBuff_ov000_0215994c(GameObject* combatant);
 extern "C" void ClearAgilityBuff_02087a20(void* stats);
-extern "C" int func_ov000_02159964(GameObject* arg0);
+extern "C" int HasCharmBuff_ov000_02159964(GameObject* combatant);
 extern "C" void ClearCharmBuff_02087b14(void* stats);
-extern "C" int func_ov000_0215997c(GameObject* arg0);
+extern "C" int HasMagicalMightBuff_ov000_0215997c(GameObject* combatant);
 extern "C" void ClearMagicalMightBuff_02087c08(void* stats);
-extern "C" int func_ov000_02159994(GameObject* arg0);
+extern "C" int HasMagicalMendingBuff_ov000_02159994(GameObject* combatant);
 extern "C" void ClearMagicalMendingBuff_02087cfc(void* stats);
-extern "C" int func_ov000_021599ac(GameObject* arg0);
+extern "C" int HasSpellResistanceBuff_ov000_021599ac(GameObject* combatant);
 extern "C" void ClearSpellResistanceBuff_02087df0(void* stats);
-extern "C" int func_ov000_021599c4(GameObject* arg0);
+extern "C" int HasBreathResistanceBuff_ov000_021599c4(GameObject* combatant);
 extern "C" void ClearBreathResistanceBuff_02087efc(unsigned char* stats);
 extern "C" int HasBlockChanceBuff_ov000_02156258(GameObject* combatant);
 extern "C" void ClearBlockChanceBuff_020880e4(void* stats);
@@ -377,7 +377,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_0215991c(var1) != 0 && var0->unknown_91_ != 0) {
+    if (HasAttackBuff_ov000_0215991c(var1) != 0 && var0->unknown_91_ != 0) {
         void* var26 = GetNextActionResult_ov000_0215e958(arg0);
         if (var26 == 0) {
             return;
@@ -391,7 +391,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_02159934(var1) != 0 && var0->unknown_92_ != 0) {
+    if (HasDefenseBuff_ov000_02159934(var1) != 0 && var0->unknown_92_ != 0) {
         void* var27 = GetNextActionResult_ov000_0215e958(arg0);
         if (var27 == 0) {
             return;
@@ -405,7 +405,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_0215994c(var1) != 0 && var0->unknown_93_ != 0) {
+    if (HasAgilityBuff_ov000_0215994c(var1) != 0 && var0->unknown_93_ != 0) {
         void* var28 = GetNextActionResult_ov000_0215e958(arg0);
         if (var28 == 0) {
             return;
@@ -419,7 +419,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_02159964(var1) != 0 && var0->unknown_94_ != 0) {
+    if (HasCharmBuff_ov000_02159964(var1) != 0 && var0->unknown_94_ != 0) {
         void* var29 = GetNextActionResult_ov000_0215e958(arg0);
         if (var29 == 0) {
             return;
@@ -433,7 +433,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_0215997c(var1) != 0 && var0->unknown_95_ != 0) {
+    if (HasMagicalMightBuff_ov000_0215997c(var1) != 0 && var0->unknown_95_ != 0) {
         void* var30 = GetNextActionResult_ov000_0215e958(arg0);
         if (var30 == 0) {
             return;
@@ -447,7 +447,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_02159994(var1) != 0 && var0->unknown_96_ != 0) {
+    if (HasMagicalMendingBuff_ov000_02159994(var1) != 0 && var0->unknown_96_ != 0) {
         void* var31 = GetNextActionResult_ov000_0215e958(arg0);
         if (var31 == 0) {
             return;
@@ -461,7 +461,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_021599ac(var1) != 0 && var0->unknown_97_ != 0) {
+    if (HasSpellResistanceBuff_ov000_021599ac(var1) != 0 && var0->unknown_97_ != 0) {
         void* var32 = GetNextActionResult_ov000_0215e958(arg0);
         if (var32 == 0) {
             return;
@@ -474,7 +474,7 @@ extern "C" ARM void func_ov000_0215858c(struct Random* arg0, int arg1, int arg2)
         }
     }
 
-    if (func_ov000_021599c4(var1) != 0 && var0->unknown_98_ != 0) {
+    if (HasBreathResistanceBuff_ov000_021599c4(var1) != 0 && var0->unknown_98_ != 0) {
         void* var33 = GetNextActionResult_ov000_0215e958(arg0);
         if (var33 == 0) {
             return;
