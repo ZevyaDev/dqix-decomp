@@ -131,7 +131,7 @@ extern "C" void DestroyItemContext_0207cc0c(char* itemContext);
 extern "C" int func_ov023_021ed6cc(int arg0);
 struct Struct_020a13c4;
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4*);
-extern "C" void func_020a13e4(void* arg0, void* arg1, int arg2, unsigned short arg3, unsigned char arg4);
+extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 struct Struct_020a1180;
 extern "C" void func_020a1380(Struct_020a1180*);
 extern "C" void func_ov003_021580a0(Struct_ov003_021575dc*);
@@ -396,7 +396,7 @@ extern "C" ARM void func_ov003_021575dc(void* arg0) {
             ((SafeAllocator*)((char*)var4 + 0x64))->Reset();
             char var45[0x14];
             ClearAccoladeTable_020a13c4((Struct_020a13c4*)var45);
-            func_020a13e4(var45, (char*)var4 + 0x64, (int)var38, var39, 8);
+            LoadAccoladeTable_020a13e4(var45, (char*)var4 + 0x64, (int)var38, var39, 8);
 
             Struct_ov003_021575dc var46[12];
             Struct_ov003_021575dc* var47 = var46;

@@ -22,7 +22,7 @@ extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_020a1180_2;
 struct Struct_020a1568;
-extern "C" void func_020a1568(struct Struct_020a1568* arg0, struct Struct_020a1180_2* arg1);
+extern "C" void AppendAccoladeEntry_020a1568(struct Struct_020a1568* table, struct Struct_020a1180_2* entry);
 
 unsigned char data_02109d94;
 unsigned short data_02109d96;
@@ -77,7 +77,7 @@ extern "C" ARM int func_020a1180(Script::Parameter* arg0, int arg1) {
     var0.unknown_4_ = (int)data_02109d9c->Allocate(var4 + 1);
     sprintf((char*)var0.unknown_4_, data_020f1914, var3);
     ((char*)var0.unknown_4_)[var4] = 0;
-    func_020a1568(data_02109d98, (struct Struct_020a1180_2*)&var0);
+    AppendAccoladeEntry_020a1568(data_02109d98, (struct Struct_020a1180_2*)&var0);
 
     return 1;
 }

@@ -26,7 +26,7 @@ struct Struct_ov002_021688f8_2 {
 };
 extern "C" int IsSelectionScriptIdle_ov002_02168c00(unsigned char *script);
 extern "C" void ClearAccoladeTable_020a13c4(struct Struct_020a13c4 *table);
-extern "C" void func_020a13e4(void *arg0, void *arg1, int arg2, unsigned short arg3, unsigned char arg4);
+extern "C" void LoadAccoladeTable_020a13e4(void *table, void *allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 extern "C" void *FindAccolade_020a15bc(struct AccoladeTable_020a15bc *table, int accoladeId);
 extern "C" void InitAccoladeEntry_ov002_02168c38(struct Struct_ov002_021688f8 *entry);
 extern "C" void SetAccoladeEntryName_ov002_02168d10(unsigned char *entry, int name);
@@ -60,7 +60,7 @@ extern "C" ARM void AwardScriptAccolades_ov002_021688f8(char *menu) {
         ((SafeAllocator *) (menu + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800)))->Reset();
         *(void **) (menu + 0x2000 + REGION_VALUE(0x294, 0x464)) = ((SafeAllocator *) (menu + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800)))->Allocate(0x14);
         ClearAccoladeTable_020a13c4((struct Struct_020a13c4 *) *(void **) (menu + 0x2000 + REGION_VALUE(0x294, 0x464)));
-        func_020a13e4(*(void **) (menu + 0x2000 + REGION_VALUE(0x294, 0x464)), menu + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800), 0, 0, 4);
+        LoadAccoladeTable_020a13e4(*(void **) (menu + 0x2000 + REGION_VALUE(0x294, 0x464)), menu + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800), 0, 0, 4);
         *(unsigned char *) (menu + 0x2000 + REGION_VALUE(0x2a1, 0x471)) =
             (AwardAccolades_ov023_021ed724(*(void **) (menu + 0x2000 + REGION_VALUE(0x294, 0x464)), accoladeIds, accoladeCount) & 1) ? 1 : 0;
         char *protagonist = (char *) gameState->GetProtagonist();

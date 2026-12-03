@@ -200,7 +200,7 @@ extern "C" void** FindNounInTable_020e5294(void* nounTable, int nounId);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4* table);
-extern "C" void func_020a13e4(void* arg0, void* arg1, int arg2, unsigned short arg3, unsigned char arg4);
+extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 extern "C" void* FindAccolade_020a15bc(AccoladeTable_020a15bc* table, int accoladeId);
 extern "C" void func_ov023_021f222c(Struct_ov023_021f1868_11* arg0);
 extern "C" void func_ov023_021f2304(void* arg0, char* arg1);
@@ -339,7 +339,7 @@ extern "C" ARM int func_ov023_021f1868(Struct_ov023_021f1868_9* arg0)
             arg0->unknown_57b4_ = NULL;
             arg0->unknown_57b8_ = arg0->unknown_30_.Allocate(0x14);
             ClearAccoladeTable_020a13c4((Struct_020a13c4*)arg0->unknown_57b8_);
-            func_020a13e4(arg0->unknown_57b8_, &arg0->unknown_30_, (int)var9, (unsigned short)var11, 4);
+            LoadAccoladeTable_020a13e4(arg0->unknown_57b8_, &arg0->unknown_30_, (int)var9, (unsigned short)var11, 4);
             arg0->unknown_55d5_ = AwardAccolades_ov023_021ed724(arg0->unknown_57b8_, var9, var11) & 1 ? 1 : 0;
             Struct_ov023_021f1868_14* var14 = var19->GetProtagonist();
             StringList var15;
@@ -516,7 +516,7 @@ extern "C" ARM int func_ov023_021f1868(Struct_ov023_021f1868_9* arg0)
             arg0->unknown_55c4_ = NULL;
             arg0->unknown_55c8_ = arg0->unknown_30_.Allocate(0x14);
             ClearAccoladeTable_020a13c4((Struct_020a13c4*)arg0->unknown_55c8_);
-            func_020a13e4(arg0->unknown_55c8_, &arg0->unknown_30_, (int)var40, (unsigned short)var37, 4);
+            LoadAccoladeTable_020a13e4(arg0->unknown_55c8_, &arg0->unknown_30_, (int)var40, (unsigned short)var37, 4);
             arg0->unknown_55d5_ = AwardAccolades_ov023_021ed724(arg0->unknown_55c8_, var40, var37) & 1 ? 1 : 0;
             Struct_ov023_021f1868_14* var42 = var19->GetProtagonist();
             StringList var43;
