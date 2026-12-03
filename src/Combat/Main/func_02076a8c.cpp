@@ -19,8 +19,8 @@ extern "C" ARM void InitFieldMonster_02076a8c(FieldMonster_02076a8c* monster) {
     monster->base_0_.unknown_144_ = 5;
     monster->base_0_.unknown_148_ = 0x1000;
     monster->base_0_.stateTime_14c_ = 0;
-    monster->base_0_.unknown_150_ = 0;
-    monster->base_0_.unknown_154_ = 0;
+    monster->base_0_.updateCount_150_ = 0;
+    monster->base_0_.searchWaitTime_154_ = 0;
     monster->targetNodeId_164_ = 0;
     monster->targetObjectIndex_166_ = 0;
     monster->encounterGroupId_168_ = 0;

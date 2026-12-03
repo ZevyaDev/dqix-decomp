@@ -3,7 +3,7 @@
 #include "Combat/ObjectStateInitialization.h"
 
 // Shared prefix of the field actors initialized by InitFieldMonster_02076a8c and updated
-// by func_02076b58. The type name is part of the existing
+// by UpdateFieldMonster_02076b58. The type name is part of the existing
 // dispatcher and member-function-table ABI.
 struct FieldMonster_02076a8c_2 {
     GameObject_02032e58 gameObject_0_;
@@ -19,12 +19,12 @@ struct FieldMonster_02076a8c_2 {
     int unknown_144_;
     int unknown_148_;
     int stateTime_14c_;
-    int unknown_150_;
-    int unknown_154_;
+    int updateCount_150_;
+    int searchWaitTime_154_;
 };
 
 
-extern "C" void func_02076b58(FieldMonster_02076a8c_2* arg0);
+extern "C" void UpdateFieldMonster_02076b58(FieldMonster_02076a8c_2* monster);
 
 struct Struct_ov017_021a1d98;
 struct Struct_02078998;

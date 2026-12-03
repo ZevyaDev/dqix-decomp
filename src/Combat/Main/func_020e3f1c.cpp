@@ -114,7 +114,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_020e4524(char* arg0);
 extern "C" void func_ov004_0216fa48(void* arg0);
-extern "C" void func_02076b58(struct FieldMonster_02076a8c_2* arg0);
+extern "C" void UpdateFieldMonster_02076b58(struct FieldMonster_02076a8c_2* monster);
 extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
@@ -202,7 +202,7 @@ extern "C" ARM void func_020e3f1c(struct Struct_020e3f1c_4* arg0) {
         func_ov004_0216fa48(arg0);
         return;
     }
-    func_02076b58((struct FieldMonster_02076a8c_2*)var10);
+    UpdateFieldMonster_02076b58((struct FieldMonster_02076a8c_2*)var10);
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 2);
 
     int var11;

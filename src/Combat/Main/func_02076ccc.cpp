@@ -5,7 +5,7 @@ struct Struct_020e8994 {
     int unknown_4_;
 };
 
-extern "C" struct Struct_020e8994 data_020e8994[];
+extern "C" struct Struct_020e8994 gFieldMonsterStateEnterMethods_020e8994[];
 
 struct FieldMonster_02076ccc {
     char unknown_0_[0x130];
@@ -21,7 +21,7 @@ extern "C" ARM bool SetFieldMonsterState_02076ccc(void* monster, int state) {
     if (fieldMonster->state_130_ == state) {
         return true;
     }
-    struct Struct_020e8994* enterMethod = &data_020e8994[state];
+    struct Struct_020e8994* enterMethod = &gFieldMonsterStateEnterMethods_020e8994[state];
     void* adjustedThis = (char*)fieldMonster + (enterMethod->unknown_4_ >> 1);
     void* enterFunction;
     if (enterMethod->unknown_4_ & 1) {
