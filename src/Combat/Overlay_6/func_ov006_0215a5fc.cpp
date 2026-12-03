@@ -51,9 +51,9 @@ extern "C" void func_020c54a4(int, unsigned int, unsigned int, unsigned short);
 extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
 struct StringTable_0201099c_14;
 struct Struct_02071be8;
-extern "C" void func_02071be8(Struct_02071be8*);
+extern "C" void ResetAlchemyRecipeList_02071be8(Struct_02071be8*);
 struct Struct_02013fb4;
-extern "C" void func_02071c00(int, int, Struct_02013fb4*, int);
+extern "C" void LoadAlchemyRecipeList_02071c00(int, int, Struct_02013fb4*, int);
 extern "C" void* GetSubBG0ScreenBase();
 extern "C" void* memset(void*, int, unsigned int);
 struct BGLayer_02020cb8;
@@ -236,8 +236,8 @@ extern "C" ARM void func_ov006_0215a5fc(Struct_ov003_02154af4_3* arg0) {
             if (var0.unknown_38_ != 0) {
                 void* var5 = arg0->unknown_c_;
                 ((SafeAllocator*)var5)->Reset();
-                func_02071be8((Struct_02071be8*)((char*)arg0 + REGIONAL_OFFSET(0x140, 0x14c)));
-                func_02071c00((int)((char*)arg0 + REGIONAL_OFFSET(0x140, 0x14c)), (unsigned int)var5, (Struct_02013fb4*)var0.unknown_38_, (int)var0.unknown_34_);
+                ResetAlchemyRecipeList_02071be8((Struct_02071be8*)((char*)arg0 + REGIONAL_OFFSET(0x140, 0x14c)));
+                LoadAlchemyRecipeList_02071c00((int)((char*)arg0 + REGIONAL_OFFSET(0x140, 0x14c)), (unsigned int)var5, (Struct_02013fb4*)var0.unknown_38_, (int)var0.unknown_34_);
             }
             ((BackgroundLoader*)var1)->RemoveTask(arg0->unknown_354_);
             arg0->unknown_354_ = -1;

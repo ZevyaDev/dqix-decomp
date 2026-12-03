@@ -2,24 +2,24 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_02071c64 {
-    void* unknown_0_;
-    void* unknown_4_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    void* pFirstRecipe_0_;
+    void* pRecipes_4_;
+    unsigned short capacity_8_;
+    unsigned short entryCount_a_;
 };
 
-extern "C" void func_02071b38(void* arg0);
+extern "C" void InitAlchemyRecipe_02071b38(void* recipe);
 
-// USA: func_02071c64
-extern "C" ARM void func_02071c64(struct Struct_02071c64* arg0, void* arg1, unsigned int arg2) {
-    if (arg0->unknown_4_ != 0) return;
-    arg0->unknown_a_ = 0;
-    arg0->unknown_8_ = arg2;
-    void* var0 = ((SafeAllocator*)arg1)->Allocate(arg2 << 5);
-    arg0->unknown_4_ = var0;
-    arg0->unknown_0_ = var0;
-    unsigned short var1;
-    for (var1 = 0; var1 < arg2; var1++) {
-        func_02071b38((char*)arg0->unknown_4_ + var1 * 0x20);
+// USA: AllocateAlchemyRecipeList_02071c64
+extern "C" ARM void AllocateAlchemyRecipeList_02071c64(struct Struct_02071c64* recipeList, void* allocator, unsigned int capacity) {
+    if (recipeList->pRecipes_4_ != 0) return;
+    recipeList->entryCount_a_ = 0;
+    recipeList->capacity_8_ = capacity;
+    void* recipes = ((SafeAllocator*)allocator)->Allocate(capacity << 5);
+    recipeList->pRecipes_4_ = recipes;
+    recipeList->pFirstRecipe_0_ = recipes;
+    unsigned short i;
+    for (i = 0; i < capacity; i++) {
+        InitAlchemyRecipe_02071b38((char*)recipeList->pRecipes_4_ + i * 0x20);
     }
 }

@@ -22,7 +22,7 @@ void func_ov006_02153e8c(void*, Struct_ov006_02153cbc*);
 int func_ov006_02154138(void*);
 bool GetAlchemyRecipeStates_020ac2d4(int, short*, Struct_ov006_02153cbc*, int);
 void SetAlchemyRecipeStates_020ac104(void*, Struct_ov006_02153cbc*, int);
-Struct_ov006_02153cbc_2* func_02071d60(void*, short);
+Struct_ov006_02153cbc_2* FindAlchemyRecipe_02071d60(void*, short);
 bool GetAlchemyCount_020ac0b4(unsigned int*);
 void SetAlchemyCount_020ac08c(unsigned int*);
 int GetBattleRecords_020ac4c0(void*);
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov006_02153cbc(void* arg0, short arg1, short arg2, void
         SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &var0, 1);
         func_ov006_02153e8c(arg0, &var0);
         if (arg3) {
-            Struct_ov006_02153cbc_2* var1 = func_02071d60(arg3, arg1);
+            Struct_ov006_02153cbc_2* var1 = FindAlchemyRecipe_02071d60(arg3, arg1);
             if (var1) var1->unknown_10_ |= 0x400000;
         }
     }
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov006_02153cbc(void* arg0, short arg1, short arg2, void
             SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &var0, 1);
             func_ov006_02153e8c(arg0, &var0);
             if (arg3) {
-                Struct_ov006_02153cbc_2* var2 = func_02071d60(arg3, arg2);
+                Struct_ov006_02153cbc_2* var2 = FindAlchemyRecipe_02071d60(arg3, arg2);
                 if (var2) var2->unknown_10_ |= 0x400000;
             }
             func_ov006_02154138(arg0);

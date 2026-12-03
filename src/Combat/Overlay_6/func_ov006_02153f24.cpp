@@ -33,7 +33,7 @@ struct Struct_ov006_021537d0 {
 
 struct Struct_02071d60;
 
-extern "C" Struct_ov006_021537d0* func_02071d60(Struct_02071d60* arg0, int arg1);
+extern "C" Struct_ov006_021537d0* FindAlchemyRecipe_02071d60(Struct_02071d60* recipeList, int recipeId);
 
 struct Struct_ov005_0215840c_2 {
     unsigned int unknown_0_0_ : 10;
@@ -81,7 +81,7 @@ struct Struct_ov006_021537c8 {
 
 // USA: func_ov006_02153f24
 extern "C" ARM short func_ov006_02153f24(Struct_ov006_021537c8* arg0, short arg1) {
-    Struct_ov006_021537d0* var0 = func_02071d60(arg0->unknown_0_, arg1);
+    Struct_ov006_021537d0* var0 = FindAlchemyRecipe_02071d60(arg0->unknown_0_, arg1);
     if (var0 == 0)
         return 0;
     short var1 = 100;

@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
 struct Struct_02071be8 {
-    void* unknown_0_;
-    void* unknown_4_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    void* pFirstRecipe_0_;
+    void* pRecipes_4_;
+    unsigned short capacity_8_;
+    unsigned short entryCount_a_;
 };
 
-// USA: func_02071be8
-extern "C" ARM void func_02071be8(struct Struct_02071be8* arg0) {
-    arg0->unknown_0_ = NULL;
-    arg0->unknown_4_ = NULL;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_a_ = 0;
+// USA: ResetAlchemyRecipeList_02071be8
+extern "C" ARM void ResetAlchemyRecipeList_02071be8(struct Struct_02071be8* recipeList) {
+    recipeList->pFirstRecipe_0_ = NULL;
+    recipeList->pRecipes_4_ = NULL;
+    recipeList->capacity_8_ = 0;
+    recipeList->entryCount_a_ = 0;
 }
