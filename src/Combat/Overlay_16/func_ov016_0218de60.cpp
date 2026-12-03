@@ -3,63 +3,63 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov016_0218de60_2 {
-    short unknown_0_;
+    short id_0_;
     short unknown_2_;
-    char* unknown_4_;
-    char* unknown_8_;
-    char* unknown_c_;
+    char* pName_4_;
+    char* pTopScreenFileName_8_;
+    char* pBottomScreenFileName_c_;
 #if !defined(jpn)
-    bool unknown_10_;
-    bool unknown_11_;
+    bool isMusicStream_10_;
+    bool isSoundReloaded_11_;
 #endif
-    short unknown_12_;
-    int unknown_14_;
-    Struct_ov016_0218de60_2* unknown_18_;
+    short musicIndex_12_;
+    int musicDelayMs_14_;
+    Struct_ov016_0218de60_2* pNext_18_;
 };
 struct Struct_ov016_0218de60 {
-    Struct_ov016_0218de60_2* unknown_0_;
-    unsigned int unknown_4_;
-    SafeAllocator* unknown_8_;
+    Struct_ov016_0218de60_2* pFirstEntry_0_;
+    unsigned int entryCount_4_;
+    SafeAllocator* pAllocator_8_;
 };
 extern Struct_ov016_0218de60* data_ov016_0219d1bc;
-extern "C" void func_ov016_0218e020(Struct_ov016_0218de60*, void*);
+extern "C" void AppendMovieEntry_ov016_0218e020(Struct_ov016_0218de60*, void*);
 
-// USA: func_ov016_0218de60
-extern "C" ARM int func_ov016_0218de60(Script::Parameter* arg0, int arg1) {
-    SafeAllocator* var0 = data_ov016_0219d1bc->unknown_8_;
-    Struct_ov016_0218de60_2 var1;
-    memset(&var1, 0, sizeof(var1));
-    var1.unknown_0_ = arg0[0].ToInt();
-    var1.unknown_2_ = arg0[1].ToInt();
-    const char* var2 = arg0[2].ToString();
-    if (var2) {
-        var1.unknown_4_ = (char*)var0->Allocate(strlen(var2) + 1);
-        if (var1.unknown_4_) strcpy(var1.unknown_4_, var2);
+// USA: RunAddMovieEntryCommand_ov016_0218de60
+extern "C" ARM int RunAddMovieEntryCommand_ov016_0218de60(Script::Parameter* params, int numParams) {
+    SafeAllocator* allocator = data_ov016_0219d1bc->pAllocator_8_;
+    Struct_ov016_0218de60_2 entry;
+    memset(&entry, 0, sizeof(entry));
+    entry.id_0_ = params[0].ToInt();
+    entry.unknown_2_ = params[1].ToInt();
+    const char* paramText = params[2].ToString();
+    if (paramText) {
+        entry.pName_4_ = (char*)allocator->Allocate(strlen(paramText) + 1);
+        if (entry.pName_4_) strcpy(entry.pName_4_, paramText);
     }
-    var2 = arg0[3].ToString();
-    if (var2 && strlen(var2)) {
-        var1.unknown_8_ = (char*)var0->Allocate(strlen(var2) + 1);
-        if (var1.unknown_8_) strcpy(var1.unknown_8_, var2);
+    paramText = params[3].ToString();
+    if (paramText && strlen(paramText)) {
+        entry.pTopScreenFileName_8_ = (char*)allocator->Allocate(strlen(paramText) + 1);
+        if (entry.pTopScreenFileName_8_) strcpy(entry.pTopScreenFileName_8_, paramText);
     }
-    var2 = arg0[4].ToString();
-    if (var2 && strlen(var2)) {
-        var1.unknown_c_ = (char*)var0->Allocate(strlen(var2) + 1);
-        if (var1.unknown_c_) strcpy(var1.unknown_c_, var2);
+    paramText = params[4].ToString();
+    if (paramText && strlen(paramText)) {
+        entry.pBottomScreenFileName_c_ = (char*)allocator->Allocate(strlen(paramText) + 1);
+        if (entry.pBottomScreenFileName_c_) strcpy(entry.pBottomScreenFileName_c_, paramText);
     }
-    var1.unknown_12_ = arg0[5].ToInt();
-    arg0 += 6;
-    var1.unknown_14_ = (arg0++)->ToInt();
+    entry.musicIndex_12_ = params[5].ToInt();
+    params += 6;
+    entry.musicDelayMs_14_ = (params++)->ToInt();
 #if !defined(jpn)
-    arg1 -= 7;
-    if (arg1 > 0) {
-        var1.unknown_10_ = (arg0++)->ToInt() != 0;
-        --arg1;
+    numParams -= 7;
+    if (numParams > 0) {
+        entry.isMusicStream_10_ = (params++)->ToInt() != 0;
+        --numParams;
     } else {
-        var1.unknown_10_ = true;
+        entry.isMusicStream_10_ = true;
     }
-    if (arg1 > 0) var1.unknown_11_ = arg0->ToInt() != 0;
-    else var1.unknown_11_ = false;
+    if (numParams > 0) entry.isSoundReloaded_11_ = params->ToInt() != 0;
+    else entry.isSoundReloaded_11_ = false;
 #endif
-    func_ov016_0218e020(data_ov016_0219d1bc, &var1);
+    AppendMovieEntry_ov016_0218e020(data_ov016_0219d1bc, &entry);
     return 1;
 }

@@ -14,28 +14,28 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
 struct Struct_ov016_0218b5c4_4 {
     char unknown_0_[8];
-    int unknown_8_;
+    int pAllocator_8_;
 };
 extern struct Struct_ov016_0218b5c4_4* data_ov016_0219d1bc;
 extern char data_ov016_0219d054[];
 extern char data_ov016_0219d044[];
 
-// USA: func_ov016_0218e098
-extern "C" ARM void func_ov016_0218e098(struct Struct_ov016_0218b5c4_4* arg0, int arg1) {
-    unsigned int var0;
-    char var1[0x430];
+// USA: LoadMovieList_ov016_0218e098
+extern "C" ARM void LoadMovieList_ov016_0218e098(struct Struct_ov016_0218b5c4_4* list, int allocator) {
+    unsigned int fileSize;
+    char script[0x430];
 
-    arg0->unknown_8_ = arg1;
-    data_ov016_0219d1bc = arg0;
+    list->pAllocator_8_ = allocator;
+    data_ov016_0219d1bc = list;
     BackgroundLoader::AddLockGlobal();
 
-    struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(data_ov016_0219d054, g_fileScratchSpace, &var0);
-    if (var2 != 0) {
-        ((Script*)((struct Struct_0201f040*)var1))->Initialize();
-        ((Script*)var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_ov016_0219d044);
-        ((Script*)((struct Struct_0201f040_2*)var1))->Load(var2, var0);
-        ((Script*)((struct Struct_0201f040_3*)var1))->Execute();
+    struct Struct_02013fb4* scriptFile = (struct Struct_02013fb4*)LoadFileIntoMemory(data_ov016_0219d054, g_fileScratchSpace, &fileSize);
+    if (scriptFile != 0) {
+        ((Script*)((struct Struct_0201f040*)script))->Initialize();
+        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_ov016_0219d044);
+        ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptFile, fileSize);
+        ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     }
     BackgroundLoader::RemoveLockGlobal();
-    arg0->unknown_8_ = 0;
+    list->pAllocator_8_ = 0;
 }

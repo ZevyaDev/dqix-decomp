@@ -4,42 +4,42 @@
 
 struct Struct_ov016_0218e020 {
 	unsigned int unknown_0_[6]; // 0x0..0x17
-	struct Struct_ov016_0218e020* unknown_18_; // 0x18
+	struct Struct_ov016_0218e020* pNext_18_; // 0x18
 };
 
 struct Struct_ov016_0218de60 {
-	struct Struct_ov016_0218e020* unknown_0_; // 0x0
-	unsigned int unknown_4_;             // 0x4
-	SafeAllocator* unknown_8_;       // 0x8
+	struct Struct_ov016_0218e020* pFirstEntry_0_; // 0x0
+	unsigned int entryCount_4_;             // 0x4
+	SafeAllocator* pAllocator_8_;       // 0x8
 };
 
-// USA: func_ov016_0218e020
-extern "C" ARM void func_ov016_0218e020(Struct_ov016_0218de60* arg0, void* arg1) {
-	if (arg0->unknown_8_ == NULL)
+// USA: AppendMovieEntry_ov016_0218e020
+extern "C" ARM void AppendMovieEntry_ov016_0218e020(Struct_ov016_0218de60* list, void* entry) {
+	if (list->pAllocator_8_ == NULL)
 		return;
-	struct Struct_ov016_0218e020* var0 = (struct Struct_ov016_0218e020*)arg0->unknown_8_->Allocate(0x1c);
-	if (var0 == NULL)
+	struct Struct_ov016_0218e020* newEntry = (struct Struct_ov016_0218e020*)list->pAllocator_8_->Allocate(0x1c);
+	if (newEntry == NULL)
 		return;
-	memcpy(var0, arg1, 0x1c);
-	var0->unknown_18_ = NULL;
+	memcpy(newEntry, entry, 0x1c);
+	newEntry->pNext_18_ = NULL;
 	{
-		struct Struct_ov016_0218e020* var1 = arg0->unknown_0_;
-		struct Struct_ov016_0218e020* var2;
-		if (var1 == NULL)
+		struct Struct_ov016_0218e020* lastEntry = list->pFirstEntry_0_;
+		struct Struct_ov016_0218e020* nextEntry;
+		if (lastEntry == NULL)
 			goto setHead;
 		goto testFirst;
 	advance:
-		var1 = var2;
+		lastEntry = nextEntry;
 	testFirst:
-		var2 = var1->unknown_18_;
-		if (var2 != NULL)
+		nextEntry = lastEntry->pNext_18_;
+		if (nextEntry != NULL)
 			goto advance;
-		var1->unknown_18_ = var0;
+		lastEntry->pNext_18_ = newEntry;
 		goto after;
 	setHead:
-		arg0->unknown_0_ = var0;
+		list->pFirstEntry_0_ = newEntry;
 	after:
 		;
 	}
-	arg0->unknown_4_++;
+	list->entryCount_4_++;
 }

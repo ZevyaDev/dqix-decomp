@@ -42,7 +42,7 @@ struct Struct_ov016_0218f16c_3 {
     void* unknown_1c_;
     int unknown_20_;
 };
-extern "C" void* func_ov016_0218bc8c(unsigned int);
+extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
 extern "C" void* func_ov016_0218fe30();
 extern "C" void func_ov016_0219c514(Struct_ov016_0218f16c_3*);
 extern "C" void func_ov016_0218f6b8(Struct_ov016_0218f16c_2*);
@@ -52,11 +52,11 @@ extern "C" ARM int func_ov016_0218f16c(Struct_ov016_0218f16c* arg0, unsigned sho
     if (arg0->unknown_9c_ >= arg0->unknown_a0_) return 0;
     if (arg3) {
         if (!arg0->unknown_68_) {
-            arg0->unknown_68_ = (unsigned char*)func_ov016_0218bc8c(arg0->unknown_14_ << 8);
+            arg0->unknown_68_ = (unsigned char*)AllocateMovieMemory_ov016_0218bc8c(arg0->unknown_14_ << 8);
             if (!arg0->unknown_68_) return 0;
         }
         if (!arg0->unknown_6c_) {
-            arg0->unknown_6c_ = (unsigned char*)func_ov016_0218bc8c((arg0->unknown_14_ >> 1) << 8);
+            arg0->unknown_6c_ = (unsigned char*)AllocateMovieMemory_ov016_0218bc8c((arg0->unknown_14_ >> 1) << 8);
             if (!arg0->unknown_6c_) return 0;
         }
         Struct_ov016_0218f16c_3 var0;

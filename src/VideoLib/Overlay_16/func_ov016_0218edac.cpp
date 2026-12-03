@@ -31,7 +31,7 @@ struct Struct_ov016_0218edac_2 {
 #endif
     unsigned int unknown_a8_;
 };
-extern "C" void func_ov016_0218bca8(void*);
+extern "C" void FreeMovieMemory_ov016_0218bca8(void*);
 
 // USA: func_ov016_0218edac
 extern "C" ARM void func_ov016_0218edac(Struct_ov016_0218edac_2* arg0) {
@@ -39,34 +39,34 @@ extern "C" ARM void func_ov016_0218edac(Struct_ov016_0218edac_2* arg0) {
         arg0->unknown_0_->unknown_0_->unknown_18_(arg0->unknown_0_);
         if (arg0->unknown_0_) arg0->unknown_0_->unknown_0_->unknown_4_(arg0->unknown_0_);
     }
-    func_ov016_0218bca8(arg0->unknown_34_);
+    FreeMovieMemory_ov016_0218bca8(arg0->unknown_34_);
     if (arg0->unknown_5c_) {
         unsigned int var0 = 0;
         if (var0 < arg0->unknown_a8_) do {
-            func_ov016_0218bca8(arg0->unknown_5c_[var0]);
+            FreeMovieMemory_ov016_0218bca8(arg0->unknown_5c_[var0]);
             var0++;
         } while (var0 < arg0->unknown_a8_);
-        func_ov016_0218bca8(arg0->unknown_5c_);
+        FreeMovieMemory_ov016_0218bca8(arg0->unknown_5c_);
     }
     if (arg0->unknown_60_) {
         unsigned int var1 = 0;
         if (var1 < arg0->unknown_a8_) do {
-            func_ov016_0218bca8(arg0->unknown_60_[var1]);
+            FreeMovieMemory_ov016_0218bca8(arg0->unknown_60_[var1]);
             var1++;
         } while (var1 < arg0->unknown_a8_);
-        func_ov016_0218bca8(arg0->unknown_60_);
+        FreeMovieMemory_ov016_0218bca8(arg0->unknown_60_);
     }
-    if (arg0->unknown_64_) func_ov016_0218bca8(arg0->unknown_64_);
-    if (arg0->unknown_68_) func_ov016_0218bca8(arg0->unknown_68_);
-    if (arg0->unknown_6c_) func_ov016_0218bca8(arg0->unknown_6c_);
+    if (arg0->unknown_64_) FreeMovieMemory_ov016_0218bca8(arg0->unknown_64_);
+    if (arg0->unknown_68_) FreeMovieMemory_ov016_0218bca8(arg0->unknown_68_);
+    if (arg0->unknown_6c_) FreeMovieMemory_ov016_0218bca8(arg0->unknown_6c_);
     int var2 = 0;
     do {
-        if (arg0->unknown_70_[var2]) func_ov016_0218bca8(arg0->unknown_70_[var2]);
+        if (arg0->unknown_70_[var2]) FreeMovieMemory_ov016_0218bca8(arg0->unknown_70_[var2]);
         arg0->unknown_70_[var2] = 0;
         var2++;
     } while (var2 < 2);
-    if (arg0->unknown_94_) func_ov016_0218bca8(arg0->unknown_94_);
-    if (arg0->unknown_58_) func_ov016_0218bca8(arg0->unknown_58_);
+    if (arg0->unknown_94_) FreeMovieMemory_ov016_0218bca8(arg0->unknown_94_);
+    if (arg0->unknown_58_) FreeMovieMemory_ov016_0218bca8(arg0->unknown_58_);
     arg0->unknown_0_ = 0;
     arg0->unknown_5c_ = 0;
     arg0->unknown_60_ = 0;

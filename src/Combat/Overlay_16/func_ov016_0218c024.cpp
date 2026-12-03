@@ -42,7 +42,7 @@ extern "C" void SendSoundCommands_020d24c4(int flags);
 extern "C" void func_020c9778(int arg0, int arg1);
 extern "C" void UpdateSound_020bbd9c(void);
 extern "C" int func_020ce89c(int arg0, int arg1, int arg2);
-extern "C" unsigned short func_ov016_0218ca70(void);
+extern "C" unsigned short ComputeCurrentKeys_ov016_0218ca70(void);
 extern "C" int func_020c7dcc(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 void CleanDataCache(void);
@@ -282,7 +282,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 			}
 
 			{
-				unsigned short var30 = func_ov016_0218ca70();
+				unsigned short var30 = ComputeCurrentKeys_ov016_0218ca70();
 #if defined(jpn)
 				if (data_ov016_0219cfb4 == 0) {
 #else
@@ -307,10 +307,10 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 							func_020d1fd0(3, 0);
 							SendSoundCommands_020d24c4(1);
 						}
-						while (func_ov016_0218ca70() != 0) {
+						while (ComputeCurrentKeys_ov016_0218ca70() != 0) {
 							func_020c9778(0, 1);
 						}
-						while ((func_ov016_0218ca70() & 8) == 0) {
+						while ((ComputeCurrentKeys_ov016_0218ca70() & 8) == 0) {
 							func_020c9778(0, 1);
 						}
 						if (var12 == 1) {
