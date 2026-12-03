@@ -15,7 +15,7 @@ extern "C" int ClearSaveHeader_020aba5c(int isSecondCopy);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
-extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
+extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
 extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 
@@ -81,7 +81,7 @@ extern "C" ARM int func_ov004_0216e490(void* arg0) {
             char* var4 = (char*)GetMessageWindow_020421a0();
             ResetMessageWindow_02043204(var4);
             CloseMessageWindow_02043124(var4);
-            void* var5 = func_ov004_0216ae9c(arg0, 0xd4);
+            void* var5 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd4);
             func_ov023_021f8960((char*)var5, 0, 7);
             QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1f5);
             return 0;

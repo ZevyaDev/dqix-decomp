@@ -20,22 +20,22 @@ extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215
 
 extern char data_ov023_021ff4b0;
 
-struct Struct_ov004_0216b120_2 { void* unknown_0_; char unknown_4_[0x30 - 4]; };
+struct Struct_ov004_0216b120_2 { void* pVtable_0_; char unknown_4_[0x30 - 4]; };
 
-// USA: func_ov004_0216b120
-extern "C" ARM void func_ov004_0216b120(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7) {
-    void* var0 = func_ov011_021845f8(arg0, arg2);
-    void* var1 = ((SafeAllocator*)((char*)var0 + 4))->Allocate(0x30);
-    if (!var1) {
+// USA: AddMenuFilledRect_ov004_0216b120
+extern "C" ARM void AddMenuFilledRect_ov004_0216b120(void* menu, int id, int heapId, int windowId, int x, int y, int width, int height) {
+    void* heap = func_ov011_021845f8(menu, heapId);
+    void* rect = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x30);
+    if (!rect) {
         return;
     }
 
-    struct Struct_ov004_0216b120_2 var2;
-    var2.unknown_0_ = &data_ov023_021ff4b0;
-    memcpy(var1, &var2, sizeof(Struct_ov004_0216b120_2));
+    struct Struct_ov004_0216b120_2 rectTemplate;
+    rectTemplate.pVtable_0_ = &data_ov023_021ff4b0;
+    memcpy(rect, &rectTemplate, sizeof(Struct_ov004_0216b120_2));
 
-    func_ov023_021fc408((struct Struct_ov004_0216b120*)var1, (int)arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, 0xf);
+    func_ov023_021fc408((struct Struct_ov004_0216b120*)rect, (int)menu, id, heapId, windowId, x, y, width, height, 0xf);
 
-    void* var3 = GetMenuObjectList_ov011_021849c8(arg0);
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var3, (struct MenuObject_ov004_0215c30c_2*)var1);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)rect);
 }

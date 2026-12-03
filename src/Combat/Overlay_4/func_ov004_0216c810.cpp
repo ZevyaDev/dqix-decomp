@@ -11,8 +11,8 @@ extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
 extern "C" void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int musicIndex);
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
-extern "C" void* func_ov004_0216b1c4(void* arg0, int arg1);
-extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
+extern "C" void* SetActiveMenuGridAndClearCells_ov004_0216b1c4(void* menu, int gridId);
+extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 extern "C" void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216b7bc* menu);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
@@ -67,8 +67,8 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_0216c810_3* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
-extern "C" void func_ov004_0216b498(void* arg0, int arg1, int arg2);
-extern "C" int func_ov004_0216b2c8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void AddTitleMenuLabels_ov004_0216b498(void* menu, int layout, int iconYIndex);
+extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
 extern "C" void func_ov004_0216b20c(void* arg0, int arg1, int arg2, int arg3);
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(void* object);
@@ -117,11 +117,11 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
         var2 = 1;
         var3 = 0;
         var4 = 0x12e;
-        func_ov004_0216b1c4(arg0, var4);
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
         data_ov004_02171034.unknown_a_ = var4;
-        func_ov004_0216b498(arg0, var2, var3);
+        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
         for (int var6 = 0; var6 < 3; var6++) {
-            func_ov004_0216b2c8(arg0, var4, var6 + 0x32, var6);
+            SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var6 + 0x32, var6);
         }
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
         if (var5) {
@@ -157,11 +157,11 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
         var2 = 2;
         var3 = 0;
         var4 = 0x12d;
-        func_ov004_0216b1c4(arg0, var4);
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
         data_ov004_02171034.unknown_a_ = var4;
-        func_ov004_0216b498(arg0, var2, var3);
+        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
         for (int var10 = 0; var10 < 2; var10++) {
-            func_ov004_0216b2c8(arg0, var4, var10 + 0x32, var10);
+            SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var10 + 0x32, var10);
         }
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
         if (var5) {
@@ -176,10 +176,10 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
     } else if (data_ov004_02171034.unknown_3_ == 3) {
         var2 = 3;
         var4 = 0x12c;
-        func_ov004_0216b1c4(arg0, var4);
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
         data_ov004_02171034.unknown_a_ = var4;
-        func_ov004_0216b498(arg0, var2, var3);
-        func_ov004_0216b2c8(arg0, var4, 0x32, var3);
+        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
+        SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, 0x32, var3);
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
         if (var5) {
             var5->inline_ov004_0216c810_7(8);
@@ -195,11 +195,11 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
         var2 = 1;
         var3 = 0;
         var4 = 0x12e;
-        func_ov004_0216b1c4(arg0, var4);
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
         data_ov004_02171034.unknown_a_ = var4;
-        func_ov004_0216b498(arg0, var2, var3);
+        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
         for (int var11 = 0; var11 < 3; var11++) {
-            func_ov004_0216b2c8(arg0, var4, var11 + 0x32, var11);
+            SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var11 + 0x32, var11);
         }
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
         if (var5) {
@@ -238,7 +238,7 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
 
     RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
     int var17;
-    void* var18 = func_ov004_0216ae9c(arg0, 0xd2);
+    void* var18 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd2);
     func_ov023_021f8120(var18);
     var17 = 0x60;
     unsigned char var19 = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());

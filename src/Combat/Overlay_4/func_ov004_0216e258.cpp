@@ -15,7 +15,7 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
-extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
+extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
 extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
 
 struct Struct_ov004_02171034_3 {
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov004_0216e258(void* arg0) {
         ResetMessageWindow_02043204(var3);
         CloseMessageWindow_02043124(var3);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-        void* var4 = func_ov004_0216ae9c(arg0, 0xd4);
+        void* var4 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd4);
         func_ov023_021f8960((char*)var4, 0, 7);
         data_ov004_02171034.unknown_10_[1] = 0;
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1f4);
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov004_0216e258(void* arg0) {
         ResetMessageWindow_02043204(var5);
         CloseMessageWindow_02043124(var5);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-        void* var6 = func_ov004_0216ae9c(arg0, 0xd4);
+        void* var6 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd4);
         func_ov023_021f8960((char*)var6, 0, 7);
         data_ov004_02171034.unknown_10_[1] = 0;
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1f5);

@@ -9,35 +9,35 @@ public:
     virtual Vector3i inline_ov004_0216b390_9();
 };
 
-extern "C" int func_ov004_0216af24(void* arg0, int arg1);
+extern "C" int GetMenuTextLabelWidth_ov004_0216af24(void* menu, int id);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_0216b390* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
-// USA: func_ov004_0216b390
-extern "C" ARM void func_ov004_0216b390(void* arg0, int arg1, int arg2) {
-    Vector3i var0;
-    Vector3i var1;
+// USA: PlaceTitleWifiIcon_ov004_0216b390
+extern "C" ARM void PlaceTitleWifiIcon_ov004_0216b390(void* menu, int labelId, int iconYIndex) {
+    Vector3i afterLabelPosition;
+    Vector3i iconPosition;
 
-    int var2 = func_ov004_0216af24(arg0, (short)arg1);
-    Struct_ov004_0216b390* var3 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var3) return;
+    int labelWidth = GetMenuTextLabelWidth_ov004_0216af24(menu, (short)labelId);
+    Struct_ov004_0216b390* label = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), labelId);
+    if (!label) return;
 
-    const Vector3i& var4 = var3->inline_ov004_0216b390_9();
-    var0 = var4;
-    var0.x = var0.x + ((var2 + 0xa) << 12);
+    const Vector3i& labelPosition = label->inline_ov004_0216b390_9();
+    afterLabelPosition = labelPosition;
+    afterLabelPosition.x = afterLabelPosition.x + ((labelWidth + 0xa) << 12);
 
-    Struct_ov004_0216b390* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
-    if (!var5) return;
+    Struct_ov004_0216b390* icon = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
+    if (!icon) return;
 
-    const Vector3i& var6 = var5->inline_ov004_0216b390_9();
-    var1 = var6;
-    var1.x = var0.x;
+    const Vector3i& currentIconPosition = icon->inline_ov004_0216b390_9();
+    iconPosition = currentIconPosition;
+    iconPosition.x = afterLabelPosition.x;
 
-    if (arg2 == 0) var1.y = 0x24000;
-    else if (arg2 == 1) var1.y = 0x34000;
-    else if (arg2 == 2) var1.y = 0x42000;
-    else if (arg2 == 3) var1.y = 0x1b000;
+    if (iconYIndex == 0) iconPosition.y = 0x24000;
+    else if (iconYIndex == 1) iconPosition.y = 0x34000;
+    else if (iconYIndex == 2) iconPosition.y = 0x42000;
+    else if (iconYIndex == 3) iconPosition.y = 0x1b000;
 
-    var5->inline_ov004_0216b390_8(&var1);
-    *((unsigned char*)var5 + 0x3a) = 0;
+    icon->inline_ov004_0216b390_8(&iconPosition);
+    *((unsigned char*)icon + 0x3a) = 0;
 }

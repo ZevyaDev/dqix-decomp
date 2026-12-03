@@ -82,12 +82,12 @@ extern "C" void* GetMenuObjectStringList_ov023_021fa598(Struct_ov004_0216bb1c* o
 extern "C" const char* FindStringInList_02072a68(void* stringList, int stringId);
 extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void RequestMenuGridRefresh_ov011_02184ad8(void* menu);
-extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
+extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void DrawMenuWindow_ov023_021f7eb8(void* window, void* menu, int characterDataOffset, int x, int y, int width, int height, int palette, int isTransparent, int isFrameless);
-extern "C" void func_ov004_0216afb0(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, unsigned char arg8);
-extern "C" void func_ov004_0216b06c(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
-extern "C" void func_ov004_0216b120(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringIndex, int x, int y, int fontSize, unsigned char isEnabled);
+extern "C" void AddMenuNumberLabel_ov004_0216b06c(void* menu, int id, int heapId, int windowId, int x, int y, int fontSize, int digitCount);
+extern "C" void AddMenuFilledRect_ov004_0216b120(void* menu, int id, int heapId, int windowId, int x, int y, int width, int height);
 extern "C" void func_ov004_0216b010(void* arg0, int arg1, int arg2);
 
 extern Struct_ov004_02171034 data_ov004_02171034;
@@ -110,25 +110,25 @@ extern "C" ARM int func_ov004_0216bb1c(void* arg0) {
 
     var6 = inline_ov004_0216bb1c_27(GameState::GetInstance());
 
-    func_ov004_0216afb0(arg0, 0x37, 2, 0xd3, 6, 0x46, 4, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x37, 2, 0xd3, 6, 0x46, 4, 0xa, 1);
 
     if (var6->unknown_45_ != 0) {
-        func_ov004_0216afb0(arg0, 0x5a, 2, 0xd3, 0x1f, 0x3c, 6, 8, 1);
+        AddMenuTextLabel_ov004_0216afb0(arg0, 0x5a, 2, 0xd3, 0x1f, 0x3c, 6, 8, 1);
         Struct_ov004_0216bb1c* var11 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x5a);
         if (var11) {
             var11->inline_ov004_0216bb1c_16(0xd);
         }
     }
 
-    func_ov004_0216b120(arg0, 0x28, 2, 0xd3, 2, 0x10, 0xcb, 1);
+    AddMenuFilledRect_ov004_0216b120(arg0, 0x28, 2, 0xd3, 2, 0x10, 0xcb, 1);
 
     var3 = 0;
 
-    func_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3e7, 7, var3 + 0x13, 0xa, 1);
-    func_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e7, 0x57, var3 + 0x13, 0xa, 1);
-    func_ov004_0216afb0(arg0, 0x3a, 2, 0xd3, 0x15, 0xab, var3 + 0x12, 0xa, 1);
-    func_ov004_0216afb0(arg0, 0x47, 2, 0xd3, 0x3e7, 0xa1, var3 + 0x15, 8, 1);
-    func_ov004_0216b06c(arg0, 0x96, 2, 0xd3, 0xb6, var3 + 0x14, 8, 2);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3e7, 7, var3 + 0x13, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e7, 0x57, var3 + 0x13, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x3a, 2, 0xd3, 0x15, 0xab, var3 + 0x12, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x47, 2, 0xd3, 0x3e7, 0xa1, var3 + 0x15, 8, 1);
+    AddMenuNumberLabel_ov004_0216b06c(arg0, 0x96, 2, 0xd3, 0xb6, var3 + 0x14, 8, 2);
 
     var3 += 0xc;
     if (var0 > 1) {
@@ -139,34 +139,34 @@ extern "C" ARM int func_ov004_0216bb1c(void* arg0) {
 
         for (var1 = 1; var1 < var0; var1++) {
             int var15 = var1 + var1 * 2;
-            func_ov004_0216afb0(arg0, var15 + 0x38, 2, 0xd3, 0x3e7, 0x16, var3 + 0x13, 0xa, 1);
-            func_ov004_0216afb0(arg0, var15 + 0x39, 2, 0xd3, 0x3e7, 0x57, var3 + 0x13, 0xa, 1);
-            func_ov004_0216afb0(arg0, var15 + 0x3a, 2, 0xd3, 0x15, 0xab, var3 + 0x12, 0xa, 1);
-            func_ov004_0216afb0(arg0, var1 + 0x47, 2, 0xd3, 0x3e7, 0xa1, var3 + 0x15, 8, 1);
-            func_ov004_0216b06c(arg0, var1 + 0x96, 2, 0xd3, 0xb6, var3 + 0x14, 8, 2);
+            AddMenuTextLabel_ov004_0216afb0(arg0, var15 + 0x38, 2, 0xd3, 0x3e7, 0x16, var3 + 0x13, 0xa, 1);
+            AddMenuTextLabel_ov004_0216afb0(arg0, var15 + 0x39, 2, 0xd3, 0x3e7, 0x57, var3 + 0x13, 0xa, 1);
+            AddMenuTextLabel_ov004_0216afb0(arg0, var15 + 0x3a, 2, 0xd3, 0x15, 0xab, var3 + 0x12, 0xa, 1);
+            AddMenuTextLabel_ov004_0216afb0(arg0, var1 + 0x47, 2, 0xd3, 0x3e7, 0xa1, var3 + 0x15, 8, 1);
+            AddMenuNumberLabel_ov004_0216b06c(arg0, var1 + 0x96, 2, 0xd3, 0xb6, var3 + 0x14, 8, 2);
             var3 += 0xc;
         }
         if (var0 == 4) var3 -= 1;
     }
 
-    func_ov004_0216b120(arg0, 0x29, 2, 0xd3, 2, var3 + 0x14, 0xcb, 1);
-    func_ov004_0216afb0(arg0, 0x44, 2, 0xd3, 0x13, 7, var3 + 0x17, 0xa, 1);
+    AddMenuFilledRect_ov004_0216b120(arg0, 0x29, 2, 0xd3, 2, var3 + 0x14, 0xcb, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x44, 2, 0xd3, 0x13, 7, var3 + 0x17, 0xa, 1);
 
     if (data_ov004_02171034.unknown_a_ != 0) {
-        func_ov004_0216b06c(arg0, 0x9a, 2, 0xd3, 0x7f, var3 + 0x18, 8, 4);
-        func_ov004_0216afb0(arg0, 0x4f, 2, 0xd3, 0x34, 0x9e, var3 + 0x19, 0xa, 1);
+        AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9a, 2, 0xd3, 0x7f, var3 + 0x18, 8, 4);
+        AddMenuTextLabel_ov004_0216afb0(arg0, 0x4f, 2, 0xd3, 0x34, 0x9e, var3 + 0x19, 0xa, 1);
     }
     if (data_ov004_02171034.unknown_4_ < 0xa) {
-        func_ov004_0216b06c(arg0, 0x9d, 2, 0xd3, 0xa4, var3 + 0x18, 8, 1);
+        AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9d, 2, 0xd3, 0xa4, var3 + 0x18, 8, 1);
     }
-    func_ov004_0216b06c(arg0, 0x9b, 2, 0xd3, 0xa4, var3 + 0x18, 8, 2);
-    func_ov004_0216afb0(arg0, 0x50, 2, 0xd3, 0x34, 0xb3, var3 + 0x19, 0xa, 1);
+    AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9b, 2, 0xd3, 0xa4, var3 + 0x18, 8, 2);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x50, 2, 0xd3, 0x34, 0xb3, var3 + 0x19, 0xa, 1);
     if (data_ov004_02171034.unknown_2_ < 0xa) {
-        func_ov004_0216b06c(arg0, 0x9e, 2, 0xd3, 0xb9, var3 + 0x18, 8, 1);
+        AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9e, 2, 0xd3, 0xb9, var3 + 0x18, 8, 1);
     }
-    func_ov004_0216b06c(arg0, 0x9c, 2, 0xd3, 0xb9, var3 + 0x18, 8, 2);
-    func_ov004_0216afb0(arg0, 0x45, 2, 0xd3, 0x14, 7, var3 + 0x22, 0xa, 1);
-    func_ov004_0216afb0(arg0, 0x46, 2, 0xd3, 0x3e7, 0x6e, var3 + 0x22, 0xa, 1);
+    AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9c, 2, 0xd3, 0xb9, var3 + 0x18, 8, 2);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x45, 2, 0xd3, 0x14, 7, var3 + 0x22, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x46, 2, 0xd3, 0x3e7, 0x6e, var3 + 0x22, 0xa, 1);
 
     for (int var17 = 0; var17 < var0; var17++) {
         void* var18 = GetMenuObjectList_ov011_021849c8(arg0);
@@ -331,7 +331,7 @@ extern "C" ARM int func_ov004_0216bb1c(void* arg0) {
     Struct_ov004_0216bb1c* var41 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x9c);
     if (var41) var41->inline_ov004_0216bb1c_18(var36);
 
-    void* var42 = func_ov004_0216ae9c(arg0, 0xd3);
+    void* var42 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd3);
     func_ov023_021f8120(var42);
 
     int var43 = data_ov004_02171034.unknown_10_;

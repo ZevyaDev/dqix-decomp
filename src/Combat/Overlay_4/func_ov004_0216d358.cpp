@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 
-extern "C" void func_ov004_0216afb0(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringIndex, int x, int y, int fontSize, int isEnabled);
 extern "C" int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void* func_ov004_0216b1c4(void* arg0, int arg1);
-extern "C" int func_ov004_0216b2c8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void* SetActiveMenuGridAndClearCells_ov004_0216b1c4(void* menu, int gridId);
+extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
 extern "C" int func_ov004_0216b338(void* arg0, int arg1, int arg2);
 extern "C" void func_ov004_0216b20c(void* arg0, int arg1, int arg2, int arg3);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
@@ -38,15 +38,15 @@ extern "C" ARM int func_ov004_0216d358(void* arg0) {
     int var0 = *(int*)&data_ov004_02171034[0xc];
 #endif
 
-    func_ov004_0216afb0(arg0, 0x37, 2, 0xd4, 0x3a, 0xa, 0xa, 0xc, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x37, 2, 0xd4, 0x3a, 0xa, 0xa, 0xc, 1);
     var0 = func_ov004_0216b7bc(arg0, 0xd4, var0, 1);
-    func_ov004_0216b1c4(arg0, 0x12d);
+    SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, 0x12d);
 
-    func_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3d, 0xa, 0x6, 0xc, 1);
-    func_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e, 0xa, 0x14, 0xc, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3d, 0xa, 0x6, 0xc, 1);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e, 0xa, 0x14, 0xc, 1);
 
     for (int var1 = 0; var1 < 2; var1++) {
-        func_ov004_0216b2c8(arg0, 0x12d, var1 + 0x38, var1);
+        SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12d, var1 + 0x38, var1);
     }
     func_ov004_0216b338(arg0, 0x12d, 1);
 
