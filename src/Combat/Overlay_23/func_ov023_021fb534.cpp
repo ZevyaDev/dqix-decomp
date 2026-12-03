@@ -15,15 +15,15 @@
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" int func_ov023_021f6c90(void* arg0, int arg1, int arg2);
-extern "C" ARM void func_ov023_021f6bec(void* arg0, int arg1, unsigned int arg2, unsigned int arg3);
+extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int engine, int count);
+extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int engine, unsigned int firstIndex, unsigned int count);
 struct Struct_02075cdc;
 extern "C" void func_02075cdc(struct Struct_02075cdc* arg0);
 extern "C" void* func_0203bd08(void);
 extern "C" void* func_0203be40(void);
 extern "C" void* func_0203be4c(void);
 extern "C" int func_ov023_021f6e5c(void* arg0, int arg1);
-extern "C" void func_ov023_021f6e10(void* arg0, int arg1, unsigned int arg2);
+extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int engine, unsigned int paletteIndex);
 struct Struct_ov023_021fb534;
 extern "C" void func_ov023_021fb8dc(struct Struct_ov023_021fb534* arg0, void* arg1);
 
@@ -36,8 +36,8 @@ extern "C" ARM int func_ov023_021fb534(void* arg0, void* arg1, unsigned short ar
     *(unsigned short*)((char*)arg0 + 0xa) = 0;
     *(unsigned int*)((char*)arg0 + 0x10) = arg4;
     void* var0 = GetMenuObjectList_ov011_021849c8(arg1);
-    int var1 = func_ov023_021f6c90(var0, arg5, 1);
-    func_ov023_021f6bec(var0, arg5, var1, 1);
+    int var1 = FindFreeOBJIndices_ov023_021f6c90(var0, arg5, 1);
+    ReserveOBJIndices_ov023_021f6bec(var0, arg5, var1, 1);
     func_02075cdc((struct Struct_02075cdc*)((char*)arg0 + 0x20));
     void* var2;
     if (arg5 == 0) {
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov023_021fb534(void* arg0, void* arg1, unsigned short ar
     *(void**)((char*)arg0 + 0x34) = (char*)var2 + var1 * 8;
     *(unsigned int*)((char*)arg0 + 0x58) = 0;
     int var3 = func_ov023_021f6e5c(var0, arg5);
-    func_ov023_021f6e10(var0, arg5, var3);
+    ReserveOBJPalette_ov023_021f6e10(var0, arg5, var3);
     *(unsigned int*)((char*)arg0 + 0x5c) = var3 & 0xf;
     *(unsigned int*)((char*)arg0 + 0x60) = 0;
     *(unsigned char*)((char*)arg0 + 0x7e) = (unsigned char)arg5;

@@ -5,7 +5,7 @@
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* func_ov023_021f6dd8(void* arg0, int arg1);
-extern "C" void func_ov023_021f6d14(void* arg0, void* arg1);
+extern "C" void ReserveOBJVRAMRange_ov023_021f6d14(void* objectList, void* range);
 
 struct Struct_02076080;
 extern "C" void func_02076928(struct Struct_02076080* arg0, int arg1);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov023_021fb9c4(void* arg0, void* arg1, int arg2, int ar
     void* var3 = func_ov023_021f6dd8(var2, var1);
     *(int*)((char*)arg0 + 0x94) = (int)var3;
     *(int*)((char*)arg0 + 0x98) = (int)((char*)var3 + var1);
-    func_ov023_021f6d14(var2, (char*)arg0 + 0x94);
+    ReserveOBJVRAMRange_ov023_021f6d14(var2, (char*)arg0 + 0x94);
 
     *(void**)((char*)arg0 + 0x58) = var3;
 

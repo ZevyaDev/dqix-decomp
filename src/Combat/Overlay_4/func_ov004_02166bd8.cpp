@@ -81,7 +81,7 @@ extern "C" void AppendText_02042058(char*, const char*);
 extern "C" void func_ov023_021f63f8(void*, int, char*, int);
 extern "C" void func_ov023_021f6600(void*, int, int);
 extern "C" void func_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
-extern "C" void func_ov023_021f6630(int, int, short, short);
+extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
 extern Struct_ov004_0217101c_3 gQuestList_ov004_0217101c;
 
@@ -93,7 +93,7 @@ extern "C" int func_ov023_021f6f10(Struct_ov004_0215de9c*);
 extern "C" void func_ov023_021fb27c(Struct_ov004_0215de9c*, int);
 extern "C" void func_ov023_021fa62c(Struct_ov004_0215de9c*, int);
 extern "C" void func_ov023_021fa634(Struct_ov004_0215de9c*, int);
-extern "C" void func_ov023_021f645c(void*, int, unsigned short, unsigned char);
+extern "C" void SetMenuTextLabelStringIndex_ov023_021f645c(void*, int, unsigned short, unsigned char);
 extern const char data_ov004_02170e59[];
 
 struct Struct_ov004_0215de9c {
@@ -247,7 +247,7 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
                     AppendText_02042058(var23, var22);
                 func_ov023_021f63f8(arg0, var4, var23, 0xf);
 #if defined(jpn)
-                func_ov023_021f645c(arg0, var6, var21, var24);
+                SetMenuTextLabelStringIndex_ov023_021f645c(arg0, var6, var21, var24);
 #else
                 func_ov004_02165ea4(arg0, var6, var21)->unknown_3a_ = 0;
 #endif
@@ -262,6 +262,6 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
             SetMenuGridCell_ov023_021f9b30(var2, 0, (unsigned short)var12, 0);
     }
     func_ov023_021f9d14(var2, arg0);
-    func_ov023_021f6630((int)arg0, 0x17, var0, var1);
+    SetMenuWindowPageNumbers_ov023_021f6630((int)arg0, 0x17, var0, var1);
     return 0;
 }

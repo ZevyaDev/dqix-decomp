@@ -7,7 +7,7 @@
 
 extern "C" int _s32_div_f(int arg0, int arg1);
 extern char* gItemListCompletion_ov004_021707c4;
-extern "C" void func_ov023_021f64a8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, int value, int colorIndex);
 extern "C" int func_ov023_021f6680(void* arg0, int arg1);
 
 // USA: func_ov004_0215571c
@@ -21,8 +21,8 @@ extern "C" ARM int func_ov004_0215571c(void* arg0) {
     if (var2 > 100) var2 = 100;
     if (var2 < 0) var2 = 0;
 
-    func_ov023_021f64a8(arg0, 0x13, var2, 0xf);
-    func_ov023_021f64a8(arg0, 0x14, var0, 0xf);
+    SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x13, var2, 0xf);
+    SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x14, var0, 0xf);
     func_ov023_021f6680(arg0, 0x10);
     return 0;
 }

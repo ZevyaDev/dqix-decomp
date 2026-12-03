@@ -606,7 +606,7 @@ extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCameraEye_0202e5c0(struct Struct_ov004_0215f770_4* camera, int x, int y, int z);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
-extern "C" void func_ov023_021f6bec(void* arg0, int arg1, unsigned int arg2, unsigned int arg3);
+extern "C" void ReserveOBJIndices_ov023_021f6bec(void* objectList, int engine, unsigned int firstIndex, unsigned int count);
 extern "C" void func_ov004_0215ee90(void* arg0);
 extern "C" void func_ov004_0215eb40(void* arg0);
 extern "C" void LoadPartyMemberColors_020dc7e8(unsigned int destination, int partyMemberIndex);
@@ -815,7 +815,7 @@ extern "C" ARM int func_ov004_0215f770(void* arg0) {
         if (var28 != 0 && var30 != 0) {
             var28->unknown_24_ = 0x7e;
             unsigned short* var31 = (unsigned short*)func_ov004_0215e438(GetMenuObjectSpriteSet_ov023_021fad18(var30), var28->unknown_22_);
-            func_ov023_021f6bec(var29, 0, var28->unknown_24_, *var31);
+            ReserveOBJIndices_ov023_021f6bec(var29, 0, var28->unknown_24_, *var31);
         }
     }
 #endif

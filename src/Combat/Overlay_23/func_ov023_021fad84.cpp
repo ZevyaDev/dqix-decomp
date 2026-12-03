@@ -4,9 +4,9 @@ extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
-extern "C" int func_ov023_021f6c90(void* arg0, int arg1, int arg2);
+extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int engine, int count);
 extern "C" void* func_ov023_021fa854(char* arg0, unsigned int arg1);
-extern "C" ARM void func_ov023_021f6bec(void* arg0, int arg1, unsigned int arg2, unsigned int arg3);
+extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int engine, unsigned int firstIndex, unsigned int count);
 
 struct Struct_ov023_021fad84 {
     char unknown_0_[4];
@@ -91,9 +91,9 @@ extern "C" ARM int func_ov023_021fad84(struct Struct_ov023_021fad84* arg0, void*
     void* var4 = func_ov023_021fa854((char*)var2, *(unsigned short*)((char*)arg0 + 0x22));
     unsigned short var5 = *(unsigned short*)var4;
 
-    int var6 = func_ov023_021f6c90(var0, var3, var5);
+    int var6 = FindFreeOBJIndices_ov023_021f6c90(var0, var3, var5);
     *(unsigned short*)((char*)arg0 + 0x24) = var6;
-    func_ov023_021f6bec(var0, var3, *(unsigned short*)((char*)arg0 + 0x24), var5);
+    ReserveOBJIndices_ov023_021f6bec(var0, var3, *(unsigned short*)((char*)arg0 + 0x24), var5);
 
     arg0->unknown_26_ = 0;
     arg0->unknown_28_ = 0;

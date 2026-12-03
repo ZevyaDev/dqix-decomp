@@ -21,7 +21,7 @@ struct Struct_ov004_0217101c {
     unsigned char unknown_50_7_ : 1;
 };
 
-extern "C" void func_ov023_021f65b4(void*, void*, short, short);
+extern "C" void SetMenuGridPageNumbers_ov023_021f65b4(void*, void*, short, short);
 struct Struct_ov004_0217101c_2 {
 #if defined(jpn)
     void** unknown_0_;
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov004_02165ef4(void* arg0) {
     const short var4 = 6;
     short var0 = gQuestList_ov004_0217101c.inline_ov004_02165f2c()->unknown_4c_;
     short var1 = (var0 + 7) / 8;
-    func_ov023_021f65b4(arg0, (void*)0x5b, 0, var1);
+    SetMenuGridPageNumbers_ov023_021f65b4(arg0, (void*)0x5b, 0, var1);
 }
 
 // USA: func_ov004_02165f2c
