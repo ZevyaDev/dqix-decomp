@@ -2,9 +2,9 @@
 #include "Input/Input.h"
 
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
-extern "C" void* func_ov023_021e2418(void* arg0, int arg1);
+extern "C" void* FindLayoutGroupFirstElement_ov023_021e2418(void* layout, int groupId);
 struct Struct_ov023_021e2868;
-extern "C" void func_ov023_021e2b5c(struct Struct_ov023_021e2868* arg0, int arg1, short* arg2, short* arg3);
+extern "C" void GetLayoutElementPosition_ov023_021e2b5c(struct Struct_ov023_021e2868* layout, int elementId, short* x, short* y);
 
 // USA: func_ov023_021e2868
 extern "C" ARM int func_ov023_021e2868(void* arg0) {
@@ -20,13 +20,13 @@ extern "C" ARM int func_ov023_021e2868(void* arg0) {
 
         void* var4 = FindLayoutGroup_ov023_021db4e4(arg0, *(short*)(var2 + 0xe));
         while (var4 != 0) {
-            void* var5 = func_ov023_021e2418(arg0, *(short*)var4);
+            void* var5 = FindLayoutGroupFirstElement_ov023_021e2418(arg0, *(short*)var4);
             if (var5 == 0) {
                 var4 = FindLayoutGroup_ov023_021db4e4(arg0, *(short*)((char*)var4 + 0x12));
                 continue;
             }
             short var6, var7;
-            func_ov023_021e2b5c((struct Struct_ov023_021e2868*)arg0, *(short*)var5, &var6, &var7);
+            GetLayoutElementPosition_ov023_021e2b5c((struct Struct_ov023_021e2868*)arg0, *(short*)var5, &var6, &var7);
             if (var6 > var0 || var0 > var6 + *(short*)((char*)var5 + 8)) {
                 var4 = FindLayoutGroup_ov023_021db4e4(arg0, *(short*)((char*)var4 + 0x12));
                 continue;

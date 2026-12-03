@@ -29,7 +29,7 @@ extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_02054280*, SafeAll
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" int func_02098240(int, int);
 extern "C" int IsQuestersRestLobbyZone_02098210(int, int);
-extern "C" void func_02054280(Struct_02054280*);
+extern "C" void ResetPartyMemberSlot_02054280(Struct_02054280*);
 
 static inline SafeAllocator& inline_02021578(GameResources* arg0, int arg1) {
     return arg0->allocator_array_1a0[arg1];
@@ -64,7 +64,7 @@ extern "C" ARM void func_02097ec8(Struct_02097ec8_2* arg0) {
         var4->Reset();
         arg0->unknown_1b58_ = (Struct_02054280*)var4->Allocate(0x5ec);
         arg0->unknown_1b5c_ = (Struct_02097ec8*)var4->Allocate(Enum_02097ec8_2404);
-        func_02054280(arg0->unknown_1b58_);
+        ResetPartyMemberSlot_02054280(arg0->unknown_1b58_);
         InitPartyMemberData_02082828(arg0->unknown_1b5c_);
         InitPartyMemberSlotAllocators_020542b4(arg0->unknown_1b58_, &var3->allocator_array_1a0[3], &inline_0203d028_5(var3, 0x930));
     }

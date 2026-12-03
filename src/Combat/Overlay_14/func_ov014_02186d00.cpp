@@ -97,7 +97,7 @@ extern "C" void InitTextWindow_0204c684(void*);
 struct Struct_02097054_5;
 extern "C" int func_02097224(Struct_02097054_5*, int);
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void*, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-extern "C" void func_ov023_021e23d0(void*, int, int, unsigned char, unsigned char);
+extern "C" void SetLayoutGroupText_ov023_021e23d0(void*, int, int, unsigned char, unsigned char);
 struct Struct_0201099c_3;
 extern "C" struct Struct_ov003_0215d4fc* func_ov014_021842a0(void*, short);
 struct Struct_ov014_02185c90_3;
@@ -155,8 +155,8 @@ extern "C" ARM void func_ov014_02186d00(struct Struct_ov000_0217c638_2* arg0) {
                 var21 = arg0->unknown_48_;
                 if (var18 && var21 && var19 && var20 && var20->unknown_0_0_) {
                     SetLayoutGroupNumber_ov023_021e24b0(var18, 2, var21->unknown_1a_, 8, 0xf, 1, 3, 0, 1);
-                    func_ov023_021e23d0(var18, 3, var21->unknown_8_, 0xa, 0xf);
-                    func_ov023_021e23d0(var18, 4, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString((unsigned short)var21->unknown_12_))), 0xa, 0xf);
+                    SetLayoutGroupText_ov023_021e23d0(var18, 3, var21->unknown_8_, 0xa, 0xf);
+                    SetLayoutGroupText_ov023_021e23d0(var18, 4, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString((unsigned short)var21->unknown_12_))), 0xa, 0xf);
                     if (&arg0->unknown_9c_ && arg0->unknown_9c_.unknown_4_ > 0) {
                         SetLayoutGroupNumber_ov023_021e24b0(var18, 5, arg0->unknown_9c_.unknown_0_, 8, 0xf, 1, 6, 0, 0);
                         SetLayoutGroupNumber_ov023_021e24b0(var18, 6, arg0->unknown_9c_.unknown_6_, 8, 0xf, 1, 6, 0, 0);
@@ -186,9 +186,9 @@ extern "C" ARM void func_ov014_02186d00(struct Struct_ov000_0217c638_2* arg0) {
                             SetBit0(var18, 8);
                             SetBit0(var18, 0xa);
                             SetBit0(var18, 0xc);
-                            func_ov023_021e23d0(var18, 8, (int)var14, 0xa, 0xf);
+                            SetLayoutGroupText_ov023_021e23d0(var18, 8, (int)var14, 0xa, 0xf);
                             SetLayoutGroupNumber_ov023_021e24b0(var18, 0xa, var20->unknown_1_3_, 8, 0xf, 1, 3, 0, 0);
-                            func_ov023_021e23d0(var18, 0xc, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xf))), 0xa, 0xf);
+                            SetLayoutGroupText_ov023_021e23d0(var18, 0xc, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xf))), 0xa, 0xf);
                             var25 = 9;
                             var24 = 0xb;
                             var23 = 0xd;
@@ -200,20 +200,20 @@ extern "C" ARM void func_ov014_02186d00(struct Struct_ov000_0217c638_2* arg0) {
                             SetBit0(var18, var25);
                             SetBit0(var18, var24);
                             SetBit0(var18, var23);
-                            func_ov023_021e23d0(var18, var25, (int)var15, 0xa, 0xf);
+                            SetLayoutGroupText_ov023_021e23d0(var18, var25, (int)var15, 0xa, 0xf);
                             SetLayoutGroupNumber_ov023_021e24b0(var18, var24, var20->unknown_2_2_, 8, 0xf, 1, 3, 0, 0);
-                            func_ov023_021e23d0(var18, var23, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xf))), 0xa, 0xf);
+                            SetLayoutGroupText_ov023_021e23d0(var18, var23, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xf))), 0xa, 0xf);
                         }
                     }
                     if (var26 == 0) {
                         SetBit0(var18, 0x16);
-                        func_ov023_021e23d0(var18, 0x16, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xe))), 0xa, 0xf);
+                        SetLayoutGroupText_ov023_021e23d0(var18, 0x16, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xe))), 0xa, 0xf);
                     }
-                    func_ov023_021e23d0(var18, 0x13, (int)var16, 0xa, 0xf);
+                    SetLayoutGroupText_ov023_021e23d0(var18, 0x13, (int)var16, 0xa, 0xf);
                     if (var20->unknown_1_2_) {
                         ClrBit0(var18, 0x14);
                         SetBit0(var18, 0x17);
-                        func_ov023_021e23d0(var18, 0x17, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x1c))), 8, 0xf);
+                        SetLayoutGroupText_ov023_021e23d0(var18, 0x17, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x1c))), 8, 0xf);
                         SetBit0(var18, 0x18);
                         SetLayoutGroupNumber_ov023_021e24b0(var18, 0x18, var22 + 1, 8, 0xf, 1, 1, 0, 0);
                         SetBit0(var18, 0x19);
@@ -233,9 +233,9 @@ extern "C" ARM void func_ov014_02186d00(struct Struct_ov000_0217c638_2* arg0) {
                                 struct Struct_ov000_021700dc* var30 = func_ov014_0218940c(arg0->unknown_1c_, var27, var29);
                                 int* var31 = func_ov014_02189430(arg0->unknown_1c_, var27, var29);
                                 if (var30->unknown_2_0_) {
-                                    func_ov023_021e23d0(var18, var28, (int)((void*)*var31), 0xa, 0xf);
+                                    SetLayoutGroupText_ov023_021e23d0(var18, var28, (int)((void*)*var31), 0xa, 0xf);
                                 } else {
-                                    func_ov023_021e23d0(var18, var28, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x15))), 0xa, 0xf);
+                                    SetLayoutGroupText_ov023_021e23d0(var18, var28, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x15))), 0xa, 0xf);
                                 }
                                 var28++;
                             }
@@ -243,7 +243,7 @@ extern "C" ARM void func_ov014_02186d00(struct Struct_ov000_0217c638_2* arg0) {
                         if (var29->unknown_3_4_ >= 3) {
                             if (func_ov014_0218940c(arg0->unknown_1c_, 2, var29)->unknown_2_0_) {
                                 SetBit0(var18, 0x10);
-                                func_ov023_021e23d0(var18, 0x10, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x10))), 0xa, 0xf);
+                                SetLayoutGroupText_ov023_021e23d0(var18, 0x10, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x10))), 0xa, 0xf);
                             }
                         }
                     }

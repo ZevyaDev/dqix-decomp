@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov023_021e2418(void*, int);
+extern "C" void* FindLayoutGroupFirstElement_ov023_021e2418(void*, int);
 
 struct LayoutElement_ov023_021e24b0 {
     char unknown_0_[3];
@@ -17,7 +17,7 @@ struct LayoutElement_ov023_021e24b0 {
 
 // USA: SetLayoutGroupNumber_ov023_021e24b0
 extern "C" ARM void SetLayoutGroupNumber_ov023_021e24b0(void* layout, int groupId, int number, unsigned char fontSize, unsigned char colorIndex, unsigned char isRightAligned, unsigned char digitCount, unsigned char hasPlusSign, unsigned char isZeroPadded) {
-    LayoutElement_ov023_021e24b0* element = (LayoutElement_ov023_021e24b0*)func_ov023_021e2418(layout, groupId);
+    LayoutElement_ov023_021e24b0* element = (LayoutElement_ov023_021e24b0*)FindLayoutGroupFirstElement_ov023_021e2418(layout, groupId);
     if (!element) return;
     element->number_c_ = number;
     element->fontSize_3_0_ = fontSize;
