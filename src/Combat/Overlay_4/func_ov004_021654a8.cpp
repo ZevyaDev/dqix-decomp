@@ -20,7 +20,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 struct Struct_ov004_02164670;
 extern char* gTreasureMapScreen_ov004_02171010;
 struct Struct_ov004_0216351c;
-extern "C" void func_ov004_0216351c(struct Struct_ov004_0216351c* arg0, short* arg1, short* arg2);
+extern "C" void GetMenuGridPage_ov004_0216351c(struct Struct_ov004_0216351c* grid, short* outPage, short* outPageCount);
 extern "C" void func_ov004_02164084(void* arg0);
 
 // USA: func_ov004_021654a8
@@ -52,7 +52,7 @@ swappath: {
 #else
     short* var8 = (short*)(var6 + 0xf8 + Enum_ov004_021654a8_6144);
 #endif
-    func_ov004_0216351c((struct Struct_ov004_0216351c*)var1, var7, var8);
+    GetMenuGridPage_ov004_0216351c((struct Struct_ov004_0216351c*)var1, var7, var8);
     func_ov004_02164084(arg0);
     return 0;
 }

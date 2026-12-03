@@ -25,7 +25,7 @@ struct Struct_ov004_02164c18_2 {
 };
 
 extern "C" void GetZone3D_02012fe4(GameState* arg0);
-extern "C" int func_ov004_021634dc(void* arg0);
+extern "C" int GetSelectedTreasureMapIndex_ov004_021634dc(void* menu);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" struct Struct_ov004_02164c18_2* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov004_02164c18(void* arg0) {
         return 0;
     }
     GetZone3D_02012fe4(GameState::GetInstance());
-    int var0 = func_ov004_021634dc(arg0);
+    int var0 = GetSelectedTreasureMapIndex_ov004_021634dc(arg0);
     if (gTreasureMapScreen_ov004_02171010->unknown_0_[var0].GetInitialByteUnknownBit()) {
         return 0;
     }

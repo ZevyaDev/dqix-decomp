@@ -11,92 +11,92 @@
 struct Struct_02057334_2;
 extern "C" int func_02057854(Struct_02057334_2 *arg0);
 struct Struct_020546c8;
-extern "C" void *func_02055108(Struct_020546c8 *arg0);
+extern "C" void *GetBeffParticleSettings_02055108(Struct_020546c8 *beffResource);
 
-extern "C" void func_02059a54(void *arg0);
+extern "C" void DrawBeffParticle_02059a54(void *particle);
 
 struct Struct_0205765c {
     unsigned char unknown_0_[0x10];
-    Vector3fix unknown_10_;
+    Vector3fix spawnPosition_10_;
     unsigned char unknown_1c_[0x10];
-    unsigned char unknown_2c_;
+    unsigned char isActive_2c_;
     unsigned char unknown_2d_[3];
-    Struct_020546c8 *unknown_30_;
-    Struct_0205765c *unknown_34_;
-    unsigned char unknown_38_;
+    Struct_020546c8 *pBeffResource_30_;
+    Struct_0205765c *pParticles_34_;
+    unsigned char isEndingParticlesWithEmitter_38_;
     unsigned char unknown_39_[0x128 - 0x39];
-    int unknown_128_;
+    int polygonId_128_;
     unsigned char unknown_12c_[0xc];
-    float unknown_138_;
+    float alpha_138_;
     unsigned char unknown_13c_[0xc];
-    Struct_0205765c *unknown_148_;
+    Struct_0205765c *pNext_148_;
 };
 
 struct Struct_0205765c_2 {
     unsigned char unknown_0_[5];
-    unsigned char unknown_5_;
+    unsigned char isDrawnPlain_5_;
 };
 
 struct Struct_0205765c_3 {
     int unknown_0_;
-    Vector3fix unknown_4_;
+    Vector3fix eye_4_;
 };
 
-// USA: func_0205765c
-extern "C" ARM void func_0205765c(int arg0) {
-    Struct_0205765c *var0 = (Struct_0205765c *) arg0;
-    if (func_02057854((Struct_02057334_2 *) var0) && var0->unknown_38_) {
+// USA: DrawBeffParticles_0205765c
+extern "C" ARM void DrawBeffParticles_0205765c(int emitterAddress) {
+    Struct_0205765c *emitter = (Struct_0205765c *) emitterAddress;
+    if (func_02057854((Struct_02057334_2 *) emitter) && emitter->isEndingParticlesWithEmitter_38_) {
         return;
     }
 
-    Struct_0205765c_2 *var1 = (Struct_0205765c_2 *) func_02055108(var0->unknown_30_);
-    if (!var1->unknown_5_) {
-        Struct_02056c3c var2[64];
-        memset(var2, 0, sizeof(var2));
-        Vector3fix var3  = ((Struct_0205765c_3 *) func_020100bc(GameState::GetInstance()))->unknown_4_;
-        var3.y           = 0;
-        int var4                = 0;
-        Struct_0205765c *var5 = var0->unknown_34_;
-        while (var5 != NULL) {
-            if (!var5->unknown_2c_) {
-                var5 = var5->unknown_148_;
+    Struct_0205765c_2 *settings = (Struct_0205765c_2 *) GetBeffParticleSettings_02055108(emitter->pBeffResource_30_);
+    if (!settings->isDrawnPlain_5_) {
+        Struct_02056c3c distanceEntries[64];
+        memset(distanceEntries, 0, sizeof(distanceEntries));
+        Vector3fix cameraEye  = ((Struct_0205765c_3 *) func_020100bc(GameState::GetInstance()))->eye_4_;
+        cameraEye.y           = 0;
+        int count                = 0;
+        Struct_0205765c *particle = emitter->pParticles_34_;
+        while (particle != NULL) {
+            if (!particle->isActive_2c_) {
+                particle = particle->pNext_148_;
                 continue;
             }
-            int var6 = (int) var5->unknown_138_;
-            if (var6 <= 0) {
-                var5 = var5->unknown_148_;
+            int polygonId = (int) particle->alpha_138_;
+            if (polygonId <= 0) {
+                particle = particle->pNext_148_;
                 continue;
             }
-            if (var6 > 31) {
-                var6 = 31;
+            if (polygonId > 31) {
+                polygonId = 31;
             }
-            var6 += 31;
-            if (var6 > 47) {
-                var6 -= 17;
+            polygonId += 31;
+            if (polygonId > 47) {
+                polygonId -= 17;
             }
-            var5->unknown_128_     = var6;
-            Vector3fix var7     = var5->unknown_10_;
-            var7.y              = 0;
-            var2[var4].unknown_0_     = var5;
-            var2[var4].unknown_4_ = (float) Vector3fix_Distance(&var7, &var3) / 4096.0f;
-            var5                    = var5->unknown_148_;
-            var4++;
+            particle->polygonId_128_     = polygonId;
+            Vector3fix position     = particle->spawnPosition_10_;
+            position.y              = 0;
+            distanceEntries[count].pParticle_0_     = particle;
+            distanceEntries[count].distance_4_ = (float) Vector3fix_Distance(&position, &cameraEye) / 4096.0f;
+            particle                    = particle->pNext_148_;
+            count++;
         }
-        if (var4 > 0) {
-            func_02056c3c(var0, var2, 0, var4 - 1);
-            for (int var8 = 0; var8 < var4; var8++) {
-                func_02059a54(var2[var8].unknown_0_);
+        if (count > 0) {
+            func_02056c3c(emitter, distanceEntries, 0, count - 1);
+            for (int i = 0; i < count; i++) {
+                DrawBeffParticle_02059a54(distanceEntries[i].pParticle_0_);
             }
         }
     } else {
-        Struct_0205765c *var9 = var0->unknown_34_;
-        while (var9 != NULL) {
-            if (!var9->unknown_2c_) {
-                var9 = var9->unknown_148_;
+        Struct_0205765c *listedParticle = emitter->pParticles_34_;
+        while (listedParticle != NULL) {
+            if (!listedParticle->isActive_2c_) {
+                listedParticle = listedParticle->pNext_148_;
                 continue;
             }
-            func_02059a54(var9);
-            var9 = var9->unknown_148_;
+            DrawBeffParticle_02059a54(listedParticle);
+            listedParticle = listedParticle->pNext_148_;
         }
     }
 }
