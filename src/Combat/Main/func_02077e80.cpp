@@ -62,13 +62,13 @@ extern "C" ARM int EnterFieldMonsterFleeState_02077e80(FieldMonster_02076a8c* mo
 
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
         if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {
-            int var9 = monster->base_0_.gameObject_0_.obj3D_0_.GetField06();
+            int monsterZoneId = monster->base_0_.gameObject_0_.obj3D_0_.GetField06();
             int monsterId = monster->base_0_.gameObject_0_.obj3D_0_.unknown_2_;
             Vector3fix* targetPosition = &monster->targetPosition_158_;
             int slotIndex = (monster->base_0_.gameObject_0_.obj3D_0_.unknown_4_ - 0x70) % 0xc;
             if (slotIndex >= 0 && slotIndex < 0xc) {
-                Vector3fix var13 = *targetPosition;
-                func_ov017_021c927c(var9, slotIndex, monsterId, var13, angle, 6, monster->targetObjectIndex_166_);
+                Vector3fix targetPositionCopy = *targetPosition;
+                func_ov017_021c927c(monsterZoneId, slotIndex, monsterId, targetPositionCopy, angle, 6, monster->targetObjectIndex_166_);
             }
         }
     }

@@ -17,9 +17,9 @@ extern "C" struct Struct_ov011_02188284_2* FindMenuObjectById_ov023_021f6880(voi
 
 // USA: SetCurrentMenuObjectCallback_ov011_02188284
 extern "C" ARM int SetCurrentMenuObjectCallback_ov011_02188284(ScriptValue_ov011_02184c30* params) {
-    int objectId = func_ov011_02184c30(params);
+    int id = func_ov011_02184c30(params);
     int callbackIndex = func_ov011_02184c30((ScriptValue_ov011_02184c30*)((char*)params + 8));
-    struct Struct_ov011_02188284_2* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8((void*)GetCurrentMenu_ov017_021b2164()), objectId);
+    struct Struct_ov011_02188284_2* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8((void*)GetCurrentMenu_ov017_021b2164()), id);
     if (!object) return 0;
     object->pVtable_0_->callbackIndexSetter_a4_(object, callbackIndex);
     return 1;

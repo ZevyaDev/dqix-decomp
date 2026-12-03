@@ -2,7 +2,7 @@
 
 #if defined(jpn)
 
-extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringIndex, int x, int y, int fontSize, int isEnabled);
+extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringId, int x, int y, int fontSize, int isEnabled);
 extern unsigned char data_ov004_02171034;
 
 // JPN: func_ov004_0216b418

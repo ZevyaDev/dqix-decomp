@@ -36,7 +36,7 @@ struct Struct_020790ac_2 {
     char unknown_158_[0x166 - 0x158];
     short targetObjectIndex_166_;
     char unknown_168_[0x17b - 0x168];
-    unsigned char hasEndedChase_17b_;
+    unsigned char hasReachedOrLostTarget_17b_;
 };
 
 // USA: UpdateFieldMonsterSearch_020790ac
@@ -48,7 +48,7 @@ extern "C" ARM void UpdateFieldMonsterSearch_020790ac(struct Struct_020790ac_2* 
         return;
     }
     if (monster->searchWaitTime_154_ < 0x7d0) return;
-    if (monster->hasEndedChase_17b_ != 0) return;
+    if (monster->hasReachedOrLostTarget_17b_ != 0) return;
 
     int memberIndex = -1;
     switch (monster->detectionMode_13a_) {
@@ -63,8 +63,8 @@ extern "C" ARM void UpdateFieldMonsterSearch_020790ac(struct Struct_020790ac_2* 
     monster->targetObjectIndex_166_ = memberIndex;
     SetFieldMonsterState_02076ccc(monster, 0xa);
 
-    void* var2 = func_0202ae18();
-    if (!IsLocalWirelessOn_0202b7d8((int*)var2) || GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var2) != 0) {
+    void* localWireless = func_0202ae18();
+    if (!IsLocalWirelessOn_0202b7d8((int*)localWireless) || GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)localWireless) != 0) {
         return;
     }
 

@@ -606,7 +606,7 @@ extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCameraEye_0202e5c0(struct Struct_ov004_0215f770_4* camera, int x, int y, int z);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
-extern "C" void ReserveOBJIndices_ov023_021f6bec(void* objectList, int engine, unsigned int firstIndex, unsigned int count);
+extern "C" void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
 extern "C" void func_ov004_0215ee90(void* arg0);
 extern "C" void func_ov004_0215eb40(void* arg0);
 extern "C" void LoadPartyMemberColors_020dc7e8(unsigned int destination, int partyMemberIndex);

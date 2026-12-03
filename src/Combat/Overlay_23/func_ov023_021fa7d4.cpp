@@ -3,7 +3,7 @@
 
 struct Struct_0205af18;
 extern "C" void* func_ov023_021fa854(char* arg0, unsigned int arg1);
-extern "C" void ReleaseOBJPalette_ov023_021f6e34(void* objectList, int engine, unsigned int paletteIndex);
+extern "C" void ReleaseOBJPalette_ov023_021f6e34(void* objectList, int isSubScreen, unsigned int paletteIndex);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ReleaseOBJVRAMRange_ov023_021f6d9c(void* objectList, void* range);
 

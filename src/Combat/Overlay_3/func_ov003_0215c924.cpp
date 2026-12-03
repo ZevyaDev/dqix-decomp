@@ -65,15 +65,15 @@ extern "C" ARM int UpdateInn_ov003_0215c924(unsigned char* inn, int ticks) {
 
     unsigned char state = inn[Enum_ov003_0215c924_956];
     if (gInnStateHandlers_ov003_0217fe94[state].handlerAddress_0_ != 0) {
-        struct Struct_ov003_0217fe94* handlerEntry = &gInnStateHandlers_ov003_0217fe94[state];
-        void* handlerObject = inn + (handlerEntry->objectOffsetAndVirtualBit_4_ >> 1);
-        Type_ov003_0215c924 handler;
-        if (handlerEntry->objectOffsetAndVirtualBit_4_ & 1) {
-            handler = *(Type_ov003_0215c924*)(*(int*)handlerObject + (int)handlerEntry->handlerAddress_0_);
+        struct Struct_ov003_0217fe94* stateMethod = &gInnStateHandlers_ov003_0217fe94[state];
+        void* adjustedThis = inn + (stateMethod->objectOffsetAndVirtualBit_4_ >> 1);
+        Type_ov003_0215c924 stateFunction;
+        if (stateMethod->objectOffsetAndVirtualBit_4_ & 1) {
+            stateFunction = *(Type_ov003_0215c924*)(*(int*)adjustedThis + (int)stateMethod->handlerAddress_0_);
         } else {
-            handler = handlerEntry->handlerAddress_0_;
+            stateFunction = stateMethod->handlerAddress_0_;
         }
-        handler(handlerObject, ticks);
+        stateFunction(adjustedThis, ticks);
     }
     return 0;
 }

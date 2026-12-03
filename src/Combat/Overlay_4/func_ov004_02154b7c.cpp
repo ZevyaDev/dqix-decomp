@@ -6,7 +6,7 @@ extern "C" void func_ov004_02153978(void* arg0, short* arg1, short* arg2, short*
 extern "C" short func_ov004_021537e0(void);
 extern "C" short func_ov004_021538f0(void);
 extern "C" short func_ov004_02153860(void);
-extern "C" void SetMenuTextLabelStringIndex_ov023_021f645c(void* menu, int id, int stringIndex, int colorIndex);
+extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, int stringId, int colorIndex);
 extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, int value, int colorIndex);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov004_02154b7c(void* arg0) {
         var3 = 0x34;
     }
 
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 7, var3, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 7, var3, 0xf);
     SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x14, var4, 0xf);
 
     void* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x10);

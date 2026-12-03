@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_ov004_0215513c(void* arg0, short* arg1, short* arg2, short* arg3);
-extern "C" void SetMenuTextLabelStringIndex_ov023_021f645c(void* menu, int id, unsigned short stringIndex, int colorIndex);
+extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern unsigned char* gItemListCompletion_ov004_021707c4;
 extern unsigned short data_ov004_0216fadc[];
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
@@ -41,11 +41,11 @@ extern "C" ARM int func_ov004_02155a3c(void* arg0) {
         if (var1 == 9) var3 = 6;
     }
 
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 0x34, var3, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
 
     unsigned char var4 = gItemListCompletion_ov004_021707c4[0x10];
     unsigned short var5 = data_ov004_0216fadc[var4];
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 0x35, var5, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var5, 0xf);
 
     int var6 = (gItemListCompletion_ov004_021707c4[0x10] == 0) ? 1 : 0;
 

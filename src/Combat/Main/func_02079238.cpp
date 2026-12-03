@@ -44,13 +44,13 @@ extern "C" ARM short FindPartyMemberInView_02079238(Object3D* monster, int viewD
         }
         if (GetFollowedObjectIndex_02039860(member) != -1) continue;
         if (monster->GetField06() != member->obj3D_.GetField06()) continue;
-        Struct_02079238* var3 = (Struct_02079238*)member;
+        Struct_02079238* fieldMember = (Struct_02079238*)member;
         if (!func_020342ac(member)) continue;
-        if (var3->animationIndex_c0_ == 6) continue;
+        if (fieldMember->animationIndex_c0_ == 6) continue;
         if (member->obj3D_.GetField06() != monster->GetField06()) continue;
         if (func_02053c6c((unsigned char*)member)->isHiddenFromMonsters_56c_ != 0) continue;
-        if (var3->pStatus_130_->statusFlags_0_ & 1) continue;
-        if ((int)var3->battleCooldown_c3_ > 0) continue;
+        if (fieldMember->pStatus_130_->statusFlags_0_ & 1) continue;
+        if ((int)fieldMember->battleCooldown_c3_ > 0) continue;
         if (func_02034340(member)) continue;
         Struct_02079238_3 memberPosition = func_02034104(member);
         Struct_02079238_3 toMember;

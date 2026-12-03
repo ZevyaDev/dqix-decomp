@@ -18,10 +18,10 @@ struct Struct_ov000_021716d0 {
     unsigned int unknown_9_0_ : 24;
     char unknown_c_[0x2c - 0xc];
     unsigned int unknown_2c_0_ : 10;
-    unsigned int unknown_2d_2_ : 4;
+    unsigned int afterEffectType_2d_2_ : 4;
     unsigned int unknown_2d_6_ : 18;
     char unknown_30_[2];
-    short unknown_32_;
+    short goldCost_32_;
 };
 
 struct Struct_ov000_021716d0_2 {
@@ -85,10 +85,10 @@ extern "C" ARM void ChoosePanelAbility_ov000_021716d0(Struct_ov000_021716d0_4* p
     } else {
         cost = GetSkillAdjustedMPCost_020dd290(member, cost);
     }
-    if (panel->abilities_1a4_[abilityIndex]->unknown_2d_2_ == 6) {
+    if (panel->abilities_1a4_[abilityIndex]->afterEffectType_2d_2_ == 6) {
         Struct_ov000_021716d0_3* party = (Struct_ov000_021716d0_3*)GetParty_02010828(gameState);
         available = party->gold_f6c_;
-        cost = panel->abilities_1a4_[abilityIndex]->unknown_32_;
+        cost = panel->abilities_1a4_[abilityIndex]->goldCost_32_;
     }
     if (available < cost) {
         commandState->windowStackTop_10_++;

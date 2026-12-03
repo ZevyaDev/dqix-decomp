@@ -6,8 +6,8 @@ struct Struct_ov011_02188184_3 {
     unsigned short id_6_;
     unsigned short heapId_8_;
     char unknown_a_[0x1c - 0xa];
-    int setupState_1c_;
-    unsigned short unknown_20_;
+    int loadState_1c_;
+    unsigned short id_20_;
     unsigned short x_22_;
     unsigned short y_24_;
     unsigned short width_26_;
@@ -24,8 +24,8 @@ extern "C" ARM int InitMenuTouchArea_ov023_021fd320(struct Struct_ov011_02188184
     touchArea->type_4_ = 0x13;
     touchArea->id_6_ = (unsigned short)id;
     touchArea->heapId_8_ = (unsigned short)heapId;
-    touchArea->setupState_1c_ = 2;
-    touchArea->unknown_20_ = (unsigned short)id;
+    touchArea->loadState_1c_ = 2;
+    touchArea->id_20_ = (unsigned short)id;
     touchArea->x_22_ = (unsigned short)x;
     touchArea->y_24_ = (unsigned short)y;
     touchArea->width_26_ = (unsigned short)width;

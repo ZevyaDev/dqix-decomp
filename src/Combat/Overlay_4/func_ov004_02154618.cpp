@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov004_02153978(void* arg0, short* arg1, short* arg2, short* arg3);
-extern "C" void SetMenuTextLabelStringIndex_ov023_021f645c(void* menu, int id, unsigned short stringIndex, int colorIndex);
+extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, int value, int colorIndex);
 extern "C" void func_ov004_021536e0(void* arg0, int arg1, int arg2);
 
@@ -14,8 +14,8 @@ extern "C" ARM int func_ov004_02154618(void* arg0) {
     short var0, var1, var2;
     func_ov004_02153978(arg0, &var0, &var1, &var2);
     unsigned short var3 = 0x19 + (unsigned short)var2;
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 0x27, 4, 0xf);
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 0x28, var3, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x27, 4, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x28, var3, 0xf);
 
     unsigned char var4, var5;
     func_ov004_021546c0(gWardrobeCompletion_ov004_021707c0, var1, var2, &var4, &var5);

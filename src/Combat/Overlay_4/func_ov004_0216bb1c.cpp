@@ -85,7 +85,7 @@ extern "C" void RequestMenuGridRefresh_ov011_02184ad8(void* menu);
 extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void DrawMenuWindow_ov023_021f7eb8(void* window, void* menu, int characterDataOffset, int x, int y, int width, int height, int palette, int isTransparent, int isFrameless);
-extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringIndex, int x, int y, int fontSize, unsigned char isEnabled);
+extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringId, int x, int y, int fontSize, unsigned char isEnabled);
 extern "C" void AddMenuNumberLabel_ov004_0216b06c(void* menu, int id, int heapId, int windowId, int x, int y, int fontSize, int digitCount);
 extern "C" void AddMenuFilledRect_ov004_0216b120(void* menu, int id, int heapId, int windowId, int x, int y, int width, int height);
 extern "C" void func_ov004_0216b010(void* arg0, int arg1, int arg2);

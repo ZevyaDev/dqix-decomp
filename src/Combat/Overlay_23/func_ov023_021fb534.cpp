@@ -15,15 +15,15 @@
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int engine, int count);
-extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int engine, unsigned int firstIndex, unsigned int count);
+extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int isSubScreen, int count);
+extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
 struct Struct_02075cdc;
 extern "C" void func_02075cdc(struct Struct_02075cdc* arg0);
 extern "C" void* func_0203bd08(void);
 extern "C" void* func_0203be40(void);
 extern "C" void* func_0203be4c(void);
 extern "C" int func_ov023_021f6e5c(void* arg0, int arg1);
-extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int engine, unsigned int paletteIndex);
+extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int isSubScreen, unsigned int paletteIndex);
 struct Struct_ov023_021fb534;
 extern "C" void func_ov023_021fb8dc(struct Struct_ov023_021fb534* arg0, void* arg1);
 

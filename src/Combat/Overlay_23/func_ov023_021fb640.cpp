@@ -2,7 +2,7 @@
 
 extern "C" void ReleaseOBJIndices_ov023_021f6c3c(void*, unsigned int, unsigned int, unsigned int);
 extern "C" void ReleaseOBJVRAMRange_ov023_021f6d9c(void* objectList, void* range);
-extern "C" void ReleaseOBJPalette_ov023_021f6e34(void* objectList, int engine, unsigned int paletteIndex);
+extern "C" void ReleaseOBJPalette_ov023_021f6e34(void* objectList, int isSubScreen, unsigned int paletteIndex);
 
 // USA: func_ov023_021fb640
 extern "C" ARM void func_ov023_021fb640(void* arg0, void* arg1) {

@@ -45,9 +45,9 @@ extern "C" void RefreshChurchWindows_ov003_0215c0ec(void* church);
 struct Struct_ov003_02158e94 {
     unsigned char unknown_0_[0xf4];
     unsigned char windowManager_f4_[0x4];
-    unsigned char unknown_f8_[0x478];
+    unsigned char touchCursor_f8_[0x478];
     struct YesNoWindow_020e28dc* pYesNoWindow_570_;
-    int tickCount_574_;
+    int ticks_574_;
     unsigned char unknown_578_[0xa];
     unsigned char cursorChange_582_;
     unsigned char unknown_583_[0x4];
@@ -63,7 +63,7 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
         return 1;
     }
 
-    church->tickCount_574_ = tickCount;
+    church->ticks_574_ = tickCount;
 
     if (func_ov003_0215c300((struct Struct_ov003_02158e94_2*)church, tickCount) != 0) {
         return 0;
@@ -79,7 +79,7 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
     if (church->pYesNoWindow_570_ != 0 && !IsYesNoWindowOpen_020e28dc(church->pYesNoWindow_570_) && church->state_588_ != 0 && church->visitType_587_ == 0) {
         struct TextWindow_0205d0e0* cursorWindow = GetCursorTextWindow_0205d8c4((struct TextWindowManager_0205d81c*)church->windowManager_f4_);
         if (cursorWindow != 0 && IsTextWindowReady_0204c7cc((unsigned char*)cursorWindow) != 0 && (cursorWindow->unknown_c5_ & 2) == 0) {
-            SetMenuCursorTouchedIndex_0205bc24(church->unknown_f8_, -1);
+            SetMenuCursorTouchedIndex_0205bc24(church->touchCursor_f8_, -1);
         }
         church->cursorChange_582_ = UpdateTextWindowManager_0205d0e0(church->windowManager_f4_, tickCount);
     }

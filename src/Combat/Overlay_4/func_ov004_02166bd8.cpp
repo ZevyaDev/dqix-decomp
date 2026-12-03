@@ -93,7 +93,7 @@ extern "C" int func_ov023_021f6f10(Struct_ov004_0215de9c*);
 extern "C" void func_ov023_021fb27c(Struct_ov004_0215de9c*, int);
 extern "C" void func_ov023_021fa62c(Struct_ov004_0215de9c*, int);
 extern "C" void func_ov023_021fa634(Struct_ov004_0215de9c*, int);
-extern "C" void SetMenuTextLabelStringIndex_ov023_021f645c(void*, int, unsigned short, unsigned char);
+extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void*, int, unsigned short, unsigned char);
 extern const char data_ov004_02170e59[];
 
 struct Struct_ov004_0215de9c {
@@ -247,7 +247,7 @@ extern "C" ARM int func_ov004_02166bd8(void* arg0) {
                     AppendText_02042058(var23, var22);
                 func_ov023_021f63f8(arg0, var4, var23, 0xf);
 #if defined(jpn)
-                SetMenuTextLabelStringIndex_ov023_021f645c(arg0, var6, var21, var24);
+                SetMenuTextLabelStringId_ov023_021f645c(arg0, var6, var21, var24);
 #else
                 func_ov004_02165ea4(arg0, var6, var21)->unknown_3a_ = 0;
 #endif

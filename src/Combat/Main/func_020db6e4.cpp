@@ -6,14 +6,14 @@ struct Struct_020db6e4 {
  unsigned short unknown_6_;
 };
 // USA: DrawLoadingIndicatorBackdrop_020db6e4
-extern "C" ARM void DrawLoadingIndicatorBackdrop_020db6e4(unsigned char* indicatorBytes, unsigned short charName) {
+extern "C" ARM void DrawLoadingIndicatorBackdrop_020db6e4(unsigned char* indicatorBytes, unsigned short characterIndex) {
  Struct_020db6e4* oamEntries=(Struct_020db6e4*)GetScreenOAMBuffer_020db2dc((int)indicatorBytes,indicatorBytes[0x3c]);
- charName|=0xf800;
- for(int row=0;row<3;++row) {
-  for(int column=0;column<4;++column) {
-   int entryIndex=column+row*4+0x10;
-   oamEntries[entryIndex].words01_0_=0xc0000000|((row<<6)&0xff)|((unsigned)(column<<29)>>7);
-   oamEntries[entryIndex].word2_4_.unknown_0_=charName;
+ characterIndex|=0xf800;
+ for(int i=0;i<3;++i) {
+  for(int j=0;j<4;++j) {
+   int entryIndex=j+i*4+0x10;
+   oamEntries[entryIndex].words01_0_=0xc0000000|((i<<6)&0xff)|((unsigned)(j<<29)>>7);
+   oamEntries[entryIndex].word2_4_.unknown_0_=characterIndex;
    oamEntries[entryIndex].word2_4_.unknown1_0_.unknown_1_2_=2;
   }
  }

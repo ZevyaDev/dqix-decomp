@@ -33,7 +33,7 @@ struct Struct_02076df4_2 {
     unsigned short targetNodeId_164_;
     unsigned short targetObjectIndex_166_;
     char unknown_168_[0x13];
-    unsigned char hasEndedChase_17b_;
+    unsigned char hasReachedOrLostTarget_17b_;
     unsigned char isStoppedByWall_17c_;
     unsigned char monsterFlags_17d_;
 };
@@ -55,20 +55,20 @@ extern "C" ARM void UpdateFieldMonsterIdleState_02076df4(struct Struct_02076df4_
     if (monster->isStoppedByWall_17c_ != 0) {
         return;
     }
-    int canMove = 1;
-    if (member != 0 && monster->hasEndedChase_17b_ != 0) {
+    int isFreeToMove = 1;
+    if (member != 0 && monster->hasReachedOrLostTarget_17b_ != 0) {
         if (*((unsigned char*)member + 0xbe) == 0) {
             int memberZoneId = ((Object3D*)((struct Struct_02039df4*)member))->GetField06();
-            int var8 = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
-            if (memberZoneId == var8) {
-                canMove = 0;
+            int monsterZoneId = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
+            if (memberZoneId == monsterZoneId) {
+                isFreeToMove = 0;
             }
         }
     }
     if (monster->stateTime_14c_ <= 0xfa0) {
         return;
     }
-    if (canMove == 0) {
+    if (isFreeToMove == 0) {
         return;
     }
     unsigned short previousNodeId = monster->targetNodeId_164_;
@@ -77,7 +77,7 @@ extern "C" ARM void UpdateFieldMonsterIdleState_02076df4(struct Struct_02076df4_
     if ((monster->monsterFlags_17d_ & 0x40) == 0) {
         isNewlySpawned = 1;
     }
-    monster->hasEndedChase_17b_ = 0;
+    monster->hasReachedOrLostTarget_17b_ = 0;
     switch (monster->moveType_138_) {
     case 1:
     case 3:

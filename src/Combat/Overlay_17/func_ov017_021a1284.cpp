@@ -58,7 +58,7 @@ struct Struct_ov017_021a1284_3 {
     Struct_ov017_021a1284_2 textureArena_2cc_;
     char messageTextureArena_87c_[1];
     char unknown_87d_[Enum_ov017_021a1284_14080 - Enum_ov017_021a1284_716 - 0x5b1];
-    void** unknown_3700_;
+    void** pModelLoadQueue_3700_;
 };
 struct Struct_ov017_021a1284_4 {
     char unknown_0_[Enum_ov017_021a1284_1060];
@@ -213,16 +213,16 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
             __clear(partyOrder, 4);
             unsigned char selectableMembers[4];
             unsigned char selectableCount = 0;
-            for (int listSlot = 0; listSlot < 4; ++listSlot) selectableMembers[listSlot] = 0xff;
+            for (int i = 0; i < 4; ++i) selectableMembers[i] = 0xff;
             int orderCount = GetOwnPartyOrder_02011494((char*)gameState, partyOrder);
-            for (int orderIndex = 0; orderIndex < orderCount; ++orderIndex) {
-                GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[orderIndex]);
+            for (int i = 0; i < orderCount; ++i) {
+                GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[i]);
                 if (!partyMemberBase) continue;
                 Struct_ov017_021a1284_6* memberData = (Struct_ov017_021a1284_6*)((Struct_ov017_021a1284_5*)partyMemberBase)->pPartyMemberData_150_;
                 int isNPCCompanion;
                 if (memberData) isNPCCompanion = memberData->npcCompanionKind_56b_0_ ? 1 : 0;
                 else isNPCCompanion = 0;
-                if (!isNPCCompanion) selectableMembers[selectableCount++] = partyOrder[orderIndex];
+                if (!isNPCCompanion) selectableMembers[selectableCount++] = partyOrder[i];
             }
             func_ov023_021e31b0((Struct_ov017_021a1284_7*)task->pEquipMenu_1c_, selectableMembers, selectableCount);
         }
@@ -247,17 +247,17 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
         InitMessageGlyphs_020432c4(messageWindow);
         ((TextureArena*)(((Struct_ov017_021a1284_3*)resources)->messageTextureArena_87c_))->Save();
         Party_02048150* party = (Party_02048150*)GetParty_02010828(gameState);
-        for (int memberIndex = 0; memberIndex < 4; ++memberIndex) {
-            if (QueuePartyMemberModelLoad_ov017_0218f5a4(resources, memberIndex, 0, 0, 0) && IsLocalWirelessOn_0202b7d8(wireless) && IsInParty_02086ef0(party, memberIndex)) {
-                SendPartyMemberEquippedItems_ov017_021c3fb4(memberIndex, 1);
-                SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, -1);
+        for (int i = 0; i < 4; ++i) {
+            if (QueuePartyMemberModelLoad_ov017_0218f5a4(resources, i, 0, 0, 0) && IsLocalWirelessOn_0202b7d8(wireless) && IsInParty_02086ef0(party, i)) {
+                SendPartyMemberEquippedItems_ov017_021c3fb4(i, 1);
+                SendPartyMemberBodyAppearance_ov017_021c4418(i, -1);
             }
         }
         ClearFlags00(resources, 0x10);
         LoadCommonFieldResources_ov017_0219ba0c(resources, 0);
         task->step_22_ = 5;
     } else if (task->step_22_ == 5) {
-        if (!IsQueueEmpty_02046b08(((Struct_ov017_021a1284_3*)resources)->unknown_3700_)) return;
+        if (!IsQueueEmpty_02046b08(((Struct_ov017_021a1284_3*)resources)->pModelLoadQueue_3700_)) return;
         func_020732a8();
         func_ov017_0219bd1c(1, 0, 0, 0);
         if (zone->currentZoneID_ == 0x2710 || zone->currentZoneID_ == 0x2774) {

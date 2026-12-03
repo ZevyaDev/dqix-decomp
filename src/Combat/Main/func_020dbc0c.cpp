@@ -17,9 +17,9 @@ extern "C" void UpdateLoadingIndicator_020dbae0(void* indicator);
 
 // USA: RunLoadingIndicatorAlarm_020dbc0c
 extern "C" ARM void RunLoadingIndicatorAlarm_020dbc0c(void* indicator) {
-    bool mutexState = SetResourceMutexOperational(false);
+    bool isMutexOperational = SetResourceMutexOperational(false);
     if (!func_02046708((struct GlobalFlags_02012de8*)func_020d6c00(), 0x100)) {
         UpdateLoadingIndicator_020dbae0(indicator);
     }
-    SetResourceMutexOperational(mutexState);
+    SetResourceMutexOperational(isMutexOperational);
 }

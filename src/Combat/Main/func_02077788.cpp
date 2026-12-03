@@ -21,7 +21,7 @@ struct Struct_02077788 {
     char unknown_158_[0x166 - 0x158];
     unsigned short targetObjectIndex_166_;
     char unknown_168_[0x17b - 0x168];
-    unsigned char hasEndedChase_17b_;
+    unsigned char hasReachedOrLostTarget_17b_;
 };
 
 extern "C" void* func_0202ae18(void);
@@ -84,17 +84,17 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         protagonistIndex = 0;
     }
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || protagonistIndex == GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless)) {
-        Vector3fix var10 = func_020341e0(member);
+        Vector3fix chasedMemberPosition = func_020341e0(member);
         int memberRadius = member->obj3D_.GetRadius();
         int scaleX = monster->obj3D_0_.GetScale().x * 15;
         int halfSize = func_02077a20((struct Struct_02077788_2*)monster) >> 1;
         long long scaledHalfSize = (long long)halfSize * scaleX;
         int reach = (memberRadius >> 1) + (int)((scaledHalfSize + 0x800) >> 12);
-        int distance = Vector3fix_Distance(&var10, &monster->obj3D_0_.position_);
+        int distance = Vector3fix_Distance(&chasedMemberPosition, &monster->obj3D_0_.position_);
         if ((distance != 0 && reach > distance) || distance > 0x7800) {
             SetFieldMonsterState_02076ccc(monster, 1);
             monster->searchWaitTime_154_ = 0;
-            monster->hasEndedChase_17b_ = 1;
+            monster->hasReachedOrLostTarget_17b_ = 1;
             if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
                 func_020794f8(monster, 1, 0);
             }

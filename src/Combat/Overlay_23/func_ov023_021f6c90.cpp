@@ -8,7 +8,7 @@ struct Struct_ov023_021f6c90
 };
 
 // USA: FindFreeOBJIndices_ov023_021f6c90
-extern "C" ARM int FindFreeOBJIndices_ov023_021f6c90(Struct_ov023_021f6c90* objectList, int engine, unsigned int count)
+extern "C" ARM int FindFreeOBJIndices_ov023_021f6c90(Struct_ov023_021f6c90* objectList, int isSubScreen, unsigned int count)
 {
     for (int i = 0; i < 0x80; i++)
     {
@@ -18,7 +18,7 @@ extern "C" ARM int FindFreeOBJIndices_ov023_021f6c90(Struct_ov023_021f6c90* obje
         {
             int wordIndex = index >> 2;
             int bitIndex = index & 3;
-            if (objectList->usedObjIndexBits_8_[engine][wordIndex] & (1 << bitIndex))
+            if (objectList->usedObjIndexBits_8_[isSubScreen][wordIndex] & (1 << bitIndex))
             {
                 isFree = 0;
                 break;

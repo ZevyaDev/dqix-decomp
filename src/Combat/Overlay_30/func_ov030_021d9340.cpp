@@ -127,20 +127,20 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     *(int*)(resourcesBase + 0x2c) = 0;
     *(int*)(resourcesBase + 0x30) = 0;
     *(int*)(resourcesBase + 0x34) = 0;
-    for (int allocatorIndex = 0; allocatorIndex < R(0x1d, 0x21); allocatorIndex++) {
-        ((SafeAllocator*)(resourcesBase + 0x38 + allocatorIndex * 0x14))->ResetAllocatorPointer();
+    for (int i = 0; i < R(0x1d, 0x21); i++) {
+        ((SafeAllocator*)(resourcesBase + 0x38 + i * 0x14))->ResetAllocatorPointer();
     }
     ((SafeAllocator*)(resourcesBase + R(0xf2c, (0x1000 + 0x13c))))->ResetAllocatorPointer();
     ((SafeAllocator*)(resourcesBase + R(0xfb0, 0x11c0)))->ResetAllocatorPointer();
     ((SafeAllocator*)(resourcesBase + R(0x1034, (0x1000 + 0x244))))->ResetAllocatorPointer();
-    for (int slotIndex = 0; slotIndex < 4; slotIndex++) {
-        ResetPartyMemberSlot_02054280((Struct_02054280*)(resourcesBase + R(0x10b8, (0x1000 + 0x2c8)) + slotIndex * 0x5ec));
+    for (int i = 0; i < 4; i++) {
+        ResetPartyMemberSlot_02054280((Struct_02054280*)(resourcesBase + R(0x10b8, (0x1000 + 0x2c8)) + i * 0x5ec));
     }
 
-    for (int memberIndex = 0; memberIndex < 4; memberIndex++) {
-        for (int i = 0; i < 0xb; i++) {
-            signed char* polygonIDsBase = (signed char*)resourcesBase + memberIndex * 0xb;
-            *(polygonIDsBase + i + R(0x41ac, (0x4000 + 0x45c))) = -1;
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 0xb; j++) {
+            signed char* polygonIDsBase = (signed char*)resourcesBase + i * 0xb;
+            *(polygonIDsBase + j + R(0x41ac, (0x4000 + 0x45c))) = -1;
         }
     }
 
@@ -150,19 +150,19 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     *(int*)(resourcesBase + R(0x28f8, (0x2000 + 0xb08))) = -1;
     ((SafeAllocator*)(resourcesBase + R(0x28fc, (0x2000 + 0xb0c))))->ResetAllocatorPointer();
 
-    for (int spriteIndex = 0; spriteIndex < 0x12; spriteIndex++) {
-        ((SPRSprite*)(resourcesBase + R(0x2980, (0x2000 + 0xb90)) + spriteIndex * 0x88))->Reset();
+    for (int i = 0; i < 0x12; i++) {
+        ((SPRSprite*)(resourcesBase + R(0x2980, (0x2000 + 0xb90)) + i * 0x88))->Reset();
     }
     ((SPRSprite*)(resourcesBase + R(0x3310, (0x3000 + 0x520))))->Reset();
     ((SPRSprite*)(resourcesBase + R(0x3398, (0x3400 + 0x1a8))))->Reset();
 
     *(int*)(resourcesBase + R(0x3420, (0x3000 + 0x630))) = 0;
-    for (int touchAreaIndex = 0; touchAreaIndex < 0x12; touchAreaIndex++) {
-        unsigned char* touchAreaBase = resourcesBase + touchAreaIndex;
+    for (int i = 0; i < 0x12; i++) {
+        unsigned char* touchAreaBase = resourcesBase + i;
         touchAreaBase[R(0x3424, (0x3000 + 0x634))] = 0;
         touchAreaBase[R(0x3436, (0x3000 + 0x646))] = 0;
         touchAreaBase[R(0x3448, (0x3000 + 0x658))] = 0;
-        *(int*)(resourcesBase + R(0x345c, (0x3000 + 0x66c)) + touchAreaIndex * 4) = 0;
+        *(int*)(resourcesBase + R(0x345c, (0x3000 + 0x66c)) + i * 4) = 0;
     }
 
     ResetInteractionPrompt_ov017_0219a674((unsigned char*)(resourcesBase + R(0x34a4, (0x3400 + 0x2b4))));
@@ -172,8 +172,8 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_02020554(*(void**)(resourcesBase + R(0x34c0, (0x3000 + 0x6d0))));
 
     *(int*)(resourcesBase + R(0x34c4, (0x3000 + 0x6d4))) = 0;
-    for (int storedNameMemberIndex = 0; storedNameMemberIndex < 4; storedNameMemberIndex++) {
-        unsigned char* storedNameBase = resourcesBase + storedNameMemberIndex * R(0xc, 0x30);
+    for (int i = 0; i < 4; i++) {
+        unsigned char* storedNameBase = resourcesBase + i * R(0xc, 0x30);
         storedNameBase[R(0x413c, (0x4000 + 0x35c))] = 0;
     }
 
@@ -190,8 +190,8 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_0218b664((char*)resourcesBase);
 
     *(signed char*)(resourcesBase + R(0x4196, (0x4000 + 0x446))) = -1;
-    for (int npcSlotIndex = 0; npcSlotIndex < 4; npcSlotIndex++) {
-        *(short*)(resourcesBase + R(0x419a, (0x4400 + 0x4a)) + npcSlotIndex * 2) = 0;
+    for (int i = 0; i < 4; i++) {
+        *(short*)(resourcesBase + R(0x419a, (0x4400 + 0x4a)) + i * 2) = 0;
     }
 
     *(int*)(resourcesBase + R(0x41a4, (0x4000 + 0x454))) = 0x24;
@@ -223,11 +223,11 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     ResetEventTask_ov017_021baedc(*(void**)(resourcesBase + R(0x3524, (0x3000 + 0x734))), 0);
     func_ov017_021b2c4c(*(void**)(resourcesBase + R(0x3528, (0x3000 + 0x738))));
 
-    for (int modelLoadTaskIndex = 0; modelLoadTaskIndex < 0xc; modelLoadTaskIndex++) {
-        func_ov017_021b2f64((unsigned char*)(resourcesBase + R(0x352c, (0x3400 + 0x33c)) + modelLoadTaskIndex * 0x48));
+    for (int i = 0; i < 0xc; i++) {
+        func_ov017_021b2f64((unsigned char*)(resourcesBase + R(0x352c, (0x3400 + 0x33c)) + i * 0x48));
     }
-    for (int activeZoneTaskIndex = 0; activeZoneTaskIndex < 4; activeZoneTaskIndex++) {
-        func_ov017_021b46d8((Struct_ov017_0219dc90_3*)(resourcesBase + R(0x388c, (0x3800 + 0x29c)) + activeZoneTaskIndex * R(0x14, 0x18)));
+    for (int i = 0; i < 4; i++) {
+        func_ov017_021b46d8((Struct_ov017_0219dc90_3*)(resourcesBase + R(0x388c, (0x3800 + 0x29c)) + i * R(0x14, 0x18)));
     }
 
     func_ov017_021b57fc(*(void**)(resourcesBase + R(0x38dc, (0x3000 + 0xafc))));
@@ -315,8 +315,8 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     for (int var17 = 0; var17 < 3; var17++) {
         func_020dbc9c((Struct_020dbc5c*)(resourcesBase + R(0x39a8, (0x3800 + 0x3c8)) + var17 * 0x14));
     }
-    for (int vocationLevelTaskIndex = 0; vocationLevelTaskIndex < 4; vocationLevelTaskIndex++) {
-        ResetVocationLevelTask_020e3c34((VocationLevelTask_020e3b8c_2*)(resourcesBase + R(0x39e4, (0x3c00 + 4)) + vocationLevelTaskIndex * 0x28));
+    for (int i = 0; i < 4; i++) {
+        ResetVocationLevelTask_020e3c34((VocationLevelTask_020e3b8c_2*)(resourcesBase + R(0x39e4, (0x3c00 + 4)) + i * 0x28));
     }
 
     func_ov017_021be40c((Struct_ov017_021be40c*)(*(void**)(resourcesBase + R(0x3a84, (0x3000 + 0xca4)))));

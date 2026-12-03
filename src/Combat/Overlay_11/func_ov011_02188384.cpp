@@ -12,7 +12,7 @@ extern "C" void* GetCurrentMenu_ov017_021b2164(void);
 
 // USA: ClearCurrentMenuOutsideTouchAction_ov011_02188384
 extern "C" ARM int ClearCurrentMenuOutsideTouchAction_ov011_02188384(struct ScriptValue_ov011_02184c30* params, int numParams) {
-    int actionIndex = func_ov011_02184c30(&params[0]);
-    ClearMenuOutsideTouchAction_ov023_021f6eb8(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), actionIndex);
+    int index = func_ov011_02184c30(&params[0]);
+    ClearMenuOutsideTouchAction_ov023_021f6eb8(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), index);
     return 1;
 }

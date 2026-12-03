@@ -9,7 +9,7 @@ struct Struct_ov004_0216af24 {
     void* pText_20_;
     char unknown_24_[0x36 - 0x24];
     unsigned short stringListId_36_;
-    short stringIndex_38_;
+    short stringId_38_;
     char unknown_3a_[0x44 - 0x3a];
     unsigned char fontSize_44_0_ : 4;
 };
@@ -32,7 +32,7 @@ extern "C" ARM int GetMenuTextLabelWidth_ov004_0216af24(void* menu, int id) {
         Struct_ov004_0216af24* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, label->stringListId_36_);
         if (func_ov024_021f6f10(stringListObject) == 4) {
             struct StringList_02072a68_2* stringList = (struct StringList_02072a68_2*)GetMenuObjectStringList_ov023_021fa598(stringListObject);
-            text = FindStringInList_02072a68(stringList, label->stringIndex_38_);
+            text = FindStringInList_02072a68(stringList, label->stringId_38_);
         }
     }
     int width = 0;

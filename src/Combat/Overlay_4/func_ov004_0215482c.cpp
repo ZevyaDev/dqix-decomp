@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov004_02153978(void* arg0, short* arg1, short* arg2, short* arg3);
-extern "C" void SetMenuTextLabelStringIndex_ov023_021f645c(void* menu, int id, unsigned short stringIndex, int colorIndex);
+extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void* sortList);
@@ -53,10 +53,10 @@ extern "C" ARM int func_ov004_0215482c(void* arg0) {
         }
     }
 
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 0x34, var3, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
 
     Struct_ov004_0216fa7c var4 = data_ov004_0216fa7c;
-    SetMenuTextLabelStringIndex_ov023_021f645c(arg0, 0x35, var4.unknown_0_[gWardrobeCompletion_ov004_021707c0->unknown_7c_], 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var4.unknown_0_[gWardrobeCompletion_ov004_021707c0->unknown_7c_], 0xf);
 
     int var5 = (gWardrobeCompletion_ov004_021707c0->unknown_7c_ == 0) ? 1 : 0;
 

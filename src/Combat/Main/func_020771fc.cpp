@@ -163,13 +163,13 @@ extern "C" ARM void UpdateFieldMonsterWalkState_020771fc(Struct_020771fc_2* mons
     if (GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) != 0) {
         return;
     }
-    int var17 = ((Object3D*)monster)->GetField06();
+    int zoneId = ((Object3D*)monster)->GetField06();
     int monsterId = monster->monsterId_2_;
     int relativeIndex = monster->objectIndex_4_ - 0x70;
     Vector3i* position = &monster->position_44_;
     Vector3i* rotation = &monster->rotation_50_;
     int slotIndex = relativeIndex % 0xc;
     if (slotIndex >= 0 && slotIndex < 0xc) {
-        func_ov017_021c9400(var17, slotIndex, monsterId, *position, *rotation, -1);
+        func_ov017_021c9400(zoneId, slotIndex, monsterId, *position, *rotation, -1);
     }
 }

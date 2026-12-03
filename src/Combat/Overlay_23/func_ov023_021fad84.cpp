@@ -4,9 +4,9 @@ extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
-extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int engine, int count);
+extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int isSubScreen, int count);
 extern "C" void* func_ov023_021fa854(char* arg0, unsigned int arg1);
-extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int engine, unsigned int firstIndex, unsigned int count);
+extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
 
 struct Struct_ov023_021fad84 {
     char unknown_0_[4];

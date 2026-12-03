@@ -12,7 +12,7 @@ extern "C" void SaveScreenLayers_020db964(Struct_020db894* indicator);
 struct Struct_020db3f4_3;
 extern "C" void func_020db844(Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
 
-extern "C" void ClearScreenOAM_020db304(int indicator, int screen);
+extern "C" void ClearScreenOAM_020db304(int indicator, int isSubScreen);
 
 struct GlobalFlags_02038598_4;
 extern "C" GlobalFlags_02038598_4* func_020d6c00();
@@ -33,7 +33,7 @@ extern Type_0200f3a4_2 gSetScreenLayersProcs_020f28f4[];
 
 struct Struct_020db894_2 {
     char unknown_0_[0x3c];
-    unsigned char screen_3c_;
+    unsigned char isSubScreen_3c_;
     char unknown_3d_[0x51 - 0x3d];
     unsigned char isDisplayed_51_;
     unsigned char unknown_52_;
@@ -54,15 +54,15 @@ extern "C" ARM void HideLoadingIndicator_020db894(Struct_020db894_2* indicator) 
     SaveAndDisableVCounterInterrupt_020d8654();
     SaveScreenLayers_020db964((Struct_020db894*)indicator);
     if (indicator->isScreenBlanked_53_) {
-        func_020db844((Struct_020db3f4_3*)indicator, indicator->screen_3c_, indicator->brightness_6a_, 0);
+        func_020db844((Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, indicator->brightness_6a_, 0);
         gLoadToObjStandardPaletteProcs_020f28dc[6](indicator->savedMainScreenLayers_5c_);
         gLoadToObjStandardPaletteProcs_020f28dc[7](indicator->savedSubScreenLayers_60_);
     } else if (!indicator->isOBJLayerAlreadyShown_64_) {
-        int screenLayers = gReadScreenLayersProcs_020f28fc[indicator->screen_3c_]();
+        int screenLayers = gReadScreenLayersProcs_020f28fc[indicator->isSubScreen_3c_]();
         screenLayers &= ~0x10;
-        gSetScreenLayersProcs_020f28f4[indicator->screen_3c_](screenLayers);
+        gSetScreenLayersProcs_020f28f4[indicator->isSubScreen_3c_](screenLayers);
     }
-    ClearScreenOAM_020db304((int)indicator, indicator->screen_3c_);
+    ClearScreenOAM_020db304((int)indicator, indicator->isSubScreen_3c_);
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x8000);
     ResetLoadingIndicatorState_020db0c4((Struct_020dafd4*)indicator);
     ForceUpdateAndApplyBrightness_020db814(indicator);
