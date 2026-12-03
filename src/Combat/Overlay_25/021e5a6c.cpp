@@ -16,8 +16,8 @@ struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; }
 
 struct Struct_ov025_021e5a6c {
     char unknown_0_[8];
-    Struct_ov009_0218aa28 unknown_8_;
-    unsigned char unknown_14_;
+    Struct_ov009_0218aa28 target_8_;
+    unsigned char mode_14_;
 };
 
 struct BattleAction_ov000_0215440c;
@@ -27,53 +27,53 @@ extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(st
 struct Vector3i;
 extern "C" void* GetBattleScene_ov000_02160130(void);
 
-// USA: func_ov025_021e5a6c
-extern "C" ARM int func_ov025_021e5a6c(struct Struct_ov025_021e5a6c* arg0, struct BattleAction_ov000_0215440c* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_020100bc(var0);
-    unsigned char var2 = arg0->unknown_14_;
-    if (var2 == 0) {
-        if (var1 != 0) {
-            *(Vector3i*)((int*)((char*)var1 + 0x10)) = *(Vector3i const*)((int*)&arg0->unknown_8_);
+// USA: RunBACTSetCameraTargetCommand_ov025_021e5a6c
+extern "C" ARM int RunBACTSetCameraTargetCommand_ov025_021e5a6c(struct Struct_ov025_021e5a6c* command, struct BattleAction_ov000_0215440c* action) {
+    GameState* gameState = GameState::GetInstance();
+    void* camera = func_020100bc(gameState);
+    unsigned char mode = command->mode_14_;
+    if (mode == 0) {
+        if (camera != 0) {
+            *(Vector3i*)((int*)((char*)camera + 0x10)) = *(Vector3i const*)((int*)&command->target_8_);
         }
-    } else if (var2 == 2) {
-        int var3 = 1;
-        struct ActionTarget_ov000_021600f8* var4 = GetActionTarget_ov000_021600f8(arg1, 0);
-        if (var4 != 0) {
-            GameObject* var5 = var0->GetCombatantByIndex(*(short*)((char*)var4 + 0xe));
-            if (var5 != 0) {
-                var3 = var5->obj3D_.GetHeight();
+    } else if (mode == 2) {
+        int targetHeight = 1;
+        struct ActionTarget_ov000_021600f8* target = GetActionTarget_ov000_021600f8(action, 0);
+        if (target != 0) {
+            GameObject* combatant = gameState->GetCombatantByIndex(*(short*)((char*)target + 0xe));
+            if (combatant != 0) {
+                targetHeight = combatant->obj3D_.GetHeight();
             }
         }
-        float var6 = 1.0f;
-        if (var3 >= 9420) {
-            var6 = 1.0f + 0.6f * ((float)var3 / 4096.0f - 2.3f) / 1.7f;
-            if (var6 >= 1.6f) {
-                var6 = 1.6f;
+        float heightScale = 1.0f;
+        if (targetHeight >= 9420) {
+            heightScale = 1.0f + 0.6f * ((float)targetHeight / 4096.0f - 2.3f) / 1.7f;
+            if (heightScale >= 1.6f) {
+                heightScale = 1.6f;
             }
         }
-        float var7 = (float)arg0->unknown_8_.unknown_4_ / 4096.0f;
-        float var8 = (float)arg0->unknown_8_.unknown_8_ / 4096.0f;
-        var7 = var7 * var6;
-        var8 = var8 * var6;
-        arg0->unknown_8_.unknown_4_ = (int)(4096.0f * var7);
-        arg0->unknown_8_.unknown_8_ = (int)(4096.0f * var8);
-        if (var1 != 0) {
-            *(Vector3i*)((int*)((char*)var1 + 0x10)) = *(Vector3i const*)((int*)&arg0->unknown_8_);
+        float y = (float)command->target_8_.unknown_4_ / 4096.0f;
+        float z = (float)command->target_8_.unknown_8_ / 4096.0f;
+        y = y * heightScale;
+        z = z * heightScale;
+        command->target_8_.unknown_4_ = (int)(4096.0f * y);
+        command->target_8_.unknown_8_ = (int)(4096.0f * z);
+        if (camera != 0) {
+            *(Vector3i*)((int*)((char*)camera + 0x10)) = *(Vector3i const*)((int*)&command->target_8_);
         }
     } else {
-        if (var1 != 0) {
-            Struct_ov009_0218aa28 var9 = *(Struct_ov009_0218aa28*)((char*)var1 + 0x10);
-            Struct_ov009_0218aa28 var10 = arg0->unknown_8_;
-            var9.unknown_0_ = var9.unknown_0_ + var10.unknown_0_;
-            var9.unknown_4_ = var9.unknown_4_ + var10.unknown_4_;
-            var9.unknown_8_ = var9.unknown_8_ + var10.unknown_8_;
-            *(Vector3i*)((int*)((char*)var1 + 0x10)) = *(Vector3i const*)((int*)&var9);
+        if (camera != 0) {
+            Struct_ov009_0218aa28 cameraTarget = *(Struct_ov009_0218aa28*)((char*)camera + 0x10);
+            Struct_ov009_0218aa28 offset = command->target_8_;
+            cameraTarget.unknown_0_ = cameraTarget.unknown_0_ + offset.unknown_0_;
+            cameraTarget.unknown_4_ = cameraTarget.unknown_4_ + offset.unknown_4_;
+            cameraTarget.unknown_8_ = cameraTarget.unknown_8_ + offset.unknown_8_;
+            *(Vector3i*)((int*)((char*)camera + 0x10)) = *(Vector3i const*)((int*)&cameraTarget);
         }
     }
-    void* var11 = GetBattleScene_ov000_02160130();
-    if (var11 != 0) {
-        *(unsigned char*)((char*)var11 + Enum_ov025_021e5a6c_28629) = 1;
+    void* battleScene = GetBattleScene_ov000_02160130();
+    if (battleScene != 0) {
+        *(unsigned char*)((char*)battleScene + Enum_ov025_021e5a6c_28629) = 1;
     }
     return 1;
 }

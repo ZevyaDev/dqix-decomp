@@ -15,15 +15,15 @@ struct ActionTarget_ov000_021600f8 {
 
 struct Struct_ov025_021e6ff8 {
     char unknown_0_[8];
-    unsigned char unknown_8_;
+    unsigned char componentMask_8_;
     char unknown_9_[3];
-    fix32_t unknown_c_;
-    fix32_t unknown_10_;
-    fix32_t unknown_14_;
+    fix32_t yaw_c_;
+    fix32_t height_10_;
+    fix32_t distance_14_;
     int arg18;
-    int unknown_1c_;
+    int maxSpeed_1c_;
     int arg20;
-    unsigned char unknown_24_;
+    unsigned char mode_24_;
 };
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -31,67 +31,67 @@ extern "C" unsigned char func_ov025_021dcc64(void* arg0);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" void func_0202edf8(char* arg0, int arg1, int arg2, int arg3, int arg4);
 
-// USA: func_ov025_021e6ff8
-extern "C" ARM int func_ov025_021e6ff8(Struct_ov025_021e6ff8* arg0, BattleAction_ov000_0215440c* arg1) {
+// USA: RunBACTMoveCameraOrbitCommand_ov025_021e6ff8
+extern "C" ARM int RunBACTMoveCameraOrbitCommand_ov025_021e6ff8(Struct_ov025_021e6ff8* command, BattleAction_ov000_0215440c* action) {
 #if defined(jpn)
  enum { Enum_ov025_021e6ff8_28629=0x71c5 };
 #else
  enum { Enum_ov025_021e6ff8_28629=0x6fd5 };
 #endif
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_020100bc(var0);
-    void* var2 = GetBattleScene_ov000_02160130();
-    if (var2 != NULL) {
-        *((unsigned char*)var2 + Enum_ov025_021e6ff8_28629) = 1;
-        if (func_ov025_021dcc64(var2)) {
+    GameState* gameState = GameState::GetInstance();
+    void* camera = func_020100bc(gameState);
+    void* battleScene = GetBattleScene_ov000_02160130();
+    if (battleScene != NULL) {
+        *((unsigned char*)battleScene + Enum_ov025_021e6ff8_28629) = 1;
+        if (func_ov025_021dcc64(battleScene)) {
             return 1;
         }
     }
-    Vector3fix var3 = *(Vector3fix*)((char*)var1 + 0x70);
-    if (arg0->unknown_8_ & 1) {
-        if (fix32SignedAngleDistance(var3.x, arg0->unknown_c_) > 0) {
-            fix32_t var4 = arg0->unknown_c_;
-            while (var4 < var3.x) {
-                var4 += FIX_2PI;
+    Vector3fix orbit = *(Vector3fix*)((char*)camera + 0x70);
+    if (command->componentMask_8_ & 1) {
+        if (fix32SignedAngleDistance(orbit.x, command->yaw_c_) > 0) {
+            fix32_t raisedGoalYaw = command->yaw_c_;
+            while (raisedGoalYaw < orbit.x) {
+                raisedGoalYaw += FIX_2PI;
             }
-            var3.x = var4;
+            orbit.x = raisedGoalYaw;
         } else {
-            fix32_t var5 = arg0->unknown_c_;
-            while (var3.x < var5) {
-                var5 -= FIX_2PI;
+            fix32_t loweredGoalYaw = command->yaw_c_;
+            while (orbit.x < loweredGoalYaw) {
+                loweredGoalYaw -= FIX_2PI;
             }
-            var3.x = var5;
+            orbit.x = loweredGoalYaw;
         }
     }
-    if (arg0->unknown_8_ & 2) {
-        var3.y = arg0->unknown_10_;
+    if (command->componentMask_8_ & 2) {
+        orbit.y = command->height_10_;
     }
-    if (arg0->unknown_8_ & 4) {
-        var3.z = arg0->unknown_14_;
+    if (command->componentMask_8_ & 4) {
+        orbit.z = command->distance_14_;
     }
-    if (arg0->unknown_24_ == 2) {
-        int var6 = 1;
-        ActionTarget_ov000_021600f8* var7 = GetActionTarget_ov000_021600f8(arg1, 0);
-        if (var7 != NULL) {
-            GameObject* var8 = var0->GetCombatantByIndex(var7->unknown_e_);
-            if (var8 != NULL) {
-                var6 = var8->obj3D_.GetHeight();
+    if (command->mode_24_ == 2) {
+        int targetHeight = 1;
+        ActionTarget_ov000_021600f8* target = GetActionTarget_ov000_021600f8(action, 0);
+        if (target != NULL) {
+            GameObject* combatant = gameState->GetCombatantByIndex(target->unknown_e_);
+            if (combatant != NULL) {
+                targetHeight = combatant->obj3D_.GetHeight();
             }
         }
-        float var9 = 1.0f;
-        if (var6 >= 0x1800) {
-            var9 = 1.0f + 0.8f * ((float)var6 / 4096.0f - 1.5f) / 2.5f;
-            if (var9 >= 1.8f) {
-                var9 = 1.8f;
+        float heightScale = 1.0f;
+        if (targetHeight >= 0x1800) {
+            heightScale = 1.0f + 0.8f * ((float)targetHeight / 4096.0f - 1.5f) / 2.5f;
+            if (heightScale >= 1.8f) {
+                heightScale = 1.8f;
             }
         }
-        float var10 = (float)var3.y / 4096.0f;
-        float var11 = (float)var3.z / 4096.0f;
-        var10 = var10 * var9;
-        var11 = var11 * var9;
-        var3.y = (int)(4096.0f * var10);
-        var3.z = (int)(4096.0f * var11);
+        float height = (float)orbit.y / 4096.0f;
+        float distance = (float)orbit.z / 4096.0f;
+        height = height * heightScale;
+        distance = distance * heightScale;
+        orbit.y = (int)(4096.0f * height);
+        orbit.z = (int)(4096.0f * distance);
     }
-    func_0202edf8((char*)var1, (int)&var3, arg0->arg18, arg0->unknown_1c_, arg0->arg20);
+    func_0202edf8((char*)camera, (int)&orbit, command->arg18, command->maxSpeed_1c_, command->arg20);
     return 1;
 }
