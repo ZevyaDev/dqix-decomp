@@ -159,9 +159,9 @@ extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 
 int IsMainBrightnessTransitionActive(GameResources* resources);
 extern "C" void func_020de848(void* itemTable);
-extern "C" void func_020dea40(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
+extern "C" void LoadItemTableByCategory_020dea40(void* itemTable, void* allocator, void* fileData, int fileSize, int category);
 extern "C" int GetItemTableSlotCount_020deb08(ItemTable_020deb08* itemTable);
-extern "C" void func_020deb24(Struct_0205faf4_9* arg0, int arg1);
+extern "C" void GetItemTableEntry_020deb24(Struct_0205faf4_9* itemTable, int index);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
 extern "C" void func_ov023_021e4f64(void* arg0, SafeAllocator* arg1);
 extern "C" void func_ov023_021e4fd8(void* arg0);
@@ -249,11 +249,11 @@ extern "C" ARM void func_ov023_021e33b4(Struct_ov023_021e33b4* arg0)
             ((TextureArena*)(arg0->unknown_8_))->Restore();
             arg0->unknown_14_->Reset();
             func_020de848(arg0->unknown_a4_);
-            func_020dea40(arg0->unknown_a4_, arg0->unknown_14_, var4, var5, 0xb);
+            LoadItemTableByCategory_020dea40(arg0->unknown_a4_, arg0->unknown_14_, var4, var5, 0xb);
             arg0->unknown_be_ = GetItemTableSlotCount_020deb08((ItemTable_020deb08*)arg0->unknown_a4_);
             arg0->unknown_bc_ = arg0->unknown_be_ + 0x31;
             for (int var6 = 0; var6 < arg0->unknown_bc_; var6++)
-                func_020deb24((Struct_0205faf4_9*)arg0->unknown_a4_, (short)var6);
+                GetItemTableEntry_020deb24((Struct_0205faf4_9*)arg0->unknown_a4_, (short)var6);
             arg0->unknown_14_->Reset();
 
             if (arg0->unknown_4e5_ == 3)

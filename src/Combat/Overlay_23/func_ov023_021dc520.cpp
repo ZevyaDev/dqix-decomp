@@ -25,7 +25,7 @@
 #endif
 
 struct Struct_ov023_021dc520_2 { int unknown_0_; unsigned int unknown_4_0_:27; unsigned int unknown_7_3_:1; unsigned int unknown_7_4_:1; unsigned int unknown_7_5_:3; };
-struct Struct_020dee58 { Struct_ov023_021dc520_2* unknown_0_; int unknown_4_; unsigned int unknown_8_0_:4; unsigned int unknown_8_4_:5; unsigned int unknown_9_1_:3; unsigned int unknown_9_4_:20; };
+struct Struct_020dee58 { Struct_ov023_021dc520_2* unknown_0_; int unknown_4_; unsigned int category_8_0_:4; unsigned int subcategory_8_4_:5; unsigned int unknown_9_1_:3; unsigned int unknown_9_4_:20; };
 struct Struct_02075db0 { char unknown_0_[0x14]; void* unknown_14_; char unknown_18_[0xc]; int** unknown_24_; char unknown_28_[0x34]; unsigned short unknown_5c_; char unknown_5e_[2]; int unknown_60_, unknown_64_; };
 struct Struct_ov023_021dc520_3 { char unknown_0_[0x2a0]; char unknown_2a0_[1]; };
 struct Struct_ov023_021ffa0c { short unknown_0_; short unknown_2_; short unknown_4_, unknown_6_; };
@@ -53,11 +53,11 @@ extern unsigned char data_ov023_021fd565[2][2];
 extern "C" void* func_0203bd08();
 extern "C" Struct_ov023_021dc520_3* func_0203be40(void*);
 extern "C" Struct_ov023_021dc520_3* func_0203be4c(void*);
-extern "C" short func_020dee58(Struct_020dee58*);
+extern "C" short GetItemIconIndex_020dee58(Struct_020dee58*);
 extern "C" int func_02075db0(Struct_02075db0*, int, int);
 inline int inline_ov023_021dc520(int arg0) { return arg0 * 2; }
 inline int inline_ov023_021dc520_2(Struct_020dee58* arg0) {
-    return arg0->unknown_8_0_ <= 7;
+    return arg0->category_8_0_ <= 7;
 }
 
 // USA: func_ov023_021dc520
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov023_021dc520(Struct_ov023_021dc520* arg0) {
             ++var12;
         }
     }
-    int var22 = func_020dee58(arg0->unknown_4c_);
+    int var22 = GetItemIconIndex_020dee58(arg0->unknown_4c_);
     var0 = &arg0->unknown_180_[var22 + 1];
     var0->position_14_[0] = REGION(0x18000,0x10000);
     var0->position_14_[1] = 0x8000;

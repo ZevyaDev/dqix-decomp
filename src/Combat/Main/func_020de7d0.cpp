@@ -5,23 +5,23 @@ struct Struct_020de7d0 {
 };
 
 struct Struct_020de714 {
-    unsigned short unknown_0_;
+    unsigned short count_0_;
     unsigned char unknown_2_[10];
-    struct Struct_020de7d0* unknown_c_;
+    struct Struct_020de7d0* pEntries_c_;
 };
 
 typedef void (*Type_020de714)(struct Struct_020de714*, struct Struct_020de7d0*);
 
-// USA: func_020de7d0
-extern "C" ARM int func_020de7d0(struct Struct_020de714* arg0, Type_020de714 arg1) {
-    int var0;
-    struct Struct_020de7d0* var1;
-    int var2;
+// USA: ForEachItemFileEntry_020de7d0
+extern "C" ARM int ForEachItemFileEntry_020de7d0(struct Struct_020de714* fileTable, Type_020de714 callback) {
+    int count;
+    struct Struct_020de7d0* entry;
+    int i;
 
-    var1 = arg0->unknown_c_;
-    if (var1 == NULL || (var0 = arg0->unknown_0_) == 0 || arg1 == NULL) return 0;
-    for (var2 = 0; var2 < var0; var2++, var1++) {
-        arg1(arg0, var1);
+    entry = fileTable->pEntries_c_;
+    if (entry == NULL || (count = fileTable->count_0_) == 0 || callback == NULL) return 0;
+    for (i = 0; i < count; i++, entry++) {
+        callback(fileTable, entry);
     }
     return 1;
 }

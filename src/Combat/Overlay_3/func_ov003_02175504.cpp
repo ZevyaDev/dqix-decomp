@@ -15,7 +15,7 @@ extern "C" unsigned char *FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2 *,
 extern "C" bool IsTextWindowReady_0204c7cc(unsigned char *);
 extern "C" Struct_020dee58 *FindItemData_020dedd0(ItemTable_0201099c_10 *, int);
 extern "C" void GetMenuLayoutTextPosition_020809c4(void *, int, int, short *, short *);
-extern "C" int func_020dee58(Struct_020dee58 *);
+extern "C" int GetItemIconIndex_020dee58(Struct_020dee58 *);
 extern "C" void func_ov003_0217585c(void *, int, int, int, unsigned char);
 extern "C" bool IsTextWindowOpen_0204c7e0(unsigned char *);
 
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
             if (var6) {
                 short var7, var8;
                 GetMenuLayoutTextPosition_020809c4(var0, 3, var3, &var7, &var8);
-                int var9 = func_020dee58(var6);
+                int var9 = GetItemIconIndex_020dee58(var6);
                 func_ov003_0217585c(arg0, var7, var8 - 1, (var9 + 6) & 0xff, var1);
             }
             var1++;
