@@ -528,9 +528,9 @@ extern "C" void func_0206cba0(struct Struct_0206b224* arg0);
 extern "C" void func_020665bc(char*, int, const char*, const char*);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" int func_02065758(Struct_02065758* arg0, int arg1);
-extern "C" void func_0202f380(void* arg0, int arg1);
+extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
 extern "C" int func_0205ce28(Struct_0205ce28_2* arg0);
-extern "C" void func_0202f6a4(Struct_0202f6a4* arg0);
+extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4* frame);
 extern "C" void func_0206b61c(struct Struct_02065990* arg0);
 extern "C" int func_020657c8(struct Struct_020657c8_2* arg0, int arg1);
 extern "C" void func_020658ac(unsigned char* arg0, unsigned int arg1);
@@ -569,7 +569,7 @@ extern "C" void func_020417b0(void* arg0, int arg1, void* arg2, int arg3);
 extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
 extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y);
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3* frame, int x, int y);
-extern "C" void func_0202f404(void* arg0, int arg1, int arg2);
+extern "C" void DrawWindowFrame_0202f404(void* frame, int isBorderDrawn, int arg2);
 extern "C" void func_020681b4(struct Struct_020681b4* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_02044530(char* arg0, int arg1);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
@@ -963,9 +963,9 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
     if (func_02065758((Struct_02065758*)var0, var9) != 0) return;
 
     if (arg0->unknown_19b1_ != 0) {
-        func_0202f380(var0 + 0x1804, var9);
+        UpdateWindowFrame_0202f380(var0 + 0x1804, var9);
         if (func_0205ce28((Struct_0205ce28_2*)(var0 + 0x1804)) != 0) {
-            func_0202f6a4((Struct_0202f6a4*)(var0 + 0x1804));
+            OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(var0 + 0x1804));
         }
         unsigned char* var10 = *(unsigned char**)(var0 + 0x1c44);
         int var11;
@@ -1452,7 +1452,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
         if (arg1) SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, var6, var7);
         else {
             SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, (short)(var6 + var4), (short)(var7 + var5));
-            func_0202f404(var0, 1, 0);
+            DrawWindowFrame_0202f404(var0, 1, 0);
         }
         short var8 = 8 - ((var1 * 10) & 7);
         var6 += (var8 + 18) >> 1;
@@ -1501,8 +1501,8 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
     if ((arg0->unknown_868_ && arg0->unknown_17e1_) || arg0->unknown_17fc_) {
         if (arg0->unknown_17fc_) {
             if (func_0205ce28((Struct_0205ce28_2*)arg0->unknown_1804_)) {
-                func_0202f6a4((Struct_0202f6a4*)arg0->unknown_1804_);
-                func_0202f380(arg0->unknown_1804_, 1);
+                OpenWindowFrame_0202f6a4((Struct_0202f6a4*)arg0->unknown_1804_);
+                UpdateWindowFrame_0202f380(arg0->unknown_1804_, 1);
             }
         }
 
@@ -1518,7 +1518,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
             if (arg0->unknown_4_) {
                 DrawCanvasFrame_020e2110(arg0->unknown_4_);
             } else {
-                func_0202f404(arg0->unknown_1804_, 1, 1);
+                DrawWindowFrame_0202f404(arg0->unknown_1804_, 1, 1);
             }
         }
 

@@ -12,7 +12,7 @@ extern "C" void func_0205c73c(struct Struct_0205c73c* arg0);
 struct Struct_0205c53c;
 extern "C" void func_0205c564(struct Struct_0205c53c* arg0);
 struct Struct_02042c68;
-extern "C" void func_02042fcc(struct Struct_02042c68* arg0);
+extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68* frameRect);
 extern "C" int GetMessageWindow_020421a0(void);
 #if defined(jpn)
 extern "C" void func_020471d0(void* arg0, int arg1, void* arg2, int arg3);
@@ -27,7 +27,7 @@ extern "C" ARM void func_0205c840(char* arg0) {
 
     func_0205c73c((struct Struct_0205c73c*)(arg0 + 0x4));
     func_0205c564((struct Struct_0205c53c*)(arg0 + 0x1c));
-    func_02042fcc((struct Struct_02042c68*)(arg0 + 0xb4));
+    InitFrameRect_02042fcc((struct Struct_02042c68*)(arg0 + 0xb4));
 
     *(int*)(arg0 + 0xd0) = 0;
 

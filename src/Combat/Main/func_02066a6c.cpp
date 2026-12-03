@@ -19,7 +19,7 @@ extern "C" void func_0206b804(char*, int*, int*);
 extern "C" void GetWindowFramePosition_02066cc0(Struct_02066a6c_2*, short*, short*);
 struct Struct_02042b98_3;
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
-extern "C" void func_0202f404(void*, int, int);
+extern "C" void DrawWindowFrame_0202f404(void*, int, int);
 extern "C" void func_020681b4(Struct_02066a6c_8*, int, int, short);
 extern "C" void func_020417b0(Struct_02066a6c_8*, int, int, int);
 extern "C" void func_02066934(Struct_02066a6c_5*, void*, Struct_02066a6c_8*, int, int, int);
@@ -51,7 +51,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
         if (arg1) SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, var6, var7);
         else {
             SetWindowFramePosition_02042c24((Struct_02042b98_3*)var0, (short)(var6 + var4), (short)(var7 + var5));
-            func_0202f404(var0, 1, 0);
+            DrawWindowFrame_0202f404(var0, 1, 0);
         }
         short var8 = 8 - ((var1 * 10) & 7);
         var6 += (var8 + 18) >> 1;
@@ -98,7 +98,7 @@ struct Struct_02066a6c_7 {
 extern "C" void func_0206b804(char*, int*, int*);
 extern "C" void GetWindowFramePosition_02066cc0(Struct_02066a6c_2*, short*, short*);
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
-extern "C" void func_0202f404(void*, int, int);
+extern "C" void DrawWindowFrame_0202f404(void*, int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 extern "C" void func_02066ce0(Struct_02066a6c_4*, int, int, short);
 extern "C" void func_020417b0(Struct_02066a6c_4*, int, int, int);
@@ -134,7 +134,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
         if (arg1) SetWindowFramePosition_02042c24(var11, var19, var20);
         else {
             SetWindowFramePosition_02042c24(var11, (short)(var19 + var17), (short)(var20 + var18));
-            func_0202f404(var11, 1, 0);
+            DrawWindowFrame_0202f404(var11, 1, 0);
         }
         short var21 = 8 - (arg0->unknown_1944_ & 7);
         var19 += (var21 + 18) >> 1;
