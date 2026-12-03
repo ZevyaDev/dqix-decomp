@@ -5,48 +5,48 @@ struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 
 struct Struct_0209ad40;
 struct Struct_0209ad40_2;
-extern "C" void func_0209b988(struct Struct_0209ad40_2 *arg0, int arg1, int arg2,
-                       struct Struct_0209ad40 *arg3);
+extern "C" void SetBattleEncounterFieldMonster_0209b988(struct Struct_0209ad40_2 *groups, int groupIndex, int entryIndex,
+                       struct Struct_0209ad40 *entry);
 
 struct Struct_0209ad40_3;
 extern "C" struct Struct_0209ad40_3* GetBattleEncounterGroupByIndex_0209b9c0(struct Struct_0209ad40_3* groups, int index);
 
 struct Struct_0209ad40_4 {
-    unsigned int unknown_0_;
+    unsigned int monsterIdCountsAndKindWeights_0_;
     struct {
         unsigned short unknown_0_0_ : 8;
         unsigned short unknown_1_0_ : 8;
-    } unknown_4_;
+    } eventBattleIdAndChance_4_;
 };
 
 extern void* data_02109bac;
 
-// USA: func_0209ad40
-extern "C" ARM int func_0209ad40(struct Struct_0201c1c8* arg0) {
-    char* var0 = (char*)data_02109bac;
-    if (*(int*)(var0 + 0x8) == 0) return 1;
+// USA: RunAddBattleEncounterFieldMonsterCommand_0209ad40
+extern "C" ARM int RunAddBattleEncounterFieldMonsterCommand_0209ad40(struct Struct_0201c1c8* params) {
+    char* context = (char*)data_02109bac;
+    if (*(int*)(context + 0x8) == 0) return 1;
 
-    char* var1 = *(char**)(var0 + 0x0);
-    int var2 = *(int*)(var1 + 0x1c8);
-    int var3 = *(int*)(var1 + 0x1cc);
+    char* battleEncounterGroups = *(char**)(context + 0x0);
+    int groupIndex = *(int*)(battleEncounterGroups + 0x1c8);
+    int entryIndex = *(int*)(battleEncounterGroups + 0x1cc);
 
-    struct Struct_0209ad40_4 var4;
-    var4.unknown_0_ = (unsigned int)((Script::Parameter*)arg0)->ToInt();
-    int var5 = ((Script::Parameter*)&arg0[1])->ToInt();
+    struct Struct_0209ad40_4 entry;
+    entry.monsterIdCountsAndKindWeights_0_ = (unsigned int)((Script::Parameter*)params)->ToInt();
+    int eventBattleIdAndChance = ((Script::Parameter*)&params[1])->ToInt();
 
-    var4.unknown_4_.unknown_0_0_ = (unsigned char)var5;
-    var4.unknown_4_.unknown_1_0_ = (unsigned char)(var5 >> 8);
+    entry.eventBattleIdAndChance_4_.unknown_0_0_ = (unsigned char)eventBattleIdAndChance;
+    entry.eventBattleIdAndChance_4_.unknown_1_0_ = (unsigned char)(eventBattleIdAndChance >> 8);
 
-    var1 = *(char**)((char*)data_02109bac + 0x0);
-    func_0209b988((struct Struct_0209ad40_2*)var1, var2, var3, (struct Struct_0209ad40*)&var4);
+    battleEncounterGroups = *(char**)((char*)data_02109bac + 0x0);
+    SetBattleEncounterFieldMonster_0209b988((struct Struct_0209ad40_2*)battleEncounterGroups, groupIndex, entryIndex, (struct Struct_0209ad40*)&entry);
 
-    *(int*)(*(char**)((char*)data_02109bac + 0x0) + 0x1cc) = var3 + 1;
+    *(int*)(*(char**)((char*)data_02109bac + 0x0) + 0x1cc) = entryIndex + 1;
 
-    var1 = *(char**)((char*)data_02109bac + 0x0);
-    struct Struct_0209ad40_3* var6 = GetBattleEncounterGroupByIndex_0209b9c0((struct Struct_0209ad40_3*)var1, var2);
-    if (var6 != 0) {
-        unsigned char* var7 = (unsigned char*)var6 + 2;
-        *var7 = *var7 + 1;
+    battleEncounterGroups = *(char**)((char*)data_02109bac + 0x0);
+    struct Struct_0209ad40_3* group = GetBattleEncounterGroupByIndex_0209b9c0((struct Struct_0209ad40_3*)battleEncounterGroups, groupIndex);
+    if (group != 0) {
+        unsigned char* fieldMonsterCount = (unsigned char*)group + 2;
+        *fieldMonsterCount = *fieldMonsterCount + 1;
     }
     return 1;
 }
