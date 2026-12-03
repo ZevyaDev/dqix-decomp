@@ -126,7 +126,7 @@ extern "C" void AddEquipmentToBag_0207c378(void* bag, short itemId, int count, u
 extern "C" void func_020a818c(void* arg0, void* arg1);
 extern "C" void func_020a8304(void* arg0);
 extern "C" void func_ov002_021536e0(void* arg0);
-extern "C" int func_ov002_021536ec(void* arg0, void* arg1, int arg2);
+extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
@@ -391,7 +391,7 @@ extern "C" ARM void func_ov002_02157d40(struct Struct_ov002_02157634_2* arg0) {
                     }
                     func_ov002_021536e0(&var0.unknown_14_);
                     var0.unknown_14_ = var1;
-                    var16 = func_ov002_021536ec(&var0.unknown_14_, &var0.unknown_c8_, 0);
+                    var16 = ApplyFieldActionEffects_ov002_021536ec(&var0.unknown_14_, &var0.unknown_c8_, 0);
                 }
                 int var20 = 0;
                 struct Struct_ov002_02157634_3* var21 = var0.unknown_c8_.unknown_8_;
@@ -707,7 +707,7 @@ extern "C" ARM void func_ov002_02157d40(struct Struct_ov002_02157634_2* arg0) {
                 var0.unknown_64_.unknown_4_[0] = arg0->unknown_1c21_;
                 func_ov002_021536e0(&var0.unknown_4_);
                 var0.unknown_4_ = var1;
-                var55 = func_ov002_021536ec(&var0.unknown_4_, &var0.unknown_64_, var55);
+                var55 = ApplyFieldActionEffects_ov002_021536ec(&var0.unknown_4_, &var0.unknown_64_, var55);
             }
             if (arg0->unknown_1c26_ == 0xa2) {
                 arg0->unknown_1c28_ = 0x754c;
@@ -770,7 +770,7 @@ extern "C" ARM void func_ov002_02157d40(struct Struct_ov002_02157634_2* arg0) {
             func_ov016_0218b5c0(0, -1);
             func_ov002_021536e0(&var0.unknown_0_);
             var0.unknown_0_ = var1;
-            var57 = func_ov002_021536ec(&var0.unknown_0_, &var0.unknown_28_, 0);
+            var57 = ApplyFieldActionEffects_ov002_021536ec(&var0.unknown_0_, &var0.unknown_28_, 0);
         }
         int var59 = 0;
         struct Struct_ov002_02157634_3* var60 = var0.unknown_28_.unknown_8_;

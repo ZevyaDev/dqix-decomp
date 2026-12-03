@@ -1,5 +1,5 @@
 func_ov002_021536e0 kind:function(arm,size=0xc) addr:0x021536e0
-func_ov002_021536ec kind:function(arm,size=0x1f8) addr:0x021536ec
+ApplyFieldActionEffects_ov002_021536ec kind:function(arm,size=0x1f8) addr:0x021536ec
 func_ov002_021538e4 kind:function(arm,size=0x2fc) addr:0x021538e4
 func_ov002_02153be0 kind:function(arm,size=0xec) addr:0x02153be0
 func_ov002_02153ccc kind:function(arm,size=0x1c4) addr:0x02153ccc
@@ -14,7 +14,7 @@ func_ov002_021548b8 kind:function(arm,size=0xc) addr:0x021548b8
 RestorePartyMemberHP_ov002_021548c4 kind:function(arm,size=0x80) addr:0x021548c4
 func_ov002_02154944 kind:function(arm,size=0x84) addr:0x02154944
 func_ov002_021549c8 kind:function(arm,size=0x6c) addr:0x021549c8
-func_ov002_02154a34 kind:function(arm,size=0x38) addr:0x02154a34
+HasPartyMemberHP_ov002_02154a34 kind:function(arm,size=0x38) addr:0x02154a34
 func_ov002_02154a6c kind:function(arm,size=0x128) addr:0x02154a6c
 func_ov002_02154b94 kind:function(arm,size=0x38) addr:0x02154b94
 DrawSpriteSetMetatileAt_ov002_02154bcc kind:function(arm,size=0x64) addr:0x02154bcc

@@ -10,7 +10,7 @@ struct Party_02048150;
 extern "C" int *func_0202ae18(void);
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
-extern "C" int func_ov002_02154a34(void *arg0, int arg1);
+extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
 extern "C" int func_ov002_02154b94(void *arg0, int arg1);
 extern "C" void *FindActionDamageData_02079ee0(void *actionTables, int damageId);
 
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov002_02153ccc(void **arg0, Struct_ov002_02153ccc_2 *arg
             var6->unknown_0_ = 2;
             continue;
         }
-        if (!func_ov002_02154a34(arg0, var7)) continue;
+        if (!HasPartyMemberHP_ov002_02154a34(arg0, var7)) continue;
         if (arg1->unknown_0_ == 0x21) {
             var8 = 999;
         } else {

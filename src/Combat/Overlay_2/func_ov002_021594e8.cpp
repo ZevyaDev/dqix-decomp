@@ -24,7 +24,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" void func_ov002_02157ce0(char *arg0);
 extern "C" void func_ov002_021536e0(void *arg0);
-extern "C" int func_ov002_021536ec(void *arg0, void *arg1, int arg2);
+extern "C" int ApplyFieldActionEffects_ov002_021536ec(void *actionContext, void *request, int arg2);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(signed char memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" int gSoundEffectManager_02108760;
@@ -103,7 +103,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                     }
                     func_ov002_021536e0(&partyActionContext);
                     partyActionContext = actionTables;
-                    castResult = func_ov002_021536ec(&partyActionContext, &partyRequest, 0);
+                    castResult = ApplyFieldActionEffects_ov002_021536ec(&partyActionContext, &partyRequest, 0);
                 }
             }
         } else {
@@ -118,7 +118,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                 targetRequest.unknown_4_[0] = targetIndex;
                 func_ov002_021536e0(&targetActionContext);
                 targetActionContext = actionTables;
-                castResult  = func_ov002_021536ec(&targetActionContext, &targetRequest, castResult);
+                castResult  = ApplyFieldActionEffects_ov002_021536ec(&targetActionContext, &targetRequest, castResult);
             }
         }
         if (castResult != 0) {
