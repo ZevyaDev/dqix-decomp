@@ -7,7 +7,6 @@
 #include <globaldefs.h>
 #include "Resource/StringList.h"
 
-
 struct MenuCursor_0205ba68;
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 

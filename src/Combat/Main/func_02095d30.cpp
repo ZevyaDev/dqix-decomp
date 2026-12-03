@@ -5,7 +5,6 @@
 #define func_0205ec34 func_0205ff20
 #endif
 
-
 extern "C" void* func_0205ec34();
 struct GameState;
 extern "C" void* GetParty_02010828(GameState*);

@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "Graphics/OBJSpriteSet.h"
 
-
 struct Struct_ov013_02187784 {
     char unknown_0_[0x14];
     int positionX_14_;

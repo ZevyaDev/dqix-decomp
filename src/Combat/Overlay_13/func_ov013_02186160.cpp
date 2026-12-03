@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-
 struct Struct_ov013_021846a0_2 {
 #if defined(jpn)
     char unknown_0_[0x34];

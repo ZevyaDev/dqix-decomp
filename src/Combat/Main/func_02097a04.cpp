@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-
 struct Struct_020534ac;
 
 struct Struct_02013fb4;

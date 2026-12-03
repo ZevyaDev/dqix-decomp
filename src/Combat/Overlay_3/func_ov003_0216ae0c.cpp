@@ -17,7 +17,6 @@ enum { Enum_ov003_0216ae0c_4816 = 0x12d0 };
 enum { Enum_ov003_0216ae0c_4812 = 0x12cc };
 #endif
 
-
 struct TextWindowManager_0205cfd4;
 extern "C" ARM void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 struct BGLayer_02020cb8;

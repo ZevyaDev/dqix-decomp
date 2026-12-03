@@ -17,7 +17,6 @@
 
 struct BGLayer_0204af14;
 
-
 struct BGLayer_02020cb8_2;
 
 struct BGControlSave_02074bd0;

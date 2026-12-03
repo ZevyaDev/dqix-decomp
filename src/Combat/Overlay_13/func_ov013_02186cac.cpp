@@ -17,7 +17,6 @@ struct SpriteAnimationList_0205a254;
 
 struct SpriteAnimationList_0205a330;
 
-
 struct Struct_ov013_02186cac {
     char unknown_0_[0x3c];
     void* pSpriteList_3c_;

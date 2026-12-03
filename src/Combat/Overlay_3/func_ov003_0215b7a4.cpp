@@ -1,7 +1,5 @@
 #include <globaldefs.h>
 
-
-
 extern "C" void SetupChurchMenuCursors_ov003_0215b3bc(void* church);
 extern "C" int IsChurchMenuConfirmPressed_ov003_0215b328(void* church);
 extern "C" void func_ov003_0215c01c(void* arg0, int arg1, int arg2, int arg3);

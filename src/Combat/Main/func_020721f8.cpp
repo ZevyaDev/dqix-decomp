@@ -11,7 +11,6 @@ struct Struct_02071ffc_3 {
     struct Struct_020721f8* pFirstRecipe_0_;
 };
 
-
 // USA: SortAlchemyRecipeListByName_020721f8
 extern "C" ARM void SortAlchemyRecipeListByName_020721f8(struct Struct_02071ffc_3* recipeList) {
     struct Struct_020721f8* recipe;

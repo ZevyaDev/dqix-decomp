@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-
 struct Struct_02000c9c_80 { unsigned int unknown_0_[4]; };
 
 struct Struct_ov025_021eedb0 {

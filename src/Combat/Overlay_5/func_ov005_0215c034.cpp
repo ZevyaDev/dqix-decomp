@@ -4,7 +4,6 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-
 extern "C" void func_ov005_02158e04(void *arg0, unsigned int arg1);
 
 // USA: UpdateEquipMenuItemCommandMode_ov005_0215c034

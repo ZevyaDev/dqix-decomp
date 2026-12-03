@@ -1,4 +1,3 @@
-
 #include <globaldefs.h>
 
 #include "Filesystem/BackgroundLoader.h"
