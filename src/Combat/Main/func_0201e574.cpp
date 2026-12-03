@@ -2,20 +2,20 @@
 #include "World/ZoneFeatures.h"
 #include "std_library_functions.h"
 
-// USA: func_0201e574
-ARM void Struct_020134e0::func_0201e574(const Struct_0201cb60_3& arg0) {
-    Struct_0201cb60_3* var0;
+// USA: AppendZoneExit_0201e574
+ARM void Struct_020134e0::AppendZoneExit_0201e574(const Struct_0201cb60_3& zoneExit) {
+    Struct_0201cb60_3* slot;
     if (exitCount_1c_ >= exitCapacity_20_) return;
-    var0 = &pExits_18_[exitCount_1c_];
-    var0->unknown_0_ = arg0.unknown_0_;
-    COPY_ARRAY(var0->unknown_4_, arg0.unknown_4_);
-    var0->unknown_1c_ = arg0.unknown_1c_;
-    COPY_ARRAY(var0->unknown_20_, arg0.unknown_20_);
-    var0->unknown_50_ = arg0.unknown_50_;
-    var0->unknown_52_ = arg0.unknown_52_;
-    var0->unknown_54_ = arg0.unknown_54_;
-    COPY_ARRAY(var0->unknown_58_, arg0.unknown_58_);
-    COPY_ARRAY(var0->unknown_64_, arg0.unknown_64_);
-    var0->unknown_6c_ = arg0.unknown_6c_;
+    slot = &pExits_18_[exitCount_1c_];
+    slot->unknown_0_ = zoneExit.unknown_0_;
+    COPY_ARRAY(slot->corners_4_, zoneExit.corners_4_);
+    slot->destinationZoneId_1c_ = zoneExit.destinationZoneId_1c_;
+    COPY_ARRAY(slot->unknown_20_, zoneExit.unknown_20_);
+    slot->arrivalFacing_50_ = zoneExit.arrivalFacing_50_;
+    slot->angle_52_ = zoneExit.angle_52_;
+    slot->maxDistanceSq_54_ = zoneExit.maxDistanceSq_54_;
+    COPY_ARRAY(slot->center_58_, zoneExit.center_58_);
+    COPY_ARRAY(slot->unknown_64_, zoneExit.unknown_64_);
+    slot->unknown_6c_ = zoneExit.unknown_6c_;
     exitCount_1c_++;
 }

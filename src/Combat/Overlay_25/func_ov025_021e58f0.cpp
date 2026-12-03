@@ -62,7 +62,7 @@ extern "C" ARM int func_ov025_021e58f0(Struct_ov025_021e58f0_3* arg0) {
             if (var5 == 0) {
                 return 1;
             }
-            var3 = var5->unknown_0_;
+            var3 = var5->zoneId_0_;
         }
         var1->SwitchZone(var3, 0);
         data_ov025_021ef988.unknown_20_ = 1;

@@ -8,37 +8,37 @@
 #define func_02011584 func_020112f4
 #endif
 
-// USA: func_0201cb60
-extern "C" ARM bool func_0201cb60(Script::Parameter *arg0, int arg1, Struct_020134e0::Struct_0201cb60_3 &arg2) {
-    Script::Parameter *var0 = arg0;
-    MapList_0201cb60_2 *var1       = static_cast<MapList_0201cb60_2 *>(func_02011584(GameState::GetInstance()));
+// USA: ReadZoneExitParams_0201cb60
+extern "C" ARM bool ReadZoneExitParams_0201cb60(Script::Parameter *params, int numParams, Struct_020134e0::Struct_0201cb60_3 &zoneExit) {
+    Script::Parameter *paramsStart = params;
+    MapList_0201cb60_2 *mapList       = static_cast<MapList_0201cb60_2 *>(func_02011584(GameState::GetInstance()));
 
-    arg2.unknown_0_ = (arg0++)->ToInt();
-    if (var0[1].type == 0) {
-        MapListEntry_0201cb60 *var2 = FindMapListEntryByShortName_0209998c(var1, (arg0++)->ToString());
-        if (var2 == NULL) return false;
-        arg2.unknown_1c_ = var2->unknown_0_;
+    zoneExit.unknown_0_ = (params++)->ToInt();
+    if (paramsStart[1].type == 0) {
+        MapListEntry_0201cb60 *entry = FindMapListEntryByShortName_0209998c(mapList, (params++)->ToString());
+        if (entry == NULL) return false;
+        zoneExit.destinationZoneId_1c_ = entry->zoneId_0_;
     } else {
-        arg2.unknown_1c_ = (arg0++)->ToInt();
+        zoneExit.destinationZoneId_1c_ = (params++)->ToInt();
     }
-    arg2.unknown_64_[0] = (arg0++)->ToInt();
-    arg2.unknown_64_[1] = (arg0++)->ToInt();
+    zoneExit.unknown_64_[0] = (params++)->ToInt();
+    zoneExit.unknown_64_[1] = (params++)->ToInt();
 
     Vector3fix var3;
-    arg0           = arg0->ToVec3fix(&var3);
-    arg2.unknown_20_[0] = var3;
-    arg2.unknown_50_    = 4096.0f * (arg0++)->ToFloat();
+    params           = params->ToVec3fix(&var3);
+    zoneExit.unknown_20_[0] = var3;
+    zoneExit.arrivalFacing_50_    = 4096.0f * (params++)->ToFloat();
 
-    if (arg1 - (arg0 - var0) > 0) {
-        arg2.unknown_6c_ = (arg0++)->ToInt();
+    if (numParams - (params - paramsStart) > 0) {
+        zoneExit.unknown_6c_ = (params++)->ToInt();
     }
-    if (arg1 - (arg0 - var0) > 0) {
-        arg0           = arg0->ToVec3fix(&var3);
-        arg2.unknown_20_[1] = var3;
-        arg0           = arg0->ToVec3fix(&var3);
-        arg2.unknown_20_[2] = var3;
-        arg0           = arg0->ToVec3fix(&var3);
-        arg2.unknown_20_[3] = var3;
+    if (numParams - (params - paramsStart) > 0) {
+        params           = params->ToVec3fix(&var3);
+        zoneExit.unknown_20_[1] = var3;
+        params           = params->ToVec3fix(&var3);
+        zoneExit.unknown_20_[2] = var3;
+        params           = params->ToVec3fix(&var3);
+        zoneExit.unknown_20_[3] = var3;
     }
     return true;
 }
@@ -46,7 +46,7 @@ extern "C" ARM bool func_0201cb60(Script::Parameter *arg0, int arg1, Struct_0201
 // USA: func_0201ccc8
 extern "C" ARM int func_0201ccc8(Script::Parameter *arg0, int arg1) {
     Struct_020134e0::Struct_0201cb60_3 var0;
-    var0.func_0201ce10();
+    var0.InitZoneExit_0201ce10();
     Script::Parameter *var1 = arg0;
     fix32_t var2      = (int) (4096.0f * (var1++)->ToFloat());
     fix32_t var3      = (int) (4096.0f * (var1++)->ToFloat());
@@ -62,17 +62,17 @@ extern "C" ARM int func_0201ccc8(Script::Parameter *arg0, int arg1) {
     fix32_t var12 = var4 + var7;
     fix32_t var13 = var4 - var7;
 
-    var0.unknown_58_[1] = var3;
-    var0.unknown_4_[0]  = var8;
-    var0.unknown_58_[0] = var2;
-    var0.unknown_58_[2] = var4;
-    var0.unknown_4_[1]  = var10;
-    var0.unknown_4_[2]  = var12;
-    var0.unknown_4_[3]  = var9;
-    var0.unknown_4_[4]  = var11;
-    var0.unknown_4_[5]  = var13;
+    var0.center_58_[1] = var3;
+    var0.corners_4_[0]  = var8;
+    var0.center_58_[0] = var2;
+    var0.center_58_[2] = var4;
+    var0.corners_4_[1]  = var10;
+    var0.corners_4_[2]  = var12;
+    var0.corners_4_[3]  = var9;
+    var0.corners_4_[4]  = var11;
+    var0.corners_4_[5]  = var13;
 
-    if (!func_0201cb60(var1, arg1 - (var1 - arg0), var0)) return 0;
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e574(var0);
+    if (!ReadZoneExitParams_0201cb60(var1, arg1 - (var1 - arg0), var0)) return 0;
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->AppendZoneExit_0201e574(var0);
     return 1;
 }

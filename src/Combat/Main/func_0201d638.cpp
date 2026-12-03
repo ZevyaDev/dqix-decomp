@@ -81,7 +81,7 @@ extern "C" ARM int func_0201d638(Script::Parameter* arg0, int arg1) {
                 var1 += 1;
                 struct MapListEntry_0201cb60* var4 = FindMapListEntryByShortName_0209998c((struct MapList_0201cb60_2*)var0, var3);
                 if (var4 == 0) return 0;
-                H(0x30) = var4->unknown_0_;
+                H(0x30) = var4->zoneId_0_;
             } else {
                 H(0x30) = arg0->ToInt();
                 arg0 += 1;
@@ -195,7 +195,7 @@ extern "C" ARM int func_0201d638(Script::Parameter* arg0, int arg1) {
             const char* var21 = var20->ToString();
             struct MapListEntry_0201cb60* var22 = FindMapListEntryByShortName_0209998c((struct MapList_0201cb60_2*)var0, var21);
             if (var22 == 0) return 0;
-            H(0x32) = var22->unknown_0_;
+            H(0x32) = var22->zoneId_0_;
         } else {
             Script::Parameter* var23 = arg0 + 4;
             arg0 += 5;
