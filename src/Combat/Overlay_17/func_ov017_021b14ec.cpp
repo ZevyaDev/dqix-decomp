@@ -12,7 +12,7 @@
 #endif
 
 struct VRAMBankSwitch_020979c0;
-extern "C" void func_020979f4(struct VRAMBankSwitch_020979c0* arg0);
+extern "C" void ResetVRAMBankSwitch_020979f4(struct VRAMBankSwitch_020979c0* bankSwitch);
 extern "C" void func_020a1e54(int isPreviousReloaded);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
@@ -30,7 +30,7 @@ struct Struct_ov017_021b14ec {
 
 // USA: func_ov017_021b14ec
 extern "C" ARM void func_ov017_021b14ec(struct Struct_ov017_021b14ec* arg0) {
-    if (arg0->unknown_1c_ != NULL) func_020979f4(arg0->unknown_1c_);
+    if (arg0->unknown_1c_ != NULL) ResetVRAMBankSwitch_020979f4(arg0->unknown_1c_);
     data_ov017_021d83ec = 0;
 
     void* var0 = arg0->unknown_8_.GetSignedAllocator();

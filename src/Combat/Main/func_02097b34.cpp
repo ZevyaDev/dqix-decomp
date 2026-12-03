@@ -12,39 +12,39 @@ void UpdateVRAMStagingVRAMBanks(void);
 void UnlockStagedTextureVRAMCopying(void);
 
 struct Struct_02097b34 {
-    unsigned int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    unsigned int textureImageBanks_0_;
+    int texturePaletteBanks_4_;
+    int mainBGBanks_8_;
+    int mainOBJBanks_c_;
+    int subBGBanks_10_;
+    int subOBJBanks_14_;
     char unknown_18_[0x1e - 0x18];
-    unsigned char unknown_1e_;
+    unsigned char engineMask_1e_;
 };
 
-// USA: func_02097b34
-extern "C" ARM void func_02097b34(struct Struct_02097b34* arg0) {
+// USA: RestoreVRAMBanks_02097b34
+extern "C" ARM void RestoreVRAMBanks_02097b34(struct Struct_02097b34* bankSwitch) {
     LockStagedTextureVRAMCopying();
-    if (arg0->unknown_1e_ & 1) {
-        unsigned int var0;
-        unsigned short var1;
+    if (bankSwitch->engineMask_1e_ & 1) {
+        unsigned int remainingBanks;
+        unsigned short textureImageBankCount;
 
-        MapVRAMBanksToTextureImage(arg0->unknown_0_);
-        MapVRAMBanksToTexturePalette(arg0->unknown_4_);
-        MapVRAMBanksToMainBG(arg0->unknown_8_);
-        MapVRAMBanksToMainObj(arg0->unknown_c_);
+        MapVRAMBanksToTextureImage(bankSwitch->textureImageBanks_0_);
+        MapVRAMBanksToTexturePalette(bankSwitch->texturePaletteBanks_4_);
+        MapVRAMBanksToMainBG(bankSwitch->mainBGBanks_8_);
+        MapVRAMBanksToMainObj(bankSwitch->mainOBJBanks_c_);
 
-        var0 = arg0->unknown_0_;
-        var1 = 0;
-        while (var0 != 0) {
-            var1 = var1 + 1;
-            var0 &= var0 - 1;
+        remainingBanks = bankSwitch->textureImageBanks_0_;
+        textureImageBankCount = 0;
+        while (remainingBanks != 0) {
+            textureImageBankCount = textureImageBankCount + 1;
+            remainingBanks &= remainingBanks - 1;
         }
-        InitializeTextureImageAllocation(var1, 1);
+        InitializeTextureImageAllocation(textureImageBankCount, 1);
     }
-    if (arg0->unknown_1e_ & 2) {
-        MapVRAMBanksToSubBG(arg0->unknown_10_);
-        MapVRAMBanksToSubObj(arg0->unknown_14_);
+    if (bankSwitch->engineMask_1e_ & 2) {
+        MapVRAMBanksToSubBG(bankSwitch->subBGBanks_10_);
+        MapVRAMBanksToSubObj(bankSwitch->subOBJBanks_14_);
     }
     UpdateVRAMStagingVRAMBanks();
     UnlockStagedTextureVRAMCopying();

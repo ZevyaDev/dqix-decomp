@@ -26,8 +26,8 @@ struct GameResources;
 void SetBrightness(GameResources*, int, int);
 
 struct Struct_020978fc;
-extern "C" void func_02097bc4(struct Struct_020978fc*, int);
-extern "C" void func_02097c18(void*, int, int, int, int, int, int, int);
+extern "C" void DisableAndSaveVRAMBanks_02097bc4(struct Struct_020978fc*, int);
+extern "C" void SwitchVRAMBanks_02097c18(void*, int, int, int, int, int, int, int);
 
 struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
@@ -63,8 +63,8 @@ extern "C" ARM void func_ov028_021d8dd0(unsigned char* arg0) {
         *(unsigned int*)(arg0 + 0x7c) = GetFlags08((GameResources*)var3);
         SetFlags04((GameResources*)var3, 0x90);
         void* var5 = *(void**)(arg0 + 0x40);
-        func_02097bc4((struct Struct_020978fc*)(arg0 + 0x20), 2);
-        func_02097c18(arg0 + 0x20, 2, 0, 0, 0, 0, 0x180, 0);
+        DisableAndSaveVRAMBanks_02097bc4((struct Struct_020978fc*)(arg0 + 0x20), 2);
+        SwitchVRAMBanks_02097c18(arg0 + 0x20, 2, 0, 0, 0, 0, 0x180, 0);
 
         unsigned short* var6 = (unsigned short*)0x400100a;
         *var6 = (*var6 & 0x43) | 0x1000;

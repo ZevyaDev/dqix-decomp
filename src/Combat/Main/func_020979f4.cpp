@@ -15,7 +15,7 @@ struct VRAMBankSwitch_020979c0 {
 
 extern "C" void InitVRAMBankSwitch_020979c0(struct VRAMBankSwitch_020979c0* bankSwitch, unsigned char layoutId);
 
-// USA: func_020979f4
-extern "C" ARM void func_020979f4(struct VRAMBankSwitch_020979c0* arg0) {
-    InitVRAMBankSwitch_020979c0(arg0, 0);
+// USA: ResetVRAMBankSwitch_020979f4
+extern "C" ARM void ResetVRAMBankSwitch_020979f4(struct VRAMBankSwitch_020979c0* bankSwitch) {
+    InitVRAMBankSwitch_020979c0(bankSwitch, 0);
 }
