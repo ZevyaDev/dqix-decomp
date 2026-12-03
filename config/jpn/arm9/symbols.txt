@@ -5915,11 +5915,11 @@ UpdateInputLock_020e123c kind:function(arm,size=0x4c) addr:0x020e2e34
 GetFirstCanvasRectBytes_020e1288 kind:function(arm,size=0x20) addr:0x020e2e80
 SetEntryBounds_020e12a8 kind:function(arm,size=0x18) addr:0x020e2ea0
 GetVRAMAreaBase_020e12c0 kind:function(arm,size=0x94) addr:0x020e2eb8
-func_020e1354 kind:function(arm,size=0x14) addr:0x020e2f4c
+ClearVRAMAreaRange_020e1354 kind:function(arm,size=0x14) addr:0x020e2f4c
 SetVRAMBackupSource_020e1368 kind:function(arm,size=0xc) addr:0x020e2f60
 SetVRAMBackupDestination_020e1374 kind:function(arm,size=0x10) addr:0x020e2f6c
-func_020e1384 kind:function(arm,size=0x58) addr:0x020e2f7c
-func_020e13dc kind:function(arm,size=0x5c) addr:0x020e2fd4
+SaveVRAMBackup_020e1384 kind:function(arm,size=0x58) addr:0x020e2f7c
+RestoreVRAMBackup_020e13dc kind:function(arm,size=0x5c) addr:0x020e2fd4
 FillCanvasRectDefinitions_020e1438 kind:function(arm,size=0x130) addr:0x020e3030
 ClearCanvasRectDefinition_020e1568 kind:function(arm,size=0x20) addr:0x020e3160
 ResetCanvasLayout_020e1588 kind:function(arm,size=0x70) addr:0x020e3180
@@ -7434,7 +7434,7 @@ data_020f2cbe kind:data(any) addr:0x020f2cbe
 @stringBase0 kind:data(byte[0xa]) addr:0x020f2cc4 local
 data_020f2cd0 kind:data(any) addr:0x020f2cd0
 data_020f2ce8 kind:data(any) addr:0x020f2ce8
-data_020f2bb0 kind:data(any) addr:0x020f2d00
+gVRAMAreaLoaders_020f2bb0 kind:data(any) addr:0x020f2d00
 data_020f2d2c kind:data(any) addr:0x020f2d2c
 data_020f2d31 kind:data(any) addr:0x020f2d31
 data_020f2bdc kind:data(any) addr:0x020f2d38

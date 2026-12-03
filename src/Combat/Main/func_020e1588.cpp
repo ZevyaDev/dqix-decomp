@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020e1568;
-extern "C" void func_020e1354(unsigned char* arg0);
+extern "C" void ClearVRAMAreaRange_020e1354(unsigned char* areaRange);
 extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
 
 // USA: ResetCanvasLayout_020e1588
@@ -9,8 +9,8 @@ extern "C" ARM void ResetCanvasLayout_020e1588(unsigned char* layout) {
     *(int*)(layout + 0x0) = 0;
     *(int*)(layout + 0x4) = 0;
     *(int*)(layout + 0x8) = 0;
-    func_020e1354(layout + 0xc);
-    func_020e1354(layout + 0x18);
+    ClearVRAMAreaRange_020e1354(layout + 0xc);
+    ClearVRAMAreaRange_020e1354(layout + 0x18);
     ClearCanvasRectDefinition_020e1568((struct Struct_020e1568*)(layout + 0x24));
     *(int*)(layout + 0x30) = 0;
     *(int*)(layout + 0x34) = 0;

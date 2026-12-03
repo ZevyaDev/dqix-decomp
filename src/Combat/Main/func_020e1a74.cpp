@@ -4,7 +4,7 @@ struct DisplayWindow_020439b0;
 extern "C" ARM void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0*, int);
 
 struct Struct_020e13dc;
-extern "C" ARM void func_020e13dc(struct Struct_020e13dc*);
+extern "C" ARM void RestoreVRAMBackup_020e13dc(struct Struct_020e13dc*);
 
 extern "C" ARM void SetDisplayWindowScreen_020e2d4c(unsigned char*, unsigned char);
 
@@ -41,7 +41,7 @@ extern "C" ARM void UpdateCanvasDisplayWindow_020e1a74(struct CanvasWindow_020e1
     if (canvasWindow->pLayout_4_ == 0) return;
     if (canvasWindow->pLayout_4_->isClosePending_3f_1_) {
         SetDisplayWindowEnabled_020e2cc4((struct DisplayWindow_020439b0*)((char*)canvasWindow + 0x28), 0);
-        func_020e13dc((struct Struct_020e13dc*)((char*)canvasWindow->pLayout_4_ + 0xc));
+        RestoreVRAMBackup_020e13dc((struct Struct_020e13dc*)((char*)canvasWindow->pLayout_4_ + 0xc));
         canvasWindow->pLayout_4_->flags_3f_ &= ~2;
     }
     if (canvasWindow->pLayout_4_->isOpen_3f_0_) {
