@@ -15,8 +15,8 @@ extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_02089ac0 {
     char unknown_0_[0x14];
-    char** unknown_14_;
-    short unknown_18_;
+    char** pFemaleNames_14_;
+    short femaleNameCount_18_;
 };
 
 struct PresetScriptContext_02108efc_2 {
@@ -27,19 +27,19 @@ struct PresetScriptContext_02108efc_2 {
 };
 extern struct PresetScriptContext_02108efc_2 gPresetScriptContext_02108efc;
 
-// USA: func_02089ac0
-extern "C" ARM int func_02089ac0(struct Struct_0201c3a4* arg0) {
-    char** var0;
-    short var1 = gPresetScriptContext_02108efc.pPresetTable_0_->unknown_18_;
-    var0 = (char**)gPresetScriptContext_02108efc.pAllocator_c_->Allocate(var1 * 4);
-    for (short var2 = 0; var2 < var1; var2++) {
-        char* var3 = (char*)(void*)((Script::Parameter*)arg0)->ToString();
-        arg0 = (struct Struct_0201c3a4*)((char*)arg0 + 8);
-        int var4 = func_020d2ff0(var3);
-        var0[var2] = (char*)gPresetScriptContext_02108efc.pAllocator_c_->Allocate(var4 + 1);
-        memset(var0[var2], 0, var4 + 1);
-        memcpy(var0[var2], var3, var4);
+// USA: RunSetPresetFemaleNamesCommand_02089ac0
+extern "C" ARM int RunSetPresetFemaleNamesCommand_02089ac0(struct Struct_0201c3a4* params) {
+    char** names;
+    short nameCount = gPresetScriptContext_02108efc.pPresetTable_0_->femaleNameCount_18_;
+    names = (char**)gPresetScriptContext_02108efc.pAllocator_c_->Allocate(nameCount * 4);
+    for (short i = 0; i < nameCount; i++) {
+        char* name = (char*)(void*)((Script::Parameter*)params)->ToString();
+        params = (struct Struct_0201c3a4*)((char*)params + 8);
+        int nameLength = func_020d2ff0(name);
+        names[i] = (char*)gPresetScriptContext_02108efc.pAllocator_c_->Allocate(nameLength + 1);
+        memset(names[i], 0, nameLength + 1);
+        memcpy(names[i], name, nameLength);
     }
-    gPresetScriptContext_02108efc.pPresetTable_0_->unknown_14_ = var0;
+    gPresetScriptContext_02108efc.pPresetTable_0_->pFemaleNames_14_ = names;
     return 1;
 }

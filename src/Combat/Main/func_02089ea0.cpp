@@ -2,16 +2,16 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_02089ea0 {
-    void* unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
+    void* pEntries_0_;
+    short count_4_;
+    short capacity_6_;
 };
 
-// USA: func_02089ea0
-extern "C" ARM void func_02089ea0(struct Struct_02089ea0* arg0, SafeAllocator* arg1, int arg2) {
-    if (arg1 == NULL) return;
-    if (arg2 < 0) return;
-    arg0->unknown_0_ = arg1->Allocate(arg2 << 6);
-    arg0->unknown_4_ = 0;
-    arg0->unknown_6_ = arg2;
+// USA: AllocatePresetEntries_02089ea0
+extern "C" ARM void AllocatePresetEntries_02089ea0(struct Struct_02089ea0* table, SafeAllocator* allocator, int capacity) {
+    if (allocator == NULL) return;
+    if (capacity < 0) return;
+    table->pEntries_0_ = allocator->Allocate(capacity << 6);
+    table->count_4_ = 0;
+    table->capacity_6_ = capacity;
 }
