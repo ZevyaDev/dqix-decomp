@@ -102,7 +102,7 @@ extern "C" void func_02046c78(void*, void*, int, int, int, int, int, int);
 extern "C" int func_020420e8(const char*, int);
 extern "C" unsigned char func_ov023_021e4250(char*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
-extern "C" void func_ov005_02155258(void*, int, int, int, int);
+extern "C" void DrawEquipMenuTwoDigitNumber_ov005_02155258(void*, int, int, int, int);
 
 // USA: func_ov023_021e3fc0
 extern "C" ARM void func_ov023_021e3fc0(Struct_ov003_02165888* arg0) {
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov023_021e3fc0(Struct_ov003_02165888* arg0) {
             Struct_ov023_021e3fc0_3* var8 = var4->inline_ov023_021e3fc0();
             var0 = var3;
             var3 = var8->unknown_16c_[var8->unknown_950_];
-            func_ov005_02155258(arg0->unknown_0_, var3, (short)(var5 + 9), 0xa5, var0);
+            DrawEquipMenuTwoDigitNumber_ov005_02155258(arg0->unknown_0_, var3, (short)(var5 + 9), 0xa5, var0);
         }
     }
 
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov023_021e3fc0(Struct_ov003_02165888* arg0) {
         Struct_ov023_021e3fc0_3* var14 = var4->inline_ov023_021e3fc0();
         var0 = var3;
         var3 = var14->unknown_16c_[var14->unknown_950_];
-        func_ov005_02155258(arg0->unknown_0_, var3, var13, 0xa1, var0);
+        DrawEquipMenuTwoDigitNumber_ov005_02155258(arg0->unknown_0_, var3, var13, 0xa1, var0);
     }
 
 #endif

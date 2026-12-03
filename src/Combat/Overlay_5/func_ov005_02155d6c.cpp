@@ -32,7 +32,7 @@ struct Struct_ov005_02155d6c {
 };
 
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c* sprite, int x, int y, int z);
-extern "C" void func_ov005_02155d38(Struct_ov005_021556e4_2* arg0);
+extern "C" void ReleaseEquipMenuCellSprite_ov005_02155d38(Struct_ov005_021556e4_2* cell);
 
 struct Struct_ov005_02153ba4 {
     short itemId_0_;
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
             Struct_ov005_02155d6c* var3 = var2->unknown_4_;
             Struct_ov005_02155d6c_2* var4 = var2->unknown_8_;
             if (var2->unknown_14_ == 0) {
-                func_ov005_02155d38((Struct_ov005_021556e4_2*)var2);
+                ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var2);
                 ((TextureArena*)((char*)var3))->Restore();
                 arg0->unknown_28_[arg0->unknown_3dac_].Reset();
                 ((SPRSprite*)(var4))->LoadFromSPR((const void*)(arg0->unknown_3d94_), (SafeAllocator*)(&arg0->unknown_28_[arg0->unknown_3dac_]));
@@ -134,7 +134,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                 int var10 = var8->unknown_14_;
                 Struct_ov005_02155d6c_2* var11 = var8->unknown_8_;
                 if (var10 >= 0) {
-                    func_ov005_02155d38((Struct_ov005_021556e4_2*)var8);
+                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var8);
                     ((TextureArena*)((char*)var9))->Restore();
                     arg0->unknown_28_[var7].Reset();
                     ((SPRSprite*)(var11))->LoadFromSPR((const void*)(arg0->unknown_3d90_ + var10), (SafeAllocator*)(&arg0->unknown_28_[var7]));
@@ -174,7 +174,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                 }
                 int var18 = var15->unknown_14_;
                 if (var18 >= 0) {
-                    func_ov005_02155d38((Struct_ov005_021556e4_2*)var15);
+                    ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var15);
                     ((TextureArena*)((char*)var16))->Restore();
                     arg0->unknown_c8_[var14 - 8].Reset();
                     ((SPRSprite*)(var17))->LoadFromSPR((const void*)(arg0->unknown_3d88_ + var18), (SafeAllocator*)(&arg0->unknown_c8_[var14 - 8]));

@@ -17,40 +17,40 @@ extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int, int, i
 #define DIGIT_STEP 5
 #endif
 
-// USA: func_ov005_02155258
-extern "C" ARM void func_ov005_02155258(void* arg0, int arg1,
+// USA: DrawEquipMenuTwoDigitNumber_ov005_02155258
+extern "C" ARM void DrawEquipMenuTwoDigitNumber_ov005_02155258(void* equipMenuUI, int number,
 #if defined(jpn)
-    int arg2, int arg3
+    int x, int y
 #else
-    short arg2, short arg3
+    short x, short y
 #endif
-    , unsigned short arg4) {
-    int var0 = GetMessageWindow_020421a0();
-    volatile unsigned int* var1 = (volatile unsigned int*)0x04000444;
-    var1[0] = 0;
-    var1[0x2f] = 1;
-    var1[0xb] = 0;
-    var1[0xb] = 0;
-    var1[0xb] = 0xffc01000;
-    int var2 = arg1 / 10;
-    int var3 = arg1 % 10;
+    , unsigned short color) {
+    int messageWindow = GetMessageWindow_020421a0();
+    volatile unsigned int* geometryRegisters = (volatile unsigned int*)0x04000444;
+    geometryRegisters[0] = 0;
+    geometryRegisters[0x2f] = 1;
+    geometryRegisters[0xb] = 0;
+    geometryRegisters[0xb] = 0;
+    geometryRegisters[0xb] = 0xffc01000;
+    int tens = number / 10;
+    int ones = number % 10;
     #if defined(jpn)
-    int var4 = arg2;
+    int digitX = x;
 #else
-    short var4 = arg2;
+    short digitX = x;
 #endif
-    if (var2 != 0) {
+    if (tens != 0) {
 #if !defined(jpn)
-        if (var3 == 1) var4++;
-        if (var2 == 1) var4++;
+        if (ones == 1) digitX++;
+        if (tens == 1) digitX++;
 #endif
-        DRAW_DIGIT((void*)var0, (char*)arg0 + DIGIT_BASE + var2 * 6, var4, arg3, arg4);
+        DRAW_DIGIT((void*)messageWindow, (char*)equipMenuUI + DIGIT_BASE + tens * 6, digitX, y, color);
     }
-    var4 = arg2 + DIGIT_STEP;
+    digitX = x + DIGIT_STEP;
 #if !defined(jpn)
-    if (var3 == 1) var4++;
+    if (ones == 1) digitX++;
 #endif
-    DRAW_DIGIT((void*)var0, (char*)arg0 + DIGIT_BASE + var3 * 6, var4, arg3, arg4);
+    DRAW_DIGIT((void*)messageWindow, (char*)equipMenuUI + DIGIT_BASE + ones * 6, digitX, y, color);
     *(volatile unsigned int*)0x04000504 = 0;
     *(volatile unsigned int*)0x04000448 = 1;
 }
