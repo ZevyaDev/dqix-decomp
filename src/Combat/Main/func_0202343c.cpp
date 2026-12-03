@@ -32,7 +32,7 @@ extern "C" int func_0209497c(NoticeQueue_0202343c *arg0, int arg1);
 extern "C" int func_020949bc(NoticeQueue_0202343c_2 *arg0, int arg1);
 extern "C" void MoveQueuedNoticesToHeld_02093a58(char *noticeQueueBytes);
 extern "C" void MoveHeldNoticesToQueue_02093a98(char *noticeQueueBytes);
-extern "C" int func_020e0a78(void *arg0);
+extern "C" int DrawTreasureMapInfo_020e0a78(void *display);
 extern "C" void func_020e0f74(void *arg0);
 extern "C" void func_02026f34(void *arg0);
 extern "C" void func_020235c8(Struct_0202343c_3 *arg0);
@@ -71,7 +71,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
     }
     if (subScreenDisplay->unknown_764_) {
         if (subScreenDisplay->unknown_778_) {
-            func_020e0a78(display);
+            DrawTreasureMapInfo_020e0a78(display);
             subScreenDisplay->unknown_778_ = 0;
         }
         func_020e0f74(display);
