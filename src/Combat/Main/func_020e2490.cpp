@@ -8,7 +8,7 @@ extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
 struct Struct_020e1568;
 extern "C" void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition);
 extern "C" void ResetCanvasLayout_020e1588(unsigned char* layout);
-extern "C" void func_020e15f8(char* arg0, int arg1, int arg2);
+extern "C" void InitCanvasWindow_020e15f8(char* canvasWindow, int isSubScreen, int windowIndex);
 struct SpriteAnimationList_02043368;
 
 struct YesNoWindow_020e2490 {
@@ -58,7 +58,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
     yesNoWindow->unknown_c_[0x3c] = (unsigned char)maxSpriteCount;
     yesNoWindow->unknown_c_[0x3d] = firstOAMIndex;
 
-    func_020e15f8((char*)yesNoWindow->pWindow_10_, isSubScreen, displayWindowIndex);
+    InitCanvasWindow_020e15f8((char*)yesNoWindow->pWindow_10_, isSubScreen, displayWindowIndex);
     *(void**)(yesNoWindow->pWindow_10_ + 0x4) = yesNoWindow->unknown_c_;
 
     if (yesNoWindow->pCursorAnimationList_20_ != NULL) {

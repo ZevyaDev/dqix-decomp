@@ -20,7 +20,7 @@ extern "C" void func_02044104(Struct_0204394c*);
 extern "C" void func_020698d8(void*, int, const char*, char*);
 extern "C" void func_02069ecc(Struct_0204500c_5*, const char*, char*);
 extern "C" void func_0206c570(void*, const char*);
-extern "C" unsigned char* func_020e1b24(void*);
+extern "C" unsigned char* GetCanvasWindowLayout_020e1b24(void*);
 extern "C" void LayoutCanvasRects_020e1b2c(void*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(void*);
 extern "C" void DrawCanvasFrame_020e2110(void*);
@@ -53,7 +53,7 @@ extern "C" void func_02069234(struct MessageWindow_02021b84* arg0, const char* a
 extern "C" void func_020695f4(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2, unsigned char arg3);
 extern "C" void func_02069fec(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2);
 extern "C" void func_0206a974(struct Struct_0204500c_3*, const char*, int);
-extern "C" unsigned char* func_020e1b24(void*);
+extern "C" unsigned char* GetCanvasWindowLayout_020e1b24(void*);
 extern "C" void LayoutCanvasRects_020e1b2c(void*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(void*);
 extern "C" void DrawCanvasFrame_020e2110(void*);
@@ -168,7 +168,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->unknown_1730_ = 0xc;
         window->unknown_1864_ = 0x14;
         if (window->unknown_4_ != 0) {
-            unsigned char* var6 = func_020e1b24(window->unknown_4_);
+            unsigned char* var6 = GetCanvasWindowLayout_020e1b24(window->unknown_4_);
             if (var6 != 0) {
                 var6[0x38] = 2;
                 var6[0x39] = 0x74;
@@ -339,7 +339,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_1860_ = 0xc;
         window->unknown_1864_ = 0x14;
         if (window->unknown_38_ != 0) {
-            unsigned char* var23 = func_020e1b24(window->unknown_38_);
+            unsigned char* var23 = GetCanvasWindowLayout_020e1b24(window->unknown_38_);
             if (var23 != 0) {
                 var23[0x38] = 2;
                 var23[0x39] = 0x74;
