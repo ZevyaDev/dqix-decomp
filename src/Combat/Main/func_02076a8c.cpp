@@ -28,7 +28,7 @@ extern "C" ARM void InitFieldMonster_02076a8c(FieldMonster_02076a8c* monster) {
     monster->unknown_170_ = 0;
     monster->unknown_174_ = 0;
     monster->unknown_176_ = 0;
-    monster->unknown_17a_ = 0;
+    monster->isAlertMarkShown_17a_ = 0;
     monster->unknown_17b_ = 0;
     monster->unknown_17c_ = 0;
     monster->pMonsterData_180_ = 0;

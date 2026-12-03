@@ -42,7 +42,7 @@ struct FieldMonster_02076a8c {
     short unknown_174_;
     unsigned short unknown_176_;
     unsigned char unknown_178_[2];
-    unsigned char unknown_17a_;
+    unsigned char isAlertMarkShown_17a_;
     unsigned char unknown_17b_;
     unsigned char unknown_17c_;
     unsigned char monsterFlags_17d_;
