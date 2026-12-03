@@ -55,7 +55,7 @@ struct Struct_ov024_021e99d8_7 {
 
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
-extern "C" int func_020850d0(unsigned char* arg0);
+extern "C" int IsDoubleAttackWeaponEquipped_020850d0(unsigned char* memberData);
 
 static inline int inline_ov000_02169850(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
@@ -87,7 +87,7 @@ extern "C" ARM int func_ov024_021e99d8(struct Struct_ov024_021e99d8_6* arg0, str
         struct Struct_ov024_021e99d8_7* var3 =
             (struct Struct_ov024_021e99d8_7*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);
         if (var3 && (arg2->unknown_10_ & 0x100000)) {
-            if (func_020850d0(var3->unknown_150_)) {
+            if (IsDoubleAttackWeaponEquipped_020850d0(var3->unknown_150_)) {
                 return 0x10;
             }
         }

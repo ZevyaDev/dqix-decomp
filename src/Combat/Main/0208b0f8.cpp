@@ -29,8 +29,8 @@ extern "C" void* GetWirelessLockTable_020e2ff8();
 extern "C" int GetWirelessLockStatus_020e34bc(WirelessLockTable_0208ab34*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" unsigned char IsOnLadder_02039d7c(char*);
-extern "C" int func_020852a4(unsigned char*);
-extern "C" int func_02085318(unsigned char*);
+extern "C" int CountWalkingHPRecoveryEquipment_020852a4(unsigned char*);
+extern "C" int CountWalkingMPRecoveryEquipment_02085318(unsigned char*);
 extern "C" void QueueWirelessLockRequest_020e3368(unsigned char*, unsigned char);
 extern "C" void func_02026f08(unsigned char*, int, int);
 extern "C" int func_02048228(Struct_02048228*, int);
@@ -125,7 +125,7 @@ extern "C" ARM void func_0208b0f8(void* arg0) {
                 continue;
             }
         }
-        var16 = func_020852a4(var15->unknown_150_);
+        var16 = CountWalkingHPRecoveryEquipment_020852a4(var15->unknown_150_);
         if (var16 > 0 && var0->unknown_9c_ && !var6) {
             if (var11[var13] == 0) {
                 if (var14 != 2 && var14 != 1) QueueWirelessLockRequest_020e3368((unsigned char*)var9, 1);
@@ -138,7 +138,7 @@ extern "C" ARM void func_0208b0f8(void* arg0) {
                 }
             } else var11[var13]--;
         }
-        var17 = func_02085318(var15->unknown_150_);
+        var17 = CountWalkingMPRecoveryEquipment_02085318(var15->unknown_150_);
         if (var17 > 0 && var0->unknown_9c_ && !var6) {
             if (var10[var13] == 0) {
                 if (var14 != 2 && var14 != 1) QueueWirelessLockRequest_020e3368((unsigned char*)var9, 1);
