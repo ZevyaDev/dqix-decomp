@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-struct Struct_ov017_021d4a38_2 { int unknown_0_; int unknown_4_; };
+struct Struct_ov017_021d4a38_2 { int type_0_; int value_4_; };
 
-// USA: func_ov017_021d4a64
-extern "C" ARM void func_ov017_021d4a64(Struct_ov017_021d4a38_2* arg0, Struct_ov017_021d4a38_2* arg1) {
-	arg0->unknown_0_ = arg1->unknown_0_;
-	arg0->unknown_4_ = arg1->unknown_4_;
+// USA: CopyScriptValue_ov017_021d4a64
+extern "C" ARM void CopyScriptValue_ov017_021d4a64(Struct_ov017_021d4a38_2* destination, Struct_ov017_021d4a38_2* source) {
+	destination->type_0_ = source->type_0_;
+	destination->value_4_ = source->value_4_;
 }

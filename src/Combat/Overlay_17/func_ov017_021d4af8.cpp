@@ -1,39 +1,39 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_ov017_021d4af8_3 { int unknown_0_; int unknown_4_; int unknown_8_; };
-struct Struct_ov017_021d4af8 { int unknown_0_; char unknown_4_[4]; int unknown_8_; int unknown_c_; };
+struct Struct_ov017_021d4af8_3 { int pCallInstruction_0_; int pCallerFrame_4_; int pCallerFunction_8_; };
+struct Struct_ov017_021d4af8 { int codeOffset_0_; char unknown_4_[4]; int frameSlotCount_8_; int argCount_c_; };
 
 struct Struct_ov017_021d4af8_2 {
 	char unknown_0_[0x14];
-	int unknown_14_;
+	int pValueStackTop_14_;
 	char unknown_18_[0x28 - 0x14 - 4];
-	struct Struct_ov017_021d4af8_3* unknown_28_;
-	struct Struct_ov017_021d4af8_3* unknown_2c_;
-	int unknown_30_;
-	struct Struct_ov017_021d4af8* unknown_34_;
+	struct Struct_ov017_021d4af8_3* pCallStackTop_28_;
+	struct Struct_ov017_021d4af8_3* pCallStackEnd_2c_;
+	int pFrame_30_;
+	struct Struct_ov017_021d4af8* pFunction_34_;
 	char unknown_38_[0x48 - 0x34 - 4];
-	int unknown_48_;
+	int pCode_48_;
 };
 
 extern "C" void func_0200159c(int arg0);
 
-// USA: func_ov017_021d4af8
-extern "C" ARM int func_ov017_021d4af8(struct Struct_ov017_021d4af8_2* arg0, struct Struct_ov017_021d4af8* arg1, int arg2) {
-	struct Struct_ov017_021d4af8_3* var0 = arg0->unknown_28_;
-	if (var0 >= arg0->unknown_2c_) {
+// USA: EnterScriptFunction_ov017_021d4af8
+extern "C" ARM int EnterScriptFunction_ov017_021d4af8(struct Struct_ov017_021d4af8_2* scriptVM, struct Struct_ov017_021d4af8* function, int callInstruction) {
+	struct Struct_ov017_021d4af8_3* callRecord = scriptVM->pCallStackTop_28_;
+	if (callRecord >= scriptVM->pCallStackEnd_2c_) {
 		func_0200159c(-2);
 	}
-	var0->unknown_0_ = arg2;
-	arg0->unknown_28_->unknown_8_ = (int)arg0->unknown_34_;
-	arg0->unknown_28_->unknown_4_ = arg0->unknown_30_;
+	callRecord->pCallInstruction_0_ = callInstruction;
+	scriptVM->pCallStackTop_28_->pCallerFunction_8_ = (int)scriptVM->pFunction_34_;
+	scriptVM->pCallStackTop_28_->pCallerFrame_4_ = scriptVM->pFrame_30_;
 
-	arg0->unknown_30_ = arg0->unknown_14_ - (arg1->unknown_c_ << 3);
-	arg0->unknown_14_ = arg0->unknown_30_ + (arg1->unknown_8_ << 3);
-	arg0->unknown_34_ = arg1;
-	arg0->unknown_28_ = (struct Struct_ov017_021d4af8_3*)((char*)arg0->unknown_28_ + 0xc);
+	scriptVM->pFrame_30_ = scriptVM->pValueStackTop_14_ - (function->argCount_c_ << 3);
+	scriptVM->pValueStackTop_14_ = scriptVM->pFrame_30_ + (function->frameSlotCount_8_ << 3);
+	scriptVM->pFunction_34_ = function;
+	scriptVM->pCallStackTop_28_ = (struct Struct_ov017_021d4af8_3*)((char*)scriptVM->pCallStackTop_28_ + 0xc);
 
-	memset((void*)(arg0->unknown_30_ + (arg0->unknown_34_->unknown_c_ << 3)), 0, (arg0->unknown_34_->unknown_8_ - arg0->unknown_34_->unknown_c_) << 3);
+	memset((void*)(scriptVM->pFrame_30_ + (scriptVM->pFunction_34_->argCount_c_ << 3)), 0, (scriptVM->pFunction_34_->frameSlotCount_8_ - scriptVM->pFunction_34_->argCount_c_) << 3);
 
-	return arg0->unknown_48_ + arg1->unknown_0_;
+	return scriptVM->pCode_48_ + function->codeOffset_0_;
 }
