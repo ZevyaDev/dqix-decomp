@@ -1,34 +1,34 @@
 #include <globaldefs.h>
 
 struct Struct_ov023_021e2acc {
-    short unknown_0_;
+    short id_0_;
     char unknown_2_[6];
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
+    short x_8_;
+    short y_a_;
+    short parentId_c_;
     char unknown_e_[2];
-    short unknown_10_;
+    short prevSiblingId_10_;
 };
 
 extern "C" Struct_ov023_021e2acc* FindLayoutGroup_ov023_021db4e4(void* layout);
-extern "C" Struct_ov023_021e2acc* func_ov023_021e2acc(void* arg0, int arg1, short* arg2, short* arg3);
+extern "C" Struct_ov023_021e2acc* AddLayoutGroupOrigin_ov023_021e2acc(void* layout, int groupId, short* x, short* y);
 
-// USA: func_ov023_021e2acc
-extern "C" ARM Struct_ov023_021e2acc* func_ov023_021e2acc(void* arg0, int arg1, short* arg2, short* arg3) {
-    Struct_ov023_021e2acc* var0 = FindLayoutGroup_ov023_021db4e4(arg0);
-    *arg2 = *arg2 + var0->unknown_8_;
-    *arg3 = *arg3 + var0->unknown_a_;
-    while (var0 != NULL) {
-        if (var0->unknown_10_ > 0) {
-            var0 = FindLayoutGroup_ov023_021db4e4(arg0);
+// USA: AddLayoutGroupOrigin_ov023_021e2acc
+extern "C" ARM Struct_ov023_021e2acc* AddLayoutGroupOrigin_ov023_021e2acc(void* layout, int groupId, short* x, short* y) {
+    Struct_ov023_021e2acc* group = FindLayoutGroup_ov023_021db4e4(layout);
+    *x = *x + group->x_8_;
+    *y = *y + group->y_a_;
+    while (group != NULL) {
+        if (group->prevSiblingId_10_ > 0) {
+            group = FindLayoutGroup_ov023_021db4e4(layout);
             continue;
         }
-        if (var0->unknown_c_ < 0) {
-            return var0;
+        if (group->parentId_c_ < 0) {
+            return group;
         }
-        var0 = FindLayoutGroup_ov023_021db4e4(arg0);
-        if (var0 == NULL) return var0;
-        return func_ov023_021e2acc(arg0, var0->unknown_0_, arg2, arg3);
+        group = FindLayoutGroup_ov023_021db4e4(layout);
+        if (group == NULL) return group;
+        return AddLayoutGroupOrigin_ov023_021e2acc(layout, group->id_0_, x, y);
     }
-    return var0;
+    return group;
 }

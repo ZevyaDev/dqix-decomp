@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-// USA: func_ov023_021f6788
-extern "C" ARM void func_ov023_021f6788(char* arg0) {
-    VectorizedMemset(arg0, 0, 0x16);
-    *(short*)(arg0 + 0x12) = -1;
-    *(short*)(arg0 + 0x14) = -1;
+// USA: ResetOutsideTouchAction_ov023_021f6788
+extern "C" ARM void ResetOutsideTouchAction_ov023_021f6788(char* action) {
+    VectorizedMemset(action, 0, 0x16);
+    *(short*)(action + 0x12) = -1;
+    *(short*)(action + 0x14) = -1;
 }

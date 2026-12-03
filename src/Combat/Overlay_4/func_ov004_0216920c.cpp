@@ -119,7 +119,7 @@ extern "C" int SetMenuGridCell_ov023_021f9b30(struct Struct_ov004_0216920c_7* gr
 extern "C" void func_ov023_021f65d4(void*, int, int);
 extern "C" void func_ov023_021f9da0(void*, unsigned char);
 extern "C" void func_ov004_02169b4c(void*);
-extern "C" void func_ov023_021f6630(int, int, short, short);
+extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
 extern struct Struct_ov004_0216920c_4* data_ov004_02171030;
 
@@ -201,7 +201,7 @@ extern "C" ARM int func_ov004_0216920c(struct Struct_ov004_0216920c_5* arg0) {
         RedrawMenuWindow_ov023_021f809c(var13, arg0);
     }
 #else
-    func_ov023_021f6630((int)arg0, 0x14, var2, var4);
+    SetMenuWindowPageNumbers_ov023_021f6630((int)arg0, 0x14, var2, var4);
 #endif
     if (arg0->unknown_1b4_ != 0 && arg0->unknown_1b8_ > 0xf) {
         arg0->unknown_1be_ = 0xf;

@@ -73,11 +73,11 @@ extern "C" void InitTextWindow_0204c684(Struct_ov023_021e0f44_2* textWindow);
 extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" Struct_ov023_021e0f44_4* FindLayoutGroup_ov023_021db4e4(Struct_ov023_021e0f44* layout, int groupId);
-extern "C" void func_ov023_021e23d0(void* arg0, int arg1, int arg2, unsigned char arg3, unsigned char arg4);
+extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
-extern "C" void func_ov023_021db45c(void* arg0, struct Struct_ov023_021db45c* arg1, int arg2, short* arg3, short* arg4);
+extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void DrawLayoutElements_ov023_021e257c(Struct_ov023_021e0f44* layout);
-extern "C" void func_ov023_021db544(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 extern "C" unsigned int func_ov023_021ddc98(Struct_ov023_021e0f44_2* arg0, unsigned int arg1, unsigned short arg2, int arg3);
 
 #define SHOW_ELEMENT(layout, id)                                         \
@@ -113,9 +113,9 @@ extern "C" ARM void func_ov023_021e0f44(Struct_ov023_021e0f44_3* arg0)
         const char* var3 = ((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x1e);
         SHOW_ELEMENT(&arg0->unknown_cc_, 0xe);
         SHOW_ELEMENT(&arg0->unknown_cc_, 0xd);
-        func_ov023_021e23d0(&arg0->unknown_cc_, 0xb, (int)var2, 10, 15);
-        func_ov023_021e23d0(&arg0->unknown_cc_, 0xc, (int)var2, 10, 15);
-        func_ov023_021e23d0(&arg0->unknown_cc_, 0xd, (int)var3, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xb, (int)var2, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xc, (int)var2, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xd, (int)var3, 10, 15);
         int var4 = 0;
         short var5 = data_ov023_021ff9e0.unknown_20_->unknown_c2_;
         for (; var4 < var5; var4++)
@@ -126,10 +126,10 @@ extern "C" ARM void func_ov023_021e0f44(Struct_ov023_021e0f44_3* arg0)
             if (var6 != NULL)
             {
 #if defined(jpn)
-                func_ov023_021e23d0(&arg0->unknown_cc_, data_ov023_021fd5a8[var4], (int)var6, 10, 15);
+                SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, data_ov023_021fd5a8[var4], (int)var6, 10, 15);
 #else
                 CopyCapitalizedText_0206819c(var6, var1[var4], 0);
-                func_ov023_021e23d0(&arg0->unknown_cc_, data_ov023_021fd5a8[var4], (int)var1[var4], 10, 15);
+                SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, data_ov023_021fd5a8[var4], (int)var1[var4], 10, 15);
 #endif
 
             }
@@ -138,14 +138,14 @@ extern "C" ARM void func_ov023_021e0f44(Struct_ov023_021e0f44_3* arg0)
             HIDE_ELEMENT(&arg0->unknown_cc_, 0xd);
         short var7;
         short var8;
-        func_ov023_021db45c(&arg0->unknown_cc_, (Struct_ov023_021db45c*)&var0, 0xe, &var8, &var7);
+        MoveTextWindowToLayoutGroup_ov023_021db45c(&arg0->unknown_cc_, (Struct_ov023_021db45c*)&var0, 0xe, &var8, &var7);
         if (data_ov023_021ff9e0.unknown_4_ != NULL)
         {
             arg0->unknown_cc_.unknown_4_ = &var0;
             arg0->unknown_cc_.unknown_12_ = 1;
             DrawLayoutElements_ov023_021e257c(&arg0->unknown_cc_);
         }
-        func_ov023_021db544(&arg0->unknown_cc_, (void*)0xe, var8, var7);
+        SetLayoutGroupPosition_ov023_021db544(&arg0->unknown_cc_, (void*)0xe, var8, var7);
         HIDE_ELEMENT(&arg0->unknown_cc_, 0xe);
     }
     arg0->unknown_75c_ += func_ov023_021ddc98(&var0, arg0->unknown_75c_, data_ov023_021ff9e0.unknown_c_, 0);

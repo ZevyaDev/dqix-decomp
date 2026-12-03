@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov023_021f6e10
-extern "C" ARM void func_ov023_021f6e10(void* arg0, int arg1, unsigned int arg2) {
-    if (arg2 >= 0x10) return;
-    unsigned short* var0 = (unsigned short*)((char*)arg0 + 0x2c);
-    var0[arg1] |= (1 << arg2);
+// USA: ReserveOBJPalette_ov023_021f6e10
+extern "C" ARM void ReserveOBJPalette_ov023_021f6e10(void* objectList, int engine, unsigned int paletteIndex) {
+    if (paletteIndex >= 0x10) return;
+    unsigned short* usedPaletteBits = (unsigned short*)((char*)objectList + 0x2c);
+    usedPaletteBits[engine] |= (1 << paletteIndex);
 }

@@ -11,7 +11,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int func_ov023_021e1f0c(int arg0, short arg1, short arg2, short arg3);
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
 extern "C" void func_ov023_021f6600(void* arg0, int arg1, int arg2);
-extern "C" void func_ov023_021f65b4(void*, void*, short, short);
+extern "C" void SetMenuGridPageNumbers_ov023_021f65b4(void*, void*, short, short);
 
 class Struct_ov004_021555b0 {
 public:
@@ -65,6 +65,6 @@ extern "C" ARM int func_ov004_021555b0(void* arg0) {
         func_ov023_021f65d4(arg0, 0x3a, 8);
     }
 
-    func_ov023_021f65b4(arg0, (void*)0x2c, 0, var7);
+    SetMenuGridPageNumbers_ov023_021f65b4(arg0, (void*)0x2c, 0, var7);
     return 0;
 }

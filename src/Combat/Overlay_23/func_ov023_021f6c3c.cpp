@@ -2,19 +2,19 @@
 
 #pragma opt_arithtransformation off
 
-// USA: func_ov023_021f6c3c
-extern "C" ARM void func_ov023_021f6c3c(void* arg0, unsigned int arg1, unsigned int arg2,
-                                unsigned int arg3) {
-    if (arg2 >= 0x80) {
+// USA: ReleaseOBJIndices_ov023_021f6c3c
+extern "C" ARM void ReleaseOBJIndices_ov023_021f6c3c(void* objectList, unsigned int engine, unsigned int firstIndex,
+                                unsigned int count) {
+    if (firstIndex >= 0x80) {
         return;
     }
-    unsigned short var0 = 0;
-    while (var0 < arg3) {
-        unsigned int* var1 = (unsigned int*)((char*)arg0 + 8 + (arg1 << 4));
-        unsigned int var2 = var1[arg2 >> 2];
-        unsigned int var3 = ~(1u << (arg2 & 3));
-        var1[arg2 >> 2] = var2 & var3;
-        arg2++;
-        var0++;
+    unsigned short i = 0;
+    while (i < count) {
+        unsigned int* usedBits = (unsigned int*)((char*)objectList + 8 + (engine << 4));
+        unsigned int word = usedBits[firstIndex >> 2];
+        unsigned int clearMask = ~(1u << (firstIndex & 3));
+        usedBits[firstIndex >> 2] = word & clearMask;
+        firstIndex++;
+        i++;
     }
 }

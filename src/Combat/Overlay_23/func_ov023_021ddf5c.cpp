@@ -9,12 +9,12 @@ struct Layout_ov023_021e257c;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
-extern "C" void func_ov023_021db45c(void* arg0, struct Struct_ov023_021db45c* arg1, int arg2, short* arg3, short* arg4);
+extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_ov023_021dbb34(void* arg0, struct Struct_ov023_021dbb34* arg1);
 extern "C" void func_ov023_021dbc58(void*, Struct_ov023_021dbc58_2*, int);
-extern "C" void func_ov023_021e23d0(void* arg0, int arg1, int arg2, unsigned char arg3, unsigned char arg4);
+extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, int arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
 #if defined(jpn)
@@ -23,7 +23,7 @@ extern "C" void func_02050678(void*,short,short,int,int,int,short*,short*);
 extern "C" void func_ov023_021db3c0(void* arg0, int arg1, short arg2, float arg3, unsigned char arg4);
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void* layout, int groupId, int number, unsigned char fontSize, unsigned char colorIndex, unsigned char isRightAligned, unsigned char digitCount, unsigned char hasPlusSign, unsigned char isZeroPadded);
 extern "C" void DrawLayoutElements_ov023_021e257c(void* layout);
-extern "C" void* func_ov023_021db544(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void* SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 extern "C" int IsItemEquippedByPartyMember_020dd718(int memberIndex, int itemId);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
 extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         short var10, var11;
         short var12, var13;
         short var14, var15;
-        func_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var15, &var14);
+        MoveTextWindowToLayoutGroup_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var15, &var14);
         SetEntryOn(arg0, 0xb);
         SetEntryOn(arg0, 0x2d);
         SetEntryOff(arg0, 0x2e);
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         for (var1 = 0; var1 < var8; var1++) {
             var4 = var16[var1];
             var3 = (short)(var18[var1] + 12);
-            func_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd5c6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var3)), 10, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd5c6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var3)), 10, 0xf);
             var5 = data_ov023_021fd5d6[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var5, &var11, &var10);
             switch (var3) {
@@ -226,7 +226,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
                 if (var4 < 0.0f) {
                     var6 = data_ov023_021fd5ce[var1];
                     SetEntryOn(arg0, var6);
-                    func_ov023_021e23d0(arg0->unknown_cc_, var6, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x19)), 8, 0xf);
+                    SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, var6, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x19)), 8, 0xf);
                 }
                 var7 = labs((int)var4);
                 SetLayoutGroupNumber_ov023_021e24b0(arg0->unknown_cc_, data_ov023_021fd5d6[var1], var7, 8, 0xf, 1, 3, 0, 0);
@@ -235,7 +235,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
             }
         }
         FlushList(arg0, var0);
-        func_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var15, var14);
+        SetLayoutGroupPosition_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var15, var14);
         SetEntryOff(arg0, 0xb);
     } else if (IsItemEquippedByPartyMember_020dd718(arg0->unknown_77a_, arg0->unknown_4c_->unknown_16_)) {
         short var19;
@@ -250,7 +250,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         short var28, var29;
         short var30, var31;
         short var32, var33;
-        func_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var33, &var32);
+        MoveTextWindowToLayoutGroup_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var33, &var32);
         SetEntryOn(arg0, 0xb);
         SetEntryOn(arg0, 0x2d);
         SetEntryOff(arg0, 0x2e);
@@ -293,7 +293,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         for (var1 = 0; var1 < var25; var1++) {
             var21 = var34[var1];
             var20 = (short)(var37[var1] + 12);
-            func_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd5e6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var20)), 10, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd5e6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var20)), 10, 0xf);
             var22 = data_ov023_021fd5f6[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var22, &var29, &var28);
             switch (var20) {
@@ -345,10 +345,10 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
             }
             var24 = data_ov023_021fd5ee[var1];
             SetEntryOn(arg0, var24);
-            func_ov023_021e23d0(arg0->unknown_cc_, var24, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x22)), 8, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, var24, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x22)), 8, 0xf);
         }
         FlushList(arg0, var0);
-        func_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var33, var32);
+        SetLayoutGroupPosition_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var33, var32);
         SetEntryOff(arg0, 0xb);
     } else if (!GetEquipRestrictions_020dd4c4(arg0->unknown_77a_, arg0->unknown_4c_)) {
         short var39;
@@ -366,7 +366,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         short var51, var52;
         short var53, var54;
         short var55, var56;
-        func_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var56, &var55);
+        MoveTextWindowToLayoutGroup_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var56, &var55);
         SetEntryOn(arg0, 0xb);
         SetEntryOff(arg0, 0x2d);
         SetEntryOn(arg0, 0x2e);
@@ -420,7 +420,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         for (var1 = 0; var1 < var48; var1++) {
             var40 = var61[var1];
             var41 = var40 + 12;
-            func_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd606[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var41)), 10, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd606[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var41)), 10, 0xf);
             var42 = data_ov023_021fd60e[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var42, &var52, &var51);
             var43 = var59[var40];
@@ -471,7 +471,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
                 SetEntryOn(arg0, data_ov023_021fd60e[var1]);
                 break;
             }
-            func_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd616[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x20)), 8, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd616[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x20)), 8, 0xf);
             var44 = var58[var40];
             var45 = 9;
             if (var43 == var44) var45 = 0xf;
@@ -507,11 +507,11 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
             }
         }
         FlushList(arg0, var0);
-        func_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var56, var55);
+        SetLayoutGroupPosition_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var56, var55);
         SetEntryOff(arg0, 0xb);
     } else {
         short var62, var63;
-        func_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var63, &var62);
+        MoveTextWindowToLayoutGroup_ov023_021db45c(arg0->unknown_cc_, (struct Struct_ov023_021db45c*)var0, 0xb, &var63, &var62);
         SetEntryOn(arg0, 0xb);
         SetEntryOn(arg0, 0x2c);
 #if defined(jpn)
@@ -523,7 +523,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         }
 
 #endif
-        func_ov023_021e23d0(arg0->unknown_cc_, 0x2c, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x21)), 10, 0xf);
+        SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, 0x2c, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x21)), 10, 0xf);
         SetEntryOff(arg0, 0xa);
         SetEntryOff(arg0, 0xc);
         SetEntryOff(arg0, 0xd);
@@ -531,7 +531,7 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
         SetEntryOff(arg0, 0x2d);
         SetEntryOff(arg0, 0x2e);
         FlushList(arg0, var0);
-        func_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var63, var62);
+        SetLayoutGroupPosition_ov023_021db544(arg0->unknown_cc_, (void*)0xb, var63, var62);
         SetEntryOff(arg0, 0xb);
     }
 

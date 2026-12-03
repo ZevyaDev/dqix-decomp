@@ -13,7 +13,7 @@
 #include <globaldefs.h>
 
 struct MenuObject_ov004_02153978;
-extern "C" void* func_ov023_021f6590(void*);
+extern "C" void* GetMenuGridCursorObject_ov023_021f6590(void*);
 extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(MenuObject_ov004_02153978*);
 typedef void* (*Type_ov004_02153978)(void*, int);
 
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, sh
     short var0 = *arg3;
     *arg2 = var0;
     *arg1 = var0;
-    void* var1 = ((Type_ov004_02153978)func_ov023_021f6590)(arg0, 5);
+    void* var1 = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(arg0, 5);
     if (!var1) return;
     switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
         case 0x1a:
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, sh
             return;
         case 0x1b:
             *arg2 = 0;
-            var1 = ((Type_ov004_02153978)func_ov023_021f6590)(arg0, 0x2a);
+            var1 = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(arg0, 0x2a);
             if (!var1) return;
             switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
                 case 0x1a: *arg3 = 0; return;
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, sh
             }
             break;
         case 0x1c:
-            var1 = ((Type_ov004_02153978)func_ov023_021f6590)(arg0, 0x2b);
+            var1 = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(arg0, 0x2b);
             if (!var1) return;
             switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
                 case 0x1a: *arg2 = 1; return;

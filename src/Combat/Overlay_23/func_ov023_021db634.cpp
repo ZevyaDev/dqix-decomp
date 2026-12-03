@@ -95,7 +95,7 @@ extern "C" Struct_ov023_021ff9e0 data_ov023_021ff9e0;
 extern "C" const short data_ov023_021fd5b8[3];
 
 extern "C" Struct_ov023_021db634_2* FindLayoutGroup_ov023_021db4e4(Struct_ov023_021db634_3* layout, int groupId);
-extern "C" void func_ov023_021e23d0(void* arg0, int arg1, int arg2, unsigned char arg3, unsigned char arg4);
+extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" unsigned int strlen(const char* arg0);
 extern "C" void __clear(void* arg0, unsigned long arg1);
@@ -111,9 +111,9 @@ extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" unsigned int func_ov023_021db564(char* arg0);
 extern "C" void func_ov023_021dbb20(struct Struct_ov023_021db634_7* arg0, struct Struct_ov023_021db634_7* arg1);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
-extern "C" void func_ov023_021db45c(void* arg0, struct Struct_ov023_021db45c* arg1, int arg2, short* arg3, short* arg4);
+extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void DrawLayoutElements_ov023_021e257c(Struct_ov023_021db634_3* layout);
-extern "C" void func_ov023_021db544(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 
 #define SHOW_ELEMENT(layout, id)                                           \
     {                                                                      \
@@ -159,10 +159,10 @@ extern "C" ARM void func_ov023_021db634(Struct_ov023_021db634_3* arg0, Struct_ov
 
     SHOW_ELEMENT(arg0, 0xf);
     SHOW_ELEMENT(arg0, 0xa);
-    func_ov023_021e23d0(arg0, 7, (int)var0, 10, 15);
-    func_ov023_021e23d0(arg0, 8, (int)var0, 10, 15);
-    func_ov023_021e23d0(arg0, 9, (int)var0, 10, 15);
-    func_ov023_021e23d0(arg0, 0xa, (int)var1, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 7, (int)var0, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 8, (int)var0, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 9, (int)var0, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0xa, (int)var1, 10, 15);
     memset(var4, 0, sizeof(var4));
     var13 = 0;
     var5 = data_ov023_021ff9e0.unknown_24_->unknown_8_;
@@ -266,19 +266,19 @@ extern "C" ARM void func_ov023_021db634(Struct_ov023_021db634_3* arg0, Struct_ov
     {
         if (var12 == var13)
             break;
-        func_ov023_021e23d0(arg0, data_ov023_021fd5b8[var12], (int)var4[var12].unknown_0_, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(arg0, data_ov023_021fd5b8[var12], (int)var4[var12].unknown_0_, 10, 15);
     }
     if (var13 != 4)
         HIDE_ELEMENT(arg0, 0xa);
     short var28;
     short var29;
-    func_ov023_021db45c(arg0, (Struct_ov023_021db45c*)arg1, 0xf, &var28, &var29);
+    MoveTextWindowToLayoutGroup_ov023_021db45c(arg0, (Struct_ov023_021db45c*)arg1, 0xf, &var28, &var29);
     if (data_ov023_021ff9e0.unknown1_4_ != NULL)
     {
         arg0->unknown_4_ = arg1;
         arg0->unknown_12_ = 1;
         DrawLayoutElements_ov023_021e257c(arg0);
     }
-    func_ov023_021db544(arg0, (void*)0xf, var28, var29);
+    SetLayoutGroupPosition_ov023_021db544(arg0, (void*)0xf, var28, var29);
     HIDE_ELEMENT(arg0, 0xf);
 }

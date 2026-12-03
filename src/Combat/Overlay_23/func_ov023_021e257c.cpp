@@ -30,10 +30,10 @@ struct Layout_ov023_021e257c {
 };
 
 struct Struct_ov023_021e257c_3;
-extern "C" ARM void* func_ov023_021e27f8(struct Struct_ov023_021e257c_3* arg0, int arg1);
-extern "C" ARM void func_ov023_021e2030(int arg0, int arg1, int arg2, void* arg3);
-extern "C" int func_ov023_021e2c38(void* arg0, int arg1);
-extern "C" void func_ov023_021e2b5c(void* arg0, int arg1, short* arg2, short* arg3);
+extern "C" ARM void* FindLayoutElementGroup_ov023_021e27f8(struct Struct_ov023_021e257c_3* layout, int elementId);
+extern "C" ARM void DrawTextWindowIcon_ov023_021e2030(int textWindow, int x, int y, void* tile);
+extern "C" int IsLayoutGroupShown_ov023_021e2c38(void* layout, int groupId);
+extern "C" void GetLayoutElementPosition_ov023_021e2b5c(void* layout, int elementId, short* x, short* y);
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, int left, int top, int right, int bottom);
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
@@ -52,11 +52,11 @@ extern "C" ARM void DrawLayoutElements_ov023_021e257c(struct Layout_ov023_021e25
 	unsigned short elementIndex;
 	for (elementIndex = 0; elementIndex < layout->elementCount_16_; elementIndex++) {
 		LayoutElement_ov023_021e257c_2* element = &layout->pElements_c_[elementIndex];
-		void* group = func_ov023_021e27f8((struct Struct_ov023_021e257c_3*)layout, element->id_0_);
+		void* group = FindLayoutElementGroup_ov023_021e27f8((struct Struct_ov023_021e257c_3*)layout, element->id_0_);
 		if (!group) continue;
-		if (!func_ov023_021e2c38(layout, *(short*)group)) continue;
+		if (!IsLayoutGroupShown_ov023_021e2c38(layout, *(short*)group)) continue;
 		short x, y;
-		func_ov023_021e2b5c(layout, element->id_0_, &x, &y);
+		GetLayoutElementPosition_ov023_021e2b5c(layout, element->id_0_, &x, &y);
 
 #if defined(jpn)
 		unsigned fontSize;
@@ -110,7 +110,7 @@ extern "C" ARM void DrawLayoutElements_ov023_021e257c(struct Layout_ov023_021e25
 		}
 #if !defined(jpn)
 		case 3:
-			func_ov023_021e2030((int)layout->pTextWindow_4_, x, y, element->content_c_);
+			DrawTextWindowIcon_ov023_021e2030((int)layout->pTextWindow_4_, x, y, element->content_c_);
 			break;
 #endif
 		}

@@ -1,42 +1,42 @@
 #include <globaldefs.h>
 
 struct Struct_ov023_021f6d14_2 {
-    unsigned int unknown_0_;
+    unsigned int startOffset_0_;
     int unknown_4_;
-    struct Struct_ov023_021f6d14_2* unknown_8_;
-    struct Struct_ov023_021f6d14_2* unknown_c_;
+    struct Struct_ov023_021f6d14_2* pPrevious_8_;
+    struct Struct_ov023_021f6d14_2* pNext_c_;
 };
 
-struct Struct_ov023_021f6d14 { char unknown_0_[0x28]; struct Struct_ov023_021f6d14_2* unknown_28_; };
+struct Struct_ov023_021f6d14 { char unknown_0_[0x28]; struct Struct_ov023_021f6d14_2* pUsedObjVRAMRanges_28_; };
 
-// USA: func_ov023_021f6d14
-extern "C" ARM void func_ov023_021f6d14(struct Struct_ov023_021f6d14* arg0, struct Struct_ov023_021f6d14_2* arg1) {
-    if (arg1 == NULL) return;
-    arg1->unknown_8_ = NULL;
-    arg1->unknown_c_ = NULL;
-    struct Struct_ov023_021f6d14_2* var0 = arg0->unknown_28_;
-    if (var0 == NULL) {
-        arg0->unknown_28_ = arg1;
+// USA: ReserveOBJVRAMRange_ov023_021f6d14
+extern "C" ARM void ReserveOBJVRAMRange_ov023_021f6d14(struct Struct_ov023_021f6d14* objectList, struct Struct_ov023_021f6d14_2* range) {
+    if (range == NULL) return;
+    range->pPrevious_8_ = NULL;
+    range->pNext_c_ = NULL;
+    struct Struct_ov023_021f6d14_2* node = objectList->pUsedObjVRAMRanges_28_;
+    if (node == NULL) {
+        objectList->pUsedObjVRAMRanges_28_ = range;
         return;
     }
-    while (var0 != NULL) {
-        if (arg1->unknown_0_ < var0->unknown_0_) {
-            if (var0->unknown_8_ != NULL) {
-                var0->unknown_8_->unknown_c_ = arg1;
+    while (node != NULL) {
+        if (range->startOffset_0_ < node->startOffset_0_) {
+            if (node->pPrevious_8_ != NULL) {
+                node->pPrevious_8_->pNext_c_ = range;
             }
-            arg1->unknown_c_ = var0;
-            arg1->unknown_8_ = var0->unknown_8_;
-            var0->unknown_8_ = arg1;
-            if (var0 == arg0->unknown_28_) {
-                arg0->unknown_28_ = arg1;
+            range->pNext_c_ = node;
+            range->pPrevious_8_ = node->pPrevious_8_;
+            node->pPrevious_8_ = range;
+            if (node == objectList->pUsedObjVRAMRanges_28_) {
+                objectList->pUsedObjVRAMRanges_28_ = range;
             }
             return;
         }
-        if (var0->unknown_c_ == NULL) {
-            var0->unknown_c_ = arg1;
-            arg1->unknown_8_ = var0;
+        if (node->pNext_c_ == NULL) {
+            node->pNext_c_ = range;
+            range->pPrevious_8_ = node;
             return;
         }
-        var0 = var0->unknown_c_;
+        node = node->pNext_c_;
     }
 }

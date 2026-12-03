@@ -10,7 +10,7 @@ struct Struct_ov004_021680cc { Struct_ov004_021680cc_2* unknown_0_; };
 
 struct Party_02053f7c;
 extern "C" short CountOwnedItem_02086aec(struct Party_02053f7c* party, int itemId);
-extern "C" void func_ov023_021f64a8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, int value, int colorIndex);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 #if defined(jpn)
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov004_021680cc(void* arg0) {
         if (var1) var1->unknown_0_->unknown_e0_(var1, var0);
     }
 #else
-    func_ov023_021f64a8(arg0, 0x2b, var0, 0xf);
+    SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x2b, var0, 0xf);
 #endif
 
     unsigned char* var2;
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov004_021680cc(void* arg0) {
             if (var11) var11->unknown_0_->unknown_e0_(var11, var8);
         }
 #else
-        func_ov023_021f64a8(arg0, var5 + 0x21, var8, 0xf);
+        SetMenuNumberLabelValue_ov023_021f64a8(arg0, var5 + 0x21, var8, 0xf);
 #endif
     }
 

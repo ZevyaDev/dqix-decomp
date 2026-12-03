@@ -7,7 +7,7 @@ extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
 extern "C" void __cxa_vec_ctor(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
 extern "C" void* ConstructSPRSprite_0201c0e8(void* element);
 extern "C" void* DestroySPRSprite_0201c108(void* element);
-extern "C" void func_ov030_021d9340(GameResources* arg0);
+extern "C" void InitializeGameResources_ov030_021d9340(GameResources* resources);
 extern "C" void* func_ov030_021d9250(void* arg0);
 extern "C" void* func_ov030_021d9264(void* arg0);
 extern "C" void* func_ov030_021d9278(void* arg0);
@@ -388,7 +388,7 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         var0->unknown_44c4_ = var82;
     }
 
-    func_ov030_021d9340((GameResources*)var0);
+    InitializeGameResources_ov030_021d9340((GameResources*)var0);
     func_02012de4(arg0);
     return var0;
 }

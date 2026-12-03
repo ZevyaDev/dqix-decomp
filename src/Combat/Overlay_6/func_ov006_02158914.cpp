@@ -42,7 +42,7 @@ extern "C" {
 extern const short data_ov006_0215ffca[];
 extern const short data_ov006_0215ffc4[];
 extern const unsigned char data_ov006_0215ffb4[];
-int func_ov023_021e2c38(void*, short);
+int IsLayoutGroupShown_ov023_021e2c38(void*, short);
 }
 
 extern "C" Struct_ov006_02158478* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2*, int);
@@ -153,7 +153,7 @@ extern "C" ARM void func_ov006_02158914(KrakPotMenu_ov006_02157a60* arg0)
     for (unsigned char var0 = 0; data_ov006_0215ffca[var0] >= 0; var0++)
     {
         short var1 = data_ov006_0215ffca[var0];
-        if (func_ov023_021e2c38(arg0->unknown_100_, var1))
+        if (IsLayoutGroupShown_ov023_021e2c38(arg0->unknown_100_, var1))
         {
             short var2;
             short var3;

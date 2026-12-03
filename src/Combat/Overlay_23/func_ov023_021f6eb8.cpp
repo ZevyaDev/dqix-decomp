@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov023_021f6788(void* arg0);
+extern "C" void ResetOutsideTouchAction_ov023_021f6788(void* action);
 
-// USA: func_ov023_021f6eb8
-extern "C" ARM void func_ov023_021f6eb8(void* arg0, int arg1) {
-	if (arg1 >= 3) return;
-	func_ov023_021f6788((char*)arg0 + 0x30 + arg1 * 0x16);
+// USA: ClearMenuOutsideTouchAction_ov023_021f6eb8
+extern "C" ARM void ClearMenuOutsideTouchAction_ov023_021f6eb8(void* objectList, int index) {
+	if (index >= 3) return;
+	ResetOutsideTouchAction_ov023_021f6788((char*)objectList + 0x30 + index * 0x16);
 }

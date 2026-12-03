@@ -7,16 +7,16 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
 struct Struct_0205af18;
 extern "C" void* func_ov023_021fa854(char* arg0, unsigned int arg1);
-extern "C" void func_ov023_021f6e10(void* arg0, int arg1, unsigned int arg2);
+extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int engine, unsigned int paletteIndex);
 extern "C" int GetMessageWindow_020421a0();
 
 extern "C" int func_ov023_021fad20(const void* arg0, const char* arg1, const void** arg2, unsigned int* arg3);
 
 struct SpriteAnimationList_02043368;
 
-struct Struct_ov023_021f6d14_2 { unsigned int unknown_0_; int unknown_4_; void* unknown_8_; void* unknown_c_; };
+struct Struct_ov023_021f6d14_2 { unsigned int startOffset_0_; int unknown_4_; void* pPrevious_8_; void* pNext_c_; };
 struct Struct_ov023_021f6d14;
-extern "C" void func_ov023_021f6d14(struct Struct_ov023_021f6d14* arg0, struct Struct_ov023_021f6d14_2* arg1);
+extern "C" void ReserveOBJVRAMRange_ov023_021f6d14(struct Struct_ov023_021f6d14* objectList, struct Struct_ov023_021f6d14_2* range);
 
 extern const char data_ov023_021fec44[];
 extern const char data_ov023_021fec49[];
@@ -61,14 +61,14 @@ extern "C" ARM void func_ov023_021fab48(void* arg0, void* arg1, const void* arg2
     var4 = GetMenuObjectList_ov011_021849c8(arg1);
     *(int*)((char*)arg0 + Enum_ov023_021fab48_120) = 0;
     *(int*)((char*)arg0 + Enum_ov023_021fab48_124) = var5;
-    func_ov023_021f6d14((struct Struct_ov023_021f6d14*)var4, (struct Struct_ov023_021f6d14_2*)((char*)arg0 + Enum_ov023_021fab48_120));
+    ReserveOBJVRAMRange_ov023_021f6d14((struct Struct_ov023_021f6d14*)var4, (struct Struct_ov023_021f6d14_2*)((char*)arg0 + Enum_ov023_021fab48_120));
 
     for (unsigned int var6 = 0; var6 < *(unsigned short*)((char*)arg0 + Enum_ov023_021fab48_114); var6++) {
         void* var7 = func_ov023_021fa854((char*)arg0 + Enum_ov023_021fab48_36, (unsigned short)var6);
         if (var7 != 0) {
             int var8 = ((int)((OBJSpriteSet*)((int)((char*)arg0 + Enum_ov023_021fab48_36)))->GetMetatilePalette((const OBJSpriteSet::Metatile*)((struct Struct_0205af18*)var7)));
             unsigned char var9 = *(unsigned char*)((char*)arg0 + Enum_ov023_021fab48_116);
-            func_ov023_021f6e10(var4, var9, (unsigned int)var8);
+            ReserveOBJPalette_ov023_021f6e10(var4, var9, (unsigned int)var8);
         }
     }
 
