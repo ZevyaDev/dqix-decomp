@@ -35,49 +35,49 @@ extern "C" void func_ov017_021c9400(int arg0, int arg1, int arg2, struct Struct_
 
 struct Struct_02078754 {
     char unknown_0_[2];
-    short unknown_2_;
-    short unknown_4_;
+    short monsterId_2_;
+    short objectIndex_4_;
     char unknown_6_[0x3e];
-    struct Struct_ov009_0218aa28 unknown_44_;
-    struct Struct_ov009_0218aa28 unknown_50_;
+    struct Struct_ov009_0218aa28 position_44_;
+    struct Struct_ov009_0218aa28 rotation_50_;
     char unknown_5c_[0x56];
-    short unknown_b2_;
+    short moveSpeed_b2_;
     char unknown_b4_[0x166 - 0xb4];
-    unsigned short unknown_166_;
+    unsigned short targetObjectIndex_166_;
     char unknown_168_[0x12];
-    unsigned char unknown_17a_;
+    unsigned char isAlertMarkShown_17a_;
 };
 
-// USA: func_02078754
-extern "C" ARM int func_02078754(struct Struct_02078754* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetMaybeWanderingMonsterByIndex(arg0->unknown_166_);
-    if (var1 == 0) {
+// USA: EnterFieldMonsterEncounterState_02078754
+extern "C" ARM int EnterFieldMonsterEncounterState_02078754(struct Struct_02078754* monster) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* targetObject = gameState->GetMaybeWanderingMonsterByIndex(monster->targetObjectIndex_166_);
+    if (targetObject == 0) {
         return 0;
     }
 
-    struct Struct_ov009_0218aa28 var2 = func_02034104(var1);
-    struct Struct_ov009_0218aa28 var3;
-    Vector3fix_Subtract((const Vector3fix*)&var2, (const Vector3fix*)&arg0->unknown_44_, (Vector3fix*)&var3);
-    Vector3fix_Normalize((const Vector3fix*)&var3, (Vector3fix*)&var3);
-    int var4 = fix32_Atan2(var3.unknown_0_, var3.unknown_8_);
-    SetFacing_02033834((struct Struct_02033834_2*)arg0, var4);
+    struct Struct_ov009_0218aa28 targetPosition = func_02034104(targetObject);
+    struct Struct_ov009_0218aa28 direction;
+    Vector3fix_Subtract((const Vector3fix*)&targetPosition, (const Vector3fix*)&monster->position_44_, (Vector3fix*)&direction);
+    Vector3fix_Normalize((const Vector3fix*)&direction, (Vector3fix*)&direction);
+    int angle = fix32_Atan2(direction.unknown_0_, direction.unknown_8_);
+    SetFacing_02033834((struct Struct_02033834_2*)monster, angle);
 
-    arg0->unknown_b2_ = 0;
-    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)arg0, 0);
-    ((Object3D*)((unsigned char*)arg0))->EnableFlag(0x80);
-    ((Object3D*)((struct Struct_02037d88_8*)arg0))->SetInheritedAlpha(0x1f);
-    arg0->unknown_17a_ = 0;
+    monster->moveSpeed_b2_ = 0;
+    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)monster, 0);
+    ((Object3D*)((unsigned char*)monster))->EnableFlag(0x80);
+    ((Object3D*)((struct Struct_02037d88_8*)monster))->SetInheritedAlpha(0x1f);
+    monster->isAlertMarkShown_17a_ = 0;
 
-    void* var5 = func_0202ae18();
-    if (IsLocalWirelessOn_0202b7d8((int*)var5) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var5) == 0) {
-        int var6 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
-        int var7 = arg0->unknown_2_;
-        struct Struct_ov009_0218aa28* var8 = &arg0->unknown_44_;
-        struct Struct_ov009_0218aa28* var9 = &arg0->unknown_50_;
-        int var10 = (arg0->unknown_4_ - 0x70) % 0xc;
-        if (var10 >= 0 && var10 < 0xc) {
-            func_ov017_021c9400(var6, var10, var7, *var8, *var9, -1);
+    void* wireless = func_0202ae18();
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {
+        int zoneId = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
+        int monsterId = monster->monsterId_2_;
+        struct Struct_ov009_0218aa28* position = &monster->position_44_;
+        struct Struct_ov009_0218aa28* rotation = &monster->rotation_50_;
+        int slotIndex = (monster->objectIndex_4_ - 0x70) % 0xc;
+        if (slotIndex >= 0 && slotIndex < 0xc) {
+            func_ov017_021c9400(zoneId, slotIndex, monsterId, *position, *rotation, -1);
         }
     }
     return 1;

@@ -7,7 +7,7 @@ typedef void (FieldMonster_02076a8c_2::*Type_02000c9c_10)();
 extern Type_02000c9c_10 gFieldMonsterStateUpdateMethods_020e892c[];
 
 extern "C" void func_020332ac(void* arg0);
-extern "C" void func_020790ac(void* arg0);
+extern "C" void UpdateFieldMonsterSearch_020790ac(void* monster);
 
 // USA: UpdateFieldMonster_02076b58
 extern "C" ARM void UpdateFieldMonster_02076b58(FieldMonster_02076a8c_2* monster) {
@@ -18,6 +18,6 @@ extern "C" ARM void UpdateFieldMonster_02076b58(FieldMonster_02076a8c_2* monster
         monster->searchWaitTime_154_ += gameState->GetEffectiveDeltaTime();
     }
     monster->updateCount_150_ += 1;
-    func_020790ac(monster);
+    UpdateFieldMonsterSearch_020790ac(monster);
     (monster->*gFieldMonsterStateUpdateMethods_020e892c[monster->state_130_])();
 }
