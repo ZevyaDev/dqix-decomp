@@ -92,7 +92,7 @@ extern "C" void func_ov017_021b1ca8(int);
 extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0*, unsigned char);
 extern "C" void func_ov006_02157a60(Struct_ov017_021b1564*);
 extern "C" void func_ov006_021576a0(Struct_ov017_021b1564*, SafeAllocator*, void*);
-extern "C" int func_02097a04(VRAMBankSwitch_020979c0*);
+extern "C" int UpdateVRAMBankSwitchLoad_02097a04(VRAMBankSwitch_020979c0*);
 extern "C" void SaveMainBGControl_02074af4(void*);
 extern "C" void SaveSubBGControl_02074b64(BGControlSave_02074b64*);
 extern "C" void* GetNPCManager_0203cf4c();
@@ -104,7 +104,7 @@ extern "C" void UnloadFieldObjects_ov017_021a316c(GameResources*);
 extern "C" void SuspendNPCGraphics_0203d008(unsigned char*);
 extern "C" int func_ov006_02157d7c(Struct_ov017_021b1564*, unsigned int);
 extern "C" void func_ov006_02157cc0(Struct_ov017_021b1564*);
-extern "C" void func_02097b34(VRAMBankSwitch_020979c0*);
+extern "C" void RestoreVRAMBanks_02097b34(VRAMBankSwitch_020979c0*);
 extern "C" void func_ov017_021b14ec(Struct_ov017_021b1564_7*);
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void RestoreMainBGControl_02074bd0(BGControlSave_02074bd0*);
@@ -218,7 +218,7 @@ extern "C" ARM void func_ov017_021b1564(Struct_ov017_021b1564_7* arg0, Queue_020
         ++arg0->unknown_48_;
         return;
     } else if (arg0->unknown_48_ == 3) {
-        if (!func_02097a04(arg0->unknown_1c_)) return;
+        if (!UpdateVRAMBankSwitchLoad_02097a04(arg0->unknown_1c_)) return;
         ++arg0->unknown_48_;
         arg0->unknown_30_ = 0;
         arg0->unknown_31_ = 0;
@@ -248,7 +248,7 @@ extern "C" ARM void func_ov017_021b1564(Struct_ov017_021b1564_7* arg0, Queue_020
     } else if (arg0->unknown_48_ == 5) {
         if (arg0->unknown_49_) {
             func_ov006_02157cc0(data_ov017_021d83ec);
-            func_02097b34(arg0->unknown_1c_);
+            RestoreVRAMBanks_02097b34(arg0->unknown_1c_);
             func_ov017_021b14ec(arg0);
             LoadFileTables_020a0c0c();
             arg0->unknown_1_ = 1;
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov017_021b1564(Struct_ov017_021b1564_7* arg0, Queue_020
         func_ov006_02157cc0(data_ov017_021d83ec);
         data_ov017_021d83ec = 0;
         func_ov017_021b1ca8(0);
-        func_02097b34(arg0->unknown_1c_);
+        RestoreVRAMBanks_02097b34(arg0->unknown_1c_);
         RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)arg0->unknown_20_);
         REG_MAIN_DISPLAY = (REG_MAIN_DISPLAY & ~0x1f00) | (arg0->unknown_34_ << 8);
         RestoreSubBGControl_02074bf4((BGControlSave_02074bf4*)arg0->unknown_20_);

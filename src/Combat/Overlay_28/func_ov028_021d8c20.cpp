@@ -10,7 +10,7 @@ struct GameResources;
 void SetBrightness(GameResources*, int, int);
 
 struct Struct_02097b34;
-extern "C" void func_02097b34(struct Struct_02097b34* arg0);
+extern "C" void RestoreVRAMBanks_02097b34(struct Struct_02097b34* bankSwitch);
 
 struct BGControlSave_02074bd0;
 extern "C" void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* save);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov028_021d8c20(char* arg0) {
     if (((SafeAllocator*)(arg0 + 0x44))->GetSignedAllocator() != 0) {
         ((SafeAllocator*)(arg0 + 0x44))->Destroy();
     }
-    func_02097b34((struct Struct_02097b34*)(arg0 + 0x20));
+    RestoreVRAMBanks_02097b34((struct Struct_02097b34*)(arg0 + 0x20));
     RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(arg0 + 0xc));
 
     void* var2 = *(void**)(arg0 + 0x40);

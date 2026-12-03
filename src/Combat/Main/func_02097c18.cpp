@@ -13,33 +13,33 @@ void UnlockStagedTextureVRAMCopying(void);
 
 struct Struct_02097c18 {
     char unknown_0_[0x1e];
-    unsigned char unknown_1e_;
+    unsigned char engineMask_1e_;
 };
 
-// USA: func_02097c18
-extern "C" ARM void func_02097c18(struct Struct_02097c18* arg0, unsigned char arg1, unsigned int arg2, int arg3, int arg4, int arg5, int arg6, int arg7) {
+// USA: SwitchVRAMBanks_02097c18
+extern "C" ARM void SwitchVRAMBanks_02097c18(struct Struct_02097c18* bankSwitch, unsigned char engineMask, unsigned int textureImageBanks, int texturePaletteBanks, int mainBGBanks, int mainOBJBanks, int subBGBanks, int subOBJBanks) {
     LockStagedTextureVRAMCopying();
-    arg0->unknown_1e_ = arg1;
-    if (arg1 & 1) {
-        unsigned int var0;
-        unsigned short var1;
+    bankSwitch->engineMask_1e_ = engineMask;
+    if (engineMask & 1) {
+        unsigned int remainingBanks;
+        unsigned short textureImageBankCount;
 
-        MapVRAMBanksToTextureImage(arg2);
-        MapVRAMBanksToTexturePalette(arg3);
-        MapVRAMBanksToMainBG(arg4);
-        MapVRAMBanksToMainObj(arg5);
+        MapVRAMBanksToTextureImage(textureImageBanks);
+        MapVRAMBanksToTexturePalette(texturePaletteBanks);
+        MapVRAMBanksToMainBG(mainBGBanks);
+        MapVRAMBanksToMainObj(mainOBJBanks);
 
-        var0 = arg2;
-        var1 = 0;
-        while (var0 != 0) {
-            var1 = var1 + 1;
-            var0 &= var0 - 1;
+        remainingBanks = textureImageBanks;
+        textureImageBankCount = 0;
+        while (remainingBanks != 0) {
+            textureImageBankCount = textureImageBankCount + 1;
+            remainingBanks &= remainingBanks - 1;
         }
-        InitializeTextureImageAllocation(var1, 1);
+        InitializeTextureImageAllocation(textureImageBankCount, 1);
     }
-    if (arg1 & 2) {
-        MapVRAMBanksToSubBG(arg6);
-        MapVRAMBanksToSubObj(arg7);
+    if (engineMask & 2) {
+        MapVRAMBanksToSubBG(subBGBanks);
+        MapVRAMBanksToSubObj(subOBJBanks);
     }
     UpdateVRAMStagingVRAMBanks();
     UnlockStagedTextureVRAMCopying();

@@ -17,8 +17,8 @@ extern "C" void func_ov014_02186a70(void* arg0);
 extern "C" void func_ov014_021868b8(void* arg0, SafeAllocator* arg1);
 extern "C" int func_ov014_02186bc8(void* arg0, unsigned int arg1);
 extern "C" void func_ov014_02186b30(void* arg0);
-extern "C" int func_02097a04(void* arg0);
-extern "C" void func_02097b34(void* arg0);
+extern "C" int UpdateVRAMBankSwitchLoad_02097a04(void* bankSwitch);
+extern "C" void RestoreVRAMBanks_02097b34(void* bankSwitch);
 extern char gMainHeap_02114e20;
 
 struct Struct_ov017_021c03a4 {
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov017_021c03a4(Struct_ov017_021c03a4* arg0) {
         return;
     }
     if (arg0->unknown_24_ == 1) {
-        if (func_02097a04(arg0->unknown_1c_)) {
+        if (UpdateVRAMBankSwitchLoad_02097a04(arg0->unknown_1c_)) {
             arg0->unknown_24_++;
         }
         return;
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov017_021c03a4(Struct_ov017_021c03a4* arg0) {
         return;
     }
     func_ov014_02186b30(arg0->unknown_20_);
-    func_02097b34(arg0->unknown_1c_);
+    RestoreVRAMBanks_02097b34(arg0->unknown_1c_);
     func_ov017_021c0364(arg0);
     LoadFileTables_020a0c0c();
     PopSubOverlay_020a1f4c(1);
