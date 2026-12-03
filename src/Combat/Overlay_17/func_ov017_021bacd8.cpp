@@ -18,7 +18,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void SetCameraFlags_020a28a0(unsigned char* camera, unsigned char flags);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_020a1df8(int overlayEntry);
+extern "C" void func_020a1df8(int arg0);
 
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);

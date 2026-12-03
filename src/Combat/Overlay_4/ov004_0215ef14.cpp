@@ -282,13 +282,13 @@ struct Struct_02000c9c_8;
 struct StringList_02072a68_2;
 
 extern "C" int func_020d2ff0(const char*);
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" struct Struct_ov004_0215f0c0_10* FindMenuObject_ov004_0215e47c(void* menu, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
 extern "C" struct Struct_ov004_0215f0c0_8* func_ov004_0215e438(void* arg0, int arg1);
 extern "C" int GetHaloObject_ov017_021bdbcc(void* gameResources);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
-extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
+extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_0215f0c0_5* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(Struct_ov004_0215f0c0_5* arg0);
@@ -600,7 +600,7 @@ extern "C" ARM int func_ov004_0215f74c(int arg0, int arg1) {
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" int GetEquippedItem_02052df8(struct Struct_ov004_0215f770_3* gameObject, int slot);
 extern "C" struct Struct_ov004_0215f770_2* FindItemData_020dedd0(struct Struct_0200fb08* itemTable, int itemId);
-extern "C" int func_020100bc(GameState* gameState);
+extern "C" int func_020100bc(GameState* arg0);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCameraEye_0202e5c0(struct Struct_ov004_0215f770_4* camera, int x, int y, int z);

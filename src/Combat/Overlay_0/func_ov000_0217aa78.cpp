@@ -16,7 +16,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetPanelSpell_ov000_02171674(void* panel, int index);
 extern "C" int GetPanelAbility_ov000_0217199c(void* panel, int index);
 

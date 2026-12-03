@@ -127,7 +127,7 @@ extern "C" Struct_ov025_021ed634_7* GetEquippedWeaponItemData_02054000(PartyMemb
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" unsigned char GetPartyOrder_020114ec(char*, void*);
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" char* func_ov000_0216fcfc(void* arg0, int arg1);
 extern "C" unsigned int strlen(const char* arg0);

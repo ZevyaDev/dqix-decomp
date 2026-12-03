@@ -79,7 +79,7 @@ extern "C" int SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20* grid, uns
 extern "C" void func_ov023_021f9da0(void* arg0, unsigned char arg1);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int menu, int id, short page, short pageCount);
 extern "C" int func_ov004_021552b8(void* arg0);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 // USA: func_ov004_0215534c
 extern "C" ARM int func_ov004_0215534c(void* arg0) {

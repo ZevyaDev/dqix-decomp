@@ -23,14 +23,14 @@ struct Struct_ov000_0217b518 {
 struct Struct_ov000_02184294_4 {
 #if defined(jpn)
     Struct_ov000_0217b518* unknown_0_;
-    int arg0;
-    int arg1;
+    int unknown_4_;
+    int unknown1_8_;
     Struct_ov000_0217b518* const& inline_ov000_0217b518_2() const {
         return unknown_0_;
     }
 #else
-    int arg0;
-    int arg1;
+    int unknown1_0_;
+    int unknown1_4_;
     Struct_ov000_0217b518* unknown_8_;
 #endif
 };
@@ -73,7 +73,7 @@ extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8*
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int func_ov000_0217ab48(void* arg0);
 extern "C" void ChoosePanelSpell_ov000_02171458(Struct_ov000_0217b518_3* panel);
 extern "C" void func_ov000_0217629c(Struct_ov000_0217b518_3* arg0);
@@ -123,7 +123,7 @@ extern "C" ARM int func_ov000_0217b518(Struct_ov000_0217b518_3* arg0, int arg1, 
         arg0->unknown_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
         func_ov000_02176e3c(data_ov000_02184294.unknown_0_, arg0, arg0->unknown_10_[arg0->unknown_18_],
-                            data_ov000_02184294.arg1, data_ov000_02184294.arg0, 0);
+                            data_ov000_02184294.unknown1_8_, data_ov000_02184294.unknown_4_, 0);
     }
     return -1;
     }
@@ -170,7 +170,7 @@ extern "C" ARM int func_ov000_0217b518(Struct_ov000_0217b518_3* arg0, int arg1, 
         arg0->unknown_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
         func_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_],
-                            data_ov000_02184294.arg1, data_ov000_02184294.arg0, 0);
+                            data_ov000_02184294.unknown1_4_, data_ov000_02184294.unknown1_0_, 0);
     }
     return -1;
 }

@@ -19,7 +19,7 @@ struct Struct_ov000_02170db0_2 {
 };
 
 struct Struct_0201099c_3;
-extern "C" struct Struct_ov000_02170db0_2* func_02053c6c(unsigned char* gameObject);
+extern "C" struct Struct_ov000_02170db0_2* func_02053c6c(unsigned char* arg0);
 
 struct Struct_0203c108_3 {
     #if defined(jpn)

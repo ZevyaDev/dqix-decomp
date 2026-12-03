@@ -183,7 +183,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" double func_02008f5c(double);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int func_ov000_02159cb4(int arg0, int arg1);
 extern "C" void* GetBattleScene_ov000_02160130(void);
