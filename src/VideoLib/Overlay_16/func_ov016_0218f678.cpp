@@ -3,14 +3,14 @@
 
 struct Struct_ov016_0218f678 {
 	char unknown_0_[0xc];
-	NitroVM* unknown_c_;
-	unsigned char unknown_10_;
+	NitroVM* pMachine_c_;
+	unsigned char isReadPending_10_;
 };
 
-// USA: func_ov016_0218f678
-extern "C" ARM void func_ov016_0218f678(Struct_ov016_0218f678* arg0) {
-	if (arg0->unknown_10_ == 1) {
-		NitroVM_AwaitCommandCompletion(arg0->unknown_c_);
+// USA: WaitForMovieFileRead_ov016_0218f678
+extern "C" ARM void WaitForMovieFileRead_ov016_0218f678(Struct_ov016_0218f678* reader) {
+	if (reader->isReadPending_10_ == 1) {
+		NitroVM_AwaitCommandCompletion(reader->pMachine_c_);
 	}
-	arg0->unknown_10_ = 0;
+	reader->isReadPending_10_ = 0;
 }

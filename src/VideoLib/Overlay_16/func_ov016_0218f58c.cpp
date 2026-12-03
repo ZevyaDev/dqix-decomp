@@ -3,20 +3,20 @@
 
 struct Struct_ov016_0218f58c {
 	char unknown_0_[0x8];
-	int unknown_8_;
-	NitroVM* unknown_c_;
-	unsigned char unknown_10_;
+	int position_8_;
+	NitroVM* pMachine_c_;
+	unsigned char isReadPending_10_;
 };
 
-// USA: func_ov016_0218f58c
-extern "C" ARM int func_ov016_0218f58c(Struct_ov016_0218f58c* arg0, void* arg1, int arg2) {
-	if (arg0->unknown_10_ == 1) {
-		NitroVM_AwaitCommandCompletion(arg0->unknown_c_);
-		NitroVM_Seek(arg0->unknown_c_, arg0->unknown_8_, 0);
-		arg0->unknown_10_ = 0;
+// USA: ReadMovieFile_ov016_0218f58c
+extern "C" ARM int ReadMovieFile_ov016_0218f58c(Struct_ov016_0218f58c* reader, void* destination, int size) {
+	if (reader->isReadPending_10_ == 1) {
+		NitroVM_AwaitCommandCompletion(reader->pMachine_c_);
+		NitroVM_Seek(reader->pMachine_c_, reader->position_8_, 0);
+		reader->isReadPending_10_ = 0;
 	}
-	if (NitroVM_ReadSync(arg0->unknown_c_, arg1, arg2) == -1)
+	if (NitroVM_ReadSync(reader->pMachine_c_, destination, size) == -1)
 		return 0;
-	arg0->unknown_8_ += arg2;
+	reader->position_8_ += size;
 	return 1;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov016_0218ef24
-extern "C" ARM int func_ov016_0218ef24(void* arg0) {
-    return *(int*)((char*)arg0 + 0xc);
+// USA: GetMovieFrameCount_ov016_0218ef24
+extern "C" ARM int GetMovieFrameCount_ov016_0218ef24(void* decoder) {
+    return *(int*)((char*)decoder + 0xc);
 }
