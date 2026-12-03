@@ -155,7 +155,7 @@ extern "C" void func_ov017_021b8b34(Struct_ov017_021b7284_2* arg0);
 extern "C" void func_0209b448(Struct_0209afd4_5* arg0, int arg1, Struct_ov017_021b7284_2* arg2, Struct_ov017_021b7284_6* arg3);
 extern "C" GroundAttributes_0204bd7c* func_02033fa0(void* arg0);
 extern "C" unsigned short GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c* groundAttributes);
-extern "C" Struct_02099a68* func_02011584(void* gameState);
+extern "C" Struct_02099a68* func_02011584(void* arg0);
 extern "C" int func_02099a68(Struct_02099a68* arg0, unsigned short arg1);
 extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
 extern "C" void PickBattleEncounterMonsters_0209afd4(Struct_0209afd4_5* battleEncounterGroups, short monsterId, short groupId, short monsterGroupId, Struct_ov017_021b7284_2* pickedMonsters, Struct_ov017_021b7284_6* activeZone);

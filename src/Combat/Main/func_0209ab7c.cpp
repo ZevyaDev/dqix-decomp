@@ -27,7 +27,7 @@ struct Struct_0209ab7c_4 {
     int vocation_950_;
 };
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 // USA: CollectVocationSpellIds_0209ab7c
 extern "C" ARM int CollectVocationSpellIds_0209ab7c(struct Struct_0209ab7c_3* table, unsigned char* partyMemberBase, unsigned char* spellIds,

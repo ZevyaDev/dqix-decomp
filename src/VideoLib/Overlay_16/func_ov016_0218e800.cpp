@@ -104,7 +104,7 @@ extern "C" void* func_ov016_0218fcd4(void);
 extern "C" void* func_ov016_0218fd50(void);
 extern "C" void* func_ov016_0218fdc0(void);
 extern "C" void* func_ov016_0218fe30(void);
-extern "C" void func_020ca458(unsigned int value, void* dest, unsigned int size);
+extern "C" void func_020ca458(unsigned int arg0, void* arg1, unsigned int arg2);
 extern unsigned char data_ov016_02191d78[];
 
 // USA: func_ov016_0218e800

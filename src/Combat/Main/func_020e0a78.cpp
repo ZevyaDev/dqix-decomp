@@ -25,8 +25,8 @@ struct Struct_020e0a78 {
 };
 
 extern "C" void *func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
-extern "C" void VectorizedInvertedMemcpy(void *dst, void *src, unsigned int size);
+extern "C" int func_02046708(GlobalFlags_02012de8 *arg0, unsigned int arg1);
+extern "C" void VectorizedInvertedMemcpy(void *arg0, void *arg1, unsigned int arg2);
 extern "C" void DrawTreasureMapTitle_020e0df8(void*, int, int, int);
 extern "C" void DrawTreasureMapDiscoveredAndClearedBy_020e0cfc(void*, int, int, int);
 extern "C" void DrawTreasureMapTreasureList_020e0b4c(void *display, void *characterData, int characterDataOffset, int characterDataSize);

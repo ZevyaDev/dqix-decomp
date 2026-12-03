@@ -23,7 +23,7 @@ struct PacEntry_02020aec;
 extern "C" void LoadStringList_020728ac(void* stringList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize, int, int, int);
 struct Struct_0208df10;
 extern "C" void func_0208df10(Struct_0208df10* arg0);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" signed char GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 struct Struct_0208df20;
 extern "C" void func_0208df20(Struct_0208df20* arg0, void* arg1, int arg2, int arg3, int arg4, void* arg5);

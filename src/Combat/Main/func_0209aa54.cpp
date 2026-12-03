@@ -27,7 +27,7 @@ struct Struct_0209aa54_4 {
     int vocation_950_;
 };
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void LearnSpell_02083b60(unsigned char* memberData, int spellId);
 
 // USA: LearnVocationSpellsAboveLevel_0209aa54

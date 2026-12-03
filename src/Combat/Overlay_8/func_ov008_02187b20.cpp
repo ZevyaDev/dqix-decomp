@@ -182,7 +182,7 @@ extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int in
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char* window, int index, unsigned char alignment);
 extern "C" void AppendTextColorTag_02041e70(char* buffer, int colorIndex);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 

@@ -2,8 +2,8 @@
 
 #include "Combat/DistanceSort.h"
 
-extern "C" int _fls(int a, int b);
-extern "C" int _fgr(int a, int b);
+extern "C" int _fls(int arg0, int arg1);
+extern "C" int _fgr(int arg0, int arg1);
 
 // USA: func_02056c3c
 extern "C" ARM void func_02056c3c(void* arg0, struct Struct_02056c3c* arg1, const int arg2, const int arg3) {

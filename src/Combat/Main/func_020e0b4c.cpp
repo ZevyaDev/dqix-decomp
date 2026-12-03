@@ -22,7 +22,7 @@ extern "C" void func_02023064(struct Struct_020200c0_3* arg0, unsigned int arg1,
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int DrawCanvasText_0205b234(void*, short, short, int, unsigned char, unsigned char);
 
 #if defined(jpn)

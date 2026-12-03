@@ -173,7 +173,7 @@ extern "C" void func_020117cc(char* arg0, DetailedTreasureMapData* arg1);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
-Struct_ov023_021eefd0_3* func_ov017_021b8478(void* battleManager);
+Struct_ov023_021eefd0_3* func_ov017_021b8478(void* arg0);
 Struct_ov023_021eefd0_8 func_ov023_021ed804(Struct_ov023_021eefd0_8 arg0, void* arg1);
 #if !defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021eefd0_9* window, const char* text, int arg2, int arg3);
@@ -183,9 +183,9 @@ int IsNotLocalWirelessGuest_0202c508(void* wireless);
 int IsLocalWirelessGuest_0202c540(void* wireless);
 int IsMessageDismissed_ov023_021f4fc8();
 Struct_ov023_021eefd0_2* GetZone3D_02012fe4();
-void func_020426bc(void* text, char* outGlyphIndices, int font);
-void VectorizedMemset(void* dst, int value, unsigned int size);
-void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int size);
+void func_020426bc(void* arg0, char* arg1, int arg2);
+void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 void func_02011744(GameState* arg0);
 }
 

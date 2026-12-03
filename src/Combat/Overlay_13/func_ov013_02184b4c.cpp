@@ -14,7 +14,7 @@
 
 #pragma opt_arithtransformation off
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 
 // USA: SetSkillPointAllocationMember_ov013_02184b4c

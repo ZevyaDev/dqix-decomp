@@ -131,7 +131,7 @@ extern "C" {
 void DestroyAccoladeDisplay_ov023_021eb26c(void* display);
 void CloseMessageWindow_02043124(MessageWindow_02021b84* window);
 unsigned int GetMainBGAssignedVRAMSize();
-void func_020ca458(int value, void* destination, unsigned int size);
+void func_020ca458(int arg0, void* arg1, unsigned int arg2);
 void ResetTextWindowManager_0205d048(Struct_02081870_2* windowManager);
 void* GetZone3D_02012fe4();
 }

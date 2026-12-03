@@ -32,10 +32,10 @@ struct Struct_02086f24_5 {
 };
 extern "C" struct Struct_02089fb0* FindPresetEntry_02089fb0(struct Struct_02086f24_5* table, int id);
 
-extern "C" int func_020426bc(char* text, unsigned char* outGlyphIndices, int font);
+extern "C" int func_020426bc(char* arg0, unsigned char* arg1, int arg2);
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_020a93e0 {

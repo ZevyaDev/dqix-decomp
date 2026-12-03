@@ -66,7 +66,7 @@ extern const Struct_ov008_0218b31c data_ov008_0218b328;
 extern const Struct_ov008_0218b31c data_ov008_0218b334;
 extern const Struct_ov008_0218b31c data_ov008_0218b31c;
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_ov008_02184a4c {
     void* unknown_0_;
@@ -210,7 +210,7 @@ struct Struct_ov008_02184a4c_12 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" char* func_0205ec34(void);
-extern "C" int func_0206dfb0(char* flagManager, char* flags, int flagIndex);
+extern "C" int func_0206dfb0(char* arg0, char* arg1, int arg2);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);

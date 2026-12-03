@@ -122,12 +122,12 @@ extern "C" ARM struct Struct_ov013_02187a58_3* func_0208e024(struct Struct_0208e
 extern "C" ARM struct Struct_ov013_02187a58_3* func_0208e06c(struct Struct_0208e06c* arg0, int arg1);
 extern "C" ARM void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" ARM int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetMessageWindow_020421a0(void);
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" float _ffltu(unsigned int v);
+extern "C" float _ffltu(unsigned int arg0);
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4,
                               unsigned char arg5, short* arg6, short* arg7, int arg8);

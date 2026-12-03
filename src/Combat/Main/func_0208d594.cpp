@@ -24,7 +24,7 @@ extern "C" void AppendQuestMessage_0208d928(struct Struct_0208d594_2* questMessa
 
 extern const char data_020f1244[];
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 // USA: RunAppendQuestMessageCommand_0208d594
 extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* params) {

@@ -39,7 +39,7 @@ extern "C" struct Struct_ov000_0217c32c_4* GetEquippedWeaponItemData_02054000(st
 
 struct PartyMember_02052e14;
 extern "C" short* GetEquippedItems_02052e14(struct PartyMember_02052e14* gameObject);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 
 struct SkillTable_0200f3a4_8;
 extern "C" void ClearSkillTable_0209a338(struct SkillTable_0200f3a4_8* table);

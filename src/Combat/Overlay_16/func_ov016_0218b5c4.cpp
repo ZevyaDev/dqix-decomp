@@ -118,7 +118,7 @@ extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void func_0209c2b8(void* arg0);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c();
 #if defined(jpn)
 extern "C" void func_ov016_0218d2f4(char* arg0, char* arg1, Struct_ov016_0218b5c4* arg2, Struct_ov016_0218b5c4_2* arg3, int arg4);

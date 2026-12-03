@@ -58,8 +58,8 @@ struct Struct_02089b90 {
     void* unknown_4_;
 };
 
-extern "C" int func_020d2ff0(const char* string);
-extern "C" float _fflt(int v);
+extern "C" int func_020d2ff0(const char* arg0);
+extern "C" float _fflt(int arg0);
 extern "C" float _fdiv(float arg0, float arg1);
 
 // USA: RunAppendPresetEntryCommand_02089b90

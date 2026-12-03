@@ -11,7 +11,7 @@ struct Struct_0201c3a4 {
     int unknown_0_;
     void* unknown_4_;
 };
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_02089ac0 {
     char unknown_0_[0x14];

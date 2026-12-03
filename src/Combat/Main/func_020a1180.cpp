@@ -18,7 +18,7 @@ struct Struct_020a1180 {
 };
 extern "C" void func_020a1380(struct Struct_020a1180* arg0);
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_020a1180_2;
 struct Struct_020a1568;

@@ -41,7 +41,7 @@ struct Struct_ov025_021ef988_15 {
 struct Struct_ov025_021ef9a8;
 
 extern "C" Struct_ov025_021e58f0* GetBattleScene_ov000_02160130(void);
-extern "C" Struct_ov025_021e58f0_2* func_ov017_021b8478(void* battleManager);
+extern "C" Struct_ov025_021e58f0_2* func_ov017_021b8478(void* arg0);
 struct Struct_02018f6c_2;
 extern "C" void func_02018f6c(Struct_02018f6c_2*, short);
 extern "C" void ResetBACTCommandState_ov025_021e3158(Struct_ov025_021ef9a8* state);

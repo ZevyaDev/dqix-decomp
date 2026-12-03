@@ -59,7 +59,7 @@ struct Struct_0205faf4_20 {
     struct Struct_0205faf4_20* unknown_c_;
 };
 
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void GetPartyMemberObjectIndices_02010890(GameState*, int*, int*);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int GetMessageChoice_020457e0(int);
@@ -97,7 +97,7 @@ struct Struct_0205faf4_5 {
     unsigned int unknown_10_0_:10, unknown_11_2_:10, unknown_12_4_:10;
     unsigned int unknown_14_0_:10;
 };
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 struct Struct_0205faf4_6 { char unknown_0_[8]; unsigned int unknown_8_0_:18, unknown_a_2_:1; };
 struct QuestManager_0205faf4_7;
@@ -107,13 +107,13 @@ extern "C" int func_0206474c(struct Struct_0203d028_2* arg0, int arg1, int arg2)
 extern "C" int func_0206483c(struct Struct_0203d028_2* arg0, char* arg1);
 extern "C" void* func_02064904(void* arg0, int arg1, unsigned int arg2);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" short CountUsedEquipmentBagSlots_0207c638(void* bag, unsigned int category);
 struct Struct_0205faf4_9 { int unknown_0_[6]; };
 struct Struct_0205faf4_10 { int unknown_0_; int unknown_4_; unsigned int unknown_8_0_:9, unknown_9_1_:3; };
 extern "C" void* InitItemTable_020de824(void* itemTable);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" struct Struct_0205faf4_10* GetItemTableEntry_020deb24(struct Struct_0205faf4_9* itemTable, int index);
 extern "C" int LoadItemTableByIds_020de9a4(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, void* itemIds, unsigned short itemIdCount);
 struct PartyMember_0205faf4_11;

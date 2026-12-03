@@ -8,7 +8,7 @@
 
 struct VRAMBankSwitch_020979c0;
 extern "C" void ResetVRAMBankSwitch_020979f4(VRAMBankSwitch_020979c0* bankSwitch);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern int gMainHeap_02114e20;
 

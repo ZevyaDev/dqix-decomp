@@ -27,7 +27,7 @@ struct Struct_0209ac28_4 {
     int vocation_950_;
 };
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 // USA: IsSpellAvailableInVocation_0209ac28
 extern "C" ARM int IsSpellAvailableInVocation_0209ac28(struct Struct_0209ac28_3* table, unsigned char* partyMemberBase, int spellId) {

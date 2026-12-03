@@ -179,7 +179,7 @@ struct SpellTable_0201099c_18 {
 };
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void ClearPresetTable_02089db4(Struct_0201099c_6* table);
 extern "C" void ResetPresetTable_02089ddc(Struct_0201099c_6* table);
 extern "C" void LoadPresetTable_02089de8(void* table, void* allocator, const char* path);
@@ -187,13 +187,13 @@ extern "C" void* func_0208a018(unsigned char* arg0, int arg1);
 extern "C" void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember);
 extern "C" void func_02086598(Struct_0201099c_15* arg0, int arg1);
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
+extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
 extern "C" void ClearSpellTable_0209a804(int* table);
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18* table, void* block);
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16* pattyMember);
 extern "C" void func_020865b8(Struct_0201099c_17* arg0, int arg1);
 extern "C" void InitItemTable_020de824(void* itemTable);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" int LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, const void* categories, short categoryCount);
 extern "C" void* ClearLevelEntries_0208247c(void* levelEntries);
 extern "C" void InitPartyMemberData_02082828(Struct_0201099c_13* memberData);

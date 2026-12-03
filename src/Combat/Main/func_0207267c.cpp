@@ -10,7 +10,7 @@
 struct Struct_0207267c { short id_0_; int pText_4_; };
 struct Struct_02072a28;
 extern "C" void AppendStringListEntry_02072a28(Struct_02072a28* stringList, Struct_0207267c* entry);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 struct Struct_02108db0_2 {
     unsigned char skippedStringCount_0_;
     unsigned char unknown_1_;

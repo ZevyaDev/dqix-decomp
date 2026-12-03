@@ -13,9 +13,9 @@
 
 struct VRAMBankSwitch_020979c0;
 extern "C" void ResetVRAMBankSwitch_020979f4(struct VRAMBankSwitch_020979c0* bankSwitch);
-extern "C" void func_020a1e54(int isPreviousReloaded);
+extern "C" void func_020a1e54(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 

@@ -21,5 +21,5 @@ struct MapList_0201cb60_2 {
     int unknown_8_;
 };
 
-extern "C" void *func_02011584(void *gameState);
+extern "C" void *func_02011584(void *arg0);
 extern "C" MapListEntry_0201cb60 *FindMapListEntryByShortName_0209998c(MapList_0201cb60_2 *mapList, const char *mapShortName);

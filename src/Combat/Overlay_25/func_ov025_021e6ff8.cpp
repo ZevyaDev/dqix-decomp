@@ -20,9 +20,9 @@ struct Struct_ov025_021e6ff8 {
     fix32_t yaw_c_;
     fix32_t height_10_;
     fix32_t distance_14_;
-    int arg18;
+    int unknown_18_;
     int maxSpeed_1c_;
-    int arg20;
+    int unknown_20_;
     unsigned char mode_24_;
 };
 
@@ -92,6 +92,6 @@ extern "C" ARM int RunBACTMoveCameraOrbitCommand_ov025_021e6ff8(Struct_ov025_021
         orbit.y = (int)(4096.0f * height);
         orbit.z = (int)(4096.0f * distance);
     }
-    func_0202edf8((char*)camera, (int)&orbit, command->arg18, command->maxSpeed_1c_, command->arg20);
+    func_0202edf8((char*)camera, (int)&orbit, command->unknown_18_, command->maxSpeed_1c_, command->unknown_20_);
     return 1;
 }

@@ -56,7 +56,7 @@ extern "C" void func_ov017_021d4ad8(Struct_ov017_021d4e38_2* arg0, float arg1);
 
 extern "C" void func_0200159c(int arg0) __attribute__((noreturn));
 extern "C" void func_02001878(void* arg0);
-extern "C" float _d2f(double v);
+extern "C" float _d2f(double arg0);
 extern "C" double ComputeSine_02009424(double angle);
 extern "C" double func_02008dcc(double arg0);
 extern int data_020eec2c;

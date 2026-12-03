@@ -143,7 +143,7 @@ extern "C" Struct_ov023_021f1234_4* GetMessageWindow_020421a0();
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void* panel);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -152,7 +152,7 @@ int IsMainBrightnessTransitionActive(GameResources* resources);
 extern "C" void func_020de868(void* arg0);
 extern "C" void CreateSkillEntriesPanelAllocators_ov013_02186e74(Struct_ov002_021682c0* panel, SafeAllocator* allocator);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 
 extern "C" {

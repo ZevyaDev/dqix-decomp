@@ -142,7 +142,7 @@ extern "C" void func_ov003_02158140(Struct_ov003_021575dc_2*, int);
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" ARM int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);

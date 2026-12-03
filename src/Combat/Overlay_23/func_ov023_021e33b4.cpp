@@ -158,7 +158,7 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 
 int IsMainBrightnessTransitionActive(GameResources* resources);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" void LoadItemTableByCategory_020dea40(void* itemTable, void* allocator, void* fileData, int fileSize, int category);
 extern "C" int GetItemTableSlotCount_020deb08(ItemTable_020deb08* itemTable);
 extern "C" void GetItemTableEntry_020deb24(Struct_0205faf4_9* itemTable, int index);
@@ -176,12 +176,12 @@ extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCameraEye_0202e5c0(Camera_0202e5c0* camera, int x, int y, int z);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
-extern "C" void func_020c54a4(int isEnabled, unsigned int type, unsigned int depthShift, unsigned short offset);
+extern "C" void func_020c54a4(int arg0, unsigned int arg1, unsigned int arg2, unsigned short arg3);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_ov023_021e20c0(void* arg0);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
-extern "C" void func_020c555c(int edgeColors);
+extern "C" void* func_02053c6c(unsigned char* arg0);
+extern "C" void func_020c555c(int arg0);
 extern "C" void func_ov023_021e33a0(char* arg0, signed char arg1);
 extern "C" void func_ov005_02159c24(Struct_ov005_02159c24*, void*, void*);
 

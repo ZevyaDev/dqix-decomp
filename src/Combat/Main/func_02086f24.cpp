@@ -142,12 +142,12 @@ extern "C" void LoadPresetTable_02089de8(void* table, void* allocator, const cha
 extern "C" Struct_02086f24* FindPresetEntry_02089fb0(Struct_02086f24_5* table, int id);
 extern "C" void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember);
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" int func_020426bc(const void* text, void* outGlyphIndices, int font);
+extern "C" int func_020426bc(const void* arg0, void* arg1, int arg2);
 extern "C" void InitPartyMemberData_02082828(Struct_02086f24_2* memberData);
 extern "C" void BuildPartyMemberData_02082d6c(Struct_02086f24_2* memberData, PattyMember_0201099c_20* pattyMember);
 extern "C" void func_02082fc4(void* arg0, void* arg1);
 extern "C" void InitItemTable_020de824(void* itemTable);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" int func_020def44(int arg0, int arg1, int arg2, short arg3);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void ClearSpellTable_0209a804(int* table);

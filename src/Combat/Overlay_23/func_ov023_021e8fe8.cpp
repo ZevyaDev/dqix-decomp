@@ -19,7 +19,7 @@ extern "C" void GetElapsedMultiplayerTime_020104cc(struct GameState_020104cc* ga
 extern "C" void* func_0202ae18(void);
 extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
 
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 
 // USA: GetPlayTimeWithElapsedTime_ov023_021e8fe8
 extern "C" ARM struct PlayTime_020ac4f8 GetPlayTimeWithElapsedTime_ov023_021e8fe8(struct PlayTime_020ac4f8 playTime, int isMultiplayerTime) {
