@@ -77,7 +77,7 @@ extern "C" ARM void UpdateMainMenuWindow_ov002_021622ec(char *arg0) {
                         *(int *) (arg0 + 0x1000 + RG(0xbb8, 0xa80)) = 2;
                         *(int *) (arg0 + 0x1000 + RG(0xbc0, 0xa88)) = 0;
                     } else {
-                        func_ov017_021a120c((GameResources*)var3, 3, GetProtagonistObjectIndex_020100a8(var2));
+                        OpenEquipMenu_ov017_021a120c((GameResources*)var3, 3, GetProtagonistObjectIndex_020100a8(var2));
                         *(int *) (arg0 + 0x1000 + RG(0xbb8, 0xa80)) = RG(0x2b, 0x2e);
                         *(int *) (arg0 + 0x1000 + RG(0xbc0, 0xa88)) = 0;
                         GetZone3D_02012fe4();
