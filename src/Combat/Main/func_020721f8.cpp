@@ -1,26 +1,26 @@
 #include <globaldefs.h>
-extern "C" struct Struct_020721f8* func_02072238(struct Struct_020721f8_2*, int);
+extern "C" struct Struct_020721f8* FindNextAlchemyRecipeByName_02072238(struct Struct_020721f8_2*, int);
 
 struct Struct_020721f8 {
     unsigned char unknown_0_[0x1a];
-    short unknown_1a_;
-    struct Struct_020721f8* unknown_1c_;
+    short nameSortIndex_1a_;
+    struct Struct_020721f8* pNext_1c_;
 };
 
 struct Struct_02071ffc_3 {
-    struct Struct_020721f8* unknown_0_;
+    struct Struct_020721f8* pFirstRecipe_0_;
 };
 
 
-// USA: func_020721f8
-extern "C" ARM void func_020721f8(struct Struct_02071ffc_3* arg0) {
-    struct Struct_020721f8* var0;
-    arg0->unknown_0_ = func_02072238((struct Struct_020721f8_2*)(arg0), (int)(-1));
-    if (arg0->unknown_0_ == NULL) return;
-    var0 = arg0->unknown_0_;
-    while (var0 != NULL) {
-        struct Struct_020721f8* var1 = func_02072238((struct Struct_020721f8_2*)(arg0), (int)(var0->unknown_1a_));
-        var0->unknown_1c_ = var1;
-        var0 = var1;
+// USA: SortAlchemyRecipeListByName_020721f8
+extern "C" ARM void SortAlchemyRecipeListByName_020721f8(struct Struct_02071ffc_3* recipeList) {
+    struct Struct_020721f8* recipe;
+    recipeList->pFirstRecipe_0_ = FindNextAlchemyRecipeByName_02072238((struct Struct_020721f8_2*)(recipeList), (int)(-1));
+    if (recipeList->pFirstRecipe_0_ == NULL) return;
+    recipe = recipeList->pFirstRecipe_0_;
+    while (recipe != NULL) {
+        struct Struct_020721f8* nextRecipe = FindNextAlchemyRecipeByName_02072238((struct Struct_020721f8_2*)(recipeList), (int)(recipe->nameSortIndex_1a_));
+        recipe->pNext_1c_ = nextRecipe;
+        recipe = nextRecipe;
     }
 }
