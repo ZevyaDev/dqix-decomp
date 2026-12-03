@@ -41,7 +41,7 @@ enum { Enum_ov003_0215ddc0_2 = 2 };
 
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
-extern "C" void func_ov003_0215de6c(char* arg0, void* arg1);
+extern "C" void BuildInnGoldText_ov003_0215de6c(char* inn, void* buffer);
 #if !defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov003_0215ddc0(char* arg0) {
     *(unsigned char*)(arg0 + Enum_ov003_0215ddc0_333) = 1;
 
     memset(*(void**)(arg0 + Enum_ov003_0215ddc0_124), 0, Enum_ov003_0215ddc0_2400);
-    func_ov003_0215de6c(arg0, *(void**)(arg0 + Enum_ov003_0215ddc0_124));
+    BuildInnGoldText_ov003_0215de6c(arg0, *(void**)(arg0 + Enum_ov003_0215ddc0_124));
 
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0 + Enum_ov003_0215ddc0_152, *(void**)(arg0 + Enum_ov003_0215ddc0_124), 0, 0, 0, 1, 0);

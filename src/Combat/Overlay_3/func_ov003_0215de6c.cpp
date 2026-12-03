@@ -23,29 +23,29 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 
-// USA: func_ov003_0215de6c
-extern "C" ARM void func_ov003_0215de6c(char* arg0, void* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = GetMessageWindow_020421a0();
-    void* var2 = GetParty_02010828(var0);
+// USA: BuildInnGoldText_ov003_0215de6c
+extern "C" ARM void BuildInnGoldText_ov003_0215de6c(char* inn, void* buffer) {
+    GameState* gameState = GameState::GetInstance();
+    int messageWindow = GetMessageWindow_020421a0();
+    void* party = GetParty_02010828(gameState);
 
-    unsigned char var3 = *(unsigned char*)(arg0 + Enum_ov003_0215de6c_955);
-    int var4 = *(int*)((char*)var2 + 0xf6c);
-    if (var3 == 2) {
-        var4 -= *(int*)(arg0 + Enum_ov003_0215de6c_972);
+    unsigned char goldMode = *(unsigned char*)(inn + Enum_ov003_0215de6c_955);
+    int gold = *(int*)((char*)party + 0xf6c);
+    if (goldMode == 2) {
+        gold -= *(int*)(inn + Enum_ov003_0215de6c_972);
     }
 
-    ClearMessageParams_02046380((void*)var1);
+    ClearMessageParams_02046380((void*)messageWindow);
 
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, 0, var4);
-    SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 7);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, gold);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 7);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
 
 #if defined(jpn)
-    int var5 = ((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0x7c)))->GetString(0xa));
-    func_020474a8(var1, 8, (void*)var5, arg1);
+    int goldFormat = ((int)((StringList*)((Struct_0201099c_3*)(inn + 0x7c)))->GetString(0xa));
+    func_020474a8(messageWindow, 8, (void*)goldFormat, buffer);
 #else
-    int var6 = ((int)GetGameString((eGameString)(0x3f1)));
-    func_02046608(var1, 8, (void*)var6, arg1, 0x100, 0, 0);
+    int goldFormat = ((int)GetGameString((eGameString)(0x3f1)));
+    func_02046608(messageWindow, 8, (void*)goldFormat, buffer, 0x100, 0, 0);
 #endif
 }

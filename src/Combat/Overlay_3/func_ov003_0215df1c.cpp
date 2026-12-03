@@ -15,7 +15,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int func_020420e8(char* arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" char* GetMessageWindow_020421a0(void);
-extern "C" void func_ov003_0215e13c(char* arg0, char* arg1, int arg2);
+extern "C" void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, char* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -125,7 +125,7 @@ extern "C" ARM void func_ov003_0215df1c(struct Struct_ov003_0215df1c* arg0) {
 #else
     memset(arg0->unknown_7c_, 0, 0x960);
 #endif
-    func_ov003_0215e13c((char*)arg0, arg0->unknown_7c_, 0);
+    BuildInnMenuText_ov003_0215e13c((char*)arg0, arg0->unknown_7c_, 0);
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0->unknown_98_, arg0->unknown_7c_, 0, 1, 0, 1, 0);
 #else

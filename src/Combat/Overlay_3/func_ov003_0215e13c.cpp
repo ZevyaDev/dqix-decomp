@@ -21,25 +21,25 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 extern char data_ov003_0217ff3e;
 
-// USA: func_ov003_0215e13c
-extern "C" ARM void func_ov003_0215e13c(char* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
+// USA: BuildInnMenuText_ov003_0215e13c
+extern "C" ARM void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    signed char var0 = *(signed char*)(arg0 + Enum_ov003_0215e13c_961);
-    if (arg2) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    signed char cursorIndex = *(signed char*)(inn + Enum_ov003_0215e13c_961);
+    if (hasFrame) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    struct Struct_0201099c_3* var1 = (struct Struct_0201099c_3*)(arg0 + Enum_ov003_0215e13c_100);
-    int var2 = 0;
-    while (var2 < *(unsigned char*)(arg0 + Enum_ov003_0215e13c_960)) {
-        unsigned char var3 = *(unsigned char*)(arg0 + var2 + Enum_ov003_0215e13c_957);
-        int var4 = ((int)((StringList*)(var1))->GetString(var3));
-        AppendMenuEntry_02041b70(arg1, var2, (const char*)var4);
-        if (var2 != *(unsigned char*)(arg0 + Enum_ov003_0215e13c_960) - 1) {
-            AppendText_02042058(arg1, &data_ov003_0217ff3e);
+    struct Struct_0201099c_3* strings = (struct Struct_0201099c_3*)(inn + Enum_ov003_0215e13c_100);
+    int i = 0;
+    while (i < *(unsigned char*)(inn + Enum_ov003_0215e13c_960)) {
+        unsigned char option = *(unsigned char*)(inn + i + Enum_ov003_0215e13c_957);
+        int optionName = ((int)((StringList*)(strings))->GetString(option));
+        AppendMenuEntry_02041b70(buffer, i, (const char*)optionName);
+        if (i != *(unsigned char*)(inn + Enum_ov003_0215e13c_960) - 1) {
+            AppendText_02042058(buffer, &data_ov003_0217ff3e);
         }
-        var2++;
+        i++;
     }
 }
