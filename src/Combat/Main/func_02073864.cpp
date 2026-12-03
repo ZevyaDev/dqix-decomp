@@ -9,7 +9,7 @@ struct Struct_02072a28;
 struct Struct_02108db0 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short idFilterCount_2_;
     char* unknown_4_;
     short* unknown_8_;
     SafeAllocator* unknown_c_;
@@ -30,7 +30,7 @@ extern "C" ARM void func_02073864(Struct_02072a28* arg0, SafeAllocator* arg1, co
         data_02108db0.unknown_10_ = arg0;
         data_02108db0.unknown_c_ = arg1;
         data_02108db0.unknown_8_ = arg3;
-        data_02108db0.unknown_2_ = arg4;
+        data_02108db0.idFilterCount_2_ = arg4;
         data_02108db0.unknown_4_ = NULL;
         data_02108db0.unknown_0_ = arg5;
         var1.Initialize();

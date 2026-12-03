@@ -7,50 +7,50 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-struct Struct_0207267c { short unknown_0_; int unknown_4_; };
+struct Struct_0207267c { short id_0_; int pText_4_; };
 struct Struct_02072a28;
-extern "C" void func_02072a28(Struct_02072a28* arg0, Struct_0207267c* arg1);
+extern "C" void AppendStringListEntry_02072a28(Struct_02072a28* stringList, Struct_0207267c* entry);
 extern "C" int func_020d2ff0(const char* string);
 struct Struct_02108db0_2 {
-    unsigned char unknown_0_;
+    unsigned char skippedStringCount_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    char* unknown_4_;
-    short* unknown_8_;
-    SafeAllocator* unknown_c_;
-    Struct_02072a28* unknown_10_;
+    unsigned short idFilterCount_2_;
+    char* pDestination_4_;
+    short* pIdFilter_8_;
+    SafeAllocator* pAllocator_c_;
+    Struct_02072a28* pStringList_10_;
 };
 extern Struct_02108db0_2 data_02108db0;
 extern char data_020f0cf0[];
 
-// USA: func_0207267c
-extern "C" ARM int func_0207267c(Script::Parameter* arg0) {
-    Struct_0207267c var0;
-    var0.unknown_4_ = 0;
-    var0.unknown_0_ = (arg0++)->ToInt();
-    int var1 = 1;
-    if (data_02108db0.unknown_8_ != NULL && data_02108db0.unknown_2_ != 0) {
-        var1 = 0;
-        for (unsigned short var2 = 0; var2 < data_02108db0.unknown_2_; var2++) {
-            if (var0.unknown_0_ == data_02108db0.unknown_8_[var2]) var1 = 1;
+// USA: RunStringListEntryCommand_0207267c
+extern "C" ARM int RunStringListEntryCommand_0207267c(Script::Parameter* params) {
+    Struct_0207267c entry;
+    entry.pText_4_ = 0;
+    entry.id_0_ = (params++)->ToInt();
+    int isIdIncluded = 1;
+    if (data_02108db0.pIdFilter_8_ != NULL && data_02108db0.idFilterCount_2_ != 0) {
+        isIdIncluded = 0;
+        for (unsigned short filterIndex = 0; filterIndex < data_02108db0.idFilterCount_2_; filterIndex++) {
+            if (entry.id_0_ == data_02108db0.pIdFilter_8_[filterIndex]) isIdIncluded = 1;
         }
     }
-    if (!var1) return 1;
-    for (unsigned char var3 = 0; var3 < data_02108db0.unknown_0_; var3++) {
-        (arg0++)->ToString();
+    if (!isIdIncluded) return 1;
+    for (unsigned char skippedIndex = 0; skippedIndex < data_02108db0.skippedStringCount_0_; skippedIndex++) {
+        (params++)->ToString();
     }
-    int var4;
-    const char* var5 = arg0->ToString();
-    if (data_02108db0.unknown_4_ != NULL) {
-        if (var5 != NULL) strcpy(data_02108db0.unknown_4_, var5);
+    int textLength;
+    const char* text = params->ToString();
+    if (data_02108db0.pDestination_4_ != NULL) {
+        if (text != NULL) strcpy(data_02108db0.pDestination_4_, text);
         return 1;
     }
-    var4 = 0;
-    if (var5 != NULL) var4 = func_020d2ff0(var5);
-    var0.unknown_4_ = (int)data_02108db0.unknown_c_->Allocate(var4 + 1);
-    if (var0.unknown_4_ == 0) return 0;
-    ((char*)var0.unknown_4_)[var4] = 0;
-    if (var0.unknown_4_ != 0) sprintf((char*)var0.unknown_4_, data_020f0cf0, var5);
-    func_02072a28(data_02108db0.unknown_10_, &var0);
+    textLength = 0;
+    if (text != NULL) textLength = func_020d2ff0(text);
+    entry.pText_4_ = (int)data_02108db0.pAllocator_c_->Allocate(textLength + 1);
+    if (entry.pText_4_ == 0) return 0;
+    ((char*)entry.pText_4_)[textLength] = 0;
+    if (entry.pText_4_ != 0) sprintf((char*)entry.pText_4_, data_020f0cf0, text);
+    AppendStringListEntry_02072a28(data_02108db0.pStringList_10_, &entry);
     return 1;
 }

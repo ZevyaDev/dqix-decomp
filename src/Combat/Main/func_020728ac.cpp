@@ -13,7 +13,7 @@ extern int data_020f0cc8;
 struct Struct_02108db0 {
     unsigned char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short idFilterCount_2_;
     int unknown_4_;
     int unknown_8_;
     int unknown_c_;
@@ -27,7 +27,7 @@ extern "C" ARM void LoadStringList_020728ac(int stringList, int allocator, struc
     data_02108db0.unknown_10_ = stringList;
     data_02108db0.unknown_c_ = allocator;
     data_02108db0.unknown_8_ = idFilter;
-    data_02108db0.unknown_2_ = idFilterCount;
+    data_02108db0.idFilterCount_2_ = idFilterCount;
     data_02108db0.unknown_4_ = 0;
     data_02108db0.unknown_0_ = skippedStringCount;
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
