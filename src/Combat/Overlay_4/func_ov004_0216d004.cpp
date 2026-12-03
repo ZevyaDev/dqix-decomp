@@ -8,8 +8,8 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
 struct SaveProgress_020a9ea4;
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
-extern "C" void func_ov004_0216afb0(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
-extern "C" int func_ov004_0216b2c8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringIndex, int x, int y, int fontSize, int isEnabled);
+extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
 extern "C" int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3);
 
 struct Struct_ov004_02171034_3 {
@@ -47,15 +47,15 @@ extern "C" ARM int func_ov004_0216d004(void* arg0) {
     data_ov004_02171034.unknown_2_ = 1;
 
     if (data_ov004_02171034.unknown_3_ == 4) {
-        func_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3d, 0xc, 0x6, 0xc, 1);
-        func_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e, 0xc, 0x14, 0xc, 1);
+        AddMenuTextLabel_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3d, 0xc, 0x6, 0xc, 1);
+        AddMenuTextLabel_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e, 0xc, 0x14, 0xc, 1);
     } else {
-        func_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x23, 0xa, 0x6, 0xa, 1);
-        func_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x35, 0xa, 0x14, 0xa, 1);
+        AddMenuTextLabel_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x23, 0xa, 0x6, 0xa, 1);
+        AddMenuTextLabel_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x35, 0xa, 0x14, 0xa, 1);
     }
 
     for (int var1 = 0; var1 < 2; var1++) {
-        func_ov004_0216b2c8(arg0, 0x12d, var1 + 0x38, var1);
+        SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12d, var1 + 0x38, var1);
     }
     func_ov004_0216b7bc(arg0, 0xd3, 0x60, 0);
     return 0;

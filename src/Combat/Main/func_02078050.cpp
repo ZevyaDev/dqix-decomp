@@ -44,78 +44,78 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 
 struct Struct_02078050_2 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     unsigned char unknown_2_[Enum_02078050_1058];
-    int unknown_424_;
+    int isLoadPending_424_;
 };
 
 struct Struct_02078050 {
     char unknown_0_[0x44];
-    struct Struct_ov009_0218aa28 unknown_44_;
+    struct Struct_ov009_0218aa28 position_44_;
     char unknown_50_[0x62];
-    unsigned short unknown_b2_;
-    unsigned short unknown_b4_;
+    unsigned short moveSpeed_b2_;
+    unsigned short maxMoveSpeed_b4_;
     char unknown_b6_[0x9e];
-    int unknown_154_;
-    struct Struct_ov009_0218aa28 unknown_158_;
+    int searchWaitTime_154_;
+    struct Struct_ov009_0218aa28 targetPosition_158_;
 };
 
-// USA: func_02078050
-extern "C" ARM void func_02078050(struct Struct_02078050* arg0) {
-    void* var0 = func_0202ae18(arg0);
+// USA: UpdateFieldMonsterFleeState_02078050
+extern "C" ARM void UpdateFieldMonsterFleeState_02078050(struct Struct_02078050* monster) {
+    void* wireless = func_0202ae18(monster);
 
-    if (GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)arg0) != 0) {
-        SetFieldMonsterState_02076ccc(arg0, 1);
-        arg0->unknown_154_ = 0;
-        if (IsLocalWirelessOn_0202b7d8((int*)var0) == 0) {
+    if (GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)monster) != 0) {
+        SetFieldMonsterState_02076ccc(monster, 1);
+        monster->searchWaitTime_154_ = 0;
+        if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0) {
             return;
         }
-        func_020794f8(arg0, 0, 0);
+        func_020794f8(monster, 0, 0);
         return;
     }
 
-    arg0->unknown_b4_ = 0x1c2;
-    arg0->unknown_b2_ = 0x1c2;
-    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)arg0, 1);
+    monster->maxMoveSpeed_b4_ = 0x1c2;
+    monster->moveSpeed_b2_ = 0x1c2;
+    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)monster, 1);
 
-    struct Struct_ov009_0218aa28 var1 = arg0->unknown_44_;
-    var1.unknown_4_ = 0;
-    struct Struct_ov009_0218aa28 var2 = arg0->unknown_158_;
-    var2.unknown_4_ = 0;
-    struct Struct_ov009_0218aa28 var3;
-    int var4;
+    struct Struct_ov009_0218aa28 horizontalPosition = monster->position_44_;
+    horizontalPosition.unknown_4_ = 0;
+    struct Struct_ov009_0218aa28 horizontalTarget = monster->targetPosition_158_;
+    horizontalTarget.unknown_4_ = 0;
+    struct Struct_ov009_0218aa28 direction;
+    int distance;
 
-    var4 = Vector3fix_Distance((const Vector3fix*)&var1, (const Vector3fix*)&var2);
-    Vector3fix_Subtract((const Vector3fix*)&var2, (const Vector3fix*)&var1, (Vector3fix*)&var3);
-    Vector3fix_Normalize((const Vector3fix*)&var3, (Vector3fix*)&var3);
-    SetFacing_02033834((struct Struct_02033834_2*)arg0, fix32_Atan2(var3.unknown_0_, var3.unknown_8_));
+    distance = Vector3fix_Distance((const Vector3fix*)&horizontalPosition, (const Vector3fix*)&horizontalTarget);
+    Vector3fix_Subtract((const Vector3fix*)&horizontalTarget, (const Vector3fix*)&horizontalPosition, (Vector3fix*)&direction);
+    Vector3fix_Normalize((const Vector3fix*)&direction, (Vector3fix*)&direction);
+    SetFacing_02033834((struct Struct_02033834_2*)monster, fix32_Atan2(direction.unknown_0_, direction.unknown_8_));
 
-    if (IsLocalWirelessGuest_0202c540(var0) != 0) {
+    if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
         return;
     }
 
-    if (var4 >= 0x1800) {
+    if (distance >= 0x1800) {
         return;
     }
 
-    struct Struct_02078050_2* var5 = (struct Struct_02078050_2*)GetZone3D_02012fe4();
-    struct Struct_ov009_0218aa28 var6 = arg0->unknown_44_;
-    unsigned short var7 = var5->unknown_0_;
+    struct Struct_02078050_2* zone = (struct Struct_02078050_2*)GetZone3D_02012fe4();
+    struct Struct_ov009_0218aa28 groundPosition = monster->position_44_;
+    unsigned short currentZoneID = zone->currentZoneID_0_;
 
-    if (var7 == ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06() && var5->unknown_424_ == 0) {
-        var6.unknown_4_ = GetGroundHeight_02018fbc((int)var5, &var6);
-        *(Vector3i*)((int*)&arg0->unknown_44_) = *(Vector3i const*)((int*)&var6);
+    if (currentZoneID == ((Object3D*)((struct Struct_02039df4*)monster))->GetField06() && zone->isLoadPending_424_ == 0) {
+        groundPosition.unknown_4_ = GetGroundHeight_02018fbc((int)zone, &groundPosition);
+        *(Vector3i*)((int*)&monster->position_44_) = *(Vector3i const*)((int*)&groundPosition);
     }
 
-    SetFieldMonsterState_02076ccc(arg0, 1);
-    arg0->unknown_154_ = 0;
-    if (IsLocalWirelessOn_0202b7d8((int*)var0) == 0) {
+    SetFieldMonsterState_02076ccc(monster, 1);
+    monster->searchWaitTime_154_ = 0;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0) {
         return;
     }
-    if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0) != 0) {
+    if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) != 0) {
         return;
     }
-    func_020794f8(arg0, 0, 0);
+    func_020794f8(monster, 0, 0);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

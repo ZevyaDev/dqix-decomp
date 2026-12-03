@@ -13,22 +13,22 @@ extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215
 
 extern char data_ov023_021fe708;
 
-struct Struct_ov004_0216afb0_2 { void* unknown_0_; char unknown_4_[0x50 - 4]; };
+struct Struct_ov004_0216afb0_2 { void* pVtable_0_; char unknown_4_[0x50 - 4]; };
 
-// USA: func_ov004_0216afb0
-extern "C" ARM void func_ov004_0216afb0(void* arg0, int arg1, int arg2, int arg3,
-    int arg4, int arg5, int arg6, int arg7, unsigned char arg8) {
-    void* var0 = func_ov011_021845f8(arg0, arg2);
-    void* var1 = ((SafeAllocator*)((char*)var0 + 4))->Allocate(0x50);
-    if (!var1) return;
+// USA: AddMenuTextLabel_ov004_0216afb0
+extern "C" ARM void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId,
+    int stringIndex, int x, int y, int fontSize, unsigned char isEnabled) {
+    void* heap = func_ov011_021845f8(menu, heapId);
+    void* label = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x50);
+    if (!label) return;
 
-    struct Struct_ov004_0216afb0_2 var2;
-    var2.unknown_0_ = &data_ov023_021fe708;
-    memcpy(var1, &var2, sizeof(Struct_ov004_0216afb0_2));
+    struct Struct_ov004_0216afb0_2 labelTemplate;
+    labelTemplate.pVtable_0_ = &data_ov023_021fe708;
+    memcpy(label, &labelTemplate, sizeof(Struct_ov004_0216afb0_2));
 
-    int var3 = 0xf;
-    if (arg8 == 0) var3 = 3;
-    func_ov023_021f89f4((struct Struct_ov004_0216afb0*)var1, arg0, arg1, arg2, arg3, 0x192, arg4, arg5, arg6, arg7, var3);
+    int colorIndex = 0xf;
+    if (isEnabled == 0) colorIndex = 3;
+    func_ov023_021f89f4((struct Struct_ov004_0216afb0*)label, menu, id, heapId, windowId, 0x192, stringIndex, x, y, fontSize, colorIndex);
 
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(arg0), (struct MenuObject_ov004_0215c30c_2*)var1);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)label);
 }

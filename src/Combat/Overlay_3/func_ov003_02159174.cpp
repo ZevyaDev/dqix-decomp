@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov003_02159174
-extern "C" ARM void func_ov003_02159174(void* arg0, unsigned char arg1) {
-    *((unsigned char*)arg0 + 0x587) = arg1;
+// USA: SetChurchVisitType_ov003_02159174
+extern "C" ARM void SetChurchVisitType_ov003_02159174(void* church, unsigned char visitType) {
+    *((unsigned char*)church + 0x587) = visitType;
 }

@@ -33,47 +33,47 @@ extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 
 typedef void (*Type_ov003_0215c924)(void*, int);
 struct Struct_ov003_0217fe94 {
-    Type_ov003_0215c924 unknown_0_;
-    int unknown_4_;
+    Type_ov003_0215c924 handlerAddress_0_;
+    int objectOffsetAndVirtualBit_4_;
 };
-extern struct Struct_ov003_0217fe94 data_ov003_0217fe94[];
+extern struct Struct_ov003_0217fe94 gInnStateHandlers_ov003_0217fe94[];
 
-// USA: func_ov003_0215c924
-extern "C" ARM int func_ov003_0215c924(unsigned char* arg0, int arg1) {
-    if (arg0[Enum_ov003_0215c924_956] == 5) {
+// USA: UpdateInn_ov003_0215c924
+extern "C" ARM int UpdateInn_ov003_0215c924(unsigned char* inn, int ticks) {
+    if (inn[Enum_ov003_0215c924_956] == 5) {
         return 1;
     }
 
-    UpdateInnFontLoad_ov003_0215dc20(arg0);
+    UpdateInnFontLoad_ov003_0215dc20(inn);
 
-    if (UpdateInnJingleWait_ov003_0215e27c((struct Struct_ov003_0215c924*)arg0, arg1) != 0) {
+    if (UpdateInnJingleWait_ov003_0215e27c((struct Struct_ov003_0215c924*)inn, ticks) != 0) {
         return 0;
     }
 
-    if (arg0[Enum_ov003_0215c924_1012] != 0 && arg0[Enum_ov003_0215c924_1013] == 0) {
-        func_ov003_0215e3fc((struct Struct_ov003_0215c924_2*)arg0);
+    if (inn[Enum_ov003_0215c924_1012] != 0 && inn[Enum_ov003_0215c924_1013] == 0) {
+        func_ov003_0215e3fc((struct Struct_ov003_0215c924_2*)inn);
         return 0;
     }
 
-    if (arg0[Enum_ov003_0215c924_956] != 0) {
-        struct TextWindow_0205d0e0* var0 = GetCursorTextWindow_0205d8c4((struct TextWindowManager_0205d81c*)(arg0 + Enum_ov003_0215c924_152));
-        if (var0 != 0 && IsTextWindowReady_0204c7cc((unsigned char*)var0) != 0 && (*((unsigned char*)var0 + 0xc5) & 2) == 0) {
-            SetMenuCursorTouchedIndex_0205bc24(arg0 + Enum_ov003_0215c924_156, -1);
+    if (inn[Enum_ov003_0215c924_956] != 0) {
+        struct TextWindow_0205d0e0* cursorWindow = GetCursorTextWindow_0205d8c4((struct TextWindowManager_0205d81c*)(inn + Enum_ov003_0215c924_152));
+        if (cursorWindow != 0 && IsTextWindowReady_0204c7cc((unsigned char*)cursorWindow) != 0 && (*((unsigned char*)cursorWindow + 0xc5) & 2) == 0) {
+            SetMenuCursorTouchedIndex_0205bc24(inn + Enum_ov003_0215c924_156, -1);
         }
-        arg0[Enum_ov003_0215c924_954] = (unsigned char)UpdateTextWindowManager_0205d0e0(arg0 + Enum_ov003_0215c924_152, arg1);
+        inn[Enum_ov003_0215c924_954] = (unsigned char)UpdateTextWindowManager_0205d0e0(inn + Enum_ov003_0215c924_152, ticks);
     }
 
-    unsigned char var1 = arg0[Enum_ov003_0215c924_956];
-    if (data_ov003_0217fe94[var1].unknown_0_ != 0) {
-        struct Struct_ov003_0217fe94* var2 = &data_ov003_0217fe94[var1];
-        void* var3 = arg0 + (var2->unknown_4_ >> 1);
-        Type_ov003_0215c924 var4;
-        if (var2->unknown_4_ & 1) {
-            var4 = *(Type_ov003_0215c924*)(*(int*)var3 + (int)var2->unknown_0_);
+    unsigned char state = inn[Enum_ov003_0215c924_956];
+    if (gInnStateHandlers_ov003_0217fe94[state].handlerAddress_0_ != 0) {
+        struct Struct_ov003_0217fe94* handlerEntry = &gInnStateHandlers_ov003_0217fe94[state];
+        void* handlerObject = inn + (handlerEntry->objectOffsetAndVirtualBit_4_ >> 1);
+        Type_ov003_0215c924 handler;
+        if (handlerEntry->objectOffsetAndVirtualBit_4_ & 1) {
+            handler = *(Type_ov003_0215c924*)(*(int*)handlerObject + (int)handlerEntry->handlerAddress_0_);
         } else {
-            var4 = var2->unknown_0_;
+            handler = handlerEntry->handlerAddress_0_;
         }
-        var4(var3, arg1);
+        handler(handlerObject, ticks);
     }
     return 0;
 }

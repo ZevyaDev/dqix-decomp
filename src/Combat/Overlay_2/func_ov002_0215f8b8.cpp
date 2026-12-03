@@ -23,7 +23,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" int func_020420e8(int arg0, int arg1);
 extern "C" void *__clear(void *arg0, int arg1);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 struct Struct_ov002_0216ca70 {
     short unknown_0_;
     short unknown_2_;
@@ -70,7 +70,7 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
         int memberIndex        = memberList[i];
         GameObject *member = gameState->GetPartyMemberByIndex(memberIndex);
         if (member == NULL) continue;
-        AppendTextColorTag_02041e70(buffer, func_ov002_02159774(menu, memberIndex, 0, 1, 1));
+        AppendTextColorTag_02041e70(buffer, GetPartyMemberTextColor_ov002_02159774(menu, memberIndex, 0, 1, 1));
         text = (int) member->baseStats_;
         AppendText_02042058(buffer, (const char *) text);
         AppendXPositionTag_02041a28(buffer, 0x4a);

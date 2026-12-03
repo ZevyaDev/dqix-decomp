@@ -9,10 +9,10 @@ struct Struct_02033b68 {
 };
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 
-// USA: func_0207872c
-extern "C" ARM int func_0207872c(struct Struct_02033b68* arg0) {
-    if (arg0->motion_be_ != 2) {
-        SetMotionIfDifferent_02033b68(arg0, 2);
+// USA: UpdateFieldMonsterBattleState_0207872c
+extern "C" ARM int UpdateFieldMonsterBattleState_0207872c(struct Struct_02033b68* monster) {
+    if (monster->motion_be_ != 2) {
+        SetMotionIfDifferent_02033b68(monster, 2);
     }
-    return func_0207964c(arg0);
+    return func_0207964c(monster);
 }

@@ -57,7 +57,7 @@ extern "C" ARM void UpdateEquipMemberListWindow_ov002_0216257c(char *menu) {
             if (!inline_ov002_0216257c_2(memberIndex)) return;
             *(unsigned int *) (menu + 0x2000 + RG(0x47c, 0x2ac)) &= ~4;
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
-            func_ov017_021a120c((GameResources*)GetResources_0200fb8c((int*)GameState::GetInstance()), 3, memberIndex);
+            OpenEquipMenu_ov017_021a120c((GameResources*)GetResources_0200fb8c((int*)GameState::GetInstance()), 3, memberIndex);
             *(int *) (menu + 0x1000 + RG(0xbb8, 0xa80)) = RG(0x2b, 0x2e);
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) = 0;
             GetZone3D_02012fe4();

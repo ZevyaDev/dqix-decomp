@@ -19,12 +19,12 @@ extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* men
 struct Struct_ov004_021698f4;
 extern "C" void* ClearMenuGridCells_ov023_021f9c0c(struct Struct_ov004_021698f4* grid);
 
-// USA: func_ov004_0216b1c4
-extern "C" ARM void* func_ov004_0216b1c4(void* arg0, int arg1) {
-    void* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) return var0;
-    int var1 = func_ov024_021f6f10(var0);
-    if (var1 != 7) return (void*)var1;
-    SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)arg0, (unsigned short)arg1);
-    return ClearMenuGridCells_ov023_021f9c0c((struct Struct_ov004_021698f4*)var0);
+// USA: SetActiveMenuGridAndClearCells_ov004_0216b1c4
+extern "C" ARM void* SetActiveMenuGridAndClearCells_ov004_0216b1c4(void* menu, int gridId) {
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), gridId);
+    if (!grid) return grid;
+    int type = func_ov024_021f6f10(grid);
+    if (type != 7) return (void*)type;
+    SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)menu, (unsigned short)gridId);
+    return ClearMenuGridCells_ov023_021f9c0c((struct Struct_ov004_021698f4*)grid);
 }

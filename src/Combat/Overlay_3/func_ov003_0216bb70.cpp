@@ -45,8 +45,8 @@ extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
 
 extern "C" void func_ov003_0215c650(void* arg0);
-extern "C" void func_ov003_0215c568(void* arg0, SafeAllocator* arg1);
-extern "C" int func_ov003_0215c924(void* arg0, unsigned int arg1);
+extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, SafeAllocator* allocator);
+extern "C" int UpdateInn_ov003_0215c924(void* inn, unsigned int ticks);
 extern "C" void func_ov003_0215c800(void* arg0);
 #if defined(jpn)
 extern "C" void func_ov003_0216d8d4(Struct_ov003_0216bb70* arg0, int arg1);
@@ -66,12 +66,12 @@ extern "C" ARM void func_ov003_0216bb70(Struct_ov003_0216bb70* arg0)
         arg0->unknown_12d4_.CreateTypeA(var1, 0x10000);
         arg0->unknown_12d4_.Reset();
         func_ov003_0215c650(arg0->unknown_14_);
-        func_ov003_0215c568(arg0->unknown_14_, &arg0->unknown_12d4_);
+        CreateInnAllocators_ov003_0215c568(arg0->unknown_14_, &arg0->unknown_12d4_);
         arg0->unknown_404_ = 1;
         arg0->unknown_6_ = 1;
     }
     if (arg0->unknown_6_ == 1) {
-        if (func_ov003_0215c924(arg0->unknown_14_, var0->GetTickCount())) {
+        if (UpdateInn_ov003_0215c924(arg0->unknown_14_, var0->GetTickCount())) {
             arg0->unknown_6_ = 2;
         }
     }

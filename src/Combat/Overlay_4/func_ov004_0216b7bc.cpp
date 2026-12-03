@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov004_0216ae9c(void* arg0, int arg1);
+extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void DrawMenuWindow_ov023_021f7eb8(void* window, void* menu, int characterDataOffset, int x, int y, int width, int height, int palette, int isTransparent, int isFrameless);
 extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
@@ -17,7 +17,7 @@ enum { Enum_ov004_0216b7bc_3 = 3, Enum_ov004_0216b7bc_2 = 2 };
 
 // USA: func_ov004_0216b7bc
 extern "C" ARM int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3) {
-	void* var0 = func_ov004_0216ae9c(arg0, arg1);
+	void* var0 = FindMenuWindowById_ov004_0216ae9c(arg0, arg1);
 	func_ov023_021f8120(var0);
 	switch (arg1) {
 	case 0xd4:

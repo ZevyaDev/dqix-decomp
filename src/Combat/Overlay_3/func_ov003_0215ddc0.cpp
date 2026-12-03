@@ -46,29 +46,29 @@ extern "C" void BuildInnGoldText_ov003_0215de6c(char* inn, void* buffer);
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov003_0215ddc0
-extern "C" ARM void func_ov003_0215ddc0(char* arg0) {
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov003_0215ddc0_152), 0, 2);
+// USA: OpenInnGoldWindow_ov003_0215ddc0
+extern "C" ARM void OpenInnGoldWindow_ov003_0215ddc0(char* inn) {
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(inn + Enum_ov003_0215ddc0_152), 0, 2);
 
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_56) = 0xb;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_58) = 2;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_60) = 0x14;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_62) = 0;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_64) = 0x10;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_66) = Enum_ov003_0215ddc0_2;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_68) = 8;
-    *(unsigned short*)(arg0 + 0x100 + Enum_ov003_0215ddc0_70) = 8;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_56) = 0xb;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_58) = 2;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_60) = 0x14;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_62) = 0;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_64) = 0x10;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_66) = Enum_ov003_0215ddc0_2;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_68) = 8;
+    *(unsigned short*)(inn + 0x100 + Enum_ov003_0215ddc0_70) = 8;
 
-    *(unsigned char*)(arg0 + Enum_ov003_0215ddc0_335) = 8;
-    *(unsigned char*)(arg0 + Enum_ov003_0215ddc0_329) = 0;
-    *(unsigned char*)(arg0 + Enum_ov003_0215ddc0_333) = 1;
+    *(unsigned char*)(inn + Enum_ov003_0215ddc0_335) = 8;
+    *(unsigned char*)(inn + Enum_ov003_0215ddc0_329) = 0;
+    *(unsigned char*)(inn + Enum_ov003_0215ddc0_333) = 1;
 
-    memset(*(void**)(arg0 + Enum_ov003_0215ddc0_124), 0, Enum_ov003_0215ddc0_2400);
-    BuildInnGoldText_ov003_0215de6c(arg0, *(void**)(arg0 + Enum_ov003_0215ddc0_124));
+    memset(*(void**)(inn + Enum_ov003_0215ddc0_124), 0, Enum_ov003_0215ddc0_2400);
+    BuildInnGoldText_ov003_0215de6c(inn, *(void**)(inn + Enum_ov003_0215ddc0_124));
 
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov003_0215ddc0_152, *(void**)(arg0 + Enum_ov003_0215ddc0_124), 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(inn + Enum_ov003_0215ddc0_152, *(void**)(inn + Enum_ov003_0215ddc0_124), 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov003_0215ddc0_152, *(void**)(arg0 + Enum_ov003_0215ddc0_124), 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(inn + Enum_ov003_0215ddc0_152, *(void**)(inn + Enum_ov003_0215ddc0_124), 0, 0, 0, 1, 0, 0);
 #endif
 }

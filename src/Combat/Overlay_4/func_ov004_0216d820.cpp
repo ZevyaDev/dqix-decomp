@@ -2,9 +2,9 @@
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
-extern "C" void* func_ov004_0216b1c4(void* arg0, int arg1);
-extern "C" void func_ov004_0216afb0(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
-extern "C" int func_ov004_0216b2c8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void* SetActiveMenuGridAndClearCells_ov004_0216b1c4(void* menu, int gridId);
+extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringIndex, int x, int y, int fontSize, int isEnabled);
+extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
 extern "C" int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3);
 
 struct Struct_ov004_02171034_5 {
@@ -35,12 +35,12 @@ extern "C" ARM int func_ov004_0216d820(void* arg0) {
     if (var0) {
         *((unsigned char*)var0 + 0xc) |= 0x8;
     }
-    func_ov004_0216b1c4(arg0, 0x12c);
+    SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, 0x12c);
 
     int var1 = data_ov004_02171034.unknown_c_;
 
-    func_ov004_0216afb0(arg0, 0x37, 2, 0xd4, 0x3b, 0xa, 0xa, 0xc, 1);
-    func_ov004_0216b2c8(arg0, 0x12c, 0x37, 0);
+    AddMenuTextLabel_ov004_0216afb0(arg0, 0x37, 2, 0xd4, 0x3b, 0xa, 0xa, 0xc, 1);
+    SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12c, 0x37, 0);
 
     Struct_ov004_0216d820* var2 = (Struct_ov004_0216d820*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x37);
     if (var2) {

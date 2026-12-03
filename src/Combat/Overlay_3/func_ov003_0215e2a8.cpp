@@ -32,52 +32,52 @@ struct SpriteAnimation_0205a254_2;
 struct SpriteAnimationList_0205a330;
 
 
-// USA: func_ov003_0215e2a8
-extern "C" ARM void func_ov003_0215e2a8(char* arg0) {
-    if (*(unsigned char*)(arg0 + Enum_ov003_0215e2a8_962) == 0) return;
+// USA: DrawInnMenuCursorSprite_ov003_0215e2a8
+extern "C" ARM void DrawInnMenuCursorSprite_ov003_0215e2a8(char* inn) {
+    if (*(unsigned char*)(inn + Enum_ov003_0215e2a8_962) == 0) return;
 
-    TextWindow_0205d0e0* var0 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)(arg0 + Enum_ov003_0215e2a8_152));
-    if (var0 == NULL) return;
-    if (*(unsigned char*)((char*)var0 + 0xc4) != 1) return;
-    if (!IsTextWindowOpen_0204c7e0((unsigned char*)var0)) return;
-    if (*(unsigned char*)((char*)var0 + 0xc5) & 0x20) return;
+    TextWindow_0205d0e0* cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)(inn + Enum_ov003_0215e2a8_152));
+    if (cursorWindow == NULL) return;
+    if (*(unsigned char*)((char*)cursorWindow + 0xc4) != 1) return;
+    if (!IsTextWindowOpen_0204c7e0((unsigned char*)cursorWindow)) return;
+    if (*(unsigned char*)((char*)cursorWindow + 0xc5) & 0x20) return;
 
-    short var1 = *(short*)((char*)var0 + 0xac);
-    short var2 = *(short*)((char*)var0 + 0xae);
-    short var3 = *(short*)((char*)var0 + 0xbc);
-    short var4 = *(short*)((char*)var0 + 0xbe);
+    short tileX = *(short*)((char*)cursorWindow + 0xac);
+    short tileY = *(short*)((char*)cursorWindow + 0xae);
+    short cursorMarkX = *(short*)((char*)cursorWindow + 0xbc);
+    short cursorMarkY = *(short*)((char*)cursorWindow + 0xbe);
 
-    short var5 = (short)(var3 + (short)((var1 << 3)));
-    short var6 = (short)(var4 + (short)((var2 << 3)));
-    var5 = (short)(var5 - 8);
-    var6 = (short)(var6 - 2);
+    short x = (short)(cursorMarkX + (short)((tileX << 3)));
+    short y = (short)(cursorMarkY + (short)((tileY << 3)));
+    x = (short)(x - 8);
+    y = (short)(y - 2);
 
-    if (*(unsigned char*)(arg0 + Enum_ov003_0215e2a8_1010) != 0) {
-        int var7 = GetMessageWindow_020421a0();
-        int var8 = *(short*)((char*)var7 + Enum_ov003_0215e2a8_2304 + Enum_ov003_0215e2a8_22);
-        var5 = (short)(var5 - 2);
-        var6 = (short)(var6 + (short)(var8 % 8));
+    if (*(unsigned char*)(inn + Enum_ov003_0215e2a8_1010) != 0) {
+        int messageWindow = GetMessageWindow_020421a0();
+        int frameY = *(short*)((char*)messageWindow + Enum_ov003_0215e2a8_2304 + Enum_ov003_0215e2a8_22);
+        x = (short)(x - 2);
+        y = (short)(y + (short)(frameY % 8));
     }
 
-    GameState* var9 = GameState::GetInstance();
-    SpriteAnimationList_0205a254* var10 = *(SpriteAnimationList_0205a254**)(arg0 + Enum_ov003_0215e2a8_916);
-    if (var10 == NULL) return;
+    GameState* gameState = GameState::GetInstance();
+    SpriteAnimationList_0205a254* spriteList = *(SpriteAnimationList_0205a254**)(inn + Enum_ov003_0215e2a8_916);
+    if (spriteList == NULL) return;
 
-    ((OBJSpriteSet::List*)(var10))->PlaySpriteAnimation(0);
-    SpriteAnimation_0205a254_2* var11 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
-    if (var11 != NULL) {
-        *(unsigned char*)((char*)var11 + 0x15) |= 8;
+    ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
+    SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != NULL) {
+        *(unsigned char*)((char*)sprite + 0x15) |= 8;
     }
 
-    int var12 = (int)var9->GetTickCount();
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var10))->UpdateAll(var12);
+    int tickCount = (int)gameState->GetTickCount();
+    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(tickCount);
 
-    var11 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var10))->GetSprite(0));
-    if (var11 != NULL) {
-        *(short*)((char*)var11 + 0x4) = var5;
-        *(short*)((char*)var11 + 0x6) = var6;
+    sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != NULL) {
+        *(short*)((char*)sprite + 0x4) = x;
+        *(short*)((char*)sprite + 0x6) = y;
     }
 
-    ((OBJSpriteSet::List*)(var10))->SetSpriteOBJIndex(0, 0x3f);
-    ((OBJSpriteSet*)(arg0 + Enum_ov003_0215e2a8_856))->DrawAll();
+    ((OBJSpriteSet::List*)(spriteList))->SetSpriteOBJIndex(0, 0x3f);
+    ((OBJSpriteSet*)(inn + Enum_ov003_0215e2a8_856))->DrawAll();
 }

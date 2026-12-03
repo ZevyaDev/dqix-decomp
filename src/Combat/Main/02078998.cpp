@@ -24,114 +24,114 @@ extern "C" void func_ov017_021c95ec(int, int, int, int, int, Struct_ov017_021c95
 
 struct Struct_02078998 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
+    unsigned short attack_a_;
+    unsigned short defense_c_;
 };
 struct Struct_02078998_2 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     char unknown_ac_[0x13b - 0xac];
-    unsigned char unknown_13b_;
-    unsigned char unknown_13c_;
+    unsigned char strongTargetReaction_13b_;
+    unsigned char weakTargetReaction_13c_;
     char unknown_13d_[3];
     int unknown_140_;
     char unknown_144_[8];
-    unsigned int unknown_14c_;
+    unsigned int stateTime_14c_;
     char unknown_150_[0x166 - 0x150];
-    unsigned short unknown_166_;
+    unsigned short targetObjectIndex_166_;
     char unknown_168_[8];
-    int unknown_170_;
-    short unknown_174_;
+    int alertMarkHeight_170_;
+    short alertMarkRise_174_;
     char unknown_176_[4];
-    unsigned char unknown_17a_;
+    unsigned char isAlertMarkShown_17a_;
     char unknown_17b_[0x184 - 0x17b];
-    Struct_02078998* unknown_184_;
+    Struct_02078998* pFieldMonsterData_184_;
 };
 static inline void inline_02078998(int arg0, int arg1, int arg2, int arg3, Struct_02078998_2* arg4) {
     Struct_ov017_021c95ec var0;
     __clear(&var0, sizeof(var0));
-    func_ov017_021c95ec(arg0, arg1, arg2, arg3, arg4->unknown_166_, var0, 0, 0, 0);
+    func_ov017_021c95ec(arg0, arg1, arg2, arg3, arg4->targetObjectIndex_166_, var0, 0, 0, 0);
 }
 
-// USA: func_02078998
-extern "C" ARM void func_02078998(Struct_02078998_2* arg0) {
-    if (arg0->unknown_14c_ <= 225) {
-        Vector3fix var0 = arg0->unknown_0_.position_;
-        int var1 = arg0->unknown_0_.GetScale().y * 15;
-        int var2 = (int)(1.15f * (float)arg0->unknown_0_.GetHeight());
-        var2 = FIX32_MULTIPLY(var2, var1);
-        var0.y = var2 + var0.y;
-        arg0->unknown_174_ += (112 - arg0->unknown_14c_ * 2) * 3;
-        if (arg0->unknown_174_ < 0) arg0->unknown_174_ = 0;
-        var0.y += arg0->unknown_174_;
-        arg0->unknown_170_ = var0.y;
-        arg0->unknown_17a_ = 1;
+// USA: UpdateFieldMonsterAlertState_02078998
+extern "C" ARM void UpdateFieldMonsterAlertState_02078998(Struct_02078998_2* monster) {
+    if (monster->stateTime_14c_ <= 225) {
+        Vector3fix markPosition = monster->obj3D_0_.position_;
+        int scaleY = monster->obj3D_0_.GetScale().y * 15;
+        int markHeight = (int)(1.15f * (float)monster->obj3D_0_.GetHeight());
+        markHeight = FIX32_MULTIPLY(markHeight, scaleY);
+        markPosition.y = markHeight + markPosition.y;
+        monster->alertMarkRise_174_ += (112 - monster->stateTime_14c_ * 2) * 3;
+        if (monster->alertMarkRise_174_ < 0) monster->alertMarkRise_174_ = 0;
+        markPosition.y += monster->alertMarkRise_174_;
+        monster->alertMarkHeight_170_ = markPosition.y;
+        monster->isAlertMarkShown_17a_ = 1;
     }
-    if (arg0->unknown_14c_ <= 225) return;
-    arg0->unknown_17a_ = 0;
-    int* var3 = (int*)func_0202ae18();
-    if (IsLocalWirelessOn_0202b7d8(var3) && GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var3)) return;
-    GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->unknown_166_);
-    if (var4 == NULL) return;
-    func_02053c6c((unsigned char*)var4);
-    int var5 = 0;
-    int var6 = 0;
-    int var7 = var4->baseStats_->primaryStats.attack;
-    int var8 = var4->baseStats_->primaryStats.defense;
-    if (arg0->unknown_184_ != NULL) {
-        var5 = arg0->unknown_184_->unknown_a_;
-        var6 = arg0->unknown_184_->unknown_c_;
+    if (monster->stateTime_14c_ <= 225) return;
+    monster->isAlertMarkShown_17a_ = 0;
+    int* wireless = (int*)func_0202ae18();
+    if (IsLocalWirelessOn_0202b7d8(wireless) && GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) return;
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), monster->targetObjectIndex_166_);
+    if (member == NULL) return;
+    func_02053c6c((unsigned char*)member);
+    int monsterAttack = 0;
+    int monsterDefense = 0;
+    int memberAttack = member->baseStats_->primaryStats.attack;
+    int memberDefense = member->baseStats_->primaryStats.defense;
+    if (monster->pFieldMonsterData_184_ != NULL) {
+        monsterAttack = monster->pFieldMonsterData_184_->attack_a_;
+        monsterDefense = monster->pFieldMonsterData_184_->defense_c_;
     }
-    int var9;
-    if ((var7 + var8 > (var5 + var6) * 3 || arg0->unknown_140_ == -99) && arg0->unknown_140_ != 99) {
-        switch (arg0->unknown_13b_) {
+    int nextState;
+    if ((memberAttack + memberDefense > (monsterAttack + monsterDefense) * 3 || monster->unknown_140_ == -99) && monster->unknown_140_ != 99) {
+        switch (monster->strongTargetReaction_13b_) {
         case 0:
-            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 12);
-            var9 = 12;
+            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 12);
+            nextState = 12;
             break;
         case 1:
-            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 6);
-            var9 = 6;
+            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 6);
+            nextState = 6;
             break;
         case 2:
-            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 7);
-            var9 = 7;
+            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 7);
+            nextState = 7;
             break;
         case 3:
             if (rand() % 2) {
-                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 7);
-                var9 = 7;
+                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 7);
+                nextState = 7;
             } else {
-                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 6);
-                var9 = 6;
+                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 6);
+                nextState = 6;
             }
             break;
         }
     } else {
-        switch (arg0->unknown_13c_) {
+        switch (monster->weakTargetReaction_13c_) {
         case 0:
-            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 5);
-            var9 = 5;
+            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 5);
+            nextState = 5;
             break;
         case 1:
-            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 4);
-            var9 = 4;
+            SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 4);
+            nextState = 4;
             break;
         case 2:
             if (rand() % 2) {
-                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 7);
-                var9 = 7;
+                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 7);
+                nextState = 7;
             } else {
-                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)arg0, 6);
-                var9 = 6;
+                SetFieldMonsterState_02076ccc((FieldMonster_02076ccc*)monster, 6);
+                nextState = 6;
             }
             break;
         }
     }
-    if (!IsLocalWirelessOn_0202b7d8(var3) || GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var3)) return;
-    unsigned short var10 = arg0->unknown_0_.GetField06();
-    int var11 = arg0->unknown_0_.unknown_2_;
-    int var12 = (arg0->unknown_0_.unknown_4_ - 112) % 12;
-    if (var12 >= 0 && var12 < 12) {
-        inline_02078998(var10, var12, var11, var9, arg0);
+    if (!IsLocalWirelessOn_0202b7d8(wireless) || GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) return;
+    unsigned short zoneId = monster->obj3D_0_.GetField06();
+    int monsterId = monster->obj3D_0_.unknown_2_;
+    int slotIndex = (monster->obj3D_0_.unknown_4_ - 112) % 12;
+    if (slotIndex >= 0 && slotIndex < 12) {
+        inline_02078998(zoneId, slotIndex, monsterId, nextState, monster);
     }
 }

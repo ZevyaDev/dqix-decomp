@@ -42,7 +42,7 @@ extern struct Struct_ov003_0217f578 data_ov003_0217f578;
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-extern "C" int func_ov003_0215c924(void* arg0, int arg1);
+extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
 extern "C" void func_ov003_0215c800(void* arg0);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void func_ov003_0216d818(char* arg0);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
     GameState* var0 = GameState::GetInstance();
     if (arg0->unknown_13ec_ & 2) {
         if (arg0->unknown_4_ == 3) {
-            if (func_ov003_0215c924(arg0->unknown_14_, 1) != 1) return 1;
+            if (UpdateInn_ov003_0215c924(arg0->unknown_14_, 1) != 1) return 1;
             func_ov003_0215c800(arg0->unknown_14_);
             void* var1 = arg0->unknown_12d4_.GetSignedAllocator();
             if (var1 != 0) {

@@ -29,42 +29,42 @@ struct Party_02048150;
 struct Struct_ov017_021a1284_7;
 struct Struct_ov017_021a1284_8 {
     char unknown_0_[4];
-    SafeAllocator* unknown_4_;
-    void* unknown_8_;
-    SafeAllocator* unknown_c_;
-    SafeAllocator* unknown_10_;
-    SafeAllocator* unknown_14_;
+    SafeAllocator* pZoneAllocator_4_;
+    void* pTextureArena_8_;
+    SafeAllocator* pFieldIconAllocator_c_;
+    SafeAllocator* pMenuAllocator_10_;
+    SafeAllocator* pTaskAllocator_14_;
     char unknown_18_[Enum_ov017_021a1284_1253 - 0x18];
-    signed char unknown_4e5_;
-    signed char unknown_4e6_;
+    signed char mode_4e5_;
+    signed char state_4e6_;
     char unknown_4e7_[0x15];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
     char unknown_500_[Enum_ov017_021a1284_1588 - Enum_ov017_021a1284_1276 - 4];
     unsigned short unknown_634_;
 };
 struct Struct_ov017_021a1284 {
     char unknown_0_[1];
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    SafeAllocator unknown_8_;
-    Struct_ov017_021a1284_8* unknown_1c_;
-    unsigned char unknown_20_;
-    unsigned char unknown_21_;
-    unsigned char unknown_22_;
+    SafeAllocator allocator_8_;
+    Struct_ov017_021a1284_8* pEquipMenu_1c_;
+    unsigned char mode_20_;
+    unsigned char memberIndex_21_;
+    unsigned char step_22_;
 };
 struct Struct_ov017_021a1284_2 { char unknown_0_[0x5b0]; };
 struct Struct_ov017_021a1284_3 {
     char unknown_0_[Enum_ov017_021a1284_716];
-    Struct_ov017_021a1284_2 unknown_2cc_;
-    char unknown_87c_[1];
+    Struct_ov017_021a1284_2 textureArena_2cc_;
+    char messageTextureArena_87c_[1];
     char unknown_87d_[Enum_ov017_021a1284_14080 - Enum_ov017_021a1284_716 - 0x5b1];
     void** unknown_3700_;
 };
 struct Struct_ov017_021a1284_4 {
     char unknown_0_[Enum_ov017_021a1284_1060];
-    int unknown_424_;
+    int isLoadPending_424_;
     char unknown_428_[0x418];
-    char unknown_840_[1];
+    char questersRest_840_[1];
 };
 struct Struct_ov017_021a1284_5 {
     char unknown_0_[0xb0];
@@ -72,9 +72,9 @@ struct Struct_ov017_021a1284_5 {
     unsigned short unknown_b2_;
     unsigned short unknown_b4_;
     char unknown_b6_[Enum_ov017_021a1284_336 - 0xb6];
-    void* unknown_150_;
+    void* pPartyMemberData_150_;
 };
-struct Struct_ov017_021a1284_6 { char unknown_0_[0x56b]; unsigned char unknown_56b_0_ : 4; unsigned char unknown_56b_4_ : 4; };
+struct Struct_ov017_021a1284_6 { char unknown_0_[0x56b]; unsigned char npcCompanionKind_56b_0_ : 4; unsigned char unknown_56b_4_ : 4; };
 
 struct NPCManager_0203dce4_2;
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c();
@@ -110,7 +110,7 @@ extern "C" void func_ov023_021e31b0(Struct_ov017_021a1284_7*, unsigned char*, in
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov023_021e338c(char*);
 extern "C" void func_ov023_021e3030(Struct_ov017_021a1284_8*);
-extern "C" void func_ov017_021a18c8(Struct_ov017_021a1284*);
+extern "C" void ReleaseEquipMenu_ov017_021a18c8(Struct_ov017_021a1284*);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources*);
 extern "C" void ResumeNPCGraphics_0203d018(unsigned char*);
 extern "C" void func_0203de2c(Struct_0203de2c_3*);
@@ -133,144 +133,144 @@ extern "C" void ClearCameraFlags_020a28b0(unsigned char*, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov017_021a1284
-extern "C" ARM void func_ov017_021a1284(Struct_ov017_021a1284* arg0, void* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    Zone3D* var2 = GetZone3D_02012fe4();
-    NPCManager_0203dce4_2* var3 = GetNPCManager_0203cf4c();
-    EffectManager_02058564_2* var4 = GetEffectManager_02057924();
-    int* var5 = func_0202ae18();
-    GameObject* var6 = var0->GetUnknownGameObject();
-    GameResources* var7 = GetResources_0200fb8c((int*)var0);
-    void* var8 = GetMessageWindow_020421a0();
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var6, 1);
-    ((Struct_ov017_021a1284_5*)var6)->unknown_b2_ = 0;
-    if (arg0->unknown_22_ == 0) {
-        SetBrightness(var7, -16, 15);
-        arg0->unknown_22_ = 1;
-    } else if (arg0->unknown_22_ == 1) {
-        if (!IsBrightnessTransitionActive(var7)) arg0->unknown_22_ = 2;
-    } else if (arg0->unknown_22_ == 2) {
-        if (var1->GetNumQueuedTasks() > 0) return;
-        if (func_02039850(var6)) {
-            var6->obj3D_.unknown_2_ = -1;
-            ((Struct_ov017_021a1284_5*)var6)->unknown_b0_ = 0x324;
-            ((Struct_ov017_021a1284_5*)var6)->unknown_b4_ = 0x189;
-            var6->obj3D_.SetHeight(0x1800);
-            var6->obj3D_.SetRadius(0x1000);
-            func_ov017_021a1178(var7, GetProtagonistObjectIndex_020100a8(var0));
-            func_0203983c((unsigned char*)var6, 0);
+// USA: UpdateEquipMenuTask_ov017_021a1284
+extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* task, void* queue) {
+    GameState* gameState = GameState::GetInstance();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    Zone3D* zone = GetZone3D_02012fe4();
+    NPCManager_0203dce4_2* npcManager = GetNPCManager_0203cf4c();
+    EffectManager_02058564_2* effectManager = GetEffectManager_02057924();
+    int* wireless = func_0202ae18();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    GameResources* resources = GetResources_0200fb8c((int*)gameState);
+    void* messageWindow = GetMessageWindow_020421a0();
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+    ((Struct_ov017_021a1284_5*)currentLeader)->unknown_b2_ = 0;
+    if (task->step_22_ == 0) {
+        SetBrightness(resources, -16, 15);
+        task->step_22_ = 1;
+    } else if (task->step_22_ == 1) {
+        if (!IsBrightnessTransitionActive(resources)) task->step_22_ = 2;
+    } else if (task->step_22_ == 2) {
+        if (loader->GetNumQueuedTasks() > 0) return;
+        if (func_02039850(currentLeader)) {
+            currentLeader->obj3D_.unknown_2_ = -1;
+            ((Struct_ov017_021a1284_5*)currentLeader)->unknown_b0_ = 0x324;
+            ((Struct_ov017_021a1284_5*)currentLeader)->unknown_b4_ = 0x189;
+            currentLeader->obj3D_.SetHeight(0x1800);
+            currentLeader->obj3D_.SetRadius(0x1000);
+            func_ov017_021a1178(resources, GetProtagonistObjectIndex_020100a8(gameState));
+            func_0203983c((unsigned char*)currentLeader, 0);
         }
-        unsigned char var9 = 0;
+        unsigned char emptyText = 0;
 #if defined(jpn)
-        StartMessage_0204500c((MessageWindow_02021b84*)var8, (char*)&var9, 0);
+        StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (char*)&emptyText, 0);
 #else
-        StartMessage_0204500c((MessageWindow_02021b84*)var8, (char*)&var9, 0, 0xe3);
+        StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (char*)&emptyText, 0, 0xe3);
 #endif
-        ResetMessageWindow_02043204((char*)var8);
-        SuspendNPCGraphics_0203d008((unsigned char*)var3);
-        SaveNPCStates_0203e0a0(var3, var2->currentZoneID_);
-        SetFlags00(var7, 0x10);
+        ResetMessageWindow_02043204((char*)messageWindow);
+        SuspendNPCGraphics_0203d008((unsigned char*)npcManager);
+        SaveNPCStates_0203e0a0(npcManager, zone->currentZoneID_);
+        SetFlags00(resources, 0x10);
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021a1284_95744);
-        void* var10 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a1284_95744);
-        if (!var10) {
+        void* heapBlock = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a1284_95744);
+        if (!heapBlock) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_22_ = 4;
+            task->step_22_ = 4;
             return;
         }
-        arg0->unknown_8_.CreateTypeA(var10, Enum_ov017_021a1284_95744);
-        arg0->unknown_8_.Reset();
+        task->allocator_8_.CreateTypeA(heapBlock, Enum_ov017_021a1284_95744);
+        task->allocator_8_.Reset();
         UnloadZone_ov017_0219bf74();
-        SafeAllocator* var11;
-        SafeAllocator* var12 = &var7->allocator_array_38[0];
-        Struct_ov017_021a1284_2* var13 = &((Struct_ov017_021a1284_3*)var7)->unknown_2cc_;
-        var12->Reset();
-        ((TextureArena*)((TextureVRAMArea_0203d028*)var13))->Reset();
-        UnloadFieldIcons_ov017_0219b938(var7);
-        SafeAllocator* var14 = &var7->allocator_array_38[5];
-        var14->Reset();
-        var11 = var12;
-        if (((Struct_ov017_021a1284_4*)var2)->unknown_840_ && IsQuestersRestZone_020981e4((int)((Struct_ov017_021a1284_4*)var2)->unknown_840_, var2->currentZoneID_)) {
-            UnloadFieldObjects_ov017_021a316c(var7);
-            var11 = &var7->allocator_array_38[7];
-            var11->Reset();
+        SafeAllocator* menuAllocator;
+        SafeAllocator* zoneAllocator = &resources->allocator_array_38[0];
+        Struct_ov017_021a1284_2* textureArena = &((Struct_ov017_021a1284_3*)resources)->textureArena_2cc_;
+        zoneAllocator->Reset();
+        ((TextureArena*)((TextureVRAMArea_0203d028*)textureArena))->Reset();
+        UnloadFieldIcons_ov017_0219b938(resources);
+        SafeAllocator* fieldIconAllocator = &resources->allocator_array_38[5];
+        fieldIconAllocator->Reset();
+        menuAllocator = zoneAllocator;
+        if (((Struct_ov017_021a1284_4*)zone)->questersRest_840_ && IsQuestersRestZone_020981e4((int)((Struct_ov017_021a1284_4*)zone)->questersRest_840_, zone->currentZoneID_)) {
+            UnloadFieldObjects_ov017_021a316c(resources);
+            menuAllocator = &resources->allocator_array_38[7];
+            menuAllocator->Reset();
         }
         func_020a1df8(5);
         PushSubOverlay_020a1ef0(1);
-        arg0->unknown_1c_ = (Struct_ov017_021a1284_8*)var11->Allocate(Enum_ov017_021a1284_1608);
-        arg0->unknown_1c_->unknown_4e5_ = arg0->unknown_20_;
-        arg0->unknown_1c_->unknown_4fc_ = arg0->unknown_21_;
-        func_ov023_021e2dd8(arg0->unknown_1c_);
-        arg0->unknown_1c_->unknown_4_ = var12;
-        arg0->unknown_1c_->unknown_c_ = var14;
-        arg0->unknown_1c_->unknown_10_ = var11;
-        arg0->unknown_1c_->unknown_14_ = &arg0->unknown_8_;
-        arg0->unknown_1c_->unknown_8_ = var13;
-        arg0->unknown_1c_->unknown_634_ |= 0x2000;
-        if (arg0->unknown_1c_->unknown_4e5_ == 3) {
-            unsigned char var15[4];
-            __clear(var15, 4);
-            unsigned char var16[4];
-            unsigned char var17 = 0;
-            for (int var18 = 0; var18 < 4; ++var18) var16[var18] = 0xff;
-            int var19 = GetOwnPartyOrder_02011494((char*)var0, var15);
-            for (int var20 = 0; var20 < var19; ++var20) {
-                GameObject* var21 = GetPartyMemberBaseByIndex_0200ff1c(var0, var15[var20]);
-                if (!var21) continue;
-                Struct_ov017_021a1284_6* var22 = (Struct_ov017_021a1284_6*)((Struct_ov017_021a1284_5*)var21)->unknown_150_;
-                int var23;
-                if (var22) var23 = var22->unknown_56b_0_ ? 1 : 0;
-                else var23 = 0;
-                if (!var23) var16[var17++] = var15[var20];
+        task->pEquipMenu_1c_ = (Struct_ov017_021a1284_8*)menuAllocator->Allocate(Enum_ov017_021a1284_1608);
+        task->pEquipMenu_1c_->mode_4e5_ = task->mode_20_;
+        task->pEquipMenu_1c_->memberIndex_4fc_ = task->memberIndex_21_;
+        func_ov023_021e2dd8(task->pEquipMenu_1c_);
+        task->pEquipMenu_1c_->pZoneAllocator_4_ = zoneAllocator;
+        task->pEquipMenu_1c_->pFieldIconAllocator_c_ = fieldIconAllocator;
+        task->pEquipMenu_1c_->pMenuAllocator_10_ = menuAllocator;
+        task->pEquipMenu_1c_->pTaskAllocator_14_ = &task->allocator_8_;
+        task->pEquipMenu_1c_->pTextureArena_8_ = textureArena;
+        task->pEquipMenu_1c_->unknown_634_ |= 0x2000;
+        if (task->pEquipMenu_1c_->mode_4e5_ == 3) {
+            unsigned char partyOrder[4];
+            __clear(partyOrder, 4);
+            unsigned char selectableMembers[4];
+            unsigned char selectableCount = 0;
+            for (int listSlot = 0; listSlot < 4; ++listSlot) selectableMembers[listSlot] = 0xff;
+            int orderCount = GetOwnPartyOrder_02011494((char*)gameState, partyOrder);
+            for (int orderIndex = 0; orderIndex < orderCount; ++orderIndex) {
+                GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyOrder[orderIndex]);
+                if (!partyMemberBase) continue;
+                Struct_ov017_021a1284_6* memberData = (Struct_ov017_021a1284_6*)((Struct_ov017_021a1284_5*)partyMemberBase)->pPartyMemberData_150_;
+                int isNPCCompanion;
+                if (memberData) isNPCCompanion = memberData->npcCompanionKind_56b_0_ ? 1 : 0;
+                else isNPCCompanion = 0;
+                if (!isNPCCompanion) selectableMembers[selectableCount++] = partyOrder[orderIndex];
             }
-            func_ov023_021e31b0((Struct_ov017_021a1284_7*)arg0->unknown_1c_, var16, var17);
+            func_ov023_021e31b0((Struct_ov017_021a1284_7*)task->pEquipMenu_1c_, selectableMembers, selectableCount);
         }
-        arg0->unknown_22_ = 3;
-    } else if (arg0->unknown_22_ == 3) {
-        if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov023_021e338c((char*)arg0->unknown_1c_);
-        func_ov023_021e3030(arg0->unknown_1c_);
-        if (arg0->unknown_1c_->unknown_4e6_ < 0) arg0->unknown_22_ = 4;
-    } else if (arg0->unknown_22_ == 4) {
-        func_ov017_021a18c8(arg0);
-        UnloadFieldObjects_ov017_021a316c(var7);
-        var7->allocator_array_38[7].Reset();
-        LoadFieldIcons_ov017_0219b624(var7);
-        ResumeNPCGraphics_0203d018((unsigned char*)var3);
-        func_0203de2c((Struct_0203de2c_3*)var3);
-        StageAllPartyMemberTextures_ov017_0218f79c(var7);
-        StageMonsterModelTemplateTextures_ov017_021a2840(var7);
-        RestageEffectResourceTextures_02058564(var4);
-        SetMessageWindowTextureArena_02042b30(var8, ((Struct_ov017_021a1284_3*)var7)->unknown_87c_);
-        ((TextureArena*)((TextureVRAMArea_0203d028*)((Struct_ov017_021a1284_3*)var7)->unknown_87c_))->Reset();
-        ((TextureArena*)(((Struct_ov017_021a1284_3*)var7)->unknown_87c_))->Restore();
-        InitMessageGlyphs_020432c4(var8);
-        ((TextureArena*)(((Struct_ov017_021a1284_3*)var7)->unknown_87c_))->Save();
-        Party_02048150* var24 = (Party_02048150*)GetParty_02010828(var0);
-        for (int var25 = 0; var25 < 4; ++var25) {
-            if (QueuePartyMemberModelLoad_ov017_0218f5a4(var7, var25, 0, 0, 0) && IsLocalWirelessOn_0202b7d8(var5) && IsInParty_02086ef0(var24, var25)) {
-                SendPartyMemberEquippedItems_ov017_021c3fb4(var25, 1);
-                SendPartyMemberBodyAppearance_ov017_021c4418(var25, -1);
+        task->step_22_ = 3;
+    } else if (task->step_22_ == 3) {
+        if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov023_021e338c((char*)task->pEquipMenu_1c_);
+        func_ov023_021e3030(task->pEquipMenu_1c_);
+        if (task->pEquipMenu_1c_->state_4e6_ < 0) task->step_22_ = 4;
+    } else if (task->step_22_ == 4) {
+        ReleaseEquipMenu_ov017_021a18c8(task);
+        UnloadFieldObjects_ov017_021a316c(resources);
+        resources->allocator_array_38[7].Reset();
+        LoadFieldIcons_ov017_0219b624(resources);
+        ResumeNPCGraphics_0203d018((unsigned char*)npcManager);
+        func_0203de2c((Struct_0203de2c_3*)npcManager);
+        StageAllPartyMemberTextures_ov017_0218f79c(resources);
+        StageMonsterModelTemplateTextures_ov017_021a2840(resources);
+        RestageEffectResourceTextures_02058564(effectManager);
+        SetMessageWindowTextureArena_02042b30(messageWindow, ((Struct_ov017_021a1284_3*)resources)->messageTextureArena_87c_);
+        ((TextureArena*)((TextureVRAMArea_0203d028*)((Struct_ov017_021a1284_3*)resources)->messageTextureArena_87c_))->Reset();
+        ((TextureArena*)(((Struct_ov017_021a1284_3*)resources)->messageTextureArena_87c_))->Restore();
+        InitMessageGlyphs_020432c4(messageWindow);
+        ((TextureArena*)(((Struct_ov017_021a1284_3*)resources)->messageTextureArena_87c_))->Save();
+        Party_02048150* party = (Party_02048150*)GetParty_02010828(gameState);
+        for (int memberIndex = 0; memberIndex < 4; ++memberIndex) {
+            if (QueuePartyMemberModelLoad_ov017_0218f5a4(resources, memberIndex, 0, 0, 0) && IsLocalWirelessOn_0202b7d8(wireless) && IsInParty_02086ef0(party, memberIndex)) {
+                SendPartyMemberEquippedItems_ov017_021c3fb4(memberIndex, 1);
+                SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, -1);
             }
         }
-        ClearFlags00(var7, 0x10);
-        LoadCommonFieldResources_ov017_0219ba0c(var7, 0);
-        arg0->unknown_22_ = 5;
-    } else if (arg0->unknown_22_ == 5) {
-        if (!IsQueueEmpty_02046b08(((Struct_ov017_021a1284_3*)var7)->unknown_3700_)) return;
+        ClearFlags00(resources, 0x10);
+        LoadCommonFieldResources_ov017_0219ba0c(resources, 0);
+        task->step_22_ = 5;
+    } else if (task->step_22_ == 5) {
+        if (!IsQueueEmpty_02046b08(((Struct_ov017_021a1284_3*)resources)->unknown_3700_)) return;
         func_020732a8();
         func_ov017_0219bd1c(1, 0, 0, 0);
-        if (var2->currentZoneID_ == 0x2710 || var2->currentZoneID_ == 0x2774) {
-            ClearFlags04(var7, 0x601fe);
-            SetFlags04(var7, 0x10004);
-        } else ClearFlags04(var7, 0x601fe);
-        arg0->unknown_22_ = 6;
-    } else if (arg0->unknown_22_ == 6) {
-        if (((Struct_ov017_021a1284_4*)GetZone3D_02012fe4())->unknown_424_) return;
-        ClearCameraFlags_020a28b0(GetFollowCamera_020100f8((char*)var0), 3);
-        arg0->unknown_22_ = 7;
-    } else if (arg0->unknown_22_ == 7) {
-        if (arg0->unknown_20_ == 3) EnablePlayerControl_020397c0(var6);
-        arg0->unknown_1_ = 1;
+        if (zone->currentZoneID_ == 0x2710 || zone->currentZoneID_ == 0x2774) {
+            ClearFlags04(resources, 0x601fe);
+            SetFlags04(resources, 0x10004);
+        } else ClearFlags04(resources, 0x601fe);
+        task->step_22_ = 6;
+    } else if (task->step_22_ == 6) {
+        if (((Struct_ov017_021a1284_4*)GetZone3D_02012fe4())->isLoadPending_424_) return;
+        ClearCameraFlags_020a28b0(GetFollowCamera_020100f8((char*)gameState), 3);
+        task->step_22_ = 7;
+    } else if (task->step_22_ == 7) {
+        if (task->mode_20_ == 3) EnablePlayerControl_020397c0(currentLeader);
+        task->isFinished_1_ = 1;
     }
 }

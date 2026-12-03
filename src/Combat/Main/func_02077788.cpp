@@ -10,18 +10,18 @@
 #endif
 
 struct Struct_02077788 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     char unknown_ac_[2];
-    short unknown_ae_;
+    short targetFacing_ae_;
     char unknown_b0_[0xb2 - 0xb0];
-    unsigned short unknown_b2_;
-    unsigned short unknown_b4_;
+    unsigned short moveSpeed_b2_;
+    unsigned short maxMoveSpeed_b4_;
     char unknown_b6_[0x154 - 0xb6];
-    int unknown_154_;
+    int searchWaitTime_154_;
     char unknown_158_[0x166 - 0x158];
-    unsigned short unknown_166_;
+    unsigned short targetObjectIndex_166_;
     char unknown_168_[0x17b - 0x168];
-    unsigned char unknown_17b_;
+    unsigned char hasEndedChase_17b_;
 };
 
 extern "C" void* func_0202ae18(void);
@@ -42,75 +42,75 @@ extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" int func_02077a20(struct Struct_02077788_2* arg0);
 extern "C" int func_02039760(void* arg0);
 
-// USA: func_02077788
-extern "C" ARM void func_02077788(struct Struct_02077788* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    GameObject* var2 = var0->GetPartyMemberByIndex(arg0->unknown_166_);
-    if (var2 == 0) {
+// USA: UpdateFieldMonsterChaseState_02077788
+extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788* monster) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    GameObject* member = gameState->GetPartyMemberByIndex(monster->targetObjectIndex_166_);
+    if (member == 0) {
         return;
     }
 
-    Vector3fix var3 = func_020341e0(var2);
-    Vector3fix var4;
-    Vector3fix_Subtract(&var3, &arg0->unknown_0_.position_, &var4);
-    Vector3fix_Normalize(&var4, &var4);
-    int var5 = fix32_Atan2(var4.x, var4.z);
-    SetFacing_02033834((struct Struct_02033834_2*)arg0, var5);
+    Vector3fix memberPosition = func_020341e0(member);
+    Vector3fix direction;
+    Vector3fix_Subtract(&memberPosition, &monster->obj3D_0_.position_, &direction);
+    Vector3fix_Normalize(&direction, &direction);
+    int angle = fix32_Atan2(direction.x, direction.z);
+    SetFacing_02033834((struct Struct_02033834_2*)monster, angle);
 
-    arg0->unknown_b4_ = 0x1c2;
-    arg0->unknown_b2_ = 0x1c2;
-    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)arg0, 1);
+    monster->maxMoveSpeed_b4_ = 0x1c2;
+    monster->moveSpeed_b2_ = 0x1c2;
+    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)monster, 1);
 
-    int var6 = GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)arg0);
-    int var7 = 0;
-    if (var6 != 0) {
-        int var8 = arg0->unknown_ae_;
-        if (func_020322c0(var6, &var8, var8) < 0x199) {
-            var7 = 1;
+    int wallTriangle = GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)monster);
+    int isBlockedByWall = 0;
+    if (wallTriangle != 0) {
+        int facing = monster->targetFacing_ae_;
+        if (func_020322c0(wallTriangle, &facing, facing) < 0x199) {
+            isBlockedByWall = 1;
         }
     }
-    if (var7) {
-        SetFieldMonsterState_02076ccc(arg0, 1);
-        arg0->unknown_154_ = 0;
-        if (IsLocalWirelessOn_0202b7d8((int*)var1)) {
-            func_020794f8(arg0, 0, 0);
+    if (isBlockedByWall) {
+        SetFieldMonsterState_02076ccc(monster, 1);
+        monster->searchWaitTime_154_ = 0;
+        if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+            func_020794f8(monster, 0, 0);
         }
         return;
     }
 
-    unsigned short var9 = arg0->unknown_166_;
-    if (var2->obj3D_.unknown_0_ & 0x1000) {
-        var9 = 0;
+    unsigned short protagonistIndex = monster->targetObjectIndex_166_;
+    if (member->obj3D_.unknown_0_ & 0x1000) {
+        protagonistIndex = 0;
     }
-    if (!IsLocalWirelessOn_0202b7d8((int*)var1) || var9 == GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1)) {
-        Vector3fix var10 = func_020341e0(var2);
-        int var11 = var2->obj3D_.GetRadius();
-        int var12 = arg0->unknown_0_.GetScale().x * 15;
-        int var13 = func_02077a20((struct Struct_02077788_2*)arg0) >> 1;
-        long long var14 = (long long)var13 * var12;
-        int var15 = (var11 >> 1) + (int)((var14 + 0x800) >> 12);
-        int var16 = Vector3fix_Distance(&var10, &arg0->unknown_0_.position_);
-        if ((var16 != 0 && var15 > var16) || var16 > 0x7800) {
-            SetFieldMonsterState_02076ccc(arg0, 1);
-            arg0->unknown_154_ = 0;
-            arg0->unknown_17b_ = 1;
-            if (IsLocalWirelessOn_0202b7d8((int*)var1)) {
-                func_020794f8(arg0, 1, 0);
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || protagonistIndex == GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless)) {
+        Vector3fix var10 = func_020341e0(member);
+        int memberRadius = member->obj3D_.GetRadius();
+        int scaleX = monster->obj3D_0_.GetScale().x * 15;
+        int halfSize = func_02077a20((struct Struct_02077788_2*)monster) >> 1;
+        long long scaledHalfSize = (long long)halfSize * scaleX;
+        int reach = (memberRadius >> 1) + (int)((scaledHalfSize + 0x800) >> 12);
+        int distance = Vector3fix_Distance(&var10, &monster->obj3D_0_.position_);
+        if ((distance != 0 && reach > distance) || distance > 0x7800) {
+            SetFieldMonsterState_02076ccc(monster, 1);
+            monster->searchWaitTime_154_ = 0;
+            monster->hasEndedChase_17b_ = 1;
+            if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+                func_020794f8(monster, 1, 0);
             }
             return;
         }
     }
 
-    if (IsLocalWirelessOn_0202b7d8((int*)var1) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1) != 0) {
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) != 0) {
         return;
     }
-    if (static_cast<unsigned char>(var2->unk_ac[0xc0 - 0xac]) == 6 ||
-        func_02039760(var0->GetProtagonist()) == 2) {
-        SetFieldMonsterState_02076ccc(arg0, 1);
-        arg0->unknown_154_ = 0;
-        if (IsLocalWirelessOn_0202b7d8((int*)var1) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1) == 0) {
-            func_020794f8(arg0, 0, 0);
+    if (static_cast<unsigned char>(member->unk_ac[0xc0 - 0xac]) == 6 ||
+        func_02039760(gameState->GetProtagonist()) == 2) {
+        SetFieldMonsterState_02076ccc(monster, 1);
+        monster->searchWaitTime_154_ = 0;
+        if (IsLocalWirelessOn_0202b7d8((int*)wireless) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {
+            func_020794f8(monster, 0, 0);
         }
     }
 }

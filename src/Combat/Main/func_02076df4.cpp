@@ -25,86 +25,86 @@ extern "C" int SetFieldMonsterState_02076ccc(void*, int);
 
 struct Struct_02076df4_2 {
     char unknown_0_[0x134];
-    int unknown_134_;
-    unsigned char unknown_138_;
+    int previousState_134_;
+    unsigned char moveType_138_;
     char unknown_139_[0x13];
-    unsigned int unknown_14c_;
+    unsigned int stateTime_14c_;
     char unknown_150_[0x14];
-    unsigned short unknown_164_;
-    unsigned short unknown_166_;
+    unsigned short targetNodeId_164_;
+    unsigned short targetObjectIndex_166_;
     char unknown_168_[0x13];
-    unsigned char unknown_17b_;
-    unsigned char unknown_17c_;
-    unsigned char unknown_17d_;
+    unsigned char hasEndedChase_17b_;
+    unsigned char isStoppedByWall_17c_;
+    unsigned char monsterFlags_17d_;
 };
 
-// USA: func_02076df4
-extern "C" ARM void func_02076df4(struct Struct_02076df4_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    struct ActiveZone_020fdd44* var2 = GetActiveZones_02027ca4();
-    GameObject* var3 = var0->GetPartyMemberByIndex(arg0->unknown_166_);
-    int var4 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
-    struct ActiveZone_020fdd44* var5 = FindActiveZone_02028bd0(var2, var4);
-    if (var5 == 0) {
+// USA: UpdateFieldMonsterIdleState_02076df4
+extern "C" ARM void UpdateFieldMonsterIdleState_02076df4(struct Struct_02076df4_2* monster) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    struct ActiveZone_020fdd44* zones = GetActiveZones_02027ca4();
+    GameObject* member = gameState->GetPartyMemberByIndex(monster->targetObjectIndex_166_);
+    int zoneId = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
+    struct ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(zones, zoneId);
+    if (activeZone == 0) {
         return;
     }
-    if (IsNotLocalWirelessGuest_0202c508((struct LocalWireless_0202c508*)var1) == 0) {
+    if (IsNotLocalWirelessGuest_0202c508((struct LocalWireless_0202c508*)wireless) == 0) {
         return;
     }
-    if (arg0->unknown_17c_ != 0) {
+    if (monster->isStoppedByWall_17c_ != 0) {
         return;
     }
-    int var6 = 1;
-    if (var3 != 0 && arg0->unknown_17b_ != 0) {
-        if (*((unsigned char*)var3 + 0xbe) == 0) {
-            int var7 = ((Object3D*)((struct Struct_02039df4*)var3))->GetField06();
-            int var8 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
-            if (var7 == var8) {
-                var6 = 0;
+    int canMove = 1;
+    if (member != 0 && monster->hasEndedChase_17b_ != 0) {
+        if (*((unsigned char*)member + 0xbe) == 0) {
+            int memberZoneId = ((Object3D*)((struct Struct_02039df4*)member))->GetField06();
+            int var8 = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
+            if (memberZoneId == var8) {
+                canMove = 0;
             }
         }
     }
-    if (arg0->unknown_14c_ <= 0xfa0) {
+    if (monster->stateTime_14c_ <= 0xfa0) {
         return;
     }
-    if (var6 == 0) {
+    if (canMove == 0) {
         return;
     }
-    unsigned short var9 = arg0->unknown_164_;
-    unsigned char var10 = 0;
-    int var11 = 0;
-    if ((arg0->unknown_17d_ & 0x40) == 0) {
-        var11 = 1;
+    unsigned short previousNodeId = monster->targetNodeId_164_;
+    unsigned char isNodeOccupied = 0;
+    int isNewlySpawned = 0;
+    if ((monster->monsterFlags_17d_ & 0x40) == 0) {
+        isNewlySpawned = 1;
     }
-    arg0->unknown_17b_ = 0;
-    switch (arg0->unknown_138_) {
+    monster->hasEndedChase_17b_ = 0;
+    switch (monster->moveType_138_) {
     case 1:
     case 3:
     case 4:
     case 5:
-        if (arg0->unknown_134_ == 4 || arg0->unknown_134_ == 5 || arg0->unknown_134_ == 6) {
-            arg0->unknown_164_ = func_02079040((struct Struct_02076df4*)arg0, &var10);
+        if (monster->previousState_134_ == 4 || monster->previousState_134_ == 5 || monster->previousState_134_ == 6) {
+            monster->targetNodeId_164_ = func_02079040((struct Struct_02076df4*)monster, &isNodeOccupied);
         } else {
-            arg0->unknown_164_ = func_02078e60((void*)arg0, (char*)&var10);
+            monster->targetNodeId_164_ = func_02078e60((void*)monster, (char*)&isNodeOccupied);
         }
-        if (var11 == 0 && var10 == 0) {
-            SetFieldMonsterState_02076ccc(arg0, 2);
+        if (isNewlySpawned == 0 && isNodeOccupied == 0) {
+            SetFieldMonsterState_02076ccc(monster, 2);
             return;
         }
-        if ((var9 == arg0->unknown_164_ && var11 == 0) || var10 != 0) {
-            SetFieldMonsterState_02076ccc(arg0, 1);
+        if ((previousNodeId == monster->targetNodeId_164_ && isNewlySpawned == 0) || isNodeOccupied != 0) {
+            SetFieldMonsterState_02076ccc(monster, 1);
         } else {
-            SetFieldMonsterState_02076ccc(arg0, 2);
+            SetFieldMonsterState_02076ccc(monster, 2);
         }
         return;
     case 2:
-        arg0->unknown_17d_ |= 0x40;
-        arg0->unknown_164_ = func_02078e60((void*)arg0, (char*)&var10);
-        if (var9 == arg0->unknown_164_ && var11 == 0) {
-            SetFieldMonsterState_02076ccc(arg0, 1);
+        monster->monsterFlags_17d_ |= 0x40;
+        monster->targetNodeId_164_ = func_02078e60((void*)monster, (char*)&isNodeOccupied);
+        if (previousNodeId == monster->targetNodeId_164_ && isNewlySpawned == 0) {
+            SetFieldMonsterState_02076ccc(monster, 1);
         } else {
-            SetFieldMonsterState_02076ccc(arg0, 3);
+            SetFieldMonsterState_02076ccc(monster, 3);
         }
         return;
     }

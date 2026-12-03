@@ -16,41 +16,41 @@ extern "C" void AppendText_02042058(char*, const char*);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
-extern "C" void func_ov003_0215b478(void*);
-extern "C" void func_ov003_0215b8a0(void*);
+extern "C" void OpenChurchGoldWindow_ov003_0215b478(void*);
+extern "C" void OpenChurchMemberListWindow_ov003_0215b8a0(void*);
 extern "C" void func_ov003_0215b5c4(void*);
 
-// USA: func_ov003_02159b20
-extern "C" ARM void func_ov003_02159b20(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    unsigned char* var1 = (unsigned char*)GetMessageWindow_020421a0();
-    unsigned char var2 = *(unsigned char*)(var0 + 0x580);
+// USA: UpdateChurchGreeting_ov003_02159b20
+extern "C" ARM void UpdateChurchGreeting_ov003_02159b20(void* church) {
+    unsigned char* churchBytes = (unsigned char*)church;
+    unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
+    unsigned char step = *(unsigned char*)(churchBytes + 0x580);
 
-    if (var2 == 0) {
-        if (*(unsigned char*)(var0 + 0x59d) != 0) return;
+    if (step == 0) {
+        if (*(unsigned char*)(churchBytes + 0x59d) != 0) return;
 
-        int var3 = ((GameState*)((void*)GameState::GetInstance()))->IsMorningDayOrEvening();
-        int var4 = 0x3e8;
-        if (!var3) var4 += 1;
-        void* var5 = ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(var4));
-        AppendText_02042058(*(char**)(var0 + 0x7c), (const char*)var5);
+        int isMorningDayOrEvening = ((GameState*)((void*)GameState::GetInstance()))->IsMorningDayOrEvening();
+        int greetingIndex = 0x3e8;
+        if (!isMorningDayOrEvening) greetingIndex += 1;
+        void* greeting = ((void*)((StringList*)((Struct_0201099c_3*)(churchBytes + 0x64)))->GetString(greetingIndex));
+        AppendText_02042058(*(char**)(churchBytes + 0x7c), (const char*)greeting);
 
-        *(int*)(var1 + Enum_ov003_02159b20_2456) = 1;
-        StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
+        *(int*)(messageWindow + Enum_ov003_02159b20_2456) = 1;
+        StartChurchMessage_ov003_02159250(church, *(void**)(churchBytes + 0x7c));
 
-        *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
+        *(unsigned char*)(churchBytes + 0x580) = *(unsigned char*)(churchBytes + 0x580) + 1;
     }
 
-    if (!(var2 == 1 && *(unsigned char*)(var0 + 0x59d) == 0 && *(int*)(var1 + Enum_ov003_02159b20_2464) == 3)) return;
+    if (!(step == 1 && *(unsigned char*)(churchBytes + 0x59d) == 0 && *(int*)(messageWindow + Enum_ov003_02159b20_2464) == 3)) return;
 
-    func_ov003_0215b478(arg0);
-    func_ov003_0215b8a0(arg0);
-    func_ov003_0215b5c4(arg0);
+    OpenChurchGoldWindow_ov003_0215b478(church);
+    OpenChurchMemberListWindow_ov003_0215b8a0(church);
+    func_ov003_0215b5c4(church);
 
-    SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 0, 0);
-    SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 1, 0);
-    SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(var0 + 0xf4), 2, 0);
+    SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(churchBytes + 0xf4), 0, 0);
+    SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(churchBytes + 0xf4), 1, 0);
+    SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(churchBytes + 0xf4), 2, 0);
 
-    *(unsigned char*)(var0 + 0x588) = 2;
-    *(unsigned char*)(var0 + 0x580) = 0;
+    *(unsigned char*)(churchBytes + 0x588) = 2;
+    *(unsigned char*)(churchBytes + 0x580) = 0;
 }

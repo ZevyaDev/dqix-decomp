@@ -2,7 +2,7 @@
 
 extern "C" void SetupChurchMenuCursors_ov003_0215b3bc(void* church);
 extern "C" int IsChurchMenuConfirmPressed_ov003_0215b328(void* church);
-extern "C" void func_ov003_0215c01c(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void RebuildChurchWindowText_ov003_0215c01c(void* church, int windowId, int hasCursorMark, int arg3);
 
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);
@@ -17,7 +17,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-extern "C" int func_ov003_0215b370(void* arg0, int arg1);
+extern "C" int IsChurchMenuCancelPressed_ov003_0215b370(void* church, int isTouchCancelAllowed);
 
 extern int gSoundEffectManager_02108760;
 
@@ -39,7 +39,7 @@ extern "C" ARM int RunChurchServiceMenu_ov003_0215b7a4(void* church) {
             unsigned char flags = *(unsigned char*)(churchBytes + 0x59f);
             int clearedFlags = flags & ~1;
             *(unsigned char*)(churchBytes + 0x59f) = clearedFlags;
-            func_ov003_0215c01c(churchBytes, 1, 1, clearedFlags);
+            RebuildChurchWindowText_ov003_0215c01c(churchBytes, 1, 1, clearedFlags);
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
             DisableTouchMenuCursor_0205cf10(churchBytes + 0xf4);
             DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(churchBytes + 0xf4));
@@ -47,7 +47,7 @@ extern "C" ARM int RunChurchServiceMenu_ov003_0215b7a4(void* church) {
             signed char selectedIndex = *(signed char*)(churchBytes + 0x584);
             return *(signed char*)(churchBytes + selectedIndex + 0x58a);
         } else {
-            if (func_ov003_0215b370(churchBytes, 1) != 0) {
+            if (IsChurchMenuCancelPressed_ov003_0215b370(churchBytes, 1) != 0) {
                 DisableTouchMenuCursor_0205cf10(churchBytes + 0xf4);
                 DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(churchBytes + 0xf4));
                 *(unsigned char*)(churchBytes + 0x581) = 0;

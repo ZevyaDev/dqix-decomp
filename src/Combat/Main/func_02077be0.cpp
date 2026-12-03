@@ -65,7 +65,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
 
     if (var4 != 0) {
         SetFieldMonsterState_02076ccc(arg0, 1);
-        arg0->base_0_.unknown_154_ = 0;
+        arg0->base_0_.searchWaitTime_154_ = 0;
         if (IsLocalWirelessOn_0202b7d8((int*)var1) == 0) {
             return;
         }
@@ -89,7 +89,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
         int var17 = Vector3fix_Distance(&var12, &arg0->base_0_.gameObject_0_.obj3D_0_.position_);
         if (var17 != 0 && var16 > var17) {
             SetFieldMonsterState_02076ccc(arg0, 1);
-            arg0->base_0_.unknown_154_ = 0;
+            arg0->base_0_.searchWaitTime_154_ = 0;
             arg0->unknown_17b_ = 1;
             if (IsLocalWirelessOn_0202b7d8((int*)var1) != 0) {
                 func_020794f8(arg0, 1, 0);
@@ -106,7 +106,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
         return;
     }
     SetFieldMonsterState_02076ccc(arg0, 1);
-    arg0->base_0_.unknown_154_ = 0;
+    arg0->base_0_.searchWaitTime_154_ = 0;
     if (IsLocalWirelessOn_0202b7d8((int*)var1) == 0) {
         return;
     }

@@ -18,7 +18,7 @@ extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_ov002_02159774(void *arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
 
 // USA: BuildEquipMemberListWindowText_ov002_0215c348
 extern "C" ARM void BuildEquipMemberListWindowText_ov002_0215c348(unsigned char *menu, char *buffer, int hasFrame) {
@@ -44,7 +44,7 @@ extern "C" ARM void BuildEquipMemberListWindowText_ov002_0215c348(unsigned char 
         int memberIndex        = memberList[i];
         GameObject *member = gameState->GetPartyMemberByIndex(memberIndex);
         if (member != NULL) {
-            int color = func_ov002_02159774(menu, memberIndex, 0, 1, 1);
+            int color = GetPartyMemberTextColor_ov002_02159774(menu, memberIndex, 0, 1, 1);
             AppendTextColorTag_02041e70(buffer, color);
             AppendMenuEntry_02041b70(buffer, entryIndex, *(const char **) ((char *) member + 0x134));
             AppendTextColorTag_02041e70(buffer, 0xf);

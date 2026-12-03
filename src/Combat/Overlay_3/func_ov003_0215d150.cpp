@@ -78,9 +78,9 @@ struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" void StartInnMessage_ov003_0215cab0(char *inn, void *text);
-extern "C" void func_ov003_0215ddc0(char *arg0);
+extern "C" void OpenInnGoldWindow_ov003_0215ddc0(char *inn);
 extern "C" void func_ov003_0215df1c(void *arg0);
-extern "C" void func_ov003_0215dd3c(char *arg0);
+extern "C" void SetupInnMenuCursors_ov003_0215dd3c(char *inn);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" void EnableTouchMenuCursor_0205cef8(void *windowManager);
@@ -92,7 +92,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int
 extern "C" void DisableTouchMenuCursor_0205cf10(void *windowManager);
 extern "C" void DisableKeyMenuCursor_0205cf1c(TextWindowManager_0205cf1c *);
 extern "C" int IsInnMenuConfirmPressed_ov003_0215dcb8(char *inn);
-extern "C" ARM int func_ov003_0215dd00(char *arg0);
+extern "C" ARM int IsInnMenuCancelPressed_ov003_0215dd00(char *inn);
 
 extern int gSoundEffectManager_02108760;
 
@@ -177,7 +177,7 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
             return;
         }
         if (arg0->unknown_3f2_ == 0) {
-            func_ov003_0215ddc0((char *) arg0);
+            OpenInnGoldWindow_ov003_0215ddc0((char *) arg0);
         }
         func_ov003_0215df1c(arg0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_98_, 0, 0);
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
     }
     if (var4 == 3) {
         arg0->unknown_3c1_ = 0;
-        func_ov003_0215dd3c((char *) arg0);
+        SetupInnMenuCursors_ov003_0215dd3c((char *) arg0);
         EnableTouchMenuCursor_0205cef8(arg0->unknown_98_);
         EnableKeyMenuCursor_0205cf04(arg0->unknown_98_);
         arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
             }
             arg0->unknown_3b8_ = 0;
         } else {
-            if (func_ov003_0215dd00((char *) arg0) != 0) {
+            if (IsInnMenuCancelPressed_ov003_0215dd00((char *) arg0) != 0) {
                 arg0->unknown_3c2_ = 0;
                 CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_98_, 0);
                 DisableTouchMenuCursor_0205cf10(arg0->unknown_98_);

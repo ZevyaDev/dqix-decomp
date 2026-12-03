@@ -54,7 +54,7 @@ extern "C" ARM int func_02077a34(FieldMonster_02076a8c* arg0) {
     if (var6 == var7) {
         arg0->base_0_.gameObject_0_.obj3D_0_.DisableFlag(0x80);
     }
-    arg0->unknown_17a_ = 0;
+    arg0->isAlertMarkShown_17a_ = 0;
 
     if (IsLocalWirelessOn_0202b7d8((int*)var3)) {
         if (IsNotLocalWirelessGuest_0202c508(var3)) {

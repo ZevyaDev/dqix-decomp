@@ -2,7 +2,7 @@
 
 extern "C" {
     void func_ov017_021acdf4(void*, void*);
-    void func_ov017_021a1284(void*, void*);
+    void UpdateEquipMenuTask_ov017_021a1284(void*, void*);
     void func_ov017_0219e384(void*, void*);
     void func_ov017_021bb1a4(void*, void*);
     void func_ov017_021b8e8c(void*, void*);
@@ -14,7 +14,7 @@ extern "C" {
     void func_ov017_021ba998(void*, void*);
     void func_ov003_0217e3b8(void*, void*);
     void func_ov017_021b2ce8(void*, void*);
-    void func_ov017_021b2fac(void*, void*);
+    void UpdatePartyMemberModelLoadTask_ov017_021b2fac(void*, void*);
     void func_ov017_021b58b8(void*, void*);
     void func_ov017_021b6290(void*, void*);
     void func_ov017_021b688c(void*, void*);
@@ -87,7 +87,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021acdf4(task, queue);
         break;
     case 2:
-        func_ov017_021a1284(task, queue);
+        UpdateEquipMenuTask_ov017_021a1284(task, queue);
         break;
     case 3:
         func_ov017_0219e384(task, queue);
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021b2ce8(task, queue);
         break;
     case 19:
-        func_ov017_021b2fac(task, queue);
+        UpdatePartyMemberModelLoadTask_ov017_021b2fac(task, queue);
         break;
     case 20:
         func_ov017_021b4710((Struct_ov017_021a3544*)task, queue);

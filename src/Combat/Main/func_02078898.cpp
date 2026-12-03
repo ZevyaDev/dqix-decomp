@@ -26,13 +26,13 @@ struct Struct_02078898 {
     char unknown_0_[0x6];
     unsigned short unknown_6_;
     char unknown_8_[0x44 - 0x8];
-    struct Struct_ov009_0218aa28 unknown_44_;
+    struct Struct_ov009_0218aa28 position_44_;
     char unknown_50_[0xb2 - 0x50];
-    unsigned short unknown_b2_;
+    unsigned short moveSpeed_b2_;
     char unknown_b4_[0x166 - 0xb4];
-    unsigned short unknown_166_;
+    unsigned short targetObjectIndex_166_;
     char unknown_168_[0x17c - 0x168];
-    unsigned char unknown_17c_;
+    unsigned char isStoppedByWall_17c_;
 };
 
 #if defined(jpn)
@@ -41,35 +41,35 @@ enum { Enum_02078898_1844 = 0x524 };
 enum { Enum_02078898_1844 = 0x734 };
 #endif
 
-// USA: func_02078898
-extern "C" ARM int func_02078898(struct Struct_02078898* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned short var1 = arg0->unknown_166_;
-    GameObject* var2 = var0->GetMaybeWanderingMonsterByIndex(var1);
-    if (var2 == 0) return 0;
+// USA: EnterFieldMonsterAlertState_02078898
+extern "C" ARM int EnterFieldMonsterAlertState_02078898(struct Struct_02078898* monster) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned short targetObjectIndex = monster->targetObjectIndex_166_;
+    GameObject* targetObject = gameState->GetMaybeWanderingMonsterByIndex(targetObjectIndex);
+    if (targetObject == 0) return 0;
 
-    void* var3 = GetGameResources();
-    char* var4 = (char*)var3 + 0x3000;
-    void* var5 = *(void**)(var4 + Enum_02078898_1844);
+    void* gameResources = GetGameResources();
+    char* var4 = (char*)gameResources + 0x3000;
+    void* eventTask = *(void**)(var4 + Enum_02078898_1844);
 
-    GameObject* var6 = var0->GetProtagonist();
-    unsigned short var7 = ((Object3D*)((struct Struct_02039df4*)var6))->GetField06();
-    unsigned short var8 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
-    if (var7 == var8 && *((unsigned char*)var5 + 3) == 0) {
+    GameObject* protagonist = gameState->GetProtagonist();
+    unsigned short protagonistZoneId = ((Object3D*)((struct Struct_02039df4*)protagonist))->GetField06();
+    unsigned short zoneId = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
+    if (protagonistZoneId == zoneId && *((unsigned char*)eventTask + 3) == 0) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 6, 0);
     }
 
-    struct Struct_ov009_0218aa28 var9 = func_02034104(var2);
-    struct Struct_ov009_0218aa28 var10;
-    Vector3fix_Subtract((const Vector3fix*)&var9, (const Vector3fix*)&arg0->unknown_44_, (Vector3fix*)&var10);
-    Vector3fix_Normalize((const Vector3fix*)&var10, (Vector3fix*)&var10);
-    int var11 = fix32_Atan2(var10.unknown_0_, var10.unknown_8_);
-    SetFacing_02033834((struct Struct_02033834_2*)arg0, var11);
+    struct Struct_ov009_0218aa28 targetPosition = func_02034104(targetObject);
+    struct Struct_ov009_0218aa28 direction;
+    Vector3fix_Subtract((const Vector3fix*)&targetPosition, (const Vector3fix*)&monster->position_44_, (Vector3fix*)&direction);
+    Vector3fix_Normalize((const Vector3fix*)&direction, (Vector3fix*)&direction);
+    int angle = fix32_Atan2(direction.unknown_0_, direction.unknown_8_);
+    SetFacing_02033834((struct Struct_02033834_2*)monster, angle);
 
-    arg0->unknown_b2_ = 0;
-    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)arg0, 0);
-    ((Object3D*)((unsigned char*)arg0))->DisableFlag(0x80);
-    ((Object3D*)((struct Struct_02037d88_8*)arg0))->SetInheritedAlpha(0x1f);
-    arg0->unknown_17c_ = 0;
+    monster->moveSpeed_b2_ = 0;
+    SetMotionIfDifferent_02033b68((struct Struct_02033b68*)monster, 0);
+    ((Object3D*)((unsigned char*)monster))->DisableFlag(0x80);
+    ((Object3D*)((struct Struct_02037d88_8*)monster))->SetInheritedAlpha(0x1f);
+    monster->isStoppedByWall_17c_ = 0;
     return 1;
 }

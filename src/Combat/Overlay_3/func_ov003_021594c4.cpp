@@ -55,7 +55,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov017_021d243c(int arg0);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void StartChurchMessage_ov003_02159250(void* church, void* text);
-extern "C" void func_ov003_02159464(void* arg0);
+extern "C" void UpdateChurchFontLoad_ov003_02159464(void* church);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 extern "C" int CompareStrings_020d3018(const char* left, const char* right);
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             }
             arg0->unknown_59d_ = 1;
             arg0->unknown_59e_ = 0;
-            func_ov003_02159464(arg0);
+            UpdateChurchFontLoad_ov003_02159464(arg0);
             return;
         }
         Struct_ov003_021594c4_4 var7 = data_ov003_0217f380.unknown_2_;
@@ -249,7 +249,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             }
             arg0->unknown_59d_ = 1;
             arg0->unknown_59e_ = 0;
-            func_ov003_02159464(arg0);
+            UpdateChurchFontLoad_ov003_02159464(arg0);
             arg0->unknown_580_++;
         }
     }
@@ -322,7 +322,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             }
             arg0->unknown_59d_ = 1;
             arg0->unknown_59e_ = 0;
-            func_ov003_02159464(arg0);
+            UpdateChurchFontLoad_ov003_02159464(arg0);
             return;
         }
         Struct_ov003_021594c4_4 var42 = data_ov003_0217f380.unknown_2_;
@@ -411,7 +411,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             }
             arg0->unknown_59d_ = 1;
             arg0->unknown_59e_ = 0;
-            func_ov003_02159464(arg0);
+            UpdateChurchFontLoad_ov003_02159464(arg0);
             arg0->unknown_580_++;
         }
     }
