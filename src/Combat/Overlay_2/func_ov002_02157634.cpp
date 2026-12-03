@@ -137,7 +137,7 @@ extern "C" void func_020a8304(void* arg0);
 extern "C" int func_ov017_021ab860(signed char arg0, int arg1);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void func_ov002_021536e0(void* arg0);
-extern "C" int func_ov002_021536ec(void* arg0, void* arg1, int arg2);
+extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
 extern "C" void func_ov002_0215a7b4(char* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
 extern "C" void func_ov002_02159900(char* arg0, char* arg1, int arg2);
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov002_02157634(struct Struct_ov002_02157634_2* arg0) {
                 }
                 func_ov002_021536e0(&var2);
                 var2 = var19;
-                var15 = func_ov002_021536ec(&var2, &var0, 0);
+                var15 = ApplyFieldActionEffects_ov002_021536ec(&var2, &var0, 0);
             }
             int var23 = 0;
             struct Struct_ov002_02157634_3* var24 = var0.unknown_8_;

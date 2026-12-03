@@ -11,7 +11,7 @@ struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" int func_ov002_02154b94(void *arg0, int arg1);
-extern "C" int func_ov002_02154a34(void *arg0, int arg1);
+extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
 extern "C" int *func_0202ae18(void);
 extern "C" void func_ov002_02153e90(char *arg0);
 extern "C" int func_ov002_02154a6c(char *arg0, int arg1, int arg2);
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov002_02154230(char *arg0, struct Struct_ov002_02154230 
             var8->unknown_0_ = 2;
             continue;
         }
-        if (func_ov002_02154a34(arg0, var9)) continue;
+        if (HasPartyMemberHP_ov002_02154a34(arg0, var9)) continue;
         int var10       = 0;
         unsigned char var11 = 0;
         GameObject *var12    = GetPartyMemberBaseByIndex_0200ff1c(var0, var9);
