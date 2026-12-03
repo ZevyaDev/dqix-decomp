@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_0208dc84_2;
-extern "C" void func_0208e000(struct Struct_0208dc84_2* arg0, struct Struct_0208dc84_2* arg1);
+extern "C" void CopySkillEntry_0208e000(struct Struct_0208dc84_2* destination, struct Struct_0208dc84_2* source);
 
 struct Struct_0208df94 {
     short unknown_0_;
@@ -11,27 +11,27 @@ struct Struct_0208df94 {
 #if defined(jpn)
     int unknown_8_;
 #endif
-    struct Struct_0208df94* unknown1_8_;
+    struct Struct_0208df94* pNext_8_;
 };
 
 struct Struct_0208dc84 {
-    struct Struct_0208df94* unknown_0_;
-    short unknown_4_;
+    struct Struct_0208df94* pFirstEntry_0_;
+    short count_4_;
 };
 
-// USA: func_0208df94
-extern "C" ARM void func_0208df94(struct Struct_0208dc84* arg0, SafeAllocator* arg1, struct Struct_0208dc84_2* arg2) {
-    struct Struct_0208df94* var0 = (struct Struct_0208df94*)arg1->Allocate(sizeof(Struct_0208df94));
-    struct Struct_0208df94* var1 = arg0->unknown_0_;
-    if (var1 != NULL) {
-        while (var1->unknown1_8_ != NULL) {
-            var1 = var1->unknown1_8_;
+// USA: AppendSkillEntry_0208df94
+extern "C" ARM void AppendSkillEntry_0208df94(struct Struct_0208dc84* skillEntries, SafeAllocator* allocator, struct Struct_0208dc84_2* entry) {
+    struct Struct_0208df94* newEntry = (struct Struct_0208df94*)allocator->Allocate(sizeof(Struct_0208df94));
+    struct Struct_0208df94* lastEntry = skillEntries->pFirstEntry_0_;
+    if (lastEntry != NULL) {
+        while (lastEntry->pNext_8_ != NULL) {
+            lastEntry = lastEntry->pNext_8_;
         }
-        func_0208e000((struct Struct_0208dc84_2*)var0, arg2);
-        var1->unknown1_8_ = var0;
+        CopySkillEntry_0208e000((struct Struct_0208dc84_2*)newEntry, entry);
+        lastEntry->pNext_8_ = newEntry;
     } else {
-        arg0->unknown_0_ = var0;
-        func_0208e000((struct Struct_0208dc84_2*)var0, arg2);
+        skillEntries->pFirstEntry_0_ = newEntry;
+        CopySkillEntry_0208e000((struct Struct_0208dc84_2*)newEntry, entry);
     }
-    arg0->unknown_4_++;
+    skillEntries->count_4_++;
 }
