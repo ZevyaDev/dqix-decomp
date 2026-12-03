@@ -10,20 +10,20 @@ extern "C" int func_020420e8(char*, int);
 extern char data_020ef6b5;
 extern char data_020ef6c5;
 
-// USA: func_02026470
-extern "C" ARM void func_02026470(void* arg0, int arg1) {
-    if (arg1 == 0) {
-        strcpy((char*)arg0 + 0x5f4, &data_020ef6b5);
+// USA: SetSubScreenMapLevel_02026470
+extern "C" ARM void SetSubScreenMapLevel_02026470(void* display, int level) {
+    if (level == 0) {
+        strcpy((char*)display + 0x5f4, &data_020ef6b5);
     } else {
 #if defined(jpn)
-        sprintf((char*)arg0 + 0x5f4, &data_020ef6c5, arg1);
+        sprintf((char*)display + 0x5f4, &data_020ef6c5, level);
 #else
-        const char* var0 = (const char*)((int)GetGameString((eGameString)(0x3f3)));
-        sprintf((char*)arg0 + 0x5f4, &data_020ef6c5, var0, arg1);
+        const char* levelPrefix = (const char*)((int)GetGameString((eGameString)(0x3f3)));
+        sprintf((char*)display + 0x5f4, &data_020ef6c5, levelPrefix, level);
 #endif
     }
 #if !defined(jpn)
-    int var1 = func_020420e8((char*)arg0 + 0x5f4, 0);
-    *(int*)((char*)arg0 + 0xbe4) += var1 + 4;
+    int levelWidth = func_020420e8((char*)display + 0x5f4, 0);
+    *(int*)((char*)display + 0xbe4) += levelWidth + 4;
 #endif
 }

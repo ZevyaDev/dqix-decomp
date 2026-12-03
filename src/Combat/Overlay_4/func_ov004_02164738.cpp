@@ -23,8 +23,8 @@ struct Struct_02011930;
 
 extern "C" int SetTreasureMaps_020ac734(void* treasureMaps);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_020263e4(Struct_020263e4* arg0);
-extern "C" void func_02026418(unsigned char* arg0, unsigned char arg1);
+extern "C" void FreeTreasureMapInfoCharacterData_020263e4(Struct_020263e4* display);
+extern "C" void SetTreasureMapInfoVisible_02026418(unsigned char* display, unsigned char isVisible);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void func_020a39d8(SafeAllocator* arg0);
@@ -63,8 +63,8 @@ extern "C" ARM int func_ov004_02164738(void* arg0) {
     GameResources* var5 = GetGameResources();
     unsigned char* var6 = (unsigned char*)var5->unknown_ptr_36d0;
     var5->unknown_41c8[0x42e0 - 0x41c8] = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2299);
-    func_020263e4((Struct_020263e4*)var6);
-    func_02026418(var6, 0);
+    FreeTreasureMapInfoCharacterData_020263e4((Struct_020263e4*)var6);
+    SetTreasureMapInfoVisible_02026418(var6, 0);
     *(int*)(var6 + 0x14) = *(int*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2320);
     strcpy(var4 + 0x26, gTreasureMapScreen_ov004_02171010 + Enum_ov004_02164738_6399);
     var5->allocator_array_38[12].Reset();

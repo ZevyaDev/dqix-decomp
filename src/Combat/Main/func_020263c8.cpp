@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_020263c8
-extern "C" ARM void func_020263c8(unsigned char* arg0, int arg1) {
+// USA: SetTreasureMapInfoRedrawPending_020263c8
+extern "C" ARM void SetTreasureMapInfoRedrawPending_020263c8(unsigned char* display, int isPending) {
 #if defined(jpn)
-    arg0[0x6cc] = arg1 != 0;
+    display[0x6cc] = isPending != 0;
 #else
-    arg0[0x778] = arg1 != 0;
+    display[0x778] = isPending != 0;
 #endif
 }

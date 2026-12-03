@@ -4,19 +4,19 @@
 extern "C" void func_02042764(const char*, char*, int);
 extern char data_020ef6ca;
 
-// USA: func_02026528
-extern "C" ARM void func_02026528(char* arg0, char* arg1) {
+// USA: SetTreasureMapInfoClearedBy_02026528
+extern "C" ARM void SetTreasureMapInfoClearedBy_02026528(char* display, char* clearedBy) {
 #if defined(jpn)
-    if (arg1 != NULL && *arg1 != 0) {
-        strcpy(arg0 + 0x698, arg1);
+    if (clearedBy != NULL && *clearedBy != 0) {
+        strcpy(display + 0x698, clearedBy);
     } else {
-        strcpy(arg0 + 0x698, &data_020ef6ca);
+        strcpy(display + 0x698, &data_020ef6ca);
     }
 #else
-    if (arg1 != NULL && *arg1 != 0) {
-        func_02042764(arg1, arg0 + 0x724, 1);
+    if (clearedBy != NULL && *clearedBy != 0) {
+        func_02042764(clearedBy, display + 0x724, 1);
     } else {
-        strcpy(arg0 + 0x724, &data_020ef6ca);
+        strcpy(display + 0x724, &data_020ef6ca);
     }
 #endif
 }
