@@ -135,7 +135,7 @@ extern "C" unsigned short GetEquippedItem_02052df8(Struct_02052df8*, int);
 struct Struct_020a0840;
 struct Struct_020a02d0;
 struct Struct_020a0644;
-extern "C" void func_020a0840(Struct_020a0840*, unsigned int);
+extern "C" void AddDefeatedMonsterCount_020a0840(Struct_020a0840*, unsigned int);
 extern "C" void func_020a02d0(Struct_020a02d0*, unsigned int);
 extern "C" void func_020a0644(Struct_020a0644*, unsigned int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
@@ -222,7 +222,7 @@ extern "C" ARM void func_ov000_021554f4(Struct_ov000_021554f4_6* arg0, int arg1,
     if (arg5 & 0x20) return;
     BattleRecords_02061c04 var12;
     GetBattleRecords_020ac4c0(&var12);
-    func_020a0840((Struct_020a0840*)&var12, 1);
+    AddDefeatedMonsterCount_020a0840((Struct_020a0840*)&var12, 1);
     func_020a02d0((Struct_020a02d0*)&var12.unknown_68_, 1);
     if (arg2 == GetProtagonistObjectIndex_020100a8(var0)) func_020a0644((Struct_020a0644*)&var12, 1);
     SetBattleRecords_020ac494(&var12);

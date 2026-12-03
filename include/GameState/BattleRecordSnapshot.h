@@ -73,7 +73,7 @@ struct BattleRecords_02061c04 {
     unsigned int unknown_37_0_ : 8;
     unsigned int unknown_38_0_ : 24;
     unsigned int unknown_3b_0_ : 8;
-    unsigned int unknown_3c_0_ : 24;
+    unsigned int battleCount_3c_0_ : 24;
     unsigned int unknown_3f_0_ : 8;
     unsigned int unknown_40_0_ : 24;
     unsigned int unknown_43_0_ : 8;
