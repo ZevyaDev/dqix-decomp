@@ -6,39 +6,39 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 
 extern "C" void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
-extern "C" void func_ov023_021f6e90(char* arg0, int arg1, const void* arg2);
+extern "C" void SetMenuOutsideTouchAction_ov023_021f6e90(char* objectList, int index, const void* action);
 
 struct Struct_ov011_021882d4 {
-    unsigned char unknown_0_;
+    unsigned char objectCount_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_[8];
-    short unknown_12_;
-    short unknown_14_;
+    unsigned short objectIds_2_[8];
+    short scriptEntryId_12_;
+    short callbackIndex_14_;
 };
 
-// USA: func_ov011_021882d4
-extern "C" ARM int func_ov011_021882d4(struct ScriptValue_ov011_02184c30* arg0, int arg1) {
-    Struct_ov011_021882d4 var0;
-    int var1;
-    VectorizedMemset(&var0, 0, sizeof(var0));
-    var0.unknown_12_ = -1;
-    var0.unknown_14_ = -1;
+// USA: SetCurrentMenuOutsideTouchAction_ov011_021882d4
+extern "C" ARM int SetCurrentMenuOutsideTouchAction_ov011_021882d4(struct ScriptValue_ov011_02184c30* params, int numParams) {
+    Struct_ov011_021882d4 action;
+    int i;
+    VectorizedMemset(&action, 0, sizeof(action));
+    action.scriptEntryId_12_ = -1;
+    action.callbackIndex_14_ = -1;
 
-    int var2 = func_ov011_02184c30(arg0);
-    var0.unknown_12_ = (unsigned short)func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
+    int actionIndex = func_ov011_02184c30(params);
+    action.scriptEntryId_12_ = (unsigned short)func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
     {
-        struct ScriptValue_ov011_02184c30* var3 = (struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x10);
-        arg0 = (struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x18);
-        var0.unknown_14_ = (unsigned short)func_ov011_02184c30(var3);
+        struct ScriptValue_ov011_02184c30* callbackParam = (struct ScriptValue_ov011_02184c30*)((char*)params + 0x10);
+        params = (struct ScriptValue_ov011_02184c30*)((char*)params + 0x18);
+        action.callbackIndex_14_ = (unsigned short)func_ov011_02184c30(callbackParam);
     }
 
-    var0.unknown_0_ = (unsigned char)(arg1 - 3);
-    for (var1 = 0; var1 < var0.unknown_0_; var1++) {
-        int var4 = func_ov011_02184c30(arg0);
-        arg0 = (struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8);
-        if (var1 < 8) var0.unknown_2_[var1] = (unsigned short)var4;
+    action.objectCount_0_ = (unsigned char)(numParams - 3);
+    for (i = 0; i < action.objectCount_0_; i++) {
+        int objectId = func_ov011_02184c30(params);
+        params = (struct ScriptValue_ov011_02184c30*)((char*)params + 8);
+        if (i < 8) action.objectIds_2_[i] = (unsigned short)objectId;
     }
 
-    func_ov023_021f6e90((char*)GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var2, &var0);
+    SetMenuOutsideTouchAction_ov023_021f6e90((char*)GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), actionIndex, &action);
     return 1;
 }

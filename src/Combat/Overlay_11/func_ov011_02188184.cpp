@@ -14,12 +14,12 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02188184_2 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    ScriptValue_ov011_02184c30 unknown_10_;
-    ScriptValue_ov011_02184c30 unknown_18_;
-    ScriptValue_ov011_02184c30 unknown_20_;
-    ScriptValue_ov011_02184c30 unknown_28_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    ScriptValue_ov011_02184c30 x_10_;
+    ScriptValue_ov011_02184c30 y_18_;
+    ScriptValue_ov011_02184c30 width_20_;
+    ScriptValue_ov011_02184c30 height_28_;
     ScriptValue_ov011_02184c30 unknown_30_;
 };
 
@@ -29,7 +29,7 @@ extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
 
 struct Struct_ov011_02188184_3;
-extern "C" ARM int func_ov023_021fd320(struct Struct_ov011_02188184_3* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" ARM int InitMenuTouchArea_ov023_021fd320(struct Struct_ov011_02188184_3* touchArea, int menu, int id, int heapId, int x, int y, int width, int height, int arg8);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -37,32 +37,32 @@ extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215
 
 extern int data_ov024_021ff8c8;
 
-struct Struct_ov011_02188184 { void* unknown_0_; char unknown_4_[0x30 - 4]; };
+struct Struct_ov011_02188184 { void* pVtable_0_; char unknown_4_[0x30 - 4]; };
 
-// USA: func_ov011_02188184
-extern "C" ARM int func_ov011_02188184(struct Struct_ov011_02188184_2* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
-    int var2 = func_ov011_02184c30(&arg0->unknown_10_);
-    int var3 = func_ov011_02184c30(&arg0->unknown_18_);
-    int var4 = func_ov011_02184c30(&arg0->unknown_20_);
-    int var5 = func_ov011_02184c30(&arg0->unknown_28_);
-    int var6 = func_ov011_02184c30(&arg0->unknown_30_);
+// USA: AddCurrentMenuTouchArea_ov011_02188184
+extern "C" ARM int AddCurrentMenuTouchArea_ov011_02188184(struct Struct_ov011_02188184_2* params) {
+    int id = func_ov011_02184c30(&params->id_0_);
+    int heapId = func_ov011_02184c30(&params->heapId_8_);
+    int x = func_ov011_02184c30(&params->x_10_);
+    int y = func_ov011_02184c30(&params->y_18_);
+    int width = func_ov011_02184c30(&params->width_20_);
+    int height = func_ov011_02184c30(&params->height_28_);
+    int var6 = func_ov011_02184c30(&params->unknown_30_);
 
-    void* var7 = GetCurrentMenu_ov017_021b2164();
-    void* var8 = func_ov011_021845f8(var7, var1);
-    if (var8 == 0) return 0;
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* heap = func_ov011_021845f8(menu, heapId);
+    if (heap == 0) return 0;
 
-    ((SafeAllocator*)((char*)var8 + 4))->GetSizeWithLargestBlockRemoved();
-    void* var9 = ((SafeAllocator*)((char*)var8 + 4))->Allocate(0x30);
-    if (var9 == 0) return 0;
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    void* object = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x30);
+    if (object == 0) return 0;
 
-    struct Struct_ov011_02188184 var10;
-    var10.unknown_0_ = &data_ov024_021ff8c8;
-    memcpy(var9, &var10, sizeof(Struct_ov011_02188184));
+    struct Struct_ov011_02188184 objectTemplate;
+    objectTemplate.pVtable_0_ = &data_ov024_021ff8c8;
+    memcpy(object, &objectTemplate, sizeof(Struct_ov011_02188184));
 
-    if (func_ov023_021fd320((struct Struct_ov011_02188184_3*)var9, (int)var7, var0, var1, var2, var3, var4, var5, var6) == 0) return 0;
+    if (InitMenuTouchArea_ov023_021fd320((struct Struct_ov011_02188184_3*)object, (int)menu, id, heapId, x, y, width, height, var6) == 0) return 0;
 
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(var7), (struct MenuObject_ov004_0215c30c_2*)var9);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

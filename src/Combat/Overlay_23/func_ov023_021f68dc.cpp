@@ -14,8 +14,8 @@ struct Struct_ov023_021f68dc {
     Struct_ov023_021f68dc_2* pHead_0_;
 };
 
-extern "C" int func_ov023_021f6ac8(Struct_ov023_021f68dc* arg0, void* arg1);
-extern "C" void func_ov023_021f6a1c(Struct_ov023_021f68dc* arg0, void* arg1);
+extern "C" int RunMenuOutsideTouchActions_ov023_021f6ac8(Struct_ov023_021f68dc* objectList, void* menu);
+extern "C" void StartTouchedMenuObjectCallback_ov023_021f6a1c(Struct_ov023_021f68dc* objectList, void* menu);
 
 // USA: UpdateMenuObjects_ov023_021f68dc
 extern "C" ARM void UpdateMenuObjects_ov023_021f68dc(Struct_ov023_021f68dc* objectList, void* menu) {
@@ -29,6 +29,6 @@ extern "C" ARM void UpdateMenuObjects_ov023_021f68dc(Struct_ov023_021f68dc* obje
     for (object = objectList->pHead_0_; object; object = object->pNext_18_) {
         object->inline_ov023_021f68dc_4(menu);
     }
-    if (func_ov023_021f6ac8(objectList, menu) != 0) return;
-    func_ov023_021f6a1c(objectList, menu);
+    if (RunMenuOutsideTouchActions_ov023_021f6ac8(objectList, menu) != 0) return;
+    StartTouchedMenuObjectCallback_ov023_021f6a1c(objectList, menu);
 }

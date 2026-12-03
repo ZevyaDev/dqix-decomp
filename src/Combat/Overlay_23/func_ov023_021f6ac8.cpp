@@ -6,16 +6,16 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" void StartMenuCallback_ov011_02184a40(void* menu, int callbackIndex);
 
 struct Struct_ov023_021f6ac8 {
-    unsigned char unknown_0_;
+    unsigned char objectCount_0_;
     char unknown_1_;
-    unsigned short unknown_2_[8];
-    short unknown_12_;
-    short unknown_14_;
+    unsigned short objectIds_2_[8];
+    short scriptEntryId_12_;
+    short callbackIndex_14_;
 };
 
 struct Struct_ov023_021f6ac8_2 {
     char unknown_0_[0x30];
-    Struct_ov023_021f6ac8 unknown_30_[3];
+    Struct_ov023_021f6ac8 outsideTouchActions_30_[3];
 };
 
 class Struct_ov023_021f6ac8_3 {
@@ -43,31 +43,31 @@ public:
     virtual int inline_ov023_021f6ac8_38();
 };
 
-// USA: func_ov023_021f6ac8
-extern "C" ARM int func_ov023_021f6ac8(void* arg0, void* arg1) {
+// USA: RunMenuOutsideTouchActions_ov023_021f6ac8
+extern "C" ARM int RunMenuOutsideTouchActions_ov023_021f6ac8(void* objectList, void* menu) {
     if (g_touchInput.pressed_ != 0) {
-        struct Struct_ov023_021f6ac8_2* var0 = (struct Struct_ov023_021f6ac8_2*)arg0;
-        int var1;
-        for (var1 = 0; var1 < 3; var1++) {
-            struct Struct_ov023_021f6ac8* var2 = &var0->unknown_30_[var1];
-            if (var2->unknown_0_ == 0) continue;
+        struct Struct_ov023_021f6ac8_2* list = (struct Struct_ov023_021f6ac8_2*)objectList;
+        int i;
+        for (i = 0; i < 3; i++) {
+            struct Struct_ov023_021f6ac8* action = &list->outsideTouchActions_30_[i];
+            if (action->objectCount_0_ == 0) continue;
 
-            int var3 = 0;
-            int var4;
-            for (var4 = 0; var4 < var2->unknown_0_ && !var3; var4++) {
-                void* var5 = FindMenuObjectById_ov023_021f6880((void**)arg0, var2->unknown_2_[var4]);
-                if (var5 != 0) {
-                    Struct_ov023_021f6ac8_3* var6 = (Struct_ov023_021f6ac8_3*)var5;
-                    if (var6->inline_ov023_021f6ac8_38() != 0) {
-                        var3 = 1;
+            int isObjectTouched = 0;
+            int j;
+            for (j = 0; j < action->objectCount_0_ && !isObjectTouched; j++) {
+                void* foundObject = FindMenuObjectById_ov023_021f6880((void**)objectList, action->objectIds_2_[j]);
+                if (foundObject != 0) {
+                    Struct_ov023_021f6ac8_3* object = (Struct_ov023_021f6ac8_3*)foundObject;
+                    if (object->inline_ov023_021f6ac8_38() != 0) {
+                        isObjectTouched = 1;
                     }
                 }
             }
 
-            if (var3) continue;
+            if (isObjectTouched) continue;
 
-            if (var2->unknown_12_ > 0) QueueMenuScriptEntry_ov011_021848a0(arg1, var2->unknown_12_);
-            if (var2->unknown_14_ > 0) StartMenuCallback_ov011_02184a40(arg1, var2->unknown_14_);
+            if (action->scriptEntryId_12_ > 0) QueueMenuScriptEntry_ov011_021848a0(menu, action->scriptEntryId_12_);
+            if (action->callbackIndex_14_ > 0) StartMenuCallback_ov011_02184a40(menu, action->callbackIndex_14_);
             return 1;
         }
     }

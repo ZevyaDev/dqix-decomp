@@ -1267,12 +1267,12 @@ struct Struct_ov004_02158bd4;
 extern "C" void func_ov023_021fbdf4(Struct_ov004_02158bd4*, int);
 extern "C" void func_ov023_021fbdcc(void*, int);
 struct ItemData_0201099c_9 { unsigned int unknown_0_[8]; };
-extern "C" void func_ov023_021f6eb8(void* arg0, int arg1);
+extern "C" void ClearMenuOutsideTouchAction_ov023_021f6eb8(void* objectList, int index);
 extern "C" int func_ov004_0215d738(void*);
 extern "C" void func_ov023_021f6600(void*, int, int);
 extern "C" int func_ov004_0215cec4(void*);
 extern "C" int func_ov004_0215d384(void* arg0);
-extern "C" void func_ov023_021f6e90(char* arg0, int arg1, const void* arg2);
+extern "C" void SetMenuOutsideTouchAction_ov023_021f6e90(char* objectList, int index, const void* action);
 
 struct Struct_ov004_02158bd4_2 { char unknown_0_[8]; unsigned int unknown_8_0_ : 4; };
 
@@ -1311,7 +1311,7 @@ extern "C" ARM int func_ov004_02158bd4(void* arg0) {
     if (!var5) return 0;
 
     void* var6 = GetMenuObjectList_ov011_021849c8(arg0);
-    func_ov023_021f6eb8(var6, 0);
+    ClearMenuOutsideTouchAction_ov023_021f6eb8(var6, 0);
 
     char var7[0x16];
     VectorizedMemset(var7, 0, 0x16);
@@ -1345,7 +1345,7 @@ extern "C" ARM int func_ov004_02158bd4(void* arg0) {
             break;
     }
 
-    func_ov023_021f6e90((char*)var6, 0, var7);
+    SetMenuOutsideTouchAction_ov023_021f6e90((char*)var6, 0, var7);
     return 0;
 }
 

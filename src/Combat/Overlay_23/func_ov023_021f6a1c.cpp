@@ -19,34 +19,34 @@ public:
     virtual int inline_ov023_021f6a1c_5();
 
     char unknown_4_[0x18 - 4];
-    Struct_ov023_021f6a1c_2* unknown_18_;
+    Struct_ov023_021f6a1c_2* pNext_18_;
 };
 
 struct Struct_ov023_021f6a1c {
-    Struct_ov023_021f6a1c_2* unknown_0_;
+    Struct_ov023_021f6a1c_2* pHead_0_;
 };
 
 extern "C" void StartMenuCallback_ov011_02184a40(void* menu, int callbackIndex);
 
-// USA: func_ov023_021f6a1c
-extern "C" ARM void func_ov023_021f6a1c(struct Struct_ov023_021f6a1c* arg0, void* arg1) {
+// USA: StartTouchedMenuObjectCallback_ov023_021f6a1c
+extern "C" ARM void StartTouchedMenuObjectCallback_ov023_021f6a1c(struct Struct_ov023_021f6a1c* objectList, void* menu) {
     if (g_touchInput.pressed_ == 0) {
         return;
     }
 
-    int var0, var1;
-    g_touchInput.GetTouchPoint(&var0, &var1);
+    int touchX, touchY;
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
 
-    Struct_ov023_021f6a1c_2* var2 = arg0->unknown_0_;
-    while (var2 != NULL) {
-        if (var2->inline_ov023_021f6a1c_5() != 0) {
-            int var3 = var2->inline_ov023_021f6a1c_47();
-            if (var3 > 0) {
-                var3 = var2->inline_ov023_021f6a1c_47();
-                StartMenuCallback_ov011_02184a40(arg1, var3);
+    Struct_ov023_021f6a1c_2* object = objectList->pHead_0_;
+    while (object != NULL) {
+        if (object->inline_ov023_021f6a1c_5() != 0) {
+            int callbackIndex = object->inline_ov023_021f6a1c_47();
+            if (callbackIndex > 0) {
+                callbackIndex = object->inline_ov023_021f6a1c_47();
+                StartMenuCallback_ov011_02184a40(menu, callbackIndex);
                 return;
             }
         }
-        var2 = var2->unknown_18_;
+        object = object->pNext_18_;
     }
 }

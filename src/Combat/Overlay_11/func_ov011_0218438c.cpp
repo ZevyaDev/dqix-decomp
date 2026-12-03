@@ -6,7 +6,7 @@ extern "C" void InitHeapNode_ov011_021842a0(void* heap);
 extern "C" void SaveMainBGControl_02074af4(void* save);
 
 struct Struct_ov011_0218438c;
-extern "C" void func_ov023_021f672c(struct Struct_ov011_0218438c* arg0);
+extern "C" void InitMenuObjectList_ov023_021f672c(struct Struct_ov011_0218438c* objectList);
 
 struct BGControlSave_02074b64;
 extern "C" void SaveSubBGControl_02074b64(struct BGControlSave_02074b64* save);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov011_0218438c(struct Struct_ov011_0218438c_2* arg0) {
     arg0->unknown_110_ = -1;
     arg0->pendingScriptEntry_10c_ = 0;
     arg0->unknown_114_ = 0;
-    func_ov023_021f672c((struct Struct_ov011_0218438c*)((char*)arg0 + 0x118));
+    InitMenuObjectList_ov023_021f672c((struct Struct_ov011_0218438c*)((char*)arg0 + 0x118));
     arg0->archiveLoadTaskId_18c_ = -1;
     SetFlags04(GetGameResources(), 0xc0);
     arg0->unknown_190_ = (*(unsigned short*)0x4000304 & 0x8000) >> 15;
