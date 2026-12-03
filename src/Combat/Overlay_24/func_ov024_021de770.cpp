@@ -21,12 +21,12 @@ struct Struct_ov024_021de770_3 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021de770_4 { char unknown_0_[0x20]; struct Struct_ov024_021de770 messageIds_20_; struct Struct_ov024_021de770 resultMessageIds_24_; };
 
 // USA: ApplyReverseCycleEffect_ov024_021de770
-extern "C" ARM void* ApplyReverseCycleEffect_ov024_021de770(struct Struct_ov024_021de770_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021de770_4* action, int amount, int arg5, unsigned char succeeded) {
+extern "C" ARM void* ApplyReverseCycleEffect_ov024_021de770(struct Struct_ov024_021de770_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021de770_4* action, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int targetAlive = func_02088930((unsigned char*)target->currentStats_);
+	int isTargetAlive = func_02088930((unsigned char*)target->currentStats_);
 	unsigned short messageId;
-	if (targetAlive != 0 && succeeded != 0) {
+	if (isTargetAlive != 0 && isHit != 0) {
 		SetReverseCycle_02088944((unsigned char*)target->currentStats_);
 		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {

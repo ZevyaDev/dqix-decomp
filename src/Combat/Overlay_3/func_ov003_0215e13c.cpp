@@ -31,11 +31,11 @@ extern "C" ARM void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    struct Struct_0201099c_3* strings = (struct Struct_0201099c_3*)(inn + Enum_ov003_0215e13c_100);
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(inn + Enum_ov003_0215e13c_100);
     int i = 0;
     while (i < *(unsigned char*)(inn + Enum_ov003_0215e13c_960)) {
         unsigned char option = *(unsigned char*)(inn + i + Enum_ov003_0215e13c_957);
-        int optionName = ((int)((StringList*)(strings))->GetString(option));
+        int optionName = ((int)((StringList*)(stringList))->GetString(option));
         AppendMenuEntry_02041b70(buffer, i, (const char*)optionName);
         if (i != *(unsigned char*)(inn + Enum_ov003_0215e13c_960) - 1) {
             AppendText_02042058(buffer, &data_ov003_0217ff3e);

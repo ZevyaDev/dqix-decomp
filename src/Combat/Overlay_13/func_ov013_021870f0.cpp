@@ -61,7 +61,7 @@ struct Struct_ov013_021870f0_2 {
     unsigned int unknown_48_;
     short metatileCount_4c_;
     unsigned short unknown_4e_;
-    unsigned char engine_50_;
+    unsigned char isSubScreen_50_;
     char unknown_51_[3];
 };
 
@@ -113,7 +113,7 @@ struct Struct_ov013_021870f0_6 {
 #endif
     int loadTaskId_5c_;
     unsigned int unknown_60_;
-    unsigned char engine_64_;
+    unsigned char isSubScreen_64_;
     bool isLoaded_65_;
     unsigned char loadStep_66_;
     signed char memberIndex_67_;
@@ -141,7 +141,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
         panel->pIconYPositions_54_ = (short*)panelAllocators[4].Allocate(13 * sizeof(short));
         panel->pIconPalettes_58_ = (unsigned char*)panelAllocators[4].Allocate(13);
         ((OBJSpriteSet*)((char*)panel->pSpriteSet_48_))->Reset();
-        panel->pSpriteSet_48_->engine_50_ = panel->engine_64_;
+        panel->pSpriteSet_48_->isSubScreen_50_ = panel->isSubScreen_64_;
         Struct_ov013_021870f0_2* spriteSet = panel->pSpriteSet_48_;
         spriteSet->pMetatiles_40_ = panel->pMetatiles_4c_;
         spriteSet->metatileCount_4c_ = 13;
@@ -244,9 +244,9 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
                 Struct_ov013_021870f0_5* memberData = (Struct_ov013_021870f0_5*)func_02053c6c((unsigned char*)member);
                 if (memberData != NULL)
                 {
-                    for (unsigned char row = 0; row < 5; row++)
+                    for (unsigned char i = 0; i < 5; i++)
                     {
-                        vocationSkills[row] = GetVocationSkill_020dd11c((unsigned char)memberData->vocation_950_, row);
+                        vocationSkills[i] = GetVocationSkill_020dd11c((unsigned char)memberData->vocation_950_, i);
                     }
                     skills = vocationSkills;
                 }
@@ -266,14 +266,14 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
         bgIndices[0] = data_ov013_02187db8[0];
         bgIndices[1] = data_ov013_02187db8[1];
         ((BGLayer*)((BGLayer_02020cb8*)&panel->bgLayer_28_))->Reset();
-        panel->bgLayer_28_.isSubScreen_1c_0_ = panel->engine_64_;
-        panel->bgLayer_28_.bgIndex_1c_4_ = bgIndices[panel->engine_64_];
+        panel->bgLayer_28_.isSubScreen_1c_0_ = panel->isSubScreen_64_;
+        panel->bgLayer_28_.bgIndex_1c_4_ = bgIndices[panel->isSubScreen_64_];
         ((BGLayer*)(&panel->bgLayer_28_))->SetPriority(0);
         ((BGLayer*)((unsigned char*)&panel->bgLayer_28_))->ConfigureTextMode(0);
         ((BGLayer*)((BGLayer_02020cb8_5*)&panel->bgLayer_28_))->SetOffset(0, 0);
         ((BGLayer*)((BGLayer_0204b12c*)&panel->bgLayer_28_))->AllocateIndexBuffer((SafeAllocator*)(panelAllocators));
         ((BGLayer*)((BGLayer_0204af38*)&panel->bgLayer_28_))->AllocateSprites(1, (SafeAllocator*)(panelAllocators));
-        if (panel->engine_64_ == 0)
+        if (panel->isSubScreen_64_ == 0)
         {
             DISPCNT = (DISPCNT & ~0x1f00) | 0x1200;
             BLDCNT = 0;
@@ -334,7 +334,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
             ((BGLayer*)((BGLayer_02020cb8_2*)&panel->bgLayer_28_))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
             panel->isLoaded_65_ = true;
             panel->loadStep_66_ = 0;
-            if (panel->engine_64_ == 0)
+            if (panel->isSubScreen_64_ == 0)
                 LoadPartyMemberColors_020dc7e8(4, -1);
             else
                 LoadPartyMemberColors_020dc7e8(3, -1);

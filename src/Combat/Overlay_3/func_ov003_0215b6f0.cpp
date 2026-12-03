@@ -19,11 +19,11 @@ extern "C" ARM void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    struct Struct_0201099c_3* strings = (struct Struct_0201099c_3*)(church + 0x64);
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(church + 0x64);
     int i = 0;
     while (i < *(unsigned char*)(church + 0x589)) {
         signed char option = *(signed char*)(church + i + 0x58a);
-        int optionName = ((int)((StringList*)(strings))->GetString(option));
+        int optionName = ((int)((StringList*)(stringList))->GetString(option));
         AppendMenuEntry_02041b70(buffer, i, (const char*)optionName);
         if (i != *(unsigned char*)(church + 0x589) - 1) {
             AppendText_02042058(buffer, &data_ov003_0217fe7f);

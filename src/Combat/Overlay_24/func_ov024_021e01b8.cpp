@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int func_02088ba0(unsigned char* arg0);
-extern "C" void SetRightAsRain_02088bb4(unsigned char* stats);
+extern "C" void SetRestorativeRainstorm_02088bb4(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -20,14 +20,14 @@ struct Struct_ov024_021e01b8_2 { unsigned char unknown_0_0_ : 7; unsigned char i
 struct Struct_ov024_021e01b8_3 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021e01b8_4 { char unknown_0_[0x20]; struct Struct_ov024_021e01b8 messageIds_20_; struct Struct_ov024_021e01b8 resultMessageIds_24_; };
 
-// USA: ApplyRightAsRainEffect_ov024_021e01b8
-extern "C" ARM void* ApplyRightAsRainEffect_ov024_021e01b8(struct Struct_ov024_021e01b8_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e01b8_4* action, int amount, int arg5, unsigned char succeeded) {
+// USA: ApplyRestorativeRainstormEffect_ov024_021e01b8
+extern "C" ARM void* ApplyRestorativeRainstormEffect_ov024_021e01b8(struct Struct_ov024_021e01b8_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e01b8_4* action, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int targetAlive = func_02088ba0((unsigned char*)target->currentStats_);
+	int isTargetAlive = func_02088ba0((unsigned char*)target->currentStats_);
 	unsigned short messageId;
-	if (targetAlive != 0 && succeeded != 0) {
-		SetRightAsRain_02088bb4((unsigned char*)target->currentStats_);
+	if (isTargetAlive != 0 && isHit != 0) {
+		SetRestorativeRainstorm_02088bb4((unsigned char*)target->currentStats_);
 		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {
 		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->resultMessageIds_24_.secondMessageId_1_2_, action->resultMessageIds_24_.thirdMessageId_2_4_);

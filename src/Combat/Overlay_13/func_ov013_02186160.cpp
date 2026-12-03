@@ -228,10 +228,10 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
         previousAddedPoints[i] = allocationWindows->unknown_688_[i];
     }
 
-    int isRefreshNeeded, var12, nextState, previousRow;
+    int isRefreshNeeded, isQuestionStarted, nextState, previousRow;
     previousRow = allocationWindows->unknown_65c_;
     isRefreshNeeded = 0;
-    var12 = isRefreshNeeded;
+    isQuestionStarted = isRefreshNeeded;
     nextState = isRefreshNeeded - 1;
     allocationWindows->unknown_65c_ = GetCursorIndex_0205d794((struct Struct_0205c570*)allocationWindows->unknown_38_);
 
@@ -308,10 +308,10 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
         allocationWindows->unknown_63c_ = (unsigned char)nextState;
         allocationWindows->unknown_665_ = 0;
         allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
-        var12 = 1;
+        isQuestionStarted = 1;
         isRefreshNeeded = 1;
         if (allocationWindows->unknown_640_ == 0) {
-            PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, var12, 0);
+            PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, isQuestionStarted, 0);
             SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)allocationWindows->unknown_38_, 4);
             CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)allocationWindows->unknown_38_, 0);
         } else {
@@ -330,7 +330,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
     }
     allocationWindows->unknown_66c_ = allocationWindows->unknown_668_ - totalAddedPoints;
 
-    if (var12 != 0) {
+    if (isQuestionStarted != 0) {
         SetSkillPointAllocationWindowCursorMark_ov013_02186c64(allocationWindows, 0, 1);
     } else if (isRefreshNeeded != 0) {
         RefreshSkillPointAllocationWindowText_ov013_02186bd4(allocationWindows);

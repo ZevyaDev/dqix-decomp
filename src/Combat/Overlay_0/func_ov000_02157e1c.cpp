@@ -46,7 +46,7 @@ extern "C" void func_02088dc8(unsigned char* arg0);
 extern "C" int func_ov000_0215830c(GameObject* arg0);
 extern "C" void ClearFocusPocus_02088b84(unsigned char* stats);
 extern "C" int func_ov000_02158324(GameObject* arg0);
-extern "C" void ClearRightAsRain_02088bd4(unsigned char* stats);
+extern "C" void ClearRestorativeRainstorm_02088bd4(unsigned char* stats);
 extern "C" int func_ov000_02156af0(GameObject* arg0);
 extern "C" void func_02089194(unsigned char* arg0);
 extern "C" int func_ov000_02156b08(GameObject* arg0);
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov000_02157e1c(struct Random* arg0) {
                 var6->unknown_8c_--;
                 if (data_ov000_02182ad4[var6->unknown_8c_] > var18) {
                     var6->unknown_8c_ = 0;
-                    ClearRightAsRain_02088bd4((unsigned char*)var13->currentStats_);
+                    ClearRestorativeRainstorm_02088bd4((unsigned char*)var13->currentStats_);
                     var11[var9] = 0x24c;
                     var9++;
                     var12[var2]++;

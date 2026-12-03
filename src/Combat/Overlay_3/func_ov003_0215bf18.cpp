@@ -27,7 +27,7 @@ struct YesNoWindow_020e25e8;
 extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWindow);
 
 // USA: RunChurchYesNoWindow_ov003_0215bf18
-extern "C" ARM int RunChurchYesNoWindow_ov003_0215bf18(void* church, int defaultCursor) {
+extern "C" ARM int RunChurchYesNoWindow_ov003_0215bf18(void* church, int defaultCursorIndex) {
     char* churchBytes = (char*)church;
     if (*(void**)(churchBytes + 0x570) != 0 && IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(churchBytes + 0x570)) != 0) {
         GameState* gameState = GameState::GetInstance();
@@ -37,7 +37,7 @@ extern "C" ARM int RunChurchYesNoWindow_ov003_0215bf18(void* church, int default
     unsigned char step = *(unsigned char*)(churchBytes + 0x581);
     if (step == 0) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
-        SetYesNoWindowDefaultCursor_020e29a8((struct Struct_020e29a8*)*(void**)(churchBytes + 0x570), (signed char)defaultCursor);
+        SetYesNoWindowDefaultCursor_020e29a8((struct Struct_020e29a8*)*(void**)(churchBytes + 0x570), (signed char)defaultCursorIndex);
         OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)*(void**)(churchBytes + 0x570), (void*)-1);
         *(unsigned char*)(churchBytes + 0x581) = *(unsigned char*)(churchBytes + 0x581) + 1;
     }

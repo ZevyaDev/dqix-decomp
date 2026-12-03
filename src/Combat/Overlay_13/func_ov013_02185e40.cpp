@@ -97,41 +97,41 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     int var9 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString((short)(allocationWindows->unknown_6a8_ + 0xc8)));
     sprintf(buffer, data_ov013_02188d4c, var7, allocationWindows->unknown_6a4_, var9, var3, var5, var8, var4, allocationWindows->unknown_6b0_);
 #else
-    char headerText[0x200];
-    __clear(headerText, 0x200);
+    char header[0x200];
+    __clear(header, 0x200);
 
     int nameWidth = func_020420e8((void*)allocationWindows->unknown_6a4_, 0);
     if (allocationWindows->unknown_6b8_ != 0) {
         int revocationStringId = (short)(allocationWindows->unknown_6b8_ + 0x12c);
         int revocationText = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(revocationStringId));
-        int revocationTextColor = 5;
-        if (allocationWindows->unknown_6b8_ == 0xa) revocationTextColor = 0xd;
+        int revocationColor = 5;
+        if (allocationWindows->unknown_6b8_ == 0xa) revocationColor = 0xd;
 
-        func_02041a5c(headerText, 4);
-        AppendText_02042058(headerText, allocationWindows->unknown_6a4_);
-        AppendXOffsetTag_02041acc(headerText, 0x10);
-        AppendTextColorTag_02041e70(headerText, revocationTextColor);
-        AppendText_02042058(headerText, (const char*)revocationText);
-        AppendXOffsetTag_02041acc(headerText, 4);
-        AppendTextColorTag_02041e70(headerText, 0xf);
+        func_02041a5c(header, 4);
+        AppendText_02042058(header, allocationWindows->unknown_6a4_);
+        AppendXOffsetTag_02041acc(header, 0x10);
+        AppendTextColorTag_02041e70(header, revocationColor);
+        AppendText_02042058(header, (const char*)revocationText);
+        AppendXOffsetTag_02041acc(header, 4);
+        AppendTextColorTag_02041e70(header, 0xf);
         int levelLabel = ((int)GetGameString((eGameString)(0x3f3)));
-        AppendText_02042058(headerText, (const char*)levelLabel);
+        AppendText_02042058(header, (const char*)levelLabel);
 
-        char levelNumberText[0x10];
-        __clear(levelNumberText, 0x10);
-        sprintf(levelNumberText, &data_ov013_02187e3c, allocationWindows->unknown_6b0_);
-        AppendText_02042058(headerText, levelNumberText);
+        char levelDigits[0x10];
+        __clear(levelDigits, 0x10);
+        sprintf(levelDigits, &data_ov013_02187e3c, allocationWindows->unknown_6b0_);
+        AppendText_02042058(header, levelDigits);
     } else {
-        func_02041a5c(headerText, 4);
-        AppendText_02042058(headerText, allocationWindows->unknown_6a4_);
-        AppendXOffsetTag_02041acc(headerText, 0x12);
+        func_02041a5c(header, 4);
+        AppendText_02042058(header, allocationWindows->unknown_6a4_);
+        AppendXOffsetTag_02041acc(header, 0x12);
         int levelLabel = ((int)GetGameString((eGameString)(0x3f3)));
-        AppendText_02042058(headerText, (const char*)levelLabel);
+        AppendText_02042058(header, (const char*)levelLabel);
 
-        char levelNumberText[0x10];
-        __clear(levelNumberText, 0x10);
-        sprintf(levelNumberText, &data_ov013_02187e3c, allocationWindows->unknown_6b0_);
-        AppendText_02042058(headerText, levelNumberText);
+        char plainLevelDigits[0x10];
+        __clear(plainLevelDigits, 0x10);
+        sprintf(plainLevelDigits, &data_ov013_02187e3c, allocationWindows->unknown_6b0_);
+        AppendText_02042058(header, plainLevelDigits);
     }
 
     char levelText[0x100];
@@ -147,7 +147,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     allocationWindows->unknown_1e_ = (short)(nameWidth + (var22 >> 1) + 1);
     AppendXPositionTag_02041a28(buffer, var22 >> 1);
 
-    AppendText_02042058(buffer, headerText);
+    AppendText_02042058(buffer, header);
 #endif
 #if defined(jpn)
     func_02042638(buffer, &data_ov013_02187e44, 0x10);
@@ -162,7 +162,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     ClearMessageParams_02046380();
 #endif
 
-    int statusValues[7] = {
+    int statValues[7] = {
         allocationWindows->currHP_6be_, allocationWindows->maxHP_6c0_, allocationWindows->currMP_6c2_, allocationWindows->maxMP_6c4_,
         allocationWindows->attack_6c6_, allocationWindows->defense_6c8_, allocationWindows->agility_6ca_
     };
@@ -170,7 +170,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     for (int i = 0; i < 7; i++) {
         SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, i, 1);
         SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, i, 3);
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, i, statusValues[i]);
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, i, statValues[i]);
     }
 
     for (int i = 0; i < 5; i++) {

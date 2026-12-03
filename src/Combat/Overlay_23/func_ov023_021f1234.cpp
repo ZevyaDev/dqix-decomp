@@ -168,7 +168,7 @@ void StartMessage_0204500c(Struct_ov023_021f1234_4* window, const char* text, in
 void StartMessage_0204500c(Struct_ov023_021f1234_4*,const char*,int);
 #endif
 int IsMessageDismissed_ov023_021f4fc8();
-void InitSkillEntriesPanel_ov013_02186eec(Struct_ov023_021f1234* panel, int engine);
+void InitSkillEntriesPanel_ov013_02186eec(Struct_ov023_021f1234* panel, int isSubScreen);
 void SetSkillPointAllocationMember_ov013_02184b4c(Struct_ov023_021f1234_5* allocationWindows, void* member);
 int LoadSkillEntriesPanel_ov013_021870f0(Struct_ov023_021f1234* panel);
 unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void* allocationWindows, int ticks);

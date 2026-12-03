@@ -5,7 +5,7 @@
 struct Struct_020534ac;
 
 struct Struct_02013fb4;
-extern "C" void RunVRAMBankScript_02097ac0(void* bankSwitch, void* layoutId, struct Struct_02013fb4* scriptFile, int scriptFileSize);
+extern "C" void RunVRAMBankScript_02097ac0(void* bankSwitch, void* layoutId, struct Struct_02013fb4* scriptData, int scriptSize);
 
 extern "C" {
 }

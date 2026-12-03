@@ -20,7 +20,7 @@ extern "C" int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int ind
 // USA: SetSkillPointAllocationMember_ov013_02184b4c
 extern "C" ARM void SetSkillPointAllocationMember_ov013_02184b4c(void* allocationWindows, void* member) {
     unsigned char* allocationWindowsBytes = (unsigned char*)allocationWindows;
-    unsigned char* var1 = (unsigned char*)member;
+    unsigned char* memberBytes = (unsigned char*)member;
     unsigned char* memberData;
     unsigned short remainingSkillPoints;
     int vocation;
@@ -28,8 +28,8 @@ extern "C" ARM void SetSkillPointAllocationMember_ov013_02184b4c(void* allocatio
 
     if (member == 0) return;
 
-    memberData = (unsigned char*)func_02053c6c(var1);
-    *(void**)(allocationWindowsBytes + R(0x62c,0x6a4)) = *(void**)(var1 + 0x134);
+    memberData = (unsigned char*)func_02053c6c(memberBytes);
+    *(void**)(allocationWindowsBytes + R(0x62c,0x6a4)) = *(void**)(memberBytes + 0x134);
 
     remainingSkillPoints = *(unsigned short*)(memberData + 0x564);
     *(int*)(allocationWindowsBytes + R(0x5f4,0x66c)) = remainingSkillPoints;
@@ -37,27 +37,27 @@ extern "C" ARM void SetSkillPointAllocationMember_ov013_02184b4c(void* allocatio
 
     vocation = *(int*)(memberData + R(0x8b8,0x950));
     {
-        unsigned int var6 = vocation & 0xff;
+        unsigned int vocationIndex = vocation & 0xff;
         allocationWindowsBytes[R(0x630,0x6a8)] = (unsigned char)vocation;
-        *(int*)(allocationWindowsBytes + R(0x638,0x6b0)) = *(unsigned short*)(memberData + 0x16c + var6 * 2);
+        *(int*)(allocationWindowsBytes + R(0x638,0x6b0)) = *(unsigned short*)(memberData + 0x16c + vocationIndex * 2);
     }
     {
         unsigned char* revocationCountBase = memberData + allocationWindowsBytes[R(0x630,0x6a8)];
         *(int*)(allocationWindowsBytes + R(0x640,0x6b8)) = revocationCountBase[0x186];
     }
 
-    *(unsigned short*)(allocationWindowsBytes + R(0x648,0x6c0)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x134) + 0x30);
-    *(unsigned short*)(allocationWindowsBytes + R(0x64c,0x6c4)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x134) + 0x32);
-    *(unsigned short*)(allocationWindowsBytes + R(0x64e,0x6c6)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x134) + 0x34);
-    *(unsigned short*)(allocationWindowsBytes + R(0x650,0x6c8)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x134) + 0x36);
-    *(unsigned short*)(allocationWindowsBytes + R(0x652,0x6ca)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x134) + 0x38);
+    *(unsigned short*)(allocationWindowsBytes + R(0x648,0x6c0)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x134) + 0x30);
+    *(unsigned short*)(allocationWindowsBytes + R(0x64c,0x6c4)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x134) + 0x32);
+    *(unsigned short*)(allocationWindowsBytes + R(0x64e,0x6c6)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x134) + 0x34);
+    *(unsigned short*)(allocationWindowsBytes + R(0x650,0x6c8)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x134) + 0x36);
+    *(unsigned short*)(allocationWindowsBytes + R(0x652,0x6ca)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x134) + 0x38);
 
     if (allocationWindowsBytes[R(0x5cc,0x640)] != 0) {
-        *(unsigned short*)(allocationWindowsBytes + R(0x646,0x6be)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x138));
-        *(unsigned short*)(allocationWindowsBytes + R(0x64a,0x6c2)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x138) + 2);
+        *(unsigned short*)(allocationWindowsBytes + R(0x646,0x6be)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x138));
+        *(unsigned short*)(allocationWindowsBytes + R(0x64a,0x6c2)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x138) + 2);
     } else {
-        *(unsigned short*)(allocationWindowsBytes + R(0x646,0x6be)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x130) + 4);
-        *(unsigned short*)(allocationWindowsBytes + R(0x64a,0x6c2)) = *(unsigned short*)(*(unsigned char**)(var1 + 0x130) + 6);
+        *(unsigned short*)(allocationWindowsBytes + R(0x646,0x6be)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x130) + 4);
+        *(unsigned short*)(allocationWindowsBytes + R(0x64a,0x6c2)) = *(unsigned short*)(*(unsigned char**)(memberBytes + 0x130) + 6);
     }
 
     if (*(int*)(allocationWindowsBytes + R(0x640,0x6b8)) != 0) allocationWindowsBytes[R(0x63c,0x6b4)] = 1;

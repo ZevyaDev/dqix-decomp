@@ -20,15 +20,15 @@ extern "C" ARM int SetBGControl_ov011_021862a4(struct ScriptValue_ov011_02184c30
     int screenSize = func_ov011_02184c30(&params[2]);
     int colorMode = func_ov011_02184c30(&params[3]);
     int screenBase = func_ov011_02184c30(&params[4]);
-    int var5 = func_ov011_02184c30(&params[5]);
+    int characterBase = func_ov011_02184c30(&params[5]);
     int extPaletteSlot = func_ov011_02184c30(&params[6]);
 
     struct Struct_ov011_02188914 controlSetters = data_ov011_02188914;
     void* setter = controlSetters.engines_0_[engine].setters_0_[bgIndex];
     if (bgIndex < 2) {
-        ((Type_ov011_021862a4)setter)(screenSize, colorMode, screenBase, var5, extPaletteSlot);
+        ((Type_ov011_021862a4)setter)(screenSize, colorMode, screenBase, characterBase, extPaletteSlot);
     } else {
-        ((Type_ov011_021862a4_2)setter)(screenSize, colorMode, screenBase, var5);
+        ((Type_ov011_021862a4_2)setter)(screenSize, colorMode, screenBase, characterBase);
     }
     return 1;
 }

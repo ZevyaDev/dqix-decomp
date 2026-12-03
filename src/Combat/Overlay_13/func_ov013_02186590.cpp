@@ -36,12 +36,12 @@ extern "C" ARM void UpdateSkillPointAllocationChoice_ov013_02186590(void* alloca
         allocationWindowsBytes[R(0x5c5,0x639)] = 1;
     }
     int messageWindow = GetMessageWindow_020421a0();
-    unsigned char* var2 = (unsigned char*)messageWindow;
+    unsigned char* messageWindowBytes = (unsigned char*)messageWindow;
     int var3 = 1;
-    var2[0x1000 + R(0x7ee,0x9be)] = var3;
+    messageWindowBytes[0x1000 + R(0x7ee,0x9be)] = var3;
 
     if (allocationWindowsBytes[R(0x5ca,0x63e)] == 0) {
-        if (*(int*)(var2 + R(0x870,0x9a0)) != 0) return;
+        if (*(int*)(messageWindowBytes + R(0x870,0x9a0)) != 0) return;
         OpenSkillPointAllocationChoiceList_ov013_02185990(allocationWindows);
         unsigned char state = allocationWindowsBytes[R(0x5c8,0x63c)];
         unsigned char* cursors = allocationWindowsBytes + R(0x3ec,0x3f0);
@@ -76,14 +76,14 @@ caseReset:
         unsigned char state = allocationWindowsBytes[R(0x5c8,0x63c)];
         if (state == 4) {
             allocationWindowsBytes[R(0x5c8,0x63c)] = 5;
-            ResetMessageWindow_02043204((char*)var2);
+            ResetMessageWindow_02043204((char*)messageWindowBytes);
             func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
             allocationWindowsBytes[R(0x5ec,0x664)] = 0;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         } else {
             allocationWindowsBytes[R(0x5c8,0x63c)] = 5;
             allocationWindowsBytes[R(0x5ec,0x664)] = 1;
-            ResetMessageWindow_02043204((char*)var2);
+            ResetMessageWindow_02043204((char*)messageWindowBytes);
             func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
             CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(allocationWindowsBytes + R(0x34,0x38)), 1);
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
@@ -100,7 +100,7 @@ caseInvalidate:
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     }
     allocationWindowsBytes[R(0x5ec,0x664)] = 0;
-    ResetMessageWindow_02043204((char*)var2);
+    ResetMessageWindow_02043204((char*)messageWindowBytes);
     func_0205ce94(allocationWindowsBytes + R(0x3d0,0x3d4));
     allocationWindowsBytes[R(0x5c5,0x639)] = 0;
     SetSkillPointAllocationWindowCursorMark_ov013_02186c64(allocationWindows, 0, 0);

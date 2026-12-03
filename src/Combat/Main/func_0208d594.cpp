@@ -32,7 +32,7 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
     unsigned short textMask = data_02108fc0.pQuestMessages_4_->textMask_e_;
     unsigned int progressTextBit;
     unsigned char stageIndex;
-    unsigned char slot;
+    unsigned char i;
     int isListed;
     const char* text;
     unsigned int length;
@@ -80,8 +80,8 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
 
     if (textMask & 0x3fc) {
         message.unknown_c_ = (char**)data_02108fc0.pAllocator_0_->Allocate(0x20);
-        for (slot = 0; slot < 8; slot++) {
-            message.unknown_c_[slot] = 0;
+        for (i = 0; i < 8; i++) {
+            message.unknown_c_[i] = 0;
         }
     }
 

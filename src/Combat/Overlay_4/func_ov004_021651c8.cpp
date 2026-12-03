@@ -23,10 +23,10 @@ extern "C" ARM int UpdateTreasureMapInfoTextLabels_ov004_021651c8(void* menu) {
     if (showInfoLabel == NULL) return 0;
     if (NODE_KIND_CALL(showInfoLabel) != 1) return 0;
 
-    unsigned char isShowInfoLabelShown = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_021651c8_2300);
-    if (isShowInfoLabelShown == 0) {
+    unsigned char isInfoTextHiddenForShowLabel = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_021651c8_2300);
+    if (isInfoTextHiddenForShowLabel == 0) {
         *((unsigned char*)showInfoLabel + 0xc) |= 0x8;
-    } else if (isShowInfoLabelShown == 1) {
+    } else if (isInfoTextHiddenForShowLabel == 1) {
         *((unsigned char*)showInfoLabel + 0xc) &= ~0x8;
     }
 
@@ -34,10 +34,10 @@ extern "C" ARM int UpdateTreasureMapInfoTextLabels_ov004_021651c8(void* menu) {
     if (hideInfoLabel == NULL) return 0;
     if (NODE_KIND_CALL(hideInfoLabel) != 1) return 0;
 
-    unsigned char isHideInfoLabelHidden = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_021651c8_2300);
-    if (isHideInfoLabelHidden == 0) {
+    unsigned char isInfoTextHiddenForHideLabel = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_021651c8_2300);
+    if (isInfoTextHiddenForHideLabel == 0) {
         *((unsigned char*)hideInfoLabel + 0xc) &= ~0x8;
-    } else if (isHideInfoLabelHidden == 1) {
+    } else if (isInfoTextHiddenForHideLabel == 1) {
         *((unsigned char*)hideInfoLabel + 0xc) |= 0x8;
     }
     return 0;

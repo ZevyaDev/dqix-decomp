@@ -12,7 +12,7 @@ struct BGControlSave_02074b64;
 extern "C" void SaveSubBGControl_02074b64(struct BGControlSave_02074b64* save);
 
 // USA: InitSkillEntriesPanel_ov013_02186eec
-extern "C" ARM void InitSkillEntriesPanel_ov013_02186eec(void* panel, unsigned char engine) {
+extern "C" ARM void InitSkillEntriesPanel_ov013_02186eec(void* panel, unsigned char isSubScreen) {
     unsigned char* panelBytes = (unsigned char*)panel;
     unsigned int displayControl;
 #if defined(jpn)
@@ -28,7 +28,7 @@ extern "C" ARM void InitSkillEntriesPanel_ov013_02186eec(void* panel, unsigned c
     panelBytes[0x25] = 0;
     ((BGLayer*)((struct BGLayer_02020cb8*)(panelBytes + 0x28)))->Reset();
     *(int*)(panelBytes + Enum_ov013_02186eec_92) = -1;
-    panelBytes[Enum_ov013_02186eec_100] = engine;
+    panelBytes[Enum_ov013_02186eec_100] = isSubScreen;
     panelBytes[Enum_ov013_02186eec_100 + 1] = 0;
     panelBytes[Enum_ov013_02186eec_100 + 2] = 0;
     *(signed char*)(panelBytes + Enum_ov013_02186eec_100 + 3) = -1;

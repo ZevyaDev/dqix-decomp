@@ -105,15 +105,15 @@ extern "C" ARM int SetOutForTreasureMap_ov004_02164928(void* menu) {
         *((unsigned short*)(grotto->unk_a)) = 0;
     }
 #endif
-    GrottoStruct* var16 = gameState->GetGrottoStruct();
+    GrottoStruct* grottoForEntrance = gameState->GetGrottoStruct();
     char* grottoEntrance = zone3D->unk_2664;
-    if (var16->unknown_0[0]) {
-        if (var16->activeMapData.GetDiscoveryState() == DiscoveryState_Discovered ||
-            var16->activeMapData.GetDiscoveryState() == DiscoveryState_Cleared) {
-            ShowGrottoEntrance_0208f748(grottoEntrance, &var16->entranceX);
+    if (grottoForEntrance->unknown_0[0]) {
+        if (grottoForEntrance->activeMapData.GetDiscoveryState() == DiscoveryState_Discovered ||
+            grottoForEntrance->activeMapData.GetDiscoveryState() == DiscoveryState_Cleared) {
+            ShowGrottoEntrance_0208f748(grottoEntrance, &grottoForEntrance->entranceX);
         }
     }
-    var16->unknown_0[3] = 0;
+    grottoForEntrance->unknown_0[3] = 0;
     func_ov017_021cfcec(1);
     func_02011408(gameState);
     int* wireless = func_0202ae18();

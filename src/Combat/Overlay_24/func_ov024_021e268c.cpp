@@ -21,12 +21,12 @@ struct Struct_ov024_021e268c_3 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021e268c_4 { char unknown_0_[0x20]; struct Struct_ov024_021e268c messageIds_20_; struct Struct_ov024_021e268c resultMessageIds_24_; };
 
 // USA: ApplyFocusPocusEffect_ov024_021e268c
-extern "C" ARM void* ApplyFocusPocusEffect_ov024_021e268c(struct Struct_ov024_021e268c_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e268c_4* action, int amount, int arg5, unsigned char succeeded) {
+extern "C" ARM void* ApplyFocusPocusEffect_ov024_021e268c(struct Struct_ov024_021e268c_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e268c_4* action, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int targetAlive = func_02088b50((unsigned char*)target->currentStats_);
+	int isTargetAlive = func_02088b50((unsigned char*)target->currentStats_);
 	unsigned short messageId;
-	if (targetAlive != 0 && succeeded != 0) {
+	if (isTargetAlive != 0 && isHit != 0) {
 		SetFocusPocus_02088b64((unsigned char*)target->currentStats_);
 		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {

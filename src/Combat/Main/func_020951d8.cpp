@@ -27,7 +27,7 @@ extern unsigned char data_02109418[];
 struct Struct_020951d8 {
     unsigned short questId_0_0_ : 9;
     unsigned short unknown_1_1_ : 1;
-    unsigned short unknown_1_2_ : 1;
+    unsigned short isCancellable_1_2_ : 1;
     unsigned short flagCount_1_3_ : 5;
     unsigned short flagIndices_2_[13];
     unsigned short itemCount_1c_;
@@ -45,9 +45,9 @@ extern "C" ARM int RunAddQuestCancelRecordCommand_020951d8(struct Struct_0201c1c
     struct Struct_020951d8* record;
     int questId = ((Script::Parameter*)&params[0])->ToInt();
     int var2 = ((Script::Parameter*)&params[1])->ToInt();
-    struct Struct_0201c1c8* var3 = &params[2];
+    struct Struct_0201c1c8* cancellableParam = &params[2];
     params += 3;
-    int var4 = ((Script::Parameter*)var3)->ToInt();
+    int isCancellable = ((Script::Parameter*)cancellableParam)->ToInt();
     int acceptedQuestCount = data_02109418[0];
     struct Struct_0210941c* acceptedQuests = data_0210941c;
     if (data_02109404.unknown_0_ == 0) {
@@ -64,7 +64,7 @@ extern "C" ARM int RunAddQuestCancelRecordCommand_020951d8(struct Struct_0201c1c
     record = (struct Struct_020951d8*)data_02109404.pAllocator_c_->Allocate(0x2c);
     record->questId_0_0_ = questId;
     record->unknown_1_1_ = var2;
-    record->unknown_1_2_ = var4;
+    record->isCancellable_1_2_ = isCancellable;
     int flagCount = 0;
     int itemCount = 0;
     int paramIndex;

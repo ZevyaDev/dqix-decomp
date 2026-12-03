@@ -31,12 +31,12 @@ extern "C" ARM int RunStringListEntryCommand_0207267c(Script::Parameter* params)
     int isIdIncluded = 1;
     if (data_02108db0.pIdFilter_8_ != NULL && data_02108db0.idFilterCount_2_ != 0) {
         isIdIncluded = 0;
-        for (unsigned short filterIndex = 0; filterIndex < data_02108db0.idFilterCount_2_; filterIndex++) {
-            if (entry.id_0_ == data_02108db0.pIdFilter_8_[filterIndex]) isIdIncluded = 1;
+        for (unsigned short i = 0; i < data_02108db0.idFilterCount_2_; i++) {
+            if (entry.id_0_ == data_02108db0.pIdFilter_8_[i]) isIdIncluded = 1;
         }
     }
     if (!isIdIncluded) return 1;
-    for (unsigned char skippedIndex = 0; skippedIndex < data_02108db0.skippedStringCount_0_; skippedIndex++) {
+    for (unsigned char i = 0; i < data_02108db0.skippedStringCount_0_; i++) {
         (params++)->ToString();
     }
     int textLength;

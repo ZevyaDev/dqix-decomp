@@ -27,12 +27,12 @@ struct Struct_ov024_021e1580_5 {
 };
 
 // USA: ApplyZeroMPCostEffect_ov024_021e1580
-extern "C" ARM void* ApplyZeroMPCostEffect_ov024_021e1580(struct Struct_ov024_021e1580_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e1580_5* action, int amount, int arg5, unsigned char succeeded) {
+extern "C" ARM void* ApplyZeroMPCostEffect_ov024_021e1580(struct Struct_ov024_021e1580_3* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021e1580_5* action, int amount, int arg5, unsigned char isHit) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	int targetAlive = func_020890c0((unsigned char*)target->currentStats_);
+	int isTargetAlive = func_020890c0((unsigned char*)target->currentStats_);
 	unsigned short messageId;
-	if (targetAlive != 0 && succeeded != 0) {
+	if (isTargetAlive != 0 && isHit != 0) {
 		SetZeroMPCost_020890d4((unsigned char*)target->currentStats_);
 		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, action->messageIds_20_.thirdMessageId_2_4_, action->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {

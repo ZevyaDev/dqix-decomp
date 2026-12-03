@@ -11,8 +11,8 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 // USA: SetupChurchMenuCursors_ov003_0215b3bc
 extern "C" ARM void SetupChurchMenuCursors_ov003_0215b3bc(char* church) {
     int entryCount, columnCount, cursorIndex;
-    unsigned char menuKind = *(unsigned char*)(church + 0x1a4);
-    switch (menuKind) {
+    unsigned char cursorWindowId = *(unsigned char*)(church + 0x1a4);
+    switch (cursorWindowId) {
     case 1:
         entryCount = *(unsigned char*)(church + 0x589);
         cursorIndex = *(signed char*)(church + 0x584);

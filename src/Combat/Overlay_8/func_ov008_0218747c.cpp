@@ -20,7 +20,7 @@ struct Struct_ov008_0218747c_2 {
     char unknown_b12_[6];
     unsigned int flags_b18_;
     char unknown_b1c_[Enum_ov008_0218747c_24];
-    int unknown_b34_;
+    int pRecordsSummary_b34_;
     char unknown_b38_[8];
     PlayTime_020ac4f8 shownPlayTimes_b40_[2];
 };
@@ -37,16 +37,16 @@ static inline Struct_ov008_0218747c* inline_ov008_0218747c(GameState* arg0) { re
 
 // USA: UpdateBattleRecordsPlayTime_ov008_0218747c
 extern "C" ARM void UpdateBattleRecordsPlayTime_ov008_0218747c(Struct_ov008_0218747c_2* battleRecords, int playTimeIndex) {
-    if (battleRecords->unknown_b34_) return;
+    if (battleRecords->pRecordsSummary_b34_) return;
     if (battleRecords->state_b10_ == 12 && battleRecords->step_b11_ < 6) return;
     GameState* gameState = GameState::GetInstance();
     PlayTime_020ac4f8* shownTime = 0;
-    Struct_ov008_0218747c* var2 = inline_ov008_0218747c(gameState);
+    Struct_ov008_0218747c* recordsBase = inline_ov008_0218747c(gameState);
     PlayTime_020ac4f8* recordedTime = 0;
     unsigned short elapsedHours = 0;
     unsigned char elapsedMinutes = 0;
     unsigned char elapsedSeconds = 0;
-    PlayTime_020ac4f8* recordedPlayTime = &var2->playTimes_3c_[0];
+    PlayTime_020ac4f8* recordedPlayTime = &recordsBase->playTimes_3c_[0];
     PlayTime_020ac4f8* recordedMultiplayerTime = recordedPlayTime + 1;
     if (playTimeIndex == 0) {
         shownTime = &battleRecords->shownPlayTimes_b40_[0];

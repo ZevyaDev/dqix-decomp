@@ -13,7 +13,7 @@ struct Struct_0209a104_3 {
 union Struct_0209a104 { struct Struct_0209a104_3 unknown_0_; unsigned int unknown1_0_; unsigned int unknown2_0_; };
 struct Struct_0209a104_2 {
     unsigned short id_0_0_ : 11;
-    unsigned short unknown_1_3_ : 5;
+    unsigned short effectType_1_3_ : 5;
     unsigned short actionId_2_;
     union Struct_0209a104 unknown_4_;
     unsigned short fieldActionId_8_;
@@ -36,7 +36,7 @@ extern "C" ARM int RunAppendSkillTableEntryCommand_0209a104(char* params) {
     entry.unknown_4_.unknown_0_.skill_0_0_ = inline_0209a104(params, 8);
     entry.unknown_4_.unknown_0_.requiredPoints_0_5_ = inline_0209a104(params, 0x10);
     entry.actionId_2_ = inline_0209a104(params, 0x18);
-    entry.unknown_1_3_ = inline_0209a104(params, 0x20);
+    entry.effectType_1_3_ = inline_0209a104(params, 0x20);
     var1 = (unsigned int)inline_0209a104(params, 0x28); var1 <<= 24; entry.unknown_4_.unknown1_0_ &= ~0xff000u; entry.unknown_4_.unknown1_0_ |= var1 >> 12;
     entry.fieldActionId_8_ = inline_0209a104(params, 0x30);
     entry.listOrder_a_ = inline_0209a104(params, 0x38);

@@ -19,7 +19,7 @@ extern "C" void func_02088964(unsigned char* arg0);
 extern "C" void ClearFocusPocus_02088b84(unsigned char* stats);
 extern "C" void ClearSpellcastingBlock_020888c4(unsigned char* stats);
 extern "C" void ClearMistMe_02088af0(unsigned char* stats);
-extern "C" void ClearRightAsRain_02088bd4(unsigned char* stats);
+extern "C" void ClearRestorativeRainstorm_02088bd4(unsigned char* stats);
 struct Struct_02088674;
 extern "C" void ClearFource_02088674(struct Struct_02088674* stats);
 extern "C" void ClearHolyImpregnable_02088cf4(unsigned char* stats);
@@ -72,7 +72,7 @@ extern "C" ARM void* RemoveMagicalEffects_ov024_021ea85c(struct Struct_ov024_021
 	ClearSpellcastingBlock_020888c4((unsigned char*)target->currentStats_);
 	func_02088964((unsigned char*)target->currentStats_);
 	ClearMistMe_02088af0((unsigned char*)target->currentStats_);
-	ClearRightAsRain_02088bd4((unsigned char*)target->currentStats_);
+	ClearRestorativeRainstorm_02088bd4((unsigned char*)target->currentStats_);
 	ClearFource_02088674((struct Struct_02088674*)target->currentStats_);
 	ClearHolyImpregnable_02088cf4((unsigned char*)target->currentStats_);
 	ClearEerieLight_02088d4c((unsigned char*)target->currentStats_);

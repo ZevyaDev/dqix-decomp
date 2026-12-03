@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov005_021536e0 {
-    int corners_0_;
+    int pCorners_0_;
     int cornerSize_4_;
     int leftOffset_8_;
     int rightOffset_c_;
@@ -20,7 +20,7 @@ struct Struct_ov005_021536e0 {
 
 // USA: InitSelectionFrame_ov005_021536e0
 extern "C" ARM Struct_ov005_021536e0* InitSelectionFrame_ov005_021536e0(Struct_ov005_021536e0* frame) {
-    frame->corners_0_ = 0;
+    frame->pCorners_0_ = 0;
     frame->cornerSize_4_ = 0x8000;
     frame->rightOffset_c_ = 0;
     frame->leftOffset_8_ = 0;
