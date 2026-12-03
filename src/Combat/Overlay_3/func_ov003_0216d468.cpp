@@ -24,7 +24,7 @@ extern "C" void func_ov004_0216dcf0(void* arg0);
 #endif
 extern "C" void func_ov003_0216ddfc(void* arg0);
 extern "C" void func_ov003_0217019c(void* arg0);
-extern "C" void func_ov003_0215ca1c(void* arg0);
+extern "C" void DrawInnWindows_ov003_0215ca1c(void* inn);
 extern "C" void func_ov003_02173ea8(unsigned char* arg0);
 
 // USA: func_ov003_0216d468
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_0216d468(void* arg0) {
     }
     if (var2 == 3) {
         if (*(short*)(var0 + 6) == 1) {
-            func_ov003_0215ca1c(var0 + 0x14);
+            DrawInnWindows_ov003_0215ca1c(var0 + 0x14);
         }
         return;
     }

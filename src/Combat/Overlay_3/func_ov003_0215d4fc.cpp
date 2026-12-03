@@ -67,7 +67,7 @@ extern "C" unsigned char *GetWirelessLockTable_020e2ff8();
 extern "C" int IsNotLocalWirelessGuest_0202c508(int *);
 extern "C" void ResetMessageWindow_02043204(char*);
 struct Struct_0201099c_3;
-extern "C" void func_ov003_0215cab0(Struct_ov003_02154af4_3 *, void *);
+extern "C" void StartInnMessage_ov003_0215cab0(Struct_ov003_02154af4_3 *, void *);
 extern "C" void *FindNPCById_0203df78(void *, int);
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
@@ -136,14 +136,14 @@ extern "C" ARM void func_ov003_0215d4fc(Struct_ov003_02154af4_3 *arg0) {
                     var10 = 0x72;
                 }
             }
-            func_ov003_0215cab0(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(var10)));
+            StartInnMessage_ov003_0215cab0(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(var10)));
             arg0->unknown_3b8_ = 8;
             return;
         }
         if (arg0->unknown_3f0_ != 0) {
             var10 = 0x6a;
         }
-        func_ov003_0215cab0(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(var10)));
+        StartInnMessage_ov003_0215cab0(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(var10)));
         arg0->unknown_3bb_ = 2;
         void *var11 = FindNPCById_0203df78(var4, (*(Struct_ov003_0215d4fc **) ((char *) GetGameResources() + 0x3000 + Enum_ov003_0215d4fc_1808))->unknown_12c_);
         if (var11 != 0) {
@@ -251,7 +251,7 @@ extern "C" ARM void func_ov003_0215d4fc(Struct_ov003_02154af4_3 *arg0) {
                 var16 = 0x6d;
             }
         }
-        func_ov003_0215cab0(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(var16)));
+        StartInnMessage_ov003_0215cab0(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(var16)));
         arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
     }
     if (arg0->unknown_3b8_ == 8 && var2->unknown_998_ == 0) {
