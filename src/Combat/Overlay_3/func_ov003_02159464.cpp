@@ -1,22 +1,22 @@
 #include <globaldefs.h>
 #include "Resource/FontBankLoader.h"
 
-// USA: func_ov003_02159464
-extern "C" ARM void func_ov003_02159464(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    FontLoader_0208cb08* var1;
-    unsigned char var2;
-    if (var0[0x59d] == 0) return;
-    var1 = GetFontLoader_02094a00();
-    var2 = var0[0x59e];
-    if (var2 == 0) {
-        RequestSingleFontLoad_02094b30(var1, 0x200, 1);
-        var0[0x59e] = var0[0x59e] + 1;
+// USA: UpdateChurchFontLoad_ov003_02159464
+extern "C" ARM void UpdateChurchFontLoad_ov003_02159464(void* church) {
+    unsigned char* churchBytes = (unsigned char*)church;
+    FontLoader_0208cb08* fontLoader;
+    unsigned char step;
+    if (churchBytes[0x59d] == 0) return;
+    fontLoader = GetFontLoader_02094a00();
+    step = churchBytes[0x59e];
+    if (step == 0) {
+        RequestSingleFontLoad_02094b30(fontLoader, 0x200, 1);
+        churchBytes[0x59e] = churchBytes[0x59e] + 1;
         return;
     }
-    if (var2 != 1) return;
-    if (UpdateFontLoad_02094b4c(var1) != 0) {
-        var0[0x59d] = 0;
-        var0[0x59e] = 0;
+    if (step != 1) return;
+    if (UpdateFontLoad_02094b4c(fontLoader) != 0) {
+        churchBytes[0x59d] = 0;
+        churchBytes[0x59e] = 0;
     }
 }

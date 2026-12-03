@@ -34,9 +34,9 @@ extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 extern "C" void AppendChurchStrings_ov003_02159290(void*, unsigned short, int);
 struct TextWindowManager_0205dee8;
 extern "C" void SetCursorTextWindow_0205dee8(TextWindowManager_0205dee8*, int);
-extern "C" void func_ov003_0215be20(void*);
-extern "C" int func_ov003_0215bd34(void*);
-extern "C" void func_ov003_0215c01c(void*, int, int);
+extern "C" void RefreshChurchMemberListText_ov003_0215be20(void*);
+extern "C" int RunChurchMemberMenu_ov003_0215bd34(void*);
+extern "C" void RebuildChurchWindowText_ov003_0215c01c(void*, int, int);
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" unsigned char* func_02053c6c(unsigned char*);
 extern "C" int _s32_div_f(int, int);
@@ -47,7 +47,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" int RunChurchYesNoWindow_ov003_0215bf18(void*, int);
-extern "C" int func_ov003_0215b580(void*, int);
+extern "C" int TryAddPartyGold_ov003_0215b580(void*, int);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" int IsJinglePlaying_0209ca2c(void*);
@@ -112,23 +112,23 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
         if (*(int*)(var2 + Enum_ov003_0215a740_2464) != 3) return;
         SetCursorTextWindow_0205dee8((TextWindowManager_0205dee8*)(var0 + 0xf4), 2);
         *(unsigned char*)(var0 + 0x585) = 0;
-        func_ov003_0215be20(arg0);
+        RefreshChurchMemberListText_ov003_0215be20(arg0);
         *(unsigned char*)(var0 + 0x59f) = *(unsigned char*)(var0 + 0x59f) | 4;
         *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
     }
 
     if (var3 == 2) {
-        int var4 = func_ov003_0215bd34(arg0);
+        int var4 = RunChurchMemberMenu_ov003_0215bd34(arg0);
         if (var4 == -1) return;
         if (var4 == -2) {
-            func_ov003_0215c01c(arg0, 1, 0);
+            RebuildChurchWindowText_ov003_0215c01c(arg0, 1, 0);
             memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
             AppendChurchStrings_ov003_02159290(arg0, 0x424, 0x42e);
             StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 6;
         } else if (var4 >= 0) {
-            func_ov003_0215c01c(arg0, 1, 1);
-            func_ov003_0215c01c(arg0, 2, 1);
+            RebuildChurchWindowText_ov003_0215c01c(arg0, 1, 1);
+            RebuildChurchWindowText_ov003_0215c01c(arg0, 2, 1);
             *(unsigned char*)(var0 + 0x5a1) = (unsigned char)var4;
             unsigned char* var5 =
                 (unsigned char*)(void*)GetPartyMemberBaseByIndex_0200ff1c(var1, *(unsigned char*)(var0 + *(signed char*)(var0 + 0x5a1) + 0x591));
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
             StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
             *(unsigned char*)(var0 + 0x580) = 6;
         } else if (var12 == 0) {
-            if (func_ov003_0215b580(arg0, -*(int*)(var0 + 0x5ac)) == 0) {
+            if (TryAddPartyGold_ov003_0215b580(arg0, -*(int*)(var0 + 0x5ac)) == 0) {
                 memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_0215a740_2400);
                 AppendChurchStrings_ov003_02159290(arg0, 0x427, 0x42e);
                 StartChurchMessage_ov003_02159250(arg0, *(void**)(var0 + 0x7c));
@@ -288,16 +288,16 @@ extern "C" ARM void func_ov003_0215a740(void* arg0, int arg1, int arg2) {
         StartChurchMessage_ov003_02159250(arg0,
             ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x42e)));
         *(signed char*)(var0 + 0x585) = -1;
-        func_ov003_0215c01c(arg0, 1, 0);
-        func_ov003_0215c01c(arg0, 2, 0);
+        RebuildChurchWindowText_ov003_0215c01c(arg0, 1, 0);
+        RebuildChurchWindowText_ov003_0215c01c(arg0, 2, 0);
         *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
     }
 
     if (var3 == 6 && *(int*)(var2 + Enum_ov003_0215a740_2464) == 3) {
         *(unsigned char*)(var0 + 0x59f) = *(unsigned char*)(var0 + 0x59f) & ~4;
         *(signed char*)(var0 + 0x585) = -1;
-        func_ov003_0215c01c(arg0, 1, 0);
-        func_ov003_0215c01c(arg0, 2, 0);
+        RebuildChurchWindowText_ov003_0215c01c(arg0, 1, 0);
+        RebuildChurchWindowText_ov003_0215c01c(arg0, 2, 0);
         *(signed char*)(var0 + 0x5a1) = -1;
         *(int*)(var0 + 0x5a4) = 0;
         *(int*)(var0 + 0x5a8) = 0;
