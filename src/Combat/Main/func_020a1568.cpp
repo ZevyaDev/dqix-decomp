@@ -2,30 +2,30 @@
 
 struct Struct_020a1180_2 {
     unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int pText_4_;
     unsigned int unknown_8_;
 };
 
 struct Struct_020a1568 {
-    struct Struct_020a1180_2* unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    struct Struct_020a1180_2* pEntries_0_;
+    unsigned short capacity_4_;
+    unsigned short count_6_;
 };
 
-// USA: func_020a1568
-extern "C" ARM void func_020a1568(struct Struct_020a1568* arg0, struct Struct_020a1180_2* arg1) {
-    unsigned short var0;
-    struct Struct_020a1180_2* var1;
-    if (arg1 == NULL) {
+// USA: AppendAccoladeEntry_020a1568
+extern "C" ARM void AppendAccoladeEntry_020a1568(struct Struct_020a1568* table, struct Struct_020a1180_2* entry) {
+    unsigned short count;
+    struct Struct_020a1180_2* slot;
+    if (entry == NULL) {
         return;
     }
-    var0 = arg0->unknown_6_;
-    if (arg0->unknown_4_ <= var0) {
+    count = table->count_6_;
+    if (table->capacity_4_ <= count) {
         return;
     }
-    var1 = &arg0->unknown_0_[var0];
-    var1->unknown_0_ = arg1->unknown_0_;
-    var1->unknown_4_ = arg1->unknown_4_;
-    var1->unknown_8_ = arg1->unknown_8_;
-    arg0->unknown_6_++;
+    slot = &table->pEntries_0_[count];
+    slot->unknown_0_ = entry->unknown_0_;
+    slot->pText_4_ = entry->pText_4_;
+    slot->unknown_8_ = entry->unknown_8_;
+    table->count_6_++;
 }

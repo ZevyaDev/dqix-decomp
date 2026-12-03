@@ -33,12 +33,12 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 #endif
 
 struct Struct_02109d94_2 {
-    unsigned char unknown_0_;
+    unsigned char categoryMask_0_;
     char unknown_1_;
-    unsigned short unknown_2_;
-    void* unknown_4_;
-    void* unknown_8_;
-    int unknown_c_;
+    unsigned short idFilterCount_2_;
+    void* pTable_4_;
+    void* pAllocator_8_;
+    int pIdFilter_c_;
 };
 extern struct Struct_02109d94_2 data_02109d94;
 
@@ -46,29 +46,29 @@ extern int data_020f1917;
 extern int data_020f192c;
 extern int data_020f18ec;
 
-// USA: func_020a13e4
-extern "C" ARM void func_020a13e4(void* arg0, void* arg1, int arg2, unsigned short arg3, unsigned char arg4) {
-    if (arg1 != 0) {
-        int var0;
-        void* var1;
-        data_02109d94.unknown_4_ = arg0;
-        data_02109d94.unknown_8_ = arg1;
-        data_02109d94.unknown_c_ = arg2;
-        data_02109d94.unknown_2_ = arg3;
-        data_02109d94.unknown_0_ = arg4;
+// USA: LoadAccoladeTable_020a13e4
+extern "C" ARM void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask) {
+    if (allocator != 0) {
+        int scriptSize;
+        void* scriptData;
+        data_02109d94.pTable_4_ = table;
+        data_02109d94.pAllocator_8_ = allocator;
+        data_02109d94.pIdFilter_c_ = idFilter;
+        data_02109d94.idFilterCount_2_ = idFilterCount;
+        data_02109d94.categoryMask_0_ = categoryMask;
         BackgroundLoader::AddLockGlobal();
-        var0 = 0;
+        scriptSize = 0;
         #if defined(jpn)
-        var1 = LoadFileIntoMemory((const char*)&data_020f1917, g_fileScratchSpace, (unsigned int*)&var0);
+        scriptData = LoadFileIntoMemory((const char*)&data_020f1917, g_fileScratchSpace, (unsigned int*)&scriptSize);
 #else
-        var1 = ExtractFileFromGP2((const char*)((const char*)&data_020f1917), (const char*)((const char*)&data_020f192c), (unsigned int*)((unsigned int*)&var0));
+        scriptData = ExtractFileFromGP2((const char*)((const char*)&data_020f1917), (const char*)((const char*)&data_020f192c), (unsigned int*)((unsigned int*)&scriptSize));
 #endif
-        if (var1 != 0) {
-            struct Struct_0201f040 var2;
-            ((Script*)&var2)->Initialize();
-            ((Script*)&var2)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f18ec);
-            ((Script*)((struct Struct_0201f040_2*)&var2))->Load((struct Struct_02013fb4*)var1, var0);
-            ((Script*)((struct Struct_0201f040_3*)&var2))->Execute();
+        if (scriptData != 0) {
+            struct Struct_0201f040 runner;
+            ((Script*)&runner)->Initialize();
+            ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f18ec);
+            ((Script*)((struct Struct_0201f040_2*)&runner))->Load((struct Struct_02013fb4*)scriptData, scriptSize);
+            ((Script*)((struct Struct_0201f040_3*)&runner))->Execute();
         }
         BackgroundLoader::RemoveLockGlobal();
     }

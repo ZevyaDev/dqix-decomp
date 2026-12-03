@@ -122,7 +122,7 @@ extern "C" void QueueSelectionScriptEntry_0209ff64(SelectionScript_0209ff64* scr
 extern "C" void UpdateSelectionScript_0209ff6c(SelectionScript_0209ff6c* script);
 extern "C" int func_ov023_021f21f4(Struct_ov023_021f1868_10* arg0);
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4* table);
-extern "C" void func_020a13e4(void* arg0, void* arg1, int arg2, unsigned short arg3, unsigned char arg4);
+extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 extern "C" void* FindAccolade_020a15bc(AccoladeTable_020a15bc* table, int accoladeId);
 extern "C" void func_ov023_021f222c(Struct_ov023_021f1868_11* arg0);
 extern "C" void func_ov023_021f2304(void* arg0, char* arg1);
@@ -207,7 +207,7 @@ extern "C" ARM int func_ov023_021f3aac(Struct_ov023_021f3aac_4* arg0)
             arg0->unknown_55c4_ = NULL;
             arg0->unknown_55c8_ = arg0->unknown_30_.Allocate(0x14);
             ClearAccoladeTable_020a13c4((Struct_020a13c4*)arg0->unknown_55c8_);
-            func_020a13e4(arg0->unknown_55c8_, &arg0->unknown_30_, 0, 0, 2);
+            LoadAccoladeTable_020a13e4(arg0->unknown_55c8_, &arg0->unknown_30_, 0, 0, 2);
             arg0->unknown_55d5_ = AwardAccolades_ov023_021ed724(arg0->unknown_55c8_, var7, var10) & 1 ? 1 : 0;
             Struct_ov023_021f3aac_7* var13 = GameState::GetInstance()->GetProtagonist();
             StringList var14;

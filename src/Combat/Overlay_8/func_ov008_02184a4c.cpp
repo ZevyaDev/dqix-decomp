@@ -248,7 +248,7 @@ extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void SetCamera_020100c4(GameState*, int);
 struct Struct_020a13c4;
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4*);
-extern "C" void func_020a13e4(void* arg0, void* arg1, int arg2, unsigned short arg3, unsigned char arg4);
+extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 extern "C" int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds, int idCount);
 struct AccoladeTable_020a15bc;
 extern "C" Struct_ov008_02184a4c_6* FindAccolade_020a15bc(AccoladeTable_020a15bc*, int);
@@ -523,7 +523,7 @@ extern "C" ARM void func_ov008_02184a4c(Struct_ov008_02184a4c_12* arg0) {
         } else if (func_ov008_02185964(arg0->unknown_b04_) != 0) {
             if (arg0->unknown_b04_->unknown_68_ > 0) {
                 ClearAccoladeTable_020a13c4((Struct_020a13c4*)arg0->unknown_bc_);
-                func_020a13e4(arg0->unknown_bc_, arg0->unknown_8c_, 0, 0, 1);
+                LoadAccoladeTable_020a13e4(arg0->unknown_bc_, arg0->unknown_8c_, 0, 0, 1);
                 short var42[50];
                 int var43 = arg0->unknown_b04_->unknown_68_;
                 for (int var44 = 0; var44 < var43; var44++) {
