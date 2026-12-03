@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define REGION_LAYOUT(j,u) j
-#define REGION_FLAG(obj,flag) ((obj)->unknown_b18_ & (flag))
+#define REGION_FLAG(obj,flag) ((obj)->flags_b18_ & (flag))
 #define data_ov008_0218b400 data_ov008_0218c080
 #define func_ov008_0218712c func_ov008_02188008
 #define func_ov008_02187f6c func_ov008_02188ccc
@@ -112,18 +112,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_744_[8];
     unsigned char unknown_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    void* unknown_b08_;
+    void* pSelectionScript_b04_;
+    void* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -139,7 +139,7 @@ struct Struct_ov008_021842a0_2 {
 
     int inline_ov008_02185a70(int arg0)
     {
-        return unknown_b18_ & arg0 ? 1 : 0;
+        return flags_b18_ & arg0 ? 1 : 0;
     }
 };
 
@@ -239,7 +239,7 @@ extern "C" ARM void func_ov008_02186388(Struct_ov008_021842a0_2* arg0)
             if (var7 != NULL)
                 var7->unknown_c2_ = 0;
         }
-        arg0->unknown_b18_ |= 0x10000;
+        arg0->flags_b18_ |= 0x10000;
         arg0->unknown_b11_++;
     }
     if (var5 == 2)
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov008_02186388(Struct_ov008_021842a0_2* arg0)
             {
                 var3->unknown_19c5_ = 0;
             }
-            arg0->unknown_b18_ |= 0x40000;
+            arg0->flags_b18_ |= 0x40000;
         }
         arg0->unknown_b11_++;
         var5++;
@@ -353,7 +353,7 @@ extern "C" ARM void func_ov008_02186388(Struct_ov008_021842a0_2* arg0)
             if (var25 != NULL)
                 var25->unknown_c2_ = 0;
         }
-        arg0->unknown_b18_ &= ~0x10000;
+        arg0->flags_b18_ &= ~0x10000;
         arg0->unknown_b11_++;
     }
     if (var5 == 7)
@@ -365,14 +365,14 @@ extern "C" ARM void func_ov008_02186388(Struct_ov008_021842a0_2* arg0)
     {
         if (arg0->unknown_b14_ == CLEAR_TITLE)
         {
-            arg0->unknown_b18_ |= 0x200;
+            arg0->flags_b18_ |= 0x200;
         }
         else
         {
-            arg0->unknown_b18_ |= 0x20000;
-            arg0->unknown_b18_ &= ~0x200;
+            arg0->flags_b18_ |= 0x20000;
+            arg0->flags_b18_ &= ~0x200;
         }
-        arg0->unknown_b10_ = 3;
+        arg0->state_b10_ = 3;
         arg0->unknown_b11_ = 2;
         func_ov008_02186964(arg0);
         for (int var26 = 0; var26 < arg0->unknown_74c_; var26++)

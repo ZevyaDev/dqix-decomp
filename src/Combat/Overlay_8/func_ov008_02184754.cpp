@@ -53,18 +53,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_744_[8];
     unsigned char unknown_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    void* unknown_b08_;
+    void* pSelectionScript_b04_;
+    void* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -91,40 +91,40 @@ extern Type_02000c9c_12 gNullMemberFunctionPointer_020e6d5c;
 struct Struct_ov008_02184754;
 struct SelectionScript_0209ff6c;
 
-extern "C" void func_ov008_021870e4(Struct_ov008_02184754* arg0, unsigned int arg1);
+extern "C" void RestoreBattleRecordsModelStandAnimation_ov008_021870e4(Struct_ov008_02184754* battleRecords, unsigned int tickCount);
 extern "C" void UpdateSelectionScript_0209ff6c(SelectionScript_0209ff6c* script);
 
 extern "C" {
-void func_ov008_02188ef0(Struct_ov008_021842a0_2* arg0);
+void CloseBattleRecordsOnHostDisconnect_ov008_02188ef0(Struct_ov008_021842a0_2* battleRecords);
 unsigned char UpdateTextWindowManager_0205d0e0(Struct_02081870_2* windowManager, int ticks);
-void func_ov008_02186e4c(Struct_ov008_021842a0_2* arg0, unsigned int arg1);
-void func_ov008_0218747c(Struct_ov008_021842a0_2* arg0, int arg1);
+void UpdateBattleRecordsModelRotation_ov008_02186e4c(Struct_ov008_021842a0_2* battleRecords, unsigned int tickCount);
+void UpdateBattleRecordsPlayTime_ov008_0218747c(Struct_ov008_021842a0_2* battleRecords, int playTimeIndex);
 void UpdateAccoladeDisplay_ov023_021eb43c(void* display);
 }
 
-// USA: func_ov008_02184754
-extern "C" ARM int func_ov008_02184754(Struct_ov008_021842a0_2* arg0)
+// USA: UpdateBattleRecords_ov008_02184754
+extern "C" ARM int UpdateBattleRecords_ov008_02184754(Struct_ov008_021842a0_2* battleRecords)
 {
-    func_ov008_02188ef0(arg0);
-    unsigned int var0 = GameState::GetInstance()->GetTickCount();
-    if (var0 == 0)
-        var0 = 1;
-    UpdateTextWindowManager_0205d0e0(&arg0->unknown_130_, var0);
-    func_ov008_02186e4c(arg0, var0);
-    arg0->unknown_790_.AdvanceEffects();
-    func_ov008_021870e4((Struct_ov008_02184754*)arg0, var0);
-    func_ov008_0218747c(arg0, 0);
-    func_ov008_0218747c(arg0, 1);
-    Struct_ov008_0218b340 var1 = data_ov008_0218b340;
-    var1.unknown_0_[14] = gNullMemberFunctionPointer_020e6d5c;
-    if (var1.unknown_0_[arg0->unknown_b10_] == NULL)
+    CloseBattleRecordsOnHostDisconnect_ov008_02188ef0(battleRecords);
+    unsigned int tickCount = GameState::GetInstance()->GetTickCount();
+    if (tickCount == 0)
+        tickCount = 1;
+    UpdateTextWindowManager_0205d0e0(&battleRecords->unknown_130_, tickCount);
+    UpdateBattleRecordsModelRotation_ov008_02186e4c(battleRecords, tickCount);
+    battleRecords->obj3D_790_.AdvanceEffects();
+    RestoreBattleRecordsModelStandAnimation_ov008_021870e4((Struct_ov008_02184754*)battleRecords, tickCount);
+    UpdateBattleRecordsPlayTime_ov008_0218747c(battleRecords, 0);
+    UpdateBattleRecordsPlayTime_ov008_0218747c(battleRecords, 1);
+    Struct_ov008_0218b340 handlerTable = data_ov008_0218b340;
+    handlerTable.unknown_0_[14] = gNullMemberFunctionPointer_020e6d5c;
+    if (handlerTable.unknown_0_[battleRecords->state_b10_] == NULL)
         return 0;
-    (arg0->*var1.unknown_0_[arg0->unknown_b10_])(var0);
-    if (arg0->unknown_b04_ != NULL)
-        UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)arg0->unknown_b04_);
-    if (arg0->unknown_b08_ != NULL)
-        UpdateAccoladeDisplay_ov023_021eb43c(arg0->unknown_b08_);
-    if (arg0->unknown_b10_ == 14)
+    (battleRecords->*handlerTable.unknown_0_[battleRecords->state_b10_])(tickCount);
+    if (battleRecords->pSelectionScript_b04_ != NULL)
+        UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)battleRecords->pSelectionScript_b04_);
+    if (battleRecords->pAccoladeDisplay_b08_ != NULL)
+        UpdateAccoladeDisplay_ov023_021eb43c(battleRecords->pAccoladeDisplay_b08_);
+    if (battleRecords->state_b10_ == 14)
         return 1;
     return 0;
 }

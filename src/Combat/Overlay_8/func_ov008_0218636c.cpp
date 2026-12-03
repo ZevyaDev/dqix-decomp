@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov008_0218636c
-extern "C" ARM void func_ov008_0218636c(char* arg0) {
-    arg0[0xb13] = 6;
-    arg0[0xb10] = 0xd;
-    arg0[0xb11] = 0;
+// USA: SelectQuestList_ov008_0218636c
+extern "C" ARM void SelectQuestList_ov008_0218636c(char* battleRecords) {
+    battleRecords[0xb13] = 6;
+    battleRecords[0xb10] = 0xd;
+    battleRecords[0xb11] = 0;
 }

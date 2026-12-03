@@ -82,18 +82,18 @@ struct Struct_ov008_021842a0_2 {
     unsigned char unknown_744_[8];
     unsigned char unknown_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
-    Object3D unknown_790_;
+    Object3D obj3D_790_;
     char unknown_83c_[0x2c8];
-    void* unknown_b04_;
-    void* unknown_b08_;
+    void* pSelectionScript_b04_;
+    void* pAccoladeDisplay_b08_;
     void* unknown_b0c_;
-    signed char unknown_b10_;
+    signed char state_b10_;
     unsigned char unknown_b11_;
     unsigned char unknown_b12_;
     unsigned char unknown_b13_;
     short unknown_b14_;
     short unknown_b16_;
-    int unknown_b18_;
+    int flags_b18_;
     int unknown_b1c_;
     int unknown_b20_;
     int unknown_b24_;
@@ -149,8 +149,8 @@ extern "C" ARM void func_ov008_021845ac(Struct_ov008_021842a0_2* arg0)
         ((OBJSpriteSet*)(arg0->unknown_730_))->Destroy();
     if (arg0->unknown_73c_ != NULL)
         ((OBJSpriteSet*)(arg0->unknown_73c_))->Destroy();
-    if (arg0->unknown_b08_ != NULL)
-        DestroyAccoladeDisplay_ov023_021eb26c(arg0->unknown_b08_);
+    if (arg0->pAccoladeDisplay_b08_ != NULL)
+        DestroyAccoladeDisplay_ov023_021eb26c(arg0->pAccoladeDisplay_b08_);
     MessageWindow_02021b84* var1 = GetMessageWindow_020421a0();
     ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)var1);
     ResetMessageWindow_02043204((char*)var1);
@@ -169,7 +169,7 @@ extern "C" ARM void func_ov008_021845ac(Struct_ov008_021842a0_2* arg0)
     }
     func_020ca458(0, (void*)0x06000000, GetMainBGAssignedVRAMSize());
     ResetTextWindowManager_0205d048(&arg0->unknown_130_);
-    arg0->unknown_790_.Destroy();
+    arg0->obj3D_790_.Destroy();
     arg0->unknown_b8_ = NULL;
     arg0->unknown_72c_ = NULL;
     SafeAllocator* var5[8] = {&arg0->unknown_0_,      &arg0->unknown_14_, &arg0->unknown_28_,

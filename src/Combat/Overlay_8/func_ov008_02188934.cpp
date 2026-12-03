@@ -24,7 +24,7 @@ struct Struct_ov008_021842a0_2
     char unknown_738_[0x74c - 0x738];
     unsigned char unknown_74c_;
     char unknown_74d_[0xb18 - 0x74d];
-    int unknown_b18_;
+    int flags_b18_;
     char unknown_b1c_[0xb29 - 0xb1c];
     unsigned char unknown_b29_;
 };
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov008_02188934(Struct_ov008_021842a0_2* arg0)
 {
     if (arg0->unknown_730_ == NULL)
         return;
-    int var0 = arg0->unknown_b18_;
+    int var0 = arg0->flags_b18_;
     if (!(var0 & 0x10))
         return;
     if (!(var0 & 0x80000))
