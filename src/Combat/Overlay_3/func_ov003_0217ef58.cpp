@@ -18,21 +18,21 @@ struct Struct_02018300_3;
 
 struct Struct_ov003_0217ef58 {
     char unknown_0_[4];
-    short unknown_4_;
+    short state_4_;
     char unknown_6_[4];
-    short unknown_a_;
+    short entryMode_a_;
 };
 
 struct Struct_ov003_0217ef58_2 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    int unknown_8_;
-    Struct_ov003_0217ef58* unknown_c_;
-    int unknown_10_;
-    SafeAllocator unknown_14_;
+    int entryMode_8_;
+    Struct_ov003_0217ef58* pReception_c_;
+    int state_10_;
+    SafeAllocator allocator_14_;
     char unknown_28_[2];
-    char unknown_2a_[0x10];
+    char bgControlSave_2a_[0x10];
 };
 
 extern "C" void SaveMainBGControl_02074af4(void* save);
@@ -42,7 +42,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void VectorizedMemset(void* dst, int val, unsigned int len);
 extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void func_ov003_0216d63c(Struct_ov003_0217ef58* arg0);
-extern "C" void func_ov003_0216ae0c(Struct_ov003_0217ef58* arg0, SafeAllocator* arg1);
+extern "C" void AllocateInnReceptionBuffers_ov003_0216ae0c(Struct_ov003_0217ef58* receptionAddress, SafeAllocator* allocator);
 extern "C" int func_ov003_0216af14(Struct_ov003_0217ef58* arg0);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -56,56 +56,56 @@ extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 extern "C" void func_ov003_0217f1b8(unsigned char* arg0);
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov003_0217ef58
-extern "C" ARM void func_ov003_0217ef58(Struct_ov003_0217ef58_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: UpdateInnReceptionTask_ov003_0217ef58
+extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_2* task) {
+    GameState* gameState = GameState::GetInstance();
 
-    if (arg0->unknown_10_ == 0) {
-        SaveMainBGControl_02074af4(arg0->unknown_2a_);
+    if (task->state_10_ == 0) {
+        SaveMainBGControl_02074af4(task->bgControlSave_2a_);
         SetFlags04(GetGameResources(), 0xc0);
         ReleaseFileTablesForSpace_020a0cc4(0x1e800);
-        void* var1 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xb000);
-        if (var1 == 0) {
+        void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xb000);
+        if (block == 0) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        VectorizedMemset(var1, 0, 0xb000);
-        arg0->unknown_14_.CreateTypeA(var1, 0xb000);
-        arg0->unknown_14_.Reset();
-        arg0->unknown_c_ = (Struct_ov003_0217ef58*)arg0->unknown_14_.Allocate(Enum_ov003_0217ef58_5140);
-        if (arg0->unknown_c_ == 0) {
+        VectorizedMemset(block, 0, 0xb000);
+        task->allocator_14_.CreateTypeA(block, 0xb000);
+        task->allocator_14_.Reset();
+        task->pReception_c_ = (Struct_ov003_0217ef58*)task->allocator_14_.Allocate(Enum_ov003_0217ef58_5140);
+        if (task->pReception_c_ == 0) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
         func_020a1df8(3);
-        func_ov003_0216d63c(arg0->unknown_c_);
-        func_ov003_0216ae0c(arg0->unknown_c_, &arg0->unknown_14_);
-        arg0->unknown_c_->unknown_a_ = arg0->unknown_8_;
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var0->GetUnknownGameObject(), 1);
-        DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)var0));
-        arg0->unknown_10_ = 1;
-    } else if (arg0->unknown_10_ == 1) {
-        if (func_ov003_0216af14(arg0->unknown_c_) == 0) {
-            arg0->unknown_10_ = 2;
+        func_ov003_0216d63c(task->pReception_c_);
+        AllocateInnReceptionBuffers_ov003_0216ae0c(task->pReception_c_, &task->allocator_14_);
+        task->pReception_c_->entryMode_a_ = task->entryMode_8_;
+        DisablePlayerControl_020397cc((Struct_02018300_3*)gameState->GetUnknownGameObject(), 1);
+        DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)gameState));
+        task->state_10_ = 1;
+    } else if (task->state_10_ == 1) {
+        if (func_ov003_0216af14(task->pReception_c_) == 0) {
+            task->state_10_ = 2;
         }
         IsLocalWirelessHostDisconnected_ov017_021959b4();
-        if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0 && arg0->unknown_c_->unknown_4_ != 5) {
-            func_ov003_0217f194(arg0);
-            arg0->unknown_10_ = 3;
+        if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0 && task->pReception_c_->state_4_ != 5) {
+            func_ov003_0217f194(task);
+            task->state_10_ = 3;
         }
-    } else if (arg0->unknown_10_ == 2) {
-        func_ov003_0217f118(arg0);
-        EnablePlayerControl_020397c0(var0->GetUnknownGameObject());
-        int var2 = GetFollowCamera_020100f8((char*)var0);
-        EnableCameraTurning_020a27ac((void*)var2);
-        ClearCameraFlags_020a28b0((unsigned char*)var2, 2);
+    } else if (task->state_10_ == 2) {
+        func_ov003_0217f118(task);
+        EnablePlayerControl_020397c0(gameState->GetUnknownGameObject());
+        int camera = GetFollowCamera_020100f8((char*)gameState);
+        EnableCameraTurning_020a27ac((void*)camera);
+        ClearCameraFlags_020a28b0((unsigned char*)camera, 2);
         ClearFlags04(GetGameResources(), 0xc0);
-        arg0->unknown_10_ = -1;
-    } else if (arg0->unknown_10_ == 3) {
-        if (func_ov003_0216af14(arg0->unknown_c_) == 0) {
-            func_ov003_0217f1b8((unsigned char*)arg0);
+        task->state_10_ = -1;
+    } else if (task->state_10_ == 3) {
+        if (func_ov003_0216af14(task->pReception_c_) == 0) {
+            func_ov003_0217f1b8((unsigned char*)task);
         }
     }
 }

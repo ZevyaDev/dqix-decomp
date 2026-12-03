@@ -27,39 +27,39 @@ struct SpriteAnimationList_02043368;
 
 struct Struct_ov003_0216ae0c {
     char unknown_0_[Enum_ov003_0216ae0c_4708];
-    void* unknown_1264_;
-    void* unknown_1268_;
+    void* pMetatiles_1264_;
+    void* pSpriteList_1268_;
     char unknown_126c_[Enum_ov003_0216ae0c_4800 - Enum_ov003_0216ae0c_4716];
-    void* unknown_12c0_;
-    void* unknown_12c4_;
-    void* unknown_12c8_;
+    void* pWindowManager_12c0_;
+    void* pBGLayers_12c4_;
+    void* pTextWindows_12c8_;
     char unknown_12cc_[Enum_ov003_0216ae0c_4816 - Enum_ov003_0216ae0c_4812];
-    SafeAllocator* unknown_12d0_;
+    SafeAllocator* pAllocator_12d0_;
 };
 
-// USA: func_ov003_0216ae0c
-extern "C" ARM void func_ov003_0216ae0c(void* arg0, SafeAllocator* arg1) {
-    if (arg1 == 0) return;
-    struct Struct_ov003_0216ae0c* var0 = (struct Struct_ov003_0216ae0c*)arg0;
+// USA: AllocateInnReceptionBuffers_ov003_0216ae0c
+extern "C" ARM void AllocateInnReceptionBuffers_ov003_0216ae0c(void* receptionAddress, SafeAllocator* allocator) {
+    if (allocator == 0) return;
+    struct Struct_ov003_0216ae0c* reception = (struct Struct_ov003_0216ae0c*)receptionAddress;
 
-    var0->unknown_12d0_ = arg1;
-    var0->unknown_12c0_ = var0->unknown_12d0_->Allocate(0xbc);
-    var0->unknown_12c4_ = var0->unknown_12d0_->Allocate(0x40);
-    var0->unknown_12c8_ = var0->unknown_12d0_->Allocate(0xe0);
-    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4*)var0->unknown_12c0_);
+    reception->pAllocator_12d0_ = allocator;
+    reception->pWindowManager_12c0_ = reception->pAllocator_12d0_->Allocate(0xbc);
+    reception->pBGLayers_12c4_ = reception->pAllocator_12d0_->Allocate(0x40);
+    reception->pTextWindows_12c8_ = reception->pAllocator_12d0_->Allocate(0xe0);
+    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4*)reception->pWindowManager_12c0_);
 
-    for (int var1 = 0; var1 < 2; var1++) {
-        ((BGLayer*)((struct BGLayer_02020cb8*)((char*)var0->unknown_12c4_ + var1 * 0x20)))->Reset();
+    for (int i = 0; i < 2; i++) {
+        ((BGLayer*)((struct BGLayer_02020cb8*)((char*)reception->pBGLayers_12c4_ + i * 0x20)))->Reset();
     }
-    for (int var2 = 0; var2 < 1; var2++) {
-        InitTextWindow_0204c684((char*)var0->unknown_12c8_ + var2 * 0xe0);
+    for (int i = 0; i < 1; i++) {
+        InitTextWindow_0204c684((char*)reception->pTextWindows_12c8_ + i * 0xe0);
     }
 
-    var0->unknown_1264_ = var0->unknown_12d0_->Allocate(0x258);
-    var0->unknown_1268_ = var0->unknown_12d0_->Allocate(8);
+    reception->pMetatiles_1264_ = reception->pAllocator_12d0_->Allocate(0x258);
+    reception->pSpriteList_1268_ = reception->pAllocator_12d0_->Allocate(8);
 
-    for (int var3 = 0; var3 < 0xf; var3++) {
-        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)var0->unknown_1264_ + var3 * 0x28)))->Reset();
+    for (int i = 0; i < 0xf; i++) {
+        ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)reception->pMetatiles_1264_ + i * 0x28)))->Reset();
     }
-    ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)var0->unknown_1268_))->Reset();
+    ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)reception->pSpriteList_1268_))->Reset();
 }

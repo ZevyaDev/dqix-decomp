@@ -46,7 +46,7 @@ extern "C" int func_ov003_0215c924(void* arg0, int arg1);
 extern "C" void func_ov003_0215c800(void* arg0);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void func_ov003_0216d818(char* arg0);
-extern "C" void func_ov003_0216d84c(void* arg0);
+extern "C" void UpdateInnReceptionFontLoad_ov003_0216d84c(void* reception);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, unsigned int ticks);
 
 // USA: func_ov003_0216af14
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
         return 0;
     }
     if (arg0->unknown_13ea_ != 0) {
-        func_ov003_0216d84c(arg0);
+        UpdateInnReceptionFontLoad_ov003_0216d84c(arg0);
         if (arg0->unknown_13ec_ & 1) return 1;
     }
     unsigned int var2 = var0->GetTickCount();
