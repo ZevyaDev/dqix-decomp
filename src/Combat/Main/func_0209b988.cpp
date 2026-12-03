@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-struct Struct_0209ad40 { unsigned int unknown_0_; unsigned short unknown_4_; };
-struct Struct_0209b988 { unsigned int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_0209ad40 { unsigned int monsterIdCountsAndKindWeights_0_; unsigned short eventBattleIdAndChance_4_; };
+struct Struct_0209b988 { unsigned int monsterIdCountsAndKindWeights_0_; unsigned short eventBattleIdAndChance_4_; unsigned short unknown_6_; };
 struct Struct_0209ad40_2 { unsigned int unknown_0_; struct Struct_0209b988 unknown_4_[9]; };
 
-// USA: func_0209b988
-extern "C" ARM void func_0209b988(struct Struct_0209ad40_2 *arg0, int arg1, int arg2, struct Struct_0209ad40 *arg3) {
-    arg0[arg1].unknown_4_[arg2].unknown_0_ = arg3->unknown_0_;
-    arg0[arg1].unknown_4_[arg2].unknown_4_ = arg3->unknown_4_;
+// USA: SetBattleEncounterFieldMonster_0209b988
+extern "C" ARM void SetBattleEncounterFieldMonster_0209b988(struct Struct_0209ad40_2 *groups, int groupIndex, int entryIndex, struct Struct_0209ad40 *entry) {
+    groups[groupIndex].unknown_4_[entryIndex].monsterIdCountsAndKindWeights_0_ = entry->monsterIdCountsAndKindWeights_0_;
+    groups[groupIndex].unknown_4_[entryIndex].eventBattleIdAndChance_4_ = entry->eventBattleIdAndChance_4_;
 }

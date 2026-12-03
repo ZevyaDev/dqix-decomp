@@ -158,7 +158,7 @@ extern "C" unsigned short GetBattleZoneId_0204bd7c(GroundAttributes_0204bd7c* gr
 extern "C" Struct_02099a68* func_02011584(void* gameState);
 extern "C" int func_02099a68(Struct_02099a68* arg0, unsigned short arg1);
 extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
-extern "C" void func_0209afd4(Struct_0209afd4_5* arg0, short arg1, short arg2, short arg3, Struct_ov017_021b7284_2* arg4, Struct_ov017_021b7284_6* arg5);
+extern "C" void PickBattleEncounterMonsters_0209afd4(Struct_0209afd4_5* battleEncounterGroups, short monsterId, short groupId, short monsterGroupId, Struct_ov017_021b7284_2* pickedMonsters, Struct_ov017_021b7284_6* activeZone);
 extern "C" void func_ov000_0215d414(Struct_01ff91ac_22* arg0, Struct_ov017_021b7284_3* arg1);
 extern "C" void func_ov000_02160140(void* arg0);
 extern "C" void func_ov017_02195540(unsigned char* arg0);
@@ -275,7 +275,7 @@ extern "C" ARM void func_ov017_021b7284(Struct_ov017_021b7284_9* arg0) {
             }
             func_ov017_021b8b34(&var9);
             func_ov017_021b8b34(&var9);
-            func_0209afd4((Struct_0209afd4_5*)var24->unknown_124_, (short)var26, (short)var30, (short)var22->unknown_168_, &var9, var24);
+            PickBattleEncounterMonsters_0209afd4((Struct_0209afd4_5*)var24->unknown_124_, (short)var26, (short)var30, (short)var22->unknown_168_, &var9, var24);
             for (int var31 = 0; var31 < 3; var31++) {
                 var11.unknown_0_[var31] = var9.unknown_0_[var31];
                 var11.unknown_8_[var31] = var9.unknown_6_[var31];
