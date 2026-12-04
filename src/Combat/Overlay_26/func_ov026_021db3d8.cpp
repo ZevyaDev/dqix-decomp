@@ -15,7 +15,7 @@ struct TextureVRAMArea_0203d028 {
 
 struct Struct_ov000_02161e30 {
     char unknown_0_[0x8e49];
-    unsigned char unknown_8e49_;
+    unsigned char surpriseSide_8e49_;
 };
 
 struct Struct_ov023_021f4c04 {
@@ -92,7 +92,7 @@ extern char data_ov026_021dedf0[];
 
 // USA: func_ov026_021db3d8
 extern "C" ARM void func_ov026_021db3d8(BattleScene_ov000_02160da0* arg0) {
-    if (arg0->pBattle_29c_->unknown_8e49_ == 2) {
+    if (arg0->pBattle_29c_->surpriseSide_8e49_ == 2) {
         BackgroundLoader* var0 = BackgroundLoader::GetInstance();
         void* var1 = GetEffectManager_02057924();
 

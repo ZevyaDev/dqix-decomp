@@ -45,7 +45,7 @@ struct Struct_ov000_0215d63c_2 {
 #if defined(jpn)
 struct BattleScene_ov000_02160da0 {
     char unknown_0_[0x30]; SafeAllocator unknown_30_;
-    char unknown_44_[0xe28 - 0x30 - sizeof(SafeAllocator)]; int unknown_eac_;
+    char unknown_44_[0xe28 - 0x30 - sizeof(SafeAllocator)]; int step_eac_;
     char unknown_e2c_[0x371c - 0xe2c]; char unknown_3760_[0x5778 - 0x371c];
     Struct_ov023_021f03a0_2* unknown_5588_;
     char unknown_577c_[0x5960 - 0x577c]; Struct_ov023_021f0a5c_3 unknown_5770_[4];
@@ -54,7 +54,7 @@ struct BattleScene_ov000_02160da0 {
 #else
 struct BattleScene_ov000_02160da0 {
     char unknown_0_[0x30]; SafeAllocator unknown_30_;
-    char unknown_44_[0xeac - 0x30 - sizeof(SafeAllocator)]; int unknown_eac_;
+    char unknown_44_[0xeac - 0x30 - sizeof(SafeAllocator)]; int step_eac_;
     char unknown_eb0_[0x3760 - 0xeb0]; char unknown_3760_[0x5588 - 0x3760];
     Struct_ov023_021f03a0_2* unknown_5588_;
     char unknown_558c_[0x5770 - 0x558c]; Struct_ov023_021f0a5c_3 unknown_5770_[4];
@@ -156,12 +156,12 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             return 0xb;
         }
         Struct_ov023_021f03a0* var11 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
-        if (!var11) return arg0->unknown_eac_;
+        if (!var11) return arg0->step_eac_;
         sprintf(var2, FindStringInList_02072a68(&arg0->unknown_5904_, 0), var11->unknown_1_);
         var6->unknown_4_ = var8->QueueLoadFile(var2, 0);
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 1) {
-        if (!var8->GetTaskStatus(var6->unknown_4_)) return arg0->unknown_eac_;
+        if (!var8->GetTaskStatus(var6->unknown_4_)) return arg0->step_eac_;
         unsigned int var12;
         void* var13;
         int var14 = var6->unknown_18_;
@@ -208,14 +208,14 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
                 }
             }
         }
-        if (var20) return arg0->unknown_eac_;
+        if (var20) return arg0->step_eac_;
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 2) {
         if (arg0->unknown_5588_) {
             CloseAndRedrawTextWindows_ov023_021d8b6c(arg0->unknown_5588_);
             func_ov023_021d8af8(arg0->unknown_5588_);
             arg0->unknown_5588_ = 0;
-            return arg0->unknown_eac_;
+            return arg0->step_eac_;
         }
         arg0->unknown_30_.Reset();
         if (!var10) {
@@ -333,13 +333,13 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
         }
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 7) {
-        if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4)) return arg0->unknown_eac_;
+        if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4)) return arg0->step_eac_;
         if (IsMessageDismissed_ov023_021f4fc8()) {
             signed char var44 = var6->unknown_e5_;
             ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var6);
             if (var44 >= 0) return var44;
         }
-        return arg0->unknown_eac_;
+        return arg0->step_eac_;
     }
-    return arg0->unknown_eac_;
+    return arg0->step_eac_;
 }

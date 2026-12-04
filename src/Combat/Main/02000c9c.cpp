@@ -91,8 +91,8 @@ extern "C" void func_ov021_0218b5a0(void* arg0);
 extern "C" void func_ov021_0218b5fc(void* arg0);
 struct Struct_02000c9c_10;
 extern "C" void func_ov021_0218b5c4(Struct_02000c9c_10*);
-extern "C" void func_ov015_02193294(void* arg0);
-extern "C" void func_ov015_021934f8(void* arg0);
+extern "C" void InitCharaViewer_ov015_02193294(void* scene);
+extern "C" void RunCharaViewer_ov015_021934f8(void* scene);
 extern "C" void func_ov015_021933bc(void* arg0);
 
 extern "C" int func_020d6bac(void (*arg0)());
@@ -182,9 +182,9 @@ extern "C" void func_020d8614();
     do { \
         LoadOverlay_020a1940(&OVERLAY_15_ID); \
         void* scene = func_02012db0(&gMainHeap_02114e20, 0x358); \
-        func_ov015_02193294(scene); \
+        InitCharaViewer_ov015_02193294(scene); \
         func_02012de4(&gMainHeap_02114e20); \
-        func_ov015_021934f8(scene); \
+        RunCharaViewer_ov015_021934f8(scene); \
         func_ov015_021933bc(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, 0x358); \
         UnloadOverlay_020a1bb4(&OVERLAY_15_ID); \

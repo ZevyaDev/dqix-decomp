@@ -84,7 +84,7 @@ extern "C" void func_ov015_021900dc(Struct_ov015_021900dc* arg0);
 extern "C" void func_ov015_0218f0c4(Struct_ov015_0218c03c_2* arg0);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" Struct_ov015_0218c03c_2* func_ov015_021919e4(Struct_ov015_02190acc* arg0, Struct_ov015_0218b828_3* arg1);
-extern "C" void func_ov015_02192544(Struct_ov015_02190acc* arg0);
+extern "C" void ResetCharaViewerCamera_ov015_02192544(Struct_ov015_02190acc* arg0);
 extern "C" void func_ov015_02190090(Struct_ov015_0218c03c_2* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -186,7 +186,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
         {
             arg0->unknown_268_[arg0->unknown_1a4_] = func_ov015_02191284(&arg0->unknown_2c4_);
             if (arg0->unknown_1a4_ == 8)
-                func_ov015_02192544(arg0);
+                ResetCharaViewerCamera_ov015_02192544(arg0);
             int var6 = func_ov015_021931cc((Struct_ov015_02190d7c_2*)arg0);
             if (var6 >= 0)
             {

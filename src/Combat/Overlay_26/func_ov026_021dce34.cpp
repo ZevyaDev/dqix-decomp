@@ -29,7 +29,7 @@ struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x2];
     unsigned short unknown_2_;
     char unknown_4_[0x4];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     char unknown_a_[0x2];
     int unknown_c_;
     char unknown_10_[0x1a];
@@ -41,7 +41,7 @@ struct Struct_ov000_0217e870_2 {
 struct Struct_ov026_021d8ba0_6 {
     char unknown_0_[0x10];
     unsigned char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[0xb];
     unsigned char unknown_24_0_ : 1;
     unsigned char unknown_24_1_ : 7;
@@ -104,7 +104,7 @@ extern "C" int func_ov000_02160fd4(void*, int);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void*, int);
 extern "C" void AddPartyMemberToBattle_020a35cc(unsigned char*, unsigned char);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
-extern "C" Struct_ov026_021d8ba0_6* func_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
+extern "C" Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void func_0208936c(char*, char*, char*);
 extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
@@ -167,7 +167,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
     while (var6 >= 0) {
         AddPartyMemberToBattle_020a35cc((unsigned char*)arg3, var6);
         func_ov000_02174738(arg4, var6);
-        Struct_ov026_021d8ba0_6* var7 = func_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
+        Struct_ov026_021d8ba0_6* var7 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
         if (var7) {
             GameObject* var8 = var3->GetPartyMemberByIndex(var6);
             if (var8) {
@@ -175,9 +175,9 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             }
         }
         if (arg0 >= 0) {
-            Struct_ov026_021d8ba0_6* var9 = func_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
+            Struct_ov026_021d8ba0_6* var9 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
             if (var9) {
-                var9->unknown_10_[var9->unknown_18_] = 100;
+                var9->unknown_10_[var9->windowStackTop_18_] = 100;
                 var9->unknown_24_0_ = 0;
             }
         }
@@ -251,7 +251,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
                     var13 |= 1 << var15;
                 }
             }
-            var0.unknown_0_ = arg3->unknown_8_;
+            var0.unknown_0_ = arg3->fieldMonsterId_8_;
             var0.unknown_b_ = var13;
             var0.unknown_a_ = var12;
             var0.unknown_4_ = arg0;
@@ -282,10 +282,10 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             func_ov000_02181694(arg4, 0);
         } else {
             for (int var19 = 1; var19 < 4; var19++) {
-                Struct_ov026_021d8ba0_6* var20 = func_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var19);
+                Struct_ov026_021d8ba0_6* var20 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var19);
                 if (var20 != 0) {
                     func_ov000_0217f5d0(var20);
-                    var20->unknown_10_[var20->unknown_18_] = 100;
+                    var20->unknown_10_[var20->windowStackTop_18_] = 100;
                 }
             }
         }

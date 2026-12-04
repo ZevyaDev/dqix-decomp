@@ -41,7 +41,7 @@ struct Struct_ov026_021de802 {
 struct Struct_ov026_021d8ba0_6 {
     char unknown_0_[0x10];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[0x3];
     signed char unknown_1c_;
     signed char unknown_1d_;
@@ -71,14 +71,14 @@ struct BattleScene_ov000_02160da0 {
     Struct_ov000_02161e30* pBattle_29c_;
     char unknown_2a0_[0xc08];
     int unknown_ea8_;
-    int unknown_eac_;
+    int step_eac_;
     #if defined(jpn)
     char unknown_e2c_[0x28f0];
 #else
     char unknown_eb0_[0x28b0];
 #endif
     char unknown_3760_[0x17c];
-    int unknown_38dc_;
+    int selectedMemberIndex_38dc_;
     #if defined(jpn)
     char unknown_389c_[0x1f54];
 #else
@@ -99,7 +99,7 @@ GameState* _ZN9GameState11GetInstanceEv();
 Struct_ov000_0215ab88* _ZN9GameState21GetPartyMemberByIndexEi(GameState* arg0, int arg1);
 unsigned char* func_02053c6c(unsigned char* gameObject);
 char* GetPartyMemberColorPalettes_020a6084();
-Struct_ov026_021d8ba0_6* func_ov026_021dae60(Struct_ov026_021d8ba0_4* arg0, int arg1);
+Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4* battleUI, int memberIndex);
 int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 int GetEnemyTargetGroupIndex_ov000_021761c8(char* battleUI, int enemyTargetSlot);
 int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
@@ -156,7 +156,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
     int var13;
     int var14;
 
-    if (arg0->unknown_ea8_ != 7 || arg0->unknown_eac_ != 4) {
+    if (arg0->unknown_ea8_ != 7 || arg0->step_eac_ != 4) {
         return;
     }
     if (func_ov000_0217fd60(arg0->unknown_3760_, -1) == 0) {
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
 
     for (var12 = 0; var12 < var10; var12++) {
         int var17 = var4.unknown_0_[var12];
-        Struct_ov026_021d8ba0_6* var18 = func_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg0->unknown_3760_, var17);
+        Struct_ov026_021d8ba0_6* var18 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg0->unknown_3760_, var17);
         int var19;
         int var20;
         int var21;
@@ -200,7 +200,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
             var19 = var18->unknown_2e_ <= 3;
         }
         if (var19) continue;
-        if (var18->unknown_10_[var18->unknown_18_] != 0xe && var18->unknown_10_[var18->unknown_18_] != 0x64) continue;
+        if (var18->unknown_10_[var18->windowStackTop_18_] != 0xe && var18->unknown_10_[var18->windowStackTop_18_] != 0x64) continue;
         var21 = var18->unknown_1d_;
         if (var21 < 0) continue;
         var20 = GetEnemyTargetGroupIndex_ov000_021761c8(arg0->unknown_3760_, var21);
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
         switch (func_ov000_02171ffc(var18)) {
         case 3:
             var5[var12] = var11;
-            if (var17 != arg0->unknown_38dc_) {
+            if (var17 != arg0->selectedMemberIndex_38dc_) {
                 int var22;
                 for (var22 = 0; var22 < var11; var22++) {
                     int var23 = var0.unknown_0_[var22] - 0xc0;
@@ -222,7 +222,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
             Struct_ov026_021de802 var24;
             var24 = data_ov026_021de812;
             var5[var12] = CollectEnemyGroupCombatantIndices_ov000_02153e78(var7, var24.unknown_0_, 8, var20, 1);
-            if (var17 != arg0->unknown_38dc_) {
+            if (var17 != arg0->selectedMemberIndex_38dc_) {
                 int var25;
                 for (var25 = 0; var25 < var5[var12]; var25++) {
                     int var26 = var24.unknown_0_[var25] - 0xc0;
@@ -236,7 +236,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
         case 2:
             if (IN_RANGE(var21)) continue;
             var5[var12] = 1;
-            if (var17 != arg0->unknown_38dc_) {
+            if (var17 != arg0->selectedMemberIndex_38dc_) {
                 int var27 = var21 - 0xc0;
                 if (var27 >= 0 && var27 < 8) {
                     var1[var27]++;
@@ -266,7 +266,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
         unsigned char var29;
         int var30 = var4.unknown_0_[var14];
         var29 = 0;
-        Struct_ov026_021d8ba0_6* var31 = func_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg0->unknown_3760_, var30);
+        Struct_ov026_021d8ba0_6* var31 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg0->unknown_3760_, var30);
         int var32;
         int var33;
         int var34;
@@ -281,7 +281,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
             var32 = var31->unknown_2e_ <= 3;
         }
         if (var32) continue;
-        if (var31->unknown_10_[var31->unknown_18_] != 0xe && var31->unknown_10_[var31->unknown_18_] != 0x64) continue;
+        if (var31->unknown_10_[var31->windowStackTop_18_] != 0xe && var31->unknown_10_[var31->windowStackTop_18_] != 0x64) continue;
         var33 = var31->unknown_1d_;
         if (var33 < 0) continue;
         var34 = GetEnemyTargetGroupIndex_ov000_021761c8(arg0->unknown_3760_, var33);
@@ -313,7 +313,7 @@ extern "C" ARM void func_ov026_021dddcc(BattleScene_ov000_02160da0* arg0) {
             var40 = var39->unknown_4_ - 0xc0;
             if (var40 < 0) continue;
             if (var40 >= 8) continue;
-            if (var30 == arg0->unknown_38dc_) {
+            if (var30 == arg0->selectedMemberIndex_38dc_) {
                 Struct_ov026_021dddcc var41;
                 Struct_ov026_021dddcc var42;
                 Struct_ov026_021dddcc var43;

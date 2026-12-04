@@ -16,7 +16,7 @@ struct SoundEffectManager_02108760;
 
 struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov026_021d8ba0_4 {
@@ -36,11 +36,11 @@ struct BattleScene_ov000_02160da0 {
     Struct_ov000_02161e30* pBattle_29c_;
     Struct_ov000_0217e870_2* unknown_2a0_;
     char unknown_2a4_[0xc08];
-    int unknown_eac_;
+    int step_eac_;
     char unknown_eb0_[Enum_ov026_021db090_10416];
     Struct_ov026_021d8ba0_4 unknown_3760_;
     char unknown_3818_[Enum_ov026_021db090_8504];
-    unsigned char unknown_5950_;
+    unsigned char fleeResult_5950_;
 };
 
 struct Struct_ov026_021db090 {
@@ -102,7 +102,7 @@ extern "C" void func_ov017_021c9ad4(unsigned short);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
-extern "C" Struct_ov026_021db090_4* func_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
+extern "C" Struct_ov026_021db090_4* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 
 extern "C" {
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
     GameState* var0 = GameState::GetInstance();
     Struct_ov000_0217964c_3* var1 = GetMessageWindow_020421a0();
 
-    if (arg0->unknown_eac_ == 0) {
+    if (arg0->step_eac_ == 0) {
 #if defined(jpn)
         char var2[0x80];
         char var5[0x40];
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
         InitMemberNoun_020e4c74(&var4, var0->GetPartyMemberByIndex(var8.unknown_0_[0]));
 #endif
 
-        if (arg0->unknown_5950_ == 2) {
+        if (arg0->fleeResult_5950_ == 2) {
 #if defined(jpn)
             sprintf(var2, data_ov026_021df3ff, var5);
 #else
@@ -226,10 +226,10 @@ extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
             }
             GameResources* var20 = GetGameResources();
             GetZone3D_02012fe4();
-            unsigned short var21 = arg0->unknown_2a0_->unknown_8_;
+            unsigned short var21 = arg0->unknown_2a0_->fieldMonsterId_8_;
             func_ov017_021c9ad4(var21);
             DespawnFieldMonster_ov017_021a23b0(var20, var21);
-        } else if (arg0->unknown_5950_ == 4) {
+        } else if (arg0->fleeResult_5950_ == 4) {
 #if defined(jpn)
             sprintf(var2, data_ov026_021df423, var5);
 #else
@@ -261,17 +261,17 @@ extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
         var1->unknown_195b_ |= 2;
         var1->unknown_998_ = 1;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 9, 0);
-        arg0->unknown_eac_++;
+        arg0->step_eac_++;
     } else if (var1->unknown_9a0_ == 0) {
-        arg0->unknown_eac_++;
-        if (arg0->unknown_eac_ >= 0x1e) {
+        arg0->step_eac_++;
+        if (arg0->step_eac_ >= 0x1e) {
             ResetMessageWindow_02043204((char*)var1);
             CloseMessageWindow_02043124(var1);
-            if (arg0->unknown_5950_ == 2) {
+            if (arg0->fleeResult_5950_ == 2) {
                 SetBattleSceneState_ov000_02160d80(arg0, 4);
             } else {
                 for (int var22 = 0; var22 < 4; var22++) {
-                    Struct_ov026_021db090_4* var23 = func_ov026_021dae60(&arg0->unknown_3760_, var22);
+                    Struct_ov026_021db090_4* var23 = FindPartyMemberPanel_ov026_021dae60(&arg0->unknown_3760_, var22);
                     if (var23 != NULL && var23->unknown_1c_ == 6) {
                         var23->unknown_10_[var23->unknown_18_] = 0x66;
                     }

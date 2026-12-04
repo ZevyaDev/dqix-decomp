@@ -85,7 +85,7 @@ func_ov015_02191ea4 kind:function(arm,size=0x60) addr:0x021929e8
 func_ov015_02192a48 kind:function(arm,size=0x178) addr:0x02192a48
 func_ov015_02192064 kind:function(arm,size=0xf4) addr:0x02192bc0
 func_ov015_02192158 kind:function(arm,size=0x3ec) addr:0x02192cb4
-func_ov015_02192544 kind:function(arm,size=0x64) addr:0x021930a0
+ResetCharaViewerCamera_ov015_02192544 kind:function(arm,size=0x64) addr:0x021930a0
 func_ov015_021925a8 kind:function(arm,size=0x58) addr:0x02193104
 func_ov015_02192600 kind:function(arm,size=0x100) addr:0x0219315c
 func_ov015_02192700 kind:function(arm,size=0xa40) addr:0x0219325c
@@ -97,10 +97,10 @@ func_ov015_021931cc kind:function(arm,size=0x2c) addr:0x02193d2c
 func_ov015_021931f8 kind:function(arm,size=0x34) addr:0x02193d58
 func_ov015_0219322c kind:function(arm,size=0x34) addr:0x02193d8c
 func_ov015_02193260 kind:function(arm,size=0x34) addr:0x02193dc0
-func_ov015_02193294 kind:function(arm,size=0x118) addr:0x02193df4
+InitCharaViewer_ov015_02193294 kind:function(arm,size=0x118) addr:0x02193df4
 func_ov015_021933ac kind:function(arm,size=0x10) addr:0x02193f0c
 func_ov015_021933bc kind:function(arm,size=0x13c) addr:0x02193f1c
-func_ov015_021934f8 kind:function(arm,size=0x7a4) addr:0x02194058
+RunCharaViewer_ov015_021934f8 kind:function(arm,size=0x7a4) addr:0x02194058
 data_ov015_02193cd4 kind:data(any) addr:0x02194804
 data_ov015_0219480c kind:data(any) addr:0x0219480c
 data_ov015_02193ce5 kind:data(any) addr:0x02194815

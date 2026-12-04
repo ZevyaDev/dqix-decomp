@@ -76,7 +76,7 @@ extern const Struct_ov026_021de6e8 data_ov026_021de6e8;
 extern const char data_ov026_021dee8f[];
 struct Struct_ov026_021d8ba0_3 {
     char unknown_0_[8][3];
-    int unknown_18_;
+    int loadTaskId_18_;
     const char* unknown_1c_[8];
 };
 #if defined(jpn)
