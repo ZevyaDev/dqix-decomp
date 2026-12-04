@@ -25,7 +25,7 @@ extern "C" void func_ov017_021c37a4(void);
 struct GameResources;
 void SetBrightness(GameResources*, int, int);
 struct Struct_02011544;
-extern "C" void func_02011544(struct Struct_02011544* arg0);
+extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 
 // USA: func_0202b1f4
 extern "C" ARM int func_0202b1f4(int* arg0) {
@@ -43,7 +43,7 @@ extern "C" ARM int func_0202b1f4(int* arg0) {
     func_ov017_021c37a4();
     SetBrightness((GameResources*)var1, -16, 10);
     *(unsigned char*)((char*)var0 + Enum_0202b1f4_23752) = 4;
-    func_02011544((struct Struct_02011544*)var0);
+    RequestErrorScreen_02011544((struct Struct_02011544*)var0);
     *arg0 = 3;
     return 3;
 }

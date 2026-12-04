@@ -110,7 +110,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             func_02044074(&var4.unknown_0_);
             func_02044074(&var5.unknown_0_);
 
-            if (messageWindow->unknown_998_ != 0 && messageWindow->unknown_19b1_ != 0) {
+            if (messageWindow->isOpen_998_ != 0 && messageWindow->unknown_19b1_ != 0) {
                 goto prepareBounds;
             }
             if ((*(unsigned char*)(window + Enum_020439b0_6603)) != 0) {
@@ -144,7 +144,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                     var8->unknown_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2324));
                 }
 
-                if (messageWindow->unknown_9a0_ == 6) {
+                if (messageWindow->messageState_9a0_ == 6) {
                     if ((*(unsigned char*)(window + Enum_020439b0_6586)) != 0 && (*(unsigned char*)(window + Enum_020439b0_707)) != 0) {
                         SetRect_0204408c(&var5.unknown1_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).x_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).y_2_,
                             (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).width_4_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).height_6_);
@@ -181,10 +181,10 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             messageWindow->unknown_94c_[0] = offsetX;
             messageWindow->unknown_94c_[1] = offsetY;
 
-            if (messageWindow->unknown_9a0_ != 1 && messageWindow->unknown_9a0_ != 0) {
+            if (messageWindow->messageState_9a0_ != 1 && messageWindow->messageState_9a0_ != 0) {
                 memset(TILE_MAP_BUFFER, 0, 0x800);
 
-                if (messageWindow->unknown_998_ != 0 && messageWindow->unknown_19b1_ != 0) {
+                if (messageWindow->isOpen_998_ != 0 && messageWindow->unknown_19b1_ != 0) {
                     goto stageBounds;
                 }
                 if ((*(unsigned char*)(window + Enum_020439b0_6603)) != 0) {
@@ -202,7 +202,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                     StageMemoryToVRAM(VRAMSubregion_MainBG2Screen, TILE_MAP_BUFFER, 0, 0x800, 1, 0);
                 }
 
-                if (!((*(unsigned int*)(window + Enum_020439b0_116)) != messageWindow->unknown_78_ && messageWindow->unknown_998_ != 0)) {
+                if (!((*(unsigned int*)(window + Enum_020439b0_116)) != messageWindow->unknown_78_ && messageWindow->isOpen_998_ != 0)) {
                     Struct_020439b0_9* var26 = (Struct_020439b0_9*)TILE_MAP_BUFFER;
                     unsigned short i;
                     for (i = 0; i < 0x100; i++) {
@@ -220,7 +220,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
 
         FreeVRAMStagingMemory((const void*)(*(TextWindow_020439b0_6**)(window + Enum_020439b0_52))->pCharacterData_8_);
 
-        if (messageWindow->unknown_998_ == 0) {
+        if (messageWindow->isOpen_998_ == 0) {
             func_02043040((MessageWindow_02021b84*)window);
             CloseMessageWindow_02043124(window);
             func_020430b0((MessageWindow_02021b84*)window);
@@ -243,7 +243,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         }
     }
 
-    if (arg1 != 0 && messageWindow->unknown_998_ == 0) return;
+    if (arg1 != 0 && messageWindow->isOpen_998_ == 0) return;
     {
         void* textureArena = messageWindow->pTextureArena_1e28_;
         if (textureArena != 0) {

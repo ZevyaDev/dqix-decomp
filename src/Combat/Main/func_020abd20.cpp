@@ -23,7 +23,7 @@ extern "C" void StopFollowingTreasureMap_020116c8(void* gameState);
 extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
 
 struct Struct_02011544;
-extern "C" void func_02011544(struct Struct_02011544* arg0);
+extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 
 // USA: func_020abd20
 extern "C" ARM int func_020abd20() {
@@ -36,7 +36,7 @@ extern "C" ARM int func_020abd20() {
     var0->unknown_5cc8_ = 0;
     char var2[8];
     if (func_020aaf84(var2, 0, 0, 1) == 0) {
-        func_02011544((struct Struct_02011544*)var0);
+        RequestErrorScreen_02011544((struct Struct_02011544*)var0);
         return 0;
     }
     {

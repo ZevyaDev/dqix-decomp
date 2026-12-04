@@ -19,7 +19,7 @@ extern "C" ARM void func_ov013_02185774(void* arg0) {
         StartMessage_0204500c(var1, (const char*)((int)((StringList*)((Struct_0201099c_3*)(var0 + 0x5ac)))->GetString(1002)), 0);
     }
     var1->hasTextSound_19b2_ = 0;
-    var1->unknown_998_ = 1;
+    var1->isOpen_998_ = 1;
 #else
     unsigned char var3 = var0[0x63c];
     if (var3 == 4) {
@@ -30,6 +30,6 @@ extern "C" ARM void func_ov013_02185774(void* arg0) {
         StartMessage_0204500c(var1, (const char*)((int)((StringList*)((Struct_0201099c_3*)(var0 + 0x620)))->GetString(1002)), 0, 0xe3);
     }
     var1->hasTextSound_19b2_ = 0;
-    var1->unknown_998_ = 1;
+    var1->isOpen_998_ = 1;
 #endif
 }

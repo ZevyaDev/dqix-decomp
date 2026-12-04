@@ -197,9 +197,9 @@ extern "C" int func_020ac864(int arg0);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
 extern "C" int func_020abca8();
 struct Struct_02011544;
-extern "C" void func_02011544(Struct_02011544*);
+extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 struct Struct_02000c9c_9;
-extern "C" int func_02011570(Struct_02000c9c_9*);
+extern "C" int IsErrorScreenRequested_02011570(Struct_02000c9c_9*);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void func_0208ea10(void* arg0, int arg1);
 unsigned long long GetCurrentTimestamp();
@@ -649,11 +649,11 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                             isLoadSucceeded = 1;
                             if (isQuickSave != 0 && GetSaveHeaderStatus_020ab9c0(0) == 0 &&
                                 func_020abca8() == 0) {
-                                func_02011544((Struct_02011544*)gameState);
+                                RequestErrorScreen_02011544((Struct_02011544*)gameState);
                                 isLoadSucceeded = 0;
                             }
                         } else {
-                            func_02011544((Struct_02011544*)gameState);
+                            RequestErrorScreen_02011544((Struct_02011544*)gameState);
                         }
                     }
                     if (isLoadSucceeded == 0) {
@@ -888,7 +888,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             gameResources->isExitRequested_4324_ = 0;
             isExiting = 1;
         }
-        if (func_02011570((Struct_02000c9c_9*)gameState) != 0) {
+        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)gameState) != 0) {
             if (IsBrightnessTransitionActive((GameResources*)gameResources) == 0) {
                 isExiting = 1;
             }
@@ -993,7 +993,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         }
     }
 
-    if (func_02011570((Struct_02000c9c_9*)gameState) != 0) {
+    if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)gameState) != 0) {
         SetMainBrightness((GameResources*)gameResources, -16, 0);
         SetSubBrightness((GameResources*)gameResources, -16, 0);
     }

@@ -51,8 +51,8 @@ extern "C" char GetGameMode_0200fb9c(char* gameState);
 extern "C" void SetTitleState_02012010(void* gameState, int state);
 extern "C" int GetTitleState_0201201c(void* gameState);
 extern "C" void func_020ac910();
-extern "C" int func_02011570(Struct_02000c9c_9* arg0);
-extern "C" void func_0201155c(Struct_02000c9c_11* arg0);
+extern "C" int IsErrorScreenRequested_02011570(Struct_02000c9c_9* gameState);
+extern "C" void ClearErrorScreenRequest_0201155c(Struct_02000c9c_11* gameState);
 extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
 extern "C" void func_02012dbc(AllocatorUnion* arg0, void* arg1, int arg2);
 extern "C" void func_0208660c(char* arg0);
@@ -79,7 +79,7 @@ extern "C" void SetMainDisplayAndBGMode_020c391c(int displayMode, int bgMode, in
 extern "C" void WaitForVBlank_020c9820();
 
 extern "C" void func_ov019_0218b5a0(void* arg0);
-extern "C" void func_ov019_0218b5a8(void* arg0);
+extern "C" void RunErrorScreen_ov019_0218b5a8(void* gameResources);
 extern "C" void func_ov019_0218b5a4(void* arg0);
 extern "C" void func_ov020_0218b5a0(void* arg0);
 extern "C" void RunBootScene_ov020_0218b710(void* scene);
@@ -137,7 +137,7 @@ extern "C" void func_020d8614();
         void* scene = func_02012db0(&gMainHeap_02114e20, TITLE_SCENE_SIZE); \
         func_ov019_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
-        func_ov019_0218b5a8(scene); \
+        RunErrorScreen_ov019_0218b5a8(scene); \
         func_ov019_0218b5a4(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, TITLE_SCENE_SIZE); \
         UnloadOverlay_020a1bb4(&OVERLAY_19_ID); \
@@ -263,8 +263,8 @@ extern "C" ARM void main() {
     func_020ac910();
 
     for (;;) {
-        if (func_02011570((Struct_02000c9c_9*)var0)) {
-            func_0201155c((Struct_02000c9c_11*)var0);
+        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)var0)) {
+            ClearErrorScreenRequest_0201155c((Struct_02000c9c_11*)var0);
             RUNTITLE();
         }
         if (GetTitleState_0201201c(var0) != 5) {
@@ -414,8 +414,8 @@ extern "C" ARM void main() {
                 break;
             }
         }
-        if (func_02011570((Struct_02000c9c_9*)var0)) {
-            func_0201155c((Struct_02000c9c_11*)var0);
+        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)var0)) {
+            ClearErrorScreenRequest_0201155c((Struct_02000c9c_11*)var0);
             RUNTITLE();
         }
     }

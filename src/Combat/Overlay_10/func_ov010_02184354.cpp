@@ -272,34 +272,34 @@ extern "C" ARM int func_ov010_02184354(struct Struct_ov010_02184354_8* arg0) {
 #if defined(jpn)
         sprintf(var9, (const char*)var22, *(char**)((char*)var3 + 0x134));
         StartMessage_0204500c(var1, var9, 0);
-        var1->unknown_998_ = 1;
+        var1->isOpen_998_ = 1;
 #else
         struct Struct_ov010_02184354_6 var23;
         InitPartyMemberNoun_020e4bf4(&var23, var5->unknown_c_);
         ClearMessageParams_02046380(var1);
         *(void**)var1 = &var23;
         StartMessage_0204500c(var1, (const char*)var22, 0, 0xe3);
-        var1->unknown_998_ = 1;
+        var1->isOpen_998_ = 1;
 #endif
     } else if (var10 == 2) {
 #if defined(jpn)
-        if (var1->unknown_998_ != 0) return 0;
+        if (var1->isOpen_998_ != 0) return 0;
 #else
-        if (var1->unknown_998_ != 0) return 0;
+        if (var1->isOpen_998_ != 0) return 0;
 #endif
         if (GetMessageChoice_020457e0(var1) == 0) {
             void* var24 = FindStringInList_02072a68((struct StringList_02072a68_2*)&arg0->unknown_c_, 0);
 #if defined(jpn)
             sprintf(var9, (const char*)var24, *(char**)((char*)var3 + 0x134));
             StartMessage_0204500c(var1, var9, 0);
-            var1->unknown_998_ = 1;
+            var1->isOpen_998_ = 1;
 #else
             struct Struct_ov010_02184354_6 var25;
             InitPartyMemberNoun_020e4bf4(&var25, var5->unknown_c_);
             ClearMessageParams_02046380(var1);
             *(void**)var1 = &var25;
             StartMessage_0204500c(var1, (const char*)var24, 0, 0xe3);
-            var1->unknown_998_ = 1;
+            var1->isOpen_998_ = 1;
 #endif
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x64, 0);
             unsigned short* var26 = (unsigned short*)func_020120a0((char*)var2, GetProtagonistObjectIndex_020100a8(var2));
@@ -413,17 +413,17 @@ extern "C" ARM int func_ov010_02184354(struct Struct_ov010_02184354_8* arg0) {
         int var39 = 0;
         if (arg0->unknown_1_ != 0) {
 #if defined(jpn)
-            if (var38->GetGameObjectByIndex(arg0->unknown_8_) == NULL && var1->unknown_998_ == 0) {
+            if (var38->GetGameObjectByIndex(arg0->unknown_8_) == NULL && var1->isOpen_998_ == 0) {
 #else
-            if (var38->GetGameObjectByIndex(arg0->unknown_8_) == NULL && var1->unknown_998_ == 0) {
+            if (var38->GetGameObjectByIndex(arg0->unknown_8_) == NULL && var1->isOpen_998_ == 0) {
 #endif
                 var39 = 1;
             }
         } else {
 #if defined(jpn)
-            if (var1->unknown_998_ == 0) var39 = 1;
+            if (var1->isOpen_998_ == 0) var39 = 1;
 #else
-            if (var1->unknown_998_ == 0) var39 = 1;
+            if (var1->isOpen_998_ == 0) var39 = 1;
 #endif
         }
         if (var39 != 0) {

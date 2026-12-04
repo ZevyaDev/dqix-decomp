@@ -60,9 +60,9 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_85c_[4];
     int unknown_860_;
     int unknown_994_;
-    int unknown_998_;
+    int isOpen_998_;
     int textSoundType_99c_;
-    int unknown_9a0_;
+    int messageState_9a0_;
     int unknown_9a4_;
     unsigned char unknown_878_[8];
     int unknown_880_;
@@ -209,9 +209,9 @@ struct MessageWindow_02021b84 {
     unsigned char unknown_98c_[0x4];
     int unknown_990_;
     int unknown_994_;
-    int unknown_998_;
+    int isOpen_998_;
     int textSoundType_99c_;
-    int unknown_9a0_;
+    int messageState_9a0_;
     int unknown_9a4_;
     unsigned char unknown_9a8_[0x8];
     int unknown_9b0_;

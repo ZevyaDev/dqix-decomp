@@ -6,7 +6,7 @@
 extern unsigned char g_fileScratchSpace[0x30000];
 
 struct Struct_02000c9c_11;
-extern "C" void func_0201155c(struct Struct_02000c9c_11* arg0);
+extern "C" void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState);
 extern "C" int func_02075ca0();
 extern "C" void func_02075cb8();
 
@@ -60,7 +60,7 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
     struct Struct_020a94f8_2 var3;
 
     if (var0->unknown_1_ == 0) {
-        func_0201155c((struct Struct_02000c9c_11*)GameState::GetInstance());
+        ClearErrorScreenRequest_0201155c((struct Struct_02000c9c_11*)GameState::GetInstance());
         if (ReadSaveMemory_02075910(0, &var1, 1, 0) == 0) {
             return 1;
         }

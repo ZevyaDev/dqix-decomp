@@ -20,7 +20,7 @@ extern "C" void ResetSoundEffects_0205e8ec(struct SoundEffectManager_0205e8ec* m
 struct SoundEffectManager_02108760_2;
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
 struct Struct_02011544;
-extern "C" void func_02011544(struct Struct_02011544* arg0);
+extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 
 extern int gMusicManager_02109bf4;
 extern int gSoundEffectManager_02108760;
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov004_0216d920() {
         SetTitleIdleTimeoutEnabled_02012028(var0, 0);
     }
     if (data_ov004_02171034[Enum_ov004_0216d920_5] != 0) {
-        func_02011544((struct Struct_02011544*)var0);
+        RequestErrorScreen_02011544((struct Struct_02011544*)var0);
         data_ov004_02171034[Enum_ov004_0216d920_5] = 0;
     }
     return 0;

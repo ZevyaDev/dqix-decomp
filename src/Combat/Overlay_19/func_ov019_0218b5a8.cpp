@@ -150,29 +150,29 @@ enum { Enum_ov019_0218b5a8_24 = 0x18, Enum_ov019_0218b5a8_728 = 0x2d8 };
 
 struct Struct_ov019_0218b5a8 {
     char unknown_0_[0x28];
-    unsigned char unknown_28_;
+    unsigned char allowBrightnessApply_28_;
     char unknown_29_[0x2c - 0x29];
-    char unknown_2c_[0x34 - 0x2c];
-    char unknown_34_[Enum_ov019_0218b5a8_24];
-    int unknown_4c_;
+    char progress_2c_[0x34 - 0x2c];
+    char stringList_34_[Enum_ov019_0218b5a8_24];
+    int penFlags_4c_;
     int unknown_50_;
-    char unknown_54_[0x90 - 0x54];
-    SpriteAnimationList_02043368* unknown_90_;
-    Sprite_02043368_2* unknown_94_;
+    char spriteSet_54_[0x90 - 0x54];
+    SpriteAnimationList_02043368* pSprites_90_;
+    Sprite_02043368_2* pMetatiles_94_;
     char unknown_98_[0xa0 - 0x98];
-    short unknown_a0_;
+    short numMetatiles_a0_;
     char unknown_a2_[0xa4 - 0xa2];
     unsigned char unknown_a4_;
     char unknown_a5_[0xa8 - 0xa5];
-    Sprite_02043368_2 unknown_a8_[14];
-    SpriteAnimationList_02043368 unknown_2d8_;
+    Sprite_02043368_2 metatiles_a8_[14];
+    SpriteAnimationList_02043368 animationList_2d8_;
 };
 
 static inline void inline_ov019_0218b5a8(MessageWindow_02021b84* arg0, Struct_ov019_0218b5a8* arg1, int arg2) {
 #if defined(jpn)
-    StartMessage_0204500c(arg0, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)arg1->unknown_34_, arg2), 0);
+    StartMessage_0204500c(arg0, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)arg1->stringList_34_, arg2), 0);
 #else
-    StartMessage_0204500c(arg0, ((StringList*)((Struct_0201099c_3*)arg1->unknown_34_))->GetString(arg2), 0, 0xe3);
+    StartMessage_0204500c(arg0, ((StringList*)((Struct_0201099c_3*)arg1->stringList_34_))->GetString(arg2), 0, 0xe3);
 #endif
 }
 
@@ -228,26 +228,26 @@ static inline void inline_ov019_0218b5a8_9(Vector3fix* arg0, Vector3fix* arg1, V
     WriteAndLoadViewMatrix_020c57d4((int)arg0, (int)arg1, (int)arg2, 1, arg3);
 }
 
-// USA: func_ov019_0218b5a8
-extern "C" ARM void func_ov019_0218b5a8(Struct_ov019_0218b5a8* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    unsigned int* var2 = func_020d6c00();
+// USA: RunErrorScreen_ov019_0218b5a8
+extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    unsigned int* globalFlags = func_020d6c00();
     SetLoadingIndicator_020daf9c(0, 0, 1, 0);
-    arg0->unknown_4c_ = 0;
-    arg0->unknown_50_ = 0;
-    ((OBJSpriteSet*)(arg0->unknown_54_))->Reset();
-    for (int var3 = 0; var3 < 14; var3++) {
-        ((OBJSpriteSet::Metatile*)(&arg0->unknown_a8_[var3]))->Reset();
+    gameResources->penFlags_4c_ = 0;
+    gameResources->unknown_50_ = 0;
+    ((OBJSpriteSet*)(gameResources->spriteSet_54_))->Reset();
+    for (int i = 0; i < 14; i++) {
+        ((OBJSpriteSet::Metatile*)(&gameResources->metatiles_a8_[i]))->Reset();
     }
-    ((OBJSpriteSet::List*)(&arg0->unknown_2d8_))->Reset();
+    ((OBJSpriteSet::List*)(&gameResources->animationList_2d8_))->Reset();
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
-    SetResources_0200fb84((int*)var0, (int)arg0);
-    var1->MaybeReset();
+    SetResources_0200fb84((int*)gameState, (int)gameResources);
+    backgroundLoader->MaybeReset();
     ResetBGVRAMManager_0203b634(GetBGVRAMManager_0203b628());
-    void* var4 = func_0203bd08();
-    ResetOAMManager_0203bd24((char*)var4);
+    void* oamManager = func_0203bd08();
+    ResetOAMManager_0203bd24((char*)oamManager);
     LockStagedTextureVRAMCopying();
     DisableTextureImageVRAMBanks();
     DisableTexturePaletteVRAMBanks();
@@ -280,234 +280,234 @@ extern "C" ARM void func_ov019_0218b5a8(Struct_ov019_0218b5a8* arg0) {
     InitializeTextureImageAllocation(4, 1);
     InitializeTexturePaletteVRAMAllocation((unsigned int)((void*)0x4000), 1);
 
-    char var5[0x70];
-    char var6[0x70];
-    ((TextureArena*)(var5))->Initialize(0x4000, 0x20);
-    ((TextureArena*)(var6))->Initialize(0x4000, 0x20);
-    MessageWindow_02021b84* var7 = GetMessageWindow_020421a0();
-    InitMessageWindow_02042c68(var7);
-    CloseMessageWindow_02043124(var7);
-    SetMessageWindowTextureArena_02042b30(var7, var5);
-    ((TextureArena*)((TextureVRAMArea_0203d028*)var5))->Reset();
-    ((TextureArena*)(var5))->Restore();
-    InitMessageGlyphs_020432c4(var7);
-    ((TextureArena*)(var5))->Save();
+    char textureArena[0x70];
+    char iconTextureArena[0x70];
+    ((TextureArena*)(textureArena))->Initialize(0x4000, 0x20);
+    ((TextureArena*)(iconTextureArena))->Initialize(0x4000, 0x20);
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    InitMessageWindow_02042c68(messageWindow);
+    CloseMessageWindow_02043124(messageWindow);
+    SetMessageWindowTextureArena_02042b30(messageWindow, textureArena);
+    ((TextureArena*)((TextureVRAMArea_0203d028*)textureArena))->Reset();
+    ((TextureArena*)(textureArena))->Restore();
+    InitMessageGlyphs_020432c4(messageWindow);
+    ((TextureArena*)(textureArena))->Save();
 
-    unsigned int var8;
+    unsigned int length;
     BackgroundLoader::AddLockGlobal();
-    if (LoadFileIntoMemory(data_ov019_0218c2c0, g_fileScratchSpace, &var8) == NULL) {
+    if (LoadFileIntoMemory(data_ov019_0218c2c0, g_fileScratchSpace, &length) == NULL) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    void* var9 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x19000);
-    SafeAllocator var10;
-    var10.CreateTypeA(var9, 0x19000);
-    NarcHandle var11;
-    if (var11.Initialize(data_ov019_0218c2d4, g_fileScratchSpace)) {
-        ((TextureArena*)(var6))->Restore();
-        func_020440b8((char*)var7, &var10, g_fileScratchSpace);
-        ((TextureArena*)(var6))->Save();
-        var11.Destroy();
+    void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x19000);
+    SafeAllocator allocator;
+    allocator.CreateTypeA(block, 0x19000);
+    NarcHandle narc;
+    if (narc.Initialize(data_ov019_0218c2d4, g_fileScratchSpace)) {
+        ((TextureArena*)(iconTextureArena))->Restore();
+        func_020440b8((char*)messageWindow, &allocator, g_fileScratchSpace);
+        ((TextureArena*)(iconTextureArena))->Save();
+        narc.Destroy();
     }
     func_0202ad30();
     func_0202adf0();
-    *(int*)((char*)var7 + Enum_ov019_0218b5a8_728) = 0;
+    *(int*)((char*)messageWindow + Enum_ov019_0218b5a8_728) = 0;
 #if defined(jpn)
-    if (LoadFileIntoMemory(data_ov019_0218ceb8, g_fileScratchSpace, &var8) == NULL) {
+    if (LoadFileIntoMemory(data_ov019_0218ceb8, g_fileScratchSpace, &length) == NULL) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    ResetStringList_020727d8((struct StringList_020727d8*)arg0->unknown_34_);
-    LoadStringList_020728ac((int)arg0->unknown_34_, (int)&var10, (struct Struct_02013fb4*)g_fileScratchSpace, var8, 0, 0, 0);
+    ResetStringList_020727d8((struct StringList_020727d8*)gameResources->stringList_34_);
+    LoadStringList_020728ac((int)gameResources->stringList_34_, (int)&allocator, (struct Struct_02013fb4*)g_fileScratchSpace, length, 0, 0, 0);
 #else
-    void* var12 = ExtractFileFromGP2((const char*)(data_ov019_0218c2d8), (const char*)(data_ov019_0218c2ed), (unsigned int*)(&var8));
-    if (var12 == NULL) {
+    void* stringFile = ExtractFileFromGP2((const char*)(data_ov019_0218c2d8), (const char*)(data_ov019_0218c2ed), (unsigned int*)(&length));
+    if (stringFile == NULL) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    ((StringList*)((StringTable_0201099c_14*)arg0->unknown_34_))->Reset();
-    ((StringList*)(arg0->unknown_34_))->LoadFromMemory((SafeAllocator*)(&var10), (const void*)(var12), var8);
+    ((StringList*)((StringTable_0201099c_14*)gameResources->stringList_34_))->Reset();
+    ((StringList*)(gameResources->stringList_34_))->LoadFromMemory((SafeAllocator*)(&allocator), (const void*)(stringFile), length);
 #endif
     BackgroundLoader::RemoveLockGlobal();
 
-    int var13 = 0;
-    unsigned char var14 = var0->unknown_5cc8_;
-    if (var14 == 0) {
-        inline_ov019_0218b5a8(var7, arg0, 0);
-    } else if (var14 == 1) {
-        inline_ov019_0218b5a8(var7, arg0, 1);
-    } else if (var14 == 2) {
-        inline_ov019_0218b5a8(var7, arg0, 2);
-        var13 = 1;
-    } else if (var14 == 4) {
-        inline_ov019_0218b5a8(var7, arg0, 10);
+    int state = 0;
+    unsigned char errorType = gameState->unknown_5cc8_;
+    if (errorType == 0) {
+        inline_ov019_0218b5a8(messageWindow, gameResources, 0);
+    } else if (errorType == 1) {
+        inline_ov019_0218b5a8(messageWindow, gameResources, 1);
+    } else if (errorType == 2) {
+        inline_ov019_0218b5a8(messageWindow, gameResources, 2);
+        state = 1;
+    } else if (errorType == 4) {
+        inline_ov019_0218b5a8(messageWindow, gameResources, 10);
     } else {
-        inline_ov019_0218b5a8(var7, arg0, 8);
-        var13 = 8;
+        inline_ov019_0218b5a8(messageWindow, gameResources, 8);
+        state = 8;
     }
-    var7->unknown_998_ = 1;
+    messageWindow->isOpen_998_ = 1;
     Swap3DBuffers_020d86d0(0, 1);
     WaitForVBlank_020c9820();
     func_020bbcb4();
-    UnlockAndSetMainBrightness((GameResources*)arg0, 0, 5);
-    UnlockAndSetSubBrightness((GameResources*)arg0, -16, 1);
-    UpdateAndApplyBrightness((GameResources*)arg0);
+    UnlockAndSetMainBrightness((GameResources*)gameResources, 0, 5);
+    UnlockAndSetSubBrightness((GameResources*)gameResources, -16, 1);
+    UpdateAndApplyBrightness((GameResources*)gameResources);
     TurnOnMainDisplay_020c38d4();
     inline_ov019_0218b5a8_7();
 
-    Vector3fix var15 = data_ov019_0218c294;
-    Vector3fix var16;
-    __clear(&var16, sizeof(var16));
-    Vector3fix var17 = data_ov019_0218c2a0;
-    int var18 = 1;
-    unsigned long long var19 = GetCurrentTimestamp();
+    Vector3fix targetPosition = data_ov019_0218c294;
+    Vector3fix eyePosition;
+    __clear(&eyePosition, sizeof(eyePosition));
+    Vector3fix upDirection = data_ov019_0218c2a0;
+    int isRunning = 1;
+    unsigned long long previousTimestamp = GetCurrentTimestamp();
 
     for (;;) {
         UpdateInput_02012efc();
-        switch (var13) {
+        switch (state) {
         case 1:
-            if (var7->unknown_998_ == 0) {
-                if (GetMessageChoice_020457e0(var7) == 0) {
-                    SetGlobalFlags_020466e4(var2, 0x80);
-                    inline_ov019_0218b5a8(var7, arg0, 5);
-                    ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)arg0->unknown_2c_);
-                    var13 = 3;
-                } else if (GetMessageChoice_020457e0(var7) == 1) {
-                    inline_ov019_0218b5a8(var7, arg0, 3);
-                    var13 = 2;
+            if (messageWindow->isOpen_998_ == 0) {
+                if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                    SetGlobalFlags_020466e4(globalFlags, 0x80);
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 5);
+                    ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)gameResources->progress_2c_);
+                    state = 3;
+                } else if (GetMessageChoice_020457e0(messageWindow) == 1) {
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 3);
+                    state = 2;
                 }
-                var7->unknown_998_ = 1;
+                messageWindow->isOpen_998_ = 1;
             }
             break;
         case 2:
-            if (var7->unknown_998_ == 0) {
-                if (GetMessageChoice_020457e0(var7) == 0) {
-                    inline_ov019_0218b5a8(var7, arg0, 4);
-                    var13 = 9;
-                } else if (GetMessageChoice_020457e0(var7) == 1) {
-                    inline_ov019_0218b5a8(var7, arg0, 2);
-                    var13 = 1;
+            if (messageWindow->isOpen_998_ == 0) {
+                if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 4);
+                    state = 9;
+                } else if (GetMessageChoice_020457e0(messageWindow) == 1) {
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 2);
+                    state = 1;
                 }
-                var7->unknown_998_ = 1;
+                messageWindow->isOpen_998_ = 1;
             }
             break;
         case 3:
-            if (var7->unknown_9a0_ == 4) {
+            if (messageWindow->messageState_9a0_ == 4) {
                 BackgroundLoader::AddLockGlobal();
                 BackgroundLoader::FreeAllocationsGlobal();
-                if (arg0->unknown_50_ == 0) {
-                    if (LoadFileIntoMemory(data_ov019_0218c2fe, g_fileScratchSpace, &var8) == NULL) {
+                if (gameResources->unknown_50_ == 0) {
+                    if (LoadFileIntoMemory(data_ov019_0218c2fe, g_fileScratchSpace, &length) == NULL) {
                         BackgroundLoader::RemoveLockGlobal();
                         return;
                     }
-                    ((OBJSpriteSet*)(arg0->unknown_54_))->Reset();
-                    for (int var20 = 0; var20 < 14; var20++) {
-                        ((OBJSpriteSet::Metatile*)(&arg0->unknown_a8_[var20]))->Reset();
+                    ((OBJSpriteSet*)(gameResources->spriteSet_54_))->Reset();
+                    for (int i = 0; i < 14; i++) {
+                        ((OBJSpriteSet::Metatile*)(&gameResources->metatiles_a8_[i]))->Reset();
                     }
-                    ((OBJSpriteSet::List*)(&arg0->unknown_2d8_))->Reset();
-                    arg0->unknown_a4_ = 0;
-                    arg0->unknown_94_ = arg0->unknown_a8_;
-                    arg0->unknown_a0_ = 14;
-                    arg0->unknown_90_ = &arg0->unknown_2d8_;
-                    void* var21 = g_fileScratchSpace;
-                    int var22 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var21));
-                    for (int var23 = 0; var23 < var22; var23++) {
-                        void* var24;
-                        int var25;
-                        void* var26 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var21), var23, (const char**)(&var24), (unsigned int*)(&var25));
-                        ((OBJSpriteSet*)(arg0->unknown_54_))->LoadFromNitroFile((void*)(var26), var25, (SafeAllocator*)(&var10));
+                    ((OBJSpriteSet::List*)(&gameResources->animationList_2d8_))->Reset();
+                    gameResources->unknown_a4_ = 0;
+                    gameResources->pMetatiles_94_ = gameResources->metatiles_a8_;
+                    gameResources->numMetatiles_a0_ = 14;
+                    gameResources->pSprites_90_ = &gameResources->animationList_2d8_;
+                    void* pac = g_fileScratchSpace;
+                    int entryCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+                    for (int i = 0; i < entryCount; i++) {
+                        void* entryName;
+                        int entryLength;
+                        void* entryData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&entryName), (unsigned int*)(&entryLength));
+                        ((OBJSpriteSet*)(gameResources->spriteSet_54_))->LoadFromNitroFile((void*)(entryData), entryLength, (SafeAllocator*)(&allocator));
                     }
-                    arg0->unknown_4c_ |= 1;
-                    arg0->unknown_50_++;
-                } else if (arg0->unknown_50_ == 1) {
-                    int var27 = func_020ab7a8(arg0->unknown_2c_, 1);
-                    if (var27 == 1) {
-                        inline_ov019_0218b5a8(var7, arg0, 0);
-                        var7->unknown_998_ = 1;
-                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var2, 0x80);
-                        arg0->unknown_4c_ &= ~1;
-                        var13 = 0;
-                    } else if (var27 == 2) {
-                        inline_ov019_0218b5a8(var7, arg0, 1);
-                        var7->unknown_998_ = 1;
-                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var2, 0x80);
-                        arg0->unknown_4c_ &= ~1;
-                        var13 = 0;
-                    } else if (var27 == 3) {
-                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var2, 0x80);
-                        var13 = 6;
-                    } else if (var27 == 5) {
-                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var2, 0x80);
-                        var13 = 4;
+                    gameResources->penFlags_4c_ |= 1;
+                    gameResources->unknown_50_++;
+                } else if (gameResources->unknown_50_ == 1) {
+                    int copyResult = func_020ab7a8(gameResources->progress_2c_, 1);
+                    if (copyResult == 1) {
+                        inline_ov019_0218b5a8(messageWindow, gameResources, 0);
+                        messageWindow->isOpen_998_ = 1;
+                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x80);
+                        gameResources->penFlags_4c_ &= ~1;
+                        state = 0;
+                    } else if (copyResult == 2) {
+                        inline_ov019_0218b5a8(messageWindow, gameResources, 1);
+                        messageWindow->isOpen_998_ = 1;
+                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x80);
+                        gameResources->penFlags_4c_ &= ~1;
+                        state = 0;
+                    } else if (copyResult == 3) {
+                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x80);
+                        state = 6;
+                    } else if (copyResult == 5) {
+                        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x80);
+                        state = 4;
                     }
                     BackgroundLoader::RemoveLockGlobal();
                 }
             }
             break;
         case 4:
-            arg0->unknown_4c_ &= ~1;
-            if (var7->unknown_998_ == 0) {
-                inline_ov019_0218b5a8(var7, arg0, 7);
-                var7->unknown_998_ = 1;
+            gameResources->penFlags_4c_ &= ~1;
+            if (messageWindow->isOpen_998_ == 0) {
+                inline_ov019_0218b5a8(messageWindow, gameResources, 7);
+                messageWindow->isOpen_998_ = 1;
                 PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
-                var13 = 5;
+                state = 5;
             }
             break;
         case 5:
-            if (var7->unknown_998_ == 0) {
-                var18 = 0;
+            if (messageWindow->isOpen_998_ == 0) {
+                isRunning = 0;
             }
             break;
         case 6:
-            arg0->unknown_4c_ &= ~1;
-            if (var7->unknown_998_ == 0) {
-                if (var0->unknown_5cc8_ == 0) {
-                    inline_ov019_0218b5a8(var7, arg0, 0);
-                    var13 = 0;
+            gameResources->penFlags_4c_ &= ~1;
+            if (messageWindow->isOpen_998_ == 0) {
+                if (gameState->unknown_5cc8_ == 0) {
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 0);
+                    state = 0;
                 } else {
-                    inline_ov019_0218b5a8(var7, arg0, 6);
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 6);
                     PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x3d);
-                    var13 = 7;
+                    state = 7;
                 }
-                var7->unknown_998_ = 1;
+                messageWindow->isOpen_998_ = 1;
             }
             break;
         case 7:
-            arg0->unknown_4c_ &= ~1;
-            if (var7->unknown_998_ == 0) {
-                inline_ov019_0218b5a8(var7, arg0, 4);
-                var13 = 9;
-                var7->unknown_998_ = 1;
+            gameResources->penFlags_4c_ &= ~1;
+            if (messageWindow->isOpen_998_ == 0) {
+                inline_ov019_0218b5a8(messageWindow, gameResources, 4);
+                state = 9;
+                messageWindow->isOpen_998_ = 1;
             }
             break;
         case 9:
-            if (var7->unknown_998_ == 0) {
-                var18 = 0;
+            if (messageWindow->isOpen_998_ == 0) {
+                isRunning = 0;
             }
             break;
         case 8:
-            arg0->unknown_4c_ &= ~1;
-            if (var7->unknown_9a0_ == 3 && func_ov019_0218c240(arg0) != 0) {
+            gameResources->penFlags_4c_ &= ~1;
+            if (messageWindow->messageState_9a0_ == 3 && func_ov019_0218c240(gameResources) != 0) {
                 if (ClearSaveHeader_020aba5c(1) == 0) {
-                    inline_ov019_0218b5a8(var7, arg0, 1);
-                    var13 = 0;
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 1);
+                    state = 0;
                 } else {
-                    inline_ov019_0218b5a8(var7, arg0, 9);
-                    var13 = 9;
+                    inline_ov019_0218b5a8(messageWindow, gameResources, 9);
+                    state = 9;
                 }
             }
             break;
         }
-        if (!var18) {
+        if (!isRunning) {
             break;
         }
-        UpdateAndApplyBrightness((GameResources*)arg0);
-        var1->RemoveAllLocks();
-        if (!(arg0->unknown_4c_ & 1)) {
-            UpdateMessageWindowSpriteLoad_02043368(var7);
+        UpdateAndApplyBrightness((GameResources*)gameResources);
+        backgroundLoader->RemoveAllLocks();
+        if (!(gameResources->penFlags_4c_ & 1)) {
+            UpdateMessageWindowSpriteLoad_02043368(messageWindow);
         }
-        if (var7->unknown_9a0_ != 3 && !(var13 == 3 && var7->unknown_9a0_ == 4)) {
-            var7->func_020444d4(1);
+        if (messageWindow->messageState_9a0_ != 3 && !(state == 3 && messageWindow->messageState_9a0_ == 4)) {
+            messageWindow->func_020444d4(1);
         }
         UpdateSound_020bbd9c();
         ResetGeometryEngine_020c52e8();
@@ -516,24 +516,24 @@ extern "C" ARM void func_ov019_0218b5a8(Struct_ov019_0218b5a8* arg0) {
         DISP3DCNT = (DISP3DCNT & ~0x3000) | 8;
         DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x10;
         inline_ov019_0218b5a8_8(0);
-        inline_ov019_0218b5a8_9(&var16, &var17, &var15, NULL);
+        inline_ov019_0218b5a8_9(&eyePosition, &upDirection, &targetPosition, NULL);
         inline_ov019_0218b5a8_4(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, NULL);
         inline_ov019_0218b5a8_8(2);
-        DrawMessageWindow_020444e0((MessageWindow_020444e0*)var7);
-        func_ov019_0218c178(arg0);
-        CleanInvalidateOAMBuffers_0203bd88(var4);
-        DrawMessageGlyphs_0204359c(var7, 0x10);
+        DrawMessageWindow_020444e0((MessageWindow_020444e0*)messageWindow);
+        func_ov019_0218c178(gameResources);
+        CleanInvalidateOAMBuffers_0203bd88(oamManager);
+        DrawMessageGlyphs_0204359c(messageWindow, 0x10);
         Swap3DBuffers_020d86d0(0, 1);
-        arg0->unknown_28_ = 1;
+        gameResources->allowBrightnessApply_28_ = 1;
         WaitForVBlank_020c9820();
-        UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)var4);
-        UpdateMessageWindowGraphics_020439b0(var7, 1);
-        var0->CalculateDeltaTime((GetCurrentTimestamp() - var19) * 64 * 1000 / 33514);
-        var19 = GetCurrentTimestamp();
+        UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)oamManager);
+        UpdateMessageWindowGraphics_020439b0(messageWindow, 1);
+        gameState->CalculateDeltaTime((GetCurrentTimestamp() - previousTimestamp) * 64 * 1000 / 33514);
+        previousTimestamp = GetCurrentTimestamp();
     }
 
-    var10.Destroy();
-    func_02012da4(&gMainHeap_02114e20, var9);
-    SetGameMode_0200fb94((char*)var0, 6);
-    SetTitleState_02012010(var0, 0);
+    allocator.Destroy();
+    func_02012da4(&gMainHeap_02114e20, block);
+    SetGameMode_0200fb94((char*)gameState, 6);
+    SetTitleState_02012010(gameState, 0);
 }

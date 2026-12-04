@@ -28,7 +28,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
     var0->unknown_24_ = var2;
     var0->unknown_20_ = var2;
     func_0206aa28(arg0);
-    var0->unknown_9a0_ = 5;
+    var0->messageState_9a0_ = 5;
 }
 #else
 
