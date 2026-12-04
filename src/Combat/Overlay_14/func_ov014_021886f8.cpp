@@ -10,15 +10,15 @@
 
 struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
 
 struct Struct_ov006_02158478 {
     Struct_ov006_02158478* unknown_0_;
-    Struct_ov003_021594c4* unknown_4_;
+    Struct_ov003_021594c4* pBGLayer_4_;
     char unknown_8_[0xd8];
 };
 
@@ -127,8 +127,8 @@ extern "C" ARM void func_ov014_021886f8(Struct_ov014_02186bc8* arg0)
         var0[1].Reset();
         ((BGLayer*)((BGLayer_02020cb8*)&var4))->Reset();
         ((BGLayer*)((unsigned char*)&var4))->ConfigureTextMode(0);
-        var4.unknown_1c_0_ = 1;
-        var4.unknown_1c_4_ = 2;
+        var4.isSubScreen_1c_0_ = 1;
+        var4.bgIndex_1c_4_ = 2;
         ((BGLayer*)(&var4))->SetPriority(2);
         ((BGLayer*)((BGLayer_0204b12c*)&var4))->AllocateIndexBuffer((SafeAllocator*)(&var0[1]));
         ((BGLayer*)((BGLayer_02020cb8_5*)&var4))->SetOffset(0, 0);
@@ -179,8 +179,8 @@ extern "C" ARM void func_ov014_021886f8(Struct_ov014_02186bc8* arg0)
         {
             Struct_ov003_021594c4* var15 = &arg0->unknown_c4_[var14];
             ((BGLayer*)((BGLayer_02020cb8*)var15))->Reset();
-            var15->unknown_1c_0_ = 1;
-            var15->unknown_1c_4_ = var14;
+            var15->isSubScreen_1c_0_ = 1;
+            var15->bgIndex_1c_4_ = var14;
             ((BGLayer*)((unsigned char*)var15))->ConfigureTextMode(0);
             ((BGLayer*)(var15))->SetPriority(var14);
             ((BGLayer*)((BGLayer_0204b12c*)var15))->AllocateIndexBuffer((SafeAllocator*)(&var0[1]));
@@ -200,7 +200,7 @@ extern "C" ARM void func_ov014_021886f8(Struct_ov014_02186bc8* arg0)
             Struct_ov006_02158478* var20 = &arg0->unknown_c8_[var19];
             InitTextWindow_0204c684(var20);
             SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var20, &var0[1], (int)arg0->unknown_cc_, 0x600);
-            var20->unknown_4_ = arg0->unknown_c4_;
+            var20->pBGLayer_4_ = arg0->unknown_c4_;
         }
         arg0->unknown_17c_ = 0;
         arg0->unknown_17e_ &= ~0x10;

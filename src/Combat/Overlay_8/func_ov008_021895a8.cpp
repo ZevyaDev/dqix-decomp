@@ -53,8 +53,8 @@ struct SpriteAnimationList_02043368;
 struct Struct_ov003_021594c4
 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
@@ -62,7 +62,7 @@ struct Struct_ov003_021594c4
 struct Struct_ov006_02158478
 {
     void* unknown_0_;
-    Struct_ov003_021594c4* unknown_4_;
+    Struct_ov003_021594c4* pBGLayer_4_;
     char unknown_8_[0xe0 - 8];
 };
 
@@ -303,8 +303,8 @@ extern "C" ARM void func_ov008_021895a8(Struct_ov008_02188f5c_3* arg0)
             {
                 var17 = &arg0->unknown_d4_[var18];
                 ((BGLayer*)((unsigned char*)var17))->ConfigureTextMode(0);
-                var17->unknown_1c_0_ = 0;
-                var17->unknown_1c_4_ = var15[var18];
+                var17->isSubScreen_1c_0_ = 0;
+                var17->bgIndex_1c_4_ = var15[var18];
                 ((BGLayer*)(var17))->SetPriority(var16[var18]);
                 ((BGLayer*)((BGLayer_0204b12c*)var17))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_200_));
                 ((BGLayer*)((BGLayer_02020cb8_5*)var17))->SetOffset(0, 0);
@@ -342,7 +342,7 @@ extern "C" ARM void func_ov008_021895a8(Struct_ov008_02188f5c_3* arg0)
             }
             arg0->unknown_2a4_ = arg0->unknown_200_.Allocate(0x800);
             SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)&arg0->unknown_114_, &arg0->unknown_200_, (int)arg0->unknown_2a4_, 0x100);
-            arg0->unknown_114_.unknown_4_ = &arg0->unknown_d4_[1];
+            arg0->unknown_114_.pBGLayer_4_ = &arg0->unknown_d4_[1];
             arg0->unknown_18_.unknown_98_ = &arg0->unknown_d4_[0];
             arg0->unknown_18_.unknown_b2_ = 2;
             SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->unknown_18_, (TextWindow_0205cf78_2*)&arg0->unknown_114_, 1);

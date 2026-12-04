@@ -45,8 +45,8 @@ struct Struct_ov006_02156e54_2 {
 
 struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
@@ -180,8 +180,8 @@ extern "C" ARM void func_ov006_02158478(KrakPotMenu_ov006_02157a60* arg0)
         var3 = var1->unknown_ae_;
         Struct_ov003_021594c4 var5;
         ((BGLayer*)((BGLayer_02020cb8*)&var5))->Reset();
-        var5.unknown_1c_0_ = 1;
-        var5.unknown_1c_4_ = 0;
+        var5.isSubScreen_1c_0_ = 1;
+        var5.bgIndex_1c_4_ = 0;
         *(unsigned short**)&var5.unknown_0_[0x14] = var0;
         ((BGLayer*)((BGLayer_02020cb8_5*)&var5))->SetOffset(0, 0);
         ((BGLayer*)(&var5))->BlitSprite((const BGLayer::Sprite*)(var4), var2, var3, 0xffff);

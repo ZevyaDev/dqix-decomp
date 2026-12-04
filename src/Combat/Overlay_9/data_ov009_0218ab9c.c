@@ -2,7 +2,7 @@
 #define data_ov009_0218ab9c data_ov009_0218bb04
 #endif
 
-void func_ov009_02185634();
+void LoadCompanionCreation_ov009_02185634();
 void func_ov009_021863d0();
 void func_ov009_021865dc();
 void func_ov009_021868c4();
@@ -17,7 +17,7 @@ void func_ov009_021883cc();
 
 // USA: data_ov009_0218ab9c
 void (*const data_ov009_0218ab9c[26])() = {
-    func_ov009_02185634, 0,
+    LoadCompanionCreation_ov009_02185634, 0,
     func_ov009_021863d0, 0,
     func_ov009_021865dc, 0,
     func_ov009_021868c4, 0,
