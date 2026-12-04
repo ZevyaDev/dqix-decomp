@@ -82,7 +82,7 @@ extern "C" void func_ov019_0218b5a0(void* arg0);
 extern "C" void func_ov019_0218b5a8(void* arg0);
 extern "C" void func_ov019_0218b5a4(void* arg0);
 extern "C" void func_ov020_0218b5a0(void* arg0);
-extern "C" void func_ov020_0218b710(void* arg0);
+extern "C" void RunBootScene_ov020_0218b710(void* scene);
 extern "C" void func_ov020_0218b700(void* arg0);
 extern "C" void InitMovieScene_ov016_0218b5a0(void* scene);
 extern "C" void func_ov016_0218b5c4(void* arg0);
@@ -149,7 +149,7 @@ extern "C" void func_020d8614();
         void* scene = func_02012db0(&gMainHeap_02114e20, WORLD_SCENE_SIZE); \
         func_ov020_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
-        func_ov020_0218b710(scene); \
+        RunBootScene_ov020_0218b710(scene); \
         func_ov020_0218b700(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, WORLD_SCENE_SIZE); \
         UnloadOverlay_020a1bb4(&OVERLAY_20_ID); \

@@ -102,9 +102,9 @@ extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
 extern "C" void func_ov020_0218d8d8(Struct_ov020_0218b710_3* arg0);
 
-extern "C" int func_ov020_0218d898(void* arg0);
-extern "C" void func_ov020_0218d644(void* arg0);
-extern "C" void func_ov020_0218d854(void* arg0);
+extern "C" int IsSceneBrightnessFading_ov020_0218d898(void* scene);
+extern "C" void UpdateSceneBrightness_ov020_0218d644(void* scene);
+extern "C" void UpdateSceneTimer_ov020_0218d854(void* scene);
 extern "C" void func_ov020_0218c7bc(int, int, int, int, int);
 extern "C" void func_ov020_0218cd98(void* arg0);
 extern "C" void func_ov020_0218cf8c(void* arg0);
@@ -158,58 +158,58 @@ extern char data_ov020_0218d9b0[];
 
 struct Struct_ov020_0218b710_4 {
     unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char bgIndex_0_4_ : 4;
 };
 
 struct Struct_ov020_0218b710_5 {
     int unknown_0_;
     int unknown_4_;
     char unknown_8_[0xc - 0x8];
-    char unknown_c_[0x2c - 0xc];
-    char unknown_2c_[0x7c - 0x2c];
-    char unknown_7c_[0xbc - 0x7c];
+    char choiceList_c_[0x2c - 0xc];
+    char touchMenuCursor_2c_[0x7c - 0x2c];
+    char keyMenuCursor_7c_[0xbc - 0x7c];
     unsigned char unknown_bc_;
     unsigned char unknown_bd_;
     char unknown_be_[0xc0 - 0xbe];
-    short unknown_c0_;
-    short unknown_c2_;
-    short unknown_c4_;
-    short unknown_c6_;
+    short choiceListX_c0_;
+    short choiceListY_c2_;
+    short choiceListWidth_c4_;
+    short choiceListHeight_c6_;
 #if defined(jpn)
     char unknown_c8_[0x1d4 - 0xc8];
 #else
     char unknown1_c8_[0x244 - 0xc8];
 #endif
-    char unknown_244_[0x70];
-    char unknown_2b4_[0x98];
-    void* unknown_34c_;
+    char textureArena_244_[0x70];
+    char windowManager_2b4_[0x98];
+    void* pBGLayers_34c_;
     char unknown_350_[0x354 - 0x350];
-    short unknown_354_;
-    short unknown_356_;
-    short unknown_358_;
-    short unknown_35a_;
-    short unknown_35c_;
-    short unknown_35e_;
-    short unknown_360_;
-    short unknown_362_;
+    short windowWidth_354_;
+    short windowHeight_356_;
+    short windowTileX_358_;
+    short windowTileY_35a_;
+    short windowTextX_35c_;
+    short windowTextY_35e_;
+    short windowGlyphWidth_360_;
+    short windowLineHeight_362_;
     char unknown_364_[0x365 - 0x364];
-    unsigned char unknown_365_;
-    unsigned char unknown_366_;
+    unsigned char nextWindowId_365_;
+    unsigned char bgLayerCount_366_;
     char unknown_367_[0x369 - 0x367];
     unsigned char unknown_369_;
     unsigned char unknown_36a_;
     char unknown_36b_[0x370 - 0x36b];
-    char unknown_370_[0x1c];
-    Struct_ov020_0218b710_4 unknown_38c_;
+    char bgLayer_370_[0x1c];
+    Struct_ov020_0218b710_4 screenAndBGIndex_38c_;
     char unknown_38d_[0x390 - 0x38d];
-    char unknown_390_[0x4];
-    void* unknown_394_;
+    char textWindow_390_[0x4];
+    void* pBGLayer_394_;
     char unknown_398_[0x470 - 0x398];
-    SafeAllocator unknown_470_;
+    SafeAllocator allocator_470_;
     char unknown_484_[0x498 - 0x470 - sizeof(SafeAllocator)];
-    void* unknown_498_;
+    void* pCharacterData_498_;
     char unknown_49c_[0x4e4 - 0x49c];
-    int unknown_4e4_;
+    int timerMs_4e4_;
     char unknown_4e8_[0x4fc - 0x4e8];
     int unknown_4fc_;
 };
@@ -223,7 +223,7 @@ struct Struct_ov020_0218b710_7 {
 };
 #endif
 
-static inline int inline_ov020_0218b710(Struct_ov020_0218b710_5* arg0) { return arg0->unknown_4e4_ > 0; }
+static inline int inline_ov020_0218b710(Struct_ov020_0218b710_5* arg0) { return arg0->timerMs_4e4_ > 0; }
 
 static inline int inline_ov020_0218b710_2(Struct_ov020_0218b710_5* arg0) { return arg0->unknown_4fc_ > 0; }
 
@@ -234,7 +234,7 @@ static inline int inline_ov020_0218b710_2(Struct_ov020_0218b710_5* arg0) { retur
 #define WAIT_FADE(self)                          \
     for (;;) {                                   \
         if (!inline_ov020_0218b710_2(self)) break;          \
-        func_ov020_0218d644(self);               \
+        UpdateSceneBrightness_ov020_0218d644(self);               \
         WaitForVBlank_020c9820();                     \
         UpdateInput_02012efc();          \
         Swap3DBuffers_020d86d0(0, 1);     \
@@ -243,30 +243,30 @@ static inline int inline_ov020_0218b710_2(Struct_ov020_0218b710_5* arg0) { retur
 #define WAIT_TIMER(self)                         \
     for (;;) {                                   \
         if (!inline_ov020_0218b710(self)) break;         \
-        func_ov020_0218d854(self);               \
+        UpdateSceneTimer_ov020_0218d854(self);               \
         WaitForVBlank_020c9820();                     \
         UpdateInput_02012efc();          \
         Swap3DBuffers_020d86d0(0, 1);     \
     }
 
-// USA: func_ov020_0218b710
-extern "C" ARM void func_ov020_0218b710(Struct_ov020_0218b710_5* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: RunBootScene_ov020_0218b710
+extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) {
+    GameState* gameState = GameState::GetInstance();
     WaitForVBlank_020c9820();
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
-    if (GetTitleState_0201201c(var0) == 1) {
+    if (GetTitleState_0201201c(gameState) == 1) {
         WriteBrightnessRegister_020c39a0((short*)0x400006c, 16);
         WriteBrightnessRegister_020c39a0((short*)0x400106c, 16);
     }
     TurnOnMainDisplay_020c38d4();
     *(volatile unsigned int*)0x4001000 |= 0x10000;
 
-    if (GetTitleState_0201201c(var0) == 1) {
-        START_FADE(arg0, -16, 2000);
+    if (GetTitleState_0201201c(gameState) == 1) {
+        START_FADE(scene, -16, 2000);
         for (;;) {
-            if (!func_ov020_0218d898(arg0)) break;
-            func_ov020_0218d644(arg0);
+            if (!IsSceneBrightnessFading_ov020_0218d898(scene)) break;
+            UpdateSceneBrightness_ov020_0218d644(scene);
             WaitForVBlank_020c9820();
             Swap3DBuffers_020d86d0(0, 1);
         }
@@ -274,138 +274,138 @@ extern "C" ARM void func_ov020_0218b710(Struct_ov020_0218b710_5* arg0) {
 
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
-    volatile unsigned short* var1 = (volatile unsigned short*)0x4000008;
-    var1[0] = var1[0] & ~0x3;
-    var1[1] = (var1[1] & ~0x3) | 0x1;
+    volatile unsigned short* bgControl = (volatile unsigned short*)0x4000008;
+    bgControl[0] = bgControl[0] & ~0x3;
+    bgControl[1] = (bgControl[1] & ~0x3) | 0x1;
     WaitForVBlank_020c9820();
     TurnOnMainDisplay_020c38d4();
     *(volatile unsigned int*)0x4001000 |= 0x10000;
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
 
-    if (GetGameMode_0200fb9c((char*)var0) != 6) {
-        arg0->unknown_470_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x10000), 0x10000);
-        arg0->unknown_470_.Reset();
-        InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)arg0->unknown_2b4_);
-        ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_370_))->Reset();
-        InitTextWindow_0204c684(arg0->unknown_390_);
+    if (GetGameMode_0200fb9c((char*)gameState) != 6) {
+        scene->allocator_470_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x10000), 0x10000);
+        scene->allocator_470_.Reset();
+        InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)scene->windowManager_2b4_);
+        ((BGLayer*)((BGLayer_02020cb8*)scene->bgLayer_370_))->Reset();
+        InitTextWindow_0204c684(scene->textWindow_390_);
         MapVRAMBanksToMainBG(4);
         func_ov020_0218c7bc(0, 0, 1, 1, 0);
-        ((BGLayer*)((unsigned char*)arg0->unknown_370_))->ConfigureTextMode(0);
-        arg0->unknown_38c_.unknown_0_0_ = 0;
-        arg0->unknown_38c_.unknown_0_4_ = 1;
-        ((BGLayer*)(arg0->unknown_370_))->SetPriority(0);
-        ((BGLayer*)((BGLayer_0204b12c*)arg0->unknown_370_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_470_));
-        ((BGLayer*)((BGLayer_02020cb8_5*)arg0->unknown_370_))->SetOffset(0, 0);
+        ((BGLayer*)((unsigned char*)scene->bgLayer_370_))->ConfigureTextMode(0);
+        scene->screenAndBGIndex_38c_.unknown_0_0_ = 0;
+        scene->screenAndBGIndex_38c_.bgIndex_0_4_ = 1;
+        ((BGLayer*)(scene->bgLayer_370_))->SetPriority(0);
+        ((BGLayer*)((BGLayer_0204b12c*)scene->bgLayer_370_))->AllocateIndexBuffer((SafeAllocator*)(&scene->allocator_470_));
+        ((BGLayer*)((BGLayer_02020cb8_5*)scene->bgLayer_370_))->SetOffset(0, 0);
 
-        int var2;
-        BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-        var3->MaybeReset();
-        var2 = var3->QueueLoadFile(data_ov020_0218dbdc, 0);
+        int taskID;
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        backgroundLoader->MaybeReset();
+        taskID = backgroundLoader->QueueLoadFile(data_ov020_0218dbdc, 0);
         for (;;) {
-            if (var3->GetTaskStatus(var2) != 0) {
-                void* var4;
-                void* var5;
-                unsigned int var6;
-                var3->GetLoadedFileByID(var2, &var5, &var6);
-                int var7 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var5));
-                for (int var8 = 0; var8 < var7; var8++) {
-                    int var9;
-                    void* var10 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var5), var8, (const char**)(&var4), (unsigned int*)(&var9));
-                    if (var10 != 0) {
-                        ((BGLayer*)arg0->unknown_370_)->ProcessGraphicsFile((const void*)var10, (SafeAllocator*)(&arg0->unknown_470_), var9);
+            if (backgroundLoader->GetTaskStatus(taskID) != 0) {
+                void* filename;
+                void* pac;
+                unsigned int length;
+                backgroundLoader->GetLoadedFileByID(taskID, &pac, &length);
+                int entryCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+                for (int i = 0; i < entryCount; i++) {
+                    int entryLength;
+                    void* fileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&filename), (unsigned int*)(&entryLength));
+                    if (fileData != 0) {
+                        ((BGLayer*)scene->bgLayer_370_)->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)(&scene->allocator_470_), entryLength);
                     }
                 }
-                var3->RemoveTask(var2);
-                ((BGLayer*)(arg0->unknown_370_))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-                ((BGLayer*)((BGLayer_02020cb8_2*)arg0->unknown_370_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-                arg0->unknown_498_ = arg0->unknown_470_.Allocate(0x8000);
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)arg0->unknown_390_, &arg0->unknown_470_, (int)arg0->unknown_498_, 0x800);
-                arg0->unknown_394_ = arg0->unknown_370_;
-                arg0->unknown_34c_ = arg0->unknown_370_;
-                arg0->unknown_366_ = 1;
-                SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)arg0->unknown_2b4_, (TextWindow_0205cf78_2*)arg0->unknown_390_, 1);
+                backgroundLoader->RemoveTask(taskID);
+                ((BGLayer*)(scene->bgLayer_370_))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+                ((BGLayer*)((BGLayer_02020cb8_2*)scene->bgLayer_370_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+                scene->pCharacterData_498_ = scene->allocator_470_.Allocate(0x8000);
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)scene->textWindow_390_, &scene->allocator_470_, (int)scene->pCharacterData_498_, 0x800);
+                scene->pBGLayer_394_ = scene->bgLayer_370_;
+                scene->pBGLayers_34c_ = scene->bgLayer_370_;
+                scene->bgLayerCount_366_ = 1;
+                SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)scene->windowManager_2b4_, (TextWindow_0205cf78_2*)scene->textWindow_390_, 1);
                 break;
             }
-            var3->RemoveAllLocks();
+            backgroundLoader->RemoveAllLocks();
         }
 
-        arg0->unknown_365_ = 1;
-        arg0->unknown_358_ = 0;
-        arg0->unknown_35a_ = 0;
-        arg0->unknown_35c_ = 0;
-        arg0->unknown_35e_ = 0;
-        arg0->unknown_354_ = 0x20;
-        arg0->unknown_356_ = 0x18;
-        arg0->unknown_360_ = 0xa;
-        arg0->unknown_362_ = 0xd;
-        arg0->unknown_369_ = 0;
-        arg0->unknown_36a_ = 1;
+        scene->nextWindowId_365_ = 1;
+        scene->windowTileX_358_ = 0;
+        scene->windowTileY_35a_ = 0;
+        scene->windowTextX_35c_ = 0;
+        scene->windowTextY_35e_ = 0;
+        scene->windowWidth_354_ = 0x20;
+        scene->windowHeight_356_ = 0x18;
+        scene->windowGlyphWidth_360_ = 0xa;
+        scene->windowLineHeight_362_ = 0xd;
+        scene->unknown_369_ = 0;
+        scene->unknown_36a_ = 1;
 
 #if defined(jpn)
-        char* var11 = *(char**)(GetMessageWindow_020421a0() + 0x28);
-        memset(var11, 0, 0x800);
+        char* buffer = *(char**)(GetMessageWindow_020421a0() + 0x28);
+        memset(buffer, 0, 0x800);
 #else
-        char* var11 = *(char**)(GetMessageWindow_020421a0() + 0x5c);
-        memset(var11, 0, 0x960);
+        char* buffer = *(char**)(GetMessageWindow_020421a0() + 0x5c);
+        memset(buffer, 0, 0x960);
 #endif
-        char var12[0x80] = {0};
-        AppendPositionTag_02041a90(var11, 4, 0x68);
-        sprintf(var12, data_ov020_0218dbef, data_ov020_0218dbf5, data_ov020_0218dbfc);
-        AppendText_02042058(var11, var12);
-        AppendPositionTag_02041a90(var11, 4, 0x74);
-        sprintf(var12, data_ov020_0218dc08, 4, 2, 0x7539);
-        AppendText_02042058(var11, var12);
-        AppendPositionTag_02041a90(var11, 4, 0x80);
-        sprintf(var12, data_ov020_0218dc1b, 0x13242d6);
-        AppendText_02042058(var11, var12);
-        AppendPositionTag_02041a90(var11, 4, 0x8c);
-        sprintf(var12, data_ov020_0218dc2b, 2, 1, 0x7533);
-        AppendText_02042058(var11, var12);
-        AppendPositionTag_02041a90(var11, 4, 0x98);
-        sprintf(var12, data_ov020_0218dc3f, 2, 1, 0x7533);
-        AppendText_02042058(var11, var12);
-        AppendPositionTag_02041a90(var11, 4, 0xa4);
-        sprintf(var12, data_ov020_0218dc55, 3, 1, 0x7536);
-        AppendText_02042058(var11, var12);
-        AppendPositionTag_02041a90(var11, 4, 0xb0);
-        sprintf(var12, data_ov020_0218dc65, 3, 0, 0x7531);
-        AppendText_02042058(var11, var12);
+        char text[0x80] = {0};
+        AppendPositionTag_02041a90(buffer, 4, 0x68);
+        sprintf(text, data_ov020_0218dbef, data_ov020_0218dbf5, data_ov020_0218dbfc);
+        AppendText_02042058(buffer, text);
+        AppendPositionTag_02041a90(buffer, 4, 0x74);
+        sprintf(text, data_ov020_0218dc08, 4, 2, 0x7539);
+        AppendText_02042058(buffer, text);
+        AppendPositionTag_02041a90(buffer, 4, 0x80);
+        sprintf(text, data_ov020_0218dc1b, 0x13242d6);
+        AppendText_02042058(buffer, text);
+        AppendPositionTag_02041a90(buffer, 4, 0x8c);
+        sprintf(text, data_ov020_0218dc2b, 2, 1, 0x7533);
+        AppendText_02042058(buffer, text);
+        AppendPositionTag_02041a90(buffer, 4, 0x98);
+        sprintf(text, data_ov020_0218dc3f, 2, 1, 0x7533);
+        AppendText_02042058(buffer, text);
+        AppendPositionTag_02041a90(buffer, 4, 0xa4);
+        sprintf(text, data_ov020_0218dc55, 3, 1, 0x7536);
+        AppendText_02042058(buffer, text);
+        AppendPositionTag_02041a90(buffer, 4, 0xb0);
+        sprintf(text, data_ov020_0218dc65, 3, 0, 0x7531);
+        AppendText_02042058(buffer, text);
 #if defined(jpn)
-        AppendPositionTag_02041a90(var11, 0x4e, 0x28);
-        AppendText_02042058(var11, data_ov020_0218dc72);
-        AppendPositionTag_02041a90(var11, 0x4b, 0x36);
-        AppendText_02042058(var11, data_ov020_0218dc82);
-        AppendPositionTag_02041a90(var11, 0x4b, 0x50);
-        AppendText_02042058(var11, data_ov020_0218dc91);
+        AppendPositionTag_02041a90(buffer, 0x4e, 0x28);
+        AppendText_02042058(buffer, data_ov020_0218dc72);
+        AppendPositionTag_02041a90(buffer, 0x4b, 0x36);
+        AppendText_02042058(buffer, data_ov020_0218dc82);
+        AppendPositionTag_02041a90(buffer, 0x4b, 0x50);
+        AppendText_02042058(buffer, data_ov020_0218dc91);
 #else
-        AppendPositionTag_02041a90(var11, 0, 0x28);
-        func_02042084(var11, data_ov020_0218dc72, 0x100, 0);
-        AppendPositionTag_02041a90(var11, 0, 0x36);
-        func_02042084(var11, data_ov020_0218dc82, 0x100, 0);
-        AppendPositionTag_02041a90(var11, 0, 0x50);
-        func_02042084(var11, data_ov020_0218dc91, 0x100, 0);
+        AppendPositionTag_02041a90(buffer, 0, 0x28);
+        func_02042084(buffer, data_ov020_0218dc72, 0x100, 0);
+        AppendPositionTag_02041a90(buffer, 0, 0x36);
+        func_02042084(buffer, data_ov020_0218dc82, 0x100, 0);
+        AppendPositionTag_02041a90(buffer, 0, 0x50);
+        func_02042084(buffer, data_ov020_0218dc91, 0x100, 0);
 #endif
 
 #if defined(jpn)
-        OpenTextWindow_0205d304(arg0->unknown_2b4_, var11, 0, 0, 0, 1, 0);
+        OpenTextWindow_0205d304(scene->windowManager_2b4_, buffer, 0, 0, 0, 1, 0);
 #else
-        OpenTextWindow_0205d304(arg0->unknown_2b4_, var11, 0, 0, 0, 1, 0, 0);
+        OpenTextWindow_0205d304(scene->windowManager_2b4_, buffer, 0, 0, 0, 1, 0, 0);
 #endif
-        UpdateTextWindowManager_0205d0e0(arg0->unknown_2b4_, 1);
-        UpdateTextWindowManager_0205d0e0(arg0->unknown_2b4_, 1);
-        DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_2b4_);
-        FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_2b4_);
-        CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)arg0->unknown_2b4_);
+        UpdateTextWindowManager_0205d0e0(scene->windowManager_2b4_, 1);
+        UpdateTextWindowManager_0205d0e0(scene->windowManager_2b4_, 1);
+        DrawTextWindows_0205d228((TextWindowManager_0205d228*)scene->windowManager_2b4_);
+        FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)scene->windowManager_2b4_);
+        CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)scene->windowManager_2b4_);
         Swap3DBuffers_020d86d0(0, 1);
         WaitForVBlank_020c9820();
         TurnOnMainDisplay_020c38d4();
-        volatile unsigned int* var13 = (volatile unsigned int*)0x4000000;
-        *var13 = (*var13 & ~0x1f00) | 0x200;
+        volatile unsigned int* mainDisplayControl = (volatile unsigned int*)0x4000000;
+        *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | 0x200;
         func_020bbcb4();
         Swap3DBuffers_020d86d0(0, 1);
 
-        while (arg0->unknown_0_ != -1) {
+        while (scene->unknown_0_ != -1) {
             UpdateInput_02012efc();
             if (g_keyManager.TestKeysPressed(1) || g_keyManager.TestKeysPressed(2) ||
                 g_keyManager.TestKeysPressed(0x400) || g_keyManager.TestKeysPressed(0x800) ||
@@ -417,24 +417,24 @@ extern "C" ARM void func_ov020_0218b710(Struct_ov020_0218b710_5* arg0) {
             Swap3DBuffers_020d86d0(0, 1);
         }
 
-        void* var14 = arg0->unknown_470_.GetSignedAllocator();
-        arg0->unknown_470_.Destroy();
-        func_02012da4(&gMainHeap_02114e20, var14);
+        void* block = scene->allocator_470_.GetSignedAllocator();
+        scene->allocator_470_.Destroy();
+        func_02012da4(&gMainHeap_02114e20, block);
     }
 
     WaitForVBlank_020c9820();
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
     volatile unsigned short* var15 = (volatile unsigned short*)0x4000008;
-    volatile unsigned short* var16 = (volatile unsigned short*)0x400100a;
+    volatile unsigned short* controlRegister = (volatile unsigned short*)0x400100a;
     var15[0] = (var15[0] & ~0x3) | 0x1;
     var15[1] = var15[1] & ~0x3;
     var15[2] = (var15[2] & ~0x3) | 0x2;
     var15[3] = (var15[3] & ~0x3) | 0x3;
     *(volatile unsigned short*)0x4001008 = *(volatile unsigned short*)0x4001008 & ~0x3;
-    var16[0] = (var16[0] & ~0x3) | 0x1;
-    var16[1] = (var16[1] & ~0x3) | 0x2;
-    var16[2] = (var16[2] & ~0x3) | 0x3;
+    controlRegister[0] = (controlRegister[0] & ~0x3) | 0x1;
+    controlRegister[1] = (controlRegister[1] & ~0x3) | 0x2;
+    controlRegister[2] = (controlRegister[2] & ~0x3) | 0x3;
 
     LockStagedTextureVRAMCopying();
     MapVRAMBanksToTextureImage(1);
@@ -444,259 +444,259 @@ extern "C" ARM void func_ov020_0218b710(Struct_ov020_0218b710_5* arg0) {
     UpdateVRAMStagingVRAMBanks();
     UnlockStagedTextureVRAMCopying();
 
-    arg0->unknown_470_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x10000), 0x10000);
-    ((TextureArena*)(arg0->unknown_244_))->Initialize(0x4000, 0x400);
-    char* var17 = GetMessageWindow_020421a0();
-    InitMessageWindow_02042c68(var17);
-    CloseMessageWindow_02043124(var17);
-    func_020440a4(var17);
+    scene->allocator_470_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x10000), 0x10000);
+    ((TextureArena*)(scene->textureArena_244_))->Initialize(0x4000, 0x400);
+    char* messageWindow = GetMessageWindow_020421a0();
+    InitMessageWindow_02042c68(messageWindow);
+    CloseMessageWindow_02043124(messageWindow);
+    func_020440a4(messageWindow);
 #if defined(jpn)
-    *(char**)(var17 + 0x1c4c) = arg0->unknown_244_;
+    *(char**)(messageWindow + 0x1c4c) = scene->textureArena_244_;
 #else
-    *(char**)(var17 + 0x1e28) = arg0->unknown_244_;
+    *(char**)(messageWindow + 0x1e28) = scene->textureArena_244_;
 #endif
-    ((TextureArena*)((TextureVRAMArea_0203d028*)arg0->unknown_244_))->Reset();
-    ((TextureArena*)(arg0->unknown_244_))->Restore();
-    InitMessageGlyphs_020432c4(var17);
-    ((TextureArena*)(arg0->unknown_244_))->Save();
-    arg0->unknown_0_ = 100;
-    arg0->unknown_4_ = -1;
+    ((TextureArena*)((TextureVRAMArea_0203d028*)scene->textureArena_244_))->Reset();
+    ((TextureArena*)(scene->textureArena_244_))->Restore();
+    InitMessageGlyphs_020432c4(messageWindow);
+    ((TextureArena*)(scene->textureArena_244_))->Save();
+    scene->unknown_0_ = 100;
+    scene->unknown_4_ = -1;
 
-    if (GetGameMode_0200fb9c((char*)var0) == 6) {
-        if (GetTitleState_0201201c(var0) == 0) {
+    if (GetGameMode_0200fb9c((char*)gameState) == 6) {
+        if (GetTitleState_0201201c(gameState) == 0) {
 #if defined(jpn)
-            func_ov020_0218cf8c(arg0);
+            func_ov020_0218cf8c(scene);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
-            arg0->unknown_4e4_ = 2000;
+            scene->timerMs_4e4_ = 2000;
             for (;;) {
-                if (!inline_ov020_0218b710(arg0)) break;
-                func_ov020_0218d854(arg0);
+                if (!inline_ov020_0218b710(scene)) break;
+                UpdateSceneTimer_ov020_0218d854(scene);
                 WaitForVBlank_020c9820();
                 Swap3DBuffers_020d86d0(0, 1);
             }
-            START_FADE(arg0, 0, 1500);
-            arg0->unknown_4e4_ = 7000;
+            START_FADE(scene, 0, 1500);
+            scene->timerMs_4e4_ = 7000;
             for (;;) {
-                if (!func_ov020_0218d898(arg0)) {
-                    if (!inline_ov020_0218b710(arg0)) break;
-                    func_ov020_0218d854(arg0);
+                if (!IsSceneBrightnessFading_ov020_0218d898(scene)) {
+                    if (!inline_ov020_0218b710(scene)) break;
+                    UpdateSceneTimer_ov020_0218d854(scene);
                     UpdateInput_02012efc();
-                    if (arg0->unknown_4e4_ <= 2500) {
+                    if (scene->timerMs_4e4_ <= 2500) {
                         if (g_keyManager.TestKeysPressed(0xc0b) || g_touchInput.pressed_ != 0) break;
                     }
                 }
-                func_ov020_0218d644(arg0);
+                UpdateSceneBrightness_ov020_0218d644(scene);
                 WaitForVBlank_020c9820();
                 Swap3DBuffers_020d86d0(0, 1);
             }
-            START_FADE(arg0, -16, 1000);
-            WAIT_FADE(arg0)
-            arg0->unknown_4e4_ = 1000;
-            WAIT_TIMER(arg0)
+            START_FADE(scene, -16, 1000);
+            WAIT_FADE(scene)
+            scene->timerMs_4e4_ = 1000;
+            WAIT_TIMER(scene)
 
-            func_ov020_0218d32c(arg0, 0);
+            func_ov020_0218d32c(scene, 0);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
-            SetSceneSubBrightnessWithDurationMs_ov020_0218d800((Struct_ov020_0218b710_2*)(arg0), 0, 1500);
-            arg0->unknown_4e4_ = 6000;
+            SetSceneSubBrightnessWithDurationMs_ov020_0218d800((Struct_ov020_0218b710_2*)(scene), 0, 1500);
+            scene->timerMs_4e4_ = 6000;
             for (;;) {
-                if (!inline_ov020_0218b710_2(arg0)) {
-                    if (!inline_ov020_0218b710(arg0)) break;
-                    func_ov020_0218d854(arg0);
+                if (!inline_ov020_0218b710_2(scene)) {
+                    if (!inline_ov020_0218b710(scene)) break;
+                    UpdateSceneTimer_ov020_0218d854(scene);
                     UpdateInput_02012efc();
                     if (g_keyManager.TestKeysPressed(0xc0b) || g_touchInput.pressed_ != 0) break;
                 }
-                func_ov020_0218d644(arg0);
+                UpdateSceneBrightness_ov020_0218d644(scene);
                 WaitForVBlank_020c9820();
                 Swap3DBuffers_020d86d0(0, 1);
             }
-            SetSceneSubBrightnessWithDurationMs_ov020_0218d800((Struct_ov020_0218b710_2*)(arg0), -16, 1000);
-            WAIT_FADE(arg0)
-            arg0->unknown_4e4_ = 1000;
-            WAIT_TIMER(arg0)
+            SetSceneSubBrightnessWithDurationMs_ov020_0218d800((Struct_ov020_0218b710_2*)(scene), -16, 1000);
+            WAIT_FADE(scene)
+            scene->timerMs_4e4_ = 1000;
+            WAIT_TIMER(scene)
 #else
             Set3DClearColorAndDepth_020c5588(0x7fff, 0x1f, 0x7fff, 0, 0);
-            func_ov020_0218cd98(arg0);
+            func_ov020_0218cd98(scene);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
-            arg0->unknown_4e4_ = 2000;
-            WAIT_TIMER(arg0)
+            scene->timerMs_4e4_ = 2000;
+            WAIT_TIMER(scene)
 
-            START_FADE(arg0, 0, 500);
-            arg0->unknown_4e4_ = 3000;
+            START_FADE(scene, 0, 500);
+            scene->timerMs_4e4_ = 3000;
             for (;;) {
-                if (!inline_ov020_0218b710_2(arg0)) {
-                    if (!inline_ov020_0218b710(arg0)) break;
-                    func_ov020_0218d854(arg0);
+                if (!inline_ov020_0218b710_2(scene)) {
+                    if (!inline_ov020_0218b710(scene)) break;
+                    UpdateSceneTimer_ov020_0218d854(scene);
                     UpdateInput_02012efc();
                 }
-                func_ov020_0218d644(arg0);
+                UpdateSceneBrightness_ov020_0218d644(scene);
                 WaitForVBlank_020c9820();
                 Swap3DBuffers_020d86d0(0, 1);
             }
-            START_FADE(arg0, -16, 500);
-            WAIT_FADE(arg0)
-            arg0->unknown_4e4_ = 1000;
-            WAIT_TIMER(arg0)
+            START_FADE(scene, -16, 500);
+            WAIT_FADE(scene)
+            scene->timerMs_4e4_ = 1000;
+            WAIT_TIMER(scene)
 
-            func_ov020_0218cf8c(arg0);
+            func_ov020_0218cf8c(scene);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
-            START_FADE(arg0, 0, 1500);
-            arg0->unknown_4e4_ = 7000;
+            START_FADE(scene, 0, 1500);
+            scene->timerMs_4e4_ = 7000;
             for (;;) {
-                if (!func_ov020_0218d898(arg0)) {
-                    if (!inline_ov020_0218b710(arg0)) break;
-                    func_ov020_0218d854(arg0);
+                if (!IsSceneBrightnessFading_ov020_0218d898(scene)) {
+                    if (!inline_ov020_0218b710(scene)) break;
+                    UpdateSceneTimer_ov020_0218d854(scene);
                     UpdateInput_02012efc();
-                    if (arg0->unknown_4e4_ <= 2500) {
+                    if (scene->timerMs_4e4_ <= 2500) {
                         if (g_keyManager.TestKeysPressed(0xf0b) || g_touchInput.pressed_ != 0) break;
                     }
                 }
-                func_ov020_0218d644(arg0);
+                UpdateSceneBrightness_ov020_0218d644(scene);
                 WaitForVBlank_020c9820();
                 Swap3DBuffers_020d86d0(0, 1);
             }
-            START_FADE(arg0, -16, 1000);
-            WAIT_FADE(arg0)
-            arg0->unknown_4e4_ = 1000;
-            WAIT_TIMER(arg0)
+            START_FADE(scene, -16, 1000);
+            WAIT_FADE(scene)
+            scene->timerMs_4e4_ = 1000;
+            WAIT_TIMER(scene)
 
-            func_ov020_0218d32c(arg0, 0);
+            func_ov020_0218d32c(scene, 0);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
-            START_FADE(arg0, 0, 1500);
-            arg0->unknown_4e4_ = 6000;
+            START_FADE(scene, 0, 1500);
+            scene->timerMs_4e4_ = 6000;
             for (;;) {
-                if (!inline_ov020_0218b710_2(arg0)) {
-                    if (!inline_ov020_0218b710(arg0)) break;
-                    func_ov020_0218d854(arg0);
+                if (!inline_ov020_0218b710_2(scene)) {
+                    if (!inline_ov020_0218b710(scene)) break;
+                    UpdateSceneTimer_ov020_0218d854(scene);
                     UpdateInput_02012efc();
                     if (g_keyManager.TestKeysPressed(0xf0b) || g_touchInput.pressed_ != 0) break;
                 }
-                func_ov020_0218d644(arg0);
+                UpdateSceneBrightness_ov020_0218d644(scene);
                 WaitForVBlank_020c9820();
                 Swap3DBuffers_020d86d0(0, 1);
             }
-            START_FADE(arg0, -16, 1000);
-            WAIT_FADE(arg0)
-            arg0->unknown_4e4_ = 1000;
-            WAIT_TIMER(arg0)
+            START_FADE(scene, -16, 1000);
+            WAIT_FADE(scene)
+            scene->timerMs_4e4_ = 1000;
+            WAIT_TIMER(scene)
             Set3DClearColorAndDepth_020c5588(0, 0x1f, 0x7fff, 0, 0);
 #endif
         }
-        SetTitleState_02012010(var0, 5);
-        SetGameMode_0200fb94((char*)var0, 0);
-        SetTitleIdleTimeoutEnabled_02012028(var0, 1);
+        SetTitleState_02012010(gameState, 5);
+        SetGameMode_0200fb94((char*)gameState, 0);
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 1);
     } else {
-        SetTitleState_02012010(var0, 0);
-        func_ov020_0218c98c(arg0);
+        SetTitleState_02012010(gameState, 0);
+        func_ov020_0218c98c(scene);
         TurnOnMainDisplay_020c38d4();
         *(volatile unsigned int*)0x4001000 |= 0x10000;
-        ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)var17);
-        InitChoiceList_0205c790(arg0->unknown_c_);
-        arg0->unknown_bd_ = 1;
-        arg0->unknown_bc_ = 1;
+        ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)messageWindow);
+        InitChoiceList_0205c790(scene->choiceList_c_);
+        scene->unknown_bd_ = 1;
+        scene->unknown_bc_ = 1;
 #if defined(jpn)
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
             Struct_ov020_0218b710_6 var18 = *(Struct_ov020_0218b710_6*)data_ov020_0218da90;
             for (int var19 = 0; var19 < 8; var19++) {
-                AddChoiceListEntry_0205cb74(arg0->unknown_c_, (int)(var18.unknown_0_ + var19 * 0x20));
-                DrawMessageGlyphs_0204359c(var17, 0x80);
-                UpdateMessageWindowGraphics_020439b0(var17, 0);
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(var18.unknown_0_ + var19 * 0x20));
+                DrawMessageGlyphs_0204359c(messageWindow, 0x80);
+                UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(arg0->unknown_c_, 1, 8);
+            func_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
             Struct_ov020_0218b710_7 var20 = *(Struct_ov020_0218b710_7*)data_ov020_0218d9b0;
             for (int var21 = 0; var21 < 7; var21++) {
-                AddChoiceListEntry_0205cb74(arg0->unknown_c_, (int)(var20.unknown_0_ + var21 * 0x20));
-                DrawMessageGlyphs_0204359c(var17, 0x80);
-                UpdateMessageWindowGraphics_020439b0(var17, 0);
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(var20.unknown_0_ + var21 * 0x20));
+                DrawMessageGlyphs_0204359c(messageWindow, 0x80);
+                UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(arg0->unknown_c_, 1, 7);
+            func_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
         }
-        arg0->unknown_c0_ = 0x3e;
-        arg0->unknown_c2_ = 0x28;
-        func_0205dfa8(arg0->unknown_c_);
+        scene->choiceListX_c0_ = 0x3e;
+        scene->choiceListY_c2_ = 0x28;
+        func_0205dfa8(scene->choiceList_c_);
 #else
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
-            for (int var22 = 0; var22 < 8; var22++) {
-                AddChoiceListEntry_0205cb74(arg0->unknown_c_, (int)(data_ov020_0218da90 + var22 * 0x20));
-                DrawMessageGlyphs_0204359c(var17, 0x10);
-                UpdateMessageWindowGraphics_020439b0(var17, 0);
+            for (int i = 0; i < 8; i++) {
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(data_ov020_0218da90 + i * 0x20));
+                DrawMessageGlyphs_0204359c(messageWindow, 0x10);
+                UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(arg0->unknown_c_, 1, 8);
+            func_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
-            for (int var23 = 0; var23 < 7; var23++) {
-                AddChoiceListEntry_0205cb74(arg0->unknown_c_, (int)(data_ov020_0218d9b0 + var23 * 0x20));
-                DrawMessageGlyphs_0204359c(var17, 0x10);
-                UpdateMessageWindowGraphics_020439b0(var17, 0);
+            for (int i = 0; i < 7; i++) {
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(data_ov020_0218d9b0 + i * 0x20));
+                DrawMessageGlyphs_0204359c(messageWindow, 0x10);
+                UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
-            func_ov020_0218c7f0(arg0->unknown_c_, 1, 7);
+            func_ov020_0218c7f0(scene->choiceList_c_, 1, 7);
         }
-        func_0205cc50(arg0->unknown_c_, 0, -4);
-        int var24 = (0x100 - arg0->unknown_c4_) >> 1;
-        int var25 = (0xc0 - arg0->unknown_c6_) >> 2;
-        arg0->unknown_c0_ = var24;
-        arg0->unknown_c2_ = var25;
-        func_0205cc50(arg0->unknown_c_, 0, -4);
+        func_0205cc50(scene->choiceList_c_, 0, -4);
+        int x = (0x100 - scene->choiceListWidth_c4_) >> 1;
+        int y = (0xc0 - scene->choiceListHeight_c6_) >> 2;
+        scene->choiceListX_c0_ = x;
+        scene->choiceListY_c2_ = y;
+        func_0205cc50(scene->choiceList_c_, 0, -4);
 #endif
-        SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)arg0->unknown_2c_, 0);
-        SetMenuCursorIndex_0205bb04(arg0->unknown_7c_, 0);
+        SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)scene->touchMenuCursor_2c_, 0);
+        SetMenuCursorIndex_0205bb04(scene->keyMenuCursor_7c_, 0);
         MapVRAMBanksToMainObj(2);
 
-        BackgroundLoader* var26 = BackgroundLoader::GetInstance();
-        char* var27 = GetMessageWindow_020421a0();
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        char* messageWindow = GetMessageWindow_020421a0();
         for (;;) {
-            UpdateMessageWindowSpriteLoad_02043368(var27);
+            UpdateMessageWindowSpriteLoad_02043368(messageWindow);
 #if defined(jpn)
-            if (((unsigned char*)var27)[0x237] == 2) break;
+            if (((unsigned char*)messageWindow)[0x237] == 2) break;
 #else
-            if (((unsigned char*)var27)[0x2e7] == 2) break;
+            if (((unsigned char*)messageWindow)[0x2e7] == 2) break;
 #endif
-            var26->RemoveAllLocks();
+            backgroundLoader->RemoveAllLocks();
         }
 
-        char* var28 = func_0203bd08();
-        ResetOAMManager_0203bd24(var28);
+        char* oamManager = func_0203bd08();
+        ResetOAMManager_0203bd24(oamManager);
         ResetSoundEffects_0205e8ec((SoundEffectManager_0205e8ec*)gSoundEffectManager_02108760);
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, 2);
-        while (arg0->unknown_0_ != -1) {
+        while (scene->unknown_0_ != -1) {
             UpdateInput_02012efc();
-            if (++arg0->unknown_4_ >= 0xffffff) {
-                arg0->unknown_4_ = 1;
+            if (++scene->unknown_4_ >= 0xffffff) {
+                scene->unknown_4_ = 1;
             }
             ResetGeometryEngine_020c52e8();
             ResetMatrixStacks_020c5414();
             *(volatile unsigned short*)0x4000060 &= 0xcfdf;
-            switch (arg0->unknown_0_) {
+            switch (scene->unknown_0_) {
             case 100:
-                func_ov020_0218c840(arg0);
+                func_ov020_0218c840(scene);
                 break;
             default:
-                arg0->unknown_0_ = -1;
+                scene->unknown_0_ = -1;
                 break;
             }
             Swap3DBuffers_020d86d0(0, 1);
-            CleanInvalidateOAMBuffers_0203bd88(var28);
+            CleanInvalidateOAMBuffers_0203bd88(oamManager);
             WaitForVBlank_020c9820();
-            UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)var28);
+            UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)oamManager);
             func_020bbcb4();
             UpdateSound_020bbd9c();
             WriteBrightnessRegister_020c39a0((short*)0x400006c, 0);
             WriteBrightnessRegister_020c39a0((short*)0x400106c, 0);
         }
 
-        if (GetGameMode_0200fb9c((char*)var0) == 0) {
-            SetTitleState_02012010(var0, 6);
-        } else if (GetGameMode_0200fb9c((char*)var0) == 5) {
-            SetTitleState_02012010(var0, 6);
+        if (GetGameMode_0200fb9c((char*)gameState) == 0) {
+            SetTitleState_02012010(gameState, 6);
+        } else if (GetGameMode_0200fb9c((char*)gameState) == 5) {
+            SetTitleState_02012010(gameState, 6);
         }
     }
 
-    func_ov020_0218d8d8((Struct_ov020_0218b710_3*)arg0);
-    ((TextureArena*)((TextureVRAMArea_0203d028*)arg0->unknown_244_))->Reset();
+    func_ov020_0218d8d8((Struct_ov020_0218b710_3*)scene);
+    ((TextureArena*)((TextureVRAMArea_0203d028*)scene->textureArena_244_))->Reset();
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
 }
