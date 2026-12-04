@@ -9,13 +9,13 @@
 extern "C" void func_ov009_02184848(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 
-// USA: func_ov003_0217e67c
-extern "C" ARM void func_ov003_0217e67c(char* arg0) {
-    int var0 = *(int*)(arg0 + 0x1c);
-    if (var0 != 0) {
-        func_ov009_02184848(var0);
-        *(int*)(arg0 + 0x1c) = 0;
+// USA: CloseCompanionCreation_ov003_0217e67c
+extern "C" ARM void CloseCompanionCreation_ov003_0217e67c(char* task) {
+    int companionCreationMenu = *(int*)(task + 0x1c);
+    if (companionCreationMenu != 0) {
+        func_ov009_02184848(companionCreationMenu);
+        *(int*)(task + 0x1c) = 0;
         PopSubOverlay_020a1f4c(1);
     }
-    ((SafeAllocator*)(arg0 + 8))->Destroy();
+    ((SafeAllocator*)(task + 8))->Destroy();
 }

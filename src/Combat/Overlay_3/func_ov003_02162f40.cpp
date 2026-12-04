@@ -89,7 +89,7 @@ extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2 *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
-extern "C" void func_ov003_0217e5dc(Struct_ov003_02162f40_3 *, unsigned char);
+extern "C" void QueueCompanionCreationTask_ov003_0217e5dc(Struct_ov003_02162f40_3 *, unsigned char);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" Struct_ov003_0216253c *func_ov003_02160bd0(void *, int);
 extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198 *, int, int);
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
             arg0->unknown_470_        = 0;
             unsigned char var2 = arg0->unknown_490_ - 0x25;
             Struct_ov003_02162f40_3 *var3  = (Struct_ov003_02162f40_3 *) GetGameResources();
-            func_ov003_0217e5dc(var3, var2);
+            QueueCompanionCreationTask_ov003_0217e5dc(var3, var2);
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
             arg0->unknown_4a3_  = 0x10;
             arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;

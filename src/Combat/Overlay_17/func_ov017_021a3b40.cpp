@@ -12,7 +12,7 @@ extern "C" void func_ov003_0217e580(int* arg0);
 extern "C" void func_ov017_021b2f0c(void*);
 struct Struct_ov017_021a3b40_2;
 extern "C" void func_ov017_021b6b5c(Struct_ov017_021a3b40_2* arg0);
-extern "C" void func_ov003_0217eec4(int* arg0);
+extern "C" void DrawCompanionCreationTask2D_ov003_0217eec4(int* task);
 extern "C" void func_ov017_021aad8c(void* arg0);
 extern "C" void func_ov017_021accfc(void*);
 struct Struct_ov017_021a3b40_3;
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		func_ov017_021b6b5c((Struct_ov017_021a3b40_2*)arg1);
 		break;
 	case 0x18:
-		func_ov003_0217eec4((int*)arg1);
+		DrawCompanionCreationTask2D_ov003_0217eec4((int*)arg1);
 		break;
 	case 0x1a:
 		func_ov017_021aad8c(arg1);
