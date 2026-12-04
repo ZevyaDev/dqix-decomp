@@ -48,7 +48,7 @@ extern "C" int func_ov000_0215fc60(char*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
-extern "C" Struct_ov026_021d8ba0_6* func_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
+extern "C" Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" int IsDead_02010088(Struct_02010088*);
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov026_021dd3dc(Struct_ov000_02161e30* arg0, Struct_ov000
         for (var7 = 0; var7 < 4; var7++) {
             if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var7)) continue;
             if (var7 != 0 && !GetCompanionByIndex_0200ff58(var5, var7)) continue;
-            Struct_ov026_021d8ba0_6* var10 = func_ov026_021dae60(arg2, var7);
+            Struct_ov026_021d8ba0_6* var10 = FindPartyMemberPanel_ov026_021dae60(arg2, var7);
             if (!var10) continue;
             if (var10->unknown_1c_ == 6) {
                 var8 = 1;
@@ -111,7 +111,7 @@ extern "C" ARM int func_ov026_021dd3dc(Struct_ov000_02161e30* arg0, Struct_ov000
             if (GetCompanionByIndex_0200ff58(var5, var7)) continue;
             GameObject* var12 = var5->GetCombatantByIndex(var7);
             if (!var12) continue;
-            Struct_ov026_021d8ba0_6* var13 = func_ov026_021dae60(arg2, var7);
+            Struct_ov026_021d8ba0_6* var13 = FindPartyMemberPanel_ov026_021dae60(arg2, var7);
             if (!var13) continue;
             int var14 = 0;
             if (var13->unknown_1c_ == 6) {

@@ -52,7 +52,7 @@ extern "C" ARM int func_ov004_02163c40(void* arg0) {
     int var11 = IsBrightnessTransitionActive(GetGameResources());
     if (var11 && !gTreasureMapScreen_ov004_02171010->unknown_18fe_) return 0;
     if (!gTreasureMapScreen_ov004_02171010->unknown_18f4_) return 0;
-    if (GetMessageWindow_020421a0()->unknown_998_) return 0;
+    if (GetMessageWindow_020421a0()->isOpen_998_) return 0;
     if (!gTreasureMapScreen_ov004_02171010->unknown_18fe_) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     }

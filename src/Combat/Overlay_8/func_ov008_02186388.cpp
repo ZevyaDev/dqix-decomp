@@ -314,7 +314,7 @@ extern "C" ARM void func_ov008_02186388(Struct_ov008_021842a0_2* arg0)
     }
     if (var5 == 4)
     {
-        if (var3->unknown_9a0_ != 3)
+        if (var3->messageState_9a0_ != 3)
             return;
         int var20;
         int var21;

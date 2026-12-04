@@ -68,9 +68,9 @@ struct BattleAction_ov000_0215440c;
 struct ActionActor_ov000_02160094 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };
 struct ActionTarget_ov000_021600f8 { int unknown_0_; char unknown_4_[8]; int unknown_c_; char unknown_10_[8]; unsigned char unknown_18_; char unknown_19_[2]; unsigned char unknown_1b_; };
 #if defined(jpn)
-struct MessageWindow_02021b84 { char unknown_0_[0x868]; int unknown_998_; };
+struct MessageWindow_02021b84 { char unknown_0_[0x868]; int isOpen_998_; };
 #else
-struct MessageWindow_02021b84 { char unknown_0_[0x998]; int unknown_998_; };
+struct MessageWindow_02021b84 { char unknown_0_[0x998]; int isOpen_998_; };
 #endif
 
 struct SoundEffectManager_02108760;
@@ -203,10 +203,10 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
             StartMessage_0204500c(var12, var16, 0, 0xe3);
 #endif
 
-            var12->unknown_998_ = 1;
+            var12->isOpen_998_ = 1;
             return;
         }
-        if (var12->unknown_998_) return;
+        if (var12->isOpen_998_) return;
         ClearBattleSceneFlags_ov000_02160fbc(arg0, 0x1000000);
         return;
     }

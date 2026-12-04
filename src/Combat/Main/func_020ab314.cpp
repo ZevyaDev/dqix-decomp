@@ -67,7 +67,7 @@ extern const char data_020f1bf0[];
 extern "C" int ReadSaveMemory_02075910(int, void*, unsigned int, int);
 extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
 extern "C" int func_020ac864(int);
-extern "C" void func_02011544(Struct_02011544*);
+extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 extern "C" int ComputeCRC32_01ff85b8(void*, int);
 extern "C" void* func_0205ec34();
 extern "C" Struct_020ab314_3* GetQuestManager_02094d6c();
@@ -115,7 +115,7 @@ extern "C" ARM int func_020ab314(int* arg0, int arg1, int arg2) {
         }
     }
     if (!var2) {
-        func_02011544((Struct_02011544*)var0);
+        RequestErrorScreen_02011544((Struct_02011544*)var0);
         BackgroundLoader::RemoveLockGlobal();
         return 0;
     }

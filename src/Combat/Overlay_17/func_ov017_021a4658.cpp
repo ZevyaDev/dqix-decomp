@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov017_021b2f64(unsigned char* arg0);
+extern "C" void ResetPartyMemberModelLoadTask_ov017_021b2f64(unsigned char* task);
 
 // USA: GetPartyMemberModelLoadTask_ov017_021a4658
 extern "C" ARM unsigned char* GetPartyMemberModelLoadTask_ov017_021a4658(unsigned char* gameResources, int memberIndex) {
@@ -30,7 +30,7 @@ extern "C" ARM unsigned char* GetPartyMemberModelLoadTask_ov017_021a4658(unsigne
         if (freeSlotBase[0x373e] == 0) {
             unsigned char* loadTask = gameResources + 0x373c + slot * 0x48;
 #endif
-            func_ov017_021b2f64(loadTask);
+            ResetPartyMemberModelLoadTask_ov017_021b2f64(loadTask);
 #if defined(jpn)
             return gameResources + 0x352c + slot * 0x48;
 #else

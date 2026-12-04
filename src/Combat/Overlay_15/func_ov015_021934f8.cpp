@@ -51,28 +51,28 @@ struct Struct_ov015_021934f8_2 {
 
 struct Struct_ov015_021934f8_3 {
     char unknown_0_[0x3c];
-    int unknown_3c_[4];
-    int unknown_4c_[6];
-    char unknown_64_[0x70 - 0x64];
-    char unknown_70_[0x84 - 0x70];
-    void* unknown_84_;
-    SafeAllocator unknown_88_;
-    SafeAllocator unknown_9c_;
-    SafeAllocator unknown_b0_;
+    int menuTables_3c_[4];
+    int itemTable_4c_[6];
+    char monsterTable_64_[0x70 - 0x64];
+    char monsterBattleDataTable_70_[0x84 - 0x70];
+    void* pScreenBitmap_84_;
+    SafeAllocator itemTableAllocator_88_;
+    SafeAllocator monsterTableAllocator_9c_;
+    SafeAllocator monsterBattleDataTableAllocator_b0_;
     char unknown_c4_[0x124 - 0xc4];
-    char unknown_124_[0x194 - 0x124];
-    int unknown_194_;
-    int unknown_198_;
+    char textureArena_124_[0x194 - 0x124];
+    int menuMode_194_;
+    int otherMenuMode_198_;
     char unknown_19c_[0x1a4 - 0x19c];
-    int unknown_1a4_;
+    int menuPage_1a4_;
     char unknown_1a8_[0x22c - 0x1a8];
-    unsigned long long unknown_230_;
-    unsigned long long unknown_238_;
-    unsigned long long unknown_240_;
-    unsigned long long unknown_248_;
-    float unknown_250_;
+    unsigned long long msSinceFPSUpdate_230_;
+    unsigned long long passEndMicroseconds_238_;
+    unsigned long long updateEndMicroseconds_240_;
+    unsigned long long averageFrameMicroseconds_248_;
+    float fps_250_;
     char unknown_254_[0x268 - 0x250];
-    char unknown_26c_[0x52];
+    char pageCursorRows_26c_[0x52];
 };
 
 extern "C" void SetResources_0200fb84(int*, int);
@@ -107,7 +107,7 @@ extern "C" void InitKeyControlledCamera_020a2cf0(struct Struct_0204a120_2*);
 extern "C" void InitFollowCamera_020a2010(void*);
 extern "C" void DisableCameraFollow_020a27a0(void*);
 extern "C" void SetCamera_020100c4(GameState*, int);
-extern "C" void func_ov015_02192544(void*);
+extern "C" void ResetCharaViewerCamera_ov015_02192544(void*);
 extern "C" void LoadSoundEffectSet_0205ea20(void*, int);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" void TurnOnMainDisplay_020c38d4();
@@ -159,28 +159,28 @@ extern "C" int func_020e052c(void*, void*, const char*, void*, short, unsigned c
 #define MASTER_BRIGHT_SUB ((short*)0x0400106c)
 #define BG0HOFS_SUB (*(volatile int*)0x04001010)
 
-// USA: func_ov015_021934f8
-extern "C" ARM void func_ov015_021934f8(Struct_ov015_021934f8_3* arg0)
+// USA: RunCharaViewer_ov015_021934f8
+extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene)
 {
-    GameState* var0 = GameState::GetInstance();
-    if (var0 == NULL)
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == NULL)
         return;
-    SetResources_0200fb84((int*)var0, (int)arg0);
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    var1->MaybeReset();
-    FontLoader_0208cb08* var2 = GetFontLoader_02094a00();
-    ClearLoadedFontSetForSize_02094b3c(var2, 10);
-    ClearLoadedFontSetForSize_02094b3c(var2, 12);
-    RequestFontLoad_02094b34(var2, 0x69, 0, 0, 0);
-    ClearLoadedFontSet_02094b38(var2, 0x69);
-    ClearLoadedFontSet_02094b38(var2, 0);
-    while (!UpdateFontLoad_02094b4c(var2))
-        var1->RemoveAllLocks();
+    SetResources_0200fb84((int*)gameState, (int)scene);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    backgroundLoader->MaybeReset();
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    ClearLoadedFontSetForSize_02094b3c(fontLoader, 10);
+    ClearLoadedFontSetForSize_02094b3c(fontLoader, 12);
+    RequestFontLoad_02094b34(fontLoader, 0x69, 0, 0, 0);
+    ClearLoadedFontSet_02094b38(fontLoader, 0x69);
+    ClearLoadedFontSet_02094b38(fontLoader, 0);
+    while (!UpdateFontLoad_02094b4c(fontLoader))
+        backgroundLoader->RemoveAllLocks();
 
     WriteBrightnessRegister_020c39a0(MASTER_BRIGHT, -16);
     WriteBrightnessRegister_020c39a0(MASTER_BRIGHT_SUB, -16);
-    char* var3 = (char*)func_0203bd08();
-    ResetOAMManager_0203bd24(var3);
+    char* oamManager = (char*)func_0203bd08();
+    ResetOAMManager_0203bd24(oamManager);
     LockStagedTextureVRAMCopying();
     MapVRAMBanksToLCDC(0x1ff);
     func_020ca458(0, 0x6800000, 0xa4000);
@@ -212,155 +212,155 @@ extern "C" ARM void func_ov015_021934f8(Struct_ov015_021934f8_3* arg0)
     BG0CNT = (BG0CNT & ~3) | 1;
     BG0CNTSUB = BG0CNTSUB & ~3;
     BG0HOFS_SUB = 0;
-    arg0->unknown_84_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x6000);
-    func_02028ddc(arg0->unknown_84_);
+    scene->pScreenBitmap_84_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x6000);
+    func_02028ddc(scene->pScreenBitmap_84_);
     SetPrintMode_02028d68(4);
     func_02028dec(1);
     InitializeTextureImageAllocation(3, 1);
     InitializeTexturePaletteVRAMAllocation((unsigned int)((void*)0x8000), 1);
-    func_ov015_02192600((struct Struct_ov015_02192600_3*)arg0);
+    func_ov015_02192600((struct Struct_ov015_02192600_3*)scene);
     Set3DClearColorAndDepth_020c5588(0x594a, 0x10, 0x7fff, 0, 0);
-    func_ov015_0218b810((struct Struct_ov015_0218b810*)&arg0->unknown_3c_);
-    func_ov015_0218ba44(&arg0->unknown_3c_, 0);
-    memset(arg0->unknown_26c_, 0, 0x52);
+    func_ov015_0218b810((struct Struct_ov015_0218b810*)&scene->menuTables_3c_);
+    func_ov015_0218ba44(&scene->menuTables_3c_, 0);
+    memset(scene->pageCursorRows_26c_, 0, 0x52);
 
-    arg0->unknown_88_.ResetAllocatorPointer();
+    scene->itemTableAllocator_88_.ResetAllocatorPointer();
 #if defined(jpn)
-    arg0->unknown_88_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x16c00), 0x16c00);
+    scene->itemTableAllocator_88_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x16c00), 0x16c00);
 #else
-    arg0->unknown_88_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x17600), 0x17600);
+    scene->itemTableAllocator_88_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x17600), 0x17600);
 #endif
-    arg0->unknown_88_.Reset();
-    func_020de848(arg0->unknown_4c_);
+    scene->itemTableAllocator_88_.Reset();
+    func_020de848(scene->itemTable_4c_);
 #if defined(jpn)
-    func_020e052c(arg0->unknown_4c_, &arg0->unknown_88_, gItemDataPath_020f2a38, data_ov015_0219480c, 9, 1);
+    func_020e052c(scene->itemTable_4c_, &scene->itemTableAllocator_88_, gItemDataPath_020f2a38, data_ov015_0219480c, 9, 1);
 #else
     BackgroundLoader::AddLockGlobal();
-    unsigned int var4;
-    void* var5;
-    var4 = 0;
-    var5 = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&var4));
-    if (var5 != NULL)
-        LoadItemTableByCategories_020dea64(arg0->unknown_4c_, &arg0->unknown_88_, var5, var4, data_ov015_02193cdc, 9);
+    unsigned int fileSize;
+    void* fileData;
+    fileSize = 0;
+    fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
+    if (fileData != NULL)
+        LoadItemTableByCategories_020dea64(scene->itemTable_4c_, &scene->itemTableAllocator_88_, fileData, fileSize, data_ov015_02193cdc, 9);
     BackgroundLoader::RemoveLockGlobal();
 #endif
 
-    arg0->unknown_9c_.ResetAllocatorPointer();
-    arg0->unknown_9c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x20000), 0x20000);
-    arg0->unknown_9c_.Reset();
-    ClearMonsterTable_0206efc4(arg0->unknown_64_);
-    func_0206efd8(arg0->unknown_64_, &arg0->unknown_9c_);
+    scene->monsterTableAllocator_9c_.ResetAllocatorPointer();
+    scene->monsterTableAllocator_9c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x20000), 0x20000);
+    scene->monsterTableAllocator_9c_.Reset();
+    ClearMonsterTable_0206efc4(scene->monsterTable_64_);
+    func_0206efd8(scene->monsterTable_64_, &scene->monsterTableAllocator_9c_);
 
-    arg0->unknown_b0_.ResetAllocatorPointer();
-    arg0->unknown_b0_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x20000), 0x20000);
-    arg0->unknown_b0_.Reset();
-    ClearMonsterBattleDataTable_020709d8(arg0->unknown_70_);
-    func_020709ec(arg0->unknown_70_, &arg0->unknown_b0_);
+    scene->monsterBattleDataTableAllocator_b0_.ResetAllocatorPointer();
+    scene->monsterBattleDataTableAllocator_b0_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x20000), 0x20000);
+    scene->monsterBattleDataTableAllocator_b0_.Reset();
+    ClearMonsterBattleDataTable_020709d8(scene->monsterBattleDataTable_70_);
+    func_020709ec(scene->monsterBattleDataTable_70_, &scene->monsterBattleDataTableAllocator_b0_);
 
-    Struct_ov015_021934f8 var6;
-    InitCamera_0202df68(&var6);
-    InitKeyControlledCamera_020a2cf0((struct Struct_0204a120_2*)&var6);
-    InitFollowCamera_020a2010(&var6);
-    DisableCameraFollow_020a27a0(&var6);
-    SetCamera_020100c4(var0, (int)&var6);
-    func_ov015_02192544(arg0);
+    Struct_ov015_021934f8 camera;
+    InitCamera_0202df68(&camera);
+    InitKeyControlledCamera_020a2cf0((struct Struct_0204a120_2*)&camera);
+    InitFollowCamera_020a2010(&camera);
+    DisableCameraFollow_020a27a0(&camera);
+    SetCamera_020100c4(gameState, (int)&camera);
+    ResetCharaViewerCamera_ov015_02192544(scene);
     LoadSoundEffectSet_0205ea20(&gSoundEffectManager_02108760, 0x65);
     WaitForVBlank_020c9820();
     TurnOnMainDisplay_020c38d4();
     DISPCNTSUB |= 0x10000;
-    ResetGameSpeedAndDeltaTime_02010124((GameState_0200f3a4_9*)var0);
+    ResetGameSpeedAndDeltaTime_02010124((GameState_0200f3a4_9*)gameState);
     func_020c3a0c(0);
     GetCurrentTimestamp();
-    Struct_ov015_021934f8_2* var7 = (Struct_ov015_021934f8_2*)GetMessageWindow_020421a0();
-    SetMessageWindowTextureArena_02042b30(var7, arg0->unknown_124_);
-    ((TextureArena*)((struct TextureVRAMArea_0203d028*)arg0->unknown_124_))->Reset();
-    ((TextureArena*)(arg0->unknown_124_))->Restore();
-    InitMessageGlyphs_020432c4(var7);
-    ((TextureArena*)(arg0->unknown_124_))->Save();
+    Struct_ov015_021934f8_2* messageWindow = (Struct_ov015_021934f8_2*)GetMessageWindow_020421a0();
+    SetMessageWindowTextureArena_02042b30(messageWindow, scene->textureArena_124_);
+    ((TextureArena*)((struct TextureVRAMArea_0203d028*)scene->textureArena_124_))->Reset();
+    ((TextureArena*)(scene->textureArena_124_))->Restore();
+    InitMessageGlyphs_020432c4(messageWindow);
+    ((TextureArena*)(scene->textureArena_124_))->Save();
 #if defined(jpn)
-    StartMessage_0204500c(var7, data_ov015_0219511b, 0);
+    StartMessage_0204500c(messageWindow, data_ov015_0219511b, 0);
 #else
-    StartMessage_0204500c(var7, data_ov015_02194528, 0, 0xe3);
+    StartMessage_0204500c(messageWindow, data_ov015_02194528, 0, 0xe3);
 #endif
-    var7->unknown_195a_ = 8;
-    for (unsigned int var8 = 0; var8 < 0x10; var8++)
+    messageWindow->unknown_195a_ = 8;
+    for (unsigned int i = 0; i < 0x10; i++)
     {
-        DrawMessageGlyphs_0204359c(var7, 0x10);
-        UpdateMessageWindowGraphics_020439b0(var7, 0);
+        DrawMessageGlyphs_0204359c(messageWindow, 0x10);
+        UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
     }
-    arg0->unknown_194_ = 0;
-    arg0->unknown_198_ = 2;
-    arg0->unknown_1a4_ = 0;
-    func_ov015_02192700(arg0);
+    scene->menuMode_194_ = 0;
+    scene->otherMenuMode_198_ = 2;
+    scene->menuPage_1a4_ = 0;
+    func_ov015_02192700(scene);
     func_02012de4(&gMainHeap_02114e20);
-    unsigned long long var9 = GetCurrentTimestamp();
+    unsigned long long previousTimestamp = GetCurrentTimestamp();
 
     for (;;)
     {
         UpdateInput_02012efc();
-        int var10;
+        int isExiting;
         if (g_keyManager.TestKeysHeld(4) && g_keyManager.TestKeysHeld(8))
-            var10 = 1;
-        else if (arg0->unknown_1a4_ == 0 && g_keyManager.TestKeysPressed(2))
-            var10 = 1;
+            isExiting = 1;
+        else if (scene->menuPage_1a4_ == 0 && g_keyManager.TestKeysPressed(2))
+            isExiting = 1;
         else
-            var10 = 0;
-        if (var10)
+            isExiting = 0;
+        if (isExiting)
         {
             func_020bc028(0);
             break;
         }
         if (g_keyManager.TestKeysPressed(8))
-            func_ov015_02192544(arg0);
-        switch (arg0->unknown_194_)
+            ResetCharaViewerCamera_ov015_02192544(scene);
+        switch (scene->menuMode_194_)
         {
         case 0:
-            func_ov015_02190e88(arg0);
+            func_ov015_02190e88(scene);
             break;
         case 1:
-            func_ov015_02191294(arg0);
+            func_ov015_02191294(scene);
             break;
         case 2:
-            func_ov015_02191668(arg0);
+            func_ov015_02191668(scene);
             break;
         }
-        func_ov015_02190d7c(arg0);
-        func_ov015_021901c8(arg0);
-        CleanInvalidateOAMBuffers_0203bd88(var3);
+        func_ov015_02190d7c(scene);
+        func_ov015_021901c8(scene);
+        CleanInvalidateOAMBuffers_0203bd88(oamManager);
         PlayPendingSound_0203aa08(&gSoundEffectManager_02108760);
         UpdateSound_020bbd9c();
 
-        unsigned long long var11 = arg0->unknown_240_;
-        arg0->unknown_240_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
-        if (arg0->unknown_238_ < arg0->unknown_240_)
+        unsigned long long previousUpdateEndMicroseconds = scene->updateEndMicroseconds_240_;
+        scene->updateEndMicroseconds_240_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
+        if (scene->passEndMicroseconds_238_ < scene->updateEndMicroseconds_240_)
         {
-            unsigned long long var12 = arg0->unknown_240_ - arg0->unknown_238_;
-            arg0->unknown_248_ = (var12 + arg0->unknown_248_) >> 1;
+            unsigned long long frameMicroseconds = scene->updateEndMicroseconds_240_ - scene->passEndMicroseconds_238_;
+            scene->averageFrameMicroseconds_248_ = (frameMicroseconds + scene->averageFrameMicroseconds_248_) >> 1;
         }
-        if (var11 < arg0->unknown_240_)
+        if (previousUpdateEndMicroseconds < scene->updateEndMicroseconds_240_)
         {
-            arg0->unknown_230_ += _ll_udiv(arg0->unknown_240_ - var11, 1000);
-            if (arg0->unknown_230_ > 1000)
+            scene->msSinceFPSUpdate_230_ += _ll_udiv(scene->updateEndMicroseconds_240_ - previousUpdateEndMicroseconds, 1000);
+            if (scene->msSinceFPSUpdate_230_ > 1000)
             {
-                arg0->unknown_230_ = 0;
-                arg0->unknown_250_ = 1000000.0f / func_0200c76c(arg0->unknown_248_);
+                scene->msSinceFPSUpdate_230_ = 0;
+                scene->fps_250_ = 1000000.0f / func_0200c76c(scene->averageFrameMicroseconds_248_);
             }
         }
-        var1->RemoveAllLocks();
-        arg0->unknown_238_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
+        backgroundLoader->RemoveAllLocks();
+        scene->passEndMicroseconds_238_ = _ll_udiv(GetCurrentTimestamp() * 64000, 33514);
         if (ReadBrightnessRegister_020c39c8((unsigned short volatile*)MASTER_BRIGHT) > -16)
             WaitForVBlank_020c9820();
         GetCurrentTimestamp();
-        UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)var3);
+        UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)oamManager);
         func_020290ac(1);
-        var0->CalculateDeltaTime(_ll_udiv((GetCurrentTimestamp() - var9) * 64000, 33514));
-        var9 = GetCurrentTimestamp();
+        gameState->CalculateDeltaTime(_ll_udiv((GetCurrentTimestamp() - previousTimestamp) * 64000, 33514));
+        previousTimestamp = GetCurrentTimestamp();
     }
 
-    ClearLoadedFontSet_02094b38(var2, 0x69);
-    CancelFontLoad_02094ab0(var2);
+    ClearLoadedFontSet_02094b38(fontLoader, 0x69);
+    CancelFontLoad_02094ab0(fontLoader);
     LoadSoundEffectSet_0205ea20(&gSoundEffectManager_02108760, 0x64);
-    InitFollowCamera_020a2010(&var6);
-    InitKeyControlledCamera_020a2cf0((struct Struct_0204a120_2*)&var6);
-    InitCamera_0202df68(&var6);
+    InitFollowCamera_020a2010(&camera);
+    InitKeyControlledCamera_020a2cf0((struct Struct_0204a120_2*)&camera);
+    InitCamera_0202df68(&camera);
 }

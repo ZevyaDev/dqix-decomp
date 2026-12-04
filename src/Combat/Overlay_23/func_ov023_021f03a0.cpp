@@ -40,9 +40,9 @@ struct BattleScene_ov000_02160da0 {
 #endif
 
 #if defined(jpn)
-    char unknown_220_[0xb94-0x220]; char unknown_c18_[4]; char unknown_b98_[0xe28-0xb98]; int unknown_eac_;
+    char unknown_220_[0xb94-0x220]; char unknown_c18_[4]; char unknown_b98_[0xe28-0xb98]; int step_eac_;
 #else
-    char unknown_2a4_[0xc18-0x2a4]; char unknown_c18_[4]; char unknown_c1c_[0xeac-0xc1c]; int unknown_eac_;
+    char unknown_2a4_[0xc18-0x2a4]; char unknown_c18_[4]; char unknown_c1c_[0xeac-0xc1c]; int step_eac_;
 #endif
 
 #if defined(jpn)
@@ -293,13 +293,13 @@ extern "C" ARM int func_ov023_021f03a0(BattleScene_ov000_02160da0* arg0) {
         if (!var35) {
             var6->unknown_11_++;
             if (var6->unknown_11_ >= 4) var6->unknown_0_ = 4;
-            return arg0->unknown_eac_;
+            return arg0->step_eac_;
         }
         sprintf(var3, FindStringInList_02072a68(&arg0->unknown_5904_, 0), var35->unknown_1_);
         var6->unknown_4_ = var9->QueueLoadFile(var3, 0);
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 3) {
-        if (!var9->GetTaskStatus(var6->unknown_4_)) return arg0->unknown_eac_;
+        if (!var9->GetTaskStatus(var6->unknown_4_)) return arg0->step_eac_;
         unsigned int var36;
         void* var37;
         int var38 = var6->unknown_11_;
@@ -312,7 +312,7 @@ extern "C" ARM int func_ov023_021f03a0(BattleScene_ov000_02160da0* arg0) {
         var6->unknown_11_++;
         if (var6->unknown_11_ < 4) {
             var6->unknown_0_ = 2;
-            return arg0->unknown_eac_;
+            return arg0->step_eac_;
         }
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 4) {
@@ -330,5 +330,5 @@ extern "C" ARM int func_ov023_021f03a0(BattleScene_ov000_02160da0* arg0) {
         }
     }
 done:
-    return arg0->unknown_eac_;
+    return arg0->step_eac_;
 }

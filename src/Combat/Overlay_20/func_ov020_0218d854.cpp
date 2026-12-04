@@ -10,19 +10,19 @@ enum { Enum_ov020_0218d854_1252 = 0x4e4 };
 
 struct Struct_ov020_0218d854 {
     char unknown_0_[Enum_ov020_0218d854_1252];
-    int unknown_4e4_;
+    int timerMs_4e4_;
 
-    int inline_ov020_0218d854() const { return unknown_4e4_ > 0; }
+    int inline_ov020_0218d854() const { return timerMs_4e4_ > 0; }
 };
 
-// USA: func_ov020_0218d854
-extern "C" ARM void func_ov020_0218d854(struct Struct_ov020_0218d854* arg0) {
-    int var0 = GameState::GetInstance()->GetEffectiveDeltaTime();
-    if (!arg0->inline_ov020_0218d854()) {
+// USA: UpdateSceneTimer_ov020_0218d854
+extern "C" ARM void UpdateSceneTimer_ov020_0218d854(struct Struct_ov020_0218d854* scene) {
+    int deltaTime = GameState::GetInstance()->GetEffectiveDeltaTime();
+    if (!scene->inline_ov020_0218d854()) {
         return;
     }
-    arg0->unknown_4e4_ -= var0;
-    if (arg0->unknown_4e4_ <= 0) {
-        arg0->unknown_4e4_ = 0;
+    scene->timerMs_4e4_ -= deltaTime;
+    if (scene->timerMs_4e4_ <= 0) {
+        scene->timerMs_4e4_ = 0;
     }
 }

@@ -38,11 +38,11 @@ extern "C" ARM int func_ov011_021873c4(ScriptValue_ov011_02184c30* arg0) {
     const char* var7 = (const char*)FindStringInList_02072a68(var5, (short)var1);
 #if defined(jpn)
     StartMessage_0204500c(var6, var7, 0);
-    var6->unknown_998_ = 1;
+    var6->isOpen_998_ = 1;
     var6->unknown_17ff_.unknown_0_4_ = 1;
 #else
     StartMessage_0204500c(var6, var7, 0, 0xe3);
-    var6->unknown_998_ = 1;
+    var6->isOpen_998_ = 1;
     var6->unknown_19d2_ = 1;
 #endif
     return 1;

@@ -22,7 +22,7 @@ extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 void SetBrightness(struct GameResources* res, int a, int b);
-extern "C" void func_02011544(struct Struct_02011544* arg0);
+extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 extern "C" int func_02075ca0();
 extern "C" void func_02075cb8();
 
@@ -48,7 +48,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
 #else
             SetBrightness(resources, -16, 10);
 #endif
-            func_02011544((struct Struct_02011544*)gameState);
+            RequestErrorScreen_02011544((struct Struct_02011544*)gameState);
             progress->step_0_ = 4;
             return 1;
         } else {

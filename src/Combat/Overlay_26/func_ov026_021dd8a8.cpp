@@ -38,12 +38,12 @@ struct Struct_ov000_02161e30 {
     char unknown_8214_[0xc10];
     int unknown_8e24_;
     char unknown_8e28_[0x21];
-    unsigned char unknown_8e49_;
+    unsigned char surpriseSide_8e49_;
 };
 
 struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov026_021db090_3 {
@@ -77,7 +77,7 @@ struct Struct_ov023_021f4c04 {
     unsigned char unknown_30_;
     unsigned char unknown_31_;
     char unknown_32_[0x5c - 0x32];
-    char* unknown_5c_;
+    char* textBuffer_5c_;
     char unknown_60_[0x998 - 0x60];
     int unknown_998_;
     char unknown_99c_[0x195b - 0x99c];
@@ -105,7 +105,7 @@ extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" unsigned char GetPartyOrder_020114ec(char*, void*);
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" void* GetBattleUI_ov000_02160f08(void*);
-extern "C" void* func_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
+extern "C" void* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" char* func_ov026_021d8a78(void*);
 
@@ -217,7 +217,7 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
     var21 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
     for (var18 = 0; var18 < var20; var18++) {
         GameObject* var30 = var6->GetCombatantByIndex(var5[var18]);
-        func_ov026_021dae60((Struct_ov026_021d8ba0_4*)var21, var5[var18]);
+        FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)var21, var5[var18]);
         if (var30 == NULL) {
             continue;
         }
@@ -257,13 +257,13 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
         break;
     }
 
-    var24 = GetMessageWindow_020421a0()->unknown_5c_;
+    var24 = GetMessageWindow_020421a0()->textBuffer_5c_;
     memset(var24, 0, 0x960);
     GetBattleString_020dd0b0(var26, var24);
     strcpy(var0, var24);
-    if (arg0->unknown_8e49_ == 1) {
+    if (arg0->surpriseSide_8e49_ == 1) {
         Struct_ov026_021dd8a8* var32 = (Struct_ov026_021dd8a8*)GetBattleUI_ov000_02160f08(func_ov017_021b8468(var7));
-        unsigned char var33 = arg1->unknown_8_ % 2;
+        unsigned char var33 = arg1->fieldMonsterId_8_ % 2;
         if (var32 != NULL) {
             var32->unknown_955_ = var33;
         }
@@ -272,18 +272,18 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
             var26 = data_ov026_021de6a8[var33];
             var8->unknown_19d7_ = 1;
         }
-        var24 = GetMessageWindow_020421a0()->unknown_5c_;
+        var24 = GetMessageWindow_020421a0()->textBuffer_5c_;
         memset(var24, 0, 0x960);
         GetBattleString_020dd0b0(var26, var24);
         strcat(var0, var24);
-    } else if (arg0->unknown_8e49_ == 2) {
+    } else if (arg0->surpriseSide_8e49_ == 2) {
         strcat(var0, data_ov026_021deebd);
-        strcat(var0, func_ov026_021d8a78((void*)data_ov026_021de6a2[arg1->unknown_8_ % 2]));
+        strcat(var0, func_ov026_021d8a78((void*)data_ov026_021de6a2[arg1->fieldMonsterId_8_ % 2]));
         if (var13) {
             var8->unknown_19d7_ = 1;
         }
     }
-    if (arg0->unknown_8e49_ != 0) {
+    if (arg0->surpriseSide_8e49_ != 0) {
         strcat(var0, data_ov026_021deec7);
     } else {
         strcat(var0, data_ov026_021deed8);

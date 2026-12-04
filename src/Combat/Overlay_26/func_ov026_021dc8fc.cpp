@@ -83,7 +83,7 @@ struct Struct_ov026_021dc8fc_3 {
 };
 
 extern "C" int func_02053c6c(unsigned char*);
-extern "C" Struct_ov026_021db090_4* func_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
+extern "C" Struct_ov026_021db090_4* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" void func_ov000_0217193c(Struct_ov000_0217193c*);
 extern "C" void func_ov000_02171614(Struct_ov000_02171614*);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
     if (!var1) return;
     Struct_ov026_021dc8fc* var2 = (Struct_ov026_021dc8fc*)func_02053c6c((unsigned char*)var1);
     if (!var2) return;
-    Struct_ov026_021db090_4* var3 = func_ov026_021dae60(arg3, arg6);
+    Struct_ov026_021db090_4* var3 = FindPartyMemberPanel_ov026_021dae60(arg3, arg6);
     if (!var3) return;
     func_ov000_0217193c((Struct_ov000_0217193c*)var3);
     func_ov000_02171614((Struct_ov000_02171614*)var3);

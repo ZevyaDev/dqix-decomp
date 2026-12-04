@@ -38,7 +38,7 @@ extern "C" int UpdateSaveProgress_020aad1c(void *progress, void *scratchBuffer, 
 extern "C" void ClearGlobalFlags_020466f4(Struct_ov002_02168d54_9 *globalFlags, unsigned int mask);
 extern "C" void SetGameMode_0200fb94(char *gameState, unsigned char mode);
 extern "C" void StopMusic_0209c678(Struct_ov002_02169efc_2 *manager, int fadeDuration);
-extern "C" void func_ov017_0218d258(void *arg0);
+extern "C" void RequestGameLoopExit_ov017_0218d258(void *gameResources);
 
 extern "C" char data_ov002_0216d384[];
 extern "C" char gMusicManager_02109bf4;
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateQuickSave_ov002_02169efc(char *menu) {
     } else if (step == 4) {
         *(unsigned char *) (var4 + RG(0x19af, 0x17df)) = 0;
         if (!IsBrightnessTransitionActive(resources)) {
-            func_ov017_0218d258(GetGameResources());
+            RequestGameLoopExit_ov017_0218d258(GetGameResources());
         }
     }
 }

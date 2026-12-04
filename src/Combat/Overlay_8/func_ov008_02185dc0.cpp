@@ -168,7 +168,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
     GameState* var0 = GameState::GetInstance();
     GameResources* var1 = GetResources_0200fb8c((int*)var0);
     MessageWindow_02021b84* var2 = GetMessageWindow_020421a0();
-    if (var2->unknown_998_ != NULL)
+    if (var2->isOpen_998_ != NULL)
         var2->unknown_19ae_ = 0;
     signed char var3 = arg0->unknown_b11_;
     if (var3 == 0)
@@ -180,7 +180,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
     {
         if (REGION_FLAG(arg0, 0x20000) && REGION_FLAG(arg0, 0x200))
         {
-            if (var2->unknown_9a0_ != 3)
+            if (var2->messageState_9a0_ != 3)
                 return;
             arg0->flags_b18_ &= ~0x20000;
         }
@@ -199,7 +199,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
 #if !defined(jpn)
             int var4 = 1;
 #endif
-            var2->unknown_998_ = 1;
+            var2->isOpen_998_ = 1;
             if (arg0->unknown_b14_ > 0)
             {
 #if !defined(jpn)
