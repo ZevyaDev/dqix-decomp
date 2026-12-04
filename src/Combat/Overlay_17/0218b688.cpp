@@ -147,7 +147,7 @@ extern "C" unsigned int DisableMainBGVRAMBanks();
 extern "C" unsigned int DisableSubBGVRAMBanks();
 extern "C" unsigned int DisableMainObjVRAMBanks();
 extern "C" unsigned int DisableSubObjVRAMBanks();
-extern "C" void func_ov017_0218d274(void* arg0);
+extern "C" void InitTextureVRAM_ov017_0218d274(void* arg0);
 extern "C" void MapVRAMBanksToTexturePalette(int value);
 extern "C" void MapVRAMBanksToMainBG(int v);
 extern "C" void MapVRAMBanksToSubBG(int v);
@@ -546,7 +546,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     DisableSubBGVRAMBanks();
     DisableMainObjVRAMBanks();
     DisableSubObjVRAMBanks();
-    func_ov017_0218d274(gameResources);
+    InitTextureVRAM_ov017_0218d274(gameResources);
     MapVRAMBanksToTexturePalette(0x40);
     MapVRAMBanksToMainBG(0x10);
     *(volatile unsigned int*)0x4000000 &= ~0x7000000;
