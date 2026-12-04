@@ -3,7 +3,7 @@
 extern "C" {
     void func_ov017_021acdf4(void*, void*);
     void UpdateEquipMenuTask_ov017_021a1284(void*, void*);
-    void func_ov017_0219e384(void*, void*);
+    void UpdateZoneLoadTask_ov017_0219e384(void*, void*);
     void func_ov017_021bb1a4(void*, void*);
     void func_ov017_021b8e8c(void*, void*);
     void func_ov017_021ab280(void*, void*);
@@ -90,7 +90,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateEquipMenuTask_ov017_021a1284(task, queue);
         break;
     case 3:
-        func_ov017_0219e384(task, queue);
+        UpdateZoneLoadTask_ov017_0219e384(task, queue);
         break;
     case 5:
         func_ov017_021b8e8c(task, queue);
