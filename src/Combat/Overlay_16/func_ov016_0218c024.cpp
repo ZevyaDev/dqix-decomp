@@ -19,7 +19,7 @@ struct NitroVM;
 void NitroVM_Initialize(NitroVM*);
 int NitroVM_PrepareReadFileByPath(NitroVM*, char const*);
 void NitroVM_FinishRead(NitroVM*);
-extern "C" void* func_ov016_0218e558(void* arg0, int arg1);
+extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int func_ov016_0218e690(void* arg0);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
 extern "C" unsigned int func_ov016_0218e678(void* arg0);
@@ -28,7 +28,7 @@ extern "C" unsigned int func_ov016_0218e750(void* arg0);
 extern "C" int func_ov016_0218e6c0(void* arg0);
 extern "C" void func_ov016_0218e6e4(void* arg0);
 extern "C" void func_ov016_0218e72c(void* arg0);
-extern "C" void func_ov016_0218e640(void* arg0);
+extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
 extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
 extern "C" void func_ov016_0218bce8(void* arg0, unsigned int arg1);
 #if defined(jpn)
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 	NitroVM_Initialize((NitroVM*)var0);
 
 	if (NitroVM_PrepareReadFileByPath((NitroVM*)var0, arg0)) {
-	var11 = func_ov016_0218e558(var0, 6);
+	var11 = CreateMovieDecoder_ov016_0218e558(var0, 6);
 	if (var11 != 0) {
 		var18 = 0;
 
@@ -405,7 +405,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 		CancelAlarm(&data_ov016_0219d118);
 		data_ov016_0219d0c8->Free(data_ov016_0219d0f0);
 		data_ov016_0219d0c8->Free(data_ov016_0219d0ec);
-		func_ov016_0218e640(var11);
+		DeleteMovieDecoder_ov016_0218e640(var11);
 		NitroVM_FinishRead((NitroVM*)var0);
 #if defined(jpn)
 		if (data_ov016_0219d0f4->unknown_10_ > -1) {

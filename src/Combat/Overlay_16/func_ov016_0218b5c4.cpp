@@ -13,7 +13,6 @@
 #endif
 
 #if defined(jpn)
-#define func_ov016_0218d2f4 func_ov016_0218d9f8
 #define data_ov016_0219cfc0 data_ov016_0219cee0
 #define data_ov016_0219cfc6 data_ov016_0219cee9
 #define data_ov016_0219d022 data_ov016_0219ceef
@@ -121,11 +120,11 @@ extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c();
 #if defined(jpn)
-extern "C" void func_ov016_0218d2f4(char* arg0, char* arg1, Struct_ov016_0218b5c4* arg2, Struct_ov016_0218b5c4_2* arg3, int arg4);
+extern "C" void PlayTwoScreenMovie_ov016_0218d2f4(char* arg0, char* arg1, Struct_ov016_0218b5c4* arg2, Struct_ov016_0218b5c4_2* arg3, int arg4);
 extern "C" void func_ov016_0218caa8(char* arg0, Struct_ov016_0218b5c4* arg1, Struct_ov016_0218b5c4_2* arg2, int arg3);
 #define SCRIPT_ARG_0218b5c4
 #else
-extern "C" void func_ov016_0218d2f4(char* arg0, char* arg1, Struct_ov016_0218b5c4* arg2, Struct_ov016_0218b5c4_2* arg3, int arg4, Struct_020e57e0* arg5);
+extern "C" void PlayTwoScreenMovie_ov016_0218d2f4(char* topScreenPath, char* bottomScreenPath, Struct_ov016_0218b5c4* allocator, Struct_ov016_0218b5c4_2* entry, int arg4, Struct_020e57e0* subtitles);
 extern "C" void func_ov016_0218caa8(char* arg0, Struct_ov016_0218b5c4* arg1, Struct_ov016_0218b5c4_2* arg2, int arg3, Struct_020e57e0* arg4);
 #define SCRIPT_ARG_0218b5c4 , &var4
 #endif
@@ -298,7 +297,7 @@ extern "C" ARM void func_ov016_0218b5c4(Struct_ov016_0218b5c4* arg0) {
                 SetMainScreenOnTop_ov016_0218bc70(1);
                 sprintf(var0, data_ov016_0219d022, var19->unknown_8_);
                 sprintf(var1, data_ov016_0219d022, var19->unknown_c_);
-                func_ov016_0218d2f4(var0, var1, arg0, var19, var18 SCRIPT_ARG_0218b5c4);
+                PlayTwoScreenMovie_ov016_0218d2f4(var0, var1, arg0, var19, var18 SCRIPT_ARG_0218b5c4);
             } else if (var19->unknown_8_ != 0 && var19->unknown_c_ == 0) {
                 SetMainScreenOnTop_ov016_0218bc70(1);
                 sprintf(var5, data_ov016_0219d022, var19->unknown_8_);
