@@ -76,15 +76,15 @@ struct Struct_ov008_02184a4c {
 
 struct Struct_ov008_02184a4c_2 {
     char unknown_0_[REGION_VALUE(0x27c, 0x2cc)];
-    char unknown_2cc_[0x87c - REGION_VALUE(0x27c, 0x2cc)];
+    char textureArena_2cc_[0x87c - REGION_VALUE(0x27c, 0x2cc)];
 };
 
 struct Struct_ov008_02184a4c_3 {
     char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 23;
-    unsigned int unknown_12_7_ : 9;
+    unsigned int clearTitle_12_7_ : 9;
     char unknown_14_[0xc];
-    unsigned int inline_ov008_02184a4c() { return unknown_12_7_; }
+    unsigned int inline_ov008_02184a4c() { return clearTitle_12_7_; }
 };
 struct Struct_ov008_02184a4c_4 {
     char unknown_0_[0x90];
@@ -100,25 +100,25 @@ static inline Struct_ov008_02184a4c_4* inline_ov008_02184a4c_5(GameState* arg0) 
 
 struct Struct_ov008_02184a4c_5 {
     char unknown_0_[0x68];
-    short unknown_68_;
-    short unknown_6a_[1];
+    short idCount_68_;
+    short ids_6a_[1];
 };
 
 struct Struct_ov008_02184a4c_6 {
     unsigned int unknown_0_;
-    const char* unknown_4_;
+    const char* pDescription_4_;
     int unknown_8_;
 };
 struct Struct_ov008_02184a4c_7 {
-    unsigned int unknown_0_0_ : 9;
+    unsigned int id_0_0_ : 9;
     unsigned int unknown_1_1_ : 9;
     unsigned int unknown_2_2_ : 9;
     unsigned int unknown_3_3_ : 3;
     unsigned int unknown_3_6_ : 2;
-    char* unknown_4_;
+    char* pDescription_4_;
     int unknown_8_;
-    char unknown_c_[0x38];
-    char unknown_44_[REGION_VALUE(0x118, 0x200)];
+    char name_c_[0x38];
+    char description_44_[REGION_VALUE(0x118, 0x200)];
 
 };
 
@@ -126,7 +126,7 @@ struct Struct_ov008_02184a4c_8 { char unknown_0_[0x28]; };
 
 struct Struct_ov008_02184a4c_9 {
     char unknown_0_[0x3c];
-    void* unknown_3c_;
+    void* pSpriteList_3c_;
     struct Struct_ov008_02184a4c_8* unknown_40_;
     char unknown_44_[0x4c - 0x44];
     short unknown_4c_;
@@ -140,7 +140,7 @@ struct Struct_ov008_02184a4c_9 {
 
 struct Struct_ov008_02184a4c_10 {
     char unknown_0_[0xc2];
-    short unknown_c2_;
+    short palette_c2_;
 };
 
 struct Struct_01ff91ac_35 {
@@ -161,51 +161,51 @@ struct Struct_01ff91ac_36 {
 };
 
 struct Struct_ov008_02184a4c_12 {
-    SafeAllocator unknown_0_;
+    SafeAllocator bgAllocator_0_;
 #if defined(jpn)
     SafeAllocator unknown_14_;
 #else
     char unknown1_14_[0x28 - 0x14];
 #endif
-    SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
+    SafeAllocator stringAllocator_28_;
+    SafeAllocator spriteAllocator_3c_;
     char unknown_50_[0x64 - 0x50];
-    SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    char unknown_8c_[0xa0 - 0x8c];
-    char unknown_a0_[0xb8 - 0xa0];
-    char* unknown_b8_;
-    char unknown_bc_[0xd0 - 0xbc];
-    char unknown_d0_[0xec - 0xd0];
+    SafeAllocator modelAllocator_64_;
+    SafeAllocator workAllocator_78_;
+    char accoladeTableAllocator_8c_[0xa0 - 0x8c];
+    char stringList_a0_[0xb8 - 0xa0];
+    char* pTextBuffer_b8_;
+    char accoladeTable_bc_[0xd0 - 0xbc];
+    char bgLayer_d0_[0xec - 0xd0];
     unsigned char unknown_ec_0_ : 4;
-    unsigned char unknown_ec_4_ : 4;
+    unsigned char bgIndex_ec_4_ : 4;
     char unknown_ed_[0x130 - 0xed];
-    char unknown_130_[0x730 - 0x130];
-    Struct_ov008_02184a4c_9* unknown_730_;
-    Struct_ov008_02184a4c_8* unknown_734_;
-    void* unknown_738_;
+    char windowManager_130_[0x730 - 0x130];
+    Struct_ov008_02184a4c_9* pSpriteSet_730_;
+    Struct_ov008_02184a4c_8* pMetatiles_734_;
+    void* pSpriteList_738_;
     char unknown_73c_[0x790 - 0x73c];
-    Struct_01ff91ac_36 unknown_790_;
-    Struct_ov008_0218b31c unknown_7e0_;
+    Struct_01ff91ac_36 obj3D_790_;
+    Struct_ov008_0218b31c modelRotation_7e0_;
     char unknown_7ec_[0x83c - 0x7ec];
-    char unknown_83c_[0xb04 - 0x83c];
-    Struct_ov008_02184a4c_5* unknown_b04_;
+    char camera_83c_[0xb04 - 0x83c];
+    Struct_ov008_02184a4c_5* pSelectionScript_b04_;
     int unknown_b08_;
-    Struct_ov008_02184a4c_7* unknown_b0c_;
-    unsigned char unknown_b10_;
-    unsigned char unknown_b11_;
+    Struct_ov008_02184a4c_7* pDisplayEntry_b0c_;
+    unsigned char state_b10_;
+    unsigned char step_b11_;
     char unknown_b12_[2];
-    short unknown_b14_;
-    short unknown_b16_;
-    unsigned int unknown_b18_;
+    short commentId_b14_;
+    short commentFileId_b16_;
+    unsigned int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
+    int loadTaskId_b20_;
     int unknown_b24_;
 
-    Struct_01ff91ac_36* inline_ov008_02184a4c_9() { return &unknown_790_; }
-    Struct_ov008_02184a4c_8* inline_ov008_02184a4c_10() { return unknown_734_; }
-    Struct_ov008_02184a4c_9* inline_ov008_02184a4c_11() { return unknown_730_; }
-    int inline_ov008_02184a4c_12(unsigned int arg0) volatile { return (unknown_b18_ & arg0) != 0; }
+    Struct_01ff91ac_36* inline_ov008_02184a4c_9() { return &obj3D_790_; }
+    Struct_ov008_02184a4c_8* inline_ov008_02184a4c_10() { return pMetatiles_734_; }
+    Struct_ov008_02184a4c_9* inline_ov008_02184a4c_11() { return pSpriteSet_730_; }
+    int inline_ov008_02184a4c_12(unsigned int arg0) volatile { return (flags_b18_ & arg0) != 0; }
 };
 
 extern "C" void* func_0202ae18(void);
@@ -270,13 +270,13 @@ extern "C" void func_ov008_02186964(Struct_ov008_02184a4c_12* arg0);
 
 struct Struct_ov008_02184a4c_14 {
     int unknown_0_;
-    const void* unknown_4_;
-    int unknown_8_;
-    SafeAllocator* unknown_c_;
+    const void* pFileData_4_;
+    int fileSize_8_;
+    SafeAllocator* pAllocator_c_;
     int unknown_10_;
     int unknown_14_;
     int unknown_18_;
-    int unknown_1c_;
+    int packageID_1c_;
 };
 
 #if defined(jpn)
@@ -284,416 +284,416 @@ extern const char data_ov008_0218c0bc[];
 extern const char data_ov008_0218c0d5[];
 #endif
 
-// USA: func_ov008_02184a4c
-extern "C" ARM void func_ov008_02184a4c(Struct_ov008_02184a4c_12* arg0) {
+// USA: OpenBattleRecords_ov008_02184a4c
+extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* battleRecords) {
 #if defined(jpn)
-    Struct_ov008_02184a4c_2* var1;
-    GameState* var0 = GameState::GetInstance();
-    var1 = (Struct_ov008_02184a4c_2*)GetGameResources();
+    Struct_ov008_02184a4c_2* gameResources;
+    GameState* gameState = GameState::GetInstance();
+    gameResources = (Struct_ov008_02184a4c_2*)GetGameResources();
 #else
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov008_02184a4c_2* var1 = (Struct_ov008_02184a4c_2*)GetGameResources();
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov008_02184a4c_2* gameResources = (Struct_ov008_02184a4c_2*)GetGameResources();
 #endif
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    void* var3 = func_0202ae18();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    void* wireless = func_0202ae18();
 
-    unsigned char var4 = arg0->unknown_b11_;
-    if (var4 == 0) {
-        arg0->unknown_b18_ |= 0x200000;
-        char* var5 = func_0205ec34();
-        int var6 = func_0206dfb0(var5, var5 + 0x8c, 0x113b);
-        if (var6 != 0) {
-            arg0->unknown_b18_ |= 0x80;
-            arg0->unknown_b18_ &= ~1;
+    unsigned char step = battleRecords->step_b11_;
+    if (step == 0) {
+        battleRecords->flags_b18_ |= 0x200000;
+        char* flagManager = func_0205ec34();
+        int isCommenterAway = func_0206dfb0(flagManager, flagManager + 0x8c, 0x113b);
+        if (isCommenterAway != 0) {
+            battleRecords->flags_b18_ |= 0x80;
+            battleRecords->flags_b18_ &= ~1;
         }
-        Struct_ov008_02184a4c_4 var7;
-        GetBattleRecords_020ac4c0(&var7);
-        Struct_ov008_02184a4c_3* var8 = var7.inline_ov008_02184a4c_2();
-        unsigned int var9 = var8->inline_ov008_02184a4c();
-        if (var9 == 0) {
-            if (func_0206dfb0(var5, var5 + 0x8c, 0x796) != 0) {
-                if (IsNotLocalWirelessGuest_0202c508(var3) != 0) {
-                    arg0->unknown_b18_ |= 2;
+        Struct_ov008_02184a4c_4 records;
+        GetBattleRecords_020ac4c0(&records);
+        Struct_ov008_02184a4c_3* clearRecords = records.inline_ov008_02184a4c_2();
+        unsigned int clearTitle = clearRecords->inline_ov008_02184a4c();
+        if (clearTitle == 0) {
+            if (func_0206dfb0(flagManager, flagManager + 0x8c, 0x796) != 0) {
+                if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
+                    battleRecords->flags_b18_ |= 2;
                 }
             }
-        } else if (var9 != 0) {
-            arg0->unknown_b18_ |= 4;
+        } else if (clearTitle != 0) {
+            battleRecords->flags_b18_ |= 4;
         }
-        if (!arg0->inline_ov008_02184a4c_12(1)) {
-            if (var6 == 0) {
-                arg0->unknown_b18_ |= 0x20000;
+        if (!battleRecords->inline_ov008_02184a4c_12(1)) {
+            if (isCommenterAway == 0) {
+                battleRecords->flags_b18_ |= 0x20000;
             }
-            arg0->unknown_b11_ = 2;
-            if (arg0->unknown_b24_ == 1) {
-                arg0->unknown_b11_ = 3;
+            battleRecords->step_b11_ = 2;
+            if (battleRecords->unknown_b24_ == 1) {
+                battleRecords->step_b11_ = 3;
             }
         } else {
-            if (arg0->inline_ov008_02184a4c_12(2)) {
-                arg0->unknown_b20_ = var2->QueueLoadFile(data_ov008_0218b3e4, NULL);
+            if (battleRecords->inline_ov008_02184a4c_12(2)) {
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(data_ov008_0218b3e4, NULL);
             } else {
-                char var10[0x80];
-                __clear(var10, 0x80);
-                Struct_ov008_02184a4c var11;
-                ResetStringList_020727d8((StringList_020727d8*)&var11);
-                func_020727f8(&var11, data_ov008_0218b400, 1000, var10, REGION_VALUE(1, 2));
-                arg0->unknown_b20_ = var2->QueueLoadFile(var10, NULL);
-                arg0->unknown_b18_ |= 0x400;
+                char filename[0x80];
+                __clear(filename, 0x80);
+                Struct_ov008_02184a4c stringList;
+                ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                func_020727f8(&stringList, data_ov008_0218b400, 1000, filename, REGION_VALUE(1, 2));
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(filename, NULL);
+                battleRecords->flags_b18_ |= 0x400;
             }
-            arg0->unknown_b11_++;
+            battleRecords->step_b11_++;
         }
-    } else if (var4 == 1) {
-        if (var2->GetTaskStatus(arg0->unknown_b20_) != 0) {
-            void* var12;
-            unsigned int var13;
-            var2->GetLoadedFileByID(arg0->unknown_b20_, &var12, &var13);
-            arg0->unknown_78_.Reset();
-            arg0->unknown_b04_ = (Struct_ov008_02184a4c_5*)arg0->unknown_78_.Allocate(0xd0);
-            ResetSelectionScript_0209fe9c((char*)arg0->unknown_b04_);
-            LoadSelectionScript_0209fee4((SelectionScript_0209fee4*)arg0->unknown_b04_, &arg0->unknown_78_, (int)var12, var13);
-            QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)arg0->unknown_b04_, 100);
+    } else if (step == 1) {
+        if (backgroundLoader->GetTaskStatus(battleRecords->loadTaskId_b20_) != 0) {
+            void* scriptData;
+            unsigned int scriptSize;
+            backgroundLoader->GetLoadedFileByID(battleRecords->loadTaskId_b20_, &scriptData, &scriptSize);
+            battleRecords->workAllocator_78_.Reset();
+            battleRecords->pSelectionScript_b04_ = (Struct_ov008_02184a4c_5*)battleRecords->workAllocator_78_.Allocate(0xd0);
+            ResetSelectionScript_0209fe9c((char*)battleRecords->pSelectionScript_b04_);
+            LoadSelectionScript_0209fee4((SelectionScript_0209fee4*)battleRecords->pSelectionScript_b04_, &battleRecords->workAllocator_78_, (int)scriptData, scriptSize);
+            QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)battleRecords->pSelectionScript_b04_, 100);
             do {
-                UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)arg0->unknown_b04_);
-            } while (func_ov008_02185964(arg0->unknown_b04_) == 0);
-            var2->RemoveTask(arg0->unknown_b20_);
-            arg0->unknown_b20_ = -1;
-            arg0->unknown_b11_++;
+                UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)battleRecords->pSelectionScript_b04_);
+            } while (func_ov008_02185964(battleRecords->pSelectionScript_b04_) == 0);
+            backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+            battleRecords->loadTaskId_b20_ = -1;
+            battleRecords->step_b11_++;
         }
-    } else if (var4 == 2) {
-        if (arg0->inline_ov008_02184a4c_12(0x400)) {
-            if (arg0->unknown_b04_->unknown_68_ > 0) {
-                arg0->unknown_b14_ = arg0->unknown_b04_->unknown_6a_[0];
-                arg0->unknown_b16_ = 1000;
-                arg0->unknown_78_.Reset();
-                arg0->unknown_b04_ = NULL;
-                arg0->unknown_b18_ &= ~1;
-                arg0->unknown_b18_ &= ~0x400;
+    } else if (step == 2) {
+        if (battleRecords->inline_ov008_02184a4c_12(0x400)) {
+            if (battleRecords->pSelectionScript_b04_->idCount_68_ > 0) {
+                battleRecords->commentId_b14_ = battleRecords->pSelectionScript_b04_->ids_6a_[0];
+                battleRecords->commentFileId_b16_ = 1000;
+                battleRecords->workAllocator_78_.Reset();
+                battleRecords->pSelectionScript_b04_ = NULL;
+                battleRecords->flags_b18_ &= ~1;
+                battleRecords->flags_b18_ &= ~0x400;
             } else {
-                arg0->unknown_78_.Reset();
-                arg0->unknown_b04_ = NULL;
-                arg0->unknown_b18_ &= ~0x400;
-                arg0->unknown_b20_ = var2->QueueLoadFile(data_ov008_0218b41d, NULL);
-                arg0->unknown_b11_ = 1;
+                battleRecords->workAllocator_78_.Reset();
+                battleRecords->pSelectionScript_b04_ = NULL;
+                battleRecords->flags_b18_ &= ~0x400;
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(data_ov008_0218b41d, NULL);
+                battleRecords->step_b11_ = 1;
                 return;
             }
         }
-        FontLoader_0208cb08* var14 = GetFontLoader_02094a00();
-        ClearLoadedFontSets_02094b40(var14);
-        RequestFontLoad_02094b34(var14, 0x6b, 0x1fc, 0, 0);
-        arg0->unknown_b11_++;
-    } else if (var4 == 3) {
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSets_02094b40(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x6b, 0x1fc, 0, 0);
+        battleRecords->step_b11_++;
+    } else if (step == 3) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
 #if defined(jpn)
-            arg0->unknown_14_.Reset();
-            void* var15 = arg0->unknown_14_.Allocate(0x2000);
+            battleRecords->unknown_14_.Reset();
+            void* var15 = battleRecords->unknown_14_.Allocate(0x2000);
             unsigned int var16;
             LoadFileIntoMemory(data_ov008_0218c0bc, var15, &var16);
-            arg0->unknown_28_.Reset();
-            ((StringList*)(arg0->unknown_a0_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_28_), (const void*)(var15), var16);
-            arg0->unknown_14_.Reset();
+            battleRecords->stringAllocator_28_.Reset();
+            ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(var15), var16);
+            battleRecords->unknown_14_.Reset();
 #else
             BackgroundLoader::AddLockGlobal();
             BackgroundLoader::FreeAllocationsGlobal();
-            unsigned int var17;
-            void* var18 = ExtractFileFromGP2((const char*)(data_ov008_0218b43c), (const char*)(data_ov008_0218b455), (unsigned int*)(&var17));
-            arg0->unknown_28_.Reset();
-            ((StringList*)(arg0->unknown_a0_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_28_), (const void*)(var18), var17);
+            unsigned int stringDataLength;
+            void* stringData = ExtractFileFromGP2((const char*)(data_ov008_0218b43c), (const char*)(data_ov008_0218b455), (unsigned int*)(&stringDataLength));
+            battleRecords->stringAllocator_28_.Reset();
+            ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(stringData), stringDataLength);
             BackgroundLoader::RemoveLockGlobal();
 #endif
-            if (arg0->unknown_b24_ != 0) {
-                arg0->unknown_b11_ = 5;
+            if (battleRecords->unknown_b24_ != 0) {
+                battleRecords->step_b11_ = 5;
             } else {
-                ((BGLayer*)((unsigned char*)arg0->unknown_d0_))->ConfigureTextMode(0);
-                arg0->unknown_ec_0_ = 0;
-                arg0->unknown_ec_4_ = 1;
-                ((BGLayer*)(arg0->unknown_d0_))->SetPriority(3);
-                ((BGLayer*)((BGLayer_02020cb8_5*)arg0->unknown_d0_))->SetOffset(0, 0);
-                ((BGLayer*)((BGLayer_0204b12c*)arg0->unknown_d0_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_));
-                ((BGLayer*)((BGLayer_0204af38*)arg0->unknown_d0_))->AllocateSprites(1, (SafeAllocator*)(&arg0->unknown_0_));
-                arg0->unknown_b20_ = var2->QueueLoadFile(((StringList*)((Struct_0201099c_3*)arg0->unknown_a0_))->GetString(0), NULL);
-                arg0->unknown_b11_++;
+                ((BGLayer*)((unsigned char*)battleRecords->bgLayer_d0_))->ConfigureTextMode(0);
+                battleRecords->unknown_ec_0_ = 0;
+                battleRecords->bgIndex_ec_4_ = 1;
+                ((BGLayer*)(battleRecords->bgLayer_d0_))->SetPriority(3);
+                ((BGLayer*)((BGLayer_02020cb8_5*)battleRecords->bgLayer_d0_))->SetOffset(0, 0);
+                ((BGLayer*)((BGLayer_0204b12c*)battleRecords->bgLayer_d0_))->AllocateIndexBuffer((SafeAllocator*)(&battleRecords->bgAllocator_0_));
+                ((BGLayer*)((BGLayer_0204af38*)battleRecords->bgLayer_d0_))->AllocateSprites(1, (SafeAllocator*)(&battleRecords->bgAllocator_0_));
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)battleRecords->stringList_a0_))->GetString(0), NULL);
+                battleRecords->step_b11_++;
             }
         }
-    } else if (var4 == 4) {
-        if (var2->GetTaskStatus(arg0->unknown_b20_) != 0) {
-            void* var19;
-            void* var20;
-            unsigned int var21;
-            int var22;
-            var2->GetLoadedFileByID(arg0->unknown_b20_, &var20, &var21);
-            int var23 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var20));
-            for (int var24 = 0; var24 < var23; var24++) {
-                void* var25 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var20), var24, (const char**)(&var19), (unsigned int*)(&var22));
-                if (var25 != NULL) {
-                    ((BGLayer*)arg0->unknown_d0_)->ProcessGraphicsFile((const void*)var25, (SafeAllocator*)(&arg0->unknown_0_), var22);
+    } else if (step == 4) {
+        if (backgroundLoader->GetTaskStatus(battleRecords->loadTaskId_b20_) != 0) {
+            void* bgFileName;
+            void* bgPacData;
+            unsigned int bgPacSize;
+            int bgFileSize;
+            backgroundLoader->GetLoadedFileByID(battleRecords->loadTaskId_b20_, &bgPacData, &bgPacSize);
+            int bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPacData));
+            for (int i = 0; i < bgFileCount; i++) {
+                void* bgFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), i, (const char**)(&bgFileName), (unsigned int*)(&bgFileSize));
+                if (bgFileData != NULL) {
+                    ((BGLayer*)battleRecords->bgLayer_d0_)->ProcessGraphicsFile((const void*)bgFileData, (SafeAllocator*)(&battleRecords->bgAllocator_0_), bgFileSize);
                 }
             }
-            var2->RemoveTask(arg0->unknown_b20_);
-            arg0->unknown_b20_ = -1;
-            ((BGLayer*)((BGLayer_0204b8d0*)arg0->unknown_d0_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-            ((BGLayer*)((BGLayer_02020cb8_2*)arg0->unknown_d0_))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
-            arg0->unknown_b11_++;
+            backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+            battleRecords->loadTaskId_b20_ = -1;
+            ((BGLayer*)((BGLayer_0204b8d0*)battleRecords->bgLayer_d0_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+            ((BGLayer*)((BGLayer_02020cb8_2*)battleRecords->bgLayer_d0_))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
+            battleRecords->step_b11_++;
         }
-    } else if (var4 == 5) {
-        if (func_ov008_02188a54(arg0, 0) != 0) {
-            if (arg0->unknown_b24_ == 0) {
-                ((OBJSpriteSet*)((char*)arg0->unknown_730_))->Reset();
-                arg0->unknown_730_->unknown_50_ = 0;
-                Struct_ov008_02184a4c_8* var26 = arg0->inline_ov008_02184a4c_10();
-                arg0->inline_ov008_02184a4c_11()->inline_ov008_02184a4c_6(var26, 0x12);
-                arg0->unknown_730_->unknown_3c_ = arg0->unknown_738_;
-                for (int var27 = 0; var27 < 0x12; var27++) {
-                    ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&arg0->unknown_734_[var27]))->Reset();
+    } else if (step == 5) {
+        if (func_ov008_02188a54(battleRecords, 0) != 0) {
+            if (battleRecords->unknown_b24_ == 0) {
+                ((OBJSpriteSet*)((char*)battleRecords->pSpriteSet_730_))->Reset();
+                battleRecords->pSpriteSet_730_->unknown_50_ = 0;
+                Struct_ov008_02184a4c_8* metatiles = battleRecords->inline_ov008_02184a4c_10();
+                battleRecords->inline_ov008_02184a4c_11()->inline_ov008_02184a4c_6(metatiles, 0x12);
+                battleRecords->pSpriteSet_730_->pSpriteList_3c_ = battleRecords->pSpriteList_738_;
+                for (int i = 0; i < 0x12; i++) {
+                    ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&battleRecords->pMetatiles_734_[i]))->Reset();
                 }
-                ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)arg0->unknown_738_))->Reset();
+                ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)battleRecords->pSpriteList_738_))->Reset();
 #if defined(jpn)
-                arg0->unknown_b20_ = var2->QueueLoadFile(((StringList*)((Struct_0201099c_3*)arg0->unknown_a0_))->GetString(3), NULL);
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)battleRecords->stringList_a0_))->GetString(3), NULL);
 #else
-                const char* var28 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_a0_))->GetString(6);
-                arg0->unknown_b20_ = var2->QueueLoadFileInGP2(((StringList*)((Struct_0201099c_3*)arg0->unknown_a0_))->GetString(5), var28, NULL);
+                const char* innerFile = ((StringList*)((Struct_0201099c_3*)battleRecords->stringList_a0_))->GetString(6);
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFileInGP2(((StringList*)((Struct_0201099c_3*)battleRecords->stringList_a0_))->GetString(5), innerFile, NULL);
 #endif
-                arg0->unknown_b11_++;
+                battleRecords->step_b11_++;
             } else {
-                arg0->unknown_b11_ = 0xff;
+                battleRecords->step_b11_ = 0xff;
             }
         }
-    } else if (var4 == 6) {
-        if (var2->GetTaskStatus(arg0->unknown_b20_) != 0) {
-            void* var29;
-            void* var30;
-            unsigned int var31;
-            int var32;
-            var2->GetLoadedFileByID(arg0->unknown_b20_, &var30, &var31);
-            int var33 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var30));
-            arg0->unknown_3c_.Reset();
-            for (int var34 = 0; var34 < var33; var34++) {
-                void* var35 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var30), var34, (const char**)(&var29), (unsigned int*)(&var32));
-                if (var35 != NULL) {
-                    ((OBJSpriteSet*)(arg0->unknown_730_))->LoadFromNitroFile((void*)(var35), var32, (SafeAllocator*)(&arg0->unknown_3c_));
+    } else if (step == 6) {
+        if (backgroundLoader->GetTaskStatus(battleRecords->loadTaskId_b20_) != 0) {
+            void* spriteFileName;
+            void* spritePacData;
+            unsigned int spritePacSize;
+            int spriteFileSize;
+            backgroundLoader->GetLoadedFileByID(battleRecords->loadTaskId_b20_, &spritePacData, &spritePacSize);
+            int spriteFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePacData));
+            battleRecords->spriteAllocator_3c_.Reset();
+            for (int i = 0; i < spriteFileCount; i++) {
+                void* spriteFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)spritePacData), i, (const char**)(&spriteFileName), (unsigned int*)(&spriteFileSize));
+                if (spriteFileData != NULL) {
+                    ((OBJSpriteSet*)(battleRecords->pSpriteSet_730_))->LoadFromNitroFile((void*)(spriteFileData), spriteFileSize, (SafeAllocator*)(&battleRecords->spriteAllocator_3c_));
                 }
             }
-            arg0->unknown_b18_ |= 0x80000;
-            var2->RemoveTask(arg0->unknown_b20_);
-            arg0->unknown_b20_ = -1;
-            arg0->unknown_b11_++;
+            battleRecords->flags_b18_ |= 0x80000;
+            backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+            battleRecords->loadTaskId_b20_ = -1;
+            battleRecords->step_b11_++;
         }
-    } else if (var4 == 7) {
-        if (func_ov008_02188d74(arg0) != 0) {
-            if (arg0->inline_ov008_02184a4c_12(0x80)) {
-                arg0->unknown_b11_ = 9;
+    } else if (step == 7) {
+        if (func_ov008_02188d74(battleRecords) != 0) {
+            if (battleRecords->inline_ov008_02184a4c_12(0x80)) {
+                battleRecords->step_b11_ = 9;
             } else {
-                arg0->unknown_b11_++;
+                battleRecords->step_b11_++;
             }
         }
-    } else if (var4 == 8) {
-        char* var36 = var1->unknown_2cc_;
-        ((TextureArena*)((TextureVRAMArea_0203d028*)(var36 + 0x230)))->Reset();
-        ((TextureArena*)(var36 + 0x230))->Restore();
+    } else if (step == 8) {
+        char* textureArena = gameResources->textureArena_2cc_;
+        ((TextureArena*)((TextureVRAMArea_0203d028*)(textureArena + 0x230)))->Reset();
+        ((TextureArena*)(textureArena + 0x230))->Restore();
         BackgroundLoader::AddLockGlobal();
-        unsigned int var37 = 0;
-        if (LoadFileIntoMemory(((StringList*)((Struct_0201099c_3*)arg0->unknown_a0_))->GetString(10), g_fileScratchSpace, &var37) != 0) {
-            Struct_ov008_02184a4c_14 var38;
-            var38.unknown_0_ = 0;
-            var38.unknown_14_ = 0;
-            var38.unknown_18_ = 0;
-            var38.unknown_1c_ = 0;
-            var38.unknown_c_ = &arg0->unknown_64_;
-            var38.unknown_4_ = g_fileScratchSpace;
-            var38.unknown_8_ = var37;
-            var38.unknown_10_ = 1;
-            ((Object3D*)&arg0->unknown_790_)->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&var38, (int (*)(BCFG::AnimationRecord*))NULL);
-            Struct_ov008_0218b31c var39 = data_ov008_0218b328;
-            ((Object3D*)&arg0->unknown_790_)->SetScale((Vector3i const*)&var39);
-            Struct_ov008_0218b31c var40 = data_ov008_0218b334;
-            arg0->inline_ov008_02184a4c_9()->inline_ov008_02184a4c_8(&var40);
-            Struct_ov008_0218b31c var41 = data_ov008_0218b31c;
-            *(Vector3i*)&arg0->unknown_7e0_ = *(Vector3i const*)&var41;
-            ((Object3D*)&arg0->unknown_790_)->MaybeSetBCFGAnimation(0, 0);
+        unsigned int modelFileLength = 0;
+        if (LoadFileIntoMemory(((StringList*)((Struct_0201099c_3*)battleRecords->stringList_a0_))->GetString(10), g_fileScratchSpace, &modelFileLength) != 0) {
+            Struct_ov008_02184a4c_14 loadInfo;
+            loadInfo.unknown_0_ = 0;
+            loadInfo.unknown_14_ = 0;
+            loadInfo.unknown_18_ = 0;
+            loadInfo.packageID_1c_ = 0;
+            loadInfo.pAllocator_c_ = &battleRecords->modelAllocator_64_;
+            loadInfo.pFileData_4_ = g_fileScratchSpace;
+            loadInfo.fileSize_8_ = modelFileLength;
+            loadInfo.unknown_10_ = 1;
+            ((Object3D*)&battleRecords->obj3D_790_)->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))NULL);
+            Struct_ov008_0218b31c scale = data_ov008_0218b328;
+            ((Object3D*)&battleRecords->obj3D_790_)->SetScale((Vector3i const*)&scale);
+            Struct_ov008_0218b31c position = data_ov008_0218b334;
+            battleRecords->inline_ov008_02184a4c_9()->inline_ov008_02184a4c_8(&position);
+            Struct_ov008_0218b31c rotation = data_ov008_0218b31c;
+            *(Vector3i*)&battleRecords->modelRotation_7e0_ = *(Vector3i const*)&rotation;
+            ((Object3D*)&battleRecords->obj3D_790_)->MaybeSetBCFGAnimation(0, 0);
         }
         BackgroundLoader::RemoveLockGlobal();
-        ((TextureArena*)(var36 + 0x230))->Save();
-        InitFollowCamera_020a2010(arg0->unknown_83c_);
-        SetCameraEye_0202e5c0((Camera_0202e5c0*)arg0->unknown_83c_, 0, 0x8000, 0x40000);
-        SetCameraTarget_0202e5c8((unsigned char*)arg0->unknown_83c_, 0, 0, 0);
-        DisableCameraFollow_020a27a0(arg0->unknown_83c_);
-        SetCamera_020100c4(var0, (int)arg0->unknown_83c_);
-        arg0->unknown_b11_++;
-    } else if (var4 == 9) {
-        if (!arg0->inline_ov008_02184a4c_12(1)) {
-            arg0->unknown_b11_ = 0xff;
-        } else if (func_ov008_02185964(arg0->unknown_b04_) != 0) {
-            if (arg0->unknown_b04_->unknown_68_ > 0) {
-                ClearAccoladeTable_020a13c4((Struct_020a13c4*)arg0->unknown_bc_);
-                LoadAccoladeTable_020a13e4(arg0->unknown_bc_, arg0->unknown_8c_, 0, 0, 1);
-                short var42[50];
-                int var43 = arg0->unknown_b04_->unknown_68_;
-                for (int var44 = 0; var44 < var43; var44++) {
-                    var42[var44] = arg0->unknown_b04_->unknown_6a_[var44];
+        ((TextureArena*)(textureArena + 0x230))->Save();
+        InitFollowCamera_020a2010(battleRecords->camera_83c_);
+        SetCameraEye_0202e5c0((Camera_0202e5c0*)battleRecords->camera_83c_, 0, 0x8000, 0x40000);
+        SetCameraTarget_0202e5c8((unsigned char*)battleRecords->camera_83c_, 0, 0, 0);
+        DisableCameraFollow_020a27a0(battleRecords->camera_83c_);
+        SetCamera_020100c4(gameState, (int)battleRecords->camera_83c_);
+        battleRecords->step_b11_++;
+    } else if (step == 9) {
+        if (!battleRecords->inline_ov008_02184a4c_12(1)) {
+            battleRecords->step_b11_ = 0xff;
+        } else if (func_ov008_02185964(battleRecords->pSelectionScript_b04_) != 0) {
+            if (battleRecords->pSelectionScript_b04_->idCount_68_ > 0) {
+                ClearAccoladeTable_020a13c4((Struct_020a13c4*)battleRecords->accoladeTable_bc_);
+                LoadAccoladeTable_020a13e4(battleRecords->accoladeTable_bc_, battleRecords->accoladeTableAllocator_8c_, 0, 0, 1);
+                short accoladeIds[50];
+                int idCount = battleRecords->pSelectionScript_b04_->idCount_68_;
+                for (int i = 0; i < idCount; i++) {
+                    accoladeIds[i] = battleRecords->pSelectionScript_b04_->ids_6a_[i];
                 }
-                if (AwardAccolades_ov023_021ed724(arg0->unknown_bc_, var42, var43) & 1) {
-                    arg0->unknown_b18_ |= 0x8000;
+                if (AwardAccolades_ov023_021ed724(battleRecords->accoladeTable_bc_, accoladeIds, idCount) & 1) {
+                    battleRecords->flags_b18_ |= 0x8000;
                 }
-                if (arg0->inline_ov008_02184a4c_12(2)) {
-                    inline_ov008_02184a4c_5(var0)->inline_ov008_02184a4c_2()->unknown_12_7_ = var42[0];
-                    arg0->unknown_b18_ |= 4;
-                    arg0->unknown_b16_ = 0x3e9;
+                if (battleRecords->inline_ov008_02184a4c_12(2)) {
+                    inline_ov008_02184a4c_5(gameState)->inline_ov008_02184a4c_2()->clearTitle_12_7_ = accoladeIds[0];
+                    battleRecords->flags_b18_ |= 4;
+                    battleRecords->commentFileId_b16_ = 0x3e9;
                 } else {
-                    arg0->unknown_b16_ = 1000;
+                    battleRecords->commentFileId_b16_ = 1000;
                 }
-                arg0->unknown_b14_ = var42[0];
-                arg0->unknown_78_.Reset();
-                arg0->unknown_b04_ = NULL;
-                arg0->unknown_b0c_ = (Struct_ov008_02184a4c_7*)arg0->unknown_78_.Allocate(REGION_VALUE(0x15c, 0x244));
-                Struct_ov008_02184a4c_7* var45 = arg0->unknown_b0c_;
-                var45->unknown_0_0_ = 0;
-                var45->unknown_1_1_ = 0;
-                var45->unknown_2_2_ = 0;
-                var45->unknown_3_3_ = 0;
-                var45->unknown_3_6_ = 0;
-                var45->unknown_4_ = NULL;
-                var45->unknown_8_ = 0;
-                memset(var45->unknown_c_, 0, 0x38);
-                memset(var45->unknown_44_, 0, REGION_VALUE(0x118, 0x200));
-                var45->unknown_4_ = var45->unknown_44_;
-                Struct_ov008_02184a4c_6* var46 = FindAccolade_020a15bc((AccoladeTable_020a15bc*)arg0->unknown_bc_, var42[0]);
-                var45 = arg0->unknown_b0c_;
-                if (var46 != NULL) {
-                    *(unsigned int*)var45 = var46->unknown_0_;
-                    var45->unknown_4_ = (char*)var46->unknown_4_;
-                    var45->unknown_8_ = var46->unknown_8_;
-                    var45->unknown_4_ = var45->unknown_44_;
-                    const char* var47 = var46->unknown_4_;
-                    if (var47 != NULL) {
-                        memset(var45->unknown_44_, 0, REGION_VALUE(0x118, 0x200));
-                        sprintf(var45->unknown_44_ + func_020d2ff0(var45->unknown_44_), data_ov008_0218b3e0, var47);
+                battleRecords->commentId_b14_ = accoladeIds[0];
+                battleRecords->workAllocator_78_.Reset();
+                battleRecords->pSelectionScript_b04_ = NULL;
+                battleRecords->pDisplayEntry_b0c_ = (Struct_ov008_02184a4c_7*)battleRecords->workAllocator_78_.Allocate(REGION_VALUE(0x15c, 0x244));
+                Struct_ov008_02184a4c_7* displayEntry = battleRecords->pDisplayEntry_b0c_;
+                displayEntry->id_0_0_ = 0;
+                displayEntry->unknown_1_1_ = 0;
+                displayEntry->unknown_2_2_ = 0;
+                displayEntry->unknown_3_3_ = 0;
+                displayEntry->unknown_3_6_ = 0;
+                displayEntry->pDescription_4_ = NULL;
+                displayEntry->unknown_8_ = 0;
+                memset(displayEntry->name_c_, 0, 0x38);
+                memset(displayEntry->description_44_, 0, REGION_VALUE(0x118, 0x200));
+                displayEntry->pDescription_4_ = displayEntry->description_44_;
+                Struct_ov008_02184a4c_6* accolade = FindAccolade_020a15bc((AccoladeTable_020a15bc*)battleRecords->accoladeTable_bc_, accoladeIds[0]);
+                displayEntry = battleRecords->pDisplayEntry_b0c_;
+                if (accolade != NULL) {
+                    *(unsigned int*)displayEntry = accolade->unknown_0_;
+                    displayEntry->pDescription_4_ = (char*)accolade->pDescription_4_;
+                    displayEntry->unknown_8_ = accolade->unknown_8_;
+                    displayEntry->pDescription_4_ = displayEntry->description_44_;
+                    const char* description = accolade->pDescription_4_;
+                    if (description != NULL) {
+                        memset(displayEntry->description_44_, 0, REGION_VALUE(0x118, 0x200));
+                        sprintf(displayEntry->description_44_ + func_020d2ff0(displayEntry->description_44_), data_ov008_0218b3e0, description);
                     }
                 }
-                Struct_ov008_02184a4c_11* var48 = (Struct_ov008_02184a4c_11*)GameState::GetInstance()->GetProtagonist();
+                Struct_ov008_02184a4c_11* protagonist = (Struct_ov008_02184a4c_11*)GameState::GetInstance()->GetProtagonist();
 #if defined(jpn)
-                int var49 = var48->inline_ov008_02184a4c_7();
-                GetStringFromNAT(arg0->unknown_b0c_->unknown_c_, data_ov008_0218c0d5, var42[0], var49, 1);
+                int var49 = protagonist->inline_ov008_02184a4c_7();
+                GetStringFromNAT(battleRecords->pDisplayEntry_b0c_->name_c_, data_ov008_0218c0d5, accoladeIds[0], var49, 1);
 #else
                 BackgroundLoader::AddLockGlobal();
-                unsigned int var50 = 0;
-                char var51[0x40];
-                __clear(var51, 0x40);
-                char var52[0x20];
-                __clear(var52, 0x20);
-                int var53 = var48->inline_ov008_02184a4c_7();
-                sprintf(var51, data_ov008_0218b465, var53);
-                sprintf(var52, data_ov008_0218b47c, var48->inline_ov008_02184a4c_7());
-                void* var54 = ExtractFileFromGP2((const char*)(var51), (const char*)(var52), (unsigned int*)(&var50));
-                if (var54 != NULL) {
-                    GetStringFromNAT((char*)(arg0->unknown_b0c_->unknown_c_), (void*)(var54), var50, var42[0]);
+                unsigned int natLength = 0;
+                char gp2Path[0x40];
+                __clear(gp2Path, 0x40);
+                char innerFilePath[0x20];
+                __clear(innerFilePath, 0x20);
+                int gender = protagonist->inline_ov008_02184a4c_7();
+                sprintf(gp2Path, data_ov008_0218b465, gender);
+                sprintf(innerFilePath, data_ov008_0218b47c, protagonist->inline_ov008_02184a4c_7());
+                void* nat = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&natLength));
+                if (nat != NULL) {
+                    GetStringFromNAT((char*)(battleRecords->pDisplayEntry_b0c_->name_c_), (void*)(nat), natLength, accoladeIds[0]);
                 }
                 BackgroundLoader::RemoveLockGlobal();
 #endif
             } else {
-                arg0->unknown_78_.Reset();
-                arg0->unknown_b04_ = NULL;
+                battleRecords->workAllocator_78_.Reset();
+                battleRecords->pSelectionScript_b04_ = NULL;
             }
-            if (arg0->unknown_b14_ <= 0) {
-                int var55 = GetStoryProgress_0201081c((char*)var0);
-                if (IsLocalWirelessGuest_0202c540(var3) != 0) {
-                    arg0->unknown_b18_ |= 0x100;
-                    var55 = 0x3eb;
+            if (battleRecords->commentId_b14_ <= 0) {
+                int commentFileId = GetStoryProgress_0201081c((char*)gameState);
+                if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
+                    battleRecords->flags_b18_ |= 0x100;
+                    commentFileId = 0x3eb;
                 }
-                memset(arg0->unknown_b8_, 0, REGION_VALUE(0x800, 0x960));
-                Struct_ov008_02184a4c var56;
-                ResetStringList_020727d8((StringList_020727d8*)&var56);
-                func_020727f8(&var56, data_ov008_0218b400, (short)var55, arg0->unknown_b8_, REGION_VALUE(1, 2));
-                if (CompareStrings_020d3018(arg0->unknown_b8_, data_ov008_0218b48f) == 0) {
-                    arg0->unknown_b11_ = 0xff;
+                memset(battleRecords->pTextBuffer_b8_, 0, REGION_VALUE(0x800, 0x960));
+                Struct_ov008_02184a4c stringList;
+                ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                func_020727f8(&stringList, data_ov008_0218b400, (short)commentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
+                if (CompareStrings_020d3018(battleRecords->pTextBuffer_b8_, data_ov008_0218b48f) == 0) {
+                    battleRecords->step_b11_ = 0xff;
                 } else {
-                    arg0->unknown_b20_ = var2->QueueLoadFile(arg0->unknown_b8_, NULL);
-                    arg0->unknown_b11_++;
+                    battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(battleRecords->pTextBuffer_b8_, NULL);
+                    battleRecords->step_b11_++;
                 }
             } else {
-                arg0->unknown_b11_ = 0xff;
+                battleRecords->step_b11_ = 0xff;
             }
         }
-    } else if (var4 == 10) {
-        if (var2->GetTaskStatus(arg0->unknown_b20_) != 0) {
-            void* var57;
-            unsigned int var58;
-            var2->GetLoadedFileByID(arg0->unknown_b20_, &var57, &var58);
-            arg0->unknown_78_.Reset();
-            arg0->unknown_b04_ = (Struct_ov008_02184a4c_5*)arg0->unknown_78_.Allocate(0xd0);
-            ResetSelectionScript_0209fe9c((char*)arg0->unknown_b04_);
-            LoadSelectionScript_0209fee4((SelectionScript_0209fee4*)arg0->unknown_b04_, &arg0->unknown_78_, (int)var57, var58);
-            QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)arg0->unknown_b04_, 100);
+    } else if (step == 10) {
+        if (backgroundLoader->GetTaskStatus(battleRecords->loadTaskId_b20_) != 0) {
+            void* commentScriptData;
+            unsigned int commentScriptSize;
+            backgroundLoader->GetLoadedFileByID(battleRecords->loadTaskId_b20_, &commentScriptData, &commentScriptSize);
+            battleRecords->workAllocator_78_.Reset();
+            battleRecords->pSelectionScript_b04_ = (Struct_ov008_02184a4c_5*)battleRecords->workAllocator_78_.Allocate(0xd0);
+            ResetSelectionScript_0209fe9c((char*)battleRecords->pSelectionScript_b04_);
+            LoadSelectionScript_0209fee4((SelectionScript_0209fee4*)battleRecords->pSelectionScript_b04_, &battleRecords->workAllocator_78_, (int)commentScriptData, commentScriptSize);
+            QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)battleRecords->pSelectionScript_b04_, 100);
             do {
-                UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)arg0->unknown_b04_);
-            } while (func_ov008_02185964(arg0->unknown_b04_) == 0);
-            var2->RemoveTask(arg0->unknown_b20_);
-            arg0->unknown_b20_ = -1;
-            arg0->unknown_b11_++;
+                UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)battleRecords->pSelectionScript_b04_);
+            } while (func_ov008_02185964(battleRecords->pSelectionScript_b04_) == 0);
+            backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+            battleRecords->loadTaskId_b20_ = -1;
+            battleRecords->step_b11_++;
         }
-    } else if (var4 == 11) {
-        if (arg0->unknown_b04_->unknown_68_ > 0) {
-            arg0->unknown_b14_ = arg0->unknown_b04_->unknown_6a_[0];
-            arg0->unknown_b16_ = GetStoryProgress_0201081c((char*)var0);
-            if (arg0->inline_ov008_02184a4c_12(0x100)) {
-                arg0->unknown_b18_ &= ~0x100;
-                arg0->unknown_b16_ = 0x3ea;
-                if (IsLocalWirelessGuest_0202c540(var3) != 0) {
-                    arg0->unknown_b16_ = 0x3eb;
+    } else if (step == 11) {
+        if (battleRecords->pSelectionScript_b04_->idCount_68_ > 0) {
+            battleRecords->commentId_b14_ = battleRecords->pSelectionScript_b04_->ids_6a_[0];
+            battleRecords->commentFileId_b16_ = GetStoryProgress_0201081c((char*)gameState);
+            if (battleRecords->inline_ov008_02184a4c_12(0x100)) {
+                battleRecords->flags_b18_ &= ~0x100;
+                battleRecords->commentFileId_b16_ = 0x3ea;
+                if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
+                    battleRecords->commentFileId_b16_ = 0x3eb;
                 }
             }
-            arg0->unknown_78_.Reset();
-            arg0->unknown_b04_ = NULL;
-            arg0->unknown_b11_ = 0xff;
-        } else if (arg0->inline_ov008_02184a4c_12(0x100)) {
-            arg0->unknown_b18_ &= ~0x100;
-            arg0->unknown_b11_ = 0xff;
+            battleRecords->workAllocator_78_.Reset();
+            battleRecords->pSelectionScript_b04_ = NULL;
+            battleRecords->step_b11_ = 0xff;
+        } else if (battleRecords->inline_ov008_02184a4c_12(0x100)) {
+            battleRecords->flags_b18_ &= ~0x100;
+            battleRecords->step_b11_ = 0xff;
         } else {
-            void* var59 = func_0202ae18();
-            int var60 = 0x3ea;
-            if (IsLocalWirelessOn_0202b7d8((int*)var59) != 0) {
-                if (IsLocalWirelessGuest_0202c540(var59) != 0) {
-                    var60++;
+            void* wireless = func_0202ae18();
+            int fallbackCommentFileId = 0x3ea;
+            if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0) {
+                if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
+                    fallbackCommentFileId++;
                 }
             }
-            memset(arg0->unknown_b8_, 0, REGION_VALUE(0x800, 0x960));
-            Struct_ov008_02184a4c var61;
-            ResetStringList_020727d8((StringList_020727d8*)&var61);
-            func_020727f8(&var61, data_ov008_0218b400, var60, arg0->unknown_b8_, REGION_VALUE(1, 2));
-            arg0->unknown_b20_ = var2->QueueLoadFile(arg0->unknown_b8_, NULL);
-            arg0->unknown_b11_ = 10;
-            arg0->unknown_b18_ |= 0x100;
+            memset(battleRecords->pTextBuffer_b8_, 0, REGION_VALUE(0x800, 0x960));
+            Struct_ov008_02184a4c stringList;
+            ResetStringList_020727d8((StringList_020727d8*)&stringList);
+            func_020727f8(&stringList, data_ov008_0218b400, fallbackCommentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
+            battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(battleRecords->pTextBuffer_b8_, NULL);
+            battleRecords->step_b11_ = 10;
+            battleRecords->flags_b18_ |= 0x100;
         }
-    } else if (var4 == 0xff) {
-        func_ov008_0218712c(arg0, 0);
-        func_ov008_02187664((Struct_ov008_02184a4c_13*)arg0, 0);
-        func_ov008_02187a70(arg0, 0);
-        func_ov008_02187f6c(arg0, 0);
-        for (int var62 = 0; var62 < 6; var62++) {
-            Struct_ov008_02184a4c_10* var63 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_130_, (unsigned char)var62);
-            if (var63 != NULL) {
-                if (!(var62 != 4 && var62 != 5)) {
-                    var63->unknown_c2_ = 1;
+    } else if (step == 0xff) {
+        func_ov008_0218712c(battleRecords, 0);
+        func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
+        func_ov008_02187a70(battleRecords, 0);
+        func_ov008_02187f6c(battleRecords, 0);
+        for (int i = 0; i < 6; i++) {
+            Struct_ov008_02184a4c_10* window = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)battleRecords->windowManager_130_, (unsigned char)i);
+            if (window != NULL) {
+                if (!(i != 4 && i != 5)) {
+                    window->palette_c2_ = 1;
                 } else {
-                    var63->unknown_c2_ = 0;
+                    window->palette_c2_ = 0;
                 }
             }
         }
-        if (arg0->unknown_b24_ == 0) {
-            char* var64 = var1->unknown_2cc_;
-            char* var65 = GetMessageWindow_020421a0();
-            ((TextureArena*)((TextureVRAMArea_0203d028*)(var64 + 0x5b0)))->Reset();
-            ((TextureArena*)(var64 + 0x5b0))->Restore();
-            InitMessageGlyphs_020432c4(var65);
-            ((TextureArena*)(var64 + 0x5b0))->Save();
+        if (battleRecords->unknown_b24_ == 0) {
+            char* textureArena = gameResources->textureArena_2cc_;
+            char* messageWindow = GetMessageWindow_020421a0();
+            ((TextureArena*)((TextureVRAMArea_0203d028*)(textureArena + 0x5b0)))->Reset();
+            ((TextureArena*)(textureArena + 0x5b0))->Restore();
+            InitMessageGlyphs_020432c4(messageWindow);
+            ((TextureArena*)(textureArena + 0x5b0))->Save();
             PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, 0x29);
-            arg0->unknown_b10_ = 3;
-            arg0->unknown_b11_ = 0;
-            if (arg0->unknown_b0c_ == NULL) {
-                arg0->unknown_b18_ &= ~0x200000;
-                func_ov008_02186964(arg0);
+            battleRecords->state_b10_ = 3;
+            battleRecords->step_b11_ = 0;
+            if (battleRecords->pDisplayEntry_b0c_ == NULL) {
+                battleRecords->flags_b18_ &= ~0x200000;
+                func_ov008_02186964(battleRecords);
             }
         } else {
-            arg0->unknown_b18_ &= ~0x200000;
-            arg0->unknown_b10_ = 4;
-            arg0->unknown_b11_ = 0;
+            battleRecords->flags_b18_ &= ~0x200000;
+            battleRecords->state_b10_ = 4;
+            battleRecords->step_b11_ = 0;
         }
     }
 }
