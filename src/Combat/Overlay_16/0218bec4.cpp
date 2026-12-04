@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_020e58dc_2 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; };
+struct Struct_020e58dc_2 { int visibleCharacterCount_0_; int isSubScreen_4_; int unknown_8_; int unknown_c_; int text_10_; };
 struct Struct_020e58dc { Struct_020e58dc_2* unknown_0_; int unknown_4_; int unknown_8_; };
 
 struct Struct_0200f374_2 {
@@ -93,11 +93,11 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
         data_ov016_0219d0c0.unknown_3c_ - var2 <= 1) {
         Struct_020e58dc_2* var3 = func_020e58dc((Struct_020e58dc*)arg1, var2);
         func_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
-        if (var3 != 0 && var3->unknown_4_ == 0) {
+        if (var3 != 0 && var3->isSubScreen_4_ == 0) {
             __clear(var1, 0x200);
-            func_02046608((void*)GetMessageWindow_020421a0(), 0xc, var3->unknown_10_, (int)var1, 0xe3, 0, 1);
-            func_ov016_0218e240((unsigned short*)GetMovieBackBuffer_ov016_0218be5c(), var1, 0x7fff, 0, 0xa8, 1, 1, var3->unknown_0_);
-            var3->unknown_0_ += 4;
+            func_02046608((void*)GetMessageWindow_020421a0(), 0xc, var3->text_10_, (int)var1, 0xe3, 0, 1);
+            func_ov016_0218e240((unsigned short*)GetMovieBackBuffer_ov016_0218be5c(), var1, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
+            var3->visibleCharacterCount_0_ += 4;
         }
         data_ov016_0219d0c0.unknown_14_ = 0;
     } else {

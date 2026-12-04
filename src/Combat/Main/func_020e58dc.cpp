@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
 struct Struct_020e58dc_2 {
-    int unknown_0_;
-    int unknown_4_;
+    int visibleCharacterCount_0_;
+    int isSubScreen_4_;
     int unknown_8_;
     int unknown_c_;
-    int unknown_10_;
+    int text_10_;
 };
 
 struct Struct_020e58dc {
