@@ -73,7 +73,7 @@ struct BattleScene_ov000_02160da0 {
 };
 
 extern "C" Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4* battleUI, int memberIndex);
-extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
+extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
