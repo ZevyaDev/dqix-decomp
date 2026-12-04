@@ -61,7 +61,7 @@ extern "C" int func_ov003_021714a0(Struct_ov003_0216c00c* arg0);
 extern "C" void func_ov003_02173c40(char* arg0);
 extern "C" void func_ov003_021726f8(char* arg0, SafeAllocator* arg1);
 extern "C" void VectorizedMemset(void*, int, int);
-extern "C" void VectorizedInvertedMemcpy(void* dst, void* src, int size);
+extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
 
 extern "C" void func_ov003_02170d88(void* arg0);
