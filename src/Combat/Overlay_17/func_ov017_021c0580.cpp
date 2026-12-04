@@ -8,7 +8,7 @@ struct Struct_0206f81c_5;
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 
-extern "C" void func_ov017_021c0820(Struct_ov017_021c0580* arg0);
+extern "C" void ResetBattleRecordsTask_ov017_021c0820(Struct_ov017_021c0580* recordsMenu);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
@@ -26,7 +26,7 @@ extern "C" ARM void OpenBattleRecordsList_ov017_021c0580(Struct_ov017_021c0580* 
     Queue_020469f8* queue;
     unsigned char* menuTask = *(unsigned char**)((char*)resources + Enum_ov017_021c0580_15180);
     queue = *(Queue_020469f8**)((char*)resources + Enum_ov017_021c0580_14076);
-    func_ov017_021c0820(recordsMenu);
+    ResetBattleRecordsTask_ov017_021c0820(recordsMenu);
     *(unsigned char*)((char*)recordsMenu + 0x24) = listId;
     ResetMenuTask_ov017_021b2174(menuTask);
     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, fileName);

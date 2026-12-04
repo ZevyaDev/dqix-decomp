@@ -63,8 +63,8 @@ struct EffectManager_02058564_2;
 
 struct Struct_ov003_0217e6b0 {
     unsigned int unknown_0_0_ : 24;
-    unsigned int unknown_3_0_ : 3;
-    unsigned int unknown_3_3_ : 3;
+    unsigned int characterBase64K_3_0_ : 3;
+    unsigned int screenBase64K_3_3_ : 3;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -205,8 +205,8 @@ extern "C" ARM void func_ov003_0217e6b0(Struct_ov003_0217e6b0_2* arg0) {
         SaveTextureImageAllocationState((unsigned int*)(arg0->unknown_68_));
         SaveTexturePaletteAllocationState((unsigned int*)(arg0->unknown_90_));
         Struct_ov003_0217e6b0 var3 = inline_ov003_0217e6b0();
-        arg0->unknown_58_ = var3.unknown_3_3_;
-        arg0->unknown_5c_ = var3.unknown_3_0_;
+        arg0->unknown_58_ = var3.screenBase64K_3_3_;
+        arg0->unknown_5c_ = var3.characterBase64K_3_0_;
         arg0->unknown_60_ = DISPCNT & 0x300010;
         arg0->unknown_64_ = DISPCNTSUB & 0x300010;
         arg0->unknown_a0_ = GetZoneClearColor_0201e830((ZoneFeatures_0201e830*)((char*)GetZone3D_02012fe4() + Enum_ov003_0217e6b0_108));

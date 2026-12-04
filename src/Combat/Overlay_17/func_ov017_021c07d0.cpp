@@ -11,16 +11,16 @@ extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
 extern int gMainHeap_02114e20;
 
-// USA: func_ov017_021c07d0
-extern "C" ARM void func_ov017_021c07d0(char* arg0) {
-    int* var0 = (int*)(arg0 + 0x1c);
-    if (*var0 != 0) {
+// USA: FreeBattleRecordsTaskMemory_ov017_021c07d0
+extern "C" ARM void FreeBattleRecordsTaskMemory_ov017_021c07d0(char* recordsMenu) {
+    int* battleRecordsPointer = (int*)(recordsMenu + 0x1c);
+    if (*battleRecordsPointer != 0) {
         PopSubOverlay_020a1f4c(1);
-        *var0 = 0;
+        *battleRecordsPointer = 0;
     }
-    SafeAllocator* var1 = (SafeAllocator*)(arg0 + 0x8);
-    void* var2 = var1->GetSignedAllocator();
-    if (var2 == NULL) return;
-    var1->Destroy();
-    func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var2);
+    SafeAllocator* allocator = (SafeAllocator*)(recordsMenu + 0x8);
+    void* block = allocator->GetSignedAllocator();
+    if (block == NULL) return;
+    allocator->Destroy();
+    func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
 }

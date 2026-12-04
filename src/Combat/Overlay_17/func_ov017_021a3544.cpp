@@ -29,7 +29,7 @@ extern "C" {
     void func_ov017_021af66c(void*, void*);
     void func_ov017_021b11d8(void*, void*);
     void func_ov017_021c03a4(void*, void*);
-    void func_ov017_021c0850(void*, void*);
+    void UpdateBattleRecordsTask_ov017_021c0850(void*, void*);
     void UpdateInnReceptionTask_ov003_0217ef58(void*, void*);
     void func_ov017_021b1564(void*, void*);
     void func_ov017_021b1e24(void*, void*);
@@ -180,7 +180,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021c03a4(task, queue);
         break;
     case 41:
-        func_ov017_021c0850(task, queue);
+        UpdateBattleRecordsTask_ov017_021c0850(task, queue);
         break;
     case 42:
         UpdateInnReceptionTask_ov003_0217ef58(task, queue);
