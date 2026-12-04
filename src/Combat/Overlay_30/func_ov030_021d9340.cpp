@@ -21,7 +21,7 @@ struct BGLayer_02020cb8;
 extern "C" void func_ov017_0218b664(char* arg0);
 struct Struct_02046958;
 extern "C" void func_02046958(Struct_02046958*);
-extern "C" void func_ov017_021a124c(void* arg0);
+extern "C" void ResetEquipMenuTask_ov017_021a124c(void* task);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
 extern "C" void ResetTalkTask_ov017_021b8d1c(void* talkTask);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
@@ -36,7 +36,7 @@ struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c*);
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 extern "C" void func_ov017_021b2c4c(void* arg0);
-extern "C" void func_ov017_021b2f64(unsigned char*);
+extern "C" void ResetPartyMemberModelLoadTask_ov017_021b2f64(unsigned char*);
 struct Struct_ov017_0219dc90_3;
 extern "C" void func_ov017_021b46d8(Struct_ov017_0219dc90_3*);
 extern "C" void func_ov017_021b57fc(void* arg0);
@@ -203,7 +203,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34ec, (0x3000 + 0x6fc)))));
     func_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34f0, (0x3000 + 0x700)))));
     func_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34f4, (0x3000 + 0x704)))));
-    func_ov017_021a124c(*(void**)(resourcesBase + R(0x34f8, (0x3000 + 0x708))));
+    ResetEquipMenuTask_ov017_021a124c(*(void**)(resourcesBase + R(0x34f8, (0x3000 + 0x708))));
     ResetZoneLoadTask_ov017_0219e310((unsigned char*)(*(void**)(resourcesBase + R(0x34fc, (0x3000 + 0x70c)))), 1);
     ResetTalkTask_ov017_021b8d1c(*(void**)(resourcesBase + R(0x3500, (0x3000 + 0x710))));
     ResetBattleManager_ov017_021b6f18(*(void**)(resourcesBase + R(0x3508, (0x3000 + 0x718))));
@@ -224,7 +224,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_021b2c4c(*(void**)(resourcesBase + R(0x3528, (0x3000 + 0x738))));
 
     for (int i = 0; i < 0xc; i++) {
-        func_ov017_021b2f64((unsigned char*)(resourcesBase + R(0x352c, (0x3400 + 0x33c)) + i * 0x48));
+        ResetPartyMemberModelLoadTask_ov017_021b2f64((unsigned char*)(resourcesBase + R(0x352c, (0x3400 + 0x33c)) + i * 0x48));
     }
     for (int i = 0; i < 4; i++) {
         func_ov017_021b46d8((Struct_ov017_0219dc90_3*)(resourcesBase + R(0x388c, (0x3800 + 0x29c)) + i * R(0x14, 0x18)));
