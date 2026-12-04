@@ -109,8 +109,8 @@ struct BGLayer_02020cb8_6;
 
 struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
@@ -142,8 +142,8 @@ extern "C" ARM void func_ov006_02156bd8(Struct_ov006_02154614* arg0) {
             Struct_ov003_021594c4 var5;
             ((BGLayer*)((BGLayer_02020cb8*)&var5))->Reset();
             ((BGLayer*)((unsigned char*)&var5))->ConfigureTextMode(0);
-            var5.unknown_1c_0_ = 0;
-            var5.unknown_1c_4_ = 3;
+            var5.isSubScreen_1c_0_ = 0;
+            var5.bgIndex_1c_4_ = 3;
             ((BGLayer*)(&var5))->SetPriority(3);
             ((BGLayer*)((BGLayer_02020cb8_5*)&var5))->SetOffset(0, 0);
             for (int var6 = 0; var6 < var4; var6++) {

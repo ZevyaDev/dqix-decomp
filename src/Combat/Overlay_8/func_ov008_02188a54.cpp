@@ -34,7 +34,7 @@ struct Struct_02081870_2 {
 };
 struct Struct_ov006_02158478 {
     Struct_ov006_02158478* unknown_0_;
-    BGLayer_02020cb8* unknown_4_;
+    BGLayer_02020cb8* pBGLayer_4_;
     char unknown_8_[0xe0 - 8];
 };
 struct Struct_ov008_021842a0_2 {
@@ -128,7 +128,7 @@ extern "C" ARM int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1) 
             for (int var17 = 0; var17 < 6; ++var17) {
                 var16 = &arg0->unknown_1ec_[var17];
                 SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var16, &arg0->unknown_14_, arg0->unknown_72c_, 512);
-                var16->unknown_4_ = &arg0->unknown_110_;
+                var16->pBGLayer_4_ = &arg0->unknown_110_;
             }
             arg0->unknown_130_.unknown_98_ = &arg0->unknown_110_;
             arg0->unknown_130_.unknown_b2_ = 1;

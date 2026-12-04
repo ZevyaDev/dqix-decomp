@@ -45,8 +45,8 @@ struct Struct_ov016_0219d0c0_9 {
 
 struct Struct_ov003_021594c4 {
     unsigned char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     unsigned char unknown_1e_[2];
 };
@@ -159,8 +159,8 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
                 int var8 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var6));
                 Struct_ov003_021594c4 var9;
                 ((BGLayer*)((BGLayer_02020cb8*)&var9))->Reset();
-                var9.unknown_1c_0_ = 1;
-                var9.unknown_1c_4_ = 0;
+                var9.isSubScreen_1c_0_ = 1;
+                var9.bgIndex_1c_4_ = 0;
                 ((BGLayer*)(&var9))->SetPriority(0);
                 ((BGLayer*)((unsigned char*)&var9))->ConfigureTextMode(0);
                 for (int var10 = 0; var10 < var8; var10++)
@@ -245,8 +245,8 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
         var17.CreateTypeA(var16, 0x2000);
         Struct_ov003_021594c4 var18;
         ((BGLayer*)((BGLayer_02020cb8*)&var18))->Reset();
-        var18.unknown_1c_0_ = 1;
-        var18.unknown_1c_4_ = 0;
+        var18.isSubScreen_1c_0_ = 1;
+        var18.bgIndex_1c_4_ = 0;
         ((BGLayer*)(&var18))->SetPriority(0);
         ((BGLayer*)((unsigned char*)&var18))->ConfigureTextMode(0);
         ((BGLayer*)((BGLayer_0204b12c*)&var18))->AllocateIndexBuffer((SafeAllocator*)(&var17));

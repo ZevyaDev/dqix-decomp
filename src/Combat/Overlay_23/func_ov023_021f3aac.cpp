@@ -120,13 +120,13 @@ extern "C" void ResetSelectionScript_0209fe9c(char* script);
 extern "C" void LoadSelectionScript_0209fee4(SelectionScript_0209fee4* script, SafeAllocator* allocator, int scriptData, int scriptSize);
 extern "C" void QueueSelectionScriptEntry_0209ff64(SelectionScript_0209ff64* script, int entryId);
 extern "C" void UpdateSelectionScript_0209ff6c(SelectionScript_0209ff6c* script);
-extern "C" int func_ov023_021f21f4(Struct_ov023_021f1868_10* arg0);
+extern "C" int IsSelectionScriptIdle_ov023_021f21f4(Struct_ov023_021f1868_10* script);
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4* table);
 extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 extern "C" void* FindAccolade_020a15bc(AccoladeTable_020a15bc* table, int accoladeId);
 extern "C" void func_ov023_021f222c(Struct_ov023_021f1868_11* arg0);
-extern "C" void func_ov023_021f2304(void* arg0, char* arg1);
-extern "C" void func_ov023_021f2348(void* arg0, int arg1);
+extern "C" void SetAccoladeEntryName_ov023_021f2304(void* entry, char* name);
+extern "C" void SetAccoladeDisplayFirstAwardFlag_ov023_021f2348(void* display, int isFirstAward);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
@@ -184,7 +184,7 @@ extern "C" ARM int func_ov023_021f3aac(Struct_ov023_021f3aac_4* arg0)
     else if (var2 == 2)
     {
         UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)arg0->unknown_55c4_);
-        if (func_ov023_021f21f4((Struct_ov023_021f1868_10*)arg0->unknown_55c4_))
+        if (IsSelectionScriptIdle_ov023_021f21f4((Struct_ov023_021f1868_10*)arg0->unknown_55c4_))
             var0->unknown_0_++;
     }
     else if (var2 == 3)
@@ -225,7 +225,7 @@ extern "C" ARM int func_ov023_021f3aac(Struct_ov023_021f3aac_4* arg0)
                     continue;
                 func_ov023_021f222c((Struct_ov023_021f1868_11*)&var8[var9]);
                 func_ov023_021f229c(&var8[var9], var15);
-                func_ov023_021f2304(&var8[var9], (char*)var16);
+                SetAccoladeEntryName_ov023_021f2304(&var8[var9], (char*)var16);
             }
             arg0->unknown_30_.Reset();
             arg0->unknown_55c8_ = NULL;
@@ -234,7 +234,7 @@ extern "C" ARM int func_ov023_021f3aac(Struct_ov023_021f3aac_4* arg0)
             {
                 func_ov023_021f222c((Struct_ov023_021f1868_11*)&arg0->unknown_55d0_[var9]);
                 func_ov023_021f229c(&arg0->unknown_55d0_[var9], &var8[var9]);
-                func_ov023_021f2304(&arg0->unknown_55d0_[var9], (char*)&var8[var9] + 0xc);
+                SetAccoladeEntryName_ov023_021f2304(&arg0->unknown_55d0_[var9], (char*)&var8[var9] + 0xc);
             }
 
 #else
@@ -261,7 +261,7 @@ extern "C" ARM int func_ov023_021f3aac(Struct_ov023_021f3aac_4* arg0)
                     continue;
                 func_ov023_021f222c((Struct_ov023_021f1868_11*)&arg0->unknown_55d0_[var9]);
                 func_ov023_021f229c(&arg0->unknown_55d0_[var9], var21);
-                func_ov023_021f2304(&arg0->unknown_55d0_[var9], (char*)var22);
+                SetAccoladeEntryName_ov023_021f2304(&arg0->unknown_55d0_[var9], (char*)var22);
             }
             arg0->unknown_55c8_ = NULL;
 
@@ -284,7 +284,7 @@ extern "C" ARM int func_ov023_021f3aac(Struct_ov023_021f3aac_4* arg0)
         InitAccoladeDisplay_ov023_021eb138(arg0->unknown_55cc_, 2);
         AllocateAccoladeDisplayBuffers_ov023_021eb080(arg0->unknown_55cc_, &arg0->unknown_30_);
         SetAccoladeDisplayEntries_ov023_021eb564(arg0->unknown_55cc_, arg0->unknown_55d0_, arg0->unknown_55d4_);
-        func_ov023_021f2348(arg0->unknown_55cc_, arg0->unknown_55d5_);
+        SetAccoladeDisplayFirstAwardFlag_ov023_021f2348(arg0->unknown_55cc_, arg0->unknown_55d5_);
         var0->unknown_0_++;
     }
     else if (var2 == 5)
