@@ -9,7 +9,7 @@ extern "C" void DrawBattleManager3D_ov017_021b8408(BattleManager_ov017_021a3ddc*
 struct Struct_ov017_021a3ddc_2;
 extern "C" void func_ov017_021b6b44(Struct_ov017_021a3ddc_2* arg0);
 
-extern "C" void func_ov003_0217eedc(int* arg0);
+extern "C" void DrawCompanionCreationTask3D_ov003_0217eedc(int* task);
 
 struct Struct_ov017_021a3ddc_3;
 extern "C" void func_ov017_021afa9c(Struct_ov017_021a3ddc_3* arg0);
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov017_021a3ddc(void* arg0, void* arg1) {
 		func_ov017_021b6b44((Struct_ov017_021a3ddc_2*)arg1);
 		break;
 	case 0x18:
-		func_ov003_0217eedc((int*)arg1);
+		DrawCompanionCreationTask3D_ov003_0217eedc((int*)arg1);
 		break;
 	case 0x26:
 		func_ov017_021afa9c((Struct_ov017_021a3ddc_3*)arg1);
