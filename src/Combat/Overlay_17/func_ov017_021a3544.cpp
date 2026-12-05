@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
 extern "C" {
-    void func_ov017_021acdf4(void*, void*);
+    void UpdateTeleportTask_ov017_021acdf4(void*, void*);
     void UpdateEquipMenuTask_ov017_021a1284(void*, void*);
     void func_ov017_0219e384(void*, void*);
     void func_ov017_021bb1a4(void*, void*);
     void func_ov017_021b8e8c(void*, void*);
     void func_ov017_021ab280(void*, void*);
-    void func_ov017_021b790c(void*, void*);
+    void UpdateBattleManager_ov017_021b790c(void*, void*);
     void func_ov017_021a5600(void*, void*);
     void func_ov017_021bf534(void*, void*);
     void func_ov017_021bacd8(void*, void*);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
 
     switch (*(signed char*)task) {
     case 1:
-        func_ov017_021acdf4(task, queue);
+        UpdateTeleportTask_ov017_021acdf4(task, queue);
         break;
     case 2:
         UpdateEquipMenuTask_ov017_021a1284(task, queue);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021b8e8c(task, queue);
         break;
     case 10:
-        func_ov017_021b790c(task, queue);
+        UpdateBattleManager_ov017_021b790c(task, queue);
         break;
     case 12:
         func_ov017_021a5600(task, queue);

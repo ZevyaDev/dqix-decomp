@@ -102,7 +102,7 @@ extern "C" void func_02026678(char* arg0);
 extern "C" int func_0201bc94(struct Struct_ov002_02157d40_4* arg0);
 extern "C" void func_ov017_021d27a0(int, int, int);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void func_ov017_021acd30(char* arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
 extern "C" int func_02026a78(char* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7* manager, int soundEffectIndex, int handle);
 struct GameObject;
@@ -494,7 +494,7 @@ extern "C" ARM void func_ov002_02157d40(struct Struct_ov002_02157634_2* arg0) {
         } else if (arg0->unknown_1c26_ == 0xca) {
             if (func_ov017_0219ff58(var3, 1, 0, 0) != 0) {
                 var10 = 1;
-                func_ov017_021acd30((char*)var3, 0, 0, 0);
+                QueueTeleportTask_ov017_021acd30((char*)var3, 0, 0, 0);
             } else {
                 ((SafeAllocator*)arg0->unknown_8a0_)->Reset();
                 arg0->unknown_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)arg0->unknown_8a0_)->Allocate(0x10);

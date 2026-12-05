@@ -37,9 +37,9 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 
 struct Struct_ov017_021abba8_2 {
-    unsigned char unknown_0_;
+    unsigned char animName_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
+    unsigned char animationFlags_10_;
     unsigned char unknown_11_0_ : 1;
     unsigned char unknown_11_1_ : 1;
     unsigned char unknown_11_2_ : 1;
@@ -48,21 +48,21 @@ struct Struct_ov017_021abba8_2 {
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
     unsigned char unknown_11_7_ : 1;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
-    int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
-    Vector3i unknown_2c_;
-    int unknown_38_;
-    int unknown_3c_;
-    int unknown_40_;
-    Vector3i unknown_44_;
+    int velocityX_20_;
+    int velocityY_24_;
+    int velocityZ_28_;
+    Vector3i position_2c_;
+    int rotationX_38_;
+    int rotationY_3c_;
+    int rotationZ_40_;
+    Vector3i scale_44_;
 };
 
 struct Struct_ov017_021abba8 {
@@ -191,26 +191,26 @@ extern "C" ARM void func_ov017_021abba8(Struct_ov017_021abba8* arg0, Queue_02038
         for (int var16 = 0; var16 < var11; var16++) {
             GameObject* var17 = var0->GetGameObjectByIndex(var12[var16]);
             if (var17) {
-                var13[var16].unknown_0_ = 0;
-                var13[var16].unknown_10_ = 1;
-                var13[var16].unknown_12_ = 0;
-                var13[var16].unknown_14_ = -1;
-                var13[var16].unknown_16_ = -1;
-                var13[var16].unknown_18_ = -1;
-                var13[var16].unknown_1a_ = -1;
-                var13[var16].unknown_1c_ = -0x1000;
-                var13[var16].unknown_20_ = 0;
-                var13[var16].unknown_24_ = 0;
-                var13[var16].unknown_28_ = 0;
-                var13[var16].unknown_2c_.x = 0;
-                var13[var16].unknown_2c_.y = 0;
-                var13[var16].unknown_2c_.z = 0;
-                var13[var16].unknown_38_ = 0;
-                var13[var16].unknown_3c_ = 0;
-                var13[var16].unknown_40_ = 0;
-                var13[var16].unknown_44_.x = 0x1000;
-                var13[var16].unknown_44_.y = 0x1000;
-                var13[var16].unknown_44_.z = 0x1000;
+                var13[var16].animName_0_ = 0;
+                var13[var16].animationFlags_10_ = 1;
+                var13[var16].startDelay_12_ = 0;
+                var13[var16].parentObjectIndex_14_ = -1;
+                var13[var16].parentBoneIndex_16_ = -1;
+                var13[var16].lifetime_18_ = -1;
+                var13[var16].soundEffectIndex_1a_ = -1;
+                var13[var16].soundEffectTime_1c_ = -0x1000;
+                var13[var16].velocityX_20_ = 0;
+                var13[var16].velocityY_24_ = 0;
+                var13[var16].velocityZ_28_ = 0;
+                var13[var16].position_2c_.x = 0;
+                var13[var16].position_2c_.y = 0;
+                var13[var16].position_2c_.z = 0;
+                var13[var16].rotationX_38_ = 0;
+                var13[var16].rotationY_3c_ = 0;
+                var13[var16].rotationZ_40_ = 0;
+                var13[var16].scale_44_.x = 0x1000;
+                var13[var16].scale_44_.y = 0x1000;
+                var13[var16].scale_44_.z = 0x1000;
                 var13[var16].unknown_11_0_ = 0;
                 var13[var16].unknown_11_1_ = 0;
                 var13[var16].unknown_11_2_ = 1;
@@ -219,8 +219,8 @@ extern "C" ARM void func_ov017_021abba8(Struct_ov017_021abba8* arg0, Queue_02038
                 var13[var16].unknown_11_5_ = 0;
                 var13[var16].unknown_11_6_ = 0;
                 var13[var16].unknown_11_7_ = 0;
-                var13[var16].unknown_2c_ = var17->obj3D_.position_;
-                var13[var16].unknown_44_ = var17->obj3D_.GetScale();
+                var13[var16].position_2c_ = var17->obj3D_.position_;
+                var13[var16].scale_44_ = var17->obj3D_.GetScale();
                 PlayEffect_02057fb4(var4, 5, &var13[var16]);
             }
         }

@@ -46,15 +46,15 @@ extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState *gameState);
 extern "C" GameObject *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
-extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);
 extern "C" char *func_020a83b0(struct Struct_020a83b0 *arg0, int arg1);
 extern "C" char *FindActionData_02079e2c(char *actionTables, int actionId);
 extern "C" void SpendMP_02048350(struct PartyMember_02048350_2 *member, int mpCost);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void *GetZoneEntry_0200fd0c(GameState *gameState);
-extern "C" void VectorizedMemset(void *dst, int value, unsigned int length);
+extern "C" void VectorizedMemset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void *SetZoneEntry_0200fcfc(void *gameState, const void *zoneEntry);
-extern "C" void func_ov017_021acd30(char *arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern "C" void QueueTeleportTask_ov017_021acd30(char *gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char *task, int isFullReset);
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2 *queue, struct QueueNode_0201bdac *node);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
                         func_ov017_021d1a18(*(short *) (var10 + 0x1a), *(short *) (var10 + 0x1c), 0, 0);
                     }
                     char *var16 = (char *) GetGameResources();
-                    func_ov017_021acd30(var16, 0, 0, 0);
+                    QueueTeleportTask_ov017_021acd30(var16, 0, 0, 0);
                     struct Queue_0201bdac_2 *var17;
                     unsigned char *var18 = *(unsigned char **) (var16 + 0x34fc);
                     var17                  = *(struct Queue_0201bdac_2 **) (var16 + 0x34ec);
@@ -190,7 +190,7 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
                 } else {
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 0x64, 0);
                 }
-                func_ov017_021acd30((char *) GetGameResources(), 0, 0, 1);
+                QueueTeleportTask_ov017_021acd30((char *) GetGameResources(), 0, 0, 1);
                 return;
             }
             if (var8 == 0) {
@@ -322,7 +322,7 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
                         func_ov017_021d1a18(*(short *) (var29 + 0x1a), *(short *) (var29 + 0x1c), 0, 0);
                     }
                     char *var35 = (char *) GetGameResources();
-                    func_ov017_021acd30(var35, 0, 0, 0);
+                    QueueTeleportTask_ov017_021acd30(var35, 0, 0, 0);
                     struct Queue_0201bdac_2 *var36;
                     unsigned char *var37 = *(unsigned char **) (var35 + 0x3000 + 0x70c);
                     var36                  = *(struct Queue_0201bdac_2 **) (var35 + 0x3000 + 0x6fc);
@@ -344,7 +344,7 @@ extern "C" ARM void func_ov002_02165b44(char *arg0) {
                 } else {
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 0x64, 0);
                 }
-                func_ov017_021acd30((char *) GetGameResources(), 0, 0, 1);
+                QueueTeleportTask_ov017_021acd30((char *) GetGameResources(), 0, 0, 1);
                 return;
             }
             if (var27 == 0) {
