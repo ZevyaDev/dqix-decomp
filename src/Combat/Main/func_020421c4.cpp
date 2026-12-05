@@ -81,8 +81,13 @@ extern "C" void func_0209564c(void*, SafeAllocator*);
 extern "C" void func_020952e4(int);
 extern "C" void func_02042998(struct Struct_020421c4_3*);
 
-static inline void* inline_020421c4(const char* arg0, unsigned int* arg1) {
-    return LoadFileIntoMemory(arg0, g_fileScratchSpace, arg1);
+inline void inline_020421c4(void* arg0, void* arg1, unsigned int arg2) {
+    data_02107800 = arg0;
+    Script var0;
+    var0.Initialize();
+    var0.SetOpcodeLookup(data_020efe20);
+    var0.Load(arg1, arg2);
+    var0.Execute();
 }
 
 // JPN: func_020421c4
@@ -90,7 +95,6 @@ extern "C" ARM void func_020421c4(SafeAllocator* arg0) {
     unsigned int var14;
     unsigned int var0;
     struct Struct_020421c4 var1;
-    GPCReadPair var2;
     unsigned int var3;
     unsigned int var6;
     void* var7;
@@ -119,19 +123,11 @@ extern "C" ARM void func_020421c4(SafeAllocator* arg0) {
     BackgroundLoader::AddLockGlobal();
 
     var14 = 0;
-    var7 = inline_020421c4(&data_020f0025, &var14);
-    {
-        unsigned int var20 = var14;
-        data_02107800 = data_0210776c;
-        Script var15;
-        var15.Initialize();
-        var15.SetOpcodeLookup(data_020efe20);
-        var15.Load(var7, var20);
-        var15.Execute();
-    }
+    var7 = LoadFileIntoMemory(&data_020f0025, g_fileScratchSpace, &var14);
+    inline_020421c4(data_0210776c, var7, var14);
     data_02107778->unknown_48_ = data_0210776c;
     var0 = 0;
-    var7 = inline_020421c4(&data_020f0038, &var0);
+    var7 = LoadFileIntoMemory(&data_020f0038, g_fileScratchSpace, &var0);
     ((BGLayer::CharacterData*)(&var1))->Reset();
     if (var7 != 0) {
         memcpy(&var1, var7, 0xc);
@@ -141,15 +137,13 @@ extern "C" ARM void func_020421c4(SafeAllocator* arg0) {
     data_02107744 = var8;
     memcpy(var8, (void*)((int)g_fileScratchSpace + 0x10), var6);
 
-    GPCReadPair* var13 = &var2;
     var18 = 0;
     var3 = var18;
     var17 = var18;
     var10 = var18;
     var11 = g_fileScratchSpace;
     var12 = 0x30000;
-    ZeroInitGPCPointer(&var13->pGPCFile);
-    var13->ZeroInitializeMachine();
+    ScopedGPCReader var2;
     if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var2.pGPCFile, &var2.machine, &data_020f0050, var11, &var3, var12, 0, 0)) {
         var11 += var3;
         var12 -= var3;
@@ -201,8 +195,6 @@ extern "C" ARM void func_020421c4(SafeAllocator* arg0) {
     data_02107778->unknown_28_ = data_0210775c;
     data_02107778->unknown_2c_ = data_0210777c;
     data_02107778->unknown_30_ = data_02107748;
-    var2.Reset();
-    ZeroDestroyGPCPointer(&var2.pGPCFile);
 }
 
 void force_data_into_file_section(void)
