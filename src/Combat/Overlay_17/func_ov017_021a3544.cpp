@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" {
-    void func_ov017_021acdf4(void*, void*);
+    void UpdateTeleportTask_ov017_021acdf4(void*, void*);
     void UpdateEquipMenuTask_ov017_021a1284(void*, void*);
     void func_ov017_0219e384(void*, void*);
     void func_ov017_021bb1a4(void*, void*);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
 
     switch (*(signed char*)task) {
     case 1:
-        func_ov017_021acdf4(task, queue);
+        UpdateTeleportTask_ov017_021acdf4(task, queue);
         break;
     case 2:
         UpdateEquipMenuTask_ov017_021a1284(task, queue);
