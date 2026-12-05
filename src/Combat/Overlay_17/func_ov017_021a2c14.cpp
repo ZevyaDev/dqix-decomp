@@ -42,7 +42,7 @@ extern "C" void func_02064e20(int*);
 extern "C" void ParseNPCPlacementFile_0206da80(void*, int, int, int, int, SafeAllocator*, const void*, int);
 extern "C" void func_02064e2c(int, int, int, Struct_02013fb4*, int);
 extern "C" void func_02064e88(void*, void*, SafeAllocator*);
-extern "C" void func_0203d028(void*, int, SafeAllocator*, unsigned char*);
+extern "C" void CreateZoneNPCs_0203d028(void*, int, SafeAllocator*, unsigned char*);
 extern "C" void func_0203e2c4(void*, unsigned short);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" Struct_ov017_021a2c14_2* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
@@ -123,7 +123,7 @@ extern "C" ARM int func_ov017_021a2c14(GameResources* arg0, Zone3D_StructPtr_8* 
     }
     var10.Destroy();
     BackgroundLoader::RemoveLockGlobal();
-    func_0203d028(var2, 0, var3, var4);
+    CreateZoneNPCs_0203d028(var2, 0, var3, var4);
     func_0203e2c4(var2, var5);
     void* var23 = GetZone3D_02012fe4();
     for (int var24 = 0; var24 < 32; ++var24) {
