@@ -6525,9 +6525,9 @@ data_020ee8cc kind:data(any) addr:0x020ee8cc
 data_020ee8e8 kind:data(any) addr:0x020ee8e8
 data_020ee904 kind:data(any) addr:0x020ee904
 data_020ee920 kind:data(any) addr:0x020ee920
-data_020ee94c kind:data(any) addr:0x020ee94c
-data_020ee950 kind:data(any) addr:0x020ee950
-data_020ee958 kind:data(any) addr:0x020ee958
+cornerTileIDLookup$2459 kind:data(any) addr:0x020ee94c local
+objSubregionLookup$2518 kind:data(any) addr:0x020ee950 local
+pieceShapeChoices$2045 kind:data(any) addr:0x020ee958 local
 data_020ee9b8 kind:data(any) addr:0x020ee9b8
 data_020ee9cc kind:data(any) addr:0x020ee9cc
 data_020ee9d8 kind:data(any) addr:0x020ee9d8
@@ -7476,7 +7476,7 @@ data_020f2b68 kind:data(any) addr:0x020f2b68
 data_020f2b78 kind:data(any) addr:0x020f2b78
 data_020f2b90 kind:data(any) addr:0x020f2b90
 data_020f2ba2 kind:data(any) addr:0x020f2ba2
-data_020f2bb0 kind:data(any) addr:0x020f2bb0
+s_characterLoadProcs kind:data(any) addr:0x020f2bb0 local
 s_getEnabledWindows kind:data(any) addr:0x020f2bdc local
 s_setWindowOut kind:data(any) addr:0x020f2be4 local
 s_setEnabledWindows kind:data(any) addr:0x020f2bec local

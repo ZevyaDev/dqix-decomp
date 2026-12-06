@@ -26096,7 +26096,7 @@ from:0x020e398c kind:arm_call to:0x020e3eb0 module:main
 from:0x020e3994 kind:arm_call to:0x020e3f94 module:main
 from:0x020e39a4 kind:arm_call to:0x020ddad0 module:main
 from:0x020e39bc kind:load to:0x020f2d2c module:main
-from:0x020e39c0 kind:load to:0x020f2d31 module:main
+from:0x020e39c0 kind:load to:0x020f2d2c add:0x5 module:main
 from:0x020e3a10 kind:arm_call to:0x0201284c module:main
 from:0x020e3a30 kind:arm_call to:0x020e3a50 module:main
 from:0x020e3a4c kind:load to:0x02114af4 module:main

@@ -11,33 +11,36 @@
 class OBJTextUI
 {
 public:
+    // sizeof == 0xc
     struct Region
     {
-        unsigned int shapeSize;
-        // relative to the owning OBJGraphics' vram offset
-        unsigned int relVramOffset;
-        unsigned char x;
-        unsigned char y;
-        unsigned char width;
-        unsigned char height;
+        /* 0x00 */ unsigned int shapeSize;
+                   // relative to the owning OBJGraphics' vram offset
+        /* 0x04 */ unsigned int relVramOffset;
+        /* 0x08 */ unsigned char x;
+        /* 0x09 */ unsigned char y;
+        /* 0x0a */ unsigned char width;
+        /* 0x0b */ unsigned char height;
 
         void Reset();
     };
 
+    // sizeof == 0xc
     struct CharBufferDesc
     {
-        unsigned int offset;
-        unsigned int length;
-        unsigned char layer;
+        /* 0x00 */ unsigned int offset;
+        /* 0x04 */ unsigned int length;
+        /* 0x08 */ unsigned char layer;
 
         unsigned char* GetBase() const;
         void Reset();
     };
 
+    // sizeof == 0x18
     struct CharacterBuffers
     {
-        CharBufferDesc bufferA;
-        CharBufferDesc bufferB;
+        /* 0x00 */ CharBufferDesc bufferA;
+        /* 0x0c */ CharBufferDesc bufferB;
 
         void SetBufferA(unsigned int offset, unsigned int length, unsigned char layer);
         void SetBufferB(unsigned int offset, unsigned int length, unsigned char layer);
@@ -46,48 +49,49 @@ public:
         void LoadBToA();
     };
 
+    // sizeof == 0x40
     struct OBJGraphics
     {
-        OBJBlitter::BlitRegion* blitRegions;
-        OBJBlitter* blitter;
-        Region* regions;
-        CharacterBuffers charBuffers;
-        Region backgroundRegion;
-        // pixel data copied from stagingBuffer + vramOffset into (obj vram base) + vramOffset
-        unsigned int vramOffset;
-        unsigned int charDataSize;
-        unsigned char baseX;
-        unsigned char baseY;
-        unsigned char width;
-        unsigned char height;
-        unsigned char numRegions;
-        unsigned char oamIndexBase;
-        unsigned char engine;
-        unsigned char readyToSubmit : 1;
-        unsigned char pendingClose : 1;
+        /* 0x00   */ OBJBlitter::BlitRegion* blitRegions;
+        /* 0x04   */ OBJBlitter* blitter;
+        /* 0x08   */ Region* regions;
+        /* 0x0c   */ CharacterBuffers charBuffers;
+        /* 0x24   */ Region backgroundRegion;
+                     // pixel data copied from stagingBuffer + vramOffset into (obj vram base) + vramOffset
+        /* 0x30   */ unsigned int vramOffset;
+        /* 0x34   */ unsigned int charDataSize;
+        /* 0x38   */ unsigned char baseX;
+        /* 0x39   */ unsigned char baseY;
+        /* 0x3a   */ unsigned char width;
+        /* 0x3b   */ unsigned char height;
+        /* 0x3c   */ unsigned char numRegions;
+        /* 0x3d   */ unsigned char oamIndexBase;
+        /* 0x3e   */ unsigned char engine;
+        /* 0x3f.0 */ unsigned char readyToSubmit : 1;
+        /* 0x3f.1 */ unsigned char pendingClose : 1;
 
         unsigned int GetPixelDataSize() const;
         void Reset();
     };
 
+    // sizeof == 0x8
     struct BoundingRect
     {
-        short left;
-        short top;
-        short right;
-        short bottom;
+        /* 0x00 */ short left;
+        /* 0x02 */ short top;
+        /* 0x04 */ short right;
+        /* 0x06 */ short bottom;
 
         void Set(short l, short t, short r, short b);
     };
 
-    unsigned char* stagingBuffer_;
-    OBJGraphics* graphics_;
-    char numOptions_;
-    BoundingRect optionBounds_[3];
-    // 0: default (white), 1: highlight (green)
-    unsigned short textColors_[2];
-    char pad_26[2];
-    ClipWindow clipWindow_;
+    /* 0x00 */ unsigned char* stagingBuffer_;
+    /* 0x04 */ OBJGraphics* graphics_;
+    /* 0x08 */ char numOptions_;
+    /* 0x0c */ BoundingRect optionBounds_[3];
+               // 0: default (white), 1: highlight (green)
+    /* 0x24 */ unsigned short textColors_[2];
+    /* 0x28 */ ClipWindow clipWindow_;
 
 public:
     void Initialize(int screen, int windowID);

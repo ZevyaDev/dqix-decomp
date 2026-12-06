@@ -6346,9 +6346,9 @@ data_020ee998 kind:data(any) addr:0x020ee998
 data_020ee9b2 kind:data(any) addr:0x020ee9b2
 data_020ee9cc kind:data(any) addr:0x020ee9cc
 data_020ee9e6 kind:data(any) addr:0x020ee9e6
-data_020eea10 kind:data(any) addr:0x020eea10
-data_020eea14 kind:data(any) addr:0x020eea14
-data_020eea1c kind:data(any) addr:0x020eea1c
+cornerTileIDLookup$2384 kind:data(any) addr:0x020eea10 local
+objSubregionLookup$2441 kind:data(any) addr:0x020eea14 local
+pieceShapeChoices$1985 kind:data(any) addr:0x020eea1c local
 data_020eea7c kind:data(any) addr:0x020eea7c
 data_020eea90 kind:data(any) addr:0x020eea90
 .p__sinit_020e61fc kind:data(word) addr:0x020eea98
@@ -7335,9 +7335,8 @@ data_020f2cbe kind:data(any) addr:0x020f2cbe
 @stringBase0 kind:data(byte[0xa]) addr:0x020f2cc4 local
 data_020f2cd0 kind:data(any) addr:0x020f2cd0
 data_020f2ce8 kind:data(any) addr:0x020f2ce8
-data_020f2d00 kind:data(any) addr:0x020f2d00
-data_020f2d2c kind:data(any) addr:0x020f2d2c
-data_020f2d31 kind:data(any) addr:0x020f2d31
+s_characterLoadProcs kind:data(any) addr:0x020f2d00 local
+@stringBase0 kind:data(any) addr:0x020f2d2c local
 s_getEnabledWindows kind:data(any) addr:0x020f2d38 local
 s_setWindowOut kind:data(any) addr:0x020f2d40 local
 s_setEnabledWindows kind:data(any) addr:0x020f2d48 local

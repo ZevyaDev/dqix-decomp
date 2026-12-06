@@ -11,12 +11,6 @@
 #include "Resource/GameStrings.h"
 
 #ifdef jpn
-#define data_020ee94c data_020eea10
-#define data_020ee950 data_020eea14
-#define data_020ee958 data_020eea1c
-
-#define data_020f2bb0 data_020f2d00
-
 #define func_0200fb8c func_0200f9e8
 #define func_0203bd08 func_0203b760
 #define func_0203be40 func_0203b898
@@ -25,15 +19,20 @@
 #define func_020937f0 func_02094124
 #endif
 
-extern const unsigned char data_020ee94c[]; // corner tile lookup
-extern const VRAMSubregion data_020ee950[]; // { main obj, sub obj }
-
-#ifdef jpn
-extern char data_020f2d2c[]; // japanese yes
-extern char data_020f2d31[]; // japanese no
-#endif
-
-extern VRAMLoadProc data_020f2bb0[];
+static VRAMLoadProc s_characterLoadProcs[] =
+{
+    NULL,
+    &LoadToMainBG0CharacterData,
+    &LoadToMainBG1CharacterData,
+    &LoadToMainBG2CharacterData,
+    &LoadToMainBG3CharacterData,
+    &LoadToMainObjVRAM,
+    &LoadToSubBG0CharacterData,
+    &LoadToSubBG1CharacterData,
+    &LoadToSubBG2CharacterData,
+    &LoadToSubBG3CharacterData,
+    &LoadToSubObjVRAM
+};
 
 extern "C"
 {
@@ -136,7 +135,7 @@ void OBJTextUI::CharacterBuffers::LoadAToB()
     if (srcBase != NULL)
     {
         unsigned int srcOffset = bufferA.offset;
-        VRAMLoadProc loadProc = data_020f2bb0[bufferB.layer];
+        VRAMLoadProc loadProc = s_characterLoadProcs[bufferB.layer];
         if (loadProc != NULL)
         {
             CleanInvalidateCacheRange(srcBase + srcOffset, bufferA.length);
@@ -152,7 +151,7 @@ void OBJTextUI::CharacterBuffers::LoadBToA()
     if (srcBase != NULL)
     {
         unsigned int srcOffset = bufferB.offset;
-        VRAMLoadProc loadProc = data_020f2bb0[bufferA.layer];
+        VRAMLoadProc loadProc = s_characterLoadProcs[bufferA.layer];
         if (loadProc != NULL)
         {
             CleanInvalidateCacheRange(srcBase + srcOffset, bufferA.length);
@@ -162,10 +161,10 @@ void OBJTextUI::CharacterBuffers::LoadBToA()
     }
 }
 
-struct SimpleOBJShape {
+struct SingleOBJShape {
     unsigned char width;
     unsigned char height;
-    unsigned int unknown_4;
+    unsigned int shapeSizeFlags;
 } extern const data_020ee958[];
 
 unsigned int SubdivideSpace(OBJTextUI::Region* regions, unsigned int capacity,
@@ -178,27 +177,43 @@ unsigned int SubdivideSpace(OBJTextUI::Region* regions, unsigned int capacity,
     unsigned int completedHeight = 0;
     while (completedHeight < height)
     {
-        // Try to fit in a max-width piece
-        const SimpleOBJShape* simpleShape = NULL;
-        const SimpleOBJShape* loopShape = data_020ee958;
-        for (unsigned int i = 0; i < 12; i++, loopShape++)
+        static const SingleOBJShape pieceShapeChoices[] = 
         {
-            if (loopShape->width == width && loopShape->height <= height - completedHeight)
+            { 64, 64, 0xc0000000 },
+            { 64, 32, 0xc0004000 },
+            { 32, 64, 0xc0008000 },
+            { 32, 32, 0x80000000 },
+            { 32, 16, 0x80004000 },
+            { 32, 8,  0x40004000 },
+            { 16, 32, 0x80008000 },
+            { 16, 16, 0x40000000 },
+            { 16, 8,  0x00004000 },
+            { 8,  32, 0x40008000 },
+            { 8,  16, 0x00008000 },
+            { 8,  8,  0x00000000 }
+        };
+
+        // Try to fit in a max-width piece
+        const SingleOBJShape* chosenPieceShape = NULL;
+        const SingleOBJShape* candidateShape = pieceShapeChoices;
+        for (unsigned int i = 0; i < 12; i++, candidateShape++)
+        {
+            if (candidateShape->width == width && candidateShape->height <= height - completedHeight)
             {
-                simpleShape = loopShape;
+                chosenPieceShape = candidateShape;
                 break;
             }
         }
 
-        if (simpleShape != NULL)
+        if (chosenPieceShape != NULL)
         {
             regions[numPieces].x = left;
             regions[numPieces].y = completedHeight + top;
-            regions[numPieces].width = simpleShape->width;
-            regions[numPieces].height = simpleShape->height;
-            regions[numPieces].shapeSize = simpleShape->unknown_4;
+            regions[numPieces].width = chosenPieceShape->width;
+            regions[numPieces].height = chosenPieceShape->height;
+            regions[numPieces].shapeSize = chosenPieceShape->shapeSizeFlags;
             numPieces++;
-            completedHeight += simpleShape->height;
+            completedHeight += chosenPieceShape->height;
         }
         else
         {
@@ -516,8 +531,8 @@ bool OBJTextUI::CreateYesNoBox(unsigned int objVramSize)
         DrawText(0, 12, 8, yesString, 9, 1);
         DrawText(1, 12, 24, noString, 11, 1);
 #elif defined(jpn)
-        DrawText(0, 12, 8, data_020f2d2c, 12, 9);
-        DrawText(1, 12, 24, data_020f2d31, 12, 11);
+        DrawText(0, 12, 8, "‚Í‚¢", 12, 9);
+        DrawText(1, 12, 24, "‚¢‚¢‚¦", 12, 11);
 #endif
         EndRender();
         FreeStagingMemory();
@@ -656,7 +671,15 @@ void OBJTextUI::DrawTextBoxBorder()
 
     for (int i = 0; i < 4; i++)
     {
-        const void* cornerTile = GetWindataTile(data_020ee94c[i]);
+        static const unsigned char cornerTileIDLookup[] = 
+        {
+            WindataTile_WindowBorder_TopLeft,
+            WindataTile_WindowBorder_TopRight,
+            WindataTile_WindowBorder_BottomLeft,
+            WindataTile_WindowBorder_BottomRight
+        };
+
+        const void* cornerTile = GetWindataTile(cornerTileIDLookup[i]);
         if (cornerTile != NULL)
             blitter->BlitTile(cornerTile, cornerX[i], cornerY[i], 8, 15);
     }
@@ -700,8 +723,13 @@ void OBJTextUI::EndRender()
     if (graphics_ == NULL || stagingBuffer_ == NULL)
         return;
     
+    static const VRAMSubregion objSubregionLookup[] = 
+    {
+        VRAMSubregion_MainObj, VRAMSubregion_SubObj
+    };
+
     graphics_->readyToSubmit = true;
-    StageMemoryToVRAM(data_020ee950[graphics_->engine], 
+    StageMemoryToVRAM(objSubregionLookup[graphics_->engine], 
         stagingBuffer_ + graphics_->vramOffset,
         graphics_->vramOffset, 
         graphics_->charDataSize + graphics_->GetPixelDataSize(),
