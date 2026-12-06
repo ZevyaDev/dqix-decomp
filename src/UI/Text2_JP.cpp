@@ -322,13 +322,13 @@ void RenderGlyph2DToBuffer(void* buffer, short bufWidth, short bufHeight,
     }
 }
 
-void TextManager::RenderGlyph2D(UIElement *renderer, RenderGlyph *glyph, short x, short preShiftY, unsigned char colorIndex)
+void TextManager::RenderGlyph2D(BGTextUIControl *renderer, RenderGlyph *glyph, short x, short preShiftY, unsigned char colorIndex)
 {
     char str[3] = {0};
     str[0] = glyph->characterBytes[0];
     str[1] = glyph->characterBytes[1];
 
-    short y = preShiftY - (short)(mainUIElement_34_->topTile_ae_ * 8);
+    short y = preShiftY - (short)(mainUIElement_34_->topTile_ * 8);
     unsigned char i;
     unsigned char fontSize = glyph->fontSize;
     unsigned char effects = TextManager::GetInstance()->effects_195b_;

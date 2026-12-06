@@ -85,7 +85,7 @@ struct DataSection_020efd90
 } extern data_020efd90;
 
 extern Script::OpcodeLookupEntry data_020efe20[];
-extern char* data_020efe58[10]; // holds e.g. "”’" (white), "‰©" (yellow) ...
+extern char* data_020efe58[10]; // holds e.g. "" (white), "" (yellow) ...
 
 extern char data_020efe80[]; // "<X=%d>"
 extern char data_020efe87[]; // "<Y=%d>"
@@ -728,7 +728,7 @@ void InitializeTextSystem(SafeAllocator* alloc)
     data_02107780.CreateTypeA(allocatorBuffer, 0x400);
     data_02107740.manager = (TextManager*)alloc->Allocate(sizeof(TextManager));
     data_02107740.stagingSpace = (StagingSpace*)alloc->Allocate(0x1000);
-    data_02107740.manager->mainUIElement_34_ = (UIElement*)alloc->Allocate(sizeof(UIElement));
+    data_02107740.manager->mainUIElement_34_ = (BGTextUIControl*)alloc->Allocate(sizeof(BGTextUIControl));
     data_02107740.fullMessageBuffer = (unsigned short*)alloc->Allocate(0x800);
     data_02107740.glyphIndexBuffer = (unsigned short*)alloc->Allocate(0x140);
     data_02107740.currentPageMessageBuffer = (unsigned short*)alloc->Allocate(0x140);
@@ -1413,7 +1413,7 @@ struct TextBoxBounds
     }
 };
 
-void DrawTextBoxBorderTile(UIElement* renderer, short x, short y, int idx)
+void DrawTextBoxBorderTile(BGTextUIControl* renderer, short x, short y, int idx)
 {
     if (renderer == NULL)
         return;
@@ -1423,7 +1423,7 @@ void DrawTextBoxBorderTile(UIElement* renderer, short x, short y, int idx)
     renderer->BlitBitmap4Bit(tileBase, x, y, 8, 8, 0xf0, 0x0f);
 }
 
-void DrawTextBoxBorder2D(UIElement* renderer, const TextBoxBounds* bounds)
+void DrawTextBoxBorder2D(BGTextUIControl* renderer, const TextBoxBounds* bounds)
 {
     if (renderer == NULL || bounds == NULL)
         return;
@@ -1432,8 +1432,8 @@ void DrawTextBoxBorder2D(UIElement* renderer, const TextBoxBounds* bounds)
     short top = bounds->Top();
     short right = left + bounds->width;
     short bottom = top + bounds->height;
-    top -= renderer->topTile_ae_ * 8;
-    bottom -= renderer->topTile_ae_ * 8;
+    top -= renderer->topTile_ * 8;
+    bottom -= renderer->topTile_ * 8;
     right -= 8;
     bottom -= 8;
     for (short x = left + 8; x < right; x += 8)
@@ -1509,11 +1509,11 @@ void TextManager::RefreshGraphics(bool arg)
         GetBoxShakeOffset(&shakeX, &shakeY);
         ClearUIElement(mainUIElement_34_);
 
-        UIElement* ui = mainUIElement_34_;
-        unsigned char* pixelBuffer = ui->pixelBuffer_8_;
+        BGTextUIControl* ui = mainUIElement_34_;
+        unsigned char* pixelBuffer = ui->charBuffer_;
         if (pixelBuffer != NULL)
         {
-            ui->pixelBuffer_8_ = pixelBuffer; // wtf?
+            ui->charBuffer_ = pixelBuffer; // wtf?
             unknown_19cc_ = 0;
             InternalDraw(true);
             unknown_19cc_ = 1;
@@ -1571,17 +1571,17 @@ void TextManager::RefreshGraphics(bool arg)
                 }
             }
 
-            UIElement* elt = mainUIElement_34_;
+            BGTextUIControl* elt = mainUIElement_34_;
             if (elt != NULL)
             {
                 short i;
-                short tileX = elt->leftTile_ac_;
-                short tileY = elt->topTile_ae_;
-                short numTilesX = elt->numTilesX_a8_;
+                short tileX = elt->leftTile_;
+                short tileY = elt->topTile_;
+                short numTilesX = elt->widthInTiles_;
                 int vramOffset = (tileX + 32 * tileY) * 32;
                 const unsigned char* source;
-                short numTilesY = elt->numTilesY_aa_;
-                source = elt->pixelBuffer_8_;
+                short numTilesY = elt->heightInTiles_;
+                source = elt->charBuffer_;
                 for (i = 0; i < numTilesY; i++)
                 {
                     int rowSize = numTilesX * 32;
@@ -1633,7 +1633,7 @@ void TextManager::RefreshGraphics(bool arg)
             DISPCNT = (DISPCNT & ~0x1f00) | 0x1d00;
         }
 
-        FreeVRAMStagingMemory(mainUIElement_34_->pixelBuffer_8_);
+        FreeVRAMStagingMemory(mainUIElement_34_->charBuffer_);
 
         if (unknown_998_ == 0)
         {
@@ -1852,13 +1852,13 @@ void TextManager::DrawDialogueOptions(bool use2D)
         dialogueOptions_90_.Draw(use2D);
 }
 
-void GetUIElementTopRight(const UIElement* elt, short* outX, short* outY)
+void GetUIElementTopRight(const BGTextUIControl* elt, short* outX, short* outY)
 {
     if (elt == NULL)
         return;
-    short width = elt->numTilesX_a8_;
-    short left = elt->leftTile_ac_;
-    short height = elt->numTilesY_aa_;
+    short width = elt->widthInTiles_;
+    short left = elt->leftTile_;
+    short height = elt->heightInTiles_;
     width *= 8;
     left *= 8;
     height *= 8;
@@ -2345,7 +2345,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
     return in;
 }
 
-void TextManager::ClearUIElement(UIElement* element)
+void TextManager::ClearUIElement(BGTextUIControl* element)
 {
     element->Reset();
     unsigned char* allocation = (unsigned char*)AllocateVRAMStagingMemory(0x4800);
@@ -2356,20 +2356,20 @@ void TextManager::ClearUIElement(UIElement* element)
         unknown_19cd_ = false;
         memset(allocation, 0, 0x4800);
     }
-    element->leftTile_ac_ = 0;
-    element->topTile_ae_ = 6;
-    element->numTilesX_a8_ = 32;
-    element->numTilesY_aa_ = 18;
-    element->pixelBuffer_8_ = allocation;
-    element->bufferSize_a4_ = 0x4800;
-    element->vramOffset_a0_ = 0;
-    element->borderPalette_c2_ = 0;
-    element->textXOffset_b0_ = 0;
-    element->textYOffset_b2_ = 0;
-    element->unknown_b4_ = 12;
-    element->lineSpacing_b6_ = 12;
-    element->unknown_b8_ = 12;
-    element->overrideLineSpacing_ba_ = 12;
+    element->leftTile_ = 0;
+    element->topTile_ = 6;
+    element->widthInTiles_ = 32;
+    element->heightInTiles_ = 18;
+    element->charBuffer_ = allocation;
+    element->charBufferSize_ = (32 * 18) * 32;
+    element->charVramOffset_ = 0;
+    element->paletteIndex_ = 0;
+    element->textXOffset_ = 0;
+    element->textYOffset_ = 0;
+    element->hSpacing_ = 12;
+    element->vSpacing_ = 12;
+    element->hSpacingOverride_ = 12;
+    element->vSpacingOverride_ = 12;
 }
 
 static void ReloadBGLayers()
@@ -2867,7 +2867,7 @@ void TextManager::ReleaseAllGlyphs()
 {
     unknown_19b0_ = 1;
     // jpn version keeps 14 glyphs around at all times, they seem to be the glyphs for
-    // 0-9, the letter G (gold) and ‚Í, ‚¢ and ‚¦ (used to write yes/no? ‚Í‚¢ / ‚¢‚¢‚¦)
+    // 0-9, the letter G (gold) and ?¿½?¿½, ?¿½?¿½ and ?¿½?¿½ (used to write yes/no? ?¿½Í‚ï¿½ / ?¿½?¿½?¿½?¿½?¿½?¿½)
     numGlyphsInUse_9b4_ = 14;
     for (int i = 14; i < 0x80; i++)
     {

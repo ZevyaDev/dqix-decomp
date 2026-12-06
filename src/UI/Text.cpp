@@ -535,7 +535,7 @@ void InitializeTextSystem(SafeAllocator* alloc)
     data_0210783c.CreateTypeA(allocatorBuffer, 0x400);
     data_02107800.manager = (TextManager*)alloc->Allocate(sizeof(TextManager));
     data_02107800.stagingSpace = (StagingSpace*)alloc->Allocate(0xf99);
-    data_02107800.manager->mainUIElement_34_ = (UIElement*)alloc->Allocate(sizeof(UIElement));
+    data_02107800.manager->mainUIElement_34_ = (BGTextUIControl*)alloc->Allocate(sizeof(BGTextUIControl));
     data_02107800.fullMessageBuffer = (char*)alloc->Allocate(0x960);
     data_02107800.glyphIndexBuffer = (unsigned short*)alloc->Allocate(0x280);
     data_02107800.currentPageMessageBuffer = (char*)alloc->Allocate(0x280);
@@ -1266,7 +1266,7 @@ struct TextBoxBounds
     }
 };
 
-void DrawTextBoxBorderTile(UIElement* renderer, short x, short y, int idx)
+void DrawTextBoxBorderTile(BGTextUIControl* renderer, short x, short y, int idx)
 {
     if (renderer == NULL)
         return;
@@ -1276,7 +1276,7 @@ void DrawTextBoxBorderTile(UIElement* renderer, short x, short y, int idx)
     renderer->BlitBitmap4Bit(tileBase, x, y, 8, 8, 0xf0, 0x0f);
 }
 
-void DrawTextBoxBorder2D(UIElement* renderer, const TextBoxBounds* bounds)
+void DrawTextBoxBorder2D(BGTextUIControl* renderer, const TextBoxBounds* bounds)
 {
     if (renderer == NULL || bounds == NULL)
         return;
@@ -1285,8 +1285,8 @@ void DrawTextBoxBorder2D(UIElement* renderer, const TextBoxBounds* bounds)
     short top = bounds->Top();
     short right = left + bounds->width;
     short bottom = top + bounds->height;
-    top -= renderer->topTile_ae_ * 8;
-    bottom -= renderer->topTile_ae_ * 8;
+    top -= renderer->topTile_ * 8;
+    bottom -= renderer->topTile_ * 8;
     right -= 8;
     bottom -= 8;
     if (left < 0 || top < 0 || bottom < 0 || right < 0) return;
@@ -1367,11 +1367,11 @@ void TextManager::RefreshGraphics(bool arg)
         GetBoxShakeOffset(&shakeX, &shakeY);
         ClearUIElement(mainUIElement_34_);
 
-        UIElement* ui = mainUIElement_34_;
-        unsigned char* pixelBuffer = ui->pixelBuffer_8_;
+        BGTextUIControl* ui = mainUIElement_34_;
+        unsigned char* pixelBuffer = ui->charBuffer_;
         if (pixelBuffer != NULL)
         {
-            ui->pixelBuffer_8_ = pixelBuffer; // wtf?
+            ui->charBuffer_ = pixelBuffer; // wtf?
             unknown_19cc_ = 0;
             InternalDraw(true);
             unknown_19cc_ = 1;
@@ -1429,17 +1429,17 @@ void TextManager::RefreshGraphics(bool arg)
                 }
             }
 
-            UIElement* elt = mainUIElement_34_;
+            BGTextUIControl* elt = mainUIElement_34_;
             if (elt != NULL)
             {
                 short i;
-                short tileX = elt->leftTile_ac_;
-                short tileY = elt->topTile_ae_;
-                short numTilesX = elt->numTilesX_a8_;
+                short tileX = elt->leftTile_;
+                short tileY = elt->topTile_;
+                short numTilesX = elt->widthInTiles_;
                 int vramOffset = (tileX + 32 * tileY) * 32;
                 const unsigned char* source;
-                short numTilesY = elt->numTilesY_aa_;
-                source = elt->pixelBuffer_8_;
+                short numTilesY = elt->heightInTiles_;
+                source = elt->charBuffer_;
                 for (i = 0; i < numTilesY; i++)
                 {
                     int rowSize = numTilesX * 32;
@@ -1491,7 +1491,7 @@ void TextManager::RefreshGraphics(bool arg)
             DISPCNT = (DISPCNT & ~0x1f00) | 0x1d00;
         }
 
-        FreeVRAMStagingMemory(mainUIElement_34_->pixelBuffer_8_);
+        FreeVRAMStagingMemory(mainUIElement_34_->charBuffer_);
 
         if (unknown_998_ == 0)
         {
@@ -1743,13 +1743,13 @@ void TextManager::DrawDialogueOptions(bool use2D)
         dialogueOptions_90_.Draw(use2D);
 }
 
-void GetUIElementTopRight(const UIElement* elt, short* outX, short* outY)
+void GetUIElementTopRight(const BGTextUIControl* elt, short* outX, short* outY)
 {
     if (elt == NULL)
         return;
-    short width = elt->numTilesX_a8_;
-    short left = elt->leftTile_ac_;
-    short height = elt->numTilesY_aa_;
+    short width = elt->widthInTiles_;
+    short left = elt->leftTile_;
+    short height = elt->heightInTiles_;
     width *= 8;
     left *= 8;
     height *= 8;
@@ -2036,7 +2036,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
     return in;
 }
 
-void TextManager::ClearUIElement(UIElement* element)
+void TextManager::ClearUIElement(BGTextUIControl* element)
 {
     element->Reset();
     unsigned char* allocation = (unsigned char*)AllocateVRAMStagingMemory(0x4800);
@@ -2047,20 +2047,20 @@ void TextManager::ClearUIElement(UIElement* element)
         unknown_19cd_ = false;
         memset(allocation, 0, 0x4800);
     }
-    element->leftTile_ac_ = 0;
-    element->topTile_ae_ = 6;
-    element->numTilesX_a8_ = 32;
-    element->numTilesY_aa_ = 18;
-    element->pixelBuffer_8_ = allocation;
-    element->bufferSize_a4_ = 0x4800;
-    element->vramOffset_a0_ = 0;
-    element->borderPalette_c2_ = 0;
-    element->textXOffset_b0_ = 0;
-    element->textYOffset_b2_ = 0;
-    element->unknown_b4_ = 8;
-    element->lineSpacing_b6_ = 8;
-    element->unknown_b8_ = 8;
-    element->overrideLineSpacing_ba_ = 8;
+    element->leftTile_ = 0;
+    element->topTile_ = 6;
+    element->widthInTiles_ = 32;
+    element->heightInTiles_ = 18;
+    element->charBuffer_ = allocation;
+    element->charBufferSize_ = (32 * 18) * 32;
+    element->charVramOffset_ = 0;
+    element->paletteIndex_ = 0;
+    element->textXOffset_ = 0;
+    element->textYOffset_ = 0;
+    element->hSpacing_ = 8;
+    element->vSpacing_ = 8;
+    element->hSpacingOverride_ = 8;
+    element->vSpacingOverride_ = 8;
 }
 
 static void ReloadBGLayers()
@@ -2081,6 +2081,9 @@ static void ReloadBGLayers()
     layer.Reset();
     layer.engine_ = 0;
     layer.bgIndex_ = 3;
+    // loads palettes into main BG vram (palette shared across BG0 to 3)
+    // layer.Reset() sets the mask of accepted palettes to 0xffff, so all 16 
+    // palettes get overwritten by this
     layer.ProcessGraphicsFile(windowGraphics, NULL, 0);
 
     if (stagingSpace != NULL)

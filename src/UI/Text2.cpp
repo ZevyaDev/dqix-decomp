@@ -242,13 +242,13 @@ void Unknown_02065418(int arg)
     ColorEffect_ConfigureAlphaBlend(ADDR_BLDCNT, 1 << 1, 1 << 0, 10, 6);
 }
 
-void TextManager::RenderGlyph2D(UIElement *renderer, RenderGlyph *glyph, short x, short preShiftY, unsigned char colorIndex)
+void TextManager::RenderGlyph2D(BGTextUIControl *renderer, RenderGlyph *glyph, short x, short preShiftY, unsigned char colorIndex)
 {
     if (glyph->indexGlyph == NULL)
         return;
 
     const char* str = glyph->indexGlyph->tag;
-    short y = preShiftY - (short)(mainUIElement_34_->topTile_ae_ * 8);
+    short y = preShiftY - (short)(mainUIElement_34_->topTile_ * 8);
     
     unsigned char effects = TextManager::GetInstance()->effects_195b_;
 

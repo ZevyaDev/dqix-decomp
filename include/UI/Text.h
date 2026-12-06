@@ -331,7 +331,7 @@ public:
     /* usa: 0x0030, jpn: ------ */ char maybePartySize_30_;
     /* usa: 0x0031, jpn: ------ */ char maybeNumAlive_31_;
 #endif
-    /* usa: 0x0034, jpn: 0x0000 */ UIElement* mainUIElement_34_;
+    /* usa: 0x0034, jpn: 0x0000 */ BGTextUIControl* mainUIElement_34_;
     /* usa: 0x0038, jpn: 0x0004 */ OBJTextUI* objUI_38_;
     /* usa: 0x003c, jpn: 0x0008 */ int unknown_3c_;
     /* usa: 0x0040, jpn: 0x000c */ int unknown_40_;
@@ -687,7 +687,7 @@ public:
     const char* HandleImmediateBoxTags(const char* in);
 
     // usa: func_02044c74
-    void ClearUIElement(UIElement* element);
+    void ClearUIElement(BGTextUIControl* element);
 
     // usa: func_02044f3c
     void AddMessage(const char* msg, int graphicsMode);
@@ -795,7 +795,7 @@ public:
     void SetObjUI(OBJTextUI* ui);
 
     // usa: func_020654b8
-    void RenderGlyph2D(UIElement* renderer, RenderGlyph* glyph, short x, short y, unsigned char colorIndex);
+    void RenderGlyph2D(BGTextUIControl* renderer, RenderGlyph* glyph, short x, short y, unsigned char colorIndex);
 
     // usa: func_020656d0
     unsigned short GetNextWord() const;

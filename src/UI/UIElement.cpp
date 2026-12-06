@@ -26,7 +26,7 @@ extern const unsigned char data_020e7bd8[2]; // { 2, 3 }
 extern const char data_020e7bda[2]; // "/"
 extern const unsigned char data_020e7bdc[2]; // { 2, 3 }
 
-void UIElement::GetElementBounds(short elementID, short *outX, short *outY, short *outW, short *outH) const
+void BGTextUIControl::GetElementBounds(short elementID, short* outX, short* outY, short* outW, short* outH) const
 {
     if (elementID < 0 || elementID >= 18)
         return;
@@ -36,7 +36,7 @@ void UIElement::GetElementBounds(short elementID, short *outX, short *outY, shor
     *outH = elementHeights_[elementID];
 }
 
-void UIElement::SetElementBounds(short elementID, short x, short y, short w, short h)
+void BGTextUIControl::SetElementBounds(short elementID, short x, short y, short w, short h)
 {
     if (elementID < 0 || elementID >= 18)
         return;
@@ -46,253 +46,253 @@ void UIElement::SetElementBounds(short elementID, short x, short y, short w, sho
     elementHeights_[elementID] = h;
 }
 
-void UIElement::Reset()
+void BGTextUIControl::Reset()
 {
-    next_0_ = NULL;
-    layer_4_ = NULL;
-    pixelBuffer_8_ = NULL;
+    next_ = NULL;
+    layer_ = NULL;
+    charBuffer_ = NULL;
     ClearElementBounds();
-    status_9c_ = 0;
-    vramOffset_a0_ = 0;
-    bufferSize_a4_ = 0;
-    leftTile_ac_ = 0;
-    topTile_ae_ = 0;
-    numTilesX_a8_ = 0;
-    numTilesY_aa_ = 0;
-    textXOffset_b0_ = 4;
-    textYOffset_b2_ = 4;
-    unknown_b4_ = 10;
-    lineSpacing_b6_ = 11;
-    unknown_b8_ = 0;
-    overrideLineSpacing_ba_ = 0;
-    cursorX_bc_ = 0;
-    cursorY_be_ = 0;
-    unknown_c0_ = 0;
-    borderPalette_c2_ = 0;
-    flags_c5_ = 0;
+    status_ = 0;
+    charVramOffset_ = 0;
+    charBufferSize_ = 0;
+    leftTile_ = 0;
+    topTile_ = 0;
+    widthInTiles_ = 0;
+    heightInTiles_ = 0;
+    textXOffset_ = 4;
+    textYOffset_ = 4;
+    hSpacing_ = 10;
+    vSpacing_ = 11;
+    hSpacingOverride_ = 0;
+    vSpacingOverride_ = 0;
+    cursorX_ = 0;
+    cursorY_ = 0;
+    visibleHeightInTiles_ = 0;
+    paletteIndex_ = 0;
+    flags_ = 0;
     unknown_c4_ = 0xff;
     unknown_c6_ = 2;
-    fontHeight_c7_ = 10;
+    fontSize_ = 10;
 
-    sprite_c8_.Reset();
+    sprite_.Reset();
 
-    pageNumbersEnabled_d8_0_ = false;
-    unk_d8_bits = 0;
-    pageNumber_d9_ = 0;
-    numPages_da_ = 0;
-    pageNumberDirty_d8_1_ = true;
-#if defined(usa)
-    useBG_d8_2_ = false;
+    pageNumbersEnabled_ = false;
+    unknown_bits_d8_ = 0;
+    currentPageNumber_ = 0;
+    pageCount_ = 0;
+    pageNumberDirty_ = true;
+#ifdef usa
+    isCharDataPersistent_ = false;
 #endif
 
-    memset(backgroundMargins_db_, 0, sizeof(backgroundMargins_db_));
+    memset(backgroundMargins_, 0, sizeof(backgroundMargins_));
 }
 
-void UIElement::FullReset()
+void BGTextUIControl::Destroy()
 {
-    sprite_c8_.MaybeDestroy();
+    sprite_.MaybeDestroy();
     Reset();
 }
 
-void UIElement::SetMargins(const char* margins)
+void BGTextUIControl::SetMargins(const char* margins)
 {
-    memset(backgroundMargins_db_, 0, sizeof(backgroundMargins_db_));
+    memset(backgroundMargins_, 0, sizeof(backgroundMargins_));
     if (margins != NULL)
-        memcpy(backgroundMargins_db_, margins, sizeof(backgroundMargins_db_));
+        memcpy(backgroundMargins_, margins, sizeof(backgroundMargins_));
 }
 
-void UIElement::AllocateSprite(SafeAllocator *allocator, void *pixelBuffer, unsigned int indexBufferSize)
+void BGTextUIControl::AllocateSprite(SafeAllocator *allocator, void *pixelBuffer, unsigned int indexBufferSize)
 {
-    sprite_c8_.indexBuffer = (unsigned short*)allocator->Allocate(indexBufferSize);
-    pixelBuffer_8_ = (unsigned char*)pixelBuffer;
+    sprite_.indexBuffer = (unsigned short*)allocator->Allocate(indexBufferSize);
+    charBuffer_ = (unsigned char*)pixelBuffer;
 }
 
-bool UIElement::IsFullyLoaded() const
+bool BGTextUIControl::IsFullyLoaded() const
 {
-    return status_9c_ == 3;
+    return status_ == 3;
 }
 
-bool UIElement::IsIndexBufferUsable() const
+bool BGTextUIControl::IsIndexBufferUsable() const
 {
-    if (sprite_c8_.indexBuffer == NULL)
+    if (sprite_.indexBuffer == NULL)
         return false;
-    if (status_9c_ == 0)
+    if (status_ == 0)
         return false;
     return true;
 }
 
-void UIElement::UseDefaultSettings()
+void BGTextUIControl::UseDefaultSettings()
 {
-    status_9c_ = 0;
-    leftTile_ac_ = 0;
-    topTile_ae_ = 0;
-    numTilesX_a8_ = 0;
-    numTilesY_aa_ = 0;
-    textXOffset_b0_ = 4;
-    textYOffset_b2_ = 4;
-    unknown_b8_ = 0;
-    overrideLineSpacing_ba_ = 0;
-    unknown_c0_ = 0;
-    flags_c5_ &= ~RendererFlags_08;
-    pageNumbersEnabled_d8_0_ = false;
-    pageNumberDirty_d8_1_ = false;
-#if defined(usa)
-    useBG_d8_2_ = false;
+    status_ = 0;
+    leftTile_ = 0;
+    topTile_ = 0;
+    widthInTiles_ = 0;
+    heightInTiles_ = 0;
+    textXOffset_ = 4;
+    textYOffset_ = 4;
+    hSpacingOverride_ = 0;
+    vSpacingOverride_ = 0;
+    visibleHeightInTiles_ = 0;
+    flags_ &= ~UIControlFlags_HasPageArrows;
+    pageNumbersEnabled_ = false;
+    pageNumberDirty_ = false;
+#ifdef usa
+    isCharDataPersistent_ = false;
 #endif
     unknown_c4_ = 0xff;
-    flags_c5_ = 0;
-    memset(backgroundMargins_db_, 0, sizeof(backgroundMargins_db_));
+    flags_ = 0;
+    memset(backgroundMargins_, 0, sizeof(backgroundMargins_));
 }
 
-void UIElement::Update(int numTicks)
+void BGTextUIControl::Update(int numTicks)
 {
-    if (!(flags_c5_ & RendererFlags_01))
+    if (!(flags_ & UIControlFlags_Created))
         return;
-    switch (status_9c_)
+    switch (status_)
     {
     case 0:
     case 3:
         break;
     case 1:
-        unknown_c0_ = numTilesY_aa_;
-        status_9c_++;
+        visibleHeightInTiles_ = heightInTiles_;
+        status_++;
         AssignIndices();
         break;
     case 2:
         AssignIndices();
         break;
     case 4:
-        status_9c_ = 3;
+        status_ = 3;
         break;
     }
-    RefreshPageNumber(true);
+    RefreshPageNumberGraphics(true);
 }
 
-void UIElement::Display()
+void BGTextUIControl::Display()
 {
-    if (layer_4_ == NULL)
+    if (layer_ == NULL)
         return;
-    if (!(flags_c5_ & RendererFlags_01) || status_9c_ == 0)
+    if (!(flags_ & UIControlFlags_Created) || status_ == 0)
         return;
-    if (flags_c5_ & RendererFlags_20)
+    if (flags_ & UIControlFlags_MaybeHidden)
         return;
 
-    layer_4_->BlitSprite(&sprite_c8_,
-        0, 0, leftTile_ac_, topTile_ae_, sprite_c8_.width, unknown_c0_, borderPalette_c2_);
+    layer_->BlitSprite(&sprite_,
+        0, 0, leftTile_, topTile_, sprite_.width, visibleHeightInTiles_, paletteIndex_);
 }
 
-void UIElement::FullUpdate()
+void BGTextUIControl::FullUpdate()
 {
     Update(1);
     AssignIndices();
 }
 
-void UIElement::Create(const char *markup, int vramOffset, int unused,
+void BGTextUIControl::Create(const char *markup, int vramOffset, int unused,
     bool vCentering, bool expandToFit, unsigned char fontIndex)
 {
-    if (layer_4_ == NULL || pixelBuffer_8_ == NULL || markup == NULL)
+    if (layer_ == NULL || charBuffer_ == NULL || markup == NULL)
         return;
 
     ClearElementBounds();
 
-    int width = numTilesX_a8_ * 8;
-    if (!(flags_c5_ & RendererFlags_10)) width -= 4;
+    int width = widthInTiles_ * 8;
+    if (!(flags_ & UIControlFlags_Borderless)) width -= 4;
     if (expandToFit) width = 256;
     char processedMarkup[0x800] = {0};
-#ifdef usa
-    TextManager::GetInstance()->ProcessMarkup(fontHeight_c7_, markup, processedMarkup, width, textXOffset_b0_, fontIndex);
+#if defined(usa)
+    TextManager::GetInstance()->ProcessMarkup(fontSize_, markup, processedMarkup, width, textXOffset_, fontIndex);
     // return value is parameter of <ENC=...> tag, why use it as border size?!
     short prepareTextReturnValue = PrepareText(processedMarkup, unused, vCentering, expandToFit, fontIndex);
     PrepareMenu(processedMarkup, prepareTextReturnValue, fontIndex);
 #elif defined(jpn)
-    TextManager::GetInstance()->ProcessMarkup(fontHeight_c7_, markup, processedMarkup);
+    TextManager::GetInstance()->ProcessMarkup(fontSize_, markup, processedMarkup);
     // return value is parameter of <ENC=...> tag, why use it as border size?!
     short prepareTextReturnValue = PrepareText(processedMarkup, unused, vCentering, expandToFit);
     PrepareMenu(processedMarkup, prepareTextReturnValue);
 #endif
     
-    vramOffset_a0_ = vramOffset;
-    VRAMLoadProc loadProc = GetCharVRAMLoadProc(layer_4_->GetEngine(), layer_4_->GetBGIndex());
-    CleanInvalidateCacheRange(pixelBuffer_8_, bufferSize_a4_);
-    loadProc(pixelBuffer_8_, vramOffset_a0_, bufferSize_a4_);
-    if (flags_c5_ & RendererFlags_01)
+    charVramOffset_ = vramOffset;
+    VRAMLoadProc loadProc = GetCharVRAMLoadProc(layer_->GetEngine(), layer_->GetBGIndex());
+    CleanInvalidateCacheRange(charBuffer_, charBufferSize_);
+    loadProc(charBuffer_, charVramOffset_, charBufferSize_);
+    if (flags_ & UIControlFlags_Created)
     {
-        unknown_c0_ = 0;
-        short tilesY = numTilesY_aa_;
-        short tilesX = numTilesX_a8_;
+        visibleHeightInTiles_ = 0;
+        short tilesY = heightInTiles_;
+        short tilesX = widthInTiles_;
         int tileBufferLength = tilesX * tilesY * 2;
-        sprite_c8_.width = tilesX;
-        sprite_c8_.height = tilesY;
-        sprite_c8_.bufferSize = tileBufferLength;
-        borderPalette_c2_ = 0;
-        status_9c_ = 1;
+        sprite_.width = tilesX;
+        sprite_.height = tilesY;
+        sprite_.bufferSize = tileBufferLength;
+        paletteIndex_ = 0;
+        status_ = 1;
     }
     else
     {
-        flags_c5_ |= RendererFlags_01;
-        unknown_c0_ = 0;
-        int tileBufferLength = numTilesX_a8_ * numTilesY_aa_ * 2;
-        memset(sprite_c8_.indexBuffer, 0, tileBufferLength);
-        short tilesY = numTilesY_aa_;
-        short tilesX = numTilesX_a8_;
-        sprite_c8_.width = tilesX;
-        sprite_c8_.height = tilesY;
-        sprite_c8_.bufferSize = tileBufferLength;
-        borderPalette_c2_ = 0;
-        status_9c_ = 1;
+        flags_ |= UIControlFlags_Created;
+        visibleHeightInTiles_ = 0;
+        int tileBufferLength = widthInTiles_ * heightInTiles_ * 2;
+        memset(sprite_.indexBuffer, 0, tileBufferLength);
+        short tilesY = heightInTiles_;
+        short tilesX = widthInTiles_;
+        sprite_.width = tilesX;
+        sprite_.height = tilesY;
+        sprite_.bufferSize = tileBufferLength;
+        paletteIndex_ = 0;
+        status_ = 1;
     }
 }
 
-#if true || defined(usa)
-void UIElement::LoadMenuPage(const char* markup, bool expandToFit, unsigned char fontIndex)
+#if defined(usa)
+void BGTextUIControl::LoadMenuPage(const char* markup, bool expandToFit, unsigned char fontIndex)
 #elif defined(jpn)
-void UIElement::LoadMenuPage(const char* markup, bool expandToFit)
+void BGTextUIControl::LoadMenuPage(const char* markup, bool expandToFit)
 #endif
 {
-    if (layer_4_ == NULL || pixelBuffer_8_ == NULL || markup == NULL)
+    if (layer_ == NULL || charBuffer_ == NULL || markup == NULL)
         return;
 
-    short tilesX = numTilesX_a8_;
-    short tilesY = numTilesY_aa_;
-    short textX = textXOffset_b0_;
-    short textY = textYOffset_b2_;
+    short tilesX = widthInTiles_;
+    short tilesY = heightInTiles_;
+    short textX = textXOffset_;
+    short textY = textYOffset_;
 
-    int width = numTilesX_a8_ * 8 - 4;
+    int width = widthInTiles_ * 8 - 4;
     if (expandToFit)
         width = 256;
-    short fieldB4 = unknown_b4_;
-    short lineSpacing = lineSpacing_b6_;
-    int bufferSize = bufferSize_a4_;
+    short fieldB4 = hSpacing_;
+    short lineSpacing = vSpacing_;
+    int bufferSize = charBufferSize_;
     char processedMarkup[0x800] = {0};
 #if defined(usa)
-    TextManager::GetInstance()->ProcessMarkup(fontHeight_c7_, markup, processedMarkup, width, textX, fontIndex);
+    TextManager::GetInstance()->ProcessMarkup(fontSize_, markup, processedMarkup, width, textX, fontIndex);
     short prepareTextReturnValue = PrepareText(processedMarkup, 0, false, expandToFit, fontIndex);
 #elif defined(jpn)
-    TextManager::GetInstance()->ProcessMarkup(fontHeight_c7_, markup, processedMarkup);
+    TextManager::GetInstance()->ProcessMarkup(fontSize_, markup, processedMarkup);
     short prepareTextReturnValue = PrepareText(processedMarkup, 0, false, expandToFit);
 #endif
 
     // Why are we rewriting these values?
-    numTilesX_a8_ = tilesX;
-    numTilesY_aa_ = tilesY;
-    textXOffset_b0_ = textX;
-    textYOffset_b2_ = textY;
-    unknown_b4_ = fieldB4;
-    lineSpacing_b6_ = lineSpacing;
-    bufferSize_a4_ = bufferSize;
+    widthInTiles_ = tilesX;
+    heightInTiles_ = tilesY;
+    textXOffset_ = textX;
+    textYOffset_ = textY;
+    hSpacing_ = fieldB4;
+    vSpacing_ = lineSpacing;
+    charBufferSize_ = bufferSize;
 
 #if defined(usa)
     PrepareMenu(processedMarkup, prepareTextReturnValue, fontIndex);
 #elif defined(jpn)
     PrepareMenu(processedMarkup, prepareTextReturnValue);
 #endif
-    RefreshPageNumber(false);
-    VRAMLoadProc loadProc = GetCharVRAMLoadProc(layer_4_->GetEngine(), layer_4_->GetBGIndex());
-    CleanInvalidateCacheRange(pixelBuffer_8_, bufferSize_a4_);
-    loadProc(pixelBuffer_8_, vramOffset_a0_, bufferSize_a4_);
+    RefreshPageNumberGraphics(false);
+    VRAMLoadProc loadProc = GetCharVRAMLoadProc(layer_->GetEngine(), layer_->GetBGIndex());
+    CleanInvalidateCacheRange(charBuffer_, charBufferSize_);
+    loadProc(charBuffer_, charVramOffset_, charBufferSize_);
 }
 
-void UIElement::FillRectangle(int colorIndex, short left, short top, short right, short bottom)
+void BGTextUIControl::FillRectangle(int colorIndex, short left, short top, short right, short bottom)
 {
     if (right < 0 || bottom < 0)
         return;
@@ -318,7 +318,7 @@ void UIElement::FillRectangle(int colorIndex, short left, short top, short right
         short rowInTile = y & 7;
         short rowInTileOffset = rowInTile << 2;
         
-        int tileYBase = tileY * numTilesX_a8_;
+        int tileYBase = tileY * widthInTiles_;
         for (short x = left; x < right; x++)
         {
             short colInTile = x & 7;
@@ -330,7 +330,7 @@ void UIElement::FillRectangle(int colorIndex, short left, short top, short right
             byteIndex += colInTileOffset;
             byteIndex += rowInTileOffset;
             
-            unsigned char* pByte = &pixelBuffer_8_[byteIndex];
+            unsigned char* pByte = &charBuffer_[byteIndex];
             if (x & 1)
             {
                 *pByte &= 0xf;
@@ -346,7 +346,7 @@ void UIElement::FillRectangle(int colorIndex, short left, short top, short right
 }
 
 #if defined(usa)
-void UIElement::PrepareMenu(const char* markup, short border, unsigned char font)
+void BGTextUIControl::PrepareMenu(const char* markup, short border, unsigned char font)
 {
     if (markup == NULL)
         return;
@@ -357,14 +357,14 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
     int sltElement;
     bool titleActive = false;
     lastGlyphIndex = 0xff;
-    flags_c5_ &= ~RendererFlags_02;
+    flags_ &= ~UIControlFlags_ElementHighlighted;
     sltElement = -1;
-    short bytesPerRow = (numTilesX_a8_ * 8) >> 1;
-    short bytesPerLine = lineSpacing_b6_ * bytesPerRow;
+    short bytesPerRow = (widthInTiles_ * 8) >> 1;
+    short bytesPerLine = vSpacing_ * bytesPerRow;
     int currentElement;
     short currentX;
-    short currentY = textYOffset_b2_;
-    unsigned char* pixelData = pixelBuffer_8_;
+    short currentY = textYOffset_;
+    unsigned char* pixelData = charBuffer_;
     unsigned char* pixelWriteCursor = pixelData + currentY * bytesPerRow;
     short dotCount = 0;
     short dotSize = 0;
@@ -380,40 +380,37 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
     int frameElement = -1;
     short frameMarginL = 0, frameMarginT = 0, frameMarginR = 0, frameMarginB = 0;
     currentElement = -1;
-    int fontHeight = fontHeight_c7_;
+    int fontHeight = fontSize_;
     
-    currentX = textXOffset_b0_;
+    currentX = textXOffset_;
     short previousX;
     
-    short lineSpacing = lineSpacing_b6_;
-#ifdef jpn // hack so that it still compiles
-    bool useBG_d8_2_ = true;
-#endif
+    short lineSpacing = vSpacing_;
 
-    if (useBG_d8_2_)
-        memcpy(pixelBuffer_8_, (char*)GetSubBG2CharacterBase() + vramOffset_a0_, bufferSize_a4_);
+    if (isCharDataPersistent_)
+        memcpy(charBuffer_, (char*)GetSubBG2CharacterBase() + charVramOffset_, charBufferSize_);
     else
-        memset(pixelBuffer_8_, 0, bufferSize_a4_);
+        memset(charBuffer_, 0, charBufferSize_);
 
     int fillColor;
-    if (flags_c5_ & RendererFlags_04)
+    if (flags_ & UIControlFlags_TransparentBackground)
         fillColor = 0;
     else
     {
-        if (!useBG_d8_2_)
+        if (!isCharDataPersistent_)
         {
             short boxX = 0;
             short boxY = 0;
-            short boxW = numTilesX_a8_ * 8;
-            short boxH = numTilesY_aa_ * 8;
-            boxY += backgroundMargins_db_[0];
-            boxH -= backgroundMargins_db_[0] + backgroundMargins_db_[1];
-            boxX += backgroundMargins_db_[2];
-            boxW -= backgroundMargins_db_[2] + backgroundMargins_db_[3];
+            short boxW = widthInTiles_ * 8;
+            short boxH = heightInTiles_ * 8;
+            boxY += backgroundMargins_[0];
+            boxH -= backgroundMargins_[0] + backgroundMargins_[1];
+            boxX += backgroundMargins_[2];
+            boxW -= backgroundMargins_[2] + backgroundMargins_[3];
             // bug? this function should take left,top,right,bottom
             // but we treat the arguments like x,y,w,h
             FillRectangle2(0x10 | 0x01, boxX, boxY, boxW, boxH);
-            RoundCorners();
+            RoundBackgroundCorners();
         }
         fillColor = 0x10 | 0x01;
     }
@@ -422,14 +419,14 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
     {
         short left = 0;
         short top = 0;
-        short right = numTilesX_a8_ * 8;
-        short bottom = numTilesY_aa_ * 8;
+        short right = widthInTiles_ * 8;
+        short bottom = heightInTiles_ * 8;
         FillRectangle(3, left, top, right, bottom);
         FillRectangle(fillColor, left + border, top + border, right - border, bottom - border);
     }
-    else if (!(flags_c5_ & RendererFlags_10))
+    else if (!(flags_ & UIControlFlags_Borderless))
     {
-        DrawRoundedRectangleBorder(0, 0, numTilesX_a8_, numTilesY_aa_, backgroundMargins_db_);
+        DrawRoundedRectangleBorder(0, 0, widthInTiles_, heightInTiles_, backgroundMargins_);
     }
 
     unsigned char colorHigh = 0xf0;
@@ -445,7 +442,7 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
         if ((ch0 == '\\' && ch1 == 'n') || (ch0 == '\r' && ch1 == '\n'))
         {
             currentY += lineSpacing;
-            currentX = textXOffset_b0_;
+            currentX = textXOffset_;
             readCursor += 2;
             pixelWriteCursor += bytesPerLine;
             continue;
@@ -454,7 +451,7 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
         if (ch0 == '\n')
         {
             currentY += lineSpacing;
-            currentX = textXOffset_b0_;
+            currentX = textXOffset_;
             readCursor += 1;
             pixelWriteCursor += bytesPerLine;
             continue;
@@ -479,11 +476,11 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
                     break;
                 default:
                     fontHeight = 10;
-                    lineSpacing = lineSpacing_b6_;
+                    lineSpacing = vSpacing_;
                     break;
                 }
-                if (overrideLineSpacing_ba_ != 0)
-                    lineSpacing = overrideLineSpacing_ba_;
+                if (vSpacingOverride_ != 0)
+                    lineSpacing = vSpacingOverride_;
             }
             else if (CheckValueTag(&tagCursor, "X=", tagValues, 1))
             {
@@ -523,14 +520,17 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
             }
             else if (CheckValueTag(&tagCursor, "LINE=", tagValues, 1))
             {
+                // argument is y-coordinate, horizontal line across entire control
                 DrawDividingLine(tagValues[0]);
             }
             else if (CheckValueTag(&tagCursor, "LINEX=", tagValues, 4))
             {
+                // (color, left, right, y) (note y constant along this line)
                 FillRectangle((unsigned char)tagValues[0], tagValues[1], tagValues[3], tagValues[2], tagValues[3] + 1);
             }
             else if (CheckValueTag(&tagCursor, "LINEY=", tagValues, 4))
             {
+                // (color, x, top, bottom) (note x constant along this line)
                 FillRectangle((unsigned char)tagValues[0], tagValues[1], tagValues[2], tagValues[1] + 1, tagValues[3]);
             }
             else if (CheckValueTag(&tagCursor, "WHITE", tagValues, 0))
@@ -608,16 +608,16 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
                 }
                 if (frameElement >= 0 && currentElement == frameElement)
                 {
-                    if (!(flags_c5_ & RendererFlags_10) && (upAIndex >= 0 || upBIndex >= 0 || downAIndex >= 0 || downBIndex >= 0))
+                    if (!(flags_ & UIControlFlags_Borderless) && (upAIndex >= 0 || upBIndex >= 0 || downAIndex >= 0 || downBIndex >= 0))
                     {
                         elementXValues_[currentElement] -= frameMarginL + unknown_c6_;
                         elementYValues_[currentElement] -= frameMarginT;
                         elementWidths_[currentElement] += frameMarginL + frameMarginR;
                         elementHeights_[currentElement] += frameMarginT + frameMarginB;
                     }
-                    flags_c5_ |= RendererFlags_02;
+                    flags_ |= UIControlFlags_ElementHighlighted;
                 }
-                if (!(flags_c5_ & RendererFlags_10) && hasWireBorder)
+                if (!(flags_ & UIControlFlags_Borderless) && hasWireBorder)
                 {
                     elementWidths_[currentElement] = wiredObjectWidth;
                     short eltX = elementXValues_[currentElement];
@@ -686,15 +686,15 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
             {
                 titleActive = true;
                 DrawDividingLine(tagValues[0]);
-                pixelWriteCursor = pixelData + textYOffset_b2_ * bytesPerRow;
+                pixelWriteCursor = pixelData + textYOffset_ * bytesPerRow;
                 currentY = (tagValues[0] - 10) >> 1;
             }
             else if (CheckValueTag(&tagCursor, "/TITLE", tagValues, 0))
             {
                 if (titleActive)
                 {
-                    currentY = textYOffset_b2_;
-                    currentX = textXOffset_b0_;
+                    currentY = textYOffset_;
+                    currentX = textXOffset_;
                     pixelWriteCursor = pixelData + currentY * bytesPerRow;
                     titleActive = false;
                 }
@@ -743,7 +743,6 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
             thisGlyphIndex = nextGlyph;
             FontIndexFile::Glyph* glyph = GetFontGlyphByIndex(nextGlyph, font);
             currentX += GetFontGlyphKerning(lastGlyphIndex, thisGlyphIndex, font);
-#ifdef usa
             BlitGlyph(glyph, currentX, currentY, colorLow, font);
             lastGlyphIndex = thisGlyphIndex;
             xAdvance = glyph->width + 1;
@@ -754,31 +753,30 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
             if (ch0 != ' ')
                 BlitGlyph(GetFontGlyphByIndex(0, font), currentX, currentY, colorLow, font);
             readCursor += 1;
-#endif
         }
         currentX += xAdvance;
     }
     
-    if (flags_c5_ & RendererFlags_08)
+    if (flags_ & UIControlFlags_HasPageArrows)
         DrawPageArrows();
 
-    if (!(flags_c5_ & RendererFlags_10))
+    if (!(flags_ & UIControlFlags_Borderless))
     {
         if (frameElement >= 0)
-            flags_c5_ |= RendererFlags_02;
+            flags_ |= UIControlFlags_ElementHighlighted;
         if (cursorIndex >= 0)
         {
             short cursorX = elementXValues_[cursorIndex] - 8;
             short cursorY = elementYValues_[cursorIndex] - 1;
-            cursorX_bc_ = cursorX;
-            cursorY_be_ = cursorY;
+            cursorX_ = cursorX;
+            cursorY_ = cursorY;
             BlitGrayCursor(cursorX, cursorY);
         }
     }
     if (dotCount > 0 && dotSize > 0)
     {
         short bottom = currentY + fontHeight;
-        short drawX = (short)(numTilesX_a8_ * 8) - (dotSize * 2 + 2);
+        short drawX = (short)(widthInTiles_ * 8) - (dotSize * 2 + 2);
         short drawY = bottom - dotSize;
         for (short i = 0; i < dotCount; i++)
         {
@@ -792,7 +790,7 @@ void UIElement::PrepareMenu(const char* markup, short border, unsigned char font
         *pixelWriteCursor = 0;
 }
 #elif defined(jpn)
-void UIElement::PrepareMenu(const char* markup, short border)
+void BGTextUIControl::PrepareMenu(const char* markup, short border)
 {
     int currentElement;
     int fontHeight;
@@ -803,12 +801,12 @@ void UIElement::PrepareMenu(const char* markup, short border)
 
     int sltElement = -1;
     bool titleActive = false;
-    flags_c5_ &= ~RendererFlags_02;
-    short bytesPerRow = (numTilesX_a8_ * 8) >> 1;
-    short bytesPerLine = lineSpacing_b6_ * bytesPerRow;
+    flags_ &= ~UIControlFlags_ElementHighlighted;
+    short bytesPerRow = (widthInTiles_ * 8) >> 1;
+    short bytesPerLine = vSpacing_ * bytesPerRow;
     short currentX, currentY;
-    currentY = textYOffset_b2_;
-    unsigned char* pixelData = pixelBuffer_8_;
+    currentY = textYOffset_;
+    unsigned char* pixelData = charBuffer_;
     short dotCount = 0;
     short dotSize = 0;
     bool hasWireBorder = false;
@@ -828,33 +826,33 @@ void UIElement::PrepareMenu(const char* markup, short border)
     int frameElement = -1;
     short frameMarginL = 0, frameMarginT = 0, frameMarginR = 0, frameMarginB = 0;
     currentElement = -1;
-    fontHeight = fontHeight_c7_;    
+    fontHeight = fontSize_;    
     
     unsigned char* pixelWriteCursor = pixelData + currentY * bytesPerRow;
-    currentX = textXOffset_b0_;
+    currentX = textXOffset_;
     
-    short hSpacing = unknown_b4_;
-    short vSpacing = lineSpacing_b6_;
+    short hSpacing = hSpacing_;
+    short vSpacing = vSpacing_;
 
-    memset(pixelBuffer_8_, 0, bufferSize_a4_);
+    memset(charBuffer_, 0, charBufferSize_);
 
     int fillColor;
-    if (flags_c5_ & RendererFlags_04)
+    if (flags_ & UIControlFlags_TransparentBackground)
         fillColor = 0;
     else
     {
         short boxX = 0;
         short boxY = 0;
-        short boxW = numTilesX_a8_ * 8;
-        short boxH = numTilesY_aa_ * 8;
-        boxY += backgroundMargins_db_[0];
-        boxH -= backgroundMargins_db_[0] + backgroundMargins_db_[1];
-        boxX += backgroundMargins_db_[2];
-        boxW -= backgroundMargins_db_[2] + backgroundMargins_db_[3];
+        short boxW = widthInTiles_ * 8;
+        short boxH = heightInTiles_ * 8;
+        boxY += backgroundMargins_[0];
+        boxH -= backgroundMargins_[0] + backgroundMargins_[1];
+        boxX += backgroundMargins_[2];
+        boxW -= backgroundMargins_[2] + backgroundMargins_[3];
         // bug? this function should take left,top,right,bottom
         // but we treat the arguments like x,y,w,h
         FillRectangle2(0x10 | 0x01, boxX, boxY, boxW, boxH);
-        RoundCorners();
+        RoundBackgroundCorners();
         fillColor = 0x10 | 0x01;
     }
 
@@ -872,14 +870,14 @@ void UIElement::PrepareMenu(const char* markup, short border)
     {
         short left = 0;
         short top = 0;
-        short right = numTilesX_a8_ * 8;
-        short bottom = numTilesY_aa_ * 8;
+        short right = widthInTiles_ * 8;
+        short bottom = heightInTiles_ * 8;
         FillRectangle(3, left, top, right, bottom);
         FillRectangle(fillColor, left + border, top + border, right - border, bottom - border);
     }
-    else if (!(flags_c5_ & RendererFlags_10))
+    else if (!(flags_ & UIControlFlags_Borderless))
     {
-        DrawRoundedRectangleBorder(0, 0, numTilesX_a8_, numTilesY_aa_, backgroundMargins_db_);
+        DrawRoundedRectangleBorder(0, 0, widthInTiles_, heightInTiles_, backgroundMargins_);
     }
 
     foundFuriganaClose = false;
@@ -902,7 +900,7 @@ void UIElement::PrepareMenu(const char* markup, short border)
         if ((sjisBuffer[0] == '\\' && sjisBuffer[1] == 'n') || (sjisBuffer[0] == '\r' && sjisBuffer[1] == '\n'))
         {
             currentY += vSpacing;
-            currentX = textXOffset_b0_;
+            currentX = textXOffset_;
             readCursor += 2;
             pixelWriteCursor += bytesPerLine;
             continue;
@@ -911,7 +909,7 @@ void UIElement::PrepareMenu(const char* markup, short border)
         if (sjisBuffer[0] == '\n')
         {
             currentY += vSpacing;
-            currentX = textXOffset_b0_;
+            currentX = textXOffset_;
             readCursor += 1;
             pixelWriteCursor += bytesPerLine;
             continue;
@@ -937,14 +935,14 @@ void UIElement::PrepareMenu(const char* markup, short border)
                     break;
                 default:
                     fontHeight = 10;
-                    hSpacing = unknown_b4_;
-                    vSpacing = lineSpacing_b6_;
+                    hSpacing = hSpacing_;
+                    vSpacing = vSpacing_;
                     break;
                 }
-                if (unknown_b8_ != 0)
-                    hSpacing = unknown_b8_;
-                if (overrideLineSpacing_ba_ != 0)
-                    vSpacing = overrideLineSpacing_ba_;
+                if (hSpacingOverride_ != 0)
+                    hSpacing = hSpacingOverride_;
+                if (vSpacingOverride_ != 0)
+                    vSpacing = vSpacingOverride_;
             }
             else if (CheckValueTag(&tagCursor, "X=", tagValues, 1))
             {
@@ -1061,16 +1059,16 @@ void UIElement::PrepareMenu(const char* markup, short border)
                 }
                 if (frameElement >= 0 && currentElement == frameElement)
                 {
-                    if (!(flags_c5_ & RendererFlags_10) && (upAIndex >= 0 || upBIndex >= 0 || downAIndex >= 0 || downBIndex >= 0))
+                    if (!(flags_ & UIControlFlags_Borderless) && (upAIndex >= 0 || upBIndex >= 0 || downAIndex >= 0 || downBIndex >= 0))
                     {
                         elementXValues_[currentElement] -= frameMarginL + unknown_c6_;
                         elementYValues_[currentElement] -= frameMarginT;
                         elementWidths_[currentElement] += frameMarginL + frameMarginR;
                         elementHeights_[currentElement] += frameMarginT + frameMarginB;
                     }
-                    flags_c5_ |= RendererFlags_02;
+                    flags_ |= UIControlFlags_ElementHighlighted;
                 }
-                if (!(flags_c5_ & RendererFlags_10) && hasWireBorder)
+                if (!(flags_ & UIControlFlags_Borderless) && hasWireBorder)
                 {
                     elementWidths_[currentElement] = wiredObjectWidth;
                     short eltX = elementXValues_[currentElement];
@@ -1148,14 +1146,14 @@ void UIElement::PrepareMenu(const char* markup, short border)
                 titleActive = true;
                 DrawDividingLine(tagValues[0]);
                 currentY = (tagValues[0] - 10) >> 1;
-                pixelWriteCursor = pixelData + textYOffset_b2_ * bytesPerRow;
+                pixelWriteCursor = pixelData + textYOffset_ * bytesPerRow;
             }
             else if (CheckValueTag(&tagCursor, "/TITLE", tagValues, 0))
             {
                 if (titleActive)
                 {
-                    currentX = textXOffset_b0_;
-                    currentY = textYOffset_b2_;
+                    currentX = textXOffset_;
+                    currentY = textYOffset_;
                     pixelWriteCursor = pixelData + currentY * bytesPerRow;
                     titleActive = false;
                 }
@@ -1277,19 +1275,19 @@ void UIElement::PrepareMenu(const char* markup, short border)
         currentX += hSpacing;
     }
     
-    if (flags_c5_ & RendererFlags_08)
+    if (flags_ & UIControlFlags_HasPageArrows)
         DrawPageArrows();
 
-    if (!(flags_c5_ & RendererFlags_10))
+    if (!(flags_ & UIControlFlags_Borderless))
     {
         if (frameElement >= 0)
-            flags_c5_ |= RendererFlags_02;
+            flags_ |= UIControlFlags_ElementHighlighted;
         if (cursorIndex >= 0)
         {
             short cursorX = elementXValues_[cursorIndex] - 8;
             short cursorY = elementYValues_[cursorIndex] - 1;
-            cursorX_bc_ = cursorX;
-            cursorY_be_ = cursorY;
+            cursorX_ = cursorX;
+            cursorY_ = cursorY;
             BlitGrayCursor(cursorX, cursorY);
         }
     }
@@ -1364,7 +1362,7 @@ void UIElement::PrepareMenu(const char* markup, short border)
     if (dotCount > 0 && dotSize > 0)
     {
         short bottom = currentY + fontHeight;
-        short drawX = (short)(numTilesX_a8_ * 8) - (dotSize * 2 + 2);
+        short drawX = (short)(widthInTiles_ * 8) - (dotSize * 2 + 2);
         short drawY = bottom - dotSize;
         for (short i = 0; i < dotCount; i++)
         {
@@ -1380,7 +1378,7 @@ void UIElement::PrepareMenu(const char* markup, short border)
 #endif
 
 #if defined(usa)
-void UIElement::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y, unsigned char color, unsigned char font)
+void BGTextUIControl::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y, unsigned char color, unsigned char font)
 {
     if (glyph == NULL)
         return;
@@ -1390,16 +1388,16 @@ void UIElement::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y, u
     region.originY = 0;
     region.width = 0;
     region.height = 0;
-    region.width = numTilesX_a8_ * 8;
-    region.height = numTilesY_aa_ * 8;
+    region.width = widthInTiles_ * 8;
+    region.height = heightInTiles_ * 8;
     OBJBlitter blitter;
     blitter.Reset();
-    blitter.SetDestination(pixelBuffer_8_);
+    blitter.SetDestination(charBuffer_);
     blitter.SetRegions(&region, 1);
     blitter.BlitGlyph(glyph, x, y, color, font);
 }
 #elif defined(jpn)
-void UIElement::BlitGlyph(const void* glyph, short x, short y, int fontSize,
+void BGTextUIControl::BlitGlyph(const void* glyph, short x, short y, int fontSize,
     unsigned char bitmaskHigh, unsigned char bitmaskLow)
 {
     if (glyph == NULL)
@@ -1412,7 +1410,7 @@ void UIElement::BlitGlyph(const void* glyph, short x, short y, int fontSize,
 }
 #endif
 
-void UIElement::BlitBitmap1Bit(const void* src, short left, short top,
+void BGTextUIControl::BlitBitmap1Bit(const void* src, short left, short top,
     short width, short height, unsigned char bitmaskHigh, unsigned char bitmaskLow)
 {
     const unsigned char* srcBits = (const unsigned char*)src;
@@ -1421,8 +1419,8 @@ void UIElement::BlitBitmap1Bit(const void* src, short left, short top,
 
     short tileIndexX, tileIndexY;
     unsigned char bitIndex;
-    short numTilesX = numTilesX_a8_;
-    short numTilesY = numTilesY_aa_;
+    short numTilesX = widthInTiles_;
+    short numTilesY = heightInTiles_;
     bitIndex = 0;
     for (short srcY = 0; srcY < height; srcY++)
     {
@@ -1430,7 +1428,7 @@ void UIElement::BlitBitmap1Bit(const void* src, short left, short top,
         short tileInnerY = (destY & 7) << 2;
         tileIndexY = destY >> 3;
         bool tileVisibleY = tileIndexY >= 0 && tileIndexY < numTilesY;
-        tileIndexY *= numTilesX_a8_;
+        tileIndexY *= widthInTiles_;
         for (short srcX = 0; srcX < width; srcX++)
         {
             if (tileVisibleY && (*srcBits & (1 << bitIndex)))
@@ -1443,7 +1441,7 @@ void UIElement::BlitBitmap1Bit(const void* src, short left, short top,
                 if (tileVisible)
                 {
                     short writeOffset = tileInnerY + (tileIndexX + tileIndexY) * 32 + (dx >> 1);
-                    unsigned char* writeBuffer = pixelBuffer_8_;
+                    unsigned char* writeBuffer = charBuffer_;
                     if (destX & 1)
                     {
                         writeBuffer[writeOffset] &= 0x0f;
@@ -1466,7 +1464,7 @@ void UIElement::BlitBitmap1Bit(const void* src, short left, short top,
     }
 }
 
-void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top, 
+void BGTextUIControl::BlitBitmap4Bit(const void* argsrc, short left, short top, 
     short width, short height, unsigned char bitmaskHigh, unsigned char bitmaskLow)
 {
     const unsigned char* src = (const unsigned char*)argsrc;
@@ -1476,7 +1474,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
     short tileIndexY;
     if (src == NULL)
         return;
-    short numTilesX = numTilesX_a8_, numTilesY = numTilesY_aa_;
+    short numTilesX = widthInTiles_, numTilesY = heightInTiles_;
     short destY = top;
     for (short srcY = 0; srcY < height; destY++, srcY++)
     {
@@ -1484,7 +1482,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
         short tileInnerYOffset = tileInnerY << 2;
         tileIndexY = destY >> 3;
         bool tileVisibleY = tileIndexY >= 0 && tileIndexY < numTilesY;
-        tileIndexY *= numTilesX_a8_;
+        tileIndexY *= widthInTiles_;
         destX = left;
         for (short srcX = 0; srcX < width; destX++, srcX++)
         {
@@ -1497,7 +1495,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
             short tileInnerX = destXbutInt & 7;
             writeOffset += tileInnerX >> 1;
             writeOffset += tileInnerYOffset;
-            byteValue = pixelBuffer_8_[writeOffset];
+            byteValue = charBuffer_[writeOffset];
             if (left & 1)
             {
                 if (srcX & 1)
@@ -1511,7 +1509,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
                             byteValue &= 0xf0;
                             byteValue |= srcNibble;
                         }
-                        pixelBuffer_8_[writeOffset] = byteValue;
+                        charBuffer_[writeOffset] = byteValue;
                     }
                     src++;
                 }
@@ -1526,7 +1524,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
                             byteValue &= 0x0f;
                             byteValue |= srcNibble;
                         }
-                        pixelBuffer_8_[writeOffset] = byteValue;
+                        charBuffer_[writeOffset] = byteValue;
                     }
                 }
             } 
@@ -1542,7 +1540,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
                             byteValue &= 0x0f;
                             byteValue |= srcNibble;
                         }
-                        pixelBuffer_8_[writeOffset] = byteValue;
+                        charBuffer_[writeOffset] = byteValue;
                     }
                     src++;
                 }
@@ -1556,7 +1554,7 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
                             byteValue &= 0xf0;
                             byteValue |= srcNibble;
                         }
-                        pixelBuffer_8_[writeOffset] = byteValue;
+                        charBuffer_[writeOffset] = byteValue;
                     }
                 }
             }
@@ -1565,10 +1563,10 @@ void UIElement::BlitBitmap4Bit(const void* argsrc, short left, short top,
 }
 
 #if defined(usa)
-short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
+short BGTextUIControl::PrepareText(const char *argtext, int unused, bool vCentered,
     bool expandToFit, unsigned char fontIndex)
 #elif defined(jpn)
-short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
+short BGTextUIControl::PrepareText(const char *argtext, int unused, bool vCentered,
     bool expandToFit)
 #endif
 {
@@ -1582,8 +1580,8 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
     unsigned char lastGlyph;
     int nextGlyphU8;
 
-    maxX = textXOffset_b0_;
-    maxY = textYOffset_b2_;
+    maxX = textXOffset_;
+    maxY = textYOffset_;
     bool hasTitle = false;
     
     titleY = 0;
@@ -1597,10 +1595,10 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
     const char* pFuriganaClose = NULL;
 #endif
 
-    vSpacing = lineSpacing_b6_;
-    hSpacing = unknown_b4_;
-    textX = textXOffset_b0_;
-    textY = textYOffset_b2_;
+    vSpacing = vSpacing_;
+    hSpacing = hSpacing_;
+    textX = textXOffset_;
+    textY = textYOffset_;
 
     lastGlyph = 0xff;
 
@@ -1613,8 +1611,8 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
             if (maxX < textX)
                 maxX = textX;
             
-            textX = textXOffset_b0_;
-            textY += lineSpacing_b6_;
+            textX = textXOffset_;
+            textY += vSpacing_;
             text += 2;            
             lastGlyph = 0xff;
             continue;
@@ -1625,8 +1623,8 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
             if (maxX < textX)
                 maxX = textX;
             
-            textX = textXOffset_b0_;
-            textY += lineSpacing_b6_;
+            textX = textXOffset_;
+            textY += vSpacing_;
             text += 1;
             lastGlyph = 0xff;
             continue;
@@ -1654,11 +1652,11 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
                     hSpacing = 8;
                     break;
                 default:
-                    hSpacing = unknown_b4_;
+                    hSpacing = hSpacing_;
                     break;
                 }
-                if (unknown_b8_ != 0)
-                    hSpacing = unknown_b8_;
+                if (hSpacingOverride_ != 0)
+                    hSpacing = hSpacingOverride_;
             #endif
             }
             else if (CheckValueTag(&localTextPtr, "X=", tagValues, 1))
@@ -1718,8 +1716,8 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
                         maxX = textX;
                     if (maxY < textY)
                         maxY = textY;
-                    textX = textXOffset_b0_;
-                    textY = titleY + textYOffset_b2_;
+                    textX = textXOffset_;
+                    textY = titleY + textYOffset_;
                 }
             }
         #if defined(usa)
@@ -1853,7 +1851,7 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
         textX = maxX;
     if (textY < maxY)
         textY = maxY;
-    textY = textY + vSpacing - (lineSpacing_b6_ - 10);
+    textY = textY + vSpacing - (vSpacing_ - 10);
     if (((textX + 3) & 7) <= 3)
         textX += 4;
 
@@ -1869,48 +1867,48 @@ short UIElement::PrepareText(const char *argtext, int unused, bool vCentered,
 
     if (expandToFit)
     {
-        if (numTilesX_a8_ < neededTilesX)
-            numTilesX_a8_ = neededTilesX;
-        if (numTilesY_aa_ < neededTilesY)
-            numTilesY_aa_ = neededTilesY;
+        if (widthInTiles_ < neededTilesX)
+            widthInTiles_ = neededTilesX;
+        if (heightInTiles_ < neededTilesY)
+            heightInTiles_ = neededTilesY;
     }
 
     if (vCentered)
     {
-        textY -= textYOffset_b2_;
-        if (numTilesY_aa_ * 8 - textY < 7)
-            numTilesY_aa_ = numTilesY_aa_ + 1; // can't replace with ++ :skull:
-        textYOffset_b2_ = (numTilesY_aa_ * 8 - textY) >> 1;
+        textY -= textYOffset_;
+        if (heightInTiles_ * 8 - textY < 7)
+            heightInTiles_ = heightInTiles_ + 1; // can't replace with ++ :skull:
+        textYOffset_ = (heightInTiles_ * 8 - textY) >> 1;
     }
 
     if (hasTitle)
     {
-        textYOffset_b2_ += titleY;
+        textYOffset_ += titleY;
         if (vCentered)
-            textYOffset_b2_--;
+            textYOffset_--;
     }
 
-    bufferSize_a4_ = numTilesX_a8_ * numTilesY_aa_ * 32;
+    charBufferSize_ = widthInTiles_ * heightInTiles_ * 32;
     return encValue;
 }
 
-void UIElement::AssignIndices()
+void BGTextUIControl::AssignIndices()
 {
-    if (!(flags_c5_ & RendererFlags_01) || sprite_c8_.indexBuffer == NULL)
+    if (!(flags_ & UIControlFlags_Created) || sprite_.indexBuffer == NULL)
         return;
 
-    unsigned short index = vramOffset_a0_ / 32;
-    unsigned short* buffer = sprite_c8_.indexBuffer;
-    for (short y = 0; y < numTilesY_aa_; y++)
+    unsigned short index = charVramOffset_ / 32;
+    unsigned short* buffer = sprite_.indexBuffer;
+    for (short y = 0; y < heightInTiles_; y++)
     {
-        for (short x = 0; x < numTilesX_a8_; x++)
+        for (short x = 0; x < widthInTiles_; x++)
         {
             buffer[x] = index;
             index++;
         }
-        buffer += numTilesX_a8_;
+        buffer += widthInTiles_;
     }
-    status_9c_++;
+    status_++;
 }
 
 static bool TestPointInBox(short x, short y, short left, short top, short right, short bottom)
@@ -1921,9 +1919,9 @@ static bool TestPointInBox(short x, short y, short left, short top, short right,
     return inside;
 }
 
-void UIElement::RoundCorners()
+void BGTextUIControl::RoundBackgroundCorners()
 {
-    if (flags_c5_ & RendererFlags_10)
+    if (flags_ & UIControlFlags_Borderless)
         return;
 
     if (TestCornerOverlapAlignment(1) == 0)
@@ -1935,30 +1933,30 @@ void UIElement::RoundCorners()
     }
     if (TestCornerOverlapAlignment(2) == 0)
     {
-        FillRectangle2(0, (numTilesX_a8_ - 1) * 8, 0, numTilesX_a8_ * 8, 8);
+        FillRectangle2(0, (widthInTiles_ - 1) * 8, 0, widthInTiles_ * 8, 8);
         const unsigned char* tile = GetWindataTile(WindataTile_WindowBackground_TopRight);
         if (tile != NULL)
-            BlitBitmap4Bit(tile, (numTilesX_a8_ - 1) * 8, 0, 8, 8, 0xf0, 0xf);
+            BlitBitmap4Bit(tile, (widthInTiles_ - 1) * 8, 0, 8, 8, 0xf0, 0xf);
     }
     if (TestCornerOverlapAlignment(4) == 0)
     {
-        FillRectangle2(0, 0, (numTilesY_aa_ - 1) * 8, 8, numTilesY_aa_ * 8);
+        FillRectangle2(0, 0, (heightInTiles_ - 1) * 8, 8, heightInTiles_ * 8);
         const unsigned char* tile = GetWindataTile(WindataTile_WindowBackground_BottomRight);
         if (tile != NULL)
-            BlitBitmap4Bit(tile, 0, (numTilesY_aa_ - 1) * 8, 8, 8, 0xf0, 0xf);
+            BlitBitmap4Bit(tile, 0, (heightInTiles_ - 1) * 8, 8, 8, 0xf0, 0xf);
     }
     if (TestCornerOverlapAlignment(8) == 0)
     {
-        FillRectangle2(0, (numTilesX_a8_ - 1) * 8, (numTilesY_aa_ - 1) * 8, numTilesX_a8_ * 8, numTilesY_aa_ * 8);
+        FillRectangle2(0, (widthInTiles_ - 1) * 8, (heightInTiles_ - 1) * 8, widthInTiles_ * 8, heightInTiles_ * 8);
         const unsigned char* tile = GetWindataTile(WindataTile_WindowBackground_BottomLeft);
         if (tile != NULL)
-            BlitBitmap4Bit(tile, (numTilesX_a8_ - 1) * 8, (numTilesY_aa_ - 1) * 8, 8, 8, 0xf0, 0xf);
+            BlitBitmap4Bit(tile, (widthInTiles_ - 1) * 8, (heightInTiles_ - 1) * 8, 8, 8, 0xf0, 0xf);
     }
 }
 
 static inline short TileToPixel(short tile) { return tile * 8; }
 
-void UIElement::DrawRoundedRectangleBorder(short, short, short w, short h, const char* margins)
+void BGTextUIControl::DrawRoundedRectangleBorder(short, short, short w, short h, const char* margins)
 {
     if (w < 0 || h < 0)
         return;
@@ -1988,12 +1986,12 @@ void UIElement::DrawRoundedRectangleBorder(short, short, short w, short h, const
     const unsigned char* topEdgeTile = GetWindataTile(WindataTile_WindowBorder_Top);
     if (topEdgeTile != NULL)
     {
-        for (short i = 1; i < numTilesX_a8_ - 1; i++)
+        for (short i = 1; i < widthInTiles_ - 1; i++)
             BlitBitmap4Bit(topEdgeTile, TileToPixel(i), top, 8, 8, 0xf0, 0x0f);
     }
 
     // top right corner
-    short numTilesX = numTilesX_a8_;
+    short numTilesX = widthInTiles_;
     alignmentType = TestCornerOverlapAlignment(2);
     cornerTileIndex = WindataTile_WindowBorder_TopRight;
     if (alignmentType == 3) // top-right corner aligned to right edge
@@ -2008,21 +2006,21 @@ void UIElement::DrawRoundedRectangleBorder(short, short, short w, short h, const
     cornerTile = GetWindataTile(WindataTile_WindowBorder_Left);
     if (cornerTile != NULL)
     {
-        for (short i = 1; i < numTilesY_aa_ - 1; i++)
+        for (short i = 1; i < heightInTiles_ - 1; i++)
             BlitBitmap4Bit(cornerTile, left, TileToPixel(i), 8, 8, 0xf0, 0x0f);
     }
 
     // right edge
     cornerTile = GetWindataTile(WindataTile_WindowBorder_Right);
-    edgeInner = TileToPixel(numTilesX_a8_ - 1);
+    edgeInner = TileToPixel(widthInTiles_ - 1);
     if (cornerTile != NULL)
     {
-        for (short i = 1; i < numTilesY_aa_ - 1; i++)
+        for (short i = 1; i < heightInTiles_ - 1; i++)
             BlitBitmap4Bit(cornerTile, edgeInner - right, TileToPixel(i), 8, 8, 0xf0, 0x0f);
     }
 
     // bottom left corner
-    short numTilesY = numTilesY_aa_;
+    short numTilesY = heightInTiles_;
     alignmentType = TestCornerOverlapAlignment(4);
     cornerTileIndex = WindataTile_WindowBorder_BottomLeft;
     if (alignmentType == 1) // bottom left corner aligned to left edge
@@ -2035,16 +2033,16 @@ void UIElement::DrawRoundedRectangleBorder(short, short, short w, short h, const
 
     // bottom edge
     const unsigned char* bottomEdgeTile = GetWindataTile(WindataTile_WindowBorder_Bottom);
-    edgeInner = TileToPixel(numTilesY_aa_ - 1);
+    edgeInner = TileToPixel(heightInTiles_ - 1);
     if (bottomEdgeTile != NULL)
     {
-        for (short i = 1; i < numTilesX_a8_ - 1; i++)
+        for (short i = 1; i < widthInTiles_ - 1; i++)
             BlitBitmap4Bit(bottomEdgeTile, i * 8, edgeInner - bottom, 8, 8, 0xf0, 0x0f);
     }
 
     // bottom right corner
-    numTilesX = numTilesX_a8_;
-    numTilesY = numTilesY_aa_;
+    numTilesX = widthInTiles_;
+    numTilesY = heightInTiles_;
     alignmentType = TestCornerOverlapAlignment(8);
     cornerTileIndex = WindataTile_WindowBorder_BottomRight;
     if (alignmentType == 3) // bottom right corner aligned to right edge
@@ -2056,7 +2054,7 @@ void UIElement::DrawRoundedRectangleBorder(short, short, short w, short h, const
         BlitBitmap4Bit(cornerTile, TileToPixel(numTilesX - 1) - right, TileToPixel(numTilesY - 1) - bottom, 8, 8, 0xf0, 0x0f);
 }
 
-void UIElement::ClearElementBounds()
+void BGTextUIControl::ClearElementBounds()
 {
     memset(elementXValues_, 0, sizeof(elementXValues_));
     memset(elementYValues_, 0, sizeof(elementYValues_));
@@ -2064,7 +2062,7 @@ void UIElement::ClearElementBounds()
     memset(elementHeights_, 0, sizeof(elementHeights_));
 }
 
-void UIElement::GetElementBoundArrays(short** outXArray, short** outYArray, short** outWArray, short** outHArray)
+void BGTextUIControl::GetElementBoundArrays(short** outXArray, short** outYArray, short** outWArray, short** outHArray)
 {
     *outXArray = elementXValues_;
     *outYArray = elementYValues_;
@@ -2072,42 +2070,42 @@ void UIElement::GetElementBoundArrays(short** outXArray, short** outYArray, shor
     *outHArray = elementHeights_;
 }
 
-void UIElement::SetVRAMOffset(int offset, unsigned char argc4)
+void BGTextUIControl::SetVRAMOffset(int offset, unsigned char argc4)
 {
-    if (flags_c5_ & RendererFlags_01)
+    if (flags_ & UIControlFlags_Created)
         return;
-    vramOffset_a0_ = offset;
+    charVramOffset_ = offset;
     unknown_c4_ = argc4;
 }
 
-void UIElement::DrawRoundedRectangle(short x, short y, short w, short h,
+void BGTextUIControl::CreateBasicRectangle(short x, short y, short w, short h,
     unsigned char borderColor, bool noBackground, bool noBorder, const char *margins)
 {
-    leftTile_ac_ = x;
-    topTile_ae_ = y;
-    borderPalette_c2_ = borderColor;
+    leftTile_ = x;
+    topTile_ = y;
+    paletteIndex_ = borderColor;
 
     if (noBackground)
-        flags_c5_ |= RendererFlags_04;
+        flags_ |= UIControlFlags_TransparentBackground;
     else
-        flags_c5_ &= ~RendererFlags_04;
+        flags_ &= ~UIControlFlags_TransparentBackground;
 
     if (noBorder)
-        flags_c5_ |= RendererFlags_10;
+        flags_ |= UIControlFlags_Borderless;
     else
-        flags_c5_ &= ~RendererFlags_10;
+        flags_ &= ~UIControlFlags_Borderless;
 
     int indexBufferLength = w * h * 2;
-    if (flags_c5_ & RendererFlags_01)
+    if (flags_ & UIControlFlags_Created)
     {
-        if (numTilesX_a8_ < w)
-            w = numTilesX_a8_;
-        if (numTilesY_aa_ < h)
-            h = numTilesY_aa_;
-        sprite_c8_.width = w;
-        sprite_c8_.height = h;
-        sprite_c8_.bufferSize = indexBufferLength;
-        memset(pixelBuffer_8_, 0, bufferSize_a4_);
+        if (widthInTiles_ < w)
+            w = widthInTiles_;
+        if (heightInTiles_ < h)
+            h = heightInTiles_;
+        sprite_.width = w;
+        sprite_.height = h;
+        sprite_.bufferSize = indexBufferLength;
+        memset(charBuffer_, 0, charBufferSize_);
         if (!noBackground)
         {
             short left = 0;
@@ -2126,11 +2124,11 @@ void UIElement::DrawRoundedRectangle(short x, short y, short w, short h,
     }
     else
     {
-        flags_c5_ |= RendererFlags_01;
-        numTilesX_a8_ = w;
-        numTilesY_aa_ = h;
-        bufferSize_a4_ = w * h * 32;
-        memset(pixelBuffer_8_, 0, bufferSize_a4_);
+        flags_ |= UIControlFlags_Created;
+        widthInTiles_ = w;
+        heightInTiles_ = h;
+        charBufferSize_ = w * h * 32;
+        memset(charBuffer_, 0, charBufferSize_);
         if (!noBackground)
         {
             short left = 0;
@@ -2146,37 +2144,37 @@ void UIElement::DrawRoundedRectangle(short x, short y, short w, short h,
             }
             FillRectangle2(0x10 | 0x01, left, top, right, bottom);
         }
-        memset(sprite_c8_.indexBuffer, 0, indexBufferLength);
-        short numTilesX = numTilesX_a8_;
-        short numTilesY = numTilesY_aa_;
-        sprite_c8_.width = numTilesX;
-        sprite_c8_.height = numTilesY;
-        sprite_c8_.bufferSize = indexBufferLength;
-        status_9c_ = 1;
+        memset(sprite_.indexBuffer, 0, indexBufferLength);
+        short numTilesX = widthInTiles_;
+        short numTilesY = heightInTiles_;
+        sprite_.width = numTilesX;
+        sprite_.height = numTilesY;
+        sprite_.bufferSize = indexBufferLength;
+        status_ = 1;
     }
 
     if (!noBorder)
     {
         if (!noBackground)
-            RoundCorners();
+            RoundBackgroundCorners();
         DrawRoundedRectangleBorder(0, 0, w, h, margins);
     }
     else
-        flags_c5_ |= RendererFlags_80;
+        flags_ |= UIControlFlags_Unknown_80;
 }
 
-void UIElement::DrawDividingLine(short y) {
+void BGTextUIControl::DrawDividingLine(short y) {
     if (y < 0)
         return;
-    short width = numTilesX_a8_ * 8;
-    short height = numTilesY_aa_ * 8;
+    short width = widthInTiles_ * 8;
+    short height = heightInTiles_ * 8;
     if (y >= height)
         return;
     FillRectangle(15, 1, y, width - 1, y + 1);
 }
 
 #ifdef usa
-void UIElement::RenderText(short x, short y, const char *argText, unsigned char size,
+void BGTextUIControl::RenderText(short x, short y, const char *argText, unsigned char size,
     unsigned char initialColor, short *outW, short *outH, unsigned char fontIndex)
 {
     if (argText == NULL)
@@ -2202,7 +2200,7 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
         char ch1 = text[1];
         if ((ch0 == '\\' && ch1 == 'n') || (ch0 == '\r' && ch1 == '\n'))
         {
-            y += lineSpacing_b6_;
+            y += vSpacing_;
             x = initialX;
             text += 2;
             continue;
@@ -2210,7 +2208,7 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
 
         if (ch0 == '\n')
         {
-            y += lineSpacing_b6_;
+            y += vSpacing_;
             x = initialX;
             text++;
             continue;
@@ -2297,7 +2295,7 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
     *outH -= initialY;
 }
 #elif defined(jpn)
-void UIElement::RenderText(short x, short y, const char *argText, unsigned char initialSize,
+void BGTextUIControl::RenderText(short x, short y, const char *argText, unsigned char initialSize,
     unsigned char initialColor, short *outW, short *outH)
 {
     unsigned char colorMaskLow, colorMaskHigh;
@@ -2348,7 +2346,7 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
         sjisBuffer[1] = text[1];
         if ((sjisBuffer[0] == '\\' && sjisBuffer[1] == 'n') || (sjisBuffer[0] == '\r' && sjisBuffer[1] == '\n'))
         {
-            y += lineSpacing_b6_;
+            y += vSpacing_;
             x = initialX;
             text += 2;
             continue;
@@ -2356,7 +2354,7 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
 
         if (sjisBuffer[0] == '\n')
         {
-            y += lineSpacing_b6_;
+            y += vSpacing_;
             x = initialX;
             text++;
             continue;
@@ -2464,8 +2462,8 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
             {
                 furiganaEndX = x;
                 furiganaEndY = y;
-                savedHSpacing = unknown_b4_;
-                savedVSpacing = lineSpacing_b6_;
+                savedHSpacing = hSpacing_;
+                savedVSpacing = vSpacing_;
                 savedSize = currentSize;
                 currentSize = 6;
                 
@@ -2474,12 +2472,12 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
                 x = furiganaStartX + xAdjust;
                 y = furiganaStartY - 7;
 
-                unknown_b4_ = 7;
+                hSpacing_ = 7;
                 break;
             }
             case ']':
-                unknown_b4_ = savedHSpacing;
-                lineSpacing_b6_ = savedVSpacing;
+                hSpacing_ = savedHSpacing;
+                vSpacing_ = savedVSpacing;
                 x = furiganaEndX;
                 y = furiganaEndY;
                 currentSize = savedSize;
@@ -2525,14 +2523,14 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
             }
         }
         if (currentSize == 6)
-            unknown_b4_ = GetFuriganaSpacing(sjisBuffer);
+            hSpacing_ = GetFuriganaSpacing(sjisBuffer);
         
         unsigned char testCh = *text;
         if ((testCh >= 0x81 && testCh <= 0x9f) || (testCh >= 0xe0 && testCh <= 0xea))
             text++;
         
         text++;
-        x += unknown_b4_;
+        x += hSpacing_;
     }
     
     *outW -= initialX;
@@ -2540,7 +2538,7 @@ void UIElement::RenderText(short x, short y, const char *argText, unsigned char 
 }
 #endif
 
-void UIElement::RenderNumber(short x, short y, int number, unsigned char size,
+void BGTextUIControl::RenderNumber(short x, short y, int number, unsigned char size,
     unsigned char colorIndex, short *outW, short *outH, bool rightAlign,
     unsigned char numDigits, bool alwaysShowSign, bool fixedNumDigits)
 {
@@ -2597,7 +2595,7 @@ void UIElement::RenderNumber(short x, short y, int number, unsigned char size,
 #endif
 }
 
-void UIElement::FillRectangle2(int colorIndex, short left, short top, short right, short bottom)
+void BGTextUIControl::FillRectangle2(int colorIndex, short left, short top, short right, short bottom)
 {
     if (right < 0 || bottom < 0)
         return;
@@ -2623,7 +2621,7 @@ void UIElement::FillRectangle2(int colorIndex, short left, short top, short righ
         short rowInTile = y & 7;
         short rowInTileOffset = rowInTile << 2;
         
-        int tileYBase = tileY * numTilesX_a8_;
+        int tileYBase = tileY * widthInTiles_;
         for (short x = left; x < right; x++)
         {
             short colInTile = x & 7;
@@ -2635,7 +2633,7 @@ void UIElement::FillRectangle2(int colorIndex, short left, short top, short righ
             byteIndex += colInTileOffset;
             byteIndex += rowInTileOffset;
             
-            unsigned char* pByte = &pixelBuffer_8_[byteIndex];
+            unsigned char* pByte = &charBuffer_[byteIndex];
             if (x & 1)
             {
                 *pByte &= 0xf;
@@ -2650,9 +2648,9 @@ void UIElement::FillRectangle2(int colorIndex, short left, short top, short righ
     }
 }
 
-void UIElement::BlitGrayCursor(short x, short y)
+void BGTextUIControl::BlitGrayCursor(short x, short y)
 {
-    if (!(flags_c5_ & RendererFlags_40_DrawGrayCursor))
+    if (!(flags_ & UIControlFlags_GrayCursorVisible))
         return;
     
     short left = x - 6;
@@ -2671,13 +2669,13 @@ void UIElement::BlitGrayCursor(short x, short y)
     }
 }
 
-void UIElement::DrawPageArrows()
+void BGTextUIControl::DrawPageArrows()
 {
     short x = 0;
-    short height = numTilesY_aa_ * 8;
+    short height = heightInTiles_ * 8;
     short y = height - 11;
     short offset = 0;
-    if (flags_c5_ & RendererFlags_10)
+    if (flags_ & UIControlFlags_Borderless)
     {
         offset = 3;
         y += offset;
@@ -2687,7 +2685,7 @@ void UIElement::DrawPageArrows()
     const void* graphic = GetJPNCharacterBitmap(8, "Å©");
     if (graphic != NULL)
         BlitBitmap1Bit(graphic, x, y, 8, 8, 0xf0, 0xf);
-    short width = numTilesX_a8_ * 8;
+    short width = widthInTiles_ * 8;
     x = width - 10;
     x += offset;
     graphic = GetJPNCharacterBitmap(8, "Å®");
@@ -2695,17 +2693,17 @@ void UIElement::DrawPageArrows()
         BlitBitmap1Bit(graphic, (short)(x - 1), y, 8, 8, 0xf0, 0xf);
 }
 
-void UIElement::Unmap()
+void BGTextUIControl::UploadCharData()
 {
-    BGLayer* data = layer_4_;
+    BGLayer* data = layer_;
     int bgIndex = data->GetBGIndex();
     int screen =  data->GetEngine();
     VRAMLoadProc loadProc = GetCharVRAMLoadProc(screen, bgIndex);
-    CleanInvalidateCacheRange(pixelBuffer_8_, bufferSize_a4_);
-    loadProc(pixelBuffer_8_, vramOffset_a0_, bufferSize_a4_);
+    CleanInvalidateCacheRange(charBuffer_, charBufferSize_);
+    loadProc(charBuffer_, charVramOffset_, charBufferSize_);
 }
 
-bool UIElement::CheckValueTag(const char **ppText, const char *candidate, short *outValues, int numValues)
+bool BGTextUIControl::CheckValueTag(const char **ppText, const char *candidate, short *outValues, int numValues)
 {
     int candidateLength = func_020d2ff0(candidate);
     const char* searchPtr = *ppText;
@@ -2731,48 +2729,48 @@ bool UIElement::CheckValueTag(const char **ppText, const char *candidate, short 
     return false;
 }
 
-int UIElement::TestCornerOverlapAlignment(unsigned int mask)
+int BGTextUIControl::TestCornerOverlapAlignment(unsigned int mask)
 {
     int result;
     short top, left, right, bottom;
     short otherLeft, otherTop, otherRight, otherBottom;
 
-    UIElement* loopControl = next_0_;
+    BGTextUIControl* loopControl = next_;
     if (loopControl == NULL)
         return 0;
     
-    left = leftTile_ac_;
-    top = topTile_ae_;
-    right = left + numTilesX_a8_;
-    bottom = top + numTilesY_aa_;
+    left = leftTile_;
+    top = topTile_;
+    right = left + widthInTiles_;
+    bottom = top + heightInTiles_;
     
     unsigned char screen = 0;
     result = 0;
-    if (layer_4_ != NULL)
-        screen = layer_4_->engine_;
+    if (layer_ != NULL)
+        screen = layer_->engine_;
     
     while (loopControl != NULL)
     {
-        if (loopControl->layer_4_ != NULL && layer_4_ != NULL &&
-            screen != loopControl->layer_4_->engine_)
+        if (loopControl->layer_ != NULL && layer_ != NULL &&
+            screen != loopControl->layer_->engine_)
         {
-            loopControl = loopControl->next_0_;
+            loopControl = loopControl->next_;
             continue;
         }
-        if (loopControl->flags_c5_ & RendererFlags_20)
+        if (loopControl->flags_ & UIControlFlags_MaybeHidden)
         {
-            loopControl = loopControl->next_0_;
+            loopControl = loopControl->next_;
             continue;
         }
-        if ((loopControl->flags_c5_ & RendererFlags_04) && (loopControl->flags_c5_ & RendererFlags_10))
+        if ((loopControl->flags_ & UIControlFlags_TransparentBackground) && (loopControl->flags_ & UIControlFlags_Borderless))
         {
-            loopControl = loopControl->next_0_;
+            loopControl = loopControl->next_;
             continue;
         }
-        otherLeft = loopControl->leftTile_ac_;
-        otherTop = loopControl->topTile_ae_;
-        otherRight = otherLeft + loopControl->numTilesX_a8_;
-        otherBottom = otherTop + loopControl->numTilesY_aa_;
+        otherLeft = loopControl->leftTile_;
+        otherTop = loopControl->topTile_;
+        otherRight = otherLeft + loopControl->widthInTiles_;
+        otherBottom = otherTop + loopControl->heightInTiles_;
         if ((mask & 1) && TestPointInBox(left, top, otherLeft, otherTop, otherRight, otherBottom)
             && (left != otherLeft || top != otherTop))
         {
@@ -2813,37 +2811,37 @@ int UIElement::TestCornerOverlapAlignment(unsigned int mask)
                 result = 4;
             break;
         }
-        loopControl = loopControl->next_0_;
+        loopControl = loopControl->next_;
     }
     return result;
 }
 
-void UIElement::DrawGrayCursor()
+void BGTextUIControl::DrawGrayCursor()
 {
-    if (layer_4_ == NULL || pixelBuffer_8_ == NULL)
+    if (layer_ == NULL || charBuffer_ == NULL)
         return;
     
-    int screen = layer_4_->GetEngine();
-    int bg = layer_4_->GetBGIndex();
+    int screen = layer_->GetEngine();
+    int bg = layer_->GetBGIndex();
 
     unsigned char* charBase = GetCharacterBase();
     if (charBase == NULL)
         return;
     if (charBase != NULL)
-        memcpy(pixelBuffer_8_, charBase + vramOffset_a0_, bufferSize_a4_);
+        memcpy(charBuffer_, charBase + charVramOffset_, charBufferSize_);
 
-    flags_c5_ |= RendererFlags_40_DrawGrayCursor;
-    BlitGrayCursor(cursorX_bc_, cursorY_be_);
+    flags_ |= UIControlFlags_GrayCursorVisible;
+    BlitGrayCursor(cursorX_, cursorY_);
 
     VRAMLoadProc loadProc = GetCharVRAMLoadProc(screen, bg);
-    CleanInvalidateCacheRange(pixelBuffer_8_, bufferSize_a4_);
-    loadProc(pixelBuffer_8_, vramOffset_a0_, bufferSize_a4_);
+    CleanInvalidateCacheRange(charBuffer_, charBufferSize_);
+    loadProc(charBuffer_, charVramOffset_, charBufferSize_);
 }
 
-unsigned char* UIElement::GetCharacterBase() const
+unsigned char* BGTextUIControl::GetCharacterBase() const
 {
-    int screen = layer_4_->GetEngine();
-    int bgIndex = layer_4_->GetBGIndex();
+    int screen = layer_->GetEngine();
+    int bgIndex = layer_->GetBGIndex();
     unsigned char* result = NULL;
     if (screen == 0)
     {
@@ -2868,16 +2866,16 @@ unsigned char* UIElement::GetCharacterBase() const
     return result;
 }
 
-void UIElement::RefreshPageNumber(bool stage)
+void BGTextUIControl::RefreshPageNumberGraphics(bool stage)
 {
-    if (!pageNumbersEnabled_d8_0_ || (!pageNumberDirty_d8_1_ && stage))
+    if (!pageNumbersEnabled_ || (!pageNumberDirty_ && stage))
         return;
 
-    if (layer_4_ == NULL || pixelBuffer_8_ == NULL)
+    if (layer_ == NULL || charBuffer_ == NULL)
         return;
 
-    int screen =  layer_4_->GetEngine();
-    int bgIndex = layer_4_->GetBGIndex();
+    int screen =  layer_->GetEngine();
+    int bgIndex = layer_->GetBGIndex();
 
     if (stage)
     {
@@ -2885,13 +2883,13 @@ void UIElement::RefreshPageNumber(bool stage)
         if (characterData == NULL)
             return;
         if (characterData != NULL)
-            memcpy(pixelBuffer_8_, characterData + vramOffset_a0_, bufferSize_a4_);
+            memcpy(charBuffer_, characterData + charVramOffset_, charBufferSize_);
     }
 
 #ifdef usa
     short firstNumberRight;
 #endif
-    short boxHeight = numTilesY_aa_ * 8;
+    short boxHeight = heightInTiles_ * 8;
     short renderY = boxHeight;
 #if defined(usa)
     renderY -= 13;
@@ -2899,10 +2897,10 @@ void UIElement::RefreshPageNumber(bool stage)
     renderY -= 12;
 #endif
 
-    short boxWidth = numTilesX_a8_ * 8;
+    short boxWidth = widthInTiles_ * 8;
     short centerX = boxWidth / 2;
     
-    if (flags_c5_ & RendererFlags_10)
+    if (flags_ & UIControlFlags_Borderless)
         renderY -= 3;
 
     short tempOutWidth = 0;
@@ -2914,7 +2912,7 @@ void UIElement::RefreshPageNumber(bool stage)
     int numChars = 2;
     // This was probably supposed to count the number of characters but assign at least
     // 2, but it doesnt (in the end, useless == 0 always)
-    char useless = numPages_da_;
+    char useless = pageCount_;
     while (useless != 0)
     {
         useless++;
@@ -2924,7 +2922,7 @@ void UIElement::RefreshPageNumber(bool stage)
         numChars = useless;
 
     unsigned char backgroundColorIndex = 1;
-    if (flags_c5_ & RendererFlags_04)
+    if (flags_ & UIControlFlags_TransparentBackground)
         backgroundColorIndex = 0;
 
 #if defined(usa)
@@ -2937,12 +2935,12 @@ void UIElement::RefreshPageNumber(bool stage)
     firstNumberRight = centerX - slashWidth; 
     FillRectangle2(backgroundColorIndex, firstNumberRight - 14, renderY, firstNumberRight, renderY + 9);
     unsigned char actualNumChars = numChars;
-    RenderNumber(firstNumberRight, renderY, pageNumber_d9_ + 1, 8, 15, &tempOutWidth, &tempOutHeight, 
+    RenderNumber(firstNumberRight, renderY, currentPageNumber_ + 1, 8, 15, &tempOutWidth, &tempOutHeight, 
         true, actualNumChars, false, false);
     
     short secondNumberLeft = centerX + slashWidth;
     FillRectangle2(backgroundColorIndex, secondNumberLeft, renderY, secondNumberLeft + 14, renderY + 9);
-    RenderNumber(secondNumberLeft + 1, renderY, numPages_da_, 8, 15, &tempOutWidth, &tempOutHeight,
+    RenderNumber(secondNumberLeft + 1, renderY, pageCount_, 8, 15, &tempOutWidth, &tempOutHeight,
         false, actualNumChars, false, false);
 #elif defined(jpn)
     renderX = centerX - 8 - numChars * 8;
@@ -2950,11 +2948,11 @@ void UIElement::RefreshPageNumber(bool stage)
 
     FillRectangle2(backgroundColorIndex, renderX, renderY, renderX + numChars * 8 + 1, rectBottom);
     unsigned char copyOfNumChars = numChars;
-    RenderNumber(renderX, renderY, pageNumber_d9_ + 1, 8, 15, &tempOutWidth, &tempOutHeight,
+    RenderNumber(renderX, renderY, currentPageNumber_ + 1, 8, 15, &tempOutWidth, &tempOutHeight,
             true, copyOfNumChars, false, false);
     renderX = centerX + 8;
     FillRectangle2(backgroundColorIndex, renderX, renderY, renderX + numChars * 8 + 1, rectBottom);
-    RenderNumber(renderX, renderY, numPages_da_, 8, 15, &tempOutWidth, &tempOutHeight,
+    RenderNumber(renderX, renderY, pageCount_, 8, 15, &tempOutWidth, &tempOutHeight,
         false, copyOfNumChars, false, false);
     RenderText(centerX - 4, renderY, "Å^", 8, 15, &tempOutWidth, &tempOutHeight);
 #endif
@@ -2962,29 +2960,29 @@ void UIElement::RefreshPageNumber(bool stage)
     if (stage)
     {
         VRAMLoadProc proc = GetCharVRAMLoadProc(screen, bgIndex);
-        CleanInvalidateCacheRange(pixelBuffer_8_, bufferSize_a4_);
-        proc(pixelBuffer_8_, vramOffset_a0_, bufferSize_a4_);
+        CleanInvalidateCacheRange(charBuffer_, charBufferSize_);
+        proc(charBuffer_, charVramOffset_, charBufferSize_);
     }
 
-    pageNumberDirty_d8_1_ = false;
+    pageNumberDirty_ = false;
 }
 
-void UIElement::ResetPageNumbers(bool enabled)
+void BGTextUIControl::ResetPageNumbers(bool enabled)
 {
-    pageNumbersEnabled_d8_0_ = enabled;
-    pageNumberDirty_d8_1_ = true;
-    pageNumber_d9_ = 0;
-    numPages_da_ = 0;
+    pageNumbersEnabled_ = enabled;
+    pageNumberDirty_ = true;
+    currentPageNumber_ = 0;
+    pageCount_ = 0;
 }
 
-void UIElement::SetPageNumber(unsigned char to)
+void BGTextUIControl::SetPageNumber(unsigned char to)
 {
-    pageNumber_d9_ = to;
-    pageNumberDirty_d8_1_ = true;
+    currentPageNumber_ = to;
+    pageNumberDirty_ = true;
 }
 
-void UIElement::SetPageCount(unsigned char to)
+void BGTextUIControl::SetPageCount(unsigned char to)
 {
-    numPages_da_ = to;
-    pageNumberDirty_d8_1_ = true;
+    pageCount_ = to;
+    pageNumberDirty_ = true;
 }
