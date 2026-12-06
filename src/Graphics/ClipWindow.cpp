@@ -2,14 +2,6 @@
 #include "NitroSDK/Memory.h"
 #include "NitroSDK/Graphics.h"
 
-#if defined(jpn)
-#define data_020f2bdc data_020f2d38
-#define data_020f2be4 data_020f2d40
-#define data_020f2bec data_020f2d48
-#define data_020f2bf4 data_020f2d50
-#define data_020f2c04 data_020f2d60
-#endif
-
 static void SetSubWindow1Bounds(int left, int top, int right, int bottom)
 {
     WIN1XSUB = ((left << 8) & 0xff00) | (right & 0xff);
@@ -34,7 +26,7 @@ static void SetMainWindow0Bounds(int left, int top, int right, int bottom)
     WIN0Y = ((top << 8) & 0xff00) | (bottom & 0xff);
 }
 
-static void SetSubWindow1In(int layers, int colorSpecial)
+static void SetSubWindow1In(int layers, CBool colorSpecial)
 {
     int newRegVal = (WININSUB & ~0x3f00) | (layers << 8);
     if (colorSpecial)
@@ -42,7 +34,7 @@ static void SetSubWindow1In(int layers, int colorSpecial)
     WININSUB = newRegVal;
 }
 
-static void SetSubWindow0In(int layers, int colorSpecial)
+static void SetSubWindow0In(int layers, CBool colorSpecial)
 {
     int newRegVal = (WININSUB & ~0x3f) | layers;
     if (colorSpecial)
@@ -50,7 +42,7 @@ static void SetSubWindow0In(int layers, int colorSpecial)
     WININSUB = newRegVal;
 }
 
-static void SetMainWindow1In(int layers, int colorSpecial)
+static void SetMainWindow1In(int layers, CBool colorSpecial)
 {
     int newRegVal = (WININ & ~0x3f00) | (layers << 8);
     if (colorSpecial)
@@ -58,7 +50,7 @@ static void SetMainWindow1In(int layers, int colorSpecial)
     WININ = newRegVal;
 }
 
-static void SetMainWindow0In(int layers, int colorSpecial)
+static void SetMainWindow0In(int layers, CBool colorSpecial)
 {
     int newRegVal = (WININ & ~0x3f) | layers;
     if (colorSpecial)
@@ -66,7 +58,7 @@ static void SetMainWindow0In(int layers, int colorSpecial)
     WININ = newRegVal;
 }
 
-static void SetSubWindowOut(int layers, int colorSpecial)
+static void SetSubWindowOut(int layers, CBool colorSpecial)
 {
     int newRegVal = (WINOUTSUB & ~0x3f) | layers;
     if (colorSpecial)
@@ -74,7 +66,7 @@ static void SetSubWindowOut(int layers, int colorSpecial)
     WINOUTSUB = newRegVal;
 }
 
-static void SetMainWindowOut(int layers, int colorSpecial)
+static void SetMainWindowOut(int layers, CBool colorSpecial)
 {
     int newRegVal = (WINOUT & ~0x3f) | layers;
     if (colorSpecial)
@@ -110,7 +102,7 @@ static void (*s_setEnabledWindows[2])(int) = {
     &SetMainEnabledWindows, &SetSubEnabledWindows
 };
 
-static void (*s_setWindowOut[2])(int, int) = {
+static void (*s_setWindowOut[2])(int, CBool) = {
     &SetMainWindowOut, &SetSubWindowOut
 };
 
@@ -119,7 +111,7 @@ static void (*s_setWindowBounds[2][2])(int, int, int, int) = {
     { &SetSubWindow0Bounds, &SetSubWindow1Bounds }
 };
 
-static void (*s_setWindowIn[2][2])(int, int) = {
+static void (*s_setWindowIn[2][2])(int, CBool) = {
     { &SetMainWindow0In, &SetMainWindow1In },
     { &SetSubWindow0In, &SetSubWindow1In }
 };
@@ -167,7 +159,7 @@ void ClipWindow::SetEnabled(bool to)
     s_setEnabledWindows[screen_](windowMask);
 }
 
-void ClipWindow::ConfigureInterior(int layers, int enableColorEffects)
+void ClipWindow::ConfigureInterior(int layers, CBool enableColorEffects)
 {
     innerLayers_ = layers;
     innerColorEffects_ = enableColorEffects;
