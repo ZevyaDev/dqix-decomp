@@ -41,7 +41,7 @@ src/Grotto/Main/TileFeatures.cpp:
     complete
     .text start:0x0201ea54 end:0x0201ebc4
 
-src/Graphics/TextBoxGraphics.cpp:
+src/Graphics/BoxGraphics3D.cpp:
     complete
     .text start:0x0202f1a4 end:0x0202f700
     .rodata start:0x020e73fc end:0x020e743c

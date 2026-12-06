@@ -1395,7 +1395,7 @@ void TextManager::RefreshGraphics(bool arg)
 
                 if (unknown_19c4_ != 0 && unknown_19c3_ != 0)
                 {
-                    TextBoxGraphics* substruct = &textBoxGraphics_19e0_;
+                    BoxGraphics3D* substruct = &textBoxGraphics_19e0_;
                     substruct->activeBox_ = &speakerTextBox_930_;
                     // fix this with, most likely, an inline call
                     bool speakerBoxReady = (substruct->activeBox_ != NULL) ? (substruct->activeBox_->status == 2) : false;

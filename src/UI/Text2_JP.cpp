@@ -1127,7 +1127,7 @@ void TextManager::DrawSpeakerName(bool use2D)
 {
     if (!unknown_19c4_)
         return;
-    TextBoxGraphics* boxHandler = &textBoxGraphics_19e0_;
+    BoxGraphics3D* boxHandler = &textBoxGraphics_19e0_;
     unsigned int count;
     unsigned short* indices;
     RenderGlyph* glyph;

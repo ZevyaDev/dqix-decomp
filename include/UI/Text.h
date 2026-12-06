@@ -9,7 +9,7 @@
 #include "BGTextUIControl.h"
 #include "../Graphics/Font.h"
 #include "../Graphics/TextureArena.h"
-#include "../Graphics/TextBoxGraphics.h"
+#include "../Graphics/BoxGraphics3D.h"
 #include "../Graphics/OBJSpriteSet.h"
 #include "OBJTextUI.h"
 #include <asmhacks.h>
@@ -577,7 +577,7 @@ public:
 #ifdef usa
     /* usa: 0x19dc, jpn: ------ */ unsigned char fontIndex_19dc_;
 #endif
-    /* usa: 0x19e0, jpn: 0x1804 */ TextBoxGraphics textBoxGraphics_19e0_;
+    /* usa: 0x19e0, jpn: 0x1804 */ BoxGraphics3D textBoxGraphics_19e0_;
     /* usa: 0x1e28, jpn: 0x1c4c */ TextureArena* textureArena_1e28_;
 
     static TextManager* GetInstance();

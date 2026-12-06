@@ -1,4 +1,4 @@
-#include "Graphics/TextBoxGraphics.h"
+#include "Graphics/BoxGraphics3D.h"
 #include "Filesystem/BackgroundLoader.h"
 #include "Filesystem/FileIO.h"
 #include "NitroSDK/Filesystem/NarcHandle.h"
@@ -19,7 +19,7 @@ extern "C"
     void func_02012da4(AllocatorUnion*, void*);
 }
 
-void TextBoxGraphics::Reset()
+void BoxGraphics3D::Reset()
 {
     for (int i = 0; i < 8; i++)
         tiles_[i].Reset();
@@ -27,7 +27,7 @@ void TextBoxGraphics::Reset()
     allocator_ = NULL;
 }
 
-void TextBoxGraphics::Destroy()
+void BoxGraphics3D::Destroy()
 {
     SPRSprite* tile = tiles_;
     for (int i = 0; i < 8; tile++, i++)
@@ -43,7 +43,7 @@ void TextBoxGraphics::Destroy()
     Reset();
 }
 
-void TextBoxGraphics::Create()
+void BoxGraphics3D::Create()
 {
     if (allocator_ == NULL)
     {
@@ -71,7 +71,7 @@ void TextBoxGraphics::Create()
     BackgroundLoader::RemoveLockGlobal();
 }
 
-void TextBoxGraphics::LoadFromFile(SafeAllocator* alloc, const void*)
+void BoxGraphics3D::LoadFromFile(SafeAllocator* alloc, const void*)
 {
     char innerFilename[40];
     SPRSprite* tile = tiles_;
@@ -84,7 +84,7 @@ void TextBoxGraphics::LoadFromFile(SafeAllocator* alloc, const void*)
     }
 }
 
-void TextBoxGraphics::Update(int numTicks)
+void BoxGraphics3D::Update(int numTicks)
 {
     if (numTicks == 0)
         numTicks = 1;
@@ -112,7 +112,7 @@ void TextBoxGraphics::Update(int numTicks)
     }
 }
 
-void TextBoxGraphics::Draw(CBool drawBorder, int unused)
+void BoxGraphics3D::Draw(CBool drawBorder, int unused)
 {
     if (activeBox_ == NULL || activeBox_->status == 0)
         return;
@@ -121,7 +121,7 @@ void TextBoxGraphics::Draw(CBool drawBorder, int unused)
         activeBox_->height * activeBox_->scaleY, drawBorder, unused);
 }
 
-void TextBoxGraphics::Draw(fix32_t x, fix32_t y, fix32_t w, fix32_t h, CBool drawBorder, int unused)
+void BoxGraphics3D::Draw(fix32_t x, fix32_t y, fix32_t w, fix32_t h, CBool drawBorder, int unused)
 {
     if (w < MAKEFIX32(8) || h < MAKEFIX32(8))
         return;
@@ -193,7 +193,7 @@ void TextBoxGraphics::Draw(fix32_t x, fix32_t y, fix32_t w, fix32_t h, CBool dra
     }   
 }
 
-void TextBoxGraphics::BeginDisplay()
+void BoxGraphics3D::BeginDisplay()
 {
     if (activeBox_ == NULL)
         return;
@@ -202,7 +202,7 @@ void TextBoxGraphics::BeginDisplay()
     activeBox_->status = 1;
 }
 
-void TextBoxGraphics::EndDisplay()
+void BoxGraphics3D::EndDisplay()
 {
     if (activeBox_ == NULL)
         return;

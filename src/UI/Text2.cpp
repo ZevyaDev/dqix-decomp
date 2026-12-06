@@ -945,7 +945,7 @@ void TextManager::DrawSpeakerName(bool noOffsets)
 {
     if (!unknown_19c4_)
         return;
-    TextBoxGraphics* boxHandler = &textBoxGraphics_19e0_;
+    BoxGraphics3D* boxHandler = &textBoxGraphics_19e0_;
     int count;
     unsigned short* indices;
     RenderGlyph* glyph;

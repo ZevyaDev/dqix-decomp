@@ -1537,7 +1537,7 @@ void TextManager::RefreshGraphics(bool arg)
 
                 if (unknown_19c4_ != 0 && unknown_19c3_ != 0)
                 {
-                    TextBoxGraphics* substruct = &textBoxGraphics_19e0_;
+                    BoxGraphics3D* substruct = &textBoxGraphics_19e0_;
                     substruct->activeBox_ = &speakerTextBox_930_;
                     // fix this with, most likely, an inline call
                     bool speakerBoxReady = (substruct->activeBox_ != NULL) ? (substruct->activeBox_->status == 2) : false;
@@ -2867,7 +2867,7 @@ void TextManager::ReleaseAllGlyphs()
 {
     unknown_19b0_ = 1;
     // jpn version keeps 14 glyphs around at all times, they seem to be the glyphs for
-    // 0-9, the letter G (gold) and ?¿½?¿½, ?¿½?¿½ and ?¿½?¿½ (used to write yes/no? ?¿½Í‚ï¿½ / ?¿½?¿½?¿½?¿½?¿½?¿½)
+    // 0-9, the letter G (gold) and ??????, ?????? and ?????? (used to write yes/no? ????? / ??????????????????)
     numGlyphsInUse_9b4_ = 14;
     for (int i = 14; i < 0x80; i++)
     {
