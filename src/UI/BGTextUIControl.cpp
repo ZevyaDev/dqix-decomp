@@ -1,5 +1,5 @@
 #include "UI/Text.h"
-#include "UI/UIElement.h"
+#include "UI/BGTextUIControl.h"
 #include "Graphics/OBJBlitter.h"
 #include "NitroSDK/Cache.h"
 #include "NitroSDK/BGBases.h"

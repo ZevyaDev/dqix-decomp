@@ -105,7 +105,7 @@ src/Graphics/BGLayer.cpp:
     .rodata start:0x020e855c end:0x020e85b4
     .data start:0x020f01d8 end:0x020f0270
 
-src/UI/UIElement.cpp:
+src/UI/BGTextUIControl.cpp:
     complete
     .text start:0x0204d430 end:0x02051924
     .data start:0x020f0270 end:0x020f033c

@@ -6,7 +6,7 @@
 #include "../Graphics/ClipWindow.h"
 #include "DialogueOptions.h"
 #include "../Util/Grammar.h"
-#include "UIElement.h"
+#include "BGTextUIControl.h"
 #include "../Graphics/Font.h"
 #include "../Graphics/TextureArena.h"
 #include "../Graphics/TextBoxGraphics.h"
