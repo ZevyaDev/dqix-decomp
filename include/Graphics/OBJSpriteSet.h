@@ -5,7 +5,8 @@
 #include "Vector.h"
 
 // sizeof == 0x54.
-// A 2D sprite rendered via the OBJ system
+// A 2D sprite rendered via the OBJ system. Usually used as a high level wrapper
+// for sdk file formats (NCGR, NCER, NCLR, NANR). 
 class OBJSpriteSet
 {
 public:

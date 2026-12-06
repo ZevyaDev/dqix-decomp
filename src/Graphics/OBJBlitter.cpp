@@ -17,7 +17,7 @@ void OBJBlitter::Reset()
 {
     destination_ = NULL;
     regions_ = NULL;
-    numRegions_ = false;
+    numRegions_ = 0;
 }
 
 void OBJBlitter::SetDestination(unsigned char* to)
@@ -49,7 +49,6 @@ int OBJBlitter::BlitText(short x, short y,
     short drawX = x;
     while (*text != 0)
     {
-        // horrible but it works
         int thisGlyphIndex;
         char glyphWidth = spacing + 1;
         thisGlyphIndex = GetNextFontGlyphIndex(text, fontIndex) & 0xff;
@@ -92,7 +91,7 @@ void OBJBlitter::BlitText(short x, short y,
 #endif
 
 #if defined(usa)
-void OBJBlitter::BlitGlyph(const FontIndexFile::Glyph *glyph, short x, short y,
+void OBJBlitter::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y,
     unsigned char colorIndex, unsigned char fontIndex)
 {
     FontDataFile* dataFile = GetFontDataFile(fontIndex);
@@ -217,7 +216,7 @@ void OBJBlitter::BlitGlyph(const void* argGlyphBytes, short x, short y,
 }
 #endif
 
-void OBJBlitter::BlitTile(const void *pixels, short left, short top, unsigned char fontSize, unsigned char colorIndex)
+void OBJBlitter::BlitTile(const void *pixels, short left, short top, unsigned char fontSize, unsigned char unusedColorIndex)
 {
     if (pixels == NULL)
         return;
@@ -314,8 +313,8 @@ void OBJBlitter::BlitNumber(short x, short y, int number, unsigned char fontSize
     int textWidth = MeasureNumberTextWidth(fontIndex, number);
     if (alignment == 1)
     {
-        short offset = widthTiles * 8 - textWidth;
-        x += offset;
+        short freeSpace = widthTiles * 8 - textWidth;
+        x += freeSpace;
     }
 
     char buffer[10] = {0};
@@ -324,8 +323,8 @@ void OBJBlitter::BlitNumber(short x, short y, int number, unsigned char fontSize
 #elif defined(jpn)
     if (alignment == 1)
     {
-        short offset = (widthInChars - 1) * fontSize;
-        x += offset;
+        short freeSpace = (widthInChars - 1) * fontSize;
+        x += freeSpace;
     }
 
     do
@@ -490,16 +489,16 @@ void OBJBlitter::PrepareRegionsFromSprite(BlitRegion* regions, int numRegions, O
             firstObjY = originY;
             firstObjIndex = objIndex;
         }
-#if defined(jpn)
-        regions[i].offset = objIndex - firstObjIndex;
-        regions[i].originX = originX - firstObjX;
-        regions[i].originY = originY - firstObjY;
-#else
+#if defined(usa)
         regions[i].offset = (objIndex - firstObjIndex) * 32;
         originX -= firstObjX;
         originY -= firstObjY;
         regions[i].originX = originX;
         regions[i].originY = originY;
+#elif defined(jpn)
+        regions[i].offset = objIndex - firstObjIndex;
+        regions[i].originX = originX - firstObjX;
+        regions[i].originY = originY - firstObjY;
 #endif
         regions[i].width = width;
         regions[i].height = height;
