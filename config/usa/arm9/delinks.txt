@@ -94,7 +94,10 @@ src/Graphics/RenderGlyph.cpp:
 
 src/UI/Text.cpp:
     complete
-    .text start:0x02041a28 end:0x020466d0
+    .text start:0x02041a28 end:0x020466e4
+    .init start:0x020e5d84 end:0x020e5d98
+    .ctor start:0x020eeb44 end:0x020eeb48
+    .bss start:0x02107800 end:0x02107850
 
 src/Resource/PAC.cpp:
     complete

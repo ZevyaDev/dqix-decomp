@@ -1718,7 +1718,7 @@ _ZN11TextManager17SetValueAlignmentEii kind:function(arm,size=0x18) addr:0x02046
 _ZN11TextManager13SetValueWidthEii kind:function(arm,size=0x18) addr:0x020465f0
 _ZN11TextManager13ProcessMarkupEiPKcPciih kind:function(arm,size=0xc0) addr:0x02046608
 _ZN11TextManager8SetObjUIEP9OBJTextUI kind:function(arm,size=0x8) addr:0x020466c8
-func_020466d0 kind:function(arm,size=0x14) addr:0x020466d0
+_ZN13SafeAllocatorC1Ev kind:function(arm,size=0x14) addr:0x020466d0
 func_020466e4 kind:function(arm,size=0x10) addr:0x020466e4
 func_020466f4 kind:function(arm,size=0x14) addr:0x020466f4
 func_02046708 kind:function(arm,size=0x14) addr:0x02046708
@@ -6175,7 +6175,7 @@ __sinit_020e5c2c kind:function(arm,size=0x2c) addr:0x020e5c2c
 __sinit_020e5c58 kind:function(arm,size=0x90) addr:0x020e5c58
 __sinit_020e5ce8 kind:function(arm,size=0x14) addr:0x020e5ce8
 __sinit_020e5cfc kind:function(arm,size=0x88) addr:0x020e5cfc
-__sinit_020e5d84 kind:function(arm,size=0x14) addr:0x020e5d84
+__sinit_Text.cpp kind:function(arm,size=0x14) addr:0x020e5d84 local
 __sinit_LightingManager.cpp kind:function(arm,size=0x94) addr:0x020e5d98 local
 __sinit_020e5e2c kind:function(arm,size=0x88) addr:0x020e5e2c
 __sinit_020e5eb4 kind:function(arm,size=0x2c) addr:0x020e5eb4
@@ -6546,7 +6546,7 @@ declensionRuleLookup$1100 kind:data(any) addr:0x020eeab0 local
 .p__sinit_020e5c58 kind:data(word) addr:0x020eeb38
 .p__sinit_020e5ce8 kind:data(word) addr:0x020eeb3c
 .p__sinit_020e5cfc kind:data(word) addr:0x020eeb40
-.p__sinit_020e5d84 kind:data(word) addr:0x020eeb44
+.p__sinit_Text.cpp kind:data(word) addr:0x020eeb44 local
 .p__sinit_LightingManager.cpp kind:data(word) addr:0x020eeb48 local
 .p__sinit_020e5e2c kind:data(word) addr:0x020eeb4c
 .p__sinit_020e5eb4 kind:data(word) addr:0x020eeb50
@@ -7582,13 +7582,20 @@ data_021075f4 kind:bss addr:0x021075f4
 data_021077dc kind:bss addr:0x021077dc
 data_021077e8 kind:bss addr:0x021077e8
 _ZN11RenderGlyph13s_paletteBaseE kind:bss addr:0x021077fc
-data_02107800 kind:bss addr:0x02107800
-data_02107820 kind:bss addr:0x02107820
-data_0210782c kind:bss addr:0x0210782c
-data_02107830 kind:bss addr:0x02107830
-data_02107834 kind:bss addr:0x02107834
-data_02107838 kind:bss addr:0x02107838
-data_0210783c kind:bss addr:0x0210783c
+s_stagingSpace kind:bss addr:0x02107800 local
+s_windowBorderTiles kind:bss addr:0x02107804 local
+s_glyphIndexAllocationBuffer kind:bss addr:0x02107808 local
+s_secondaryScratchBuffer kind:bss addr:0x0210780c local
+s_monospaceFont8 kind:bss addr:0x02107810 local
+s_fullMessageBuffer kind:bss addr:0x02107814 local
+s_primaryScratchBuffer kind:bss addr:0x02107818 local
+s_managerInstance kind:bss addr:0x0210781c local
+s_unknownSoundObject kind:bss addr:0x02107820 local
+s_unknownExtraBuffer kind:bss addr:0x02107824 local
+s_currentPageMessageBuffer kind:bss addr:0x02107828 local
+s_fontIndexFilePtrs kind:bss addr:0x0210782c local
+s_fontDataFilePtrs kind:bss addr:0x02107834 local
+data_0210783c kind:bss addr:0x0210783c local
 data_02107850 kind:bss addr:0x02107850
 data_02107870 kind:bss addr:0x02107870
 data_02107874 kind:bss addr:0x02107874
