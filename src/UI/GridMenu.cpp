@@ -1,40 +1,39 @@
-#pragma ipa file
 #include "UI/GridMenu.h"
 
 void BasicGridMenu::Reset()
 {
-    numElements_0_ = 0;
-    numPages_4_ = 1;
-    gridWidth_8_ = 1;
-    gridHeight_c_ = 1;
-    elementOrdering_10_ = ElementOrdering_ColumnMajor;
-    currentPage_14_ = 0;
-    currentX_18_ = 0;
-    currentY_1c_ = 0;
-    pOuterArrayLength_20_ = 0;
-    pInnerArrayLength_24_ = 0;
-    pOuterIndex_28_ = 0;
-    pInnerIndex_2c_ = 0;
+    numElements_ = 0;
+    numPages_ = 1;
+    gridWidth_ = 1;
+    gridHeight_ = 1;
+    elementOrdering_ = ElementOrdering_ColumnMajor;
+    currentPage_ = 0;
+    currentX_ = 0;
+    currentY_ = 0;
+    pOuterArrayLength_ = 0;
+    pInnerArrayLength_ = 0;
+    pOuterIndex_ = 0;
+    pInnerIndex_ = 0;
 }
 
 void BasicGridMenu::SetSize(int w, int h, unsigned char elementOrdering)
 {
-    gridWidth_8_ = w;
-    gridHeight_c_ = h;
-    elementOrdering_10_ = elementOrdering;
+    gridWidth_ = w;
+    gridHeight_ = h;
+    elementOrdering_ = elementOrdering;
     if (elementOrdering == ElementOrdering_ColumnMajor)
     {
-        pOuterArrayLength_20_ = &gridWidth_8_;
-        pInnerArrayLength_24_ = &gridHeight_c_;
-        pOuterIndex_28_ = &currentX_18_;
-        pInnerIndex_2c_ = &currentY_1c_;
+        pOuterArrayLength_ = &gridWidth_;
+        pInnerArrayLength_ = &gridHeight_;
+        pOuterIndex_ = &currentX_;
+        pInnerIndex_ = &currentY_;
     }
     else if (elementOrdering == ElementOrdering_RowMajor)
     {
-        pOuterArrayLength_20_ = &gridHeight_c_;
-        pInnerArrayLength_24_ = &gridWidth_8_;
-        pOuterIndex_28_ = &currentY_1c_;
-        pInnerIndex_2c_ = &currentX_18_;
+        pOuterArrayLength_ = &gridHeight_;
+        pInnerArrayLength_ = &gridWidth_;
+        pOuterIndex_ = &currentY_;
+        pInnerIndex_ = &currentX_;
     }
 }
 
@@ -42,7 +41,7 @@ void BasicGridMenu::SetElementCount(int to)
 {
     if (to < 0)
         return;
-    numElements_0_ = to;
+    numElements_ = to;
     // prevent going off the end if we reduced the count
     if (GetCurrentElementIndex() >= to)
         SetCurrentElementIndex(to - 1);
@@ -50,86 +49,84 @@ void BasicGridMenu::SetElementCount(int to)
 
 int BasicGridMenu::GetElementCount() const
 {
-    return numElements_0_;
+    return numElements_;
 }
 
 void BasicGridMenu::SetCurrentElementIndex(int idx)
 {
-    if (idx < 0)
+    if (idx < 0 || idx >= numElements_)
         return;
-    if (idx >= numElements_0_)
-        return;
-    int pageStride = gridHeight_c_ * gridWidth_8_;
+    int pageStride = gridHeight_ * gridWidth_;
     if (pageStride == 0)
         return;
 
-    currentPage_14_ = idx / pageStride;
+    currentPage_ = idx / pageStride;
     idx %= pageStride;
-    *pInnerIndex_2c_ = idx % *pInnerArrayLength_24_;
-    *pOuterIndex_28_ = idx / *pInnerArrayLength_24_;
+    *pInnerIndex_ = idx % *pInnerArrayLength_;
+    *pOuterIndex_ = idx / *pInnerArrayLength_;
 }
 
 int BasicGridMenu::GetCurrentElementIndex() const
 {
-    short offsetOnPage = (*pInnerArrayLength_24_) * (*pOuterIndex_28_) + (*pInnerIndex_2c_);
-    short pageBase = currentPage_14_ * gridHeight_c_ * gridWidth_8_;
+    short offsetOnPage = (*pInnerArrayLength_) * (*pOuterIndex_) + (*pInnerIndex_);
+    short pageBase = currentPage_ * gridHeight_ * gridWidth_;
     return pageBase + offsetOnPage;
 }
 
 void TouchGridMenu::Reset() 
 {
     this->BasicGridMenu::Reset();
-    highlightedElement_30_ = -1;
-    numClickableElements_34_ = 0;
-    originX_38_ = 0;
-    originY_3a_ = 0;
-    elementXValues_3c_ = NULL;
-    elementYValues_40_ = NULL;
-    elementWidths_44_ = NULL;
-    elementHeights_48_ = NULL;
-    choiceConfirmed_4c_ = false;
+    touchChoice_ = -1;
+    numClickableElements_ = 0;
+    originX_ = 0;
+    originY_ = 0;
+    elementXValues_ = NULL;
+    elementYValues_ = NULL;
+    elementWidths_ = NULL;
+    elementHeights_ = NULL;
+    choiceConfirmedThisFrame_ = false;
     unknown_4d_ = false;
-    choiceHighlighted_4e_ = false;
+    choiceMadeThisFrame_ = false;
 }
 
 void TouchGridMenu::ClearFlags()
 {
-    choiceConfirmed_4c_ = false;
+    choiceConfirmedThisFrame_ = false;
     unknown_4d_ = false;
-    choiceHighlighted_4e_ = false;
+    choiceMadeThisFrame_ = false;
 }
 
-void TouchGridMenu::SetHighlight(int highlight)
+void TouchGridMenu::SetChoice(int choice)
 {
-    highlightedElement_30_ = highlight;
+    touchChoice_ = choice;
 }
 
 bool TouchGridMenu::Update(int)
 {
-    if (numElements_0_ == 0)
+    if (numElements_ == 0)
         return false;
 
     int touchX, touchY;
     g_touchInput.GetTouchPoint(&touchX, &touchY);
-    if (g_touchInput.pressed_ && !choiceHighlighted_4e_)
+    if (g_touchInput.pressed_ && !choiceMadeThisFrame_)
     {
-        choiceHighlighted_4e_ = true;
-        int priorElement = highlightedElement_30_;
-        highlightedElement_30_ = ProcessClick(touchX, touchY);
-        if (highlightedElement_30_ < 0)
+        choiceMadeThisFrame_ = true;
+        int priorChoice = touchChoice_;
+        touchChoice_ = ProcessClick(touchX, touchY);
+        if (touchChoice_ < 0)
         {
-            choiceHighlighted_4e_ = false;
+            choiceMadeThisFrame_ = false;
             return false;
         }
-        choiceConfirmed_4c_ = true;
-        if (priorElement != highlightedElement_30_)
-            choiceConfirmed_4c_ = false;
+        choiceConfirmedThisFrame_ = true;
+        if (priorChoice != touchChoice_)
+            choiceConfirmedThisFrame_ = false;
         return true;
     }
     else
     {
-        choiceConfirmed_4c_ = false;
-        choiceHighlighted_4e_ = false;
+        choiceConfirmedThisFrame_ = false;
+        choiceMadeThisFrame_ = false;
         return false;
     }
 }
@@ -138,16 +135,16 @@ void TouchGridMenu::SetCurrentElementAndRemoveHighlight(int selection)
 {
     if (selection < 0)
         return;
-    if (numElements_0_ <= selection)
+    if (numElements_ <= selection)
         return;
 
-    highlightedElement_30_ = -1;
+    touchChoice_ = -1;
     SetCurrentElementIndex(selection);
 }
 
-int TouchGridMenu::GetHighlightedElement() const
+int TouchGridMenu::GetNewTouchChoice() const
 {
-    if (!choiceHighlighted_4e_)
+    if (!choiceMadeThisFrame_)
         return -1;
     return GetCurrentElementIndex();
 }
@@ -155,60 +152,62 @@ int TouchGridMenu::GetHighlightedElement() const
 bool TouchGridMenu::IsSelectionConfirmed(int) const
 {
     bool confirmed = false;
-    if (g_touchInput.pressed_ && choiceHighlighted_4e_ == 1 && choiceConfirmed_4c_)
+    if (g_touchInput.pressed_ && choiceMadeThisFrame_ == true && choiceConfirmedThisFrame_)
         confirmed = true;
     return confirmed;
 }
 
 void TouchGridMenu::SetElementBounds(int num, short* x, short* y, short* w, short* h)
 {
-    numClickableElements_34_ = num;
-    elementXValues_3c_ = x;
-    elementYValues_40_ = y;
-    elementWidths_44_ = w;
-    elementHeights_48_ = h;
+    numClickableElements_ = num;
+    elementXValues_ = x;
+    elementYValues_ = y;
+    elementWidths_ = w;
+    elementHeights_ = h;
 }
 
 int TouchGridMenu::ProcessClick(int touchX, int touchY)
 {
-    if (numClickableElements_34_ == 0)
+    if (numClickableElements_ == 0)
         return -1;
-    if (elementXValues_3c_ == NULL)
+    if (elementXValues_ == NULL)
         return -1;
-    if (elementYValues_40_ == NULL)
+    if (elementYValues_ == NULL)
         return -1;
-    if (elementWidths_44_ == NULL)
+    if (elementWidths_ == NULL)
         return -1;
-    if (elementHeights_48_ == NULL)
+    if (elementHeights_ == NULL)
         return -1;
 
-    touchX -= originX_38_;
-    touchY -= originY_3a_;
+    touchX -= originX_;
+    touchY -= originY_;
 
-    for (int innerCoord = 0; innerCoord < *pInnerArrayLength_24_; innerCoord++)
+    for (int innerCoord = 0; innerCoord < *pInnerArrayLength_; innerCoord++)
     {
-        for (int outerCoord = 0; outerCoord < *pOuterArrayLength_20_; outerCoord++)
+        for (int outerCoord = 0; outerCoord < *pOuterArrayLength_; outerCoord++)
         {
-            int elementIdx = outerCoord * *pInnerArrayLength_24_ + innerCoord;
-            if (numClickableElements_34_ <= elementIdx)
+            int elementIdx = outerCoord * *pInnerArrayLength_ + innerCoord;
+            if (numClickableElements_ <= elementIdx)
                 continue;
             
-            int eltLeft = elementXValues_3c_[elementIdx];
-            int eltTop = elementYValues_40_[elementIdx];
-            int eltRight = eltLeft + elementWidths_44_[elementIdx];
-            int eltBottom = eltTop + elementHeights_48_[elementIdx];
+            int eltLeft = elementXValues_[elementIdx];
+            int eltTop = elementYValues_[elementIdx];
+            int eltRight = eltLeft + elementWidths_[elementIdx];
+            int eltBottom = eltTop + elementHeights_[elementIdx];
 
             if (touchX < eltLeft || eltRight < touchX || touchY < eltTop || eltBottom < touchY)
                 continue;
 
-            *pInnerIndex_2c_ = innerCoord;
-            *pOuterIndex_28_ = outerCoord;
+            // sets the selection in BasicGridMenu members
+            *pInnerIndex_ = innerCoord;
+            *pOuterIndex_ = outerCoord;
 
-            int highlight = GetHighlightedElement();
-            if (numElements_0_ <= highlight)
-                highlight = -1;
-            SetCurrentElementAndRemoveHighlight(highlight);
-            return highlight;
+            // update derived members to match
+            int newChoice = GetNewTouchChoice();
+            if (numElements_ <= newChoice)
+                newChoice = -1;
+            SetCurrentElementAndRemoveHighlight(newChoice);
+            return newChoice;
         }
     }
 
@@ -229,47 +228,48 @@ bool TouchGridMenu::TestClick()
 void KeyInputGridMenu::Reset()
 {
     this->BasicGridMenu::Reset();
-    changeAmount_30_ = 0;
-    currentKey_34_ = 0;
-    changingY_36_ = false;
-    changingX_37_ = false;
-    inputCountdown_38_ = 0;
-    keyRepeatInitialDelay_39_ = 20;
-    keyRepeatLoopDelay_3a_ = 10;
-    wrapX_3c_ = true;
-    wrapY_3d_ = true;
+    changeAmount_ = 0;
+    currentKey_ = 0;
+    changingY_ = false;
+    changingX_ = false;
+    inputCountdown_ = 0;
+    keyRepeatInitialDelay_ = 20;
+    keyRepeatLoopDelay_ = 10;
+    wrapX_ = true;
+    wrapY_ = true;
 }
 
 void KeyInputGridMenu::CancelInput()
 {
-    changeAmount_30_ = 0;
-    currentKey_34_ = 0;
-    changingY_36_ = false;
-    changingX_37_ = false;
-    inputCountdown_38_ = 0;
+    changeAmount_ = 0;
+    currentKey_ = 0;
+    changingY_ = false;
+    changingX_ = false;
+    inputCountdown_ = 0;
 }
 
 bool KeyInputGridMenu::Update(int numTicks)
 {
-    if (numElements_0_ == 0)
+    if (numElements_ == 0)
         return false;
-    if (gridWidth_8_ <= 0)
+    if (gridWidth_ <= 0)
         return false;
-    if (gridHeight_c_ <= 0)
+    if (gridHeight_ <= 0)
         return false;
 
-    unsigned char initialDelay = keyRepeatInitialDelay_39_;
-    unsigned char loopDelay = keyRepeatLoopDelay_3a_;
+    unsigned char initialDelay = keyRepeatInitialDelay_;
+    unsigned char loopDelay = keyRepeatLoopDelay_;
 
     unsigned short keyCandidates[] = { KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, -1 };
     
-    for (int i = 0; keyCandidates[i] != 0xffff && currentKey_34_ == 0; i++)
+    for (int i = 0; keyCandidates[i] != 0xffff && currentKey_ == 0; i++)
     {
         unsigned short candidate = keyCandidates[i];
+        // test for *new* key presses (held keys handled further down)
         if (!g_keyManager.TestKeysPressed(candidate))
             continue;
 
-        if (changingY_36_ | changingX_37_)
+        if (changingY_ | changingX_)
         {
             CancelInput();
             break;
@@ -279,87 +279,97 @@ bool KeyInputGridMenu::Update(int numTicks)
         bool changeYLookup[4] = { true, true, false, false };
         bool changeXLookup[4] = { false, false, true, true };
 
-        currentKey_34_ = candidate;
-        inputCountdown_38_ = initialDelay;
-        changeAmount_30_ = changeAmounts[i];
-        changingY_36_ = changeYLookup[i];
-        changingX_37_ = changeXLookup[i];
-        if (currentKey_34_ == KEY_UP || currentKey_34_ == KEY_DOWN)
+        currentKey_ = candidate;
+        inputCountdown_ = initialDelay;
+        changeAmount_ = changeAmounts[i];
+        changingY_ = changeYLookup[i];
+        changingX_ = changeXLookup[i];
+        if (currentKey_ == KEY_UP || currentKey_ == KEY_DOWN)
         {
-            int oldY = currentY_1c_;
-            currentY_1c_ += changeAmount_30_;
-            if (wrapY_3d_)
+            int oldY = currentY_;
+            currentY_ += changeAmount_;
+            if (wrapY_)
             {
-                if (gridHeight_c_ <= currentY_1c_)
-                    currentY_1c_ = 0;
-                else if (currentY_1c_ < 0)
-                    currentY_1c_ = gridHeight_c_ - 1;
+                if (gridHeight_ <= currentY_)
+                    currentY_ = 0;
+                else if (currentY_ < 0)
+                    currentY_ = gridHeight_ - 1;
                 
-                if (currentKey_34_ == KEY_UP)
+                // in addition to wrapping from top of page to bottom or vice
+                // versa, we also need to account for the last page having fewer
+                // entries, so going to gridHeight - 1 can take us past the end
+                // of the total list of elements
+                if (currentKey_ == KEY_UP)
                 {
-                    int elementCount = numElements_0_;
-                    if (elementCount <= GetCurrentElementIndex())
-                        SetCurrentElementIndex(elementCount - 1);
+                    int numElements = numElements_;
+                    if (numElements <= GetCurrentElementIndex())
+                        SetCurrentElementIndex(numElements - 1);
                 }
-                else if (currentKey_34_ == KEY_DOWN)
+                else if (currentKey_ == KEY_DOWN)
                 {
-                    if (numElements_0_ <= GetCurrentElementIndex())
-                        currentY_1c_ = 0;
+                    if (numElements_ <= GetCurrentElementIndex())
+                        currentY_ = 0;
                 }
             }
             else
             {
-                if (gridHeight_c_ <= currentY_1c_)
-                    currentY_1c_ = oldY;
-                else if (currentY_1c_ < 0)
-                    currentY_1c_ = oldY;
-                if (GetCurrentElementIndex() >= numElements_0_)
-                    currentY_1c_ = oldY;
+                if (gridHeight_ <= currentY_)
+                    currentY_ = oldY;
+                else if (currentY_ < 0)
+                    currentY_ = oldY;
+                // same consideration as in above comment, don't go past the end
+                if (GetCurrentElementIndex() >= numElements_)
+                    currentY_ = oldY;
             }
         }
-        else if (currentKey_34_ == KEY_LEFT || currentKey_34_ == KEY_RIGHT)
+        else if (currentKey_ == KEY_LEFT || currentKey_ == KEY_RIGHT)
         {
-            int oldX = currentX_18_;
-            currentX_18_ += changeAmount_30_;
-            if (gridWidth_8_ <= currentX_18_)
+            int oldX = currentX_;
+            currentX_ += changeAmount_;
+            if (gridWidth_ <= currentX_)
             {
-                if (wrapX_3c_)
+                if (wrapX_)
                 {
-                    currentX_18_ = 0;
-                    if (numPages_4_ > 1)
+                    // if pressing instead of holding: cursor on the right
+                    // goes to left of next page. This is different from e.g.
+                    // bestiary / alchenomicon
+                    currentX_ = 0;
+                    if (numPages_ > 1)
                         AdvancePage(1);
                 }
-                else if (numPages_4_ == 1)
-                    currentX_18_ = oldX;
+                else if (numPages_ == 1)
+                    currentX_ = oldX;
                 else
                 {
-                    currentX_18_ = 0;
+                    currentX_ = 0;
                     AdvancePage(1);
                 }
             }
-            else if (currentX_18_ < 0)
+            else if (currentX_ < 0)
             {
-                if (wrapX_3c_)
+                if (wrapX_)
                 {
-                    currentX_18_ = gridWidth_8_ - 1;
-                    if (numPages_4_ > 1)
+                    currentX_ = gridWidth_ - 1;
+                    if (numPages_ > 1)
                         AdvancePage(-1);
                 }
-                else if (numPages_4_ == 1)
-                    currentX_18_ = oldX;
+                else if (numPages_ == 1)
+                    currentX_ = oldX;
                 else
                 {
-                    currentX_18_ = gridWidth_8_ - 1;
+                    currentX_ = gridWidth_ - 1;
                     AdvancePage(-1);
                 }
             }
-            if (GetCurrentElementIndex() >= numElements_0_)
+
+            // more considerations for the last page
+            if (GetCurrentElementIndex() >= numElements_)
             {
-                if (numPages_4_ == 1)
-                    currentX_18_ = oldX;
+                if (numPages_ == 1)
+                    currentX_ = oldX;
                 else
                 {
-                    currentX_18_ = 0;
+                    currentX_ = 0;
                     AdvancePage(1);
                 }
             }
@@ -367,36 +377,36 @@ bool KeyInputGridMenu::Update(int numTicks)
         return true;
     }
 
-    if (changingY_36_)
+    if (changingY_)
     {
         if (g_keyManager.TestKeysHeld(KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
         {
             unsigned char dt = numTicks;
-            if (dt < inputCountdown_38_)
-                inputCountdown_38_ -= dt;
+            if (dt < inputCountdown_)
+                inputCountdown_ -= dt;
             else
             {
-                inputCountdown_38_ = loopDelay;
-                changingY_36_ = true;
-                changingX_37_ = false;
-                currentY_1c_ += changeAmount_30_;
-                if (gridHeight_c_ <= currentY_1c_)
-                    currentY_1c_ = gridHeight_c_ - 1;
-                else if (currentY_1c_ < 0)
-                    currentY_1c_ = 0;
-                int elementCount = numElements_0_;
+                inputCountdown_ = loopDelay;
+                changingY_ = true;
+                changingX_ = false;
+                currentY_ += changeAmount_;
+                if (gridHeight_ <= currentY_)
+                    currentY_ = gridHeight_ - 1;
+                else if (currentY_ < 0)
+                    currentY_ = 0;
+                int elementCount = numElements_;
                 if (elementCount <= GetCurrentElementIndex())
                     SetCurrentElementIndex(elementCount - 1);
-                if (currentKey_34_ == KEY_UP || currentKey_34_ == KEY_LEFT)
+                if (currentKey_ == KEY_UP || currentKey_ == KEY_LEFT)
                 {
-                    int elementCount = numElements_0_;
+                    int elementCount = numElements_;
                     if (elementCount <= GetCurrentElementIndex())
                         SetCurrentElementIndex(elementCount - 1);
                 }
-                else if (currentKey_34_ == KEY_DOWN || currentKey_34_ == KEY_RIGHT)
+                else if (currentKey_ == KEY_DOWN || currentKey_ == KEY_RIGHT)
                 {
-                    if (numElements_0_ <= GetCurrentElementIndex())
-                        currentY_1c_ = 0;
+                    if (numElements_ <= GetCurrentElementIndex())
+                        currentY_ = 0;
                 }
             }
         }
@@ -405,37 +415,37 @@ bool KeyInputGridMenu::Update(int numTicks)
 
         return true;
     }
-    else if (changingX_37_)
+    else if (changingX_)
     {
         if (g_keyManager.TestKeysHeld(KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT))
         {
             unsigned char dt = numTicks;
-            if (dt < inputCountdown_38_)
-                inputCountdown_38_ -= dt;
+            if (dt < inputCountdown_)
+                inputCountdown_ -= dt;
             else
             {
-                inputCountdown_38_ = loopDelay;
-                changingY_36_ = false;
-                changingX_37_ = true;
-                currentX_18_ += changeAmount_30_;
-                if (gridWidth_8_ <= currentX_18_)
+                inputCountdown_ = loopDelay;
+                changingY_ = false;
+                changingX_ = true;
+                currentX_ += changeAmount_;
+                if (gridWidth_ <= currentX_)
                 {
-                    currentX_18_ = gridWidth_8_ - 1;
+                    currentX_ = gridWidth_ - 1;
                     AdvancePage(1);
                 }
-                else if (currentX_18_ < 0)
+                else if (currentX_ < 0)
                 {
-                    currentX_18_ = 0;
+                    currentX_ = 0;
                     AdvancePage(-1);
                 }
 
-                if (GetCurrentElementIndex() >= numElements_0_)
+                if (GetCurrentElementIndex() >= numElements_)
                 {
-                    if (numPages_4_ == 1)
-                        currentX_18_ = 0;
+                    if (numPages_ == 1)
+                        currentX_ = 0;
                     else
                     {
-                        currentX_18_ = 0;
+                        currentX_ = 0;
                         AdvancePage(1);
                     }
                 }
@@ -452,11 +462,11 @@ bool KeyInputGridMenu::Update(int numTicks)
 
 void KeyInputGridMenu::AdvancePage(int change)
 {
-    currentPage_14_ += change;
-    if (numPages_4_ <= currentPage_14_)
-        currentPage_14_ -= numPages_4_;
-    else if (currentPage_14_ < 0)
-        currentPage_14_ += numPages_4_;
+    currentPage_ += change;
+    if (numPages_ <= currentPage_)
+        currentPage_ -= numPages_;
+    else if (currentPage_ < 0)
+        currentPage_ += numPages_;
 
     int elementCount = GetElementCount();
     if (elementCount <= GetCurrentElementIndex())
@@ -465,21 +475,21 @@ void KeyInputGridMenu::AdvancePage(int change)
 
 void KeyInputGridMenu::GetCurrentPageElementRange(int* outStart, int* outEnd) const
 {
-    int pageStride = gridWidth_8_ * gridHeight_c_;
+    int pageStride = gridWidth_ * gridHeight_;
     
-    *outStart = pageStride * currentPage_14_;
+    *outStart = pageStride * currentPage_;
     *outEnd = *outStart + pageStride;
 
-    if (numElements_0_ < *outEnd)
-        *outEnd = numElements_0_;
+    if (numElements_ < *outEnd)
+        *outEnd = numElements_;
 }
 
 void DualInputGridMenu::Reset()
 {
-    touchInput_4_.Reset();
-    keyInput_54_.Reset();
-    touchInputEnabled_94_ = false;
-    keyInputEnabled_95_ = false;
+    touchInput_.Reset();
+    keyInput_.Reset();
+    touchInputEnabled_ = false;
+    keyInputEnabled_ = false;
 }
 
 void DualInputGridMenu::Destroy()
@@ -490,43 +500,45 @@ void DualInputGridMenu::Destroy()
 int DualInputGridMenu::GetSelectedElementIndex() const
 {
     int idx = -1;
-    if (touchInputEnabled_94_ && touchInput_4_.choiceConfirmed_4c_)
-        idx = touchInput_4_.GetHighlightedElement();
-    if (!keyInputEnabled_95_)
+    if (touchInputEnabled_ && touchInput_.choiceConfirmedThisFrame_)
+        idx = touchInput_.GetNewTouchChoice();
+    if (!keyInputEnabled_)
         return idx;
 
-    idx = keyInput_54_.GetCurrentElementIndex();
+    idx = keyInput_.GetCurrentElementIndex();
     return idx;
 }
 
 int DualInputGridMenu::Update(int numTicks)
 {
     int outcome = 0;
-    int highlight = touchInput_4_.highlightedElement_30_;
-    if (touchInputEnabled_94_ && TestClick())
+    int prevTouchChoice = touchInput_.touchChoice_;
+    // this first branch never seems to fire, clicking an item makes the second
+    // condition run instead
+    if (touchInputEnabled_ && TestClick())
     {
-        keyInput_54_.SetCurrentElementIndex(touchInput_4_.GetHighlightedElement());
-        keyInput_54_.CancelInput();
-        touchInput_4_.ClearFlags();
+        keyInput_.SetCurrentElementIndex(touchInput_.GetNewTouchChoice());
+        keyInput_.CancelInput();
+        touchInput_.ClearFlags();
         outcome = 1;
     }
-    else if (touchInputEnabled_94_ && touchInput_4_.Update(numTicks))
+    else if (touchInputEnabled_ && touchInput_.Update(numTicks))
     {
-        int newHighlight = touchInput_4_.GetHighlightedElement();
-        if (highlight != newHighlight)
+        int newTouchChoice = touchInput_.GetNewTouchChoice();
+        if (prevTouchChoice != newTouchChoice)
             outcome = 2;
-        keyInput_54_.SetCurrentElementIndex(newHighlight);
-        keyInput_54_.CancelInput();
+        keyInput_.SetCurrentElementIndex(newTouchChoice);
+        keyInput_.CancelInput();
     }
-    else if (keyInputEnabled_95_)
+    else if (keyInputEnabled_)
     {
-        int prevKeySelection = keyInput_54_.GetCurrentElementIndex();
-        if (keyInput_54_.Update(numTicks) && prevKeySelection != keyInput_54_.GetCurrentElementIndex())
+        int prevKeySelection = keyInput_.GetCurrentElementIndex();
+        if (keyInput_.Update(numTicks) && prevKeySelection != keyInput_.GetCurrentElementIndex())
         {
             outcome = 1;
-            touchInput_4_.SetCurrentElementAndRemoveHighlight(keyInput_54_.GetCurrentElementIndex());
-            touchInput_4_.highlightedElement_30_ = -1;
-            touchInput_4_.ClearFlags();
+            touchInput_.SetCurrentElementAndRemoveHighlight(keyInput_.GetCurrentElementIndex());
+            touchInput_.touchChoice_ = -1;
+            touchInput_.ClearFlags();
         }
     }
 
@@ -536,27 +548,27 @@ int DualInputGridMenu::Update(int numTicks)
 bool DualInputGridMenu::TestClick()
 {
     bool clicked = false;
-    if (touchInputEnabled_94_)
-        clicked = touchInput_4_.TestClick();
+    if (touchInputEnabled_)
+        clicked = touchInput_.TestClick();
     return clicked;
 }
 
 int DualInputGridMenu::GetPageCount() const
 {
     int count = 0;
-    if (touchInputEnabled_94_ && touchInput_4_.choiceConfirmed_4c_)
-        count = touchInput_4_.numPages_4_;
-    if (keyInputEnabled_95_)
-        count = keyInput_54_.numPages_4_;
+    if (touchInputEnabled_ && touchInput_.choiceConfirmedThisFrame_)
+        count = touchInput_.numPages_;
+    if (keyInputEnabled_)
+        count = keyInput_.numPages_;
     return count;
 }
 
 int DualInputGridMenu::GetCurrentPage() const
 {
     int current = 0;
-    if (touchInputEnabled_94_ && touchInput_4_.choiceConfirmed_4c_)
-        current = touchInput_4_.currentPage_14_;
-    if (keyInputEnabled_95_)
-        current = keyInput_54_.currentPage_14_;
+    if (touchInputEnabled_ && touchInput_.choiceConfirmedThisFrame_)
+        current = touchInput_.currentPage_;
+    if (keyInputEnabled_)
+        current = keyInput_.currentPage_;
     return current;
 }

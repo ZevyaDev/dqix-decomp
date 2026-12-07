@@ -87,7 +87,7 @@ void DialogueOptionManager::Draw(bool use2D)
     if (unknown_233_ == 0 || numOptions_232_ == 0)
         return;
     TextManager* mgr = TextManager::GetInstance();
-    int highlight = gridMenu_1c_.touchInput_4_.highlightedElement_30_;
+    int highlight = gridMenu_1c_.touchInput_.touchChoice_;
     int pageOptionStart, pageOptionEnd;
     int selected = gridMenu_1c_.GetSelectedElementIndex();
     unsigned short defaultColor = 0x7fff;
@@ -106,9 +106,9 @@ void DialogueOptionManager::Draw(bool use2D)
         return;
 
     mgr->unknown_19b0_ = true;
-    int gridHeight = gridMenu_1c_.keyInput_54_.gridHeight_c_;
+    int gridHeight = gridMenu_1c_.keyInput_.gridHeight_;
     int drawX, drawY, baseY;
-    pageOptionStart = gridHeight * gridMenu_1c_.keyInput_54_.currentPage_14_;
+    pageOptionStart = gridHeight * gridMenu_1c_.keyInput_.currentPage_;
     pageOptionEnd = pageOptionStart + gridHeight;
     drawX = textBox_b4_.x + 12;
     drawY = baseY = textBox_b4_.y + 8;
@@ -130,7 +130,7 @@ void DialogueOptionManager::Draw(bool use2D)
     }
 
 
-    if (gridMenu_1c_.touchInputEnabled_94_ | gridMenu_1c_.keyInputEnabled_95_)
+    if (gridMenu_1c_.touchInputEnabled_ | gridMenu_1c_.keyInputEnabled_)
     {
         int currentX = gridMenu_1c_.GetCurrentX();
         int currentY = gridMenu_1c_.GetCurrentY();
@@ -200,7 +200,7 @@ void DialogueOptionManager::ConfigureTouchRegions()
 #endif
 {
     (void)TextManager::GetInstance();
-    int numOptions = gridMenu_1c_.keyInput_54_.gridHeight_c_;
+    int numOptions = gridMenu_1c_.keyInput_.gridHeight_;
     int minHeight = numOptions * 12 + 16;
     textBox_b4_.width = textWidth_d0_ + 24;
     textBox_b4_.height = minHeight + (numOptions - 1) * (verticalSpacing_d8_ - 12);
@@ -221,10 +221,10 @@ void DialogueOptionManager::ConfigureTouchRegions()
 
     short oX = textBox_b4_.x, oY = textBox_b4_.y;
 
-    gridMenu_1c_.touchInput_4_.originX_38_ = oX;
-    gridMenu_1c_.touchInput_4_.originY_3a_ = oY;
+    gridMenu_1c_.touchInput_.originX_ = oX;
+    gridMenu_1c_.touchInput_.originY_ = oY;
 
-    gridMenu_1c_.touchInput_4_.SetElementBounds(numTouchRegions_dc_,
+    gridMenu_1c_.touchInput_.SetElementBounds(numTouchRegions_dc_,
         touchRegionX_e0_, touchRegionY_f0_, touchRegionWidth_100_, touchRegionHeight_110_);
 }
 
@@ -286,7 +286,7 @@ void DialogueOptionManager::HideInstant()
 
 int DialogueOptionManager::GetTouchInputSelection() const
 {
-    if (!gridMenu_1c_.touchInput_4_.IsSelectionConfirmed(1))
+    if (!gridMenu_1c_.touchInput_.IsSelectionConfirmed(1))
         return -1;
     return gridMenu_1c_.GetSelectedElementIndex();
 }

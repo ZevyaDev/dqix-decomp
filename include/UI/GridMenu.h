@@ -4,6 +4,8 @@
 #include <globaldefs.h>
 
 // sizeof == 0x30. Not responsible for any rendering
+// In this class x, y, width and height count entries in the grid, not their
+// on-screen position / dimensions
 class BasicGridMenu
 {
 public:
@@ -13,20 +15,20 @@ public:
         ElementOrdering_RowMajor = 1,
     };
 
-    int numElements_0_;
-    int numPages_4_;
-    // width and height i.e. number of cols & rows
-    int gridWidth_8_;
-    int gridHeight_c_;
-    unsigned char elementOrdering_10_;
-    char pad_11[3];
-    int currentPage_14_;
-    int currentX_18_;
-    int currentY_1c_;
-    int* pOuterArrayLength_20_;
-    int* pInnerArrayLength_24_;
-    int* pOuterIndex_28_;
-    int* pInnerIndex_2c_;
+    /* 0x00 */ int numElements_;
+    /* 0x04 */ int numPages_;
+    /* 0x08 */ int gridWidth_; // #cols
+    /* 0x0c */ int gridHeight_; // #rows
+    /* 0x10 */ unsigned char elementOrdering_;
+    /* 0x14 */ int currentPage_;
+    /* 0x18 */ int currentX_; // column index of current item
+    /* 0x1c */ int currentY_; // row index of current item
+               // point to width, height, x & y in some order to allow handling
+               // column major vs row major without any if statements
+    /* 0x20 */ int* pOuterArrayLength_;
+    /* 0x24 */ int* pInnerArrayLength_;
+    /* 0x28 */ int* pOuterIndex_;
+    /* 0x2c */ int* pInnerIndex_;
 
 public:
     void Reset();
@@ -39,36 +41,38 @@ public:
     int GetCurrentElementIndex() const;
 };
 
-// sizeof == 0x50. Not responsible for any rendering
+// sizeof == 0x50. Not responsible for any rendering, but x, y, width, height
+// values in the *derived* part of this class refer to screen coordinates
 class TouchGridMenu : public BasicGridMenu
 {
 public:
-    // the element that will show up green
-    int highlightedElement_30_;
-    int numClickableElements_34_;
-    short originX_38_;
-    short originY_3a_;
-    short* elementXValues_3c_;
-    short* elementYValues_40_;
-    short* elementWidths_44_;
-    short* elementHeights_48_;
-    bool choiceConfirmed_4c_;
-    bool unknown_4d_;
-    bool choiceHighlighted_4e_;
-    char pad_4f[1];
+               // the element most recently clicked
+    /* 0x30 */ int touchChoice_;
+    /* 0x34 */ int numClickableElements_;
+    /* 0x38 */ short originX_;
+    /* 0x3a */ short originY_;
+               // pointers to externally held buffers
+    /* 0x3c */ short* elementXValues_;
+    /* 0x40 */ short* elementYValues_;
+    /* 0x44 */ short* elementWidths_;
+    /* 0x48 */ short* elementHeights_;
+    /* 0x4c */ bool choiceConfirmedThisFrame_;
+    /* 0x4d */ bool unknown_4d_;
+    /* 0x4e */ bool choiceMadeThisFrame_;
 
 public:
     void Reset();
 
     void ClearFlags();
-    void SetHighlight(int);
+    void SetChoice(int);
 
     // Returns true if an element has just been clicked
     bool Update(int numTicks);
     void SetCurrentElementAndRemoveHighlight(int selection);
 
-    // returns -1 if no element is highlighted (green)
-    int GetHighlightedElement() const;
+    // returns the element that has just been clicked (this frame),
+    // or -1 if there isn't one
+    int GetNewTouchChoice() const;
     bool IsSelectionConfirmed(int unused) const;
 
     // pass an array of each element's x-value, an array of each element's y-value, ... 
@@ -88,19 +92,18 @@ public:
 class KeyInputGridMenu : public BasicGridMenu
 {
 public:
-    // how much to change the relevant coordinate by (+1 when pressing/holding
-    // right or down, -1 for left or up)
-    int changeAmount_30_;
-    unsigned short currentKey_34_;
-    bool changingY_36_;
-    bool changingX_37_;
-    unsigned char inputCountdown_38_;
-    unsigned char keyRepeatInitialDelay_39_;
-    unsigned char keyRepeatLoopDelay_3a_;
-    char unk_3b[1];
-    bool wrapX_3c_;
-    bool wrapY_3d_;
-    char pad_3e[2];
+               // how much to change the relevant coordinate by (+1 when pressing/holding
+               // right or down, -1 for left or up)
+    /* 0x30 */ int changeAmount_;
+    /* 0x34 */ unsigned short currentKey_;
+    /* 0x36 */ bool changingY_;
+    /* 0x37 */ bool changingX_;
+    /* 0x38 */ unsigned char inputCountdown_;
+    /* 0x39 */ unsigned char keyRepeatInitialDelay_;
+    /* 0x3a */ unsigned char keyRepeatLoopDelay_;
+    /* 0x3b */ char unk_3b[1];
+    /* 0x3c */ bool wrapX_;
+    /* 0x3d */ bool wrapY_;
 
 public:
     void Reset();
@@ -118,18 +121,17 @@ public:
 class DualInputGridMenu
 {
 public:
-    char unk_0[4];
-    TouchGridMenu touchInput_4_;
-    KeyInputGridMenu keyInput_54_;
-    bool touchInputEnabled_94_;
-    // generally used to prevent key input, but if you manually switch it
-    // off you lose touch input too. probably just a bug (which never
-    // comes up naturally bc key input is always enabled)?
-    bool keyInputEnabled_95_;
-    char pad_96[2];
+    /* 0x00 */ char unk_0[4];
+    /* 0x04 */ TouchGridMenu touchInput_;
+    /* 0x54 */ KeyInputGridMenu keyInput_;
+    /* 0x94 */ bool touchInputEnabled_;
+               // generally used to prevent key input, but if you manually switch it
+               // off you lose touch input too. probably just a bug (which never
+               // comes up naturally bc key input is always enabled)?
+    /* 0x95 */ bool keyInputEnabled_;
 
-    int GetCurrentX() const { return keyInput_54_.currentX_18_; }
-    int GetCurrentY() const { return keyInput_54_.currentY_1c_; }
+    int GetCurrentX() const { return keyInput_.currentX_; }
+    int GetCurrentY() const { return keyInput_.currentY_; }
 
 public:
     void Reset();
