@@ -1584,7 +1584,7 @@ _ZN11RenderGlyph7DestroyEv kind:function(arm,size=0x54) addr:0x02041bbc
 _ZN11RenderGlyph8PopulateEPKcPKviih kind:function(arm,size=0x6c) addr:0x02041c10
 _ZN11RenderGlyph12UploadToVRAMEv kind:function(arm,size=0x5c) addr:0x02041c7c
 _ZN11RenderGlyph6Draw3DEiPvi kind:function(arm,size=0x244) addr:0x02041cd8
-_Z14WriteTexCoordsii kind:function(arm,size=0x34) addr:0x02041f1c
+_Z14WriteTexCoordsii kind:function(arm,size=0x34) addr:0x02041f1c local
 _Z13StripFuriganaPKcPc kind:function(arm,size=0x164) addr:0x02041f50
 _ZN14StringBuilders7AddXTagEPci kind:function(arm,size=0x34) addr:0x020420b4
 _ZN14StringBuilders7AddYTagEPci kind:function(arm,size=0x34) addr:0x020420e8
@@ -7429,7 +7429,7 @@ data_02107518 kind:bss addr:0x02107518
 data_02107534 kind:bss addr:0x02107534
 data_0210771c kind:bss addr:0x0210771c
 data_02107728 kind:bss addr:0x02107728
-data_0210773c kind:bss addr:0x0210773c
+_ZN11RenderGlyph13s_paletteBaseE kind:bss addr:0x0210773c
 data_02107740 kind:bss addr:0x02107740
 data_0210774c kind:bss addr:0x0210774c
 data_02107780 kind:bss addr:0x02107780

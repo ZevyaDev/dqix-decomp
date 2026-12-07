@@ -31,7 +31,6 @@ union StagingSpace
     GlyphPixelBuffer glyphPixelData[32];
 };
 
-extern unsigned int data_021077fc; // palette VRAM offset for glyphs
 struct Struct_02107800
 {
     StagingSpace* stagingSpace;
@@ -146,142 +145,6 @@ extern "C"
     
     // populate noun from item ID?
     void func_020dcf7c(short, Noun*);
-}
-
-void WriteTexCoords(fix32_t x, fix32_t y); // can be made static
-
-void RenderGlyph::Reset()
-{
-    textureData = NULL;
-    textureVRAMOffset = 0;
-    bitAllocationIndex = -1;
-    drawX = 0;
-    drawY = 0;
-    drawZ = 0;
-    baseGlyph = NULL;
-    vramUploadPending = false;
-    hasShadow = false;
-    hasOutline = false;
-    fontIndex = 0;
-    indexInFontFile = 0;
-}
-
-void RenderGlyph::Destroy()
-{
-    if (ALWAYS_FALSE() || ALWAYS_FALSE()) // prevents inlining
-        Reset();
-    Reset();
-}
-
-const char* RenderGlyph::GetGlyphTag() const
-{
-    if (baseGlyph != NULL)
-        return baseGlyph->tag;
-    return NULL;
-}
-
-void RenderGlyph::Populate(unsigned char fontFileIndex, const VarWidthGlyph *glyph,
-    const void *pixels, int bitAllocIndex, int textureVRAMOff, unsigned char fontIdx)
-{
-    if (pixels == NULL)
-        return;
-    Reset();
-    indexInFontFile = fontFileIndex;
-    baseGlyph = glyph;
-    bitAllocationIndex = bitAllocIndex;
-    textureData = pixels;
-    textureVRAMOffset = textureVRAMOff;
-    vramUploadPending = true;
-    hasShadow = false;
-    hasOutline = false;
-    fontIndex = fontIdx;
-}
-
-void RenderGlyph::UploadToVRAM()
-{
-    if (bitAllocationIndex < 0)
-        return;
-    if (vramUploadPending && textureData != NULL)
-    {
-        StageMemoryToVRAM(VRAMSubregion_TextureImage, textureData, textureVRAMOffset, 0x80, true, true);
-        vramUploadPending = false;
-    }
-}
-
-void RenderGlyph::Draw3D(int color, void *unknown, int alpha)
-{
-    if (bitAllocationIndex < 0 || vramUploadPending || alpha == 0)
-        return;
-
-    GXFIFO_MATRIX_PUSH = 0;
-
-    fix32_t fixPointZ = (drawZ + 1024) << 12;
-    fix32_t fixPointX = drawX << 12;
-    fix32_t fixPointY = drawY << 12;
-    float zero = 0.0f;
-    
-    GXFifoWriteTranslate(fixPointX, fixPointY, fixPointZ);
-    GXFifoWriteScale(MAKEFIX32(1), MAKEFIX32(1), MAKEFIX32(1));
-
-    GXFIFO_MATRIX_PUSH = 0;
-    GXFifoWriteTranslate(MAKEFIX32(0), MAKEFIX32(16), MAKEFIX32(0));
-    GXFifoWriteScale(MAKEFIX32(1), MAKEFIX32(-1), MAKEFIX32(1));
-
-    GXFIFO_MATRIX_PUSH = 0;
-
-    GXFIFO_DIFFUSE_AMBIENT = 0x7fffffff;
-    GXFIFO_SPECULAR_EMISSION = 0x4210;
-    GXFIFO_TEXIMAGE_PARAMS = (textureVRAMOffset >> 3) | 0x6c900000;
-    GXFIFO_PALETTE_BASE = data_021077fc >> 4;
-    GXFIFO_POLYGON_ATTRIBUTES = (alpha << 16) | 0x3e0000c0;
-
-    GXFifoWriteScaleFloat(16.0f, 16.0f, 1.0f);
-
-    GXFIFO_POLYGON_BEGIN = 1;
-    GXFIFO_VERTEX_COLOR = color;
-    
-    int topYTexcoord = 16;
-    topYTexcoord *= zero;
-    float topYVertexCoord = 1.0f - zero;
-
-    if (unknown != NULL)
-    {
-        int yAdjust = *(int*)((intptr_t)unknown + 4);
-        if (drawY < yAdjust)
-            topYTexcoord += yAdjust - drawY;
-        if (topYTexcoord > 16)
-            topYTexcoord = 16;
-        topYVertexCoord = (16.0f - (float)topYTexcoord) / 16.0f;
-    }
-    // top left
-    WriteTexCoords(0, topYTexcoord << 12);
-    GXFifoWriteVertex16Float(0, topYVertexCoord, 0);
-
-    // top right
-    WriteTexCoords(16 << 12, topYTexcoord << 12);
-    GXFifoWriteVertex16(MAKEFIX32(1), topYVertexCoord * 4096.0f, MAKEFIX32(0));
-
-    // bottom right
-    WriteTexCoords(16 << 12, 16 << 12);
-    GXFifoWriteVertex16(MAKEFIX32(1), MAKEFIX32(0), MAKEFIX32(0));
-
-    // bottom left
-    WriteTexCoords(0, 16 << 12);
-    GXFifoWriteVertex16Float(0, 0, 0);
-
-    GXFIFO_POLYGON_END = 0;
-    GXFIFO_MATRIX_POP = 1;
-    GXFIFO_MATRIX_POP = 1;
-    GXFIFO_MATRIX_POP = 1;
-}
-
-void WriteTexCoords(fix32_t x, fix32_t y)
-{
-    // TEXCOORD expects x and y as fixed points with 4 places after the point instead of 12
-    short xFixed4 = x >> 8;
-    short yFixed4 = y >> 8;
-
-    GXFIFO_VERTEX_TEXCOORD = (unsigned short)xFixed4 | ((unsigned short)yFixed4 << 16);
 }
 
 namespace StringBuilders
@@ -1181,8 +1044,8 @@ void TextManager::Close()
 void TextManager::InitializeRenderGlyphs()
 {
     if (textureArena_1e28_ != NULL)
-        data_021077fc = textureArena_1e28_->GetPaletteVRAMOffset();
-    StageMemoryToVRAM(VRAMSubregion_TexturePalette, data_020e7af8, data_021077fc, 0x20, true, true);
+        RenderGlyph::s_paletteBase = textureArena_1e28_->GetPaletteVRAMOffset();
+    StageMemoryToVRAM(VRAMSubregion_TexturePalette, data_020e7af8, RenderGlyph::s_paletteBase, 0x20, true, true);
     for (int i = 0; i < 0x80; i++)
     {
         glyphs_[i].Destroy();

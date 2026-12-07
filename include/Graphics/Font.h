@@ -120,4 +120,6 @@ struct RenderGlyph
         drawY = y;
         drawZ = z;
     }
+
+    static unsigned int s_paletteBase;
 };

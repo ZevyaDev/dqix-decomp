@@ -997,9 +997,3 @@ void Blit1BitBitmapTo4BitPixelBuffer(short x, short y, unsigned char color,
     const void* argsrc, short srcWidth, short srcHeight,
     void* argdst, short dstWidth, short dstHeight);
 #endif
-
-#if defined(usa)
-extern unsigned int data_021077fc;
-#elif defined(jpn)
-extern unsigned int data_0210773c;
-#endif

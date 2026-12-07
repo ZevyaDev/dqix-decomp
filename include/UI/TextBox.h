@@ -6,17 +6,16 @@
 // sizeof == 0x1c
 struct TextBox
 {
-    short x;
-    short y;
-    short width;
-    short height;
-    // enum: 0 = destroyed, 1 = ready to create, 2 = exists, 3 = fading out?
-    int status;
-    int unknown_c;
-    fix32_t scaleX;
-    fix32_t scaleY;
-    unsigned short color;
-    char pad_1a[2];
+    /* 0x00 */ short x;
+    /* 0x02 */ short y;
+    /* 0x04 */ short width;
+    /* 0x06 */ short height;
+               // enum: 0 = destroyed, 1 = ready to create, 2 = exists, 3 = fading out?
+    /* 0x08 */ int status;
+    /* 0x0c */ int unknown_c;
+    /* 0x10 */ fix32_t scaleX;
+    /* 0x14 */ fix32_t scaleY;
+    /* 0x18 */ unsigned short color;
 
     void Reset();
 };

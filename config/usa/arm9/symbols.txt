@@ -1592,7 +1592,7 @@ _ZNK11RenderGlyph11GetGlyphTagEv kind:function(arm,size=0x14) addr:0x020416cc
 _ZN11RenderGlyph8PopulateEhPK13VarWidthGlyphPKviih kind:function(arm,size=0x74) addr:0x020416e0
 _ZN11RenderGlyph12UploadToVRAMEv kind:function(arm,size=0x5c) addr:0x02041754
 _ZN11RenderGlyph6Draw3DEiPvi kind:function(arm,size=0x244) addr:0x020417b0
-_Z14WriteTexCoordsii kind:function(arm,size=0x34) addr:0x020419f4
+_Z14WriteTexCoordsii kind:function(arm,size=0x34) addr:0x020419f4 local
 _ZN14StringBuilders7AddXTagEPci kind:function(arm,size=0x34) addr:0x02041a28
 _ZN14StringBuilders7AddYTagEPci kind:function(arm,size=0x34) addr:0x02041a5c
 _ZN14StringBuilders8AddXYTagEPcii kind:function(arm,size=0x3c) addr:0x02041a90
@@ -7581,7 +7581,7 @@ data_021075d8 kind:bss addr:0x021075d8
 data_021075f4 kind:bss addr:0x021075f4
 data_021077dc kind:bss addr:0x021077dc
 data_021077e8 kind:bss addr:0x021077e8
-data_021077fc kind:bss addr:0x021077fc
+_ZN11RenderGlyph13s_paletteBaseE kind:bss addr:0x021077fc
 data_02107800 kind:bss addr:0x02107800
 data_02107820 kind:bss addr:0x02107820
 data_0210782c kind:bss addr:0x0210782c

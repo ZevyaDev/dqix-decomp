@@ -1470,7 +1470,7 @@ void TextManager::InternalDraw(bool use2D)
     // size 256x128, texture format 3 (4bpp), color 0 transparent, 
     // transformation mode = texcoord source
     GXFIFO_TEXIMAGE_PARAMS = 0x6e500000 | ((imageVRAMOffset + 0x700) >> 3);
-    GXFIFO_PALETTE_BASE = data_0210773c >> 4;
+    GXFIFO_PALETTE_BASE = RenderGlyph::s_paletteBase >> 4;
     // render both front/back, alpha = 31, id = 0x3e = 62
     GXFIFO_POLYGON_ATTRIBUTES = 0x3e1f00c0;
 
