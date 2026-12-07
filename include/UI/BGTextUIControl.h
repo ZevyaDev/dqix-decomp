@@ -122,7 +122,7 @@ public:
 
 #if defined(usa)
     void LoadMenuPage(const char* markup, bool expandToFit, unsigned char fontIndex);
-    void BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y,
+    void BlitGlyph(const VarWidthGlyph* glyph, short x, short y,
         unsigned char color, unsigned char font);
 #elif defined(jpn)
     void LoadMenuPage(const char* markup, bool expandToFit);

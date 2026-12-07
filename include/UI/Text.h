@@ -14,66 +14,6 @@
 #include "OBJTextUI.h"
 #include <asmhacks.h>
 
-
-// sizeof == 0x1c.
-struct RenderGlyph
-{
-    const void* textureData;
-    unsigned int textureVRAMOffset;
-    int bitAllocationIndex;
-    int drawX;
-    int drawY;
-#if defined(usa)
-    short drawZ;
-#elif defined(jpn)
-    int drawZ;
-#endif
-
-#ifdef jpn
-    union {
-        char characterBytes[2];
-        unsigned short characterWord;
-    };
-    unsigned char fontSize;
-#endif
-
-    unsigned char vramUploadPending : 1;
-    unsigned char hasShadow : 1;
-    unsigned char hasOutline : 1;
-
-#if defined(usa)
-    unsigned char fontIndex : 1;
-    unsigned char indexInFontFile;
-    const FontIndexFile::Glyph* indexGlyph;
-#endif
-
-    void Reset();
-    void Reset2();
-
-    const char* GetGlyphTag() const;
-
-#if defined(usa)
-    void Populate(unsigned char glyphIndexInFile, const FontIndexFile::Glyph* glyph, 
-        const void* pixels, int bitAllocIndex, int textureVRAMOff, unsigned char fontIndex);
-#elif defined(jpn)
-    void Populate(const char* text, const void* pixels, int bitAllocIndex,
-        int textureVRAMOff, unsigned char fontSize);
-#endif
-
-    void UploadToVRAM();
-
-    // uses 3D system
-    void Draw(int color, void* unknown, int alpha);
-
-    inline void SetPosition(int x, int y, short z)
-    {
-        if (ALWAYS_FALSE()) return; // forces emission
-        drawX = x;
-        drawY = y;
-        drawZ = z;
-    }
-};
-
 // 16-bit value to put in a string representing a special functionality
 enum ControlWord
 {
@@ -152,19 +92,6 @@ enum ControlWord
     ControlWord_JPBase = 0xffe0,
 };
 
-// Used in font_lv5.gp2, in international version only contains f8.mes and
-// this is the format of that file
-struct JPNFont
-{
-    uint16_t stride;
-    unsigned char glyphWidth;
-    unsigned char glyphHeight;
-    char unk_4[2];
-    int16_t numEntries;
-    unsigned char* sjisKeys;
-    unsigned char* pixelData;
-};
-
 namespace StringBuilders
 {
     int AddXTag(char* buffer, int x);
@@ -173,10 +100,10 @@ namespace StringBuilders
     int AddWidthTag(char* buffer, int w);
     int AddHeightTag(char* buffer, int h);
     int AddWidthHeightTag(char* buffer, int w, int h);
-    // missing function? that uses <ENC=%d>
+    int Unused_AddEncTag(char* buffer, int enc);
     int AddIndexedTag(char* buffer, int index, const char* value);
     int AddSolidRectTag(char* buffer, int col, int x, int y, int width, int height);
-    // missing function? using <SOLID=%d,%d>
+    int Unused_AddSolidTag(char* buffer, int a, int b);
     int AddFrameTag(char* buffer, int col, int x, int y, int width, int height);
     int AddWireTag(char* buffer, int col, int x, int y, int width, int height);
     int AddLineTag(char* buffer, int y);
@@ -185,9 +112,11 @@ namespace StringBuilders
     int AddSizeTag(char* buffer, int size);
     int AddReducedPaletteTag(char* buffer, int reducedEnum);
     int AddPaletteTag(char* buffer, int palette);
+    int Unused_AddSLTTag(char* buffer, int value);
     int AddCursorTag(char* buffer, int cursorPos);
     int AddUATag(char* buffer, int arg1, int arg2, int arg3);
-    // missing AddUBTag, AddDATag?
+    int Unused_AddUBTag(char* buffer, int arg1, int arg2, int arg3);
+    int Unused_AddDATag(char* buffer, int arg1, int arg2, int arg3);
     int AddDBTag(char* buffer, int arg1, int arg2, int arg3);
     int AddTenTag(char* buffer, int x, int y);
     int AddTitleTag(char* buffer, const char* text, int index);
@@ -250,44 +179,37 @@ unsigned char GetFontIDBySize(int size);
 const unsigned char* GetWindataTile(int tile);
 // usa: func_020421c4
 void InitializeText(SafeAllocator* alloc);
-// usa: func_020424ac
+
+#ifdef usa
+
 // returns a pointer to the '>' closing all open tags. (i.e. add 1 to go past
 // the tag entirely)
 char* GetTextTagEnd(char*);
 inline const char* GetTextTagEnd(const char* x) { return GetTextTagEnd(const_cast<char*>(x)); }
-// usa: func_020424e4
 int GetNextFontGlyphIndex(const char* tag, int fontType);
-// usa: func_0204254c
 // fontType = 0: s7 (small font), 1: me (regular font, size 12)
-FontIndexFile::Glyph* GetNextFontGlyph(const char* tag, int fontType);
-// usa: func_020425b4
-FontIndexFile::Glyph* GetFontGlyphByIndex(int glyph, int fontType);
-// usa: func_020425e4
+VarWidthGlyph* GetNextFontGlyph(const char* tag, int fontType);
+VarWidthGlyph* GetFontGlyphByIndex(int glyph, int fontType);
 int GetFontGlyphKerning(int leftGlyph, int rightGlyph, int fontType);
-// usa: func_02042638
-FontDataFile* GetFontDataFile(int fontType);
-// usa: func_02042648
+VarWidthFontDataFile* GetFontDataFile(int fontType);
 int GetFontSpaceSize(int fontType);
-// usa: func_02042658
 int MeasureNumberTextWidth(int fontType, int num);
-// usa: func_020426a4
 int MeasureNumberTextWidthGivenSize(int fontSize, int num);
+
 // Converts a normal string with glyph tags into the DQ9 encoding (e.g.
 // with A = 0x12, <66> = 0x50)
 int EncodeDQ9Text(char* decoded, unsigned char* output, int fontType);
 // Converts from the DQ9 encoding (where e.g. A = 0x12) to the glyphs for
 // that font type.
 void DecodeDQ9Text(const unsigned char* encoded, char* output, int fontType);
-// usa: func_02042804
-// loads a font fron the data in data/pack_lv5/fi_%s.bin and
-// data/pack_lv5/fd_%s.bin
-void LoadCustomFont(SafeAllocator* alloc, const char* name, FontIndexFile** ppIndex, FontDataFile** ppData);
-// usa: func_02042944
 // loads both the s7 and me font from data/pack_lv5
 void LoadCustomFonts(SafeAllocator* alloc);
+
+#endif
+
 // usa: func_020429d4
 void* GetFontStagingSpace();
-JPNFont* GetJPNFont(int size);
+MonospaceFont* GetJPNFont(int size);
 #if defined(jpn)
 int GetJPNFontGlyphIndex(int fontSize, const char* text);
 
@@ -718,9 +640,9 @@ public:
     
 #if defined(usa)
     // usa: func_020459b8
-    int LoadNewGlyph(unsigned char glyphIndex, const FontIndexFile::Glyph* glyph, unsigned char fontIndex);
+    int LoadNewGlyph(unsigned char glyphIndex, const VarWidthGlyph* glyph, unsigned char fontIndex);
     // usa: func_02045c00
-    int GetGlyphIndex(const FontIndexFile::Glyph* glyph);
+    int GetGlyphIndex(const VarWidthGlyph* glyph);
 #elif defined(jpn)
     int LoadNewGlyph(const char* text, int jpnGlyphIndex, unsigned char fontSize);
     int GetGlyphIndex(const char* text, int fontSize);
@@ -1068,7 +990,7 @@ void CapitalizeFirstGlyph(const char* input, char* output, int fontIndex);
 
 #if defined(usa)
 // these need to go somewhere else I think
-void BlitGlyphTo4BitPixelBuffer(int x, int y, const FontIndexFile::Glyph* glyph, unsigned char* dstBuffer,
+void BlitGlyphTo4BitPixelBuffer(int x, int y, const VarWidthGlyph* glyph, unsigned char* dstBuffer,
     int bufferW, int bufferH, unsigned char color, unsigned char fontIndex);
 #elif defined(jpn)
 void Blit1BitBitmapTo4BitPixelBuffer(short x, short y, unsigned char color,

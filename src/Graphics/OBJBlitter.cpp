@@ -56,7 +56,7 @@ int OBJBlitter::BlitText(short x, short y,
         int tagLength = 1;
         if (thisGlyphIndex != 0xff)
         {
-            FontIndexFile::Glyph* glyph = GetFontGlyphByIndex(thisGlyphIndex, fontIndex);
+            VarWidthGlyph* glyph = GetFontGlyphByIndex(thisGlyphIndex, fontIndex);
             BlitGlyph(glyph, drawX, y, colorIndex, fontIndex);
             glyphWidth = glyph->width + 1;
             tagLength = glyph->tagLength;
@@ -91,10 +91,10 @@ void OBJBlitter::BlitText(short x, short y,
 #endif
 
 #if defined(usa)
-void OBJBlitter::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y,
+void OBJBlitter::BlitGlyph(const VarWidthGlyph* glyph, short x, short y,
     unsigned char colorIndex, unsigned char fontIndex)
 {
-    FontDataFile* dataFile = GetFontDataFile(fontIndex);
+    VarWidthFontDataFile* dataFile = GetFontDataFile(fontIndex);
     short dataOffset = glyph->dataOffset;
     unsigned char colorMaskHigh = colorIndex << 4;
     unsigned char colorMaskLow = colorIndex & 15;
@@ -108,7 +108,7 @@ void OBJBlitter::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y,
     {
         short targetY = y + srcY;
         char bitShift = initialBitShift;
-        unsigned char* sourceBits = dataFile->ptr_c + srcScanlineStride * srcY + (dataOffset >> 3);
+        unsigned char* sourceBits = dataFile->pixelData + srcScanlineStride * srcY + (dataOffset >> 3);
         for (int srcX = 0; srcX < glyph->width; srcX++)
         {
             if (*sourceBits & (1 << bitShift))
@@ -157,7 +157,7 @@ void OBJBlitter::BlitGlyph(const void* argGlyphBytes, short x, short y,
     if (glyphBytes == NULL)
         return;
 
-    JPNFont* font = GetJPNFont(fontSize);
+    MonospaceFont* font = GetJPNFont(fontSize);
     if (font == NULL)
         return;
         
@@ -225,7 +225,7 @@ void OBJBlitter::BlitTile(const void *pixels, short left, short top, unsigned ch
     unsigned char tileWidth = 8;
     unsigned char tileHeight = 8;
 #elif defined(jpn)
-    JPNFont* font = GetJPNFont(fontSize);
+    MonospaceFont* font = GetJPNFont(fontSize);
     if (font == NULL)
         return;
     unsigned char tileWidth = font->glyphWidth;

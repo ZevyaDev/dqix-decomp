@@ -41,21 +41,17 @@ struct Struct_02107740
     char* secondaryScratchBuffer;
     char unknownSoundData[4];
     unsigned short* glyphIndexBuffer;
-    JPNFont* f6MesFile;
+    MonospaceFont* f6MesFile;
     unsigned short* fullMessageBuffer;
     void* buffer_24;
-    JPNFont* f8MesFile;
-    JPNFont* f10MesFile;
-    JPNFont* f12MesFile;
+    MonospaceFont* f8MesFile;
+    MonospaceFont* f10MesFile;
+    MonospaceFont* f12MesFile;
     unsigned int* furiganaWidthTable;
     StagingSpace* stagingSpace;
     unsigned short* currentPageMessageBuffer;
     TextManager* manager;
     char* primaryScratchBuffer;
-
-    // unplaced so far
-    FontIndexFile* pFontIndexFiles[2];
-    FontDataFile* pFontDataFiles[2];
 } extern data_02107740;
 extern SafeAllocator data_02107780;
 
@@ -174,7 +170,7 @@ extern "C"
     void func_020952e4(void*);
     void func_0209564c(void*, SafeAllocator*);
     void func_020956bc(void*);
-    JPNFont* func_02095b40(void*, int);
+    MonospaceFont* func_02095b40(void*, int);
 
     void func_020bdb44(void*);
 
@@ -202,7 +198,7 @@ void RenderGlyph::Reset()
     hasOutline = false;
 }
 
-void RenderGlyph::Reset2()
+void RenderGlyph::Destroy()
 {
     textureData = NULL;
     textureVRAMOffset = 0;
@@ -245,7 +241,7 @@ void RenderGlyph::UploadToVRAM()
     }
 }
 
-void RenderGlyph::Draw(int color, void *unknown, int alpha)
+void RenderGlyph::Draw3D(int color, void *unknown, int alpha)
 {
     if (bitAllocationIndex < 0 || vramUploadPending || alpha == 0)
         return;
@@ -437,7 +433,11 @@ int AddWidthHeightTag(char* buffer, int w, int h)
     return writePos + sprintf(writePos, data_020efea7, w, h) - buffer;
 }
 
-// missing function? that uses <ENC=%d>
+int Unused_AddEncTag(char* buffer, int enc)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, data_020efeb2, enc) - buffer;
+}
 
 int AddIndexedTag(char* buffer, int index, const char* value)
 {
@@ -451,7 +451,11 @@ int AddSolidRectTag(char* buffer, int col, int x, int y, int width, int height)
     return writePos + sprintf(writePos, data_020efec8, col, x, y, width, height) - buffer;
 }
 
-// missing function? using <SOLID=%d,%d>
+int Unused_AddSolidTag(char* buffer, int a, int b)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, data_020efede, a, b) - buffer;
+}
 
 // Couldn't find a call site in game, but there's a bunch in overlay 2
 int AddFrameTag(char* buffer, int col, int x, int y, int width, int height)
@@ -520,7 +524,11 @@ int AddPaletteTag(char* buffer, int palette)
     return writePos + sprintf(writePos, data_020eff73, palette) - buffer;
 }
 
-// missing <SLT=%d> function?
+int Unused_AddSLTTag(char* buffer, int value)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, data_020eff7d, value) - buffer;
+}
 
 int AddCursorTag(char* buffer, int cursorPos)
 {
@@ -536,7 +544,17 @@ int AddUATag(char* buffer, int arg1, int arg2, int arg3)
     return writePos + sprintf(writePos, data_020eff92, arg1, arg2, arg3) - buffer;
 }
 
-// unused functions? <UB=%d,%d,%d>, <DA=%d,%d,%d>
+int Unused_AddUBTag(char* buffer, int arg1, int arg2, int arg3)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, data_020effa0, arg1, arg2, arg3) - buffer;
+}
+
+int Unused_AddDATag(char* buffer, int arg1, int arg2, int arg3)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, data_020effae, arg1, arg2, arg3) - buffer;
+}
 
 // same call site as UA (bank)
 int AddDBTag(char* buffer, int arg1, int arg2, int arg3)
@@ -692,32 +710,32 @@ inline void RunFuriganaScript(unsigned int* table, void* file, unsigned int file
 
 static inline void SetF6MesFile(void* to)
 {
-    data_02107740.f6MesFile = (JPNFont*)to;
+    data_02107740.f6MesFile = (MonospaceFont*)to;
 }
 
 static inline void SetF8MesFile(void* to)
 {
     if (to != NULL)
-        data_02107740.f8MesFile = (JPNFont*)to;
+        data_02107740.f8MesFile = (MonospaceFont*)to;
 }
 
 static inline void SetF10MesFile(void* to)
 {
     if (to != NULL)
-        data_02107740.f10MesFile = (JPNFont*)to;
+        data_02107740.f10MesFile = (MonospaceFont*)to;
 }
 
 static inline void SetF12MesFile(void* to)
 {
     if (to != NULL)
-        data_02107740.f12MesFile = (JPNFont*)to;
+        data_02107740.f12MesFile = (MonospaceFont*)to;
 }
 
 static inline void FixJPNFontPointers(void* fileData)
 {
     if (fileData == NULL)
         return;
-    JPNFont* font = (JPNFont*)fileData;
+    MonospaceFont* font = (MonospaceFont*)fileData;
     font->sjisKeys = (unsigned char*)((intptr_t)font + (intptr_t)font->sjisKeys);
     font->pixelData = (unsigned char*)((intptr_t)font + (intptr_t)font->pixelData);
 }
@@ -831,9 +849,9 @@ void InitializeTextSystem(SafeAllocator* alloc)
     data_02107740.manager->scratchBuffer_64_ = data_02107740.secondaryScratchBuffer;
 }
 
-JPNFont* GetJPNFont(int size)
+MonospaceFont* GetJPNFont(int size)
 {
-    JPNFont* font = NULL;
+    MonospaceFont* font = NULL;
     switch (size)
     {
     case 6:
@@ -916,7 +934,7 @@ void ConvertAsciiToShiftJIS(unsigned char* output, const char* input)
     output[1] = ((const unsigned char*)replacementSjis)[1];
 }
 
-int GetJPNFontGlyphIndex(const JPNFont* font, const char* text)
+int GetJPNFontGlyphIndex(const MonospaceFont* font, const char* text)
 {
     if (font == NULL)
         return -1;
@@ -941,7 +959,7 @@ int GetJPNFontGlyphIndex(int fontSize, const char* text)
 {
     if (text == NULL || text[0] == 0)
         return -1;
-    JPNFont* font = GetJPNFont(fontSize);
+    MonospaceFont* font = GetJPNFont(fontSize);
     int index = GetJPNFontGlyphIndex(font, text);
     if (index >= 0)
         return index;
@@ -950,7 +968,7 @@ int GetJPNFontGlyphIndex(int fontSize, const char* text)
     return GetJPNFontGlyphIndex(font, text) | 0x40000000;
 }
 
-const void* GetJPNCharacterBitmap(JPNFont* font, const char* text)
+const void* GetJPNCharacterBitmap(MonospaceFont* font, const char* text)
 {
     if (font == NULL)
         return NULL;
@@ -974,7 +992,7 @@ const void* GetJPNCharacterBitmap(int size, const char* sjis)
     if (sjis == NULL)
         return NULL;
 
-    JPNFont* font = GetJPNFont(size);
+    MonospaceFont* font = GetJPNFont(size);
     const void* bitmap = GetJPNCharacterBitmap(font, sjis);
     if (bitmap != NULL)
         return bitmap;
@@ -988,7 +1006,7 @@ const void* GetJPNCharacterBitmap(int size, int index)
 {
     if (index < 0)
         return NULL;
-    JPNFont* font;
+    MonospaceFont* font;
     if (index & 0x40000000)
     {
         font = func_02095b40(func_020952d4(), size);
@@ -1218,7 +1236,7 @@ void TextManager::DestroyRenderGlyphs()
     numGlyphsInUse_9b4_ = 14;
     for (int i = 14; i < 0x80; i++)
     {
-        glyphs_[i].Reset2();
+        glyphs_[i].Destroy();
         glyphRefcounts_17b8_[i] = 0;
     }
     unknown_1868_ = 0;
@@ -1277,7 +1295,7 @@ void TextManager::Close()
     numGlyphsInUse_9b4_ = 14;
     for (int i = 14; i < 0x80; i++)
     {
-        glyphs_[i].Reset2();
+        glyphs_[i].Destroy();
         glyphRefcounts_17b8_[i] = 0;
     }
     ResetTextBGLayers();
@@ -1297,7 +1315,7 @@ void TextManager::InitializeRenderGlyphs()
     StageMemoryToVRAM(VRAMSubregion_TexturePalette, data_020e846c, data_0210773c, 0x20, true, true);
     for (int i = 0; i < 0x80; i++)
     {
-        glyphs_[i].Reset2();
+        glyphs_[i].Destroy();
         glyphRefcounts_17b8_[i] = 0;
     }
     if (textureArena_1e28_ != NULL)
@@ -2511,7 +2529,7 @@ void TextManager::ShowMessage(const char *msg, int graphicsMode, int width)
         numGlyphsInUse_9b4_ = 14;
         for (int i = 14; i < 0x80; i++)
         {
-            glyphs_[i].Reset2();
+            glyphs_[i].Destroy();
             glyphRefcounts_17b8_[i] = 0;
         }
         skipTag_19bb_ = 1;
@@ -2739,7 +2757,7 @@ static inline bool IsIconCharacter(const char* text)
 
 int TextManager::LoadNewGlyph(const char* text, int jpnGlyphIndex, unsigned char fontSize)
 {
-    JPNFont* jpnFont = GetJPNFont(fontSize);
+    MonospaceFont* jpnFont = GetJPNFont(fontSize);
     if (jpnFont == NULL)
         return 0;
 
@@ -2871,7 +2889,7 @@ void TextManager::ReleaseAllGlyphs()
     numGlyphsInUse_9b4_ = 14;
     for (int i = 14; i < 0x80; i++)
     {
-        glyphs_[i].Reset2();
+        glyphs_[i].Destroy();
         glyphRefcounts_17b8_[i] = 0;
     }
     if (textureArena_1e28_ != NULL)
@@ -3051,7 +3069,7 @@ void TextManager::DrawPreprocessedText(const unsigned short* words, int x, int y
             RenderGlyph2D(mainUIElement_34_, glyph, currentX, currentY, paletteIndex);
         }
         else
-            glyph->Draw(color, NULL, 31);
+            glyph->Draw3D(color, NULL, 31);
 
         currentX += spacingX;
     }
@@ -3162,7 +3180,7 @@ void TextManager::ReleaseText16Bit(int fontSize, unsigned short* wordList, int l
         glyphRefcounts_17b8_[word]--;
         if (glyphRefcounts_17b8_[word] == 0)
         {
-            rglyph->Reset2();
+            rglyph->Destroy();
             numGlyphsInUse_9b4_--;
             numGlyphsInUse_9b4_ &= 0x7f;
         }

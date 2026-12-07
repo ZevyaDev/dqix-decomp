@@ -286,7 +286,7 @@ void RenderGlyph2DToBuffer(void* buffer, short bufWidth, short bufHeight,
     const void* sourceBitmap = GetJPNCharacterBitmap(glyph->fontSize, str);
     if (sourceBitmap == NULL)
         return;
-    JPNFont* font = GetJPNFont(glyph->fontSize);
+    MonospaceFont* font = GetJPNFont(glyph->fontSize);
     if (font == NULL)
         return;
     unsigned char sourceWidth = font->glyphWidth;
@@ -1106,7 +1106,7 @@ int TextManager::DrawFurigana(int x, int y, const unsigned short* mainText,
             glyph->drawX = drawX;
             glyph->drawY = drawY;
             glyph->drawZ = 0;
-            glyph->Draw(color, NULL, alpha);
+            glyph->Draw3D(color, NULL, alpha);
         }
 
         char glyphString[3] = {0};
@@ -1194,7 +1194,7 @@ void TextManager::DrawSpeakerName(bool use2D)
             else
             {
                 glyph->SetPosition(x, y, 0);
-                glyph->Draw(color_187c_, 0, 31);
+                glyph->Draw3D(color_187c_, 0, 31);
             }
             x += 10;
         }
@@ -1440,7 +1440,7 @@ void TextManager::InternalDraw(bool use2D)
             rglyph->drawX = drawX;
             rglyph->drawY = offsetY;
             rglyph->drawZ = 0;
-            rglyph->Draw(color_187c_, pViewport, alphaDst);
+            rglyph->Draw3D(color_187c_, pViewport, alphaDst);
         }
 
         offsetX += mojiArg1_1860_;
@@ -3541,7 +3541,7 @@ void TextManager::ReleaseGlyphByIndex(unsigned char fontSize, unsigned short ch)
     glyphRefcounts_17b8_[ch] = newRefcount;
     if ((newRefcount & 0xff) == 0)
     {
-        glyph->Reset2();
+        glyph->Destroy();
         numGlyphsInUse_9b4_ = (numGlyphsInUse_9b4_ - 1) & 0x7f;
     }
 }

@@ -741,7 +741,7 @@ void BGTextUIControl::PrepareMenu(const char* markup, short border, unsigned cha
         if (nextGlyph >= 0)
         {
             thisGlyphIndex = nextGlyph;
-            FontIndexFile::Glyph* glyph = GetFontGlyphByIndex(nextGlyph, font);
+            VarWidthGlyph* glyph = GetFontGlyphByIndex(nextGlyph, font);
             currentX += GetFontGlyphKerning(lastGlyphIndex, thisGlyphIndex, font);
             BlitGlyph(glyph, currentX, currentY, colorLow, font);
             lastGlyphIndex = thisGlyphIndex;
@@ -1378,7 +1378,7 @@ void BGTextUIControl::PrepareMenu(const char* markup, short border)
 #endif
 
 #if defined(usa)
-void BGTextUIControl::BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y, unsigned char color, unsigned char font)
+void BGTextUIControl::BlitGlyph(const VarWidthGlyph* glyph, short x, short y, unsigned char color, unsigned char font)
 {
     if (glyph == NULL)
         return;
@@ -1402,7 +1402,7 @@ void BGTextUIControl::BlitGlyph(const void* glyph, short x, short y, int fontSiz
 {
     if (glyph == NULL)
         return;
-    JPNFont* font = GetJPNFont(fontSize);
+    MonospaceFont* font = GetJPNFont(fontSize);
     if (font == NULL)
         return;
     unsigned int halfWidth = font->glyphWidth >> 1;
@@ -1827,7 +1827,7 @@ short BGTextUIControl::PrepareText(const char *argtext, int unused, bool vCenter
         if (nextGlyph >= 0)
         {
             nextGlyphU8 = nextGlyph & 0xff;
-            FontIndexFile::Glyph* glyph = GetFontGlyphByIndex(nextGlyph, fontIndex);
+            VarWidthGlyph* glyph = GetFontGlyphByIndex(nextGlyph, fontIndex);
             int kerning = GetFontGlyphKerning(lastGlyph, nextGlyphU8, fontIndex);
             lastGlyph = nextGlyphU8;
             spacing = glyph->width + 1 + kerning;
@@ -2264,7 +2264,7 @@ void BGTextUIControl::RenderText(short x, short y, const char *argText, unsigned
         }
         
         unsigned char thisCharWidth = 1 + data_020e7bd8[fontIndex];
-        FontIndexFile::Glyph* glyph;
+        VarWidthGlyph* glyph;
         glyph = GetNextFontGlyph(text, fontIndex);
         
         if (glyph != NULL)
@@ -2927,7 +2927,7 @@ void BGTextUIControl::RefreshPageNumberGraphics(bool stage)
 
 #if defined(usa)
     int slashWidth = 0;
-    FontIndexFile::Glyph* slashGlyph = GetNextFontGlyph(data_020e7bda, 0);
+    VarWidthGlyph* slashGlyph = GetNextFontGlyph(data_020e7bda, 0);
     if (slashGlyph != NULL)
         slashWidth = slashGlyph->width;    
     

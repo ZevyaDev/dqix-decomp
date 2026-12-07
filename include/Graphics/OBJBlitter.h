@@ -41,7 +41,7 @@ public:
 #endif
 
 #if defined(usa)
-    void BlitGlyph(const FontIndexFile::Glyph* glyph, short x, short y,
+    void BlitGlyph(const VarWidthGlyph* glyph, short x, short y,
         unsigned char colorIndex, unsigned char fontIndex);
 #elif defined(jpn)
     // in jpn a glyph is just a 1bpp bitmap with arbitrary size
