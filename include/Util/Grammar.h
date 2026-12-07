@@ -52,8 +52,10 @@ public:
     void PopulateFromPartyMember(PartyMember* member);
     void PopulateFromEnemy(CombatEnemy* enemy, int unknown);
 
-    // func_020e4e38: PopulateFromAction() or PopulateFromAbility()
-    // fires when using a skill in or out of combat
+    // func_020e4e38, can't match this nicely just yet but I want to be
+    // able to delink this file properly.
+    // Fires when using a skill in or out of combat
+    void PopulateFromAction(const void* action);
 
     // flag bit 0: copy names (bytes are copied but not allocated)
     // flag bit 1: copy article info

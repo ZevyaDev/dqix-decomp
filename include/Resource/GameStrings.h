@@ -99,7 +99,7 @@ void ReserveGameStringMemory(void* data, unsigned int length);
 bool LoadGameStrings();
 
 const char* GetGameString(eGameString id);
-const char* GetArticleTemplate(int id);
+const char* GetArticleTemplate(short id);
 
 #else // jpn version, some 16-bit codes correspond to special characters instead of shift-jis
 

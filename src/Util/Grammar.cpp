@@ -1,6 +1,6 @@
+#ifdef usa
 #include "Util/Grammar.h"
 #include "GameState/GameState.h"
-
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 #include "Filesystem/BackgroundLoader.h"
@@ -9,14 +9,12 @@
 #include "Resource/GameResources.h"
 #include "Combat/Main/BattleList.h"
 #include "Util/Random.h"
+#include "Resource/GameStrings.h"
 
 extern "C"
 {
     int func_0200fb08(GameState*);
     int func_020d2ff0(const char*);
-
-    // get grammar unique string e.g. article
-    const char* func_020e51e4(short);
 }
 
 typedef char DeclensionRuleName[11];
@@ -41,28 +39,26 @@ extern char data_020f2dc8[];
 extern char data_020f2dcb[];
 extern char data_020f2dcf[]; // " "
 
+static inline CBool DoesArticleNeedSpacePrefix(const char* text)
+{
+    if (text != NULL)
+    {
+        int length = func_020d2ff0(text);
+        // returns 0 (false) only if we have a match i.e. ends in "<1>"
+        if (length > 3)
+            return memcmp(text + (length - 3), data_020f2dcb, 3);
+    }
+    // put a space by default
+    return true;
+}
+
 char* CombineArticleAndNoun(char* output, const char* article, const char* name, Noun* unused_noun)
 {
     if (article != NULL && *article != 0)
     {
         output += sprintf(output, data_020f2dc8, article);
-        int needsSpace = 1;
-        if (article != NULL)
-        {
-            int length = func_020d2ff0(article);
-            if (length <= 3)
-                goto definitely;
-            else
-            {
-                needsSpace = memcmp(article + (length - 3), data_020f2dcb, 3);
-                goto maybe;
-            }
-        }
-        definitely:
-            needsSpace = 1;
-        maybe:
 
-        if (needsSpace)
+        if (DoesArticleNeedSpacePrefix(article))
             output += sprintf(output, data_020f2dcf);
     }
 
@@ -86,7 +82,7 @@ char* CreateNounString_SingularIndefinite(char* output, Noun* noun)
 {
     if (noun->singularName_ != NULL)
     {
-        const char* article = func_020e51e4(noun->indefiniteSingularOffset_ + 100);
+        const char* article = GetArticleTemplate(noun->indefiniteSingularOffset_ + 100);
         output = CombineArticleAndNoun(output, article, noun->singularName_, NULL);
     }
     return output;
@@ -96,7 +92,7 @@ char* CreateNounString_SingularDefinite(char* output, Noun* noun)
 {
     if (noun->singularName_ != NULL)
     {
-        const char* article = func_020e51e4(noun->definiteSingularOffset_);
+        const char* article = GetArticleTemplate(noun->definiteSingularOffset_);
         output = CombineArticleAndNoun(output, article, noun->singularName_, NULL);
     }
     return output;
@@ -113,7 +109,7 @@ char* CreateNounString_PluralIndefinite(char* output, Noun* noun)
 {
     if (noun->pluralName_ != NULL)
     {
-        const char* article = func_020e51e4(noun->indefinitePluralOffset_ + 300);
+        const char* article = GetArticleTemplate(noun->indefinitePluralOffset_ + 300);
         output = CombineArticleAndNoun(output, article, noun->pluralName_, noun);
     }
     return output;
@@ -123,7 +119,7 @@ char* CreateNounString_PluralDefinite(char* output, Noun* noun)
 {
     if (noun->pluralName_ != NULL)
     {
-        const char* article = func_020e51e4(noun->definitePluralOffset_ + 200);
+        const char* article = GetArticleTemplate(noun->definitePluralOffset_ + 200);
         output = CombineArticleAndNoun(output, article, noun->pluralName_, noun);
     }
     return output;
@@ -333,6 +329,35 @@ void Noun::PopulateFromEnemy(CombatEnemy *enemy, int unknown)
     }
 }
 
+void Noun::PopulateFromAction(const void *action)
+{
+    Reset();
+    if (action == NULL)
+        return;
+
+    struct ActionInfo
+    {
+        char* singularName;
+        char unk_4[0x30];
+        char* pluralName;
+        unsigned int indefiniteSingularOffset : 6;
+        unsigned int indefinitePluralOffset : 6;
+        unsigned int definiteSingularOffset : 6;
+        unsigned int definitePluralOffset : 6;
+        unsigned int gender : 2;
+        unsigned int pluraleTantum : 1;
+        unsigned int isPerson : 1;
+        unsigned int startsWithVowel : 1;
+    };
+
+    const ActionInfo* actionInfo = (const ActionInfo*)action;
+    Populate(actionInfo->singularName, actionInfo->pluralName,
+        actionInfo->indefiniteSingularOffset, actionInfo->indefinitePluralOffset,
+        actionInfo->definiteSingularOffset, actionInfo->definitePluralOffset,
+        actionInfo->gender, actionInfo->pluraleTantum,
+        actionInfo->isPerson, actionInfo->startsWithVowel, false);
+}
+
 void Noun::CopyTo(Noun* output, int flags)
 {
     if (this == NULL || output == NULL)
@@ -359,3 +384,5 @@ void Noun::CopyTo(Noun* output, int flags)
     output->startsWithVowel_ = startsWithVowel_;
     output->bit_31 = bit_31;
 }
+
+#endif
