@@ -67,7 +67,7 @@ void OBJTextUI::BoundingRect::Set(short l, short t, short r, short b)
 
 unsigned char* OBJTextUI::CharBufferDesc::GetBase() const
 {
-    unsigned int addr = 0;
+    uintptr_t addr = 0;
     switch (layer)
     {
     case 0: break;
@@ -113,50 +113,50 @@ void OBJTextUI::CharBufferDesc::Reset()
     layer = 0;
 }
 
-void OBJTextUI::CharacterBuffers::SetBufferA(
+void OBJTextUI::CharacterBuffers::ConfigureMainCharBuffer(
     unsigned int offset, unsigned int length, unsigned char layer)
 {
-    bufferA.offset = offset;
-    bufferA.length = length;
-    bufferA.layer = layer;
+    mainCharData.offset = offset;
+    mainCharData.length = length;
+    mainCharData.layer = layer;
 }
 
-void OBJTextUI::CharacterBuffers::SetBufferB(
+void OBJTextUI::CharacterBuffers::ConfigureOldCharBuffer(
     unsigned int offset, unsigned int length, unsigned char layer)
 {
-    bufferB.offset = offset;
-    bufferB.length = length;
-    bufferB.layer = layer;
+    oldCharData.offset = offset;
+    oldCharData.length = length;
+    oldCharData.layer = layer;
 }
 
-void OBJTextUI::CharacterBuffers::LoadAToB()
+void OBJTextUI::CharacterBuffers::SaveOldCharData()
 {
-    unsigned char* srcBase = bufferA.GetBase();
+    unsigned char* srcBase = mainCharData.GetBase();
     if (srcBase != NULL)
     {
-        unsigned int srcOffset = bufferA.offset;
-        VRAMLoadProc loadProc = s_characterLoadProcs[bufferB.layer];
+        unsigned int srcOffset = mainCharData.offset;
+        VRAMLoadProc loadProc = s_characterLoadProcs[oldCharData.layer];
         if (loadProc != NULL)
         {
-            CleanInvalidateCacheRange(srcBase + srcOffset, bufferA.length);
-            loadProc(srcBase + srcOffset, bufferB.offset, bufferA.length);
-            CleanCacheRange(srcBase + srcOffset, bufferA.length);
+            CleanInvalidateCacheRange(srcBase + srcOffset, mainCharData.length);
+            loadProc(srcBase + srcOffset, oldCharData.offset, mainCharData.length);
+            CleanCacheRange(srcBase + srcOffset, mainCharData.length);
         }
     }
 }
 
-void OBJTextUI::CharacterBuffers::LoadBToA()
+void OBJTextUI::CharacterBuffers::RestoreOldCharData()
 {
-    unsigned char* srcBase = bufferB.GetBase();
+    unsigned char* srcBase = oldCharData.GetBase();
     if (srcBase != NULL)
     {
-        unsigned int srcOffset = bufferB.offset;
-        VRAMLoadProc loadProc = s_characterLoadProcs[bufferA.layer];
+        unsigned int srcOffset = oldCharData.offset;
+        VRAMLoadProc loadProc = s_characterLoadProcs[mainCharData.layer];
         if (loadProc != NULL)
         {
-            CleanInvalidateCacheRange(srcBase + srcOffset, bufferA.length);
-            loadProc(srcBase + srcOffset, bufferA.offset, bufferB.length);
-            CleanCacheRange(srcBase + srcOffset, bufferA.length);
+            CleanInvalidateCacheRange(srcBase + srcOffset, mainCharData.length);
+            loadProc(srcBase + srcOffset, mainCharData.offset, oldCharData.length);
+            CleanCacheRange(srcBase + srcOffset, mainCharData.length);
         }
     }
 }
@@ -165,7 +165,7 @@ struct SingleOBJShape {
     unsigned char width;
     unsigned char height;
     unsigned int shapeSizeFlags;
-} extern const data_020ee958[];
+};
 
 unsigned int SubdivideSpace(OBJTextUI::Region* regions, unsigned int capacity,
     unsigned int left, unsigned int top, unsigned int width, unsigned int height)
@@ -246,8 +246,8 @@ void OBJTextUI::OBJGraphics::Reset()
     blitRegions = NULL;
     blitter = NULL;
     regions = NULL;
-    charBuffers.bufferA.Reset();
-    charBuffers.bufferB.Reset();
+    charBuffers.mainCharData.Reset();
+    charBuffers.oldCharData.Reset();
     backgroundRegion.Reset();
     vramOffset = 0;
     charDataSize = 0;
@@ -311,9 +311,31 @@ void OBJTextUI::ReloadDefaultColors()
     LoadColorToPalette(11, 0);
 }
 
-void WriteOAMData(OAMEntryEXT* oam, int x, int y, int priority, int objMode,
+static inline void WriteOAMData(OAMEntryEXT* oam, int x, int y, int priority, int objMode,
     bool mosaic, int transformationMode, int shapeSizeParam, int colorDepthMode,
-    int tileNumber, int paletteNumber, int rotScaleParam);
+    int tileNumber, int paletteNumber, int rotScaleParam)
+{
+    if (transformationMode == 0x100 || transformationMode == 0x300) // rotation/scaling present
+    {
+        if (objMode == 3) // bitmap
+            oam->words01 = (y & 0xff) | (rotScaleParam << 25) | (objMode << 10) |
+                (mosaic << 12) | shapeSizeParam | ((x & 0x1ff) << 16) | transformationMode;
+        else
+            oam->words01 = (y & 0xff) | ((rotScaleParam << 25) | (colorDepthMode << 13)) |
+                (objMode << 10) | (mosaic << 12) | shapeSizeParam | ((x & 0x1ff) << 16) |
+                transformationMode;
+    }
+    else
+    {
+        if (objMode == 3) // bitmap
+            oam->words01 = (y & 0xff) | (objMode << 10) | (mosaic << 12) |
+                shapeSizeParam | ((x & 0x1ff) << 16) | transformationMode;
+        else
+            oam->words01 = (y & 0xff) | (colorDepthMode << 13) | (objMode << 10) |
+                (mosaic << 12) | shapeSizeParam | ((x & 0x1ff) << 16) | transformationMode;
+    }
+    oam->base.word2 = tileNumber | (priority << 10) | (paletteNumber << 12);
+}
 
 void OBJTextUI::SubmitToOAM()
 {
@@ -375,32 +397,6 @@ void OBJTextUI::SubmitToOAM()
     }
 }
 
-void WriteOAMData(OAMEntryEXT* oam, int x, int y, int priority, int objMode,
-    bool mosaic, int transformationMode, int shapeSizeParam, int colorDepthMode,
-    int tileNumber, int paletteNumber, int rotScaleParam)
-{
-    if (transformationMode == 0x100 || transformationMode == 0x300) // rotation/scaling present
-    {
-        if (objMode == 3) // bitmap
-            oam->words01 = (y & 0xff) | (rotScaleParam << 25) | (objMode << 10) |
-                (mosaic << 12) | shapeSizeParam | ((x & 0x1ff) << 16) | transformationMode;
-        else
-            oam->words01 = (y & 0xff) | ((rotScaleParam << 25) | (colorDepthMode << 13)) |
-                (objMode << 10) | (mosaic << 12) | shapeSizeParam | ((x & 0x1ff) << 16) |
-                transformationMode;
-    }
-    else
-    {
-        if (objMode == 3) // bitmap
-            oam->words01 = (y & 0xff) | (objMode << 10) | (mosaic << 12) |
-                shapeSizeParam | ((x & 0x1ff) << 16) | transformationMode;
-        else
-            oam->words01 = (y & 0xff) | (colorDepthMode << 13) | (objMode << 10) |
-                (mosaic << 12) | shapeSizeParam | ((x & 0x1ff) << 16) | transformationMode;
-    }
-    oam->base.word2 = tileNumber | (priority << 10) | (paletteNumber << 12);
-}
-
 void OBJTextUI::ConfigureClipWindow()
 {
     if (graphics_ == NULL)
@@ -409,7 +405,7 @@ void OBJTextUI::ConfigureClipWindow()
     if (graphics_->pendingClose)
     {
         clipWindow_.SetEnabled(false);
-        graphics_->charBuffers.LoadBToA();
+        graphics_->charBuffers.RestoreOldCharData();
         graphics_->pendingClose = false;
     }
     
@@ -491,7 +487,7 @@ unsigned int OBJTextUI::CreateInVRAM(unsigned int overrideObjVramSize)
     if (overrideObjVramSize != -1)
         objVramSize = overrideObjVramSize;
     graphics_->vramOffset = objVramSize - (graphics_->charDataSize + graphics_->GetPixelDataSize());
-    graphics_->charBuffers.LoadAToB();
+    graphics_->charBuffers.SaveOldCharData();
     return graphics_->vramOffset;
 }
 

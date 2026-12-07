@@ -39,14 +39,14 @@ public:
     // sizeof == 0x18
     struct CharacterBuffers
     {
-        /* 0x00 */ CharBufferDesc bufferA;
-        /* 0x0c */ CharBufferDesc bufferB;
+        /* 0x00 */ CharBufferDesc mainCharData;
+        /* 0x0c */ CharBufferDesc oldCharData;
 
-        void SetBufferA(unsigned int offset, unsigned int length, unsigned char layer);
-        void SetBufferB(unsigned int offset, unsigned int length, unsigned char layer);
+        void ConfigureMainCharBuffer(unsigned int offset, unsigned int length, unsigned char layer);
+        void ConfigureOldCharBuffer(unsigned int offset, unsigned int length, unsigned char layer);
 
-        void LoadAToB();
-        void LoadBToA();
+        void SaveOldCharData();
+        void RestoreOldCharData();
     };
 
     // sizeof == 0x40
