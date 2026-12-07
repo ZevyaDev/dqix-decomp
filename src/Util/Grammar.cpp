@@ -1,4 +1,5 @@
 #ifdef usa
+
 #include "Util/Grammar.h"
 #include "GameState/GameState.h"
 #include <globaldefs.h>
@@ -21,23 +22,18 @@ typedef char DeclensionRuleName[11];
 typedef char DeclensionRule[8]; // index into this by [2 * case + indefinite]
 typedef const char Article[6];
 typedef const char DeclensionAppendage[3]; 
-
-extern DeclensionAppendage data_020ee9d8[]; // "", "'", "en", "es", "s", "n", "r"
-extern char* (*data_020ee9f0[])(char*, Noun*);
-extern Article data_020eea08[];
-
-extern struct ArticleRule
+struct ArticleRule
 {
     char articleIndexByCase[4];
     const char* tag;
     char tagLength;
-} data_020eea50[];
+};
 
-extern DeclensionRule data_020eeab0[];
-extern DeclensionRuleName data_020f2d2c[];
-extern char data_020f2dc8[];
-extern char data_020f2dcb[];
-extern char data_020f2dcf[]; // " "
+union DeclensionRuleNameSet
+{
+    int dumbAlignmentHack;
+    DeclensionRuleName rules[14];
+};
 
 static inline CBool DoesArticleNeedSpacePrefix(const char* text)
 {
@@ -46,7 +42,7 @@ static inline CBool DoesArticleNeedSpacePrefix(const char* text)
         int length = func_020d2ff0(text);
         // returns 0 (false) only if we have a match i.e. ends in "<1>"
         if (length > 3)
-            return memcmp(text + (length - 3), data_020f2dcb, 3);
+            return memcmp(text + (length - 3), "<1>", 3);
     }
     // put a space by default
     return true;
@@ -56,10 +52,10 @@ char* CombineArticleAndNoun(char* output, const char* article, const char* name,
 {
     if (article != NULL && *article != 0)
     {
-        output += sprintf(output, data_020f2dc8, article);
+        output += sprintf(output, "%s", article);
 
         if (DoesArticleNeedSpacePrefix(article))
-            output += sprintf(output, data_020f2dcf);
+            output += sprintf(output, " ");
     }
 
     output += sprintf(output, name);
@@ -70,6 +66,8 @@ void Noun::Reset()
 {
     memset(this, 0, sizeof(Noun));
 }
+
+typedef char* (*NounStringCreationProc)(char*, Noun*);
 
 char* CreateNounString_SingularNoArticle(char* output, Noun* noun)
 {
@@ -125,6 +123,64 @@ char* CreateNounString_PluralDefinite(char* output, Noun* noun)
     return output;
 }
 
+static const ArticleRule data_020eea50[] = { 
+    { { 0, 1, 2, 3 }, "defm]", 5 },
+    { { 4, 0, 0, 4 }, "deff]", 5 },
+    { { 5, 1, 2, 5 }, "defn]", 5 },
+    { { 4, 0, 3, 4 }, "defplr]", 7 },
+    { { 6, 7, 8, 9 }, "indefm]", 7 },
+    { { 10, 11, 11, 10 }, "indeff]", 7 },
+    { { 6, 7, 8, 6 }, "indefn]", 7 },
+    { { -1, -1, -1, -1 }, 0, 0 }
+};
+
+static const NounStringCreationProc data_020ee9f0[] = {
+    &CreateNounString_SingularNoArticle,
+    &CreateNounString_SingularIndefinite,
+    &CreateNounString_SingularDefinite,
+    &CreateNounString_PluralNoArticle,
+    &CreateNounString_PluralIndefinite,
+    &CreateNounString_PluralDefinite
+};
+
+static const DeclensionRule data_020eeab0[] = {
+    { 0, 0, 1, 1, 0, 0, 0, 0 },
+    { 0, 0, 2, 2, 0, 0, 0, 0 },
+    { 0, 0, 3, 3, 0, 0, 0, 0 },
+    { 0, 0, 4, 4, 0, 0, 0, 0 },
+    { 0, 0, 5, 5, 5, 5, 5, 5 },
+    { 0, 0, 2, 2, 2, 2, 2, 2 },
+    { 0, 0, 4, 4, 2, 2, 2, 2 },
+    { 0, 6, 5, 5, 5, 5, 5, 5 },
+    { 0, 4, 5, 5, 5, 5, 0, 4 },
+    { 0, 0, 5, 5, 5, 5, 0, 0 },
+    { 5, 0, 5, 6, 5, 5, 5, 0 },
+    { 0, 0, 0, 5, 5, 5, 0, 0 },
+    { 0, 0, 0, 0, 5, 5, 0, 0 }
+};
+
+static const DeclensionAppendage data_020ee9d8[] = { "", "'", "en", "es", "s", "n", "r", "" };
+
+static const Article data_020eea08[] = { "der", "des", "dem", "den", "die", "das", "ein", "eines", "einem", "einen", "eine", "einer" };
+
+static DeclensionRuleNameSet data_020f2d2c =
+{ .rules = {
+    "g']",
+    "gen]",
+    "ges]",
+    "gs]",
+    "sgl_inf_1]",
+    "sgl_inf_2]",
+    "sgl_inf_3]",
+    "adjm]",
+    "adjn]",
+    "adjf]",
+    "adjp]",
+    "plr_inf_1]",
+    "dn]",
+    ""
+}};
+
 void ProcessGermanDeclension(const char* input, char* output, int indefinite, int article, int plural, int grammarCase)
 {
     while (true)
@@ -138,10 +194,10 @@ void ProcessGermanDeclension(const char* input, char* output, int indefinite, in
             int i = 0;
             while (true)
             {
-                if (data_020f2d2c[i][0] == 0)
+                if (data_020f2d2c.rules[i][0] == 0)
                     break;
-                int ruleLength = func_020d2ff0(data_020f2d2c[i]);
-                if (memcmp(input + 1, data_020f2d2c[i], ruleLength) == 0)
+                int ruleLength = func_020d2ff0(data_020f2d2c.rules[i]);
+                if (memcmp(input + 1, data_020f2d2c.rules[i], ruleLength) == 0)
                 {
                     if (indefinite >= 0 && grammarCase >= 0)
                     {
@@ -215,7 +271,7 @@ char* AddArticleAndDeclineNoun(char** ppOutput, Noun* noun, int indefinite, int 
                     
                     ptrA += rule->tagLength + 1;
                     if (*ptrA != ' ')
-                        ptrB += sprintf(ptrB, data_020f2dcf);
+                        ptrB += sprintf(ptrB, " ");
                 }
                 else
                 {

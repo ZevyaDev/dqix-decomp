@@ -6530,11 +6530,11 @@ objSubregionLookup$2518 kind:data(any) addr:0x020ee950 local
 pieceShapeChoices$2045 kind:data(any) addr:0x020ee958 local
 data_020ee9b8 kind:data(any) addr:0x020ee9b8
 data_020ee9cc kind:data(any) addr:0x020ee9cc
-data_020ee9d8 kind:data(any) addr:0x020ee9d8
-data_020ee9f0 kind:data(any) addr:0x020ee9f0
-data_020eea08 kind:data(any) addr:0x020eea08
-data_020eea50 kind:data(any) addr:0x020eea50
-data_020eeab0 kind:data(any) addr:0x020eeab0
+data_020ee9d8 kind:data(any) addr:0x020ee9d8 local
+data_020ee9f0 kind:data(any) addr:0x020ee9f0 local
+data_020eea08 kind:data(any) addr:0x020eea08 local
+data_020eea50 kind:data(any) addr:0x020eea50 local
+data_020eeab0 kind:data(any) addr:0x020eeab0 local
 .p__sinit_020e5920 kind:data(word) addr:0x020eeb18
 .p__sinit_020e59c8 kind:data(word) addr:0x020eeb1c
 .p__sinit_020e5a74 kind:data(word) addr:0x020eeb20
@@ -7488,17 +7488,15 @@ data_020f2ca4 kind:data(any) addr:0x020f2ca4
 data_020f2cbc kind:data(any) addr:0x020f2cbc
 data_020f2cd4 kind:data(any) addr:0x020f2cd4
 data_020f2ce4 kind:data(any) addr:0x020f2ce4
-data_020f2cf8 kind:data(any) addr:0x020f2cf8
-data_020f2cfe kind:data(any) addr:0x020f2cfe
-data_020f2d04 kind:data(any) addr:0x020f2d04
-data_020f2d0a kind:data(any) addr:0x020f2d0a
-data_020f2d12 kind:data(any) addr:0x020f2d12
-data_020f2d1a kind:data(any) addr:0x020f2d1a
-data_020f2d22 kind:data(any) addr:0x020f2d22
-data_020f2d2c kind:data(any) addr:0x020f2d2c
-data_020f2dc8 kind:data(any) addr:0x020f2dc8
-data_020f2dcb kind:data(any) addr:0x020f2dcb
-data_020f2dcf kind:data(any) addr:0x020f2dcf
+@1099 kind:data(any) addr:0x020f2cf8 local
+@1099 kind:data(any) addr:0x020f2cfe local
+@1099 kind:data(any) addr:0x020f2d04 local
+@1099 kind:data(any) addr:0x020f2d0a local
+@1099 kind:data(any) addr:0x020f2d12 local
+@1099 kind:data(any) addr:0x020f2d1a local
+@1099 kind:data(byte[0x8]) addr:0x020f2d22 local
+data_020f2d2c kind:data(any) addr:0x020f2d2c local
+@stringBase0 kind:data(byte[0x9]) addr:0x020f2dc8 local
 @stringBase0 kind:data(byte[0x4a]) addr:0x020f2dd4 local
 data_020f2e20 kind:data(any) addr:0x020f2e20
 data_020f2e25 kind:data(any) addr:0x020f2e25

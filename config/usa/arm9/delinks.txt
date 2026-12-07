@@ -515,6 +515,8 @@ src/Graphics/ClipWindow.cpp:
 src/Util/Grammar.cpp:
     complete
     .text start:0x020e462c end:0x020e5058
+    .rodata start:0x020ee9d8 end:0x020eeb18
+    .data start:0x020f2cf8 end:0x020f2dd4
 
 src/Resource/GameStrings.cpp:
     complete
