@@ -382,7 +382,7 @@ extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" int func_020ddb38(int arg0, int arg1, void* arg2, void* arg3);
 extern "C" int func_ov000_0215fd24(int, int);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(unsigned short memberIndex, int requestModelLoad);
-extern "C" void func_ov000_021584e8(void* arg0, void* arg1, void* arg2, void* arg3, int arg4, int arg5);
+extern "C" void AddCombatantMessageResult_ov000_021584e8(void* battle, void* result, void* combatant, void* actor, int messageId, int flagIndex);
 extern "C" void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
 void ApplyCombatantBuffs(int, int);
 struct GameState;
@@ -1057,7 +1057,7 @@ found:
     struct Struct_ov024_021eb5d0_6* var114 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     struct Struct_ov024_021eb5d0_12* var115 = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)arg0->unknown_10_, arg2->unknown_10_->unknown_20_);
     if (var114 == 0 || var115 == 0) return;
-    func_ov000_021584e8(arg0->unknown_10_, var114, var115, arg2->unknown_10_, 0x258, 0);
+    AddCombatantMessageResult_ov000_021584e8(arg0->unknown_10_, var114, var115, arg2->unknown_10_, 0x258, 0);
     CalculatePartyMemberStats_02083e28(var115->unknown_150_, 0);
     ApplyCombatantBuffs((int)arg0->unknown_10_, arg2->unknown_10_->unknown_20_);
 }

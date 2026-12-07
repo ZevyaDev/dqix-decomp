@@ -46,7 +46,7 @@ struct Struct_ov000_02182c94 {
 
 extern "C" int func_ov000_02155154(GameObject* arg0);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
-extern "C" int func_ov000_0215516c(GameObject* arg0);
+extern "C" int HasVanish_ov000_0215516c(GameObject* combatant);
 
 extern struct Struct_ov000_02182ca4 data_ov000_02182ca4;
 extern struct Struct_ov000_02182c94 data_ov000_02182c94;
@@ -87,7 +87,7 @@ extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2
         }
         var3 += var2.unknown_0_[var8];
         var7.unknown_0_[var8] = arg3[var9];
-        if (func_ov000_0215516c(var12)) {
+        if (HasVanish_ov000_0215516c(var12)) {
             var2.unknown_0_[var8] >>= 1;
         }
         var8++;
