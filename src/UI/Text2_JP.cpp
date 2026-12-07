@@ -230,28 +230,28 @@ extern char data_021098ac[];
 void ShowBinaryOptionDialogue(DialogueOptionManager* dialogue, int defaultOption, const char* optionA, const char* optionB)
 {
     dialogue->Reset();
-    dialogue->gridMenu_1c_.touchInputEnabled_ = dialogue->gridMenu_1c_.keyInputEnabled_ = true;
-    dialogue->gridMenu_1c_.touchInput_.SetSize(1, 2, BasicGridMenu::ElementOrdering_ColumnMajor);
-    dialogue->gridMenu_1c_.keyInput_.SetSize(1, 2, BasicGridMenu::ElementOrdering_ColumnMajor);
-    dialogue->gridMenu_1c_.touchInput_.SetElementCount(2);
-    dialogue->gridMenu_1c_.keyInput_.SetElementCount(2);
+    dialogue->gridMenu_.touchInputEnabled_ = dialogue->gridMenu_.keyInputEnabled_ = true;
+    dialogue->gridMenu_.touchInput_.SetSize(1, 2, BasicGridMenu::ElementOrdering_ColumnMajor);
+    dialogue->gridMenu_.keyInput_.SetSize(1, 2, BasicGridMenu::ElementOrdering_ColumnMajor);
+    dialogue->gridMenu_.touchInput_.SetElementCount(2);
+    dialogue->gridMenu_.keyInput_.SetElementCount(2);
     dialogue->AddOption(optionA);
     dialogue->AddOption(optionB);
-    dialogue->textBox_b4_.x = 0;
-    dialogue->textBox_b4_.y = 0;
+    dialogue->textBox_.x = 0;
+    dialogue->textBox_.y = 0;
     dialogue->ConfigureTouchRegions();
     TextManager::GetInstance()->PositionOptionDialogue();
     dialogue->ConfigureTouchRegions();
-    dialogue->gridMenu_1c_.touchInput_.SetCurrentElementAndRemoveHighlight(defaultOption);
-    dialogue->gridMenu_1c_.keyInput_.SetCurrentElementIndex(defaultOption);
-    dialogue->unknown_234_ = true;
+    dialogue->gridMenu_.touchInput_.SetCurrentElementAndRemoveHighlight(defaultOption);
+    dialogue->gridMenu_.keyInput_.SetCurrentElementIndex(defaultOption);
+    dialogue->acceptingInput_ = true;
     dialogue->unknown_4_.SetFields(true);
-    dialogue->unknown_233_ = true;
-    dialogue->unknown_234_ = true;
+    dialogue->visible_ = true;
+    dialogue->acceptingInput_ = true;
     dialogue->unknown_4_.SetFields(true);
     dialogue->Show();
     if (GetCurrentMainScreen() == 1)
-        dialogue->gridMenu_1c_.touchInputEnabled_ = false;
+        dialogue->gridMenu_.touchInputEnabled_ = false;
 }
 
 static void WriteTextureCoords(fix32_t x, fix32_t y)
@@ -3723,8 +3723,8 @@ void TextManager::PositionOptionDialogue()
 {
     short mainX = mainTextBox_914_.x;
     short mainW = mainTextBox_914_.width;
-    short optionW = dialogueOptions_90_.textBox_b4_.width;
-    short optionH = dialogueOptions_90_.textBox_b4_.height;
+    short optionW = dialogueOptions_90_.textBox_.width;
+    short optionH = dialogueOptions_90_.textBox_.height;
     short mainY = mainTextBox_914_.y;
 
     short x = mainX + mainW - optionW;
@@ -3734,8 +3734,8 @@ void TextManager::PositionOptionDialogue()
     short y = mainY - optionH;
     if (y < 0)
         y = 0;
-    dialogueOptions_90_.textBox_b4_.x = x;
-    dialogueOptions_90_.textBox_b4_.y = y;
+    dialogueOptions_90_.textBox_.x = x;
+    dialogueOptions_90_.textBox_.y = y;
 }
 
 void TextManager::GetBoxShakeOffset(int *outX, int *outY)

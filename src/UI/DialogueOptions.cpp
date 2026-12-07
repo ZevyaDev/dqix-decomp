@@ -1,4 +1,3 @@
-#pragma ipa file
 #include "UI/DialogueOptions.h"
 #include "UI/Text.h"
 #include "Input/Input.h"
@@ -25,79 +24,79 @@ void DialogueOptionManager::Substruct_4::SetFields(bool to)
 void DialogueOptionManager::Reset()
 {
     unknown_4_.Reset();
-    gridMenu_1c_.Reset();
-    textBox_b4_.Reset();
-    textWidth_d0_ = 0;
-    horizontalSpacing_d4_ = 52;
-    verticalSpacing_d8_ = 16;
-    numTouchRegions_dc_ = 0;
-    memset(touchRegionX_e0_, 0, sizeof(touchRegionX_e0_));
-    memset(touchRegionY_f0_, 0, sizeof(touchRegionY_f0_));
-    memset(touchRegionWidth_100_, 0, sizeof(touchRegionWidth_100_));
-    memset(touchRegionHeight_110_, 0, sizeof(touchRegionHeight_110_));
-    memset(textWords_120_, 0, sizeof(textWords_120_));
-    memset(optionOffsets_220_, 0, sizeof(optionOffsets_220_));
-    totalWords_230_ = 0;
-    numOptions_232_ = 0;
-    unknown_233_ = 0;
-    unknown_234_ = 0;
+    gridMenu_.Reset();
+    textBox_.Reset();
+    textWidth_ = 0;
+    hSpacing_ = 52;
+    vSpacing_ = 16;
+    numTouchRegions_ = 0;
+    memset(touchRegionXArray_, 0, sizeof(touchRegionXArray_));
+    memset(touchRegionYArray_, 0, sizeof(touchRegionYArray_));
+    memset(touchRegionWidthArray_, 0, sizeof(touchRegionWidthArray_));
+    memset(touchRegionHeightArray_, 0, sizeof(touchRegionHeightArray_));
+    memset(textWords_, 0, sizeof(textWords_));
+    memset(optionTextOffsets_, 0, sizeof(optionTextOffsets_));
+    totalNumWords_ = 0;
+    numOptions_ = 0;
+    visible_ = false;
+    acceptingInput_ = false;
 }
 
 void DialogueOptionManager::Destroy()
 {
     TextManager::GetInstance()->unknown_19b0_ = 0;
     unknown_4_.Reset();
-    gridMenu_1c_.Destroy();
-    textBox_b4_.Reset();
-    textWidth_d0_ = 0;
-    if (numOptions_232_ != 0)
+    gridMenu_.Destroy();
+    textBox_.Reset();
+    textWidth_ = 0;
+    if (numOptions_ != 0)
     {
         TextManager* mgr = TextManager::GetInstance();
 #if defined(usa)
-        for (int i = 0; i < numOptions_232_; i++)
-            mgr->ReleaseText16Bit(textWords_120_ + optionOffsets_220_[i], 0x100);
+        for (int i = 0; i < numOptions_; i++)
+            mgr->ReleaseText16Bit(textWords_ + optionTextOffsets_[i], 0x100);
 #elif defined(jpn)
-        for (int i = 0; i < numOptions_232_; i++)
-            mgr->ReleaseText16Bit(12, textWords_120_ + optionOffsets_220_[i], 0x100);
+        for (int i = 0; i < numOptions_; i++)
+            mgr->ReleaseText16Bit(12, textWords_ + optionTextOffsets_[i], 0x100);
 #endif
     }
 
-    memset(textWords_120_, 0, sizeof(textWords_120_));
-    memset(optionOffsets_220_, 0, sizeof(optionOffsets_220_));
-    totalWords_230_ = 0;
-    numOptions_232_ = 0;
-    unknown_233_ = 0;
-    unknown_234_ = 0;
+    memset(textWords_, 0, sizeof(textWords_));
+    memset(optionTextOffsets_, 0, sizeof(optionTextOffsets_));
+    totalNumWords_ = 0;
+    numOptions_ = 0;
+    visible_ = false;
+    acceptingInput_ = false;
 }
 
 void DialogueOptionManager::Update(int numTicks)
 {
-    if (unknown_233_ == 0 || unknown_234_ == 0)
+    if (!visible_ || !acceptingInput_)
         return;
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     mgr->textBoxGraphics_19e0_.Update(numTicks);
     mgr->SetMainTextBoxActive();
     if (IsActive())
-        gridMenu_1c_.Update(numTicks);
+        gridMenu_.Update(numTicks);
 }
 
 void DialogueOptionManager::Draw(bool use2D)
 {
-    if (unknown_233_ == 0 || numOptions_232_ == 0)
+    if (!visible_ || numOptions_ == 0)
         return;
     TextManager* mgr = TextManager::GetInstance();
-    int highlight = gridMenu_1c_.touchInput_.touchChoice_;
+    int touchSelection = gridMenu_.touchInput_.touchChoice_;
     int pageOptionStart, pageOptionEnd;
-    int selected = gridMenu_1c_.GetSelectedElementIndex();
+    int selected = gridMenu_.GetSelectedElementIndex();
     unsigned short defaultColor = 0x7fff;
-    if (unknown_234_ == 0)
+    if (!acceptingInput_)
         defaultColor = 0x3def; // (15,15,15)
     
     if (!use2D)
     {
-        textBox_b4_.color = defaultColor;
-        mgr->SetActiveTextBox(&textBox_b4_);
+        textBox_.color = defaultColor;
+        mgr->SetActiveTextBox(&textBox_);
         mgr->textBoxGraphics_19e0_.Draw(true, 1);
         mgr->SetMainTextBoxActive();
     }
@@ -106,54 +105,54 @@ void DialogueOptionManager::Draw(bool use2D)
         return;
 
     mgr->unknown_19b0_ = true;
-    int gridHeight = gridMenu_1c_.keyInput_.gridHeight_;
+    int gridHeight = gridMenu_.keyInput_.gridHeight_;
     int drawX, drawY, baseY;
-    pageOptionStart = gridHeight * gridMenu_1c_.keyInput_.currentPage_;
+    pageOptionStart = gridHeight * gridMenu_.keyInput_.currentPage_;
     pageOptionEnd = pageOptionStart + gridHeight;
-    drawX = textBox_b4_.x + 12;
-    drawY = baseY = textBox_b4_.y + 8;
+    drawX = textBox_.x + 12;
+    drawY = baseY = textBox_.y + 8;
 
     for (int i = pageOptionStart; i < pageOptionEnd; i++)
     {
         unsigned short textColor = defaultColor;
-        if (i == highlight && highlight == selected)
+        if (i == touchSelection && touchSelection == selected)
             textColor = 0xf0a; // green
         
 #if defined(usa)
-        mgr->DrawPreprocessedText(textWords_120_ + optionOffsets_220_[i],
+        mgr->DrawPreprocessedText(textWords_ + optionTextOffsets_[i],
             drawX, drawY, textColor, 12, 20, use2D, 1, 17);
 #elif defined(jpn)
-        mgr->DrawPreprocessedText(textWords_120_ + optionOffsets_220_[i],
+        mgr->DrawPreprocessedText(textWords_ + optionTextOffsets_[i],
             drawX, drawY, textColor, 12, 20, use2D);
 #endif
-        drawY += verticalSpacing_d8_;
+        drawY += vSpacing_;
     }
 
 
-    if (gridMenu_1c_.touchInputEnabled_ | gridMenu_1c_.keyInputEnabled_)
+    if (gridMenu_.touchInputEnabled_ | gridMenu_.keyInputEnabled_)
     {
-        int currentX = gridMenu_1c_.GetCurrentX();
-        int currentY = gridMenu_1c_.GetCurrentY();
-        drawX = currentX * horizontalSpacing_d4_ + (drawX - 16);
-        drawY = currentY * verticalSpacing_d8_ + (baseY - 2);
-        OBJSpriteSet* cursor = mgr->cursorObjects_2d8_;
+        int currentX = gridMenu_.GetCurrentX();
+        int currentY = gridMenu_.GetCurrentY();
+        drawX = currentX * hSpacing_ + (drawX - 16);
+        drawY = currentY * vSpacing_ + (baseY - 2);
+        OBJSpriteSet* cursorSet = mgr->cursorObjects_2d8_;
         OBJSpriteSet::List* spriteList = mgr->cursorSpriteList_2e0_;
-        unsigned short var14 = mgr->unknown_2e4_;
-        if (cursor == NULL || spriteList == NULL)
+        unsigned short cursorSpriteID = mgr->unknown_2e4_;
+        if (cursorSet == NULL || spriteList == NULL)
             return;
 
-        spriteList->PlaySpriteAnimation(var14);
-        OBJSpriteSet::Sprite* sprite = spriteList->GetSprite(var14);
-        if (sprite != NULL)
-            sprite->flags |= 8;
+        spriteList->PlaySpriteAnimation(cursorSpriteID);
+        OBJSpriteSet::Sprite* cursorSprite = spriteList->GetSprite(cursorSpriteID);
+        if (cursorSprite != NULL)
+            cursorSprite->flags |= 8;
 
-        sprite = spriteList->GetSprite(var14);
-        if (sprite != NULL)
+        cursorSprite = spriteList->GetSprite(cursorSpriteID);
+        if (cursorSprite != NULL)
         {
-            sprite->drawX = drawX;
-            sprite->drawY = drawY;
+            cursorSprite->drawX = drawX;
+            cursorSprite->drawY = drawY;
         }
-        cursor->DrawAll();
+        cursorSet->DrawAll();
     }
 }
 
@@ -161,7 +160,7 @@ void DialogueOptionManager::EmptyFunction() const {}
 
 int DialogueOptionManager::GetSelection() const
 {
-    return gridMenu_1c_.GetSelectedElementIndex();
+    return gridMenu_.GetSelectedElementIndex();
 }
 
 void DialogueOptionManager::AddOption(const char* text)
@@ -170,27 +169,27 @@ void DialogueOptionManager::AddOption(const char* text)
         return;
 
     TextManager* mgr = TextManager::GetInstance();
-    optionOffsets_220_[numOptions_232_] = totalWords_230_;
+    optionTextOffsets_[numOptions_] = totalNumWords_;
 #if defined(usa)
-    totalWords_230_ += mgr->AcquireText16Bit(text, &textWords_120_[totalWords_230_], 1);
-    int width = mgr->MeasureText16Bit(&textWords_120_[optionOffsets_220_[numOptions_232_]], 256, 1);
+    totalNumWords_ += mgr->AcquireText16Bit(text, &textWords_[totalNumWords_], 1);
+    int width = mgr->MeasureText16Bit(&textWords_[optionTextOffsets_[numOptions_]], 256, 1);
 #elif defined(jpn)
-    totalWords_230_ += mgr->AcquireText16Bit(text, &textWords_120_[totalWords_230_], 12);
-    int width = mgr->MeasureText16Bit(12, &textWords_120_[optionOffsets_220_[numOptions_232_]], 256);
+    totalNumWords_ += mgr->AcquireText16Bit(text, &textWords_[totalNumWords_], 12);
+    int width = mgr->MeasureText16Bit(12, &textWords_[optionTextOffsets_[numOptions_]], 256);
 #endif
 
-    if (textWidth_d0_ < width)
-        textWidth_d0_ = width;
+    if (textWidth_ < width)
+        textWidth_ = width;
 
-    numOptions_232_++;
-    if (numTouchRegions_dc_ < 8)
+    numOptions_++;
+    if (numTouchRegions_ < 8)
     {
-        touchRegionWidth_100_[numTouchRegions_dc_] = width;
-        touchRegionHeight_110_[numTouchRegions_dc_] = 12;
+        touchRegionWidthArray_[numTouchRegions_] = width;
+        touchRegionHeightArray_[numTouchRegions_] = 12;
     }
     else
-        numTouchRegions_dc_ = 7;
-    numTouchRegions_dc_++;
+        numTouchRegions_ = 7;
+    numTouchRegions_++;
 }
 
 #if defined(usa)
@@ -200,38 +199,38 @@ void DialogueOptionManager::ConfigureTouchRegions()
 #endif
 {
     (void)TextManager::GetInstance();
-    int numOptions = gridMenu_1c_.keyInput_.gridHeight_;
+    int numOptions = gridMenu_.keyInput_.gridHeight_;
     int minHeight = numOptions * 12 + 16;
-    textBox_b4_.width = textWidth_d0_ + 24;
-    textBox_b4_.height = minHeight + (numOptions - 1) * (verticalSpacing_d8_ - 12);
+    textBox_.width = textWidth_ + 24;
+    textBox_.height = minHeight + (numOptions - 1) * (vSpacing_ - 12);
 
 #ifdef usa
     if (alignWidth)
     {
-        short roundedUp = (textBox_b4_.width + 7) & ~7;
-        textBox_b4_.width = roundedUp + widthAdjust;
+        short roundedUp = (textBox_.width + 7) & ~7;
+        textBox_.width = roundedUp + widthAdjust;
     }
 #endif
 
-    for (int i = 0; i < numTouchRegions_dc_; i++)
+    for (int i = 0; i < numTouchRegions_; i++)
     {
-        touchRegionX_e0_[i] = 12;
-        touchRegionY_f0_[i] = verticalSpacing_d8_ * i + 8;
+        touchRegionXArray_[i] = 12;
+        touchRegionYArray_[i] = vSpacing_ * i + 8;
     }
 
-    short oX = textBox_b4_.x, oY = textBox_b4_.y;
+    short originX = textBox_.x, originY = textBox_.y;
 
-    gridMenu_1c_.touchInput_.originX_ = oX;
-    gridMenu_1c_.touchInput_.originY_ = oY;
+    gridMenu_.touchInput_.originX_ = originX;
+    gridMenu_.touchInput_.originY_ = originY;
 
-    gridMenu_1c_.touchInput_.SetElementBounds(numTouchRegions_dc_,
-        touchRegionX_e0_, touchRegionY_f0_, touchRegionWidth_100_, touchRegionHeight_110_);
+    gridMenu_.touchInput_.SetElementBounds(numTouchRegions_,
+        touchRegionXArray_, touchRegionYArray_, touchRegionWidthArray_, touchRegionHeightArray_);
 }
 
 void DialogueOptionManager::Show()
 {
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     if (!mgr->textBoxGraphics_19e0_.IsBoxActive())
         mgr->textBoxGraphics_19e0_.BeginDisplay();
     mgr->SetMainTextBoxActive();
@@ -240,7 +239,7 @@ void DialogueOptionManager::Show()
 void DialogueOptionManager::ShowInstant()
 {
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     if (!mgr->textBoxGraphics_19e0_.IsBoxActive())
     {
         mgr->textBoxGraphics_19e0_.activeBox_->status = 2;
@@ -252,7 +251,7 @@ void DialogueOptionManager::ShowInstant()
 bool DialogueOptionManager::IsActive()
 {
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     bool isActive = mgr->textBoxGraphics_19e0_.IsBoxActive();
     mgr->SetMainTextBoxActive();
     return isActive;
@@ -261,7 +260,7 @@ bool DialogueOptionManager::IsActive()
 bool DialogueOptionManager::Unused_IsHidden()
 {
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     bool hidden = mgr->textBoxGraphics_19e0_.IsBoxHidden();
     mgr->SetMainTextBoxActive();
     return hidden;
@@ -270,7 +269,7 @@ bool DialogueOptionManager::Unused_IsHidden()
 void DialogueOptionManager::Hide()
 {
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     if (!mgr->textBoxGraphics_19e0_.IsBoxHidden())
         mgr->textBoxGraphics_19e0_.EndDisplay();
     mgr->SetMainTextBoxActive();
@@ -279,14 +278,14 @@ void DialogueOptionManager::Hide()
 void DialogueOptionManager::HideInstant()
 {
     TextManager* mgr = TextManager::GetInstance();
-    mgr->SetActiveTextBox(&textBox_b4_);
+    mgr->SetActiveTextBox(&textBox_);
     mgr->textBoxGraphics_19e0_.ResetBoxStatus();
     mgr->SetMainTextBoxActive();
 }
 
 int DialogueOptionManager::GetTouchInputSelection() const
 {
-    if (!gridMenu_1c_.touchInput_.IsSelectionConfirmed(1))
+    if (!gridMenu_.touchInput_.IsSelectionConfirmed(1)) // the 1 is an unused arg
         return -1;
-    return gridMenu_1c_.GetSelectedElementIndex();
+    return gridMenu_.GetSelectedElementIndex();
 }

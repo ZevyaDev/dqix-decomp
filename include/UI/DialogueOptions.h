@@ -5,97 +5,84 @@
 #include "TextBox.h"
 #include "GridMenu.h"
 
-/*
-    Function runtime info for substructs:
-    0205c73c substruct_4
-    0205c77c substruct_4
-*/
-
-// sizeof == 0x238, owned by TextManager at offset 0x90.
+// sizeof == 0x238 (usa), 0x1c8 (jpn)
 class DialogueOptionManager
 {
 public:
-    char unk_0[4];
-    // No idea what this is/does, it doesn't seem to be read anywhere
+    // sizeof == 0x18
+    // No idea what this is/does, it doesn't seem to be read anywhere,
+    // only written to.
     struct Substruct_4
     {
+        // initialized to 0, 0, 8, 8 as fix32_t. Might be ints instead
         fix32_t unknown_0;
         fix32_t unknown_4;
         fix32_t unknown_8;
         fix32_t unknown_c;
-        unsigned short unknown_10;
+        unsigned short unknown_10; // probably a color
         unsigned char unknown_12;
         unsigned char unknown_13;
         unsigned char unknown_14;
         unsigned char unknown_15;
         bool unknown_16;
-        char pad_17[1];
 
         void Reset();
         void SetFields(bool value16);
 
-    } unknown_4_;
+    };
 
-    DualInputGridMenu gridMenu_1c_;
-
-    TextBox textBox_b4_;
-    int textWidth_d0_;
-    int horizontalSpacing_d4_;
-    int verticalSpacing_d8_;
-    int numTouchRegions_dc_;
-    short touchRegionX_e0_[8];
-    short touchRegionY_f0_[8];
-    short touchRegionWidth_100_[8];
-    short touchRegionHeight_110_[8];
+public:
+    /* usa: 0x000, jpn: 0x000 */ char unk_0[4];
+    /* usa: 0x004, jpn: 0x004 */ Substruct_4 unknown_4_;
+    /* usa: 0x01c, jpn: 0x01c */ DualInputGridMenu gridMenu_;
+    /* usa: 0x0b4, jpn: 0x0b4 */ TextBox textBox_;
+    /* usa: 0x0d0, jpn: 0x0d0 */ int textWidth_;
+    /* usa: 0x0d4, jpn: 0x0d4 */ int hSpacing_;
+    /* usa: 0x0d8, jpn: 0x0d8 */ int vSpacing_;
+    /* usa: 0x0dc, jpn: 0x0dc */ int numTouchRegions_;
+    /* usa: 0x0e0, jpn: 0x0e0 */ short touchRegionXArray_[8];
+    /* usa: 0x0f0, jpn: 0x0f0 */ short touchRegionYArray_[8];
+    /* usa: 0x100, jpn: 0x100 */ short touchRegionWidthArray_[8];
+    /* usa: 0x110, jpn: 0x110 */ short touchRegionHeightArray_[8];
 #ifdef jpn
-    unsigned short textWords_120_[72];
+    /* usa: 0x120, jpn: 0x120 */ unsigned short textWords_[72];
 #else
-    unsigned short textWords_120_[128];
+    /* usa: 0x120, jpn: 0x120 */ unsigned short textWords_[128];
 #endif
-    unsigned short optionOffsets_220_[8];
-    unsigned short totalWords_230_;
-    unsigned char numOptions_232_;
-    unsigned char unknown_233_;
-    unsigned char unknown_234_;
-    char pad_235[3];
+    /* usa: 0x220, jpn: 0x1b0 */ unsigned short optionTextOffsets_[8];
+    /* usa: 0x230, jpn: 0x1c0 */ unsigned short totalNumWords_;
+    /* usa: 0x232, jpn: 0x1c2 */ unsigned char numOptions_;
+    /* usa: 0x233, jpn: 0x1c3 */ bool visible_;
+                                 // if false, the box is grayed out (if drawn with 3D engine)
+                                 // and can't be interacted with. I haven't seen this anywhere
+    /* usa: 0x234, jpn: 0x1c4 */ bool acceptingInput_;
 
-    // usa: func_0205c790
     void Reset();
-    // usa: func_0205c840
     void Destroy();
-    // usa: func_0205c904
+    
     void Update(int numTicks);
-    // usa: func_0205c96c
     void Draw(bool use2D);
 
     void EmptyFunction() const;
     int GetSelection() const;
 
-    // usa: func_0205cb74
     void AddOption(const char* text);
 #if defined(usa)
-    // usa: func_0205cc50
     void ConfigureTouchRegions(bool alignWidth, int widthAdjust);
 #elif defined(jpn)
     void ConfigureTouchRegions();
 #endif
-    // usa: func_0205cd28
     void Show();
-    // usa: func_0205cd94
     void ShowInstant();
-    // usa: func_0205cde8
     bool IsActive();
 
     // fake function that gets optimized out to make inlines get emitted 
     // in the right place
     bool Unused_IsHidden();
 
-    // usa: func_0205ce50
     void Hide();
-    // usa: func_0205ce94
     void HideInstant();
 
-    // usa: func_0205cecc
     // returns -1 if no selection made
     int GetTouchInputSelection() const;
 };

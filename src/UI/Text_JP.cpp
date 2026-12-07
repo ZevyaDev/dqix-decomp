@@ -1561,12 +1561,12 @@ void TextManager::RefreshGraphics(bool arg)
                     substruct->activeBox_ = &mainTextBox_914_;
                 }
 
-                if (pauseType_9a0_ == 6 && unknown_19ba_ != 0 && dialogueOptions_90_.unknown_233_ != 0)
+                if (pauseType_9a0_ == 6 && unknown_19ba_ != 0 && dialogueOptions_90_.visible_)
                 {
-                    optionBoxBounds.SetBounds(dialogueOptions_90_.textBox_b4_.x,
-                        dialogueOptions_90_.textBox_b4_.y,
-                        dialogueOptions_90_.textBox_b4_.width,
-                        dialogueOptions_90_.textBox_b4_.height);
+                    optionBoxBounds.SetBounds(dialogueOptions_90_.textBox_.x,
+                        dialogueOptions_90_.textBox_.y,
+                        dialogueOptions_90_.textBox_.width,
+                        dialogueOptions_90_.textBox_.height);
                     DrawTextBoxBorder2D(mainUIElement_34_, &optionBoxBounds);
                 }
             }
@@ -1682,12 +1682,12 @@ void TextManager::RefreshGraphics(bool arg)
             clipWindows_[0].SetEnabled(true);
     }
 
-    if (dialogueOptions_90_.textBox_b4_.status >= 2)
+    if (dialogueOptions_90_.textBox_.status >= 2)
     {
-        clipWindows_[1].SetBoundsXYWH(dialogueOptions_90_.textBox_b4_.x + 2,
-            dialogueOptions_90_.textBox_b4_.y + 2,
-            dialogueOptions_90_.textBox_b4_.width - 4,
-            dialogueOptions_90_.textBox_b4_.height - 4);
+        clipWindows_[1].SetBoundsXYWH(dialogueOptions_90_.textBox_.x + 2,
+            dialogueOptions_90_.textBox_.y + 2,
+            dialogueOptions_90_.textBox_.width - 4,
+            dialogueOptions_90_.textBox_.height - 4);
         if (unknown_1962_ != 0)
             clipWindows_[1].SetEnabled(true);
     }
