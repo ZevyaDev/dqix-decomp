@@ -47,12 +47,12 @@ struct Struct_ov023_021e33b4_2 {
 
 struct Struct_ov023_021e33b4_3 {
     char unknown_0_[0x3c];
-    void* unknown_3c_;
+    void* pSpriteList_3c_;
     void* unknown_40_;
     char unknown_44_[0x4c - 0x44];
     unsigned short unknown_4c_;
     char unknown_4e_[0x50 - 0x4e];
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
 
     void inline_ov023_021e33b4(void* arg0, int arg1)
     {
@@ -65,17 +65,17 @@ struct Struct_ov023_021e33b4_4 {
     int unknown_0_;
     int unknown_4_;
     unsigned int unknown_8_0_ : 24;
-    unsigned int unknown_b_0_ : 2;
+    unsigned int gender_b_0_ : 2;
     unsigned int unknown_b_2_ : 6;
 };
 
 struct Struct_ov023_021e33b4 {
-    void* unknown_0_;
-    SafeAllocator* unknown_4_;
-    char* unknown_8_;
-    void* unknown_c_;
-    SafeAllocator* unknown_10_;
-    SafeAllocator* unknown_14_;
+    void* pEquipMenuUI_0_;
+    SafeAllocator* pZoneAllocator_4_;
+    char* pTextureArena_8_;
+    void* pFieldIconAllocator_c_;
+    SafeAllocator* pMenuAllocator_10_;
+    SafeAllocator* pTaskAllocator_14_;
     char unknown_18_[0x2c - 0x18];
     SafeAllocator unknown_2c_;
     SafeAllocator unknown_40_;
@@ -84,43 +84,43 @@ struct Struct_ov023_021e33b4 {
 #else
     char unknown1_54_[0x68 - 0x54];
 #endif
-    SafeAllocator unknown_68_;
-    SafeAllocator unknown_7c_;
-    SafeAllocator unknown_90_;
-    char unknown_a4_[0xbc - 0xa4];
+    SafeAllocator spriteSetAllocator_68_;
+    SafeAllocator layoutAllocator_7c_;
+    SafeAllocator itemFileNamesAllocator_90_;
+    char itemTable_a4_[0xbc - 0xa4];
     unsigned short unknown_bc_;
-    unsigned short unknown_be_;
-    void* unknown_c0_;
-    unsigned int unknown_c4_;
-    Struct_ov023_021e33b4_3* unknown_c8_;
-    char* unknown_cc_;
-    void* unknown_d0_;
+    unsigned short slotCount_be_;
+    void* pItemFileNames_c0_;
+    unsigned int itemFileNamesSize_c4_;
+    Struct_ov023_021e33b4_3* pSpriteSet_c8_;
+    char* pMetatiles_cc_;
+    void* pSpriteList_d0_;
 #if defined(jpn)
-    char unknown_d4_[0x11c - 0xd4];
+    char layout_d4_[0x11c - 0xd4];
 #else
-    char unknown_d4_[0x120 - 0xd4];
+    char layout_d4_[0x120 - 0xd4];
 #endif
-    Struct_ov023_021e33b4_2* unknown_120_[2];
-    Struct_ov023_021e33b4_2* unknown_128_[2];
+    Struct_ov023_021e33b4_2* pCharacterModels_120_[2];
+    Struct_ov023_021e33b4_2* pSwapModels_128_[2];
     char unknown_130_[0x138 - 0x130];
-    void* unknown_138_;
-    char unknown_13c_[0x404 - 0x13c];
+    void* pPreviousCamera_138_;
+    char camera_13c_[0x404 - 0x13c];
     char unknown_404_[0x474 - 0x404];
-    char unknown_474_[0x4e4 - 0x474];
-    unsigned char unknown_4e4_;
-    signed char unknown_4e5_;
+    char messageTextureArena_474_[0x4e4 - 0x474];
+    unsigned char step_4e4_;
+    signed char mode_4e5_;
     char unknown_4e6_[0x4fc - 0x4e6];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 #if defined(jpn)
     char unknown1_4fc_[0x568 - 0x4fc];
 #else
     char unknown_500_[0x630 - 0x500];
 #endif
-    int unknown_630_;
-    unsigned short unknown_634_;
+    int loadTaskId_630_;
+    unsigned short flags_634_;
     void* unknown_638_;
     void* unknown_63c_;
-    void* unknown_640_[2];
+    void* pConditionNames_640_[2];
 };
 
 extern const char* gItemDataPath_020f2a38;
@@ -182,7 +182,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_ov023_021e20c0(void* arg0);
 extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void func_020c555c(int arg0);
-extern "C" void func_ov023_021e33a0(char* arg0, signed char arg1);
+extern "C" void SetEquipMenuState_ov023_021e33a0(char* equipMenu, signed char state);
 extern "C" void func_ov005_02159c24(Struct_ov005_02159c24*, void*, void*);
 
 extern "C" {
@@ -205,268 +205,268 @@ void func_ov023_021e49a4(Struct_ov023_021e33b4* arg0);
 void func_ov023_021e2ce8(int arg0, void* arg1);
 }
 
-// USA: func_ov023_021e33b4
-extern "C" ARM void func_ov023_021e33b4(Struct_ov023_021e33b4* arg0)
+// USA: LoadEquipMenu_ov023_021e33b4
+extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMenu)
 {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
+    GameState* gameState = GameState::GetInstance();
+    GameResources* resources = GetGameResources();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
 
-    if (arg0->unknown_4e4_ == 0)
-        arg0->unknown_4e4_++;
+    if (equipMenu->step_4e4_ == 0)
+        equipMenu->step_4e4_++;
 
-    if (IsMainBrightnessTransitionActive(var1))
+    if (IsMainBrightnessTransitionActive(resources))
         return;
 
-    if (arg0->unknown_4e4_ == 1)
+    if (equipMenu->step_4e4_ == 1)
     {
-        FontLoader_0208cb08* var3 = GetFontLoader_02094a00();
-        ClearLoadedFontSets_02094b40(var3);
-        RequestFontLoad_02094b34(var3, 0x79, 0x1fa, 0, 0);
-        arg0->unknown_4e4_++;
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSets_02094b40(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x79, 0x1fa, 0, 0);
+        equipMenu->step_4e4_++;
     }
-    else if (arg0->unknown_4e4_ == 2)
+    else if (equipMenu->step_4e4_ == 2)
     {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()))
         {
-            LoadCommonFieldResources_ov017_0219ba0c(var1, 1);
+            LoadCommonFieldResources_ov017_0219ba0c(resources, 1);
 #if defined(jpn)
-            arg0->unknown_630_ = var2->QueueLoadGP1(gItemDataPath_020f2a38, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadGP1(gItemDataPath_020f2a38, NULL);
 #else
-            arg0->unknown_630_ = var2->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, NULL);
 #endif
-            arg0->unknown_4e4_++;
+            equipMenu->step_4e4_++;
         }
     }
-    else if (arg0->unknown_4e4_ == 3)
+    else if (equipMenu->step_4e4_ == 3)
     {
-        if (var2->GetTaskStatus(arg0->unknown_630_))
+        if (loader->GetTaskStatus(equipMenu->loadTaskId_630_))
         {
-            void* var4;
-            unsigned int var5;
-            var2->GetLoadedFileByID(arg0->unknown_630_, &var4, &var5);
-            SetFlags04(var1, 0x601fe);
-            ((TextureArena*)(arg0->unknown_8_))->Restore();
-            arg0->unknown_14_->Reset();
-            func_020de848(arg0->unknown_a4_);
-            LoadItemTableByCategory_020dea40(arg0->unknown_a4_, arg0->unknown_14_, var4, var5, 0xb);
-            arg0->unknown_be_ = GetItemTableSlotCount_020deb08((ItemTable_020deb08*)arg0->unknown_a4_);
-            arg0->unknown_bc_ = arg0->unknown_be_ + 0x31;
-            for (int var6 = 0; var6 < arg0->unknown_bc_; var6++)
-                GetItemTableEntry_020deb24((Struct_0205faf4_9*)arg0->unknown_a4_, (short)var6);
-            arg0->unknown_14_->Reset();
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(equipMenu->loadTaskId_630_, &fileData, &fileSize);
+            SetFlags04(resources, 0x601fe);
+            ((TextureArena*)(equipMenu->pTextureArena_8_))->Restore();
+            equipMenu->pTaskAllocator_14_->Reset();
+            func_020de848(equipMenu->itemTable_a4_);
+            LoadItemTableByCategory_020dea40(equipMenu->itemTable_a4_, equipMenu->pTaskAllocator_14_, fileData, fileSize, 0xb);
+            equipMenu->slotCount_be_ = GetItemTableSlotCount_020deb08((ItemTable_020deb08*)equipMenu->itemTable_a4_);
+            equipMenu->unknown_bc_ = equipMenu->slotCount_be_ + 0x31;
+            for (int i = 0; i < equipMenu->unknown_bc_; i++)
+                GetItemTableEntry_020deb24((Struct_0205faf4_9*)equipMenu->itemTable_a4_, (short)i);
+            equipMenu->pTaskAllocator_14_->Reset();
 
-            if (arg0->unknown_4e5_ == 3)
+            if (equipMenu->mode_4e5_ == 3)
             {
-                arg0->unknown_0_ = arg0->unknown_10_->Allocate(BATTLE_SIZE_021e33b4);
-                func_ov005_02153ba4(arg0->unknown_0_);
-                func_ov005_02153954(arg0->unknown_0_, arg0->unknown_10_, arg0->unknown_c_);
+                equipMenu->pEquipMenuUI_0_ = equipMenu->pMenuAllocator_10_->Allocate(BATTLE_SIZE_021e33b4);
+                func_ov005_02153ba4(equipMenu->pEquipMenuUI_0_);
+                func_ov005_02153954(equipMenu->pEquipMenuUI_0_, equipMenu->pMenuAllocator_10_, equipMenu->pFieldIconAllocator_c_);
 #if defined(jpn)
-                func_ov005_02154da8((Struct_ov005_02154da8_2*)arg0->unknown_0_, (int)var4, var5);
+                func_ov005_02154da8((Struct_ov005_02154da8_2*)equipMenu->pEquipMenuUI_0_, (int)fileData, fileSize);
 #else
-                func_ov004_02154da8(arg0->unknown_0_, var4, var5);
+                func_ov004_02154da8(equipMenu->pEquipMenuUI_0_, fileData, fileSize);
 #endif
             }
 
-            arg0->unknown_2c_.CreateTypeA(arg0->unknown_10_->Allocate(0x800), 0x800);
-            arg0->unknown_40_.CreateTypeA(arg0->unknown_10_->Allocate(0x100), 0x100);
+            equipMenu->unknown_2c_.CreateTypeA(equipMenu->pMenuAllocator_10_->Allocate(0x800), 0x800);
+            equipMenu->unknown_40_.CreateTypeA(equipMenu->pMenuAllocator_10_->Allocate(0x100), 0x100);
 #if defined(jpn)
-            arg0->unknown_54_.CreateTypeA(arg0->unknown_10_->Allocate(0xc00), 0xc00);
+            equipMenu->unknown_54_.CreateTypeA(equipMenu->pMenuAllocator_10_->Allocate(0xc00), 0xc00);
 #else
-            for (int var7 = 0; var7 < 2; var7++)
+            for (int i = 0; i < 2; i++)
             {
-                arg0->unknown_640_[var7] = arg0->unknown_2c_.Allocate(0x40);
-                memset(arg0->unknown_640_[var7], 0, 0x40);
+                equipMenu->pConditionNames_640_[i] = equipMenu->unknown_2c_.Allocate(0x40);
+                memset(equipMenu->pConditionNames_640_[i], 0, 0x40);
             }
 #endif
 
-            arg0->unknown_68_.CreateTypeA(arg0->unknown_4_->Allocate(0x100), 0x100);
-            arg0->unknown_c8_ = (Struct_ov023_021e33b4_3*)arg0->unknown_4_->Allocate(0x54);
-            arg0->unknown_cc_ = (char*)arg0->unknown_4_->Allocate(SPRITE_COUNT_021e33b4 * 0x28);
-            arg0->unknown_d0_ = arg0->unknown_4_->Allocate(8);
-            if (arg0->unknown_0_ != NULL && arg0->unknown_d0_ != NULL && arg0->unknown_c8_ != NULL)
-                func_ov005_02159c24((Struct_ov005_02159c24*)arg0->unknown_0_, arg0->unknown_d0_, arg0->unknown_c8_);
+            equipMenu->spriteSetAllocator_68_.CreateTypeA(equipMenu->pZoneAllocator_4_->Allocate(0x100), 0x100);
+            equipMenu->pSpriteSet_c8_ = (Struct_ov023_021e33b4_3*)equipMenu->pZoneAllocator_4_->Allocate(0x54);
+            equipMenu->pMetatiles_cc_ = (char*)equipMenu->pZoneAllocator_4_->Allocate(SPRITE_COUNT_021e33b4 * 0x28);
+            equipMenu->pSpriteList_d0_ = equipMenu->pZoneAllocator_4_->Allocate(8);
+            if (equipMenu->pEquipMenuUI_0_ != NULL && equipMenu->pSpriteList_d0_ != NULL && equipMenu->pSpriteSet_c8_ != NULL)
+                func_ov005_02159c24((Struct_ov005_02159c24*)equipMenu->pEquipMenuUI_0_, equipMenu->pSpriteList_d0_, equipMenu->pSpriteSet_c8_);
 
-            arg0->unknown_7c_.CreateTypeA(arg0->unknown_4_->Allocate(0x300), 0x300);
-            arg0->unknown_90_.CreateTypeA(arg0->unknown_4_->Allocate(0x200), 0x200);
+            equipMenu->layoutAllocator_7c_.CreateTypeA(equipMenu->pZoneAllocator_4_->Allocate(0x300), 0x300);
+            equipMenu->itemFileNamesAllocator_90_.CreateTypeA(equipMenu->pZoneAllocator_4_->Allocate(0x200), 0x200);
 
-            arg0->unknown_120_[0] = (Struct_ov023_021e33b4_2*)arg0->unknown_4_->Allocate(0xc20);
-            InitCharacterModel_ov023_021e4e8c(arg0->unknown_120_[0]);
-            func_ov023_021e4f64(arg0->unknown_120_[0], arg0->unknown_4_);
-            func_ov023_021e4fd8(arg0->unknown_120_[0]);
-            func_ov023_021e6198(arg0->unknown_120_[0], (int)arg0->unknown_a4_);
-            func_ov023_021e6150(arg0->unknown_120_[0], 1);
+            equipMenu->pCharacterModels_120_[0] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
+            InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[0]);
+            func_ov023_021e4f64(equipMenu->pCharacterModels_120_[0], equipMenu->pZoneAllocator_4_);
+            func_ov023_021e4fd8(equipMenu->pCharacterModels_120_[0]);
+            func_ov023_021e6198(equipMenu->pCharacterModels_120_[0], (int)equipMenu->itemTable_a4_);
+            func_ov023_021e6150(equipMenu->pCharacterModels_120_[0], 1);
 
-            arg0->unknown_120_[1] = (Struct_ov023_021e33b4_2*)arg0->unknown_4_->Allocate(0xc20);
-            InitCharacterModel_ov023_021e4e8c(arg0->unknown_120_[1]);
-            func_ov023_021e4f64(arg0->unknown_120_[1], arg0->unknown_4_);
-            func_ov023_021e4fd8(arg0->unknown_120_[1]);
-            func_ov023_021e6198(arg0->unknown_120_[1], (int)arg0->unknown_a4_);
-            func_ov023_021e6150(arg0->unknown_120_[1], 1);
+            equipMenu->pCharacterModels_120_[1] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
+            InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[1]);
+            func_ov023_021e4f64(equipMenu->pCharacterModels_120_[1], equipMenu->pZoneAllocator_4_);
+            func_ov023_021e4fd8(equipMenu->pCharacterModels_120_[1]);
+            func_ov023_021e6198(equipMenu->pCharacterModels_120_[1], (int)equipMenu->itemTable_a4_);
+            func_ov023_021e6150(equipMenu->pCharacterModels_120_[1], 1);
 
-            arg0->unknown_14_->Reset();
-            func_020de848(arg0->unknown_a4_);
-            LoadItemTableByCategories_020dea64(arg0->unknown_a4_, arg0->unknown_14_, var4, var5, data_ov023_021fd66c, 9);
+            equipMenu->pTaskAllocator_14_->Reset();
+            func_020de848(equipMenu->itemTable_a4_);
+            LoadItemTableByCategories_020dea64(equipMenu->itemTable_a4_, equipMenu->pTaskAllocator_14_, fileData, fileSize, data_ov023_021fd66c, 9);
 
-            arg0->unknown_638_ = arg0->unknown_2c_.Allocate(0x2a0);
-            memset(arg0->unknown_638_, 0, 0x2a0);
-            arg0->unknown_63c_ = arg0->unknown_2c_.Allocate(0x400);
-            memset(arg0->unknown_63c_, 0, 0x400);
+            equipMenu->unknown_638_ = equipMenu->unknown_2c_.Allocate(0x2a0);
+            memset(equipMenu->unknown_638_, 0, 0x2a0);
+            equipMenu->unknown_63c_ = equipMenu->unknown_2c_.Allocate(0x400);
+            memset(equipMenu->unknown_63c_, 0, 0x400);
 
-            if (arg0->unknown_0_ != NULL)
-                *(void**)((char*)arg0->unknown_0_ + 0xdf4) = arg0->unknown_a4_;
+            if (equipMenu->pEquipMenuUI_0_ != NULL)
+                *(void**)((char*)equipMenu->pEquipMenuUI_0_ + 0xdf4) = equipMenu->itemTable_a4_;
 
-            ((TextureArena*)(arg0->unknown_474_))->Initialize(0x4000, 0x40);
-            ((TextureArena*)((TextureVRAMArea_0203d028*)arg0->unknown_474_))->Reset();
-            if (arg0->unknown_4e5_ == 3 && arg0->unknown_0_ != NULL)
-                func_ov005_02153b20(arg0->unknown_0_);
+            ((TextureArena*)(equipMenu->messageTextureArena_474_))->Initialize(0x4000, 0x40);
+            ((TextureArena*)((TextureVRAMArea_0203d028*)equipMenu->messageTextureArena_474_))->Reset();
+            if (equipMenu->mode_4e5_ == 3 && equipMenu->pEquipMenuUI_0_ != NULL)
+                func_ov005_02153b20(equipMenu->pEquipMenuUI_0_);
 
-            ((TextureArena*)(arg0->unknown_404_))->Initialize(0, 0);
-            ((TextureArena*)((TextureVRAMArea_0203d028*)arg0->unknown_404_))->Reset();
+            ((TextureArena*)(equipMenu->unknown_404_))->Initialize(0, 0);
+            ((TextureArena*)((TextureVRAMArea_0203d028*)equipMenu->unknown_404_))->Reset();
 
-            void* var8 = GetMessageWindow_020421a0();
-            SetMessageWindowTextureArena_02042b30(var8, arg0->unknown_474_);
-            ((TextureArena*)(arg0->unknown_474_))->Restore();
-            InitMessageGlyphs_020432c4(var8);
-            ((TextureArena*)(arg0->unknown_474_))->Save();
+            void* messageWindow = GetMessageWindow_020421a0();
+            SetMessageWindowTextureArena_02042b30(messageWindow, equipMenu->messageTextureArena_474_);
+            ((TextureArena*)(equipMenu->messageTextureArena_474_))->Restore();
+            InitMessageGlyphs_020432c4(messageWindow);
+            ((TextureArena*)(equipMenu->messageTextureArena_474_))->Save();
 
-            arg0->unknown_138_ = func_020100bc(var0);
-            InitFollowCamera_020a2010(arg0->unknown_13c_);
-            SetCameraEye_0202e5c0((Camera_0202e5c0*)arg0->unknown_13c_, 0xb666, 0xa800, 0x42ccc);
-            SetCameraTarget_0202e5c8((unsigned char*)arg0->unknown_13c_, 0xb666, 0xa800, 0);
-            DisableCameraFollow_020a27a0(arg0->unknown_13c_);
-            SetCamera_020100c4(var0, (int)arg0->unknown_13c_);
+            equipMenu->pPreviousCamera_138_ = func_020100bc(gameState);
+            InitFollowCamera_020a2010(equipMenu->camera_13c_);
+            SetCameraEye_0202e5c0((Camera_0202e5c0*)equipMenu->camera_13c_, 0xb666, 0xa800, 0x42ccc);
+            SetCameraTarget_0202e5c8((unsigned char*)equipMenu->camera_13c_, 0xb666, 0xa800, 0);
+            DisableCameraFollow_020a27a0(equipMenu->camera_13c_);
+            SetCamera_020100c4(gameState, (int)equipMenu->camera_13c_);
             func_020c54a4(0, 0, 0, 0);
 
-            var2->RemoveTask(arg0->unknown_630_);
-            arg0->unknown_630_ = -1;
-            arg0->unknown_630_ = var2->QueueLoadFile(data_020f2a40, NULL);
-            arg0->unknown_4e4_++;
+            loader->RemoveTask(equipMenu->loadTaskId_630_);
+            equipMenu->loadTaskId_630_ = -1;
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_020f2a40, NULL);
+            equipMenu->step_4e4_++;
         }
     }
-    else if (arg0->unknown_4e4_ == 4)
+    else if (equipMenu->step_4e4_ == 4)
     {
-        if (var2->GetTaskStatus(arg0->unknown_630_))
+        if (loader->GetTaskStatus(equipMenu->loadTaskId_630_))
         {
-            void* var9;
-            unsigned int var10;
-            var2->GetLoadedFileByID(arg0->unknown_630_, &var9, &var10);
-            arg0->unknown_c0_ = arg0->unknown_90_.Allocate(var10);
-            memcpy(arg0->unknown_c0_, var9, var10);
-            arg0->unknown_c4_ = var10;
-            var2->RemoveTask(arg0->unknown_630_);
-            arg0->unknown_630_ = -1;
+            void* itemFileNames;
+            unsigned int len;
+            loader->GetLoadedFileByID(equipMenu->loadTaskId_630_, &itemFileNames, &len);
+            equipMenu->pItemFileNames_c0_ = equipMenu->itemFileNamesAllocator_90_.Allocate(len);
+            memcpy(equipMenu->pItemFileNames_c0_, itemFileNames, len);
+            equipMenu->itemFileNamesSize_c4_ = len;
+            loader->RemoveTask(equipMenu->loadTaskId_630_);
+            equipMenu->loadTaskId_630_ = -1;
 
-            ((OBJSpriteSet*)((char*)arg0->unknown_c8_))->Reset();
-            arg0->unknown_c8_->unknown_50_ = 0;
-            arg0->unknown_c8_->inline_ov023_021e33b4(arg0->unknown_cc_, SPRITE_COUNT_021e33b4);
-            arg0->unknown_c8_->unknown_3c_ = arg0->unknown_d0_;
-            for (int var11 = 0; var11 < SPRITE_COUNT_021e33b4; var11++)
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)(arg0->unknown_cc_ + var11 * 0x28)))->Reset();
+            ((OBJSpriteSet*)((char*)equipMenu->pSpriteSet_c8_))->Reset();
+            equipMenu->pSpriteSet_c8_->isSubScreen_50_ = 0;
+            equipMenu->pSpriteSet_c8_->inline_ov023_021e33b4(equipMenu->pMetatiles_cc_, SPRITE_COUNT_021e33b4);
+            equipMenu->pSpriteSet_c8_->pSpriteList_3c_ = equipMenu->pSpriteList_d0_;
+            for (int i = 0; i < SPRITE_COUNT_021e33b4; i++)
+                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)(equipMenu->pMetatiles_cc_ + i * 0x28)))->Reset();
 
 #if defined(jpn)
-            arg0->unknown_630_ = var2->QueueLoadFile(data_ov023_021fdca4, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_ov023_021fdca4, NULL);
 #else
-            arg0->unknown_630_ = var2->QueueLoadFileInGP2(data_ov023_021fdca4, data_ov023_021fdcb6, NULL);
+            equipMenu->loadTaskId_630_ = loader->QueueLoadFileInGP2(data_ov023_021fdca4, data_ov023_021fdcb6, NULL);
 #endif
-            arg0->unknown_4e4_++;
+            equipMenu->step_4e4_++;
         }
     }
-    else if (arg0->unknown_4e4_ == 5)
+    else if (equipMenu->step_4e4_ == 5)
     {
-        if (var2->GetTaskStatus(arg0->unknown_630_))
+        if (loader->GetTaskStatus(equipMenu->loadTaskId_630_))
         {
-            arg0->unknown_68_.Reset();
-            void* var12;
-            void* var13;
-            unsigned int var14;
-            var2->GetLoadedFileByID(arg0->unknown_630_, &var13, &var14);
-            int var15 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var13));
-            for (int var16 = 0; var16 < var15; var16++)
+            equipMenu->spriteSetAllocator_68_.Reset();
+            void* innerName;
+            void* pac;
+            unsigned int pacLength;
+            loader->GetLoadedFileByID(equipMenu->loadTaskId_630_, &pac, &pacLength);
+            int numFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+            for (int i = 0; i < numFiles; i++)
             {
-                int var17;
-                void* var18 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var13), var16, (const char**)(&var12), (unsigned int*)(&var17));
-                if (var18 != NULL)
-                    ((OBJSpriteSet*)(arg0->unknown_c8_))->LoadFromNitroFile((void*)(var18), var17, (SafeAllocator*)(&arg0->unknown_68_));
+                int length;
+                void* innerFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&innerName), (unsigned int*)(&length));
+                if (innerFile != NULL)
+                    ((OBJSpriteSet*)(equipMenu->pSpriteSet_c8_))->LoadFromNitroFile((void*)(innerFile), length, (SafeAllocator*)(&equipMenu->spriteSetAllocator_68_));
             }
-            var2->RemoveTask(arg0->unknown_630_);
-            arg0->unknown_630_ = -1;
-            arg0->unknown_4e4_++;
+            loader->RemoveTask(equipMenu->loadTaskId_630_);
+            equipMenu->loadTaskId_630_ = -1;
+            equipMenu->step_4e4_++;
         }
     }
-    else if (arg0->unknown_4e4_ == 6)
+    else if (equipMenu->step_4e4_ == 6)
     {
-        if (arg0->unknown_0_ != NULL)
+        if (equipMenu->pEquipMenuUI_0_ != NULL)
         {
-            if (func_ov005_0215436c(arg0->unknown_0_))
-                arg0->unknown_4e4_++;
+            if (func_ov005_0215436c(equipMenu->pEquipMenuUI_0_))
+                equipMenu->step_4e4_++;
         }
     }
-    else if (arg0->unknown_4e4_ == 7)
+    else if (equipMenu->step_4e4_ == 7)
     {
 #if !defined(jpn)
-        Struct_ov023_021e33b4_4 var19;
-        InitNoun_020e46c4(&var19);
-        InitPartyMemberNoun_020e4bf4(&var19, GetProtagonistObjectIndex_020100a8(var0));
-        void* var20 = GetMessageWindow_020421a0();
-        Struct_0201099c_3* var21 = (Struct_0201099c_3*)((char*)arg0->unknown_0_ + 0xdf8);
-        for (int var22 = 0; var22 < 2; var22++)
+        Struct_ov023_021e33b4_4 noun;
+        InitNoun_020e46c4(&noun);
+        InitPartyMemberNoun_020e4bf4(&noun, GetProtagonistObjectIndex_020100a8(gameState));
+        void* messageWindow = GetMessageWindow_020421a0();
+        Struct_0201099c_3* stringList = (Struct_0201099c_3*)((char*)equipMenu->pEquipMenuUI_0_ + 0xdf8);
+        for (int i = 0; i < 2; i++)
         {
-            var19.unknown_b_0_ = var22;
-            ClearMessageParams_02046380(var20);
-            *(Struct_ov023_021e33b4_4**)var20 = &var19;
-            func_02046608(var20, 8, ((void*)((StringList*)(var21))->GetString(0x226)), arg0->unknown_640_[var22], 0x100, 0, 0);
+            noun.gender_b_0_ = i;
+            ClearMessageParams_02046380(messageWindow);
+            *(Struct_ov023_021e33b4_4**)messageWindow = &noun;
+            func_02046608(messageWindow, 8, ((void*)((StringList*)(stringList))->GetString(0x226)), equipMenu->pConditionNames_640_[i], 0x100, 0, 0);
         }
 #endif
-        arg0->unknown_630_ = var2->QueueLoadFile(data_ov023_021fdcc4, NULL);
-        arg0->unknown_4e4_++;
+        equipMenu->loadTaskId_630_ = loader->QueueLoadFile(data_ov023_021fdcc4, NULL);
+        equipMenu->step_4e4_++;
     }
-    else if (arg0->unknown_4e4_ == 8)
+    else if (equipMenu->step_4e4_ == 8)
     {
-        if (var2->GetTaskStatus(arg0->unknown_630_))
+        if (loader->GetTaskStatus(equipMenu->loadTaskId_630_))
         {
-            void* var23;
-            unsigned int var24;
-            var2->GetLoadedFileByID(arg0->unknown_630_, &var23, &var24);
-            if (var23 != NULL)
+            void* layoutFileData;
+            unsigned int layoutFileSize;
+            loader->GetLoadedFileByID(equipMenu->loadTaskId_630_, &layoutFileData, &layoutFileSize);
+            if (layoutFileData != NULL)
             {
-                arg0->unknown_7c_.Reset();
-                func_ov023_021e20c0(arg0->unknown_d4_);
-                LoadLayout_ov023_021e20f0(arg0->unknown_d4_, &arg0->unknown_7c_, var23, var24);
-                func_ov023_021e3d3c(arg0->unknown_d4_, 1, 1);
+                equipMenu->layoutAllocator_7c_.Reset();
+                func_ov023_021e20c0(equipMenu->layout_d4_);
+                LoadLayout_ov023_021e20f0(equipMenu->layout_d4_, &equipMenu->layoutAllocator_7c_, layoutFileData, layoutFileSize);
+                func_ov023_021e3d3c(equipMenu->layout_d4_, 1, 1);
             }
-            var2->RemoveTask(arg0->unknown_630_);
-            arg0->unknown_630_ = -1;
-            arg0->unknown_4e4_++;
+            loader->RemoveTask(equipMenu->loadTaskId_630_);
+            equipMenu->loadTaskId_630_ = -1;
+            equipMenu->step_4e4_++;
         }
     }
     else
     {
-        void* var25 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->unknown_4fc_);
-        if (var25 != NULL)
+        void* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), equipMenu->memberIndex_4fc_);
+        if (partyMemberBase != NULL)
         {
-            SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_120_[0], 0x1eb);
-            func_ov023_021e5974(arg0->unknown_120_[0], func_02053c6c((unsigned char*)var25), arg0->unknown_4fc_, 0, 0);
+            SetCharacterModelFacing_ov023_021e60e0(equipMenu->pCharacterModels_120_[0], 0x1eb);
+            func_ov023_021e5974(equipMenu->pCharacterModels_120_[0], func_02053c6c((unsigned char*)partyMemberBase), equipMenu->memberIndex_4fc_, 0, 0);
         }
-        arg0->unknown_128_[0] = arg0->unknown_120_[0];
-        arg0->unknown_128_[1] = arg0->unknown_120_[1];
-        arg0->unknown_634_ |= 0xa1;
-        func_ov023_021e49a4(arg0);
-        if (arg0->unknown_4e5_ == 3 && arg0->unknown_0_ != NULL)
+        equipMenu->pSwapModels_128_[0] = equipMenu->pCharacterModels_120_[0];
+        equipMenu->pSwapModels_128_[1] = equipMenu->pCharacterModels_120_[1];
+        equipMenu->flags_634_ |= 0xa1;
+        func_ov023_021e49a4(equipMenu);
+        if (equipMenu->mode_4e5_ == 3 && equipMenu->pEquipMenuUI_0_ != NULL)
         {
-            func_ov005_0215a960(arg0->unknown_0_);
-            func_ov005_0215ae7c(arg0->unknown_0_);
+            func_ov005_0215a960(equipMenu->pEquipMenuUI_0_);
+            func_ov005_0215ae7c(equipMenu->pEquipMenuUI_0_);
         }
         func_020c555c((int)data_ov023_021fdc94);
-        func_ov023_021e3d3c(arg0->unknown_d4_, 0x11, 1);
-        func_ov023_021e3d3c(arg0->unknown_d4_, 0x12, 1);
-        func_ov023_021e3d3c(arg0->unknown_d4_, 0x1b, 1);
-        func_ov023_021e3d3c(arg0->unknown_d4_, 0x20, 1);
+        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x11, 1);
+        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x12, 1);
+        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x1b, 1);
+        func_ov023_021e3d3c(equipMenu->layout_d4_, 0x20, 1);
 #if !defined(jpn)
-        func_ov023_021e2ce8(arg0->unknown_4fc_, arg0->unknown_c8_);
+        func_ov023_021e2ce8(equipMenu->memberIndex_4fc_, equipMenu->pSpriteSet_c8_);
 #endif
-        func_ov023_021e33a0((char*)arg0, arg0->unknown_4e5_);
-        arg0->unknown_4e4_ = 0;
-        arg0->unknown_634_ &= ~0x2000;
+        SetEquipMenuState_ov023_021e33a0((char*)equipMenu, equipMenu->mode_4e5_);
+        equipMenu->step_4e4_ = 0;
+        equipMenu->flags_634_ &= ~0x2000;
     }
 }

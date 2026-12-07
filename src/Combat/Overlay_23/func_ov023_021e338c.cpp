@@ -10,7 +10,7 @@ struct Struct_ov023_021e3030 {
     unsigned char unknown_0_[Enum_ov023_021e338c_1252];
     unsigned char unknown_4e4_;
     unsigned char unknown_4e5_;
-    signed char unknown_4e6_;
+    signed char state_4e6_;
     signed char unknown_4e7_;
     unsigned char unknown_4e8_[Enum_ov023_021e338c_1588 - Enum_ov023_021e338c_1252 - 4];
     unsigned short unknown_634_;
