@@ -6119,14 +6119,14 @@ func_020e3ed8 kind:function(arm,size=0x44) addr:0x020e3ed8
 func_020e3f1c kind:function(arm,size=0x608) addr:0x020e3f1c
 func_020e4524 kind:function(arm,size=0x38) addr:0x020e4524
 func_020e455c kind:function(arm,size=0xd0) addr:0x020e455c
-_Z21CombineArticleAndNounPcPKcS1_P4Noun kind:function(arm,size=0x98) addr:0x020e462c
+_Z21CombineArticleAndNounPcPKcS1_P4Noun kind:function(arm,size=0x98) addr:0x020e462c local
 _ZN4Noun5ResetEv kind:function(arm,size=0x14) addr:0x020e46c4
-_Z34CreateNounString_SingularNoArticlePcP4Noun kind:function(arm,size=0x24) addr:0x020e46d8
-_Z35CreateNounString_SingularIndefinitePcP4Noun kind:function(arm,size=0x54) addr:0x020e46fc
-_Z33CreateNounString_SingularDefinitePcP4Noun kind:function(arm,size=0x48) addr:0x020e4750
-_Z32CreateNounString_PluralNoArticlePcP4Noun kind:function(arm,size=0x24) addr:0x020e4798
-_Z33CreateNounString_PluralIndefinitePcP4Noun kind:function(arm,size=0x54) addr:0x020e47bc
-_Z31CreateNounString_PluralDefinitePcP4Noun kind:function(arm,size=0x54) addr:0x020e4810
+_Z34CreateNounString_SingularNoArticlePcP4Noun kind:function(arm,size=0x24) addr:0x020e46d8 local
+_Z35CreateNounString_SingularIndefinitePcP4Noun kind:function(arm,size=0x54) addr:0x020e46fc local
+_Z33CreateNounString_SingularDefinitePcP4Noun kind:function(arm,size=0x48) addr:0x020e4750 local
+_Z32CreateNounString_PluralNoArticlePcP4Noun kind:function(arm,size=0x24) addr:0x020e4798 local
+_Z33CreateNounString_PluralIndefinitePcP4Noun kind:function(arm,size=0x54) addr:0x020e47bc local
+_Z31CreateNounString_PluralDefinitePcP4Noun kind:function(arm,size=0x54) addr:0x020e4810 local
 _Z23ProcessGermanDeclensionPKcPciiii kind:function(arm,size=0xf4) addr:0x020e4864
 _Z24AddArticleAndDeclineNounPPcP4Nouniiii kind:function(arm,size=0x1dc) addr:0x020e4958
 _ZN4Noun8PopulateEPcS0_hhhhhhhhh kind:function(arm,size=0xc0) addr:0x020e4b34
@@ -6530,11 +6530,11 @@ objSubregionLookup$2518 kind:data(any) addr:0x020ee950 local
 pieceShapeChoices$2045 kind:data(any) addr:0x020ee958 local
 data_020ee9b8 kind:data(any) addr:0x020ee9b8
 data_020ee9cc kind:data(any) addr:0x020ee9cc
-data_020ee9d8 kind:data(any) addr:0x020ee9d8 local
-data_020ee9f0 kind:data(any) addr:0x020ee9f0 local
-data_020eea08 kind:data(any) addr:0x020eea08 local
-data_020eea50 kind:data(any) addr:0x020eea50 local
-data_020eeab0 kind:data(any) addr:0x020eeab0 local
+declensionSuffixLookup$1099 kind:data(any) addr:0x020ee9d8 local
+s_nounCreationProcs kind:data(any) addr:0x020ee9f0 local
+s_germanArticleLookup kind:data(any) addr:0x020eea08 local
+s_germanArticleRuleLookup kind:data(any) addr:0x020eea50 local
+declensionRuleLookup$1100 kind:data(any) addr:0x020eeab0 local
 .p__sinit_020e5920 kind:data(word) addr:0x020eeb18
 .p__sinit_020e59c8 kind:data(word) addr:0x020eeb1c
 .p__sinit_020e5a74 kind:data(word) addr:0x020eeb20
@@ -7495,7 +7495,7 @@ data_020f2ce4 kind:data(any) addr:0x020f2ce4
 @1099 kind:data(any) addr:0x020f2d12 local
 @1099 kind:data(any) addr:0x020f2d1a local
 @1099 kind:data(byte[0x8]) addr:0x020f2d22 local
-data_020f2d2c kind:data(any) addr:0x020f2d2c local
+declensionRuleNameLookup$1102 kind:data(any) addr:0x020f2d2c local
 @stringBase0 kind:data(byte[0x9]) addr:0x020f2dc8 local
 @stringBase0 kind:data(byte[0x4a]) addr:0x020f2dd4 local
 data_020f2e20 kind:data(any) addr:0x020f2e20

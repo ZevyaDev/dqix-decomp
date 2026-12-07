@@ -9,7 +9,6 @@
 #include "World/Object3D.h"
 #include "Resource/GameResources.h"
 #include "Combat/Main/BattleList.h"
-#include "Util/Random.h"
 #include "Resource/GameStrings.h"
 
 extern "C"
@@ -18,24 +17,7 @@ extern "C"
     int func_020d2ff0(const char*);
 }
 
-typedef char DeclensionRuleName[11];
-typedef char DeclensionRule[8]; // index into this by [2 * case + indefinite]
-typedef const char Article[6];
-typedef const char DeclensionAppendage[3]; 
-struct ArticleRule
-{
-    char articleIndexByCase[4];
-    const char* tag;
-    char tagLength;
-};
-
-union DeclensionRuleNameSet
-{
-    int dumbAlignmentHack;
-    DeclensionRuleName rules[14];
-};
-
-static inline CBool DoesArticleNeedSpacePrefix(const char* text)
+static inline CBool DoesArticleNeedSpaceSuffix(const char* text)
 {
     if (text != NULL)
     {
@@ -48,13 +30,13 @@ static inline CBool DoesArticleNeedSpacePrefix(const char* text)
     return true;
 }
 
-char* CombineArticleAndNoun(char* output, const char* article, const char* name, Noun* unused_noun)
+static char* CombineArticleAndNoun(char* output, const char* article, const char* name, Noun* unused_noun)
 {
     if (article != NULL && *article != 0)
     {
         output += sprintf(output, "%s", article);
 
-        if (DoesArticleNeedSpacePrefix(article))
+        if (DoesArticleNeedSpaceSuffix(article))
             output += sprintf(output, " ");
     }
 
@@ -67,16 +49,14 @@ void Noun::Reset()
     memset(this, 0, sizeof(Noun));
 }
 
-typedef char* (*NounStringCreationProc)(char*, Noun*);
-
-char* CreateNounString_SingularNoArticle(char* output, Noun* noun)
+static char* CreateNounString_SingularNoArticle(char* output, Noun* noun)
 {
     if (noun->singularName_ != NULL)
         output += sprintf(output, noun->singularName_);
     return output;
 }
 
-char* CreateNounString_SingularIndefinite(char* output, Noun* noun)
+static char* CreateNounString_SingularIndefinite(char* output, Noun* noun)
 {
     if (noun->singularName_ != NULL)
     {
@@ -86,7 +66,7 @@ char* CreateNounString_SingularIndefinite(char* output, Noun* noun)
     return output;
 }
 
-char* CreateNounString_SingularDefinite(char* output, Noun* noun)
+static char* CreateNounString_SingularDefinite(char* output, Noun* noun)
 {
     if (noun->singularName_ != NULL)
     {
@@ -96,14 +76,14 @@ char* CreateNounString_SingularDefinite(char* output, Noun* noun)
     return output;
 }
 
-char* CreateNounString_PluralNoArticle(char* output, Noun* noun)
+static char* CreateNounString_PluralNoArticle(char* output, Noun* noun)
 {
     if (noun->pluralName_ != NULL)
         output += sprintf(output, noun->pluralName_);
     return output;
 }
 
-char* CreateNounString_PluralIndefinite(char* output, Noun* noun)
+static char* CreateNounString_PluralIndefinite(char* output, Noun* noun)
 {
     if (noun->pluralName_ != NULL)
     {
@@ -113,7 +93,7 @@ char* CreateNounString_PluralIndefinite(char* output, Noun* noun)
     return output;
 }
 
-char* CreateNounString_PluralDefinite(char* output, Noun* noun)
+static char* CreateNounString_PluralDefinite(char* output, Noun* noun)
 {
     if (noun->pluralName_ != NULL)
     {
@@ -123,7 +103,19 @@ char* CreateNounString_PluralDefinite(char* output, Noun* noun)
     return output;
 }
 
-static const ArticleRule data_020eea50[] = { 
+// these tables are declared in a slightly stupid order, it's the best match
+// I could find
+
+typedef char Article[6];
+struct ArticleRule
+{
+    char articleIndexByCase[4];
+    const char* tag;
+    char tagLength;
+};
+
+static const ArticleRule s_germanArticleRuleLookup[] =
+{ 
     { { 0, 1, 2, 3 }, "defm]", 5 },
     { { 4, 0, 0, 4 }, "deff]", 5 },
     { { 5, 1, 2, 5 }, "defn]", 5 },
@@ -134,7 +126,9 @@ static const ArticleRule data_020eea50[] = {
     { { -1, -1, -1, -1 }, 0, 0 }
 };
 
-static const NounStringCreationProc data_020ee9f0[] = {
+typedef char* (*NounStringCreationProc)(char*, Noun*);
+static const NounStringCreationProc s_nounCreationProcs[] =
+{
     &CreateNounString_SingularNoArticle,
     &CreateNounString_SingularIndefinite,
     &CreateNounString_SingularDefinite,
@@ -143,43 +137,11 @@ static const NounStringCreationProc data_020ee9f0[] = {
     &CreateNounString_PluralDefinite
 };
 
-static const DeclensionRule data_020eeab0[] = {
-    { 0, 0, 1, 1, 0, 0, 0, 0 },
-    { 0, 0, 2, 2, 0, 0, 0, 0 },
-    { 0, 0, 3, 3, 0, 0, 0, 0 },
-    { 0, 0, 4, 4, 0, 0, 0, 0 },
-    { 0, 0, 5, 5, 5, 5, 5, 5 },
-    { 0, 0, 2, 2, 2, 2, 2, 2 },
-    { 0, 0, 4, 4, 2, 2, 2, 2 },
-    { 0, 6, 5, 5, 5, 5, 5, 5 },
-    { 0, 4, 5, 5, 5, 5, 0, 4 },
-    { 0, 0, 5, 5, 5, 5, 0, 0 },
-    { 5, 0, 5, 6, 5, 5, 5, 0 },
-    { 0, 0, 0, 5, 5, 5, 0, 0 },
-    { 0, 0, 0, 0, 5, 5, 0, 0 }
+static const Article s_germanArticleLookup[] =
+{
+    "der", "des", "dem", "den", "die", "das",
+    "ein", "eines", "einem", "einen", "eine", "einer"
 };
-
-static const DeclensionAppendage data_020ee9d8[] = { "", "'", "en", "es", "s", "n", "r", "" };
-
-static const Article data_020eea08[] = { "der", "des", "dem", "den", "die", "das", "ein", "eines", "einem", "einen", "eine", "einer" };
-
-static DeclensionRuleNameSet data_020f2d2c =
-{ .rules = {
-    "g']",
-    "gen]",
-    "ges]",
-    "gs]",
-    "sgl_inf_1]",
-    "sgl_inf_2]",
-    "sgl_inf_3]",
-    "adjm]",
-    "adjn]",
-    "adjf]",
-    "adjp]",
-    "plr_inf_1]",
-    "dn]",
-    ""
-}};
 
 void ProcessGermanDeclension(const char* input, char* output, int indefinite, int article, int plural, int grammarCase)
 {
@@ -190,28 +152,62 @@ void ProcessGermanDeclension(const char* input, char* output, int indefinite, in
 
         if (*input == '[')
         {
-            bool matchedRule = false;
-            int i = 0;
-            while (true)
+            typedef char DeclensionSuffix[3];
+            static const DeclensionSuffix declensionSuffixLookup[8] =
             {
-                if (data_020f2d2c.rules[i][0] == 0)
+                "", "'", "en", "es", "s", "n", "r", ""
+            };
+
+            typedef char DeclensionRule[8];
+            static const DeclensionRule declensionRuleLookup[13] =
+            {
+                { 0, 0, 1, 1, 0, 0, 0, 0 },
+                { 0, 0, 2, 2, 0, 0, 0, 0 },
+                { 0, 0, 3, 3, 0, 0, 0, 0 },
+                { 0, 0, 4, 4, 0, 0, 0, 0 },
+                { 0, 0, 5, 5, 5, 5, 5, 5 },
+                { 0, 0, 2, 2, 2, 2, 2, 2 },
+                { 0, 0, 4, 4, 2, 2, 2, 2 },
+                { 0, 6, 5, 5, 5, 5, 5, 5 },
+                { 0, 4, 5, 5, 5, 5, 0, 4 },
+                { 0, 0, 5, 5, 5, 5, 0, 0 },
+                { 5, 0, 5, 6, 5, 5, 5, 0 },
+                { 0, 0, 0, 5, 5, 5, 0, 0 },
+                { 0, 0, 0, 0, 5, 5, 0, 0 }
+            };
+
+            typedef char DeclensionRuleName[11];
+            static union
+            {
+                int dumbAlignmentHack; // force emits 2 bytes padding before / after
+                DeclensionRuleName rules[14];
+            } declensionRuleNameLookup = { .rules =
+            {
+                "g']", "gen]", "ges]", "gs]", 
+                "sgl_inf_1]", "sgl_inf_2]", "sgl_inf_3]",
+                "adjm]", "adjn]", "adjf]", "adjp]",
+                "plr_inf_1]", "dn]", ""
+            }};
+
+            bool matchedRule = false;
+            for (int i = 0; true; i++)
+            {
+                if (declensionRuleNameLookup.rules[i][0] == 0)
                     break;
-                int ruleLength = func_020d2ff0(data_020f2d2c.rules[i]);
-                if (memcmp(input + 1, data_020f2d2c.rules[i], ruleLength) == 0)
+                int ruleLength = func_020d2ff0(declensionRuleNameLookup.rules[i]);
+                if (memcmp(input + 1, declensionRuleNameLookup.rules[i], ruleLength) == 0)
                 {
                     if (indefinite >= 0 && grammarCase >= 0)
                     {
-                        int appendageIndex = data_020eeab0[i][2 * grammarCase + indefinite];
-                        int appendageLength = func_020d2ff0(data_020ee9d8[appendageIndex]);
-                        memcpy(output, data_020ee9d8[appendageIndex], appendageLength);
+                        int appendageIndex = declensionRuleLookup[i][2 * grammarCase + indefinite];
+                        int appendageLength = func_020d2ff0(declensionSuffixLookup[appendageIndex]);
+                        memcpy(output, declensionSuffixLookup[appendageIndex], appendageLength);
                         output += appendageLength;
                     }
                     matchedRule = true;
                     input += ruleLength + 1;
                     break;
                 }
-
-                i++;
             }
 
             if (matchedRule)
@@ -238,7 +234,7 @@ char* AddArticleAndDeclineNoun(char** ppOutput, Noun* noun, int indefinite, int 
     // at this point, the array order is
     // singular no article, singular indefinite, singular definite,
     // plural no article, plural indefinite, plural definite 
-    data_020ee9f0[definiteIndex + hasArticle + adjustedPlural](buffer1, noun);
+    s_nounCreationProcs[definiteIndex + hasArticle + adjustedPlural](buffer1, noun);
     definiteIndex = 1 - definiteIndex;
     char buffer2[256] = {0};
 
@@ -257,7 +253,7 @@ char* AddArticleAndDeclineNoun(char** ppOutput, Noun* noun, int indefinite, int 
         if (*ptrA == '[')
         {
             bool matchedRule = false;
-            for (const ArticleRule* rule = data_020eea50; rule->tagLength != 0; rule++)
+            for (const ArticleRule* rule = s_germanArticleRuleLookup; rule->tagLength != 0; rule++)
             {
                 int tagLength = rule->tagLength;
                 if (memcmp(ptrA + 1, rule->tag, tagLength) != 0)
@@ -266,7 +262,7 @@ char* AddArticleAndDeclineNoun(char** ppOutput, Noun* noun, int indefinite, int 
                 if (grammarCase != -1)
                 {
                     int articleIndex = rule->articleIndexByCase[grammarCase];
-                    int articleLength = sprintf(ptrB, data_020eea08[articleIndex]);
+                    int articleLength = sprintf(ptrB, s_germanArticleLookup[articleIndex]);
                     ptrB += articleLength;
                     
                     ptrA += rule->tagLength + 1;
@@ -306,7 +302,7 @@ void Noun::Populate(char *singularName, char *pluralName, unsigned char indefSin
     unsigned char gender, unsigned char pluraleTantum, unsigned char isPerson,
     unsigned char startsWithVowel, unsigned char specialVowelBehavior)
 {
-    memset(this, 0, sizeof(Noun));
+    Reset();
     singularName_ = singularName;
     pluralName_ = pluralName;
 
@@ -350,6 +346,17 @@ void Noun::PopulateFromPartyMember(PartyMember* member)
         true); // special vowel behavior, need to actually read the name
 }
 
+static inline char GetMonsterIndexFromName(const char* name)
+{
+    int nameLength = func_020d2ff0(name);
+    if (nameLength != 0)
+    {
+        if (name[nameLength - 1] >= 'A' && name[nameLength - 1] <= 'Z')
+            return name[nameLength - 1];
+    }
+    return 0;
+}
+
 void Noun::PopulateFromEnemy(CombatEnemy *enemy, int unknown)
 {
     Reset();
@@ -363,16 +370,8 @@ void Noun::PopulateFromEnemy(CombatEnemy *enemy, int unknown)
         namingData->gender_, namingData->pluraleTantum_, namingData->isPerson_,
         namingData->startsWithVowel_, false); // no special vowel behavior
 
-    int individualNameLength = func_020d2ff0(individual);
-    char monsterIndex;
-    if (individualNameLength != 0)
-    {
-        monsterIndex = individual[individualNameLength - 1];
-        if (monsterIndex >= 'A' && monsterIndex <= 'Z')
-            goto got_index;
-    }
-    monsterIndex = 0;
-    got_index:
+    char monsterIndex = GetMonsterIndexFromName(individual);
+
     if (monsterIndex != 0 && unknown)
     {
         int language = func_0200fb08(GameState::GetInstance());

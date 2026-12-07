@@ -63,4 +63,5 @@ public:
     void CopyTo(Noun* output, int flags);
 };
 
+void ProcessGermanDeclension(const char* input, char* output, int indefinite, int article, int plural, int grammarCase);
 char* AddArticleAndDeclineNoun(char** ppOutput, Noun* noun, int indefinite, int hasArticle, int plural, int grammarCase);
