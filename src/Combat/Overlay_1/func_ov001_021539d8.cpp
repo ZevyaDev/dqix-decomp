@@ -19,90 +19,90 @@ struct Struct_ov001_021539d8_7 {
 
 struct Struct_ov001_021539d8_8 {
     int unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_;
-    SafeAllocator* unknown_c_;
+    void* fileData_4_;
+    unsigned int fileLength_8_;
+    SafeAllocator* allocator_c_;
     int unknown_10_;
     int unknown_14_;
     int unknown_18_;
-    int unknown_1c_;
+    int packageID_1c_;
 };
 
 struct Struct_ov001_021539d8_9 {
-    unsigned int unknown_0_0_ : 1;
+    unsigned int animationType_0_0_ : 1;
 };
 
 struct Struct_ov001_021539d8_10 {
     char unknown_0_[0x54];
-    Nitro3DModel* unknown_54_;
+    Nitro3DModel* rawInternalModel_54_;
 };
 
 struct Struct_ov001_021539d8_11 {
     unsigned short unknown_0_;
     char unknown_2_[6];
-    struct Struct_ov001_021539d8_10* unknown_8_;
-    struct Struct_ov001_021539d8_9* unknown_c_;
+    struct Struct_ov001_021539d8_10* pModel_8_;
+    struct Struct_ov001_021539d8_9* loadedAnimationPackageList_c_;
     char unknown_10_[0x34];
-    int unknown_44_;
-    int unknown_48_;
-    int unknown_4c_;
+    int positionX_44_;
+    int positionY_48_;
+    int positionZ_4c_;
     char unknown_50_[0x84];
     unsigned char unknown_d4_0_ : 1;
     char unknown_d5_[0x5b];
-    unsigned int* unknown_130_;
+    unsigned int* pStatus_130_;
 };
 
 struct Struct_ov001_021539d8_12 {
-    int unknown_0_;
+    int pSpriteCache_0_;
     char unknown_4_[0x4c];
     unsigned int unknown_50_;
 };
 
 struct Struct_ov001_021539d8 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     int unknown_4_;
     void* unknown_8_;
     void* unknown_c_;
     int unknown_10_;
-    struct Struct_ov001_021539d8_12* unknown_14_;
-    struct Struct_ov001_021539d8_11* unknown_18_;
+    struct Struct_ov001_021539d8_12* pSprite_14_;
+    struct Struct_ov001_021539d8_11* pModelObject_18_;
     int unknown_1c_;
 };
 
 struct Struct_ov001_021539d8_2 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char npcType_2_;
 #if defined(jpn)
     char unknown_3_[0xd];
 #else
     char unknown1_3_;
 #endif
-    char unknown_4_[0x10];
+    char resourceName_4_[0x10];
 };
 
 struct Struct_ov001_021539d8_3 {
-    unsigned char unknown_0_0_ : 4;
+    unsigned char actorType_0_0_ : 4;
     unsigned char unknown_0_4_ : 4;
-    unsigned char unknown_1_;
-    short unknown_2_;
+    unsigned char actorIndex_1_;
+    short index_2_;
     unsigned char unknown_4_;
     char unknown_5_[3];
     union {
-        int unknown_8_;
-        char unknown1_8_[0x24];
+        int npcId_8_;
+        char filename_8_[0x24];
     };
-    int unknown_2c_;
+    int loadTaskId_2c_;
     unsigned char unknown_30_;
     unsigned char unknown_31_;
     char unknown_32_[2];
-    struct Struct_ov001_021539d8_3* unknown_34_;
+    struct Struct_ov001_021539d8_3* pNext_34_;
 };
 
 struct Struct_ov001_021539d8_4 {
-    unsigned char unknown_0_;
+    unsigned char actorIndex_0_;
     char unknown_1_[0x23];
-    int unknown_24_;
-    struct Struct_ov001_021539d8_4* unknown_28_;
+    int loadTaskId_24_;
+    struct Struct_ov001_021539d8_4* pNext_28_;
     unsigned char unknown_2c_;
 };
 
@@ -119,10 +119,10 @@ struct Struct_ov001_021539d8_6 {
 #else
     char unknown1_52_[0x7e];
 #endif
-    struct Struct_ov001_021539d8_3* unknown_d0_;
-    struct Struct_ov001_021539d8_4* unknown_d4_;
+    struct Struct_ov001_021539d8_3* pActorEntries_d0_;
+    struct Struct_ov001_021539d8_4* pAnimationFiles_d4_;
     char unknown_d8_[0x1c];
-    int unknown_f4_;
+    int fileLoadTaskId_f4_;
     unsigned int unknown_f8_0_ : 27;
 };
 
@@ -187,52 +187,52 @@ extern "C" int func_0203d004(void* arg0);
 
 static inline void inline_ov001_021539d8(struct Struct_ov001_021539d8* arg0, char* arg1, SafeAllocator* arg2,
                                         struct Struct_ov001_021539d8_7* arg3, void* arg4, unsigned int arg5) {
-    if (arg0->unknown_14_ != 0) {
-        func_0203f02c(arg0->unknown_14_, arg1, arg2, arg3, arg4, arg5);
+    if (arg0->pSprite_14_ != 0) {
+        func_0203f02c(arg0->pSprite_14_, arg1, arg2, arg3, arg4, arg5);
     }
 }
 
 static inline void inline_ov001_021539d8_2(struct Struct_ov001_021539d8* arg0, int arg1) {
-    if (arg0->unknown_14_ != 0) {
-        SetNPCSpriteAnimation_0203f138(arg0->unknown_14_, arg1);
+    if (arg0->pSprite_14_ != 0) {
+        SetNPCSpriteAnimation_0203f138(arg0->pSprite_14_, arg1);
     }
 }
 
-// USA: func_ov001_021539d8
-extern "C" ARM void func_ov001_021539d8(struct Struct_ov001_021539d8_6* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    struct Struct_ov001_021539d8_5* var2 = GetNPCManager_0203cf4c();
-    char* var3 = (char*)GetGameResources();
-    void* var4 = func_0202ae18();
-    struct Struct_ov001_021539d8_3* var5;
-    struct Struct_ov001_021539d8_4* var6;
-    bool var7;
-    LightingManager* var8;
-    unsigned int var9;
-    unsigned char* var10;
-    unsigned char var11;
-    unsigned char var12;
-    unsigned char var13;
-    SafeAllocator* var14;
-    void* var15;
-    unsigned char var16;
-    Nitro3DMesh* var17;
-    Nitro3DModel* var18;
-    struct Struct_ov001_021539d8* var19;
-    struct Struct_ov001_021539d8_2* var20;
-    struct Struct_ov001_021539d8_7* var21;
+// USA: SetupEventActors_ov001_021539d8
+extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8_6* eventTask) {
+    GameState* gameState = GameState::GetInstance();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    struct Struct_ov001_021539d8_5* npcManager = GetNPCManager_0203cf4c();
+    char* resources = (char*)GetGameResources();
+    void* wireless = func_0202ae18();
+    struct Struct_ov001_021539d8_3* actorEntry;
+    struct Struct_ov001_021539d8_4* animationFile;
+    bool isTextureArenaReset;
+    LightingManager* lightingManager;
+    unsigned int i;
+    unsigned char* gpuCommands;
+    unsigned char secondOpcode;
+    unsigned char thirdOpcode;
+    unsigned char fourthOpcode;
+    SafeAllocator* allocator;
+    void* placement;
+    unsigned char nameLength;
+    Nitro3DMesh* mesh;
+    Nitro3DModel* model;
+    struct Struct_ov001_021539d8* npc;
+    struct Struct_ov001_021539d8_2* npcData;
+    struct Struct_ov001_021539d8_7* textureArena;
 
-    for (var5 = arg0->unknown_d0_; var5 != 0; var5 = var5->unknown_34_) {
-        if (var5->unknown_0_0_ == 1) {
-            if (IsNotLocalWirelessGuest_0202c508(var4) == 0 || !(arg0->unknown_f8_0_ & 0x10)) {
-                int var22 = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-                if (var22 != 0) {
-                    struct Struct_ov001_021539d8_3* var23;
-                    for (var23 = arg0->unknown_d0_; var23 != 0; var23 = var23->unknown_34_) {
-                        if (var23->unknown_0_0_ >= 0xb && var23->unknown_0_0_ <= 0xd && var23->unknown_2_ == var22) {
-                            var23->unknown_2_ = 0;
-                            var23->unknown_0_4_ = 0;
+    for (actorEntry = eventTask->pActorEntries_d0_; actorEntry != 0; actorEntry = actorEntry->pNext_34_) {
+        if (actorEntry->actorType_0_0_ == 1) {
+            if (IsNotLocalWirelessGuest_0202c508(wireless) == 0 || !(eventTask->unknown_f8_0_ & 0x10)) {
+                int ownPartyLeaderObjectIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+                if (ownPartyLeaderObjectIndex != 0) {
+                    struct Struct_ov001_021539d8_3* leaderEntry;
+                    for (leaderEntry = eventTask->pActorEntries_d0_; leaderEntry != 0; leaderEntry = leaderEntry->pNext_34_) {
+                        if (leaderEntry->actorType_0_0_ >= 0xb && leaderEntry->actorType_0_0_ <= 0xd && leaderEntry->index_2_ == ownPartyLeaderObjectIndex) {
+                            leaderEntry->index_2_ = 0;
+                            leaderEntry->unknown_0_4_ = 0;
                             break;
                         }
                     }
@@ -242,452 +242,452 @@ extern "C" ARM void func_ov001_021539d8(struct Struct_ov001_021539d8_6* arg0) {
         }
     }
 
-    var7 = false;
-    var5 = arg0->unknown_d0_;
-    while (var5 != 0) {
+    isTextureArenaReset = false;
+    actorEntry = eventTask->pActorEntries_d0_;
+    while (actorEntry != 0) {
 
-        if (var5->unknown_31_ != 0) {
-            var5 = var5->unknown_34_;
+        if (actorEntry->unknown_31_ != 0) {
+            actorEntry = actorEntry->pNext_34_;
             continue;
         }
 
-        var21 = &((struct Struct_ov001_021539d8_7*)(var3 + PAIR_TABLES_021539d8))[27];
-        if (var5->unknown_30_ == 1) {
-            var21 = &((struct Struct_ov001_021539d8_7*)(var3 + PAIR_TABLES_021539d8))[7];
-            if (!var7) {
-                if ((arg0->unknown_50_ & 4) || (arg0->unknown_50_ & 1)) {
-                    ((TextureArena*)(var21))->Reset();
-                    var7 = true;
+        textureArena = &((struct Struct_ov001_021539d8_7*)(resources + PAIR_TABLES_021539d8))[27];
+        if (actorEntry->unknown_30_ == 1) {
+            textureArena = &((struct Struct_ov001_021539d8_7*)(resources + PAIR_TABLES_021539d8))[7];
+            if (!isTextureArenaReset) {
+                if ((eventTask->unknown_50_ & 4) || (eventTask->unknown_50_ & 1)) {
+                    ((TextureArena*)(textureArena))->Reset();
+                    isTextureArenaReset = true;
                 }
             }
         }
 
-        switch (var5->unknown_0_0_) {
+        switch (actorEntry->actorType_0_0_) {
         case 0: {
-            struct Struct_ov001_021539d8_11* var24 = (struct Struct_ov001_021539d8_11*)var0->GetPartyMemberByIndex(0);
-            if (var24 == 0) {
+            struct Struct_ov001_021539d8_11* member = (struct Struct_ov001_021539d8_11*)gameState->GetPartyMemberByIndex(0);
+            if (member == 0) {
                 break;
             }
-            if ((arg0->unknown_f8_0_ & 0x10) || !(*var24->unknown_130_ & 1)) {
-                func_ov001_0215ab54(4, 0, var5->unknown_1_);
-            } else if (IsNotLocalWirelessGuest_0202c508(var4) != 0) {
-                func_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(var0), var5->unknown_1_);
+            if ((eventTask->unknown_f8_0_ & 0x10) || !(*member->pStatus_130_ & 1)) {
+                func_ov001_0215ab54(4, 0, actorEntry->actorIndex_1_);
+            } else if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
+                func_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
             } else {
-                int var25 = GetProtagonistObjectIndex_020100a8(var0);
-                int var26;
-                for (var26 = 3; var26 > 0; var26--) {
-                    if (var25 != var26) {
-                        var24 = (struct Struct_ov001_021539d8_11*)var0->GetPartyMemberByIndex(var26);
-                        if (var24 != 0 && (var24->unknown_0_ & 0x1000) && !(*var24->unknown_130_ & 1)) {
-                            func_ov001_0215ab54(5, var26, var5->unknown_1_);
+                int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
+                int i;
+                for (i = 3; i > 0; i--) {
+                    if (protagonistIndex != i) {
+                        member = (struct Struct_ov001_021539d8_11*)gameState->GetPartyMemberByIndex(i);
+                        if (member != 0 && (member->unknown_0_ & 0x1000) && !(*member->pStatus_130_ & 1)) {
+                            func_ov001_0215ab54(5, i, actorEntry->actorIndex_1_);
                             break;
                         }
                     }
                 }
-                if (var26 == 0) {
+                if (i == 0) {
                     break;
                 }
             }
-            _ZN8Object3D11MakeVisibleEv(var24);
+            _ZN8Object3D11MakeVisibleEv(member);
             break;
         }
         case 1:
-            func_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(var0), var5->unknown_1_);
+            func_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
             break;
         case 9:
         case 11:
         case 12:
         case 13:
-            func_ov001_0215ab54(5, var5->unknown_2_, var5->unknown_1_);
+            func_ov001_0215ab54(5, actorEntry->index_2_, actorEntry->actorIndex_1_);
             break;
         case 10:
-            func_ov001_0215ab54(1, var5->unknown_2_, var5->unknown_1_);
+            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
             break;
         case 4: {
-            struct Struct_ov001_021539d8* var27 = FindNPCById_0203df78(var2, var5->unknown_8_);
-            if (var27 != 0 && var27->unknown_18_ != 0) {
-                var27->unknown_18_->unknown_d4_0_ = 1;
-                SetGameObjectByIndex_0200fd38(var0, var5->unknown_2_, var27->unknown_18_);
-                var27->unknown_0_ |= 0x10000;
-                func_ov001_0215ab54(6, FindNPCIndexById_0203dfdc(var2, var5->unknown_8_), var5->unknown_1_);
+            struct Struct_ov001_021539d8* modelNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
+            if (modelNPC != 0 && modelNPC->pModelObject_18_ != 0) {
+                modelNPC->pModelObject_18_->unknown_d4_0_ = 1;
+                SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, modelNPC->pModelObject_18_);
+                modelNPC->flags_0_ |= 0x10000;
+                func_ov001_0215ab54(6, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);
             }
             break;
         }
         case 2: {
-            char var28[0x50];
-            struct Struct_ov001_021539d8_8 var29;
-            void* var30;
-            unsigned int var31;
-            int var32;
+            char buffer[0x50];
+            struct Struct_ov001_021539d8_8 loadInfo;
+            void* fileData;
+            unsigned int fileLength;
+            int isCCHRArchive;
             SafeAllocator* var33;
 
-            if (var1->GetDetailedTaskStatus(var5->unknown_2c_) != 2) {
-                var1->RemoveTask(var5->unknown_2c_);
+            if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var32 = 0;
-            if (var1->GetTaskFilename(var5->unknown_2c_, var28)) {
-                if (strstr(var28, data_ov001_02164bb0) != 0 || strstr(var28, data_ov001_02164bb6) != 0) {
-                    var32 = 1;
+            isCCHRArchive = 0;
+            if (loader->GetTaskFilename(actorEntry->loadTaskId_2c_, buffer)) {
+                if (strstr(buffer, data_ov001_02164bb0) != 0 || strstr(buffer, data_ov001_02164bb6) != 0) {
+                    isCCHRArchive = 1;
                 }
             }
             var33 = func_ov001_0215aab8();
-            var1->GetLoadedFileByID(var5->unknown_2c_, &var30, &var31);
-            struct Struct_ov001_021539d8_11* var34 = (struct Struct_ov001_021539d8_11*)var33->Allocate(0xac);
-            if (var34 == 0) {
-                var1->RemoveTask(var5->unknown_2c_);
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileLength);
+            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)var33->Allocate(0xac);
+            if (object == 0) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            ((TextureArena*)(var21))->Restore();
-            _ZN8Object3D10InitializeEv(var34);
-            var29.unknown_c_ = var33;
-            var29.unknown_4_ = var30;
-            var29.unknown_8_ = var31;
-            var29.unknown_10_ = 1;
-            if (var32 == 0) {
-                _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(var34, &var29);
-            } else if (var32 == 1) {
-                _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(var34, &var29, 0);
+            ((TextureArena*)(textureArena))->Restore();
+            _ZN8Object3D10InitializeEv(object);
+            loadInfo.allocator_c_ = var33;
+            loadInfo.fileData_4_ = fileData;
+            loadInfo.fileLength_8_ = fileLength;
+            loadInfo.unknown_10_ = 1;
+            if (isCCHRArchive == 0) {
+                _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
+            } else if (isCCHRArchive == 1) {
+                _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(object, &loadInfo, 0);
             }
-            ((TextureArena*)(var21))->Save();
-            _ZN8Object3D8SetScaleEiii(var34, 0x10a, 0x10a, 0x10a);
-            _ZN8Object3D21MaybeSetBCFGAnimationEii(var34, 0, 0);
-            SetGameObjectByIndex_0200fd38(var0, var5->unknown_2_, var34);
-            if (var5->unknown_4_ & 1) {
+            ((TextureArena*)(textureArena))->Save();
+            _ZN8Object3D8SetScaleEiii(object, 0x10a, 0x10a, 0x10a);
+            _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
+            SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
+            if (actorEntry->unknown_4_ & 1) {
                 GetZone3D_02012fe4();
-                var8 = LightingManager::GetInstance();
-                var18 = var34->unknown_8_->unknown_54_;
-                Nitro3DNameList* var35 = var18->GetMeshListSafe();
-                unsigned int var36;
-                unsigned int* var37;
-                int var38;
+                lightingManager = LightingManager::GetInstance();
+                model = object->pModel_8_->rawInternalModel_54_;
+                Nitro3DNameList* meshList = model->GetMeshListSafe();
+                unsigned int commandOffset;
+                unsigned int* commandArgs;
+                int argIndex;
 
-                for (var9 = 0; var9 < var18->numMeshes; var9++) {
-                    unsigned char var39;
-                    uint32_t* var40;
+                for (i = 0; i < model->numMeshes; i++) {
+                    unsigned char firstOpcode;
+                    uint32_t* meshOffset;
 
-                    if (var35 != NULL && (var40 = var35->GetEntryByIndex<uint32_t>(var9)))
-                        var17 = (Nitro3DMesh*)((const char*)var35 + *var40);
+                    if (meshList != NULL && (meshOffset = meshList->GetEntryByIndex<uint32_t>(i)))
+                        mesh = (Nitro3DMesh*)((const char*)meshList + *meshOffset);
                     else
-                        var17 = NULL;
+                        mesh = NULL;
 
-                    if (!(var17->flags & 2))
+                    if (!(mesh->flags & 2))
                         continue;
 
-                    var10 = (unsigned char*)var17 + var17->gpuCommandsOffset;
-                    var36 = 0;
-                    while (var36 < var17->gpuCommandsLength) {
-                        var39 = var10[var36];
-                        var11 = var10[var36 + 1];
-                        var12 = var10[var36 + 2];
-                        var13 = var10[var36 + 3];
-                        var36 += 4;
+                    gpuCommands = (unsigned char*)mesh + mesh->gpuCommandsOffset;
+                    commandOffset = 0;
+                    while (commandOffset < mesh->gpuCommandsLength) {
+                        firstOpcode = gpuCommands[commandOffset];
+                        secondOpcode = gpuCommands[commandOffset + 1];
+                        thirdOpcode = gpuCommands[commandOffset + 2];
+                        fourthOpcode = gpuCommands[commandOffset + 3];
+                        commandOffset += 4;
 
-                        int var41 = 0;
-                        var37 = (unsigned int*)(var10 + var36);
+                        int numArgs = 0;
+                        commandArgs = (unsigned int*)(gpuCommands + commandOffset);
 
-                        var38 = 0;
+                        argIndex = 0;
 
-                        if (var8->GetFifoCommandData(var39, &var41))
-                            var37[var38] = var8->ColorTransformTintBrightnessContrast(var37[var38]);
-                        var38 += var41;
+                        if (lightingManager->GetFifoCommandData(firstOpcode, &numArgs))
+                            commandArgs[argIndex] = lightingManager->ColorTransformTintBrightnessContrast(commandArgs[argIndex]);
+                        argIndex += numArgs;
 
-                        if (var8->GetFifoCommandData(var11, &var41))
-                            var37[var38] = var8->ColorTransformTintBrightnessContrast(var37[var38]);
-                        var38 += var41;
+                        if (lightingManager->GetFifoCommandData(secondOpcode, &numArgs))
+                            commandArgs[argIndex] = lightingManager->ColorTransformTintBrightnessContrast(commandArgs[argIndex]);
+                        argIndex += numArgs;
 
-                        if (var8->GetFifoCommandData(var12, &var41))
-                            var37[var38] = var8->ColorTransformTintBrightnessContrast(var37[var38]);
-                        var38 += var41;
+                        if (lightingManager->GetFifoCommandData(thirdOpcode, &numArgs))
+                            commandArgs[argIndex] = lightingManager->ColorTransformTintBrightnessContrast(commandArgs[argIndex]);
+                        argIndex += numArgs;
 
-                        if (var8->GetFifoCommandData(var13, &var41))
-                            var37[var38] = var8->ColorTransformTintBrightnessContrast(var37[var38]);
-                        var38 += var41;
+                        if (lightingManager->GetFifoCommandData(fourthOpcode, &numArgs))
+                            commandArgs[argIndex] = lightingManager->ColorTransformTintBrightnessContrast(commandArgs[argIndex]);
+                        argIndex += numArgs;
 
-                        var36 += 4 * var38;
+                        commandOffset += 4 * argIndex;
                     }
                 }
             }
-            func_ov001_0215ab54(1, var5->unknown_2_, var5->unknown_1_);
-            var1->RemoveTask(var5->unknown_2c_);
-            var5->unknown_31_ = 1;
+            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            loader->RemoveTask(actorEntry->loadTaskId_2c_);
+            actorEntry->unknown_31_ = 1;
             break;
         }
         case 5: {
-            struct Struct_ov001_021539d8* var42 = FindNPCById_0203df78(var2, var5->unknown_8_);
-            if (var42 != 0 && var42->unknown_14_ != 0) {
-                var42->unknown_0_ |= 0x10000;
-                func_ov001_0215ab54(2, FindNPCIndexById_0203dfdc(var2, var5->unknown_8_), var5->unknown_1_);
+            struct Struct_ov001_021539d8* spriteNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
+            if (spriteNPC != 0 && spriteNPC->pSprite_14_ != 0) {
+                spriteNPC->flags_0_ |= 0x10000;
+                func_ov001_0215ab54(2, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);
             }
             break;
         }
         case 3: {
-            void* var43;
-            unsigned int var44;
-            int var45;
-            struct Struct_ov001_021539d8_12* var46;
+            void* fileData;
+            unsigned int fileLength;
+            int spriteCache;
+            struct Struct_ov001_021539d8_12* sprite;
 
-            if (var1->GetDetailedTaskStatus(var5->unknown_2c_) != 2) {
-                var1->RemoveTask(var5->unknown_2c_);
+            if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var14 = func_ov001_0215aab8();
-            var1->GetLoadedFileByID(var5->unknown_2c_, &var43, &var44);
-            var19 = (struct Struct_ov001_021539d8*)var14->Allocate(0x20);
-            var15 = var14->Allocate(0x78);
-            var20 = (struct Struct_ov001_021539d8_2*)var14->Allocate(sizeof(struct Struct_ov001_021539d8_2));
-            var46 = (struct Struct_ov001_021539d8_12*)var14->Allocate(0x9c);
-            if (var19 == 0 || var20 == 0 || var15 == 0 || var46 == 0) {
-                var1->RemoveTask(var5->unknown_2c_);
+            allocator = func_ov001_0215aab8();
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileLength);
+            npc = (struct Struct_ov001_021539d8*)allocator->Allocate(0x20);
+            placement = allocator->Allocate(0x78);
+            npcData = (struct Struct_ov001_021539d8_2*)allocator->Allocate(sizeof(struct Struct_ov001_021539d8_2));
+            sprite = (struct Struct_ov001_021539d8_12*)allocator->Allocate(0x9c);
+            if (npc == 0 || npcData == 0 || placement == 0 || sprite == 0) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            InitNPC_020404c0(var19);
-            InitNPCPlacement_0206bf2c(var15);
-            func_0203c794(var46);
-            var20->unknown_2_ = 3;
-            if (strstr(var5->unknown1_8_, data_ov001_02164bc0) != 0) {
-                var16 = 5;
-                if (strstr(var5->unknown1_8_, data_ov001_02164bc5) != 0) {
-                    var16 = 7;
-                    var46->unknown_50_ |= 8;
+            InitNPC_020404c0(npc);
+            InitNPCPlacement_0206bf2c(placement);
+            func_0203c794(sprite);
+            npcData->npcType_2_ = 3;
+            if (strstr(actorEntry->filename_8_, data_ov001_02164bc0) != 0) {
+                nameLength = 5;
+                if (strstr(actorEntry->filename_8_, data_ov001_02164bc5) != 0) {
+                    nameLength = 7;
+                    sprite->unknown_50_ |= 8;
                 }
-                memcpy(var20->unknown_4_, var5->unknown1_8_ + 9, var16);
-                if (var16 < 7u) {
-                    var20->unknown_4_[var16] = 0;
+                memcpy(npcData->resourceName_4_, actorEntry->filename_8_ + 9, nameLength);
+                if (nameLength < 7u) {
+                    npcData->resourceName_4_[nameLength] = 0;
                 }
             } else {
-                sprintf(var20->unknown_4_, data_ov001_02164bc8, var5->unknown1_8_);
+                sprintf(npcData->resourceName_4_, data_ov001_02164bc8, actorEntry->filename_8_);
             }
-            var19->unknown_14_ = var46;
-            SetNPCPlacement_02040530(var19, var15);
-            SetNPCData_02040520(var19, var20);
-            var45 = func_0203d004(var2);
-            if (var19->unknown_14_ != 0) {
-                var19->unknown_14_->unknown_0_ = var45;
+            npc->pSprite_14_ = sprite;
+            SetNPCPlacement_02040530(npc, placement);
+            SetNPCData_02040520(npc, npcData);
+            spriteCache = func_0203d004(npcManager);
+            if (npc->pSprite_14_ != 0) {
+                npc->pSprite_14_->pSpriteCache_0_ = spriteCache;
             }
-            inline_ov001_021539d8(var19, var5->unknown1_8_ + 9, var14, var21, var43, var44);
-            inline_ov001_021539d8_2(var19, 1);
-            func_020408c8(var19, 0x8f, 0x8f, 0x8f);
-            var5->unknown_2_ = FindFreeNPCSlot_0203e03c(var2);
-            if (var5->unknown_2_ != -1) {
-                SetNPCByIndex_0203dd10(var2, var5->unknown_2_, var19);
-                var19->unknown_0_ |= 0x10000;
-                func_ov001_0215ab54(2, var5->unknown_2_, var5->unknown_1_);
-                var1->RemoveTask(var5->unknown_2c_);
-                var5->unknown_31_ = 1;
+            inline_ov001_021539d8(npc, actorEntry->filename_8_ + 9, allocator, textureArena, fileData, fileLength);
+            inline_ov001_021539d8_2(npc, 1);
+            func_020408c8(npc, 0x8f, 0x8f, 0x8f);
+            actorEntry->index_2_ = FindFreeNPCSlot_0203e03c(npcManager);
+            if (actorEntry->index_2_ != -1) {
+                SetNPCByIndex_0203dd10(npcManager, actorEntry->index_2_, npc);
+                npc->flags_0_ |= 0x10000;
+                func_ov001_0215ab54(2, actorEntry->index_2_, actorEntry->actorIndex_1_);
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
+                actorEntry->unknown_31_ = 1;
             }
             break;
         }
         case 6: {
-            char var47[0x50];
-            struct Struct_ov001_021539d8_8 var48;
-            void* var49;
-            unsigned int var50;
-            unsigned int var51;
-            void* var52;
-            unsigned int var53;
-            SafeAllocator* var54;
-            struct Struct_ov001_021539d8_11* var55;
-            void* var56;
-            int var57;
+            char buffer[0x50];
+            struct Struct_ov001_021539d8_8 loadInfo;
+            void* narcBuffer;
+            unsigned int fileLength;
+            unsigned int fileSize;
+            void* fileData;
+            unsigned int decompressedSize;
+            SafeAllocator* allocator;
+            struct Struct_ov001_021539d8_11* object;
+            void* decompressedData;
+            int isCCHRArchive;
 
-            if (var1->GetDetailedTaskStatus(var5->unknown_2c_) != 2) {
-                var1->RemoveTask(var5->unknown_2c_);
+            if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var54 = func_ov001_0215aab8();
-            var1->GetLoadedFileByID(var5->unknown_2c_, &var49, &var50);
-            var55 = (struct Struct_ov001_021539d8_11*)var54->Allocate(0xac);
-            if (var55 == 0) {
-                var1->RemoveTask(var5->unknown_2c_);
+            allocator = func_ov001_0215aab8();
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &narcBuffer, &fileLength);
+            object = (struct Struct_ov001_021539d8_11*)allocator->Allocate(0xac);
+            if (object == 0) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var57 = 0;
-            if (var1->GetTaskFilename(var5->unknown_2c_, var47)) {
-                if (strstr(var47, data_ov001_02164bb0) != 0 || strstr(var47, data_ov001_02164bb6) != 0) {
-                    var57 = 1;
+            isCCHRArchive = 0;
+            if (loader->GetTaskFilename(actorEntry->loadTaskId_2c_, buffer)) {
+                if (strstr(buffer, data_ov001_02164bb0) != 0 || strstr(buffer, data_ov001_02164bb6) != 0) {
+                    isCCHRArchive = 1;
                 }
             }
-            if (_Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(var49, data_ov001_02164bcb, &var52, &var51, 1) == 0) {
+            if (_Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(narcBuffer, data_ov001_02164bcb, &fileData, &fileSize, 1) == 0) {
                 break;
             }
-            var56 = DecompressLZ77FileIntoAllocatedSpace(var54, var52, &var53);
-            if (var56 == 0) {
+            decompressedData = DecompressLZ77FileIntoAllocatedSpace(allocator, fileData, &decompressedSize);
+            if (decompressedData == 0) {
                 break;
             }
-            ((TextureArena*)(var21))->Restore();
-            _ZN8Object3D10InitializeEv(var55);
-            var48.unknown_4_ = var56;
-            var48.unknown_c_ = var54;
-            var48.unknown_8_ = var53;
-            var48.unknown_10_ = 1;
-            if (var57 == 0) {
-                _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(var55, &var48);
-            } else if (var57 == 1) {
-                _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(var55, &var48, 0);
+            ((TextureArena*)(textureArena))->Restore();
+            _ZN8Object3D10InitializeEv(object);
+            loadInfo.fileData_4_ = decompressedData;
+            loadInfo.allocator_c_ = allocator;
+            loadInfo.fileLength_8_ = decompressedSize;
+            loadInfo.unknown_10_ = 1;
+            if (isCCHRArchive == 0) {
+                _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
+            } else if (isCCHRArchive == 1) {
+                _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(object, &loadInfo, 0);
             }
-            ((TextureArena*)(var21))->Save();
-            _ZN8Object3D8SetScaleEiii(var55, 0x10a, 0x10a, 0x10a);
-            _ZN8Object3D21MaybeSetBCFGAnimationEii(var55, 0, 0);
-            SetGameObjectByIndex_0200fd38(var0, var5->unknown_2_, var55);
-            func_ov001_0215ab54(1, var5->unknown_2_, var5->unknown_1_);
-            var1->RemoveTask(var5->unknown_2c_);
-            var5->unknown_31_ = 1;
+            ((TextureArena*)(textureArena))->Save();
+            _ZN8Object3D8SetScaleEiii(object, 0x10a, 0x10a, 0x10a);
+            _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
+            SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
+            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            loader->RemoveTask(actorEntry->loadTaskId_2c_);
+            actorEntry->unknown_31_ = 1;
             break;
         }
         case 7: {
-            void* var58;
-            unsigned int var59;
+            void* fileData;
+            unsigned int modelLength;
             SafeAllocator* var60;
-            void* var61;
+            void* modelFile;
 
-            if (var1->GetDetailedTaskStatus(var5->unknown_2c_) != 2) {
-                var1->RemoveTask(var5->unknown_2c_);
+            if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
             var60 = func_ov001_0215aab8();
-            var1->GetLoadedFileByID(var5->unknown_2c_, &var58, &var59);
-            struct Struct_ov001_021539d8_11* var62 = (struct Struct_ov001_021539d8_11*)var60->Allocate(0xac);
-            if (var62 == 0) {
-                var1->RemoveTask(var5->unknown_2c_);
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &modelLength);
+            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)var60->Allocate(0xac);
+            if (object == 0) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var61 = var60->Allocate(var59);
-            memcpy(var61, var58, var59);
-            ((TextureArena*)(var21))->Restore();
-            _ZN8Object3D10InitializeEv(var62);
-            _ZN8Object3D16SetModelFromFileEP13SafeAllocatorPvjN7Model3D18TextureStagingModeE(var62, var60, var61, var59, 0);
-            ((TextureArena*)(var21))->Save();
-            _ZN8Object3D8SetScaleEiii(var62, 0x10a, 0x10a, 0x10a);
-            _ZN8Object3D21MaybeSetBCFGAnimationEii(var62, 0, 0);
-            SetGameObjectByIndex_0200fd38(var0, var5->unknown_2_, var62);
-            func_ov001_0215ab54(1, var5->unknown_2_, var5->unknown_1_);
-            var1->RemoveTask(var5->unknown_2c_);
-            var5->unknown_31_ = 1;
+            modelFile = var60->Allocate(modelLength);
+            memcpy(modelFile, fileData, modelLength);
+            ((TextureArena*)(textureArena))->Restore();
+            _ZN8Object3D10InitializeEv(object);
+            _ZN8Object3D16SetModelFromFileEP13SafeAllocatorPvjN7Model3D18TextureStagingModeE(object, var60, modelFile, modelLength, 0);
+            ((TextureArena*)(textureArena))->Save();
+            _ZN8Object3D8SetScaleEiii(object, 0x10a, 0x10a, 0x10a);
+            _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
+            SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
+            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            loader->RemoveTask(actorEntry->loadTaskId_2c_);
+            actorEntry->unknown_31_ = 1;
             break;
         }
         case 8: {
-            struct Struct_ov001_021539d8_8 var63;
-            void* var64;
-            unsigned int var65;
+            struct Struct_ov001_021539d8_8 loadInfo;
+            void* fileData;
+            unsigned int fileLength;
             SafeAllocator* var66;
 
-            if (var1->GetDetailedTaskStatus(var5->unknown_2c_) != 2) {
-                var1->RemoveTask(var5->unknown_2c_);
+            if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
             var66 = func_ov001_0215aab8();
-            var1->GetLoadedFileByID(var5->unknown_2c_, &var64, &var65);
-            struct Struct_ov001_021539d8_11* var67 = (struct Struct_ov001_021539d8_11*)var66->Allocate(0xac);
-            if (var67 == 0) {
-                var1->RemoveTask(var5->unknown_2c_);
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileLength);
+            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)var66->Allocate(0xac);
+            if (object == 0) {
+                loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            ((TextureArena*)(var21))->Restore();
-            _ZN8Object3D10InitializeEv(var67);
-            var63.unknown_4_ = var64;
-            var63.unknown_8_ = var65;
-            var63.unknown_10_ = 1;
-            var63.unknown_c_ = var66;
-            _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(var67, &var63);
-            ((TextureArena*)(var21))->Save();
-            Nitro3D_SetModelPolygonID((Nitro3DModel*)(var67->unknown_8_->unknown_54_), 0x3d);
-            var67->unknown_44_ = 0;
-            var67->unknown_48_ = -0xa000;
-            var67->unknown_4c_ = 0x1000;
-            _ZN8Object3D21MaybeSetBCFGAnimationEii(var67, 0, 0);
-            SetGameObjectByIndex_0200fd38(var0, var5->unknown_2_, var67);
-            _ZN8Object3D10MakeHiddenEv(var67);
-            func_ov001_0215ab54(1, var5->unknown_2_, var5->unknown_1_);
-            var1->RemoveTask(var5->unknown_2c_);
-            var5->unknown_31_ = 1;
+            ((TextureArena*)(textureArena))->Restore();
+            _ZN8Object3D10InitializeEv(object);
+            loadInfo.fileData_4_ = fileData;
+            loadInfo.fileLength_8_ = fileLength;
+            loadInfo.unknown_10_ = 1;
+            loadInfo.allocator_c_ = var66;
+            _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
+            ((TextureArena*)(textureArena))->Save();
+            Nitro3D_SetModelPolygonID((Nitro3DModel*)(object->pModel_8_->rawInternalModel_54_), 0x3d);
+            object->positionX_44_ = 0;
+            object->positionY_48_ = -0xa000;
+            object->positionZ_4c_ = 0x1000;
+            _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
+            SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
+            _ZN8Object3D10MakeHiddenEv(object);
+            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            loader->RemoveTask(actorEntry->loadTaskId_2c_);
+            actorEntry->unknown_31_ = 1;
             break;
         }
         }
-        var5 = var5->unknown_34_;
+        actorEntry = actorEntry->pNext_34_;
     }
 
-    var6 = arg0->unknown_d4_;
-    while (var6 != 0) {
-        if (var6->unknown_2c_ != 0 || var6->unknown_24_ < 0) {
-            var6 = var6->unknown_28_;
+    animationFile = eventTask->pAnimationFiles_d4_;
+    while (animationFile != 0) {
+        if (animationFile->unknown_2c_ != 0 || animationFile->loadTaskId_24_ < 0) {
+            animationFile = animationFile->pNext_28_;
             continue;
         }
-        if (var1->GetDetailedTaskStatus(var6->unknown_24_) == 2) {
-            struct Struct_ov001_021539d8_3* var68 = arg0->unknown_d0_;
-            while (var68 != 0) {
-                if (var68->unknown_1_ == var6->unknown_0_ && var68->unknown_0_0_ != 3 && var68->unknown_0_0_ != 5) {
-                    struct Struct_ov001_021539d8_11* var69 = (struct Struct_ov001_021539d8_11*)var0->GetGameObjectByIndex(var68->unknown_2_);
-                    if (var69 != 0) {
-                        struct Struct_ov001_021539d8_8 var70;
-                        void* var71;
-                        unsigned int var72;
-                        SafeAllocator* var73 = func_ov001_0215aab8();
-                        int var74;
+        if (loader->GetDetailedTaskStatus(animationFile->loadTaskId_24_) == 2) {
+            struct Struct_ov001_021539d8_3* targetEntry = eventTask->pActorEntries_d0_;
+            while (targetEntry != 0) {
+                if (targetEntry->actorIndex_1_ == animationFile->actorIndex_0_ && targetEntry->actorType_0_0_ != 3 && targetEntry->actorType_0_0_ != 5) {
+                    struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)gameState->GetGameObjectByIndex(targetEntry->index_2_);
+                    if (object != 0) {
+                        struct Struct_ov001_021539d8_8 loadInfo;
+                        void* fileData;
+                        unsigned int fileLength;
+                        SafeAllocator* allocator = func_ov001_0215aab8();
+                        int animationType;
 
-                        var1->GetLoadedFileByID(var6->unknown_24_, &var71, &var72);
-                        var74 = 0;
-                        if (var69->unknown_c_ != 0) {
-                            var74 = var69->unknown_c_->unknown_0_0_;
+                        loader->GetLoadedFileByID(animationFile->loadTaskId_24_, &fileData, &fileLength);
+                        animationType = 0;
+                        if (object->loadedAnimationPackageList_c_ != 0) {
+                            animationType = object->loadedAnimationPackageList_c_->animationType_0_0_;
                         }
-                        var70.unknown_c_ = var73;
-                        var70.unknown_4_ = var71;
-                        var70.unknown_8_ = var72;
-                        var70.unknown_10_ = 1;
-                        var70.unknown_1c_ = 3;
-                        if (var74 == 0) {
-                            _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(var69, &var70);
-                        } else if (var74 == 1) {
-                            _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(var69, &var70, 0);
+                        loadInfo.allocator_c_ = allocator;
+                        loadInfo.fileData_4_ = fileData;
+                        loadInfo.fileLength_8_ = fileLength;
+                        loadInfo.unknown_10_ = 1;
+                        loadInfo.packageID_1c_ = 3;
+                        if (animationType == 0) {
+                            _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
+                        } else if (animationType == 1) {
+                            _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(object, &loadInfo, 0);
                         }
-                        _ZN8Object3D21MaybeSetBCFGAnimationEii(var69, 0, 0);
+                        _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
                         break;
                     }
                 }
-                var68 = var68->unknown_34_;
-                var6->unknown_2c_ = 1;
+                targetEntry = targetEntry->pNext_34_;
+                animationFile->unknown_2c_ = 1;
             }
         }
-        var1->RemoveTask(var6->unknown_24_);
-        var6 = var6->unknown_28_;
+        loader->RemoveTask(animationFile->loadTaskId_24_);
+        animationFile = animationFile->pNext_28_;
     }
 
-    if (arg0->unknown_f4_ > -1) {
-        var1->GetDetailedTaskStatus(arg0->unknown_f4_);
-        var1->RemoveTask(arg0->unknown_f4_);
+    if (eventTask->fileLoadTaskId_f4_ > -1) {
+        loader->GetDetailedTaskStatus(eventTask->fileLoadTaskId_f4_);
+        loader->RemoveTask(eventTask->fileLoadTaskId_f4_);
     }
 
-    if (arg0->unknown_f8_0_ != 0) {
-        if (arg0->unknown_f8_0_ & 1) {
-            SetFlags04((GameResources*)var3, 8);
+    if (eventTask->unknown_f8_0_ != 0) {
+        if (eventTask->unknown_f8_0_ & 1) {
+            SetFlags04((GameResources*)resources, 8);
         }
-        if (arg0->unknown_f8_0_ & 2) {
-            SetFlags04((GameResources*)var3, 0x10);
+        if (eventTask->unknown_f8_0_ & 2) {
+            SetFlags04((GameResources*)resources, 0x10);
         }
-        if (arg0->unknown_f8_0_ & 4) {
-            unsigned char var75[4];
-            struct Struct_ov001_021539d8_3* var76;
-            int var77;
+        if (eventTask->unknown_f8_0_ & 4) {
+            unsigned char isCastMember[4];
+            struct Struct_ov001_021539d8_3* memberEntry;
+            int i;
 
-            __clear(var75, 4);
-            for (var76 = arg0->unknown_d0_; var76 != 0; var76 = var76->unknown_34_) {
-                if (var76->unknown_0_0_ == 0 || var76->unknown_0_0_ == 1 || var76->unknown_0_0_ == 9) {
-                    var75[var76->unknown_2_] = 1;
+            __clear(isCastMember, 4);
+            for (memberEntry = eventTask->pActorEntries_d0_; memberEntry != 0; memberEntry = memberEntry->pNext_34_) {
+                if (memberEntry->actorType_0_0_ == 0 || memberEntry->actorType_0_0_ == 1 || memberEntry->actorType_0_0_ == 9) {
+                    isCastMember[memberEntry->index_2_] = 1;
                 }
             }
-            for (var77 = 0; var77 < 4; var77++) {
-                if (var75[var77] == 0) {
-                    struct Struct_ov001_021539d8_11* var78 = (struct Struct_ov001_021539d8_11*)var0->GetGameObjectByIndex(var77);
-                    if (var78 != 0) {
-                        _ZN8Object3D10EnableFlagEi(var78, 1);
+            for (i = 0; i < 4; i++) {
+                if (isCastMember[i] == 0) {
+                    struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)gameState->GetGameObjectByIndex(i);
+                    if (object != 0) {
+                        _ZN8Object3D10EnableFlagEi(object, 1);
                     }
                 }
             }
         }
-        if (arg0->unknown_f8_0_ & 8) {
-            SetFlags04((GameResources*)var3, 0x400);
+        if (eventTask->unknown_f8_0_ & 8) {
+            SetFlags04((GameResources*)resources, 0x400);
         }
-        if (arg0->unknown_f8_0_ & 0x20) {
+        if (eventTask->unknown_f8_0_ & 0x20) {
             GetNPCManager_0203cf4c()->unknown_98_ |= 2;
         }
     }

@@ -117,10 +117,10 @@ extern "C" ARM void func_ov017_021a5cbc(GameResources* arg0) {
         (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = -1;
         for (int var13 = 0; var13 < 7; ++var13) ((OBJSpriteSet::Metatile*)(&reinterpret_cast<Sprite_02043368_2*>(arg0->unknown_41c8)[var13]))->Reset();
         ((OBJSpriteSet*)((char*)static_cast<Struct_02021578*>(arg0->unknown_ptr_41c4)))->Reset();
-        static_cast<Struct_02021578*>(arg0->unknown_ptr_41c4)->unknown_50_ = 0;
+        static_cast<Struct_02021578*>(arg0->unknown_ptr_41c4)->isSubScreen_50_ = 0;
         Struct_02021578* var14 = static_cast<Struct_02021578*>(arg0->unknown_ptr_41c4);
-        var14->unknown_40_ = reinterpret_cast<Sprite_02043368_2*>(arg0->unknown_41c8);
-        var14->unknown_4c_ = 7;
+        var14->pMetatiles_40_ = reinterpret_cast<Sprite_02043368_2*>(arg0->unknown_41c8);
+        var14->metatileCount_4c_ = 7;
         #if defined(jpn)
         (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7b3b, 0);
 #else

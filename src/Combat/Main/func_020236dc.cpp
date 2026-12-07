@@ -33,14 +33,14 @@ struct Struct_020236dc_5 : Struct_020236dc_2 {
     unsigned short unknown_1b2_;
 };
 struct Struct_02021f88 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char hasMapPosition_0_;
+    unsigned char groupNumber_1_;
+    unsigned char zoneCount_2_;
     unsigned char unknown_3_;
-    short* unknown_4_;
+    short* pZoneIds_4_;
     int unknown_8_;
     int unknown_c_;
-    Struct_02021f88* unknown_10_;
+    Struct_02021f88* pNext_10_;
 };
 struct Struct_02021394_2;
 struct Struct_020236dc_6 {
@@ -135,9 +135,9 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
     int var17 = 0;
     Struct_02020554* var18 = GetGameResources()->unknown_ptr_36d0;
     if (var18) {
-        for (Struct_02021f88* var19 = var18->unknown_754_; var19; var19 = var19->unknown_10_) {
-            for (int var20 = 0; var20 < var19->unknown_2_; ++var20) {
-                int var21 = (unsigned short)var19->unknown_4_[var20];
+        for (Struct_02021f88* var19 = var18->unknown_754_; var19; var19 = var19->pNext_10_) {
+            for (int var20 = 0; var20 < var19->zoneCount_2_; ++var20) {
+                int var21 = (unsigned short)var19->pZoneIds_4_[var20];
                 int var22 = (*(Struct_020236dc_3*)(var3->unk_276c + 8)).unknown_12_;
                 if (var21 == var22) {
                     var17 = 1;

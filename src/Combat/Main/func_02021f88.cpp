@@ -76,19 +76,19 @@ extern char data_020ef671[];
 
 struct Struct_02021f88_2 {
     char unknown_0_[0x10];
-    unsigned int unknown_10_;
-    void* unknown_14_;
+    unsigned int tileDataSize_10_;
+    void* pTileData_14_;
 };
 
 struct Struct_02021f88 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char hasMapPosition_0_;
+    unsigned char groupNumber_1_;
+    unsigned char zoneCount_2_;
     unsigned char unknown_3_;
-    short* unknown_4_;
+    short* pZoneIds_4_;
     int unknown_8_;
     int unknown_c_;
-    struct Struct_02021f88* unknown_10_;
+    struct Struct_02021f88* pNext_10_;
 };
 
 static inline SafeAllocator* inline_02021f88(GameResources* arg0, int arg1) {
@@ -113,226 +113,226 @@ static inline char* inline_02021f88_3(char* arg0) {
     return arg0 + Enum_02021f88_8192;
 }
 
-// USA: func_02021f88
-extern "C" ARM void func_02021f88(Struct_02020554* arg0) {
-    char var0[Enum_02021f88_32];
-    char var1[0x10];
-    char var2[0x40];
-    char var3[0x40];
-    void* var4;
-    unsigned int var5;
-    Struct_02021f88_2* var6;
-    void* var7;
-    void* var8;
-    unsigned int var9;
-    unsigned int var10;
+// USA: LoadGrottoMapDisplay_02021f88
+extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisplay) {
+    char floorLabelFilename[Enum_02021f88_32];
+    char minimapName[0x10];
+    char imageInnerFile[0x40];
+    char environInnerFile[0x40];
+    void* fileData;
+    unsigned int length;
+    Struct_02021f88_2* character;
+    void* characterFileData;
+    void* paletteFileData;
+    unsigned int characterFileSize;
+    unsigned int paletteFileSize;
 
-    BackgroundLoader* var11;
-    unsigned short* var12;
-    GameResources* var13;
-    char* var14;
-    char* var15;
-    int var16;
-    SafeAllocator* var17;
+    BackgroundLoader* loader;
+    unsigned short* zone;
+    GameResources* gameResources;
+    char* oamManager;
+    char* bgVRAMManager;
+    int loadStep;
+    SafeAllocator* allocator;
 
     GameState::GetInstance();
-    var11 = BackgroundLoader::GetInstance();
-    var12 = GetZone3D_02012fe4();
-    var13 = GetGameResources();
-    var14 = (char*)func_0203bd08();
-    var15 = (char*)GetBGVRAMManager_0203b628();
-    var16 = arg0->unknown_9c2_;
-    var17 = inline_02021f88(var13, 12);
+    loader = BackgroundLoader::GetInstance();
+    zone = GetZone3D_02012fe4();
+    gameResources = GetGameResources();
+    oamManager = (char*)func_0203bd08();
+    bgVRAMManager = (char*)GetBGVRAMManager_0203b628();
+    loadStep = subScreenDisplay->unknown_9c2_;
+    allocator = inline_02021f88(gameResources, 12);
 
-    if (var16 == 0) {
-        func_02021428(arg0, 0x19);
-        var11->AddFence();
-        arg0->unknown_a10_ = var11->QueueLoadFile(data_020ef5fa, (SafeAllocator*)0);
-        int var18 = *(signed char*)((char*)var12 + Enum_02021f88_9146);
+    if (loadStep == 0) {
+        func_02021428(subScreenDisplay, 0x19);
+        loader->AddFence();
+        subScreenDisplay->unknown_a10_ = loader->QueueLoadFile(data_020ef5fa, (SafeAllocator*)0);
+        int currentGrottoFloor = *(signed char*)((char*)zone + Enum_02021f88_9146);
 #if !defined(jpn)
-        __clear(var0, 0x20);
+        __clear(floorLabelFilename, 0x20);
 #endif
-        if (func_0201b5d8(*var12)) {
-            strcpy(var0, data_020ef613);
+        if (func_0201b5d8(*zone)) {
+            strcpy(floorLabelFilename, data_020ef613);
         } else {
-            sprintf(var0, data_020ef622, var18);
+            sprintf(floorLabelFilename, data_020ef622, currentGrottoFloor);
         }
 #if defined(jpn)
-        arg0->unknown_a14_ = var11->QueueLoadFile(var0, (SafeAllocator*)0);
+        subScreenDisplay->unknown_a14_ = loader->QueueLoadFile(floorLabelFilename, (SafeAllocator*)0);
 #else
-        arg0->unknown_a14_ = var11->QueueLoadFileInGP2(data_020ef632, var0, (SafeAllocator*)0);
+        subScreenDisplay->unknown_a14_ = loader->QueueLoadFileInGP2(data_020ef632, floorLabelFilename, (SafeAllocator*)0);
 #endif
-        if (func_0201b5d8(*var12)) {
-            arg0->unknown_9d0_ = func_02020b98(arg0);
-        } else if (func_0201b5b0(*var12)) {
+        if (func_0201b5d8(*zone)) {
+            subScreenDisplay->unknown_9d0_ = func_02020b98(subScreenDisplay);
+        } else if (func_0201b5b0(*zone)) {
 #if !defined(jpn)
-            __clear(var1, 0x10);
+            __clear(minimapName, 0x10);
 #endif
-            sprintf(var1, data_020ef642, *var12);
-            SetMinimapName_02023b0c((char*)arg0, var1);
+            sprintf(minimapName, data_020ef642, *zone);
+            SetMinimapName_02023b0c((char*)subScreenDisplay, minimapName);
         }
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
-    } else if (var16 == 1) {
-        if (var11->GetTaskStatus(arg0->unknown_a10_) == 0) return;
-        if (var11->GetTaskStatus(arg0->unknown_a14_) == 0) return;
-        func_02021428(arg0, 0x19);
-        if (IsBrightnessWithinValidRange((GameResources*)var13, true) != 0) return;
-        ResetSubScreenDisplay_02020720(arg0);
-        arg0->unknown_14_ = 0;
-        func_02020838(arg0);
-        func_0203b66c(var15);
-        var17->Reset();
-        func_0203bd78(var14);
-        ResetOAMManager_0203bd24(var14);
-        FillBGScreenBuffer_0203b718(var15, 1, 0, 0);
-        FillBGScreenBuffer_0203b718(var15, 1, 1, 0);
-        UploadBGScreenBuffers_0203ba74(var15);
-        for (int var19 = 0; var19 < 0x1c; var19++) {
-            ((OBJSpriteSet::Metatile*)(&arg0->unknown_e8_[var19]))->Reset();
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+    } else if (loadStep == 1) {
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_a10_) == 0) return;
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_a14_) == 0) return;
+        func_02021428(subScreenDisplay, 0x19);
+        if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
+        ResetSubScreenDisplay_02020720(subScreenDisplay);
+        subScreenDisplay->unknown_14_ = 0;
+        func_02020838(subScreenDisplay);
+        func_0203b66c(bgVRAMManager);
+        allocator->Reset();
+        func_0203bd78(oamManager);
+        ResetOAMManager_0203bd24(oamManager);
+        FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, 0);
+        FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 1, 0);
+        UploadBGScreenBuffers_0203ba74(bgVRAMManager);
+        for (int i = 0; i < 0x1c; i++) {
+            ((OBJSpriteSet::Metatile*)(&subScreenDisplay->unknown_e8_[i]))->Reset();
         }
-        ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->Reset();
-        arg0->unknown_94_.unknown_50_ = 1;
-        arg0->unknown_94_.unknown_40_ = arg0->unknown_e8_;
-        arg0->unknown_94_.unknown_4c_ = 0x1b;
-        char* var20 = (char*)GetSpriteTextManager_0203bd14();
-        *(int*)(var20 + Enum_02021f88_1288) = 0x2000;
+        ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->Reset();
+        subScreenDisplay->unknown_94_.isSubScreen_50_ = 1;
+        subScreenDisplay->unknown_94_.pMetatiles_40_ = subScreenDisplay->unknown_e8_;
+        subScreenDisplay->unknown_94_.metatileCount_4c_ = 0x1b;
+        char* spriteTextManager = (char*)GetSpriteTextManager_0203bd14();
+        *(int*)(spriteTextManager + Enum_02021f88_1288) = 0x2000;
         func_0203bd08();
-        char* var21 = (char*)func_0203be4c() + 0x2c0;
-        var20 = (char*)GetSpriteTextManager_0203bd14();
-        *(char**)var20 = var21;
-        if (func_0201b5d8(*var12)) {
-            if (var11->GetTaskStatus(arg0->unknown_9d0_) == 0) return;
+        char* subOAMEntries = (char*)func_0203be4c() + 0x2c0;
+        spriteTextManager = (char*)GetSpriteTextManager_0203bd14();
+        *(char**)spriteTextManager = subOAMEntries;
+        if (func_0201b5d8(*zone)) {
+            if (loader->GetTaskStatus(subScreenDisplay->unknown_9d0_) == 0) return;
         }
-        var4 = 0;
-        var5 = 0;
-        var11->GetLoadedFileByID(arg0->unknown_a10_, &var4, &var5);
-        ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->LoadFromPAC((void*)((struct PacEntry_02020aec*)var4), var5, (SafeAllocator*)(var17));
-        ((OBJSpriteSet*)((int)((char*)&arg0->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->unknown_e8_[9]), 1, 1);
-        ((OBJSpriteSet*)((int)((char*)&arg0->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->unknown_e8_[11]), 1, 1);
-        BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a10_);
-        arg0->unknown_a10_ = -1;
-        var11->GetLoadedFileByID(arg0->unknown_a14_, &var4, &var5);
-        var6 = 0;
-        if (((int)GetCharBlockFromNitroFile((Nitro2DCharacter**)(&var6), (void*)(var4), var5)) != 0) return;
-        char* var22 = (char*)GetMessageWindow_020421a0();
-        char* var23 = *(char**)(var22 + Enum_02021f88_96);
-        VectorizedInvertedMemcpy(var6->unknown_14_, var23, var6->unknown_10_);
+        fileData = 0;
+        length = 0;
+        loader->GetLoadedFileByID(subScreenDisplay->unknown_a10_, &fileData, &length);
+        ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->LoadFromPAC((void*)((struct PacEntry_02020aec*)fileData), length, (SafeAllocator*)(allocator));
+        ((OBJSpriteSet*)((int)((char*)&subScreenDisplay->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[9]), 1, 1);
+        ((OBJSpriteSet*)((int)((char*)&subScreenDisplay->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[11]), 1, 1);
+        BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_a10_);
+        subScreenDisplay->unknown_a10_ = -1;
+        loader->GetLoadedFileByID(subScreenDisplay->unknown_a14_, &fileData, &length);
+        character = 0;
+        if (((int)GetCharBlockFromNitroFile((Nitro2DCharacter**)(&character), (void*)(fileData), length)) != 0) return;
+        char* messageWindow = (char*)GetMessageWindow_020421a0();
+        char* tileBuffer = *(char**)(messageWindow + Enum_02021f88_96);
+        VectorizedInvertedMemcpy(character->pTileData_14_, tileBuffer, character->tileDataSize_10_);
         WaitForVBlank_020c9820();
-        CleanInvalidateCacheRange((const void*)(var23), var6->unknown_10_);
-        LoadToSubObjVRAM((const void*)((int)var23), 0x2c20, var6->unknown_10_);
-        BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a14_);
-        arg0->unknown_a14_ = -1;
-        func_02020aa0(arg0);
-        arg0->unknown_24_ = 0;
-        arg0->unknown_30_ = 0;
-        if (func_0201b5b0(*var12)) {
-            strcpy(arg0->unknown_548_, data_020ef649);
-            arg0->unknown_38_ = 0x2000;
-            arg0->unknown_6c_ = var17->Allocate(0x800);
-            func_02027974(arg0, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(var12)))->floorMap_.pMapAdjacencyData, arg0->unknown_6c_);
-            arg0->unknown_18_ = -1;
-            arg0->unknown_1c_ = -1;
-            Struct_02021f88* var24 = (Struct_02021f88*)var17->Allocate(0x14);
-            if (var24 == 0) return;
-            var24->unknown_0_ = 0;
-            var24->unknown_2_ = 1;
-            var24->unknown_4_ = (short*)var17->Allocate(var24->unknown_2_ * 2);
-            if (var24->unknown_4_ == 0) return;
-            for (int var25 = 0; var25 < var24->unknown_2_; var25++) {
-                var24->unknown_4_[var25] = *var12;
+        CleanInvalidateCacheRange((const void*)(tileBuffer), character->tileDataSize_10_);
+        LoadToSubObjVRAM((const void*)((int)tileBuffer), 0x2c20, character->tileDataSize_10_);
+        BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_a14_);
+        subScreenDisplay->unknown_a14_ = -1;
+        func_02020aa0(subScreenDisplay);
+        subScreenDisplay->unknown_24_ = 0;
+        subScreenDisplay->unknown_30_ = 0;
+        if (func_0201b5b0(*zone)) {
+            strcpy(subScreenDisplay->unknown_548_, data_020ef649);
+            subScreenDisplay->unknown_38_ = 0x2000;
+            subScreenDisplay->unknown_6c_ = allocator->Allocate(0x800);
+            func_02027974(subScreenDisplay, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(zone)))->floorMap_.pMapAdjacencyData, subScreenDisplay->unknown_6c_);
+            subScreenDisplay->unknown_18_ = -1;
+            subScreenDisplay->unknown_1c_ = -1;
+            Struct_02021f88* group = (Struct_02021f88*)allocator->Allocate(0x14);
+            if (group == 0) return;
+            group->hasMapPosition_0_ = 0;
+            group->zoneCount_2_ = 1;
+            group->pZoneIds_4_ = (short*)allocator->Allocate(group->zoneCount_2_ * 2);
+            if (group->pZoneIds_4_ == 0) return;
+            for (int i = 0; i < group->zoneCount_2_; i++) {
+                group->pZoneIds_4_[i] = *zone;
             }
-            Struct_02021f88* var26 = arg0->unknown_754_;
-            var24->unknown_1_ = var26 ? var26->unknown_1_ + 1 : 1;
-            var24->unknown_10_ = arg0->unknown_754_;
-            arg0->unknown_754_ = var24;
+            Struct_02021f88* head = subScreenDisplay->unknown_754_;
+            group->groupNumber_1_ = head ? head->groupNumber_1_ + 1 : 1;
+            group->pNext_10_ = subScreenDisplay->unknown_754_;
+            subScreenDisplay->unknown_754_ = group;
         } else {
 #if defined(jpn)
-            RunMinimapScript_02020c18(arg0, arg0->unknown_9d0_, var17);
+            RunMinimapScript_02020c18(subScreenDisplay, subScreenDisplay->unknown_9d0_, allocator);
 #else
-            RunMinimapScript_02020c18(arg0, &arg0->unknown_9d0_, var17);
+            RunMinimapScript_02020c18(subScreenDisplay, &subScreenDisplay->unknown_9d0_, allocator);
 #endif
         }
-        var11->AddFence();
-        sprintf(var2, data_020ef5b9, arg0->unknown_548_);
-        arg0->unknown_9d4_ = var11->QueueLoadFileInGP2(
-            *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), var2, (SafeAllocator*)0);
-        if (func_0201b5d8(*var12)) {
-            for (int var27 = 0; var27 < arg0->unknown_24_; var27++) {
-                sprintf(var2, data_020ef5b9,
-                        arg0->unknown_20_[var27].unknown_4_);
-                arg0->unknown_9d8_[var27] = var11->QueueLoadFileInGP2(
-                    *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), var2, (SafeAllocator*)0);
+        loader->AddFence();
+        sprintf(imageInnerFile, data_020ef5b9, subScreenDisplay->unknown_548_);
+        subScreenDisplay->unknown_9d4_ = loader->QueueLoadFileInGP2(
+            *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), imageInnerFile, (SafeAllocator*)0);
+        if (func_0201b5d8(*zone)) {
+            for (int i = 0; i < subScreenDisplay->unknown_24_; i++) {
+                sprintf(imageInnerFile, data_020ef5b9,
+                        subScreenDisplay->unknown_20_[i].pName_4_);
+                subScreenDisplay->unknown_9d8_[i] = loader->QueueLoadFileInGP2(
+                    *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), imageInnerFile, (SafeAllocator*)0);
             }
         }
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
-    } else if (var16 == 2) {
-        if (var11->GetTaskStatus(arg0->unknown_9d4_) == 0) return;
-        if (func_0201b5d8(*var12)) {
-            for (int var28 = 0; var28 < arg0->unknown_24_; var28++) {
-                if (var11->GetTaskStatus(arg0->unknown_9d8_[var28]) == 0) return;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+    } else if (loadStep == 2) {
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_9d4_) == 0) return;
+        if (func_0201b5d8(*zone)) {
+            for (int i = 0; i < subScreenDisplay->unknown_24_; i++) {
+                if (loader->GetTaskStatus(subScreenDisplay->unknown_9d8_[i]) == 0) return;
             }
         }
 #if defined(jpn)
-        func_02020fc4(arg0, arg0->unknown_9d4_, var17);
+        func_02020fc4(subScreenDisplay, subScreenDisplay->unknown_9d4_, allocator);
 #else
-        func_02020fc4(arg0, &arg0->unknown_9d4_, var17);
+        func_02020fc4(subScreenDisplay, &subScreenDisplay->unknown_9d4_, allocator);
 #endif
-        if (func_0201b5b0(*var12)) {
-            arg0->unknown_70_ = arg0->unknown_74_ + 1;
-            char* var29 = inline_02021f88_2(var12);
-            ((BGLayer*)(&arg0->unknown_4c_))->Reset();
-            arg0->unknown_4c_.isSubScreen_1c_0_ = 1;
-            arg0->unknown_4c_.bgIndex_1c_4_ = 0;
-            arg0->unknown_4c_.unknown_0_ = arg0->unknown_70_ << 5;
-            var11->AddFence();
-            ActiveGrottoClass* var30 = (ActiveGrottoClass*)(var29 + Enum_02021f88_8192);
-            if (var30->GetActiveGrottoEnviron() == 0) {
-                sprintf(var3, data_020ef654);
+        if (func_0201b5b0(*zone)) {
+            subScreenDisplay->unknown_70_ = subScreenDisplay->unknown_74_ + 1;
+            char* var29 = inline_02021f88_2(zone);
+            ((BGLayer*)(&subScreenDisplay->unknown_4c_))->Reset();
+            subScreenDisplay->unknown_4c_.isSubScreen_1c_0_ = 1;
+            subScreenDisplay->unknown_4c_.bgIndex_1c_4_ = 0;
+            subScreenDisplay->unknown_4c_.unknown_0_ = subScreenDisplay->unknown_70_ << 5;
+            loader->AddFence();
+            ActiveGrottoClass* grotto = (ActiveGrottoClass*)(var29 + Enum_02021f88_8192);
+            if (grotto->GetActiveGrottoEnviron() == 0) {
+                sprintf(environInnerFile, data_020ef654);
             } else {
-                sprintf(var3, data_020ef65d, var30->GetActiveGrottoEnviron());
+                sprintf(environInnerFile, data_020ef65d, grotto->GetActiveGrottoEnviron());
             }
-            arg0->unknown_a18_ = var11->QueueLoadFileInGP2(
-                *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), var3, (SafeAllocator*)0);
-            if (var30->GetActiveGrottoEnviron() == 0) {
-                sprintf(var3, data_020ef668);
+            subScreenDisplay->unknown_a18_ = loader->QueueLoadFileInGP2(
+                *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
+            if (grotto->GetActiveGrottoEnviron() == 0) {
+                sprintf(environInnerFile, data_020ef668);
             } else {
-                sprintf(var3, data_020ef671, var30->GetActiveGrottoEnviron());
+                sprintf(environInnerFile, data_020ef671, grotto->GetActiveGrottoEnviron());
             }
-            arg0->unknown_a1c_ = var11->QueueLoadFileInGP2(
-                *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), var3, (SafeAllocator*)0);
+            subScreenDisplay->unknown_a1c_ = loader->QueueLoadFileInGP2(
+                *(const char**)((char*)&data_020ef460 + 8 - Enum_02021f88_0_2), environInnerFile, (SafeAllocator*)0);
         } else {
-            func_020210f8((char*)arg0, arg0->unknown_9d8_, var17);
+            func_020210f8((char*)subScreenDisplay, subScreenDisplay->unknown_9d8_, allocator);
         }
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
-    } else if (var16 == 3) {
-        if (func_0201b5b0(*var12)) {
-            if (var11->GetTaskStatus(arg0->unknown_a18_) == 0) return;
-            if (var11->GetTaskStatus(arg0->unknown_a1c_) == 0) return;
-            var7 = 0;
-            var8 = 0;
-            var9 = 0;
-            var10 = 0;
-            var11->GetLoadedFileByID(arg0->unknown_a18_, &var7, &var9);
-            var9 = (var9 + 3) & ~3;
-            var11->GetLoadedFileByID(arg0->unknown_a1c_, &var8, &var10);
-            var10 = (var10 + 3) & ~3;
-            ((BGLayer*)(&arg0->unknown_4c_))->ProcessGraphicsFile((const void*)var7, (SafeAllocator*)var17, var9);
-            ((BGLayer*)(&arg0->unknown_4c_))->ProcessGraphicsFile((const void*)var8, (SafeAllocator*)var17, var10);
-            BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a18_);
-            arg0->unknown_a18_ = -1;
-            BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a1c_);
-            arg0->unknown_a1c_ = -1;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+    } else if (loadStep == 3) {
+        if (func_0201b5b0(*zone)) {
+            if (loader->GetTaskStatus(subScreenDisplay->unknown_a18_) == 0) return;
+            if (loader->GetTaskStatus(subScreenDisplay->unknown_a1c_) == 0) return;
+            characterFileData = 0;
+            paletteFileData = 0;
+            characterFileSize = 0;
+            paletteFileSize = 0;
+            loader->GetLoadedFileByID(subScreenDisplay->unknown_a18_, &characterFileData, &characterFileSize);
+            characterFileSize = (characterFileSize + 3) & ~3;
+            loader->GetLoadedFileByID(subScreenDisplay->unknown_a1c_, &paletteFileData, &paletteFileSize);
+            paletteFileSize = (paletteFileSize + 3) & ~3;
+            ((BGLayer*)(&subScreenDisplay->unknown_4c_))->ProcessGraphicsFile((const void*)characterFileData, (SafeAllocator*)allocator, characterFileSize);
+            ((BGLayer*)(&subScreenDisplay->unknown_4c_))->ProcessGraphicsFile((const void*)paletteFileData, (SafeAllocator*)allocator, paletteFileSize);
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_a18_);
+            subScreenDisplay->unknown_a18_ = -1;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_a1c_);
+            subScreenDisplay->unknown_a1c_ = -1;
         }
-        func_0202445c(arg0);
-        RebuildPartyOrders_ov017_02191234(var13);
-        arg0->unknown_55c_ = 1;
-        arg0->unknown_9c4_ = 1;
-        arg0->unknown_9c8_ = 0;
-        arg0->unknown_9c3_ = 0;
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        func_0202445c(subScreenDisplay);
+        RebuildPartyOrders_ov017_02191234(gameResources);
+        subScreenDisplay->unknown_55c_ = 1;
+        subScreenDisplay->unknown_9c4_ = 1;
+        subScreenDisplay->unknown_9c8_ = 0;
+        subScreenDisplay->unknown_9c3_ = 0;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
         WaitForVBlank_020c9820();
-        DrawSubScreenDisplay_0202343c(arg0);
-        InvalidatePartyMapIcons_02026b7c((unsigned char*)arg0);
-        func_02026bdc(arg0, 0);
+        DrawSubScreenDisplay_0202343c(subScreenDisplay);
+        InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
+        func_02026bdc(subScreenDisplay, 0);
     }
 }

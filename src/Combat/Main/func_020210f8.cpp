@@ -12,7 +12,7 @@ extern "C" void func_0203bb3c(Struct_02020fc4_2 *arg0, char *arg1, SafeAllocator
 
 struct Struct_020210f8 {
     int unknown_0_;
-    char *unknown_4_;
+    char *pName_4_;
     char unknown_8_[0x1c];
 };
 

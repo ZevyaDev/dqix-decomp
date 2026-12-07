@@ -194,9 +194,9 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
             ((OBJSpriteSet::Metatile*)(&arg0->unknown_e8_[var12]))->Reset();
         }
         ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->Reset();
-        arg0->unknown_94_.unknown_50_ = 1;
-        arg0->unknown_94_.unknown_40_ = arg0->unknown_e8_;
-        arg0->unknown_94_.unknown_4c_ = 0x18;
+        arg0->unknown_94_.isSubScreen_50_ = 1;
+        arg0->unknown_94_.pMetatiles_40_ = arg0->unknown_e8_;
+        arg0->unknown_94_.metatileCount_4c_ = 0x18;
         ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->LoadFromPAC((void*)((struct PacEntry_02020aec*)var1), var2, (SafeAllocator*)(var8));
         ((OBJSpriteSet*)((int)((char*)&arg0->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->unknown_e8_[9]), 1, 1);
         ((OBJSpriteSet*)((int)((char*)&arg0->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->unknown_e8_[11]), 1, 1);

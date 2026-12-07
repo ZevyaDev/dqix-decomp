@@ -14,14 +14,14 @@ extern "C" void SetPartyMemberMinimapZoneGroupNumber_02053f6c(void *, unsigned c
 extern "C" int func_0201b5d8(int);
 
 struct Struct_02021f88 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char hasMapPosition_0_;
+    unsigned char groupNumber_1_;
+    unsigned char zoneCount_2_;
     unsigned char unknown_3_;
-    short *unknown_4_;
+    short *pZoneIds_4_;
     int unknown_8_;
     int unknown_c_;
-    struct Struct_02021f88 *unknown_10_;
+    struct Struct_02021f88 *pNext_10_;
 };
 
 struct Struct_02026bdc {
@@ -77,24 +77,24 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
                 var7 = var7 / 100 * 100;
             }
             while (var5 != 0 && var6 == 0) {
-                for (int var8 = 0; var8 < var5->unknown_2_ && var6 == 0; var8++) {
-                    int var9 = static_cast<unsigned short>(var5->unknown_4_[var8]);
+                for (int var8 = 0; var8 < var5->zoneCount_2_ && var6 == 0; var8++) {
+                    int var9 = static_cast<unsigned short>(var5->pZoneIds_4_[var8]);
                     if (var9 < 20000 || var9 > 29999) {
                         var9 = var9 / 100 * 100;
                     }
                     if (var9 == var7) {
                         var3->unknown_18c_ |= 8;
-                        if (var5->unknown_0_ == 0) {
+                        if (var5->hasMapPosition_0_ == 0) {
                             var3->unknown_18c_ &= ~0x10;
                         } else {
                             var3->unknown_18c_ |= 0x10;
                             SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
-                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->unknown_1_);
+                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->groupNumber_1_);
                         }
                         var6 = 1;
                     }
                 }
-                var5 = var5->unknown_10_;
+                var5 = var5->pNext_10_;
             }
         } else if (func_0201b5d8(var7) != 0) {
             GameObject *var10 = var1->GetUnknownGameObject();
@@ -108,20 +108,20 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
             }
         } else {
             while (var5 != 0 && var6 == 0) {
-                for (int var12 = 0; var12 < var5->unknown_2_ && var6 == 0; var12++) {
-                    if (var7 == static_cast<unsigned short>(var5->unknown_4_[var12])) {
+                for (int var12 = 0; var12 < var5->zoneCount_2_ && var6 == 0; var12++) {
+                    if (var7 == static_cast<unsigned short>(var5->pZoneIds_4_[var12])) {
                         var3->unknown_18c_ |= 8;
-                        if (var5->unknown_0_ == 0) {
+                        if (var5->hasMapPosition_0_ == 0) {
                             var3->unknown_18c_ &= ~0x10;
                         } else {
                             var3->unknown_18c_ |= 0x10;
                             SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
-                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->unknown_1_);
+                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->groupNumber_1_);
                         }
                         var6 = 1;
                     }
                 }
-                var5 = var5->unknown_10_;
+                var5 = var5->pNext_10_;
             }
         }
         if (var6 == 0) {

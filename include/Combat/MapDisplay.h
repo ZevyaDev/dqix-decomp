@@ -6,7 +6,7 @@
 
 struct Struct_020210f8 {
     int unknown_0_;
-    char* unknown_4_;
+    char* pName_4_;
     char unknown_8_[0x1c];
 };
 
@@ -23,11 +23,11 @@ struct Sprite_02043368_2 {
 
 struct Struct_02021578 {
     unsigned char unknown_0_[0x40];
-    Sprite_02043368_2* unknown_40_;
+    Sprite_02043368_2* pMetatiles_40_;
     unsigned char unknown_44_[8];
-    unsigned short unknown_4c_;
+    unsigned short metatileCount_4c_;
     unsigned short unknown_4e_;
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
     unsigned char unknown_51_[3];
 };
 

@@ -155,9 +155,9 @@ extern "C" ARM void func_02021578(Struct_02020554* arg0) {
             ((OBJSpriteSet::Metatile*)(&arg0->unknown_e8_[var6]))->Reset();
         }
         ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->Reset();
-        arg0->unknown_94_.unknown_50_ = 1;
-        arg0->unknown_94_.unknown_40_ = arg0->unknown_e8_;
-        arg0->unknown_94_.unknown_4c_ = 0x1c;
+        arg0->unknown_94_.isSubScreen_50_ = 1;
+        arg0->unknown_94_.pMetatiles_40_ = arg0->unknown_e8_;
+        arg0->unknown_94_.metatileCount_4c_ = 0x1c;
         int var15 = var9->unknown_c_low_;
         if (var15 == 0) {
             arg0->unknown_14_ = 3;
@@ -204,7 +204,7 @@ extern "C" ARM void func_02021578(Struct_02020554* arg0) {
             data_020ef460[REGION_VALUE(1, 2)], var2, (SafeAllocator*)0);
         for (var7 = 0; var7 < arg0->unknown_24_; var7++) {
             sprintf(var2, &data_020ef5b9,
-                    (arg0->unknown_20_)[var7].unknown_4_);
+                    (arg0->unknown_20_)[var7].pName_4_);
             arg0->unknown_9d8_[var7] = var4->QueueLoadFileInGP2(
                 data_020ef460[REGION_VALUE(1, 2)], var2, (SafeAllocator*)0);
         }

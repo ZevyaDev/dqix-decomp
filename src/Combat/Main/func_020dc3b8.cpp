@@ -2,9 +2,9 @@
 #include "Resource/GameResources.h"
 
 struct Struct_02022d78;
-extern "C" void func_02022d78(struct Struct_02022d78*, int);
+extern "C" void StartMapDisplayMode_02022d78(struct Struct_02022d78*, int);
 
 // USA: func_020dc3b8
 extern "C" ARM void func_020dc3b8(void) {
-    func_02022d78((struct Struct_02022d78*)GetGameResources()->unknown_ptr_36d0, 2);
+    StartMapDisplayMode_02022d78((struct Struct_02022d78*)GetGameResources()->unknown_ptr_36d0, 2);
 }
