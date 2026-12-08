@@ -10,7 +10,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void func_ov017_021d035c(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 extern "C" int func_ov001_02154c64(void* arg0);
-extern "C" void func_ov001_021539d8(void* arg0);
+extern "C" void SetupEventActors_ov001_021539d8(void* eventTask);
 extern "C" int func_ov001_02153948(unsigned short arg0);
 
 struct Struct_ov001_02154de4 {
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0) {
 	if (func_ov001_02154c64(arg0) != 0) {
 		return 0x11;
 	}
-	func_ov001_021539d8(arg0);
+	SetupEventActors_ov001_021539d8(arg0);
 	func_ov001_02153948(arg0->unknown_4a_);
 	return 4;
 }

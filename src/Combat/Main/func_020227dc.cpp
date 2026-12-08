@@ -136,9 +136,9 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
     }
 
     ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->Reset();
-    arg0->unknown_94_.unknown_50_ = 1;
-    arg0->unknown_94_.unknown_40_ = arg0->unknown_e8_;
-    arg0->unknown_94_.unknown_4c_ = 0x1c;
+    arg0->unknown_94_.isSubScreen_50_ = 1;
+    arg0->unknown_94_.pMetatiles_40_ = arg0->unknown_e8_;
+    arg0->unknown_94_.metatileCount_4c_ = 0x1c;
     arg0->unknown_14_ = 1;
 #if defined(jpn)
     func_02020aec(arg0, arg0->unknown_a24_, var6);
