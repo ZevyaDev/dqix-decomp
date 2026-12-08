@@ -111,7 +111,7 @@ extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
 extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* window, int arg1);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" void SetTitleState_02012010(void* gameState, int state);
 

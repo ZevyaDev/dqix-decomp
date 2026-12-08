@@ -154,9 +154,9 @@ extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex)
 
 struct BattleJoinRecord_0207d7f4;
 extern "C" void RemoveBattleJoinRecord_0207da7c(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
-extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
+extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct ActiveZone_020fdd44;
 extern "C" struct ActiveZone_020fdd44* FindCurrentActiveZone_02027cb0(void);

@@ -138,7 +138,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
-extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 

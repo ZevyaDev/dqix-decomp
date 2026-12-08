@@ -18,7 +18,7 @@ enum { Enum_0202b1f4_23752 = 0x5cc8 };
 
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int func_0202b284(int arg0, int arg1);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021c37a4(void);

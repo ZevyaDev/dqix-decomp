@@ -46,13 +46,13 @@ extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState *gameState);
 extern "C" GameObject *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
-extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);
 extern "C" char *func_020a83b0(struct Struct_020a83b0 *arg0, int arg1);
 extern "C" char *FindActionData_02079e2c(char *actionTables, int actionId);
 extern "C" void SpendMP_02048350(struct PartyMember_02048350_2 *member, int mpCost);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void *GetZoneEntry_0200fd0c(GameState *gameState);
-extern "C" void VectorizedMemset(void *dst, int value, unsigned int length);
+extern "C" void VectorizedMemset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void *SetZoneEntry_0200fcfc(void *gameState, const void *zoneEntry);
 extern "C" void QueueTeleportTask_ov017_021acd30(char *gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char *task, int isFullReset);
