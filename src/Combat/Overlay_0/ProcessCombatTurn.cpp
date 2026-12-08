@@ -146,7 +146,7 @@ struct Struct_02010088;
 extern "C" int IsDead_02010088(Struct_02010088*);
 struct GameObject;
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
-extern "C" int func_ov000_021599dc(GameObject*);
+extern "C" int HasTwocusPocus_ov000_021599dc(GameObject*);
 extern "C" Struct_ov000_0215767c_10* GetNextBattleAction_ov000_0215e9d8(void* battle);
 extern "C" Struct_ov000_0215767c_8* GetNextActionActor_ov000_0215e918(void* battle);
 struct BattleAction_ov000_0215440c;
@@ -486,7 +486,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             }
         }
 
-        int var66 = func_ov000_021599dc((GameObject*)var63);
+        int var66 = HasTwocusPocus_ov000_021599dc((GameObject*)var63);
         Struct_ov000_0215767c_10* var67 = GetNextBattleAction_ov000_0215e9d8(arg0);
         if (var67 == 0) {
             break;

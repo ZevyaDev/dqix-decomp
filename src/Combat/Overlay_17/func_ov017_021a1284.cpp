@@ -109,7 +109,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" void func_ov023_021e31b0(Struct_ov017_021a1284_7*, unsigned char*, int);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov023_021e338c(char*);
-extern "C" void func_ov023_021e3030(Struct_ov017_021a1284_8*);
+extern "C" void UpdateEquipMenu_ov023_021e3030(Struct_ov017_021a1284_8*);
 extern "C" void ReleaseEquipMenu_ov017_021a18c8(Struct_ov017_021a1284*);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources*);
 extern "C" void ResumeNPCGraphics_0203d018(unsigned char*);
@@ -229,7 +229,7 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
         task->step_22_ = 3;
     } else if (task->step_22_ == 3) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov023_021e338c((char*)task->pEquipMenu_1c_);
-        func_ov023_021e3030(task->pEquipMenu_1c_);
+        UpdateEquipMenu_ov023_021e3030(task->pEquipMenu_1c_);
         if (task->pEquipMenu_1c_->state_4e6_ < 0) task->step_22_ = 4;
     } else if (task->step_22_ == 4) {
         ReleaseEquipMenu_ov017_021a18c8(task);
