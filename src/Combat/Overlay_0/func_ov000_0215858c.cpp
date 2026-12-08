@@ -19,10 +19,10 @@ struct Struct_ov000_0215858c {
     unsigned char unknown_3b_2_ : 6;
     unsigned char unknown_3c_;
     char unknown_3d_[0x41];
-    unsigned char unknown_7e_;
+    unsigned char rageTurns_7e_;
     char unknown_7f_[3];
-    unsigned char unknown_82_;
-    unsigned char unknown_83_;
+    unsigned char dazzleWearOffCount_82_;
+    unsigned char spellcastingBlockWearOffCount_83_;
     unsigned char reflectWearOffCount_84_;
     unsigned char vanishWearOffCount_85_;
     unsigned char feelTheBurnWearOffCount_86_;
@@ -32,15 +32,15 @@ struct Struct_ov000_0215858c {
     unsigned char almaMaterWearOffCount_8a_;
     char unknown_8b_[2];
     unsigned char fourceWearOffCount_8d_;
-    unsigned char unknown_8e_;
-    unsigned char unknown_8f_;
-    unsigned char unknown_90_;
+    unsigned char holyImpregnableWearOffCount_8e_;
+    unsigned char fireBarrierWearOffCount_8f_;
+    unsigned char iceBarrierWearOffCount_90_;
     unsigned char attackBuffWearOffCount_91_;
-    unsigned char unknown_92_;
-    unsigned char unknown_93_;
-    unsigned char unknown_94_;
-    unsigned char unknown_95_;
-    unsigned char unknown_96_;
+    unsigned char defenseBuffWearOffCount_92_;
+    unsigned char agilityBuffWearOffCount_93_;
+    unsigned char charmBuffWearOffCount_94_;
+    unsigned char magicalMightBuffWearOffCount_95_;
+    unsigned char magicalMendingBuffWearOffCount_96_;
     unsigned char spellResistanceBuffWearOffCount_97_;
     unsigned char breathResistanceBuffWearOffCount_98_;
     unsigned char blockChanceBuffWearOffCount_99_;
@@ -48,10 +48,10 @@ struct Struct_ov000_0215858c {
     unsigned char unknown_9b_;
     unsigned char unknown_9c_;
     char unknown_9d_;
-    unsigned char unknown_9e_;
+    unsigned char eerieLightWearOffCount_9e_;
     char unknown_9f_;
     unsigned char twocusPocusWearOffCount_a0_;
-    unsigned char unknown_a1_;
+    unsigned char rageWearOffCount_a1_;
 };
 
 #define AILMENTS(combatant) ((struct Struct_ov000_0215858c*)(combatant)->currentStats_)
@@ -149,11 +149,11 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         if (result == 0) {
             return;
         }
-        if (stats->unknown_7e_ != 0) {
-            stats->unknown_7e_ = stats->unknown_7e_ - 1;
-            if (stats->unknown_7e_ == 0) {
-                stats->unknown_7e_ = 0;
-                stats->unknown_a1_ = 1;
+        if (stats->rageTurns_7e_ != 0) {
+            stats->rageTurns_7e_ = stats->rageTurns_7e_ - 1;
+            if (stats->rageTurns_7e_ == 0) {
+                stats->rageTurns_7e_ = 0;
+                stats->rageWearOffCount_a1_ = 1;
             }
         }
 
@@ -171,16 +171,16 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
             isTargetGone = 1;
         }
         if (isTargetGone != 0) {
-            stats->unknown_a1_ = 0;
+            stats->rageWearOffCount_a1_ = 0;
             ClearRage_02088e64((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x164, 0);
-        } else if (stats->unknown_a1_ != 0) {
-            int var8 = stats->unknown_a1_ - 1;
+        } else if (stats->rageWearOffCount_a1_ != 0) {
+            int var8 = stats->rageWearOffCount_a1_ - 1;
             float wearOffChance = data_ov000_02182ad4[var8 & 0xff];
             float var10 = roll;
-            stats->unknown_a1_ = var8;
+            stats->rageWearOffCount_a1_ = var8;
             if (wearOffChance > var10) {
-                stats->unknown_a1_ = 0;
+                stats->rageWearOffCount_a1_ = 0;
                 ClearRage_02088e64((unsigned char*)combatant->currentStats_);
                 int isPartyMember = (combatantId >= 0 && combatantId <= 3);
                 if (isPartyMember == 0) {
@@ -191,27 +191,27 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02156b20(combatant) != 0 && stats->unknown_82_ != 0) {
+    if (func_ov000_02156b20(combatant) != 0 && stats->dazzleWearOffCount_82_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_82_ = stats->unknown_82_ - 1;
-        if (data_ov000_02182bd4[stats->unknown_82_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_82_ = 0;
+        stats->dazzleWearOffCount_82_ = stats->dazzleWearOffCount_82_ - 1;
+        if (data_ov000_02182bd4[stats->dazzleWearOffCount_82_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->dazzleWearOffCount_82_ = 0;
             ClearDazzle_02088874((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1c7, 0);
         }
     }
 
-    if (func_ov000_0215985c(combatant) != 0 && stats->unknown_83_ != 0) {
+    if (func_ov000_0215985c(combatant) != 0 && stats->spellcastingBlockWearOffCount_83_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_83_ = stats->unknown_83_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_83_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_83_ = 0;
+        stats->spellcastingBlockWearOffCount_83_ = stats->spellcastingBlockWearOffCount_83_ - 1;
+        if (data_ov000_02182ad4[stats->spellcastingBlockWearOffCount_83_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->spellcastingBlockWearOffCount_83_ = 0;
             ClearSpellcastingBlock_020888c4((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1d6, 0x2d);
         }
@@ -325,53 +325,53 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02156c94(combatant) != 0 && stats->unknown_8e_ != 0) {
+    if (func_ov000_02156c94(combatant) != 0 && stats->holyImpregnableWearOffCount_8e_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_8e_ = stats->unknown_8e_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_8e_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_8e_ = 0;
+        stats->holyImpregnableWearOffCount_8e_ = stats->holyImpregnableWearOffCount_8e_ - 1;
+        if (data_ov000_02182ad4[stats->holyImpregnableWearOffCount_8e_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->holyImpregnableWearOffCount_8e_ = 0;
             ClearHolyImpregnable_02088cf4((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x25d, 0);
         }
     }
 
-    if (func_ov000_02156cac(combatant) != 0 && stats->unknown_9e_ != 0) {
+    if (func_ov000_02156cac(combatant) != 0 && stats->eerieLightWearOffCount_9e_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_9e_ = stats->unknown_9e_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_9e_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_9e_ = 0;
+        stats->eerieLightWearOffCount_9e_ = stats->eerieLightWearOffCount_9e_ - 1;
+        if (data_ov000_02182ad4[stats->eerieLightWearOffCount_9e_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->eerieLightWearOffCount_9e_ = 0;
             ClearEerieLight_02088d4c((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x25e, 0);
         }
     }
 
-    if (func_ov000_021598ec(combatant) != 0 && stats->unknown_8f_ != 0) {
+    if (func_ov000_021598ec(combatant) != 0 && stats->fireBarrierWearOffCount_8f_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_8f_ = stats->unknown_8f_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_8f_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_8f_ = 0;
+        stats->fireBarrierWearOffCount_8f_ = stats->fireBarrierWearOffCount_8f_ - 1;
+        if (data_ov000_02182ad4[stats->fireBarrierWearOffCount_8f_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->fireBarrierWearOffCount_8f_ = 0;
             ClearFireBarrier_02088c38((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1cc, 0);
         }
     }
 
-    if (func_ov000_02159904(combatant) != 0 && stats->unknown_90_ != 0) {
+    if (func_ov000_02159904(combatant) != 0 && stats->iceBarrierWearOffCount_90_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_90_ = stats->unknown_90_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_90_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_90_ = 0;
+        stats->iceBarrierWearOffCount_90_ = stats->iceBarrierWearOffCount_90_ - 1;
+        if (data_ov000_02182ad4[stats->iceBarrierWearOffCount_90_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->iceBarrierWearOffCount_90_ = 0;
             ClearIceBarrier_02088c9c((unsigned char*)combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1cd, 0);
         }
@@ -391,70 +391,70 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (HasDefenseBuff_ov000_02159934(combatant) != 0 && stats->unknown_92_ != 0) {
+    if (HasDefenseBuff_ov000_02159934(combatant) != 0 && stats->defenseBuffWearOffCount_92_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_92_ = stats->unknown_92_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_92_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_92_ = 0;
+        stats->defenseBuffWearOffCount_92_ = stats->defenseBuffWearOffCount_92_ - 1;
+        if (data_ov000_02182ad4[stats->defenseBuffWearOffCount_92_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->defenseBuffWearOffCount_92_ = 0;
             ClearDefenseBuff_0208792c(combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1cf, 0);
             UpdateCombatantDefense((int)battle, combatantId);
         }
     }
 
-    if (HasAgilityBuff_ov000_0215994c(combatant) != 0 && stats->unknown_93_ != 0) {
+    if (HasAgilityBuff_ov000_0215994c(combatant) != 0 && stats->agilityBuffWearOffCount_93_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_93_ = stats->unknown_93_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_93_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_93_ = 0;
+        stats->agilityBuffWearOffCount_93_ = stats->agilityBuffWearOffCount_93_ - 1;
+        if (data_ov000_02182ad4[stats->agilityBuffWearOffCount_93_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->agilityBuffWearOffCount_93_ = 0;
             ClearAgilityBuff_02087a20(combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1db, 0);
             UpdateCombatantAgility((int)battle, combatantId);
         }
     }
 
-    if (HasCharmBuff_ov000_02159964(combatant) != 0 && stats->unknown_94_ != 0) {
+    if (HasCharmBuff_ov000_02159964(combatant) != 0 && stats->charmBuffWearOffCount_94_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_94_ = stats->unknown_94_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_94_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_94_ = 0;
+        stats->charmBuffWearOffCount_94_ = stats->charmBuffWearOffCount_94_ - 1;
+        if (data_ov000_02182ad4[stats->charmBuffWearOffCount_94_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->charmBuffWearOffCount_94_ = 0;
             ClearCharmBuff_02087b14(combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1d0, 0);
             UpdateCombatantCharm((int)battle, combatantId);
         }
     }
 
-    if (HasMagicalMightBuff_ov000_0215997c(combatant) != 0 && stats->unknown_95_ != 0) {
+    if (HasMagicalMightBuff_ov000_0215997c(combatant) != 0 && stats->magicalMightBuffWearOffCount_95_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_95_ = stats->unknown_95_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_95_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_95_ = 0;
+        stats->magicalMightBuffWearOffCount_95_ = stats->magicalMightBuffWearOffCount_95_ - 1;
+        if (data_ov000_02182ad4[stats->magicalMightBuffWearOffCount_95_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->magicalMightBuffWearOffCount_95_ = 0;
             ClearMagicalMightBuff_02087c08(combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1d1, 0);
             UpdateCombatantMagicalMight((int)battle, combatantId);
         }
     }
 
-    if (HasMagicalMendingBuff_ov000_02159994(combatant) != 0 && stats->unknown_96_ != 0) {
+    if (HasMagicalMendingBuff_ov000_02159994(combatant) != 0 && stats->magicalMendingBuffWearOffCount_96_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
         }
-        stats->unknown_96_ = stats->unknown_96_ - 1;
-        if (data_ov000_02182ad4[stats->unknown_96_] > (float)NextRandomMax(battle, 100) / 100.0f) {
-            stats->unknown_96_ = 0;
+        stats->magicalMendingBuffWearOffCount_96_ = stats->magicalMendingBuffWearOffCount_96_ - 1;
+        if (data_ov000_02182ad4[stats->magicalMendingBuffWearOffCount_96_] > (float)NextRandomMax(battle, 100) / 100.0f) {
+            stats->magicalMendingBuffWearOffCount_96_ = 0;
             ClearMagicalMendingBuff_02087cfc(combatant->currentStats_);
             AddCombatantMessageResult_ov000_021584e8(battle, result, combatant, actor, 0x1d2, 0);
             UpdateCombatantMagicalMending((int)battle, combatantId);

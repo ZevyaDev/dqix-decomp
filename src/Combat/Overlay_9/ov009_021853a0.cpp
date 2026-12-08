@@ -690,7 +690,7 @@ struct Struct_ov009_0218ad0c {
 
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_020de848(void* arg0);
+extern "C" void func_020de848(void* itemTable);
 extern "C" void func_ov009_02185850(struct Struct_ov009_021847ec* arg0);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(Struct_ov006_02158478* textWindow);
@@ -733,7 +733,7 @@ extern "C" void func_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
-extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
+extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" GameResources* GetResources_0200fb8c(int*);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
@@ -1550,12 +1550,12 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             BackgroundLoader::AddLockGlobal();
             BackgroundLoader::FreeAllocationsGlobal();
             GPCReadPair gpcReadPair;
-            GPCReadPair* var13 = &gpcReadPair;
+            GPCReadPair* pair = &gpcReadPair;
             unsigned int decompressedLength = 0;
             unsigned char* outputBuffer = g_fileScratchSpace;
             int outputCapacity = 0x30000;
-            ZeroInitGPCPointer(&var13->pGPCFile);
-            var13->ZeroInitializeMachine();
+            ZeroInitGPCPointer(&pair->pGPCFile);
+            pair->ZeroInitializeMachine();
             if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&gpcReadPair.pGPCFile, &gpcReadPair.machine, data_ov009_0218bc3e, outputBuffer, &decompressedLength, outputCapacity, false, 0))
             {
                 headerLength = decompressedLength;
@@ -1576,13 +1576,13 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
         }
 
-        Struct_ov009_021842a0_6* var19 = menu;
-        InitFollowCamera_020a2010(var19->unknown_800_);
-        SetCameraEye_0202e5c0((Camera_0202e5c0*)var19->unknown_800_, 0xd000, 0xf800, 0x42ccc);
-        SetCameraTarget_0202e5c8((unsigned char*)var19->unknown_800_, 0xd000, 0xf800, 0);
-        UpdateCamera_0202e0a4(var19->unknown_800_);
-        DisableCameraFollow_020a27a0(var19->unknown_800_);
-        SetCamera_020100c4(gameState, (int)var19->unknown_800_);
+        Struct_ov009_021842a0_6* menuForCamera = menu;
+        InitFollowCamera_020a2010(menuForCamera->unknown_800_);
+        SetCameraEye_0202e5c0((Camera_0202e5c0*)menuForCamera->unknown_800_, 0xd000, 0xf800, 0x42ccc);
+        SetCameraTarget_0202e5c8((unsigned char*)menuForCamera->unknown_800_, 0xd000, 0xf800, 0);
+        UpdateCamera_0202e0a4(menuForCamera->unknown_800_);
+        DisableCameraFollow_020a27a0(menuForCamera->unknown_800_);
+        SetCamera_020100c4(gameState, (int)menuForCamera->unknown_800_);
 
         menu->unknown_da3_ = 0;
         menu->unknown_da4_[0] = 2;

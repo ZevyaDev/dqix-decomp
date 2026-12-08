@@ -70,7 +70,7 @@ extern "C" void SetSceneMainBrightnessWithDurationMs_ov020_0218d7ac(Struct_ov020
 extern "C" void SetSceneSubBrightnessWithDurationMs_ov020_0218d800(Struct_ov020_0218b710_2* scene, int brightness, int durationMs);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
@@ -168,8 +168,8 @@ struct Struct_ov020_0218b710_5 {
     char choiceList_c_[0x2c - 0xc];
     char touchMenuCursor_2c_[0x7c - 0x2c];
     char keyMenuCursor_7c_[0xbc - 0x7c];
-    unsigned char unknown_bc_;
-    unsigned char unknown_bd_;
+    unsigned char isTouchMenuCursorEnabled_bc_;
+    unsigned char isKeyMenuCursorEnabled_bd_;
     char unknown_be_[0xc0 - 0xbe];
     short choiceListX_c0_;
     short choiceListY_c2_;
@@ -184,14 +184,14 @@ struct Struct_ov020_0218b710_5 {
     char windowManager_2b4_[0x98];
     void* pBGLayers_34c_;
     char unknown_350_[0x354 - 0x350];
-    short windowWidth_354_;
-    short windowHeight_356_;
-    short windowTileX_358_;
-    short windowTileY_35a_;
-    short windowTextX_35c_;
-    short windowTextY_35e_;
-    short windowGlyphWidth_360_;
-    short windowLineHeight_362_;
+    short nextWidth_354_;
+    short nextHeight_356_;
+    short nextX_358_;
+    short nextY_35a_;
+    short nextTextX_35c_;
+    short nextTextY_35e_;
+    short nextGlyphWidth_360_;
+    short nextLineHeight_362_;
     char unknown_364_[0x365 - 0x364];
     unsigned char nextWindowId_365_;
     unsigned char bgLayerCount_366_;
@@ -331,14 +331,14 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         }
 
         scene->nextWindowId_365_ = 1;
-        scene->windowTileX_358_ = 0;
-        scene->windowTileY_35a_ = 0;
-        scene->windowTextX_35c_ = 0;
-        scene->windowTextY_35e_ = 0;
-        scene->windowWidth_354_ = 0x20;
-        scene->windowHeight_356_ = 0x18;
-        scene->windowGlyphWidth_360_ = 0xa;
-        scene->windowLineHeight_362_ = 0xd;
+        scene->nextX_358_ = 0;
+        scene->nextY_35a_ = 0;
+        scene->nextTextX_35c_ = 0;
+        scene->nextTextY_35e_ = 0;
+        scene->nextWidth_354_ = 0x20;
+        scene->nextHeight_356_ = 0x18;
+        scene->nextGlyphWidth_360_ = 0xa;
+        scene->nextLineHeight_362_ = 0xd;
         scene->unknown_369_ = 0;
         scene->unknown_36a_ = 1;
 
@@ -596,8 +596,8 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         *(volatile unsigned int*)0x4001000 |= 0x10000;
         ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)messageWindow);
         InitChoiceList_0205c790(scene->choiceList_c_);
-        scene->unknown_bd_ = 1;
-        scene->unknown_bc_ = 1;
+        scene->isKeyMenuCursorEnabled_bd_ = 1;
+        scene->isTouchMenuCursorEnabled_bc_ = 1;
 #if defined(jpn)
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
             Struct_ov020_0218b710_6 var18 = *(Struct_ov020_0218b710_6*)data_ov020_0218da90;

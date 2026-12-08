@@ -8,7 +8,7 @@ struct Struct_02010088;
 
 struct Struct_ov000_02161e30 {
     char unknown_0_[0x8e20];
-    int unknown_8e20_;
+    int turnCount_8e20_;
 };
 
 struct Struct_ov026_021daec8 {
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov026_021daec8(Struct_ov000_02161e30* arg0, Struct_ov02
         }
     }
 
-    if (arg2 && arg0->unknown_8e20_ > 0) {
+    if (arg2 && arg0->turnCount_8e20_ > 0) {
         func_0203232c(var5, var3);
         for (int var14 = 0; var14 < var3; var14++) {
             GameObject* var15 = GetEnemyByIndex_0200fea4(var1, var5[var14]);

@@ -82,9 +82,9 @@ struct Struct_ov008_02184a4c_2 {
 struct Struct_ov008_02184a4c_3 {
     char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 23;
-    unsigned int clearTitle_12_7_ : 9;
+    unsigned int clearAccoladeId_12_7_ : 9;
     char unknown_14_[0xc];
-    unsigned int inline_ov008_02184a4c() { return clearTitle_12_7_; }
+    unsigned int inline_ov008_02184a4c() { return clearAccoladeId_12_7_; }
 };
 struct Struct_ov008_02184a4c_4 {
     char unknown_0_[0x90];
@@ -106,7 +106,7 @@ struct Struct_ov008_02184a4c_5 {
 
 struct Struct_ov008_02184a4c_6 {
     unsigned int unknown_0_;
-    const char* pDescription_4_;
+    const char* pText_4_;
     int unknown_8_;
 };
 struct Struct_ov008_02184a4c_7 {
@@ -115,10 +115,10 @@ struct Struct_ov008_02184a4c_7 {
     unsigned int unknown_2_2_ : 9;
     unsigned int unknown_3_3_ : 3;
     unsigned int unknown_3_6_ : 2;
-    char* pDescription_4_;
+    char* pText_4_;
     int unknown_8_;
     char name_c_[0x38];
-    char description_44_[REGION_VALUE(0x118, 0x200)];
+    char textBuffer_44_[REGION_VALUE(0x118, 0x200)];
 
 };
 
@@ -131,7 +131,7 @@ struct Struct_ov008_02184a4c_9 {
     char unknown_44_[0x4c - 0x44];
     short unknown_4c_;
     char unknown_4e_[2];
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
     void inline_ov008_02184a4c_6(struct Struct_ov008_02184a4c_8* arg0, int arg1) {
         unknown_40_ = arg0;
         unknown_4c_ = arg1;
@@ -177,7 +177,7 @@ struct Struct_ov008_02184a4c_12 {
     char* pTextBuffer_b8_;
     char accoladeTable_bc_[0xd0 - 0xbc];
     char bgLayer_d0_[0xec - 0xd0];
-    unsigned char unknown_ec_0_ : 4;
+    unsigned char isSubScreen_ec_0_ : 4;
     unsigned char bgIndex_ec_4_ : 4;
     char unknown_ed_[0x130 - 0xed];
     char windowManager_130_[0x730 - 0x130];
@@ -200,7 +200,7 @@ struct Struct_ov008_02184a4c_12 {
     unsigned int flags_b18_;
     int unknown_b1c_;
     int loadTaskId_b20_;
-    int unknown_b24_;
+    int isSubScreenOnly_b24_;
 
     Struct_01ff91ac_36* inline_ov008_02184a4c_9() { return &obj3D_790_; }
     Struct_ov008_02184a4c_8* inline_ov008_02184a4c_10() { return pMetatiles_734_; }
@@ -273,7 +273,7 @@ struct Struct_ov008_02184a4c_14 {
     const void* pFileData_4_;
     int fileSize_8_;
     SafeAllocator* pAllocator_c_;
-    int unknown_10_;
+    int isCopiedToAllocator_10_;
     int unknown_14_;
     int unknown_18_;
     int packageID_1c_;
@@ -324,7 +324,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 battleRecords->flags_b18_ |= 0x20000;
             }
             battleRecords->step_b11_ = 2;
-            if (battleRecords->unknown_b24_ == 1) {
+            if (battleRecords->isSubScreenOnly_b24_ == 1) {
                 battleRecords->step_b11_ = 3;
             }
         } else {
@@ -399,11 +399,11 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(stringData), stringDataLength);
             BackgroundLoader::RemoveLockGlobal();
 #endif
-            if (battleRecords->unknown_b24_ != 0) {
+            if (battleRecords->isSubScreenOnly_b24_ != 0) {
                 battleRecords->step_b11_ = 5;
             } else {
                 ((BGLayer*)((unsigned char*)battleRecords->bgLayer_d0_))->ConfigureTextMode(0);
-                battleRecords->unknown_ec_0_ = 0;
+                battleRecords->isSubScreen_ec_0_ = 0;
                 battleRecords->bgIndex_ec_4_ = 1;
                 ((BGLayer*)(battleRecords->bgLayer_d0_))->SetPriority(3);
                 ((BGLayer*)((BGLayer_02020cb8_5*)battleRecords->bgLayer_d0_))->SetOffset(0, 0);
@@ -435,9 +435,9 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
         }
     } else if (step == 5) {
         if (func_ov008_02188a54(battleRecords, 0) != 0) {
-            if (battleRecords->unknown_b24_ == 0) {
+            if (battleRecords->isSubScreenOnly_b24_ == 0) {
                 ((OBJSpriteSet*)((char*)battleRecords->pSpriteSet_730_))->Reset();
-                battleRecords->pSpriteSet_730_->unknown_50_ = 0;
+                battleRecords->pSpriteSet_730_->isSubScreen_50_ = 0;
                 Struct_ov008_02184a4c_8* metatiles = battleRecords->inline_ov008_02184a4c_10();
                 battleRecords->inline_ov008_02184a4c_11()->inline_ov008_02184a4c_6(metatiles, 0x12);
                 battleRecords->pSpriteSet_730_->pSpriteList_3c_ = battleRecords->pSpriteList_738_;
@@ -499,7 +499,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             loadInfo.pAllocator_c_ = &battleRecords->modelAllocator_64_;
             loadInfo.pFileData_4_ = g_fileScratchSpace;
             loadInfo.fileSize_8_ = modelFileLength;
-            loadInfo.unknown_10_ = 1;
+            loadInfo.isCopiedToAllocator_10_ = 1;
             ((Object3D*)&battleRecords->obj3D_790_)->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))NULL);
             Struct_ov008_0218b31c scale = data_ov008_0218b328;
             ((Object3D*)&battleRecords->obj3D_790_)->SetScale((Vector3i const*)&scale);
@@ -533,7 +533,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                     battleRecords->flags_b18_ |= 0x8000;
                 }
                 if (battleRecords->inline_ov008_02184a4c_12(2)) {
-                    inline_ov008_02184a4c_5(gameState)->inline_ov008_02184a4c_2()->clearTitle_12_7_ = accoladeIds[0];
+                    inline_ov008_02184a4c_5(gameState)->inline_ov008_02184a4c_2()->clearAccoladeId_12_7_ = accoladeIds[0];
                     battleRecords->flags_b18_ |= 4;
                     battleRecords->commentFileId_b16_ = 0x3e9;
                 } else {
@@ -549,22 +549,22 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 displayEntry->unknown_2_2_ = 0;
                 displayEntry->unknown_3_3_ = 0;
                 displayEntry->unknown_3_6_ = 0;
-                displayEntry->pDescription_4_ = NULL;
+                displayEntry->pText_4_ = NULL;
                 displayEntry->unknown_8_ = 0;
                 memset(displayEntry->name_c_, 0, 0x38);
-                memset(displayEntry->description_44_, 0, REGION_VALUE(0x118, 0x200));
-                displayEntry->pDescription_4_ = displayEntry->description_44_;
+                memset(displayEntry->textBuffer_44_, 0, REGION_VALUE(0x118, 0x200));
+                displayEntry->pText_4_ = displayEntry->textBuffer_44_;
                 Struct_ov008_02184a4c_6* accolade = FindAccolade_020a15bc((AccoladeTable_020a15bc*)battleRecords->accoladeTable_bc_, accoladeIds[0]);
                 displayEntry = battleRecords->pDisplayEntry_b0c_;
                 if (accolade != NULL) {
                     *(unsigned int*)displayEntry = accolade->unknown_0_;
-                    displayEntry->pDescription_4_ = (char*)accolade->pDescription_4_;
+                    displayEntry->pText_4_ = (char*)accolade->pText_4_;
                     displayEntry->unknown_8_ = accolade->unknown_8_;
-                    displayEntry->pDescription_4_ = displayEntry->description_44_;
-                    const char* description = accolade->pDescription_4_;
+                    displayEntry->pText_4_ = displayEntry->textBuffer_44_;
+                    const char* description = accolade->pText_4_;
                     if (description != NULL) {
-                        memset(displayEntry->description_44_, 0, REGION_VALUE(0x118, 0x200));
-                        sprintf(displayEntry->description_44_ + func_020d2ff0(displayEntry->description_44_), data_ov008_0218b3e0, description);
+                        memset(displayEntry->textBuffer_44_, 0, REGION_VALUE(0x118, 0x200));
+                        sprintf(displayEntry->textBuffer_44_ + func_020d2ff0(displayEntry->textBuffer_44_), data_ov008_0218b3e0, description);
                     }
                 }
                 Struct_ov008_02184a4c_11* protagonist = (Struct_ov008_02184a4c_11*)GameState::GetInstance()->GetProtagonist();
@@ -676,7 +676,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 }
             }
         }
-        if (battleRecords->unknown_b24_ == 0) {
+        if (battleRecords->isSubScreenOnly_b24_ == 0) {
             char* textureArena = gameResources->textureArena_2cc_;
             char* messageWindow = GetMessageWindow_020421a0();
             ((TextureArena*)((TextureVRAMArea_0203d028*)(textureArena + 0x5b0)))->Reset();

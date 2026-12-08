@@ -97,16 +97,16 @@ struct Struct_ov026_021def00 {
 extern "C" {
 GameState* _ZN9GameState11GetInstanceEv();
 Struct_ov000_0215ab88* _ZN9GameState21GetPartyMemberByIndexEi(GameState* arg0, int arg1);
-unsigned char* func_02053c6c(unsigned char* arg0);
+unsigned char* func_02053c6c(unsigned char* gameObject);
 char* GetPartyMemberColorPalettes_020a6084();
 Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4* battleUI, int memberIndex);
 int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 int GetEnemyTargetGroupIndex_ov000_021761c8(char* battleUI, int enemyTargetSlot);
 int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
 Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-void* func_020100bc(GameState* arg0);
+void* func_020100bc(GameState* gameState);
 int _ZNK8Object3D9GetHeightEv(Struct_ov000_0215ab88* arg0);
-int func_0202ec84(void* arg0, Struct_ov026_021dddcc* arg1, int* arg2, int* arg3);
+int func_0202ec84(void* camera, Struct_ov026_021dddcc* worldPosition, int* outX, int* outY);
 int func_ov000_0217fd60(void* arg0, int arg1);
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30* battle, short* indices, int maxCount, int filterFlags);

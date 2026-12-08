@@ -242,7 +242,7 @@ struct Struct_ov017_0219e384_9 {
 
 struct Struct_ov017_0219e384_10 {
 	Struct_02014900 leaderPosition_0_;
-	signed char inEventOffset_c_;
+	signed char zoneEntryEventId_c_;
 	unsigned char unknown_d_[0x2b];
 	struct Struct_ov017_0219e384_8 enterTriggerResult_38_;
 	struct Struct_ov017_0219e384_7 battleRequest_6c_;
@@ -556,7 +556,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 	}
 	if (task->state_8_ == 2) {
 		void* loadingIndicator;
-		void** zoneTaskQueue;
+		void** queue;
 		if (currentLeader != 0 && IsPerformingGesture_020535c8((signed char*)currentLeader) != 0) {
 			StopGesture_020531f0(currentLeader);
 		}
@@ -567,9 +567,9 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			return;
 		}
 		loadingIndicator = func_020daf90();
-		zoneTaskQueue = *(void***)(gameResources + Enum_ov017_0219e384_14084);
-		if (IsQueueEmpty_02046b08(zoneTaskQueue) == 0) {
-			if (IsTypeInQueue_02046b60((Queue_02038598_5*)zoneTaskQueue, 0x4c) == 0) {
+		queue = *(void***)(gameResources + Enum_ov017_0219e384_14084);
+		if (IsQueueEmpty_02046b08(queue) == 0) {
+			if (IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 0x4c) == 0) {
 				return;
 			}
 			if (func_020db2d4(loadingIndicator) != 0) {
@@ -638,7 +638,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		bossMonsterId = 0;
 		activeGrotto = &((char*)zone)[Enum_ov017_0219e384_9196];
 		if (isZoneActivated != 0 && activeZone != 0) {
-			void* zoneTaskQueue = *(void**)(gameResources + Enum_ov017_0219e384_14084);
+			void* queue = *(void**)(gameResources + Enum_ov017_0219e384_14084);
 			int taskOffset = activeZone->slotIndex_2_0_;
 			taskOffset *= sizeof(struct Struct_ov017_0219dc90_5);
 			struct Struct_ov017_0219dc90_5* activeZoneTask = (struct Struct_ov017_0219dc90_5*)(gameResources + Enum_ov017_0219e384_15004 + taskOffset);
@@ -660,7 +660,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 						bossMonsterId = activeZoneTask->bossMonsterId_12_;
 					}
 				}
-				AppendToQueue_020469b4((Queue_0201bdac_2*)zoneTaskQueue, (QueueNode_0201bdac*)activeZoneTask);
+				AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)activeZoneTask);
 			}
 			task->state_8_ = 4;
 		} else {
@@ -909,8 +909,8 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0 || IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
 				BackgroundLoader::AddLockGlobal();
 				if (LoadFileIntoMemory(data_ov017_021d761e, g_fileScratchSpace, &var18.inEventDataLength_0_) != 0 &&
-				    func_0208dc00((Struct_02013fb4*)g_fileScratchSpace, var18.inEventDataLength_0_, (int)&var17.inEventOffset_c_) != 0 &&
-				    func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, var17.inEventOffset_c_ + 0xea + 0xb00) == 0) {
+				    func_0208dc00((Struct_02013fb4*)g_fileScratchSpace, var18.inEventDataLength_0_, (int)&var17.zoneEntryEventId_c_) != 0 &&
+				    func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, var17.zoneEntryEventId_c_ + 0xea + 0xb00) == 0) {
 					if (isEventTaskQueued == 0) {
 						struct Struct_ov017_0219e384_11* eventTask = *(struct Struct_ov017_0219e384_11**)(gameResources + Enum_ov017_0219e384_14132);
 						func_ov017_021bba08(eventTask, (unsigned char*)zone->pUnknownStruct_8_);
@@ -918,7 +918,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 						AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)eventTask);
 						zoneEntry->eventId_20_ = -1;
 					} else {
-						SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, var17.inEventOffset_c_ + 0xea + 0xb00, 1);
+						SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, var17.zoneEntryEventId_c_ + 0xea + 0xb00, 1);
 					}
 				}
 				BackgroundLoader::RemoveLockGlobal();

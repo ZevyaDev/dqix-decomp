@@ -22,7 +22,7 @@ struct Struct_ov026_021d8ba0_10;
 
 struct Struct_ov000_02161e30 {
     char unknown_0_[0x8e20];
-    int unknown_8e20_;
+    int turnCount_8e20_;
 };
 
 struct Struct_ov000_0217e870_2 {
@@ -228,7 +228,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
         func_ov000_021675a0(arg1);
         func_ov000_02167e6c((unsigned char*)arg1);
         func_ov026_021daec8(arg2, arg11, 0);
-        if (arg2->unknown_8e20_ == 0) {
+        if (arg2->turnCount_8e20_ == 0) {
             func_ov000_021676a8(arg1);
         }
         PositionPartyMemberPanels_ov000_02174b14(arg4);

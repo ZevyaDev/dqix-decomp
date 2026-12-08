@@ -34,10 +34,10 @@ struct BattleScene_ov000_02160da0 {
     char unknown_2a4_[0x7470];
 #endif
 
-    short unknown_7714_;
+    short loadTaskId_7714_;
     char unknown_7716_[0x8];
-    short unknown_771e_;
-    short unknown_7720_;
+    short loadTaskId_771e_;
+    short loadTaskId_7720_;
     char unknown_7722_[0x2a];
     SafeAllocator unknown_774c_;
 };
@@ -84,9 +84,9 @@ extern "C" ARM void func_ov026_021dbba8(BattleScene_ov000_02160da0* arg0) {
     SetCamera_020100c4(var0, (int)GetBattleCamera_ov000_02160f14(arg0));
     ClearGameObjectByIndex_0200fd48(var0, 0xcf);
 
-    var1->RemoveTask(arg0->unknown_7714_);
-    var1->RemoveTask(arg0->unknown_771e_);
-    var1->RemoveTask(arg0->unknown_7720_);
-    arg0->unknown_7714_ = arg0->unknown_771e_ = arg0->unknown_7720_ = -1;
+    var1->RemoveTask(arg0->loadTaskId_7714_);
+    var1->RemoveTask(arg0->loadTaskId_771e_);
+    var1->RemoveTask(arg0->loadTaskId_7720_);
+    arg0->loadTaskId_7714_ = arg0->loadTaskId_771e_ = arg0->loadTaskId_7720_ = -1;
     arg0->unknown_774c_.Reset();
 }

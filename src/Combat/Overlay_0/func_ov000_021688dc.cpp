@@ -154,9 +154,9 @@ extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex)
 
 struct BattleJoinRecord_0207d7f4;
 extern "C" void RemoveBattleJoinRecord_0207da7c(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
-extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
+extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 
 struct ActiveZone_020fdd44;
 extern "C" struct ActiveZone_020fdd44* FindCurrentActiveZone_02027cb0(void);
@@ -395,8 +395,8 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                 func_02039758(partyMember, 0);
 
                 if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-                    int ownProtagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
-                    if (ownProtagonistObjectIndex == i) {
+                    int protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+                    if (protagonistObjectIndex == i) {
                         continue;
                     }
                     if (!IsLocalWirelessPlayerJoined_0202c1c0(wireless, i)) {
@@ -425,14 +425,14 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     int isFieldMonsterKept = 0;
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless) ||
         GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {
-        GameObject* fieldMonster = FindFieldMonsterById_ov017_021a278c((void*)gameResources,
+        GameObject* monster = FindFieldMonsterById_ov017_021a278c((void*)gameResources,
             *(unsigned short*)(*(unsigned char**)(battleScene + Enum_ov000_021688dc_672) + 8));
-        if (fieldMonster != NULL) {
+        if (monster != NULL) {
             if (func_ov000_02163c80(battleScene, 0) != 0) {
                 isFieldMonsterKept = 1;
             } else {
-                InitFieldMonster_02076a8c(fieldMonster);
-                fieldMonster->obj3D_.MakeHidden();
+                InitFieldMonster_02076a8c(monster);
+                monster->obj3D_.MakeHidden();
             }
         }
         if (activeZone != NULL) {
@@ -589,9 +589,9 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     lightingManager->SetZone((Zone3D*)zone);
     lightingManager->BeginFade(0x1000, 0);
 
-    FontLoader_0208cb08* loader = GetFontLoader_02094a00();
-    ClearLoadedFontSets_02094b40(loader);
-    CancelFontLoad_02094ab0(loader);
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    ClearLoadedFontSets_02094b40(fontLoader);
+    CancelFontLoad_02094ab0(fontLoader);
 
     gameState->SetGameSpeed(0x1000);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x400);

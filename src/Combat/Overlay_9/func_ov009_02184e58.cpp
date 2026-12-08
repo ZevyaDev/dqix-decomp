@@ -40,7 +40,7 @@ struct BGLayer_02020cb8_6;
 struct BGLayer_0204af14;
 struct Struct_02000c9c_8;
 
-extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
+extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" void func_ov023_021da274(void* arg0);
 extern "C" void func_ov023_021d9d34(char* arg0);
 extern "C" void func_ov023_021d9e60(char* arg0);
@@ -638,13 +638,13 @@ struct Struct_ov009_02185634_6 {
     void* pShownModel_7f8_;
     void* pNextModel_7fc_;
     char unknown1_800_[0x808 - 0x800];
-    char unknown_808_[0x878 - 0x808];
+    char textureArena_808_[0x878 - 0x808];
     char unknown_878_[0x924 - 0x878];
     char unknown_800_[0xc58 - 0x924];
     signed char step_c58_;
     unsigned char subStep_c59_;
     char unknown_c5a_[0xc68 - 0xc5a];
-    char unknown_c68_[0xd88 - 0xc68];
+    char textureArena_c68_[0xd88 - 0xc68];
     Struct_ov008_02187f6c_3* pMemberData_d88_;
     char unknown_d8c_[0xd90 - 0xd8c];
     int loadTaskId_d90_;
@@ -687,7 +687,7 @@ struct TextureVRAMArea_0203d028;
 struct GameResources;
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" char* GetMessageWindow_020421a0();
-extern "C" void func_020de848(void* arg0);
+extern "C" void func_020de848(void* itemTable);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
 extern "C" void func_ov023_021e4f64(void* arg0, SafeAllocator* arg1);
@@ -837,12 +837,12 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
             BackgroundLoader::AddLockGlobal();
             BackgroundLoader::FreeAllocationsGlobal();
             GPCReadPair gpcReadPair;
-            GPCReadPair* var13 = &gpcReadPair;
+            GPCReadPair* pair = &gpcReadPair;
             unsigned int decompressedLength = 0;
             unsigned char* outputBuffer = g_fileScratchSpace;
             int outputCapacity = 0x30000;
-            ZeroInitGPCPointer(&var13->pGPCFile);
-            var13->ZeroInitializeMachine();
+            ZeroInitGPCPointer(&pair->pGPCFile);
+            pair->ZeroInitializeMachine();
             if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&gpcReadPair.pGPCFile, &gpcReadPair.machine, data_ov009_0218acd9, outputBuffer, &decompressedLength, outputCapacity, false, 0))
             {
                 headerLength = decompressedLength;
@@ -853,31 +853,31 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
 #endif
                 if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer + headerLength, &decompressedLength, outputCapacity, ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(0x7d0)))
                 {
-                    ((TextureArena*)(menu->unknown_808_))->Initialize(imageSpace, paletteSpace);
-                    ((TextureArena*)((TextureVRAMArea_0203d028*)menu->unknown_808_))->Reset();
-                    ((TextureArena*)(menu->unknown_808_))->Restore();
+                    ((TextureArena*)(menu->textureArena_808_))->Initialize(imageSpace, paletteSpace);
+                    ((TextureArena*)((TextureVRAMArea_0203d028*)menu->textureArena_808_))->Reset();
+                    ((TextureArena*)(menu->textureArena_808_))->Restore();
                     ((Object3D*)menu->unknown_878_)->SetModelFromFileCopy(menu->pModelAllocator_b4_, outputBuffer + headerLength, decompressedLength,
                                                        Model3D::TextureStagingMode_Normal);
-                    ((TextureArena*)(menu->unknown_808_))->Save();
+                    ((TextureArena*)(menu->textureArena_808_))->Save();
                 }
             }
             BackgroundLoader::RemoveLockGlobal();
-            ((TextureArena*)(menu->unknown_c68_))->Initialize(0x1a00, 0x20);
+            ((TextureArena*)(menu->textureArena_c68_))->Initialize(0x1a00, 0x20);
             gpcReadPair.Reset();
             ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
         }
 
 #if defined(jpn)
-        Struct_ov009_02185634_6* var19 = menu;
+        Struct_ov009_02185634_6* menuForCamera = menu;
 #else
-        Struct_ov003_02154af4_3* var19 = (Struct_ov003_02154af4_3*)((char*)menu + 0x124);
+        Struct_ov003_02154af4_3* menuForCamera = (Struct_ov003_02154af4_3*)((char*)menu + 0x124);
 #endif
-        InitFollowCamera_020a2010(var19->unknown_800_);
-        SetCameraEye_0202e5c0((Camera_0202e5c0*)var19->unknown_800_, 0xd000, 0xf800, 0x42ccc);
-        SetCameraTarget_0202e5c8((unsigned char*)var19->unknown_800_, 0xd000, 0xf800, 0);
-        UpdateCamera_0202e0a4(var19->unknown_800_);
-        DisableCameraFollow_020a27a0(var19->unknown_800_);
-        SetCamera_020100c4(gameState, (int)var19->unknown_800_);
+        InitFollowCamera_020a2010(menuForCamera->unknown_800_);
+        SetCameraEye_0202e5c0((Camera_0202e5c0*)menuForCamera->unknown_800_, 0xd000, 0xf800, 0x42ccc);
+        SetCameraTarget_0202e5c8((unsigned char*)menuForCamera->unknown_800_, 0xd000, 0xf800, 0);
+        UpdateCamera_0202e0a4(menuForCamera->unknown_800_);
+        DisableCameraFollow_020a27a0(menuForCamera->unknown_800_);
+        SetCamera_020100c4(gameState, (int)menuForCamera->unknown_800_);
 
         menu->gender_da3_ = 0;
         menu->bodyTypes_da4_[0] = 2;

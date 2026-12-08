@@ -111,7 +111,7 @@ extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
 extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* window, int arg1);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" void SetTitleState_02012010(void* gameState, int state);
 
@@ -157,10 +157,10 @@ struct Struct_ov019_0218b5a8 {
     int penFlags_4c_;
     int unknown_50_;
     char spriteSet_54_[0x90 - 0x54];
-    SpriteAnimationList_02043368* pSprites_90_;
+    SpriteAnimationList_02043368* pAnimationList_90_;
     Sprite_02043368_2* pMetatiles_94_;
     char unknown_98_[0xa0 - 0x98];
-    short numMetatiles_a0_;
+    short metatileCount_a0_;
     char unknown_a2_[0xa4 - 0xa2];
     unsigned char unknown_a4_;
     char unknown_a5_[0xa8 - 0xa5];
@@ -407,8 +407,8 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
                     ((OBJSpriteSet::List*)(&gameResources->animationList_2d8_))->Reset();
                     gameResources->unknown_a4_ = 0;
                     gameResources->pMetatiles_94_ = gameResources->metatiles_a8_;
-                    gameResources->numMetatiles_a0_ = 14;
-                    gameResources->pSprites_90_ = &gameResources->animationList_2d8_;
+                    gameResources->metatileCount_a0_ = 14;
+                    gameResources->pAnimationList_90_ = &gameResources->animationList_2d8_;
                     void* pac = g_fileScratchSpace;
                     int entryCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
                     for (int i = 0; i < entryCount; i++) {

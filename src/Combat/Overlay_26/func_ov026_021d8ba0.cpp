@@ -315,7 +315,7 @@ struct Struct_ov023_021f4c04 {
     char unknown_0_[0x20];
     char* unknown_20_;
     char unknown_24_[0x38];
-    char* textBuffer_5c_;
+    char* pTextBuffer_5c_;
     char unknown_60_[0x938];
     int unknown_998_;
     char unknown_99c_[0x1013];
@@ -353,9 +353,9 @@ struct Struct_ov000_02161e30 {
     char unknown_8e15_[0x3];
     Struct_ov026_021d8ba0_9* pBattleSetup_8e18_;
     char unknown_8e1c_[0x4];
-    int unknown_8e20_;
+    int turnCount_8e20_;
     char unknown_8e24_[0x23];
-    unsigned char unknown_8e47_;
+    unsigned char pendingJoinCount_8e47_;
     char unknown_8e48_[0x1];
     unsigned char surpriseSide_8e49_;
 };
@@ -382,7 +382,7 @@ struct BattleScene_ov000_02160da0 {
     int step_eac_;
     char unknown_eb0_[0x4];
     unsigned char unknown_eb4_;
-    unsigned char unknown_eb5_;
+    unsigned char isOpeningMessagePending_eb5_;
     char unknown_eb6_[0x12];
 #if defined(jpn)
     char unknown_ec8_[0x28d8];
@@ -395,7 +395,7 @@ struct BattleScene_ov000_02160da0 {
     int selectedMemberIndex_38dc_;
     char unknown_38e0_[0x7d0];
     int unknown_40b0_;
-    unsigned char unknown_40b4_;
+    unsigned char surpriseSide_40b4_;
 #if defined(jpn)
     char unknown_4071_[0x143f];
     char unknown_53bc_[0x1c0];
@@ -415,7 +415,7 @@ struct BattleScene_ov000_02160da0 {
     char unknown_54d4_[0x4];
     unsigned char unknown_54d8_;
     char unknown_54d9_[0x7];
-    unsigned char unknown_54e0_;
+    unsigned char isCommandInputDone_54e0_;
     unsigned char unknown_54e1_;
     char unknown_54e2_[0x2];
     Struct_ov026_021d8ba0 sentCommand_54e4_;
@@ -427,12 +427,12 @@ struct BattleScene_ov000_02160da0 {
 #else
     char unknown_5504_[0xd4];
 #endif
-    int unknown_55d8_;
+    int actionIndex_55d8_;
     char unknown_55dc_[0x18];
     int flags_55f4_;
     char unknown_55f8_[0x130];
     char unknown_5728_[0x1a6];
-    unsigned short unknown_58ce_;
+    unsigned short aliveTurnCount_58ce_;
     char unknown_58d0_[0x40];
     char unknown_5910_[0x40];
     unsigned char fleeResult_5950_;
@@ -444,15 +444,15 @@ struct BattleScene_ov000_02160da0 {
     unsigned int unknown_6e40_;
     char unknown_6e44_[0x8cc];
     signed char unknown_7710_;
-    unsigned char unknown_7711_;
+    unsigned char isExtraSoundSetLoaded_7711_;
     signed char unknown_7712_;
     char unknown_7713_[0x1];
-    short unknown_7714_;
+    short loadTaskId_7714_;
     short unknown_7716_[4];
-    short unknown_771e_;
-    short unknown_7720_;
+    short loadTaskId_771e_;
+    short loadTaskId_7720_;
     short unknown_7722_;
-    short unknown_7724_;
+    short effectObjectIndex_7724_;
     char unknown_7726_[0x9];
     unsigned char unknown_772f_;
     char unknown_7730_[0x4];
@@ -518,7 +518,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     Struct_ov000_0217e870_2* ownerBattleSetup;
     int* ownerWireless;
     void** queue;
-    Struct_ov026_021d8ba0_7* var48;
+    Struct_ov026_021d8ba0_7* monsterData;
     Struct_ov000_0215440c_6* groups;
     unsigned char var49;
 
@@ -537,12 +537,12 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     if (battle == 0 || protagonistPanel == 0) {
         return;
     }
-    if (func_ov000_0215fc60((char*)battle) != 0 && battle->unknown_8e20_ == 2) {
+    if (func_ov000_0215fc60((char*)battle) != 0 && battle->turnCount_8e20_ == 2) {
         SetBattleSceneState_ov000_02160d80(battleScene, 4);
         return;
     }
     {
-        int var50 = battle->unknown_8e20_;
+        int var50 = battle->turnCount_8e20_;
         func_ov026_021d8aac(battleScene, var50, func_ov000_0215fc60((char*)battle));
     }
     if (gameResources->unknown_42e2_ != 0 && backgroundLoader->GetNumQueuedTasks() == 0) {
@@ -570,37 +570,37 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     }
 state1:
     if (battleScene->step_eac_ == 1) {
-        void* skillTableData;
-        unsigned int skillTableSize;
+        void* scriptData;
+        unsigned int scriptSize;
         if (!backgroundLoader->GetTaskStatus(inline_ov026_021d8ba0_2().loadTaskId_18_)) {
             return;
         }
-        backgroundLoader->GetLoadedFileByID(inline_ov026_021d8ba0_2().loadTaskId_18_, &skillTableData, &skillTableSize);
+        backgroundLoader->GetLoadedFileByID(inline_ov026_021d8ba0_2().loadTaskId_18_, &scriptData, &scriptSize);
         ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(battleScene->skillTable_e98_));
-        BuildSkillTable_0209a470((SkillTable_0209a470*)(battleScene->skillTable_e98_), (SafeAllocator*)(battleScene->unknown_30_), (Struct_02013fb4*)skillTableData, skillTableSize);
+        BuildSkillTable_0209a470((SkillTable_0209a470*)(battleScene->skillTable_e98_), (SafeAllocator*)(battleScene->unknown_30_), (Struct_02013fb4*)scriptData, scriptSize);
         backgroundLoader->RemoveTask(inline_ov026_021d8ba0_2().loadTaskId_18_);
         inline_ov026_021d8ba0_2().loadTaskId_18_ = -1;
         inline_ov026_021d8ba0_2().loadTaskId_18_ = backgroundLoader->QueueLoadFile(data_ov026_021dedd4, 0);
         battleScene->step_eac_ = 2;
     }
     if (battleScene->step_eac_ == 2) {
-        void* spellTableData;
-        unsigned int spellTableSize;
+        void* scriptData;
+        unsigned int scriptSize;
         if (!backgroundLoader->GetTaskStatus(inline_ov026_021d8ba0_2().loadTaskId_18_)) {
             return;
         }
-        backgroundLoader->GetLoadedFileByID(inline_ov026_021d8ba0_2().loadTaskId_18_, &spellTableData, &spellTableSize);
+        backgroundLoader->GetLoadedFileByID(inline_ov026_021d8ba0_2().loadTaskId_18_, &scriptData, &scriptSize);
         ClearSpellTable_0209a804((int*)(battleScene->spellTable_ea0_));
-        BuildSpellTable_0209a8b4((SpellTable_02086f24_6*)(battleScene->spellTable_ea0_), (SafeAllocator*)(battleScene->unknown_30_), (Struct_02013fb4*)spellTableData, spellTableSize);
+        BuildSpellTable_0209a8b4((SpellTable_02086f24_6*)(battleScene->spellTable_ea0_), (SafeAllocator*)(battleScene->unknown_30_), (Struct_02013fb4*)scriptData, scriptSize);
         backgroundLoader->RemoveTask(inline_ov026_021d8ba0_2().loadTaskId_18_);
         inline_ov026_021d8ba0_2().loadTaskId_18_ = -1;
         battleScene->step_eac_ = 3;
     }
     if (battleScene->step_eac_ == 3) {
         int j;
-        if (battleScene->unknown_7711_ != 0) {
+        if (battleScene->isExtraSoundSetLoaded_7711_ != 0) {
             UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
-            battleScene->unknown_7711_ = 0;
+            battleScene->isExtraSoundSetLoaded_7711_ = 0;
         }
         battleScene->savedFlags_7734_ = battleScene->flags_55f4_;
         battleScene->unknown_7710_ = 0;
@@ -610,11 +610,11 @@ state1:
         ClearFlags00(gameResources, 0x10);
         func_ov000_0218048c(battleScene->unknown_3760_);
         func_ov000_02180b3c(battleScene->unknown_3760_);
-        battleScene->unknown_54e0_ = 0;
+        battleScene->isCommandInputDone_54e0_ = 0;
         battleScene->unknown_54e1_ = 0;
         battleScene->unknown_7712_ = 0;
-        battleScene->unknown_7714_ = battleScene->unknown_771e_ = battleScene->unknown_7720_ = -1;
-        battleScene->unknown_7722_ = battleScene->unknown_7724_ = -1;
+        battleScene->loadTaskId_7714_ = battleScene->loadTaskId_771e_ = battleScene->loadTaskId_7720_ = -1;
+        battleScene->unknown_7722_ = battleScene->effectObjectIndex_7724_ = -1;
         {
             int i;
             for (i = 0; i < 4; i++) {
@@ -623,8 +623,8 @@ state1:
         }
         var49 = 1;
         battleScene->unknown_772f_ = 1;
-        battleScene->unknown_40b0_ = battle->unknown_8e20_;
-        battleScene->unknown_40b4_ = battle->surpriseSide_8e49_;
+        battleScene->unknown_40b0_ = battle->turnCount_8e20_;
+        battleScene->surpriseSide_40b4_ = battle->surpriseSide_8e49_;
         if (battleScene->unknown_e38_ == 2) {
             var49 = 0;
         }
@@ -641,7 +641,7 @@ state1:
             func_020d6f44(combatantSlots);
             func_020d738c(combatantSlots);
         }
-        if (battle->unknown_8e20_ > 0) {
+        if (battle->turnCount_8e20_ > 0) {
             func_ov000_02162cbc(battleScene);
         }
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 0);
@@ -732,8 +732,8 @@ state1:
                     if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                         continue;
                     }
-                    var48 = *(Struct_ov026_021d8ba0_7**)((char*)enemy + 0x144);
-                    if (var48 == 0) {
+                    monsterData = *(Struct_ov026_021d8ba0_7**)((char*)enemy + 0x144);
+                    if (monsterData == 0) {
                         continue;
                     }
                     SetSpriteText_0203c108((Struct_0203c108_3*)(enemyNames + listedEnemyCount * 0x38), (char*)enemy + 0x14c);
@@ -758,8 +758,8 @@ state1:
                     if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                         continue;
                     }
-                    var48 = *(Struct_ov026_021d8ba0_7**)((char*)enemy + 0x144);
-                    if (var48 == 0) {
+                    monsterData = *(Struct_ov026_021d8ba0_7**)((char*)enemy + 0x144);
+                    if (monsterData == 0) {
                         continue;
                     }
                     {
@@ -774,7 +774,7 @@ state1:
                     if (hasGroupName == 0) {
                         hasGroupName = 1;
                         taggedGroupName = data_ov026_021de778;
-                        ExpandInflectionTags_020e4864(var48->unknown_14_, taggedGroupName.unknown_0_ + 5, 1, 0, 0, 0);
+                        ExpandInflectionTags_020e4864(monsterData->unknown_14_, taggedGroupName.unknown_0_ + 5, 1, 0, 0, 0);
                         __clear(groupName, sizeof(groupName));
                         func_02046608(nameWindow, 0xa, taggedGroupName.unknown_0_, groupName, 0x100, 0, 0);
                         SetSpriteText_0203c108((Struct_0203c108_3*)(groupNames + groupNameCount * 0x18), groupName);
@@ -832,7 +832,7 @@ state1:
             if (IsDead_02010088((Struct_02010088*)partyMember)) continue;
             SetMotion_02033b88((Struct_02010604*)partyMember, 0);
         }
-        if (battle->unknown_8e20_ == 0 && battleScene->pBattle_29c_->surpriseSide_8e49_ == 2) {
+        if (battle->turnCount_8e20_ == 0 && battleScene->pBattle_29c_->surpriseSide_8e49_ == 2) {
             func_ov000_02181364(battleScene->unknown_3760_);
             func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
             battleScene->unknown_772f_ = 0;
@@ -929,7 +929,7 @@ state1:
                 StartMessage_0204500c(messageWindow, data_ov026_021df3c0, 0);
                 messageWindow->unknown_998_ = 1;
 #else
-                void* textBuffer = GetMessageWindow_020421a0()->textBuffer_5c_;
+                void* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
                 memset(textBuffer, 0, 0x960);
                 GetBattleString_020dd0b0(0, textBuffer);
                 StartMessage_0204500c(messageWindow, textBuffer, 0, 0xe3);
@@ -950,10 +950,10 @@ state1:
         if (((POWCNT & 0x8000) >> 15) == 1 && (IsBrightnessOutsideValidRange((GameResources*)gameResources, false) || IsBrightnessOutsideValidRange((GameResources*)gameResources, true)) && battleScene->unknown_7712_ == 0) {
             SetBrightness(gameResources, 0, 0xf);
             func_ov026_021dd8a8(battle, battleScene->unknown_2a0_);
-            battleScene->unknown_eb5_ = 0;
-        } else if (battleScene->unknown_eb5_ != 0) {
+            battleScene->isOpeningMessagePending_eb5_ = 0;
+        } else if (battleScene->isOpeningMessagePending_eb5_ != 0) {
             func_ov026_021dd8a8(battle, battleScene->unknown_2a0_);
-            battleScene->unknown_eb5_ = 0;
+            battleScene->isOpeningMessagePending_eb5_ = 0;
         }
         if (battleScene->unknown_772f_ & (messageWindow->unknown_998_ == 0)) {
             func_ov000_0217fbf4(battleScene->unknown_3760_, -1);
@@ -967,17 +967,17 @@ state1:
             GameState* rageGameState;
             int i;
             int enemyCount;
-            short enemyIndices[8];
+            short indices[8];
             ragingEnemyIndex = -1;
-            memset(enemyIndices, ragingEnemyIndex, sizeof(enemyIndices));
-            enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndices, 8, 0);
+            memset(indices, ragingEnemyIndex, sizeof(indices));
+            enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, indices, 8, 0);
             rageGameState = GameState::GetInstance();
             for (i = 0; i < enemyCount; i++) {
-                GameObject* searchedEnemy = GetEnemyByIndex_0200fea4(rageGameState, enemyIndices[i]);
+                GameObject* searchedEnemy = GetEnemyByIndex_0200fea4(rageGameState, indices[i]);
                 if (searchedEnemy != 0) {
                     ModifiableCombatStats* currentStats = searchedEnemy->currentStats_;
                     if ((*(int*)&currentStats->unk1[4] & 0x1000) && GetPartyMemberBaseByIndex_0200ff1c(rageGameState, *(short*)&currentStats->unk1[0x1a]) == 0) {
-                        ragingEnemyIndex = enemyIndices[i];
+                        ragingEnemyIndex = indices[i];
                         ClearRage_02088e64((unsigned char*)searchedEnemy->currentStats_);
                         isRageCleared = 1;
                         goto checked;
@@ -1010,9 +1010,9 @@ state1:
         if (func_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
             func_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
         }
-        if (battle->unknown_8e47_ == 0) {
+        if (battle->pendingJoinCount_8e47_ == 0) {
             if (func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200) == 0) {
-                int var103 = battle->unknown_8e20_;
+                int var103 = battle->turnCount_8e20_;
                 int surpriseSide = battle->surpriseSide_8e49_;
                 int var105 = 1;
                 if (var103 == 0 && surpriseSide == 2) {
@@ -1032,7 +1032,7 @@ state1:
             int isCommandInputDone = 0;
             int hasInputDoneChanged = isCommandInputDone;
             int var109 = isCommandInputDone;
-            if (IsLocalWirelessOn_0202b7d8(wireless) && battle->unknown_8e20_ == 0 && battleScene->pBattle_29c_->surpriseSide_8e49_ == 2) {
+            if (IsLocalWirelessOn_0202b7d8(wireless) && battle->turnCount_8e20_ == 0 && battleScene->pBattle_29c_->surpriseSide_8e49_ == 2) {
                 if (messageWindow->unknown_998_ != 0) {
                     var109 = 1;
                 }
@@ -1130,7 +1130,7 @@ state1:
                 func_ov026_021dbba8(battleScene);
                 func_ov000_0216118c(battleScene, 0);
             }
-            battleScene->unknown_54e0_ = isCommandInputDone ? 1 : 0;
+            battleScene->isCommandInputDone_54e0_ = isCommandInputDone ? 1 : 0;
             if (isCommandInputDone) {
                 func_ov000_021813d4(battleScene->unknown_3760_);
                 func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
@@ -1138,10 +1138,10 @@ state1:
                 if (battleScene->unknown_7712_ == -1) {
                     battleScene->unknown_7710_ = 60;
                     UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
-                    battleScene->unknown_7711_ = 0;
+                    battleScene->isExtraSoundSetLoaded_7711_ = 0;
                     LoadExtraSoundSet_0205eb54(&gSoundEffectManager_02108760, 0x1b3, 0x1b3);
                     PlayExtraSoundEffect_0205eb90(&gSoundEffectManager_02108760, 0, 0);
-                    battleScene->unknown_7711_ = 1;
+                    battleScene->isExtraSoundSetLoaded_7711_ = 1;
                 }
                 {
                     Object3D* effectObject;
@@ -1254,7 +1254,7 @@ state1:
         if (IsLocalWirelessOn_0202b7d8(wireless) && wireless[0xfc0 / 4] != 0) {
             return;
         }
-        if (battleScene->unknown_7711_ != 0 && battleScene->unknown_7710_ != 0) {
+        if (battleScene->isExtraSoundSetLoaded_7711_ != 0 && battleScene->unknown_7710_ != 0) {
             return;
         }
         if (battleScene->hasBattleMemberLeft_7748_ != 0) {
@@ -1319,7 +1319,7 @@ state1:
                 for (j = 0; j < party->memberCount_f7c_; j++) {
                     GameObject* orderMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, party->unknown_f78_[j]);
                     if (orderMember != 0 && IsDead_02010088((Struct_02010088*)orderMember) == 0) {
-                        battleScene->unknown_58ce_++;
+                        battleScene->aliveTurnCount_58ce_++;
                         break;
                     }
                 }
@@ -1328,7 +1328,7 @@ state1:
         func_ov000_02168144(battleScene);
         ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(battleScene->skillTable_e98_));
         ((SafeAllocator*)(battleScene->unknown_30_))->Reset();
-        battleScene->unknown_55d8_ = 0;
+        battleScene->actionIndex_55d8_ = 0;
         func_ov000_0215d588(battle);
         if (IsLocalWirelessOn_0202b7d8(wireless) && func_020e37e8(var26)) {
             func_020e3798(var26);

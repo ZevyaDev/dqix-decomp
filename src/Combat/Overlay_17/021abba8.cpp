@@ -40,9 +40,9 @@ struct Struct_ov017_021abba8_2 {
     unsigned char animName_0_;
     unsigned char unknown_1_[0xf];
     unsigned char animationFlags_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
@@ -211,9 +211,9 @@ extern "C" ARM void func_ov017_021abba8(Struct_ov017_021abba8* arg0, Queue_02038
                 var13[var16].scale_44_.x = 0x1000;
                 var13[var16].scale_44_.y = 0x1000;
                 var13[var16].scale_44_.z = 0x1000;
-                var13[var16].unknown_11_0_ = 0;
-                var13[var16].unknown_11_1_ = 0;
-                var13[var16].unknown_11_2_ = 1;
+                var13[var16].isFixedView_11_0_ = 0;
+                var13[var16].isViewRelative_11_1_ = 0;
+                var13[var16].isClipped_11_2_ = 1;
                 var13[var16].unknown_11_3_ = 0;
                 var13[var16].unknown_11_4_ = 0;
                 var13[var16].unknown_11_5_ = 0;

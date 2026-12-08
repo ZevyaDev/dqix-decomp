@@ -20,7 +20,7 @@ struct Struct_ov001_021539d8_7 {
 struct Struct_ov001_021539d8_8 {
     int unknown_0_;
     void* fileData_4_;
-    unsigned int fileLength_8_;
+    unsigned int fileSize_8_;
     SafeAllocator* allocator_c_;
     int unknown_10_;
     int unknown_14_;
@@ -317,36 +317,36 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             char buffer[0x50];
             struct Struct_ov001_021539d8_8 loadInfo;
             void* fileData;
-            unsigned int fileLength;
-            int isCCHRArchive;
-            SafeAllocator* var33;
+            unsigned int fileSize;
+            int isCCHROrCMOTArchive;
+            SafeAllocator* archiveAllocator;
 
             if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            isCCHRArchive = 0;
+            isCCHROrCMOTArchive = 0;
             if (loader->GetTaskFilename(actorEntry->loadTaskId_2c_, buffer)) {
                 if (strstr(buffer, data_ov001_02164bb0) != 0 || strstr(buffer, data_ov001_02164bb6) != 0) {
-                    isCCHRArchive = 1;
+                    isCCHROrCMOTArchive = 1;
                 }
             }
-            var33 = func_ov001_0215aab8();
-            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileLength);
-            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)var33->Allocate(0xac);
+            archiveAllocator = func_ov001_0215aab8();
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileSize);
+            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)archiveAllocator->Allocate(0xac);
             if (object == 0) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
             ((TextureArena*)(textureArena))->Restore();
             _ZN8Object3D10InitializeEv(object);
-            loadInfo.allocator_c_ = var33;
+            loadInfo.allocator_c_ = archiveAllocator;
             loadInfo.fileData_4_ = fileData;
-            loadInfo.fileLength_8_ = fileLength;
+            loadInfo.fileSize_8_ = fileSize;
             loadInfo.unknown_10_ = 1;
-            if (isCCHRArchive == 0) {
+            if (isCCHROrCMOTArchive == 0) {
                 _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
-            } else if (isCCHRArchive == 1) {
+            } else if (isCCHROrCMOTArchive == 1) {
                 _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(object, &loadInfo, 0);
             }
             ((TextureArena*)(textureArena))->Save();
@@ -423,7 +423,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
         }
         case 3: {
             void* fileData;
-            unsigned int fileLength;
+            unsigned int fileSize;
             int spriteCache;
             struct Struct_ov001_021539d8_12* sprite;
 
@@ -432,7 +432,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 break;
             }
             allocator = func_ov001_0215aab8();
-            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileLength);
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileSize);
             npc = (struct Struct_ov001_021539d8*)allocator->Allocate(0x20);
             placement = allocator->Allocate(0x78);
             npcData = (struct Struct_ov001_021539d8_2*)allocator->Allocate(sizeof(struct Struct_ov001_021539d8_2));
@@ -465,7 +465,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             if (npc->pSprite_14_ != 0) {
                 npc->pSprite_14_->pSpriteCache_0_ = spriteCache;
             }
-            inline_ov001_021539d8(npc, actorEntry->filename_8_ + 9, allocator, textureArena, fileData, fileLength);
+            inline_ov001_021539d8(npc, actorEntry->filename_8_ + 9, allocator, textureArena, fileData, fileSize);
             inline_ov001_021539d8_2(npc, 1);
             func_020408c8(npc, 0x8f, 0x8f, 0x8f);
             actorEntry->index_2_ = FindFreeNPCSlot_0203e03c(npcManager);
@@ -482,30 +482,30 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             char buffer[0x50];
             struct Struct_ov001_021539d8_8 loadInfo;
             void* narcBuffer;
-            unsigned int fileLength;
+            unsigned int narcFileSize;
             unsigned int fileSize;
             void* fileData;
             unsigned int decompressedSize;
             SafeAllocator* allocator;
             struct Struct_ov001_021539d8_11* object;
             void* decompressedData;
-            int isCCHRArchive;
+            int isCCHROrCMOTArchive;
 
             if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
             allocator = func_ov001_0215aab8();
-            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &narcBuffer, &fileLength);
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &narcBuffer, &narcFileSize);
             object = (struct Struct_ov001_021539d8_11*)allocator->Allocate(0xac);
             if (object == 0) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            isCCHRArchive = 0;
+            isCCHROrCMOTArchive = 0;
             if (loader->GetTaskFilename(actorEntry->loadTaskId_2c_, buffer)) {
                 if (strstr(buffer, data_ov001_02164bb0) != 0 || strstr(buffer, data_ov001_02164bb6) != 0) {
-                    isCCHRArchive = 1;
+                    isCCHROrCMOTArchive = 1;
                 }
             }
             if (_Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(narcBuffer, data_ov001_02164bcb, &fileData, &fileSize, 1) == 0) {
@@ -519,11 +519,11 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             _ZN8Object3D10InitializeEv(object);
             loadInfo.fileData_4_ = decompressedData;
             loadInfo.allocator_c_ = allocator;
-            loadInfo.fileLength_8_ = decompressedSize;
+            loadInfo.fileSize_8_ = decompressedSize;
             loadInfo.unknown_10_ = 1;
-            if (isCCHRArchive == 0) {
+            if (isCCHROrCMOTArchive == 0) {
                 _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
-            } else if (isCCHRArchive == 1) {
+            } else if (isCCHROrCMOTArchive == 1) {
                 _ZN8Object3D25LoadFromCCHROrCMOTArchiveEP21ObjectArchiveLoadInfoPFiPN4BCFG15AnimationRecordEE(object, &loadInfo, 0);
             }
             ((TextureArena*)(textureArena))->Save();
@@ -538,25 +538,25 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
         case 7: {
             void* fileData;
             unsigned int modelLength;
-            SafeAllocator* var60;
+            SafeAllocator* modelAllocator;
             void* modelFile;
 
             if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var60 = func_ov001_0215aab8();
+            modelAllocator = func_ov001_0215aab8();
             loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &modelLength);
-            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)var60->Allocate(0xac);
+            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)modelAllocator->Allocate(0xac);
             if (object == 0) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            modelFile = var60->Allocate(modelLength);
+            modelFile = modelAllocator->Allocate(modelLength);
             memcpy(modelFile, fileData, modelLength);
             ((TextureArena*)(textureArena))->Restore();
             _ZN8Object3D10InitializeEv(object);
-            _ZN8Object3D16SetModelFromFileEP13SafeAllocatorPvjN7Model3D18TextureStagingModeE(object, var60, modelFile, modelLength, 0);
+            _ZN8Object3D16SetModelFromFileEP13SafeAllocatorPvjN7Model3D18TextureStagingModeE(object, modelAllocator, modelFile, modelLength, 0);
             ((TextureArena*)(textureArena))->Save();
             _ZN8Object3D8SetScaleEiii(object, 0x10a, 0x10a, 0x10a);
             _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
@@ -569,16 +569,16 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
         case 8: {
             struct Struct_ov001_021539d8_8 loadInfo;
             void* fileData;
-            unsigned int fileLength;
-            SafeAllocator* var66;
+            unsigned int fileSize;
+            SafeAllocator* chrAllocator;
 
             if (loader->GetDetailedTaskStatus(actorEntry->loadTaskId_2c_) != 2) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            var66 = func_ov001_0215aab8();
-            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileLength);
-            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)var66->Allocate(0xac);
+            chrAllocator = func_ov001_0215aab8();
+            loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileSize);
+            struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)chrAllocator->Allocate(0xac);
             if (object == 0) {
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
@@ -586,9 +586,9 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             ((TextureArena*)(textureArena))->Restore();
             _ZN8Object3D10InitializeEv(object);
             loadInfo.fileData_4_ = fileData;
-            loadInfo.fileLength_8_ = fileLength;
+            loadInfo.fileSize_8_ = fileSize;
             loadInfo.unknown_10_ = 1;
-            loadInfo.allocator_c_ = var66;
+            loadInfo.allocator_c_ = chrAllocator;
             _ZN8Object3D18LoadFromCHRArchiveEP21ObjectArchiveLoadInfo(object, &loadInfo);
             ((TextureArena*)(textureArena))->Save();
             Nitro3D_SetModelPolygonID((Nitro3DModel*)(object->pModel_8_->rawInternalModel_54_), 0x3d);
@@ -621,18 +621,18 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                     if (object != 0) {
                         struct Struct_ov001_021539d8_8 loadInfo;
                         void* fileData;
-                        unsigned int fileLength;
+                        unsigned int fileSize;
                         SafeAllocator* allocator = func_ov001_0215aab8();
                         int animationType;
 
-                        loader->GetLoadedFileByID(animationFile->loadTaskId_24_, &fileData, &fileLength);
+                        loader->GetLoadedFileByID(animationFile->loadTaskId_24_, &fileData, &fileSize);
                         animationType = 0;
                         if (object->loadedAnimationPackageList_c_ != 0) {
                             animationType = object->loadedAnimationPackageList_c_->animationType_0_0_;
                         }
                         loadInfo.allocator_c_ = allocator;
                         loadInfo.fileData_4_ = fileData;
-                        loadInfo.fileLength_8_ = fileLength;
+                        loadInfo.fileSize_8_ = fileSize;
                         loadInfo.unknown_10_ = 1;
                         loadInfo.packageID_1c_ = 3;
                         if (animationType == 0) {

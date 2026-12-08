@@ -56,7 +56,7 @@ extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void func_020a2744(char*);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void LoadFieldIcons_ov017_0219b624(void* gameResources);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
@@ -69,7 +69,7 @@ extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
-extern "C" unsigned char* func_ov017_021b8478(unsigned char* arg0);
+extern "C" unsigned char* func_ov017_021b8478(unsigned char* battleManager);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, unsigned char* node);
 extern "C" int GetMusicState_0209ca68(char*);
 extern "C" void EndBattleMusic_0209c530(void* manager);
@@ -143,7 +143,7 @@ struct Struct_ov017_021bc77c_3 {
     unsigned char unknown_94_[6];
     unsigned char isBattleTransitionQueued_9a_;
     unsigned char unknown_9b_;
-    unsigned char unknown_9c_;
+    unsigned char isZoneEntryEvent_9c_;
     unsigned char unknown_9d_[3];
     signed char zoneEntryEventId_a0_;
     unsigned char unknown_a1_;
@@ -156,9 +156,9 @@ struct Struct_ov017_021bc77c_3 {
     unsigned char unknown_cd_[2];
     unsigned char unknown_cf_;
     unsigned char unknown_d0_[0x2d];
-    unsigned char unknown_fd_;
+    unsigned char isChainedEvent_fd_;
     unsigned char unknown_fe_[0xd];
-    unsigned char unknown_10b_;
+    unsigned char isFadeInSkipped_10b_;
     unsigned char unknown_10c_[8];
     unsigned short arrivalEventId_114_;
     unsigned char unknown_116_[4];
@@ -234,13 +234,13 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = GetGameResources();
     void* wireless = func_0202ae18();
-    GameObject* object = gameState->GetUnknownGameObject();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
     GameObject* firstPartyMember = gameState->GetPartyMemberByIndex(0);
     void* camera = GetFollowCamera_020100f8((char*)gameState);
-    unsigned short* var6;
+    unsigned short* cleanupZone;
     GameState* eventObjectGameState;
     GameResources* resources;
-    unsigned char* var9;
+    unsigned char* guestFlagManager;
     unsigned char* talkTask;
     unsigned char* fieldReloadTask;
     unsigned short* zone = GetZone3D_02012fe4();
@@ -251,13 +251,13 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     func_020d6c00();
     {
         Struct_ov017_021bc77c eventEntry = eventTask->eventEntry_c_;
-        unsigned char isZoneEntryEvent = eventTask->unknown_9c_;
+        unsigned char isZoneEntryEvent = eventTask->isZoneEntryEvent_9c_;
         eventObjectGameState = GameState::GetInstance();
         GameResources* gameResources = GetGameResources();
-        var6 = GetZone3D_02012fe4();
+        cleanupZone = GetZone3D_02012fe4();
         func_0202ae18();
         if (!(eventEntry.flags_44_ & 0x400)) {
-            func_02019678(var6, isZoneEntryEvent);
+            func_02019678(cleanupZone, isZoneEntryEvent);
         }
         for (int i = 0; i < 0x20; i++) {
             GameObject* eventObject = eventObjectGameState->GetGameObjectByIndex(i + 0xa0);
@@ -271,7 +271,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         if (wingsObject != 0) {
             wingsObject->MakeVisible();
         }
-        if (func_0201bfc0((unsigned char*)var6, 1) || func_0201bfc0((unsigned char*)var6, 0)) {
+        if (func_0201bfc0((unsigned char*)cleanupZone, 1) || func_0201bfc0((unsigned char*)cleanupZone, 0)) {
             DisableInputForDuration_020e1154((void*)0x1388);
         }
     }
@@ -280,7 +280,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     if (eventTask->eventEntry_c_.doneFlagOffset_46_ > Enum_ov017_021bc77c_m1) {
         SetFlag_0206df6c(flagManager, flagManager + 0x8c, eventTask->eventEntry_c_.doneFlagOffset_46_ + 0x38e, 1);
     }
-    if (eventTask->zoneEntryEventId_a0_ > Enum_ov017_021bc77c_m1 && eventTask->unknown_9c_) {
+    if (eventTask->zoneEntryEventId_a0_ > Enum_ov017_021bc77c_m1 && eventTask->isZoneEntryEvent_9c_) {
         SetFlag_0206df6c(flagManager, flagManager + 0x8c, eventTask->zoneEntryEventId_a0_ + 0xbea, 1);
     }
     if (eventTask->isBattleTransitionQueued_9a_) {
@@ -315,7 +315,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     }
     if (eventTask->nextEventId_11a_) {
         eventTask->eventId_8_ = eventTask->nextEventId_11a_;
-        eventTask->unknown_fd_ = 1;
+        eventTask->isChainedEvent_fd_ = 1;
         func_ov017_021bb0c4((unsigned char*)eventTask);
         return 0;
     }
@@ -366,8 +366,8 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         RemoveEventSyncEntry_020e3994((EventSyncEntry_020e385c*)eventSyncTable, 1, *(unsigned short*)((unsigned char*)eventTask + 0x18));
     }
     if (eventTask->unknown_cc_ && eventTask->unknown_cf_ == 3) {
-        SetObject3DPosition_020407b4((Struct_02040774_2*)object, 0x48cc, 0x199, -0x733);
-        SetFacingInstantly_02033874((Struct_02033834*)object, 0);
+        SetObject3DPosition_020407b4((Struct_02040774_2*)currentLeader, 0x48cc, 0x199, -0x733);
+        SetFacingInstantly_02033874((Struct_02033834*)currentLeader, 0);
         for (int i = 1; i < 4; i++) {
             GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
             if (partyMember) {
@@ -400,8 +400,8 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             func_ov017_021b6728(gameResources, eventTask->unknown_cf_, -1);
         }
         if (eventTask->unknown_cf_ == 2) {
-            EnablePlayerControl_020397c0(object);
-            func_02039830(object);
+            EnablePlayerControl_020397c0(currentLeader);
+            func_02039830(currentLeader);
         }
         SetMainBrightness(gameResources, 0, 0x28);
         EndEventTask_ov017_021bb27c(eventTask);
@@ -409,22 +409,22 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         return eventTask->state_a_;
     } else {
         int isReceivedEventStarted;
-        unsigned short var33;
+        unsigned short currentZoneId;
         {
             unsigned short* zone;
             unsigned short eventId = eventTask->eventId_8_;
             void* wireless = func_0202ae18();
             zone = GetZone3D_02012fe4();
-            var9 = func_0205ec34();
+            guestFlagManager = func_0205ec34();
             resources = GetGameResources();
-            unsigned char* var37 = RES_PTR(resources, 734);
+            unsigned char* eventTaskBytes = RES_PTR(resources, 734);
             unsigned char var38 = 0;
             unsigned short zoneId = *zone;
             if (!IsLocalWirelessGuest_0202c540(wireless)) { isReceivedEventStarted = 0; goto checked; }
             if (eventTask->unknown_13c_ != 1) { isReceivedEventStarted = 0; goto checked; }
             if (eventTask->hostZoneId_140_ != zoneId && eventTask->unknown_142_ != zoneId) { isReceivedEventStarted = 0; goto checked; }
             if (!eventTask->unknown_144_) { isReceivedEventStarted = 0; goto checked; }
-            if (func_0206dfb0((int)var9, var9 + 0x8c, eventTask->unknown_148_ + 0x38e)) { isReceivedEventStarted = 0; goto checked; }
+            if (func_0206dfb0((int)guestFlagManager, guestFlagManager + 0x8c, eventTask->unknown_148_ + 0x38e)) { isReceivedEventStarted = 0; goto checked; }
             unsigned short receivedEventId = eventTask->unknown_146_;
             if (receivedEventId == eventId) { isReceivedEventStarted = 0; goto checked; }
             if (eventId == 0x733c || eventId == 0x733f || eventId == 0x7342 || eventId == 0x7345 || eventId == 0x7348) {
@@ -437,7 +437,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             int var41 = func_ov017_0219bddc(&var38);
             if (var41) {
                 func_ov017_0219bf04(0, 1);
-                var37[Enum_ov017_021bc77c_268] = 1;
+                eventTaskBytes[Enum_ov017_021bc77c_268] = 1;
             }
             unsigned char* fieldReloadTask = RES_PTR(resources, b58);
             if (fieldReloadTask[2]) {
@@ -447,9 +447,9 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                     goto checked;
                 }
                 if (eventTask->hostSyncEventId_14c_) {
-                    *(unsigned short*)(var37 + Enum_ov017_021bc77c_276) = eventTask->hostSyncEventId_14c_;
+                    *(unsigned short*)(eventTaskBytes + Enum_ov017_021bc77c_276) = eventTask->hostSyncEventId_14c_;
                 } else {
-                    *(unsigned short*)(var37 + Enum_ov017_021bc77c_276) = eventTask->unknown_146_;
+                    *(unsigned short*)(eventTaskBytes + Enum_ov017_021bc77c_276) = eventTask->unknown_146_;
                 }
                 isReceivedEventStarted = 0;
                 goto checked;
@@ -468,10 +468,10 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         }
         func_ov017_021bb0c4((unsigned char*)eventTask);
         return 0;
-    } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless) && firstPartyMember && (var33 = *zone, var33 == firstPartyMember->obj3D_.GetField06()) &&
+    } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless) && firstPartyMember && (currentZoneId = *zone, currentZoneId == firstPartyMember->obj3D_.GetField06()) &&
                eventTask->unknown_13c_ == 0 && (short)eventTask->unknown_146_ >= 0) {
         func_ov017_021b8bb0((short)eventTask->unknown_146_);
-    } else if (eventTask->unknown_9c_ && eventTask->zoneEntryEventZoneId_a2_ != *zone) {
+    } else if (eventTask->isZoneEntryEvent_9c_ && eventTask->zoneEntryEventZoneId_a2_ != *zone) {
         InitZoneEntry_02070378((char*)zoneEntry);
         zoneEntry[2] = 1;
         *(unsigned short*)zoneEntry = eventTask->zoneEntryEventZoneId_a2_;
@@ -502,11 +502,11 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         func_ov017_021a01bc((unsigned char*)gameResources);
         if (fieldReloadTask[2]) {
             SetBrightness(gameResources, -16, 0);
-        } else if (!eventTask->unknown_10b_) {
+        } else if (!eventTask->isFadeInSkipped_10b_) {
             SetMainBrightness(gameResources, 0, 0x28);
         }
-        EnablePlayerControl_020397c0(object);
-        func_02039830(object);
+        EnablePlayerControl_020397c0(currentLeader);
+        func_02039830(currentLeader);
         SetMusicVolume_0209c2e0(gMusicManager_02109bf4, 0x7f, 0);
         if (eventTask->arrivalEventId_114_) {
             *(unsigned short*)((unsigned char*)gameResources + Enum_ov017_021bc77c_17580) = eventTask->arrivalEventId_114_;

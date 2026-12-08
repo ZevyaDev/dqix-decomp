@@ -78,13 +78,13 @@ struct Struct_ov003_021575dc_4 {
     unsigned char unknown_c_[0x18 - 0xc];
     Struct_ov003_021575dc_5* pMenuLayout_18_;
     unsigned char unknown_1c_[0x80 - 0x1c];
-    unsigned char unknown_80_[0x90 - 0x80];
+    unsigned char keyRepeat_80_[0x90 - 0x80];
 #if defined(jpn)
-    unsigned char unknown_90_[0x174 - 0x90];
+    unsigned char levelEntries_90_[0x174 - 0x90];
 #else
-    unsigned char unknown_90_[0x178 - 0x90];
+    unsigned char levelEntries_90_[0x178 - 0x90];
 #endif
-    unsigned char unknown_178_[0x1d0 - 0x178];
+    unsigned char itemTable_178_[0x1d0 - 0x178];
     int taskID_1d0_;
     unsigned char unknown_1d4_[0x1e2 - 0x1d4];
     short memberCursorTextId_1e2_;
@@ -94,7 +94,7 @@ struct Struct_ov003_021575dc_4 {
     short yesNoCursorTextId_1ea_;
     short messageIds_1ec_[2];
     short itemId_1f0_;
-    unsigned char unknown_1f2_[0x1f7 - 0x1f2];
+    unsigned char partyOrder_1f2_[0x1f7 - 0x1f2];
     signed char memberIndex_1f7_;
     unsigned char state_1f8_;
     unsigned char step_1f9_;
@@ -105,7 +105,7 @@ struct Struct_ov003_021575dc_4 {
     Object3D effect_280_;
     int isEffectVisible_32c_;
     unsigned char unknown_330_[0x338 - 0x330];
-    unsigned char unknown_338_;
+    unsigned char isChangeInProgress_338_;
 };
 
 extern "C" void* GetParty_02010828(GameState*);
@@ -184,93 +184,93 @@ extern char data_ov003_0217fde7;
 
 // USA: UpdateAbbeyRevocation_ov003_021575dc
 extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
-    Struct_ov003_021575dc_4* var0 = (Struct_ov003_021575dc_4*)abbey;
+    Struct_ov003_021575dc_4* abbeyView = (Struct_ov003_021575dc_4*)abbey;
     GameState* gameState = GameState::GetInstance();
     void* party = GetParty_02010828(gameState);
-    unsigned char step = var0->step_1f9_;
+    unsigned char step = abbeyView->step_1f9_;
     void* allocators;
-    short* messageIds = var0->messageIds_1ec_;
-    Struct_ov003_021575dc_5* menuLayout = var0->pMenuLayout_18_;
+    short* messageIds = abbeyView->messageIds_1ec_;
+    Struct_ov003_021575dc_5* menuLayout = abbeyView->pMenuLayout_18_;
 
     if (step == 0) {
-        var0->windowId_1e6_ = 3;
+        abbeyView->windowId_1e6_ = 3;
         unsigned char memberCount = *(unsigned char*)((char*)party + 0xf7c);
         switch (memberCount) {
-        case 3: var0->windowId_1e6_ = 4; break;
-        case 4: var0->windowId_1e6_ = 5; break;
+        case 3: abbeyView->windowId_1e6_ = 4; break;
+        case 4: abbeyView->windowId_1e6_ = 5; break;
         }
-        if (var0->memberCursorTextId_1e2_ < 0) {
-            short firstTextId = (short)GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, var0->windowId_1e6_);
-            var0->memberCursorTextId_1e2_ = firstTextId;
-            var0->currentTextId_1e8_ = var0->memberCursorTextId_1e2_;
+        if (abbeyView->memberCursorTextId_1e2_ < 0) {
+            short firstTextId = (short)GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, abbeyView->windowId_1e6_);
+            abbeyView->memberCursorTextId_1e2_ = firstTextId;
+            abbeyView->currentTextId_1e8_ = abbeyView->memberCursorTextId_1e2_;
         }
-        menuLayout->cursorTextId_36_ = var0->memberCursorTextId_1e2_;
+        menuLayout->cursorTextId_36_ = abbeyView->memberCursorTextId_1e2_;
         func_ov003_02158334(abbey);
-        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)var0->unknown_80_);
-        var0->pCursorTextId_8_ = 0;
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)abbeyView->keyRepeat_80_);
+        abbeyView->pCursorTextId_8_ = 0;
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 1) {
-        var0->pCursorTextId_8_ = &var0->memberCursorTextId_1e2_;
+        abbeyView->pCursorTextId_8_ = &abbeyView->memberCursorTextId_1e2_;
         if (func_ov003_021550dc(abbey) != 0) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)var0->unknown_80_);
-            var0->pCursorTextId_8_ = 0;
-            int firstTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, var0->windowId_1e6_);
-            short row = var0->memberCursorTextId_1e2_ - firstTextId;
-            unsigned char memberIndex = var0->unknown_1f2_[row];
-            var0->memberIndex_1f7_ = memberIndex;
-            var0->step_1f9_ = var0->step_1f9_ + 1;
+            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)abbeyView->keyRepeat_80_);
+            abbeyView->pCursorTextId_8_ = 0;
+            int firstTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, abbeyView->windowId_1e6_);
+            short row = abbeyView->memberCursorTextId_1e2_ - firstTextId;
+            unsigned char memberIndex = abbeyView->partyOrder_1f2_[row];
+            abbeyView->memberIndex_1f7_ = memberIndex;
+            abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
         } else if (func_ov003_02155208(abbey) != 0) {
-            var0->pCursorTextId_8_ = 0;
+            abbeyView->pCursorTextId_8_ = 0;
             messageIds[0] = 7;
-            var0->state_1f8_ = 7;
+            abbeyView->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
         }
     } else if (step == 2) {
-        signed char memberIndex = var0->memberIndex_1f7_;
+        signed char memberIndex = abbeyView->memberIndex_1f7_;
         if (func_ov003_02155ffc(abbey, memberIndex) != 0) {
             messageIds[0] = 0x10;
-            var0->state_1f8_ = 7;
+            abbeyView->state_1f8_ = 7;
             return;
         }
         messageIds[0] = 0x11;
-        memberIndex = var0->memberIndex_1f7_;
+        memberIndex = abbeyView->memberIndex_1f7_;
         if (func_ov003_02155fc0(abbey, memberIndex) != 0) {
             messageIds[1] = 0x41;
-            var0->state_1f8_ = 7;
+            abbeyView->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
             return;
         }
-        memberIndex = var0->memberIndex_1f7_;
+        memberIndex = abbeyView->memberIndex_1f7_;
         if (func_ov003_02155f88(abbey, memberIndex) != 0) {
             messageIds[1] = 0x12;
-            var0->state_1f8_ = 7;
+            abbeyView->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
             return;
         }
         messageIds[1] = 0x13;
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 3) {
         func_ov003_02155580(abbey, 1);
-        var0->currentTextId_1e8_ = var0->yesNoCursorTextId_1ea_ = 7;
-        var0->pMenuLayout_18_->cursorTextId_36_ = var0->yesNoCursorTextId_1ea_;
-        OpenMenuLayoutWindow_020813ec(var0->pMenuLayout_18_, var0->windowId_1e6_);
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->currentTextId_1e8_ = abbeyView->yesNoCursorTextId_1ea_ = 7;
+        abbeyView->pMenuLayout_18_->cursorTextId_36_ = abbeyView->yesNoCursorTextId_1ea_;
+        OpenMenuLayoutWindow_020813ec(abbeyView->pMenuLayout_18_, abbeyView->windowId_1e6_);
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 4) {
         int answer = func_ov003_02155618(abbey);
         if (answer == -1) goto state4_neg1;
         if (answer != 1) goto state4_done;
         messageIds[0] = 0x15;
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
         goto state4_done;
     state4_neg1:
         messageIds[0] = 0x14;
-        var0->state_1f8_ = 7;
+        abbeyView->state_1f8_ = 7;
     state4_done:;
     } else if (step == 5) {
         BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
-        signed char idx = var0->memberIndex_1f7_;
+        signed char idx = abbeyView->memberIndex_1f7_;
         int vocation = 0;
         Struct_ov003_021575dc_7* partyMember = (Struct_ov003_021575dc_7*)gameState->GetPartyMemberByIndex(idx);
         if (partyMember != 0) {
@@ -280,67 +280,67 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         char filename[0x18];
         __clear(filename, 0x18);
         sprintf(filename, &data_ov003_0217fdbb, vocation);
-        var0->taskID_1d0_ = backgroundLoader->QueueLoadFile(filename, (SafeAllocator*)0);
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->taskID_1d0_ = backgroundLoader->QueueLoadFile(filename, (SafeAllocator*)0);
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 6) {
         BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
-        if (backgroundLoader->GetTaskStatus(var0->taskID_1d0_) != 0) {
+        if (backgroundLoader->GetTaskStatus(abbeyView->taskID_1d0_) != 0) {
             void* scriptData; unsigned int scriptSize;
-            backgroundLoader->GetLoadedFileByID(var0->taskID_1d0_, &scriptData, &scriptSize);
-            ClearLevelEntries_0208247c(var0->unknown_90_);
+            backgroundLoader->GetLoadedFileByID(abbeyView->taskID_1d0_, &scriptData, &scriptSize);
+            ClearLevelEntries_0208247c(abbeyView->levelEntries_90_);
             if (scriptData != 0) {
-                ReadLevelEntries_02082490(var0->unknown_90_, scriptData, scriptSize, 1, 0);
+                ReadLevelEntries_02082490(abbeyView->levelEntries_90_, scriptData, scriptSize, 1, 0);
             }
-            backgroundLoader->RemoveTask(var0->taskID_1d0_);
-            var0->taskID_1d0_ = -1;
-            var0->step_1f9_ = var0->step_1f9_ + 1;
+            backgroundLoader->RemoveTask(abbeyView->taskID_1d0_);
+            abbeyView->taskID_1d0_ = -1;
+            abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
         }
     } else if (step == 7) {
         BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
 #if defined(jpn)
-        var0->taskID_1d0_ = backgroundLoader->QueueLoadGP1(gItemDataPath_020f2a38, (SafeAllocator*)0);
+        abbeyView->taskID_1d0_ = backgroundLoader->QueueLoadGP1(gItemDataPath_020f2a38, (SafeAllocator*)0);
 #else
-        var0->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, (SafeAllocator*)0);
+        abbeyView->taskID_1d0_ = backgroundLoader->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, (SafeAllocator*)0);
 #endif
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 8) {
         BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
-        if (backgroundLoader->GetTaskStatus(var0->taskID_1d0_) != 0) {
+        if (backgroundLoader->GetTaskStatus(abbeyView->taskID_1d0_) != 0) {
             void* fileData; unsigned int fileSize;
-            backgroundLoader->GetLoadedFileByID(var0->taskID_1d0_, &fileData, &fileSize);
-            ((SafeAllocator*)(var0->pAllocators_0_ + 0x78))->Reset();
-            var0->itemId_1f0_ = -1;
-            signed char idx = var0->memberIndex_1f7_;
+            backgroundLoader->GetLoadedFileByID(abbeyView->taskID_1d0_, &fileData, &fileSize);
+            ((SafeAllocator*)(abbeyView->pAllocators_0_ + 0x78))->Reset();
+            abbeyView->itemId_1f0_ = -1;
+            signed char idx = abbeyView->memberIndex_1f7_;
             Struct_ov003_021575dc_7* partyMember = (Struct_ov003_021575dc_7*)gameState->GetPartyMemberByIndex(idx);
             if (partyMember != 0) {
                 Struct_ov003_021575dc_6* partyMemberData = partyMember->pPartyMemberData_150_;
                 int vocation = partyMemberData->vocation_950_;
-                var0->itemId_1f0_ = data_ov003_0217f2e8[vocation];
+                abbeyView->itemId_1f0_ = data_ov003_0217f2e8[vocation];
             }
-            backgroundLoader->RemoveTask(var0->taskID_1d0_);
-            var0->taskID_1d0_ = -1;
-            short itemId = var0->itemId_1f0_;
-            func_020de848(var0->unknown_178_);
-            LoadItemTableById_020de980(var0->unknown_178_, var0->pAllocators_0_ + 0x78, fileData, fileSize, itemId);
-            var0->unknown_338_ = 1;
+            backgroundLoader->RemoveTask(abbeyView->taskID_1d0_);
+            abbeyView->taskID_1d0_ = -1;
+            short itemId = abbeyView->itemId_1f0_;
+            func_020de848(abbeyView->itemTable_178_);
+            LoadItemTableById_020de980(abbeyView->itemTable_178_, abbeyView->pAllocators_0_ + 0x78, fileData, fileSize, itemId);
+            abbeyView->isChangeInProgress_338_ = 1;
             func_ov003_0215873c(abbey);
-            var0->step_1f9_ = 0x32;
+            abbeyView->step_1f9_ = 0x32;
         }
     } else if (step == 9) {
         ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
         func_ov003_02158a50((unsigned char*)abbey);
         QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x34);
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 0xa) {
         if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) != 0) {
             goto tail;
         }
-        if (var0->effect_280_.HasAnimationStopped() == 0) {
+        if (abbeyView->effect_280_.HasAnimationStopped() == 0) {
             goto tail;
         }
-        var0->isEffectVisible_32c_ = 0;
+        abbeyView->isEffectVisible_32c_ = 0;
         func_ov003_02155e38(abbey);
-        signed char idx = var0->memberIndex_1f7_;
+        signed char idx = abbeyView->memberIndex_1f7_;
         Struct_ov003_021575dc_7* partyMember = (Struct_ov003_021575dc_7*)gameState->GetPartyMemberByIndex(idx);
         int vocation = -1;
         if (partyMember != 0) {
@@ -353,27 +353,27 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                 SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, vocation + 0x8b + 0x1100, 1);
                 messageIds[0] = 0x16;
                 messageIds[1] = 0x17;
-                var0->step_1f9_ = var0->step_1f9_ + 1;
+                abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
 
                 char itemContext[0x38];
                 ((SafeAllocator*)itemContext)->ResetAllocatorPointer();
                 InitItemTable_020de824(itemContext + 0x14);
                 ResetItemContext_0207cbe8(itemContext);
                 ResetItemContext_0207cbe8(itemContext);
-                *(void**)(itemContext + 0x2c) = var0->unknown_178_;
-                AddItem_0207d300(itemContext, var0->itemId_1f0_, 1, 0);
+                *(void**)(itemContext + 0x2c) = abbeyView->itemTable_178_;
+                AddItem_0207d300(itemContext, abbeyView->itemId_1f0_, 1, 0);
                 DestroyItemContext_0207cc0c(itemContext);
                 return;
             }
         }
-        var0->step_1f9_ = 0x64;
+        abbeyView->step_1f9_ = 0x64;
     } else if (step == 0xb) {
 #if defined(jpn)
-        var0->unknown_338_ = 0;
+        abbeyView->isChangeInProgress_338_ = 0;
 #endif
         messageIds[0] = 0x18;
         messageIds[1] = 0x19;
-        var0->state_1f8_ = 7;
+        abbeyView->state_1f8_ = 7;
     } else if (step == 0x64) {
         short idFilter[12];
         __clear(idFilter, 0x18);
@@ -392,7 +392,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         }
         if (idFilterCount == 0) goto emptyResult0x64;
         {
-            allocators = var0->pAllocators_0_;
+            allocators = abbeyView->pAllocators_0_;
             ((SafeAllocator*)((char*)allocators + 0x64))->Reset();
             char table[0x14];
             ClearAccoladeTable_020a13c4((Struct_020a13c4*)table);
@@ -428,8 +428,8 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                     __clear(innerFilePath, 0x20);
                     int gender = protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_;
                     sprintf(gp2Path, &data_ov003_0217fdd0, gender);
-                    int var58 = protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_;
-                    sprintf(innerFilePath, &data_ov003_0217fde7, var58);
+                    int innerFileGender = protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_;
+                    sprintf(innerFilePath, &data_ov003_0217fde7, innerFileGender);
                     void* nat = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&natLength));
                     if (nat != 0) {
                         GetStringFromNAT((char*)(buffer), (void*)(nat), natLength, idFilter[i]);
@@ -444,77 +444,77 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             {
                 int resultFlags = AwardAccolades_ov023_021ed724(table, accoladeIds, idCount);
                 ((SafeAllocator*)((char*)allocators + 0x64))->Reset();
-                var0->pAccoladeEntries_200_ = (Struct_ov003_021575dc*)((SafeAllocator*)((char*)allocators + 0x64))->Allocate(idCount * sizeof(Struct_ov003_021575dc));
+                abbeyView->pAccoladeEntries_200_ = (Struct_ov003_021575dc*)((SafeAllocator*)((char*)allocators + 0x64))->Allocate(idCount * sizeof(Struct_ov003_021575dc));
                 for (int i = 0; i < idCount; i++) {
                     Struct_ov003_021575dc* sourceEntry = &entries[i];
-                    Struct_ov003_021575dc* displayEntry = &var0->pAccoladeEntries_200_[i];
+                    Struct_ov003_021575dc* displayEntry = &abbeyView->pAccoladeEntries_200_[i];
                     func_ov003_021580a0(displayEntry);
                     func_ov003_021580d8(displayEntry, sourceEntry);
                     func_ov003_02158140((Struct_ov003_021575dc_2*)displayEntry, (int)((char*)sourceEntry + 0xc));
                 }
                 void* display = ((SafeAllocator*)((char*)allocators + 0x64))->Allocate(1100);
-                var0->pAccoladeDisplay_204_ = display;
+                abbeyView->pAccoladeDisplay_204_ = display;
                 InitAccoladeDisplay_ov023_021eb138(display, 6);
-                AllocateAccoladeDisplayBuffers_ov023_021eb080(var0->pAccoladeDisplay_204_, (char*)allocators + 0x64);
-                SetAccoladeDisplayEntries_ov023_021eb564(var0->pAccoladeDisplay_204_, var0->pAccoladeEntries_200_, idFilterCount);
-                char* var65 = (char*)var0->pAccoladeDisplay_204_;
+                AllocateAccoladeDisplayBuffers_ov023_021eb080(abbeyView->pAccoladeDisplay_204_, (char*)allocators + 0x64);
+                SetAccoladeDisplayEntries_ov023_021eb564(abbeyView->pAccoladeDisplay_204_, abbeyView->pAccoladeEntries_200_, idFilterCount);
+                char* awardDisplayBytes = (char*)abbeyView->pAccoladeDisplay_204_;
                 if (resultFlags & 1) {
-                    *(unsigned short*)(var65 + 0x438) |= 0x400;
+                    *(unsigned short*)(awardDisplayBytes + 0x438) |= 0x400;
                 } else {
-                    *(unsigned short*)(var65 + 0x438) &= ~0x400;
+                    *(unsigned short*)(awardDisplayBytes + 0x438) &= ~0x400;
                 }
-                char* var66 = (char*)var0->pAccoladeDisplay_204_;
+                char* displayBytes = (char*)abbeyView->pAccoladeDisplay_204_;
                 unsigned short* flags;
-                var66 += 0x400;
-                flags = (unsigned short*)(var66 + 0x38);
+                displayBytes += 0x400;
+                flags = (unsigned short*)(displayBytes + 0x38);
                 *flags = *flags | 0x10;
-                var0->step_1f9_ = var0->step_1f9_ + 1;
+                abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
                 return;
             }
         }
         goto stateEnd;
     emptyResult0x64:
-        var0->unknown_338_ = 0;
+        abbeyView->isChangeInProgress_338_ = 0;
         messageIds[0] = 0x16;
         messageIds[1] = 0x19;
-        var0->state_1f8_ = 7;
+        abbeyView->state_1f8_ = 7;
     stateEnd:;
     } else if (step == 0x65) {
-        if (var0->pAccoladeDisplay_204_ != 0) {
-            UpdateAccoladeDisplay_ov023_021eb43c(var0->pAccoladeDisplay_204_);
-            if (*(unsigned short*)((char*)var0->pAccoladeDisplay_204_ + 0x438) & 4) {
-                DestroyAccoladeDisplay_ov023_021eb26c(var0->pAccoladeDisplay_204_);
-                ((SafeAllocator*)(var0->pAllocators_0_ + 0x64))->Reset();
-                var0->pAccoladeEntries_200_ = 0;
-                var0->pAccoladeDisplay_204_ = 0;
-                var0->step_1f9_ = var0->step_1f9_ + 1;
+        if (abbeyView->pAccoladeDisplay_204_ != 0) {
+            UpdateAccoladeDisplay_ov023_021eb43c(abbeyView->pAccoladeDisplay_204_);
+            if (*(unsigned short*)((char*)abbeyView->pAccoladeDisplay_204_ + 0x438) & 4) {
+                DestroyAccoladeDisplay_ov023_021eb26c(abbeyView->pAccoladeDisplay_204_);
+                ((SafeAllocator*)(abbeyView->pAllocators_0_ + 0x64))->Reset();
+                abbeyView->pAccoladeEntries_200_ = 0;
+                abbeyView->pAccoladeDisplay_204_ = 0;
+                abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
             }
         }
     } else if (step == 0x66) {
         FontLoader_0208cb08* loader = GetFontLoader_02094a00();
         ClearLoadedFontSets_02094b40(loader);
         RequestFontLoad_02094b34(loader, 0x66, 501, 0, 0);
-        var0->step_1f9_ = var0->step_1f9_ + 1;
+        abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 0x67) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
             RestartMapDisplay_020dc2d0(0);
-            var0->step_1f9_ = var0->step_1f9_ + 1;
+            abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
         }
     } else if (step == 0x68) {
         GameResources* resources = GetGameResources();
         if (IsBrightnessTransitionActive(resources) != 0) {
             return;
         }
-        var0->unknown_338_ = 0;
+        abbeyView->isChangeInProgress_338_ = 0;
         messageIds[0] = 0x16;
         messageIds[1] = 0x19;
-        var0->state_1f8_ = 7;
+        abbeyView->state_1f8_ = 7;
     }
 
 tail:
-    if (var0->step_1f9_ == 0x32) {
+    if (abbeyView->step_1f9_ == 0x32) {
         if (func_ov003_02158754(abbey) != 0) {
-            var0->step_1f9_ = 9;
+            abbeyView->step_1f9_ = 9;
         }
     }
 }

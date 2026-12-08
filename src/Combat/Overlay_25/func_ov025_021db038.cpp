@@ -9,7 +9,7 @@
 #define func_ov000_02160fd4 func_ov000_02162740
 #endif
 
-struct Struct_ov000_02161e30 { char unknown_0_[0x8e14]; signed char unknown_8e14_; char unknown_8e15_[0xb]; int unknown_8e20_; int unknown_8e24_; };
+struct Struct_ov000_02161e30 { char unknown_0_[0x8e14]; signed char unknown_8e14_; char unknown_8e15_[0xb]; int turnCount_8e20_; int unknown_8e24_; };
 struct Struct_ov025_021db038 {
     int unknown_0_;
     char unknown_4_[0x80];
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
             var6 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var2, 0);
             if (var7) {
                 var5 = var7->combatantIndex_20_;
-                if (var1->unknown_8e20_ == 1 && var5 == 0xc0) {
+                if (var1->turnCount_8e20_ == 1 && var5 == 0xc0) {
                     func_ov025_021e88d8(arg0->unknown_2a8_);
                     func_ov025_021e8a40(arg0->unknown_2a8_, (int)&arg0->unknown_30_, (int)arg0->unknown_14c_);
                     func_ov025_021e8a4c(arg0->unknown_2a8_, (int)var1);

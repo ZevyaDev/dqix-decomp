@@ -73,7 +73,7 @@ struct Struct_02095924_2;
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);
 
 extern "C" void* func_02033fa0(void* arg0);
-extern "C" void* func_02011584(void* arg0);
+extern "C" void* func_02011584(void* gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);

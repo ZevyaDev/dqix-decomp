@@ -85,7 +85,7 @@ struct Struct_ov017_021b790c_2 {
     char unknown_195c_[0x19b1 - 0x195c];
 #endif
     unsigned char unknown_19b1_;
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 
 struct Struct_ov017_021b790c_3 {
@@ -565,7 +565,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             func_02042b3c(messageWindow);
 #endif
             messageWindow->unknown_998_ = 1;
-            messageWindow->unknown_19b2_ = 1;
+            messageWindow->hasTextSound_19b2_ = 1;
             messageWindow->unknown_19b1_ = 0;
             messageWindow->unknown_195b_ |= 2;
             battleManager->unknown_6c6_ = 0;

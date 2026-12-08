@@ -77,7 +77,7 @@ struct Struct_ov023_021f4c04 {
     unsigned char unknown_30_;
     unsigned char unknown_31_;
     char unknown_32_[0x5c - 0x32];
-    char* textBuffer_5c_;
+    char* pTextBuffer_5c_;
     char unknown_60_[0x998 - 0x60];
     int unknown_998_;
     char unknown_99c_[0x195b - 0x99c];
@@ -257,7 +257,7 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
         break;
     }
 
-    var24 = GetMessageWindow_020421a0()->textBuffer_5c_;
+    var24 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
     memset(var24, 0, 0x960);
     GetBattleString_020dd0b0(var26, var24);
     strcpy(var0, var24);
@@ -272,7 +272,7 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
             var26 = data_ov026_021de6a8[var33];
             var8->unknown_19d7_ = 1;
         }
-        var24 = GetMessageWindow_020421a0()->textBuffer_5c_;
+        var24 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
         memset(var24, 0, 0x960);
         GetBattleString_020dd0b0(var26, var24);
         strcat(var0, var24);

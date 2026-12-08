@@ -132,7 +132,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
     GameResources* gameResources;
     char* oamManager;
     char* bgVRAMManager;
-    int loadStep;
+    int step;
     SafeAllocator* allocator;
 
     GameState::GetInstance();
@@ -141,10 +141,10 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
     gameResources = GetGameResources();
     oamManager = (char*)func_0203bd08();
     bgVRAMManager = (char*)GetBGVRAMManager_0203b628();
-    loadStep = subScreenDisplay->unknown_9c2_;
+    step = subScreenDisplay->unknown_9c2_;
     allocator = inline_02021f88(gameResources, 12);
 
-    if (loadStep == 0) {
+    if (step == 0) {
         func_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
         subScreenDisplay->unknown_a10_ = loader->QueueLoadFile(data_020ef5fa, (SafeAllocator*)0);
@@ -172,7 +172,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             SetMinimapName_02023b0c((char*)subScreenDisplay, minimapName);
         }
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
-    } else if (loadStep == 1) {
+    } else if (step == 1) {
         if (loader->GetTaskStatus(subScreenDisplay->unknown_a10_) == 0) return;
         if (loader->GetTaskStatus(subScreenDisplay->unknown_a14_) == 0) return;
         func_02021428(subScreenDisplay, 0x19);
@@ -265,7 +265,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             }
         }
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
-    } else if (loadStep == 2) {
+    } else if (step == 2) {
         if (loader->GetTaskStatus(subScreenDisplay->unknown_9d4_) == 0) return;
         if (func_0201b5d8(*zone)) {
             for (int i = 0; i < subScreenDisplay->unknown_24_; i++) {
@@ -304,7 +304,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             func_020210f8((char*)subScreenDisplay, subScreenDisplay->unknown_9d8_, allocator);
         }
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
-    } else if (loadStep == 3) {
+    } else if (step == 3) {
         if (func_0201b5b0(*zone)) {
             if (loader->GetTaskStatus(subScreenDisplay->unknown_a18_) == 0) return;
             if (loader->GetTaskStatus(subScreenDisplay->unknown_a1c_) == 0) return;

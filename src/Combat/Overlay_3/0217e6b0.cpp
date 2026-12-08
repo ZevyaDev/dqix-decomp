@@ -145,7 +145,7 @@ extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void InitMessageGlyphs_020432c4(void* window);
-extern "C" void QueuePattyMenuAfterRecruit_ov017_021b66b8(char* gameResources);
+extern "C" void QueuePattyMenuAfterCreation_ov017_021b66b8(char* gameResources);
 extern "C" void QueuePattyMenuAfterCancel_ov017_021b66f0(unsigned char* gameResources);
 extern "C" void CloseCompanionCreation_ov003_0217e67c(void* task);
 extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
@@ -326,7 +326,7 @@ extern "C" ARM void UpdateCompanionCreationTask_ov003_0217e6b0(Struct_ov003_0217
         task->state_20_++;
     } else if (task->state_20_ == 5) {
         if (*(int*)((char*)task->pCompanionCreationMenu_1c_ + Enum_ov003_0217e6b0_3484) & 0x400) {
-            QueuePattyMenuAfterRecruit_ov017_021b66b8((char*)gameResources);
+            QueuePattyMenuAfterCreation_ov017_021b66b8((char*)gameResources);
         } else {
             QueuePattyMenuAfterCancel_ov017_021b66f0((unsigned char*)gameResources);
         }

@@ -28,16 +28,16 @@ struct Struct_ov023_021f2e6c_4 {
 };
 struct Struct_ov023_021f2e6c_5 {
     char unknown_0_[4];
-    short unknown_4_[8];
-    short unknown_14_;
+    short questIds_4_[8];
+    short questIdCount_14_;
 };
 struct Struct_ov023_021f2e6c_6 {
     char unknown_0_[0x6c];
-    int unknown_6c_;
-    int unknown_70_[4];
+    int messageId_6c_;
+    int messageNumbers_70_[4];
     char unknown_80_[0x84 - 0x80];
-    int unknown_84_;
-    int unknown_88_;
+    int monsterId_84_;
+    int hasMonsterFadeOut_88_;
     int unknown_8c_;
 };
 struct Struct_ov023_021f2e6c_7 { int unknown_0_[3]; };
@@ -250,9 +250,9 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         func_020d784c((Struct_020d784c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)));
         *(SafeAllocator**)(battleScene + Enum_ov023_021f2e6c_21952) = (SafeAllocator*)((SafeAllocator*)(battleScene + 0x30))->Allocate(0x14);
         (*(SafeAllocator**)(battleScene + Enum_ov023_021f2e6c_21952))->CreateTypeA(((SafeAllocator*)(battleScene + 0x30))->Allocate(0xf000), 0xf000);
-        FontLoader_0208cb08* loader = GetFontLoader_02094a00();
-        ClearLoadedFontSets_02094b40(loader);
-        RequestSingleFontLoad_02094b30(loader, 0x210, 1);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSets_02094b40(fontLoader);
+        RequestSingleFontLoad_02094b30(fontLoader, 0x210, 1);
         phaseState[0] = 1;
     } else if (state == 10) {
         if (IsMessageDismissed_ov023_021f4fc8() != 0) {
@@ -280,7 +280,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                 if (acceptedQuests[i].idAndFlags_0_.hasBattleScript_2_0_ && !acceptedQuests[i].idAndFlags_0_.unknown_1_7_) {
                     int questId = acceptedQuests[i].idAndFlags_0_.questId_0_0_;
                     Struct_ov023_021f2e6c_5* messageList = *(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908);
-                    messageList->unknown_4_[messageList->unknown_14_++] = questId;
+                    messageList->questIds_4_[messageList->questIdCount_14_++] = questId;
                 }
             }
             func_020d7870(*(void**)(battleScene + Enum_ov023_021f2e6c_21908), battleScene + 0x30, (Struct_02013fb4*)messageFile, messageFileSize, 0);
@@ -381,7 +381,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             UpdateQuestBattleScript_0209fe18((Struct_0209fe18*)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904)));
         }
         char* messageText = 0;
-        int messageId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_6c_;
+        int messageId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_;
         if (messageId > 0) {
             if (*(short*)(battleScene + Enum_ov023_021f2e6c_21948) == 2) {
                 messageText = func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)messageId);
@@ -400,17 +400,17 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             if (messageText != 0) {
                 ClearMessageParams_02046380(messageWindow);
                 for (int i = 0; i < 4; i++) {
-                    SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, i, (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_70_[i]);
+                    SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, i, (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageNumbers_70_[i]);
                 }
 #if defined(jpn)
-                StartMessage_0204500c(messageWindow, func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_6c_), 1);
+                StartMessage_0204500c(messageWindow, func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_), 1);
 #else
-                StartMessage_0204500c(messageWindow, func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_6c_), 1, 0xe3);
+                StartMessage_0204500c(messageWindow, func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_), 1, 0xe3);
 #endif
 
                 messageWindow[Enum_ov023_021f2e6c_6578] = 0;
                 *(int*)(messageWindow + Enum_ov023_021f2e6c_2456) = 1;
-                int monsterId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_84_;
+                int monsterId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->monsterId_84_;
                 if (monsterId > 0) {
                     unsigned char* sourceObject = func_ov000_02162d88(battleScene, monsterId);
                     if (sourceObject != 0) {
@@ -427,11 +427,11 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                         int currentStats = *(int*)(shownEnemy + 0x138);
                         if (shownEnemy != 0 && currentStats != 0) {
                             int battleState = *(int*)(shownEnemy + 0x13c);
-                            int shownMonsterData = *(int*)(shownEnemy + 0x144);
+                            int previousMonsterData = *(int*)(shownEnemy + 0x144);
                             InitEnemy_02048614(shownEnemy);
                             *(short*)(shownEnemy + 4) = objectIndex;
                             SetCombatantBattleState_02049c88(shownEnemy, battleState);
-                            func_02048850((Struct_02048850*)shownEnemy, (Struct_02048850_2*)shownMonsterData);
+                            func_02048850((Struct_02048850*)shownEnemy, (Struct_02048850_2*)previousMonsterData);
                             func_02048588(sourceObject, shownEnemy);
                             *(int*)(shownEnemy + 0x138) = currentStats;
                             ((Object3D*)shownEnemy)->SetField06(*(unsigned short*)(battleScene + Enum_ov023_021f2e6c_3784));
@@ -469,8 +469,8 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         int isFinished = 0;
         if (IsMessageDismissed_ov023_021f4fc8() != 0 || *(unsigned char*)(battleScene + Enum_ov023_021f2e6c_21950) != 0) {
             Struct_ov023_021f2e6c_6* script = *(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904);
-            if (script->unknown_84_ > 0 && *(short*)(battleScene + Enum_ov023_021f2e6c_21946) > 0) {
-                if (script->unknown_88_ != 0) {
+            if (script->monsterId_84_ > 0 && *(short*)(battleScene + Enum_ov023_021f2e6c_21946) > 0) {
+                if (script->hasMonsterFadeOut_88_ != 0) {
                     GameState* gameState = GameState::GetInstance();
                     unsigned char* shownEnemy = (unsigned char*)gameState->GetGameObjectByIndex(*(short*)(battleScene + Enum_ov023_021f2e6c_21946));
                     if (shownEnemy != 0) {
@@ -501,8 +501,8 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             if (IsQuestBattleScriptIdle_ov023_021f3a8c((Struct_ov023_021f2e6c_2*)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))) != 0) {
                 phaseState[0]++;
             } else {
-                (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_6c_ = -1;
-                (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->unknown_84_ = 0;
+                (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_ = -1;
+                (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->monsterId_84_ = 0;
                 phaseState[0] = 4;
             }
         }

@@ -48,9 +48,9 @@ struct Struct_ov017_021abba8_2 {
     unsigned char animName_0_;
     unsigned char unknown_1_[0xf];
     unsigned char animationFlags_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
     unsigned char unknown_11_4_ : 1;
     unsigned char unknown_11_5_ : 1;
@@ -293,9 +293,9 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                     params[i].scale_44_.x = 0x1000;
                     params[i].scale_44_.y = 0x1000;
                     params[i].scale_44_.z = 0x1000;
-                    params[i].unknown_11_0_ = 0;
-                    params[i].unknown_11_1_ = 0;
-                    params[i].unknown_11_2_ = 1;
+                    params[i].isFixedView_11_0_ = 0;
+                    params[i].isViewRelative_11_1_ = 0;
+                    params[i].isClipped_11_2_ = 1;
                     params[i].unknown_11_3_ = 0;
                     params[i].unknown_11_4_ = 0;
                     params[i].unknown_11_5_ = 0;

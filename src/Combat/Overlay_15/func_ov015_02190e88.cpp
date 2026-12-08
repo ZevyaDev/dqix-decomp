@@ -82,7 +82,7 @@ extern "C" void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1);
 extern "C" void func_ov015_0218f308(Struct_ov015_0218c03c_2* arg0, const char* arg1);
 extern "C" void func_ov015_021900dc(Struct_ov015_021900dc* arg0);
 extern "C" void func_ov015_0218f0c4(Struct_ov015_0218c03c_2* arg0);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" Struct_ov015_0218c03c_2* func_ov015_021919e4(Struct_ov015_02190acc* arg0, Struct_ov015_0218b828_3* arg1);
 extern "C" void ResetCharaViewerCamera_ov015_02192544(Struct_ov015_02190acc* arg0);
 extern "C" void func_ov015_02190090(Struct_ov015_0218c03c_2* arg0);

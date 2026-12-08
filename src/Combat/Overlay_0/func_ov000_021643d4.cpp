@@ -133,7 +133,7 @@ struct Struct_01ff91ac_10 {
 };
 
 struct Struct_ov000_021643d4_7 {
-    unsigned int mainScreenLayers_0_;
+    unsigned int savedMainScreenLayers_0_;
     char unknown_4_[4];
 #if defined(jpn)
     char unknown_8_[0x210];
@@ -142,7 +142,7 @@ struct Struct_ov000_021643d4_7 {
 #endif
     int pBattle_29c_;
     Struct_ov000_021643d4_9* pBattleSetup_2a0_;
-    void* pPreviousCamera_2a4_;
+    void* pSavedCamera_2a4_;
 #if defined(jpn)
     char unknown_224_[0xb94 - 0x224];
     char battleCamera_c18_[0xd9c - 0xb94];
@@ -151,7 +151,7 @@ struct Struct_ov000_021643d4_7 {
     char battleCamera_c18_[0xe20 - 0xc18];
 #endif
     int minEyeHeight_e20_;
-    unsigned char unknown_e24_;
+    unsigned char hasMinEyeHeight_e24_;
 #if defined(jpn)
     char unknown_da1_[0x5918 - 0xda1];
 #else
@@ -169,7 +169,7 @@ struct Struct_ov000_021643d4_7 {
 #else
     char unknown_5950_[0x77f0 - 0x5950];
 #endif
-    int unknown_77f0_;
+    int cameraPresetId_77f0_;
 };
 
 extern "C" int func_0202ae18(BackgroundLoader*);
@@ -244,8 +244,8 @@ extern float data_ov000_0218423c[5];
 extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* battleScene) {
     GameState* gameState = GameState::GetInstance();
     int wireless = func_0202ae18(BackgroundLoader::GetInstance());
-    GameResources* var2 = GetGameResources();
-    int gameResources = (int)var2;
+    GameResources* gameResourcesForAllocators = GetGameResources();
+    int gameResources = (int)gameResourcesForAllocators;
     Struct_ov000_021643d4* activeZone = (Struct_ov000_021643d4*)FindCurrentActiveZone_02027cb0();
     Zone3D* zone = GetZone3D_02012fe4();
     Struct_ov000_021643d4_2* party = (Struct_ov000_021643d4_2*)GetParty_02010828(gameState);
@@ -253,7 +253,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     Struct_ov000_0215f7a8* monster = FindFieldMonsterById_ov017_021a278c((void*)gameResources, battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     gameState->GetUnknownGameObject();
     Struct_ov000_0215f7a8* owner = (Struct_ov000_0215f7a8*)gameState->GetPartyMemberByIndex(battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_);
-    battleScene->mainScreenLayers_0_ = (*(volatile unsigned int*)0x4000000 & 0x1f00) >> 8;
+    battleScene->savedMainScreenLayers_0_ = (*(volatile unsigned int*)0x4000000 & 0x1f00) >> 8;
     {
         volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
         unsigned int subScreenLayers = (*subDisplayControl & 0x1f00) >> 8;
@@ -368,10 +368,10 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     func_ov000_0216d2d0(battleScene->battleCamera_c18_);
     func_ov000_0216f700(battleScene->battleCamera_c18_, battleScene->pBattle_29c_);
     battleScene->minEyeHeight_e20_ = 0x800;
-    battleScene->unknown_e24_ = 1;
-    battleScene->pPreviousCamera_2a4_ = func_020100bc(gameState);
-    if (battleScene->pPreviousCamera_2a4_) {
-        SetCameraFieldOfView_0202e9a4((Struct_0202df68*)((int)battleScene->pPreviousCamera_2a4_), 0xf);
+    battleScene->hasMinEyeHeight_e24_ = 1;
+    battleScene->pSavedCamera_2a4_ = func_020100bc(gameState);
+    if (battleScene->pSavedCamera_2a4_) {
+        SetCameraFieldOfView_0202e9a4((Struct_0202df68*)((int)battleScene->pSavedCamera_2a4_), 0xf);
     }
     SetCamera_020100c4(gameState, (int)battleScene->battleCamera_c18_);
 #if defined(jpn)
@@ -379,7 +379,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
 #else
     ResetZone_020134e0((char*)battleScene + 0x2c8 + 0xc00);
 #endif
-    func_ov017_021a050c(var2);
+    func_ov017_021a050c(gameResourcesForAllocators);
     if (func_ov017_0219e008((void*)gameResources) == 4) {
         func_ov017_021a1114((char*)gameResources);
         func_ov017_021a07f4(gameResources);
@@ -390,7 +390,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     for (int i = 0; (bufferSize = allocatorTable.entries_0_[i].bufferSize_4_) > 0; i++) {
         int allocatorIndex = allocatorTable.entries_0_[i].allocatorIndex_0_;
         int allocatorType = allocatorTable.entries_0_[i].allocatorType_8_;
-        void* bufferStart = var2->allocator_array_38[0].Allocate(bufferSize);
+        void* bufferStart = gameResourcesForAllocators->allocator_array_38[0].Allocate(bufferSize);
         if (allocatorType == 0) {
 #if defined(jpn)
             ((SafeAllocator*)((Struct_ov000_021643d4_6*)((char*)battleScene + 8) + allocatorIndex))->CreateTypeA(bufferStart, bufferSize);
@@ -459,7 +459,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     func_ov017_021c8758(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     func_ov017_021c8654();
     SendPartyTacticsAndPositions_ov017_021c847c();
-    battleScene->unknown_77f0_ = -1;
+    battleScene->cameraPresetId_77f0_ = -1;
     func_02048994();
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 1);
 }

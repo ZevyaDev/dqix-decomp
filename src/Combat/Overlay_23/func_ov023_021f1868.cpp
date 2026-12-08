@@ -54,9 +54,9 @@ struct Struct_ov023_021f1868 {
 
 struct Struct_ov023_021f1868_2 {
     unsigned short unknown_0_0_ : 11;
-    unsigned short statType_1_3_ : 5;
-    short abilityId_2_;
-    unsigned int weaponType_4_0_ : 5;
+    unsigned short effectType_1_3_ : 5;
+    short actionId_2_;
+    unsigned int skill_4_0_ : 5;
     unsigned int unknown_4_5_ : 7;
     unsigned int bonus_5_4_ : 8;
     unsigned int messageId_6_4_ : 5;
@@ -76,11 +76,11 @@ struct Struct_ov023_021f1868_3 {
     char unknown_4_[4];
     void* unknown_8_;
     char unknown_c_[0x998 - 0xc];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[0x19b2 - 0x99c];
     unsigned char hasTextSound_19b2_;
     char unknown_19b3_[0x19ca - 0x19b3];
-    unsigned char unknown_19ca_;
+    unsigned char hasNextPageMarker_19ca_;
 #endif
 };
 
@@ -123,7 +123,7 @@ struct Struct_ov023_021f1868_9 {
     SafeAllocator workAllocator_30_;
 #if defined(jpn)
     char unknown_44_[0xe28 - 0x44];
-    int stateStep_eac_;
+    int step_eac_;
     char unknown_e2c_[0x371c - 0xe2c];
     char unknown_371c_[0x1bf8];
     SafeAllocator unknown_5314_;
@@ -139,11 +139,11 @@ struct Struct_ov023_021f1868_9 {
     char unknown_57c6_[0x5af4 - 0x57c6];
     StringList_02072a68_2 unknown_5af4_;
     char unknown_5af8_[0x79c1 - 0x5af8];
-    unsigned char unknown_77d1_;
+    unsigned char isDisconnectHeld_77d1_;
 #else
     char unknown1_44_[0xe98 - 0x44];
     char skillTable_e98_[0xeac - 0xe98];
-    int stateStep_eac_;
+    int step_eac_;
     char unknown_eb0_[0x3760 - 0xeb0];
     char battleUI_3760_[0x1af8];
     SafeAllocator unknown_5258_;
@@ -160,7 +160,7 @@ struct Struct_ov023_021f1868_9 {
     char unknown_55d6_[0x5904 - 0x55d6];
     StringList_02072a68_2 resultStringList_5904_;
     char unknown_5908_[0x77d1 - 0x5908];
-    unsigned char unknown_77d1_;
+    unsigned char isDisconnectHeld_77d1_;
 #endif
 };
 
@@ -245,7 +245,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
     int var3 = IsInParty_02086ef0(GetParty_02010828(gameState), var2);
     if (phaseState->state_0_ == 0)
     {
-        battleScene->unknown_77d1_ = 1;
+        battleScene->isDisconnectHeld_77d1_ = 1;
         battleScene->workAllocator_30_.Reset();
         battleScene->unknown_5770_ = (StringList_02072a68_2*)battleScene->workAllocator_30_.Allocate(8);
         ResetStringList_020727d8((StringList_020727d8*)battleScene->unknown_5770_);
@@ -298,7 +298,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
                     }
                     phaseState->learnedSkillEntryIndex_e3_++;
                     phaseState->state_0_++;
-                    return battleScene->stateStep_eac_;
+                    return battleScene->step_eac_;
                 }
             }
             phaseState->learnedSkillEntryIndex_e3_++;
@@ -368,7 +368,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
             battleScene->workAllocator_30_.Reset();
             battleScene->unknown_5770_ = NULL;
             battleScene->unknown_57b4_ = NULL;
-            battleScene->unknown_77d1_ = 0;
+            battleScene->isDisconnectHeld_77d1_ = 0;
             FontLoader_0208cb08* var18 = GetFontLoader_02094a00();
             ClearLoadedFontSets_02094b40(var18);
             RequestFontLoad_02094b34(var18, 0x65, 500, 0, 0);
@@ -384,7 +384,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
     int isMemberInParty = IsInParty_02086ef0(GetParty_02010828(gameState), memberIndex);
     if (phaseState->state_0_ == 0)
     {
-        battleScene->unknown_77d1_ = 1;
+        battleScene->isDisconnectHeld_77d1_ = 1;
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
         battleScene->workAllocator_30_.Reset();
@@ -453,7 +453,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
                     messageWindow->unknown1_0_ = memberNoun;
                     if (skillEntry->messageId_6_4_ == 1)
                     {
-                        void** noun = FindNounInTable_020e5294(battleScene->pAbilityNounTable_5580_, skillEntry->abilityId_2_);
+                        void** noun = FindNounInTable_020e5294(battleScene->pAbilityNounTable_5580_, skillEntry->actionId_2_);
                         messageWindow->unknown_8_ = noun;
                         __clear(skillNameText, sizeof(skillNameText));
                         ExpandInflectionTags_020e4864(*noun, skillNameText, 1, 0, 0, 0);
@@ -461,22 +461,22 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
                     }
                     else
                     {
-                        SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, FindStringInList_02072a68(battleScene->pSkillStringList_557c_, (short)(skillEntry->weaponType_4_0_ + 100)));
+                        SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, FindStringInList_02072a68(battleScene->pSkillStringList_557c_, (short)(skillEntry->skill_4_0_ + 100)));
                     }
                     int stringIndex = 2;
                     if (skillEntry->messageId_6_4_ == 4 || skillEntry->messageId_6_4_ == 0x10)
                         stringIndex = 1;
-                    SetMessageString_02046574((Struct_02046574_2*)messageWindow, stringIndex, FindStringInList_02072a68(battleScene->pSkillStringList_557c_, (short)(skillEntry->statType_1_3_ + 200)));
+                    SetMessageString_02046574((Struct_02046574_2*)messageWindow, stringIndex, FindStringInList_02072a68(battleScene->pSkillStringList_557c_, (short)(skillEntry->effectType_1_3_ + 200)));
                     SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, skillEntry->bonus_5_4_);
                     if (isMemberInParty)
                     {
                         StartMessage_0204500c(messageWindow, text, 1, 0xe3);
                         messageWindow->hasTextSound_19b2_ = 0;
-                        messageWindow->unknown_998_ = 1;
+                        messageWindow->isOpen_998_ = 1;
                     }
                     phaseState->learnedSkillEntryIndex_e3_++;
                     phaseState->state_0_++;
-                    return battleScene->stateStep_eac_;
+                    return battleScene->step_eac_;
                 }
             }
             phaseState->learnedSkillEntryIndex_e3_++;
@@ -488,7 +488,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
         if (phaseState->learnedSkillEntryCount_e2_ <= phaseState->learnedSkillEntryIndex_e3_)
         {
             if (battleScene->pSelectionScript_55c4_->idCount_68_ > 0)
-                messageWindow->unknown_19ca_ = 0;
+                messageWindow->hasNextPageMarker_19ca_ = 0;
         }
         if (IsMessageDismissed_ov023_021f4fc8())
         {
@@ -558,7 +558,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
             battleScene->pSkillStringList_557c_ = NULL;
             battleScene->pAbilityNounTable_5580_ = NULL;
             battleScene->pSelectionScript_55c4_ = NULL;
-            battleScene->unknown_77d1_ = 0;
+            battleScene->isDisconnectHeld_77d1_ = 0;
             FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
             ClearLoadedFontSets_02094b40(fontLoader);
             RequestFontLoad_02094b34(fontLoader, 0x65, 500, 0, 0);
@@ -594,7 +594,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
         battleScene->pAccoladeEntries_55d0_ = NULL;
         battleScene->accoladeEntryCount_55d4_ = 0;
         battleScene->isFirstAward_55d5_ = 0;
-        battleScene->unknown_77d1_ = 0;
+        battleScene->isDisconnectHeld_77d1_ = 0;
         SetMainBrightness(GetResources_0200fb8c((int*)gameState), 0, 0xf);
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         ClearLoadedFontSets_02094b40(fontLoader);
@@ -614,5 +614,5 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
             return 7;
         }
     }
-    return battleScene->stateStep_eac_;
+    return battleScene->step_eac_;
 }

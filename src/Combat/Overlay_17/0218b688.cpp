@@ -400,7 +400,7 @@ struct Struct_ov017_0218b688_3 {
 };
 
 struct Struct_ov017_0218b688_4 {
-    char* unknown_0_;
+    char* pEquipMenuUI_0_;
 };
 
 struct Struct_01ff91ac_17 {
@@ -437,7 +437,7 @@ struct Struct_ov017_0218b688_5 {
     char unknown_36d4_[0x36fc - 0x36d4];
     void* pTaskQueue_36fc_;
     void* pModelLoadQueue_3700_;
-    void* pZoneTaskQueue_3704_;
+    void* pTaskQueue_3704_;
     void* pEquipMenuTask_3708_;
     void* pZoneLoadTask_370c_;
     char unknown_3710_[0x371c - 0x3710];
@@ -469,7 +469,7 @@ enum { Enum_ov017_0218b688_15820 = 0x3d44, Enum_ov017_0218b688_396 = 0x180, Enum
 #else
 enum { Enum_ov017_0218b688_15820 = 0x3dcc, Enum_ov017_0218b688_396 = 0x18c, Enum_ov017_0218b688_24 = 0x18 };
 #endif
-#define IS_OBJ_FLAG2_SET(h) ((h)->unknown_0_ != 0 ? ((*(int*)((h)->unknown_0_ + Enum_ov017_0218b688_15820) & 2) ? 1 : 0) : 0)
+#define IS_OBJ_FLAG2_SET(h) ((h)->pEquipMenuUI_0_ != 0 ? ((*(int*)((h)->pEquipMenuUI_0_ + Enum_ov017_0218b688_15820) & 2) ? 1 : 0) : 0)
 
 // USA: RunGameLoop_ov017_0218b688
 extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameResources) {
@@ -570,12 +570,12 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     Nitro3D_FinishRender();
     func_020c51dc();
     ResetMatrixStacksToIdentity_020c537c();
-    unsigned short* var21 = (unsigned short*)0x4001008;
+    unsigned short* priorityControlRegister = (unsigned short*)0x4001008;
     *(unsigned short*)0x400000a &= ~3;
     *(unsigned short*)0x4000008 = (*(unsigned short*)0x4000008 & ~3) | 1;
-    var21[0] = (var21[0] & ~3) | 1;
-    var21[1] = (var21[1] & ~3) | 2;
-    var21[2] = (var21[2] & ~3);
+    priorityControlRegister[0] = (priorityControlRegister[0] & ~3) | 1;
+    priorityControlRegister[1] = (priorityControlRegister[1] & ~3) | 2;
+    priorityControlRegister[2] = (priorityControlRegister[2] & ~3);
     func_0202ac74();
     SetPrintMode_02028d68(3);
     InitializeTextureImageAllocation(4, 1);
@@ -621,7 +621,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     SetCamera_020100c4(gameState, (int)camera);
     func_02046958((Struct_02046958*)gameResources->pTaskQueue_36fc_);
     func_02046958((Struct_02046958*)gameResources->pModelLoadQueue_3700_);
-    func_02046958((Struct_02046958*)gameResources->pZoneTaskQueue_3704_);
+    func_02046958((Struct_02046958*)gameResources->pTaskQueue_3704_);
     ResetEquipMenuTask_ov017_021a124c(gameResources->pEquipMenuTask_3708_);
     int isWholePartyCreated;
     int isLoadSucceeded;

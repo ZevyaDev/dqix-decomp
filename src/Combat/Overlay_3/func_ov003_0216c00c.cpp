@@ -61,7 +61,7 @@ extern "C" int func_ov003_021714a0(Struct_ov003_0216c00c* arg0);
 extern "C" void func_ov003_02173c40(char* arg0);
 extern "C" void func_ov003_021726f8(char* arg0, SafeAllocator* arg1);
 extern "C" void VectorizedMemset(void*, int, int);
-extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
+extern "C" void VectorizedInvertedMemcpy(void* dst, void* src, int size);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
 
 extern "C" void func_ov003_02170d88(void* arg0);
@@ -743,10 +743,10 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
                 struct Struct_ov003_0216c00c_5* profile = &((struct Struct_ov003_0216c00c_7*)gameState)->unknown_29c_.profile_5400_;
                 profile->gender_3_1_ = memberData->gender_414_0_;
                 profile->speechStyle_2_5_ = memberData->gender_414_0_;
-                struct Struct_ov003_0216c00c_5* var80 = &inline_ov003_0216c00c_2(gameState)->profile_5400_;
+                struct Struct_ov003_0216c00c_5* profileForTitle = &inline_ov003_0216c00c_2(gameState)->profile_5400_;
                 int titleStringBase = 20700;
                 if (memberData->gender_414_0_ == 1) titleStringBase += 50;
-                var80->titleId_6_3_ = titleStringBase - 20000 + ((struct Struct_ov003_0216c00c_4*)protagonist)->pPartyMemberData_150_->vocation_950_;
+                profileForTitle->titleId_6_3_ = titleStringBase - 20000 + ((struct Struct_ov003_0216c00c_4*)protagonist)->pPartyMemberData_150_->vocation_950_;
             }
         } else {
             ResetMessageWindow_02043204(messageWindow);
@@ -1030,8 +1030,8 @@ phase2:;
         ((SafeAllocator*)(reception + 0x2e8 + 0x1000))->CreateTypeA(chrBlock, 0xc800);
         ((SafeAllocator*)(reception + 0x2e8 + 0x1000))->Reset();
         unsigned int chrFileSize;
-        void* chrFile = LoadFileIntoNewAllocation(data_ov003_021801e0, &(*(SafeAllocator*)(reception + 0x2e8 + 0x1000)), &chrFileSize);
-        if (chrFile == 0) {
+        void* chrFileData = LoadFileIntoNewAllocation(data_ov003_021801e0, &(*(SafeAllocator*)(reception + 0x2e8 + 0x1000)), &chrFileSize);
+        if (chrFileData == 0) {
             *(short*)(reception + 6) = 0xf;
             return;
         }
@@ -1045,7 +1045,7 @@ phase2:;
         loadInfo.packageID = 0;
         loadInfo.unk_10 = 0;
         loadInfo.allocator = (SafeAllocator*)(reception + 0x2e8 + 0x1000);
-        loadInfo.fileData = chrFile;
+        loadInfo.fileData = chrFileData;
         loadInfo.unk_8 = chrFileSize;
         ((Object3D*)(reception + 0x33c + 0x1000))->LoadFromCHRArchive(&loadInfo);
         ((TextureArena*)((char*)textureArena))->Save();
@@ -1107,8 +1107,8 @@ phase2:;
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
         if ((unsigned int)GetTreasureMapCount_02011804((GameState*)gameState) >= 0x63) {
             *(short*)(reception + 6) = 0x13;
-            char* var121 = (char*)GetMessageWindow_020421a0();
-            *(int*)(var121 + 0x998) = 1;
+            char* messageWindowForMapLimit = (char*)GetMessageWindow_020421a0();
+            *(int*)(messageWindowForMapLimit + 0x998) = 1;
             func_ov003_0216d8d4(reception, 0x72, -1, -1, -1);
             *(int*)(messageWindow + 0x2c8) = 1;
         } else {

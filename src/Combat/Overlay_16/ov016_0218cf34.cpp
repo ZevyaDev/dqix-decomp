@@ -328,7 +328,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 	WriteBrightnessRegister_020c39a0((short*)0x400006c, 0);
 	WriteBrightnessRegister_020c39a0((short*)0x400106c, 0);
 
-	int var9;
+	int j;
 	unsigned int blockSize;
 	unsigned long long blockCount;
 	int musicStartFrame;
@@ -449,9 +449,9 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 			if ((func_020c7dcc() & 0x40000000) || (func_020c7dcc() & 0x80000000)) {
 				if (func_ov016_0218e660(topScreenDecoder) != 0) {
 					blockCount = func_ov016_0218e750(topScreenDecoder);
-					var9 = 0;
+					j = 0;
 					blockSize = blockSampleCount * 2;
-					for (; var9 < blockCount; var9++) {
+					for (; j < blockCount; j++) {
 						if (isAudioStarted != 0) {
 							unsigned long long queuedBlockCount;
 							do {

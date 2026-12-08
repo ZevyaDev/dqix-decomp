@@ -438,18 +438,18 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                     char* var31 = (char*)gameResources + 0x3000;
 #if defined(jpn)
                     void* modelLoadQueue = *(void**)(var31 + 0x4f0);
-                    void* zoneTaskQueue = *(void**)(var31 + 0x4f4);
+                    void* queue = *(void**)(var31 + 0x4f4);
 #else
                     void* modelLoadQueue = *(void**)(var31 + 0x700);
-                    void* zoneTaskQueue = *(void**)(var31 + 0x704);
+                    void* queue = *(void**)(var31 + 0x704);
 #endif
                     BackgroundLoader* loader = BackgroundLoader::GetInstance();
 
                     while (GetQueueHeadType_02046b24((struct QueueNode_02015438**)modelLoadQueue) == 0x13) {
                         loader->RemoveAllLocks();
                         UpdateTaskQueue_ov017_021a3498((struct Queue_0203d028_4*)modelLoadQueue);
-                        if (GetQueueHeadType_02046b24((struct QueueNode_02015438**)zoneTaskQueue) == 0x14) {
-                            UpdateTaskQueue_ov017_021a3498((struct Queue_0203d028_4*)zoneTaskQueue);
+                        if (GetQueueHeadType_02046b24((struct QueueNode_02015438**)queue) == 0x14) {
+                            UpdateTaskQueue_ov017_021a3498((struct Queue_0203d028_4*)queue);
                         }
                     }
 
@@ -458,9 +458,9 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                     func_0203c794(npc->pSprite_14_);
                     func_0203db24((unsigned char*)npc, (int)npcManager);
 
-                    const char* guestSpriteName = &data_020efdda;
+                    const char* spriteFileName = &data_020efdda;
                     if (npc->pSprite_14_ != 0) {
-                        func_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)guestSpriteName, (int)allocator, textureArena, 0, 0);
+                        func_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)spriteFileName, (int)allocator, textureArena, 0, 0);
                     }
                     if (npc->pSprite_14_ != 0) {
                         SetNPCSpriteAnimation_0203f138(npc->pSprite_14_, 1);

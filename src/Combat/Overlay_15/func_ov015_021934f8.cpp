@@ -46,7 +46,7 @@ struct Struct_ov015_021934f8_2 {
 #else
     char unknown_0_[0x195a];
 #endif
-    unsigned char unknown_195a_;
+    unsigned char fontSize_195a_;
 };
 
 struct Struct_ov015_021934f8_3 {
@@ -282,7 +282,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
 #else
     StartMessage_0204500c(messageWindow, data_ov015_02194528, 0, 0xe3);
 #endif
-    messageWindow->unknown_195a_ = 8;
+    messageWindow->fontSize_195a_ = 8;
     for (unsigned int i = 0; i < 0x10; i++)
     {
         DrawMessageGlyphs_0204359c(messageWindow, 0x10);
