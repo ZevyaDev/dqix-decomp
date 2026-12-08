@@ -1618,14 +1618,14 @@ _Z14LubyScript_NopPN6Script9ParameterEi kind:function(arm,size=0x8) addr:0x02042
 _Z27GetFuriganaSpacingFromTablePKjh kind:function(arm,size=0x34) addr:0x0204290c
 _ZN11TextManager11GetInstanceEv kind:function(arm,size=0x10) addr:0x02042940
 _Z14GetWindataTilei kind:function(arm,size=0x14) addr:0x02042950
-func_02042964 kind:function(arm,size=0x4a8) addr:0x02042964
-_Z18FixJPNFontPointersPv kind:function(arm,size=0x24) addr:0x02042e0c
+_Z20InitializeTextSystemP13SafeAllocator kind:function(arm,size=0x4a8) addr:0x02042964
+_Z18FixJPNFontPointersPv kind:function(arm,size=0x24) addr:0x02042e0c local
 _Z10GetJPNFonti kind:function(arm,size=0x64) addr:0x02042e30
 _Z19GetFontStagingSpacev kind:function(arm,size=0x10) addr:0x02042e94
 _Z22ConvertAsciiToShiftJISPhPKc kind:function(arm,size=0xf8) addr:0x02042ea4
-_Z20GetJPNFontGlyphIndexPK7JPNFontPKc kind:function(arm,size=0x78) addr:0x02042f9c
+_Z20GetJPNFontGlyphIndexPK13MonospaceFontPKc kind:function(arm,size=0x78) addr:0x02042f9c
 _Z20GetJPNFontGlyphIndexiPKc kind:function(arm,size=0x4c) addr:0x02043014
-_Z21GetJPNCharacterBitmapP7JPNFontPKc kind:function(arm,size=0x70) addr:0x02043060
+_Z21GetJPNCharacterBitmapP13MonospaceFontPKc kind:function(arm,size=0x70) addr:0x02043060
 _Z21GetJPNCharacterBitmapiPKc kind:function(arm,size=0x40) addr:0x020430d0
 _Z21GetJPNCharacterBitmapii kind:function(arm,size=0x5c) addr:0x02043110
 _ZN11TextManager21MaybeAcquireGlyphVRAMEPhj kind:function(arm,size=0x64) addr:0x0204316c
@@ -1669,10 +1669,10 @@ _Z20GetUIElementTopRightPK15BGTextUIControlPsS2_ kind:function(arm,size=0x40) ad
 _ZN11TextManager18DrawBlinkingCursorEb kind:function(arm,size=0x294) addr:0x02044cc8
 _ZNK11TextManager23GetLineCenteringOffsetsEPiS0_ kind:function(arm,size=0xc) addr:0x02044f5c
 _ZN11TextManager37ConvertFormatTagsAndSpecialCharactersEPKcPc kind:function(arm,size=0x574) addr:0x02044f68
-_Z16WriteControlWordPPci kind:function(arm,size=0x28) addr:0x020454dc
+_Z16WriteControlWordPPci kind:function(arm,size=0x28) addr:0x020454dc local
 _ZN11TextManager22HandleImmediateBoxTagsEPKc kind:function(arm,size=0x4d8) addr:0x02045504
 _ZN11TextManager14ClearUIElementEP15BGTextUIControl kind:function(arm,size=0x98) addr:0x020459dc
-_Z14ReloadBGLayersv kind:function(arm,size=0x230) addr:0x02045a74
+_Z14ReloadBGLayersv kind:function(arm,size=0x230) addr:0x02045a74 local
 _ZN11TextManager10AddMessageEPKci kind:function(arm,size=0xe4) addr:0x02045ca4
 _ZN11TextManager11ShowMessageEPKcii kind:function(arm,size=0x4e0) addr:0x02045d88
 _ZN11TextManager20PlayVoiceSoundEffectEv kind:function(arm,size=0x90) addr:0x02046268
@@ -1703,7 +1703,7 @@ _ZN11TextManager13SetValueWidthEii kind:function(arm,size=0x18) addr:0x02047490
 _ZN11TextManager13ProcessMarkupEiPKcPc kind:function(arm,size=0xc) addr:0x020474a8
 _ZN11TextManager15GetNumberLengthEi kind:function(arm,size=0x34) addr:0x020474b4
 _ZN11TextManager8SetObjUIEP9OBJTextUI kind:function(arm,size=0x8) addr:0x020474e8
-func_020474f0 kind:function(arm,size=0x14) addr:0x020474f0
+_ZN13SafeAllocatorC1Ev kind:function(arm,size=0x14) addr:0x020474f0
 func_02047504 kind:function(arm,size=0x10) addr:0x02047504
 func_02047514 kind:function(arm,size=0x14) addr:0x02047514
 func_02047528 kind:function(arm,size=0x14) addr:0x02047528
@@ -5999,7 +5999,7 @@ __sinit_020e650c kind:function(arm,size=0x2c) addr:0x020e650c
 __sinit_020e6538 kind:function(arm,size=0x90) addr:0x020e6538
 __sinit_020e65c8 kind:function(arm,size=0x14) addr:0x020e65c8
 __sinit_020e65dc kind:function(arm,size=0x88) addr:0x020e65dc
-__sinit_020e6664 kind:function(arm,size=0x14) addr:0x020e6664
+__sinit_Text_JP.cpp kind:function(arm,size=0x14) addr:0x020e6664 local
 __sinit_LightingManager.cpp kind:function(arm,size=0x94) addr:0x020e6678 local
 __sinit_020e670c kind:function(arm,size=0x88) addr:0x020e670c
 __sinit_020e6794 kind:function(arm,size=0x2c) addr:0x020e6794
@@ -6362,7 +6362,7 @@ data_020eea90 kind:data(any) addr:0x020eea90
 .p__sinit_020e6538 kind:data(word) addr:0x020eeab8
 .p__sinit_020e65c8 kind:data(word) addr:0x020eeabc
 .p__sinit_020e65dc kind:data(word) addr:0x020eeac0
-.p__sinit_020e6664 kind:data(word) addr:0x020eeac4
+.p__sinit_Text_JP.cpp kind:data(word) addr:0x020eeac4 local
 .p__sinit_LightingManager.cpp kind:data(word) addr:0x020eeac8 local
 .p__sinit_020e670c kind:data(word) addr:0x020eeacc
 .p__sinit_020e6794 kind:data(word) addr:0x020eead0
@@ -7430,9 +7430,23 @@ data_02107534 kind:bss addr:0x02107534
 data_0210771c kind:bss addr:0x0210771c
 data_02107728 kind:bss addr:0x02107728
 _ZN11RenderGlyph13s_paletteBaseE kind:bss addr:0x0210773c
-data_02107740 kind:bss addr:0x02107740
-data_0210774c kind:bss addr:0x0210774c
-data_02107780 kind:bss addr:0x02107780
+s_opcodeFuriganaSpacingTable kind:bss addr:0x02107740 local
+s_windowBorderTiles kind:bss addr:0x02107744 local
+s_secondaryScratchBuffer kind:bss addr:0x02107748 local
+s_unknownSoundObject kind:bss addr:0x0210774c local
+s_glyphIndexAllocationBuffer kind:bss addr:0x02107750 local
+s_monospaceFont6 kind:bss addr:0x02107754 local
+s_fullMessageBuffer kind:bss addr:0x02107758 local
+s_unknownExtraBuffer kind:bss addr:0x0210775c local
+s_monospaceFont8 kind:bss addr:0x02107760 local
+s_monospaceFont10 kind:bss addr:0x02107764 local
+s_monospaceFont12 kind:bss addr:0x02107768 local
+s_furiganaSpacingTable kind:bss addr:0x0210776c local
+s_stagingSpace kind:bss addr:0x02107770 local
+s_currentPageMessageBuffer kind:bss addr:0x02107774 local
+s_managerInstance kind:bss addr:0x02107778 local
+s_primaryScratchBuffer kind:bss addr:0x0210777c local
+data_02107780 kind:bss addr:0x02107780 local
 data_02107794 kind:bss addr:0x02107794
 data_021077b4 kind:bss addr:0x021077b4
 data_021077b8 kind:bss addr:0x021077b8
