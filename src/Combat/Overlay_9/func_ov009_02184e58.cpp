@@ -17,8 +17,8 @@
 
 struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
@@ -40,7 +40,7 @@ struct BGLayer_02020cb8_6;
 struct BGLayer_0204af14;
 struct Struct_02000c9c_8;
 
-extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
+extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" void func_ov023_021da274(void* arg0);
 extern "C" void func_ov023_021d9d34(char* arg0);
 extern "C" void func_ov023_021d9e60(char* arg0);
@@ -116,8 +116,8 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_02184e58_2* arg0)
             Struct_ov003_021594c4* var5 = var3[var4];
             ((BGLayer*)((BGLayer_02020cb8*)var5))->Reset();
             ((BGLayer*)((unsigned char*)var5))->ConfigureTextMode(0);
-            var5->unknown_1c_0_ = 0;
-            var5->unknown_1c_4_ = data_ov009_0218b93d[var4];
+            var5->isSubScreen_1c_0_ = 0;
+            var5->bgIndex_1c_4_ = data_ov009_0218b93d[var4];
             ((BGLayer*)(var5))->SetPriority(data_ov009_0218b946[var4]);
             ((BGLayer*)((BGLayer_02020cb8_5*)var5))->SetOffset(0, 0);
             ((BGLayer*)((BGLayer_0204b12c*)var5))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[0]));
@@ -170,8 +170,8 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_02184e58_2* arg0)
         Struct_ov003_021594c4* var15 = var13[var14];
         ((BGLayer*)((BGLayer_02020cb8*)var15))->Reset();
         ((BGLayer*)((unsigned char*)var15))->ConfigureTextMode(0);
-        var15->unknown_1c_0_ = 1;
-        var15->unknown_1c_4_ = data_ov009_0218b93b[var14];
+        var15->isSubScreen_1c_0_ = 1;
+        var15->bgIndex_1c_4_ = data_ov009_0218b93b[var14];
         ((BGLayer*)(var15))->SetPriority(data_ov009_0218b939[var14]);
         ((BGLayer*)((BGLayer_02020cb8_5*)var15))->SetOffset(0, 0);
         ((BGLayer*)((BGLayer_0204b12c*)var15))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[1]));
@@ -298,8 +298,8 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_021842a0_2* arg0)
             Struct_ov003_021594c4* var36 = var34[var35];
             ((BGLayer*)((BGLayer_02020cb8*)var36))->Reset();
             ((BGLayer*)((unsigned char*)var36))->ConfigureTextMode(0);
-            var36->unknown_1c_0_ = 0;
-            var36->unknown_1c_4_ = data_ov009_0218a963[var35];
+            var36->isSubScreen_1c_0_ = 0;
+            var36->bgIndex_1c_4_ = data_ov009_0218a963[var35];
             ((BGLayer*)(var36))->SetPriority(data_ov009_0218a969[var35]);
             ((BGLayer*)((BGLayer_02020cb8_5*)var36))->SetOffset(0, 0);
             ((BGLayer*)((BGLayer_0204b12c*)var36))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[0]));
@@ -352,8 +352,8 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_021842a0_2* arg0)
         Struct_ov003_021594c4* var46 = var44[var45];
         ((BGLayer*)((BGLayer_02020cb8*)var46))->Reset();
         ((BGLayer*)((unsigned char*)var46))->ConfigureTextMode(0);
-        var46->unknown_1c_0_ = 1;
-        var46->unknown_1c_4_ = data_ov009_0218a95f[var45];
+        var46->isSubScreen_1c_0_ = 1;
+        var46->bgIndex_1c_4_ = data_ov009_0218a95f[var45];
         ((BGLayer*)(var46))->SetPriority(data_ov009_0218a961[var45]);
         ((BGLayer*)((BGLayer_02020cb8_5*)var46))->SetOffset(0, 0);
         ((BGLayer*)((BGLayer_0204b12c*)var46))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[1]));
@@ -524,15 +524,15 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 
 struct Struct_ov006_02158478 {
     char unknown_0_[4];
-    Struct_ov003_021594c4* unknown_4_;
+    Struct_ov003_021594c4* pBGLayer_4_;
     char unknown_8_[0xe0 - 8];
 };
 
 struct Struct_ov009_02185634_3 {
     char unknown_0_[0x98];
-    Struct_ov003_021594c4* unknown_98_;
+    Struct_ov003_021594c4* pBGLayers_98_;
     char unknown_9c_[0xb2 - 0x9c];
-    unsigned char unknown_b2_;
+    unsigned char bgLayerCount_b2_;
     char unknown_b3_[0xbc - 0xb3];
 };
 
@@ -543,18 +543,18 @@ struct Struct_ov009_02185634_4 { signed char unknown_0_[10]; };
 #endif
 struct Struct_ov009_02185634_5 {
     char unknown_0_[0x3c];
-    void* unknown_3c_;
-    Struct_ov008_02184a4c_8* unknown_40_;
+    void* pSpriteList_3c_;
+    Struct_ov008_02184a4c_8* pMetatiles_40_;
     char unknown_44_[0x4c - 0x44];
-    short unknown_4c_;
+    short metatileCount_4c_;
     char unknown_4e_[2];
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
 #if defined(jpn)
-    void inline_ov009_02185634(unsigned char arg0) { unknown_50_ = arg0; }
+    void inline_ov009_02185634(unsigned char arg0) { isSubScreen_50_ = arg0; }
     void inline_ov009_02185634_2(Struct_ov008_02184a4c_8* arg0, short arg1)
     {
-        unknown_40_ = arg0;
-        unknown_4c_ = arg1;
+        pMetatiles_40_ = arg0;
+        metatileCount_4c_ = arg1;
     }
 #endif
 };
@@ -567,27 +567,27 @@ struct Struct_ov009_02185634 {
     short unknown_8_;
     short unknown_a_;
     short unknown_c_;
-    short unknown_e_;
+    short weaponItemId_e_;
     short unknown_10_;
     short unknown_12_;
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct Struct_ov008_02187f6c_3 {
     char unknown_0_[0x488];
-    Struct_ov009_02185634 unknown_488_;
+    Struct_ov009_02185634 appearance_488_;
     char unknown_4a4_[0x568 - 0x4a4];
-    short unknown_568_;
+    short objectIndex_568_;
 };
 
-struct Struct_ov009_0218aa40 { short unknown_0_[10]; };
+struct Struct_ov009_0218aa40 { short itemIds_0_[10]; };
 struct Struct_ov003_02154af4_3 {
     char unknown_0_[0x800];
     char unknown_800_[0xc58 - 0x924];
@@ -595,72 +595,72 @@ struct Struct_ov003_02154af4_3 {
 
 struct Struct_ov009_02185634_2 {
     char unknown_0_[4];
-    void* unknown_4_;
+    void* pKeyList_4_;
 };
 
 struct Struct_ov009_02185634_6 {
 #if defined(jpn)
-    SafeAllocator unknown_0_[8];
-    SafeAllocator* unknown_b4_;
+    SafeAllocator allocators_0_[8];
+    SafeAllocator* pModelAllocator_b4_;
     char unknown_a4_[0xa8 - 0xa4];
-    char unknown_c8_[0xc0 - 0xa8];
-    char unknown_e0_[0xd8 - 0xc0];
+    char itemTable_c8_[0xc0 - 0xa8];
+    char stringList_e0_[0xd8 - 0xc0];
     int unknown_d8_;
     char unknown_dc_[0xee - 0xdc];
     short unknown_ee_;
     char unknown_f0_[0xf8 - 0xf0];
     SafeAllocator* unknown_f8_;
 #else
-    SafeAllocator unknown_0_[9];
-    SafeAllocator* unknown_b4_;
+    SafeAllocator allocators_0_[9];
+    SafeAllocator* pModelAllocator_b4_;
     char unknown_b8_[0xc0 - 0xb8];
-    Struct_ov009_02185634_2* unknown_c0_;
-    void* unknown_c4_;
-    char unknown_c8_[0xe0 - 0xc8];
-    char unknown_e0_[0xf8 - 0xe0];
-    int unknown1_f8_;
+    Struct_ov009_02185634_2* pKeyboard_c0_;
+    void* pKeyList_c4_;
+    char itemTable_c8_[0xe0 - 0xc8];
+    char stringList_e0_[0xf8 - 0xe0];
+    int pTextBuffer_f8_;
     char unknown_fc_[0x138 - 0xfc];
 #endif
-    Struct_ov003_021594c4 unknown_138_[6];
-    Struct_ov009_02185634_3 unknown_1f8_;
-    Struct_ov009_02185634_3 unknown_2b4_;
-    Struct_ov006_02158478 unknown_370_[1];
-    Struct_ov006_02158478 unknown_450_[4];
-    void* unknown_7d0_;
-    void* unknown_7d4_;
-    Struct_ov009_02185634_5* unknown_7d8_;
-    Struct_ov008_02184a4c_8* unknown_7dc_;
-    void* unknown_7e0_;
-    Struct_ov009_02185634_5* unknown_7e4_;
-    Struct_ov008_02184a4c_8* unknown_7e8_;
-    void* unknown_7ec_;
-    void* unknown_7f0_[2];
-    void* unknown_7f8_;
-    void* unknown_7fc_;
+    Struct_ov003_021594c4 bgLayers_138_[6];
+    Struct_ov009_02185634_3 mainWindowManager_1f8_;
+    Struct_ov009_02185634_3 subWindowManager_2b4_;
+    Struct_ov006_02158478 mainTextWindows_370_[1];
+    Struct_ov006_02158478 subTextWindows_450_[4];
+    void* pMainCharacterData_7d0_;
+    void* pSubCharacterData_7d4_;
+    Struct_ov009_02185634_5* pMainSpriteSet_7d8_;
+    Struct_ov008_02184a4c_8* pMainMetatiles_7dc_;
+    void* pMainSpriteList_7e0_;
+    Struct_ov009_02185634_5* pSubSpriteSet_7e4_;
+    Struct_ov008_02184a4c_8* pSubMetatiles_7e8_;
+    void* pSubSpriteList_7ec_;
+    void* pModels_7f0_[2];
+    void* pShownModel_7f8_;
+    void* pNextModel_7fc_;
     char unknown1_800_[0x808 - 0x800];
     char unknown_808_[0x878 - 0x808];
     char unknown_878_[0x924 - 0x878];
     char unknown_800_[0xc58 - 0x924];
-    signed char unknown_c58_;
-    unsigned char unknown_c59_;
+    signed char step_c58_;
+    unsigned char subStep_c59_;
     char unknown_c5a_[0xc68 - 0xc5a];
     char unknown_c68_[0xd88 - 0xc68];
-    Struct_ov008_02187f6c_3* unknown_d88_;
+    Struct_ov008_02187f6c_3* pMemberData_d88_;
     char unknown_d8c_[0xd90 - 0xd8c];
-    int unknown_d90_;
+    int loadTaskId_d90_;
     unsigned char unknown_d94_;
-    unsigned char unknown_d95_;
+    unsigned char isCompanion_d95_;
     char unknown_d96_[0xd9c - 0xd96];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     char unknown_da0_[0xda2 - 0xda0];
-    unsigned char unknown_da2_;
-    unsigned char unknown_da3_;
-    unsigned char unknown_da4_[2];
-    unsigned char unknown_da6_[2];
-    unsigned char unknown_da8_[2];
-    unsigned char unknown_daa_[2];
-    unsigned char unknown_dac_[2];
-    unsigned char unknown_dae_[2];
+    unsigned char vocation_da2_;
+    unsigned char gender_da3_;
+    unsigned char bodyTypes_da4_[2];
+    unsigned char faces_da6_[2];
+    unsigned char eyeColors_da8_[2];
+    unsigned char skinColors_daa_[2];
+    unsigned char hairstyles_dac_[2];
+    unsigned char hairColors_dae_[2];
 #if defined(jpn)
     char unknown_d74_[0xb];
     char unknown_d7f_[0xb];
@@ -687,7 +687,7 @@ struct TextureVRAMArea_0203d028;
 struct GameResources;
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" char* GetMessageWindow_020421a0();
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
 extern "C" void func_ov023_021e4f64(void* arg0, SafeAllocator* arg1);
@@ -759,487 +759,487 @@ extern "C" void func_ov009_02185888(void* arg0);
 extern "C" void func_ov009_02185850(void* arg0);
 extern "C" int func_ov009_02185c58(void* arg0);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
-#define MODEL0 arg0->unknown_7f0_[0]
-#define MODEL1 arg0->unknown_7f0_[1]
-#define TABLE_A arg0->unknown_7d8_
-#define TABLE_B arg0->unknown_7e4_
+#define MODEL0 menu->pModels_7f0_[0]
+#define MODEL1 menu->pModels_7f0_[1]
+#define TABLE_A menu->pMainSpriteSet_7d8_
+#define TABLE_B menu->pSubSpriteSet_7e4_
 #else
-#define MODEL0 var10
-#define MODEL1 var11
-#define TABLE_A var57
-#define TABLE_B var58
+#define MODEL0 shownModel
+#define MODEL1 nextModel
+#define TABLE_A mainSpriteSet
+#define TABLE_B subSpriteSet
 #endif
 
 enum Enum_ov009_02185634 { Enum_ov009_02185634_3072 = 0xc00 };
 enum Enum_ov009_02185634_B { Enum_ov009_02185634_B_48 = 0x30 };
 
-// USA: func_ov009_02185634
-extern "C" ARM void func_ov009_02185634(Struct_ov009_02185634_6* arg0)
+// USA: LoadCompanionCreation_ov009_02185634
+extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6* menu)
 {
-    unsigned int var0;
-    GameState* var1 = GameState::GetInstance();
-    GetResources_0200fb8c((int*)var1);
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    unsigned char var3 = arg0->unknown_c59_;
-    if (var3 == 0)
+    unsigned int headerLength;
+    GameState* gameState = GameState::GetInstance();
+    GetResources_0200fb8c((int*)gameState);
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    unsigned char subStep = menu->subStep_c59_;
+    if (subStep == 0)
     {
 #if defined(jpn)
-        arg0->unknown_0_[1].Reset();
-        void* var4 = arg0->unknown_0_[1].Allocate(0x1800);
+        menu->allocators_0_[1].Reset();
+        void* var4 = menu->allocators_0_[1].Allocate(0x1800);
         unsigned int var5;
         LoadFileIntoMemory(data_ov009_0218acb0, var4, &var5);
-        arg0->unknown_0_[5].Reset();
-        ((StringList*)(arg0->unknown_e0_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_0_[5]), (const void*)(var4), var5);
-        arg0->unknown_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
-        func_020de848(arg0->unknown_c8_);
-        func_020e0484(arg0->unknown_c8_, &arg0->unknown_0_[4], gItemDataPath_020f2a38, data_ov009_0218ab48, 0x29, 1);
+        menu->allocators_0_[5].Reset();
+        ((StringList*)(menu->stringList_e0_))->LoadFromMemory((SafeAllocator*)(&menu->allocators_0_[5]), (const void*)(var4), var5);
+        menu->unknown_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
+        func_020de848(menu->itemTable_c8_);
+        func_020e0484(menu->itemTable_c8_, &menu->allocators_0_[4], gItemDataPath_020f2a38, data_ov009_0218ab48, 0x29, 1);
 #else
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        unsigned int var6;
-        void* var7 = ExtractFileFromGP2((const char*)(data_ov009_0218acb0), (const char*)(data_ov009_0218acc9), (unsigned int*)(&var6));
-        arg0->unknown_0_[5].Reset();
-        ((StringList*)(arg0->unknown_e0_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_0_[5]), (const void*)(var7), var6);
+        unsigned int stringFileSize;
+        void* stringFile = ExtractFileFromGP2((const char*)(data_ov009_0218acb0), (const char*)(data_ov009_0218acc9), (unsigned int*)(&stringFileSize));
+        menu->allocators_0_[5].Reset();
+        ((StringList*)(menu->stringList_e0_))->LoadFromMemory((SafeAllocator*)(&menu->allocators_0_[5]), (const void*)(stringFile), stringFileSize);
         BackgroundLoader::RemoveLockGlobal();
-        arg0->unknown1_f8_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
-        func_020de848(arg0->unknown_c8_);
+        menu->pTextBuffer_f8_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
+        func_020de848(menu->itemTable_c8_);
         BackgroundLoader::AddLockGlobal();
-        unsigned int var8;
-        void* var9 = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&var8));
-        if (var9 != NULL)
-            LoadItemTableByIds_020de9a4(arg0->unknown_c8_, &arg0->unknown_0_[4], var9, var8, data_ov009_0218ab48, 0x29);
+        unsigned int fileSize;
+        void* fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
+        if (fileData != NULL)
+            LoadItemTableByIds_020de9a4(menu->itemTable_c8_, &menu->allocators_0_[4], fileData, fileSize, data_ov009_0218ab48, 0x29);
         BackgroundLoader::RemoveLockGlobal();
 #endif
 
-        arg0->unknown_7f0_[0] = arg0->unknown_0_[3].Allocate(0xc20);
+        menu->pModels_7f0_[0] = menu->allocators_0_[3].Allocate(0xc20);
 #if !defined(jpn)
-        void* var10 = arg0->unknown_7f0_[0];
+        void* shownModel = menu->pModels_7f0_[0];
 #endif
         InitCharacterModel_ov023_021e4e8c(MODEL0);
-        func_ov023_021e4f64(MODEL0, &arg0->unknown_0_[3]);
+        func_ov023_021e4f64(MODEL0, &menu->allocators_0_[3]);
         func_ov023_021e4fd8(MODEL0);
-        func_ov023_021e6198(MODEL0, (int)arg0->unknown_c8_);
-        arg0->unknown_7f0_[1] = arg0->unknown_0_[3].Allocate(0xc20);
+        func_ov023_021e6198(MODEL0, (int)menu->itemTable_c8_);
+        menu->pModels_7f0_[1] = menu->allocators_0_[3].Allocate(0xc20);
 #if !defined(jpn)
-        void* var11 = arg0->unknown_7f0_[1];
+        void* nextModel = menu->pModels_7f0_[1];
 #endif
         InitCharacterModel_ov023_021e4e8c(MODEL1);
-        func_ov023_021e4f64(MODEL1, &arg0->unknown_0_[3]);
+        func_ov023_021e4f64(MODEL1, &menu->allocators_0_[3]);
         func_ov023_021e4fd8(MODEL1);
-        func_ov023_021e6198(MODEL1, (int)arg0->unknown_c8_);
+        func_ov023_021e6198(MODEL1, (int)menu->itemTable_c8_);
 
-        if (arg0->unknown_d95_ == 0)
+        if (menu->isCompanion_d95_ == 0)
         {
 #if defined(jpn)
-            Enum_ov009_02185634 var17 = Enum_ov009_02185634_3072;
-            Enum_ov009_02185634_B var18 = Enum_ov009_02185634_B_48;
+            Enum_ov009_02185634 imageSpace = Enum_ov009_02185634_3072;
+            Enum_ov009_02185634_B paletteSpace = Enum_ov009_02185634_B_48;
 #endif
             BackgroundLoader::AddLockGlobal();
             BackgroundLoader::FreeAllocationsGlobal();
-            GPCReadPair var12;
-            GPCReadPair* var13 = &var12;
-            unsigned int var14 = 0;
-            unsigned char* var15 = g_fileScratchSpace;
-            int var16 = 0x30000;
+            GPCReadPair gpcReadPair;
+            GPCReadPair* var13 = &gpcReadPair;
+            unsigned int decompressedLength = 0;
+            unsigned char* outputBuffer = g_fileScratchSpace;
+            int outputCapacity = 0x30000;
             ZeroInitGPCPointer(&var13->pGPCFile);
             var13->ZeroInitializeMachine();
-            if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var12.pGPCFile, &var12.machine, data_ov009_0218acd9, var15, &var14, var16, false, 0))
+            if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&gpcReadPair.pGPCFile, &gpcReadPair.machine, data_ov009_0218acd9, outputBuffer, &decompressedLength, outputCapacity, false, 0))
             {
-                var0 = var14;
-                var16 -= var0;
+                headerLength = decompressedLength;
+                outputCapacity -= headerLength;
 #if !defined(jpn)
-                Enum_ov009_02185634 var17 = Enum_ov009_02185634_3072;
-                Enum_ov009_02185634_B var18 = Enum_ov009_02185634_B_48;
+                Enum_ov009_02185634 imageSpace = Enum_ov009_02185634_3072;
+                Enum_ov009_02185634_B paletteSpace = Enum_ov009_02185634_B_48;
 #endif
-                if (DecompressFileFromGPCByName(&var12.pGPCFile, &var12.machine, var15 + var0, &var14, var16, ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(0x7d0)))
+                if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer + headerLength, &decompressedLength, outputCapacity, ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(0x7d0)))
                 {
-                    ((TextureArena*)(arg0->unknown_808_))->Initialize(var17, var18);
-                    ((TextureArena*)((TextureVRAMArea_0203d028*)arg0->unknown_808_))->Reset();
-                    ((TextureArena*)(arg0->unknown_808_))->Restore();
-                    ((Object3D*)arg0->unknown_878_)->SetModelFromFileCopy(arg0->unknown_b4_, var15 + var0, var14,
+                    ((TextureArena*)(menu->unknown_808_))->Initialize(imageSpace, paletteSpace);
+                    ((TextureArena*)((TextureVRAMArea_0203d028*)menu->unknown_808_))->Reset();
+                    ((TextureArena*)(menu->unknown_808_))->Restore();
+                    ((Object3D*)menu->unknown_878_)->SetModelFromFileCopy(menu->pModelAllocator_b4_, outputBuffer + headerLength, decompressedLength,
                                                        Model3D::TextureStagingMode_Normal);
-                    ((TextureArena*)(arg0->unknown_808_))->Save();
+                    ((TextureArena*)(menu->unknown_808_))->Save();
                 }
             }
             BackgroundLoader::RemoveLockGlobal();
-            ((TextureArena*)(arg0->unknown_c68_))->Initialize(0x1a00, 0x20);
-            var12.Reset();
-            ZeroDestroyGPCPointer(&var12.pGPCFile);
+            ((TextureArena*)(menu->unknown_c68_))->Initialize(0x1a00, 0x20);
+            gpcReadPair.Reset();
+            ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
         }
 
 #if defined(jpn)
-        Struct_ov009_02185634_6* var19 = arg0;
+        Struct_ov009_02185634_6* var19 = menu;
 #else
-        Struct_ov003_02154af4_3* var19 = (Struct_ov003_02154af4_3*)((char*)arg0 + 0x124);
+        Struct_ov003_02154af4_3* var19 = (Struct_ov003_02154af4_3*)((char*)menu + 0x124);
 #endif
         InitFollowCamera_020a2010(var19->unknown_800_);
         SetCameraEye_0202e5c0((Camera_0202e5c0*)var19->unknown_800_, 0xd000, 0xf800, 0x42ccc);
         SetCameraTarget_0202e5c8((unsigned char*)var19->unknown_800_, 0xd000, 0xf800, 0);
         UpdateCamera_0202e0a4(var19->unknown_800_);
         DisableCameraFollow_020a27a0(var19->unknown_800_);
-        SetCamera_020100c4(var1, (int)var19->unknown_800_);
+        SetCamera_020100c4(gameState, (int)var19->unknown_800_);
 
-        arg0->unknown_da3_ = 0;
-        arg0->unknown_da4_[0] = 2;
-        arg0->unknown_da4_[1] = 2;
-        arg0->unknown_da6_[0] = 0;
-        arg0->unknown_da6_[1] = 0;
-        arg0->unknown_da8_[0] = 0;
-        arg0->unknown_da8_[1] = 5;
-        arg0->unknown_daa_[0] = 3;
-        arg0->unknown_daa_[1] = 3;
-        arg0->unknown_dac_[0] = 0;
-        arg0->unknown_dac_[1] = 0;
-        arg0->unknown_dae_[0] = 0;
-        arg0->unknown_dae_[1] = 3;
-        if (arg0->unknown_d95_ == 1)
+        menu->gender_da3_ = 0;
+        menu->bodyTypes_da4_[0] = 2;
+        menu->bodyTypes_da4_[1] = 2;
+        menu->faces_da6_[0] = 0;
+        menu->faces_da6_[1] = 0;
+        menu->eyeColors_da8_[0] = 0;
+        menu->eyeColors_da8_[1] = 5;
+        menu->skinColors_daa_[0] = 3;
+        menu->skinColors_daa_[1] = 3;
+        menu->hairstyles_dac_[0] = 0;
+        menu->hairstyles_dac_[1] = 0;
+        menu->hairColors_dae_[0] = 0;
+        menu->hairColors_dae_[1] = 3;
+        if (menu->isCompanion_d95_ == 1)
         {
-            arg0->unknown_da6_[0] = 1;
-            arg0->unknown_da6_[1] = 1;
-            arg0->unknown_dac_[1] = 1;
-            arg0->unknown_da8_[1] = 0;
-            arg0->unknown_dae_[1] = 0;
+            menu->faces_da6_[0] = 1;
+            menu->faces_da6_[1] = 1;
+            menu->hairstyles_dac_[1] = 1;
+            menu->eyeColors_da8_[1] = 0;
+            menu->hairColors_dae_[1] = 0;
         }
 #if defined(jpn)
-        memcpy(arg0->unknown_d74_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(0x4272), 0xb);
-        arg0->unknown_d8a_ = 0;
-        memcpy(arg0->unknown_d7f_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(0x4272), 0xb);
-        arg0->unknown_d8b_ = 0;
+        memcpy(menu->unknown_d74_, ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(0x4272), 0xb);
+        menu->unknown_d8a_ = 0;
+        memcpy(menu->unknown_d7f_, ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(0x4272), 0xb);
+        menu->unknown_d8b_ = 0;
 #endif
 
-        Struct_ov009_0218aa40 var20;
-        Struct_ov003_021594c4* var21[4];
-        Struct_ov009_02185634* var22 = &arg0->unknown_d88_->unknown_488_;
-        var22->unknown_14_0_ = arg0->unknown_da3_;
-        var22->unknown_14_1_ = arg0->unknown_daa_[arg0->unknown_da3_];
-        int var23 = arg0->unknown_da8_[arg0->unknown_da3_];
+        Struct_ov009_0218aa40 equippedItems;
+        Struct_ov003_021594c4* layers[4];
+        Struct_ov009_02185634* appearance = &menu->pMemberData_d88_->appearance_488_;
+        appearance->gender_14_0_ = menu->gender_da3_;
+        appearance->skinColor_14_1_ = menu->skinColors_daa_[menu->gender_da3_];
+        int eyeColor = menu->eyeColors_da8_[menu->gender_da3_];
         {
 #if defined(jpn)
             Struct_ov009_02185634_4 var24 = *(Struct_ov009_02185634_4*)data_ov009_0218a9bc;
 #else
             signed char var25[10];
-            int var26;
-            unsigned char* var27;
-            unsigned char* var28 = (unsigned char*)data_ov009_0218a9bc;
-            var27 = (unsigned char*)var25;
-            var26 = 10;
+            int i;
+            unsigned char* destination;
+            unsigned char* source = (unsigned char*)data_ov009_0218a9bc;
+            destination = (unsigned char*)var25;
+            i = 10;
             do {
-                unsigned char var29 = *var28;
-                var28++;
-                *var27 = var29;
-                var27++;
-            } while (--var26);
+                unsigned char value = *source;
+                source++;
+                *destination = value;
+                destination++;
+            } while (--i);
 #endif
         }
-        var22->unknown_14_4_ = var23;
+        appearance->eyeColor_14_4_ = eyeColor;
         {
             signed char var30[10];
-            int var31;
-            unsigned char* var32;
-            unsigned char* var33;
-            int var34 = arg0->unknown_dae_[arg0->unknown_da3_];
-            var33 = (unsigned char*)data_ov009_0218a9bc;
-            var32 = (unsigned char*)var30;
-            var31 = 10;
+            int i;
+            unsigned char* destination;
+            unsigned char* source;
+            int hairColor = menu->hairColors_dae_[menu->gender_da3_];
+            source = (unsigned char*)data_ov009_0218a9bc;
+            destination = (unsigned char*)var30;
+            i = 10;
             do {
-                unsigned char var35 = *var33;
-                var33++;
-                *var32 = var35;
-                var32++;
-            } while (--var31);
-            var22->unknown_15_0_ = var34;
+                unsigned char value = *source;
+                source++;
+                *destination = value;
+                destination++;
+            } while (--i);
+            appearance->hairColor_15_0_ = hairColor;
         }
-        func_ov009_02188bf8((unsigned char*)arg0, arg0->unknown_da4_[arg0->unknown_da3_], &var22->unknown_18_, &var22->unknown_1a_);
-        short var36 = func_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->unknown_da3_]) + 0x233c;
-        short var37 = func_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->unknown_da3_]) + 0x2328;
-        var20 = data_ov009_0218aa40;
-        var20.unknown_0_[2] = var36;
-        var20.unknown_0_[3] = var37;
-        memcpy(var22, &var20, 0x14);
-        var22->unknown_16_ = -1;
-        func_ov023_021e5e68(MODEL0, var22->unknown_18_, var22->unknown_1a_);
-        func_ov023_021e5e68(MODEL1, var22->unknown_18_, var22->unknown_1a_);
+        func_ov009_02188bf8((unsigned char*)menu, menu->bodyTypes_da4_[menu->gender_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        short faceItemId = func_ov009_02188b14(menu, 5, menu->faces_da6_[menu->gender_da3_]) + 0x233c;
+        short hairstyleItemId = func_ov009_02188b14(menu, 3, menu->hairstyles_dac_[menu->gender_da3_]) + 0x2328;
+        equippedItems = data_ov009_0218aa40;
+        equippedItems.itemIds_0_[2] = faceItemId;
+        equippedItems.itemIds_0_[3] = hairstyleItemId;
+        memcpy(appearance, &equippedItems, 0x14);
+        appearance->unknown_16_ = -1;
+        func_ov023_021e5e68(MODEL0, appearance->widthScale_18_, appearance->heightScale_1a_);
+        func_ov023_021e5e68(MODEL1, appearance->widthScale_18_, appearance->heightScale_1a_);
 
-        if (arg0->unknown_da2_ != 0)
+        if (menu->vocation_da2_ != 0)
         {
             func_ov023_021e6150(MODEL0, 1);
             func_ov023_021e6150(MODEL1, 1);
-            switch (arg0->unknown_da2_)
+            switch (menu->vocation_da2_)
             {
             case 1:
             case 7:
             case 8:
-                var22->unknown_e_ = 0x4e24;
+                appearance->weaponItemId_e_ = 0x4e24;
                 break;
             case 2:
             case 9:
-                var22->unknown_e_ = 0x5014;
+                appearance->weaponItemId_e_ = 0x5014;
                 break;
             case 3:
             case 10:
-                var22->unknown_e_ = 0x4fb3;
+                appearance->weaponItemId_e_ = 0x4fb3;
                 break;
             case 4:
-                var22->unknown_e_ = 0x5078;
+                appearance->weaponItemId_e_ = 0x5078;
                 break;
             case 6:
             case 11:
-                var22->unknown_e_ = 0x4e84;
+                appearance->weaponItemId_e_ = 0x4e84;
                 break;
             case 5:
-                var22->unknown_e_ = 0x4a6a;
+                appearance->weaponItemId_e_ = 0x4a6a;
                 break;
             case 12:
-                var22->unknown_e_ = 0x50dc;
+                appearance->weaponItemId_e_ = 0x50dc;
                 break;
             }
-            var22->unknown_0_ = 0x32cd;
-            var22->unknown_16_ = 0x36b5;
-            var22->unknown_2_ = 0x3f55;
-            var22->unknown_a_ = 0x43fe;
+            appearance->unknown_0_ = 0x32cd;
+            appearance->unknown_16_ = 0x36b5;
+            appearance->unknown_2_ = 0x3f55;
+            appearance->unknown_a_ = 0x43fe;
         }
-        if (arg0->unknown_d95_ == 0)
+        if (menu->isCompanion_d95_ == 0)
         {
-            var22->unknown_0_ = 0x32cf;
-            var22->unknown_16_ = 0x36b7;
-            var22->unknown_2_ = 0x3f57;
-            var22->unknown_a_ = 0x42e0;
+            appearance->unknown_0_ = 0x32cf;
+            appearance->unknown_16_ = 0x36b7;
+            appearance->unknown_2_ = 0x3f57;
+            appearance->unknown_a_ = 0x42e0;
         }
 
-        var21[0] = &arg0->unknown_138_[0];
-        var21[1] = &arg0->unknown_138_[1];
-        var21[2] = &arg0->unknown_138_[2];
-        var21[3] = &arg0->unknown_138_[5];
-        for (int var38 = 0; var38 < 4; var38++)
+        layers[0] = &menu->bgLayers_138_[0];
+        layers[1] = &menu->bgLayers_138_[1];
+        layers[2] = &menu->bgLayers_138_[2];
+        layers[3] = &menu->bgLayers_138_[5];
+        for (int i = 0; i < 4; i++)
         {
-            Struct_ov003_021594c4* var39 = var21[var38];
-            SafeAllocator* var40 = &arg0->unknown_0_[0];
-            if (var38 == 3)
-                var40 = &arg0->unknown_0_[2];
-            ((BGLayer*)((BGLayer_02020cb8*)var39))->Reset();
-            ((BGLayer*)((unsigned char*)var39))->ConfigureTextMode(0);
-            unsigned char var41 = data_ov009_0218a96c[var38];
-            var39->unknown_1c_0_ = var41;
-            var39->unknown_1c_4_ = data_ov009_0218a994[var38];
-            ((BGLayer*)(var39))->SetPriority(data_ov009_0218a998[var38]);
-            ((BGLayer*)((BGLayer_02020cb8_5*)var39))->SetOffset(0, 0);
-            ((BGLayer*)((BGLayer_0204b12c*)var39))->AllocateIndexBuffer((SafeAllocator*)(var40));
-            if (data_ov009_0218a99c[var38] > 0)
-                ((BGLayer*)((BGLayer_0204af38*)var39))->AllocateSprites((unsigned char)data_ov009_0218a99c[var38], (SafeAllocator*)(var40));
+            Struct_ov003_021594c4* layer = layers[i];
+            SafeAllocator* allocator = &menu->allocators_0_[0];
+            if (i == 3)
+                allocator = &menu->allocators_0_[2];
+            ((BGLayer*)((BGLayer_02020cb8*)layer))->Reset();
+            ((BGLayer*)((unsigned char*)layer))->ConfigureTextMode(0);
+            unsigned char isSubScreen = data_ov009_0218a96c[i];
+            layer->isSubScreen_1c_0_ = isSubScreen;
+            layer->bgIndex_1c_4_ = data_ov009_0218a994[i];
+            ((BGLayer*)(layer))->SetPriority(data_ov009_0218a998[i]);
+            ((BGLayer*)((BGLayer_02020cb8_5*)layer))->SetOffset(0, 0);
+            ((BGLayer*)((BGLayer_0204b12c*)layer))->AllocateIndexBuffer((SafeAllocator*)(allocator));
+            if (data_ov009_0218a99c[i] > 0)
+                ((BGLayer*)((BGLayer_0204af38*)layer))->AllocateSprites((unsigned char)data_ov009_0218a99c[i], (SafeAllocator*)(allocator));
         }
 
 #if defined(jpn)
-        arg0->unknown_d90_ = var2->QueueLoadFile(((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(arg0->unknown_c58_), NULL);
+        menu->loadTaskId_d90_ = loader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(menu->step_c58_), NULL);
 #else
-        signed char var42 = arg0->unknown_c58_;
-        const char* var43 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString((short)(var42 + 0x32));
-        arg0->unknown_d90_ = var2->QueueLoadFileInGP2(((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(var42),
-                                                 var43, NULL);
+        signed char step = menu->step_c58_;
+        const char* bgPacName = ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString((short)(step + 0x32));
+        menu->loadTaskId_d90_ = loader->QueueLoadFileInGP2(((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(step),
+                                                 bgPacName, NULL);
 #endif
-        arg0->unknown_c59_++;
+        menu->subStep_c59_++;
     }
-    else if (var3 == 1)
+    else if (subStep == 1)
     {
-        if (var2->GetTaskStatus(arg0->unknown_d90_) != 0)
+        if (loader->GetTaskStatus(menu->loadTaskId_d90_) != 0)
         {
-            char var44[4];
-            void* var45;
-            unsigned int var46;
-            int var47;
-            var2->GetLoadedFileByID(arg0->unknown_d90_, &var45, &var46);
-            int var48 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var45));
-            if (arg0->unknown_d95_ == 1)
-                var48--;
-            for (int var49 = 0; var49 < var48; var49++)
+            char bgFileName[4];
+            void* bgPac;
+            unsigned int bgPacLength;
+            int bgFileLength;
+            loader->GetLoadedFileByID(menu->loadTaskId_d90_, &bgPac, &bgPacLength);
+            int bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPac));
+            if (menu->isCompanion_d95_ == 1)
+                bgFileCount--;
+            for (int i = 0; i < bgFileCount; i++)
             {
-                void* var50 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var45), var49, (const char**)((void**)var44), (unsigned int*)(&var47));
-                if (var50 != NULL)
+                void* bgFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPac), i, (const char**)((void**)bgFileName), (unsigned int*)(&bgFileLength));
+                if (bgFile != NULL)
                 {
-                    if (var49 == 0)
+                    if (i == 0)
                     {
-                        ((BGLayer*)(&arg0->unknown_138_[2]))->ProcessGraphicsFile((const void*)var50, (SafeAllocator*)(&arg0->unknown_0_[0]), var47);
-                        ((BGLayer*)(&arg0->unknown_138_[5]))->ProcessGraphicsFile((const void*)var50, (SafeAllocator*)(&arg0->unknown_0_[2]), var47);
+                        ((BGLayer*)(&menu->bgLayers_138_[2]))->ProcessGraphicsFile((const void*)bgFile, (SafeAllocator*)(&menu->allocators_0_[0]), bgFileLength);
+                        ((BGLayer*)(&menu->bgLayers_138_[5]))->ProcessGraphicsFile((const void*)bgFile, (SafeAllocator*)(&menu->allocators_0_[2]), bgFileLength);
                     }
-                    else if (var49 <= 3)
+                    else if (i <= 3)
                     {
-                        ((BGLayer*)(&arg0->unknown_138_[0]))->ProcessGraphicsFile((const void*)var50, (SafeAllocator*)(&arg0->unknown_0_[0]), var47);
+                        ((BGLayer*)(&menu->bgLayers_138_[0]))->ProcessGraphicsFile((const void*)bgFile, (SafeAllocator*)(&menu->allocators_0_[0]), bgFileLength);
                     }
                     else
                     {
-                        ((BGLayer*)(&arg0->unknown_138_[1]))->ProcessGraphicsFile((const void*)var50, (SafeAllocator*)(&arg0->unknown_0_[0]), var47);
+                        ((BGLayer*)(&menu->bgLayers_138_[1]))->ProcessGraphicsFile((const void*)bgFile, (SafeAllocator*)(&menu->allocators_0_[0]), bgFileLength);
                     }
                 }
             }
-            var2->RemoveTask(arg0->unknown_d90_);
-            arg0->unknown_d90_ = -1;
-            int var51 = 1;
-            if (arg0->unknown_d95_ == 1)
-                var51 = 0;
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_138_[0]))->BlitSpriteByIndex(var51, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)(&arg0->unknown_138_[1]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)(&arg0->unknown_138_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)(&arg0->unknown_138_[5]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[5]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            arg0->unknown_d9c_ |= 0x1000;
-            func_ov023_021da274(arg0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            arg0->unknown_d9c_ &= ~0x1000;
+            loader->RemoveTask(menu->loadTaskId_d90_);
+            menu->loadTaskId_d90_ = -1;
+            int isHero = 1;
+            if (menu->isCompanion_d95_ == 1)
+                isHero = 0;
+            ((BGLayer*)((BGLayer_0204b8d0*)&menu->bgLayers_138_[0]))->BlitSpriteByIndex(isHero, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_138_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)(&menu->bgLayers_138_[1]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)(&menu->bgLayers_138_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_138_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)(&menu->bgLayers_138_[5]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_138_[5]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            menu->flags_d9c_ |= 0x1000;
+            func_ov023_021da274(menu);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            menu->flags_d9c_ &= ~0x1000;
 
-            arg0->unknown_7d0_ = arg0->unknown_0_[0].Allocate(0x1000);
-            Struct_ov006_02158478* var52;
-            unsigned int var53 = 0x200;
-            for (int var54 = 0; var54 < 1; var54++)
+            menu->pMainCharacterData_7d0_ = menu->allocators_0_[0].Allocate(0x1000);
+            Struct_ov006_02158478* window;
+            unsigned int screenDataSize = 0x200;
+            for (int i = 0; i < 1; i++)
             {
-                var52 = &arg0->unknown_370_[var54];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var52, &arg0->unknown_0_[0], (int)arg0->unknown_7d0_, var53);
-                var52->unknown_4_ = &arg0->unknown_138_[2];
+                window = &menu->mainTextWindows_370_[i];
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->allocators_0_[0], (int)menu->pMainCharacterData_7d0_, screenDataSize);
+                window->pBGLayer_4_ = &menu->bgLayers_138_[2];
             }
-            arg0->unknown_1f8_.unknown_98_ = &arg0->unknown_138_[2];
-            arg0->unknown_1f8_.unknown_b2_ = 1;
-            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->unknown_1f8_, (TextWindow_0205cf78_2*)arg0->unknown_370_, 1);
+            menu->mainWindowManager_1f8_.pBGLayers_98_ = &menu->bgLayers_138_[2];
+            menu->mainWindowManager_1f8_.bgLayerCount_b2_ = 1;
+            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&menu->mainWindowManager_1f8_, (TextWindow_0205cf78_2*)menu->mainTextWindows_370_, 1);
 
-            arg0->unknown_7d4_ = arg0->unknown_0_[2].Allocate(0x400);
-            for (int var55 = 0; var55 < 4; var55++)
+            menu->pSubCharacterData_7d4_ = menu->allocators_0_[2].Allocate(0x400);
+            for (int i = 0; i < 4; i++)
             {
-                var52 = &arg0->unknown_450_[var55];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var52, &arg0->unknown_0_[2], (int)arg0->unknown_7d4_,
-                                       data_ov009_0218a9a4[var55]);
-                var52->unknown_4_ = &arg0->unknown_138_[5];
+                window = &menu->subTextWindows_450_[i];
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->allocators_0_[2], (int)menu->pSubCharacterData_7d4_,
+                                       data_ov009_0218a9a4[i]);
+                window->pBGLayer_4_ = &menu->bgLayers_138_[5];
             }
-            arg0->unknown_2b4_.unknown_98_ = &arg0->unknown_138_[5];
-            arg0->unknown_2b4_.unknown_b2_ = 1;
-            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->unknown_2b4_, (TextWindow_0205cf78_2*)arg0->unknown_450_, 4);
+            menu->subWindowManager_2b4_.pBGLayers_98_ = &menu->bgLayers_138_[5];
+            menu->subWindowManager_2b4_.bgLayerCount_b2_ = 1;
+            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&menu->subWindowManager_2b4_, (TextWindow_0205cf78_2*)menu->subTextWindows_450_, 4);
 
-            int var56;
+            int i;
 #if !defined(jpn)
-            Struct_ov009_02185634_5* var57 = arg0->unknown_7d8_;
+            Struct_ov009_02185634_5* mainSpriteSet = menu->pMainSpriteSet_7d8_;
 #endif
             ((OBJSpriteSet*)((char*)TABLE_A))->Reset();
-            TABLE_A->unknown_50_ = 0;
+            TABLE_A->isSubScreen_50_ = 0;
 #if defined(jpn)
-            TABLE_A->inline_ov009_02185634_2(arg0->unknown_7dc_, 6);
+            TABLE_A->inline_ov009_02185634_2(menu->pMainMetatiles_7dc_, 6);
 #else
-            TABLE_A->unknown_40_ = arg0->unknown_7dc_;
-            TABLE_A->unknown_4c_ = 6;
+            TABLE_A->pMetatiles_40_ = menu->pMainMetatiles_7dc_;
+            TABLE_A->metatileCount_4c_ = 6;
 #endif
-            TABLE_A->unknown_3c_ = arg0->unknown_7e0_;
-            for (var56 = 0; var56 < 6; var56++)
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&arg0->unknown_7dc_[var56]))->Reset();
-            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)arg0->unknown_7e0_))->Reset();
+            TABLE_A->pSpriteList_3c_ = menu->pMainSpriteList_7e0_;
+            for (i = 0; i < 6; i++)
+                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&menu->pMainMetatiles_7dc_[i]))->Reset();
+            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)menu->pMainSpriteList_7e0_))->Reset();
 
 #if !defined(jpn)
-            Struct_ov009_02185634_5* var58 = arg0->unknown_7e4_;
+            Struct_ov009_02185634_5* subSpriteSet = menu->pSubSpriteSet_7e4_;
 #endif
             ((OBJSpriteSet*)((char*)TABLE_B))->Reset();
 #if defined(jpn)
             TABLE_B->inline_ov009_02185634(1);
 #else
-            TABLE_B->unknown_50_ = 1;
+            TABLE_B->isSubScreen_50_ = 1;
 #endif
 #if defined(jpn)
-            TABLE_B->inline_ov009_02185634_2(arg0->unknown_7e8_, 0x19);
+            TABLE_B->inline_ov009_02185634_2(menu->pSubMetatiles_7e8_, 0x19);
 #else
-            TABLE_B->unknown_40_ = arg0->unknown_7e8_;
-            TABLE_B->unknown_4c_ = 0x19;
+            TABLE_B->pMetatiles_40_ = menu->pSubMetatiles_7e8_;
+            TABLE_B->metatileCount_4c_ = 0x19;
 #endif
-            TABLE_B->unknown_3c_ = arg0->unknown_7ec_;
-            for (int var59 = 0; var59 < 0x19; var59++)
-                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&arg0->unknown_7e8_[var59]))->Reset();
-            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)arg0->unknown_7ec_))->Reset();
+            TABLE_B->pSpriteList_3c_ = menu->pSubSpriteList_7ec_;
+            for (int i = 0; i < 0x19; i++)
+                ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&menu->pSubMetatiles_7e8_[i]))->Reset();
+            ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)menu->pSubSpriteList_7ec_))->Reset();
 
 #if defined(jpn)
-            arg0->unknown_d90_ = var2->QueueLoadFile(((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(1000), NULL);
+            menu->loadTaskId_d90_ = loader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(1000), NULL);
 #else
-            const char* var60 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(0x41a);
-            arg0->unknown_d90_ = var2->QueueLoadFileInGP2(((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(1000),
-                                                     var60, NULL);
+            const char* spritePacName = ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(0x41a);
+            menu->loadTaskId_d90_ = loader->QueueLoadFileInGP2(((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(1000),
+                                                     spritePacName, NULL);
 #endif
-            arg0->unknown_c59_++;
+            menu->subStep_c59_++;
         }
     }
-    else if (var3 == 2)
+    else if (subStep == 2)
     {
-        if (var2->GetTaskStatus(arg0->unknown_d90_) != 0)
+        if (loader->GetTaskStatus(menu->loadTaskId_d90_) != 0)
         {
-            char var61[4];
-            void* var62;
-            unsigned int var63;
-            int var64;
-            var2->GetLoadedFileByID(arg0->unknown_d90_, &var62, &var63);
-            int var65 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var62));
-            arg0->unknown_0_[6].Reset();
-            for (int var66 = 0; var66 < var65; var66++)
+            char spriteFileName[4];
+            void* spritePac;
+            unsigned int spritePacLength;
+            int spriteFileLength;
+            loader->GetLoadedFileByID(menu->loadTaskId_d90_, &spritePac, &spritePacLength);
+            int spriteFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePac));
+            menu->allocators_0_[6].Reset();
+            for (int i = 0; i < spriteFileCount; i++)
             {
-                void* var67 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var62), var66, (const char**)((void**)var61), (unsigned int*)(&var64));
-                if (var67 != NULL)
+                void* spriteFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)spritePac), i, (const char**)((void**)spriteFileName), (unsigned int*)(&spriteFileLength));
+                if (spriteFile != NULL)
                 {
-                    if (var66 < 4)
-                        ((OBJSpriteSet*)(arg0->unknown_7d8_))->LoadFromNitroFile((void*)(var67), var64, (SafeAllocator*)(&arg0->unknown_0_[6]));
+                    if (i < 4)
+                        ((OBJSpriteSet*)(menu->pMainSpriteSet_7d8_))->LoadFromNitroFile((void*)(spriteFile), spriteFileLength, (SafeAllocator*)(&menu->allocators_0_[6]));
                     else
-                        ((OBJSpriteSet*)(arg0->unknown_7e4_))->LoadFromNitroFile((void*)(var67), var64, (SafeAllocator*)(&arg0->unknown_0_[6]));
+                        ((OBJSpriteSet*)(menu->pSubSpriteSet_7e4_))->LoadFromNitroFile((void*)(spriteFile), spriteFileLength, (SafeAllocator*)(&menu->allocators_0_[6]));
                 }
             }
-            var2->RemoveTask(arg0->unknown_d90_);
-            arg0->unknown_d90_ = -1;
-            arg0->unknown_c59_++;
+            loader->RemoveTask(menu->loadTaskId_d90_);
+            menu->loadTaskId_d90_ = -1;
+            menu->subStep_c59_++;
         }
     }
 #if !defined(jpn)
-    else if (var3 == 3)
+    else if (subStep == 3)
     {
-        if (arg0->unknown_d95_ == 0)
-            arg0->unknown_d90_ = var2->QueueLoadFile(data_ov009_0218acf4, NULL);
+        if (menu->isCompanion_d95_ == 0)
+            menu->loadTaskId_d90_ = loader->QueueLoadFile(data_ov009_0218acf4, NULL);
         else
-            arg0->unknown_d90_ = var2->QueueLoadFile(data_ov009_0218ad0d, NULL);
-        arg0->unknown_c59_++;
+            menu->loadTaskId_d90_ = loader->QueueLoadFile(data_ov009_0218ad0d, NULL);
+        menu->subStep_c59_++;
     }
-    else if (var3 == 4)
+    else if (subStep == 4)
     {
-        if (var2->GetTaskStatus(arg0->unknown_d90_) != 0)
+        if (loader->GetTaskStatus(menu->loadTaskId_d90_) != 0)
         {
-            void* var68;
-            unsigned int var69;
-            var2->GetLoadedFileByID(arg0->unknown_d90_, &var68, &var69);
-            if (var68 != NULL && var69 != 0)
+            void* keyboardFile;
+            unsigned int keyboardFileLength;
+            loader->GetLoadedFileByID(menu->loadTaskId_d90_, &keyboardFile, &keyboardFileLength);
+            if (keyboardFile != NULL && keyboardFileLength != 0)
             {
-                arg0->unknown_0_[8].Reset();
-                func_ov003_0215e6f8(arg0->unknown_c4_, &arg0->unknown_0_[8], var68, var69);
-                arg0->unknown_c0_->unknown_4_ = arg0->unknown_c4_;
-                func_ov003_0215f41c(arg0->unknown_c0_, data_ov009_0218ad26);
-                unsigned char* var70 = func_ov003_0215f4fc(arg0->unknown_c0_, data_ov009_0218ad28);
-                if (var70 != NULL)
-                    var70[0xf] = 1;
+                menu->allocators_0_[8].Reset();
+                func_ov003_0215e6f8(menu->pKeyList_c4_, &menu->allocators_0_[8], keyboardFile, keyboardFileLength);
+                menu->pKeyboard_c0_->pKeyList_4_ = menu->pKeyList_c4_;
+                func_ov003_0215f41c(menu->pKeyboard_c0_, data_ov009_0218ad26);
+                unsigned char* spaceKey = func_ov003_0215f4fc(menu->pKeyboard_c0_, data_ov009_0218ad28);
+                if (spaceKey != NULL)
+                    spaceKey[0xf] = 1;
             }
-            var2->RemoveTask(arg0->unknown_d90_);
-            arg0->unknown_d90_ = -1;
-            arg0->unknown_c59_++;
+            loader->RemoveTask(menu->loadTaskId_d90_);
+            menu->loadTaskId_d90_ = -1;
+            menu->subStep_c59_++;
         }
     }
 #endif
     else
     {
-        SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_7f0_[0], 0x1eb);
-        SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_7f0_[1], 0x1eb);
-        func_ov023_021e5974(arg0->unknown_7f0_[0], arg0->unknown_d88_, arg0->unknown_d88_->unknown_568_, 0, 0);
-        func_ov023_021e5974(arg0->unknown_7f0_[1], arg0->unknown_d88_, arg0->unknown_d88_->unknown_568_, 0, 0);
-        arg0->unknown_7f8_ = arg0->unknown_7f0_[0];
-        arg0->unknown_7fc_ = arg0->unknown_7f0_[1];
-        func_ov023_021d99a4(arg0);
-        func_ov023_021d9c7c(arg0);
-        func_ov023_021d9da4(arg0);
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&arg0->unknown_2b4_, 2, 0);
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&arg0->unknown_2b4_, 3, 0);
+        SetCharacterModelFacing_ov023_021e60e0(menu->pModels_7f0_[0], 0x1eb);
+        SetCharacterModelFacing_ov023_021e60e0(menu->pModels_7f0_[1], 0x1eb);
+        func_ov023_021e5974(menu->pModels_7f0_[0], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
+        func_ov023_021e5974(menu->pModels_7f0_[1], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
+        menu->pShownModel_7f8_ = menu->pModels_7f0_[0];
+        menu->pNextModel_7fc_ = menu->pModels_7f0_[1];
+        func_ov023_021d99a4(menu);
+        func_ov023_021d9c7c(menu);
+        func_ov023_021d9da4(menu);
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->subWindowManager_2b4_, 2, 0);
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->subWindowManager_2b4_, 3, 0);
 #if defined(jpn)
-        func_ov009_02185888(arg0->unknown_dc_);
-        func_ov009_02185850(arg0->unknown_dc_);
-        arg0->unknown_f8_ = &arg0->unknown_0_[7];
-        arg0->unknown_ee_ = 1;
-        func_ov009_02185c58(arg0->unknown_dc_);
+        func_ov009_02185888(menu->unknown_dc_);
+        func_ov009_02185850(menu->unknown_dc_);
+        menu->unknown_f8_ = &menu->allocators_0_[7];
+        menu->unknown_ee_ = 1;
+        func_ov009_02185c58(menu->unknown_dc_);
 #endif
-        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 1);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 1);
     }
 }
 

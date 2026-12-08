@@ -30,7 +30,7 @@ struct Struct_ov014_02184f78 {
 
 struct Struct_ov006_02158478 {
     Struct_ov006_02158478* unknown_0_;
-    void* unknown_4_;
+    void* pBGLayer_4_;
     char unknown_8_[0xa0];
     short unknown_a8_;
     short unknown_aa_;

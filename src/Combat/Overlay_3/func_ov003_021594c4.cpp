@@ -19,8 +19,8 @@ enum { Enum_ov003_021594c4_2464 = 0x9a0 };
 
 struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
@@ -169,8 +169,8 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         for (int var10 = 0; var10 < 2; var10++) {
             var9 = &arg0->unknown_1b0_[var10];
             ((BGLayer*)((unsigned char*)var9))->ConfigureTextMode(0);
-            var9->unknown_1c_0_ = 0;
-            var9->unknown_1c_4_ = var7.unknown_0_[var10];
+            var9->isSubScreen_1c_0_ = 0;
+            var9->bgIndex_1c_4_ = var7.unknown_0_[var10];
             ((BGLayer*)(var9))->SetPriority(var8.unknown_0_[var10]);
             ((BGLayer*)((BGLayer_0204b12c*)var9))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[1]));
             ((BGLayer*)((BGLayer_02020cb8_5*)var9))->SetOffset(0, 0);
@@ -331,8 +331,8 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         for (int var45 = 0; var45 < 2; var45++) {
             var44 = &arg0->unknown_1b0_[var45];
             ((BGLayer*)((unsigned char*)var44))->ConfigureTextMode(0);
-            var44->unknown_1c_0_ = 0;
-            var44->unknown_1c_4_ = var42.unknown_0_[var45];
+            var44->isSubScreen_1c_0_ = 0;
+            var44->bgIndex_1c_4_ = var42.unknown_0_[var45];
             ((BGLayer*)(var44))->SetPriority(var43.unknown_0_[var45]);
             ((BGLayer*)((BGLayer_0204b12c*)var44))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[1]));
             ((BGLayer*)((BGLayer_02020cb8_5*)var44))->SetOffset(0, 0);
