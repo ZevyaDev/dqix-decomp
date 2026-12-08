@@ -6138,7 +6138,7 @@ outlineXOffsets$4417 kind:data(any) addr:0x020e8406 local
 outlineYOffsets$4418 kind:data(any) addr:0x020e8418 local
 colorCodeLookup$4038 kind:data(any) addr:0x020e842a local
 iconLookup$4358 kind:data(byte[0x15]) addr:0x020e843e local
-tileCornerStyleLookup$3373 kind:data(byte[0x18]) addr:0x020e8453 local
+tileCornerStyleLookup$3373 kind:data(byte[0x19]) addr:0x020e8453 local
 glyphPalette$3185 kind:data(any) addr:0x020e846c local
 conversionRules$2896 kind:data(any) addr:0x020e848c local
 data_020e8514 kind:data(any) addr:0x020e8514

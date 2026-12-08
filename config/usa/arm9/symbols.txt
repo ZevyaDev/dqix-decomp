@@ -6301,13 +6301,36 @@ data_020e79d8 kind:data(any) addr:0x020e79d8
 data_020e79e8 kind:data(any) addr:0x020e79e8
 data_020e7a0c kind:data(any) addr:0x020e7a0c
 data_020e7a20 kind:data(any) addr:0x020e7a20
-data_020e7a50 kind:data(any) addr:0x020e7a50
-data_020e7a8c kind:data(any) addr:0x020e7a8c
-data_020e7a94 kind:data(any) addr:0x020e7a94
-data_020e7aa6 kind:data(any) addr:0x020e7aa6
-data_020e7ab0 kind:data(any) addr:0x020e7ab0
-data_020e7ade kind:data(any) addr:0x020e7ade
-data_020e7af8 kind:data(any) addr:0x020e7af8
+a$2144 kind:data(any) addr:0x020e7a50 local
+b$2144 kind:data(any) addr:0x020e7a51 local
+c$2144 kind:data(any) addr:0x020e7a52 local
+g$2144 kind:data(any) addr:0x020e7a53 local
+d$2144 kind:data(any) addr:0x020e7a54 local
+e$2144 kind:data(any) addr:0x020e7a55 local
+f$2144 kind:data(any) addr:0x020e7a56 local
+h$2144 kind:data(any) addr:0x020e7a57 local
+@2768 kind:data(byte[2]) addr:0x020e7a58 local
+L$2160 kind:data(any) addr:0x020e7a5c local
+J$2160 kind:data(any) addr:0x020e7a60 local
+B$2160 kind:data(any) addr:0x020e7a64 local
+F$2160 kind:data(any) addr:0x020e7a68 local
+C$2160 kind:data(any) addr:0x020e7a6c local
+K$2160 kind:data(any) addr:0x020e7a70 local
+H$2160 kind:data(any) addr:0x020e7a74 local
+G$2160 kind:data(any) addr:0x020e7a78 local
+A$2160 kind:data(any) addr:0x020e7a7c local
+D$2160 kind:data(any) addr:0x020e7a80 local
+E$2160 kind:data(any) addr:0x020e7a84 local
+I$2160 kind:data(any) addr:0x020e7a88 local
+outlineColors$4139 kind:data(byte[0x5]) addr:0x020e7a8c local
+s_fontSpacingTable kind:data(any) addr:0x020e7a94 local
+colors$2161 kind:data(byte[0x9]) addr:0x020e7a9c local
+outlineXOffsets$4137 kind:data(any) addr:0x020e7aa6 local
+outlineYOffsets$4138 kind:data(any) addr:0x020e7ab0 local
+xValues$2162 kind:data(any) addr:0x020e7aba local
+yValues$2163 kind:data(any) addr:0x020e7acc local
+tileCornerStyleLookup$3220 kind:data(byte[0x19]) addr:0x020e7ade local
+glyphPalette$3045 kind:data(any) addr:0x020e7af8 local
 data_020e7b18 kind:data(any) addr:0x020e7b18
 data_020e7b24 kind:data(any) addr:0x020e7b24
 data_020e7b30 kind:data(any) addr:0x020e7b30
@@ -6870,48 +6893,7 @@ data_020efe50 kind:data(any) addr:0x020efe50
 data_020efe5c kind:data(any) addr:0x020efe5c
 data_020efe6c kind:data(any) addr:0x020efe6c
 data_020efe71 kind:data(any) addr:0x020efe71
-data_020efe78 kind:data(any) addr:0x020efe78
-data_020efe7f kind:data(any) addr:0x020efe7f
-data_020efe86 kind:data(any) addr:0x020efe86
-data_020efe91 kind:data(any) addr:0x020efe91
-data_020efe98 kind:data(any) addr:0x020efe98
-data_020efe9f kind:data(any) addr:0x020efe9f
-data_020efeb3 kind:data(any) addr:0x020efeb3
-data_020efec0 kind:data(any) addr:0x020efec0
-data_020efee4 kind:data(any) addr:0x020efee4
-data_020efefb kind:data(any) addr:0x020efefb
-data_020eff11 kind:data(any) addr:0x020eff11
-data_020eff1b kind:data(any) addr:0x020eff1b
-data_020eff2f kind:data(any) addr:0x020eff2f
-data_020eff43 kind:data(any) addr:0x020eff43
-data_020eff4d kind:data(any) addr:0x020eff4d
-data_020eff57 kind:data(any) addr:0x020eff57
-data_020eff61 kind:data(any) addr:0x020eff61
-data_020eff6b kind:data(any) addr:0x020eff6b
-data_020eff74 kind:data(any) addr:0x020eff74
-data_020eff87 kind:data(any) addr:0x020eff87
-data_020eff93 kind:data(any) addr:0x020eff93
-data_020effbd kind:data(any) addr:0x020effbd
-data_020effcb kind:data(any) addr:0x020effcb
-data_020effd7 kind:data(any) addr:0x020effd7
-data_020effec kind:data(any) addr:0x020effec
-data_020efffc kind:data(any) addr:0x020efffc
-data_020f000b kind:data(any) addr:0x020f000b
-data_020f0023 kind:data(any) addr:0x020f0023
-data_020f003f kind:data(any) addr:0x020f003f
-data_020f0046 kind:data(any) addr:0x020f0046
-data_020f0049 kind:data(any) addr:0x020f0049
-data_020f0061 kind:data(any) addr:0x020f0061
-data_020f0079 kind:data(any) addr:0x020f0079
-data_020f007c kind:data(any) addr:0x020f007c
-data_020f007f kind:data(any) addr:0x020f007f
-data_020f0093 kind:data(any) addr:0x020f0093
-data_020f00a3 kind:data(any) addr:0x020f00a3
-data_020f00a9 kind:data(any) addr:0x020f00a9
-data_020f00b0 kind:data(any) addr:0x020f00b0
-data_020f00b6 kind:data(any) addr:0x020f00b6
-data_020f00bc kind:data(any) addr:0x020f00bc
-data_020f00c3 kind:data(any) addr:0x020f00c3
+@stringBase0 kind:data(byte[0x252]) addr:0x020efe78 local
 data_020f00cc kind:data(any) addr:0x020f00cc
 @stringBase0 kind:data(byte[0xd]) addr:0x020f0118 local
 data_020f0128 kind:data(any) addr:0x020f0128
@@ -7595,7 +7577,7 @@ s_unknownExtraBuffer kind:bss addr:0x02107824 local
 s_currentPageMessageBuffer kind:bss addr:0x02107828 local
 s_fontIndexFilePtrs kind:bss addr:0x0210782c local
 s_fontDataFilePtrs kind:bss addr:0x02107834 local
-data_0210783c kind:bss addr:0x0210783c local
+s_cursorAllocator kind:bss addr:0x0210783c local
 data_02107850 kind:bss addr:0x02107850
 data_02107870 kind:bss addr:0x02107870
 data_02107874 kind:bss addr:0x02107874

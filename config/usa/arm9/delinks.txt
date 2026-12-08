@@ -96,7 +96,9 @@ src/UI/Text.cpp:
     complete
     .text start:0x02041a28 end:0x020466e4
     .init start:0x020e5d84 end:0x020e5d98
+    .rodata start:0x020e7a50 end:0x020e7b18
     .ctor start:0x020eeb44 end:0x020eeb48
+    .data start:0x020efe78 end:0x020f00cc
     .bss start:0x02107800 end:0x02107850
 
 src/Resource/PAC.cpp:

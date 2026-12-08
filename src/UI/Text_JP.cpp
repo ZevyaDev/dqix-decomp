@@ -20,7 +20,7 @@
 // of the same length to appear in the right order)
 static const char* const s_matchingHack[] = 
 {
-    "", "—Î", "’ƒ", "m", "–", "Ž‡", "‚", "{", "Q",
+    "", "—Î", "’ƒ", "–", "m", "Ž‡", "‚", "{", "Q",
     "j", "Â", "A", "‚`", "ŠD", "|", "D",
     "”’", "‰©", "F", "„", "‚O", "Ô", "I", "ƒ", "^",
     "n", "i", "…",
@@ -1321,14 +1321,15 @@ void DrawTextBoxBackground(unsigned short* tileBuffer, const TextBoxBounds* boun
     short right = left + bounds->width;
     short bottom = top + bounds->height;
 
-    static const unsigned char tileCornerStyleLookup[3][8] =
+    static const unsigned char tileCornerStyleLookup[25] =
     {
-        { 0x23, 0x25, 0x28, 0x2a, 0x24, 0x29, 0x26, 0x27 },
-        { 0x23, 0x25, 0x2e, 0x2f, 0x24, 0x1e, 0x26, 0x27 },
-        { 0x2b, 0x2d, 0x30, 0x31, 0x2c, 0x1e, 0x26, 0x27 }
+        0x23, 0x25, 0x28, 0x2a, 0x24, 0x29, 0x26, 0x27,
+        0x23, 0x25, 0x2e, 0x2f, 0x24, 0x1e, 0x26, 0x27,
+        0x2b, 0x2d, 0x30, 0x31, 0x2c, 0x1e, 0x26, 0x27,
+        0
     };
 
-    const unsigned char* tileLookup = tileCornerStyleLookup[boxStyle];
+    const unsigned char* tileLookup = tileCornerStyleLookup + 8 * boxStyle;
     left >>= 3;
     top >>= 3;
     right >>= 3;

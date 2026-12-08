@@ -15,6 +15,19 @@
 #include <globaldefs.h>
 #include <asmhacks.h>
 
+// there's a lot of unused rodata in this TU, this emits it easily
+int unused_function_to_emit_missing_rodata()
+{
+    static const char a = 15, b = 15, c = 15, d = 6,
+        e = 0, f = 240, g = 0, h = 0;
+    static const int A = 0x800, B = 0x3000, C = 0x1000, D = 0x2,
+        E = 0x800, F = 0x900, G = 0x800, H = 0x2,
+        I = 0x74, J = 0x300, K = 0x74, L = 0x4800;
+    static const char colors[] = { 1, 1, 1, 1, 1, 1, 1, 1, 15 };
+    static const unsigned short xValues[] = { 0, 0, 2, 2, 0, 1, 1, 2, 1 };
+    static const unsigned short yValues[] = { 0, 2, 0, 2, 1, 0, 2, 1, 1 };
+}
+
 struct GlyphPixelBuffer { unsigned char pixels[0x80]; };
 
 union StagingSpace
@@ -28,81 +41,29 @@ union StagingSpace
     GlyphPixelBuffer glyphPixelData[32];
 };
 
-static StagingSpace* s_stagingSpace; // +0
-static unsigned char* s_windowBorderTiles; // +4
-static char* s_currentPageMessageBuffer; // +28
-static void* s_unknownExtraBuffer; // +24
-static void* s_unknownSoundObject; // +20 (note this does seem to be a pointer)
-static TextManager* s_managerInstance; // +1c
-static char* s_primaryScratchBuffer; // +18
-static char* s_fullMessageBuffer; // +14
-static MonospaceFont* s_monospaceFont8; // +10
-static char* s_secondaryScratchBuffer; // +c
 static unsigned short* s_glyphIndexAllocationBuffer; // +8
+static char* s_secondaryScratchBuffer; // +c
+static MonospaceFont* s_monospaceFont8; // +10
+static char* s_fullMessageBuffer; // +14
+static StagingSpace* s_stagingSpace; // +0
+static char* s_primaryScratchBuffer; // +18
+static unsigned char* s_windowBorderTiles; // +4
+static TextManager* s_managerInstance; // +1c
+static void* s_unknownSoundObject; // +20 (note this does seem to be a pointer)
+static void* s_unknownExtraBuffer; // +24
+static char* s_currentPageMessageBuffer; // +28
 
-static SafeAllocator data_0210783c; // +3c
+static SafeAllocator s_cursorAllocator; // +3c
 
-static VarWidthFontDataFile* s_fontDataFilePtrs[2]; // +34
 static VarWidthFontIndexFile* s_fontIndexFilePtrs[2]; // +2c
+static VarWidthFontDataFile* s_fontDataFilePtrs[2]; // +34
 
 extern char data_01ff9740[];
 
 extern const unsigned char data_020e7a50[]; // probably multiple separate things. We only use stuff at offset 8
-extern const unsigned char data_020e7a8c[];
-extern const int data_020e7a94[]; // { 2, 3 }
 extern const char data_020e7a9c[]; // { 1, 1, 1, 1, 1, 1, 1, 1, 15 }
-extern const short data_020e7aa6[]; // { 1, 2, 2, 3, 2 }
-extern const short data_020e7ab0[]; // { 2, 1, 3, 2, 2 }
-extern const unsigned char data_020e7ade[3][8];
-extern const unsigned short data_020e7af8[];
 
-extern char data_020efe78[]; // "<X=%d>"
-extern char data_020efe7f[]; // "<Y=%d>"
-extern char data_020efe86[]; // "<XY=%d,%d>"
-extern char data_020efe91[]; // "<W=%d>"
-extern char data_020efe98[]; // "<H=%d>"
-extern char data_020efe9f[]; // "<WH=%d,%d>"
-extern char data_020efeaa[]; // "<ENC=%d>"
-extern char data_020efeb3[]; // "<N=%d>%s</N>"
-extern char data_020efec0[]; // "<SDRC=%d,%d,%d,%d,%d>"
-extern char data_020efed6[]; // "<SOLID=%d,%d>"
-extern char data_020efee4[]; // "<FRAME=%d,%d,%d,%d,%d>"
-extern char data_020efefb[]; // "<WIRE=%d,%d,%d,%d,%d>"
-extern char data_020eff11[]; // "<LINE=%d>"
-extern char data_020eff1b[]; // "<LINEX=%d,%d,%d,%d>"
-extern char data_020eff2f[]; // "<LINEY=%d,%d,%d,%d>"
-extern char data_020eff43[]; // "<SIZE=%d>"
-extern char data_020eff4d[]; // "<PLTT=15>"
-extern char data_020eff57[]; // "<PLTT=11>"
-extern char data_020eff61[]; // "<PLTT=13>"
-extern char data_020eff6b[]; // "<PLTT=9>"
-extern char data_020eff74[]; // "<PLTT=%d>"
-extern char data_020eff7e[]; // "<SLT=%d>"
-extern char data_020eff87[]; // "<CURSOR=%d>"
-extern char data_020eff93[]; // "<UA=%d,%d,%d>"
-extern char data_020effa1[]; // "<UB=%d,%d,%d>"
-extern char data_020effaf[]; // "<DA=%d,%d,%d>"
-extern char data_020effbd[]; // "<DB=%d,%d,%d>"
-extern char data_020effcb[]; // "<TEN=%d,%d>"
-extern char data_020effd7[]; // "<TITLE=%d>%s</TITLE>"
-extern char data_020effec[]; // "<TALK>%s</TALK>"
-extern char data_020efffc[]; // "<XR=%d>%s</XR>"
-extern char data_020f000b[]; // "/data/ani/windata3.bncg"
-extern char data_020f0023[]; // "/data/pack_lv5/font_lv5.gp2"
-extern char data_020f003f[]; // "f8.mes"
-extern char data_020f0046[]; // "%d"
-extern char data_020f0049[]; // "data/pack_lv5/fi_%s.bin"
-extern char data_020f0061[]; // "data/pack_lv5/fd_%s.bin"
-extern char data_020f0079[]; // "s7"
-extern char data_020f007c[]; // "me"
-extern char data_020f007f[]; // "data/ani/obj_tm.gp2"
-extern char data_020f0093[]; // "obj_tm_<LG>.pac"
-extern char data_020f00a3[]; // "TIME="
-extern char data_020f00a9[]; // "<RECT="
-extern char data_020f00b0[]; // "<WIN>"
-extern char data_020f00b6[]; // "<CEN>"
-extern char data_020f00bc[]; // "<MOJI="
-extern char data_020f00c3[]; // "<SKIP="
+static const int s_fontSpacingTable[2] = { 2, 3 };
 
 extern char data_02108760[];
 
@@ -147,101 +108,101 @@ namespace StringBuilders
 int AddXTag(char* buffer, int x)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efe78, x) - buffer;
+    return writePos + sprintf(writePos, "<X=%d>", x) - buffer;
 }
 
 int AddYTag(char* buffer, int y)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efe7f, y) - buffer;
+    return writePos + sprintf(writePos, "<Y=%d>", y) - buffer;
 }
 
 int AddXYTag(char* buffer, int x, int y)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efe86, x, y) - buffer;
+    return writePos + sprintf(writePos, "<XY=%d,%d>", x, y) - buffer;
 }
 
 int AddWidthTag(char* buffer, int w)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efe91, w) - buffer;
+    return writePos + sprintf(writePos, "<W=%d>", w) - buffer;
 }
 
 int AddHeightTag(char* buffer, int h)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efe98, h) - buffer;
+    return writePos + sprintf(writePos, "<H=%d>", h) - buffer;
 }
 
 int AddWidthHeightTag(char* buffer, int w, int h)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efe9f, w, h) - buffer;
+    return writePos + sprintf(writePos, "<WH=%d,%d>", w, h) - buffer;
 }
 
 int Unused_AddEncTag(char* buffer, int enc)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efeaa, enc) - buffer;
+    return writePos + sprintf(writePos, "<ENC=%d>", enc) - buffer;
 }
 
 int AddIndexedTag(char* buffer, int index, const char* value)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efeb3, index, value) - buffer;
+    return writePos + sprintf(writePos, "<N=%d>%s</N>", index, value) - buffer;
 }
 
 int AddSolidRectTag(char* buffer, int col, int x, int y, int width, int height)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efec0, col, x, y, width, height) - buffer;
+    return writePos + sprintf(writePos, "<SDRC=%d,%d,%d,%d,%d>", col, x, y, width, height) - buffer;
 }
 
 int Unused_AddSolidTag(char* buffer, int a, int b)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efed6, a, b) - buffer;
+    return writePos + sprintf(writePos, "<SOLID=%d,%d>", a, b) - buffer;
 }
 
 // Couldn't find a call site in game, but there's a bunch in overlay 2
 int AddFrameTag(char* buffer, int col, int x, int y, int width, int height)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efee4, col, x, y, width, height) - buffer;
+    return writePos + sprintf(writePos, "<FRAME=%d,%d,%d,%d,%d>", col, x, y, width, height) - buffer;
 }
 
 // called twice in overlay 2
 int AddWireTag(char* buffer, int col, int x, int y, int width, int height)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efefb, col, x, y, width, height) - buffer;
+    return writePos + sprintf(writePos, "<WIRE=%d,%d,%d,%d,%d>", col, x, y, width, height) - buffer;
 }
 
 // used to draw a horizontal line in skill point menu, parameter is y coordinate relative to container?
 int AddLineTag(char* buffer, int y)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff11, y) - buffer;
+    return writePos + sprintf(writePos, "<LINE=%d>", y) - buffer;
 }
 
 // horizontal line segment, not sure about first argument
 int AddLineXTag(char* buffer, int col, int left, int right, int y)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff1b, col, left, right, y) - buffer;
+    return writePos + sprintf(writePos, "<LINEX=%d,%d,%d,%d>", col, left, right, y) - buffer;
 }
 
 int AddLineYTag(char* buffer, int col, int x, int top, int bottom)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff2f, col, x, top, bottom) - buffer;
+    return writePos + sprintf(writePos, "<LINEY=%d,%d,%d,%d>", col, x, top, bottom) - buffer;
 }
 
 int AddSizeTag(char* buffer, int size)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff43, size) - buffer;
+    return writePos + sprintf(writePos, "<SIZE=%d>", size) - buffer;
 }
 
 int AddReducedPaletteTag(char* buffer, int reducedEnum)
@@ -250,16 +211,16 @@ int AddReducedPaletteTag(char* buffer, int reducedEnum)
     switch (reducedEnum)
     {
     case 0:
-        writePos += sprintf(writePos, data_020eff4d); // PLTT=15
+        writePos += sprintf(writePos, "<PLTT=15>"); // white
         break;
     case 5:
-        writePos += sprintf(writePos, data_020eff57); // PLTT=11, orange?
+        writePos += sprintf(writePos, "<PLTT=11>"); // orange ('pink')
         break;
     case 4:
-        writePos += sprintf(writePos, data_020eff61); // PLTT=13, yellow?
+        writePos += sprintf(writePos, "<PLTT=13>"); // yellow
         break;
     case 6:
-        writePos += sprintf(writePos, data_020eff6b); // PLTT=9, red?
+        writePos += sprintf(writePos, "<PLTT=9>"); // red
         break;
     }
     return writePos - buffer;
@@ -268,19 +229,19 @@ int AddReducedPaletteTag(char* buffer, int reducedEnum)
 int AddPaletteTag(char* buffer, int palette)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff74, palette) - buffer;
+    return writePos + sprintf(writePos, "<PLTT=%d>", palette) - buffer;
 }
 
 int Unused_AddSLTTag(char* buffer, int value)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff7e, value) - buffer;
+    return writePos + sprintf(writePos, "<SLT=%d>", value) - buffer;
 }
 
 int AddCursorTag(char* buffer, int cursorPos)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff87, cursorPos) - buffer;
+    return writePos + sprintf(writePos, "<CURSOR=%d>", cursorPos) - buffer;
 }
 
 // not sure of purpose, but used in bank when depositing/withdrawing.
@@ -288,47 +249,47 @@ int AddCursorTag(char* buffer, int cursorPos)
 int AddUATag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020eff93, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<UA=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 int Unused_AddUBTag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020effa1, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<UB=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 int Unused_AddDATag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020effaf, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<DA=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 // same call site as UA (bank)
 int AddDBTag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020effbd, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<DB=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 // used once in overlay 17 with args 3,2, not sure of purpose
 int AddTenTag(char* buffer, int x, int y)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020effcb, x, y) - buffer;
+    return writePos + sprintf(writePos, "<TEN=%d,%d>", x, y) - buffer;
 }
 
 // used for e.g. "Whose?" when assigning skill points out of battle
 int AddTitleTag(char* buffer, const char* text, int index)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020effd7, index, text) - buffer;
+    return writePos + sprintf(writePos, "<TITLE=%d>%s</TITLE>", index, text) - buffer;
 }
 
 // used somewhere in overlay 3 (shops, inn, bank?) but I couldn't find it
 int AddTalkTag(char* buffer, const char* text)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020effec, text) - buffer;
+    return writePos + sprintf(writePos, "<TALK>%s</TALK>", text) - buffer;
 }
 
 // used for percentages in battle records to right-align them, number
@@ -336,7 +297,7 @@ int AddTalkTag(char* buffer, const char* text)
 int AddXRightTag(char* buffer, const char* text, int xright)
 {
     char* writePos = buffer + func_020d2ff0(buffer);
-    return writePos + sprintf(writePos, data_020efffc, xright, text) - buffer;
+    return writePos + sprintf(writePos, "<XR=%d>%s</XR>", xright, text) - buffer;
 }
 
 int AddText(char* buffer, const char* text)
@@ -348,7 +309,7 @@ int AddText(char* buffer, const char* text)
 int AddCenteredText(char* buffer, const char* text, int containerWidth, int fontIndex)
 {
     int requiredWidth = MeasureTextWidth(text, fontIndex);
-    sprintf(buffer + func_020d2ff0(buffer), data_020efe91, ((containerWidth - requiredWidth) >> 1) + 1);
+    sprintf(buffer + func_020d2ff0(buffer), "<W=%d>", ((containerWidth - requiredWidth) >> 1) + 1);
     sprintf(buffer + func_020d2ff0(buffer), text);
     return func_020d2ff0(buffer);
 }   
@@ -360,7 +321,7 @@ int MeasureTextWidth(const char* text, int fontType)
     if (text == NULL)
         return 0;
 
-    unsigned char spaceSize = data_020e7a94[fontType];
+    unsigned char spaceSize = s_fontSpacingTable[fontType];
     unsigned char lastGlyphIndex = 0xff;
     unsigned char thisGlyphIndex;
     int totalWidth = 0;
@@ -412,7 +373,7 @@ const unsigned char* GetWindataTile(int id)
 void InitializeTextSystem(SafeAllocator* alloc)
 {
     void* allocatorBuffer = alloc->Allocate(0x400);
-    data_0210783c.CreateTypeA(allocatorBuffer, 0x400);
+    s_cursorAllocator.CreateTypeA(allocatorBuffer, 0x400);
     s_managerInstance = (TextManager*)alloc->Allocate(sizeof(TextManager));
     s_stagingSpace = (StagingSpace*)alloc->Allocate(0xf99);
     s_managerInstance->mainUIElement_34_ = (BGTextUIControl*)alloc->Allocate(sizeof(BGTextUIControl));
@@ -426,7 +387,7 @@ void InitializeTextSystem(SafeAllocator* alloc)
     BackgroundLoader::AddLockGlobal();
 
     unsigned int winDataSize = 0;
-    void* winData = LoadFileIntoMemory(data_020f000b, g_fileScratchSpace, &winDataSize);
+    void* winData = LoadFileIntoMemory("/data/ani/windata3.bncg", g_fileScratchSpace, &winDataSize);
     BGLayer::CharacterData charData;
     charData.Reset();
     if (winData != NULL)
@@ -444,13 +405,14 @@ void InitializeTextSystem(SafeAllocator* alloc)
     unsigned int bufferCapacity = 0x30000;
     ScopedGPCReader reader;
 
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, data_020f0023,
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine,
+            "/data/pack_lv5/font_lv5.gp2",
             fontLv5Storage, &fontInnerFileSize, bufferCapacity, false, NULL))
     {
         fontInnerFileOffset = fontInnerFileSize;
         DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, 
             fontLv5Storage + fontInnerFileOffset, &fontInnerFileSize,
-            bufferCapacity - fontInnerFileOffset, data_020f003f);
+            bufferCapacity - fontInnerFileOffset, "f8.mes");
         unsigned int alignedLength = (fontInnerFileSize + 3) & ~3;
         reader.Reset();
         fontInnerFileSize = zero + (zero + (zero + alignedLength));
@@ -458,9 +420,9 @@ void InitializeTextSystem(SafeAllocator* alloc)
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    data_0210783c.Reset();
+    s_cursorAllocator.Reset();
     TextManager* mgr = s_managerInstance;
-    mgr->cursorObjectsAllocator_2d4_ = &data_0210783c;
+    mgr->cursorObjectsAllocator_2d4_ = &s_cursorAllocator;
 
     void* unknownObject = alloc->Allocate(0x68);
     func_02094a24(unknownObject);
@@ -553,7 +515,7 @@ VarWidthFontDataFile* GetFontDataFile(int fontType)
 
 int GetFontSpaceSize(int fontType)
 {
-    return data_020e7a94[fontType];
+    return s_fontSpacingTable[fontType];
 }
 
 int MeasureNumberTextWidth(int fontType, int num)
@@ -561,7 +523,7 @@ int MeasureNumberTextWidth(int fontType, int num)
     char buffer[32] = {0};
     if (num < 0)
         num = -num;
-    sprintf(buffer, data_020f0046, num);
+    sprintf(buffer, "%d", num);
     return MeasureTextWidth(buffer, fontType);
 }
 
@@ -633,7 +595,7 @@ void DecodeDQ9Text(const unsigned char* encoded, char* output, int fontType)
             *output = '\0';
             return;
         }
-        const unsigned char fallback[] = { data_020e7a50[8], data_020e7a50[9] };
+        const char fallback[] = " ";
         const void* copySource = fallback;
         int copyLength = 1;
         VarWidthGlyph* glyph = GetFontGlyphByIndex(encodedByte, fontType);
@@ -652,7 +614,7 @@ void DecodeDQ9Text(const unsigned char* encoded, char* output, int fontType)
 void LoadCustomFont(SafeAllocator* alloc, const char* name, VarWidthFontIndexFile** ppIndex, VarWidthFontDataFile** ppData)
 {
     char fileName[64] = {0};
-    sprintf(fileName, data_020f0049, name);
+    sprintf(fileName, "data/pack_lv5/fi_%s.bin", name);
     unsigned int fileSize = 0;
     LoadFileIntoMemory(fileName, g_fileScratchSpace, &fileSize);
 
@@ -676,7 +638,7 @@ void LoadCustomFont(SafeAllocator* alloc, const char* name, VarWidthFontIndexFil
     }
 
     memset(fileName, 0, sizeof(fileName));
-    sprintf(fileName, data_020f0061, name);
+    sprintf(fileName, "data/pack_lv5/fd_%s.bin", name);
     fileSize = 0;
     LoadFileIntoMemory(fileName, g_fileScratchSpace, &fileSize);
 
@@ -695,8 +657,8 @@ void LoadCustomFonts(SafeAllocator* alloc)
         return;
     
     BackgroundLoader::AddLockGlobal();
-    LoadCustomFont(alloc, data_020f0079, &s_fontIndexFilePtrs[0], &s_fontDataFilePtrs[0]);
-    LoadCustomFont(alloc, data_020f007c, &s_fontIndexFilePtrs[1], &s_fontDataFilePtrs[1]);
+    LoadCustomFont(alloc, "s7", &s_fontIndexFilePtrs[0], &s_fontDataFilePtrs[0]);
+    LoadCustomFont(alloc, "me", &s_fontIndexFilePtrs[1], &s_fontDataFilePtrs[1]);
     BackgroundLoader::RemoveLockGlobal();
 }
 
@@ -1043,7 +1005,16 @@ void TextManager::InitializeRenderGlyphs()
 {
     if (textureArena_1e28_ != NULL)
         RenderGlyph::s_paletteBase = textureArena_1e28_->GetPaletteVRAMOffset();
-    StageMemoryToVRAM(VRAMSubregion_TexturePalette, data_020e7af8, RenderGlyph::s_paletteBase, 0x20, true, true);
+    
+    static const unsigned short glyphPalette[] =
+    {
+        0x0000, 0x18c6, 0x18c6, 0x7fff,
+        0x0f0a, 0x0f0a, 0x56b5, 0x6b5a,
+        0x7fff, 0x7fff, 0x7fff, 0x7fff,
+        0x7fff, 0x14a5, 0x0000, 0x7fff
+    };
+
+    StageMemoryToVRAM(VRAMSubregion_TexturePalette, glyphPalette, RenderGlyph::s_paletteBase, 0x20, true, true);
     for (int i = 0; i < 0x80; i++)
     {
         glyphs_[i].Destroy();
@@ -1065,7 +1036,8 @@ void TextManager::LoadCursorGraphics()
             GrottoStruct* grotto = GameState::GetInstance()->GetGrottoStruct();
             if (grotto == NULL || grotto->unknown_0 == 0 || grotto->unknown_2 != 0)
             {
-                cursorObjectsLoadHandle_2d0_ = loader->QueueLoadFileInGP2(data_020f007f, data_020f0093, NULL);
+                cursorObjectsLoadHandle_2d0_ = loader->QueueLoadFileInGP2(
+                    "data/ani/obj_tm.gp2", "obj_tm_<LG>.pac", NULL);
                 cursorObjectLoadStatus_2e7_++;
             }
         }
@@ -1199,7 +1171,16 @@ void DrawTextBoxBackground(unsigned short* tileBuffer, const TextBoxBounds* boun
     short top = bounds->Top();
     short right = left + bounds->width;
     short bottom = top + bounds->height;
-    const unsigned char* tileLookup = data_020e7ade[boxStyle];
+
+    static const unsigned char tileCornerStyleLookup[25] =
+    {
+        0x19, 0x1b, 0x1e, 0x20, 0x1a, 0x1f, 0x1c, 0x1d,
+        0x19, 0x1b, 0x24, 0x25, 0x1a, 0x14, 0x1c, 0x1d,
+        0x21, 0x23, 0x26, 0x27, 0x22, 0x14, 0x1c, 0x1d,
+        0
+    };
+
+    const unsigned char* tileLookup = tileCornerStyleLookup + 8 * boxStyle;
     left >>= 3;
     top >>= 3;
     right >>= 3;
@@ -1755,7 +1736,7 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
             if (tagEnd == NULL)
                 break;
             const char* afterTagEnd = tagEnd + 1;
-            if (CaseInsensitiveDoesStringBeginWith(in + 1, data_020f00a3))
+            if (CaseInsensitiveDoesStringBeginWith(in + 1, "TIME="))
             {
                 int timeArg = func_02005a94(in + 6);
                 if (timeArg < 0)
@@ -1790,7 +1771,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
     bool moreToGo = true;
     while (moreToGo)
     {
-        if (CaseInsensitiveDoesStringBeginWith(in, data_020f00a9))
+        if (CaseInsensitiveDoesStringBeginWith(in, "<RECT="))
         {
             bool prematureEnd = false;
             int readOffset = 6;
@@ -1868,17 +1849,17 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
             ConfigureMainTextBox(rectX, rectY, rectW, rectH);
             in += tagLength + 1;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00b0))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<WIN>"))
         {
             showWindow_19b1_ = false;
             in += 5;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00b6))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<CEN>"))
         {
             cenTag_19b8_ = true;
             in += 5;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00bc))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<MOJI="))
         {
             int readOffset = 6;
             int tagLength = 6;
@@ -1908,7 +1889,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
             mojiArg2_1864_ = mojiArg2;
             in += tagLength + 1;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00c3))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<SKIP="))
         {
             skipTag_19bb_ = false;
             in += 6;
@@ -2039,8 +2020,6 @@ void TextManager::AddMessage(const char* msg, int graphicsMode)
     maybePartySize_30_ = -1;
     maybeNumAlive_31_ = -1;
 }
-
-extern const int data_020e7a94[];
 
 extern char data_02108760[];
 
@@ -2397,9 +2376,22 @@ int TextManager::LoadNewGlyph(unsigned char glyphIndex, const VarWidthGlyph *gly
                 if (effects_195b_ & 0x80)
                 {
                     outline = true;
+                    static const short outlineXOffsets[] =
+                    {
+                        1, 2, 2, 3, 2
+                    };
+                    static const short outlineYOffsets[] =
+                    {
+                        2, 1, 3, 2, 2
+                    };
+                    static const unsigned char outlineColors[] =
+                    {
+                        1, 1, 1, 1, 15
+                    };
+
                     for (unsigned char j = 0; j < 5; j++)
-                        BlitGlyphTo4BitPixelBuffer(data_020e7aa6[j], data_020e7ab0[j],
-                            glyph, chosenPixelBuffer->pixels, 16, 16, data_020e7a8c[j], fontIndex);
+                        BlitGlyphTo4BitPixelBuffer(outlineXOffsets[j], outlineYOffsets[j],
+                            glyph, chosenPixelBuffer->pixels, 16, 16, outlineColors[j], fontIndex);
                 }
                 else if (effects_195b_ & 2)
                 {
@@ -2557,7 +2549,7 @@ void TextManager::DrawPreprocessedText(const unsigned short* words, int x, int y
     GXFIFO_MATRIX_PUSH = 0;
     RenderGlyph* glyph;
     unsigned char lastGlyphIndex = 0xff;
-    unsigned char defaultSpacing = data_020e7a94[fontIndex];
+    unsigned char defaultSpacing = s_fontSpacingTable[fontIndex];
     int wordIdx = 0;
     int currentX = x;
     unsigned short thisWord = words[0];
@@ -2616,7 +2608,7 @@ int TextManager::MeasureText16Bit(const unsigned short *wordList, int numWords, 
     if (numWords < 0)
         return 0;
 
-    unsigned char defaultSpacing = data_020e7a94[fontIndex];
+    unsigned char defaultSpacing = s_fontSpacingTable[fontIndex];
     int currentLength = 0;
     int maxLength = 0;
     unsigned char lastGlyphIndex = 0xff;
