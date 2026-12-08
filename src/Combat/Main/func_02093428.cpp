@@ -13,7 +13,7 @@ extern "C" void func_0200fb40(void* arg0);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void func_02011b24(struct Struct_02011b24* arg0);
 extern "C" void func_02011af0(void* arg0);
-extern "C" void func_ov017_021acd30(char* arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
 extern "C" void func_ov017_021cf4b0(int arg0, int arg1);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -130,7 +130,7 @@ extern "C" ARM void func_02093428(struct Struct_02093428_6* arg0) {
                 }
             }
         }
-        func_ov017_021acd30((char*)GetResources_0200fb8c((int*)var0), 1, var9, 0);
+        QueueTeleportTask_ov017_021acd30((char*)GetResources_0200fb8c((int*)var0), 1, var9, 0);
         func_02011af0(var0);
         if (((struct Struct_02093428_3*)var0)->unknown_7f75_ != 0) {
             func_02011b24((struct Struct_02011b24*)var0);

@@ -45,9 +45,9 @@ enum { Enum_ov017_021acdf4_17582 = 0x44ae, Enum_ov017_021acdf4_17584 = 0x44b0, E
 #endif
 
 struct Struct_ov017_021abba8_2 {
-    unsigned char unknown_0_;
+    unsigned char animName_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
+    unsigned char animationFlags_10_;
     unsigned char unknown_11_0_ : 1;
     unsigned char unknown_11_1_ : 1;
     unsigned char unknown_11_2_ : 1;
@@ -56,47 +56,47 @@ struct Struct_ov017_021abba8_2 {
     unsigned char unknown_11_5_ : 1;
     unsigned char unknown_11_6_ : 1;
     unsigned char unknown_11_7_ : 1;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
     short unknown_1e_;
-    int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
-    Vector3i unknown_2c_;
-    int unknown_38_;
-    int unknown_3c_;
-    int unknown_40_;
-    Vector3i unknown_44_;
+    int velocityX_20_;
+    int velocityY_24_;
+    int velocityZ_28_;
+    Vector3i position_2c_;
+    int rotationX_38_;
+    int rotationY_3c_;
+    int rotationZ_40_;
+    Vector3i scale_44_;
 };
 
 struct Struct_ov017_021acdf4 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    SafeAllocator unknown_8_;
+    SafeAllocator allocator_8_;
     char unknown_1c_[0x1c - 8 - sizeof(SafeAllocator)];
-    unsigned char unknown1_1c_;
-    unsigned char unknown_1d_;
-    unsigned char unknown_1e_;
-    unsigned char unknown_1f_;
-    Vector3i unknown_20_;
+    unsigned char state_1c_;
+    unsigned char elapsedTicks_1d_;
+    unsigned char memberObjectBits_1e_;
+    unsigned char targetObjectIndex_1f_;
+    Vector3i cameraTarget_20_;
     char unknown_2c_[0x14];
-    short unknown_40_;
+    short loadTaskId_40_;
     char unknown_42_[2];
 #if defined(jpn)
-    unsigned char unknown_44_[0x20c - 0x44];
+    unsigned char choiceList_44_[0x20c - 0x44];
 #else
-    unsigned char unknown_44_[0x27c - 0x44];
+    unsigned char choiceList_44_[0x27c - 0x44];
 #endif
     unsigned char unknown_27c_;
     unsigned char unknown_27d_;
-    unsigned char unknown_27e_;
-    unsigned char unknown_27f_;
-    unsigned char unknown_280_;
+    unsigned char isCeilingHit_27e_;
+    unsigned char isWatchersWingsUsed_27f_;
+    unsigned char isReturningHome_280_;
     unsigned char unknown_281_;
     unsigned char unknown_282_;
 };
@@ -158,7 +158,7 @@ extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetOb
 extern "C" void func_0205ec20(void* arg0, void* arg1, int arg2);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_ov017_021adb1c(Struct_ov017_021acdf4* arg0);
+extern "C" void FreeTeleportTaskAllocator_ov017_021adb1c(Struct_ov017_021acdf4* task);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char data_ov017_021d795c;
@@ -176,353 +176,353 @@ static inline Struct_01ff91ac_21* inline_ov017_021acdf4_2(GameResources* arg0) {
     return (Struct_01ff91ac_21*)arg0->unknown_ptr_array_3afc[0x24];
 }
 
-// USA: func_ov017_021acdf4
-extern "C" ARM void func_ov017_021acdf4(Struct_ov017_021acdf4* arg0, Queue_020469f8* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    GameObject* var2 = var0->GetUnknownGameObject();
-    void* var3 = GetEffectManager_02057924();
-    BackgroundLoader* var4 = BackgroundLoader::GetInstance();
+// USA: UpdateTeleportTask_ov017_021acdf4
+extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* task, Queue_020469f8* queue) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    GameObject* object = gameState->GetUnknownGameObject();
+    void* effectManager = GetEffectManager_02057924();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
 
-    if (var2 == NULL) {
-        arg0->unknown_1_ = 1;
-        func_ov017_021adb1c(arg0);
+    if (object == NULL) {
+        task->isFinished_1_ = 1;
+        FreeTeleportTaskAllocator_ov017_021adb1c(task);
     }
-    unsigned int var5 = var0->GetTickCount();
-    UpdateChoiceList_0205c904(arg0->unknown_44_, var5 ? var5 : 1);
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
-    *(short*)((char*)var2 + 0xb2) = 0;
+    unsigned int tickCount = gameState->GetTickCount();
+    UpdateChoiceList_0205c904(task->choiceList_44_, tickCount ? tickCount : 1);
+    DisablePlayerControl_020397cc((Struct_02018300_3*)object, 1);
+    *(short*)((char*)object + 0xb2) = 0;
 
-    if (arg0->unknown1_1c_ == 0) {
-        if (arg0->unknown_280_ && !func_0209494c(GetNoticeQueue_020936f8())) {
+    if (task->state_1c_ == 0) {
+        if (task->isReturningHome_280_ && !func_0209494c(GetNoticeQueue_020936f8())) {
             return;
         }
         ReleaseFileTablesForSpace_020a0cc4(0x7000);
-        if (arg0->unknown_282_) {
-            func_ov017_021adb50((char*)arg0);
+        if (task->unknown_282_) {
+            func_ov017_021adb50((char*)task);
         }
-        if (arg0->unknown_281_) {
-            unsigned char* var6 = GetZoneEntry_0200fd0c(var0);
-            InitZoneEntry_02070378((char*)var6);
-            var6[2] = 1;
-            *(unsigned short*)var6 = 0xc3b5;
-            var6[7] = 1;
-            *(short*)(var6 + 0x1c) = 0;
-            *(int*)(var6 + 0x10) = 0x48cc;
-            *(int*)(var6 + 0x14) = 0x199;
-            *(int*)(var6 + 0x18) = -0x733;
-            var6[0x66] = 1;
-            var6[0x65] = 1;
+        if (task->unknown_281_) {
+            unsigned char* zoneEntry = GetZoneEntry_0200fd0c(gameState);
+            InitZoneEntry_02070378((char*)zoneEntry);
+            zoneEntry[2] = 1;
+            *(unsigned short*)zoneEntry = 0xc3b5;
+            zoneEntry[7] = 1;
+            *(short*)(zoneEntry + 0x1c) = 0;
+            *(int*)(zoneEntry + 0x10) = 0x48cc;
+            *(int*)(zoneEntry + 0x14) = 0x199;
+            *(int*)(zoneEntry + 0x18) = -0x733;
+            zoneEntry[0x66] = 1;
+            zoneEntry[0x65] = 1;
         }
-        arg0->unknown_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x7000), 0x7000);
-        arg0->unknown_8_.Reset();
-        if (arg0->unknown_280_) {
-            arg0->unknown_40_ = var4->QueueLoadFile(&data_ov017_021d795c, &arg0->unknown_8_);
+        task->allocator_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x7000), 0x7000);
+        task->allocator_8_.Reset();
+        if (task->isReturningHome_280_) {
+            task->loadTaskId_40_ = loader->QueueLoadFile(&data_ov017_021d795c, &task->allocator_8_);
         } else {
-            arg0->unknown_40_ = var4->QueueLoadFile(&data_ov017_021d7978, &arg0->unknown_8_);
+            task->loadTaskId_40_ = loader->QueueLoadFile(&data_ov017_021d7978, &task->allocator_8_);
         }
-        arg0->unknown1_1c_ = 0xe;
-    } else if (arg0->unknown1_1c_ == 0xe) {
-        if (var4->GetTaskStatus(arg0->unknown_40_) == 0) {
+        task->state_1c_ = 0xe;
+    } else if (task->state_1c_ == 0xe) {
+        if (loader->GetTaskStatus(task->loadTaskId_40_) == 0) {
             return;
         }
-        if (arg0->unknown_280_ && !arg0->unknown_27f_) {
+        if (task->isReturningHome_280_ && !task->isWatchersWingsUsed_27f_) {
             if (g_keyManager.TestKeysPressed(0x401) == 0 && g_touchInput.released_ == 0) {
                 return;
             }
         }
-        TextureVRAMArea_0203d028* var7 = (TextureVRAMArea_0203d028*)((char (*)[0x70])var1->unknown_2cc_)[0x1c];
-        ((TextureArena*)(var7))->Reset();
-        unsigned int var8;
-        void* var9;
-        var4->GetLoadedFileByID(arg0->unknown_40_, &var9, &var8);
-        if (var9 == NULL) {
-            var4->RemoveTask(arg0->unknown_40_);
-            func_ov017_021adb1c(arg0);
+        TextureVRAMArea_0203d028* textureVRAMArea = (TextureVRAMArea_0203d028*)((char (*)[0x70])gameResources->unknown_2cc_)[0x1c];
+        ((TextureArena*)(textureVRAMArea))->Reset();
+        unsigned int fileSize;
+        void* fileData;
+        loader->GetLoadedFileByID(task->loadTaskId_40_, &fileData, &fileSize);
+        if (fileData == NULL) {
+            loader->RemoveTask(task->loadTaskId_40_);
+            FreeTeleportTaskAllocator_ov017_021adb1c(task);
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        if (arg0->unknown_280_ && !arg0->unknown_27f_) {
-            func_0205ce94(arg0->unknown_44_);
+        if (task->isReturningHome_280_ && !task->isWatchersWingsUsed_27f_) {
+            func_0205ce94(task->choiceList_44_);
         }
-        AddEffectResource_02057e6c(var3, 8, &arg0->unknown_8_, var9, var8, var7);
-        var4->RemoveTask(arg0->unknown_40_);
-        arg0->unknown1_1c_ = 1;
-    } else if (arg0->unknown1_1c_ == 1) {
-        int var10 = 0;
-        int var11[5];
-        Struct_ov017_021abba8_2 var12[5];
+        AddEffectResource_02057e6c(effectManager, 8, &task->allocator_8_, fileData, fileSize, textureVRAMArea);
+        loader->RemoveTask(task->loadTaskId_40_);
+        task->state_1c_ = 1;
+    } else if (task->state_1c_ == 1) {
+        int memberCount = 0;
+        int memberObjectIndices[5];
+        Struct_ov017_021abba8_2 params[5];
         Vector3i var13;
-        void* var14 = func_0202ae18();
-        GetOwnPartyMemberObjectIndices_02010834((GameState_02010834*)var0, *(short*)((char*)var2 + 4), var11, &var10);
-        for (int var15 = 0; var15 < var10; var15++) {
-            arg0->unknown_1e_ |= 1 << var11[var15];
+        void* wireless = func_0202ae18();
+        GetOwnPartyMemberObjectIndices_02010834((GameState_02010834*)gameState, *(short*)((char*)object + 4), memberObjectIndices, &memberCount);
+        for (int i = 0; i < memberCount; i++) {
+            task->memberObjectBits_1e_ |= 1 << memberObjectIndices[i];
         }
-        if (var0->GetGameObjectByIndex(0xce) && IsNotLocalWirelessGuest_0202c508(var14)) {
-            var11[var10] = 0xce;
-            arg0->unknown_1e_ |= 0x10;
-            var10++;
+        if (gameState->GetGameObjectByIndex(0xce) && IsNotLocalWirelessGuest_0202c508(wireless)) {
+            memberObjectIndices[memberCount] = 0xce;
+            task->memberObjectBits_1e_ |= 0x10;
+            memberCount++;
         }
-        GameObject* var16 = var0->GetUnknownGameObject();
-        int var17 = -1;
+        GameObject* var16 = gameState->GetUnknownGameObject();
+        int leaderObjectIndex = -1;
         if (var16) {
-            var17 = *(short*)((char*)var16 + 4);
+            leaderObjectIndex = *(short*)((char*)var16 + 4);
         }
-        for (int var18 = 0; var18 < var10; var18++) {
-            GameObject* var19 = var0->GetGameObjectByIndex(var11[var18]);
-            if (var19 && ((Object3D*)var19)->IsVisible() && ((Object3D*)var19)->GetInheritedAlpha()) {
-                if (TestFlags04((GameResources*)var1, 4) == 0 || var17 == var11[var18]) {
-                    var12[var18].unknown_0_ = 0;
-                    var12[var18].unknown_10_ = 1;
-                    var12[var18].unknown_12_ = 0;
-                    var12[var18].unknown_14_ = -1;
-                    var12[var18].unknown_16_ = -1;
-                    var12[var18].unknown_18_ = -1;
-                    var12[var18].unknown_1a_ = -1;
-                    var12[var18].unknown_1c_ = -0x1000;
-                    var12[var18].unknown_20_ = 0;
-                    var12[var18].unknown_24_ = 0;
-                    var12[var18].unknown_28_ = 0;
-                    var12[var18].unknown_2c_.x = 0;
-                    var12[var18].unknown_2c_.y = 0;
-                    var12[var18].unknown_2c_.z = 0;
-                    var12[var18].unknown_38_ = 0;
-                    var12[var18].unknown_3c_ = 0;
-                    var12[var18].unknown_40_ = 0;
-                    var12[var18].unknown_44_.x = 0x1000;
-                    var12[var18].unknown_44_.y = 0x1000;
-                    var12[var18].unknown_44_.z = 0x1000;
-                    var12[var18].unknown_11_0_ = 0;
-                    var12[var18].unknown_11_1_ = 0;
-                    var12[var18].unknown_11_2_ = 1;
-                    var12[var18].unknown_11_3_ = 0;
-                    var12[var18].unknown_11_4_ = 0;
-                    var12[var18].unknown_11_5_ = 0;
-                    var12[var18].unknown_11_6_ = 0;
-                    var12[var18].unknown_11_7_ = 0;
-                    var12[var18].unknown_2c_ = ((Object3D*)var19)->position_;
-                    var12[var18].unknown_44_ = ((Object3D*)var19)->GetScale();
-                    PlayEffect_02057fb4(var3, 8, &var12[var18]);
+        for (int i = 0; i < memberCount; i++) {
+            GameObject* member = gameState->GetGameObjectByIndex(memberObjectIndices[i]);
+            if (member && ((Object3D*)member)->IsVisible() && ((Object3D*)member)->GetInheritedAlpha()) {
+                if (TestFlags04((GameResources*)gameResources, 4) == 0 || leaderObjectIndex == memberObjectIndices[i]) {
+                    params[i].animName_0_ = 0;
+                    params[i].animationFlags_10_ = 1;
+                    params[i].startDelay_12_ = 0;
+                    params[i].parentObjectIndex_14_ = -1;
+                    params[i].parentBoneIndex_16_ = -1;
+                    params[i].lifetime_18_ = -1;
+                    params[i].soundEffectIndex_1a_ = -1;
+                    params[i].soundEffectTime_1c_ = -0x1000;
+                    params[i].velocityX_20_ = 0;
+                    params[i].velocityY_24_ = 0;
+                    params[i].velocityZ_28_ = 0;
+                    params[i].position_2c_.x = 0;
+                    params[i].position_2c_.y = 0;
+                    params[i].position_2c_.z = 0;
+                    params[i].rotationX_38_ = 0;
+                    params[i].rotationY_3c_ = 0;
+                    params[i].rotationZ_40_ = 0;
+                    params[i].scale_44_.x = 0x1000;
+                    params[i].scale_44_.y = 0x1000;
+                    params[i].scale_44_.z = 0x1000;
+                    params[i].unknown_11_0_ = 0;
+                    params[i].unknown_11_1_ = 0;
+                    params[i].unknown_11_2_ = 1;
+                    params[i].unknown_11_3_ = 0;
+                    params[i].unknown_11_4_ = 0;
+                    params[i].unknown_11_5_ = 0;
+                    params[i].unknown_11_6_ = 0;
+                    params[i].unknown_11_7_ = 0;
+                    params[i].position_2c_ = ((Object3D*)member)->position_;
+                    params[i].scale_44_ = ((Object3D*)member)->GetScale();
+                    PlayEffect_02057fb4(effectManager, 8, &params[i]);
                 }
             }
         }
         int var20;
-        unsigned char var21;
-        if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) && (var21 = arg0->unknown_1e_) != 0) {
-            var20 = *(short*)((char*)var2 + 4);
-            func_ov017_021ce014(var20, 3, (int)((Object3D*)var2)->GetField06(), var21);
+        unsigned char memberObjectBits;
+        if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) && (memberObjectBits = task->memberObjectBits_1e_) != 0) {
+            var20 = *(short*)((char*)object + 4);
+            func_ov017_021ce014(var20, 3, (int)((Object3D*)object)->GetField06(), memberObjectBits);
         }
-        if (arg0->unknown_280_) {
+        if (task->isReturningHome_280_) {
             LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0xa3, 0xa3);
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 5, 0);
         } else {
             LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0xb2, 0xb2);
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 0, 0);
         }
-        arg0->unknown1_1c_++;
-    } else if (arg0->unknown1_1c_ == 2) {
-        arg0->unknown_1d_ += var0->GetTickCount();
-        unsigned int var22 = arg0->unknown_280_ ? 0x19 : 0x28;
-        if (var22 < arg0->unknown_1d_) {
-            for (int var23 = 0; var23 < 5; var23++) {
-                if (arg0->unknown_1e_ & (1 << var23)) {
-                    GameObject* var24 = var0->GetGameObjectByIndex(var23 != 4 ? var23 : 0xce);
-                    if (var24) {
-                        ((Object3D*)var24)->EnableFlag(1);
+        task->state_1c_++;
+    } else if (task->state_1c_ == 2) {
+        task->elapsedTicks_1d_ += gameState->GetTickCount();
+        unsigned int waitTicks = task->isReturningHome_280_ ? 0x19 : 0x28;
+        if (waitTicks < task->elapsedTicks_1d_) {
+            for (int i = 0; i < 5; i++) {
+                if (task->memberObjectBits_1e_ & (1 << i)) {
+                    GameObject* member = gameState->GetGameObjectByIndex(i != 4 ? i : 0xce);
+                    if (member) {
+                        ((Object3D*)member)->EnableFlag(1);
                     }
                 }
             }
-            if (arg0->unknown_27e_) {
-                arg0->unknown1_1c_ = 0xa;
+            if (task->isCeilingHit_27e_) {
+                task->state_1c_ = 0xa;
             } else {
-                arg0->unknown1_1c_++;
+                task->state_1c_++;
             }
         }
-    } else if (arg0->unknown1_1c_ == 3) {
-        arg0->unknown_1d_ += var0->GetTickCount();
-        if (arg0->unknown_1d_ > 0x64) {
-            if (arg0->unknown_27f_) {
-                SetBrightness(var1, 0x10, 0x1e);
+    } else if (task->state_1c_ == 3) {
+        task->elapsedTicks_1d_ += gameState->GetTickCount();
+        if (task->elapsedTicks_1d_ > 0x64) {
+            if (task->isWatchersWingsUsed_27f_) {
+                SetBrightness(gameResources, 0x10, 0x1e);
             } else {
-                SetBrightness(var1, -0x10, 0x1e);
+                SetBrightness(gameResources, -0x10, 0x1e);
             }
-            arg0->unknown1_1c_++;
+            task->state_1c_++;
         }
-    } else if (arg0->unknown1_1c_ == 4) {
-        arg0->unknown_1d_ += var0->GetTickCount();
-        if (arg0->unknown_1d_ > 0x8c) {
-            for (int var25 = 0; var25 < 5; var25++) {
-                if (arg0->unknown_1e_ & (1 << var25)) {
-                    GameObject* var26 = var0->GetGameObjectByIndex(var25 != 4 ? var25 : 0xce);
-                    if (var26) {
-                        ((Object3D*)var26)->DisableFlag(1);
+    } else if (task->state_1c_ == 4) {
+        task->elapsedTicks_1d_ += gameState->GetTickCount();
+        if (task->elapsedTicks_1d_ > 0x8c) {
+            for (int i = 0; i < 5; i++) {
+                if (task->memberObjectBits_1e_ & (1 << i)) {
+                    GameObject* member = gameState->GetGameObjectByIndex(i != 4 ? i : 0xce);
+                    if (member) {
+                        ((Object3D*)member)->DisableFlag(1);
                     }
                 }
             }
-            if (!arg0->unknown_27c_) {
-                if (arg0->unknown_280_) {
-                    func_ov017_021a65c4(var1, 2, arg0->unknown_27d_);
+            if (!task->unknown_27c_) {
+                if (task->isReturningHome_280_) {
+                    func_ov017_021a65c4(gameResources, 2, task->unknown_27d_);
                 } else {
-                    func_ov017_021a65c4(var1, 0, arg0->unknown_27d_);
+                    func_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
                 }
-                if (arg0->unknown_280_ && !arg0->unknown_27f_) {
-                    inline_ov017_021acdf4_2(var1)->inline_ov017_021acdf4(1);
+                if (task->isReturningHome_280_ && !task->isWatchersWingsUsed_27f_) {
+                    inline_ov017_021acdf4_2(gameResources)->inline_ov017_021acdf4(1);
                 }
             }
-            if (arg0->unknown_27c_) {
-                unsigned char* var27;
+            if (task->unknown_27c_) {
+                unsigned char* zoneEntry;
                 GameResources* var28;
-                GameState* var29;
+                GameState* gameState;
                 Struct_ov017_021acdf4* var30;
-                var29 = GameState::GetInstance();
-                var27 = GetZoneEntry_0200fd0c(var29);
+                gameState = GameState::GetInstance();
+                zoneEntry = GetZoneEntry_0200fd0c(gameState);
                 var28 = GetGameResources();
                 var30 = (Struct_ov017_021acdf4*)var28->unknown_ptr_array_3afc[9];
-                InitZoneEntry_02070378((char*)var27);
-                var27[4] = 0;
-                var27[5] = 1;
-                *(unsigned short*)var27 = *(unsigned short*)((char*)var29 + Enum_ov017_021acdf4_32648);
-                *(Vector3i*)(var27 + 0x10) = *(Vector3i*)((char*)var29 + Enum_ov017_021acdf4_32636);
-                var27[7] = 1;
-                var27[0x62] = 1;
-                var27[0x63] = var30->unknown_27d_;
-                if (*(unsigned short*)((char*)var29 + Enum_ov017_021acdf4_32648) == 0x2710) {
-                    *(short*)var27 = 0x170c;
-                    *(int*)(var27 + 0x10) = -0x7000;
-                    *(int*)(var27 + 0x14) = 0x2e1;
-                    *(int*)(var27 + 0x18) = 0;
-                    if (var27[0x63]) {
-                        var27[0x64] = 1;
+                InitZoneEntry_02070378((char*)zoneEntry);
+                zoneEntry[4] = 0;
+                zoneEntry[5] = 1;
+                *(unsigned short*)zoneEntry = *(unsigned short*)((char*)gameState + Enum_ov017_021acdf4_32648);
+                *(Vector3i*)(zoneEntry + 0x10) = *(Vector3i*)((char*)gameState + Enum_ov017_021acdf4_32636);
+                zoneEntry[7] = 1;
+                zoneEntry[0x62] = 1;
+                zoneEntry[0x63] = var30->unknown_27d_;
+                if (*(unsigned short*)((char*)gameState + Enum_ov017_021acdf4_32648) == 0x2710) {
+                    *(short*)zoneEntry = 0x170c;
+                    *(int*)(zoneEntry + 0x10) = -0x7000;
+                    *(int*)(zoneEntry + 0x14) = 0x2e1;
+                    *(int*)(zoneEntry + 0x18) = 0;
+                    if (zoneEntry[0x63]) {
+                        zoneEntry[0x64] = 1;
                     }
                 }
                 ResetZoneLoadTask_ov017_0219e310((unsigned char*)var28->unknown_ptr_array_36fc[4], 0);
                 AppendToQueue_020469b4((Queue_0201bdac_2*)var28->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)var28->unknown_ptr_array_36fc[4]);
-                func_0200fb40(var29);
-                func_ov017_021a65c4(var1, 0, arg0->unknown_27d_);
-            } else if (func_02011b50(var0, 1)) {
-                Queue_0201bdac_2* var31;
-                unsigned char* var32 = (unsigned char*)var1->unknown_ptr_array_3afc[0x14];
-                var31 = (Queue_0201bdac_2*)var1->unknown_ptr_array_36fc[0];
-                ResetMenuTask_ov017_021b2174(var32);
-                SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var32, &data_ov017_021d798f);
-                SetMenuTaskSetupFunction_ov017_021b2bd0(var32, (int)func_ov004_021689d8, OVERLAY_ID(4));
-                func_ov017_021b2bf4((Struct_0206f81c_3*)var32, 1);
-                func_ov017_021b2c0c((Struct_0206f81c_4*)var32, 1);
-                SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)var32, 0);
-                AppendToQueue_020469b4(var31, (QueueNode_0201bdac*)var32);
+                func_0200fb40(gameState);
+                func_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
+            } else if (func_02011b50(gameState, 1)) {
+                Queue_0201bdac_2* queue;
+                unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
+                queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
+                ResetMenuTask_ov017_021b2174(menuTask);
+                SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_ov017_021d798f);
+                SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
+                func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
+                func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
+                SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
+                AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)menuTask);
             }
             if (IsNotLocalWirelessGuest_0202c508(func_0202ae18())) {
-                unsigned char* var33 = (unsigned char*)func_0205ec34();
-                SetFlag_0206df6c(var33, var33 + 0x8c, 0x113d, 1);
+                unsigned char* flagManager = (unsigned char*)func_0205ec34();
+                SetFlag_0206df6c(flagManager, flagManager + 0x8c, 0x113d, 1);
             }
-            if (arg0->unknown_27f_) {
-                arg0->unknown1_1c_ = 6;
+            if (task->isWatchersWingsUsed_27f_) {
+                task->state_1c_ = 6;
             } else {
-                arg0->unknown1_1c_++;
+                task->state_1c_++;
             }
         }
-    } else if (arg0->unknown1_1c_ == 5) {
-        if (IsBrightnessTransitionActive(var1)) {
+    } else if (task->state_1c_ == 5) {
+        if (IsBrightnessTransitionActive(gameResources)) {
             return;
         }
-        RemoveEffectResource_02057f00(var3, 8);
+        RemoveEffectResource_02057f00(effectManager, 8);
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
         func_ov017_02197528();
-        arg0->unknown_1_ = 1;
-        EnablePlayerControl_020397c0(var2);
-        ((Object3D*)var2)->SetInheritedAlpha(0x1f);
-        ClearFadeInOnMove_02039d58((unsigned char*)var2);
-        func_ov017_021adb1c(arg0);
+        task->isFinished_1_ = 1;
+        EnablePlayerControl_020397c0(object);
+        ((Object3D*)object)->SetInheritedAlpha(0x1f);
+        ClearFadeInOnMove_02039d58((unsigned char*)object);
+        FreeTeleportTaskAllocator_ov017_021adb1c(task);
         LoadFileTables_020a0c0c();
-        if (arg0->unknown_280_) {
+        if (task->isReturningHome_280_) {
             func_ov017_021c37a4();
         }
-        *(short*)((char*)var1 + Enum_ov017_021acdf4_17582) = 0;
-        *(short*)((char*)var1 + Enum_ov017_021acdf4_17584) = 0;
-    } else if (arg0->unknown1_1c_ == 6) {
-        if (IsBrightnessTransitionActive(var1)) {
+        *(short*)((char*)gameResources + Enum_ov017_021acdf4_17582) = 0;
+        *(short*)((char*)gameResources + Enum_ov017_021acdf4_17584) = 0;
+    } else if (task->state_1c_ == 6) {
+        if (IsBrightnessTransitionActive(gameResources)) {
             return;
         }
-        Struct_ov003_021638e4_2* var34 = (Struct_ov003_021638e4_2*)var1->unknown_ptr_array_3afc[0xe];
-        func_ov017_021b11b0(var34);
-        PrependToQueue_020469f8(arg1, (QueueNode_020469f8_2*)var34);
-        arg0->unknown1_1c_ = 5;
-    } else if (arg0->unknown1_1c_ == 0xa) {
-        arg0->unknown_1d_ += var0->GetTickCount();
-        if (arg0->unknown_1d_ > 0x37) {
-            for (int var35 = 0; var35 < 5; var35++) {
-                if (arg0->unknown_1e_ & (1 << var35)) {
-                    char* var36 = (char*)var0->GetPartyMemberByIndex(var35 != 4 ? var35 : 0xce);
-                    if (var36) {
-                        ((Object3D*)var36)->DisableFlag(1);
-                        *(short*)(var36 + 0x12c) = 0;
-                        *(int*)(var36 + 0x124) = *(int*)(var36 + 0x48) + 0x9ccc;
-                        *(int*)(var36 + 0x128) = *(int*)(var36 + 0x48);
+        Struct_ov003_021638e4_2* node = (Struct_ov003_021638e4_2*)gameResources->unknown_ptr_array_3afc[0xe];
+        func_ov017_021b11b0(node);
+        PrependToQueue_020469f8(queue, (QueueNode_020469f8_2*)node);
+        task->state_1c_ = 5;
+    } else if (task->state_1c_ == 0xa) {
+        task->elapsedTicks_1d_ += gameState->GetTickCount();
+        if (task->elapsedTicks_1d_ > 0x37) {
+            for (int i = 0; i < 5; i++) {
+                if (task->memberObjectBits_1e_ & (1 << i)) {
+                    char* member = (char*)gameState->GetPartyMemberByIndex(i != 4 ? i : 0xce);
+                    if (member) {
+                        ((Object3D*)member)->DisableFlag(1);
+                        *(short*)(member + 0x12c) = 0;
+                        *(int*)(member + 0x124) = *(int*)(member + 0x48) + 0x9ccc;
+                        *(int*)(member + 0x128) = *(int*)(member + 0x48);
                     }
                 }
             }
-            char* var37 = (char*)GetMessageWindow_020421a0();
+            char* messageWindow = (char*)GetMessageWindow_020421a0();
 #if defined(jpn)
-            SetMessageString_02046574((Struct_02046574_2*)var37, 0, *(char**)((char*)var0->GetUnknownGameObject() + 0x134));
-            StartMessage_0204500c(var37, &data_ov017_021d7f3b, 0);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, *(char**)((char*)gameState->GetUnknownGameObject() + 0x134));
+            StartMessage_0204500c(messageWindow, &data_ov017_021d7f3b, 0);
 #else
-            char var38[0xc];
-            InitMemberNoun_020e4c74(var38, var0->GetUnknownGameObject());
-            *(char**)var37 = var38;
-            StartMessage_0204500c(var37, ((int)GetGameString((eGameString)(0x39))), 0, 0xe3);
+            char noun[0xc];
+            InitMemberNoun_020e4c74(noun, gameState->GetUnknownGameObject());
+            *(char**)messageWindow = noun;
+            StartMessage_0204500c(messageWindow, ((int)GetGameString((eGameString)(0x39))), 0, 0xe3);
 #endif
-            var37[Enum_ov017_021acdf4_6578] = 0;
-            *(int*)(var37 + Enum_ov017_021acdf4_2456) = 1;
-            unsigned char* var39 = (unsigned char*)GetFollowCamera_020100f8((char*)var0);
-            ShakeCamera_0202ea10(var39, 0xcc, 0x3e8);
-            arg0->unknown_20_ = *(Vector3i*)(var39 + 0x10);
-            arg0->unknown_1f_ = GetCameraTargetObjectIndex_020a277c(var39);
-            SetCameraTargetObjectIndex_020a2770(var39, -1);
-            *(Vector3i*)(var39 + 0x10) = arg0->unknown_20_;
+            messageWindow[Enum_ov017_021acdf4_6578] = 0;
+            *(int*)(messageWindow + Enum_ov017_021acdf4_2456) = 1;
+            unsigned char* camera = (unsigned char*)GetFollowCamera_020100f8((char*)gameState);
+            ShakeCamera_0202ea10(camera, 0xcc, 0x3e8);
+            task->cameraTarget_20_ = *(Vector3i*)(camera + 0x10);
+            task->targetObjectIndex_1f_ = GetCameraTargetObjectIndex_020a277c(camera);
+            SetCameraTargetObjectIndex_020a2770(camera, -1);
+            *(Vector3i*)(camera + 0x10) = task->cameraTarget_20_;
             func_0205ec20(&gSoundEffectManager_02108760, 0, 0);
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown1_1c_++;
+            task->state_1c_++;
         }
-    } else if (arg0->unknown1_1c_ == 0xb) {
-        *(Vector3i*)((char*)GetFollowCamera_020100f8((char*)var0) + 0x10) = arg0->unknown_20_;
-        int var40 = 1;
-        for (int var41 = 0; var41 < 5; var41++) {
-            if (arg0->unknown_1e_ & (1 << var41)) {
-                char* var42 = (char*)var0->GetPartyMemberByIndex(var41 != 4 ? var41 : 0xce);
-                if (var42 && *(int*)(var42 + 0x124)) {
-                    var40 = 0;
+    } else if (task->state_1c_ == 0xb) {
+        *(Vector3i*)((char*)GetFollowCamera_020100f8((char*)gameState) + 0x10) = task->cameraTarget_20_;
+        int isEveryJumpFinished = 1;
+        for (int i = 0; i < 5; i++) {
+            if (task->memberObjectBits_1e_ & (1 << i)) {
+                char* member = (char*)gameState->GetPartyMemberByIndex(i != 4 ? i : 0xce);
+                if (member && *(int*)(member + 0x124)) {
+                    isEveryJumpFinished = 0;
                 }
             }
         }
-        if (var40) {
-            arg0->unknown_1d_ = 0;
-            arg0->unknown1_1c_++;
+        if (isEveryJumpFinished) {
+            task->elapsedTicks_1d_ = 0;
+            task->state_1c_++;
         }
         return;
-    } else if (arg0->unknown1_1c_ == 0xc) {
-        arg0->unknown_1d_ += var0->GetTickCount();
-        if (arg0->unknown_1d_ > 10) {
-            arg0->unknown1_1c_++;
+    } else if (task->state_1c_ == 0xc) {
+        task->elapsedTicks_1d_ += gameState->GetTickCount();
+        if (task->elapsedTicks_1d_ > 10) {
+            task->state_1c_++;
         }
-    } else if (arg0->unknown1_1c_ == 0xd) {
-        char* var43 = (char*)GetMessageWindow_020421a0();
-        SetCameraTargetObjectIndex_020a2770((void*)GetFollowCamera_020100f8((char*)var0), arg0->unknown_1f_);
-        RemoveEffectResource_02057f00(var3, 8);
+    } else if (task->state_1c_ == 0xd) {
+        char* messageWindow = (char*)GetMessageWindow_020421a0();
+        SetCameraTargetObjectIndex_020a2770((void*)GetFollowCamera_020100f8((char*)gameState), task->targetObjectIndex_1f_);
+        RemoveEffectResource_02057f00(effectManager, 8);
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
-        for (int var44 = 0; var44 < 5; var44++) {
-            if (arg0->unknown_1e_ & (1 << var44)) {
-                GameObject* var45 = var0->GetGameObjectByIndex(var44 != 4 ? var44 : 0xce);
-                if (var45) {
-                    ((Object3D*)var45)->DisableFlag(1);
+        for (int i = 0; i < 5; i++) {
+            if (task->memberObjectBits_1e_ & (1 << i)) {
+                GameObject* member = gameState->GetGameObjectByIndex(i != 4 ? i : 0xce);
+                if (member) {
+                    ((Object3D*)member)->DisableFlag(1);
                 }
             }
         }
-        arg0->unknown_1_ = 1;
-        RebuildFieldPartyOrder_ov017_02191108(var1, 1, 1, 1, 1);
-        EnablePlayerControl_020397c0(var2);
-        ResetMessageWindow_02043204(var43);
-        func_ov017_021adb1c(arg0);
+        task->isFinished_1_ = 1;
+        RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
+        EnablePlayerControl_020397c0(object);
+        ResetMessageWindow_02043204(messageWindow);
+        FreeTeleportTaskAllocator_ov017_021adb1c(task);
         LoadFileTables_020a0c0c();
     }
 }
