@@ -17,6 +17,9 @@
 #include <globaldefs.h>
 #include <asmhacks.h>
 
+static int LubyScript_StoreValues(Script::Parameter*, int);
+static int LubyScript_Nop(Script::Parameter*, int);
+
 struct GlyphPixelBuffer
 {
     unsigned char pixels[0x80];
@@ -31,6 +34,31 @@ union StagingSpace
     };
 
     GlyphPixelBuffer glyphPixelData[32];
+};
+
+struct AsciiConversionRule
+{
+    char ascii;
+    const char* sjis;
+} static const data_020e848c[] =
+{
+    { '+', "Å{" },
+    { '-', "Å|" },
+    { '*', "Åñ" },
+    { '/', "Å^" },
+    { '=', "ÅÅ" },
+    { '[', "Åm" },
+    { ']', "Ån" },
+    { '(', "Åi" },
+    { ')', "Åj" },
+    { '_', "ÅQ" },
+    { ',', "ÅA" },
+    { '.', "ÅD" },
+    { '!', "ÅI" },
+    { '<', "ÅÉ" },
+    { '>', "ÅÑ" },
+    { ':', "ÅF" },
+    {0}
 };
 
 static char* s_primaryScratchBuffer; // +3c
@@ -54,94 +82,73 @@ static SafeAllocator data_02107780;
 
 extern char data_01ff9760[];
 
-extern const unsigned char data_020e8453[3][8];
-extern const unsigned short data_020e846c[];
-
-extern const unsigned char data_020e83e4[];
-extern const unsigned char data_020e83e9[];
-extern const short data_020e83f2[];
-extern const short data_020e83fc[];
-extern const short data_020e8406[];
-extern const short data_020e8418[];
-extern const unsigned short data_020e842a[];
-extern const short data_020e843e[];
-
-struct DataSection_020efd90
+static const unsigned char data_020e8453[3][8] =
 {
-    char unk_0[0x58];
-    char* jpStringNumberBase;
-    char* jpStringLatinUpperCaseBase;
-    char* jpStringLatinLowerCaseBase;
-    char* persistentGlyphSjisString;
-    char* asciiSpecialCharacters;
-    char* jpStringSpecialCharReplacements;
-} extern data_020efd90;
+    { 0x23, 0x25, 0x28, 0x2a, 0x24, 0x29, 0x26, 0x27 },
+    { 0x23, 0x25, 0x2e, 0x2f, 0x24, 0x1e, 0x26, 0x27 },
+    { 0x2b, 0x2d, 0x30, 0x31, 0x2c, 0x1e, 0x26, 0x27 }
+};
+extern const unsigned short data_020e846c[] =
+{
+    0x0000, 0x18c6, 0x18c6, 0x7fff,
+    0x0f0a, 0x0f0a, 0x56b5, 0x6b5a,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x14a5, 0x0000, 0x7fff
+};
 
-extern Script::OpcodeLookupEntry data_020efe20[];
-extern char* data_020efe58[10]; // holds e.g. "" (white), "" (yellow) ...
+extern const unsigned char data_020e83e4[] =
+{
+    1, 1, 1, 1, 15
+};
+extern const unsigned char data_020e83e9[] =
+{
+    1, 1, 1, 1, 1, 1, 1, 1, 15
+};
+static const short data_020e83f2[] =
+{
+    0, 1, 1, 2, 1
+};
+static const short data_020e83fc[] =
+{
+    1, 0, 2, 1, 1
+};
+static const short data_020e8406[] =
+{
+    -1, -1, 1, 1, -1, 0, 0, 1, 0
+};
+static const short data_020e8418[] =
+{
+    -1, 1, -1, 1, 0, -1, 1, 0, 0
+};
+static const unsigned short data_020e842a[] =
+{
+    0x7fff, 0x1ff, 0x1f, 0x3ff, 0x3e0, 0x7c00, 0x7c1f, 0x7fe0, 0x3def, 0x000
+};
+static const short data_020e843e[] =
+{
+    0x40ea, 0x41ea, 0x42ea, 0x43ea, 0x44ea,
+    0x45ea, 0x46ea, 0x47ea, 0x48ea, 0x49ea
+};
 
-extern char data_020efe80[]; // "<X=%d>"
-extern char data_020efe87[]; // "<Y=%d>"
-extern char data_020efe8e[]; // "<XY=%d,%d>"
-extern char data_020efe99[]; // "<W=%d>"
-extern char data_020efea0[]; // "<H=%d>"
-extern char data_020efea7[]; // "<WH=%d,%d>"
-extern char data_020efeb2[]; // "<ENC=%d>", not used in jpn
-extern char data_020efebb[]; // "<N=%d>%s</N>"
-extern char data_020efec8[]; // "<SDRC=%d,%d,%d,%d,%d>"
-extern char data_020efede[]; // "<SOLID=%d,%d>"
-extern char data_020efeec[]; // "<FRAME=%d,%d,%d,%d,%d>"
-extern char data_020eff03[]; // "<WIRE=%d,%d,%d,%d,%d>"
-extern char data_020eff19[]; // "<LINE=%d>"
-extern char data_020eff23[]; // "<LINEX=%d,%d,%d,%d>"
-extern char data_020eff37[]; // "<LINEY=%d,%d,%d,%d>"
-extern char data_020eff4b[]; // "<SIZE=%d>"
-extern char data_020eff55[]; // "<WHITE>"
-extern char data_020eff5d[]; // "<PINK>"
-extern char data_020eff64[]; // "<YELLOW>"
-extern char data_020eff6d[]; // "<RED>"
-extern char data_020eff73[]; // "<PLTT=%d>"
-extern char data_020eff7d[]; // "<SLT=%d>"
-extern char data_020eff86[]; // "<CURSOR=%d>"
-extern char data_020eff92[]; // "<UA=%d,%d,%d>"
-extern char data_020effa0[]; // "<UB=%d,%d,%d>"
-extern char data_020effae[]; // "<DA=%d,%d,%d>"
-extern char data_020effbc[]; // "<DB=%d,%d,%d>"
-extern char data_020effca[]; // "<TEN=%d,%d>"
-extern char data_020effd6[]; // "<TITLE=%d>%s</TITLE>"
-extern char data_020effeb[]; // "<TALK>%s</TALK>"
-// unused: data_020efffb, "<ICON=%c>"
-// unused: data_020f0005, "<SHOP_"
-extern char data_020f000b[]; // "BUY_U>"
-// unused: data_020f0012, "<SHOP_BUY_D>"
-extern char data_020f001f[]; // "["
-extern char data_020f0021[]; // "/"
-extern char data_020f0023[]; // "]"
-extern char data_020f0025[]; // "/data/bin/luby.bin"
-extern char data_020f0038[]; // "/data/ani/windata2.bncg"
-extern char data_020f0050[]; // "/data/pack_lv5/font_lv5.gp2"
-extern char data_020f006c[]; // "f6.mes"
-extern char data_020f0073[]; // "f8.mes"
-extern char data_020f007a[]; // "f10.mes"
-extern char data_020f0082[]; // "f12.mes"
-extern char data_020f008a[]; // 0x82 0x60, shiftJIS "A"
-extern char data_020f008d[]; // shiftJIS "a"
-extern char data_020f0090[]; // shiftJIS "0"
-extern char data_020f0093[]; // "data/ani/obj_tm.pac"
-extern char data_020f00a7[]; // "TIME="
-extern char data_020f00ad[]; // "X="
-extern char data_020f00b0[]; // "Y="
-extern char data_020f00b3[]; // "XY="
-extern char data_020f00b7[]; // "W="
-extern char data_020f00ba[]; // "H="
-extern char data_020f00bd[]; // "WH="
-extern char data_020f00c1[]; // "<RECT="
-extern char data_020f00c8[]; // "<WIN>"
-extern char data_020f00ce[]; // "<CEN>"
-extern char data_020f00d4[]; // "<GYOU="
-extern char data_020f00db[]; // "<MOJI="
-extern char data_020f00e2[]; // "<COLOR="
-extern char data_020f00ea[]; // "<SKIP="
+static Script::OpcodeLookupEntry data_020efe20[] =
+{
+    { 0x64, LubyScript_Nop },
+    { 0x65, LubyScript_StoreValues },
+    { 0 }
+};
+
+// white, brown, red, yellow, green, blue, purple, light blue, gray
+const char* data_020efe58[10] =
+{
+    "îí", "íÉ", "ê‘", "â©", "óŒ", "ê¬", "éá", "êÖ", "äD", ""
+};
+
+const char* data_020efde8 = "ÇO";
+const char* data_020efdec = "Ç`";
+const char* data_020efdf0 = "ÇÅ";
+// 020efdf4 declared at function scope
+const char* data_020efdf8 = "-!?{}()~,.";
+const char* data_020efdfc = "Å|ÅIÅHÅuÅvÅiÅjÅ`ÅAÅD";
 
 extern char data_021086a4[];
 
@@ -261,101 +268,101 @@ namespace StringBuilders
 int AddXTag(char* buffer, int x)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efe80, x) - buffer;
+    return writePos + sprintf(writePos, "<X=%d>", x) - buffer;
 }
 
 int AddYTag(char* buffer, int y)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efe87, y) - buffer;
+    return writePos + sprintf(writePos, "<Y=%d>", y) - buffer;
 }
 
 int AddXYTag(char* buffer, int x, int y)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efe8e, x, y) - buffer;
+    return writePos + sprintf(writePos, "<XY=%d,%d>", x, y) - buffer;
 }
 
 int AddWidthTag(char* buffer, int w)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efe99, w) - buffer;
+    return writePos + sprintf(writePos, "<W=%d>", w) - buffer;
 }
 
 int AddHeightTag(char* buffer, int h)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efea0, h) - buffer;
+    return writePos + sprintf(writePos, "<H=%d>", h) - buffer;
 }
 
 int AddWidthHeightTag(char* buffer, int w, int h)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efea7, w, h) - buffer;
+    return writePos + sprintf(writePos, "<WH=%d,%d>", w, h) - buffer;
 }
 
 int Unused_AddEncTag(char* buffer, int enc)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efeb2, enc) - buffer;
+    return writePos + sprintf(writePos, "<ENC=%d>", enc) - buffer;
 }
 
 int AddIndexedTag(char* buffer, int index, const char* value)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efebb, index, value) - buffer;
+    return writePos + sprintf(writePos, "<N=%d>%s</N>", index, value) - buffer;
 }
 
 int AddSolidRectTag(char* buffer, int col, int x, int y, int width, int height)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efec8, col, x, y, width, height) - buffer;
+    return writePos + sprintf(writePos, "<SDRC=%d,%d,%d,%d,%d>", col, x, y, width, height) - buffer;
 }
 
 int Unused_AddSolidTag(char* buffer, int a, int b)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efede, a, b) - buffer;
+    return writePos + sprintf(writePos, "<SOLID=%d,%d>", a, b) - buffer;
 }
 
 // Couldn't find a call site in game, but there's a bunch in overlay 2
 int AddFrameTag(char* buffer, int col, int x, int y, int width, int height)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020efeec, col, x, y, width, height) - buffer;
+    return writePos + sprintf(writePos, "<FRAME=%d,%d,%d,%d,%d>", col, x, y, width, height) - buffer;
 }
 
 // called twice in overlay 2
 int AddWireTag(char* buffer, int col, int x, int y, int width, int height)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff03, col, x, y, width, height) - buffer;
+    return writePos + sprintf(writePos, "<WIRE=%d,%d,%d,%d,%d>", col, x, y, width, height) - buffer;
 }
 
 // used to draw a horizontal line in skill point menu, parameter is y coordinate relative to container?
 int AddLineTag(char* buffer, int y)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff19, y) - buffer;
+    return writePos + sprintf(writePos, "<LINE=%d>", y) - buffer;
 }
 
 // horizontal line segment, not sure about first argument
 int AddLineXTag(char* buffer, int col, int left, int right, int y)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff23, col, left, right, y) - buffer;
+    return writePos + sprintf(writePos, "<LINEX=%d,%d,%d,%d>", col, left, right, y) - buffer;
 }
 
 int AddLineYTag(char* buffer, int col, int x, int top, int bottom)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff37, col, x, top, bottom) - buffer;
+    return writePos + sprintf(writePos, "<LINEY=%d,%d,%d,%d>", col, x, top, bottom) - buffer;
 }
 
 int AddSizeTag(char* buffer, int size)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff4b, size) - buffer;
+    return writePos + sprintf(writePos, "<SIZE=%d>", size) - buffer;
 }
 
 int AddReducedPaletteTag(char* buffer, int reducedEnum)
@@ -364,16 +371,16 @@ int AddReducedPaletteTag(char* buffer, int reducedEnum)
     switch (reducedEnum)
     {
     case 0:
-        writePos += sprintf(writePos, data_020eff55); // white
+        writePos += sprintf(writePos, "<WHITE>"); // white
         break;
     case 5:
-        writePos += sprintf(writePos, data_020eff5d); // pink (orange?)
+        writePos += sprintf(writePos, "<PINK>"); // pink (orange?)
         break;
     case 4:
-        writePos += sprintf(writePos, data_020eff64); // yellow
+        writePos += sprintf(writePos, "<YELLOW>"); // yellow
         break;
     case 6:
-        writePos += sprintf(writePos, data_020eff6d); // red
+        writePos += sprintf(writePos, "<RED>"); // red
         break;
     }
     return writePos - buffer;
@@ -382,19 +389,19 @@ int AddReducedPaletteTag(char* buffer, int reducedEnum)
 int AddPaletteTag(char* buffer, int palette)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff73, palette) - buffer;
+    return writePos + sprintf(writePos, "<PLTT=%d>", palette) - buffer;
 }
 
 int Unused_AddSLTTag(char* buffer, int value)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff7d, value) - buffer;
+    return writePos + sprintf(writePos, "<SLT=%d>", value) - buffer;
 }
 
 int AddCursorTag(char* buffer, int cursorPos)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff86, cursorPos) - buffer;
+    return writePos + sprintf(writePos, "<CURSOR=%d>", cursorPos) - buffer;
 }
 
 // not sure of purpose, but used in bank when depositing/withdrawing.
@@ -402,47 +409,47 @@ int AddCursorTag(char* buffer, int cursorPos)
 int AddUATag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020eff92, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<UA=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 int Unused_AddUBTag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020effa0, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<UB=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 int Unused_AddDATag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020effae, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<DA=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 // same call site as UA (bank)
 int AddDBTag(char* buffer, int arg1, int arg2, int arg3)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020effbc, arg1, arg2, arg3) - buffer;
+    return writePos + sprintf(writePos, "<DB=%d,%d,%d>", arg1, arg2, arg3) - buffer;
 }
 
 // used once in overlay 17 with args 3,2, not sure of purpose
 int AddTenTag(char* buffer, int x, int y)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020effca, x, y) - buffer;
+    return writePos + sprintf(writePos, "<TEN=%d,%d>", x, y) - buffer;
 }
 
 // used for e.g. "Whose?" when assigning skill points out of battle
 int AddTitleTag(char* buffer, const char* text, int index)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020effd6, index, text) - buffer;
+    return writePos + sprintf(writePos, "<TITLE=%d>%s</TITLE>", index, text) - buffer;
 }
 
 // used somewhere in overlay 3 (shops, inn, bank?) but I couldn't find it
 int AddTalkTag(char* buffer, const char* text)
 {
     char* writePos = buffer + func_020d4a54(buffer);
-    return writePos + sprintf(writePos, data_020effeb, text) - buffer;
+    return writePos + sprintf(writePos, "<TALK>%s</TALK>", text) - buffer;
 }
 
 int AddText(char* buffer, const char* text)
@@ -456,10 +463,27 @@ int AddCenteredText(char* buffer, const char* text, int containerWidth, int font
     int requiredWidth = func_020d4a54(text);
     requiredWidth *= fontSize;
     requiredWidth >>= 1;
-    sprintf(buffer + func_020d4a54(buffer), data_020efe99, ((containerWidth - requiredWidth) >> 1) + 1);
+    sprintf(buffer + func_020d4a54(buffer), "<W=%d>", ((containerWidth - requiredWidth) >> 1) + 1);
     sprintf(buffer + func_020d4a54(buffer), text);
     return func_020d4a54(buffer);
-}   
+}
+
+int Unused_AddIconTag(char* buffer, char icon)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, "<ICON=%c>", icon) - buffer;
+}
+
+int Unused_AddShopBuyUTag(char* buffer)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, "<SHOP_BUY_U>") - buffer;
+}
+int Unused_AddShopBuyDTag(char* buffer)
+{
+    char* writePos = buffer + func_020d4a54(buffer);
+    return writePos + sprintf(writePos, "<SHOP_BUY_D>") - buffer;
+}
 
 }
 
@@ -484,7 +508,7 @@ short GetFuriganaSpacing(const char* sjis)
 
 int GetTextCenteringOffset(const char* text, int availableWidth, int fontSize)
 {
-    const char* const furiganaOpenMatch = data_020f001f;
+    const char* const furiganaOpenMatch = "[";
     const char* furiganaOpen = strstr(text, furiganaOpenMatch);
 
     char strippedBuffer[0x20];
@@ -503,7 +527,7 @@ int GetTextCenteringOffset(const char* text, int availableWidth, int fontSize)
             }
             text++; // skip over the [
 
-            const char* furiganaActivate = strstr(text, data_020f0021);
+            const char* furiganaActivate = strstr(text, "/");
             if (furiganaActivate == NULL)
                 break;
             unsigned int mainLength = furiganaActivate - text;
@@ -511,7 +535,7 @@ int GetTextCenteringOffset(const char* text, int availableWidth, int fontSize)
             text += mainLength;
             strippedPtr += mainLength;
 
-            const char* furiganaClose = strstr(text, data_020f0023);
+            const char* furiganaClose = strstr(text, "]");
             if (furiganaClose == NULL)
                 break;
             text += (furiganaClose + 1 - text);
@@ -526,7 +550,7 @@ int GetTextCenteringOffset(const char* text, int availableWidth, int fontSize)
         return (availableWidth - (fontSize * strlen(text) / 2)) >> 1;
 }
 
-int LubyScript_StoreValues(Script::Parameter* params, int)
+static int LubyScript_StoreValues(Script::Parameter* params, int)
 {
     unsigned int* storageTable = s_opcodeFuriganaSpacingTable;
     for (int i = 0; i < 10; i++)
@@ -535,7 +559,7 @@ int LubyScript_StoreValues(Script::Parameter* params, int)
     return 1;
 }
 
-int LubyScript_Nop(Script::Parameter*, int)
+static int LubyScript_Nop(Script::Parameter*, int)
 {
     return 1;
 }
@@ -618,13 +642,13 @@ void InitializeTextSystem(SafeAllocator* alloc)
     BackgroundLoader::AddLockGlobal();
 
     unsigned int furiganaScriptSize = 0;
-    void* furiganaScriptFile = LoadFileIntoMemory(data_020f0025, g_fileScratchSpace, &furiganaScriptSize);
+    void* furiganaScriptFile = LoadFileIntoMemory("/data/bin/luby.bin", g_fileScratchSpace, &furiganaScriptSize);
     RunFuriganaScript(s_furiganaSpacingTable, furiganaScriptFile, furiganaScriptSize);
 
     s_managerInstance->jpFuriganaSpacingTable_48_ = s_furiganaSpacingTable;
 
     unsigned int winDataSize = 0;
-    void* winData = LoadFileIntoMemory(data_020f0038, g_fileScratchSpace, &winDataSize);
+    void* winData = LoadFileIntoMemory("/data/ani/windata2.bncg", g_fileScratchSpace, &winDataSize);
     BGLayer::CharacterData charData;
     charData.Reset();
     if (winData != NULL)
@@ -647,7 +671,8 @@ void InitializeTextSystem(SafeAllocator* alloc)
     unsigned int bufferCapacity = 0x30000;
     ScopedGPCReader reader;
 
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, data_020f0050,
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, 
+            "/data/pack_lv5/font_lv5.gp2",
             fontLv5Storage, &fontInnerFileSize, bufferCapacity, false, NULL))
     {
         fontLv5Storage += fontInnerFileSize;
@@ -655,25 +680,25 @@ void InitializeTextSystem(SafeAllocator* alloc)
         totalStorageStart = fontLv5Storage;
         
         DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, 
-            fontLv5Storage, &fontInnerFileSize, bufferCapacity, data_020f006c);
+            fontLv5Storage, &fontInnerFileSize, bufferCapacity, "f6.mes");
         f6AlignedLength = (fontInnerFileSize + 3) & ~3;
         fontLv5Storage += f6AlignedLength;
         bufferCapacity -= f6AlignedLength;
 
         DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine,
-            fontLv5Storage, &fontInnerFileSize, bufferCapacity, data_020f0073);
+            fontLv5Storage, &fontInnerFileSize, bufferCapacity, "f8.mes");
         f8AlignedLength = (fontInnerFileSize + 3) & ~3;
         fontLv5Storage += f8AlignedLength;
         bufferCapacity -= f8AlignedLength;
 
         DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine,
-            fontLv5Storage, &fontInnerFileSize, bufferCapacity, data_020f007a);
+            fontLv5Storage, &fontInnerFileSize, bufferCapacity, "f10.mes");
         f10AlignedLength = (fontInnerFileSize + 3) & ~3;
         fontLv5Storage += f10AlignedLength;
         bufferCapacity -= f10AlignedLength;
 
         DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine,
-            fontLv5Storage, &fontInnerFileSize, bufferCapacity, data_020f0082);
+            fontLv5Storage, &fontInnerFileSize, bufferCapacity, "f12.mes");
         f12AlignedLength = (fontInnerFileSize + 3) & ~3;
         fontLv5Storage += f12AlignedLength;
         bufferCapacity -= f12AlignedLength;
@@ -736,13 +761,6 @@ void* GetFontStagingSpace()
     return s_stagingSpace;
 }
 
-struct AsciiConversionRule
-{
-    char ascii;
-    const char* sjis;
-} extern const data_020e848c[];
-
-
 #define WRITE_SJIS_FROM_RANGE(to, sjisBase, asciiBase, asciiChar) do { \
         const unsigned char* data = (const unsigned char*)sjisBase; \
         int diff = asciiChar - asciiBase; \
@@ -764,19 +782,19 @@ void ConvertAsciiToShiftJIS(unsigned char* output, const char* input)
     int ch = input[0];
     if (ch >= 'A' && ch <= 'Z')
     {
-        WRITE_SJIS_FROM_RANGE(output, data_020f008a, 'A', ch);
+        WRITE_SJIS_FROM_RANGE(output, JPSTRING_UPPER_A, 'A', ch);
         return;
     }
 
     if (ch >= 'a' && ch <= 'z')
     {
-        WRITE_SJIS_FROM_RANGE(output, data_020f008d, 'a', ch);
+        WRITE_SJIS_FROM_RANGE(output, JPSTRING_LOWER_A, 'a', ch);
         return;
     }
 
     if (ch >= '0' && ch <= '9')
     {
-        WRITE_SJIS_FROM_RANGE(output, data_020f0090, '0', ch);
+        WRITE_SJIS_FROM_RANGE(output, JPSTRING_DIGIT_0, '0', ch);
         return;
     }
 
@@ -1181,10 +1199,11 @@ void TextManager::InitializeRenderGlyphs()
     }
     if (textureArena_1e28_ != NULL)
     {
+        static const char* data_020efdf4 = "ÇOÇPÇQÇRÇSÇTÇUÇVÇWÇXÇfÇÕÇ¢Ç¶";
         effects_195b_ = 0;
         // this doesn't match atm, but will match if we declare persistentGlyphSjisString
         // as a static const char* at **function scope** then make glyphSjis copy it
-        const char* glyphSjis = data_020efd90.persistentGlyphSjisString;
+        const char* glyphSjis = data_020efdf4;
         for (int i = 0; i < 14; i++, glyphSjis += 2)
         {
             int jpnGlyphIndex = GetJPNFontGlyphIndex(12, glyphSjis);    
@@ -1208,7 +1227,7 @@ void TextManager::LoadCursorGraphics()
             GrottoStruct* grotto = GameState::GetInstance()->GetGrottoStruct();
             if (grotto == NULL || grotto->unknown_0 == 0 || grotto->unknown_2 != 0)
             {
-                cursorObjectsLoadHandle_2d0_ = loader->QueueLoadFile(data_020f0093, NULL);
+                cursorObjectsLoadHandle_2d0_ = loader->QueueLoadFile("data/ani/obj_tm.pac", NULL);
                 cursorObjectLoadStatus_2e7_++;
             }
         }
@@ -1882,7 +1901,7 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
             if (tagEnd == NULL)
                 break;
             afterTagEnd = tagEnd + 1;
-            if (CaseInsensitiveDoesStringBeginWith(tagInner, data_020f00a7))
+            if (CaseInsensitiveDoesStringBeginWith(tagInner, "TIME="))
             {
                 int timeArg = func_020059b0(tagInner + 5);
                 if (timeArg < 0)
@@ -1891,19 +1910,19 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
                 waitTimeQueueIndex_19ad_++;
                 WriteControlWord(&out, ControlWord_Time);
             }
-            else if (DoesStringBeginWith(tagInner, data_020f00ad))
+            else if (DoesStringBeginWith(tagInner, "X="))
             {
                 short xArg = func_020059b0(tagInner + 2);
                 WriteControlWord(&out, ControlWord_X);
                 WriteControlWord(&out, (unsigned short)xArg);
             }
-            else if (DoesStringBeginWith(tagInner, data_020f00b0))
+            else if (DoesStringBeginWith(tagInner, "Y="))
             {
                 short yArg = func_020059b0(tagInner + 2);
                 WriteControlWord(&out, ControlWord_Y);
                 WriteControlWord(&out, (unsigned short)yArg);
             }
-            else if (DoesStringBeginWith(tagInner, data_020f00b3))
+            else if (DoesStringBeginWith(tagInner, "XY="))
             {
                 const char* secondParam = strchr(tagInner + 3, ',');
                 if (secondParam != NULL)
@@ -1915,19 +1934,19 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
                     WriteControlWord(&out, (unsigned short)yArg);
                 }
             }
-            else if (DoesStringBeginWith(tagInner, data_020f00b7))
+            else if (DoesStringBeginWith(tagInner, "W="))
             {
                 short wArg = func_020059b0(tagInner + 2);
                 WriteControlWord(&out, ControlWord_W);
                 WriteControlWord(&out, (unsigned short)wArg);
             }
-            else if (DoesStringBeginWith(tagInner, data_020f00ba))
+            else if (DoesStringBeginWith(tagInner, "H="))
             {
                 short hArg = func_020059b0(tagInner + 2);
                 WriteControlWord(&out, ControlWord_H);
                 WriteControlWord(&out, (unsigned short)hArg);
             }
-            else if (DoesStringBeginWith(tagInner, data_020f00bd))
+            else if (DoesStringBeginWith(tagInner, "WH="))
             {
                 const char* secondParam = strchr(tagInner + 3, ',');
                 if (secondParam != NULL)
@@ -1945,7 +1964,7 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
             int letterIndex = ch0 - 'A';
             char* bs = out;
             out++;
-            char* jpBase = data_020efd90.jpStringLatinUpperCaseBase;
+            const char* jpBase = data_020efdec;
             afterTagEnd = in + 1;
             *bs = *jpBase++;
             *out++ = *jpBase++ + letterIndex;
@@ -1955,7 +1974,7 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
             int letterIndex = ch0 - 'a';
             char* bs = out;
             out++;
-            char* jpBase = data_020efd90.jpStringLatinLowerCaseBase;
+            const char* jpBase = data_020efdf0;
             afterTagEnd = in + 1;
             *bs = *jpBase++;
             *out++ = *jpBase++ + letterIndex;
@@ -1965,19 +1984,19 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
             int numberIndex = ch0 - '0';
             char* bsCopyOfOut = out;
             out++;
-            char* jpBase = data_020efd90.jpStringNumberBase;
+            const char* jpBase = data_020efde8;
             afterTagEnd = in + 1;
             *bsCopyOfOut = jpBase[0];
             *out++ = jpBase[1] + numberIndex;
         }
         else
         {
-            char* asciiChars = data_020efd90.asciiSpecialCharacters;
+            const char* asciiChars = data_020efdf8;
             char* asciiSearch = strchr(asciiChars, ch0);
             if (asciiSearch != NULL)
             {
                 int index = asciiSearch - asciiChars;
-                char* replacement = data_020efd90.jpStringSpecialCharReplacements + 2 * index;
+                const char* replacement = data_020efdfc + 2 * index;
                 *out++ = *replacement++;
                 *out++ = *replacement++;
                 afterTagEnd = in + 1;
@@ -2004,7 +2023,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
     bool moreToGo = true;
     while (moreToGo)
     {
-        if (CaseInsensitiveDoesStringBeginWith(in, data_020f00c1))
+        if (CaseInsensitiveDoesStringBeginWith(in, "<RECT="))
         {
             bool prematureEnd = false;
             int readOffset = 6;
@@ -2082,17 +2101,17 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
             ConfigureMainTextBox(rectX, rectY, rectW, rectH);
             in += tagLength + 1;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00c8))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<WIN>"))
         {
             showWindow_19b1_ = false;
             in += 5;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00ce))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<CEN>"))
         {
             cenTag_19b8_ = true;
             in += 5;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00d4))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<GYOU="))
         {
             int readOffset = 6;
             int tagLength = 6;
@@ -2108,7 +2127,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
             gyouParameter_9a4_ = gyouArg;
             in += tagLength + 1;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00db))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<MOJI="))
         {
             int readOffset = 6;
             int tagLength = 6;
@@ -2138,7 +2157,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
             mojiArg2_1864_ = mojiArg2;
             in += tagLength + 1;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00e2))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<COLOR="))
         {
             int readOffset = 7;
             int tagLength = 7;
@@ -2213,7 +2232,7 @@ const char* TextManager::HandleImmediateBoxTags(const char* in)
             color_187c_ = (red >> 3) | ((green >> 3) << 5) | ((blue >> 3) << 10);
             in += tagLength + 1;
         }
-        else if (CaseInsensitiveDoesStringBeginWith(in, data_020f00ea))
+        else if (CaseInsensitiveDoesStringBeginWith(in, "<SKIP="))
         {
             skipTag_19bb_ = false;
             in += 6;

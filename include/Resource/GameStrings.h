@@ -109,4 +109,13 @@ const char* GetArticleTemplate(short id);
 #define JPCHAR_LV '\xea\x40'
 #define JPSTRING_LV "\xea\x40"
 
+#define JPCHAR_UPPER_A '\x82\x60'
+#define JPSTRING_UPPER_A "\x82\x60"
+
+#define JPCHAR_LOWER_A '\x82\x81'
+#define JPSTRING_LOWER_A "\x82\x81"
+
+#define JPCHAR_DIGIT_0 '\x82\x4f'
+#define JPSTRING_DIGIT_0 "\x82\x4f"
+
 #endif
