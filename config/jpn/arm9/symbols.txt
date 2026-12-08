@@ -1613,8 +1613,8 @@ _ZN14StringBuilders15AddCenteredTextEPcPKcii kind:function(arm,size=0x64) addr:0
 _Z18GetFuriganaSpacingt kind:function(arm,size=0x2c) addr:0x02042738
 _Z18GetFuriganaSpacingPKc kind:function(arm,size=0x34) addr:0x02042764
 _Z22GetTextCenteringOffsetPKcii kind:function(arm,size=0x12c) addr:0x02042798
-_Z22LubyScript_StoreValuesPN6Script9ParameterEi kind:function(arm,size=0x40) addr:0x020428c4
-_Z14LubyScript_NopPN6Script9ParameterEi kind:function(arm,size=0x8) addr:0x02042904
+_Z22LubyScript_StoreValuesPN6Script9ParameterEi kind:function(arm,size=0x40) addr:0x020428c4 local
+_Z14LubyScript_NopPN6Script9ParameterEi kind:function(arm,size=0x8) addr:0x02042904 local
 _Z27GetFuriganaSpacingFromTablePKjh kind:function(arm,size=0x34) addr:0x0204290c
 _ZN11TextManager11GetInstanceEv kind:function(arm,size=0x10) addr:0x02042940
 _Z14GetWindataTilei kind:function(arm,size=0x14) addr:0x02042950
@@ -6130,17 +6130,17 @@ data_020e8334 kind:data(any) addr:0x020e8334
 data_020e8344 kind:data(any) addr:0x020e8344
 data_020e8368 kind:data(any) addr:0x020e8368
 data_020e837c kind:data(any) addr:0x020e837c
-data_020e83e4 kind:data(any) addr:0x020e83e4
-data_020e83e9 kind:data(any) addr:0x020e83e9
-data_020e83f2 kind:data(any) addr:0x020e83f2
-data_020e83fc kind:data(any) addr:0x020e83fc
-data_020e8406 kind:data(any) addr:0x020e8406
-data_020e8418 kind:data(any) addr:0x020e8418
-data_020e842a kind:data(any) addr:0x020e842a
-data_020e843e kind:data(byte[0x14]) addr:0x020e843e
-data_020e8453 kind:data(byte[0x18]) addr:0x020e8453
-data_020e846c kind:data(any) addr:0x020e846c
-data_020e848c kind:data(any) addr:0x020e848c
+data_020e83e4$4383 kind:data(any) addr:0x020e83e4 local
+data_020e83e9$4384 kind:data(any) addr:0x020e83e9 local
+data_020e83f2$4386 kind:data(any) addr:0x020e83f2 local
+data_020e83fc$4381 kind:data(any) addr:0x020e83fc local
+data_020e8406$4385 kind:data(any) addr:0x020e8406 local
+data_020e8418$4382 kind:data(any) addr:0x020e8418 local
+data_020e842a$3915 kind:data(any) addr:0x020e842a local
+data_020e843e$4362 kind:data(byte[0x15]) addr:0x020e843e local
+data_020e8453$3354 kind:data(byte[0x18]) addr:0x020e8453 local
+data_020e846c$3176 kind:data(any) addr:0x020e846c local
+data_020e848c$2852 kind:data(any) addr:0x020e848c local
 data_020e8514 kind:data(any) addr:0x020e8514
 data_020e8520 kind:data(any) addr:0x020e8520
 data_020e852c kind:data(any) addr:0x020e852c
@@ -6694,45 +6694,45 @@ data_020efd68 kind:data(any) addr:0x020efd68
 data_020efd74 kind:data(any) addr:0x020efd74
 data_020efd84 kind:data(any) addr:0x020efd84
 data_020efd89 kind:data(any) addr:0x020efd89
-data_020efd90 kind:data(any) addr:0x020efd90
-data_020efd91 kind:data(any) addr:0x020efd91
-data_020efd94 kind:data(any) addr:0x020efd94
-data_020efd97 kind:data(any) addr:0x020efd97
-data_020efd9a kind:data(any) addr:0x020efd9a
-data_020efd9d kind:data(any) addr:0x020efd9d
-data_020efda0 kind:data(any) addr:0x020efda0
-data_020efda3 kind:data(any) addr:0x020efda3
-data_020efda6 kind:data(any) addr:0x020efda6
-data_020efda9 kind:data(any) addr:0x020efda9
-data_020efdac kind:data(any) addr:0x020efdac
-data_020efdaf kind:data(any) addr:0x020efdaf
-data_020efdb2 kind:data(any) addr:0x020efdb2
-data_020efdb5 kind:data(any) addr:0x020efdb5
-data_020efdb8 kind:data(any) addr:0x020efdb8
-data_020efdbb kind:data(any) addr:0x020efdbb
-data_020efdbe kind:data(any) addr:0x020efdbe
-data_020efdc1 kind:data(any) addr:0x020efdc1
-data_020efdc4 kind:data(any) addr:0x020efdc4
-data_020efdc7 kind:data(any) addr:0x020efdc7
-data_020efdca kind:data(any) addr:0x020efdca
-data_020efdcd kind:data(any) addr:0x020efdcd
-data_020efdd0 kind:data(any) addr:0x020efdd0
-data_020efdd3 kind:data(any) addr:0x020efdd3
-data_020efdd6 kind:data(any) addr:0x020efdd6
-data_020efdd9 kind:data(any) addr:0x020efdd9
-data_020efddc kind:data(any) addr:0x020efddc
-data_020efddf kind:data(any) addr:0x020efddf
-data_020efde2 kind:data(any) addr:0x020efde2
+@3757 kind:data(any) addr:0x020efd90 local
+@2837 kind:data(any) addr:0x020efd91 local
+@3751 kind:data(any) addr:0x020efd94 local
+@2840 kind:data(any) addr:0x020efd97 local
+@3752 kind:data(any) addr:0x020efd9a local
+@4849 kind:data(any) addr:0x020efd9d local
+@2834 kind:data(any) addr:0x020efda0 local
+@2846 kind:data(any) addr:0x020efda3 local
+@3753 kind:data(any) addr:0x020efda6 local
+@2841 kind:data(any) addr:0x020efda9 local
+@2833 kind:data(any) addr:0x020efdac local
+@2838 kind:data(any) addr:0x020efdaf local
+@3755 kind:data(any) addr:0x020efdb2 local
+@2831 kind:data(any) addr:0x020efdb5 local
+@2830 kind:data(any) addr:0x020efdb8 local
+@2835 kind:data(any) addr:0x020efdbb local
+@2842 kind:data(any) addr:0x020efdbe local
+@2845 kind:data(any) addr:0x020efdc1 local
+@3750 kind:data(any) addr:0x020efdc4 local
+@2832 kind:data(any) addr:0x020efdc7 local
+@2844 kind:data(any) addr:0x020efdca local
+@2843 kind:data(any) addr:0x020efdcd local
+@3765 kind:data(any) addr:0x020efdd0 local
+@3749 kind:data(any) addr:0x020efdd3 local
+@2839 kind:data(any) addr:0x020efdd6 local
+@3756 kind:data(any) addr:0x020efdd9 local
+@3748 kind:data(any) addr:0x020efddc local
+@3754 kind:data(any) addr:0x020efddf local
+@2836 kind:data(any) addr:0x020efde2 local
 data_020efde8 kind:data(any) addr:0x020efde8
 data_020efdec kind:data(any) addr:0x020efdec
-data_020efdf0 kind:data(any) addr:0x020efdf0
-data_020efdf4 kind:data(any) addr:0x020efdf4
+data_020efdf0$3764 kind:data(any) addr:0x020efdf0 local
+data_020efdf4$3174 kind:data(any) addr:0x020efdf4 local
 data_020efdf8 kind:data(any) addr:0x020efdf8
 data_020efdfc kind:data(any) addr:0x020efdfc
-data_020efe00 kind:data(any) addr:0x020efe00
-data_020efe0b kind:data(any) addr:0x020efe0b
-data_020efe20 kind:data(any) addr:0x020efe20
-data_020efe38 kind:data(byte[0x1d]) addr:0x020efe38
+@4373 kind:data(any) addr:0x020efe00 local
+@4848 kind:data(any) addr:0x020efe0b local
+data_020efe20$2695 kind:data(any) addr:0x020efe20 local
+@3175 kind:data(byte[0x1d]) addr:0x020efe38 local
 data_020efe58 kind:data(any) addr:0x020efe58
 @stringBase0 kind:data(byte[0x271]) addr:0x020efe80 local
 data_020f00f4 kind:data(any) addr:0x020f00f4
@@ -7383,22 +7383,22 @@ data_02107534 kind:bss addr:0x02107534
 data_0210771c kind:bss addr:0x0210771c
 data_02107728 kind:bss addr:0x02107728
 _ZN11RenderGlyph13s_paletteBaseE kind:bss addr:0x0210773c
-s_opcodeFuriganaSpacingTable kind:bss addr:0x02107740 local
-s_windowBorderTiles kind:bss addr:0x02107744 local
-s_secondaryScratchBuffer kind:bss addr:0x02107748 local
-s_unknownSoundObject kind:bss addr:0x0210774c local
-s_glyphIndexAllocationBuffer kind:bss addr:0x02107750 local
-s_monospaceFont6 kind:bss addr:0x02107754 local
-s_fullMessageBuffer kind:bss addr:0x02107758 local
-s_unknownExtraBuffer kind:bss addr:0x0210775c local
-s_monospaceFont8 kind:bss addr:0x02107760 local
-s_monospaceFont10 kind:bss addr:0x02107764 local
-s_monospaceFont12 kind:bss addr:0x02107768 local
-s_furiganaSpacingTable kind:bss addr:0x0210776c local
-s_stagingSpace kind:bss addr:0x02107770 local
-s_currentPageMessageBuffer kind:bss addr:0x02107774 local
-s_managerInstance kind:bss addr:0x02107778 local
-s_primaryScratchBuffer kind:bss addr:0x0210777c local
+s_opcodeFuriganaSpacingTable kind:bss addr:0x02107740
+s_windowBorderTiles kind:bss addr:0x02107744
+s_secondaryScratchBuffer kind:bss addr:0x02107748
+s_unknownSoundObject kind:bss addr:0x0210774c
+s_glyphIndexAllocationBuffer kind:bss addr:0x02107750
+s_monospaceFont6 kind:bss addr:0x02107754
+s_fullMessageBuffer$2740 kind:bss addr:0x02107758 local
+s_unknownExtraBuffer kind:bss addr:0x0210775c
+s_monospaceFont8 kind:bss addr:0x02107760
+s_monospaceFont10 kind:bss addr:0x02107764
+s_monospaceFont12 kind:bss addr:0x02107768
+s_furiganaSpacingTable kind:bss addr:0x0210776c
+s_stagingSpace kind:bss addr:0x02107770
+s_currentPageMessageBuffer$2739 kind:bss addr:0x02107774 local
+s_managerInstance kind:bss addr:0x02107778
+s_primaryScratchBuffer$2741 kind:bss addr:0x0210777c local
 data_02107780 kind:bss addr:0x02107780 local
 data_02107794 kind:bss addr:0x02107794
 data_021077b4 kind:bss addr:0x021077b4

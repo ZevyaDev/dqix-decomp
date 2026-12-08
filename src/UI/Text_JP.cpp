@@ -40,115 +40,28 @@ struct AsciiConversionRule
 {
     char ascii;
     const char* sjis;
-} static const data_020e848c[] =
-{
-    { '+', "Å{" },
-    { '-', "Å|" },
-    { '*', "Åñ" },
-    { '/', "Å^" },
-    { '=', "ÅÅ" },
-    { '[', "Åm" },
-    { ']', "Ån" },
-    { '(', "Åi" },
-    { ')', "Åj" },
-    { '_', "ÅQ" },
-    { ',', "ÅA" },
-    { '.', "ÅD" },
-    { '!', "ÅI" },
-    { '<', "ÅÉ" },
-    { '>', "ÅÑ" },
-    { ':', "ÅF" },
-    {0}
 };
 
-static char* s_primaryScratchBuffer; // +3c
-static TextManager* s_managerInstance; // +38
-static unsigned short* s_currentPageMessageBuffer; // +34
-static StagingSpace* s_stagingSpace; // +30
-static unsigned int* s_furiganaSpacingTable; // +2c
-static MonospaceFont* s_monospaceFont12; // +28
-static MonospaceFont* s_monospaceFont10; // +24
-static MonospaceFont* s_monospaceFont8; // +20
-static void* s_unknownExtraBuffer; // +1c
-static unsigned short* s_fullMessageBuffer; // +18
-static MonospaceFont* s_monospaceFont6; // +14
-static unsigned short* s_glyphIndexAllocationBuffer; // +10
-static void* s_unknownSoundObject; // +c (note this does seem to be a pointer)
-static char* s_secondaryScratchBuffer; // +8
-static unsigned char* s_windowBorderTiles; // +4
-static unsigned int* s_opcodeFuriganaSpacingTable; // +0
+extern unsigned int* s_opcodeFuriganaSpacingTable;
+extern void* s_unknownExtraBuffer;
+extern MonospaceFont* s_monospaceFont10;
+extern MonospaceFont* s_monospaceFont12;
+extern unsigned int* s_furiganaSpacingTable;
+extern const char* data_020efdf8;
+extern StagingSpace* s_stagingSpace;
+extern char* s_secondaryScratchBuffer;
+extern MonospaceFont* s_monospaceFont6;
+extern const char* data_020efdfc;
+extern const char* data_020efdec;
+extern void* s_unknownSoundObject;
+extern TextManager* s_managerInstance;
+extern unsigned char* s_windowBorderTiles;
+extern MonospaceFont* s_monospaceFont8;
+extern unsigned short* s_glyphIndexAllocationBuffer;
 
 static SafeAllocator data_02107780;
 
 extern char data_01ff9760[];
-
-static const unsigned char data_020e8453[3][8] =
-{
-    { 0x23, 0x25, 0x28, 0x2a, 0x24, 0x29, 0x26, 0x27 },
-    { 0x23, 0x25, 0x2e, 0x2f, 0x24, 0x1e, 0x26, 0x27 },
-    { 0x2b, 0x2d, 0x30, 0x31, 0x2c, 0x1e, 0x26, 0x27 }
-};
-extern const unsigned short data_020e846c[] =
-{
-    0x0000, 0x18c6, 0x18c6, 0x7fff,
-    0x0f0a, 0x0f0a, 0x56b5, 0x6b5a,
-    0x7fff, 0x7fff, 0x7fff, 0x7fff,
-    0x7fff, 0x14a5, 0x0000, 0x7fff
-};
-
-extern const unsigned char data_020e83e4[] =
-{
-    1, 1, 1, 1, 15
-};
-extern const unsigned char data_020e83e9[] =
-{
-    1, 1, 1, 1, 1, 1, 1, 1, 15
-};
-static const short data_020e83f2[] =
-{
-    0, 1, 1, 2, 1
-};
-static const short data_020e83fc[] =
-{
-    1, 0, 2, 1, 1
-};
-static const short data_020e8406[] =
-{
-    -1, -1, 1, 1, -1, 0, 0, 1, 0
-};
-static const short data_020e8418[] =
-{
-    -1, 1, -1, 1, 0, -1, 1, 0, 0
-};
-static const unsigned short data_020e842a[] =
-{
-    0x7fff, 0x1ff, 0x1f, 0x3ff, 0x3e0, 0x7c00, 0x7c1f, 0x7fe0, 0x3def, 0x000
-};
-static const short data_020e843e[] =
-{
-    0x40ea, 0x41ea, 0x42ea, 0x43ea, 0x44ea,
-    0x45ea, 0x46ea, 0x47ea, 0x48ea, 0x49ea
-};
-
-static Script::OpcodeLookupEntry data_020efe20[] =
-{
-    { 0x64, LubyScript_Nop },
-    { 0x65, LubyScript_StoreValues },
-    { 0 }
-};
-
-// white, brown, red, yellow, green, blue, purple, light blue, gray
-const char* data_020efe58[10] =
-{
-    "îí", "íÉ", "ê‘", "â©", "óŒ", "ê¬", "éá", "êÖ", "äD", ""
-};
-
-const char* data_020efde8 = "ÇO";
-const char* data_020efdec = "Ç`";
-const char* data_020efdf0 = "ÇÅ";
-// 020efdf4 declared at function scope
-const char* data_020efdf8 = "-!?{}()~,.";
-const char* data_020efdfc = "Å|ÅIÅHÅuÅvÅiÅjÅ`ÅAÅD";
 
 extern char data_021086a4[];
 
@@ -582,8 +495,14 @@ const unsigned char* GetWindataTile(int id)
     return s_windowBorderTiles + (id * 32);
 }
 
-inline void RunFuriganaScript(unsigned int* table, void* file, unsigned int fileSize)
+static inline void RunFuriganaScript(unsigned int* table, void* file, unsigned int fileSize)
 {
+    static Script::OpcodeLookupEntry data_020efe20[] =
+    {
+        { 0x64, LubyScript_Nop },
+        { 0x65, LubyScript_StoreValues },
+        { 0 }
+    };
     void* fileCopy = file;
     s_opcodeFuriganaSpacingTable = table;
     Script furiganaScript;
@@ -627,6 +546,9 @@ static inline void FixJPNFontPointers(void* fileData)
 
 void InitializeTextSystem(SafeAllocator* alloc)
 {
+    static unsigned short* s_currentPageMessageBuffer;
+    static unsigned short* s_fullMessageBuffer;
+    static char* s_primaryScratchBuffer;
     void* allocatorBuffer = alloc->Allocate(0x400);
     data_02107780.CreateTypeA(allocatorBuffer, 0x400);
     s_managerInstance = (TextManager*)alloc->Allocate(sizeof(TextManager));
@@ -768,8 +690,35 @@ void* GetFontStagingSpace()
         to[1] = data[1] + diff; \
     } while (false)
 
+const char* data_020efde8 = "ÇO";
+unsigned int* s_opcodeFuriganaSpacingTable;
+static const char* const s_asciiConversionStrings[] =
+{
+    "ÅD", "Å|", "Åi", "ÅÑ", "ÅF", "Åñ", "Åm", "ÅÅ", "Ån", "Å^", "ÅÉ", "Åj", "ÅI", "ÅQ", "Å{", "ÅA"
+};
+
 void ConvertAsciiToShiftJIS(unsigned char* output, const char* input)
 {
+    static const AsciiConversionRule data_020e848c[] =
+    {
+        { '+', "Å{" },
+        { '-', "Å|" },
+        { '*', "Åñ" },
+        { '/', "Å^" },
+        { '=', "ÅÅ" },
+        { '[', "Åm" },
+        { ']', "Ån" },
+        { '(', "Åi" },
+        { ')', "Åj" },
+        { '_', "ÅQ" },
+        { ',', "ÅA" },
+        { '.', "ÅD" },
+        { '!', "ÅI" },
+        { '<', "ÅÉ" },
+        { '>', "ÅÑ" },
+        { ':', "ÅF" },
+        {0}
+    };
     if (output == NULL)
         return;
     if (input == NULL)
@@ -1189,6 +1138,14 @@ void TextManager::Close()
 
 void TextManager::InitializeRenderGlyphs()
 {
+    static const char* data_020efdf4 = "ÇOÇPÇQÇRÇSÇTÇUÇVÇWÇXÇfÇÕÇ¢Ç¶";
+    static const unsigned short data_020e846c[] =
+    {
+        0x0000, 0x18c6, 0x18c6, 0x7fff,
+        0x0f0a, 0x0f0a, 0x56b5, 0x6b5a,
+        0x7fff, 0x7fff, 0x7fff, 0x7fff,
+        0x7fff, 0x14a5, 0x0000, 0x7fff
+    };
     if (textureArena_1e28_ != NULL)
         RenderGlyph::s_paletteBase = textureArena_1e28_->GetPaletteVRAMOffset();
     StageMemoryToVRAM(VRAMSubregion_TexturePalette, data_020e846c, RenderGlyph::s_paletteBase, 0x20, true, true);
@@ -1199,7 +1156,6 @@ void TextManager::InitializeRenderGlyphs()
     }
     if (textureArena_1e28_ != NULL)
     {
-        static const char* data_020efdf4 = "ÇOÇPÇQÇRÇSÇTÇUÇVÇWÇXÇfÇÕÇ¢Ç¶";
         effects_195b_ = 0;
         // this doesn't match atm, but will match if we declare persistentGlyphSjisString
         // as a static const char* at **function scope** then make glyphSjis copy it
@@ -1350,6 +1306,12 @@ void DrawTextBoxBorder2D(BGTextUIControl* renderer, const TextBoxBounds* bounds)
 
 void DrawTextBoxBackground(unsigned short* tileBuffer, const TextBoxBounds* bounds, int boxStyle)
 {
+    static const unsigned char data_020e8453[3][8] =
+    {
+        { 0x23, 0x25, 0x28, 0x2a, 0x24, 0x29, 0x26, 0x27 },
+        { 0x23, 0x25, 0x2e, 0x2f, 0x24, 0x1e, 0x26, 0x27 },
+        { 0x2b, 0x2d, 0x30, 0x31, 0x2c, 0x1e, 0x26, 0x27 }
+    };
     if (tileBuffer == NULL || bounds == NULL)
         return;
 
@@ -1856,8 +1818,23 @@ static inline void WriteControlWord(char** ppText, int control)
     *((*ppText)++) = control >> 8;
 }
 
+void* s_unknownExtraBuffer;
+MonospaceFont* s_monospaceFont10;
+MonospaceFont* s_monospaceFont12;
+unsigned int* s_furiganaSpacingTable;
+static const char* const s_colorNameStrings[] =
+{
+    "ê¬", "äD", "êÖ", "îí", "íÉ", "ê‘", "óŒ", "â©", "éá"
+};
+// white, brown, red, yellow, green, blue, purple, light blue, gray
+const char* data_020efe58[10] =
+{
+    "îí", "íÉ", "ê‘", "â©", "óŒ", "ê¬", "éá", "êÖ", "äD", ""
+};
+
 void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *out)
 {
+    static const char* data_020efdf0 = "ÇÅ";
     if (in == NULL || out == NULL)
         return;
 
@@ -2020,6 +1997,10 @@ void TextManager::ConvertFormatTagsAndSpecialCharacters(const char *in, char *ou
 
 const char* TextManager::HandleImmediateBoxTags(const char* in)
 {
+    static const unsigned short data_020e842a[] =
+    {
+        0x7fff, 0x1ff, 0x1f, 0x3ff, 0x3e0, 0x7c00, 0x7c1f, 0x7fe0, 0x3def, 0x000
+    };
     bool moreToGo = true;
     while (moreToGo)
     {
@@ -2627,16 +2608,44 @@ void Blit1BitBitmapTo4BitPixelBuffer(short x, short y, unsigned char color,
 
 static inline bool IsIconCharacter(const char* text)
 {
+    static const char data_020e843e[] = "\xEA\x40\xEA\x41\xEA\x42\xEA\x43\xEA\x44\xEA\x45\xEA\x46\xEA\x47\xEA\x48\xEA\x49";
     for (unsigned char i = 0; i < 10; i++)
     {
-        if (memcmp(&data_020e843e[i], text, 2) == 0)
+        if (memcmp(&data_020e843e[i * 2], text, 2) == 0)
             return true;
     }
     return false;
 }
 
+const char* data_020efdf8 = "-!?{}()~,.";
+StagingSpace* s_stagingSpace;
+
 int TextManager::LoadNewGlyph(const char* text, int jpnGlyphIndex, unsigned char fontSize)
 {
+    static const short data_020e83fc[] =
+    {
+        1, 0, 2, 1, 1
+    };
+    static const short data_020e8418[] =
+    {
+        -1, 1, -1, 1, 0, -1, 1, 0, 0
+    };
+    static const unsigned char data_020e83e4[] =
+    {
+        1, 1, 1, 1, 15
+    };
+    static const unsigned char data_020e83e9[] =
+    {
+        1, 1, 1, 1, 1, 1, 1, 1, 15
+    };
+    static const short data_020e8406[] =
+    {
+        -1, -1, 1, 1, -1, 0, 0, 1, 0
+    };
+    static const short data_020e83f2[] =
+    {
+        0, 1, 1, 2, 1
+    };
     MonospaceFont* jpnFont = GetJPNFont(fontSize);
     if (jpnFont == NULL)
         return 0;
@@ -3173,5 +3182,15 @@ void TextManager::SetObjUI(OBJTextUI* ui)
 {
     objUI_38_ = ui;
 }
+
+char* s_secondaryScratchBuffer;
+MonospaceFont* s_monospaceFont6;
+const char* data_020efdfc = "Å|ÅIÅHÅuÅvÅiÅjÅ`ÅAÅD";
+const char* data_020efdec = "Ç`";
+void* s_unknownSoundObject;
+TextManager* s_managerInstance;
+unsigned char* s_windowBorderTiles;
+MonospaceFont* s_monospaceFont8;
+unsigned short* s_glyphIndexAllocationBuffer;
 
 #endif
