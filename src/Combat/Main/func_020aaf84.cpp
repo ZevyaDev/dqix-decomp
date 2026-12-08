@@ -107,7 +107,7 @@ extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
 extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
-extern "C" void func_02011544(Struct_02011544*);
+extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 extern "C" Struct_020aaf84_5* GetQuestManager_02094d6c();
 extern "C" void* func_020108d8(char*, int);
 extern "C" void func_020a9af8(unsigned char*);
@@ -170,7 +170,7 @@ extern "C" ARM int func_020aaf84(int* arg0, int arg1, int arg2, int arg3) {
         return var2;
     }
     if (!var2) {
-        func_02011544((Struct_02011544*)var0);
+        RequestErrorScreen_02011544((Struct_02011544*)var0);
         BackgroundLoader::RemoveLockGlobal();
         return 0;
     }
@@ -257,7 +257,7 @@ extern "C" ARM int func_020aaf84(int* arg0, int arg1, int arg2, int arg3) {
         return var15;
     }
     if (!var15) {
-        func_02011544((Struct_02011544*)var13);
+        RequestErrorScreen_02011544((Struct_02011544*)var13);
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var17, 0x2000000);
         BackgroundLoader::RemoveLockGlobal();
         return 0;

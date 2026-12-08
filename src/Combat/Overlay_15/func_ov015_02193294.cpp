@@ -8,11 +8,11 @@ struct GameResources;
 void InitializeBrightnessState(GameResources*);
 extern "C" unsigned int InitTextMenu_02029568(void* menu);
 
-// USA: func_ov015_02193294
-extern "C" ARM void func_ov015_02193294(void* arg0) {
-    char* var0 = (char*)arg0;
+// USA: InitCharaViewer_ov015_02193294
+extern "C" ARM void InitCharaViewer_ov015_02193294(void* scene) {
+    char* var0 = (char*)scene;
 
-    InitializeBrightnessState((GameResources*)arg0);
+    InitializeBrightnessState((GameResources*)scene);
 
     *(int*)(var0 + 0x2c) = 0;
     *(int*)(var0 + 0x30) = 0;
@@ -63,9 +63,9 @@ extern "C" ARM void func_ov015_02193294(void* arg0) {
     *(int*)(var0 + 0x344) = 0;
     *(unsigned char*)(var0 + 0x350) = 0;
 
-    for (int var1 = 0; var1 < 4; var1++) {
-        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xc4) + var1);
-        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xe4) + var1);
-        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0x104) + var1);
+    for (int i = 0; i < 4; i++) {
+        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xc4) + i);
+        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0xe4) + i);
+        func_ov015_021933ac((struct Struct_ov015_02193294*)(var0 + 0x104) + i);
     }
 }

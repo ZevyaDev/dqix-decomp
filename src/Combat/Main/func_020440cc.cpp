@@ -23,7 +23,7 @@ extern "C" void func_0206b224(MessageWindow_02021b84*);
 
 // USA: func_020440cc
 ARM int MessageWindow_02021b84::func_020440cc() {
-    if (!unknown_998_) return 1;
+    if (!isOpen_998_) return 1;
     if (!unknown_19c1_) {
         if (unknown_19c0_) return 0;
     }
@@ -48,7 +48,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
         }
     }
     if (!var1) return 0;
-    switch (unknown_9a0_) {
+    switch (messageState_9a0_) {
     case 0:
         if (unknown_19be_) return 0;
         if (func_020656d0() == 0xff02) {
@@ -66,10 +66,10 @@ ARM int MessageWindow_02021b84::func_020440cc() {
         ReleaseMessageTextGlyphs_0206b104(this);
 #if defined(jpn)
         func_0206cba0(this);
-        unknown_9a0_ = 5;
+        messageState_9a0_ = 5;
         if (!unknown_17ff_.unknown_0_5_) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 #else
-        unknown_9a0_ = 5;
+        messageState_9a0_ = 5;
         func_0206b224(this);
         if (!unknown_19d3_) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 #endif
@@ -118,7 +118,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
                 ++unknown_78_;
             }
             func_02045688();
-            unknown_9a0_ = 0;
+            messageState_9a0_ = 0;
             func_02043040(this);
             CloseMessageWindow_02043124(this);
             func_020430b0(this);
@@ -128,7 +128,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
 #else
             if (!unknown_19d3_) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 #endif
-            unknown_9a0_ = 5;
+            messageState_9a0_ = 5;
             ++unknown_78_;
             unknown_912_ = 0;
         }

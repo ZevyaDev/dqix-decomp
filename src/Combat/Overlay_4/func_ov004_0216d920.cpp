@@ -8,7 +8,7 @@ extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" void SetTitleState_02012010(void* gameState, int state);
 extern "C" unsigned char IsTitleIdleTimeoutEnabled_02012034(void* gameState);
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
-extern "C" void func_ov017_0218d258(void* arg0);
+extern "C" void RequestGameLoopExit_ov017_0218d258(void* gameResources);
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
 
 struct MusicManager_02109bf4_4;
@@ -20,7 +20,7 @@ extern "C" void ResetSoundEffects_0205e8ec(struct SoundEffectManager_0205e8ec* m
 struct SoundEffectManager_02108760_2;
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
 struct Struct_02011544;
-extern "C" void func_02011544(struct Struct_02011544* arg0);
+extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 
 extern int gMusicManager_02109bf4;
 extern int gSoundEffectManager_02108760;
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov004_0216d920() {
     ClearFlags00(var1, -1);
     ClearFlags04(var1, -1);
     ClearFlags08(var1, -1);
-    func_ov017_0218d258(var1);
+    RequestGameLoopExit_ov017_0218d258(var1);
     SetTitleState_02012010(var0, 5);
     if (data_ov004_02171034[Enum_ov004_0216d920_2] == 1 && data_ov004_02171034[Enum_ov004_0216d920_3] != 4) {
         SetGameMode_0200fb94((char*)var0, 6);
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov004_0216d920() {
         SetTitleIdleTimeoutEnabled_02012028(var0, 0);
     }
     if (data_ov004_02171034[Enum_ov004_0216d920_5] != 0) {
-        func_02011544((struct Struct_02011544*)var0);
+        RequestErrorScreen_02011544((struct Struct_02011544*)var0);
         data_ov004_02171034[Enum_ov004_0216d920_5] = 0;
     }
     return 0;

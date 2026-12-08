@@ -14,7 +14,7 @@ struct Struct_ov000_0216377c;
 
 struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     char unknown_a_[0x20];
     signed char unknown_2a_;
 };
@@ -33,7 +33,7 @@ struct BattleScene_ov000_02160da0 {
     Struct_ov000_02161e30* pBattle_29c_;
     Struct_ov000_0217e870_2* unknown_2a0_;
     char unknown_2a4_[0xc08];
-    int unknown_eac_;
+    int step_eac_;
 #if defined(jpn)
     char unknown_e2c_[0x28f0];
 #else
@@ -47,7 +47,7 @@ struct BattleScene_ov000_02160da0 {
     char unknown_3818_[0x3f30];
 #endif
 
-    unsigned char unknown_7748_;
+    unsigned char hasBattleMemberLeft_7748_;
 };
 
 extern "C" char GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov026_021dbd1c(BattleScene_ov000_02160da0* arg0, int ar
 
     if (IsPartyMemberInBattle_020a35e0(var1, arg1)) {
         var7 = 1;
-        arg0->unknown_7748_ = 1;
+        arg0->hasBattleMemberLeft_7748_ = 1;
     }
     RemovePartyMemberPanel_ov000_02174a50(var2, arg1);
     func_020a367c(var1, arg1);
@@ -92,15 +92,15 @@ extern "C" ARM void func_ov026_021dbd1c(BattleScene_ov000_02160da0* arg0, int ar
 
     if (arg1 == var1->unknown_2a_) {
         if (IsNotLocalWirelessGuest_0202c508(var5)) {
-            func_ov000_0216377c((Struct_ov000_0216377c*)arg0, func_0207db58((BattleJoinRecord_0207d7f4*)var4, var1->unknown_8_, GetProtagonistObjectIndex_020100a8(var0)));
+            func_ov000_0216377c((Struct_ov000_0216377c*)arg0, func_0207db58((BattleJoinRecord_0207d7f4*)var4, var1->fieldMonsterId_8_, GetProtagonistObjectIndex_020100a8(var0)));
         } else {
-            func_ov017_021c9b90(var1->unknown_8_, arg1);
+            func_ov017_021c9b90(var1->fieldMonsterId_8_, arg1);
         }
     }
     func_ov000_0215fb04(var3, arg1);
 
-    if (arg2 && arg0->unknown_eac_ != 0x11 && var7 && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)var1)) {
+    if (arg2 && arg0->step_eac_ != 0x11 && var7 && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)var1)) {
         func_ov026_021dbf04(arg0);
-        func_ov017_021cc050(var1->unknown_8_);
+        func_ov017_021cc050(var1->fieldMonsterId_8_);
     }
 }

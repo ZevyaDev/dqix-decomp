@@ -81,7 +81,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
     window->unknown_195b_ = 0;
     window->unknown_880_ = 0;
     window->unknown_1788_ = 12;
-    if (window->unknown_9a0_ == 3) {
+    if (window->messageState_9a0_ == 3) {
         func_02044f3c(window, text, arg2);
     } else {
         unsigned short var1 = window->unknown_1772_;
@@ -186,7 +186,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         memset(window->unknown_84c_, 0, sizeof(window->unknown_84c_));
         window->unknown_994_ = -1;
         window->unknown_19bc_ = 0;
-        window->unknown_9a0_ = 5;
+        window->messageState_9a0_ = 5;
         window->hasTextSound_19b2_ = 1;
         window->textSoundType_99c_ = 0;
         window->unknown_19ae_ = 0;
@@ -246,7 +246,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
     window->unknown_9b0_ = 0;
     window->unknown_195a_ = 8;
 
-    if (window->unknown_9a0_ == 3) {
+    if (window->messageState_9a0_ == 3) {
         func_02044f3c(window, text, arg2);
     } else {
         unsigned short var18 = window->unknown_1942_;
@@ -357,7 +357,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         memset(window->unknown_97c_, 0, sizeof(window->unknown_97c_));
         window->unknown_994_ = -1;
         window->unknown_19bc_ = 0;
-        window->unknown_9a0_ = 5;
+        window->messageState_9a0_ = 5;
         window->hasTextSound_19b2_ = 1;
         window->textSoundType_99c_ = 0;
         window->unknown_19ae_ = 0;

@@ -3,7 +3,7 @@
 
 extern "C" int func_020aaf84(void* arg0, int arg1, int arg2, int arg3);
 struct Struct_02000c9c_11;
-extern "C" void func_0201155c(struct Struct_02000c9c_11* arg0);
+extern "C" void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState);
 extern "C" unsigned char GetMusicVolumeLevel_0209ca98(char* manager);
 extern "C" unsigned char GetSoundEffectVolumeLevel_0205ea18(unsigned char* manager);
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov004_0216e490(void* arg0) {
     int var1 = func_020aaf84(*(void**)&data_ov004_02171034[0x10], 0, 1, 0);
 #endif
     if (var1 == 0) {
-        func_0201155c((struct Struct_02000c9c_11*)var0);
+        ClearErrorScreenRequest_0201155c((struct Struct_02000c9c_11*)var0);
 #if defined(jpn)
         data_ov004_02171034[3] = 1;
 #else

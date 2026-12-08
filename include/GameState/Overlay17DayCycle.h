@@ -4,14 +4,14 @@
 struct Struct_ov017_021d75b8 {
 #if defined(jpn)
     float unknown_8_;
-    int unknown_4_;
+    int treasureLoadTaskId_4_;
     float unknown_14_;
     float unknown_0_;
     float unknown_10_;
     float unknown_c_;
 #else
     float unknown_0_;
-    int unknown_4_;
+    int treasureLoadTaskId_4_;
     float unknown_8_;
     float unknown_c_;
     float unknown_10_;

@@ -128,7 +128,7 @@ extern "C" ARM void func_ov017_0218cbd4(GameResources* arg0) {
     func_ov017_021a624c(arg0);
     if (GetQueueHeadType_02046b24((QueueNode_02015438**)arg0->unknown_ptr_array_36fc[0]) != 3)
         func_ov017_0219a6b8(arg0);
-    if (var8->unknown_998_ && !((unsigned char*)arg0->unknown_ptr_array_3afc[13])[2]) {
+    if (var8->isOpen_998_ && !((unsigned char*)arg0->unknown_ptr_array_3afc[13])[2]) {
         var8->func_020444d4(var5);
     }
     func_020966e0(arg0->unknown_ptr_4328);

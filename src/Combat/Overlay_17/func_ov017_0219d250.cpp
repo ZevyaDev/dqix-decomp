@@ -360,7 +360,7 @@ extern "C" ARM void func_ov017_0219d250(Struct_ov017_0219d250_5* arg0, unsigned 
         StopGesture_020531f0(var10);
     }
     func_0203409c((unsigned char*)var9);
-    if (((MessageWindow_02021b84*)var6)->unknown_998_ != NULL) {
+    if (((MessageWindow_02021b84*)var6)->isOpen_998_ != NULL) {
         ResetMessageWindow_02043204(var6);
     }
     CloseMessageWindow_02043124(var6);

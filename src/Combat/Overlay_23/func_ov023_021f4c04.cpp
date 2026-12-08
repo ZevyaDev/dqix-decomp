@@ -27,14 +27,14 @@ struct Party_02048150;
 
 struct Struct_ov026_021d8ba0 {
     unsigned char unknown_0_[4];
-    signed char unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    signed char targetMemberIndex_4_;
+    unsigned short itemId_6_;
+    unsigned short actionId_8_;
 };
 
 struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     char unknown_a_[0x20];
     signed char unknown_2a_;
 };
@@ -67,10 +67,10 @@ struct BattleScene_ov000_02160da0 {
     unsigned char unknown_e38_;
     unsigned char unknown_e39_;
     char unknown_e3a_[0x5e];
-    char unknown_e98_[0x8];
-    char unknown_ea0_[0x8];
+    char skillTable_e98_[0x8];
+    char spellTable_ea0_[0x8];
     char unknown_ea8_[0x4];
-    int unknown_eac_;
+    int step_eac_;
     char unknown_eb0_[0x4];
     unsigned char unknown_eb4_;
     unsigned char unknown_eb5_;
@@ -78,15 +78,15 @@ struct BattleScene_ov000_02160da0 {
     char unknown_ec8_[REGION_LAYOUT(0x28d8, 0x2898)];
     char unknown_3760_[0xb8];
     char unknown_3818_[0xc4];
-    int unknown_38dc_;
+    int selectedMemberIndex_38dc_;
     char unknown_38e0_[0x7d0];
     int unknown_40b0_;
     unsigned char unknown_40b4_;
     char unknown_40b5_[REGION_LAYOUT(0x124f, 0x11b7)];
     char unknown_526c_[REGION_LAYOUT(0x1f0, 0x150)];
     char unknown_53bc_[REGION_LAYOUT(0x1c0, 0xc0)];
-    int unknown_547c_[8];
-    int unknown_549c_[8];
+    int enemyGroupIndices_547c_[8];
+    int enemyCombatantIndices_549c_[8];
     unsigned char unknown_54bc_;
     char unknown_54bd_[0x3];
     signed char unknown_54c0_[8];
@@ -99,21 +99,21 @@ struct BattleScene_ov000_02160da0 {
     unsigned char unknown_54e0_;
     unsigned char unknown_54e1_;
     char unknown_54e2_[0x2];
-    Struct_ov026_021d8ba0 unknown_54e4_;
+    Struct_ov026_021d8ba0 sentCommand_54e4_;
     char unknown_54ee_[0x2];
-    int unknown_54f0_;
-    int unknown_54f4_[4];
+    int sentMemberIndex_54f0_;
+    int isMemberInputDone_54f4_[4];
     char unknown_5504_[REGION_LAYOUT(0xd0, 0xd4)];
     int unknown_55d8_;
     char unknown_55dc_[0x18];
-    int unknown_55f4_;
+    int flags_55f4_;
     char unknown_55f8_[0x130];
     char unknown_5728_[0x1a6];
     unsigned short unknown_58ce_;
     char unknown_58d0_[0x34];
     char unknown_5904_[0xc];
     char unknown_5910_[0x40];
-    unsigned char unknown_5950_;
+    unsigned char fleeResult_5950_;
     char unknown_5951_[0x3];
     char unknown_5954_[0xac];
     char unknown_5a00_[0x23c];
@@ -134,10 +134,10 @@ struct BattleScene_ov000_02160da0 {
     char unknown_7726_[0x9];
     unsigned char unknown_772f_;
     char unknown_7730_[0x4];
-    int unknown_7734_;
+    int savedFlags_7734_;
     int unknown_7738_;
     char unknown_773c_[0xc];
-    unsigned char unknown_7748_;
+    unsigned char hasBattleMemberLeft_7748_;
     unsigned char unknown_7749_;
     unsigned char unknown_774a_;
     char unknown_774b_[0x1];
@@ -222,7 +222,7 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
     void* var9 = func_0202ae18();
 
     inline_ov023_021f4c04().unknown_4_ += var3->GetEffectiveDeltaTime();
-    int var10 = arg0->unknown_eac_;
+    int var10 = arg0->step_eac_;
 
     if (var10 == 0) {
         SetPartyWipedOut_0201075c((char*)var3, 1);
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
         SetBattleSceneFlags_ov000_02160fa8(arg0, 0x800000);
         ClearGlobalFlags_020466f4(var7, 0x40000);
         inline_ov023_021f4c04().unknown_4_ = 0;
-        arg0->unknown_eac_ = 1;
+        arg0->step_eac_ = 1;
     } else if (var10 == 1) {
         if (inline_ov023_021f4c04().unknown_4_ < 1000) return;
         if (var6->GetNumQueuedTasks() > 0) return;
@@ -258,7 +258,7 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
         BackgroundLoader::RemoveLockGlobal();
 #endif
         func_ov023_021f50fc();
-        int var14 = arg0->unknown_2a0_->unknown_8_;
+        int var14 = arg0->unknown_2a0_->fieldMonsterId_8_;
         if (func_ov000_02163c80(arg0, 1)) {
             GameObject* var15 = FindFieldMonsterById_ov017_021a278c((void*)var5, var14);
             if (var15 != NULL) {
@@ -296,13 +296,13 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
 #endif
         var4->unknown_998_ = 1;
         PlayJingle_0209c6d8(&gMusicManager_02109bf4, 0x3a);
-        arg0->unknown_eac_ = 2;
+        arg0->step_eac_ = 2;
     } else if (var10 == 2) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() == 0 && *(unsigned char*)((char*)var3 + REGION_LAYOUT(0x54c8, 0x5728)) == 0) {
             if (var4->unknown_998_ != 0) return;
         }
         if (IsInParty_02086ef0((Party_02048150*)var8, arg0->unknown_2a0_->unknown_2a_)) {
-            func_ov017_021cbfb8(arg0->unknown_2a0_->unknown_8_, 1);
+            func_ov017_021cbfb8(arg0->unknown_2a0_->fieldMonsterId_8_, 1);
         }
         *(unsigned char*)((char*)var3 + REGION_LAYOUT(0x54c8, 0x5728)) = 0;
         StopJingle_0209c7fc(&gMusicManager_02109bf4);

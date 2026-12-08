@@ -11,7 +11,7 @@ struct BattleScene_ov000_02160da0 {
     char unknown1_0_[0xea8];
 #endif
     int unknown_ea8_;
-    int unknown_eac_;
+    int step_eac_;
 #if defined(jpn)
     char unknown_e2c_[0x7920 - 0xe2c];
 #else
@@ -23,7 +23,7 @@ struct BattleScene_ov000_02160da0 {
 // USA: func_ov000_02160da0
 extern "C" ARM void func_ov000_02160da0(BattleScene_ov000_02160da0* arg0) {
     arg0->unknown_ea8_ = 0x12;
-    arg0->unknown_eac_ = 0;
+    arg0->step_eac_ = 0;
     data_ov000_02184220 = 1;
     arg0->unknown_7730_ = BackgroundLoader::GetInstance()->QueueLoadOverlay(OVERLAY_ID(24));
 }

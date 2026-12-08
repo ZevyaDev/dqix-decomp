@@ -6,10 +6,10 @@ struct Struct_02000c9c_11 {
 #else
     char unknown_0_[0x5CCC];
 #endif
-    signed int unknown_5ccc_0_ : 1;
+    signed int isErrorScreenRequested_5ccc_0_ : 1;
 };
 
-// USA: func_0201155c
-extern "C" ARM void func_0201155c(struct Struct_02000c9c_11* arg0) {
-    arg0->unknown_5ccc_0_ = 0;
+// USA: ClearErrorScreenRequest_0201155c
+extern "C" ARM void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState) {
+    gameState->isErrorScreenRequested_5ccc_0_ = 0;
 }

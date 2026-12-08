@@ -140,7 +140,7 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
         var0->unknown_19ae_ = 0;
     if (var3 == 0)
     {
-        if (var0->unknown_9a0_ != 3)
+        if (var0->messageState_9a0_ != 3)
             return;
         arg0->unknown_b11_++;
     }

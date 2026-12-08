@@ -17,7 +17,7 @@ struct Struct_ov020_0218d898 {
     int inline_ov020_0218d898_2() const { return unknown_4fc_ > 0; }
 };
 
-// USA: func_ov020_0218d898
-extern "C" ARM int func_ov020_0218d898(struct Struct_ov020_0218d898* arg0) {
-    return arg0->inline_ov020_0218d898() || arg0->inline_ov020_0218d898_2();
+// USA: IsSceneBrightnessFading_ov020_0218d898
+extern "C" ARM int IsSceneBrightnessFading_ov020_0218d898(struct Struct_ov020_0218d898* scene) {
+    return scene->inline_ov020_0218d898() || scene->inline_ov020_0218d898_2();
 }

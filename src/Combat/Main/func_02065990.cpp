@@ -122,14 +122,14 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
     int var9 = arg1;
     if (var9 == 0) var9 = 1;
 
-    if (*(void**)(var0 + REGION_VALUE(0x230, 0x2e0)) != 0 && var0[REGION_VALUE(0x236, 0x2e6)] != 0 && arg0->unknown_9a0_ == 6) {
+    if (*(void**)(var0 + REGION_VALUE(0x230, 0x2e0)) != 0 && var0[REGION_VALUE(0x236, 0x2e6)] != 0 && arg0->messageState_9a0_ == 6) {
         if ((*(unsigned short*)0x4000304 & 0x8000) >> 15 == 1) {
             ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)(*(void**)(var0 + REGION_VALUE(0x230, 0x2e0)))))->SetSpriteOBJIndex(0, 0x1e);
         }
         ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)(*(void**)(var0 + REGION_VALUE(0x230, 0x2e0)))))->UpdateAll(var9);
     }
 
-    if (arg0->unknown_998_ == 0) return;
+    if (arg0->isOpen_998_ == 0) return;
 
     if (REGION_FLAG(unknown_0_3_, unknown_19d1_) != 0) {
         arg0->unknown_1958_ = *(signed char*)(var0 + REGION_VALUE(0x1786, 0x1958)) - var9;
@@ -165,7 +165,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
         arg0->unknown_1868_ = 0;
         func_0206b61c((Struct_02065990*)var0);
         arg0->unknown_19b4_ = 0;
-        arg0->unknown_9a0_ = 5;
+        arg0->messageState_9a0_ = 5;
         arg0->unknown_19b5_ = 0;
         return;
     }
@@ -194,7 +194,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
             return;
         }
 
-        if (arg0->unknown_9a0_ != 5) {
+        if (arg0->messageState_9a0_ != 5) {
             func_02065920((unsigned char*)var0, var9);
             if (arg0->unknown_19bc_ != 0) {
                 arg0->func_02045740();
@@ -228,7 +228,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
     int var14 = var9;
     bool var12 = false;
 #else
-    if ((arg0->unknown_195b_ & 4) != 0 && arg0->unknown_9a0_ != 0) var9 = 0x18;
+    if ((arg0->unknown_195b_ & 4) != 0 && arg0->messageState_9a0_ != 0) var9 = 0x18;
 
     int var13 = *(int*)(var0 + 0x80) >> 4;
     *(int*)(var0 + 0x80) += var9 * 16;
@@ -255,21 +255,21 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 if ((arg0->unknown_195b_ & 4) != 0) {
                     arg0->unknown_195b_ = arg0->unknown_195b_ | 8;
                 }
-                arg0->unknown_9a0_ = 0;
+                arg0->messageState_9a0_ = 0;
                 arg0->func_02045688();
                 return;
             } else if (var1 == 0xff02) {
-                arg0->unknown_9a0_ = 0;
+                arg0->messageState_9a0_ = 0;
                 arg0->func_02045688();
                 return;
             } else if (var1 == 0xff03) {
-                arg0->unknown_9a0_ = 0;
+                arg0->messageState_9a0_ = 0;
                 arg0->func_02045688();
                 ResetMessageWindow_02043204((char*)var0);
                 CloseMessageWindow_02043124(var0);
                 return;
             } else if (var1 == 0xff0b) {
-                arg0->unknown_9a0_ = 4;
+                arg0->messageState_9a0_ = 4;
                 arg0->func_02045688();
                 (var0 + 0x1000)[REGION_VALUE(0x78d, 0x95f)] = (var0 + 0x1000)[REGION_VALUE(0x78c, 0x95e)];
                 *(signed char*)(var0 + REGION_VALUE(0x7e2, 0x912)) = 0;
@@ -280,15 +280,15 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 return;
             } else if (var1 == 0xff0c) {
                 arg0->unknown_1961_ = arg0->unknown_1960_;
-                arg0->unknown_9a0_ = 1;
+                arg0->messageState_9a0_ = 1;
                 arg0->func_02045688();
                 return;
             } else if (var1 == 0xff0d) {
-                arg0->unknown_9a0_ = 1;
+                arg0->messageState_9a0_ = 1;
                 arg0->func_02045688();
                 return;
             } else if (var1 == 0xff0a) {
-                arg0->unknown_9a0_ = 3;
+                arg0->messageState_9a0_ = 3;
                 arg0->func_02045688();
                 return;
             } else if (var1 == REGION_VALUE(0xff1d, 0xff1b)) {
@@ -353,7 +353,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 *(signed char*)(var0 + REGION_VALUE(0x7e2, 0x912)) = 0;
                 return;
             } else if (var1 == REGION_VALUE(0xff1f, 0xff1d)) {
-                arg0->unknown_9a0_ = 2;
+                arg0->messageState_9a0_ = 2;
                 arg0->func_02045688();
                 return;
             } else if (var1 == REGION_VALUE(0xff20, 0xff1e)) {
@@ -374,7 +374,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 return;
             } else if (var1 == REGION_VALUE(0xff21, 0xff1f)) {
                 arg0->unknown_19ca_ = 0;
-                arg0->unknown_9a0_ = 2;
+                arg0->messageState_9a0_ = 2;
                 arg0->func_02045688();
                 return;
             } else if (var1 == REGION_VALUE(0xff28, 0xff26)) {
@@ -445,7 +445,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 arg0->unknown_94c_[2] = var25;
                 (var0 + 0x1000)[REGION_VALUE(0x7ea, 0x9ba)] = 1;
                 *(int*)(var0 + REGION_VALUE(0x85c, 0x98c)) = 0;
-                arg0->unknown_9a0_ = 6;
+                arg0->messageState_9a0_ = 6;
                 arg0->func_02045688();
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
                 int var28 = 1;
@@ -470,7 +470,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
                 arg0->unknown_94c_[2] = 0;
                 (var0 + 0x1000)[REGION_VALUE(0x7ea, 0x9ba)] = 1;
                 *(int*)(var0 + REGION_VALUE(0x85c, 0x98c)) = 1;
-                arg0->unknown_9a0_ = 6;
+                arg0->messageState_9a0_ = 6;
                 arg0->func_02045688();
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
                 unsigned char* var36 = GetResources_0200fb8c((int*)GameState::GetInstance());
@@ -550,7 +550,7 @@ extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
 #endif
             }
         }
-        arg0->unknown_9a0_ = 5;
+        arg0->messageState_9a0_ = 5;
         *(int*)(var0 + REGION_VALUE(0x44, 0x78)) = *(int*)(var0 + REGION_VALUE(0x44, 0x78)) + 1;
 #if defined(jpn)
         if (!var12) var14--;

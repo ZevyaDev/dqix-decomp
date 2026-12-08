@@ -28,7 +28,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
     var0->unknown_24_ = var2;
     var0->unknown_20_ = var2;
     func_0206aa28(arg0);
-    var0->unknown_9a0_ = 5;
+    var0->messageState_9a0_ = 5;
 }
 #else
 
@@ -38,7 +38,7 @@ extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void func_0206aa28(void* arg0);
 extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_020678bc {
     char unknown_0_[0x4c];

@@ -10,10 +10,10 @@ struct Queue_0201bdac_2;
 
 struct Struct_ov017_0219dc90_2 {
     unsigned char unknown_0_[2];
-    unsigned short unknown_2_0_ : 2;
+    unsigned short slotIndex_2_0_ : 2;
     unsigned short unknown_2_2_ : 2;
     unsigned short unknown_2_4_ : 12;
-    unsigned short unknown_4_;
+    unsigned short openDoorMask_4_;
     unsigned char unknown_6_[2];
     int unknown_8_;
     unsigned char unknown_c_;
@@ -23,19 +23,19 @@ struct Struct_ov017_0219dc90_2 {
 #else
     unsigned char unknown1_e_[0xa];
 #endif
-    int unknown_18_[3];
+    int nodeGraph_18_[3];
     unsigned char unknown_24_[0x10];
     int unknown_34_;
 };
 
 struct Struct_ov017_0219dc90_5 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
     unsigned char unknown_3_[5];
-    Struct_ov017_0219dc90_2* unknown_8_;
+    Struct_ov017_0219dc90_2* pActiveZone_8_;
     unsigned char unknown_c_[5];
-    unsigned char unknown_11_;
-    unsigned short unknown_12_;
+    unsigned char mapType_11_;
+    unsigned short bossMonsterId_12_;
 #if defined(jpn)
 
 #else
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov017_0219dc90(Struct_ov017_0219dc90* arg0, int arg1, i
     Struct_ov017_0219dc90_2* var5 = FindActiveZone_02028bd0((ActiveZone_020fdd44*)var2, arg2);
     Struct_ov017_0219dc90_6* var6 = &arg0->unknown_44b4_;
     if (var5 != NULL) {
-        var3->unknown_b8_ = var5->unknown_34_ != 0 ? FindNearestNodeGraphNodeIndex_02028460(var5->unknown_18_, var3->unknown_44_) : 0;
+        var3->unknown_b8_ = var5->unknown_34_ != 0 ? FindNearestNodeGraphNodeIndex_02028460(var5->nodeGraph_18_, var3->unknown_44_) : 0;
         signed char* var7 = (signed char*)var0->GetGrottoStruct();
         if (func_0201b588(arg2) && var4) {
             var5->unknown_d_ = var7[8];
@@ -122,20 +122,20 @@ extern "C" ARM void func_ov017_0219dc90(Struct_ov017_0219dc90* arg0, int arg1, i
                 var6->unknown_0_ = 0;
                 var6->unknown_2_ = 0;
             }
-            Struct_ov017_0219dc90_5* var8 = &arg0->unknown_3a9c_[var5->unknown_2_0_];
-            if (var8->unknown_2_ == 0) {
+            Struct_ov017_0219dc90_5* var8 = &arg0->unknown_3a9c_[var5->slotIndex_2_0_];
+            if (var8->isQueued_2_ == 0) {
                 func_ov017_021b46d8((Struct_ov017_0219dc90_3*)var8);
-                var8->unknown_8_ = var5;
-                var8->unknown_11_ = arg3;
-                var8->unknown_12_ = arg4;
+                var8->pActiveZone_8_ = var5;
+                var8->mapType_11_ = arg3;
+                var8->bossMonsterId_12_ = arg4;
                 AppendToQueue_020469b4(arg0->unknown_3704_, (QueueNode_0201bdac*)var8);
             } else {
                 func_ov017_021b4760((Struct_ov017_0219dc90_4*)var8);
                 RemoveFromQueue_02046a8c(arg0->unknown_3704_, var8);
                 func_ov017_021b46d8((Struct_ov017_0219dc90_3*)var8);
-                var8->unknown_8_ = var5;
-                var8->unknown_11_ = arg3;
-                var8->unknown_12_ = arg4;
+                var8->pActiveZone_8_ = var5;
+                var8->mapType_11_ = arg3;
+                var8->bossMonsterId_12_ = arg4;
                 AppendToQueue_020469b4(arg0->unknown_3704_, (QueueNode_0201bdac*)var8);
             }
         } else {

@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_02198aa0(GameResources* arg0) {
     unsigned char var9 = var7->activeMapData.GetMapType();
     unsigned char var10 = var7->activeEnviron;
     if (IsPerformingGesture_020535c8((signed char*)var1) || !var7->unknown_0[0]) return;
-    if (((Struct_ov017_02198aa0_2*)var7)->unknown_c_ != var1->obj3D_.GetField06() || var4->unknown_9a0_) return;
+    if (((Struct_ov017_02198aa0_2*)var7)->unknown_c_ != var1->obj3D_.GetField06() || var4->messageState_9a0_) return;
     if (IsBrightnessTransitionActive(var3)) return;
     if (func_0203402c((Struct_0203402c*)var1)) return;
     if (var8 != 2 && var8 != 3 && IsLocalWirelessOn_0202b7d8((int*)var5) && IsLocalWirelessGuest_0202c540(var5)) return;
