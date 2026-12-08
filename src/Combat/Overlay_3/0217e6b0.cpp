@@ -63,45 +63,45 @@ struct EffectManager_02058564_2;
 
 struct Struct_ov003_0217e6b0 {
     unsigned int unknown_0_0_ : 24;
-    unsigned int unknown_3_0_ : 3;
-    unsigned int unknown_3_3_ : 3;
+    unsigned int characterBase64K_3_0_ : 3;
+    unsigned int screenBase64K_3_3_ : 3;
     unsigned int unknown_3_6_ : 2;
 };
 
 struct Struct_ov003_0217e6b0_2 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    SafeAllocator unknown_8_;
-    void* unknown_1c_;
-    int unknown_20_;
-    char unknown_24_[0x10];
-    unsigned char unknown_34_;
-    unsigned char unknown_35_;
+    SafeAllocator allocator_8_;
+    void* pCompanionCreationMenu_1c_;
+    int state_20_;
+    char bgControlSave_24_[0x10];
+    unsigned char isMainSaved_34_;
+    unsigned char isSubSaved_35_;
     char unknown_36_[2];
-    int unknown_38_;
-    int unknown_3c_;
-    int unknown_40_;
-    int unknown_44_;
-    int unknown_48_;
-    int unknown_4c_;
-    int unknown_50_;
-    int unknown_54_;
-    int unknown_58_;
-    int unknown_5c_;
-    int unknown_60_;
-    int unknown_64_;
-    int unknown_68_[10];
-    int unknown_90_[2];
-    unsigned int unknown_98_;
-    unsigned int unknown_9c_;
-    unsigned short unknown_a0_;
+    int savedMainScreenLayers_38_;
+    int savedSubScreenLayers_3c_;
+    int savedMainBGVRAMBanks_40_;
+    int savedSubBGVRAMBanks_44_;
+    int savedMainObjVRAMBanks_48_;
+    int savedSubObjVRAMBanks_4c_;
+    int savedTextureImageVRAMBanks_50_;
+    int savedTexturePaletteVRAMBanks_54_;
+    int savedScreenBase64K_58_;
+    int savedCharacterBase64K_5c_;
+    int savedObjMappingBits_60_;
+    int savedSubObjMappingBits_64_;
+    int savedTextureImageAllocation_68_[10];
+    int savedTexturePaletteAllocation_90_[2];
+    unsigned int savedTextureImageVRAMSize_98_;
+    unsigned int savedTexturePaletteVRAMSize_9c_;
+    unsigned short savedClearColor_a0_;
     char unknown_a2_[2];
     int unknown_a4_;
     int unknown_a8_;
     int unknown_ac_;
-    void* unknown_b0_;
-    unsigned char unknown_b4_;
+    void* pSavedCamera_b0_;
+    unsigned char vocation_b4_;
 };
 
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
@@ -120,7 +120,7 @@ extern "C" void func_ov009_0218454c(void* arg0, int arg1, int arg2);
 extern "C" void func_ov008_021842a0(void* arg0, SafeAllocator* arg1);
 extern "C" void InitPartyMemberData_02082828(void* memberData);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
-extern "C" void func_ov003_0217eea8(int arg0);
+extern "C" void SetMainScreenOnTop_ov003_0217eea8(int isOnTop);
 void LockStagedTextureVRAMCopying(void);
 void UnlockStagedTextureVRAMCopying(void);
 void UpdateVRAMStagingVRAMBanks(void);
@@ -145,9 +145,9 @@ extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void InitMessageGlyphs_020432c4(void* window);
-extern "C" void func_ov017_021b66b8(char* arg0);
-extern "C" void func_ov017_021b66f0(unsigned char* arg0);
-extern "C" void func_ov003_0217e67c(void* arg0);
+extern "C" void QueuePattyMenuAfterRecruit_ov017_021b66b8(char* gameResources);
+extern "C" void QueuePattyMenuAfterCancel_ov017_021b66f0(unsigned char* gameResources);
+extern "C" void CloseCompanionCreation_ov003_0217e67c(void* task);
 extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
 extern "C" void QueueAllPartyMemberModelLoads_ov017_0218f758(void* gameResources);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
@@ -169,71 +169,71 @@ static inline Struct_ov003_0217e6b0 inline_ov003_0217e6b0(void) {
     return *(volatile Struct_ov003_0217e6b0*)&DISPCNT;
 }
 
-// USA: func_ov003_0217e6b0
-extern "C" ARM void func_ov003_0217e6b0(Struct_ov003_0217e6b0_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    GameObject* var2 = var0->GetUnknownGameObject();
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
+// USA: UpdateCompanionCreationTask_ov003_0217e6b0
+extern "C" ARM void UpdateCompanionCreationTask_ov003_0217e6b0(Struct_ov003_0217e6b0_2* task) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    GameObject* object = gameState->GetUnknownGameObject();
+    DisablePlayerControl_020397cc((Struct_02018300_3*)object, 1);
 
-    if (arg0->unknown_20_ == 0) {
-        if (!IsQueueEmpty_02046b08((void**)var1->unknown_ptr_array_36fc[1])) {
+    if (task->state_20_ == 0) {
+        if (!IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[1])) {
             return;
         }
-        SetFlags00(var1, 0x10);
-        SetFlags04(var1, 0xc0);
-        SetBrightness(var1, -0x10, 0xf);
-        arg0->unknown_20_++;
-    } else if (arg0->unknown_20_ == 1) {
-        if (IsBrightnessTransitionActive(var1)) {
+        SetFlags00(gameResources, 0x10);
+        SetFlags04(gameResources, 0xc0);
+        SetBrightness(gameResources, -0x10, 0xf);
+        task->state_20_++;
+    } else if (task->state_20_ == 1) {
+        if (IsBrightnessTransitionActive(gameResources)) {
             return;
         }
-        arg0->unknown_34_ = 0;
-        arg0->unknown_35_ = 0;
-        SaveMainBGControl_02074af4(arg0->unknown_24_);
-        arg0->unknown_38_ = (DISPCNT & 0x1f00) >> 8;
-        SaveSubBGControl_02074b64((BGControlSave_02074b64*)arg0->unknown_24_);
-        arg0->unknown_3c_ = (DISPCNTSUB & 0x1f00) >> 8;
-        arg0->unknown_40_ = GetMainBGVRAMBanks();
-        arg0->unknown_44_ = GetSubBGVRAMBanks();
-        arg0->unknown_48_ = GetMainObjVRAMBanks();
-        arg0->unknown_4c_ = GetSubObjVRAMBanks();
-        arg0->unknown_50_ = GetTextureImageVRAMBanks();
-        arg0->unknown_54_ = GetTexturePaletteVRAMBanks();
-        arg0->unknown_98_ = GetTextureImageAssignedVRAMSize();
-        arg0->unknown_9c_ = GetTexturePaletteAssignedVRAMSize();
-        SaveTextureImageAllocationState((unsigned int*)(arg0->unknown_68_));
-        SaveTexturePaletteAllocationState((unsigned int*)(arg0->unknown_90_));
-        Struct_ov003_0217e6b0 var3 = inline_ov003_0217e6b0();
-        arg0->unknown_58_ = var3.unknown_3_3_;
-        arg0->unknown_5c_ = var3.unknown_3_0_;
-        arg0->unknown_60_ = DISPCNT & 0x300010;
-        arg0->unknown_64_ = DISPCNTSUB & 0x300010;
-        arg0->unknown_a0_ = GetZoneClearColor_0201e830((ZoneFeatures_0201e830*)((char*)GetZone3D_02012fe4() + Enum_ov003_0217e6b0_108));
-        arg0->unknown_a4_ = GetFlags00(var1);
-        arg0->unknown_a8_ = GetFlags04(var1);
-        arg0->unknown_ac_ = GetFlags08(var1);
-        SetFlags00(var1, 4);
-        SetFlags04(var1, 0x8de);
+        task->isMainSaved_34_ = 0;
+        task->isSubSaved_35_ = 0;
+        SaveMainBGControl_02074af4(task->bgControlSave_24_);
+        task->savedMainScreenLayers_38_ = (DISPCNT & 0x1f00) >> 8;
+        SaveSubBGControl_02074b64((BGControlSave_02074b64*)task->bgControlSave_24_);
+        task->savedSubScreenLayers_3c_ = (DISPCNTSUB & 0x1f00) >> 8;
+        task->savedMainBGVRAMBanks_40_ = GetMainBGVRAMBanks();
+        task->savedSubBGVRAMBanks_44_ = GetSubBGVRAMBanks();
+        task->savedMainObjVRAMBanks_48_ = GetMainObjVRAMBanks();
+        task->savedSubObjVRAMBanks_4c_ = GetSubObjVRAMBanks();
+        task->savedTextureImageVRAMBanks_50_ = GetTextureImageVRAMBanks();
+        task->savedTexturePaletteVRAMBanks_54_ = GetTexturePaletteVRAMBanks();
+        task->savedTextureImageVRAMSize_98_ = GetTextureImageAssignedVRAMSize();
+        task->savedTexturePaletteVRAMSize_9c_ = GetTexturePaletteAssignedVRAMSize();
+        SaveTextureImageAllocationState((unsigned int*)(task->savedTextureImageAllocation_68_));
+        SaveTexturePaletteAllocationState((unsigned int*)(task->savedTexturePaletteAllocation_90_));
+        Struct_ov003_0217e6b0 displayControl = inline_ov003_0217e6b0();
+        task->savedScreenBase64K_58_ = displayControl.screenBase64K_3_3_;
+        task->savedCharacterBase64K_5c_ = displayControl.characterBase64K_3_0_;
+        task->savedObjMappingBits_60_ = DISPCNT & 0x300010;
+        task->savedSubObjMappingBits_64_ = DISPCNTSUB & 0x300010;
+        task->savedClearColor_a0_ = GetZoneClearColor_0201e830((ZoneFeatures_0201e830*)((char*)GetZone3D_02012fe4() + Enum_ov003_0217e6b0_108));
+        task->unknown_a4_ = GetFlags00(gameResources);
+        task->unknown_a8_ = GetFlags04(gameResources);
+        task->unknown_ac_ = GetFlags08(gameResources);
+        SetFlags00(gameResources, 4);
+        SetFlags04(gameResources, 0x8de);
         UnloadZone_ov017_0219bf74();
-        var1->allocator_array_38[0].Reset();
-        ((TextureArena*)((TextureVRAMArea_0203d028*)var1->unknown_2cc_))->Reset();
-        arg0->unknown_8_.CreateTypeA(var1->allocator_array_38[0].Allocate(Enum_ov003_0217e6b0_238492), Enum_ov003_0217e6b0_238492);
-        arg0->unknown_8_.Reset();
-        arg0->unknown_1c_ = arg0->unknown_8_.Allocate(Enum_ov003_0217e6b0_3512);
+        gameResources->allocator_array_38[0].Reset();
+        ((TextureArena*)((TextureVRAMArea_0203d028*)gameResources->unknown_2cc_))->Reset();
+        task->allocator_8_.CreateTypeA(gameResources->allocator_array_38[0].Allocate(Enum_ov003_0217e6b0_238492), Enum_ov003_0217e6b0_238492);
+        task->allocator_8_.Reset();
+        task->pCompanionCreationMenu_1c_ = task->allocator_8_.Allocate(Enum_ov003_0217e6b0_3512);
         LoadOverlay_020a1940(OVERLAY_ID(9));
         PushSubOverlay_020a1ef0(1);
-        func_ov009_0218454c(arg0->unknown_1c_, arg0->unknown_b4_, 1);
-        func_ov008_021842a0(arg0->unknown_1c_, &arg0->unknown_8_);
-        void* var4 = arg0->unknown_8_.Allocate(Enum_ov003_0217e6b0_2404);
-        if (var4) {
-            InitPartyMemberData_02082828(var4);
-            *(void**)((char*)arg0->unknown_1c_ + Enum_ov003_0217e6b0_3464) = var4;
+        func_ov009_0218454c(task->pCompanionCreationMenu_1c_, task->vocation_b4_, 1);
+        func_ov008_021842a0(task->pCompanionCreationMenu_1c_, &task->allocator_8_);
+        void* memberData = task->allocator_8_.Allocate(Enum_ov003_0217e6b0_2404);
+        if (memberData) {
+            InitPartyMemberData_02082828(memberData);
+            *(void**)((char*)task->pCompanionCreationMenu_1c_ + Enum_ov003_0217e6b0_3464) = memberData;
         }
-        arg0->unknown_b0_ = func_020100bc(var0);
-        func_ov003_0217eea8(1);
-        arg0->unknown_20_++;
-    } else if (arg0->unknown_20_ == 2) {
+        task->pSavedCamera_b0_ = func_020100bc(gameState);
+        SetMainScreenOnTop_ov003_0217eea8(1);
+        task->state_20_++;
+    } else if (task->state_20_ == 2) {
         LockStagedTextureVRAMCopying();
         DisableSubBGVRAMBanks();
         DisableMainObjVRAMBanks();
@@ -267,92 +267,92 @@ extern "C" ARM void func_ov003_0217e6b0(Struct_ov003_0217e6b0_2* arg0) {
         BG2CNTSUB = BG2CNTSUB & ~3;
         Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
         func_020c54a4(0, 0, 0, 0);
-        char* var5 = (char*)func_0203bd08();
-        ResetOAMManager_0203bd24(var5);
-        *(int*)var5 = 0;
-        int* var6 = GetSpriteTextManager_0203bd14();
-        *var6 = func_0203be4c(var5) + 0x200;
-        LoadSpriteTextPalettes_0203c35c(var6);
-        var6[Enum_ov003_0217e6b0_1288 / 4] = 0x7000;
-        arg0->unknown_20_++;
-    } else if (arg0->unknown_20_ == 3) {
-        if (func_ov009_02184a18(arg0->unknown_1c_)) {
-            arg0->unknown_20_++;
+        char* oamManager = (char*)func_0203bd08();
+        ResetOAMManager_0203bd24(oamManager);
+        *(int*)oamManager = 0;
+        int* spriteTextManager = GetSpriteTextManager_0203bd14();
+        *spriteTextManager = func_0203be4c(oamManager) + 0x200;
+        LoadSpriteTextPalettes_0203c35c(spriteTextManager);
+        spriteTextManager[Enum_ov003_0217e6b0_1288 / 4] = 0x7000;
+        task->state_20_++;
+    } else if (task->state_20_ == 3) {
+        if (func_ov009_02184a18(task->pCompanionCreationMenu_1c_)) {
+            task->state_20_++;
         }
-    } else if (arg0->unknown_20_ == 4) {
-        func_ov003_0217eea8(0);
+    } else if (task->state_20_ == 4) {
+        SetMainScreenOnTop_ov003_0217eea8(0);
         DisableSubBGVRAMBanks();
         DisableMainObjVRAMBanks();
         DisableSubObjVRAMBanks();
         DisableTextureImageVRAMBanks();
-        MapVRAMBanksToSubBG(arg0->unknown_44_);
-        MapVRAMBanksToMainObj(arg0->unknown_48_);
-        MapVRAMBanksToSubObj(arg0->unknown_4c_);
-        MapVRAMBanksToTextureImage(arg0->unknown_50_);
-        InitializeTextureImageAllocation((unsigned short)(arg0->unknown_98_ >> 17), 1);
-        RestoreTextureImageAllocationState((const unsigned int*)(arg0->unknown_68_));
-        inline_ov003_0217e6b0_2((Enum_ov003_0217e6b0)arg0->unknown_60_);
-        inline_ov003_0217e6b0_3((Enum_ov003_0217e6b0)arg0->unknown_64_);
-        DISPCNT = (DISPCNT & ~0x1f00) | (arg0->unknown_38_ << 8);
-        DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (arg0->unknown_3c_ << 8);
-        RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)arg0->unknown_24_);
-        RestoreSubBGControl_02074bf4((BGControlSave_02074bf4*)arg0->unknown_24_);
-        Set3DClearColorAndDepth_020c5588(arg0->unknown_a0_, 0x10, 0x7fff, 0, 0);
-        char var7[0x20];
-        memset(var7, 0, 0x20);
-        CleanInvalidateCacheRange((const void*)(var7), 0x20);
-        LoadToMainBG1CharacterData(var7, 0, 0x20);
-        ClearFlags00(var1, -1);
-        ClearFlags04(var1, -1);
-        ClearFlags08(var1, -1);
-        SetFlags00(var1, arg0->unknown_a4_);
-        SetFlags04(var1, arg0->unknown_a8_);
-        SetFlags08(var1, arg0->unknown_ac_);
-        SetFlags00(var1, 4);
-        SetFlags04(var1, 2);
-        func_02053c6c((unsigned char*)var0->GetProtagonist());
-        StageAllPartyMemberTextures_ov017_0218f79c(var1);
-        StageMonsterModelTemplateTextures_ov017_021a2840(var1);
+        MapVRAMBanksToSubBG(task->savedSubBGVRAMBanks_44_);
+        MapVRAMBanksToMainObj(task->savedMainObjVRAMBanks_48_);
+        MapVRAMBanksToSubObj(task->savedSubObjVRAMBanks_4c_);
+        MapVRAMBanksToTextureImage(task->savedTextureImageVRAMBanks_50_);
+        InitializeTextureImageAllocation((unsigned short)(task->savedTextureImageVRAMSize_98_ >> 17), 1);
+        RestoreTextureImageAllocationState((const unsigned int*)(task->savedTextureImageAllocation_68_));
+        inline_ov003_0217e6b0_2((Enum_ov003_0217e6b0)task->savedObjMappingBits_60_);
+        inline_ov003_0217e6b0_3((Enum_ov003_0217e6b0)task->savedSubObjMappingBits_64_);
+        DISPCNT = (DISPCNT & ~0x1f00) | (task->savedMainScreenLayers_38_ << 8);
+        DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (task->savedSubScreenLayers_3c_ << 8);
+        RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)task->bgControlSave_24_);
+        RestoreSubBGControl_02074bf4((BGControlSave_02074bf4*)task->bgControlSave_24_);
+        Set3DClearColorAndDepth_020c5588(task->savedClearColor_a0_, 0x10, 0x7fff, 0, 0);
+        char blankTile[0x20];
+        memset(blankTile, 0, 0x20);
+        CleanInvalidateCacheRange((const void*)(blankTile), 0x20);
+        LoadToMainBG1CharacterData(blankTile, 0, 0x20);
+        ClearFlags00(gameResources, -1);
+        ClearFlags04(gameResources, -1);
+        ClearFlags08(gameResources, -1);
+        SetFlags00(gameResources, task->unknown_a4_);
+        SetFlags04(gameResources, task->unknown_a8_);
+        SetFlags08(gameResources, task->unknown_ac_);
+        SetFlags00(gameResources, 4);
+        SetFlags04(gameResources, 2);
+        func_02053c6c((unsigned char*)gameState->GetProtagonist());
+        StageAllPartyMemberTextures_ov017_0218f79c(gameResources);
+        StageMonsterModelTemplateTextures_ov017_021a2840(gameResources);
         RestageEffectResourceTextures_02058564((EffectManager_02058564_2*)GetEffectManager_02057924());
-        SetCamera_020100c4(var0, (int)arg0->unknown_b0_);
-        LoadFieldIcons_ov017_0219b624(var1);
-        LoadCommonFieldResources_ov017_0219ba0c(var1, 0);
-        char* var8 = var1->unknown_2cc_;
-        void* var9 = (void*)GetMessageWindow_020421a0();
-        ((TextureArena*)((TextureVRAMArea_0203d028*)(var8 + 0x5b0)))->Reset();
-        ((TextureArena*)(var8 + 0x5b0))->Restore();
-        InitMessageGlyphs_020432c4(var9);
-        ((TextureArena*)(var8 + 0x5b0))->Save();
-        arg0->unknown_20_++;
-    } else if (arg0->unknown_20_ == 5) {
-        if (*(int*)((char*)arg0->unknown_1c_ + Enum_ov003_0217e6b0_3484) & 0x400) {
-            func_ov017_021b66b8((char*)var1);
+        SetCamera_020100c4(gameState, (int)task->pSavedCamera_b0_);
+        LoadFieldIcons_ov017_0219b624(gameResources);
+        LoadCommonFieldResources_ov017_0219ba0c(gameResources, 0);
+        char* textureArena = gameResources->unknown_2cc_;
+        void* messageWindow = (void*)GetMessageWindow_020421a0();
+        ((TextureArena*)((TextureVRAMArea_0203d028*)(textureArena + 0x5b0)))->Reset();
+        ((TextureArena*)(textureArena + 0x5b0))->Restore();
+        InitMessageGlyphs_020432c4(messageWindow);
+        ((TextureArena*)(textureArena + 0x5b0))->Save();
+        task->state_20_++;
+    } else if (task->state_20_ == 5) {
+        if (*(int*)((char*)task->pCompanionCreationMenu_1c_ + Enum_ov003_0217e6b0_3484) & 0x400) {
+            QueuePattyMenuAfterRecruit_ov017_021b66b8((char*)gameResources);
         } else {
-            func_ov017_021b66f0((unsigned char*)var1);
+            QueuePattyMenuAfterCancel_ov017_021b66f0((unsigned char*)gameResources);
         }
-        func_ov003_0217e67c(arg0);
-        ClearFlags00(var1, 0x10);
+        CloseCompanionCreation_ov003_0217e67c(task);
+        ClearFlags00(gameResources, 0x10);
         func_ov017_0219bd1c(1, 0, 0, 0);
-        arg0->unknown_20_++;
-    } else if (arg0->unknown_20_ == 6) {
+        task->state_20_++;
+    } else if (task->state_20_ == 6) {
         if (*(int*)((char*)GetZone3D_02012fe4() + Enum_ov003_0217e6b0_1060) != 0) {
             return;
         }
-        ClearFlags04(var1, 2);
-        QueueAllPartyMemberModelLoads_ov017_0218f758(var1);
-        SetMainBrightness(var1, 0, 0xf);
-        arg0->unknown_20_++;
+        ClearFlags04(gameResources, 2);
+        QueueAllPartyMemberModelLoads_ov017_0218f758(gameResources);
+        SetMainBrightness(gameResources, 0, 0xf);
+        task->state_20_++;
     } else {
-        if (IsBrightnessTransitionActive(var1)) {
+        if (IsBrightnessTransitionActive(gameResources)) {
             return;
         }
-        arg0->unknown_1_ = 1;
-        if (IsTypeInQueue_02046b60((Queue_02038598_5*)var1->unknown_ptr_array_36fc[0], 0x17)) {
+        task->isFinished_1_ = 1;
+        if (IsTypeInQueue_02046b60((Queue_02038598_5*)gameResources->unknown_ptr_array_36fc[0], 0x17)) {
             return;
         }
-        EnablePlayerControl_020397c0(var2);
-        ClearFlags04(var1, 0xc0);
+        EnablePlayerControl_020397c0(object);
+        ClearFlags04(gameResources, 0xc0);
         return;
     }
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
+    DisablePlayerControl_020397cc((Struct_02018300_3*)object, 1);
 }

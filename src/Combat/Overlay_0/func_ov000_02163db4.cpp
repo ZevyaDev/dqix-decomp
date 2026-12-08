@@ -49,7 +49,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void UpdateLidSleep_02012de8();
 extern "C" void func_ov000_02164280(void*);
 extern "C" void func_ov000_02166e5c(void*);
-extern "C" void func_ov000_021643d4(void*);
+extern "C" void SwitchFieldToBattle_ov000_021643d4(void*);
 extern "C" void func_ov000_02164fac(void*);
 extern "C" void func_ov000_02165490(void*);
 extern "C" void func_ov000_02166880(unsigned char*);
@@ -130,7 +130,7 @@ extern "C" ARM void func_ov000_02163db4(Struct_ov000_02163db4_2* arg0) {
     func_ov000_02164280(arg0);
     if (arg0->unknown_2a0_->unknown_c_ == 0x1a && !var0->GetGameObjectByIndex(1)) func_ov000_02166e5c(arg0);
     UpdateLidSleep_02012de8();
-    func_ov000_021643d4(arg0);
+    SwitchFieldToBattle_ov000_021643d4(arg0);
     UpdateLidSleep_02012de8();
     func_ov000_02164fac(arg0);
     UpdateLidSleep_02012de8();
