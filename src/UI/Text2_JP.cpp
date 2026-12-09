@@ -12,19 +12,6 @@
 #include "Resource/GameStrings.h"
 #include <globaldefs.h>
 
-static const char* const useless_stringOrderingHack[] =
-{
-    "<INN=", "<SHOP",
-    "<BANK>", "<RENKIN>",
-    "<CHURCH=",
-    "›Ž©Žå››", "›‚o‚b››", "›æ“ª››", "›ƒzŽå››", "›ƒzƒXƒg›", 
-};
-
-void useless_function_to_emit_missing_rodata()
-{
-    static const unsigned char a = 3, b = 15, c = 0xe0, d = 0;
-}
-
 // note: as this whole file is jpn-exclusive, these aliases are the jpn versions
 // rather than the usa versions combined with a #define
 extern "C"
@@ -104,29 +91,30 @@ extern "C"
 
 extern const unsigned char data_020e87e0[];
 
+static const char s_shakeXValues[] = { -2, 0, 0, 0 };
+static const int useless_020e87fc[] = { 0x3000 };
+static const int useless_020e8814[] = { 0x3000 };
+static const int useless_020e87f0[] = { 0x74 };
+
 static const short s_yOffsets2[] = { 1, 0, 2, 1 };
 static const short s_yOffsets1[] = { 1, 0, 2, 1 };
 static const short s_xOffsets1[] = { 0, 1, 1, 2 };
-static const short s_xOffsets2[] = { 0, 1, 1, 2 };
-
-static const char s_shakeXValues[] = { -2, 0, 0, 0 };
-static const char s_shakeYValues[] = { 0, 0, -3, 0 };
-static const char useless_020e87f0[] = { 0x74, 0, 0, 0 };
-static const char useless_020e87fc[] = { 0, 0x30, 0, 0 };
-static const char useless_020e8800[] = { 7, 0, 0, 0 };
-static const char useless_020e8804[] = { 0xc0, 0, 0, 0 };
-static const char useless_020e8808[] = { 0x44, 0x84, 0, 0 };
-static const char useless_020e880c[] = { 0x74, 0, 0, 0 };
-static const char useless_020e8810[] = { 0, 0, 0x1f, 0 };
-static const char useless_020e8814[] = { 0, 0x30, 0, 0 };
-
-int useless_function_to_emit_rodata()
+static const int useless_020e8808[] = { 0x8444 };
+static const unsigned char useless_020e87dc[] = { 0x3 };
+static const char* const useless_stringOrderingHack[] =
 {
-    return useless_020e87f0[0] + useless_020e87fc[0] +
-        useless_020e8800[0] + useless_020e8804[0] +
-        useless_020e8808[0] + useless_020e880c[0] + 
-        useless_020e8810[0] + useless_020e8814[0];
-}
+    "<SHOP",
+    "RENKIN",
+    "<CHURCH=",
+    "<INN=",
+    "›Ž©Žå››",
+    "›æ“ª››"
+};
+static const int useless_020e8810[] = { 0x1f0000 };
+static const char s_shakeYValues[] = { 0, 0, -3, 0 };
+static const unsigned char useless_020e87dd[] = { 0xf };
+
+static const short s_xOffsets2[] = { 0, 1, 1, 2 };
 
 extern char data_021086a4[]; // sound effect system?
 
@@ -1771,6 +1759,10 @@ static inline void CopyControlWord(char* buffer, unsigned short word)
     memcpy(buffer, &word, 2);
 }
 
+static const unsigned char useless_020e87de[] = { 0xe0 };
+static const int useless_020e8800[] = { 0x7 };
+static const int useless_020e8804[] = { 0xc0 };
+
 void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, char* output)
 {
     if (input == NULL || output == NULL)
@@ -2927,6 +2919,8 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
     output[2] = 0;
 }
 
+static const int useless_020e880c[] = { 0x74 };
+
 char* TextManager::HandleImmediateTags(char* input)
 {
     bool moreTagsToGo = true;
@@ -3668,6 +3662,8 @@ void TextManager::PositionOptionDialogue()
     dialogueOptions_90_.textBox_.y = y;
 }
 
+static const unsigned char useless_020e87df[] = { 0x0 };
+
 void TextManager::GetBoxShakeOffset(int *outX, int *outY)
 {
     *outX = *outY = 0;
@@ -3683,6 +3679,22 @@ void TextManager::GetBoxShakeOffset(int *outX, int *outY)
 
     *outX = s_shakeXValues[index];
     *outY = s_shakeYValues[index];
+}
+
+int useless_function_to_emit_rodata()
+{
+    return useless_020e87fc[0] +
+        useless_020e8814[0] +
+        useless_020e87f0[0] +
+        useless_020e8808[0] +
+        useless_020e87dc[0] +
+        useless_020e8810[0] +
+        useless_020e87dd[0] +
+        useless_020e87de[0] +
+        useless_020e8800[0] +
+        useless_020e8804[0] +
+        useless_020e880c[0] +
+        useless_020e87df[0];
 }
 
 #endif
