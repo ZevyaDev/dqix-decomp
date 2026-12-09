@@ -9,7 +9,21 @@
 #include "NitroSDK/ColorEffects.h"
 #include "NitroSDK/Overlays.h"
 #include "Graphics/VRAMStaging.h"
+#include "Resource/GameStrings.h"
 #include <globaldefs.h>
+
+static const char* const useless_stringOrderingHack[] =
+{
+    "<INN=", "<SHOP",
+    "<BANK>", "<RENKIN>",
+    "<CHURCH=",
+    "○自主○○", "○ＰＣ○○", "○先頭○○", "○ホ主○○", "○ホスト○", 
+};
+
+void useless_function_to_emit_missing_rodata()
+{
+    static const unsigned char a = 3, b = 15, c = 0xe0, d = 0;
+}
 
 // note: as this whole file is jpn-exclusive, these aliases are the jpn versions
 // rather than the usa versions combined with a #define
@@ -39,8 +53,6 @@ extern "C"
     fix32_t func_02040edc(void*);
     fix32_t func_02040f1c(void*);
 
-    int func_02042764(const char*);
-
     int func_02047944(void*);
     int func_02047980(void*, int);
 
@@ -58,7 +70,6 @@ extern "C"
     void func_0208c76c(void*);
     void func_0208c78c(void*);
     void func_0208c800(void*, int, int);
-
 
     // probably get quest manager instance or something?
     void* func_020969bc();
@@ -91,137 +102,31 @@ extern "C"
     void func_ov017_021a64e8(void*);
 }
 
-struct Rodata_020e87dc
-{
-    char unk_0[0x6];
-    char seText[3];
-    char nwText[3];
-    char swText[3];
-    char neText[3];
-    char unk_12[0xa];
-    short seIndices[2];
-} extern const data_020e87dc;
 extern const unsigned char data_020e87e0[];
-extern const char data_020e87f4[4];
-extern const char data_020e8818[4];
-extern const short data_020e881c[4];
-extern const short data_020e8824[4];
-extern const short data_020e882c[4];
-extern const short data_020e8834[4];
-extern const char data_020e883c[14];
-extern const unsigned short data_020e884a[10];
-extern const char data_020e885e[21];
-extern const char* data_020e8874[6];
-extern const char data_020e888c[25];
 
-typedef char JPNColorName[3];
-extern const JPNColorName data_020e88a5[10];
+static const short s_yOffsets2[] = { 1, 0, 2, 1 };
+static const short s_yOffsets1[] = { 1, 0, 2, 1 };
+static const short s_xOffsets1[] = { 0, 1, 1, 2 };
+static const short s_xOffsets2[] = { 0, 1, 1, 2 };
 
-extern char* data_020f0784[]; // strings representing, according to google, "lord", "host", "PC", "independent", "beginning"
-extern void (TextManager::*data_020f079c[2])(int);
+static const char s_shakeXValues[] = { -2, 0, 0, 0 };
+static const char s_shakeYValues[] = { 0, 0, -3, 0 };
+static const char useless_020e87f0[] = { 0x74, 0, 0, 0 };
+static const char useless_020e87fc[] = { 0, 0x30, 0, 0 };
+static const char useless_020e8800[] = { 7, 0, 0, 0 };
+static const char useless_020e8804[] = { 0xc0, 0, 0, 0 };
+static const char useless_020e8808[] = { 0x44, 0x84, 0, 0 };
+static const char useless_020e880c[] = { 0x74, 0, 0, 0 };
+static const char useless_020e8810[] = { 0, 0, 0x1f, 0 };
+static const char useless_020e8814[] = { 0, 0x30, 0, 0 };
 
-extern char data_020f07b4[]; // "???" (yes)
-extern char data_020f07b9[]; // "??????" (no)
-extern char data_020f07c0[]; // "??????" (accept?)
-extern char data_020f07c7[]; // "????" (decline?)
-extern char data_020f07ce[]; // "「" (jpn opening quotation mark)
-extern char data_020f07d1[]; // "○" (circle, some kind of control char?)
-extern char data_020f07d4[]; // "[WPN"
-extern char data_020f07d9[]; // "[ACTER"
-extern char data_020f07e0[]; // "[SEL"
-extern char data_020f07e5[]; // "[TARGET"
-extern char data_020f07ed[]; // "[ACTION"
-extern char data_020f07f5[]; // "[REFLEX"
-extern char data_020f07fd[]; // "[VAL"
-extern char data_020f0802[]; // "%d"
-extern char data_020f0805[]; // "[文字列" ("[String")
-extern char data_020f080d[]; // "[アイテム" ("[Item")
-extern char data_020f0817[]; // "[NUMBER]"
-extern char data_020f0820[]; // "[Number]"
-extern char data_020f0829[]; // "[数値" ("[numerical value")
-extern char data_020f082f[]; // "%d<W=%d>"
-extern char data_020f0838[]; // "<W=%d>%d"
-extern char data_020f0841[]; // "エラー" ("error")
-extern char data_020f0848[]; // "<SIZE="
-extern char data_020f084f[]; // "<SELECT_ITEM>"
-extern char data_020f085d[]; // "<PAGE_T="
-extern char data_020f0866[]; // "<PAGE>"
-extern char data_020f086d[]; // "<AUTO="
-extern char data_020f0874[]; // "<ADD>"
-extern char data_020f087a[]; // "<TIME="
-extern char data_020f0881[]; // "<PAD_WAIT>"
-extern char data_020f088c[]; // "<PAD_T="
-extern char data_020f0894[]; // "<PAD_WAIT_NOCUR>"
-extern char data_020f08a5[]; // "<WIN_ON>"
-extern char data_020f08ae[]; // "<WIN_OFF>"
-extern char data_020f08b8[]; // "<CEN_ON>"
-extern char data_020f08c1[]; // "<CEN_OFF>"
-extern char data_020f08cb[]; // "<ALL_RECOVER="
-extern char data_020f08d9[]; // "<ST="
-extern char data_020f08de[]; // "<X="
-extern char data_020f08e2[]; // "<Y="
-extern char data_020f08e6[]; // "<XY="
-extern char data_020f08eb[]; // "<W="
-extern char data_020f08ef[]; // "<H="
-extern char data_020f08f3[]; // "<WH="
-extern char data_020f08f8[]; // "<YESNO>"
-extern char data_020f0900[]; // "<NOYES>"
-extern char data_020f0908[]; // "<YESNO_NOTSE>"
-extern char data_020f0916[]; // "<YESNO_NOTSE_IIE>"
-extern char data_020f0928[]; // "<UKEYAME>"
-extern char data_020f0932[]; // "<VOICE_VOLUME="
-extern char data_020f0941[]; // "<SEL_"
-extern char data_020f0947[]; // "<LB_"
-extern char data_020f094c[]; // "<JP_"
-extern char data_020f0951[]; // "<IF_SP>"
-extern char data_020f0959[]; // "<ELSE_SP>"
-extern char data_020f0963[]; // "<END_SP>"
-extern char data_020f096c[]; // "<IF_OTOKO>"
-extern char data_020f0977[]; // "<ELSE_OTOKO>"
-extern char data_020f0984[]; // "<END_OTOKO>"
-extern char data_020f0990[]; // "<IF_OTOKO_HOST>"
-extern char data_020f09a0[]; // "<ELSE_OTOKO_HOST>"
-extern char data_020f09b2[]; // "<END_OTOKO_HOST>"
-extern char data_020f09c3[]; // "<IF_SNPC>"
-extern char data_020f09cd[]; // "<ELSE_SNPC>"
-extern char data_020f09d9[]; // "<END_SNPC>"
-extern char data_020f09e4[]; // "<TURN="
-extern char data_020f09eb[]; // "<QUEST_SE>"
-extern char data_020f09f6[]; // "<ME_"
-extern char data_020f09fb[]; // "<SE_"
-extern char data_020f0a00[]; // "<QUEST="
-extern char data_020f0a08[]; // "<QUEST_HAN>"
-extern char data_020f0a14[]; // "<QUEST_FAILED>"
-extern char data_020f0a23[]; // "</QUEST>"
-extern char data_020f0a2c[]; // "<N_TURN>"
-extern char data_020f0a35[]; // "<END_R_TURN>"
-extern char data_020f0a42[]; // "<R_TURN>"
-extern char data_020f0a4b[]; // "<TURN_P>"
-extern char data_020f0a54[]; // "<EXC>"
-extern char data_020f0a5a[]; // "<QES>"
-extern char data_020f0a60[]; // "<YES>"
-extern char data_020f0a66[]; // "<NO>"
-extern char data_020f0a6b[]; // "<UKE>"
-extern char data_020f0a71[]; // "<YAME>"
-extern char data_020f0a78[]; // "<END>"
-extern char data_020f0a7e[]; // "<CLOSE>"
-extern char data_020f0a86[]; // "<SHAKE>"
-extern char data_020f0a8e[]; // "<N_WEST>"
-extern char data_020f0a97[]; // "<S_WEST>"
-extern char data_020f0aa0[]; // "<N_EAST>"
-extern char data_020f0aa9[]; // "<S_EAST>"
-extern char data_020f0ab2[]; // "?`" (jpn letter)
-extern char data_020f0ab5[]; // "??" (jpn letter)
-extern char data_020f0ab8[]; // "?O" (jpn letter)
-extern char data_020f0abb[]; // "<RECT="
-extern char data_020f0ac2[]; // "<WIN>"
-extern char data_020f0ac8[]; // "<CEN>"
-extern char data_020f0ace[]; // "<GYOU="
-extern char data_020f0ad5[]; // "<MOJI="
-extern char data_020f0adc[]; // "<COLOR="
-extern char data_020f0ae4[]; // "<SKIP>"
-extern char data_020f0aeb[]; // "」" (jpn closing quotation mark)
-
+int useless_function_to_emit_rodata()
+{
+    return useless_020e87f0[0] + useless_020e87fc[0] +
+        useless_020e8800[0] + useless_020e8804[0] +
+        useless_020e8808[0] + useless_020e880c[0] + 
+        useless_020e8810[0] + useless_020e8814[0];
+}
 
 extern char data_021086a4[]; // sound effect system?
 
@@ -297,7 +202,7 @@ void RenderGlyph2DToBuffer(void* buffer, short bufWidth, short bufHeight,
     {
         for (unsigned char i = 0; i < 4; i++)
         {
-            Blit1BitBitmapTo4BitPixelBuffer(x + data_020e881c[i], y + data_020e8824[i],
+            Blit1BitBitmapTo4BitPixelBuffer(x + s_xOffsets2[i], y + s_yOffsets2[i],
                 colorIndex, sourceBitmap, sourceWidth, sourceHeight,
                 buffer, bufWidth, bufHeight);
         }
@@ -339,7 +244,7 @@ void TextManager::RenderGlyph2D(BGTextUIControl *renderer, RenderGlyph *glyph, s
     {
         for (i = 0; i < 4; i++)
         {
-            renderer->RenderText(x + data_020e882c[i], y + data_020e8834[i], str,
+            renderer->RenderText(x + s_xOffsets1[i], y + s_yOffsets1[i], str,
                 fontSize, 1, &outX, &outY);
         }
         renderer->RenderText(x + 1, y + 1, str, fontSize, colorIndex, &outX, &outY);
@@ -883,7 +788,7 @@ void TextManager::InternalUpdate(unsigned int argNumTicks)
                     initialOption = 1;
                 unknown_2c8_ = 0;
                 // why does the compiler not allow overloading these?
-                ::ShowBinaryOptionDialogue(&dialogueOptions_90_, initialOption, data_020f07b4, data_020f07b9);
+                ::ShowBinaryOptionDialogue(&dialogueOptions_90_, initialOption, "はい", "いいえ");
                 chosenAnswer_954_ = initialOption;
                 unknown_19ba_ = true;
                 questionType_98c_ = 0;
@@ -904,7 +809,7 @@ void TextManager::InternalUpdate(unsigned int argNumTicks)
                 // enable OBJ layer
                 DISPCNT = (DISPCNT & ~0x1f00) | ((GetMainEnabledLayers() | 0x10) << 8);
                 Unknown_02065418(unknown_19cc_);
-                ::ShowBinaryOptionDialogue(&dialogueOptions_90_, 0, data_020f07c0, data_020f07c7);
+                ::ShowBinaryOptionDialogue(&dialogueOptions_90_, 0, "うける", "やめる");
                 chosenAnswer_954_ = 0;
                 unknown_19ba_ = true;
                 questionType_98c_ = 1;
@@ -1045,7 +950,7 @@ int TextManager::DrawFurigana(int x, int y, const unsigned short* mainText,
             char glyphString[3] = {0};
             glyphString[0] = dumbGlyph->characterBytes[0];
             glyphString[1] = dumbGlyph->characterBytes[1];
-            furiganaWidth += func_02042764(glyphString);
+            furiganaWidth += GetFuriganaSpacing(glyphString);
         }
         furiganaLength++;
     }
@@ -1112,7 +1017,7 @@ int TextManager::DrawFurigana(int x, int y, const unsigned short* mainText,
         char glyphString[3] = {0};
         glyphString[0] = glyph->characterBytes[0];
         glyphString[1] = glyph->characterBytes[1];
-        drawX += func_02042764(glyphString);
+        drawX += GetFuriganaSpacing(glyphString);
     }
 
     return furiganaLength - 1;
@@ -1521,7 +1426,10 @@ void TextManager::DrawNPCOverheadIcon()
     func_0202e7f4(maybeCamera, &worldPos, &pixelX, &pixelY);
     pixelX -= 12;
     pixelY -= 62;
-    SPRSprite* sprite = &res->overheadIcons_2b90_[data_020e87e0[unknown_195c_]];
+
+    static const unsigned char iconIndexLookup[] = { 13, 14 };
+
+    SPRSprite* sprite = &res->overheadIcons_2b90_[iconIndexLookup[unknown_195c_]];
     fix32_t fixX = MAKEFIX32(pixelX);
     fix32_t fixY = MAKEFIX32(pixelY);
     sprite->position_.x = fixX;
@@ -1588,7 +1496,15 @@ void TextManager::CheckAndHandleDialogueOption(unsigned int numTicks)
     else if (cancelPressed)
         selection = -2;
     chosenAnswer_954_ = selection;
-    (this->*data_020f079c[questionType])(selection);
+
+    static void (TextManager::*processingFunctionLookup[])(int) =
+    {
+        &ProcessYesNoInput,
+        &ProcessUkeYameInput,
+        &ProcessUnknownSevenWayInput
+    };
+
+    (this->*processingFunctionLookup[questionType])(selection);
 }
 
 void TextManager::ProcessYesNoInput(int input)
@@ -1760,7 +1676,7 @@ void TextManager::InternalProcessPendingMessage()
             if (unknown_1946_ <= 0)
                 unknown_19c4_ = false;
             fontSize = 10;
-            if (memcmp(sjisBuffer, data_020f07ce, 2) == 0)
+            if (memcmp(sjisBuffer, "「", 2) == 0)
             {
                 if (unknown_1942_ == 0)
                     unknown_19c4_ = false;
@@ -1862,15 +1778,22 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
     unsigned char fontSize = argFontSize;
     while (*input != 0)
     {
-        if (DoesStringBeginWith(input, data_020f07d1)) // character/party member names
+        if (DoesStringBeginWith(input, "○")) // character/party member names
         {
             GameState* gs = GameState::GetInstance();
-            char partyIndices[5] = {
+            char partyIndices[] = {
                 0, 0, func_0200ff0c(gs), func_0200ff04(gs), func_0200ff0c(gs)
             };
+
+            static const char* characterTypeLookup[] =
+            {
+                "○ホ主○○", "○ホスト○", "○ＰＣ○○", "○自主○○", "○先頭○○", NULL
+            }; // "lord", "host", "PC", "independent", "beginning"
+
+
             unsigned char i = 0;
             bool matchedString = false;
-            for (char** pTestString = data_020f0784; *pTestString != NULL; i++, pTestString++)
+            for (const char** pTestString = characterTypeLookup; *pTestString != NULL; i++, pTestString++)
             {
                 if (!DoesStringBeginWith(input + 2, *pTestString + 2))
                     continue;
@@ -1891,7 +1814,7 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
         if (ch == '[')
         {
             bool errorOccurred = false;
-            if (memcmp(input, data_020f07d4, 4) == 0)
+            if (memcmp(input, "[WPN", 4) == 0)
             {
                 input += 4;
                 PartyMember* member = (PartyMember*)GameState::GetInstance()->GetObject100(partyMemberIndex_1880_);
@@ -1912,37 +1835,37 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
                     }
                 }
             }
-            else if (memcmp(input, data_020f07d9, 6) == 0)
+            else if (memcmp(input, "[ACTER", 6) == 0)
             {
                 input += 6;
                 output += sprintf(output, actorBuffer_3ac_);
             }
-            else if (memcmp(input, data_020f07e0, 4) == 0)
+            else if (memcmp(input, "[SEL", 4) == 0)
             {
                 input += 4;
                 output += sprintf(output, selBuffer_3ec_);
             }
-            else if (memcmp(input, data_020f07e5, 7) == 0)
+            else if (memcmp(input, "[TARGET", 7) == 0)
             {
                 input += 7;
                 output += sprintf(output, targetBuffer_42c_);
             }
-            else if (memcmp(input, data_020f07ed, 7) == 0)
+            else if (memcmp(input, "[ACTION", 7) == 0)
             {
                 input += 7;
                 output += sprintf(output, actionBuffer_46c_);
             }
-            else if (memcmp(input, data_020f07f5, 7) == 0)
+            else if (memcmp(input, "[REFLEX", 7) == 0)
             {
                 input += 7;
                 output += sprintf(output, jpReflexBuffer_jp_33c_);
             }
-            else if (memcmp(input, data_020f07fd, 4) == 0)
+            else if (memcmp(input, "[VAL", 4) == 0)
             {
                 input += 4;
-                output += sprintf(output, data_020f0802, combatTextNumber_8ac_);
+                output += sprintf(output, "%d", combatTextNumber_8ac_);
             }
-            else if (memcmp(input, data_020f0805, 7) == 0)
+            else if (memcmp(input, "[文字列", 7) == 0) // string
             {
                 input += 7;
                 int stringIndex = func_020059b0(input) - 1;
@@ -1951,15 +1874,15 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
                 else
                     errorOccurred = true;
             }
-            else if (memcmp(input, data_020f080d, 9) == 0)
+            else if (memcmp(input, "[アイテム", 9) == 0) // item
             {
                 input += 9;
             }
-            else if (memcmp(input, data_020f0817, 8) == 0 || memcmp(input, data_020f0820, 8) == 0)
+            else if (memcmp(input, "[NUMBER]", 8) == 0 || memcmp(input, "[Number]", 8) == 0)
             {
                 input += 8;
             }
-            else if (memcmp(input, data_020f0829, 5) == 0)
+            else if (memcmp(input, "[数値", 5) == 0) // 'numerical value'
             {
                 input += 5;
                 int numberIndex = func_020059b0(input) - 1;
@@ -1974,17 +1897,17 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
                         switch (valueAlignments_8f1_[numberIndex])
                         {
                         case 0:
-                            output += sprintf(output, data_020f082f, number, spaceSizePixels);
+                            output += sprintf(output, "%d<W=%d>", number, spaceSizePixels);
                             break;
                         case 1:
-                            output += sprintf(output, data_020f0838, spaceSizePixels, number);
+                            output += sprintf(output, "<W=%d>%d", spaceSizePixels, number);
                             break;
                         default:
-                            output += sprintf(output, data_020f0802, number);
+                            output += sprintf(output, "%d", number);
                         }
                     }
                     else
-                        output += sprintf(output, data_020f0802, number);
+                        output += sprintf(output, "%d", number);
                 }
                 else
                     errorOccurred = true;
@@ -2001,18 +1924,18 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
                 input++;
             if (*input == 0)
             {
-                output += sprintf(output, data_020f0841);
+                output += sprintf(output, "エラー"); // error
                 break;
             }
             input++;
             if (errorOccurred)
-                output += sprintf(output, data_020f0841);
+                output += sprintf(output, "エラー"); // error
             continue;
         }
 
         if (ch == '<')
         {
-            if (memcmp(input, data_020f0848, 6) == 0)
+            if (memcmp(input, "<SIZE=", 6) == 0)
             {
                 // input pointer doesn't get advanced here...?
                 unsigned char newSize = func_020059b0(input + 6);
@@ -2032,7 +1955,7 @@ void TextManager::SubstituteJpnVariables(int argFontSize, const char* input, cha
                     break;
                 }
             }
-            if (memcmp(input, data_020f084f, 13) == 0)
+            if (memcmp(input, "<SELECT_ITEM>", 13) == 0)
             {
                 input += 13;
                 GameState* gs = GameState::GetInstance();
@@ -2123,8 +2046,10 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
         }
         if (nextCh == '<')
         {
-            const char* skippedTags[6];
-            COPY_ARRAY(skippedTags, data_020e8874);
+            const char* skippedTags[] =
+            {
+                "<INN=", "<CHURCH=", "<BANK>", "<SHOP", "RENKIN", NULL
+            };
             for (const char** pTag = skippedTags; *pTag != NULL; pTag++)
             {
                 if (DoesStringBeginWith(readCursor, *pTag))
@@ -2136,7 +2061,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 }
             }
 
-            if (CaseInsensitiveDoesStringBeginWith(readCursor, data_020f085d))
+            if (CaseInsensitiveDoesStringBeginWith(readCursor, "<PAGE_T="))
             {
                 int skipLength = 8;
                 pageTValue_1960_ = func_020059b0(readCursor + skipLength);
@@ -2151,14 +2076,14 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (CaseInsensitiveDoesStringBeginWith(readCursor, data_020f0866))
+            if (CaseInsensitiveDoesStringBeginWith(readCursor, "<PAGE>"))
             {
                 CopyControlWord(output, ControlWord_Page);
                 readCursor += 6;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f086d))
+            if (DoesStringBeginWith(readCursor, "<AUTO="))
             {
                 int skipLength = 6;
                 autoValue_195e_ = func_020059b0(readCursor + skipLength);
@@ -2173,14 +2098,14 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0874))
+            if (DoesStringBeginWith(readCursor, "<ADD>"))
             {
                 CopyControlWord(output, ControlWord_Add);
                 readCursor += 5;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f087a))
+            if (DoesStringBeginWith(readCursor, "<TIME="))
             {
                 int skipLength = 6;
                 int time = func_020059b0(readCursor + skipLength);
@@ -2199,14 +2124,14 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0881))
+            if (DoesStringBeginWith(readCursor, "<PAD_WAIT>"))
             {
                 CopyControlWord(output, ControlWord_PadWait);
                 readCursor += 10;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f088c))
+            if (DoesStringBeginWith(readCursor, "<PAD_T="))
             {
                 int skipLength = 7;
                 int time = func_020059b0(readCursor + skipLength);
@@ -2225,42 +2150,42 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0894))
+            if (DoesStringBeginWith(readCursor, "<PAD_WAIT_NOCUR>"))
             {
                 CopyControlWord(output, ControlWord_PadWaitNoCursor);
                 readCursor += 16;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08a5))
+            if (DoesStringBeginWith(readCursor, "<WIN_ON>"))
             {
                 CopyControlWord(output, ControlWord_WinOn);
                 readCursor += 8;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08ae))
+            if (DoesStringBeginWith(readCursor, "<WIN_OFF>"))
             {
                 CopyControlWord(output, ControlWord_WinOff);
                 readCursor += 9;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08b8))
+            if (DoesStringBeginWith(readCursor, "<CEN_ON>"))
             {
                 CopyControlWord(output, ControlWord_CenOn);
                 readCursor += 8;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08c1))
+            if (DoesStringBeginWith(readCursor, "<CEN_OFF>"))
             {
                 CopyControlWord(output, ControlWord_CenOff);
                 readCursor += 9;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08cb))
+            if (DoesStringBeginWith(readCursor, "<ALL_RECOVER="))
             {
                 int skipLength = 13;
                 recoveryParam_19c6_ = func_020059b0(readCursor + skipLength) != 0;
@@ -2308,7 +2233,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08d9))
+            if (DoesStringBeginWith(readCursor, "<ST="))
             {
                 int skipLength = 4;
                 char param1 = func_020059b0(readCursor + skipLength);
@@ -2343,7 +2268,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 tagSTArrayIndex_1956_++;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08de))
+            if (DoesStringBeginWith(readCursor, "<X="))
             {
                 int skipLength = 3;
                 short xParam = func_020059b0(readCursor + skipLength);
@@ -2360,7 +2285,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08e2))
+            if (DoesStringBeginWith(readCursor, "<Y="))
             {
                 int skipLength = 3;
                 short yParam = func_020059b0(readCursor + skipLength);
@@ -2377,7 +2302,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08e6))
+            if (DoesStringBeginWith(readCursor, "<XY="))
             {
                 short xParam = 0, yParam = 0;
                 int skipLength = 4;
@@ -2414,7 +2339,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08eb))
+            if (DoesStringBeginWith(readCursor, "<W="))
             {
                 int skipLength = 3;
                 short wParam = func_020059b0(readCursor + skipLength);
@@ -2431,7 +2356,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08ef))
+            if (DoesStringBeginWith(readCursor, "<H="))
             {
                 int skipLength = 3;
                 short hParam = func_020059b0(readCursor + skipLength);
@@ -2448,7 +2373,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08f3))
+            if (DoesStringBeginWith(readCursor, "<WH="))
             {
                 short wParam = 0, hParam = 0;
                 int skipLength = 4;
@@ -2485,42 +2410,42 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f08f8))
+            if (DoesStringBeginWith(readCursor, "<YESNO>"))
             {
                 CopyControlWord(output, ControlWord_YesNo);
                 readCursor += 7;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0900))
+            if (DoesStringBeginWith(readCursor, "<NOYES>"))
             {
                 CopyControlWord(output, ControlWord_NoYes);
                 readCursor += 7;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0908))
+            if (DoesStringBeginWith(readCursor, "<YESNO_NOTSE>"))
             {
                 CopyControlWord(output, ControlWord_YesNo_NotSe);
                 readCursor += 11;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0916))
+            if (DoesStringBeginWith(readCursor, "<YESNO_NOTSE_IIE>"))
             {
                 CopyControlWord(output, ControlWord_YesNo_NotSe_IIE);
                 readCursor += 15;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0928))
+            if (DoesStringBeginWith(readCursor, "<UKEYAME>"))
             {
                 CopyControlWord(output, ControlWord_UkeYame);
                 readCursor += 9;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0932))
+            if (DoesStringBeginWith(readCursor, "<VOICE_VOLUME="))
             {
                 int skipLength = 14;
                 int voiceVolumeArg = func_020059b0(readCursor + skipLength);
@@ -2538,7 +2463,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0941))
+            if (DoesStringBeginWith(readCursor, "<SEL_"))
             {
                 indexedControl = ControlWord_SelBase;
                 char selIndex = readCursor[5] - '0';
@@ -2548,7 +2473,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0947))
+            if (DoesStringBeginWith(readCursor, "<LB_"))
             {
                 indexedControl = ControlWord_LBBase;
                 unsigned short labelIndex = readCursor[4] - 0x40;
@@ -2558,7 +2483,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f094c))
+            if (DoesStringBeginWith(readCursor, "<JP_"))
             {
                 indexedControl = ControlWord_JPBase;
                 unsigned short labelIndex = readCursor[4] - 0x40;
@@ -2568,7 +2493,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0951))
+            if (DoesStringBeginWith(readCursor, "<IF_SP>"))
             {
                 // from lua scripting know this is checking single-player
                 // vs multiplayer, not sure what exactly it's calculating to check this
@@ -2590,24 +2515,24 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 else
                 {
                     isSinglePlayer = false;
-                    AdvanceTextCursorTo(&readCursor, data_020f0959, 9);
+                    AdvanceTextCursorTo(&readCursor, "<ELSE_SP>", 9);
                 }
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0959))
+            if (DoesStringBeginWith(readCursor, "<ELSE_SP>"))
             {
                 if (!isSinglePlayer)
                     readCursor += 9;
                 else
-                    AdvanceTextCursorTo(&readCursor, data_020f0963, 8);
+                    AdvanceTextCursorTo(&readCursor, "<END_SP>", 8);
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0963))
+            if (DoesStringBeginWith(readCursor, "<END_SP>"))
             {
                 readCursor += 8;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f096c))
+            if (DoesStringBeginWith(readCursor, "<IF_OTOKO>"))
             {
                 GameState* gs = GameState::GetInstance();
                 Object3D* leader = gs->GetObject100(func_0200ff0c(gs));
@@ -2621,24 +2546,24 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 else
                 {
                     isMale = false;
-                    AdvanceTextCursorTo(&readCursor, data_020f0977, 12);
+                    AdvanceTextCursorTo(&readCursor, "<ELSE_OTOKO>", 12);
                 }
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0977))
+            if (DoesStringBeginWith(readCursor, "<ELSE_OTOKO>"))
             {
                 if (!isMale)
                     readCursor += 12;
                 else
-                    AdvanceTextCursorTo(&readCursor, data_020f0984, 11);
+                    AdvanceTextCursorTo(&readCursor, "<END_OTOKO>", 11);
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0984))
+            if (DoesStringBeginWith(readCursor, "<END_OTOKO>"))
             {
                 readCursor += 11;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0990))
+            if (DoesStringBeginWith(readCursor, "<IF_OTOKO_HOST>"))
             {
                 Object3D* host = GameState::GetInstance()->GetObject100(0);
                 readCursor += 15;
@@ -2650,24 +2575,24 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 else
                 {
                     isHostMale = false;
-                    AdvanceTextCursorTo(&readCursor, data_020f09a0, 17);
+                    AdvanceTextCursorTo(&readCursor, "<ELSE_OTOKO_HOST>", 17);
                 }
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09a0))
+            if (DoesStringBeginWith(readCursor, "<ELSE_OTOKO_HOST>"))
             {
                 if (!isHostMale)
                     readCursor += 17;
                 else
-                    AdvanceTextCursorTo(&readCursor, data_020f09b2, 16);
+                    AdvanceTextCursorTo(&readCursor, "<END_OTOKO_HOST>", 16);
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09b2))
+            if (DoesStringBeginWith(readCursor, "<END_OTOKO_HOST>"))
             {
                 readCursor += 16;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09c3))
+            if (DoesStringBeginWith(readCursor, "<IF_SNPC>"))
             {
                 // from testing IF_SNPC is something like 'supporting NPC', 
                 // it's true when you have an NPC companion (multiplayer companions
@@ -2679,24 +2604,24 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 else
                 {
                     isSupportingNPCPresent = false;
-                    AdvanceTextCursorTo(&readCursor, data_020f09cd, 11);
+                    AdvanceTextCursorTo(&readCursor, "<ELSE_SNPC>", 11);
                 }
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09cd))
+            if (DoesStringBeginWith(readCursor, "<ELSE_SNPC>"))
             {
                 if (!isSupportingNPCPresent)
                     readCursor += 11;
                 else
-                    AdvanceTextCursorTo(&readCursor, data_020f09d9, 10);
+                    AdvanceTextCursorTo(&readCursor, "<END_SNPC>", 10);
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09d9))
+            if (DoesStringBeginWith(readCursor, "<END_SNPC>"))
             {
                 readCursor += 10;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09e4))
+            if (DoesStringBeginWith(readCursor, "<TURN="))
             {
                 int skipLength = 6;
                 float angle = func_020054f0(readCursor + skipLength);
@@ -2712,14 +2637,14 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 turnAngle_1840_ = angle * 4096.0f;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09eb))
+            if (DoesStringBeginWith(readCursor, "<QUEST_SE>"))
             {
                 CopyControlWord(output, ControlWord_QuestSE);
                 readCursor += 10;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09f6))
+            if (DoesStringBeginWith(readCursor, "<ME_"))
             {
                 int skipLength = 4;
                 int meIndex = func_020059b0(readCursor + skipLength);
@@ -2734,7 +2659,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f09fb))
+            if (DoesStringBeginWith(readCursor, "<SE_"))
             {
                 int skipLength = 4;
                 int seLookupIndex = func_020059b0(readCursor + skipLength);
@@ -2746,8 +2671,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 }
                 unsigned short control = ControlWord_SEBase;
                 unsigned short i = 0;
-                short lookupTable[2];
-                COPY_ARRAY(lookupTable, data_020e87dc.seIndices);
+                short lookupTable[2] = { 14, -1 };
                 for (; lookupTable[i] >= 0; i++)
                 {
                     if (seLookupIndex == lookupTable[i])
@@ -2761,7 +2685,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a00))
+            if (DoesStringBeginWith(readCursor, "<QUEST="))
             {
                 int skipLength = 7;
                 short questID = func_020059b0(readCursor + skipLength);
@@ -2777,123 +2701,122 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a08))
+            if (DoesStringBeginWith(readCursor, "<QUEST_HAN>"))
             {
                 CopyControlWord(output, ControlWord_QuestHan);
                 readCursor += 11;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a14))
+            if (DoesStringBeginWith(readCursor, "<QUEST_FAILED>"))
             {
                 CopyControlWord(output, ControlWord_QuestFailed);
                 readCursor += 14;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a23))
+            if (DoesStringBeginWith(readCursor, "</QUEST>"))
             {
                 CopyControlWord(output, ControlWord_SlashQuest);
                 readCursor += 8;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a2c))
+            if (DoesStringBeginWith(readCursor, "<N_TURN>"))
             {
                 CopyControlWord(output, ControlWord_NTurn);
                 readCursor += 8;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a35))
+            if (DoesStringBeginWith(readCursor, "<END_R_TURN>"))
             {
                 CopyControlWord(output, ControlWord_EndRTurn);
                 readCursor += 12;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a42))
+            if (DoesStringBeginWith(readCursor, "<R_TURN>"))
             {
                 CopyControlWord(output, ControlWord_RTurn);
                 readCursor += 8;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a4b))
+            if (DoesStringBeginWith(readCursor, "<TURN_P>"))
             {
                 CopyControlWord(output, ControlWord_TurnP);
                 readCursor += 8;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a54))
+            if (DoesStringBeginWith(readCursor, "<EXC>"))
             {
                 CopyControlWord(output, ControlWord_Exclamation);
                 readCursor += 5;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a5a))
+            if (DoesStringBeginWith(readCursor, "<QES>"))
             {
                 CopyControlWord(output, ControlWord_Question);
                 readCursor += 5;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a60))
+            if (DoesStringBeginWith(readCursor, "<YES>"))
             {
                 CopyControlWord(output, ControlWord_Yes);
                 readCursor += 5;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a66))
+            if (DoesStringBeginWith(readCursor, "<NO>"))
             {
                 CopyControlWord(output, ControlWord_No);
                 readCursor += 4;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a6b))
+            if (DoesStringBeginWith(readCursor, "<UKE>"))
             {
                 CopyControlWord(output, ControlWord_Uke);
                 readCursor += 5;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a71))
+            if (DoesStringBeginWith(readCursor, "<YAME>"))
             {
                 CopyControlWord(output, ControlWord_Yame);
                 readCursor += 6;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a78))
+            if (DoesStringBeginWith(readCursor, "<END>"))
             {
                 CopyControlWord(output, ControlWord_End);
                 readCursor += 5;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a7e))
+            if (DoesStringBeginWith(readCursor, "<CLOSE>"))
             {
                 CopyControlWord(output, ControlWord_Close);
                 readCursor += 7;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a86))
+            if (DoesStringBeginWith(readCursor, "<SHAKE>"))
             {
                 CopyControlWord(output, ControlWord_Shake);
                 readCursor += 7;
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a8e))
+            if (DoesStringBeginWith(readCursor, "<N_WEST>"))
             {
                 // can't match this format just yet, need to use an actual string literal
-                char nwString[3];
-                COPY_ARRAY(nwString, data_020e87dc.nwText);
+                char nwString[] = "\xea\x43";
                 unsigned short nwCharSJIS;
                 memcpy(&nwCharSJIS, nwString, 2);
                 CopyControlWord(output, nwCharSJIS);
@@ -2901,10 +2824,9 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0a97))
+            if (DoesStringBeginWith(readCursor, "<S_WEST>"))
             {
-                char swString[3];
-                COPY_ARRAY(swString, data_020e87dc.swText);
+                char swString[] = "\xea\x44";
                 unsigned short swCharSJIS;
                 memcpy(&swCharSJIS, swString, 2);
                 CopyControlWord(output, swCharSJIS);
@@ -2912,10 +2834,9 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0aa0))
+            if (DoesStringBeginWith(readCursor, "<N_EAST>"))
             {
-                char neString[3];
-                COPY_ARRAY(neString, data_020e87dc.neText);
+                char neString[] = "\xea\x45";
                 unsigned short neCharSJIS;
                 memcpy(&neCharSJIS, neString, 2);
                 CopyControlWord(output, neCharSJIS);
@@ -2923,10 +2844,9 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
                 output += 2;
                 continue;
             }
-            if (DoesStringBeginWith(readCursor, data_020f0aa9))
+            if (DoesStringBeginWith(readCursor, "<S_EAST>"))
             {
-                char seString[3];
-                COPY_ARRAY(seString, data_020e87dc.seText);
+                char seString[] = "\xea\x46";
                 unsigned short seCharSJIS;
                 memcpy(&seCharSJIS, seString, 2);
                 CopyControlWord(output, seCharSJIS);
@@ -2938,7 +2858,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
         if (*readCursor >= 'A' && *readCursor <= 'Z')
         {
             char letterIndex = *readCursor - 'A';
-            memcpy(output, data_020f0ab2, 2);
+            memcpy(output, JPSTRING_UPPER_A, 2);
             output[1] += letterIndex;
             output += 2;
             readCursor++;
@@ -2947,7 +2867,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
         if (*readCursor >= 'a' && *readCursor <= 'z')
         {
             char letterIndex = *readCursor - 'a';
-            memcpy(output, data_020f0ab5, 2);
+            memcpy(output, JPSTRING_LOWER_A, 2);
             output[1] += letterIndex;
             output += 2;
             readCursor++;
@@ -2956,7 +2876,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
         if (*readCursor >= '0' && *readCursor <= '9')
         {
             char number = *readCursor - '0';
-            memcpy(output, data_020f0ab8, 2);
+            memcpy(output, JPSTRING_DIGIT_0, 2);
             output[1] += number;
             output += 2;
             readCursor++;
@@ -2965,10 +2885,9 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
 
         bool foundSpecialCharacter = false;
         int specialCharIdx = 0;
-        char specialCharLookup[14];
-        COPY_ARRAY(specialCharLookup, data_020e883c);
-        char replacementLookup[25];
-        COPY_ARRAY(replacementLookup, data_020e888c);
+        char specialCharLookup[] = "-!?[]{}()~,.a";
+        char replacementLookup[] = "－！？「」「」（）～、．";
+
         for (; specialCharLookup[specialCharIdx] != 'a'; specialCharIdx++)
         {
             if (*readCursor == specialCharLookup[specialCharIdx])
@@ -2984,8 +2903,7 @@ void TextManager::SubstituteJpnTags(char* input, char* output)
             continue;
 
         specialCharIdx = 0;
-        char skippedCharLookup[21];
-        COPY_ARRAY(skippedCharLookup, data_020e885e);
+        char skippedCharLookup[] = "+*/%&|=:;<>$@#^_" "\\" "\"" "\'" "a";
         for (; skippedCharLookup[specialCharIdx] != 'a'; specialCharIdx++)
         {
             if (*readCursor == skippedCharLookup[specialCharIdx])
@@ -3029,7 +2947,7 @@ char* TextManager::HandleImmediateTags(char* input)
     npcReactionSoundPlaying_19b7_ = false;
     while (moreTagsToGo)
     {
-        if (DoesStringBeginWith(input, data_020f0a2c)) // <N_TURN>
+        if (DoesStringBeginWith(input, "<N_TURN>")) // <N_TURN>
         {
             npcAngleToUse_1844_ = npcPriorRotation_183c_;
             npcTurnInProgress_19b6_ = false;
@@ -3037,7 +2955,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (DoesStringBeginWith(input, data_020f0a54)) // <EXC>
+        if (DoesStringBeginWith(input, "<EXC>"))
         {
             npcReactionSoundTimer_1959_ = 60;
             npcReactionSoundPlaying_19b7_ = true;
@@ -3047,7 +2965,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (DoesStringBeginWith(input, data_020f0a5a)) // <QES>
+        if (DoesStringBeginWith(input, "<QES>"))
         {
             npcReactionSoundTimer_1959_ = 60;
             npcReactionSoundPlaying_19b7_ = true;
@@ -3057,7 +2975,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0abb)) // <RECT=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<RECT="))
         {
             bool outOfTagParameters = false;
             
@@ -3141,21 +3059,21 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0ac2)) // <WIN>
+        if (CaseInsensitiveDoesStringBeginWith(input, "<WIN>"))
         {
             showWindow_19b1_ = 0;
             input += 5;
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0ac8)) // <CEN>
+        if (CaseInsensitiveDoesStringBeginWith(input, "<CEN>"))
         {
             cenTag_19b8_ = 1;
             input += 5;
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0ace)) // <GYOU=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<GYOU="))
         {
             int tagLength = 6;
             int argument = func_020059b0(input + 6);
@@ -3172,7 +3090,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0ad5)) // <MOJI=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<MOJI="))
         {
             int argReadOffset = 6;
             int totalTagLength = 6;
@@ -3207,7 +3125,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
         
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0adc)) // <COLOR=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<COLOR="))
         {
             int argReadOffset = 7;
             int totalTagLength = 7;
@@ -3218,16 +3136,28 @@ char* TextManager::HandleImmediateTags(char* input)
                 totalTagLength++;
             }
 
+            typedef char JPNColorName[3];
+            static const JPNColorName colorNameLookup[10] =
+            {
+                "白", "茶", "赤", "黄", "緑", "青", "紫", "水", "灰", ""
+            };
+
+            static const unsigned short colorValueLookup[10] =
+            {
+                0x7fff, 0x01ff, 0x1f, 0x3ff, 0x3e0, 0x7c00,
+                0x7c1f, 0x7fe0, 0x3def, 0
+            };
+
             bool outOfTagParameters = false;
             char jpnColorName[3] = {0};
             char jpnColorNameIdx = 0;
             memcpy(jpnColorName, input + argReadOffset, 2);
 
-            for (; data_020e88a5[jpnColorNameIdx][0] != 0; jpnColorNameIdx++)
+            for (; colorNameLookup[jpnColorNameIdx][0] != 0; jpnColorNameIdx++)
             {
-                if (memcmp(jpnColorName, data_020e88a5[jpnColorNameIdx], 2) != 0)
+                if (memcmp(jpnColorName, colorNameLookup[jpnColorNameIdx], 2) != 0)
                     continue;
-                color_187c_ = data_020e884a[jpnColorNameIdx];
+                color_187c_ = colorValueLookup[jpnColorNameIdx];
                 input += totalTagLength + 1;
                 outOfTagParameters = true;
                 break;
@@ -3286,7 +3216,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0ae4)) // <SKIP>
+        if (CaseInsensitiveDoesStringBeginWith(input, "<SKIP>"))
         {
             skipTag_19bb_ = false;
             input += 6;
@@ -3428,7 +3358,7 @@ void TextManager::ComputeSpeaker()
         }
         if (!IsWordControl(*text))
         {
-            if (memcmp(text, data_020f07ce, 2) == 0)
+            if (memcmp(text, "「", 2) == 0)
             {
                 speakerDifference_19c2_ = false;
                 break;
@@ -3447,7 +3377,7 @@ void TextManager::ComputeSpeaker()
             break;
         if (!IsWordControl(*text))
         {
-            if (memcmp(text, data_020f0aeb, 2) == 0)
+            if (memcmp(text, "」", 2) == 0)
             {
                 var2 = 0;
                 unknown_1946_ = -1;
@@ -3457,7 +3387,7 @@ void TextManager::ComputeSpeaker()
                 var4 = true;
                 break;
             }
-            if (memcmp(text, data_020f07ce, 2) == 0)
+            if (memcmp(text, "「", 2) == 0)
                 break;
         }
         text++;
@@ -3746,8 +3676,13 @@ void TextManager::GetBoxShakeOffset(int *outX, int *outY)
     unknown_19cd_ = 1;
     unknown_40_ = 0;
     int index = boxShakeTimer_195d_ & 3;
-    *outX = data_020e8818[index];
-    *outY = data_020e87f4[index];
+
+    // note: shake x values are { -2, 0, 0, 0 }
+    // and y values are { 0, 0, -3, 0 }
+    // but we can't make them local bc of data ordering being a pain
+
+    *outX = s_shakeXValues[index];
+    *outY = s_shakeYValues[index];
 }
 
 #endif
