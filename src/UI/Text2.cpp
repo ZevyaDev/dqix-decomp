@@ -13,6 +13,38 @@
 #include <globaldefs.h>
 #include <asmhacks.h>
 
+// this TU has a ton of string literals not in the string pool as well as 
+// rodata of the same length that should really be function local (including
+// some rodata that's never used), so a few hacks are needed to force the right
+// order. You can safely ignore anything that begins with useless_...
+// (and accept my sincerest apologies for this mess)
+static const char* const useless_stringOrderingHack[] =
+{
+    "YESNO_NOTSE_IIE>",
+    "PAD_WAIT_NOCUR>",
+    "W=", "X=", 
+    "ST=", "JP_", "/XR", "NO>", "WH=", "LB_", "XY=", "XR=",
+    "ART_", "NOM_", "END>", "QES>", "EXC>", "DAT_", "PLR_", "ADD>", "UKE>",
+    "HERO", "YES>", "STR_", "ACC_", "VAL_", "DEF_", "SGL_", "GEN_", "val_",
+    "<INN=", "<SHOP", "TURN=", "YAME>", "TIME=", "SIZE=", "ACTOR", "PAGE>", "AUTO=",
+    "ACTION", "REFLEX", "QUEST=", "PAD_T=", "CLOSE>", "SHAKE>", "/TITLE", "YESNO>", 
+    "NOYES>", "<BANK>", "RENKIN", "LEADER", "INDEF_", "I_NAME", "M_NAME", "TARGET",
+    "WIN_ON>", "CEN_ON>", "/QUEST>", "N_TURN>", "R_TURN>", "TURN_P>", "PAGE_T=",
+    "WIN_OFF>", "CEN_OFF>", "<CHURCH=", "UKEYAME>", "TMAP_SEC",
+    "PAD_WAIT>", "QUEST_SE>", "ADDRESSEE",
+    "QUEST_HAN>",
+    "END_R_TURN>",
+    "YESNO_NOTSE>", "ALL_RECOVER=",
+    "QUEST_FAILED>",
+};
+
+void useless_function_to_add_missing_rodata()
+{
+    static const char a = 15, b = 3;
+    static const unsigned char c[] = { 0xe0, 0, 0x44 };
+    static const unsigned char d[] = { 0x84, 0, 0};
+}
+
 extern "C"
 {
     // probably atoi
@@ -83,115 +115,13 @@ extern "C"
     void func_ov017_021a5ab0(void*);
 }
 
+static const short s_yOffsets2[] = { 1, 0, 2, 1 };
+static const short s_yOffsets1[] = { 1, 0, 2, 1 };
+static const short s_xOffsets1[] = { 0, 1, 1, 2 };
+static const short s_xOffsets2[] = { 0, 1, 1, 2 };
+
 extern char data_02109bf4[];
 extern char data_02108760[]; // sound effect system?
-
-template<class FuncPtr>
-struct TextProcessingCallback
-{
-    const char* tag;
-    FuncPtr callback;
-};
-
-struct Struct_020e7e04
-{
-    char unk_0[2];
-    unsigned short newlineWord;
-    char unk_4[0x8];
-    char shakeXValues[12];
-    char shakeYValues[12];
-    short array_24[2];
-} extern const data_020e7e04;
-
-extern const unsigned char data_020e7e08[];
-extern const char data_020e7e10[12];
-extern const char data_020e7e1c[12];
-extern const char data_020e7e30[5];
-extern const char data_020e7e35[7];
-extern const short data_020e7e3c[];
-extern const short data_020e7e44[];
-extern const short data_020e7e4c[];
-extern const short data_020e7e54[];
-extern const char* data_020e7e74[6];
-
-extern char data_020f0746[]; // "<INN="
-extern char data_020f074c[]; // "<SHOP"
-extern char data_020f0752[]; // "TURN="
-extern char data_020f0758[]; // "TIME="
-extern char data_020f075e[]; // "SIZE="
-extern char data_020f0764[]; // "ACTOR"
-extern char data_020f076a[]; // "PAGE>"
-extern char data_020f0770[]; // "AUTO="
-extern char data_020f0776[]; // "PAD_T="
-extern char data_020f077d[]; // "CLOSE>"
-extern char data_020f0784[]; // "SHAKE>"
-extern char data_020f078b[]; // "/TITLE"
-extern char data_020f0792[]; // "YESNO>"
-extern char data_020f0799[]; // "NOYES>"
-extern char data_020f07a0[]; // "<BANK>"
-extern char data_020f07a7[]; // "RENKIN"
-extern char data_020f07ae[]; // "LEADER"
-extern char data_020f07b5[]; // "QUEST="
-extern char data_020f07bc[]; // "INDEF_"
-extern char data_020f07c3[]; // "I_NAME"
-extern char data_020f07ca[]; // "M_NAME"
-extern char data_020f07d1[]; // "TARGET"
-extern char data_020f07d8[]; // "ACTION"
-extern char data_020f07df[]; // "REFLEX"
-extern char data_020f07e6[]; // "WIN_ON>"
-extern char data_020f07ee[]; // "CEN_ON>"
-extern char data_020f07f6[]; // "/QUEST>"
-extern char data_020f07fe[]; // "N_TURN>"
-extern char data_020f0806[]; // "R_TURN>"
-extern char data_020f080e[]; // "TURN_P>"
-extern char data_020f0816[]; // "PAGE_T="
-extern char data_020f081e[]; // "WIN_OFF>"
-extern char data_020f0827[]; // "CEN_OFF>"
-extern char data_020f0830[]; // "<CHURCH="
-extern char data_020f0839[]; // "UKEYAME>"
-extern char data_020f0842[]; // "TMAP_SEC"
-extern char data_020f084b[]; // "PAD_WAIT>"
-extern char data_020f0855[]; // "QUEST_SE>"
-extern char data_020f085f[]; // "ADDRESSEE"
-extern char data_020f0869[]; // "QUEST_HAN>"
-extern char data_020f0874[]; // "END_R_TURN>"
-extern char data_020f0880[]; // "ALL_RECOVER="
-extern char data_020f088d[]; // "YESNO_NOTSE>"
-extern char data_020f089a[]; // "QUEST_FAILED>"
-extern char data_020f08a8[]; // "PAD_WAIT_NOCUR>"
-extern void (TextManager::*data_020f08b8[2])(int);
-extern char data_020f08dc[]; // "//"
-extern char data_020f08df[]; // "%d<W=%d>"
-extern char data_020f08e8[]; // "<W=%d>%d"
-extern char data_020f08f1[]; // "%d"
-extern char data_020f08f4[]; // "< >"
-extern char data_020f08f8[]; // "_"
-extern char data_020f08fa[]; // "<%s>"
-extern char data_020f08ff[]; // "<IF_"
-extern char data_020f0904[]; // "[WPN"
-extern char data_020f0909[]; // "[ACTER" (typo?)
-extern char data_020f0910[]; // "error"
-extern char data_020f0916[]; // "CAP>"
-extern char data_020f091b[]; // "<VOICE_VOLUME="
-extern char data_020f092a[]; // "<ME_"
-extern char data_020f092f[]; // "<SE_"
-extern char data_020f0934[]; // "<N_TURN>"
-extern char data_020f093d[]; // "<EXC>"
-extern char data_020f0943[]; // "<QES>"
-extern char data_020f0949[]; // "<RECT="
-extern char data_020f0950[]; // "<WIN>"
-extern char data_020f0956[]; // "<CEN>"
-extern char data_020f095c[]; // "<GYOU="
-extern char data_020f0963[]; // "<MOJI="
-extern char data_020f096a[]; // "<COLOR="
-extern char data_020f0972[]; // "<SKIP>"
-extern char data_020f0979[]; // "*:"
-extern char data_020f097c[]; // "*<:>"
-extern char data_020f0981[]; // "<PAGE>"
-extern char data_020f0988[]; // "//"
-extern char data_020f098c[]; // "[-]"
-extern char data_020f0990[]; // "-"
-extern char data_020f0992[]; // "\n" (the special character, not backslash and an n)
 
 void ShowBinaryOptionDialogue(DialogueOptionManager* dialogue, int defaultOption, const char* optionA, const char* optionB)
 {
@@ -258,7 +188,7 @@ void TextManager::RenderGlyph2D(BGTextUIControl *renderer, RenderGlyph *glyph, s
     {
         for (unsigned char i = 0; i < 4; i++)
         {
-            renderer->RenderText(x + data_020e7e4c[i], y + data_020e7e44[i], str,
+            renderer->RenderText(x + s_xOffsets1[i], y + s_yOffsets1[i], str,
                 10, 1, &outX, &outY, fontIndex_19dc_);
         }
         renderer->RenderText(x + 1, y + 1, str, 10, colorIndex, &outX, &outY, fontIndex_19dc_);
@@ -1166,10 +1096,10 @@ void TextManager::InternalDraw(bool use2D)
                         if (effects & 0x80)
                         {
                             for (i = 0; i < 4; i++)
-                            {
+                            {                                
                                 short baseX = offsetX;
                                 short baseY = offsetY - 116;
-                                BlitGlyphTo4BitPixelBuffer(data_020e7e54[i] + baseX, data_020e7e3c[i] + baseY, 
+                                BlitGlyphTo4BitPixelBuffer(s_xOffsets2[i] + baseX, s_yOffsets2[i] + baseY, 
                                     glyph, staging, 256, 96, 15, fontIndex);
                             }
                             short baseX = offsetX;
@@ -1286,7 +1216,10 @@ void TextManager::DrawNPCOverheadIcon()
     func_0202ec84(maybeCamera, &worldPos, &pixelX, &pixelY);
     pixelX -= 12;
     pixelY -= 62;
-    SPRSprite* sprite = &res->overheadIcons_2b90_[data_020e7e08[unknown_195c_]];
+
+    static const unsigned char iconIndexLookup[] = { 13, 14 };
+
+    SPRSprite* sprite = &res->overheadIcons_2b90_[iconIndexLookup[unknown_195c_]];
     fix32_t fixX = MAKEFIX32(pixelX);
     fix32_t fixY = MAKEFIX32(pixelY);
     sprite->position_.x = fixX;
@@ -1353,7 +1286,14 @@ void TextManager::CheckAndHandleDialogueOption(unsigned int numTicks)
     else if (cancelPressed)
         selection = -2;
     chosenAnswer_954_ = selection;
-    (this->*data_020f08b8[questionType])(selection);
+
+    static void (TextManager::*processingFunctionLookup[])(int) =
+    {
+        &ProcessYesNoInput,
+        &ProcessUkeYameInput
+    };
+
+    (this->*processingFunctionLookup[questionType])(selection);
 }
 
 void TextManager::ProcessYesNoInput(int input)
@@ -1467,7 +1407,7 @@ void TextManager::InternalProcessPendingMessage()
             unknown_19c4_ = true;
             if (unknown_1946_ <= 0)
                 unknown_19c4_ = false;
-            if (memcmp(srcCursor, data_020f08dc, 2) == 0)
+            if (memcmp(srcCursor, "//", 2) == 0)
             {
                 if (unknown_1942_ == 0)
                     unknown_19c4_ = false;
@@ -1629,11 +1569,9 @@ CBool DoesGermanTextEndWithSLike(const char* text)
 {
     if (func_0200fb08(GameState::GetInstance()) == 3)
     {
-        char regularCharacters[7];
-        COPY_ARRAY(regularCharacters, data_020e7e35);
+        char regularCharacters[] = "sSxXzZ";
 
-        char eszett[5];
-        COPY_ARRAY(eszett, data_020e7e30);
+        char eszett[] = "<ss>";
 
         int length = func_020d2ff0(text);
         if (length != 0)
@@ -1694,24 +1632,29 @@ void ProcessVALTag(const char* input, char** ppOutput, TextManager* manager, int
         switch (alignment)
         {
         case 0: // pad on the right?
-            *ppOutput += sprintf(*ppOutput, data_020f08df, value, padding);
+            *ppOutput += sprintf(*ppOutput, "%d<W=%d>", value, padding);
             break;
         case 1: // pad on the left?
-            *ppOutput += sprintf(*ppOutput, data_020f08e8, padding, value);
+            *ppOutput += sprintf(*ppOutput, "<W=%d>%d", padding, value);
             break;
         default:
-            *ppOutput += sprintf(*ppOutput, data_020f08f1, value);
+            *ppOutput += sprintf(*ppOutput, "%d", value);
             break;
         }
     }
     else
     {
-        *ppOutput += sprintf(*ppOutput, data_020f08f1, value);
+        *ppOutput += sprintf(*ppOutput, "%d", value);
     }
 }
 
 typedef void(*PFNProcessVALTag)(const char*, char**, TextManager*, int);
-extern const TextProcessingCallback<PFNProcessVALTag> data_020e7e5c[];
+
+struct TextProcessingCallback
+{
+    const char* tag;
+    PFNProcessVALTag callback;
+};
 
 void TextManager::SubstituteValueTags(const char *input, char *argOutput)
 {
@@ -1729,10 +1672,17 @@ void TextManager::SubstituteValueTags(const char *input, char *argOutput)
             const char* tagEnd = GetTextTagEnd((char*)input); // don't remove this cast
             if (tagEnd != NULL)
             {
+                static const TextProcessingCallback valTagLookup[] =
+                {
+                    { "val_", &ProcessVALTag },
+                    { "VAL_", &ProcessVALTag },
+                    { NULL, NULL }
+                };
+
                 bool processedTag = false;
-                const TextProcessingCallback<PFNProcessVALTag>* candidate;
+                const TextProcessingCallback* candidate;
                 const char* tagInterior = input + 1;
-                for (candidate = data_020e7e5c; candidate->tag != NULL; candidate++)
+                for (candidate = valTagLookup; candidate->tag != NULL; candidate++)
                 {
                     if (!DoesStringBeginWith(tagInterior, candidate->tag))
                         continue;
@@ -1812,7 +1762,7 @@ void TextManager::SubstituteUnsupportedCharacters(char* input, char* output, uns
             continue;
         }
 
-        memcpy(output, data_020f08f4, 3);
+        memcpy(output, "< >", 3);
         input++;
         output += 3;
     }
@@ -2407,11 +2357,24 @@ struct ConditionProcessor
 };
 typedef char TagWord[12];
 
-extern const TagWord data_020e80cc[];
-extern const ConditionProcessor data_020e833c[];
-
 void BuildConditionTag(const ConditionProcessor::TagWordSet& words, char* out)
 {
+    static const TagWord tagWordLookup[] = 
+    {
+        "ACTION", "ACTOR", "CONSONANT", "ELSE",
+        "ENDIF", "F", "FEMALE", "FR", "FR VAL_1",
+        "FR VAL_2", "FR VAL_3", "FR VAL_4", 
+        "HERO", "HOST", "I", "I1", "I2", "IF",
+        "LAST_LETTER", "LEADER", "M", "MALE",
+        "MFN", "MIXED", "N", "NAME", "NAME1", "NOT",
+        "PARTY", "PLR", "PLRNOUN", "PR", "S_DE",
+        "S_DE_ACTOR", "S_DE_TARGET", "S_I", "S_M",
+        "SING", "SING VAL_1", "SING VAL_2", "SING VAL_3",
+        "SING VAL_4", "SING VAL_5", "SOLO", "SP",
+        "TARGET", "VOCATION", "VOWEL", "ADDRESSEE",
+        "ALONE", "SOLOHOST", "FR VAL_5",
+    };
+
     if (words.indices[0] < 0)
         return;
 
@@ -2422,11 +2385,11 @@ void BuildConditionTag(const ConditionProcessor::TagWordSet& words, char* out)
         if (*indexPtr < 0)
             break;
         if (i != 0)
-            strcat(stringBuilder, data_020f08f8);
-        strcat(stringBuilder, data_020e80cc[*indexPtr]);
+            strcat(stringBuilder, "_");
+        strcat(stringBuilder, tagWordLookup[*indexPtr]);
         indexPtr++;
     }
-    sprintf(out, data_020f08fa, stringBuilder);
+    sprintf(out, "<%s>", stringBuilder);
 }
 
 void TextManager::SubstituteConditionals(char *input, char *output, unsigned char fontType)
@@ -2438,10 +2401,183 @@ void TextManager::SubstituteConditionals(char *input, char *output, unsigned cha
         if (nextChar == '\0')
             break;
         
-        if (nextChar == '<' && CaseInsensitiveDoesStringBeginWith(input, data_020f08ff) && GetTextTagEnd(input) != NULL)
+        if (nextChar == '<' && CaseInsensitiveDoesStringBeginWith(input, "<IF_") && GetTextTagEnd(input) != NULL)
         {
+            static const ConditionProcessor conditionalLookup[] = {
+                { {{ 17, 44, -1, -1 }, { 3, 27, 44, -1 }, { -1, -1, -1, -1 },
+                   { 4, 44, -1, -1 }}, &TextConditional_SinglePlayerMode },
+
+                { {{ 17, 13, 21, -1 }, { 3, 13, 27, 21 }, { -1, -1, -1, -1 },
+                   { 4, 13, 21, -1 }}, &TextConditional_HostMale },
+
+                { {{ 17, 48, 21, -1 }, { 3, 48, 27, 21 }, { -1, -1, -1, -1 },
+                   { 4, 48, 21, -1 }}, &TextConditional_AddresseeMale },
+
+                { {{ 17, 12, 21, -1 }, { 3, 12, 27, 21 }, { -1, -1, -1, -1 },
+                   { 4, 12, 21, -1 }}, &TextConditional_HeroMale },
+
+                { {{ 17, 21, -1, -1 }, { 3, 27, 21, -1 }, { -1, -1, -1, -1 },
+                   { 4, 21, -1, -1 }}, &TextConditional_LeaderMale },
+
+                { {{ 17, 6, 28, -1 }, { 3, 27, 6, 28 }, { -1, -1, -1, -1 },
+                   { 4, 6, 28, -1 }}, &TextConditional_FemaleParty },
+
+                { {{ 17, 43, -1, -1 }, { 3, 27, 43, -1 }, { -1, -1, -1, -1 },
+                   { 4, 43, -1, -1 }}, &TextConditional_Solo },
+
+                { {{ 17, 50, -1, -1 }, { 3, 27, 50, -1 }, { -1, -1, -1, -1 },
+                   { 4, 50, -1, -1 }}, &TextConditional_SoloHost },
+
+                { {{ 17, 49, -1, -1 }, { 3, 27, 49, -1 }, { -1, -1, -1, -1 },
+                   { 4, 49, -1, -1 }}, &TextConditional_Alone },
+
+                { {{ 17, 38, -1, -1 }, { 3, 27, 37, -1 }, { -1, -1, -1, -1 },
+                   { 4, 37, -1, -1 }}, &TextConditional_Value1Single },
+
+                { {{ 17, 39, -1, -1 }, { 3, 27, 37, -1 }, { -1, -1, -1, -1 },
+                   { 4, 37, -1, -1 }}, &TextConditional_Value2Single },
+
+                { {{ 17, 40, -1, -1 }, { 3, 27, 37, -1 }, { -1, -1, -1, -1 },
+                   { 4, 37, -1, -1 }}, &TextConditional_Value3Single },
+
+                { {{ 17, 41, -1, -1 }, { 3, 27, 37, -1 }, { -1, -1, -1, -1 },
+                   { 4, 37, -1, -1 }}, &TextConditional_Value4Single },
+
+                { {{ 17, 42, -1, -1 }, { 3, 27, 37, -1 }, { -1, -1, -1, -1 },
+                   { 4, 37, -1, -1 }}, &TextConditional_Value5Single },
+
+                { {{ 17, 14, 25, 30 }, { 3, 27, 30, -1 }, { -1, -1, -1, -1 },
+                   { 4, 30, -1, -1 }}, &TextConditional_Item1PluraleTantum },
+
+                { {{ 17, 14, 26, 30 }, { 3, 27, 30, -1 }, { -1, -1, -1, -1 },
+                   { 4, 30, -1, -1 }}, &TextConditional_Item1PluraleTantum },
+
+                { {{ 17, 20, 25, 30 }, { 3, 27, 30, -1 }, { -1, -1, -1, -1 },
+                   { 4, 30, -1, -1 }}, &TextConditional_Monster1PluraleTantum },
+
+                { {{ 17, 14, 25, 20 }, { 17, 14, 25, 5 }, { 17, 14, 25, 24 },
+                   { 4, 14, 25, 22 }}, &TextConditional_Item1Gender },
+
+                { {{ 17, 20, 25, 20 }, { 17, 20, 25, 5 }, { 17, 20, 25, 24 },
+                   { 4, 20, 25, 22 }}, &TextConditional_Monster1Gender },
+
+                { {{ 17, 0, 20, -1 }, { 17, 0, 5, -1 }, { 17, 0, 24, -1 },
+                   { 4, 0, -1, -1 }}, &TextConditional_Action1Gender },
+
+                { {{ 17, 1, 21, -1 }, { 3, 1, 27, 21 }, { -1, -1, -1, -1 },
+                   { 4, 1, 21, -1 }}, &TextConditional_Actor1Gender_MF },
+
+                { {{ 17, 1, 20, -1 }, { 17, 1, 5, -1 }, { 17, 1, 24, -1 },
+                   { 4, 1, 22, -1 }}, &TextConditional_Actor1Gender },
+
+                { {{ 17, 45, 20, -1 }, { 17, 45, 5, -1 }, { 17, 45, 24, -1 },
+                   { 4, 45, 22, -1 }}, &TextConditional_Target1Gender },
+
+                { {{ 17, 45, 28, -1 }, { 3, 45, 27, 28 }, { -1, -1, -1, -1 },
+                   { 4, 45, 28, -1 }}, &TextConditional_TargetParty },
+
+                { {{ 17, 1, 28, -1 }, { 3, 1, 27, 28 }, { -1, -1, -1, -1 },
+                   { 4, 1, 28, -1 }}, &TextConditional_ActorParty },
+
+                { {{ 17, 1, 45, -1 }, { 3, 1, 27, 45 }, { -1, -1, -1, -1 },
+                   { 4, 1, 45, -1 }}, &TextConditional_ActorIsTarget },
+
+                { {{ 17, 1, 31, -1 }, { 3, 1, 27, 31 }, { -1, -1, -1, -1 },
+                   { 4, 1, 31, -1 }}, &TextConditional_ActorIsPerson },
+
+                { {{ 17, 45, 31, -1 }, { 3, 45, 27, 31 }, { -1, -1, -1, -1 },
+                   { 4, 45, 31, -1 }}, &TextConditional_TargetIsPerson },
+
+                { {{ 17, 45, 37, -1 }, { 3, 45, 29, -1 }, { -1, -1, -1, -1 },
+                   { 4, 45, -1, -1 }}, &TextConditional_TargetSingle },
+
+                { {{ 17, 45, 23, -1 }, { 3, 45, 27, 23 }, { -1, -1, -1, -1 },
+                   { 4, 45, 23, -1 }}, &TextConditional_TargetMixed },
+
+                { {{ 17, 47, 7, 12 }, { 3, 2, 7, 12 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 12 }}, &TextConditional_HeroStartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 48 }, { 3, 2, 7, 48 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 48 }}, &TextConditional_CartridgeProtagonistStartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 19 }, { 3, 2, 7, 19 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 19 }}, &TextConditional_PartyLeaderStartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 14 }, { 3, 2, 7, 14 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 14 }}, &TextConditional_Item1StartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 15 }, { 3, 2, 7, 14 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 14 }}, &TextConditional_Item1StartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 16 }, { 3, 2, 7, 14 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 14 }}, &TextConditional_Item2StartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 20 }, { 3, 2, 7, 20 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 20 }}, &TextConditional_MonsterStartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 46 }, { 3, 2, 7, 46 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 46 }}, &TextConditional_VocationStartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 1 }, { 3, 2, 7, 1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 1 }}, &TextConditional_ActorStartsWithFrenchVowel },
+
+                { {{ 17, 47, 7, 45 }, { 3, 2, 7, 45 }, { -1, -1, -1, -1 },
+                   { 4, 47, 7, 45 }}, &TextConditional_TargetStartsWithFrenchVowel },
+
+                { {{ 17, 37, 8, -1 }, { 3, 27, 37, 7 }, { -1, -1, -1, -1 },
+                   { 4, 37, 7, -1 }}, &TextConditional_Value1SingleFrench },
+
+                { {{ 17, 37, 9, -1 }, { 3, 27, 37, 7 }, { -1, -1, -1, -1 },
+                   { 4, 37, 7, -1 }}, &TextConditional_Value2SingleFrench },
+
+                { {{ 17, 37, 10, -1 }, { 3, 27, 37, 7 }, { -1, -1, -1, -1 },
+                   { 4, 37, 7, -1 }}, &TextConditional_Value3SingleFrench },
+
+                { {{ 17, 37, 11, -1 }, { 3, 27, 37, 7 }, { -1, -1, -1, -1 },
+                   { 4, 37, 7, -1 }}, &TextConditional_Value4SingleFrench },
+
+                { {{ 17, 37, 51, -1 }, { 3, 27, 37, 7 }, { -1, -1, -1, -1 },
+                   { 4, 37, 7, -1 }}, &TextConditional_Value5SingleFrench },
+
+                { {{ 17, 47, 12, -1 }, { 3, 2, 12, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 12, -1 }}, &TextConditional_HeroStartsWithVowel },
+
+                { {{ 17, 47, 19, -1 }, { 3, 2, 19, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 19, -1 }}, &TextConditional_PartyLeaderStartsWithVowel },
+
+                { {{ 17, 47, 14, -1 }, { 3, 2, 14, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 14, -1 }}, &TextConditional_Item1StartsWithVowel },
+
+                { {{ 17, 47, 20, -1 }, { 3, 2, 20, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 20, -1 }}, &TextConditional_MonsterStartsWithVowel },
+
+                { {{ 17, 47, 46, -1 }, { 3, 2, 46, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 46, -1 }}, &TextConditional_VocationStartsWithVowel },
+
+                { {{ 17, 47, 1, -1 }, { 3, 2, 1, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 1, -1 }}, &TextConditional_ActorStartsWithVowel },
+
+                { {{ 17, 47, 45, -1 }, { 3, 2, 45, -1 }, { -1, -1, -1, -1 },
+                   { 4, 47, 45, -1 }}, &TextConditional_TargetStartsWithVowel },
+
+                { {{ 17, 18, 35, -1 }, { 3, 27, 18, 35 }, { -1, -1, -1, -1 },
+                   { 4, 18, 35, -1 }}, &TextConditional_ItemEndsInSLikeGerman },
+
+                { {{ 17, 18, 36, -1 }, { 3, 27, 18, 36 }, { -1, -1, -1, -1 },
+                   { 4, 18, 36, -1 }}, &TextConditional_MonsterEndsInSLikeGerman },
+
+                { {{ 17, 18, 33, -1 }, { 3, 27, 18, 33 }, { -1, -1, -1, -1 },
+                   { 4, 18, 33, -1 }}, &TextConditional_ActorEndsInSLikeGerman },
+
+                { {{ 17, 18, 34, -1 }, { 3, 27, 18, 34 }, { -1, -1, -1, -1 },
+                   { 4, 18, 34, -1 }}, &TextConditional_TargetEndsInSLikeGerman },
+
+                { {{ -1, -1, -1, -1 }, { -1, -1, -1, -1 }, { -1, -1, -1, -1 },
+                   { -1, -1, -1, -1 }}, NULL }
+            };
+
             char* inputNoSkip = input;
-            for (const ConditionProcessor* condition = data_020e833c; condition->callback != NULL; condition++)
+            for (const ConditionProcessor* condition = conditionalLookup; condition->callback != NULL; condition++)
             {
                 char ifTag[48] = {0};
                 BuildConditionTag(condition->tagWordSets[0], ifTag);
@@ -2556,8 +2692,6 @@ struct NameTagProcessor
     void (*callback)(const char*, char**, TextManager*, int);
 };
 
-extern const NameTagProcessor data_020e7e8c[6];
-
 struct GrammarTagProcessingData
 {
     const char* tag;
@@ -2568,8 +2702,6 @@ struct GrammarTagProcessingData
     // e.g. if infoType = 3, specifies which case to use
     char infoValue;
 };
-
-extern const GrammarTagProcessingData data_020e7f04[16];
 
 void TextManager::SubstituteNamesAndArticles(char *input, char *argOutput, unsigned char /*fontType*/) 
 {
@@ -2587,9 +2719,20 @@ void TextManager::SubstituteNamesAndArticles(char *input, char *argOutput, unsig
             char* tagEnd = GetTextTagEnd(input);
             if (tagEnd != NULL)
             {
+                static const NameTagProcessor nameTagLookup[] =
+                {
+                    { "HERO", &ConvertHeroTag },
+                    { "LEADER", &ConvertLeaderTag },
+                    { "ADDRESSEE", &ConvertAddresseeTag },
+                    { "TMAP_SEC", &ConvertTmapSecTag },
+                    { "STR_", &ConvertStrTag },
+                    { "SIZE=", NULL },
+                    { NULL, NULL }
+                };
+                
                 bool matchedTag = false;
                 char* tagInterior = input + 1;
-                for (const NameTagProcessor* candidate = data_020e7e8c; candidate->tag != NULL; candidate++)
+                for (const NameTagProcessor* candidate = nameTagLookup; candidate->tag != NULL; candidate++)
                 {
                     if (!DoesStringBeginWith(tagInterior, candidate->tag))
                         continue;
@@ -2615,8 +2758,25 @@ void TextManager::SubstituteNamesAndArticles(char *input, char *argOutput, unsig
                 int gcase = -1;
                 Noun* noun = NULL;
 
-                GrammarTagProcessingData grammarTags[16];
-                COPY_ARRAY(grammarTags, data_020e7f04);
+                GrammarTagProcessingData grammarTags[] =
+                {
+                    { "DEF_", 0, 0 },
+                    { "INDEF_", 0, 1 },
+                    { "ART_", 1, 1 },
+                    { "SGL_", 2, 0 },
+                    { "PLR_", 2, 1 },
+                    { "NOM_", 3, 0 },
+                    { "GEN_", 3, 1 },
+                    { "DAT_", 3, 2 },
+                    { "ACC_", 3, 3 },
+                    { "I_NAME", 4, -1 },
+                    { "M_NAME", 5, -1 },
+                    { "ACTOR", 6, -1 },
+                    { "TARGET", 7, -1 },
+                    { "ACTION", 8, -1 },
+                    { "REFLEX", 9, -1 },
+                    { NULL, -1, -1 },
+                };
 
                 matchedTag = false;
                 const GrammarTagProcessingData* grammarPart = grammarTags;
@@ -2682,7 +2842,7 @@ void TextManager::SubstituteNamesAndArticles(char *input, char *argOutput, unsig
         }
         else if (ch == '[')
         {
-            if (memcmp(input, data_020f0904, 4) == 0) // [WPN
+            if (memcmp(input, "[WPN", 4) == 0) // [WPN
             {
                 input += 4;
                 PartyMember* member = (PartyMember*)GameState::GetInstance()->GetObject100(partyMemberIndex_1880_);
@@ -2703,7 +2863,7 @@ void TextManager::SubstituteNamesAndArticles(char *input, char *argOutput, unsig
                     }
                 }
             }
-            else if (memcmp(input, data_020f0909, 6) == 0) // [ACTER= [sic]
+            else if (memcmp(input, "[ACTER", 6) == 0) // [sic]
             {
                 input += 6;
                 output += sprintf(output, actorBuffer_3ac_);
@@ -2721,7 +2881,7 @@ void TextManager::SubstituteNamesAndArticles(char *input, char *argOutput, unsig
 
             if (*input == 0)
             {
-                output += sprintf(output, data_020f0910);
+                output += sprintf(output, "error");
                 break;
             }
             else
@@ -2749,7 +2909,7 @@ void TextManager::SubstituteCaps(char *input, char *output, unsigned char fontTy
         if (*input == '<')
         {
             const char* tagEnd = GetTextTagEnd(input);
-            if (tagEnd != NULL && memcmp(input + 1, data_020f0916, 4) == 0)
+            if (tagEnd != NULL && memcmp(input + 1, "CAP>", 4) == 0)
             {
                 input = (char*)tagEnd + 1;
                 VarWidthGlyph* glyph = GetNextFontGlyph(input, fontType);
@@ -3186,7 +3346,13 @@ struct ControlTagProc
     const char* tag;
     int (*callback)(char**, char*);
 };
-extern const ControlTagProc data_020e7f84[];
+
+static const char useless_020e7e18[] = { 0x74, 0, 0, 0 };
+static const char useless_020e7e20[] = { 6, 0, 0, 0 };
+static const char s_shakeXValues[] = { -2, 0, 0, 0 };
+// s_shakeYValues = { 0, 0, -3, 0 } is below the next function,
+// because heap sort is being mean :(
+static const char useless_020e7e14[] = { 0, 0, 0x1f, 0 };
 
 void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
 {
@@ -3227,9 +3393,54 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
             char* tagEnd = GetTextTagEnd(input);
             if (tagEnd != NULL)
             {
+                static const ControlTagProc controlTagLookup[] = 
+                {
+                    { "PAGE_T=", &ConvertPageTTag },
+                    { "PAGE>", &ConvertPageTag },
+                    { "AUTO=", &ConvertAutoTag },
+                    { "ADD>", &ConvertAddTag },
+                    { "TIME=", &ConvertTimeTag },
+                    { "PAD_WAIT>", &ConvertPadWaitTag },
+                    { "PAD_T=", &ConvertPadTTag },
+                    { "PAD_WAIT_NOCUR>", &ConvertPadWaitNoCursorTag },
+                    { "WIN_ON>", &ConvertWinOnTag },
+                    { "WIN_OFF>", &ConvertWinOffTag },
+                    { "CEN_ON>", &ConvertCenOnTag },
+                    { "CEN_OFF>", &ConvertCenOffTag },
+                    { "ALL_RECOVER=", &ConvertAllRecoverTag },
+                    { "ST=", &ConvertSTTag },
+                    { "YESNO>", &ConvertYesNoTag },
+                    { "NOYES>", &ConvertNoYesTag },
+                    { "YESNO_NOTSE>", &ConvertYesNoNotSeTag },
+                    { "YESNO_NOTSE_IIE>", &ConvertYesNoNotSeIIETag },
+                    { "UKEYAME>", &ConvertUkeYameTag },
+                    { "LB_", &ConvertLBTag },
+                    { "JP_", &ConvertJPTag },
+                    { "TURN=", &ConvertTurnTag },
+                    { "QUEST_SE>", &ConvertQuestSETag },
+                    { "QUEST=", &ConvertQuestTag },
+                    { "QUEST_HAN>", &ConvertQuestHanTag },
+                    { "QUEST_FAILED>", &ConvertQuestFailedTag },
+                    { "/QUEST>", &ConvertSlashQuestTag },
+                    { "N_TURN>", &ConvertNTurnTag },
+                    { "END_R_TURN>", &ConvertEndRTurnTag },
+                    { "R_TURN>", &ConvertRTurnTag },
+                    { "TURN_P>", &ConvertTurnPTag },
+                    { "EXC>", &ConvertExclamationTag },
+                    { "QES>", &ConvertQuestionTag },
+                    { "YES>", &ConvertYesTag },
+                    { "NO>", &ConvertNoTag },
+                    { "UKE>", &ConvertUkeTag },
+                    { "YAME>", &ConvertYameTag },
+                    { "END>", &ConvertEndTag },
+                    { "CLOSE>", &ConvertCloseTag },
+                    { "SHAKE>", &ConvertShakeTag },
+                    { NULL, NULL }
+                };
+
                 char* comparison = input + 1;
                 bool matchedTag = false;
-                for (const ControlTagProc* proc = data_020e7f84; proc->tag != NULL && proc->callback != NULL; proc++)
+                for (const ControlTagProc* proc = controlTagLookup; proc->tag != NULL && proc->callback != NULL; proc++)
                 {
                     if (!CaseInsensitiveDoesStringBeginWith(comparison, proc->tag))
                         continue;
@@ -3244,9 +3455,11 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
                 if (matchedTag)
                     continue;
 
-                const char* facilities[6]; // inn, church, bank, shop, renkin, ""
-                COPY_ARRAY(facilities, data_020e7e74);
-                for (const char** loopFacility = facilities; *loopFacility != NULL; loopFacility++)
+                const char* facilityLookup[6] =
+                {
+                    "<INN=", "<CHURCH=", "<BANK>", "<SHOP", "RENKIN", NULL
+                };
+                for (const char** loopFacility = facilityLookup; *loopFacility != NULL; loopFacility++)
                 {
                     if (!DoesStringBeginWith(input, *loopFacility))
                         continue;
@@ -3256,7 +3469,7 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
                     break;
                 }
 
-                if (DoesStringBeginWith(input, data_020f091b))
+                if (DoesStringBeginWith(input, "<VOICE_VOLUME="))
                 {
                     int tagLength = 14;
                     int voiceVolume = func_02005a94(input + 14);
@@ -3277,7 +3490,7 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
                     continue;
                 }
 
-                if (DoesStringBeginWith(input, data_020f092a)) // <ME_
+                if (DoesStringBeginWith(input, "<ME_"))
                 {
                     int tagLength = 4;
                     int meParam = func_02005a94(input + 4);
@@ -3294,7 +3507,7 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
                     continue;
                 }
 
-                if (DoesStringBeginWith(input, data_020f092f)) // <SE_
+                if (DoesStringBeginWith(input, "<SE_"))
                 {
                     int tagLength = 4;
                     int meParam = func_02005a94(input + 4);
@@ -3305,9 +3518,9 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
                         tagLength++;
                     }
                     unsigned short controlWord = ControlWord_SEBase;
-                    short local_44[2];
                     unsigned short i = 0;
-                    COPY_ARRAY(local_44, data_020e7e04.array_24);
+                    
+                    short local_44[2] = { 14, -1 };
                     
                     for (; local_44[i] >= 0; i++)
                     {
@@ -3337,6 +3550,16 @@ void TextManager::SubstituteControlTags(char *argInput, char *argOutput)
     *output = '\0';
 }
 
+static const char useless_020e7e24[] = {0, 0x30, 0, 0 };
+static const char s_shakeYValues[] = { 0, 0, -3, 0 };
+
+int useless_function_to_keep_missing_rodata()
+{
+    static const char useless_020e7e2c[] = { 0xc0, 0, 0, 0};
+    return useless_020e7e24[0] + useless_020e7e20[0] + useless_020e7e2c[0]
+        + useless_020e7e18[0] + useless_020e7e14[0];
+}
+
 char* TextManager::HandleImmediateTags(char* input)
 {
     bool moreTagsToGo = true;
@@ -3357,7 +3580,7 @@ char* TextManager::HandleImmediateTags(char* input)
     npcReactionSoundPlaying_19b7_ = false;
     while (moreTagsToGo)
     {
-        if (DoesStringBeginWith(input, data_020f0934)) // <N_TURN>
+        if (DoesStringBeginWith(input, "<N_TURN>"))
         {
             npcAngleToUse_1844_ = npcPriorRotation_183c_;
             npcTurnInProgress_19b6_ = false;
@@ -3365,7 +3588,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (DoesStringBeginWith(input, data_020f093d)) // <EXC>
+        if (DoesStringBeginWith(input, "<EXC>"))
         {
             npcReactionSoundTimer_1959_ = 60;
             npcReactionSoundPlaying_19b7_ = true;
@@ -3375,7 +3598,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (DoesStringBeginWith(input, data_020f0943)) // <QES>
+        if (DoesStringBeginWith(input, "<QES>"))
         {
             npcReactionSoundTimer_1959_ = 60;
             npcReactionSoundPlaying_19b7_ = true;
@@ -3385,7 +3608,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0949)) // <RECT=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<RECT="))
         {
             bool outOfTagParameters = false;
             
@@ -3469,21 +3692,21 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0950)) // <WIN>
+        if (CaseInsensitiveDoesStringBeginWith(input, "<WIN>"))
         {
             showWindow_19b1_ = 0;
             input += 5;
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0956)) // <CEN>
+        if (CaseInsensitiveDoesStringBeginWith(input, "<CEN>"))
         {
             cenTag_19b8_ = 1;
             input += 5;
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f095c)) // <GYOU=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<GYOU="))
         {
             int tagLength = 6;
             int argument = func_02005a94(input + 6);
@@ -3500,7 +3723,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0963)) // <MOJI=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<MOJI="))
         {
             int argReadOffset = 6;
             int totalTagLength = 6;
@@ -3535,7 +3758,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
         
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f096a)) // <COLOR=
+        if (CaseInsensitiveDoesStringBeginWith(input, "<COLOR="))
         {
             int argReadOffset = 7;
             int totalTagLength = 7;
@@ -3597,7 +3820,7 @@ char* TextManager::HandleImmediateTags(char* input)
             continue;
         }
 
-        if (CaseInsensitiveDoesStringBeginWith(input, data_020f0972)) // <SKIP>
+        if (CaseInsensitiveDoesStringBeginWith(input, "<SKIP>"))
         {
             skipTag_19bb_ = false;
             input += 6;
@@ -3788,9 +4011,9 @@ void TextManager::ComputeSpeaker()
 
     char* speakerPtr;
     char* textPtr = currentPageMessage_50_;
-    char* speakerStart = strstr(textPtr, data_020f08dc);
-    char* noSpeakerStart = strstr(textPtr, data_020f0979);
-    char* altNoSpeakerStart = strstr(textPtr, data_020f097c);
+    char* speakerStart = strstr(textPtr, "//");
+    char* noSpeakerStart = strstr(textPtr, "*:");
+    char* altNoSpeakerStart = strstr(textPtr, "*<:>");
 
     unsigned char spaceSize = GetFontSpaceSize(fontIndex_19dc_);
     if (speakerStart != NULL)
@@ -3808,7 +4031,7 @@ void TextManager::ComputeSpeaker()
         }
 
         char* speaker = speakerStart + 2;
-        char* speakerEnd = strstr(speaker, data_020f08dc);
+        char* speakerEnd = strstr(speaker, "//");
         if (speakerEnd != NULL)
         {
             speakerLength = speakerEnd - speaker;
@@ -4166,8 +4389,13 @@ void TextManager::GetBoxShakeOffset(int *outX, int *outY)
     unknown_19cd_ = 1;
     unknown_40_ = 0;
     int index = boxShakeTimer_195d_ & 3;
-    *outX = data_020e7e04.shakeXValues[index];
-    *outY = data_020e7e04.shakeYValues[index];
+
+    // note: shake x values are { -2, 0, 0, 0 }
+    // and y values are { 0, 0, -3, 0 }
+    // but we can't make them local bc of data ordering being a pain
+
+    *outX = s_shakeXValues[index];
+    *outY = s_shakeYValues[index];
 }
 
 struct NewlineCalculationTagProcessor
@@ -4175,8 +4403,6 @@ struct NewlineCalculationTagProcessor
     char* tag;
     int (*proc)(char* input, int* pX, int fontIndex, int leftMargin);
 };
-
-extern const NewlineCalculationTagProcessor data_020e7ec4[];
 
 int NewlineCalculation_X(char* input, int* pX, int fontIndex, int leftMargin)
 {
@@ -4237,8 +4463,8 @@ void TextManager::CalculateNewlines(bool arg2, char *input, char *output,
     int lastWordStartX = 0;
     int extraWidthFromSpeaker = 0;
     
-    char* noSpeakerStart = strstr(input, data_020f0979);
-    char* altNoSpeakerStart = strstr(input, data_020f097c);
+    char* noSpeakerStart = strstr(input, "*:");
+    char* altNoSpeakerStart = strstr(input, "*<:>");
 
     if (noSpeakerStart != NULL || altNoSpeakerStart != NULL)
         extraWidthFromSpeaker = 2;
@@ -4307,7 +4533,7 @@ void TextManager::CalculateNewlines(bool arg2, char *input, char *output,
             continue;
         }
 
-        if (memcmp(input, data_020f0981, 6) == 0)
+        if (memcmp(input, "<PAGE>", 6) == 0)
         {
             extraWidthFromSpeaker = 0;
             currentX = leftMargin;
@@ -4322,9 +4548,9 @@ void TextManager::CalculateNewlines(bool arg2, char *input, char *output,
             continue;
         }
 
-        if (memcmp(input, data_020f08dc, 2) == 0)
+        if (memcmp(input, "//", 2) == 0)
         {
-            char* speakerEnd = strstr(input, data_020f0988);
+            char* speakerEnd = strstr(input, "// ");
             if (speakerEnd != NULL)
             {
                 currentX = NULL;
@@ -4344,8 +4570,20 @@ void TextManager::CalculateNewlines(bool arg2, char *input, char *output,
             char* tagEnd = GetTextTagEnd(input);
             if (tagEnd != NULL)
             {
+                static const NewlineCalculationTagProcessor newlineCalcTagLookup[] =
+                {
+                    { "X=", &NewlineCalculation_X },
+                    { "XY=", &NewlineCalculation_XY },
+                    { "W=", &NewlineCalculation_W },
+                    { "WH=", &NewlineCalculation_WH },
+                    { "/TITLE", &NewlineCalculation_CloseTitle },
+                    { "XR=", &NewlineCalculation_OpenXR },
+                    { "/XR", &NewlineCalculation_CloseXR },
+                    { NULL, NULL }
+                };
+
                 char* tagInner = input + 1;
-                for (const NewlineCalculationTagProcessor* candidate = data_020e7ec4; 
+                for (const NewlineCalculationTagProcessor* candidate = newlineCalcTagLookup; 
                     candidate->tag != NULL && candidate->proc != NULL; candidate++)
                 {
                     if (!CaseInsensitiveDoesStringBeginWith(tagInner, candidate->tag))
@@ -4386,7 +4624,7 @@ void TextManager::CalculateNewlines(bool arg2, char *input, char *output,
         {
             shouldWriteHyphen = false;
         }
-        if (memcmp(input, data_020f098c, 3) == 0)
+        if (memcmp(input, "[-]", 3) == 0)
         {
             nextGlyphIndex = -1;
             input += 3;
@@ -4419,17 +4657,18 @@ void TextManager::CalculateNewlines(bool arg2, char *input, char *output,
                 memset(outputLastWordStart, 0, clearLength);
                 if (shouldWriteHyphen)
                 {
-                    memcpy(output, data_020f0990, 1);
+                    memcpy(output, "-", 1);
                     output += 1;
                 }
                 if (useNewlineControl)
                 {
-                    memcpy(output, &data_020e7e04.newlineWord, 2);
+                    static const unsigned short newlineWord = ControlWord_LineBreak;
+                    memcpy(output, &newlineWord, 2);
                     output += 2;
                 }
                 else
                 {
-                    memcpy(output, data_020f0992, 1);
+                    memcpy(output, "\n", 1);
                     output += 1;
                 }
                 memcpy(output, inputLastWordStart, copyLength);
