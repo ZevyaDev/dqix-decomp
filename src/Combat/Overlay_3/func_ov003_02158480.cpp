@@ -27,7 +27,7 @@ extern "C" void SetMenuLayoutWindowTextsUnselectable_02080608(void*, int);
 extern "C" void ShowMenuLayoutText_02080b40(void*, int);
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
 struct Struct_ov003_0215570c;
-extern "C" int func_ov003_0215570c(Struct_ov003_0215570c*);
+extern "C" int CountAbbeyVocations_ov003_0215570c(Struct_ov003_0215570c*);
 extern "C" unsigned char* func_02053c6c(unsigned char*);
 extern "C" void SetMenuLayoutTextSelectable_020806c4(void*, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov003_02158480(Struct_ov003_02158334_3* arg0) {
     CenterMenuLayoutText_0208108c(var0, 0x43);
 #endif
 
-    int var5 = func_ov003_0215570c((Struct_ov003_0215570c*)arg0);
+    int var5 = CountAbbeyVocations_ov003_0215570c((Struct_ov003_0215570c*)arg0);
     int var6 = -1;
     if (var5 <= 6) {
         var6 = 7;

@@ -5,7 +5,7 @@
 struct BGLayer_02020cb8;
 struct TextWindow_0207f7f0_2 {
     TextWindow_0207f7f0_2* pPreviousTextWindow_0_;
-    BGLayer_02020cb8* unknown_4_;
+    BGLayer_02020cb8* pBGLayer_4_;
     unsigned char unknown_8_[0xd8];
 };
 
