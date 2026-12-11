@@ -98,7 +98,7 @@ extern "C" void ResetEventTask_ov017_021baedc(Struct_ov017_021af66c* node, int i
 extern "C" void func_ov017_021bbae4(Struct_ov017_021af66c* arg0, int arg1, int arg2);
 extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
-extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* battleManager);
+extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* arg0);
 extern "C" void func_ov017_021afb8c(Struct_ov017_021af66c_4* arg0, unsigned char* arg1);
 extern "C" void func_ov017_0218b5c0(int arg0, int arg1);
 
@@ -120,7 +120,7 @@ extern "C" void func_02039830(void* arg0);
 extern "C" void func_0205ce94(unsigned char* arg0);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 
 extern Struct_ov017_021d6aec data_ov017_021d6aec;
