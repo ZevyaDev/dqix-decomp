@@ -30,7 +30,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" char *GetGameObjectByIndex_0200ff94(GameState *gameState, int index);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
-extern "C" void func_ov002_02157d40(char *arg0);
+extern "C" void UseFieldAction_ov002_02157d40(char *menu);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int func_ov002_0215b7d0(char* arg0);
@@ -95,7 +95,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
             *(unsigned char *) (arg0 + 0xed8) = *(int *) (arg0 + 0x1a80);
             *(unsigned int *) (arg0 + 0x22ac) &= ~4;
             *(int *) (arg0 + 0x1a88) = 0;
-            func_ov002_02157d40(arg0);
+            UseFieldAction_ov002_02157d40(arg0);
             return;
         }
         if (IsCancelPressed_ov002_02161b48(arg0, 1)) {
@@ -121,7 +121,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
         *(unsigned char *) (arg0 + 0xed8) = *(int *) (arg0 + 0x1a80);
         *(unsigned int *) (arg0 + 0x22ac) &= ~4;
         *(int *) (arg0 + 0x1a88) = 0;
-        func_ov002_02157d40(arg0);
+        UseFieldAction_ov002_02157d40(arg0);
         return;
     }
     if (var7 < 0) {
@@ -192,7 +192,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
             *(unsigned char *) (arg0 + 0xf80) = *(int *) (arg0 + 0x1bb8);
             *(unsigned int *) (arg0 + 0x247c) &= ~4;
             *(int *) (arg0 + 0x1bc0) = 0;
-            func_ov002_02157d40(arg0);
+            UseFieldAction_ov002_02157d40(arg0);
             return;
         }
         if (IsCancelPressed_ov002_02161b48(arg0, 1)) {
@@ -219,7 +219,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
         *(unsigned char *) (arg0 + 0xf80) = *(int *) (arg0 + 0x1bb8);
         *(unsigned int *) (arg0 + 0x247c) &= ~4;
         *(int *) (arg0 + 0x1bc0) = 0;
-        func_ov002_02157d40(arg0);
+        UseFieldAction_ov002_02157d40(arg0);
         return;
     }
     if (var15 < 0) {

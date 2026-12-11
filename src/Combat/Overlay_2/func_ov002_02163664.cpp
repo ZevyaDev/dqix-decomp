@@ -35,7 +35,7 @@ extern "C" void OpenTargetListWindow_ov002_0215ce94(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
-extern "C" void func_ov002_02157d40(char *arg0);
+extern "C" void UseFieldAction_ov002_02157d40(char *menu);
 extern "C" void func_ov002_02157634(char *arg0);
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
                     *(int *) (arg0 + 0x1a88) = 2;
                     return;
                 }
-                func_ov002_02157d40(arg0);
+                UseFieldAction_ov002_02157d40(arg0);
                 return;
             }
             char *var11 = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (arg0 + 0x750),
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
         if (var14 > 0) {
             *(unsigned char *) (arg0 + 0xed8) = *(int *) (arg0 + 0x1a80);
             if (*(short *) (arg0 + 0x1aee) != -1) {
-                func_ov002_02157d40(arg0);
+                UseFieldAction_ov002_02157d40(arg0);
                 return;
             }
             GameObject *var15 = GameState::GetInstance()->GetProtagonist();
@@ -239,7 +239,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
                     *(int *) (arg0 + 0x1000 + 0xbc0) = 2;
                     return;
                 }
-                func_ov002_02157d40(arg0);
+                UseFieldAction_ov002_02157d40(arg0);
                 return;
             }
             char *var31 = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (arg0 + 0x3ec + 0x400),
@@ -273,7 +273,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
         if (var34 > 0) {
             *(unsigned char *) (arg0 + 0xf80) = *(int *) (arg0 + 0x1000 + 0xbb8);
             if (*(short *) (arg0 + 0x1c00 + 0x26) != -1) {
-                func_ov002_02157d40(arg0);
+                UseFieldAction_ov002_02157d40(arg0);
                 return;
             }
             GameObject *var35 = GameState::GetInstance()->GetProtagonist();
