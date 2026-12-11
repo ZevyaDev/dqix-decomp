@@ -266,7 +266,7 @@ extern "C" ARM void func_ov003_021615bc(Struct_ov003_021615bc_3* arg0) {
             for (int var20 = 0; var20 < 4; var20++) {
                 var19 = arg0->unknown_32c_ + var20;
                 SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var19, (SafeAllocator*)&arg0->unknown_278_, (int)arg0->unknown_398_, 0x400);
-                var19->unknown_4_ = arg0->unknown_328_ + 1;
+                var19->pBGLayer_4_ = arg0->unknown_328_ + 1;
             }
             arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
         }

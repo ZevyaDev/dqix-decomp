@@ -28,7 +28,7 @@ struct Struct_ov003_02162f40 {
 };
 struct Struct_0202ea4c {
     int unknown_0_;
-    Vector3fix unknown_4_, unknown_10_;
+    Vector3fix eye_4_, target_10_;
     char unknown_1c_[0x40 - 0x1c];
 };
 struct Struct_ov023_021ef524_3 {
@@ -88,7 +88,7 @@ extern "C" int IsJinglePlaying_0209ca2c(void*);
 extern "C" void func_ov023_021f00f4(int*, int, int, int);
 extern "C" Vector3fix GetCombatantLineupPosition_02049b54(Combatant_02049b54_2*);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char*);
-extern "C" void func_0202ea4c(Struct_0202ea4c*);
+extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
 extern "C" void func_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
@@ -177,9 +177,9 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
         int var19 = inline_ov023_021ef524(var12, var11);
         Vector3fix var20;
         func_ov023_021f00f4(&var20.x, var18.x, var18.y, var18.z + var19);
-        arg0->unknown_b94_.unknown_10_ = var18;
-        arg0->unknown_b94_.unknown_4_ = var20;
-        func_0202ea4c(&arg0->unknown_b94_);
+        arg0->unknown_b94_.target_10_ = var18;
+        arg0->unknown_b94_.eye_4_ = var20;
+        ComputeCameraOrbit_0202ea4c(&arg0->unknown_b94_);
         func_ov000_0216d50c(&arg0->unknown_b94_);
         sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5af4_, 0x1b), var4->legacy_.bossName_);
         StartMessage_0204500c(var2, var5, 1);

@@ -24,7 +24,7 @@ extern "C" int GetCameraDistance_0202e800(void* camera);
 extern "C" int func_0202e7f8(void* arg0);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
 extern "C" void func_0202e9f4(void* arg0, struct Struct_ov009_0218aa28* arg1);
-extern "C" void func_0202ea4c(struct Struct_0202ea4c* arg0);
+extern "C" void ComputeCameraOrbit_0202ea4c(struct Struct_0202ea4c* camera);
 extern "C" int func_0202e858(void* arg0, int arg1);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char* camera, int* target);
 
@@ -34,7 +34,7 @@ static inline fix32_t inline_02061c04_5(fix32_t arg0, fix32_t arg1) {
 
 static inline void inline_020a2d14(struct Struct_0202e6c0* arg0, const Vector3fix* arg1, const Vector3fix* arg2) {
     arg0->unknown_10_ = *arg1;
-    func_0202ea4c((struct Struct_0202ea4c*)arg0);
+    ComputeCameraOrbit_0202ea4c((struct Struct_0202ea4c*)arg0);
     arg0->unknown_4_ = *arg2;
 }
 

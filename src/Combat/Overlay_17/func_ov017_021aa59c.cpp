@@ -230,7 +230,7 @@ extern "C" ARM void func_ov017_021aa59c(Struct_ov017_021aa59c_3* arg0, Queue_020
         for (unsigned char var11 = 0; var11 < 2; var11++) {
             InitTextWindow_0204c684(var10);
             SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var10, &arg0->unknown_24_, (int)arg0->unknown_8_, 0x800);
-            var10->unknown_4_ = arg0->unknown_1c_;
+            var10->pBGLayer_4_ = arg0->unknown_1c_;
             var10++;
         }
 

@@ -108,7 +108,7 @@ extern "C" ARM int func_ov003_0216759c(Struct_ov003_0216759c* arg0) {
                 TextWindow_0207f7f0_2* var18=arg0->unknown_c_+var0;
                 InitTextWindow_0204c684(var18);
                 SetTextWindowBuffers_0204c7a8(var18,var11+1,arg0->unknown_0_,0x600);
-                var18->unknown_4_=arg0->unknown_8_;
+                var18->pBGLayer_4_=arg0->unknown_8_;
             }
             arg0->unknown_75_++;
         }
