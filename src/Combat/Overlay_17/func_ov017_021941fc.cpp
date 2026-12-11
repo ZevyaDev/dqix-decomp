@@ -180,9 +180,9 @@ extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" void QueueNotice_02094030(int* noticeQueue, int noticeId, int arg2, signed char memberIndex);
 extern "C" int func_0209494c(struct Struct_0209494c* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" unsigned int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" unsigned int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
-extern "C" void func_ov017_021c37a4(void);
+extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202b2f0* wireless);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int func_0202c758(struct LocalWireless_0202b2f0* arg0, int arg1);
@@ -196,7 +196,7 @@ extern "C" void func_020e35a0(unsigned char* arg0);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" int func_ov017_0219531c(void* arg0, void* arg1);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_ov017_02195250(void* arg0, void* arg1);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -318,7 +318,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
     if (IsLocalWirelessOn_0202b7d8((int*)var7) == 0) return;
     if (*(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_737) != 0 &&
         ((BackgroundLoader*)var11)->GetNumQueuedTasks() == 0) {
-        func_ov017_021c37a4();
+        EndLocalWirelessSession_ov017_021c37a4();
         *(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_737) = 0;
     }
     if (IsNotLocalWirelessGuest_0202c508(var7) != 0) {
