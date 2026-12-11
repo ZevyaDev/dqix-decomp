@@ -182,7 +182,7 @@ extern "C" int func_0209494c(struct Struct_0209494c* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" unsigned int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
-extern "C" void func_ov017_021c37a4(void);
+extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202b2f0* wireless);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int func_0202c758(struct LocalWireless_0202b2f0* arg0, int arg1);
@@ -318,7 +318,7 @@ extern "C" ARM void func_ov017_021941fc(unsigned char* arg0, unsigned char* arg1
     if (IsLocalWirelessOn_0202b7d8((int*)var7) == 0) return;
     if (*(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_737) != 0 &&
         ((BackgroundLoader*)var11)->GetNumQueuedTasks() == 0) {
-        func_ov017_021c37a4();
+        EndLocalWirelessSession_ov017_021c37a4();
         *(unsigned char*)(arg0 + 0x4000 + Enum_ov017_021941fc_737) = 0;
     }
     if (IsNotLocalWirelessGuest_0202c508(var7) != 0) {

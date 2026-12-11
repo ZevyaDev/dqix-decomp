@@ -23,7 +23,7 @@ extern "C" void* func_0202ae24(void);
 extern "C" void* GetWirelessLockTable_020e2ff8(void);
 extern "C" void* func_020e3580(void);
 extern "C" int StartLocalWireless_0202b000(void* wireless);
-extern "C" void func_ov017_021c37a4(void);
+extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" void func_0202c778(unsigned char* arg0);
 extern "C" int func_0202b7ec(void* arg0);
 extern "C" void ResetLocalWirelessPacketQueue_0205e22c(void* packetQueue);
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov017_021c35ac(void) {
     void* var5 = func_020e3580();
 
     if (StartLocalWireless_0202b000(var2) != 0) {
-        func_ov017_021c37a4();
+        EndLocalWirelessSession_ov017_021c37a4();
         return;
     }
 

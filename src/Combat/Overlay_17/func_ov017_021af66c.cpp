@@ -92,7 +92,7 @@ struct GlobalFlags_02038598_4;
 struct AllocatorUnion;
 
 extern "C" void* func_0202ae18();
-extern "C" void func_ov017_021c37a4();
+extern "C" void EndLocalWirelessSession_ov017_021c37a4();
 extern "C" Struct_ov017_021af66c_3* GetZone3D_02012fe4();
 extern "C" void ResetEventTask_ov017_021baedc(Struct_ov017_021af66c* node, int isRestart);
 extern "C" void func_ov017_021bbae4(Struct_ov017_021af66c* arg0, int arg1, int arg2);
@@ -167,7 +167,7 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
     }
     if (var1->unknown_42e2_ != 0) {
         if (arg0->unknown_9_ == 2) {
-            func_ov017_021c37a4();
+            EndLocalWirelessSession_ov017_021c37a4();
             var1->unknown_42e3_[0] = 1;
             Struct_ov017_021af66c_3* var9 = GetZone3D_02012fe4();
             if (var9->unknown_0_ == 1) {
