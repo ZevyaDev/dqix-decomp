@@ -87,10 +87,10 @@ extern "C" void func_ov020_0218b700(void* arg0);
 extern "C" void InitMovieScene_ov016_0218b5a0(void* scene);
 extern "C" void func_ov016_0218b5c4(void* arg0);
 extern "C" void func_ov016_0218b5c0(void* arg0);
-extern "C" void func_ov021_0218b5a0(void* arg0);
-extern "C" void func_ov021_0218b5fc(void* arg0);
+extern "C" void InitHeroCreationScene_ov021_0218b5a0(void* scene);
+extern "C" void RunHeroCreationScene_ov021_0218b5fc(void* scene);
 struct Struct_02000c9c_10;
-extern "C" void func_ov021_0218b5c4(Struct_02000c9c_10*);
+extern "C" void DestroyHeroCreationScene_ov021_0218b5c4(Struct_02000c9c_10*);
 extern "C" void InitCharaViewer_ov015_02193294(void* scene);
 extern "C" void RunCharaViewer_ov015_021934f8(void* scene);
 extern "C" void func_ov015_021933bc(void* arg0);
@@ -170,10 +170,10 @@ extern "C" void func_020d8614();
     do { \
         LoadOverlay_020a1940(&OVERLAY_21_ID); \
         void* scene = func_02012db0(&gMainHeap_02114e20, 0xbc); \
-        func_ov021_0218b5a0(scene); \
+        InitHeroCreationScene_ov021_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
-        func_ov021_0218b5fc(scene); \
-        func_ov021_0218b5c4((Struct_02000c9c_10*)scene); \
+        RunHeroCreationScene_ov021_0218b5fc(scene); \
+        DestroyHeroCreationScene_ov021_0218b5c4((Struct_02000c9c_10*)scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, 0xbc); \
         UnloadOverlay_020a1bb4(&OVERLAY_21_ID); \
     } while (0)
