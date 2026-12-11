@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int func_0208824c(unsigned char* arg0);
-extern "C" void func_0208826c(unsigned char* arg0);
+extern "C" void SetParalysis_0208826c(unsigned char* stats);
 struct Struct_ov024_021ddc80_4;
 extern "C" int SelectParalysisMessage_ov024_021e9464(struct Struct_ov024_021ddc80_4* actionRunner, int targetIndex, int isApplied);
 struct Struct_ov024_021da670_6;
@@ -43,7 +43,7 @@ extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int
 		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021ddc80_3*)var0->currentStats_)->unknown_14_, 8)) {
 			SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x2b);
 		}
-		func_0208826c((unsigned char*)var0->currentStats_);
+		SetParalysis_0208826c((unsigned char*)var0->currentStats_);
 		SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x18);
 		arg0->unknown_14_++;
 		if (var4) {

@@ -349,7 +349,7 @@ extern "C" void func_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
 extern "C" short RestoreCombatantMP_ov000_0215a1d4(void* battle, int combatantIndex, int amount, short* restoredAmount);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int listIndex);
-extern "C" void func_ov024_021e4c04(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3, int arg4);
+extern "C" void ApplyWeaponAddedEffects_ov024_021e4c04(struct Struct_ov024_021ea4d0* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021eaa50_2* action, int arg4);
 extern "C" void func_ov024_021e556c(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3, int arg4);
 struct ActionTarget_ov000_0215767c_4;
 struct BattleAction_ov000_0215767c_5;
@@ -889,7 +889,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
                     }
                 }
             }
-            if (var49 == 0) func_ov024_021e4c04(arg0, var18, var4, var15, var42);
+            if (var49 == 0) ApplyWeaponAddedEffects_ov024_021e4c04(arg0, var18, var4, var15, var42);
         }
         if (var49 == 0 && arg0->unknown_79_ == 0) func_ov024_021e556c(arg0, var18, var4, var15, var42);
         if (arg0->unknown_74_ != 0 && arg0->unknown_6f_ != 0) {
