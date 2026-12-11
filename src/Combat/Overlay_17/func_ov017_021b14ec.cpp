@@ -24,23 +24,23 @@ extern int data_ov017_021d83ec;
 
 struct Struct_ov017_021b14ec {
     char unknown_0_[0x8];
-    SafeAllocator unknown_8_;
-    struct VRAMBankSwitch_020979c0* unknown_1c_;
+    SafeAllocator allocator_8_;
+    struct VRAMBankSwitch_020979c0* pBankSwitch_1c_;
 };
 
-// USA: func_ov017_021b14ec
-extern "C" ARM void func_ov017_021b14ec(struct Struct_ov017_021b14ec* arg0) {
-    if (arg0->unknown_1c_ != NULL) ResetVRAMBankSwitch_020979f4(arg0->unknown_1c_);
+// USA: FreeKrakPotTaskMemory_ov017_021b14ec
+extern "C" ARM void FreeKrakPotTaskMemory_ov017_021b14ec(struct Struct_ov017_021b14ec* task) {
+    if (task->pBankSwitch_1c_ != NULL) ResetVRAMBankSwitch_020979f4(task->pBankSwitch_1c_);
     data_ov017_021d83ec = 0;
 
-    void* var0 = arg0->unknown_8_.GetSignedAllocator();
-    if (var0) {
-        arg0->unknown_8_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+    void* block = task->allocator_8_.GetSignedAllocator();
+    if (block) {
+        task->allocator_8_.Destroy();
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
     }
 
     func_020a1e54(1);
     PopSubOverlay_020a1f4c(1);
-    int var1 = GetFollowCamera_020100f8((char*)GameState::GetInstance());
-    if (var1 != 0) EnableCameraTurning_020a27ac((void*)var1);
+    int camera = GetFollowCamera_020100f8((char*)GameState::GetInstance());
+    if (camera != 0) EnableCameraTurning_020a27ac((void*)camera);
 }

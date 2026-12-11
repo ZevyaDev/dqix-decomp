@@ -42,51 +42,51 @@ struct Queue_02038598_5;
 struct QuestDisplay_0208b8c4;
 
 struct Struct_ov017_021b8e8c {
-    int unknown_0_;
+    int x_0_;
     int unknown_4_;
-    int unknown_8_;
+    int z_8_;
 };
 
 struct Struct_ov017_021b8e8c_2 {
-    unsigned short unknown_0_;
+    unsigned short npcId_0_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char textSoundType_3_;
 };
 
 struct Struct_ov017_021b8e8c_3 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     char unknown_4_[0x10];
-    Struct_0203ca24* unknown_14_;
+    Struct_0203ca24* pSprite_14_;
 };
 
 struct Struct_ov017_021b8e8c_4 {
-    int unknown_0_;
+    int npcId_0_;
     char unknown_4_[0x10];
-    int unknown_14_;
+    int scriptKey_14_;
     char unknown_18_[0x1c];
 };
 
 struct Struct_ov017_021b8e8c_5 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    SafeAllocator unknown_8_;
+    SafeAllocator allocator_8_;
     SafeAllocator unknown_1c_;
-    unsigned char unknown_30_[0xe4];
-    Struct_ov017_021b8e8c_2* unknown_114_;
-    unsigned char* unknown_118_;
-    int unknown_11c_;
-    int unknown_120_;
-    int unknown_124_;
-    unsigned char unknown_128_;
-    unsigned char unknown_129_;
+    unsigned char display_30_[0xe4];
+    Struct_ov017_021b8e8c_2* pNPCData_114_;
+    unsigned char* pBattleRecords_118_;
+    int step_11c_;
+    int loadTaskId_120_;
+    int scriptKey_124_;
+    unsigned char isGuestTalk_128_;
+    unsigned char isRecordsStateRequested_129_;
     char unknown_12a_[2];
-    int unknown_12c_;
-    unsigned char unknown_130_;
+    int npcId_12c_;
+    unsigned char isWaitingForReplies_130_;
     char unknown_131_[6];
-    unsigned char unknown_137_;
-    unsigned char unknown_138_;
-    unsigned char unknown_139_;
+    unsigned char isDisplayHandedToEventTask_137_;
+    unsigned char isEventTaskStarted_138_;
+    unsigned char isStartSoundSkipped_139_;
 };
 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
@@ -118,7 +118,7 @@ extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" Struct_0203d028_12* func_0209854c(struct Struct_0203d028_12* arg0, int arg1);
 extern "C" void ResetBattleRecordsTask_ov017_021a967c(QueueNode_0201bdac* node, int protagonistObjectIndex);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" int func_ov017_0218d2c4(int arg0);
+extern "C" int GetChapterFileLetter_ov017_0218d2c4(int storyChapter);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
 extern "C" int func_0206ec1c(int arg0, int arg1, unsigned char* arg2, unsigned int arg3);
@@ -153,339 +153,339 @@ extern char data_ov017_021d7c95;
 extern char data_ov017_021d7cad;
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov017_021b8e8c
-extern "C" ARM void func_ov017_021b8e8c(Struct_ov017_021b8e8c_5* arg0, Queue_02038598_5* arg1) {
-    if (arg0->unknown_114_ == NULL) {
-        arg0->unknown_1_ = 1;
+// USA: UpdateTalkTask_ov017_021b8e8c
+extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkTask, Queue_02038598_5* queue) {
+    if (talkTask->pNPCData_114_ == NULL) {
+        talkTask->isFinished_1_ = 1;
         return;
     }
 
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    unsigned short* var3 = GetZone3D_02012fe4();
-    char* var4 = GetMessageWindow_020421a0();
-    void* var5 = GetNPCManager_0203cf4c();
-    GameObject* var6 = var0->GetUnknownGameObject();
-    void* var7 = func_0205ec34();
-    void* var8;
-    unsigned short var9 = *var3;
-    var8 = (void*)GetFollowCamera_020100f8((char*)var0);
-    unsigned char* var10 = (unsigned char*)var1->unknown_ptr_44c4;
+    GameState* gameState = GameState::GetInstance();
+    GameResources* resources = GetGameResources();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    unsigned short* zone = GetZone3D_02012fe4();
+    char* messageWindow = GetMessageWindow_020421a0();
+    void* npcManager = GetNPCManager_0203cf4c();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    void* flagManager = func_0205ec34();
+    void* camera;
+    unsigned short zoneId = *zone;
+    camera = (void*)GetFollowCamera_020100f8((char*)gameState);
+    unsigned char* talkCounts = (unsigned char*)resources->unknown_ptr_44c4;
 
     if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-        func_ov017_021b8d80(arg0);
-        ResetMessageWindow_02043204(var4);
-        CloseMessageWindow_02043124(var4);
-        EnableCameraTurning_020a27ac(var8);
-        ClearFlags00(var1, 0x2000);
-        arg0->unknown_1_ = 1;
+        func_ov017_021b8d80(talkTask);
+        ResetMessageWindow_02043204(messageWindow);
+        CloseMessageWindow_02043124(messageWindow);
+        EnableCameraTurning_020a27ac(camera);
+        ClearFlags00(resources, 0x2000);
+        talkTask->isFinished_1_ = 1;
         return;
     }
 
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var6, 1);
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
 
-    switch (arg0->unknown_11c_) {
+    switch (talkTask->step_11c_) {
     case 0: {
-        if (arg0->unknown_139_ == 0) {
+        if (talkTask->isStartSoundSkipped_139_ == 0) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
-        *(short*)((char*)var6 + 0xb2) = 0;
-        Struct_ov017_021b8e8c var11 = *(Struct_ov017_021b8e8c*)((char*)var6 + 0x44);
-        Struct_ov017_021b8e8c_3* var12 = (Struct_ov017_021b8e8c_3*)FindNPCById_0203df78(var5, arg0->unknown_114_->unknown_0_);
-        if (var12 == NULL) {
-            EnablePlayerControl_020397c0(var6);
-            if (var8 != NULL) {
-                EnableCameraTurning_020a27ac(var8);
+        *(short*)((char*)currentLeader + 0xb2) = 0;
+        Struct_ov017_021b8e8c leaderPosition = *(Struct_ov017_021b8e8c*)((char*)currentLeader + 0x44);
+        Struct_ov017_021b8e8c_3* npc = (Struct_ov017_021b8e8c_3*)FindNPCById_0203df78(npcManager, talkTask->pNPCData_114_->npcId_0_);
+        if (npc == NULL) {
+            EnablePlayerControl_020397c0(currentLeader);
+            if (camera != NULL) {
+                EnableCameraTurning_020a27ac(camera);
             }
-            arg0->unknown_1_ = 1;
+            talkTask->isFinished_1_ = 1;
             break;
         }
         ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
-        arg0->unknown_12c_ = arg0->unknown_114_->unknown_0_;
-        if (IsQuestersRestZone_020981e4((int)((char*)var3 + Enum_ov017_021b8e8c_2112), var9) &&
-            func_02098268((int)((char*)var3 + Enum_ov017_021b8e8c_2112), arg0->unknown_114_->unknown_0_)) {
-            arg0->unknown_128_ = 1;
+        talkTask->npcId_12c_ = talkTask->pNPCData_114_->npcId_0_;
+        if (IsQuestersRestZone_020981e4((int)((char*)zone + Enum_ov017_021b8e8c_2112), zoneId) &&
+            func_02098268((int)((char*)zone + Enum_ov017_021b8e8c_2112), talkTask->pNPCData_114_->npcId_0_)) {
+            talkTask->isGuestTalk_128_ = 1;
         }
-        Struct_ov017_021b8e8c var13 = GetNPCPosition_020406f8((NPC_0203de84_2*)var12);
-        SetFacing_02033834((Struct_02033834_2*)var6, fix32ReduceAngle0To2Pi(fix32_Atan2(var13.unknown_0_ - var11.unknown_0_, var13.unknown_8_ - var11.unknown_8_)));
-        *(int*)(var4 + Enum_ov017_021b8e8c_6200) = FindNPCIndexById_0203dfdc(var5, arg0->unknown_114_->unknown_0_);
-        *(int*)(var4 + Enum_ov017_021b8e8c_6200 + 4) = func_02040a90((Struct_02040a90*)var12);
-        char* var14 = (char*)GetNPCData_02040528((int*)var12);
-        if (var14 != NULL && strstr(var14 + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(var12->unknown_0_ & 0x4000) &&
-            var12->unknown_14_ != NULL) {
-            func_0203cedc(var12->unknown_14_, 1, 0);
+        Struct_ov017_021b8e8c npcPosition = GetNPCPosition_020406f8((NPC_0203de84_2*)npc);
+        SetFacing_02033834((Struct_02033834_2*)currentLeader, fix32ReduceAngle0To2Pi(fix32_Atan2(npcPosition.x_0_ - leaderPosition.x_0_, npcPosition.z_8_ - leaderPosition.z_8_)));
+        *(int*)(messageWindow + Enum_ov017_021b8e8c_6200) = FindNPCIndexById_0203dfdc(npcManager, talkTask->pNPCData_114_->npcId_0_);
+        *(int*)(messageWindow + Enum_ov017_021b8e8c_6200 + 4) = func_02040a90((Struct_02040a90*)npc);
+        char* npcData = (char*)GetNPCData_02040528((int*)npc);
+        if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
+            npc->pSprite_14_ != NULL) {
+            func_0203cedc(npc->pSprite_14_, 1, 0);
         }
-        int var15 = GetStoryChapter_0201079c((char*)var0);
-        char var16[0xc];
-        strcpy(var16, *(char**)((char*)var3 + 8) + 5);
-        var16[3] = 0;
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var6, 1);
-        if (arg0->unknown_128_ != 0) {
-            Queue_0201bdac_2* var17;
-            QueueNode_0201bdac* var18 = (QueueNode_0201bdac*)var1->unknown_ptr_array_3afc[0x22];
-            var17 = (Queue_0201bdac_2*)var1->unknown_ptr_array_36fc[0];
-            Struct_0203d028_12* var19 = func_0209854c((Struct_0203d028_12*)((char*)var3 + Enum_ov017_021b8e8c_2112), *(unsigned short*)var14);
-            ResetBattleRecordsTask_ov017_021a967c(var18, -1);
-            *(Struct_0203d028_12**)((char*)var18 + 0x54) = var19;
-            AppendToQueue_020469b4(var17, var18);
-            arg0->unknown_1_ = 1;
+        int storyChapter = GetStoryChapter_0201079c((char*)gameState);
+        char areaCode[0xc];
+        strcpy(areaCode, *(char**)((char*)zone + 8) + 5);
+        areaCode[3] = 0;
+        DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+        if (talkTask->isGuestTalk_128_ != 0) {
+            Queue_0201bdac_2* queueForBattleRecords;
+            QueueNode_0201bdac* node = (QueueNode_0201bdac*)resources->unknown_ptr_array_3afc[0x22];
+            queueForBattleRecords = (Queue_0201bdac_2*)resources->unknown_ptr_array_36fc[0];
+            Struct_0203d028_12* guest = func_0209854c((Struct_0203d028_12*)((char*)zone + Enum_ov017_021b8e8c_2112), *(unsigned short*)npcData);
+            ResetBattleRecordsTask_ov017_021a967c(node, -1);
+            *(Struct_0203d028_12**)((char*)node + 0x54) = guest;
+            AppendToQueue_020469b4(queueForBattleRecords, node);
+            talkTask->isFinished_1_ = 1;
             break;
         }
-        char var20[0x50];
-        sprintf(var20, &data_ov017_021d7c95, var16, func_ov017_0218d2c4(var15));
-        if (var8 != NULL) {
-            DisableCameraTurning_020a27b8((unsigned char*)var8);
+        char gp2[0x50];
+        sprintf(gp2, &data_ov017_021d7c95, areaCode, GetChapterFileLetter_ov017_0218d2c4(storyChapter));
+        if (camera != NULL) {
+            DisableCameraTurning_020a27b8((unsigned char*)camera);
         }
 #if defined(jpn)
-        arg0->unknown_120_ = var2->QueueLoadFile(var20, NULL);
+        talkTask->loadTaskId_120_ = loader->QueueLoadFile(gp2, NULL);
 #else
-        char var21[0x10];
-        __clear(var21, sizeof(var21));
-        sprintf(var21, &data_ov017_021d7cad, *(unsigned short*)var14);
-        arg0->unknown_120_ = var2->QueueLoadFileInGP2(var20, var21, NULL);
+        char innerFile[0x10];
+        __clear(innerFile, sizeof(innerFile));
+        sprintf(innerFile, &data_ov017_021d7cad, *(unsigned short*)npcData);
+        talkTask->loadTaskId_120_ = loader->QueueLoadFileInGP2(gp2, innerFile, NULL);
 #endif
-        arg0->unknown_11c_ = 1;
+        talkTask->step_11c_ = 1;
         break;
     }
     case 1: {
-        if (arg0->unknown_128_ != 0) {
-            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
+        if (talkTask->isGuestTalk_128_ != 0) {
+            UpdateBattleRecords_ov008_02184754(talkTask->pBattleRecords_118_);
         }
-        if (var2->GetTaskStatus(arg0->unknown_120_) == 0) {
+        if (loader->GetTaskStatus(talkTask->loadTaskId_120_) == 0) {
             break;
         }
-        if (var2->GetDetailedTaskStatus(arg0->unknown_120_) != 2) {
-            var2->RemoveTask(arg0->unknown_120_);
-            arg0->unknown_120_ = -1;
-            EnablePlayerControl_020397c0(var6);
-            if (var8 != NULL) {
-                EnableCameraTurning_020a27ac(var8);
+        if (loader->GetDetailedTaskStatus(talkTask->loadTaskId_120_) != 2) {
+            loader->RemoveTask(talkTask->loadTaskId_120_);
+            talkTask->loadTaskId_120_ = -1;
+            EnablePlayerControl_020397c0(currentLeader);
+            if (camera != NULL) {
+                EnableCameraTurning_020a27ac(camera);
             }
-            arg0->unknown_1_ = 1;
-            ResetMessageWindow_02043204(var4);
-            CloseMessageWindow_02043124(var4);
+            talkTask->isFinished_1_ = 1;
+            ResetMessageWindow_02043204(messageWindow);
+            CloseMessageWindow_02043124(messageWindow);
             break;
         }
-        void* var22;
-        unsigned int var23;
-        var2->GetLoadedFileByID(arg0->unknown_120_, &var22, &var23);
-        int var24 = GetStoryStep_020107d0((char*)var0);
-        unsigned short var25 = arg0->unknown_114_->unknown_0_;
-        int var26 = func_0206ec1c((int)var10, var25, var10, 0x80);
-        int var27 = func_0206ec1c((int)var10, var25, var10 + 0x80, 0x80);
-        char* var28 = (char*)func_ov017_021ba810(var22, var23, var25, var24, arg0->unknown_124_, var26, var27);
-        if (var28 == NULL) {
-            var2->RemoveTask(arg0->unknown_120_);
-            arg0->unknown_120_ = -1;
-            EnablePlayerControl_020397c0(var6);
-            if (var8 != NULL) {
-                EnableCameraTurning_020a27ac(var8);
+        void* fileData;
+        unsigned int fileSize;
+        loader->GetLoadedFileByID(talkTask->loadTaskId_120_, &fileData, &fileSize);
+        int storyStep = GetStoryStep_020107d0((char*)gameState);
+        unsigned short npcId = talkTask->pNPCData_114_->npcId_0_;
+        int talkCount = func_0206ec1c((int)talkCounts, npcId, talkCounts, 0x80);
+        int zoneTalkCount = func_0206ec1c((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
+        char* text = (char*)func_ov017_021ba810(fileData, fileSize, npcId, storyStep, talkTask->scriptKey_124_, talkCount, zoneTalkCount);
+        if (text == NULL) {
+            loader->RemoveTask(talkTask->loadTaskId_120_);
+            talkTask->loadTaskId_120_ = -1;
+            EnablePlayerControl_020397c0(currentLeader);
+            if (camera != NULL) {
+                EnableCameraTurning_020a27ac(camera);
             }
-            arg0->unknown_1_ = 1;
-            ResetMessageWindow_02043204(var4);
-            CloseMessageWindow_02043124(var4);
+            talkTask->isFinished_1_ = 1;
+            ResetMessageWindow_02043204(messageWindow);
+            CloseMessageWindow_02043124(messageWindow);
             break;
         }
-        func_0206ec64((int)var10, var25, var10, 0x80);
-        func_0206ec64((int)var10, var25, var10 + 0x80, 0x80);
-        *(int*)(var4 + Enum_ov017_021b8e8c_2460) = arg0->unknown_114_->unknown_3_;
-        char* var29 = *(char**)(var4 + Enum_ov017_021b8e8c_92);
-        char* var30 = *(char**)(var4 + Enum_ov017_021b8e8c_96);
-        memset(var29, 0, Enum_ov017_021b8e8c_2400);
-        memset(var30, 0, Enum_ov017_021b8e8c_2400);
+        func_0206ec64((int)talkCounts, npcId, talkCounts, 0x80);
+        func_0206ec64((int)talkCounts, npcId, talkCounts + 0x80, 0x80);
+        *(int*)(messageWindow + Enum_ov017_021b8e8c_2460) = talkTask->pNPCData_114_->textSoundType_3_;
+        char* textBuffer = *(char**)(messageWindow + Enum_ov017_021b8e8c_92);
+        char* buffer = *(char**)(messageWindow + Enum_ov017_021b8e8c_96);
+        memset(textBuffer, 0, Enum_ov017_021b8e8c_2400);
+        memset(buffer, 0, Enum_ov017_021b8e8c_2400);
 #if defined(jpn)
-        Struct_ov017_021b8e8c_2* var31 = arg0->unknown_114_;
-        if (strlen(var28) + strlen((char*)var31 + 4) >= Enum_ov017_021b8e8c_2400) {
-            var28[Enum_ov017_021b8e8c_2400 - 1 - strlen((char*)var31 + 4)] = 0;
+        Struct_ov017_021b8e8c_2* var31 = talkTask->pNPCData_114_;
+        if (strlen(text) + strlen((char*)var31 + 4) >= Enum_ov017_021b8e8c_2400) {
+            text[Enum_ov017_021b8e8c_2400 - 1 - strlen((char*)var31 + 4)] = 0;
         }
 #else
-        if (strlen(var28) >= Enum_ov017_021b8e8c_2400) {
-            var28[Enum_ov017_021b8e8c_2400 - 1] = 0;
+        if (strlen(text) >= Enum_ov017_021b8e8c_2400) {
+            text[Enum_ov017_021b8e8c_2400 - 1] = 0;
         }
 #endif
-        AppendText_02042058(var30, var28);
-        var2->RemoveTask(arg0->unknown_120_);
-        arg0->unknown_120_ = -1;
-        unsigned char* var32 = GetFacilityTags_0206f504();
-        func_0206f510((char*)var32);
-        if (func_0206f550(var32, var30, var29) != 0 && func_0206f6cc(var32, 0) == 0) {
-            arg0->unknown_11c_ = 8;
+        AppendText_02042058(buffer, text);
+        loader->RemoveTask(talkTask->loadTaskId_120_);
+        talkTask->loadTaskId_120_ = -1;
+        unsigned char* facilityTags = GetFacilityTags_0206f504();
+        func_0206f510((char*)facilityTags);
+        if (func_0206f550(facilityTags, buffer, textBuffer) != 0 && func_0206f6cc(facilityTags, 0) == 0) {
+            talkTask->step_11c_ = 8;
             RequestFontLoad_02094b34(GetFontLoader_02094a00(), 0x6f, 0x1388, 1, 1);
             break;
         }
-        arg0->unknown_11c_ = 3;
+        talkTask->step_11c_ = 3;
         break;
     }
     case 8:
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
-            if (var8 != NULL) {
-                EnableCameraTurning_020a27ac(var8);
+            if (camera != NULL) {
+                EnableCameraTurning_020a27ac(camera);
             }
-            if (IsTypeInQueue_02046b60(arg1, 0x2b) != 0 && var8 != NULL) {
-                DisableCameraTurning_020a27b8((unsigned char*)var8);
+            if (IsTypeInQueue_02046b60(queue, 0x2b) != 0 && camera != NULL) {
+                DisableCameraTurning_020a27b8((unsigned char*)camera);
             }
-            arg0->unknown_11c_ = -1;
-            arg0->unknown_1_ = 1;
+            talkTask->step_11c_ = -1;
+            talkTask->isFinished_1_ = 1;
         }
         break;
     case 3: {
-        if (arg0->unknown_128_ != 0) {
-            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
+        if (talkTask->isGuestTalk_128_ != 0) {
+            UpdateBattleRecords_ov008_02184754(talkTask->pBattleRecords_118_);
         }
-        FontLoader_0208cb08* var33 = GetFontLoader_02094a00();
-        if (arg0->unknown_128_ != 0) {
-            ClearLoadedFontSets_02094b40(var33);
-            RequestFontLoad_02094b34(var33, 0x6e, 0x1ff, 0, 0);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        if (talkTask->isGuestTalk_128_ != 0) {
+            ClearLoadedFontSets_02094b40(fontLoader);
+            RequestFontLoad_02094b34(fontLoader, 0x6e, 0x1ff, 0, 0);
         } else {
-            RequestFontLoad_02094b34(var33, 0x6f, 0x1388, 1, 1);
+            RequestFontLoad_02094b34(fontLoader, 0x6f, 0x1388, 1, 1);
         }
-        arg0->unknown_11c_ = 4;
+        talkTask->step_11c_ = 4;
         break;
     }
     case 4:
-        if (arg0->unknown_128_ != 0) {
-            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
+        if (talkTask->isGuestTalk_128_ != 0) {
+            UpdateBattleRecords_ov008_02184754(talkTask->pBattleRecords_118_);
         }
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
-            arg0->unknown_11c_ = 2;
+            talkTask->step_11c_ = 2;
         }
         break;
     case 2: {
         ReleaseFileTablesForSpace_020a0cc4(0xa000);
-        arg0->unknown_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xa000), 0xa000);
-        AllocateQuestDisplay_0208b8c4((QuestDisplay_0208b8c4*)arg0->unknown_30_, &arg0->unknown_8_);
-        char* var34 = *(char**)(var4 + Enum_ov017_021b8e8c_92);
-        int var35 = 1;
-        switch (var9) {
+        talkTask->allocator_8_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xa000), 0xa000);
+        AllocateQuestDisplay_0208b8c4((QuestDisplay_0208b8c4*)talkTask->display_30_, &talkTask->allocator_8_);
+        char* text = *(char**)(messageWindow + Enum_ov017_021b8e8c_92);
+        int hasMessageScreenLayers = 1;
+        switch (zoneId) {
         case 1:
-            if (arg0->unknown_114_->unknown_0_ == 0xc8) {
-                var35 = 0;
+            if (talkTask->pNPCData_114_->npcId_0_ == 0xc8) {
+                hasMessageScreenLayers = 0;
             }
             break;
         case 0xc3b5:
         case 0xc419:
         case 0xc47d:
         case 0xc4e1: {
-            unsigned short var36 = arg0->unknown_114_->unknown_0_;
-            if (var36 == 0xd0 || var36 == 0x63 || var36 == 0xd3) {
-                var35 = 0;
+            unsigned short npcId = talkTask->pNPCData_114_->npcId_0_;
+            if (npcId == 0xd0 || npcId == 0x63 || npcId == 0xd3) {
+                hasMessageScreenLayers = 0;
             }
             break;
         }
         }
 #if defined(jpn)
-        StartMessage_0204500c(var4, var34, var35);
+        StartMessage_0204500c(messageWindow, text, hasMessageScreenLayers);
 #else
-        StartMessage_0204500c(var4, var34, var35, 0xe3);
+        StartMessage_0204500c(messageWindow, text, hasMessageScreenLayers, 0xe3);
 #endif
-        *(int*)(var4 + Enum_ov017_021b8e8c_2456) = 1;
-        *(unsigned char*)(var4 + Enum_ov017_021b8e8c_6578) = 1;
-        *(void**)(var4 + Enum_ov017_021b8e8c_140) = arg0->unknown_30_;
-        *(int*)(var4 + Enum_ov017_021b8e8c_2460) = arg0->unknown_114_->unknown_3_;
-        arg0->unknown_11c_ = 5;
-        UpdateQuestDisplay_0208bb78(arg0->unknown_30_, var0->GetTickCount());
-        if (IsTypeInQueue_02046b60((Queue_02038598_5*)var1->unknown_ptr_array_36fc[0], 0x17) == 0) {
+        *(int*)(messageWindow + Enum_ov017_021b8e8c_2456) = 1;
+        *(unsigned char*)(messageWindow + Enum_ov017_021b8e8c_6578) = 1;
+        *(void**)(messageWindow + Enum_ov017_021b8e8c_140) = talkTask->display_30_;
+        *(int*)(messageWindow + Enum_ov017_021b8e8c_2460) = talkTask->pNPCData_114_->textSoundType_3_;
+        talkTask->step_11c_ = 5;
+        UpdateQuestDisplay_0208bb78(talkTask->display_30_, gameState->GetTickCount());
+        if (IsTypeInQueue_02046b60((Queue_02038598_5*)resources->unknown_ptr_array_36fc[0], 0x17) == 0) {
             break;
         }
-        if (var8 != NULL) {
-            EnableCameraTurning_020a27ac(var8);
+        if (camera != NULL) {
+            EnableCameraTurning_020a27ac(camera);
         }
-        arg0->unknown_1_ = 1;
-        func_ov017_021b8d80(arg0);
-        if (FindNPCById_0203df78(var5, arg0->unknown_114_->unknown_0_) == NULL) {
+        talkTask->isFinished_1_ = 1;
+        func_ov017_021b8d80(talkTask);
+        if (FindNPCById_0203df78(npcManager, talkTask->pNPCData_114_->npcId_0_) == NULL) {
             break;
         }
-        Struct_ov017_021b8e8c_4 var37;
-        var37.unknown_0_ = arg0->unknown_114_->unknown_0_;
-        var37.unknown_14_ = arg0->unknown_124_;
-        if (RunTrigger_020649b0(var7, 1, &var37) != 0) {
-            RunDeferredTriggerActions_0206f81c(&var37);
+        Struct_ov017_021b8e8c_4 triggerResult;
+        triggerResult.npcId_0_ = talkTask->pNPCData_114_->npcId_0_;
+        triggerResult.scriptKey_14_ = talkTask->scriptKey_124_;
+        if (RunTrigger_020649b0(flagManager, 1, &triggerResult) != 0) {
+            RunDeferredTriggerActions_0206f81c(&triggerResult);
         }
         break;
     }
     case 5: {
-        if (arg0->unknown_130_ != 0) {
+        if (talkTask->isWaitingForReplies_130_ != 0) {
             break;
         }
-        UpdateQuestDisplay_0208bb78(arg0->unknown_30_, var0->GetTickCount());
-        if (arg0->unknown_128_ != 0) {
-            UpdateBattleRecords_ov008_02184754(arg0->unknown_118_);
+        UpdateQuestDisplay_0208bb78(talkTask->display_30_, gameState->GetTickCount());
+        if (talkTask->isGuestTalk_128_ != 0) {
+            UpdateBattleRecords_ov008_02184754(talkTask->pBattleRecords_118_);
         }
-        if (*(int*)(var4 + Enum_ov017_021b8e8c_2464) == 3) {
-            ResetMessageWindow_02043204(var4);
-            CloseMessageWindow_02043124(var4);
+        if (*(int*)(messageWindow + Enum_ov017_021b8e8c_2464) == 3) {
+            ResetMessageWindow_02043204(messageWindow);
+            CloseMessageWindow_02043124(messageWindow);
         }
-        if (*(int*)(var4 + Enum_ov017_021b8e8c_2456) != 0) {
+        if (*(int*)(messageWindow + Enum_ov017_021b8e8c_2456) != 0) {
             break;
         }
-        if (arg0->unknown_128_ != 0) {
-            if (arg0->unknown_129_ == 0) {
-                func_ov008_02184a3c((char*)arg0->unknown_118_, 0xd);
-                arg0->unknown_129_++;
+        if (talkTask->isGuestTalk_128_ != 0) {
+            if (talkTask->isRecordsStateRequested_129_ == 0) {
+                func_ov008_02184a3c((char*)talkTask->pBattleRecords_118_, 0xd);
+                talkTask->isRecordsStateRequested_129_++;
                 break;
             }
-            if (arg0->unknown_118_[0xb10] != 0xe) {
+            if (talkTask->pBattleRecords_118_[0xb10] != 0xe) {
                 break;
             }
-            arg0->unknown_129_ = 0;
+            talkTask->isRecordsStateRequested_129_ = 0;
         }
-        Struct_ov017_021b8e8c_3* var38 = (Struct_ov017_021b8e8c_3*)FindNPCById_0203df78(var5, arg0->unknown_114_->unknown_0_);
-        if (var38 == NULL) {
+        Struct_ov017_021b8e8c_3* npc = (Struct_ov017_021b8e8c_3*)FindNPCById_0203df78(npcManager, talkTask->pNPCData_114_->npcId_0_);
+        if (npc == NULL) {
             break;
         }
-        char* var39 = (char*)GetNPCData_02040528((int*)var38);
-        if (var39 != NULL && strstr(var39 + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(var38->unknown_0_ & 0x4000) &&
-            var38->unknown_14_ != NULL) {
-            func_0203cedc(var38->unknown_14_, 1, 1);
+        char* npcData = (char*)GetNPCData_02040528((int*)npc);
+        if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
+            npc->pSprite_14_ != NULL) {
+            func_0203cedc(npc->pSprite_14_, 1, 1);
         }
-        arg0->unknown_11c_ = 6;
+        talkTask->step_11c_ = 6;
         break;
     }
     case 6: {
-        if (*(short*)(arg0->unknown_30_ + 0xd2) < 0) {
-            EnablePlayerControl_020397c0(var6);
-            if (var8 != NULL) {
-                EnableCameraTurning_020a27ac(var8);
+        if (*(short*)(talkTask->display_30_ + 0xd2) < 0) {
+            EnablePlayerControl_020397c0(currentLeader);
+            if (camera != NULL) {
+                EnableCameraTurning_020a27ac(camera);
             }
-            arg0->unknown_1_ = 1;
-            func_ov017_021b8d80(arg0);
+            talkTask->isFinished_1_ = 1;
+            func_ov017_021b8d80(talkTask);
         } else {
-            arg0->unknown_11c_ = 7;
+            talkTask->step_11c_ = 7;
         }
-        int var40;
-        unsigned char* var41 = (unsigned char*)var1->unknown_ptr_array_36fc[14];
-        var40 = 0;
-        if (var41[2] != 0) {
-            var40 = 1;
+        int isEventTaskQueued;
+        unsigned char* eventTask = (unsigned char*)resources->unknown_ptr_array_36fc[14];
+        isEventTaskQueued = 0;
+        if (eventTask[2] != 0) {
+            isEventTaskQueued = 1;
         }
-        Struct_ov017_021b8e8c_4 var42;
-        var42.unknown_0_ = arg0->unknown_114_->unknown_0_;
-        var42.unknown_14_ = arg0->unknown_124_;
-        if (RunTrigger_020649b0(var7, 1, &var42) != 0) {
-            RunDeferredTriggerActions_0206f81c(&var42);
+        Struct_ov017_021b8e8c_4 triggerResult;
+        triggerResult.npcId_0_ = talkTask->pNPCData_114_->npcId_0_;
+        triggerResult.scriptKey_14_ = talkTask->scriptKey_124_;
+        if (RunTrigger_020649b0(flagManager, 1, &triggerResult) != 0) {
+            RunDeferredTriggerActions_0206f81c(&triggerResult);
         }
-        if (var40 == 0 && var41[2] != 0) {
-            arg0->unknown_138_ = 1;
+        if (isEventTaskQueued == 0 && eventTask[2] != 0) {
+            talkTask->isEventTaskStarted_138_ = 1;
         }
         break;
     }
     case 7:
-        UpdateQuestDisplay_0208bb78(arg0->unknown_30_, var0->GetTickCount());
-        if (*(short*)(arg0->unknown_30_ + 0xd2) >= 0) {
-            if (arg0->unknown_138_ == 0) {
-                func_0208beb4(arg0->unknown_30_);
+        UpdateQuestDisplay_0208bb78(talkTask->display_30_, gameState->GetTickCount());
+        if (*(short*)(talkTask->display_30_ + 0xd2) >= 0) {
+            if (talkTask->isEventTaskStarted_138_ == 0) {
+                func_0208beb4(talkTask->display_30_);
                 break;
             }
-            func_ov017_021bd38c(var1->unknown_ptr_array_36fc[14], (int)arg0->unknown_30_, (int)&arg0->unknown_8_);
-            arg0->unknown_137_ = 1;
+            func_ov017_021bd38c(resources->unknown_ptr_array_36fc[14], (int)talkTask->display_30_, (int)&talkTask->allocator_8_);
+            talkTask->isDisplayHandedToEventTask_137_ = 1;
         }
-        EnablePlayerControl_020397c0(var6);
-        if (var8 != NULL) {
-            EnableCameraTurning_020a27ac(var8);
+        EnablePlayerControl_020397c0(currentLeader);
+        if (camera != NULL) {
+            EnableCameraTurning_020a27ac(camera);
         }
-        arg0->unknown_1_ = 1;
-        func_ov017_021b8d80(arg0);
+        talkTask->isFinished_1_ = 1;
+        func_ov017_021b8d80(talkTask);
         break;
     }
 }
