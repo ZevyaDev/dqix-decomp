@@ -1,7 +1,7 @@
 func_ov025_021d8a40 kind:function(arm,size=0x78) addr:0x021d9300
 func_ov025_021d8ab8 kind:function(arm,size=0x144) addr:0x021d9378
 func_ov025_021d8bfc kind:function(arm,size=0x34) addr:0x021d94bc
-func_ov025_021d8c30 kind:function(arm,size=0x23c4) addr:0x021d94f0
+DisplayActionResult_ov025_021d8c30 kind:function(arm,size=0x23c4) addr:0x021d94f0
 func_ov025_021dafd0 kind:function(arm,size=0x68) addr:0x021db8b4
 func_ov025_021db038 kind:function(arm,size=0x430) addr:0x021db91c
 func_ov025_021db458 kind:function(arm,size=0x284) addr:0x021dbd4c
