@@ -11,7 +11,7 @@
 extern "C" void func_020a1df8(int overlayEntry);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
-extern "C" void func_ov004_0216fa08(void* arg0);
+extern "C" void InitGrottoBossIntroTask_ov004_0216fa08(void* task);
 extern "C" void func_ov004_0216fa74(void* arg0, unsigned char arg1);
 extern "C" int func_ov004_0216f990(int arg0, int arg1, int arg2);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov017_02196e58(struct Struct_ov017_02196e58* arg0) {
         return;
     }
     func_020a1df8(4);
-    func_ov004_0216fa08(arg0->unknown_3b74_);
+    InitGrottoBossIntroTask_ov004_0216fa08(arg0->unknown_3b74_);
     *(unsigned short*)((unsigned char*)arg0->unknown_3b74_ + 8) = arg0->unknown_36b6_;
     func_ov004_0216fa74(arg0->unknown_3b74_, 1);
     AppendToQueue_020469b4(arg0->unknown_36fc_, arg0->unknown_3b74_);

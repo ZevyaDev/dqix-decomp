@@ -66,7 +66,7 @@ extern "C" void func_ov017_021b6b8c(Struct_ov003_021638e4* arg0);
 extern "C" void func_ov017_021ab67c(unsigned char* arg0);
 extern "C" void func_020d9fc8(Struct_020d9e44* arg0);
 
-extern "C" void func_ov004_0216fa48(void* arg0);
+extern "C" void EndGrottoBossIntroTask_ov004_0216fa48(void* task);
 extern "C" void func_ov017_0219fc84(void* arg0);
 extern "C" void func_ov017_021a5974(char*);
 extern "C" void func_ov017_021a7c1c(unsigned char*);
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov017_021a3ef0(Struct_ov017_021a3ef0_14* arg0) {
 		case 59: func_ov017_021a9fa0(var0); break;
 		case 52: func_ov017_021befcc((Struct_ov017_021a3ef0_7*)var0); break;
 		case 53: func_ov017_021bf398((char*)var0); break;
-		case 54: func_ov004_0216fa48(var0); break;
+		case 54: EndGrottoBossIntroTask_ov004_0216fa48(var0); break;
 		case 55: func_ov017_021c1e34((unsigned char*)var0); break;
 		case 56: func_ov017_021a9314((Struct_ov017_021a3ef0_2*)var0); break;
 		case 57: func_ov017_021a9670((unsigned char*)var0); break;

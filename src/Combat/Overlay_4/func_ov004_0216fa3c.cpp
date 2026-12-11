@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" void func_020e3f1c(void* arg0);
+extern "C" void UpdateGrottoBossIntro_020e3f1c(void* task);
 
-// USA: func_ov004_0216fa3c
-extern "C" ARM void func_ov004_0216fa3c(void* arg0) {
-    func_020e3f1c(arg0);
+// USA: UpdateGrottoBossIntroTask_ov004_0216fa3c
+extern "C" ARM void UpdateGrottoBossIntroTask_ov004_0216fa3c(void* task) {
+    UpdateGrottoBossIntro_020e3f1c(task);
 }
