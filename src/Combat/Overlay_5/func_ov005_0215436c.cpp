@@ -17,7 +17,7 @@
 #include "Resource/StringList.h"
 
 extern "C" int GetResources_0200fb8c(int*);
-extern "C" void func_ov005_02155424(void* arg0);
+extern "C" void InitEquipMenuCells_ov005_02155424(void* equipMenuUI);
 extern "C" void func_ov005_02155544(void* arg0);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(void* equipMenuUI);
 extern "C" void func_ov005_021571d0(void* arg0);
@@ -68,13 +68,13 @@ void* LoadFileIntoMemory(const char* path, void* archive, unsigned int* size);
 
 struct Struct_ov005_0215436c {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     char unknown_1d_[3];
 };
 
 union Struct_ov005_0215436c_2 {
-    unsigned int unknown_0_;
+    unsigned int flagWord_0_;
     struct {
         unsigned int unknown_0_0_ : 2;
         unsigned int unknown_0_2_ : 1;
@@ -85,294 +85,294 @@ union Struct_ov005_0215436c_2 {
         unsigned int unknown_0_7_ : 3;
         unsigned int unknown_1_2_ : 1;
         unsigned int unknown_1_3_ : 21;
-    } unknown1_0_;
+    } flagBits_0_;
 };
 
 struct Struct_ov005_0215436c_3 {
-    SafeAllocator unknown_0_;
+    SafeAllocator bgAllocator_0_;
     char unknown_14_[0x21c - sizeof(SafeAllocator)];
-    SafeAllocator unknown_21c_;
+    SafeAllocator stringListAllocator_21c_;
     char unknown_230_[0x244 - 0x21c - sizeof(SafeAllocator)];
-    SafeAllocator unknown_244_;
+    SafeAllocator itemInfoPanelAllocator_244_;
     char unknown_258_[0x258 - 0x244 - sizeof(SafeAllocator)];
-    SafeAllocator unknown1_258_;
+    SafeAllocator itemSortListAllocator_258_;
     char unknown_26c_[0x294 - 0x258 - sizeof(SafeAllocator)];
-    char unknown_294_[0xdf4 - 0x294];
-    int unknown_df4_;
-    char unknown_df8_[0xe10 - 0xdf8];
-    int unknown_e10_;
+    char menuTextureArena_294_[0xdf4 - 0x294];
+    int pItemTable_df4_;
+    char stringList_df8_[0xe10 - 0xdf8];
+    int pTextBuffer_e10_;
     char unknown_e14_[REGION_LAYOUT(0xe80, 0xe84) - 0xe14];
-    Struct_ov005_0215436c unknown_e84_[3];
-    char unknown_ee4_[0xf7c - 0xee4];
-    Struct_ov005_0215436c* unknown_f7c_;
+    Struct_ov005_0215436c bgLayers_e84_[3];
+    char windowManager_ee4_[0xf7c - 0xee4];
+    Struct_ov005_0215436c* pBGLayers_f7c_;
     char unknown_f80_[0xf96 - 0xf80];
-    unsigned char unknown_f96_;
+    unsigned char bgLayerCount_f96_;
     char unknown_f97_[0xfa0 - 0xf97];
-    char unknown_fa0_[3][0xe0];
-    void* unknown_1240_;
-    char unknown_1244_[0x128c - 0x1244];
-    int unknown_128c_;
+    char textWindows_fa0_[3][0xe0];
+    void* pCharacterData_1240_;
+    char itemInfoPanel_1244_[0x128c - 0x1244];
+    int pItemTable_128c_;
     char unknown_1290_[REGION_LAYOUT(0x1930 - 0x128c, 0x19b8 - 0x1290)];
-    unsigned short unknown_19b8_;
+    unsigned short panelFlags_19b8_;
     char unknown_19ba_[0x19be - 0x19ba];
-    unsigned char unknown_19be_;
+    unsigned char memberIndex_19be_;
     char unknown_19bf_[0x19e0 - 0x19bf];
-    char unknown_19e0_[0x1a30 - 0x19e0];
-    unsigned char unknown_1a30_;
+    char itemSortList_19e0_[0x1a30 - 0x19e0];
+    unsigned char hasColumnWrap_1a30_;
     char unknown_1a31_[0x1a34 - 0x1a31];
-    void* unknown_1a34_;
-    int unknown_1a38_[0x1a6c - 0x1a38 >> 2];
-    int unknown_1a6c_;
-    char unknown_1a70_[0x2d90 - 0x1a70];
-    short unknown_2d90_;
+    void* pCorners_1a34_;
+    int cornerSize_1a38_[0x1a6c - 0x1a38 >> 2];
+    int depth_1a6c_;
+    char menuSprites_1a70_[0x2d90 - 0x1a70];
+    short itemId_2d90_;
     char unknown_2d92_[0x3da9 - 0x2d92];
-    unsigned char unknown_3da9_;
-    unsigned char unknown_3daa_;
+    unsigned char equipmentIconStep_3da9_;
+    unsigned char bagIconStep_3daa_;
     char unknown_3dab_[0x3db8 - 0x3dab];
-    unsigned char unknown_3db8_;
+    unsigned char mode_3db8_;
     char unknown_3db9_[0x3dc4 - 0x3db9];
-    unsigned char unknown_3dc4_;
+    unsigned char step_3dc4_;
     char unknown_3dc5_[3];
-    int unknown_3dc8_;
-    Struct_ov005_0215436c_2 unknown_3dcc_;
+    int loadTaskId_3dc8_;
+    Struct_ov005_0215436c_2 flags_3dcc_;
 };
 
-// USA: func_ov005_0215436c
-extern "C" ARM int func_ov005_0215436c(Struct_ov005_0215436c_3* arg0) {
-    unsigned int var0;
-    void* var1;
-    void* var2;
-    unsigned int var3;
-    int var4;
-    void* var5;
-    unsigned int var6;
-    void* var7;
-    unsigned int var8;
-    void* var9[REGION_LAYOUT(36, 38)];
-    int var10[REGION_LAYOUT(36, 38)];
+// USA: LoadEquipMenuUI_ov005_0215436c
+extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equipMenuUI) {
+    unsigned int stringFileSize;
+    void* innerName;
+    void* bgPac;
+    unsigned int bgPacSize;
+    int innerLength;
+    void* spritePac;
+    unsigned int spritePacSize;
+    void* scriptData;
+    unsigned int scriptSize;
+    void* innerFiles[REGION_LAYOUT(36, 38)];
+    int innerLengths[REGION_LAYOUT(36, 38)];
 
-    if (arg0->unknown_3dc4_ == 0xff) {
+    if (equipMenuUI->step_3dc4_ == 0xff) {
         return 1;
     }
 
-    GameState* var11 = GameState::GetInstance();
-    int var12 = GetResources_0200fb8c((int*)var11);
-    BackgroundLoader* var13 = BackgroundLoader::GetInstance();
+    GameState* gameState = GameState::GetInstance();
+    int gameResources = GetResources_0200fb8c((int*)gameState);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
 
-    if (arg0->unknown_3dc4_ == 0) {
-        func_ov005_02155424(arg0);
-        func_ov005_02155544(arg0);
-        FillEquipMenuItemGrid_ov005_021555c0(arg0);
-        arg0->unknown_3dcc_.unknown1_0_.unknown_0_5_ = 1;
-        arg0->unknown_3da9_ = 0;
-        arg0->unknown_3dcc_.unknown1_0_.unknown_0_6_ = 1;
-        arg0->unknown_3daa_ = 0;
-        arg0->unknown_3dc4_++;
-    } else if (arg0->unknown_3dc4_ == 1) {
-        if (arg0->unknown_3daa_ == 0) {
-            arg0->unknown_3dc4_++;
+    if (equipMenuUI->step_3dc4_ == 0) {
+        InitEquipMenuCells_ov005_02155424(equipMenuUI);
+        func_ov005_02155544(equipMenuUI);
+        FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
+        equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_5_ = 1;
+        equipMenuUI->equipmentIconStep_3da9_ = 0;
+        equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_6_ = 1;
+        equipMenuUI->bagIconStep_3daa_ = 0;
+        equipMenuUI->step_3dc4_++;
+    } else if (equipMenuUI->step_3dc4_ == 1) {
+        if (equipMenuUI->bagIconStep_3daa_ == 0) {
+            equipMenuUI->step_3dc4_++;
         }
-    } else if (arg0->unknown_3dc4_ == 2) {
+    } else if (equipMenuUI->step_3dc4_ == 2) {
 #if defined(jpn)
-        arg0->unknown_0_.Reset();
-        void* var14 = arg0->unknown_0_.Allocate(0x2000);
-        LoadFileIntoMemory(data_ov005_0215e194, var14, &var0);
-        arg0->unknown_21c_.Reset();
-        ((StringList*)(arg0->unknown_df8_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_21c_), (const void*)(var14), var0);
-        arg0->unknown_0_.Reset();
-        arg0->unknown_e10_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
+        equipMenuUI->bgAllocator_0_.Reset();
+        void* var14 = equipMenuUI->bgAllocator_0_.Allocate(0x2000);
+        LoadFileIntoMemory(data_ov005_0215e194, var14, &stringFileSize);
+        equipMenuUI->stringListAllocator_21c_.Reset();
+        ((StringList*)(equipMenuUI->stringList_df8_))->LoadFromMemory((SafeAllocator*)(&equipMenuUI->stringListAllocator_21c_), (const void*)(var14), stringFileSize);
+        equipMenuUI->bgAllocator_0_.Reset();
+        equipMenuUI->pTextBuffer_e10_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
 #else
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        void* var15 = ExtractFileFromGP2((const char*)(data_ov005_0215cdb4), (const char*)(data_ov005_0215cdcd), (unsigned int*)(&var0));
-        arg0->unknown_21c_.Reset();
-        ((StringList*)(arg0->unknown_df8_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_21c_), (const void*)(var15), var0);
+        void* stringFileData = ExtractFileFromGP2((const char*)(data_ov005_0215cdb4), (const char*)(data_ov005_0215cdcd), (unsigned int*)(&stringFileSize));
+        equipMenuUI->stringListAllocator_21c_.Reset();
+        ((StringList*)(equipMenuUI->stringList_df8_))->LoadFromMemory((SafeAllocator*)(&equipMenuUI->stringListAllocator_21c_), (const void*)(stringFileData), stringFileSize);
         BackgroundLoader::RemoveLockGlobal();
-        arg0->unknown_e10_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
+        equipMenuUI->pTextBuffer_e10_ = *(int*)(GetMessageWindow_020421a0() + 0x5c);
 #endif
         Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
-        SetFlags04((GameResources*)var12, 0x800);
-        int* var16 = GetBGVRAMManager_0203b628();
-        func_0203b678(var16, 0, 1);
-        func_0203b66c((char*)var16);
-        ResetBGVRAMManager_0203b634((char*)var16);
+        SetFlags04((GameResources*)gameResources, 0x800);
+        int* bgVRAMManager = GetBGVRAMManager_0203b628();
+        func_0203b678(bgVRAMManager, 0, 1);
+        func_0203b66c((char*)bgVRAMManager);
+        ResetBGVRAMManager_0203b634((char*)bgVRAMManager);
 
-        ((BGLayer*)((unsigned char*)&arg0->unknown_e84_[0]))->ConfigureTextMode(0);
-        arg0->unknown_e84_[0].unknown_1c_0_ = 0;
-        arg0->unknown_e84_[0].unknown_1c_4_ = 1;
-        ((BGLayer*)(&arg0->unknown_e84_[0]))->SetPriority(3);
-        ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_e84_[0]))->SetOffset(0, 0);
-        ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_e84_[0]))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_));
-        ((BGLayer*)((BGLayer_0204af38*)&arg0->unknown_e84_[0]))->AllocateSprites(6, (SafeAllocator*)(&arg0->unknown_0_));
+        ((BGLayer*)((unsigned char*)&equipMenuUI->bgLayers_e84_[0]))->ConfigureTextMode(0);
+        equipMenuUI->bgLayers_e84_[0].isSubScreen_1c_0_ = 0;
+        equipMenuUI->bgLayers_e84_[0].bgIndex_1c_4_ = 1;
+        ((BGLayer*)(&equipMenuUI->bgLayers_e84_[0]))->SetPriority(3);
+        ((BGLayer*)((BGLayer_02020cb8_5*)&equipMenuUI->bgLayers_e84_[0]))->SetOffset(0, 0);
+        ((BGLayer*)((BGLayer_0204b12c*)&equipMenuUI->bgLayers_e84_[0]))->AllocateIndexBuffer((SafeAllocator*)(&equipMenuUI->bgAllocator_0_));
+        ((BGLayer*)((BGLayer_0204af38*)&equipMenuUI->bgLayers_e84_[0]))->AllocateSprites(6, (SafeAllocator*)(&equipMenuUI->bgAllocator_0_));
 
-        ((BGLayer*)((unsigned char*)&arg0->unknown_e84_[1]))->ConfigureTextMode(0);
-        arg0->unknown_e84_[1].unknown_1c_0_ = 0;
-        arg0->unknown_e84_[1].unknown_1c_4_ = 2;
-        ((BGLayer*)(&arg0->unknown_e84_[1]))->SetPriority(2);
-        ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_e84_[1]))->SetOffset(0, 0);
-        ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_e84_[1]))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_));
-        ((BGLayer*)((BGLayer_0204af38*)&arg0->unknown_e84_[1]))->AllocateSprites(9, (SafeAllocator*)(&arg0->unknown_0_));
+        ((BGLayer*)((unsigned char*)&equipMenuUI->bgLayers_e84_[1]))->ConfigureTextMode(0);
+        equipMenuUI->bgLayers_e84_[1].isSubScreen_1c_0_ = 0;
+        equipMenuUI->bgLayers_e84_[1].bgIndex_1c_4_ = 2;
+        ((BGLayer*)(&equipMenuUI->bgLayers_e84_[1]))->SetPriority(2);
+        ((BGLayer*)((BGLayer_02020cb8_5*)&equipMenuUI->bgLayers_e84_[1]))->SetOffset(0, 0);
+        ((BGLayer*)((BGLayer_0204b12c*)&equipMenuUI->bgLayers_e84_[1]))->AllocateIndexBuffer((SafeAllocator*)(&equipMenuUI->bgAllocator_0_));
+        ((BGLayer*)((BGLayer_0204af38*)&equipMenuUI->bgLayers_e84_[1]))->AllocateSprites(9, (SafeAllocator*)(&equipMenuUI->bgAllocator_0_));
 
-        ((BGLayer*)((unsigned char*)&arg0->unknown_e84_[2]))->ConfigureTextMode(0);
-        arg0->unknown_e84_[2].unknown_1c_0_ = 0;
-        arg0->unknown_e84_[2].unknown_1c_4_ = 3;
-        ((BGLayer*)(&arg0->unknown_e84_[2]))->SetPriority(0);
-        ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_e84_[2]))->SetOffset(0, 0);
-        ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_e84_[2]))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_));
+        ((BGLayer*)((unsigned char*)&equipMenuUI->bgLayers_e84_[2]))->ConfigureTextMode(0);
+        equipMenuUI->bgLayers_e84_[2].isSubScreen_1c_0_ = 0;
+        equipMenuUI->bgLayers_e84_[2].bgIndex_1c_4_ = 3;
+        ((BGLayer*)(&equipMenuUI->bgLayers_e84_[2]))->SetPriority(0);
+        ((BGLayer*)((BGLayer_02020cb8_5*)&equipMenuUI->bgLayers_e84_[2]))->SetOffset(0, 0);
+        ((BGLayer*)((BGLayer_0204b12c*)&equipMenuUI->bgLayers_e84_[2]))->AllocateIndexBuffer((SafeAllocator*)(&equipMenuUI->bgAllocator_0_));
 
-        volatile unsigned short* var17 = (volatile unsigned short*)0x400000a;
-        var17[0] = (var17[0] & 0x43) | 0x1d00;
-        var17[1] = (var17[1] & 0x43) | 0x1e00;
-        var17[2] = (var17[2] & 0x43) | 0x1f04;
+        volatile unsigned short* bGControlFromBG1 = (volatile unsigned short*)0x400000a;
+        bGControlFromBG1[0] = (bGControlFromBG1[0] & 0x43) | 0x1d00;
+        bGControlFromBG1[1] = (bGControlFromBG1[1] & 0x43) | 0x1e00;
+        bGControlFromBG1[2] = (bGControlFromBG1[2] & 0x43) | 0x1f04;
         ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050, 1, 2, 0xa, 6);
 
 #if defined(jpn)
-        arg0->unknown_3dc8_ = var13->QueueLoadFile(((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x3e8), 0);
+        equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x3e8), 0);
 #else
-        const char* var18 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x3e9);
-        const char* var19 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x3e8);
-        arg0->unknown_3dc8_ = var13->QueueLoadFileInGP2(var19, var18, 0);
+        const char* innerFile = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x3e9);
+        const char* gp2 = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x3e8);
+        equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFileInGP2(gp2, innerFile, 0);
 #endif
-        arg0->unknown_3dc4_++;
-    } else if (arg0->unknown_3dc4_ == 3) {
-        if (var13->GetTaskStatus(arg0->unknown_3dc8_) != 0) {
-            var13->GetLoadedFileByID(arg0->unknown_3dc8_, &var2, &var3);
-            int var20 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var2));
-            for (int var21 = 0; var21 < var20; var21++) {
-                void* var22 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var2), var21, (const char**)(&var1), (unsigned int*)(&var4));
-                if (var22 != 0) {
-                    if (var21 == 0) {
-                        ((BGLayer*)(&arg0->unknown_e84_[2]))->ProcessGraphicsFile((const void*)var22, (SafeAllocator*)(&arg0->unknown_0_), var4);
-                    } else if (var21 <= 8) {
-                        ((BGLayer*)(&arg0->unknown_e84_[0]))->ProcessGraphicsFile((const void*)var22, (SafeAllocator*)(&arg0->unknown_0_), var4);
+        equipMenuUI->step_3dc4_++;
+    } else if (equipMenuUI->step_3dc4_ == 3) {
+        if (backgroundLoader->GetTaskStatus(equipMenuUI->loadTaskId_3dc8_) != 0) {
+            backgroundLoader->GetLoadedFileByID(equipMenuUI->loadTaskId_3dc8_, &bgPac, &bgPacSize);
+            int numFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPac));
+            for (int i = 0; i < numFiles; i++) {
+                void* fileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPac), i, (const char**)(&innerName), (unsigned int*)(&innerLength));
+                if (fileData != 0) {
+                    if (i == 0) {
+                        ((BGLayer*)(&equipMenuUI->bgLayers_e84_[2]))->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)(&equipMenuUI->bgAllocator_0_), innerLength);
+                    } else if (i <= 8) {
+                        ((BGLayer*)(&equipMenuUI->bgLayers_e84_[0]))->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)(&equipMenuUI->bgAllocator_0_), innerLength);
                     } else {
-                        ((BGLayer*)(&arg0->unknown_e84_[1]))->ProcessGraphicsFile((const void*)var22, (SafeAllocator*)(&arg0->unknown_0_), var4);
+                        ((BGLayer*)(&equipMenuUI->bgLayers_e84_[1]))->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)(&equipMenuUI->bgAllocator_0_), innerLength);
                     }
                 }
             }
-            var13->RemoveTask(arg0->unknown_3dc8_);
-            arg0->unknown_3dc8_ = -1;
+            backgroundLoader->RemoveTask(equipMenuUI->loadTaskId_3dc8_);
+            equipMenuUI->loadTaskId_3dc8_ = -1;
 
-            ((BGLayer*)(&arg0->unknown_e84_[1]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_e84_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)(&arg0->unknown_e84_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_e84_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_e84_[0]))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_e84_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_e84_[0]))->BlitSpriteByIndex(1, 0, 0, 0, 0x14, 0x10, 2, 0xffff);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_e84_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)(&equipMenuUI->bgLayers_e84_[1]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&equipMenuUI->bgLayers_e84_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)(&equipMenuUI->bgLayers_e84_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&equipMenuUI->bgLayers_e84_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)((BGLayer_0204b8d0*)&equipMenuUI->bgLayers_e84_[0]))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&equipMenuUI->bgLayers_e84_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)((BGLayer_0204b8d0*)&equipMenuUI->bgLayers_e84_[0]))->BlitSpriteByIndex(1, 0, 0, 0, 0x14, 0x10, 2, 0xffff);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&equipMenuUI->bgLayers_e84_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
 
-            arg0->unknown_1240_ = arg0->unknown_0_.Allocate(0x2400);
-            char* var23;
-            for (int var24 = 0; var24 < 3; var24++) {
-                var23 = arg0->unknown_fa0_[var24];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var23, &arg0->unknown_0_, (int)arg0->unknown_1240_, data_ov005_0215cd68[var24]);
-                *(Struct_ov005_0215436c**)(var23 + 4) = &arg0->unknown_e84_[2];
+            equipMenuUI->pCharacterData_1240_ = equipMenuUI->bgAllocator_0_.Allocate(0x2400);
+            char* window;
+            for (int i = 0; i < 3; i++) {
+                window = equipMenuUI->textWindows_fa0_[i];
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &equipMenuUI->bgAllocator_0_, (int)equipMenuUI->pCharacterData_1240_, data_ov005_0215cd68[i]);
+                *(Struct_ov005_0215436c**)(window + 4) = &equipMenuUI->bgLayers_e84_[2];
             }
-            arg0->unknown_f7c_ = &arg0->unknown_e84_[2];
-            arg0->unknown_f96_ = 1;
-            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)arg0->unknown_ee4_, (TextWindow_0205cf78_2*)arg0->unknown_fa0_, 3);
+            equipMenuUI->pBGLayers_f7c_ = &equipMenuUI->bgLayers_e84_[2];
+            equipMenuUI->bgLayerCount_f96_ = 1;
+            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)equipMenuUI->windowManager_ee4_, (TextWindow_0205cf78_2*)equipMenuUI->textWindows_fa0_, 3);
 
-            const char* var25 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(REGION_LAYOUT(0x3e9, 0x3ea));
-            arg0->unknown_3dc8_ = var13->QueueLoadFile(var25, 0);
-            arg0->unknown_3dc4_++;
+            const char* filename = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(REGION_LAYOUT(0x3e9, 0x3ea));
+            equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFile(filename, 0);
+            equipMenuUI->step_3dc4_++;
         }
-    } else if (arg0->unknown_3dc4_ == 4) {
-        if (var13->GetTaskStatus(arg0->unknown_3dc8_) != 0) {
-            var13->GetLoadedFileByID(arg0->unknown_3dc8_, &var5, &var6);
-            int var26 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var5));
+    } else if (equipMenuUI->step_3dc4_ == 4) {
+        if (backgroundLoader->GetTaskStatus(equipMenuUI->loadTaskId_3dc8_) != 0) {
+            backgroundLoader->GetLoadedFileByID(equipMenuUI->loadTaskId_3dc8_, &spritePac, &spritePacSize);
+            int maxNumFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePac));
 #if defined(jpn)
-            const char* var27 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d0);
-            if (GetFilesInPACByExtension((void*)((PacEntry_02020aec*)var5), (const char*)(var27), (void**)(var9), var26, (unsigned int*)(var10), (const char**)(0)) != 0) {
-                ((TextureArena*)((char*)arg0->unknown_294_))->Restore();
-                for (int var28 = 0; var28 < var26; var28++) {
-                    ((SPRSprite*)(arg0->unknown_1a70_ + var28 * 0x88))->LoadFromSPR((const void*)((int)var9[var28]), var10[var28], (SafeAllocator*)((int)((char*)arg0 + 0x14)));
+            const char* var27 = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x7d0);
+            if (GetFilesInPACByExtension((void*)((PacEntry_02020aec*)spritePac), (const char*)(var27), (void**)(innerFiles), maxNumFiles, (unsigned int*)(innerLengths), (const char**)(0)) != 0) {
+                ((TextureArena*)((char*)equipMenuUI->menuTextureArena_294_))->Restore();
+                for (int var28 = 0; var28 < maxNumFiles; var28++) {
+                    ((SPRSprite*)(equipMenuUI->menuSprites_1a70_ + var28 * 0x88))->LoadFromSPR((const void*)((int)innerFiles[var28]), innerLengths[var28], (SafeAllocator*)((int)((char*)equipMenuUI + 0x14)));
                 }
-                ((TextureArena*)((char*)arg0->unknown_294_))->Save();
+                ((TextureArena*)((char*)equipMenuUI->menuTextureArena_294_))->Save();
             }
-            var13->RemoveTask(arg0->unknown_3dc8_);
-            arg0->unknown_3dc8_ = -1;
-            arg0->unknown_3dc8_ = var13->QueueLoadFile(data_ov005_0215e1ad, 0);
+            backgroundLoader->RemoveTask(equipMenuUI->loadTaskId_3dc8_);
+            equipMenuUI->loadTaskId_3dc8_ = -1;
+            equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFile(data_ov005_0215e1ad, 0);
 #else
-            int var29 = func_0200fb08((Struct_02000c9c_8*)var11);
-            int var30 = 0;
-            const char* var31 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_df8_))->GetString(0x7d0);
-            if (GetFilesInPACByExtension((void*)((PacEntry_02020aec*)var5), (const char*)(var31), (void**)(var9), var26, (unsigned int*)(var10), (const char**)(0)) != 0) {
-                ((TextureArena*)((char*)arg0->unknown_294_))->Restore();
-                for (int var32 = 0; var32 < var26; var32++) {
-                    if (var32 == 0x23) {
-                        if (var29 == 2 || var29 == 3) {
+            int language = func_0200fb08((Struct_02000c9c_8*)gameState);
+            int spriteIndex = 0;
+            const char* extension = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x7d0);
+            if (GetFilesInPACByExtension((void*)((PacEntry_02020aec*)spritePac), (const char*)(extension), (void**)(innerFiles), maxNumFiles, (unsigned int*)(innerLengths), (const char**)(0)) != 0) {
+                ((TextureArena*)((char*)equipMenuUI->menuTextureArena_294_))->Restore();
+                for (int i = 0; i < maxNumFiles; i++) {
+                    if (i == 0x23) {
+                        if (language == 2 || language == 3) {
                             continue;
                         }
-                    } else if (var32 == 0x24) {
-                        if (var29 != 2) {
+                    } else if (i == 0x24) {
+                        if (language != 2) {
                             continue;
                         }
-                    } else if (var32 == 0x25) {
-                        if (var29 != 3) {
+                    } else if (i == 0x25) {
+                        if (language != 3) {
                             continue;
                         }
                     }
-                    ((SPRSprite*)(arg0->unknown_1a70_ + var30 * 0x88))->LoadFromSPR((const void*)((int)var9[var32]), var10[var32], (SafeAllocator*)((int)((char*)arg0 + 0x14)));
-                    var30++;
+                    ((SPRSprite*)(equipMenuUI->menuSprites_1a70_ + spriteIndex * 0x88))->LoadFromSPR((const void*)((int)innerFiles[i]), innerLengths[i], (SafeAllocator*)((int)((char*)equipMenuUI + 0x14)));
+                    spriteIndex++;
                 }
-                ((TextureArena*)((char*)arg0->unknown_294_))->Save();
+                ((TextureArena*)((char*)equipMenuUI->menuTextureArena_294_))->Save();
             }
-            var13->RemoveTask(arg0->unknown_3dc8_);
-            arg0->unknown_3dc8_ = -1;
-            arg0->unknown_3dc8_ = var13->QueueLoadFileInGP2(data_ov005_0215cddd, data_ov005_0215cdf3, 0);
+            backgroundLoader->RemoveTask(equipMenuUI->loadTaskId_3dc8_);
+            equipMenuUI->loadTaskId_3dc8_ = -1;
+            equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFileInGP2(data_ov005_0215cddd, data_ov005_0215cdf3, 0);
 #endif
-            arg0->unknown_3dc4_++;
+            equipMenuUI->step_3dc4_++;
         }
-    } else if (arg0->unknown_3dc4_ == 5) {
-        if (var13->GetTaskStatus(arg0->unknown_3dc8_) != 0) {
-            var13->GetLoadedFileByID(arg0->unknown_3dc8_, &var7, &var8);
-            arg0->unknown1_258_.Reset();
-            ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)arg0->unknown_19e0_);
-            LoadItemSortList_ov023_021e133c(arg0->unknown_19e0_, &arg0->unknown1_258_, (int)var7, var8, 0, 0);
-            var13->RemoveTask(arg0->unknown_3dc8_);
-            arg0->unknown_3dc8_ = -1;
-            arg0->unknown_3dc4_++;
+    } else if (equipMenuUI->step_3dc4_ == 5) {
+        if (backgroundLoader->GetTaskStatus(equipMenuUI->loadTaskId_3dc8_) != 0) {
+            backgroundLoader->GetLoadedFileByID(equipMenuUI->loadTaskId_3dc8_, &scriptData, &scriptSize);
+            equipMenuUI->itemSortListAllocator_258_.Reset();
+            ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)equipMenuUI->itemSortList_19e0_);
+            LoadItemSortList_ov023_021e133c(equipMenuUI->itemSortList_19e0_, &equipMenuUI->itemSortListAllocator_258_, (int)scriptData, scriptSize, 0, 0);
+            backgroundLoader->RemoveTask(equipMenuUI->loadTaskId_3dc8_);
+            equipMenuUI->loadTaskId_3dc8_ = -1;
+            equipMenuUI->step_3dc4_++;
         }
     } else {
-        char* var33 = arg0->unknown_1a70_;
-        volatile unsigned short* var34 = (volatile unsigned short*)0x4000008;
-        var34[0] = (var34[0] & ~3) | 1;
-        var34[1] = (var34[1] & ~3) | 3;
-        var34[2] = (var34[2] & ~3) | 2;
-        var34[3] = var34[3] & ~3;
-        volatile unsigned int* var35 = (volatile unsigned int*)0x4000000;
-        *var35 = (*var35 & ~0x1f00) | 0x1f00;
+        char* menuSprites = equipMenuUI->menuSprites_1a70_;
+        volatile unsigned short* bGControl = (volatile unsigned short*)0x4000008;
+        bGControl[0] = (bGControl[0] & ~3) | 1;
+        bGControl[1] = (bGControl[1] & ~3) | 3;
+        bGControl[2] = (bGControl[2] & ~3) | 2;
+        bGControl[3] = bGControl[3] & ~3;
+        volatile unsigned int* mainDisplayControl = (volatile unsigned int*)0x4000000;
+        *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | 0x1f00;
 
-        arg0->unknown_1a34_ = var33;
-        arg0->unknown_1a38_[0] = 0x8000;
-        arg0->unknown_1a38_[1] = -0x3000;
-        arg0->unknown_1a38_[2] = 0x3000;
-        arg0->unknown_1a38_[3] = -0x3000;
-        arg0->unknown_1a38_[4] = 0x3000;
-        SetSelectionFrameTargetPosition_ov005_02154d18(&arg0->unknown_1a34_, 0x85000, 0x17000);
-        SetSelectionFramePosition_ov005_02154d34(&arg0->unknown_1a34_, 0x85000, 0x17000);
-        SetSelectionFrameTargetSize_ov005_02154d50(&arg0->unknown_1a34_, 0x76000, 0x16000);
-        SetSelectionFrameSize_ov005_02154d7c(&arg0->unknown_1a34_, 0x76000, 0x16000);
-        arg0->unknown_1a6c_ = 0x5000;
-        arg0->unknown_3db8_ = 0;
-        arg0->unknown_3dcc_.unknown_0_ |= 0x400;
-        func_ov005_021571d0(arg0);
-        arg0->unknown_1a30_ = 0;
-        arg0->unknown_3dcc_.unknown1_0_.unknown_0_2_ = 1;
-        arg0->unknown_3dcc_.unknown1_0_.unknown_0_3_ = 1;
+        equipMenuUI->pCorners_1a34_ = menuSprites;
+        equipMenuUI->cornerSize_1a38_[0] = 0x8000;
+        equipMenuUI->cornerSize_1a38_[1] = -0x3000;
+        equipMenuUI->cornerSize_1a38_[2] = 0x3000;
+        equipMenuUI->cornerSize_1a38_[3] = -0x3000;
+        equipMenuUI->cornerSize_1a38_[4] = 0x3000;
+        SetSelectionFrameTargetPosition_ov005_02154d18(&equipMenuUI->pCorners_1a34_, 0x85000, 0x17000);
+        SetSelectionFramePosition_ov005_02154d34(&equipMenuUI->pCorners_1a34_, 0x85000, 0x17000);
+        SetSelectionFrameTargetSize_ov005_02154d50(&equipMenuUI->pCorners_1a34_, 0x76000, 0x16000);
+        SetSelectionFrameSize_ov005_02154d7c(&equipMenuUI->pCorners_1a34_, 0x76000, 0x16000);
+        equipMenuUI->depth_1a6c_ = 0x5000;
+        equipMenuUI->mode_3db8_ = 0;
+        equipMenuUI->flags_3dcc_.flagWord_0_ |= 0x400;
+        func_ov005_021571d0(equipMenuUI);
+        equipMenuUI->hasColumnWrap_1a30_ = 0;
+        equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_2_ = 1;
+        equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_3_ = 1;
 
         GameState::GetInstance();
-        char* var36 = (char*)GetGameResources();
-        int var37 = *(int*)(GetEquipMenu_ov017_021a193c((int*)(*(int*)(var36 + REGION_LAYOUT(0x34f8, 0x3708)))) + REGION_LAYOUT(0x4f8, 0x4fc));
-        LoadPartyMemberColors_020dc7e8(5, (signed char)var37);
-        arg0->unknown_244_.Reset();
-        InitItemInfoPanel_ov023_021dc134(arg0->unknown_1244_, arg0->unknown_2d90_, 0);
-        arg0->unknown_19b8_ |= 0xd0;
-        AllocateItemInfoPanelBuffers_ov023_021dbfd0(arg0->unknown_1244_, &arg0->unknown_244_);
-        arg0->unknown_128c_ = arg0->unknown_df4_;
-        arg0->unknown_19be_ = var37;
-        arg0->unknown_3dc4_ = 0xff;
+        char* gameResourcesForEquipMenuTask = (char*)GetGameResources();
+        int partyMemberIndex = *(int*)(GetEquipMenu_ov017_021a193c((int*)(*(int*)(gameResourcesForEquipMenuTask + REGION_LAYOUT(0x34f8, 0x3708)))) + REGION_LAYOUT(0x4f8, 0x4fc));
+        LoadPartyMemberColors_020dc7e8(5, (signed char)partyMemberIndex);
+        equipMenuUI->itemInfoPanelAllocator_244_.Reset();
+        InitItemInfoPanel_ov023_021dc134(equipMenuUI->itemInfoPanel_1244_, equipMenuUI->itemId_2d90_, 0);
+        equipMenuUI->panelFlags_19b8_ |= 0xd0;
+        AllocateItemInfoPanelBuffers_ov023_021dbfd0(equipMenuUI->itemInfoPanel_1244_, &equipMenuUI->itemInfoPanelAllocator_244_);
+        equipMenuUI->pItemTable_128c_ = equipMenuUI->pItemTable_df4_;
+        equipMenuUI->memberIndex_19be_ = partyMemberIndex;
+        equipMenuUI->step_3dc4_ = 0xff;
         return 1;
     }
     return 0;

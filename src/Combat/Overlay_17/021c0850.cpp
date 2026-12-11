@@ -164,8 +164,8 @@ extern "C" void ResetBattleRecordsTask_ov017_021c0820(Struct_ov017_021c0580*);
 struct Struct_ov017_021c0334;
 extern "C" void func_ov017_021c0334(Struct_ov017_021c0334*);
 struct Struct_ov017_021b146c;
-extern "C" void func_ov017_021b14a0(Struct_ov017_021b146c*);
-extern "C" void func_ov017_021b1d3c(void* arg0, int arg1);
+extern "C" void ResetKrakPotTask_ov017_021b14a0(Struct_ov017_021b146c*);
+extern "C" void SetKrakPotTaskIsOpenedFromRecordsMenu_ov017_021b1d3c(void* task, int isOpenedFromRecordsMenu);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" void OpenBattleRecordsList_ov017_021c0580(void* recordsMenu, int listId, const char* fileName, void* setupFunction);
 extern "C" int GetZoneMusicIndex_0209cd50(int zoneId);
@@ -413,8 +413,8 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
             ResetBattleRecordsTask_ov017_021c0820((Struct_ov017_021c0580*)recordsMenu);
             recordsMenu->listId_24_ = 3;
             node = (QueueNode_020469f8_2*)var16->unknown_ptr_array_3afc[18];
-            func_ov017_021b14a0((Struct_ov017_021b146c*)node);
-            func_ov017_021b1d3c(node, 1);
+            ResetKrakPotTask_ov017_021b14a0((Struct_ov017_021b146c*)node);
+            SetKrakPotTaskIsOpenedFromRecordsMenu_ov017_021b1d3c(node, 1);
             PrependToQueue_020469f8(queue, node);
             return;
         case 5:
