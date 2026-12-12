@@ -295,7 +295,7 @@ extern "C" void func_020bc028(int arg0);
 extern "C" void func_020d84e0();
 extern "C" void func_0202aff4(void* arg0);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(void* window);
-extern "C" void func_ov017_0218cbd4(void* arg0);
+extern "C" void UpdateGameFrame_ov017_0218cbd4(void* gameResources);
 extern "C" void func_ov017_02191cc0(void* arg0);
 extern "C" void func_ov017_02195a20(void* arg0);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
@@ -931,7 +931,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             break;
         }
         UpdateMessageWindowSpriteLoad_02043368(messageWindow);
-        func_ov017_0218cbd4(gameResources);
+        UpdateGameFrame_ov017_0218cbd4(gameResources);
         func_ov017_02191cc0(gameResources);
         if (data_ov017_021d82e0.unknown_0_ == 0 && TestFlags04((GameResources*)gameResources, 1) == 0) {
             func_ov017_02195a20(gameResources);

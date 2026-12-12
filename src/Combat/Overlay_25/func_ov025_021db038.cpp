@@ -110,7 +110,7 @@ extern "C" char* func_ov000_0216fcfc(void*, int);
 extern "C" void StartMessage_0204500c(MessageWindow_02021b84*, char*, int, int);
 #endif
 extern "C" void UpdateCombatantMotions_ov025_021eedb0(char*);
-extern "C" void func_ov025_021dcf14(Struct_ov000_021537b8*);
+extern "C" void UpdateRedirectSequence_ov025_021dcf14(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021de124(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021e9fc4(char*);
 extern "C" void func_ov025_021dc168(Struct_ov000_021537b8*);
@@ -211,7 +211,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
         return;
     }
     UpdateCombatantMotions_ov025_021eedb0(arg0->unknown_b30_);
-    func_ov025_021dcf14(arg0);
+    UpdateRedirectSequence_ov025_021dcf14(arg0);
     func_ov025_021de124(arg0);
     func_ov025_021e9fc4(arg0->unknown_2a8_);
     if (arg0->unknown_5951_0_ != 1) func_ov025_021dc168(arg0);
