@@ -55,7 +55,7 @@ extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" void func_ov028_021d9714();
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void* func_0205ec34();
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
