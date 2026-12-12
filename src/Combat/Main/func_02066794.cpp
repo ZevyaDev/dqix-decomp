@@ -88,19 +88,19 @@ struct Struct_020657c8_2 {
 struct Struct_02065920 { unsigned char unknown_0_0_:2; unsigned char unknown_0_2_:1; };
 
 struct Struct_0203de84 {
-    int unknown_0_[3];
+    int coordinates_0_[3];
 };
 
 struct Struct_02065990_4 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int year_0_;
+    int month_4_;
+    int day_8_;
     int unknown_c_;
 };
 
 struct Struct_02065990_5 {
-    int unknown_0_;
-    int unknown_4_;
+    int hour_0_;
+    int minute_4_;
     int unknown_8_;
 };
 
@@ -113,14 +113,14 @@ struct Struct_02065990_6 {
 };
 
 union Struct_02065990_7 {
-    unsigned int unknown_0_;
+    unsigned int packed_0_;
     struct {
         unsigned int unknown_0_0_ : 7;
         unsigned int unknown_0_7_ : 4;
         unsigned int unknown_1_3_ : 5;
         unsigned int unknown_2_0_ : 5;
         unsigned int unknown_2_5_ : 6;
-    } unknown1_0_;
+    } fields_0_;
 };
 
 struct Struct_02067ea0_2 {
@@ -800,24 +800,24 @@ extern "C" ARM void func_02066934(unsigned char* arg0, void* arg1, void* arg2, i
 }
 
 ARM unsigned short MessageWindow_02021b84::func_020656d0() {
-    return unknown_4c_[unknown_78_];
+    return pGlyphCodes_4c_[typingPosition_78_];
 }
 
 ARM int MessageWindow_02021b84::func_020656e4(int arg0) {
-    if (!unknown_19b6_) return 0;
+    if (!isTurningNPC_19b6_) return 0;
 
     struct NPC_0203dce4* var0 = GetNPCByIndex_0203dce4(
         (struct NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(),
-        unknown_1838_);
+        npcIndex_1838_);
     if (var0 == NULL) return 0;
 
     int var1 = 1;
     SetNPCFacing_02040af0(var0,
-        unknown_1844_);
+        npcTargetFacing_1844_);
 
     if (func_020409e0(var0) ==
         func_02040a20(var0)) {
-        unknown_19b6_ = 0;
+        isTurningNPC_19b6_ = 0;
         var1 = 0;
     }
     return var1;
@@ -929,411 +929,411 @@ extern "C" ARM void func_02065920(unsigned char* arg0, unsigned int arg1) {
     *(int*)(arg0 + 0x870) = 5;
 }
 
-extern "C" ARM void func_02065990(MessageWindow_02021b84* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    unsigned short var1;
+extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window, int tickCount) {
+    unsigned char* windowView = (unsigned char*)window;
+    unsigned short controlCode;
     struct Struct_02065990_6 var2;
-    union Struct_02065990_7 var3;
-    struct Struct_0203de84 var4;
-    struct Struct_0203de84 var5;
-    struct Struct_02065990_4 var6;
-    struct Struct_02065990_5 var7;
-    struct Struct_0203de84 var8;
-    int var9 = arg1;
-    if (var9 == 0) var9 = 1;
+    union Struct_02065990_7 timestamp;
+    struct Struct_0203de84 leaderPosition;
+    struct Struct_0203de84 npcPosition;
+    struct Struct_02065990_4 currentDate;
+    struct Struct_02065990_5 currentTime;
+    struct Struct_0203de84 outPosition;
+    int numTicks = tickCount;
+    if (numTicks == 0) numTicks = 1;
 
-    if (*(void**)(var0 + 0x230) != 0 && var0[0x236] != 0 && arg0->messageState_9a0_ == 6) {
+    if (*(void**)(windowView + 0x230) != 0 && windowView[0x236] != 0 && window->messageState_9a0_ == 6) {
         if ((*(unsigned short*)0x4000304 & 0x8000) >> 15 == 1) {
-            ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)(*(void**)(var0 + 0x230))))->SetSpriteOBJIndex(0, 0x1e);
+            ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)(*(void**)(windowView + 0x230))))->SetSpriteOBJIndex(0, 0x1e);
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)(*(void**)(var0 + 0x230))))->UpdateAll(var9);
+        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)(*(void**)(windowView + 0x230))))->UpdateAll(numTicks);
     }
 
-    if (arg0->isOpen_998_ == 0) return;
+    if (window->isOpen_998_ == 0) return;
 
-    if ((arg0->unknown_17ff_.unknown_0_3_) != 0) {
-        arg0->unknown_1958_ = *(signed char*)(var0 + 0x1786) - var9;
-        if (*(signed char*)(var0 + 0x1786) >= 0) return;
-        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)var0);
-        ResetMessageWindow_02043204((char*)var0);
+    if ((window->unknown_17ff_.unknown_0_3_) != 0) {
+        window->closeTicksLeft_1958_ = *(signed char*)(windowView + 0x1786) - numTicks;
+        if (*(signed char*)(windowView + 0x1786) >= 0) return;
+        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)windowView);
+        ResetMessageWindow_02043204((char*)windowView);
         return;
     }
 
-    arg0->func_020656e4(var9);
-    if (func_02065758((Struct_02065758*)var0, var9) != 0) return;
+    window->func_020656e4(numTicks);
+    if (func_02065758((Struct_02065758*)windowView, numTicks) != 0) return;
 
-    if (arg0->unknown_19b1_ != 0) {
-        UpdateWindowFrame_0202f380(var0 + 0x1804, var9);
-        if (func_0205ce28((Struct_0205ce28_2*)(var0 + 0x1804)) != 0) {
-            OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(var0 + 0x1804));
+    if (window->isFrameVisible_19b1_ != 0) {
+        UpdateWindowFrame_0202f380(windowView + 0x1804, numTicks);
+        if (func_0205ce28((Struct_0205ce28_2*)(windowView + 0x1804)) != 0) {
+            OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(windowView + 0x1804));
         }
-        unsigned char* var10 = *(unsigned char**)(var0 + 0x1c44);
-        int var11;
-        if (var10 != 0) {
-            var11 = *(int*)(var10 + 8) == 2;
+        unsigned char* frameRect = *(unsigned char**)(windowView + 0x1c44);
+        int isFrameOpen;
+        if (frameRect != 0) {
+            isFrameOpen = *(int*)(frameRect + 8) == 2;
         } else {
-            var11 = 0;
+            isFrameOpen = 0;
         }
-        if (var11 == 0) return;
+        if (isFrameOpen == 0) return;
     }
 
-    if ((arg0->unknown_17ff_.unknown_0_0_) != 0) arg0->unknown_44_ = *(int*)(var0 + 0x44);
+    if ((window->unknown_17ff_.unknown_0_0_) != 0) window->unknown_44_ = *(int*)(windowView + 0x44);
 
-    if (arg0->unknown_19b4_ != 0) {
-        arg0->unknown_1868_ = arg0->unknown_1868_ + var9;
-        if (arg0->unknown_1868_ < arg0->unknown_1864_) return;
-        arg0->unknown_1868_ = 0;
-        func_0206b61c((Struct_02065990*)var0);
-        arg0->unknown_19b4_ = 0;
-        arg0->messageState_9a0_ = 5;
-        arg0->unknown_19b5_ = 0;
+    if (window->unknown_19b4_ != 0) {
+        window->scrollOffset_1868_ = window->scrollOffset_1868_ + numTicks;
+        if (window->scrollOffset_1868_ < window->lineHeight_1864_) return;
+        window->scrollOffset_1868_ = 0;
+        func_0206b61c((Struct_02065990*)windowView);
+        window->unknown_19b4_ = 0;
+        window->messageState_9a0_ = 5;
+        window->unknown_19b5_ = 0;
         return;
     }
 
-    if (func_020657c8((Struct_020657c8_2*)var0, var9) != 0) return;
-    func_020658ac((unsigned char*)var0, var9);
+    if (func_020657c8((Struct_020657c8_2*)windowView, numTicks) != 0) return;
+    func_020658ac((unsigned char*)windowView, numTicks);
 
-    if ((arg0->unknown_195b_ & 1) != 0) {
+    if ((window->messageFlags_195b_ & 1) != 0) {
         if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) == 0) {
-            arg0->unknown_195b_ = arg0->unknown_195b_ & ~1;
+            window->messageFlags_195b_ = window->messageFlags_195b_ & ~1;
         }
     } else {
-        if (arg0->unknown_8c_ != 0 && (arg0->unknown_8c_)[0xd4] == 2) return;
+        if (window->pQuestDisplay_8c_ != 0 && (window->pQuestDisplay_8c_)[0xd4] == 2) return;
 
-        if (arg0->unknown_19c9_ != 0) {
+        if (window->isWaitingForJingle_19c9_ != 0) {
             if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) != 0) return;
-            *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-            arg0->unknown_19c9_ = 0;
+            *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+            window->isWaitingForJingle_19c9_ = 0;
             return;
         }
 
-        func_020456d0((Struct_020456d0*)var0);
-        if (arg0->func_020440cc() != 0) {
-            (arg0->unknown_17ff_.unknown_0_3_) = 1;
-            arg0->unknown_1958_ = 5;
+        func_020456d0((Struct_020456d0*)windowView);
+        if (window->func_020440cc() != 0) {
+            (window->unknown_17ff_.unknown_0_3_) = 1;
+            window->closeTicksLeft_1958_ = 5;
             return;
         }
 
-        if (arg0->messageState_9a0_ != 5) {
-            func_02065920((unsigned char*)var0, var9);
-            if (arg0->unknown_19bc_ != 0) {
-                arg0->func_02045740();
+        if (window->messageState_9a0_ != 5) {
+            func_02065920((unsigned char*)windowView, numTicks);
+            if (window->unknown_19bc_ != 0) {
+                window->func_02045740();
             }
-            func_020676e0((Struct_020676e0_4*)var0, var9);
-            arg0->func_02045688();
+            func_020676e0((Struct_020676e0_4*)windowView, numTicks);
+            window->func_02045688();
             return;
         }
     }
 
-    if (*(short*)(var0 + 0x1774) < 0 && arg0->unknown_19c8_ == 0) {
-        *(signed char*)(var0 + 0x7e2) = 0;
-        arg0->func_02045688();
+    if (*(short*)(windowView + 0x1774) < 0 && window->unknown_19c8_ == 0) {
+        *(signed char*)(windowView + 0x7e2) = 0;
+        window->func_02045688();
     }
     else {
-        if (*(signed char*)(var0 + 0x7e2) >= 4) {
-            *(signed char*)(var0 + 0x7e2) = *(signed char*)(var0 + 0x7e2) - 4;
-            arg0->func_02045688();
-            arg0->func_020455f8();
+        if (*(signed char*)(windowView + 0x7e2) >= 4) {
+            *(signed char*)(windowView + 0x7e2) = *(signed char*)(windowView + 0x7e2) - 4;
+            window->func_02045688();
+            window->func_020455f8();
         }
-        *(signed char*)(var0 + 0x7e2) =
-            *(signed char*)(var0 + 0x7e2) + GameState::GetInstance()->GetTickCount();
+        *(signed char*)(windowView + 0x7e2) =
+            *(signed char*)(windowView + 0x7e2) + GameState::GetInstance()->GetTickCount();
     }
 
-    if (arg0->unknown_19c5_ != 0) var9 = 0x10;
-    int var14 = var9;
+    if (window->isFastText_19c5_ != 0) numTicks = 0x10;
+    int numGlyphs = numTicks;
     bool var12 = false;
 
-    while (var14 != 0) {
-        if (arg0->unknown_6c_ <= arg0->unknown_78_) return;
-        var1 = ((unsigned short*)arg0->unknown_4c_)[arg0->unknown_78_];
-        if (func_02069430(var0, var1) != 0) {
-            int var15 = func_02069444(var0, var1);
-            if (var15 != 0) {
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + var15 + 1;
+    while (numGlyphs != 0) {
+        if (window->glyphCodeCount_6c_ <= window->typingPosition_78_) return;
+        controlCode = ((unsigned short*)window->pGlyphCodes_4c_)[window->typingPosition_78_];
+        if (func_02069430(windowView, controlCode) != 0) {
+            int paramCount = func_02069444(windowView, controlCode);
+            if (paramCount != 0) {
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + paramCount + 1;
                 continue;
             }
-            if (var1 == 0xff01) {
-                if ((arg0->unknown_195b_ & 4) != 0) {
-                    arg0->unknown_195b_ = arg0->unknown_195b_ | 8;
+            if (controlCode == 0xff01) {
+                if ((window->messageFlags_195b_ & 4) != 0) {
+                    window->messageFlags_195b_ = window->messageFlags_195b_ | 8;
                 }
-                arg0->messageState_9a0_ = 0;
-                arg0->func_02045688();
+                window->messageState_9a0_ = 0;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff02) {
-                arg0->messageState_9a0_ = 0;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff02) {
+                window->messageState_9a0_ = 0;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff03) {
-                arg0->messageState_9a0_ = 0;
-                arg0->func_02045688();
-                ResetMessageWindow_02043204((char*)var0);
-                CloseMessageWindow_02043124(var0);
+            } else if (controlCode == 0xff03) {
+                window->messageState_9a0_ = 0;
+                window->func_02045688();
+                ResetMessageWindow_02043204((char*)windowView);
+                CloseMessageWindow_02043124(windowView);
                 return;
-            } else if (var1 == 0xff0b) {
-                arg0->messageState_9a0_ = 4;
-                arg0->func_02045688();
-                (var0 + 0x1000)[0x78d] = (var0 + 0x1000)[0x78c];
-                *(signed char*)(var0 + 0x7e2) = 0;
-                if (*(short*)(var0 + 0x1800) >= 0) {
-                    (var0 + 0x1000)[0x78d] = (unsigned char)*(short*)(var0 + 0x1800);
-                    *(short*)(var0 + 0x1800) = -1;
+            } else if (controlCode == 0xff0b) {
+                window->messageState_9a0_ = 4;
+                window->func_02045688();
+                (windowView + 0x1000)[0x78d] = (windowView + 0x1000)[0x78c];
+                *(signed char*)(windowView + 0x7e2) = 0;
+                if (*(short*)(windowView + 0x1800) >= 0) {
+                    (windowView + 0x1000)[0x78d] = (unsigned char)*(short*)(windowView + 0x1800);
+                    *(short*)(windowView + 0x1800) = -1;
                 }
                 return;
-            } else if (var1 == 0xff0c) {
-                arg0->unknown_1961_ = arg0->unknown_1960_;
-                arg0->messageState_9a0_ = 1;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff0c) {
+                window->pauseTicksLeft_1961_ = window->pauseTicks_1960_;
+                window->messageState_9a0_ = 1;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff0d) {
-                arg0->messageState_9a0_ = 1;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff0d) {
+                window->messageState_9a0_ = 1;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff0a) {
-                arg0->messageState_9a0_ = 3;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff0a) {
+                window->messageState_9a0_ = 3;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff1d) {
+            } else if (controlCode == 0xff1d) {
                 var2.unknown_0_ = 0;
                 var2.unknown_1_ = 0;
                 var2.unknown_2_ = 0;
                 var2.unknown_4_ = 0;
                 var2.unknown_5_ = 0;
-                var2.unknown_0_ = arg0->unknown_19c6_ == 0;
-                var2.unknown_1_ = arg0->unknown_19c7_ == 0;
-                var2.unknown_2_ = *(unsigned short*)(var0 + 0x174e);
+                var2.unknown_0_ = window->unknown_19c6_ == 0;
+                var2.unknown_1_ = window->unknown_19c7_ == 0;
+                var2.unknown_2_ = *(unsigned short*)(windowView + 0x174e);
                 var2.unknown_4_ = 1;
                 func_ov017_0218d7b0(((unsigned char*)GetGameResources()), (char*)&var2);
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 return;
-            } else if (var1 == 0xff1e) {
-                int var16 = *(signed char*)(var0 + 0x1785);
-                if (var16 >= 0 && var16 < *(signed char*)(var0 + 0x1784)) {
-                    int var17;
-                    int var18 = *(signed char*)(arg0->unknown_1952_ + var16);
-                    var17 = *(signed char*)(var0 + 0x177c + var16);
-                    if (var18 > 0) {
+            } else if (controlCode == 0xff1e) {
+                int entryIndex = *(signed char*)(windowView + 0x1785);
+                if (entryIndex >= 0 && entryIndex < *(signed char*)(windowView + 0x1784)) {
+                    int memberIndex;
+                    int entryKind = *(signed char*)(window->entryKinds_1952_ + entryIndex);
+                    memberIndex = *(signed char*)(windowView + 0x177c + entryIndex);
+                    if (entryKind > 0) {
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x65, 0);
-                        if (var18 == 2) {
-                            var17 = -1;
-                            func_ov016_0218b5c0(1, var17);
-                            RequestPartyMemberPanelRedraw_ov017_0218b5f8(var17);
+                        if (entryKind == 2) {
+                            memberIndex = -1;
+                            func_ov016_0218b5c0(1, memberIndex);
+                            RequestPartyMemberPanelRedraw_ov017_0218b5f8(memberIndex);
                         }
                     }
-                    if (var17 >= 0xa && var17 <= 0x32) {
-                        int var19 = var17 / 0xa - 1;
-                        int var20 = var19 >= 0 && var19 <= 3;
-                        if (var20) {
-                            func_ov016_0218b5c0(1, var19);
-                            RequestPartyMemberPanelRedraw_ov017_0218b5f8(var19);
+                    if (memberIndex >= 0xa && memberIndex <= 0x32) {
+                        int tensMemberIndex = memberIndex / 0xa - 1;
+                        int isTensMemberValid = tensMemberIndex >= 0 && tensMemberIndex <= 3;
+                        if (isTensMemberValid) {
+                            func_ov016_0218b5c0(1, tensMemberIndex);
+                            RequestPartyMemberPanelRedraw_ov017_0218b5f8(tensMemberIndex);
                         }
-                        var17 = var17 - (var19 + 1) * 0xa;
+                        memberIndex = memberIndex - (tensMemberIndex + 1) * 0xa;
                     }
-                    int var21 = var17 >= 0 && var17 <= 3;
-                    if (var21) {
-                        func_ov016_0218b5c0(1, var17);
-                        RequestPartyMemberPanelRedraw_ov017_0218b5f8(var17);
-                        unsigned char* var22 = ((unsigned char*)GetGameResources());
-                        if (IsTypeInQueue_02046b60((Queue_02038598_5*)(*(void**)(var22 + 0x34ec)), 0xc) != 0) {
-                            RebuildFieldMenuMemberListWindows_ov017_021a5ab0(*(void**)(var22 + 0x350c));
+                    int isMemberValid = memberIndex >= 0 && memberIndex <= 3;
+                    if (isMemberValid) {
+                        func_ov016_0218b5c0(1, memberIndex);
+                        RequestPartyMemberPanelRedraw_ov017_0218b5f8(memberIndex);
+                        unsigned char* gameResources = ((unsigned char*)GetGameResources());
+                        if (IsTypeInQueue_02046b60((Queue_02038598_5*)(*(void**)(gameResources + 0x34ec)), 0xc) != 0) {
+                            RebuildFieldMenuMemberListWindows_ov017_021a5ab0(*(void**)(gameResources + 0x350c));
                         }
                     }
                 }
-                arg0->unknown_1957_ = *(signed char*)(var0 + 0x1785) + 1;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
+                window->entryIndex_1957_ = *(signed char*)(windowView + 0x1785) + 1;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 return;
-            } else if (var1 == 0xff1c) {
-                if ((arg0->unknown_17ff_.unknown_0_2_) != 0) return;
-                arg0->func_02045688();
-                ((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] =
-                    ((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] - 1;
-                if (((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] > 0) return;
-                ((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] = 0;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-                arg0->unknown_19ac_ = *(signed char*)(var0 + 0x17dc) + 1;
-                arg0->unknown_19ac_ = *(signed char*)(var0 + 0x17dc) & 3;
-                *(signed char*)(var0 + 0x7e2) = 0;
+            } else if (controlCode == 0xff1c) {
+                if ((window->unknown_17ff_.unknown_0_2_) != 0) return;
+                window->func_02045688();
+                ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] =
+                    ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] - 1;
+                if (((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] > 0) return;
+                ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] = 0;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+                window->waitIndex_19ac_ = *(signed char*)(windowView + 0x17dc) + 1;
+                window->waitIndex_19ac_ = *(signed char*)(windowView + 0x17dc) & 3;
+                *(signed char*)(windowView + 0x7e2) = 0;
                 return;
-            } else if (var1 == 0xff1f) {
-                arg0->messageState_9a0_ = 2;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff1f) {
+                window->messageState_9a0_ = 2;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff20) {
-                arg0->func_02045688();
-                ((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] =
-                    ((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] - 1;
-                if (((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] > 0) {
+            } else if (controlCode == 0xff20) {
+                window->func_02045688();
+                ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] =
+                    ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] - 1;
+                if (((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] > 0) {
                     if (g_keyManager.TestKeysPressed(0xfe3) == 0 &&
                         g_touchInput.pressed_ == 0) {
                         return;
                     }
                 }
-                ((int*)(var0 + 0x173c))[*(signed char*)(var0 + 0x17dc)] = 0;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-                arg0->unknown_19ac_ = *(signed char*)(var0 + 0x17dc) + 1;
-                arg0->unknown_19ac_ = *(signed char*)(var0 + 0x17dc) & 3;
-                *(signed char*)(var0 + 0x7e2) = 0;
+                ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] = 0;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+                window->waitIndex_19ac_ = *(signed char*)(windowView + 0x17dc) + 1;
+                window->waitIndex_19ac_ = *(signed char*)(windowView + 0x17dc) & 3;
+                *(signed char*)(windowView + 0x7e2) = 0;
                 return;
-            } else if (var1 == 0xff21) {
-                arg0->unknown_19ca_ = 0;
-                arg0->messageState_9a0_ = 2;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff21) {
+                window->hasNextPageMarker_19ca_ = 0;
+                window->messageState_9a0_ = 2;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff28) {
-                arg0->unknown_19b1_ = 1;
-                arg0->unknown_19cd_ = 1;
-            } else if (var1 == 0xff29) {
-                arg0->unknown_19b1_ = 0;
-                arg0->unknown_19cd_ = 1;
-            } else if (var1 == 0xff2a) {
-                arg0->unknown_19b8_ = 1;
-            } else if (var1 == 0xff2b) {
-                arg0->unknown_19b8_ = 0;
-            } else if (var1 == 0xff2c) {
-                arg0->unknown_1844_ = *(int*)(var0 + 0x1710);
-                arg0->unknown_19b6_ = 1;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff28) {
+                window->isFrameVisible_19b1_ = 1;
+                window->isCharacterDataClearPending_19cd_ = 1;
+            } else if (controlCode == 0xff29) {
+                window->isFrameVisible_19b1_ = 0;
+                window->isCharacterDataClearPending_19cd_ = 1;
+            } else if (controlCode == 0xff2a) {
+                window->unknown_19b8_ = 1;
+            } else if (controlCode == 0xff2b) {
+                window->unknown_19b8_ = 0;
+            } else if (controlCode == 0xff2c) {
+                window->npcTargetFacing_1844_ = *(int*)(windowView + 0x1710);
+                window->isTurningNPC_19b6_ = 1;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff2e) {
-                arg0->unknown_1844_ = arg0->unknown_183c_;
-                arg0->unknown_19b6_ = 1;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff2e) {
+                window->npcTargetFacing_1844_ = window->savedNPCFacing_183c_;
+                window->isTurningNPC_19b6_ = 1;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+                window->func_02045688();
                 return;
-            } else if (var1 == 0xff2f) {
-                unsigned char* var23 = (unsigned char*)GameState::GetInstance()->GetUnknownGameObject();
-                void* var24 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), arg0->unknown_1838_);
-                if (var23 != 0 && var24 != 0) {
-                    var4 = *(struct Struct_0203de84*)(var23 + 0x44);
-                    GetNPCPosition_020406f8(&var8, (NPC_0203de84_2*)var24);
-                    var5 = var8;
-                    arg0->unknown_1844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var4.unknown_0_[0] - var5.unknown_0_[0], var4.unknown_0_[2] - var5.unknown_0_[2]));
-                    arg0->unknown_19b6_ = 1;
-                    arg0->func_02045688();
+            } else if (controlCode == 0xff2f) {
+                unsigned char* currentLeader = (unsigned char*)GameState::GetInstance()->GetUnknownGameObject();
+                void* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), window->npcIndex_1838_);
+                if (currentLeader != 0 && npc != 0) {
+                    leaderPosition = *(struct Struct_0203de84*)(currentLeader + 0x44);
+                    GetNPCPosition_020406f8(&outPosition, (NPC_0203de84_2*)npc);
+                    npcPosition = outPosition;
+                    window->npcTargetFacing_1844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(leaderPosition.coordinates_0_[0] - npcPosition.coordinates_0_[0], leaderPosition.coordinates_0_[2] - npcPosition.coordinates_0_[2]));
+                    window->isTurningNPC_19b6_ = 1;
+                    window->func_02045688();
                 }
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 return;
-            } else if (var1 == 0xff30) {
-                arg0->func_02045688();
-                (var0 + 0x1000)[0x787] = 0x3c;
-                (var0 + 0x1000)[0x7e7] = 1;
-                (var0 + 0x1000)[0x78a] = 0;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-                *(signed char*)(var0 + 0x7e2) = 0;
+            } else if (controlCode == 0xff30) {
+                window->func_02045688();
+                (windowView + 0x1000)[0x787] = 0x3c;
+                (windowView + 0x1000)[0x7e7] = 1;
+                (windowView + 0x1000)[0x78a] = 0;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+                *(signed char*)(windowView + 0x7e2) = 0;
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 6, 0);
                 return;
-            } else if (var1 == 0xff31) {
-                arg0->func_02045688();
-                (var0 + 0x1000)[0x787] = 0x3c;
-                (var0 + 0x1000)[0x7e7] = 1;
-                (var0 + 0x1000)[0x78a] = 1;
-                *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-                *(signed char*)(var0 + 0x7e2) = 0;
+            } else if (controlCode == 0xff31) {
+                window->func_02045688();
+                (windowView + 0x1000)[0x787] = 0x3c;
+                (windowView + 0x1000)[0x7e7] = 1;
+                (windowView + 0x1000)[0x78a] = 1;
+                *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+                *(signed char*)(windowView + 0x7e2) = 0;
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1c, 0);
                 return;
-            } else if (var1 == 0xff04 || var1 == 0xff05 || var1 == 0xff06 || var1 == 0xff07) {
-                func_02065418(arg0->unknown_19cc_);
-                int var25 = 0;
-                if (*(int*)(var0 + 0x218) == 1 || var1 == 0xff05) var25 = 1;
-                *(int*)(var0 + 0x218) = 0;
-                func_020665bc((char*)(var0 + 0x50), var25, data_020f07b4, data_020f07b9);
-                arg0->unknown_94c_[2] = var25;
-                (var0 + 0x1000)[0x7ea] = 1;
-                *(int*)(var0 + 0x85c) = 0;
-                arg0->messageState_9a0_ = 6;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff04 || controlCode == 0xff05 || controlCode == 0xff06 || controlCode == 0xff07) {
+                func_02065418(window->unknown_19cc_);
+                int defaultCursorIndex = 0;
+                if (*(int*)(windowView + 0x218) == 1 || controlCode == 0xff05) defaultCursorIndex = 1;
+                *(int*)(windowView + 0x218) = 0;
+                func_020665bc((char*)(windowView + 0x50), defaultCursorIndex, data_020f07b4, data_020f07b9);
+                window->bgScrollOffsets_94c_[2] = defaultCursorIndex;
+                (windowView + 0x1000)[0x7ea] = 1;
+                *(int*)(windowView + 0x85c) = 0;
+                window->messageState_9a0_ = 6;
+                window->func_02045688();
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
-                int var28 = 1;
-                unsigned char* var29 = (unsigned char*)GameState::GetInstance();
-                unsigned char* var30 = GetResources_0200fb8c((int*)var29);
-                if ((var29 + 0x5000)[0xa68] == 2) var28 = 0;
-                if (var30 != 0 && var28 != 0) (var30 + 0x4000)[0x134] = 0xa;
+                int isFirstSaveCopyNotFailed = 1;
+                unsigned char* gameState = (unsigned char*)GameState::GetInstance();
+                unsigned char* gameResources = GetResources_0200fb8c((int*)gameState);
+                if ((gameState + 0x5000)[0xa68] == 2) isFirstSaveCopyNotFailed = 0;
+                if (gameResources != 0 && isFirstSaveCopyNotFailed != 0) (gameResources + 0x4000)[0x134] = 0xa;
                 return;
-            } else if (var1 == 0xff08) {
-                volatile unsigned int* var31 = (volatile unsigned int*)0x4000000;
-                unsigned int var32 = (*var31 & 0x1f00) >> 8;
-                unsigned int var33 = *var31 & ~0x1f00;
-                *var31 = var33 | ((var32 | 0x10) << 8);
-                func_02065418(arg0->unknown_19cc_);
-                func_020665bc((char*)(var0 + 0x50), 0, data_020f07c0, data_020f07c7);
-                arg0->unknown_94c_[2] = 0;
-                (var0 + 0x1000)[0x7ea] = 1;
-                *(int*)(var0 + 0x85c) = 1;
-                arg0->messageState_9a0_ = 6;
-                arg0->func_02045688();
+            } else if (controlCode == 0xff08) {
+                volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
+                unsigned int layerBits = (*displayControl & 0x1f00) >> 8;
+                unsigned int otherBits = *displayControl & ~0x1f00;
+                *displayControl = otherBits | ((layerBits | 0x10) << 8);
+                func_02065418(window->unknown_19cc_);
+                func_020665bc((char*)(windowView + 0x50), 0, data_020f07c0, data_020f07c7);
+                window->bgScrollOffsets_94c_[2] = 0;
+                (windowView + 0x1000)[0x7ea] = 1;
+                *(int*)(windowView + 0x85c) = 1;
+                window->messageState_9a0_ = 6;
+                window->func_02045688();
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
-                unsigned char* var36 = GetResources_0200fb8c((int*)GameState::GetInstance());
-                if (var36 != 0) (var36 + 0x4000)[0x134] = 0xa;
+                unsigned char* gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
+                if (gameResources != 0) (gameResources + 0x4000)[0x134] = 0xa;
                 return;
-            } else if (var1 == 0xff0f) {
-                unsigned char* var37 = arg0->unknown_8c_;
+            } else if (controlCode == 0xff0f) {
+                unsigned char* questDisplay = window->pQuestDisplay_8c_;
                 {
-                    *(unsigned short*)(var37 + 0xda) = *(unsigned short*)(var37 + 0xda) | 0x40;
-                    ReloadQuestDisplay_0208bf28((QuestDisplay_02065990_2*)(arg0->unknown_8c_), *(short*)(var0 + 0x1776), 0);
-                    *&arg0->unknown_195b_ |= 1;
-                    unsigned char* var38 = GetQuestManager_02094d6c();
-                    int var39 = GetQuestIdByNumber_020965ac((QuestManager_02065990_3*)var38, (unsigned char)*(short*)(var0 + 0x1776));
-                    GetCurrentDate_020cf0fc((int)&var6);
-                    GetCurrentTime_020cf1a8((int)&var7);
-                    var3.unknown1_0_.unknown_0_0_ = var6.unknown_0_;
-                    var3.unknown1_0_.unknown_0_7_ = var6.unknown_4_;
-                    var3.unknown1_0_.unknown_1_3_ = var6.unknown_8_;
-                    var3.unknown1_0_.unknown_2_0_ = var7.unknown_0_;
-                    var3.unknown1_0_.unknown_2_5_ = var7.unknown_4_;
-                    *(unsigned int*)(var38 + var39 * 4 + 0x178) = var3.unknown_0_;
+                    *(unsigned short*)(questDisplay + 0xda) = *(unsigned short*)(questDisplay + 0xda) | 0x40;
+                    ReloadQuestDisplay_0208bf28((QuestDisplay_02065990_2*)(window->pQuestDisplay_8c_), *(short*)(windowView + 0x1776), 0);
+                    *&window->messageFlags_195b_ |= 1;
+                    unsigned char* questManager = GetQuestManager_02094d6c();
+                    int questId = GetQuestIdByNumber_020965ac((QuestManager_02065990_3*)questManager, (unsigned char)*(short*)(windowView + 0x1776));
+                    GetCurrentDate_020cf0fc((int)&currentDate);
+                    GetCurrentTime_020cf1a8((int)&currentTime);
+                    timestamp.fields_0_.unknown_0_0_ = currentDate.year_0_;
+                    timestamp.fields_0_.unknown_0_7_ = currentDate.month_4_;
+                    timestamp.fields_0_.unknown_1_3_ = currentDate.day_8_;
+                    timestamp.fields_0_.unknown_2_0_ = currentTime.hour_0_;
+                    timestamp.fields_0_.unknown_2_5_ = currentTime.minute_4_;
+                    *(unsigned int*)(questManager + questId * 4 + 0x178) = timestamp.packed_0_;
                     QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x32);
                 }
-            } else if (var1 > 0xff39 && var1 < 0xff4e) {
-                arg0->func_02045688();
-                QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, var1 - 0xff08);
-                arg0->unknown_19c9_ = 1;
+            } else if (controlCode > 0xff39 && controlCode < 0xff4e) {
+                window->func_02045688();
+                QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, controlCode - 0xff08);
+                window->isWaitingForJingle_19c9_ = 1;
                 return;
-            } else if (var1 >= 0xff4f && var1 <= 0xff51) {
-                int var40 = -1;
-                if (var1 == 0xff50) var40 = 0xe;
-                if (var40 >= 0) {
+            } else if (controlCode >= 0xff4f && controlCode <= 0xff51) {
+                int soundEffectIndex = -1;
+                if (controlCode == 0xff50) soundEffectIndex = 0xe;
+                if (soundEffectIndex >= 0) {
                     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0xe, 0);
                 }
-            } else if (var1 == 0xff10) {
-                unsigned char* var41 = arg0->unknown_8c_;
-                if (var41 != 0) *(short*)(var41 + 0xd2) = *(short*)(var0 + 0x1776);
-            } else if (var1 == 0xff11) {
-                unsigned char* var42 = arg0->unknown_8c_;
-                if (var42 != 0) {
-                    *(unsigned short*)(var42 + 0xda) = *(unsigned short*)(var42 + 0xda) | 0x200;
-                    func_0208be94((unsigned char*)(arg0->unknown_8c_));
-                    *&arg0->unknown_195b_ |= 1;
+            } else if (controlCode == 0xff10) {
+                unsigned char* questDisplay = window->pQuestDisplay_8c_;
+                if (questDisplay != 0) *(short*)(questDisplay + 0xd2) = *(short*)(windowView + 0x1776);
+            } else if (controlCode == 0xff11) {
+                unsigned char* questDisplay = window->pQuestDisplay_8c_;
+                if (questDisplay != 0) {
+                    *(unsigned short*)(questDisplay + 0xda) = *(unsigned short*)(questDisplay + 0xda) | 0x200;
+                    func_0208be94((unsigned char*)(window->pQuestDisplay_8c_));
+                    *&window->messageFlags_195b_ |= 1;
                     QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x33);
                 }
-            } else if (var1 == 0xff13) {
-                unsigned char* var43 = arg0->unknown_8c_;
-                if (var43 != 0) {
-                    *(unsigned short*)(var43 + 0xda) = *(unsigned short*)(var43 + 0xda) | 0x300;
-                    func_0208be94((unsigned char*)(arg0->unknown_8c_));
-                    *&arg0->unknown_195b_ |= 1;
+            } else if (controlCode == 0xff13) {
+                unsigned char* questDisplay = window->pQuestDisplay_8c_;
+                if (questDisplay != 0) {
+                    *(unsigned short*)(questDisplay + 0xda) = *(unsigned short*)(questDisplay + 0xda) | 0x300;
+                    func_0208be94((unsigned char*)(window->pQuestDisplay_8c_));
+                    *&window->messageFlags_195b_ |= 1;
                     QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x44);
                 }
-            } else if (var1 == 0xff12) {
-                if (arg0->unknown_8c_ != 0) {
-                    func_0208beb4((unsigned char*)(arg0->unknown_8c_));
+            } else if (controlCode == 0xff12) {
+                if (window->pQuestDisplay_8c_ != 0) {
+                    func_0208beb4((unsigned char*)(window->pQuestDisplay_8c_));
                 }
-            } else if (var1 == 0xff37) {
+            } else if (controlCode == 0xff37) {
                 var12 = true;
-            } else if (var1 == 0xff38) {
+            } else if (controlCode == 0xff38) {
                 var12 = false;
-            } else if (var1 >= 0xff52 && var1 <= 0xff55) {
-                int var44 = *(signed char*)(var0 + 0x1778 + (var1 - 0xff52));
-                SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, ((var44 * 0x21dd) >> 10) & 0x7f);
-            } else if (var1 == 0xff0e) {
-                arg0->unknown_19c0_ = 1;
-                arg0->unknown_195d_ = 0x1e;
-            } else if ((unsigned short)(var1 + 0xe6) <= 1) {
-                var14++;
+            } else if (controlCode >= 0xff52 && controlCode <= 0xff55) {
+                int volumeSetting = *(signed char*)(windowView + 0x1778 + (controlCode - 0xff52));
+                SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, ((volumeSetting * 0x21dd) >> 10) & 0x7f);
+            } else if (controlCode == 0xff0e) {
+                window->unknown_19c0_ = 1;
+                window->timerTicksLeft_195d_ = 0x1e;
+            } else if ((unsigned short)(controlCode + 0xe6) <= 1) {
+                numGlyphs++;
             }
         }
-        arg0->messageState_9a0_ = 5;
-        *(int*)(var0 + 0x44) = *(int*)(var0 + 0x44) + 1;
-        if (!var12) var14--;
+        window->messageState_9a0_ = 5;
+        *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
+        if (!var12) numGlyphs--;
     }
 }
 
@@ -1821,8 +1821,8 @@ extern "C" ARM void func_020676e0(Struct_020676e0_4* arg0, int arg1) {
 }
 
 extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
-    int var0 = arg0->unknown_78_;
-    unsigned short* var1 = arg0->unknown_4c_;
+    int var0 = arg0->typingPosition_78_;
+    unsigned short* var1 = arg0->pGlyphCodes_4c_;
     unsigned short var2 = var1[var0];
     int var3 = (var2 == 0xff06);
     int var4 = (var2 == 0xff07);
@@ -1835,7 +1835,7 @@ extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
         }
         func_0206cbe8(arg0, 0xff14, arg0->unknown_24_);
         func_0205c840(arg0->unknown_50_);
-        arg0->unknown_19cd_ = 1;
+        arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
     case 1:
@@ -1843,11 +1843,11 @@ extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
     case -2:
-        arg0->unknown_94c_[2] = 1;
+        arg0->bgScrollOffsets_94c_[2] = 1;
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         func_0206cbe8(arg0, 0xff15, arg0->unknown_24_);
         func_0205c840(arg0->unknown_50_);
-        arg0->unknown_19cd_ = 1;
+        arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
     default:
@@ -1862,17 +1862,17 @@ extern "C" ARM void func_02069294(MessageWindow_02021b84* arg0, int arg1) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         func_0206cbe8(arg0, 0xff16, arg0->unknown_24_);
         func_0205c840(arg0->unknown_50_);
-        arg0->unknown_19cd_ = 1;
+        arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
     case 1:
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
     case -2:
-        arg0->unknown_94c_[2] = 1;
+        arg0->bgScrollOffsets_94c_[2] = 1;
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         func_0206cbe8(arg0, 0xff17, arg0->unknown_24_);
         func_0205c840(arg0->unknown_50_);
-        arg0->unknown_19cd_ = 1;
+        arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
         return;
     default:
@@ -3047,7 +3047,7 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
         var3 = *(Struct_0203de84*)&var1->obj3D_.position_;
         GetNPCPosition_020406f8(&var5, (NPC_0203de84_2*)var2);
         var4 = var5;
-        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.unknown_0_[0] - var4.unknown_0_[0], var3.unknown_0_[2] - var4.unknown_0_[2]));
+        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.coordinates_0_[0] - var4.coordinates_0_[0], var3.coordinates_0_[2] - var4.coordinates_0_[2]));
         arg0->unknown_1000_.unknown_9b6_ = 1;
     }
     arg0->unknown_1000_.unknown_959_ = 0;
@@ -3275,7 +3275,7 @@ extern "C" ARM void func_0206c570(void* arg0, const char* arg1) {
         var0->unknown_24_ = var2;
         var0->unknown_20_ = var2;
     }
-    memset(var0->unknown_4c_, 0, 0x140);
+    memset(var0->pGlyphCodes_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
     func_0206aa28((char*)arg0);
 }
@@ -3408,9 +3408,9 @@ extern "C" ARM void func_0206c794(void* arg0) {
         memset(var0->unknown_1752_, 0xff01, sizeof(var0->unknown_1752_));
         var0->unknown_19c3_ = 0;
     } else if (var0->unknown_1772_) {
-        var0->unknown_6c_ = (short)var0->unknown_1774_;
+        var0->glyphCodeCount_6c_ = (short)var0->unknown_1774_;
         var0->unknown1_40_ = var0->unknown_1774_;
-        var0->unknown_78_ = (short)var0->unknown_1774_;
+        var0->typingPosition_78_ = (short)var0->unknown_1774_;
         return;
     }
     var0->unknown_1772_ = 0;
@@ -3474,7 +3474,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
         return;
     }
     ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-    memset(var0->unknown_4c_, 0, 0x140);
+    memset(var0->pGlyphCodes_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
     var0->unknown_24_ = var2;
     var0->unknown_20_ = var2;
@@ -3539,7 +3539,7 @@ extern "C" ARM void func_0206cdcc(void* arg0, int* arg1, int* arg2) {
     MessageWindow_02021b84* var0 = static_cast<MessageWindow_02021b84*>(arg0);
     unsigned short* var1 = static_cast<unsigned short*>(var0->unknown_1c_);
     int var2 = var0->unknown1_40_;
-    int var3 = var0->unknown_78_;
+    int var3 = var0->typingPosition_78_;
     int var4;
     int var5;
     unsigned short* var6 = var1 + var2;

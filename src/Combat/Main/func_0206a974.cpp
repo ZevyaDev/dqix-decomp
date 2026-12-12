@@ -22,7 +22,7 @@ extern "C" ARM void func_0206c570(void* arg0, const char* arg1) {
         var0->unknown_24_ = var2;
         var0->unknown_20_ = var2;
     }
-    memset(var0->unknown_4c_, 0, 0x140);
+    memset(var0->pGlyphCodes_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
     func_0206aa28(arg0);
 }

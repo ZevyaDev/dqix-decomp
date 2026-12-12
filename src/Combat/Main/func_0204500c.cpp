@@ -71,14 +71,14 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
     if (text == 0) return;
     for (int var0 = 0; var0 < 4; var0++) {
         window->unknown_177c_[var0] = -1;
-        window->unknown_1952_[var0] = 0;
+        window->entryKinds_1952_[var0] = 0;
     }
     window->unknown_1784_ = 0;
-    window->unknown_1957_ = 0;
+    window->entryIndex_1957_ = 0;
     window->unknown_17ff_.unknown_0_4_ = 1;
     window->unknown_17ff_.unknown_0_3_ = 0;
-    window->unknown_1958_ = 0;
-    window->unknown_195b_ = 0;
+    window->closeTicksLeft_1958_ = 0;
+    window->messageFlags_195b_ = 0;
     window->unknown_880_ = 0;
     window->unknown_1788_ = 12;
     if (window->messageState_9a0_ == 3) {
@@ -103,7 +103,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, 0x7f);
         memset(window->unknown_2cc_, 0, sizeof(window->unknown_2cc_));
         memset(window->unknown_14_, 0, 0x800);
-        memset(window->unknown_4c_, 0, 0x140);
+        memset(window->pGlyphCodes_4c_, 0, 0x140);
         memset(window->unknown_1c_, 0, 0x140);
         window->unknown_19bd_ = 1;
         window->unknown_9b4_ = 14;
@@ -113,37 +113,37 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         }
         window->unknown_17eb_ = 1;
         window->unknown_1730_ = 0xc;
-        window->unknown_1864_ = 0x10;
+        window->lineHeight_1864_ = 0x10;
         window->unknown_174c_ = 0x7fff;
         window->unknown_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
         window->unknown_19b8_ = 0;
-        window->unknown_19b1_ = 1;
+        window->isFrameVisible_19b1_ = 1;
         window->unknown_860_ = 0x80;
-        window->unknown_1868_ = 0;
+        window->scrollOffset_1868_ = 0;
         window->unknown_912_ = 0;
         window->unknown_994_ = -1;
-        window->unknown_94c_[0] = 0;
-        window->unknown_94c_[1] = 0;
-        window->unknown_94c_[2] = 0;
-        window->unknown_94c_[3] = 0;
-        window->unknown_19ac_ = 0;
+        window->bgScrollOffsets_94c_[0] = 0;
+        window->bgScrollOffsets_94c_[1] = 0;
+        window->bgScrollOffsets_94c_[2] = 0;
+        window->bgScrollOffsets_94c_[3] = 0;
+        window->waitIndex_19ac_ = 0;
         window->unknown_17dd_ = 0;
-        window->unknown_1960_ = 0;
+        window->pauseTicks_1960_ = 0;
 
-        for (int var5 = 0; var5 < 4; var5++) window->unknown_1868_ = 0;
+        for (int var5 = 0; var5 < 4; var5++) window->scrollOffset_1868_ = 0;
         window->unknown_17f2_ = 0;
         window->unknown_19c0_ = 0;
-        window->unknown_195d_ = 0x1e;
+        window->timerTicksLeft_195d_ = 0x1e;
         window->unknown_19c1_ = 0;
         window->unknown_19c6_ = 0;
         window->unknown_19c7_ = 0;
         window->unknown_19c8_ = 0;
-        window->unknown_19c9_ = 0;
+        window->isWaitingForJingle_19c9_ = 0;
         window->unknown_174e_ = 0;
         window->unknown_19cc_ = 0;
         window->unknown_17ff_.unknown_0_0_ = 0;
-        window->unknown_19cd_ = 0;
+        window->isCharacterDataClearPending_19cd_ = 0;
         if (arg2 == 1) {
             window->unknown_19cc_ = 1;
         } else if (arg2 == 1) {
@@ -151,7 +151,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
             window->unknown_17ff_.unknown_0_0_ = 1;
         }
         if (window->unknown_19cc_ != 0) {
-            window->unknown_19cd_ = 1;
+            window->isCharacterDataClearPending_19cd_ = 1;
             window->unknown_40_ = 0;
             func_02044d0c();
         }
@@ -166,7 +166,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->unknown_1728_ = 2;
         window->unknown_172c_ = 0x7e;
         window->unknown_1730_ = 0xc;
-        window->unknown_1864_ = 0x14;
+        window->lineHeight_1864_ = 0x14;
         if (window->unknown_4_ != 0) {
             unsigned char* var6 = GetCanvasWindowLayout_020e1b24(window->unknown_4_);
             if (var6 != 0) {
@@ -192,8 +192,8 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->unknown_19ae_ = 0;
         window->unknown_19af_ = 0;
         window->unknown_19b5_ = 0;
-        window->unknown_19c5_ = 0;
-        window->unknown_19ca_ = 1;
+        window->isFastText_19c5_ = 0;
+        window->hasNextPageMarker_19ca_ = 1;
         window->unknown_19b4_ = 0;
         for (int var7 = 0; var7 < 2; var7++) {
             SetDisplayWindowEnabled_020e2cc4(&window->unknown_1964_[var7].unknown_0_, 0);
@@ -235,14 +235,14 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
 
     for (int var17 = 0; var17 < 4; var17++) {
         window->unknown_194e_[var17] = -1;
-        window->unknown_1952_[var17] = 0;
+        window->entryKinds_1952_[var17] = 0;
     }
     window->unknown_1956_ = 0;
-    window->unknown_1957_ = 0;
+    window->entryIndex_1957_ = 0;
     window->unknown_19d2_ = 1;
-    window->unknown_19d1_ = 0;
-    window->unknown_1958_ = 0;
-    window->unknown_195b_ = 0;
+    window->isDismissed_19d1_ = 0;
+    window->closeTicksLeft_1958_ = 0;
+    window->messageFlags_195b_ = 0;
     window->unknown_9b0_ = 0;
     window->unknown_195a_ = 8;
 
@@ -269,7 +269,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, 0x7f);
         memset(window->unknown_2cc_, 0, sizeof(window->unknown_2cc_));
         memset(window->unknown_48_, 0, 0x960);
-        memset(window->unknown_4c_, 0, 0x280);
+        memset(window->pGlyphCodes_4c_, 0, 0x280);
         memset(window->unknown_50_, 0, 0x280);
         window->unknown_19bd_ = 1;
         window->unknown_9b4_ = 0;
@@ -279,36 +279,36 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         }
         window->unknown_19bb_ = 1;
         window->unknown_1860_ = 0xc;
-        window->unknown_1864_ = 0x10;
+        window->lineHeight_1864_ = 0x10;
         window->unknown_187c_ = 0x7fff;
         window->unknown_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
         InitFrameRect_02042fcc(&window->unknown_930_);
         window->unknown_19b8_ = 0;
-        window->unknown_19b1_ = 1;
+        window->isFrameVisible_19b1_ = 1;
         window->unknown_990_ = 0x80;
-        window->unknown_1868_ = 0;
+        window->scrollOffset_1868_ = 0;
         window->unknown_912_ = 0;
         window->unknown_994_ = -1;
-        window->unknown_94c_[0] = 0;
-        window->unknown_94c_[1] = 0;
-        window->unknown_94c_[2] = 0;
-        window->unknown_94c_[3] = 0;
-        window->unknown_19ac_ = 0;
+        window->bgScrollOffsets_94c_[0] = 0;
+        window->bgScrollOffsets_94c_[1] = 0;
+        window->bgScrollOffsets_94c_[2] = 0;
+        window->bgScrollOffsets_94c_[3] = 0;
+        window->waitIndex_19ac_ = 0;
         window->unknown_19ad_ = 0;
-        window->unknown_1960_ = 0;
+        window->pauseTicks_1960_ = 0;
         func_02045824((struct Struct_02042c68_2*)window, 0, -1);
         window->unknown_19c0_ = 0;
-        window->unknown_195d_ = 0x1e;
+        window->timerTicksLeft_195d_ = 0x1e;
         window->unknown_19c1_ = 0;
         window->unknown_19c6_ = 0;
         window->unknown_19c7_ = 0;
         window->unknown_19c8_ = 0;
-        window->unknown_19c9_ = 0;
+        window->isWaitingForJingle_19c9_ = 0;
         window->unknown_187e_ = 0;
         window->unknown_19cc_ = 0;
         window->unknown_19ce_ = 0;
-        window->unknown_19cd_ = 0;
+        window->isCharacterDataClearPending_19cd_ = 0;
         if (arg2 == 1) {
             window->unknown_19cc_ = 1;
         } else if (arg2 == 1) {
@@ -316,7 +316,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
             window->unknown_19ce_ = 1;
         }
         if (window->unknown_19cc_ != 0) {
-            window->unknown_19cd_ = 1;
+            window->isCharacterDataClearPending_19cd_ = 1;
             window->unknown_40_ = 0;
             func_02044d0c();
         }
@@ -337,7 +337,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_1858_ = 2;
         window->unknown_185c_ = 0x7e;
         window->unknown_1860_ = 0xc;
-        window->unknown_1864_ = 0x14;
+        window->lineHeight_1864_ = 0x14;
         if (window->unknown_38_ != 0) {
             unsigned char* var23 = GetCanvasWindowLayout_020e1b24(window->unknown_38_);
             if (var23 != 0) {
@@ -363,8 +363,8 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_19ae_ = 0;
         window->unknown_19af_ = 0;
         window->unknown_19b5_ = 0;
-        window->unknown_19c5_ = 0;
-        window->unknown_19ca_ = 1;
+        window->isFastText_19c5_ = 0;
+        window->hasNextPageMarker_19ca_ = 1;
         window->unknown_19b4_ = 0;
         for (int var24 = 0; var24 < 2; var24++) {
             SetDisplayWindowEnabled_020e2cc4(&window->unknown_1964_[var24], 0);

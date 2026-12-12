@@ -40,11 +40,11 @@ ARM int MessageWindow_02021b84::func_020440cc() {
     if (g_touchInput.released_ && (unsigned int)g_touchInput.prevTimeHeld_ < 20) var1 = 1;
     if (func_020656d0() == 0xff0c) {
         unsigned int var2 = GameState::GetInstance()->GetTickCount();
-        if (unknown_1961_) {
-            if (unknown_1961_ <= var2) {
-                unknown_1961_ = 0;
+        if (pauseTicksLeft_1961_) {
+            if (pauseTicksLeft_1961_ <= var2) {
+                pauseTicksLeft_1961_ = 0;
                 var1 = 1;
-            } else unknown_1961_ -= var2;
+            } else pauseTicksLeft_1961_ -= var2;
         }
     }
     if (!var1) return 0;
@@ -52,14 +52,14 @@ ARM int MessageWindow_02021b84::func_020440cc() {
     case 0:
         if (unknown_19be_) return 0;
         if (func_020656d0() == 0xff02) {
-            NPC_0203dce4* var3 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), unknown_1838_);
-            if (var3) SetNPCFacing_02040af0(var3, unknown_183c_);
+            NPC_0203dce4* var3 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), npcIndex_1838_);
+            if (var3) SetNPCFacing_02040af0(var3, savedNPCFacing_183c_);
         }
         return 1;
     case 1:
         unknown_19ae_ = 0;
         unknown_19af_ = 0;
-        unknown_19cd_ = 1;
+        isCharacterDataClearPending_19cd_ = 1;
         unknown_40_ = 0;
         unknown_44_ = 0;
         unknown_912_ = 0;
@@ -93,8 +93,8 @@ ARM int MessageWindow_02021b84::func_020440cc() {
 #endif
             int var8 = 0xff12;
             unsigned short var9;
-            while (unknown_78_ < unknown_6c_) {
-                var9 = unknown_4c_[unknown_78_];
+            while (typingPosition_78_ < glyphCodeCount_6c_) {
+                var9 = pGlyphCodes_4c_[typingPosition_78_];
 #if defined(jpn)
                 if (func_02069430(this, var9)) {
                     int var10 = func_02069444(this, var9);
@@ -103,19 +103,19 @@ ARM int MessageWindow_02021b84::func_020440cc() {
                     int var10 = GetControlCodeParamCount_02044420(this, &var9);
 #endif
                     if (var10) {
-                        unknown_78_ = unknown_78_ + var10 + 1;
+                        typingPosition_78_ = typingPosition_78_ + var10 + 1;
                         continue;
                     }
                     if (var9 == var5 || var9 == var6) break;
                     if (var9 == var7) {
-                        unknown_1844_ = unknown_183c_;
-                        unknown_19b6_ = 1;
+                        npcTargetFacing_1844_ = savedNPCFacing_183c_;
+                        isTurningNPC_19b6_ = 1;
                         func_020656e4(1);
-                    } else if (var9 == var8 && unknown_8c_) {
-                        func_0208beb4(unknown_8c_);
+                    } else if (var9 == var8 && pQuestDisplay_8c_) {
+                        func_0208beb4(pQuestDisplay_8c_);
                     }
                 }
-                ++unknown_78_;
+                ++typingPosition_78_;
             }
             func_02045688();
             messageState_9a0_ = 0;
@@ -129,7 +129,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
             if (!unknown_19d3_) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 #endif
             messageState_9a0_ = 5;
-            ++unknown_78_;
+            ++typingPosition_78_;
             unknown_912_ = 0;
         }
         break;

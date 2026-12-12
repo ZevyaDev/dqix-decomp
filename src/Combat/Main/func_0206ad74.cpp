@@ -76,9 +76,9 @@ extern "C" ARM void func_0206c794(void* arg0) {
         memset(var0->unknown_1752_, 0xff01, sizeof(var0->unknown_1752_));
         var0->unknown_19c3_ = 0;
     } else if (var0->unknown_1772_) {
-        var0->unknown_6c_ = (short)var0->unknown_1774_;
+        var0->glyphCodeCount_6c_ = (short)var0->unknown_1774_;
         var0->unknown1_40_ = var0->unknown_1774_;
-        var0->unknown_78_ = (short)var0->unknown_1774_;
+        var0->typingPosition_78_ = (short)var0->unknown_1774_;
         return;
     }
     var0->unknown_1772_ = 0;

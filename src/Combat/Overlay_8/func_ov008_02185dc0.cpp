@@ -289,7 +289,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
             }
             if (REGION_FLAG(arg0, 0x20000))
             {
-                var2->unknown_19c5_ = 1;
+                var2->isFastText_19c5_ = 1;
                 var2->hasTextSound_19b2_ = 0;
                 arg0->flags_b18_ |= 0x200;
                 arg0->unknown_b11_ = 1;

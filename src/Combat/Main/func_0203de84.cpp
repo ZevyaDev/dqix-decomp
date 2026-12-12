@@ -10,7 +10,7 @@
 extern "C" void* GetZone3D_02012fe4(void);
 
 struct Struct_0203de84 {
-    unsigned int unknown_0_[3];
+    unsigned int coordinates_0_[3];
 };
 struct NPC_0203de84_2;
 struct Struct_0203de84_3;

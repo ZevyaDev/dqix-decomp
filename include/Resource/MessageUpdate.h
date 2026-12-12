@@ -2,7 +2,7 @@
 
 struct MessageWindow_02021b84;
 
-extern "C" void func_02065990(MessageWindow_02021b84* arg0, int arg1);
+extern "C" void UpdateMessageWindow_02065990(MessageWindow_02021b84* window, int tickCount);
 extern "C" void func_02043040(MessageWindow_02021b84* arg0);
 extern "C" void func_020430b0(MessageWindow_02021b84* arg0);
 

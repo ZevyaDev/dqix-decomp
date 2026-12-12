@@ -29,8 +29,8 @@ extern char gSoundEffectManager_02108760;
 // USA: func_020678bc
 #if defined(jpn)
 extern "C" ARM void func_020678bc(MessageWindow_02021b84* arg0, int arg1) {
-    int var0 = arg0->unknown_78_;
-    unsigned short* var1 = arg0->unknown_4c_;
+    int var0 = arg0->typingPosition_78_;
+    unsigned short* var1 = arg0->pGlyphCodes_4c_;
 #else
 extern "C" ARM void func_020678bc(char* arg0, int arg1) {
     int var0 = *(int*)(arg0 + Enum_020678bc_120);
@@ -53,7 +53,7 @@ extern "C" ARM void func_020678bc(char* arg0, int arg1) {
 #endif
 #if defined(jpn)
         func_0205c840(arg0->unknown_50_);
-        arg0->unknown_19cd_ = 1;
+        arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
 #else
         func_0205c840(arg0 + Enum_020678bc_144);
@@ -67,7 +67,7 @@ extern "C" ARM void func_020678bc(char* arg0, int arg1) {
         }
     case -2:
 #if defined(jpn)
-        arg0->unknown_94c_[2] = 1;
+        arg0->bgScrollOffsets_94c_[2] = 1;
 #else
         *(int*)(arg0 + Enum_020678bc_2388) = 1;
 #endif
@@ -79,7 +79,7 @@ extern "C" ARM void func_020678bc(char* arg0, int arg1) {
 #endif
 #if defined(jpn)
         func_0205c840(arg0->unknown_50_);
-        arg0->unknown_19cd_ = 1;
+        arg0->isCharacterDataClearPending_19cd_ = 1;
         arg0->unknown_40_ = 0;
 #else
         func_0205c840(arg0 + Enum_020678bc_144);

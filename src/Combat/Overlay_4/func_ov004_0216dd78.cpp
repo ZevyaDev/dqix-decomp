@@ -50,7 +50,7 @@ extern "C" ARM int func_ov004_0216dd78(void* arg0) {
     if (func_ov023_021f6f10(var7) != 0xb) return 0;
 
     *(unsigned char*)((char*)var7 + 0xc) &= ~8;
-    var4->unknown_19ca_ = 0;
+    var4->hasNextPageMarker_19ca_ = 0;
     var4->unknown_19af_ = 0;
 
     int var8 = func_020ab7a8((void*)data_ov004_02171034.unknown_10_, var6);
