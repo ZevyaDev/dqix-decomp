@@ -11,7 +11,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-struct Struct_0203de84 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_0203de84 { int coordinates_0_, unknown_4_, unknown_8_; };
 struct Struct_02015ef4 { int unknown_0_, unknown_4_, unknown_8_; };
 struct NPC_0203de84_2;
 struct NPC_0203e0a0;

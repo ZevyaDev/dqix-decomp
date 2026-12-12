@@ -24,10 +24,10 @@ extern "C" ARM void func_020430b0(MessageWindow_02021b84* arg0) {
     *(void**)(var0 + Enum_020430b0_7712) = var0 + Enum_020430b0_2352;
     func_02043110((Struct_020430b0*)(var0 + Enum_020430b0_6624));
     *(void**)(var0 + Enum_020430b0_7712) = var0 + Enum_020430b0_2324;
-    arg0->unknown_19b1_ = 0;
+    arg0->isFrameVisible_19b1_ = 0;
     arg0->unknown_19ae_ = 0;
     arg0->unknown_19af_ = 0;
     arg0->unknown_19bd_ = 0;
-    arg0->unknown_1838_ = -1;
-    arg0->unknown_183c_ = 0;
+    arg0->npcIndex_1838_ = -1;
+    arg0->savedNPCFacing_183c_ = 0;
 }

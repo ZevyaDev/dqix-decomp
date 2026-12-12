@@ -10,7 +10,7 @@ struct GameResources;
 struct Struct_0203cec4;
 struct NPCSprite_0203fc5c;
 struct NPC_0203de84_2;
-struct Struct_0203de84 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_0203de84 { int coordinates_0_; int unknown_4_; int unknown_8_; };
 struct NPC_0203d028_15;
 struct Struct_020409b0;
 struct NPC_0203e2c4_2;

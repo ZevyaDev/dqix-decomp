@@ -57,7 +57,7 @@ extern Struct_02109bf4_5 gMusicManager_02109bf4;
 extern "C" int IsJinglePlaying_0209ca2c(void*);
 extern "C" void StopJingleAndResumeMusic_0209c73c(Struct_02109bf4_5*);
 extern "C" int HitTestCursorWindowTouch_0205d97c(void*);
-extern "C" int func_ov000_021815c8(void*);
+extern "C" int GetPartyOrderEntryAtMemberListRow_ov000_021815c8(void*);
 extern "C" int* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int, int);
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov000_0217eb28(Struct_ov004_021707e8* arg0, int arg1, i
             arg0->unknown_1d60_[arg0->unknown_1d68_] = 0;
             arg0->unknown_1d68_--;
         }
-        int var1 = func_ov000_021815c8(arg0);
+        int var1 = GetPartyOrderEntryAtMemberListRow_ov000_021815c8(arg0);
         if (IsLocalWirelessOn_0202b7d8(func_0202ae18()))
             SendPartyMemberEquippedItems_ov017_021c3fb4(var1, 1);
         GameResources* var2 = GetGameResources();

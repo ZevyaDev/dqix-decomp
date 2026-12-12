@@ -41,7 +41,7 @@ extern "C" {
 void GetZone3D_02012fe4();int IsBattleMenuConfirmPressed_ov000_0217c594(void*,int);
 void* FindPartyMemberPanel_ov000_02161318(void*,int);int func_ov000_0217f5dc(void*);
 void func_ov000_02177038(void*,int,int,int,int);
-void func_ov000_02176634(void*,void*,int,int,int);
+void OpenPanelMenu_ov000_02176634(void*,void*,int,int,int);
 int func_020dd3cc(int);int func_ov000_0217c514(int,int);
 void func_ov000_02176e3c(void*,int,int,int,int,int);
 void func_ov000_0217c638(void*,int,int);
@@ -78,10 +78,10 @@ extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,i
             func_ov000_02177038(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);
             if(var2->unknown_f7c_==1||var4||arg0->unknown_1d78_||var3==1){
                 arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=12;
-                func_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),12,arg1,arg2);
+                OpenPanelMenu_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),12,arg1,arg2);
             }else{
                 arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=3;
-                func_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),3,arg1,arg2);
+                OpenPanelMenu_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),3,arg1,arg2);
             }
             break;
         case 1:
@@ -94,19 +94,19 @@ extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,i
                 arg0->unknown_1d60_[arg0->unknown_1d68_]=6;
                 if(arg0->unknown_68_==0){
                     arg0->unknown_1d60_[arg0->unknown_1d68_]=43;
-                    func_ov000_02176634(arg0,FindPartyMemberPanel_ov000_02161318(arg0,var11),43,arg1,arg2);
+                    OpenPanelMenu_ov000_02176634(arg0,FindPartyMemberPanel_ov000_02161318(arg0,var11),43,arg1,arg2);
                     break;
                 }
             }
             {Struct_ov000_021735d0_2* var12=GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0);
-            func_ov000_02176634(arg0,var12,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);}
+            OpenPanelMenu_ov000_02176634(arg0,var12,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);}
             func_ov000_0217a9d0(6,func_ov000_0218155c(arg0),4,(TextWindowManager_0205d81c*)arg0->unknown_188_);
             break;
         case 2:
             arg0->unknown_79_=var3;
             func_ov000_02177038(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);
             arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=8;
-            func_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),8,arg1,arg2);
+            OpenPanelMenu_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),8,arg1,arg2);
             break;
         case 3:
             func_ov000_02176e3c(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2,1);

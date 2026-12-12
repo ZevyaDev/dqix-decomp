@@ -10,7 +10,7 @@ extern "C" ARM void func_0206cdcc(void* arg0, int* arg1, int* arg2) {
     MessageWindow_02021b84* var0 = static_cast<MessageWindow_02021b84*>(arg0);
     unsigned short* var1 = static_cast<unsigned short*>(var0->unknown_1c_);
     int var2 = var0->unknown1_40_;
-    int var3 = var0->unknown_78_;
+    int var3 = var0->typingPosition_78_;
     int var4;
     int var5;
     unsigned short* var6 = var1 + var2;
