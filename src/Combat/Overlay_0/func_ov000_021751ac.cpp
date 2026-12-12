@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov000_021815c8(void* arg0);
+extern "C" int GetPartyOrderEntryAtMemberListRow_ov000_021815c8(void* battleUI);
 
 struct Struct_ov000_021751ac {
     char unknown_0_[0x18];
@@ -20,7 +20,7 @@ struct Struct_ov000_021751ac {
 
 // USA: func_ov000_021751ac
 extern "C" ARM void func_ov000_021751ac(char* arg0) {
-    int var0 = func_ov000_021815c8(arg0);
+    int var0 = GetPartyOrderEntryAtMemberListRow_ov000_021815c8(arg0);
     struct Struct_ov000_021751ac* var1;
     for (signed char var2 = 0; var2 < 4; var2++) {
         var1 = (struct Struct_ov000_021751ac*)(arg0 + 0x958) + *(signed char*)(arg0 + var2 + 0x6c);

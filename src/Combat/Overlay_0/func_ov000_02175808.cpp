@@ -43,7 +43,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" Struct_ov000_02175808* FindPartyMemberPanel_ov000_02161318(Struct_ov000_021735d0_3*, int);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" int GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
-extern "C" void func_ov000_02176634(Struct_ov000_021735d0_3*, int, int, int, int);
+extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_021735d0_3*, int, int, int, int);
 extern unsigned short data_ov000_0218342a[];
 extern int data_ov000_02184288[3];
 extern int data_ov000_02183ff0;
@@ -84,6 +84,6 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
     ++arg0->unknown_1d68_;
     arg0->unknown_1d60_[arg0->unknown_1d68_] = 0x17;
     int var12 = GetSelectedMemberPanel_ov000_0217f8c0(arg0);
-    func_ov000_02176634(arg0, var12, 0x17, data_ov000_02183ff0, data_ov000_02184288[1]);
+    OpenPanelMenu_ov000_02176634(arg0, var12, 0x17, data_ov000_02183ff0, data_ov000_02184288[1]);
     arg0->unknown_1d81_ = 0;
 }

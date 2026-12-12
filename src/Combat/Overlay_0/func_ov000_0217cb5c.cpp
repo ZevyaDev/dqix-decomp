@@ -54,7 +54,7 @@ void func_ov000_02174da4(void*, void*);
 void func_ov000_02177038(void*, int, int, int, int);
 int func_ov000_0217f990(void*);
 Struct_ov000_0215ab88* FindPartyMemberPanel_ov000_02161318(void*, int);
-void func_ov000_02176634(void*, void*, int, int, int);
+void OpenPanelMenu_ov000_02176634(void*, void*, int, int, int);
 void func_ov000_02176e3c(void*, int, int, int, int, int);
 void func_ov000_02180394(void*);
 }
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov000_0217cb5c(Struct_ov000_0215767c_2* arg0, int arg1,
             arg0->unknown_1d6a_ = 0;
             arg0->unknown_1d68_++;
             arg0->unknown_1d60_[arg0->unknown_1d68_] = 2;
-            func_ov000_02176634(arg0, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0), 2, arg1, arg2);
+            OpenPanelMenu_ov000_02176634(arg0, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0), 2, arg1, arg2);
             break;
         case 2:
             arg0->unknown_1d72_ &= ~0x100;
