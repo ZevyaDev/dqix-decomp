@@ -327,7 +327,7 @@ extern "C" unsigned char* func_02053c6c(unsigned char*);
 extern "C" float func_02074948(int arg0);
 extern "C" int func_ov024_021e67c8(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2);
 extern "C" int func_ov024_021e6948(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, int arg3);
-extern "C" int func_ov024_021e6a90(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3, unsigned short arg4);
+extern "C" int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021eaa50_2* action, unsigned short baseDamage);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
@@ -758,7 +758,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
             } else if (var53 != 0) {
                 var45 = func_ov024_021e6948(arg0, var4, var33, (var22 - 1));
             } else {
-                var45 = func_ov024_021e6a90(arg0, var3, var4, var46, (unsigned short)var45);
+                var45 = CalculateFinalDamage_ov024_021e6a90(arg0, var3, var4, var46, (unsigned short)var45);
             }
             if (var46->unknown_4_.unknown_0_0_ == 0x79 && arg0->unknown_18_ != (var22 - 1) && var45 > 0) {
                 if (var33 <= 0) var33 = var45;

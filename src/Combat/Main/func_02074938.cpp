@@ -2,7 +2,7 @@
 
 extern int data_020e88c0[];
 
-// USA: func_02074938
-extern "C" ARM int func_02074938(int arg0) {
-    return data_020e88c0[arg0];
+// USA: GetStanceDamageMultiplier_02074938
+extern "C" ARM int GetStanceDamageMultiplier_02074938(int stance) {
+    return data_020e88c0[stance];
 }
