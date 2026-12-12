@@ -319,7 +319,7 @@ struct LocalWireless_0202c1a4;
 extern "C" void* GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void func_0202c5bc(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
-extern "C" void func_ov017_0219d250(void* arg0, unsigned char arg1);
+extern "C" void SwitchFieldZone_ov017_0219d250(void* gameResources, unsigned char arg1);
 extern "C" int func_020bc0f8(int arg0, int arg1);
 extern "C" void func_ov017_0219c598(int arg0, int arg1, int arg2);
 extern "C" int func_02028a54(struct Struct_ov017_0219dc90_2* arg0, int arg1);
@@ -601,7 +601,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			SetGlobalFlags_020466e4((unsigned int*)globalFlags, 1);
 		}
 		SetFlags00((GameResources*)gameResources, 0x10);
-		func_ov017_0219d250(gameResources, task->unknown_9_);
+		SwitchFieldZone_ov017_0219d250(gameResources, task->unknown_9_);
 		task->unknown_9_ = 0;
 		task->state_8_ = 3;
 		return;
