@@ -115,7 +115,7 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void DestroyItemTransferReceiveTask_ov017_021a7dd8(Struct_ov017_021a7e14_5* task);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" void LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
