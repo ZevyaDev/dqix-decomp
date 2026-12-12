@@ -14,7 +14,7 @@
 
 struct MenuLayout_0207fdcc_2 {
     char unknown_0_[R(0x2a, 0x36)];
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct KeyRepeat_02081f20_2;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov006_0215943c(KrakPotMenu_ov006_02157a60* arg0) {
     arg0->unknown_364_ = -1;
     if (arg0->unknown_364_ < 0)
         arg0->unknown_364_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->unknown_14_, arg0->activeWindowId_36e_);
-    arg0->unknown_14_->unknown_36_ = arg0->unknown_364_;
+    arg0->unknown_14_->cursorTextId_36_ = arg0->unknown_364_;
     DrawIngredientListPage_ov006_0215f4dc(arg0);
     func_ov006_0215f740(arg0);
     ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);

@@ -17,7 +17,7 @@ struct Struct_ov006_021537d0;
 
 struct MenuLayout_0207fdcc_2 {
     char unknown_0_[Enum_ov006_0215c680_54];
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct Struct_ov006_0215b1a0 {

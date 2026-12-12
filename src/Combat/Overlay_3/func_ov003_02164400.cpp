@@ -22,7 +22,7 @@
 #define LO(x) REGIONAL_OFFSET((x) - 0x118, x)
 enum { Enum_ov003_02164400_55 = REGIONAL_OFFSET(0x1b, 0x37) };
 
-struct MenuLayout_0207fdcc_2 { char unknown_0_[REGIONAL_OFFSET(0x2a, 0x36)]; unsigned short unknown_36_; };
+struct MenuLayout_0207fdcc_2 { char unknown_0_[REGIONAL_OFFSET(0x2a, 0x36)]; unsigned short cursorTextId_36_; };
 
 struct MenuLayout_0207fe44;
 struct GlobalFlags_02038598_4;
@@ -86,14 +86,14 @@ extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-struct Struct_ov003_02164400_3 { char unknown_0_[REGIONAL_OFFSET(0x7fb, 0x9ca)]; unsigned char unknown_9ca_; };
+struct Struct_ov003_02164400_3 { char unknown_0_[REGIONAL_OFFSET(0x7fb, 0x9ca)]; unsigned char hasNextPageMarker_9ca_; };
 
-struct Struct_ov003_02164400_4 { unsigned char unknown_0_0_ : 1; unsigned char unknown_0_1_ : 6; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov003_02164400_4 { unsigned char isFound_0_0_ : 1; unsigned char memberCount_0_1_ : 6; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov003_02164400_2 {
     unsigned char unknown_0_0_ : 1;
-    unsigned char unknown_0_1_ : 6;
+    unsigned char memberCount_0_1_ : 6;
     unsigned char unknown_0_7_ : 1;
-    char unknown_1_[REGIONAL_OFFSET(0x14, 0x30)];
+    char name_1_[REGIONAL_OFFSET(0x14, 0x30)];
     unsigned char unknown_31_[6];
 };
 
@@ -107,412 +107,412 @@ static inline void inline_020def98(struct Struct_ov003_02164400_2* arg0, struct 
     func_ov003_0215f650(arg0, &var0);
 }
 
-// USA: func_ov003_02164400
-extern "C" ARM void func_ov003_02164400(unsigned char* arg0) {
-    unsigned char* var0;
-    void* var1;
-    int* var2;
-    void* var3;
-    struct MenuLayout_0207fdcc_2* var4;
-    short* var5;
-    unsigned char var6;
-    int var7;
-    var1 = func_020d6c00();
-    var2 = GetNoticeQueue_020936f8();
-    var3 = func_0202ae18();
-    var6 = arg0[HI(0x4a4)];
-    var4 = *(struct MenuLayout_0207fdcc_2**)(arg0 + LO(0x324));
-    var5 = (short*)(arg0 + HI(0x484));
+// USA: UpdateVisitWorld_ov003_02164400
+extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
+    unsigned char* selectedEntry;
+    void* globalFlags;
+    int* noticeQueue;
+    void* wireless;
+    struct MenuLayout_0207fdcc_2* menuLayout;
+    short* messageIds;
+    unsigned char step;
+    int isRedrawn;
+    globalFlags = func_020d6c00();
+    noticeQueue = GetNoticeQueue_020936f8();
+    wireless = func_0202ae18();
+    step = menu[HI(0x4a4)];
+    menuLayout = *(struct MenuLayout_0207fdcc_2**)(menu + LO(0x324));
+    messageIds = (short*)(menu + HI(0x484));
 
-    if (var6 == 0) {
-        func_ov003_021612c0(arg0);
-        arg0[HI(0x4a4)] = 1;
+    if (step == 0) {
+        func_ov003_021612c0(menu);
+        menu[HI(0x4a4)] = 1;
         return;
     }
-    if (var6 == 1) {
-        int var8 = func_ov003_02161344(arg0);
-        if (var8 != -1) {
-            if (var8 == 1) {
-                arg0[HI(0x4a4)] = 2;
-                CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-                StopNoticeQueue_020939fc((unsigned char*)var2);
+    if (step == 1) {
+        int answer = func_ov003_02161344(menu);
+        if (answer != -1) {
+            if (answer == 1) {
+                menu[HI(0x4a4)] = 2;
+                CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
+                StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
             }
         } else {
-            *(short*)(arg0 + HI(0x488)) = 0x19;
-            *(short*)(arg0 + HI(0x48a)) = 0xa6;
-            *(short*)(arg0 + HI(0x474)) = 0xa6;
-            var5[0] = 5;
-            var5[1] = 1;
-            arg0[HI(0x4a3)] = 0xa;
-            arg0[HI(0x4a4)] = 1;
+            *(short*)(menu + HI(0x488)) = 0x19;
+            *(short*)(menu + HI(0x48a)) = 0xa6;
+            *(short*)(menu + HI(0x474)) = 0xa6;
+            messageIds[0] = 5;
+            messageIds[1] = 1;
+            menu[HI(0x4a3)] = 0xa;
+            menu[HI(0x4a4)] = 1;
         }
         return;
     }
-    if (var6 == 2) {
-        var5[0] = 0x35;
-        arg0[HI(0x4a4)] = 3;
-        if (arg0[HI(0x4be)] == 0) return;
-        *(short*)(arg0 + HI(0x484)) = 6;
-        arg0[HI(0x4a4)] = 5;
+    if (step == 2) {
+        messageIds[0] = 0x35;
+        menu[HI(0x4a4)] = 3;
+        if (menu[HI(0x4be)] == 0) return;
+        *(short*)(menu + HI(0x484)) = 6;
+        menu[HI(0x4a4)] = 5;
         return;
     }
-    if (var6 == 3) {
-        func_ov003_021612c0(arg0);
-        arg0[HI(0x4a4)] = 4;
+    if (step == 3) {
+        func_ov003_021612c0(menu);
+        menu[HI(0x4a4)] = 4;
         return;
     }
-    if (var6 == 4) {
-        int var9 = func_ov003_02161344(arg0);
-        if (var9 != -1) {
-            if (var9 == 1) {
-                var5[0] = 0x1a;
-                arg0[HI(0x4a4)] = 0xb;
+    if (step == 4) {
+        int answer = func_ov003_02161344(menu);
+        if (answer != -1) {
+            if (answer == 1) {
+                messageIds[0] = 0x1a;
+                menu[HI(0x4a4)] = 0xb;
             }
         } else {
-            var5[0] = 0x34;
-            var5[1] = 1;
-            arg0[HI(0x4a3)] = 0xa;
-            arg0[HI(0x4a4)] = 0;
+            messageIds[0] = 0x34;
+            messageIds[1] = 1;
+            menu[HI(0x4a3)] = 0xa;
+            menu[HI(0x4a4)] = 0;
         }
         return;
     }
-    if (var6 == 0xb) {
+    if (step == 0xb) {
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() != 0) return;
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x80);
-        ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4*)(arg0 + HI(0x4b4)));
-        arg0[HI(0x4a4)] = 0xc;
+        ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4*)(menu + HI(0x4b4)));
+        menu[HI(0x4a4)] = 0xc;
         return;
     }
-    if (var6 == 0xc) {
-        *(unsigned int*)(arg0 + HI(0x464)) |= 0x2000000;
+    if (step == 0xc) {
+        *(unsigned int*)(menu + HI(0x464)) |= 0x2000000;
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        if (UpdateSaveProgress_020aad1c((int)(arg0 + HI(0x4b4)), (int)&g_fileScratchSpace, 0xa, 0) == 1) {
-            arg0[HI(0x4be)] = 1;
-            *(unsigned int*)(arg0 + HI(0x464)) &= ~0x2000000u;
-            *(short*)(arg0 + HI(0x484)) = 0x30;
-            *(short*)(arg0 + HI(0x486)) = 6;
-            arg0[HI(0x4a4)] = 5;
+        if (UpdateSaveProgress_020aad1c((int)(menu + HI(0x4b4)), (int)&g_fileScratchSpace, 0xa, 0) == 1) {
+            menu[HI(0x4be)] = 1;
+            *(unsigned int*)(menu + HI(0x464)) &= ~0x2000000u;
+            *(short*)(menu + HI(0x484)) = 0x30;
+            *(short*)(menu + HI(0x486)) = 6;
+            menu[HI(0x4a4)] = 5;
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
         }
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    if (var6 == 5) {
-        if (func_020811e8(var4, 0x10) != 0) {
-            *(int*)(arg0 + HI(0x45c)) = 0;
-            CloseMenuLayoutWindow_0207fdcc(var4, 0x10);
-            *(unsigned int*)(arg0 + HI(0x464)) |= 0x180000;
+    if (step == 5) {
+        if (func_020811e8(menuLayout, 0x10) != 0) {
+            *(int*)(menu + HI(0x45c)) = 0;
+            CloseMenuLayoutWindow_0207fdcc(menuLayout, 0x10);
+            *(unsigned int*)(menu + HI(0x464)) |= 0x180000;
         } else {
-            memset(arg0, 0, LO(0x226));
-            *(short*)(arg0 + LO(0x226)) = 0;
-            SetMenuLayoutWindowTextColor_02080cec(var4, 0xf, 0xf);
+            memset(menu, 0, LO(0x226));
+            *(short*)(menu + LO(0x226)) = 0;
+            SetMenuLayoutWindowTextColor_02080cec(menuLayout, 0xf, 0xf);
 #if !defined(jpn)
-            CenterMenuLayoutText_0208108c(var4, 0x43);
-            CenterMenuLayoutText_0208108c(var4, 0x44);
+            CenterMenuLayoutText_0208108c(menuLayout, 0x43);
+            CenterMenuLayoutText_0208108c(menuLayout, 0x44);
 #endif
-            OpenMenuLayoutWindow_020813ec(var4, 0xf);
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + LO(0x308)));
-            *(void**)(arg0 + HI(0x470)) = 0;
-            arg0[HI(0x4a4)] = 6;
-            StopLocalWireless_0202b0f4((int*)var3);
-            StopNoticeQueue_020939fc((unsigned char*)var2);
+            OpenMenuLayoutWindow_020813ec(menuLayout, 0xf);
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(menu + LO(0x308)));
+            *(void**)(menu + HI(0x470)) = 0;
+            menu[HI(0x4a4)] = 6;
+            StopLocalWireless_0202b0f4((int*)wireless);
+            StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
             func_ov017_021c36a0();
-            *(short*)(arg0 + HI(0x476)) = 0;
-            *(short*)(arg0 + HI(0x478)) = 0;
-            func_020939dc((unsigned char*)var2);
-            ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var1, 0x20);
+            *(short*)(menu + HI(0x476)) = 0;
+            *(short*)(menu + HI(0x478)) = 0;
+            func_020939dc((unsigned char*)noticeQueue);
+            ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x20);
         }
         return;
     }
-    if (var6 == 6) {
-        *(void**)(arg0 + HI(0x470)) = 0;
-        func_ov003_0215f698(arg0, arg0 + LO(0x226));
-        if (*(short*)(arg0 + LO(0x226)) != 0) {
-            *(unsigned short*)(arg0 + HI(0x476)) = *(unsigned short*)(arg0 + HI(0x476)) + *(int*)(arg0 + HI(0x460));
-            *(short*)(arg0 + HI(0x478)) = 0;
-            if (*(unsigned short*)(arg0 + HI(0x476)) > 0x3c) {
-                var5[0] = 0xa;
-                CloseMenuLayoutWindow_0207fdcc(var4, 0xf);
-                arg0[HI(0x4a4)] = 7;
+    if (step == 6) {
+        *(void**)(menu + HI(0x470)) = 0;
+        func_ov003_0215f698(menu, menu + LO(0x226));
+        if (*(short*)(menu + LO(0x226)) != 0) {
+            *(unsigned short*)(menu + HI(0x476)) = *(unsigned short*)(menu + HI(0x476)) + *(int*)(menu + HI(0x460));
+            *(short*)(menu + HI(0x478)) = 0;
+            if (*(unsigned short*)(menu + HI(0x476)) > 0x3c) {
+                messageIds[0] = 0xa;
+                CloseMenuLayoutWindow_0207fdcc(menuLayout, 0xf);
+                menu[HI(0x4a4)] = 7;
                 return;
             }
         } else {
-            *(short*)(arg0 + HI(0x476)) = 0;
-            *(unsigned short*)(arg0 + HI(0x478)) = *(unsigned short*)(arg0 + HI(0x478)) + *(int*)(arg0 + HI(0x460));
-            if (*(unsigned short*)(arg0 + HI(0x478)) > 0x12c) {
-                SetMenuLayoutWindowTextColor_02080cec(var4, 0xf, 2);
-                OpenMenuLayoutWindow_020813ec(var4, 0xf);
-                CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-                *(unsigned int*)(arg0 + HI(0x464)) |= 0x80000;
-                var5[0] = 7;
-                var5[1] = 1;
-                arg0[HI(0x4a3)] = 0xa;
-                arg0[HI(0x4a4)] = 0;
-                StopLocalWireless_0202b0f4((int*)var3);
-                StopNoticeQueue_020939fc((unsigned char*)var2);
+            *(short*)(menu + HI(0x476)) = 0;
+            *(unsigned short*)(menu + HI(0x478)) = *(unsigned short*)(menu + HI(0x478)) + *(int*)(menu + HI(0x460));
+            if (*(unsigned short*)(menu + HI(0x478)) > 0x12c) {
+                SetMenuLayoutWindowTextColor_02080cec(menuLayout, 0xf, 2);
+                OpenMenuLayoutWindow_020813ec(menuLayout, 0xf);
+                CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
+                *(unsigned int*)(menu + HI(0x464)) |= 0x80000;
+                messageIds[0] = 7;
+                messageIds[1] = 1;
+                menu[HI(0x4a3)] = 0xa;
+                menu[HI(0x4a4)] = 0;
+                StopLocalWireless_0202b0f4((int*)wireless);
+                StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
                 return;
             }
         }
-        if (func_ov003_02160a68(arg0) == 0) return;
+        if (func_ov003_02160a68(menu) == 0) return;
         {
-            ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->unknown_9ca_ = 1;
+            ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->hasNextPageMarker_9ca_ = 1;
         }
-        CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-        *(unsigned int*)(arg0 + HI(0x464)) |= 0x80000;
-        var5[0] = 9;
-        var5[1] = 1;
-        arg0[HI(0x4a3)] = 0xa;
-        arg0[HI(0x4a4)] = 0;
-        StopLocalWireless_0202b0f4((int*)var3);
-        StopNoticeQueue_020939fc((unsigned char*)var2);
+        CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
+        *(unsigned int*)(menu + HI(0x464)) |= 0x80000;
+        messageIds[0] = 9;
+        messageIds[1] = 1;
+        menu[HI(0x4a3)] = 0xa;
+        menu[HI(0x4a4)] = 0;
+        StopLocalWireless_0202b0f4((int*)wireless);
+        StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
         return;
     }
-    if (var6 == 7) {
-        short* var10 = (short*)(arg0 + LO(0x226));
-        while (*(short*)(arg0 + LO(0x226)) > 8) {
-            struct Random* var11 = GetBTRandom();
-            int var12 = NextRandomMax(var11, *(short*)(arg0 + LO(0x226)));
-            int var13;
-            memset(arg0 + var12 * Enum_ov003_02164400_55, 0, Enum_ov003_02164400_55);
-            *var10 = *var10 - 1;
-            for (var13 = var12; var13 != *(short*)(arg0 + LO(0x226)); ) {
-                func_ov003_0215f650((struct Struct_ov003_02164400_2*)(arg0 + var13 * Enum_ov003_02164400_55), (struct Struct_ov003_02164400_2*)(arg0 + (var13 + 1) * Enum_ov003_02164400_55));
-                var13++;
-                arg0[var13 * Enum_ov003_02164400_55] &= ~0x80;
+    if (step == 7) {
+        short* entryCount = (short*)(menu + LO(0x226));
+        while (*(short*)(menu + LO(0x226)) > 8) {
+            struct Random* random = GetBTRandom();
+            int removedIndex = NextRandomMax(random, *(short*)(menu + LO(0x226)));
+            int i;
+            memset(menu + removedIndex * Enum_ov003_02164400_55, 0, Enum_ov003_02164400_55);
+            *entryCount = *entryCount - 1;
+            for (i = removedIndex; i != *(short*)(menu + LO(0x226)); ) {
+                func_ov003_0215f650((struct Struct_ov003_02164400_2*)(menu + i * Enum_ov003_02164400_55), (struct Struct_ov003_02164400_2*)(menu + (i + 1) * Enum_ov003_02164400_55));
+                i++;
+                menu[i * Enum_ov003_02164400_55] &= ~0x80;
             }
         }
 
         {
-            struct Struct_ov003_02164400_2* var14 = (struct Struct_ov003_02164400_2*)arg0;
-            short var15;
-            int var16;
-            for (var16 = 0; var16 < ((short*)arg0)[REGIONAL_OFFSET(0x87, 0x113)] - 1; var16 = (short)(var16 + 1)) {
-                struct Struct_ov003_02164400_2* var17;
-                struct Struct_ov003_02164400_2* var18 = &var14[(short)var16];
-                for (var15 = var16 + 1; var15 < *(short*)(arg0 + LO(0x226)); var15++) {
-                    var17 = &var14[var15];
-                    if (strcmp(var18->unknown_1_, var17->unknown_1_) == 1) {
-                        inline_020def98(var18, var17);
+            struct Struct_ov003_02164400_2* entries = (struct Struct_ov003_02164400_2*)menu;
+            short j;
+            int i;
+            for (i = 0; i < ((short*)menu)[REGIONAL_OFFSET(0x87, 0x113)] - 1; i = (short)(i + 1)) {
+                struct Struct_ov003_02164400_2* otherEntry;
+                struct Struct_ov003_02164400_2* entry = &entries[(short)i];
+                for (j = i + 1; j < *(short*)(menu + LO(0x226)); j++) {
+                    otherEntry = &entries[j];
+                    if (strcmp(entry->name_1_, otherEntry->name_1_) == 1) {
+                        inline_020def98(entry, otherEntry);
                     }
                 }
             }
-            for (var16 = 0; var16 < ((short*)arg0)[REGIONAL_OFFSET(0x87, 0x113)] - 1; var16 = (short)(var16 + 1)) {
-                struct Struct_ov003_02164400_2* var19;
-                struct Struct_ov003_02164400_2* var20 = &var14[(short)var16];
-                for (var15 = var16 + 1; var15 < *(short*)(arg0 + LO(0x226)); var15++) {
-                    var19 = &var14[var15];
-                    if (strcmp(var20->unknown_1_, var19->unknown_1_) == 0 && var20->unknown_0_1_ < var19->unknown_0_1_) {
-                        struct Struct_ov003_02164400_2 var21 = *var19;
-                        func_ov003_0215f650(var19, var20);
-                        func_ov003_0215f650(var20, &var21);
+            for (i = 0; i < ((short*)menu)[REGIONAL_OFFSET(0x87, 0x113)] - 1; i = (short)(i + 1)) {
+                struct Struct_ov003_02164400_2* otherEntry;
+                struct Struct_ov003_02164400_2* entry = &entries[(short)i];
+                for (j = i + 1; j < *(short*)(menu + LO(0x226)); j++) {
+                    otherEntry = &entries[j];
+                    if (strcmp(entry->name_1_, otherEntry->name_1_) == 0 && entry->memberCount_0_1_ < otherEntry->memberCount_0_1_) {
+                        struct Struct_ov003_02164400_2 savedEntry = *otherEntry;
+                        func_ov003_0215f650(otherEntry, entry);
+                        func_ov003_0215f650(entry, &savedEntry);
                     }
                 }
             }
         }
 
         {
-        short* var22 = (short*)0 + 7;
-        SetMenuLayoutWindowTransparent_02081198((struct MenuLayout_02081198*)var4, (int)var22, 1);
-        SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)var4, (int)var22, 1);
-        OpenMenuLayoutWindow_020813ec(var4, (int)var22);
+        short* windowId = (short*)0 + 7;
+        SetMenuLayoutWindowTransparent_02081198((struct MenuLayout_02081198*)menuLayout, (int)windowId, 1);
+        SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)menuLayout, (int)windowId, 1);
+        OpenMenuLayoutWindow_020813ec(menuLayout, (int)windowId);
         }
-        *(unsigned int*)(arg0 + HI(0x464)) |= 0x180000;
-        *(short*)(arg0 + HI(0x488)) = 0x10;
+        *(unsigned int*)(menu + HI(0x464)) |= 0x180000;
+        *(short*)(menu + HI(0x488)) = 0x10;
         {
-            short var23 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var4, *(short*)(arg0 + HI(0x488)));
-            *(short*)(arg0 + HI(0x496)) = var23;
-            *(short*)(arg0 + HI(0x474)) = var23;
+            short firstTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short*)(menu + HI(0x488)));
+            *(short*)(menu + HI(0x496)) = firstTextId;
+            *(short*)(menu + HI(0x474)) = firstTextId;
         }
-        var4->unknown_36_ = *(short*)(arg0 + HI(0x496));
-        arg0[HI(0x4a0)] = 0;
-        func_ov003_021666c4(arg0);
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + LO(0x308)));
-        *(void**)(arg0 + HI(0x470)) = 0;
-        arg0[HI(0x4a4)] = 8;
-        *(short*)(arg0 + HI(0x478)) = 0;
+        menuLayout->cursorTextId_36_ = *(short*)(menu + HI(0x496));
+        menu[HI(0x4a0)] = 0;
+        func_ov003_021666c4(menu);
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(menu + LO(0x308)));
+        *(void**)(menu + HI(0x470)) = 0;
+        menu[HI(0x4a4)] = 8;
+        *(short*)(menu + HI(0x478)) = 0;
         return;
     }
-    if (var6 == 8) {
-        *(unsigned int*)(arg0 + HI(0x464)) |= 1;
-        *(void**)(arg0 + HI(0x470)) = arg0 + HI(0x496);
-        func_ov003_0216664c(arg0);
-        *(unsigned short*)(arg0 + HI(0x478)) = *(unsigned short*)(arg0 + HI(0x478)) + *(int*)(arg0 + HI(0x460));
-        var7 = 0;
-        if (*(unsigned short*)(arg0 + HI(0x478)) > 0x3c) {
-            func_ov003_021666c4(arg0);
-            *(unsigned short*)(arg0 + HI(0x478)) = *(unsigned short*)(arg0 + HI(0x478)) - 0x3c;
-            var7 = 1;
+    if (step == 8) {
+        *(unsigned int*)(menu + HI(0x464)) |= 1;
+        *(void**)(menu + HI(0x470)) = menu + HI(0x496);
+        func_ov003_0216664c(menu);
+        *(unsigned short*)(menu + HI(0x478)) = *(unsigned short*)(menu + HI(0x478)) + *(int*)(menu + HI(0x460));
+        isRedrawn = 0;
+        if (*(unsigned short*)(menu + HI(0x478)) > 0x3c) {
+            func_ov003_021666c4(menu);
+            *(unsigned short*)(menu + HI(0x478)) = *(unsigned short*)(menu + HI(0x478)) - 0x3c;
+            isRedrawn = 1;
         }
-        func_ov003_0215f698(arg0, arg0 + LO(0x226));
-        if (var7 == 0 && inline_ov003_02164400(arg0, 0x1000000)) {
-            func_ov003_021666c4(arg0);
+        func_ov003_0215f698(menu, menu + LO(0x226));
+        if (isRedrawn == 0 && inline_ov003_02164400(menu, 0x1000000)) {
+            func_ov003_021666c4(menu);
         }
-        if (func_ov003_02160854(arg0) != 0) {
-            int var24 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var4, *(short*)(arg0 + HI(0x488)));
-            *(short*)(arg0 + HI(0x498)) = *(short*)(arg0 + HI(0x496)) - var24;
-            *(short*)(arg0 + HI(0x498)) = *(short*)(arg0 + HI(0x498)) + (((signed char)arg0[HI(0x4a0)]) << 2);
-            if (*(short*)(arg0 + HI(0x498)) < *(short*)(arg0 + LO(0x226))) {
+        if (func_ov003_02160854(menu) != 0) {
+            int firstTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short*)(menu + HI(0x488)));
+            *(short*)(menu + HI(0x498)) = *(short*)(menu + HI(0x496)) - firstTextId;
+            *(short*)(menu + HI(0x498)) = *(short*)(menu + HI(0x498)) + (((signed char)menu[HI(0x4a0)]) << 2);
+            if (*(short*)(menu + HI(0x498)) < *(short*)(menu + LO(0x226))) {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-                ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + LO(0x308)));
-                *(void**)(arg0 + HI(0x470)) = 0;
-                struct Struct_ov003_02164400_4* var25 = (struct Struct_ov003_02164400_4*)(arg0 + (*(short*)(arg0 + HI(0x498))) * Enum_ov003_02164400_55);
-                int var26 = 4 - var25->unknown_0_1_;
-                if (var25->unknown_0_0_ == 0) {
-                    var5[0] = 0x37;
-                    arg0[HI(0x4a4)] = 5;
-                } else if (var26 == 0) {
-                    var5[0] = 0x33;
-                    arg0[HI(0x4a4)] = 5;
+                ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(menu + LO(0x308)));
+                *(void**)(menu + HI(0x470)) = 0;
+                struct Struct_ov003_02164400_4* selectedEntry = (struct Struct_ov003_02164400_4*)(menu + (*(short*)(menu + HI(0x498))) * Enum_ov003_02164400_55);
+                int freeSlotCount = 4 - selectedEntry->memberCount_0_1_;
+                if (selectedEntry->isFound_0_0_ == 0) {
+                    messageIds[0] = 0x37;
+                    menu[HI(0x4a4)] = 5;
+                } else if (freeSlotCount == 0) {
+                    messageIds[0] = 0x33;
+                    menu[HI(0x4a4)] = 5;
                 } else {
-                    ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->unknown_9ca_ = 0;
-                    var5[0] = 0xb;
-                    arg0[HI(0x4a4)] = 9;
+                    ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->hasNextPageMarker_9ca_ = 0;
+                    messageIds[0] = 0xb;
+                    menu[HI(0x4a4)] = 9;
                 }
-                *(unsigned int*)(arg0 + HI(0x464)) |= 4;
+                *(unsigned int*)(menu + HI(0x464)) |= 4;
                 return;
             }
         }
-        if (func_ov003_02160a68(arg0) == 0) return;
-        CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-        var5[0] = 1;
-        arg0[HI(0x4a3)] = 0xa;
-        arg0[HI(0x4a4)] = 0;
-        *(unsigned int*)(arg0 + HI(0x464)) = (*(unsigned int*)(arg0 + HI(0x464)) | 0x80000) & ~0xf00000u;
-        StopLocalWireless_0202b0f4((int*)var3);
-        StopNoticeQueue_020939fc((unsigned char*)var2);
+        if (func_ov003_02160a68(menu) == 0) return;
+        CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
+        messageIds[0] = 1;
+        menu[HI(0x4a3)] = 0xa;
+        menu[HI(0x4a4)] = 0;
+        *(unsigned int*)(menu + HI(0x464)) = (*(unsigned int*)(menu + HI(0x464)) | 0x80000) & ~0xf00000u;
+        StopLocalWireless_0202b0f4((int*)wireless);
+        StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
         return;
     }
-    if (var6 == 9) {
-        func_ov003_021612c0(arg0);
-        arg0[HI(0x4a4)] = 0xa;
+    if (step == 9) {
+        func_ov003_021612c0(menu);
+        menu[HI(0x4a4)] = 0xa;
         return;
     }
-    if (var6 == 0xa) {
-        int var27 = func_ov003_02161344(arg0);
-        if (var27 != -1) {
-            if (var27 == 1) {
-                *(short*)(arg0 + HI(0x47a)) = 0;
-                arg0[HI(0x4a4)] = 0xd;
-                var5[0] = 0x38;
-                *(unsigned int*)(arg0 + HI(0x464)) |= 4;
-                CloseMenuLayoutWindow_0207fdcc(var4, 0x10);
-                CloseMenuLayoutWindow_0207fdcc(var4, 0xe);
-                *(unsigned int*)(arg0 + HI(0x464)) |= 0x80000;
+    if (step == 0xa) {
+        int answer = func_ov003_02161344(menu);
+        if (answer != -1) {
+            if (answer == 1) {
+                *(short*)(menu + HI(0x47a)) = 0;
+                menu[HI(0x4a4)] = 0xd;
+                messageIds[0] = 0x38;
+                *(unsigned int*)(menu + HI(0x464)) |= 4;
+                CloseMenuLayoutWindow_0207fdcc(menuLayout, 0x10);
+                CloseMenuLayoutWindow_0207fdcc(menuLayout, 0xe);
+                *(unsigned int*)(menu + HI(0x464)) |= 0x80000;
             }
         } else {
-            var5[0] = 0xc;
-            arg0[HI(0x4a4)] = 5;
+            messageIds[0] = 0xc;
+            menu[HI(0x4a4)] = 5;
         }
         return;
     }
-    if (var6 == 0xd) {
-        if (*(unsigned short*)(arg0 + HI(0x47a)) == 0) {
-            *(short*)(arg0 + HI(0x488)) = 0x11;
-            HideMenuLayoutWindowTexts_02080b54(var4, 0x11);
-            ShowMenuLayoutText_02080b40(var4, 0x51);
+    if (step == 0xd) {
+        if (*(unsigned short*)(menu + HI(0x47a)) == 0) {
+            *(short*)(menu + HI(0x488)) = 0x11;
+            HideMenuLayoutWindowTexts_02080b54(menuLayout, 0x11);
+            ShowMenuLayoutText_02080b40(menuLayout, 0x51);
 #if !defined(jpn)
-            CenterMenuLayoutText_0208108c(var4, 0x51);
+            CenterMenuLayoutText_0208108c(menuLayout, 0x51);
 #endif
-            OpenMenuLayoutWindow_020813ec(var4, *(short*)(arg0 + HI(0x488)));
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + LO(0x308)));
-            *(void**)(arg0 + HI(0x470)) = 0;
-            *(unsigned short*)(arg0 + HI(0x47a)) = *(unsigned short*)(arg0 + HI(0x47a)) + 1;
+            OpenMenuLayoutWindow_020813ec(menuLayout, *(short*)(menu + HI(0x488)));
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(menu + LO(0x308)));
+            *(void**)(menu + HI(0x470)) = 0;
+            *(unsigned short*)(menu + HI(0x47a)) = *(unsigned short*)(menu + HI(0x47a)) + 1;
         }
-        void* var28 = FindMenuLayoutWindow_02081da8(var4, 0x11);
-        if (var28 == 0) {
-            *(short*)(arg0 + HI(0x484)) = 0x30;
-            arg0[HI(0x4a4)] = arg0[HI(0x4a4)] + 1;
-            *(short*)(arg0 + HI(0x47a)) = 0;
-            arg0[HI(0x4a4)] = 0xe;
+        void* textWindow = FindMenuLayoutWindow_02081da8(menuLayout, 0x11);
+        if (textWindow == 0) {
+            *(short*)(menu + HI(0x484)) = 0x30;
+            menu[HI(0x4a4)] = menu[HI(0x4a4)] + 1;
+            *(short*)(menu + HI(0x47a)) = 0;
+            menu[HI(0x4a4)] = 0xe;
         }
-        if (IsTextWindowReady_0204c7cc((unsigned char*)var28) == 0) return;
-        *(short*)(arg0 + HI(0x47a)) = 0;
-        arg0[HI(0x4a4)] = 0xe;
+        if (IsTextWindowReady_0204c7cc((unsigned char*)textWindow) == 0) return;
+        *(short*)(menu + HI(0x47a)) = 0;
+        menu[HI(0x4a4)] = 0xe;
         return;
     }
-    if (var6 == 0xe) {
-        int var29 = 0;
-        if (*(unsigned short*)(arg0 + HI(0x47a)) > 0x78 || func_ov003_02160a68(arg0) != 0 ||
+    if (step == 0xe) {
+        int isGivingUp = 0;
+        if (*(unsigned short*)(menu + HI(0x47a)) > 0x78 || func_ov003_02160a68(menu) != 0 ||
             g_touchInput.pressed_ != 0) {
-            var29 = 1;
+            isGivingUp = 1;
         }
 
-        void* var30;
-        int var31;
-        int var32;
-        var0 = arg0 + (*(short*)(arg0 + HI(0x498))) * Enum_ov003_02164400_55;
-        var30 = func_0202ae18();
-        var32 = GetFoundHostCount_0202bae4(var30);
-        for (var31 = 0; var31 < var32; var31++) {
-            struct FoundHost_0202bad4* var33 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var30, var31);
-            if (memcmp((const void*)((int)(var0 + REGIONAL_OFFSET(0x15, 0x31))), (const void*)((int)((char*)var33 + 4)), 6) == 0) goto var28;
+        void* wireless;
+        int hostIndex;
+        int foundHostCount;
+        selectedEntry = menu + (*(short*)(menu + HI(0x498))) * Enum_ov003_02164400_55;
+        wireless = func_0202ae18();
+        foundHostCount = GetFoundHostCount_0202bae4(wireless);
+        for (hostIndex = 0; hostIndex < foundHostCount; hostIndex++) {
+            struct FoundHost_0202bad4* foundHost = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)wireless, hostIndex);
+            if (memcmp((const void*)((int)(selectedEntry + REGIONAL_OFFSET(0x15, 0x31))), (const void*)((int)((char*)foundHost + 4)), 6) == 0) goto textWindow;
         }
-        var31 = -1;
-    var28:
+        hostIndex = -1;
+    textWindow:
         {
-        if (var31 < 0 || ((struct Struct_ov003_02164400_4*)(arg0 + (*(short*)(arg0 + HI(0x498))) * Enum_ov003_02164400_55))->unknown_0_0_ == 0) {
-            if (var29 != 0) {
-                CloseMenuLayoutWindow_0207fdcc(var4, 0x11);
-                ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->unknown_9ca_ = 1;
-                var5[0] = 0x37;
-                *(unsigned int*)(arg0 + HI(0x464)) |= 4;
-                *(short*)(arg0 + HI(0x47a)) = 0;
-                arg0[HI(0x4a4)] = 5;
-                func_ov003_02160344(arg0);
+        if (hostIndex < 0 || ((struct Struct_ov003_02164400_4*)(menu + (*(short*)(menu + HI(0x498))) * Enum_ov003_02164400_55))->isFound_0_0_ == 0) {
+            if (isGivingUp != 0) {
+                CloseMenuLayoutWindow_0207fdcc(menuLayout, 0x11);
+                ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->hasNextPageMarker_9ca_ = 1;
+                messageIds[0] = 0x37;
+                *(unsigned int*)(menu + HI(0x464)) |= 4;
+                *(short*)(menu + HI(0x47a)) = 0;
+                menu[HI(0x4a4)] = 5;
+                func_ov003_02160344(menu);
             } else {
-                *(unsigned short*)(arg0 + HI(0x47a)) = *(unsigned short*)(arg0 + HI(0x47a)) + 1;
+                *(unsigned short*)(menu + HI(0x47a)) = *(unsigned short*)(menu + HI(0x47a)) + 1;
             }
             return;
         }
 
-        *(int*)(arg0 + HI(0x4b0)) = 0;
+        *(int*)(menu + HI(0x4b0)) = 0;
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x80000);
         {
-            char* var34 = (char*)GetGameResources() + 0x3000;
-            struct Struct_ov003_02164400* var35 = *(struct Struct_ov003_02164400**)(var34 + REGIONAL_OFFSET(0x90c, 0xb2c));
-            struct Queue_020469f8* var36 = *(struct Queue_020469f8**)(var34 + REGIONAL_OFFSET(0x4ec, 0x6fc));
-            func_ov017_021aeedc(var35);
-            memcpy((char*)var35 + 9, arg0 + (*(short*)(arg0 + HI(0x498))) * Enum_ov003_02164400_55 + REGIONAL_OFFSET(0x15, 0x31), 6);
+            char* resourcesBase = (char*)GetGameResources() + 0x3000;
+            struct Struct_ov003_02164400* node = *(struct Struct_ov003_02164400**)(resourcesBase + REGIONAL_OFFSET(0x90c, 0xb2c));
+            struct Queue_020469f8* queue = *(struct Queue_020469f8**)(resourcesBase + REGIONAL_OFFSET(0x4ec, 0x6fc));
+            func_ov017_021aeedc(node);
+            memcpy((char*)node + 9, menu + (*(short*)(menu + HI(0x498))) * Enum_ov003_02164400_55 + REGIONAL_OFFSET(0x15, 0x31), 6);
             {
-                int var37;
-                for (var37 = 0; var37 < 6; var37++) { }
+                int i;
+                for (i = 0; i < 6; i++) { }
             }
-            PrependToQueue_020469f8(var36, (struct QueueNode_020469f8_2*)var35);
+            PrependToQueue_020469f8(queue, (struct QueueNode_020469f8_2*)node);
         }
-        *(short*)(arg0 + HI(0x47a)) = 0;
-        arg0[HI(0x4a4)] = 0xf;
+        *(short*)(menu + HI(0x47a)) = 0;
+        menu[HI(0x4a4)] = 0xf;
         return;
         }
     }
-    if (var6 == 0xf) {
-        char* var38 = (char*)GetGameResources() + 0x3000;
-        void* var39 = *(void**)(var38 + REGIONAL_OFFSET(0x90c, 0xb2c));
-        signed char var40 = *((signed char*)var39 + 0xf);
-        if (var40 == 1) {
-            CloseMenuLayoutWindow_0207fdcc(var4, 0x11);
-            arg0[HI(0x4a4)] = 0x11;
-        } else if (var40 == -1) {
-            CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-            *(short*)(arg0 + HI(0x47a)) = 0;
-            arg0[HI(0x4a4)] = 5;
-            func_ov003_02160344(arg0);
-        } else if (var40 == 0) {
-            CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)var4);
-            var5[0] = 0x37;
-            *(short*)(arg0 + HI(0x47a)) = 0;
-            arg0[HI(0x4a4)] = 5;
-            *(unsigned int*)(arg0 + HI(0x464)) |= 4;
+    if (step == 0xf) {
+        char* resourcesBase = (char*)GetGameResources() + 0x3000;
+        void* node = *(void**)(resourcesBase + REGIONAL_OFFSET(0x90c, 0xb2c));
+        signed char status = *((signed char*)node + 0xf);
+        if (status == 1) {
+            CloseMenuLayoutWindow_0207fdcc(menuLayout, 0x11);
+            menu[HI(0x4a4)] = 0x11;
+        } else if (status == -1) {
+            CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
+            *(short*)(menu + HI(0x47a)) = 0;
+            menu[HI(0x4a4)] = 5;
+            func_ov003_02160344(menu);
+        } else if (status == 0) {
+            CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
+            messageIds[0] = 0x37;
+            *(short*)(menu + HI(0x47a)) = 0;
+            menu[HI(0x4a4)] = 5;
+            *(unsigned int*)(menu + HI(0x464)) |= 4;
         }
-        *(short*)(arg0 + HI(0x47a)) = 0;
+        *(short*)(menu + HI(0x47a)) = 0;
         return;
     }
-    if (var6 == 0x11) {
-        ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->unknown_9ca_ = 0;
-        var5[0] = 0x36;
-        *(unsigned int*)(arg0 + HI(0x464)) |= 0x0c004042;
-        arg0[HI(0x4a3)] = 6;
-        arg0[HI(0x4a4)] = 0;
+    if (step == 0x11) {
+        ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->hasNextPageMarker_9ca_ = 0;
+        messageIds[0] = 0x36;
+        *(unsigned int*)(menu + HI(0x464)) |= 0x0c004042;
+        menu[HI(0x4a3)] = 6;
+        menu[HI(0x4a4)] = 0;
         return;
     }
 }
