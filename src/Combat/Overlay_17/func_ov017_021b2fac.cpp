@@ -51,7 +51,7 @@ extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStat
 extern "C" int func_ov017_021b3560(struct Struct_ov017_021b2fac* arg0);
 extern "C" void func_ov017_021b3678(struct Struct_ov017_021b2fac* arg0);
 extern "C" int func_ov017_021b3780(struct Struct_ov017_021b2fac* arg0);
-extern "C" int func_ov017_021b3e14(struct Struct_ov017_021b2fac* arg0);
+extern "C" int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov017_021b2fac* task);
 extern "C" void TintPartyMemberPalettes_ov017_0218fcf8(int, int, int);
 extern "C" void ClearNPCCompanionTable_020d3c08(char* companionTable);
 struct Struct_020d3c28;
@@ -156,7 +156,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
         return;
     }
     if (task->step_a_ == 3) {
-        if (func_ov017_021b3e14(task) != 0) {
+        if (ApplyLoadedPartyMemberModels_ov017_021b3e14(task) != 0) {
             reloadedMemberBase = (Struct_ov017_021b2fac_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);
             if (reloadedMemberBase->tintColor_9c_ != 0) {
                 tintResources = GetGameResources();

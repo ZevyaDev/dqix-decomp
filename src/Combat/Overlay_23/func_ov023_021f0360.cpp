@@ -6,15 +6,15 @@ static const int kCount=0x2498, kStride=0x8e0;
 static const int kCount=0x2788, kStride=0x99c;
 #endif
 
-// USA: func_ov023_021f0360
-extern "C" ARM void* func_ov023_021f0360(void* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)arg0 + 0x118;
-    int var1;
-    for (var1 = 0; var1 < *((unsigned char*)arg0 + kCount); var1++) {
-        if (*var0 == arg1) {
-            return var0;
+// USA: FindBattleEndMemberRecord_ov023_021f0360
+extern "C" ARM void* FindBattleEndMemberRecord_ov023_021f0360(void* phaseState, int partyMemberIndex) {
+    unsigned char* record = (unsigned char*)phaseState + 0x118;
+    int i;
+    for (i = 0; i < *((unsigned char*)phaseState + kCount); i++) {
+        if (*record == partyMemberIndex) {
+            return record;
         }
-        var0 += kStride;
+        record += kStride;
     }
     return 0;
 }

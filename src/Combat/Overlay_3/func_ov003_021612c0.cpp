@@ -28,7 +28,7 @@ enum { Enum_ov003_021612c0_1162 = 0x48a };
 
 struct MenuLayout_0207fdcc_2 {
     char unknown_0_[Enum_ov003_021612c0_54];
-    unsigned short unknown_36_;
+    unsigned short cursorTextId_36_;
 };
 
 struct KeyRepeat_02081f20_2;
@@ -62,7 +62,7 @@ struct Struct_ov003_021612c0 {
 extern "C" ARM void func_ov003_021612c0(struct Struct_ov003_021612c0* arg0) {
     arg0->unknown_488_ = 9;
     arg0->unknown_474_ = arg0->unknown_49c_ = 0x2c;
-    arg0->unknown_324_->unknown_36_ = arg0->unknown_49c_;
+    arg0->unknown_324_->cursorTextId_36_ = arg0->unknown_49c_;
     OpenMenuLayoutWindow_020813ec(arg0->unknown_324_, arg0->unknown_488_);
     ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_308_);
     arg0->unknown_470_ = 0;

@@ -23,8 +23,8 @@ struct GameObject;
 struct Party_02048150;
 struct StringList_02072a68_2 { char unknown_0_[4]; };
 struct Struct_ov023_021d9988;
-struct Struct_ov023_021f03a0 { unsigned char unknown_0_, unknown_1_, unknown_2_, unknown_3_; unsigned int unknown_4_; };
-struct Struct_ov023_021f03a0_2 { char unknown_0_[0x11b]; unsigned char unknown_11b_; char unknown_11c_[2]; unsigned char unknown_11e_; char unknown_11f_; void* unknown_120_; };
+struct Struct_ov023_021f03a0 { unsigned char unknown_0_, vocation_1_, level_2_, isDead_3_; unsigned int experience_4_; };
+struct Struct_ov023_021f03a0_2 { char unknown_0_[0x11b]; unsigned char setupState_11b_; char unknown_11c_[2]; unsigned char memberRecordCount_11e_; char unknown_11f_; void* pMemberRecords_120_; };
 struct Struct_ov023_021f0a5c_2 {
     unsigned int unknown_0_;
     unsigned short unknown_4_0_ : 7;
@@ -47,18 +47,18 @@ struct BattleScene_ov000_02160da0 {
     char unknown_0_[0x30]; SafeAllocator unknown_30_;
     char unknown_44_[0xe28 - 0x30 - sizeof(SafeAllocator)]; int step_eac_;
     char unknown_e2c_[0x371c - 0xe2c]; char unknown_3760_[0x5778 - 0x371c];
-    Struct_ov023_021f03a0_2* unknown_5588_;
-    char unknown_577c_[0x5960 - 0x577c]; Struct_ov023_021f0a5c_3 unknown_5770_[4];
-    char unknown_5ab0_[0x5af4 - 0x5ab0]; StringList_02072a68_2 unknown_5904_;
+    Struct_ov023_021f03a0_2* pResultPanel_5588_;
+    char unknown_577c_[0x5960 - 0x577c]; Struct_ov023_021f0a5c_3 levelEntries_5770_[4];
+    char unknown_5ab0_[0x5af4 - 0x5ab0]; StringList_02072a68_2 resultStringList_5904_;
 };
 #else
 struct BattleScene_ov000_02160da0 {
     char unknown_0_[0x30]; SafeAllocator unknown_30_;
     char unknown_44_[0xeac - 0x30 - sizeof(SafeAllocator)]; int step_eac_;
     char unknown_eb0_[0x3760 - 0xeb0]; char unknown_3760_[0x5588 - 0x3760];
-    Struct_ov023_021f03a0_2* unknown_5588_;
-    char unknown_558c_[0x5770 - 0x558c]; Struct_ov023_021f0a5c_3 unknown_5770_[4];
-    char unknown_58c0_[0x5904 - 0x58c0]; StringList_02072a68_2 unknown_5904_;
+    Struct_ov023_021f03a0_2* pResultPanel_5588_;
+    char unknown_558c_[0x5770 - 0x558c]; Struct_ov023_021f0a5c_3 levelEntries_5770_[4];
+    char unknown_58c0_[0x5904 - 0x58c0]; StringList_02072a68_2 resultStringList_5904_;
 };
 #endif
 struct Struct_ov023_021f0a5c {
@@ -78,13 +78,13 @@ struct Struct_ov023_021f0a5c {
 struct Struct_02092e0c {
     char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x868 - 0x14]; int unknown_868_;
     char unknown_86c_[0x17e2 - 0x86c]; unsigned char unknown_17e2_;
-    char unknown_17e3_[0x17fb - 0x17e3]; unsigned char unknown_19ca_;
+    char unknown_17e3_[0x17fb - 0x17e3]; unsigned char hasNextPageMarker_19ca_;
 };
 #else
 struct Struct_02092e0c {
-    char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x998 - 0x14]; int unknown_998_;
-    char unknown_99c_[0x19b2 - 0x99c]; unsigned char unknown_19b2_;
-    char unknown_19b3_[0x19ca - 0x19b3]; unsigned char unknown_19ca_;
+    char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x998 - 0x14]; int isOpen_998_;
+    char unknown_99c_[0x19b2 - 0x99c]; unsigned char hasTextSound_19b2_;
+    char unknown_19b3_[0x19ca - 0x19b3]; unsigned char hasNextPageMarker_19ca_;
 };
 #endif
 
@@ -98,7 +98,7 @@ extern "C" void* GetParty_02010828(GameState*);
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 struct Struct_ov023_021eeaac_2;
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
-extern "C" Struct_ov023_021f03a0* func_ov023_021f0360(void*, int);
+extern "C" Struct_ov023_021f03a0* FindBattleEndMemberRecord_ov023_021f0360(void*, int);
 extern "C" int ReadLevelEntries_02082490(Struct_ov023_021f0a5c_3*, void*, unsigned int, unsigned char, unsigned int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" Struct_ov000_0215d63c_2* func_02053c6c(unsigned char*);
@@ -111,7 +111,7 @@ extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void*);
 extern "C" void func_ov023_021d8af8(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8cb4(void*, void*);
-extern "C" void func_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
+extern "C" void SetResultPanelPartyOrder_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
 extern "C" void func_ov023_021d8e4c(Struct_ov023_021f03a0_2*, int, Struct_ov023_021f0a5c_2*, Struct_ov023_021f0a5c_2*);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
@@ -147,7 +147,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
     ClearMessageParams_02046380(var7);
 #endif
     BackgroundLoader* var8 = BackgroundLoader::GetInstance();
-    char* var9 = FindStringInList_02072a68(&arg0->unknown_5904_, 0x22);
+    char* var9 = FindStringInList_02072a68(&arg0->resultStringList_5904_, 0x22);
     int var10 = IsInParty_02086ef0((Party_02048150*)GetParty_02010828(var5), var6->unknown_18_);
     if (var6->unknown_0_ == 0) {
         var6->unknown_18_++;
@@ -155,9 +155,9 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var6);
             return 0xb;
         }
-        Struct_ov023_021f03a0* var11 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
+        Struct_ov023_021f03a0* var11 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
         if (!var11) return arg0->step_eac_;
-        sprintf(var2, FindStringInList_02072a68(&arg0->unknown_5904_, 0), var11->unknown_1_);
+        sprintf(var2, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0), var11->vocation_1_);
         var6->unknown_4_ = var8->QueueLoadFile(var2, 0);
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 1) {
@@ -168,12 +168,12 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
         var8->GetLoadedFileByID(var6->unknown_4_, &var13, &var12);
         var8->RemoveTask(var6->unknown_4_);
         int var15 = 0;
-        Struct_ov023_021f03a0* var16 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var14);
-        if (var13 && ReadLevelEntries_02082490(&arg0->unknown_5770_[var14], var13, var12, var16->unknown_2_, var16->unknown_4_)) {
-            if (!var16->unknown_3_) var15 = 1;
+        Struct_ov023_021f03a0* var16 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var14);
+        if (var13 && ReadLevelEntries_02082490(&arg0->levelEntries_5770_[var14], var13, var12, var16->level_2_, var16->experience_4_)) {
+            if (!var16->isDead_3_) var15 = 1;
         }
-        Struct_ov023_021f0a5c_2* var17 = &arg0->unknown_5770_[var14].unknown_28_;
-        int var18 = var16->unknown_2_;
+        Struct_ov023_021f0a5c_2* var17 = &arg0->levelEntries_5770_[var14].unknown_28_;
+        int var18 = var16->level_2_;
         int var19 = var18 + var17->unknown_4_0_;
         int var20 = 0;
         if (var15) {
@@ -185,7 +185,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
                     unsigned short var23 = 0xa28 - var22->unknown_564_;
                     if (var23 < var17->unknown_4_7_) var17->unknown_4_7_ = var23;
                     var22->unknown_564_ += var17->unknown_4_7_;
-                    SetLevelStats_02083cbc(var22, &arg0->unknown_5770_[var14].unknown_14_, &arg0->unknown_5770_[var14].unknown_3c_);
+                    SetLevelStats_02083cbc(var22, &arg0->levelEntries_5770_[var14].unknown_14_, &arg0->levelEntries_5770_[var14].unknown_3c_);
                     CalculatePartyMemberStats_02083e28(var22, 0);
                     var6->unknown_6c_[var14] = LearnVocationSpellsAboveLevel_0209aa54(var6->unknown_f0_, var21, var6->unknown_1c_[var14], var18);
                 }
@@ -199,11 +199,11 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             if (var24) {
                 Struct_ov000_0215d63c_2* var25 = func_02053c6c((unsigned char*)var24);
                 if (inline_ov023_021f0a5c(var25) >= 99) {
-                    unsigned int var26 = arg0->unknown_5770_[var14].unknown_0_.unknown_0_;
-                    if (var15) var26 = arg0->unknown_5770_[var14].unknown_14_.unknown_0_;
+                    unsigned int var26 = arg0->levelEntries_5770_[var14].unknown_0_.unknown_0_;
+                    if (var15) var26 = arg0->levelEntries_5770_[var14].unknown_14_.unknown_0_;
                     if (var26 != 0 && var26 <= func_ov023_021eea98((Struct_ov023_021edf54*)var24)) {
                         if (var25) var25->unknown_138_[var25->unknown_950_] = var26;
-                        var16->unknown_4_ = var26;
+                        var16->experience_4_ = var26;
                     }
                 }
             }
@@ -211,46 +211,46 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
         if (var20) return arg0->step_eac_;
         var6->unknown_0_++;
     } else if (var6->unknown_0_ == 2) {
-        if (arg0->unknown_5588_) {
-            CloseAndRedrawTextWindows_ov023_021d8b6c(arg0->unknown_5588_);
-            func_ov023_021d8af8(arg0->unknown_5588_);
-            arg0->unknown_5588_ = 0;
+        if (arg0->pResultPanel_5588_) {
+            CloseAndRedrawTextWindows_ov023_021d8b6c(arg0->pResultPanel_5588_);
+            func_ov023_021d8af8(arg0->pResultPanel_5588_);
+            arg0->pResultPanel_5588_ = 0;
             return arg0->step_eac_;
         }
         arg0->unknown_30_.Reset();
         if (!var10) {
             var6->unknown_0_ = 4;
         } else {
-            arg0->unknown_5588_ = (Struct_ov023_021f03a0_2*)arg0->unknown_30_.Allocate(0x12c);
-            func_ov023_021d8a40(arg0->unknown_5588_);
-            func_ov023_021d8cb4(arg0->unknown_5588_, arg0->unknown_3760_);
+            arg0->pResultPanel_5588_ = (Struct_ov023_021f03a0_2*)arg0->unknown_30_.Allocate(0x12c);
+            func_ov023_021d8a40(arg0->pResultPanel_5588_);
+            func_ov023_021d8cb4(arg0->pResultPanel_5588_, arg0->unknown_3760_);
             Struct_ov023_021f0a5c* var27 = _ZZ21inline_ov023_021f4c04vE1s;
             unsigned char var28 = var27->unknown_2788_;
-            Struct_ov023_021f03a0_2* var29 = arg0->unknown_5588_;
-            var29->unknown_120_ = var27->unknown_118_;
-            var29->unknown_11e_ = var28;
-            func_ov023_021d9988((Struct_ov023_021d9988*)arg0->unknown_5588_, _ZZ21inline_ov023_021f4c04vE1s->unknown_2789_, _ZZ21inline_ov023_021f4c04vE1s->unknown_278d_);
+            Struct_ov023_021f03a0_2* var29 = arg0->pResultPanel_5588_;
+            var29->pMemberRecords_120_ = var27->unknown_118_;
+            var29->memberRecordCount_11e_ = var28;
+            SetResultPanelPartyOrder_ov023_021d9988((Struct_ov023_021d9988*)arg0->pResultPanel_5588_, _ZZ21inline_ov023_021f4c04vE1s->unknown_2789_, _ZZ21inline_ov023_021f4c04vE1s->unknown_278d_);
             var6->unknown_0_++;
         }
     } else if (var6->unknown_0_ == 3) {
-        if (arg0->unknown_5588_->unknown_11b_ == 0xff) var6->unknown_0_++;
+        if (arg0->pResultPanel_5588_->setupState_11b_ == 0xff) var6->unknown_0_++;
     } else if (var6->unknown_0_ == 4) {
         int var30 = var6->unknown_18_;
         Struct_ov023_021f0a5c_2* var31;
         Struct_ov023_021f0a5c_2* var32;
         Struct_ov023_021f0a5c_2* var33;
-        var33 = &arg0->unknown_5770_[var30].unknown_0_;
-        var32 = &arg0->unknown_5770_[var30].unknown_28_;
-        if (arg0->unknown_5588_) func_ov023_021d8e4c(arg0->unknown_5588_, var30, var33, var32);
+        var33 = &arg0->levelEntries_5770_[var30].unknown_0_;
+        var32 = &arg0->levelEntries_5770_[var30].unknown_28_;
+        if (arg0->pResultPanel_5588_) func_ov023_021d8e4c(arg0->pResultPanel_5588_, var30, var33, var32);
 #if defined(jpn)
-        Struct_ov023_021f03a0* var34 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var30);
+        Struct_ov023_021f03a0* var34 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var30);
         if (var34) {
-            var31 = &arg0->unknown_5770_[(unsigned int)var30].unknown_14_;
+            var31 = &arg0->levelEntries_5770_[(unsigned int)var30].unknown_14_;
             char* var35 = (char*)(var34 + 1);
             if (var31->unknown_4_0_ - var33->unknown_4_0_ > 1) {
-                sprintf(var0, FindStringInList_02072a68(&arg0->unknown_5904_, 0x16), var35, var33->unknown_4_0_, var31->unknown_4_0_, var35);
+                sprintf(var0, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0x16), var35, var33->unknown_4_0_, var31->unknown_4_0_, var35);
             } else {
-                sprintf(var0, FindStringInList_02072a68(&arg0->unknown_5904_, 0xa), var35, var31->unknown_4_0_, var35);
+                sprintf(var0, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0xa), var35, var31->unknown_4_0_, var35);
             }
             strcat(var0, var9);
             StartMessage_0204500c(var7, var0, 1);
@@ -258,22 +258,22 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             var7->unknown_868_ = 1;
         }
 #else
-        if (func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var30)) {
-            var31 = &arg0->unknown_5770_[(unsigned int)var30].unknown_14_;
+        if (FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var30)) {
+            var31 = &arg0->levelEntries_5770_[(unsigned int)var30].unknown_14_;
             if (var31->unknown_4_0_ - var33->unknown_4_0_ > 1) {
-                sprintf(var0, FindStringInList_02072a68(&arg0->unknown_5904_, 0x16));
+                sprintf(var0, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0x16));
                 SetMessageNumber_020465c0((MessageWindow_020465c0*)var7, 0, var33->unknown_4_0_);
                 SetMessageNumber_020465c0((MessageWindow_020465c0*)var7, 1, var31->unknown_4_0_);
             } else {
-                sprintf(var0, FindStringInList_02072a68(&arg0->unknown_5904_, 0xa));
+                sprintf(var0, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0xa));
                 SetMessageNumber_020465c0((MessageWindow_020465c0*)var7, 0, var31->unknown_4_0_);
             }
             strcat(var0, var9);
             InitPartyMemberNoun_020e4bf4(var3, var30);
             var7->unknown_10_ = var3;
             StartMessage_0204500c(var7, var0, 1, 0xe3);
-            var7->unknown_19b2_ = 0;
-            var7->unknown_998_ = 1;
+            var7->hasTextSound_19b2_ = 0;
+            var7->isOpen_998_ = 1;
         }
 #endif
         if (var10) {
@@ -288,9 +288,9 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
     } else if (var6->unknown_0_ == 5) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
 #if defined(jpn)
-            Struct_ov023_021f03a0* var36 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
+            Struct_ov023_021f03a0* var36 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var6->unknown_18_);
             if (var36) {
-                sprintf(var1, FindStringInList_02072a68(&arg0->unknown_5904_, 0x26), (char*)(var36 + 1));
+                sprintf(var1, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0x26), (char*)(var36 + 1));
                 strcat(var1, var9);
                 StartMessage_0204500c(var7, var1, 1);
                 var7->unknown_17e2_ = 0;
@@ -298,14 +298,14 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             }
 #else
             int var37 = var6->unknown_18_;
-            if (func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var37)) {
-                sprintf(var1, FindStringInList_02072a68(&arg0->unknown_5904_, 0x26));
+            if (FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var37)) {
+                sprintf(var1, FindStringInList_02072a68(&arg0->resultStringList_5904_, 0x26));
                 strcat(var1, var9);
                 InitPartyMemberNoun_020e4bf4(var4, var37);
                 var7->unknown_10_ = var4;
                 StartMessage_0204500c(var7, var1, 1, 0xe3);
-                var7->unknown_19b2_ = 0;
-                var7->unknown_998_ = 1;
+                var7->hasTextSound_19b2_ = 0;
+                var7->isOpen_998_ = 1;
             }
 #endif
             var6->unknown_0_++;
@@ -313,7 +313,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
     } else if (var6->unknown_0_ == 6) {
         if (var10) {
             int var38 = var6->unknown_18_;
-            Struct_ov023_021f0a5c_2* var39 = &arg0->unknown_5770_[var38].unknown_28_;
+            Struct_ov023_021f0a5c_2* var39 = &arg0->levelEntries_5770_[var38].unknown_28_;
             unsigned short var40 = 0;
             GameObject* var41 = GetPartyMemberBaseByIndex_0200ff1c(var5, var38);
             if (var41) {
@@ -328,7 +328,7 @@ extern "C" ARM int func_ov023_021f0a5c(BattleScene_ov000_02160da0* arg0) {
             } else if (var40 && func_ov023_021f5228(var38)) {
                 var6->unknown_e5_ = 8;
                 void* var43 = func_0205ec34();
-                if (func_0206dfb0((int)var43, (unsigned char*)var43 + 0x8c, 0x119c)) var7->unknown_19ca_ = 0;
+                if (func_0206dfb0((int)var43, (unsigned char*)var43 + 0x8c, 0x119c)) var7->hasNextPageMarker_19ca_ = 0;
             }
         }
         var6->unknown_0_++;

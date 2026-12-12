@@ -14,7 +14,7 @@ struct MenuLayout_0207fdcc_2 {
     char unknown_0_[Enum_ov003_02155580_48];
     struct TextWindow_0207fdcc* pWindows_30_;
     short unknown_34_;
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct KeyRepeat_02081f20_2;
@@ -48,7 +48,7 @@ struct Struct_ov003_02155580 {
 extern "C" ARM void func_ov003_02155580(struct Struct_ov003_02155580* arg0, int arg1) {
     arg0->unknown_1e6_ = 1;
     arg0->unknown_1e8_ = arg0->unknown_1ea_ = 6;
-    arg0->unknown_18_->unknown_36_ = arg0->unknown_1ea_;
+    arg0->unknown_18_->cursorTextId_36_ = arg0->unknown_1ea_;
     OpenMenuLayoutWindow_020813ec(arg0->unknown_18_, arg0->unknown_1e6_);
     ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_80_);
     arg0->unknown_8_ = 0;

@@ -9,7 +9,7 @@
 
 struct MenuLayout_0207fdcc_2 {
     char unknown_0_[RG(0x36, 0x2a)];
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct MenuLayout_0207fdf0_2;
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov003_0217a4ac(struct Struct_ov003_0217a4ac* arg0) {
         if (arg0->unknown_1010_ < 0) {
             arg0->unknown_1010_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->unknown_ffe_);
         }
-        var0->unknown_36_ = arg0->unknown_1010_;
+        var0->cursorTextId_36_ = arg0->unknown_1010_;
         func_ov003_02177820(arg0);
         func_ov003_02177938(arg0);
         SetMenuLayoutWindowCursorMark_02081ea4(var0, arg0->unknown_ffe_, 0);
