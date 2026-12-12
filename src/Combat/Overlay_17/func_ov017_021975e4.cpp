@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
             Vector3i var18;
             Vector3fix_Subtract(&var4, &var9->unknown_8_.unknown1_0_, &var18);
 
-            if (var9->unknown_2c_.unknown5_0_.unknown_5_ & 1) {
+            if (var9->typeData_2c_.unknown5_0_.unknown_5_ & 1) {
                 if (var16 >= 0) {
                     var9 = var9->unknown_70_;
                     continue;
@@ -100,43 +100,43 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
                 continue;
             }
 
-            Struct_02018300* var20 = func_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), var9->unknown_2c_.unknown5_0_.unknown_2_);
+            Struct_02018300* var20 = func_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), var9->typeData_2c_.unknown5_0_.unknown_2_);
             if (!var20) return;
 
             var10.isOnLadder_0_ = 1;
             var10.facing_6_ = var9->unknown_20_;
-            if (var9->unknown_2c_.unknown5_0_.unknown_5_ & 1) {
-                var10.unknown_5c_ = var9;
-                var10.unknown_58_ = var20;
-                var10.unknown_c_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
-                var10.unknown_18_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
-                var10.unknown_30_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
-                var10.unknown_3c_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
+            if (var9->typeData_2c_.unknown5_0_.unknown_5_ & 1) {
+                var10.pTopFeature_5c_ = var9;
+                var10.pBottomFeature_58_ = var20;
+                var10.bottomCenter_c_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
+                var10.loweredTopCenter_18_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
+                var10.bottomExitPoint_30_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
+                var10.topExitPoint_3c_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
                 var10.unknown_8_ = var20->unknown_20_;
-                var10.unknown_a_ = var9->unknown_20_;
-                var10.unknown_3_ = 1;
-                var10.unknown_3c_.unknown1_0_.x += var11.x;
-                var10.unknown_3c_.unknown1_0_.z += var11.z;
-                var10.unknown_30_.unknown1_0_.x += -var11.x >> 2;
-                var10.unknown_30_.unknown1_0_.z += -var11.z >> 2;
-                var10.unknown_18_.unknown1_0_.y -= 0x1000;
+                var10.topExitFacing_a_ = var9->unknown_20_;
+                var10.isEnteredAtTop_3_ = 1;
+                var10.topExitPoint_3c_.unknown1_0_.x += var11.x;
+                var10.topExitPoint_3c_.unknown1_0_.z += var11.z;
+                var10.bottomExitPoint_30_.unknown1_0_.x += -var11.x >> 2;
+                var10.bottomExitPoint_30_.unknown1_0_.z += -var11.z >> 2;
+                var10.loweredTopCenter_18_.unknown1_0_.y -= 0x1000;
                 var10.unknown_8_ -= 0x3243;
                 if (var10.unknown_8_ < 0) var10.unknown_8_ += 0x6487;
             } else {
-                var10.unknown_5c_ = var20;
-                var10.unknown_58_ = var9;
-                var10.unknown_c_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
-                var10.unknown_18_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
-                var10.unknown_30_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
-                var10.unknown_3c_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
+                var10.pTopFeature_5c_ = var20;
+                var10.pBottomFeature_58_ = var9;
+                var10.bottomCenter_c_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
+                var10.loweredTopCenter_18_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
+                var10.bottomExitPoint_30_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
+                var10.topExitPoint_3c_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
                 var10.unknown_8_ = var9->unknown_20_;
-                var10.unknown_a_ = var20->unknown_20_;
-                var10.unknown_3_ = 0;
-                var10.unknown_3c_.unknown1_0_.x += var11.x;
-                var10.unknown_3c_.unknown1_0_.z += var11.z;
-                var10.unknown_30_.unknown1_0_.x += -var11.x >> 2;
-                var10.unknown_30_.unknown1_0_.z += -var11.z >> 2;
-                var10.unknown_18_.unknown1_0_.y -= 0x1000;
+                var10.topExitFacing_a_ = var20->unknown_20_;
+                var10.isEnteredAtTop_3_ = 0;
+                var10.topExitPoint_3c_.unknown1_0_.x += var11.x;
+                var10.topExitPoint_3c_.unknown1_0_.z += var11.z;
+                var10.bottomExitPoint_30_.unknown1_0_.x += -var11.x >> 2;
+                var10.bottomExitPoint_30_.unknown1_0_.z += -var11.z >> 2;
+                var10.loweredTopCenter_18_.unknown1_0_.y -= 0x1000;
                 var10.unknown_8_ -= 0x3243;
                 if (var10.unknown_8_ < 0) var10.unknown_8_ += 0x6487;
             }

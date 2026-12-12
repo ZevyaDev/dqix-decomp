@@ -73,34 +73,34 @@ extern "C" ARM void func_ov017_02198f84(Struct_ov017_02198f84_3* arg0) {
         void* var4 = func_0205ec34();
         Struct_ov017_02198f84_2 var5;
         var5.unknown_28_ = var2->unknown_20_;
-        var5.unknown_1e_ = var2->unknown_2c_.unknown1_0_.unknown_1_;
-        var5.unknown_1c_ = var2->unknown_2c_.unknown1_0_.unknown_0_;
+        var5.unknown_1e_ = var2->typeData_2c_.unknown1_0_.unknown_1_;
+        var5.unknown_1c_ = var2->typeData_2c_.unknown1_0_.unknown_0_;
         if (RunTrigger_020649b0(var4, 0x11, &var5)) {
             RunDeferredTriggerActions_0206f81c(&var5);
         }
-        if (!(var2->unknown_2c_.unknown1_0_.unknown_2_4_ & 4)) {
+        if (!(var2->typeData_2c_.unknown1_0_.unknown_2_4_ & 4)) {
             OpenDoor_02018300(var0, var2, 1, 1, 1);
-            if ((var2->unknown_2c_.unknown1_0_.unknown_2_4_ & 8) && var2->unknown_2c_.unknown1_0_.unknown_4_ != 0) {
+            if ((var2->typeData_2c_.unknown1_0_.unknown_2_4_ & 8) && var2->typeData_2c_.unknown1_0_.unknown_4_ != 0) {
                 func_ov017_021ab250(arg0->unknown_3b10_);
                 Struct_ov017_02198f84* var6 = GetZoneEntry_0200fd0c(GameState::GetInstance());
                 if (var6->unknown_2_ != 0) {
-                    var2->unknown_2c_.unknown1_0_.unknown_4_ = var6->unknown_0_;
-                    var2->unknown_2c_.unknown1_0_.unknown_c_[0] = var6->unknown_10_;
-                    var2->unknown_2c_.unknown1_0_.unknown_3c_ = var6->unknown_1c_;
-                    var2->unknown_2c_.unknown1_0_.unknown_3e_ = var6->unknown_b_;
-                    var2->unknown_2c_.unknown1_0_.unknown_c_[1] = var6->unknown_3c_;
-                    var2->unknown_2c_.unknown1_0_.unknown_c_[2] = var6->unknown_48_;
-                    var2->unknown_2c_.unknown1_0_.unknown_c_[3] = var6->unknown_54_;
+                    var2->typeData_2c_.unknown1_0_.unknown_4_ = var6->unknown_0_;
+                    var2->typeData_2c_.unknown1_0_.unknown_c_[0] = var6->unknown_10_;
+                    var2->typeData_2c_.unknown1_0_.unknown_3c_ = var6->unknown_1c_;
+                    var2->typeData_2c_.unknown1_0_.unknown_3e_ = var6->unknown_b_;
+                    var2->typeData_2c_.unknown1_0_.unknown_c_[1] = var6->unknown_3c_;
+                    var2->typeData_2c_.unknown1_0_.unknown_c_[2] = var6->unknown_48_;
+                    var2->typeData_2c_.unknown1_0_.unknown_c_[3] = var6->unknown_54_;
                     var6->unknown_2_ = 0;
                 }
                 func_ov017_021ab698((char*)arg0->unknown_3b10_, (int)var2);
                 AppendToQueue_020469b4(arg0->unknown_36fc_, (struct QueueNode_0201bdac*)arg0->unknown_3b10_);
-            } else if (!(var2->unknown_2c_.unknown1_0_.unknown_2_4_ & 8)) {
+            } else if (!(var2->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
                 var3 = 1;
             }
         } else {
             arg0->unknown_42ec_ = 0;
-            var2->unknown_2c_.unknown1_0_.unknown_2_4_ &= ~4;
+            var2->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~4;
         }
         if (var3) {
             arg0->unknown_42ec_ = 0;

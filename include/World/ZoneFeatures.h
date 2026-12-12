@@ -174,7 +174,7 @@ public:
                     } unknown2_4_;
                 };
             } unknown7_0_;
-        } unknown_2c_;
+        } typeData_2c_;
         Struct_02018300* unknown_70_;
 
         void func_0201d424();

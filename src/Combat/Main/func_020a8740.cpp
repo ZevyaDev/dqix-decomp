@@ -14,7 +14,7 @@ extern "C" ARM void func_020a8740(void) {
         var1++;
         if (!var2) return;
         if (var2->unknown_4_ != 0xc) continue;
-        unsigned char* var3 = (unsigned char*)&var2->unknown_2c_.unknown7_0_;
+        unsigned char* var3 = (unsigned char*)&var2->typeData_2c_.unknown7_0_;
         unsigned short var4 = var0->unknown_4_;
         if (!var3) return;
         if (var4 == 0x1130 && var3[0] == 1) {

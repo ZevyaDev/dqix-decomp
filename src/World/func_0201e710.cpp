@@ -13,7 +13,7 @@ ARM Struct_020134e0::Struct_02018300 *Struct_020134e0::func_0201e710(const Struc
         var0.unknown_22_                    = arg0.unknown_22_;
         var0.unknown_24_                    = arg0.unknown_24_;
         var0.unknown_28_                    = arg0.unknown_28_;
-        var0.unknown_2c_                    = arg0.unknown_2c_;
+        var0.typeData_2c_                    = arg0.typeData_2c_;
         var0.unknown_70_                     = arg0.unknown_70_;
 
         int var1 = pFeatures_24_[featureCount_28_].unknown_4_;

@@ -62,7 +62,7 @@ extern "C" {
     void func_020d9e44(void*, void*);
     void func_020d9b34(void*, void*);
     void func_020e3c94(void*, void*);
-    void func_ov017_021be468(void*, void*);
+    void UpdateGuestGrottoExitTask_ov017_021be468(void*, void*);
 }
 
 struct Struct_ov017_021a3544;
@@ -288,7 +288,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_020e3c94(task, queue);
         break;
     case 78:
-        func_ov017_021be468(task, queue);
+        UpdateGuestGrottoExitTask_ov017_021be468(task, queue);
         break;
     default:
         break;

@@ -24,8 +24,8 @@ extern "C" ARM int func_ov001_0215fd4c(char* arg0, int arg1) {
     Zone3D* var5 = (Zone3D*)GetZone3D_02012fe4();
     Struct_020134e0::Struct_02018300* var6 = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&var5->substruct_6c_, 2);
     while (var6 != NULL) {
-        if (!(var6->unknown_2c_.unknown1_0_.unknown_2_4_ & 1) && var6->unknown_2c_.unknown1_0_.unknown_0_ == var0 && var6->unknown_2c_.unknown1_0_.unknown_1_ == var2) {
-            var6->unknown_2c_.unknown1_0_.unknown_2_4_ = var6->unknown_2c_.unknown1_0_.unknown_2_4_ | 0x380;
+        if (!(var6->typeData_2c_.unknown1_0_.unknown_2_4_ & 1) && var6->typeData_2c_.unknown1_0_.unknown_0_ == var0 && var6->typeData_2c_.unknown1_0_.unknown_1_ == var2) {
+            var6->typeData_2c_.unknown1_0_.unknown_2_4_ = var6->typeData_2c_.unknown1_0_.unknown_2_4_ | 0x380;
             OpenDoor_02018300(var5, var6, var3, var4, 0);
             BMDJEntry_02016874_2* var7 = FindDoorEntry_02018b34(var5, var6);
             var7->flags_2_ |= 0x40;
