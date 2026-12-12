@@ -111,7 +111,7 @@ struct BattleScene_ov000_02160da0 {
     char unknown_5728_[0x1a6];
     unsigned short aliveTurnCount_58ce_;
     char unknown_58d0_[0x34];
-    char unknown_5904_[0xc];
+    char resultStringList_5904_[0xc];
     char unknown_5910_[0x40];
     unsigned char fleeResult_5950_;
     char unknown_5951_[0x3];
@@ -245,15 +245,15 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
         if (inline_ov023_021f4c04().unknown_4_ < 1000) return;
         if (var6->GetNumQueuedTasks() > 0) return;
         ((SafeAllocator*)arg0->unknown_30_)->Reset();
-        ResetStringList_020727d8((StringList_020727d8*)arg0->unknown_5904_);
+        ResetStringList_020727d8((StringList_020727d8*)arg0->resultStringList_5904_);
 #if defined(jpn)
-        func_02073864(arg0->unknown_5904_, arg0->unknown_30_, data_ov023_021fd49e, 0, 0, 0);
+        func_02073864(arg0->resultStringList_5904_, arg0->unknown_30_, data_ov023_021fd49e, 0, 0, 0);
 #else
         BackgroundLoader::AddLockGlobal();
         var1 = 0;
         void* var13 = ExtractFileFromGP2((const char*)(data_ov023_021fe1d8), (const char*)(data_ov023_021fe1ee), (unsigned int*)(&var1));
         if (var13 != NULL) {
-            LoadStringList_020728ac(arg0->unknown_5904_, arg0->unknown_30_, var13, var1, 0, 0, 0);
+            LoadStringList_020728ac(arg0->resultStringList_5904_, arg0->unknown_30_, var13, var1, 0, 0, 0);
         }
         BackgroundLoader::RemoveLockGlobal();
 #endif
@@ -287,11 +287,11 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
         ResetBattleCamera_ov000_0216d370(arg0->unknown_c18_, 0, 0, 1);
 #if defined(jpn)
         int var21 = *(int*)((char*)var3->GetProtagonist() + 0x134);
-        sprintf(var0, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x14), var21);
+        sprintf(var0, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)arg0->resultStringList_5904_, 0x14), var21);
         StartMessage_0204500c(var4, var0, 1);
 #else
         var3->GetProtagonist();
-        sprintf(var0, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x14));
+        sprintf(var0, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)arg0->resultStringList_5904_, 0x14));
         StartMessage_0204500c(var4, var0, 1, 0xe3);
 #endif
         var4->unknown_998_ = 1;
