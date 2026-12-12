@@ -17,7 +17,7 @@ extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int in
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" void SetMessageString_02046574(Struct_02046574_2 *window, int index, char *text);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
-extern "C" void *func_ov003_02160bf8(void *arg0, int arg1);
+extern "C" void *FindPattyMemberById_ov003_02160bf8(void *unused, int id);
 extern "C" void func_02042764(void *arg0, void *arg1, int arg2);
 extern "C" void SetNoun_020e4b34(void *, const char *, void *, unsigned int, unsigned char, unsigned char, unsigned char,
                               unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov003_02160f4c(unsigned char *arg0) {
                 *(unsigned int *) (arg0 + 0x28c) |= 0x10;
             }
         } else if ((*(unsigned int *) (arg0 + 0x28c) & 0x28) || *(short *) (arg0 + 0x200 + 0xac) == 0xe) {
-            unsigned char *var3 = (unsigned char *) func_ov003_02160bf8(arg0, *(short *) (arg0 + 0x200 + 0xa8));
+            unsigned char *var3 = (unsigned char *) FindPattyMemberById_ov003_02160bf8(arg0, *(short *) (arg0 + 0x200 + 0xa8));
             if (var3 != 0) {
                 SetMessageString_02046574((Struct_02046574_2 *) var0, 0, (char *) (var3 + 0x140));
             }
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov003_02160f4c(unsigned char *arg0) {
                 *(unsigned int *) (arg0 + 0x464) |= 0x10;
             }
         } else if ((*(unsigned int *) (arg0 + 0x464) & 0x28) || *(short *) (arg0 + 0x400 + 0x84) == 0xe) {
-            unsigned char *var13 = (unsigned char *) func_ov003_02160bf8(arg0, *(short *) (arg0 + 0x400 + 0x80));
+            unsigned char *var13 = (unsigned char *) FindPattyMemberById_ov003_02160bf8(arg0, *(short *) (arg0 + 0x400 + 0x80));
             if (var13 != 0) {
                 func_02042764(var13 + 0x140, var8, 1);
                 SetNoun_020e4b34(var9, var8, 0, 0, 0, 0, 0, ((Struct_ov003_02160f4c *) (var13 + 0x174))->unknown_0_0_, 0, 1, 0, 1);

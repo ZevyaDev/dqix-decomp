@@ -90,7 +90,7 @@ extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_02161480(Struct_ov003_02154af4_3 *);
-extern "C" int func_ov003_021669f0(Struct_ov003_02154af4_3 *);
+extern "C" int UpdateCallUpPattyMember_ov003_021669f0(Struct_ov003_02154af4_3 *);
 
 // USA: func_ov003_0216253c
 extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
@@ -251,12 +251,12 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
         func_ov003_02161480(arg0);
         arg0->unknown_4a4_ = 11;
     } else if (var2 == 10) {
-        if (func_ov003_021669f0(arg0) != 0) {
+        if (UpdateCallUpPattyMember_ov003_021669f0(arg0) != 0) {
             arg0->unknown_4a3_  = 7;
             arg0->unknown_4a4_ = 0;
         }
     } else if (var2 == 11) {
-        if (func_ov003_021669f0(arg0) != 0) {
+        if (UpdateCallUpPattyMember_ov003_021669f0(arg0) != 0) {
             arg0->unknown_4a3_  = 1;
             arg0->unknown_484_  = 2;
             arg0->unknown_4a4_ = 0;
