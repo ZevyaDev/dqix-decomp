@@ -17,7 +17,7 @@ extern int data_02108e00;
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, int length, int isAsync);
 extern "C" void WriteSaveMemory_02075acc(int offset, void* source, int length, int isAsync);
-extern "C" int func_020a9eb8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int WriteSaveData_020a9eb8(void* progress, int scratchBuffer, int saveOptions, int isQuickSave);
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -77,7 +77,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
         }
         func_02075cb8();
         data_02108e00 = progress->saveBuffer_4_;
-        if (func_020a9eb8(progress, scratchBuffer, saveOptions, isQuickSave) == 0) {
+        if (WriteSaveData_020a9eb8(progress, scratchBuffer, saveOptions, isQuickSave) == 0) {
 #if !defined(jpn)
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x2000000);
             ClearFlags00(GetGameResources(), 0x10);
