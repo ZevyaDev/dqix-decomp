@@ -177,7 +177,7 @@ extern "C" ARM unsigned short func_ov001_02155dd0(Struct_ov001_02155dd0* arg0) {
     void* var21 = func_0205ec34();
     BMDJStruct_02013454* var22 = GetBMDJStructByIndex_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
     BMDJEntry_02016874_2* var23;
-    int var24 = var22->unknown_4_.entryCount_10_;
+    int var24 = var22->recordTable_4_.entryCount_10_;
     if (var22 != 0) {
         for (int var25 = 0; var25 < var24; var25++) {
             var23 = &var22->pEntries_44_[var25];

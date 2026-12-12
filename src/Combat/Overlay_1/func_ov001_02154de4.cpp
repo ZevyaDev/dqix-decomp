@@ -11,7 +11,7 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameSt
 extern "C" void func_ov017_021d035c(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 extern "C" int func_ov001_02154c64(void* arg0);
 extern "C" void SetupEventActors_ov001_021539d8(void* eventTask);
-extern "C" int func_ov001_02153948(unsigned short arg0);
+extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 
 struct Struct_ov001_02154de4 {
 	unsigned char unknown_0_[0x4a];
@@ -35,6 +35,6 @@ extern "C" ARM int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0) {
 		return 0x11;
 	}
 	SetupEventActors_ov001_021539d8(arg0);
-	func_ov001_02153948(arg0->unknown_4a_);
+	StartEventScriptEntry_ov001_02153948(arg0->unknown_4a_);
 	return 4;
 }
