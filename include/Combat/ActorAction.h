@@ -5,7 +5,7 @@
 class GameObject;
 
 struct Struct_02038598 {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char isOnLadder_0_0_ : 1;
     unsigned char unknown_0_1_ : 7;
 };
 
@@ -13,24 +13,24 @@ struct LadderAction_02037d10 {
     unsigned char isOnLadder_0_;
     unsigned char phase_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char isEnteredAtTop_3_;
     unsigned short ticksSinceSend_4_;
     short facing_6_;
     short unknown_8_;
-    short unknown_a_;
-    Struct_02014900 unknown_c_;
-    Struct_02014900 unknown_18_;
+    short topExitFacing_a_;
+    Struct_02014900 bottomCenter_c_;
+    Struct_02014900 loweredTopCenter_18_;
     Struct_02014900 fromPosition_24_;
-    Struct_02014900 unknown_30_;
-    Struct_02014900 unknown_3c_;
+    Struct_02014900 bottomExitPoint_30_;
+    Struct_02014900 topExitPoint_3c_;
     int pausedAnimationTime_48_;
     int shadowY_4c_;
     short shadowAlpha_50_;
     unsigned char isPartyOrderRebuildPending_52_;
     unsigned char isClimbEnabled_53_;
     unsigned char lastClimbDirection_54_;
-    Struct_020134e0::Struct_02018300* unknown_58_;
-    Struct_020134e0::Struct_02018300* unknown_5c_;
+    Struct_020134e0::Struct_02018300* pBottomFeature_58_;
+    Struct_020134e0::Struct_02018300* pTopFeature_5c_;
     Struct_020134e0::Struct_02018300* pZoneChangeFeature_60_;
 };
 
