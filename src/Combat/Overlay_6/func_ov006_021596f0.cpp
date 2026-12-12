@@ -6,7 +6,7 @@
 #endif
 #include <globaldefs.h>
 
-extern "C" void* func_ov006_02157368(void* arg0, int arg1);
+extern "C" void* FindLayoutGroup_ov006_02157368(void* layout, int id);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(void* menu);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 struct MenuLayout_02080fa8;
@@ -28,23 +28,23 @@ struct Struct_ov006_021596f0 {
 // USA: func_ov006_021596f0
 extern "C" ARM void func_ov006_021596f0(struct Struct_ov006_021596f0* arg0) {
 	void* var0;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x50);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x50);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] |= 1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x4f);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x4f);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0xe);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0xe);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0xf);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0xf);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x15);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x15);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x1f);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x1f);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x20);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x20);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x21);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x21);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
-	var0 = func_ov006_02157368(&arg0->unknown_100_, 0x22);
+	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x22);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
 	DrawIngredientListPage_ov006_0215f4dc(arg0);
 	arg0->unknown_394_ |= 8;
