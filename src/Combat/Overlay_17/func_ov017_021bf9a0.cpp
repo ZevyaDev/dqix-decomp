@@ -37,7 +37,7 @@ struct Struct_ov017_021bf9a0_3 { char unknown_0_[0x2794]; char unknown_2754_[4];
 struct Struct_ov017_021bf9a0_3 { char unknown_0_[0x2754]; char unknown_2754_[4]; };
 #endif
 struct Struct_ov017_021a7e14_4 {
-    SafeAllocator unknown_0_; char unknown_14_[0x18]; ItemTable_0201099c_10* unknown_2c_;
+    SafeAllocator unknown_0_; char itemTable_14_[0x18]; ItemTable_0201099c_10* pItemTable_2c_;
     int unknown_30_; int unknown_34_;
 };
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
@@ -108,10 +108,10 @@ extern "C" ARM int func_ov017_021bf9a0(Struct_ov017_021bf9a0_2* arg0) {
             char var13[128] = {};
             Struct_ov017_021bf9a0_3* var14 = GetZone3D_02012fe4();
             Struct_ov017_021a7e14_4 var15;
-            InitItemTable_020de824(var15.unknown_14_);
+            InitItemTable_020de824(var15.itemTable_14_);
             ResetItemContext_0207cbe8((char*)&var15);
             ResetItemContext_0207cbe8((char*)&var15);
-            var15.unknown_2c_ = (ItemTable_0201099c_10*)var14->unknown_2754_;
+            var15.pItemTable_2c_ = (ItemTable_0201099c_10*)var14->unknown_2754_;
             if (func_0207d538(&var15, var10->lootType, var10->itemIDOrRank, var13, 1)) {
 #if defined(jpn)
                 func_020d7e10(GetTimedMessageQueue_020d7a50(), var13, 0, 0, 1);
