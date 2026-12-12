@@ -21,7 +21,7 @@ struct Struct_ov024_021e67c8_2 {
 
 extern "C" signed char func_ov000_02159e60(void* arg0, int arg1);
 struct Struct_ov024_021e67c8* GetCombatantByID(int, int);
-extern "C" float func_02074938(int arg0);
+extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
 extern "C" int func_ov024_021e67b0(GameObject*);
 struct Party_02048150;
@@ -45,10 +45,10 @@ extern "C" ARM int func_ov024_021e67c8(struct Struct_ov024_021e67c8_2* arg0, int
     }
     if (var3) {
         if (var3->unknown_138_->unknown_21_ <= 3) {
-            var2 = var2 * func_02074938((signed char)var3->unknown_138_->unknown_21_);
+            var2 = var2 * GetStanceDamageMultiplier_02074938((signed char)var3->unknown_138_->unknown_21_);
         }
         if (func_ov024_021e67b0((GameObject*)var3)) {
-            var2 = var2 * func_02074938(1);
+            var2 = var2 * GetStanceDamageMultiplier_02074938(1);
         }
         if (IsInParty_02086ef0((Party_02048150*)(GetParty_02010828(GameState::GetInstance())), arg2) &&
             var3 && var3->unknown_138_->unknown_21_ == 1) {

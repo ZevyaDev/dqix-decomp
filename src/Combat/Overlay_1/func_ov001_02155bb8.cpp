@@ -3,7 +3,7 @@
 
 extern "C" int SetupEventActors_ov001_021539d8(void* eventTask);
 extern "C" void func_ov001_02154c64(void* arg0);
-extern "C" int func_ov001_02153948(unsigned short arg0);
+extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 
 struct Struct_ov001_02155bb8 {
     char unknown_0_[0x2c];
@@ -74,6 +74,6 @@ extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
         func_ov001_02154c64(arg0);
         return arg0->unknown_a_;
     }
-    func_ov001_02153948(arg0->unknown_4a_);
+    StartEventScriptEntry_ov001_02153948(arg0->unknown_4a_);
     return 4;
 }
