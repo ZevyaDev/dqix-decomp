@@ -12,12 +12,12 @@
 #endif
 struct Struct_02018300_3; struct Queue_02038598_5; struct TextureVRAMArea_0203d028; struct GameState_02010834; struct Queue_0201bdac_2; struct QueueNode_0201bdac;
 struct Struct_ov017_021be468_5 {
-    unsigned char unknown_0_,unknown_1_; char unknown_2_[6]; int unknown_8_,unknown_c_; Vector3i unknown_10_; int unknown_1c_,unknown_20_;
-    SafeAllocator unknown_24_; unsigned char unknown_38_,unknown_39_; unsigned short unknown_3a_; unsigned char unknown_3c_; unsigned char unknown_3d_0_:1,unknown_3d_1_:7; unsigned char unknown_3e_,unknown_3f_; unsigned short unknown_40_;
-    short unknown_42_,unknown_44_,unknown_46_; unsigned char unknown_48_; unsigned char unknown_49_0_:4,unknown_49_4_:4;
+    unsigned char unknown_0_,isFinished_1_; char unknown_2_[6]; int step_8_,updateCount_c_; Vector3i arrivalPosition_10_; int entranceZoneId_1c_,loadTaskId_20_;
+    SafeAllocator allocator_24_; unsigned char memberObjectMask_38_,hasPendingGrotto_39_; unsigned short pendingEntranceZoneId_3a_; unsigned char pendingDiscoveryStateAndMapTypeAndUnknown_3c_; unsigned char isFollowingMapPending_3d_0_:1,unknown_3d_1_:7; unsigned char pendingQualityOrLegacyBossID_3e_,pendingLegacyBossLevel_3f_; unsigned short pendingSeedOrMinTurns_40_;
+    short pendingEntranceX_42_,pendingEntranceY_44_,pendingEntranceZ_46_; unsigned char unknown_48_; unsigned char pendingStartingMonsterRank_49_0_:4,pendingEnviron_49_4_:4;
 };
 struct TextureVRAMArea_0203d028 { unsigned int unknown_0_[10],savedImageState_28_[10],unknown_50_,unknown_54_,basePaletteState_58_[2],savedPaletteState_60_[2]; };
-struct Struct_ov017_021be468_6 { char unknown_0_[0x568]; TextureVRAMArea_0203d028 unknown_568_; };
+struct Struct_ov017_021be468_6 { char unknown_0_[0x568]; TextureVRAMArea_0203d028 textureVRAMArea_568_; };
 struct Struct_ov017_021be468_7 {
 #if defined(jpn)
     char unknown1_0_[0x148];
@@ -26,22 +26,22 @@ struct Struct_ov017_021be468_7 {
 #endif
     Struct_ov017_021be468_6* unknown_154_;
 };
-struct Struct_ov017_021be468 { unsigned char unknown_0_0_:1,unknown_0_1_:1,unknown_0_2_:1,unknown_0_3_:1,unknown_0_4_:1,unknown_0_5_:1,unknown_0_6_:1,unknown_0_7_:1; };
+struct Struct_ov017_021be468 { unsigned char isFixedView_0_0_:1,isViewRelative_0_1_:1,isClipped_0_2_:1,unknown_0_3_:1,unknown_0_4_:1,unknown_0_5_:1,unknown_0_6_:1,unknown_0_7_:1; };
 struct Struct_ov017_021be468_2 {
-    unsigned char unknown_0_; char unknown_1_[15]; unsigned char unknown_10_; Struct_ov017_021be468 unknown_11_; unsigned short unknown_12_;
-    short unknown_14_,unknown_16_,unknown_18_,unknown_1a_,unknown_1c_; char unknown_1e_[2]; int unknown_20_,unknown_24_,unknown_28_; Vector3i unknown_2c_,unknown_38_,unknown_44_;
+    unsigned char animName_0_; char unknown_1_[15]; unsigned char animationFlags_10_; Struct_ov017_021be468 flags_11_; unsigned short startDelay_12_;
+    short parentObjectIndex_14_,parentBoneIndex_16_,lifetime_18_,soundEffectIndex_1a_,soundEffectTime_1c_; char unknown_1e_[2]; int velocityX_20_,velocityY_24_,velocityZ_28_; Vector3i position_2c_,rotation_38_,scale_44_;
 };
-struct Struct_ov017_021be468_3 { unsigned short unknown_0_; char unknown_2_[2]; unsigned char unknown_4_; char unknown_5_[2]; unsigned char unknown_7_,unknown_8_,unknown_9_,unknown_a_; signed char unknown_b_; unsigned char unknown_c_; char unknown_d_[3]; Vector3i unknown_10_; unsigned short unknown_1c_; short unknown_1e_; int unknown_20_,unknown_24_,unknown_28_,unknown_2c_; char unknown_30_[0x6c-0x30]; short unknown_6c_; char unknown_6e_[2]; };
+struct Struct_ov017_021be468_3 { unsigned short zoneId_0_; char unknown_2_[2]; unsigned char unknown_4_; char unknown_5_[2]; unsigned char unknown_7_,unknown_8_,unknown_9_,unknown_a_; signed char unknown_b_; unsigned char hasEntrySound_c_; char unknown_d_[3]; Vector3i position_10_; unsigned short rotationY_1c_; short lastScriptedBattleId_1e_; int eventId_20_,arrivalEventId_24_,scriptedBattleId_28_,battleZoneId_2c_; char unknown_30_[0x6c-0x30]; short unknown_6c_; char unknown_6e_[2]; };
 struct Struct_ov017_021be468_4 {
-    unsigned char unknown_0_,unknown_1_; char unknown_2_[3]; unsigned char unknown_5_,unknown_6_,unknown_7_,unknown_8_;
-    char unknown_9_[3]; int unknown_c_; Vector3i unknown_10_;
+    unsigned char isFollowingMap_0_,unknown_1_; char unknown_2_[3]; unsigned char activeEnviron_5_,activeStartingMonsterRank_6_,unknown_7_,unknown_8_;
+    char unknown_9_[3]; int entranceZoneId_c_; Vector3i entrancePosition_10_;
 #if defined(jpn)
     char unknown_1c_[0x4c-0x1c];
 #else
     char unknown1_1c_[0x6c-0x1c];
 #endif
-    unsigned char unknown_6c_; char unknown_6d_[0x83-0x6d];
-    unsigned char unknown_83_,unknown_84_,unknown_85_; unsigned short unknown_86_;
+    unsigned char discoveryStateAndMapTypeAndUnknown_6c_; char unknown_6d_[0x83-0x6d];
+    unsigned char qualityOrLegacyBossID_83_,legacyBossLevel_84_,unknown_85_; unsigned short seedOrMinTurns_86_;
 };
 #if defined(jpn)
 #define data_ov017_021d7e80 data_ov017_021d8693
@@ -61,83 +61,83 @@ extern "C" Struct_ov017_021be468_3* GetZoneEntry_0200fd0c(GameState*); extern "C
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*,int); extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*,QueueNode_0201bdac*);
 extern "C" void EnablePlayerControl_020397c0(void*); extern "C" void func_ov017_021beb48(Struct_ov017_021be468_5*); extern "C" void UnloadExtraSoundSet_0205ebec(void*);
 
-// USA: func_ov017_021be468
-extern "C" ARM void func_ov017_021be468(Struct_ov017_021be468_5* arg0,Queue_02038598_5* arg1) {
-    GameState* var0=GameState::GetInstance(); func_0202ae18();
-    GameResources* var1=GetGameResources();
-    GameObject* var2=var0->GetUnknownGameObject();
-    void* var3=GetEffectManager_02057924(); BackgroundLoader* var4=BackgroundLoader::GetInstance(); unsigned char* var5=GetZone3D_02012fe4();
-    if(arg0->unknown_8_==0) {
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var2,1); func_0201bf98(var5,1,0);
-        if(IsTypeInQueue_02046b60(arg1,3)) func_02046b8c(arg1,3);
+// USA: UpdateGuestGrottoExitTask_ov017_021be468
+extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be468_5* task,Queue_02038598_5* queue) {
+    GameState* gameState=GameState::GetInstance(); func_0202ae18();
+    GameResources* gameResources=GetGameResources();
+    GameObject* currentLeader=gameState->GetUnknownGameObject();
+    void* effectManager=GetEffectManager_02057924(); BackgroundLoader* loader=BackgroundLoader::GetInstance(); unsigned char* zone=GetZone3D_02012fe4();
+    if(task->step_8_==0) {
+        DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader,1); func_0201bf98(zone,1,0);
+        if(IsTypeInQueue_02046b60(queue,3)) func_02046b8c(queue,3);
         else {
-            if(IsTypeInQueue_02046b60(arg1,0x34)) RemoveFromQueue_02046a8c(arg1,var1->unknown_ptr_array_3afc[28]);
-            if(IsTypeInQueue_02046b60(arg1,0x2e)) { RemoveFromQueue_02046a8c(arg1,var1->unknown_ptr_array_3afc[21]); func_ov017_021d2738((unsigned char)var2->obj3D_.unknown_4_,0); }
-            if(IsQueueEmpty_02046b08((void**)var1->unknown_ptr_array_36fc[1])) {
-                SetFlags00(var1, 0x10); CancelFontLoad_02094ab0(GetFontLoader_02094a00()); ReleaseFileTablesForSpace_020a0cc4(0x2800);
-                arg0->unknown_20_=var4->QueueLoadFile(data_ov017_021d7e80,0); arg0->unknown_8_++;
+            if(IsTypeInQueue_02046b60(queue,0x34)) RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[28]);
+            if(IsTypeInQueue_02046b60(queue,0x2e)) { RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[21]); func_ov017_021d2738((unsigned char)currentLeader->obj3D_.unknown_4_,0); }
+            if(IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[1])) {
+                SetFlags00(gameResources, 0x10); CancelFontLoad_02094ab0(GetFontLoader_02094a00()); ReleaseFileTablesForSpace_020a0cc4(0x2800);
+                task->loadTaskId_20_=loader->QueueLoadFile(data_ov017_021d7e80,0); task->step_8_++;
             }
         }
-    } else if(arg0->unknown_8_==1) {
-        if(var4->GetTaskStatus(arg0->unknown_20_)!=0) {
-            if(var4->GetDetailedTaskStatus(arg0->unknown_20_)!=2) { var4->RemoveTask(arg0->unknown_20_); arg0->unknown_1_=1; }
+    } else if(task->step_8_==1) {
+        if(loader->GetTaskStatus(task->loadTaskId_20_)!=0) {
+            if(loader->GetDetailedTaskStatus(task->loadTaskId_20_)!=2) { loader->RemoveTask(task->loadTaskId_20_); task->isFinished_1_=1; }
             {
-                unsigned int var6; void* var7; var4->GetLoadedFileByID(arg0->unknown_20_,&var7,&var6);
-                arg0->unknown_24_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20,0x2800),0x2800); arg0->unknown_24_.Reset();
-                TextureVRAMArea_0203d028* var8=&((Struct_ov017_021be468_7*)var0->GetUnknownGameObject())->unknown_154_->unknown_568_;
-                ((TextureArena*)(var8))->Reset();
-                void* var9=arg0->unknown_24_.Allocate(var6); memcpy(var9,var7,var6);
-                AddEffectResource_02057e6c(var3,5,&arg0->unknown_24_,var9,var6,var8); var4->RemoveTask(arg0->unknown_20_); arg0->unknown_8_++;
+                unsigned int fileSize; void* loadedFileData; loader->GetLoadedFileByID(task->loadTaskId_20_,&loadedFileData,&fileSize);
+                task->allocator_24_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20,0x2800),0x2800); task->allocator_24_.Reset();
+                TextureVRAMArea_0203d028* textureVRAMArea=&((Struct_ov017_021be468_7*)gameState->GetUnknownGameObject())->unknown_154_->textureVRAMArea_568_;
+                ((TextureArena*)(textureVRAMArea))->Reset();
+                void* fileData=task->allocator_24_.Allocate(fileSize); memcpy(fileData,loadedFileData,fileSize);
+                AddEffectResource_02057e6c(effectManager,5,&task->allocator_24_,fileData,fileSize,textureVRAMArea); loader->RemoveTask(task->loadTaskId_20_); task->step_8_++;
             }
         }
-    } else if(arg0->unknown_8_==2) {
-        if(!IsMainBrightnessTransitionActive(var1)) {
-            int var10[5],var11=0; GetOwnPartyMemberObjectIndices_02010834((GameState_02010834*)var0,var2->obj3D_.unknown_4_,var10,&var11);
-            for(int var12=0;var12<var11;var12++) arg0->unknown_38_|=1<<var10[var12];
-            Struct_ov017_021be468_2 var13[5];
-            for(int var14=0;var14<var11;var14++) {
-                GameObject* var15=var0->GetGameObjectByIndex(var10[var14]); if(var15==NULL) continue;
-                var13[var14].unknown_0_=0; var13[var14].unknown_10_=1; var13[var14].unknown_12_=0;
-                var13[var14].unknown_14_=-1; var13[var14].unknown_16_=-1; var13[var14].unknown_18_=-1; var13[var14].unknown_1a_=-1; var13[var14].unknown_1c_=-0x1000;
-                var13[var14].unknown_20_=0; var13[var14].unknown_24_=0; var13[var14].unknown_28_=0;
-                var13[var14].unknown_2c_.x=0; var13[var14].unknown_2c_.y=0; var13[var14].unknown_2c_.z=0;
-                var13[var14].unknown_38_.x=0; var13[var14].unknown_38_.y=0; var13[var14].unknown_38_.z=0;
-                var13[var14].unknown_44_.x=0x1000; var13[var14].unknown_44_.y=0x1000; var13[var14].unknown_44_.z=0x1000;
-                Struct_ov017_021be468_2* var16=&var13[var14]; var16->unknown_11_.unknown_0_0_=0; var16->unknown_11_.unknown_0_1_=0; var16->unknown_11_.unknown_0_2_=1; var16->unknown_11_.unknown_0_3_=0; var16->unknown_11_.unknown_0_4_=0; var16->unknown_11_.unknown_0_5_=0; var16->unknown_11_.unknown_0_6_=0; var16->unknown_11_.unknown_0_7_=0;
-                var16->unknown_2c_=var15->obj3D_.position_; var16->unknown_44_=var15->obj3D_.GetScale();
-                PlayEffect_02057fb4(var3,5,var16);
+    } else if(task->step_8_==2) {
+        if(!IsMainBrightnessTransitionActive(gameResources)) {
+            int memberObjectIndices[5],memberCount=0; GetOwnPartyMemberObjectIndices_02010834((GameState_02010834*)gameState,currentLeader->obj3D_.unknown_4_,memberObjectIndices,&memberCount);
+            for(int i=0;i<memberCount;i++) task->memberObjectMask_38_|=1<<memberObjectIndices[i];
+            Struct_ov017_021be468_2 effectParams[5];
+            for(int i=0;i<memberCount;i++) {
+                GameObject* partyMember=gameState->GetGameObjectByIndex(memberObjectIndices[i]); if(partyMember==NULL) continue;
+                effectParams[i].animName_0_=0; effectParams[i].animationFlags_10_=1; effectParams[i].startDelay_12_=0;
+                effectParams[i].parentObjectIndex_14_=-1; effectParams[i].parentBoneIndex_16_=-1; effectParams[i].lifetime_18_=-1; effectParams[i].soundEffectIndex_1a_=-1; effectParams[i].soundEffectTime_1c_=-0x1000;
+                effectParams[i].velocityX_20_=0; effectParams[i].velocityY_24_=0; effectParams[i].velocityZ_28_=0;
+                effectParams[i].position_2c_.x=0; effectParams[i].position_2c_.y=0; effectParams[i].position_2c_.z=0;
+                effectParams[i].rotation_38_.x=0; effectParams[i].rotation_38_.y=0; effectParams[i].rotation_38_.z=0;
+                effectParams[i].scale_44_.x=0x1000; effectParams[i].scale_44_.y=0x1000; effectParams[i].scale_44_.z=0x1000;
+                Struct_ov017_021be468_2* params=&effectParams[i]; params->flags_11_.isFixedView_0_0_=0; params->flags_11_.isViewRelative_0_1_=0; params->flags_11_.isClipped_0_2_=1; params->flags_11_.unknown_0_3_=0; params->flags_11_.unknown_0_4_=0; params->flags_11_.unknown_0_5_=0; params->flags_11_.unknown_0_6_=0; params->flags_11_.unknown_0_7_=0;
+                params->position_2c_=partyMember->obj3D_.position_; params->scale_44_=partyMember->obj3D_.GetScale();
+                PlayEffect_02057fb4(effectManager,5,params);
             }
-            arg0->unknown_8_++;
+            task->step_8_++;
         }
-    } else if(arg0->unknown_8_==3) {
-        arg0->unknown_c_++;
-        if(arg0->unknown_c_==5) { LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760,0xb1,0xb1); PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760,0,0); }
-        if(arg0->unknown_c_>25) {
-            for(int var17=0;var17<5;var17++) if(arg0->unknown_38_&(1<<var17)) { GameObject* var18=var0->GetGameObjectByIndex(var17); if(var18!=NULL) var18->obj3D_.EnableFlag(1); }
-            arg0->unknown_8_++;
+    } else if(task->step_8_==3) {
+        task->updateCount_c_++;
+        if(task->updateCount_c_==5) { LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760,0xb1,0xb1); PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760,0,0); }
+        if(task->updateCount_c_>25) {
+            for(int i=0;i<5;i++) if(task->memberObjectMask_38_&(1<<i)) { GameObject* partyMember=gameState->GetGameObjectByIndex(i); if(partyMember!=NULL) partyMember->obj3D_.EnableFlag(1); }
+            task->step_8_++;
         }
-    } else if(arg0->unknown_8_==4) {
-        arg0->unknown_c_++; if(arg0->unknown_c_>55) { SetBrightness(var1,-16,30); arg0->unknown_8_++; }
-    } else if(arg0->unknown_8_==5) {
-        arg0->unknown_c_++;
-        if(arg0->unknown_c_>85) {
-            for(int var19=0;var19<5;var19++) if(arg0->unknown_38_&(1<<var19)) { GameObject* var20=var0->GetGameObjectByIndex(var19); if(var20!=NULL) var20->obj3D_.DisableFlag(1); }
-            ClearFlags00(var1, 0x10); func_ov017_02197528();
-            Struct_ov017_021be468_3* var21=GetZoneEntry_0200fd0c(var0); VectorizedMemset(var21,0,0x70);
-            var21->unknown_4_=1; var21->unknown_8_=1; var21->unknown_9_=1; var21->unknown_b_=-1;
-            var21->unknown_20_=-1; var21->unknown_24_=-1; var21->unknown_28_=-1; var21->unknown_2c_=-1; var21->unknown_1e_=-1; var21->unknown_c_=0; var21->unknown_6c_=-1;
-            var21->unknown_0_=arg0->unknown_1c_; var21->unknown_7_=1; var21->unknown_1c_=0x3244; var21->unknown_10_=arg0->unknown_10_;
-            Queue_0201bdac_2* var22=(Queue_0201bdac_2*)var1->unknown_ptr_array_36fc[0]; unsigned char* var23=(unsigned char*)var1->unknown_ptr_array_36fc[4];
-            ResetZoneLoadTask_ov017_0219e310(var23,0); AppendToQueue_020469b4(var22,(QueueNode_0201bdac*)var23);
-            if(arg0->unknown_39_) {
-                Struct_ov017_021be468_4* var24=(Struct_ov017_021be468_4*)var0->GetGrottoStruct();
-                var24->unknown_c_=arg0->unknown_3a_; var24->unknown_6c_=arg0->unknown_3c_;
-                int var25; if(arg0->unknown_3d_0_) var25=1; else var25=0; var24->unknown_0_=var25;
-                var24->unknown_10_.x=arg0->unknown_42_<<7; var24->unknown_10_.y=arg0->unknown_44_<<7; var24->unknown_10_.z=arg0->unknown_46_<<7;
-                var24->unknown_83_=arg0->unknown_3e_; var24->unknown_84_=arg0->unknown_3f_; var24->unknown_86_=arg0->unknown_40_;
-                var24->unknown_6_=arg0->unknown_49_0_; var24->unknown_5_=arg0->unknown_49_4_; var24->unknown_8_=arg0->unknown_48_; var24->unknown_1_=0; arg0->unknown_39_=0;
+    } else if(task->step_8_==4) {
+        task->updateCount_c_++; if(task->updateCount_c_>55) { SetBrightness(gameResources,-16,30); task->step_8_++; }
+    } else if(task->step_8_==5) {
+        task->updateCount_c_++;
+        if(task->updateCount_c_>85) {
+            for(int i=0;i<5;i++) if(task->memberObjectMask_38_&(1<<i)) { GameObject* partyMember=gameState->GetGameObjectByIndex(i); if(partyMember!=NULL) partyMember->obj3D_.DisableFlag(1); }
+            ClearFlags00(gameResources, 0x10); func_ov017_02197528();
+            Struct_ov017_021be468_3* zoneEntry=GetZoneEntry_0200fd0c(gameState); VectorizedMemset(zoneEntry,0,0x70);
+            zoneEntry->unknown_4_=1; zoneEntry->unknown_8_=1; zoneEntry->unknown_9_=1; zoneEntry->unknown_b_=-1;
+            zoneEntry->eventId_20_=-1; zoneEntry->arrivalEventId_24_=-1; zoneEntry->scriptedBattleId_28_=-1; zoneEntry->battleZoneId_2c_=-1; zoneEntry->lastScriptedBattleId_1e_=-1; zoneEntry->hasEntrySound_c_=0; zoneEntry->unknown_6c_=-1;
+            zoneEntry->zoneId_0_=task->entranceZoneId_1c_; zoneEntry->unknown_7_=1; zoneEntry->rotationY_1c_=0x3244; zoneEntry->position_10_=task->arrivalPosition_10_;
+            Queue_0201bdac_2* taskQueue=(Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0]; unsigned char* zoneLoadTask=(unsigned char*)gameResources->unknown_ptr_array_36fc[4];
+            ResetZoneLoadTask_ov017_0219e310(zoneLoadTask,0); AppendToQueue_020469b4(taskQueue,(QueueNode_0201bdac*)zoneLoadTask);
+            if(task->hasPendingGrotto_39_) {
+                Struct_ov017_021be468_4* grotto=(Struct_ov017_021be468_4*)gameState->GetGrottoStruct();
+                grotto->entranceZoneId_c_=task->pendingEntranceZoneId_3a_; grotto->discoveryStateAndMapTypeAndUnknown_6c_=task->pendingDiscoveryStateAndMapTypeAndUnknown_3c_;
+                int isFollowingMap; if(task->isFollowingMapPending_3d_0_) isFollowingMap=1; else isFollowingMap=0; grotto->isFollowingMap_0_=isFollowingMap;
+                grotto->entrancePosition_10_.x=task->pendingEntranceX_42_<<7; grotto->entrancePosition_10_.y=task->pendingEntranceY_44_<<7; grotto->entrancePosition_10_.z=task->pendingEntranceZ_46_<<7;
+                grotto->qualityOrLegacyBossID_83_=task->pendingQualityOrLegacyBossID_3e_; grotto->legacyBossLevel_84_=task->pendingLegacyBossLevel_3f_; grotto->seedOrMinTurns_86_=task->pendingSeedOrMinTurns_40_;
+                grotto->activeStartingMonsterRank_6_=task->pendingStartingMonsterRank_49_0_; grotto->activeEnviron_5_=task->pendingEnviron_49_4_; grotto->unknown_8_=task->unknown_48_; grotto->unknown_1_=0; task->hasPendingGrotto_39_=0;
             }
-            arg0->unknown_1_=1; EnablePlayerControl_020397c0(var2); func_ov017_021beb48(arg0);
+            task->isFinished_1_=1; EnablePlayerControl_020397c0(currentLeader); func_ov017_021beb48(task);
             UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);
         }
     }
