@@ -120,7 +120,7 @@ struct Struct_ov017_021b7284_7 {
 
 struct Struct_02018300_3 {
     unsigned char unknown_0_[0xb2];
-    unsigned short unknown_b2_;
+    unsigned short moveSpeed_b2_;
 };
 
 struct PartyMember_02053f7c_3;
@@ -313,7 +313,7 @@ done:
         void* var34 = func_0200ffc0((Struct_0200ffc0*)var3);
         Struct_ov017_021b7284_8* var35 = (Struct_ov017_021b7284_8*)GetParty_02010828(var3);
         DisablePlayerControl_020397cc(var33, 1);
-        var33->unknown_b2_ = 0;
+        var33->moveSpeed_b2_ = 0;
         GroundAttributes_0204bd7c* var36;
         if (arg0->unknown_42_ != 0 && var34 != NULL) {
             var36 = func_02033fa0(var34);

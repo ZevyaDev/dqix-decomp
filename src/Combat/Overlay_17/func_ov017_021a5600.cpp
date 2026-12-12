@@ -15,7 +15,7 @@
 #define func_02046708 func_02047528
 #endif
 #define REG_DISPCNT (*(volatile unsigned int*)0x04000000)
-struct Struct_02018300_3 { char unknown_0_[0xb2]; short unknown_b2_; };
+struct Struct_02018300_3 { char unknown_0_[0xb2]; short moveSpeed_b2_; };
 struct GlobalFlags_02012de8;
 struct Queue_02038598_5;
 struct Struct_ov017_021a5600 {
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
     Struct_02018300_3* var2 = (Struct_02018300_3*)var0->GetUnknownGameObject();
     GlobalFlags_02012de8* var3 = func_020d6c00();
     DisablePlayerControl_020397cc(var2, 1);
-    var2->unknown_b2_ = 0;
+    var2->moveSpeed_b2_ = 0;
     SetFlags04(var1, 0xc0);
     unsigned char* var4 = GetFollowCamera_020100f8((char*)var0);
     SetCameraFlags_020a28a0(var4, 3);

@@ -4,7 +4,7 @@
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov017_021a7c94(unsigned char* arg0, int arg1, int arg2);
 struct Struct_ov017_021a85d4;
-extern "C" void func_ov017_021a85d4(struct Struct_ov017_021a85d4* arg0, int arg1);
+extern "C" void SetItemTransferReceiveTaskState_ov017_021a85d4(struct Struct_ov017_021a85d4* task, int state);
 extern "C" void func_ov017_021a5a28(void* arg0, int arg1);
 extern "C" int func_ov017_021a5a48(void* arg0);
 
@@ -65,12 +65,12 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
         break;
     case 2:
         if (var7) {
-            func_ov017_021a85d4(var10, 6);
+            SetItemTransferReceiveTaskState_ov017_021a85d4(var10, 6);
         }
         break;
     case 3:
         if (var7) {
-            func_ov017_021a85d4(var10, 5);
+            SetItemTransferReceiveTaskState_ov017_021a85d4(var10, 5);
         }
         break;
     case 4:

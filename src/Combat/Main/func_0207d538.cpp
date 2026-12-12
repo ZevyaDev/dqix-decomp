@@ -8,7 +8,7 @@ struct Struct_0207d538_2 { char* unknown_0_; char* unknown_4_; int unknown_8_; }
 struct MessageWindow_020465c0 {
     Struct_0207d538* unknown_0_;
     char unknown_4_[0x18 - 4];
-    Struct_0207d538_2* unknown_18_;
+    Struct_0207d538_2* pItemNoun_18_;
 };
 extern "C" int AddItem_0207d300(void*, int, int, int);
 extern "C" void func_0207d2c4(void*, int);
@@ -71,7 +71,7 @@ extern "C" ARM int func_0207d538(void* arg0, int arg1, int arg2, char* arg3) {
             var7.unknown_0_ = var5;
             var7.unknown_4_ = var6;
             func_020dcf7c(var0, &var7);
-            var3->unknown_18_ = &var7;
+            var3->pItemNoun_18_ = &var7;
             char* var8 = ((char*)GetGameString((eGameString)(0x54)));
             func_02046608(var3, 12, var8, arg3, 0xe3, 0, 1);
 #endif
