@@ -26,7 +26,7 @@ enum { Enum_020733d8_24 = 0x18, Enum_020733d8_96 = 0x60 };
 
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
-extern "C" int func_ov017_021a20c0(int arg0, int arg1, int arg2);
+extern "C" int FindFreeFieldMonsterObjectIndex_ov017_021a20c0(int unused, int slotIndex, int objectCount);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void* func_0202ae18(void);
 extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
@@ -49,7 +49,7 @@ extern "C" struct NodeGraphNode_020283c0* FindNodeGraphNode_020283c0(struct Node
 struct NodeGraph_02028460_2 { unsigned char unknown_0_[2]; unsigned char nodeCount_2_; unsigned char unknown_3_[1]; void* pNodes_4_; };
 extern "C" int FindNearestNodeGraphNodeIndex_02028460(struct NodeGraph_02028460_2* graph, Vector3i* position);
 
-struct Struct_020733d8 { Vector3i unknown_0_; Vector3i unknown_c_; };
+struct Struct_020733d8 { Vector3i maxCorner_0_; Vector3i minCorner_c_; };
 extern "C" int IsPointInBoundingBox_02031118(Vector3i* point, struct Struct_020733d8* box);
 extern "C" int GetDistanceToSegment_02031468(Vector3i* segmentStart, Vector3i* segmentEnd, Vector3i* point, Vector3i* nearestPoint);
 
@@ -62,159 +62,159 @@ extern "C" int func_ov017_021a2128(void* arg0, int arg1, int arg2, int arg3, Vec
 
 extern "C" int rand(void);
 
-struct Struct_020e88a8 { int unknown_0_[4]; };
+struct Struct_020e88a8 { int objectIndices_0_[4]; };
 extern struct Struct_020e88a8 data_020e88a8;
 
-struct Struct_020733d8_3 { int unknown_0_[3]; };
+struct Struct_020733d8_3 { int coordinates_0_[3]; };
 
 struct Struct_020733d8_4 {
-    unsigned short unknown_0_0_ : 2;
+    unsigned short slotIndex_0_0_ : 2;
     unsigned short unknown_0_2_ : 14;
 };
 
 struct Struct_020733d8_5 {
     unsigned char unknown_0_0_ : 6;
-    unsigned char unknown_0_6_ : 1;
+    unsigned char hasNodeIndex_0_6_ : 1;
     unsigned char unknown_0_7_ : 1;
 };
 
 struct Struct_020733d8_6 {
     unsigned int unknown_0_0_ : 21;
-    unsigned int unknown_2_5_ : 4;
+    unsigned int spawnRate_2_5_ : 4;
     unsigned int unknown_3_1_ : 7;
 };
 
 struct Struct_020733d8_7 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
+    unsigned char id_0_;
+    unsigned char areaMask_1_;
+    unsigned char linkCount_2_;
+    unsigned char flags_3_;
+    short positionX_4_;
+    short positionY_6_;
+    short positionZ_8_;
     unsigned char unknown_a_[2];
-    struct Struct_020733d8_7** unknown_c_;
+    struct Struct_020733d8_7** pLinks_c_;
 };
 
 static inline int inline_020733d8(unsigned char* arg0) {
     return ((struct NodeGraph_0201a300_11*)(arg0 + Enum_020733d8_24))->nodeCount_2_;
 }
 
-#define SELF_MODE(self) (((struct Struct_020733d8_4*)((self) + 2))->unknown_0_0_)
+#define SELF_MODE(self) (((struct Struct_020733d8_4*)((self) + 2))->slotIndex_0_0_)
 #define SET_VEC3(v, x, y, z) func_02073d50((struct Struct_020733d8_2*)(v), x, y, z)
 
-// USA: func_020733d8
-extern "C" ARM void func_020733d8(unsigned char* arg0, int arg1) {
-    if (arg0 == 0 || arg0[0xc] == 0) {
+// USA: UpdateFieldMonsterSpawn_020733d8
+extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, int unused) {
+    if (activeZone == 0 || activeZone[0xc] == 0) {
         return;
     }
 
-    void* var0 = func_0205ec34();
-    if (func_0206dfb0((int)var0, (unsigned char*)var0 + 0x8c, 0x79a) != 0 &&
-        *(unsigned short*)arg0 >= 0x190 && *(unsigned short*)arg0 <= 0x199) {
+    void* flagManager = func_0205ec34();
+    if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x79a) != 0 &&
+        *(unsigned short*)activeZone >= 0x190 && *(unsigned short*)activeZone <= 0x199) {
         return;
     }
 
-    GameState* var1 = GameState::GetInstance();
-    GameResources* var2 = GetGameResources();
-    unsigned short var3 = *(unsigned short*)arg0;
-    int var4 = *(int*)(arg0 + 8) + var1->GetTrueDeltaTime();
-    *(int*)(arg0 + 8) = var4;
-    if (var4 < 0x3e8) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    unsigned short zoneId = *(unsigned short*)activeZone;
+    int spawnTimer = *(int*)(activeZone + 8) + gameState->GetTrueDeltaTime();
+    *(int*)(activeZone + 8) = spawnTimer;
+    if (spawnTimer < 0x3e8) {
         return;
     }
 
-    if (func_ov017_021a20c0((int)var2, SELF_MODE(arg0), 0xc) < 0) {
+    if (FindFreeFieldMonsterObjectIndex_ov017_021a20c0((int)gameResources, SELF_MODE(activeZone), 0xc) < 0) {
         return;
     }
 
-    Vector3i var5;
-    void* var6 = 0;
-    __clear(&var5, sizeof(var5));
+    Vector3i spawnPosition;
+    void* encounterGroup = 0;
+    __clear(&spawnPosition, sizeof(spawnPosition));
 
-    struct Struct_020e88a8 var7 = data_020e88a8;
-    int var8;
-    int var9 = -1;
-    int var10 = -1;
-    var8 = 0;
-    int var11;
-    struct Struct_020733d8_7* var12;
-    int var13;
-    int var14;
-    int var15;
-    GameObject* var16;
-    int var17;
-    struct Struct_020733d8_3 var18;
-    Vector3i var19;
-    struct Struct_020733d8_3 var20;
+    struct Struct_020e88a8 triedTargets = data_020e88a8;
+    int triedTargetCount;
+    int targetObjectIndex = -1;
+    int spawnNodeId = -1;
+    triedTargetCount = 0;
+    int i;
+    struct Struct_020733d8_7* spawnNode;
+    int spawnRate;
+    int delaySeconds;
+    int monsterId;
+    GameObject* partyMemberBase;
+    int rotationY;
+    struct Struct_020733d8_3 partyMemberPosition;
+    Vector3i directionToPartyMember;
+    struct Struct_020733d8_3 fetchedPartyMemberPosition;
 
-    for (var11 = 0; var11 < 4; var11++) {
+    for (i = 0; i < 4; i++) {
 #if !defined(jpn)
-        var6 = 0;
+        encounterGroup = 0;
 #endif
 
         do {
-            struct Struct_020733d8_3 var21;
-            int var22;
-            int var23;
-            int var24;
-            int var25;
-            int var26;
-            int var27;
-            int var28[4];
-            int var29[4];
-            GameObject* var30;
-            int var31;
-            struct Struct_020733d8 var32;
-            struct Struct_020733d8_3 var33;
-            GameObject* var34;
-            int var35;
-            int var36[4];
-            int var37;
+            struct Struct_020733d8_3 fetchedLeaderPosition;
+            int eligibleIndex;
+            int bestObjectIndex;
+            int fewestMonsters;
+            int nearbyMonsterCount;
+            int leaderIndex;
+            int eligibleCount;
+            int eligibleMonsterCounts[4];
+            int eligibleObjectIndices[4];
+            GameObject* monster;
+            int monsterSlot;
+            struct Struct_020733d8 nearbyBox;
+            struct Struct_020733d8_3 leaderPosition;
+            GameObject* leader;
+            int candidateIndex;
+            int nearbyMonsterCounts[4];
+            int k;
             int var38;
-            int var39;
-            GameObject* var40;
-            int var41;
-            GameObject* var42;
-            int var43[4];
-            int var44;
-            int var45[4];
-            int* var46;
-            GameState* var47;
+            int leaderObjectIndex;
+            GameObject* partyMember;
+            int j;
+            GameObject* currentLeader;
+            int leaderObjectIndices[4];
+            int leaderCount;
+            int triedObjectIndices[4];
+            int* localWireless;
+            GameState* gameState;
 
-            var47 = GameState::GetInstance();
-            var46 = (int*)func_0202ae18();
-            VectorizedInvertedMemcpy(var7.unknown_0_, var45, 0x10);
+            gameState = GameState::GetInstance();
+            localWireless = (int*)func_0202ae18();
+            VectorizedInvertedMemcpy(triedTargets.objectIndices_0_, triedObjectIndices, 0x10);
 
-            var44 = 0;
-            if (IsLocalWirelessOn_0202b7d8(var46) == 0) {
-                var42 = var47->GetUnknownGameObject();
-                if (var42 != 0 && var45[0] == -1) {
-                    var43[0] = var42->obj3D_.unknown_4_;
-                    var44 = 1;
+            leaderCount = 0;
+            if (IsLocalWirelessOn_0202b7d8(localWireless) == 0) {
+                currentLeader = gameState->GetUnknownGameObject();
+                if (currentLeader != 0 && triedObjectIndices[0] == -1) {
+                    leaderObjectIndices[0] = currentLeader->obj3D_.unknown_4_;
+                    leaderCount = 1;
                 }
             } else {
-                for (var41 = 0; var41 < 4; var41++) {
-                    if (!IsLocalWirelessPlayerJoined_0202c1c0((struct LocalWireless_0202b2f0*)var46, var41)) {
+                for (j = 0; j < 4; j++) {
+                    if (!IsLocalWirelessPlayerJoined_0202c1c0((struct LocalWireless_0202b2f0*)localWireless, j)) {
                         continue;
                     }
-                    var40 = var47->GetPartyMemberByIndex(var41);
-                    if (var40 == 0) {
+                    partyMember = gameState->GetPartyMemberByIndex(j);
+                    if (partyMember == 0) {
                         continue;
                     }
-                    if (*(unsigned short*)arg0 != var40->obj3D_.GetField06()) {
+                    if (*(unsigned short*)activeZone != partyMember->obj3D_.GetField06()) {
                         continue;
                     }
 
-                    if (GetPartyLeaderObjectIndex_02039888(var40) < 0) {
-                        var39 = var41;
+                    if (GetPartyLeaderObjectIndex_02039888(partyMember) < 0) {
+                        leaderObjectIndex = j;
                     } else {
-                        var39 = GetPartyLeaderObjectIndex_02039888(var40);
+                        leaderObjectIndex = GetPartyLeaderObjectIndex_02039888(partyMember);
                     }
 
                     var38 = 0;
-                    for (var37 = 0; var37 < 4; var37++) {
-                        if (var39 == var45[var37]) {
+                    for (k = 0; k < 4; k++) {
+                        if (leaderObjectIndex == triedObjectIndices[k]) {
                             var38 = 1;
                             break;
                         }
@@ -222,312 +222,312 @@ extern "C" ARM void func_020733d8(unsigned char* arg0, int arg1) {
                     if (var38) {
                         continue;
                     }
-                    if (var39 != -1) {
-                        var43[var44++] = var39;
+                    if (leaderObjectIndex != -1) {
+                        leaderObjectIndices[leaderCount++] = leaderObjectIndex;
                     }
                 }
             }
 
-            if (var44 == 0) {
-                var9 = -1;
+            if (leaderCount == 0) {
+                targetObjectIndex = -1;
                 break;
             }
 
-            for (var35 = 0; var35 < var44; var35++) {
-                var36[var35] = 0;
-                var34 = var47->GetMaybeWanderingMonsterByIndex(var43[var35]);
-                func_02034104(&var21, var34);
-                var33 = var21;
+            for (candidateIndex = 0; candidateIndex < leaderCount; candidateIndex++) {
+                nearbyMonsterCounts[candidateIndex] = 0;
+                leader = gameState->GetMaybeWanderingMonsterByIndex(leaderObjectIndices[candidateIndex]);
+                func_02034104(&fetchedLeaderPosition, leader);
+                leaderPosition = fetchedLeaderPosition;
 
-                var32.unknown_0_.x = var33.unknown_0_[0] + 0xf000;
-                var32.unknown_0_.y = var33.unknown_0_[1] + 0x1800;
-                var32.unknown_0_.z = var33.unknown_0_[2] + 0xf000;
-                SET_VEC3(&var32.unknown_c_, var33.unknown_0_[0] - 0xf000, var33.unknown_0_[1] - 0x800, var33.unknown_0_[2] - 0xf000);
+                nearbyBox.maxCorner_0_.x = leaderPosition.coordinates_0_[0] + 0xf000;
+                nearbyBox.maxCorner_0_.y = leaderPosition.coordinates_0_[1] + 0x1800;
+                nearbyBox.maxCorner_0_.z = leaderPosition.coordinates_0_[2] + 0xf000;
+                SET_VEC3(&nearbyBox.minCorner_c_, leaderPosition.coordinates_0_[0] - 0xf000, leaderPosition.coordinates_0_[1] - 0x800, leaderPosition.coordinates_0_[2] - 0xf000);
 
-                for (var31 = 0; var31 < 0xc; var31++) {
-                    var30 = var47->GetGameObjectByIndex(var31 + (SELF_MODE(arg0) * 0xc + 0x70));
-                    if (var30 == 0) {
+                for (monsterSlot = 0; monsterSlot < 0xc; monsterSlot++) {
+                    monster = gameState->GetGameObjectByIndex(monsterSlot + (SELF_MODE(activeZone) * 0xc + 0x70));
+                    if (monster == 0) {
                         continue;
                     }
-                    if (!var30->obj3D_.IsVisible()) {
+                    if (!monster->obj3D_.IsVisible()) {
                         continue;
                     }
-                    if (IsPointInBoundingBox_02031118(&var30->obj3D_.position_, &var32)) {
-                        var36[var35]++;
+                    if (IsPointInBoundingBox_02031118(&monster->obj3D_.position_, &nearbyBox)) {
+                        nearbyMonsterCounts[candidateIndex]++;
                     }
                 }
             }
 
-            var27 = 0;
-            for (var26 = 0; var26 < var44; var26++) {
-                var25 = var36[var26];
-                if (var25 < 3) {
-                    var29[var27] = var43[var26];
-                    var28[var27] = var25;
-                    var27++;
+            eligibleCount = 0;
+            for (leaderIndex = 0; leaderIndex < leaderCount; leaderIndex++) {
+                nearbyMonsterCount = nearbyMonsterCounts[leaderIndex];
+                if (nearbyMonsterCount < 3) {
+                    eligibleObjectIndices[eligibleCount] = leaderObjectIndices[leaderIndex];
+                    eligibleMonsterCounts[eligibleCount] = nearbyMonsterCount;
+                    eligibleCount++;
                 }
             }
 
-            if (var27 == 0) {
-                var9 = -1;
+            if (eligibleCount == 0) {
+                targetObjectIndex = -1;
                 break;
             }
 
-            var24 = 0xc;
-            var23 = -1;
-            for (var22 = 0; var22 < var27; var22++) {
-                if (var28[var22] < var24) {
-                    var23 = var29[var22];
-                    var24 = var28[var22];
+            fewestMonsters = 0xc;
+            bestObjectIndex = -1;
+            for (eligibleIndex = 0; eligibleIndex < eligibleCount; eligibleIndex++) {
+                if (eligibleMonsterCounts[eligibleIndex] < fewestMonsters) {
+                    bestObjectIndex = eligibleObjectIndices[eligibleIndex];
+                    fewestMonsters = eligibleMonsterCounts[eligibleIndex];
                 }
             }
-            var9 = var23;
+            targetObjectIndex = bestObjectIndex;
         } while (0);
 
-        if (var9 < 0) {
+        if (targetObjectIndex < 0) {
             return;
         }
-        var7.unknown_0_[var8++] = var9;
+        triedTargets.objectIndices_0_[triedTargetCount++] = targetObjectIndex;
 
         do {
-            struct Struct_020733d8_3 var48;
-            Vector3i var49;
-            int var50;
-            Vector3i var51;
-            int var52;
-            int var53;
-            Vector3i var54;
-            Vector3i var55;
-            struct Struct_020733d8_7* var56;
-            int var57;
-            Vector3i var58;
-            Vector3i var59;
-            int var60;
-            int var61;
-            struct Struct_020733d8_7* var62;
-            int var63;
-            int var64;
-            unsigned char var65;
-            Vector3i var66;
-            int var67;
-            struct Struct_020733d8_7* var68[16];
-            int var69;
-            int var70;
-            Vector3i var71;
-            struct Struct_020733d8_3 var72;
-            int var73;
-            struct Struct_020733d8_7* var74;
-            GameObject* var75;
+            struct Struct_020733d8_3 fetchedPartyMemberPosition;
+            Vector3i lookupPosition;
+            int offsetLength;
+            Vector3i offset;
+            int maxOffset;
+            int segmentDistance;
+            Vector3i nearestPoint;
+            Vector3i nextNodePosition;
+            struct Struct_020733d8_7* nextNode;
+            int alignment;
+            Vector3i directionToCandidate;
+            Vector3i candidatePosition;
+            int bestAlignment;
+            int candidateNodeIndex;
+            struct Struct_020733d8_7* candidateNode;
+            int listedIndex;
+            int isUnlisted;
+            unsigned char currentNodeId;
+            Vector3i currentNodePosition;
+            int j;
+            struct Struct_020733d8_7* candidateNodes[16];
+            int nextNodeId;
+            int candidateCount;
+            Vector3i facingDirection;
+            struct Struct_020733d8_3 partyMemberPosition;
+            int nearestNodeIndex;
+            struct Struct_020733d8_7* currentNode;
+            GameObject* partyMemberBase;
 
-            var75 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var9);
-            if (var75 == 0) {
-                var10 = -1;
+            partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), targetObjectIndex);
+            if (partyMemberBase == 0) {
+                spawnNodeId = -1;
                 break;
             }
-            if (!((struct Struct_020733d8_5*)((char*)var75 + 0xc2))->unknown_0_6_) {
-                var10 = -1;
+            if (!((struct Struct_020733d8_5*)((char*)partyMemberBase + 0xc2))->hasNodeIndex_0_6_) {
+                spawnNodeId = -1;
                 break;
             }
 
-            var74 = (struct Struct_020733d8_7*)func_02028430(
-                (struct Struct_02028430*)(arg0 + Enum_020733d8_24), *(unsigned short*)((char*)var75 + 0xb8));
-            if (var74 == 0) {
-                func_02034104(&var49, var75);
-                var73 = FindNearestNodeGraphNodeIndex_02028460((struct NodeGraph_02028460_2*)(arg0 + Enum_020733d8_24), &var49);
-                if (var73 < 0) {
-                    var10 = -1;
+            currentNode = (struct Struct_020733d8_7*)func_02028430(
+                (struct Struct_02028430*)(activeZone + Enum_020733d8_24), *(unsigned short*)((char*)partyMemberBase + 0xb8));
+            if (currentNode == 0) {
+                func_02034104(&lookupPosition, partyMemberBase);
+                nearestNodeIndex = FindNearestNodeGraphNodeIndex_02028460((struct NodeGraph_02028460_2*)(activeZone + Enum_020733d8_24), &lookupPosition);
+                if (nearestNodeIndex < 0) {
+                    spawnNodeId = -1;
                     break;
                 }
-                var74 = (struct Struct_020733d8_7*)func_02028430((struct Struct_02028430*)(arg0 + Enum_020733d8_24), var73);
-                if (var74 == 0) {
-                    var10 = -1;
+                currentNode = (struct Struct_020733d8_7*)func_02028430((struct Struct_02028430*)(activeZone + Enum_020733d8_24), nearestNodeIndex);
+                if (currentNode == 0) {
+                    spawnNodeId = -1;
                     break;
                 }
-                *(unsigned short*)((char*)var75 + 0xb8) = var73;
+                *(unsigned short*)((char*)partyMemberBase + 0xb8) = nearestNodeIndex;
             }
-            if (var74 == 0 || var74->unknown_2_ == 0) {
-                var10 = -1;
+            if (currentNode == 0 || currentNode->linkCount_2_ == 0) {
+                spawnNodeId = -1;
                 break;
             }
 
-            func_02034104(&var48, var75);
-            var72 = var48;
-            __clear(&var71, sizeof(var71));
-            var71.x = fix32sin(var75->obj3D_.rotation_.y);
-            var71.z = fix32cos(var75->obj3D_.rotation_.y);
+            func_02034104(&fetchedPartyMemberPosition, partyMemberBase);
+            partyMemberPosition = fetchedPartyMemberPosition;
+            __clear(&facingDirection, sizeof(facingDirection));
+            facingDirection.x = fix32sin(partyMemberBase->obj3D_.rotation_.y);
+            facingDirection.z = fix32cos(partyMemberBase->obj3D_.rotation_.y);
 
-            var69 = -1;
-            var70 = 0;
-            for (var67 = 0; var67 < var74->unknown_2_; var67++) {
-                if (func_02073d58(var74->unknown_c_[var67]->unknown_0_, arg0, var69) != 0) {
+            nextNodeId = -1;
+            candidateCount = 0;
+            for (j = 0; j < currentNode->linkCount_2_; j++) {
+                if (func_02073d58(currentNode->pLinks_c_[j]->id_0_, activeZone, nextNodeId) != 0) {
                     continue;
                 }
-                var68[var70++] = var74->unknown_c_[var67];
+                candidateNodes[candidateCount++] = currentNode->pLinks_c_[j];
             }
 
-            var66.x = var74->unknown_4_ << 12;
-            var66.y = var74->unknown_6_ << 12;
-            var66.z = var74->unknown_8_ << 12;
-            if (Vector3fix_Distance(&var66, (Vector3fix*)&var72) > 0x5000) {
-                var65 = var74->unknown_0_;
-                var64 = 1;
-                for (var63 = 0; var63 < var70; var63++) {
-                    if (var65 == var68[var63]->unknown_0_) {
-                        var64 = 0;
+            currentNodePosition.x = currentNode->positionX_4_ << 12;
+            currentNodePosition.y = currentNode->positionY_6_ << 12;
+            currentNodePosition.z = currentNode->positionZ_8_ << 12;
+            if (Vector3fix_Distance(&currentNodePosition, (Vector3fix*)&partyMemberPosition) > 0x5000) {
+                currentNodeId = currentNode->id_0_;
+                isUnlisted = 1;
+                for (listedIndex = 0; listedIndex < candidateCount; listedIndex++) {
+                    if (currentNodeId == candidateNodes[listedIndex]->id_0_) {
+                        isUnlisted = 0;
                         break;
                     }
                 }
-                if (var64) {
-                    if (func_02073d58(var65, arg0, -1) == 0) {
-                        var68[var70++] = var74;
+                if (isUnlisted) {
+                    if (func_02073d58(currentNodeId, activeZone, -1) == 0) {
+                        candidateNodes[candidateCount++] = currentNode;
                     }
                 }
             }
 
-            var60 = 0;
-            for (var61 = 0; var61 < var70; var61++) {
-                var62 = var68[var61];
-                SET_VEC3(&var59, var62->unknown_4_ << 12, var62->unknown_6_ << 12, var62->unknown_8_ << 12);
-                Vector3fix_Subtract(&var59, (Vector3fix*)&var72, &var58);
-                var71.y = 0;
-                Vector3fix_Normalize(&var58, &var58);
-                var57 = Vector3fix_InnerProduct(&var71, &var58);
-                if (var57 <= 0) {
+            bestAlignment = 0;
+            for (candidateNodeIndex = 0; candidateNodeIndex < candidateCount; candidateNodeIndex++) {
+                candidateNode = candidateNodes[candidateNodeIndex];
+                SET_VEC3(&candidatePosition, candidateNode->positionX_4_ << 12, candidateNode->positionY_6_ << 12, candidateNode->positionZ_8_ << 12);
+                Vector3fix_Subtract(&candidatePosition, (Vector3fix*)&partyMemberPosition, &directionToCandidate);
+                facingDirection.y = 0;
+                Vector3fix_Normalize(&directionToCandidate, &directionToCandidate);
+                alignment = Vector3fix_InnerProduct(&facingDirection, &directionToCandidate);
+                if (alignment <= 0) {
                     continue;
                 }
-                if (var60 < var57) {
-                    var60 = var57;
-                    var69 = var62->unknown_0_;
+                if (bestAlignment < alignment) {
+                    bestAlignment = alignment;
+                    nextNodeId = candidateNode->id_0_;
                 }
             }
 
-            if (var69 < 0) {
-                if (var70 == 0) {
-                    var10 = -1;
+            if (nextNodeId < 0) {
+                if (candidateCount == 0) {
+                    spawnNodeId = -1;
                     break;
                 }
-                var69 = var68[rand() % var70]->unknown_0_;
+                nextNodeId = candidateNodes[rand() % candidateCount]->id_0_;
             }
 
-            var56 = (struct Struct_020733d8_7*)FindNodeGraphNode_020283c0((struct NodeGraph_0201a300_11*)(arg0 + Enum_020733d8_24), var69);
-            if (var56 == 0) {
-                var10 = -1;
+            nextNode = (struct Struct_020733d8_7*)FindNodeGraphNode_020283c0((struct NodeGraph_0201a300_11*)(activeZone + Enum_020733d8_24), nextNodeId);
+            if (nextNode == 0) {
+                spawnNodeId = -1;
                 break;
             }
 
-            var55.x = var56->unknown_4_ << 12;
-            var55.y = var56->unknown_6_ << 12;
-            var55.z = var56->unknown_8_ << 12;
-            var5 = var55;
+            nextNodePosition.x = nextNode->positionX_4_ << 12;
+            nextNodePosition.y = nextNode->positionY_6_ << 12;
+            nextNodePosition.z = nextNode->positionZ_8_ << 12;
+            spawnPosition = nextNodePosition;
 
-            if (var74 != var56 && Vector3fix_Distance(&var55, (Vector3fix*)&var72) > 0xa000) {
-                var53 = GetDistanceToSegment_02031468(&var55, &var66, (Vector3fix*)&var72, &var54);
-                if (var53 > 0) {
-                    if (var53 < 0xa000) {
-                        var52 = FIX32_MULTIPLY(fix32_Sqrt(0x1000 - fix32_Divide(FIX32_MULTIPLY(var53, var53), 0x64000)), 0xa000);
-                        if (var52 > 0x5000) {
-                            Vector3fix_Subtract(&var55, &var54, &var51);
-                            var50 = Vector3fix_Length(&var51);
-                            Vector3fix_Normalize(&var51, &var51);
-                            if (var50 < var52) {
-                                Vector3fixMultiplyScalar(&var51, var50, &var51);
+            if (currentNode != nextNode && Vector3fix_Distance(&nextNodePosition, (Vector3fix*)&partyMemberPosition) > 0xa000) {
+                segmentDistance = GetDistanceToSegment_02031468(&nextNodePosition, &currentNodePosition, (Vector3fix*)&partyMemberPosition, &nearestPoint);
+                if (segmentDistance > 0) {
+                    if (segmentDistance < 0xa000) {
+                        maxOffset = FIX32_MULTIPLY(fix32_Sqrt(0x1000 - fix32_Divide(FIX32_MULTIPLY(segmentDistance, segmentDistance), 0x64000)), 0xa000);
+                        if (maxOffset > 0x5000) {
+                            Vector3fix_Subtract(&nextNodePosition, &nearestPoint, &offset);
+                            offsetLength = Vector3fix_Length(&offset);
+                            Vector3fix_Normalize(&offset, &offset);
+                            if (offsetLength < maxOffset) {
+                                Vector3fixMultiplyScalar(&offset, offsetLength, &offset);
                             } else {
-                                Vector3fixMultiplyScalar(&var51, var52, &var51);
+                                Vector3fixMultiplyScalar(&offset, maxOffset, &offset);
                             }
-                            Vector3fix_Add(&var54, &var51, &var5);
+                            Vector3fix_Add(&nearestPoint, &offset, &spawnPosition);
                         }
                     } else {
-                        var10 = -1;
+                        spawnNodeId = -1;
                         break;
                     }
                 }
             }
 
-            if (func_02073dfc(arg0, &var5) != 0 && inline_020733d8(arg0) > 4) {
-                var10 = -1;
+            if (func_02073dfc(activeZone, &spawnPosition) != 0 && inline_020733d8(activeZone) > 4) {
+                spawnNodeId = -1;
                 break;
             }
-            var10 = var69;
+            spawnNodeId = nextNodeId;
         } while (0);
 
-        if (var10 < 0) {
+        if (spawnNodeId < 0) {
             continue;
         }
-        if (func_02073dfc(arg0, &var5) != 0) {
+        if (func_02073dfc(activeZone, &spawnPosition) != 0) {
             continue;
         }
 
-        int var76;
+        int isCrowded;
         {
-            GameObject* var77;
-            int var78;
-            struct Struct_020733d8 var79;
-            GameState* var80;
+            GameObject* monster;
+            int j;
+            struct Struct_020733d8 crowdBox;
+            GameState* gameState;
 
-            var80 = GameState::GetInstance();
-            SET_VEC3(&var79.unknown_0_, var5.x + 0x3000, var5.y + 0x5000, var5.z + 0x3000);
-            SET_VEC3(&var79.unknown_c_, var5.x - 0x3000, var5.y - 0x5000, var5.z - 0x3000);
-            for (var78 = 0; var78 < 0xc; var78++) {
-                var77 = var80->GetGameObjectByIndex(var78 + (SELF_MODE(arg0) * 0xc + 0x70));
-                if (var77 == 0) {
+            gameState = GameState::GetInstance();
+            SET_VEC3(&crowdBox.maxCorner_0_, spawnPosition.x + 0x3000, spawnPosition.y + 0x5000, spawnPosition.z + 0x3000);
+            SET_VEC3(&crowdBox.minCorner_c_, spawnPosition.x - 0x3000, spawnPosition.y - 0x5000, spawnPosition.z - 0x3000);
+            for (j = 0; j < 0xc; j++) {
+                monster = gameState->GetGameObjectByIndex(j + (SELF_MODE(activeZone) * 0xc + 0x70));
+                if (monster == 0) {
                     continue;
                 }
-                if (!var77->obj3D_.IsVisible()) {
+                if (!monster->obj3D_.IsVisible()) {
                     continue;
                 }
-                if (IsPointInBoundingBox_02031118(&var77->obj3D_.position_, &var79)) {
-                    var76 = 1;
+                if (IsPointInBoundingBox_02031118(&monster->obj3D_.position_, &crowdBox)) {
+                    isCrowded = 1;
                     goto crowdChecked;
                 }
             }
-            var76 = 0;
+            isCrowded = 0;
         }
     crowdChecked:
-        if (var76) {
+        if (isCrowded) {
             continue;
         }
 
-        var12 = (struct Struct_020733d8_7*)FindNodeGraphNode_020283c0((struct NodeGraph_0201a300_11*)(arg0 + Enum_020733d8_24), var10);
-        if (var12 == 0) {
+        spawnNode = (struct Struct_020733d8_7*)FindNodeGraphNode_020283c0((struct NodeGraph_0201a300_11*)(activeZone + Enum_020733d8_24), spawnNodeId);
+        if (spawnNode == 0) {
             continue;
         }
-        if (var12 != 0 && (var12->unknown_3_ & 2)) {
+        if (spawnNode != 0 && (spawnNode->flags_3_ & 2)) {
             continue;
         }
-        var6 = func_02073ec4(var12->unknown_1_, arg0 + Enum_020733d8_96);
-        if (var6 == 0) {
+        encounterGroup = func_02073ec4(spawnNode->areaMask_1_, activeZone + Enum_020733d8_96);
+        if (encounterGroup == 0) {
             continue;
         }
 
-        var13 = ((struct Struct_020733d8_6*)((char*)var6 + 4))->unknown_2_5_;
-        var14 = 6 - var13;
-        var14 = var14 + 1;
-        if (*(int*)(arg0 + 8) >= var14 * 0x3e8) {
+        spawnRate = ((struct Struct_020733d8_6*)((char*)encounterGroup + 4))->spawnRate_2_5_;
+        delaySeconds = 6 - spawnRate;
+        delaySeconds = delaySeconds + 1;
+        if (*(int*)(activeZone + 8) >= delaySeconds * 0x3e8) {
             break;
         }
     }
 
-    if (var6 == 0) {
+    if (encounterGroup == 0) {
         return;
     }
-    var15 = func_02073fdc(var6);
-    if (var15 == -1) {
+    monsterId = func_02073fdc(encounterGroup);
+    if (monsterId == -1) {
         return;
     }
 
-    var16 = GetPartyMemberBaseByIndex_0200ff1c(var1, var9);
-    var17 = 0;
-    if (var16 != 0) {
-        func_02034104(&var20, var16);
-        var18 = var20;
-        Vector3fix_Subtract((Vector3fix*)&var18, &var5, &var19);
-        Vector3fix_Normalize(&var19, &var19);
-        var17 = fix32_Atan2(var19.x, var19.z);
+    partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, targetObjectIndex);
+    rotationY = 0;
+    if (partyMemberBase != 0) {
+        func_02034104(&fetchedPartyMemberPosition, partyMemberBase);
+        partyMemberPosition = fetchedPartyMemberPosition;
+        Vector3fix_Subtract((Vector3fix*)&partyMemberPosition, &spawnPosition, &directionToPartyMember);
+        Vector3fix_Normalize(&directionToPartyMember, &directionToPartyMember);
+        rotationY = fix32_Atan2(directionToPartyMember.x, directionToPartyMember.z);
     }
 
-    if (func_ov017_021a2128(var2, var3, var15, *(unsigned short*)var6, &var5, var17,
-                            (unsigned short)var10, 0) != 0) {
-        *(int*)(arg0 + 8) = 0;
+    if (func_ov017_021a2128(gameResources, zoneId, monsterId, *(unsigned short*)encounterGroup, &spawnPosition, rotationY,
+                            (unsigned short)spawnNodeId, 0) != 0) {
+        *(int*)(activeZone + 8) = 0;
     }
 }
 

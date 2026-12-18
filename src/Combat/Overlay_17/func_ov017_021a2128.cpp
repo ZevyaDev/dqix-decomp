@@ -55,7 +55,7 @@ extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" Struct_ov017_021a2128_4* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" Struct_ov017_021a2128_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" void* FindFieldMonsterData_0206ef18(void*, int);
-extern "C" int func_ov017_021a20c0(int, int, int);
+extern "C" int FindFreeFieldMonsterObjectIndex_ov017_021a20c0(int, int, int);
 extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" int* func_0202ae18();
 extern "C" void InitFieldMonster_02076a8c(void*);
@@ -84,7 +84,7 @@ extern "C" ARM int func_ov017_021a2128(Struct_ov017_021a2128* arg0, unsigned sho
     GameState* var3 = GameState::GetInstance();
     unsigned short* var4 = GetZone3D_02012fe4();
     int* var5 = func_0202ae18();
-    int var6 = func_ov017_021a20c0((int)arg0, var0->unknown_2_0_, 12);
+    int var6 = FindFreeFieldMonsterObjectIndex_ov017_021a20c0((int)arg0, var0->unknown_2_0_, 12);
     if (var6 < 0) return 0;
     Struct_ov017_021a2128_5* var7 = (Struct_ov017_021a2128_5*)var3->GetMaybeFieldMonsterByIndex(var6);
     if (!var7) return 0;
