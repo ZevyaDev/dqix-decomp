@@ -69,7 +69,7 @@ extern "C" Struct_ov017_021a23e4_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*
 extern "C" FieldEncounterGroup_02073ec4_3* func_02073ec4(int arg0, void* arg1);
 extern "C" int func_02073fdc(void* arg0);
 extern "C" Struct_ov017_021a23e4* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
-extern "C" int func_ov017_021a20c0(int arg0, int arg1, int arg2);
+extern "C" int FindFreeFieldMonsterObjectIndex_ov017_021a20c0(int unused, int slotIndex, int objectCount);
 extern "C" int func_020795cc(unsigned char* arg0);
 extern "C" int func_02032370(int arg0);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
@@ -104,7 +104,7 @@ extern "C" ARM int func_ov017_021a23e4(GameResources* arg0, int arg1, int arg2, 
     Vector3fix var9 = var1->obj3D_.GetPointInFront(var8);
     Vector3fix var10 = var1->obj3D_.rotation_;
     int var11 = fix32ReduceAngle0To2Pi(var10.y + 0x3244);
-    if (func_ov017_021a20c0((int)arg0, var4->unknown_2_0_, 12) < 0) {
+    if (FindFreeFieldMonsterObjectIndex_ov017_021a20c0((int)arg0, var4->unknown_2_0_, 12) < 0) {
         int var12 = 0;
         int var13[12];
         for (int var14 = 0; var14 < 12; var14++) {
