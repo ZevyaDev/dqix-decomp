@@ -261,7 +261,7 @@ void* GetEffectManager_02057924();
 void RemoveEffectResource_02057f00(void*, int);
 void func_ov000_02168144( BattleScene_ov000_02160da0*);
 void func_ov000_0215d588(Struct_ov000_02161e30*);
-void func_ov000_02160da0( BattleScene_ov000_02160da0*);
+void QueueTurnProcessingLoad_ov000_02160da0( BattleScene_ov000_02160da0*);
 void func_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
 int func_ov026_021dc040(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
 void func_ov000_02163894( BattleScene_ov000_02160da0*);
@@ -1334,7 +1334,7 @@ state1:
             func_020e3798(var26);
         }
         if (battleScene->fleeResult_5950_ == 1) {
-            func_ov000_02160da0(battleScene);
+            QueueTurnProcessingLoad_ov000_02160da0(battleScene);
         } else {
             SetBattleSceneState_ov000_02160d80(battleScene, 0xb);
         }

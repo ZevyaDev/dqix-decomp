@@ -116,7 +116,7 @@ void StartMessage_0204500c(Struct_ov000_0217964c_3*, char*, int);
 void StartMessage_0204500c(Struct_ov000_0217964c_3*, char*, int, int);
 #endif
 void CloseMessageWindow_02043124(Struct_ov000_0217964c_3*);
-void func_ov000_02160da0(BattleScene_ov000_02160da0*);
+void QueueTurnProcessingLoad_ov000_02160da0(BattleScene_ov000_02160da0*);
 }
 
 #if defined(jpn)
@@ -276,7 +276,7 @@ extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
                         var23->unknown_10_[var23->unknown_18_] = 0x66;
                     }
                 }
-                func_ov000_02160da0(arg0);
+                QueueTurnProcessingLoad_ov000_02160da0(arg0);
             }
         }
     }
