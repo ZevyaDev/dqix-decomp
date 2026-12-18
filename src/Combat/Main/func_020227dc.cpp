@@ -141,9 +141,9 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
     arg0->unknown_94_.metatileCount_4c_ = 0x1c;
     arg0->unknown_14_ = 1;
 #if defined(jpn)
-    func_02020aec(arg0, arg0->unknown_a24_, var6);
+    LoadMinimapSprites_02020aec(arg0, arg0->unknown_a24_, var6);
 #else
-    func_02020aec(arg0, &arg0->unknown_a24_, var6);
+    LoadMinimapSprites_02020aec(arg0, &arg0->unknown_a24_, var6);
 #endif
 
     func_02020aa0(arg0);

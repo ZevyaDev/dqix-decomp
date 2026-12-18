@@ -32,7 +32,7 @@ extern "C" ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char*, int
 extern "C" void* func_ov000_0215fe2c(void*, int);
 extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
 extern "C" void func_ov025_021ed324(void*, const char*);
-extern "C" void func_ov025_021ed634(Struct_ov025_021e9fc4*);
+extern "C" void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc4*);
 
 static inline unsigned char* inline_ov025_021e9fc4(ActionTarget_ov000_021600f8* arg0) { return arg0->unknown_14_; }
 
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
         } else (*(unsigned char*)(arg0 + 0x87c)) = 1;
     }
     if (*(unsigned char*)(arg0 + 0x839) != 0) {
-        if ((*(unsigned char*)(arg0 + 0x87c)) != 0) func_ov025_021ed634((Struct_ov025_021e9fc4*)(arg0 + 0x5e8));
+        if ((*(unsigned char*)(arg0 + 0x87c)) != 0) UpdateBattleMessageQueue_ov025_021ed634((Struct_ov025_021e9fc4*)(arg0 + 0x5e8));
     } else if (((int*)(arg0 + 0x10))[(unsigned char)arg0[0x30]] != 0 &&
                func_ov000_0216fd38((Struct_ov000_0216fd38*)(arg0 + 0x798)) != 0) {
         unsigned char* var3 = (unsigned char*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());

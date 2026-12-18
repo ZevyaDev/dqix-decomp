@@ -38,7 +38,7 @@ extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 struct Sprite_02043368_2;
 
-extern "C" int func_02020b98(void* arg0);
+extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 #if defined(jpn)
 extern "C" void func_020211b0(char* arg0, int arg1);
@@ -48,7 +48,7 @@ extern "C" void func_020211b0(char* arg0, int* arg1);
 #if defined(jpn)
 #else
 #endif
-extern "C" int func_02023330(void* arg0, int arg1);
+extern "C" int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank);
 extern "C" void func_02020aa0(void* arg0);
 #if defined(jpn)
 extern "C" void func_02020fc4(void* arg0, int arg1, SafeAllocator* arg2);
@@ -73,195 +73,195 @@ static inline SafeAllocator* inline_02021578(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
 }
 
-// USA: func_02021578
-extern "C" ARM void func_02021578(Struct_02020554* arg0) {
-    void* var0;
-    unsigned int var1;
-    char var2[0x40];
-    Script var3;
+// USA: LoadZoneMapDisplay_02021578
+extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDisplay) {
+    void* fileData;
+    unsigned int length;
+    char imageInnerFile[0x40];
+    Script runner;
 
-    BackgroundLoader* var4;
-    GameResources* var5;
-    int var6;
-    int var7;
-    int var8;
-    Zone3D_StructPtr_8* var9;
-    char* var10;
-    char* var11;
-    SafeAllocator* var12;
-    int var13;
+    BackgroundLoader* loader;
+    GameResources* gameResources;
+    int i;
+    int imageIndex;
+    int imageTaskIndex;
+    Zone3D_StructPtr_8* zoneRecord;
+    char* oamManager;
+    char* bgVRAMManager;
+    SafeAllocator* allocator;
+    int step;
 
     GameState::GetInstance();
-    var4 = BackgroundLoader::GetInstance();
-    var9 = GetZone3D_02012fe4()->pUnknownStruct_8_;
-    var5 = GetGameResources();
-    var10 = (char*)func_0203bd08();
-    var11 = (char*)GetBGVRAMManager_0203b628();
-    var13 = arg0->unknown_9c2_;
-    var12 = inline_02021578(var5, 12);
+    loader = BackgroundLoader::GetInstance();
+    zoneRecord = GetZone3D_02012fe4()->pUnknownStruct_8_;
+    gameResources = GetGameResources();
+    oamManager = (char*)func_0203bd08();
+    bgVRAMManager = (char*)GetBGVRAMManager_0203b628();
+    step = subScreenDisplay->unknown_9c2_;
+    allocator = inline_02021578(gameResources, 12);
 
-    if (var13 == 0) {
-        arg0->unknown_9c7_ = 0;
-        func_02021428(arg0, 0x19);
+    if (step == 0) {
+        subScreenDisplay->unknown_9c7_ = 0;
+        func_02021428(subScreenDisplay, 0x19);
 #if !defined(jpn)
-        var4->AddFence();
-        arg0->unknown_9f8_ = var4->QueueLoadFileInGP2(
+        loader->AddFence();
+        subScreenDisplay->unknown_9f8_ = loader->QueueLoadFileInGP2(
             data_020ef460[1],
             data_020ef460[0], (SafeAllocator*)0);
 #endif
-        var4->AddFence();
-        arg0->unknown_9d0_ = func_02020b98(arg0);
-        arg0->unknown_a30_ = var4->QueueLoadFileInGP2(
+        loader->AddFence();
+        subScreenDisplay->unknown_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
+        subScreenDisplay->unknown_a30_ = loader->QueueLoadFileInGP2(
             data_020ef460[REGION_VALUE(1, 2)],
             &data_020ef598, (SafeAllocator*)0);
-        arg0->unknown_9cc_ = var4->QueueLoadFile(&data_020ef5a5, (SafeAllocator*)0);
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        subScreenDisplay->unknown_9cc_ = loader->QueueLoadFile(&data_020ef5a5, (SafeAllocator*)0);
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
 #if !defined(jpn)
-    } else if (var13 == 1) {
-        if (var4->GetTaskStatus(arg0->unknown_9f8_) == 0) return;
-        VectorizedMemset(arg0->unknown_ba2_, 0, 0x40);
-        data_020fdc4c.unknown_4_ = 0;
-        arg0->unknown_be4_ = 0;
-        arg0->unknown_be8_ = 0;
-        arg0->unknown_bec_ = 0;
-        arg0->unknown_bee_ = 0;
-        var4->GetLoadedFileByID(arg0->unknown_9f8_, &var0, &var1);
-        var3.Initialize();
-        var3.SetOpcodeLookup(data_020ef4e8);
-        var3.Load(var0, var1);
-        var3.Execute();
-        const char* var14 = data_020fdc4c.unknown_4_;
-        if (var14 != 0) {
-            memcpy(arg0->unknown_ba2_, var14, strlen(var14));
-            arg0->unknown_be4_ = func_020420e8(arg0->unknown_ba2_, 0);
+    } else if (step == 1) {
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_9f8_) == 0) return;
+        VectorizedMemset(subScreenDisplay->unknown_ba2_, 0, 0x40);
+        data_020fdc4c.pMapName_4_ = 0;
+        subScreenDisplay->unknown_be4_ = 0;
+        subScreenDisplay->unknown_be8_ = 0;
+        subScreenDisplay->unknown_bec_ = 0;
+        subScreenDisplay->unknown_bee_ = 0;
+        loader->GetLoadedFileByID(subScreenDisplay->unknown_9f8_, &fileData, &length);
+        runner.Initialize();
+        runner.SetOpcodeLookup(data_020ef4e8);
+        runner.Load(fileData, length);
+        runner.Execute();
+        const char* mapName = data_020fdc4c.pMapName_4_;
+        if (mapName != 0) {
+            memcpy(subScreenDisplay->unknown_ba2_, mapName, strlen(mapName));
+            subScreenDisplay->unknown_be4_ = func_020420e8(subScreenDisplay->unknown_ba2_, 0);
         }
-        BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_9f8_);
-        arg0->unknown_9f8_ = -1;
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9f8_);
+        subScreenDisplay->unknown_9f8_ = -1;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
 #endif
-    } else if (var13 == REGION_VALUE(1, 2)) {
-        func_02021428(arg0, 0x19);
-        if (IsBrightnessWithinValidRange((GameResources*)var5, true) != 0) return;
-        ResetSubScreenDisplay_02020720(arg0);
-        func_02020838(arg0);
-        func_0203b66c(var11);
-        var12->Reset();
-        func_0203bd78(var10);
-        ResetOAMManager_0203bd24(var10);
-        FillBGScreenBuffer_0203b718(var11, 1, 0, 0);
-        FillBGScreenBuffer_0203b718(var11, 1, 1, 0);
-        UploadBGScreenBuffers_0203ba74(var11);
-        for (var6 = 0; var6 < 0x1c; var6++) {
-            ((OBJSpriteSet::Metatile*)(&arg0->unknown_e8_[var6]))->Reset();
+    } else if (step == REGION_VALUE(1, 2)) {
+        func_02021428(subScreenDisplay, 0x19);
+        if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
+        ResetSubScreenDisplay_02020720(subScreenDisplay);
+        func_02020838(subScreenDisplay);
+        func_0203b66c(bgVRAMManager);
+        allocator->Reset();
+        func_0203bd78(oamManager);
+        ResetOAMManager_0203bd24(oamManager);
+        FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, 0);
+        FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 1, 0);
+        UploadBGScreenBuffers_0203ba74(bgVRAMManager);
+        for (i = 0; i < 0x1c; i++) {
+            ((OBJSpriteSet::Metatile*)(&subScreenDisplay->unknown_e8_[i]))->Reset();
         }
-        ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->Reset();
-        arg0->unknown_94_.isSubScreen_50_ = 1;
-        arg0->unknown_94_.pMetatiles_40_ = arg0->unknown_e8_;
-        arg0->unknown_94_.metatileCount_4c_ = 0x1c;
-        int var15 = var9->unknown_c_low_;
-        if (var15 == 0) {
-            arg0->unknown_14_ = 3;
-        } else if (var15 == 7) {
-            arg0->unknown_14_ = 1;
+        ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->Reset();
+        subScreenDisplay->unknown_94_.isSubScreen_50_ = 1;
+        subScreenDisplay->unknown_94_.pMetatiles_40_ = subScreenDisplay->unknown_e8_;
+        subScreenDisplay->unknown_94_.metatileCount_4c_ = 0x1c;
+        int zoneType = zoneRecord->unknown_c_low_;
+        if (zoneType == 0) {
+            subScreenDisplay->unknown_14_ = 3;
+        } else if (zoneType == 7) {
+            subScreenDisplay->unknown_14_ = 1;
         } else {
-            arg0->unknown_14_ = 0;
+            subScreenDisplay->unknown_14_ = 0;
         }
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
 #if defined(jpn)
     }
-    if (arg0->unknown_9c2_ == 2) {
+    if (subScreenDisplay->unknown_9c2_ == 2) {
 #else
-    } else if (var13 == 3) {
+    } else if (step == 3) {
 #endif
-        int var16 = var4->GetTaskStatus(arg0->unknown_9d0_);
-        if (var16 == 0) return;
-        arg0->unknown_24_ = 0;
-        arg0->unknown_30_ = 0;
-        if (var16 == -1) {
-            arg0->unknown_9c2_ = 0x64;
-            BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_9d0_);
-            arg0->unknown_9d0_ = -1;
-            BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a30_);
-            arg0->unknown_a30_ = -1;
-            BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_9cc_);
-            arg0->unknown_9cc_ = -1;
-            arg0->unknown_9c7_ = 1;
+        int minimapScriptStatus = loader->GetTaskStatus(subScreenDisplay->unknown_9d0_);
+        if (minimapScriptStatus == 0) return;
+        subScreenDisplay->unknown_24_ = 0;
+        subScreenDisplay->unknown_30_ = 0;
+        if (minimapScriptStatus == -1) {
+            subScreenDisplay->unknown_9c2_ = 0x64;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9d0_);
+            subScreenDisplay->unknown_9d0_ = -1;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_a30_);
+            subScreenDisplay->unknown_a30_ = -1;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9cc_);
+            subScreenDisplay->unknown_9cc_ = -1;
+            subScreenDisplay->unknown_9c7_ = 1;
             return;
         }
 #if defined(jpn)
-        RunMinimapScript_02020c18(arg0, arg0->unknown_9d0_, var12);
+        RunMinimapScript_02020c18(subScreenDisplay, subScreenDisplay->unknown_9d0_, allocator);
 #else
-        RunMinimapScript_02020c18(arg0, &arg0->unknown_9d0_, var12);
+        RunMinimapScript_02020c18(subScreenDisplay, &subScreenDisplay->unknown_9d0_, allocator);
 #endif
-        if (arg0->unknown_779_ != 0) {
-            arg0->unknown_9b8_ = 1;
-            arg0->unknown_9b9_ = 0;
-            ClearTreasureMarkers_02026644((char*)arg0);
+        if (subScreenDisplay->unknown_779_ != 0) {
+            subScreenDisplay->unknown_9b8_ = 1;
+            subScreenDisplay->unknown_9b9_ = 0;
+            ClearTreasureMarkers_02026644((char*)subScreenDisplay);
         }
-        var4->AddFence();
-        sprintf(var2, &data_020ef5b9, arg0->unknown_548_);
-        arg0->unknown_9d4_ = var4->QueueLoadFileInGP2(
-            data_020ef460[REGION_VALUE(1, 2)], var2, (SafeAllocator*)0);
-        for (var7 = 0; var7 < arg0->unknown_24_; var7++) {
-            sprintf(var2, &data_020ef5b9,
-                    (arg0->unknown_20_)[var7].pName_4_);
-            arg0->unknown_9d8_[var7] = var4->QueueLoadFileInGP2(
-                data_020ef460[REGION_VALUE(1, 2)], var2, (SafeAllocator*)0);
+        loader->AddFence();
+        sprintf(imageInnerFile, &data_020ef5b9, subScreenDisplay->unknown_548_);
+        subScreenDisplay->unknown_9d4_ = loader->QueueLoadFileInGP2(
+            data_020ef460[REGION_VALUE(1, 2)], imageInnerFile, (SafeAllocator*)0);
+        for (imageIndex = 0; imageIndex < subScreenDisplay->unknown_24_; imageIndex++) {
+            sprintf(imageInnerFile, &data_020ef5b9,
+                    (subScreenDisplay->unknown_20_)[imageIndex].pName_4_);
+            subScreenDisplay->unknown_9d8_[imageIndex] = loader->QueueLoadFileInGP2(
+                data_020ef460[REGION_VALUE(1, 2)], imageInnerFile, (SafeAllocator*)0);
         }
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     }
 
-    if (arg0->unknown_9c2_ == REGION_VALUE(3, 4)) {
-        if (var4->GetTaskStatus(arg0->unknown_a30_) == 0) return;
+    if (subScreenDisplay->unknown_9c2_ == REGION_VALUE(3, 4)) {
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_a30_) == 0) return;
 #if defined(jpn)
-        func_020211b0((char*)arg0, arg0->unknown_a30_);
+        func_020211b0((char*)subScreenDisplay, subScreenDisplay->unknown_a30_);
 #else
-        func_020211b0((char*)arg0, &arg0->unknown_a30_);
+        func_020211b0((char*)subScreenDisplay, &subScreenDisplay->unknown_a30_);
 #endif
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     }
-    if (arg0->unknown_9c2_ == REGION_VALUE(4, 5)) {
-        if (var4->GetTaskStatus(arg0->unknown_9cc_) == 0) return;
+    if (subScreenDisplay->unknown_9c2_ == REGION_VALUE(4, 5)) {
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_9cc_) == 0) return;
 #if defined(jpn)
-        func_02020aec(arg0, arg0->unknown_9cc_, var12);
+        LoadMinimapSprites_02020aec(subScreenDisplay, subScreenDisplay->unknown_9cc_, allocator);
 #else
-        func_02020aec(arg0, &arg0->unknown_9cc_, var12);
+        LoadMinimapSprites_02020aec(subScreenDisplay, &subScreenDisplay->unknown_9cc_, allocator);
 #endif
 #if defined(jpn)
-        func_02022da0(arg0);
+        func_02022da0(subScreenDisplay);
 #else
-        char* var17 = (char*)0x6600000;
-        memcpy(arg0->unknown_bf0_, var17 + 0x2c20, 0x40);
-        func_02023330(arg0, 1);
+        char* subObjVRAM = (char*)0x6600000;
+        memcpy(subScreenDisplay->unknown_bf0_, subObjVRAM + 0x2c20, 0x40);
+        UploadMapNamePlate_02023330(subScreenDisplay, 1);
 #endif
-        func_02020aa0(arg0);
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        func_02020aa0(subScreenDisplay);
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     }
-    if (arg0->unknown_9c2_ == REGION_VALUE(5, 6)) {
-        if (var4->GetTaskStatus(arg0->unknown_9d4_) == 0) return;
+    if (subScreenDisplay->unknown_9c2_ == REGION_VALUE(5, 6)) {
+        if (loader->GetTaskStatus(subScreenDisplay->unknown_9d4_) == 0) return;
 #if defined(jpn)
-        func_02020fc4((char*)arg0, arg0->unknown_9d4_, var12);
+        func_02020fc4((char*)subScreenDisplay, subScreenDisplay->unknown_9d4_, allocator);
 #else
-        func_02020fc4((char*)arg0, &arg0->unknown_9d4_, var12);
+        func_02020fc4((char*)subScreenDisplay, &subScreenDisplay->unknown_9d4_, allocator);
 #endif
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     }
-    if (arg0->unknown_9c2_ == REGION_VALUE(6, 7)) {
-        for (var8 = 0; var8 < arg0->unknown_24_; var8++) {
-            if (var4->GetTaskStatus(arg0->unknown_9d8_[var8]) == 0) return;
+    if (subScreenDisplay->unknown_9c2_ == REGION_VALUE(6, 7)) {
+        for (imageTaskIndex = 0; imageTaskIndex < subScreenDisplay->unknown_24_; imageTaskIndex++) {
+            if (loader->GetTaskStatus(subScreenDisplay->unknown_9d8_[imageTaskIndex]) == 0) return;
         }
-        func_020210f8((char*)arg0, arg0->unknown_9d8_, var12);
-        func_0202445c(arg0);
-        RebuildPartyOrders_ov017_02191234(var5);
-        arg0->unknown_55c_ = 1;
-        arg0->unknown_9c4_ = 1;
-        arg0->unknown_9c8_ = 0;
-        arg0->unknown_9c3_ = 0;
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+        func_020210f8((char*)subScreenDisplay, subScreenDisplay->unknown_9d8_, allocator);
+        func_0202445c(subScreenDisplay);
+        RebuildPartyOrders_ov017_02191234(gameResources);
+        subScreenDisplay->unknown_55c_ = 1;
+        subScreenDisplay->unknown_9c4_ = 1;
+        subScreenDisplay->unknown_9c8_ = 0;
+        subScreenDisplay->unknown_9c3_ = 0;
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
         WaitForVBlank_020c9820();
-        DrawSubScreenDisplay_0202343c(arg0);
-        func_0202445c(arg0);
-        InvalidatePartyMapIcons_02026b7c((unsigned char*)arg0);
-        func_02026bdc(arg0, 0);
+        DrawSubScreenDisplay_0202343c(subScreenDisplay);
+        func_0202445c(subScreenDisplay);
+        InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
+        func_02026bdc(subScreenDisplay, 0);
     }
 }

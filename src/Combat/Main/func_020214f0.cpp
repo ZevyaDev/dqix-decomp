@@ -14,7 +14,7 @@ struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
 extern "C" {
-    void func_02021578(void* arg0);
+    void LoadZoneMapDisplay_02021578(void* subScreenDisplay);
     void func_02021b84(void* arg0);
     void func_020e081c(void* arg0);
     void LoadGrottoMapDisplay_02021f88(void* subScreenDisplay);
@@ -43,7 +43,7 @@ extern "C" ARM void UpdateMapDisplayLoad_020214f0(struct Struct_020214f0* subScr
 
     switch (subScreenDisplay->mode_9c1_) {
     case 0:
-        func_02021578(subScreenDisplay);
+        LoadZoneMapDisplay_02021578(subScreenDisplay);
         break;
     case 1:
         func_02021b84(subScreenDisplay);

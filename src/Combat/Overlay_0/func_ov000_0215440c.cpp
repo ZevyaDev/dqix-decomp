@@ -13,15 +13,15 @@ extern "C" Struct_ov000_021537b8_4* FindActionData_02079e2c(char*,int);extern "C
 struct Random;extern "C" int func_ov000_0215fbe0(Random*,int);int NextRandomMax(Random*,int);
 struct Entry { char unknown_0_[0x20]; short unknown_20_; };
 struct Struct_ov000_0215440c_3 { short unknown_0_; char unknown_2_[7]; unsigned char unknown_9_; char unknown_a_[6]; Entry* unknown_10_; };
-struct BattleAction_ov000_0215440c_2;struct Struct_ov000_0215440c_4 { char unknown_0_[0x20]; unsigned short unknown_20_; };extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*,int);
-struct BattleAction_ov000_0215440c;struct Struct_ov000_0215440c_5 { char unknown_0_[0xe]; short unknown_e_; };extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*,int);
+struct BattleAction_ov000_0215440c_2;struct Struct_ov000_0215440c_4 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*,int);
+struct BattleAction_ov000_0215440c;struct Struct_ov000_0215440c_5 { char unknown_0_[0xe]; short combatantIndex_e_; };extern "C" Struct_ov000_0215440c_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*,int);
 struct Struct_ov000_0215440c_6 { unsigned char unknown_0_; unsigned char unknown_1_0_:4,unknown_1_4_:2,unknown_1_6_:2; char unknown_2_[4]; unsigned char unknown_6_[8]; unsigned char unknown_e_0_:4,unknown_e_4_:4; char unknown_f_[0x18-0xf]; };
 struct Struct_ov000_02182ae4 { short unknown_0_[8]; };
 extern "C" {extern const Struct_ov000_02182ae4 data_ov000_02182c84;extern const Struct_ov000_02182ae4 data_ov000_02182b64;extern const Struct_ov000_02182ae4 data_ov000_02182ae4;
 int CollectEnemyGroupCombatantIndices_ov000_02153e78(Random*,short*,int,int,int);int CollectEnemyCombatantIndices_ov000_0215eb1c(Random*,short*,int,int);int CollectPartyCombatantIndices_ov000_0215e9fc(Random*,short*,int,int);int CollectEnemyActionTargets_ov000_02154a04(Random*,int,int,short*);}
 inline int inline_ov000_0215440c(Entry* arg0){return arg0->unknown_20_;}
 inline int inline_ov000_0215440c(Struct_ov000_021537b8_5* arg0){return arg0->unknown_2e_;}
-inline int inline_ov000_0215440c(Struct_ov000_0215440c_5* arg0){return arg0->unknown_e_;}
+inline int inline_ov000_0215440c(Struct_ov000_0215440c_5* arg0){return arg0->combatantIndex_e_;}
 inline int inline_ov000_0215440c(Struct_ov000_02182ae4* arg0,int arg1){return arg0->unknown_0_[arg1];}
 inline GameObject* inline_ov000_0215440c_2(int arg0){return GetEnemyByIndex_0200fea4(GameState::GetInstance(),arg0);}
 inline GameObject* inline_ov000_021537b8_2(int arg0){return GameState::GetInstance()->GetCombatantByIndex(arg0);}
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov000_0215440c(Random* arg0,Struct_ov000_0215440c_3* arg
  ActionTables_02108e10* var0 = GetActionTables_020797dc();
  if(func_ov000_0215fc60((char*)arg0)){
   Struct_ov000_0215440c_4* var1=GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1,0);
-  if(var1){int var2=(var1->unknown_20_>=0xc0&&var1->unknown_20_<=0xc7)?1:0;if(var2){arg2[0]=0;return 1;}}
+  if(var1){int var2=(var1->combatantIndex_20_>=0xc0&&var1->combatantIndex_20_<=0xc7)?1:0;if(var2){arg2[0]=0;return 1;}}
  }
  Struct_ov000_021537b8_4* var3=FindActionData_02079e2c((char*)var0,arg1->unknown_0_);if(!var3)return 0;
  int var4=0;

@@ -12,9 +12,9 @@
 extern "C" void* func_020d6c00(void);
 
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
-extern "C" int func_02023330(void* arg0, int arg1);
+extern "C" int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank);
 extern "C" int func_020233b8(void* arg0, int arg1);
 
 struct Struct_020275e4 {
@@ -63,7 +63,7 @@ extern "C" ARM void func_020275e4(struct Struct_020275e4* arg0) {
             arg0->unknown_be8_ = -var0;
         }
         if (arg0->unknown_9c1_ == 0) {
-            func_02023330(arg0, 0);
+            UploadMapNamePlate_02023330(arg0, 0);
         } else {
             func_020233b8(arg0, 0);
         }
