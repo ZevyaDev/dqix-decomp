@@ -67,7 +67,7 @@ extern "C" void SuspendMapDisplay_020dc2bc();
 void SetSubBrightness(GameResources*, int, int);
 int IsSubBrightnessTransitionActive(GameResources*);
 extern "C" void SetBG0SubControl_0208c9cc(int, int, int, int, int);
-extern "C" void func_0208bf78(Struct_0208cb08_5*);
+extern "C" void LoadQuestDisplay_0208bf78(Struct_0208cb08_5*);
 extern char data_020f11a2[], data_020f11b3[], data_020f11c0[], data_020f11da[];
 
 #if defined(jpn)
@@ -162,7 +162,7 @@ extern "C" ARM void func_0208cb08(Struct_0208cb08_5* arg0) {
         arg0->unknown_bc_ = -1;
         ++arg0->unknown_d5_;
     } else if (arg0->unknown_d5_ == 7) {
-        func_0208bf78(arg0);
+        LoadQuestDisplay_0208bf78(arg0);
         ++arg0->unknown_d5_;
     } else if (arg0->unknown_d5_ == 8) {
         if (!arg0->unknown_d6_) {
@@ -175,7 +175,7 @@ extern "C" ARM void func_0208cb08(Struct_0208cb08_5* arg0) {
                 if (!IsSubBrightnessTransitionActive(var1)) SetSubBrightness(var1, 0, 25);
             } else if (!(arg0->unknown_da_ & 0x10)) SetSubBrightness(var1, 0, 8);
             ++arg0->unknown_d5_;
-        } else func_0208bf78(arg0);
+        } else LoadQuestDisplay_0208bf78(arg0);
     } else if (arg0->unknown_d5_ == 9) {
         if (!IsSubBrightnessTransitionActive(var1)) {
             arg0->unknown_d4_ = 1;
