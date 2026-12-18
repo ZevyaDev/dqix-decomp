@@ -39,7 +39,7 @@ extern "C" int GetCollidedWallTriangle_02033f44(struct Struct_02033f44* object);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
-extern "C" int func_02077a20(struct Struct_02077788_2* arg0);
+extern "C" int GetFieldMonsterSize_02077a20(struct Struct_02077788_2* monster);
 extern "C" int func_02039760(void* arg0);
 
 // USA: UpdateFieldMonsterChaseState_02077788
@@ -87,7 +87,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         Vector3fix chasedMemberPosition = func_020341e0(member);
         int memberRadius = member->obj3D_.GetRadius();
         int scaleX = monster->obj3D_0_.GetScale().x * 15;
-        int halfSize = func_02077a20((struct Struct_02077788_2*)monster) >> 1;
+        int halfSize = GetFieldMonsterSize_02077a20((struct Struct_02077788_2*)monster) >> 1;
         long long scaledHalfSize = (long long)halfSize * scaleX;
         int reach = (memberRadius >> 1) + (int)((scaledHalfSize + 0x800) >> 12);
         int distance = Vector3fix_Distance(&chasedMemberPosition, &monster->obj3D_0_.position_);

@@ -52,7 +52,7 @@ extern "C" Zone3D_02017098* GetZone3D_02012fe4(void);
 extern "C" PotOrBarrel_0201777c* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
 extern "C" unsigned int func_02039dcc(unsigned char* arg0);
 struct Struct_ov009_0218aa28;
-extern "C" short func_ov017_021a4754(Vector3fix*, int, Vector3fix*);
+extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov017_0218dfd8(Struct_ov017_0218dfd8* arg0) {
             var2 = 1;
         }
         if (var12 < var5 + 0x400) {
-            int var14 = func_ov017_021a4754(&var1, (short)arg0->unknown_0_.rotation_.y, &var11);
+            int var14 = GetAbsoluteAngleToTarget_ov017_021a4754(&var1, (short)arg0->unknown_0_.rotation_.y, &var11);
             if (var14 < var6) {
                 var6 = var14;
                 var7 = var9;

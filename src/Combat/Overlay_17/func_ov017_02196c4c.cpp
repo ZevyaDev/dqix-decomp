@@ -41,7 +41,7 @@ extern "C" unsigned short func_ov017_021a1a20(void);
 extern "C" void* func_02033fa0(void* arg0);
 struct Struct_0204be3c;
 extern "C" unsigned short func_0204be3c(struct Struct_0204be3c* arg0);
-extern "C" int func_ov017_021970a0(int arg0);
+extern "C" int RollSurpriseSide_ov017_021970a0(int surpriseSide);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(void* request, unsigned short monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* request);
 struct Queue_0201bdac_2;
@@ -146,7 +146,7 @@ extern "C" ARM int func_ov017_02196c4c(Struct_ov017_02196c4c* arg0) {
     var9.unknown_2_ = 0xffff;
     var9.unknown_e_ = 1;
     var9.unknown_10_ = func_0204be3c((struct Struct_0204be3c*)func_02033fa0(var4));
-    var9.unknown_f_ = func_ov017_021970a0(0);
+    var9.unknown_f_ = RollSurpriseSide_ov017_021970a0(0);
     SetTreasureMapBossFlags_ov017_021b6e70(&var9, var9.unknown_2_);
     var9.unknown_12_ = var5->timeOfDayIndex_;
     ApplyBattleRequest_ov017_021b7104(arg0->unknown_3718_, &var9);

@@ -136,7 +136,7 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int func_0203402c(Struct_0203402c* arg0);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84* outPosition, NPC_0203de84_2* npc);
-extern "C" short func_ov017_021a4700(Struct_ov009_0218aa28* arg0, int arg1, Struct_ov009_0218aa28* arg2);
+extern "C" short GetAngleToTarget_ov017_021a4700(Struct_ov009_0218aa28* position, int facing, Struct_ov009_0218aa28* targetPosition);
 extern "C" int func_ov017_0218daa8(void* arg0, Struct_ov009_0218aa28* arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_021a476c_9* gameResources, Struct_ov017_021a476c_6* candidate);
@@ -198,7 +198,7 @@ extern "C" ARM void func_ov017_021a476c(Struct_ov017_021a476c_9* arg0) {
                 ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var0);
                 var0.unknown_0_ = 0;
                 GetNPCPosition_020406f8((Struct_0203de84*)&var2, (NPC_0203de84_2*)var9);
-                var0.unknown_10_ = fix32abs(func_ov017_021a4700((Struct_ov009_0218aa28*)&var5->unknown_0_.position_, (short)var5->unknown_0_.rotation_.y, (Struct_ov009_0218aa28*)&var2));
+                var0.unknown_10_ = fix32abs(GetAngleToTarget_ov017_021a4700((Struct_ov009_0218aa28*)&var5->unknown_0_.position_, (short)var5->unknown_0_.rotation_.y, (Struct_ov009_0218aa28*)&var2));
                 if (var7->unknown_0_ == 0x1901 && var10->unknown_0_ == 0x6a) {
                     var12 = 0x25b3;
                     func_ov017_0218daa8(arg0, (Struct_ov009_0218aa28*)&var11->unknown_10_, 0xccc, -0x199, 0);
@@ -334,7 +334,7 @@ extern "C" ARM void func_ov017_021a476c(Struct_ov017_021a476c_9* arg0) {
                     !func_0206dfb0((int)var17, var17->unknown_8c_, 0x799)) {
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var1);
                     var1.unknown_0_ = 0xa;
-                    var1.unknown_10_ = fix32abs(func_ov017_021a4700((Struct_ov009_0218aa28*)&var5->unknown_0_.position_, (short)var5->unknown_0_.rotation_.y, (Struct_ov009_0218aa28*)&var16->unknown_0_.position_));
+                    var1.unknown_10_ = fix32abs(GetAngleToTarget_ov017_021a4700((Struct_ov009_0218aa28*)&var5->unknown_0_.position_, (short)var5->unknown_0_.rotation_.y, (Struct_ov009_0218aa28*)&var16->unknown_0_.position_));
                     if (var1.unknown_10_ < 0x1922) {
                         var1.unknown_2_ = data_ov017_021d76d8;
                         SubmitInteractionPrompt_ov017_0219b33c(arg0, &var1);
