@@ -25,12 +25,12 @@ struct BattleAction_ov000_0215440c;
 
 struct Struct_ov000_0215440c_4 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct Struct_ov000_0215440c_5 {
     char unknown_0_[0xe];
-    short unknown_e_;
+    short combatantIndex_e_;
 };
 
 struct Struct_ov025_021ef9a8 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown_14_; };
@@ -65,8 +65,8 @@ extern "C" ARM int func_ov025_021e4624(struct Struct_ov025_021e4624* arg0, void*
     void* var1 = GetEffectManager_02057924();
     Struct_ov000_0215440c_4* var2 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
     Struct_ov000_0215440c_5* var3 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
-    int var4 = var2->unknown_20_;
-    int var5 = var3->unknown_e_;
+    int var4 = var2->combatantIndex_20_;
+    int var5 = var3->combatantIndex_e_;
     GameObject* var6 = var0->GetGameObjectByIndex(var4);
     GameObject* var7 = var0->GetGameObjectByIndex(var5);
     if (var6 == NULL || var7 == NULL) {
