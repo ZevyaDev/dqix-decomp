@@ -8,29 +8,29 @@ extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void func_020230fc(void* arg0, void* arg1, int arg2);
 extern "C" int LoadToSubObjVRAM(void* buf, int a1, int a2);
 
-// USA: func_02023330
-extern "C" ARM int func_02023330(void* arg0, int arg1)
+// USA: UploadMapNamePlate_02023330
+extern "C" ARM int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank)
 {
-    void* var0 = (void*)GetMessageWindow_020421a0();
-    int var1 = 0;
-    int var2 = var1;
-    void* var3 = *(void**)((char*)var0 + 0x60);
-    int var4 = 0x40;
-    while (var2 < 0x12)
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    int tileOffset = 0;
+    int i = tileOffset;
+    void* tileBuffer = *(void**)((char*)messageWindow + 0x60);
+    int tileSize = 0x40;
+    while (i < 0x12)
     {
-        memcpy((char*)var3 + var1, (char*)arg0 + 0xbf0, var4);
-        var1 += 0x40;
-        var2++;
+        memcpy((char*)tileBuffer + tileOffset, (char*)subScreenDisplay + 0xbf0, tileSize);
+        tileOffset += 0x40;
+        i++;
     }
 
-    func_020230fc(arg0, var3, 0);
-    if (arg1 != 0)
+    func_020230fc(subScreenDisplay, tileBuffer, 0);
+    if (isWaitingForVBlank != 0)
     {
         WaitForVBlank_020c9820();
     }
 
-    CleanInvalidateCacheRange((const void*)(var3), 0x480);
-    LoadToSubObjVRAM(var3, 0x2c20, 0x480);
+    CleanInvalidateCacheRange((const void*)(tileBuffer), 0x480);
+    LoadToSubObjVRAM(tileBuffer, 0x2c20, 0x480);
 
     return 1;
 }

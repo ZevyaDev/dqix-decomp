@@ -55,7 +55,7 @@ extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
 extern "C" void func_02026bdc(void* arg0, int arg1);
-extern "C" int func_02020b98(void* arg0);
+extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 extern "C" int func_0201b5d8(int arg0);
 extern "C" int func_0201b5b0(int arg0);
 extern "C" void SetMinimapName_02023b0c(char* subScreenDisplay, char* minimapName);
@@ -163,7 +163,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         subScreenDisplay->unknown_a14_ = loader->QueueLoadFileInGP2(data_020ef632, floorLabelFilename, (SafeAllocator*)0);
 #endif
         if (func_0201b5d8(*zone)) {
-            subScreenDisplay->unknown_9d0_ = func_02020b98(subScreenDisplay);
+            subScreenDisplay->unknown_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
         } else if (func_0201b5b0(*zone)) {
 #if !defined(jpn)
             __clear(minimapName, 0x10);
