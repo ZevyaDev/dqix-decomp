@@ -122,7 +122,7 @@ struct Struct_ov003_0215582c_7 {
 };
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" struct Struct_ov003_0215582c* func_02053c6c(unsigned char* gameObject);
+extern "C" struct Struct_ov003_0215582c* func_02053c6c(unsigned char* arg0);
 extern "C" int GetVocationItemIds_ov003_02155e14(int itemIdTable, int vocation);
 extern "C" short* GetEquippedItems_02052e14(struct PartyMember_02052e14* gameObject);
 extern "C" int AddEquipmentToBag_0207c378(void* bag, int itemId, int count, int category);
