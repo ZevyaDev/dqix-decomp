@@ -13,27 +13,27 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021a79f0 {
     unsigned char unknown_0_[0x1c];
-    int unknown_1c_;
+    int savedScreenLayers_1c_;
 #if defined(jpn)
     unsigned char unknown_20_[0x1ec - 0x20];
 #else
     unsigned char unknown1_20_[0x25c - 0x20];
 #endif
-    SafeAllocator unknown_25c_;
+    SafeAllocator allocator_25c_;
 };
 
-// USA: func_ov017_021a79f0
-extern "C" ARM void func_ov017_021a79f0(struct Struct_ov017_021a79f0* arg0) {
-    FontLoader_0208cb08* var0 = GetFontLoader_02094a00();
-    ClearLoadedFontSet_02094b38(var0, 0x205);
-    CancelFontLoad_02094ab0(var0);
+// USA: ReleaseStarflightPromptTask_ov017_021a79f0
+extern "C" ARM void ReleaseStarflightPromptTask_ov017_021a79f0(struct Struct_ov017_021a79f0* task) {
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    ClearLoadedFontSet_02094b38(fontLoader, 0x205);
+    CancelFontLoad_02094ab0(fontLoader);
 
-    void* var1 = arg0->unknown_25c_.GetSignedAllocator();
-    if (var1 != NULL) {
-        arg0->unknown_25c_.Destroy();
-        func_02012da4(&gMainHeap_02114e20, var1);
+    void* block = task->allocator_25c_.GetSignedAllocator();
+    if (block != NULL) {
+        task->allocator_25c_.Destroy();
+        func_02012da4(&gMainHeap_02114e20, block);
     }
 
     LoadFileTables_020a0c0c();
-    *(volatile unsigned int*)0x4000000 = (*(volatile unsigned int*)0x4000000 & ~0x1f00) | (arg0->unknown_1c_ << 8);
+    *(volatile unsigned int*)0x4000000 = (*(volatile unsigned int*)0x4000000 & ~0x1f00) | (task->savedScreenLayers_1c_ << 8);
 }

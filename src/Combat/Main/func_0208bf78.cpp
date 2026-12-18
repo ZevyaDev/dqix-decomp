@@ -38,26 +38,26 @@ struct BGLayer_02020cb8_5;
 struct BGLayer_02020cb8_6;
 
 struct Struct_0208bf78_6 {
-    unsigned int unknown_0_0_ : 7;
-    unsigned int unknown_0_7_ : 4;
-    unsigned int unknown_1_3_ : 5;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 6;
+    unsigned int year_0_0_ : 7;
+    unsigned int month_0_7_ : 4;
+    unsigned int day_1_3_ : 5;
+    unsigned int hour_2_0_ : 5;
+    unsigned int minute_2_5_ : 6;
 };
 
 struct QuestManager_02065990_3 {
     unsigned char unknown_0_[0x178];
-    Struct_0208bf78_6 unknown_178_[204];
-    unsigned char unknown_4a8_[0x20];
+    Struct_0208bf78_6 timestamps_178_[204];
+    unsigned char acceptedBits_4a8_[0x20];
 };
 
 struct Struct_0208bf78_7 {
     unsigned int unknown_0_0_ : 16;
-    unsigned int unknown_2_0_ : 1;
+    unsigned int hasProgressNumbers_2_0_ : 1;
     unsigned int unknown_2_1_ : 15;
-    unsigned short unknown_4_[2];
+    unsigned short messageNumbers_4_[2];
     unsigned short unknown_8_;
-    unsigned short unknown_a_[3];
+    unsigned short progressNumbers_a_[3];
 };
 
 struct MessageWindow_020465c0 {
@@ -71,17 +71,17 @@ struct MessageWindow_020465c0 {
 
 struct Struct_0208bf78 {
     unsigned char unknown_0_[0x1c];
-    short unknown_1c_;
-    short unknown_1e_;
+    short width_1c_;
+    short height_1e_;
     unsigned char unknown_20_[8];
-    short unknown_28_;
-    short unknown_2a_;
+    short fontSize_28_;
+    short lineHeight_2a_;
     unsigned char unknown_2c_[0x28];
 };
 
 struct Struct_0208bf78_2 {
     unsigned char unknown_0_[8];
-    char* unknown_8_;
+    char* pCharacterData_8_;
     unsigned char unknown_c_[0x80];
     Struct_0208bf78 unknown_8c_;
 };
@@ -89,7 +89,7 @@ struct Struct_0208bf78_2 {
 struct Struct_0208bf78_3 {
     unsigned char unknown_0_[0x1c];
     unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_[3];
 };
 
@@ -100,21 +100,21 @@ struct Struct_02000c9c_25 {
 };
 
 struct Struct_0208bf78_4 {
-    Struct_02000c9c_25* unknown_0_;
-    Struct_0201099c_3 unknown_4_;
+    Struct_02000c9c_25* pAllocators_0_;
+    Struct_0201099c_3 stringList_4_;
     unsigned char unknown_c_[0x10];
-    Struct_0208d550 unknown_1c_;
+    Struct_0208d550 questMessages_1c_;
     unsigned char unknown_2c_[0x90];
-    int unknown_bc_;
+    int loadTaskId_bc_;
     unsigned char unknown_c0_[0x12];
-    short unknown_d2_;
+    short questNumber_d2_;
     unsigned char unknown_d4_;
     unsigned char unknown_d5_;
-    unsigned char unknown_d6_;
+    unsigned char loadStep_d6_;
     unsigned char unknown_d7_[3];
-    unsigned short unknown_da_;
+    unsigned short displayFlags_da_;
     unsigned char unknown_dc_;
-    unsigned char unknown_dd_;
+    unsigned char isExtraQuest_dd_;
     unsigned char unknown_de_;
     unsigned char unknown_df_;
 };
@@ -162,7 +162,7 @@ static inline unsigned char inline_0208bf78_2(QuestManager_02065990_3* arg0, int
 }
 
 static inline Struct_0208bf78_6 inline_0208bf78_3(QuestManager_02065990_3* arg0, unsigned char arg1) {
-    return arg0->unknown_178_[arg1];
+    return arg0->timestamps_178_[arg1];
 }
 
 static inline bool inline_0208bf78_4(unsigned char arg0, int arg1) {
@@ -186,220 +186,220 @@ static inline void inline_0208bf78_6(void* arg0, short arg1, short arg2, int arg
 }
 #endif
 
-// USA: func_0208bf78
-extern "C" ARM void func_0208bf78(Struct_0208bf78_4* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_d6_ == 0) {
-        ResetQuestMessages_0208d854((Struct_0208b9a0*)&arg0->unknown_1c_);
+// USA: LoadQuestDisplay_0208bf78
+extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (display->loadStep_d6_ == 0) {
+        ResetQuestMessages_0208d854((Struct_0208b9a0*)&display->questMessages_1c_);
 #if defined(jpn)
-        arg0->unknown_bc_ = var0->QueueLoadFile(data_020f1234, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f1234, 0);
 #else
-        arg0->unknown_bc_ = var0->QueueLoadFileInGP2(data_020f1120, data_020f113b, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(data_020f1120, data_020f113b, 0);
 #endif
-        arg0->unknown_d6_++;
-    } else if (arg0->unknown_d6_ == 1) {
-        if (!var0->GetTaskStatus(arg0->unknown_bc_)) return;
-        SafeAllocator* var1 = arg0->unknown_0_->inline_0208bf78();
-        var1->Reset();
-        void* var2 = 0;
-        unsigned int var3 = 0;
-        var0->GetLoadedFileByID(arg0->unknown_bc_, &var2, &var3);
-        if (var1 && var2 && var3) {
-            LoadQuestMessages_0208d860(&arg0->unknown_1c_, var1, var2, var3, &arg0->unknown_d2_, 1, 0xfff);
+        display->loadStep_d6_++;
+    } else if (display->loadStep_d6_ == 1) {
+        if (!backgroundLoader->GetTaskStatus(display->loadTaskId_bc_)) return;
+        SafeAllocator* allocator = display->pAllocators_0_->inline_0208bf78();
+        allocator->Reset();
+        void* fileData = 0;
+        unsigned int fileSize = 0;
+        backgroundLoader->GetLoadedFileByID(display->loadTaskId_bc_, &fileData, &fileSize);
+        if (allocator && fileData && fileSize) {
+            LoadQuestMessages_0208d860(&display->questMessages_1c_, allocator, fileData, fileSize, &display->questNumber_d2_, 1, 0xfff);
         }
-        var0->RemoveTask(arg0->unknown_bc_);
-        arg0->unknown_bc_ = -1;
-        arg0->unknown_d6_++;
-        if (!arg0->unknown_dc_) arg0->unknown_d6_ = 4;
-    } else if (arg0->unknown_d6_ == 2) {
-        arg0->unknown_bc_ = var0->QueueLoadFile(data_020f114d, 0);
-        arg0->unknown_d6_++;
-    } else if (arg0->unknown_d6_ == 3) {
-        if (!var0->GetTaskStatus(arg0->unknown_bc_)) return;
-        void* var4;
-        unsigned int var5;
-        var0->GetLoadedFileByID(arg0->unknown_bc_, &var4, &var5);
-        if (var4) {
-            QuestManager_02065990_3* var6 = GetQuestManager_02094d6c();
-            unsigned char var7 = 0;
-            func_02095870(var6, (Struct_02013fb4*)var4, var5, inline_0208bf78_2(var6, arg0->unknown_d2_), &var7);
-            arg0->unknown_dd_ = var7;
+        backgroundLoader->RemoveTask(display->loadTaskId_bc_);
+        display->loadTaskId_bc_ = -1;
+        display->loadStep_d6_++;
+        if (!display->unknown_dc_) display->loadStep_d6_ = 4;
+    } else if (display->loadStep_d6_ == 2) {
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f114d, 0);
+        display->loadStep_d6_++;
+    } else if (display->loadStep_d6_ == 3) {
+        if (!backgroundLoader->GetTaskStatus(display->loadTaskId_bc_)) return;
+        void* questOrderData;
+        unsigned int questOrderSize;
+        backgroundLoader->GetLoadedFileByID(display->loadTaskId_bc_, &questOrderData, &questOrderSize);
+        if (questOrderData) {
+            QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
+            unsigned char isExtraQuest = 0;
+            func_02095870(questManager, (Struct_02013fb4*)questOrderData, questOrderSize, inline_0208bf78_2(questManager, display->questNumber_d2_), &isExtraQuest);
+            display->isExtraQuest_dd_ = isExtraQuest;
         }
-        var0->RemoveTask(arg0->unknown_bc_);
-        arg0->unknown_bc_ = -1;
-        arg0->unknown_d6_++;
-    } else if (arg0->unknown_d6_ == 4) {
-        if (arg0->unknown_d2_ == 9999) {
-            arg0->unknown_bc_ = var0->QueueLoadFile(data_020f116b, 0);
+        backgroundLoader->RemoveTask(display->loadTaskId_bc_);
+        display->loadTaskId_bc_ = -1;
+        display->loadStep_d6_++;
+    } else if (display->loadStep_d6_ == 4) {
+        if (display->questNumber_d2_ == 9999) {
+            display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f116b, 0);
         } else {
-            arg0->unknown_bc_ = var0->QueueLoadFile(data_020f117f, 0);
+            display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f117f, 0);
         }
-        arg0->unknown_d6_++;
-    } else if (arg0->unknown_d6_ == 5) {
-        if (!var0->GetTaskStatus(arg0->unknown_bc_)) return;
-        void* var8[4] = {0};
-        void* var9;
-        void* var10;
-        unsigned int var11;
-        var0->GetLoadedFileByID(arg0->unknown_bc_, &var10, &var11);
-        int var12 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var10));
-        int var13[4];
-        for (int var14 = 0; var14 < var12; var14++) {
-            var8[var14] = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var10), var14, (const char**)(&var9), (unsigned int*)(&var13[var14]));
+        display->loadStep_d6_++;
+    } else if (display->loadStep_d6_ == 5) {
+        if (!backgroundLoader->GetTaskStatus(display->loadTaskId_bc_)) return;
+        void* files[4] = {0};
+        void* fileName;
+        void* pac;
+        unsigned int pacSize;
+        backgroundLoader->GetLoadedFileByID(display->loadTaskId_bc_, &pac, &pacSize);
+        int numFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+        int fileSizes[4];
+        for (int i = 0; i < numFiles; i++) {
+            files[i] = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&fileName), (unsigned int*)(&fileSizes[i]));
         }
-        Struct_0208bf78_2 var15;
-        short var16;
-        short var17;
-        char* var18 = (char*)var8[0];
-        InitTextWindow_0204c684(&var15);
-        var15.unknown_8_ = var18 + 0x10;
-        var15.unknown_8c_.unknown_1c_ = 0x20;
-        var15.unknown_8c_.unknown_1e_ = 0x18;
-        var15.unknown_8c_.unknown_28_ = 0xc;
+        Struct_0208bf78_2 textWindow;
+        short textWidth;
+        short textHeight;
+        char* characterFile = (char*)files[0];
+        InitTextWindow_0204c684(&textWindow);
+        textWindow.pCharacterData_8_ = characterFile + 0x10;
+        textWindow.unknown_8c_.width_1c_ = 0x20;
+        textWindow.unknown_8c_.height_1e_ = 0x18;
+        textWindow.unknown_8c_.fontSize_28_ = 0xc;
 #if defined(jpn)
-        var15.unknown_8c_.unknown_2a_ = 0x15;
+        textWindow.unknown_8c_.lineHeight_2a_ = 0x15;
 #else
-        var15.unknown_8c_.unknown_2a_ = 0x10;
+        textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
 #endif
-        arg0->unknown_da_ &= ~8;
-        if (arg0->unknown_d2_ != 9999) {
+        display->displayFlags_da_ &= ~8;
+        if (display->questNumber_d2_ != 9999) {
             func_0205ec34();
-            QuestManager_02065990_3* var19 = GetQuestManager_02094d6c();
-            short var20 = arg0->unknown_d2_;
-            char var21[8] = {0};
-            sprintf(var21, data_020f1192, var20);
+            QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
+            short questNumber = display->questNumber_d2_;
+            char numberText[8] = {0};
+            sprintf(numberText, data_020f1192, questNumber);
 #if defined(jpn)
-            func_02050678(&var15, 0x18, 0x16, var21, 0xc, 0xf, &var16, &var17);
+            func_02050678(&textWindow, 0x18, 0x16, numberText, 0xc, 0xf, &textWidth, &textHeight);
 #else
-            func_0204f41c(&var15, 0x18, 0x14, var21, 0xc, 0xf, &var16, &var17, 0);
+            func_0204f41c(&textWindow, 0x18, 0x14, numberText, 0xc, 0xf, &textWidth, &textHeight, 0);
 #endif
-            int var22 = GetQuestMessageTitle_0208d9e8((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
-            bool var23 = 0;
-            if (arg0->unknown_dd_ && !IsQuestCompleted_02096088(var19, inline_0208bf78_2(var19, var20))) {
-                if (!IsQuestBitSet_02096100((int)var19, var19->unknown_4a8_, inline_0208bf78_2(var19, var20))) var23 = 1;
+            int text = GetQuestMessageTitle_0208d9e8((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
+            bool isTitleHidden = 0;
+            if (display->isExtraQuest_dd_ && !IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) {
+                if (!IsQuestBitSet_02096100((int)questManager, questManager->acceptedBits_4a8_, inline_0208bf78_2(questManager, questNumber))) isTitleHidden = 1;
             }
-            if (var23) var22 = ((int)((StringList*)(&arg0->unknown_4_))->GetString(3));
+            if (isTitleHidden) text = ((int)((StringList*)(&display->stringList_4_))->GetString(3));
 #if defined(jpn)
-            func_02050678(&var15, 0x48, 0x16, (const char*)var22, 0xc, 0xf, &var16, &var17);
-            int var24 = 0;
+            func_02050678(&textWindow, 0x48, 0x16, (const char*)text, 0xc, 0xf, &textWidth, &textHeight);
+            int idx = 0;
 #else
-            int var24 = 0;
-            func_0204f41c(&var15, 0x30, 0x14, (const char*)var22, 0xc, 0xf, &var16, &var17, var24);
+            int idx = 0;
+            func_0204f41c(&textWindow, 0x30, 0x14, (const char*)text, 0xc, 0xf, &textWidth, &textHeight, idx);
 #endif
-            if (inline_0208bf78_4(inline_0208bf78_2(var19, var20), 2)) {
-                var22 = GetQuestMessageProgressText_0208da18((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20,
-                                                      func_0209618c((QuestManager_0205faf4_7*)var19, inline_0208bf78_2(var19, var20)));
-                var24 = 1;
-                if (IsQuestCompleted_02096088(var19, inline_0208bf78_2(var19, var20))) arg0->unknown_da_ |= 8;
-            } else if (inline_0208bf78_4(inline_0208bf78_2(var19, var20), 3)) {
-                arg0->unknown_da_ |= 8;
-                var22 = func_0208dac4((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
-                var24 = 2;
-            } else if (arg0->unknown_df_ && IsQuestCompleted_02096088(var19, inline_0208bf78_2(var19, var20))) {
-                arg0->unknown_da_ |= 8;
-                var22 = func_0208dac4((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
-                var24 = 2;
+            if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 2)) {
+                text = GetQuestMessageProgressText_0208da18((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber,
+                                                      func_0209618c((QuestManager_0205faf4_7*)questManager, inline_0208bf78_2(questManager, questNumber)));
+                idx = 1;
+                if (IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) display->displayFlags_da_ |= 8;
+            } else if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 3)) {
+                display->displayFlags_da_ |= 8;
+                text = func_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
+                idx = 2;
+            } else if (display->unknown_df_ && IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) {
+                display->displayFlags_da_ |= 8;
+                text = func_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
+                idx = 2;
             } else {
-                unsigned char var25 = inline_0208bf78_2(var19, var20);
-                FlagManager_0205faf4_3* var26 = func_0205ec34();
-                bool var27 = inline_0208bf78_5(var26, var25, 0) || inline_0208bf78_5(var26, var25, 1);
-                if (var27) {
-                    var22 = GetQuestMessageDescription_0208da00((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
-                    if (arg0->unknown_da_ & 0x40) var24 = 1;
-                    if (arg0->unknown_dd_) {
-                        if (inline_0208bf78_4(inline_0208bf78_2(var19, var20), 0)) {
-                            var22 = ((int)((StringList*)(&arg0->unknown_4_))->GetString(4));
-                        } else if (inline_0208bf78_4(inline_0208bf78_2(var19, var20), 1)) {
-                            GameResources* var28 = (GameResources*)GetResources_0200fb8c((int*)GameState::GetInstance());
-                            if (GetQueueHeadType_02046b24((QueueNode_02015438**)var28->unknown_ptr_array_36fc[0]) == 0x2d) {
-                                var22 = GetQuestMessageHint_0208dadc((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
+                unsigned char questId = inline_0208bf78_2(questManager, questNumber);
+                FlagManager_0205faf4_3* flagManager = func_0205ec34();
+                bool isNotYetAccepted = inline_0208bf78_5(flagManager, questId, 0) || inline_0208bf78_5(flagManager, questId, 1);
+                if (isNotYetAccepted) {
+                    text = GetQuestMessageDescription_0208da00((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
+                    if (display->displayFlags_da_ & 0x40) idx = 1;
+                    if (display->isExtraQuest_dd_) {
+                        if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 0)) {
+                            text = ((int)((StringList*)(&display->stringList_4_))->GetString(4));
+                        } else if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 1)) {
+                            GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)GameState::GetInstance());
+                            if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) == 0x2d) {
+                                text = GetQuestMessageHint_0208dadc((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                             }
                         }
                     }
                 } else {
-                    Struct_0205faf4_4* var29 = (Struct_0205faf4_4*)func_0205ec34();
-                    if (func_0206e260(var29, inline_0208bf78_2(var19, var20))) {
-                        var22 = GetQuestMessageDescription_0208da00((QuestMessageList_0208bf78_5*)&arg0->unknown_1c_, var20);
+                    Struct_0205faf4_4* flagManagerForBit = (Struct_0205faf4_4*)func_0205ec34();
+                    if (func_0206e260(flagManagerForBit, inline_0208bf78_2(questManager, questNumber))) {
+                        text = GetQuestMessageDescription_0208da00((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                     }
                 }
             }
-            MessageWindow_020465c0* var30 = GetMessageWindow_020421a0();
-            char* var31 = var30->unknown_60_;
+            MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
+            char* bodyText = messageWindow->unknown_60_;
 #if defined(jpn)
-            memset(var31, 0, 0x800);
+            memset(bodyText, 0, 0x800);
 #else
-            memset(var31, 0, 0x960);
+            memset(bodyText, 0, 0x960);
 #endif
-            Struct_0208bf78_7* var32 = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)var19, inline_0208bf78_2(var19, var20));
-            if (var32) {
-                ClearMessageParams_02046380(var30);
-                if (var32->unknown_2_0_) {
-                    for (int var33 = 0; var33 < 3; var33++) {
-                        int var34 = var32->unknown_a_[var33];
-                        if (var34 > 99) var34 = 99;
-                        SetMessageNumber_020465c0(var30, var33, var34);
+            Struct_0208bf78_7* acceptedQuest = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)questManager, inline_0208bf78_2(questManager, questNumber));
+            if (acceptedQuest) {
+                ClearMessageParams_02046380(messageWindow);
+                if (acceptedQuest->hasProgressNumbers_2_0_) {
+                    for (int i = 0; i < 3; i++) {
+                        int number = acceptedQuest->progressNumbers_a_[i];
+                        if (number > 99) number = 99;
+                        SetMessageNumber_020465c0(messageWindow, i, number);
                     }
                 }
-                for (int var35 = 0; var35 < 2; var35++) {
-                    int var36 = var32->unknown_4_[var35];
-                    if (var36 > 99) var36 = 99;
-                    SetMessageNumber_020465c0(var30, var35 + 3, var36);
+                for (int i = 0; i < 2; i++) {
+                    int number = acceptedQuest->messageNumbers_4_[i];
+                    if (number > 99) number = 99;
+                    SetMessageNumber_020465c0(messageWindow, i + 3, number);
                 }
             }
 #if defined(jpn)
-            func_020474a8(var30, 0xc, (const char*)var22, var31);
-            func_02050678(&var15, 0x13, 0x2e, var31, 0xc, 0xf, &var16, &var17);
+            func_020474a8(messageWindow, 0xc, (const char*)text, bodyText);
+            func_02050678(&textWindow, 0x13, 0x2e, bodyText, 0xc, 0xf, &textWidth, &textHeight);
 #else
-            func_02046608(var30, 0xc, (const char*)var22, var31, 0xe0, 0, 1);
-            func_0204f41c(&var15, 0x10, 0x28, var31, 0xc, 0xf, &var16, &var17, 0);
+            func_02046608(messageWindow, 0xc, (const char*)text, bodyText, 0xe0, 0, 1);
+            func_0204f41c(&textWindow, 0x10, 0x28, bodyText, 0xc, 0xf, &textWidth, &textHeight, 0);
 #endif
-            var15.unknown_8c_.unknown_28_ = 0xa;
-            var15.unknown_8c_.unknown_2a_ = 0x10;
+            textWindow.unknown_8c_.fontSize_28_ = 0xa;
+            textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
 #if defined(jpn)
-            func_02050678(&var15, 0, 0, (const char*)((int)((StringList*)(&arg0->unknown_4_))->GetString(var24)), 0xa, 0xe, &var16, &var17);
+            func_02050678(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight);
 #else
-            func_0204f41c(&var15, 0, 0, (const char*)((int)((StringList*)(&arg0->unknown_4_))->GetString(var24)), 0xa, 0xe, &var16, &var17, 0);
+            func_0204f41c(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight, 0);
 #endif
-            var15.unknown_8c_.unknown_28_ = 8;
-            var15.unknown_8c_.unknown_2a_ = 0x10;
+            textWindow.unknown_8c_.fontSize_28_ = 8;
+            textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
 #if defined(jpn)
-            if (var24) {
-                Struct_0208bf78_6 var37 = inline_0208bf78_3(var19, inline_0208bf78_2(var19, var20));
-                int var41 = var37.unknown_1_3_;
-                int var42 = var37.unknown_2_0_;
-                int var43 = var37.unknown_2_5_;
-                func_0208d42c(arg0, &var15, 0x5c, 0xa8, var37.unknown_0_0_ + 2000, 0xf, 4, 1, 0);
-                func_0208d42c(arg0, &var15, 0x82, 0xa8, var37.unknown_0_7_, 0xf, 2, 1, 0);
-                inline_0208bf78_6(&var15, 0x9a, 0xa8, var41, 0xf);
-                func_0208d42c(arg0, &var15, 0xb7, 0xa8, var42, 0xf, 2, 1, 1);
-                func_0208d42c(arg0, &var15, 0xcf, 0xa8, var43, 0xf, 2, 1, 1);
+            if (idx) {
+                Struct_0208bf78_6 timestamp = inline_0208bf78_3(questManager, inline_0208bf78_2(questManager, questNumber));
+                int day = timestamp.day_1_3_;
+                int hour = timestamp.hour_2_0_;
+                int minute = timestamp.minute_2_5_;
+                func_0208d42c(display, &textWindow, 0x5c, 0xa8, timestamp.year_0_0_ + 2000, 0xf, 4, 1, 0);
+                func_0208d42c(display, &textWindow, 0x82, 0xa8, timestamp.month_0_7_, 0xf, 2, 1, 0);
+                inline_0208bf78_6(&textWindow, 0x9a, 0xa8, day, 0xf);
+                func_0208d42c(display, &textWindow, 0xb7, 0xa8, hour, 0xf, 2, 1, 1);
+                func_0208d42c(display, &textWindow, 0xcf, 0xa8, minute, 0xf, 2, 1, 1);
             }
 #else
-            if (var24) {
-                Struct_0208bf78_6 var37 = inline_0208bf78_3(var19, inline_0208bf78_2(var19, var20));
-                char var38[0x100] = {0};
-                sprintf(var38, data_020f1197, var37.unknown_1_3_, ((int)((StringList*)(&arg0->unknown_4_))->GetString((short)(var37.unknown_0_7_ + 4))), var37.unknown_0_0_ + 2000);
-                func_0204f41c(&var15, 0xc6 - func_020420e8(var38, 0), 0xa8, var38, 8, 0xf, &var16, &var17, 0);
-                func_0208d42c(arg0, &var15, 0xd7, 0xa8, var37.unknown_2_0_, 0xf, 2, 1, 1);
-                func_0208d42c(arg0, &var15, 0xda, 0xa8, var37.unknown_2_5_, 0xf, 2, 0, 1);
+            if (idx) {
+                Struct_0208bf78_6 timestamp = inline_0208bf78_3(questManager, inline_0208bf78_2(questManager, questNumber));
+                char dateText[0x100] = {0};
+                sprintf(dateText, data_020f1197, timestamp.day_1_3_, ((int)((StringList*)(&display->stringList_4_))->GetString((short)(timestamp.month_0_7_ + 4))), timestamp.year_0_0_ + 2000);
+                func_0204f41c(&textWindow, 0xc6 - func_020420e8(dateText, 0), 0xa8, dateText, 8, 0xf, &textWidth, &textHeight, 0);
+                func_0208d42c(display, &textWindow, 0xd7, 0xa8, timestamp.hour_2_0_, 0xf, 2, 1, 1);
+                func_0208d42c(display, &textWindow, 0xda, 0xa8, timestamp.minute_2_5_, 0xf, 2, 0, 1);
             }
 #endif
         }
-        Struct_0208bf78_3 var39;
-        ((BGLayer*)((BGLayer_02020cb8*)&var39))->Reset();
-        ((BGLayer*)((unsigned char*)&var39))->ConfigureTextMode(0);
-        var39.unknown_1c_0_ = 1;
-        var39.unknown_1c_4_ = 0;
-        ((BGLayer*)(&var39))->SetPriority(0);
-        ((BGLayer*)((BGLayer_02020cb8_5*)&var39))->SetOffset(0, 0);
+        Struct_0208bf78_3 bgLayer;
+        ((BGLayer*)((BGLayer_02020cb8*)&bgLayer))->Reset();
+        ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
+        bgLayer.unknown_1c_0_ = 1;
+        bgLayer.bgIndex_1c_4_ = 0;
+        ((BGLayer*)(&bgLayer))->SetPriority(0);
+        ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
         SetBG0SubControl_0208c9cc(0, 0, 15, 0, 0);
-        for (int var40 = 0; var40 < var12; var40++) {
-            ((BGLayer*)(&var39))->ProcessGraphicsFileMetadata((const void*)((char*)var8[var40]));
-            ((BGLayer*)((BGLayer_02020cb8_6*)&var39))->StageGraphicsFileBuffer((const void*)((char*)var8[var40]));
+        for (int i = 0; i < numFiles; i++) {
+            ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)files[i]));
+            ((BGLayer*)((BGLayer_02020cb8_6*)&bgLayer))->StageGraphicsFileBuffer((const void*)((char*)files[i]));
         }
-        var0->RemoveTask(arg0->unknown_bc_);
-        arg0->unknown_bc_ = -1;
-        arg0->unknown_da_ &= ~0x20;
-        arg0->unknown_d6_ = 0;
+        backgroundLoader->RemoveTask(display->loadTaskId_bc_);
+        display->loadTaskId_bc_ = -1;
+        display->displayFlags_da_ &= ~0x20;
+        display->loadStep_d6_ = 0;
     }
 }
