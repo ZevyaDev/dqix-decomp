@@ -6,7 +6,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov024_021f8f20;
 typedef void (Struct_ov024_021f8f20::*Type_ov024_021f8f20)(unsigned short id, GameObject* combatant, unsigned short* state);
