@@ -123,7 +123,7 @@ struct Struct_ov003_0215582c_7 {
 
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" struct Struct_ov003_0215582c* func_02053c6c(unsigned char* gameObject);
-extern "C" int func_ov003_02155e14(int arg0, int arg1);
+extern "C" int GetVocationItemIds_ov003_02155e14(int itemIdTable, int vocation);
 extern "C" short* GetEquippedItems_02052e14(struct PartyMember_02052e14* gameObject);
 extern "C" int AddEquipmentToBag_0207c378(void* bag, int itemId, int count, int category);
 extern "C" int func_ov003_02156034(void* arg0);
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov003_0215582c(struct Struct_ov003_0215582c_5* arg0) {
         arg0->unknown_334_ = (float)var7 / (float)var5;
     }
 
-    short* var8 = (short*)func_ov003_02155e14((int)var4, var2->unknown_150_->unknown_950_);
+    short* var8 = (short*)GetVocationItemIds_ov003_02155e14((int)var4, var2->unknown_150_->unknown_950_);
     short* var9 = GetEquippedItems_02052e14((struct PartyMember_02052e14*)var2);
     if (var8 != NULL && var9 != NULL) {
         var8[0] = var9[7];
@@ -228,7 +228,7 @@ extern "C" ARM void func_ov003_0215582c(struct Struct_ov003_0215582c_5* arg0) {
     }
 
     int var19 = 0;
-    var8 = (short*)func_ov003_02155e14((int)var4, func_ov003_02156034(arg0));
+    var8 = (short*)GetVocationItemIds_ov003_02155e14((int)var4, func_ov003_02156034(arg0));
     if (var8 != NULL) {
         if (var8[0] == var9[7] && var8[1] == var9[0] && var8[2] == var9[8] && var8[3] == var9[6] &&
             var8[4] == var9[4] && var8[5] == var9[1] && var8[6] == var9[5] && var8[7] == var9[9]) {

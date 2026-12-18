@@ -10,17 +10,17 @@ enum { Enum_ov003_02155f40_2384 = 0x950 };
 
 extern "C" void* func_ov003_02156034(void* arg0);
 
-// USA: func_ov003_02155f40
-extern "C" ARM int func_ov003_02155f40(void* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetPartyMemberByIndex(arg1);
-    int var2;
-    if (var1 != NULL) {
-        void* var3 = *(void**)((char*)var1 + Enum_ov003_02155f40_336);
-        int var4 = *(int*)((char*)var3 + Enum_ov003_02155f40_2384);
-        var2 = (var4 == (int)func_ov003_02156034(arg0)) ? 1 : 0;
+// USA: IsSelectedVocationCurrent_ov003_02155f40
+extern "C" ARM int IsSelectedVocationCurrent_ov003_02155f40(void* abbey, int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+    int isCurrent;
+    if (partyMember != NULL) {
+        void* partyMemberData = *(void**)((char*)partyMember + Enum_ov003_02155f40_336);
+        int vocation = *(int*)((char*)partyMemberData + Enum_ov003_02155f40_2384);
+        isCurrent = (vocation == (int)func_ov003_02156034(abbey)) ? 1 : 0;
     } else {
-        var2 = 0;
+        isCurrent = 0;
     }
-    return var2;
+    return isCurrent;
 }
