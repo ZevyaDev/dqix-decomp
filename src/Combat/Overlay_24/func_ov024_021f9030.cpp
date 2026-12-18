@@ -103,14 +103,14 @@ struct Struct_ov024_021fefc2 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int func_ov024_021e6798(GameObject* arg0);
 extern "C" Struct_ov024_021f9030_4* GetBattleCommand_02053dc0(Struct_02053dc0* partyMember);
 extern "C" Struct_ov024_021f9030_7* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(Struct_ov024_021f9030_5* battle, int combatantIndex, int isConfusionCounted);
-extern "C" void func_ov024_021f7478(Struct_ov024_021f9030_2* arg0);
+extern "C" void PrepareTacticAI_ov024_021f7478(Struct_ov024_021f9030_2* tacticAI);
 extern "C" int func_ov024_021f8874(Struct_ov024_021f9030_2* arg0, Struct_ov024_021f9030_7* arg1, GameObject* arg2, int* arg3);
 extern "C" void func_ov024_021fa7ec(Struct_ov024_021f9030_2* arg0, float* arg1, float* arg2, float* arg3,
                                     int* arg4, float arg5, float arg6, int arg7,
@@ -156,7 +156,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
     }
     int var14 = arg0->unknown_6_ == 2;
     int var15 = arg0->unknown_6_ == 3;
-    func_ov024_021f7478(arg0);
+    PrepareTacticAI_ov024_021f7478(arg0);
     int var16;
     var8 = 0;
     var9 = 0;

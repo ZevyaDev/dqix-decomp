@@ -8,7 +8,7 @@
 #endif
 
 struct Struct_02077788_2;
-extern "C" int func_02077a20(struct Struct_02077788_2* arg0);
+extern "C" int GetFieldMonsterSize_02077a20(struct Struct_02077788_2* monster);
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
@@ -84,7 +84,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
         Vector3fix var12 = func_02034104(var2);
         int var13 = var2->obj3D_.GetRadius();
         int var14 = arg0->base_0_.gameObject_0_.obj3D_0_.GetScale().x * 15;
-        int var15 = func_02077a20((struct Struct_02077788_2*)arg0) >> 1;
+        int var15 = GetFieldMonsterSize_02077a20((struct Struct_02077788_2*)arg0) >> 1;
         int var16 = (int)(((long long)var15 * var14 + 0x800) >> 12) + (var13 >> 1);
         int var17 = Vector3fix_Distance(&var12, &arg0->base_0_.gameObject_0_.obj3D_0_.position_);
         if (var17 != 0 && var16 > var17) {

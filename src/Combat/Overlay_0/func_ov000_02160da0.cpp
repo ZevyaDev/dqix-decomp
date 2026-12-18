@@ -20,10 +20,10 @@ struct BattleScene_ov000_02160da0 {
     short unknown_7730_;
 };
 
-// USA: func_ov000_02160da0
-extern "C" ARM void func_ov000_02160da0(BattleScene_ov000_02160da0* arg0) {
-    arg0->unknown_ea8_ = 0x12;
-    arg0->step_eac_ = 0;
+// USA: QueueTurnProcessingLoad_ov000_02160da0
+extern "C" ARM void QueueTurnProcessingLoad_ov000_02160da0(BattleScene_ov000_02160da0* battleScene) {
+    battleScene->unknown_ea8_ = 0x12;
+    battleScene->step_eac_ = 0;
     data_ov000_02184220 = 1;
-    arg0->unknown_7730_ = BackgroundLoader::GetInstance()->QueueLoadOverlay(OVERLAY_ID(24));
+    battleScene->unknown_7730_ = BackgroundLoader::GetInstance()->QueueLoadOverlay(OVERLAY_ID(24));
 }

@@ -124,14 +124,14 @@ extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
 extern "C" int func_02053cdc(int* arg0);
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" int func_02039760(void* arg0);
-extern "C" int func_02077a20(Struct_02077788_2* arg0);
+extern "C" int GetFieldMonsterSize_02077a20(Struct_02077788_2* monster);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
-extern "C" short func_ov017_021a4754(Vector3fix* arg0, int arg1, Vector3fix* arg2);
+extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix* position, int facing, Vector3fix* targetPosition);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02196430_8* gameResources, Struct_ov017_02196430_4* candidate);
 extern "C" int func_ov017_0219735c(unsigned char* arg0, unsigned short arg1);
 extern "C" int func_020795cc(unsigned char* arg0);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
-extern "C" int func_ov017_02196fc8(GameObject* arg0, GameObject* arg1, int arg2);
+extern "C" int AreObjectsTouching_ov017_02196fc8(GameObject* object, GameObject* other, int margin);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
@@ -144,7 +144,7 @@ extern "C" Struct_ov017_02196430_6* FindBattleJoinRecord_0207d9bc(BattleJoinReco
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char* arg0);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(Struct_ov017_02196430_5* request, int monsterIndex);
-extern "C" int func_ov017_021970a0(int arg0);
+extern "C" int RollSurpriseSide_ov017_021970a0(int surpriseSide);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, Struct_ov017_02196430_5* request);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
@@ -235,7 +235,7 @@ extern "C" ARM int func_ov017_02196430(GameResources* arg0) {
                     var27->unknown_0_.position_.y + var30 < var4->unknown_0_.position_.y) {
                     var28 = 0;
                 } else {
-                    int var31 = (var4->unknown_0_.GetRadius() >> 1) + (func_02077a20((Struct_02077788_2*)var27) >> 1);
+                    int var31 = (var4->unknown_0_.GetRadius() >> 1) + (GetFieldMonsterSize_02077a20((Struct_02077788_2*)var27) >> 1);
                     int var32 = Vector3fix_Distance(&var4->unknown_0_.position_, &var27->unknown_0_.position_);
                     Vector3fix_Subtract(&var4->unknown_0_.position_, &var27->unknown_0_.position_, &var21);
                     Vector3fix_Normalize(&var21, &var21);
@@ -252,7 +252,7 @@ extern "C" ARM int func_ov017_02196430(GameResources* arg0) {
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var15);
                     var15.unknown_0_ = 9;
                     var15.unknown_2_ = var27->unknown_0_.unknown_4_;
-                    var15.unknown_10_ = func_ov017_021a4754(&var4->unknown_0_.position_, (short)var4->unknown_0_.rotation_.y, &var27->unknown_0_.position_);
+                    var15.unknown_10_ = GetAbsoluteAngleToTarget_ov017_021a4754(&var4->unknown_0_.position_, (short)var4->unknown_0_.rotation_.y, &var27->unknown_0_.position_);
                     if (var15.unknown_10_ < 0x1922) {
                         SubmitInteractionPrompt_ov017_0219b33c(var0, &var15);
                     }
@@ -273,12 +273,12 @@ extern "C" ARM int func_ov017_02196430(GameResources* arg0) {
                     if (var14 != 0) {
                         continue;
                     }
-                    if (!func_ov017_02196fc8((GameObject*)var4, (GameObject*)var27, 0)) {
+                    if (!AreObjectsTouching_ov017_02196fc8((GameObject*)var4, (GameObject*)var27, 0)) {
                         continue;
                     }
                 }
             } else {
-                if (!func_ov017_02196fc8((GameObject*)var4, (GameObject*)var27, 0x1000)) {
+                if (!AreObjectsTouching_ov017_02196fc8((GameObject*)var4, (GameObject*)var27, 0x1000)) {
                     continue;
                 }
                 if (!var27->unknown_0_.IsVisible()) {
@@ -321,11 +321,11 @@ extern "C" ARM int func_ov017_02196430(GameResources* arg0) {
             }
             var26 = var27->unknown_16a_;
             var23 = 1;
-            if (9007.6f < (float)func_ov017_021a4754(&var27->unknown_0_.position_, (short)var27->unknown_0_.rotation_.y, &var4->unknown_0_.position_)) {
+            if (9007.6f < (float)GetAbsoluteAngleToTarget_ov017_021a4754(&var27->unknown_0_.position_, (short)var27->unknown_0_.rotation_.y, &var4->unknown_0_.position_)) {
                 var11 = 1;
                 break;
             }
-            if (9007.6f < (float)func_ov017_021a4754(&var4->unknown_0_.position_, (short)var4->unknown_0_.rotation_.y, &var27->unknown_0_.position_)) {
+            if (9007.6f < (float)GetAbsoluteAngleToTarget_ov017_021a4754(&var4->unknown_0_.position_, (short)var4->unknown_0_.rotation_.y, &var27->unknown_0_.position_)) {
                 var11 = 2;
             }
             break;
@@ -380,7 +380,7 @@ extern "C" ARM int func_ov017_02196430(GameResources* arg0) {
         if (var25) {
             var18.unknown_f_ = 0;
         } else {
-            var18.unknown_f_ = func_ov017_021970a0(var11);
+            var18.unknown_f_ = RollSurpriseSide_ov017_021970a0(var11);
         }
         GameObject* var35 = var1->GetMaybeFieldMonsterByIndex(var12);
         if (var35 != NULL) {

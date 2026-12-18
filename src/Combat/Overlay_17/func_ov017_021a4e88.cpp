@@ -61,14 +61,14 @@ extern "C" Struct_ov017_021a4e88_3* GetNPCPlacement_02040538(NPC_0203e0a0*);
 extern "C" Struct_ov017_021a4e88_4* FindNPCById_0203df78(void* npcManager, int id);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
 struct Struct_ov009_0218aa28;
-extern "C" short func_ov017_021a4700(Struct_ov009_0218aa28*, int, Struct_ov009_0218aa28*);
+extern "C" short GetAngleToTarget_ov017_021a4700(Struct_ov009_0218aa28*, int, Struct_ov009_0218aa28*);
 extern "C" unsigned char* GetNPCData_02040528(int*);
 int fix32abs(int x);
 
 static inline short inline_ov017_021a4e88(Type_ov017_021a4e88* arg0, int arg1, Struct_ov017_021a4e88_4* arg2) {
     Type_ov017_021a4e88 var0;
     GetNPCPosition_020406f8((Struct_0203de84*)&var0, (NPC_0203de84_2*)arg2);
-    return func_ov017_021a4700((Struct_ov009_0218aa28*)arg0, arg1, (Struct_ov009_0218aa28*)&var0);
+    return GetAngleToTarget_ov017_021a4700((Struct_ov009_0218aa28*)arg0, arg1, (Struct_ov009_0218aa28*)&var0);
 }
 
 // USA: func_ov017_021a4e88

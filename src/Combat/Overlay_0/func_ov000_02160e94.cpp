@@ -16,15 +16,15 @@
 
 extern int data_ov000_02184220;
 
-// USA: func_ov000_02160e94
-extern "C" ARM void func_ov000_02160e94(void* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (((BackgroundLoader*)(var0))->GetTaskStatus((int)(*(short*)((char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_1))) >= 0) {
+// USA: UpdateActionDisplayLoad_ov000_02160e94
+extern "C" ARM void UpdateActionDisplayLoad_ov000_02160e94(void* battleScene) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(*(short*)((char*)battleScene + REGION_OFFSET_0 + REGION_OFFSET_1))) >= 0) {
         return;
     }
-    ((BackgroundLoader*)(var0))->RemoveTask((int)(*(short*)((char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_1)));
-    *(short*)((char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_1) = -1;
-    *(int*)((char*)arg0 + REGION_OFFSET_2) = 0x8;
-    *(int*)((char*)arg0 + REGION_OFFSET_3) = 0;
+    ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(short*)((char*)battleScene + REGION_OFFSET_0 + REGION_OFFSET_1)));
+    *(short*)((char*)battleScene + REGION_OFFSET_0 + REGION_OFFSET_1) = -1;
+    *(int*)((char*)battleScene + REGION_OFFSET_2) = 0x8;
+    *(int*)((char*)battleScene + REGION_OFFSET_3) = 0;
     data_ov000_02184220 = 1;
 }
