@@ -47,20 +47,20 @@ struct Struct_ov009_021842a0_2 {
     char unknown_0_[R(0x1bc, 0x1f8)];
     Struct_02081870_2 unknown_1f8_[2];
     char unknown_370_[0x7f8 - 0x370];
-    void* unknown_7f8_;
+    void* pShownModel_7f8_;
     void* unknown_7fc_;
     char unknown_800_[0x878 - 0x800];
-    Object3D unknown_878_;
-    char unknown_924_[0x2c8];
+    Object3D wingsModel_878_;
+    char camera_924_[0x2c8];
     char unknown_bec_[0xc58 - 0xbec];
     signed char unknown_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[0xcd8 - 0xc5a];
-    Object3D unknown_cd8_;
+    Object3D effectModel_cd8_;
     unsigned char unknown_d84_;
     unsigned char unknown_d85_;
     char unknown_d86_[0xd9c - 0xd86];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
 
     void inline_ov009_021842a0();
 };
@@ -81,7 +81,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_2* arg0)
     if (var0 == 0)
         var0 = 1;
     if (arg0->unknown_c58_ != 0)
-        UpdateFollowCamera_020a20d8(arg0->unknown_924_);
+        UpdateFollowCamera_020a20d8(arg0->camera_924_);
     if (arg0->unknown_c58_ == 9 && arg0->unknown_c59_ == 2)
     {
         Struct_ov006_02158478* var1 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)&arg0->unknown_1f8_[1]);
@@ -90,13 +90,13 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_2* arg0)
     }
     UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[0], var0);
     arg0->unknown_d85_ = UpdateTextWindowManager_0205d0e0(&arg0->unknown_1f8_[1], var0);
-    if (arg0->unknown_d9c_ & 0x200)
+    if (arg0->flags_d9c_ & 0x200)
     {
-        arg0->unknown_878_.AdvanceEffects();
-        arg0->unknown_cd8_.AdvanceEffects();
+        arg0->wingsModel_878_.AdvanceEffects();
+        arg0->effectModel_cd8_.AdvanceEffects();
     }
-    if (arg0->unknown_7f8_ != NULL)
-        func_ov023_021e5020(arg0->unknown_7f8_);
+    if (arg0->pShownModel_7f8_ != NULL)
+        func_ov023_021e5020(arg0->pShownModel_7f8_);
     if (arg0->unknown_7fc_ != NULL)
         func_ov023_021e5020(arg0->unknown_7fc_);
     func_ov009_02188604(arg0, var0);

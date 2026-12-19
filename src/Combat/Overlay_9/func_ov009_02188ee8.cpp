@@ -37,9 +37,9 @@ struct Struct_ov009_02187b34 {
     unsigned char unknown_14_4_ : 4;
     unsigned char unknown_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
-    short unknown_16_, unknown_18_, unknown_1a_;
+    short unknown_16_, widthScale_18_, heightScale_1a_;
 };
-struct Struct_ov005_0215840c_2 { char unknown_0_[0x488]; Struct_ov009_02187b34 unknown_488_; };
+struct Struct_ov005_0215840c_2 { char unknown_0_[0x488]; Struct_ov009_02187b34 appearance_488_; };
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 #define RESET_NAVIGATION(columns, rows, total, selected) \
@@ -218,7 +218,7 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
         if (arg0->step_c58_ != 8 || !var4) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
         func_ov009_02188944(arg0, var1);
         if (arg0->step_c58_ == 1) {
-            Struct_ov009_02187b34* var11 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->unknown_488_;
+            Struct_ov009_02187b34* var11 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->appearance_488_;
             arg0->flags_d9c_ |= 0x60000;
             unsigned char var12 = inline_ov009_02188ee8(arg0);
             var11->unknown_14_1_ = var12;
@@ -278,9 +278,9 @@ struct Struct_ov009_02187b34 {
     unsigned char unknown_14_4_ : 4;
     unsigned char unknown_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
-    short unknown_16_, unknown_18_, unknown_1a_;
+    short unknown_16_, widthScale_18_, heightScale_1a_;
 };
-struct Struct_ov005_0215840c_2 { char unknown_0_[0x488]; Struct_ov009_02187b34 unknown_488_; };
+struct Struct_ov005_0215840c_2 { char unknown_0_[0x488]; Struct_ov009_02187b34 appearance_488_; };
 struct Struct_ov009_02188ee8_3 { char unknown_0_[0x800]; Struct_ov009_02188ee8 unknown_800_; };
 struct Struct_ov009_021842a0_2 {
     char unknown_0_[0xbc];
@@ -292,12 +292,12 @@ struct Struct_ov009_021842a0_2 {
     short unknown_c4c_, unknown_c4e_, unknown_c50_, unknown_c52_, unknown_c54_, unknown_c56_;
     signed char unknown_c58_;
     char unknown_c59_[0xd88 - 0xc59];
-    Struct_ov005_0215840c_2* unknown_d88_;
+    Struct_ov005_0215840c_2* pMemberData_d88_;
     int unknown_d8c_;
     char unknown_d90_[0xc];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     signed char unknown_da0_[3];
-    unsigned char unknown_da3_;
+    unsigned char gender_da3_;
     unsigned char unknown_da4_[2], unknown_da6_[2], unknown_da8_[2], unknown_daa_[2], unknown_dac_[2], unknown_dae_[2];
     char unknown_db0_[5];
     unsigned char unknown_db5_;
@@ -326,13 +326,13 @@ extern "C" int func_ov009_02188b14(Struct_ov009_021842a0_2*, int, int);
     arg0->unknown_c50_ = 16; \
     arg0->unknown_c52_ = 16
 
-static inline unsigned char inline_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_daa_[arg0->unknown_da3_]; }
-static inline unsigned char inline_ov009_02188ee8_2(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_da8_[arg0->unknown_da3_]; }
-static inline unsigned char inline_ov009_02188ee8_3(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_dae_[arg0->unknown_da3_]; }
+static inline unsigned char inline_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_daa_[arg0->gender_da3_]; }
+static inline unsigned char inline_ov009_02188ee8_2(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_da8_[arg0->gender_da3_]; }
+static inline unsigned char inline_ov009_02188ee8_3(Struct_ov009_021842a0_2* arg0) { return arg0->unknown_dae_[arg0->gender_da3_]; }
 
 // USA: func_ov009_02188ee8
 extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
-    arg0->unknown_d9c_ &= ~0x60;
+    arg0->flags_d9c_ &= ~0x60;
     int var15 = -1;
     int var16 = -1;
     int var17, var18;
@@ -343,22 +343,22 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
         var16 = func_ov009_02189854(arg0, var17, var18);
         arg0->unknown_d8c_ = var16;
         if ((unsigned int)(var16 + 3) <= 1) {
-            if (var16 == -2) arg0->unknown_d9c_ |= 0x20;
-            else if (var16 == -3) arg0->unknown_d9c_ |= 0x40;
+            if (var16 == -2) arg0->flags_d9c_ |= 0x20;
+            else if (var16 == -3) arg0->flags_d9c_ |= 0x40;
             var15 = var16;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         } else if (var16 >= 101 && var16 <= 108) {
             var15 = var16;
-            if (var16 - 100 <= arg0->unknown_da0_[arg0->unknown_da3_] && var16 - 100 != arg0->unknown_c58_)
+            if (var16 - 100 <= arg0->unknown_da0_[arg0->gender_da3_] && var16 - 100 != arg0->unknown_c58_)
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         } else if (var16 >= 0) {
             SetMenuCursorIndex_0205bb04(&arg0->unknown_3ec_.unknown_800_, var16);
             if (arg0->unknown_c58_ == 8) {
-                if (arg0->unknown_d9c_ & 0x200000) {
-                    arg0->unknown_d9c_ &= ~0x200000;
+                if (arg0->flags_d9c_ & 0x200000) {
+                    arg0->flags_d9c_ &= ~0x200000;
                     var15 = -2;
                 }
-                arg0->unknown_d9c_ |= 0x100;
+                arg0->flags_d9c_ |= 0x100;
             }
             arg0->unknown_c54_ = arg0->unknown_c4c_;
             arg0->unknown_c56_ = arg0->unknown_c4e_;
@@ -374,13 +374,13 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
             int var22 = arg0->unknown_3ec_.unknown_800_.unknown_c_;
             int var23 = GetMenuCursorItemCount_0205bafc(&arg0->unknown_3ec_.unknown_800_);
             if (var22 == 1 && var23 == 8) {
-                if (var16 >= arg0->unknown_da0_[arg0->unknown_da3_]) {
-                    SetMenuCursorIndex_0205bb04(&arg0->unknown_3ec_.unknown_800_, arg0->unknown_da0_[arg0->unknown_da3_] - 1);
-                    var16 = arg0->unknown_da0_[arg0->unknown_da3_] - 1;
+                if (var16 >= arg0->unknown_da0_[arg0->gender_da3_]) {
+                    SetMenuCursorIndex_0205bb04(&arg0->unknown_3ec_.unknown_800_, arg0->unknown_da0_[arg0->gender_da3_] - 1);
+                    var16 = arg0->unknown_da0_[arg0->gender_da3_] - 1;
                 }
                 if (g_keyManager.TestKeysPressed(0x80)) {
                     RESET_NAVIGATION(11, 6, 66, 0);
-                    arg0->unknown_d9c_ |= 0x2000;
+                    arg0->flags_d9c_ |= 0x2000;
                     if (arg0->unknown_bc_) arg0->unknown_c0_->unknown_0_ = arg0->unknown_bc_;
                     arg0->unknown_c0_->unknown_18_ = 0;
                     arg0->unknown_c0_->unknown_1c_ = 0;
@@ -389,7 +389,7 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
                 if (var16 >= 0) { TAB_CURSOR(var16); }
                 if (g_keyManager.TestKeysPressed(1)) {
                     var15 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->unknown_3ec_.unknown_800_) + 101;
-                    if (var15 - 100 <= arg0->unknown_da0_[arg0->unknown_da3_] && var15 - 100 != arg0->unknown_c58_)
+                    if (var15 - 100 <= arg0->unknown_da0_[arg0->gender_da3_] && var15 - 100 != arg0->unknown_c58_)
                         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
                 }
                 return var15;
@@ -405,20 +405,20 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
             int var24 = arg0->unknown_3ec_.unknown_800_.unknown_c_;
             int var25 = GetMenuCursorItemCount_0205bafc(&arg0->unknown_3ec_.unknown_800_);
             if (var24 == 1 && var25 == 8) {
-                if (var16 >= arg0->unknown_da0_[arg0->unknown_da3_]) {
-                    SetMenuCursorIndex_0205bb04(&arg0->unknown_3ec_.unknown_800_, arg0->unknown_da0_[arg0->unknown_da3_] - 1);
-                    var16 = arg0->unknown_da0_[arg0->unknown_da3_] - 1;
+                if (var16 >= arg0->unknown_da0_[arg0->gender_da3_]) {
+                    SetMenuCursorIndex_0205bb04(&arg0->unknown_3ec_.unknown_800_, arg0->unknown_da0_[arg0->gender_da3_] - 1);
+                    var16 = arg0->unknown_da0_[arg0->gender_da3_] - 1;
                 }
                 if (g_keyManager.TestKeysPressed(0x80)) {
                     ConfigureStepCursor_ov009_02188c2c(arg0);
-                    arg0->unknown_d9c_ |= 0x2000;
+                    arg0->flags_d9c_ |= 0x2000;
                     SetCursorRectToItem_ov009_02188e70(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->unknown_3ec_.unknown_800_));
                     return -1;
                 }
                 if (var16 >= 0) { TAB_CURSOR(var16); }
                 if (g_keyManager.TestKeysPressed(1)) {
                     var15 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->unknown_3ec_.unknown_800_) + 101;
-                    if (var15 - 100 <= arg0->unknown_da0_[arg0->unknown_da3_] && var15 - 100 != arg0->unknown_c58_)
+                    if (var15 - 100 <= arg0->unknown_da0_[arg0->gender_da3_] && var15 - 100 != arg0->unknown_c58_)
                         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
                 } else if (g_keyManager.TestKeysPressed(2)) var15 = -3;
                 if (var15 == 108) SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&arg0->unknown_3ec_.unknown_800_, 11, 6, 0);
@@ -428,7 +428,7 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
                 RESET_NAVIGATION(8, 1, 8, arg0->unknown_c58_ - 1);
                 controls->unknown_800_.unknown_3c_ = 0;
                 TAB_CURSOR(arg0->unknown_c58_ - 1);
-                arg0->unknown_d9c_ |= 0x2000;
+                arg0->flags_d9c_ |= 0x2000;
                 return -1;
             }
             if (g_keyManager.TestKeysPressed(1)) {
@@ -437,39 +437,39 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
             } else if (g_keyManager.TestKeysPressed(2)) var15 = -3;
         }
     }
-    arg0->unknown_d9c_ &= ~0x10;
+    arg0->flags_d9c_ &= ~0x10;
     if (var16 >= 0 && !(var16 >= 101 && var16 <= 108)) {
-        unsigned char* var26 = &arg0->unknown_da3_;
+        unsigned char* var26 = &arg0->gender_da3_;
         switch (arg0->unknown_c58_) {
         case 8: break;
-        case 1: { if (*var26 != var16) arg0->unknown_d9c_ |= 0x10; *var26 = var16; break; }
-        case 2: { unsigned char* var27 = arg0->unknown_da4_; int var28 = arg0->unknown_da3_; unsigned char var29 = var27[var28]; if (var29 != var16) arg0->unknown_d9c_ |= 0x10; var27[var28] = var16; break; }
-        case 3: { unsigned char* var30 = arg0->unknown_dac_; int var31 = arg0->unknown_da3_; unsigned char var32 = var30[var31]; if (var32 != var16) arg0->unknown_d9c_ |= 0x10; var30[var31] = var16; break; }
-        case 4: { unsigned char* var33 = arg0->unknown_dae_; int var34 = arg0->unknown_da3_; unsigned char var35 = var33[var34]; if (var35 != var16) arg0->unknown_d9c_ |= 0x10; var33[var34] = var16; break; }
-        case 5: { unsigned char* var36 = arg0->unknown_da6_; int var37 = arg0->unknown_da3_; unsigned char var38 = var36[var37]; if (var38 != var16) arg0->unknown_d9c_ |= 0x10; var36[var37] = var16; break; }
-        case 6: { unsigned char* var39 = arg0->unknown_daa_; int var40 = arg0->unknown_da3_; unsigned char var41 = var39[var40]; if (var41 != var16) arg0->unknown_d9c_ |= 0x10; var39[var40] = var16; break; }
-        case 7: { unsigned char* var42 = arg0->unknown_da8_; int var43 = arg0->unknown_da3_; unsigned char var44 = var42[var43]; if (var44 != var16) arg0->unknown_d9c_ |= 0x10; var42[var43] = var16; break; }
+        case 1: { if (*var26 != var16) arg0->flags_d9c_ |= 0x10; *var26 = var16; break; }
+        case 2: { unsigned char* var27 = arg0->unknown_da4_; int var28 = arg0->gender_da3_; unsigned char var29 = var27[var28]; if (var29 != var16) arg0->flags_d9c_ |= 0x10; var27[var28] = var16; break; }
+        case 3: { unsigned char* var30 = arg0->unknown_dac_; int var31 = arg0->gender_da3_; unsigned char var32 = var30[var31]; if (var32 != var16) arg0->flags_d9c_ |= 0x10; var30[var31] = var16; break; }
+        case 4: { unsigned char* var33 = arg0->unknown_dae_; int var34 = arg0->gender_da3_; unsigned char var35 = var33[var34]; if (var35 != var16) arg0->flags_d9c_ |= 0x10; var33[var34] = var16; break; }
+        case 5: { unsigned char* var36 = arg0->unknown_da6_; int var37 = arg0->gender_da3_; unsigned char var38 = var36[var37]; if (var38 != var16) arg0->flags_d9c_ |= 0x10; var36[var37] = var16; break; }
+        case 6: { unsigned char* var39 = arg0->unknown_daa_; int var40 = arg0->gender_da3_; unsigned char var41 = var39[var40]; if (var41 != var16) arg0->flags_d9c_ |= 0x10; var39[var40] = var16; break; }
+        case 7: { unsigned char* var42 = arg0->unknown_da8_; int var43 = arg0->gender_da3_; unsigned char var44 = var42[var43]; if (var44 != var16) arg0->flags_d9c_ |= 0x10; var42[var43] = var16; break; }
         }
     }
-    if (arg0->unknown_d9c_ & 0x10) {
+    if (arg0->flags_d9c_ & 0x10) {
         if (arg0->unknown_c58_ != 8 || !var19) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
         func_ov009_02188944(arg0, var16);
         if (arg0->unknown_c58_ == 1) {
-            Struct_ov009_02187b34* var45 = &arg0->unknown_d88_->unknown_488_;
-            arg0->unknown_d9c_ |= 0x60000;
+            Struct_ov009_02187b34* var45 = &arg0->pMemberData_d88_->appearance_488_;
+            arg0->flags_d9c_ |= 0x60000;
             unsigned char var46 = inline_ov009_02188ee8(arg0);
             var45->unknown_14_1_ = var46;
             unsigned char var47 = inline_ov009_02188ee8_2(arg0);
             var45->unknown_14_4_ = var47;
             unsigned char var48 = inline_ov009_02188ee8_3(arg0);
             var45->unknown_15_0_ = var48;
-            var45->unknown_0_[2] = func_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->unknown_da3_]) + 0x233c;
-            var45->unknown_0_[3] = func_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->unknown_da3_]) + 0x2328;
+            var45->unknown_0_[2] = func_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->gender_da3_]) + 0x233c;
+            var45->unknown_0_[3] = func_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var19) SetCursorRectToItem_ov009_02188e70(arg0, var16);
-        arg0->unknown_d9c_ |= 0x6100;
+        arg0->flags_d9c_ |= 0x6100;
     }
-    if (var15 == 108 && var15 - 100 <= arg0->unknown_da0_[arg0->unknown_da3_] && var15 - 100 != arg0->unknown_c58_)
+    if (var15 == 108 && var15 - 100 <= arg0->unknown_da0_[arg0->gender_da3_] && var15 - 100 != arg0->unknown_c58_)
         SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&arg0->unknown_3ec_.unknown_800_, 11, 6, 0);
     return var15;
 }
