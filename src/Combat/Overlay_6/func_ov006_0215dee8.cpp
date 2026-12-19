@@ -167,7 +167,7 @@ extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int window
 extern "C" void func_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void func_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" int func_ov006_02158c70();
+extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70();
 
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -405,7 +405,7 @@ extern "C" ARM void func_ov006_0215dee8(KrakPotMenu_ov006_02157a60* arg0) {
     }
     else if (arg0->step_390_ == 0x64)
     {
-        int var13 = func_ov006_02158c70();
+        int var13 = IsKrakPotAnyInputPressed_ov006_02158c70();
         if (var13 == 0)
             return;
         arg0->messageId_37e_ = 1;
@@ -415,7 +415,7 @@ extern "C" ARM void func_ov006_0215dee8(KrakPotMenu_ov006_02157a60* arg0) {
     }
     else if (arg0->step_390_ == 0x65)
     {
-        int var14 = func_ov006_02158c70();
+        int var14 = IsKrakPotAnyInputPressed_ov006_02158c70();
         if (var14 != 0)
         {
             var14 = 0;
