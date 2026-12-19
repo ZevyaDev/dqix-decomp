@@ -44,15 +44,15 @@ struct Struct_ov023_021eefd0_9 {
     Struct_ov023_021eefd0_8* unknown_20_;
 #if defined(jpn)
     char unknown1_24_[0x868 - 0x24];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_86c_[0x17e2 - 0x86c];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 
 #else
     char unknown_24_[0x998 - 0x24];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[0x19b2 - 0x99c];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
     char unknown_19b3_[0x19d7 - 0x19b3];
     unsigned char unknown_19d7_;
 
@@ -70,74 +70,74 @@ struct Struct_ov023_021eefd0 {
 };
 
 struct Struct_ov023_021eefd0_2 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
 #if defined(jpn)
     char unknown_2_[0x240c - 2];
 #else
     char unknown1_2_[0x23ec - 2];
 #endif
 
-    ActiveGrottoClass unknown_23ec_;
+    ActiveGrottoClass grotto_23ec_;
 };
 
 struct Struct_ov023_021eefd0_3 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int scriptedBattleId_c_;
 };
 
 struct Struct_ov023_021eefd0_4 {
     char unknown_0_[0x8e30];
-    int unknown_8e30_;
+    int entryCount_8e30_;
 };
 
 struct Struct_ov023_021eefd0_5 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
-    unsigned char unknown_25_;
+    unsigned char isRegularMapBoss_24_;
+    unsigned char isLegacyMapBoss_25_;
     char unknown_26_[0x678 - 0x26];
-    char unknown_678_[0xc];
+    char monsterTable_678_[0xc];
 };
 
 struct Struct_ov023_021eefd0_6 {
-    int unknown_0_;
+    int state_0_;
     int unknown_4_;
     int unknown_8_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    int loadTaskId_c_;
+    unsigned char isNothingGained_10_;
     char unknown_11_[0x10c - 0x11];
-    char unknown_10c_[0xc];
+    char monsterTable_10c_[0xc];
 };
 
 struct Struct_ov023_021eefd0_7 {
     char unknown_0_[0x30];
-    SafeAllocator unknown_30_;
+    SafeAllocator workAllocator_30_;
 #if defined(jpn)
     char unknown_44_[0x218 - 0x44];
-    Struct_ov023_021eefd0_4* unknown_29c_;
-    Struct_ov023_021eefd0_5* unknown_2a0_;
+    Struct_ov023_021eefd0_4* pBattle_29c_;
+    Struct_ov023_021eefd0_5* pBattleSetup_2a0_;
     char unknown_220_[0xe28 - 0x220];
-    int unknown_eac_;
+    int step_eac_;
     char unknown_e2c_[0x5ab9 - 0xe2c];
     unsigned char unknown_5ab9_;
-    unsigned short unknown_58ca_;
+    unsigned short resultMonsterId_58ca_;
     char unknown_5abc_[0x5af4 - 0x5abc];
-    char unknown_5904_[0x7028 - 0x5af4];
-    int unknown_6e38_;
+    char resultStringList_5904_[0x7028 - 0x5af4];
+    int isMapBossBattle_6e38_;
     char unknown_702c_[0x703a - 0x702c];
     unsigned char unknown_6e4a_;
 
 #else
     char unknown1_44_[0x29c - 0x44];
-    Struct_ov023_021eefd0_4* unknown_29c_;
-    Struct_ov023_021eefd0_5* unknown_2a0_;
+    Struct_ov023_021eefd0_4* pBattle_29c_;
+    Struct_ov023_021eefd0_5* pBattleSetup_2a0_;
     char unknown_2a4_[0xeac - 0x2a4];
-    int unknown_eac_;
+    int step_eac_;
     char unknown_eb0_[0x58c9 - 0xeb0];
-    unsigned char unknown_58c9_;
-    unsigned short unknown_58ca_;
+    unsigned char resultMessageKind_58c9_;
+    unsigned short resultMonsterId_58ca_;
     char unknown_58cc_[0x5904 - 0x58cc];
-    char unknown_5904_[0x6e38 - 0x5904];
-    int unknown_6e38_;
+    char resultStringList_5904_[0x6e38 - 0x5904];
+    int isMapBossBattle_6e38_;
     char unknown_6e3c_[0x6e4a - 0x6e3c];
     unsigned char unknown_6e4a_;
 
@@ -189,295 +189,295 @@ void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 void func_02011744(GameState* arg0);
 }
 
-// USA: func_ov023_021eefd0
-extern "C" ARM int func_ov023_021eefd0(Struct_ov023_021eefd0_7* arg0)
+// USA: UpdateBattleEndResultMessagePhase_ov023_021eefd0
+extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023_021eefd0_7* battleScene)
 {
-    Struct_ov023_021eefd0_6* var0 = _ZZ21inline_ov023_021f4c04vE1s;
-    if (var0->unknown_0_ == 0)
+    Struct_ov023_021eefd0_6* phaseState = _ZZ21inline_ov023_021f4c04vE1s;
+    if (phaseState->state_0_ == 0)
     {
-        void* var1 = arg0->unknown_2a0_->unknown_678_;
-        Struct_ov023_021eefd0_9* var2 = GetMessageWindow_020421a0();
-        BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-        int var4 = 1;
-        if (_ZZ21inline_ov023_021f4c04vE1s->unknown_c_ > BackgroundLoader::TaskStatus_Invalid)
+        void* monsterTable = battleScene->pBattleSetup_2a0_->monsterTable_678_;
+        Struct_ov023_021eefd0_9* messageWindow = GetMessageWindow_020421a0();
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        int hasNoLoadTask = 1;
+        if (_ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ > BackgroundLoader::TaskStatus_Invalid)
         {
-            if (var3->GetTaskStatus(_ZZ21inline_ov023_021f4c04vE1s->unknown_c_))
+            if (backgroundLoader->GetTaskStatus(_ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_))
             {
-                void* var5;
-                unsigned int var6;
-                var3->GetLoadedFileByID(_ZZ21inline_ov023_021f4c04vE1s->unknown_c_, &var5, &var6);
-                if (var5 != NULL)
+                void* loadedFile;
+                unsigned int fileSize;
+                backgroundLoader->GetLoadedFileByID(_ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_, &loadedFile, &fileSize);
+                if (loadedFile != NULL)
                 {
-                    arg0->unknown_30_.Reset();
-                    var1 = _ZZ21inline_ov023_021f4c04vE1s->unknown_10c_;
-                    ClearMonsterTable_0206efc4(var1);
-                    func_0206f200((int)var1, (int)&arg0->unknown_30_, (int)var5, var6, (short)arg0->unknown_58ca_);
+                    battleScene->workAllocator_30_.Reset();
+                    monsterTable = _ZZ21inline_ov023_021f4c04vE1s->monsterTable_10c_;
+                    ClearMonsterTable_0206efc4(monsterTable);
+                    func_0206f200((int)monsterTable, (int)&battleScene->workAllocator_30_, (int)loadedFile, fileSize, (short)battleScene->resultMonsterId_58ca_);
                 }
-                var3->RemoveTask(_ZZ21inline_ov023_021f4c04vE1s->unknown_c_);
-                _ZZ21inline_ov023_021f4c04vE1s->unknown_c_ = -1;
-                var4 = 0;
+                backgroundLoader->RemoveTask(_ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_);
+                _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = -1;
+                hasNoLoadTask = 0;
             }
             else
             {
-                return arg0->unknown_eac_;
+                return battleScene->step_eac_;
             }
         }
-        if (var4 && arg0->unknown_58ca_ != 0 && FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_) == NULL)
+        if (hasNoLoadTask && battleScene->resultMonsterId_58ca_ != 0 && FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_) == NULL)
         {
-            var1 = _ZZ21inline_ov023_021f4c04vE1s->unknown_10c_;
-            if (FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_) == NULL)
+            monsterTable = _ZZ21inline_ov023_021f4c04vE1s->monsterTable_10c_;
+            if (FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_) == NULL)
             {
 #if defined(jpn)
-                _ZZ21inline_ov023_021f4c04vE1s->unknown_c_ = var3->QueueLoadFile(data_ov023_021fd4ec, NULL);
+                _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = backgroundLoader->QueueLoadFile(data_ov023_021fd4ec, NULL);
 #else
-                _ZZ21inline_ov023_021f4c04vE1s->unknown_c_ = var3->QueueLoadFileInGP2(data_ov023_021fe230, data_ov023_021fe246, NULL);
+                _ZZ21inline_ov023_021f4c04vE1s->loadTaskId_c_ = backgroundLoader->QueueLoadFileInGP2(data_ov023_021fe230, data_ov023_021fe246, NULL);
 #endif
 
-                return arg0->unknown_eac_;
+                return battleScene->step_eac_;
             }
         }
-        GameResources* var7 = GetGameResources();
-        void* var8 = NULL;
-        Struct_ov023_021eefd0_3* var9 = NULL;
-        int var10 = -1;
-        if (var7 != NULL)
-            var8 = var7->unknown_ptr_3718;
-        if (var8 != NULL)
-            var9 = func_ov017_021b8478(var8);
+        GameResources* gameResources = GetGameResources();
+        void* battleManager = NULL;
+        Struct_ov023_021eefd0_3* battleSetup = NULL;
+        int scriptedBattleId = -1;
+        if (gameResources != NULL)
+            battleManager = gameResources->unknown_ptr_3718;
+        if (battleManager != NULL)
+            battleSetup = func_ov017_021b8478(battleManager);
 #if defined(jpn)
         char var11[40];
-        if (var9 != NULL)
-            var10 = var9->unknown_c_;
+        if (battleSetup != NULL)
+            scriptedBattleId = battleSetup->scriptedBattleId_c_;
         __clear(var11, sizeof(var11));
-        char var20[80];
-        switch (arg0->unknown_5ab9_)
+        char text[80];
+        switch (battleScene->unknown_5ab9_)
         {
         case 0:
         {
-            void* var12 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
+            void* var12 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var12 != NULL)
                 strcpy(var11, *(const char**)var12);
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 1), var11);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), var11);
             break;
         }
         case 1:
         {
-            void* var13 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
+            void* var13 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var13 != NULL)
-                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 5), *(const char**)var13);
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 1), var11);
+                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var13);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), var11);
             break;
         }
         case 2:
         {
-            if (var10 == 0x36 || var10 == 0x43 || var10 == 0x50)
+            if (scriptedBattleId == 0x36 || scriptedBattleId == 0x43 || scriptedBattleId == 0x50)
                 strcpy(var11, data_ov023_021fd504);
             else
-                strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 4));
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 1), var11);
+                strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), var11);
             break;
         }
         case 3:
         {
-            void* var14 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
+            void* var14 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var14 != NULL)
                 strcpy(var11, *(const char**)var14);
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 3), var11);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), var11);
             break;
         }
         case 4:
         {
-            void* var15 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
+            void* var15 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var15 != NULL)
-                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 5), *(const char**)var15);
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 3), var11);
+                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var15);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), var11);
             break;
         }
         case 5:
         {
-            strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 4));
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 3), var11);
+            strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), var11);
             break;
         }
         case 6:
         {
-            void* var16 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
+            void* var16 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var16 != NULL)
                 strcpy(var11, *(const char**)var16);
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 2), var11);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), var11);
             break;
         }
         case 7:
         {
-            void* var17 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
+            void* var17 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var17 != NULL)
-                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 5), *(const char**)var17);
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 2), var11);
+                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var17);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), var11);
             break;
         }
         case 8:
         {
-            strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 4));
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 2), var11);
+            strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), var11);
             break;
         }
         }
 
 #else
-        Struct_ov023_021eefd0_8 var18;
-        if (var9 != NULL)
-            var10 = var9->unknown_c_;
-        InitNoun_020e46c4(&var18);
-        void* var19 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, (short)arg0->unknown_58ca_);
-        if (var10 == 0x36 || var10 == 0x43 || var10 == 0x50)
-            var19 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var1, 0x1fc);
-        if (var19 != NULL)
+        Struct_ov023_021eefd0_8 noun;
+        if (battleSetup != NULL)
+            scriptedBattleId = battleSetup->scriptedBattleId_c_;
+        InitNoun_020e46c4(&noun);
+        void* monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
+        if (scriptedBattleId == 0x36 || scriptedBattleId == 0x43 || scriptedBattleId == 0x50)
+            monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, 0x1fc);
+        if (monsterData != NULL)
         {
-            var18 = func_ov023_021ed804(var18, var19);
-            var2->unknown_20_ = &var18;
-            var2->unknown_10_ = &var18;
+            noun = func_ov023_021ed804(noun, monsterData);
+            messageWindow->unknown_20_ = &noun;
+            messageWindow->unknown_10_ = &noun;
         }
-        char var20[0x12c];
-        switch (arg0->unknown_58c9_)
+        char text[0x12c];
+        switch (battleScene->resultMessageKind_58c9_)
         {
         case 0:
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 1));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1));
             break;
         case 1:
-            var2->unknown_19d7_ = 1;
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 1));
+            messageWindow->unknown_19d7_ = 1;
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1));
             break;
         case 2:
-            if (var10 == 0x36 || var10 == 0x43 || var10 == 0x50)
-                sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 1));
+            if (scriptedBattleId == 0x36 || scriptedBattleId == 0x43 || scriptedBattleId == 0x50)
+                sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1));
             else
-                sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x32));
+                sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x32));
             break;
         case 3:
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 3));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3));
             break;
         case 4:
-            var2->unknown_19d7_ = 1;
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 3));
+            messageWindow->unknown_19d7_ = 1;
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3));
             break;
         case 5:
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x34));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x34));
             break;
         case 6:
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 2));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2));
             break;
         case 7:
-            var2->unknown_19d7_ = 1;
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 2));
+            messageWindow->unknown_19d7_ = 1;
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2));
             break;
         case 8:
-            sprintf(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x33));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x33));
             break;
         }
 
 #endif
-        if (arg0->unknown_2a0_->unknown_25_ != 0)
-            strcat(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x22));
-        else if (var0->unknown_10_ == 0)
-            strcat(var20, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x22));
+        if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ != 0)
+            strcat(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x22));
+        else if (phaseState->isNothingGained_10_ == 0)
+            strcat(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x22));
 #if defined(jpn)
-        StartMessage_0204500c(var2, var20, 1);
+        StartMessage_0204500c(messageWindow, text, 1);
 #else
-        StartMessage_0204500c(var2, var20, 1, 0xe3);
+        StartMessage_0204500c(messageWindow, text, 1, 0xe3);
 #endif
 
-        var2->unknown_19b2_ = 0;
-        var2->unknown_998_ = 1;
-        if (arg0->unknown_29c_->unknown_8e30_ > 0)
+        messageWindow->hasTextSound_19b2_ = 0;
+        messageWindow->isOpen_998_ = 1;
+        if (battleScene->pBattle_29c_->entryCount_8e30_ > 0)
         {
-            Struct_ov023_021eefd0 var21;
-            GetBattleRecords_020ac4c0(&var21);
-            AddBattleVictoryCount_020a0330((Struct_020a0330*)&var21, 1);
-            func_020a0110((Struct_020a0110*)var21.unknown_68_, 1);
-            SetBattleRecords_020ac494(&var21);
+            Struct_ov023_021eefd0 records;
+            GetBattleRecords_020ac4c0(&records);
+            AddBattleVictoryCount_020a0330((Struct_020a0330*)&records, 1);
+            func_020a0110((Struct_020a0110*)records.unknown_68_, 1);
+            SetBattleRecords_020ac494(&records);
         }
-        if (!IsLocalWirelessGuest_0202c540(func_0202ae18()) || arg0->unknown_2a0_->unknown_25_ == 0)
+        if (!IsLocalWirelessGuest_0202c540(func_0202ae18()) || battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0)
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x36);
-        var0->unknown_0_++;
-        if (arg0->unknown_2a0_->unknown_24_ != 0 || arg0->unknown_2a0_->unknown_25_ != 0)
+        phaseState->state_0_++;
+        if (battleScene->pBattleSetup_2a0_->isRegularMapBoss_24_ != 0 || battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ != 0)
         {
-            GrottoStruct* var22 = GameState::GetInstance()->GetGrottoStruct();
-            arg0->unknown_6e38_ = 1;
-            var22->unknown_0[3] = 1;
+            GrottoStruct* grotto = GameState::GetInstance()->GetGrottoStruct();
+            battleScene->isMapBossBattle_6e38_ = 1;
+            grotto->unknown_0[3] = 1;
             func_ov017_021cfc74(1);
         }
-        ClearMonsterTable_0206efc4(_ZZ21inline_ov023_021f4c04vE1s->unknown_10c_);
+        ClearMonsterTable_0206efc4(_ZZ21inline_ov023_021f4c04vE1s->monsterTable_10c_);
     }
-    else if (var0->unknown_0_ == 100)
+    else if (phaseState->state_0_ == 100)
     {
-        arg0->unknown_6e4a_++;
-        if (IsMessageDismissed_ov023_021f4fc8() || arg0->unknown_6e4a_ > 30)
+        battleScene->unknown_6e4a_++;
+        if (IsMessageDismissed_ov023_021f4fc8() || battleScene->unknown_6e4a_ > 30)
         {
-            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var0);
+            ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)phaseState);
             return 0x10;
         }
     }
-    else if (var0->unknown_0_ == 1)
+    else if (phaseState->state_0_ == 1)
     {
         if (IsMessageDismissed_ov023_021f4fc8())
-            var0->unknown_0_ = 2;
+            phaseState->state_0_ = 2;
     }
-    else if (var0->unknown_0_ == 2)
+    else if (phaseState->state_0_ == 2)
     {
-        ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var0);
-        void* var23 = func_0202ae18();
-        Struct_ov023_021eefd0_2* var24 = GetZone3D_02012fe4();
-        DetailedTreasureMapData* var25 = var24->unknown_23ec_.GetDetailedData();
-        if (arg0->unknown_2a0_->unknown_25_ != 0)
+        ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)phaseState);
+        void* wireless = func_0202ae18();
+        Struct_ov023_021eefd0_2* zone = GetZone3D_02012fe4();
+        DetailedTreasureMapData* treasureMap = zone->grotto_23ec_.GetDetailedData();
+        if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ != 0)
         {
-            if (func_0201b588(var24->unknown_0_))
+            if (func_0201b588(zone->currentZoneID_0_))
             {
-                Struct_ov023_021eefd0 var26;
-                GetBattleRecords_020ac4c0(&var26);
-                func_020a0388((Struct_020a0388*)&var26, 1);
-                if (var25 != NULL && var25->mapType_ == 2 && var25->legacy_.level_ > var26.unknown_c_7_)
-                    var26.unknown_c_7_ = var25->legacy_.level_;
-                SetBattleRecords_020ac494(&var26);
+                Struct_ov023_021eefd0 records;
+                GetBattleRecords_020ac4c0(&records);
+                func_020a0388((Struct_020a0388*)&records, 1);
+                if (treasureMap != NULL && treasureMap->mapType_ == 2 && treasureMap->legacy_.level_ > records.unknown_c_7_)
+                    records.unknown_c_7_ = treasureMap->legacy_.level_;
+                SetBattleRecords_020ac494(&records);
             }
             return 4;
         }
-        if (arg0->unknown_2a0_->unknown_24_ != 0)
+        if (battleScene->pBattleSetup_2a0_->isRegularMapBoss_24_ != 0)
         {
-            DetailedTreasureMapData* var27 = GetZone3D_02012fe4()->unknown_23ec_.GetDetailedData();
-            GameState* var28 = GameState::GetInstance();
-            if (IsNotLocalWirelessGuest_0202c508(var23))
+            DetailedTreasureMapData* clearedTreasureMap = GetZone3D_02012fe4()->grotto_23ec_.GetDetailedData();
+            GameState* gameState = GameState::GetInstance();
+            if (IsNotLocalWirelessGuest_0202c508(wireless))
             {
-                void* var29 = var28->GetProtagonist()->baseStats_;
+                void* baseStats = gameState->GetProtagonist()->baseStats_;
 #if defined(jpn)
 
 #else
-                char var30[0xa];
-                __clear(var30, sizeof(var30));
-                func_020426bc(var29, var30, 1);
+                char clearedBy[0xa];
+                __clear(clearedBy, sizeof(clearedBy));
+                func_020426bc(baseStats, clearedBy, 1);
 #endif
 
-                var27->discoveryState_ = 3;
-                VectorizedMemset(var27->clearedBy_, 0, sizeof(var27->clearedBy_));
+                clearedTreasureMap->discoveryState_ = 3;
+                VectorizedMemset(clearedTreasureMap->clearedBy_, 0, sizeof(clearedTreasureMap->clearedBy_));
 #if defined(jpn)
-                VectorizedInvertedMemcpy(var29, var27->clearedBy_, 10);
+                VectorizedInvertedMemcpy(baseStats, clearedTreasureMap->clearedBy_, 10);
 #else
-                VectorizedInvertedMemcpy(var30, var27->clearedBy_, sizeof(var30));
+                VectorizedInvertedMemcpy(clearedBy, clearedTreasureMap->clearedBy_, sizeof(clearedBy));
 #endif
 
-                func_020117cc((char*)var28, var27);
-                func_02011744(var28);
+                func_020117cc((char*)gameState, clearedTreasureMap);
+                func_02011744(gameState);
             }
-            if (func_0201b588(var24->unknown_0_))
+            if (func_0201b588(zone->currentZoneID_0_))
             {
-                Struct_ov023_021eefd0 var31;
-                GetBattleRecords_020ac4c0(&var31);
-                func_020a0388((Struct_020a0388*)&var31, 1);
-                if (var25 != NULL && var25->mapType_ == 1 && var25->regular_.level_ > var31.unknown_c_0_)
-                    var31.unknown_c_0_ = var25->regular_.level_;
-                SetBattleRecords_020ac494(&var31);
+                Struct_ov023_021eefd0 records;
+                GetBattleRecords_020ac4c0(&records);
+                func_020a0388((Struct_020a0388*)&records, 1);
+                if (treasureMap != NULL && treasureMap->mapType_ == 1 && treasureMap->regular_.level_ > records.unknown_c_0_)
+                    records.unknown_c_0_ = treasureMap->regular_.level_;
+                SetBattleRecords_020ac494(&records);
             }
         }
-        return var0->unknown_10_ ? 0xe : 6;
+        return phaseState->isNothingGained_10_ ? 0xe : 6;
     }
-    return arg0->unknown_eac_;
+    return battleScene->step_eac_;
 }
