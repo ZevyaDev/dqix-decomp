@@ -31,7 +31,7 @@ struct Struct_ov024_021e5c7c_6 : GameObject {
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int, int);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void*);
-extern "C" int func_ov000_0215fd24(int, int);
+extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int, int);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
 extern "C" void AppendActorResult_ov000_0215fe84(void*, void*, int);
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov024_021e5c7c(Struct_ov024_021e5c7c_3* arg0, int arg1,
             var4 = (int)(0.1f * (float)(unsigned int)var6->unknown_148_->unknown_c_);
             if (var4 > 100) var4 = 100;
             if (var4 > 0) {
-                if (func_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
+                if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
                     unsigned int var7 = var2->unknown_f6c_ + var4;
                     if (var7 > 9999999) var2->unknown_f6c_ = 9999999;
                     else var2->unknown_f6c_ = var7;
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov024_021e5c7c(Struct_ov024_021e5c7c_3* arg0, int arg1,
         var4 = (int)(0.1f * (float)var2->unknown_f6c_);
         if (var4 > 100) var4 = 100;
         if (var4 > 0) {
-            if (func_ov000_0215fd24((int)arg0->unknown_10_, var3)) var2->unknown_f6c_ -= var4;
+            if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, var3)) var2->unknown_f6c_ -= var4;
             var5->unknown_1b_ = var4;
             AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, 0x172);
         }

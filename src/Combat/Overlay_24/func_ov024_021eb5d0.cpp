@@ -380,7 +380,7 @@ extern "C" unsigned short func_ov024_021e99d8(struct Struct_ov024_021ea4d0* arg0
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" int func_020ddb38(int arg0, int arg1, void* arg2, void* arg3);
-extern "C" int func_ov000_0215fd24(int, int);
+extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int, int);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(unsigned short memberIndex, int requestModelLoad);
 extern "C" void AddCombatantMessageResult_ov000_021584e8(void* battle, void* result, void* combatant, void* actor, int messageId, int flagIndex);
 extern "C" void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
@@ -1051,7 +1051,7 @@ found:
     var110 = var110 + 0xd0;
     if (var110 == 0) return;
     if (func_020ddb38(var111, var112->unknown_22_, var112, arg0->unknown_10_) != 2) return;
-    if (func_ov000_0215fd24((int)arg0->unknown_10_, arg2->unknown_10_->unknown_20_) != 0) {
+    if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, arg2->unknown_10_->unknown_20_) != 0) {
         SendPartyMemberEquippedItems_ov017_021c3fb4(arg2->unknown_10_->unknown_20_, 1);
     }
     struct Struct_ov024_021eb5d0_6* var114 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
