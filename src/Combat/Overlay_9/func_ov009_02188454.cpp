@@ -51,7 +51,7 @@ extern "C" void SetCharacterModelRotation_ov023_021e6088(void*, Struct_ov009_021
 extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(Struct_ov009_021863d0* model);
 extern "C" void func_ov009_02188bf8(unsigned char*, int, short*, short*);
 extern "C" void func_ov023_021e5e68(Struct_ov009_021863d0* arg0, int arg1, int arg2);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 // USA: func_ov009_02188454
 extern "C" ARM void func_ov009_02188454(Struct_ov009_021842a0_2* arg0) {
