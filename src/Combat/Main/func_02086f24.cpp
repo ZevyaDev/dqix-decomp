@@ -30,32 +30,32 @@ struct Struct_02086f24_8 {
 };
 
 struct PattyMember_0201099c_20 {
-    signed char unknown_0_0_ : 6;
+    signed char id_0_0_ : 6;
     unsigned char unknown_0_6_ : 1;
-    unsigned char unknown_0_7_ : 1;
-    unsigned char unknown_1_0_ : 4;
+    unsigned char isJoiningParty_0_7_ : 1;
+    unsigned char color_1_0_ : 4;
     unsigned char unknown_1_4_ : 1;
     unsigned char unknown_1_5_ : 3;
-    unsigned char unknown_2_[13];
+    unsigned char levels_2_[13];
     unsigned char unknown_f_[13];
-    int unknown_1c_[13];
+    int experience_1c_[13];
     int unknown_50_;
     unsigned short unknown_54_;
     char unknown_56_[2];
     Struct_02086f24_3 unknown_58_[13][3];
-    unsigned short unknown_f4_;
+    unsigned short remainingSkillPoints_f4_;
     unsigned char unknown_f6_[27];
     unsigned char unknown_111_[9];
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
     unsigned char unknown_13f_0_ : 3;
     unsigned char unknown_13f_3_ : 5;
-    unsigned char unknown_140_[12];
-    Struct_02086f24_3 unknown_14c_[4];
-    unsigned int unknown_15c_0_ : 10;
-    unsigned int unknown_15d_2_ : 10;
+    unsigned char name_140_[12];
+    Struct_02086f24_3 stats_14c_[4];
+    unsigned int defense_15c_0_ : 10;
+    unsigned int style_15d_2_ : 10;
     unsigned int unknown_15e_4_ : 12;
-    Struct_02086f24_8 unknown_160_;
+    Struct_02086f24_8 appearance_160_;
     unsigned char unknown_17c_[0xc0];
 };
 
@@ -218,18 +218,18 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
     int var13;
     if (var11 != NULL) {
         var0.unknown_0_6_ = 1;
-        var0.unknown_1_0_ = var11->unknown_3e_;
+        var0.color_1_0_ = var11->unknown_3e_;
         var0.unknown_13f_0_ = var11->unknown_3f_;
         inline_02086f24(&var0, var11->unknown_3d_);
 #if defined(jpn)
-        sprintf((char*)var0.unknown_140_, data_020f1150, var11->unknown_4_);
+        sprintf((char*)var0.name_140_, data_020f1150, var11->unknown_4_);
 #else
         __clear(var5, sizeof(var5));
         func_020426bc(var11->unknown_4_, var5, 1);
-        memcpy(var0.unknown_140_, var5, sizeof(var5));
+        memcpy(var0.name_140_, var5, sizeof(var5));
 #endif
-        VectorizedInvertedMemcpy(var11->unknown_30_, var0.unknown_2_, sizeof(var0.unknown_2_));
-        Struct_02086f24_8* var14 = &var0.unknown_160_;
+        VectorizedInvertedMemcpy(var11->unknown_30_, var0.levels_2_, sizeof(var0.levels_2_));
+        Struct_02086f24_8* var14 = &var0.appearance_160_;
         VectorizedInvertedMemcpy(var11->unknown_1c_, var14->unknown_0_, sizeof(var14->unknown_0_));
         var14->unknown_14_0_ = var11->unknown_8_;
         var14->unknown_14_1_ = var11->unknown_10_;
@@ -260,22 +260,22 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         }
         BackgroundLoader::RemoveLockGlobal();
         CalculatePartyMemberStats_02083e28(&var2, 0);
-        var0.unknown_14c_[0].unknown_0_0_ = var2.unknown_0_[0].unknown_0_0_;
-        var0.unknown_14c_[0].unknown_1_2_ = var2.unknown_0_[0].unknown_1_2_;
-        var0.unknown_14c_[0].unknown_2_4_ = var2.unknown_0_[0].unknown_2_4_;
-        var0.unknown_14c_[1].unknown_0_0_ = var2.unknown_0_[1].unknown_0_0_;
-        var0.unknown_14c_[1].unknown_1_2_ = var2.unknown_0_[1].unknown_1_2_;
-        var0.unknown_14c_[1].unknown_2_4_ = var2.unknown_0_[1].unknown_2_4_;
-        var0.unknown_14c_[2].unknown_0_0_ = var2.unknown_0_[2].unknown_0_0_;
-        var0.unknown_14c_[2].unknown_1_2_ = inline_02086f24_5(&var2.unknown_3c_);
-        var0.unknown_14c_[3].unknown_0_0_ = inline_02086f24_5(&var2.unknown_3c_) & 0x3ff;
-        var0.unknown_14c_[2].unknown_2_4_ = inline_02086f24_6(&var2.unknown_3c_);
-        var0.unknown_14c_[3].unknown_1_2_ = inline_02086f24_6(&var2.unknown_3c_);
-        var0.unknown_14c_[3].unknown_2_4_ = inline_02086f24_7(&var2.unknown_3c_);
-        var0.unknown_15c_0_ = inline_02086f24_8(&var2.unknown_3c_);
-        var0.unknown_15d_2_ = var2.unknown_0_[3].unknown_0_0_;
-        var0.unknown_f4_ = var1.requestedLevelEntry_0_.unknown_4_7_;
-        var0.unknown_1c_[var11->unknown_3d_] = var1.requestedLevelEntry_0_.requiredExperience_0_0_;
+        var0.stats_14c_[0].unknown_0_0_ = var2.unknown_0_[0].unknown_0_0_;
+        var0.stats_14c_[0].unknown_1_2_ = var2.unknown_0_[0].unknown_1_2_;
+        var0.stats_14c_[0].unknown_2_4_ = var2.unknown_0_[0].unknown_2_4_;
+        var0.stats_14c_[1].unknown_0_0_ = var2.unknown_0_[1].unknown_0_0_;
+        var0.stats_14c_[1].unknown_1_2_ = var2.unknown_0_[1].unknown_1_2_;
+        var0.stats_14c_[1].unknown_2_4_ = var2.unknown_0_[1].unknown_2_4_;
+        var0.stats_14c_[2].unknown_0_0_ = var2.unknown_0_[2].unknown_0_0_;
+        var0.stats_14c_[2].unknown_1_2_ = inline_02086f24_5(&var2.unknown_3c_);
+        var0.stats_14c_[3].unknown_0_0_ = inline_02086f24_5(&var2.unknown_3c_) & 0x3ff;
+        var0.stats_14c_[2].unknown_2_4_ = inline_02086f24_6(&var2.unknown_3c_);
+        var0.stats_14c_[3].unknown_1_2_ = inline_02086f24_6(&var2.unknown_3c_);
+        var0.stats_14c_[3].unknown_2_4_ = inline_02086f24_7(&var2.unknown_3c_);
+        var0.defense_15c_0_ = inline_02086f24_8(&var2.unknown_3c_);
+        var0.style_15d_2_ = var2.unknown_0_[3].unknown_0_0_;
+        var0.remainingSkillPoints_f4_ = var1.requestedLevelEntry_0_.skillPoints_4_7_;
+        var0.experience_1c_[var11->unknown_3d_] = var1.requestedLevelEntry_0_.requiredExperience_0_0_;
         var12 = var11->unknown_3d_;
     } else {
         var13 = 0;
@@ -287,7 +287,7 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         if (var18 != NULL) {
             ClearSpellTable_0209a804((int*)&var10);
             BuildSpellTable_0209a8b4(&var10, &var4, (Struct_02013fb4*)var18, var9);
-            int var19 = func_0209ab20((Struct_02086f24_7*)&var10, var12, var0.unknown_2_[var12], var7);
+            int var19 = func_0209ab20((Struct_02086f24_7*)&var10, var12, var0.levels_2_[var12], var7);
             unsigned char* var20 = var7;
             for (int var21 = 0; var21 < var19; var21++) {
                 int var22 = *var20;
