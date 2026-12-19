@@ -12,7 +12,7 @@ struct Struct_02082064 {
 struct Struct_0201099c {
     unsigned int requiredExperience_0_0_ : 32;
     unsigned short level_4_0_ : 7;
-    unsigned short unknown_4_7_ : 9;
+    unsigned short skillPoints_4_7_ : 9;
     unsigned short unknown_6_;
     Struct_02082064 unknown_8_;
     Struct_02082064 unknown_c_;

@@ -21,12 +21,12 @@ extern "C" char *GetMessageWindow_020421a0();
 extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void ApplySkillPointAllocation_ov013_02184c8c(void *allocationWindows, void *member);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" unsigned char func_0209a678(char *arg0, void *arg1, unsigned short *arg2);
+extern "C" unsigned char LearnNewSkillEntries_0209a678(char *skillTable, void *partyMember, unsigned short *outLearnedSkillEntryIds);
 extern "C" void *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void func_ov017_021ccc34(int arg0);
-extern "C" void func_ov017_021cd0d8(int arg0, unsigned short *arg1, int arg2);
+extern "C" void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short *learnedSkillEntryIds, int learnedSkillEntryCount);
 extern "C" void ResetStringList_020727d8(StringList_020727d8 *stringList);
 extern "C" void LoadStringList_020728ac(void *stringList, void *allocator, void *scriptData, unsigned int scriptSize, int idFilter, int idFilterCount, int skippedStringCount);
 extern "C" void InitNounTable_020e526c(void *nounTable);
@@ -58,12 +58,12 @@ extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *menu) 
             *(void **) (menu + 0x2450) = ((SafeAllocator *) (menu + 0x64 + 0x800))->Allocate(0x6e);
             memset(*(void **) (menu + 0x2450), 0, 0x6e);
             *(unsigned char *) (menu + 0x2455) =
-                func_0209a678(menu + 0x3c + 0x2400, member, *(unsigned short **) (menu + 0x2450));
+                LearnNewSkillEntries_0209a678(menu + 0x3c + 0x2400, member, *(unsigned short **) (menu + 0x2450));
             if (IsLocalWirelessOn_0202b7d8((int *) func_0202ae18())) {
                 int memberIndex = GetMemberListEntry_ov002_021574d4(menu, *(short *) (menu + 0x1c08));
                 QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 0);
                 func_ov017_021ccc34(memberIndex);
-                func_ov017_021cd0d8(memberIndex, *(unsigned short **) (menu + 0x2450), *(unsigned char *) (menu + 0x2455));
+                QueueLearnedSkillEntriesPacket_ov017_021cd0d8(memberIndex, *(unsigned short **) (menu + 0x2450), *(unsigned char *) (menu + 0x2455));
             }
             if (*(unsigned char *) (menu + 0x2455) == 0) {
                 *(int *) (menu + 0x1bc0) += 1;
