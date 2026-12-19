@@ -22,63 +22,63 @@ struct Struct_ov003_021539a0_3 {
 
 struct Struct_ov003_021539a0_4 {
     char unknown_0_[8];
-    struct Struct_ov003_021539a0_3 unknown_8_[3];
+    struct Struct_ov003_021539a0_3 levelStats_8_[3];
 };
 
 struct Struct_ov003_021539a0_5 {
-    short unknown_0_;
+    short id_0_;
     char unknown_2_[0x14];
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
     char unknown_17_;
 };
 
 struct Struct_ov003_021539a0_6 {
     int unknown_0_;
-    void* unknown_4_;
-    struct Struct_ov003_021539a0_5* unknown_8_;
+    void* pTextWindow_4_;
+    struct Struct_ov003_021539a0_5* pGroups_8_;
     char unknown_c_[6];
     short unknown_12_;
-    unsigned short unknown_14_;
+    unsigned short groupCount_14_;
     char unknown_16_[0x4a - 0x16];
-    short unknown_4a_;
+    short largeFontLineHeight_4a_;
 };
 
 struct Struct_ov003_021539a0_7 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     char unknown_1d_[3];
 };
 
 struct Struct_ov003_021539a0_8 {
     char unknown_0_[8];
-    void* unknown_8_;
+    void* pCharacterData_8_;
     char unknown_c_[0x9c];
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
     char unknown_ac_[8];
-    short unknown_b4_;
-    short unknown_b6_;
+    short fontSize_b4_;
+    short lineHeight_b6_;
     short unknown_b8_;
-    short unknown_ba_;
+    short fontTagLineHeight_ba_;
     char unknown_bc_[0x24];
 };
 
 struct Struct_ov003_021539a0 {
     int unknown_0_;
-    void* unknown_4_;
-    struct Struct_ov003_021539a0_4* unknown_8_;
-    struct Struct_ov003_021539a0_6* unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    char unknown_18_[0x38];
-    int unknown_50_;
-    int unknown_54_;
+    void* pStringList_4_;
+    struct Struct_ov003_021539a0_4* pLevelEntries_8_;
+    struct Struct_ov003_021539a0_6* pLayout_c_;
+    int displayedVocation_10_;
+    int requestedVocation_14_;
+    char bgLayer_18_[0x38];
+    int loadTaskId_50_;
+    int graphicsLoadTaskId_54_;
     char unknown_58_;
-    signed char unknown_59_;
+    signed char memberIndex_59_;
     char unknown_5a_[2];
-    unsigned char unknown_5c_;
-    unsigned char unknown_5d_;
+    unsigned char step_5c_;
+    unsigned char loadFlags_5d_;
 };
 
 struct SafeAllocator;
@@ -127,22 +127,22 @@ extern short data_ov003_0217df8c[];
 
 #define CAP999(x) ((x) > 999 ? 999 : (x))
 
-// USA: func_ov003_021539a0
+// USA: UpdateVocationDisplay_ov003_021539a0
 #if defined(jpn)
-extern "C" ARM void func_ov003_021539a0(struct Struct_ov003_021539a0* arg0) {
-    if (arg0->unknown_59_ < 0) return;
-    if (!(arg0->unknown_5d_ & 1)) return;
+extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021539a0* vocationDisplay) {
+    if (vocationDisplay->memberIndex_59_ < 0) return;
+    if (!(vocationDisplay->loadFlags_5d_ & 1)) return;
     struct Struct_ov003_021539a0_2* var0 = (Struct_ov003_021539a0_2*)BackgroundLoader::GetInstance();
-    if (arg0->unknown_5c_ == 0) {
+    if (vocationDisplay->step_5c_ == 0) {
         char var1[0x18];
         __clear(var1, 0x18);
-        sprintf(var1, data_ov003_0217fca0, arg0->unknown_14_);
-        arg0->unknown_50_ = ((BackgroundLoader*)var0)->QueueLoadFile(var1, (SafeAllocator*)0);
-        arg0->unknown_54_ = ((BackgroundLoader*)var0)->QueueLoadFile(data_ov003_0217fcb5, (SafeAllocator*)0);
-        arg0->unknown_5c_++;
-    } else if (arg0->unknown_5c_ == 1) {
-        if (((BackgroundLoader*)var0)->GetTaskStatus(arg0->unknown_50_) == 0) return;
-        if (((BackgroundLoader*)var0)->GetTaskStatus(arg0->unknown_54_) == 0) return;
+        sprintf(var1, data_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
+        vocationDisplay->loadTaskId_50_ = ((BackgroundLoader*)var0)->QueueLoadFile(var1, (SafeAllocator*)0);
+        vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)var0)->QueueLoadFile(data_ov003_0217fcb5, (SafeAllocator*)0);
+        vocationDisplay->step_5c_++;
+    } else if (vocationDisplay->step_5c_ == 1) {
+        if (((BackgroundLoader*)var0)->GetTaskStatus(vocationDisplay->loadTaskId_50_) == 0) return;
+        if (((BackgroundLoader*)var0)->GetTaskStatus(vocationDisplay->graphicsLoadTaskId_54_) == 0) return;
         struct Struct_ov003_021539a0_8 var2;
         struct Struct_ov003_021539a0_7 var3;
         int var4[9];
@@ -150,56 +150,56 @@ extern "C" ARM void func_ov003_021539a0(struct Struct_ov003_021539a0* arg0) {
         unsigned int var6;
         void* var7;
         int var8;
-        ((BackgroundLoader*)var0)->GetLoadedFileByID(arg0->unknown_50_, &var5, &var6);
+        ((BackgroundLoader*)var0)->GetLoadedFileByID(vocationDisplay->loadTaskId_50_, &var5, &var6);
         void* var9 = GameState::GetInstance();
-        unsigned char* var10 = (unsigned char*)((GameState*)var9)->GetPartyMemberByIndex(arg0->unknown_59_);
-        ClearLevelEntries_0208247c(arg0->unknown_8_);
+        unsigned char* var10 = (unsigned char*)((GameState*)var9)->GetPartyMemberByIndex(vocationDisplay->memberIndex_59_);
+        ClearLevelEntries_0208247c(vocationDisplay->pLevelEntries_8_);
         unsigned char* var11 = 0;
         unsigned char* var12;
         if (var10 != 0 && var5 != 0) {
             var11 = func_02053c6c(var10);
-            ReadLevelEntries_02082490(arg0->unknown_8_, var5, var6, *(unsigned short*)(var11 + 0x100 + arg0->unknown_14_ * 2 + 0x6c), 0);
+            ReadLevelEntries_02082490(vocationDisplay->pLevelEntries_8_, var5, var6, *(unsigned short*)(var11 + 0x100 + vocationDisplay->requestedVocation_14_ * 2 + 0x6c), 0);
         }
-        ((BackgroundLoader*)var0)->RemoveTask(arg0->unknown_50_);
-        arg0->unknown_50_ = -1;
-        ((BackgroundLoader*)var0)->GetLoadedFileByID(arg0->unknown_54_, &var5, &var6);
+        ((BackgroundLoader*)var0)->RemoveTask(vocationDisplay->loadTaskId_50_);
+        vocationDisplay->loadTaskId_50_ = -1;
+        ((BackgroundLoader*)var0)->GetLoadedFileByID(vocationDisplay->graphicsLoadTaskId_54_, &var5, &var6);
         var10 = (unsigned char*)GetFileInPACByIndex((void*)((PacEntry_02020aec*)var5), 0, (const char**)(&var7), (unsigned int*)(&var8));
         if (var10 != 0) {
-            var3.unknown_1c_0_ = 1;
-            var3.unknown_1c_4_ = 0;
+            var3.isSubScreen_1c_0_ = 1;
+            var3.bgIndex_1c_4_ = 0;
             ((BGLayer*)((unsigned char*)&var3))->ConfigureTextMode(0);
             ((BGLayer*)(&var3))->SetPriority(0);
             ((BGLayer*)((BGLayer_02020cb8_5*)&var3))->SetOffset(0, 0);
             var12 = var10 + 0x10;
             InitTextWindow_0204c684(&var2);
-            var2.unknown_a8_ = 0x20;
-            var2.unknown_aa_ = 0x18;
-            var2.unknown_b4_ = 0xc;
-            var2.unknown_8_ = var12;
-            var2.unknown_b6_ = 0x10;
+            var2.width_a8_ = 0x20;
+            var2.height_aa_ = 0x18;
+            var2.fontSize_b4_ = 0xc;
+            var2.pCharacterData_8_ = var12;
+            var2.lineHeight_b6_ = 0x10;
             struct Struct_ov003_021539a0_6* var13;
             struct Struct_ov003_021539a0_4* var14;
             int var15;
             void* var16;
-            var16 = arg0->unknown_4_;
-            var15 = arg0->unknown_14_;
-            var14 = arg0->unknown_8_;
-            var13 = arg0->unknown_c_;
+            var16 = vocationDisplay->pStringList_4_;
+            var15 = vocationDisplay->requestedVocation_14_;
+            var14 = vocationDisplay->pLevelEntries_8_;
+            var13 = vocationDisplay->pLayout_c_;
             if (var11 != 0) {
                 struct Struct_ov003_021539a0_5* var17;
                 unsigned short var18;
                 unsigned short var19;
                 struct Struct_ov003_021539a0_5* var20;
-                var20 = var13->unknown_8_;
+                var20 = var13->pGroups_8_;
                 if (var20 == NULL) {
                     var17 = 0;
                 } else {
-                    var19 = var13->unknown_14_;
+                    var19 = var13->groupCount_14_;
                     if (var19 == 0) {
                         var17 = 0;
                     } else {
                         for (var18 = 0; var18 < var19; var18++) {
-                            short var21 = var20[var18].unknown_0_;
+                            short var21 = var20[var18].id_0_;
                             if (var21 == 1) {
                                 var17 = &var20[var18];
                                 goto found;
@@ -210,13 +210,13 @@ extern "C" ARM void func_ov003_021539a0(struct Struct_ov003_021539a0* arg0) {
                 }
             found:
                 if (var17) {
-                    var17->unknown_16_ &= ~1;
+                    var17->flags_16_ &= ~1;
                 }
-                ((BGLayer*)((BGLayer_0204b988*)arg0->unknown_18_))->BlitSpriteByIndex((unsigned char)(var15 + 1) & 0xff, 3, 2, 0xffff);
-                ((BGLayer*)((BGLayer_02020cb8_2*)arg0->unknown_18_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+                ((BGLayer*)((BGLayer_0204b988*)vocationDisplay->bgLayer_18_))->BlitSpriteByIndex((unsigned char)(var15 + 1) & 0xff, 3, 2, 0xffff);
+                ((BGLayer*)((BGLayer_02020cb8_2*)vocationDisplay->bgLayer_18_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
                 unsigned char var22 = var15 - 1;
                 var2.unknown_b8_ = 0xa;
-                var2.unknown_ba_ = 0x10;
+                var2.fontTagLineHeight_ba_ = 0x10;
                 unsigned char var23 = var22 + var22 * 2;
                 SetLayoutGroupText_ov023_021e23d0(var13, 7, (int)((char*)((StringList*)((Struct_0201099c_3*)var16))->GetString(var23)), 0xc, 0xf);
                 SetLayoutGroupText_ov023_021e23d0(var13, 8, (int)((char*)((StringList*)((Struct_0201099c_3*)var16))->GetString((short)(var23 + 1))), 0xc, 0xf);
@@ -224,182 +224,182 @@ extern "C" ARM void func_ov003_021539a0(struct Struct_ov003_021539a0* arg0) {
                 int var24 = (var15 & 0xff) * 0xc;
                 unsigned char* var25 = var11 + 0x7b8;
                 struct Struct_ov003_021539a0_3* var26 = (struct Struct_ov003_021539a0_3*)(var25 + var24);
-                var4[0] = CAP999(GetSkillStrengthBonus_02085fb4(var11) + var14->unknown_8_[0].unknown_0_0_ + var26[0].unknown_0_0_);
-                var4[1] = CAP999(GetSkillAgilityBonus_02086020(var11) + var14->unknown_8_[0].unknown_1_2_ + var26[0].unknown_1_2_);
-                var4[2] = CAP999(GetSkillResilienceBonus_0208608c(var11) + var14->unknown_8_[0].unknown_2_4_ + var26[0].unknown_2_4_);
-                var4[3] = CAP999(GetSkillDeftnessBonus_020860f8(var11) + var14->unknown_8_[1].unknown_0_0_ + var26[1].unknown_0_0_);
-                var4[4] = CAP999(GetSkillCharmBonus_02086164(var11) + var14->unknown_8_[1].unknown_1_2_ + var26[1].unknown_1_2_);
-                var4[5] = CAP999(GetSkillMagicalMendingBonus_020861d0(var11) + var14->unknown_8_[1].unknown_2_4_ + var26[1].unknown_2_4_);
-                var4[6] = CAP999(GetSkillMagicalMightBonus_0208623c(var11) + var14->unknown_8_[2].unknown_0_0_ + var26[2].unknown_0_0_);
-                var4[7] = CAP999(GetSkillMaxHPBonus_020862a8(var11) + var14->unknown_8_[2].unknown_1_2_ + var26[2].unknown_1_2_);
-                var4[8] = CAP999(GetSkillMaxMPBonus_02086314(var11) + var14->unknown_8_[2].unknown_2_4_ + var26[2].unknown_2_4_);
+                var4[0] = CAP999(GetSkillStrengthBonus_02085fb4(var11) + var14->levelStats_8_[0].unknown_0_0_ + var26[0].unknown_0_0_);
+                var4[1] = CAP999(GetSkillAgilityBonus_02086020(var11) + var14->levelStats_8_[0].unknown_1_2_ + var26[0].unknown_1_2_);
+                var4[2] = CAP999(GetSkillResilienceBonus_0208608c(var11) + var14->levelStats_8_[0].unknown_2_4_ + var26[0].unknown_2_4_);
+                var4[3] = CAP999(GetSkillDeftnessBonus_020860f8(var11) + var14->levelStats_8_[1].unknown_0_0_ + var26[1].unknown_0_0_);
+                var4[4] = CAP999(GetSkillCharmBonus_02086164(var11) + var14->levelStats_8_[1].unknown_1_2_ + var26[1].unknown_1_2_);
+                var4[5] = CAP999(GetSkillMagicalMendingBonus_020861d0(var11) + var14->levelStats_8_[1].unknown_2_4_ + var26[1].unknown_2_4_);
+                var4[6] = CAP999(GetSkillMagicalMightBonus_0208623c(var11) + var14->levelStats_8_[2].unknown_0_0_ + var26[2].unknown_0_0_);
+                var4[7] = CAP999(GetSkillMaxHPBonus_020862a8(var11) + var14->levelStats_8_[2].unknown_1_2_ + var26[2].unknown_1_2_);
+                var4[8] = CAP999(GetSkillMaxMPBonus_02086314(var11) + var14->levelStats_8_[2].unknown_2_4_ + var26[2].unknown_2_4_);
                 for (unsigned char var27 = 0; data_ov003_0217f288[var27] >= 0; var27++) {
                     SetLayoutGroupNumber_ov023_021e24b0(var13, data_ov003_0217f288[var27], var4[var27], 8, 0xf, 1, 3, 0, 0);
                 }
-                var13->unknown_4_ = &var2;
+                var13->pTextWindow_4_ = &var2;
                 var13->unknown_12_ = 1;
                 DrawLayoutElements_ov023_021e257c(var13);
             }
             CleanInvalidateCacheRange((const void*)(var12), 0x6000);
             LoadToSubBG0CharacterData((const void*)((int)var12), 0, 0x6000);
         }
-        ((BackgroundLoader*)var0)->RemoveTask(arg0->unknown_54_);
-        arg0->unknown_54_ = -1;
-        arg0->unknown_10_ = arg0->unknown_14_;
+        ((BackgroundLoader*)var0)->RemoveTask(vocationDisplay->graphicsLoadTaskId_54_);
+        vocationDisplay->graphicsLoadTaskId_54_ = -1;
+        vocationDisplay->displayedVocation_10_ = vocationDisplay->requestedVocation_14_;
         void* var28 = GetResources_0200fb8c((int*)var9);
-        if ((arg0->unknown_5d_ & 2) || !IsBrightnessWithinValidRange((GameResources*)var28, true)) {
-            arg0->unknown_5d_ &= ~2;
-            arg0->unknown_5c_++;
+        if ((vocationDisplay->loadFlags_5d_ & 2) || !IsBrightnessWithinValidRange((GameResources*)var28, true)) {
+            vocationDisplay->loadFlags_5d_ &= ~2;
+            vocationDisplay->step_5c_++;
         } else {
-            arg0->unknown_5d_ &= ~1;
-            arg0->unknown_5c_ = 0;
+            vocationDisplay->loadFlags_5d_ &= ~1;
+            vocationDisplay->step_5c_ = 0;
         }
-    } else if (arg0->unknown_5c_ == 2) {
+    } else if (vocationDisplay->step_5c_ == 2) {
         SetSubBrightness((GameResources*)(GetResources_0200fb8c((int*)GameState::GetInstance())), 0, 1);
-        arg0->unknown_5c_ = 0;
-        arg0->unknown_5d_ &= ~1;
+        vocationDisplay->step_5c_ = 0;
+        vocationDisplay->loadFlags_5d_ &= ~1;
     }
 }
 #else
-extern "C" ARM void func_ov003_021539a0(struct Struct_ov003_021539a0* arg0) {
-    if (arg0->unknown_59_ < 0) return;
-    if (!(arg0->unknown_5d_ & 1)) return;
-    struct Struct_ov003_021539a0_2* var29 = (Struct_ov003_021539a0_2*)BackgroundLoader::GetInstance();
-    if (arg0->unknown_5c_ == 0) {
-        char var30[0x18];
-        __clear(var30, 0x18);
-        sprintf(var30, data_ov003_0217fca0, arg0->unknown_14_);
-        arg0->unknown_50_ = ((BackgroundLoader*)var29)->QueueLoadFile(var30, (SafeAllocator*)0);
-        arg0->unknown_54_ = ((BackgroundLoader*)var29)->QueueLoadFileInGP2(data_ov003_0217fcb5, data_ov003_0217fcc7, (SafeAllocator*)0);
-        arg0->unknown_5c_++;
-    } else if (arg0->unknown_5c_ == 1) {
-        if (((BackgroundLoader*)var29)->GetTaskStatus(arg0->unknown_50_) == 0) return;
-        if (((BackgroundLoader*)var29)->GetTaskStatus(arg0->unknown_54_) == 0) return;
-        struct Struct_ov003_021539a0_8 var31;
-        char var32[0x400];
-        char var33[0x400];
-        struct Struct_ov003_021539a0_7 var34;
-        int var35[9];
-        void* var36;
-        unsigned int var37;
-        void* var38;
-        int var39;
-        ((BackgroundLoader*)var29)->GetLoadedFileByID(arg0->unknown_50_, &var36, &var37);
-        void* var40 = GameState::GetInstance();
-        unsigned char* var41 = (unsigned char*)((GameState*)var40)->GetPartyMemberByIndex(arg0->unknown_59_);
-        ClearLevelEntries_0208247c(arg0->unknown_8_);
-        unsigned char* var42 = 0;
-        unsigned char* var43;
-        if (var41 != 0 && var36 != 0) {
-            var42 = func_02053c6c(var41);
-            ReadLevelEntries_02082490(arg0->unknown_8_, var36, var37, *(unsigned short*)(var42 + 0x100 + arg0->unknown_14_ * 2 + 0x6c), 0);
+extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021539a0* vocationDisplay) {
+    if (vocationDisplay->memberIndex_59_ < 0) return;
+    if (!(vocationDisplay->loadFlags_5d_ & 1)) return;
+    struct Struct_ov003_021539a0_2* backgroundLoader = (Struct_ov003_021539a0_2*)BackgroundLoader::GetInstance();
+    if (vocationDisplay->step_5c_ == 0) {
+        char filename[0x18];
+        __clear(filename, 0x18);
+        sprintf(filename, data_ov003_0217fca0, vocationDisplay->requestedVocation_14_);
+        vocationDisplay->loadTaskId_50_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(filename, (SafeAllocator*)0);
+        vocationDisplay->graphicsLoadTaskId_54_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2(data_ov003_0217fcb5, data_ov003_0217fcc7, (SafeAllocator*)0);
+        vocationDisplay->step_5c_++;
+    } else if (vocationDisplay->step_5c_ == 1) {
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(vocationDisplay->loadTaskId_50_) == 0) return;
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(vocationDisplay->graphicsLoadTaskId_54_) == 0) return;
+        struct Struct_ov003_021539a0_8 textWindow;
+        char text[0x400];
+        char description[0x400];
+        struct Struct_ov003_021539a0_7 subBG0Layer;
+        int stats[9];
+        void* fileData;
+        unsigned int fileSize;
+        void* entryName;
+        int entrySize;
+        ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(vocationDisplay->loadTaskId_50_, &fileData, &fileSize);
+        void* gameState = GameState::GetInstance();
+        unsigned char* memberOrEntry = (unsigned char*)((GameState*)gameState)->GetPartyMemberByIndex(vocationDisplay->memberIndex_59_);
+        ClearLevelEntries_0208247c(vocationDisplay->pLevelEntries_8_);
+        unsigned char* memberData = 0;
+        unsigned char* characterData;
+        if (memberOrEntry != 0 && fileData != 0) {
+            memberData = func_02053c6c(memberOrEntry);
+            ReadLevelEntries_02082490(vocationDisplay->pLevelEntries_8_, fileData, fileSize, *(unsigned short*)(memberData + 0x100 + vocationDisplay->requestedVocation_14_ * 2 + 0x6c), 0);
         }
-        ((BackgroundLoader*)var29)->RemoveTask(arg0->unknown_50_);
-        arg0->unknown_50_ = -1;
-        ((BackgroundLoader*)var29)->GetLoadedFileByID(arg0->unknown_54_, &var36, &var37);
-        var41 = (unsigned char*)GetFileInPACByIndex((void*)((PacEntry_02020aec*)var36), 0, (const char**)(&var38), (unsigned int*)(&var39));
-        if (var41 != 0) {
-            var34.unknown_1c_0_ = 1;
-            var34.unknown_1c_4_ = 0;
-            ((BGLayer*)((unsigned char*)&var34))->ConfigureTextMode(0);
-            ((BGLayer*)(&var34))->SetPriority(0);
-            ((BGLayer*)((BGLayer_02020cb8_5*)&var34))->SetOffset(0, 0);
-            var43 = var41 + 0x10;
-            InitTextWindow_0204c684(&var31);
-            var31.unknown_a8_ = 0x20;
-            var31.unknown_aa_ = 0x18;
-            var31.unknown_b4_ = 0xc;
-            var31.unknown_8_ = var43;
-            var31.unknown_b6_ = 0x10;
-            struct Struct_ov003_021539a0_6* var44;
-            struct Struct_ov003_021539a0_4* var45;
-            int var46;
-            void* var47;
-            var47 = arg0->unknown_4_;
-            var46 = arg0->unknown_14_;
-            var45 = arg0->unknown_8_;
-            var44 = arg0->unknown_c_;
-            if (var42 != 0) {
-                struct Struct_ov003_021539a0_5* var48;
-                unsigned short var49;
-                unsigned short var50;
-                struct Struct_ov003_021539a0_5* var51;
-                var51 = var44->unknown_8_;
-                if (var51 == NULL) {
-                    var48 = 0;
+        ((BackgroundLoader*)backgroundLoader)->RemoveTask(vocationDisplay->loadTaskId_50_);
+        vocationDisplay->loadTaskId_50_ = -1;
+        ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(vocationDisplay->graphicsLoadTaskId_54_, &fileData, &fileSize);
+        memberOrEntry = (unsigned char*)GetFileInPACByIndex((void*)((PacEntry_02020aec*)fileData), 0, (const char**)(&entryName), (unsigned int*)(&entrySize));
+        if (memberOrEntry != 0) {
+            subBG0Layer.isSubScreen_1c_0_ = 1;
+            subBG0Layer.bgIndex_1c_4_ = 0;
+            ((BGLayer*)((unsigned char*)&subBG0Layer))->ConfigureTextMode(0);
+            ((BGLayer*)(&subBG0Layer))->SetPriority(0);
+            ((BGLayer*)((BGLayer_02020cb8_5*)&subBG0Layer))->SetOffset(0, 0);
+            characterData = memberOrEntry + 0x10;
+            InitTextWindow_0204c684(&textWindow);
+            textWindow.width_a8_ = 0x20;
+            textWindow.height_aa_ = 0x18;
+            textWindow.fontSize_b4_ = 0xc;
+            textWindow.pCharacterData_8_ = characterData;
+            textWindow.lineHeight_b6_ = 0x10;
+            struct Struct_ov003_021539a0_6* layout;
+            struct Struct_ov003_021539a0_4* levelEntries;
+            int requestedVocation;
+            void* stringList;
+            stringList = vocationDisplay->pStringList_4_;
+            requestedVocation = vocationDisplay->requestedVocation_14_;
+            levelEntries = vocationDisplay->pLevelEntries_8_;
+            layout = vocationDisplay->pLayout_c_;
+            if (memberData != 0) {
+                struct Struct_ov003_021539a0_5* group;
+                unsigned short i;
+                unsigned short groupCount;
+                struct Struct_ov003_021539a0_5* groups;
+                groups = layout->pGroups_8_;
+                if (groups == NULL) {
+                    group = 0;
                 } else {
-                    var50 = var44->unknown_14_;
-                    if (var50 == 0) {
-                        var48 = 0;
+                    groupCount = layout->groupCount_14_;
+                    if (groupCount == 0) {
+                        group = 0;
                     } else {
-                        for (var49 = 0; var49 < var50; var49++) {
-                            short var52 = var51[var49].unknown_0_;
-                            if (var52 == 1) {
-                                var48 = &var51[var49];
+                        for (i = 0; i < groupCount; i++) {
+                            short groupId = groups[i].id_0_;
+                            if (groupId == 1) {
+                                group = &groups[i];
                                 goto found;
                             }
                         }
-                        var48 = 0;
+                        group = 0;
                     }
                 }
             found:
-                if (var48) {
-                    var48->unknown_16_ &= ~1;
+                if (group) {
+                    group->flags_16_ &= ~1;
                 }
-                ((BGLayer*)((BGLayer_0204b988*)arg0->unknown_18_))->BlitSpriteByIndex((unsigned char)(var46 + 1) & 0xff, 3, 2, 0xffff);
-                ((BGLayer*)((BGLayer_02020cb8_2*)arg0->unknown_18_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-                unsigned char var53 = var46 - 1;
-                var31.unknown_b8_ = 0xa;
-                var31.unknown_ba_ = 0x10;
-                var44->unknown_4a_ = 0x10;
-                __clear(var32, 0x400);
-                unsigned char var54 = var53 + var53 * 2;
-                char* var55 = ((char*)((StringList*)((Struct_0201099c_3*)var47))->GetString((short)(var54 + 2)));
-                char* var56 = ((char*)((StringList*)((Struct_0201099c_3*)var47))->GetString((short)(var54 + 1)));
-                char* var57 = ((char*)((StringList*)((Struct_0201099c_3*)var47))->GetString((short)var54));
-                sprintf(var33, data_ov003_0217fcd5, var57, var56, var55);
-                func_02046608(GetMessageWindow_020421a0(), 0xc, var33, var32, 0xdc, 0, 1);
-                SetLayoutGroupText_ov023_021e23d0(var44, 7, (int)var32, 0xc, 0xf);
-                SetLayoutGroupText_ov023_021e23d0(var44, 8, (int)data_ov003_0217fcde, 0xc, 0xf);
-                SetLayoutGroupText_ov023_021e23d0(var44, 9, (int)data_ov003_0217fcde, 0xc, 0xf);
-                SetLayoutGroupText_ov023_021e23d0(var44, 0x14, (int)data_ov003_0217fcde, 0xc, 0xf);
-                int var58 = (var46 & 0xff) * 0xc;
-                unsigned char* var59 = var42 + 0x850;
-                struct Struct_ov003_021539a0_3* var60 = (struct Struct_ov003_021539a0_3*)(var59 + var58);
-                var35[0] = CAP999(GetSkillStrengthBonus_02085fb4(var42) + var45->unknown_8_[0].unknown_0_0_ + var60[0].unknown_0_0_);
-                var35[1] = CAP999(GetSkillAgilityBonus_02086020(var42) + var45->unknown_8_[0].unknown_1_2_ + var60[0].unknown_1_2_);
-                var35[2] = CAP999(GetSkillResilienceBonus_0208608c(var42) + var45->unknown_8_[0].unknown_2_4_ + var60[0].unknown_2_4_);
-                var35[3] = CAP999(GetSkillDeftnessBonus_020860f8(var42) + var45->unknown_8_[1].unknown_0_0_ + var60[1].unknown_0_0_);
-                var35[4] = CAP999(GetSkillCharmBonus_02086164(var42) + var45->unknown_8_[1].unknown_1_2_ + var60[1].unknown_1_2_);
-                var35[5] = CAP999(GetSkillMagicalMendingBonus_020861d0(var42) + var45->unknown_8_[1].unknown_2_4_ + var60[1].unknown_2_4_);
-                var35[6] = CAP999(GetSkillMagicalMightBonus_0208623c(var42) + var45->unknown_8_[2].unknown_0_0_ + var60[2].unknown_0_0_);
-                var35[7] = CAP999(GetSkillMaxHPBonus_020862a8(var42) + var45->unknown_8_[2].unknown_1_2_ + var60[2].unknown_1_2_);
-                var35[8] = CAP999(GetSkillMaxMPBonus_02086314(var42) + var45->unknown_8_[2].unknown_2_4_ + var60[2].unknown_2_4_);
-                for (unsigned char var61 = 0; data_ov003_0217f288[var61] >= 0; var61++) {
-                    SetLayoutGroupNumber_ov023_021e24b0(var44, data_ov003_0217f288[var61], var35[var61], 8, 0xf, 1, 3, 0, 0);
+                ((BGLayer*)((BGLayer_0204b988*)vocationDisplay->bgLayer_18_))->BlitSpriteByIndex((unsigned char)(requestedVocation + 1) & 0xff, 3, 2, 0xffff);
+                ((BGLayer*)((BGLayer_02020cb8_2*)vocationDisplay->bgLayer_18_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+                unsigned char vocationIndex = requestedVocation - 1;
+                textWindow.unknown_b8_ = 0xa;
+                textWindow.fontTagLineHeight_ba_ = 0x10;
+                layout->largeFontLineHeight_4a_ = 0x10;
+                __clear(text, 0x400);
+                unsigned char stringId = vocationIndex + vocationIndex * 2;
+                char* descriptionEnd = ((char*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((short)(stringId + 2)));
+                char* descriptionMiddle = ((char*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((short)(stringId + 1)));
+                char* descriptionStart = ((char*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((short)stringId));
+                sprintf(description, data_ov003_0217fcd5, descriptionStart, descriptionMiddle, descriptionEnd);
+                func_02046608(GetMessageWindow_020421a0(), 0xc, description, text, 0xdc, 0, 1);
+                SetLayoutGroupText_ov023_021e23d0(layout, 7, (int)text, 0xc, 0xf);
+                SetLayoutGroupText_ov023_021e23d0(layout, 8, (int)data_ov003_0217fcde, 0xc, 0xf);
+                SetLayoutGroupText_ov023_021e23d0(layout, 9, (int)data_ov003_0217fcde, 0xc, 0xf);
+                SetLayoutGroupText_ov023_021e23d0(layout, 0x14, (int)data_ov003_0217fcde, 0xc, 0xf);
+                int seedBonusOffset = (requestedVocation & 0xff) * 0xc;
+                unsigned char* seedBonuses = memberData + 0x850;
+                struct Struct_ov003_021539a0_3* seedBonus = (struct Struct_ov003_021539a0_3*)(seedBonuses + seedBonusOffset);
+                stats[0] = CAP999(GetSkillStrengthBonus_02085fb4(memberData) + levelEntries->levelStats_8_[0].unknown_0_0_ + seedBonus[0].unknown_0_0_);
+                stats[1] = CAP999(GetSkillAgilityBonus_02086020(memberData) + levelEntries->levelStats_8_[0].unknown_1_2_ + seedBonus[0].unknown_1_2_);
+                stats[2] = CAP999(GetSkillResilienceBonus_0208608c(memberData) + levelEntries->levelStats_8_[0].unknown_2_4_ + seedBonus[0].unknown_2_4_);
+                stats[3] = CAP999(GetSkillDeftnessBonus_020860f8(memberData) + levelEntries->levelStats_8_[1].unknown_0_0_ + seedBonus[1].unknown_0_0_);
+                stats[4] = CAP999(GetSkillCharmBonus_02086164(memberData) + levelEntries->levelStats_8_[1].unknown_1_2_ + seedBonus[1].unknown_1_2_);
+                stats[5] = CAP999(GetSkillMagicalMendingBonus_020861d0(memberData) + levelEntries->levelStats_8_[1].unknown_2_4_ + seedBonus[1].unknown_2_4_);
+                stats[6] = CAP999(GetSkillMagicalMightBonus_0208623c(memberData) + levelEntries->levelStats_8_[2].unknown_0_0_ + seedBonus[2].unknown_0_0_);
+                stats[7] = CAP999(GetSkillMaxHPBonus_020862a8(memberData) + levelEntries->levelStats_8_[2].unknown_1_2_ + seedBonus[2].unknown_1_2_);
+                stats[8] = CAP999(GetSkillMaxMPBonus_02086314(memberData) + levelEntries->levelStats_8_[2].unknown_2_4_ + seedBonus[2].unknown_2_4_);
+                for (unsigned char i = 0; data_ov003_0217f288[i] >= 0; i++) {
+                    SetLayoutGroupNumber_ov023_021e24b0(layout, data_ov003_0217f288[i], stats[i], 8, 0xf, 1, 3, 0, 0);
                 }
-                var44->unknown_4_ = &var31;
-                var44->unknown_12_ = 1;
-                DrawLayoutElements_ov023_021e257c(var44);
+                layout->pTextWindow_4_ = &textWindow;
+                layout->unknown_12_ = 1;
+                DrawLayoutElements_ov023_021e257c(layout);
             }
-            CleanInvalidateCacheRange((const void*)(var43), 0x6000);
-            LoadToSubBG0CharacterData((const void*)((int)var43), 0, 0x6000);
+            CleanInvalidateCacheRange((const void*)(characterData), 0x6000);
+            LoadToSubBG0CharacterData((const void*)((int)characterData), 0, 0x6000);
         }
-        ((BackgroundLoader*)var29)->RemoveTask(arg0->unknown_54_);
-        arg0->unknown_54_ = -1;
-        arg0->unknown_10_ = arg0->unknown_14_;
-        void* var62 = GetResources_0200fb8c((int*)var40);
-        if ((arg0->unknown_5d_ & 2) || !IsBrightnessWithinValidRange((GameResources*)var62, true)) {
-            arg0->unknown_5d_ &= ~2;
-            arg0->unknown_5c_++;
+        ((BackgroundLoader*)backgroundLoader)->RemoveTask(vocationDisplay->graphicsLoadTaskId_54_);
+        vocationDisplay->graphicsLoadTaskId_54_ = -1;
+        vocationDisplay->displayedVocation_10_ = vocationDisplay->requestedVocation_14_;
+        void* gameResources = GetResources_0200fb8c((int*)gameState);
+        if ((vocationDisplay->loadFlags_5d_ & 2) || !IsBrightnessWithinValidRange((GameResources*)gameResources, true)) {
+            vocationDisplay->loadFlags_5d_ &= ~2;
+            vocationDisplay->step_5c_++;
         } else {
-            arg0->unknown_5d_ &= ~1;
-            arg0->unknown_5c_ = 0;
+            vocationDisplay->loadFlags_5d_ &= ~1;
+            vocationDisplay->step_5c_ = 0;
         }
-    } else if (arg0->unknown_5c_ == 2) {
+    } else if (vocationDisplay->step_5c_ == 2) {
         SetSubBrightness((GameResources*)(GetResources_0200fb8c((int*)GameState::GetInstance())), 0, 1);
-        arg0->unknown_5c_ = 0;
-        arg0->unknown_5d_ &= ~1;
+        vocationDisplay->step_5c_ = 0;
+        vocationDisplay->loadFlags_5d_ &= ~1;
     }
 }
 #endif
