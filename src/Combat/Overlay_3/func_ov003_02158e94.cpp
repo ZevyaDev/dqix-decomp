@@ -35,7 +35,7 @@ extern "C" void UpdateChurchGreeting_ov003_02159b20(void* church);
 extern "C" void UpdateChurchServiceSelection_ov003_02159c04(void* church);
 extern "C" void func_ov003_02159d0c(void* arg0, int arg1);
 extern "C" void func_ov003_0215a5b4(void* arg0);
-extern "C" void func_ov003_0215a740(void* arg0, int arg1, int arg2);
+extern "C" void UpdateChurchMemberService_ov003_0215a740(void* church, int unused, int firstStringIndex);
 extern "C" void func_ov003_0215af00(void* arg0);
 extern "C" void func_ov003_0215b1dc(void* arg0, int arg1);
 extern "C" void func_ov003_0215af9c(void* arg0);
@@ -101,13 +101,13 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
         func_ov003_0215a5b4(church);
         break;
     case 5:
-        func_ov003_0215a740(church, tickCount, 0x406);
+        UpdateChurchMemberService_ov003_0215a740(church, tickCount, 0x406);
         break;
     case 6:
-        func_ov003_0215a740(church, tickCount, 0x410);
+        UpdateChurchMemberService_ov003_0215a740(church, tickCount, 0x410);
         break;
     case 7:
-        func_ov003_0215a740(church, tickCount, 0x41a);
+        UpdateChurchMemberService_ov003_0215a740(church, tickCount, 0x41a);
         break;
     case 8:
         func_ov003_0215af00(church);

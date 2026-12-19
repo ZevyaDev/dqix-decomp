@@ -180,7 +180,7 @@ extern "C" ARM void func_ov004_021571f4(void* arg0, int arg1) {
 #undef data_ov015_02193d38
 #undef data_ov027_021dd8e0
 #undef func_ov003_021594c4
-#undef func_ov003_0215a740
+#undef UpdateChurchMemberService_ov003_0215a740
 #undef func_ov014_0218854c
 #undef func_ov014_021885bc
 #undef func_ov015_0219050c
