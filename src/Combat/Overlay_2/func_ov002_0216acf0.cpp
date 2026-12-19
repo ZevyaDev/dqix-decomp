@@ -15,7 +15,7 @@
 #endif
 
 struct GameState;
-struct GameObject;
+struct Struct_0200f398;
 struct Struct_ov002_0216acf0_4;
 
 extern "C" GameState* _ZN9GameState11GetInstanceEv(void);
