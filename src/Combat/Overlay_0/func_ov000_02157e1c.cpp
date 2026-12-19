@@ -51,7 +51,7 @@ extern "C" int func_ov000_02156af0(GameObject* arg0);
 extern "C" void func_02089194(unsigned char* arg0);
 extern "C" int func_ov000_02156b08(GameObject* arg0);
 extern "C" void ClearSoulAsylum_020890a4(unsigned char* stats);
-extern "C" int func_ov000_0215fd24(int arg0, int arg1);
+extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int unused, int index);
 
 static inline short inline_ov000_0215440c(short* arg0, int arg1) { return arg0[arg1]; }
 
@@ -177,7 +177,7 @@ extern "C" ARM void func_ov000_02157e1c(struct Random* arg0) {
             int var20 = TIMERS(var13)->unknown_3b_4_;
             if (var20 <= 0) {
                 TIMERS(var13)->unknown_3b_3_ = 0;
-                if (func_ov000_0215fd24((int)arg0, var4[var10])) {
+                if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0, var4[var10])) {
                     var11[var9] = 0x25b;
                     var9++;
                     var12[var2]++;
