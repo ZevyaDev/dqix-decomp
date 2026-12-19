@@ -9,13 +9,13 @@ struct Struct_ov009_02187b34 {
     unsigned char unknown_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x488];
-    Struct_ov009_02187b34 unknown_488_;
+    Struct_ov009_02187b34 appearance_488_;
 };
 
 extern "C" void func_ov023_021e6158(void* arg0, int arg1);
@@ -28,7 +28,7 @@ extern "C" void func_ov023_021e540c(void* arg0);
 #if defined(jpn)
 extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1)
 {
-    Struct_ov009_02187b34* var0 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->unknown_488_;
+    Struct_ov009_02187b34* var0 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->appearance_488_;
     int var1 = arg0->step_c58_;
     if (var1 == 1)
     {
@@ -41,9 +41,9 @@ extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* ar
     }
     else if (var1 == 2)
     {
-        func_ov009_02188bf8((unsigned char*)arg0, arg1, &var0->unknown_18_, &var0->unknown_1a_);
-        func_ov023_021e5e68(arg0->pShownModel_7f8_, var0->unknown_18_, var0->unknown_1a_);
-        func_ov023_021e5e68(arg0->pNextModel_7fc_, var0->unknown_18_, var0->unknown_1a_);
+        func_ov009_02188bf8((unsigned char*)arg0, arg1, &var0->widthScale_18_, &var0->heightScale_1a_);
+        func_ov023_021e5e68(arg0->pShownModel_7f8_, var0->widthScale_18_, var0->heightScale_1a_);
+        func_ov023_021e5e68(arg0->pNextModel_7fc_, var0->widthScale_18_, var0->heightScale_1a_);
     }
     else if (var1 == 5)
     {
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* ar
 #else
 extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1)
 {
-    Struct_ov009_02187b34* var2 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->unknown_488_;
+    Struct_ov009_02187b34* var2 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->appearance_488_;
     int var3 = arg0->step_c58_;
     void* var4 = arg0->pNextModel_7fc_;
     void* var5 = arg0->pShownModel_7f8_;
@@ -93,9 +93,9 @@ extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* ar
     }
     else if (var3 == 2)
     {
-        func_ov009_02188bf8((unsigned char*)arg0, arg1, &var2->unknown_18_, &var2->unknown_1a_);
-        func_ov023_021e5e68(var5, var2->unknown_18_, var2->unknown_1a_);
-        func_ov023_021e5e68(var4, var2->unknown_18_, var2->unknown_1a_);
+        func_ov009_02188bf8((unsigned char*)arg0, arg1, &var2->widthScale_18_, &var2->heightScale_1a_);
+        func_ov023_021e5e68(var5, var2->widthScale_18_, var2->heightScale_1a_);
+        func_ov023_021e5e68(var4, var2->widthScale_18_, var2->heightScale_1a_);
     }
     else if (var3 == 5)
     {

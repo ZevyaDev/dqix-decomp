@@ -18,7 +18,7 @@ extern char gMusicManager_02109bf4[];
 extern "C" void func_ov006_021549ac(void* arg0, int arg1);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c* menuLayout, int ticks);
 extern "C" void func_ov006_0215a00c(void* arg0, int arg1);
-extern "C" int func_ov006_02158c70();
+extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70();
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" int UpdateMenuLayoutCursor_020800fc(void* menuLayout, short* cursorTextId, short currentTextId, unsigned short key, unsigned char keyEvent, int hasPages);
@@ -109,7 +109,7 @@ extern "C" ARM int func_ov006_02157d7c(struct Struct_ov006_02157d7c* arg0, int a
 
     if (*(unsigned short*)((char*)arg0 + 0x300 + 0x94) & 0x100)
     {
-        if (((Type_ov006_02157d7c)func_ov006_02158c70)(arg0) != 0)
+        if (((Type_ov006_02157d7c)IsKrakPotAnyInputPressed_ov006_02158c70)(arg0) != 0)
         {
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)var1, 0);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)var1, 1);

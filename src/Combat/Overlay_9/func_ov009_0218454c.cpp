@@ -43,7 +43,7 @@ struct Struct_ov009_021847c4 {
 
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 #if defined(jpn)
 #define func_ov009_021847ec func_ov009_02185850
 #endif
@@ -63,14 +63,14 @@ struct Struct_ov009_021842a0_2 {
     SafeAllocator unknown_0_[9];
 #endif
     SafeAllocator* unknown_b4_;
-    SafeAllocator* unknown_b8_;
+    SafeAllocator* pArchiveAllocators_b8_;
 #if !defined(jpn)
     void* unknown_bc_;
     void* unknown_c0_;
     void* unknown_c4_;
 #endif
     char unknown_c8_[0x18];
-    StringTable_0201099c_14 unknown_e0_;
+    StringTable_0201099c_14 stringList_e0_;
     void* unknown_f8_;
 #if defined(jpn)
     char unknown_fc_[0x20];
@@ -90,13 +90,13 @@ struct Struct_ov009_021842a0_2 {
     void* unknown_7e8_;
     void* unknown_7ec_;
     void* unknown_7f0_[2];
-    void* unknown_7f8_;
+    void* pShownModel_7f8_;
     void* unknown_7fc_;
     int unknown_800_;
-    int unknown_804_;
+    int targetFacing_804_;
     char unknown_808_[0x70];
-    Object3D unknown_878_;
-    char unknown_924_[0x2c8];
+    Object3D wingsModel_878_;
+    char camera_924_[0x2c8];
     KeyMenuCursor_0205bef8 unknown_bec_;
     Struct_ov009_021847c4 unknown_c2c_;
     short unknown_c4c_;
@@ -108,24 +108,24 @@ struct Struct_ov009_021842a0_2 {
     signed char unknown_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
-    int unknown_c5c_[3];
-    char unknown_c68_[0x70];
-    Object3D unknown_cd8_;
+    int loadTaskIds_c5c_[3];
+    char textureArena_c68_[0x70];
+    Object3D effectModel_cd8_;
     unsigned char unknown_d84_;
     unsigned char unknown_d85_;
     char unknown_d86_[2];
-    void* unknown_d88_;
+    void* pMemberData_d88_;
     int unknown_d8c_;
     int unknown_d90_;
     unsigned char unknown_d94_;
     unsigned char unknown_d95_;
     short unknown_d96_;
-    short unknown_d98_;
+    short fadeTicks_d98_;
     char unknown_d9a_[2];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     signed char unknown_da0_[2];
     unsigned char unknown_da2_;
-    unsigned char unknown_da3_;
+    unsigned char gender_da3_;
     unsigned char unknown_da4_[2];
     unsigned char unknown_da6_[2];
     unsigned char unknown_da8_[2];
@@ -166,13 +166,13 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_0_[8].ResetAllocatorPointer();
 #endif
     arg0->unknown_b4_ = NULL;
-    arg0->unknown_b8_ = NULL;
+    arg0->pArchiveAllocators_b8_ = NULL;
 #if !defined(jpn)
     arg0->unknown_c0_ = NULL;
     arg0->unknown_c4_ = NULL;
 #endif
     func_020de848(&arg0->unknown_c8_);
-    ((StringList*)(&arg0->unknown_e0_))->Reset();
+    ((StringList*)(&arg0->stringList_e0_))->Reset();
     arg0->unknown_f8_ = NULL;
     func_ov009_021847ec(&arg0->unknown_fc_);
     ((BGLayer*)(&arg0->unknown_138_[0]))->Reset();
@@ -197,12 +197,12 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_7ec_ = NULL;
     arg0->unknown_7f0_[0] = NULL;
     arg0->unknown_7f0_[1] = NULL;
-    arg0->unknown_7f8_ = NULL;
+    arg0->pShownModel_7f8_ = NULL;
     arg0->unknown_7fc_ = NULL;
     arg0->unknown_800_ = 0;
-    arg0->unknown_804_ = 0;
-    arg0->unknown_878_.Initialize();
-    arg0->unknown_cd8_.Initialize();
+    arg0->targetFacing_804_ = 0;
+    arg0->wingsModel_878_.Initialize();
+    arg0->effectModel_cd8_.Initialize();
     InitKeyMenuCursor_0205bef8(&arg0->unknown_bec_);
     func_ov009_021847c4(&arg0->unknown_c2c_);
     arg0->unknown_c4c_ = -1;
@@ -215,17 +215,17 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_c59_ = 0;
     arg0->unknown_d84_ = 0;
     arg0->unknown_d85_ = 0;
-    arg0->unknown_d88_ = NULL;
+    arg0->pMemberData_d88_ = NULL;
     arg0->unknown_d8c_ = -1;
     arg0->unknown_d90_ = 0;
     arg0->unknown_d94_ = 0;
     arg0->unknown_d96_ = 0;
-    arg0->unknown_d98_ = 0;
-    memset(&arg0->unknown_d9c_, 0, sizeof(arg0->unknown_d9c_));
+    arg0->fadeTicks_d98_ = 0;
+    memset(&arg0->flags_d9c_, 0, sizeof(arg0->flags_d9c_));
     for (int var2 = 0; var2 < 2; var2++)
         arg0->unknown_da0_[var2] = 1;
     arg0->unknown_da2_ = arg1;
-    arg0->unknown_da3_ = 0;
+    arg0->gender_da3_ = 0;
     for (int var3 = 0; var3 < 2; var3++)
     {
         arg0->unknown_da4_[var3] = 0;

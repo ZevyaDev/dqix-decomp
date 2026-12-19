@@ -178,12 +178,12 @@ struct Struct_ov009_021842a0_2 {
     signed char unknown_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[0xd88 - 0xc5a];
-    Struct_ov005_0215840c_2* unknown_d88_;
+    Struct_ov005_0215840c_2* pMemberData_d88_;
     char unknown_d8c_[0xd9c - 0xd8c];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     signed char unknown_da0_[2];
     unsigned char unknown_da2_;
-    unsigned char unknown_da3_;
+    unsigned char gender_da3_;
     char unknown_da4_[0xdb0 - 0xda4];
     char** unknown_db0_;
     unsigned char unknown_db4_;
@@ -195,7 +195,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
 {
     if (arg0->unknown_c59_ == 0)
     {
-        arg0->unknown_c0_->inline_ov009_02186e00(arg0->unknown_db0_[arg0->unknown_da3_], 0x48);
+        arg0->unknown_c0_->inline_ov009_02186e00(arg0->unknown_db0_[arg0->gender_da3_], 0x48);
         arg0->unknown_c0_->unknown_14_ = 8;
         arg0->unknown_c0_->unknown_1f_ = 0;
         arg0->unknown_c0_->unknown_21_ = 0;
@@ -214,14 +214,14 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
     {
         arg0->unknown_c0_->unknown_18_ = 0;
         arg0->unknown_c0_->unknown_1c_ = 0;
-        arg0->unknown_d9c_ |= 1;
-        arg0->unknown_d9c_ &= ~0x800;
-        arg0->unknown_d9c_ |= 0x8100;
+        arg0->flags_d9c_ |= 1;
+        arg0->flags_d9c_ &= ~0x800;
+        arg0->flags_d9c_ |= 0x8100;
         arg0->unknown_c59_++;
     }
     else if (arg0->unknown_c59_ == 2)
     {
-        if (arg0->unknown_d9c_ & 0x80)
+        if (arg0->flags_d9c_ & 0x80)
             return;
         arg0->unknown_db5_ = func_ov003_0215f000(arg0->unknown_c0_, GameState::GetInstance()->GetTickCount());
         int var5 = func_ov009_02188ee8(arg0);
@@ -241,14 +241,14 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
         else if (var5 >= 101 && var5 <= 108)
         {
             var5 -= 100;
-            if (var5 <= arg0->unknown_da0_[arg0->unknown_da3_] && var5 != arg0->unknown_c58_)
+            if (var5 <= arg0->unknown_da0_[arg0->gender_da3_] && var5 != arg0->unknown_c58_)
             {
                 SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var5);
                 return;
             }
         }
 
-        arg0->unknown_d9c_ |= 0x2000;
+        arg0->flags_d9c_ |= 0x2000;
         switch (arg0->unknown_db5_)
         {
         case 1:
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
                 SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 7);
             else
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown_d9c_ |= 0x8100;
+            arg0->flags_d9c_ |= 0x8100;
             break;
         case 2:
         case 4:
@@ -270,11 +270,11 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
         case 11:
             if (!g_keyManager.TestKeysPressed(2))
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown_d9c_ |= 0x8100;
+            arg0->flags_d9c_ |= 0x8100;
             break;
         case 3:
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown_d9c_ |= 0x8100;
+            arg0->flags_d9c_ |= 0x8100;
             func_ov023_021d9e60((char*)arg0);
             if (g_keyManager.TestKeysPressed(1))
             {
@@ -284,7 +284,7 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
             }
             break;
         case 10:
-            if (*arg0->unknown_db0_[arg0->unknown_da3_] == 0)
+            if (*arg0->unknown_db0_[arg0->gender_da3_] == 0)
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             if (var6 == 0)
             {
@@ -299,22 +299,22 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
         case 12:
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             func_ov009_0218a8b8(arg0);
-            arg0->unknown_d9c_ |= 0x8100;
+            arg0->flags_d9c_ |= 0x8100;
             return;
         default:
-            arg0->unknown_d9c_ &= ~0x2000;
+            arg0->flags_d9c_ &= ~0x2000;
             if (g_keyManager.TestKeysPressed(4) && var5 != -2)
             {
                 if (arg0->unknown_c0_->unknown_0_ != NULL)
                 {
                     func_ov009_0218a8b8(arg0);
-                    arg0->unknown_d9c_ |= 0x8100;
+                    arg0->flags_d9c_ |= 0x8100;
                     return;
                 }
             }
             else if (g_keyManager.TestKeysPressed(0xc0))
             {
-                arg0->unknown_d9c_ |= 0x2000;
+                arg0->flags_d9c_ |= 0x2000;
             }
             break;
         }
@@ -328,15 +328,15 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
             var8->unknown_4_ = 1;
             SetMenuCursorIndex_0205bb04(var8, 0);
         }
-        if (g_keyManager.TestKeysPressed(8) && !(arg0->unknown_d9c_ & 0x8100) &&
+        if (g_keyManager.TestKeysPressed(8) && !(arg0->flags_d9c_ & 0x8100) &&
             arg0->unknown_c0_->unknown_0_ != NULL && var6 == 0)
             func_ov009_02189a4c(arg0);
-        if (arg0->unknown_d9c_ & 0x400000)
+        if (arg0->flags_d9c_ & 0x400000)
         {
-            arg0->unknown_d9c_ |= 0x2000 | 0x1000000;
+            arg0->flags_d9c_ |= 0x2000 | 0x1000000;
             arg0->unknown_c59_++;
         }
-        if (arg0->unknown_d9c_ & 0x800)
+        if (arg0->flags_d9c_ & 0x800)
         {
             Struct_ov009_02186e00_2* var9 = &arg0->unknown_bec_;
             InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)var9);
@@ -345,8 +345,8 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
             var9->unknown_4_ = 1;
             SetMenuCursorIndex_0205bb04(var9, 0);
             func_ov003_0215f4e4(arg0->unknown_c0_, 6);
-            arg0->unknown_d9c_ |= 0x1000000;
-            sprintf(arg0->unknown_d88_->unknown_3c_, gStringFormat_020ef078, arg0->unknown_db0_[arg0->unknown_da3_]);
+            arg0->flags_d9c_ |= 0x1000000;
+            sprintf(arg0->pMemberData_d88_->unknown_3c_, gStringFormat_020ef078, arg0->unknown_db0_[arg0->gender_da3_]);
             SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 9);
         }
     }
@@ -355,12 +355,12 @@ extern "C" ARM void func_ov009_02186e00(Struct_ov009_021842a0_2* arg0)
         if (g_keyManager.TestKeysPressed(0x401) || g_touchInput.pressed_ != 0)
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown_d9c_ = (arg0->unknown_d9c_ & ~0x1400000) | 0x2000;
+            arg0->flags_d9c_ = (arg0->flags_d9c_ & ~0x1400000) | 0x2000;
             arg0->unknown_c59_ = 2;
         }
         else if (g_keyManager.TestKeysPressed(2))
         {
-            arg0->unknown_d9c_ = (arg0->unknown_d9c_ & ~0x1400000) | 0x2000;
+            arg0->flags_d9c_ = (arg0->flags_d9c_ & ~0x1400000) | 0x2000;
             arg0->unknown_c59_ = 2;
         }
     }
