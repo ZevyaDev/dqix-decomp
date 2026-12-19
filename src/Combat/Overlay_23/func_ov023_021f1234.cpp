@@ -35,7 +35,7 @@ struct Struct_ov023_021f1234_4 {
 
     int unknown_998_;
     char unknown_99c_[4];
-    int unknown_9a0_;
+    int messageState_9a0_;
 #if defined(jpn)
     char unknown_874_[0x17df - 0x874];
 #else
@@ -54,15 +54,15 @@ struct Struct_ov023_021f1234_4 {
 
 struct Struct_ov023_021f1234_5 {
     char unknown_0_[0x18];
-    void* unknown_18_;
-    short unknown_1c_;
+    void* pSpriteSet_18_;
+    short spriteID_1c_;
 #if defined(jpn)
     char unknown_1e_[0x5e4 - 0x1e];
 #else
     char unknown1_1e_[0x65c - 0x1e];
 #endif
 
-    int unknown_65c_;
+    int cursorIndex_65c_;
 };
 
 struct Struct_ov023_021f1234 {
@@ -72,31 +72,31 @@ struct Struct_ov023_021f1234 {
     char unknown1_0_[0x67];
 #endif
 
-    unsigned char unknown_67_;
+    unsigned char memberIndex_67_;
 };
 
 struct Struct_ov023_021f1234_2 {
-    int unknown_0_;
+    int state_0_;
     char unknown_4_[0x18 - 4];
-    int unknown_18_;
+    int memberIndex_18_;
     char unknown_1c_[0x74 - 0x1c];
-    unsigned short unknown_74_[55];
-    unsigned char unknown_e2_;
-    unsigned char unknown_e3_;
+    unsigned short learnedSkillEntryIds_74_[55];
+    unsigned char learnedSkillEntryCount_e2_;
+    unsigned char learnedSkillEntryIndex_e3_;
     char unknown_e4_[0xe8 - 0xe4];
-    char unknown_e8_[8];
+    char skillTable_e8_[8];
 };
 
 struct Struct_ov023_021f1234_3 {
     char unknown_0_[0x30];
-    SafeAllocator unknown_30_;
+    SafeAllocator workAllocator_30_;
 #if defined(jpn)
     char unknown_44_[0xe28 - 0x44];
 #else
     char unknown1_44_[0xeac - 0x44];
 #endif
 
-    int unknown_eac_;
+    int step_eac_;
 #if defined(jpn)
     char unknown_e2c_[0x371c - 0xe2c];
 #else
@@ -104,20 +104,20 @@ struct Struct_ov023_021f1234_3 {
 #endif
 
 #if defined(jpn)
-    char unknown_3760_[0x52e4 - 0x371c];
+    char battleUI_3760_[0x52e4 - 0x371c];
 #else
-    char unknown_3760_[0x5228 - 0x3760];
+    char battleUI_3760_[0x5228 - 0x3760];
 #endif
 
-    SafeAllocator unknown_5228_;
+    SafeAllocator phaseAllocator_5228_;
 #if defined(jpn)
     char unknown_52f8_[0x5768 - 0x52f8];
 #else
     char unknown_523c_[0x5574 - 0x523c];
 #endif
 
-    Struct_ov023_021f1234_5* unknown_5574_;
-    Struct_ov023_021f1234* unknown_5578_;
+    Struct_ov023_021f1234_5* pAllocationWindows_5574_;
+    Struct_ov023_021f1234* pSkillEntriesPanel_5578_;
 #if defined(jpn)
     char unknown_5770_[0x5774 - 0x5770];
 #else
@@ -126,14 +126,14 @@ struct Struct_ov023_021f1234_3 {
 
     unsigned char unknown_5584_;
     char unknown_5585_[3];
-    void* unknown_5588_;
+    void* pResultPanel_5588_;
 #if defined(jpn)
     char unknown_577c_[0x5af4 - 0x577c];
 #else
     char unknown_558c_[0x5904 - 0x558c];
 #endif
 
-    char unknown_5904_[4];
+    char resultStringList_5904_[4];
 };
 
 extern "C" Struct_ov023_021f1234_2* _ZZ21inline_ov023_021f4c04vE1s;
@@ -175,207 +175,207 @@ unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void* allocationW
 void SetSkillEntriesPanelSkill_ov013_0218782c(Struct_ov023_021f1234* panel, int memberIndex, int skillRow);
 void DestroySkillEntriesPanel_ov013_02186fa0(Struct_ov023_021f1234* panel);
 void ApplySkillPointAllocation_ov013_02184c8c(Struct_ov023_021f1234_5* allocationWindows, void* member);
-unsigned char func_0209a678(char* arg0, void* arg1, unsigned short* arg2);
+unsigned char LearnNewSkillEntries_0209a678(char* skillTable, void* partyMember, unsigned short* outLearnedSkillEntryIds);
 void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
 void func_ov017_021cc730(int arg0, int arg1, int arg2, int arg3);
 void func_ov017_021ccc34(int arg0);
 void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-void func_ov017_021cd0d8(int arg0, unsigned short* arg1, int arg2);
+void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short* learnedSkillEntryIds, int learnedSkillEntryCount);
 }
 
-// USA: func_ov023_021f1234
-extern "C" ARM int func_ov023_021f1234(Struct_ov023_021f1234_3* arg0)
+// USA: UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234
+extern "C" ARM int UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234(Struct_ov023_021f1234_3* battleScene)
 {
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov023_021f1234_2* var1 = _ZZ21inline_ov023_021f4c04vE1s;
-    GameResources* var2 = GetGameResources();
-    BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-    void* var4 = func_0205ec34();
-    Struct_ov023_021f1234_4* var5 = GetMessageWindow_020421a0();
-    int var6 = var1->unknown_18_;
-    int var7 = IsInParty_02086ef0((Party_02048150*)GetParty_02010828(var0), var6);
-    if (arg0->unknown_5574_ == NULL)
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov023_021f1234_2* phaseState = _ZZ21inline_ov023_021f4c04vE1s;
+    GameResources* gameResources = GetGameResources();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    void* flagManager = func_0205ec34();
+    Struct_ov023_021f1234_4* messageWindow = GetMessageWindow_020421a0();
+    int memberIndex = phaseState->memberIndex_18_;
+    int isInParty = IsInParty_02086ef0((Party_02048150*)GetParty_02010828(gameState), memberIndex);
+    if (battleScene->pAllocationWindows_5574_ == NULL)
     {
-        if (arg0->unknown_5588_ != NULL)
+        if (battleScene->pResultPanel_5588_ != NULL)
         {
-            func_ov023_021f1818(arg0->unknown_3760_, 1);
-            CloseAndRedrawTextWindows_ov023_021d8b6c(arg0->unknown_5588_);
-            func_ov023_021d8af8(arg0->unknown_5588_);
-            arg0->unknown_5588_ = NULL;
+            func_ov023_021f1818(battleScene->battleUI_3760_, 1);
+            CloseAndRedrawTextWindows_ov023_021d8b6c(battleScene->pResultPanel_5588_);
+            func_ov023_021d8af8(battleScene->pResultPanel_5588_);
+            battleScene->pResultPanel_5588_ = NULL;
         }
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&arg0->unknown_3760_[0x188], 1);
-        arg0->unknown_30_.Reset();
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&battleScene->battleUI_3760_[0x188], 1);
+        battleScene->workAllocator_30_.Reset();
 #if defined(jpn)
-        arg0->unknown_5574_ = (Struct_ov023_021f1234_5*)arg0->unknown_30_.Allocate(0x654);
+        battleScene->pAllocationWindows_5574_ = (Struct_ov023_021f1234_5*)battleScene->workAllocator_30_.Allocate(0x654);
 #else
-        arg0->unknown_5574_ = (Struct_ov023_021f1234_5*)arg0->unknown_30_.Allocate(0x6cc);
+        battleScene->pAllocationWindows_5574_ = (Struct_ov023_021f1234_5*)battleScene->workAllocator_30_.Allocate(0x6cc);
 #endif
-        InitSkillPointAllocationWindows_ov013_02184360(arg0->unknown_5574_, arg0->unknown_3760_);
-        CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(arg0->unknown_5574_, &arg0->unknown_30_);
-        Struct_ov023_021f1234_5* var8 = arg0->unknown_5574_;
-        var8->unknown_18_ = &arg0->unknown_3760_[0x11c];
-        var8->unknown_1c_ = 0;
-        arg0->unknown_5584_ = 0;
+        InitSkillPointAllocationWindows_ov013_02184360(battleScene->pAllocationWindows_5574_, battleScene->battleUI_3760_);
+        CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(battleScene->pAllocationWindows_5574_, &battleScene->workAllocator_30_);
+        Struct_ov023_021f1234_5* allocationWindows = battleScene->pAllocationWindows_5574_;
+        allocationWindows->pSpriteSet_18_ = &battleScene->battleUI_3760_[0x11c];
+        allocationWindows->spriteID_1c_ = 0;
+        battleScene->unknown_5584_ = 0;
     }
-    else if (arg0->unknown_5574_ != NULL)
+    else if (battleScene->pAllocationWindows_5574_ != NULL)
     {
-        if (var1->unknown_0_ == 0)
+        if (phaseState->state_0_ == 0)
         {
-            if (!func_0206dfb0((int)var4, (unsigned char*)var4 + 0x8c, 0x119c))
+            if (!func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119c))
             {
-                SetFlag_0206df6c(var4, (unsigned char*)var4 + 0x8c, 0x119c, 1);
-                if (var7)
+                SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, 0x119c, 1);
+                if (isInParty)
                 {
 #if defined(jpn)
-                    StartMessage_0204500c(var5, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x24), 1);
+                    StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x24), 1);
 #else
-                    StartMessage_0204500c(var5, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_5904_, 0x24), 1, 0xe3);
+                    StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x24), 1, 0xe3);
 #endif
 
-                    var5->unknown_19b2_ = 0;
-                    var5->unknown_998_ = 1;
+                    messageWindow->unknown_19b2_ = 0;
+                    messageWindow->unknown_998_ = 1;
                 }
-                var1->unknown_0_ = 100;
+                phaseState->state_0_ = 100;
             }
             else
             {
-                ResetMessageWindow_02043204((char*)var5);
-                SetMainBrightness(var2, -0x10, 0x10);
-                var1->unknown_0_++;
+                ResetMessageWindow_02043204((char*)messageWindow);
+                SetMainBrightness(gameResources, -0x10, 0x10);
+                phaseState->state_0_++;
             }
         }
-        else if (var1->unknown_0_ == 100)
+        else if (phaseState->state_0_ == 100)
         {
-            if (var5->unknown_9a0_ == 3)
-                var5->unknown_19af_ = 0;
+            if (messageWindow->messageState_9a0_ == 3)
+                messageWindow->unknown_19af_ = 0;
             if (IsMessageDismissed_ov023_021f4fc8())
             {
-                ResetMessageWindow_02043204((char*)var5);
-                SetMainBrightness(var2, -0x10, 0x10);
-                var1->unknown_0_ = 1;
+                ResetMessageWindow_02043204((char*)messageWindow);
+                SetMainBrightness(gameResources, -0x10, 0x10);
+                phaseState->state_0_ = 1;
             }
         }
-        else if (var1->unknown_0_ == 1)
+        else if (phaseState->state_0_ == 1)
         {
-            if (!IsMainBrightnessTransitionActive(var2))
+            if (!IsMainBrightnessTransitionActive(gameResources))
             {
-                var1->unknown_0_++;
-                ResetMessageWindow_02043204((char*)var5);
-                func_020de868(&arg0->unknown_3760_[0xd0]);
-                SafeAllocator* var9 = &arg0->unknown_5228_;
-                var9->Reset();
+                phaseState->state_0_++;
+                ResetMessageWindow_02043204((char*)messageWindow);
+                func_020de868(&battleScene->battleUI_3760_[0xd0]);
+                SafeAllocator* allocator = &battleScene->phaseAllocator_5228_;
+                allocator->Reset();
 #if defined(jpn)
-                arg0->unknown_5578_ = (Struct_ov023_021f1234*)var9->Allocate(0x58);
+                battleScene->pSkillEntriesPanel_5578_ = (Struct_ov023_021f1234*)allocator->Allocate(0x58);
 #else
-                arg0->unknown_5578_ = (Struct_ov023_021f1234*)var9->Allocate(0x6c);
+                battleScene->pSkillEntriesPanel_5578_ = (Struct_ov023_021f1234*)allocator->Allocate(0x6c);
 #endif
 
-                InitSkillEntriesPanel_ov013_02186eec(arg0->unknown_5578_, 0);
-                CreateSkillEntriesPanelAllocators_ov013_02186e74((Struct_ov002_021682c0*)arg0->unknown_5578_, var9);
-                GameObject* var10 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
-                if (var10 != NULL)
+                InitSkillEntriesPanel_ov013_02186eec(battleScene->pSkillEntriesPanel_5578_, 0);
+                CreateSkillEntriesPanelAllocators_ov013_02186e74((Struct_ov002_021682c0*)battleScene->pSkillEntriesPanel_5578_, allocator);
+                GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+                if (partyMember != NULL)
                 {
-                    SetSkillPointAllocationMember_ov013_02184b4c(arg0->unknown_5574_, var10);
-                    arg0->unknown_5578_->unknown_67_ = var10->obj3D_.unknown_4_;
+                    SetSkillPointAllocationMember_ov013_02184b4c(battleScene->pAllocationWindows_5574_, partyMember);
+                    battleScene->pSkillEntriesPanel_5578_->memberIndex_67_ = partyMember->obj3D_.unknown_4_;
                 }
             }
         }
-        else if (var1->unknown_0_ == 2)
+        else if (phaseState->state_0_ == 2)
         {
-            if (LoadSkillEntriesPanel_ov013_021870f0(arg0->unknown_5578_))
-                var1->unknown_0_++;
+            if (LoadSkillEntriesPanel_ov013_021870f0(battleScene->pSkillEntriesPanel_5578_))
+                phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 3)
+        else if (phaseState->state_0_ == 3)
         {
-            SetMainBrightness(var2, 0, 0x10);
-            var1->unknown_0_++;
+            SetMainBrightness(gameResources, 0, 0x10);
+            phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 4)
+        else if (phaseState->state_0_ == 4)
         {
-            if (!IsMainBrightnessTransitionActive(var2))
+            if (!IsMainBrightnessTransitionActive(gameResources))
             {
                 LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 100);
-                var1->unknown_0_++;
+                phaseState->state_0_++;
             }
         }
-        else if (var1->unknown_0_ == 5)
+        else if (phaseState->state_0_ == 5)
         {
-            GameObject* var11 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
-            if (UpdateSkillPointAllocationWindows_ov013_021847c4(arg0->unknown_5574_, var0->GetTickCount()) == 6)
+            GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+            if (UpdateSkillPointAllocationWindows_ov013_021847c4(battleScene->pAllocationWindows_5574_, gameState->GetTickCount()) == 6)
             {
-                if (var3->GetNumQueuedTasks() > 0)
-                    return arg0->unknown_eac_;
-                var1->unknown_0_++;
-                return arg0->unknown_eac_;
+                if (loader->GetNumQueuedTasks() > 0)
+                    return battleScene->step_eac_;
+                phaseState->state_0_++;
+                return battleScene->step_eac_;
             }
-            int var12 = arg0->unknown_5574_->unknown_65c_;
-            if (var11 != NULL)
-                SetSkillEntriesPanelSkill_ov013_0218782c(arg0->unknown_5578_, (signed char)var11->obj3D_.unknown_4_, (unsigned char)var12);
+            int skillRow = battleScene->pAllocationWindows_5574_->cursorIndex_65c_;
+            if (partyMember != NULL)
+                SetSkillEntriesPanelSkill_ov013_0218782c(battleScene->pSkillEntriesPanel_5578_, (signed char)partyMember->obj3D_.unknown_4_, (unsigned char)skillRow);
         }
-        else if (var1->unknown_0_ == 6)
+        else if (phaseState->state_0_ == 6)
         {
-            SetMainBrightness(var2, -0x10, 0);
-            var1->unknown_0_++;
+            SetMainBrightness(gameResources, -0x10, 0);
+            phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 7)
+        else if (phaseState->state_0_ == 7)
         {
-            if (!IsMainBrightnessTransitionActive(var2))
-                var1->unknown_0_++;
+            if (!IsMainBrightnessTransitionActive(gameResources))
+                phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 8)
+        else if (phaseState->state_0_ == 8)
         {
-            DestroySkillEntriesPanel_ov013_02186fa0(arg0->unknown_5578_);
-            arg0->unknown_5578_ = NULL;
-            var1->unknown_0_++;
+            DestroySkillEntriesPanel_ov013_02186fa0(battleScene->pSkillEntriesPanel_5578_);
+            battleScene->pSkillEntriesPanel_5578_ = NULL;
+            phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 9)
+        else if (phaseState->state_0_ == 9)
         {
-            SetMainBrightness(var2, 0, 0x10);
-            var1->unknown_0_++;
+            SetMainBrightness(gameResources, 0, 0x10);
+            phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 10)
+        else if (phaseState->state_0_ == 10)
         {
-            if (!IsMainBrightnessTransitionActive(var2))
+            if (!IsMainBrightnessTransitionActive(gameResources))
             {
                 LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 0x65);
-                GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
-                GameObject* var13 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
-                if (var13 != NULL)
+                GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+                GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+                if (partyMember != NULL)
                 {
-                    ApplySkillPointAllocation_ov013_02184c8c(arg0->unknown_5574_, var13);
-                    var1->unknown_e2_ = func_0209a678(var1->unknown_e8_, var13, var1->unknown_74_);
-                    CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char*)var13), 0);
+                    ApplySkillPointAllocation_ov013_02184c8c(battleScene->pAllocationWindows_5574_, partyMember);
+                    phaseState->learnedSkillEntryCount_e2_ = LearnNewSkillEntries_0209a678(phaseState->skillTable_e8_, partyMember, phaseState->learnedSkillEntryIds_74_);
+                    CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char*)partyMember), 0);
                 }
-                func_ov017_021cc730(var6, 0, 0, 1);
-                func_ov017_021ccc34(var6);
-                QueuePartyMemberStatusPacket_ov017_021c9e00(var6, 0, 0, 0);
-                if (var1->unknown_e2_ != 0)
+                func_ov017_021cc730(memberIndex, 0, 0, 1);
+                func_ov017_021ccc34(memberIndex);
+                QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 0);
+                if (phaseState->learnedSkillEntryCount_e2_ != 0)
                 {
-                    arg0->unknown_5574_ = NULL;
-                    ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
-                    var1->unknown_e3_ = 0;
-                    func_ov017_021cd0d8(var6, var1->unknown_74_, var1->unknown_e2_);
+                    battleScene->pAllocationWindows_5574_ = NULL;
+                    ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)phaseState);
+                    phaseState->learnedSkillEntryIndex_e3_ = 0;
+                    QueueLearnedSkillEntriesPacket_ov017_021cd0d8(memberIndex, phaseState->learnedSkillEntryIds_74_, phaseState->learnedSkillEntryCount_e2_);
                     return 9;
                 }
-                var1->unknown_0_++;
+                phaseState->state_0_++;
             }
         }
-        else if (var1->unknown_0_ == 11)
+        else if (phaseState->state_0_ == 11)
         {
-            FontLoader_0208cb08* var14 = GetFontLoader_02094a00();
-            ClearLoadedFontSets_02094b40(var14);
-            RequestFontLoad_02094b34(var14, 0x65, 500, 0, 0);
-            var1->unknown_0_++;
+            FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+            ClearLoadedFontSets_02094b40(fontLoader);
+            RequestFontLoad_02094b34(fontLoader, 0x65, 500, 0, 0);
+            phaseState->state_0_++;
         }
-        else if (var1->unknown_0_ == 12)
+        else if (phaseState->state_0_ == 12)
         {
             if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()))
             {
-                arg0->unknown_5574_ = NULL;
-                ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var1);
+                battleScene->pAllocationWindows_5574_ = NULL;
+                ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)phaseState);
                 return 7;
             }
         }
     }
-    return arg0->unknown_eac_;
+    return battleScene->step_eac_;
 }
