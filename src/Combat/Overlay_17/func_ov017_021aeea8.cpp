@@ -12,14 +12,14 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021aeea8 {
 	char unknown_0_[0x2c];
-	SafeAllocator unknown_2c_;
+	SafeAllocator spriteAllocator_2c_;
 };
 
-// USA: func_ov017_021aeea8
-extern "C" ARM void func_ov017_021aeea8(struct Struct_ov017_021aeea8* arg0) {
-	void* var0 = arg0->unknown_2c_.GetSignedAllocator();
-	if (var0 != NULL) {
-		arg0->unknown_2c_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+// USA: FreeFieldItemSpotPickupAllocator_ov017_021aeea8
+extern "C" ARM void FreeFieldItemSpotPickupAllocator_ov017_021aeea8(struct Struct_ov017_021aeea8* task) {
+	void* allocatorHeader = task->spriteAllocator_2c_.GetSignedAllocator();
+	if (allocatorHeader != NULL) {
+		task->spriteAllocator_2c_.Destroy();
+		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, allocatorHeader);
 	}
 }
