@@ -21,7 +21,6 @@
 #endif
 
 #if defined(jpn)
-#define func_0203e8f8 func_0203edf4
 #define func_020d8524 func_020d9e88
 #define data_020e7968 data_020e82c4
 #define data_020e7974 data_020e82d0
@@ -37,59 +36,59 @@ struct Struct_0203f008;
 
 struct Struct_0203e8f8 {
     unsigned char unknown_0_[0x14];
-    Struct_0203f008* unknown_14_;
+    Struct_0203f008* pSprite_14_;
     unsigned char unknown_18_[4];
-    Object3D* unknown_1c_;
+    Object3D* pGameObject_1c_;
 };
 
 struct Struct_0203e8f8_4 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short x_0_;
+    unsigned short y_2_;
+    unsigned short logWidth_4_;
+    unsigned short logHeight_6_;
     unsigned char unknown_8_[4];
-    unsigned char* unknown_c_;
+    unsigned char* pData_c_;
 };
 
 struct Struct_0203e8f8_3 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short numPieces_4_;
     unsigned char unknown_6_[2];
-    Struct_0203e8f8_4* unknown_8_;
+    Struct_0203e8f8_4* pPieces_8_;
     unsigned char unknown_c_[8];
 };
 
 struct Struct_0203e8f8_5 {
     unsigned char unknown_0_[0x10];
-    unsigned int* unknown_10_;
+    unsigned int* pFrameTextureIndices_10_;
 };
 
 struct Struct_0203e8f8_2 {
     unsigned char unknown_0_[0x10];
-    void* unknown_10_;
+    void* spriteData_10_;
     unsigned char unknown_14_[2];
-    unsigned short unknown_16_;
-    Struct_0203e8f8_3* unknown_18_;
-    unsigned int unknown_1c_;
+    unsigned short numTextures_16_;
+    Struct_0203e8f8_3* pTextures_18_;
+    unsigned int paletteColorCount_1c_;
     unsigned char unknown_20_[4];
-    unsigned int unknown_24_;
-    unsigned int unknown_28_;
-    Struct_0203e8f8_5* unknown_2c_;
+    unsigned int paletteVRAMOffset_24_;
+    unsigned int animationCount_28_;
+    Struct_0203e8f8_5* pAnimations_2c_;
 };
 
 struct Struct_020e7990 {
-    const char* unknown_0_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
+    const char* animationName_0_;
+    unsigned char bitmapX_4_;
+    unsigned char bitmapY_5_;
+    short windowX_6_;
+    short windowY_8_;
+    short offsetZ_a_;
+    short offsetX_c_;
     unsigned char unknown_e_[2];
 };
 
 struct Struct_020e7980 {
-    unsigned short unknown_0_[8];
+    unsigned short edgeColors_0_[8];
 };
 
 struct Struct_0203e624 {
@@ -100,7 +99,7 @@ struct Struct_0203e624 {
     unsigned short unknown_a_;
 };
 
-extern "C" Struct_0203e8f8_2* func_0203f008(Struct_0203f008* arg0);
+extern "C" Struct_0203e8f8_2* GetNPCSpriteSlotOfSprite_0203f008(Struct_0203f008* sprite);
 extern "C" void func_020c555c(const unsigned short* arg0);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
@@ -153,8 +152,8 @@ static inline int inline_0203e8f8(int arg0, int arg1)
     return (int)((((long long)arg0) * arg1 + 0x800) >> 12);
 }
 
-// USA: func_0203e8f8
-extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocator* arg2)
+// USA: RenderGameObjectToNPCSprite_0203e8f8
+extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_0203e8f8* npc, SafeAllocator* allocator)
 {
     const unsigned short var41 = 0x18c8;
     const int var42 = 0x40;
@@ -165,52 +164,52 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
     const int var47 = 0x50;
     const int var48 = 0x8f;
     const int var49 = 0xc0;
-    Struct_020e7980 var0;
-    int var7;
-    GameResources* var8;
-    int var9;
-    unsigned int var10;
-    unsigned char* var11;
-    unsigned char* var12;
-    unsigned int var13;
-    Struct_0203e8f8_2* var14;
-    int var15;
-    int var16;
-    if (arg2 == 0)
+    Struct_020e7980 edgeColorTable;
+    int pieceHeight;
+    GameResources* resources;
+    int banks;
+    unsigned int pieceWidth;
+    unsigned char* pieceRow;
+    unsigned char* bitmapRow;
+    unsigned int k;
+    Struct_0203e8f8_2* slot;
+    int offsetX;
+    int offsetZ;
+    if (allocator == 0)
     {
         return 0;
     }
-    if (arg1 == 0)
+    if (npc == 0)
     {
         return 0;
     }
-    if (arg1->unknown_14_ == 0)
+    if (npc->pSprite_14_ == 0)
     {
         return 0;
     }
-    if (arg1->unknown_1c_ == 0)
+    if (npc->pGameObject_1c_ == 0)
     {
         return 0;
     }
-    var14 = func_0203f008(arg1->unknown_14_);
-    if (var14 == 0)
+    slot = GetNPCSpriteSlotOfSprite_0203f008(npc->pSprite_14_);
+    if (slot == 0)
     {
         return 0;
     }
-    var8 = GetGameResources();
+    resources = GetGameResources();
     GetCurrentTimestamp();
-    var0 = data_020e7980;
-    func_020c555c(var0.unknown_0_);
+    edgeColorTable = data_020e7980;
+    func_020c555c(edgeColorTable.edgeColors_0_);
     Set3DClearColorAndDepth_020c5588(0x7c00, 0, 0x7fff, 0, 0);
     Swap3DBuffers_020d86d0(0, 0);
     WaitForVBlank_020c9820();
     LockStagedTextureVRAMCopying();
-    var9 = GetTextureImageVRAMBanks();
-    MapVRAMBanksToTextureImage(var9 & ~VRAM_BANK_D);
+    banks = GetTextureImageVRAMBanks();
+    MapVRAMBanksToTextureImage(banks & ~VRAM_BANK_D);
     MapVRAMBanksToLCDC(VRAM_BANK_D);
-    arg1->unknown_1c_->EnableFlag(0x10);
-    Vector3i var1 = GetNPCPosition_020406f8(arg1);
-    Vector3i var2 = func_020407c4(arg1);
+    npc->pGameObject_1c_->EnableFlag(0x10);
+    Vector3i position = GetNPCPosition_020406f8(npc);
+    Vector3i rotation = func_020407c4(npc);
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
     static const int var39 = data_020e9a50[0x32];
@@ -218,43 +217,43 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
     Nitro3DRenderConfig::Reset();
     Nitro3DRenderConfig::SetDiffuseAmbientColors(LightingManager::GetInstance()->modelDiffuseColor_, 0, 0);
     {
-        Object3D* var17 = arg1->unknown_1c_;
-        var17->position_.x = 0x64000;
-        var17->position_.y = 0;
-        var17->position_.z = 0;
+        Object3D* gameObject = npc->pGameObject_1c_;
+        gameObject->position_.x = 0x64000;
+        gameObject->position_.y = 0;
+        gameObject->position_.z = 0;
     }
-    SetFlags04(var8, 0x1000);
-    func_ov017_0218eafc(var8, arg1->unknown_1c_->unknown_4_);
-    ClearFlags04(var8, 0x1000);
-    arg1->unknown_1c_->position_ = data_020e7968;
-    arg1->unknown_1c_->rotation_ = data_020e7968;
+    SetFlags04(resources, 0x1000);
+    func_ov017_0218eafc(resources, npc->pGameObject_1c_->unknown_4_);
+    ClearFlags04(resources, 0x1000);
+    npc->pGameObject_1c_->position_ = data_020e7968;
+    npc->pGameObject_1c_->rotation_ = data_020e7968;
     Nitro3DRenderConfig::SubmitToFifo();
-    Vector3i var3;
+    Vector3i eye;
     {
-        const Struct_020e7990* var18 = data_020e7990;
-        unsigned int var19;
-        for (var19 = 0; var19 < 3; var19++, var18++)
+        const Struct_020e7990* view = data_020e7990;
+        unsigned int i;
+        for (i = 0; i < 3; i++, view++)
         {
-            int var20;
-            int var21;
-            int var22;
-            var16 = var18->unknown_a_ << 12;
-            var15 = var18->unknown_c_ << 12;
-            var21 = inline_0203e8f8(var16, var16);
-            var22 = inline_0203e8f8(var15, var15);
-            var20 = fix32_Sqrt(var22 + var21);
-            var3.x = inline_0203e8f8(var40, var15);
-            var3.y = inline_0203e8f8(var39, var20);
-            var3.z = inline_0203e8f8(var40, var16);
-            Mat4x4_WriteProjectionUnknown((-(var18->unknown_8_ - 0x60)) * 0x78, (-(var18->unknown_8_ + 0x60)) * 0x78, (var18->unknown_6_ - 0x80) * 0x78, (var18->unknown_6_ + 0x80) * 0x78, 0x1000, 0x64000, 0x1000, &g_nitro3DRenderConfig.projectionMatrix);
+            int distance;
+            int offsetZSquared;
+            int offsetXSquared;
+            offsetZ = view->offsetZ_a_ << 12;
+            offsetX = view->offsetX_c_ << 12;
+            offsetZSquared = inline_0203e8f8(offsetZ, offsetZ);
+            offsetXSquared = inline_0203e8f8(offsetX, offsetX);
+            distance = fix32_Sqrt(offsetXSquared + offsetZSquared);
+            eye.x = inline_0203e8f8(var40, offsetX);
+            eye.y = inline_0203e8f8(var39, distance);
+            eye.z = inline_0203e8f8(var40, offsetZ);
+            Mat4x4_WriteProjectionUnknown((-(view->windowY_8_ - 0x60)) * 0x78, (-(view->windowY_8_ + 0x60)) * 0x78, (view->windowX_6_ - 0x80) * 0x78, (view->windowX_6_ + 0x80) * 0x78, 0x1000, 0x64000, 0x1000, &g_nitro3DRenderConfig.projectionMatrix);
             g_nitro3DRenderConfig.flags &= ~0x50;
-            g_nitro3DRenderConfig.eyeVector = var3;
+            g_nitro3DRenderConfig.eyeVector = eye;
             g_nitro3DRenderConfig.upVector = data_020e7974;
             g_nitro3DRenderConfig.targetVector = data_020e7968;
-            Mat4x3_WriteViewMatrix(&var3, &data_020e7974, &data_020e7968, &g_nitro3DRenderConfig.viewMatrix);
+            Mat4x3_WriteViewMatrix(&eye, &data_020e7974, &data_020e7968, &g_nitro3DRenderConfig.viewMatrix);
             g_nitro3DRenderConfig.flags &= ~0xe8;
             Nitro3DRenderConfig::SubmitToFifo();
-            func_ov017_0218eafc(var8, arg1->unknown_1c_->unknown_4_);
+            func_ov017_0218eafc(resources, npc->pGameObject_1c_->unknown_4_);
         }
     }
     Nitro3D_FlushFifoQueue();
@@ -263,41 +262,41 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
     *(volatile unsigned int*)0x4000064 = 0x812b0010;
     WaitForVBlank_020c9820();
     CleanInvalidateCacheRange((const void*)((void*)0x06870000), 0x10000);
-    Struct_0203e624 var4;
+    Struct_0203e624 palette;
     {
-        void* var23 = arg2->Allocate(var14->unknown_1c_ * 2);
-        unsigned char* var24 = (unsigned char*)arg2->Allocate(0x3c00);
-        if (var23 != 0 && var24 != 0 && func_0203e7b4(&var4, var23, var24, (void*)0x06870000, var14->unknown_1c_, 0xc0, 0x50, 0x100, 0x80))
+        void* paletteColors = allocator->Allocate(slot->paletteColorCount_1c_ * 2);
+        unsigned char* bitmap = (unsigned char*)allocator->Allocate(0x3c00);
+        if (paletteColors != 0 && bitmap != 0 && func_0203e7b4(&palette, paletteColors, bitmap, (void*)0x06870000, slot->paletteColorCount_1c_, 0xc0, 0x50, 0x100, 0x80))
         {
-            const Struct_020e7990* var25;
-            unsigned int var26;
-            CleanInvalidateCacheRange((const void*)(var23), var14->unknown_1c_ * 2);
+            const Struct_020e7990* view;
+            unsigned int i;
+            CleanInvalidateCacheRange((const void*)(paletteColors), slot->paletteColorCount_1c_ * 2);
             MemoryMapTexturePalette();
-            LoadToTexturePalette(var23, var14->unknown_24_, var14->unknown_1c_ * 2);
+            LoadToTexturePalette(paletteColors, slot->paletteVRAMOffset_24_, slot->paletteColorCount_1c_ * 2);
             MemoryUnmapTexturePalette();
-            CleanInvalidateCacheRange((const void*)(var24), 0x8000);
-            var25 = data_020e7990;
-            for (var26 = 0; var26 < 3; var26++, var25++)
+            CleanInvalidateCacheRange((const void*)(bitmap), 0x8000);
+            view = data_020e7990;
+            for (i = 0; i < 3; i++, view++)
             {
-                unsigned int var27 = FindNPCSpriteDataAnimation_02040184(&var14->unknown_10_, var25->unknown_0_);
-                Struct_0203e8f8_5* var28 = (var14->unknown_28_ <= var27) ? 0 : &var14->unknown_2c_[var27];
-                if (var28 != 0 && var28->unknown_10_ != 0)
+                unsigned int animationIndex = FindNPCSpriteDataAnimation_02040184(&slot->spriteData_10_, view->animationName_0_);
+                Struct_0203e8f8_5* animation = (slot->animationCount_28_ <= animationIndex) ? 0 : &slot->pAnimations_2c_[animationIndex];
+                if (animation != 0 && animation->pFrameTextureIndices_10_ != 0)
                 {
-                    unsigned int var29 = *var28->unknown_10_;
-                    Struct_0203e8f8_3* var30 = (var14->unknown_16_ <= var29) ? 0 : &var14->unknown_18_[var29];
-                    if (var30 != 0)
+                    unsigned int textureIndex = *animation->pFrameTextureIndices_10_;
+                    Struct_0203e8f8_3* texture = (slot->numTextures_16_ <= textureIndex) ? 0 : &slot->pTextures_18_[textureIndex];
+                    if (texture != 0)
                     {
-                        Struct_0203e8f8_4* var31 = var30->unknown_8_;
-                        unsigned int var32;
-                        for (var32 = 0; var32 < var30->unknown_4_; var32++, var31++)
+                        Struct_0203e8f8_4* piece = texture->pPieces_8_;
+                        unsigned int j;
+                        for (j = 0; j < texture->numPieces_4_; j++, piece++)
                         {
-                            var10 = 1 << (var31->unknown_4_ + 3);
-                            var7 = 1 << (var31->unknown_6_ + 3);
-                            var12 = &var24[(var25->unknown_5_ + var31->unknown_2_) * 0xc0];
-                            var12 = &var12[var25->unknown_4_ + var31->unknown_0_];
-                            for (var11 = var31->unknown_c_, var13 = 0; var13 < var7; var13++, var11 += var10, var12 += 0xc0)
+                            pieceWidth = 1 << (piece->logWidth_4_ + 3);
+                            pieceHeight = 1 << (piece->logHeight_6_ + 3);
+                            bitmapRow = &bitmap[(view->bitmapY_5_ + piece->y_2_) * 0xc0];
+                            bitmapRow = &bitmapRow[view->bitmapX_4_ + piece->x_0_];
+                            for (pieceRow = piece->pData_c_, k = 0; k < pieceHeight; k++, pieceRow += pieceWidth, bitmapRow += 0xc0)
                             {
-                                func_020d8524(var11, var12, var10);
+                                func_020d8524(pieceRow, bitmapRow, pieceWidth);
                             }
                         }
                     }
@@ -305,31 +304,31 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
             }
         }
     }
-    arg1->unknown_1c_->position_ = var1;
-    arg1->unknown_1c_->rotation_ = var2;
+    npc->pGameObject_1c_->position_ = position;
+    npc->pGameObject_1c_->rotation_ = rotation;
     GetCurrentTimestamp();
-    MapVRAMBanksToTextureImage(var9);
+    MapVRAMBanksToTextureImage(banks);
     UnlockStagedTextureVRAMCopying();
     {
-        LightingManager* var33 = LightingManager::GetInstance();
-        Zone3D* var34 = GetZone3D_02012fe4();
-        int var35 = var33->timeOfDayIndex_;
-        int var36 = var33->lightingIndexOverride_;
-        LightingInfo* var37 = &var34->lighting_;
-        int var38;
-        if (var36)
+        LightingManager* lightingManager = LightingManager::GetInstance();
+        Zone3D* zone = GetZone3D_02012fe4();
+        int lightingIndex = lightingManager->timeOfDayIndex_;
+        int lightingIndexOverride = lightingManager->lightingIndexOverride_;
+        LightingInfo* lightingInfo = &zone->lighting_;
+        int clearColor;
+        if (lightingIndexOverride)
         {
-            var35 = var36;
+            lightingIndex = lightingIndexOverride;
         }
-        if (var37->maybeMode_ == 1)
+        if (lightingInfo->maybeMode_ == 1)
         {
-            var38 = var37->basic_.backgroundColor[var35];
+            clearColor = lightingInfo->basic_.backgroundColor[lightingIndex];
         }
         else
         {
-            var38 = var37->advanced_.backgroundColor[var35];
+            clearColor = lightingInfo->advanced_.backgroundColor[lightingIndex];
         }
-        Set3DClearColorAndDepth_020c5588(var38, 0x10, 0x7fff, 0, 0);
+        Set3DClearColorAndDepth_020c5588(clearColor, 0x10, 0x7fff, 0, 0);
     }
     return 1;
 }
