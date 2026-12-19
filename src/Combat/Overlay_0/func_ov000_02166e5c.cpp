@@ -118,7 +118,7 @@ extern "C" void func_02054664(Struct_02054664*);
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166e5c_7*, Struct_02000c9c_34*);
 extern "C" void func_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
-extern "C" void func_ov000_02165480(void*, int);
+extern "C" void SetCombatantFirstBACTEntry_ov000_02165480(void*, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" void AssignPartyMemberData_02053c74(char*, int);
 extern "C" Struct_ov000_02166e5c_6* func_02053c6c(unsigned char*);
@@ -192,7 +192,7 @@ extern "C" ARM void func_ov000_02166e5c(Struct_ov000_02166e5c* arg0) {
     if (FindFilesInNarcBySubstring(g_fileScratchSpace, data_ov000_021839e2, &var8, &var9, 1)) {
         int var10 = 0;
         func_ov000_0216d1c4((int)var3, (Struct_02013fb4*)var8, var9, &var10);
-        func_ov000_02165480(var6, var10);
+        SetCombatantFirstBACTEntry_ov000_02165480(var6, var10);
     }
     if (!LoadFileIntoMemory(data_ov000_02183abe, g_fileScratchSpace, &var5)) {
         BackgroundLoader::RemoveLockGlobal();
