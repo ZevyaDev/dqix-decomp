@@ -54,176 +54,176 @@ extern char data_ov023_021fd49e[];
 #endif
 
 struct Struct_ov023_021eeaac {
-    short unknown_0_;
-    unsigned short unknown_2_;
+    short itemId_0_;
+    unsigned short monsterId_2_;
     char unknown_4_;
-    signed char unknown_5_;
+    signed char memberIndex_5_;
 };
 
 static inline SafeAllocator* inline_ov000_02166804(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
 }
 
-// USA: func_ov023_021eeaac
-extern "C" ARM int func_ov023_021eeaac(char* arg0) {
+// USA: UpdateBattleEndLoadPhase_ov023_021eeaac
+extern "C" ARM int UpdateBattleEndLoadPhase_ov023_021eeaac(char* battleScene) {
 #if defined(jpn)
  enum {Enum_ov023_021eeaac_3756=0xe28, Enum_ov023_021eeaac_22788=0x5af4, Enum_ov023_021eeaac_22784=0x5af0, Enum_ov023_021eeaac_22736=0x5ac0, Enum_ov023_021eeaac_668=0x218, Enum_ov023_021eeaac_22796=0x5afc, Enum_ov023_021eeaac_22785=0x5af1};
 #else
  enum {Enum_ov023_021eeaac_3756=0xeac, Enum_ov023_021eeaac_22788=0x5904, Enum_ov023_021eeaac_22784=0x5900, Enum_ov023_021eeaac_22736=0x58d0, Enum_ov023_021eeaac_668=0x29c, Enum_ov023_021eeaac_22796=0x590c, Enum_ov023_021eeaac_22785=0x5901};
 #endif
-    GameResources* var0 = GetGameResources();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    int* var2 = _ZZ21inline_ov023_021f4c04vE1s;
-    SafeAllocator* var3 = inline_ov000_02166804(var0, 5);
-    if (var2[0] == 0) {
+    GameResources* gameResources = GetGameResources();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    int* phaseState = _ZZ21inline_ov023_021f4c04vE1s;
+    SafeAllocator* allocator = inline_ov000_02166804(gameResources, 5);
+    if (phaseState[0] == 0) {
         LoadOverlay_020a1940(OVERLAY_ID(13));
 #if defined(jpn)
-        var2[1] = var1->QueueLoadFile(data_ov023_021fd49e, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadFile(data_ov023_021fd49e, NULL);
 #else
-        var2[1] = var1->QueueLoadFileInGP2(&data_ov023_021fe1d8, &data_ov023_021fe1ee, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadFileInGP2(&data_ov023_021fe1d8, &data_ov023_021fe1ee, NULL);
 #endif
 
-        var2[0]++;
-    } else if (var2[0] == 1) {
-        if (var1->GetTaskStatus(var2[1]) == 0) {
-            return *(int*)(arg0 + Enum_ov023_021eeaac_3756);
+        phaseState[0]++;
+    } else if (phaseState[0] == 1) {
+        if (backgroundLoader->GetTaskStatus(phaseState[1]) == 0) {
+            return *(int*)(battleScene + Enum_ov023_021eeaac_3756);
         }
-        unsigned int var4;
-        void* var5;
-        var1->GetLoadedFileByID(var2[1], &var5, &var4);
-        ResetStringList_020727d8((StringList_020727d8*)(arg0 + Enum_ov023_021eeaac_22788));
-        LoadStringList_020728ac(arg0 + Enum_ov023_021eeaac_22788, var3, (int)var5, var4, 0, 0, 0);
-        var1->RemoveTask(var2[1]);
+        unsigned int scriptSize;
+        void* scriptData;
+        backgroundLoader->GetLoadedFileByID(phaseState[1], &scriptData, &scriptSize);
+        ResetStringList_020727d8((StringList_020727d8*)(battleScene + Enum_ov023_021eeaac_22788));
+        LoadStringList_020728ac(battleScene + Enum_ov023_021eeaac_22788, allocator, (int)scriptData, scriptSize, 0, 0, 0);
+        backgroundLoader->RemoveTask(phaseState[1]);
 #if defined(jpn)
-        var2[1] = var1->QueueLoadGP1(gItemDataPath_020f2a38, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadGP1(gItemDataPath_020f2a38, NULL);
 #else
-        var2[1] = var1->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, NULL);
+        phaseState[1] = backgroundLoader->QueueLoadFileInGP2(gItemDataPath_020f2a38, data_020f2a30, NULL);
 #endif
 
-        var2[0]++;
-    } else if (var2[0] == 2) {
-        int var6;
-        unsigned int var7;
-        void* var8;
-        int var9;
-        short var10[10];
-        short* var11;
-        unsigned short* var12;
-        int var13;
-        int var14;
-        short var15;
-        short var16;
-        short var17;
-        char var18[0x38];
-        void* var19;
-        Struct_ov023_021eeaac* var20;
-        int var21;
-        GameState* var22;
-        char* var23;
-        int var24;
-        char var25[0x38];
-        int var26;
-        int var27;
-        int var28;
-        if (var1->GetTaskStatus(var2[1]) == 0) {
-            return *(int*)(arg0 + Enum_ov023_021eeaac_3756);
+        phaseState[0]++;
+    } else if (phaseState[0] == 2) {
+        int memberIndex;
+        unsigned int fileSize;
+        void* fileData;
+        int itemIdCount;
+        short itemIds[10];
+        short* itemIdSlot;
+        unsigned short* dropItemId;
+        int i;
+        int orderIndex;
+        short stealQuestId;
+        short stolenItemId;
+        short stealMonsterId;
+        char stolenItemContext[0x38];
+        void* itemTable;
+        Struct_ov023_021eeaac* drop;
+        int dropRecipientMask;
+        GameState* gameState;
+        char* party;
+        int hasRecipient;
+        char dropItemContext[0x38];
+        int result;
+        int dropIndex;
+        int protagonistObjectIndex;
+        if (backgroundLoader->GetTaskStatus(phaseState[1]) == 0) {
+            return *(int*)(battleScene + Enum_ov023_021eeaac_3756);
         }
-        var1->GetLoadedFileByID(var2[1], &var8, &var7);
-        var9 = *(unsigned char*)(arg0 + Enum_ov023_021eeaac_22784);
-        if (var9 > 8) {
-            var9 = 8;
+        backgroundLoader->GetLoadedFileByID(phaseState[1], &fileData, &fileSize);
+        itemIdCount = *(unsigned char*)(battleScene + Enum_ov023_021eeaac_22784);
+        if (itemIdCount > 8) {
+            itemIdCount = 8;
         }
-        var11 = var10;
-        var12 = (unsigned short*)(arg0 + Enum_ov023_021eeaac_22736);
-        for (var13 = 0; var13 < var9; var13++) {
-            *var11 = *var12;
-            var11++;
-            var12 += 3;
+        itemIdSlot = itemIds;
+        dropItemId = (unsigned short*)(battleScene + Enum_ov023_021eeaac_22736);
+        for (i = 0; i < itemIdCount; i++) {
+            *itemIdSlot = *dropItemId;
+            itemIdSlot++;
+            dropItemId += 3;
         }
-        if (*(short*)(*(char**)(arg0 + Enum_ov023_021eeaac_668) + 0x8e4a) > 0) {
-            func_ov000_0215fa84(*(void**)(arg0 + Enum_ov023_021eeaac_668), &var15, &var17, &var16);
-            var10[var9] = var16;
-            var9++;
-            if (var15 == 0x18 && func_ov023_021ed92c()) {
-                *(unsigned char*)(*(char**)(arg0 + Enum_ov023_021eeaac_668) + 0x8e97) = 1;
+        if (*(short*)(*(char**)(battleScene + Enum_ov023_021eeaac_668) + 0x8e4a) > 0) {
+            func_ov000_0215fa84(*(void**)(battleScene + Enum_ov023_021eeaac_668), &stealQuestId, &stealMonsterId, &stolenItemId);
+            itemIds[itemIdCount] = stolenItemId;
+            itemIdCount++;
+            if (stealQuestId == 0x18 && func_ov023_021ed92c()) {
+                *(unsigned char*)(*(char**)(battleScene + Enum_ov023_021eeaac_668) + 0x8e97) = 1;
             }
         }
-        *(void**)(arg0 + Enum_ov023_021eeaac_22796) = var3->Allocate(0x18);
-        func_020de848(*(void**)(arg0 + Enum_ov023_021eeaac_22796));
-        LoadItemTableByIds_020de9a4(*(void**)(arg0 + Enum_ov023_021eeaac_22796), var3, var8, var7, var10, var9);
-        var1->RemoveTask(var2[1]);
-        if (*(short*)(*(char**)(arg0 + Enum_ov023_021eeaac_668) + 0x8e4a) > 0) {
-            var9--;
-            ((SafeAllocator*)var18)->ResetAllocatorPointer();
-            InitItemTable_020de824(var18 + 0x14);
-            ResetItemContext_0207cbe8(var18);
-            ResetItemContext_0207cbe8(var18);
-            *(void**)(var18 + 0x2c) = *(void**)(arg0 + Enum_ov023_021eeaac_22796);
-            AddItem_0207d300(var18, var10[var9], 1, 0);
+        *(void**)(battleScene + Enum_ov023_021eeaac_22796) = allocator->Allocate(0x18);
+        func_020de848(*(void**)(battleScene + Enum_ov023_021eeaac_22796));
+        LoadItemTableByIds_020de9a4(*(void**)(battleScene + Enum_ov023_021eeaac_22796), allocator, fileData, fileSize, itemIds, itemIdCount);
+        backgroundLoader->RemoveTask(phaseState[1]);
+        if (*(short*)(*(char**)(battleScene + Enum_ov023_021eeaac_668) + 0x8e4a) > 0) {
+            itemIdCount--;
+            ((SafeAllocator*)stolenItemContext)->ResetAllocatorPointer();
+            InitItemTable_020de824(stolenItemContext + 0x14);
+            ResetItemContext_0207cbe8(stolenItemContext);
+            ResetItemContext_0207cbe8(stolenItemContext);
+            *(void**)(stolenItemContext + 0x2c) = *(void**)(battleScene + Enum_ov023_021eeaac_22796);
+            AddItem_0207d300(stolenItemContext, itemIds[itemIdCount], 1, 0);
         }
-        var19 = *(void**)(arg0 + Enum_ov023_021eeaac_22796);
-        var20 = (Struct_ov023_021eeaac*)(arg0 + Enum_ov023_021eeaac_22736);
-        var21 = *(signed char*)(arg0 + Enum_ov023_021eeaac_22785);
-        var22 = GameState::GetInstance();
-        var23 = (char*)GetParty_02010828(var22);
-        var24 = 0;
-        for (var14 = 0; var14 < *(unsigned char*)(var23 + 0xf7c); var14++) {
-            if (var21 & (1 << *(unsigned char*)(var23 + var14 + 0xf78))) {
-                var24 = 1;
+        itemTable = *(void**)(battleScene + Enum_ov023_021eeaac_22796);
+        drop = (Struct_ov023_021eeaac*)(battleScene + Enum_ov023_021eeaac_22736);
+        dropRecipientMask = *(signed char*)(battleScene + Enum_ov023_021eeaac_22785);
+        gameState = GameState::GetInstance();
+        party = (char*)GetParty_02010828(gameState);
+        hasRecipient = 0;
+        for (orderIndex = 0; orderIndex < *(unsigned char*)(party + 0xf7c); orderIndex++) {
+            if (dropRecipientMask & (1 << *(unsigned char*)(party + orderIndex + 0xf78))) {
+                hasRecipient = 1;
                 break;
             }
         }
-        if (var24) {
-            var28 = GetProtagonistObjectIndex_020100a8(var22);
-            for (var27 = 0; var27 < var9; var27++, var20++) {
-                ((SafeAllocator*)var25)->ResetAllocatorPointer();
-                InitItemTable_020de824(var25 + 0x14);
-                ResetItemContext_0207cbe8(var25);
-                ResetItemContext_0207cbe8(var25);
-                *(void**)(var25 + 0x2c) = var19;
-                var6 = var20->unknown_5_;
-                if (var6 < 0) {
-                    var26 = AddItem_0207d300(var25, var20->unknown_0_, 1, 1);
+        if (hasRecipient) {
+            protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
+            for (dropIndex = 0; dropIndex < itemIdCount; dropIndex++, drop++) {
+                ((SafeAllocator*)dropItemContext)->ResetAllocatorPointer();
+                InitItemTable_020de824(dropItemContext + 0x14);
+                ResetItemContext_0207cbe8(dropItemContext);
+                ResetItemContext_0207cbe8(dropItemContext);
+                *(void**)(dropItemContext + 0x2c) = itemTable;
+                memberIndex = drop->memberIndex_5_;
+                if (memberIndex < 0) {
+                    result = AddItem_0207d300(dropItemContext, drop->itemId_0_, 1, 1);
                 } else {
-                    if (var28 != var6 && (IsLocalWirelessPlayerJoined_0202c1c0(func_0202ae18(), var6) != 0 || var28 != 0)) {
-                        if (var21 & (1 << var28)) {
-                            var6 = var28;
+                    if (protagonistObjectIndex != memberIndex && (IsLocalWirelessPlayerJoined_0202c1c0(func_0202ae18(), memberIndex) != 0 || protagonistObjectIndex != 0)) {
+                        if (dropRecipientMask & (1 << protagonistObjectIndex)) {
+                            memberIndex = protagonistObjectIndex;
                         }
                     }
-                    var26 = AddItemToPartyMember_0207ccf0(var25, var20->unknown_0_, 1, var6, 1, 0, 1);
+                    result = AddItemToPartyMember_0207ccf0(dropItemContext, drop->itemId_0_, 1, memberIndex, 1, 0, 1);
                 }
-                var20->unknown_2_ &= ~0x8000;
-                if (var26 == 2) {
-                    var20->unknown_2_ |= 0x8000;
+                drop->monsterId_2_ &= ~0x8000;
+                if (result == 2) {
+                    drop->monsterId_2_ |= 0x8000;
                 }
             }
         }
-        var2[1] = var1->QueueLoadFile(&data_ov023_021fe200, NULL);
-        var2[0]++;
-    } else if (var2[0] == 3) {
-        if (var1->GetTaskStatus(var2[1]) == 0) {
-            return *(int*)(arg0 + Enum_ov023_021eeaac_3756);
+        phaseState[1] = backgroundLoader->QueueLoadFile(&data_ov023_021fe200, NULL);
+        phaseState[0]++;
+    } else if (phaseState[0] == 3) {
+        if (backgroundLoader->GetTaskStatus(phaseState[1]) == 0) {
+            return *(int*)(battleScene + Enum_ov023_021eeaac_3756);
         }
-        unsigned int var29;
-        void* var30;
-        var1->GetLoadedFileByID(var2[1], &var30, &var29);
-        ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(var2 + 0xe8 / 4));
-        BuildSkillTable_0209a470((SkillTable_0209a470*)(var2 + 0xe8 / 4), var3, (Struct_02013fb4*)var30, var29);
-        var1->RemoveTask(var2[1]);
-        var2[1] = var1->QueueLoadFile(&data_ov023_021fe218, NULL);
-        var2[0]++;
-    } else if (var2[0] == 4) {
-        if (var1->GetTaskStatus(var2[1]) == 0) {
-            return *(int*)(arg0 + Enum_ov023_021eeaac_3756);
+        unsigned int scriptSize;
+        void* scriptData;
+        backgroundLoader->GetLoadedFileByID(phaseState[1], &scriptData, &scriptSize);
+        ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(phaseState + 0xe8 / 4));
+        BuildSkillTable_0209a470((SkillTable_0209a470*)(phaseState + 0xe8 / 4), allocator, (Struct_02013fb4*)scriptData, scriptSize);
+        backgroundLoader->RemoveTask(phaseState[1]);
+        phaseState[1] = backgroundLoader->QueueLoadFile(&data_ov023_021fe218, NULL);
+        phaseState[0]++;
+    } else if (phaseState[0] == 4) {
+        if (backgroundLoader->GetTaskStatus(phaseState[1]) == 0) {
+            return *(int*)(battleScene + Enum_ov023_021eeaac_3756);
         }
-        unsigned int var31;
-        void* var32;
-        var1->GetLoadedFileByID(var2[1], &var32, &var31);
-        ClearSpellTable_0209a804(var2 + 0xf0 / 4);
-        BuildSpellTable_0209a8b4((SpellTable_02086f24_6*)(var2 + 0xf0 / 4), var3, (Struct_02013fb4*)var32, var31);
-        var1->RemoveTask(var2[1]);
-        ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)var2);
+        unsigned int scriptSize;
+        void* scriptData;
+        backgroundLoader->GetLoadedFileByID(phaseState[1], &scriptData, &scriptSize);
+        ClearSpellTable_0209a804(phaseState + 0xf0 / 4);
+        BuildSpellTable_0209a8b4((SpellTable_02086f24_6*)(phaseState + 0xf0 / 4), allocator, (Struct_02013fb4*)scriptData, scriptSize);
+        backgroundLoader->RemoveTask(phaseState[1]);
+        ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)phaseState);
         return 3;
     }
-    return *(int*)(arg0 + Enum_ov023_021eeaac_3756);
+    return *(int*)(battleScene + Enum_ov023_021eeaac_3756);
 }
