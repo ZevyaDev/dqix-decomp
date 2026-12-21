@@ -35,7 +35,7 @@ struct Struct_020546c8 {
     SignedAllocatorList unknown_c8_[2];
     SignedAllocatorList unknown_e0_;
     SignedAllocatorList unknown_ec_[4];
-    SignedAllocatorList unknown_11c_;
+    SignedAllocatorList keyframes_11c_;
 };
 
 struct Struct_020546c8_2 {
@@ -88,12 +88,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
     if (var0 != NULL && var0->unknown_c_ != 0) {
         struct Struct_020546c8_9* var1 = NULL;
         if (func_02054f3c(&var1, arg0->unknown_0_)) {
-            arg0->unknown_11c_.InsertAtEnd((SignedAllocatorHeader*)var1);
+            arg0->keyframes_11c_.InsertAtEnd((SignedAllocatorHeader*)var1);
             *(int*)var1 = (int)var0->unknown_4_;
             for (int var2 = 1; var2 < var0->unknown_c_; var2++) {
                 var1 = NULL;
                 if (func_02054f3c(&var1, arg0->unknown_0_)) {
-                    arg0->unknown_11c_.InsertAtEnd((SignedAllocatorHeader*)var1);
+                    arg0->keyframes_11c_.InsertAtEnd((SignedAllocatorHeader*)var1);
                     *(int*)var1 = (int)((char*)var0->unknown_4_ + var2 * 0x1c);
                 }
             }

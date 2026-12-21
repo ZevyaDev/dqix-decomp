@@ -57,7 +57,7 @@ extern "C" void func_020557a4(Struct_02057334_2*);
 extern "C" void func_020559cc(Struct_02057334_2*);
 extern "C" void func_02055ccc(Struct_02057334_2*);
 extern "C" void UpdateBeffParticle_02059720(Struct_02055ed0_3*);
-extern "C" void func_02055f5c(Struct_02057334_2*, int, int);
+extern "C" void SpawnBeffParticles_02055f5c(Struct_02057334_2*, int, int);
 
 // USA: func_02057334
 extern "C" ARM int func_02057334(Struct_02057334_2* arg0)
@@ -134,7 +134,7 @@ extern "C" ARM int func_02057334(Struct_02057334_2* arg0)
     }
     if (var0)
     {
-        func_02055f5c(arg0, var2, var0);
+        SpawnBeffParticles_02055f5c(arg0, var2, var0);
     }
     if (!func_02057854(arg0))
     {
