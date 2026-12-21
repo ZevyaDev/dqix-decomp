@@ -21,7 +21,7 @@ struct Struct_ov003_0215d150_2 {
     char unknown_0_[0x5c + Enum_ov003_0215d150_0_2];
     char *unknown_5c_;
     char unknown_60_[0x998 - 0x60 + Enum_ov003_0215d150_0_3 - Enum_ov003_0215d150_0_2];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[4];
     int unknown_9a0_;
 };
@@ -31,23 +31,23 @@ struct Struct_ov003_02154af4_3 {
     Struct_0201099c_3 unknown_64_;
     char unknown_6c_[0x98 - 0x6c + Enum_ov003_0215d150_0];
     char unknown_98_[0x3b8 - 0x98];
-    unsigned char unknown_3b8_;
+    unsigned char step_3b8_;
     char unknown_3b9_[2];
-    unsigned char unknown_3bb_;
-    unsigned char unknown_3bc_;
+    unsigned char goldMode_3bb_;
+    unsigned char state_3bc_;
     unsigned char unknown_3bd_[4];
     signed char unknown_3c1_;
     unsigned char unknown_3c2_;
     unsigned char unknown_3c3_;
     char unknown_3c4_[0x3cc - 0x3c4];
-    int unknown_3cc_;
+    int totalPrice_3cc_;
     int unknown_3d0_;
     char unknown_3d4_[0x3ec - 0x3d4];
-    unsigned char unknown_3ec_;
-    unsigned char unknown_3ed_;
+    unsigned char isFontLoading_3ec_;
+    unsigned char fontLoadStep_3ed_;
     char unknown_3ee_[2];
-    unsigned char unknown_3f0_;
-    unsigned char unknown_3f1_;
+    unsigned char isQuestersRest_3f0_;
+    unsigned char isStayCancelled_3f1_;
     unsigned char unknown_3f2_;
 };
 
@@ -107,14 +107,14 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
         *(unsigned char *) ((char *) var1 + 0x1000 + 0x9ae + Enum_ov003_0215d150_0_4) = 0;
     }
 
-    unsigned char var4 = arg0->unknown_3b8_;
+    unsigned char var4 = arg0->step_3b8_;
     int var5;
 
     if (var4 == 0) {
         ClearMessageParams_02046380(var1);
         SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, arg0->unknown_3c3_);
         SetMessageNumberWidth_020465f0((unsigned char *) var1, 0, 0);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, arg0->unknown_3cc_);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, arg0->totalPrice_3cc_);
         SetMessageNumberWidth_020465f0((unsigned char *) var1, 1, 0);
 
         int var6;
@@ -124,10 +124,10 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
                 var6 = 2;
             }
         }
-        var1->unknown_998_ = 1;
+        var1->isOpen_998_ = 1;
 
         char *var7 = var1->unknown_5c_;
-        if (arg0->unknown_3f0_ != 0) {
+        if (arg0->isQuestersRest_3f0_ != 0) {
             SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)(*(void **) ((char *) var0->GetPartyMemberByIndex(0) + 0x134)));
 
             int var8 = 0;
@@ -161,19 +161,19 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
         }
 
         StartInnMessage_ov003_0215cab0((char *) arg0, var7);
-        arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
+        arg0->step_3b8_ = arg0->step_3b8_ + 1;
     }
 
     if (var4 == 1) {
         if (var1->unknown_9a0_ != 3) {
             return;
         }
-        arg0->unknown_3ec_ = 1;
-        arg0->unknown_3ed_ = 0;
-        arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
+        arg0->isFontLoading_3ec_ = 1;
+        arg0->fontLoadStep_3ed_ = 0;
+        arg0->step_3b8_ = arg0->step_3b8_ + 1;
     }
     if (var4 == 2) {
-        if (arg0->unknown_3ec_ != 0) {
+        if (arg0->isFontLoading_3ec_ != 0) {
             return;
         }
         if (arg0->unknown_3f2_ == 0) {
@@ -181,14 +181,14 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
         }
         func_ov003_0215df1c(arg0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_98_, 0, 0);
-        arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
+        arg0->step_3b8_ = arg0->step_3b8_ + 1;
     }
     if (var4 == 3) {
         arg0->unknown_3c1_ = 0;
         SetupInnMenuCursors_ov003_0215dd3c((char *) arg0);
         EnableTouchMenuCursor_0205cef8(arg0->unknown_98_);
         EnableKeyMenuCursor_0205cf04(arg0->unknown_98_);
-        arg0->unknown_3b8_ = arg0->unknown_3b8_ + 1;
+        arg0->step_3b8_ = arg0->step_3b8_ + 1;
     }
     if (var4 == 4) {
         arg0->unknown_3c2_ = 1;
@@ -200,19 +200,19 @@ extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
             DisableTouchMenuCursor_0205cf10(arg0->unknown_98_);
             DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c *) arg0->unknown_98_);
             switch (arg0->unknown_3bd_[arg0->unknown_3c1_]) {
-            case 0: arg0->unknown_3bc_ = 2; break;
-            case 1: arg0->unknown_3bc_ = 3; break;
-            case 2: arg0->unknown_3bc_ = 4; break;
+            case 0: arg0->state_3bc_ = 2; break;
+            case 1: arg0->state_3bc_ = 3; break;
+            case 2: arg0->state_3bc_ = 4; break;
             }
-            arg0->unknown_3b8_ = 0;
+            arg0->step_3b8_ = 0;
         } else {
             if (IsInnMenuCancelPressed_ov003_0215dd00((char *) arg0) != 0) {
                 arg0->unknown_3c2_ = 0;
                 CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_98_, 0);
                 DisableTouchMenuCursor_0205cf10(arg0->unknown_98_);
                 DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c *) arg0->unknown_98_);
-                arg0->unknown_3bc_ = 4;
-                arg0->unknown_3b8_ = 0;
+                arg0->state_3bc_ = 4;
+                arg0->step_3b8_ = 0;
             }
         }
     }
