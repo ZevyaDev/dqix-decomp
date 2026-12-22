@@ -27,7 +27,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c 
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" void *func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int mask);
-extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
+extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
