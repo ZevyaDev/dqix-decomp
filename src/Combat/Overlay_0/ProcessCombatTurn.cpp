@@ -20,7 +20,7 @@ struct Struct_ov000_0215d63c_2 {
 
 struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
-    Struct_ov000_0215d63c_2* unknown_138_;
+    Struct_ov000_0215d63c_2* currentStats_138_;
     char unknown_13c_[0x184 - 0x13c];
     unsigned char unknown_184_;
 };
@@ -244,7 +244,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             }
         }
         var7[var8].id_0_ = var3.unknown_0_[var9];
-        unsigned int var16 = var11->unknown_138_->unknown_c_;
+        unsigned int var16 = var11->currentStats_138_->unknown_c_;
         var7[var8].key_4_ = (float)var16 * NextRandomFloatBetween((Random*)arg0, 0.51f, 1.0f);
         var8++;
     }
@@ -339,9 +339,9 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                         int var37 = var35->unknown_2_;
                         Struct_ov000_0215ab88* var38 = inline_ov000_02153aa4(var37);
                         if (var38 != 0) {
-                            var38->unknown_138_->unknown_2c_ = var3.unknown_0_[var26];
+                            var38->currentStats_138_->unknown_2c_ = var3.unknown_0_[var26];
                         }
-                        var34->unknown_138_->unknown_2a_ = var35->unknown_2_;
+                        var34->currentStats_138_->unknown_2a_ = var35->unknown_2_;
                         var29 = 1;
                         var28.unknown_0_[0] = var35->unknown_2_;
                     }
@@ -360,7 +360,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                             void* var44 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var43->unknown_2e_);
                             if (var44 != 0) {
                                 func_0204887c((Struct_0204887c*)var41, (char*)var44);
-                                var41->unknown_138_->unknown_36_ = var43->unknown_2e_;
+                                var41->currentStats_138_->unknown_36_ = var43->unknown_2e_;
                             }
                             memset(var28.unknown_0_, -1, sizeof(var28));
                             var29 = 0;
@@ -375,9 +375,9 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var27->unknown_0_ == 0x92 || var27->unknown_0_ == 0x3a1) {
                     Struct_ov000_0215ab88* var45 = inline_ov000_02153aa4(var28.unknown_0_[0]);
                     if (var45 != 0) {
-                        var45->unknown_138_->unknown_2c_ = var3.unknown_0_[var26];
+                        var45->currentStats_138_->unknown_2c_ = var3.unknown_0_[var26];
                     }
-                    var41->unknown_138_->unknown_2a_ = var28.unknown_0_[0];
+                    var41->currentStats_138_->unknown_2a_ = var28.unknown_0_[0];
                 }
             }
         }
@@ -421,7 +421,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                             void* var57 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var56->unknown_2e_);
                             if (var57 != 0) {
                                 func_0204887c((Struct_0204887c*)var54, (char*)var57);
-                                var54->unknown_138_->unknown_36_ = var56->unknown_2e_;
+                                var54->currentStats_138_->unknown_36_ = var56->unknown_2e_;
                             }
                             memset(var51.unknown_0_, -1, sizeof(var51));
                             var52 = 0;
@@ -436,9 +436,9 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var50->unknown_0_ == 0x92 || var50->unknown_0_ == 0x3a1) {
                     Struct_ov000_0215ab88* var58 = inline_ov000_02153aa4(var51.unknown_0_[0]);
                     if (var58 != 0) {
-                        var58->unknown_138_->unknown_2c_ = var50->unknown_10_->unknown_20_;
+                        var58->currentStats_138_->unknown_2c_ = var50->unknown_10_->unknown_20_;
                     }
-                    var54->unknown_138_->unknown_2a_ = var51.unknown_0_[0];
+                    var54->currentStats_138_->unknown_2a_ = var51.unknown_0_[0];
                 }
             }
 
@@ -469,13 +469,13 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         if (IsDead_02010088((Struct_02010088*)var63) != 0) {
             continue;
         }
-        if (var63->unknown_138_->unknown_3b_2_) {
+        if (var63->currentStats_138_->unknown_3b_2_) {
             continue;
         }
         if (HasLeftBattle_ov000_02153c0c((GameObject*)var63) != 0) {
             continue;
         }
-        if (var63->unknown_138_->unknown_3b_0_) {
+        if (var63->currentStats_138_->unknown_3b_0_) {
             continue;
         }
         int var64 = (var61->unknown_10_->unknown_20_ >= 0 && var61->unknown_10_->unknown_20_ <= 3) ? 1 : 0;

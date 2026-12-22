@@ -62,10 +62,10 @@ struct Struct_ov000_021700dc {
     short unknown_4_;
     short unknown_6_;
     char unknown_8_;
-    unsigned char unknown_9_;
+    unsigned char targetCount_9_;
     char unknown_a_[2];
     unsigned char unknown_c_0_ : 1;
-    unsigned char unknown_c_1_ : 1;
+    unsigned char isPartyResultGrouped_c_1_ : 1;
     unsigned char unknown_c_2_ : 1;
     unsigned char unknown_c_3_ : 1;
     unsigned char unknown_c_4_ : 1;
@@ -76,9 +76,9 @@ struct Struct_ov000_021700dc {
 
 struct Struct_ov000_0215b278 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
     char unknown_22_[10];
-    unsigned char unknown_2c_;
+    unsigned char isCoupDeGraceReady_2c_;
     char unknown_2d_[3];
     struct Struct_ov000_0215b278* unknown_30_;
 };
@@ -93,132 +93,132 @@ struct Entry {
 
 struct Struct_ov014_02185c90_4 {
     short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
+    short actionId_2_;
+    short messageId_4_;
 };
 
 struct Struct_ov000_0215ab88 {
     char unknown_0_[2];
-    short unknown_2_;
+    short monsterId_2_;
     char unknown_4_[0x134];
-    char* unknown_138_;
+    char* currentStats_138_;
     char unknown_13c_[Enum_ov025_021e8d20_20];
-    char* unknown_150_;
+    char* pPartyMemberData_150_;
 };
 
-// USA: func_ov025_021e8d20
-extern "C" ARM void func_ov025_021e8d20(char* arg0, char* arg1) {
-    char* var0;
-    int var1;
-    int var2;
-    void* var3 = GameState::GetInstance();
-    ActionTables_02108e10* var4 = GetActionTables_020797dc();
-    void* var5 = GetBattleScene_ov000_02160130();
-    Struct_ov000_021700dc* var6 = (Struct_ov000_021700dc*)GetCurrentBattleAction_ov000_02160f20(var5);
-    *(char**)arg0 = arg1;
-    *(int*)(arg0 + 4) = *(int*)(arg1 + 8);
-    int var7 = 0;
+// USA: StartBACTEntry_ov025_021e8d20
+extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* entry) {
+    char* shiftedTargetBytes;
+    int isPreviousTargetParty;
+    int listIndex;
+    void* gameState = GameState::GetInstance();
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    void* battleScene = GetBattleScene_ov000_02160130();
+    Struct_ov000_021700dc* action = (Struct_ov000_021700dc*)GetCurrentBattleAction_ov000_02160f20(battleScene);
+    *(char**)bactResources = entry;
+    *(int*)(bactResources + 4) = *(int*)(entry + 8);
+    int isEnemyInvolved = 0;
     data_ov025_021ef9a4 = 0;
     data_ov025_021ef990 = 0;
     data_ov025_021ef9c0 = 0;
-    *(int*)(arg0 + 0x1c4) = 0;
-    *(int*)(arg0 + 0x1d8) = 0;
-    *(short*)(arg0 + 0x21c) = 1;
-    *(short*)(arg0 + 0x21e) = 0;
-    *(short*)(arg0 + 0x220) = 0x1e;
-    *(short*)(arg0 + 0x222) = -1;
-    arg0[0x5ca] = 0;
-    arg0[0x5cb] = 0;
-    arg0[0x5cc] = 0;
-    arg0[0x5d0] = 0;
-    arg0[0x5d1] = 0;
-    *(int*)(arg0 + 0x5e4) = 0;
-    Struct_ov000_0215b278* var8 = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var6, 0);
-    if (var8 != 0) {
-        if (inline_ov000_0215f57c(var8->unknown_20_)) {
-            var7 = 1;
-            void* var9 = ((GameState*)var3)->GetGameObjectByIndex(var8->unknown_20_);
-            if (var9 != 0) {
-                int var10 = ((Object3D*)var9)->GetField78();
-                int var11 = ((Object3D*)var9)->GetField7a();
-                LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, var10, var11);
+    *(int*)(bactResources + 0x1c4) = 0;
+    *(int*)(bactResources + 0x1d8) = 0;
+    *(short*)(bactResources + 0x21c) = 1;
+    *(short*)(bactResources + 0x21e) = 0;
+    *(short*)(bactResources + 0x220) = 0x1e;
+    *(short*)(bactResources + 0x222) = -1;
+    bactResources[0x5ca] = 0;
+    bactResources[0x5cb] = 0;
+    bactResources[0x5cc] = 0;
+    bactResources[0x5d0] = 0;
+    bactResources[0x5d1] = 0;
+    *(int*)(bactResources + 0x5e4) = 0;
+    Struct_ov000_0215b278* actor = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+    if (actor != 0) {
+        if (inline_ov000_0215f57c(actor->combatantIndex_20_)) {
+            isEnemyInvolved = 1;
+            void* actorObject = ((GameState*)gameState)->GetGameObjectByIndex(actor->combatantIndex_20_);
+            if (actorObject != 0) {
+                int soundSetToLoad = ((Object3D*)actorObject)->GetField78();
+                int soundSet = ((Object3D*)actorObject)->GetField7a();
+                LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, soundSetToLoad, soundSet);
             }
         }
     }
-    if (var6->unknown_0_ == 1 || var6->unknown_0_ == 2) {
-        *(int*)(arg0 + 0x224) = 1;
+    if (action->unknown_0_ == 1 || action->unknown_0_ == 2) {
+        *(int*)(bactResources + 0x224) = 1;
     } else {
-        *(int*)(arg0 + 0x224) = 0;
+        *(int*)(bactResources + 0x224) = 0;
     }
-    Entry* var12 = (Entry*)FindActionData_02079e2c((char*)var4, (short)var6->unknown_0_);
-    *(Entry**)(arg0 + 8) = var12;
-    if ((var12 != 0 && ((var12->unknown_18_ << 16) >> 28) == 2) || var6->unknown_0_ == 0x1f8 || var6->unknown_0_ == 0x392) {
-        int var13 = 0;
-        GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var6, var13);
-        Struct_ov000_0215b278* var14 = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var6, var13);
-        if (var14->unknown_20_ <= 3) var13 = 1;
-        if (var13 != 0) {
-            func_ov025_021eb42c(arg0, 4, 0x14);
-            *(int*)(arg0 + 0x1c4) |= 2;
+    Entry* actionData = (Entry*)FindActionData_02079e2c((char*)actionTables, (short)action->unknown_0_);
+    *(Entry**)(bactResources + 8) = actionData;
+    if ((actionData != 0 && ((actionData->unknown_18_ << 16) >> 28) == 2) || action->unknown_0_ == 0x1f8 || action->unknown_0_ == 0x392) {
+        int isPartyActor = 0;
+        GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, isPartyActor);
+        Struct_ov000_0215b278* actor = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, isPartyActor);
+        if (actor->combatantIndex_20_ <= 3) isPartyActor = 1;
+        if (isPartyActor != 0) {
+            func_ov025_021eb42c(bactResources, 4, 0x14);
+            *(int*)(bactResources + 0x1c4) |= 2;
         } else {
-            func_ov025_021eb42c(arg0, 4, 0x6f);
+            func_ov025_021eb42c(bactResources, 4, 0x6f);
         }
     }
-    for (int var15 = 0; var15 < var6->unknown_9_; var15++) {
-        char* var16 = (char*)GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var6, var15);
-        if (var16 == 0) continue;
-        unsigned char* var17 = (unsigned char*)var16 + 0x14;
-        int var18 = 1;
-        for (; var18 < (unsigned char)var16[0x17]; var18++) {
-            int var19 = var17[var18];
-            if (var19 == 3) {
-                unsigned short var20 = *(unsigned short*)(var16 + (var18 - 1) * 2 + 0xe);
-                int var21 = var20 <= 3 ? 1 : 0;
-                if (var21 == 0) {
-                    Struct_ov000_0215ab88* var22 = (Struct_ov000_0215ab88*)GetEnemyByIndex_0200fea4((GameState*)var3, var20);
-                    if (var22 != 0 && var22->unknown_2_ == 0xf4) {
-                        func_ov025_021eb148(arg0, 0x1a, 0xcfe5, 1);
+    for (int i = 0; i < action->targetCount_9_; i++) {
+        char* target = (char*)GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, i);
+        if (target == 0) continue;
+        unsigned char* redirectKinds = (unsigned char*)target + 0x14;
+        int j = 1;
+        for (; j < (unsigned char)target[0x17]; j++) {
+            int redirectKind = redirectKinds[j];
+            if (redirectKind == 3) {
+                unsigned short previousTargetIndex = *(unsigned short*)(target + (j - 1) * 2 + 0xe);
+                int isPreviousTargetParty = previousTargetIndex <= 3 ? 1 : 0;
+                if (isPreviousTargetParty == 0) {
+                    Struct_ov000_0215ab88* enemy = (Struct_ov000_0215ab88*)GetEnemyByIndex_0200fea4((GameState*)gameState, previousTargetIndex);
+                    if (enemy != 0 && enemy->monsterId_2_ == 0xf4) {
+                        func_ov025_021eb148(bactResources, 0x1a, 0xcfe5, 1);
                     }
-                    var7 = 1;
+                    isEnemyInvolved = 1;
                 } else {
-                    func_ov025_021eb42c(arg0, 0x22, 1);
+                    func_ov025_021eb42c(bactResources, 0x22, 1);
                 }
-            } else if (var19 == 2) {
-                func_ov025_021eb148(arg0, 0x20, 0x2c6, 3);
-            } else if (!(var19 != 5 && var19 != 4)) {
-                short var23 = *(short*)(var16 + (var18 - 1) * 2 + 0xe);
-                var1 = 0;
-                if (var23 >= 0) var1 = var23 <= 3;
-                if (var1 == 0) var7 = 1;
-                func_ov025_021eb148(arg0, 0x23, 0x4d8, 3);
+            } else if (redirectKind == 2) {
+                func_ov025_021eb148(bactResources, 0x20, 0x2c6, 3);
+            } else if (!(redirectKind != 5 && redirectKind != 4)) {
+                short previousTargetIndex = *(short*)(target + (j - 1) * 2 + 0xe);
+                isPreviousTargetParty = 0;
+                if (previousTargetIndex >= 0) isPreviousTargetParty = previousTargetIndex <= 3;
+                if (isPreviousTargetParty == 0) isEnemyInvolved = 1;
+                func_ov025_021eb148(bactResources, 0x23, 0x4d8, 3);
             }
         }
         {
-            void* var24 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var16);
-            Struct_ov000_0215ab88* var25 = (Struct_ov000_0215ab88*)((GameState*)var3)->GetCombatantByIndex((int)var24);
-            if (var25 != 0 && (*(unsigned int*)(var25->unknown_138_ + 0x18) & 0x20)) {
-                func_ov025_021eb148(arg0, 0x1f, 0xb2c, 3);
-                *(short*)(arg0 + 0x21c) = 0x1f;
+            void* combatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(target);
+            Struct_ov000_0215ab88* combatant = (Struct_ov000_0215ab88*)((GameState*)gameState)->GetCombatantByIndex((int)combatantIndex);
+            if (combatant != 0 && (*(unsigned int*)(combatant->currentStats_138_ + 0x18) & 0x20)) {
+                func_ov025_021eb148(bactResources, 0x1f, 0xb2c, 3);
+                *(short*)(bactResources + 0x21c) = 0x1f;
             }
         }
-        for (int var26 = 0; var26 < 3; var26++) {
-            var2 = (unsigned char)var26;
-            int var27 = 0;
-            var0 = var16 + var26;
-            for (; var27 < (unsigned char)var0[0x18]; var27++) {
-                void* var28 = GetTargetResult_ov000_0215fff4(var16, var27, var2);
-                if (var28 != 0 && var28 != 0) {
-                    if (HasActionResultFlag_ov000_0215fd90(var28, 0xd)) {
-                        func_ov025_021eb42c(arg0, 0x1b, 0x3c);
+        for (int j = 0; j < 3; j++) {
+            listIndex = (unsigned char)j;
+            int k = 0;
+            shiftedTargetBytes = target + j;
+            for (; k < (unsigned char)shiftedTargetBytes[0x18]; k++) {
+                void* result = GetTargetResult_ov000_0215fff4(target, k, listIndex);
+                if (result != 0 && result != 0) {
+                    if (HasActionResultFlag_ov000_0215fd90(result, 0xd)) {
+                        func_ov025_021eb42c(bactResources, 0x1b, 0x3c);
                     }
-                    if (HasActionResultFlag_ov000_0215fd90(var28, 0xc)) {
-                        func_ov025_021eb148(arg0, 0x19, 0x38e, 2);
-                    } else if (HasActionResultFlag_ov000_0215fd90(var28, 6) == 0) {
+                    if (HasActionResultFlag_ov000_0215fd90(result, 0xc)) {
+                        func_ov025_021eb148(bactResources, 0x19, 0x38e, 2);
+                    } else if (HasActionResultFlag_ov000_0215fd90(result, 6) == 0) {
                         StopSoundEffect_0205eabc(&gSoundEffectManager_02108760, 0, 0);
-                        if (((unsigned char*)var28)[0x1c] != 0 && var7 != 0) {
-                            unsigned int var29 = var6->unknown_0_;
-                            if (var29 == 0xf4 || var29 == 0xf5 || var29 == 0x48 || var29 == 0x70) {
-                                func_ov025_021eb42c(arg0, 0x24, 0xb);
+                        if (((unsigned char*)result)[0x1c] != 0 && isEnemyInvolved != 0) {
+                            unsigned int actionId = action->unknown_0_;
+                            if (actionId == 0xf4 || actionId == 0xf5 || actionId == 0x48 || actionId == 0x70) {
+                                func_ov025_021eb42c(bactResources, 0x24, 0xb);
                             }
                         }
                     }
@@ -226,120 +226,120 @@ extern "C" ARM void func_ov025_021e8d20(char* arg0, char* arg1) {
             }
         }
     }
-    memset(arg0 + 0x1c8, 0, 0x10);
+    memset(bactResources + 0x1c8, 0, 0x10);
     data_ov025_021ef9a8[0] = 0;
     data_ov025_021ef9a8[1] = -1;
     data_ov025_021ef9a8[2] = 0;
     data_ov025_021ef9a8[3] = 0;
     data_ov025_021ef9a8[4] = 0;
     data_ov025_021ef9a8[5] = 0;
-    func_ov025_021ed124((unsigned char*)(arg0 + 0x5e8));
-    ClearResultDisplays_ov025_021ebab4(arg0 + 0x22c);
-    *(char**)(arg0 + 0x538) = arg0 + 0x5e8;
-    *(int*)(arg0 + 0x540) = 0;
-    *(int*)(arg0 + 0x544) = 0;
-    *(int*)(arg0 + 0x548) = 0;
-    *(int*)(arg0 + 0x54c) = 0;
-    *(int*)(arg0 + 0x550) = 0;
-    *(short*)(arg0 + 0x554) = -1;
-    *(short*)(arg0 + 0x556) = -1;
-    *(int*)(arg0 + 0x558) = 0;
-    *(short*)(arg0 + 0x55c) = -1;
-    *(short*)(arg0 + 0x55e) = -1;
-    *(int*)(arg0 + 0x560) = 0;
-    *(short*)(arg0 + 0x564) = 0;
-    *(short*)(arg0 + 0x566) = 0;
-    *(short*)(arg0 + 0x568) = 0;
-    *(short*)(arg0 + 0x56c) = 0;
-    *(short*)(arg0 + 0x56a) = 0;
-    *(short*)(arg0 + 0x572) = 0;
-    *(short*)(arg0 + 0x570) = 0;
-    *(short*)(arg0 + 0x56e) = 0;
-    arg0[0x574] = 0;
-    arg0[0x575] = 0;
-    arg0[0x578] = 0;
-    var12 = (Entry*)FindActionData_02079e2c((char*)var4, (short)var6->unknown_0_);
-    if (var12 != 0) {
-        unsigned int var30 = var12->unknown_14_ >> 28;
-        if (!(var30 != 3 && var30 != 4)) {
-            if (((var12->unknown_18_ << 20) >> 25) == 1) arg0[0x53d] = 1;
+    func_ov025_021ed124((unsigned char*)(bactResources + 0x5e8));
+    ClearResultDisplays_ov025_021ebab4(bactResources + 0x22c);
+    *(char**)(bactResources + 0x538) = bactResources + 0x5e8;
+    *(int*)(bactResources + 0x540) = 0;
+    *(int*)(bactResources + 0x544) = 0;
+    *(int*)(bactResources + 0x548) = 0;
+    *(int*)(bactResources + 0x54c) = 0;
+    *(int*)(bactResources + 0x550) = 0;
+    *(short*)(bactResources + 0x554) = -1;
+    *(short*)(bactResources + 0x556) = -1;
+    *(int*)(bactResources + 0x558) = 0;
+    *(short*)(bactResources + 0x55c) = -1;
+    *(short*)(bactResources + 0x55e) = -1;
+    *(int*)(bactResources + 0x560) = 0;
+    *(short*)(bactResources + 0x564) = 0;
+    *(short*)(bactResources + 0x566) = 0;
+    *(short*)(bactResources + 0x568) = 0;
+    *(short*)(bactResources + 0x56c) = 0;
+    *(short*)(bactResources + 0x56a) = 0;
+    *(short*)(bactResources + 0x572) = 0;
+    *(short*)(bactResources + 0x570) = 0;
+    *(short*)(bactResources + 0x56e) = 0;
+    bactResources[0x574] = 0;
+    bactResources[0x575] = 0;
+    bactResources[0x578] = 0;
+    actionData = (Entry*)FindActionData_02079e2c((char*)actionTables, (short)action->unknown_0_);
+    if (actionData != 0) {
+        unsigned int targetScope = actionData->unknown_14_ >> 28;
+        if (!(targetScope != 3 && targetScope != 4)) {
+            if (((actionData->unknown_18_ << 20) >> 25) == 1) bactResources[0x53d] = 1;
         }
     }
-    if (var6->unknown_0_ == 1 && var8 != 0) {
-        Struct_ov000_0215ab88* var31 = (Struct_ov000_0215ab88*)(void*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var3, var8->unknown_20_);
-        if (var31 != 0) {
-            char* var32 = var31->unknown_150_ + 0x294;
-            if (var32 != 0) {
-                unsigned int var33 = (*(unsigned int*)(var32 + 8) << 23) >> 27;
-                if (var33 == 4 || var33 == 10) arg0[0x53d] = 1;
+    if (action->unknown_0_ == 1 && actor != 0) {
+        Struct_ov000_0215ab88* partyMember = (Struct_ov000_0215ab88*)(void*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, actor->combatantIndex_20_);
+        if (partyMember != 0) {
+            char* weaponItemData = partyMember->pPartyMemberData_150_ + 0x294;
+            if (weaponItemData != 0) {
+                unsigned int weaponType = (*(unsigned int*)(weaponItemData + 8) << 23) >> 27;
+                if (weaponType == 4 || weaponType == 10) bactResources[0x53d] = 1;
             }
         }
     }
-    if ((var6->unknown_c_1_ && var6->unknown_c_2_) || (var6->unknown_c_4_ && var6->unknown_c_5_)) {
-        arg0[0x5d0] = 1;
+    if ((action->isPartyResultGrouped_c_1_ && action->unknown_c_2_) || (action->unknown_c_4_ && action->unknown_c_5_)) {
+        bactResources[0x5d0] = 1;
     }
-    func_ov025_021ed31c(arg0 + 0x5e8, (int)(arg0 + 0x798));
-    func_ov025_021ed324(arg0 + 0x5e8, 0);
-    func_ov025_021ed314(arg0 + 0x5e8, (int)var6);
-    func_ov000_0216fe48((Struct_ov000_0216fe48*)(arg0 + 0x798));
-    func_ov000_0216fd0c((Struct_ov000_0216fd0c*)(arg0 + 0x798));
-    arg0[0x87c] = 0;
-    *(int*)(arg0 + 0x880) = -1;
-    void* var34 = BackgroundLoader::GetInstance();
-    int var35 = 0;
-    Struct_ov000_0215b278* var36 = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var6, 0);
-    void* var37 = GetBattleUI_ov000_02160f08(var5);
-    short* var38 = 0;
-    if (var36 != 0) var38 = func_ov025_021dafd0((char*)var37, var36->unknown_20_);
-    if (var38 != 0) var35 = var38[0x2c / 2];
-    if (var6->unknown_4_ != 0) var35 = var6->unknown_4_;
-    if (var35 > 0) {
-        if (var35 == *(int*)(arg0 + 0x884)) {
-            func_ov025_021ed324(arg0 + 0x5e8, arg0 + 0x83c);
+    func_ov025_021ed31c(bactResources + 0x5e8, (int)(bactResources + 0x798));
+    func_ov025_021ed324(bactResources + 0x5e8, 0);
+    func_ov025_021ed314(bactResources + 0x5e8, (int)action);
+    func_ov000_0216fe48((Struct_ov000_0216fe48*)(bactResources + 0x798));
+    func_ov000_0216fd0c((Struct_ov000_0216fd0c*)(bactResources + 0x798));
+    bactResources[0x87c] = 0;
+    *(int*)(bactResources + 0x880) = -1;
+    void* backgroundLoader = BackgroundLoader::GetInstance();
+    int itemId = 0;
+    Struct_ov000_0215b278* actorForItem = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+    void* battleUI = GetBattleUI_ov000_02160f08(battleScene);
+    short* panel = 0;
+    if (actorForItem != 0) panel = func_ov025_021dafd0((char*)battleUI, actorForItem->combatantIndex_20_);
+    if (panel != 0) itemId = panel[0x2c / 2];
+    if (action->unknown_4_ != 0) itemId = action->unknown_4_;
+    if (itemId > 0) {
+        if (itemId == *(int*)(bactResources + 0x884)) {
+            func_ov025_021ed324(bactResources + 0x5e8, bactResources + 0x83c);
 #if !defined(jpn)
-            *(short*)(arg0 + 0x794) = var35;
+            *(short*)(bactResources + 0x794) = itemId;
 #endif
-            arg0[0x87c] = 1;
+            bactResources[0x87c] = 1;
         } else {
-            *(int*)(arg0 + 0x884) = var35;
+            *(int*)(bactResources + 0x884) = itemId;
 #if defined(jpn)
-            *(int*)(arg0 + 0x880) = ((BackgroundLoader*)var34)->QueueLoadFile((const char*)&data_ov025_021efb88, (SafeAllocator*)0);
+            *(int*)(bactResources + 0x880) = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile((const char*)&data_ov025_021efb88, (SafeAllocator*)0);
 #else
-            *(int*)(arg0 + 0x880) = ((BackgroundLoader*)var34)->QueueLoadFileInGP2((const char*)&data_ov025_021ef8b4, (const char*)&data_ov025_021ef8ca, (SafeAllocator*)0);
+            *(int*)(bactResources + 0x880) = ((BackgroundLoader*)backgroundLoader)->QueueLoadFileInGP2((const char*)&data_ov025_021ef8b4, (const char*)&data_ov025_021ef8ca, (SafeAllocator*)0);
 #endif
-            if (*(int*)(arg0 + 0x880) < 0) arg0[0x87c] = 1;
+            if (*(int*)(bactResources + 0x880) < 0) bactResources[0x87c] = 1;
         }
     } else {
-        *(int*)(arg0 + 0x884) = 0;
-        arg0[0x87c] = 1;
-        func_ov025_021ed324(arg0 + 0x5e8, 0);
+        *(int*)(bactResources + 0x884) = 0;
+        bactResources[0x87c] = 1;
+        func_ov025_021ed324(bactResources + 0x5e8, 0);
     }
-    for (Struct_ov000_0215b278* var39 = var6->unknown_10_; var39 != 0; var39 = var39->unknown_30_) {
-        void* var40 = ((GameState*)var3)->GetCombatantByIndex(var39->unknown_20_);
-        if (var40 != 0) {
-            ((Object3D*)var40)->EnableFlag(0x800);
-            if (var39->unknown_2c_ != 0) {
-                int var41 = var39->unknown_20_ <= 3 ? 1 : 0;
-                if (var41 != 0) {
-                    void* var42 = FindActionData_02079e2c((char*)var4, 0x39a);
-                    if (var42 != 0) {
-                        Struct_ov014_02185c90_4 var43;
-                        var43.unknown_0_ = var39->unknown_20_;
-                        var43.unknown_2_ = 0x39a;
-                        var43.unknown_4_ = ((Entry*)var42)->unknown_20_0_;
-                        func_ov025_021ded50(var5, &var43);
+    for (Struct_ov000_0215b278* actorNode = action->unknown_10_; actorNode != 0; actorNode = actorNode->unknown_30_) {
+        void* combatant = ((GameState*)gameState)->GetCombatantByIndex(actorNode->combatantIndex_20_);
+        if (combatant != 0) {
+            ((Object3D*)combatant)->EnableFlag(0x800);
+            if (actorNode->isCoupDeGraceReady_2c_ != 0) {
+                int isPartyActor = actorNode->combatantIndex_20_ <= 3 ? 1 : 0;
+                if (isPartyActor != 0) {
+                    void* coupDeGraceData = FindActionData_02079e2c((char*)actionTables, 0x39a);
+                    if (coupDeGraceData != 0) {
+                        Struct_ov014_02185c90_4 coupDeGraceMessage;
+                        coupDeGraceMessage.unknown_0_ = actorNode->combatantIndex_20_;
+                        coupDeGraceMessage.actionId_2_ = 0x39a;
+                        coupDeGraceMessage.messageId_4_ = ((Entry*)coupDeGraceData)->unknown_20_0_;
+                        func_ov025_021ded50(battleScene, &coupDeGraceMessage);
                     }
                 }
             }
         }
     }
-    *(short*)(arg0 + 0x57c) = 0;
-    *(short*)(arg0 + 0x57e) = 0;
-    *(short*)(arg0 + 0x580) = 0x333;
-    arg0[0x582] = 0;
-    arg0[0x5c5] = 0;
-    arg0[0x5c6] = 0;
-    *(int*)(arg0 + 0x228) = 0;
-    *(short*)(arg0 + 0x5c8) = 0xff;
-    *(short*)(arg0 + 0x5ce) = 0;
+    *(short*)(bactResources + 0x57c) = 0;
+    *(short*)(bactResources + 0x57e) = 0;
+    *(short*)(bactResources + 0x580) = 0x333;
+    bactResources[0x582] = 0;
+    bactResources[0x5c5] = 0;
+    bactResources[0x5c6] = 0;
+    *(int*)(bactResources + 0x228) = 0;
+    *(short*)(bactResources + 0x5c8) = 0xff;
+    *(short*)(bactResources + 0x5ce) = 0;
 }
