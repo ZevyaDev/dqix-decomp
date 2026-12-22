@@ -30,7 +30,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int 
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
-extern "C" void func_ov002_02161b98(char *arg0);
+extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void func_ov002_0215b458(char *arg0, int arg1);
 extern "C" int IsTextWindowTouched_0205df38(void *windowManager, int windowId);
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
         }
     } else if (var0 == 1) {
         *(unsigned int *) (arg0 + 0x22ac) |= 4;
-        func_ov002_02161b98(arg0);
+        UpdatePageArrowTouch_ov002_02161b98(arg0);
         int var3 = *(short *) (arg0 + 0x1ab0);
         *(short *) (arg0 + 0x1ab0) =
             GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xe20));
@@ -158,7 +158,7 @@ extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
         }
     } else if (var9 == 1) {
         *(unsigned int *) (arg0 + 0x2000 + 0x47c) |= 4;
-        func_ov002_02161b98(arg0);
+        UpdatePageArrowTouch_ov002_02161b98(arg0);
         int var11 = *(short *) (arg0 + 0x1b00 + 0xe8);
         *(short *) (arg0 + 0x1b00 + 0xe8) =
             GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0x2c8 + 0xc00));

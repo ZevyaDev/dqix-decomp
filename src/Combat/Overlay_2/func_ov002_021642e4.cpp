@@ -17,7 +17,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int 
 extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215d864(char *arg0);
-extern "C" void func_ov002_02161b98(char *arg0);
+extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" void func_ov023_021dc9e8(char *arg0, SafeAllocator *arg1, int arg2, char *arg3, int arg4);
 extern "C" void InitItemInfoPanel_ov023_021dc134(char *panel, int itemId, int isEmbedded);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov002_021642e4(char *arg0) {
         (*(int *) (arg0 + 0x1a88))++;
     } else if (var0 == 1) {
         *(int *) (arg0 + 0x22ac) |= 4;
-        func_ov002_02161b98(arg0);
+        UpdatePageArrowTouch_ov002_02161b98(arg0);
         *(short *) (arg0 + 0x1ab0) =
             GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xe20));
         *(short *) (arg0 + 0x1aea) = GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1ab0), *(signed char *) (arg0 + 0x1ae8));
@@ -100,7 +100,7 @@ extern "C" ARM void func_ov002_021642e4(char *arg0) {
         (*(int *) (arg0 + 0x1bc0))++;
     } else if (var2 == 1) {
         *(int *) (arg0 + 0x247c) |= 4;
-        func_ov002_02161b98(arg0);
+        UpdatePageArrowTouch_ov002_02161b98(arg0);
         *(short *) (arg0 + 0x1be8) =
             GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xec8));
         *(short *) (arg0 + 0x1c22) = GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1be8), *(signed char *) (arg0 + 0x1c20));

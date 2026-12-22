@@ -63,7 +63,7 @@ extern "C" void func_020a8170(Struct_020a8170* arg0);
 extern "C" void func_020a818c(void* arg0, SafeAllocator* arg1);
 extern "C" void func_020a8304(void* arg0);
 extern "C" Struct_020a83fc_2* func_020a83fc(Struct_020a83fc* arg0, int arg1);
-extern "C" void func_ov017_021d1a18(short arg0, short arg1, int arg2, int arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(short shipZoneId, short shipFeatureId, int isShipBoarded, int arg3);
 extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov017_0219bfb4(int arg0, unsigned short arg1) {
                 var16.x = var15->unknown_20_;
                 var16.z = var15->unknown_24_;
                 *(Vector3i*)((int*)(var5 + Enum_ov017_0219bfb4_10100)) = *(Vector3i const*)((int*)&var16);
-                func_ov017_021d1a18(var15->unknown_1a_, var15->unknown_1c_, 0, 1);
+                QueueShipPositionPacket_ov017_021d1a18(var15->unknown_1a_, var15->unknown_1c_, 0, 1);
             }
             var13.Destroy();
         }

@@ -22,7 +22,7 @@ extern "C" void OpenActionListWindow_ov002_0215eadc(void *menu, int isListOnly);
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *windowManager, int windowId);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
-extern "C" void func_ov002_02161b98(char *arg0);
+extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" int HasWindowCursorMark_ov002_0216197c(int windowId, struct TextWindowManager_0205d81c *windowManager);
 struct TextWindowManager_0205da38;
@@ -59,7 +59,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     if (var0 == 1) {
         *(unsigned int *) (arg0 + 0x22ac) |= 4;
         short var1 = *(short *) (arg0 + 0x1ac2);
-        func_ov002_02161b98(arg0);
+        UpdatePageArrowTouch_ov002_02161b98(arg0);
         *(short *) (arg0 + 0x1ac2) = GetCursorIndex_0205d794((struct Struct_0205c570 *) OBJ);
         if (var1 != *(short *) (arg0 + 0x1ac2)) {
             *(int *) (arg0 + 0x1a94) = 1;
@@ -152,7 +152,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     if (var8 == 1) {
         *(unsigned int *) (arg0 + 0x247c) |= 4;
         short var9 = *(short *) (arg0 + 0x1bfa);
-        func_ov002_02161b98(arg0);
+        UpdatePageArrowTouch_ov002_02161b98(arg0);
         *(short *) (arg0 + 0x1bfa) = GetCursorIndex_0205d794((struct Struct_0205c570 *) OBJ);
         if (var9 != *(short *) (arg0 + 0x1bfa)) {
             *(int *) (arg0 + 0x1bcc) = 1;

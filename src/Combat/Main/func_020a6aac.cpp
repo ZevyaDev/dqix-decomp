@@ -41,7 +41,7 @@ extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 
-extern "C" void func_ov017_021d1a18(int arg0, short arg1, short arg2, unsigned char arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short shipFeatureId, short isShipBoarded, unsigned char arg3);
 
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
@@ -172,7 +172,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
         SetObject3DRotation_0203db34((unsigned char*)var4, 0, var11, 0);
         if (IsNotLocalWirelessGuest_0202c508(var2) != 0 && var8 == 0) {
             (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_ = 1;
-            func_ov017_021d1a18(1, -1, 1, 0);
+            QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
         }
         if (IsLocalWirelessGuest_0202c540(var2) != 0) {
             var4->unknown_0_.position_.x = 0x19000;
@@ -209,7 +209,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
                 (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_ = 0;
                 short var14 = (short)(*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_;
                 short var15 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_10_;
-                func_ov017_021d1a18(var14, var15, 0, 0);
+                QueueShipPositionPacket_ov017_021d1a18(var14, var15, 0, 0);
             } else if (arg2 == 0x170c) {
                 short var16 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_10_;
                 Struct_020a6aac_5* var17 = (Struct_020a6aac_5*)func_0201b754(var1, var16);
@@ -256,17 +256,17 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
             } else {
                 func_0201b8c8((struct Struct_02017a94*)var1, 1, 0, 1);
                 (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_ = 1;
-                func_ov017_021d1a18(1, -1, 1, 0);
+                QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
             }
         } else {
             if ((*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_ != 0) {
                 func_0201b8c8((struct Struct_02017a94*)var1, 1, 0, 1);
-                func_ov017_021d1a18(1, -1, 1, 0);
+                QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
             } else {
                 func_0201b8c8((struct Struct_02017a94*)var1, 0, 1, 0);
                 short var24 = (short)(*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_;
                 short var25 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_10_;
-                func_ov017_021d1a18(var24, var25, 0, 0);
+                QueueShipPositionPacket_ov017_021d1a18(var24, var25, 0, 0);
             }
         }
     } else if (arg1 == 0x76c) {
@@ -279,7 +279,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
             SetFacingInstantly_02033874((struct Struct_02033834*)var27, var29);
             func_ov017_0219c598(&var28.x, &var29, 0);
             (*(Struct_020236dc_3*)(var26->unk_276c + 8)).unknown_14_ = 0;
-            func_ov017_021d1a18((short)arg1, -1, 0, 0);
+            QueueShipPositionPacket_ov017_021d1a18((short)arg1, -1, 0, 0);
             (*(Struct_020236dc_3*)(var26->unk_276c + 8)).unknown_10_ = 0;
             (*(Struct_020236dc_3*)(var26->unk_276c + 8)).unknown_12_ = (unsigned short)arg1;
             short var30 = var0->GetUnknownGameObject()->obj3D_.unknown_4_;
@@ -331,7 +331,7 @@ extern "C" ARM void func_020a6aac(unsigned int* arg0, int arg1, int arg2)
             short var39 = (short)(*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_12_;
             short var40 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_10_;
             unsigned char var41 = (*(Struct_020236dc_3*)(var1->unk_276c + 8)).unknown_14_;
-            func_ov017_021d1a18(var39, var40, var41, 1);
+            QueueShipPositionPacket_ov017_021d1a18(var39, var40, var41, 1);
             unsigned char var42 = data_ov017_021d82fc.unknown_e_;
             if (!(var42 != 1 && var42 != 2)) {
                 func_020da244(&data_ov017_021d82fc);
