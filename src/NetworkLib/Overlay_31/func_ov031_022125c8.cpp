@@ -20,21 +20,21 @@ struct Struct_ov031_022125c8 {
     void* (*unknown_1c58_)(void*, void*, int);
     char unknown_1c5c_[0x1e20 - 0x1c5c];
 };
-extern Struct_ov031_022125c8* data_ov031_0224e5bc;
+extern Struct_ov031_022125c8* gAccountRequestWork_ov031_0224e5bc;
 extern const char data_ov031_02249a88[9];
 
 // USA: func_ov031_022125c8
 extern "C" ARM int func_ov031_022125c8() {
-    if (data_ov031_0224e5bc != NULL) func_020c9be0(data_ov031_0224e5bc);
-    data_ov031_0224e5bc = (Struct_ov031_022125c8*)func_ov031_02211b54((void*)4, (void*)0x1e20);
-    if (data_ov031_0224e5bc == NULL) {
+    if (gAccountRequestWork_ov031_0224e5bc != NULL) func_020c9be0(gAccountRequestWork_ov031_0224e5bc);
+    gAccountRequestWork_ov031_0224e5bc = (Struct_ov031_022125c8*)func_ov031_02211b54((void*)4, (void*)0x1e20);
+    if (gAccountRequestWork_ov031_0224e5bc == NULL) {
         func_ov031_02211b08(9, 0xffffb17c);
         return 0;
     }
-    VectorizedMemset(data_ov031_0224e5bc, 0, 0x1e20);
-    VectorizedInvertedMemcpy(data_ov031_02249a88, data_ov031_0224e5bc->unknown_1c48_, 9);
-    data_ov031_0224e5bc->unknown_1c54_ = func_ov031_02211b54;
-    data_ov031_0224e5bc->unknown_1c58_ = func_ov031_02211b98;
-    func_ov031_022167c8(data_ov031_0224e5bc->unknown_1c14_, data_ov031_0224e5bc);
+    VectorizedMemset(gAccountRequestWork_ov031_0224e5bc, 0, 0x1e20);
+    VectorizedInvertedMemcpy(data_ov031_02249a88, gAccountRequestWork_ov031_0224e5bc->unknown_1c48_, 9);
+    gAccountRequestWork_ov031_0224e5bc->unknown_1c54_ = func_ov031_02211b54;
+    gAccountRequestWork_ov031_0224e5bc->unknown_1c58_ = func_ov031_02211b98;
+    func_ov031_022167c8(gAccountRequestWork_ov031_0224e5bc->unknown_1c14_, gAccountRequestWork_ov031_0224e5bc);
     return 1;
 }

@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-extern unsigned char data_ov031_02290c88;
+extern unsigned char gAOSSCompleteFrameCount_ov031_02290c88;
 extern "C" void func_ov031_0222b564(void);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 
 // USA: func_ov031_0222b610
 extern "C" ARM void func_ov031_0222b610(void) {
-	unsigned char var0 = ++data_ov031_02290c88;
+	unsigned char var0 = ++gAOSSCompleteFrameCount_ov031_02290c88;
 	if (var0 < 0x78) return;
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222b564);
 }

@@ -16,7 +16,7 @@ extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void func_ov031_02233248(void);
 extern "C" void func_ov031_0222b644(void);
 
-extern unsigned char data_ov031_02290cbc;
+extern unsigned char gAccessPointSearchingPage_ov031_02290cbc;
 
 // USA: func_ov031_022323f0
 extern "C" ARM void func_ov031_022323f0(void) {
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_022323f0(void) {
 	HideScreenLayers_ov031_0223cbbc(1, 1);
 	HideScreenLayers_ov031_0223cbbc(0, 0x15);
 
-	if (data_ov031_02290cbc != 1) {
+	if (gAccessPointSearchingPage_ov031_02290cbc != 1) {
 		func_ov031_022357b4();
 		unsigned char var0 = GetEditedConnectionSettings_ov031_02235c70()[0xf4];
 		func_ov031_02236094(var0);

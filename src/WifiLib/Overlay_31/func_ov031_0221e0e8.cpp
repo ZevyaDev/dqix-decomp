@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned short data_ov031_0224f448;
+extern unsigned short gAOSSMessageKey_ov031_0224f448;
 extern unsigned char data_ov031_0224f44a[];
 extern "C" THUMB unsigned char func_ov031_0221e2bc(void*, int);
 extern "C" THUMB void* func_ov031_0221c49c(int);
@@ -25,9 +25,9 @@ extern "C" THUMB int func_ov031_0221e0e8(void* arg0, void* arg1, int arg2, unsig
     if (!var1.unknown_8_) return -1;
     var0 = func_ov031_0221e664();
     Memcpy_ov031_0221e51c(arg4, &var0, 2);
-    Memcpy_ov031_0221e51c(&data_ov031_0224f448, arg4, 2);
+    Memcpy_ov031_0221e51c(&gAOSSMessageKey_ov031_0224f448, arg4, 2);
     Memcpy_ov031_0221e51c(data_ov031_0224f44a, arg5, arg6);
-    func_ov031_0221e1ec(&var1, &data_ov031_0224f448, arg6 + 2, arg2);
+    func_ov031_0221e1ec(&var1, &gAOSSMessageKey_ov031_0224f448, arg6 + 2, arg2);
     func_ov031_0221e250(&var1, static_cast<unsigned char*>(arg1), static_cast<unsigned char*>(arg0), arg2);
     func_ov031_0221c4ac((int)var1.unknown_8_);
     return 0;

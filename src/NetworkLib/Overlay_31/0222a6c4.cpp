@@ -14,7 +14,7 @@ extern "C" void DrawTextInBox_ov031_0223c980(void* textLayer, int x, int y, int 
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" void func_ov031_0222a814(void);
 extern "C" ARM void func_ov031_0222aa88();
-extern unsigned char data_ov031_02290c78[2];
+extern unsigned char gTransferPromptPage_ov031_02290c78[2];
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void func_ov031_0222785c(int arg0);
 extern "C" ARM char* func_ov031_02227880(void);
@@ -25,8 +25,8 @@ extern "C" ARM void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 extern "C" ARM void func_ov031_0222a6c4(void) {
 	char* var0 = func_ov031_02227880();
 	void* var1 = OpenScreenTextLayer_ov031_0223c560(0, 0);
-	data_ov031_02290c78[1] = 0;
-	data_ov031_02290c78[0] = 0;
+	gTransferPromptPage_ov031_02290c78[1] = 0;
+	gTransferPromptPage_ov031_02290c78[0] = 0;
 	func_ov031_0222a794();
 	unsigned char var2[0x16];
 	func_020ca390(0, &var2[0], 0x16);

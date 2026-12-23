@@ -26,7 +26,7 @@ struct Struct_ov031_0224f4e0_2;
 #define DEBUG_PRINTF(...) ((void)0)
 
 extern Struct_ov031_0224f5c0 data_ov031_0224f5c0;
-extern Struct_ov031_0224f4e0_2 data_ov031_0224f4e0;
+extern Struct_ov031_0224f4e0_2 gAOSSWirelessEvents_ov031_0224f4e0;
 extern Struct_ov031_0224f500 data_ov031_0224f500 __attribute__((aligned(32)));
 namespace DuplicatePool {
     extern "C" Struct_ov031_0224f500 data_ov031_0224f500;
@@ -76,7 +76,7 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
     ZeroInitializeAlarm(&var8);
     SetTimeout(&var8, 0x003fec42ULL, func_ov031_0221e7bc, (ProcessorContext**)18);
     while (var0) {
-        DequeueValue_020c7ea0(&data_ov031_0224f4e0, &var7, 1);
+        DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var7, 1);
         switch (var7) {
         case 18:
             if (!var2) var0 = 0;
@@ -128,7 +128,7 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
         }
     }
     CancelAlarm(&var8);
-    while (DequeueValue_020c7ea0(&data_ov031_0224f4e0, &var7, 0) == 1) {}
+    while (DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var7, 0) == 1) {}
 done:
     func_ov031_0221e798(arg1, &data_ov031_0224f500, var1 == 0);
     return var1;

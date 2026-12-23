@@ -126,7 +126,7 @@ struct Struct_ov031_02215ce0_5 {
     Struct_0200f3a4_17 unknown_1c96_;
 };
 
-extern Struct_ov031_02215ce0_5* data_ov031_0224e5d8;
+extern Struct_ov031_02215ce0_5* gAccessPointSettingsScanWork_ov031_0224e5d8;
 void InitRC4State_ov031_022118a8(Struct_0200f3a4_17*, const void*, unsigned long);
 void ApplyRC4Keystream_ov031_02211938(Struct_0200f3a4_17*, const void*, unsigned long, void*);
 void func_020d1be4(const unsigned short*, unsigned short*, const unsigned char*, unsigned int);
@@ -144,7 +144,7 @@ extern "C"
 ARM void func_ov031_02215ce0(void* arg0) {
     Struct_ov031_02215ce0_2* var0 = (Struct_ov031_02215ce0_2*)arg0;
     static const unsigned long magic = 0x57445321;
-    InvalidateDataCacheRange(data_ov031_0224e5d8->unknown_f00_, 0x400);
+    InvalidateDataCacheRange(gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_f00_, 0x400);
     if (var0->unknown_2_ == 0 && var0->unknown_8_ == 5) {
         unsigned long var1 = 0;
         if (var1 < var0->unknown_e_) {
@@ -153,16 +153,16 @@ ARM void func_ov031_02215ce0(void* arg0) {
                     unsigned long var2;
                     int var3 = 0;
                     var2 = 0;
-                    if (var2 < data_ov031_0224e5d8->unknown_1a88_) {
+                    if (var2 < gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a88_) {
                         unsigned short var4 = var0->unknown_10_[var1]->unknown_40_.unknown_8_;
                         do {
-                            unsigned short var5 = data_ov031_0224e5d8->unknown_1a68_[var2];
+                            unsigned short var5 = gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a68_[var2];
                             if (var5 == var4) {
                                 var3 = 1;
                                 break;
                             }
                             ++var2;
-                        } while (var2 < data_ov031_0224e5d8->unknown_1a88_);
+                        } while (var2 < gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a88_);
                     }
                     if (var3 != 1) {
                         unsigned char var6[8];
@@ -171,26 +171,26 @@ ARM void func_ov031_02215ce0(void* arg0) {
                         Struct_ov031_02215ce0_5* var9;
                         unsigned short var10;
                         VectorizedInvertedMemcpy(var0->unknown_10_[var1]->unknown_40_.unknown_10_,
-                            &data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_], 0x70);
+                            &gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_], 0x70);
                         VectorizedInvertedMemcpy(&magic, var6, 4);
                         VectorizedInvertedMemcpy(var0->unknown_10_[var1]->unknown_4_ + 2, var6 + 4, 4);
-                        InitRC4State_ov031_022118a8(&data_ov031_0224e5d8->unknown_1c96_, var6, 8);
-                        ApplyRC4Keystream_ov031_02211938(&data_ov031_0224e5d8->unknown_1c96_,
-                            &data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_], 0x70,
-                            &data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_]);
-                        var7 = (unsigned char*)&data_ov031_0224e5d8->unknown_1348_[data_ov031_0224e5d8->unknown_1a8c_];
-                        func_020d1be4(data_ov031_0224e5d8->unknown_1a96_.unknown_0_, &data_ov031_0224e5d8->unknown_1a94_, var7, 0x6e);
-                        var8 = func_020d1cc8(data_ov031_0224e5d8->unknown_1a96_.unknown_0_, var7, 0x6e);
-                        var9 = data_ov031_0224e5d8;
+                        InitRC4State_ov031_022118a8(&gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1c96_, var6, 8);
+                        ApplyRC4Keystream_ov031_02211938(&gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1c96_,
+                            &gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_], 0x70,
+                            &gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_]);
+                        var7 = (unsigned char*)&gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_];
+                        func_020d1be4(gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a96_.unknown_0_, &gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a94_, var7, 0x6e);
+                        var8 = func_020d1cc8(gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a96_.unknown_0_, var7, 0x6e);
+                        var9 = gAccessPointSettingsScanWork_ov031_0224e5d8;
                         var10 = var9->unknown_1348_[var9->unknown_1a8c_].unknown_6e_;
                         if (var8 != var10 && var10 != 0) {
                             VectorizedMemset(&var9->unknown_1348_[var9->unknown_1a8c_], 0, 0x70);
                         } else {
                             var9->unknown_1a48_[var9->unknown_1a8c_] = func_ov031_02215ccc((unsigned char)var0->unknown_10_[var1]->unknown_2_);
-                            data_ov031_0224e5d8->unknown_1a68_[data_ov031_0224e5d8->unknown_1a8c_] = var0->unknown_10_[var1]->unknown_40_.unknown_8_;
-                            data_ov031_0224e5d8->unknown_1a8c_ = (data_ov031_0224e5d8->unknown_1a8c_ + 1) % 16;
-                            ++data_ov031_0224e5d8->unknown_1a88_;
-                            var9 = data_ov031_0224e5d8;
+                            gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a68_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_] = var0->unknown_10_[var1]->unknown_40_.unknown_8_;
+                            gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_ = (gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_ + 1) % 16;
+                            ++gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a88_;
+                            var9 = gAccessPointSettingsScanWork_ov031_0224e5d8;
                             if (var9->unknown_1a88_ > 16)
                                 var9->unknown_1a88_ = 16;
                         }
@@ -200,7 +200,7 @@ ARM void func_ov031_02215ce0(void* arg0) {
             } while (var1 < var0->unknown_e_);
         }
     }
-    data_ov031_0224e5d8->unknown_1a90_ = 2;
-    if (data_ov031_0224e5d8->unknown_1344_)
-        data_ov031_0224e5d8->unknown_1344_(var0);
+    gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a90_ = 2;
+    if (gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1344_)
+        gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1344_(var0);
 }

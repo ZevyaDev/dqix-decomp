@@ -7,21 +7,21 @@ extern "C" void func_ov031_0222785c(int);
 extern "C" void *func_ov031_022277e4(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" ARM void func_ov031_022298a8(void);
-extern unsigned char data_ov031_02290c68;
+extern unsigned char gConfigurationTransferResult_ov031_02290c68;
 
 // USA: func_ov031_02229964
 extern "C" ARM void func_ov031_02229964(int arg0) {
 	if (arg0 == 2) {
 		func_ov031_022364c0();
-		data_ov031_02290c68 = 1;
+		gConfigurationTransferResult_ov031_02290c68 = 1;
 		StopWifiSetupSoundEffect_ov031_022368e0();
 		PlayWifiSetupSoundEffect_ov031_02236878(0x10);
 	} else if (arg0 == 3) {
-		data_ov031_02290c68 = 2;
+		gConfigurationTransferResult_ov031_02290c68 = 2;
 		StopWifiSetupSoundEffect_ov031_022368e0();
 		PlayWifiSetupSoundEffect_ov031_02236878(0x12);
 	} else {
-		data_ov031_02290c68 = 0;
+		gConfigurationTransferResult_ov031_02290c68 = 0;
 		StopWifiSetupSoundEffect_ov031_022368e0();
 		PlayWifiSetupSoundEffect_ov031_02236878(0x12);
 	}

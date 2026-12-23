@@ -2,7 +2,7 @@
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 extern "C" int CreateSprite_ov031_0223be70(int isSubScreen, int spriteId, int isFromFront);
-extern unsigned char data_ov031_02248940[];
+extern unsigned char gButtonBarButtonCounts_ov031_02248940[];
 extern unsigned char data_ov031_02248924[];
 extern void* gButtonBar_ov031_02250ba8;
 extern "C" void func_ov031_02222eb0(void*);
@@ -14,7 +14,7 @@ extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* s
 
 // USA: func_ov031_02222ce4
 extern "C" ARM void func_ov031_02222ce4(int arg0) {
-	int var0 = data_ov031_02248940[arg0];
+	int var0 = gButtonBarButtonCounts_ov031_02248940[arg0];
 
 	void* var1 = AllocateZeroedMemory_ov031_0223cf4c(0x1c, 4);
 	gButtonBar_ov031_02250ba8 = var1;

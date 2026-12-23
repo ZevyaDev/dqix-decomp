@@ -35,7 +35,7 @@ struct Struct_ov031_022386d4_3 {
 	void* unknown_1b140_;
 };
 
-extern struct Struct_ov031_022386d4_3* data_ov031_02290d14;
+extern struct Struct_ov031_022386d4_3* gDownloadPlayState_ov031_02290d14;
 
 extern "C" void GetUserSettings_020c99c8(void* buffer);
 extern "C" void* VectorizedInvertedMemcpy(void* src, void* dst, int n);
@@ -56,9 +56,9 @@ extern "C" ARM void func_ov031_022386d4(void* arg0, unsigned short arg1) {
 	VectorizedInvertedMemcpy(var0.unknown_4_, var1.unknown_2_, var0.unknown_1a_ * 2);
 	var1.unknown_0_4_ = 0;
 	struct Struct_ov031_022386d4_2 var2 = {0};
-	data_ov031_02290d14->unknown_0_ = var2;
-	data_ov031_02290d14->unknown_1b140_ = data_ov031_02290d14->unknown_10040_;
-	if (func_ov027_021dc680(data_ov031_02290d14->unknown_1b140_, &var1, arg0, arg1, 2) != 0) {
+	gDownloadPlayState_ov031_02290d14->unknown_0_ = var2;
+	gDownloadPlayState_ov031_02290d14->unknown_1b140_ = gDownloadPlayState_ov031_02290d14->unknown_10040_;
+	if (func_ov027_021dc680(gDownloadPlayState_ov031_02290d14->unknown_1b140_, &var1, arg0, arg1, 2) != 0) {
 		func_020c9be0();
 	}
 	func_ov027_021dc8d4(0x100, 1);

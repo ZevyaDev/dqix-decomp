@@ -17,12 +17,12 @@ struct Struct_ov031_02290cd0_3 {
     unsigned char unknown_1_[3];
     int unknown_4_;
 };
-extern Struct_ov031_02290cd0_3 data_ov031_02290cd0;
+extern Struct_ov031_02290cd0_3 gConnectionTestPage_ov031_02290cd0;
 
 // USA: func_ov031_02233ce0
 extern "C" ARM void func_ov031_02233ce0(void) {
     char* var0 = (char*)func_ov031_02236474();
-    if (data_ov031_02290cd0.unknown_4_ != 0) {
+    if (gConnectionTestPage_ov031_02290cd0.unknown_4_ != 0) {
         if (func_ov031_022130ac() == 0) {
             return;
         }
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_02233ce0(void) {
     RemoveWaitIndicator_ov031_02222bdc();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     HideScreenLayers_ov031_0223cbbc(0, 0x15);
-    if (data_ov031_02290cd0.unknown_0_ == 0) {
+    if (gConnectionTestPage_ov031_02290cd0.unknown_0_ == 0) {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222e3e8);
     } else {

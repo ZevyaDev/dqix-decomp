@@ -3,8 +3,8 @@
 
 struct Struct_ov031_0224c9e8_2 { unsigned long long unknown_0_; unsigned long long unknown_8_; unsigned long long unknown_10_; };
 extern Struct_ov031_0224c9e8_2 data_ov031_0224c9e8;
-extern unsigned char data_ov031_0224e3b0;
-extern unsigned char data_ov031_0224e528[20];
+extern unsigned char gIsRandomPoolSeeded_ov031_0224e3b0;
+extern unsigned char gRandomPool_ov031_0224e528[20];
 extern "C" void func_ov031_02209e28(void*, int);
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, void*, int);
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov031_02209cf8(unsigned char* arg0, int arg1) {
     unsigned int var0;
     unsigned char var1[20];
     unsigned int var2[23];
-    if (data_ov031_0224e3b0 == 0) {
+    if (gIsRandomPoolSeeded_ov031_0224e3b0 == 0) {
         data_ov031_0224c9e8.unknown_0_ = data_ov031_0224c9e8.unknown_8_ * data_ov031_0224c9e8.unknown_0_ + data_ov031_0224c9e8.unknown_10_;
         var0 = data_ov031_0224c9e8.unknown_0_ >> 32;
         func_ov031_02209e28(&var0, 4);
@@ -27,9 +27,9 @@ extern "C" ARM void func_ov031_02209cf8(unsigned char* arg0, int arg1) {
             if (var4 == 20) {
                 InitSHA1Hash_ov031_0220b8a0(var2);
                 int var5 = DisableIRQInterrupts();
-                UpdateSHA1Hash_ov031_0220b8f4(var2, data_ov031_0224e528, 20);
+                UpdateSHA1Hash_ov031_0220b8f4(var2, gRandomPool_ov031_0224e528, 20);
                 func_ov031_0220ba14(var2, var1);
-                unsigned char* var6 = data_ov031_0224e528 + sizeof(data_ov031_0224e528) - 1;
+                unsigned char* var6 = gRandomPool_ov031_0224e528 + sizeof(gRandomPool_ov031_0224e528) - 1;
                 unsigned char* var7;
                 int var8;
                 unsigned int var9;

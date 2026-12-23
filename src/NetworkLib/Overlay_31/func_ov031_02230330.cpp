@@ -20,7 +20,7 @@ extern const unsigned char data_ov031_02248f5c[4] = {2, 3, 7, 8};
 extern const Struct_ov031_02248f60 data_ov031_02248f60 = {{204, 52}, {28, 24}};
 extern const Struct_ov031_02248f60 data_ov031_02248f68 = {{143, 52}, {44, 24}};
 extern const Struct_ov031_02248f60 data_ov031_02248f70 = {{192, 52}, {44, 24}};
-extern unsigned char data_ov031_0224903c[];
+extern unsigned char gConnectionSettingsRowItems_ov031_0224903c[];
 extern Struct_ov031_02248f60 data_ov031_02248fea[3];
 
 // USA: func_ov031_02230330
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov031_02230330(void) {
 		var0 = data_ov031_02248f60;
 		do {
 			if (var1 != 2 && var1 != 6) {
-				if (func_ov031_0223d634(&var0)) return data_ov031_0224903c[var1];
+				if (func_ov031_0223d634(&var0)) return gConnectionSettingsRowItems_ov031_0224903c[var1];
 			}
 			var0.unknown_0_.unknown_2_ += 0x1d;
 			var2++;

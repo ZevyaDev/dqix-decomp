@@ -9,7 +9,7 @@ extern "C" {
     int func_ov031_0220f330(void* arg0);
 }
 
-extern int data_ov031_0224e54c;
+extern int gWirelessSendMutex_ov031_0224e54c;
 
 // USA: func_ov031_0220efd0
 extern "C" ARM void func_ov031_0220efd0(void) {
@@ -17,9 +17,9 @@ extern "C" ARM void func_ov031_0220efd0(void) {
     if (var0 == 0) return;
     if (*(int*)((char*)var0 + 0x2260) != 9) return;
     if (*(unsigned char*)((char*)var0 + 0x226b) == 1) return;
-    if (func_ov031_0220f2e0(&data_ov031_0224e54c) == 0) return;
+    if (func_ov031_0220f2e0(&gWirelessSendMutex_ov031_0224e54c) == 0) return;
     int var1 = func_020d5bfc((int)func_ov031_0220f2cc,
         (void*)((char*)var0 + 0x2144), (void*)((char*)var0 + 0xf00), 0);
     if (var1 == 2) return;
-    func_ov031_0220f330(&data_ov031_0224e54c);
+    func_ov031_0220f330(&gWirelessSendMutex_ov031_0224e54c);
 }

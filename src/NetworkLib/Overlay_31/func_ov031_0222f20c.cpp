@@ -15,7 +15,7 @@ extern "C" void func_ov031_0222f68c(void);
 extern "C" void func_ov031_0223521c(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 
-extern unsigned char data_ov031_02249054;
+extern unsigned char gConnectionSettingsItemRows_ov031_02249054;
 
 struct Struct_ov031_02290ca0_4 {
 	unsigned char unknown_0_;
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov031_0222f20c(int arg0) {
 			PlayWifiSetupSoundEffect_ov031_02236878(7);
 		} else {
 			PlayWifiSetupSoundEffect_ov031_02236878(6);
-			unsigned char var0 = (&data_ov031_02249054)[arg0];
+			unsigned char var0 = (&gConnectionSettingsItemRows_ov031_02249054)[arg0];
 			int var1 = func_ov031_022305a4(var0);
 			func_ov031_0222fe30(0, 1, var1);
 			func_ov031_02230120();

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned char data_ov031_02248eb4[2];
+extern unsigned char gTextEntryMessageIds_ov031_02248eb4[2];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 
 extern void* gTextEntryPage_ov031_02290c94;
@@ -24,8 +24,8 @@ struct Struct_ov031_0222cbe0 { unsigned char unknown_0_[4]; unsigned short unkno
 // USA: func_ov031_0222cbe0
 extern "C" ARM void func_ov031_0222cbe0(void) {
 	unsigned char var0[2];
-	var0[0] = data_ov031_02248eb4[0];
-	var0[1] = data_ov031_02248eb4[1];
+	var0[0] = gTextEntryMessageIds_ov031_02248eb4[0];
+	var0[1] = gTextEntryMessageIds_ov031_02248eb4[1];
 	gTextEntryPage_ov031_02290c94 = AllocateZeroedMemory_ov031_0223cf4c(0x2c, 4);
 
 	int var1, var2;

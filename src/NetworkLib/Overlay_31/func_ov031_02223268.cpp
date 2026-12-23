@@ -12,7 +12,7 @@ struct Struct_ov031_02223268 {
 	unsigned char unknown_17_;
 };
 extern Struct_ov031_02223268* gButtonBar_ov031_02250ba8;
-extern unsigned char data_ov031_02248940[];
+extern unsigned char gButtonBarButtonCounts_ov031_02248940[];
 extern unsigned char data_ov031_02248924[][2];
 
 extern "C" OAMEntry_ov031_02223268_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAllocation_ov031_022269d8* sprite, int entryIndex);
@@ -25,7 +25,7 @@ extern "C" ARM void QueueTaskRemoval_ov031_0223e2c0(int listIndex, int task);
 extern "C" ARM void func_ov031_02223268(int arg0) {
 	gButtonBar_ov031_02250ba8->unknown_14_++;
 	if (gButtonBar_ov031_02250ba8->unknown_14_ < 16) return;
-	int var0 = data_ov031_02248940[gButtonBar_ov031_02250ba8->unknown_17_];
+	int var0 = gButtonBarButtonCounts_ov031_02248940[gButtonBar_ov031_02250ba8->unknown_17_];
 	int var1 = 0;
 	if (var0 > 0) {
 		do {

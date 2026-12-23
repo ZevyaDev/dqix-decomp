@@ -23,7 +23,7 @@ struct Struct_ov031_02244660 {
 };
 struct Struct_02245528;
 struct GlobalFlags_02038598_4;
-extern Struct_ov031_02291e68 data_ov031_02291e68;
+extern Struct_ov031_02291e68 gWifiAccountRecord_ov031_02291e68;
 extern unsigned char data_ov031_02291e04[];
 #if defined(jpn)
 static const int kSessionSaveOffset = 0x6120;
@@ -79,13 +79,13 @@ extern "C" ARM void func_ov031_02244660(Struct_02245528* arg0) {
     }
     switch ((*(unsigned char*)(var1 + 0x35))) {
     case 0:
-        memcpy(&data_ov031_02291e68, &((Struct_ov031_02244660*)((unsigned char*)var0 + kSessionSaveOffset))->unknown_4_, sizeof(Struct_ov031_02291e68));
-        if (!func_ov031_0221156c(&data_ov031_02291e68)) {
-            func_ov031_022114fc((Struct_ov031_022114fc*)&data_ov031_02291e68, 0x5944514a);
-        } else if (!func_ov031_02211608(&data_ov031_02291e68)) {
-            func_ov031_022114fc((Struct_ov031_022114fc*)&data_ov031_02291e68, 0x5944514a);
+        memcpy(&gWifiAccountRecord_ov031_02291e68, &((Struct_ov031_02244660*)((unsigned char*)var0 + kSessionSaveOffset))->unknown_4_, sizeof(Struct_ov031_02291e68));
+        if (!func_ov031_0221156c(&gWifiAccountRecord_ov031_02291e68)) {
+            func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
+        } else if (!func_ov031_02211608(&gWifiAccountRecord_ov031_02291e68)) {
+            func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
         }
-        int var4 = func_ov031_022115d0(&data_ov031_02291e68);
+        int var4 = func_ov031_022115d0(&gWifiAccountRecord_ov031_02291e68);
         (*(int*)(data_ov031_02291e04 + kIdentityValueOffset)) = var4;
         func_ov031_02211020(0x3f6, var4);
         func_ov031_022110f0(func_ov031_0224342c);
@@ -144,7 +144,7 @@ extern "C" ARM void func_ov031_02244660(Struct_02245528* arg0) {
         if (func_ov031_02212184()) {
             Struct_ov031_02244660* var10 = ((Struct_ov031_02244660*)((unsigned char*)GameState::GetInstance() + kSessionSaveOffset));
             (*(unsigned char*)(var1 + 0x44)) |= 2;
-            if (func_ov031_02211644(&data_ov031_02291e68)) {
+            if (func_ov031_02211644(&gWifiAccountRecord_ov031_02291e68)) {
                 unsigned int var11 = GenerateLockOwnerID();
                 int var12;
                 if (var11 == (unsigned int)-3) {
@@ -156,11 +156,11 @@ extern "C" ARM void func_ov031_02244660(Struct_02245528* arg0) {
                     UnlockSaveMemoryAccess_020d0050((*(unsigned short*)(data_ov031_02291e04 + 0xa)));
                 }
                 if (var12) {
-                    func_ov031_02211658((Struct_ov031_02211658*)&data_ov031_02291e68);
-                    memcpy(&var10->unknown_4_, &data_ov031_02291e68, sizeof(Struct_ov031_02291e68));
+                    func_ov031_02211658((Struct_ov031_02211658*)&gWifiAccountRecord_ov031_02291e68);
+                    memcpy(&var10->unknown_4_, &gWifiAccountRecord_ov031_02291e68, sizeof(Struct_ov031_02291e68));
                 }
             }
-            Struct_ov031_02291e68 var13 = data_ov031_02291e68;
+            Struct_ov031_02291e68 var13 = gWifiAccountRecord_ov031_02291e68;
             var10->unknown_48_ = func_ov031_022457e0((int)arg0, var13);
             (*(unsigned char*)(var1 + 0x3d0)) = 0;
             func_ov031_02245528(arg0, 0);

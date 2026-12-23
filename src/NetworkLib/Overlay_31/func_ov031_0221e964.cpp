@@ -10,8 +10,8 @@ struct Struct_ov031_0224f4c0_3 {
     void (*unknown_c_)(void*);
 };
 struct Struct_ov031_0224f4e0;
-extern Struct_ov031_0224f4c0_3 data_ov031_0224f4c0;
-extern Struct_ov031_0224f4e0 data_ov031_0224f4e0;
+extern Struct_ov031_0224f4c0_3 gAOSSAllocatorProcs_ov031_0224f4c0;
+extern Struct_ov031_0224f4e0 gAOSSWirelessEvents_ov031_0224f4e0;
 extern "C" int func_ov031_0221f02c(int, int, int, unsigned int);
 extern "C" ARM int DequeueValue_020c7ea0(Struct_ov031_0224f4e0*, int*, int);
 extern "C" int func_ov031_0221efe8(Struct_ov031_0221e964_3*, int);
@@ -26,8 +26,8 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
     int var2 = 0;
     int var3 = 0;
     int var4 = 0;
-    if (!data_ov031_0224f4c0.unknown_0_ || !data_ov031_0224f4c0.unknown_c_) return -1;
-    Struct_ov031_0221e964_3* var5 = (Struct_ov031_0221e964_3*)data_ov031_0224f4c0.unknown_0_(0x3000);
+    if (!gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_ || !gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_) return -1;
+    Struct_ov031_0221e964_3* var5 = (Struct_ov031_0221e964_3*)gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_(0x3000);
     if (!var5) return -1;
     void* var6 = var5;
     if (!func_ov031_0221f02c(0, 0, 0, 0x30bffe)) goto release;
@@ -37,7 +37,7 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
         ZeroInitializeAlarm(&var7);
         SetTimeout(&var7, 0x003fec42ULL, func_ov031_0221e7bc, (ProcessorContext**)19);
         do {
-            DequeueValue_020c7ea0(&data_ov031_0224f4e0, &var8, 1);
+            DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var8, 1);
             switch (var8) {
             case 19:
                 if (!var2) {
@@ -74,10 +74,10 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
         {
             void* var9;
             if (var3) {
-                var9 = data_ov031_0224f4c0.unknown_0_((var3 - 1) * 0x54 + 0x58);
+                var9 = gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_((var3 - 1) * 0x54 + 0x58);
                 if (!var9) goto cancel;
             } else {
-                var9 = data_ov031_0224f4c0.unknown_0_(0x58);
+                var9 = gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_(0x58);
                 if (!var9) goto cancel;
             }
             Struct_ov031_0221e964_2* var10 = (Struct_ov031_0221e964_2*)var9;
@@ -96,9 +96,9 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
         }
 cancel:
         CancelAlarm(&var7);
-        while (DequeueValue_020c7ea0(&data_ov031_0224f4e0, &var8, 0) == 1) {}
+        while (DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var8, 0) == 1) {}
     }
 release:
-    data_ov031_0224f4c0.unknown_c_(var6);
+    gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_(var6);
     return var0;
 }

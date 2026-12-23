@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 struct Struct_ov031_0224e5dc_7 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern Struct_ov031_0224e5dc_7 data_ov031_0224e5dc;
+extern Struct_ov031_0224e5dc_7 gAccessPointSettingsScan_ov031_0224e5dc;
 
 // USA: func_ov031_0221676c
 extern "C" ARM void func_ov031_0221676c(void) {
-	data_ov031_0224e5dc.unknown_8_ = 7;
+	gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 7;
 }

@@ -6,8 +6,8 @@ extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* c
 
 struct Struct_ov031_0224926a { unsigned short unknown_0_; unsigned short unknown_2_; };
 extern Struct_ov031_0224926a gStepIndicatorPositions_ov031_0224926a[];
-extern unsigned char data_ov031_0224924c[][5];
-extern unsigned char data_ov031_0224925b[][5];
+extern unsigned char gStepIndicatorSpriteIds_ov031_0224924c[][5];
+extern unsigned char gStepIndicatorPaletteNumbers_ov031_0224925b[][5];
 
 struct Struct_ov031_0223690c { void* unknown_0_[5]; void* unknown_14_; int unknown_18_; };
 struct Struct_ov031_02290d04 { char unknown_0_[4]; Struct_ov031_0223690c* unknown_4_; };
@@ -24,8 +24,8 @@ extern "C" void func_ov031_02236a08(void* arg0);
 // USA: func_ov031_0223690c
 extern "C" ARM void func_ov031_0223690c(int arg0) {
 	gSubBG1ScreenData_ov031_02290d04.unknown_4_ = (Struct_ov031_0223690c*)AllocateZeroedMemory_ov031_0223cf4c(0x1c, 4);
-	unsigned char* var0 = data_ov031_0224924c[arg0];
-	unsigned char* var1 = data_ov031_0224925b[arg0];
+	unsigned char* var0 = gStepIndicatorSpriteIds_ov031_0224924c[arg0];
+	unsigned char* var1 = gStepIndicatorPaletteNumbers_ov031_0224925b[arg0];
 	int var2 = 0;
 	do {
 		gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2] = CreateSprite_ov031_0223be70(1, *var0++, 1);

@@ -7,11 +7,11 @@ struct Struct_ov031_0224e540_2 {
     Type_ov031_0220ef9c unknown_28_;
 };
 
-extern struct Struct_ov031_0224e540_2 data_ov031_0224e540;
+extern struct Struct_ov031_0224e540_2 gIsWirelessSendInitialized_ov031_0224e540;
 
 // USA: func_ov031_0220ef9c
 extern "C" ARM void func_ov031_0220ef9c(char *arg0) {
-    Type_ov031_0220ef9c var0 = data_ov031_0224e540.unknown_28_;
+    Type_ov031_0220ef9c var0 = gIsWirelessSendInitialized_ov031_0224e540.unknown_28_;
     if (var0 == 0) {
         return;
     }

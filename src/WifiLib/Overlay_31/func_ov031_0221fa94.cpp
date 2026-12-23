@@ -13,7 +13,7 @@ struct Struct_ov031_0224f670_12 {
     int unknown_70_;
 };
 
-extern Struct_ov031_0224f670_12 data_ov031_0224f670;
+extern Struct_ov031_0224f670_12 gSimpleStartState_ov031_0224f670;
 
 extern "C" void func_ov031_0221f9f8();
 extern "C" int func_ov031_0221f8d8(void (*arg0)(int, int), unsigned char* arg1, unsigned int arg2);
@@ -29,17 +29,17 @@ static inline unsigned long long inline_ov031_0221fa94(unsigned long long arg0) 
 extern "C" THUMB int func_ov031_0221fa94(int arg0) {
     int var0 = 1;
     int var1;
-    data_ov031_0224f670.unknown_70_ = arg0;
+    gSimpleStartState_ov031_0224f670.unknown_70_ = arg0;
     func_ov031_0221f9f8();
     unsigned int var2 = arg0 * 0xd0;
-    void* var3 = data_ov031_0224f670.unknown_4_(var2 + 0x24d0 + arg0 * 0xc0);
-    data_ov031_0224f670.unknown_54_ = var3;
+    void* var3 = gSimpleStartState_ov031_0224f670.unknown_4_(var2 + 0x24d0 + arg0 * 0xc0);
+    gSimpleStartState_ov031_0224f670.unknown_54_ = var3;
     if (var3 == NULL) {
         return -1;
     }
     unsigned char* var4 = (unsigned char*)inline_ov031_0221fa94((unsigned int)var3);
-    data_ov031_0224f670.unknown_40_ = var4;
-    data_ov031_0224f670.unknown_5c_ = (unsigned char*)inline_ov031_0221fa94((unsigned int)var4 + (var2 + 0x2490));
+    gSimpleStartState_ov031_0224f670.unknown_40_ = var4;
+    gSimpleStartState_ov031_0224f670.unknown_5c_ = (unsigned char*)inline_ov031_0221fa94((unsigned int)var4 + (var2 + 0x2490));
     if (func_ov031_0221f8d8(func_ov031_0221fa58, var4, var2 + 0x2490) == 0) {
         return -2;
     }

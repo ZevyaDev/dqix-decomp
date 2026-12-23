@@ -10,12 +10,12 @@ extern "C" void func_ov031_022324bc(void);
 extern "C" void func_ov031_02232380(void);
 
 struct Struct_ov031_02290cbc_2 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned short unknown_2_; };
-extern Struct_ov031_02290cbc_2 data_ov031_02290cbc;
+extern Struct_ov031_02290cbc_2 gAccessPointSearchingPage_ov031_02290cbc;
 
 // USA: func_ov031_02232204
 extern "C" ARM void func_ov031_02232204(void) {
-	data_ov031_02290cbc.unknown_2_++;
-	if (data_ov031_02290cbc.unknown_2_ < 300) {
+	gAccessPointSearchingPage_ov031_02290cbc.unknown_2_++;
+	if (gAccessPointSearchingPage_ov031_02290cbc.unknown_2_ < 300) {
 		return;
 	}
 
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_02232204(void) {
 	void* var0;
 	int var1 = func_ov031_02235984(&var0);
 	if (var1 == 0) {
-		data_ov031_02290cbc.unknown_0_ = 2;
+		gAccessPointSearchingPage_ov031_02290cbc.unknown_0_ = 2;
 		OpenDialog_ov031_02237b2c(0xf, 1, 1, -1, 0);
 		PlayWifiSetupSoundEffect_ov031_02236878(0x12);
 		DisableButtonBarInput_ov031_02222e98();
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_02232204(void) {
 	}
 
 	if (var2 == var1) {
-		data_ov031_02290cbc.unknown_0_ = 3;
+		gAccessPointSearchingPage_ov031_02290cbc.unknown_0_ = 3;
 		OpenDialog_ov031_02237b2c(0xe, 1, 1, -1, 0);
 		PlayWifiSetupSoundEffect_ov031_02236878(0x12);
 		DisableButtonBarInput_ov031_02222e98();
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_02232204(void) {
 		return;
 	}
 
-	data_ov031_02290cbc.unknown_0_ = 1;
+	gAccessPointSearchingPage_ov031_02290cbc.unknown_0_ = 1;
 	PlayWifiSetupSoundEffect_ov031_02236878(0xf);
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02232380);
 }

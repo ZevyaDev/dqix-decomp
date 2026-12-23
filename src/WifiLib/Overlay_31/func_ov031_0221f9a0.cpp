@@ -6,15 +6,15 @@ struct Struct_ov031_0224f670_9 {
     void* (*unknown_4_)(int);
 };
 
-extern Mutex data_ov031_0224f704;
-extern Struct_ov031_0224f670_9 data_ov031_0224f670;
+extern Mutex gSimpleStartAllocatorMutex_ov031_0224f704;
+extern Struct_ov031_0224f670_9 gSimpleStartState_ov031_0224f670;
 
 // USA: func_ov031_0221f9a0
 extern "C" THUMB void* func_ov031_0221f9a0(void* arg0, int arg1) {
     if (arg1 > 0) {
-        LockMutex(&data_ov031_0224f704);
-        void* var0 = data_ov031_0224f670.unknown_4_(arg1);
-        UnlockMutex(&data_ov031_0224f704);
+        LockMutex(&gSimpleStartAllocatorMutex_ov031_0224f704);
+        void* var0 = gSimpleStartState_ov031_0224f670.unknown_4_(arg1);
+        UnlockMutex(&gSimpleStartAllocatorMutex_ov031_0224f704);
         return var0;
     }
     return NULL;

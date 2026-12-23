@@ -6,7 +6,7 @@ struct Struct_ov031_02248eb4 {
 	int unknown_c_;
 };
 
-extern struct Struct_ov031_02248eb4 data_ov031_02248eb4;
+extern struct Struct_ov031_02248eb4 gTextEntryMessageIds_ov031_02248eb4;
 extern void* gTextEntryPage_ov031_02290c94;
 
 extern "C" int func_ov031_02223fdc(void);
@@ -20,8 +20,8 @@ extern "C" void func_ov031_0222d418(void);
 // USA: func_ov031_0222d0e0
 extern "C" ARM void func_ov031_0222d0e0(void) {
 	int var0[2];
-	var0[0] = data_ov031_02248eb4.unknown_8_;
-	var0[1] = data_ov031_02248eb4.unknown_c_;
+	var0[0] = gTextEntryMessageIds_ov031_02248eb4.unknown_8_;
+	var0[1] = gTextEntryMessageIds_ov031_02248eb4.unknown_c_;
 
 	if (func_ov031_02223fdc() != 0) return;
 

@@ -8,7 +8,7 @@ struct Struct_ov031_0224e3b8_4 {
 	char unknown_5b_[0x5c - 0x5b];
 };
 
-extern Struct_ov031_0224e3b8_4 data_ov031_0224e3b8[4];
+extern Struct_ov031_0224e3b8_4 gSSLSessionCache_ov031_0224e3b8[4];
 
 
 // USA: func_ov031_02207c30
@@ -17,7 +17,7 @@ extern "C" ARM void func_ov031_02207c30(void* arg0) {
 	int var1;
 	Struct_ov031_0224e3b8_4* var2;
 	var1 = DisableIRQInterrupts();
-	var2 = data_ov031_0224e3b8;
+	var2 = gSSLSessionCache_ov031_0224e3b8;
 	var0 = 0;
 	do {
 		if (var2->unknown_5a_ != 0) {

@@ -17,7 +17,7 @@ struct Struct_ov031_02211138 {
 	int unknown_44_;
 };
 
-extern Struct_ov031_02211138* data_ov031_0224e590;
+extern Struct_ov031_02211138* gDataTransferSession_ov031_0224e590;
 
 // USA: func_ov031_02211138
 extern "C" ARM void func_ov031_02211138(void) {
@@ -26,14 +26,14 @@ extern "C" ARM void func_ov031_02211138(void) {
 	func_ov031_02209e28(var0, 0x20);
 	if (func_ov031_02211848()) return;
 
-	Struct_ov031_02211138* var1 = data_ov031_0224e590;
+	Struct_ov031_02211138* var1 = gDataTransferSession_ov031_0224e590;
 	if (var1 == NULL) return;
 	if (var1->unknown_0_ != 2) return;
 	if (var1->unknown_10_ == 0 || var1->unknown_30_ == 0) return;
 
 	var1->unknown_10_ = 0;
-	data_ov031_0224e590->unknown_30_ = 0;
-	var1 = data_ov031_0224e590;
+	gDataTransferSession_ov031_0224e590->unknown_30_ = 0;
+	var1 = gDataTransferSession_ov031_0224e590;
 	void (*var2)(void*, void*, int) = var1->unknown_40_;
 	if (var2 == NULL) return;
 	var2((void*)var1->unknown_34_, (void*)var1->unknown_38_, var1->unknown_44_);

@@ -6,11 +6,11 @@ struct Struct_ov031_02211484 {
 	int unknown_10_;
 };
 
-extern Struct_ov031_02211484* data_ov031_0224e590;
+extern Struct_ov031_02211484* gDataTransferSession_ov031_0224e590;
 
 // USA: func_ov031_02211484
 extern "C" ARM int func_ov031_02211484(int arg0, unsigned int arg1) {
-	Struct_ov031_02211484* var0 = data_ov031_0224e590;
+	Struct_ov031_02211484* var0 = gDataTransferSession_ov031_0224e590;
 	if (var0 == NULL) return 0;
 	if (var0->unknown_0_ != 2) return 0;
 	if (var0->unknown_10_ != 0) return 0;

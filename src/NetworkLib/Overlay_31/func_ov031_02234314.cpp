@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned char data_ov031_02290cdc;
+extern unsigned char gUSBConnectorCompleteFrameCount_ov031_02290cdc;
 extern "C" void func_ov031_02234354(void);
 extern "C" void ShowPageTitle_ov031_02223998(int);
 extern "C" void ShowMainScreenMessage_ov031_022235a0(int);
@@ -10,7 +10,7 @@ extern "C" void func_ov031_022343d4(void);
 
 // USA: func_ov031_02234314
 extern "C" ARM void func_ov031_02234314(void) {
-    data_ov031_02290cdc = 0;
+    gUSBConnectorCompleteFrameCount_ov031_02290cdc = 0;
     func_ov031_02234354();
     ShowPageTitle_ov031_02223998(8);
     ShowMainScreenMessage_ov031_022235a0(0x29);

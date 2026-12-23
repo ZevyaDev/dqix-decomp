@@ -36,10 +36,10 @@ struct Struct_ov031_02291f24_3 {
 };
 
 extern int data_ov031_02291f50;
-extern int data_ov031_02292040;
-extern struct BlockedContextList data_ov031_02291f3c;
-extern struct Struct_ov031_0224c954 data_ov031_0224c954;
-extern struct Struct_ov031_02291f24_3 data_ov031_02291f24;
+extern int gFoundAccessPointDescription_ov031_02292040;
+extern struct BlockedContextList gWirelessConnectWaitList_ov031_02291f3c;
+extern struct Struct_ov031_0224c954 gWirelessConnectParameters_ov031_0224c954;
+extern struct Struct_ov031_02291f24_3 gWirelessConnectState_ov031_02291f24;
 
 // USA: func_ov031_02245c68
 extern "C" ARM int func_ov031_02245c68(int arg0) {
@@ -55,9 +55,9 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			var0 = func_ov031_0220cce4();
 			break;
 		case 3: {
-			int var2 = data_ov031_02291f24.unknown_c_ != 0 ? 0xc00000 : 0x800000;
-			char* var3 = data_ov031_0224c954.unknown_4_;
-			int var4 = (data_ov031_0224c954.unknown_8_ | 0xbffe) | var2;
+			int var2 = gWirelessConnectState_ov031_02291f24.unknown_c_ != 0 ? 0xc00000 : 0x800000;
+			char* var3 = gWirelessConnectParameters_ov031_0224c954.unknown_4_;
+			int var4 = (gWirelessConnectParameters_ov031_0224c954.unknown_8_ | 0xbffe) | var2;
 			var0 = func_ov031_0220cdf4((int)var3, (int)var3 + 0x58, var4);
 			break;
 		}
@@ -65,8 +65,8 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			var0 = func_ov031_0220cf6c();
 			break;
 		case 5: {
-			char* var5 = data_ov031_0224c954.unknown_4_;
-			var0 = func_ov031_0220d010(&data_ov031_02292040, (unsigned char*)(var5 + 6), data_ov031_0224c954.unknown_c_ | *(int*)(var5 + 0x78));
+			char* var5 = gWirelessConnectParameters_ov031_0224c954.unknown_4_;
+			var0 = func_ov031_0220d010(&gFoundAccessPointDescription_ov031_02292040, (unsigned char*)(var5 + 6), gWirelessConnectParameters_ov031_0224c954.unknown_c_ | *(int*)(var5 + 0x78));
 			break;
 		}
 		case 6:
@@ -86,7 +86,7 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			continue;
 		case 2:
 		case 3:
-			BlockCurrentContext(&data_ov031_02291f3c);
+			BlockCurrentContext(&gWirelessConnectWaitList_ov031_02291f3c);
 			goto wake;
 		case 0:
 		case 1:
@@ -109,11 +109,11 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 wake:
 		{
 			int var6;
-			int var7 = data_ov031_02291f24.unknown_8_;
+			int var7 = gWirelessConnectState_ov031_02291f24.unknown_8_;
 			switch (var7) {
 			case 0:
 			case 1:
-				var6 = *(int*)((char*)&data_ov031_02291f24 + 8);
+				var6 = *(int*)((char*)&gWirelessConnectState_ov031_02291f24 + 8);
 				break;
 			case 2:
 			case 3:

@@ -15,23 +15,23 @@ struct Struct_ov031_02290cd0_2 {
     unsigned char unknown_1_[3];
     int unknown_4_;
 };
-extern Struct_ov031_02290cd0_2 data_ov031_02290cd0;
+extern Struct_ov031_02290cd0_2 gConnectionTestPage_ov031_02290cd0;
 
 // USA: func_ov031_02233d84
 extern "C" ARM void func_ov031_02233d84(void* arg0) {
     int var0;
-    if (data_ov031_02290cd0.unknown_4_ != 0) {
+    if (gConnectionTestPage_ov031_02290cd0.unknown_4_ != 0) {
         var0 = func_ov031_02212ee8();
         if (var0 == 0) return;
     }
     func_ov031_02223b1c();
     StopWifiSetupSoundEffect_ov031_022368e0();
-    if (data_ov031_02290cd0.unknown_4_ != 0 && var0 > 0) {
-        data_ov031_02290cd0.unknown_0_ = 1;
+    if (gConnectionTestPage_ov031_02290cd0.unknown_4_ != 0 && var0 > 0) {
+        gConnectionTestPage_ov031_02290cd0.unknown_0_ = 1;
         PlayWifiSetupSoundEffect_ov031_02236878(0x11);
     } else {
         int var1;
-        if (data_ov031_02290cd0.unknown_4_ == 0) {
+        if (gConnectionTestPage_ov031_02290cd0.unknown_4_ == 0) {
             var1 = 0xffff3be9;
         } else {
             var1 = func_ov031_02212fb8();

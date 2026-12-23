@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern int data_ov031_02290fa4;
+extern int gAuthenticationRequestMutex_ov031_02290fa4;
 struct Mutex;
 void* LockMutex(Mutex*);
 
 // USA: func_ov031_0223fa0c
 extern "C" ARM void* func_ov031_0223fa0c(void) {
-    return LockMutex((Mutex*)&data_ov031_02290fa4);
+    return LockMutex((Mutex*)&gAuthenticationRequestMutex_ov031_02290fa4);
 }

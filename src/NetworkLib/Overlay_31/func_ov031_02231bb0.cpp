@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned char data_ov031_02290cb8;
+extern unsigned char gIsSimpleStartReady_ov031_02290cb8;
 extern "C" void func_ov031_02231c0c(void);
 extern "C" void ShowConnectionSetupTitle_ov031_022239f4(void);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
@@ -13,7 +13,7 @@ extern "C" void func_ov031_02231cb4(void);
 
 // USA: func_ov031_02231bb0
 extern "C" ARM void func_ov031_02231bb0(void) {
-    data_ov031_02290cb8 = 0;
+    gIsSimpleStartReady_ov031_02290cb8 = 0;
     func_ov031_02231c0c();
     ShowConnectionSetupTitle_ov031_022239f4();
     int var0 = 0x37;

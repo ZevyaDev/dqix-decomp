@@ -5,7 +5,7 @@ struct Struct_ov031_02290cd0 {
 	unsigned char unknown_1_[3];
 	int unknown_4_;
 };
-extern Struct_ov031_02290cd0 data_ov031_02290cd0;
+extern Struct_ov031_02290cd0 gConnectionTestPage_ov031_02290cd0;
 
 extern "C" void func_ov031_02233a8c(void);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
@@ -22,7 +22,7 @@ extern "C" void func_ov031_02233bd4(void);
 
 // USA: func_ov031_02233a00
 extern "C" ARM void func_ov031_02233a00(void) {
-	data_ov031_02290cd0.unknown_0_ = 0;
+	gConnectionTestPage_ov031_02290cd0.unknown_0_ = 0;
 	func_ov031_02233a8c();
 	int var0;
 	GetWifiSetupPageArguments_ov031_02227520(0, &var0);

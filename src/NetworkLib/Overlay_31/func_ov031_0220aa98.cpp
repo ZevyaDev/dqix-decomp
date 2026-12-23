@@ -10,7 +10,7 @@ struct Struct_ov031_0224e3b8_5 {
     char unknown_5b_[0x5c - 0x5b];
 };
 
-extern Struct_ov031_0224e3b8_5 data_ov031_0224e3b8[4];
+extern Struct_ov031_0224e3b8_5 gSSLSessionCache_ov031_0224e3b8[4];
 
 struct Struct_ov031_0220aa98 {
     void* unknown_0_;
@@ -27,7 +27,7 @@ void MarkContextReadyAndSwitch(struct ProcessorContext*);
 extern "C" ARM void func_ov031_0220aa98(unsigned int arg0) {
     int var0 = DisableIRQInterrupts();
     int var1 = 0;
-    Struct_ov031_0224e3b8_5* var2 = data_ov031_0224e3b8;
+    Struct_ov031_0224e3b8_5* var2 = gSSLSessionCache_ov031_0224e3b8;
     do {
         if (var2->unknown_5a_ != 0 && (int)(arg0 - var2->unknown_50_) > 0x3bd) {
             var2->unknown_5a_ = 0;

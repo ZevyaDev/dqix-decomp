@@ -15,7 +15,7 @@ struct Struct_ov031_0224f670_20 {
     int unknown_74_;
 };
 
-extern Struct_ov031_0224f670_20 data_ov031_0224f670;
+extern Struct_ov031_0224f670_20 gSimpleStartState_ov031_0224f670;
 extern ProcessorContext data_ov031_0224f71c;
 bool IsContextInactive(ProcessorContext* context);
 extern "C" void func_ov031_02222af0();
@@ -24,10 +24,10 @@ extern "C" int func_ov031_0221fb38();
 // USA: func_ov031_02222a10
 extern "C" THUMB int func_ov031_02222a10() {
     int var0;
-    if (data_ov031_0224f670.unknown_64_) {
-        var0 = data_ov031_0224f670.unknown_38_;
-        data_ov031_0224f670.unknown_10_ = 1;
-        while (data_ov031_0224f670.unknown_38_ >= 1 && data_ov031_0224f670.unknown_38_ <= 5) {
+    if (gSimpleStartState_ov031_0224f670.unknown_64_) {
+        var0 = gSimpleStartState_ov031_0224f670.unknown_38_;
+        gSimpleStartState_ov031_0224f670.unknown_10_ = 1;
+        while (gSimpleStartState_ov031_0224f670.unknown_38_ >= 1 && gSimpleStartState_ov031_0224f670.unknown_38_ <= 5) {
             SleepCurrentContext(100);
         }
         SleepCurrentContext(500);
@@ -37,16 +37,16 @@ extern "C" THUMB int func_ov031_02222a10() {
                 AwaitContextCompletion(&data_ov031_0224f71c);
             } while (!IsContextInactive(&data_ov031_0224f71c));
         }
-        if (data_ov031_0224f670.unknown_30_) {
-            data_ov031_0224f670.unknown_c_(data_ov031_0224f670.unknown_30_);
-            data_ov031_0224f670.unknown_30_ = 0;
+        if (gSimpleStartState_ov031_0224f670.unknown_30_) {
+            gSimpleStartState_ov031_0224f670.unknown_c_(gSimpleStartState_ov031_0224f670.unknown_30_);
+            gSimpleStartState_ov031_0224f670.unknown_30_ = 0;
         }
-        data_ov031_0224f670.unknown_64_ = 0;
-        if (var0 != data_ov031_0224f670.unknown_38_) func_ov031_02222af0();
+        gSimpleStartState_ov031_0224f670.unknown_64_ = 0;
+        if (var0 != gSimpleStartState_ov031_0224f670.unknown_38_) func_ov031_02222af0();
     }
-    if (data_ov031_0224f670.unknown_74_ > 0) {
+    if (gSimpleStartState_ov031_0224f670.unknown_74_ > 0) {
         int var1 = func_ov031_0221fb38();
-        data_ov031_0224f670.unknown_74_ = 0;
+        gSimpleStartState_ov031_0224f670.unknown_74_ = 0;
         return var1;
     }
     return -10;

@@ -2,19 +2,19 @@
 #include "NitroSDK/ProcessorContext.h"
 
 bool IsContextInactive(ProcessorContext* context);
-extern void* data_ov031_0224e580;
+extern void* gDataTransferWorker_ov031_0224e580;
 
 extern "C" void func_ov031_0220f518(int);
 extern "C" void func_ov031_0220f558(void);
 
 // USA: func_ov031_0220f4bc
 extern "C" ARM int func_ov031_0220f4bc(void) {
-    if (data_ov031_0224e580 == NULL) return 1;
+    if (gDataTransferWorker_ov031_0224e580 == NULL) return 1;
     func_ov031_0220f518(0);
-    if (!IsContextInactive((ProcessorContext*)((char*)data_ov031_0224e580 + 0x34))) {
+    if (!IsContextInactive((ProcessorContext*)((char*)gDataTransferWorker_ov031_0224e580 + 0x34))) {
         func_ov031_0220f558();
         return 0;
     }
-    data_ov031_0224e580 = NULL;
+    gDataTransferWorker_ov031_0224e580 = NULL;
     return 1;
 }

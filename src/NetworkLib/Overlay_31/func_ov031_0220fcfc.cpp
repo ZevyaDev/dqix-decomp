@@ -5,7 +5,7 @@ struct Struct_ov031_0220fcfc {
 	char unknown_18_[0x414 - 0x18];
 };
 
-extern void* data_ov031_0224e580;
+extern void* gDataTransferWorker_ov031_0224e580;
 
 extern "C" int func_ov031_0220fe44(int (*arg0)(int*));
 extern "C" int func_ov031_0220ff34(int* arg0);
@@ -17,7 +17,7 @@ extern "C" void func_ov031_0220fed8(void);
 extern "C" ARM void func_ov031_0220fcfc(void) {
 	Struct_ov031_0220fcfc var0;
 	unsigned int* var1 = (unsigned int*)&var0;
-	void* var2 = data_ov031_0224e580;
+	void* var2 = gDataTransferWorker_ov031_0224e580;
 	var1[0] = 0x10;
 	var1[1] = 0x44535359;
 	var1[2] = 0xd1;
