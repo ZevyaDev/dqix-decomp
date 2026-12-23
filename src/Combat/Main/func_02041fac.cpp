@@ -7,7 +7,7 @@
 extern char gTitleTagFormat_020effd7;
 
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" ARM int func_020d2ff0(const char* string);
+extern "C" ARM int func_020d2ff0(const char* arg0);
 
 #if defined(jpn)
 #define func_02041fac func_02042638

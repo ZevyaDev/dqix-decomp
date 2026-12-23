@@ -18,7 +18,7 @@ extern struct Struct_0214e33c data_0214e33c;
 
 struct Struct_020d7754 { short unknown_0_; short unknown_2_; char* unknown_4_; };
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_020d78e0(void** arg0, void* arg1);
 extern char gStringFormat_020f2330[];
 
