@@ -15,7 +15,7 @@ extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, i
 struct OAMAllocation_ov031_02222ce4;
 extern "C" ARM void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 
-extern unsigned char data_ov031_022492fe[];
+extern unsigned char gDialogButtonSpriteIds_ov031_022492fe[];
 extern unsigned char data_ov031_022492ea[];
 extern unsigned short data_ov031_02249364[];
 extern unsigned short data_ov031_02249366[];
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov031_022383fc(int arg0) {
 		*(OAMAllocation_ov031_022269d8**)((char*)gDialog_ov031_02290d10 + 8 + arg0 * 4), 0);
 
 	unsigned char var1 = gDialog_ov031_02290d10->unknown_1c_;
-	unsigned char var2 = *((unsigned char*)data_ov031_022492fe + var1 * 2 + arg0);
+	unsigned char var2 = *((unsigned char*)gDialogButtonSpriteIds_ov031_022492fe + var1 * 2 + arg0);
 	CopySpriteOAMEntries_ov031_0223bdb0(0, var2 + 1, var0);
 
 	unsigned char var3 = gDialog_ov031_02290d10->unknown_1c_;

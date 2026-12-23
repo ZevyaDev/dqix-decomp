@@ -7,7 +7,7 @@ struct WaitIndicator_ov031_02222b0c_2 {
     unsigned char unknown_a_[2];
 };
 extern WaitIndicator_ov031_02222b0c_2* data_ov031_02250ba4;
-extern const unsigned char data_ov031_02248910[];
+extern const unsigned char gWaitIndicatorPalettes_ov031_02248910[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" int CreateSpriteOAMEntry_ov031_0223be44(int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
@@ -18,7 +18,7 @@ extern "C" void ShowWaitIndicator_ov031_02222b0c(int paletteIndex) {
     data_ov031_02250ba4 = (WaitIndicator_ov031_02222b0c_2*)AllocateZeroedMemory_ov031_0223cf4c(12, 4);
     data_ov031_02250ba4->paletteIndex_8_ = paletteIndex;
     data_ov031_02250ba4->pOAMEntry_4_ = (OAMEntry_ov031_02222b0c*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x47);
-    unsigned char palette = data_ov031_02248910[paletteIndex];
+    unsigned char palette = gWaitIndicatorPalettes_ov031_02248910[paletteIndex];
     data_ov031_02250ba4->pOAMEntry_4_->word2_4_ = (data_ov031_02250ba4->pOAMEntry_4_->word2_4_ & ~0xc00) | 0x400;
     OAMEntry_ov031_02222b0c* oamEntry = data_ov031_02250ba4->pOAMEntry_4_;
     oamEntry->words01_0_ &= ~0xc00;

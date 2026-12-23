@@ -28,7 +28,7 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int CollectEnemyGroupCombatantIndices_ov000_02153e78(Random*, short*, int, int, int);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(Random*, short*, int, int);
 extern "C" signed char func_ov000_0215fbe0(Random*, int);
-extern short data_ov000_02182af4[8];
+extern short gInitialPickedTargetIndices_ov000_02182af4[8];
 
 // USA: CollectEnemyActionTargets_ov000_02154a04
 extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int actorIndex, int actionId, short* targetIndices) {
@@ -67,7 +67,7 @@ extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int 
         }
     }
     short picks[8];
-    unsigned short* source = (unsigned short*)data_ov000_02182af4;
+    unsigned short* source = (unsigned short*)gInitialPickedTargetIndices_ov000_02182af4;
     int remaining = 8;
     unsigned short* destination = (unsigned short*)picks;
     do { *destination = *source++; destination++; } while (--remaining);

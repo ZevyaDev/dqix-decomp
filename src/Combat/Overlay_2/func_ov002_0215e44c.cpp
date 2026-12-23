@@ -13,7 +13,6 @@ extern "C" void BuildPartyMemberCardWindowText_ov002_0215e644(unsigned char *men
 #if defined(jpn)
 #define RG(u, j) (j)
 extern "C" void OpenTextWindow_0205d304(void *, void *, int, int, int, int, int);
-#define data_ov002_0216c9fb data_ov002_0216d058
 #else
 #define RG(u, j) (u)
 extern "C" void OpenTextWindow_0205d304(void *, void *, int, int, bool, bool, void *, bool);
@@ -28,13 +27,13 @@ struct TextWindow_0204fbf8_2;
 extern "C" void LoadTextWindowCharacterData_0204fbf8(TextWindow_0204fbf8_2*);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 
-extern Struct_ov002_0216c9fb data_ov002_0216c9fb;
+extern Struct_ov002_0216c9fb gInitialPartyOrder_ov002_0216c9fb;
 
 // USA: OpenPartyMemberCardWindows_ov002_0215e44c
 extern "C" ARM void OpenPartyMemberCardWindows_ov002_0215e44c(unsigned char *menu) {
     GetParty_02010828(GameState::GetInstance());
     signed char memberCount    = 0;
-    Struct_ov002_0216c9fb partyOrder = data_ov002_0216c9fb;
+    Struct_ov002_0216c9fb partyOrder = gInitialPartyOrder_ov002_0216c9fb;
     GetExistingPartyOrder_020dc4d0(partyOrder.unknown_0_, &memberCount);
     int x = 0x10;
     x -= memberCount * 4;

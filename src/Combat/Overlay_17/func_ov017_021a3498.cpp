@@ -8,7 +8,7 @@ extern "C" void UpdateTask_ov017_021a3544(void* queue, void* task);
 struct Struct_ov017_021d6a34 {
     int unknown_0_[18];
 };
-extern struct Struct_ov017_021d6a34 data_ov017_021d6a34;
+extern struct Struct_ov017_021d6a34 gInputCooldownTaskTypes_ov017_021d6a34;
 
 struct Queue_0203d028_4 {
     void* pHead_0_;
@@ -25,7 +25,7 @@ extern "C" ARM void UpdateTaskQueue_ov017_021a3498(struct Queue_0203d028_4* queu
     if (head != NULL && *((unsigned char*)head + 1) != 0) {
         int gameResources = (int)GetGameResources();
         if (gameResources != 0) {
-            struct Struct_ov017_021d6a34 taskTypes = data_ov017_021d6a34;
+            struct Struct_ov017_021d6a34 taskTypes = gInputCooldownTaskTypes_ov017_021d6a34;
             int* typeEntry = taskTypes.unknown_0_;
             while (*typeEntry != 0xffff) {
                 signed char headType = *(signed char*)queue->pHead_0_;

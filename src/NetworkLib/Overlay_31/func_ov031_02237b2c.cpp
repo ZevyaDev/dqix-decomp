@@ -26,11 +26,11 @@ struct Struct_ov031_0224931c { unsigned short unknown_0_, unknown_2_; };
 extern const Struct_ov031_022492d8 data_ov031_022492d8;
 extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern Dialog_ov031_02237b2c* gDialog_ov031_02290d10;
-extern const unsigned char data_ov031_0224938c[];
+extern const unsigned char gDialogBackgroundSpriteIds_ov031_0224938c[];
 extern unsigned char data_ov031_02249394[];
-extern const unsigned char data_ov031_022492fe[][2];
-extern const Struct_ov031_0224931c data_ov031_0224931c[];
-extern const Struct_ov031_022492e2 data_ov031_022492e2;
+extern const unsigned char gDialogButtonSpriteIds_ov031_022492fe[][2];
+extern const Struct_ov031_0224931c gDialogTextBoxSizes_ov031_0224931c[];
+extern const Struct_ov031_022492e2 gDialogWindowRect_ov031_022492e2;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" OAMAllocation_ov031_02222ce4* CreateSprite_ov031_0223be70(int, int, int);
 extern "C" void SetSpritePosition_ov031_0223bbd8(OAMAllocation_ov031_02222ce4*, int, int, int);
@@ -61,12 +61,12 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     gDialog_ov031_02290d10->choice_1b_ = -2;
     gDialog_ov031_02290d10->isDimmed_1e_ = isDimmed;
     ColorEffect_ConfigureBrightnessAdjust(0x04000050, 31, 0);
-    gDialog_ov031_02290d10->pBackgroundSprite_0_ = CreateSprite_ov031_0223be70(0, data_ov031_0224938c[layout], 0);
+    gDialog_ov031_02290d10->pBackgroundSprite_0_ = CreateSprite_ov031_0223be70(0, gDialogBackgroundSpriteIds_ov031_0224938c[layout], 0);
     SetSpritePosition_ov031_0223bbd8(gDialog_ov031_02290d10->pBackgroundSprite_0_, -1, 256, 0);
     SetSpritePriority_ov031_0223bcc8(gDialog_ov031_02290d10->pBackgroundSprite_0_, -1, 0);
     int i = 0;
     if (i < data_ov031_02249394[layout]) {
-        const unsigned char* buttonSpriteIds = data_ov031_022492fe[layout];
+        const unsigned char* buttonSpriteIds = gDialogButtonSpriteIds_ov031_022492fe[layout];
         do {
             gDialog_ov031_02290d10->buttonSprites_8_[i] = CreateSprite_ov031_0223be70(0, *buttonSpriteIds++, 0);
             SetSpritePosition_ov031_0223bbd8(gDialog_ov031_02290d10->buttonSprites_8_[i], -1, 256, 0);
@@ -79,13 +79,13 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     gDialog_ov031_02290d10->pTextSprites_4_ = func_ov031_0223b8c4(0, textSpriteCount, 0);
     int drawFlags = func_ov031_022236d0();
     DrawTextInBox_ov031_0223c980(gDialog_ov031_02290d10->pTextLayer_10_, 0, 0,
-        data_ov031_0224931c[layout].unknown_0_, data_ov031_0224931c[layout].unknown_2_,
+        gDialogTextBoxSizes_ov031_0224931c[layout].unknown_0_, gDialogTextBoxSizes_ov031_0224931c[layout].unknown_2_,
         2, drawFlags, (void*)text);
     func_ov031_0223ca54(gDialog_ov031_02290d10->pTextLayer_10_, 256, 0, gDialog_ov031_02290d10->pTextSprites_4_, 0);
     func_ov031_0223cd30(0, 0, 31, 0);
     func_ov031_0223cd30(0, 1, 31, windowEffectFlags[gDialog_ov031_02290d10->layout_1c_]);
     func_ov031_0223cd30(0, 3, 31, 1);
-    func_ov031_0223cc18(0, 1, &data_ov031_022492e2);
+    func_ov031_0223cc18(0, 1, &gDialogWindowRect_ov031_022492e2);
     func_ov031_022381c8(192);
     REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x6000;
     if (isDimmed) gDialog_ov031_02290d10->pTask_14_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02237ecc, 0, 120);

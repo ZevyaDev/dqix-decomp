@@ -9,9 +9,9 @@ struct Struct_ov031_02248a0c {
     unsigned short unknown_2_;
 };
 extern Struct_ov031_02224f20* gKeyboard_ov031_02250bfc;
-extern const Struct_ov031_02248a0c data_ov031_02248a0c[];
+extern const Struct_ov031_02248a0c gKeyboardKeyPositions_ov031_02248a0c[];
 static inline const Struct_ov031_02248a0c* inline_ov031_02224f20(int arg0) {
-    return &data_ov031_02248a0c[arg0];
+    return &gKeyboardKeyPositions_ov031_02248a0c[arg0];
 }
 extern "C" void SetKeyboardRowY_ov031_02224ca4(int, int, int);
 extern "C" void func_ov031_02224fa4(int, int);

@@ -12,7 +12,7 @@ struct WaitIndicator_ov031_02222b0c_2 {
 	unsigned char animationCounter_9_;
 };
 extern WaitIndicator_ov031_02222b0c_2* data_ov031_02250ba4;
-extern unsigned char data_ov031_02248910[];
+extern unsigned char gWaitIndicatorPalettes_ov031_02248910[];
 
 // USA: func_ov031_02222c18
 extern "C" ARM void func_ov031_02222c18(void) {
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_02222c18(void) {
 
 	data_ov031_02250ba4->pOAMEntry_4_->word2_4_ = (data_ov031_02250ba4->pOAMEntry_4_->word2_4_ & ~0xc00) | 0x400;
 
-	unsigned char var1 = data_ov031_02248910[data_ov031_02250ba4->paletteIndex_8_];
+	unsigned char var1 = gWaitIndicatorPalettes_ov031_02248910[data_ov031_02250ba4->paletteIndex_8_];
 	OAMEntry_ov031_02222b0c* var2 = data_ov031_02250ba4->pOAMEntry_4_;
 	var2->words01_0_ &= ~0xc00;
 	var2->word2_4_ = (var2->word2_4_ & ~0xf000) | (var1 << 12);

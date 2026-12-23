@@ -11,7 +11,7 @@ typedef int (*Type_ov011_021862a4_2)(int, int, int, int);
 
 struct Struct_ov011_021862a4 { void* setters_0_[4]; };
 struct Struct_ov011_02188914 { struct Struct_ov011_021862a4 engines_0_[2]; };
-extern struct Struct_ov011_02188914 data_ov011_02188914;
+extern struct Struct_ov011_02188914 gSetBGControlProcs_ov011_02188914;
 
 // USA: SetBGControl_ov011_021862a4
 extern "C" ARM int SetBGControl_ov011_021862a4(struct ScriptValue_ov011_02184c30* params) {
@@ -23,7 +23,7 @@ extern "C" ARM int SetBGControl_ov011_021862a4(struct ScriptValue_ov011_02184c30
     int characterBase = func_ov011_02184c30(&params[5]);
     int extPaletteSlot = func_ov011_02184c30(&params[6]);
 
-    struct Struct_ov011_02188914 controlSetters = data_ov011_02188914;
+    struct Struct_ov011_02188914 controlSetters = gSetBGControlProcs_ov011_02188914;
     void* setter = controlSetters.engines_0_[engine].setters_0_[bgIndex];
     if (bgIndex < 2) {
         ((Type_ov011_021862a4)setter)(screenSize, colorMode, screenBase, characterBase, extPaletteSlot);

@@ -14,12 +14,12 @@ struct Struct_ov031_022242ec {
     unsigned char unknown_124_;
 };
 extern Struct_ov031_022242ec* gKeyboard_ov031_02250bfc;
-extern Struct_ov031_022489c4 data_ov031_02248a0c[47];
+extern Struct_ov031_022489c4 gKeyboardKeyPositions_ov031_02248a0c[47];
 extern Struct_ov031_022489c4 data_ov031_022489c8;
 extern Struct_ov031_022489c4 data_ov031_022489f4[4];
-extern Struct_ov031_022489c4 data_ov031_022489e4[4];
+extern Struct_ov031_022489c4 gKeyboardSpecialKeyPositions_ov031_022489e4[4];
 extern int data_ov031_0224b43c[4];
-extern Struct_ov031_022489c4 data_ov031_022489dc[2];
+extern Struct_ov031_022489c4 gKeyboardButtonPositions_ov031_022489dc[2];
 extern Struct_ov031_022489c4 data_ov031_022489c4;
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_022493b8*);
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_022242ec() {
         Struct_ov031_022489c4* var1;
         Struct_ov031_022489c4* var2;
         int var3;
-        var2 = data_ov031_02248a0c;
+        var2 = gKeyboardKeyPositions_ov031_02248a0c;
         var1 = &data_ov031_022489c8;
         var3 = 0;
         do {
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov031_022242ec() {
         Struct_ov031_022489c4* var5;
         int var6;
         var4 = data_ov031_022489f4;
-        var5 = data_ov031_022489e4;
+        var5 = gKeyboardSpecialKeyPositions_ov031_022489e4;
         var6 = 0;
         do {
             func_ov031_0223cb34(var5, var4, &var0);
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov031_022242ec() {
         Struct_ov031_022489c4* var7;
         Struct_ov031_022489c4* var8;
         int var9;
-        var8 = data_ov031_022489dc;
+        var8 = gKeyboardButtonPositions_ov031_022489dc;
         var7 = &data_ov031_022489c4;
         var9 = 0;
         do {

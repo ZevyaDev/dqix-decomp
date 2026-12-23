@@ -525,8 +525,8 @@ data_ov003_0217f380 kind:data(any) addr:0x0217f380
 data_ov003_0217f39c kind:data(any) addr:0x0217f39c
 data_ov003_0217f3a8 kind:data(any) addr:0x0217f3a8
 data_ov003_0217f3b0 kind:data(any) addr:0x0217f3b0
-data_ov003_0217f3b2 kind:data(any) addr:0x0217f3b2
-data_ov003_0217f3b4 kind:data(any) addr:0x0217f3b4
+gButtonWidthTable_ov003_0217f3b2 kind:data(any) addr:0x0217f3b2
+gButtonHeightTable_ov003_0217f3b4 kind:data(any) addr:0x0217f3b4
 data_ov003_0217f3c8 kind:data(any) addr:0x0217f3c8
 data_ov003_0217f3ec kind:data(any) addr:0x0217f3ec
 data_ov003_0217f400 kind:data(any) addr:0x0217f400

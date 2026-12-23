@@ -28,10 +28,10 @@ struct Struct_ov002_0216ca70 {
     short unknown_0_;
     short unknown_2_;
 };
-extern "C" struct Struct_ov002_0216ca70 data_ov002_0216ca70[];
-extern "C" signed char data_ov002_0216ca10[];
-extern "C" int data_ov002_0216ca44[];
-extern "C" int data_ov002_0216ca1c[];
+extern "C" struct Struct_ov002_0216ca70 gTacticsColumnXPositions_ov002_0216ca70[];
+extern "C" signed char gTacticsColumnEntryXOffsets_ov002_0216ca10[];
+extern "C" int gTacticsLastEntryYPositions_ov002_0216ca44[];
+extern "C" int gTacticsLineYPositions_ov002_0216ca1c[];
 
 struct Struct_02000c9c_64 {
     char unknown_0_[0x134];
@@ -57,8 +57,8 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
     unsigned char memberCount      = *(menu + 0x1000 + 0xc73);
     signed char *memberList         = (signed char *) (menu + 0x1c00 + 0x6e);
     int language                 = func_0200fb08((struct Struct_02000c9c_8 *) gameState);
-    struct Struct_ov002_0216ca70 *columnLayout = &data_ov002_0216ca70[language];
-    signed char *var10          = &data_ov002_0216ca10[language * 2];
+    struct Struct_ov002_0216ca70 *columnLayout = &gTacticsColumnXPositions_ov002_0216ca70[language];
+    signed char *var10          = &gTacticsColumnEntryXOffsets_ov002_0216ca10[language * 2];
     __clear(positionEntryText, 8);
     __clear(colorEntryText, 8);
     AppendXOffsetTag_02041acc(positionEntryText, var10[0]);
@@ -89,9 +89,9 @@ extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *menu, c
         positionEntryIndex++;
         colorEntryIndex++;
     }
-    AppendPositionTag_02041a90(buffer, 0x4a, data_ov002_0216ca44[memberCount]);
+    AppendPositionTag_02041a90(buffer, 0x4a, gTacticsLastEntryYPositions_ov002_0216ca44[memberCount]);
     AppendMenuEntry_02041b70(
         buffer, entryIndex,
         (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(0x11fa)));
-    AppendHorizontalLineTag_02041cc0(buffer, data_ov002_0216ca1c[memberCount]);
+    AppendHorizontalLineTag_02041cc0(buffer, gTacticsLineYPositions_ov002_0216ca1c[memberCount]);
 }

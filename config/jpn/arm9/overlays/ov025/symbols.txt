@@ -352,7 +352,7 @@ data_ov025_021ef7a5 kind:data(any) addr:0x021ef7a5
 data_ov025_021ef7bb kind:data(any) addr:0x021ef7bb
 data_ov025_021ef7d2 kind:data(any) addr:0x021ef7d2
 data_ov025_021ef7e9 kind:data(any) addr:0x021ef7e9
-data_ov025_021ef520 kind:data(any) addr:0x021ef800
+gEffectPathFormats_ov025_021ef520 kind:data(any) addr:0x021ef800
 data_ov025_021ef818 kind:data(any) addr:0x021ef818
 data_ov025_021ef778 kind:data(any) addr:0x021efa58
 data_ov025_021ef781 kind:data(any) addr:0x021efa61

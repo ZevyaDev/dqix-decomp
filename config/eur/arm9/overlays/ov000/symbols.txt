@@ -834,7 +834,7 @@ data_ov000_02182ab8 kind:data(any) addr:0x02182ab8
 data_ov000_02182ac5 kind:data(any) addr:0x02182ac5
 data_ov000_02182ad4 kind:data(any) addr:0x02182ad4
 data_ov000_02182ae4 kind:data(any) addr:0x02182ae4
-data_ov000_02182af4 kind:data(any) addr:0x02182af4
+gInitialPickedTargetIndices_ov000_02182af4 kind:data(any) addr:0x02182af4
 data_ov000_02182b04 kind:data(any) addr:0x02182b04
 data_ov000_02182b14 kind:data(any) addr:0x02182b14
 data_ov000_02182b24 kind:data(any) addr:0x02182b24
@@ -939,13 +939,13 @@ data_ov000_021834bc kind:data(any) addr:0x021834bc
 data_ov000_021834c4 kind:data(any) addr:0x021834c4
 data_ov000_021834cc kind:data(any) addr:0x021834cc
 data_ov000_021834cd kind:data(any) addr:0x021834cd
-data_ov000_021834d4 kind:data(any) addr:0x021834d4
+gPanelMenuAttachedWindowPairs_ov000_021834d4 kind:data(any) addr:0x021834d4
 data_ov000_021834e0 kind:data(any) addr:0x021834e0
 data_ov000_021834f8 kind:data(any) addr:0x021834f8
 data_ov000_02183510 kind:data(any) addr:0x02183510
 data_ov000_0218352a kind:data(any) addr:0x0218352a
 data_ov000_0218352c kind:data(any) addr:0x0218352c
-data_ov000_02183548 kind:data(any) addr:0x02183548
+gPanelWindowTileOffsetTable_ov000_02183548 kind:data(any) addr:0x02183548
 data_ov000_0218354a kind:data(any) addr:0x0218354a
 data_ov000_0218354c kind:data(any) addr:0x0218354c
 data_ov000_02183650 kind:data(any) addr:0x02183650

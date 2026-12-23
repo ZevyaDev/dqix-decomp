@@ -28,7 +28,7 @@ extern "C" void BuildSpellTable_0209a8b4(struct SpellTable_02086f24_6 *table,
                                                                                                     struct Struct_02013fb4 *scriptData,
                                                                                                     int scriptSize);
 extern "C" void LoadItemTableByCategories_020dea64(void *itemTable, void *allocator, void *fileData, unsigned int fileSize, const void *categories, int categoryCount);
-extern "C" char data_ov002_0216c96e[];
+extern "C" char gMenuItemTableCategories_ov002_0216c96e[];
 
 // USA: BuildLoadedMenuTables_ov002_02156c7c
 extern "C" ARM void BuildLoadedMenuTables_ov002_02156c7c(char *menu) {
@@ -55,7 +55,7 @@ extern "C" ARM void BuildLoadedMenuTables_ov002_02156c7c(char *menu) {
         loader->GetLoadedFileByID(*taskId, &itemFile, &itemFileSize);
         ((SafeAllocator *) (menu + RG(0, 0x374) + RG(0x810, 0x400)))->Reset();
         func_020de848(menu + RG(0x3ec, 0) + RG(0x400, 0x750));
-        LoadItemTableByCategories_020dea64(menu + RG(0x3ec, 0) + RG(0x400, 0x750), menu + RG(0, 0x374) + RG(0x810, 0x400), itemFile, itemFileSize, data_ov002_0216c96e, 2);
+        LoadItemTableByCategories_020dea64(menu + RG(0x3ec, 0) + RG(0x400, 0x750), menu + RG(0, 0x374) + RG(0x810, 0x400), itemFile, itemFileSize, gMenuItemTableCategories_ov002_0216c96e, 2);
         loader->RemoveTask(*taskId);
         *taskId = -1;
     }

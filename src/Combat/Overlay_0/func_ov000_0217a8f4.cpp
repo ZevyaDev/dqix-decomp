@@ -38,8 +38,8 @@ struct Struct_ov000_021834d4 {
     unsigned char attachedWindowId_1_;
 };
 
-extern Struct_ov000_02183548 data_ov000_02183548[];
-extern Struct_ov000_021834d4 data_ov000_021834d4[];
+extern Struct_ov000_02183548 gPanelWindowTileOffsetTable_ov000_02183548[];
+extern Struct_ov000_021834d4 gPanelMenuAttachedWindowPairs_ov000_021834d4[];
 
 extern "C" PartyMemberPanel_ov000_0217a8f4* FindPartyMemberPanel_ov000_02161318(BattleUI_ov000_0217a8f4_3* battleUI, int memberIndex);
 extern "C" void func_ov000_02176210(TextWindowManager_0205d81c* arg0, int arg1, int arg2);
@@ -59,10 +59,10 @@ extern "C" ARM void PositionPanelMenuWindows_ov000_0217a8f4(BattleUI_ov000_0217a
         window = &battleUI->windowManager_188_.textWindows_fc_[i];
         int windowId = window->id_c4_;
         int j;
-        for (j = 0; data_ov000_02183548[j].windowId_0_ > 0; j++) {
-            if (windowId == data_ov000_02183548[j].windowId_0_) {
-                window->tileX_ac_ = data_ov000_02183548[j].tileXOffset_2_ + (panelX >> 3);
-                window->tileY_ae_ = data_ov000_02183548[j].tileYOffset_4_ + (panelY >> 3);
+        for (j = 0; gPanelWindowTileOffsetTable_ov000_02183548[j].windowId_0_ > 0; j++) {
+            if (windowId == gPanelWindowTileOffsetTable_ov000_02183548[j].windowId_0_) {
+                window->tileX_ac_ = gPanelWindowTileOffsetTable_ov000_02183548[j].tileXOffset_2_ + (panelX >> 3);
+                window->tileY_ae_ = gPanelWindowTileOffsetTable_ov000_02183548[j].tileYOffset_4_ + (panelY >> 3);
                 break;
             }
         }
@@ -75,7 +75,7 @@ extern "C" ARM void PositionPanelMenuWindows_ov000_0217a8f4(BattleUI_ov000_0217a
     func_ov000_02176210(&battleUI->windowManager_188_, 21, 22);
 
 #else
-    Struct_ov000_021834d4* windowPair = data_ov000_021834d4;
+    Struct_ov000_021834d4* windowPair = gPanelMenuAttachedWindowPairs_ov000_021834d4;
     while (true) {
         if (windowPair->windowId_0_ == 0xff) {
             break;

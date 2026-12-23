@@ -59,8 +59,8 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void UpdateGameStateCamera_ov017_021959ec(void*);
 extern "C" Struct_ov003_02174114* GetMessageWindow_020421a0();
 
-extern Vector3fix data_ov017_021d6408;
-extern Vector3fix data_ov017_021d6414;
+extern Vector3fix gField2DCameraTarget_ov017_021d6408;
+extern Vector3fix gField2DCameraUpVector_ov017_021d6414;
 extern int data_ov017_021d8340;
 extern int data_ov017_021d8344;
 extern int data_ov017_021d834c;
@@ -75,10 +75,10 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     gameState->GetTickCount();
 
-    Vector3fix targetPosition = data_ov017_021d6408;
+    Vector3fix targetPosition = gField2DCameraTarget_ov017_021d6408;
     Vector3fix eyePosition;
     __clear(&eyePosition, sizeof(eyePosition));
-    Vector3fix upDirection = data_ov017_021d6414;
+    Vector3fix upDirection = gField2DCameraUpVector_ov017_021d6414;
 
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();

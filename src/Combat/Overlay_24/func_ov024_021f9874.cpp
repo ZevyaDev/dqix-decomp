@@ -138,9 +138,9 @@ static inline unsigned short inline_ov024_021dc540_2(GameObject* arg0) { return 
 static inline unsigned short inline_ov000_0215cd44_2(GameObject* arg0) { return arg0->currentStats_->primaryStats.currMP; }
 static inline unsigned int inline_ov024_021f9874(GameObject* arg0) { return arg0->baseStats_->primaryStats.defense; }
 
-extern unsigned char data_ov024_021ffc98[12];
-extern unsigned char data_ov024_021ffca4[33];
-extern unsigned char data_ov024_021ffcc5[39];
+extern unsigned char gStatusCureWeightTable_ov024_021ffc98[12];
+extern unsigned char gAllyStatusEffectWeightTable_ov024_021ffca4[33];
+extern unsigned char gEnemyStatusEffectWeightTable_ov024_021ffcc5[39];
 
 // USA: RankCandidateAction_ov024_021f9874
 extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021f9874_3* tacticAI, struct ActionEffectList_ov024_021f9874_8* effects, unsigned char targetGroup, unsigned char targetIndex) {
@@ -311,8 +311,8 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             {
                 int j;
                 for (j = 0; j < 6; j++) {
-                    unsigned int weight = data_ov024_021ffc98[j * 2 + 1];
-                    if (effect->statusEffect_4_ == data_ov024_021ffc98[j * 2]) categoryWeights[0] = weight;
+                    unsigned int weight = gStatusCureWeightTable_ov024_021ffc98[j * 2 + 1];
+                    if (effect->statusEffect_4_ == gStatusCureWeightTable_ov024_021ffc98[j * 2]) categoryWeights[0] = weight;
                 }
             }
         } else if (effect->kind_8_ == 7) {
@@ -327,9 +327,9 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             } else {
                 int j;
                 for (j = 0; j < 0xb; j++) {
-                    int category = data_ov024_021ffca4[j * 3 + 1];
-                    unsigned int weight = data_ov024_021ffca4[j * 3 + 2];
-                    if (effect->statusEffect_4_ != data_ov024_021ffca4[j * 3]) continue;
+                    int category = gAllyStatusEffectWeightTable_ov024_021ffca4[j * 3 + 1];
+                    unsigned int weight = gAllyStatusEffectWeightTable_ov024_021ffca4[j * 3 + 2];
+                    if (effect->statusEffect_4_ != gAllyStatusEffectWeightTable_ov024_021ffca4[j * 3]) continue;
                     {
                         categoryWeights[category] = weight;
                         if (isOptionEnabled == 0) categoryWeights[category] = 0.0f;
@@ -364,9 +364,9 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             } else {
                 int j;
                 for (j = 0; j < 0xd; j++) {
-                    int category = data_ov024_021ffcc5[j * 3 + 1];
-                    unsigned int weight = data_ov024_021ffcc5[j * 3 + 2];
-                    if (effect->statusEffect_4_ != data_ov024_021ffcc5[j * 3]) continue;
+                    int category = gEnemyStatusEffectWeightTable_ov024_021ffcc5[j * 3 + 1];
+                    unsigned int weight = gEnemyStatusEffectWeightTable_ov024_021ffcc5[j * 3 + 2];
+                    if (effect->statusEffect_4_ != gEnemyStatusEffectWeightTable_ov024_021ffcc5[j * 3]) continue;
                     categoryWeights[category] = weight;
                     if (isOptionEnabled == 0) categoryWeights[category] = 0.0f;
                 }

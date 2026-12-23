@@ -17,7 +17,6 @@ extern struct Struct_ov023_021ff9e0_5 data_ov023_021ff9e0;
 
 #if defined(jpn)
 #define data_ov023_021fda60 data_ov023_021fcd24
-#define data_ov023_021fda88 data_ov023_021fcd4c
 #endif
 
 struct Struct_ov023_021fda60 { unsigned char unknown_0_[0x40]; Type_ov002_02156178 unknown_40_; };
@@ -26,7 +25,7 @@ extern struct Struct_ov023_021fda60 data_ov023_021fda60;
 extern unsigned char data_ov023_021ffa0c;
 
 struct Struct_ov023_021fda88 { unsigned int unknown_0_; unsigned int unknown_4_; };
-extern struct Struct_ov023_021fda88 data_ov023_021fda88[];
+extern struct Struct_ov023_021fda88 gItemInfoPanelStateMethods_ov023_021fda88[];
 
 // USA: UpdateItemInfoPanel_ov023_021dc488
 extern "C" ARM int UpdateItemInfoPanel_ov023_021dc488(void* panel) {
@@ -42,8 +41,8 @@ extern "C" ARM int UpdateItemInfoPanel_ov023_021dc488(void* panel) {
  + 0x776
 #endif
 );
-    if (data_ov023_021fda88[state].unknown_0_ == 0) return 1;
-    struct Struct_ov023_021fda88* stateMethod = &data_ov023_021fda88[state];
+    if (gItemInfoPanelStateMethods_ov023_021fda88[state].unknown_0_ == 0) return 1;
+    struct Struct_ov023_021fda88* stateMethod = &gItemInfoPanelStateMethods_ov023_021fda88[state];
     void* adjustedThis = (char*)panel + ((int)stateMethod->unknown_4_ >> 1);
     void* stateFunction;
     if (stateMethod->unknown_4_ & 1) {

@@ -6,8 +6,6 @@
 enum { Enum_ov002_0215b9a4_3784 = 0xe20, Enum_ov002_0215b9a4_6808 = 0x1a98, Enum_ov002_0215b9a4_7116 = 0x1a94, Enum_ov002_0215b9a4_7096 = 0x1a80, Enum_ov002_0215b9a4_2400 = 0x800, Enum_ov002_0215b9a4_44 = 47 };
 #define data_ov002_0216cfac data_ov002_0216d618
 #define data_ov002_0216d3b0 data_ov002_0216db30
-#define data_ov002_0216cae8 data_ov002_0216d0f0
-#define data_ov002_0216caec data_ov002_0216d0f4
 #else
 enum { Enum_ov002_0215b9a4_3784 = 0xec8, Enum_ov002_0215b9a4_7120 = 0x1bd0, Enum_ov002_0215b9a4_7116 = 0x1bcc, Enum_ov002_0215b9a4_7096 = 0x1bb8, Enum_ov002_0215b9a4_2400 = 0x960, Enum_ov002_0215b9a4_44 = 44 };
 #endif
@@ -33,8 +31,8 @@ struct Struct_ov002_0216cae8 {
 extern Type_ov002_0215b9a4 data_ov002_0216cfac[Enum_ov002_0215b9a4_44];
 extern unsigned int data_ov002_0216d3b0[2];
 extern Type_ov002_0215b9a4 gNullMemberFunctionPointer_020e6d5c;
-extern Struct_ov002_0216cae8 data_ov002_0216cae8[];
-extern Struct_ov002_0216cae8 data_ov002_0216caec[];
+extern Struct_ov002_0216cae8 gLinkedRedrawActiveWindowIds_ov002_0216cae8[];
+extern Struct_ov002_0216cae8 gLinkedRedrawWindowIds_ov002_0216caec[];
 
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 struct TextWindowManager_0205d81c;
@@ -100,9 +98,9 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
     if (menu->isLinkedRedrawPending_1bcc_ == 0) {
         return;
     }
-    for (int i = 0; data_ov002_0216cae8[i].unknown_0_ >= 0; i++) {
-        if (menu->activeWindowId_1bb8_ == data_ov002_0216cae8[i].unknown_0_) {
-            int linkedWindowId = data_ov002_0216caec[i].unknown_0_;
+    for (int i = 0; gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].unknown_0_ >= 0; i++) {
+        if (menu->activeWindowId_1bb8_ == gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].unknown_0_) {
+            int linkedWindowId = gLinkedRedrawWindowIds_ov002_0216caec[i].unknown_0_;
             memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215b9a4_2400);
             if (data_ov002_0216cfac[linkedWindowId] == 0) {
                 break;
@@ -122,6 +120,6 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
 #if defined(jpn)
 #undef data_ov002_0216cfac
 #undef data_ov002_0216d3b0
-#undef data_ov002_0216cae8
-#undef data_ov002_0216caec
+#undef gLinkedRedrawActiveWindowIds_ov002_0216cae8
+#undef gLinkedRedrawWindowIds_ov002_0216caec
 #endif

@@ -184,9 +184,9 @@ func_ov011_02188658 kind:function(arm,size=0x11c) addr:0x02188658
 func_ov011_02188774 kind:function(arm,size=0x110) addr:0x02188774
 func_ov011_02188884 kind:function(arm,size=0x68) addr:0x02188884
 func_ov011_021888ec kind:function(arm,size=0x18) addr:0x021888ec
-data_ov011_02188904 kind:data(any) addr:0x02188904
-data_ov011_02188914 kind:data(any) addr:0x02188914
-data_ov011_02188934 kind:data(any) addr:0x02188934
-data_ov011_02188954 kind:data(any) addr:0x02188954
+gSubBGVRAMBankSets_ov011_02188904 kind:data(any) addr:0x02188904
+gSetBGControlProcs_ov011_02188914 kind:data(any) addr:0x02188914
+gSetBGPriorityProcs_ov011_02188934 kind:data(any) addr:0x02188934
+gMainBGVRAMBankSets_ov011_02188954 kind:data(any) addr:0x02188954
 data_ov011_021889a0 kind:data(any) addr:0x021889a0
 data_ov011_02188b6c kind:data(any) addr:0x02188b6c
