@@ -9,13 +9,13 @@ extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, in
 struct Struct_02088514;
 extern "C" int IsEnvenomated_02088514(struct Struct_02088514* stats);
 
-extern unsigned short data_ov024_021fec2c;
+extern unsigned short gInitialCandidateCombatantIndices_ov024_021fec2c;
 
 // USA: func_ov024_021f18fc
 extern "C" ARM int func_ov024_021f18fc(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[4];
 	short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021fec2c;
+	unsigned short* var2 = &gInitialCandidateCombatantIndices_ov024_021fec2c;
 	int var3 = 4;
 	do {
 		short* var4 = var1++;

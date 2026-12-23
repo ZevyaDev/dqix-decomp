@@ -9,11 +9,11 @@ extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatan
 
 struct Struct_ov024_021f1198 { int unknown_0_; };
 struct Struct_ov024_021fef1c { short unknown_0_[8]; };
-extern struct Struct_ov024_021fef1c data_ov024_021fef1c;
+extern struct Struct_ov024_021fef1c gInitialPartyCombatantIndices_ov024_021fef1c;
 
 // USA: func_ov024_021f1198
 extern "C" ARM int func_ov024_021f1198(struct Struct_ov024_021f1198* arg0, int arg1, int arg2, int* arg3, void* arg4) {
-    struct Struct_ov024_021fef1c var0 = data_ov024_021fef1c;
+    struct Struct_ov024_021fef1c var0 = gInitialPartyCombatantIndices_ov024_021fef1c;
     int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_0_, var0.unknown_0_, 4, 1);
     if (var1 <= 0) return 0;
     int var2 = 0;

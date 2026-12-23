@@ -8,7 +8,7 @@ extern "C" int func_ov024_021ede2c(void* arg0);
 struct Struct_020885b4;
 extern "C" int IsPoisoned_020885b4(struct Struct_020885b4* stats);
 
-extern unsigned short data_ov024_021fec3c;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fec3c;
 
 struct Struct_ov024_021f43b0 { int unknown_0_; };
 
@@ -16,7 +16,7 @@ struct Struct_ov024_021f43b0 { int unknown_0_; };
 extern "C" ARM int func_ov024_021f43b0(struct Struct_ov024_021f43b0* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[4];
 	unsigned short* var1 = (unsigned short*)var0;
-	unsigned short* var2 = &data_ov024_021fec3c;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021fec3c;
 	int var3 = 4;
 	do {
 		unsigned short* var4 = var1++;

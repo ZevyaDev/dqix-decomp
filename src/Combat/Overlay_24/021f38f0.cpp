@@ -5,7 +5,7 @@
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
-extern const short data_ov024_021fee2c[8] __attribute__((aligned(4)));
+extern const short gInitialEnemyCombatantIndices_ov024_021fee2c[8] __attribute__((aligned(4)));
 
 // USA: func_ov024_021f38f0
 extern "C" ARM int func_ov024_021f38f0(int* arg0, int arg1, void* arg2, int* arg3, short* arg4) {
@@ -14,7 +14,7 @@ extern "C" ARM int func_ov024_021f38f0(int* arg0, int arg1, void* arg2, int* arg
     if (GetHPRatio_ov024_021db358(var0) < 0.5f) return 0;
 
     short var1[8];
-    const short* var2 = data_ov024_021fee2c;
+    const short* var2 = gInitialEnemyCombatantIndices_ov024_021fee2c;
     short* var3 = var1;
     int var4 = 8;
     do {

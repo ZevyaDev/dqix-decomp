@@ -16,11 +16,11 @@ extern "C" int HasSuperHighTension_ov024_021dd260(struct Struct_ov024_021dd028_5
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
 struct Struct_ov024_021fedec { short unknown_0_[8]; };
-extern struct Struct_ov024_021fedec data_ov024_021fedec;
+extern struct Struct_ov024_021fedec gInitialEnemyCombatantIndices_ov024_021fedec;
 
 // USA: func_ov024_021f36cc
 extern "C" ARM int func_ov024_021f36cc(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-	struct Struct_ov024_021fedec var0 = data_ov024_021fedec;
+	struct Struct_ov024_021fedec var0 = gInitialEnemyCombatantIndices_ov024_021fedec;
 
 	int var1 = CollectEnemyCombatantIndices_ov000_0215eb1c(*arg0, var0.unknown_0_, 8, 1);
 	if (var1 <= 0) return 0;

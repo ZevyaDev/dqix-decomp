@@ -12,13 +12,13 @@ extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
 
 struct Struct_ov024_021f2998 { char unknown_0_[0x2e]; short unknown_2e_; };
 
-extern unsigned short data_ov024_021fea4c;
+extern unsigned short gInitialCandidateCombatantIndices_ov024_021fea4c;
 
 // USA: func_ov024_021f2998
 extern "C" ARM int func_ov024_021f2998(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[4];
 	short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021fea4c;
+	unsigned short* var2 = &gInitialCandidateCombatantIndices_ov024_021fea4c;
 	int var3 = 4;
 	do {
 		short* var4 = var1++;

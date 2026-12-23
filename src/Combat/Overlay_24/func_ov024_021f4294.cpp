@@ -9,13 +9,13 @@ extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
 struct Struct_ov024_021f4294 { char unknown_0_[0x47]; unsigned char unknown_47_; };
 
-extern unsigned short data_ov024_021fec44;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fec44;
 
 // USA: func_ov024_021f4294
 extern "C" ARM int func_ov024_021f4294(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[4];
 	short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021fec44;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021fec44;
 	int var3 = 4;
 	do {
 		short* var4 = var1++;

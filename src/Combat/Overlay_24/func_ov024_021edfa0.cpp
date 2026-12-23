@@ -9,7 +9,7 @@ extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, in
 struct Struct_ov024_021df454_2;
 extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatant);
 
-extern unsigned short data_ov024_021feb2c;
+extern unsigned short gInitialCandidateCombatantIndices_ov024_021feb2c;
 
 // USA: func_ov024_021edfa0
 extern "C" ARM int func_ov024_021edfa0(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -19,7 +19,7 @@ extern "C" ARM int func_ov024_021edfa0(int* arg0, int arg1, int arg2, int* arg3,
 
 	short var1[4];
 	short* var2 = var1;
-	unsigned short* var3 = &data_ov024_021feb2c;
+	unsigned short* var3 = &gInitialCandidateCombatantIndices_ov024_021feb2c;
 	int var4 = 4;
 	do {
 		short* var5 = var2++;

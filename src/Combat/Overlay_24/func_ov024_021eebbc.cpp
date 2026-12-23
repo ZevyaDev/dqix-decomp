@@ -10,7 +10,7 @@ extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, i
 struct Struct_ov024_021eebbc { char unknown_0_; unsigned char unknown_1_0_:4; unsigned char unknown_1_4_:4; };
 struct Struct_ov024_021eebbc_2 { int unknown_0_; };
 struct Struct_ov024_021fecdc { short unknown_0_[8]; };
-extern struct Struct_ov024_021fecdc data_ov024_021fecdc;
+extern struct Struct_ov024_021fecdc gInitialEnemyCombatantIndices_ov024_021fecdc;
 
 // USA: func_ov024_021eebbc
 extern "C" ARM int func_ov024_021eebbc(struct Struct_ov024_021eebbc_2* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -19,7 +19,7 @@ extern "C" ARM int func_ov024_021eebbc(struct Struct_ov024_021eebbc_2* arg0, int
     int var1 = var0->unknown_1_0_;
     if (var1 >= 5) return 0;
 
-    struct Struct_ov024_021fecdc var2 = data_ov024_021fecdc;
+    struct Struct_ov024_021fecdc var2 = gInitialEnemyCombatantIndices_ov024_021fecdc;
     int var3 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var2.unknown_0_, 8, 0);
     if (var3 <= 0) return 0;
 

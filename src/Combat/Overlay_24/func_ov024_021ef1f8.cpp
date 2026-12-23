@@ -15,7 +15,7 @@ struct Struct_ov024_021ef1f8_2 { int unknown_0_; };
 struct Struct_ov024_021fea1c_3 { short unknown_0_[3]; };
 struct Struct_ov024_021fed2c { short unknown_0_[8]; };
 extern struct Struct_ov024_021fea1c_3 data_ov024_021fea1c[4];
-extern struct Struct_ov024_021fed2c data_ov024_021fed2c;
+extern struct Struct_ov024_021fed2c gInitialEnemyGroupCombatantIndices_ov024_021fed2c;
 
 // USA: func_ov024_021ef1f8
 extern "C" ARM int func_ov024_021ef1f8(struct Struct_ov024_021ef1f8_2* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov024_021ef1f8(struct Struct_ov024_021ef1f8_2* arg0, int
     struct Struct_ov024_021fea1c_3 var1 = data_ov024_021fea1c[3];
     short var2 = 0;
     for (int var3 = 0; var3 < var0->unknown_1_4_; var3++) {
-        struct Struct_ov024_021fed2c var4 = data_ov024_021fed2c;
+        struct Struct_ov024_021fed2c var4 = gInitialEnemyGroupCombatantIndices_ov024_021fed2c;
         int var5 = func_ov000_0215ec80(arg0->unknown_0_, var4.unknown_0_, 8, var3 & 0xff, 1);
         if (var5 <= 0) continue;
         short var6 = 0;

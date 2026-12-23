@@ -45,8 +45,8 @@ struct Struct_ov024_021fc754 { unsigned char unknown_0_; signed char unknown_1_;
 struct Struct_ov024_021fc754_2 { signed char unknown_0_; signed char unknown_1_; };
 union Struct_ov024_021ff026 { Struct_ov024_021fc754 unknown_0_[22]; signed char unknown1_0_[44]; };
 union Struct_ov024_021fefd6 { Struct_ov024_021fc754_2 unknown_0_[10]; signed char unknown1_0_[20]; };
-extern const Struct_ov024_021ff026 data_ov024_021ff026;
-extern const Struct_ov024_021fefd6 data_ov024_021fefd6;
+extern const Struct_ov024_021ff026 gInitialStatusEffectWeights_ov024_021ff026;
+extern const Struct_ov024_021fefd6 gInitialStatBuffWeights_ov024_021fefd6;
 struct Struct_ov024_021fc754_3 { float unknown_0_; unsigned char unknown_4_, unknown_5_, unknown_6_, unknown_7_, unknown_8_; };
 struct ActionEffectList_ov024_021f6a1c { Struct_ov024_021fc754_3 unknown_0_[16]; int count_c0_; float unknown_c4_; };
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         GameObject* var2 = arg0->unknown_7c_[var1];
         if (!var2) continue;
         int var3 = 0;
-        Struct_ov024_021ff026 var4 = data_ov024_021ff026;
+        Struct_ov024_021ff026 var4 = gInitialStatusEffectWeights_ov024_021ff026;
         var4.unknown_0_[0].unknown_0_ = HasTension_ov024_021da998((Struct_ov024_021da670_6*)var2);
         var4.unknown_0_[1].unknown_0_ = HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var2);
         var4.unknown_0_[2].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x200) != 0;
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
             int var7 = var4.unknown1_0_[var5 * 2 + 1];
             if (var6) var3 += var7;
         }
-        Struct_ov024_021fefd6 var8 = data_ov024_021fefd6;
+        Struct_ov024_021fefd6 var8 = gInitialStatBuffWeights_ov024_021fefd6;
         var8.unknown_0_[0].unknown_0_ = inline_ov024_021fc754(var2)->unknown_58_0_;
         var8.unknown_0_[1].unknown_0_ = inline_ov024_021fc754(var2)->unknown_58_3_;
         var8.unknown_0_[2].unknown_0_ = inline_ov024_021fc754(var2)->unknown_58_6_;

@@ -12,7 +12,7 @@ struct Struct_ov024_021fe820 {
     short unknown_2_;
 };
 
-extern struct Struct_ov024_021fe820 data_ov024_021fe820[];
+extern struct Struct_ov024_021fe820 gInactiveStatusResultFlagTable_ov024_021fe820[];
 extern struct Struct_ov024_021fe820 data_ov024_021fe822[];
 
 // USA: func_ov024_021e8fa4
@@ -24,8 +24,8 @@ extern "C" ARM int func_ov024_021e8fa4(struct Struct_ov024_021e2bd0_2* arg0, int
         }
     }
     int var1 = 0;
-    while (data_ov024_021fe820[var1].unknown_0_ != -1) {
-        if (arg2 == data_ov024_021fe820[var1].unknown_0_) {
+    while (gInactiveStatusResultFlagTable_ov024_021fe820[var1].unknown_0_ != -1) {
+        if (arg2 == gInactiveStatusResultFlagTable_ov024_021fe820[var1].unknown_0_) {
             return data_ov024_021fe822[var1].unknown_0_;
         }
         var1++;

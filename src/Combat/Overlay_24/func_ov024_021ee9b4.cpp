@@ -10,11 +10,11 @@ extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combat
 
 struct Struct_ov024_021ee9b4 { int unknown_0_; };
 struct Struct_ov024_021feedc { short unknown_0_[8]; };
-extern struct Struct_ov024_021feedc data_ov024_021feedc;
+extern struct Struct_ov024_021feedc gInitialEnemyCombatantIndices_ov024_021feedc;
 
 // USA: func_ov024_021ee9b4
 extern "C" ARM int func_ov024_021ee9b4(struct Struct_ov024_021ee9b4* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-    struct Struct_ov024_021feedc var0 = data_ov024_021feedc;
+    struct Struct_ov024_021feedc var0 = gInitialEnemyCombatantIndices_ov024_021feedc;
 
     int var1 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var0.unknown_0_, 8, 1);
     if (var1 <= 0) return 0;

@@ -12,7 +12,7 @@ extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021fe728 { short unknown_0_[8]; };
-extern struct Struct_ov024_021fe728 data_ov024_021fe728;
+extern struct Struct_ov024_021fe728 gInitialCombatantIndices_ov024_021fe728;
 extern unsigned char data_ov024_021fe758[4][4];
 
 struct Struct_ov024_021e20c0 {
@@ -40,7 +40,7 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
     GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
     if (!var0) return 0;
     void* var1 = GetBattleScene_ov000_02160130();
-    struct Struct_ov024_021fe728 var2 = data_ov024_021fe728;
+    struct Struct_ov024_021fe728 var2 = gInitialCombatantIndices_ov024_021fe728;
     int var3 = CollectPartyCombatantIndices_ov000_0215e9fc((int)arg0->unknown_10_, var2.unknown_0_, 4, 0);
     if (var3 <= 0) return 0;
     GameState* var4 = GameState::GetInstance();

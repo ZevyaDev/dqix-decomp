@@ -6,7 +6,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned 
 struct Struct_ov024_021ed9dc;
 extern "C" int func_ov024_021ed9dc(struct Struct_ov024_021ed9dc* arg0, int arg1);
 
-extern unsigned short data_ov024_021fed8c;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fed8c;
 
 struct Struct_ov024_021f3168 {
 	signed int unknown_0_0_ : 3;
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov024_021f3168(int* arg0, int arg1, int arg2, int* arg3,
 
 	unsigned short var1[8];
 	unsigned short* var2 = var1;
-	unsigned short* var3 = &data_ov024_021fed8c;
+	unsigned short* var3 = &gInitialPartyCombatantIndices_ov024_021fed8c;
 	int var4 = 8;
 	do {
 		unsigned short* var5 = var2++;

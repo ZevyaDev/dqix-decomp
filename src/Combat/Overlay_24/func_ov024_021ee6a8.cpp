@@ -8,7 +8,7 @@ extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
-extern unsigned short data_ov024_021fec9c;
+extern unsigned short gInitialEnemyCombatantIndices_ov024_021fec9c;
 
 #pragma opt_common_subs off
 // USA: func_ov024_021ee6a8
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov024_021ee6a8(int* arg0, int arg1, int arg2, int* arg3,
     unsigned short var0[8];
     unsigned short* var1;
     unsigned short* var2 = var0;
-    unsigned short* var3 = &data_ov024_021fec9c;
+    unsigned short* var3 = &gInitialEnemyCombatantIndices_ov024_021fec9c;
     int var4 = 8;
     do {
         unsigned short* var5 = var2++;

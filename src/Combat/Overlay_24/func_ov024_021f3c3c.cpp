@@ -9,7 +9,7 @@ extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, i
 
 struct Struct_ov024_021f3c3c { int unknown_0_; };
 struct Struct_ov024_021feeac { short unknown_0_[8]; };
-extern struct Struct_ov024_021feeac data_ov024_021feeac;
+extern struct Struct_ov024_021feeac gInitialEnemyCombatantIndices_ov024_021feeac;
 
 static inline unsigned short inline_ov024_021f3c3c(GameObject* arg0) { return arg0->currentStats_->primaryStats.maxMP; }
 
@@ -18,7 +18,7 @@ extern "C" ARM int func_ov024_021f3c3c(struct Struct_ov024_021f3c3c* arg0, int a
 	GameObject* var0 = GetEnemyByID_ov000_021536f8(arg0->unknown_0_, arg1);
 	if (!var0) return 0;
 	if (var0->currentStats_->primaryStats.currMP == 0) return 0;
-	struct Struct_ov024_021feeac var1 = data_ov024_021feeac;
+	struct Struct_ov024_021feeac var1 = gInitialEnemyCombatantIndices_ov024_021feeac;
 	int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var1.unknown_0_, 8, 1);
 	if (var2 <= 0) return 0;
 	*arg3 = 0;

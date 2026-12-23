@@ -9,14 +9,14 @@ extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, i
 
 struct Struct_ov024_021f2754 { int unknown_0_; };
 struct Struct_ov024_021feccc { short unknown_0_[8]; };
-extern struct Struct_ov024_021feccc data_ov024_021feccc;
+extern struct Struct_ov024_021feccc gInitialEnemyCombatantIndices_ov024_021feccc;
 
 // USA: func_ov024_021f2754
 extern "C" ARM int func_ov024_021f2754(struct Struct_ov024_021f2754* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	GameObject* var0 = GetEnemyByID_ov000_021536f8(arg0->unknown_0_, arg1);
 	if (!var0) return 0;
 	if (GetHPRatio_ov024_021db358(var0) < 0.5f) return 0;
-	struct Struct_ov024_021feccc var1 = data_ov024_021feccc;
+	struct Struct_ov024_021feccc var1 = gInitialEnemyCombatantIndices_ov024_021feccc;
 	int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var1.unknown_0_, 8, 1);
 	if (var2 <= 0) return 0;
 	*arg3 = 0;

@@ -7,13 +7,13 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* in
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
-extern unsigned short data_ov024_021fef7c;
+extern unsigned short gInitialEnemyCombatantIndices_ov024_021fef7c;
 
 // USA: func_ov024_021f1c64
 extern "C" ARM int func_ov024_021f1c64(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
     short var0[8];
     unsigned short* var1 = (unsigned short*)var0;
-    unsigned short* var2 = &data_ov024_021fef7c;
+    unsigned short* var2 = &gInitialEnemyCombatantIndices_ov024_021fef7c;
     int var3 = 8;
     do {
         unsigned short* var4 = var1++;

@@ -7,13 +7,13 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 
-extern unsigned short data_ov024_021feb34;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021feb34;
 
 // USA: func_ov024_021ee20c
 extern "C" ARM int func_ov024_021ee20c(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
     short var0[4];
     short* var1 = var0;
-    unsigned short* var2 = &data_ov024_021feb34;
+    unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021feb34;
     int var3 = 4;
     do {
         short* var4 = var1++;

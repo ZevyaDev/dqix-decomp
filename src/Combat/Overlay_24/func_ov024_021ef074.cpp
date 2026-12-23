@@ -29,7 +29,7 @@ struct Struct_ov024_021fea1c_2 { short unknown_0_[3]; };
 struct Struct_ov024_021fed1c { short unknown_0_[8]; };
 
 extern struct Struct_ov024_021fea1c_2 data_ov024_021fea1c[];
-extern struct Struct_ov024_021fed1c data_ov024_021fed1c;
+extern struct Struct_ov024_021fed1c gInitialEnemyGroupCombatantIndices_ov024_021fed1c;
 
 // USA: func_ov024_021ef074
 extern "C" ARM int func_ov024_021ef074(struct Struct_ov024_021ef074_3* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov024_021ef074(struct Struct_ov024_021ef074_3* arg0, int
     struct Struct_ov024_021fea1c_2 var1 = data_ov024_021fea1c[1];
     short var2 = 0;
     for (int var3 = 0; var3 < var0->unknown_1_4_; var3++) {
-        struct Struct_ov024_021fed1c var4 = data_ov024_021fed1c;
+        struct Struct_ov024_021fed1c var4 = gInitialEnemyGroupCombatantIndices_ov024_021fed1c;
         int var5 = func_ov000_0215ec80((int)arg0->unknown_0_, var4.unknown_0_, 8, var3 & 0xff, 1);
         if (var5 <= 0) continue;
         short var6 = 0;

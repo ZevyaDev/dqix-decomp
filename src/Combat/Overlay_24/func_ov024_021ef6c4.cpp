@@ -8,13 +8,13 @@ extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 
 struct Struct_ov024_021ef6c4 { int unknown_0_; };
 struct Struct_ov024_021feab4 { short unknown_0_[4]; };
-extern struct Struct_ov024_021feab4 data_ov024_021feab4;
+extern struct Struct_ov024_021feab4 gInitialPartyCombatantIndices_ov024_021feab4;
 
 struct Struct_ov024_021ef6c4_2 { signed int unknown_0_0_ : 3; signed int unknown_0_3_ : 3; signed int unknown_0_6_ : 26; };
 
 // USA: func_ov024_021ef6c4
 extern "C" ARM int func_ov024_021ef6c4(struct Struct_ov024_021ef6c4* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-    struct Struct_ov024_021feab4 var0 = data_ov024_021feab4;
+    struct Struct_ov024_021feab4 var0 = gInitialPartyCombatantIndices_ov024_021feab4;
 
     int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_0_, var0.unknown_0_, 4, 1);
     if (var1 <= 0) return 0;
