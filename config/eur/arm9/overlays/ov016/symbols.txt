@@ -1,6 +1,6 @@
 InitMovieScene_ov016_0218b5a0 kind:function(arm,size=0x20) addr:0x0218b5a0
 func_ov016_0218b5c0 kind:function(arm,size=0x4) addr:0x0218b5c0
-func_ov016_0218b5c4 kind:function(arm,size=0x6ac) addr:0x0218b5c4
+RunMovieScene_ov016_0218b5c4 kind:function(arm,size=0x6ac) addr:0x0218b5c4
 SetMainScreenOnTop_ov016_0218bc70 kind:function(arm,size=0x1c) addr:0x0218bc70
 AllocateMovieMemory_ov016_0218bc8c kind:function(arm,size=0x1c) addr:0x0218bc8c
 FreeMovieMemory_ov016_0218bca8 kind:function(arm,size=0x1c) addr:0x0218bca8

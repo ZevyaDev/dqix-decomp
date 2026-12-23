@@ -24,7 +24,7 @@
 struct Struct_ov021_0218bb30
 {
     char unknown_0_[0x40];
-    void* unknown_40_;
+    void* pCreationMenu_40_;
 };
 
 extern "C" void ResetGeometryEngine_020c52e8();
@@ -36,22 +36,22 @@ extern "C" void* func_0203bd08();
 extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 
-// USA: func_ov021_0218bb30
-extern "C" ARM void func_ov021_0218bb30(Struct_ov021_0218bb30* arg0)
+// USA: DrawHeroCreationScene_ov021_0218bb30
+extern "C" ARM void DrawHeroCreationScene_ov021_0218bb30(Struct_ov021_0218bb30* scene)
 {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_020100bc(var0);
+    GameState* gameState = GameState::GetInstance();
+    void* camera = func_020100bc(gameState);
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 8;
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x10;
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x20;
-    if (var1 != NULL)
-        UpdateCamera_0202e0a4(var1);
+    if (camera != NULL)
+        UpdateCamera_0202e0a4(camera);
     Nitro3DRenderConfig::SubmitToFifo();
     Nitro3D_FlushFifoQueue();
-    func_ov009_02184c30(arg0->unknown_40_);
-    func_ov009_02184bbc(arg0->unknown_40_);
+    func_ov009_02184c30(scene->pCreationMenu_40_);
+    func_ov009_02184bbc(scene->pCreationMenu_40_);
     CleanInvalidateOAMBuffers_0203bd88(func_0203bd08());
     Swap3DBuffers_020d86d0(1, 0);
 }
