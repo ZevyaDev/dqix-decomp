@@ -18,7 +18,7 @@ struct Struct_ov031_0224e60c {
 extern Struct_ov031_0224e60c gConnectionTest_ov031_0224e60c;
 extern unsigned char gConnectionTestAllocDebugLabel_ov031_0224a038;
 extern unsigned char data_ov031_0224a04c;
-extern "C" void VectorizedMemset(void* dst, int val, int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 struct Struct_01ffd34c;
 struct Mutex;
 void ZeroInitializeMutex(Mutex*);

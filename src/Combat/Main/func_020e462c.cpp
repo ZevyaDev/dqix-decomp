@@ -5,7 +5,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 extern char gStringFormat_020f2dc8;
 extern char gApostropheTag_020f2dcb;
