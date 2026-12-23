@@ -10,8 +10,8 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_020a1e54(int isPreviousReloaded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_020a1e54(int arg0);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern int gMainHeap_02114e20;
 
