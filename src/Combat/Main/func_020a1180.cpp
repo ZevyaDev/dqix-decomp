@@ -30,7 +30,7 @@ struct Struct_020a1568* data_02109d98;
 SafeAllocator* data_02109d9c;
 short* data_02109da0;
 
-extern const char data_020f1914[];
+extern const char gStringFormat_020f1914[];
 
 // USA: func_020a1180
 extern "C" ARM int func_020a1180(Script::Parameter* arg0, int arg1) {
@@ -75,7 +75,7 @@ extern "C" ARM int func_020a1180(Script::Parameter* arg0, int arg1) {
     const char* var3 = arg0[5].ToString();
     int var4 = func_020d2ff0(var3);
     var0.unknown_4_ = (int)data_02109d9c->Allocate(var4 + 1);
-    sprintf((char*)var0.unknown_4_, data_020f1914, var3);
+    sprintf((char*)var0.unknown_4_, gStringFormat_020f1914, var3);
     ((char*)var0.unknown_4_)[var4] = 0;
     AppendAccoladeEntry_020a1568(data_02109d98, (struct Struct_020a1180_2*)&var0);
 

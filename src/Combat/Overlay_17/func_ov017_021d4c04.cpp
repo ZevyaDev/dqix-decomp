@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern const char data_ov017_021d82d4[];
+extern const char gGlobalsScriptSignature_ov017_021d82d4[];
 
 struct ScriptVM_ov017_021d4c04 {
     int unknown_0_;
@@ -30,7 +30,7 @@ extern "C" ARM void InitScriptVM_ov017_021d4c04(struct ScriptVM_ov017_021d4c04* 
     scriptVM->pCallStackEnd_2c_ = callStackCapacity * 0xc + scriptVM->pCallStack_24_;
     scriptVM->pScriptData_44_ = scriptData;
     scriptVM->pCode_48_ = (char*)scriptData + *(int*)((char*)scriptData + 8);
-    if (strncmp((char*)scriptVM->pScriptData_44_, data_ov017_021d82d4, 3) != 0) return;
+    if (strncmp((char*)scriptVM->pScriptData_44_, gGlobalsScriptSignature_ov017_021d82d4, 3) != 0) return;
     scriptVM->unknown_0_ = 2;
     scriptVM->pGlobals_1c_ = scriptVM->pValueStack_10_;
     scriptVM->pValueStack_10_ = scriptVM->pValueStack_10_ + *(int*)((char*)scriptVM->pScriptData_44_ + 0x18) * 8;

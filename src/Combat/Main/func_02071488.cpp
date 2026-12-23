@@ -11,7 +11,7 @@ struct Struct_02013fb4 {
 
 struct Struct_0201f040_3;
 
-extern int data_020f0b80;
+extern int gEventListScriptOpcodes_020f0b80;
 
 struct Struct_02108d70_4 {
     short unknown_0_;
@@ -45,7 +45,7 @@ extern "C" ARM int func_02071488(struct Struct_02013fb4* arg0, int arg1, int arg
     data_02108d70.unknown_4_ = 0;
 
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0b80);
+    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gEventListScriptOpcodes_020f0b80);
     ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg0, arg1);
     ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
 

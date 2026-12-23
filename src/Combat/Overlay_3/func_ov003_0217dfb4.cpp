@@ -47,7 +47,7 @@ extern "C" unsigned char* FindTextWindow_0205d81c(struct TextWindowManager_0205d
 extern "C" void SetTextWindowPageNumberShown_02050400(unsigned char* textWindow, int isShown);
 extern "C" void SetTextWindowPage_0205042c(unsigned char* textWindow, unsigned char page);
 extern "C" void SetTextWindowPageCount_02050440(unsigned char* textWindow, int pageCount);
-extern const char data_ov003_02180c7f[];
+extern const char gMenuEntrySeparatorText_ov003_02180c7f[];
 
 // USA: func_ov003_0217dfb4
 extern "C" ARM void func_ov003_0217dfb4(struct Struct_ov003_0217dfb4_2* arg0) {
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov003_0217dfb4(struct Struct_ov003_0217dfb4_2* arg0) {
         const char* var5 = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_cc_))->GetString((short)(arg0->unknown_18_[var3] + 100)));
         AppendMenuEntry_02041b70(var0, var3 % 6, var5);
         if (var3 != var2 - 1) {
-            AppendText_02042058(var0, data_ov003_02180c7f);
+            AppendText_02042058(var0, gMenuEntrySeparatorText_ov003_02180c7f);
         }
     }
     if (arg0->unknown_32_ > 1) {

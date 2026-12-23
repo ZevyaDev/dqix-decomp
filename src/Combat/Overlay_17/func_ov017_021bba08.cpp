@@ -12,7 +12,7 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 
-extern char data_ov017_021d7d7e[0xc];
+extern char gInEventScriptFileName_ov017_021d7d7e[0xc];
 
 struct Struct_ov017_021bba08 {
     char unknown_0_[0xc];
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov017_021bba08(struct Struct_ov017_021bba08* arg0, unsi
     arg0->unknown_1a_ = *(unsigned short*)arg1;
     memcpy(arg0->unknown_1e_, arg1 + 5, 7);
 
-    memcpy(arg0->unknown_3e_, data_ov017_021d7d7e, 0xc);
+    memcpy(arg0->unknown_3e_, gInEventScriptFileName_ov017_021d7d7e, 0xc);
 
     arg0->unknown_4a_ = 100;
     arg0->unknown_4c_ = 200;

@@ -659,8 +659,8 @@ gLegacyBossGiftModelPath_ov003_021801e0 kind:data(any) addr:0x021801e0
 gLegacyBossGiftAnimationName_ov003_021801f8 kind:data(any) addr:0x021801f8
 gLevelTextFormat_ov003_021801fc kind:data(any) addr:0x021801fc
 gLegacyBossMapNameFormat_ov003_02180201 kind:data(any) addr:0x02180201
-data_ov003_02180208 kind:data(any) addr:0x02180208
-data_ov003_02180215 kind:data(any) addr:0x02180215
+gFirstEntryTagFormat_ov003_02180208 kind:data(any) addr:0x02180208
+gSecondEntryTagFormat_ov003_02180215 kind:data(any) addr:0x02180215
 gTopMenuBGPath_ov003_02180222 kind:data(any) addr:0x02180222
 gGuestListSpritePath_ov003_02180235 kind:data(any) addr:0x02180235
 gGuestListLayoutPath_ov003_02180249 kind:data(any) addr:0x02180249
@@ -928,7 +928,7 @@ data_ov003_02180624 kind:data(any) addr:0x02180624
 data_ov003_02180656 kind:data(any) addr:0x02180656
 data_ov003_0218068b kind:data(any) addr:0x0218068b
 data_ov003_021806c8 kind:data(any) addr:0x021806c8
-data_ov003_0218070c kind:data(any) addr:0x0218070c
+gTagModeStateHandlers_ov003_0218070c kind:data(any) addr:0x0218070c
 data_ov003_0218076c kind:data(any) addr:0x0218076c
 data_ov003_021807e0 kind:data(any) addr:0x021807e0
 data_ov003_02180854 kind:data(any) addr:0x02180854
@@ -969,12 +969,12 @@ gRoomSelectSpritePath_ov003_02180c2c kind:data(any) addr:0x02180c2c
 gTopMenuBGPath_ov003_02180c43 kind:data(any) addr:0x02180c43
 gRoomSelectStringPath_ov003_02180c56 kind:data(any) addr:0x02180c56
 gRoomSelectStringFileName_ov003_02180c6f kind:data(any) addr:0x02180c6f
-data_ov003_02180c7f kind:data(any) addr:0x02180c7f
+gMenuEntrySeparatorText_ov003_02180c7f kind:data(any) addr:0x02180c7f
 data_ov003_02180ca0 kind:bss addr:0x02180ca0
 data_ov003_02180ca4 kind:bss addr:0x02180ca4
 data_ov003_02180cb8 kind:bss addr:0x02180cb8
 data_ov003_02180cc0 kind:bss addr:0x02180cc0
-data_ov003_02180cc4 kind:bss addr:0x02180cc4
+gIsTagModeStateHandlersInitialized_ov003_02180cc4 kind:bss addr:0x02180cc4
 data_ov003_02180cc8 kind:bss addr:0x02180cc8
 data_ov003_02180cd0 kind:bss addr:0x02180cd0
 data_ov003_02180ce0 kind:bss addr:0x02180ce0

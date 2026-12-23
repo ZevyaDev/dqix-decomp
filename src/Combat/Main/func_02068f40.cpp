@@ -9,7 +9,7 @@ extern "C" char* func_02068e1c(char* arg0, char* arg1, char* arg2, char* arg3);
 extern "C" ARM void func_02068ea0(signed char* arg0, char* arg1);
 
 extern char data_020e833c[];
-extern char data_020f08ff[];
+extern char gConditionTag_020f08ff[];
 
 struct Struct_02068f40 {
     signed char unknown_0_[4];
@@ -31,7 +31,7 @@ extern "C" ARM int func_02068f40(void* arg0, char* arg1, char* arg2, unsigned ch
         if (var5 == 0) {
             break;
         }
-        if (var5 == '<' && StringStartsWithIgnoreCase_020d85dc(arg1, data_020f08ff) != 0
+        if (var5 == '<' && StringStartsWithIgnoreCase_020d85dc(arg1, gConditionTag_020f08ff) != 0
             && func_020424ac(arg1) != 0) {
             char* var6 = arg1;
             Struct_02068f40* var7 = (Struct_02068f40*)data_020e833c;

@@ -25,7 +25,7 @@ extern "C" void func_0202ec84(void*, struct Struct_02015ef4*, int*, int*);
 extern "C" void SetSPRSpritePosition_0203a46c(struct SPRSprite_0203a46c*, int, int, int);
 extern "C" void SetSPRSpriteScale_0203a47c(unsigned int*, unsigned int, unsigned int, unsigned int);
 
-extern const int data_020e7830[5];
+extern const int gNumberPopupDigitScaleBoosts_020e7830[5];
 
 struct Struct_0203a0b4_2 {
     struct SPRSprite_0203a46c unknown_0_;
@@ -96,7 +96,7 @@ extern "C" ARM void func_0203a0b4(struct Struct_0203a0b4* arg0) {
                     var18 = 0;
                     var13 = false;
                 } else if (var18 < 5) {
-                    int var19 = data_020e7830[var18];
+                    int var19 = gNumberPopupDigitScaleBoosts_020e7830[var18];
                     var17 = var19 + 0x1000;
                     var14 = (int)(((long long)var19 * -0x4000 + 0x800) >> 12);
                     var15 = (int)(((long long)var19 * -0x8000 + 0x800) >> 12);

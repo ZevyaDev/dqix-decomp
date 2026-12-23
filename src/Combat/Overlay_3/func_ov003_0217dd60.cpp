@@ -86,7 +86,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, char* text, int arg
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 
-extern const char data_ov003_02180c7f[];
+extern const char gMenuEntrySeparatorText_ov003_02180c7f[];
 
 // USA: func_ov003_0217dd60
 #if defined(jpn)
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov003_0217dd60(struct Struct_ov003_0217dd60_2* arg0) {
         const char* var9 = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_c8_))->GetString((short)(arg0->unknown_14_[var7] + 100)));
         AppendMenuEntry_02041b70(var0, var7 % 6, var9);
         if (var7 != var6 - 1) {
-            AppendText_02042058(var0, data_ov003_02180c7f);
+            AppendText_02042058(var0, gMenuEntrySeparatorText_ov003_02180c7f);
         }
     }
     if (arg0->unknown_2e_ > 1) {
@@ -211,7 +211,7 @@ extern "C" ARM void func_ov003_0217dd60(struct Struct_ov003_0217dd60_2* arg0) {
         const char* var24 = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_cc_))->GetString((short)(arg0->unknown_18_[var22] + 100)));
         AppendMenuEntry_02041b70(var13, var22 % 6, var24);
         if (var22 != var21 - 1) {
-            AppendText_02042058(var13, data_ov003_02180c7f);
+            AppendText_02042058(var13, gMenuEntrySeparatorText_ov003_02180c7f);
         }
     }
     if (arg0->unknown_32_ > 1) {

@@ -16,7 +16,7 @@ struct Struct_ov017_021b3444;
 extern "C" unsigned char func_ov017_021b354c(Struct_ov017_021b3444* arg0);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
-extern int data_ov017_021d7ab6;
+extern int gItemBattleParamPath_ov017_021d7ab6;
 extern short data_ov017_021d6b56;
 extern short data_ov017_021d6b54;
 
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov017_021b3678(struct Struct_ov017_021b3678* arg0) {
         if (var3) {
             *(unsigned char*)(var3 + 0x56e) = 0;
         }
-        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&data_ov017_021d7ab6), (SafeAllocator*)(0));
+        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gItemBattleParamPath_ov017_021d7ab6), (SafeAllocator*)(0));
         return 1;
     }
 
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov017_021b3678(struct Struct_ov017_021b3678* arg0) {
         if (var10 == var11) {
             continue;
         }
-        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&data_ov017_021d7ab6), (SafeAllocator*)(0));
+        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gItemBattleParamPath_ov017_021d7ab6), (SafeAllocator*)(0));
         return 1;
     }
     return 1;

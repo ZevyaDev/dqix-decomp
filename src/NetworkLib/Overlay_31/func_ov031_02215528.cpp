@@ -21,11 +21,11 @@ extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned in
 extern "C" ARM unsigned int func_ov031_022135ac(unsigned int arg0);
 extern "C" ARM unsigned int func_ov031_022155e8(unsigned char* arg0);
 extern "C" ARM unsigned int func_ov031_0221563c(int arg0);
-extern unsigned char data_ov031_02246028[0x58];
+extern unsigned char gInitialNetworkStartupSettings_ov031_02246028[0x58];
 
 // USA: func_ov031_02215528
 extern "C" ARM void func_ov031_02215528(Struct_ov031_02215528* arg0, unsigned char* arg1, Struct_ov031_02215528_2* arg2) {
-	VectorizedInvertedMemcpy(data_ov031_02246028, arg2, 0x58);
+	VectorizedInvertedMemcpy(gInitialNetworkStartupSettings_ov031_02246028, arg2, 0x58);
 	arg2->unknown_4_ = arg0->unknown_0_;
 	arg2->unknown_8_ = arg0->unknown_4_;
 	if (arg1[0xd0d] >= 6) {

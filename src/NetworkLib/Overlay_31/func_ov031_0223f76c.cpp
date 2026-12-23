@@ -8,7 +8,7 @@ extern "C" int func_ov031_0223e42c(int);
 extern "C" int func_ov031_022411e4(Struct_ov031_0223ea84*, const char*, char**);
 extern "C" int func_ov031_0223e54c(signed char*, const char*, int);
 extern "C" int func_ov031_0223fb8c(const char*, int);
-extern const char data_ov031_0224c760[];
+extern const char gContentLengthHeader_ov031_0224c760[];
 struct Struct_ov031_0223f76c {
     char unknown_0_[33];
     short unknown_22_[51];
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
     char* var1;
     int var2 = 0;
     func_ov031_0223fb60(arg1->unknown_10_, arg1->unknown_14_ * sizeof(Struct_ov031_0223f76c));
-    if (func_ov031_022411e4(arg0, data_ov031_0224c760, &var1) > 0) {
+    if (func_ov031_022411e4(arg0, gContentLengthHeader_ov031_0224c760, &var1) > 0) {
         if (var1[0] == '0' && var1[1] == 0) return 1;
     }
     int var3 = func_ov031_022412e8(arg0, &var0);

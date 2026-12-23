@@ -6,7 +6,7 @@ extern "C" void UpdateAccoladeBanner_ov023_021ecbe8(void* arg0);
 extern "C" void UpdateAccoladeSweep_ov023_021ece9c(void* display);
 
 struct Struct_ov023_021fe0f0 { unsigned int unknown_0_; unsigned int unknown_4_; };
-extern struct Struct_ov023_021fe0f0 data_ov023_021fe0f0[];
+extern struct Struct_ov023_021fe0f0 gAccoladeDisplayStateMethods_ov023_021fe0f0[];
 
 // USA: UpdateAccoladeDisplay_ov023_021eb43c
 extern "C" ARM void UpdateAccoladeDisplay_ov023_021eb43c(void* display) {
@@ -16,8 +16,8 @@ extern "C" ARM void UpdateAccoladeDisplay_ov023_021eb43c(void* display) {
         UpdateTextWindowManager_0205d0e0((char*)display + 0xc4, ticks);
     }
     unsigned char state = *((unsigned char*)display + 0x431);
-    if (data_ov023_021fe0f0[state].unknown_0_ == 0) return;
-    struct Struct_ov023_021fe0f0* stateMethod = &data_ov023_021fe0f0[state];
+    if (gAccoladeDisplayStateMethods_ov023_021fe0f0[state].unknown_0_ == 0) return;
+    struct Struct_ov023_021fe0f0* stateMethod = &gAccoladeDisplayStateMethods_ov023_021fe0f0[state];
     void* adjustedThis = (char*)display + ((int)stateMethod->unknown_4_ >> 1);
     void (*stateFunction)(void*);
     if (stateMethod->unknown_4_ & 1) {

@@ -65,7 +65,7 @@ extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc* subScreenDispla
 extern "C" void func_02027bac(Struct_02027bac* arg0, unsigned char arg1);
 extern "C" void SetupStorySoFarMenu_ov004_0216ae2c(SafeAllocator* allocator, void* menu);
 extern char gSoundEffectManager_02108760;
-extern char data_ov017_021d76dc;
+extern char gStorySoFarMenuFileName_ov017_021d76dc;
 
 struct Struct_ov017_021d6a80 {
     short unknown_0_[5];
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov017_021a51a4(Struct_ov017_021a51a4_4* arg0) {
     var1->unknown_b2_ = 0;
     var2 = arg0->unknown_3b4c_;
     ResetMenuTask_ov017_021b2174(var2);
-    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var2, &data_ov017_021d76dc);
+    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var2, &gStorySoFarMenuFileName_ov017_021d76dc);
     SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)SetupStorySoFarMenu_ov004_0216ae2c, OVERLAY_ID(4));
     AppendToQueue_020469b4(arg0->unknown_36fc_, (QueueNode_0201bdac*)var2);
     RestartMapDisplay_020dc2d0(3);

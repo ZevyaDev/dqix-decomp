@@ -6,13 +6,13 @@
 extern "C" unsigned long long func_ov023_021f6324(int arg0, unsigned char* arg1);
 extern "C" void InitRC4State_ov031_022118a8(void* state, unsigned char* key, int keyLength);
 extern "C" void ApplyRC4Keystream_ov031_02211938(unsigned char* ctx, const unsigned char* in, int len, unsigned char* out);
-extern unsigned char data_ov023_021fe3c8[];
+extern unsigned char gRC4Key_ov023_021fe3c8[];
 
 struct Struct_0201f040;
 struct Struct_0201f040_2;
 struct Struct_02013fb4;
 struct Struct_0201f040_3;
-extern int data_ov023_021fe34c;
+extern int gDownloadScriptOpcodes_ov023_021fe34c;
 
 struct Struct_ov023_021fff08_13 { char unknown_0_[0x8]; char* unknown_8_; char* unknown_c_; };
 extern struct Struct_ov023_021fff08_13 data_ov023_021fff08;
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov023_021f6058(unsigned char* arg0, int arg1, unsigned c
         return 0;
     }
     char var1[0x104];
-    char* var2 = (char*)data_ov023_021fe3c8;
+    char* var2 = (char*)gRC4Key_ov023_021fe3c8;
     int var3 = strlen(var2);
     InitRC4State_ov031_022118a8(var1, (unsigned char*)var2, var3);
     ApplyRC4Keystream_ov031_02211938((unsigned char*)var1, arg0, arg1 - 4, arg2);
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov023_021f6058(unsigned char* arg0, int arg1, unsigned c
     data_ov023_021fff08.unknown_8_ = (char*)arg0;
     var5->unknown_10c_0_ &= ~0x240;
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_ov023_021fe34c);
+    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gDownloadScriptOpcodes_ov023_021fe34c);
     ((Script*)((struct Struct_0201f040_2*)var0))->Load((struct Struct_02013fb4*)arg2, arg1 - 4);
     ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
     return 1;

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned long long data_ov031_02249440[16] __attribute__((aligned(4)));
+extern unsigned long long gDecimalPlaceValues64_ov031_02249440[16] __attribute__((aligned(4)));
 
 // USA: func_ov031_0223fba4
 extern "C" ARM int func_ov031_0223fba4(char* arg0, unsigned long long arg1, int arg2) {
@@ -10,7 +10,7 @@ extern "C" ARM int func_ov031_0223fba4(char* arg0, unsigned long long arg1, int 
     var0 = 0;
     int var2 = 0;
     do {
-        unsigned long long var3 = data_ov031_02249440[var0];
+        unsigned long long var3 = gDecimalPlaceValues64_ov031_02249440[var0];
         if (arg1 >= var3) {
             unsigned int var4 = arg1 / var3;
             unsigned long long var5 = var4 * var3;

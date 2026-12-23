@@ -21,7 +21,7 @@ extern "C" void RunZoneMonsterIdsScript_0209c008(void* monsterIds, struct Struct
 extern "C" void ClearZoneMonsterIds_0209bffc(void* monsterIds);
 extern "C" void AddZoneMonsterId_0209c08c(Struct_0209c08c* monsterIds, unsigned short monsterId);
 
-extern const char data_ov017_021d7b5d;
+extern const char gFieldEncounterScriptPath_ov017_021d7b5d;
 
 struct Struct_ov017_021b4dc8 {
     unsigned short unknown_0_;
@@ -90,6 +90,6 @@ extern "C" ARM void func_ov017_021b4dc8(struct Struct_ov017_021b4dc8_2* arg0) {
 
     var2->RemoveTask(arg0->unknown_c_);
     arg0->unknown_c_ = -1;
-    arg0->unknown_c_ = var2->QueueLoadFile(&data_ov017_021d7b5d, 0);
+    arg0->unknown_c_ = var2->QueueLoadFile(&gFieldEncounterScriptPath_ov017_021d7b5d, 0);
     arg0->unknown_10_ = 4;
 }

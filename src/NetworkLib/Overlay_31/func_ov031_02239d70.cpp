@@ -17,7 +17,7 @@ struct Struct_ov031_02239d70_2 {
     unsigned short unknown_a_;
 };
 
-extern int data_ov031_0224c44c;
+extern int gChannelMeasurementLogFormat_ov031_0224c44c;
 
 // USA: func_ov031_02239d70
 extern "C" ARM void func_ov031_02239d70(Struct_ov031_02239d70_2* arg0) {
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_02239d70(Struct_ov031_02239d70_2* arg0) {
         return;
     }
     if (data_ov031_02290d18.unknown_0_ != 0) {
-        data_ov031_02290d18.unknown_0_(0x8000000, &data_ov031_0224c44c, arg0->unknown_8_, arg0->unknown_a_);
+        data_ov031_02290d18.unknown_0_(0x8000000, &gChannelMeasurementLogFormat_ov031_0224c44c, arg0->unknown_8_, arg0->unknown_a_);
     }
     unsigned short var1 = arg0->unknown_8_;
     unsigned short var2 = arg0->unknown_a_;

@@ -48,7 +48,7 @@ struct Struct_ov023_021e49a4 {
 extern "C" MessageWindow_02045cac* GetMessageWindow_020421a0();
 extern "C" void ClearMessageGlyphs_02045cac(MessageWindow_02045cac*);
 extern "C" int func_ov023_021e4250(char*);
-extern const char data_ov023_021fdcd8[];
+extern const char gRevocationCountTagFormat_ov023_021fdcd8[];
 extern "C" {
 void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02045cac*, const char*, unsigned short*, int);
 int func_020420e8(const char*, int);
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov023_021e49a4(Struct_ov023_021e49a4_4* arg0) {
             char var16[16];
             __clear(var16, 16);
             if (var15 != 0) {
-                sprintf(var16, data_ov023_021fdcd8, func_ov023_021e4250((char*)var12));
+                sprintf(var16, gRevocationCountTagFormat_ov023_021fdcd8, func_ov023_021e4250((char*)var12));
             }
             ConvertTextToMessageGlyphs_02045d14(var5, var16, var2[var11], 0);
             UpdateMessageWindowGraphics_020439b0(var5, 0);

@@ -921,7 +921,7 @@ gModelAnimationConfigFileNameFormat_ov023_021fdd58 kind:data(any) addr:0x021fd00
 gAdventureRecordStringPath_ov023_jpn_021fd018 kind:data(any) addr:0x021fd018
 gAdventureRecordBGPath_ov023_021fdd99 kind:data(any) addr:0x021fd032
 data_ov023_021fddb8 kind:data(any) addr:0x021fd04c
-data_ov023_021fe0f0 kind:data(any) addr:0x021fd384
+gAccoladeDisplayStateMethods_ov023_021fe0f0 kind:data(any) addr:0x021fd384
 gAccoladeStringPath_ov023_jpn_021fd39c kind:data(any) addr:0x021fd39c
 gTopMenuBGPath_ov023_021fe131 kind:data(any) addr:0x021fd3b5
 data_ov023_021fe144 kind:data(any) addr:0x021fd3c8
@@ -942,13 +942,13 @@ gBattleQuestScriptPathFormat_ov023_021fe2f7 kind:data(any) addr:0x021fd5bd
 data_ov023_021fe316 kind:data(any) addr:0x021fd5dc
 data_ov023_021fe334 kind:data(any) addr:0x021fd5f8
 data_ov023_021fd5fc kind:data(any) addr:0x021fd5fc
-data_ov023_021fe34c kind:data(any) addr:0x021fd610
+gDownloadScriptOpcodes_ov023_021fe34c kind:data(any) addr:0x021fd610
 gInfoDownloadCategoryKeyword_ov023_021fe3ac kind:data(any) addr:0x021fd670
 gMessageDownloadCategoryKeyword_ov023_021fe3b1 kind:data(any) addr:0x021fd675
 data_ov023_021fe3b5 kind:data(any) addr:0x021fd679
 gDQVCDownloadCategoryKeyword_ov023_021fe3ba kind:data(any) addr:0x021fd67e
 gQuestDownloadCategoryKeyword_ov023_021fe3c2 kind:data(any) addr:0x021fd686
-data_ov023_021fe3c8 kind:data(any) addr:0x021fd68c
+gRC4Key_ov023_021fe3c8 kind:data(any) addr:0x021fd68c
 data_ov023_021fd69d kind:data(any) addr:0x021fd69d
 data_ov023_021fd6a5 kind:data(any) addr:0x021fd6a5
 data_ov023_021fe3e4 kind:data(any) addr:0x021fd6b8

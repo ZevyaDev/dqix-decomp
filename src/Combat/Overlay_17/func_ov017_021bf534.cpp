@@ -9,7 +9,7 @@ extern "C" void func_ov017_0218d5ac(void* arg0);
 
 typedef int (*Type_ov017_021bf534)(void*);
 struct Struct_ov017_021d6cc4 { Type_ov017_021bf534 unknown_0_[9]; };
-extern Struct_ov017_021d6cc4 data_ov017_021d6cc4;
+extern Struct_ov017_021d6cc4 gLootContainerStepHandlers_ov017_021d6cc4;
 
 struct Struct_ov017_021bf534 {
     unsigned char unknown_0_;
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov017_021bf534(struct Struct_ov017_021bf534* arg0) {
         func_ov017_0218d5ac(var2);
     }
 
-    Struct_ov017_021d6cc4 var3 = data_ov017_021d6cc4;
+    Struct_ov017_021d6cc4 var3 = gLootContainerStepHandlers_ov017_021d6cc4;
     Type_ov017_021bf534 var4 = var3.unknown_0_[arg0->unknown_a_];
     if (var4) {
         arg0->unknown_a_ = (unsigned char)var4(arg0);

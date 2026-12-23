@@ -608,7 +608,7 @@ data_ov003_0217ea89 kind:data(any) addr:0x0217ea89
 data_ov003_0217ea90 kind:data(any) addr:0x0217ea90
 data_ov003_0217eaac kind:data(any) addr:0x0217eaac
 data_ov003_0217eabf kind:data(any) addr:0x0217eabf
-data_ov003_0218070c kind:data(any) addr:0x0217ead8
+gTagModeStateHandlers_ov003_0218070c kind:data(any) addr:0x0217ead8
 gCanvassingSpritePath_ov003_jpn_0217eb38 kind:data(any) addr:0x0217eb38
 gCanvassingBGPath_ov003_jpn_0217eb4c kind:data(any) addr:0x0217eb4c
 gFourDigitDecimalFormat_ov003_021809f4 kind:data(any) addr:0x0217eb62
@@ -645,11 +645,11 @@ data_ov003_0217ee8c kind:data(any) addr:0x0217ee8c
 gRoomSelectSpritePath_ov003_jpn_0217eecc kind:data(any) addr:0x0217eecc
 gTopMenuBGPath_ov003_jpn_0217eee3 kind:data(any) addr:0x0217eee3
 gRoomSelectStringPath_ov003_jpn_0217eef6 kind:data(any) addr:0x0217eef6
-data_ov003_02180c7f kind:data(any) addr:0x0217ef0f
+gMenuEntrySeparatorText_ov003_02180c7f kind:data(any) addr:0x0217ef0f
 data_ov003_02180ca0 kind:bss addr:0x0217ef20
 data_ov003_02180ca4 kind:bss addr:0x0217ef24
 data_ov003_0217ef38 kind:bss addr:0x0217ef38
-data_ov003_02180cc4 kind:bss addr:0x0217ef3c
+gIsTagModeStateHandlersInitialized_ov003_02180cc4 kind:bss addr:0x0217ef3c
 data_ov003_0217ef40 kind:bss addr:0x0217ef40
 data_ov003_02180cd0 kind:bss addr:0x0217ef48
 data_ov003_02180ce0 kind:bss addr:0x0217ef58
