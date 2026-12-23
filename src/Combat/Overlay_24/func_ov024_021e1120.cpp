@@ -10,9 +10,9 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021e1120 {
-	unsigned int unknown_0_0_ : 10;
-	unsigned int unknown_1_2_ : 10;
-	unsigned int unknown_2_4_ : 10;
+	unsigned int firstMessageId_0_0_ : 10;
+	unsigned int secondMessageId_1_2_ : 10;
+	unsigned int thirdMessageId_2_4_ : 10;
 	unsigned int unknown_3_6_ : 2;
 };
 
@@ -28,9 +28,9 @@ extern "C" ARM void* ApplyHolyImpregnableEffect_ov024_021e1120(struct Struct_ov0
 	unsigned short var2;
 	if (var1 != 0 && arg6 != 0) {
 		SetHolyImpregnable_02088ccc((unsigned char*)var0->currentStats_);
-		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.unknown_2_4_, arg3->resultMessageIds_24_.unknown_0_0_);
+		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {
-		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.unknown_1_2_, arg3->resultMessageIds_24_.unknown_2_4_);
+		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* var3 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var3) return 0;

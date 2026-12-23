@@ -13,19 +13,19 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021dde08_2 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
+    unsigned int secondMessageId_1_2_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 struct Struct_ov024_021dde08_3 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021dde08_4 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
 struct Struct_ov024_021dde08 {
     char unknown_0_[0x20];
-    struct Struct_ov024_021dde08_2 unknown_20_;
-    struct Struct_ov024_021dde08_2 unknown_24_;
+    struct Struct_ov024_021dde08_2 messageIds_20_;
+    struct Struct_ov024_021dde08_2 resultMessageIds_24_;
     char unknown_28_[0x30 - 0x28];
-    short unknown_30_;
+    short stages_30_;
 };
 
 // USA: ApplyEvasionBuffEffect_ov024_021dde08
@@ -34,7 +34,7 @@ extern "C" ARM void* ApplyEvasionBuffEffect_ov024_021dde08(struct Struct_ov024_0
 	if (!var0) return 0;
 	int var1 = 0;
 	if (arg6 != 0) {
-		int var2 = arg3->unknown_30_;
+		int var2 = arg3->stages_30_;
 		if (var2 < -2) var2 = -2;
 		if (var2 > 2) var2 = 2;
 		int var3 = 0;
@@ -46,9 +46,9 @@ extern "C" ARM void* ApplyEvasionBuffEffect_ov024_021dde08(struct Struct_ov024_0
 	}
 	unsigned short var4 = 0;
 	if (var1 != 0) {
-		var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
+		var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 	} else {
-		var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+		var4 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
 	void* var5 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 	if (!var5) return 0;

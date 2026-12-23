@@ -18,9 +18,9 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021dff3c_4 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
+    unsigned int secondMessageId_1_2_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -28,10 +28,10 @@ struct Struct_ov024_021dff3c { unsigned char unknown_0_0_ : 7; unsigned char unk
 struct Struct_ov024_021dff3c_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021dff3c_3 {
     char unknown_0_[0x20];
-    struct Struct_ov024_021dff3c_4 unknown_20_;
-    struct Struct_ov024_021dff3c_4 unknown_24_;
+    struct Struct_ov024_021dff3c_4 messageIds_20_;
+    struct Struct_ov024_021dff3c_4 resultMessageIds_24_;
     char unknown_28_[0x30 - 0x28];
-    short unknown_30_;
+    short fourceType_30_;
 };
 
 // USA: ApplyFourceEffect_ov024_021dff3c
@@ -39,10 +39,10 @@ extern "C" ARM void* ApplyFourceEffect_ov024_021dff3c(struct Struct_ov024_021dff
     GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     unsigned short var1;
-    if (arg3->unknown_30_ > 0) {
+    if (arg3->fourceType_30_ > 0) {
         if (func_0208869c((unsigned char*)var0->currentStats_) && arg6 != 0) {
-            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
-            switch (arg3->unknown_30_) {
+            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
+            switch (arg3->fourceType_30_) {
                 case 1:
                     SetFireFource_020886dc((struct Struct_020886dc*)var0->currentStats_);
                     break;
@@ -60,10 +60,10 @@ extern "C" ARM void* ApplyFourceEffect_ov024_021dff3c(struct Struct_ov024_021dff
                     break;
             }
         } else {
-            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
         }
     } else {
-        var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+        var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
     }
     void* var2 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var2) return 0;
