@@ -10,7 +10,7 @@ extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 extern "C" int func_ov017_021bbbe4(void* arg0);
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
 extern SafeAllocator* data_ov001_021658b8[8];
-extern char data_ov001_021657df[];
+extern char gMapModelPathFormat_ov001_021657df[];
 struct ObjectArchiveLoadInfo;
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
 struct Struct_0203d028_18;
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov001_0216066c(void* arg0) {
     var7 = *(int*)((char*)var7 + 0x3000 + 0x734);
 #endif
     var7 = func_ov017_021bbbe4((void*)var7);
-    sprintf(var0, data_ov001_021657df, var7 + 0x4);
+    sprintf(var0, gMapModelPathFormat_ov001_021657df, var7 + 0x4);
     BackgroundLoader::AddLockGlobal();
     var3 = LoadFileToScratchSpace_ov001_0215a750(var0, &var2);
     if (var3 == 0) {

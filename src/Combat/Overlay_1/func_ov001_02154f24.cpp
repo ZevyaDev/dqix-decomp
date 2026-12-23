@@ -78,17 +78,17 @@ extern "C" void AddEventSyncEntry_020e392c(EventSyncEntry_020e385c*, int, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void AddEventSyncPlayer_020e39d4(EventSyncEntry_020e385c*, int, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
-extern const char data_ov001_02164bef[];
+extern const char gZoneEntryEventPathFormat_ov001_02164bef[];
 extern const char data_ov001_02164c01[];
-extern const char data_ov001_02164c13[];
+extern const char gEventPathFormat_ov001_02164c13[];
 #if defined(jpn)
 extern const char data_ov001_021661c1[];
 #else
-extern const char data_ov001_02164c21[];
+extern const char gGP2Extension_ov001_02164c21[];
 #endif
-extern const char data_ov001_02164c26[];
-extern const char data_ov001_02164c2d[];
-extern const char data_ov001_02164c39[];
+extern const char gEventScriptFileNameFormat_ov001_02164c26[];
+extern const char gEventTextFileNameFormat_ov001_02164c2d[];
+extern const char gPenSpritePath_ov001_02164c39[];
 
 static inline SafeAllocator* inline_ov001_02154f24(GameResources* arg0, int arg1)
 {
@@ -159,7 +159,7 @@ extern "C" ARM int func_ov001_02154f24(Struct_ov001_02154f24_3* arg0)
     char var10[80];
     if (arg0->unknown_9c_)
     {
-        sprintf(var10, data_ov001_02164bef, arg0->unknown_3e_);
+        sprintf(var10, gZoneEntryEventPathFormat_ov001_02164bef, arg0->unknown_3e_);
     }
     else if (arg0->unknown_13_)
     {
@@ -167,7 +167,7 @@ extern "C" ARM int func_ov001_02154f24(Struct_ov001_02154f24_3* arg0)
     }
     else
     {
-        sprintf(var10, data_ov001_02164c13, arg0->unknown_3e_);
+        sprintf(var10, gEventPathFormat_ov001_02164c13, arg0->unknown_3e_);
     }
     int var11 = strlen(var10) - 4;
 #if defined(jpn)
@@ -175,21 +175,21 @@ extern "C" ARM int func_ov001_02154f24(Struct_ov001_02154f24_3* arg0)
     var2->AddFence();
     arg0->unknown_74_ = var2->QueueLoadFile(var10, &arg0->unknown_7c_);
 #else
-    memcpy(var10 + var11, data_ov001_02164c21, 4);
+    memcpy(var10 + var11, gGP2Extension_ov001_02164c21, 4);
     char var12[16];
     __clear(var12, 16);
     memcpy(var12, arg0->unknown_3e_, strlen(arg0->unknown_3e_) - 4);
     char var13[16];
-    sprintf(var13, data_ov001_02164c26, var12);
+    sprintf(var13, gEventScriptFileNameFormat_ov001_02164c26, var12);
     char var14[32];
-    sprintf(var14, data_ov001_02164c2d, var12);
+    sprintf(var14, gEventTextFileNameFormat_ov001_02164c2d, var12);
     var2->AddFence();
     arg0->unknown_74_ = var2->QueueLoadFileInGP2(var10, var13, &arg0->unknown_7c_);
     arg0->unknown_78_ = var2->QueueLoadFileInGP2(var10, var14, &arg0->unknown_7c_);
 #endif
     if (arg0->unknown_50_ & 0x200)
     {
-        arg0->unknown_110_ = var2->QueueLoadFile(data_ov001_02164c39, &arg0->unknown_7c_);
+        arg0->unknown_110_ = var2->QueueLoadFile(gPenSpritePath_ov001_02164c39, &arg0->unknown_7c_);
     }
     void* var15 = func_0205ec34();
     Struct_ov001_02154f24_2 var16;

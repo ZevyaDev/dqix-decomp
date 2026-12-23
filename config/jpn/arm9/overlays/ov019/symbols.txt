@@ -5,7 +5,7 @@ func_ov019_0218c178 kind:function(arm,size=0xc8) addr:0x0218cd60
 func_ov019_0218c240 kind:function(arm,size=0x50) addr:0x0218ce28
 data_ov019_0218ce7c kind:data(any) addr:0x0218ce7c
 data_ov019_0218ce88 kind:data(any) addr:0x0218ce88
-data_ov019_0218cea0 kind:data(any) addr:0x0218cea0
-data_ov019_0218ceb4 kind:data(any) addr:0x0218ceb4
-data_ov019_0218ceb8 kind:data(any) addr:0x0218ceb8
-data_ov019_0218ced3 kind:data(any) addr:0x0218ced3
+gIconArchivePath_ov019_0218c2c0 kind:data(any) addr:0x0218cea0
+gArchiveMountName_ov019_0218c2d4 kind:data(any) addr:0x0218ceb4
+gErrorScreenStringPath_ov019_jpn_0218ceb8 kind:data(any) addr:0x0218ceb8
+gPenSpritePath_ov019_0218c2fe kind:data(any) addr:0x0218ced3

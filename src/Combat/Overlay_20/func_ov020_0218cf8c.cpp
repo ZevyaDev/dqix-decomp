@@ -20,7 +20,7 @@ struct PacEntry_02020aec;
 struct BGLayer_0204b8d0;
 struct BGLayer_02020cb8_2;
 
-extern char data_ov020_0218dcca;
+extern char gSquareEnixAndVideoCodecLogoBGPath_ov020_0218dcca;
 
 struct Struct_ov020_0218d944 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
 extern Struct_ov020_0218d944 data_ov020_0218d950;
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov020_0218cf8c(struct Struct_ov020_0218cf8c* arg0) {
     int var1;
     void* var2 = BackgroundLoader::GetInstance();
     ((BackgroundLoader*)var2)->MaybeReset();
-    var1 = ((BackgroundLoader*)var2)->QueueLoadFile(&data_ov020_0218dcca, (SafeAllocator*)0);
+    var1 = ((BackgroundLoader*)var2)->QueueLoadFile(&gSquareEnixAndVideoCodecLogoBGPath_ov020_0218dcca, (SafeAllocator*)0);
 
   retryLoop:
     if (((BackgroundLoader*)var2)->GetTaskStatus(var1) == 0) goto waitForLoad;

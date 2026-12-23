@@ -917,7 +917,7 @@ data_ov023_021fdc36 kind:data(any) addr:0x021fdc36
 data_ov023_021fdc4c kind:data(any) addr:0x021fdc4c
 data_ov023_021fdc61 kind:data(any) addr:0x021fdc61
 data_ov023_021fdc78 kind:data(any) addr:0x021fdc78
-data_ov023_021fdc90 kind:data(any) addr:0x021fdc90
+gLayoutFileSignature_ov023_021fdc90 kind:data(any) addr:0x021fdc90
 data_ov023_021fdc94 kind:data(any) addr:0x021fdc94
 data_ov023_021fdca4 kind:data(any) addr:0x021fdca4
 data_ov023_021fdcb6 kind:data(any) addr:0x021fdcb6
@@ -941,7 +941,7 @@ data_ov023_021fdd6e kind:data(any) addr:0x021fdd6e
 data_ov023_021fdd88 kind:data(any) addr:0x021fdd88
 data_ov023_021fdd99 kind:data(any) addr:0x021fdd99
 data_ov023_021fddb0 kind:data(any) addr:0x021fddb0
-data_ov023_021fddb4 kind:data(any) addr:0x021fddb4
+gDecimalFormat_ov023_021fddb4 kind:data(any) addr:0x021fddb4
 data_ov023_021fddb8 kind:data(any) addr:0x021fddb8
 data_ov023_021fe0f0 kind:data(any) addr:0x021fe0f0
 data_ov023_021fe108 kind:data(any) addr:0x021fe108
@@ -975,10 +975,10 @@ data_ov023_021fe3ba kind:data(any) addr:0x021fe3ba
 data_ov023_021fe3c2 kind:data(any) addr:0x021fe3c2
 data_ov023_021fe3c8 kind:data(any) addr:0x021fe3c8
 data_ov023_021fe3e4 kind:data(any) addr:0x021fe3e4
-data_ov023_021fe4e0 kind:data(any) addr:0x021fe4e0
+gDataPathFormat_ov023_021fe4e0 kind:data(any) addr:0x021fe4e0
 gBackgroundMenuObjectVtable_ov023_021fe4f0 kind:data(any) addr:0x021fe4f0
-data_ov023_021fe5ec kind:data(any) addr:0x021fe5ec
-data_ov023_021fe5f4 kind:data(any) addr:0x021fe5f4
+gDataPathFormat_ov023_021fe5ec kind:data(any) addr:0x021fe5ec
+gBNSCExtension_ov023_021fe5f4 kind:data(any) addr:0x021fe5f4
 data_ov023_021fe604 kind:data(any) addr:0x021fe604
 data_ov023_021fe708 kind:data(any) addr:0x021fe708 ambiguous
 data_ov023_021fe80c kind:data(any) addr:0x021fe80c ambiguous
@@ -986,7 +986,7 @@ data_ov023_021fe910 kind:data(any) addr:0x021fe910 ambiguous
 data_ov023_021fea0c kind:data(any) addr:0x021fea0c
 data_ov023_021fea0c_dup kind:data(any) addr:0x021fea0c
 data_ov023_021fea34 kind:data(any) addr:0x021fea34 ambiguous
-data_ov023_021feb30 kind:data(any) addr:0x021feb30
+gDataPathPrefix_ov023_021feb30 kind:data(any) addr:0x021feb30
 data_ov023_021feb40 kind:data(any) addr:0x021feb40 ambiguous
 data_ov023_021fec3c kind:data(any) addr:0x021fec3c
 data_ov023_021fec44 kind:data(any) addr:0x021fec44
@@ -996,18 +996,18 @@ data_ov023_021fec53 kind:data(any) addr:0x021fec53
 data_ov023_021fec60 kind:data(any) addr:0x021fec60 ambiguous
 data_ov023_021fed64 kind:data(any) addr:0x021fed64 ambiguous
 data_ov023_021fee68 kind:data(any) addr:0x021fee68 ambiguous
-data_ov023_021fef64 kind:data(any) addr:0x021fef64
+gDataPathFormat_ov023_021fef64 kind:data(any) addr:0x021fef64
 data_ov023_021fef74 kind:data(any) addr:0x021fef74 ambiguous
 data_ov023_021ff078 kind:data(any) addr:0x021ff078 ambiguous
 data_ov023_021ff17c kind:data(any) addr:0x021ff17c ambiguous
 data_ov023_021ff280 kind:data(any) addr:0x021ff280 ambiguous
 data_ov023_021ff384 kind:data(any) addr:0x021ff384 ambiguous
-data_ov023_021ff480 kind:data(any) addr:0x021ff480
-data_ov023_021ff496 kind:data(any) addr:0x021ff496
+gItemSortListPath_ov023_021ff480 kind:data(any) addr:0x021ff480
+gItemSortListFileName_ov023_021ff496 kind:data(any) addr:0x021ff496
 data_ov023_021ff4b0 kind:data(any) addr:0x021ff4b0 ambiguous
 data_ov023_021ff5b4 kind:data(any) addr:0x021ff5b4 ambiguous
 data_ov023_021ff6b8 kind:data(any) addr:0x021ff6b8 ambiguous
-data_ov023_021ff7b4 kind:data(any) addr:0x021ff7b4
+gDataPathFormat_ov023_021ff7b4 kind:data(any) addr:0x021ff7b4
 data_ov023_021ff7c4 kind:data(any) addr:0x021ff7c4 ambiguous
 data_ov023_021ff8c8 kind:data(any) addr:0x021ff8c8 ambiguous
 data_ov023_021ff9e0 kind:bss addr:0x021ff9e0

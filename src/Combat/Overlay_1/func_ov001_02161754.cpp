@@ -10,7 +10,7 @@ extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce4_2* npcManager, int index);
 extern "C" int GetNPCData_02040528(int* npc);
 extern "C" void* func_0203d004(void*);
-extern const char data_ov001_021657d4[];
+extern const char gNPCSpriteFileNameFormat_ov001_021657d4[];
 
 struct NPCSpriteCache_0204027c_2;
 extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name);
@@ -50,9 +50,9 @@ extern "C" ARM int func_ov001_02161754(void* arg0) {
         struct NPCSpriteCache_0204027c_2* var5 = (struct NPCSpriteCache_0204027c_2*)func_0203d004(var1);
         char var6[0x10];
 #if defined(jpn)
-        sprintf(var6, data_ov001_021657d4, var4 + 16);
+        sprintf(var6, gNPCSpriteFileNameFormat_ov001_021657d4, var4 + 16);
 #else
-        sprintf(var6, data_ov001_021657d4, var4 + 4);
+        sprintf(var6, gNPCSpriteFileNameFormat_ov001_021657d4, var4 + 4);
 #endif
         int var7 = FindNPCSpriteSlotByName_02040404(var5, var6);
         func_0204039c((struct Struct_0204039c*)var5, var7);

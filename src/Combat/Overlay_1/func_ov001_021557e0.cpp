@@ -42,10 +42,7 @@ extern "C" void QueueWirelessLockRequest_020e3368(unsigned char* lockTable, unsi
 struct Struct_ov001_02154de4;
 extern "C" int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0);
 
-#if defined(jpn)
-#define data_ov001_02164bd1 data_ov001_02166171
-#endif
-extern const char data_ov001_02164bd1[];
+extern const char gStandAnimationName_ov001_02164bd1[];
 
 #if defined(jpn)
 #define COMBATANT_FLAGS_021557e0 0x180
@@ -112,7 +109,7 @@ extern "C" ARM int func_ov001_021557e0(struct Struct_ov001_021557e0_2* arg0) {
             }
             PauseMovementUpdate_02033fcc((struct Struct_02033fcc*)var5);
             if (IsOnLadder_02039d7c((char*)var5) == 0 || GetLadderAction_020399a8(var5)->phase_1_ != 2) {
-                var5->obj3D_.MaybeSetRegularAnimation(data_ov001_02164bd1, 0x10);
+                var5->obj3D_.MaybeSetRegularAnimation(gStandAnimationName_ov001_02164bd1, 0x10);
             }
             ResetFollowTrail_02039d24((unsigned char*)var5);
             var5->obj3D_.EnableFlag(0x800000);

@@ -35,7 +35,7 @@ struct Struct_020a8e9c_3;
 extern "C" void func_020a8e9c(Struct_020a8e9c_3*, SafeAllocator*, void*, unsigned int);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern const char data_ov017_021d7638[];
+extern const char gMonsterBattleDataOverridesPath_ov017_021d7638[];
 #pragma opt_propagation off
 
 // USA: func_ov017_0219fda0
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov017_0219fda0(void) {
 	ClearMonsterBattleDataOverrides_020a8e88(var6->unknown_30c_);
 	BackgroundLoader::AddLockGlobal();
 	unsigned int var9;
-	if (LoadFileIntoMemory(data_ov017_021d7638, g_fileScratchSpace, &var9) != NULL) {
+	if (LoadFileIntoMemory(gMonsterBattleDataOverridesPath_ov017_021d7638, g_fileScratchSpace, &var9) != NULL) {
 		func_020a8e9c((Struct_020a8e9c_3*)var6->unknown_30c_, var6->unknown_10_, g_fileScratchSpace, var9);
 	}
 	BackgroundLoader::RemoveLockGlobal();

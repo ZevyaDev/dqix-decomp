@@ -28,13 +28,13 @@ struct Struct_ov004_02167068_2 {
 extern void* gQuestList_ov004_0217101c[2];
 #if defined(jpn)
 enum { Enum_ov004_02167068_0 = 1 };
-extern char data_ov004_02170e60[];
-extern char data_ov004_02170e7d[];
+extern char gQuestMessagePath_ov004_jpn_02170e60[];
+extern char gQuestCancelScriptPath_ov004_jpn_02170e7d[];
 #else
 enum { Enum_ov004_02167068_0 = 0 };
-extern char data_ov004_021705a5[];
-extern char data_ov004_021705c0[];
-extern char data_ov004_021705d2[];
+extern char gQuestMessagePath_ov004_021705a5[];
+extern char gQuestMessageFileName_ov004_021705c0[];
+extern char gQuestCancelScriptPath_ov004_021705d2[];
 #endif
 extern "C" int* GetQuestManager_02094d6c();
 extern "C" int CountQuestMessages_020957f4(void*, Struct_02013fb4*, int);
@@ -55,9 +55,9 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
     int var3 = 1;
     if (var0->unknown_50_0_ == 0) {
 #if defined(jpn)
-        var0->unknown_44_ = var1->QueueLoadFile(data_ov004_02170e60, 0);
+        var0->unknown_44_ = var1->QueueLoadFile(gQuestMessagePath_ov004_jpn_02170e60, 0);
 #else
-        var0->unknown_44_ = var1->QueueLoadFileInGP2(data_ov004_021705a5, data_ov004_021705c0, 0);
+        var0->unknown_44_ = var1->QueueLoadFileInGP2(gQuestMessagePath_ov004_021705a5, gQuestMessageFileName_ov004_021705c0, 0);
 #endif
         var0->unknown_50_0_ = 1;
     } else if (var0->unknown_50_0_ == 1) {
@@ -79,9 +79,9 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
     } else if (var0->unknown_50_0_ == 3) {
         if (FinishQuestSummaryLoad_02095ee0((Struct_02095ee0*)var2) != 1) return var3;
 #if defined(jpn)
-        var0->unknown_44_ = var1->QueueLoadFile(data_ov004_02170e7d, 0);
+        var0->unknown_44_ = var1->QueueLoadFile(gQuestCancelScriptPath_ov004_jpn_02170e7d, 0);
 #else
-        var0->unknown_44_ = var1->QueueLoadFile(data_ov004_021705d2, 0);
+        var0->unknown_44_ = var1->QueueLoadFile(gQuestCancelScriptPath_ov004_021705d2, 0);
 #endif
         var0->unknown_50_0_ = 4;
     } else if (var0->unknown_50_0_ == 4) {

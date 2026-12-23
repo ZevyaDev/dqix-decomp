@@ -6,10 +6,7 @@
 #include <std_library_functions.h>
 
 #if defined(jpn)
-#define data_ov001_021657ad data_ov001_02166d71
-#define data_ov001_021657be data_ov001_02166d82
 #define data_ov001_021657ce data_ov001_02166d92
-#define data_ov001_021657d1 data_ov001_02166d95
 #endif
 
 struct Struct_0203e03c;
@@ -74,12 +71,12 @@ extern "C" void func_0203f02c(Struct_0203d028_14*, int, int, char*, int, int);
 extern "C" void SetNPCSpriteAnimation_0203f138(Struct_0203d028_14*, int);
 extern "C" void func_020408c8(Struct_0203d028_19*, short, short, short);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
-extern const char data_ov001_021657ad[];
-extern const char data_ov001_021657b2[];
-extern const char data_ov001_021657be[];
+extern const char gSPRExtension_ov001_021657ad[];
+extern const char gNPCSpritePathFormat_ov001_021657b2[];
+extern const char gNPCSpriteBaseNamePathFormat_ov001_021657be[];
 extern SafeAllocator* data_ov001_021658b8[];
 extern const char data_ov001_021657ce[];
-extern const char data_ov001_021657d1[];
+extern const char gStringFormat_ov001_021657d1[];
 
 // USA: func_ov001_0215f3fc
 extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
@@ -104,13 +101,13 @@ extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
         return 0;
     }
     char var6[80];
-    if (strstr(var4, data_ov001_021657ad))
+    if (strstr(var4, gSPRExtension_ov001_021657ad))
     {
-        sprintf(var6, data_ov001_021657b2, var4);
+        sprintf(var6, gNPCSpritePathFormat_ov001_021657b2, var4);
     }
     else
     {
-        sprintf(var6, data_ov001_021657be, var4);
+        sprintf(var6, gNPCSpriteBaseNamePathFormat_ov001_021657be, var4);
     }
     void* var7;
     unsigned int var8;
@@ -188,7 +185,7 @@ extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
         var13->unknown_14_->unknown_0_ = var16;
     }
     var15->unknown_2_ = 3;
-    if (strstr(var4, data_ov001_021657ad))
+    if (strstr(var4, gSPRExtension_ov001_021657ad))
     {
         int var17 = 5;
         if (strstr(var4, data_ov001_021657ce))
@@ -201,7 +198,7 @@ extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
     }
     else
     {
-        sprintf(var15->unknown_4_, data_ov001_021657d1, var4);
+        sprintf(var15->unknown_4_, gStringFormat_ov001_021657d1, var4);
     }
     SetNPCPlacement_02040530((int*)var13, (int)var14);
     SetNPCData_02040520((int*)var13, (int)var15);

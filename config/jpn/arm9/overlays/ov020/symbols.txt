@@ -40,6 +40,6 @@ data_ov020_0218e4b3 kind:data(any) addr:0x0218e4b3
 data_ov020_0218e4fa kind:data(any) addr:0x0218e4fa
 data_ov020_0218e54f kind:data(any) addr:0x0218e54f
 data_ov020_0218e55b kind:data(any) addr:0x0218e55b
-data_ov020_0218dcca kind:data(any) addr:0x0218e571
+gSquareEnixAndVideoCodecLogoBGPath_ov020_0218dcca kind:data(any) addr:0x0218e571
 data_ov020_0218dce2 kind:data(any) addr:0x0218e589
-data_ov020_0218dcf8 kind:data(any) addr:0x0218e59f
+gLevelFiveLogoBGPath_ov020_0218dcf8 kind:data(any) addr:0x0218e59f

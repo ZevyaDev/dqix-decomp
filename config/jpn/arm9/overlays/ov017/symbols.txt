@@ -1276,7 +1276,7 @@ data_ov017_021d6850 kind:data(any) addr:0x021d6ca4
 data_ov017_021d6854 kind:data(any) addr:0x021d6ca8
 data_ov017_021d6858 kind:data(any) addr:0x021d6cac
 data_ov017_021d6874 kind:data(any) addr:0x021d6cc8
-data_ov017_021d6878 kind:data(any) addr:0x021d6ccc
+gResourceAllocatorSizeTable_ov017_021d6878 kind:data(any) addr:0x021d6ccc
 data_ov017_021d689c kind:data(any) addr:0x021d6cf0
 data_ov017_021d68a0 kind:data(any) addr:0x021d6cf4
 data_ov017_021d68cc kind:data(any) addr:0x021d6d20
@@ -1341,7 +1341,7 @@ data_ov017_021d736c kind:data(any) addr:0x021d77cc
 data_ov017_021d7378 kind:data(any) addr:0x021d77d8
 data_ov017_021d7383 kind:data(any) addr:0x021d77e3
 data_ov017_021d739f kind:data(any) addr:0x021d77ff
-data_ov017_021d7804 kind:data(any) addr:0x021d7804
+gStandAnimationName_ov017_021d73a4 kind:data(any) addr:0x021d7804
 data_ov017_021d73d8 kind:data(any) addr:0x021d7838
 data_ov017_021d73e8 kind:data(any) addr:0x021d7848
 data_ov017_021d7858 kind:data(any) addr:0x021d7858
@@ -1381,7 +1381,7 @@ data_ov017_021d75fa kind:data(any) addr:0x021d7a3a
 data_ov017_021d75fc kind:data(any) addr:0x021d7a3c
 data_ov017_021d7619 kind:data(any) addr:0x021d7a59
 data_ov017_021d761e kind:data(any) addr:0x021d7a5e
-data_ov017_021d7638 kind:data(any) addr:0x021d7a78
+gMonsterBattleDataOverridesPath_ov017_021d7638 kind:data(any) addr:0x021d7a78
 data_ov017_021d7654 kind:data(any) addr:0x021d7a94
 data_ov017_021d7aa8 kind:data(any) addr:0x021d7aa8
 data_ov017_021d7ac0 kind:data(any) addr:0x021d7ac0
@@ -1404,7 +1404,7 @@ data_ov017_021d7b7b kind:data(any) addr:0x021d7b7b
 data_ov017_021d7b97 kind:data(any) addr:0x021d7b97
 data_ov017_021d7778 kind:data(any) addr:0x021d7bb4
 data_ov017_021d777a kind:data(any) addr:0x021d7bb6
-data_ov017_021d7bb8 kind:data(any) addr:0x021d7bb8
+gPartyWarpEffectPath_ov017_021d777c kind:data(any) addr:0x021d7bb8
 data_ov017_021d7bd4 kind:data(any) addr:0x021d7bd4
 data_ov017_021d7bf0 kind:data(any) addr:0x021d7bf0
 data_ov017_021d7c0c kind:data(any) addr:0x021d7c0c
@@ -1423,7 +1423,7 @@ data_ov017_021d7868 kind:data(any) addr:0x021d7dd4
 data_ov017_021d7ddc kind:data(any) addr:0x021d7ddc
 data_ov017_021d7def kind:data(any) addr:0x021d7def
 data_ov017_021d7e0c kind:data(any) addr:0x021d7e0c
-data_ov017_021d7e2c kind:data(any) addr:0x021d7e2c
+gExitDestinationScriptPath_ov017_021d78c4 kind:data(any) addr:0x021d7e2c
 data_ov017_021d78da kind:data(any) addr:0x021d7e42
 data_ov017_021d78f1 kind:data(any) addr:0x021d7e59
 data_ov017_021d7900 kind:data(any) addr:0x021d7e68
@@ -1454,7 +1454,7 @@ data_ov017_021d79c0 kind:data(any) addr:0x021d80f4
 data_ov017_021d8104 kind:data(any) addr:0x021d8104
 data_ov017_021d79d0 kind:data(any) addr:0x021d8120
 data_ov017_021d79e0 kind:data(any) addr:0x021d8130
-data_ov017_021d7a28 kind:data(any) addr:0x021d8178
+gMenuPathFormat_ov017_021d7a28 kind:data(any) addr:0x021d8178
 data_ov017_021d8188 kind:data(any) addr:0x021d8188
 data_ov017_021d8190 kind:data(any) addr:0x021d8190
 data_ov017_021d81ab kind:data(any) addr:0x021d81ab
@@ -1478,8 +1478,8 @@ data_ov017_021d7b5d kind:data(any) addr:0x021d829d
 data_ov017_021d7b71 kind:data(any) addr:0x021d82b1
 data_ov017_021d82c5 kind:data(any) addr:0x021d82c5
 data_ov017_021d7bc3 kind:data(any) addr:0x021d82dd
-data_ov017_021d7bdc kind:data(any) addr:0x021d82f8
-data_ov017_021d7bf8 kind:data(any) addr:0x021d8314
+gMonsterBattleDataOverridesPath_ov017_021d7bdc kind:data(any) addr:0x021d82f8
+gItemSpritePathFormat_ov017_021d7bf8 kind:data(any) addr:0x021d8314
 data_ov017_021d832c kind:data(any) addr:0x021d832c
 data_ov017_021d7c2c kind:data(any) addr:0x021d8348
 data_ov017_021d8358 kind:data(any) addr:0x021d8358

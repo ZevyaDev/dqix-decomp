@@ -103,13 +103,13 @@ extern char gSoundEffectManager_02108760[];
 extern char data_ov006_02160080[];
 extern char data_ov006_02160087[];
 extern char data_ov006_02160089[];
-extern char data_ov006_0216008b[];
+extern char gAlchemyAnimationName_ov006_0216008b[];
 extern char data_ov006_02160092[];
 extern char data_ov006_02160094[];
-extern char data_ov006_02160096[];
+extern char gAlchemyOutAnimationName_ov006_02160096[];
 extern char data_ov006_0216009e[];
-extern char data_ov006_021600a0[];
-extern char data_ov006_021600a9[];
+extern char gJoyAnimationName_ov006_021600a0[];
+extern char gStandAnimationName_ov006_021600a9[];
 
 // USA: func_ov006_02155068
 extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
             arg0->unknown_ae1_ = 0;
             arg0->unknown_ae2_ &= ~0x80;
             arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_02160089, 1);
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_0216008b, 0);
+            arg0->unknown_2e4_.MaybeSetRegularAnimation(gAlchemyAnimationName_ov006_0216008b, 0);
             arg0->unknown_4e8_.StopCurrentAnimation();
             return;
         }
@@ -150,9 +150,9 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
         } else if (arg0->unknown_ae1_ == 2) {
             arg0->unknown_ae1_ = 0;
             arg0->unknown_2e4_.StopCurrentAnimation();
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_02160096, 1);
+            arg0->unknown_2e4_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
             arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_0216009e, 0);
-            arg0->unknown_4e8_.MaybeSetRegularAnimation(data_ov006_02160096, 1);
+            arg0->unknown_4e8_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
             arg0->unknown_ae2_ &= ~0x100;
             return;
         }
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
         ClearFlags04((GameResources*)var0, 0x2000);
         UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);
         arg0->unknown_ae1_ = 0;
-        arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_021600a0, 1);
+        arg0->unknown_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
         arg0->unknown_43c_.StopCurrentAnimation();
         arg0->unknown_ae2_ &= ~0x200;
         return;
@@ -176,15 +176,15 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
     if (var1 & 0x400) {
         if (arg0->unknown_2e4_.HasAnimationStopped()) {
             arg0->unknown_ae1_ = 0;
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_021600a9, 0);
+            arg0->unknown_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
             arg0->unknown_43c_.StopCurrentAnimation();
             arg0->unknown_ae2_ &= ~0x400;
             return;
         }
-        arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_021600a0, 1);
+        arg0->unknown_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
         return;
     }
     arg0->unknown_ae1_ = 0;
-    arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_021600a9, 0);
+    arg0->unknown_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
     arg0->unknown_43c_.StopCurrentAnimation();
 }

@@ -31,8 +31,8 @@ extern void* data_ov014_02189800[4];
 extern Type_02000c9c_9 gNullMemberFunctionPointer_020e6d5c;
 extern Type_02000c9c_9 data_ov014_021895a0[];
 extern Type_02000c9c_9 data_ov014_021895b0[];
-extern const char data_ov014_021895c8[];
-extern const char data_ov014_021895ce[];
+extern const char gStandAnimationName_ov014_021895c8[];
+extern const char gRunAnimationName_ov014_021895ce[];
 }
 
 extern "C" ARM void func_ov014_02184700(Struct_ov014_02184700_3* arg0) {
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov014_02184700(Struct_ov014_02184700_3* arg0) {
         if (arg0->unknown_40_->HasAnimationStopped() || arg0->unknown_40_->HasAnimationReachedEnd()) {
             var2 = arg0->unknown_40_;
             const char* var10 = (const char*)var2->activeAnimationRecord_;
-            if (var10 && strcmp(data_ov014_021895c8, var10) && strcmp(data_ov014_021895ce, var10)) var2->MaybeSetRegularAnimation(data_ov014_021895c8, 0);
+            if (var10 && strcmp(gStandAnimationName_ov014_021895c8, var10) && strcmp(gRunAnimationName_ov014_021895ce, var10)) var2->MaybeSetRegularAnimation(gStandAnimationName_ov014_021895c8, 0);
         }
     }
     arg0->unknown_92_ = 0;

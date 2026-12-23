@@ -13,7 +13,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 extern "C" void* __clear(void* arg0, int arg1);
 
-extern char data_ov023_021feb30[];
+extern char gDataPathPrefix_ov023_021feb30[];
 
 struct Struct_ov023_021fa370 {
     char unknown_0_[0x49c];
@@ -88,8 +88,8 @@ extern "C" ARM int func_ov023_021fa370(struct Struct_ov023_021fa370_2* arg0, voi
 
 #endif
     __clear(var5, 0x40);
-    if (strncmp(var5, data_ov023_021feb30, 5) != 0) {
-        strcpy(var5, data_ov023_021feb30);
+    if (strncmp(var5, gDataPathPrefix_ov023_021feb30, 5) != 0) {
+        strcpy(var5, gDataPathPrefix_ov023_021feb30);
     }
     strcat(var5, var4);
 

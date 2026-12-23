@@ -24,8 +24,8 @@ struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
 extern char data_ov004_02170708;
-extern char data_ov004_02170720;
-extern char data_ov004_02170739;
+extern char gTitleLowerSunsetBGPath_ov004_02170720;
+extern char gTitleLowerNightBGPath_ov004_02170739;
 extern char gBackgroundMenuObjectVtable_ov023_021fe4f0;
 
 struct Struct_ov004_0216dfd8 { void* unknown_0_; char unknown_4_[Enum_ov004_0216dfd8_84 - 4]; };
@@ -36,8 +36,8 @@ extern "C" ARM int func_ov004_0216dfd8(void* arg0) {
     unsigned char var1 = *((unsigned char*)GameState::GetInstance() + Enum_ov004_0216dfd8_32625);
     switch (var1) {
         case 0: var0 = &data_ov004_02170708; break;
-        case 1: var0 = &data_ov004_02170720; break;
-        case 2: var0 = &data_ov004_02170739; break;
+        case 1: var0 = &gTitleLowerSunsetBGPath_ov004_02170720; break;
+        case 2: var0 = &gTitleLowerNightBGPath_ov004_02170739; break;
     }
 
     void* var2 = func_ov011_021845f8(arg0, 3);

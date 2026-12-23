@@ -12,10 +12,10 @@ extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char*, void*
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern SafeAllocator* data_ov001_021658b8[];
 extern const char gDataPathFormat_ov001_02165745[];
-extern const char data_ov001_0216574d[];
-extern const char data_ov001_02165752[];
-extern const char data_ov001_02165758[];
-extern const char data_ov001_02165762[];
+extern const char gCHRExtension_ov001_0216574d[];
+extern const char gEnemyPathMarker_ov001_02165752[];
+extern const char gSubCharacterPathMarker_ov001_02165758[];
+extern const char gNSBMDExtension_ov001_02165762[];
 
 static inline int inline_ov001_0215b72c(Struct_ov001_0215b72c* arg0) {
     return ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(arg0));
@@ -59,9 +59,9 @@ extern "C" ARM int func_ov001_0215b72c(Struct_ov001_0215b72c* arg0, int arg1) {
         return 0;
     }
     var3->Initialize();
-    if (strstr(var8, data_ov001_0216574d)) {
+    if (strstr(var8, gCHRExtension_ov001_0216574d)) {
         int var12 = 0;
-        if (strstr(var8, data_ov001_02165752) || strstr(var8, data_ov001_02165758)) var12 = 1;
+        if (strstr(var8, gEnemyPathMarker_ov001_02165752) || strstr(var8, gSubCharacterPathMarker_ov001_02165758)) var12 = 1;
         ObjectArchiveLoadInfo var13;
         var13.allocator = var1;
         var13.fileData = var10;
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov001_0215b72c(Struct_ov001_0215b72c* arg0, int arg1) {
         if (var12 == 0) var3->LoadFromCHRArchive(&var13);
         else if (var12 == 1) var3->LoadFromCCHROrCMOTArchive(&var13, 0);
         var3->MaybeSetBCFGAnimation(0, 0);
-    } else if (strstr(var8, data_ov001_02165762)) {
+    } else if (strstr(var8, gNSBMDExtension_ov001_02165762)) {
         void* var14 = var1->Allocate(var11);
         memcpy(var14, var10, var11);
         var3->SetModelFromFile(var1, var14, var11, Model3D::TextureStagingMode_Normal);

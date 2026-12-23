@@ -23,7 +23,7 @@ struct PacEntry_02020cb8_4 {
 struct BGLayer_0204af38;
 
 
-extern char data_ov023_021fe5f4[];
+extern char gBNSCExtension_ov023_021fe5f4[];
 
 struct Struct_ov023_021f7688 {
     char unknown_0_[0x8];
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov023_021f7aac(struct Struct_ov023_021f7688* arg0, void
         int var4;
         void* var5;
         GetFileInPACByIndex((void*)(arg2), var3, (const char**)(&var5), (unsigned int*)(&var4));
-        if (strstr((char*)var5, data_ov023_021fe5f4) != NULL) var2++;
+        if (strstr((char*)var5, gBNSCExtension_ov023_021fe5f4) != NULL) var2++;
     }
 
     if (var2 > 0) {

@@ -6,7 +6,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(void* objectList, int taskId);
 
-extern char data_ov023_021fe5ec;
+extern char gDataPathFormat_ov023_021fe5ec;
 
 struct Struct_ov023_021f75d0 {
     char unknown_0_[0x10];
@@ -19,7 +19,7 @@ struct Struct_ov023_021f75d0 {
 
 // USA: func_ov023_021f75d0
 #if defined(jpn)
-extern char data_ov023_021fd8b8;
+extern char gDataPathFormat_ov023_jpn_021fd8b8;
 
 extern "C" ARM int func_ov023_021f75d0(struct Struct_ov023_021f75d0* arg0, void* arg1) {
     void* var0 = GetMenuObjectList_ov011_021849c8(arg1);
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov023_021f75d0(struct Struct_ov023_021f75d0* arg0, void*
     }
     int var1 = (int)BackgroundLoader::GetInstance();
     char var2[0x50];
-    sprintf(var2, &data_ov023_021fd8b8, arg0->unknown_10_);
+    sprintf(var2, &gDataPathFormat_ov023_jpn_021fd8b8, arg0->unknown_10_);
     int var3 = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)var2), (SafeAllocator*)(0));
     SetMenuLoadTaskId_ov023_021f6bb0(var0, var3);
     return 1;
@@ -44,9 +44,9 @@ extern "C" ARM int func_ov023_021f75d0(struct Struct_ov023_021f75d0* arg0, void*
         char var7[0x50];
         int var8;
         if (arg0->unknown_24_ != 0) {
-            sprintf(var7, &data_ov023_021fe5ec, arg0->unknown_24_);
+            sprintf(var7, &gDataPathFormat_ov023_021fe5ec, arg0->unknown_24_);
         } else {
-            sprintf(var7, &data_ov023_021fe5ec, arg0->unknown_10_);
+            sprintf(var7, &gDataPathFormat_ov023_021fe5ec, arg0->unknown_10_);
         }
         if (arg0->unknown_24_ != 0) {
             var8 = ((BackgroundLoader*)(var6))->QueueLoadFileInGP2((const char*)((int)var7), (const char*)((int)arg0->unknown_10_), (SafeAllocator*)(0));

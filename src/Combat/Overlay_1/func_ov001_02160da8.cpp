@@ -36,10 +36,10 @@ extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" int func_ov001_021612ac(void*);
 extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11*);
 extern SafeAllocator* data_ov001_021658b8[];
-extern const char data_ov001_02165728[];
+extern const char gMONExtension_ov001_02165728[];
 extern const char gDataPathFormat_ov001_02165745[];
 extern const char data_ov001_02165775[];
-extern const char data_ov001_021657b2[];
+extern const char gNPCSpritePathFormat_ov001_021657b2[];
 
 // USA: func_ov001_02160da8
 extern "C" ARM int func_ov001_02160da8(Struct_ov001_0215b72c* arg0, int arg1) {
@@ -119,7 +119,7 @@ extern "C" ARM int func_ov001_02160da8(Struct_ov001_0215b72c* arg0, int arg1) {
         if (arg1 < 3) return 0;
         const char* var9 = GetScriptValueAsString_ov017_021d612c(arg0 + 1);
         if (var1->unknown_0_0_ == 6) {
-            if (!strstr(var9, data_ov001_02165728)) return 0;
+            if (!strstr(var9, gMONExtension_ov001_02165728)) return 0;
             const char* var10 = strrchr(var9, '/');
             if (var10) var9 = var10 + 1;
             strcpy(var1->unknown_8_.unknown_0_, var9);
@@ -140,7 +140,7 @@ extern "C" ARM int func_ov001_02160da8(Struct_ov001_0215b72c* arg0, int arg1) {
         break;
     case 3:
         if (arg1 < 3) return 0;
-        sprintf(var1->unknown_8_.unknown_0_, data_ov001_021657b2, GetScriptValueAsString_ov017_021d612c(arg0 + 1));
+        sprintf(var1->unknown_8_.unknown_0_, gNPCSpritePathFormat_ov001_021657b2, GetScriptValueAsString_ov017_021d612c(arg0 + 1));
         var1->unknown_1_ = GetScriptValueAsInt_ov017_021d60f4(arg0 + 2);
         if (arg1 > 3) var1->unknown_30_ = GetScriptValueAsInt_ov017_021d60f4(arg0 + 3);
         break;

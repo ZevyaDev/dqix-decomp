@@ -11,7 +11,7 @@ extern "C" ARM int SetNPCSpriteAnimationSpeed_0203fc5c(struct NPCSprite_0203fc5c
 
 struct Struct_ov001_02165880_39 { void* unknown_0_; char* unknown_4_; };
 extern Struct_ov001_02165880_39 data_ov001_02165880;
-extern int data_ov001_021657db;
+extern int gRunAnimationName_ov001_021657db;
 
 struct Struct_ov001_02160070 { int unknown_0_; char unknown_4_[8]; void* unknown_c_; };
 struct Struct_ov001_02160070_2 { char unknown_0_[0x14]; void* unknown_14_; };
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov001_02160070(char* arg0) {
         void* var5 = 0;
         if (var2) var5 = var2[var0].unknown_c_;
         if (var5 == NULL) return 0;
-        ((Object3D*)var5)->MaybeSetRegularAnimation((char const*)&data_ov001_021657db, 0);
+        ((Object3D*)var5)->MaybeSetRegularAnimation((char const*)&gRunAnimationName_ov001_021657db, 0);
     }
     return 1;
 }

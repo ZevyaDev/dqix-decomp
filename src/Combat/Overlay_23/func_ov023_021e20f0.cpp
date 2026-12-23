@@ -3,7 +3,7 @@
 #include "std_library_functions.h"
 
 
-extern unsigned char data_ov023_021fdc90;
+extern unsigned char gLayoutFileSignature_ov023_021fdc90;
 
 struct LayoutFile_ov023_021e20f0_4 {
     char unknown_0_[4];
@@ -85,7 +85,7 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
     if (fileData == 0) return 1;
     if (fileSize == 0) return 1;
 
-    if (memcmp((unsigned char*)((char*)fileData + 8), &data_ov023_021fdc90, 3) != 0) {
+    if (memcmp((unsigned char*)((char*)fileData + 8), &gLayoutFileSignature_ov023_021fdc90, 3) != 0) {
         return 1;
     }
 

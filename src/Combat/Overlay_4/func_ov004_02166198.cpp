@@ -63,9 +63,9 @@ struct Struct_ov004_0217101c_2 {
 };
 extern Struct_ov004_0217101c_2 gQuestList_ov004_0217101c;
 #if defined(jpn)
-extern char data_ov004_02170e54[];
+extern char gQuestNumberFormat_ov004_jpn_02170e54[];
 #else
-extern char data_ov004_021705a0[];
+extern char gQuestNumberFormat_ov004_021705a0[];
 #endif
 
 // USA: func_ov004_02166198
@@ -177,9 +177,9 @@ extern "C" ARM void func_ov004_02166198() {
         var23->unknown_2_4_ = var19->unknown_1_1_;
         var23->unknown_2_5_ = var19->unknown_1_3_;
 #if defined(jpn)
-        sprintf(var23->unknown_4_, data_ov004_02170e54, var16);
+        sprintf(var23->unknown_4_, gQuestNumberFormat_ov004_jpn_02170e54, var16);
 #else
-        sprintf(var23->unknown_4_, data_ov004_021705a0, var16);
+        sprintf(var23->unknown_4_, gQuestNumberFormat_ov004_021705a0, var16);
 #endif
         var23->unknown_8_ = 0;
         (*var22)++;

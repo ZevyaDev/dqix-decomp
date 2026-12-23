@@ -49,7 +49,7 @@ extern "C" ARM unsigned char func_0200fb08(Struct_02000c9c_8* gameState);
 #endif
 extern Struct_ov023_021fd75c_2 data_ov023_021fd75c;
 extern char data_ov023_021fddb0;
-extern char data_ov023_021fddb4;
+extern char gDecimalFormat_ov023_021fddb4;
 
 struct Struct_01ff8b48_15 { char unknown_0_[0x38]; int unknown_38_; int unknown_3c_; };
 
@@ -99,8 +99,8 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
 
     char var12[4];
     char var13[4];
-    sprintf(var12, &data_ov023_021fddb4, var7);
-    sprintf(var13, &data_ov023_021fddb4, var8);
+    sprintf(var12, &gDecimalFormat_ov023_021fddb4, var7);
+    sprintf(var13, &gDecimalFormat_ov023_021fddb4, var8);
     memcpy(var9 + 3, var12, 3);
     memcpy(var10 + 3, var13, 3);
 #endif

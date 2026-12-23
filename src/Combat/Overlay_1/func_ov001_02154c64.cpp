@@ -1,10 +1,7 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-#if defined(jpn)
-#define data_ov001_02164bd7 data_ov001_02166177
-#endif
-extern const char data_ov001_02164bd7[];
+extern const char gEnemyModelArchivePath_ov001_02164bd7[];
 
 struct Struct_ov001_02154c64 {
     unsigned char unknown_0_0_ : 4;
@@ -50,7 +47,7 @@ extern "C" ARM int func_ov001_02154c64(struct Struct_ov001_02154c64_3* arg0) {
         unsigned int var4 = var2->unknown_0_0_;
         if (!(var4 != 2 && var4 != 3 && var4 != 6 && var4 != 7 && var4 != 8) && var2->unknown_31_ == 0) {
             if (var4 == 6) {
-                var2->unknown_2c_ = var1->QueueLoadFileInGP2(data_ov001_02164bd7, var2->unknown_8_, NULL);
+                var2->unknown_2c_ = var1->QueueLoadFileInGP2(gEnemyModelArchivePath_ov001_02164bd7, var2->unknown_8_, NULL);
             } else {
                 var2->unknown_2c_ = var1->QueueLoadFile(var2->unknown_8_, NULL);
             }

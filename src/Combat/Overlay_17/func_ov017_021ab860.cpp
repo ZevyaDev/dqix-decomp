@@ -18,7 +18,6 @@
 enum { Enum_ov017_021ab860_1276 = 0x4fc, Enum_ov017_021ab860_1260 = 0x4ec,
        Enum_ov017_021ab860_17582 = 0x41fe, Enum_ov017_021ab860_17584 = 0x4200 };
 #define data_ov017_021d83bc data_ov017_021d8c7c
-#define data_ov017_021d78c4 data_ov017_021d7e2c
 #define data_ov017_021d78a4 data_ov017_021d7e0c
 #else
 enum { Enum_ov017_021ab860_1804 = 0x70c, Enum_ov017_021ab860_1788 = 0x6fc,
@@ -63,7 +62,7 @@ struct Struct_ov017_021d83b0_2 {
 };
 extern Struct_ov017_021d83b0_2 data_ov017_021d83b0;
 extern Vector3i data_ov017_021d83bc;
-extern char data_ov017_021d78c4[];
+extern char gExitDestinationScriptPath_ov017_021d78c4[];
 extern Script::OpcodeLookupEntry data_ov017_021d78a4[];
 
 struct Struct_ov017_021ab860_3 {
@@ -131,7 +130,7 @@ extern "C" ARM int func_ov017_021ab860(int arg0, unsigned char arg1) {
         int var7;
         BackgroundLoader* var8 = BackgroundLoader::GetInstance();
         var8->MaybeFreeAllocations();
-        var7 = var8->QueueLoadFile(data_ov017_021d78c4, NULL);
+        var7 = var8->QueueLoadFile(gExitDestinationScriptPath_ov017_021d78c4, NULL);
         if (var7 < 0) {
             var6 = 0;
         } else {

@@ -12,8 +12,8 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_0215b72c*);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern SafeAllocator* data_ov001_021658b8[];
-extern const char data_ov001_0216572d[];
-extern const char data_ov001_0216576f[];
+extern const char gEnemyModelArchivePath_ov001_0216572d[];
+extern const char gCCHRExtension_ov001_0216576f[];
 
 // USA: func_ov001_0215ca4c
 extern "C" ARM int func_ov001_0215ca4c(Struct_ov001_0215b72c* arg0, int arg1) {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov001_0215ca4c(Struct_ov001_0215b72c* arg0, int arg1) {
     void* var9;
     unsigned int var10;
     int var11 = 0;
-    var1->GetLoadedFileInArchive(data_ov001_0216572d, var7, &var9, &var10);
+    var1->GetLoadedFileInArchive(gEnemyModelArchivePath_ov001_0216572d, var7, &var9, &var10);
     if (!var9) {
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov001_0215ca4c(Struct_ov001_0215b72c* arg0, int arg1) {
         var13->ZeroInitializeMachine();
         unsigned int var14;
         int var15;
-        if (!LoadAndDecompressGPCHeaderAndInnerFileInfo(&var13->pGPCFile, &var12.machine, data_ov001_0216572d, g_fileScratchSpace, &var14, 0x30000, false, 0)) {
+        if (!LoadAndDecompressGPCHeaderAndInnerFileInfo(&var13->pGPCFile, &var12.machine, gEnemyModelArchivePath_ov001_0216572d, g_fileScratchSpace, &var14, 0x30000, false, 0)) {
             BackgroundLoader::RemoveLockGlobal();
             var15 = 0;
             var13->Reset();
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov001_0215ca4c(Struct_ov001_0215b72c* arg0, int arg1) {
     }
     unsigned int var18;
     const void* var19;
-    if (!FindFilesInNarcBySubstring(var9, data_ov001_0216576f, &var19, &var18, 1)) {
+    if (!FindFilesInNarcBySubstring(var9, gCCHRExtension_ov001_0216576f, &var19, &var18, 1)) {
         if (var11) BackgroundLoader::RemoveLockGlobal();
         return 0;
     }

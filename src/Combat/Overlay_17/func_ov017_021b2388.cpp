@@ -34,7 +34,7 @@ struct TimedMessageQueue_020d7aa0_2;
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 
 extern int gMainHeap_02114e20;
-extern char data_ov017_021d7a28;
+extern char gMenuPathFormat_ov017_021d7a28;
 
 struct Struct_ov017_021b2388 {
     unsigned int unknown_0_0_ : 4;
@@ -91,7 +91,7 @@ extern "C" ARM int func_ov017_021b2388(struct Struct_ov017_021b2388_2* arg0) {
     arg0->unknown_10_.CreateTypeA(var7, 0x2f800);
 
     char var8[0x50];
-    sprintf(var8, &data_ov017_021d7a28, arg0->unknown_24_);
+    sprintf(var8, &gMenuPathFormat_ov017_021d7a28, arg0->unknown_24_);
     arg0->unknown_c_ = ((BackgroundLoader*)(var4))->QueueLoadFile((const char*)((int)var8), (SafeAllocator*)((int)&arg0->unknown_10_));
 
     if (!arg0->unknown_38_.unknown_0_4_) {
