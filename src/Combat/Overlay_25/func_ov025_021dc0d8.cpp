@@ -14,7 +14,7 @@ extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(stru
 extern "C" int func_ov000_0215fc60(char* arg0);
 extern "C" void func_ov025_021dfce0(void* arg0);
 extern "C" int func_ov025_021dffac(void* arg0);
-extern "C" void func_ov025_021e0638(void* arg0);
+extern "C" void PlanCombatantPaths_ov025_021e0638(void* battleScene);
 
 struct Struct_ov025_021dc0d8 {
     unsigned char unknown_0_0_ : 1;
@@ -49,5 +49,5 @@ extern "C" ARM void func_ov025_021dc0d8(void* arg0) {
             return;
         }
     }
-    func_ov025_021e0638(arg0);
+    PlanCombatantPaths_ov025_021e0638(arg0);
 }

@@ -234,7 +234,7 @@ extern "C" void func_ov017_021c894c(int arg0);
 extern "C" void func_ov017_021c8758(int arg0);
 extern "C" void func_ov017_021c8654();
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
-extern "C" void func_02048994();
+extern "C" void ClearActionLine_02048994();
 
 extern Struct_ov000_02183034 data_ov000_02183034;
 extern float data_ov000_021838e8[5];
@@ -460,6 +460,6 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     func_ov017_021c8654();
     SendPartyTacticsAndPositions_ov017_021c847c();
     battleScene->cameraPresetId_77f0_ = -1;
-    func_02048994();
+    ClearActionLine_02048994();
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 1);
 }
