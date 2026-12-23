@@ -22,7 +22,7 @@ struct Struct_020e8f20_2 {
     int slot_0_;
     int unknown_4_;
 };
-extern Struct_020e8f20_2 data_020e8f20[35];
+extern Struct_020e8f20_2 gOverlaySlotTable_020e8f20[35];
 
 // USA: LoadOverlay_020a1940
 extern "C" ARM int LoadOverlay_020a1940(int overlayId) {
@@ -30,7 +30,7 @@ extern "C" ARM int LoadOverlay_020a1940(int overlayId) {
     if ((unsigned int)overlayId < 35) {
         Struct_020e8f20_2* overlaySlots;
         int slotSetIndex = data_01ffd348;
-        overlaySlots = data_020e8f20;
+        overlaySlots = gOverlaySlotTable_020e8f20;
         Struct_01ffd364* const loadedOverlays = &data_01ffd364[slotSetIndex];
         int slot = overlaySlots[overlayId].slot_0_;
         signed char loadedOverlayId = loadedOverlays->overlayIds_0_[slot];

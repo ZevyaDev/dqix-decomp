@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern signed char data_020e8b49[];
-extern signed char data_020e8b48[];
+extern signed char gWalkingHPRecoveryRecordIndices_020e8b49[];
+extern signed char gWalkingHPRecoveryBattleParamIndices_020e8b48[];
 
 // USA: CountWalkingHPRecoveryEquipment_020852a4
 extern "C" ARM int CountWalkingHPRecoveryEquipment_020852a4(unsigned char* memberData) {
@@ -9,8 +9,8 @@ extern "C" ARM int CountWalkingHPRecoveryEquipment_020852a4(unsigned char* membe
     int i = 0;
     count = i;
     signed char battleParamIndex;
-    while ((battleParamIndex = data_020e8b48[i * 2]) != -1) {
-        signed char recordIndex = data_020e8b49[i + i];
+    while ((battleParamIndex = gWalkingHPRecoveryBattleParamIndices_020e8b48[i * 2]) != -1) {
+        signed char recordIndex = gWalkingHPRecoveryRecordIndices_020e8b49[i + i];
         if (*(short*)(memberData + (recordIndex << 5) + 0x1ac) > 0) {
             int effectFlags = *(int*)(memberData + battleParamIndex * 0x2c + 0x2f4);
             if ((unsigned int)(effectFlags << 17) >> 31) {

@@ -4,7 +4,7 @@
 extern "C" bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 
-extern int data_020e7a94[];
+extern int gFontDefaultWidths_020e7a94[];
 
 struct Struct_02046170 {
     char unknown_0_[0x9b8];
@@ -79,7 +79,7 @@ extern "C" ARM int func_02046170(struct Struct_02046170* arg0, unsigned short* a
     if (arg1 == 0) return 0;
     if (arg2 < 0) return 0;
 
-    int var0 = data_020e7a94[arg3] & 0xff;
+    int var0 = gFontDefaultWidths_020e7a94[arg3] & 0xff;
     int var1 = 0;
     int var2 = 0;
     int var3 = 0xff;

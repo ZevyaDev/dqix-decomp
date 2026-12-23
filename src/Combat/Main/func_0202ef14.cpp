@@ -19,8 +19,8 @@ struct Struct_020e73cc {
     Type_02013158 setters_0_[3];
 };
 
-extern const Struct_020e73cc data_020e73cc;
-extern const Struct_020e73cc data_020e73e4;
+extern const Struct_020e73cc gCameraMotionSetterMethods_020e73cc;
+extern const Struct_020e73cc gCameraOrbitMotionSetterMethods_020e73e4;
 
 // USA: UpdateCameraMotions_0202ef14
 extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera) {
@@ -33,7 +33,7 @@ extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera)
 
     int i;
     if (flags & 2) {
-        struct Struct_020e73cc orbitTargetSetters = data_020e73e4;
+        struct Struct_020e73cc orbitTargetSetters = gCameraOrbitMotionSetterMethods_020e73e4;
         for (i = 0; i < 3; i++) {
             if (IsCameraMotionActive_020a10a8((int*)motions[i])) {
                 func_020a0dec(motions[i]);
@@ -42,7 +42,7 @@ extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera)
             }
         }
     } else {
-        struct Struct_020e73cc setters = data_020e73cc;
+        struct Struct_020e73cc setters = gCameraMotionSetterMethods_020e73cc;
         for (i = 0; i < 3; i++) {
             if (IsCameraMotionActive_020a10a8((int*)motions[i])) {
                 func_020a0dec(motions[i]);

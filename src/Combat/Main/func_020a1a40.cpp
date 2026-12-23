@@ -25,7 +25,7 @@ extern signed char data_01ffd364;
 extern Mutex data_01ffd34c;
 extern struct OverlayMetadata data_01ffd394[35];
 
-extern int data_020e8f20[][2];
+extern int gOverlaySlotTable_020e8f20[][2];
 
 // USA: func_020a1a40
 extern "C" ARM int func_020a1a40(unsigned int arg0) {
@@ -38,7 +38,7 @@ extern "C" ARM int func_020a1a40(unsigned int arg0) {
     NitroVM var6;
     bool var7;
     if (arg0 < 0x23) {
-        var1 = data_020e8f20;
+        var1 = gOverlaySlotTable_020e8f20;
         var2 = data_01ffd348;
         var3 = &data_01ffd364 + var2 * 6;
         var4 = var3[var1[arg0][0]];

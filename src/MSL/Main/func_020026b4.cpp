@@ -72,14 +72,14 @@ static inline long double inline_020026b4(long double arg0) {
     return (long double)func_02008f3c((double)arg0);
 }
 
-extern const unsigned short data_020e69ac[128];
+extern const unsigned short gCharacterCodeClassTable_020e69ac[128];
 
 static inline int inline_02002cb4(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x200);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x200);
 }
 
 static inline int inline_02001bdc(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x008);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x008);
 }
 
 // USA: func_020026b4

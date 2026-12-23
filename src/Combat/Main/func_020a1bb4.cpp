@@ -17,7 +17,7 @@ struct Struct_020e8f20 {
     int slot_0_;
     int unknown_4_;
 };
-extern struct Struct_020e8f20 data_020e8f20[];
+extern struct Struct_020e8f20 gOverlaySlotTable_020e8f20[];
 
 // USA: UnloadOverlay_020a1bb4
 extern "C" ARM int UnloadOverlay_020a1bb4(unsigned int overlayId) {
@@ -25,7 +25,7 @@ extern "C" ARM int UnloadOverlay_020a1bb4(unsigned int overlayId) {
     if (overlayId < 0x23) {
     struct Struct_020e8f20* overlaySlots;
     int slotSetIndex = data_01ffd348;
-    overlaySlots = data_020e8f20;
+    overlaySlots = gOverlaySlotTable_020e8f20;
 
     if (data_01ffd344) {
         LockMutex(&data_01ffd34c);

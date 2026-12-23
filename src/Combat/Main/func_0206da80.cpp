@@ -21,7 +21,7 @@ struct Struct_0201f040;
 struct Struct_0201f040_2;
 struct Struct_02013fb4;
 struct Struct_0201f040_3;
-extern int data_020f0994;
+extern int gNPCPlacementOpcodes_020f0994;
 
 // USA: ParseNPCPlacementFile_0206da80
 extern "C" ARM int ParseNPCPlacementFile_0206da80(int* placementList, unsigned char arg1, unsigned char arg2, unsigned char arg3, int arg4, int arg5, struct Struct_02013fb4* arg6, int arg7) {
@@ -41,7 +41,7 @@ extern "C" ARM int ParseNPCPlacementFile_0206da80(int* placementList, unsigned c
     gNPCPlacementParseState_02108cec.unknown_10_ = placementList;
     gNPCPlacementParseState_02108cec.unknown_14_ = (void*)arg5;
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0994);
+    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gNPCPlacementOpcodes_020f0994);
     ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg6, arg7);
     ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
     return 1;

@@ -46,7 +46,7 @@ struct Struct_020e91e0 {
     Type_020b1300 unknown_1_;
 };
 
-extern Struct_020e91e0 data_020e91e0[4][4];
+extern Struct_020e91e0 gFittingOBJSizeShifts_020e91e0[4][4];
 
 extern "C" Type_020b20b0 func_020b11ac(Type_020b1300 *arg0);
 
@@ -65,7 +65,7 @@ static inline Struct_020e91e0 *inline_020b20b0_3(int arg0, int arg1) {
     int var0 = (arg0 >= 8) ? 3 : inline_020b20b0_2((unsigned long)arg0);
     int var1 = (arg1 >= 8) ? 3 : inline_020b20b0_2((unsigned long)arg1);
 
-    return &data_020e91e0[var1][var0];
+    return &gFittingOBJSizeShifts_020e91e0[var1][var0];
 }
 
 static inline void inline_020b0a1c_15(Struct_020b0a1c_2 *arg0, int arg1, int arg2) {

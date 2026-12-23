@@ -8,7 +8,7 @@
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
-extern signed char data_020e8ed8[];
+extern signed char gMusicIndicesByBaseIndex_020e8ed8[];
 
 // USA: ResolveBaseMusicIndex_0209caf0
 extern "C" ARM int ResolveBaseMusicIndex_0209caf0(int baseMusicIndex) {
@@ -19,13 +19,13 @@ extern "C" ARM int ResolveBaseMusicIndex_0209caf0(int baseMusicIndex) {
     }
     lightingManager = LightingManager::GetInstance();
     if (*(int*)((char*)lightingManager + 0x98) == 0) {
-        musicIndex = data_020e8ed8[baseMusicIndex];
+        musicIndex = gMusicIndicesByBaseIndex_020e8ed8[baseMusicIndex];
         if (musicIndex == 3) return 4;
         if (musicIndex == 5) return 6;
     }
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18())) {
-        musicIndex = data_020e8ed8[baseMusicIndex];
+        musicIndex = gMusicIndicesByBaseIndex_020e8ed8[baseMusicIndex];
         if (musicIndex == 0xe) return 0x10;
     }
-    return data_020e8ed8[baseMusicIndex];
+    return gMusicIndicesByBaseIndex_020e8ed8[baseMusicIndex];
 }

@@ -11,7 +11,7 @@ extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14* gameObject);
 struct PartObjectIndices_020e8878 {
     int indices_0_[11];
 };
-extern PartObjectIndices_020e8878 data_020e8878;
+extern PartObjectIndices_020e8878 gInitialPartyMemberPartObjectIndices_020e8878;
 
 // USA: GetPartyMemberModelParts_02072afc
 extern "C" ARM void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds) {
@@ -20,7 +20,7 @@ extern "C" ARM void GetPartyMemberModelParts_02072afc(int memberIndex, int* part
     short* appearance = GetAppearance_02052e2c((Struct_02052e2c*)partyMemberBase);
     if (appearance == NULL) return;
     short* equippedItems = GetEquippedItems_02052e14((PartyMember_02052e14*)partyMemberBase);
-    PartObjectIndices_020e8878 objectIndices = data_020e8878;
+    PartObjectIndices_020e8878 objectIndices = gInitialPartyMemberPartObjectIndices_020e8878;
     int partIndexBase = memberIndex * 12;
     objectIndices.indices_0_[0] = memberIndex;
     objectIndices.indices_0_[1] = partIndexBase + 19;

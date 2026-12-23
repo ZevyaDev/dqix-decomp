@@ -28,8 +28,8 @@ extern short data_020ee90e[];
 extern short data_020ee932[];
 enum { Enum_020e0cfc_4 = 3 };
 #else
-extern short data_020ee818[];
-extern short data_020ee800[];
+extern short gTreasureMapDiscoveredAndClearedByRectXs_020ee818[];
+extern short gTreasureMapDiscoveredAndClearedByRectYs_020ee800[];
 extern short data_020ee810[];
 extern short data_020ee808[];
 enum { Enum_020e0cfc_4 = 4 };
@@ -42,7 +42,7 @@ extern "C" ARM void DrawTreasureMapDiscoveredAndClearedBy_020e0cfc(void* display
 #if defined(jpn)
     func_02023064(rects, Enum_020e0cfc_4, data_020ee908, data_020ee926, data_020ee90e, data_020ee932);
 #else
-    func_02023064(rects, Enum_020e0cfc_4, data_020ee818, data_020ee800, data_020ee810, data_020ee808);
+    func_02023064(rects, Enum_020e0cfc_4, gTreasureMapDiscoveredAndClearedByRectXs_020ee818, gTreasureMapDiscoveredAndClearedByRectYs_020ee800, data_020ee810, data_020ee808);
 
     int discoveredByWidth = func_020420e8((char*)display + 0x2f4 + 0x400, 0);
     int clearedByWidth = func_020420e8((char*)display + 0x324 + 0x400, 0);

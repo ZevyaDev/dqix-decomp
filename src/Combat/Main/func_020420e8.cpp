@@ -2,7 +2,7 @@
 #include "Resource/MessageGlyphSlot.h"
 #include "Graphics/GlyphMetrics.h"
 
-extern int data_020e7a94[];
+extern int gFontDefaultWidths_020e7a94[];
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
 extern "C" FontGlyph_020420e8* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
@@ -56,7 +56,7 @@ extern "C" ARM void func_02028ce4(const char* arg0, int* arg1, int* arg2) {
 // USA: func_020420e8
 extern "C" ARM int func_020420e8(char* arg0, int arg1) {
     if (arg0 == 0) return 0;
-    int var0 = data_020e7a94[arg1] & 0xff;
+    int var0 = gFontDefaultWidths_020e7a94[arg1] & 0xff;
     int var1 = 0xff;
     int var2 = var1;
     int var3;

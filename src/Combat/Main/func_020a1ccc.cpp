@@ -21,7 +21,7 @@ struct Struct_020e8f20 {
     int slot_0_;
     int unknown_4_;
 };
-extern struct Struct_020e8f20 data_020e8f20[];
+extern struct Struct_020e8f20 gOverlaySlotTable_020e8f20[];
 
 // USA: func_020a1ccc
 extern "C" ARM int func_020a1ccc(unsigned int arg0) {
@@ -29,7 +29,7 @@ extern "C" ARM int func_020a1ccc(unsigned int arg0) {
     if (arg0 < 0x23) {
     struct Struct_020e8f20* var1;
     int var2 = data_01ffd348;
-    var1 = data_020e8f20;
+    var1 = gOverlaySlotTable_020e8f20;
 
     if (data_01ffd344) {
         LockMutex(&data_01ffd34c);

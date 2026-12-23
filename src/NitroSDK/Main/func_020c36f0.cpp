@@ -17,7 +17,7 @@ extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
 extern "C" void InitializeVRAM(void);
 
 extern unsigned short data_02111220;
-extern int data_020f226c;
+extern int gIsMainDisplayOn_020f226c;
 
 #define data_02111222_field (*(unsigned short*)((char*)&data_02111220 + 2))
 
@@ -43,11 +43,11 @@ extern "C" ARM void func_020c36f0(void) {
     *(volatile unsigned short*)0x4000004 = 0;
     *(volatile unsigned int*)0x4000000 = 0;
 
-    int var1 = *(int*)((char*)&data_020f226c + 4);
+    int var1 = *(int*)((char*)&gIsMainDisplayOn_020f226c + 4);
     if (var1 != -1) {
         DMAMemsetSynchronous(var1, 0x4000008, 0, 0x60);
         *(volatile unsigned short*)0x400006c = 0;
-        var1 = *(int*)((char*)&data_020f226c + 4);
+        var1 = *(int*)((char*)&gIsMainDisplayOn_020f226c + 4);
         DMAMemsetSynchronous(var1, 0x4001000, 0, 0x70);
     } else {
         func_020ca3ec(0, (void*)0x4000008, 0x60);

@@ -88,8 +88,8 @@ struct Struct_021103b0_6 {
     unsigned char* unknown_8_;
 };
 
-extern const signed char data_020e9338[16];
-extern const short data_020e9348[89];
+extern const signed char gNibbleDecodeStepIndexChanges_020e9338[16];
+extern const short gNibbleDecodeStepSizes_020e9348[89];
 extern struct Struct_021103b0_6 data_021103b0;
 extern Mutex data_021103c8;
 
@@ -102,7 +102,7 @@ static inline short inline_020bf79c(int arg0, Struct_020bf79c* arg1) {
     var1 = arg1->unknown_0_;
     var2 = arg1->unknown_2_;
 
-    var0 = data_020e9348[var2];
+    var0 = gNibbleDecodeStepSizes_020e9348[var2];
 
     var3 = var0 >> 3;
     if (arg0 & 4) var3 += var0;
@@ -117,7 +117,7 @@ static inline short inline_020bf79c(int arg0, Struct_020bf79c* arg1) {
         if (var1 > 32767) var1 = 32767;
     }
 
-    var2 += data_020e9338[arg0];
+    var2 += gNibbleDecodeStepIndexChanges_020e9338[arg0];
 
     if (var2 < 0) var2 = 0;
     else if (var2 > 89 - 1) var2 = 89 - 1;
