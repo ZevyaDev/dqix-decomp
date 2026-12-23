@@ -93,12 +93,12 @@ void MapVRAMBanksToSubBG(int banks);
 void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 }
 
-extern const char data_ov023_021fdd6e[];
+extern const char gAdventureRecordStringPath_ov023_021fdd6e[];
 #if defined(jpn)
-extern const char data_ov023_021fd018[];
+extern const char gAdventureRecordStringPath_ov023_jpn_021fd018[];
 #endif
-extern const char data_ov023_021fdd88[];
-extern const char data_ov023_021fdd99[];
+extern const char gAdventureRecordStringFileName_ov023_021fdd88[];
+extern const char gAdventureRecordBGPath_ov023_021fdd99[];
 extern const unsigned short data_ov023_021fd760;
 
 // USA: func_ov023_021e76c4
@@ -121,9 +121,9 @@ extern "C" ARM int func_ov023_021e76c4(Struct_ov023_021e76c4_3* arg0)
         REG_BG0OFS_SUB = 0;
         REG_BG1OFS_SUB = 0;
 #if defined(jpn)
-        arg0->unknown_5e4_ = var9->QueueLoadFile(data_ov023_021fd018, NULL);
+        arg0->unknown_5e4_ = var9->QueueLoadFile(gAdventureRecordStringPath_ov023_jpn_021fd018, NULL);
 #else
-        arg0->unknown_5e4_ = var9->QueueLoadFileInGP2(data_ov023_021fdd6e, data_ov023_021fdd88, NULL);
+        arg0->unknown_5e4_ = var9->QueueLoadFileInGP2(gAdventureRecordStringPath_ov023_021fdd6e, gAdventureRecordStringFileName_ov023_021fdd88, NULL);
 #endif
         var8 = 0;
         arg0->unknown_5e0_++;
@@ -165,7 +165,7 @@ extern "C" ARM int func_ov023_021e76c4(Struct_ov023_021e76c4_3* arg0)
         REG_BG1CNT_SUB = (REG_BG1CNT_SUB & 0x43) | 0xf00;
         REG_BLDCNT_SUB = 0;
         var9->MaybeFreeAllocations();
-        arg0->unknown_5e4_ = var9->QueueLoadFile(data_ov023_021fdd99, NULL);
+        arg0->unknown_5e4_ = var9->QueueLoadFile(gAdventureRecordBGPath_ov023_021fdd99, NULL);
         var8 = 0;
         arg0->unknown_5e0_++;
     }

@@ -41,22 +41,21 @@ void SetMainBrightness(GameResources *resources, int a, int b);
 extern "C" void LoadStringList_020728ac(void *stringList, void *allocator, void *scriptData, unsigned int scriptSize, int idFilter, int idFilterCount, int skippedStringCount);
 
 #if defined(jpn)
-#define data_ov003_021809f4 data_ov003_0217eb62
-extern char data_ov003_0217eb38[];
-extern char data_ov003_0217eb4c[];
-extern char data_ov003_0217eb66[];
-extern char data_ov003_0217eb81[];
+extern char gCanvassingSpritePath_ov003_jpn_0217eb38[];
+extern char gCanvassingBGPath_ov003_jpn_0217eb4c[];
+extern char gProfileStringPath_ov003_jpn_0217eb66[];
+extern char gCanvassingStringPath_ov003_jpn_0217eb81[];
 #else
-extern char data_ov003_021809b0[];
-extern char data_ov003_021809c4[];
-extern char data_ov003_021809d4[];
-extern char data_ov003_021809e6[];
-extern char data_ov003_021809f8[];
-extern char data_ov003_02180a0d[];
-extern char data_ov003_02180a1e[];
-extern char data_ov003_02180a38[];
+extern char gCanvassingSpritePath_ov003_021809b0[];
+extern char gCanvassingSpriteFileName_ov003_021809c4[];
+extern char gCanvassingBGPath_ov003_021809d4[];
+extern char gCanvassingBGFileName_ov003_021809e6[];
+extern char gProfileStringPath_ov003_021809f8[];
+extern char gProfileStringFileName_ov003_02180a0d[];
+extern char gCanvassingStringPath_ov003_02180a1e[];
+extern char gCanvassingStringFileName_ov003_02180a38[];
 #endif
-extern char data_ov003_021809f4[];
+extern char gFourDigitDecimalFormat_ov003_021809f4[];
 
 struct Struct_02000c9c_88 {
     unsigned char unknown_0_[0xb34];
@@ -154,9 +153,9 @@ extern "C" ARM void func_ov003_02172a14(Struct_ov003_02172a14_4 *arg0) {
 #endif
         arg0->unknown_16c_ = arg0->unknown_12c_;
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(data_ov003_0217eb38, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFile(gCanvassingSpritePath_ov003_jpn_0217eb38, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(data_ov003_021809b0, data_ov003_021809c4, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gCanvassingSpritePath_ov003_021809b0, gCanvassingSpriteFileName_ov003_021809c4, 0);
 #endif
         arg0->unknown_ee_ = 1;
     }
@@ -175,9 +174,9 @@ extern "C" ARM void func_ov003_02172a14(Struct_ov003_02172a14_4 *arg0) {
         var1->RemoveTask(arg0->unknown_f0_);
         arg0->unknown_f0_ = -1;
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(data_ov003_0217eb4c, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFile(gCanvassingBGPath_ov003_jpn_0217eb4c, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(data_ov003_021809d4, data_ov003_021809e6, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gCanvassingBGPath_ov003_021809d4, gCanvassingBGFileName_ov003_021809e6, 0);
 #endif
         arg0->unknown_ee_ = 2;
     }
@@ -212,7 +211,7 @@ extern "C" ARM void func_ov003_02172a14(Struct_ov003_02172a14_4 *arg0) {
         __clear(var16, 0x40);
         int var23 = inline_ov003_02172a14(inline_ov003_0216e714_2(var22));
         if (var23 > 9999) var23 = 9999;
-        sprintf(var16, data_ov003_021809f4, var23);
+        sprintf(var16, gFourDigitDecimalFormat_ov003_021809f4, var23);
 #if defined(jpn)
         func_02050678(&var15, 0x99, 0x49, var16, 8, 1, &var18, &var19);
 #else
@@ -247,9 +246,9 @@ extern "C" ARM void func_ov003_02172a14(Struct_ov003_02172a14_4 *arg0) {
         var1->RemoveTask(arg0->unknown_f0_);
         arg0->unknown_f0_ = -1;
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(data_ov003_0217eb66, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFile(gProfileStringPath_ov003_jpn_0217eb66, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(data_ov003_021809f8, data_ov003_02180a0d, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gProfileStringPath_ov003_021809f8, gProfileStringFileName_ov003_02180a0d, 0);
 #endif
         arg0->unknown_ee_ = 3;
     }
@@ -261,9 +260,9 @@ extern "C" ARM void func_ov003_02172a14(Struct_ov003_02172a14_4 *arg0) {
         LoadStringList_020728ac(arg0->unknown_1d0_, arg0->unknown_184_, var25, var26, 0, 0, 0);
         var1->RemoveTask(arg0->unknown_f0_);
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(data_ov003_0217eb81, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFile(gCanvassingStringPath_ov003_jpn_0217eb81, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(data_ov003_02180a1e, data_ov003_02180a38, 0);
+        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gCanvassingStringPath_ov003_02180a1e, gCanvassingStringFileName_ov003_02180a38, 0);
 #endif
         arg0->unknown_ee_ = 4;
     }

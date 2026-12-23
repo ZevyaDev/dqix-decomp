@@ -30,11 +30,11 @@ struct FieldMonsterList_020287b4_4;
 extern "C" void ResetFieldMonsterList_0206ee60(struct FieldMonsterList_020287b4_4* fieldMonsterList);
 extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
 
-extern const char data_ov017_021d7afc[];
-extern const char data_ov017_021d7b06[];
-extern const char data_ov017_021d7b0d[];
-extern const char data_ov017_021d7b24[];
-extern const char data_ov017_021d7b3a[];
+extern const char gShortNameZoneNodeGraphFileNameFormat_ov017_021d7afc[];
+extern const char gZoneNodeGraphFileNameFormat_ov017_021d7b06[];
+extern const char gZoneNodeGraphArchivePath_ov017_021d7b0d[];
+extern const char gGrottoEnvironMapPathFormat_ov017_021d7b24[];
+extern const char gZoneMonsterIdsScriptPath_ov017_021d7b3a[];
 
 struct Struct_ov017_021b478c_2 {
     unsigned short unknown_0_;
@@ -95,20 +95,20 @@ extern "C" ARM void func_ov017_021b478c(Struct_ov017_021b478c* arg0) {
         char var8[0x14];
         char var9[0x50];
         if (strlen(var5->unknown_5_) < 6) {
-            sprintf(var8, data_ov017_021d7afc, var5->unknown_5_);
+            sprintf(var8, gShortNameZoneNodeGraphFileNameFormat_ov017_021d7afc, var5->unknown_5_);
         } else {
-            sprintf(var8, data_ov017_021d7b06, var5->unknown_5_);
+            sprintf(var8, gZoneNodeGraphFileNameFormat_ov017_021d7b06, var5->unknown_5_);
         }
         var8[3] = 'P';
         strcpy(var9, var8);
-        arg0->unknown_c_ = var1->QueueLoadFileInGP2(data_ov017_021d7b0d, var9, NULL);
+        arg0->unknown_c_ = var1->QueueLoadFileInGP2(gZoneNodeGraphArchivePath_ov017_021d7b0d, var9, NULL);
         arg0->unknown_10_ = 1;
         return;
     }
 
     if (var4 != var0->GetProtagonist()->obj3D_.GetField06()) {
         char var10[0x50];
-        sprintf(var10, data_ov017_021d7b24, var7->GetActiveGrottoEnviron());
+        sprintf(var10, gGrottoEnvironMapPathFormat_ov017_021d7b24, var7->GetActiveGrottoEnviron());
         arg0->unknown_c_ = var1->QueueLoadFile(var10, NULL);
         arg0->unknown_10_ = 2;
         return;
@@ -122,6 +122,6 @@ extern "C" ARM void func_ov017_021b478c(Struct_ov017_021b478c* arg0) {
         func_0201a300(var3, var11, arg0->unknown_8_, 0, 0);
     }
     arg0->unknown_8_->unknown_c_ = 1;
-    arg0->unknown_c_ = var1->QueueLoadFile(data_ov017_021d7b3a, NULL);
+    arg0->unknown_c_ = var1->QueueLoadFile(gZoneMonsterIdsScriptPath_ov017_021d7b3a, NULL);
     arg0->unknown_10_ = 3;
 }

@@ -6,11 +6,6 @@
 #include "Filesystem/FileIO.h"
 
 struct Struct_0206f01c_2;
-#if defined(jpn)
-#define data_ov017_021d7668 data_ov017_021d7aa8
-#define data_ov017_021d7680 data_ov017_021d7ac0
-#define data_ov017_021d7689 data_ov017_021d7ac9
-#endif
 struct Struct_ov017_021a28a8 {
 #if defined(jpn)
     char unknown_0_[0x40];
@@ -43,9 +38,9 @@ extern "C" void func_0209953c(unsigned short);
 extern "C" void func_02072ac4(void*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" void func_ov017_021a2b1c(void*);
-extern char data_ov017_021d7668[];
-extern char data_ov017_021d7680[];
-extern char data_ov017_021d7689[];
+extern char gEnemyModelArchivePath_ov017_021d7668[];
+extern char gFieldMonsterFileNameFormat_ov017_021d7680[];
+extern char gCCHRExtension_ov017_021d7689[];
 
 // USA: func_ov017_021a28a8
 // JPN: func_ov017_021a3338
@@ -66,7 +61,7 @@ extern "C" ARM void func_ov017_021a28a8(Struct_ov017_021a28a8_4* arg0) {
     ZeroInitGPCPointer(&var5.pGPCFile);
     var6->ZeroInitializeMachine();
     unsigned int var7;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var5.pGPCFile, &var5.machine, data_ov017_021d7668, g_fileScratchSpace, &var7, 0x30000, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var5.pGPCFile, &var5.machine, gEnemyModelArchivePath_ov017_021d7668, g_fileScratchSpace, &var7, 0x30000, false, 0)) {
         unsigned int var8 = var7;
         unsigned int var9 = 0x30000 - var8;
         for (int var10 = 0; var10 < GetZoneMonsterIdCount_0209c0ec(var3->unknown_44_); ++var10) {
@@ -75,12 +70,12 @@ extern "C" ARM void func_ov017_021a28a8(Struct_ov017_021a28a8_4* arg0) {
             void* var13 = FindFieldMonsterData_0206ef18(var3->unknown_304_, (short)var11);
             if (var12 && var13) {
                 char var14[16];
-                sprintf(var14, data_ov017_021d7680, var12->unknown_4_);
+                sprintf(var14, gFieldMonsterFileNameFormat_ov017_021d7680, var12->unknown_4_);
                 unsigned int var15 = 0;
                 if (DecompressFileFromGPCByName(&var5.pGPCFile, &var5.machine, g_fileScratchSpace + var8, &var15, var9, var14)) {
                     const void* var16;
                     unsigned int var17;
-                    if (FindFilesInNarcBySubstring(g_fileScratchSpace + var8, data_ov017_021d7689, &var16, &var17, 1)) {
+                    if (FindFilesInNarcBySubstring(g_fileScratchSpace + var8, gCCHRExtension_ov017_021d7689, &var16, &var17, 1)) {
                         unsigned int var18;
                         void* var19 = DecompressLZ77FileIntoAllocatedSpace(var1, var16, &var18);
                         if (!var19) {
@@ -115,7 +110,7 @@ extern "C" ARM void func_ov017_021a28a8(Struct_ov017_021a28a8_4* arg0) {
 }
 
 #if defined(jpn)
-#undef data_ov017_021d7668
-#undef data_ov017_021d7680
-#undef data_ov017_021d7689
+#undef gEnemyModelArchivePath_ov017_021d7668
+#undef gFieldMonsterFileNameFormat_ov017_021d7680
+#undef gCCHRExtension_ov017_021d7689
 #endif

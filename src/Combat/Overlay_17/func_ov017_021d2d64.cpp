@@ -95,7 +95,7 @@ extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int in
 extern "C" void SetMessageString_02046574(void* window, int index, char* text);
 extern "C" void func_020474a8(void* arg0, int arg1, char* arg2, char* arg3);
 extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, int arg4);
-extern char data_ov017_021d8b4c[];
+extern char gFieldMenuStringPath_ov017_jpn_021d8b4c[];
 static inline char* inline_ov017_021d2d64(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->baseStats_->unk; }
 #else
 extern "C" void InitNoun_020e46c4(void* noun);
@@ -107,8 +107,8 @@ extern "C" void func_ov017_021d2cc0(void* arg0);
 extern "C" void func_ov017_021a5a88(int arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 
 extern const Struct_ov017_021d6ce8_2 data_ov017_021d6ce8;
-extern char data_ov017_021d8298[];
-extern char data_ov017_021d8288[];
+extern char gFieldMenuStringPath_ov017_021d8298[];
+extern char gFieldMenuStringFileName_ov017_021d8288[];
 
 // USA: func_ov017_021d2d64
 extern "C" ARM void func_ov017_021d2d64(void* arg0, Struct_ov017_021d2d64_5* arg1, GameState* arg2, GameResources* arg3) {
@@ -274,13 +274,13 @@ extern "C" ARM void func_ov017_021d2d64(void* arg0, Struct_ov017_021d2d64_5* arg
 #if defined(jpn)
                         char var38[0x80];
                         __clear(var38, 0x80);
-                        GetStringFromNAT(var38, data_ov017_021d8b4c, var6, 0, true);
+                        GetStringFromNAT(var38, gFieldMenuStringPath_ov017_jpn_021d8b4c, var6, 0, true);
                         ClearMessageParams_02046380(var0);
                         SetMessageString_02046574(var0, 2, inline_ov017_021d2d64(var24));
 #else
                         char var38[0x100];
                         __clear(var38, 0x100);
-                        GetStringFromNAT((char*)((int)var38), (const char*)(data_ov017_021d8288), var6, 0, 1, (const char*)((int)data_ov017_021d8298));
+                        GetStringFromNAT((char*)((int)var38), (const char*)(gFieldMenuStringFileName_ov017_021d8288), var6, 0, 1, (const char*)((int)gFieldMenuStringPath_ov017_021d8298));
                         ClearMessageParams_02046380(var0);
                         char var39[0xc];
                         InitNoun_020e46c4(var39);

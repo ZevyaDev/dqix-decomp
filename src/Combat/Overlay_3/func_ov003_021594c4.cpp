@@ -64,14 +64,14 @@ extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwn
 
 #if defined(jpn)
 #include "Filesystem/FileIO.h"
-extern char data_ov003_0217e649[];
+extern char gChurchStringPathFormat_ov003_jpn_0217e649[];
 #else
-extern char data_ov003_0217fe2d[];
-extern char data_ov003_0217fe48[];
+extern char gChurchStringPathFormat_ov003_0217fe2d[];
+extern char gChurchStringFileNameFormat_ov003_0217fe48[];
 #endif
-extern char data_ov003_0217fe5a[];
+extern char gPenSpritePath_ov003_0217fe5a[];
 extern const Struct_ov003_0217f380 data_ov003_0217f380;
-extern char data_ov003_0217fe6b[];
+extern char gTopMenuBGPath_ov003_0217fe6b[];
 extern char data_ov003_0217fe7e[];
 
 struct Struct_ov003_021594c4_2 {
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         void* var3 = arg0->unknown_0_[2].Allocate(0x4000);
         char var4[0x40];
         unsigned int var5;
-        sprintf(var4, data_ov003_0217e649, arg0->unknown_5a0_);
+        sprintf(var4, gChurchStringPathFormat_ov003_jpn_0217e649, arg0->unknown_5a0_);
         LoadFileIntoMemory(var4, var3, &var5);
         arg0->unknown_0_[0].Reset();
         ((StringList*)(arg0->unknown_64_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_0_[0]), (const void*)(var3), var5);
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             if (arg0->unknown_5a0_ == 2) {
                 arg0->unknown_5b4_ = 1;
                 arg0->unknown_580_ = 2;
-                arg0->unknown_578_ = var0->QueueLoadFile(data_ov003_0217fe5a, NULL);
+                arg0->unknown_578_ = var0->QueueLoadFile(gPenSpritePath_ov003_0217fe5a, NULL);
                 *(int*)(GetMessageWindow_020421a0() + Enum_ov003_021594c4_2152) = 1;
             } else {
                 arg0->unknown_588_ = 10;
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         BG1CNT = (BG1CNT & 0x43) | 0x1d00;
         BG2CNT = (BG2CNT & 0x43) | 0x1e00;
         ColorEffect_ConfigureAlphaBlend(0x4000050, 2, 1, 10, 6);
-        arg0->unknown_578_ = var0->QueueLoadFile(data_ov003_0217fe6b, NULL);
+        arg0->unknown_578_ = var0->QueueLoadFile(gTopMenuBGPath_ov003_0217fe6b, NULL);
         arg0->unknown_580_++;
     }
 
@@ -218,7 +218,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             arg0->unknown_18c_ = &arg0->unknown_1b0_[0];
             arg0->unknown_1a6_ = 2;
             SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)arg0->unknown_f4_, (TextWindow_0205cf78_2*)arg0->unknown_1f0_, 4);
-            arg0->unknown_578_ = var11->QueueLoadFile(data_ov003_0217fe5a, NULL);
+            arg0->unknown_578_ = var11->QueueLoadFile(gPenSpritePath_ov003_0217fe5a, NULL);
             arg0->unknown_580_++;
         }
     }
@@ -283,8 +283,8 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         func_ov017_021d243c(1);
         char var37[0x40];
         char var38[0x18];
-        sprintf(var37, data_ov003_0217fe2d, arg0->unknown_5a0_);
-        sprintf(var38, data_ov003_0217fe48, arg0->unknown_5a0_);
+        sprintf(var37, gChurchStringPathFormat_ov003_0217fe2d, arg0->unknown_5a0_);
+        sprintf(var38, gChurchStringFileNameFormat_ov003_0217fe48, arg0->unknown_5a0_);
         arg0->unknown_578_ = var34->QueueLoadFileInGP2(var37, var38, NULL);
         arg0->unknown_580_++;
     }
@@ -314,7 +314,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             if (arg0->unknown_5a0_ == 2) {
                 arg0->unknown_5b4_ = 1;
                 arg0->unknown_580_ = 3;
-                arg0->unknown_578_ = var34->QueueLoadFile(data_ov003_0217fe5a, NULL);
+                arg0->unknown_578_ = var34->QueueLoadFile(gPenSpritePath_ov003_0217fe5a, NULL);
                 *(int*)(GetMessageWindow_020421a0() + Enum_ov003_021594c4_2456) = 1;
             } else {
                 arg0->unknown_588_ = 10;
@@ -340,7 +340,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
         BG1CNT = (BG1CNT & 0x43) | 0x1d00;
         BG2CNT = (BG2CNT & 0x43) | 0x1e00;
         ColorEffect_ConfigureAlphaBlend(0x4000050, 2, 1, 10, 6);
-        arg0->unknown_578_ = var34->QueueLoadFile(data_ov003_0217fe6b, NULL);
+        arg0->unknown_578_ = var34->QueueLoadFile(gTopMenuBGPath_ov003_0217fe6b, NULL);
         arg0->unknown_580_++;
     }
 
@@ -380,7 +380,7 @@ extern "C" ARM void func_ov003_021594c4(Struct_ov003_021594c4_2* arg0) {
             arg0->unknown_18c_ = &arg0->unknown_1b0_[0];
             arg0->unknown_1a6_ = 2;
             SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)arg0->unknown_f4_, (TextWindow_0205cf78_2*)arg0->unknown_1f0_, 4);
-            arg0->unknown_578_ = var46->QueueLoadFile(data_ov003_0217fe5a, NULL);
+            arg0->unknown_578_ = var46->QueueLoadFile(gPenSpritePath_ov003_0217fe5a, NULL);
             arg0->unknown_580_++;
         }
     }

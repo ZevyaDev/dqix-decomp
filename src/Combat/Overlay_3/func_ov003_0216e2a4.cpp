@@ -79,20 +79,17 @@ extern "C" void LoadLayout_ov023_021e20f0(void *layout, SafeAllocator *allocator
 
 extern const unsigned char data_ov003_0217f5ba[2];
 extern const unsigned char data_ov003_0217f5b8[2];
-extern char data_ov003_02180222[];
-extern char data_ov003_02180235[];
-extern char data_ov003_02180249[];
-extern char data_ov003_02180260[];
+extern char gTopMenuBGPath_ov003_02180222[];
+extern char gGuestListSpritePath_ov003_02180235[];
+extern char gGuestListLayoutPath_ov003_02180249[];
+extern char gGuestListStringPath_ov003_02180260[];
 #if defined(jpn)
-#define data_ov003_02180222 data_ov003_0217e9c0
-#define data_ov003_02180235 data_ov003_0217e9d3
-#define data_ov003_02180249 data_ov003_0217e9ee
-extern char data_ov003_0217e9c0[];
-extern char data_ov003_0217e9d3[];
-extern char data_ov003_0217e9ee[];
-extern char data_ov003_0217ea05[];
+extern char gTopMenuBGPath_ov003_02180222[];
+extern char gGuestListSpritePath_ov003_02180235[];
+extern char gGuestListLayoutPath_ov003_02180249[];
+extern char gGuestListStringPath_ov003_jpn_0217ea05[];
 #endif
-extern char data_ov003_0218027a[];
+extern char gGuestListStringFileName_ov003_0218027a[];
 
 // USA: func_ov003_0216e2a4
 #if defined(jpn)
@@ -114,7 +111,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
         ((BGLayer*)((BGLayer_0204b12c *) &arg0->unknown_40_[1]))->AllocateIndexBuffer((SafeAllocator*)(arg0->unknown_d0_));
         ((BGLayer*)((BGLayer_02020cb8_5 *) &arg0->unknown_40_[1]))->SetOffset(0, 0);
         BG2CNT = (BG2CNT & 0x43) | 0xe08;
-        arg0->unknown_1c_ = var0->QueueLoadFile(data_ov003_02180222, 0);
+        arg0->unknown_1c_ = var0->QueueLoadFile(gTopMenuBGPath_ov003_02180222, 0);
         arg0->unknown_2_ = 1;
     } else if (arg0->unknown_2_ == 1) {
         if (var0->GetTaskStatus(arg0->unknown_1c_) != 0) {
@@ -152,7 +149,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
             arg0->unknown_a8_ = arg0->unknown_60_;
             arg0->unknown_b4_ = 0xa;
             arg0->unknown_a4_ = arg0->unknown_64_;
-            arg0->unknown_1c_  = var0->QueueLoadFile(data_ov003_02180235, 0);
+            arg0->unknown_1c_  = var0->QueueLoadFile(gGuestListSpritePath_ov003_02180235, 0);
             arg0->unknown_2_  = 2;
         }
     } else if (arg0->unknown_2_ == 2) {
@@ -169,7 +166,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
             }
             var0->RemoveTask(arg0->unknown_1c_);
             arg0->unknown_1c_ = -1;
-            arg0->unknown_1c_ = var0->QueueLoadFile(data_ov003_02180249, 0);
+            arg0->unknown_1c_ = var0->QueueLoadFile(gGuestListLayoutPath_ov003_02180249, 0);
             arg0->unknown_2_ = 3;
         }
     } else if (arg0->unknown_2_ == 3) {
@@ -180,7 +177,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
             LoadLayout_ov023_021e20f0(arg0->unknown_d4_, arg0->unknown_d0_, var17, var18);
             var0->RemoveTask(arg0->unknown_1c_);
             arg0->unknown_1c_ = -1;
-            arg0->unknown_1c_ = var0->QueueLoadFile(data_ov003_0217ea05, 0);
+            arg0->unknown_1c_ = var0->QueueLoadFile(gGuestListStringPath_ov003_jpn_0217ea05, 0);
             arg0->unknown_2_ = 4;
         }
     } else if (arg0->unknown_2_ == 4) {
@@ -213,7 +210,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
         }
         BG1CNT      = (BG1CNT & 0x43) | 0xd08;
         BG2CNT      = (BG2CNT & 0x43) | 0xe08;
-        arg0->unknown_1c_ = var21->QueueLoadFile(data_ov003_02180222, 0);
+        arg0->unknown_1c_ = var21->QueueLoadFile(gTopMenuBGPath_ov003_02180222, 0);
         arg0->unknown_2_ = 1;
     } else if (arg0->unknown_2_ == 1) {
         if (var21->GetTaskStatus(arg0->unknown_1c_) != 0) {
@@ -255,7 +252,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
             arg0->unknown_a8_ = arg0->unknown_60_;
             arg0->unknown_b4_ = 0x16;
             arg0->unknown_a4_ = arg0->unknown_64_;
-            arg0->unknown_1c_  = var21->QueueLoadFile(data_ov003_02180235, 0);
+            arg0->unknown_1c_  = var21->QueueLoadFile(gGuestListSpritePath_ov003_02180235, 0);
             arg0->unknown_2_  = 2;
         }
     } else if (arg0->unknown_2_ == 2) {
@@ -272,7 +269,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
             }
             var21->RemoveTask(arg0->unknown_1c_);
             arg0->unknown_1c_ = -1;
-            arg0->unknown_1c_ = var21->QueueLoadFile(data_ov003_02180249, 0);
+            arg0->unknown_1c_ = var21->QueueLoadFile(gGuestListLayoutPath_ov003_02180249, 0);
             arg0->unknown_2_ = 3;
         }
     } else if (arg0->unknown_2_ == 3) {
@@ -283,7 +280,7 @@ extern "C" ARM void func_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *arg0) {
             LoadLayout_ov023_021e20f0(arg0->unknown_d4_, arg0->unknown_d0_, var44, var45);
             var21->RemoveTask(arg0->unknown_1c_);
             arg0->unknown_1c_ = -1;
-            arg0->unknown_1c_ = var21->QueueLoadFileInGP2(data_ov003_02180260, data_ov003_0218027a, 0);
+            arg0->unknown_1c_ = var21->QueueLoadFileInGP2(gGuestListStringPath_ov003_02180260, gGuestListStringFileName_ov003_0218027a, 0);
             arg0->unknown_2_ = 4;
         }
     } else if (arg0->unknown_2_ == 4) {

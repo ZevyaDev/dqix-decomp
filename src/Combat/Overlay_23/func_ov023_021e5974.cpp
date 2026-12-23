@@ -90,13 +90,13 @@ extern "C" unsigned short GetItemGraphicNumber_020de234(ItemData_02015ef4_4* ite
 extern "C" void func_ov023_021e61a0(Struct_ov023_021e5974* arg0);
 
 extern const int data_ov023_021fd698[5];
-extern const Struct_ov023_021fd678 data_ov023_021fd678;
-extern const char data_ov023_021fdd16[];
-extern const char data_ov023_021fd680[10];
-extern const char data_ov023_021fdd1c[];
-extern const char data_ov023_021fdd2a[];
-extern const char data_ov023_021fdd45[];
-extern const char data_ov023_021fdd58[];
+extern const Struct_ov023_021fd678 gCharacterModelExtension_ov023_021fd678;
+extern const char gCharacterTextureExtension_ov023_021fdd16[];
+extern const char gHairModelVariantLetterTable_ov023_021fd680[10];
+extern const char gItemModelFileNameFormat_ov023_021fdd1c[];
+extern const char gCharacterModelArchivePath_ov023_021fdd2a[];
+extern const char gModelAnimationFileNameFormat_ov023_021fdd45[];
+extern const char gModelAnimationConfigFileNameFormat_ov023_021fdd58[];
 
 // USA: func_ov023_021e5974
 extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov023_021e5974_4* arg1,
@@ -175,12 +175,12 @@ extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov02
             ItemData_02015ef4_4* var15 = var7[7];
             int var16 = arg1->unknown_488_.unknown_14_0_;
             var13 = GetItemGraphicNumber_020de234(var11, var16);
-            Struct_ov023_021fd678 var17 = data_ov023_021fd678;
+            Struct_ov023_021fd678 var17 = gCharacterModelExtension_ov023_021fd678;
             char var18[2] = {0};
 
             if (var10 == 4)
             {
-                strcpy(var17.unknown_0_, data_ov023_021fdd16);
+                strcpy(var17.unknown_0_, gCharacterTextureExtension_ov023_021fdd16);
                 var18[0] = 'a';
                 var18[1] = 0;
                 var13 += var6->unknown_15_0_;
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov02
                     unsigned int var19 = (unsigned int)GetItemGraphicNumber_020de234(var15, var16) / 100;
                     if (var19 < 10)
                     {
-                        char var20 = data_ov023_021fd680[var19];
+                        char var20 = gHairModelVariantLetterTable_ov023_021fd680[var19];
                         if (var20 == 0)
                         {
                             var12 = false;
@@ -219,13 +219,13 @@ extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov02
             }
             if (var11->itemId_18_ == 1000)
                 var13 += arg1->unknown_56a_;
-            sprintf(var0, data_ov023_021fdd1c, (char)var11->unknown_12_4_, var13, var18, var17.unknown_0_);
+            sprintf(var0, gItemModelFileNameFormat_ov023_021fdd1c, (char)var11->unknown_12_4_, var13, var18, var17.unknown_0_);
             var12 = true;
         }
     queue:
         if (var12)
         {
-            arg0->unknown_bf4_[var10] = var5->QueueLoadFileInGP2(data_ov023_021fdd2a, var0, NULL);
+            arg0->unknown_bf4_[var10] = var5->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, var0, NULL);
             arg0->unknown_0_[var10].unknown_2_ = var2[var10];
         }
     }
@@ -243,10 +243,10 @@ extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov02
             int var24 = 'm';
             if (var6->unknown_14_0_ == 1)
                 var24 = 'w';
-            sprintf(var1, data_ov023_021fdd45, var21->unknown_0_->unknown_5_4_, var23, var24);
-            arg0->unknown_bf4_[10] = var5->QueueLoadFileInGP2(data_ov023_021fdd2a, var1, NULL);
-            sprintf(var1, data_ov023_021fdd58, var21->unknown_0_->unknown_5_4_, var23, var24);
-            arg0->unknown_bf4_[11] = var5->QueueLoadFileInGP2(data_ov023_021fdd2a, var1, NULL);
+            sprintf(var1, gModelAnimationFileNameFormat_ov023_021fdd45, var21->unknown_0_->unknown_5_4_, var23, var24);
+            arg0->unknown_bf4_[10] = var5->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, var1, NULL);
+            sprintf(var1, gModelAnimationConfigFileNameFormat_ov023_021fdd58, var21->unknown_0_->unknown_5_4_, var23, var24);
+            arg0->unknown_bf4_[11] = var5->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, var1, NULL);
             if (arg0->unknown_0_[0].pModel_ != NULL)
                 arg0->unknown_0_[0].pModel_->RemoveAnimations();
             arg0->unknown_0_[0].RemoveAllAnimationPackages();

@@ -5,7 +5,6 @@
 #if defined(jpn)
 #define PANEL_SHIFT 4
 extern "C" void AppendFontSizeTag_02041d9c(char*, int);
-#define data_ov003_02180156 data_ov003_0217e8e5
 #define data_ov003_02180159 data_ov003_0217e8e8
 #else
 #define PANEL_SHIFT 0
@@ -34,9 +33,9 @@ extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
 
-extern "C" const char data_ov003_02180137[];
-extern "C" const char data_ov003_02180145[];
-extern "C" const char data_ov003_02180156[];
+extern "C" const char gUpTriangleTag_ov003_02180137[];
+extern "C" const char gDownTriangleTag_ov003_02180145[];
+extern "C" const char gDecimalFormat_ov003_02180156[];
 extern "C" const char data_ov003_02180159[];
 
 // USA: func_ov003_02169d10
@@ -54,13 +53,13 @@ extern "C" ARM void func_ov003_02169d10(Struct_ov003_02169d10* arg0, char* arg1,
         AppendTextColorTag_02041e70(arg1, 0xd);
     else
         AppendTextColorTag_02041e70(arg1, 0xf);
-    AppendText_02042058(arg1, data_ov003_02180137);
+    AppendText_02042058(arg1, gUpTriangleTag_ov003_02180137);
     AppendPositionTag_02041a90(arg1, var1 * 8 + 0x23, 0x1b);
     if (arg0->unknown_5a7_)
         AppendTextColorTag_02041e70(arg1, 0xd);
     else
         AppendTextColorTag_02041e70(arg1, 0xf);
-    AppendText_02042058(arg1, data_ov003_02180145);
+    AppendText_02042058(arg1, gDownTriangleTag_ov003_02180145);
     AppendTextColorTag_02041e70(arg1, 0xf);
  #endif
     if (arg2)
@@ -71,7 +70,7 @@ extern "C" ARM void func_ov003_02169d10(Struct_ov003_02169d10* arg0, char* arg1,
     for (int var2 = 0; var2 < 7; var2++)
     {
         memset(var0, 0, 2);
-        sprintf(var0, data_ov003_02180156, arg0->unknown_4ef_[var2]);
+        sprintf(var0, gDecimalFormat_ov003_02180156, arg0->unknown_4ef_[var2]);
 #if !defined(jpn)
         AppendPositionTag_02041a90(arg1, var2 * 8 + 0x24, 0x10);
 #endif

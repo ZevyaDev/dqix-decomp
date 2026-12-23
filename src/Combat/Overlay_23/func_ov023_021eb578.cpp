@@ -45,12 +45,12 @@ extern "C" void func_ov023_021ec454(int arg0, int arg1, int arg2, int arg3);
 extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(struct TextWindowManager_0205cf78* windowManager, struct TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 
-extern char data_ov023_021fe108[];
+extern char gAccoladeStringPath_ov023_021fe108[];
 #if defined(jpn)
-extern char data_ov023_021fd39c[];
+extern char gAccoladeStringPath_ov023_jpn_021fd39c[];
 #endif
-extern char data_ov023_021fe121[];
-extern char data_ov023_021fe131[];
+extern char gAccoladeStringFileName_ov023_021fe121[];
+extern char gTopMenuBGPath_ov023_021fe131[];
 extern unsigned char data_ov023_021fd844[];
 
 struct Struct_ov008_021895a8 {
@@ -150,9 +150,9 @@ extern "C" ARM void UpdateAccoladeLoad_ov023_021eb578(Struct_ov023_021eb578_4* d
             SuspendMapDisplay_020dc2bc();
         }
 #if defined(jpn)
-        display->loadTaskId_434_ = backgroundLoader->QueueLoadFile(data_ov023_021fd39c, NULL);
+        display->loadTaskId_434_ = backgroundLoader->QueueLoadFile(gAccoladeStringPath_ov023_jpn_021fd39c, NULL);
 #else
-        display->loadTaskId_434_ = backgroundLoader->QueueLoadFileInGP2(data_ov023_021fe108, data_ov023_021fe121, NULL);
+        display->loadTaskId_434_ = backgroundLoader->QueueLoadFileInGP2(gAccoladeStringPath_ov023_021fe108, gAccoladeStringFileName_ov023_021fe121, NULL);
 #endif
         display->step_432_++;
     }
@@ -223,7 +223,7 @@ extern "C" ARM void UpdateAccoladeLoad_ov023_021eb578(Struct_ov023_021eb578_4* d
             ((BGLayer*)((struct BGLayer_02020cb8_5*)textLayer))->SetOffset(0, 0);
             ((BGLayer*)((struct BGLayer_0204b12c*)textLayer))->AllocateIndexBuffer((SafeAllocator*)(&display->pAllocators_0_[1]));
         }
-        display->loadTaskId_434_ = backgroundLoader->QueueLoadFile(data_ov023_021fe131, NULL);
+        display->loadTaskId_434_ = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov023_021fe131, NULL);
         display->step_432_++;
     }
 

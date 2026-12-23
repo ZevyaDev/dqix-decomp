@@ -11,7 +11,7 @@ extern "C" void InitEffectLoader_020dbd9c(struct EffectLoader_020dbd9c* effectLo
 struct Struct_020dbf18;
 extern "C" int func_020dbf18(struct Struct_020dbf18* arg0, int arg1, int arg2, int arg3, int arg4);
 
-extern const char data_ov017_021d7383[];
+extern const char gMiniMedalEffectPath_ov017_021d7383[];
 
 struct Struct_ov017_0218d510 {
 #if defined(jpn)
@@ -50,6 +50,6 @@ extern "C" ARM int func_ov017_0218d510(struct Struct_ov017_0218d510* arg0, SafeA
     }
     struct Struct_020dbf18* var3 = arg0->unknown_4498_ = (struct Struct_020dbf18*)arg1->Allocate(0x18);
     InitEffectLoader_020dbd9c((struct EffectLoader_020dbd9c*)var3);
-    func_020dbf18(var3, (int)data_ov017_021d7383, (int)arg1, (int)var2, 0x17);
+    func_020dbf18(var3, (int)gMiniMedalEffectPath_ov017_021d7383, (int)arg1, (int)var2, 0x17);
     return 0;
 }

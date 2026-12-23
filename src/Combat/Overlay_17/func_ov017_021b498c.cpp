@@ -18,7 +18,7 @@ extern "C" void func_02028104(struct Struct_02028104* arg0, int arg1, int arg2, 
 extern "C" void func_02028214(void* arg0, int arg1);
 
 extern char data_ov017_021d7b4f;
-extern char data_ov017_021d7b3a;
+extern char gZoneMonsterIdsScriptPath_ov017_021d7b3a;
 
 struct Struct_ov017_021b498c {
     char unknown_0_[8];
@@ -56,6 +56,6 @@ extern "C" ARM void func_ov017_021b498c(struct Struct_ov017_021b498c* arg0) {
 
     ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->unknown_c_));
     arg0->unknown_c_ = -1;
-    arg0->unknown_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&data_ov017_021d7b3a), (SafeAllocator*)(0));
+    arg0->unknown_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gZoneMonsterIdsScriptPath_ov017_021d7b3a), (SafeAllocator*)(0));
     arg0->unknown_10_ = 3;
 }

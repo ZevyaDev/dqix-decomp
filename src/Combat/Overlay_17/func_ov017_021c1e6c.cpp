@@ -84,9 +84,9 @@ extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char*);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
 #if defined(jpn)
-extern char data_ov017_021d87c4[], data_ov017_021d87d8[];
+extern char gNPCCompanionTablePath_ov017_jpn_021d87c4[], gCompanionModelPathFormat_ov017_jpn_021d87d8[];
 #else
-extern char data_ov017_021d7f2c[], data_ov017_021d7f40[], data_ov017_021d7f50[];
+extern char gNPCCompanionTablePath_ov017_021d7f2c[], gNPCCompanionTableFileName_ov017_021d7f40[], gCompanionModelPathFormat_ov017_021d7f50[];
 #endif
 
 // USA: func_ov017_021c1e6c
@@ -97,9 +97,9 @@ extern "C" ARM void func_ov017_021c1e6c(Struct_ov017_021c1e6c_6* arg0) {
     unsigned short* var3 = GetZone3D_02012fe4();
     if (arg0->unknown_a_ == 0) {
 #if defined(jpn)
-        arg0->unknown_8_ = var1->QueueLoadFile(data_ov017_021d87c4, 0);
+        arg0->unknown_8_ = var1->QueueLoadFile(gNPCCompanionTablePath_ov017_jpn_021d87c4, 0);
 #else
-        arg0->unknown_8_ = var1->QueueLoadFileInGP2(data_ov017_021d7f2c, data_ov017_021d7f40, 0);
+        arg0->unknown_8_ = var1->QueueLoadFileInGP2(gNPCCompanionTablePath_ov017_021d7f2c, gNPCCompanionTableFileName_ov017_021d7f40, 0);
 #endif
         arg0->unknown_a_ = 1;
     } else if (arg0->unknown_a_ == 1) {
@@ -158,9 +158,9 @@ extern "C" ARM void func_ov017_021c1e6c(Struct_ov017_021c1e6c_6* arg0) {
             SetGameObjectByIndex_0200fd38(var0, 0xce, &var14->unknown_0_);
             char var16[0x50];
 #if defined(jpn)
-            sprintf(var16, data_ov017_021d87d8, var4->unknown_c_);
+            sprintf(var16, gCompanionModelPathFormat_ov017_jpn_021d87d8, var4->unknown_c_);
 #else
-            sprintf(var16, data_ov017_021d7f50, var4->unknown_11_);
+            sprintf(var16, gCompanionModelPathFormat_ov017_021d7f50, var4->unknown_11_);
 #endif
             arg0->unknown_8_ = var1->QueueLoadFile(var16, &var2->allocator_11c0);
             arg0->unknown_a_ = 2;

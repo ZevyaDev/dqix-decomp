@@ -94,9 +94,9 @@ extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern AllocatorUnion gMainHeap_02114e20;
 #if defined(jpn)
-extern char data_ov017_021d86ac[], data_ov017_021d86c6[];
+extern char gGrottoRuleStringPath_ov017_jpn_021d86ac[], gPopupNamePadWaitFormat_ov017_jpn_021d86c6[];
 #else
-extern char data_ov017_021d7e98[], data_ov017_021d7eb2[];
+extern char gGrottoRuleStringPath_ov017_021d7e98[], gPopupNamePadWaitFormat_ov017_021d7eb2[];
 #endif
 // USA: func_ov017_021bec00
 extern "C" ARM void func_ov017_021bec00(Struct_ov017_021bec00_2* arg0) {
@@ -118,9 +118,9 @@ extern "C" ARM void func_ov017_021bec00(Struct_ov017_021bec00_2* arg0) {
             arg0->unknown_38_ = 1;
             arg0->unknown_44_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xc00), 0xc00);
 #if defined(jpn)
-            arg0->unknown_40_ = var3->QueueLoadFile(data_ov017_021d86ac, 0);
+            arg0->unknown_40_ = var3->QueueLoadFile(gGrottoRuleStringPath_ov017_jpn_021d86ac, 0);
 #else
-            arg0->unknown_40_ = var3->QueueLoadFile(data_ov017_021d7e98, 0);
+            arg0->unknown_40_ = var3->QueueLoadFile(gGrottoRuleStringPath_ov017_021d7e98, 0);
 #endif
         }
     } else if (arg0->unknown_38_ == 1) {
@@ -167,10 +167,10 @@ extern "C" ARM void func_ov017_021bec00(Struct_ov017_021bec00_2* arg0) {
                 arg0->unknown_1_ = 1;
             } else {
 #if defined(jpn)
-                sprintf(var5, data_ov017_021d86c6, var4->GetPopupName());
+                sprintf(var5, gPopupNamePadWaitFormat_ov017_jpn_021d86c6, var4->GetPopupName());
                 StartMessage_0204500c(var2, var5, 0);
 #else
-                sprintf(var5, data_ov017_021d7eb2, var4->GetPopupName());
+                sprintf(var5, gPopupNamePadWaitFormat_ov017_021d7eb2, var4->GetPopupName());
                 StartMessage_0204500c(var2, var5, 0, 256);
 #endif
                 var2->unknown_19b8_ = 1;

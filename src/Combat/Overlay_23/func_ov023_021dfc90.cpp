@@ -19,15 +19,15 @@ extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
 
 
 extern char data_ov023_021fdba9[];
-extern char data_ov023_021fdbbe[];
-extern char data_ov023_021fdbd5[];
-extern char data_ov023_021fdbeb[];
-extern char data_ov023_021fdbfd[];
-extern char data_ov023_021fdc12[];
+extern char gItemInfoListBGPath_ov023_021fdbbe[];
+extern char gItemInfoNoDetailBGPathFormat_ov023_021fdbd5[];
+extern char gItemInfoNoDetailBGFileNameFormat_ov023_021fdbeb[];
+extern char gItemInfoDetailBGPathFormat_ov023_021fdbfd[];
+extern char gItemInfoDetailBGFileNameFormat_ov023_021fdc12[];
 
 #if defined(jpn)
-extern char data_ov023_021fce87[];
-extern char data_ov023_021fce9f[];
+extern char gItemInfoNoDetailBGPathFormat_ov023_jpn_021fce87[];
+extern char gItemInfoDetailBGPathFormat_ov023_jpn_021fce9f[];
 #endif
 // USA: func_ov023_021dfc90
 extern "C" ARM int func_ov023_021dfc90(void* arg0) {
@@ -109,7 +109,7 @@ extern "C" ARM int func_ov023_021dfc90(void* arg0) {
             sprintf(var10, data_ov023_021fdba9);
             goto tail021dfc90;
         case 2:
-            sprintf(var10, data_ov023_021fdbbe);
+            sprintf(var10, gItemInfoListBGPath_ov023_021fdbbe);
             goto tail021dfc90;
         default:
             goto tail021dfc90;
@@ -122,20 +122,20 @@ dfdfc021dfc90:
     if (*(int*)((char*)arg0 + Enum_ov023_021dfc90_1844) <= 0) goto e4c021dfc90;
 e24021dfc90:
 #if defined(jpn)
-    sprintf(var10, data_ov023_021fce87, var7);
+    sprintf(var10, gItemInfoNoDetailBGPathFormat_ov023_jpn_021fce87, var7);
 #else
-    sprintf(var10, data_ov023_021fdbd5, var7);
-    sprintf(var11, data_ov023_021fdbeb, var7);
+    sprintf(var10, gItemInfoNoDetailBGPathFormat_ov023_021fdbd5, var7);
+    sprintf(var11, gItemInfoNoDetailBGFileNameFormat_ov023_021fdbeb, var7);
     var12 = 1;
 #endif
 
     goto tail021dfc90;
 e4c021dfc90:
 #if defined(jpn)
-    sprintf(var10, data_ov023_021fce9f, var7);
+    sprintf(var10, gItemInfoDetailBGPathFormat_ov023_jpn_021fce9f, var7);
 #else
-    sprintf(var10, data_ov023_021fdbfd, var7);
-    sprintf(var11, data_ov023_021fdc12, var7);
+    sprintf(var10, gItemInfoDetailBGPathFormat_ov023_021fdbfd, var7);
+    sprintf(var11, gItemInfoDetailBGFileNameFormat_ov023_021fdc12, var7);
     var12 = 1;
 #endif
 

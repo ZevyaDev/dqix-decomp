@@ -23,7 +23,6 @@ struct Struct_ov023_021dcedc {
 };
 #if defined(jpn)
 struct Struct_ov023_021ff9e0_7 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; int unknown_10_; int unknown1_4_; };
-#define data_ov023_021fdb3b data_ov023_021fcdec
 enum { Enum_ov023_021dcedc_5 = 5, Enum_ov023_021dcedc_192 = 0xb9, Enum_ov023_021dcedc_200 = 0xcb,
        Enum_ov023_021dcedc_70 = 0x46, Enum_ov023_021dcedc_170 = 0xaa, Enum_ov023_021dcedc_185 = 0xb9,
        Enum_ov023_021dcedc_1 = 1 };
@@ -34,11 +33,11 @@ enum { Enum_ov023_021dcedc_0_2 = 0, Enum_ov023_021dcedc_192 = 0xc0, Enum_ov023_0
        Enum_ov023_021dcedc_0 = 0 };
 #endif
 extern Struct_ov023_021ff9e0_7 data_ov023_021ff9e0;
-extern char data_ov023_021fdb2d[];
-extern char data_ov023_021fdb31[];
-extern char data_ov023_021fdb35[];
+extern char gTimesSignText_ov023_021fdb2d[];
+extern char gTwoDigitDecimalFormat_ov023_021fdb31[];
+extern char gThreeDigitDecimalFormat_ov023_021fdb35[];
 extern char data_ov023_021fdb39[];
-extern char data_ov023_021fdb3b[];
+extern char gDecimalFormat_ov023_021fdb3b[];
 extern char data_ov023_021fdb3e[];
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" int sprintf(char*, const char*, ...);
@@ -93,19 +92,19 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
             func_02046608(var3, 10, var12, var13, 0x400, 0, 0);
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_0_2, var10, var13, 10, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb2d);
+            sprintf(var2, gTimesSignText_ov023_021fdb2d);
 #if defined(jpn)
             inline_ov023_021dcedc(arg1, 0x72, var11, var2, 8, var9);
 #else
             inline_ov023_021dcedc(arg1, 0x72, var10, var2, 8, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb31, var6);
+            sprintf(var2, gTwoDigitDecimalFormat_ov023_021fdb31, var6);
 #if defined(jpn)
             inline_ov023_021dcedc(arg1, 0x7d, var11, var2, 8, var9);
 #else
             inline_ov023_021dcedc(arg1, 0x7d, var10, var2, 8, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb35, var7);
+            sprintf(var2, gThreeDigitDecimalFormat_ov023_021fdb35, var7);
 #if defined(jpn)
             inline_ov023_021dcedc(arg1, 0xa1, var11, var2, 8, var9);
 #else
@@ -113,7 +112,7 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
 #endif
             sprintf(var2, data_ov023_021fdb39);
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_192, var10, var2, 10, var9);
-            sprintf(var2, data_ov023_021fdb3b, var8);
+            sprintf(var2, gDecimalFormat_ov023_021fdb3b, var8);
 #if defined(jpn)
             inline_ov023_021dcedc(arg1, 0xc3, var11, var2, 8, var9);
 #else
@@ -133,13 +132,13 @@ extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1)
             func_02046608(var3, 10, var16, var17, 0x400, 0, 0);
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_64, var14, var17, 10, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb2d);
+            sprintf(var2, gTimesSignText_ov023_021fdb2d);
 #if defined(jpn)
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_170, var15, var2, 8, var9);
 #else
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_192_2, var14, var2, 8, var9);
 #endif
-            sprintf(var2, data_ov023_021fdb31, var6);
+            sprintf(var2, gTwoDigitDecimalFormat_ov023_021fdb31, var6);
 #if defined(jpn)
             inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_185, var15, var2, 8, var9);
 #else

@@ -19,12 +19,6 @@ struct Struct_ov017_021a2c14 { int unknown_0_; Vector3i unknown_4_; };
 struct Struct_ov017_021a2c14_2 { unsigned int unknown_0_; unsigned char unknown_4_[0x10]; Struct_ov017_021a2c14* unknown_14_; Object3D* unknown_18_; };
 #if defined(jpn)
 enum { Enum_ov017_021a2c14_1500 = 0x58c };
-#define data_ov017_021d76a6 data_ov017_021d7ae6
-#define data_ov017_021d76bb data_ov017_021d7afb
-#define data_ov017_021d76bf data_ov017_021d7aff
-#define data_ov017_021d76c9 data_ov017_021d7b09
-#define data_ov017_021d76d1 data_ov017_021d7b11
-#define data_ov017_021d76d4 data_ov017_021d7b14
 #else
 enum { Enum_ov017_021a2c14_1500 = 0x5dc };
 #endif
@@ -47,12 +41,12 @@ extern "C" void func_0203e2c4(void*, unsigned short);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" Struct_ov017_021a2c14_2* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" int GetGroundHeight_02018fbc(void*, Vector3i*);
-extern char data_ov017_021d76a6[];
-extern char data_ov017_021d76bb[];
-extern char data_ov017_021d76bf[];
-extern char data_ov017_021d76c9[];
-extern char data_ov017_021d76d1[];
-extern char data_ov017_021d76d4[];
+extern char gZoneNPCArchivePathFormat_ov017_021d76a6[];
+extern char gArchiveMountName_ov017_021d76bb[];
+extern char gNPCPlacementFileNameSuffix_ov017_021d76bf[];
+extern char gNPCFileNameSuffix_ov017_021d76c9[];
+extern char gQuestersRestZonePrefix_ov017_021d76d1[];
+extern char gQuestersRestGuestExcludedZonePrefix_ov017_021d76d4[];
 
 // USA: func_ov017_021a2c14
 extern "C" ARM int func_ov017_021a2c14(GameResources* arg0, Zone3D_StructPtr_8* arg1) {
@@ -78,13 +72,13 @@ extern "C" ARM int func_ov017_021a2c14(GameResources* arg0, Zone3D_StructPtr_8* 
     var14[3] = 0;
     if (var14[0] == 'F') var14[1] = 0;
     BackgroundLoader::AddLockGlobal();
-    sprintf(var9, data_ov017_021d76a6, var14);
+    sprintf(var9, gZoneNPCArchivePathFormat_ov017_021d76a6, var14);
     if (!LoadFileIntoMemory(var9, g_fileScratchSpace, &var15)) {
         InitNPCSpriteCache_020401fc(func_0203d004(var2), 12, var3);
         BackgroundLoader::RemoveLockGlobal();
         return 0;
     }
-    if (!var10.Initialize(data_ov017_021d76bb, g_fileScratchSpace)) {
+    if (!var10.Initialize(gArchiveMountName_ov017_021d76bb, g_fileScratchSpace)) {
         BackgroundLoader::RemoveLockGlobal();
         return 0;
     }
@@ -99,7 +93,7 @@ extern "C" ARM int func_ov017_021a2c14(GameResources* arg0, Zone3D_StructPtr_8* 
         NitroVM_WriteOutFilePath(&var11, var12, 0x50);
         const void* var20 = var10.GetFileByIndex(var16);
         var18 = var11.fileInfo.endOffset - var11.fileInfo.startOffset;
-        if (strstr(var12, data_ov017_021d76bf)) {
+        if (strstr(var12, gNPCPlacementFileNameSuffix_ov017_021d76bf)) {
             ParseNPCPlacementFile_0206da80(var19, var6, var7, var8, var5, var3, var20, var18);
         }
         NitroVM_FinishRead(&var11);
@@ -112,9 +106,9 @@ extern "C" ARM int func_ov017_021a2c14(GameResources* arg0, Zone3D_StructPtr_8* 
         NitroVM_WriteOutFilePath(&var11, var13, 0x50);
         const void* var22 = var10.GetFileByIndex(var17);
         var18 = var11.fileInfo.endOffset - var11.fileInfo.startOffset;
-        if (strstr(var13, data_ov017_021d76c9)) {
+        if (strstr(var13, gNPCFileNameSuffix_ov017_021d76c9)) {
             func_02064e2c((int)var21, (int)var19, (int)var3, (Struct_02013fb4*)var22, var18);
-            if (strstr(var13, data_ov017_021d76d1) && !strstr(var13, data_ov017_021d76d4)) {
+            if (strstr(var13, gQuestersRestZonePrefix_ov017_021d76d1) && !strstr(var13, gQuestersRestGuestExcludedZonePrefix_ov017_021d76d4)) {
                 func_02064e88(var21, var19, var3);
             }
         }

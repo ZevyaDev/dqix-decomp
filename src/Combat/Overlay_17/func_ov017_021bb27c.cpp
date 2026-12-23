@@ -96,12 +96,10 @@ extern "C" int func_02039790(void*, int);
 extern "C" void func_ov017_021bd4d0(Struct_ov017_021bb27c_7*, unsigned char, int, int);
 #if defined(jpn)
 #define data_ov017_021d7d6c data_ov017_021d8544
-#define data_ov017_021d7d72 data_ov017_021d854a
-#define data_ov017_021d6c20 data_ov017_021d7018
 #endif
-extern const char data_ov017_021d7d6c[], data_ov017_021d7d72[];
+extern const char data_ov017_021d7d6c[], gLadderLoopAnimationName_ov017_021d7d72[];
 extern AllocatorUnion gMainHeap_02114e20;
-extern const Struct_ov017_021d6c20 data_ov017_021d6c20[3];
+extern const Struct_ov017_021d6c20 gEventPartyPlacements_ov017_021d6c20[3];
 
 static inline Struct_ov017_021bb27c_6* inline_ov017_021bb27c(GameResources* arg0) {
     return (Struct_ov017_021bb27c_6*)arg0->unknown_ptr_3718;
@@ -134,7 +132,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
                 partyMember->obj3D_.DisableFlag(0x1180);
                 ResetLadderAction_02038508(GetLadderAction_020399a8(partyMember));
                 partyMember->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d6c, 0x10);
-        } else partyMember->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d72, 0);
+        } else partyMember->obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_ov017_021d7d72, 0);
         SetFacingInstantly_02033874((Struct_02033834*)partyMember, partyMember->obj3D_.rotation_.y);
         partyMember->obj3D_.DisableFlag(0x10);
     }
@@ -192,7 +190,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     }
     if (currentLeader) EnablePlayerControl_020397c0(currentLeader);
     if (followCamera) EnableCameraTurning_020a27ac(followCamera);
-    const Struct_ov017_021d6c20* partyPlacement = data_ov017_021d6c20;
+    const Struct_ov017_021d6c20* partyPlacement = gEventPartyPlacements_ov017_021d6c20;
     for (int i = 0; i < 3; i++, partyPlacement++) {
         if (partyPlacement->unknown_0_ != eventTask->unknown_8_) continue;
         GameObject* currentLeader = gameState->GetUnknownGameObject();

@@ -27,8 +27,8 @@ void ColorEffect_ConfigureAlphaBlend(unsigned int*,unsigned char,unsigned char,u
 void SetTextWindowBuffers_0204c7a8(void*,SafeAllocator*,void*,unsigned int);
 void SetTextWindowArray_0205cf78(void*,void*,unsigned char);
 }
-extern char data_ov003_021800e0[];
-extern char data_ov003_021800fb[];
+extern char gBankStringPath_ov003_021800e0[];
+extern char gBankStringFileName_ov003_021800fb[];
 struct Struct_ov003_02168654 { unsigned char unknown_0_[2]; };
 struct Struct_ov003_0217f528 {
 #if defined(jpn)
@@ -38,19 +38,19 @@ struct Struct_ov003_0217f528 {
 #endif
 };
 extern const Struct_ov003_0217f528 data_ov003_0217f528;
-extern char data_ov003_0218010d[];
-extern char data_ov003_02180120[];
+extern char gTopMenuBGPath_ov003_0218010d[];
+extern char gBankSpritePath_ov003_02180120[];
 #if defined(jpn)
-extern char data_ov003_0217e8a0[];
+extern char gBankStringPath_ov003_jpn_0217e8a0[];
 #endif
 
 // USA: func_ov003_02168654
 extern "C" ARM void func_ov003_02168654(Struct_ov003_02168654_5* arg0) {
     if (arg0->unknown_4e8_==0) {
 #if defined(jpn)
-        arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFile(data_ov003_0217e8a0,0);
+        arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFile(gBankStringPath_ov003_jpn_0217e8a0,0);
 #else
-        arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov003_021800e0,data_ov003_021800fb,0);
+        arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gBankStringPath_ov003_021800e0,gBankStringFileName_ov003_021800fb,0);
 #endif
         arg0->unknown_4e8_++;
     } else if (arg0->unknown_4e8_==1) {
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov003_02168654(Struct_ov003_02168654_5* arg0) {
             *(volatile unsigned short*)0x400000a=(*(volatile unsigned short*)0x400000a&0x43)|0x1d00;
             *(volatile unsigned short*)0x400000c=(*(volatile unsigned short*)0x400000c&0x43)|0x1e00;
             ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050,2,1,10,6);
-            arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFile(data_ov003_0218010d,0);
+            arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFile(gTopMenuBGPath_ov003_0218010d,0);
             arg0->unknown_4e8_++;
         }
     } else if (arg0->unknown_4e8_==2) {
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov003_02168654(Struct_ov003_02168654_5* arg0) {
         arg0->unknown_4c0_=arg0->unknown_4d4_;
         arg0->unknown_4cc_=Enum_ov003_02168654_16;
         arg0->unknown_4bc_=arg0->unknown_4d8_;
-        arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFile(data_ov003_02180120,0);
+        arg0->unknown_4e0_=BackgroundLoader::GetInstance()->QueueLoadFile(gBankSpritePath_ov003_02180120,0);
         arg0->unknown_4e8_++;
     } else if (arg0->unknown_4e8_==4) {
         BackgroundLoader* var21=BackgroundLoader::GetInstance();

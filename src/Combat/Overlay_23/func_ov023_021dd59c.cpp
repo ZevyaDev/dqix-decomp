@@ -39,14 +39,14 @@ extern struct Struct_ov023_021ff9e0_8 data_ov023_021ff9e0;
 
 extern int data_ov023_021fdb40;
 extern int data_ov023_021fdb52;
-extern int data_ov023_021fdb60;
-extern int data_ov023_021fdb72;
-extern int data_ov023_021fdb80;
-extern int data_ov023_021fdb99;
+extern int gItemInfoSpritePath_ov023_021fdb60;
+extern int gItemInfoSpriteFileName_ov023_021fdb72;
+extern int gItemInfoStringPath_ov023_021fdb80;
+extern int gItemInfoStringFileName_ov023_021fdb99;
 
 #if defined(jpn)
-extern char data_ov023_021fce2d[];
-extern char data_ov023_021fce42[];
+extern char gItemInfoSpritePath_ov023_jpn_021fce2d[];
+extern char gItemInfoStringPath_ov023_jpn_021fce42[];
 #endif
 // USA: func_ov023_021dd59c
 extern "C" ARM void func_ov023_021dd59c(void* arg0) {
@@ -106,9 +106,9 @@ extern "C" ARM void func_ov023_021dd59c(void* arg0) {
         *(void**)(var0 + Enum_ov023_021dd59c_364) = var0 + Enum_ov023_021dd59c_384;
         *(short*)(var0 + Enum_ov023_021dd59c_376) = 30;
 #if defined(jpn)
-        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFile(data_ov023_021fce2d, (SafeAllocator*)0);
+        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFile(gItemInfoSpritePath_ov023_jpn_021fce2d, (SafeAllocator*)0);
 #else
-        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)((int)&data_ov023_021fdb60), (const char*)((int)&data_ov023_021fdb72), (SafeAllocator*)(0));
+        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)((int)&gItemInfoSpritePath_ov023_021fdb60), (const char*)((int)&gItemInfoSpriteFileName_ov023_021fdb72), (SafeAllocator*)(0));
 #endif
 
         *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) = *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) + 1;
@@ -140,9 +140,9 @@ extern "C" ARM void func_ov023_021dd59c(void* arg0) {
 
     if (*(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) == 6) {
 #if defined(jpn)
-        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFile(data_ov023_021fce42, (SafeAllocator*)0);
+        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFile(gItemInfoStringPath_ov023_jpn_021fce42, (SafeAllocator*)0);
 #else
-        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)((int)&data_ov023_021fdb80), (const char*)((int)&data_ov023_021fdb99), (SafeAllocator*)(0));
+        *(int*)(var0 + Enum_ov023_021dd59c_1844) = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)((int)&gItemInfoStringPath_ov023_021fdb80), (const char*)((int)&gItemInfoStringFileName_ov023_021fdb99), (SafeAllocator*)(0));
 #endif
 
         *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) = *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) + 1;

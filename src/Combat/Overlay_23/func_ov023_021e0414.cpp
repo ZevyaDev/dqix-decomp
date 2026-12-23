@@ -13,8 +13,8 @@ extern "C" Struct_ov023_021e0414* FindItemData_020dedd0(struct ItemTable_0201099
 extern "C" void func_ov023_021e20c0(void*);
 
 
-extern int data_ov023_021fdc4c;
-extern int data_ov023_021fdc61;
+extern int gEquipmentItemInfoLayoutPath_ov023_021fdc4c;
+extern int gNonEquipmentItemInfoLayoutPath_ov023_021fdc61;
 
 struct Struct_ov023_021e0414_2 {
     char unknown_0_[0x48];
@@ -51,9 +51,9 @@ extern "C" ARM int func_ov023_021e0414(struct Struct_ov023_021e0414_2* arg0) {
             unsigned int var6 = var1->unknown_8_0_;
             int var7 = (var6 <= 7);
             if (var7) {
-                arg0->unknown_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&data_ov023_021fdc4c), (SafeAllocator*)(0));
+                arg0->unknown_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gEquipmentItemInfoLayoutPath_ov023_021fdc4c), (SafeAllocator*)(0));
             } else {
-                arg0->unknown_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&data_ov023_021fdc61), (SafeAllocator*)(0));
+                arg0->unknown_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gNonEquipmentItemInfoLayoutPath_ov023_021fdc61), (SafeAllocator*)(0));
             }
         }
     }
