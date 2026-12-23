@@ -35,7 +35,7 @@ struct Struct_ov017_021b11d8_2 {
 };
 
 extern "C" void* func_0202ae18(void);
-extern "C" void func_ov017_021c37a4(void);
+extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, int isForStoredRecords, int arg3);
 extern "C" void func_ov017_021d1014(int arg0, int arg1, int arg2);
 extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
@@ -140,6 +140,6 @@ extern "C" ARM void func_ov017_021b11d8(void* arg0, void* arg1) {
     var0->unknown_c_ += var1->GetEffectiveDeltaTime();
     return;
 done:
-    func_ov017_021c37a4();
+    EndLocalWirelessSession_ov017_021c37a4();
     var0->unknown_1_ = 1;
 }

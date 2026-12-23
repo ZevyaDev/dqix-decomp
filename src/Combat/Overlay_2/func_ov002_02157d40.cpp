@@ -34,9 +34,9 @@ struct Struct_ov002_02157d40_19 {
     struct Struct_ov002_02157d40* unknown_8_[0xe9];
 };
 struct Struct_ov002_02157634_8 {
-    char* unknown_0_;
+    char* pName_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 8;
+    unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
     unsigned int unknown_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
@@ -54,7 +54,7 @@ struct Struct_ov002_02157d40_2;
 struct Struct_ov002_02157d40_3;
 struct Struct_ov002_02157634_6 {
     char unknown_0_[0xc];
-    unsigned short unknown_c_;
+    unsigned short entryCount_c_;
 };
 struct Struct_ov002_02157d40_4;
 struct Struct_ov002_02157d40_5;
@@ -147,46 +147,46 @@ extern int data_ov002_0216cf51;
 extern int data_ov002_0216cf66;
 
 struct Struct_ov002_02157d40_14 {
-    unsigned char unknown_0_0_ : 4;
+    unsigned char npcCompanionId_0_0_ : 4;
     unsigned char unknown_0_4_ : 4;
 };
 struct Struct_ov002_02157d40_15 {
     int unknown_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 14;
     unsigned int unknown_a_2_ : 1;
     unsigned int unknown_a_3_ : 13;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
-    short unknown_18_;
+    short itemId_18_;
     short unknown_1a_;
     int unknown_1c_;
 };
 struct Struct_ov002_02157d40_16 {
     char unknown_0_[0x138];
     int unknown_138_[0x17];
-    struct Struct_ov002_02157d40_15 unknown_194_[11];
+    struct Struct_ov002_02157d40_15 equipment_194_[11];
     char unknown_2f4_[0x277];
-    struct Struct_ov002_02157d40_14 unknown_56b_;
+    struct Struct_ov002_02157d40_14 npcCompanion_56b_;
     char unknown_56c_[RG(0x3e4, 0x34c)];
-    int unknown_950_;
+    int vocation_950_;
 };
 struct Struct_ov002_02157d40_17 {
     unsigned short unknown_0_;
     short unknown_2_;
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x12a];
-    int* unknown_130_;
-    char* unknown_134_;
+    int* pStatus_130_;
+    char* pBaseStats_134_;
     char unknown_138_[RG(0x18, 0xc)];
-    struct Struct_ov002_02157d40_16* unknown_150_;
+    struct Struct_ov002_02157d40_16* pPartyMemberData_150_;
 };
 struct Struct_ov002_02157d40_18 {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberObjectIndices_f78_[4];
+    unsigned char memberCount_f7c_;
 };
 struct Struct_ov002_02157634_2 {
     char unknown_0_[8];
@@ -195,48 +195,48 @@ struct Struct_ov002_02157634_2 {
     char unknown_14_[0xc];
 #endif
     char unknown_20_[RG(0x880, 0x7fc)];
-    char unknown_8a0_[RG(0x1318, 0x127c)];
-    int unknown_1bb8_;
-    int unknown_1bbc_;
-    int unknown_1bc0_;
+    char listAllocator_8a0_[RG(0x1318, 0x127c)];
+    int activeWindowId_1bb8_;
+    int nextWindowId_1bbc_;
+    int step_1bc0_;
     char unknown_1bc4_[0xc];
     char* unknown_1bd0_;
     char* unknown_1bd4_;
     char unknown_1bd8_[0x48];
-    signed char unknown_1c20_;
-    signed char unknown_1c21_;
+    signed char holderIndex_1c20_;
+    signed char targetIndex_1c21_;
     char unknown_1c22_[4];
     short unknown_1c26_;
-    short unknown_1c28_;
-    short unknown_1c2a_;
+    short messageId_1c28_;
+    short secondMessageId_1c2a_;
     char unknown_1c2c_[5];
     unsigned char unknown_1c31_;
     char unknown_1c32_[RG(6, 2)];
     int unknown_1c38_;
     int unknown_1c3c_[0xe];
-    int unknown_1c74_;
+    int effectTimeRemaining_1c74_;
     char unknown_1c78_[2];
     unsigned char unknown_1c7a_;
-    unsigned char unknown_1c7b_;
+    unsigned char effectStep_1c7b_;
     char unknown_1c7c_[0x4a];
     unsigned char unknown_1cc6_;
     unsigned char unknown_1cc7_;
-    char unknown_1cc8_[0x3c];
+    char request_1cc8_[0x3c];
     char unknown_1d04_[RG(0x770, 0x6dc)];
-    struct Struct_ov002_02157634_6* unknown_2474_;
+    struct Struct_ov002_02157634_6* pDestinationList_2474_;
     char unknown_2478_[0x10];
-    short unknown_2488_;
-    unsigned char unknown_248a_;
+    short pendingMessageId_2488_;
+    unsigned char hasPendingMessage_248a_;
     unsigned char unknown_248b_;
     unsigned char unknown_248c_;
     char unknown_248d_[3];
-    int unknown_2490_;
-    int unknown_2494_;
+    int treasureCount_2490_;
+    int remainingTreasureCount_2494_;
     char unknown_2498_[0x8a];
     unsigned char unknown_2522_;
     unsigned char unknown_2523_;
-    char unknown_2524_[0xc];
-    int unknown_2530_;
+    char targetPosition_2524_[0xc];
+    int effectElapsedTime_2530_;
 };
 struct Struct_ov002_02157634_3 {
     unsigned char unknown_0_[4];
@@ -244,31 +244,31 @@ struct Struct_ov002_02157634_3 {
     unsigned char unknown_5_;
 };
 struct Struct_ov002_02157634_4 {
-    short unknown_0_;
-    signed char unknown_2_;
-    unsigned char unknown_3_;
-    signed char unknown_4_[4];
+    short actionId_0_;
+    signed char casterIndex_2_;
+    unsigned char targetCount_3_;
+    signed char targetIndices_4_[4];
     struct Struct_ov002_02157634_3 unknown_8_[4];
     struct Struct_ov002_02157634_3 unknown_20_[4];
     int unknown_38_;
 };
 struct Struct_ov002_02157d40_20 {
-    signed char unknown_0_[11];
+    signed char slots_0_[11];
 };
 struct Struct_ov002_02157d40_21 {
-    void* unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned char unknown_10_[4];
-    void* unknown_14_;
-    unsigned char unknown_18_[4];
-    struct Struct_ov002_02157d40_20 unknown_1c_;
-    struct Struct_ov002_02157634_4 unknown_28_;
-    struct Struct_ov002_02157634_4 unknown_64_;
-    char unknown_a0_[0x28];
-    struct Struct_ov002_02157634_4 unknown_c8_;
-    int unknown_104_[0x15];
+    void* actionContext_0_;
+    void* actionContext_4_;
+    unsigned int fileSize_8_;
+    unsigned int scriptSize_c_;
+    unsigned char partyOrder_10_[4];
+    void* actionContext_14_;
+    unsigned char partyOrder_18_[4];
+    struct Struct_ov002_02157d40_20 slotTable_1c_;
+    struct Struct_ov002_02157634_4 request_28_;
+    struct Struct_ov002_02157634_4 request_64_;
+    char path_a0_[0x28];
+    struct Struct_ov002_02157634_4 request_c8_;
+    int levelEntries_104_[0x15];
 };
 
 struct Struct_ov002_02157d40_22 {
@@ -278,643 +278,643 @@ struct Struct_ov002_02157d40_22 {
     char unknown_22_[4];
     short unknown_26_;
     short unknown_28_;
-    short unknown_2a_;
+    short secondMessageId_2a_;
 };
 static inline struct Struct_ov002_02157d40_22* inline_ov002_02157d40_2(struct Struct_ov002_02157634_2* arg0) {
     struct Struct_ov002_02157d40_22* var0 = (struct Struct_ov002_02157d40_22*)((char*)arg0 + RG(0x1c00, 0x1a00));
     return var0;
 }
 static inline int inline_ov002_02157d40_3(struct Struct_ov002_02157d40_16* arg0) {
-    return arg0->unknown_138_[arg0->unknown_950_];
+    return arg0->unknown_138_[arg0->vocation_950_];
 }
 
-static inline int inline_ov002_02157d40_4(struct Struct_ov002_02157d40_17* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_4_; }
-static inline char* inline_ov002_02157d40_5(struct Struct_ov002_02157d40_17* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_134_; }
+static inline int inline_ov002_02157d40_4(struct Struct_ov002_02157d40_17* arg0) { SDK_NULL_ASSERT(arg0); return arg0->objectIndex_4_; }
+static inline char* inline_ov002_02157d40_5(struct Struct_ov002_02157d40_17* arg0) { SDK_NULL_ASSERT(arg0); return arg0->pBaseStats_134_; }
 
 enum Enum_ov002_02157d40 { Enum_ov002_02157d40_m1 = -1, Enum_ov002_02157d40_9004 = 0x232c, Enum_ov002_02157d40_9018 = 0x233a };
 
-// USA: func_ov002_02157d40
-extern "C" ARM void func_ov002_02157d40(struct Struct_ov002_02157634_2* arg0) {
-    struct Struct_ov002_02157d40_21 var0;
-    char* var1;
-    struct Struct_ov002_02157d40_19* var2 = (Struct_ov002_02157d40_19*)GameState::GetInstance();
-    int var3 = GetResources_0200fb8c((int*)var2);
-    unsigned short* var4 = (unsigned short*)GetZone3D_02012fe4();
-    ActionTables_02108e10* var5 = GetActionTables_020797dc();
-    var1 = (char*)var5;
-    struct Struct_ov002_02157634_8* var6 = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(var1, arg0->unknown_1c26_);
+// USA: UseFieldAction_ov002_02157d40
+extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2* menu) {
+    struct Struct_ov002_02157d40_21 scratch;
+    char* actionTablesOrBuffer;
+    struct Struct_ov002_02157d40_19* gameState = (Struct_ov002_02157d40_19*)GameState::GetInstance();
+    int gameResources = GetResources_0200fb8c((int*)gameState);
+    unsigned short* zone = (unsigned short*)GetZone3D_02012fe4();
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    actionTablesOrBuffer = (char*)actionTables;
+    struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
     #if defined(jpn)
-    struct Struct_ov002_02157d40_17* var7 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetGameObjectByIndex_0200ff94((GameState*)var2, arg0->unknown_1c20_);
+    struct Struct_ov002_02157d40_17* member = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetGameObjectByIndex_0200ff94((GameState*)gameState, menu->holderIndex_1c20_);
 #else
-    struct Struct_ov002_02157d40_17* var7 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var2, arg0->unknown_1c20_);
+    struct Struct_ov002_02157d40_17* member = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, menu->holderIndex_1c20_);
 #endif
-    int* var8 = (int*)func_0202ae18();
-    int var9 = 0;
-    int var10;
-    bool var11;
+    int* wireless = (int*)func_0202ae18();
+    int isCastDone = 0;
+    int isClosingMenu;
+    bool isChoosingTarget;
 
-    if (arg0->unknown_1bb8_ == ST(0x11)) {
+    if (menu->activeWindowId_1bb8_ == ST(0x11)) {
 
-        arg0->unknown_1c28_ = 0x232d;
-        arg0->unknown_1c2a_ = -1;
-        var10 = 0;
-        var11 = 0;
-        if (arg0->unknown_1c26_ == 0xd7) {
-            arg0->unknown_1c28_ = 0x233b;
+        menu->messageId_1c28_ = 0x232d;
+        menu->secondMessageId_1c2a_ = -1;
+        isClosingMenu = 0;
+        isChoosingTarget = 0;
+        if (menu->unknown_1c26_ == 0xd7) {
+            menu->messageId_1c28_ = 0x233b;
         }
-        if (func_02048448((struct Struct_ov002_02157d40_3*)var7, (unsigned short)var6->unknown_8_0_) == 0) {
-            arg0->unknown_1c28_ = 0x232f;
-            arg0->unknown_1c2a_ = -1;
-            arg0->unknown_248a_ = 0;
-            arg0->unknown_2488_ = -1;
-            arg0->unknown_1bb8_ = ST(0x26);
-            arg0->unknown_1bbc_ = ST(0x11);
+        if (func_02048448((struct Struct_ov002_02157d40_3*)member, (unsigned short)actionData->mpCost_8_0_) == 0) {
+            menu->messageId_1c28_ = 0x232f;
+            menu->secondMessageId_1c2a_ = -1;
+            menu->hasPendingMessage_248a_ = 0;
+            menu->pendingMessageId_2488_ = -1;
+            menu->activeWindowId_1bb8_ = ST(0x26);
+            menu->nextWindowId_1bbc_ = ST(0x11);
             return;
         }
-        if (arg0->unknown_1c26_ == 0xd7) {
-            var9 = 1;
-            var10 = 1;
-            char* var12 = (char*)GetGameResources();
-            *inline_ov002_02157d40(var12) = arg0->unknown_1c20_;
-            func_ov017_021c12fc(var12, 1, 0);
-        } else if (arg0->unknown_1c26_ == 0xd9) {
-            var9 = 1;
+        if (menu->unknown_1c26_ == 0xd7) {
+            isCastDone = 1;
+            isClosingMenu = 1;
+            char* gameResources = (char*)GetGameResources();
+            *inline_ov002_02157d40(gameResources) = menu->holderIndex_1c20_;
+            func_ov017_021c12fc(gameResources, 1, 0);
+        } else if (menu->unknown_1c26_ == 0xd9) {
+            isCastDone = 1;
             if (func_0201bc94((struct Struct_ov002_02157d40_4*)GetZone3D_02012fe4()) != 0) {
                 func_ov016_0218b5c0(0, -1);
-                arg0->unknown_1c21_ = arg0->unknown_1c20_;
-                arg0->unknown_1c28_ = 0x754a;
-                var10 = 1;
-                struct Struct_ov002_02157d40_18* var13 = (struct Struct_ov002_02157d40_18*)GetParty_02010828((GameState*)var2);
-                for (int var14 = 0; var14 < var13->unknown_f7c_; var14++) {
-                    func_020541a4((struct Struct_ov002_02157d40_5*)(Struct_ov002_02157d40*)((GameState*)var2)->GetPartyMemberByIndex(var13->unknown_f78_[var14]), 0);
+                menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
+                menu->messageId_1c28_ = 0x754a;
+                isClosingMenu = 1;
+                struct Struct_ov002_02157d40_18* party = (struct Struct_ov002_02157d40_18*)GetParty_02010828((GameState*)gameState);
+                for (int i = 0; i < party->memberCount_f7c_; i++) {
+                    func_020541a4((struct Struct_ov002_02157d40_5*)(Struct_ov002_02157d40*)((GameState*)gameState)->GetPartyMemberByIndex(party->memberObjectIndices_f78_[i]), 0);
                 }
             } else {
-                arg0->unknown_1c28_ = 0x754e;
-                arg0->unknown_248a_ = 1;
-                arg0->unknown_2488_ = 0x754f;
-                var9 = 0;
+                menu->messageId_1c28_ = 0x754e;
+                menu->hasPendingMessage_248a_ = 1;
+                menu->pendingMessageId_2488_ = 0x754f;
+                isCastDone = 0;
             }
-        } else if (arg0->unknown_1c26_ == 0xcd) {
-            inline_ov002_02157d40_2(arg0)->unknown_2a_ = -1;
-            arg0->unknown_248a_ = 1;
-            int var15 = func_ov017_021ab860(arg0->unknown_1c20_);
-            if (var15 == 0) {
-                arg0->unknown_2488_ = 0x232b;
-            } else if (var15 == 1) {
-                arg0->unknown_2488_ = 0x2338;
-            } else if (var15 == 3) {
-                arg0->unknown_1c28_ = 0x233c;
-                arg0->unknown_1c21_ = arg0->unknown_1c20_;
-                var10 = 1;
-                arg0->unknown_248a_ = 0;
-                var9 = 1;
-                arg0->unknown_2488_ = -1;
+        } else if (menu->unknown_1c26_ == 0xcd) {
+            inline_ov002_02157d40_2(menu)->secondMessageId_2a_ = -1;
+            menu->hasPendingMessage_248a_ = 1;
+            int evacResult = func_ov017_021ab860(menu->holderIndex_1c20_);
+            if (evacResult == 0) {
+                menu->pendingMessageId_2488_ = 0x232b;
+            } else if (evacResult == 1) {
+                menu->pendingMessageId_2488_ = 0x2338;
+            } else if (evacResult == 3) {
+                menu->messageId_1c28_ = 0x233c;
+                menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
+                isClosingMenu = 1;
+                menu->hasPendingMessage_248a_ = 0;
+                isCastDone = 1;
+                menu->pendingMessageId_2488_ = -1;
             }
-        } else if (arg0->unknown_1c26_ == 0x1e || arg0->unknown_1c26_ == 0x1f || arg0->unknown_1c26_ == 0x20 || arg0->unknown_1c26_ == 0x21 || arg0->unknown_1c26_ == 0x23 || arg0->unknown_1c26_ == 0x26 || arg0->unknown_1c26_ == 0x27) {
-            arg0->unknown_1bb8_ = ST(7);
-            var11 = 1;
-        } else if (arg0->unknown_1c26_ == 0x22 || arg0->unknown_1c26_ == 0x310) {
-            func_ov002_02157ce0((char*)&var0.unknown_c8_);
-            func_ov002_02157ce0((char*)&var0.unknown_c8_);
-            int var16 = 0;
-            struct Struct_ov002_02157634_8* var17 = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(var1, arg0->unknown_1c26_);
-            if (var17 != 0) {
-                __clear(var0.unknown_18_, 4);
-                int var18 = GetPartyOrder_020114ec((char*)var2, var0.unknown_18_);
-                if (var17->unknown_9_2_ & 1) {
+        } else if (menu->unknown_1c26_ == 0x1e || menu->unknown_1c26_ == 0x1f || menu->unknown_1c26_ == 0x20 || menu->unknown_1c26_ == 0x21 || menu->unknown_1c26_ == 0x23 || menu->unknown_1c26_ == 0x26 || menu->unknown_1c26_ == 0x27) {
+            menu->activeWindowId_1bb8_ = ST(7);
+            isChoosingTarget = 1;
+        } else if (menu->unknown_1c26_ == 0x22 || menu->unknown_1c26_ == 0x310) {
+            func_ov002_02157ce0((char*)&scratch.request_c8_);
+            func_ov002_02157ce0((char*)&scratch.request_c8_);
+            int castResult = 0;
+            struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
+            if (actionData != 0) {
+                __clear(scratch.partyOrder_18_, 4);
+                int memberCount = GetPartyOrder_020114ec((char*)gameState, scratch.partyOrder_18_);
+                if (actionData->unknown_9_2_ & 1) {
                     func_ov016_0218b5c0(0, -1);
-                    var0.unknown_c8_.unknown_0_ = arg0->unknown_1c26_;
-                    var0.unknown_c8_.unknown_2_ = arg0->unknown_1c20_;
-                    var0.unknown_c8_.unknown_3_ = var18;
-                    for (int var19 = 0; var19 < var18; var19++) {
-                        var0.unknown_c8_.unknown_4_[var19] = var0.unknown_18_[var19];
+                    scratch.request_c8_.actionId_0_ = menu->unknown_1c26_;
+                    scratch.request_c8_.casterIndex_2_ = menu->holderIndex_1c20_;
+                    scratch.request_c8_.targetCount_3_ = memberCount;
+                    for (int i = 0; i < memberCount; i++) {
+                        scratch.request_c8_.targetIndices_4_[i] = scratch.partyOrder_18_[i];
                     }
-                    func_ov002_021536e0(&var0.unknown_14_);
-                    var0.unknown_14_ = var1;
-                    var16 = ApplyFieldActionEffects_ov002_021536ec(&var0.unknown_14_, &var0.unknown_c8_, 0);
+                    func_ov002_021536e0(&scratch.actionContext_14_);
+                    scratch.actionContext_14_ = actionTablesOrBuffer;
+                    castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_14_, &scratch.request_c8_, 0);
                 }
-                int var20 = 0;
-                struct Struct_ov002_02157634_3* var21 = var0.unknown_c8_.unknown_8_;
-                struct Struct_ov002_02157634_3* var22 = var0.unknown_c8_.unknown_20_;
-                int var23;
-                for (var23 = 0; var23 < var0.unknown_c8_.unknown_3_; var23++) {
-                    struct Struct_ov002_02157634_3* var24 = &var21[var23];
+                int hasEffectToDisplay = 0;
+                struct Struct_ov002_02157634_3* var21 = scratch.request_c8_.unknown_8_;
+                struct Struct_ov002_02157634_3* var22 = scratch.request_c8_.unknown_20_;
+                int i;
+                for (i = 0; i < scratch.request_c8_.targetCount_3_; i++) {
+                    struct Struct_ov002_02157634_3* var24 = &var21[i];
                     struct Struct_ov002_02157634_3* var25;
-                    if (var24->unknown_4_ != 0 || (var25 = &var22[var23])->unknown_4_ != 0) {
-                        var20 = 1;
+                    if (var24->unknown_4_ != 0 || (var25 = &var22[i])->unknown_4_ != 0) {
+                        hasEffectToDisplay = 1;
                         break;
                     }
                 }
-                if (var20) {
-                    func_ov002_0216c42c(arg0, &var0.unknown_c8_, var17);
-                    arg0->unknown_1cc6_ = 0;
-                    arg0->unknown_1cc7_ = 1;
-                    func_ov002_02157ce0((char*)(arg0->unknown_1cc8_));
-                    memcpy(arg0->unknown_1cc8_, &var0.unknown_c8_, 0x3c);
-                    arg0->unknown_1c28_ = -1;
-                    arg0->unknown_1c2a_ = -1;
-                    arg0->unknown_1bb8_ = ST(0x26);
-                    arg0->unknown_1bbc_ = ST(0x26);
-                    arg0->unknown_2488_ = -1;
-                    arg0->unknown_248a_ = 0;
-                    arg0->unknown_1c7a_ = 1;
-                    arg0->unknown_1c7b_ = 0x14;
-                    arg0->unknown_1c74_ = 0x1e;
-                    arg0->unknown_1bc0_ = 0;
+                if (hasEffectToDisplay) {
+                    func_ov002_0216c42c(menu, &scratch.request_c8_, actionData);
+                    menu->unknown_1cc6_ = 0;
+                    menu->unknown_1cc7_ = 1;
+                    func_ov002_02157ce0((char*)(menu->request_1cc8_));
+                    memcpy(menu->request_1cc8_, &scratch.request_c8_, 0x3c);
+                    menu->messageId_1c28_ = -1;
+                    menu->secondMessageId_1c2a_ = -1;
+                    menu->activeWindowId_1bb8_ = ST(0x26);
+                    menu->nextWindowId_1bbc_ = ST(0x26);
+                    menu->pendingMessageId_2488_ = -1;
+                    menu->hasPendingMessage_248a_ = 0;
+                    menu->unknown_1c7a_ = 1;
+                    menu->effectStep_1c7b_ = 0x14;
+                    menu->effectTimeRemaining_1c74_ = 0x1e;
+                    menu->step_1bc0_ = 0;
                     return;
                 }
-                unsigned char* var26 = (unsigned char*)GetMessageWindow_020421a0();
-                ClearMessageParams_02046380(var26);
-                memset(arg0->unknown_1bd0_, 0, RG(0x960, 0x800));
-                var1 = arg0->unknown_1bd0_;
-                if (var7 != 0) {
-                    SetMessageString_02046574((struct Struct_ov002_02157d40_6*)var26, 0, var7->unknown_134_);
+                unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
+                ClearMessageParams_02046380(messageWindow);
+                memset(menu->unknown_1bd0_, 0, RG(0x960, 0x800));
+                actionTablesOrBuffer = menu->unknown_1bd0_;
+                if (member != 0) {
+                    SetMessageString_02046574((struct Struct_ov002_02157d40_6*)messageWindow, 0, member->pBaseStats_134_);
 #if !defined(jpn)
-                    InitPartyMemberNoun_020e4bf4(arg0->unknown_8_, inline_ov002_02157d40_4(var7));
-                    *(void**)var26 = arg0->unknown_8_;
+                    InitPartyMemberNoun_020e4bf4(menu->unknown_8_, inline_ov002_02157d40_4(member));
+                    *(void**)messageWindow = menu->unknown_8_;
 #endif
                 }
-                SetMessageString_02046574((struct Struct_ov002_02157d40_6*)var26, 1, var17->unknown_0_);
-                if (var16 != 0) {
-                    FMT(var26, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(0x232d)), (char*)(var1 + RG(0x860, 0x700)));
-                    AppendText_02042058(arg0->unknown_1bd0_, (const char*)(var1 + RG(0x860, 0x700)));
-                    struct Struct_ov002_02157634_3* var27 = var0.unknown_c8_.unknown_8_;
-                    for (int var28 = 0; var28 < var0.unknown_c8_.unknown_3_; var28++) {
-                        Enum_ov002_02157d40 var29;
-                        if (var27[var28].unknown_0_[0] == 3) {
-                            var29 = Enum_ov002_02157d40_9004;
+                SetMessageString_02046574((struct Struct_ov002_02157d40_6*)messageWindow, 1, actionData->pName_0_);
+                if (castResult != 0) {
+                    FMT(messageWindow, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(0x232d)), (char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
+                    AppendText_02042058(menu->unknown_1bd0_, (const char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
+                    struct Struct_ov002_02157634_3* var27 = scratch.request_c8_.unknown_8_;
+                    for (int i = 0; i < scratch.request_c8_.targetCount_3_; i++) {
+                        Enum_ov002_02157d40 messageId;
+                        if (var27[i].unknown_0_[0] == 3) {
+                            messageId = Enum_ov002_02157d40_9004;
                         } else {
-                            var29 = Enum_ov002_02157d40_9018;
+                            messageId = Enum_ov002_02157d40_9018;
                         }
-                        if (var29 < 0) {
+                        if (messageId < 0) {
                             continue;
                         }
-                        struct Struct_ov002_02157d40_17* var30 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var2, var0.unknown_c8_.unknown_4_[var28]);
-                        if (var30 == 0) {
+                        struct Struct_ov002_02157d40_17* target = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, scratch.request_c8_.targetIndices_4_[i]);
+                        if (target == 0) {
                             continue;
                         }
-                        ClearMessageParams_02046380(var26);
-                        SetMessageString_02046574((struct Struct_ov002_02157d40_6*)var26, 2, inline_ov002_02157d40_5(var30));
+                        ClearMessageParams_02046380(messageWindow);
+                        SetMessageString_02046574((struct Struct_ov002_02157d40_6*)messageWindow, 2, inline_ov002_02157d40_5(target));
 #if !defined(jpn)
-                        InitPartyMemberNoun_020e4bf4(arg0->unknown_14_, var0.unknown_c8_.unknown_4_[var28]);
-                        *(void**)(var26 + 0x10) = arg0->unknown_14_;
+                        InitPartyMemberNoun_020e4bf4(menu->unknown_14_, scratch.request_c8_.targetIndices_4_[i]);
+                        *(void**)(messageWindow + 0x10) = menu->unknown_14_;
 #endif
-                        SetMessageNumber_020465c0((struct Struct_ov002_02157d40_2*)var26, 9, var30->unknown_4_);
-                        FMT(var26, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(var29)), (char*)(var1 + RG(0x860, 0x700)));
-                        AppendText_02042058(arg0->unknown_1bd0_, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(8)));
-                        AppendText_02042058(arg0->unknown_1bd0_, (const char*)(var1 + RG(0x860, 0x700)));
+                        SetMessageNumber_020465c0((struct Struct_ov002_02157d40_2*)messageWindow, 9, target->objectIndex_4_);
+                        FMT(messageWindow, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(messageId)), (char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
+                        AppendText_02042058(menu->unknown_1bd0_, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(8)));
+                        AppendText_02042058(menu->unknown_1bd0_, (const char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
                     }
-                    SpendMP_02048350((struct Struct_ov002_02157d40_8*)var7, var17->unknown_8_0_);
-                    if (IsLocalWirelessOn_0202b7d8(var8) != 0) {
-                        QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->unknown_1c20_, 0, 0, 1);
+                    SpendMP_02048350((struct Struct_ov002_02157d40_8*)member, actionData->mpCost_8_0_);
+                    if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
+                        QueuePartyMemberStatusPacket_ov017_021c9e00(menu->holderIndex_1c20_, 0, 0, 1);
                     }
                 } else {
-                    struct Struct_ov002_02157d40* var31 = (Struct_ov002_02157d40*)((GameState*)var2)->GetUnknownGameObject();
-                    if (var31 != 0) {
-                        SetMessageString_02046574((struct Struct_ov002_02157d40_6*)var26, 2, ((struct Struct_ov002_02157d40_17*)var31)->unknown_134_);
+                    struct Struct_ov002_02157d40* currentLeader = (Struct_ov002_02157d40*)((GameState*)gameState)->GetUnknownGameObject();
+                    if (currentLeader != 0) {
+                        SetMessageString_02046574((struct Struct_ov002_02157d40_6*)messageWindow, 2, ((struct Struct_ov002_02157d40_17*)currentLeader)->pBaseStats_134_);
 #if !defined(jpn)
-                        InitMemberNoun_020e4c74(arg0->unknown_14_, (GameObject*)(Struct_ov002_02157d40*)((GameState*)var2)->GetUnknownGameObject());
-                        *(void**)(var26 + 0x10) = arg0->unknown_14_;
+                        InitMemberNoun_020e4c74(menu->unknown_14_, (GameObject*)(Struct_ov002_02157d40*)((GameState*)gameState)->GetUnknownGameObject());
+                        *(void**)(messageWindow + 0x10) = menu->unknown_14_;
 #endif
                     }
-                    AppendText_02042058((char*)(var1 + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(0x2333)));
-                    AppendText_02042058((char*)(var1 + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(8)));
-                    if (var18 == 1) {
-                        AppendText_02042058((char*)(var1 + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(0x2334)));
+                    AppendText_02042058((char*)(actionTablesOrBuffer + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(0x2333)));
+                    AppendText_02042058((char*)(actionTablesOrBuffer + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(8)));
+                    if (memberCount == 1) {
+                        AppendText_02042058((char*)(actionTablesOrBuffer + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(0x2334)));
                     } else {
-                        AppendText_02042058((char*)(var1 + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(0x2335)));
+                        AppendText_02042058((char*)(actionTablesOrBuffer + RG(0x860, 0x700)), (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(0x2335)));
                     }
-                    FMT(var26, 0xc, (int)(var1 + RG(0x860, 0x700)), arg0->unknown_1bd0_);
+                    FMT(messageWindow, 0xc, (int)(actionTablesOrBuffer + RG(0x860, 0x700)), menu->unknown_1bd0_);
                 }
-                arg0->unknown_1c31_ = 1;
-                memcpy(arg0->unknown_1bd4_, arg0->unknown_1bd0_, RG(0x960, 0x800));
-                arg0->unknown_2488_ = -1;
-                arg0->unknown_248a_ = 0;
+                menu->unknown_1c31_ = 1;
+                memcpy(menu->unknown_1bd4_, menu->unknown_1bd0_, RG(0x960, 0x800));
+                menu->pendingMessageId_2488_ = -1;
+                menu->hasPendingMessage_248a_ = 0;
             }
-        } else if (arg0->unknown_1c26_ == 0xca) {
-            if (func_ov017_0219ff58(var3, 1, 0, 0) != 0) {
-                var10 = 1;
-                QueueTeleportTask_ov017_021acd30((char*)var3, 0, 0, 0);
+        } else if (menu->unknown_1c26_ == 0xca) {
+            if (func_ov017_0219ff58(gameResources, 1, 0, 0) != 0) {
+                isClosingMenu = 1;
+                QueueTeleportTask_ov017_021acd30((char*)gameResources, 0, 0, 0);
             } else {
-                ((SafeAllocator*)arg0->unknown_8a0_)->Reset();
-                arg0->unknown_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)arg0->unknown_8a0_)->Allocate(0x10);
-                func_020a8170(arg0->unknown_2474_);
-                func_020a818c(arg0->unknown_2474_, arg0->unknown_8a0_);
-                func_020a8304(arg0->unknown_2474_);
-                if (arg0->unknown_2474_->unknown_c_ == 0) {
-                    arg0->unknown_1c2a_ = -1;
-                    arg0->unknown_248a_ = 1;
-                    arg0->unknown_2488_ = 0x2338;
-                    ((SafeAllocator*)arg0->unknown_8a0_)->Reset();
-                    arg0->unknown_2474_ = 0;
+                ((SafeAllocator*)menu->listAllocator_8a0_)->Reset();
+                menu->pDestinationList_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)menu->listAllocator_8a0_)->Allocate(0x10);
+                func_020a8170(menu->pDestinationList_2474_);
+                func_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
+                func_020a8304(menu->pDestinationList_2474_);
+                if (menu->pDestinationList_2474_->entryCount_c_ == 0) {
+                    menu->secondMessageId_1c2a_ = -1;
+                    menu->hasPendingMessage_248a_ = 1;
+                    menu->pendingMessageId_2488_ = 0x2338;
+                    ((SafeAllocator*)menu->listAllocator_8a0_)->Reset();
+                    menu->pDestinationList_2474_ = 0;
                 } else {
-                    arg0->unknown_1bb8_ = ST(0x14);
-                    arg0->unknown_1bc0_ = 0;
+                    menu->activeWindowId_1bb8_ = ST(0x14);
+                    menu->step_1bc0_ = 0;
                     return;
                 }
             }
-        } else if (arg0->unknown_1c26_ == 0xcf) {
-            unsigned char* var32 = (unsigned char*)GetGameResources();
-            unsigned char* var33;
-            unsigned char* var34 = *(unsigned char**)(var32 + RG(0x3bac, 0x398c));
-            var33 = *(unsigned char**)(var32 + RG(0x36fc, 0x34ec));
-            if (var34[2] == 0) {
-                func_ov017_021c2744((struct Struct_ov002_02157d40_13*)var34);
-                *(int*)(var34 + 0x14) = var7->unknown_4_;
-                InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)var33, (struct Struct_ov002_02157d40_10*)var34);
+        } else if (menu->unknown_1c26_ == 0xcf) {
+            unsigned char* gameResources = (unsigned char*)GetGameResources();
+            unsigned char* queue;
+            unsigned char* node = *(unsigned char**)(gameResources + RG(0x3bac, 0x398c));
+            queue = *(unsigned char**)(gameResources + RG(0x36fc, 0x34ec));
+            if (node[2] == 0) {
+                func_ov017_021c2744((struct Struct_ov002_02157d40_13*)node);
+                *(int*)(node + 0x14) = member->objectIndex_4_;
+                InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)queue, (struct Struct_ov002_02157d40_10*)node);
             }
-            arg0->unknown_1bb8_ = ST(0x2b);
-            arg0->unknown_1bbc_ = ST(0x2b);
+            menu->activeWindowId_1bb8_ = ST(0x2b);
+            menu->nextWindowId_1bbc_ = ST(0x2b);
             return;
-        } else if (arg0->unknown_1c26_ == 0xd0) {
-            unsigned char* var35 = (unsigned char*)GetMessageWindow_020421a0();
-            memset(arg0->unknown_1bd0_, 0, RG(0x960, 0x800));
-            var1 = arg0->unknown_1bd0_;
-            struct Struct_ov002_02157d40_17* var36 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var2, arg0->unknown_1c20_);
-            if (var36 != 0) {
-                ClearMessageParams_02046380(var35);
-                SetMessageString_02046574((struct Struct_ov002_02157d40_6*)var35, 0, var36->unknown_134_);
+        } else if (menu->unknown_1c26_ == 0xd0) {
+            unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
+            memset(menu->unknown_1bd0_, 0, RG(0x960, 0x800));
+            actionTablesOrBuffer = menu->unknown_1bd0_;
+            struct Struct_ov002_02157d40_17* member = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, menu->holderIndex_1c20_);
+            if (member != 0) {
+                ClearMessageParams_02046380(messageWindow);
+                SetMessageString_02046574((struct Struct_ov002_02157d40_6*)messageWindow, 0, member->pBaseStats_134_);
 #if !defined(jpn)
-                InitPartyMemberNoun_020e4bf4(arg0->unknown_8_, arg0->unknown_1c20_);
-                *(void**)var35 = arg0->unknown_8_;
+                InitPartyMemberNoun_020e4bf4(menu->unknown_8_, menu->holderIndex_1c20_);
+                *(void**)messageWindow = menu->unknown_8_;
 #endif
-                FMT(var35, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(0x7537)), (char*)(var1 + RG(0x860, 0x700)));
-                AppendText_02042058(arg0->unknown_1bd0_, (const char*)(var1 + RG(0x860, 0x700)));
+                FMT(messageWindow, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(0x7537)), (char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
+                AppendText_02042058(menu->unknown_1bd0_, (const char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
             }
-            __clear(var0.unknown_10_, 4);
-            int var37 = GetPartyOrder_020114ec((char*)var2, var0.unknown_10_);
-            int* var38 = var0.unknown_104_;
-            int var39;
-            for (var39 = 0; var39 < var37; var39++) {
-                struct Struct_ov002_02157d40_17* var40 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var2, var0.unknown_10_[var39]);
-                if (var40 == 0) {
+            __clear(scratch.partyOrder_10_, 4);
+            int memberCount = GetPartyOrder_020114ec((char*)gameState, scratch.partyOrder_10_);
+            int* levelEntries = scratch.levelEntries_104_;
+            int i;
+            for (i = 0; i < memberCount; i++) {
+                struct Struct_ov002_02157d40_17* partyMember = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, scratch.partyOrder_10_[i]);
+                if (partyMember == 0) {
                     continue;
                 }
-                struct Struct_ov002_02157d40_16* var41 = var40->unknown_150_;
-                int var42;
-                if (var41 != 0) {
-                    var42 = var41->unknown_56b_.unknown_0_0_ != 0;
+                struct Struct_ov002_02157d40_16* memberData = partyMember->pPartyMemberData_150_;
+                int isNPCCompanion;
+                if (memberData != 0) {
+                    isNPCCompanion = memberData->npcCompanion_56b_.npcCompanionId_0_0_ != 0;
                 } else {
-                    var42 = 0;
+                    isNPCCompanion = 0;
                 }
-                if (var42) {
+                if (isNPCCompanion) {
                     continue;
                 }
-                ClearMessageParams_02046380(var35);
-                SetMessageString_02046574((struct Struct_ov002_02157d40_6*)var35, 0, var40->unknown_134_);
+                ClearMessageParams_02046380(messageWindow);
+                SetMessageString_02046574((struct Struct_ov002_02157d40_6*)messageWindow, 0, partyMember->pBaseStats_134_);
 #if !defined(jpn)
-                InitPartyMemberNoun_020e4bf4(arg0->unknown_8_, var0.unknown_10_[var39]);
-                *(void**)var35 = arg0->unknown_8_;
+                InitPartyMemberNoun_020e4bf4(menu->unknown_8_, scratch.partyOrder_10_[i]);
+                *(void**)messageWindow = menu->unknown_8_;
 #endif
-                int var43;
-                if (GetLevel_0202053c((void*)var40) == 0x63) {
-                    var43 = 0x7539;
+                int messageId;
+                if (GetLevel_0202053c((void*)partyMember) == 0x63) {
+                    messageId = 0x7539;
                 } else {
                     BackgroundLoader::AddLockGlobal();
-                    var41 = var40->unknown_150_;
-                    sprintf(var0.unknown_a0_, (const char*)&data_ov002_0216cf51, var41->unknown_950_);
-                    void* var44 = LoadFileIntoMemory(var0.unknown_a0_, &g_fileScratchSpace, &var0.unknown_c_);
-                    ClearLevelEntries_0208247c(var0.unknown_104_);
-                    if (var44 != 0) {
-                        ReadLevelEntries_02082490(var0.unknown_104_, var44, var0.unknown_c_, GetLevel_0202053c((void*)var40) + 1, 0);
+                    memberData = partyMember->pPartyMemberData_150_;
+                    sprintf(scratch.path_a0_, (const char*)&data_ov002_0216cf51, memberData->vocation_950_);
+                    void* scriptData = LoadFileIntoMemory(scratch.path_a0_, &g_fileScratchSpace, &scratch.scriptSize_c_);
+                    ClearLevelEntries_0208247c(scratch.levelEntries_104_);
+                    if (scriptData != 0) {
+                        ReadLevelEntries_02082490(scratch.levelEntries_104_, scriptData, scratch.scriptSize_c_, GetLevel_0202053c((void*)partyMember) + 1, 0);
                     }
                     BackgroundLoader::RemoveLockGlobal();
-                    int var45 = *var38 - inline_ov002_02157d40_3(var40->unknown_150_);
-                    if (var45 <= 0) {
-                        var43 = 0x753a;
+                    int experienceNeeded = *levelEntries - inline_ov002_02157d40_3(partyMember->pPartyMemberData_150_);
+                    if (experienceNeeded <= 0) {
+                        messageId = 0x753a;
                     } else {
-                        SetMessageNumber_020465c0((struct Struct_ov002_02157d40_2*)var35, 0, var45);
-                        SetMessageNumberWidth_020465f0(var35, 0, 0);
-                        var43 = 0x7538;
+                        SetMessageNumber_020465c0((struct Struct_ov002_02157d40_2*)messageWindow, 0, experienceNeeded);
+                        SetMessageNumberWidth_020465f0(messageWindow, 0, 0);
+                        messageId = 0x7538;
                     }
                 }
-                memset(var1 + RG(0x860, 0x700), 0, 0x100);
-                FMT(var35, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(var43)), (char*)(var1 + RG(0x860, 0x700)));
-                AppendText_02042058(arg0->unknown_1bd0_, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0->unknown_20_)))->GetString(8)));
-                AppendText_02042058(arg0->unknown_1bd0_, (const char*)(var1 + RG(0x860, 0x700)));
+                memset(actionTablesOrBuffer + RG(0x860, 0x700), 0, 0x100);
+                FMT(messageWindow, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(messageId)), (char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
+                AppendText_02042058(menu->unknown_1bd0_, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(8)));
+                AppendText_02042058(menu->unknown_1bd0_, (const char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
             }
-            arg0->unknown_1c31_ = 1;
-            memcpy(arg0->unknown_1bd4_, arg0->unknown_1bd0_, RG(0x960, 0x800));
-            arg0->unknown_2488_ = -1;
-            arg0->unknown_248a_ = 0;
-            var10 = 1;
-        } else if (arg0->unknown_1c26_ == 0xd1) {
-            arg0->unknown_1bb8_ = ST(7);
-            var11 = 1;
-        } else if (arg0->unknown_1c26_ == 0xd2) {
-            arg0->unknown_248b_ = 1;
-            unsigned char* var46;
-            unsigned char* var47 = *(unsigned char**)((unsigned char*)var3 + RG(0x3ba8, 0x3988));
-            var46 = *(unsigned char**)((unsigned char*)var3 + RG(0x36fc, 0x34ec));
-            func_ov017_021c2688(var47);
-            var47[0xc] = arg0->unknown_1c20_;
-            InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)var46, (struct Struct_ov002_02157d40_10*)var47);
-            arg0->unknown_1bb8_ = ST(0x2b);
-            arg0->unknown_1bbc_ = ST(0x2b);
+            menu->unknown_1c31_ = 1;
+            memcpy(menu->unknown_1bd4_, menu->unknown_1bd0_, RG(0x960, 0x800));
+            menu->pendingMessageId_2488_ = -1;
+            menu->hasPendingMessage_248a_ = 0;
+            isClosingMenu = 1;
+        } else if (menu->unknown_1c26_ == 0xd1) {
+            menu->activeWindowId_1bb8_ = ST(7);
+            isChoosingTarget = 1;
+        } else if (menu->unknown_1c26_ == 0xd2) {
+            menu->unknown_248b_ = 1;
+            unsigned char* queue;
+            unsigned char* node = *(unsigned char**)((unsigned char*)gameResources + RG(0x3ba8, 0x3988));
+            queue = *(unsigned char**)((unsigned char*)gameResources + RG(0x36fc, 0x34ec));
+            func_ov017_021c2688(node);
+            node[0xc] = menu->holderIndex_1c20_;
+            InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)queue, (struct Struct_ov002_02157d40_10*)node);
+            menu->activeWindowId_1bb8_ = ST(0x2b);
+            menu->nextWindowId_1bbc_ = ST(0x2b);
             return;
-        } else if (arg0->unknown_1c26_ == 0xd5) {
-            unsigned char* var48 = *(unsigned char**)((unsigned char*)GetGameResources() + RG(0x36d0, 0x34c0));
-            arg0->unknown_1c28_ = 0x7543;
-            var9 = 1;
-            if (IsLocalWirelessGuest_0202c540(var8) != 0 && func_0201b588(*var4) == 0) {
-                arg0->unknown_248a_ = 1;
-                arg0->unknown_2488_ = 0x7548;
-                var9 = 0;
-            } else if (func_0202663c(var48) == 0) {
+        } else if (menu->unknown_1c26_ == 0xd5) {
+            unsigned char* subScreenDisplay = *(unsigned char**)((unsigned char*)GetGameResources() + RG(0x36d0, 0x34c0));
+            menu->messageId_1c28_ = 0x7543;
+            isCastDone = 1;
+            if (IsLocalWirelessGuest_0202c540(wireless) != 0 && func_0201b588(*zone) == 0) {
+                menu->hasPendingMessage_248a_ = 1;
+                menu->pendingMessageId_2488_ = 0x7548;
+                isCastDone = 0;
+            } else if (func_0202663c(subScreenDisplay) == 0) {
                 func_ov016_0218b5c0(0, -1);
-                arg0->unknown_1c21_ = arg0->unknown_1c20_;
-                func_02026678((char*)var48);
+                menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
+                func_02026678((char*)subScreenDisplay);
             } else {
-                arg0->unknown_248a_ = 1;
-                arg0->unknown_2488_ = 0x232b;
-                arg0->unknown_1bb8_ = ST(0x26);
-                arg0->unknown_1bbc_ = ST(0x11);
-                var9 = 0;
+                menu->hasPendingMessage_248a_ = 1;
+                menu->pendingMessageId_2488_ = 0x232b;
+                menu->activeWindowId_1bb8_ = ST(0x26);
+                menu->nextWindowId_1bbc_ = ST(0x11);
+                isCastDone = 0;
             }
-            var10 = 1;
-        } else if (arg0->unknown_1c26_ == 0xd3) {
-            int var49 = 1;
-            unsigned char* var50 = *(unsigned char**)((unsigned char*)GetGameResources() + RG(0x36d0, 0x34c0));
-            arg0->unknown_2490_ = 0;
-            arg0->unknown_2494_ = 0;
-            var9 = var49;
-            arg0->unknown_248a_ = var9;
-            arg0->unknown_1c28_ = 0x7544;
-            if (IsLocalWirelessGuest_0202c540(var8) != 0) {
-                arg0->unknown_2488_ = 0x7549;
-                var9 = 0;
+            isClosingMenu = 1;
+        } else if (menu->unknown_1c26_ == 0xd3) {
+            int hasTreasureData = 1;
+            unsigned char* subScreenDisplay = *(unsigned char**)((unsigned char*)GetGameResources() + RG(0x36d0, 0x34c0));
+            menu->treasureCount_2490_ = 0;
+            menu->remainingTreasureCount_2494_ = 0;
+            isCastDone = hasTreasureData;
+            menu->hasPendingMessage_248a_ = isCastDone;
+            menu->messageId_1c28_ = 0x7544;
+            if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
+                menu->pendingMessageId_2488_ = 0x7549;
+                isCastDone = 0;
             } else {
-                if (func_0201b5b0(*var4) != 0) {
-                    var49 = 0;
-                } else if (func_0202663c(var50) != 0) {
-                    arg0->unknown_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)var50);
-                    arg0->unknown_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)var50);
+                if (func_0201b5b0(*zone) != 0) {
+                    hasTreasureData = 0;
+                } else if (func_0202663c(subScreenDisplay) != 0) {
+                    menu->treasureCount_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)subScreenDisplay);
+                    menu->remainingTreasureCount_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)subScreenDisplay);
                 } else {
-                    ClearTreasureMarkers_02026644((char*)var50);
+                    ClearTreasureMarkers_02026644((char*)subScreenDisplay);
                     BackgroundLoader::AddLockGlobal();
-                    var0.unknown_8_ = 0;
-                    void* var51 = LoadFileIntoMemory((const char*)&data_ov002_0216cf66, &g_fileScratchSpace, &var0.unknown_8_);
-                    if (func_02026780(var50, var51, var0.unknown_8_) == 0) {
-                        var49 = 0;
+                    scratch.fileSize_8_ = 0;
+                    void* treasureData = LoadFileIntoMemory((const char*)&data_ov002_0216cf66, &g_fileScratchSpace, &scratch.fileSize_8_);
+                    if (func_02026780(subScreenDisplay, treasureData, scratch.fileSize_8_) == 0) {
+                        hasTreasureData = 0;
                     } else {
-                        func_02026a78((char*)var50);
-                        arg0->unknown_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)var50);
-                        arg0->unknown_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)var50);
+                        func_02026a78((char*)subScreenDisplay);
+                        menu->treasureCount_2490_ = func_02026a28((struct Struct_ov002_02157d40_11*)subScreenDisplay);
+                        menu->remainingTreasureCount_2494_ = func_02026abc((struct Struct_ov002_02157d40_12*)subScreenDisplay);
                     }
                     BackgroundLoader::RemoveLockGlobal();
                 }
-                if (var49) {
-                    if (arg0->unknown_2490_ > 0 && arg0->unknown_2494_ == 0) {
-                        arg0->unknown_2488_ = 0x7546;
-                        var10 = 1;
-                    } else if (*(int*)&arg0->unknown_2490_ > 0) {
-                        arg0->unknown_2488_ = 0x7545;
-                        var10 = 1;
+                if (hasTreasureData) {
+                    if (menu->treasureCount_2490_ > 0 && menu->remainingTreasureCount_2494_ == 0) {
+                        menu->pendingMessageId_2488_ = 0x7546;
+                        isClosingMenu = 1;
+                    } else if (*(int*)&menu->treasureCount_2490_ > 0) {
+                        menu->pendingMessageId_2488_ = 0x7545;
+                        isClosingMenu = 1;
                     } else {
-                        arg0->unknown_2488_ = 0x7547;
+                        menu->pendingMessageId_2488_ = 0x7547;
                     }
                 } else {
-                    arg0->unknown_2488_ = 0x232b;
-                    var9 = 0;
+                    menu->pendingMessageId_2488_ = 0x232b;
+                    isCastDone = 0;
                 }
             }
-            arg0->unknown_1bb8_ = ST(0x26);
-            arg0->unknown_1bbc_ = ST(0x26);
-        } else if (arg0->unknown_1c26_ == 0xce) {
-            unsigned char* var52 = (unsigned char*)GetGameResources();
-            unsigned char* var53;
-            unsigned char* var54 = *(unsigned char**)(var52 + RG(0x3bb0, 0x3990));
-            var53 = *(unsigned char**)(var52 + RG(0x36fc, 0x34ec));
-            if (var54[2] == 0) {
-                func_ov017_021c2b28(var54, 0, var7->unknown_4_);
-                InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)var53, (struct Struct_ov002_02157d40_10*)var54);
+            menu->activeWindowId_1bb8_ = ST(0x26);
+            menu->nextWindowId_1bbc_ = ST(0x26);
+        } else if (menu->unknown_1c26_ == 0xce) {
+            unsigned char* gameResources = (unsigned char*)GetGameResources();
+            unsigned char* queue;
+            unsigned char* node = *(unsigned char**)(gameResources + RG(0x3bb0, 0x3990));
+            queue = *(unsigned char**)(gameResources + RG(0x36fc, 0x34ec));
+            if (node[2] == 0) {
+                func_ov017_021c2b28(node, 0, member->objectIndex_4_);
+                InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)queue, (struct Struct_ov002_02157d40_10*)node);
             }
-            arg0->unknown_1c28_ = 0x233c;
-            var9 = 1;
-            var10 = 1;
-            arg0->unknown_1c21_ = arg0->unknown_1c20_;
-        } else if (arg0->unknown_1c26_ == 0xa2 || arg0->unknown_1c26_ == 0xa4) {
-            arg0->unknown_1c21_ = arg0->unknown_1c20_;
-            int var55 = 0;
-            struct Struct_ov002_02157634_8* var56 = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(var1, arg0->unknown_1c26_);
-            if (var56 != 0 && (var56->unknown_9_2_ & 1)) {
-                func_ov016_0218b5c0(var55, -1);
-                func_ov002_02157ce0((char*)&var0.unknown_64_);
-                func_ov002_02157ce0((char*)&var0.unknown_64_);
-                var0.unknown_64_.unknown_0_ = arg0->unknown_1c26_;
-                var0.unknown_64_.unknown_2_ = arg0->unknown_1c20_;
-                var0.unknown_64_.unknown_3_ = 1;
-                var0.unknown_64_.unknown_4_[0] = arg0->unknown_1c21_;
-                func_ov002_021536e0(&var0.unknown_4_);
-                var0.unknown_4_ = var1;
-                var55 = ApplyFieldActionEffects_ov002_021536ec(&var0.unknown_4_, &var0.unknown_64_, var55);
+            menu->messageId_1c28_ = 0x233c;
+            isCastDone = 1;
+            isClosingMenu = 1;
+            menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
+        } else if (menu->unknown_1c26_ == 0xa2 || menu->unknown_1c26_ == 0xa4) {
+            menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
+            int castResult = 0;
+            struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
+            if (actionData != 0 && (actionData->unknown_9_2_ & 1)) {
+                func_ov016_0218b5c0(castResult, -1);
+                func_ov002_02157ce0((char*)&scratch.request_64_);
+                func_ov002_02157ce0((char*)&scratch.request_64_);
+                scratch.request_64_.actionId_0_ = menu->unknown_1c26_;
+                scratch.request_64_.casterIndex_2_ = menu->holderIndex_1c20_;
+                scratch.request_64_.targetCount_3_ = 1;
+                scratch.request_64_.targetIndices_4_[0] = menu->targetIndex_1c21_;
+                func_ov002_021536e0(&scratch.actionContext_4_);
+                scratch.actionContext_4_ = actionTablesOrBuffer;
+                castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_4_, &scratch.request_64_, castResult);
             }
-            if (arg0->unknown_1c26_ == 0xa2) {
-                arg0->unknown_1c28_ = 0x754c;
-            } else if (arg0->unknown_1c26_ == 0xa4) {
-                arg0->unknown_1c28_ = 0x754b;
+            if (menu->unknown_1c26_ == 0xa2) {
+                menu->messageId_1c28_ = 0x754c;
+            } else if (menu->unknown_1c26_ == 0xa4) {
+                menu->messageId_1c28_ = 0x754b;
             }
-            arg0->unknown_1c2a_ = -1;
-            if (var55 != 0) {
-                arg0->unknown_248a_ = 1;
-                if (arg0->unknown_1c26_ == 0xa2) {
-                    arg0->unknown_2488_ = 0x754d;
-                    arg0->unknown_248c_ = 1;
-                } else if (arg0->unknown_1c26_ == 0xa4) {
-                    arg0->unknown_2488_ = 0x232c;
-                    arg0->unknown_248c_ = 1;
+            menu->secondMessageId_1c2a_ = -1;
+            if (castResult != 0) {
+                menu->hasPendingMessage_248a_ = 1;
+                if (menu->unknown_1c26_ == 0xa2) {
+                    menu->pendingMessageId_2488_ = 0x754d;
+                    menu->unknown_248c_ = 1;
+                } else if (menu->unknown_1c26_ == 0xa4) {
+                    menu->pendingMessageId_2488_ = 0x232c;
+                    menu->unknown_248c_ = 1;
                 }
-                SpendMP_02048350((struct Struct_ov002_02157d40_8*)var7, var56->unknown_8_0_);
-                if (IsLocalWirelessOn_0202b7d8(var8) != 0) {
-                    QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->unknown_1c20_, 0, 0, 1);
+                SpendMP_02048350((struct Struct_ov002_02157d40_8*)member, actionData->mpCost_8_0_);
+                if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
+                    QueuePartyMemberStatusPacket_ov017_021c9e00(menu->holderIndex_1c20_, 0, 0, 1);
                 }
             } else {
-                arg0->unknown_248a_ = 1;
-                arg0->unknown_2488_ = 0x232b;
+                menu->hasPendingMessage_248a_ = 1;
+                menu->pendingMessageId_2488_ = 0x232b;
             }
         } else {
-            arg0->unknown_1c2a_ = -1;
-            arg0->unknown_248a_ = 1;
-            arg0->unknown_2488_ = 0x232b;
+            menu->secondMessageId_1c2a_ = -1;
+            menu->hasPendingMessage_248a_ = 1;
+            menu->pendingMessageId_2488_ = 0x232b;
         }
-        arg0->unknown_1bc0_ = 0;
-        if (var10 != 0) {
+        menu->step_1bc0_ = 0;
+        if (isClosingMenu != 0) {
             PlaySoundEffect_0205eaa0((struct Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 0x64, 0);
-            arg0->unknown_1bb8_ = ST(0x26);
-            arg0->unknown_1bbc_ = ST(0x2b);
-            if (arg0->unknown_1c26_ == 0xd7) {
-                arg0->unknown_1bb8_ = ST(0x2b);
+            menu->activeWindowId_1bb8_ = ST(0x26);
+            menu->nextWindowId_1bbc_ = ST(0x2b);
+            if (menu->unknown_1c26_ == 0xd7) {
+                menu->activeWindowId_1bb8_ = ST(0x2b);
             }
-        } else if (var11 == 0) {
+        } else if (isChoosingTarget == 0) {
             PlaySoundEffect_0205eaa0((struct Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 0x64, 0);
-            arg0->unknown_1bb8_ = ST(0x26);
-            arg0->unknown_1bbc_ = ST(0x11);
+            menu->activeWindowId_1bb8_ = ST(0x26);
+            menu->nextWindowId_1bbc_ = ST(0x11);
         }
-    } else if (arg0->unknown_1bb8_ == ST(7)) {
-        arg0->unknown_2522_ = 0;
-        arg0->unknown_2523_ = 0;
-        memset(arg0->unknown_2524_, 0, 0xc);
-        int var57 = 0;
-        arg0->unknown_2530_ = var57;
-        arg0->unknown_248a_ = 1;
-        arg0->unknown_2488_ = -1;
-        arg0->unknown_1c2a_ = -1;
-        func_ov002_02157ce0((char*)&var0.unknown_28_);
-        func_ov002_02157ce0((char*)&var0.unknown_28_);
-        var0.unknown_28_.unknown_0_ = arg0->unknown_1c26_;
-        var0.unknown_28_.unknown_2_ = arg0->unknown_1c20_;
-        var0.unknown_28_.unknown_3_ = 1;
-        var0.unknown_28_.unknown_4_[0] = arg0->unknown_1c21_;
-        struct Struct_ov002_02157634_8* var58 = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(var1, arg0->unknown_1c26_);
-        if (var58 != 0 && (var58->unknown_9_2_ & 1)) {
+    } else if (menu->activeWindowId_1bb8_ == ST(7)) {
+        menu->unknown_2522_ = 0;
+        menu->unknown_2523_ = 0;
+        memset(menu->targetPosition_2524_, 0, 0xc);
+        int castResult = 0;
+        menu->effectElapsedTime_2530_ = castResult;
+        menu->hasPendingMessage_248a_ = 1;
+        menu->pendingMessageId_2488_ = -1;
+        menu->secondMessageId_1c2a_ = -1;
+        func_ov002_02157ce0((char*)&scratch.request_28_);
+        func_ov002_02157ce0((char*)&scratch.request_28_);
+        scratch.request_28_.actionId_0_ = menu->unknown_1c26_;
+        scratch.request_28_.casterIndex_2_ = menu->holderIndex_1c20_;
+        scratch.request_28_.targetCount_3_ = 1;
+        scratch.request_28_.targetIndices_4_[0] = menu->targetIndex_1c21_;
+        struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
+        if (actionData != 0 && (actionData->unknown_9_2_ & 1)) {
             func_ov016_0218b5c0(0, -1);
-            func_ov002_021536e0(&var0.unknown_0_);
-            var0.unknown_0_ = var1;
-            var57 = ApplyFieldActionEffects_ov002_021536ec(&var0.unknown_0_, &var0.unknown_28_, 0);
+            func_ov002_021536e0(&scratch.actionContext_0_);
+            scratch.actionContext_0_ = actionTablesOrBuffer;
+            castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_0_, &scratch.request_28_, 0);
         }
-        int var59 = 0;
-        struct Struct_ov002_02157634_3* var60 = var0.unknown_28_.unknown_8_;
-        struct Struct_ov002_02157634_3* var61 = var0.unknown_28_.unknown_20_;
-        int var62;
-        for (var62 = 0; var62 < var0.unknown_28_.unknown_3_; var62++) {
-            struct Struct_ov002_02157634_3* var63 = &var60[var62];
+        int hasEffectToDisplay = 0;
+        struct Struct_ov002_02157634_3* var60 = scratch.request_28_.unknown_8_;
+        struct Struct_ov002_02157634_3* var61 = scratch.request_28_.unknown_20_;
+        int i;
+        for (i = 0; i < scratch.request_28_.targetCount_3_; i++) {
+            struct Struct_ov002_02157634_3* var63 = &var60[i];
             struct Struct_ov002_02157634_3* var64;
-            if (var63->unknown_4_ != 0 || (var64 = &var61[var62])->unknown_4_ != 0) {
-                var59 = 1;
+            if (var63->unknown_4_ != 0 || (var64 = &var61[i])->unknown_4_ != 0) {
+                hasEffectToDisplay = 1;
                 break;
             }
         }
-        if (var59) {
-            func_ov002_0216c42c(arg0, &var0.unknown_28_, var58);
-            arg0->unknown_1cc6_ = 0;
-            arg0->unknown_1cc7_ = 1;
-            func_ov002_02157ce0((char*)(arg0->unknown_1cc8_));
-            memcpy(arg0->unknown_1cc8_, &var0.unknown_28_, 0x3c);
-            arg0->unknown_1c28_ = -1;
-            arg0->unknown_1c2a_ = -1;
-            arg0->unknown_1bb8_ = ST(0x26);
-            arg0->unknown_1bbc_ = ST(0x26);
-            arg0->unknown_2488_ = -1;
-            arg0->unknown_248a_ = 0;
-            arg0->unknown_1c7a_ = 1;
-            arg0->unknown_1c7b_ = 0x14;
-            arg0->unknown_1c74_ = 0x1e;
-            arg0->unknown_1bc0_ = 0;
+        if (hasEffectToDisplay) {
+            func_ov002_0216c42c(menu, &scratch.request_28_, actionData);
+            menu->unknown_1cc6_ = 0;
+            menu->unknown_1cc7_ = 1;
+            func_ov002_02157ce0((char*)(menu->request_1cc8_));
+            memcpy(menu->request_1cc8_, &scratch.request_28_, 0x3c);
+            menu->messageId_1c28_ = -1;
+            menu->secondMessageId_1c2a_ = -1;
+            menu->activeWindowId_1bb8_ = ST(0x26);
+            menu->nextWindowId_1bbc_ = ST(0x26);
+            menu->pendingMessageId_2488_ = -1;
+            menu->hasPendingMessage_248a_ = 0;
+            menu->unknown_1c7a_ = 1;
+            menu->effectStep_1c7b_ = 0x14;
+            menu->effectTimeRemaining_1c74_ = 0x1e;
+            menu->step_1bc0_ = 0;
             return;
         }
-        if (arg0->unknown_1c26_ == 0xd1) {
+        if (menu->unknown_1c26_ == 0xd1) {
             if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
-                int var65 = 1;
-                int var66;
-                for (var66 = 0; var66 < arg0->unknown_1c38_; var66++) {
-                    if (arg0->unknown_1c21_ == arg0->unknown_1c3c_[var66]) {
-                        var65 = 0;
+                int isTargetNotInList = 1;
+                int i;
+                for (i = 0; i < menu->unknown_1c38_; i++) {
+                    if (menu->targetIndex_1c21_ == menu->unknown_1c3c_[i]) {
+                        isTargetNotInList = 0;
                     }
                 }
-                if (var65) {
+                if (isTargetNotInList) {
                     func_ov016_0218b5c0(0, -1);
-                    func_ov017_021d27a0(1, arg0->unknown_1c20_, arg0->unknown_1c21_);
+                    func_ov017_021d27a0(1, menu->holderIndex_1c20_, menu->targetIndex_1c21_);
                     PlaySoundEffect_0205eaa0((struct Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 0x64, 0);
-                    arg0->unknown_1c28_ = 0x7536;
-                    arg0->unknown_1c2a_ = -1;
-                    arg0->unknown_1bb8_ = ST(0x26);
-                    arg0->unknown_1bbc_ = ST(0x26);
-                    arg0->unknown_2488_ = -1;
-                    arg0->unknown_248a_ = 0;
-                    arg0->unknown_1c7a_ = 1;
-                    arg0->unknown_1c7b_ = 0xa;
-                    arg0->unknown_1c74_ = 0x12c;
-                    arg0->unknown_1bc0_ = 0;
+                    menu->messageId_1c28_ = 0x7536;
+                    menu->secondMessageId_1c2a_ = -1;
+                    menu->activeWindowId_1bb8_ = ST(0x26);
+                    menu->nextWindowId_1bbc_ = ST(0x26);
+                    menu->pendingMessageId_2488_ = -1;
+                    menu->hasPendingMessage_248a_ = 0;
+                    menu->unknown_1c7a_ = 1;
+                    menu->effectStep_1c7b_ = 0xa;
+                    menu->effectTimeRemaining_1c74_ = 0x12c;
+                    menu->step_1bc0_ = 0;
                     return;
                 }
             }
             ReleaseWirelessLock_020e3428(GetWirelessLockTable_020e2ff8(), 1);
-            arg0->unknown_1c28_ = 0x7535;
-            arg0->unknown_1c2a_ = -1;
-            int var67 = 0;
-            struct Struct_ov002_02157d40_17* var68 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var2, arg0->unknown_1c21_);
-            if (var68 != 0 && (*var68->unknown_130_ & 4)) {
-                var67 = 1;
+            menu->messageId_1c28_ = 0x7535;
+            menu->secondMessageId_1c2a_ = -1;
+            int isCursed = 0;
+            struct Struct_ov002_02157d40_17* target = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, menu->targetIndex_1c21_);
+            if (target != 0 && (*target->pStatus_130_ & 4)) {
+                isCursed = 1;
             }
-            if (var67) {
-                int* var69 = (int*)func_0202ae18();
-                ClearStatusFlags_02048418((unsigned char*)var68, 4);
-                if (IsLocalWirelessOn_0202b7d8(var69) != 0) {
-                    QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->unknown_1c21_, 0, 0, 1);
+            if (isCursed) {
+                int* wireless = (int*)func_0202ae18();
+                ClearStatusFlags_02048418((unsigned char*)target, 4);
+                if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
+                    QueuePartyMemberStatusPacket_ov017_021c9e00(menu->targetIndex_1c21_, 0, 0, 1);
                 }
-                unsigned char* var70 = (unsigned char*)GetParty_02010828((GameState*)var2);
-                var0.unknown_1c_ = *(struct Struct_ov002_02157d40_20*)&data_ov002_0216c992;
-                int var71 = 0;
-                int var72;
-                for (var72 = 0; var72 < 0xb; var72++) {
-                    if (var72 == 2 || var72 == 3 || var72 == 4) {
+                unsigned char* party = (unsigned char*)GetParty_02010828((GameState*)gameState);
+                scratch.slotTable_1c_ = *(struct Struct_ov002_02157d40_20*)&data_ov002_0216c992;
+                int hasReturnedItem = 0;
+                int i;
+                for (i = 0; i < 0xb; i++) {
+                    if (i == 2 || i == 3 || i == 4) {
                         continue;
                     }
-                    struct Struct_ov002_02157d40_15* var73 = &var68->unknown_150_->unknown_194_[(unsigned char)var72];
-                    if (var73 == 0) {
+                    struct Struct_ov002_02157d40_15* equipment = &target->pPartyMemberData_150_->equipment_194_[(unsigned char)i];
+                    if (equipment == 0) {
                         continue;
                     }
-                    if (var73->unknown_a_2_ == 0) {
+                    if (equipment->unknown_a_2_ == 0) {
                         continue;
                     }
-                    AddEquipmentToBag_0207c378(var70 + 0x1d4, var73->unknown_18_, 1, var73->unknown_8_0_);
-                    SetEquippedItem_02052d7c((void*)var68, var0.unknown_1c_.unknown_0_[var72], -1);
-                    var71 = 1;
+                    AddEquipmentToBag_0207c378(party + 0x1d4, equipment->itemId_18_, 1, equipment->category_8_0_);
+                    SetEquippedItem_02052d7c((void*)target, scratch.slotTable_1c_.slots_0_[i], -1);
+                    hasReturnedItem = 1;
                 }
-                if (var71) {
-                    if (IsLocalWirelessOn_0202b7d8(var69) != 0) {
-                        SendPartyMemberEquippedItems_ov017_021c3fb4(arg0->unknown_1c21_, 1);
-                        SendPartyMemberBodyAppearance_ov017_021c4418(arg0->unknown_1c21_, -1);
+                if (hasReturnedItem) {
+                    if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
+                        SendPartyMemberEquippedItems_ov017_021c3fb4(menu->targetIndex_1c21_, 1);
+                        SendPartyMemberBodyAppearance_ov017_021c4418(menu->targetIndex_1c21_, -1);
                     }
-                    void* var74 = GetGameResources();
+                    void* gameResources = GetGameResources();
                     BackgroundLoader::GetInstance();
-                    QueuePartyMemberModelLoad_ov017_0218f5a4(var74, arg0->unknown_1c21_, 1, 0, 0);
+                    QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, menu->targetIndex_1c21_, 1, 0, 0);
                 }
-                arg0->unknown_2488_ = -1;
-                arg0->unknown_248a_ = 0;
-                var9 = 1;
+                menu->pendingMessageId_2488_ = -1;
+                menu->hasPendingMessage_248a_ = 0;
+                isCastDone = 1;
             } else {
-                arg0->unknown_2488_ = 0x232b;
-                arg0->unknown_248a_ = 1;
+                menu->pendingMessageId_2488_ = 0x232b;
+                menu->hasPendingMessage_248a_ = 1;
             }
         } else {
             ReleaseWirelessLock_020e3428(GetWirelessLockTable_020e2ff8(), 1);
-            struct Struct_ov002_02157d40_17* var75 = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)((GameState*)var2)->GetPartyMemberByIndex(arg0->unknown_1c21_);
-            if (var57 != 0) {
-                if (arg0->unknown_1c26_ == 0x1e || arg0->unknown_1c26_ == 0x1f || arg0->unknown_1c26_ == 0x20 || arg0->unknown_1c26_ == 0x21) {
-                    arg0->unknown_2488_ = 0x232c;
-                    var9 = 1;
-                } else if (arg0->unknown_1c26_ == 0x23) {
-                    arg0->unknown_2488_ = 0x794b;
-                    var9 = 1;
-                } else if (arg0->unknown_1c26_ == 0x27 || arg0->unknown_1c26_ == 0x26) {
-                    arg0->unknown_2488_ = 0x2336;
-                    var9 = 1;
+            struct Struct_ov002_02157d40_17* target = (struct Struct_ov002_02157d40_17*)(Struct_ov002_02157d40*)((GameState*)gameState)->GetPartyMemberByIndex(menu->targetIndex_1c21_);
+            if (castResult != 0) {
+                if (menu->unknown_1c26_ == 0x1e || menu->unknown_1c26_ == 0x1f || menu->unknown_1c26_ == 0x20 || menu->unknown_1c26_ == 0x21) {
+                    menu->pendingMessageId_2488_ = 0x232c;
+                    isCastDone = 1;
+                } else if (menu->unknown_1c26_ == 0x23) {
+                    menu->pendingMessageId_2488_ = 0x794b;
+                    isCastDone = 1;
+                } else if (menu->unknown_1c26_ == 0x27 || menu->unknown_1c26_ == 0x26) {
+                    menu->pendingMessageId_2488_ = 0x2336;
+                    isCastDone = 1;
                 }
             } else {
-                int var76 = (*var75->unknown_130_ & 1) != 0;
-                if (var76) {
-                    if (arg0->unknown_1c26_ == 0x26) {
-                        arg0->unknown_2488_ = 0x2337;
-                        var9 = 1;
+                int isDead = (*target->pStatus_130_ & 1) != 0;
+                if (isDead) {
+                    if (menu->unknown_1c26_ == 0x26) {
+                        menu->pendingMessageId_2488_ = 0x2337;
+                        isCastDone = 1;
                     } else {
-                        arg0->unknown_2488_ = 0x232b;
+                        menu->pendingMessageId_2488_ = 0x232b;
                     }
                 } else {
-                    arg0->unknown_1c28_ = 0x2333;
-                    arg0->unknown_2488_ = 0x2334;
+                    menu->messageId_1c28_ = 0x2333;
+                    menu->pendingMessageId_2488_ = 0x2334;
                 }
             }
         }
         PlaySoundEffect_0205eaa0((struct Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 0x64, 0);
-        arg0->unknown_1bb8_ = ST(0x26);
-        arg0->unknown_1bbc_ = ST(0x11);
-        arg0->unknown_1bc0_ = 0;
+        menu->activeWindowId_1bb8_ = ST(0x26);
+        menu->nextWindowId_1bbc_ = ST(0x11);
+        menu->step_1bc0_ = 0;
     }
-    if (var9 != 0) {
-        SpendMP_02048350((struct Struct_ov002_02157d40_8*)var7, var6->unknown_8_0_);
-        if (IsLocalWirelessOn_0202b7d8(var8) != 0) {
-            QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->unknown_1c20_, 0, 0, 1);
+    if (isCastDone != 0) {
+        SpendMP_02048350((struct Struct_ov002_02157d40_8*)member, actionData->mpCost_8_0_);
+        if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
+            QueuePartyMemberStatusPacket_ov017_021c9e00(menu->holderIndex_1c20_, 0, 0, 1);
         }
     }
 }

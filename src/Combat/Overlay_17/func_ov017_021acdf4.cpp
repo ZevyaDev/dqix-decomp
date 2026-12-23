@@ -143,7 +143,7 @@ extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" void func_ov017_02197528(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
-extern "C" void func_ov017_021c37a4(void);
+extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" void func_ov017_021b11b0(Struct_ov003_021638e4_2* arg0);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -436,7 +436,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         FreeTeleportTaskAllocator_ov017_021adb1c(task);
         LoadFileTables_020a0c0c();
         if (task->isReturningHome_280_) {
-            func_ov017_021c37a4();
+            EndLocalWirelessSession_ov017_021c37a4();
         }
         *(short*)((char*)gameResources + Enum_ov017_021acdf4_17582) = 0;
         *(short*)((char*)gameResources + Enum_ov017_021acdf4_17584) = 0;
