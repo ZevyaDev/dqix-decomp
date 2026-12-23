@@ -31,7 +31,7 @@ struct TimedMessageQueue_020d7aa0_2;
 struct Struct_02013fb4;
 struct Struct_ov017_021ac3b0_6 { unsigned short shelfIndex_0_; char unknown_2_[0x1e]; short facingAngle_20_; };
 struct Struct_ov017_021ac3b0_7 { char unknown_0_[5]; signed char areaLetter_5_; };
-struct Struct_ov017_021ac3b0_8 { unsigned short currentZoneID_0_; char unknown_2_[6]; Struct_ov017_021ac3b0_7* unknown_8_; };
+struct Struct_ov017_021ac3b0_8 { unsigned short currentZoneID_0_; char unknown_2_[6]; Struct_ov017_021ac3b0_7* pMapRecord_8_; };
 struct Struct_ov017_021ac3b0_9 {
     const char* pText_0_; const char* pRecipeText_4_; const char* pKnownText_8_;
     void* pRecipeIds_c_; unsigned short zoneId_10_; short shelfIndex_12_; unsigned char isRecipeBook_14_, flagIndex_15_, recipeCount_16_, isFound_17_;
@@ -42,7 +42,7 @@ struct Struct_ov017_021ac3b0 {
 struct Struct_ov017_021ac3b0_2 {
     unsigned char unknown_0_, isFinished_1_; char unknown_2_[6]; Struct_ov017_021ac3b0_6* pShelf_8_;
     Struct_ov017_021ac3b0_9* pEntry_c_; SafeAllocator allocator_10_; int loadTaskId_24_;
-    unsigned char step_28_, unknown_29_;
+    unsigned char step_28_, hasHandledHostDisconnect_29_;
 };
 struct Struct_ov017_021ac3b0_3 {
 #if defined(jpn)
@@ -110,8 +110,8 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
     BackgroundLoader* loader = BackgroundLoader::GetInstance();
     FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
     DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
-    if (!task->unknown_29_ && IsLocalWirelessHostDisconnected_ov017_021959b4()) {
-        task->unknown_29_ = 1; ResetMessageWindow_02043204((char*)messageWindow);
+    if (!task->hasHandledHostDisconnect_29_ && IsLocalWirelessHostDisconnected_ov017_021959b4()) {
+        task->hasHandledHostDisconnect_29_ = 1; ResetMessageWindow_02043204((char*)messageWindow);
         EndBookshelfTask_ov017_021ac32c(task); task->isFinished_1_ = 1; return;
     }
     if (task->step_28_ == 0) {
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
         ReleaseFileTablesForSpace_020a0cc4(0x2800);
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         SetFacing_02033834((Struct_02033834_2*)currentLeader, fix32ReduceAngle0To2Pi(task->pShelf_8_->facingAngle_20_));
-        Struct_ov017_021ac3b0_7* mapRecord = zone->unknown_8_;
+        Struct_ov017_021ac3b0_7* mapRecord = zone->pMapRecord_8_;
         char gp2[0x50];
 #if defined(jpn)
         sprintf(gp2, data_ov017_021d7e96, mapRecord->areaLetter_5_);

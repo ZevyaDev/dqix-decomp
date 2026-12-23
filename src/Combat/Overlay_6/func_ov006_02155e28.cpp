@@ -83,7 +83,7 @@ extern "C" void LoadLayout_ov023_021e20f0(void* layout, void* allocator, void* f
 
 struct Struct_ov003_0217d53c_4 {
     unsigned char unknown_0_[0xb3c];
-    int unknown_b3c_;
+    int questersRestLevel_b3c_;
 };
 extern "C" void* GetZone3D_02012fe4(void);
 static inline struct Struct_ov003_0217d53c_4* inline_ov003_0216e714_2(void* arg0) {
@@ -134,9 +134,9 @@ extern const char data_ov006_0216019a[];
 
 struct Struct_ov006_02155e28_3 {
     unsigned char unknown_0_[0x40];
-    int metatiles_40_;
+    int pMetatiles_40_;
     unsigned char unknown_44_[8];
-    short numMetatiles_4c_;
+    short metatileCount_4c_;
     unsigned char unknown_4e_[2];
     unsigned char isSubScreen_50_;
     unsigned char unknown_51_[3];
@@ -184,8 +184,8 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
     if (step == 0) {
         ((OBJSpriteSet*)((char*)&krakPotMainScreen->spriteSet_1e4_))->Reset();
         krakPotMainScreen->spriteSet_1e4_.isSubScreen_50_ = 0;
-        krakPotMainScreen->spriteSet_1e4_.metatiles_40_ = krakPotMainScreen->pMetatiles_1e0_;
-        krakPotMainScreen->spriteSet_1e4_.numMetatiles_4c_ = 0x11;
+        krakPotMainScreen->spriteSet_1e4_.pMetatiles_40_ = krakPotMainScreen->pMetatiles_1e0_;
+        krakPotMainScreen->spriteSet_1e4_.metatileCount_4c_ = 0x11;
         krakPotMainScreen->loadTaskId_ad4_ = backgroundLoader->QueueLoadFile(data_ov006_021600af, NULL);
         krakPotMainScreen->step_add_++;
     } else if (step == 1) {
@@ -323,7 +323,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
             krakPotMainScreen->step_add_ = 0x12;
         }
     } else if (step == 8) {
-        int variantIndex = (signed char)inline_ov003_0216e714_2(GetZone3D_02012fe4())->unknown_b3c_;
+        int variantIndex = (signed char)inline_ov003_0216e714_2(GetZone3D_02012fe4())->questersRestLevel_b3c_;
         char filename[0x20];
         __clear(filename, 0x20);
         if (variantIndex < 1) {

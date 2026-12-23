@@ -44,10 +44,10 @@ struct Struct_020213fc;
 
 struct Struct_ov001_021552a8_3 {
     char unknown_0_[0x3c];
-    void* pAnimationList_3c_;
-    Sprite_02043368_2* pSprites_40_;
+    void* pSpriteList_3c_;
+    Sprite_02043368_2* pMetatiles_40_;
     char unknown_44_[8];
-    unsigned short spriteCount_4c_;
+    unsigned short metatileCount_4c_;
     char unknown_4e_[2];
     unsigned char isSubScreen_50_;
 };
@@ -87,8 +87,8 @@ struct Struct_ov001_021552a8 {
     SafeAllocator questDisplayAllocator_124_;
     char unknown_138_[0x30];
     Struct_ov001_021552a8_3* pSpriteSet_168_;
-    void* pAnimationList_16c_;
-    Sprite_02043368_2* pSprites_170_;
+    void* pSpriteList_16c_;
+    Sprite_02043368_2* pMetatiles_170_;
 };
 
 struct Struct_ov001_021552a8_2 {
@@ -97,7 +97,7 @@ struct Struct_ov001_021552a8_2 {
 };
 
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void EndEventTask_ov017_021bb27c(void* eventTask);
 extern "C" void ResetQuestDisplay_0208b9a0(void* display, unsigned char arg1);
@@ -133,8 +133,8 @@ extern const char data_ov001_021661dc[];
 #endif
 
 static inline void inline_ov001_021552a8(Struct_ov001_021552a8_3* arg0, Sprite_02043368_2* arg1, unsigned short arg2) {
-    arg0->pSprites_40_ = arg1;
-    arg0->spriteCount_4c_ = arg2;
+    arg0->pMetatiles_40_ = arg1;
+    arg0->metatileCount_4c_ = arg2;
 }
 
 // USA: UpdateEventSetupState_ov001_021552a8
@@ -210,17 +210,17 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
     }
     if (eventTask->eventEntry_c_.flags_44_ & 0x200) {
         eventTask->eventAllocator_7c_.GetMaxPossibleAllocation();
-        eventTask->pSprites_170_ = (Sprite_02043368_2*)eventTask->eventAllocator_7c_.Allocate(0x230);
+        eventTask->pMetatiles_170_ = (Sprite_02043368_2*)eventTask->eventAllocator_7c_.Allocate(0x230);
         eventTask->pSpriteSet_168_ = (Struct_ov001_021552a8_3*)eventTask->eventAllocator_7c_.Allocate(0x54);
-        eventTask->pAnimationList_16c_ = eventTask->eventAllocator_7c_.Allocate(8);
+        eventTask->pSpriteList_16c_ = eventTask->eventAllocator_7c_.Allocate(8);
         for (int i = 0; i < 0xe; i++) {
-            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)((char*)eventTask->pSprites_170_ + i * 0x28)))->Reset();
+            ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)((char*)eventTask->pMetatiles_170_ + i * 0x28)))->Reset();
         }
-        ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)eventTask->pAnimationList_16c_))->Reset();
+        ((OBJSpriteSet::List*)((SpriteAnimationList_02043368*)eventTask->pSpriteList_16c_))->Reset();
         ((OBJSpriteSet*)((char*)eventTask->pSpriteSet_168_))->Reset();
         eventTask->pSpriteSet_168_->isSubScreen_50_ = 0;
-        inline_ov001_021552a8(eventTask->pSpriteSet_168_, eventTask->pSprites_170_, 0xe);
-        eventTask->pSpriteSet_168_->pAnimationList_3c_ = eventTask->pAnimationList_16c_;
+        inline_ov001_021552a8(eventTask->pSpriteSet_168_, eventTask->pMetatiles_170_, 0xe);
+        eventTask->pSpriteSet_168_->pSpriteList_3c_ = eventTask->pSpriteList_16c_;
 
         void* innerName;
         void* fileData;
@@ -289,7 +289,7 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
     BMDJStruct_02013454* bmdj;
     Struct_ov001_021552a8_2* flagManager = func_0205ec34();
     bmdj = GetBMDJStructByIndex_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
-    entryCount = bmdj->recordTable_4_.entryCount_10_;
+    entryCount = bmdj->unknown_4_.entryCount_10_;
     if (bmdj != NULL) {
         memset(flagManager->entryVisibilityBits_45b_, 0, sizeof(flagManager->entryVisibilityBits_45b_));
         for (i = 0; i < entryCount; i++) {

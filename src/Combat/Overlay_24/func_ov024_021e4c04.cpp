@@ -135,7 +135,7 @@ static inline Struct_ov024_021e4c04_7* inline_ov000_0215a908_5(GameObject* arg0)
 static inline unsigned short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov000_0215a908_5(arg0)->unknown_0_; }
 
 // USA: ApplyWeaponAddedEffects_ov024_021e4c04
-extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04_5* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4c04_6* action, int arg4) {
+extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04_5* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e4c04_6* action, int amount) {
     GameState* gameState = GameState::GetInstance();
     GameObject* combatant = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!combatant) return;

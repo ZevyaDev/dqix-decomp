@@ -41,13 +41,13 @@ struct Struct_ov017_021c37a4_8 {
 #else
     char unknown1_138_[0x18c - 0x138];
 #endif
-    unsigned int unknown_18c_;
+    unsigned int flags_18c_;
 };
 
 struct Struct_ov017_021c37a4_9 {
     unsigned char unknown_0_[6];
     signed char senderId_6_;
-    unsigned char unknown_7_;
+    unsigned char isReceivingRecord_7_;
     unsigned char byteOffset_8_;
     signed char recordIndex_9_;
 };
@@ -103,7 +103,7 @@ struct Struct_ov017_021c37a4_4 {
 #else
     char unknown_23a6_[0x2820 - 0x23a6];
 #endif
-    unsigned char unknown_2820_;
+    unsigned char isVisitedMarkingSuppressed_2820_;
     Struct_ov017_021c37a4_3* inline_ov017_021c37a4() { return &unknown_2340_; }};
 
 struct Struct_02109bf4_11 {
@@ -117,7 +117,7 @@ struct Struct_ov017_021c37a4_5 {
 #else
     char unknown1_0_[0x1962];
 #endif
-    unsigned char unknown_1962_;
+    unsigned char isDisplayWindowEnabled_1962_;
 };
 
 struct Struct_02039d84;
@@ -207,7 +207,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     GameResources* gameResources = GetGameResources();
     void* packetQueue = func_0202ae24();
     void* lockTable = GetWirelessLockTable_020e2ff8();
-    void* var6 = func_020e3580();
+    void* joinLock = func_020e3580();
     void* eventSyncTable = GetEventSyncTable_020e3808();
     void* globalFlags = func_020d6c00();
     int isGuest = IsLocalWirelessGuest_0202c540(wireless);
@@ -374,7 +374,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     if (gameObject && (gameObject->pStatus_130_->statusFlags_0_ & 1)) {
         RevivePartyMember_02048150(gameObject, 0, 1);
         gameObject->pStatus_130_->currHP_4_ = 1;
-        gameObject->unknown_18c_ &= ~1;
+        gameObject->flags_18c_ &= ~1;
     }
 
     Struct_ov017_021c37a4* partyForMemberLoop = (Struct_ov017_021c37a4*)GetParty_02010828(gameState);
@@ -389,7 +389,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     for (int i = 0; i < 3; i++, entry++) {
         VectorizedMemset(entry, 0, 6);
         entry->senderId_6_ = -1;
-        entry->unknown_7_ = 0;
+        entry->isReceivingRecord_7_ = 0;
         entry->byteOffset_8_ = 0;
         entry->recordIndex_9_ = -1;
     }
@@ -402,9 +402,9 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     func_ov017_02195748((unsigned char*)gameResources);
     ResetFollowCameraAngle_020a2718((char*)camera);
     func_020e3004((Struct_020e3004*)lockTable);
-    func_020e358c((Struct_020e358c*)var6);
+    func_020e358c((Struct_020e358c*)joinLock);
     func_020e3814((EventSyncEntry_020e3814*)eventSyncTable);
-    zone->unknown_2820_ = 1;
+    zone->isVisitedMarkingSuppressed_2820_ = 1;
 
     if (GetMusicVolume_0209c3ac((char*)&gMusicManager_02109bf4) != 0x7f) {
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
@@ -416,5 +416,5 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
         ResetMusic_0209c20c((Struct_02109bf4_3*)&gMusicManager_02109bf4);
     }
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x800);
-    GetMessageWindow_020421a0()->unknown_1962_ = 0;
+    GetMessageWindow_020421a0()->isDisplayWindowEnabled_1962_ = 0;
 }

@@ -14,7 +14,7 @@ struct Struct_ov024_021e6a90_9 {
     unsigned char frostResistance_3f_;
     unsigned char wooshResistance_40_;
     unsigned char bangResistance_41_;
-    unsigned char unknown_42_;
+    unsigned char earthResistance_42_;
     unsigned char zamResistance_43_;
     unsigned char lifeResistance_44_;
     char unknown_45_[0x58 - 0x45];
@@ -25,8 +25,8 @@ struct Struct_ov024_021e6a90_9 {
 };
 
 struct Struct_ov024_021e6a90_8 {
-    unsigned int unknown_0_0_ : 1;
-    unsigned int unknown_0_1_ : 1;
+    unsigned int isGroupAttack_0_0_ : 1;
+    unsigned int isAllEnemiesAttack_0_1_ : 1;
     unsigned int unknown_0_2_ : 30;
 };
 
@@ -73,7 +73,7 @@ struct Struct_ov024_021e6a90 {
 struct Struct_ov024_021e6a90_2 {
     char unknown_0_[0xb];
     unsigned char unknown_b_0_ : 3;
-    unsigned char unknown_b_3_ : 1;
+    unsigned char isChainEnded_b_3_ : 1;
     unsigned char unknown_b_4_ : 1;
     unsigned char chainLevel_b_5_ : 3;
 };
@@ -81,10 +81,10 @@ struct Struct_ov024_021e6a90_2 {
 struct Struct_ov024_021e6a90_3 {
     char unknown_0_[0x1c];
     unsigned char unknown_1c_0_ : 1;
-    unsigned char unknown_1c_1_ : 1;
-    unsigned char unknown_1c_2_ : 1;
+    unsigned char isDodged_1c_1_ : 1;
+    unsigned char isShieldBlocked_1c_2_ : 1;
     unsigned char unknown_1c_3_ : 3;
-    unsigned char unknown_1c_6_ : 1;
+    unsigned char isKnightWatchProtected_1c_6_ : 1;
     unsigned char isCriticalHit_1c_7_ : 1;
 };
 
@@ -94,7 +94,7 @@ struct Struct_ov024_021e6a90_4 {
     char unknown_8e3c_[0x8e83 - 0x8e3c];
     signed char chainCount_8e83_;
     char unknown_8e84_[0x8e94 - 0x8e84];
-    unsigned char unknown_8e94_;
+    unsigned char isLethalHit_8e94_;
 };
 
 struct Struct_ov024_021e6a90_5 {
@@ -106,7 +106,7 @@ struct Struct_ov024_021e6a90_5 {
     char unknown_14_[0x47 - 0x14];
     unsigned char spentTension_47_;
     char unknown_48_[0x76 - 0x48];
-    unsigned char unknown_76_;
+    unsigned char isOriginalActor_76_;
 };
 
 struct Struct_ov024_021e6a90_6 {
@@ -202,7 +202,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
 
     if (action->id_4_0_ != 0x150 && func_ov024_021e7ba8((GameObject*)target) &&
         action->targetSide_9_0_ == 1) {
-        actionRunner->pTarget_c_->unknown_1c_6_ = 1;
+        actionRunner->pTarget_c_->isKnightWatchProtected_1c_6_ = 1;
         if ((action->flags_10_ & 0x2000) &&
             (HasTension_ov024_021da998((Struct_ov024_021da670_6*)attacker) ||
              HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)attacker))) {
@@ -214,7 +214,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         return 0;
     }
 
-    if (actionRunner->unknown_76_ && (action->flags_10_ & 0x2000) &&
+    if (actionRunner->isOriginalActor_76_ && (action->flags_10_ & 0x2000) &&
         (HasTension_ov024_021da998((Struct_ov024_021da670_6*)attacker) ||
          HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)attacker))) {
         if (baseDamage != 0 || (action->id_4_0_ != 0x70 && action->id_4_0_ != 0x48)) {
@@ -266,7 +266,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
                 struct Struct_ov024_021e6a90_11* attacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
                 if (attacker) {
                     struct Struct_ov024_021e6a90_8* weaponEffects = (struct Struct_ov024_021e6a90_8*)(attacker->pPartyMemberData_150_ + 0x2f4);
-                    if (weaponEffects && (weaponEffects->unknown_0_1_ || weaponEffects->unknown_0_0_)) {
+                    if (weaponEffects && (weaponEffects->isAllEnemiesAttack_0_1_ || weaponEffects->isGroupAttack_0_0_)) {
                         isAttackStatUsed = 0;
                         criticalBase = baseDamage;
                         criticalFloor = 0.0f;
@@ -329,7 +329,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
             float secondAttributeDamage = 1.1f * damage;
             secondAttributeDamage = secondAttributeDamage * (stats->zamResistance_43_ / 100.0f);
             float firstAttributeDamage = 1.1f * damage;
-            firstAttributeDamage = firstAttributeDamage * (stats->unknown_42_ / 100.0f);
+            firstAttributeDamage = firstAttributeDamage * (stats->earthResistance_42_ / 100.0f);
             fourceDamage = firstAttributeDamage;
             if (firstAttributeDamage < secondAttributeDamage) {
                 fourceDamage = secondAttributeDamage;
@@ -414,7 +414,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         if ((action->flags_10_ & 4) && (target->pCurrentStats_138_->statusFlags_14_ & 0x20000)) {
             damage = damage * func_020748a8((signed char)target->pCurrentStats_138_->breathResistanceBuff_5a_5_);
         }
-        if ((action->flags_10_ & 0x10) && target && actionRunner->pBattle_10_->unknown_8e94_ == 0) {
+        if ((action->flags_10_ & 0x10) && target && actionRunner->pBattle_10_->isLethalHit_8e94_ == 0) {
             if (target->pCurrentStats_138_->stance_21_ <= 3) {
                 damage = damage * GetStanceDamageMultiplier_02074938((signed char)target->pCurrentStats_138_->stance_21_);
             }
@@ -438,23 +438,23 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         if (attacker) {
             if (action->flags_10_ & 0x80000) {
                 if (func_02085154(attacker->pPartyMemberData_150_)) {
-                    actionRunner->pTarget_c_->unknown_1c_2_ = 0;
+                    actionRunner->pTarget_c_->isShieldBlocked_1c_2_ = 0;
                 }
             }
             if ((action->flags_10_ & 0x40000) && func_020851d8(attacker->pPartyMemberData_150_)) {
                 damage = 1.0f;
                 isFixedDamage = 1;
-                actionRunner->pTarget_c_->unknown_1c_2_ = 0;
-                actionRunner->pTarget_c_->unknown_1c_1_ = 0;
+                actionRunner->pTarget_c_->isShieldBlocked_1c_2_ = 0;
+                actionRunner->pTarget_c_->isDodged_1c_1_ = 0;
             }
         }
     }
 
     if (damage > 0) {
-        if (damage > 0 && actionRunner->pTarget_c_->unknown_1c_2_) {
+        if (damage > 0 && actionRunner->pTarget_c_->isShieldBlocked_1c_2_) {
             damage = 0;
         }
-        if (damage > 0 && actionRunner->pTarget_c_->unknown_1c_1_) {
+        if (damage > 0 && actionRunner->pTarget_c_->isDodged_1c_1_) {
             damage = 0;
         }
     }
@@ -469,10 +469,10 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
 
     if (damage <= 0) {
         int isMinimumDamageAllowed = 1;
-        if (actionRunner->pTarget_c_->unknown_1c_2_) {
+        if (actionRunner->pTarget_c_->isShieldBlocked_1c_2_) {
             isMinimumDamageAllowed = 0;
         }
-        if (actionRunner->pTarget_c_->unknown_1c_1_) {
+        if (actionRunner->pTarget_c_->isDodged_1c_1_) {
             isMinimumDamageAllowed = 0;
         }
         if (action->id_4_0_ == 0x70) {
@@ -508,7 +508,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
                 damage += 1.0f;
             }
         }
-        if (actionRunner->unknown_76_ && (action->flags_10_ & 0x2000) &&
+        if (actionRunner->isOriginalActor_76_ && (action->flags_10_ & 0x2000) &&
             (HasTension_ov024_021da998((Struct_ov024_021da670_6*)attacker) ||
              HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)attacker))) {
             float tensionMultiplier;
@@ -532,7 +532,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
             chainLevel = 3;
         }
         damage = damage * chainMultipliers.multipliers_0_[chainLevel];
-        actionRunner->pCurrentAction_4_->unknown_b_3_ = 0;
+        actionRunner->pCurrentAction_4_->isChainEnded_b_3_ = 0;
         if (chainLevel != 0) {
             actionRunner->pCurrentAction_4_->chainLevel_b_5_ = chainLevel;
         }

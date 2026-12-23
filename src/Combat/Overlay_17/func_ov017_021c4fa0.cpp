@@ -26,7 +26,7 @@ struct ActiveZone_020fdd44 {
     unsigned short zoneId_0_;
     unsigned short unknown_2_0_ : 4;
     unsigned short unknown_2_4_ : 12;
-    unsigned short unknown_4_;
+    unsigned short openDoorMask_4_;
 };
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone_020fdd44* zones, int zoneId);
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov017_021c4fa0(int arg0, int arg1) {
         var11 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), arg1);
         if (var11 != NULL) {
             var5->unknown_c_ = var11->unknown_2_4_;
-            var5->unknown_e_ = var11->unknown_4_;
+            var5->unknown_e_ = var11->openDoorMask_4_;
         } else {
 #if defined(jpn)
             var12 = (Struct_ov017_021c4fa0_3*)((char*)var4 + 0x4204);

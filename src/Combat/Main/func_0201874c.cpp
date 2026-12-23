@@ -6,7 +6,7 @@
 struct ActiveZone_020fdd44 {
     unsigned short zoneId_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short openDoorMask_4_;
 };
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
@@ -47,7 +47,7 @@ extern "C" ARM void func_0201874c(Zone3D* arg0, Struct_020134e0::Struct_02018300
         int var5 = func_02018bc4(arg0, arg1);
         ActiveZone_020fdd44* var6 = GetActiveZones_02027ca4();
         ActiveZone_020fdd44* var7 = FindActiveZone_02028bd0(var6, arg0->currentZoneID_);
-        if (var7) var7->unknown_4_ &= ~(1 << var5);
+        if (var7) var7->openDoorMask_4_ &= ~(1 << var5);
     }
 }
 

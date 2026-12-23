@@ -60,7 +60,7 @@ struct BattleAction_ov000_0215440c { short unknown_0_; char unknown_2_[7]; unsig
 struct ActionTarget_ov000_021600f8 {
     char unknown_0_[0xe];
     short unknown_e_[3];
-    unsigned char unknown_14_[3];
+    unsigned char redirectKinds_14_[3];
     unsigned char indexCount_17_;
     unsigned char unknown_18_[3];
 };
@@ -241,7 +241,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                     unsigned char var29 = 0;
                     unsigned char var30 = 0;
                     for (int var31 = 0; var31 < var28->indexCount_17_; var31++) {
-                        var10 = var28->unknown_14_;
+                        var10 = var28->redirectKinds_14_;
                         if (var10[var31] == 7 || var10[var31] == 8 || var10[var31] == 6) {
                             if (var26 != 0 && (var26->unknown_14_ >> 28 == 3 || var26->unknown_14_ >> 28 == 4)) {
                                 var30 = 1;
@@ -275,7 +275,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 }
                 if (var19 != 0 && var33 == 0) {
                     for (int var35 = 1; var35 < var19->indexCount_17_; var35++) {
-                        unsigned char* var36 = var19->unknown_14_;
+                        unsigned char* var36 = var19->redirectKinds_14_;
                         if ((var36[var35] == 7 || var36[var35] == 8 || var36[var35] == 6) && func_ov025_021dcc64(var12) == 0) {
                             func_ov025_021dcc58(var12, 1);
                             struct Struct_ov025_021ebb90_6 var37 = arg0->unknown_0_[var17];

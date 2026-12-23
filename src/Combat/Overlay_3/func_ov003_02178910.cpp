@@ -256,10 +256,10 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
     }
 
     if (step == 4) {
-        unsigned char touchDelay = *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0));
+        unsigned char touchRepeatTimer = *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0));
         int quantityDelta = 0;
-        if (touchDelay < 5) {
-            *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0)) = touchDelay + 1;
+        if (touchRepeatTimer < 5) {
+            *(unsigned char*)(shop + (0x1000 + 0x4a - Enum_ov003_02178910_0)) = touchRepeatTimer + 1;
         } else {
             quantityDelta = func_ov003_02178218(shop);
             if (quantityDelta != 0) {
@@ -272,11 +272,11 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         int keyEvent = UpdateKeyRepeat_02081f20(shop + (0x8c + 0x800 - Enum_ov003_02178910_0), elapsedFrames);
         if ((unsigned short)(keyEvent + 0xffff) <= 1) {
             void* repeatedKey = *(void**)(shop + (0x88c - Enum_ov003_02178910_0));
-            int keyMask = (repeatedKey != 0) ? *(unsigned short*)repeatedKey : 0;
-            if (keyMask == 0x40) quantityDelta = 1;
-            else if (keyMask == 0x80) quantityDelta = -1;
-            else if (keyMask == 0x20) quantityDelta = 0x83;
-            else if (keyMask == 0x10) quantityDelta = ~0x82;
+            int key = (repeatedKey != 0) ? *(unsigned short*)repeatedKey : 0;
+            if (key == 0x40) quantityDelta = 1;
+            else if (key == 0x80) quantityDelta = -1;
+            else if (key == 0x20) quantityDelta = 0x83;
+            else if (key == 0x10) quantityDelta = ~0x82;
         }
 
         if (quantityDelta != 0) {
@@ -577,12 +577,12 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             struct Struct_0203d028_2* gameState = (Struct_0203d028_2*)GameState::GetInstance();
             struct Struct_0203d028_3* partyMember = (Struct_0203d028_3*)((GameState*)gameState)->GetPartyMemberByIndex(*(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)));
             if (partyMember != 0) {
-                unsigned char* partyMemberData = func_02053c6c((unsigned char*)partyMember);
-                if (partyMemberData == 0) return;
+                unsigned char* memberData = func_02053c6c((unsigned char*)partyMember);
+                if (memberData == 0) return;
 
                 short i, heldCount;
                 for (heldCount = 0, i = 0; i < 8; i++) {
-                    if (*(short*)(partyMemberData + 0x400 + i * 2 + 0x54) <= 0) break;
+                    if (*(short*)(memberData + 0x400 + i * 2 + 0x54) <= 0) break;
                     heldCount++;
                 }
 
@@ -606,7 +606,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                         int isItemHeld = 0;
                         short i;
                         for (i = 0; i < 8; i++) {
-                            if (*(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)) == *(short*)(partyMemberData + 0x400 + i * 2 + 0x54)) {
+                            if (*(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)) == *(short*)(memberData + 0x400 + i * 2 + 0x54)) {
                                 isItemHeld = 1;
                                 break;
                             }

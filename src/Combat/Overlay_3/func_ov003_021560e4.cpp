@@ -95,7 +95,7 @@ struct Struct_02000c9c_82 {
 struct Struct_ov003_021560e4 {
     void* pAllocators_0_;
     char unknown_4_[0xc - 4];
-    int characterData_c_;
+    int pCharacterData_c_;
     BGLayer_02020cb8* pBGLayers_10_;
     TextWindow_0207f7f0_2* pWindows_14_;
     MenuLayout_0207f7f0* pMenuLayout_18_;
@@ -142,9 +142,9 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
             ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
         }
         BuildAbbeyVocationList_ov003_02156054(abbey);
-        FontLoader_0208cb08* loader = GetFontLoader_02094a00();
-        CancelFontLoad_02094ab0(loader);
-        RequestFontLoad_02094b34(loader, 0x66, 0x1f5, 0, 0);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        CancelFontLoad_02094ab0(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x66, 0x1f5, 0, 0);
         abbey->step_1f9_ = abbey->step_1f9_ + 1;
     } else if (step == 1) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) {
@@ -159,12 +159,12 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
         if (backgroundLoader->GetTaskStatus(abbey->taskID_1d0_)) {
             int noun[3];
             void* fileData;
-            unsigned int length;
-            backgroundLoader->GetLoadedFileByID(abbey->taskID_1d0_, &fileData, &length);
+            unsigned int fileSize;
+            backgroundLoader->GetLoadedFileByID(abbey->taskID_1d0_, &fileData, &fileSize);
             void* alloc = abbey->pAllocators_0_;
             _ZN13SafeAllocator5ResetEv(alloc);
             ((StringList*)(abbey->messages_e4_))->Reset();
-            ((StringList*)(abbey->messages_e4_))->LoadFromMemory((SafeAllocator*)(alloc), (const void*)(fileData), length);
+            ((StringList*)(abbey->messages_e4_))->LoadFromMemory((SafeAllocator*)(alloc), (const void*)(fileData), fileSize);
             backgroundLoader->RemoveTask(abbey->taskID_1d0_);
             abbey->taskID_1d0_ = -1;
             char* messageWindow = (char*)GetMessageWindow_020421a0();
@@ -274,7 +274,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
             char* allocators = (char*)abbey->pAllocators_0_;
             for (unsigned char i = 0; i < 3; i++) {
                 TextWindow_0207f7f0_2* window = abbey->pWindows_14_ + i;
-                SetTextWindowBuffers_0204c7a8(window, allocators + 0x14, abbey->characterData_c_, 0x4cc);
+                SetTextWindowBuffers_0204c7a8(window, allocators + 0x14, abbey->pCharacterData_c_, 0x4cc);
                 window->pBGLayer_4_ = abbey->pBGLayers_10_;
             }
             allocators = (char*)abbey->pAllocators_0_;
@@ -352,12 +352,12 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
     } else if (step == 8) {
         if (backgroundLoader->GetTaskStatus(abbey->taskID_1d0_)) {
             void* fileData;
-            unsigned int length;
-            backgroundLoader->GetLoadedFileByID(abbey->taskID_1d0_, &fileData, &length);
+            unsigned int fileSize;
+            backgroundLoader->GetLoadedFileByID(abbey->taskID_1d0_, &fileData, &fileSize);
             if (fileData) {
                 void* alloc = abbey->pAllocators_0_;
                 ((StringList*)(abbey->vocationTexts_fc_))->Reset();
-                ((StringList*)(abbey->vocationTexts_fc_))->LoadFromMemory((SafeAllocator*)(alloc), (const void*)(fileData), length);
+                ((StringList*)(abbey->vocationTexts_fc_))->LoadFromMemory((SafeAllocator*)(alloc), (const void*)(fileData), fileSize);
             }
             backgroundLoader->RemoveTask(abbey->taskID_1d0_);
             abbey->taskID_1d0_ = -1;

@@ -14,7 +14,7 @@ struct ActionTarget_ov000_021600f8 {
     ActionResult_ov000_0215feb4* unknown_0_[3];
     short unknown_c_;
     short unknown_e_[3];
-    unsigned char unknown_14_[3];
+    unsigned char redirectKinds_14_[3];
     unsigned char indexCount_17_;
     unsigned char unknown_18_[3];
     unsigned char unknown_1b_[5];
@@ -34,7 +34,7 @@ extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
 extern "C" void func_ov025_021ed324(void*, const char*);
 extern "C" void func_ov025_021ed634(Struct_ov025_021e9fc4*);
 
-static inline unsigned char* inline_ov025_021e9fc4(ActionTarget_ov000_021600f8* arg0) { return arg0->unknown_14_; }
+static inline unsigned char* inline_ov025_021e9fc4(ActionTarget_ov000_021600f8* arg0) { return arg0->redirectKinds_14_; }
 
 // USA: func_ov025_021e9fc4
 // KEEP-NAME: func_ov025_021e9fc4

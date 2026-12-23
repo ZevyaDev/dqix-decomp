@@ -32,7 +32,7 @@ struct Struct_ov003_0217d53c_4 {
 #else
     unsigned char unknown_0_[0xb3c];
 #endif
-    int unknown_b3c_;
+    int questersRestLevel_b3c_;
 };
 
 #if !defined(jpn)
@@ -83,9 +83,9 @@ extern "C" ARM void func_ov003_0217d53c(Struct_ov003_0217d53c_3* arg0) {
         var6->unknown_10b_ = 1;
         switch (
 #if defined(jpn)
-            var4->unknown_b3c_
+            var4->questersRestLevel_b3c_
 #else
-            inline_ov003_0216e714_2(var5)->unknown_b3c_
+            inline_ov003_0216e714_2(var5)->questersRestLevel_b3c_
 #endif
         ) {
             case 0:

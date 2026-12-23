@@ -102,7 +102,7 @@ extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int)
 
 struct Struct_ov006_02158478 {
     unsigned char unknown_0_[0xb8];
-    unsigned short unknown_b8_;
+    unsigned short characterAdvanceOverride_b8_;
     unsigned short lineAdvanceOverride_ba_;
 };
 
@@ -453,7 +453,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
             OpenMenuLayoutWindow_020813ec(krakPotMenu->pMenuLayout_14_, 1);
             Struct_ov006_02158478* textWindow = (Struct_ov006_02158478*)FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)krakPotMenu->pMenuLayout_14_, 1);
             if (textWindow != 0) {
-                textWindow->unknown_b8_ = 0xc;
+                textWindow->characterAdvanceOverride_b8_ = 0xc;
                 textWindow->lineAdvanceOverride_ba_ = 0x10;
             }
 #if defined(jpn)

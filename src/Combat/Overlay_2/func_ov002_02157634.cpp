@@ -78,17 +78,17 @@ struct Struct_ov002_02157634_2 {
 #else
     char unknown_1c2f_[0x45];
 #endif
-    int effectTimeRemaining_1c74_;
+    int waitTimeRemaining_1c74_;
     char unknown_1c78_[2];
-    unsigned char unknown_1c7a_;
-    unsigned char effectStep_1c7b_;
+    unsigned char isAwaitingReply_1c7a_;
+    unsigned char replyStep_1c7b_;
     char unknown_1c7c_[7];
     unsigned char unknown_1c83_;
     unsigned char unknown_1c84_;
     struct Struct_ov002_02157634_9 unknown_1c85_;
     char unknown_1c86_[0x40];
-    unsigned char unknown_1cc6_;
-    unsigned char unknown_1cc7_;
+    unsigned char isItemRequest_1cc6_;
+    unsigned char isFieldActionRequest_1cc7_;
     char request_1cc8_[0x3c];
 #if defined(jpn)
     char unknown_1bc8_[0x6dc];
@@ -101,8 +101,8 @@ struct Struct_ov002_02157634_2 {
     unsigned char hasPendingMessage_248a_;
 };
 struct Struct_ov002_02157634_3 {
-    unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
+    unsigned char result_0_[4];
+    unsigned char isReplyPending_4_;
     unsigned char unknown_5_;
 };
 struct Struct_ov002_02157634_4 {
@@ -110,8 +110,8 @@ struct Struct_ov002_02157634_4 {
     signed char casterIndex_2_;
     unsigned char targetCount_3_;
     signed char targetIndices_4_[4];
-    struct Struct_ov002_02157634_3 unknown_8_[4];
-    struct Struct_ov002_02157634_3 unknown_20_[4];
+    struct Struct_ov002_02157634_3 effectResults_8_[4];
+    struct Struct_ov002_02157634_3 addedEffectResults_20_[4];
     int unknown_38_;
 };
 
@@ -310,21 +310,21 @@ extern "C" ARM void func_ov002_02157634(struct Struct_ov002_02157634_2* arg0) {
                 var15 = ApplyFieldActionEffects_ov002_021536ec(&var2, &var0, 0);
             }
             int var23 = 0;
-            struct Struct_ov002_02157634_3* var24 = var0.unknown_8_;
-            struct Struct_ov002_02157634_3* var25 = var0.unknown_20_;
+            struct Struct_ov002_02157634_3* var24 = var0.effectResults_8_;
+            struct Struct_ov002_02157634_3* var25 = var0.addedEffectResults_20_;
             int var26;
             for (var26 = 0; var26 < var0.targetCount_3_; var26++) {
                 struct Struct_ov002_02157634_3* var27 = &var24[var26];
                 struct Struct_ov002_02157634_3* var28;
-                if (var27->unknown_4_ != 0 || (var28 = &var25[var26])->unknown_4_ != 0) {
+                if (var27->isReplyPending_4_ != 0 || (var28 = &var25[var26])->isReplyPending_4_ != 0) {
                     var23 = 1;
                     break;
                 }
             }
             if (var23) {
                 func_ov002_0216c42c(arg0, &var0, var21);
-                arg0->unknown_1cc6_ = 1;
-                arg0->unknown_1cc7_ = 0;
+                arg0->isItemRequest_1cc6_ = 1;
+                arg0->isFieldActionRequest_1cc7_ = 0;
                 func_ov002_02157ce0(arg0->request_1cc8_);
                 memcpy(arg0->request_1cc8_, &var0, 0x3c);
                 arg0->messageId_1c28_ = -1;
@@ -333,9 +333,9 @@ extern "C" ARM void func_ov002_02157634(struct Struct_ov002_02157634_2* arg0) {
                 arg0->nextWindowId_1bbc_ = Enum_ov002_02157634_38;
                 arg0->pendingMessageId_2488_ = -1;
                 arg0->hasPendingMessage_248a_ = 0;
-                arg0->unknown_1c7a_ = 1;
-                arg0->effectStep_1c7b_ = 0x14;
-                arg0->effectTimeRemaining_1c74_ = 0x1e;
+                arg0->isAwaitingReply_1c7a_ = 1;
+                arg0->replyStep_1c7b_ = 0x14;
+                arg0->waitTimeRemaining_1c74_ = 0x1e;
                 arg0->step_1bc0_ = 0;
                 return;
             }

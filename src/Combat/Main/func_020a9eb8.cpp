@@ -68,12 +68,12 @@ struct Struct_020a95a4 {
     int unknown_1b3c_;
     unsigned char unknown_1b40_[4];
     int unknown_1b44_;
-    int unknown_1b48_;
-    int unknown_1b4c_;
-    int unknown_1b50_;
-    int unknown_1b54_;
+    int suiteGuestBits_1b48_;
+    int suiteGuestEventBits_1b4c_;
+    int ownSuiteGuestBits_1b50_;
+    int ownSuiteGuestEventBits_1b54_;
     unsigned char unknown_1b58_[9];
-    unsigned char unknown_1b61_;
+    unsigned char hasNewSuiteGuest_1b61_;
 };
 
 struct Struct_020a95a4_2 {
@@ -103,10 +103,10 @@ struct Struct_020a95a4_2 {
     unsigned char unknown_27ac_;
     unsigned char unknown_27ad_[3];
     int unknown_27b0_;
-    unsigned short unknown_27b4_;
+    unsigned short starflightStop_27b4_;
     unsigned short unknown_27b6_;
     unsigned char unknown_27b8_[0x27d0 - 0x27b8];
-    unsigned char unknown_27d0_;
+    unsigned char starflightDepartureCount_27d0_;
     unsigned char unknown_27d1_;
     unsigned short unknown_27d2_;
     unsigned short unknown_27d4_;
@@ -129,7 +129,7 @@ struct Struct_02109bf4_7 {
     unsigned char unknown_0_[0xc8];
     unsigned char unknown_c8_0_ : 1;
     unsigned char unknown_c8_1_ : 1;
-    unsigned char unknown_c8_2_ : 1;
+    unsigned char isMusicStopBlocked_c8_2_ : 1;
 };
 
 struct Struct_020a9eb8 {
@@ -150,7 +150,7 @@ struct Struct_020a9eb8_2 {
     unsigned char unknown_5718_[0x5cc8 - 0x5718];
     unsigned char errorType_5cc8_;
     unsigned char unknown_5cc9_[7];
-    unsigned char grottoFloorObjectBits_5cd0_[10];
+    unsigned char openedChestBits_5cd0_[10];
     unsigned char spotSetIndex_5cda_;
     unsigned char unknown_5cdb_;
     unsigned char spots_5cdc_[0x190];
@@ -170,7 +170,7 @@ struct Struct_020a9eb8_2 {
     unsigned char exploredTileBitmaps_6fcc_[0x200];
     unsigned int unknown_71cc_;
     unsigned char unknown_71d0_[0x71fc - 0x71d0];
-    unsigned char unknown_71fc_[0x2c4];
+    unsigned char playTimeRecords_71fc_[0x2c4];
     unsigned char unknown_74c0_[0x74fe - 0x74c0];
     struct Struct_020a9eb8_3 { unsigned char unknown_0_[6]; } playerId_74fe_;
     unsigned char records_7504_[0xec];
@@ -188,7 +188,7 @@ struct ActiveZone_020fdd44 {
     unsigned short zoneId_0_;
     unsigned short unknown_2_0_ : 4;
     unsigned short unknown_2_4_ : 12;
-    unsigned short unknown_4_;
+    unsigned short openDoorMask_4_;
 };
 
 struct NPCManager_0203dce4_2;
@@ -222,7 +222,7 @@ struct Struct_020a95a4_6 {
     unsigned char unknown_2c4b_;
     unsigned short returnZoneId_2c4c_;
     unsigned short unknown_2c4e_;
-    unsigned short unknown_2c50_[4];
+    unsigned short zoneIdAndPosition_2c50_[4];
     unsigned char musicVolumeLevel_2c58_;
     unsigned char soundEffectVolumeLevel_2c59_;
     unsigned char companionId_2c5a_;
@@ -232,14 +232,14 @@ struct Struct_020a95a4_6 {
     Vector3i shipPosition_2c60_;
     int shipRotation_2c6c_;
     int stepsUntilEncounter_2c70_;
-    unsigned char unknown_2c74_;
-    unsigned char unknown_2c75_;
+    unsigned char isShipAtSea_2c74_;
+    unsigned char starflightStop_2c75_;
     unsigned char unknown_2c76_;
-    unsigned char unknown_2c77_;
+    unsigned char starflightDepartureCount_2c77_;
     Struct_020a9eb8_2::Struct_020a9eb8_3 playerId_2c78_;
     unsigned char unknown_2c7e_[2];
-    int unknown_2c80_;
-    int unknown_2c84_;
+    int suiteGuestBits_2c80_;
+    int suiteGuestEventBits_2c84_;
     unsigned char acceptedQuestBits_2c88_[0x1a];
     unsigned char isGuestSave_2ca2_;
     unsigned char unknown_2ca3_[5];
@@ -276,7 +276,7 @@ struct Struct_020a9eb8_8 {
     int guestTotal_d9c_;
     int unknown_da0_;
     unsigned short questersRestLevel_da4_;
-    unsigned char unknown_da6_;
+    unsigned char hasNewSuiteGuest_da6_;
     unsigned char unknown_da7_;
 };
 
@@ -290,21 +290,21 @@ struct Struct_020a9eb8_10 {
     unsigned short zoneId_0_;
     unsigned short rotationY_2_;
     Vector3i position_4_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
-    unsigned char unknown_14_;
-    unsigned char unknown_15_;
-    Struct_0203e524 unknown_16_;
+    unsigned short brokenPotOrBarrelMask_10_;
+    unsigned short openDoorMask_12_;
+    unsigned char isMusicStopBlocked_14_;
+    unsigned char nearestNPCId_15_;
+    Struct_0203e524 nearestNPCPosition_16_;
 };
 
 struct Struct_020a9eb8_11 {
     unsigned char exploredTileBitmaps_0_[0x200];
     unsigned int unknown_200_;
-    unsigned char grottoFloorObjectBits_204_[10];
+    unsigned char openedChestBits_204_[10];
 };
 
 struct Struct_020a9eb8_12 {
-    unsigned short unknown_0_;
+    unsigned short hasRecords_0_;
     unsigned short recordCount_2_;
     Struct_02087574_2 records_4_[3];
 };
@@ -326,7 +326,7 @@ struct Struct_020a9eb8_13 {
     unsigned char unknown_68de_[2];
     unsigned char profile_68e0_[0x7c];
     Struct_020a9eb8_10 zoneEntry_695c_;
-    unsigned char unknown_6978_[0x2c4];
+    unsigned char playTimeRecords_6978_[0x2c4];
     unsigned char dqvcBlock_6c3c_[0x110];
     Struct_020a9eb8_11 unknown_6d4c_;
     unsigned char unknown_6f5c_[4];
@@ -357,8 +357,8 @@ extern "C" Struct_020a95a4_3* GetQuestManager_02094d6c(void);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
-extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
-extern "C" Struct_020a95a4_5* func_02053c6c(unsigned char* arg0);
+extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" Struct_020a95a4_5* func_02053c6c(unsigned char* gameObject);
 extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
@@ -373,7 +373,7 @@ extern "C" int GetStoryProgress_0201081c(char* gameState);
 extern "C" void AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded);
 extern "C" int func_0201b588(int arg0);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 extern "C" void func_020a99d0(Struct_020a99d0_3* arg0, Struct_020a99d0_3* arg1);
 extern "C" int func_020ac7b4(int arg0);
@@ -547,11 +547,11 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
                 source->returnZoneId_2c4c_ = gameStateView->savedReturnZoneId_7e74_;
             }
             source->unknown_2c4e_ = 0;
-            unsigned short* var35 = func_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
-            source->unknown_2c50_[0] = var35[0];
-            source->unknown_2c50_[1] = var35[1];
-            source->unknown_2c50_[2] = var35[2];
-            source->unknown_2c50_[3] = var35[3];
+            unsigned short* zoneIdAndPosition = func_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
+            source->zoneIdAndPosition_2c50_[0] = zoneIdAndPosition[0];
+            source->zoneIdAndPosition_2c50_[1] = zoneIdAndPosition[1];
+            source->zoneIdAndPosition_2c50_[2] = zoneIdAndPosition[2];
+            source->zoneIdAndPosition_2c50_[3] = zoneIdAndPosition[3];
             source->musicVolumeLevel_2c58_ = GetMusicVolumeLevel_0209ca98((char*)&gMusicManager_02109bf4);
             source->soundEffectVolumeLevel_2c59_ = GetSoundEffectVolumeLevel_0205ea18(gSoundEffectManager_02108760);
             source->companionId_2c5a_ = partyToSave->companionId_f7d_;
@@ -566,43 +566,43 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
 #if !defined(jpn)
                 Struct_020a95a4* questersRest = &zone->questersRest_840_;
 #endif
-                source->unknown_2c80_ = questersRest->unknown_1b50_;
-                source->unknown_2c84_ = questersRest->unknown_1b54_;
+                source->suiteGuestBits_2c80_ = questersRest->ownSuiteGuestBits_1b50_;
+                source->suiteGuestEventBits_2c84_ = questersRest->ownSuiteGuestEventBits_1b54_;
                 source->shipZoneId_2c5c_ = zone->unknown_27aa_;
                 source->shipFeatureId_2c5e_ = zone->unknown_27a8_;
                 source->shipPosition_2c60_ = zone->unknown_2798_;
                 source->shipRotation_2c6c_ = zone->unknown_27a4_;
-                source->unknown_2c74_ = zone->unknown_27ac_;
+                source->isShipAtSea_2c74_ = zone->unknown_27ac_;
                 source->stepsUntilEncounter_2c70_ = zone->unknown_27b0_;
-                source->unknown_2c75_ = zone->unknown_27d2_;
+                source->starflightStop_2c75_ = zone->unknown_27d2_;
                 source->unknown_2c76_ = zone->unknown_27d4_;
-                source->unknown_2c77_ = zone->unknown_27d1_;
+                source->starflightDepartureCount_2c77_ = zone->unknown_27d1_;
             } else {
 #if !defined(jpn)
                 Struct_020a95a4* questersRest = &zone->questersRest_840_;
 #endif
-                source->unknown_2c80_ = questersRest->unknown_1b48_;
-                source->unknown_2c84_ = questersRest->unknown_1b4c_;
-                questersRest->unknown_1b50_ = source->unknown_2c80_;
-                questersRest->unknown_1b54_ = source->unknown_2c84_;
+                source->suiteGuestBits_2c80_ = questersRest->suiteGuestBits_1b48_;
+                source->suiteGuestEventBits_2c84_ = questersRest->suiteGuestEventBits_1b4c_;
+                questersRest->ownSuiteGuestBits_1b50_ = source->suiteGuestBits_2c80_;
+                questersRest->ownSuiteGuestEventBits_1b54_ = source->suiteGuestEventBits_2c84_;
                 source->shipZoneId_2c5c_ = zone->shipZoneId_2786_;
                 source->shipFeatureId_2c5e_ = zone->shipFeatureId_2784_;
                 source->shipPosition_2c60_ = zone->shipPosition_2774_;
                 source->shipRotation_2c6c_ = zone->shipRotation_2780_;
-                source->unknown_2c74_ = zone->unknown_2788_;
+                source->isShipAtSea_2c74_ = zone->unknown_2788_;
                 source->stepsUntilEncounter_2c70_ = zone->stepsUntilEncounter_2794_;
                 zone->unknown_27aa_ = source->shipZoneId_2c5c_;
                 zone->unknown_27a8_ = source->shipFeatureId_2c5e_;
                 zone->unknown_2798_ = source->shipPosition_2c60_;
                 zone->unknown_27a4_ = source->shipRotation_2c6c_;
-                zone->unknown_27ac_ = source->unknown_2c74_;
+                zone->unknown_27ac_ = source->isShipAtSea_2c74_;
                 zone->unknown_27b0_ = source->stepsUntilEncounter_2c70_;
-                source->unknown_2c75_ = zone->unknown_27b4_;
+                source->starflightStop_2c75_ = zone->starflightStop_27b4_;
                 source->unknown_2c76_ = zone->unknown_27b6_;
-                source->unknown_2c77_ = zone->unknown_27d0_;
-                zone->unknown_27d2_ = source->unknown_2c75_;
+                source->starflightDepartureCount_2c77_ = zone->starflightDepartureCount_27d0_;
+                zone->unknown_27d2_ = source->starflightStop_2c75_;
                 zone->unknown_27d4_ = source->unknown_2c76_;
-                zone->unknown_27d1_ = source->unknown_2c77_;
+                zone->unknown_27d1_ = source->starflightDepartureCount_2c77_;
             }
             memcpy(source->acceptedQuestBits_2c88_, questManagerForQuestBits->acceptedQuestBits_4a8_, sizeof(questManagerForQuestBits->acceptedQuestBits_4a8_));
 #if !defined(jpn)
@@ -653,7 +653,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             questersRestTail->guestTotal_d9c_ = questersRest->unknown_1b34_;
             questersRestTail->unknown_da0_ = questersRest->unknown_1b44_;
             questersRestTail->questersRestLevel_da4_ = questersRest->unknown_1b3c_;
-            questersRestTail->unknown_da6_ = questersRest->unknown_1b61_;
+            questersRestTail->hasNewSuiteGuest_da6_ = questersRest->hasNewSuiteGuest_1b61_;
             questersRestTail->unknown_da7_ = 0;
             WriteSaveMemory_02075acc(offset + sizeof(questersRest->unknown_0_), questersRestTail, sizeof(Struct_020a9eb8_8), 0);
             func_02012da4(&gMainHeap_02114e20, questersRestTail);
@@ -724,19 +724,19 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
         Struct_020a95a4_2* zone = GetZone3D_02012fe4();
         ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->unknown_0_);
         if (activeZone == NULL) {
-            zoneEntry.unknown_12_ = 0;
-            zoneEntry.unknown_10_ = 0;
+            zoneEntry.openDoorMask_12_ = 0;
+            zoneEntry.brokenPotOrBarrelMask_10_ = 0;
         } else {
-            zoneEntry.unknown_12_ = activeZone->unknown_4_;
-            zoneEntry.unknown_10_ = activeZone->unknown_2_4_;
+            zoneEntry.openDoorMask_12_ = activeZone->openDoorMask_4_;
+            zoneEntry.brokenPotOrBarrelMask_10_ = activeZone->unknown_2_4_;
         }
-        zoneEntry.unknown_14_ = gMusicManager_02109bf4.unknown_c8_2_;
-        zoneEntry.unknown_15_ = func_0203e524(GetNPCManager_0203cf4c(), (Position_02028460_3*)&currentLeader->obj3D_.position_, &zoneEntry.unknown_16_);
+        zoneEntry.isMusicStopBlocked_14_ = gMusicManager_02109bf4.isMusicStopBlocked_c8_2_;
+        zoneEntry.nearestNPCId_15_ = func_0203e524(GetNPCManager_0203cf4c(), (Position_02028460_3*)&currentLeader->obj3D_.position_, &zoneEntry.nearestNPCPosition_16_);
         WriteSaveMemory_02075acc((char*)&scratchBuffer->zoneEntry_695c_ - fileOrigin, &zoneEntry, sizeof(zoneEntry), 0);
     }
 
-    unsigned char* source = reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->unknown_71fc_;
-    WriteSaveMemory_02075acc((char*)scratchBuffer->unknown_6978_ - fileOrigin, source, 0x2c4, 0);
+    unsigned char* source = reinterpret_cast<Struct_020a9eb8_2*>(GameState::GetInstance())->playTimeRecords_71fc_;
+    WriteSaveMemory_02075acc((char*)scratchBuffer->playTimeRecords_6978_ - fileOrigin, source, 0x2c4, 0);
 
     if (isQuickSave) {
         if (isQuickSave) {
@@ -745,7 +745,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             GetGameResources();
             Struct_020a9eb8_11 grotto;
             VectorizedInvertedMemcpy(gameStateView->exploredTileBitmaps_6fcc_, grotto.exploredTileBitmaps_0_, sizeof(grotto.exploredTileBitmaps_0_));
-            VectorizedInvertedMemcpy(gameStateView->grottoFloorObjectBits_5cd0_, grotto.grottoFloorObjectBits_204_, sizeof(grotto.grottoFloorObjectBits_204_));
+            VectorizedInvertedMemcpy(gameStateView->openedChestBits_5cd0_, grotto.openedChestBits_204_, sizeof(grotto.openedChestBits_204_));
             grotto.unknown_200_ = gameStateView->unknown_71cc_;
             if (gameState->GetGrottoStruct()->unknown_0[3]) {
                 grotto.unknown_200_ |= 1;
@@ -767,7 +767,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             }
         }
         if (recordCount) {
-            guestRecords.unknown_0_ = 1;
+            guestRecords.hasRecords_0_ = 1;
             guestRecords.recordCount_2_ = recordCount;
         }
         WriteSaveMemory_02075acc((char*)&scratchBuffer->unknown_6d4c_ - fileOrigin, &guestRecords, sizeof(guestRecords), 0);

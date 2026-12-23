@@ -56,8 +56,8 @@ struct Struct_ov017_021b1564_8 {
     int isOpen_998_;
 };
 struct Struct_ov017_021b1564 { char unknown_0_[0x394]; unsigned short flags_394_; char unknown_396_[0x9e]; unsigned char hasHostDisconnected_434_; };
-struct Struct_ov017_021b1564_2 { char unknown_0_[0x1000]; char unknown_1000_[1]; };
-struct Struct_ov017_021b1564_3 { char unknown_0_[0x820]; Struct_ov017_021b1564_2 unknown_820_; };
+struct Struct_ov017_021b1564_2 { char unknown_0_[0x1000]; char characterData_1000_[1]; };
+struct Struct_ov017_021b1564_3 { char unknown_0_[0x820]; Struct_ov017_021b1564_2 characterDataBlock_820_; };
 struct Struct_ov017_021b1564_4 { char unknown_0_[0xae]; short targetFacing_ae_; };
 struct Struct_ov017_021b1564_5 { char unknown_0_[0x5b0]; char textureArena_5b0_[1]; };
 struct Struct_ov017_021b1564_6 { char unknown_0_[0x114]; void* pNPCData_114_; char unknown_118_[0xc]; int scriptKey_124_; char unknown_128_[0x11]; unsigned char isStartSoundSkipped_139_; };
@@ -194,7 +194,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
             if (camera) EnableCameraTurning_020a27ac(camera);
             return;
         }
-        Struct_ov017_021b1564_2* var8 = &bufferStart->unknown_820_;
+        Struct_ov017_021b1564_2* characterDataBlock = &bufferStart->characterDataBlock_820_;
         Struct_ov017_021b1564_8* messageWindow = GetMessageWindow_020421a0();
         ResetMessageWindow_02043204((char*)messageWindow);
         CloseMessageWindow_02043124(messageWindow);
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         InitVRAMBankSwitch_020979c0(task->pBankSwitch_1c_, 2);
         func_ov006_02157a60(data_ov017_021d83ec);
         if (task->isOpenedFromRecordsMenu_49_) data_ov017_021d83ec->flags_394_ |= 2;
-        func_ov006_021576a0(data_ov017_021d83ec, &task->allocator_8_, var8->unknown_1000_);
+        func_ov006_021576a0(data_ov017_021d83ec, &task->allocator_8_, characterDataBlock->characterData_1000_);
         ++task->state_48_;
         return;
     } else if (task->state_48_ == 3) {

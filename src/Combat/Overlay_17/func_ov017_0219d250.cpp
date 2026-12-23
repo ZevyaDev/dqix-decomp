@@ -27,9 +27,9 @@
 struct Struct_ov017_0219d250_6 {
     unsigned short zoneId_0_;
     unsigned char unknown_2_[3];
-    signed char unknown_5_;
-    signed char unknown_6_;
-    signed char unknown_7_;
+    signed char firstPrefixCharacter_5_;
+    signed char secondPrefixCharacter_6_;
+    signed char thirdPrefixCharacter_7_;
     unsigned char unknown_8_[4];
     unsigned char unknown_c_0_ : 4;
 };
@@ -117,16 +117,16 @@ struct Struct_ov017_0219d250_5 {
 #else
     char unknown_3738_[0x42e9 - 0x3738];
 #endif
-    unsigned char isZoneChangePending_42e9_;
+    unsigned char isReloadCheckPending_42e9_;
     unsigned char timeOfDay_42ea_;
     char unknown_42eb_;
-    unsigned short unknown_42ec_;
+    unsigned short doorPushCount_42ec_;
 #if defined(jpn)
     char unknown_40ce_[0x4214 - 0x40ce];
 #else
     char unknown_42ee_[0x44c4 - 0x42ee];
 #endif
-    void* unknown_44c4_;
+    void* pTalkCounts_44c4_;
 };
 
 extern "C" char* GetZone3D_02012fe4(void);
@@ -299,12 +299,12 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
                     isUnloadCheckNeeded = 1;
                 }
                 if (isUnloadCheckNeeded) {
-                    int isFlagForcingUnload = func_0206e558(flagManager) ? 1 : 0;
+                    int isFlagDataChanged = func_0206e558(flagManager) ? 1 : 0;
                     int isTimeOfDayChanged = func_ov017_0219c774(zoneMap, 1, 0);
-                    isFieldUnloadForced = (isFlagForcingUnload | isTimeOfDayChanged) ? 1 : 0;
+                    isFieldUnloadForced = (isFlagDataChanged | isTimeOfDayChanged) ? 1 : 0;
                 }
                 if (isFieldUnloadForced) {
-                    if (gameResources->isZoneChangePending_42e9_ != 0) {
+                    if (gameResources->isReloadCheckPending_42e9_ != 0) {
                         QueueNotice_02094030(GetNoticeQueue_020936f8(), 0x4e23, -1, 0);
                     }
                     zoneEntry->loadFlags_6e_ &= ~2;
@@ -317,7 +317,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
                 }
             }
         }
-        gameResources->isZoneChangePending_42e9_ = 0;
+        gameResources->isReloadCheckPending_42e9_ = 0;
         TimeOfDay currentTimeOfDay = gameState->GetTimeOfDay();
         if ((previousTimeOfDay == 0 && currentTimeOfDay != 0) || (previousTimeOfDay != 0 && currentTimeOfDay == 0)) {
             zoneEntry->loadFlags_6e_ &= ~2;
@@ -365,19 +365,19 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     }
     CloseMessageWindow_02043124(messageWindow);
 
-    int isZoneMapChanged;
+    int isMapPrefixChanged;
     if (previousZoneMap == NULL) {
-        isZoneMapChanged = 1;
+        isMapPrefixChanged = 1;
     } else {
-        isZoneMapChanged = previousZoneMap->unknown_5_ != zoneMap->unknown_5_ || previousZoneMap->unknown_6_ != zoneMap->unknown_6_ || previousZoneMap->unknown_7_ != zoneMap->unknown_7_;
+        isMapPrefixChanged = previousZoneMap->firstPrefixCharacter_5_ != zoneMap->firstPrefixCharacter_5_ || previousZoneMap->secondPrefixCharacter_6_ != zoneMap->secondPrefixCharacter_6_ || previousZoneMap->thirdPrefixCharacter_7_ != zoneMap->thirdPrefixCharacter_7_;
     }
     func_ov017_0219e290(gameResources, zoneEntry->zoneId_0_);
     if (zoneEntry->isSetupSkipped_a_ == 0) {
-        if (isZoneMapChanged) {
-            func_0206ebc8(gameResources->unknown_44c4_);
+        if (isMapPrefixChanged) {
+            func_0206ebc8(gameResources->pTalkCounts_44c4_);
         }
         if (zoneId != previousZoneId) {
-            func_0206ebdc((unsigned char*)gameResources->unknown_44c4_);
+            func_0206ebdc((unsigned char*)gameResources->pTalkCounts_44c4_);
         }
     }
     if (zoneId != previousZoneId) {
@@ -408,7 +408,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     gameResources->unknown_36f0_ = 0;
     gameResources->unknown_36f4_ = 0;
     gameResources->timeOfDay_42ea_ = gameState->GetTimeOfDay();
-    gameResources->unknown_42ec_ = 0;
+    gameResources->doorPushCount_42ec_ = 0;
     if (!(zoneEntry->loadFlags_6e_ & 1)) {
         SetFlags04((GameResources*)gameResources, 1);
     }

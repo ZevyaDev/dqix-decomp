@@ -42,7 +42,7 @@ extern "C" void func_ov003_0217dfb4(Struct_ov003_0217d6ac_2 *arg0);
 
 struct Struct_ov003_0217d53c_4 {
     unsigned char unknown_0_[RG(0xb3c, 0x1b3c)];
-    int unknown_b3c_;
+    int questersRestLevel_b3c_;
 };
 
 struct Struct_ov003_0217d6ac {
@@ -51,7 +51,7 @@ struct Struct_ov003_0217d6ac {
 };
 
 static inline struct Struct_ov003_0217d53c_4 *inline_ov003_0216e714_2(struct Struct_ov003_0217d6ac *arg0) { return &arg0->unknown_1840_; }
-static inline int inline_ov003_0217d6ac(struct Struct_ov003_0217d53c_4 *arg0) { return arg0->unknown_b3c_; }
+static inline int inline_ov003_0217d6ac(struct Struct_ov003_0217d53c_4 *arg0) { return arg0->questersRestLevel_b3c_; }
 
 struct Struct_ov003_0217d6ac_3 {
     unsigned char unknown_0_[0x8];

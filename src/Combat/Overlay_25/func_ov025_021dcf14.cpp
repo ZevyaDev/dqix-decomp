@@ -19,7 +19,7 @@ struct Struct_ov025_021dcf14 {
     short redirectedTargetIndex_18_;
     short originalTargetIndex_1a_;
     unsigned short elapsedTime_1c_;
-    unsigned short unknown_1e_;
+    unsigned short remainingDelay_1e_;
 };
 
 struct Struct_ov025_021dcf14_2 {
@@ -40,7 +40,7 @@ struct Struct_ov025_021dcf14_3 {
 struct Struct_ov025_021dcf14_4 {
     char unknown_0_[0x18];
     unsigned int unknown_18_0_ : 12;
-    unsigned int unknown_19_4_ : 4;
+    unsigned int actionType_19_4_ : 4;
     unsigned int unknown_1a_0_ : 16;
 };
 
@@ -138,7 +138,7 @@ extern Vector3fix data_ov025_021eeed4;
 extern char data_ov025_021ef460[];
 struct Struct_ov025_021dbe10 {
     int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short stateTimer_4_;
     unsigned short unknown_6_;
     int unknown_8_;
     int unknown_c_;
@@ -153,7 +153,7 @@ extern Vector3fix data_ov025_021eeee0;
 extern int data_ov025_021eeeec[];
 extern int data_ov025_021eeef8[];
 
-#define TIMER (inline_ov025_021dcf14().unknown_4_)
+#define TIMER (inline_ov025_021dcf14().stateTimer_4_)
 
 static inline void inline_ov025_021dcf14_2(unsigned char* arg0, int arg1, unsigned short arg2) {
     TIMER = arg2;
@@ -178,10 +178,10 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
         unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
         struct Struct_ov025_021dcf14* deferredCall = (struct Struct_ov025_021dcf14*)(battleScene + Enum_ov025_021dcf14_28240);
         for (int i = 0; i < battleScene[Enum_ov025_021dcf14_28237]; i++, deferredCall++) {
-            if (deltaTime < deferredCall->unknown_1e_) {
-                deferredCall->unknown_1e_ -= deltaTime;
+            if (deltaTime < deferredCall->remainingDelay_1e_) {
+                deferredCall->remainingDelay_1e_ -= deltaTime;
             } else {
-                deferredCall->unknown_1e_ = 0;
+                deferredCall->remainingDelay_1e_ = 0;
             }
             deferredCall->elapsedTime_1c_ += deltaTime;
         }
@@ -242,31 +242,31 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 if (combatant == NULL) {
                     continue;
                 }
-                Vector3fix memberOffset = baseOffset;
+                Vector3fix combatantOffset = baseOffset;
                 Vector3fix approachOffset = data_ov025_021eeed4;
                 if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) >= 3) {
                     if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) == 4) {
                         if (i >= 2) {
-                            memberOffset.x = (int)(4096.0f * (0.2f * (radius / 4096.0f)));
-                            memberOffset.z = radius + maxRadius / 2;
+                            combatantOffset.x = (int)(4096.0f * (0.2f * (radius / 4096.0f)));
+                            combatantOffset.z = radius + maxRadius / 2;
                         }
                     } else if (i == 2) {
-                        memberOffset.x = 0;
-                        memberOffset.z = radius + maxRadius / 2;
+                        combatantOffset.x = 0;
+                        combatantOffset.z = radius + maxRadius / 2;
                     }
                 }
                 if (maxRadius < combatant->obj3D_.GetRadius()) {
                     maxRadius = combatants[i]->obj3D_.GetRadius();
                 }
                 if (i % 2 != 0) {
-                    memberOffset.x = -memberOffset.x;
+                    combatantOffset.x = -combatantOffset.x;
                     approachOffset.x = -approachOffset.x;
                 }
                 Matrix4x3 offsetRotation = RotationMatrixY(originalTarget->obj3D_.rotation_.y);
-                Mat4x3_ApplyToVector(&memberOffset, &offsetRotation, &memberOffset);
+                Mat4x3_ApplyToVector(&combatantOffset, &offsetRotation, &combatantOffset);
                 Vector3fix goalPosition = combatants[i]->obj3D_.position_;
                 Vector3fix originalTargetPosition = originalTarget->obj3D_.position_;
-                Vector3fix_Add(&originalTargetPosition, &memberOffset, &goalPosition);
+                Vector3fix_Add(&originalTargetPosition, &combatantOffset, &goalPosition);
                 Matrix4x3 approachRotation = RotationMatrixY(originalTarget->obj3D_.rotation_.y);
                 Mat4x3_ApplyToVector(&approachOffset, &approachRotation, &approachOffset);
                 Vector3fix startPosition;
@@ -352,7 +352,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
             void* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
             struct Struct_ov025_021dcf14_4* actionData =
                 FindActionData_02079e2c((char*)GetActionTables_020797dc(), *(short*)action);
-            if (actionData && actionData->unknown_19_4_ == 2) {
+            if (actionData && actionData->actionType_19_4_ == 2) {
                 struct Struct_ov025_021dcf14_3* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, currentDeferredCall->entryIndex_c_);
                 if (target == NULL) {
                     return 0;
@@ -396,17 +396,17 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
             if (target == NULL) {
                 return 0;
             }
-            int var49 = 0;
-            int var50 = 0;
+            int isCounterattack = 0;
+            int isReflected = 0;
             if (target->redirectKinds_14_[2] == 3 || target->redirectKinds_14_[2] == 1) {
                 if (target->redirectKinds_14_[2] == 1) {
-                    var50 = 1;
+                    isReflected = 1;
                 } else {
-                    var49 = 1;
+                    isCounterattack = 1;
                 }
                 currentDeferredCall->entryKind_4_ = 2;
             }
-            if (!var49 && actor->resultCounts_26_[4] != 0) {
+            if (!isCounterattack && actor->resultCounts_26_[4] != 0) {
                 battleScene[Enum_ov025_021dcf14_28238] = 6;
             }
             func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
@@ -423,17 +423,17 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 battleScene[Enum_ov025_021dcf14_30533] = target->combatantIndices_e_[1];
                 battleScene[Enum_ov025_021dcf14_30534] = target->combatantIndices_e_[0];
             }
-            if (var49 || var50) {
+            if (isCounterattack || isReflected) {
                 ShakeCamera_0202ea10((unsigned char*)(battleScene + Enum_ov025_021dcf14_3096), 0xcc, 0x1f4);
                 func_ov000_02163440(battleScene, 0x199, 0x1f4, 0x64);
-                if (var50) {
+                if (isReflected) {
                     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x43, 0);
                 }
             }
             currentDeferredCall->entryKind_4_ = 1;
             if (battleScene[Enum_ov025_021dcf14_28237] <= ++battleScene[Enum_ov025_021dcf14_28236]) {
                 TIMER = 0x64;
-                if (var49) {
+                if (isCounterattack) {
                     TIMER = 0x96;
                 }
                 battleScene[Enum_ov025_021dcf14_28235] = 3;
@@ -490,30 +490,30 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
             if (entry == NULL) {
                 return 0;
             }
-            int var62 = 0;
-            int var63 = 0;
-            unsigned char var64 = 0;
+            int isCounterattack = 0;
+            int isReflected = 0;
+            unsigned char isActorResultPending = 0;
             unsigned short actorCombatantIndex = 0;
             if (entry->redirectKinds_14_[2] == 3) {
-                var62 = 1;
+                isCounterattack = 1;
             } else if (entry->redirectKinds_14_[2] == 1) {
-                var63 = 1;
+                isReflected = 1;
             }
             int hasActorResult = 0;
-            if (!var62 && !var63) {
+            if (!isCounterattack && !isReflected) {
                 int i;
                 for (i = 0; i < 6; i++) {
                     if (actor->resultCounts_26_[i] != 0) {
                         hasActorResult = 1;
                         if (i == 4) {
                             actorCombatantIndex = actor->combatantIndex_20_;
-                            var64 = 1;
+                            isActorResultPending = 1;
                             battleScene[Enum_ov025_021dcf14_28238] = 4;
                         }
                     }
                 }
             }
-            if (!var62 && !var64 && !var63) {
+            if (!isCounterattack && !isActorResultPending && !isReflected) {
                 for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
                     GameObject* combatant = gameState->GetCombatantByIndex(((short*)(battleScene + Enum_ov025_021dcf14_28400))[i]);
                     if (combatant && !func_02048c68((unsigned char*)combatant)) {
@@ -570,18 +570,18 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
                 GameObject* focusedCombatant = NULL;
                 int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
-                if (var62 || var63) {
+                if (isCounterattack || isReflected) {
                     if (!func_ov025_021dce7c((unsigned char*)battleScene, (Struct_ov025_021dce7c*)action, targetCombatantIndex)) {
                         func_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, targetCombatantIndex, 0, 0, 1.8f);
                     }
                     focusedCombatant = gameState->GetCombatantByIndex(targetCombatantIndex);
-                } else if (var64) {
+                } else if (isActorResultPending) {
                     func_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, actorCombatantIndex, 0, 0, 1.8f);
                     focusedCombatant = gameState->GetCombatantByIndex(actorCombatantIndex);
                     currentDeferredCall->entryKind_4_ = 0;
                 }
                 focusedCombatant->obj3D_.MakeVisible();
-                if (var63) {
+                if (isReflected) {
                     int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
                     struct Struct_ov025_021dcf14_6 resultDisplay = inline_ov025_021dcf14_3(battleScene);
                     void* effectManager = GetEffectManager_02057924();
@@ -594,8 +594,8 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                     PlayEffect_02057fb4(effectManager, resultDisplay.effectId_20_, &params);
                     PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, *(short*)(battleScene + Enum_ov025_021dcf14_28570), 0);
                 }
-                if (!var63) {
-                    if (var62) {
+                if (!isReflected) {
+                    if (isCounterattack) {
                         currentDeferredCall->entryKind_4_ = 3;
                     }
                     func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
@@ -923,7 +923,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
         int var39 = 0;
         int var40 = 0;
         if (var37) {
-            if (var37->unknown_19_4_ == 2) {
+            if (var37->actionType_19_4_ == 2) {
                 var38 = 1;
             }
         }

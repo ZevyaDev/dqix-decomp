@@ -48,8 +48,8 @@ struct Struct_020a95a4_8 {
 
 struct Struct_020a95a4 {
     unsigned char unknown_0_[0x1b48];
-    int unknown_1b48_;
-    int unknown_1b4c_;
+    int suiteGuestBits_1b48_;
+    int suiteGuestEventBits_1b4c_;
 };
 
 struct Struct_020a95a4_2 {
@@ -64,10 +64,10 @@ struct Struct_020a95a4_2 {
     unsigned char unknown_2789_[0x2794 - 0x2789];
     int stepsUntilEncounter_2794_;
     unsigned char unknown_2798_[0x27b4 - 0x2798];
-    unsigned short unknown_27b4_;
+    unsigned short starflightStop_27b4_;
     unsigned short unknown_27b6_;
     unsigned char unknown_27b8_[0x27d0 - 0x27b8];
-    unsigned char unknown_27d0_;
+    unsigned char starflightDepartureCount_27d0_;
 };
 
 struct Struct_020a95a4_3 {
@@ -119,7 +119,7 @@ struct Struct_020a95a4_6 {
     unsigned char unknown_2c4b_;
     unsigned short returnZoneId_2c4c_;
     unsigned short unknown_2c4e_;
-    unsigned short unknown_2c50_[4];
+    unsigned short zoneIdAndPosition_2c50_[4];
     unsigned char musicVolumeLevel_2c58_;
     unsigned char soundEffectVolumeLevel_2c59_;
     unsigned char companionId_2c5a_;
@@ -129,14 +129,14 @@ struct Struct_020a95a4_6 {
     Vector3i shipPosition_2c60_;
     int shipRotation_2c6c_;
     int stepsUntilEncounter_2c70_;
-    unsigned char unknown_2c74_;
-    unsigned char unknown_2c75_;
+    unsigned char isShipAtSea_2c74_;
+    unsigned char starflightStop_2c75_;
     unsigned char unknown_2c76_;
-    unsigned char unknown_2c77_;
+    unsigned char starflightDepartureCount_2c77_;
     Struct_ov004_02170174 playerId_2c78_;
     unsigned char unknown_2c7e_[2];
-    int unknown_2c80_;
-    int unknown_2c84_;
+    int suiteGuestBits_2c80_;
+    int suiteGuestEventBits_2c84_;
     unsigned char acceptedQuestBits_2c88_[0x1a];
     unsigned char isGuestSave_2ca2_;
     unsigned char unknown_2ca3_[5];
@@ -238,7 +238,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     Struct_020a95a4_4* var14 = (Struct_020a95a4_4*)var0;
     var1->returnZoneId_2c94_ = arg0->returnZoneId_2c4c_;
     var14->unknown_7e74_ = arg0->returnZoneId_2c4c_;
-    memcpy(func_020120a0((char*)var0, 0), arg0->unknown_2c50_, sizeof(arg0->unknown_2c50_));
+    memcpy(func_020120a0((char*)var0, 0), arg0->zoneIdAndPosition_2c50_, sizeof(arg0->zoneIdAndPosition_2c50_));
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, arg0->musicVolumeLevel_2c58_);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)gSoundEffectManager_02108760, arg0->soundEffectVolumeLevel_2c59_);
     var1->companionId_f7d_ = arg0->companionId_2c5a_;
@@ -248,14 +248,14 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     var2->shipPosition_2774_ = arg0->shipPosition_2c60_;
     var2->shipRotation_2780_ = arg0->shipRotation_2c6c_;
     var2->stepsUntilEncounter_2794_ = arg0->stepsUntilEncounter_2c70_;
-    var2->unknown_2788_ = arg0->unknown_2c74_;
-    var2->unknown_27b4_ = arg0->unknown_2c75_;
+    var2->unknown_2788_ = arg0->isShipAtSea_2c74_;
+    var2->starflightStop_27b4_ = arg0->starflightStop_2c75_;
     var2->unknown_27b6_ = arg0->unknown_2c76_;
-    var2->unknown_27d0_ = arg0->unknown_2c77_;
+    var2->starflightDepartureCount_27d0_ = arg0->starflightDepartureCount_2c77_;
     var14->unknown_74fe_ = arg0->playerId_2c78_;
     Struct_020a95a4* var15 = &var2->questersRest_840_;
-    var15->unknown_1b48_ = arg0->unknown_2c80_;
-    var15->unknown_1b4c_ = arg0->unknown_2c84_;
+    var15->suiteGuestBits_1b48_ = arg0->suiteGuestBits_2c80_;
+    var15->suiteGuestEventBits_1b4c_ = arg0->suiteGuestEventBits_2c84_;
     memcpy(var3->acceptedQuestBits_4a8_, arg0->acceptedQuestBits_2c88_, sizeof(arg0->acceptedQuestBits_2c88_));
 #if !defined(jpn)
     *arg2 = arg0->isGuestSave_2ca2_;

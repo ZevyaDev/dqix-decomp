@@ -125,10 +125,10 @@ struct Struct_ov008_02189c70_6 {
 struct Struct_ov008_02189c70_7 {
     char unknown_0_[0xb];
     unsigned char unknown_b_0_ : 7;
-    unsigned char unknown_b_7_ : 1;
+    unsigned char hasTreasureMap_b_7_ : 1;
     unsigned int vocation_c_0_ : 4;
     unsigned int unknown_c_4_ : 28;
-    unsigned int unknown_10_;
+    unsigned int packedGuestNumber_10_;
     char unknown_14_[0x2e - 0x14];
     unsigned char gender_2e_0_ : 1;
     unsigned char unknown_2e_1_ : 7;
@@ -180,7 +180,7 @@ struct Struct_ov008_02189c70_12 {
 #else
     char unknown1_14_[0x2c8 - 0x14];
 #endif
-    int unknown_2c8_;
+    int defaultCursorIndex_2c8_;
     char unknown_2cc_[LOW_REGION(0x868 - 0x21c,0x998 - 0x2cc)];
     int isOpen_998_;
     int textSoundType_99c_;
@@ -190,14 +190,14 @@ struct Struct_ov008_02189c70_12 {
 
 struct Struct_ov008_02189c70_13 {
     char unknown_0_[9];
-    unsigned char unknown_9_;
+    unsigned char hasPendingPalRecord_9_;
     char unknown_a_[0x28 - 0xa];
     char palRecord_28_[0x2c];
 };
 
 struct Struct_ov008_02189c70_14 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
 };
 
 struct Struct_ov008_02189c70_15 {
@@ -224,15 +224,15 @@ struct Struct_ov008_02189c70_16 {
     unsigned char genderAndRevocationCount_e1a_;
     unsigned char unknown_e1b_;
     unsigned int unknown_e1c_0_ : 21;
-    unsigned int unknown_e1e_5_ : 4;
+    unsigned int speechStyle_e1e_5_ : 4;
     unsigned int gender_e1f_1_ : 1;
-    unsigned int unknown_e1f_2_ : 1;
+    unsigned int isProfileSet_e1f_2_ : 1;
     unsigned int unknown_e1f_3_ : 5;
     unsigned int unknown_e20_0_ : 9;
     int locationId_e21_1_ : 10;
     int titleId_e22_3_ : 11;
     unsigned int unknown_e23_6_ : 2;
-    unsigned char unknown_e24_;
+    unsigned char messageText_e24_;
     char unknown_e25_[0xe98 - 0xe25];
     unsigned char receivedFlags_e98_;
     unsigned char state_e99_;
@@ -246,10 +246,10 @@ struct Struct_ov008_02189c70_16 {
 #endif
     char unknown_eb4_[0xeb9 - 0xeb4];
     signed char protagonistObjectIndex_eb9_;
-    unsigned char unknown_eba_;
-    unsigned char unknown_ebb_;
+    unsigned char isPalsMenuRequested_eba_;
+    unsigned char isPalsListFull_ebb_;
     Struct_ov008_02189c70_7* pGuest_ebc_;
-    unsigned char unknown_ec0_0_ : 1;
+    unsigned char isBattleRecordsVisible_ec0_0_ : 1;
     unsigned char isStringListLoaded_ec0_1_ : 1;
     unsigned char unknown_ec0_2_ : 6;
     char unknown_ec1_[3];
@@ -417,10 +417,10 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
 #endif
             vocation = (signed char)battleRecordsScreen->pGuest_ebc_->vocation_c_0_;
         }
-        if (memberData != 0 && !battleRecordsScreen->unknown_e1f_2_) {
+        if (memberData != 0 && !battleRecordsScreen->isProfileSet_e1f_2_) {
             Struct_ov008_02189c70_8* memberDataBlock = inline_ov008_02189c70_2(memberData, 1);
             battleRecordsScreen->gender_e1f_1_ = memberDataBlock->gender_414_0_;
-            battleRecordsScreen->unknown_e1e_5_ = memberDataBlock->gender_414_0_;
+            battleRecordsScreen->speechStyle_e1e_5_ = memberDataBlock->gender_414_0_;
             battleRecordsScreen->locationId_e21_1_ = 300;
             int vocationTitleBaseId = 20700;
 #if !defined(jpn)
@@ -431,7 +431,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
 #else
             battleRecordsScreen->titleId_e22_3_ = vocationTitleBaseId - 20000 + partyMember->pPartyMemberData_150_->vocation_950_;
 #endif
-            battleRecordsScreen->unknown_e24_ = 0;
+            battleRecordsScreen->messageText_e24_ = 0;
         }
         int profileTextFlags = battleRecordsScreen->pGuest_ebc_ != 0 ? 3 : 1;
         char* locationText = FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsScreen + 0x280), (short)(battleRecordsScreen->locationId_e21_1_ + 10000));
@@ -530,7 +530,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         battleRecordsScreen->profileScriptLoadTaskId_eb0_ = -1;
 #endif
         if (battleRecordsScreen->pGuest_ebc_ != 0) {
-            if (battleRecordsScreen->pGuest_ebc_->unknown_b_7_ && IsNotLocalWirelessGuest_0202c508(wireless)) {
+            if (battleRecordsScreen->pGuest_ebc_->hasTreasureMap_b_7_ && IsNotLocalWirelessGuest_0202c508(wireless)) {
                 battleRecordsScreen->step_e9a_ = 3;
             } else {
                 battleRecordsScreen->step_e9a_ = 2;
@@ -547,7 +547,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             if (*((unsigned char*)gameState + LOW_REGION(0x6000 + 0xfbc,0x7000 + 0x1fc)) >= 0x10) {
                 char* listFullText = FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsScreen + 0x278), 0x69);
                 memcpy(addResultText, listFullText, strlen(listFullText));
-                battleRecordsScreen->unknown_ebb_ = 1;
+                battleRecordsScreen->isPalsListFull_ebb_ = 1;
             } else {
 #if defined(jpn)
                 SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)battleRecordsScreen + 0xdf2);
@@ -573,10 +573,10 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         battleRecordsScreen->step_e9a_ = 2;
     } else if (battleRecordsScreen->step_e9a_ == 2) {
         if (messageWindow->isOpen_998_ != 0) return;
-        if (GetMessageChoice_020457e0(messageWindow) == 0 && battleRecordsScreen->unknown_ebb_ != 0) {
+        if (GetMessageChoice_020457e0(messageWindow) == 0 && battleRecordsScreen->isPalsListFull_ebb_ != 0) {
             memcpy(battleRecordsTask->palRecord_28_, &battleRecordsScreen->playerId_df0_, 0x2c);
-            battleRecordsTask->unknown_9_ = 1;
-            battleRecordsScreen->unknown_eba_ = 1;
+            battleRecordsTask->hasPendingPalRecord_9_ = 1;
+            battleRecordsScreen->isPalsMenuRequested_eba_ = 1;
         }
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)((char*)battleRecordsScreen + 0x18), 1);
         battleRecordsScreen->state_e99_ = 2;
@@ -650,12 +650,12 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             char* var54 = messageWindow->unknown_2c_;
             char* var55 = *(char**)((char*)gameState->GetUnknownGameObject() + 0x134);
             sprintf(var54, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsScreen + 0x278), 0xcb), var55);
-            messageWindow->unknown_2c8_ = 1;
+            messageWindow->defaultCursorIndex_2c8_ = 1;
             StartMessage_0204500c(messageWindow, var54, 0);
 #else
             InitPartyMemberNoun_020e4bf4(leaderNoun, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
             messageWindow->pNoun_0_ = leaderNoun;
-            messageWindow->unknown_2c8_ = 1;
+            messageWindow->defaultCursorIndex_2c8_ = 1;
 #if defined(jpn)
             StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsScreen + 0x278), 0xcb), 0);
 #else
@@ -680,7 +680,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             newMap->seedOrMinTurns_1a_ = guestMap->seedOrMinTurns_1a_;
             treasureMaps.count_0_++;
             SetTreasureMaps_020ac734(&treasureMaps);
-            battleRecordsScreen->pGuest_ebc_->unknown_b_7_ = 0;
+            battleRecordsScreen->pGuest_ebc_->hasTreasureMap_b_7_ = 0;
             battleRecordsScreen->step_e9a_ = 2;
         }
     } else if (battleRecordsScreen->step_e9a_ == 5) {
@@ -735,14 +735,14 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             func_02011a74((char*)gameState, 0, pendingMapDetails.legacyTopScreenName_144_);
         }
 #endif
-        *(unsigned int*)((char*)gameState + LOW_REGION(0x61f4,0x6474)) = battleRecordsScreen->pGuest_ebc_->unknown_10_ >> 2;
+        *(unsigned int*)((char*)gameState + LOW_REGION(0x61f4,0x6474)) = battleRecordsScreen->pGuest_ebc_->packedGuestNumber_10_ >> 2;
         func_ov017_021a9ff0(0);
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)((char*)battleRecordsScreen + 0x18), 1);
         battleRecordsScreen->step_e9a_ = 2;
     } else if (battleRecordsScreen->step_e9a_ == 6) {
-        if (gameResources->pMenuTask_3b4c_->unknown_2_ != 0) return;
+        if (gameResources->pMenuTask_3b4c_->isQueued_2_ != 0) return;
         LoadOverlay_020a1940(OVERLAY_ID(8));
-        battleRecordsScreen->unknown_ec0_0_ = 0;
+        battleRecordsScreen->isBattleRecordsVisible_ec0_0_ = 0;
         battleRecordsScreen->step_e9a_ = 7;
     } else if (battleRecordsScreen->step_e9a_ == 7) {
         void* currentLeader = gameState->GetUnknownGameObject();
@@ -788,7 +788,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
 #endif
             messageWindow->isOpen_998_ = 1;
             messageWindow->hasTextSound_19b2_ = 0;
-            battleRecordsScreen->pGuest_ebc_->unknown_b_7_ = 0;
+            battleRecordsScreen->pGuest_ebc_->hasTreasureMap_b_7_ = 0;
         }
         battleRecordsScreen->step_e9a_ = 2;
     }

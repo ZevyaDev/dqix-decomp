@@ -155,7 +155,7 @@ struct Struct_ov002_02157d40_15 {
     int unknown_4_;
     unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 14;
-    unsigned int unknown_a_2_ : 1;
+    unsigned int isCursed_a_2_ : 1;
     unsigned int unknown_a_3_ : 13;
     int unknown_c_;
     int unknown_10_;
@@ -214,13 +214,13 @@ struct Struct_ov002_02157634_2 {
     char unknown_1c32_[RG(6, 2)];
     int unknown_1c38_;
     int unknown_1c3c_[0xe];
-    int effectTimeRemaining_1c74_;
+    int waitTimeRemaining_1c74_;
     char unknown_1c78_[2];
-    unsigned char unknown_1c7a_;
-    unsigned char effectStep_1c7b_;
+    unsigned char isAwaitingReply_1c7a_;
+    unsigned char replyStep_1c7b_;
     char unknown_1c7c_[0x4a];
-    unsigned char unknown_1cc6_;
-    unsigned char unknown_1cc7_;
+    unsigned char isItemRequest_1cc6_;
+    unsigned char isFieldActionRequest_1cc7_;
     char request_1cc8_[0x3c];
     char unknown_1d04_[RG(0x770, 0x6dc)];
     struct Struct_ov002_02157634_6* pDestinationList_2474_;
@@ -233,14 +233,14 @@ struct Struct_ov002_02157634_2 {
     int treasureCount_2490_;
     int remainingTreasureCount_2494_;
     char unknown_2498_[0x8a];
-    unsigned char unknown_2522_;
-    unsigned char unknown_2523_;
+    unsigned char isTargetPositionWatched_2522_;
+    unsigned char hasTargetMoved_2523_;
     char targetPosition_2524_[0xc];
-    int effectElapsedTime_2530_;
+    int unknown_2530_;
 };
 struct Struct_ov002_02157634_3 {
-    unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
+    unsigned char result_0_[4];
+    unsigned char isReplyPending_4_;
     unsigned char unknown_5_;
 };
 struct Struct_ov002_02157634_4 {
@@ -248,8 +248,8 @@ struct Struct_ov002_02157634_4 {
     signed char casterIndex_2_;
     unsigned char targetCount_3_;
     signed char targetIndices_4_[4];
-    struct Struct_ov002_02157634_3 unknown_8_[4];
-    struct Struct_ov002_02157634_3 unknown_20_[4];
+    struct Struct_ov002_02157634_3 effectResults_8_[4];
+    struct Struct_ov002_02157634_3 addedEffectResults_20_[4];
     int unknown_38_;
 };
 struct Struct_ov002_02157d40_20 {
@@ -393,22 +393,22 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     scratch.actionContext_14_ = actionTablesOrBuffer;
                     castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_14_, &scratch.request_c8_, 0);
                 }
-                int hasEffectToDisplay = 0;
-                struct Struct_ov002_02157634_3* var21 = scratch.request_c8_.unknown_8_;
-                struct Struct_ov002_02157634_3* var22 = scratch.request_c8_.unknown_20_;
+                int hasTargetOutsideParty = 0;
+                struct Struct_ov002_02157634_3* effectResults = scratch.request_c8_.effectResults_8_;
+                struct Struct_ov002_02157634_3* addedEffectResults = scratch.request_c8_.addedEffectResults_20_;
                 int i;
                 for (i = 0; i < scratch.request_c8_.targetCount_3_; i++) {
-                    struct Struct_ov002_02157634_3* var24 = &var21[i];
-                    struct Struct_ov002_02157634_3* var25;
-                    if (var24->unknown_4_ != 0 || (var25 = &var22[i])->unknown_4_ != 0) {
-                        hasEffectToDisplay = 1;
+                    struct Struct_ov002_02157634_3* effectResult = &effectResults[i];
+                    struct Struct_ov002_02157634_3* addedEffectResult;
+                    if (effectResult->isReplyPending_4_ != 0 || (addedEffectResult = &addedEffectResults[i])->isReplyPending_4_ != 0) {
+                        hasTargetOutsideParty = 1;
                         break;
                     }
                 }
-                if (hasEffectToDisplay) {
+                if (hasTargetOutsideParty) {
                     func_ov002_0216c42c(menu, &scratch.request_c8_, actionData);
-                    menu->unknown_1cc6_ = 0;
-                    menu->unknown_1cc7_ = 1;
+                    menu->isItemRequest_1cc6_ = 0;
+                    menu->isFieldActionRequest_1cc7_ = 1;
                     func_ov002_02157ce0((char*)(menu->request_1cc8_));
                     memcpy(menu->request_1cc8_, &scratch.request_c8_, 0x3c);
                     menu->messageId_1c28_ = -1;
@@ -417,9 +417,9 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     menu->nextWindowId_1bbc_ = ST(0x26);
                     menu->pendingMessageId_2488_ = -1;
                     menu->hasPendingMessage_248a_ = 0;
-                    menu->unknown_1c7a_ = 1;
-                    menu->effectStep_1c7b_ = 0x14;
-                    menu->effectTimeRemaining_1c74_ = 0x1e;
+                    menu->isAwaitingReply_1c7a_ = 1;
+                    menu->replyStep_1c7b_ = 0x14;
+                    menu->waitTimeRemaining_1c74_ = 0x1e;
                     menu->step_1bc0_ = 0;
                     return;
                 }
@@ -438,10 +438,10 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 if (castResult != 0) {
                     FMT(messageWindow, 0xc, ((int)((StringList*)((struct Struct_0201099c_3*)(menu->unknown_20_)))->GetString(0x232d)), (char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
                     AppendText_02042058(menu->unknown_1bd0_, (const char*)(actionTablesOrBuffer + RG(0x860, 0x700)));
-                    struct Struct_ov002_02157634_3* var27 = scratch.request_c8_.unknown_8_;
+                    struct Struct_ov002_02157634_3* effectResultsForMessages = scratch.request_c8_.effectResults_8_;
                     for (int i = 0; i < scratch.request_c8_.targetCount_3_; i++) {
                         Enum_ov002_02157d40 messageId;
-                        if (var27[i].unknown_0_[0] == 3) {
+                        if (effectResultsForMessages[i].result_0_[0] == 3) {
                             messageId = Enum_ov002_02157d40_9004;
                         } else {
                             messageId = Enum_ov002_02157d40_9018;
@@ -751,11 +751,11 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             menu->nextWindowId_1bbc_ = ST(0x11);
         }
     } else if (menu->activeWindowId_1bb8_ == ST(7)) {
-        menu->unknown_2522_ = 0;
-        menu->unknown_2523_ = 0;
+        menu->isTargetPositionWatched_2522_ = 0;
+        menu->hasTargetMoved_2523_ = 0;
         memset(menu->targetPosition_2524_, 0, 0xc);
         int castResult = 0;
-        menu->effectElapsedTime_2530_ = castResult;
+        menu->unknown_2530_ = castResult;
         menu->hasPendingMessage_248a_ = 1;
         menu->pendingMessageId_2488_ = -1;
         menu->secondMessageId_1c2a_ = -1;
@@ -772,22 +772,22 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             scratch.actionContext_0_ = actionTablesOrBuffer;
             castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_0_, &scratch.request_28_, 0);
         }
-        int hasEffectToDisplay = 0;
-        struct Struct_ov002_02157634_3* var60 = scratch.request_28_.unknown_8_;
-        struct Struct_ov002_02157634_3* var61 = scratch.request_28_.unknown_20_;
+        int hasTargetOutsideParty = 0;
+        struct Struct_ov002_02157634_3* effectResults = scratch.request_28_.effectResults_8_;
+        struct Struct_ov002_02157634_3* addedEffectResults = scratch.request_28_.addedEffectResults_20_;
         int i;
         for (i = 0; i < scratch.request_28_.targetCount_3_; i++) {
-            struct Struct_ov002_02157634_3* var63 = &var60[i];
-            struct Struct_ov002_02157634_3* var64;
-            if (var63->unknown_4_ != 0 || (var64 = &var61[i])->unknown_4_ != 0) {
-                hasEffectToDisplay = 1;
+            struct Struct_ov002_02157634_3* effectResult = &effectResults[i];
+            struct Struct_ov002_02157634_3* addedEffectResult;
+            if (effectResult->isReplyPending_4_ != 0 || (addedEffectResult = &addedEffectResults[i])->isReplyPending_4_ != 0) {
+                hasTargetOutsideParty = 1;
                 break;
             }
         }
-        if (hasEffectToDisplay) {
+        if (hasTargetOutsideParty) {
             func_ov002_0216c42c(menu, &scratch.request_28_, actionData);
-            menu->unknown_1cc6_ = 0;
-            menu->unknown_1cc7_ = 1;
+            menu->isItemRequest_1cc6_ = 0;
+            menu->isFieldActionRequest_1cc7_ = 1;
             func_ov002_02157ce0((char*)(menu->request_1cc8_));
             memcpy(menu->request_1cc8_, &scratch.request_28_, 0x3c);
             menu->messageId_1c28_ = -1;
@@ -796,9 +796,9 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             menu->nextWindowId_1bbc_ = ST(0x26);
             menu->pendingMessageId_2488_ = -1;
             menu->hasPendingMessage_248a_ = 0;
-            menu->unknown_1c7a_ = 1;
-            menu->effectStep_1c7b_ = 0x14;
-            menu->effectTimeRemaining_1c74_ = 0x1e;
+            menu->isAwaitingReply_1c7a_ = 1;
+            menu->replyStep_1c7b_ = 0x14;
+            menu->waitTimeRemaining_1c74_ = 0x1e;
             menu->step_1bc0_ = 0;
             return;
         }
@@ -821,9 +821,9 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     menu->nextWindowId_1bbc_ = ST(0x26);
                     menu->pendingMessageId_2488_ = -1;
                     menu->hasPendingMessage_248a_ = 0;
-                    menu->unknown_1c7a_ = 1;
-                    menu->effectStep_1c7b_ = 0xa;
-                    menu->effectTimeRemaining_1c74_ = 0x12c;
+                    menu->isAwaitingReply_1c7a_ = 1;
+                    menu->replyStep_1c7b_ = 0xa;
+                    menu->waitTimeRemaining_1c74_ = 0x12c;
                     menu->step_1bc0_ = 0;
                     return;
                 }
@@ -854,7 +854,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     if (equipment == 0) {
                         continue;
                     }
-                    if (equipment->unknown_a_2_ == 0) {
+                    if (equipment->isCursed_a_2_ == 0) {
                         continue;
                     }
                     AddEquipmentToBag_0207c378(party + 0x1d4, equipment->itemId_18_, 1, equipment->category_8_0_);

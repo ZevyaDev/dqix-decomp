@@ -26,10 +26,10 @@ extern "C" unsigned short GetSubBGVRAMBanks(void);
 extern "C" void MapVRAMBanksToSubBG(int banks);
 extern "C" char* GetSpriteTextManager_0203bd14();
 struct StringTable_0201099c_14;
-extern "C" void func_020de848(void* arg0);
+extern "C" void func_020de848(void* itemTable);
 extern "C" void LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, const void* categories, int categoryCount);
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" char* func_ov017_021b8478(void* arg0);
+extern "C" char* func_ov017_021b8478(void* battleManager);
 struct Struct_02070f98_2;
 extern "C" struct Struct_ov000_021729ac* GetMonsterBattleDataByIndex_02070f98(Struct_02070f98_2*, int);
 struct Struct_02070fe4;
@@ -86,8 +86,8 @@ extern Struct_ov000_021833ba data_ov000_021833be[];
 
 struct Struct_ov000_021729ac {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short dropItemId_4_;
+    unsigned short dropItemId_6_;
 };
 
 struct Struct_ov000_021729ac_2 {
@@ -141,15 +141,15 @@ struct Struct_ov000_021729ac_8 {
     char itemTables_d0_[2][0x18];
     char unknown_100_[0x11c - 0x100];
     char spriteSet_11c_[0x158 - 0x11c];
-    char* pSpriteSetAnimationList_158_;
-    char* pSpriteSetSprites_15c_;
+    char* pSpriteSetSpriteList_158_;
+    char* pSpriteSetMetatiles_15c_;
     char unknown_160_[0x168 - 0x160];
-    short spriteCount_168_;
+    short metatileCount_168_;
     char unknown_16a_[2];
     unsigned char isSubScreen_16c_;
     char unknown_16d_[3];
-    char* pSprites_170_;
-    char* pAnimationList_174_;
+    char* pMetatiles_170_;
+    char* pSpriteList_174_;
     void* pCharacterData_178_;
     char unknown_17c_[4];
     Struct_ov000_021729ac_4 savedSubBG0Control_180_;
@@ -198,7 +198,7 @@ struct Struct_ov000_021729ac_8 {
     char unknown_1c5c_[0x1d72 - 0x1c5c];
 #endif
 
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 
 // USA: LoadBattleUI_ov000_021729ac
@@ -290,8 +290,8 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
                         }
                         Struct_ov000_021729ac* battleData = GetMonsterBattleDataByIndex_02070f98((Struct_02070f98_2*)table, i);
                         if (battleData != 0) {
-                            itemIds[itemIdCount++] = battleData->unknown_4_;
-                            itemIds[itemIdCount++] = battleData->unknown_6_;
+                            itemIds[itemIdCount++] = battleData->dropItemId_4_;
+                            itemIds[itemIdCount++] = battleData->dropItemId_6_;
                         }
                     }
                 }
@@ -325,7 +325,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
             battleUI->step_908_++;
         }
     } else if (battleUI->step_908_ == 3) {
-        if (battleUI->pAnimationList_174_ == 0 || battleUI->pSprites_170_ == 0) {
+        if (battleUI->pSpriteList_174_ == 0 || battleUI->pMetatiles_170_ == 0) {
             battleUI->step_908_ = 3;
         }
 
@@ -335,15 +335,15 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
         battleUI->isSubScreen_16c_ = 1;
 #endif
 
-        battleUI->pSpriteSetSprites_15c_ = battleUI->pSprites_170_;
+        battleUI->pSpriteSetMetatiles_15c_ = battleUI->pMetatiles_170_;
 
 #if defined(jpn)
-        battleUI->spriteCount_168_ = 0x20;
+        battleUI->metatileCount_168_ = 0x20;
 #else
-        battleUI->spriteCount_168_ = 0x28;
+        battleUI->metatileCount_168_ = 0x28;
 #endif
 
-        battleUI->pSpriteSetAnimationList_158_ = battleUI->pAnimationList_174_;
+        battleUI->pSpriteSetSpriteList_158_ = battleUI->pSpriteList_174_;
 
 #if defined(jpn)
         battleUI->loadTaskId_90c_ = loader->QueueLoadFile(data_ov000_02184020, 0);
@@ -365,13 +365,13 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
             }
 
 #if defined(jpn)
-            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pSprites_170_), (unsigned short)numMetatiles, 0x40);
+            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_), (unsigned short)numMetatiles, 0x40);
 #else
-            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pSprites_170_), (unsigned short)numMetatiles, 0x44);
+            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_), (unsigned short)numMetatiles, 0x44);
 #endif
 
-            ((OBJSpriteSet*)((int)battleUI->spriteSet_11c_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)(battleUI->pSprites_170_ + 0x2a8), 1, 1);
-            ((OBJSpriteSet*)((int)battleUI->spriteSet_11c_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)(battleUI->pSprites_170_ + 0x2d0), 1, 1);
+            ((OBJSpriteSet*)((int)battleUI->spriteSet_11c_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_ + 0x2a8), 1, 1);
+            ((OBJSpriteSet*)((int)battleUI->spriteSet_11c_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_ + 0x2d0), 1, 1);
             loader->RemoveTask(battleUI->loadTaskId_90c_);
             battleUI->loadTaskId_90c_ = -1;
             battleUI->step_908_++;
@@ -480,7 +480,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
             battleUI->bgLayerCount_23a_ = 1;
             SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)battleUI->windowManager_188_, (TextWindow_0205cf78_2*)battleUI->textWindows_284_, 7);
             battleUI->step_908_++;
-            battleUI->unknown_1d72_ |= 0x40;
+            battleUI->flags_1d72_ |= 0x40;
         }
     } else if (battleUI->step_908_ == 7) {
         LoadPartyMemberColors_020dc7e8(0, -1);
