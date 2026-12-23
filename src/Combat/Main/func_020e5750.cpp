@@ -19,7 +19,7 @@ struct Struct_020e5750 {
 };
 struct Struct_020e5750_2;
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_020e587c(struct Struct_020e5750_2* arg0, struct Struct_020e5750* arg1);
 
 extern void* gMovieSubtitleScriptContext_021536c4[2];

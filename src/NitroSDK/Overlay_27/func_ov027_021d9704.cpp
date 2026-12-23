@@ -15,8 +15,8 @@
 extern void *gMultibootParent_ov027_021e33ec;
 extern unsigned char data_ov027_021dd8e0;
 
-extern "C" void VectorizedMemset(void *dst, int val, int size);
-extern "C" void VectorizedInvertedMemcpy(const void *src, void *dst, int size);
+extern "C" void VectorizedMemset(void *arg0, int arg1, int arg2);
+extern "C" void VectorizedInvertedMemcpy(const void *arg0, void *arg1, int arg2);
 
 struct Struct_ov027_021d9704 {
 	unsigned char unknown_0_;

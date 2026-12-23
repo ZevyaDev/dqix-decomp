@@ -48,7 +48,7 @@ extern "C" const unsigned char gEquipMenuSlots_ov005_0215cc0c[];
 
 extern "C" int GetEquippedItem_02052df8(Struct_02052df8* gameObject, int slot);
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* arg0);
 extern "C" void SetEquippedItem_02052d7c(Struct_02052df8* gameObject, int slot, short itemId);
 extern "C" void SetEquipment_0208358c(Struct_ov005_0215840c_2* memberData, Struct_ov005_021556e4* item, int explicitRecordIndex);
 extern "C" void UnequipCategory_02083738(Struct_ov005_0215840c_2* memberData, int category);
