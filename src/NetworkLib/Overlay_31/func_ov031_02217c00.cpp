@@ -36,7 +36,7 @@ struct Struct_ov031_02217c00_2 {
 extern "C" int func_ov031_022187a4(char*, void*, int);
 extern "C" int func_ov031_022188e4(Struct_ov031_02217c00_2*, const char*);
 extern "C" int func_ov031_02218468(Struct_ov031_02217c00_2*);
-extern const char data_ov031_02249db4[];
+extern const char gHTTPReceiveBufferAllocDebugLabel_ov031_02249db4[];
 extern const char data_ov031_02249dcc[];
 
 static inline Struct_ov031_02217c00_2::Header* inline_ov031_02217c00(Struct_ov031_02217c00_2* arg0) {
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov031_02217c00(Struct_ov031_02217c00_2* arg0, Struct_ov0
     arg0->unknown_1a08_.unknown_28_ = -1;
     arg0->unknown_1a08_.unknown_2c_ = -1;
     arg0->unknown_1000_.unknown_4_ = *arg1;
-    arg0->unknown_19cc_ = var0(data_ov031_02249db4, 0xb68);
+    arg0->unknown_19cc_ = var0(gHTTPReceiveBufferAllocDebugLabel_ov031_02249db4, 0xb68);
     if (!arg0->unknown_19cc_) {
         arg0->unknown_1000_.unknown_20_ = 1;
         return 1;

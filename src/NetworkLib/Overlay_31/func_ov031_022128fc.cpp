@@ -26,8 +26,8 @@ struct Struct_ov031_022128fc {
 };
 
 extern Struct_ov031_022128fc* data_ov031_0224e5c0;
-extern const char data_ov031_02249a8c[];
-extern const char data_ov031_02249aa0[];
+extern const char gDownloadURLWithoutHost_ov031_02249a8c[];
+extern const char gDownloadURLFormat_ov031_02249aa0[];
 
 // USA: func_ov031_022128fc
 extern "C" ARM void func_ov031_022128fc() {
@@ -38,11 +38,11 @@ extern "C" ARM void func_ov031_022128fc() {
         if (var2 == 3) {
             Struct_ov031_022128fc* var3 = data_ov031_0224e5c0;
             unsigned int var4 = strlen(var3->unknown_50_);
-            if (var4 + strlen(data_ov031_02249a8c) > 255) {
+            if (var4 + strlen(gDownloadURLWithoutHost_ov031_02249a8c) > 255) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }
-            FormatToSizedBuffer_020c7170(var0, 256, data_ov031_02249aa0, var3->unknown_50_);
+            FormatToSizedBuffer_020c7170(var0, 256, gDownloadURLFormat_ov031_02249aa0, var3->unknown_50_);
             var3 = data_ov031_0224e5c0;
             int var5 = strlen(var3->unknown_91_);
             if (func_ov031_0221aae4((int)var3->unknown_91_, var5, var1, 400) < 0) {

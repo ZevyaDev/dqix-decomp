@@ -13,14 +13,14 @@ extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* c
 extern "C" void func_ov031_02236900(void);
 
 extern void* data_ov031_02290d00;
-extern char data_ov031_0224be60[];
+extern char gWifiSetupSoundDataFileName_ov031_0224be60[];
 
 // USA: func_ov031_0223677c
 extern "C" ARM void func_ov031_0223677c(void) {
 	data_ov031_02290d00 = AllocateZeroedMemory_ov031_0223cf4c(0xa0, 4);
 
 	unsigned int var0;
-	void* var1 = LoadFile_ov031_0223b61c(data_ov031_0224be60, &var0, 0x20);
+	void* var1 = LoadFile_ov031_0223b61c(gWifiSetupSoundDataFileName_ov031_0224be60, &var0, 0x20);
 	*(void**)((char*)data_ov031_02290d00 + 0x98) = var1;
 	func_020bbd14(var1);
 

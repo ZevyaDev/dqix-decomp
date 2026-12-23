@@ -22,9 +22,9 @@ struct Struct_ov031_02290d18_10 {
 };
 
 extern Struct_ov031_02290d18_10 data_ov031_02290d18 __attribute__((aligned(4)));
-extern const char data_ov031_0224c34c[];
-extern const char data_ov031_0224c378[];
-extern const char data_ov031_0224c3a4[];
+extern const char gWirelessChildConnectedLogFormat_ov031_0224c34c[];
+extern const char gWirelessChildDisconnectedLogFormat_ov031_0224c378[];
+extern const char gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4[];
 extern "C" void func_ov031_022393e4(int arg0);
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_ov031_02239724(void);
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
     unsigned short var1 = arg0->unknown_8_;
     switch (var1) {
     case 7:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, data_ov031_0224c34c, arg0->unknown_10_);
+        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildConnectedLogFormat_ov031_0224c34c, arg0->unknown_10_);
         if (data_ov031_02290d18.unknown_4_->unknown_4c_ && data_ov031_02290d18.unknown_4_->unknown_4c_(arg0) == 0) {
             int var2 = func_020d559c(0, arg0->unknown_10_);
             if (var2 == 2) return;
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
         data_ov031_02290d18.unknown_4_->unknown_52_ |= var0;
         break;
     case 9:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, data_ov031_0224c378, arg0->unknown_10_);
+        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildDisconnectedLogFormat_ov031_0224c378, arg0->unknown_10_);
         data_ov031_02290d18.unknown_4_->unknown_52_ &= ~var0;
         break;
     case 0:
@@ -61,6 +61,6 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
     case 2:
         break;
     default:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, data_ov031_0224c3a4, var1);
+        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4, var1);
     }
 }

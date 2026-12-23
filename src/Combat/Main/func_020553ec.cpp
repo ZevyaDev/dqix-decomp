@@ -23,7 +23,7 @@ extern "C" void InitBeffResource_02054f80(void* beffResource);
 extern "C" ARM int func_02055180(void* arg0, void* arg1, void* arg2, void* arg3);
 
 extern const char data_020f04b4[];
-extern const char data_020f04b8[];
+extern const char gBeffExtension_020f04b8[];
 
 // USA: LoadEffectResourceArchive_020553ec
 extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId, void* allocator, void* fileData, unsigned int fileSize) {
@@ -58,7 +58,7 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
         unsigned int fileIndex;
         for (fileIndex = 0; PrepareReadFileInNARCByID(&machine, &narc, fileIndex); fileIndex++) {
             NitroVM_WriteOutFilePath(&machine, filePath, sizeof(filePath));
-            if (strstr(filePath, data_020f04b8)) {
+            if (strstr(filePath, gBeffExtension_020f04b8)) {
                 const void* beffFile = narc.GetFileByIndex(fileIndex);
                 unsigned int beffFileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
                 unsigned int var8 = beffFileSize;

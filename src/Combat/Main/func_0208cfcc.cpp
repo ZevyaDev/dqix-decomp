@@ -33,10 +33,10 @@ struct QuestDisplay_02065990_2 {
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 #if defined(jpn)
-extern char data_020f12cc[];
+extern char gQuestDisplaySpritePath_jpn_020f12cc[];
 #endif
-extern char data_020f11eb[];
-extern char data_020f11fe[];
+extern char gQuestDisplaySpritePath_020f11eb[];
+extern char gQuestDisplaySpriteFileName_020f11fe[];
 extern char gSoundEffectManager_02108760[];
 void SetSubBrightness(GameResources*, int, int);
 extern "C" void ReloadQuestDisplay_0208bf28(QuestDisplay_02065990_2*, int, unsigned char);
@@ -61,9 +61,9 @@ extern "C" ARM void func_0208cfcc(QuestDisplay_02065990_2* arg0) {
         else if (var3) {
             SetSubBrightness(var2, -4, 4);
 #if defined(jpn)
-            arg0->unknown_c0_ = var1->QueueLoadFile(data_020f12cc, 0);
+            arg0->unknown_c0_ = var1->QueueLoadFile(gQuestDisplaySpritePath_jpn_020f12cc, 0);
 #else
-            arg0->unknown_c0_ = var1->QueueLoadFileInGP2(data_020f11eb, data_020f11fe, 0);
+            arg0->unknown_c0_ = var1->QueueLoadFileInGP2(gQuestDisplaySpritePath_020f11eb, gQuestDisplaySpriteFileName_020f11fe, 0);
 #endif
             arg0->subStep_d5_++;
         } else {

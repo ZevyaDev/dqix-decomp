@@ -6,8 +6,8 @@ struct Struct_ov031_02218b8c { char* unknown_0_; char* unknown_4_; };
 struct Struct_ov031_02218b8c_2 { Struct_ov031_02218b8c* unknown_0_; int unknown_4_; int unknown_8_; };
 extern char data_ov031_02249df8[];
 extern char data_ov031_02249fb8[];
-extern char data_ov031_02249fbc[];
-extern char data_ov031_02249fc8[];
+extern char gHTTPResultKey_ov031_02249fbc[];
+extern char gHTTPOKStatusCode_ov031_02249fc8[];
 extern char data_ov031_02249e28[];
 extern char data_ov031_02249fcc[];
 extern char data_ov031_02249fd0[];
@@ -46,12 +46,12 @@ extern "C" ARM int func_ov031_02218b8c(void* arg0, int arg1) {
     if (var4 == NULL) return 0;
     var5 = var4[4];
     var4[4] = 0;
-    if (func_ov031_02218a38(arg0, &var0, data_ov031_02249fbc, var4 + 1) != 1) {
+    if (func_ov031_02218a38(arg0, &var0, gHTTPResultKey_ov031_02249fbc, var4 + 1) != 1) {
         var4[4] = var5;
         return 0;
     }
     var4[4] = var5;
-    if (arg1 == 1 || strncmp(var4 + 1, data_ov031_02249fc8, 3) != 0) return 1;
+    if (arg1 == 1 || strncmp(var4 + 1, gHTTPOKStatusCode_ov031_02249fc8, 3) != 0) return 1;
     var9 = strstr(var4 + 5, data_ov031_02249e28);
     if (var9 == NULL) return 0;
     var9 += 2;

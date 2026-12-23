@@ -16,10 +16,10 @@ extern "C" int AllocateFromMainHeapFreeingFileTables_020a36cc(void** outBlock, u
 extern "C" void func_020c9be0(void);
 
 #if defined(jpn)
-extern const char data_020f1bf4[];
+extern const char gTreasureMapLanguageDataPath_jpn_020f1bf4[];
 #endif
-extern const char data_020f1a9c[];
-extern const char data_020f1ab0[];
+extern const char gTreasureMapLanguageDataPath_020f1a9c[];
+extern const char gTreasureMapLanguageDataFileName_020f1ab0[];
 
 // USA: func_020a3720
 extern "C" ARM int func_020a3720(void) {
@@ -47,10 +47,10 @@ extern "C" ARM int func_020a3720(void) {
 
     unsigned int var3 = 0;
 #if defined(jpn)
-    if (!LoadFileIntoMemory(data_020f1bf4, var2, &var3)) return 0;
+    if (!LoadFileIntoMemory(gTreasureMapLanguageDataPath_jpn_020f1bf4, var2, &var3)) return 0;
 #else
     BackgroundLoader::AddLockGlobal();
-    void* var4 = ExtractFileFromGP2((const char*)(data_020f1a9c), (const char*)(data_020f1ab0), (unsigned int*)(&var3));
+    void* var4 = ExtractFileFromGP2((const char*)(gTreasureMapLanguageDataPath_020f1a9c), (const char*)(gTreasureMapLanguageDataFileName_020f1ab0), (unsigned int*)(&var3));
     memcpy(var2, var4, var3);
     if (var3 > 0x2000) {
         func_020c9be0();

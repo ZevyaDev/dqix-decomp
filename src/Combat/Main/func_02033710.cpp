@@ -9,7 +9,7 @@ extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 int fix32SignedAngleDistance(int a, int b);
 struct Vector3i;
 
-extern char data_020efa3c;
+extern char gRunAnimationName_020efa3c;
 
 struct Struct_02033710_2 { int unknown_0_; int y_4_; int unknown_8_; };
 struct Struct_02033710_3 { unsigned short unknown_0_0_ : 15; unsigned short isTurnAnimated_1_7_ : 1; };
@@ -63,7 +63,7 @@ extern "C" ARM void UpdateGameObjectTurn_02033710(struct Struct_020332ac_2* obje
                 object->unknown_c4_.isTurnAnimated_1_7_ = 0;
                 if (object->motion_be_ == 0) {
                     if (object->pActiveAnimationRecord_14_ != NULL) {
-                        if (strcmp(object->pActiveAnimationRecord_14_, &data_020efa3c) == 0) {
+                        if (strcmp(object->pActiveAnimationRecord_14_, &gRunAnimationName_020efa3c) == 0) {
                             SetMotion_02033b88((struct Struct_02010604*)object, 0);
                         }
                     }

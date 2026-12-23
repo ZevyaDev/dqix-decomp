@@ -76,7 +76,7 @@ struct Struct_ov031_02223c08_2 {
 };
 extern Struct_ov031_02223c08_2* gKeyboard_ov031_02250bfc;
 extern const unsigned char data_ov031_022489bc[4];
-extern const unsigned char data_ov031_022489b4[2];
+extern const unsigned char gCancelAndOKButtonSpriteIds_ov031_022489b4[2];
 extern unsigned short* data_ov031_0224b430[3];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" Struct_ov031_02222b0c_4* CreateSpriteOAMEntry_ov031_0223be44(int, int);
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov031_02223c08() {
         inline_ov031_02223c08_2(gKeyboard_ov031_02250bfc->unknown_ec_[var3], 3);
     }
     for (var3 = 0; var3 < 2; ++var3) {
-        gKeyboard_ov031_02250bfc->unknown_fc_[var3] = CreateSprite_ov031_0223be70(0, data_ov031_022489b4[var3], 1);
+        gKeyboard_ov031_02250bfc->unknown_fc_[var3] = CreateSprite_ov031_0223be70(0, gCancelAndOKButtonSpriteIds_ov031_022489b4[var3], 1);
         func_ov031_0223bab4(gKeyboard_ov031_02250bfc->unknown_fc_[var3], -1, 0x200, 0);
         SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->unknown_fc_[var3], -1, 3);
     }

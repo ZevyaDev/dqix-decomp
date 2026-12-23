@@ -2,11 +2,11 @@
 #include "Resource/StringList.h"
 
 #if defined(jpn)
-extern const char data_020f2b82[];
+extern const char gActionDescriptionPath_jpn_020f2b82[];
 #else
 
-extern const char data_020f2994[];
-extern const char data_020f29a8[];
+extern const char gActionDescriptionPath_020f2994[];
+extern const char gActionDescriptionFileName_020f29a8[];
 #endif
 
 // JPN: func_020dea34
@@ -18,10 +18,10 @@ extern "C" ARM void GetActionDescription_020dd040(int actionId, char* buffer) {
 #endif
     if (actionId > 0 && buffer != NULL) {
 #if defined(jpn)
-        natPath = data_020f2b82;
+        natPath = gActionDescriptionPath_jpn_020f2b82;
 #else
-        gp2Path = data_020f2994;
-        natPath = data_020f29a8;
+        gp2Path = gActionDescriptionPath_020f2994;
+        natPath = gActionDescriptionFileName_020f29a8;
 #endif
         buffer[0] = 0;
         StringList stringList;

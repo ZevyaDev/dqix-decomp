@@ -63,11 +63,10 @@ extern "C" void __clear(void*, int);
 
 #if defined(jpn)
 extern "C" int func_020e0484(void*, SafeAllocator*, const char*, unsigned short*, unsigned short, bool);
-#define data_020e6df0 data_020e7694
 #endif
 
 extern const unsigned char data_020e6e44[15];
-extern const Struct_020e6df0 data_020e6df0;
+extern const Struct_020e6df0 gGrottoChestLootFileName_020e6df0;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 
@@ -195,7 +194,7 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
         int var29;
 
         var18.CreateTypeA(var19, sizeof(var19));
-        var21 = data_020e6df0;
+        var21 = gGrottoChestLootFileName_020e6df0;
         if (GetFileInNarcPermissive(arg1, var21.unknown_0_, &var22, &var23)) {
             var20.Reset();
             var20.LoadFromScript(&var18, var22, var23);

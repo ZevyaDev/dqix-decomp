@@ -18,9 +18,9 @@ struct Struct_0205ab78;
 extern "C" void func_020c9be0(void);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern const char data_020f290c;
-extern const char data_020f2925;
-extern const char data_020f2936;
+extern const char gLoadingSpritePath_020f290c;
+extern const char gLoadingCharacterDataFileName_020f2925;
+extern const char gLoadingPaletteFileName_020f2936;
 
 struct Struct_020db0f0 {
     char unknown_0_[0x10];
@@ -60,12 +60,12 @@ extern "C" ARM void func_020db0f0(Struct_02000c9c_18* arg0) {
     var7 = g_fileScratchSpace;
 
     var0 = 0;
-    LoadFileIntoMemory(&data_020f290c, var7, &var0);
+    LoadFileIntoMemory(&gLoadingSpritePath_020f290c, var7, &var0);
 
     var1 = 0;
     var2 = 0;
-    var3 = (char*)(GetFileInPAC((void*)(var7), (const char*)((char*)&data_020f2925), (unsigned int*)(&var1)));
-    var4 = (Struct_0205ab78*)GetFileInPAC((void*)(var7), (const char*)((char*)&data_020f2936), (unsigned int*)(&var2));
+    var3 = (char*)(GetFileInPAC((void*)(var7), (const char*)((char*)&gLoadingCharacterDataFileName_020f2925), (unsigned int*)(&var1)));
+    var4 = (Struct_0205ab78*)GetFileInPAC((void*)(var7), (const char*)((char*)&gLoadingPaletteFileName_020f2936), (unsigned int*)(&var2));
 
     var5 = NULL;
     if (!((int)Nitro2D_GetCharacter((void*)(var3), (Nitro2DCharacter**)((void**)&var5)))) {

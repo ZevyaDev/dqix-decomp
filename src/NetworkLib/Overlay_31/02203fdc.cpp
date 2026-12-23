@@ -30,7 +30,7 @@ struct Struct_ov031_0224c980_2 {
 };
 extern Struct_ov031_0224c980_2 gIPStack_ov031_0224c980;
 extern unsigned char gMACAddress_ov031_0224ce68[];
-extern const char data_ov031_02249698[];
+extern const char gDHCPHostName_ov031_02249698[];
 
 enum Enum_ov031_02203fdc {
     Enum_ov031_02203fdc_12 = 12,
@@ -68,7 +68,7 @@ extern "C" ARM unsigned char* func_ov031_02203fdc(void* arg0, int arg1, int* arg
     VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 + 0xf6, 6);
     var0[0xfc] = Enum_ov031_02203fdc_12;
     var0[0xfd] = 10;
-    VectorizedInvertedMemcpy(data_ov031_02249698, var0 + 0xfe, 10);
+    VectorizedInvertedMemcpy(gDHCPHostName_ov031_02249698, var0 + 0xfe, 10);
     var0[0x108] = Enum_ov031_02203fdc_55;
     var0[0x109] = 3;
     var0[0x10a] = 1;

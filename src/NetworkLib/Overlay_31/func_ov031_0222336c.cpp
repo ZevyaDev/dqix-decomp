@@ -10,7 +10,7 @@ extern "C" void DrawTextInBox_ov031_0223c980(int textLayer, int x, int y, int wi
 extern "C" ARM void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 
 extern unsigned char data_ov031_02250bac;
-extern int data_ov031_0224b1dc;
+extern int gSubScreenMessageBGScreenDataFileName_ov031_0224b1dc;
 extern void* gWifiSetupMessages_ov031_02290c4c;
 
 // USA: ShowSubScreenMessage_ov031_0222336c
@@ -18,7 +18,7 @@ extern "C" ARM int ShowSubScreenMessage_ov031_0222336c(int messageIndex, int dig
 	if (data_ov031_02250bac != 0) {
 		return 0;
 	}
-	LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224b1dc, (void*)LoadToSubBG0ScreenData);
+	LoadFileToVRAM_ov031_022234d8((int)&gSubScreenMessageBGScreenDataFileName_ov031_0224b1dc, (void*)LoadToSubBG0ScreenData);
 	*(int*)0x4001010 = 0x1920000;
 	int textLayer = OpenScreenTextLayer_ov031_0223c560(1, 0);
 	int text = func_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);

@@ -24,9 +24,9 @@ extern "C" void __clear(void*, int);
 extern "C" int sprintf(char*, const char*, ...);
 
 extern int data_020f1308;
-extern char data_020f1330[];
-extern char data_020f134a[];
-extern char data_020f1356[];
+extern char gFieldItemArchivePath_020f1330[];
+extern char gFieldItemRespawnSettingsFileName_020f134a[];
+extern char gFieldItemAreaFileNameFormat_020f1356[];
 
 struct Struct_0208ea10_3 {
     unsigned int unknown_0_0_ : 9;
@@ -68,8 +68,8 @@ extern "C" ARM void func_0208ea10(void* arg0, int arg1) {
     __clear(var2, 0x40);
     var3 = 0;
 
-    if (LoadFileIntoMemory(data_020f1330, g_fileScratchSpace, &var3) != 0) {
-        if (GetFileInNarc(g_fileScratchSpace, data_020f134a, &var5, &var4, 0) != 0) {
+    if (LoadFileIntoMemory(gFieldItemArchivePath_020f1330, g_fileScratchSpace, &var3) != 0) {
+        if (GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f134a, &var5, &var4, 0) != 0) {
             ((Script*)((struct Struct_0208ea10_2*)var0))->Initialize();
             ((Script*)((struct Struct_0208ea10_2*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
             ((Script*)((struct Struct_0208ea10_2*)var0))->Load(var5, var4);
@@ -79,7 +79,7 @@ extern "C" ARM void func_0208ea10(void* arg0, int arg1) {
 
         int var7;
         for (var7 = 1; var7 <= 0x3f; var7++) {
-            sprintf(var2, data_020f1356, var7);
+            sprintf(var2, gFieldItemAreaFileNameFormat_020f1356, var7);
             var3 = 0;
             if (GetFileInNarc(g_fileScratchSpace, var2, &var5, &var4, 0) != 0) {
                 ((Script*)((struct Struct_0208ea10_2*)var1))->Initialize();

@@ -15,7 +15,7 @@ extern "C" int func_ov031_0223dfd0(void);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void func_ov031_02227468(void);
 
-extern int data_ov031_0224b608;
+extern int gAccountServerURL_ov031_0224b608;
 
 struct Struct_ov031_02250c0c {
 	unsigned char language_0_;
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov031_02226fe4(void* arg0, int arg1, unsigned int arg2) 
 		return -1;
 	}
 	int var0 = func_ov031_022167b8();
-	func_ov031_022167a8((int)&data_ov031_0224b608);
+	func_ov031_022167a8((int)&gAccountServerURL_ov031_0224b608);
 	gWifiSetup_ov031_02250c0c.unknown_1_ = 0;
 	func_ov031_02227128();
 	func_ov031_022271f0();

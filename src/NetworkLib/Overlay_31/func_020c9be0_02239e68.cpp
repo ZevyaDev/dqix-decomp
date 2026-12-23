@@ -25,7 +25,7 @@ extern Struct_ov031_02290d18 data_ov031_02290d18;
 extern "C" ARM void func_020c9be0(void);
 extern "C" ARM void func_ov031_02239368(int arg0);
 extern "C" ARM unsigned short func_ov031_02239ee0(unsigned short arg0);
-extern void* data_ov031_0224c464;
+extern void* gDecidedChannelLogFormat_ov031_0224c464;
 
 // USA: func_ov031_02239e68
 extern "C" ARM unsigned short func_ov031_02239e68(void) {
@@ -39,7 +39,7 @@ extern "C" ARM unsigned short func_ov031_02239e68(void) {
 	data_ov031_02290d18.unknown_4_->unknown_5c_ = var0;
 
 	if (data_ov031_02290d18.unknown_0_) {
-		data_ov031_02290d18.unknown_0_(0x8000000, &data_ov031_0224c464, data_ov031_02290d18.unknown_4_->unknown_5c_);
+		data_ov031_02290d18.unknown_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, data_ov031_02290d18.unknown_4_->unknown_5c_);
 	}
 
 	return data_ov031_02290d18.unknown_4_->unknown_5c_;

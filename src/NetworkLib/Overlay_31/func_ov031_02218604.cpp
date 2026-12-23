@@ -5,8 +5,8 @@ extern "C" int func_ov031_0221aae4(unsigned char* arg0, unsigned int arg1, char*
 extern "C" int func_ov031_0221883c(void* arg0, void* arg1, int arg2);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
-extern const char data_ov031_02249edc[];
-extern const char data_ov031_02249ee0[];
+extern const char gFirstFormFieldFormat_ov031_02249edc[];
+extern const char gNextFormFieldFormat_ov031_02249ee0[];
 
 struct Struct_ov031_02218604 {
     char* unknown_0_;
@@ -25,7 +25,7 @@ struct Struct_ov031_02218604_2 {
 extern "C" ARM int func_ov031_02218604(Struct_ov031_02218604_2* arg0, const char* arg1, void* arg2, int arg3) {
     int var0;
     Struct_ov031_02218604* var1 = &arg0->unknown_19f8_;
-    const char* var2 = arg0->unknown_19f4_ == 0 ? data_ov031_02249edc : data_ov031_02249ee0;
+    const char* var2 = arg0->unknown_19f4_ == 0 ? gFirstFormFieldFormat_ov031_02249edc : gNextFormFieldFormat_ov031_02249ee0;
     int var3;
     int var4;
     int var5;

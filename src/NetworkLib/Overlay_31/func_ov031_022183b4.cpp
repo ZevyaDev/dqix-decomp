@@ -6,8 +6,8 @@ struct Struct_ov031_022183b4;
 extern "C" void func_ov031_02218f18(void* arg0, Struct_ov031_022183b4* arg1, int arg2);
 extern "C" void func_ov031_022187fc(int arg0, void* arg1);
 
-extern int data_ov031_02249e2c;
-extern int data_ov031_02249e44;
+extern int gHTTPReceiveBufferFreeDebugLabel_ov031_02249e2c;
+extern int gHTTPSendBufferFreeDebugLabel_ov031_02249e44;
 
 typedef void (*Type_ov031_022183b4)(void*, int, int);
 
@@ -23,13 +23,13 @@ extern "C" ARM void func_ov031_022183b4(void* arg0) {
 
 	int var2 = *(int*)(var0 + 0x19cc);
 	if (var2 != 0) {
-		var1(&data_ov031_02249e2c, var2, 0);
+		var1(&gHTTPReceiveBufferFreeDebugLabel_ov031_02249e2c, var2, 0);
 		*(int*)(var0 + 0x19cc) = 0;
 	}
 
 	int var3 = *(int*)(var0 + 0x19d0);
 	if (var3 != 0) {
-		var1(&data_ov031_02249e44, var3, 0);
+		var1(&gHTTPSendBufferFreeDebugLabel_ov031_02249e44, var3, 0);
 		*(int*)(var0 + 0x19d0) = 0;
 	}
 

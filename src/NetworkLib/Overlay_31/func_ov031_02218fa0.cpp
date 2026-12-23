@@ -16,7 +16,7 @@ struct Struct_ov031_0224e60c {
 };
 
 extern Struct_ov031_0224e60c gConnectionTest_ov031_0224e60c;
-extern unsigned char data_ov031_0224a038;
+extern unsigned char gConnectionTestAllocDebugLabel_ov031_0224a038;
 extern unsigned char data_ov031_0224a04c;
 extern "C" void VectorizedMemset(void* dst, int val, int size);
 struct Struct_01ffd34c;
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov031_02218fa0(Struct_ov031_02218fa0* arg0) {
     if (gConnectionTest_ov031_0224e60c.unknown_0_ != NULL) {
         return 4;
     }
-    void* var1 = var0(&data_ov031_0224a038, 0x11f4);
+    void* var1 = var0(&gConnectionTestAllocDebugLabel_ov031_0224a038, 0x11f4);
     gConnectionTest_ov031_0224e60c.unknown_0_ = var1;
     if (var1 == NULL) {
         return 4;

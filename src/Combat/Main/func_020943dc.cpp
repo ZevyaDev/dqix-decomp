@@ -26,7 +26,7 @@ struct Struct_020943dc {
 extern "C" Struct_02046574_2* GetMessageWindow_020421a0();
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" void func_020474a8(Struct_02046574_2*, int, char*, char*);
-extern const char data_020f146e[];
+extern const char gMultiplayerNoticeStringPath_jpn_020f146e[];
 
 extern "C" ARM int func_020943dc(Struct_020943dc* arg0) {
     if (!(arg0->unknown_13d_ & 1)) return 0;
@@ -36,7 +36,7 @@ extern "C" ARM int func_020943dc(Struct_020943dc* arg0) {
             var0->RemoveTask(arg0->unknown_100_);
             arg0->unknown_100_ = -1;
         }
-        arg0->unknown_100_ = var0->QueueLoadFile(data_020f146e, 0);
+        arg0->unknown_100_ = var0->QueueLoadFile(gMultiplayerNoticeStringPath_jpn_020f146e, 0);
         ++arg0->unknown_138_0_;
     } else if (arg0->unknown_138_0_ == 1) {
         if (var0->GetTaskStatus(arg0->unknown_100_)) {
@@ -89,8 +89,8 @@ struct Struct_020943dc {
 extern "C" Struct_02046574_2* GetMessageWindow_020421a0();
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" void func_02046608(Struct_02046574_2*, int, char*, char*, int, int, unsigned char);
-extern const char data_020f13aa[];
-extern const char data_020f13c5[];
+extern const char gMultiplayerNoticeStringPath_020f13aa[];
+extern const char gMultiplayerNoticeStringFileName_020f13c5[];
 
 // USA: func_020943dc
 extern "C" ARM int func_020943dc(Struct_020943dc* arg0) {
@@ -101,7 +101,7 @@ extern "C" ARM int func_020943dc(Struct_020943dc* arg0) {
             var7->RemoveTask(arg0->unknown_340_);
             arg0->unknown_340_ = -1;
         }
-        arg0->unknown_340_ = var7->QueueLoadFileInGP2(data_020f13aa, data_020f13c5, 0);
+        arg0->unknown_340_ = var7->QueueLoadFileInGP2(gMultiplayerNoticeStringPath_020f13aa, gMultiplayerNoticeStringFileName_020f13c5, 0);
         ++arg0->unknown_3c8_0_;
     } else if (arg0->unknown_3c8_0_ == 1) {
         if (var7->GetTaskStatus(arg0->unknown_340_)) {

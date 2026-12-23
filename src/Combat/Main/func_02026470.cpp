@@ -4,11 +4,8 @@
 
 extern "C" int func_020420e8(char*, int);
 
-#if defined(jpn)
-#define data_020ef6c5 data_020ef5b0
-#endif
 extern char data_020ef6b5;
-extern char data_020ef6c5;
+extern char gSubScreenMapLevelFormat_020ef6c5;
 
 // USA: SetSubScreenMapLevel_02026470
 extern "C" ARM void SetSubScreenMapLevel_02026470(void* display, int level) {
@@ -16,10 +13,10 @@ extern "C" ARM void SetSubScreenMapLevel_02026470(void* display, int level) {
         strcpy((char*)display + 0x5f4, &data_020ef6b5);
     } else {
 #if defined(jpn)
-        sprintf((char*)display + 0x5f4, &data_020ef6c5, level);
+        sprintf((char*)display + 0x5f4, &gSubScreenMapLevelFormat_020ef6c5, level);
 #else
         const char* levelPrefix = (const char*)((int)GetGameString((eGameString)(0x3f3)));
-        sprintf((char*)display + 0x5f4, &data_020ef6c5, levelPrefix, level);
+        sprintf((char*)display + 0x5f4, &gSubScreenMapLevelFormat_020ef6c5, levelPrefix, level);
 #endif
     }
 #if !defined(jpn)

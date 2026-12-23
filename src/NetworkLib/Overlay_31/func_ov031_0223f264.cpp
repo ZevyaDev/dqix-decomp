@@ -4,9 +4,9 @@ typedef void* (*Type_ov031_02212c3c)(int, int);
 extern Type_ov031_02212c3c data_ov031_02290dac;
 extern void (*data_ov031_02290dc0)(void*);
 extern int data_ov031_02290dbc;
-extern int data_ov031_02249424;
+extern int gListActionValue_ov031_02249424;
 extern int data_ov031_0224c748;
-extern int data_ov031_0224c750;
+extern int gEntryCountKey_ov031_0224c750;
 
 extern "C" {
 	int func_ov031_0223fb98(void* arg0, int arg1);
@@ -67,7 +67,7 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 
 	struct Struct_ov031_0223f264* var9;
 	void* var10;
-	if (!func_ov031_0223ede0((void**)&var9, &var10, &data_ov031_02249424, var2, var1, 0)) {
+	if (!func_ov031_0223ede0((void**)&var9, &var10, &gListActionValue_ov031_02249424, var2, var1, 0)) {
 		data_ov031_02290dc0(var7);
 		data_ov031_02290dc0(var4);
 		data_ov031_02290dc0(var2);
@@ -77,7 +77,7 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 	if (!func_ov031_02240074(var10, &data_ov031_0224c748, (int)var4)) {
 		goto fail;
 	}
-	if (!func_ov031_02240074(var10, &data_ov031_0224c750, (int)var7)) {
+	if (!func_ov031_02240074(var10, &gEntryCountKey_ov031_0224c750, (int)var7)) {
 		goto fail;
 	}
 	var9->unknown_4_ = 2;

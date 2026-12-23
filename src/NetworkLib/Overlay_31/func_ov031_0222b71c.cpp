@@ -3,8 +3,8 @@
 
 struct Struct_ov031_02248e43 { char unknown_0_[25]; };
 struct Struct_ov031_02248e2d { char unknown_0_[22]; };
-extern const Struct_ov031_02248e43 data_ov031_02248e43;
-extern const Struct_ov031_02248e2d data_ov031_02248e2d;
+extern const Struct_ov031_02248e43 gAccessPointListMainBG2ScreenDataFileName_ov031_02248e43;
+extern const Struct_ov031_02248e2d gAccessPointListChosenButtonPaletteFileName_ov031_02248e2d;
 extern char data_ov031_0224b9f4[];
 extern "C" void LoadFileToVRAM_ov031_022234d8(void*, void (*)(const void*, unsigned int, unsigned int));
 extern "C" void* GetLocalizedPath_ov031_02223478(const char*);
@@ -33,8 +33,8 @@ struct Struct_ov031_0222b71c_3 { Struct_ov031_0222b71c_2 unknown_0_[4]; };
 
 // USA: func_ov031_0222b71c
 extern "C" ARM void func_ov031_0222b71c() {
-    Struct_ov031_02248e43 var0 = data_ov031_02248e43;
-    Struct_ov031_02248e2d var1 = data_ov031_02248e2d;
+    Struct_ov031_02248e43 var0 = gAccessPointListMainBG2ScreenDataFileName_ov031_02248e43;
+    Struct_ov031_02248e2d var1 = gAccessPointListChosenButtonPaletteFileName_ov031_02248e2d;
     LoadFileToVRAM_ov031_022234d8(data_ov031_0224b9f4, LoadToMainBG3ScreenData);
     gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var0.unknown_0_), 0, 4);
     func_ov031_02234ea8(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_4_);

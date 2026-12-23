@@ -4,8 +4,8 @@ typedef void* (*Type_ov031_02212c3c)(int, int);
 extern Type_ov031_02212c3c data_ov031_02290dac;
 extern void (*data_ov031_02290dc0)(void*);
 extern int data_ov031_02290dbc;
-extern int data_ov031_02249430;
-extern int data_ov031_0224c754;
+extern int gContentsActionValue_ov031_02249430;
+extern int gContentsKey_ov031_0224c754;
 
 extern "C" {
 	int func_ov031_0223fb48(const char* arg0);
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 
 	Struct_ov031_0223f528* var3;
 	void* var4;
-	if (!func_ov031_0223ede0((void**)&var3, &var4, &data_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_, arg3)) {
+	if (!func_ov031_0223ede0((void**)&var3, &var4, &gContentsActionValue_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_, arg3)) {
 		data_ov031_02290dc0(var2);
 		return 0;
 	}
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 	if (var1 > 0) {
 		int var5 = func_ov031_0223e454(var2, arg0, var0);
 		((unsigned char*)var2)[var5] = 0;
-		if (!func_ov031_02240074(var4, &data_ov031_0224c754, var2)) {
+		if (!func_ov031_02240074(var4, &gContentsKey_ov031_0224c754, var2)) {
 			goto cleanup;
 		}
 	}

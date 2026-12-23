@@ -24,13 +24,13 @@ struct Struct_ov031_02210988 {
 	char unknown_1bc_[0x1d4 - 0x1bc];
 };
 extern Struct_ov031_02210988* data_ov031_0224e588;
-extern void* data_ov031_022499f8;
+extern void* gDefaultServerHostName_ov031_022499f8;
 
 // USA: func_ov031_02210988
 extern "C" ARM void func_ov031_02210988(void) {
 	unsigned char var0[8];
 
-	void* var1 = &data_ov031_022499f8;
+	void* var1 = &gDefaultServerHostName_ov031_022499f8;
 	int var2 = 0xd68f;
 	int var3 = data_ov031_0224e588->unknown_20_;
 	if (var3 != 0) {

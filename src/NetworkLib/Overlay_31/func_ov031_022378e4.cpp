@@ -35,7 +35,7 @@ struct Struct_ov031_022378e4_4 {
 };
 
 extern Struct_ov031_022378e4_2* gUSBConnectorSearch_ov031_02290d0c;
-extern char data_ov031_02249288[];
+extern char gUSBConnectorSSID_ov031_02249288[];
 
 // USA: func_ov031_022378e4
 extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
     var7 = gUSBConnectorSearch_ov031_02290d0c;
     do {
         var3 = arg0->unknown_10_[var4];
-        if (memcmp(var3->unknown_c_, data_ov031_02249288, 8) == 0 && (var3->unknown_15_ & 1) != 0) {
+        if (memcmp(var3->unknown_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0 && (var3->unknown_15_ & 1) != 0) {
             var6 = var7->unknown_1300_;
             var5 = 0;
             do {

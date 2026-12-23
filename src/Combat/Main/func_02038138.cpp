@@ -12,7 +12,6 @@
 
 #if defined(jpn)
 #define RG(usa, jpn) (jpn)
-#define data_020e780c data_020e8150
 #else
 #define RG(usa, jpn) (usa)
 #endif
@@ -65,7 +64,7 @@ int fix32abs(int);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
 extern "C" short func_020968c4(struct Struct_02038138*);
 
-extern int data_020e780c[8];
+extern int gDPadDirectionAngles_020e780c[8];
 
 // USA: func_02038138
 extern "C" ARM void func_02038138(struct Struct_02038138_4* arg0) {
@@ -143,7 +142,7 @@ extern "C" ARM void func_02038138(struct Struct_02038138_4* arg0) {
         } else {
             SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)arg0, 1);
         }
-        int var9 = data_020e780c[arg0->unknown_250_ - 8];
+        int var9 = gDPadDirectionAngles_020e780c[arg0->unknown_250_ - 8];
         int var10 = fix32ReduceAngle0To2Pi(var9 + GetCameraYaw_0202e7f0(var1));
         if (arg0->unknown_255_ == arg0->unknown_250_) {
             var10 = arg0->unknown_256_;

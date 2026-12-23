@@ -36,8 +36,8 @@ struct Struct_02018300_3;
 struct SoundEffectManager_02108760;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_020f235c[];
-extern char data_020f2371[];
+extern char gTreasureMapTutorialStringPath_020f235c[];
+extern char gTreasureMapTutorialStringFileName_020f2371[];
 extern "C" void func_0202ae18(GameState*);
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void* func_0205ec34();
@@ -55,7 +55,7 @@ extern "C" void* FindStringInList_02072a68(StringList_02072a68_2*, int);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, char*, int);
 #define SHOW_TEXT_020d80b0(d, t) StartMessage_0204500c(d, t, 0)
-extern char data_020f24b8[];
+extern char gTreasureMapTutorialStringPath_jpn_020f24b8[];
 #else
 extern "C" void StartMessage_0204500c(void*, char*, int, int);
 #define SHOW_TEXT_020d80b0(d, t) StartMessage_0204500c(d, t, 0, 0xe3)
@@ -103,9 +103,9 @@ extern "C" ARM void func_020d80b0(Struct_020d80b0_3* arg0) {
         DisableCameraTurning_020a27b8(var7);
         arg0->unknown_14_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x300), 0x300);
 #if defined(jpn)
-        arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_020f24b8, 0);
+        arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTreasureMapTutorialStringPath_jpn_020f24b8, 0);
 #else
-        arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_020f235c, data_020f2371, 0);
+        arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gTreasureMapTutorialStringPath_020f235c, gTreasureMapTutorialStringFileName_020f2371, 0);
 #endif
         arg0->unknown_8_ = 1;
     } else if (arg0->unknown_8_ == 1) {

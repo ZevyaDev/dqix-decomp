@@ -25,7 +25,7 @@ extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
 extern "C" ARM void* __clear(void* arg0, int arg1);
-extern char data_020ef6b6;
+extern char gSubScreenMapTitleFormat_020ef6b6;
 extern "C" int DrawCanvasText_0205b234(void* canvas, int x, int y, char* text, int arg4, int arg5);
 
 #if defined(jpn)
@@ -76,7 +76,7 @@ extern "C" ARM void func_02023218(char* arg0, char* arg1, int arg2) {
     SetCanvasRects_0205b228(&var7, (int)var6, 0x15);
 
     __clear(var8, 0x100);
-    sprintf(var8, &data_020ef6b6, arg0 + 0x5b4, arg0 + 0x5f4);
+    sprintf(var8, &gSubScreenMapTitleFormat_020ef6b6, arg0 + 0x5b4, arg0 + 0x5f4);
 
     DrawCanvasText_0205b234(&var7, (short)var10, 3, var8, 0xf, 0);
 }

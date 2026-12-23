@@ -7,7 +7,7 @@ struct Struct_ov031_0222e224 {
     unsigned char unknown_8_[12];
 };
 
-extern Struct_ov031_02248ee0_3 data_ov031_02248ee0;
+extern Struct_ov031_02248ee0_3 gAddressEntryPageParameters_ov031_02248ee0;
 extern Struct_ov031_0222e224* gAddressEntryPage_ov031_02290c98;
 
 extern "C" void func_ov031_022366d8(unsigned char* arg0, unsigned char* arg1);
@@ -16,7 +16,7 @@ extern "C" int func_ov031_0221b258(unsigned char* arg0);
 
 // USA: func_ov031_0222e224
 extern "C" ARM int func_ov031_0222e224(void) {
-    Struct_ov031_02248ee0_3 var0 = data_ov031_02248ee0;
+    Struct_ov031_02248ee0_3 var0 = gAddressEntryPageParameters_ov031_02248ee0;
     int var1;
     unsigned char var2[4];
     unsigned char* var3;

@@ -11,14 +11,14 @@ struct Struct_ov031_02218468 {
     int unknown_c_;
 };
 
-extern char data_ov031_02249e5c[];
-extern char data_ov031_02249eb0[];
+extern char gPostRequestHeaderFormat_ov031_02249e5c[];
+extern char gGetRequestHeaderFormat_ov031_02249eb0[];
 
 // USA: func_ov031_02218468
 extern "C" ARM int func_ov031_02218468(char* arg0) {
     Struct_ov031_02218468* var0 = (Struct_ov031_02218468*)(arg0 + 0x1f8 + 0x1800);
     int var1 = *(int*)(arg0 + 0x1008);
-    char* var2 = (var1 == 0) ? data_ov031_02249e5c : data_ov031_02249eb0;
+    char* var2 = (var1 == 0) ? gPostRequestHeaderFormat_ov031_02249e5c : gGetRequestHeaderFormat_ov031_02249eb0;
 
     unsigned int var3 = strlen(*(char**)(arg0 + 0x1124));
     unsigned int var4 = strlen(var2);

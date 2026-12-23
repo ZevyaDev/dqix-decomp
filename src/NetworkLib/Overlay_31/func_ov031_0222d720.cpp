@@ -15,7 +15,7 @@ struct Struct_ov031_0222d720_2 {
 };
 
 extern Struct_ov031_02248ef8 data_ov031_02248ef8;
-extern Struct_ov031_02248ee0 data_ov031_02248ee0;
+extern Struct_ov031_02248ee0 gAddressEntryPageParameters_ov031_02248ee0;
 extern Struct_ov031_0222d720_2* gAddressEntryPage_ov031_02290c98;
 extern unsigned char data_ov031_0224ba7c[];
 
@@ -36,11 +36,11 @@ extern "C" void func_ov031_0222d950(void);
 extern "C" ARM void func_ov031_0222d720(void) {
     Struct_ov031_02248ef8 var0 = data_ov031_02248ef8;
     unsigned char var1[5];
-    var1[0] = data_ov031_02248ee0.unknown_8_[0];
-    var1[1] = data_ov031_02248ee0.unknown_8_[1];
-    var1[2] = data_ov031_02248ee0.unknown_8_[2];
-    var1[3] = data_ov031_02248ee0.unknown_8_[3];
-    var1[4] = data_ov031_02248ee0.unknown_8_[4];
+    var1[0] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[0];
+    var1[1] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[1];
+    var1[2] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[2];
+    var1[3] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[3];
+    var1[4] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[4];
     gAddressEntryPage_ov031_02290c98 = (Struct_ov031_0222d720_2*)AllocateZeroedMemory_ov031_0223cf4c(0x18, 4);
 
     int var2;

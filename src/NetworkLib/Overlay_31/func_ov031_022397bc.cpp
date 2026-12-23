@@ -4,8 +4,8 @@ struct Struct_ov031_022397bc_2 { unsigned short unknown_0_; unsigned short unkno
 struct Struct_ov031_022397bc { char unknown_0_[0x40]; int unknown_40_; int unknown_44_; char unknown_48_[0x1398]; char unknown_13e0_[1]; };
 struct Struct_ov031_02290d18_12 { void (*unknown_0_)(unsigned int, void*, ...); Struct_ov031_022397bc* unknown_4_; };
 extern Struct_ov031_02290d18_12 data_ov031_02290d18;
-extern char data_ov031_0224c3c4[];
-extern char data_ov031_0224c3a4[];
+extern char gParentKeySharingFailedDebugLabel_ov031_0224c3c4[];
+extern char gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4[];
 extern "C" void func_ov031_022393e4(int);
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_ov031_022398e8();
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_022397bc(Struct_ov031_022397bc_2* arg0) {
         if (data_ov031_02290d18.unknown_4_->unknown_44_ == 2) {
             if (data_ov031_02290d18.unknown_4_->unknown_40_ == 4) {
                 if (func_ov031_022398e8()) return;
-                if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x08000000, data_ov031_0224c3c4);
+                if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x08000000, gParentKeySharingFailedDebugLabel_ov031_0224c3c4);
                 func_ov031_02239368(9);
                 return;
             } else if (data_ov031_02290d18.unknown_4_->unknown_40_ == 6) {
@@ -46,6 +46,6 @@ extern "C" ARM void func_ov031_022397bc(Struct_ov031_022397bc_2* arg0) {
     case 12:
     case 13:
     default:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x08000000, data_ov031_0224c3a4, arg0->unknown_4_);
+        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x08000000, gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4, arg0->unknown_4_);
     }
 }

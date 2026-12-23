@@ -8,17 +8,17 @@ extern "C" int LoadToMainBG2CharacterData(int arg0, int arg1, unsigned int arg2)
 extern "C" void LoadToMainBGStandardPalette(int src, int dstOffset, unsigned int size);
 extern "C" int LoadToMainBG2ScreenData(int arg0, int arg1, unsigned int arg2);
 
-extern int data_ov031_0224ba80;
-extern int data_ov031_0224ba94;
-extern int data_ov031_0224baac;
-extern int data_ov031_0224bac4;
+extern int gSettingsEntryMainObjPaletteFileName_ov031_0224ba80;
+extern int gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba94;
+extern int gConnectionSetupMainBGPaletteFileName_ov031_0224baac;
+extern int gAddressEntryMainBGScreenDataFileName_ov031_0224bac4;
 
 // USA: func_ov031_0222d894
 extern "C" ARM void func_ov031_0222d894(void) {
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224ba80, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224ba94, (VRAMLoader_ov031_022234d8)LoadToMainBG2CharacterData);
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224baac, (VRAMLoader_ov031_022234d8)LoadToMainBGStandardPalette);
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224bac4, (VRAMLoader_ov031_022234d8)LoadToMainBG2ScreenData);
+    LoadFileToVRAM_ov031_022234d8((int)&gSettingsEntryMainObjPaletteFileName_ov031_0224ba80, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
+    LoadFileToVRAM_ov031_022234d8((int)&gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba94, (VRAMLoader_ov031_022234d8)LoadToMainBG2CharacterData);
+    LoadFileToVRAM_ov031_022234d8((int)&gConnectionSetupMainBGPaletteFileName_ov031_0224baac, (VRAMLoader_ov031_022234d8)LoadToMainBGStandardPalette);
+    LoadFileToVRAM_ov031_022234d8((int)&gAddressEntryMainBGScreenDataFileName_ov031_0224bac4, (VRAMLoader_ov031_022234d8)LoadToMainBG2ScreenData);
 
     volatile unsigned short* var0 = (volatile unsigned short*)0x4001008;
     volatile unsigned short* var1 = (volatile unsigned short*)0x400100a;

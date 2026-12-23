@@ -10,12 +10,9 @@ extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" void* InitGPCReadPair_02079a3c(void*);
 extern "C" void __clear(void*, unsigned int);
 #if defined(jpn)
-#define data_020f0dcc data_020f0e94
-#define data_020f0de1 data_020f0eab
-#define data_020f0df2 data_020f0eb9
 extern "C" int func_0207a6fc(void*, Struct_02079808*);
 #endif
-extern char data_020f0dcc[], data_020f0de1[], data_020f0df2[];
+extern char gActionDataPath_020f0dcc[], gActionDataFileName_020f0de1[], gActionDamageDataFileName_020f0df2[];
 // USA: func_02079900
 // JPN: func_0207a7c8
 extern "C" ARM void func_02079900(ActionTables_02108e10* arg0, SafeAllocator* arg1) {
@@ -26,7 +23,7 @@ extern "C" ARM void func_02079900(ActionTables_02108e10* arg0, SafeAllocator* ar
     int var3 = 0x30000;
     InitGPCReadPair_02079a3c(&var0);
     unsigned int var4;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, data_020f0dcc, var2, &var4, var3, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, gActionDataPath_020f0dcc, var2, &var4, var3, false, 0)) {
         var1 = var4;
         unsigned int var5 = 0;
         unsigned int var6 = var3 - var1;
@@ -35,9 +32,9 @@ extern "C" ARM void func_02079900(ActionTables_02108e10* arg0, SafeAllocator* ar
         GameState* var8 = GameState::GetInstance();
         char var9[0x20];
         __clear(var9, 0x20);
-        StringReplaceLanguageTag(data_020f0de1, var9, func_0200fb08((Struct_02000c9c_8*)var8));
+        StringReplaceLanguageTag(gActionDataFileName_020f0de1, var9, func_0200fb08((Struct_02000c9c_8*)var8));
 #else
-        const char* var9 = data_020f0de1;
+        const char* var9 = gActionDataFileName_020f0de1;
 #endif
         DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var5, var6, var9);
 #if defined(jpn)
@@ -50,7 +47,7 @@ extern "C" ARM void func_02079900(ActionTables_02108e10* arg0, SafeAllocator* ar
                       , NULL
 #endif
         );
-        DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var5, var6, data_020f0df2);
+        DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var5, var6, gActionDamageDataFileName_020f0df2);
         func_02079bac(&arg0->unknown_18_, arg1, var7, NULL, NULL
 #if !defined(jpn)
                       , NULL

@@ -168,7 +168,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_02046608(Struct_020200c0_6* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
-extern char data_020ef580[];
+extern char gRevocationCountTagFormat_020ef580[];
 
 // USA: func_020200c0
 extern "C" ARM void func_020200c0(int arg0, int arg1) {
@@ -244,7 +244,7 @@ extern "C" ARM void func_020200c0(int arg0, int arg1) {
         if (var15 != 0) {
             char var22[7];
             __clear(var22, 7);
-            sprintf(var22, data_020ef580, var15);
+            sprintf(var22, gRevocationCountTagFormat_020ef580, var15);
             DrawCanvasText_0205b234(&var7, 0x13, 0x2b, var22, var18, 0);
         }
     }

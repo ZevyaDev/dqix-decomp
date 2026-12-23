@@ -6,8 +6,8 @@ ARM void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 
 int fix32ReduceAngle0To2Pi(int angle);
 
-extern char data_020efe6c;
-extern char data_020efe71;
+extern char gWalkAnimationName_020efe6c;
+extern char gRunAnimationName_020efe71;
 
 struct Struct_02041470 : Object3D {
     unsigned short unknown_ac_;
@@ -30,9 +30,9 @@ extern "C" ARM void func_02041470(struct Struct_02041470* arg0, Vector3i* arg1) 
     arg0->unknown_ac_ |= 1;
     int var1 = arg0->unknown_d0_;
     if (!arg0->unknown_d4_1_) {
-        arg0->MaybeSetRegularAnimation(&data_020efe6c, var1);
+        arg0->MaybeSetRegularAnimation(&gWalkAnimationName_020efe6c, var1);
     } else {
-        arg0->MaybeSetRegularAnimation(&data_020efe71, var1);
+        arg0->MaybeSetRegularAnimation(&gRunAnimationName_020efe71, var1);
     }
     if (!(arg0->unknown_ac_ & 4)) {
         Vector3i var2;

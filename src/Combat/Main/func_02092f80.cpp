@@ -13,10 +13,10 @@ struct StringTable_020dfec0 {
 
 
 #if defined(jpn)
-extern const char data_020f143c[];
+extern const char gCallToArmsStringPath_jpn_020f143c[];
 #endif
-extern const char data_020f1368[];
-extern const char data_020f1382[];
+extern const char gCallToArmsStringPath_020f1368[];
+extern const char gCallToArmsStringFileName_020f1382[];
 
 struct Struct_02092f80 {
     SafeAllocator unknown_0_;
@@ -37,9 +37,9 @@ extern "C" ARM void func_02092f80(Struct_02092f80* arg0) {
 
     if (var1 == 0) {
 #if defined(jpn)
-        arg0->unknown_2c_ = var0->QueueLoadFile(data_020f143c, NULL);
+        arg0->unknown_2c_ = var0->QueueLoadFile(gCallToArmsStringPath_jpn_020f143c, NULL);
 #else
-        arg0->unknown_2c_ = var0->QueueLoadFileInGP2(data_020f1368, data_020f1382, NULL);
+        arg0->unknown_2c_ = var0->QueueLoadFileInGP2(gCallToArmsStringPath_020f1368, gCallToArmsStringFileName_020f1382, NULL);
 #endif
         arg0->unknown_35_++;
     } else if (var1 == 1) {

@@ -47,9 +47,9 @@ struct Struct_020e7c94 { short unknown_0_; short unknown_2_; };
 extern struct Struct_020e7c94 data_020e7c94[];
 
 extern char data_020f0477;
-extern char data_020f047e;
+extern char gGestureInAnimationName_020f047e;
 extern int gSoundEffectManager_02108760;
-extern char data_020f0481;
+extern char gGestureLoopAnimationName_020f0481;
 extern char data_020f0486;
 
 #if defined(jpn)
@@ -124,7 +124,7 @@ extern "C" ARM void func_02053634(void* arg0) {
                 goto loadFail;
             }
             if (((Object3D*)var0)->MaybeSetRegularAnimation(&data_020f0477, 1) == 0) {
-                if (((Object3D*)var0)->MaybeSetRegularAnimation(&data_020f047e, 1) == 0) {
+                if (((Object3D*)var0)->MaybeSetRegularAnimation(&gGestureInAnimationName_020f047e, 1) == 0) {
                     StopGesture_020531f0(var0);
                     return;
                 }
@@ -213,7 +213,7 @@ extern "C" ARM void func_02053634(void* arg0) {
                         StopSoundEffect_0205eabc((void*)&gSoundEffectManager_02108760, var0 + OBJECT_OFFSET(0x198), 0);
                     }
                 }
-                if (((Object3D*)var0)->MaybeSetRegularAnimation(&data_020f0481, var25) != 0) {
+                if (((Object3D*)var0)->MaybeSetRegularAnimation(&gGestureLoopAnimationName_020f0481, var25) != 0) {
                     var0[OBJECT_OFFSET(0x17e)] = 2;
                     return;
                 }

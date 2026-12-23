@@ -6,7 +6,7 @@ typedef void* (*Type_ov031_0221a434)(void*, unsigned int);
 extern "C" void func_ov031_02211b08(int arg0, int arg1);
 
 extern char* data_ov031_0224e69c;
-extern void* data_ov031_0224a244;
+extern void* gServiceHostRequestAllocDebugLabel_ov031_0224a244;
 
 struct Struct_ov031_0221a434 {
 	Type_ov031_0221a434 unknown_0_;
@@ -19,7 +19,7 @@ extern "C" ARM int func_ov031_0221a434(Type_ov031_0221a434 arg0, void* arg1) {
 		func_ov031_02211b08(9, 0xffffa1dc);
 		return 0;
 	}
-	void* var0 = arg0(&data_ov031_0224a244, 0x1c20);
+	void* var0 = arg0(&gServiceHostRequestAllocDebugLabel_ov031_0224a244, 0x1c20);
 	data_ov031_0224e69c = (char*)var0;
 	if (var0 == NULL) {
 		func_ov031_02211b08(9, 0xffffa1dc);

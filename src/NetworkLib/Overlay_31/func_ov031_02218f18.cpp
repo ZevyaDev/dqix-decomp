@@ -7,8 +7,8 @@ struct Struct_ov031_022183b4 {
 
 typedef void (*Type_ov031_02218f18)(void*, int, int);
 
-extern int data_ov031_02249fd8;
-extern int data_ov031_02249ff4;
+extern int gArrayEntryLabelFreeDebugLabel_ov031_02249fd8;
+extern int gArrayEntryValueFreeDebugLabel_ov031_02249ff4;
 
 // USA: func_ov031_02218f18
 extern "C" ARM void func_ov031_02218f18(void* arg0, struct Struct_ov031_022183b4* arg1, int arg2) {
@@ -16,8 +16,8 @@ extern "C" ARM void func_ov031_02218f18(void* arg0, struct Struct_ov031_022183b4
 	int var1 = 0;
 	if (arg2 <= 0) return;
 
-	void* var2 = &data_ov031_02249fd8;
-	void* var3 = &data_ov031_02249ff4;
+	void* var2 = &gArrayEntryLabelFreeDebugLabel_ov031_02249fd8;
+	void* var3 = &gArrayEntryValueFreeDebugLabel_ov031_02249ff4;
 	do {
 		int var4 = arg1[var1].unknown_0_;
 		if (var4 != 0) {

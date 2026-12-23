@@ -18,7 +18,7 @@ extern const Struct_020e77cc data_020e77cc;
 extern const Struct_020e77b0 data_020e77b0;
 extern const Struct_020e77bc data_020e77bc;
 extern const char *const data_020ef978[7];
-extern const char data_020efa40[];
+extern const char gStandAnimationName_020efa40[];
 extern const char *const data_020ef994[12];
 
 struct Struct_02033ba0 {
@@ -49,7 +49,7 @@ extern "C" ARM void func_02033ba0(void *arg0, int arg1) {
                 var5 = 1;
             }
             if (!var0->unknown_0_.MaybeSetRegularAnimation(data_020ef978[var4.unknown_0_[var5][var3]], 0x10)) {
-                var0->unknown_0_.MaybeSetRegularAnimation(data_020efa40, 0);
+                var0->unknown_0_.MaybeSetRegularAnimation(gStandAnimationName_020efa40, 0);
             }
             if (var0->unknown_e0_1_) {
                 var0->unknown_0_.EnableFlag(0x40000);

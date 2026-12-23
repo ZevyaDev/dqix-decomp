@@ -10,8 +10,8 @@ extern "C" int func_ov031_02242f14(const char* arg0, int arg1);
 extern int data_ov031_02290fc0;
 extern void* (*data_ov031_02290fc4)(unsigned int size, int align);
 extern void (*data_ov031_02290fc8)(void* p);
-extern const char data_ov031_0224c770[];
-extern const char data_ov031_0224c778[];
+extern const char gHTTPURLPrefix_ov031_0224c770[];
+extern const char gHTTPSURLPrefix_ov031_0224c778[];
 extern const unsigned char data_ov031_022494c0[];
 
 struct Struct_ov031_02240890 {
@@ -89,8 +89,8 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
     }
     var0 = 7;
     var8->unknown_28_ = 80;
-    if (func_ov031_02241540(arg0, data_ov031_0224c770, var0) != 0) {
-        if (func_ov031_02241540(arg0, data_ov031_0224c778, 8) != 0) {
+    if (func_ov031_02241540(arg0, gHTTPURLPrefix_ov031_0224c770, var0) != 0) {
+        if (func_ov031_02241540(arg0, gHTTPSURLPrefix_ov031_0224c778, 8) != 0) {
             data_ov031_02290fc0 = 4;
             goto fail;
         }

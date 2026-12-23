@@ -5,7 +5,7 @@
 struct Struct_02026780;
 extern "C" int func_02026780(Struct_02020554* arg0, void* arg1, unsigned int arg2);
 
-extern const char data_020ef6d7[];
+extern const char gTreasureArchivePath_020ef6d7[];
 
 // USA: func_02026694
 extern "C" ARM void func_02026694(Struct_02020554* arg0) {
@@ -15,7 +15,7 @@ extern "C" ARM void func_02026694(Struct_02020554* arg0) {
     if (arg0->unknown_9b9_ == 0) {
         var0->RemoveTask(arg0->unknown_a2c_);
         var0->AddFence();
-        arg0->unknown_a2c_ = var0->QueueLoadFile(data_020ef6d7, NULL);
+        arg0->unknown_a2c_ = var0->QueueLoadFile(gTreasureArchivePath_020ef6d7, NULL);
         arg0->unknown_9b9_++;
         return;
     }

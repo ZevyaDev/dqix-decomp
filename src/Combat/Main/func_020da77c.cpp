@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-extern const char data_020f2889[];
-extern const char data_020f28a1[];
-extern const char data_020f28a6[];
-extern const char data_020f28ac[];
+extern const char gShipEffectPathFormat_020f2889[];
+extern const char gShipEffectName_020f28a1[];
+extern const char gLinerEffectName_020f28a6[];
+extern const char gEffectPathFormat_020f28ac[];
 extern const char data_020f28bb[];
 
 extern "C" int sprintf(char*, const char*, ...);
@@ -57,15 +57,15 @@ extern "C" ARM int func_020da77c(Struct_020da77c_2* arg0, unsigned char arg1, St
     var3 = -1;
     switch (arg0->unknown_e_) {
     case 1:
-        sprintf(var4, data_020f2889, data_020f28a1);
+        sprintf(var4, gShipEffectPathFormat_020f2889, gShipEffectName_020f28a1);
         var3 = var0->QueueLoadGP1(var4, var2);
         break;
     case 2:
-        sprintf(var4, data_020f2889, data_020f28a6);
+        sprintf(var4, gShipEffectPathFormat_020f2889, gLinerEffectName_020f28a6);
         var3 = var0->QueueLoadGP1(var4, var2);
         break;
     case 3:
-        sprintf(var4, data_020f28ac, data_020f28bb);
+        sprintf(var4, gEffectPathFormat_020f28ac, data_020f28bb);
         var3 = var0->QueueLoadFile(var4, var2);
         break;
     }

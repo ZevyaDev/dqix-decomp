@@ -26,7 +26,7 @@ struct Struct_ov031_0224e688 {
     long long unknown_10_;
 };
 
-extern char data_ov031_0224a224[];
+extern char gHTTPDateTemplate_ov031_0224a224[];
 extern const char* data_ov031_0224a1f4[12];
 extern Struct_ov031_0224e688 data_ov031_0224e688;
 extern int gErrorNumber_020f3390;
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov031_0221a218(const char* arg0) {
     long long var4;
     int var5;
 
-    if (strlen(arg0) != strlen(data_ov031_0224a224) || arg0[7] != ' ' || arg0[11] != ' ' || arg0[16] != ' '
+    if (strlen(arg0) != strlen(gHTTPDateTemplate_ov031_0224a224) || arg0[7] != ' ' || arg0[11] != ' ' || arg0[16] != ' '
         || arg0[19] != ':' || arg0[22] != ':' || arg0[25] != ' ') {
         goto fail;
     }

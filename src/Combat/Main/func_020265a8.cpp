@@ -7,7 +7,7 @@
 #endif
 
 extern char data_020ef6d0;
-extern char data_020ef6ca;
+extern char gUnknownTreasureMapInfoText_020ef6ca;
 extern char data_020ef6d3;
 
 struct Struct_020265a8 {
@@ -27,7 +27,7 @@ extern "C" ARM void SetTreasureMapInfoTreasure_020265a8(char* display, int row, 
         strcpy(subScreenDisplay->treasureNames_5fc_[row], treasureName);
         sprintf(subScreenDisplay->dropRateTexts_6d4_[row], &data_020ef6d0, dropRate);
     } else {
-        strcpy(subScreenDisplay->treasureNames_5fc_[row], &data_020ef6ca);
+        strcpy(subScreenDisplay->treasureNames_5fc_[row], &gUnknownTreasureMapInfoText_020ef6ca);
         strcpy(subScreenDisplay->dropRateTexts_6d4_[row], &data_020ef6d3);
     }
 }

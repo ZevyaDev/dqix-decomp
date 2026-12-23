@@ -28,9 +28,9 @@ extern "C" void func_020c9be0(void);
 extern "C" ARM void* func_ov031_0223beec(int arg0, int arg1, int arg2);
 extern "C" int func_020c7130(char*, const char*, ...);
 
-extern const char data_ov031_0224c544[];
-extern const char data_ov031_0224939c[];
-extern const char data_ov031_0224c55c[];
+extern const char gUtilityArchivePath_ov031_0224c544[];
+extern const char gUtilityArchiveName_ov031_0224939c[];
+extern const char gUtilityArchiveRootPathFormat_ov031_0224c55c[];
 
 struct Struct_ov031_0223b324 { unsigned int unknown_0_; unsigned int unknown_4_; };
 
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov031_0223b324(void) {
 
 	NitroVM var0;
 	NitroVM_Initialize(&var0);
-	if (!NitroVM_PrepareReadFileByPath(&var0, data_ov031_0224c544))
+	if (!NitroVM_PrepareReadFileByPath(&var0, gUtilityArchivePath_ov031_0224c544))
 		func_020c9be0();
 
 	data_ov031_02290d24.unknown_0_->unknown_e4_ = GenerateLockOwnerID();
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_0223b324(void) {
 	NitroVM_FinishRead(&var0);
 
 	NitroHandle_Initialize(&data_ov031_02290d24.unknown_0_->unknown_88_);
-	if (!NitroHandle_AddToHandleList(&data_ov031_02290d24.unknown_0_->unknown_88_, data_ov031_0224939c, 3))
+	if (!NitroHandle_AddToHandleList(&data_ov031_02290d24.unknown_0_->unknown_88_, gUtilityArchiveName_ov031_0224939c, 3))
 		func_020c9be0();
 
 	NitroHandle_SetOpcodeOverride(&data_ov031_02290d24.unknown_0_->unknown_88_, func_ov031_0223b560, 0x602);
@@ -69,6 +69,6 @@ extern "C" ARM void func_ov031_0223b324(void) {
 	data_ov031_02290d24.unknown_0_->unknown_84_ = func_ov031_0223beec(0x20, (int)data_ov031_02290d24.unknown_0_ + 4, 4);
 
 	char var5[0x80];
-	func_020c7130(var5, data_ov031_0224c55c, data_ov031_0224939c);
+	func_020c7130(var5, gUtilityArchiveRootPathFormat_ov031_0224c55c, gUtilityArchiveName_ov031_0224939c);
 	SetROMFilesystemRoot(var5);
 }

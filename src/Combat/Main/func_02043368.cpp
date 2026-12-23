@@ -12,8 +12,8 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
 
-extern char data_020f007f;
-extern char data_020f0093;
+extern char gTopMenuSpritePath_020f007f;
+extern char gTopMenuSpriteFileName_020f0093;
 
 struct SpriteSet_02043368_3 {
     char unknown_0_[0x3c];
@@ -57,9 +57,9 @@ extern "C" ARM void UpdateMessageWindowSpriteLoad_02043368(struct MessageWindow_
             return;
         }
 #if defined(jpn)
-        window->spriteLoadTaskId_2d0_ = backgroundLoader->QueueLoadFile(&data_020f0093, 0);
+        window->spriteLoadTaskId_2d0_ = backgroundLoader->QueueLoadFile(&gTopMenuSpriteFileName_020f0093, 0);
 #else
-        window->spriteLoadTaskId_2d0_ = backgroundLoader->QueueLoadFileInGP2(&data_020f007f, &data_020f0093, 0);
+        window->spriteLoadTaskId_2d0_ = backgroundLoader->QueueLoadFileInGP2(&gTopMenuSpritePath_020f007f, &gTopMenuSpriteFileName_020f0093, 0);
 #endif
         window->spriteLoadState_2e7_++;
         return;

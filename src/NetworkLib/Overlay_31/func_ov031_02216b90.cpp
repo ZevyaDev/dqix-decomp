@@ -41,14 +41,14 @@ extern "C" void func_ov031_02217db4(void* arg0, int arg1);
 
 extern Struct_ov031_02249b54 data_ov031_02249b54;
 extern Struct_ov031_02249b54 data_ov031_02249b54;
-extern const char data_ov031_02249bb8[];
+extern const char gAccountServerURL_ov031_02249bb8[];
 extern Struct_ov031_0224e5e8_8 gAccountRequest_ov031_0224e5e8;
 extern int data_ov031_0224e5f4;
 extern Struct_02111304_6 gContextScheduler_02111304;
 
 // USA: func_ov031_02216b90
 extern "C" ARM int func_ov031_02216b90(int arg0) {
-    if (strcmp(data_ov031_02249b54.unknown_0_, data_ov031_02249bb8) != 0) {
+    if (strcmp(data_ov031_02249b54.unknown_0_, gAccountServerURL_ov031_02249bb8) != 0) {
         data_ov031_02249b54.unknown_14_ = 1;
     }
     data_ov031_02249b54.unknown_c_ = gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_120c_;
