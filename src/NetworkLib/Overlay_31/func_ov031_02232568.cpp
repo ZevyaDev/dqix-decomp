@@ -14,23 +14,23 @@ struct Struct_ov031_0224906c {
 	unsigned char unknown_0_[22];
 };
 
-extern Struct_ov031_0224906c data_ov031_0224906c;
-extern unsigned char data_ov031_0224bc94[1];
-extern unsigned char data_ov031_0224bca8[1];
-extern unsigned char data_ov031_0224bcc0[1];
-extern unsigned char data_ov031_0224bcd8[1];
+extern Struct_ov031_0224906c gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_0224906c;
+extern unsigned char gConnectionListMainObjPaletteFileName_ov031_0224bc94[1];
+extern unsigned char gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224bca8[1];
+extern unsigned char gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224bcc0[1];
+extern unsigned char gConnectionListMainBGScreenDataFileName_ov031_0224bcd8[1];
 
 struct Struct_ov031_02290cc0_2 { void* unknown_0_; void* unknown_4_; };
 extern Struct_ov031_02290cc0_2 gConnectionListPage_ov031_02290cc0;
 
 // USA: func_ov031_02232568
 extern "C" ARM void func_ov031_02232568(void) {
-	Struct_ov031_0224906c var0 = data_ov031_0224906c;
+	Struct_ov031_0224906c var0 = gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_0224906c;
 
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224bc94, (void*)LoadToMainObjStandardPalette);
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224bca8, (void*)LoadToMainBG2CharacterData);
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224bcc0, (void*)LoadToMainBGStandardPalette);
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224bcd8, (void*)LoadToMainBG2ScreenData);
+	LoadFileToVRAM_ov031_022234d8(gConnectionListMainObjPaletteFileName_ov031_0224bc94, (void*)LoadToMainObjStandardPalette);
+	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224bca8, (void*)LoadToMainBG2CharacterData);
+	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224bcc0, (void*)LoadToMainBGStandardPalette);
+	LoadFileToVRAM_ov031_022234d8(gConnectionListMainBGScreenDataFileName_ov031_0224bcd8, (void*)LoadToMainBG2ScreenData);
 
 	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
 

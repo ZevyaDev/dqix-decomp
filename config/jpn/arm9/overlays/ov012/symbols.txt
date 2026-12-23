@@ -77,10 +77,10 @@ data_ov012_0218b108 kind:data(any) addr:0x0218be28
 data_ov012_0218bea8 kind:data(any) addr:0x0218bea8
 data_ov012_0218bf40 kind:data(any) addr:0x0218bf40
 data_ov012_0218bf52 kind:data(any) addr:0x0218bf52
-data_ov012_0218bf66 kind:data(any) addr:0x0218bf66
-data_ov012_0218bf81 kind:data(any) addr:0x0218bf81
-data_ov012_0218bf9a kind:data(any) addr:0x0218bf9a
-data_ov012_0218bfad kind:data(any) addr:0x0218bfad
+gProfileTitlePathFormat_ov012_jpn_0218bf66 kind:data(any) addr:0x0218bf66
+gProfileStringPath_ov012_jpn_0218bf81 kind:data(any) addr:0x0218bf81
+gTopMenuBGPath_ov012_jpn_0218bf9a kind:data(any) addr:0x0218bf9a
+gTopMenuSpritePath_ov012_jpn_0218bfad kind:data(any) addr:0x0218bfad
 data_ov012_0218bfc1 kind:data(any) addr:0x0218bfc1
 data_ov012_0218bfd7 kind:data(any) addr:0x0218bfd7
 data_ov012_0218bfdf kind:data(any) addr:0x0218bfdf

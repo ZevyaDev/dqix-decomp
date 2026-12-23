@@ -114,29 +114,29 @@ extern void* (*data_ov031_02290fc4)(int size, int align);
 extern int data_ov031_02290fc0;
 extern char data_ov031_02291a04[0x400];
 extern char data_ov031_02291a0d[];
-extern char data_ov031_0224c794[];
-extern char data_ov031_0224c79c[];
-extern char data_ov031_0224c7a4[];
+extern char gGetMethodPrefix_ov031_0224c794[];
+extern char gPostMethodPrefix_ov031_0224c79c[];
+extern char gHeadMethodPrefix_ov031_0224c7a4[];
 extern char data_ov031_0224c7ac[];
-extern char data_ov031_0224c7b0[];
-extern char data_ov031_0224c7bc[];
+extern char gHTTPVersionSuffix_ov031_0224c7b0[];
+extern char gHostHeaderPrefix_ov031_0224c7bc[];
 extern char data_ov031_0224c7c4[];
 extern char data_ov031_0224c7c8[];
-extern char data_ov031_0224c7cc[];
-extern char data_ov031_0224c7fc[];
-extern char data_ov031_0224c830[];
-extern char data_ov031_022494d8[];
+extern char gMultipartContentTypeHeaderPrefix_ov031_0224c7cc[];
+extern char gURLEncodedContentTypeHeader_ov031_0224c7fc[];
+extern char gContentLengthHeaderPrefix_ov031_0224c830[];
+extern char gFormDataDispositionHeaderPrefix_ov031_022494d8[];
 extern char data_ov031_0224c844[];
-extern char data_ov031_02249500[];
-extern char data_ov031_0224c848[];
+extern char gBinaryContentHeader_ov031_02249500[];
+extern char gMultipartEndSuffix_ov031_0224c848[];
 extern char data_ov031_0224c850[];
 extern char data_ov031_0224c854[];
-extern char data_ov031_0224c858[];
-extern char data_ov031_0224c860[];
-extern char data_ov031_0224c870[];
-extern char data_ov031_0224c87c[];
-extern char data_ov031_0224c888[];
-extern char data_ov031_0224c89c[];
+extern char gHTTPVersionPrefix_ov031_0224c858[];
+extern char gContentLengthHeader_ov031_0224c860[];
+extern char gConnectionHeader_ov031_0224c870[];
+extern char gKeepAliveValue_ov031_0224c87c[];
+extern char gTransferEncodingHeader_ov031_0224c888[];
+extern char gChunkedValue_ov031_0224c89c[];
 
 static inline Struct_ov031_0224185c_7* inline_ov031_0224185c(void) {
     return (Struct_ov031_0224185c_7*)data_ov031_02290fc4(sizeof(Struct_ov031_0224185c_7), 4);
@@ -274,13 +274,13 @@ extern "C" ARM void func_ov031_0224185c(void) {
 
         switch (var20->unknown_40_) {
         case 0:
-            HTTP_SEND(data_ov031_0224c794, 4);
+            HTTP_SEND(gGetMethodPrefix_ov031_0224c794, 4);
             break;
         case 1:
-            HTTP_SEND(data_ov031_0224c79c, 5);
+            HTTP_SEND(gPostMethodPrefix_ov031_0224c79c, 5);
             break;
         case 2:
-            HTTP_SEND(data_ov031_0224c7a4, 5);
+            HTTP_SEND(gHeadMethodPrefix_ov031_0224c7a4, 5);
             break;
         }
         if (var16 > var20->unknown_10_) {
@@ -289,10 +289,10 @@ extern "C" ARM void func_ov031_0224185c(void) {
         } else {
             HTTP_SEND(data_ov031_0224c7ac, 1);
         }
-        HTTP_SEND(data_ov031_0224c7b0, 11);
+        HTTP_SEND(gHTTPVersionSuffix_ov031_0224c7b0, 11);
 
         var3 = var20->unknown_8_ != 0 ? 8 : 7;
-        HTTP_SEND(data_ov031_0224c7bc, 6);
+        HTTP_SEND(gHostHeaderPrefix_ov031_0224c7bc, 6);
         var24 = var20->unknown_c_ - var3;
         if (var24 != 0) HTTP_SEND(var20->unknown_24_ + var3, var24);
         HTTP_SEND(data_ov031_0224c7c4, 2);
@@ -338,7 +338,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     var27 = var27->unknown_4_;
                 }
                 var18 += 0x18;
-                HTTP_SEND(data_ov031_0224c7cc, 0x2c);
+                HTTP_SEND(gMultipartContentTypeHeaderPrefix_ov031_0224c7cc, 0x2c);
                 HTTP_SEND(var20->unknown_44_ + 2, 0x12);
                 HTTP_SEND(data_ov031_0224c7c4, 2);
             } else {
@@ -349,9 +349,9 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     var27 = var27->unknown_4_;
                     var18++;
                 }
-                HTTP_SEND(data_ov031_0224c7fc, 0x31);
+                HTTP_SEND(gURLEncodedContentTypeHeader_ov031_0224c7fc, 0x31);
             }
-            HTTP_SEND(data_ov031_0224c830, 0x10);
+            HTTP_SEND(gContentLengthHeaderPrefix_ov031_0224c830, 0x10);
             var3 = func_ov031_02242dd4(var0, var18);
             if (var3 != 0) HTTP_SEND((char*)var0, var3);
             HTTP_SEND(data_ov031_0224c7c4, 2);
@@ -364,11 +364,11 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 while (var29 != 0) {
                     HTTP_SEND(var20->unknown_44_, 0x14);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
-                    HTTP_SEND(data_ov031_022494d8, 0x26);
+                    HTTP_SEND(gFormDataDispositionHeaderPrefix_ov031_022494d8, 0x26);
                     var24 = func_ov031_022415a8(var29->unknown_8_);
                     if (var24 != 0) HTTP_SEND(var29->unknown_8_, var24);
                     HTTP_SEND(data_ov031_0224c844, 3);
-                    if (var29->unknown_14_ != 0) HTTP_SEND(data_ov031_02249500, 0x4b);
+                    if (var29->unknown_14_ != 0) HTTP_SEND(gBinaryContentHeader_ov031_02249500, 0x4b);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
                     if (var29->unknown_10_ != 0) HTTP_SEND(var29->unknown_c_, var29->unknown_10_);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
@@ -376,7 +376,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     var29 = var29->unknown_4_;
                 }
                 HTTP_SEND(var20->unknown_44_, 0x14);
-                HTTP_SEND(data_ov031_0224c848, 4);
+                HTTP_SEND(gMultipartEndSuffix_ov031_0224c848, 4);
             } else {
                 Struct_ov031_0224185c_5* var30 = var20->unknown_38_;
                 while (var30 != 0) {
@@ -450,11 +450,11 @@ extern "C" ARM void func_ov031_0224185c(void) {
         if (var22->unknown_0_ == 0) goto done;
 
         if (func_ov031_022406f8(var22, data_ov031_02291a04, 0, 0xe) == 0) goto done;
-        if (func_ov031_02241540(data_ov031_02291a04, data_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
+        if (func_ov031_02241540(data_ov031_02291a04, gHTTPVersionPrefix_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
         if (func_ov031_02242d3c(data_ov031_02291a0d, 3) < 0) goto done;
         if (func_ov031_022404e8(var22, 0xc, var22->unknown_0_, &var4) < 0) goto done;
 
-        var16 = func_ov031_022410d8(var22, data_ov031_0224c860, &var3);
+        var16 = func_ov031_022410d8(var22, gContentLengthHeader_ov031_0224c860, &var3);
         if (var16 == 0) {
             var13 = 0;
             goto done;
@@ -469,7 +469,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             var20->unknown_14_ = -1;
         }
 
-        var24 = func_ov031_022410d8(var22, data_ov031_0224c870, &var3);
+        var24 = func_ov031_022410d8(var22, gConnectionHeader_ov031_0224c870, &var3);
         var14 = var24;
         if (var24 == 0) goto done;
         if (var24 < 0) {
@@ -484,19 +484,19 @@ extern "C" ARM void func_ov031_0224185c(void) {
         } else if (var24 > 0x400) {
             var14 = 0;
         } else {
-            if (func_ov031_02240628(var22, var3, var3 + var14, data_ov031_0224c87c, 0) == 0) {
+            if (func_ov031_02240628(var22, var3, var3 + var14, gKeepAliveValue_ov031_0224c87c, 0) == 0) {
                 var14 = 1;
             } else {
                 var14 = 0;
             }
         }
 
-        var24 = func_ov031_022410d8(var22, data_ov031_0224c888, &var3);
+        var24 = func_ov031_022410d8(var22, gTransferEncodingHeader_ov031_0224c888, &var3);
         if (var24 == 0) goto done;
         if (var24 > 0x400) {
             var19 = 0;
         } else if (var24 > 0) {
-            var19 = func_ov031_02240628(var22, var3, var3 + var24, data_ov031_0224c89c, ';') == 0;
+            var19 = func_ov031_02240628(var22, var3, var3 + var24, gChunkedValue_ov031_0224c89c, ';') == 0;
         } else {
             var19 = 0;
         }

@@ -14,10 +14,6 @@ struct Struct_02000c9c_8;
 #if defined(jpn)
 enum { Enum_ov017_0219b624_1276 = 0x4ac };
 #define data_ov017_021d656c data_ov017_021d69bc
-#define data_ov017_021d751f data_ov017_021d797b
-#define data_ov017_021d7544 data_ov017_021d7982
-#define data_ov017_021d7555 data_ov017_021d7993
-#define data_ov017_021d7567 data_ov017_021d79a5
 #else
 enum { Enum_ov017_0219b624_1276 = 0x4fc };
 #endif
@@ -25,9 +21,9 @@ struct FieldIconEntry_ov017_021d656c { int spriteIndex_0_; const char* pFileName
 extern const FieldIconEntry_ov017_021d656c data_ov017_021d656c[];
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 bool GetFileInNarc(const void*, const char*, const void**, unsigned int*, unsigned int);
-extern const char data_ov017_021d7504[], data_ov017_021d7510[], data_ov017_021d751b[];
-extern const char data_ov017_021d751f[], data_ov017_021d7526[], data_ov017_021d7530[], data_ov017_021d753a[];
-extern const char data_ov017_021d7544[], data_ov017_021d7555[], data_ov017_021d7567[];
+extern const char gDataBinPathFormat_ov017_021d7504[], gIconArchiveFileName_ov017_021d7510[], gArchiveMountName_ov017_021d751b[];
+extern const char gArchivePathFormat_ov017_021d751f[], gMenuWingSpriteFileName_ov017_021d7526[], gGermanMenuWingSpriteFileName_ov017_021d7530[], gSpanishMenuWingSpriteFileName_ov017_021d753a[];
+extern const char gEventIconSpritePath_ov017_021d7544[], gFieldBattleIconSpritePath_ov017_021d7555[], gItemSpotMarkerModelFileName_ov017_021d7567[];
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void LoadArrowSprites_02096604(char*, int);
@@ -57,14 +53,14 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
     BackgroundLoader::AddLockGlobal();
     char archivePath[0x50];
     unsigned int archiveSize;
-    sprintf(archivePath, data_ov017_021d7504, data_ov017_021d7510);
+    sprintf(archivePath, gDataBinPathFormat_ov017_021d7504, gIconArchiveFileName_ov017_021d7510);
     if (!LoadFileIntoMemory(archivePath, &g_fileScratchSpace, &archiveSize)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
     ((TextureArena*)((char*)textureArena))->Restore();
     NarcHandle narc;
-    if (!narc.Initialize(data_ov017_021d751b, (const unsigned char*)&g_fileScratchSpace)) {
+    if (!narc.Initialize(gArchiveMountName_ov017_021d751b, (const unsigned char*)&g_fileScratchSpace)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
@@ -74,16 +70,16 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
     for (; data_ov017_021d656c[i].spriteIndex_0_ >= 0; i++) {
         sprites = gameResources->substruct_array_2b90;
         int spriteIndex = data_ov017_021d656c[i].spriteIndex_0_;
-        sprintf(spritePath, data_ov017_021d751f, data_ov017_021d656c[i].pFileName_4_);
+        sprintf(spritePath, gArchivePathFormat_ov017_021d751f, data_ov017_021d656c[i].pFileName_4_);
         ((SPRSprite*)(&sprites[spriteIndex]))->Reset();
         const void* spriteFile = GetFileFromNARCInMemory(spritePath);
         if (spriteFile != 0) ((SPRSprite*)(&sprites[spriteIndex]))->LoadFromSPR((const void*)(spriteFile), (SafeAllocator*)(allocator));
     }
 #if !defined(jpn)
-    sprintf(spritePath, data_ov017_021d751f, data_ov017_021d7526);
+    sprintf(spritePath, gArchivePathFormat_ov017_021d751f, gMenuWingSpriteFileName_ov017_021d7526);
     switch (func_0200fb08((Struct_02000c9c_8*)gameState)) {
-    case 3: sprintf(spritePath, data_ov017_021d751f, data_ov017_021d7530); break;
-    case 5: sprintf(spritePath, data_ov017_021d751f, data_ov017_021d753a); break;
+    case 3: sprintf(spritePath, gArchivePathFormat_ov017_021d751f, gGermanMenuWingSpriteFileName_ov017_021d7530); break;
+    case 5: sprintf(spritePath, gArchivePathFormat_ov017_021d751f, gSpanishMenuWingSpriteFileName_ov017_021d753a); break;
     }
     ((SPRSprite*)(&gameResources->substruct_array_2b90[0]))->Reset();
     {
@@ -92,12 +88,12 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
     }
 #endif
     const void* file;
-    file = GetFileFromNARCInMemory(data_ov017_021d7544);
+    file = GetFileFromNARCInMemory(gEventIconSpritePath_ov017_021d7544);
     if (file != 0) {
         ((SPRSprite*)(&gameResources->unknown_3520))->Reset();
         ((SPRSprite*)(&gameResources->unknown_3520))->LoadFromSPR((const void*)(file), (SafeAllocator*)(allocator));
     }
-    file = GetFileFromNARCInMemory(data_ov017_021d7555);
+    file = GetFileFromNARCInMemory(gFieldBattleIconSpritePath_ov017_021d7555);
     if (file != 0) {
         ((SPRSprite*)(&(*reinterpret_cast<Struct_02012fa4*>(gameResources->unknown_35a8))))->Reset();
         ((SPRSprite*)(&(*reinterpret_cast<Struct_02012fa4*>(gameResources->unknown_35a8))))->LoadFromSPR((const void*)(file), (SafeAllocator*)(allocator));
@@ -105,7 +101,7 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
     narc.Destroy();
     GetEffectManager_02057924();
     unsigned int chrFileSize;
-    if (GetFileInNarc(&g_fileScratchSpace, data_ov017_021d7567, &file, &chrFileSize, 0)) {
+    if (GetFileInNarc(&g_fileScratchSpace, gItemSpotMarkerModelFileName_ov017_021d7567, &file, &chrFileSize, 0)) {
         Object3D* object = (Object3D*)allocator->Allocate(0xac);
         if (object != 0) {
             object->Initialize();

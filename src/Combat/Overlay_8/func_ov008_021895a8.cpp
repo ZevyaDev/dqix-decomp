@@ -142,16 +142,16 @@ extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 
-extern char data_ov008_0218b4c8[];
-extern char data_ov008_0218b4df[];
-extern char data_ov008_0218b4f2[];
-extern char data_ov008_0218b508[];
-extern char data_ov008_0218b51a[];
-extern char data_ov008_0218b52d[];
-extern char data_ov008_0218b544[];
-extern char data_ov008_0218b559[];
-extern char data_ov008_0218b56a[];
-extern char data_ov008_0218b57f[];
+extern char gProfileTitlePathFormat_ov008_0218b4c8[];
+extern char gProfileTitleFileNameFormat_ov008_0218b4df[];
+extern char gPlayerDetailsStringPath_ov008_0218b4f2[];
+extern char gPlayerDetailsStringFileName_ov008_0218b508[];
+extern char gTopMenuBGPath_ov008_0218b51a[];
+extern char gPlayerDetailsSpritePath_ov008_0218b52d[];
+extern char gProfileStringPath_ov008_0218b544[];
+extern char gProfileStringFileName_ov008_0218b559[];
+extern char gProfileGreetingPath_ov008_0218b56a[];
+extern char gProfileGreetingFileName_ov008_0218b57f[];
 extern const unsigned char data_ov008_0218b3b8[4];
 
 struct Struct_ov008_02188f5c_3
@@ -252,19 +252,19 @@ extern "C" ARM void func_ov008_021895a8(Struct_ov008_02188f5c_3* arg0)
         }
 #if defined(jpn)
         char var8[0x40];
-        sprintf(var8, data_ov008_0218b4c8, var4);
-        arg0->unknown_ea0_ = var2->QueueLoadFile(data_ov008_0218b4f2, NULL);
+        sprintf(var8, gProfileTitlePathFormat_ov008_0218b4c8, var4);
+        arg0->unknown_ea0_ = var2->QueueLoadFile(gPlayerDetailsStringPath_ov008_0218b4f2, NULL);
         arg0->unknown_eb4_ = var2->QueueLoadFile(var8, NULL);
 #else
         char var9[0x40];
         char var10[0x20];
-        sprintf(var9, data_ov008_0218b4c8, var4);
-        sprintf(var10, data_ov008_0218b4df, var4);
-        arg0->unknown_ea0_ = var2->QueueLoadFileInGP2(data_ov008_0218b4f2, data_ov008_0218b508, NULL);
+        sprintf(var9, gProfileTitlePathFormat_ov008_0218b4c8, var4);
+        sprintf(var10, gProfileTitleFileNameFormat_ov008_0218b4df, var4);
+        arg0->unknown_ea0_ = var2->QueueLoadFileInGP2(gPlayerDetailsStringPath_ov008_0218b4f2, gPlayerDetailsStringFileName_ov008_0218b508, NULL);
         arg0->unknown_eb4_ = var2->QueueLoadFileInGP2(var9, var10, NULL);
 #endif
-        arg0->unknown_ea4_ = var2->QueueLoadFile(data_ov008_0218b51a, NULL);
-        arg0->unknown_ea8_ = var2->QueueLoadFile(data_ov008_0218b52d, NULL);
+        arg0->unknown_ea4_ = var2->QueueLoadFile(gTopMenuBGPath_ov008_0218b51a, NULL);
+        arg0->unknown_ea8_ = var2->QueueLoadFile(gPlayerDetailsSpritePath_ov008_0218b52d, NULL);
         arg0->unknown_e9a_++;
     }
     else if (var3 == 1)
@@ -393,10 +393,10 @@ extern "C" ARM void func_ov008_021895a8(Struct_ov008_02188f5c_3* arg0)
         {
             func_ov008_0218aa24(arg0);
 #if defined(jpn)
-            arg0->unknown_eac_ = var2->QueueLoadFile(data_ov008_0218b544, NULL);
+            arg0->unknown_eac_ = var2->QueueLoadFile(gProfileStringPath_ov008_0218b544, NULL);
 #else
-            arg0->unknown_eac_ = var2->QueueLoadFileInGP2(data_ov008_0218b544, data_ov008_0218b559, NULL);
-            arg0->unknown_eb0_ = var2->QueueLoadFileInGP2(data_ov008_0218b56a, data_ov008_0218b57f, NULL);
+            arg0->unknown_eac_ = var2->QueueLoadFileInGP2(gProfileStringPath_ov008_0218b544, gProfileStringFileName_ov008_0218b559, NULL);
+            arg0->unknown_eb0_ = var2->QueueLoadFileInGP2(gProfileGreetingPath_ov008_0218b56a, gProfileGreetingFileName_ov008_0218b57f, NULL);
 #endif
             arg0->unknown_e99_ = 1;
             arg0->unknown_e9a_ = 0;

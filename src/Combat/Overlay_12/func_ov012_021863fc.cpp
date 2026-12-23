@@ -154,16 +154,16 @@ extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringLi
 extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_3* window, const char* text, int arg2, int arg3);
 #endif
 
-extern "C" const char data_ov012_0218b224[];
-extern "C" const char data_ov012_0218b23b[];
-extern "C" const char data_ov012_0218b24e[];
-extern "C" const char data_ov012_0218b263[];
-extern "C" const char data_ov012_0218b274[];
-extern "C" const char data_ov012_0218b289[];
-extern "C" const char data_ov012_0218b29a[];
-extern "C" const char data_ov012_0218b2ad[];
-extern "C" const char data_ov012_0218b2c2[];
-extern "C" const char data_ov012_0218b2d3[];
+extern "C" const char gProfileTitlePathFormat_ov012_0218b224[];
+extern "C" const char gProfileTitleFileNameFormat_ov012_0218b23b[];
+extern "C" const char gProfileStringPath_ov012_0218b24e[];
+extern "C" const char gProfileStringFileName_ov012_0218b263[];
+extern "C" const char gProfileGreetingPath_ov012_0218b274[];
+extern "C" const char gProfileGreetingFileName_ov012_0218b289[];
+extern "C" const char gTopMenuBGPath_ov012_0218b29a[];
+extern "C" const char gProfileSpritePath_ov012_0218b2ad[];
+extern "C" const char gProfileSpriteFileName_ov012_0218b2c2[];
+extern "C" const char gProfileSharedSpritePath_ov012_0218b2d3[];
 
 static inline Struct_ov012_021863fc_13* inline_ov012_021863fc(GameState* arg0)
 {
@@ -251,10 +251,10 @@ extern "C" void func_ov012_02185690(Struct_ov012_021863fc_8* arg0);
 extern "C" int func_ov012_02186f3c(Struct_ov012_021863fc_8* arg0);
 extern "C" void func_ov012_0218bba0(void* arg0, int arg1, int arg2);
 extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_4* window, const char* text, int arg2);
-extern "C" const char data_ov012_0218bf66[];
-extern "C" const char data_ov012_0218bf81[];
-extern "C" const char data_ov012_0218bf9a[];
-extern "C" const char data_ov012_0218bfad[];
+extern "C" const char gProfileTitlePathFormat_ov012_jpn_0218bf66[];
+extern "C" const char gProfileStringPath_ov012_jpn_0218bf81[];
+extern "C" const char gTopMenuBGPath_ov012_jpn_0218bf9a[];
+extern "C" const char gTopMenuSpritePath_ov012_jpn_0218bfad[];
 
 // USA: func_ov012_021863fc
 extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_10* arg0)
@@ -275,11 +275,11 @@ extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_10* arg0)
             if (var4 != 0)
                 var3 = var4->unknown_144_->unknown_488_.unknown_14_0_;
             char var5[0x40];
-            sprintf(var5, data_ov012_0218bf66, var3);
-            arg0->unknown_1350_[0] = var2->QueueLoadFile(data_ov012_0218bf81, 0);
+            sprintf(var5, gProfileTitlePathFormat_ov012_jpn_0218bf66, var3);
+            arg0->unknown_1350_[0] = var2->QueueLoadFile(gProfileStringPath_ov012_jpn_0218bf81, 0);
             arg0->unknown_1350_[1] = var2->QueueLoadFile(var5, 0);
-            arg0->unknown_1350_[2] = var2->QueueLoadFile(data_ov012_0218bf9a, 0);
-            arg0->unknown_1350_[3] = var2->QueueLoadFile(data_ov012_0218bfad, 0);
+            arg0->unknown_1350_[2] = var2->QueueLoadFile(gTopMenuBGPath_ov012_jpn_0218bf9a, 0);
+            arg0->unknown_1350_[3] = var2->QueueLoadFile(gTopMenuSpritePath_ov012_jpn_0218bfad, 0);
             SuspendMapDisplay_020dc2bc();
             arg0->unknown_1340_++;
         }
@@ -429,14 +429,14 @@ extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_2* arg0)
                 var18 = var19->unknown_150_->unknown_488_.unknown_14_0_;
             char var20[0x40];
             char var21[0x20];
-            sprintf(var20, data_ov012_0218b224, var18);
-            sprintf(var21, data_ov012_0218b23b, var18);
-            arg0->unknown_1380_[0] = var17->QueueLoadFileInGP2(data_ov012_0218b24e, data_ov012_0218b263, 0);
-            arg0->unknown_1380_[1] = var17->QueueLoadFileInGP2(data_ov012_0218b274, data_ov012_0218b289, 0);
+            sprintf(var20, gProfileTitlePathFormat_ov012_0218b224, var18);
+            sprintf(var21, gProfileTitleFileNameFormat_ov012_0218b23b, var18);
+            arg0->unknown_1380_[0] = var17->QueueLoadFileInGP2(gProfileStringPath_ov012_0218b24e, gProfileStringFileName_ov012_0218b263, 0);
+            arg0->unknown_1380_[1] = var17->QueueLoadFileInGP2(gProfileGreetingPath_ov012_0218b274, gProfileGreetingFileName_ov012_0218b289, 0);
             arg0->unknown_1380_[2] = var17->QueueLoadFileInGP2(var20, var21, 0);
-            arg0->unknown_1380_[3] = var17->QueueLoadFile(data_ov012_0218b29a, 0);
-            arg0->unknown_1380_[4] = var17->QueueLoadFileInGP2(data_ov012_0218b2ad, data_ov012_0218b2c2, 0);
-            arg0->unknown_1380_[5] = var17->QueueLoadFile(data_ov012_0218b2d3, 0);
+            arg0->unknown_1380_[3] = var17->QueueLoadFile(gTopMenuBGPath_ov012_0218b29a, 0);
+            arg0->unknown_1380_[4] = var17->QueueLoadFileInGP2(gProfileSpritePath_ov012_0218b2ad, gProfileSpriteFileName_ov012_0218b2c2, 0);
+            arg0->unknown_1380_[5] = var17->QueueLoadFile(gProfileSharedSpritePath_ov012_0218b2d3, 0);
             SuspendMapDisplay_020dc2bc();
             arg0->unknown_1370_++;
         }

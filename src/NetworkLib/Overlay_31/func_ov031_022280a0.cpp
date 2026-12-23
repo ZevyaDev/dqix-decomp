@@ -12,19 +12,19 @@ struct Struct_ov031_02248dae {
 	unsigned char unknown_0_[22];
 };
 
-extern Struct_ov031_02248dae data_ov031_02248dae;
-extern unsigned char data_ov031_0224b82c[1];
-extern unsigned char data_ov031_0224b844[1];
-extern unsigned char data_ov031_0224b85c[1];
+extern Struct_ov031_02248dae gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_02248dae;
+extern unsigned char gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224b82c[1];
+extern unsigned char gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224b844[1];
+extern unsigned char gWifiSetupMenuMainBGScreenDataFileName_ov031_0224b85c[1];
 extern unsigned char data_ov031_02290c50[8];
 
 // USA: func_ov031_022280a0
 extern "C" ARM void func_ov031_022280a0(void) {
-	Struct_ov031_02248dae var0 = data_ov031_02248dae;
+	Struct_ov031_02248dae var0 = gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_02248dae;
 
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224b82c, (void*)LoadToMainBG2CharacterData);
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224b844, (void*)LoadToMainBGStandardPalette);
-	LoadFileToVRAM_ov031_022234d8(data_ov031_0224b85c, (void*)LoadToMainBG2ScreenData);
+	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224b82c, (void*)LoadToMainBG2CharacterData);
+	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224b844, (void*)LoadToMainBGStandardPalette);
+	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuMainBGScreenDataFileName_ov031_0224b85c, (void*)LoadToMainBG2ScreenData);
 
 	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
 	int var2 = LoadFile_ov031_0223b61c(var1, 0, 4);

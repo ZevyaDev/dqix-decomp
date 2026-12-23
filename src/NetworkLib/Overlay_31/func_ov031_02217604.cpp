@@ -64,12 +64,12 @@ extern "C" unsigned char* func_ov031_0220f040(void);
 extern "C" unsigned char* func_ov031_0220f084(unsigned short*);
 extern "C" unsigned char func_ov031_02213024(void);
 extern "C" int func_ov031_02213054(void*);
-extern char data_ov031_02249c84[];
-extern char data_ov031_02249c8c[];
-extern char data_ov031_02249c94[];
-extern char data_ov031_02249c9c[];
-extern char data_ov031_02249ca8[];
-extern char data_ov031_02249cc4[];
+extern char gUserIdFormat_ov031_02249c84[];
+extern char gPasswordFormat_ov031_02249c8c[];
+extern char gHexByteFormat_ov031_02249c94[];
+extern char gBirthDateFormat_ov031_02249c9c[];
+extern char gDeviceTimeFormat_ov031_02249ca8[];
+extern char gAccessPointInfoFormat_ov031_02249cc4[];
 
 // USA: func_ov031_02217604
 extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Struct_ov031_02217604* arg1) {
@@ -80,11 +80,11 @@ extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Stru
     unsigned short var4;
     VectorizedMemset(arg0, 0, sizeof(*arg0));
     if (arg1->unknown_0_ != 0) {
-        FormatToSizedBuffer_020c7170(arg0->unknown_0_, 14, data_ov031_02249c84, arg1->unknown_0_);
+        FormatToSizedBuffer_020c7170(arg0->unknown_0_, 14, gUserIdFormat_ov031_02249c84, arg1->unknown_0_);
     } else {
-        FormatToSizedBuffer_020c7170(arg0->unknown_0_, 14, data_ov031_02249c84, arg1->unknown_8_);
+        FormatToSizedBuffer_020c7170(arg0->unknown_0_, 14, gUserIdFormat_ov031_02249c84, arg1->unknown_8_);
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_e_, 7, data_ov031_02249c8c, arg1->unknown_10_);
+    FormatToSizedBuffer_020c7170(arg0->unknown_e_, 7, gPasswordFormat_ov031_02249c8c, arg1->unknown_10_);
     const unsigned char* var5 = (const unsigned char*)((const CartridgeHeader*)BIOS_ADDR_CARTRIDGE_HEADER)->gameCode;
     const unsigned char* var6 = (const unsigned char*)((const CartridgeHeader*)BIOS_ADDR_CARTRIDGE_HEADER)->makerCode;
     if (var5[0] == 0) {
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Stru
     unsigned char* var8 = var3;
     char* var9 = arg0->unknown_1f_;
     do {
-        func_020c7130(var9, data_ov031_02249c94, *var8);
+        func_020c7130(var9, gHexByteFormat_ov031_02249c94, *var8);
         ++var8;
         ++var7;
         var9 += 2;
@@ -110,13 +110,13 @@ extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Stru
     if (var0.unknown_0_ >= 8) {
         var0.unknown_0_ = 1;
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_2c_, 3, data_ov031_02249c94, var0.unknown_0_);
+    FormatToSizedBuffer_020c7170(arg0->unknown_2c_, 3, gHexByteFormat_ov031_02249c94, var0.unknown_0_);
     VectorizedInvertedMemcpy(var0.unknown_4_, arg0->unknown_7e_, 20);
-    FormatToSizedBuffer_020c7170(arg0->unknown_2f_, 5, data_ov031_02249c9c, var0.unknown_2_, var0.unknown_3_);
+    FormatToSizedBuffer_020c7170(arg0->unknown_2f_, 5, gBirthDateFormat_ov031_02249c9c, var0.unknown_2_, var0.unknown_3_);
     if (func_020cf25c(&var1, &var2) != 0) {
         return 0;
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_34_, 13, data_ov031_02249ca8,
+    FormatToSizedBuffer_020c7170(arg0->unknown_34_, 13, gDeviceTimeFormat_ov031_02249ca8,
         var1.unknown_0_, var1.unknown_4_, var1.unknown_8_, var2.unknown_0_, var2.unknown_4_, var2.unknown_8_);
     unsigned long var10 = DisableIRQInterrupts();
     unsigned char* var11 = func_ov031_0220f040();
@@ -128,7 +128,7 @@ extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Stru
     char* var12 = arg0->unknown_41_;
     signed long var13 = 0;
     do {
-        func_020c7130(var12, data_ov031_02249c94, var11[var13]);
+        func_020c7130(var12, gHexByteFormat_ov031_02249c94, var11[var13]);
         ++var13;
         var12 += 2;
     } while (var13 < 6);
@@ -136,7 +136,7 @@ extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Stru
     if (var14 == 0xff || var14 > 99) {
         var14 = 99;
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_6f_, 14, data_ov031_02249cc4, var14);
+    FormatToSizedBuffer_020c7170(arg0->unknown_6f_, 14, gAccessPointInfoFormat_ov031_02249cc4, var14);
     unsigned char* var15 = func_ov031_0220f084(&var4);
     InvalidateDataCacheRange(var15, 32);
     if (var15 == 0) {

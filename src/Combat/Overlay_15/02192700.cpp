@@ -1,49 +1,8 @@
 #if defined(jpn)
 #define data_ov015_021942a2 data_ov015_02194f64
-#define data_ov015_021943a5 data_ov015_02194f37
-#define data_ov015_021943b0 data_ov015_02194f48
-#define data_ov015_021943b7 data_ov015_02194f57
-#define data_ov015_021943bd data_ov015_02194f71
-#define data_ov015_021943c6 data_ov015_02194f7e
-#define data_ov015_021943d0 data_ov015_02194f8b
-#define data_ov015_021943d9 data_ov015_02194f98
-#define data_ov015_021943df data_ov015_02194f9e
-#define data_ov015_021943ef data_ov015_02194fb1
-#define data_ov015_021943f8 data_ov015_02194fb8
-#define data_ov015_021943ff data_ov015_02194fbd
-#define data_ov015_0219440c data_ov015_02194fc4
-#define data_ov015_0219441a data_ov015_02194fcb
-#define data_ov015_02194426 data_ov015_02194fd0
-#define data_ov015_02194434 data_ov015_02194fd7
-#define data_ov015_0219443d data_ov015_02194fe0
-#define data_ov015_02194442 data_ov015_02194fe5
-#define data_ov015_0219444b data_ov015_02194fee
-#define data_ov015_02194452 data_ov015_02194ff5
-#define data_ov015_02194459 data_ov015_02194ffc
-#define data_ov015_0219445e data_ov015_02195001
-#define data_ov015_02194463 data_ov015_02195006
-#define data_ov015_02194470 data_ov015_02195017
-#define data_ov015_0219447f data_ov015_0219502e
-#define data_ov015_0219448e data_ov015_02195041
-#define data_ov015_02194496 data_ov015_02195048
-#define data_ov015_0219449e data_ov015_02195053
-#define data_ov015_021944a9 data_ov015_0219505a
-#define data_ov015_021944b6 data_ov015_0219506e
-#define data_ov015_021944c5 data_ov015_02195083
-#define data_ov015_021944d4 data_ov015_02195096
-#define data_ov015_021944e3 data_ov015_021950b6
-#define data_ov015_021944ec data_ov015_021950d0
-#define data_ov015_021944f3 data_ov015_021950d7
-#define data_ov015_021944fa data_ov015_021950de
-#define data_ov015_02194503 data_ov015_021950eb
-#define data_ov015_02194508 data_ov015_021950f5
-#define data_ov015_0219450f data_ov015_021950fc
-#define data_ov015_02194517 data_ov015_02195104
-#define data_ov015_0219451b data_ov015_02195109
-#define data_ov015_0219451f data_ov015_0219510e
-extern const char data_ov015_021950a5[];
-extern const char data_ov015_021950c3[];
-extern const char data_ov015_021950f0[];
+extern const char gPlayerOperationMenuLabel_ov015_jpn_021950a5[];
+extern const char gCharacterOperationMenuLabel_ov015_jpn_021950c3[];
+extern const char gNoEntriesText_ov015_jpn_021950f0[];
 #endif
 #include <globaldefs.h>
 #include "NitroSDK/Memory/AllocatorUnion.h"
@@ -155,47 +114,47 @@ extern "C" struct Struct_ov015_02192700_7* func_ov015_0218f344(void* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char data_ov015_021942a2[];
-extern const char data_ov015_021943a5[];
-extern const char data_ov015_021943b0[];
-extern const char data_ov015_021943b7[];
-extern const char data_ov015_021943bd[];
-extern const char data_ov015_021943c6[];
-extern const char data_ov015_021943d0[];
-extern const char data_ov015_021943d9[];
-extern const char data_ov015_021943df[];
-extern const char data_ov015_021943ef[];
-extern const char data_ov015_021943f8[];
-extern const char data_ov015_021943ff[];
-extern const char data_ov015_0219440c[];
-extern const char data_ov015_0219441a[];
-extern const char data_ov015_02194426[];
-extern const char data_ov015_02194434[];
-extern const char data_ov015_0219443d[];
-extern const char data_ov015_02194442[];
-extern const char data_ov015_0219444b[];
-extern const char data_ov015_02194452[];
-extern const char data_ov015_02194459[];
-extern const char data_ov015_0219445e[];
-extern const char data_ov015_02194463[];
-extern const char data_ov015_02194470[];
-extern const char data_ov015_0219447f[];
-extern const char data_ov015_0219448e[];
-extern const char data_ov015_02194496[];
-extern const char data_ov015_0219449e[];
-extern const char data_ov015_021944a9[];
-extern const char data_ov015_021944b6[];
-extern const char data_ov015_021944c5[];
-extern const char data_ov015_021944d4[];
-extern const char data_ov015_021944e3[];
-extern const char data_ov015_021944ec[];
-extern const char data_ov015_021944f3[];
-extern const char data_ov015_021944fa[];
-extern const char data_ov015_02194503[];
-extern const char data_ov015_02194508[];
-extern const char data_ov015_0219450f[];
-extern const char data_ov015_02194517[];
-extern const char data_ov015_0219451b[];
-extern const char data_ov015_0219451f[];
+extern const char gTopMenuTitleLabel_ov015_021943a5[];
+extern const char gModelLoadMenuLabel_ov015_021943b0[];
+extern const char gModelDeleteMenuLabel_ov015_021943b7[];
+extern const char gPlayerMenuLabel_ov015_021943bd[];
+extern const char gMonsterMenuLabel_ov015_021943c6[];
+extern const char gEffectMenuLabel_ov015_021943d0[];
+extern const char gNPCMenuLabel_ov015_021943d9[];
+extern const char gMotionCameraMenuLabel_ov015_021943df[];
+extern const char gGenderMenuLabel_ov015_021943ef[];
+extern const char gFaceMenuLabel_ov015_021943f8[];
+extern const char gEyeColorMenuLabel_ov015_021943ff[];
+extern const char gSkinColorMenuLabel_ov015_0219440c[];
+extern const char gHairstyleMenuLabel_ov015_0219441a[];
+extern const char gHairColorMenuLabel_ov015_02194426[];
+extern const char gArmorMenuLabel_ov015_02194434[];
+extern const char gArmMenuLabel_ov015_0219443d[];
+extern const char gTrousersMenuLabel_ov015_02194442[];
+extern const char gShoesMenuLabel_ov015_0219444b[];
+extern const char gWeaponMenuLabel_ov015_02194452[];
+extern const char gShieldMenuLabel_ov015_02194459[];
+extern const char gHelmetMenuLabel_ov015_0219445e[];
+extern const char gExtendedMotionMenuLabel_ov015_02194463[];
+extern const char gEventMotionMenuLabel_ov015_02194470[];
+extern const char gSkillMotionMenuLabel_ov015_0219447f[];
+extern const char gBuildMenuLabel_ov015_0219448e[];
+extern const char gEventMenuLabel_ov015_02194496[];
+extern const char gVillagerMenuLabel_ov015_0219449e[];
+extern const char gNPCMotionMenuLabel_ov015_021944a9[];
+extern const char gGestureMotionMenuLabel_ov015_021944b6[];
+extern const char gEventCameraMenuLabel_ov015_021944c5[];
+extern const char gSkillCameraMenuLabel_ov015_021944d4[];
+extern const char gOptionMenuLabel_ov015_021944e3[];
+extern const char gInfoMenuLabel_ov015_021944ec[];
+extern const char gMoveMenuLabel_ov015_021944f3[];
+extern const char gPresetMenuLabel_ov015_021944fa[];
+extern const char gBracketedMenuTitleFormat_ov015_02194503[];
+extern const char gMonsterEntryFormat_ov015_02194508[];
+extern const char gNoDataText_ov015_0219450f[];
+extern const char gCheckedMenuItemPrefix_ov015_02194517[];
+extern const char gUncheckedMenuItemPrefix_ov015_0219451b[];
+extern const char gMotionMenuLabel_ov015_0219451f[];
 
 static inline const char* inline_ov015_02192700(struct Struct_ov015_02192700_3* arg0) {
     return arg0->unknown_c_;
@@ -222,130 +181,130 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
     if (arg0->unknown_194_ == 0 || arg0->unknown_194_ == 2) {
         switch (arg0->unknown_1a4_) {
         case 0:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943a5);
+            func_020294cc(&arg0->unknown_2c4_, gTopMenuTitleLabel_ov015_021943a5);
             break;
         case 1:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943b0);
+            func_020294cc(&arg0->unknown_2c4_, gModelLoadMenuLabel_ov015_021943b0);
             break;
         case 2:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943b7);
+            func_020294cc(&arg0->unknown_2c4_, gModelDeleteMenuLabel_ov015_021943b7);
             break;
         case 3:
             func_020294cc(&arg0->unknown_2c4_, data_ov015_021942a2);
             break;
         case 4:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943bd);
+            func_020294cc(&arg0->unknown_2c4_, gPlayerMenuLabel_ov015_021943bd);
             break;
         case 6:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943c6);
+            func_020294cc(&arg0->unknown_2c4_, gMonsterMenuLabel_ov015_021943c6);
             break;
         case 7:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943d0);
+            func_020294cc(&arg0->unknown_2c4_, gEffectMenuLabel_ov015_021943d0);
             break;
         case 5:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943d9);
+            func_020294cc(&arg0->unknown_2c4_, gNPCMenuLabel_ov015_021943d9);
             break;
         case 8:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943df);
+            func_020294cc(&arg0->unknown_2c4_, gMotionCameraMenuLabel_ov015_021943df);
             break;
         case 15:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943ef);
+            func_020294cc(&arg0->unknown_2c4_, gGenderMenuLabel_ov015_021943ef);
             break;
         case 17:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943f8);
+            func_020294cc(&arg0->unknown_2c4_, gFaceMenuLabel_ov015_021943f8);
             break;
         case 18:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021943ff);
+            func_020294cc(&arg0->unknown_2c4_, gEyeColorMenuLabel_ov015_021943ff);
             break;
         case 19:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219440c);
+            func_020294cc(&arg0->unknown_2c4_, gSkinColorMenuLabel_ov015_0219440c);
             break;
         case 20:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219441a);
+            func_020294cc(&arg0->unknown_2c4_, gHairstyleMenuLabel_ov015_0219441a);
             break;
         case 21:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194426);
+            func_020294cc(&arg0->unknown_2c4_, gHairColorMenuLabel_ov015_02194426);
             break;
         case 23:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194434);
+            func_020294cc(&arg0->unknown_2c4_, gArmorMenuLabel_ov015_02194434);
             break;
         case 24:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219443d);
+            func_020294cc(&arg0->unknown_2c4_, gArmMenuLabel_ov015_0219443d);
             break;
         case 25:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194442);
+            func_020294cc(&arg0->unknown_2c4_, gTrousersMenuLabel_ov015_02194442);
             break;
         case 26:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219444b);
+            func_020294cc(&arg0->unknown_2c4_, gShoesMenuLabel_ov015_0219444b);
             break;
         case 27:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194452);
+            func_020294cc(&arg0->unknown_2c4_, gWeaponMenuLabel_ov015_02194452);
             break;
         case 28:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194459);
+            func_020294cc(&arg0->unknown_2c4_, gShieldMenuLabel_ov015_02194459);
             break;
         case 22:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219445e);
+            func_020294cc(&arg0->unknown_2c4_, gHelmetMenuLabel_ov015_0219445e);
             break;
         case 29:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194463);
+            func_020294cc(&arg0->unknown_2c4_, gExtendedMotionMenuLabel_ov015_02194463);
             break;
         case 30:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194470);
+            func_020294cc(&arg0->unknown_2c4_, gEventMotionMenuLabel_ov015_02194470);
             break;
         case 31:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219447f);
+            func_020294cc(&arg0->unknown_2c4_, gSkillMotionMenuLabel_ov015_0219447f);
             break;
         case 16:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219448e);
+            func_020294cc(&arg0->unknown_2c4_, gBuildMenuLabel_ov015_0219448e);
             break;
         case 11:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_02194496);
+            func_020294cc(&arg0->unknown_2c4_, gEventMenuLabel_ov015_02194496);
             break;
         case 12:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_0219449e);
+            func_020294cc(&arg0->unknown_2c4_, gVillagerMenuLabel_ov015_0219449e);
             break;
         case 33:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944a9);
+            func_020294cc(&arg0->unknown_2c4_, gNPCMotionMenuLabel_ov015_021944a9);
             break;
         case 32:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944b6);
+            func_020294cc(&arg0->unknown_2c4_, gGestureMotionMenuLabel_ov015_021944b6);
             break;
         case 13:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944c5);
+            func_020294cc(&arg0->unknown_2c4_, gEventCameraMenuLabel_ov015_021944c5);
             break;
         case 14:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944d4);
+            func_020294cc(&arg0->unknown_2c4_, gSkillCameraMenuLabel_ov015_021944d4);
             break;
         case 34:
 #if defined(jpn)
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021950a5);
+            func_020294cc(&arg0->unknown_2c4_, gPlayerOperationMenuLabel_ov015_jpn_021950a5);
 #else
             func_020294cc(&arg0->unknown_2c4_, data_ov015_021942a2);
 #endif
             break;
         case 35:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944e3);
+            func_020294cc(&arg0->unknown_2c4_, gOptionMenuLabel_ov015_021944e3);
             break;
         case 36:
 #if defined(jpn)
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021950c3);
+            func_020294cc(&arg0->unknown_2c4_, gCharacterOperationMenuLabel_ov015_jpn_021950c3);
 #else
             func_020294cc(&arg0->unknown_2c4_, data_ov015_021942a2);
 #endif
             break;
         case 38:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944ec);
+            func_020294cc(&arg0->unknown_2c4_, gInfoMenuLabel_ov015_021944ec);
             break;
         case 39:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944f3);
+            func_020294cc(&arg0->unknown_2c4_, gMoveMenuLabel_ov015_021944f3);
             break;
         case 40:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021944fa);
+            func_020294cc(&arg0->unknown_2c4_, gPresetMenuLabel_ov015_021944fa);
             break;
         case 37:
             if (arg0->unknown_34_ != 0) {
-                sprintf(var0, data_ov015_02194503, arg0->unknown_34_->unknown_c_);
+                sprintf(var0, gBracketedMenuTitleFormat_ov015_02194503, arg0->unknown_34_->unknown_c_);
             }
             func_020294cc(&arg0->unknown_2c4_, var0);
             break;
@@ -365,7 +324,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
             if (var4 == 0) {
                 InitTextMenuEntry_0202949c((char*)arg0->unknown_344_);
 #if defined(jpn)
-                func_020294cc(arg0->unknown_344_, data_ov015_021950f0);
+                func_020294cc(arg0->unknown_344_, gNoEntriesText_ov015_jpn_021950f0);
 #else
                 func_020294cc(arg0->unknown_344_, GetGameString((eGameString)(1000)));
 #endif
@@ -408,12 +367,12 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
                     struct Struct_ov015_02192700_6* var9 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)arg0->unknown_64_, var8->unknown_8_);
                     if (var9 != 0) {
                         __clear(var1, 0x100);
-                        sprintf(var1, data_ov015_02194508, var9->unknown_4_ + 1, var9->unknown_0_);
+                        sprintf(var1, gMonsterEntryFormat_ov015_02194508, var9->unknown_4_ + 1, var9->unknown_0_);
                         func_020294cc(&arg0->unknown_344_[var4], var1);
                     } else if ((unsigned short)var8->unknown_8_ == 0) {
                         func_020294cc(&arg0->unknown_344_[var4], var8->unknown_0_);
                     } else {
-                        func_020294cc(&arg0->unknown_344_[var4], data_ov015_0219450f);
+                        func_020294cc(&arg0->unknown_344_[var4], gNoDataText_ov015_0219450f);
                     }
                 } else if (func_ov015_02190d08(arg0) != 0) {
                     struct Struct_ov002_0215a658* var10 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_4c_, var8->unknown_8_);
@@ -449,9 +408,9 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
                         break;
                     }
                     if (var11 != 0) {
-                        sprintf(var2, data_ov015_02194517);
+                        sprintf(var2, gCheckedMenuItemPrefix_ov015_02194517);
                     } else {
-                        sprintf(var2, data_ov015_0219451b);
+                        sprintf(var2, gUncheckedMenuItemPrefix_ov015_0219451b);
                     }
                     strcat(var2, var8->unknown_0_);
                     func_020294cc(&arg0->unknown_344_[var4], var2);
@@ -472,7 +431,7 @@ extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, in
         struct Struct_ov015_02192700_7* var12;
         struct Struct_ov015_02192700_7* var13;
 
-        func_020294cc(&arg0->unknown_2c4_, data_ov015_0219451f);
+        func_020294cc(&arg0->unknown_2c4_, gMotionMenuLabel_ov015_0219451f);
         var4 = 0;
         for (var12 = func_ov015_0218f344(arg0->unknown_30_); var12 != 0; var12 = var12->unknown_28_) {
             struct BCFG* var14 = (struct BCFG*)var12->unknown_4_;

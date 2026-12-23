@@ -31,29 +31,29 @@ extern int data_ov031_02290db0;
 extern int data_ov031_02290e88;
 extern int data_ov031_02290e94;
 extern int data_ov031_0224c6b0;
-extern int data_ov031_0224c6d0;
+extern int gUserAgentHeader_ov031_0224c6d0;
 extern int data_ov031_02290e28;
-extern int data_ov031_0224c6dc;
+extern int gGameCodeKey_ov031_0224c6dc;
 extern int data_ov031_02290dd4;
-extern int data_ov031_0224c6e4;
-extern int data_ov031_0224c6f0;
+extern int gCartridgeGameCodeKey_ov031_0224c6e4;
+extern int gPasswordKey_ov031_0224c6f0;
 extern int data_ov031_02290e0c;
 extern int data_ov031_02290da8;
-extern int data_ov031_0224c6f8;
-extern int data_ov031_0224c700;
-extern int data_ov031_0224c708;
+extern int gTokenKey_ov031_0224c6f8;
+extern int gUserIdKey_ov031_0224c700;
+extern int gMACAddressKey_ov031_0224c708;
 extern int data_ov031_02290de0;
-extern int data_ov031_0224c710;
+extern int gActionKey_ov031_0224c710;
 struct Struct_ov031_02290dc8 { int unknown_0_; int unknown_4_; int unknown_8_; };
 extern Struct_ov031_02290dc8 data_ov031_02290dc8;
 extern int data_ov031_0224c718;
 extern int data_ov031_0224c720;
 extern int data_ov031_0224c728;
 extern int data_ov031_02290da4;
-extern int data_ov031_0224c730;
+extern int gAccessPointInfoKey_ov031_0224c730;
 extern int data_ov031_02290df4;
 extern char data_ov031_02290eac[0x59];
-extern int data_ov031_0224c738;
+extern int gOptionalLogDataKey_ov031_0224c738;
 
 // USA: func_ov031_0223ede0
 extern "C" ARM int func_ov031_0223ede0(void** arg0, void** arg1, void* arg2, void* arg3, int arg4, const char* arg5) {
@@ -83,14 +83,14 @@ extern "C" ARM int func_ov031_0223ede0(void** arg0, void** arg1, void* arg2, voi
     *arg0 = var0;
     *arg1 = (void*)var1;
     if (!func_ov031_022400e8((Struct_ov031_0223ede0*)var1, (int)&data_ov031_0224c6b0, 1)) goto fail;
-    if (!func_ov031_02240050((Struct_ov031_0223ede0_2*)var1, (int)&data_ov031_0224c6d0, (int)&data_ov031_02290e28)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c6dc, (int)&data_ov031_02290dd4)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c6e4, (int)&data_ov031_02290e88)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c6f0, (int)&data_ov031_02290e0c)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c6f8, data_ov031_02290da8)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c700, (int)&data_ov031_02290e94)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c708, (int)&data_ov031_02290de0)) goto fail;
-    if (!func_ov031_02240074((void*)var1, &data_ov031_0224c710, (int)arg2)) goto fail;
+    if (!func_ov031_02240050((Struct_ov031_0223ede0_2*)var1, (int)&gUserAgentHeader_ov031_0224c6d0, (int)&data_ov031_02290e28)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gGameCodeKey_ov031_0224c6dc, (int)&data_ov031_02290dd4)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gCartridgeGameCodeKey_ov031_0224c6e4, (int)&data_ov031_02290e88)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gPasswordKey_ov031_0224c6f0, (int)&data_ov031_02290e0c)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gTokenKey_ov031_0224c6f8, data_ov031_02290da8)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gUserIdKey_ov031_0224c700, (int)&data_ov031_02290e94)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gMACAddressKey_ov031_0224c708, (int)&data_ov031_02290de0)) goto fail;
+    if (!func_ov031_02240074((void*)var1, &gActionKey_ov031_0224c710, (int)arg2)) goto fail;
     if (data_ov031_02290dc8.unknown_0_) {
         if (!func_ov031_02240074((void*)var1, &data_ov031_0224c718, data_ov031_02290dc8.unknown_0_)) goto fail;
     }
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov031_0223ede0(void** arg0, void** arg1, void* arg2, voi
         if (!func_ov031_02240074((void*)var1, &data_ov031_0224c728, data_ov031_02290dc8.unknown_8_)) goto fail;
     }
     if (data_ov031_02290da4) {
-        if (!func_ov031_02240074((void*)var1, &data_ov031_0224c730, (int)&data_ov031_02290df4)) goto fail;
+        if (!func_ov031_02240074((void*)var1, &gAccessPointInfoKey_ov031_0224c730, (int)&data_ov031_02290df4)) goto fail;
     }
     if (arg5) {
         int var2 = func_ov031_0223fb48(arg5);
@@ -112,7 +112,7 @@ extern "C" ARM int func_ov031_0223ede0(void** arg0, void** arg1, void* arg2, voi
         }
         func_ov031_0223fb60(data_ov031_02290eac, 0x59);
         func_ov031_0223e454(data_ov031_02290eac, (void*)arg5, var2);
-        if (!func_ov031_02240074((void*)var1, &data_ov031_0224c738, (int)&data_ov031_02290eac)) goto fail;
+        if (!func_ov031_02240074((void*)var1, &gOptionalLogDataKey_ov031_0224c738, (int)&data_ov031_02290eac)) goto fail;
     }
     return 1;
 fail:

@@ -76,16 +76,16 @@ struct Struct_ov031_02244050_3 {
 };
 struct Struct_02000c9c_8;
 extern Struct_ov031_02291e04_3 data_ov031_02291e04;
-extern char data_ov031_0224c938[];
-extern char data_ov031_0224c93d[];
+extern char gGameCode_ov031_0224c938[];
+extern char gGamePassword_ov031_0224c93d[];
 #if defined(jpn)
 struct Struct_ov031_0224a198 {
     char unknown_0_[4][8];
 };
 extern Struct_ov031_0224a198 data_ov031_0224a198;
 #else
-extern char data_ov031_022495b4[4][8];
-extern char data_ov031_02249582[][3];
+extern char gDownloadCategoryKeywords_ov031_022495b4[4][8];
+extern char gDownloadLanguageCodes_ov031_02249582[][3];
 #endif
 extern "C" void func_ov031_022433d0();
 extern "C" void func_ov031_02243404();
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov031_02244050(Struct_02245528* arg0) {
         case 0:
             data_ov031_02291e04.unknown_24_ = 0;
             data_ov031_02291e04.unknown_c_ = 0;
-            if (!func_ov031_02212ab4((void*)func_ov031_022433d0, data_ov031_0224c938, data_ov031_0224c93d)) arg0->unknown_35_ = 8;
+            if (!func_ov031_02212ab4((void*)func_ov031_022433d0, gGameCode_ov031_0224c938, gGamePassword_ov031_0224c93d)) arg0->unknown_35_ = 8;
             else arg0->unknown_37_++;
             break;
         case 1:
@@ -167,8 +167,8 @@ extern "C" ARM void func_ov031_02244050(Struct_02245528* arg0) {
                 int var6 = var5 * sizeof(Struct_ov031_02244050_2);
                 for (int var7 = 0; var7 < 4; var7++) {
                     Struct_ov031_02244050_2* var8 = (Struct_ov031_02244050_2*)&data_ov031_02291e04.unknown1_20_->unknown1_0_[var6];
-                    if (!strstr(var8->unknown_88_, data_ov031_022495b4[var7])) continue;
-                    if (var7 == 0 && !strstr(var8->unknown_88_ + 11, data_ov031_02249582[var4])) continue;
+                    if (!strstr(var8->unknown_88_, gDownloadCategoryKeywords_ov031_022495b4[var7])) continue;
+                    if (var7 == 0 && !strstr(var8->unknown_88_ + 11, gDownloadLanguageCodes_ov031_02249582[var4])) continue;
                     if (arg0->unknown_40_ & (1 << var7)) continue;
                     arg0->unknown_40_ |= 1 << var7;
                     memcpy(&arg0->unknown_50_[var7], &data_ov031_02291e04.unknown1_20_->unknown_0_[var5], 0xb0);

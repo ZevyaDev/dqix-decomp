@@ -6,16 +6,6 @@
 #if defined(jpn)
 #define func_02069fec func_02069ecc
 #define func_02045f3c func_02046c78
-#define data_ov015_0219417c data_ov015_02194cbc
-#define data_ov015_02194192 data_ov015_02194cd2
-#define data_ov015_021941a8 data_ov015_02194ce8
-#define data_ov015_021941be data_ov015_02194cfe
-#define data_ov015_021941d4 data_ov015_02194d14
-#define data_ov015_021941ea data_ov015_02194d2a
-#define data_ov015_02194200 data_ov015_02194d40
-#define data_ov015_02194216 data_ov015_02194d56
-#define data_ov015_0219422c data_ov015_02194d6c
-#define data_ov015_02194242 data_ov015_02194d82
 #endif
 
 extern "C" void __clear(void* arg0, unsigned long arg1);
@@ -39,16 +29,16 @@ extern "C" void func_02045f3c(Struct_ov015_0218f794* arg0, unsigned short* arg1,
 extern "C" void func_02045f3c(Struct_ov015_0218f794* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);
 #endif
 
-extern const char data_ov015_0219417c[];
-extern const char data_ov015_02194192[];
-extern const char data_ov015_021941a8[];
-extern const char data_ov015_021941be[];
-extern const char data_ov015_021941d4[];
-extern const char data_ov015_021941ea[];
-extern const char data_ov015_02194200[];
-extern const char data_ov015_02194216[];
-extern const char data_ov015_0219422c[];
-extern const char data_ov015_02194242[];
+extern const char gFaceMemoryUsageFormat_ov015_0219417c[];
+extern const char gHairMemoryUsageFormat_ov015_02194192[];
+extern const char gHelmetMemoryUsageFormat_ov015_021941a8[];
+extern const char gClothesMemoryUsageFormat_ov015_021941be[];
+extern const char gArmMemoryUsageFormat_ov015_021941d4[];
+extern const char gTrousersMemoryUsageFormat_ov015_021941ea[];
+extern const char gShoesMemoryUsageFormat_ov015_02194200[];
+extern const char gWeaponMemoryUsageFormat_ov015_02194216[];
+extern const char gShieldMemoryUsageFormat_ov015_0219422c[];
+extern const char gMemoryUsageFormat_ov015_02194242[];
 
 #if defined(jpn)
 #define PRINT_HEAP(fmt, allocator)                                                \
@@ -108,38 +98,38 @@ extern "C" ARM void func_ov015_0218f794(Struct_ov015_0218bcb0* arg0)
     Struct_ov015_0218f794* var2 = GetMessageWindow_020421a0();
     if (arg0->unknown_1c_ == 0 || arg0->unknown_1c_ == 1)
     {
-        PRINT_HEAP(data_ov015_0219417c, arg0->unknown_8_[2]);
+        PRINT_HEAP(gFaceMemoryUsageFormat_ov015_0219417c, arg0->unknown_8_[2]);
         PREPARE_TEXT();
         DRAW_LINE(0);
-        PRINT_HEAP(data_ov015_02194192, arg0->unknown_8_[3]);
+        PRINT_HEAP(gHairMemoryUsageFormat_ov015_02194192, arg0->unknown_8_[3]);
         PREPARE_TEXT();
         DRAW_LINE(0xa);
-        PRINT_HEAP(data_ov015_021941a8, arg0->unknown_8_[7]);
+        PRINT_HEAP(gHelmetMemoryUsageFormat_ov015_021941a8, arg0->unknown_8_[7]);
         PREPARE_TEXT();
         var2->unknown_19b0_ = 1;
         DRAW_LINE(0x14);
-        PRINT_HEAP(data_ov015_021941be, arg0->unknown_8_[0]);
+        PRINT_HEAP(gClothesMemoryUsageFormat_ov015_021941be, arg0->unknown_8_[0]);
         PREPARE_TEXT();
         DRAW_LINE(0x1e);
-        PRINT_HEAP(data_ov015_021941d4, arg0->unknown_8_[5]);
+        PRINT_HEAP(gArmMemoryUsageFormat_ov015_021941d4, arg0->unknown_8_[5]);
         PREPARE_TEXT();
         DRAW_LINE(0x28);
-        PRINT_HEAP(data_ov015_021941ea, arg0->unknown_8_[1]);
+        PRINT_HEAP(gTrousersMemoryUsageFormat_ov015_021941ea, arg0->unknown_8_[1]);
         PREPARE_TEXT();
         DRAW_LINE(0x32);
-        PRINT_HEAP(data_ov015_02194200, arg0->unknown_8_[6]);
+        PRINT_HEAP(gShoesMemoryUsageFormat_ov015_02194200, arg0->unknown_8_[6]);
         PREPARE_TEXT();
         DRAW_LINE(0x3c);
-        PRINT_HEAP(data_ov015_02194216, arg0->unknown_8_[8]);
+        PRINT_HEAP(gWeaponMemoryUsageFormat_ov015_02194216, arg0->unknown_8_[8]);
         PREPARE_TEXT();
         DRAW_LINE(0x46);
-        PRINT_HEAP(data_ov015_0219422c, arg0->unknown_8_[9]);
+        PRINT_HEAP(gShieldMemoryUsageFormat_ov015_0219422c, arg0->unknown_8_[9]);
         PREPARE_TEXT();
         DRAW_LINE(0x50);
     }
     else
     {
-        PRINT_HEAP(data_ov015_02194242, arg0->unknown_8_[0]);
+        PRINT_HEAP(gMemoryUsageFormat_ov015_02194242, arg0->unknown_8_[0]);
         PREPARE_TEXT();
         DRAW_LINE(0);
     }

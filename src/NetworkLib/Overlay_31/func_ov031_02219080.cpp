@@ -11,10 +11,10 @@ struct Struct_ov031_02219080 {
 };
 struct Struct_ov031_0224e60c_2 { Struct_ov031_02219080* unknown_0_; char unknown_4_[0x10]; void* unknown_14_; };
 extern Struct_ov031_0224e60c_2 gConnectionTest_ov031_0224e60c;
-extern int data_ov031_0224a05c;
-extern int data_ov031_0224a06c;
-extern int data_ov031_0224a088;
-extern int data_ov031_0224a0a8;
+extern int gConnectionTestHTTPFreeDebugLabel_ov031_0224a05c;
+extern int gRedirectReplyFreeDebugLabel_ov031_0224a06c;
+extern int gHotSpotReplyFreeDebugLabel_ov031_0224a088;
+extern int gConnectionTestFreeDebugLabel_ov031_0224a0a8;
 
 extern "C" void func_ov031_022183b4(void*);
 extern "C" void func_ov031_02216a2c(void);
@@ -24,19 +24,19 @@ extern "C" ARM void func_ov031_02219080(void) {
 	Type_ov031_02219080 var0 = gConnectionTest_ov031_0224e60c.unknown_0_->unknown_110c_;
 	if (gConnectionTest_ov031_0224e60c.unknown_14_ != 0) {
 		func_ov031_022183b4(gConnectionTest_ov031_0224e60c.unknown_14_);
-		var0(&data_ov031_0224a05c, gConnectionTest_ov031_0224e60c.unknown_14_, 0);
+		var0(&gConnectionTestHTTPFreeDebugLabel_ov031_0224a05c, gConnectionTest_ov031_0224e60c.unknown_14_, 0);
 		gConnectionTest_ov031_0224e60c.unknown_14_ = 0;
 	}
 	func_ov031_02216a2c();
 	if (gConnectionTest_ov031_0224e60c.unknown_0_ == 0) return;
 	if (gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1114_ != 0) {
-		var0(&data_ov031_0224a06c, gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1114_, 0);
+		var0(&gRedirectReplyFreeDebugLabel_ov031_0224a06c, gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1114_, 0);
 		gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1114_ = 0;
 	}
 	if (gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1118_ != 0) {
-		var0(&data_ov031_0224a088, gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1118_, 0);
+		var0(&gHotSpotReplyFreeDebugLabel_ov031_0224a088, gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1118_, 0);
 		gConnectionTest_ov031_0224e60c.unknown_0_->unknown_1118_ = 0;
 	}
-	var0(&data_ov031_0224a0a8, gConnectionTest_ov031_0224e60c.unknown_0_, 0);
+	var0(&gConnectionTestFreeDebugLabel_ov031_0224a0a8, gConnectionTest_ov031_0224e60c.unknown_0_, 0);
 	gConnectionTest_ov031_0224e60c.unknown_0_ = 0;
 }
