@@ -35,7 +35,7 @@ extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_020a1df8(int overlayEntry);
+extern "C" void func_020a1df8(int arg0);
 extern "C" void func_ov003_021681c8(void* arg0);
 extern "C" void func_ov003_021680d4(void* arg0, SafeAllocator* arg1);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);

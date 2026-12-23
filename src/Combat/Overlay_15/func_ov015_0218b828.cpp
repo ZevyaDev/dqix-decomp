@@ -36,7 +36,7 @@ struct Struct_ov015_0218b810
     int unknown_c_;
 };
 
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void func_ov015_0218b810(Struct_ov015_0218b810* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;

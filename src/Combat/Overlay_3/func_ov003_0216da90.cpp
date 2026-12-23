@@ -75,7 +75,7 @@ struct Struct_ov003_0216da90
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
-extern "C" unsigned char func_0200fb08(Struct_02000c9c_8* gameState);
+extern "C" unsigned char func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
