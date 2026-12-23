@@ -11,7 +11,7 @@ enum { Enum_020dd8b4_336 = 0x150 };
 #endif
 struct Struct_020dd8b4 { unsigned int unknown_0_; unsigned int unknown_4_0_ : 10; unsigned int unknown_5_2_ : 22; };
 struct Struct_020dd8b4_2 { char unknown_0_[0x134]; BaseCombatStats* unknown_134_; char unknown_138_[Enum_020dd8b4_336 - 0x138]; Struct_020dd8b4* unknown_150_; };
-struct Struct_020dd8b4_3 { int unknown_0_; char unknown_4_[0x30]; };
+struct Struct_020dd8b4_3 { int pCandidateItem_0_; char unknown_4_[0x30]; };
 struct Struct_020dd8b4_4 {
     int unknown_0_;
     Struct_020dd8b4_3 unknown_4_;
@@ -41,7 +41,7 @@ static inline int inline_020dd8b4(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 extern "C" ARM void func_020dd8b4(Struct_020dd8b4_4* arg0, int arg1, int arg2, unsigned char arg3) {
     if (!inline_020dd8b4(arg1)) return;
     arg0->unknown_0_ = arg1;
-    arg0->unknown_4_.unknown_0_ = arg2;
+    arg0->unknown_4_.pCandidateItem_0_ = arg2;
     arg0->unknown_38_ = arg3;
     Struct_020dd8b4_2* var0 = (Struct_020dd8b4_2*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->unknown_0_);
     if (!var0) return;

@@ -2,7 +2,7 @@
 
 struct PartyMemberData_02061bd8 {
     unsigned char unknown_0_[0x56b];
-    unsigned char unknown_56b_0_ : 4;
+    unsigned char npcCompanionKind_56b_0_ : 4;
 };
 
 struct PartyMember_0205faf4_11 {
@@ -18,7 +18,7 @@ struct PartyMember_0205faf4_11 {
 extern "C" ARM int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember) {
     struct PartyMemberData_02061bd8* memberData = partyMember->pPartyMemberData_150_;
     if (memberData != NULL) {
-        return memberData->unknown_56b_0_ != 0;
+        return memberData->npcCompanionKind_56b_0_ != 0;
     }
     return 0;
 }

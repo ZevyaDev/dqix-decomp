@@ -12,7 +12,7 @@ struct Struct_0204483c_2 {
 };
 extern "C" void func_020457e8(struct Struct_0204483c_2* arg0, int arg1);
 
-struct Struct_02069834 { void* unknown_0_; };
+struct Struct_02069834 { void* pOutput_0_; };
 
 // USA: ApplyTimeTag_02069834
 extern "C" ARM int ApplyTimeTag_02069834(Struct_02069834* arg0, int arg1) {
@@ -21,7 +21,7 @@ extern "C" ARM int ApplyTimeTag_02069834(Struct_02069834* arg0, int arg1) {
     void* var2;
     ParseTagNumbers_020696bc(arg1, &var0, 1);
     func_020457e8((struct Struct_0204483c_2*)GetMessageWindow_020421a0(), var0);
-    var2 = arg0->unknown_0_;
+    var2 = arg0->pOutput_0_;
     var1 = 0xff1a;
     memcpy(var2, &var1, 2);
     return 2;

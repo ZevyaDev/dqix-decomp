@@ -19,7 +19,7 @@ struct PartyMemberData_02083738 {
 #else
     char unknown1_2f4_[0x3fc];
 #endif
-    struct Struct_0200f3a4_14 unknown_6f0_[11];
+    struct Struct_0200f3a4_14 equipData_6f0_[11];
 };
 
 struct ItemData_02083508_2;
@@ -52,7 +52,7 @@ extern "C" ARM void UnequipCategory_02083738(struct PartyMemberData_02083738* me
         *(unsigned char*)name = 0;
 #endif
         InitItemData_020de1d4((struct ItemData_02083508_2*)equippedItem);
-        equippedItem->pEquipData_0_ = &memberData->unknown_6f0_[recordIndex];
+        equippedItem->pEquipData_0_ = &memberData->equipData_6f0_[recordIndex];
 #if defined(jpn)
         equippedItem->pName_4_ = (unsigned char*)memberData + 0x56f + recordIndex * 0x15;
 #else

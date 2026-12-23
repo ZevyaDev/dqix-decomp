@@ -15,7 +15,7 @@ struct Struct_020391ac_3 {
     unsigned char unknown_ae_[6];
     unsigned short unknown_b4_;
     unsigned char unknown_b6_[8];
-    unsigned char unknown_be_;
+    unsigned char motion_be_;
     unsigned char unknown_bf_;
     unsigned char unknown_c0_;
     unsigned char unknown_c1_[0x6f];
@@ -72,14 +72,14 @@ extern "C" ARM void func_020391ac(Struct_020391ac_3* arg0) {
     var2 = (Struct_020391ac_3*)var0->GetPartyMemberByIndex(arg0->unknown_1ca_);
     if (var1 == 0 || var2 == 0)
         return;
-    if (var1->unknown_be_ == 2) {
-        if (arg0->unknown_be_ != 2) {
+    if (var1->motion_be_ == 2) {
+        if (arg0->motion_be_ != 2) {
             AttachPartyMemberWeapon_ov017_021917f0(arg0->unknown_0_.unknown_4_, 1);
         }
         SetMotionIfDifferent_02033b68((Struct_02033b68*)arg0, 2);
         return;
     }
-    if (arg0->unknown_be_ == 2) {
+    if (arg0->motion_be_ == 2) {
         AttachPartyMemberWeapon_ov017_021917f0(arg0->unknown_0_.unknown_4_, 0);
         SetMotionIfDifferent_02033b68((Struct_02033b68*)arg0, 0);
     }
@@ -194,9 +194,9 @@ extern "C" ARM void func_020391ac(Struct_020391ac_3* arg0) {
         }
         if (var3)
             SetMotionIfDifferent_02033b68((Struct_02033b68*)arg0, 0);
-        else if (arg0->unknown_be_ != 1)
+        else if (arg0->motion_be_ != 1)
             SetMotionIfDifferent_02033b68((Struct_02033b68*)arg0, 1);
-    } else if (arg0->unknown_be_ != 0)
+    } else if (arg0->motion_be_ != 0)
         SetMotionIfDifferent_02033b68((Struct_02033b68*)arg0, 0);
 }
 

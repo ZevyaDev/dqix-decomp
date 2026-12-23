@@ -11,7 +11,7 @@ struct Struct_02107800_2 {
     Struct_0203bebc* unknown_28_;
 #else
     char unknown1_0_[0x10];
-    Struct_0203bebc* unknown_10_;
+    Struct_0203bebc* pFontSet_10_;
 #endif
 };
 
@@ -28,7 +28,7 @@ extern "C" ARM Struct_0203bebc* GetFontSetForFontSize_020429bc(int fontSize) {
     case 12: var0 = data_02107800.unknown_28_; break;
     }
 #else
-    if (fontSize == 8) var0 = data_02107800.unknown_10_;
+    if (fontSize == 8) var0 = data_02107800.pFontSet_10_;
 #endif
     return var0;
 }

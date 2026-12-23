@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_020e8994 {
-    int unknown_0_;
-    int unknown_4_;
+    int functionOrVtableOffset_0_;
+    int thisDeltaAndVirtualFlag_4_;
 };
 
 extern "C" struct Struct_020e8994 gFieldMonsterStateEnterMethods_020e8994[];
@@ -22,13 +22,13 @@ extern "C" ARM bool SetFieldMonsterState_02076ccc(void* monster, int state) {
         return true;
     }
     struct Struct_020e8994* enterMethod = &gFieldMonsterStateEnterMethods_020e8994[state];
-    void* adjustedThis = (char*)fieldMonster + (enterMethod->unknown_4_ >> 1);
+    void* adjustedThis = (char*)fieldMonster + (enterMethod->thisDeltaAndVirtualFlag_4_ >> 1);
     void* enterFunction;
-    if (enterMethod->unknown_4_ & 1) {
+    if (enterMethod->thisDeltaAndVirtualFlag_4_ & 1) {
         void** vtable = (void**)*(void**)adjustedThis;
-        enterFunction = *(void**)((char*)vtable + enterMethod->unknown_0_);
+        enterFunction = *(void**)((char*)vtable + enterMethod->functionOrVtableOffset_0_);
     } else {
-        enterFunction = (void*)enterMethod->unknown_0_;
+        enterFunction = (void*)enterMethod->functionOrVtableOffset_0_;
     }
     if (((int (*)(void*))enterFunction)(adjustedThis) == 0) {
         return false;

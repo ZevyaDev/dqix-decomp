@@ -35,24 +35,24 @@ struct Struct_020489e8_5 {
     char unknown_50_[0x54 - 0x50];
     int unknown_54_;
     char unknown_58_[0x13c - 0x58];
-    struct Struct_020489e8_4* unknown_13c_;
+    struct Struct_020489e8_4* pBattleState_13c_;
 };
 
 // USA: func_020489e8
 extern "C" ARM void func_020489e8(struct Struct_020489e8_5* arg0) {
     func_02048144(arg0);
-    if (arg0->unknown_13c_ == NULL) return;
-    if (arg0->unknown_13c_->unknown_20_ & 1) {
-        *(Vector3i*)arg0->unknown_13c_->unknown_10_ = *(Vector3i const*)arg0->unknown_44_;
-        arg0->unknown_13c_->unknown_10_[1] = arg0->unknown_54_;
+    if (arg0->pBattleState_13c_ == NULL) return;
+    if (arg0->pBattleState_13c_->unknown_20_ & 1) {
+        *(Vector3i*)arg0->pBattleState_13c_->unknown_10_ = *(Vector3i const*)arg0->unknown_44_;
+        arg0->pBattleState_13c_->unknown_10_[1] = arg0->unknown_54_;
     }
-    int var0 = 0.0f != ((struct Struct_020489e8_2*)((char*)arg0->unknown_13c_ + 0x60))->unknown_4_;
+    int var0 = 0.0f != ((struct Struct_020489e8_2*)((char*)arg0->pBattleState_13c_ + 0x60))->unknown_4_;
     if (var0) {
         GameState* var1 = GameState::GetInstance();
         int var2 = var1->GetEffectiveDeltaTime();
         int var3 = ((Object3D*)((struct Struct_020489e8*)arg0))->GetOwnAlpha();
-        ((AlphaTween*)(&((struct Struct_020489e8_2*)((char*)arg0->unknown_13c_ + 0x60))->unknown_0_))->SetCurrentValue((float)var3);
-        float var4 = ((AlphaTween*)((struct Struct_020489e8_2*)((char*)arg0->unknown_13c_ + 0x60)))->Advance(var2);
+        ((AlphaTween*)(&((struct Struct_020489e8_2*)((char*)arg0->pBattleState_13c_ + 0x60))->unknown_0_))->SetCurrentValue((float)var3);
+        float var4 = ((AlphaTween*)((struct Struct_020489e8_2*)((char*)arg0->pBattleState_13c_ + 0x60)))->Advance(var2);
         unsigned char var5 = (unsigned char)(int)var4;
         ((struct Struct_020489e8*)arg0)->unknown_41_0_ = var5;
     }

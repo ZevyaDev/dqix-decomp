@@ -21,7 +21,7 @@ extern Matrix4x3 data_021078e4;
 struct Struct_0204a170_2 {
     char unknown_0_[0x44];
     Vector3fix unknown_44_;
-    Vector3fix unknown_50_;
+    Vector3fix rotation_50_;
 };
 
 struct Struct_0204a170_3 {
@@ -50,7 +50,7 @@ extern "C" ARM void func_0204a170(struct Struct_0204a170_3* arg0) {
         void* var4 = var3->GetGameObjectByIndex(arg0->unknown_260_);
         if (var4 != NULL) {
             *(Vector3i*)((int*)&arg0->unknown_21c_->unknown_44_) = *(Vector3i const*)((int*)((char*)var4 + 0x44));
-            *(Vector3i*)((int*)&arg0->unknown_21c_->unknown_50_) = *(Vector3i const*)((int*)((char*)var4 + 0x50));
+            *(Vector3i*)((int*)&arg0->unknown_21c_->rotation_50_) = *(Vector3i const*)((int*)((char*)var4 + 0x50));
             ((Object3D*)arg0->unknown_21c_)->SetScale(&((Object3D*)var4)->GetScale());
         }
     }
@@ -100,9 +100,9 @@ struct Struct_0204a170_2* var10 = arg0->unknown_220_;
     arg0->unknown_264_++;
     if (arg0->unknown_264_ >= 3) {
         SetFacingInstantly_02033874((struct Struct_02033834*)var12,
-            FIX32_MULTIPLY(var10->unknown_50_.y + var11, 0x800));
+            FIX32_MULTIPLY(var10->rotation_50_.y + var11, 0x800));
         arg0->unknown_264_ = 0;
     } else {
-        SetFacingInstantly_02033874((struct Struct_02033834*)var12, var10->unknown_50_.y);
+        SetFacingInstantly_02033874((struct Struct_02033834*)var12, var10->rotation_50_.y);
     }
 }

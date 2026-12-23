@@ -12,8 +12,8 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 
 struct Struct_02071208 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char storyChapter_0_;
+    unsigned char storyStep_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_;
@@ -22,19 +22,19 @@ struct Struct_02071208 {
     unsigned char unknown_7_;
     unsigned char unknown_8_;
     char unknown_9_[0xa - 0x9];
-    short unknown_a_;
+    short eventId_a_;
     short unknown_c_;
-    short unknown_e_;
+    short zoneId_e_;
     short unknown_10_;
     char unknown_12_[0x20];
     char unknown_32_[0xc];
     short unknown_3e_;
     short unknown_40_;
     short unknown_42_;
-    unsigned short unknown_44_;
-    short unknown_46_;
-    Vector3fix unknown_48_;
-    short unknown_54_;
+    unsigned short flags_44_;
+    short doneFlagOffset_46_;
+    Vector3fix position_48_;
+    short facing_54_;
     char unknown_56_[0x10];
 };
 
@@ -67,12 +67,12 @@ extern "C" ARM int func_02071208(Script::Parameter* arg0) {
     int var5 = arg0[5].ToInt();
 
     if (var5 == data_02108d70.unknown_18_) {
-        data_02108d70.unknown_20_->unknown_0_ = var0;
+        data_02108d70.unknown_20_->storyChapter_0_ = var0;
         data_02108d70.unknown_20_->unknown_2_ = var2;
-        data_02108d70.unknown_20_->unknown_1_ = var1;
+        data_02108d70.unknown_20_->storyStep_1_ = var1;
         data_02108d70.unknown_20_->unknown_3_ = var3;
-        data_02108d70.unknown_20_->unknown_e_ = var4;
-        data_02108d70.unknown_20_->unknown_a_ = var5;
+        data_02108d70.unknown_20_->zoneId_e_ = var4;
+        data_02108d70.unknown_20_->eventId_a_ = var5;
 
         data_02108d70.unknown_20_->unknown_c_ = arg0[6].ToInt();
 
@@ -91,13 +91,13 @@ extern "C" ARM int func_02071208(Script::Parameter* arg0) {
         data_02108d70.unknown_20_->unknown_3e_ = arg0[9].ToInt();
         data_02108d70.unknown_20_->unknown_40_ = arg0[10].ToInt();
         data_02108d70.unknown_20_->unknown_42_ = arg0[11].ToInt();
-        arg0 = arg0[12].ToVec3fix(&data_02108d70.unknown_20_->unknown_48_);
-        data_02108d70.unknown_20_->unknown_54_ = _ffix(_fmul(4096.0f, arg0->ToFloat()));
+        arg0 = arg0[12].ToVec3fix(&data_02108d70.unknown_20_->position_48_);
+        data_02108d70.unknown_20_->facing_54_ = _ffix(_fmul(4096.0f, arg0->ToFloat()));
 
         data_02108d70.unknown_20_->unknown_5_ = arg0[1].ToInt();
-        data_02108d70.unknown_20_->unknown_46_ = arg0[2].ToInt();
-        if (data_02108d70.unknown_20_->unknown_46_ >= 0) {
-            data_02108d70.unknown_20_->unknown_46_ = data_02108d70.unknown_4_ - 1;
+        data_02108d70.unknown_20_->doneFlagOffset_46_ = arg0[2].ToInt();
+        if (data_02108d70.unknown_20_->doneFlagOffset_46_ >= 0) {
+            data_02108d70.unknown_20_->doneFlagOffset_46_ = data_02108d70.unknown_4_ - 1;
         }
         data_02108d70.unknown_20_->unknown_4_ = arg0[3].ToInt();
         data_02108d70.unknown_20_->unknown_6_ = arg0[4].ToInt();
@@ -108,9 +108,9 @@ extern "C" ARM int func_02071208(Script::Parameter* arg0) {
             data_02108d70.unknown_20_->unknown_56_[0xf] = 0;
         }
 
-        data_02108d70.unknown_20_->unknown_44_ = arg0[6].ToInt();
+        data_02108d70.unknown_20_->flags_44_ = arg0[6].ToInt();
         if (IsLocalWirelessGuest_0202c540(func_0202ae18())) {
-            data_02108d70.unknown_20_->unknown_44_ = data_02108d70.unknown_20_->unknown_44_ & ~8;
+            data_02108d70.unknown_20_->flags_44_ = data_02108d70.unknown_20_->flags_44_ & ~8;
         }
 
         data_02108d70.unknown_20_->unknown_10_ = arg0[7].ToInt();

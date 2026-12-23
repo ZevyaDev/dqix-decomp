@@ -24,7 +24,7 @@ extern "C" void GetZone3D_02012fe4(void);
 
 struct Struct_020fdc4c_2 {
     char unknown_0_[Enum_0201f3b4_16];
-    void* unknown_10_;
+    void* pSubScreenDisplay_10_;
 };
 extern struct Struct_020fdc4c_2 data_020fdc4c;
 
@@ -56,6 +56,6 @@ extern "C" ARM int func_0201f3b4(struct Struct_0201f3b4_2* arg0) {
     } else {
         var5 = 4096.0f * var0 - 0.5f;
     }
-    func_02027b5c((struct Struct_0201f3b4*)data_020fdc4c.unknown_10_, (unsigned short)(var1 / 100), (unsigned char)var2, (int)var5, (int)var4);
+    func_02027b5c((struct Struct_0201f3b4*)data_020fdc4c.pSubScreenDisplay_10_, (unsigned short)(var1 / 100), (unsigned char)var2, (int)var5, (int)var4);
     return 1;
 }

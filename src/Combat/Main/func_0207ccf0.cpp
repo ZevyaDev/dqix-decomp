@@ -44,7 +44,7 @@ struct ItemData_0207ccf0_2 {
 
 struct Struct_0207ccf0_3 {
     char unknown_0_[0x134];
-    int unknown_134_;
+    int pBaseStats_134_;
 };
 
 static inline int inline_0207ccf0(unsigned int arg0) { return arg0 <= 7; }
@@ -77,7 +77,7 @@ extern "C" ARM int AddItemToPartyMember_0207ccf0(struct ItemContext_0207ccf0* it
                     result = 0;
                     func_0207cc18(itemContext, (struct ItemData_0201099c_9*)item);
                     itemContext->pItemName_30_ = item->pName_4_;
-                    itemContext->pRecipientStats_34_ = partyMemberBase->unknown_134_;
+                    itemContext->pRecipientStats_34_ = partyMemberBase->pBaseStats_134_;
                     if (placedCount == count) break;
                 }
             }

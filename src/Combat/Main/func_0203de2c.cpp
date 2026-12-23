@@ -11,7 +11,7 @@ struct Struct_0203de2c_2 {
 };
 struct Struct_0203de2c_3 {
     char unknown_0_[0xc];
-    struct Struct_0203de2c_2* unknown_c_[0x20];
+    struct Struct_0203de2c_2* npcs_c_[0x20];
 };
 
 // USA: func_0203de2c
@@ -19,7 +19,7 @@ extern "C" ARM void func_0203de2c(struct Struct_0203de2c_3* arg0) {
     int var0;
     GameState::GetInstance();
     for (var0 = 0; var0 < 0x20; var0++) {
-        struct Struct_0203de2c_2* var1 = arg0->unknown_c_[var0];
+        struct Struct_0203de2c_2* var1 = arg0->npcs_c_[var0];
         if (var1 == NULL) continue;
         if (var1->unknown_14_ != NULL) {
             func_0203f430(var1->unknown_14_);

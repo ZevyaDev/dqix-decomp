@@ -7,7 +7,7 @@ struct Struct_020332ac : Object3D {
     short unknown_ac_, unknown_ae_, unknown_b0_;
     short unknown_b2_, unknown_b4_, unknown_b6_;
     char unknown_b8_[6];
-    unsigned char unknown_be_, unknown_bf_;
+    unsigned char unknown_be_, previousMotion_bf_;
     char unknown_c0_[3];
     unsigned char unknown_c3_;
     unsigned short unknown_c4_;
@@ -67,7 +67,7 @@ extern "C" ARM void func_020332ac(Struct_020332ac* arg0) {
         }
         MoveGameObjectTowardStepTarget_02033e38(arg0);
         if (arg0->HasAnimationStopped() || arg0->HasAnimationReachedEnd()) {
-            arg0->unknown_bf_ = arg0->unknown_be_;
+            arg0->previousMotion_bf_ = arg0->unknown_be_;
             int var8 = data_020ef9d0[(short)arg0->unknown_be_].unknown_0_;
             if (var8 > -1) arg0->unknown_be_ = var8;
             func_02033ce8(arg0);

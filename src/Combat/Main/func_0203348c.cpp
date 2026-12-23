@@ -20,7 +20,7 @@ struct Struct_020332ac : Object3D {
     short unknown_ac_, unknown_ae_, unknown_b0_;
     short unknown_b2_, unknown_b4_, unknown_b6_;
     char unknown_b8_[6];
-    unsigned char unknown_be_, unknown_bf_;
+    unsigned char unknown_be_, previousMotion_bf_;
     char unknown_c0_;
     unsigned char unknown_c1_0_ : 2;
     unsigned char unknown_c1_2_ : 1;

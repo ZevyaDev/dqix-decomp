@@ -9,19 +9,19 @@ enum { Enum_02079e60_60 = 60 };
 typedef int (*Type_02079e2c)(void*);
 
 struct Struct_02079e2c {
-    unsigned int unknown_0_0_ : 12;
-    char* unknown_4_;
+    unsigned int entryCount_0_0_ : 12;
+    char* pEntries_4_;
 };
 
 // USA: BinarySearchActionTable_02079e60
 extern "C" ARM void* BinarySearchActionTable_02079e60(struct Struct_02079e2c* actionTable, int key, Type_02079e2c getKey) {
-    char* entries = actionTable->unknown_4_;
+    char* entries = actionTable->pEntries_4_;
     int count;
     int low, high, mid, midKey;
     if (entries == 0 || getKey == 0) {
         return 0;
     }
-    count = actionTable->unknown_0_0_;
+    count = actionTable->entryCount_0_0_;
     if (count == 0) {
         return 0;
     }

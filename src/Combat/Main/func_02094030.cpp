@@ -34,7 +34,7 @@ struct NoticeQueue_02094030 {
 #endif
     signed char noticeCount_3cb_;
     char unknown_3cc_[0x3cd - 0x3cc];
-    unsigned char unknown_3cd_;
+    unsigned char flags_3cd_;
 };
 
 extern "C" void ResetNotice_02093980(char* noticeBytes);
@@ -69,7 +69,7 @@ extern "C" ARM int QueueNotice_02094030(struct NoticeQueue_02094030* noticeQueue
     notice->noticeId_30_ = (short)noticeId;
     notice->memberIndex_32_ = (signed char)memberIndex;
     if (noticeQueue->noticeCount_3cb_ <= 0) {
-        noticeQueue->unknown_3cd_ |= 1;
+        noticeQueue->flags_3cd_ |= 1;
     }
 
     unsigned int category = (unsigned int)GetNoticeCategory_0209372c(notice->noticeId_30_);

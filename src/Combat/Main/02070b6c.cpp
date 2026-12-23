@@ -6,7 +6,7 @@ union Struct_02070b6c {
     struct Header {
         unsigned short unknown_0_0_ : 15;
         unsigned short unknown_1_7_ : 1;
-    } unknown_0_;
+    } monsterId_0_;
     unsigned int unknown1_0_[33];
 };
 
@@ -83,7 +83,7 @@ extern "C" ARM void func_02070b6c(Struct_02070b6c_2* arg0, SafeAllocator* arg1, 
         var12 = -1;
         Struct_02070b6c* var17 = &arg0->unknown_4_[var13];
         for (; var16 < var9; var17++, var16++) {
-            if (var17->unknown_0_.unknown_0_0_ > var17[1].unknown_0_.unknown_0_0_) {
+            if (var17->monsterId_0_.unknown_0_0_ > var17[1].monsterId_0_.unknown_0_0_) {
                 var12 = var16;
                 var15 = *var17;
                 func_02070ee0((Struct_02070b6c_5*)var17, (Struct_02070b6c_5*)(var17 + 1));
@@ -96,7 +96,7 @@ extern "C" ARM void func_02070b6c(Struct_02070b6c_2* arg0, SafeAllocator* arg1, 
         var11 = -1;
         for (; var12 > var13; var12--) {
             var10 = var18 - 1;
-            if (var10->unknown_0_.unknown_0_0_ > var18->unknown_0_.unknown_0_0_) {
+            if (var10->monsterId_0_.unknown_0_0_ > var18->monsterId_0_.unknown_0_0_) {
                 var11 = var12;
                 var14 = *var18;
                 func_02070ee0((Struct_02070b6c_5*)var18, (Struct_02070b6c_5*)var10);

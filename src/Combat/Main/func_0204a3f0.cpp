@@ -4,7 +4,7 @@
 struct Struct_0204a3f0_3;
 
 struct Struct_0204a3f0_4 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     char unknown_4_[0xa4];
     signed int unknown_a8_0_ : 1;
 };
@@ -28,6 +28,6 @@ extern "C" ARM void SetBoneCameraObject_0204a3f0(struct BoneCamera_0204a3f0_2* c
     if (renderContext == NULL) return;
     if (!renderContext->unknown_a8_0_) renderContext = NULL;
     if (renderContext != NULL) {
-        renderContext->unknown_0_ |= 4;
+        renderContext->flags_0_ |= 4;
     }
 }

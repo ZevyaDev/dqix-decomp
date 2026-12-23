@@ -12,7 +12,7 @@ struct EventSyncEntry_020e39d4 {
     unsigned int unknown_0_;
     unsigned char unknown_4_;
     unsigned char playerMask_5_;
-    unsigned char unknown_6_;
+    unsigned char finishedPlayerMask_6_;
 };
 struct LocalWireless_0202b2f0;
 
@@ -29,6 +29,6 @@ extern "C" ARM void AddEventSyncPlayer_020e39d4(struct EventSyncEntry_020e385c* 
     }
     struct EventSyncEntry_020e39d4* foundEntry = (struct EventSyncEntry_020e39d4*)FindEventSyncEntry_020e385c(entry, type, eventId);
     if (foundEntry == NULL) return;
-    if (foundEntry->playerMask_5_ != 0 && foundEntry->playerMask_5_ == foundEntry->unknown_6_) return;
+    if (foundEntry->playerMask_5_ != 0 && foundEntry->playerMask_5_ == foundEntry->finishedPlayerMask_6_) return;
     foundEntry->playerMask_5_ |= (1 << protagonistObjectIndex);
 }

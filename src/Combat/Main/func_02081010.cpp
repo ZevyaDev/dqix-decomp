@@ -5,7 +5,7 @@ struct StringList_02072a68_2;
 
 struct Struct_02081010 {
     char unknown_0_[0xe];
-    short unknown_e_;
+    short stringId_e_;
 };
 
 extern "C" struct Struct_02081010* FindMenuLayoutTextEntry_0207f6ac(struct MenuLayoutTextEntryList_0207f524* textEntries, int textId);
@@ -17,5 +17,5 @@ extern "C" ARM void* FindMenuLayoutTextStringIdString_02081010(void* menuLayout,
     if (textEntry == NULL) {
         return NULL;
     }
-    return FindStringInList_02072a68(*(struct StringList_02072a68_2**)menuLayout, textEntry->unknown_e_);
+    return FindStringInList_02072a68(*(struct StringList_02072a68_2**)menuLayout, textEntry->stringId_e_);
 }

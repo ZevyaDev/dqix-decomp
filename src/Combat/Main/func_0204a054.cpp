@@ -18,7 +18,7 @@ struct Struct_0204a054_3 {
 
 struct Struct_020489e8_3 {
     char unknown_0_[0x13c];
-    struct Struct_0204a054_3* unknown_13c_;
+    struct Struct_0204a054_3* pBattleState_13c_;
 };
 
 // USA: func_0204a054
@@ -28,7 +28,7 @@ extern "C" ARM void func_0204a054(struct Struct_020489e8_3* arg0) {
     int var2;
     unsigned short var3;
     var0 = GameState::GetInstance();
-    var1 = arg0->unknown_13c_;
+    var1 = arg0->pBattleState_13c_;
     if (var1->unknown_5c_ == 0) return;
     var2 = var0->GetEffectiveDeltaTime();
     var3 = var1->unknown_5c_;
