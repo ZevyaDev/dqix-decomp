@@ -9,7 +9,7 @@ enum { Enum_ov000_021564cc_336 = 0x150, Enum_ov000_021564cc_2384 = 0x950 };
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
-extern unsigned char data_ov000_02182ac5[];
+extern unsigned char gExtraAttackOddsByVocation_ov000_02182ac5[];
 
 struct Struct_ov000_021564cc {
     char unknown_0_[Enum_ov000_021564cc_2384];
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov000_021564cc(struct Random* arg0, int arg1) {
     if (!HasLearnedSkillEntry_02083b00(var3, 0xd0)) return 0;
     struct Struct_ov000_021564cc* var4 = *(struct Struct_ov000_021564cc**)((char*)var2 + Enum_ov000_021564cc_336);
     int var5 = var4->unknown_950_;
-    int var6 = data_ov000_02182ac5[var5];
+    int var6 = gExtraAttackOddsByVocation_ov000_02182ac5[var5];
     int var7 = NextRandomMax(arg0, var6);
     return (var7 == 1);
 }

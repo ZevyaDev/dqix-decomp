@@ -9,14 +9,14 @@
 extern "C" void func_02028e90();
 extern "C" void func_02028f54();
 
-extern unsigned char data_020e7390[0x20];
+extern unsigned char gScreenBitmapPalette_020e7390[0x20];
 
 // USA: func_02028dec
 extern "C" ARM void func_02028dec(int arg0) {
     if (glyphBitmapContext.unknown_0_ == NULL) {
         return;
     }
-    memcpy(glyphBitmapContext.unknown_0_, data_020e7390, 0x20);
+    memcpy(glyphBitmapContext.unknown_0_, gScreenBitmapPalette_020e7390, 0x20);
     CleanInvalidateCacheRange((const void*)(glyphBitmapContext.unknown_0_), 0x20);
     if (arg0 == 0) {
 

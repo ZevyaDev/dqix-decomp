@@ -53,7 +53,7 @@ extern "C" ARM int func_020151cc(Zone3D *arg0, Struct_02012ff0 *arg1, Struct_020
         return 0;
     }
     if (var8 != NULL) {
-        Struct_020e6f48 var14 = data_020e6f48;
+        Struct_020e6f48 var14 = gZoneObjectAnimationFileTable_020e6f48;
         for (Struct_020151cc *var15 = var14.unknown_0_; var15->unknown_0_ != 0; var15++) {
             if (var15->unknown_0_ & static_cast<unsigned char>(arg2->unknown_0_[2])) {
                 func_02014d18(arg2->unknown_4_, var15->unknown_8_, var5);

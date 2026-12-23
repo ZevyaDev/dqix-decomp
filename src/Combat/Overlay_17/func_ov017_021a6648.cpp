@@ -53,11 +53,11 @@ extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void RemoveFromQueue_02046a8c(Queue_02038598_5*, void*);
 extern "C" void func_ov017_021a6b30(Struct_ov017_021a6648_2*);
-extern const char* data_ov017_021d771c[3];
+extern const char* gLeaderAppearEffectPaths_ov017_021d771c[3];
 extern AllocatorUnion gMainHeap_02114e20;
-extern unsigned char data_ov017_021d6aa8[9];
+extern unsigned char gLeaderAppearEffectTimings_ov017_021d6aa8[9];
 extern Vector3i data_ov017_021d6ab4;
-extern char data_ov017_021d7778[], data_ov017_021d777a[];
+extern char gLeaderAppearEffectAnimationName_ov017_021d7778[], data_ov017_021d777a[];
 extern char gSoundEffectManager_02108760;
 extern unsigned char data_ov017_021d6aa9[9], data_ov017_021d6aaa[9];
 
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021a6648(Struct_ov017_021a6648_2* arg0, Queue_020
         SetFlags00(var2, 0x10);
         SetGlobalFlags_020466e4(var5, 1);
         ReleaseFileTablesForSpace_020a0cc4(0x7000);
-        arg0->unknown_e_ = var3->QueueLoadFile(data_ov017_021d771c[arg0->unknown_c_], 0);
+        arg0->unknown_e_ = var3->QueueLoadFile(gLeaderAppearEffectPaths_ov017_021d771c[arg0->unknown_c_], 0);
         arg0->unknown_8_++;
     } else if (arg0->unknown_8_ == 1) {
         if (!var3->GetTaskStatus(arg0->unknown_e_)) return;
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov017_021a6648(Struct_ov017_021a6648_2* arg0, Queue_020
         arg0->unknown_8_++;
     } else if (arg0->unknown_8_ == 3) {
         arg0->unknown_9_ += var0->GetTickCount();
-        if (arg0->unknown_9_ <= data_ov017_021d6aa8[arg0->unknown_c_ * 3]) return;
+        if (arg0->unknown_9_ <= gLeaderAppearEffectTimings_ov017_021d6aa8[arg0->unknown_c_ * 3]) return;
         var3->RemoveTask(arg0->unknown_e_);
         arg0->unknown_e_ = -1;
         Vector3i var11 = data_ov017_021d6ab4;
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov017_021a6648(Struct_ov017_021a6648_2* arg0, Queue_020
         var12.unknown_44_.x = 0x1000; var12.unknown_44_.y = 0x1000; var12.unknown_44_.z = 0x1000;
         var12.unknown_11_0_ = 0; var12.unknown_11_1_ = 0; var12.unknown_11_2_ = 1; var12.unknown_11_3_ = 0;
         var12.unknown_11_4_ = 0; var12.unknown_11_5_ = 0; var12.unknown_11_6_ = 0; var12.unknown_11_7_ = 0;
-        if (arg0->unknown_c_ == 2) sprintf(var12.unknown_0_, data_ov017_021d7778);
+        if (arg0->unknown_c_ == 2) sprintf(var12.unknown_0_, gLeaderAppearEffectAnimationName_ov017_021d7778);
         else sprintf(var12.unknown_0_, data_ov017_021d777a);
         var12.unknown_2c_ = var1->obj3D_.position_;
         var12.unknown_44_ = var11;

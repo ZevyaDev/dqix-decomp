@@ -153,7 +153,7 @@ extern "C" ARM void func_0202555c(Struct_0202555c_2* arg0) {
         var18 = (int)((float)FIX32_MULTIPLY(var16->unknown_0_.z, var21) / 4096.0f) - arg0->unknown_48_;
         if (var16->unknown_f_ >= 0) {
             var19 = var24[var16->unknown_10_] - 1;
-            var17 += data_020e70f0[var19][var16->unknown_f_][0];
+            var17 += gMinimapGroupMarkerOffsets_020e70f0[var19][var16->unknown_f_][0];
             var18 += data_020e70f4[var19][var16->unknown_f_][0];
         }
         var20 = var16->unknown_e_ == 0x74;

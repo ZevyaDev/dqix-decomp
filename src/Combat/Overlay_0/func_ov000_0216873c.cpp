@@ -60,7 +60,7 @@ extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0,
 extern "C" void LoadZoneTriggers_0206461c(void* flagManager, struct Struct_02099950* currentMap);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
 
-extern int data_ov000_0218321c[];
+extern int gBattleEffectResourceIds_ov000_0218321c[];
 
 struct Struct_ov000_0216873c {
     int unknown_0_;
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov000_0216873c(struct Struct_ov000_0216873c* arg0) {
         arg0->unknown_ea4_ = 0;
     }
     void* var2 = GetEffectManager_02057924();
-    for (int* var3 = data_ov000_0218321c; *var3 >= 0; var3++) {
+    for (int* var3 = gBattleEffectResourceIds_ov000_0218321c; *var3 >= 0; var3++) {
         RemoveEffectResource_02057f00(var2, *var3);
     }
     arg0->unknown_774c_.Destroy();

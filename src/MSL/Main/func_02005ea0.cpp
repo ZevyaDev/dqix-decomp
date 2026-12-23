@@ -8,10 +8,10 @@ extern "C" ARM double func_0200b454(double x);
 extern "C" ARM double func_02008f3c(double arg0);
 extern "C" ARM double func_0200aae4(double arg0, int arg1);
 
-extern const double data_020e6acc[];
-extern const double data_020e6abc[];
-extern const double data_020e6adc[];
-extern float data_020eecc8;
+extern const double gPowerReductionCenters_020e6acc[];
+extern const double gPowerCenterLog2HighParts_020e6abc[];
+extern const double gPowerCenterLog2LowParts_020e6adc[];
+extern float gNotANumber_020eecc8;
 extern int gErrorNumber_020f3390;
 
 static const double zero = 0.0, one = 1.0, two = 2.0, two53 = 9007199254740992.0,
@@ -129,7 +129,7 @@ extern "C" ARM double func_02005ea0(double arg0, double arg1) {
 
     if ((((var20 >> 31) + 1) | var18) == 0) {
         gErrorNumber_020f3390 = 33;
-        return data_020eecc8;
+        return gNotANumber_020eecc8;
     }
 
     if (var23 > 0x41e00000) {
@@ -176,14 +176,14 @@ extern "C" ARM double func_02005ea0(double arg0, double arg1) {
         }
         ((int*)&var1)[1] = var22;
 
-        var12 = var1 - data_020e6acc[var17];
-        var13 = one / (var1 + data_020e6acc[var17]);
+        var12 = var1 - gPowerReductionCenters_020e6acc[var17];
+        var13 = one / (var1 + gPowerReductionCenters_020e6acc[var17]);
         var10 = var12 * var13;
         var27 = var10;
         ((int*)&var27)[0] = 0;
         var29 = zero;
         ((int*)&var29)[1] = ((var22 >> 1) | 0x20000000) + 0x00080000 + (var17 << 18);
-        var30 = var1 - (var29 - data_020e6acc[var17]);
+        var30 = var1 - (var29 - gPowerReductionCenters_020e6acc[var17]);
         var28 = var13 * ((var12 - var27 * var29) - var27 * var30);
         var26 = var10 * var10;
         var9 = var26 * var26 * (L1 + var26 * (L2 + var26 * (L3 + var26 * (L4 + var26 * (L5 + var26 * L6)))));
@@ -198,11 +198,11 @@ extern "C" ARM double func_02005ea0(double arg0, double arg1) {
         ((int*)&var4)[0] = 0;
         var5 = var13 - (var4 - var12);
         var2 = cp_h * var4;
-        var3 = cp_l * var4 + var5 * cp + data_020e6adc[var17];
+        var3 = cp_l * var4 + var5 * cp + gPowerCenterLog2LowParts_020e6adc[var17];
         var11 = (double)var19;
-        var7 = (((var2 + var3) + data_020e6abc[var17]) + var11);
+        var7 = (((var2 + var3) + gPowerCenterLog2HighParts_020e6abc[var17]) + var11);
         ((int*)&var7)[0] = 0;
-        var8 = var3 - (((var7 - var11) - data_020e6abc[var17]) - var2);
+        var8 = var3 - (((var7 - var11) - gPowerCenterLog2HighParts_020e6abc[var17]) - var2);
     }
 
     var10 = one;

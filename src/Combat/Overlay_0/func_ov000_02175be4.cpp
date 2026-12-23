@@ -21,7 +21,7 @@ extern "C" {
 Struct_ov000_02175be4* FindPartyMemberPanel_ov000_02161318(void*,int);
 void func_ov000_02170db0(Struct_ov000_02175be4*);
 int rand();
-extern const Struct_ov000_021833a8 data_ov000_021833a8;
+extern const Struct_ov000_021833a8 gInitialPanelTargetIndices_ov000_021833a8;
 }
 
 static inline short inline_ov000_02175be4(Struct_ov000_02175be4* arg0) { return (short)arg0->unknown_26_; }
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
     if (arg0->unknown_1b_ != GetProtagonistObjectIndex_020100a8(var0)) return;
     unsigned char var2 = 0;
     short var3[4] = {0};
-    Struct_ov000_021833a8 var4(data_ov000_021833a8);
+    Struct_ov000_021833a8 var4(gInitialPanelTargetIndices_ov000_021833a8);
     for (signed char var5=0;var5<4;var5++) {
         if (!GetCompanionByIndex_0200ff58(var0,var5)) {
             Struct_ov000_02175be4* var6 = FindPartyMemberPanel_ov000_02161318(arg0,var5);

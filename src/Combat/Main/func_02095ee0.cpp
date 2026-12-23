@@ -19,7 +19,7 @@ struct Struct_02109404_8 {
     unsigned short entryCount_6_;
 };
 extern struct Struct_02109404_8 data_02109404;
-extern char data_020f13fc[];
+extern char gQuestScriptOpcodes_020f13fc[];
 
 struct Struct_02095ee0 {
     char unknown_0_[0xa8];
@@ -52,7 +52,7 @@ extern "C" ARM int FinishQuestSummaryLoad_02095ee0(struct Struct_02095ee0* quest
         }
 
         ((Script*)((struct Struct_0201f040*)runner))->Initialize();
-        ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f13fc);
+        ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gQuestScriptOpcodes_020f13fc);
         ((Script*)((struct Struct_0201f040_2*)runner))->Load((struct Struct_02013fb4*)fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
         ((BackgroundLoader*)(loader))->RemoveTask((int)(questManager->summaryLoadTaskId_4c4_));

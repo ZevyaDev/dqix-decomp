@@ -11,9 +11,9 @@ void SetCameraOrbit_0202e5d8(void*,int,int,int);
 extern int data_ov000_02183fc8;
 struct Struct_ov000_02184270_2 { unsigned short unknown_0_,unknown_2_; int unknown_4_,unknown_8_,unknown_c_,unknown_10_,unknown_14_; };
 extern Struct_ov000_02184270_2 data_ov000_02184270;
-extern const int data_ov000_02183268[];
-extern const int data_ov000_02183298[];
-extern const short data_ov000_0218325c[];
+extern const int gBattleCameraDistanceTable_ov000_02183268[];
+extern const int gBattleCameraHeightTable_ov000_02183298[];
+extern const short gBattleCameraRollTable_ov000_0218325c[];
 }
 struct Struct_ov000_0216ea38 {
     char unknown_0_[0x10]; Vector3i unknown_10_; char unknown_1c_[0x70-0x1c]; Vector3i unknown_70_;
@@ -89,8 +89,8 @@ extern "C" ARM void func_ov000_0216ea38(Struct_ov000_0216ea38* arg0) {
         if (var27 < 0x7000) var27 = 0x7000;
     } else {
         int var29 = (arg0->unknown_262_ + arg0->unknown_263_) % 3;
-        var27 = data_ov000_02183268[var29];
-        var26 = data_ov000_02183298[var29];
+        var27 = gBattleCameraDistanceTable_ov000_02183268[var29];
+        var26 = gBattleCameraHeightTable_ov000_02183298[var29];
     }
     int var30 = func_ov000_0216f728(arg0->unknown_27c_);
     if (var4 > 0x2800) {
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov000_0216ea38(Struct_ov000_0216ea38* arg0) {
         if (!var30) var20 = fix32ReduceAngle0To2Pi(var20 + data_ov000_02184270.unknown_c_);
         if (var27 < 0x8000) var27 = 0x8000;
     }
-    int var31 = data_ov000_0218325c[(arg0->unknown_262_ + arg0->unknown_263_) % 5];
+    int var31 = gBattleCameraRollTable_ov000_0218325c[(arg0->unknown_262_ + arg0->unknown_263_) % 5];
     if (data_ov000_02183fc8) {
         arg0->unknown_10_ = var9;
         SetCameraOrbit_0202e5d8(arg0,var20,var26,var27);

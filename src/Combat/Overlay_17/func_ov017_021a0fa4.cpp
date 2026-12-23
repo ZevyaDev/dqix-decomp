@@ -10,14 +10,14 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021d67a0 { int unknown_0_; int unknown_4_; };
 struct Struct_ov017_021d67a4 { int unknown_0_; int unknown_4_; };
-extern Struct_ov017_021d67a0 data_ov017_021d67a0[];
+extern Struct_ov017_021d67a0 gLayoutAllocatorSizes_ov017_021d67a0[];
 extern Struct_ov017_021d67a4 data_ov017_021d67a4[];
 
 struct Struct_ov017_021d66e0 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern Struct_ov017_021d66e0 data_ov017_021d66e0[];
+extern Struct_ov017_021d66e0 gLayoutTextureArenaSizes_ov017_021d66e0[];
 extern Struct_ov017_021d66e0 data_ov017_021d66e8[];
 extern Struct_ov017_021d66e0 data_ov017_021d66e4[];
-extern Struct_ov017_021d66e0 data_ov017_021d67d0[];
+extern Struct_ov017_021d66e0 gLayoutTextureArenaSizes_ov017_021d67d0[];
 extern Struct_ov017_021d66e0 data_ov017_021d67d8[];
 extern Struct_ov017_021d66e0 data_ov017_021d67d4[];
 
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov017_021a0fa4(char* arg0) {
     int var1;
     for (var0 = 0; (var1 = data_ov017_021d67a4[var0].unknown_0_) != 0; var0++) {
         void* var2 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var1);
-        int var3 = data_ov017_021d67a0[var0].unknown_0_;
+        int var3 = gLayoutAllocatorSizes_ov017_021d67a0[var0].unknown_0_;
         SafeAllocator* var4 = (SafeAllocator*)(arg0 + 0x38 + var3 * 0x14);
         var4->CreateTypeA(var2, var1);
     }
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021a0fa4(char* arg0) {
 
     int var5;
     for (var0 = 0; (var5 = data_ov017_021d66e4[var0].unknown_0_) != 0; var0++) {
-        int var6 = data_ov017_021d66e0[var0].unknown_0_;
+        int var6 = gLayoutTextureArenaSizes_ov017_021d66e0[var0].unknown_0_;
         int var7 = data_ov017_021d66e8[var0].unknown_0_;
         ((TextureArena*)((arg0 + Enum_ov017_021a0fa4_716) + var6 * 0x70))->Initialize(var5, var7);
     }
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov017_021a0fa4(char* arg0) {
     RestoreTextureImageAllocationState((const unsigned int*)((int*)(arg0 + Enum_ov017_021a0fa4_10920)));
 
     for (var0 = 0; (var5 = data_ov017_021d67d4[var0].unknown_0_) != 0; var0++) {
-        int var8 = data_ov017_021d67d0[var0].unknown_0_;
+        int var8 = gLayoutTextureArenaSizes_ov017_021d67d0[var0].unknown_0_;
         int var9 = data_ov017_021d67d8[var0].unknown_0_;
         ((TextureArena*)((arg0 + Enum_ov017_021a0fa4_716) + var8 * 0x70))->Initialize(var5, var9);
     }

@@ -21,7 +21,7 @@ struct Struct_ov000_02171c04_3 {
 };
 
 extern "C" Struct_ov000_02171c04* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" unsigned char data_ov000_02183388[8];
+extern "C" unsigned char gEquippedItemDataSearchOrder_ov000_02183388[8];
 
 // USA: func_ov000_02171d90
 extern "C" ARM Struct_ov000_02171c04* func_ov000_02171d90(Struct_ov000_02171c04_3* arg0, int arg1) {
@@ -33,7 +33,7 @@ extern "C" ARM Struct_ov000_02171c04* func_ov000_02171d90(Struct_ov000_02171c04_
         unsigned char var1[8];
         unsigned int var2 = sizeof(var1);
         unsigned char* var3 = var1;
-        const unsigned char* var4 = data_ov000_02183388;
+        const unsigned char* var4 = gEquippedItemDataSearchOrder_ov000_02183388;
         do {
             unsigned char var5 = *var4;
             *var3 = var5;

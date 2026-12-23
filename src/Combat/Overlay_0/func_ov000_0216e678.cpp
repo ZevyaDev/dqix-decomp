@@ -21,7 +21,7 @@ extern int data_ov000_02183fc8;
 struct Struct_ov000_02184270 { unsigned short unknown_0_,unknown_2_; int unknown_4_,unknown_8_,unknown_c_,unknown_10_,unknown_14_; };
 extern Struct_ov000_02184270 data_ov000_02184270;
 struct Struct_ov000_021832c4 { Vector3i unknown_0_[4]; };
-extern const Struct_ov000_021832c4 data_ov000_021832c4;
+extern const Struct_ov000_021832c4 gInitialBattleCameraOrbits_ov000_021832c4;
 }
 struct Struct_ov000_0216e678 {
     char unknown_0_[0x10]; Vector3i unknown_10_; char unknown_1c_[0x21c-0x1c]; Random* unknown_21c_;
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov000_0216e678(Struct_ov000_0216e678* arg0, int arg1, i
         int var11 = var2->obj3D_.GetHeight();
         var7.y = (int)((float)var7.y + 0.75f * (float)var11);
         arg0->unknown_10_ = var7;
-        Struct_ov000_021832c4 var12(data_ov000_021832c4);
+        Struct_ov000_021832c4 var12(gInitialBattleCameraOrbits_ov000_021832c4);
         var12.unknown_0_[0].x = fix32ReduceAngle0To2Pi(0x2d3c);
         var12.unknown_0_[1].x = fix32ReduceAngle0To2Pi(-0x2d3c);
         var12.unknown_0_[2].x = fix32ReduceAngle0To2Pi(0x505);

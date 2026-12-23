@@ -33,8 +33,8 @@ extern "C" int HasBreathResistanceBuff_ov000_021599c4(GameObject*);
 extern "C" int HasBlockChanceBuff_ov000_02156258(GameObject*);
 extern "C" int HasEvasionBuff_ov000_021563ec(GameObject*);
 extern "C" int HasTwocusPocus_ov000_021599dc(GameObject*);
-extern int data_ov000_02182a94[3];
-extern Struct_ov000_02182efc data_ov000_02182efc[26];
+extern int gIncapacitatingEffectIndices_ov000_02182a94[3];
+extern Struct_ov000_02182efc gEffectWearOffCountTable_ov000_02182efc[26];
 
 // USA: func_ov000_021599f4
 extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
     var3[1] = IsAsleep_020882f8((unsigned char*)var0->currentStats_);
     var3[2] = func_ov000_021543f4(var0);
     unsigned char* var4 = var3;
-    int* var5 = data_ov000_02182a94;
+    int* var5 = gIncapacitatingEffectIndices_ov000_02182a94;
     for (int var6 = 0; var6 < 3; var6++, var4++, var5++) {
         if (*var4) {
             if (var1[*var5]) {
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
     var7[24] = HasEvasionBuff_ov000_021563ec(var0);
     var7[25] = HasTwocusPocus_ov000_021599dc(var0);
     unsigned char* var8 = var7;
-    Struct_ov000_02182efc* var9 = data_ov000_02182efc;
+    Struct_ov000_02182efc* var9 = gEffectWearOffCountTable_ov000_02182efc;
     for (int var10 = 0; var10 < 26; var10++, var8++, var9++) {
         if (*var8 && var1[var9->unknown_0_]) {
             var1[var9->unknown_0_]--;

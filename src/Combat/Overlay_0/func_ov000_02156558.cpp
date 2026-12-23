@@ -14,7 +14,7 @@ extern "C" int func_ov000_02156404(GameObject* arg0);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 int NextRandomMax(struct Random* random, int maximum);
 
-extern unsigned char data_ov000_02182ab8[];
+extern unsigned char gCounterAttackOddsByVocation_ov000_02182ab8[];
 
 // USA: func_ov000_02156558
 extern "C" ARM int func_ov000_02156558(struct Random* arg0, int arg1) {
@@ -50,6 +50,6 @@ extern "C" ARM int func_ov000_02156558(struct Random* arg0, int arg1) {
     }
 
     int var4 = *(int*)((char*)(*(void**)((char*)var2 + Enum_ov000_02156558_336)) + Enum_ov000_02156558_2384);
-    int var5 = data_ov000_02182ab8[var4];
+    int var5 = gCounterAttackOddsByVocation_ov000_02182ab8[var4];
     return NextRandomMax(arg0, var5) == 1;
 }

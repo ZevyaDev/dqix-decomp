@@ -39,7 +39,7 @@ extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId)
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(void* display);
 
 extern char gSoundEffectManager_02108760[];
-extern int data_ov000_02182fe0[];
+extern int gBattleEffectResourceIds_ov000_02182fe0[];
 
 struct Struct_ov000_021604f0 {
     char unknown_0_[8];
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov000_021604f0(struct Struct_ov000_021604f0* arg0) {
     }
     func_02079f9c((char*)GetActionTables_020797dc());
     void* var0 = GetEffectManager_02057924();
-    for (int* var1 = data_ov000_02182fe0; *var1 >= 0; var1++) {
+    for (int* var1 = gBattleEffectResourceIds_ov000_02182fe0; *var1 >= 0; var1++) {
         RemoveEffectResource_02057f00(var0, *var1);
     }
     if (arg0->unknown_55cc_ != NULL) {

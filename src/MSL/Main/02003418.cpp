@@ -23,7 +23,7 @@ extern "C" char* func_020023b8(long long, char*, Struct_02003418);
 extern "C" char* func_02002cb4(double, char*, Struct_02003418);
 extern "C" char* func_020026b4(double, char*, Struct_02003418);
 extern "C" int func_020019c8(char*, const unsigned short*, unsigned int);
-extern const unsigned short data_020eef28[];
+extern const unsigned short gEmptyWideString_020eef28[];
 extern const char data_020eef2c[];
 
 // USA: func_02003418
@@ -120,7 +120,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
         case 's':
             if (var2.unknown_4_ == 5) {
                 const unsigned short* var15 = FORMAT_ARGUMENT02003418(arg3, const unsigned short*);
-                if (var15 == 0) var15 = data_020eef28;
+                if (var15 == 0) var15 = gEmptyWideString_020eef28;
                 if (func_020019c8(var3, var15, sizeof(var3)) < 0) goto invalid;
                 var6 = var3;
             } else var6 = FORMAT_ARGUMENT02003418(arg3, char*);

@@ -7,7 +7,7 @@ struct Struct_020cf9f4 {
     int unknown_c_;
 };
 
-extern int data_020f229c[12];
+extern int gDaysBeforeMonthTable_020f229c[12];
 
 // USA: func_020cf9f4
 extern "C" ARM void func_020cf9f4(Struct_020cf9f4* arg0, int arg1) {
@@ -51,9 +51,9 @@ extern "C" ARM void func_020cf9f4(Struct_020cf9f4* arg0, int arg1) {
     }
 
     for (var1 = 11; var1 >= 0; var1--) {
-        if (arg1 >= data_020f229c[var1]) {
+        if (arg1 >= gDaysBeforeMonthTable_020f229c[var1]) {
             arg0->unknown_4_ = var1 + 1;
-            arg0->unknown_8_ = arg1 - data_020f229c[var1] + 1;
+            arg0->unknown_8_ = arg1 - gDaysBeforeMonthTable_020f229c[var1] + 1;
             return;
         }
     }

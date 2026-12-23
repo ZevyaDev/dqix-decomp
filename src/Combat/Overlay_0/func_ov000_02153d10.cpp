@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 #include "Util/Random.h"
 
-extern short data_ov000_02182b14[8];
+extern short gInitialEnemyCombatantIndices_ov000_02182b14[8];
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(struct Random* battle, short* indices, int maxCount, int filterFlags);
 
 // USA: func_ov000_02153d10
 extern "C" ARM void func_ov000_02153d10(struct Random* arg0, short* arg1) {
     short var0[8];
     unsigned short* var1 = (unsigned short*)var0;
-    unsigned short* var2 = (unsigned short*)data_ov000_02182b14;
+    unsigned short* var2 = (unsigned short*)gInitialEnemyCombatantIndices_ov000_02182b14;
     int var3 = 8;
     int var4;
     int var5;

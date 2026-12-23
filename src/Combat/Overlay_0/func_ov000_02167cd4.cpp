@@ -15,7 +15,7 @@ extern "C" struct CellPosition_02048cf0 GetCellPosition_ov000_0216f74c(int* cell
 
 extern unsigned char data_ov000_02183118[][8];
 struct Struct_ov000_021830cc { unsigned int unknown_0_[3]; };
-extern struct Struct_ov000_021830cc data_ov000_021830cc;
+extern struct Struct_ov000_021830cc gInitialCombatantCellPosition_ov000_021830cc;
 
 // USA: func_ov000_02167cd4
 extern "C" ARM void func_ov000_02167cd4(unsigned char* arg0) {
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov000_02167cd4(unsigned char* arg0) {
                 var6 = GetCombatantCell_020493a4((unsigned char*)var5);
             }
             struct CellPosition_02048cf0 var7 = GetCellPosition_ov000_0216f74c(&var6);
-            struct Struct_ov000_021830cc var8 = data_ov000_021830cc;
+            struct Struct_ov000_021830cc var8 = gInitialCombatantCellPosition_ov000_021830cc;
             var8.unknown_0_[0] = var7.x_0_;
             var8.unknown_0_[2] = var7.z_4_;
             int var9[3];

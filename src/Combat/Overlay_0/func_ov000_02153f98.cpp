@@ -17,7 +17,7 @@ struct Struct_ov000_02182b24 {
 extern "C" struct Struct_ov000_02153f98* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle, short* indices, int maxCount, int filterFlags);
 
-extern struct Struct_ov000_02182b24 data_ov000_02182b24;
+extern struct Struct_ov000_02182b24 gInitialCandidateCombatantIndices_ov000_02182b24;
 
 // USA: func_ov000_02153f98
 extern "C" ARM int func_ov000_02153f98(struct Random* arg0, int arg1, int arg2, short* arg3) {
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov000_02153f98(struct Random* arg0, int arg1, int arg2, 
         *arg3 = arg3[NextRandomMax(arg0, var3)];
         var3 = 1;
     } else if (var2 == 8) {
-        struct Struct_ov000_02182b24 var4 = data_ov000_02182b24;
+        struct Struct_ov000_02182b24 var4 = gInitialCandidateCombatantIndices_ov000_02182b24;
         short var5 = 0;
         short* var6 = var4.unknown_0_;
         for (int var7 = 0; var7 < var3; var7++) {

@@ -33,7 +33,7 @@ struct TextWindowManager_0205d81c {
 };
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 
-extern unsigned char data_ov000_021834cc[8];
+extern unsigned char gPanelMenuAttachedWindowPairs_ov000_021834cc[8];
 extern unsigned char data_ov000_021834cd[8];
 
 // USA: func_ov000_0217629c
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov000_0217629c(void* arg0) {
     void* var1 = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)*(void**)((char*)arg0 + 0x38));
     int var2;
     for (var2 = 0; var2 < 4; var2++) {
-        if (data_ov000_021834cc[var2 << 1] == ((struct TextWindow_0205d0e0*)var1)->unknown_c4_) {
+        if (gPanelMenuAttachedWindowPairs_ov000_021834cc[var2 << 1] == ((struct TextWindow_0205d0e0*)var1)->unknown_c4_) {
             var0 = 2;
             break;
         }
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov000_0217629c(void* arg0) {
     var1 = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)*(void**)((char*)arg0 + 0x38));
     if (var1 == 0) return;
     for (var2 = 0; var2 < 4; var2++) {
-        if (data_ov000_021834cc[var2 << 1] == ((struct TextWindow_0205d0e0*)var1)->unknown_c4_) {
+        if (gPanelMenuAttachedWindowPairs_ov000_021834cc[var2 << 1] == ((struct TextWindow_0205d0e0*)var1)->unknown_c4_) {
             int var4 = data_ov000_021834cd[var2 << 1];
             struct TextWindow_0205d0e0* var5 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)*(void**)((char*)arg0 + 0x38), var4);
             if (var5 != 0) {

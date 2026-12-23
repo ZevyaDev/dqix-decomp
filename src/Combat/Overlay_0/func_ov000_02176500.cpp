@@ -34,7 +34,7 @@ struct Struct_ov000_02176500_3 {
     int unknown_4c_;
 };
 
-extern int data_ov000_021834f8[6];
+extern int gMemberCommandMenuOrder_ov000_021834f8[6];
 
 // USA: func_ov000_02176500
 extern "C" ARM void func_ov000_02176500(struct Struct_ov000_02176500_3* arg0, char* arg1, int arg2) {
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov000_02176500(struct Struct_ov000_02176500_3* arg0, ch
     }
     AppendCursorTag_02041ea4(arg1, var2);
     for (int var3 = 0; var3 < 6; var3++) {
-        int var4 = data_ov000_021834f8[var3];
+        int var4 = gMemberCommandMenuOrder_ov000_021834f8[var3];
         if (var1 == 0 && var4 == 5) {
             AppendTextColorTag_02041e70(arg1, 3);
         }

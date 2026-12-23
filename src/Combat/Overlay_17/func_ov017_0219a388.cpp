@@ -18,9 +18,9 @@ struct Struct_ov017_021d6444 { unsigned char unknown_0_[4]; };
 struct Struct_ov017_021d6484 { int unknown_0_[7]; };
 
 extern struct Struct_ov017_021d6448 data_ov017_021d6458;
-extern struct Struct_ov017_021d6448 data_ov017_021d6450;
+extern struct Struct_ov017_021d6448 gPartyTrickWindowTileXPositions_ov017_021d6450;
 extern struct Struct_ov017_021d6448 data_ov017_021d6448;
-extern struct Struct_ov017_021d6444 data_ov017_021d6444;
+extern struct Struct_ov017_021d6444 gPartyTrickWindowIds_ov017_021d6444;
 extern struct Struct_ov017_021d6484 data_ov017_021d6484;
 
 struct Struct_ov017_0219a388 {
@@ -49,9 +49,9 @@ extern "C" ARM void func_ov017_0219a388(unsigned char* arg0) {
     GameState* var0 = GameState::GetInstance();
     GameObject* var1 = var0->GetProtagonist();
     struct Struct_ov017_021d6448 var2 = data_ov017_021d6458;
-    struct Struct_ov017_021d6448 var3 = data_ov017_021d6450;
+    struct Struct_ov017_021d6448 var3 = gPartyTrickWindowTileXPositions_ov017_021d6450;
     struct Struct_ov017_021d6448 var4 = data_ov017_021d6448;
-    struct Struct_ov017_021d6444 var5 = data_ov017_021d6444;
+    struct Struct_ov017_021d6444 var5 = gPartyTrickWindowIds_ov017_021d6444;
     struct Struct_ov017_021d6484 var6 = data_ov017_021d6484;
     char var7[0x80];
     Struct_ov017_0219a388* var8 = *(Struct_ov017_0219a388**)(arg0 + 0x3000 + Enum_ov017_0219a388_3248);

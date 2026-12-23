@@ -22,7 +22,7 @@ char unknown1_50_[0x3f8];
 #endif
 };
 struct Struct_ov000_021537b8_3 {char unknown_0_[0x958];Struct_ov000_021537b8_2 unknown_958_[4];};
-struct Struct_ov000_02182e24 {short unknown_0_,unknown_2_,unknown_4_;};extern "C" const Struct_ov000_02182e24 data_ov000_02182e24[];
+struct Struct_ov000_02182e24 {short unknown_0_,unknown_2_,unknown_4_;};extern "C" const Struct_ov000_02182e24 gStanceActionTable_ov000_02182e24[];
 inline int inline_ov000_021537b8(int arg0){return (arg0>=0&&arg0<=3)?1:0;}
 inline GameObject* inline_ov000_021537b8_2(int arg0){GameState* var0=GameState::GetInstance();return var0->GetCombatantByIndex(arg0);}
 // USA: func_ov000_021537b8
@@ -45,7 +45,7 @@ found:
   }
  }
  if(arg2->unknown_0_==0x1dc){func_02088db8((unsigned char*)var1->unknown_138_);var1->unknown_c1_4_=1;SetMotion_02033b88((Struct_02010604*)var1,0);return;}
- unsigned char var12=0;int var13=0;const Struct_ov000_02182e24* var14=data_ov000_02182e24;
+ unsigned char var12=0;int var13=0;const Struct_ov000_02182e24* var14=gStanceActionTable_ov000_02182e24;
  while(var14->unknown_0_!=-1){if(var14->unknown_0_==arg2->unknown_0_){var12=(unsigned char)var14->unknown_2_;var13=(unsigned char)var14->unknown_4_;break;}var14++;}
  var1->unknown_138_->unknown_21_=var12;var1->unknown_c1_4_=(unsigned char)var13;SetMotion_02033b88((Struct_02010604*)var1,0);
 }

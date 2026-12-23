@@ -38,8 +38,8 @@ struct Struct_ov000_02182aa0 {
     struct Struct_ov000_0215704c_3 unknown_0_[3];
 };
 
-extern struct Struct_ov000_02182a64 data_ov000_02182a64;
-extern struct Struct_ov000_02182aa0 data_ov000_02182aa0;
+extern struct Struct_ov000_02182a64 gInitialPartyCombatantIndices_ov000_02182a64;
+extern struct Struct_ov000_02182aa0 gInitialCharmEffectTable_ov000_02182aa0;
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov000_0215704c(struct Random* arg0, int arg1) {
     if (inline_ov000_02156cc4_2(arg1)) {
         return 0;
     }
-    struct Struct_ov000_02182a64 var2 = data_ov000_02182a64;
+    struct Struct_ov000_02182a64 var2 = gInitialPartyCombatantIndices_ov000_02182a64;
     var0 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var2.unknown_0_, 4, 1);
     struct Struct_ov000_0215704c_2* var3 = (struct Struct_ov000_0215704c_2*)GameState::GetInstance()->GetCombatantByIndex(arg1);
     if (var3 == NULL) {
@@ -80,7 +80,7 @@ extern "C" ARM int func_ov000_0215704c(struct Random* arg0, int arg1) {
         float var5 = func_ov000_0215641c(arg0, var2.unknown_0_[var4]);
         var5 *= var3->unknown_138_->unknown_53_ / 100.0f;
         if (var5 > NextRandomMax(arg0, 100)) {
-            struct Struct_ov000_02182aa0 var6 = data_ov000_02182aa0;
+            struct Struct_ov000_02182aa0 var6 = gInitialCharmEffectTable_ov000_02182aa0;
             var6.unknown_0_[0].unknown_3_ = CanBecomeInactive_02088418((struct ModifiableCombatStats_02088418*)var3->unknown_138_, 10, 0);
             var6.unknown_0_[1].unknown_1_ = var3->unknown_138_->unknown_4e_;
             var6.unknown_0_[1].unknown_3_ = func_0208824c((unsigned char*)var3->unknown_138_);

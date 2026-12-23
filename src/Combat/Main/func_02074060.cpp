@@ -2,13 +2,13 @@
 #include "Resource/Script.h"
 #include "Combat/BufferedScriptResult.h"
 
-extern int data_020f0d2c;
+extern int gRequestedEventBattleId_020f0d2c;
 extern Struct_02074060* data_02108dd8;
 
 // USA: func_02074060
 extern "C" ARM int func_02074060(Script::Parameter* arg0, int) {
     int var0 = (arg0++)->ToInt();
-    if (var0 != data_020f0d2c) return 1;
+    if (var0 != gRequestedEventBattleId_020f0d2c) return 1;
     data_02108dd8->unknown_0_ = (short)var0;
     for (int var1 = 0; var1 < 3; var1++) {
         data_02108dd8->unknown_2_[var1] = (short)arg0->ToInt();

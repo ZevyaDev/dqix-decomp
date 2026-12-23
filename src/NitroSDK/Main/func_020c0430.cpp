@@ -13,7 +13,7 @@ struct Struct_020c0430 {
 extern "C" void func_020c0368(Struct_020c0430* arg0, const void* arg1, unsigned long arg2);
 extern "C" void func_020c04e8(Struct_020c0430* arg0);
 
-extern unsigned char data_020f1f8c;
+extern unsigned char gDigest128PaddingByte_020f1f8c;
 
 // USA: func_020c0430
 extern "C" ARM void func_020c0430(unsigned char* arg0, Struct_020c0430* arg1) {
@@ -22,7 +22,7 @@ extern "C" ARM void func_020c0430(unsigned char* arg0, Struct_020c0430* arg1) {
     unsigned long var2;
 
     var0 = arg1->unknown_10_ << 3;
-    func_020c0368(arg1, &data_020f1f8c, 1);
+    func_020c0368(arg1, &gDigest128PaddingByte_020f1f8c, 1);
     var1 = (unsigned long)(arg1->unknown_10_ & (64 - 1));
     var2 = 64 - var1;
     if (var2 < sizeof(var0)) {

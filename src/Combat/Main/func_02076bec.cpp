@@ -21,7 +21,7 @@ extern "C" void* func_0202ed74(void* arg0);
 extern "C" void func_020ca528(void* ptr, void* addr);
 
 
-extern Vector3i data_020e8920;
+extern Vector3i gFieldMonsterSpriteScale_020e8920;
 
 // USA: func_02076bec
 extern "C" ARM int func_02076bec(GameObject* arg0, void* arg1) {
@@ -48,7 +48,7 @@ extern "C" ARM int func_02076bec(GameObject* arg0, void* arg1) {
         g_nitro3DRenderConfig.flags &= ~0xa4;
     }
 
-    Vector3i var6 = data_020e8920;
+    Vector3i var6 = gFieldMonsterSpriteScale_020e8920;
     Nitro3DRenderConfig::SetObjectScale(&var6);
     Nitro3DRenderConfig::SubmitToFifo();
 

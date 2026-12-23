@@ -25,7 +25,7 @@ struct Struct_0207d798 {
 };
 extern "C" void ResetBattleJoinRecord_0207d7c0(struct Struct_0207d798* record);
 
-extern int data_020e8a4c;
+extern int gNoMemberJoinFlags_020e8a4c;
 
 // USA: func_0207dba8
 extern "C" ARM void func_0207dba8(struct Struct_0207d798* arg0) {
@@ -42,7 +42,7 @@ extern "C" ARM void func_0207dba8(struct Struct_0207d798* arg0) {
             if (var1->unknown_6_ < 0x3e8) {
                 var1->unknown_6_ = var1->unknown_6_ + var0->GetEffectiveDeltaTime();
             } else {
-                int var8 = (memcmp(var1->unknown_8_, &data_020e8a4c, 4) == 0);
+                int var8 = (memcmp(var1->unknown_8_, &gNoMemberJoinFlags_020e8a4c, 4) == 0);
                 if (var8) {
                     func_ov017_021c9c64(var7, 0);
                     ResetBattleJoinRecord_0207d7c0(var1);

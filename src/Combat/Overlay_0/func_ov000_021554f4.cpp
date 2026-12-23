@@ -141,7 +141,7 @@ extern "C" void func_020a0644(Struct_020a0644*, unsigned int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int SetBattleRecords_020ac494(void*);
 
-extern const signed char data_ov000_02182a7c[9];
+extern const signed char gDefeatRecordEquipmentSlots_ov000_02182a7c[9];
 
 static inline int inline_ov000_021554f4_8(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
@@ -211,8 +211,8 @@ extern "C" ARM void func_ov000_021554f4(Struct_ov000_021554f4_6* arg0, int arg1,
         if (!var9) return;
         Struct_ov000_021554f4_8* var10 = GetEquippedWeaponItemData_02054000((PartyMember_02054000*)var9);
         if (var10) var5->unknown_24_ = var10->unknown_8_4_;
-        for (int var11 = 0; data_ov000_02182a7c[var11] != -1; var11++)
-            var5->unknown_30_[var11] = GetEquippedItem_02052df8((Struct_02052df8*)var9, data_ov000_02182a7c[var11]);
+        for (int var11 = 0; gDefeatRecordEquipmentSlots_ov000_02182a7c[var11] != -1; var11++)
+            var5->unknown_30_[var11] = GetEquippedItem_02052df8((Struct_02052df8*)var9, gDefeatRecordEquipmentSlots_ov000_02182a7c[var11]);
     }
     if (!IsInParty_02086ef0(var1, arg2)) return;
     if (arg5 & 1) return;

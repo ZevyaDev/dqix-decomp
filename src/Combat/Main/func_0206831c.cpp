@@ -11,7 +11,7 @@ struct Struct_020e7e5c {
     signed char* unknown_0_;
     void (*unknown_4_)(signed char*, signed char**, void*, int);
 };
-extern Struct_020e7e5c data_020e7e5c[];
+extern Struct_020e7e5c gValueTagHandlers_020e7e5c[];
 // USA: func_0206831c
 extern "C" ARM void func_0206831c(void* arg0, signed char* arg1, signed char* arg2) {
     signed char* var0;
@@ -23,7 +23,7 @@ extern "C" ARM void func_0206831c(void* arg0, signed char* arg1, signed char* ar
             signed char* var1 = (signed char*)func_020424ac((char*)arg1);
             if (var1) {
                 int var2 = 0;
-                Struct_020e7e5c* var3 = data_020e7e5c;
+                Struct_020e7e5c* var3 = gValueTagHandlers_020e7e5c;
                 signed char* var4 = arg1 + 1;
                 while (var3->unknown_0_) {
                     if (StringStartsWith_020d857c(var4, var3->unknown_0_)) {

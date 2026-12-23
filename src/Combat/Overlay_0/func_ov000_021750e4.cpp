@@ -3,7 +3,7 @@
 #include "Graphics/BGLayer.h"
 
 extern "C" int GetHPLevel_ov000_02170c7c(void* panel);
-extern short data_ov000_021833a0[];
+extern short gPartyMemberPanelHPLevelColors_ov000_021833a0[];
 
 // USA: func_ov000_021750e4
 extern "C" ARM void func_ov000_021750e4(char* arg0) {
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov000_021750e4(char* arg0) {
         case 5: var2 = 2; break;
         case 6: var2 = 3; break;
         }
-        memcpy(*(void**)(arg0 + 0x178), &data_ov000_021833a0[var2], 2);
+        memcpy(*(void**)(arg0 + 0x178), &gPartyMemberPanelHPLevelColors_ov000_021833a0[var2], 2);
         ((BGLayer*)(arg0 + 0x8c4))->UploadPaletteData(var4 + 2, 0xa, (const void*)(*(void**)(arg0 + 0x178)), 2);
     }
 }

@@ -38,8 +38,8 @@ struct Struct_ov000_0215a23c_3 {
 };
 
 extern "C" {
-extern const Struct_ov000_02182b44 data_ov000_02182b44;
-extern const Struct_ov000_02182b44 data_ov000_02182b54;
+extern const Struct_ov000_02182b44 gInitialAffectedCombatantIndices_ov000_02182b44;
+extern const Struct_ov000_02182b44 gInitialSideCombatantIndices_ov000_02182b54;
 void __clear(void* arg0, int arg1);
 int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov000_0215a23c(void* arg0) {
         return;
     }
     GameState* var0 = GameState::GetInstance();
-    Struct_ov000_02182b44 var1 = data_ov000_02182b44;
+    Struct_ov000_02182b44 var1 = gInitialAffectedCombatantIndices_ov000_02182b44;
     short var2[8];
     short var3[8];
     unsigned long long var4[8];
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov000_0215a23c(void* arg0) {
     short* var7 = var3;
     unsigned long long* var8 = var4;
     short var9 = 0;
-    Struct_ov000_02182b44 var10 = data_ov000_02182b54;
+    Struct_ov000_02182b44 var10 = gInitialSideCombatantIndices_ov000_02182b54;
     short* var11 = var10.unknown_0_;
     int var12 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var11, 8, 1);
 

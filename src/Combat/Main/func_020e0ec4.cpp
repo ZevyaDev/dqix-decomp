@@ -30,9 +30,9 @@ extern short data_020ee92c[];
 extern short data_020ee914[];
 enum { Enum_020e0ec4_14 = 3 };
 #else
-extern short data_020ee8e8[];
-extern short data_020ee8cc[];
-extern short data_020ee904[];
+extern short gTreasureMapMinTurnsRectWidths_020ee8e8[];
+extern short gTreasureMapMinTurnsRectYs_020ee8cc[];
+extern short gTreasureMapMinTurnsRectHeights_020ee904[];
 extern const short data_020ee820[];
 enum { Enum_020e0ec4_14 = 14 };
 #endif
@@ -45,7 +45,7 @@ extern "C" ARM void func_020e0ec4(void* arg0, void* arg1, int arg2, int) {
 #if defined(jpn)
     func_02023064(var0, Enum_020e0ec4_14, data_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
 #else
-    func_02023064(var0, Enum_020e0ec4_14, data_020ee920, data_020ee8cc, data_020ee8e8, data_020ee904);
+    func_02023064(var0, Enum_020e0ec4_14, data_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
 #endif
     struct Canvas_020200c0_4 var1;
     InitCanvas_0205b20c(&var1);

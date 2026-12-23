@@ -18,8 +18,8 @@ struct Struct_020c04e8 {
     };
 };
 
-extern unsigned long data_020f2050[64];
-extern int data_020f1f90[48];
+extern unsigned long gDigest128RoundConstants_020f2050[64];
+extern int gDigest128MessageWordOrder_020f1f90[48];
 
 // USA: func_020c04e8
 extern "C" ARM void func_020c04e8(Struct_020c04e8* arg0) {
@@ -41,7 +41,7 @@ extern "C" ARM void func_020c04e8(Struct_020c04e8* arg0) {
     var3 = arg0->unknown_8_;
     var4 = arg0->unknown_c_;
     var5 = arg0->unknown_18_;
-    var6 = data_020f2050;
+    var6 = gDigest128RoundConstants_020f2050;
 
     var7 = var5;
     var8 = 0;
@@ -53,7 +53,7 @@ extern "C" ARM void func_020c04e8(Struct_020c04e8* arg0) {
         var8++;
     } while (var8 < 4);
 
-    var0 = data_020f1f90;
+    var0 = gDigest128MessageWordOrder_020f1f90;
     var9 = 0;
     do {
         STEP(G, var1, var2, var3, var4, var5[*var0++], 5);

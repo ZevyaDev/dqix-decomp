@@ -14,7 +14,7 @@ struct Struct_020c08ec {
 };
 
 typedef void (*Type_0200fd14)(Struct_020c08ec*, const void*, unsigned int);
-extern Type_0200fd14 data_020f2154;
+extern Type_0200fd14 gDigest160BlockProc_020f2154;
 
 extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
 
@@ -45,7 +45,7 @@ extern "C" ARM void func_020c0a40(Struct_020c08ec* arg0, unsigned char* arg1) {
                 var1 += 1;
             } while (var1 < 0x10);
         }
-        data_020f2154(arg0, var0, 0x40);
+        gDigest160BlockProc_020f2154(arg0, var0, 0x40);
         var1 = 0;
     }
     if (var1 < 0xe) {
@@ -67,7 +67,7 @@ extern "C" ARM void func_020c0a40(Struct_020c08ec* arg0, unsigned char* arg1) {
     var3[0x39] = (unsigned char)(var5 >> 16);
     var3[0x38] = (unsigned char)(var5 >> 24);
 
-    data_020f2154(arg0, var0, 0x40);
+    gDigest160BlockProc_020f2154(arg0, var0, 0x40);
 
     unsigned int var6;
     var6 = arg0->unknown_0_[0];

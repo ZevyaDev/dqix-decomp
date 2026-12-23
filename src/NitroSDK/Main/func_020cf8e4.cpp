@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern int data_020f2298[13];
+extern int gArm7CommandWaitProc_020f2298[13];
 
 struct Struct_020cf8e4 {
     unsigned int unknown_0_;
@@ -18,7 +18,7 @@ extern "C" ARM int func_020cf8e4(struct Struct_020cf8e4* arg0) {
         var1 < 1 || var1 > 12) {
         return -1;
     }
-    int var4 = (var2 - 1) + data_020f2298[var1];
+    int var4 = (var2 - 1) + gArm7CommandWaitProc_020f2298[var1];
     if (var1 >= 3 && (var0 & 3) == 0) var4++;
     return var0 * 365 + var4 + (var0 + 3) / 4;
 }

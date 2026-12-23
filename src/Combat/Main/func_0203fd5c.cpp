@@ -4,7 +4,7 @@
 #include "NitroSDK/VRAMAllocation.h"
 
 
-extern unsigned short data_020e7a0c[];
+extern unsigned short gSpriteTextureSizes_020e7a0c[];
 
 struct Struct_0203fd5c {
     unsigned short unknown_0_;
@@ -87,7 +87,7 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
                 memcpy(&var3->unknown_4_, arg3 + (var1 + 4), 2);
                 memcpy(&var3->unknown_6_, arg3 + (var1 + 6), 2);
                 var1 += 8;
-                int var11 = data_020e7a0c[var3->unknown_4_] * data_020e7a0c[var3->unknown_6_];
+                int var11 = gSpriteTextureSizes_020e7a0c[var3->unknown_4_] * gSpriteTextureSizes_020e7a0c[var3->unknown_6_];
                 if (arg0->unknown_4_ == 3)
                     var3->unknown_8_ = var11 / 2;
                 else

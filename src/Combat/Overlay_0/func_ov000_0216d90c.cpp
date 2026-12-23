@@ -7,7 +7,7 @@ extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, in
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 extern "C" void SetBattleCameraAnchor_ov000_0216d530(void* camera, int objectIndex);
 
-extern int data_ov000_021832a4[8];
+extern int gBattleCameraYawTable_ov000_021832a4[8];
 
 // USA: func_ov000_0216d90c
 extern "C" ARM void func_ov000_0216d90c(unsigned char* arg0, int arg1) {
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov000_0216d90c(unsigned char* arg0, int arg1) {
         }
     }
     int var7[3];
-    var7[0] = data_ov000_021832a4[var6];
+    var7[0] = gBattleCameraYawTable_ov000_021832a4[var6];
     var7[1] = 0x3000;
     var7[2] = 0x8000;
     SetCameraOrbitFromArray_0202e694(arg0, var7);

@@ -7,11 +7,11 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* 
 extern "C" Vector3i GetCombatantLineupPosition_02049b54(struct Combatant_02049b54_2* combatant);
 
 struct Struct_ov000_02182c34 { short unknown_0_[8]; };
-extern struct Struct_ov000_02182c34 data_ov000_02182c34;
+extern struct Struct_ov000_02182c34 gInitialEnemyCombatantIndices_ov000_02182c34;
 
 // USA: func_ov000_0215cda0
 extern "C" ARM int func_ov000_0215cda0(void* arg0) {
-    struct Struct_ov000_02182c34 var0 = data_ov000_02182c34;
+    struct Struct_ov000_02182c34 var0 = gInitialEnemyCombatantIndices_ov000_02182c34;
     int var1 = -1;
     int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0, var0.unknown_0_, 8, 1);
     Vector3i var3;

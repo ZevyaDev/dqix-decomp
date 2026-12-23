@@ -10,7 +10,7 @@ struct Struct_020c08ec {
 };
 
 typedef void (*Type_0200fd14)(Struct_020c08ec*, const void*, unsigned int);
-extern Type_0200fd14 data_020f2154;
+extern Type_0200fd14 gDigest160BlockProc_020f2154;
 
 // USA: func_020c08ec
 extern "C" ARM void func_020c08ec(Struct_020c08ec* arg0, const unsigned char* arg1, unsigned int arg2) {
@@ -34,7 +34,7 @@ extern "C" ARM void func_020c08ec(Struct_020c08ec* arg0, const unsigned char* ar
             VectorizedInvertedMemcpy(arg1, var0 + var3, var4);
             arg2 -= var4;
             arg1 += var4;
-            data_020f2154(arg0, var0, 0x40);
+            gDigest160BlockProc_020f2154(arg0, var0, 0x40);
             arg0->unknown_1c_ = 0;
         } else {
             VectorizedInvertedMemcpy(arg1, var0 + var3, arg2);
@@ -47,13 +47,13 @@ extern "C" ARM void func_020c08ec(Struct_020c08ec* arg0, const unsigned char* ar
         int var5 = arg2 & ~0x3f;
         arg2 -= var5;
         if (((unsigned int)arg1 & 0x3) == 0) {
-            data_020f2154(arg0, arg1, var5);
+            gDigest160BlockProc_020f2154(arg0, arg1, var5);
             arg1 += var5;
         } else {
             do {
                 VectorizedInvertedMemcpy(arg1, var0, 0x40);
                 arg1 += 0x40;
-                data_020f2154(arg0, var0, 0x40);
+                gDigest160BlockProc_020f2154(arg0, var0, 0x40);
                 var5 -= 0x40;
             } while (var5 > 0);
         }

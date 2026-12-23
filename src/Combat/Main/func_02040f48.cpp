@@ -16,7 +16,7 @@ struct Struct_020e7a20 {
     Vector3i unknown_0_[4];
 };
 
-extern struct Struct_020e7a20 data_020e7a20;
+extern struct Struct_020e7a20 gInitialNPCWanderOffsets_020e7a20;
 
 struct Struct_02040f48 {
     char unknown_0_[0x1f];
@@ -36,7 +36,7 @@ struct Struct_02040f48_2 {
 
 // USA: func_02040f48
 extern "C" ARM void func_02040f48(struct Struct_02040f48_2* arg0, Vector3i* arg1) {
-    struct Struct_020e7a20 var0 = data_020e7a20;
+    struct Struct_020e7a20 var0 = gInitialNPCWanderOffsets_020e7a20;
     Vector3i var1 = *arg1;
     Vector3i var2[4];
 

@@ -17,8 +17,8 @@ struct Struct_02055660 { void* unknown_0_; void* unknown_4_; int unknown_8_; int
 extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
 extern "C" void func_0205563c(Struct_0205563c* arg0);
 extern "C" int func_02055660(Struct_02055660* arg0, int arg1, int arg2, int arg3);
-extern const Vector3fix data_020ee20c;
-extern const Vector3fix data_020ee200;
+extern const Vector3fix gCombatantEffectModelScale_020ee20c;
+extern const Vector3fix gCombatantEffectSharedModelScale_020ee200;
 
 struct Struct_020d6f9c_6 {
     unsigned char unknown_0_0_ : 1;
@@ -128,7 +128,7 @@ extern "C" ARM void func_020d6f9c(void* arg0, int arg1, int arg2) {
     var2.unknown_11_.unknown_0_6_ = 0;
     var2.unknown_11_.unknown_0_7_ = 0;
     var2.unknown_10_ = 0;
-    Vector3fix var3 = data_020ee20c;
+    Vector3fix var3 = gCombatantEffectModelScale_020ee20c;
     var2.unknown_44_ = var3;
     var1->unknown_a24_ |= 1 << arg1;
     var1->unknown_a26_ |= 1 << arg1;
@@ -183,7 +183,7 @@ extern "C" ARM void func_020d6f9c(void* arg0, int arg1, int arg2) {
         Mat4x3_ApplyTranslation(&var7, &var7, var2.unknown_2c_.x, var2.unknown_2c_.y, var2.unknown_2c_.z);
         Struct_020d6f9c_5* var8 = (Struct_020d6f9c_5*)var1->unknown_0_[arg1].unknown_0_.unknown2_0_.unknown_4_;
         var8->unknown_e8_ = var7;
-        Vector3fix var9 = data_020ee200;
+        Vector3fix var9 = gCombatantEffectSharedModelScale_020ee200;
         var0->unknown_14_.SetScale(&var9);
     }
 }

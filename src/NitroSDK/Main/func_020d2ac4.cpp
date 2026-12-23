@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned char data_020edf2c[];
+extern unsigned char gDecibelTenthsToVolumeTable_020edf2c[];
 
 // USA: func_020d2ac4
 extern "C" ARM unsigned short func_020d2ac4(int arg0) {
@@ -10,7 +10,7 @@ extern "C" ARM unsigned short func_020d2ac4(int arg0) {
     } else if (arg0 > 0) {
         arg0 = 0;
     }
-    unsigned char var1 = data_020edf2c[arg0 + 0x2d3];
+    unsigned char var1 = gDecibelTenthsToVolumeTable_020edf2c[arg0 + 0x2d3];
     if (arg0 < -240) {
         var0 = 3;
     } else if (arg0 < -120) {
