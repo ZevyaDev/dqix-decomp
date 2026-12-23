@@ -45,8 +45,8 @@ struct Struct_020531f0_2 {
     signed char unknown_185_;
     signed char unknown_186_;
     char unknown_187_[0x190 - 0x187];
-    int unknown_190_;
-    int unknown_194_;
+    int pSprite_190_;
+    int spriteLoadTaskId_194_;
 };
 
 // USA: StopGesture_020531f0
@@ -80,13 +80,13 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
     gameObject->unknown_17f_ = 0;
     gameObject->unknown_184_ = 0;
 
-    if (gameObject->unknown_194_ > -1) {
-        backgroundLoader->RemoveTask(gameObject->unknown_194_);
-        gameObject->unknown_194_ = -1;
+    if (gameObject->spriteLoadTaskId_194_ > -1) {
+        backgroundLoader->RemoveTask(gameObject->spriteLoadTaskId_194_);
+        gameObject->spriteLoadTaskId_194_ = -1;
     }
 
-    gameObject->unknown_190_ = 0;
-    gameObject->unknown_194_ = -1;
+    gameObject->pSprite_190_ = 0;
+    gameObject->spriteLoadTaskId_194_ = -1;
     gameObject->unknown_185_ = 0;
     gameObject->unknown_186_ = 0;
 

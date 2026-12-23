@@ -2,16 +2,16 @@
 #include "std_library_functions.h"
 
 struct Struct_020e4b34_2 {
-    unsigned int unknown_0_0_ : 6;
-    unsigned int unknown_0_6_ : 6;
-    unsigned int unknown_1_4_ : 6;
-    unsigned int unknown_2_2_ : 6;
-    unsigned int unknown_3_0_ : 2;
+    unsigned int singularIndefiniteArticle_0_0_ : 6;
+    unsigned int pluralIndefiniteArticle_0_6_ : 6;
+    unsigned int singularDefiniteArticle_1_4_ : 6;
+    unsigned int pluralDefiniteArticle_2_2_ : 6;
+    unsigned int gender_3_0_ : 2;
     unsigned int unknown_3_2_ : 1;
-    unsigned int unknown_3_3_ : 1;
+    unsigned int isProperName_3_3_ : 1;
     unsigned int unknown_3_4_ : 1;
     unsigned int unknown_3_5_ : 1;
-    unsigned int unknown_3_6_ : 1;
+    unsigned int isInitialVowelFromText_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
 };
 
@@ -31,13 +31,13 @@ extern "C" ARM void SetNoun_020e4b34(Noun_020e4b34* noun, int singularText, int 
     memset(noun, 0, 0xc);
     noun->unknown_0_ = singularText;
     noun->unknown_4_ = pluralText;
-    noun->unknown_8_.unknown1_0_.unknown_0_0_ = singularIndefiniteArticle;
-    noun->unknown_8_.unknown1_0_.unknown_0_6_ = pluralIndefiniteArticle;
-    noun->unknown_8_.unknown1_0_.unknown_1_4_ = singularDefiniteArticle;
-    noun->unknown_8_.unknown1_0_.unknown_2_2_ = pluralDefiniteArticle;
-    noun->unknown_8_.unknown1_0_.unknown_3_0_ = gender;
+    noun->unknown_8_.unknown1_0_.singularIndefiniteArticle_0_0_ = singularIndefiniteArticle;
+    noun->unknown_8_.unknown1_0_.pluralIndefiniteArticle_0_6_ = pluralIndefiniteArticle;
+    noun->unknown_8_.unknown1_0_.singularDefiniteArticle_1_4_ = singularDefiniteArticle;
+    noun->unknown_8_.unknown1_0_.pluralDefiniteArticle_2_2_ = pluralDefiniteArticle;
+    noun->unknown_8_.unknown1_0_.gender_3_0_ = gender;
     noun->unknown_8_.unknown1_0_.unknown_3_2_ = isPluralOnly;
-    noun->unknown_8_.unknown1_0_.unknown_3_3_ = isProperName;
+    noun->unknown_8_.unknown1_0_.isProperName_3_3_ = isProperName;
     noun->unknown_8_.unknown1_0_.unknown_3_4_ = hasInitialVowelSound;
-    noun->unknown_8_.unknown1_0_.unknown_3_6_ = isInitialVowelFromText;
+    noun->unknown_8_.unknown1_0_.isInitialVowelFromText_3_6_ = isInitialVowelFromText;
 }

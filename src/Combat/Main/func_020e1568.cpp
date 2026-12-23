@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 
 struct Struct_020e1568 {
-    int unknown_0_;
-    int unknown_4_;
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    int oamSizeBits_0_;
+    int characterOffset_4_;
+    unsigned char x_8_;
+    unsigned char y_9_;
+    unsigned char width_a_;
+    unsigned char height_b_;
 };
 
 // USA: ClearCanvasRectDefinition_020e1568
 extern "C" ARM void ClearCanvasRectDefinition_020e1568(struct Struct_020e1568* rectDefinition) {
-    rectDefinition->unknown_0_ = 0;
-    rectDefinition->unknown_4_ = 0;
-    rectDefinition->unknown_9_ = 0;
-    rectDefinition->unknown_8_ = 0;
-    rectDefinition->unknown_b_ = 0;
-    rectDefinition->unknown_a_ = 0;
+    rectDefinition->oamSizeBits_0_ = 0;
+    rectDefinition->characterOffset_4_ = 0;
+    rectDefinition->y_9_ = 0;
+    rectDefinition->x_8_ = 0;
+    rectDefinition->height_b_ = 0;
+    rectDefinition->width_a_ = 0;
 }

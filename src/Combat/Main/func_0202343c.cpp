@@ -40,12 +40,12 @@ extern "C" void func_02027438(Struct_0202343c_4 *arg0);
 
 struct SubScreenDisplay_0202343c_5 {
     unsigned char unknown_0_[IS_JPN ? 0x6b8 : 0x764];
-    unsigned char unknown_764_;
+    unsigned char isTreasureMapInfoVisible_764_;
     unsigned char unknown_765_[0x778 - 0x765];
-    unsigned char unknown_778_;
+    unsigned char isTreasureMapInfoRedrawPending_778_;
     unsigned char unknown_779_[0x9c2 - 0x779];
-    signed char unknown_9c2_;
-    unsigned char unknown_9c3_;
+    signed char step_9c2_;
+    unsigned char isLoading_9c3_;
     unsigned char isSubScreenFadeInPending_9c4_;
     unsigned char unknown_9c5_;
     unsigned char isSubScreenFadeInHeld_9c6_;
@@ -60,7 +60,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
 
     GameResources *gameResources = GetGameResources();
     int *noticeQueue                = GetNoticeQueue_020936f8();
-    if (subScreenDisplay->unknown_9c3_ || subScreenDisplay->unknown_9c2_ <= 0) {
+    if (subScreenDisplay->isLoading_9c3_ || subScreenDisplay->step_9c2_ <= 0) {
         if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
             MoveQueuedNoticesToHeld_02093a58(reinterpret_cast<char *>(noticeQueue));
         }
@@ -69,10 +69,10 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
     if (func_020949bc(reinterpret_cast<NoticeQueue_0202343c_2 *>(noticeQueue), 4)) {
         MoveHeldNoticesToQueue_02093a98(reinterpret_cast<char *>(noticeQueue));
     }
-    if (subScreenDisplay->unknown_764_) {
-        if (subScreenDisplay->unknown_778_) {
+    if (subScreenDisplay->isTreasureMapInfoVisible_764_) {
+        if (subScreenDisplay->isTreasureMapInfoRedrawPending_778_) {
             DrawTreasureMapInfo_020e0a78(display);
-            subScreenDisplay->unknown_778_ = 0;
+            subScreenDisplay->isTreasureMapInfoRedrawPending_778_ = 0;
         }
         func_020e0f74(display);
     } else {
