@@ -5,10 +5,10 @@
 #define REGION_FIELD 0x334
 #endif
 
-struct Struct_ov017_021bdbc0 { char unknown_0_[REGION_FIELD]; int unknown_334_; };
+struct Struct_ov017_021bdbc0 { char unknown_0_[REGION_FIELD]; int pWingsObject_334_; };
 
 // USA: GetWingsObject_ov017_021bdbc0
 extern "C" ARM int GetWingsObject_ov017_021bdbc0(unsigned char* gameResources) {
 	Struct_ov017_021bdbc0* wingsBase = (Struct_ov017_021bdbc0*)(gameResources + 0x4000);
-	return wingsBase->unknown_334_;
+	return wingsBase->pWingsObject_334_;
 }

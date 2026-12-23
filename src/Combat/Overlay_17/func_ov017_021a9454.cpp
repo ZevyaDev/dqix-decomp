@@ -33,7 +33,7 @@ struct Struct_ov017_021a9454_2 {
 };
 
 struct Struct_ov017_021a9454_3 {
-    short unknown_0_;
+    short zoneId_0_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_;
@@ -46,13 +46,13 @@ struct Struct_ov017_021a9454_3 {
     signed char unknown_b_;
     unsigned char unknown_c_;
     char unknown_d_[3];
-    Vector3i unknown_10_;
-    short unknown_1c_;
-    short unknown_1e_;
-    int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
-    int unknown_2c_;
+    Vector3i position_10_;
+    short rotationY_1c_;
+    short lastScriptedBattleId_1e_;
+    int eventId_20_;
+    int arrivalEventId_24_;
+    int scriptedBattleId_28_;
+    int battleZoneId_2c_;
     char unknown_30_[0x6c - 0x30];
     short unknown_6c_;
     char unknown_6e_[2];
@@ -134,27 +134,27 @@ extern "C" ARM void func_ov017_021a9454(Struct_ov017_021a9454_2* arg0) {
         var8->unknown_8_ = 1;
         var8->unknown_9_ = 1;
         var8->unknown_b_ = -1;
-        var8->unknown_20_ = -1;
-        var8->unknown_24_ = -1;
-        var8->unknown_28_ = -1;
-        var8->unknown_2c_ = -1;
-        var8->unknown_1e_ = -1;
+        var8->eventId_20_ = -1;
+        var8->arrivalEventId_24_ = -1;
+        var8->scriptedBattleId_28_ = -1;
+        var8->battleZoneId_2c_ = -1;
+        var8->lastScriptedBattleId_1e_ = -1;
         var8->unknown_c_ = 0;
         var8->unknown_6c_ = -1;
-        var8->unknown_0_ = (short)arg0->unknown_c_;
+        var8->zoneId_0_ = (short)arg0->unknown_c_;
         var8->unknown_2_ = 1;
         var8->unknown_7_ = 1;
 
         if (arg0->unknown_10_ == 0) {
-            var8->unknown_10_.x = 0x100000;
-            var8->unknown_10_.y = 0;
-            var8->unknown_10_.z = 0x100000;
-            var8->unknown_1c_ = 0;
+            var8->position_10_.x = 0x100000;
+            var8->position_10_.y = 0;
+            var8->position_10_.z = 0x100000;
+            var8->rotationY_1c_ = 0;
         } else {
-            var8->unknown_10_.x = 0x5f0a;
-            var8->unknown_10_.y = 0x3614;
-            var8->unknown_10_.z = 0x570;
-            var8->unknown_1c_ = 0x4b66;
+            var8->position_10_.x = 0x5f0a;
+            var8->position_10_.y = 0x3614;
+            var8->position_10_.z = 0x570;
+            var8->rotationY_1c_ = 0x4b66;
         }
         ResetMessageWindow_02043204((char*)var1);
         arg0->unknown_1_ = 1;

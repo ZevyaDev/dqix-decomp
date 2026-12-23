@@ -156,7 +156,7 @@ struct Struct_ov000_02160140_2 {
     unsigned char unknown_77d2_;
 };
 
-struct Struct_ov000_02184220_3 { int unknown_0_; Struct_ov000_02160140_2* unknown_4_; };
+struct Struct_ov000_02184220_3 { int unknown_0_; Struct_ov000_02160140_2* pBattleScene_4_; };
 extern Struct_ov000_02184220_3 data_ov000_02184220;
 extern "C" void ResetZone_020134e0(void*);
 extern "C" void func_ov000_0216d2d0(void*);
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov000_02160140(Struct_ov000_02160140_2* arg0) {
     arg0->unknown_2a0_ = 0;
     arg0->unknown_55f8_ = 0;
     arg0->unknown_55fc_ = 0;
-    data_ov000_02184220.unknown_4_ = arg0;
+    data_ov000_02184220.pBattleScene_4_ = arg0;
     arg0->unknown_55f4_ = 0;
     arg0->unknown_5710_ = 0;
     arg0->unknown_5711_ = 0;

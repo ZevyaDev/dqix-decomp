@@ -147,14 +147,14 @@ struct Struct_ov023_021f8240_5
 {
     char unknown_0_[0xb4];
     short unknown_b4_;
-    short unknown_b6_;
+    short lineHeight_b6_;
     char unknown_b8_[0xe0 - 0xb8];
 };
 
 class Struct_ov023_021f8240_6 : public Struct_ov023_021f8240
 {
 public:
-    Struct_ov023_021f8240_5 unknown_20_;
+    Struct_ov023_021f8240_5 textWindow_20_;
     unsigned short unknown_100_;
     unsigned short unknown_102_;
     short unknown_104_;
@@ -261,8 +261,8 @@ extern "C" ARM void func_ov023_021f8240(Struct_ov023_021f8240_6* arg0, void* arg
             unsigned char var11 = var4->inline_ov023_021f8240_35();
             short var12 = arg0->unknown_10c_ + var8;
             short var13 = arg0->unknown_10e_ + var8;
-            arg0->unknown_20_.unknown_b4_ = var12;
-            arg0->unknown_20_.unknown_b6_ = var13;
+            arg0->textWindow_20_.unknown_b4_ = var12;
+            arg0->textWindow_20_.lineHeight_b6_ = var13;
 #if defined(jpn)
             short var14 = var4->unknown_42_;
             int var15 = func_020d2ff0(var6);
@@ -304,9 +304,9 @@ extern "C" ARM void func_ov023_021f8240(Struct_ov023_021f8240_6* arg0, void* arg
             unsigned short var24;
             unsigned short var25;
 #if defined(jpn)
-            func_02050678(&arg0->unknown_20_, var17, var18, var6, var8, var11, &var24, &var25);
+            func_02050678(&arg0->textWindow_20_, var17, var18, var6, var8, var11, &var24, &var25);
 #else
-            func_0204f41c(&arg0->unknown_20_, var22, var23, var6, var8, var11, &var24, &var25, 0);
+            func_0204f41c(&arg0->textWindow_20_, var22, var23, var6, var8, var11, &var24, &var25, 0);
 #endif
             func_ov023_021f8c48((unsigned char*)var4, var24);
             func_ov023_021f8c58((unsigned char*)var4, var25);
@@ -323,13 +323,13 @@ extern "C" ARM void func_ov023_021f8240(Struct_ov023_021f8240_6* arg0, void* arg
             unsigned char var31 = var26->inline_ov023_021f8240_35();
             Struct_ov023_021f8240_8 var32 = var26->inline_ov023_021f8240_46();
             unsigned char var33 = var26->unknown_3d_;
-            arg0->unknown_20_.unknown_b4_ = var27;
-            arg0->unknown_20_.unknown_b6_ = var27 + 1;
+            arg0->textWindow_20_.unknown_b4_ = var27;
+            arg0->textWindow_20_.lineHeight_b6_ = var27 + 1;
             int var34 = var32.unknown_0_ / 4096.0f;
             int var35 = var32.unknown_4_ / 4096.0f;
             unsigned short var36;
             unsigned short var37;
-            func_0204f7e8(&arg0->unknown_20_, var34, var35, var28, var27, var31, &var36, &var37, var29, var30, 0, var33);
+            func_0204f7e8(&arg0->textWindow_20_, var34, var35, var28, var27, var31, &var36, &var37, var29, var30, 0, var33);
             func_ov023_021fbcb0(var26, var36);
             func_ov023_021fbcb8(var26, var37);
         }
@@ -344,7 +344,7 @@ extern "C" ARM void func_ov023_021f8240(Struct_ov023_021f8240_6* arg0, void* arg
             unsigned short var42 = var40.unknown_4_ / 4096.0f;
             unsigned short var43 = func_ov023_021fc4fc(var38) + var41;
             unsigned short var44 = func_ov023_021fc504((Struct_ov023_021f8240_7*)var38) + var42;
-            FillTextWindowRect_0204f914(&arg0->unknown_20_, var39, var41, var42, var43, var44);
+            FillTextWindowRect_0204f914(&arg0->textWindow_20_, var39, var41, var42, var43, var44);
         }
     }
 }

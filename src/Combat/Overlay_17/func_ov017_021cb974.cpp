@@ -4,7 +4,7 @@
 struct Struct_ov017_021cb974 {
     int unknown_0_;
     unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short combatantIndex_6_;
     unsigned int unknown_8_0_ : 3;
     unsigned int unknown_8_3_ : 3;
     unsigned int unknown_8_6_ : 3;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021cb974(int, Struct_ov017_021cb974* arg1, GameSt
     if (!var0 || !(var1 = var0->unknown_8e18_)) return;
     if (var1->unknown_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
     if (var1->unknown_8_ != arg1->unknown_4_) return;
-    int var2 = arg1->unknown_6_ - 0xc0;
+    int var2 = arg1->combatantIndex_6_ - 0xc0;
     if (var2 < 0 || var2 >= 8) return;
     Struct_ov017_021cb974_2* var3 = &var1->unknown_158_[var2];
     if (arg1->unknown_10_ == 1) {

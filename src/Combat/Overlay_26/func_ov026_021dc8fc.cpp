@@ -65,7 +65,7 @@ struct Struct_ov026_021db090_4 {
 };
 struct Struct_ov026_021dc8fc {
     char unknown_0_[0x454];
-    short unknown_454_[8];
+    short heldItems_454_[8];
     char unknown_464_[0x488 - 0x464];
     short unknown_488_[9];
     char unknown_49a_[Enum_02000c9c_F_2384 - 0x49a];
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
     int var8 = 0;
     memset(var4, -1, sizeof(var4));
     for (int var9 = 0x56f9; var9 <= 0x5712; ++var9) {
-        short* var10 = ((Struct_ov017_021af66c_5*)var1)->unknown_150_->unknown_454_;
+        short* var10 = ((Struct_ov017_021af66c_5*)var1)->unknown_150_->heldItems_454_;
         int var11 = 0;
         for (int var12 = 0; var12 < 8; ++var12) {
             if (var9 == var10[var12]) { var11 = 1; break; }
@@ -180,7 +180,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
         }
     }
     int var27 = CountHeldItems_02083960((PartyMemberData_0207d300*)var2);
-    for (int var28 = 0; var28 < 8; ++var28) var7[var28] = var2->unknown_454_[var28];
+    for (int var28 = 0; var28 < 8; ++var28) var7[var28] = var2->heldItems_454_[var28];
     short* var29 = var2->unknown_488_;
     int var30;
     unsigned char var31[8] = {7, 8, 0, 1, 6, 4, 5, 0xff};

@@ -11,7 +11,7 @@ extern "C" int IsDead_02010088(struct Struct_02010088* object);
 
 struct Struct_ov000_0215e9fc {
     unsigned char unknown_0_[0x56b];
-    unsigned char unknown_56b_0_ : 4;
+    unsigned char npcCompanionKind_56b_0_ : 4;
 };
 
 struct Struct_ov000_0215e9fc_2 {
@@ -49,7 +49,7 @@ extern "C" ARM int CollectPartyCombatantIndices_ov000_0215e9fc(char* battle, sho
             int isMarked;
             struct Struct_ov000_0215e9fc* memberData = ((struct Struct_ov000_0215e9fc_2*)member)->pPartyMemberData_150_;
             if (memberData != NULL) {
-                isMarked = memberData->unknown_56b_0_ != 0;
+                isMarked = memberData->npcCompanionKind_56b_0_ != 0;
             } else {
                 isMarked = 0;
             }
