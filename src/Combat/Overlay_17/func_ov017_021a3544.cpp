@@ -41,7 +41,7 @@ extern "C" {
     void func_ov017_021be0c4(void*, void*);
     void func_ov017_021bec00(void*, void*);
     void func_ov017_021bf014(void*, void*);
-    void func_ov004_0216fa3c(void*, void*);
+    void UpdateGrottoBossIntroTask_ov004_0216fa3c(void*, void*);
     void func_ov017_021c1af0(void*, void*);
     void func_ov017_021a86d0(void*, void*);
     void func_ov017_021a9454(void*, void*);
@@ -219,7 +219,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021bf014(task, queue);
         break;
     case 54:
-        func_ov004_0216fa3c(task, queue);
+        UpdateGrottoBossIntroTask_ov004_0216fa3c(task, queue);
         break;
     case 55:
         func_ov017_021c1af0(task, queue);
