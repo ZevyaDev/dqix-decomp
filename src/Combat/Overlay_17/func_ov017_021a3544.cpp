@@ -51,7 +51,7 @@ extern "C" {
     void func_ov017_021a6648(void*, void*);
     void func_ov017_021a6c2c(void*, void*);
     void func_ov017_021a7378(void*, void*);
-    void func_ov017_021a7e14(void*, void*);
+    void UpdateItemTransferReceiveTask_ov017_021a7e14(void*, void*);
     void func_ov017_021c1e6c(void*, void*);
     void func_020d80b0(void*, void*);
     void func_ov017_021c26ac(void*, void*);
@@ -249,7 +249,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021a7b38((Struct_ov017_021a3544_2*)task, queue);
         break;
     case 65:
-        func_ov017_021a7e14(task, queue);
+        UpdateItemTransferReceiveTask_ov017_021a7e14(task, queue);
         break;
     case 66:
         func_ov017_021c1e6c(task, queue);

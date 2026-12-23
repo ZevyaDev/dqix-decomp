@@ -30,8 +30,8 @@ struct Struct_02087574_2 {
 
 struct Struct_020a9eb8_12 {
     unsigned short unknown_0_;
-    short unknown_2_;
-    Struct_02087574_2 unknown_4_[3];
+    short recordCount_2_;
+    Struct_02087574_2 records_4_[3];
 };
 
 struct Struct_020aaf84_7 {
@@ -197,9 +197,9 @@ extern "C" ARM int func_020aaf84(int* arg0, int arg1, int arg2, int arg3) {
         for (var9 = 0; var9 < 3; var9++) {
             func_020865ec((char*)&var10->unknown_f2c_[var9]);
         }
-        if (var11->unknown_0_ && var11->unknown_2_) {
-            for (var8 = 0; var8 < var11->unknown_2_; var8++) {
-                memcpy(&var10->unknown_f2c_[var8], &var11->unknown_4_[var8], sizeof(Struct_02087574_2));
+        if (var11->unknown_0_ && var11->recordCount_2_) {
+            for (var8 = 0; var8 < var11->recordCount_2_; var8++) {
+                memcpy(&var10->unknown_f2c_[var8], &var11->records_4_[var8], sizeof(Struct_02087574_2));
             }
         }
     }
@@ -286,9 +286,9 @@ extern "C" ARM int func_020aaf84(int* arg0, int arg1, int arg2, int arg3) {
         for (var23 = 0; var23 < 3; var23++) {
             func_020865ec((char*)&var24->unknown_f2c_[var23]);
         }
-        if (var25->unknown_0_ && var25->unknown_2_) {
-            for (var22 = 0; var22 < var25->unknown_2_; var22++) {
-                memcpy(&var24->unknown_f2c_[var22], &var25->unknown_4_[var22], sizeof(Struct_02087574_2));
+        if (var25->unknown_0_ && var25->recordCount_2_) {
+            for (var22 = 0; var22 < var25->recordCount_2_; var22++) {
+                memcpy(&var24->unknown_f2c_[var22], &var25->records_4_[var22], sizeof(Struct_02087574_2));
             }
         }
     }

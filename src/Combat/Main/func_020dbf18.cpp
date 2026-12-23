@@ -9,7 +9,7 @@ struct Struct_020dbf18 {
     int unknown_4_;
     int unknown_8_;
     int unknown_c_;
-    int unknown_10_;
+    int loadState_10_;
 };
 
 // USA: func_020dbf18
@@ -20,6 +20,6 @@ extern "C" ARM int func_020dbf18(struct Struct_020dbf18* arg0, int arg1, int arg
     arg0->unknown_4_ = arg3;
     arg0->unknown_8_ = arg4;
     arg0->unknown_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)(arg1), (SafeAllocator*)(0));
-    arg0->unknown_10_ = 1;
+    arg0->loadState_10_ = 1;
     return 0;
 }

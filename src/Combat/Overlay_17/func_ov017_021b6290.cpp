@@ -15,7 +15,7 @@
 #if defined(jpn)
 #define data_ov017_021d7c10 data_ov017_021d832c
 #endif
-struct Struct_02018300_3 { char unknown_0_[0xb2]; short unknown_b2_; };
+struct Struct_02018300_3 { char unknown_0_[0xb2]; short moveSpeed_b2_; };
 struct Struct_02046f84 { char unknown_0_[0xf0]; };
 struct Struct_ov017_021b6290 {
     unsigned char unknown_0_, unknown_1_;
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_021b6290(Struct_ov017_021b6290* arg0) {
     void* var5 = var1->unknown_ptr_3718;
     if (arg0->unknown_fc_ == 0) {
         DisablePlayerControl_020397cc(var2, 1);
-        var2->unknown_b2_ = 0;
+        var2->moveSpeed_b2_ = 0;
         if (arg0->unknown_fe_ >= 0) {
             arg0->unknown_100_ = var4->QueueLoadFile(data_ov017_021d7c10, 0);
             StopMusic_0209c678(&gMusicManager_02109bf4, 10);

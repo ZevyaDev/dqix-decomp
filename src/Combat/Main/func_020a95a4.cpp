@@ -32,18 +32,18 @@ struct Struct_020a95a4_8 {
     unsigned char unknown_e10_[0xbc];
     unsigned char unknown_ecc_[0x5e];
     unsigned char unknown_f2a_[0xf68 - 0xf2a];
-    int unknown_f68_;
-    int unknown_f6c_;
-    int unknown_f70_;
-    int unknown_f74_;
+    int depositedGold_f68_;
+    int gold_f6c_;
+    int extraRosterSlots_f70_;
+    int miniMedalsHandedInCount_f74_;
     unsigned char unknown_f78_[4];
     unsigned char unknown_f7c_;
-    unsigned char unknown_f7d_;
+    unsigned char companionId_f7d_;
     unsigned char unknown_f7e_[2];
-    Struct_020a95a4_7 unknown_f80_[13];
-    unsigned char unknown_2c8c_;
-    unsigned char unknown_2c8d_[7];
-    unsigned int unknown_2c94_;
+    Struct_020a95a4_7 pattyMembers_f80_[13];
+    unsigned char pattyMemberCount_2c8c_;
+    unsigned char trickSlots_2c8d_[7];
+    unsigned int returnZoneId_2c94_;
 };
 
 struct Struct_020a95a4 {
@@ -54,15 +54,15 @@ struct Struct_020a95a4 {
 
 struct Struct_020a95a4_2 {
     unsigned char unknown_0_[RG(0x840, 0x860)];
-    Struct_020a95a4 unknown_840_;
+    Struct_020a95a4 questersRest_840_;
     unsigned char unknown_2390_[RG(0x2774 - 0x2390, 0x27b4 - 0x23b0)];
-    Vector3i unknown_2774_;
-    int unknown_2780_;
-    short unknown_2784_;
-    unsigned short unknown_2786_;
+    Vector3i shipPosition_2774_;
+    int shipRotation_2780_;
+    short shipFeatureId_2784_;
+    unsigned short shipZoneId_2786_;
     unsigned char unknown_2788_;
     unsigned char unknown_2789_[0x2794 - 0x2789];
-    int unknown_2794_;
+    int stepsUntilEncounter_2794_;
     unsigned char unknown_2798_[0x27b4 - 0x2798];
     unsigned short unknown_27b4_;
     unsigned short unknown_27b6_;
@@ -72,7 +72,7 @@ struct Struct_020a95a4_2 {
 
 struct Struct_020a95a4_3 {
     unsigned char unknown_0_[0x4a8];
-    unsigned char unknown_4a8_[0x1a];
+    unsigned char acceptedQuestBits_4a8_[0x1a];
 };
 
 struct Struct_ov004_02170174 {
@@ -90,7 +90,7 @@ struct Struct_020a95a4_4 {
 
 struct Struct_020a95a4_5 {
     unsigned char unknown_0_[0x454];
-    unsigned char unknown_454_[0x10];
+    unsigned char heldItems_454_[0x10];
     unsigned char unknown_464_[0x568 - 0x464];
     short unknown_568_;
     unsigned char unknown_56a_[RG(0x94c - 0x56a, 0x8b4 - 0x56a)];
@@ -99,46 +99,46 @@ struct Struct_020a95a4_5 {
 };
 
 struct Struct_020a95a4_6 {
-    Struct_020a95a4_7 unknown_0_[13];
-    unsigned char unknown_1d0c_;
-    unsigned char unknown_1d0d_[4];
-    unsigned char unknown_1d11_;
-    struct Struct_01ff85b8 { unsigned char unknown_0_[0x12]; } unknown_1d12_[4];
+    Struct_020a95a4_7 pattyMembers_0_[13];
+    unsigned char pattyMemberCount_1d0c_;
+    unsigned char ownPartyOrder_1d0d_[4];
+    unsigned char ownPartyCount_1d11_;
+    struct Struct_01ff85b8 { unsigned char unknown_0_[0x12]; } heldItems_1d12_[4];
     unsigned char unknown_1d5a_[2];
-    unsigned char unknown_1d5c_[0x1d4];
-    unsigned short unknown_1f30_[0x3f0];
-    unsigned char unknown_2710_[0x3f0];
+    unsigned char itemBag_1d5c_[0x1d4];
+    unsigned short equipmentItemIds_1f30_[0x3f0];
+    unsigned char equipmentCounts_2710_[0x3f0];
     unsigned char unknown_2b00_[8];
-    unsigned char unknown_2b08_[0x128];
-    int unknown_2c30_;
-    int unknown_2c34_;
-    int unknown_2c38_;
-    int unknown_2c3c_;
+    unsigned char secondItemBag_2b08_[0x128];
+    int gold_2c30_;
+    int depositedGold_2c34_;
+    int extraRosterSlots_2c38_;
+    int miniMedalsHandedInCount_2c3c_;
     int unknown_2c40_;
-    unsigned char unknown_2c44_[7];
+    unsigned char trickSlots_2c44_[7];
     unsigned char unknown_2c4b_;
-    unsigned short unknown_2c4c_;
+    unsigned short returnZoneId_2c4c_;
     unsigned short unknown_2c4e_;
     unsigned short unknown_2c50_[4];
-    unsigned char unknown_2c58_;
-    unsigned char unknown_2c59_;
-    unsigned char unknown_2c5a_;
+    unsigned char musicVolumeLevel_2c58_;
+    unsigned char soundEffectVolumeLevel_2c59_;
+    unsigned char companionId_2c5a_;
     unsigned char unknown_2c5b_;
-    unsigned short unknown_2c5c_;
-    short unknown_2c5e_;
-    Vector3i unknown_2c60_;
-    int unknown_2c6c_;
-    int unknown_2c70_;
+    unsigned short shipZoneId_2c5c_;
+    short shipFeatureId_2c5e_;
+    Vector3i shipPosition_2c60_;
+    int shipRotation_2c6c_;
+    int stepsUntilEncounter_2c70_;
     unsigned char unknown_2c74_;
     unsigned char unknown_2c75_;
     unsigned char unknown_2c76_;
     unsigned char unknown_2c77_;
-    Struct_ov004_02170174 unknown_2c78_;
+    Struct_ov004_02170174 playerId_2c78_;
     unsigned char unknown_2c7e_[2];
     int unknown_2c80_;
     int unknown_2c84_;
-    unsigned char unknown_2c88_[0x1a];
-    unsigned char unknown_2ca2_;
+    unsigned char acceptedQuestBits_2c88_[0x1a];
+    unsigned char isGuestSave_2ca2_;
     unsigned char unknown_2ca3_[5];
 };
 
@@ -179,9 +179,9 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     func_020a93e0((char*)arg0);
 #endif
 
-    for (int var4 = 0; var4 < arg0->unknown_1d11_; var4++) {
-        unsigned char var5 = arg0->unknown_1d0d_[var4];
-        Struct_020a95a4_7* var6 = &arg0->unknown_0_[arg0->unknown_1d0c_ + var4];
+    for (int var4 = 0; var4 < arg0->ownPartyCount_1d11_; var4++) {
+        unsigned char var5 = arg0->ownPartyOrder_1d0d_[var4];
+        Struct_020a95a4_7* var6 = &arg0->pattyMembers_0_[arg0->pattyMemberCount_1d0c_ + var4];
         Struct_020a95a4_5* var7 = NULL;
         int var8;
         for (var8 = 0; var8 < 4; var8++) {
@@ -200,7 +200,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
         if (var7 != NULL) {
             BuildPartyMemberData_02082d6c(var7, var6);
             var7->unknown_568_ = var5;
-            memcpy(var7->unknown_454_, &arg0->unknown_1d12_[var4], 0x10);
+            memcpy(var7->heldItems_454_, &arg0->heldItems_1d12_[var4], 0x10);
             func_020838c4((struct Struct_020838c4*)var7, 0x5612);
             if (var5 == 0) {
                 var7->unknown_94c_ = 5;
@@ -208,11 +208,11 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
         }
     }
 
-    var1->unknown_2c8c_ = arg0->unknown_1d0c_;
-    memcpy(var1->unknown_f80_, arg0->unknown_0_, arg0->unknown_1d0c_ * sizeof(Struct_020a95a4_7));
-    memcpy(var1->unknown_f78_, arg0->unknown_1d0d_, 4);
-    var1->unknown_f7c_ = arg0->unknown_1d11_;
-    memcpy(var1->unknown_0_, arg0->unknown_1d5c_, sizeof(arg0->unknown_1d5c_));
+    var1->pattyMemberCount_2c8c_ = arg0->pattyMemberCount_1d0c_;
+    memcpy(var1->pattyMembers_f80_, arg0->pattyMembers_0_, arg0->pattyMemberCount_1d0c_ * sizeof(Struct_020a95a4_7));
+    memcpy(var1->unknown_f78_, arg0->ownPartyOrder_1d0d_, 4);
+    var1->unknown_f7c_ = arg0->ownPartyCount_1d11_;
+    memcpy(var1->unknown_0_, arg0->itemBag_1d5c_, sizeof(arg0->itemBag_1d5c_));
     func_020a093c((struct Struct_0208660c*)var1->unknown_0_, (int)var1->unknown_c_, (int)var1->unknown_13c_, 0x98);
     RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)var1->unknown_0_, 0x5612, 0x63);
 
@@ -222,43 +222,43 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
         unsigned short* var11 = GetEquipmentBagItemIds_0207c5f8(var1->unknown_1d4_, var10);
         unsigned char* var12 = GetEquipmentBagCounts_0207c60c(var1->unknown_1d4_, var10);
         short var13 = GetEquipmentBagCapacity_0207c620(var1->unknown_1d4_, var10);
-        memcpy(var11, &arg0->unknown_1f30_[var9], var13 * 2);
-        memcpy(var12, &arg0->unknown_2710_[var9], var13);
+        memcpy(var11, &arg0->equipmentItemIds_1f30_[var9], var13 * 2);
+        memcpy(var12, &arg0->equipmentCounts_2710_[var9], var13);
         var9 += var13;
         func_0207c6a8(var1->unknown_1d4_, var10, arg0->unknown_2b00_[var10]);
     }
 
-    memcpy(var1->unknown_e04_, arg0->unknown_2b08_, sizeof(arg0->unknown_2b08_));
+    memcpy(var1->unknown_e04_, arg0->secondItemBag_2b08_, sizeof(arg0->secondItemBag_2b08_));
     func_020a093c((struct Struct_0208660c*)var1->unknown_e04_, (int)var1->unknown_e10_, (int)var1->unknown_ecc_, 0x5e);
-    var1->unknown_f6c_ = arg0->unknown_2c30_;
-    var1->unknown_f68_ = arg0->unknown_2c34_;
-    var1->unknown_f70_ = arg0->unknown_2c38_;
-    var1->unknown_f74_ = arg0->unknown_2c3c_;
-    memcpy(var1->unknown_2c8d_, arg0->unknown_2c44_, sizeof(arg0->unknown_2c44_));
+    var1->gold_f6c_ = arg0->gold_2c30_;
+    var1->depositedGold_f68_ = arg0->depositedGold_2c34_;
+    var1->extraRosterSlots_f70_ = arg0->extraRosterSlots_2c38_;
+    var1->miniMedalsHandedInCount_f74_ = arg0->miniMedalsHandedInCount_2c3c_;
+    memcpy(var1->trickSlots_2c8d_, arg0->trickSlots_2c44_, sizeof(arg0->trickSlots_2c44_));
     Struct_020a95a4_4* var14 = (Struct_020a95a4_4*)var0;
-    var1->unknown_2c94_ = arg0->unknown_2c4c_;
-    var14->unknown_7e74_ = arg0->unknown_2c4c_;
+    var1->returnZoneId_2c94_ = arg0->returnZoneId_2c4c_;
+    var14->unknown_7e74_ = arg0->returnZoneId_2c4c_;
     memcpy(func_020120a0((char*)var0, 0), arg0->unknown_2c50_, sizeof(arg0->unknown_2c50_));
-    SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, arg0->unknown_2c58_);
-    SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)gSoundEffectManager_02108760, arg0->unknown_2c59_);
-    var1->unknown_f7d_ = arg0->unknown_2c5a_;
+    SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, arg0->musicVolumeLevel_2c58_);
+    SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)gSoundEffectManager_02108760, arg0->soundEffectVolumeLevel_2c59_);
+    var1->companionId_f7d_ = arg0->companionId_2c5a_;
     var14->unknown_63dc_ = arg0->unknown_2c5b_;
-    var2->unknown_2786_ = arg0->unknown_2c5c_;
-    var2->unknown_2784_ = arg0->unknown_2c5e_;
-    var2->unknown_2774_ = arg0->unknown_2c60_;
-    var2->unknown_2780_ = arg0->unknown_2c6c_;
-    var2->unknown_2794_ = arg0->unknown_2c70_;
+    var2->shipZoneId_2786_ = arg0->shipZoneId_2c5c_;
+    var2->shipFeatureId_2784_ = arg0->shipFeatureId_2c5e_;
+    var2->shipPosition_2774_ = arg0->shipPosition_2c60_;
+    var2->shipRotation_2780_ = arg0->shipRotation_2c6c_;
+    var2->stepsUntilEncounter_2794_ = arg0->stepsUntilEncounter_2c70_;
     var2->unknown_2788_ = arg0->unknown_2c74_;
     var2->unknown_27b4_ = arg0->unknown_2c75_;
     var2->unknown_27b6_ = arg0->unknown_2c76_;
     var2->unknown_27d0_ = arg0->unknown_2c77_;
-    var14->unknown_74fe_ = arg0->unknown_2c78_;
-    Struct_020a95a4* var15 = &var2->unknown_840_;
+    var14->unknown_74fe_ = arg0->playerId_2c78_;
+    Struct_020a95a4* var15 = &var2->questersRest_840_;
     var15->unknown_1b48_ = arg0->unknown_2c80_;
     var15->unknown_1b4c_ = arg0->unknown_2c84_;
-    memcpy(var3->unknown_4a8_, arg0->unknown_2c88_, sizeof(arg0->unknown_2c88_));
+    memcpy(var3->acceptedQuestBits_4a8_, arg0->acceptedQuestBits_2c88_, sizeof(arg0->acceptedQuestBits_2c88_));
 #if !defined(jpn)
-    *arg2 = arg0->unknown_2ca2_;
+    *arg2 = arg0->isGuestSave_2ca2_;
 #endif
     return 1;
 }

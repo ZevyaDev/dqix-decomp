@@ -9,7 +9,7 @@ struct MessageWindow_020465c0 {
 #else
     char unknown1_0_[0x5c];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 
 struct Struct_ov000_02179cdc {
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
     if (arg1 == 0) {
         return;
     }
-    char* var2 = GetMessageWindow_020421a0()->unknown_5c_;
+    char* var2 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
     memset(var2, 0, 0x800);
 #else

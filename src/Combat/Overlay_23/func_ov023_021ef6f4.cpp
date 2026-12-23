@@ -31,7 +31,7 @@ struct Struct_ov023_021ef6f4_3 {
 struct MessageWindow_020465c0 {
     char unknown_0_[0x20]; void* unknown_20_;
     char unknown_24_[0x2c8 - 0x24]; int unknown_2c8_;
-    char unknown_2cc_[0x998 - 0x2cc]; int unknown_998_; int unknown_99c_; int unknown_9a0_;
+    char unknown_2cc_[0x998 - 0x2cc]; int isOpen_998_; int unknown_99c_; int messageState_9a0_;
     char unknown_9a4_[0x19b2 - 0x9a4]; unsigned char unknown_19b2_;
 };
 struct Struct_ov023_021ef6f4 { char unknown_0_[0x23ec]; ActiveGrottoClass unknown_23ec_; };
@@ -107,7 +107,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             SetMessageNumber_020465c0(var2, 1, var4->legacy_.level_);
             StartMessage_0204500c(var2, var5, 1, 0xe3);
             var2->unknown_19b2_ = 0;
-            var2->unknown_998_ = 1;
+            var2->isOpen_998_ = 1;
             var1->unknown_0_ = 2;
         } else var1->unknown_0_ = 3;
     } else if (var1->unknown_0_ == 2) {
@@ -155,7 +155,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
         var2->unknown_20_ = var6;
         StartMessage_0204500c(var2, var5, 1, 0xe3);
         var2->unknown_19b2_ = 0;
-        var2->unknown_998_ = 1;
+        var2->isOpen_998_ = 1;
         var1->unknown_0_ = 4;
     } else if (var1->unknown_0_ == 4) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
@@ -167,7 +167,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
                 var2->unknown_20_ = var6;
                 StartMessage_0204500c(var2, var5, 1, 0xe3);
                 var2->unknown_19b2_ = 0;
-                var2->unknown_998_ = 1;
+                var2->isOpen_998_ = 1;
                 var1->unknown_0_ = 8;
             } else {
                 sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1c), var4->legacy_.bossName_);
@@ -177,7 +177,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
                 var2->unknown_20_ = var6;
                 StartMessage_0204500c(var2, var5, 1, 0xe3);
                 var2->unknown_19b2_ = 0;
-                var2->unknown_998_ = 1;
+                var2->isOpen_998_ = 1;
                 var1->unknown_0_ = 5;
             }
         }
@@ -192,12 +192,12 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             SetMessageNumber_020465c0(var2, 0, arg0->unknown_58c0_);
             StartMessage_0204500c(var2, var5, 1, 0xe3);
             var2->unknown_19b2_ = 0;
-            var2->unknown_998_ = 1;
+            var2->isOpen_998_ = 1;
             var2->unknown_2c8_ = 1;
             var1->unknown_0_ = 6;
         }
     } else if (var1->unknown_0_ == 6) {
-        if (var2->unknown_9a0_ != 3) return arg0->unknown_eac_;
+        if (var2->messageState_9a0_ != 3) return arg0->unknown_eac_;
         if (!GetMessageChoice_020457e0(var2)) var1->unknown_0_ = 7; else var1->unknown_0_ = 8;
     } else if (var1->unknown_0_ == 7) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
@@ -210,7 +210,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             SetMessageNumber_020465c0(var2, 0, var4->legacy_.level_ + 1);
             StartMessage_0204500c(var2, var5, 1, 0xe3);
             var2->unknown_19b2_ = 0;
-            var2->unknown_998_ = 1;
+            var2->isOpen_998_ = 1;
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
             var4->UpdateFollowingCompletion(true, 0);
             func_020117cc((char*)var0, var4);
@@ -237,7 +237,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
                 SetMessageString_02046574((Struct_02046574_2*)var2, 1, var27->unknown_0_);
                 StartMessage_0204500c(var2, var5, 1, 0xe3);
                 var2->unknown_19b2_ = 0;
-                var2->unknown_998_ = 1;
+                var2->isOpen_998_ = 1;
             }
             var1->unknown_0_ = 11;
         }

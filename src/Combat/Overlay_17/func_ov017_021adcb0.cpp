@@ -65,7 +65,7 @@ struct Struct_ov017_021adcb0_3 {
 };
 
 struct Struct_ov017_021a7e14_4 {
-    SafeAllocator unknown_0_; char unknown_14_[0x18]; ItemTable_0201099c_10* unknown_2c_;
+    SafeAllocator unknown_0_; char itemTable_14_[0x18]; ItemTable_0201099c_10* pItemTable_2c_;
     int unknown_30_; int unknown_34_;
 };
 
@@ -352,11 +352,11 @@ extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
                         arg0->unknown_22_ = var38->itemIDOrRank;
                     } else {
                         Struct_ov017_021a7e14_4 var40;
-                        InitItemTable_020de824(var40.unknown_14_);
+                        InitItemTable_020de824(var40.itemTable_14_);
                         ResetItemContext_0207cbe8((char*)&var40);
                         char var41[0x80] = {};
                         ResetItemContext_0207cbe8((char*)&var40);
-                        var40.unknown_2c_ = (ItemTable_0201099c_10*)(var2 + Enum_ov017_021adcb0_10068);
+                        var40.pItemTable_2c_ = (ItemTable_0201099c_10*)(var2 + Enum_ov017_021adcb0_10068);
                         if (func_0207d538(&var40, var38->lootType, var38->itemIDOrRank, var41, 1)) {
 #if defined(jpn)
                             sprintf(var35, data_ov017_021d80b0, var41);

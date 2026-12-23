@@ -21,10 +21,10 @@ struct MessageWindow_020465c0 {
 #else
     void* unknown_0_;
     char unknown_4_[0x14];
-    void* unknown_18_;
+    void* pItemNoun_18_;
     char unknown_1c_[0x40];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 
 struct Struct_01ff8b48_23 { char unknown_0_[0x7c]; };
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov006_0215a00c(struct Struct_ov006_0215a00c_5* arg0) {
     }
     if (var3 == 1) {
         struct MessageWindow_020465c0* var4 = GetMessageWindow_020421a0();
-        char* var5 = var4->unknown_5c_;
+        char* var5 = var4->pTextBuffer_5c_;
 #if defined(jpn)
         memset(var5, 0, 0x800);
 #else
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov006_0215a00c(struct Struct_ov006_0215a00c_5* arg0) {
 #else
             void* var7 = FindNounInTable_020e5294(&arg0->unknown_170_, arg0->unknown_1ec_);
             if (var7 != 0) {
-                var4->unknown_18_ = var7;
+                var4->pItemNoun_18_ = var7;
             }
 #endif
             var6 = (unsigned short)((arg0->unknown_300_.unknown_82_ / 10) * 10);
@@ -166,7 +166,7 @@ extern "C" ARM void func_ov006_0215a00c(struct Struct_ov006_0215a00c_5* arg0) {
             if (var10 == arg0->unknown_300_.unknown_7e_) {
                 void* var11 = FindNounInTable_020e5294(&arg0->unknown_170_, arg0->unknown_300_.unknown_78_[var2]);
                 if (var11 != 0) {
-                    var4->unknown_18_ = var11;
+                    var4->pItemNoun_18_ = var11;
                 }
                 break;
             }
