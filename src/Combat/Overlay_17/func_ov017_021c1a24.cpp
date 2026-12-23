@@ -18,8 +18,8 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021c1a24 {
 	char unknown_0_[8];
-	SafeAllocator unknown_8_;
-	unsigned char unknown_1c_;
+	SafeAllocator allocator_8_;
+	unsigned char step_1c_;
 	unsigned char unknown_1d_;
 	unsigned char unknown_1e_[2];
 	int unknown_20_;
@@ -37,12 +37,12 @@ extern "C" ARM void func_ov017_021c1a24(struct Struct_ov017_021c1a24* arg0) {
 		PopSubOverlay_020a1f4c(1);
 	}
 
-	void* var0 = arg0->unknown_8_.GetSignedAllocator();
+	void* var0 = arg0->allocator_8_.GetSignedAllocator();
 	if (var0 != NULL) {
-		arg0->unknown_8_.Destroy();
+		arg0->allocator_8_.Destroy();
 		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
 	}
 
-	arg0->unknown_8_.ResetAllocatorPointer();
-	arg0->unknown_1c_ = 0;
+	arg0->allocator_8_.ResetAllocatorPointer();
+	arg0->step_1c_ = 0;
 }

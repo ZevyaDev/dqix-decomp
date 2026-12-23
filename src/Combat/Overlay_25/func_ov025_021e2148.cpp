@@ -9,11 +9,11 @@ struct Struct_ov025_021e2148_4 {
     unsigned char unknown_4_;
     unsigned char unknown_5_;
     char unknown_6_[2];
-    Struct_ov025_021e2148_4* unknown_8_;
+    Struct_ov025_021e2148_4* pNext_8_;
 };
 
 struct Struct_ov025_021e2148 {
-    Struct_ov025_021e2148_4* unknown_0_;
+    Struct_ov025_021e2148_4* pHead_0_;
 };
 
 struct Struct_ov025_021e2148_2 {
@@ -66,8 +66,8 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
 
     Struct_ov025_021e2148 var0;
     Struct_ov025_021e2148 var1;
-    var0.unknown_0_ = NULL;
-    var1.unknown_0_ = NULL;
+    var0.pHead_0_ = NULL;
+    var1.pHead_0_ = NULL;
 
     unsigned char* var2 = arg0->unknown_8_;
     for (int var3 = 0; var3 < arg0->unknown_14_; var3++) {
@@ -84,7 +84,7 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
     var5->unknown_2_ = 0;
     var5->unknown_3_ = 0;
     var5->unknown_4_ = 0xff;
-    var5->unknown_8_ = NULL;
+    var5->pNext_8_ = NULL;
     var5->unknown_5_ = 0;
     func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var5);
 

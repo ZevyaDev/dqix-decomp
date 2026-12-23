@@ -22,7 +22,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*
 
 struct Struct_ov023_021e802c_2 {
     char unknown_0_[0x5d8];
-    void* unknown_5d8_;
+    void* pText_5d8_;
 };
 
 // USA: func_ov023_021e802c
@@ -34,66 +34,66 @@ extern "C" ARM void func_ov023_021e802c(struct Struct_ov023_021e802c_2* arg0) {
 #endif
     CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)((char*)arg0 + 0x78), 1);
     func_ov023_021e7cec(arg0, 0xc, 0, 5);
-    memset(arg0->unknown_5d8_, 0, Enum_ov023_021e802c_2400);
+    memset(arg0->pText_5d8_, 0, Enum_ov023_021e802c_2400);
     func_ov023_021e8cc0((struct Struct_ov023_021e802c*)arg0);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 0, 0, 0, 1, 0);
 #else
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->field5d8, 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 0, 0, 0, 0, 0, 1);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 0, 0, 0, 0, 0, 1);
 #endif
 
 #endif
 
     func_ov023_021e7cec(arg0, 0xd, 0, 0x10);
-    memset(arg0->unknown_5d8_, 0, Enum_ov023_021e802c_2400);
+    memset(arg0->pText_5d8_, 0, Enum_ov023_021e802c_2400);
     func_ov023_021e8cdc(arg0);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 0, 0, 0, 1, 0);
 #else
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->field5d8, 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 0, 0, 0, 0, 0, 1);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 0, 0, 0, 0, 0, 1);
 #endif
 
 #endif
 
     func_ov023_021e7cec(arg0, 0xe, 0, 2);
-    memset(arg0->unknown_5d8_, 0, Enum_ov023_021e802c_2400);
+    memset(arg0->pText_5d8_, 0, Enum_ov023_021e802c_2400);
     func_ov023_021e8e34(arg0);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 1, 0, 0, 1, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 1, 0, 0, 1, 0);
 #else
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->field5d8, 1, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 1, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 1, 0, 0, 1, 0, 0);
 #endif
 
 #endif
 
     func_ov023_021e7cec(arg0, 0xf, 0, 0xd);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 1, 0, 0, 1, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 1, 0, 0, 1, 0);
 #else
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->field5d8, 1, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 1, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 1, 0, 0, 1, 0, 0);
 #endif
 
 #endif
 
     func_ov023_021e7cec(arg0, 0x10, 0xf, 0xd);
-    memset(arg0->unknown_5d8_, 0, Enum_ov023_021e802c_2400);
+    memset(arg0->pText_5d8_, 0, Enum_ov023_021e802c_2400);
     func_ov023_021e8ef8(arg0);
 #if defined(jpn)
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 1, 1, 0, 1, 0);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 1, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->unknown_5d8_, 1, 1, 0, 1, 0, 1);
+    OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 1, 1, 0, 1, 0, 1);
 #endif
 
     for (int var0 = 0; var0 < 5; var0++) {

@@ -17,7 +17,7 @@ struct Struct_02048448_2 {
     char unknown_0_[0x4];
     short unknown_4_;
     char unknown_6_[0x130 - 0x6];
-    struct Struct_02048448* unknown_130_;
+    struct Struct_02048448* currentStats_130_;
 };
 
 // USA: func_02048448
@@ -35,5 +35,5 @@ extern "C" ARM int func_02048448(struct Struct_02048448_2* arg0, int arg1) {
             }
         }
     }
-    return arg1 <= arg0->unknown_130_->unknown_6_ ? 1 : 0;
+    return arg1 <= arg0->currentStats_130_->unknown_6_ ? 1 : 0;
 }

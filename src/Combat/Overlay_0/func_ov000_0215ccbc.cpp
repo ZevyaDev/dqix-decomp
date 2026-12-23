@@ -2,8 +2,8 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov000_0215ccbc {
-    unsigned short unknown_0_0_:2;
-    unsigned short unknown_0_2_:4;
+    unsigned short poisonType_0_0_:2;
+    unsigned short inactiveCause_0_2_:4;
     unsigned short unknown_0_6_:10;
 };
 
@@ -33,8 +33,8 @@ extern "C" ARM void SetActionResult_ov000_0215ccbc(int battle, struct ActionResu
     result->maxHP_12_ = combatant->currentStats_->primaryStats.maxHP;
     result->maxMP_14_ = combatant->currentStats_->primaryStats.maxMP;
     result->statusFlags_18_ = *(int*)((char*)combatant->currentStats_->unk1 + 0);
-    result->inactiveCause_1d_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->unknown_0_2_;
-    result->poisonType_1e_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->unknown_0_0_;
+    result->inactiveCause_1d_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->inactiveCause_0_2_;
+    result->poisonType_1e_ = ((struct Struct_ov000_0215ccbc*)((char*)combatant->currentStats_->unk1 + 0xe))->poisonType_0_0_;
     result->unknown_0_ = flags;
     result->unknown_4_ = flags >> 32;
     result->isCriticalHit_1c_ = isCriticalHit;

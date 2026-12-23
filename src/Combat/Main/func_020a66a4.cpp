@@ -21,7 +21,7 @@ extern "C" void DrawAttachedEffects_02057ab8(void* effectManager, int objectInde
 
 struct Struct_020a66a4_2 {
     char unknown_0_[Enum_020a66a4_14076];
-    void* unknown_36fc_;
+    void* pTaskQueue_36fc_;
 };
 
 struct Struct_020a66a4_3 {
@@ -37,7 +37,7 @@ extern "C" ARM void func_020a66a4(struct Struct_020a66a4_2* arg0) {
     void* var3;
     void* var4;
     GameState* var5 = GameState::GetInstance();
-    var1 = arg0->unknown_36fc_;
+    var1 = arg0->pTaskQueue_36fc_;
     var0 = func_0200ffc0((struct Struct_0200ffc0*)var5);
     var2 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var1);
     GetQueueHead_02046b1c((struct Queue_02046b1c*)var1);

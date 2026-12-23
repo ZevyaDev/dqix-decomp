@@ -42,10 +42,10 @@ extern "C" void func_ov003_02170b74(void* arg0);
 
 struct Struct_ov003_0216d63c {
 	unsigned int unknown_0_;
-	unsigned short unknown_4_;
+	unsigned short state_4_;
 	unsigned short unknown_6_;
 	unsigned short unknown_8_;
-	unsigned short unknown_a_;
+	unsigned short entryMode_a_;
 	int unknown_c_;
 	int unknown_10_;
 	char unknown_14_[Enum_ov003_0216d63c_1040 - 0x14];
@@ -84,11 +84,11 @@ struct Struct_ov003_0216d63c {
 // USA: func_ov003_0216d63c
 extern "C" ARM void func_ov003_0216d63c(struct Struct_ov003_0216d63c* arg0) {
 	arg0->unknown_0_ = (DISPCNT & 0x1f00) >> 8;
-	arg0->unknown_4_ = 0;
+	arg0->state_4_ = 0;
 	arg0->unknown_6_ = 0;
 	arg0->unknown_8_ = 0;
 	arg0->unknown_13ec_ = 0;
-	arg0->unknown_a_ = 0;
+	arg0->entryMode_a_ = 0;
 	arg0->unknown_c_ = 0;
 	arg0->unknown_10_ = 0;
 	func_ov003_0215c650(arg0->unknown_14_);

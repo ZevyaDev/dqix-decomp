@@ -11,7 +11,7 @@ extern "C" void* func_ov000_02162d88(void* arg0, int arg1);
 struct Struct_ov024_021f45c8 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_0_ : 4;
-	unsigned char unknown_1_4_ : 2;
+	unsigned char enemyGroupCount_1_4_ : 2;
 	unsigned char unknown_1_6_ : 2;
 	char unknown_2_[2];
 	unsigned short unknown_4_;
@@ -21,7 +21,7 @@ struct Struct_ov024_021f45c8 {
 	char unknown_f_[0x18 - 0xf];
 };
 struct Struct_ov024_021f45c8_2 { int unknown_0_; };
-struct Struct_ov024_021f45c8_3 { unsigned char unknown_0_; unsigned char unknown_1_0_ : 4; unsigned char unknown_1_4_ : 2; unsigned char unknown_1_6_ : 2; };
+struct Struct_ov024_021f45c8_3 { unsigned char unknown_0_; unsigned char unknown_1_0_ : 4; unsigned char enemyGroupCount_1_4_ : 2; unsigned char unknown_1_6_ : 2; };
 struct Struct_ov024_021f45c8_4 {
 	char unknown_0_[4];
 	unsigned int unknown_4_0_ : 12;
@@ -52,17 +52,17 @@ extern "C" ARM int func_ov024_021f45c8(struct Struct_ov024_021f45c8_2* arg0, int
 		var2 = func_ov000_0215fb54(arg0->unknown_0_, arg2->unknown_4_0_, &var5);
 		for (var3 = 0; var3 < var2; var3++) {
 			if (!func_ov000_02162d88(var1, var5.unknown_0_[var3])) return 0;
-			if (((struct Struct_ov024_021f45c8_3*)var4)->unknown_1_4_ >= 3) {
+			if (((struct Struct_ov024_021f45c8_3*)var4)->enemyGroupCount_1_4_ >= 3) {
 				int var6 = 0;
 				int var7;
-				for (var7 = 0; var7 < var4->unknown_1_4_; var7++) {
+				for (var7 = 0; var7 < var4->enemyGroupCount_1_4_; var7++) {
 					if (var4[var7].unknown_4_ == var5.unknown_0_[var3]) {
 						var6 = 1;
 						break;
 					}
 				}
 				if (!var6) {
-					for (var7 = 0; var7 < var4->unknown_1_4_; var7++) {
+					for (var7 = 0; var7 < var4->enemyGroupCount_1_4_; var7++) {
 						if (var4[var7].unknown_e_4_ == 0) {
 							var6 = 1;
 							break;

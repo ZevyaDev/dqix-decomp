@@ -2,7 +2,7 @@
 
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-struct Struct_ov023_021e802c { char unknown_0_[0x5d8]; char* unknown_5d8_; char unknown_5dc_[0x5fc - 0x5dc]; char* unknown_5fc_; };
+struct Struct_ov023_021e802c { char unknown_0_[0x5d8]; char* pText_5d8_; char unknown_5dc_[0x5fc - 0x5dc]; char* unknown_5fc_; };
 
 #if defined(jpn)
 #include "std_library_functions.h"
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov023_021e8cc0(struct Struct_ov023_021e802c* arg0) {
     char* var0;
     char* var1 = arg0->unknown_5fc_;
     if (var1 == 0) return;
-    var0 = arg0->unknown_5d8_;
+    var0 = arg0->pText_5d8_;
     func_020420e8(var0, 8);
     var0 += strlen(var0);
     for (int var2 = 1; var2 <= 2; ++var2) {
@@ -34,6 +34,6 @@ extern "C" ARM void func_ov023_021e8cc0(struct Struct_ov023_021e802c* arg0) {
     memcpy(var0, var1, strlen(var1));
 #else
 	if (arg0->unknown_5fc_ == 0) return;
-	AppendText_02042058(arg0->unknown_5d8_, arg0->unknown_5fc_);
+	AppendText_02042058(arg0->pText_5d8_, arg0->unknown_5fc_);
 #endif
 }

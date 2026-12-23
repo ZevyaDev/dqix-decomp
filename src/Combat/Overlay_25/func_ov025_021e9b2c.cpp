@@ -21,7 +21,7 @@ struct Struct_ov025_021e9b2c {
 struct Struct_ov025_021e9778_3 {
     struct Struct_ov000_02169b04* unknown_0_;
     char unknown_4_[0x1c4 - 0x4];
-    unsigned int unknown_1c4_;
+    unsigned int flags_1c4_;
     char unknown_1c8_[0x53c - 0x1c8];
     unsigned char unknown_53c_;
     char unknown_53d_[0x5c8 - 0x53d];
@@ -62,8 +62,8 @@ extern "C" ARM void func_ov025_021e9b2c(Struct_ov025_021e9778_3* arg0) {
         func_ov025_021df9b0((char*)var0 + Enum_ov025_021e9b2c_23216);
         SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)var0);
     }
-    if (arg0->unknown_1c4_ & 0x10) {
-        arg0->unknown_1c4_ &= ~0x10;
+    if (arg0->flags_1c4_ & 0x10) {
+        arg0->flags_1c4_ &= ~0x10;
         if (!(data_ov025_021ef9a4 & 0x20)) {
             data_ov025_021ef9a4 |= 0x20;
             if (!((arg0->unknown_0_ != NULL && func_ov000_02169b04(arg0->unknown_0_, 0x69) != NULL) ||

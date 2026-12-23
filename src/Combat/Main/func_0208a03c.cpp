@@ -4,7 +4,7 @@
 
 struct Struct_0208a03c;
 struct Struct_0208a03c_3 {
-    struct Struct_0208a03c* unknown_0_;
+    struct Struct_0208a03c* pBattle_0_;
 };
 
 struct Struct_0208a03c_4 {
@@ -86,18 +86,18 @@ extern "C" ARM int func_0208a03c(Struct_0208a03c_3* arg0, unsigned char arg1, un
     struct Struct_0208a03c_6* var1 = GetEnemyByIndex_0200fea4(var0, arg2);
     char* var2 = (char*)GetActionTables_020797dc();
     struct Struct_0208a03c_4* var3 = var1->unknown_148_;
-    if (arg0->unknown_0_->unknown_8e49_ == 2 && arg0->unknown_0_->unknown_8e20_ == 0 && var1->unknown_148_->unknown_18_[arg1] == 0xe1) {
+    if (arg0->pBattle_0_->unknown_8e49_ == 2 && arg0->pBattle_0_->unknown_8e20_ == 0 && var1->unknown_148_->unknown_18_[arg1] == 0xe1) {
         return 0;
     }
     unsigned int var4 = var3->unknown_12_4_;
-    unsigned char* var5 = (unsigned char*)arg0->unknown_0_ + 0x81bf + (short)var1->unknown_17c_ * 0x18;
+    unsigned char* var5 = (unsigned char*)arg0->pBattle_0_ + 0x81bf + (short)var1->unknown_17c_ * 0x18;
     if (var4 & (1 << arg1)) {
         if (*var5 & (1 << arg1)) {
             return 0;
         }
     }
     char* var6 = GetZone3D_02012fe4();
-    if (IsInGrotto_020117f0(var0) && arg0->unknown_0_->unknown_8e18_->unknown_25_ != 0) {
+    if (IsInGrotto_020117f0(var0) && arg0->pBattle_0_->unknown_8e18_->unknown_25_ != 0) {
         char* var7 = (char*)((ActiveGrottoClass*)(var6 + Enum_0208a03c_9196))->GetDetailedData();
         short var8 = var1->unknown_2_;
         unsigned short var9 = ((DetailedTreasureMapData::LegacyBossMapData*)(var7 + 0x4c))->MaybeGetCurrentAlternateID();
@@ -109,7 +109,7 @@ extern "C" ARM int func_0208a03c(Struct_0208a03c_3* arg0, unsigned char arg1, un
     }
     struct Struct_0208a03c_7* var10 = FindActionData_02079e2c(var2, (short)var3->unknown_18_[arg1]);
     int var11 = 0;
-    int var12 = func_ov000_02159d94(arg0->unknown_0_, (short)arg2);
+    int var12 = func_ov000_02159d94(arg0->pBattle_0_, (short)arg2);
     int var13;
     unsigned int var14 = var10->unknown_10_;
     if (var14 & 1) {
@@ -185,7 +185,7 @@ extern "C" ARM int func_0208a03c(Struct_0208a03c_3* arg0, unsigned char arg1, un
     }
     int var23;
     func_ov024_021f66c0(&var23);
-    if (!func_ov024_021f66cc(&var23, arg0->unknown_0_, var3->unknown_18_[arg1], arg2, arg3, arg4)) {
+    if (!func_ov024_021f66cc(&var23, arg0->pBattle_0_, var3->unknown_18_[arg1], arg2, arg3, arg4)) {
         return 0;
     }
     if (var10->unknown_18_5_ != 0x22) {

@@ -4,7 +4,7 @@
 
 struct Struct_020c0cd0
 {
-    int unknown_0_;
+    int digestSize_0_;
     int unknown_4_;
     void* unknown_8_;
     void* unknown_c_;
@@ -31,7 +31,7 @@ extern "C" ARM void func_020c0cd0(void* arg0, const void* arg1, int arg2, const 
         arg5->unknown_14_(arg5->unknown_8_, arg3, arg4);
         arg5->unknown_18_(arg5->unknown_8_, var0);
         arg3 = var0;
-        arg4 = arg5->unknown_0_;
+        arg4 = arg5->digestSize_0_;
     }
     var3 = (const unsigned char*)arg3;
 
@@ -50,6 +50,6 @@ extern "C" ARM void func_020c0cd0(void* arg0, const void* arg1, int arg2, const 
         var2[var4] = 0x5c;
     arg5->unknown_10_(arg5->unknown_8_);
     arg5->unknown_14_(arg5->unknown_8_, var2, arg5->unknown_4_);
-    arg5->unknown_14_(arg5->unknown_8_, arg5->unknown_c_, arg5->unknown_0_);
+    arg5->unknown_14_(arg5->unknown_8_, arg5->unknown_c_, arg5->digestSize_0_);
     arg5->unknown_18_(arg5->unknown_8_, arg0);
 }

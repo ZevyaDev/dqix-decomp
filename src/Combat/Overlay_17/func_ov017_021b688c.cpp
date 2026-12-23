@@ -37,7 +37,7 @@ struct Struct_ov017_021b688c_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     char unknown_2_[6];
-    SafeAllocator unknown_8_;
+    SafeAllocator allocator_8_;
     unsigned char unknown_1c_;
     unsigned char unknown_1d_;
     unsigned char unknown_1e_;
@@ -87,9 +87,9 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
             arg0->unknown_1_ = 1;
             return;
         }
-        arg0->unknown_8_.CreateTypeA(var3, 0x1b800);
-        arg0->unknown_8_.Reset();
-        arg0->unknown_24_ = (Struct_ov017_021b688c*)arg0->unknown_8_.Allocate(sizeof(Struct_ov017_021b688c));
+        arg0->allocator_8_.CreateTypeA(var3, 0x1b800);
+        arg0->allocator_8_.Reset();
+        arg0->unknown_24_ = (Struct_ov017_021b688c*)arg0->allocator_8_.Allocate(sizeof(Struct_ov017_021b688c));
         if (!arg0->unknown_24_) {
             LoadFileTables_020a0c0c();
             arg0->unknown_1_ = 1;
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
         func_ov003_0215f9c0(arg0->unknown_24_, arg0->unknown_1c_);
         arg0->unknown_24_->entryMode_4a1_ = arg0->unknown_1f_;
         arg0->unknown_24_->selectedMemberId_480_ = arg0->unknown_20_;
-        func_ov003_0215f8cc(arg0->unknown_24_, &arg0->unknown_8_);
+        func_ov003_0215f8cc(arg0->unknown_24_, &arg0->allocator_8_);
         DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)var0));
         arg0->unknown_1d_++;
     } else if (arg0->unknown_1d_ == 1) {

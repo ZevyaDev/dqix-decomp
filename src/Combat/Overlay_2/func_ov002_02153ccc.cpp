@@ -34,7 +34,7 @@ struct Struct_ov002_02153ccc_2 {
 struct Struct_ov002_02153ccc_3 {
     unsigned char unknown_0_[8];
     unsigned int unknown_8_0_ : 14;
-    unsigned int unknown_9_6_ : 8;
+    unsigned int damageId_9_6_ : 8;
     unsigned int unknown_a_6_ : 10;
 };
 
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov002_02153ccc(void **arg0, Struct_ov002_02153ccc_2 *arg
         if (arg1->unknown_0_ == 0x21) {
             var8 = 999;
         } else {
-            void *var9 = FindActionDamageData_02079ee0(*arg0, arg2->unknown_9_6_);
+            void *var9 = FindActionDamageData_02079ee0(*arg0, arg2->damageId_9_6_);
             if (var9 == 0) continue;
             var8 = func_ov002_021538e4(arg0, arg2, var9, arg1->unknown_2_);
         }

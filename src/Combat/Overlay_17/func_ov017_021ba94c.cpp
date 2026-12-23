@@ -17,18 +17,18 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021ba94c {
 	char unknown_0_[0x8];
-	SafeAllocator unknown_8_;
-	void* unknown_1c_;
+	SafeAllocator allocator_8_;
+	void* pChurch_1c_;
 };
 
 // USA: func_ov017_021ba94c
 extern "C" ARM void func_ov017_021ba94c(struct Struct_ov017_021ba94c* arg0) {
-	if (arg0->unknown_1c_ != NULL) {
+	if (arg0->pChurch_1c_ != NULL) {
 		func_020a1e54(1);
-		arg0->unknown_1c_ = NULL;
+		arg0->pChurch_1c_ = NULL;
 	}
 
-	void* var0 = arg0->unknown_8_.GetSignedAllocator();
-	arg0->unknown_8_.Destroy();
+	void* var0 = arg0->allocator_8_.GetSignedAllocator();
+	arg0->allocator_8_.Destroy();
 	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
 }

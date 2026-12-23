@@ -16,7 +16,7 @@ struct Struct_ov017_0219814c {
     char unknown_0_[0x2c];
     unsigned char unknown_2c_;
     char unknown_2d_[0x70 - 0x2d];
-    struct Struct_ov017_0219814c* unknown_70_;
+    struct Struct_ov017_0219814c* pNext_70_;
 };
 
 struct Struct_ov017_0219814c_2 {
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov017_0219814c(void) {
         if (IsInsideZoneFeature_02094b9c(var6, &var4)) {
             break;
         }
-        var6 = var6->unknown_70_;
+        var6 = var6->pNext_70_;
     }
 
     var7 = func_02053ccc((unsigned char*)var3);

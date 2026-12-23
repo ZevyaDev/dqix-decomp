@@ -8,17 +8,17 @@ struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
 extern "C" void* FindMenuObject_ov004_0215e47c(void* menu, int id);
 
-struct Struct_ov004_021707e8_7 { char unknown_0_[0x1c]; void* unknown_1c_; };
+struct Struct_ov004_021707e8_7 { char unknown_0_[0x1c]; void* memberIndex_1c_; };
 extern Struct_ov004_021707e8_7 data_ov004_021707e8;
 
 // USA: func_ov004_02162b84
 extern "C" ARM int func_ov004_02162b84(void* arg0) {
 #if defined(jpn)
-    func_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
+    func_ov004_0215e5fc(arg0, data_ov004_021707e8.memberIndex_1c_);
     func_ov004_0215f0c0(arg0);
 #else
     func_ov004_0215f0c0(arg0);
-    func_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
+    func_ov004_0215e5fc(arg0, data_ov004_021707e8.memberIndex_1c_);
 #endif
 
     GameState* var0 = GameState::GetInstance();

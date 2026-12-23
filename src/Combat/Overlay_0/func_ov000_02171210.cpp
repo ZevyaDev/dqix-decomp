@@ -8,7 +8,7 @@ extern "C" int func_ov000_0217608c(void* arg0);
 
 struct Struct_ov000_02184288 {
     int unknown_0_;
-    int unknown_4_;
+    int listedEnemyCount_4_;
     void* unknown_8_;
 };
 extern struct Struct_ov000_02184288 data_ov000_02184288;
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov000_02171210(struct Struct_ov000_02171210* arg0, struc
             if (data_ov000_02184288.unknown_8_ != NULL && func_ov000_0217538c(data_ov000_02184288.unknown_8_) == 1) {
                 return 100;
             }
-        } else if (data_ov000_02184288.unknown_4_ == 1) {
+        } else if (data_ov000_02184288.listedEnemyCount_4_ == 1) {
             return 100;
         }
         arg1->unknown_434_ = 0;

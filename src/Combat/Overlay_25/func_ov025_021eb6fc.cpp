@@ -18,7 +18,7 @@ struct Struct_ov025_021eb6fc {
 
 struct Struct_ov025_021e9778_9 {
     char unknown_0_[0x1c4];
-    unsigned int unknown_1c4_;
+    unsigned int flags_1c4_;
 };
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -31,7 +31,7 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: func_ov025_021eb6fc
 extern "C" ARM void func_ov025_021eb6fc(Struct_ov025_021e9778_9* arg0, int arg1) {
-    if ((arg0->unknown_1c4_ & 8) && arg1 == 0) {
+    if ((arg0->flags_1c4_ & 8) && arg1 == 0) {
         return;
     }
     short* var0 = (short*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
@@ -58,5 +58,5 @@ extern "C" ARM void func_ov025_021eb6fc(Struct_ov025_021e9778_9* arg0, int arg1)
             }
         }
     }
-    arg0->unknown_1c4_ |= 8;
+    arg0->flags_1c4_ |= 8;
 }

@@ -28,7 +28,7 @@ extern "C" void func_ov003_02172518(struct Struct_ov003_021714f0* arg0, int arg1
 struct Struct_ov003_02171af0 {
     unsigned char unknown_0_;
     char unknown_1_[0x199 - 1];
-    unsigned char unknown_199_;
+    unsigned char protagonistObjectIndex_199_;
     char unknown_19a_[0x1b1 - 0x19a];
     unsigned char unknown_1b1_0_ : 6;
     unsigned char unknown_1b1_6_ : 1;
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov003_02171af0(struct Struct_ov003_02171af0* arg0) {
 
     signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1);
     SetLocalWirelessPlayerJoined_0202c1e8((struct LocalWireless_0202b2f0*)var1, var2);
-    SetLocalWirelessPlayerJoined_0202c1e8((struct LocalWireless_0202b2f0*)var1, arg0->unknown_199_);
+    SetLocalWirelessPlayerJoined_0202c1e8((struct LocalWireless_0202b2f0*)var1, arg0->protagonistObjectIndex_199_);
     UpdateLocalWirelessPlayerCount_0202c288(var1);
 
 #if defined(jpn)

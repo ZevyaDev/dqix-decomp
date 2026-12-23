@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_02064b24_2 {
-    unsigned short unknown_0_;
+    unsigned short actionType_0_;
     char unknown_2_[0x12];
-    struct Struct_02064b24_2* unknown_14_;
+    struct Struct_02064b24_2* pNext_14_;
 };
 
 struct Struct_02064b24 { char unknown_0_[0xc]; void* unknown_c_; };
@@ -17,8 +17,8 @@ extern "C" ARM int RunTriggerActionsOfType_02064b24(void* flagManager, int trigg
     if (var0 == NULL) return 0;
     *(int*)((char*)triggerResult + 0x30) = 0;
     struct Struct_02064b24_2* var1 = (struct Struct_02064b24_2*)var0->unknown_c_;
-    for (; var1 != NULL; var1 = var1->unknown_14_) {
-        if (var1 != NULL && var1->unknown_0_ == actionType) {
+    for (; var1 != NULL; var1 = var1->pNext_14_) {
+        if (var1 != NULL && var1->actionType_0_ == actionType) {
             if (RunTriggerAction_02061c04(flagManager, var1, triggerResult) == 0) return 0;
         }
     }

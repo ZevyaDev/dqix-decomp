@@ -26,10 +26,10 @@ struct Struct_0209b448_4 {
 };
 
 struct Struct_0209b448_5 {
-    unsigned short unknown_0_;
+    unsigned short groupId_0_;
     unsigned short unknown_2_;
-    struct Struct_0209b448_3 unknown_4_[6];
-    struct Struct_0209b448_4 unknown_34_[6];
+    struct Struct_0209b448_3 fieldMonsters_4_[6];
+    struct Struct_0209b448_4 extraMonsters_34_[6];
 };
 
 struct FieldEncounterGroup_02073ec4_3 {
@@ -56,8 +56,8 @@ struct Struct_0209b448 {
 };
 
 struct Struct_0209b448_2 {
-    short unknown_0_[3];
-    short unknown_6_[3];
+    short monsterIds_0_[3];
+    short monsterCounts_6_[3];
 };
 
 extern "C" struct Struct_0209b448_3* func_0209b944(struct Struct_0209b448_5* arg0, int arg1, int arg2, int* arg3);
@@ -97,8 +97,8 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
     var21 = func_0209b944(arg0, 0, arg1, &var14);
     if (var21 == NULL) {
         var13 = 1;
-        arg2->unknown_6_[0] = 1;
-        arg2->unknown_0_[0] = 0x10;
+        arg2->monsterCounts_6_[0] = 1;
+        arg2->monsterIds_0_[0] = 0x10;
     } else {
         var10 = var21->unknown_2_2_ + var21->unknown_2_5_ + var21->unknown_3_0_;
         var12 = rand() % var10 + 1;
@@ -111,52 +111,52 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
         }
         var20 = 0;
         for (var9 = 0; var9 < 6; var9++) {
-            var16 = &arg0[var14].unknown_34_[var9];
+            var16 = &arg0[var14].extraMonsters_34_[var9];
             var20 += var16->unknown_1_4_;
         }
         if (var20 == 0) {
             var13 = 1;
-            arg2->unknown_6_[0] = 1;
-            arg2->unknown_0_[0] = 0x10;
+            arg2->monsterCounts_6_[0] = 1;
+            arg2->monsterIds_0_[0] = 0x10;
         } else {
             var11 = rand() % var20 + 1;
             var5 = 0;
             for (var8 = 0; var8 < 6; var8++) {
-                var16 = &arg0[var14].unknown_34_[var8];
+                var16 = &arg0[var14].extraMonsters_34_[var8];
                 var5 += var16->unknown_1_4_;
                 if (var11 <= var5) {
                     break;
                 }
             }
-            arg2->unknown_0_[0] = var16->unknown_0_0_;
+            arg2->monsterIds_0_[0] = var16->unknown_0_0_;
             var17 = var16->unknown_2_2_ - var16->unknown_1_7_;
-            arg2->unknown_6_[0] = rand() % (var17 + 1) + var16->unknown_1_7_;
+            arg2->monsterCounts_6_[0] = rand() % (var17 + 1) + var16->unknown_1_7_;
             if (var13 != 1) {
                 var11 = rand() % var20 + 1;
                 var5 = 0;
                 for (var7 = 0; var7 < 6; var7++) {
-                    var16 = &arg0[var14].unknown_34_[var7];
+                    var16 = &arg0[var14].extraMonsters_34_[var7];
                     var5 += var16->unknown_1_4_;
                     if (var11 <= var5) {
                         break;
                     }
                 }
-                arg2->unknown_0_[1] = var16->unknown_0_0_;
+                arg2->monsterIds_0_[1] = var16->unknown_0_0_;
                 var18 = var16->unknown_2_2_ - var16->unknown_1_7_;
-                arg2->unknown_6_[1] = rand() % (var18 + 1) + var16->unknown_1_7_;
+                arg2->monsterCounts_6_[1] = rand() % (var18 + 1) + var16->unknown_1_7_;
                 if (var13 != 2) {
                     var11 = rand() % var20 + 1;
                     var5 = 0;
                     for (var6 = 0; var6 < 6; var6++) {
-                        var16 = &arg0[var14].unknown_34_[var6];
+                        var16 = &arg0[var14].extraMonsters_34_[var6];
                         var5 += var16->unknown_1_4_;
                         if (var11 <= var5) {
                             break;
                         }
                     }
-                    arg2->unknown_0_[2] = var16->unknown_0_0_;
+                    arg2->monsterIds_0_[2] = var16->unknown_0_0_;
                     var19 = var16->unknown_2_2_ - var16->unknown_1_7_;
-                    arg2->unknown_6_[2] = rand() % (var19 + 1) + var16->unknown_1_7_;
+                    arg2->monsterCounts_6_[2] = rand() % (var19 + 1) + var16->unknown_1_7_;
                 }
             }
         }
@@ -168,7 +168,7 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
     } else {
         var4 = 5;
     }
-    var3 = arg2->unknown_6_[0] + arg2->unknown_6_[1] + arg2->unknown_6_[2] - var4;
+    var3 = arg2->monsterCounts_6_[0] + arg2->monsterCounts_6_[1] + arg2->monsterCounts_6_[2] - var4;
     if (var3 > 0) {
         var2 = var3 / 3;
         if (var2 == 0) {
@@ -176,15 +176,15 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
         }
         var0 = 0;
         while (var3 > 0) {
-            var1 = arg2->unknown_6_[var0];
-            arg2->unknown_6_[var0] -= var2;
-            if (arg2->unknown_6_[var0] < 0) {
-                arg2->unknown_6_[var0] = 0;
+            var1 = arg2->monsterCounts_6_[var0];
+            arg2->monsterCounts_6_[var0] -= var2;
+            if (arg2->monsterCounts_6_[var0] < 0) {
+                arg2->monsterCounts_6_[var0] = 0;
             }
-            if (var0 == 0 && arg2->unknown_6_[var0] == 0) {
-                arg2->unknown_6_[var0] = 1;
+            if (var0 == 0 && arg2->monsterCounts_6_[var0] == 0) {
+                arg2->monsterCounts_6_[var0] = 1;
             }
-            var3 -= var1 - arg2->unknown_6_[var0];
+            var3 -= var1 - arg2->monsterCounts_6_[var0];
             var0++;
             if (var0 >= 3) {
                 var0 = 0;
@@ -194,22 +194,22 @@ extern "C" ARM void func_0209b448(struct Struct_0209b448_5* arg0, int arg1, stru
 
     if (var13 == 2) {
         if (NextRandomMax(var22, 2) != 0) {
-            short var23 = arg2->unknown_0_[0];
-            short var24 = arg2->unknown_6_[0];
-            arg2->unknown_0_[0] = arg2->unknown_0_[1];
-            arg2->unknown_6_[0] = arg2->unknown_6_[1];
-            arg2->unknown_0_[1] = var23;
-            arg2->unknown_6_[1] = var24;
+            short var23 = arg2->monsterIds_0_[0];
+            short var24 = arg2->monsterCounts_6_[0];
+            arg2->monsterIds_0_[0] = arg2->monsterIds_0_[1];
+            arg2->monsterCounts_6_[0] = arg2->monsterCounts_6_[1];
+            arg2->monsterIds_0_[1] = var23;
+            arg2->monsterCounts_6_[1] = var24;
         }
     } else if (var13 == 3) {
         struct Struct_0209b448_2 var25;
         int var26 = NextRandomMax(var22, 6);
         var25 = *arg2;
-        arg2->unknown_0_[data_020e8e74[var26][0]] = var25.unknown_0_[0];
-        arg2->unknown_6_[data_020e8e74[var26][0]] = var25.unknown_6_[0];
-        arg2->unknown_0_[data_020e8e74[var26][1]] = var25.unknown_0_[1];
-        arg2->unknown_6_[data_020e8e74[var26][1]] = var25.unknown_6_[1];
-        arg2->unknown_0_[data_020e8e74[var26][2]] = var25.unknown_0_[2];
-        arg2->unknown_6_[data_020e8e74[var26][2]] = var25.unknown_6_[2];
+        arg2->monsterIds_0_[data_020e8e74[var26][0]] = var25.monsterIds_0_[0];
+        arg2->monsterCounts_6_[data_020e8e74[var26][0]] = var25.monsterCounts_6_[0];
+        arg2->monsterIds_0_[data_020e8e74[var26][1]] = var25.monsterIds_0_[1];
+        arg2->monsterCounts_6_[data_020e8e74[var26][1]] = var25.monsterCounts_6_[1];
+        arg2->monsterIds_0_[data_020e8e74[var26][2]] = var25.monsterIds_0_[2];
+        arg2->monsterCounts_6_[data_020e8e74[var26][2]] = var25.monsterCounts_6_[2];
     }
 }
