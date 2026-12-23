@@ -1000,7 +1000,7 @@ data_ov000_02183b0c kind:data(any) addr:0x02183b0c
 gCharacterAnimationArchivePath_ov000_02183b20 kind:data(any) addr:0x02183b20
 gCompanionModelPathFormat_ov000_02183b3b kind:data(any) addr:0x02183b3b
 gCharacterAnimationFileNameFormat_ov000_02183b55 kind:data(any) addr:0x02183b55
-data_ov000_02183b5c kind:data(any) addr:0x02183b5c
+gBACTScriptOpcodes_ov000_02183b5c kind:data(any) addr:0x02183b5c
 gPacExtension_ov000_02183fbc kind:data(any) addr:0x02183fbc
 gCHRExtension_ov000_02183fc1 kind:data(any) addr:0x02183fc1
 data_ov000_02183fc8 kind:data(any) addr:0x02183fc8

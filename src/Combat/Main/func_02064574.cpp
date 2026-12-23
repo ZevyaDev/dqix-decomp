@@ -25,7 +25,7 @@ struct Struct_0201f040_3;
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 
-extern int data_020f05bc;
+extern int gTriggerScriptOpcodes_020f05bc;
 
 struct Struct_02108844 {
     char unknown_0_[0x480];
@@ -50,7 +50,7 @@ extern "C" ARM void func_02064574(struct Struct_02108844* arg0, int arg1, struct
         arg0->unknown_48c_ = arg6;
         struct Struct_0201f040 var0;
         ((Script*)&var0)->Initialize();
-        ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f05bc);
+        ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gTriggerScriptOpcodes_020f05bc);
         ((Script*)((struct Struct_0201f040_2*)&var0))->Load(arg2, arg3);
         ((Script*)((struct Struct_0201f040_3*)&var0))->Execute();
         struct Struct_02064574 var1;

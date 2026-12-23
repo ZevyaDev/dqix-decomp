@@ -50,7 +50,7 @@ extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 #if !defined(jpn)
 extern "C" void func_ov012_021842a0(Struct_ov012_0218a844_2* arg0, int arg1, int arg2, int arg3);
 
-extern "C" const char data_ov012_0218b310[];
+extern "C" const char gSpaceText_ov012_0218b310[];
 #endif
 
 #if defined(jpn)
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov012_0218a844(Struct_ov012_0218a844_2* arg0, char* arg
 #else
         func_ov012_021842a0(arg0, 12, var4, var5);
         AppendPositionTag_02041a90(arg1, 0x56, 0x94);
-        AppendText_02042058(arg1, data_ov012_0218b310);
+        AppendText_02042058(arg1, gSpaceText_ov012_0218b310);
 #endif
     }
 }

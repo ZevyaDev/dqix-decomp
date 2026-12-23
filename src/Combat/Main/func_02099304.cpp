@@ -36,7 +36,7 @@ struct Struct_021098e8_2 {
 };
 
 extern Struct_021098e8_2 data_021098e8;
-extern Script::OpcodeLookupEntry data_020f1504[];
+extern Script::OpcodeLookupEntry gGreetingMessageScriptOpcodes_020f1504[];
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -117,7 +117,7 @@ extern "C" ARM int func_02099304(Struct_02099304* arg0, char* arg1, const void* 
     SetMessageString_02046574((Struct_02046574_2*)var3, 2, arg8);
 
     var2.Initialize();
-    var2.SetOpcodeLookup(data_020f1504);
+    var2.SetOpcodeLookup(gGreetingMessageScriptOpcodes_020f1504);
     var2.Load(arg2, arg3);
     var2.Execute();
     return 1;

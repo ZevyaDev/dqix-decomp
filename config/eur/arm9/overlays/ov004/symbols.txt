@@ -601,7 +601,7 @@ gTreasureMapNounTablePath_ov004_0217055c kind:data(any) addr:0x0217055c
 gTreasureMapNounTableFileName_ov004_02170572 kind:data(any) addr:0x02170572
 data_ov004_02170584 kind:data(any) addr:0x02170584
 data_ov004_02170598 kind:data(any) addr:0x02170598
-data_ov004_0217059c kind:data(any) addr:0x0217059c
+gQuestListHeapSize_ov004_0217059c kind:data(any) addr:0x0217059c
 gQuestNumberFormat_ov004_021705a0 kind:data(any) addr:0x021705a0
 gQuestMessagePath_ov004_021705a5 kind:data(any) addr:0x021705a5
 gQuestMessageFileName_ov004_021705c0 kind:data(any) addr:0x021705c0

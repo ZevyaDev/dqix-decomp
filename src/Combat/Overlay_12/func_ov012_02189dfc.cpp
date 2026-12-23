@@ -124,7 +124,7 @@ extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const cha
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void func_ov012_021842a0(Struct_ov012_02189dfc_2* arg0, int arg1, int arg2, int arg3);
 
-extern "C" const char data_ov012_0218b310[];
+extern "C" const char gSpaceText_ov012_0218b310[];
 
 // USA: func_ov012_02189dfc
 extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg1, int arg2)
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg
     {
         func_ov012_021842a0(arg0, 5, var12, var13);
         AppendPositionTag_02041a90(arg1, 0x2a, 0x94);
-        AppendText_02042058(arg1, data_ov012_0218b310);
+        AppendText_02042058(arg1, gSpaceText_ov012_0218b310);
     }
 }
 

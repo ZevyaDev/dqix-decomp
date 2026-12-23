@@ -595,7 +595,7 @@ data_ov004_02170e33 kind:data(any) addr:0x02170e33
 data_ov004_02170e3a kind:data(any) addr:0x02170e3a
 data_ov004_02170598 kind:data(any) addr:0x02170e41
 data_ov004_02170e42 kind:data(any) addr:0x02170e42
-data_ov004_0217059c kind:data(any) addr:0x02170e50
+gQuestListHeapSize_ov004_0217059c kind:data(any) addr:0x02170e50
 gQuestNumberFormat_ov004_jpn_02170e54 kind:data(any) addr:0x02170e54
 data_ov004_02170e59 kind:data(any) addr:0x02170e59
 gQuestMessagePath_ov004_jpn_02170e60 kind:data(any) addr:0x02170e60

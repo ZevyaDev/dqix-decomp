@@ -8,7 +8,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov015_02192600 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; };
 struct Struct_ov015_02193e48 { struct Struct_ov015_02192600 unknown_0_[10]; };
-extern struct Struct_ov015_02193e48 data_ov015_02193e48;
+extern struct Struct_ov015_02193e48 gTextureArenaSizes_ov015_02193e48;
 
 struct Struct_ov015_02192600_2 { void* unknown_0_; int unknown_4_; };
 
@@ -21,7 +21,7 @@ struct Struct_ov015_02192600_3 {
 
 // USA: func_ov015_02192600
 extern "C" ARM void func_ov015_02192600(struct Struct_ov015_02192600_3* arg0) {
-    struct Struct_ov015_02193e48 var0 = data_ov015_02193e48;
+    struct Struct_ov015_02193e48 var0 = gTextureArenaSizes_ov015_02193e48;
     int var1;
     for (var1 = 0; var1 < 4; var1++) {
         arg0->unknown_c4_[var1].unknown_0_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x460);

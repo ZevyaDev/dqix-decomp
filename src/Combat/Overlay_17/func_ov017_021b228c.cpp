@@ -8,7 +8,7 @@ struct Struct_ov017_021b228c;
 typedef int (Struct_ov017_021b228c::*Type_02000c9c_3)();
 
 extern const Type_02000c9c_3 gNullMemberFunctionPointer_020e6d5c;
-extern Type_02000c9c_3 data_ov017_021d79e0[];
+extern Type_02000c9c_3 gMenuTaskStateMethods_ov017_021d79e0[];
 
 extern int data_ov017_021d83f0;
 
@@ -19,10 +19,10 @@ extern "C" ARM void UpdateMenuTask_ov017_021b228c(unsigned char* menuTask) {
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
     }
     if (!(data_ov017_021d83f0 & 1)) {
-        data_ov017_021d79e0[8] = gNullMemberFunctionPointer_020e6d5c;
+        gMenuTaskStateMethods_ov017_021d79e0[8] = gNullMemberFunctionPointer_020e6d5c;
         data_ov017_021d83f0 |= 1;
     }
     int state = *(int*)(menuTask + 8);
-    if (data_ov017_021d79e0[state] == 0) return;
-    *(int*)(menuTask + 8) = (((Struct_ov017_021b228c*)menuTask)->*data_ov017_021d79e0[state])();
+    if (gMenuTaskStateMethods_ov017_021d79e0[state] == 0) return;
+    *(int*)(menuTask + 8) = (((Struct_ov017_021b228c*)menuTask)->*gMenuTaskStateMethods_ov017_021d79e0[state])();
 }

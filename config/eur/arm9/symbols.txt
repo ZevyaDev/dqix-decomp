@@ -6480,7 +6480,7 @@ data_020e8d0c kind:data(any) addr:0x020e8d1c
 data_020e8d3c kind:data(any) addr:0x020e8d4c
 data_020e8d48 kind:data(any) addr:0x020e8d58
 gGrottoEntranceModelPath_020e8d54 kind:data(any) addr:0x020e8d64
-data_020e8d84 kind:data(any) addr:0x020e8d94
+gCallToArmsStateMethods_020e8d84 kind:data(any) addr:0x020e8d94
 data_020e8dac kind:data(any) addr:0x020e8dbc
 gPageTag_020e8dae kind:data(any) addr:0x020e8dbe
 data_020e8db8 kind:data(any) addr:0x020e8dc8
@@ -6502,9 +6502,9 @@ ptrListIndexLookup$1581 kind:data(byte[0x3]) addr:0x020e9087 local
 data_020e907c kind:data(any) addr:0x020e908c
 data_020e909c kind:data(any) addr:0x020e90ac
 gDPadHeadingTable_020e90a8 kind:data(any) addr:0x020e90b8
-data_020e90d4 kind:data(any) addr:0x020e90e4
+gStoryBossMonsterIds_020e90d4 kind:data(any) addr:0x020e90e4
 data_020e9100 kind:data(any) addr:0x020e9110
-data_020e910c kind:data(any) addr:0x020e911c
+gStarflightExpressScale_020e910c kind:data(any) addr:0x020e911c
 gDPadHeadingTable_020e9118 kind:data(any) addr:0x020e9128
 data_020e9138 kind:data(any) addr:0x020e9148
 data_020e9148 kind:data(any) addr:0x020e9158
@@ -6991,7 +6991,7 @@ data_020f0150 kind:data(any) addr:0x020f0150
 data_020f0153 kind:data(any) addr:0x020f0153
 data_020f0156 kind:data(any) addr:0x020f0156
 data_020f0159 kind:data(any) addr:0x020f0159
-data_020f015c kind:data(any) addr:0x020f015c
+gEnemyNameSuffixes_020f015c kind:data(any) addr:0x020f015c
 gSidestepAnimationName_020f01a4 kind:data(any) addr:0x020f01a4
 loadProcLookupPalette$797 kind:data(any) addr:0x020f01b0 local
 setOffsetLookup$838 kind:data(any) addr:0x020f01b8 local
@@ -7068,7 +7068,7 @@ data_020f051c kind:data(any) addr:0x020f051c
 data_020f057c kind:data(any) addr:0x020f057c
 data_020f0594 kind:data(any) addr:0x020f0594
 data_020f05ac kind:data(any) addr:0x020f05ac
-data_020f05bc kind:data(any) addr:0x020f05bc
+gTriggerScriptOpcodes_020f05bc kind:data(any) addr:0x020f05bc
 gZoneTriggerPathFormat_020f05dc kind:data(any) addr:0x020f05dc
 data_020f05f8 kind:data(any) addr:0x020f05f8
 data_020f0618 kind:data(any) addr:0x020f0618
@@ -7344,7 +7344,7 @@ gQuestIdTablePath_020f14b0 kind:data(any) addr:0x020f14b0
 gArrowSpriteFileNameFormat_020f14d0 kind:data(any) addr:0x020f14d0
 data_020f14dc kind:data(any) addr:0x020f14dc
 gVRAMBankScriptPath_020f14ec kind:data(any) addr:0x020f14ec
-data_020f1504 kind:data(any) addr:0x020f1504
+gGreetingMessageScriptOpcodes_020f1504 kind:data(any) addr:0x020f1504
 data_020f1524 kind:data(any) addr:0x020f1524
 gMapListPath_020f155c kind:data(any) addr:0x020f155c
 data_020f1574 kind:data(any) addr:0x020f1574

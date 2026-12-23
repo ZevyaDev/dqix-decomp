@@ -45,7 +45,7 @@ struct Struct_ov024_021fe930 {
 	short unknown_0_[32];
 };
 
-extern struct Struct_ov024_021fe930 data_ov024_021fe930;
+extern struct Struct_ov024_021fe930 gInitialHitTargetIndices_ov024_021fe930;
 
 static inline int inline_ov000_02169850(int arg0) {
 	return arg0 >= 0 && arg0 <= 3;
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov024_021e8dc0(struct Struct_ov024_021e8dc0* arg0, int a
 			}
 		}
 	}
-	struct Struct_ov024_021fe930 var4 = data_ov024_021fe930;
+	struct Struct_ov024_021fe930 var4 = gInitialHitTargetIndices_ov024_021fe930;
 	short var5 = 0;
 	for (int var6 = 0; var6 < var1; var6++) {
 		for (int var7 = 0; var7 < arg4; var7++) {

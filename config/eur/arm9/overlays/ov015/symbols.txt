@@ -117,7 +117,7 @@ data_ov015_02193d80 kind:data(any) addr:0x02193d80
 data_ov015_02193d9c kind:data(any) addr:0x02193d9c
 data_ov015_02193dc0 kind:data(any) addr:0x02193dc0
 gViewerAllocatorSizeTable_ov015_02193df0 kind:data(any) addr:0x02193df0
-data_ov015_02193e48 kind:data(any) addr:0x02193e48
+gTextureArenaSizes_ov015_02193e48 kind:data(any) addr:0x02193e48
 data_ov015_02193ee8 kind:data(any) addr:0x02193ee8
 data_ov015_02193fa0 kind:data(any) addr:0x02193fa0
 gCharacterViewerMenuPath_ov015_02193fc8 kind:data(any) addr:0x02193fc8

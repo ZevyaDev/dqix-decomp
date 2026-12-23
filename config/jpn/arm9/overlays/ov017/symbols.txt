@@ -1453,7 +1453,7 @@ data_ov017_021d80dc kind:data(any) addr:0x021d80dc
 data_ov017_021d79c0 kind:data(any) addr:0x021d80f4
 data_ov017_021d8104 kind:data(any) addr:0x021d8104
 data_ov017_021d79d0 kind:data(any) addr:0x021d8120
-data_ov017_021d79e0 kind:data(any) addr:0x021d8130
+gMenuTaskStateMethods_ov017_021d79e0 kind:data(any) addr:0x021d8130
 gMenuPathFormat_ov017_021d7a28 kind:data(any) addr:0x021d8178
 data_ov017_021d8188 kind:data(any) addr:0x021d8188
 data_ov017_021d8190 kind:data(any) addr:0x021d8190

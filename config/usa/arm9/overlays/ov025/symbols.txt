@@ -309,8 +309,8 @@ data_ov025_021eef04 kind:data(any) addr:0x021eef04
 data_ov025_021eef18 kind:data(any) addr:0x021eef18
 data_ov025_021eef24 kind:data(any) addr:0x021eef24
 data_ov025_021eef30 kind:data(any) addr:0x021eef30
-data_ov025_021eef40 kind:data(any) addr:0x021eef40
-data_ov025_021eef58 kind:data(any) addr:0x021eef58
+gCheckedActionResultFlags_ov025_021eef40 kind:data(any) addr:0x021eef40
+gWaitSkipAnimationNames_ov025_021eef58 kind:data(any) addr:0x021eef58
 gDataPathPrefix_ov025_021eef78 kind:data(any) addr:0x021eef78
 gDataPathPrefix_ov025_021eefa0 kind:data(any) addr:0x021eefa0
 data_ov025_021eeff0 kind:data(any) addr:0x021eeff0
@@ -398,7 +398,7 @@ gEffectCHRPathFormat_ov025_021ef8e9 kind:data(any) addr:0x021ef8e9
 gCompanionMagicAnimationPath_ov025_021ef8fc kind:data(any) addr:0x021ef8fc
 gCharacterMagicAnimationFileNameFormat_ov025_021ef916 kind:data(any) addr:0x021ef916
 gCharacterAnimationArchivePath_ov025_021ef91f kind:data(any) addr:0x021ef91f
-data_ov025_021ef93c kind:data(any) addr:0x021ef93c
+gCombatantMotionHandlers_ov025_021ef93c kind:data(any) addr:0x021ef93c
 data_ov025_021ef960 kind:bss addr:0x021ef960
 _ZZ21inline_ov025_021dcf14vE1s kind:bss addr:0x021ef974
 data_ov025_021ef988 kind:bss addr:0x021ef988

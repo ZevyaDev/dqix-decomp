@@ -8,7 +8,7 @@ extern "C" int OpenMovieDecoder_ov016_0218e528(int decoder, int reader, int pict
 extern "C" void DestroyMovieDecoder_ov016_0218e7ec(void* decoder);
 extern "C" void func_ov016_0218e7b0(void* arg0);
 
-extern int data_ov016_0219d07c;
+extern int gMovieReaderBaseVtable_ov016_0219d07c;
 extern int gMovieFileReaderVtable_ov016_0219d0a0;
 
 struct Struct_ov016_0218e558 {
@@ -22,7 +22,7 @@ struct Struct_ov016_0218e558 {
 extern "C" ARM int CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount) {
     Struct_ov016_0218e558* reader = (Struct_ov016_0218e558*)func_ov016_0218f4f0(0x14);
     if (reader != 0) {
-        *(void**)reader = &data_ov016_0219d07c;
+        *(void**)reader = &gMovieReaderBaseVtable_ov016_0219d07c;
         reader->fileSize_4_ = 0;
         reader->position_8_ = 0;
         *(void**)reader = &gMovieFileReaderVtable_ov016_0219d0a0;
