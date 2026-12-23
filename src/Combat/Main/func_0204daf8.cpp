@@ -56,7 +56,7 @@ extern char gHorizontalSegmentTag_jpn_020f0290[];
 extern char gVerticalSegmentTag_jpn_020f0297[];
 extern char gWhiteTextColorTag_jpn_020f029e[];
 extern char gYellowTextColorTag_jpn_020f02a4[];
-extern char gPinkTextColorTag_jpn_020f02ab[];
+extern char gOrangeTextColorTag_jpn_020f02ab[];
 extern char gRedTextColorTag_jpn_020f02b0[];
 extern char gTextColorTag_jpn_020f02b4[];
 extern char gFillRectangleTag_jpn_020f02ba[];
@@ -268,7 +268,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
             } else if (ParseTextTag_0204fc40(arg0, &var1, gYellowTextColorTag_jpn_020f02a4, var2, 0)) {
                 var53 = 0xd0;
                 var54 = 0xd;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, gPinkTextColorTag_jpn_020f02ab, var2, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gOrangeTextColorTag_jpn_020f02ab, var2, 0)) {
                 var53 = 0xb0;
                 var54 = 0xb;
             } else if (ParseTextTag_0204fc40(arg0, &var1, gRedTextColorTag_jpn_020f02b0, var2, 0)) {

@@ -6882,7 +6882,7 @@ gHorizontalSegmentTag_jpn_020f0290 kind:data(any) addr:0x020f0290
 gVerticalSegmentTag_jpn_020f0297 kind:data(any) addr:0x020f0297
 gWhiteTextColorTag_jpn_020f029e kind:data(any) addr:0x020f029e
 gYellowTextColorTag_jpn_020f02a4 kind:data(any) addr:0x020f02a4
-gPinkTextColorTag_jpn_020f02ab kind:data(any) addr:0x020f02ab
+gOrangeTextColorTag_jpn_020f02ab kind:data(any) addr:0x020f02ab
 gRedTextColorTag_jpn_020f02b0 kind:data(any) addr:0x020f02b0
 gTextColorTag_jpn_020f02b4 kind:data(any) addr:0x020f02b4
 gFillRectangleTag_jpn_020f02ba kind:data(any) addr:0x020f02ba
