@@ -15,7 +15,7 @@ struct ActionTarget_ov000_021600f8 {
     short unknown_c_;
     short unknown_e_[3];
     unsigned char unknown_14_[3];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
     unsigned char unknown_18_[3];
     unsigned char unknown_1b_[5];
     ActionTarget_ov000_021600f8* pNext_20_;
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
             ActionTarget_ov000_021600f8* var12 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var3, var11);
             if (var12 == 0) continue;
             unsigned char* var13;
-            for (int var14 = 1; var14 < var12->unknown_17_; var14++) {
+            for (int var14 = 1; var14 < var12->indexCount_17_; var14++) {
                 var13 = inline_ov025_021e9fc4(var12);
                 int var15 = var13[var14];
                 if (var15 == 3) func_ov000_0216fdf8((Struct_ov000_0216fdf8*)(arg0 + 0x798), 0x1b8);

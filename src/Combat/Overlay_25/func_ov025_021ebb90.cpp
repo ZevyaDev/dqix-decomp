@@ -61,7 +61,7 @@ struct ActionTarget_ov000_021600f8 {
     char unknown_0_[0xe];
     short unknown_e_[3];
     unsigned char unknown_14_[3];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
     unsigned char unknown_18_[3];
 };
 struct BattleAction_ov000_0215440c_2;
@@ -122,7 +122,7 @@ extern "C" struct Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTab
 extern "C" void func_ov000_0216346c(char* arg0, int arg1);
 extern "C" void func_ov000_021634c8(char* arg0, int arg1);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
-extern "C" int func_ov025_021d8c30(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" int DisplayActionResult_ov025_021d8c30(void* battleScene, void* action, int entryKind, int listOrder, int entryIndex, int resultIndex, int isReplay);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 if (var28 != 0) {
                     unsigned char var29 = 0;
                     unsigned char var30 = 0;
-                    for (int var31 = 0; var31 < var28->unknown_17_; var31++) {
+                    for (int var31 = 0; var31 < var28->indexCount_17_; var31++) {
                         var10 = var28->unknown_14_;
                         if (var10[var31] == 7 || var10[var31] == 8 || var10[var31] == 6) {
                             if (var26 != 0 && (var26->unknown_14_ >> 28 == 3 || var26->unknown_14_ >> 28 == 4)) {
@@ -274,7 +274,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                     }
                 }
                 if (var19 != 0 && var33 == 0) {
-                    for (int var35 = 1; var35 < var19->unknown_17_; var35++) {
+                    for (int var35 = 1; var35 < var19->indexCount_17_; var35++) {
                         unsigned char* var36 = var19->unknown_14_;
                         if ((var36[var35] == 7 || var36[var35] == 8 || var36[var35] == 6) && func_ov025_021dcc64(var12) == 0) {
                             func_ov025_021dcc58(var12, 1);
@@ -520,7 +520,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 unsigned int var70 = arg0->unknown_0_[var17].unknown_14_ + var69 * arg0->unknown_0_[var17].unknown_18_;
                 if (!(var60 <= var70 && var70 < var61)) continue;
                 if (func_ov025_021ee438(arg0->unknown_30c_, arg0->unknown_308_) != 0 || var68 == 0) {
-                    arg0->unknown_308_ = func_ov025_021d8c30(var12, (void*)arg0->unknown_0_[var17].unknown_0_, arg0->unknown_0_[var17].unknown_4_6_,
+                    arg0->unknown_308_ = DisplayActionResult_ov025_021d8c30(var12, (void*)arg0->unknown_0_[var17].unknown_0_, arg0->unknown_0_[var17].unknown_4_6_,
                                                     var9[var69].unknown_1_, arg0->unknown_0_[var17].unknown_4_0_, var9[var69].unknown_0_, 0);
                     arg0->unknown_0_[var17].unknown_3a_++;
                     if (arg0->unknown_0_[var17].unknown_6_ & 0x20) {

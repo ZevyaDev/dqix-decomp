@@ -3,7 +3,7 @@
 struct ActionTarget_ov000_021600f8 {
     char unknown_0_[0x14];
     unsigned char unknown_14_[3];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
 };
 struct BattleAction_ov000_0215440c {
     char unknown_0_[6];
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov025_021ea958(Struct_ov025_021ea604_3* arg0, int arg1,
     for (int var1 = 0; var1 < var0->targetCount_9_; var1++) {
         ActionTarget_ov000_021600f8* var2 = GetActionTarget_ov000_021600f8(var0, var1);
         if (var2) {
-            for (int var3 = 1; var3 < var2->unknown_17_; var3++) {
+            for (int var3 = 1; var3 < var2->indexCount_17_; var3++) {
                 if (var2->unknown_14_[var3] == 1 || var2->unknown_14_[var3] == 2) return;
             }
         }
