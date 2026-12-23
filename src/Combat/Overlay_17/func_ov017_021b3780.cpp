@@ -28,7 +28,7 @@ extern "C" void* func_0209a004(void* arg0, int arg1);
 
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 
-extern unsigned char data_ov017_021d6b20;
+extern unsigned char gBattleParamPartSlots_ov017_021d6b20;
 
 struct Struct_ov017_021b3780 {
     unsigned int unknown_0_[10];
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov017_021b3780(struct Struct_ov017_021b3780_2* arg0) {
     func_0209a088(&var7, (struct Struct_0209a088_2*)var5);
 
     struct Struct_ov017_021b3780* var9 = (struct Struct_ov017_021b3780*)(*(char**)((char*)var2 + Enum_ov017_021b3780_336) + 0x2f4);
-    unsigned char* var10 = &data_ov017_021d6b20;
+    unsigned char* var10 = &gBattleParamPartSlots_ov017_021d6b20;
     int var11;
     for (var11 = 0; var11 < 8; var11++, var10++, var9++) {
         var9->unknown_0_[0] = 0;

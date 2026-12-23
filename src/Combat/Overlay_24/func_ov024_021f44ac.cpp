@@ -11,13 +11,13 @@ extern "C" int IsPoisoned_020885b4(struct Struct_020885b4* stats);
 
 struct Struct_ov024_021f44ac { char unknown_0_[0x4d]; unsigned char unknown_4d_; };
 
-extern unsigned short data_ov024_021fea94;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fea94;
 
 // USA: func_ov024_021f44ac
 extern "C" ARM int func_ov024_021f44ac(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[4];
 	short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021fea94;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021fea94;
 	int var3 = 4;
 	do {
 		short* var4 = var1++;

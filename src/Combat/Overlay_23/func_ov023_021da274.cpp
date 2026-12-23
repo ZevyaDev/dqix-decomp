@@ -105,7 +105,7 @@ struct Struct_0204b9b8;
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8*);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 
-extern const unsigned char data_ov023_021fd530[];
+extern const unsigned char gKeyboardSpriteIndices_ov023_021fd530[];
 extern unsigned char data_ov023_021fd532[];
 
 struct Struct_ov023_021da274 {
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov023_021da274(Struct_ov023_021da274_3* arg0) {
                     unsigned char var33 = data_ov023_021fd532[var30 * 3];
                     if (var33 == 0) break;
                     if (var31 & var33) {
-                        ((BGLayer*)(WIN(arg0->unknown_198_)))->BlitSpriteByIndex((&data_ov023_021fd530[var30 * 3])[var32], 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+                        ((BGLayer*)(WIN(arg0->unknown_198_)))->BlitSpriteByIndex((&gKeyboardSpriteIndices_ov023_021fd530[var30 * 3])[var32], 0, 0, 0, 0, 0x20, 0x18, 0xffff);
                         break;
                     }
                     var30++;

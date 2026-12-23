@@ -11,7 +11,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern char data_ov023_021ff078;
+extern char gNumberLabelMenuObjectVtable_ov023_021ff078;
 
 struct Struct_ov004_0216b06c { void* pVtable_0_; char unknown_4_[0x40 - 4]; };
 
@@ -26,7 +26,7 @@ extern "C" ARM void AddMenuNumberLabel_ov004_0216b06c(void* menu, int id, int he
     if (!label) return;
 
     struct Struct_ov004_0216b06c labelTemplate;
-    labelTemplate.pVtable_0_ = &data_ov023_021ff078;
+    labelTemplate.pVtable_0_ = &gNumberLabelMenuObjectVtable_ov023_021ff078;
     memcpy(label, &labelTemplate, sizeof(Struct_ov004_0216b06c));
 
     func_ov023_021fbb64(label, menu, id, heapId, windowId, x, y, fontSize, 1, digitCount, 0xf);

@@ -11,7 +11,7 @@ struct Struct_ov031_02240104 {
 	int unknown_10_;
 };
 extern struct Struct_ov031_02240104* data_ov031_02290fdc;
-extern int data_ov031_02290fd8;
+extern int gNextHTTPRequestId_ov031_02290fd8;
 
 // USA: func_ov031_02240104
 extern "C" ARM int func_ov031_02240104(int arg0) {
@@ -30,14 +30,14 @@ extern "C" ARM int func_ov031_02240104(int arg0) {
 			data_ov031_02290fdc->unknown_0_ = var1;
 		}
 
-		int var2 = *(volatile int*)&data_ov031_02290fd8;
-		data_ov031_02290fd8 = *(volatile int*)&data_ov031_02290fd8 + 1;
+		int var2 = *(volatile int*)&gNextHTTPRequestId_ov031_02290fd8;
+		gNextHTTPRequestId_ov031_02290fd8 = *(volatile int*)&gNextHTTPRequestId_ov031_02290fd8 + 1;
 		var1->unknown_8_ = var2;
 		var1->unknown_c_ = arg0;
 		var1->unknown_10_ = -1;
 		var0 = var1->unknown_8_;
-		if (data_ov031_02290fd8 < 0) {
-			data_ov031_02290fd8 = 0;
+		if (gNextHTTPRequestId_ov031_02290fd8 < 0) {
+			gNextHTTPRequestId_ov031_02290fd8 = 0;
 		}
 	}
 

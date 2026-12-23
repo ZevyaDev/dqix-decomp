@@ -29,7 +29,7 @@ struct Struct_ov017_021d6d18 {
     int unknown_0_[4];
 };
 
-extern const Struct_ov017_021d6d18 data_ov017_021d6d18;
+extern const Struct_ov017_021d6d18 gInitialPartyMemberIndicesInZone_ov017_021d6d18;
 
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov017_021c8c44(int arg0, Struct_ov017_021c8c44* arg1, G
     if (IsNotLocalWirelessGuest_0202c508(arg4)) {
         RemoveBattleJoinRecord_0207da7c(GetBattleJoinTable_0207d78c(), var1);
         if (var3 != -1) {
-            Struct_ov017_021d6d18 var8 = data_ov017_021d6d18;
+            Struct_ov017_021d6d18 var8 = gInitialPartyMemberIndicesInZone_ov017_021d6d18;
             int var9 = 0;
             for (var6 = 0; var6 < 4; var6++) {
                 Struct_ov017_021c8c44_2* var10 = (Struct_ov017_021c8c44_2*)arg2->GetPartyMemberByIndex(var6);

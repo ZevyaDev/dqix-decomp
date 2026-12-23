@@ -7,7 +7,7 @@
 struct Struct_ov009_0218aa70 {
     short unknown_0_, unknown_2_;
 };
-extern Struct_ov009_0218aa70 data_ov009_0218aa70[][5];
+extern Struct_ov009_0218aa70 gBodyTypeScales_ov009_0218aa70[][5];
 #endif
 
 extern "C" ARM void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3) {
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* ar
         }
     }
 #else
-    Struct_ov009_0218aa70* var1 = &data_ov009_0218aa70[var0->gender_da3_][arg1];
+    Struct_ov009_0218aa70* var1 = &gBodyTypeScales_ov009_0218aa70[var0->gender_da3_][arg1];
     *arg2 = var1->unknown_0_;
     *arg3 = var1->unknown_2_;
 #endif

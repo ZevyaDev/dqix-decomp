@@ -4,14 +4,14 @@ struct Struct_020e6d5c_8 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_020e6d5c_8 gNullMemberFunctionPointer_020e6d5c;
 
 struct Struct_ov023_021fda14 { unsigned int unknown_0_[8]; };
-extern struct Struct_ov023_021fda14 data_ov023_021fda14;
+extern struct Struct_ov023_021fda14 gInitialObject3DMenuObjectStateMethods_ov023_021fda14;
 
 struct Struct_ov023_021fce38 { unsigned int unknown_0_; unsigned int unknown_4_; };
 
 // USA: func_ov023_021fce38
 extern "C" ARM int func_ov023_021fce38(void* arg0, void* arg1) {
     struct Struct_ov023_021fda14 var0;
-    var0 = data_ov023_021fda14;
+    var0 = gInitialObject3DMenuObjectStateMethods_ov023_021fda14;
     unsigned int var1 = gNullMemberFunctionPointer_020e6d5c.unknown_4_;
     unsigned int var2 = gNullMemberFunctionPointer_020e6d5c.unknown_0_;
     var0.unknown_0_[7] = var1;

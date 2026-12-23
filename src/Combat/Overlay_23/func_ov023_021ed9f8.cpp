@@ -25,7 +25,7 @@ struct Struct_020e6d5c_2 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_020e6d5c_2 gNullMemberFunctionPointer_020e6d5c;
 
 struct Struct_ov023_021fe148 { unsigned int unknown_0_; unsigned int unknown_4_; };
-extern struct Struct_ov023_021fe148 data_ov023_021fe148[];
+extern struct Struct_ov023_021fe148 gBattleEndPhaseHandlers_ov023_021fe148[];
 
 struct Struct_ov023_021ed9f8 {
     void* unknown_0_;
@@ -72,13 +72,13 @@ extern "C" ARM void func_ov023_021ed9f8(char* arg0) {
     if (!(var5 & 1)) {
         unsigned int var6 = *(volatile unsigned int*)&gNullMemberFunctionPointer_020e6d5c.unknown_0_;
         unsigned int var7 = *(volatile unsigned int*)&gNullMemberFunctionPointer_020e6d5c.unknown_4_;
-        *(unsigned int*)((char*)data_ov023_021fe148 + 0x88) = var6;
-        *(unsigned int*)((char*)data_ov023_021fe148 + 0x8c) = var7;
+        *(unsigned int*)((char*)gBattleEndPhaseHandlers_ov023_021fe148 + 0x88) = var6;
+        *(unsigned int*)((char*)gBattleEndPhaseHandlers_ov023_021fe148 + 0x8c) = var7;
         _ZZ21inline_ov023_021f4c04vE1s.unknown_8_ = var5 | 1;
     }
 
     int var8 = *(int*)(arg0 + Enum_ov023_021ed9f8_3756);
-    struct Struct_ov023_021fe148* var9 = &data_ov023_021fe148[var8];
+    struct Struct_ov023_021fe148* var9 = &gBattleEndPhaseHandlers_ov023_021fe148[var8];
     void* var10 = arg0 + ((int)var9->unknown_4_ >> 1);
     void* var11;
     if (var9->unknown_4_ & 1) {

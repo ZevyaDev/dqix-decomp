@@ -135,13 +135,13 @@ data_ov006_021612c0 kind:data(any) addr:0x021612c0
 data_ov006_021612c8 kind:data(any) addr:0x021612c8
 data_ov006_021612d0 kind:data(any) addr:0x021612d0
 data_ov006_0215ff7c kind:data(any) addr:0x021612e0
-data_ov006_0215ff94 kind:data(any) addr:0x021612f8
+gInitialAlchemyPotStateMethods_ov006_0215ff94 kind:data(any) addr:0x021612f8
 data_ov006_02161318 kind:data(any) addr:0x02161318
 data_ov006_0216131b kind:data(any) addr:0x0216131b
 data_ov006_02161328 kind:data(any) addr:0x02161328
 data_ov006_0216132e kind:data(any) addr:0x0216132e
 data_ov006_02161336 kind:data(any) addr:0x02161336
-data_ov006_0215ffda kind:data(any) addr:0x0216133e
+gInitialAlchemyItemIds_ov006_0215ffda kind:data(any) addr:0x0216133e
 data_ov006_02161346 kind:data(any) addr:0x02161346
 data_ov006_0215fffe kind:data(any) addr:0x02161350
 data_ov006_02161364 kind:data(any) addr:0x02161364
@@ -185,6 +185,6 @@ data_ov006_02161641 kind:data(any) addr:0x02161641
 data_ov006_02161657 kind:data(any) addr:0x02161657
 data_ov006_02160360 kind:data(any) addr:0x02161674
 data_ov006_02160380 kind:bss addr:0x021616a0
-data_ov006_0216038c kind:bss addr:0x021616ac
+gBoneMatrixOutputs_ov006_0216038c kind:bss addr:0x021616ac
 data_ov006_02160398 kind:bss addr:0x021616b8
 data_ov006_02160380_dup kind:bss addr:0x021616a0

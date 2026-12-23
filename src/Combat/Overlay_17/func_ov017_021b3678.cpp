@@ -18,7 +18,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 
 extern int data_ov017_021d7ab6;
 extern short data_ov017_021d6b56;
-extern short data_ov017_021d6b54;
+extern short gPartSlotBattleParamPairs_ov017_021d6b54;
 
 struct Struct_ov017_021b3678 {
     unsigned char unknown_0_[8];
@@ -53,7 +53,7 @@ extern "C" ARM int func_ov017_021b3678(struct Struct_ov017_021b3678* arg0) {
     char* var6 = var4 + 0x2f4;
     unsigned char var7;
     for (var7 = 0; var7 < 8; var7 = (var7 + 1) & 0xff) {
-        short var8 = *(short*)((char*)&data_ov017_021d6b54 + var7 * 4);
+        short var8 = *(short*)((char*)&gPartSlotBattleParamPairs_ov017_021d6b54 + var7 * 4);
         if (var8 < 0) {
             continue;
         }

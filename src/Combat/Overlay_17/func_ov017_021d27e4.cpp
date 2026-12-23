@@ -63,9 +63,9 @@ struct Struct_ov017_021d6d0c {
 };
 
 #if defined(jpn)
-extern Struct_ov017_021d6d0c data_ov017_021d7154;
+extern Struct_ov017_021d6d0c gPartSlotEquipmentSlots_ov017_jpn_021d7154;
 #else
-extern Struct_ov017_021d6d0c data_ov017_021d6d0c;
+extern Struct_ov017_021d6d0c gPartSlotEquipmentSlots_ov017_021d6d0c;
 #endif
 
 // USA: func_ov017_021d27e4
@@ -102,9 +102,9 @@ extern "C" ARM void func_ov017_021d27e4(void* arg0, Struct_ov017_021d27e4_2* arg
             if (var10) {
                 var0 = static_cast<unsigned char*>(GetParty_02010828(arg2));
 #if defined(jpn)
-                Struct_ov017_021d6d0c var12 = data_ov017_021d7154;
+                Struct_ov017_021d6d0c var12 = gPartSlotEquipmentSlots_ov017_jpn_021d7154;
 #else
-                Struct_ov017_021d6d0c var12 = data_ov017_021d6d0c;
+                Struct_ov017_021d6d0c var12 = gPartSlotEquipmentSlots_ov017_021d6d0c;
 #endif
                 int var13 = 0;
                 for (int var14 = 0; var14 < 11; var14++) {

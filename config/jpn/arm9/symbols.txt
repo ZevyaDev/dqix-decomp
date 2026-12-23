@@ -7488,7 +7488,7 @@ gNodeGraphScriptContext_020fdd30 kind:bss addr:0x020fda98
 data_020fdd38 kind:bss addr:0x020fdaa0
 data_020fdd44 kind:bss addr:0x020fdaac
 gScreenBitmap_020fe9a4 kind:bss addr:0x020fe6fc
-data_020fe9ac kind:bss addr:0x020fe704
+gGlyphTileBuffer_020fe9ac kind:bss addr:0x020fe704
 data_020fe9cc kind:bss addr:0x020fe724
 _ZZ15inline_0202c04cvE1s kind:bss addr:0x020fed24
 data_020fefd4 kind:bss addr:0x020fed2c
@@ -7601,7 +7601,7 @@ data_02108ef0 kind:bss addr:0x02108e34 local
 data_02108ef4 kind:bss addr:0x02108e38 local
 data_02108ef8 kind:bss addr:0x02108e3c local
 gPresetScriptContext_02108efc kind:bss addr:0x02108e40
-data_02108f0c kind:bss addr:0x02108e50
+gWalkingEffects_02108f0c kind:bss addr:0x02108e50
 data_02108fc0 kind:bss addr:0x02108f04
 data_02108fc8 kind:bss addr:0x02108f0c
 data_02108fd4 kind:bss addr:0x02108f18
@@ -7627,8 +7627,8 @@ data_021098e8 kind:bss addr:0x021095a0
 data_021095ac kind:bss addr:0x021095ac
 data_02109924 kind:bss addr:0x021095dc
 data_02109928 kind:bss addr:0x021095e0
-data_02109950 kind:bss addr:0x02109608
-data_02109970 kind:bss addr:0x02109628
+gTwoColorSkinPalettes_02109950 kind:bss addr:0x02109608
+gFourColorSkinPalettes_02109970 kind:bss addr:0x02109628
 data_021099b0 kind:bss addr:0x02109668
 data_02109a28 kind:bss addr:0x021096e0
 data_02109a30 kind:bss addr:0x021096e8
@@ -7670,7 +7670,7 @@ s_isFifoProcessing kind:bss addr:0x0210cc34 local
 s_unknown kind:bss addr:0x0210cc38 local
 s_numImageBanks kind:data(byte[0x2]) addr:0x0210cc3c local
 s_paletteData kind:bss addr:0x0210cc40 local
-data_0210cf94 kind:bss addr:0x0210cc4c
+gVRAMLoadQueue_0210cf94 kind:bss addr:0x0210cc4c
 data_0210cfc0 kind:bss addr:0x0210cc60
 data_0210cfd0 kind:bss addr:0x0210cc70
 data_0210cfdc kind:bss addr:0x0210cc7c
@@ -7682,7 +7682,7 @@ data_0210f824 kind:bss addr:0x0210f4c4
 data_0210f83c kind:bss addr:0x0210f4dc
 data_0210f840 kind:bss addr:0x0210f4e0
 data_0210f844 kind:bss addr:0x0210f4e4
-data_0210fca4 kind:bss addr:0x0210f944
+gIsSoundStreamListInitialized_0210fca4 kind:bss addr:0x0210f944
 data_0210fca8 kind:bss addr:0x0210f948
 data_0210fcb4 kind:bss addr:0x0210f954
 data_0210fcf4 kind:bss addr:0x0210f994
@@ -7690,7 +7690,7 @@ data_0210fd74 kind:bss addr:0x0210fa14
 data_0210fd7c kind:bss addr:0x0210fa1c
 data_0210fdbc kind:bss addr:0x0210fa5c
 gCurrentSoundArchive_02110370 kind:bss addr:0x02110010
-data_02110374 kind:bss addr:0x02110014
+gSoundFileHeader_02110374 kind:bss addr:0x02110014
 data_021103b0 kind:bss addr:0x02110050
 data_021103bc kind:bss addr:0x0211005c
 data_021103c8 kind:bss addr:0x02110068
@@ -7799,7 +7799,7 @@ data_02114380 kind:bss addr:0x02114020
 data_02114d80 kind:bss addr:0x02114a20
 data_02114e00 kind:bss addr:0x02114aa0
 data_02114aa0 kind:bss addr:0x02114aa0
-data_02114e04 kind:bss addr:0x02114aa4
+gGlobalFlags_02114e04 kind:bss addr:0x02114aa4
 data_02114e08 kind:bss addr:0x02114aa8
 data_02114e14 kind:bss addr:0x02114ab4
 gMainHeap_02114e20 kind:bss addr:0x02114ac0

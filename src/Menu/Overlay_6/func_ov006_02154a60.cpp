@@ -66,7 +66,7 @@ extern "C" {
 void ClearMenuLayoutBGScreenData_0207fcb8(void*);
 void FlushMenuLayoutBGScreenData_0207fd44(void*);
 void ResetMatrixStacks_020c5414();
-extern Matrix4x3* data_ov006_0216038c[3];
+extern Matrix4x3* gBoneMatrixOutputs_ov006_0216038c[3];
 struct Struct_ov006_0215ff6c { unsigned char unknown_0_[4][4]; };
 extern Struct_ov006_0215ff6c data_ov006_0215ff6c;
 extern int data_0210a00c;
@@ -90,11 +90,11 @@ extern "C" ARM void func_ov006_02154a60(Struct_ov006_02154a60_2* arg0)
     FlushMenuLayoutBGScreenData_0207fd44(var0);
     if (arg0->unknown_ae2_ & 8) return;
     Matrix4x3 var1[3];
-    for (int var2 = 0; var2 < 3; var2++) data_ov006_0216038c[var2] = &var1[var2];
+    for (int var2 = 0; var2 < 3; var2++) gBoneMatrixOutputs_ov006_0216038c[var2] = &var1[var2];
     ResetMatrixStacks_020c5414();
     Nitro3DRenderConfig::SubmitToFifo();
     ((Object3D*)((char*)arg0 + R(0x368, 0x4e8)))->MaybeUpdateBonePositions();
-    for (int var3 = 0; var3 < 3; var3++) data_ov006_0216038c[var3] = NULL;
+    for (int var3 = 0; var3 < 3; var3++) gBoneMatrixOutputs_ov006_0216038c[var3] = NULL;
     Vector3fix var4[3] = {
         {var1[0].translation.x, var1[0].translation.y, var1[0].translation.z},
         {var1[1].translation.x, var1[1].translation.y, var1[1].translation.z},

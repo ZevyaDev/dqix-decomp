@@ -4,9 +4,9 @@
 
 extern "C" void func_0208b508(void* arg0);
 
-extern char data_02108f0c;
+extern char gWalkingEffects_02108f0c;
 
 // USA: func_020e628c
 extern "C" __declspec(initcode) ARM void __sinit_020e628c(void) {
-    func_0208b508(&data_02108f0c);
+    func_0208b508(&gWalkingEffects_02108f0c);
 }

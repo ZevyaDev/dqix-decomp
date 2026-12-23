@@ -45,7 +45,7 @@ struct Struct_ov031_02203c6c {
 };
 extern Struct_ov031_0224c980_12 gIPStack_ov031_0224c980;
 extern unsigned char data_ov031_0224ca60[0x64];
-extern unsigned char data_ov031_0224d02c[], data_ov031_0224ceac[];
+extern unsigned char gDHCPSocketReceiveBuffer_ov031_0224d02c[], gDHCPSocketSendBuffer_ov031_0224ceac[];
 extern Struct_ov031_0224ca00_2 data_ov031_0224ca00[8];
 extern Struct_ov031_0224cca8_3 data_ov031_0224cca8[8];
 extern "C" void func_ov031_02203164(int);
@@ -69,9 +69,9 @@ extern "C" ARM void func_ov031_02203c6c() {
     gIPStack_ov031_0224c980.unknown_44_ = 0;
     VectorizedMemset(data_ov031_0224ca60, 0, 0x64);
     gIPStack_ov031_0224c980.unknown_11c_ = 0x180;
-    gIPStack_ov031_0224c980.unknown_120_ = data_ov031_0224d02c;
+    gIPStack_ov031_0224c980.unknown_120_ = gDHCPSocketReceiveBuffer_ov031_0224d02c;
     gIPStack_ov031_0224c980.unknown_128_ = 0x180;
-    gIPStack_ov031_0224c980.unknown_12c_ = data_ov031_0224ceac;
+    gIPStack_ov031_0224c980.unknown_12c_ = gDHCPSocketSendBuffer_ov031_0224ceac;
     func_ov031_02203164((int)data_ov031_0224ca60);
     var4 = 1;
     var5 = 1;

@@ -582,5 +582,5 @@ data_ov001_02165944 kind:bss addr:0x02165944
 data_ov001_02165958 kind:bss addr:0x02165958
 data_ov001_021659a8 kind:bss addr:0x021659a8
 data_ov001_02165cb8 kind:bss addr:0x02165cb8
-data_ov001_02165d74 kind:bss addr:0x02165d74
+gEventScriptNatives_ov001_02165d74 kind:bss addr:0x02165d74
 data_ov001_02165df4 kind:bss addr:0x02165df4 ambiguous

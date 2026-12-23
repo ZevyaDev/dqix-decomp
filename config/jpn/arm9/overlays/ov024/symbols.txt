@@ -616,7 +616,7 @@ data_ov024_021fea74 kind:data(any) addr:0x021ff240
 data_ov024_021fea7c kind:data(any) addr:0x021ff248
 data_ov024_021fea84 kind:data(any) addr:0x021ff250
 data_ov024_021fea8c kind:data(any) addr:0x021ff258
-data_ov024_021fea94 kind:data(any) addr:0x021ff260
+gInitialPartyCombatantIndices_ov024_021fea94 kind:data(any) addr:0x021ff260
 data_ov024_021fea9c kind:data(any) addr:0x021ff268
 data_ov024_021feaa4 kind:data(any) addr:0x021ff270
 data_ov024_021feaac kind:data(any) addr:0x021ff278
@@ -627,12 +627,12 @@ data_ov024_021feacc kind:data(any) addr:0x021ff298
 data_ov024_021fead4 kind:data(any) addr:0x021ff2a0
 data_ov024_021feadc kind:data(any) addr:0x021ff2a8
 data_ov024_021feae4 kind:data(any) addr:0x021ff2b0
-data_ov024_021feaec kind:data(any) addr:0x021ff2b8
+gInitialPartyCombatantIndices_ov024_021feaec kind:data(any) addr:0x021ff2b8
 data_ov024_021feaf4 kind:data(any) addr:0x021ff2c0
 data_ov024_021feafc kind:data(any) addr:0x021ff2c8
 data_ov024_021feb04 kind:data(any) addr:0x021ff2d0
-data_ov024_021feb14 kind:data(any) addr:0x021ff2e0
-data_ov024_021feb1c kind:data(any) addr:0x021ff2e8
+gInitialPartyCombatantIndices_ov024_021feb14 kind:data(any) addr:0x021ff2e0
+gInitialPartyCombatantIndices_ov024_021feb1c kind:data(any) addr:0x021ff2e8
 data_ov024_021feb24 kind:data(any) addr:0x021ff2f0
 data_ov024_021feb2c kind:data(any) addr:0x021ff2f8
 data_ov024_021feb34 kind:data(any) addr:0x021ff300
@@ -649,7 +649,7 @@ data_ov024_021feb8c kind:data(any) addr:0x021ff358
 data_ov024_021feb94 kind:data(any) addr:0x021ff360
 data_ov024_021feb9c kind:data(any) addr:0x021ff368
 data_ov024_021feba4 kind:data(any) addr:0x021ff370
-data_ov024_021febac kind:data(any) addr:0x021ff378
+gInitialPartyCombatantIndices_ov024_021febac kind:data(any) addr:0x021ff378
 data_ov024_021febb4 kind:data(any) addr:0x021ff380
 data_ov024_021febbc kind:data(any) addr:0x021ff388
 data_ov024_021febc4 kind:data(any) addr:0x021ff390
@@ -672,7 +672,7 @@ data_ov024_021fec4c kind:data(any) addr:0x021ff418
 data_ov024_021fec54 kind:data(any) addr:0x021ff420
 data_ov024_021fec5c kind:data(any) addr:0x021ff428
 data_ov024_021fec6c kind:data(any) addr:0x021ff438
-data_ov024_021fec7c kind:data(any) addr:0x021ff448
+gInitialEnemyCombatantIndices_ov024_021fec7c kind:data(any) addr:0x021ff448
 data_ov024_021fec8c kind:data(any) addr:0x021ff458
 data_ov024_021fec9c kind:data(any) addr:0x021ff468
 data_ov024_021fecac kind:data(any) addr:0x021ff478
@@ -691,7 +691,7 @@ data_ov024_021fed6c kind:data(any) addr:0x021ff538
 data_ov024_021fed7c kind:data(any) addr:0x021ff548
 data_ov024_021fed8c kind:data(any) addr:0x021ff558
 data_ov024_021fed9c kind:data(any) addr:0x021ff568
-data_ov024_021fedac kind:data(any) addr:0x021ff578
+gInitialEnemyCombatantIndices_ov024_021fedac kind:data(any) addr:0x021ff578
 data_ov024_021fedbc kind:data(any) addr:0x021ff588
 data_ov024_021fedcc kind:data(any) addr:0x021ff598
 data_ov024_021feddc kind:data(any) addr:0x021ff5a8
@@ -728,7 +728,7 @@ data_ov024_021fefc2 kind:data(any) addr:0x021ff78e
 data_ov024_021fefd6 kind:data(any) addr:0x021ff7a2
 data_ov024_021fefea kind:data(any) addr:0x021ff7b6
 data_ov024_021fefeb kind:data(any) addr:0x021ff7b7
-data_ov024_021ff002 kind:data(any) addr:0x021ff7ce
+gActionHitPatterns_ov024_021ff002 kind:data(any) addr:0x021ff7ce
 data_ov024_021ff003 kind:data(any) addr:0x021ff7cf
 data_ov024_021ff004 kind:data(any) addr:0x021ff7d0
 data_ov024_021ff026 kind:data(any) addr:0x021ff7f2
@@ -741,13 +741,13 @@ data_ov024_021ff1e0 kind:data(any) addr:0x021ff9c0
 data_ov024_021ff3f8 kind:data(any) addr:0x021ffbd8
 data_ov024_021ff450 kind:data(any) addr:0x021ffc30
 data_ov024_021ff508 kind:data(any) addr:0x021ffce8
-data_ov024_021ff790 kind:data(any) addr:0x021fff70
+gActionTargetSelectMethods_ov024_021ff790 kind:data(any) addr:0x021fff70
 data_ov024_022001ee kind:data(any) addr:0x022001ee
 data_ov024_021ffc98 kind:data(any) addr:0x02200478
 data_ov024_021ffca4 kind:data(any) addr:0x02200484
 data_ov024_021ffcc5 kind:data(any) addr:0x022004a5
 data_ov024_021ffcec kind:data(any) addr:0x022004cc
-data_ov024_021ffda4 kind:data(any) addr:0x02200584
+gActionDamageModifierProcs_ov024_021ffda4 kind:data(any) addr:0x02200584
 data_ov024_021ffeac kind:data(any) addr:0x0220068c
 data_ov024_02200140 kind:bss addr:0x02200920
 data_ov024_02200144 kind:bss addr:0x02200924

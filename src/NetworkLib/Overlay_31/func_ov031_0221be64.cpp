@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern unsigned char data_ov031_022460c4[];
+extern unsigned char gUserIdScrambleByteOrder_ov031_022460c4[];
 extern unsigned char data_ov031_022460cc[];
 
 // USA: func_ov031_0221be64
@@ -36,7 +36,7 @@ extern "C" ARM unsigned long long func_ov031_0221be64(unsigned int arg0, unsigne
 	} while (var8 < 5);
 	VectorizedInvertedMemcpy(var0.unknown1_0_, var1, 8);
 	var5 = var1;
-	var6 = data_ov031_022460c4;
+	var6 = gUserIdScrambleByteOrder_ov031_022460c4;
 	var9 = 0;
 	do {
 		var0.unknown1_0_[*var6] = *var5;

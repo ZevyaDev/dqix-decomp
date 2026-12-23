@@ -31,7 +31,7 @@ struct Struct_ov031_02210050 {
 };
 extern Struct_ov031_02210050* data_ov031_0224e588;
 extern char data_ov031_022499f4[];
-extern int data_ov031_02249928;
+extern int gSSLExpectedServerName_ov031_02249928;
 extern int data_ov031_0224992c;
 extern "C" void func_020d2f28(char*, const char*, int);
 extern "C" void func_ov031_02211018(unsigned int);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_02210050(Struct_ov031_02210050* arg0, int arg1, i
     var0->unknown_34_ = 0;
     data_ov031_0224e588->unknown_40_ = 0;
     data_ov031_0224e588->unknown_1b8_ = -59;
-    data_ov031_0224e588->unknown_9d4_ = data_ov031_02249928;
+    data_ov031_0224e588->unknown_9d4_ = gSSLExpectedServerName_ov031_02249928;
     data_ov031_0224e588->unknown_9e8_ = &data_ov031_0224992c;
     data_ov031_0224e588->unknown_9ec_ = 1;
     data_ov031_0224e588->unknown_9e4_ = func_ov031_02211018;

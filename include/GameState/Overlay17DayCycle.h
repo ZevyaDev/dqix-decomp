@@ -35,6 +35,6 @@ struct Struct_ov017_021d837c {
 
 
 extern Struct_ov017_021d75b8 data_ov017_021d75b8;
-extern Struct_ov017_021d837c data_ov017_021d837c;
+extern Struct_ov017_021d837c gTimeOfDayStartTimes_ov017_021d837c;
 
 #endif

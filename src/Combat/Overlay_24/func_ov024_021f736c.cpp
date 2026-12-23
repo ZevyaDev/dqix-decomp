@@ -12,7 +12,7 @@ struct Struct_ov024_021f736c {
     struct Struct_ov024_021f736c_2* unknown_10_;
 };
 
-extern Type_ov024_021f736c data_ov024_021ffda4[];
+extern Type_ov024_021f736c gActionDamageModifierProcs_ov024_021ffda4[];
 
 // USA: func_ov024_021f736c
 extern "C" ARM int func_ov024_021f736c(struct Struct_ov024_021f736c* arg0) {
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov024_021f736c(struct Struct_ov024_021f736c* arg0) {
     if (!var0) return 0;
     unsigned int var1 = (var0->unknown_18_ << 5) >> 23;
     if (var1 >= 0x42) return 0;
-    Type_ov024_021f736c var2 = data_ov024_021ffda4[var1];
+    Type_ov024_021f736c var2 = gActionDamageModifierProcs_ov024_021ffda4[var1];
     if (!var2) return 0;
     return var2(arg0);
 }

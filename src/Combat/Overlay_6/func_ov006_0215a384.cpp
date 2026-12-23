@@ -58,7 +58,7 @@ extern "C" Struct_ov006_021537d0* FindAlchemyRecipe_02071d60(Struct_02071d60* re
 extern "C" void func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4);
 extern "C" void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1);
 
-extern "C" const Struct_ov006_0215ffda data_ov006_0215ffda;
+extern "C" const Struct_ov006_0215ffda gInitialAlchemyItemIds_ov006_0215ffda;
 
 // USA: func_ov006_0215a384
 extern "C" ARM unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg0, int arg1) {
@@ -69,7 +69,7 @@ extern "C" ARM unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg
         var0->GetLoadedFileByID(arg0->loadTaskId_354_, &var1, &var2);
         if (var1 != 0) {
             arg0->pAllocators_c_[8].Reset();
-            Struct_ov006_0215ffda var3 = data_ov006_0215ffda;
+            Struct_ov006_0215ffda var3 = gInitialAlchemyItemIds_ov006_0215ffda;
             ItemData_0208358c_2 var4[4];
             unsigned char var5;
             for (var5 = 0; var5 < 4; var5++) {

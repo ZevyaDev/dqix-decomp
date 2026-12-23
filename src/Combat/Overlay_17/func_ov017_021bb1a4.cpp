@@ -25,7 +25,7 @@ public:
 
 typedef unsigned short (Struct_ov017_021bb1a4::*Type_02000c9c_19)(int);
 
-extern Type_02000c9c_19 data_ov017_021d7ccc[20];
+extern Type_02000c9c_19 gEventTaskStateMethods_ov017_021d7ccc[20];
 extern unsigned int data_ov017_021d845c;
 extern Type_02000c9c_19 gNullMemberFunctionPointer_020e6d5c;
 
@@ -36,7 +36,7 @@ extern "C" void LoadFileTables_020a0c0c(void);
 // USA: func_ov017_021bb1a4
 extern "C" ARM void func_ov017_021bb1a4(Struct_ov017_021bb1a4* arg0, int arg1) {
     if (!(data_ov017_021d845c & 1)) {
-        data_ov017_021d7ccc[19] = gNullMemberFunctionPointer_020e6d5c;
+        gEventTaskStateMethods_ov017_021d7ccc[19] = gNullMemberFunctionPointer_020e6d5c;
         data_ov017_021d845c |= 1;
     }
 
@@ -44,8 +44,8 @@ extern "C" ARM void func_ov017_021bb1a4(Struct_ov017_021bb1a4* arg0, int arg1) {
         UpdateQuestDisplay_0208bb78(arg0->unknown_120_, GameState::GetInstance()->GetTickCount());
     }
 
-    if (data_ov017_021d7ccc[arg0->unknown_a_] != 0) {
-        arg0->unknown_a_ = (arg0->*data_ov017_021d7ccc[arg0->unknown_a_])(arg1);
+    if (gEventTaskStateMethods_ov017_021d7ccc[arg0->unknown_a_] != 0) {
+        arg0->unknown_a_ = (arg0->*gEventTaskStateMethods_ov017_021d7ccc[arg0->unknown_a_])(arg1);
     }
 
     if (arg0->unknown_ff_ != 0) {

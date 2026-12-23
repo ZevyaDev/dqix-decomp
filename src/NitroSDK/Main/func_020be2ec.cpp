@@ -17,7 +17,7 @@ struct Struct_02110374 {
     char unknown_0_[0x38];
     unsigned int unknown_38_;
 };
-extern struct Struct_02110374 data_02110374;
+extern struct Struct_02110374 gSoundFileHeader_02110374;
 
 // USA: func_020be2ec
 extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* arg1, int arg2) {
@@ -26,7 +26,7 @@ extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* 
     if (var1 != NULL) {
         goto done;
     }
-    if (func_020bd7c4(arg0, &data_02110374, 0x3c, 0) != 0x3c) {
+    if (func_020bd7c4(arg0, &gSoundFileHeader_02110374, 0x3c, 0) != 0x3c) {
         return NULL;
     }
 #if defined(jpn)

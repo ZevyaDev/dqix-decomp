@@ -40,7 +40,7 @@ struct Struct_ov000_021643d4_3 {
     Struct_ov026_021dd3dc unknown_68_;
 };
 
-extern "C" const Struct_ov026_021de6cc data_ov026_021de6cc;
+extern "C" const Struct_ov026_021de6cc gInitialPartyCombatantIndices_ov026_021de6cc;
 extern "C" const Struct_ov026_021de6cc data_ov026_021de6d4;
 
 extern "C" LocalWireless_0202b2f0* func_0202ae18();
@@ -135,7 +135,7 @@ extern "C" ARM int func_ov026_021dd3dc(Struct_ov000_02161e30* arg0, Struct_ov000
     var8 = 1;
     for (int var18 = 0; var18 < var9; var18++) {
         if (var3[var18] == 1) {
-            var0 = data_ov026_021de6cc;
+            var0 = gInitialPartyCombatantIndices_ov026_021de6cc;
             int var19 = 0;
             int var20;
             for (var20 = 0; var20 < 4; var20++) {

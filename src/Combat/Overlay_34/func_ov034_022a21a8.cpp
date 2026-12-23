@@ -30,7 +30,7 @@ extern "C" void _ZN16BackgroundLoader4TaskaSERKS0_(BackgroundLoader::Task* arg0,
                                                    const BackgroundLoader::Task* arg1);
 #define TASK_ASSIGN(dst, src) _ZN16BackgroundLoader4TaskaSERKS0_(&(dst), &(src))
 
-extern Struct_ov034_022a2a6c data_ov034_022a2a6c;
+extern Struct_ov034_022a2a6c gBackgroundLoader_ov034_022a2a6c;
 
 // USA: func_ov034_022a21a8
 int Struct_ov034_022a2a6c::Process()

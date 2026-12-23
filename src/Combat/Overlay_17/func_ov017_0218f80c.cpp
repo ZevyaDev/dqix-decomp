@@ -10,7 +10,7 @@ void StageTexFileImageData(Nitro3DTextureSet volatile*, bool);
 struct Struct_ov017_021d61fc {
     int unknown_0_[12];
 };
-extern struct Struct_ov017_021d61fc data_ov017_021d61fc;
+extern struct Struct_ov017_021d61fc gInitialPartyMemberPartObjectIndices_ov017_021d61fc;
 
 // USA: func_ov017_0218f80c
 extern "C" ARM void func_ov017_0218f80c(void* arg0, int arg1) {
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov017_0218f80c(void* arg0, int arg1) {
 
     GameState* var1 = GameState::GetInstance();
 
-    struct Struct_ov017_021d61fc var2 = data_ov017_021d61fc;
+    struct Struct_ov017_021d61fc var2 = gInitialPartyMemberPartObjectIndices_ov017_021d61fc;
     int var3 = arg1 * 12;
     var2.unknown_0_[0] = arg1;
     var2.unknown_0_[1] = var3 + 0x13;

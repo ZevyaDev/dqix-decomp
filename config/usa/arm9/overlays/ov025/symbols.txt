@@ -307,7 +307,7 @@ data_ov025_021eeeec kind:data(any) addr:0x021eeeec
 data_ov025_021eeef8 kind:data(any) addr:0x021eeef8
 data_ov025_021eef04 kind:data(any) addr:0x021eef04
 data_ov025_021eef18 kind:data(any) addr:0x021eef18
-data_ov025_021eef24 kind:data(any) addr:0x021eef24
+gInitialObjectScale_ov025_021eef24 kind:data(any) addr:0x021eef24
 data_ov025_021eef30 kind:data(any) addr:0x021eef30
 data_ov025_021eef40 kind:data(any) addr:0x021eef40
 data_ov025_021eef58 kind:data(any) addr:0x021eef58
@@ -315,7 +315,7 @@ data_ov025_021eef78 kind:data(any) addr:0x021eef78
 data_ov025_021eefa0 kind:data(any) addr:0x021eefa0
 data_ov025_021eeff0 kind:data(any) addr:0x021eeff0
 data_ov025_021eeff4 kind:data(any) addr:0x021eeff4
-data_ov025_021ef008 kind:data(any) addr:0x021ef008
+gResultDisplaySides_ov025_021ef008 kind:data(any) addr:0x021ef008
 data_ov025_021ef010 kind:data(any) addr:0x021ef010
 data_ov025_021ef020 kind:data(any) addr:0x021ef020
 data_ov025_021ef040 kind:data(any) addr:0x021ef040

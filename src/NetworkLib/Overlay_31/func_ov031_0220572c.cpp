@@ -2,7 +2,7 @@
 
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int func_ov031_02205814(void* arg0);
-extern int data_ov031_022496a8;
+extern int gSocketConnectPendingResult_ov031_022496a8;
 
 // USA: func_ov031_0220572c
 extern "C" ARM int func_ov031_0220572c(void* arg0, short arg1, int arg2) {
@@ -35,7 +35,7 @@ checkFlag1:
 		if ((*(volatile short*)((char*)arg0 + 0x70) & 0x40) != 0) {
 			return *(int*)((char*)arg0 + 0x6c);
 		}
-		return data_ov031_022496a8;
+		return gSocketConnectPendingResult_ov031_022496a8;
 	}
 	*(short*)((char*)arg0 + 0x76) = arg1;
 	*(int*)((char*)arg0 + 0x78) = arg2;
