@@ -21,7 +21,7 @@ struct Struct_ov003_0215f000 {
 
 struct Struct_ov003_0215e8f4 {
     struct Struct_ov003_0215f000_2* unknown_0_;
-    struct Struct_ov003_0215f000* unknown_4_;
+    struct Struct_ov003_0215f000* pKeyList_4_;
     char unknown_8_[0x18 - 8];
     int unknown_18_;
     unsigned short unknown_1c_;
@@ -150,7 +150,7 @@ extern "C" ARM int func_ov003_0215f000(struct Struct_ov003_0215e8f4* arg0, int a
                 int var16;
                 int var17;
                 g_touchInput.GetTouchPoint(&var17, &var16);
-                struct Struct_ov003_0215f000* var18 = arg0->unknown_4_;
+                struct Struct_ov003_0215f000* var18 = arg0->pKeyList_4_;
                 var3 = var18->unknown_0_;
                 var2 = var18->unknown_6_;
                 for (var1 = 0; var1 < var2; var1++, var3++) {

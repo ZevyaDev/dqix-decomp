@@ -35,7 +35,7 @@ struct Struct_ov003_0215f4e4 {
 
 struct Struct_ov012_0218ab34_2 {
     char unknown_0_[8];
-    void* unknown_8_;
+    void* pCharacterData_8_;
     char unknown_c_[0xa0 - 0xc];
     int unknown_a0_;
     char unknown_a4_[0xac - 0xa4];
@@ -101,8 +101,8 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
     short var15;
     short var16;
 
-    if (var0->unknown_8_ != NULL)
-        memset(var0->unknown_8_, 0, 0x7800);
+    if (var0->pCharacterData_8_ != NULL)
+        memset(var0->pCharacterData_8_, 0, 0x7800);
     SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)var0, var0->unknown_a0_, 0xe);
     DrawTextWindowFrame_0204ecb4(var0, 0, 0, 0x1e, 0x12, 0);
     func_0204f41c(var0, var4, 6, var3, 0xc, 0xf, &var13, &var14, var12);

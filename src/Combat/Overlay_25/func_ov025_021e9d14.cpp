@@ -56,7 +56,7 @@ struct Struct_ov025_021e9d14 {
 
 struct Struct_ov025_021e9d14_2 {
     char unknown_0_[0x130];
-    struct Struct_ov025_021e9d14* unknown_130_;
+    struct Struct_ov025_021e9d14* pStatus_130_;
 };
 
 struct Struct_ov025_021e9d14_3 {
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov025_021e9d14(void) {
         if (var7 != NULL && var8 != NULL) {
             SetPartyMemberPanelMP_ov000_02176150((struct Struct_ov000_021537b8_6*)var7, var6);
             var7->unknown_e_ = var6;
-            ((struct Struct_ov025_021e9d14_2*)var8)->unknown_130_->unknown_6_ = var6;
+            ((struct Struct_ov025_021e9d14_2*)var8)->pStatus_130_->unknown_6_ = var6;
         }
     }
 }

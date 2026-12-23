@@ -22,7 +22,7 @@ struct Struct_020bd7c4_3 {
     char unknown_0_[0x34];
     NitroVM unknown_34_;
     char unknown_7c_[8];
-    Struct_020bd7c4_2* unknown_84_;
+    Struct_020bd7c4_2* pFileTable_84_;
     void* unknown_88_;
     void* unknown_8c_;
     long unknown_90_;
@@ -39,10 +39,10 @@ extern "C" ARM long func_020bd7c4(unsigned long arg0, void* arg1, long arg2, lon
     long var4;
 
     var3 = gCurrentSoundArchive_02110370;
-    if (arg0 >= var3->unknown_84_->unknown_8_)
+    if (arg0 >= var3->pFileTable_84_->unknown_8_)
         return -1;
 
-    const Struct_020bd7c4* var5 = &var3->unknown_84_->unknown_c_[arg0];
+    const Struct_020bd7c4* var5 = &var3->pFileTable_84_->unknown_c_[arg0];
 
     var1 = var3->unknown_90_;
     if (var1 == 0)

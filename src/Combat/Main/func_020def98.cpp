@@ -28,7 +28,7 @@ struct Struct_020de5b0_2 {
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     int unknown_8_;
-    ItemData_0208358c_2* unknown_c_;
+    ItemData_0208358c_2* pItems_c_;
 };
 
 struct Struct_020def98;
@@ -54,8 +54,8 @@ static inline void inline_020def98(ItemData_0208358c_2* arg0, ItemData_0208358c_
 extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
     Struct_020de5b0_2* arg2, short* arg3, short arg4) {
     if (!arg1 || !arg2 || !arg3 || !arg4) return 0;
-    ItemData_0208358c_2* var0 = arg1->unknown_c_;
-    if (!arg2->unknown_c_) return 0;
+    ItemData_0208358c_2* var0 = arg1->pItems_c_;
+    if (!arg2->pItems_c_) return 0;
     if (arg0 && !var0) {
         int var1 = arg4;
         int var2 = 0;
@@ -78,7 +78,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
         var0 = (ItemData_0208358c_2*)arg0->Allocate((var2 + var1) * 32);
         arg1->unknown_0_ = var2;
         arg1->unknown_2_0_ = (unsigned short)var3;
-        arg1->unknown_c_ = var0;
+        arg1->pItems_c_ = var0;
     }
     if (!var0) return 0;
     int var11;
@@ -119,7 +119,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
         const Struct_020de5b0_2* var21 = arg1;
         if (var21 != NULL) {
             int var22 = var21->unknown_0_;
-            if (var21->unknown_c_ != NULL && var22 != 0) {
+            if (var21->pItems_c_ != NULL && var22 != 0) {
                 int var23;
                 ItemData_0208358c_2* var24;
                 ItemData_0208358c_2* var25;
@@ -133,7 +133,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
                 var30 = var22 - 1;
                 for (;;) {
                     var28 = -1;
-                    var27 = var21->unknown_c_ + var31;
+                    var27 = var21->pItems_c_ + var31;
                     for (var23 = var31; var23 < var30; var23++) {
                         if (var27[0].itemId_18_ > var27[1].itemId_18_) {
                             var28 = var23;
@@ -144,7 +144,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
                     if (var28 == -1) break;
                     var30 = var28;
                     var26 = -1;
-                    var25 = var21->unknown_c_ + var30;
+                    var25 = var21->pItems_c_ + var30;
                     for (var29 = var30; var29 > var31; var29--) {
                         var24 = var25 - 1;
                         if (var24->itemId_18_ > var25->itemId_18_) {
@@ -162,7 +162,7 @@ extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
         }
     }
     int var33 = arg1->unknown_4_;
-    ItemData_0208358c_2* var34 = arg1->unknown_c_ + arg1->unknown_0_;
+    ItemData_0208358c_2* var34 = arg1->pItems_c_ + arg1->unknown_0_;
     for (var12 = arg1->unknown_0_; var12 < var33; var12++, var34++) InitItemData_020de1d4((ItemData_02083508_2*)var34);
     return 1;
 }

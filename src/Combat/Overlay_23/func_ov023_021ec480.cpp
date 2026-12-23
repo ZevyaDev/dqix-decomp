@@ -43,7 +43,7 @@ struct Struct_ov023_021ec480_4 {
 #else
     char unknown1_0_[0x998];
 #endif
-    int unknown_998_;
+    int isOpen_998_;
 #if defined(jpn)
     char unknown_86c_[0x17de - 0x86c];
 #else
@@ -257,7 +257,7 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
             memset(arg0->unknown_1c_, 0, Enum_ov023_021ec480_2400);
             AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1000));
             AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1002));
-            messageWindow->unknown_998_ = 1;
+            messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
             StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0);
 #else
@@ -307,7 +307,7 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
         memset(arg0->unknown_1c_, 0, Enum_ov023_021ec480_2400);
         AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1001));
         AppendText_02042058(arg0->unknown_1c_, ((StringList*)((Struct_0201099c_3*)arg0->unknown_4_))->GetString(1002));
-        messageWindow->unknown_998_ = 1;
+        messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0);
 #else

@@ -14,13 +14,13 @@ struct Struct_020482bc {
 
 struct Struct_02010604_3 {
     char unknown_0_[0x130];
-    struct Struct_020482bc_2* unknown_130_;
+    struct Struct_020482bc_2* pStatus_130_;
     struct Struct_020482bc* unknown_134_;
 };
 
 // USA: RestoreFullMP_020482bc
 extern "C" ARM int RestoreFullMP_020482bc(struct Struct_02010604_3* member) {
-    struct Struct_020482bc_2* status = member->unknown_130_;
+    struct Struct_020482bc_2* status = member->pStatus_130_;
     struct Struct_020482bc* baseStats = member->unknown_134_;
     unsigned short currMP = status->unknown_6_;
     unsigned short maxMP = baseStats->unknown_32_;

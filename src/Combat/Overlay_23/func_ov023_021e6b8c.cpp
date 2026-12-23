@@ -45,8 +45,8 @@ struct Struct_ov023_021e6b8c_7 {
     unsigned char unknown_4_[0x1364 - 4];
     Struct_ov023_021e6b8c_4* unknown_1364_;
     unsigned char unknown_1368_[8];
-    unsigned char unknown_1370_;
-    unsigned char unknown_1371_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
     unsigned char unknown_1372_[10];
     void* unknown_137c_;
 };
@@ -65,7 +65,7 @@ void LoadToMainObjVRAM(const void*, unsigned int, unsigned int);
 
 // USA: func_ov023_021e6b8c
 extern "C" ARM void func_ov023_021e6b8c(Struct_ov023_021e6b8c_7* arg0, unsigned short arg1, Struct_ov023_021e6b8c_5* arg2, int arg3) {
-    if (arg0->unknown_1371_ != 14 || arg0->unknown_1370_ <= 1 || arg0->unknown_1370_ >= 10) return;
+    if (arg0->activeWindowId_1371_ != 14 || arg0->step_1370_ <= 1 || arg0->step_1370_ >= 10) return;
     arg2 = arg0->unknown_0_->unknown_0_;
     if (arg2 == 0 || arg2->unknown_e_ == 3) return;
     Struct_ov023_021e6b8c_4* var0 = &arg0->unknown_1364_[arg2->unknown_e_ + 15];

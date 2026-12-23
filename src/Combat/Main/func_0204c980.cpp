@@ -12,13 +12,13 @@ struct Struct_0204c980_2 {
 struct Struct_0204c980 {
     int unknown_0_;
     Struct_0204c980_2* unknown_4_;
-    void* unknown_8_;
+    void* pCharacterData_8_;
     short unknown_c_[4][18];
     int unknown_9c_;
     unsigned int unknown_a0_;
     unsigned int unknown_a4_;
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
     short unknown_ac_;
     short unknown_ae_;
     short unknown_b0_;
@@ -59,7 +59,7 @@ extern "C" ARM void func_0204d790(Struct_0204c980* arg0, const char* arg1, unsig
 #else
 extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsigned int arg2, int arg3, unsigned char arg4, unsigned char arg5, unsigned char arg6) {
 #endif
-    if (arg0->unknown_4_ && arg0->unknown_8_ && arg1) {
+    if (arg0->unknown_4_ && arg0->pCharacterData_8_ && arg1) {
         ClearTextWindowEntryRects_0204f0ec((char*)arg0);
 #if defined(jpn)
         char var0[0x800] = {};
@@ -67,7 +67,7 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
         short var1 = func_0204f6a0(arg0, var0, arg3, arg4, arg5);
         func_0204daf8(arg0, var0, var1);
 #else
-        int var2 = arg0->unknown_a8_ * 8;
+        int var2 = arg0->width_a8_ * 8;
         if (!(arg0->unknown_c5_ & 0x10)) var2 -= 4;
         if (arg5) var2 = 256;
         char var3[0x800] = {};
@@ -77,12 +77,12 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
 #endif
         arg0->unknown_a0_ = arg2;
         Type_0204c980 var5 = (Type_0204c980)inline_0204c980(inline_0204c980_2(arg0->unknown_4_), arg0->unknown_4_->unknown_1c_0_);
-        CleanInvalidateCacheRange((const void*)(arg0->unknown_8_), arg0->unknown_a4_);
-        var5(arg0->unknown_8_, arg0->unknown_a0_, arg0->unknown_a4_);
+        CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->unknown_a4_);
+        var5(arg0->pCharacterData_8_, arg0->unknown_a0_, arg0->unknown_a4_);
         if (arg0->unknown_c5_ & 1) {
             arg0->unknown_c0_ = 0;
-            short var6 = arg0->unknown_aa_;
-            short var7 = arg0->unknown_a8_;
+            short var6 = arg0->height_aa_;
+            short var7 = arg0->width_a8_;
             int var8 = var7 * var6 * 2;
             arg0->unknown_c8_ = var7;
             arg0->unknown_ca_ = var6;
@@ -92,10 +92,10 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
         } else {
             arg0->unknown_c5_ |= 1;
             arg0->unknown_c0_ = 0;
-            int var9 = arg0->unknown_a8_ * arg0->unknown_aa_ * 2;
+            int var9 = arg0->width_a8_ * arg0->height_aa_ * 2;
             memset(arg0->unknown_d4_, 0, var9);
-            short var10 = arg0->unknown_aa_;
-            short var11 = arg0->unknown_a8_;
+            short var10 = arg0->height_aa_;
+            short var11 = arg0->width_a8_;
             arg0->unknown_c8_ = var11;
             arg0->unknown_ca_ = var10;
             arg0->unknown_d0_ = var9;

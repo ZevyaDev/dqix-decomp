@@ -42,7 +42,7 @@ extern "C" void func_ov017_021c927c(int arg0, int arg1, int arg2, struct Struct_
 struct Struct_020781e8 {
     char unknown_0_[0x2];
     short unknown_2_;
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x3e];
     struct Struct_ov009_0218aa28 unknown_44_;
     char unknown_50_[0x62];
@@ -91,7 +91,7 @@ extern "C" ARM int func_020781e8(struct Struct_020781e8* arg0) {
         int var6 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
         int var7 = arg0->unknown_2_;
         struct Struct_ov009_0218aa28* var8 = &arg0->unknown_158_;
-        int var9 = (arg0->unknown_4_ - 0x70) % 0xc;
+        int var9 = (arg0->objectIndex_4_ - 0x70) % 0xc;
         if (var9 >= 0 && var9 < 0xc) {
             struct Struct_ov009_0218aa28 var10 = *var8;
             func_ov017_021c927c(var6, var9, var7, var10, var2, 7, arg0->unknown_166_);

@@ -90,7 +90,7 @@ struct Struct_ov023_021f2a48_2 {
     unsigned char unknown_c2_5_ : 1;
     unsigned char unknown_c2_6_ : 2;
     char unknown_c3_[0x6d];
-    unsigned int* unknown_130_;
+    unsigned int* pStatus_130_;
 #if defined(jpn)
     char unknown_134_[0x4c];
 #else
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
         if (var7) {
             GameObject* var8 = var3->GetPartyMemberByIndex(var6);
             if (var8) {
-                var7->unknown_28_ = *((Struct_ov023_021f2a48_2*)var8)->unknown_130_;
+                var7->unknown_28_ = *((Struct_ov023_021f2a48_2*)var8)->pStatus_130_;
             }
         }
         if (arg0 >= 0) {
@@ -189,7 +189,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             memset(&arg6[var6], 0, sizeof(Struct_ov026_021dce34_3));
             SetCombatantBattleState_02049c88(var11, &arg6[var6]);
             SetBattleCommand_02053da0((char*)var11, (Struct_02053da0*)&arg7[var6]);
-            func_0208936c((char*)var11->currentStats_, (char*)((Struct_ov023_021f2a48_2*)var11)->unknown_130_, (char*)var11->baseStats_);
+            func_0208936c((char*)var11->currentStats_, (char*)((Struct_ov023_021f2a48_2*)var11)->pStatus_130_, (char*)var11->baseStats_);
             func_ov026_021dc8fc(arg1, arg2, arg3, arg4, arg8, arg9, var6);
             StopGesture_020531f0(var11);
             StopLadderAction_02039d84((Struct_02039d84*)var11);
@@ -200,12 +200,12 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             func_0203409c((unsigned char*)var11);
             var11->obj3D_.SetInheritedAlpha(0x1f);
             ClearFadeInOnMove_02039d58((unsigned char*)var11);
-            if (!(*((Struct_ov023_021f2a48_2*)var11)->unknown_130_ & 1)) {
+            if (!(*((Struct_ov023_021f2a48_2*)var11)->pStatus_130_ & 1)) {
                 if (((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ & 1) {
                     ((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ &= ~1;
                 }
             }
-            if (*((Struct_ov023_021f2a48_2*)var11)->unknown_130_ & 1) {
+            if (*((Struct_ov023_021f2a48_2*)var11)->pStatus_130_ & 1) {
                 if (!(((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ & 1)) {
                     ((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ |= 1;
                 }

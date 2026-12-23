@@ -8,7 +8,7 @@ enum { Enum_020a8b0c_14076 = 0x36fc };
 #include <std_library_functions.h>
 #include "Resource/GameResources.h"
 struct Struct_020a8b0c { char unknown_0_[4]; unsigned char unknown_4_; char unknown_5_[3]; int unknown_8_, unknown_c_, unknown_10_; signed char unknown_14_; };
-struct Struct_020a8b0c_2 { Object3D unknown_0_; short unknown_ac_, unknown_ae_; };
+struct Struct_020a8b0c_2 { Object3D unknown_0_; short unknown_ac_, targetFacing_ae_; };
 struct Struct_020a8b0c_3 { char unknown_0_[0xc]; unsigned char unknown_c_; };
 struct QueueNode_02015438;
 struct Struct_020874bc;
@@ -51,7 +51,7 @@ extern "C" ARM void func_020a8b0c(Struct_020a8b0c* arg0, int arg1) {
     }
     var1->unknown_ac_ = var6;
     if (var6 < 0) {
-        int var7 = var1->unknown_ae_;
+        int var7 = var1->targetFacing_ae_;
         SetFacingInstantly_02033874((Struct_02033834*)var1, var7+labs(var6));
         func_020874bc(var3, arg0->unknown_14_);
         int var8 = arg0->unknown_14_;

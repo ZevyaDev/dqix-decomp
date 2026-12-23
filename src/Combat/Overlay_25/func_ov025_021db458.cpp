@@ -8,7 +8,7 @@ struct BattleAction_ov000_0215440c_2;
 struct BattleAction_ov000_0215440c;
 struct Struct_ov025_021db458 { char unknown_0_[0x20]; unsigned short unknown_20_; char unknown_22_[0xe]; Struct_ov025_021db458* unknown_30_; };
 struct Struct_ov025_021db458_2 { char unknown_0_[0xe]; short unknown_e_[4]; char unknown_16_; unsigned char unknown_17_; char unknown_18_[8]; Struct_ov025_021db458_2* unknown_20_; };
-struct Struct_ov025_021db458_3 { char unknown_0_[4]; short unknown_4_; char unknown_6_[0x3e]; Struct_02014900 unknown_44_; };
+struct Struct_ov025_021db458_3 { char unknown_0_[4]; short objectIndex_4_; char unknown_6_[0x3e]; Struct_02014900 unknown_44_; };
 
 struct Struct_ov025_021db458_4 {
 #if defined(jpn)
@@ -67,9 +67,9 @@ extern "C" ARM void func_ov025_021db458(Struct_ov025_021db458_4* arg0) {
         var12 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var3, 0);
         Struct_ov025_021db458_2* var17 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var3, 0);
         Struct_ov025_021db458* var18 = var12;
-        int var19 = var14->unknown_4_;
+        int var19 = var14->objectIndex_4_;
         for (; var18; var18 = var18->unknown_30_) {
-            if (var18->unknown_20_ == var14->unknown_4_) goto next;
+            if (var18->unknown_20_ == var14->objectIndex_4_) goto next;
         }
         for (Struct_ov025_021db458_2* var20 = var17; var20; var20 = var20->unknown_20_) {
             short* var21 = var20->unknown_e_;
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov025_021db458(Struct_ov025_021db458_4* arg0) {
             for (var22 = var12; var22; var22 = var22->unknown_30_) {
                 if (var22->unknown_20_ == *var16) { var23 = 0; break; }
             }
-            if (!var23 || *var16 == var14->unknown_4_) continue;
+            if (!var23 || *var16 == var14->objectIndex_4_) continue;
             GameObject* var24 = var13->GetGameObjectByIndex(*var16);
             if (!var24) continue;
             var0 = var7->obj3D_.GetRadius();

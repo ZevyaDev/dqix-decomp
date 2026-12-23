@@ -153,10 +153,10 @@ struct Struct_ov012_02188640_6
     char unknown_0_[0xac];
     char unknown_ac_[0x133c - 0xac];
     char unknown_133c_[0x1370 - 0x133c];
-    unsigned char unknown_1370_;
+    unsigned char step_1370_;
     unsigned char unknown_1371_;
     char unknown_1372_[0x13a0 - 0x1372];
-    unsigned char unknown_13a0_;
+    unsigned char isCursorShown_13a0_;
     char unknown_13a1_[0x13d8 - 0x13a1];
     int unknown_13d8_[6];
     char unknown_13f0_[0x1400 - 0x13f0];
@@ -193,9 +193,9 @@ static inline Struct_ov012_02188640_2* inline_ov012_02188640_2(GameState* arg0)
 // USA: func_ov012_02188640
 extern "C" ARM void func_ov012_02188640(Struct_ov012_02188640_6* arg0)
 {
-    if (arg0->unknown_1370_ == 0)
+    if (arg0->step_1370_ == 0)
     {
-        arg0->unknown_13a0_ = 0;
+        arg0->isCursorShown_13a0_ = 0;
         GameState* var8 = GameState::GetInstance();
         unsigned int var9;
         if (!inline_ov012_02188640_2(var8)->unknown_3_6_)
@@ -218,12 +218,12 @@ extern "C" ARM void func_ov012_02188640(Struct_ov012_02188640_6* arg0)
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_ac_, 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218a574((char*)arg0);
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 1)
+    else if (arg0->step_1370_ == 1)
     {
-        arg0->unknown_13a0_ = 1;
+        arg0->isCursorShown_13a0_ = 1;
         arg0->unknown_13d8_[5] = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_ac_);
         if (func_ov023_021e6448(arg0))
             arg0->unknown_13d8_[5] = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_ac_);

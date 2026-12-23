@@ -9,7 +9,7 @@ struct Struct_ov001_02157570_2 {
 };
 struct Struct_ov001_02157570 {
     int unknown_0_;
-    int unknown_4_;
+    int y_4_;
     int unknown_8_;
 };
 

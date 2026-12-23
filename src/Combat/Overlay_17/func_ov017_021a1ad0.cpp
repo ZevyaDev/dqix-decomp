@@ -16,9 +16,9 @@ struct FieldMonster_02076a8c_2;
 struct Struct_ov017_021a1ad0 {
     Object3D unknown_0_;
     char unknown_ac_[0x130 - 0xac];
-    int unknown_130_;
+    int state_130_;
     char unknown_134_[0x17d - 0x134];
-    unsigned char unknown_17d_;
+    unsigned char monsterFlags_17d_;
 };
 struct Struct_ov017_021a1ad0_2 {
     Vector3fix unknown_0_;
@@ -70,8 +70,8 @@ extern "C" ARM void func_ov017_021a1ad0() {
                 if (!var9 || !var9->unknown_0_.IsVisible()) continue;
                 UpdateFieldMonster_02076b58((FieldMonster_02076a8c_2*)var9);
                 int var10 = 1;
-                if ((var9->unknown_17d_ & 2) || (var9->unknown_17d_ & 4) || func_0201b5d8(*var3)) var10 = 0;
-                if (var9->unknown_17d_ & 8) var10 = 0;
+                if ((var9->monsterFlags_17d_ & 2) || (var9->monsterFlags_17d_ & 4) || func_0201b5d8(*var3)) var10 = 0;
+                if (var9->monsterFlags_17d_ & 8) var10 = 0;
                 if (!var10) continue;
                 int var11;
                 {
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov017_021a1ad0() {
                     }
                 }
 collisionComplete:
-                if (var11 && var9->unknown_130_ != 8 && var9->unknown_130_ != 9) {
+                if (var11 && var9->state_130_ != 8 && var9->state_130_ != 9) {
                     InitFieldMonster_02076a8c(var9);
                     var9->unknown_0_.MakeHidden();
                     if (IsLocalWirelessOn_0202b7d8(var2) && var6) {

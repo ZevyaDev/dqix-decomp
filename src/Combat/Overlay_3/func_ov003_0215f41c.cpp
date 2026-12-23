@@ -9,7 +9,7 @@ extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_ov003_0215f41c {
     void* unknown_0_;
-    void* unknown_4_;
+    void* pKeyList_4_;
     char unknown_8_[0x18 - 8];
     int unknown_18_;
     short unknown_1c_;
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov003_0215f41c(struct Struct_ov003_0215f41c* arg0, char
     arg0->unknown_1e_ = 1;
     arg0->unknown_20_ = 0;
     var0 = func_020d2ff0(arg1);
-    char* var3 = (char*)arg0->unknown_4_;
+    char* var3 = (char*)arg0->pKeyList_4_;
     var2 = *(short*)(var3 + 6);
     var1 = *(char**)(var3 + 0);
     for (short var4 = 0; var4 < var2; var4++, var1 += 0x14) {

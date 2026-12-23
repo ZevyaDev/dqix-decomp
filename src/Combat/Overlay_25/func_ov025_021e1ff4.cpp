@@ -6,7 +6,7 @@ extern "C" void SetCombatantReservedCell_020493dc(unsigned char* combatant, unsi
 
 struct Struct_ov025_021e1ff4 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
 };
 
 struct Struct_ov025_021e1ff4_2 {
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov025_021e1ff4(unsigned char* arg0, int arg1, unsigned 
         for (int var1 = 0; var1 < arg6; var1++) {
             unsigned char* var2 = arg5[var1].unknown_8_;
             int var3 = arg5[var1].unknown_0_;
-            if (var3 == arg3->unknown_4_ || var3 == arg4->unknown_4_) {
+            if (var3 == arg3->objectIndex_4_ || var3 == arg4->objectIndex_4_) {
                 continue;
             }
             int var4 = GetCombatantReservedCell_020493ec(var2);

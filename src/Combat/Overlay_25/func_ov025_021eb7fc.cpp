@@ -21,7 +21,7 @@ struct Struct_ov025_021eb7fc_2 {
 
 struct Struct_ov025_021eb7fc_3 {
     char unknown_0_[0xae];
-    short unknown_ae_;
+    short targetFacing_ae_;
 };
 
 struct Struct_ov025_021eb7fc_4 {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
                 struct Struct_ov025_021eb7fc_3* var7 = (Struct_ov025_021eb7fc_3*)var0->GetCombatantByIndex(var5->unknown_20_);
                 if (var7 != 0) {
                     FaceGameObject_02033920(var7, var6->unknown_e_, 0);
-                    SetFacingInstantly_02033874((struct Struct_02033834*)var7, var7->unknown_ae_);
+                    SetFacingInstantly_02033874((struct Struct_02033834*)var7, var7->targetFacing_ae_);
                 }
             }
         }

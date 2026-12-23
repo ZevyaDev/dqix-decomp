@@ -26,7 +26,7 @@ struct Struct_ov017_0219ff58_2 {
 
 struct Struct_ov017_0219ff58_3 {
     unsigned char unknown_0_[0x130];
-    Struct_ov017_0219ff58_2* unknown_130_;
+    Struct_ov017_0219ff58_2* pStatus_130_;
 #if defined(jpn)
     unsigned char unknown_134_[0x180 - 0x134];
 #else
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov017_0219ff58(unsigned char* arg0, int arg1, int arg2, 
                 RestoreFullMP_020482bc((struct Struct_02010604_3*)var2);
                 var2->unknown_18c_ &= ~1;
                 SetMotion_02033b88((struct Struct_02010604*)var2, 0);
-                if (var2->unknown_130_->unknown_0_ & 1) {
+                if (var2->pStatus_130_->unknown_0_ & 1) {
                     SetFollowedObjectIndex_02039858((unsigned char*)var2, -1);
                     SetFollowLineIndex_0203986c((unsigned char*)var2, 0);
                     EnablePlayerControl_020397c0(var2);

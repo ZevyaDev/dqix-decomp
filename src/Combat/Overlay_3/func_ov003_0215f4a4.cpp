@@ -14,12 +14,12 @@ struct Struct_ov003_0215f4a4 {
 
 struct Struct_ov003_0215f4a4_2 {
     char unknown_0_[4];
-    struct Struct_ov003_0215f4a4* unknown_4_;
+    struct Struct_ov003_0215f4a4* pKeyList_4_;
 };
 
 // USA: func_ov003_0215f4a4
 extern "C" ARM struct Struct_ov003_0215f4a4_3* func_ov003_0215f4a4(struct Struct_ov003_0215f4a4_2* arg0, int arg1) {
-    struct Struct_ov003_0215f4a4* var0 = arg0->unknown_4_;
+    struct Struct_ov003_0215f4a4* var0 = arg0->pKeyList_4_;
     short var1 = var0->unknown_6_;
     struct Struct_ov003_0215f4a4_3* var2 = var0->unknown_0_;
     short var3 = 0;

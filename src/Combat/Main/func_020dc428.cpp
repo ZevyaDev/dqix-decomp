@@ -16,7 +16,7 @@ struct Struct_020dc428 {
 };
 struct Struct_020dc428_2 {
     unsigned char unknown_0_[Enum_020dc428_336];
-    struct Struct_020dc428* unknown_150_;
+    struct Struct_020dc428* pPartyMemberData_150_;
 };
 
 struct Struct_020dc428_3 {
@@ -35,7 +35,7 @@ extern "C" ARM int func_020dc428(void) {
         GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, var0.memberIndices_1_[var3]);
         if (var4 != 0) {
             int var5;
-            struct Struct_020dc428* var6 = ((struct Struct_020dc428_2*)var4)->unknown_150_;
+            struct Struct_020dc428* var6 = ((struct Struct_020dc428_2*)var4)->pPartyMemberData_150_;
             if (var6 != 0) {
                 var5 = var6->unknown_56b_0_ != 0;
             } else {

@@ -36,7 +36,7 @@ extern "C" void __clear(void* arg0, int arg1);
 
 struct Struct_ov000_02170db0_3 {
     char unknown_0_[4];
-    struct Struct_0201099c_3* unknown_4_;
+    struct Struct_0201099c_3* pStringList_4_;
     char unknown_8_[0x1c - 0x8];
     signed char unknown_1c_;
     char unknown_1d_[0x26 - 0x1d];
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov000_02170db0(struct Struct_ov000_02170db0_3* arg0) {
     arg0->unknown_50_.unknown_10_ = 1;
     if (IsPanelMemberIncapacitated_ov000_021719f8((int*)arg0)) {
 #if defined(jpn)
-        char* var4 = (char*)((int)((StringList*)(arg0->unknown_4_))->GetString(func_ov000_02171a74(arg0)));
+        char* var4 = (char*)((int)((StringList*)(arg0->pStringList_4_))->GetString(func_ov000_02171a74(arg0)));
         if (var4 != NULL) {
             SetSpriteText_0203c108(&arg0->unknown_50_, var4);
         }
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov000_02170db0(struct Struct_ov000_02170db0_3* arg0) {
         }
 #endif
     } else if (var3 != NULL && (signed char)var3->unknown_94c_ != 5 && arg0->unknown_1c_ != 6) {
-        char* var6 = (char*)((int)((StringList*)(arg0->unknown_4_))->GetString((short)((signed char)var3->unknown_94c_ + 0x753e)));
+        char* var6 = (char*)((int)((StringList*)(arg0->pStringList_4_))->GetString((short)((signed char)var3->unknown_94c_ + 0x753e)));
         if (var6 != NULL) {
             SetSpriteText_0203c108(&arg0->unknown_50_, var6);
         } else {
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov000_02170db0(struct Struct_ov000_02170db0_3* arg0) {
 #endif
         }
     } else if (arg0->unknown_1c_ == 6) {
-        SetSpriteText_0203c108(&arg0->unknown_50_, (char*)((int)((StringList*)(arg0->unknown_4_))->GetString(0x7531)));
+        SetSpriteText_0203c108(&arg0->unknown_50_, (char*)((int)((StringList*)(arg0->pStringList_4_))->GetString(0x7531)));
     } else {
         SetSpriteText_0203c108(&arg0->unknown_50_, data_ov000_02183ff4);
     }

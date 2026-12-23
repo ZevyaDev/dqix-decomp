@@ -20,7 +20,7 @@ struct Struct_ov017_021c9954 {
 
 struct Struct_ov017_021c9954_2 {
     char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char isRunning_3_;
 };
 
 struct Struct_ov017_021c9954_3 {
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov017_021c9954(int arg0, int arg1, int arg2, int arg3) 
         }
     }
 
-    if (arg3 > -1 && var2->unknown_3_ == 0) {
+    if (arg3 > -1 && var2->isRunning_3_ == 0) {
         signed char var8;
         signed char var9[7];
         GetLeaderGroupOfMember_020dc548(arg3, var9, &var8);

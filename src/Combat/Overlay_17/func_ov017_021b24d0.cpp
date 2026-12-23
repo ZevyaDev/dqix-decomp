@@ -44,7 +44,7 @@ struct Struct_ov017_021b24d0_2 {
 
 struct Struct_ov017_021d83f0_6 {
     int unknown_0_;
-    char* unknown_4_;
+    char* pCurrentMenu_4_;
 };
 
 extern Struct_ov017_021d83f0_6 data_ov017_021d83f0;
@@ -87,23 +87,23 @@ extern "C" ARM int func_ov017_021b24d0(Struct_ov017_021b24d0_3* arg0) {
     LoadOverlay_020a1940(OVERLAY_ID(11));
     PushSubOverlay_020a1ef0(1);
     func_020a1df8(4);
-    data_ov017_021d83f0.unknown_4_ = (char*)arg0->unknown_10_.Allocate(0x1e0);
-    if (data_ov017_021d83f0.unknown_4_ == NULL) {
+    data_ov017_021d83f0.pCurrentMenu_4_ = (char*)arg0->unknown_10_.Allocate(0x1e0);
+    if (data_ov017_021d83f0.pCurrentMenu_4_ == NULL) {
         func_020c9be0();
     }
-    func_ov011_0218438c(data_ov017_021d83f0.unknown_4_);
-    InitMenuScript_ov011_02184550(data_ov017_021d83f0.unknown_4_, &arg0->unknown_10_, var4, var3);
+    func_ov011_0218438c(data_ov017_021d83f0.pCurrentMenu_4_);
+    InitMenuScript_ov011_02184550(data_ov017_021d83f0.pCurrentMenu_4_, &arg0->unknown_10_, var4, var3);
     if (arg0->unknown_30_ != NULL) {
-        arg0->unknown_30_(&arg0->unknown_10_, data_ov017_021d83f0.unknown_4_);
+        arg0->unknown_30_(&arg0->unknown_10_, data_ov017_021d83f0.pCurrentMenu_4_);
     }
     unsigned int var5 = arg0->unknown_10_.GetMaxPossibleAllocation();
-    CreateMenuHeap_ov011_021845c8(data_ov017_021d83f0.unknown_4_, arg0->unknown_10_.Allocate(var5), var5);
-    InitMenuTextureArena_ov011_02184640(data_ov017_021d83f0.unknown_4_, ((Struct_ov017_021b24d0_2*)((char*)var0 + Enum_ov017_021b24d0_716))->unknown_c40_);
+    CreateMenuHeap_ov011_021845c8(data_ov017_021d83f0.pCurrentMenu_4_, arg0->unknown_10_.Allocate(var5), var5);
+    InitMenuTextureArena_ov011_02184640(data_ov017_021d83f0.pCurrentMenu_4_, ((Struct_ov017_021b24d0_2*)((char*)var0 + Enum_ov017_021b24d0_716))->unknown_c40_);
     var1->RemoveTask(arg0->unknown_c_);
 #if !defined(jpn)
     arg0->unknown_c_ = -1;
 #endif
-    UpdateMenu_ov011_02184694(data_ov017_021d83f0.unknown_4_);
+    UpdateMenu_ov011_02184694(data_ov017_021d83f0.pCurrentMenu_4_);
     if (!arg0->unknown_38_5_) {
         SetFlags04(var0, 0x609fe);
     }

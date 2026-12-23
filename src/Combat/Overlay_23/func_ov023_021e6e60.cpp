@@ -27,9 +27,9 @@ struct ProfileMenu_ov023_021e6e60 {
 #endif
 
 #if defined(jpn)
-    char unknown_1342_[0x1368 - 0x1342]; unsigned char unknown_13a0_;
+    char unknown_1342_[0x1368 - 0x1342]; unsigned char isCursorShown_13a0_;
 #else
-    char unknown_1372_[0x13a0 - 0x1372]; unsigned char unknown_13a0_;
+    char unknown_1372_[0x13a0 - 0x1372]; unsigned char isCursorShown_13a0_;
 #endif
 
 #if defined(jpn)
@@ -106,5 +106,5 @@ extern "C" ARM void ConfigureProfileMenuCursors_ov023_021e6e60(ProfileMenu_ov023
     SetMenuCursorIndex_0205bb04(&menu->windowManager_ac_.unknown_54_, cursorIndex);
     menu->windowManager_ac_.unknown_54_.unknown_40_ = 1;
     menu->windowManager_ac_.unknown_54_.unknown_41_ = 1;
-    menu->unknown_13a0_ = 0;
+    menu->isCursorShown_13a0_ = 0;
 }

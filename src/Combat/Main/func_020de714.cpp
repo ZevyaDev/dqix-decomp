@@ -12,7 +12,7 @@ extern "C" int ForEachItemFileEntry_020de7d0(Struct_020de714* fileTable, Type_02
 struct Struct_020de714_2 {
     char unknown_0_[8];
     unsigned int unknown_8_;
-    void* unknown_c_;
+    void* pEntries_c_;
     void* unknown_10_;
 };
 
@@ -21,7 +21,7 @@ extern "C" ARM int func_020de714(struct Struct_020de714_2* arg0, struct Struct_0
     *arg2 = 0;
     if (arg1 == 0) return 0;
     memcpy(arg0, arg1, 0xc);
-    arg0->unknown_c_ = (char*)arg1 + 0xc;
+    arg0->pEntries_c_ = (char*)arg1 + 0xc;
     arg0->unknown_10_ = (char*)arg1 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc);
     if ((unsigned int)arg0->unknown_8_ >> 31) {
         *arg2 = 1;

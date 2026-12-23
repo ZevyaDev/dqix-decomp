@@ -38,7 +38,7 @@ struct Struct_ov017_021d46a4 {
     char unknown_ac_[0xb8 - 0xac]; unsigned short unknown_b8_;
     char unknown_ba_[0x164 - 0xba];
     unsigned short unknown_164_; unsigned short unknown_166_; unsigned short unknown_168_; unsigned short unknown_16a_;
-    char unknown_16c_[0x17d - 0x16c]; unsigned char unknown_17d_;
+    char unknown_16c_[0x17d - 0x16c]; unsigned char monsterFlags_17d_;
 };
 struct Struct_ov017_021d46a4_2 { char unknown_0_[0x660]; char unknown_660_[4]; };
 struct Struct_ov017_021d46a4_3 {
@@ -50,7 +50,7 @@ struct Struct_ov017_021d46a4_3 {
     char unknown_31f4_[0x36fc - 0x31f4]; Queue_02046b38* unknown_36fc_;
     char unknown_3700_[0x3718 - 0x3700]; QueueNode_02046b38_2* unknown_3718_;
 };
-struct Struct_0208fa8c { unsigned short unknown_0_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; };
 extern "C" Struct_0208fa8c* GetZone3D_02012fe4();
 extern "C" void* GetActiveZones_02027ca4();
 extern "C" Struct_0206ef40* FindCurrentActiveZone_02027cb0();
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* arg1) {
     int var5;
     GameObject* var6;
     QueueNode_02046b38_2* var7 = var1->unknown_3718_;
-    if (arg1->unknown_6_ != var2->unknown_0_) return;
+    if (arg1->unknown_6_ != var2->zoneId_0_) return;
     var4 = FindCurrentActiveZone_02027cb0();
     if (!var4) return;
     var5 = var4->unknown_2_0_ * 12 + 0x70 + arg1->unknown_8_0_;
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* arg1) {
     var9.x = arg1->unknown_16_ << 7;
     var9.y = arg1->unknown_18_ << 7;
     var9.z = arg1->unknown_1a_ << 7;
-    if (arg1->unknown_6_ == var2->unknown_0_) var9.y = GetGroundHeight_02018fbc(var2, &var9);
+    if (arg1->unknown_6_ == var2->zoneId_0_) var9.y = GetGroundHeight_02018fbc(var2, &var9);
     int var10 = 0x1000;
     Struct_0209be84_2* var11 = FindFieldEncounterMonster_0209be84(&var4->unknown_60_, arg1->unknown_a_, arg1->unknown_8_7_);
     if (var11) var10 = var11->scale_2_;
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* arg1) {
     var13->unknown_16a_ = arg1->unknown_4_;
     var13->unknown_168_ = arg1->unknown_8_7_;
     SetMotion_02033b88((Struct_02010604*)var6, 0);
-    var13->unknown_17d_ |= arg1->unknown_c_;
+    var13->monsterFlags_17d_ |= arg1->unknown_c_;
     var13->unknown_b8_ = arg1->unknown_e_;
     var13->unknown_164_ = arg1->unknown_10_;
     var13->unknown_166_ = arg1->unknown_d_;

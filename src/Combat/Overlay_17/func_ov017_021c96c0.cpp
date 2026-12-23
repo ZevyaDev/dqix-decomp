@@ -22,7 +22,7 @@ struct Struct_ov017_021c96c0 {
 };
 
 struct Struct_ov017_021c96c0_2 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
 #if defined(jpn)
     unsigned char unknown_2_[0x444 - 2];
 #else
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021c96c0(int arg0, Struct_ov017_021c96c0_4* arg1,
         int var4 = arg1->unknown_6_6_ ? 1 : 0;
         int var5 = arg1->unknown_6_7_ ? 1 : 0;
 
-        if (!(arg1->unknown_4_ == var0->unknown_0_ && var1.unknown_8_->unknown_130_ == 1) && !(var2.x == 0 && var2.y == 0 && var2.z == 0)) {
+        if (!(arg1->unknown_4_ == var0->currentZoneID_0_ && var1.unknown_8_->unknown_130_ == 1) && !(var2.x == 0 && var2.y == 0 && var2.z == 0)) {
             if (IsLocalWirelessGuest_0202c540(arg4)) {
                 if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1.unknown_8_) == 0) {
                     var1.unknown_8_->unknown_44_ = var2;
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov017_021c96c0(int arg0, Struct_ov017_021c96c0_4* arg1,
             }
         }
 
-        if (arg1->unknown_4_ == var0->unknown_0_ && var0->unknown_424_ == 0 && var1.unknown_8_->unknown_130_ != 1 &&
+        if (arg1->unknown_4_ == var0->currentZoneID_0_ && var0->unknown_424_ == 0 && var1.unknown_8_->unknown_130_ != 1 &&
             !(var2.x == 0 && var2.y == 0 && var2.z == 0)) {
             if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1.unknown_8_)) {
                 var2 = var1.unknown_8_->unknown_44_;

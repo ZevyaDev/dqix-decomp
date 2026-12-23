@@ -14,7 +14,7 @@ struct Struct_ov024_021e62cc {
 struct Struct_ov024_021e62cc_2 { char unknown_0_[0xc]; short unknown_c_; };
 struct Struct_ov024_021e62cc_3 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
 };
 struct Struct_ov024_021e62cc_4 {
 #if defined(jpn)
@@ -22,7 +22,7 @@ struct Struct_ov024_021e62cc_4 {
 #else
     char unknown1_0_[0x150];
 #endif
-    unsigned char* unknown_150_;
+    unsigned char* pPartyMemberData_150_;
 };
 struct Struct_ov024_021e62cc_5 { char unknown_0_[0x10]; int unknown_10_; };
 struct Struct_ov024_021e62cc_6 {
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, in
             if (func_ov024_021e67b0(var19)) {
                 var17 = 0.25f;
                 var21 = 1;
-            } else if (func_02085400(((struct Struct_ov024_021e62cc_4*)var19)->unknown_150_)) {
+            } else if (func_02085400(((struct Struct_ov024_021e62cc_4*)var19)->pPartyMemberData_150_)) {
                 if (NextRandomMax(var20, 100) < 50) {
                     var17 = 0.2f;
                     var21 = 1;
@@ -130,7 +130,7 @@ extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, in
         }
         if (var22 <= 0) continue;
         unsigned long long var23 = 0;
-        short var24 = ApplyDamage_ov000_0215a004(arg0->pBattle_10_, ((struct Struct_ov024_021e62cc_3*)var16)->unknown_4_, arg1, var22, &var23, arg2, 0, 0);
+        short var24 = ApplyDamage_ov000_0215a004(arg0->pBattle_10_, ((struct Struct_ov024_021e62cc_3*)var16)->objectIndex_4_, arg1, var22, &var23, arg2, 0, 0);
         struct ActionResult_ov000_021584e8* var25 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
         if (!var25) return;
         AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var25, SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x1b4, 0x22b));

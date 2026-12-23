@@ -165,7 +165,7 @@ struct Struct_ov017_021bc77c_3 {
     unsigned short nextEventId_11a_;
     unsigned char unknown_11c_[0x1c];
     SafeAllocator* pQuestDisplayAllocator_138_;
-    unsigned char unknown_13c_;
+    unsigned char hostSyncType_13c_;
     unsigned char unknown_13d_[3];
     unsigned short hostZoneId_140_;
     unsigned short unknown_142_;
@@ -327,9 +327,9 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         }
         if (IsLocalWirelessGuest_0202c540(wireless)) {
             int isBattleCancelled = 0;
-            if (eventTask->unknown_13c_ == 2) {
+            if (eventTask->hostSyncType_13c_ == 2) {
                 if (battleManager[2]) isBattleCancelled = 1;
-            } else if (eventTask->unknown_13c_ == 1) {
+            } else if (eventTask->hostSyncType_13c_ == 1) {
                 if (battleManager[2] && !func_0206dfb0((int)flagManager, flagManager + 0x8c, eventTask->unknown_148_ + 0x38e)) {
                     if (eventTask->unknown_148_ == 0xffff) {
                         if (eventTask->hostSyncEventId_14c_ != *(unsigned short*)((unsigned char*)eventTask + 0x18)) isBattleCancelled = 1;
@@ -337,7 +337,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                         isBattleCancelled = 1;
                     }
                 }
-            } else if (eventTask->unknown_13c_ == 0) {
+            } else if (eventTask->hostSyncType_13c_ == 0) {
                 if (battleManager[2]) {
                     int scriptedBattleId = *(int*)(func_ov017_021b8478(battleManager) + 0xc);
                     if (scriptedBattleId != (short)eventTask->unknown_146_) isBattleCancelled = 1;
@@ -356,7 +356,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             }
         }
     } else {
-        eventTask->unknown_13c_ = 2;
+        eventTask->hostSyncType_13c_ = 2;
     }
     unsigned char* zoneEntry = GetZoneEntry_0200fd0c(gameState);
     void* eventSyncTable = GetEventSyncTable_020e3808();
@@ -421,7 +421,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             unsigned char var38 = 0;
             unsigned short zoneId = *zone;
             if (!IsLocalWirelessGuest_0202c540(wireless)) { isReceivedEventStarted = 0; goto checked; }
-            if (eventTask->unknown_13c_ != 1) { isReceivedEventStarted = 0; goto checked; }
+            if (eventTask->hostSyncType_13c_ != 1) { isReceivedEventStarted = 0; goto checked; }
             if (eventTask->hostZoneId_140_ != zoneId && eventTask->unknown_142_ != zoneId) { isReceivedEventStarted = 0; goto checked; }
             if (!eventTask->unknown_144_) { isReceivedEventStarted = 0; goto checked; }
             if (func_0206dfb0((int)guestFlagManager, guestFlagManager + 0x8c, eventTask->unknown_148_ + 0x38e)) { isReceivedEventStarted = 0; goto checked; }
@@ -469,7 +469,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         func_ov017_021bb0c4((unsigned char*)eventTask);
         return 0;
     } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless) && firstPartyMember && (currentZoneId = *zone, currentZoneId == firstPartyMember->obj3D_.GetField06()) &&
-               eventTask->unknown_13c_ == 0 && (short)eventTask->unknown_146_ >= 0) {
+               eventTask->hostSyncType_13c_ == 0 && (short)eventTask->unknown_146_ >= 0) {
         func_ov017_021b8bb0((short)eventTask->unknown_146_);
     } else if (eventTask->isZoneEntryEvent_9c_ && eventTask->zoneEntryEventZoneId_a2_ != *zone) {
         InitZoneEntry_02070378((char*)zoneEntry);

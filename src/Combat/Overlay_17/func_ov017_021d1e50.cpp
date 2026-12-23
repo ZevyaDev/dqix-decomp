@@ -16,7 +16,7 @@ struct Struct_ov017_021d1e50_2 {
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac { char unknown_0_[8]; };
 struct Struct_ov017_021d1e50_3 : QueueNode_0201bdac {
-    unsigned short unknown_8_;
+    unsigned short eventId_8_;
 #if defined(jpn)
     char unknown_a_[0xf7];
 #else
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_021d1e50(int arg0, Struct_ov017_021cd748_6* arg1,
         var3 = arg1->unknown_8_;
         int var7 = arg1->unknown_a_;
         if (!var3) { var3 = var7; var7 = 0; }
-        var5->unknown_8_ = var3;
+        var5->eventId_8_ = var3;
         func_ov017_021bbbf8(var5, var7);
         if (GetStoryChapter_0201079c((char*)arg2) >= 0x13 && var3 == 0x7345 && (unsigned int)(var2 - 0x1901) <= 3) var5->unknown_105_ = 1;
         AppendToQueue_020469b4(var4, var5);

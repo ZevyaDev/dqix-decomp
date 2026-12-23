@@ -25,7 +25,7 @@ struct Struct_ov003_0215e9ec {
 
 struct Struct_ov003_0215e8f4 {
     struct Struct_ov003_0215e9ec* unknown_0_;
-    struct Struct_ov003_0215e824* unknown_4_;
+    struct Struct_ov003_0215e824* pKeyList_4_;
     char unknown_8_[0x19];
     unsigned char unknown_21_;
 };
@@ -106,5 +106,5 @@ extern "C" ARM void func_ov003_0215e9ec(struct Struct_ov003_0215e8f4* arg0, int 
         }
     }
 
-    arg0->unknown_0_ = func_ov003_0215e824(arg0->unknown_4_, var5);
+    arg0->unknown_0_ = func_ov003_0215e824(arg0->pKeyList_4_, var5);
 }

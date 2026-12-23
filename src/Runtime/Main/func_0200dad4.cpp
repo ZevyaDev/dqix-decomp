@@ -8,7 +8,7 @@ struct Struct_0200dad4_2 {
 
 struct Struct_0200dad4 {
     char* unknown_0_;
-    char* unknown_4_;
+    char* pUnwindData_4_;
     char* unknown_8_;
     Struct_0200dad4_2* unknown_c_;
     Struct_0200dad4_2* unknown_10_;
@@ -31,7 +31,7 @@ extern "C" ARM void func_0200dad4(char* arg0, Struct_0200dad4* arg1) {
     unsigned long var5;
     unsigned long var6;
 
-    arg1->unknown_4_ = 0;
+    arg1->pUnwindData_4_ = 0;
     arg1->unknown_8_ = 0;
 
     if (!func_0200f29c(arg1, arg0))
@@ -42,14 +42,14 @@ extern "C" ARM void func_0200dad4(char* arg0, Struct_0200dad4* arg1) {
         return;
 
     if ((var0->unknown_4_ & 1) != 0)
-        arg1->unknown_4_ = (char*)&var0->unknown_8_;
+        arg1->pUnwindData_4_ = (char*)&var0->unknown_8_;
     else
-        arg1->unknown_4_ = var0->unknown_8_;
+        arg1->pUnwindData_4_ = var0->unknown_8_;
 
     arg1->unknown_0_ = var0->unknown_0_;
     var2 = arg0 - var0->unknown_0_;
 
-    var1 = func_0200f2bc(arg1->unknown_4_);
+    var1 = func_0200f2bc(arg1->pUnwindData_4_);
 
     for (var3 = 0;;) {
         var1 = func_0200d9e4(var1, &var4);
@@ -65,5 +65,5 @@ extern "C" ARM void func_0200dad4(char* arg0, Struct_0200dad4* arg1) {
             break;
     }
 
-    arg1->unknown_8_ = arg1->unknown_4_ + var6;
+    arg1->unknown_8_ = arg1->pUnwindData_4_ + var6;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_0208fa8c { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short unknown_2_; };
 struct Struct_02017a94;
 struct Struct_02097ec8_2 {
     char unknown_0_[0x1b3c];
@@ -16,10 +16,10 @@ extern "C" int func_0201bd74(Struct_02017a94* arg0, unsigned int arg1, int arg2)
 // USA: func_02098080
 extern "C" ARM int func_02098080(Struct_02097ec8_2* arg0) {
     Struct_0208fa8c* var0 = GetZone3D_02012fe4();
-    int var1 = var0->unknown_0_;
+    int var1 = var0->zoneId_0_;
     int var2, var3;
     var3 = arg0->unknown_1b3c_;
-    var2 = _s32_div_f(var0->unknown_0_, 100) - 500;
+    var2 = _s32_div_f(var0->zoneId_0_, 100) - 500;
 
     if (!IsQuestersRestZone_020981e4((int)arg0, var1)) return 0;
     if (func_02098240((int)arg0, var1)) return 0;

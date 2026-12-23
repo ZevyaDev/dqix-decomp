@@ -17,9 +17,9 @@ struct Struct_ov003_021552b8_2 {
     char unknown_14_[0x28 - 0x14];
     void *unknown_28_;
     char unknown_2c_[LOW_REGION(0x868,0x998) - 0x2c];
-    int unknown_998_;
+    int isOpen_998_;
     int unknown_99c_;
-    int unknown_9a0_;
+    int messageState_9a0_;
 };
 
 struct Struct_ov003_021552b8_3 {
@@ -139,11 +139,11 @@ extern "C" ARM void func_ov003_021552b8(Struct_ov003_021552b8_5 *arg0) {
         SetMessageString_02046574((Struct_02046574_2*)var0, 3, (char*)(((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_e4_))->GetString((short) (var7 + 0x34)))));
         StartMessage_0204500c(var0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_e4_))->GetString(var1)), 0, 0xe3);
 #endif
-        var0->unknown_998_  = 1;
+        var0->isOpen_998_  = 1;
         var0->unknown_99c_ = 1;
         arg0->unknown_1fa_++;
     } else if (arg0->unknown_1fa_ == 1) {
-        if (var0->unknown_998_ == 0) {
+        if (var0->isOpen_998_ == 0) {
             arg0->unknown_1ec_  = arg0->unknown_1ee_;
             arg0->unknown_1ee_ = -1;
             arg0->unknown_1f8_   = 7;
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov003_021552b8(Struct_ov003_021552b8_5 *arg0) {
                 arg0->unknown_1f8_ = 5;
                 arg0->unknown_1f9_  = 0;
             }
-        } else if (var0->unknown_9a0_ == 3) {
+        } else if (var0->messageState_9a0_ == 3) {
             arg0->unknown_1ec_  = arg0->unknown_1ee_;
             arg0->unknown_1ee_ = -1;
             if (arg0->unknown_1ec_ < 0 && (arg0->unknown_1fc_ & 2)) {

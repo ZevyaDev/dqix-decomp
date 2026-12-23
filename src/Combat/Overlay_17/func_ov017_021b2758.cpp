@@ -29,7 +29,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void func_ov017_0219bd1c(int, int, int, int);
 
-struct Struct_ov017_021d83f0_8 { unsigned int unknown_0_; int unknown_4_; };
+struct Struct_ov017_021d83f0_8 { unsigned int unknown_0_; int pCurrentMenu_4_; };
 extern Struct_ov017_021d83f0_8 data_ov017_021d83f0;
 
 struct Struct_ov017_021b2758 { unsigned char unknown_0_[0x90]; int unknown_90_; unsigned char unknown_94_[4]; int unknown_98_; };
@@ -63,10 +63,10 @@ extern "C" ARM int func_ov017_021b2758(Struct_ov017_021b2758_3* arg0) {
     GameResources* var1 = GetGameResources();
     SetCamera_020100c4(var0, arg0->unknown_44_);
 
-    if (data_ov017_021d83f0.unknown_4_ != 0) {
-        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 1)) arg0->unknown_38_.unknown1_0_.unknown_0_0_ = 1;
-        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 2)) arg0->unknown_38_.unknown_0_ |= 2;
-        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.unknown_4_, 4)) arg0->unknown_38_.unknown_0_ |= 4;
+    if (data_ov017_021d83f0.pCurrentMenu_4_ != 0) {
+        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.pCurrentMenu_4_, 1)) arg0->unknown_38_.unknown1_0_.unknown_0_0_ = 1;
+        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.pCurrentMenu_4_, 2)) arg0->unknown_38_.unknown_0_ |= 2;
+        if (TestMenuFieldUnloadFlags_ov011_021849bc((struct Menu_ov011_021849bc*)data_ov017_021d83f0.pCurrentMenu_4_, 4)) arg0->unknown_38_.unknown_0_ |= 4;
         func_ov017_021b2200((struct Struct_ov017_021a3ef0_12*)arg0);
         LoadFileTables_020a0c0c();
     }

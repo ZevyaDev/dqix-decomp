@@ -18,7 +18,7 @@ struct Struct_ov005_02154da8 {
     unsigned short unknown_0_; unsigned short unknown_2_0_ : 15; unsigned short unknown_3_7_ : 1;
     int unknown_4_; unsigned int unknown_8_0_ : 31; unsigned int unknown_b_7_ : 1;
 };
-struct Struct_020de5b0 { Struct_ov005_02154da8 unknown_0_; Struct_ov000_021700dc* unknown_c_; void* unknown_10_; };
+struct Struct_020de5b0 { Struct_ov005_02154da8 unknown_0_; Struct_ov000_021700dc* pEntries_c_; void* unknown_10_; };
 struct Struct_ov023_021dad8c_3 {
     short unknown_0_; unsigned short unknown_2_0_ : 4; unsigned short unknown_2_4_ : 12;
     unsigned int unknown_4_0_ : 7; unsigned int unknown_4_7_ : 4; unsigned int unknown_5_3_ : 12;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
     int var1 = 0;
     if (arg2) {
         memcpy(&var0, arg2, sizeof(Struct_ov005_02154da8));
-        var0.unknown_c_ = (Struct_ov000_021700dc*)(arg2 + 1);
+        var0.pEntries_c_ = (Struct_ov000_021700dc*)(arg2 + 1);
         unsigned short var2 = var0.unknown_0_.unknown_2_0_;
         unsigned short var3 = var0.unknown_0_.unknown_0_;
         int var4 = var0.unknown_0_.unknown_3_7_ ? 88 : 0;
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
         var0.unknown_10_ = (char*)arg2 + (var5 + 12);
         if (var0.unknown_0_.unknown_b_7_) var1 = 1;
         else {
-            Struct_ov000_021700dc* var6 = var0.unknown_c_;
+            Struct_ov000_021700dc* var6 = var0.pEntries_c_;
             int var7;
             unsigned short var8;
             if (var6 && (var8 = var0.unknown_0_.unknown_0_) && (unsigned int)ResolveItemNamePointer_020de574) {
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
     if (!var1) func_020de5b0(&var0);
     int var9 = var0.unknown_0_.unknown_0_;
     {
-        Struct_ov000_021700dc* var10 = var0.unknown_c_;
+        Struct_ov000_021700dc* var10 = var0.pEntries_c_;
         for (int var11 = 0; var11 < var9; ++var11, ++var10) {
             int var12 = var10->unknown_8_0_ <= 7 ? 1 : 0;
             if (var12) ++arg0->unknown_4_;
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
     Struct_ov023_021dad8c_3* var13 = (Struct_ov023_021dad8c_3*)arg1->Allocate(arg0->unknown_4_ * sizeof(Struct_ov023_021dad8c_3));
     arg0->unknown_0_ = var13;
     if (!var13) return;
-    Struct_ov000_021700dc* var14 = var0.unknown_c_;
+    Struct_ov000_021700dc* var14 = var0.pEntries_c_;
     for (int var15 = 0; var15 < var9; ++var15, ++var14) {
         int var16 = var14->unknown_8_0_ <= 7 ? 1 : 0;
         Struct_ov023_021dad8c* var17;
