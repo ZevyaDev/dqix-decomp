@@ -49,9 +49,9 @@ struct Struct_ov001_02164d14 {
     int unknown_18_;
     int unknown_1c_;
 };
-extern Struct_ov001_02164d14 data_ov001_02164d14;
+extern Struct_ov001_02164d14 gTimeOfDayDurations_ov001_02164d14;
 
-extern int data_ov001_02164d24[];
+extern int gTimeOfDayStartTimes_ov001_02164d24[];
 
 // USA: func_ov001_021603d8
 extern "C" ARM int func_ov001_021603d8(void* arg0) {
@@ -60,13 +60,13 @@ extern "C" ARM int func_ov001_021603d8(void* arg0) {
     int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     var1->unknown_98_ = var2;
     if (!(data_ov001_02165880.unknown_14_ & 1)) {
-        data_ov001_02164d14.unknown_10_ = data_ov001_02165880.unknown_0_;
-        data_ov001_02164d14.unknown_14_ = data_ov001_02165880.unknown_10_;
-        data_ov001_02164d14.unknown_18_ = data_ov001_02165880.unknown_30_;
-        data_ov001_02164d14.unknown_1c_ = data_ov001_02165880.unknown_2c_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_10_ = data_ov001_02165880.unknown_0_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_14_ = data_ov001_02165880.unknown_10_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_18_ = data_ov001_02165880.unknown_30_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_1c_ = data_ov001_02165880.unknown_2c_;
         data_ov001_02165880.unknown_14_ |= 1;
     }
-    var1->unknown_94_ = data_ov001_02164d24[var2];
+    var1->unknown_94_ = gTimeOfDayStartTimes_ov001_02164d24[var2];
 
     if (var0->unknown_410_ == 1) {
         if (var0->unknown_834_ != 0) {

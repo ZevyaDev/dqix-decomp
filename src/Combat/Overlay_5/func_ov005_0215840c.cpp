@@ -44,7 +44,7 @@ struct Struct_ov005_02153954 {
     ItemTable_0201099c_10* unknown_df4_;
 };
 
-extern "C" const unsigned char data_ov005_0215cc0c[];
+extern "C" const unsigned char gEquipMenuSlots_ov005_0215cc0c[];
 
 extern "C" int GetEquippedItem_02052df8(Struct_02052df8* gameObject, int slot);
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov005_0215840c(Struct_ov005_02153954* arg0, int arg1) {
     int var2 = 0;
     unsigned int var3 = var1->pPartyMemberData_150_->unknown_49c_0_;
     for (int var4 = 0; var4 < 7; var4++) {
-        unsigned char var5 = data_ov005_0215cc0c[var4];
+        unsigned char var5 = gEquipMenuSlots_ov005_0215cc0c[var4];
         int var6 = GetEquippedItem_02052df8(var1, var5);
         Struct_ov005_021556e4* var7 = FindItemData_020dedd0(arg0->unknown_df4_, var6);
         if (var7 == NULL)

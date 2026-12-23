@@ -9,13 +9,13 @@ struct Struct_ov027_021dd940_3 {
 	unsigned char unknown_29_;
 };
 
-extern Struct_ov027_021dd940_3 data_ov027_021dd940;
+extern Struct_ov027_021dd940_3 gMultibootHostInfoSender_ov027_021dd940;
 
 // USA: func_ov027_021dae1c
 extern "C" ARM void func_ov027_021dae1c(void) {
-	data_ov027_021dd940.unknown_25_ = 0;
-	data_ov027_021dd940.unknown_26_ = 0;
-	data_ov027_021dd940.unknown_27_ = 0;
-	data_ov027_021dd940.unknown_28_ = 0;
-	data_ov027_021dd940.unknown_29_ = 0;
+	gMultibootHostInfoSender_ov027_021dd940.unknown_25_ = 0;
+	gMultibootHostInfoSender_ov027_021dd940.unknown_26_ = 0;
+	gMultibootHostInfoSender_ov027_021dd940.unknown_27_ = 0;
+	gMultibootHostInfoSender_ov027_021dd940.unknown_28_ = 0;
+	gMultibootHostInfoSender_ov027_021dd940.unknown_29_ = 0;
 }

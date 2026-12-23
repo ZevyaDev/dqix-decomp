@@ -15,7 +15,7 @@ struct Struct_02111684_4 {
     DMACompletionCallback unknown_10_;
     int unknown_14_;
 };
-extern struct Struct_02111684_4 data_02111684;
+extern struct Struct_02111684_4 gGeometryFifoDMATransfer_02111684;
 
 // USA: func_020ca2ac
 extern "C" ARM void func_020ca2ac(int arg0, unsigned int arg1, unsigned int arg2, DMACompletionCallback arg3, int arg4) {
@@ -26,12 +26,12 @@ extern "C" ARM void func_020ca2ac(int arg0, unsigned int arg1, unsigned int arg2
         return;
     }
 
-    while (*(volatile int*)&data_02111684.unknown_0_ != 0) ;
+    while (*(volatile int*)&gGeometryFifoDMATransfer_02111684.unknown_0_ != 0) ;
 
-    *(volatile int*)&data_02111684.unknown_0_ = 1;
-    data_02111684.unknown_4_ = arg0;
-    data_02111684.unknown_10_ = arg3;
-    data_02111684.unknown_14_ = arg4;
+    *(volatile int*)&gGeometryFifoDMATransfer_02111684.unknown_0_ = 1;
+    gGeometryFifoDMATransfer_02111684.unknown_4_ = arg0;
+    gGeometryFifoDMATransfer_02111684.unknown_10_ = arg3;
+    gGeometryFifoDMATransfer_02111684.unknown_14_ = arg4;
 
     VerifyDMATimingChangePermitted_020c9fd0(arg0, 0x38000000);
     VerifyDMASource(arg0, arg1, arg2, 0);

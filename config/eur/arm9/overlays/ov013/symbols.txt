@@ -42,8 +42,8 @@ data_ov013_02187d88 kind:data(any) addr:0x02187d88
 data_ov013_02187d8a kind:data(any) addr:0x02187d8a
 data_ov013_02187d94 kind:data(any) addr:0x02187d94
 data_ov013_02187d98 kind:data(any) addr:0x02187d98
-data_ov013_02187d9c kind:data(any) addr:0x02187d9c
-data_ov013_02187da4 kind:data(any) addr:0x02187da4
+gSubScreenVocationIconMetatile_ov013_02187d9c kind:data(any) addr:0x02187d9c
+gMainScreenVocationIconMetatile_ov013_02187da4 kind:data(any) addr:0x02187da4
 data_ov013_02187dac kind:data(any) addr:0x02187dac
 data_ov013_02187db8 kind:data(any) addr:0x02187db8
 data_ov013_02187dc8 kind:data(any) addr:0x02187dc8

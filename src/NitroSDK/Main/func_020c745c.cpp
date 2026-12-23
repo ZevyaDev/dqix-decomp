@@ -2,7 +2,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern ProcessorContext* data_02111308;
-extern unsigned int data_0211155c[];
+extern unsigned int gMemoryArenaState_0211155c[];
 extern "C" char gDTCMData_027e0000[];
 extern "C" void SDK_IRQ_STACKSIZE(void);
 extern "C" void SDK_SYS_STACKSIZE(void);
@@ -51,7 +51,7 @@ extern "C" ARM void func_020c745c()
     SetSwitchContextProcB(NULL);
 
     PopulateContext(&data_02111314, (unsigned int)InterruptWaitLoopFunction, 0,
-        (unsigned int)data_0211155c, 0xc8, 0x1f);
+        (unsigned int)gMemoryArenaState_0211155c, 0xc8, 0x1f);
     data_021112e0.contextA.priority = 0x20;
     data_021112e0.contextA.blockState = CONTEXT_STATE_READY;
 }

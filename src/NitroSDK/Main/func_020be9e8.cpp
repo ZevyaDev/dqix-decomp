@@ -111,7 +111,7 @@ struct Struct_021103b0 {
 };
 
 extern Struct_021103b0 data_021103b0;
-extern SignedAllocatorList data_021103bc;
+extern SignedAllocatorList gFreeStreamBufferRequests_021103bc;
 extern Mutex data_021103c8;
 extern Struct_021103e0 data_021103e0[8];
 extern unsigned char data_02110560[];
@@ -132,9 +132,9 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
         return;
     }
     data_021103b0.unknown_0_ = 1;
-    data_021103bc.Initialize(0);
+    gFreeStreamBufferRequests_021103bc.Initialize(0);
     for (var2 = 0; var2 < 8; var2++)
-        data_021103bc.InsertAtEnd((SignedAllocatorHeader*)&data_021103e0[var2].unknown_0_);
+        gFreeStreamBufferRequests_021103bc.InsertAtEnd((SignedAllocatorHeader*)&data_021103e0[var2].unknown_0_);
     ZeroInitializeMutex(&data_021103c8);
     data_021103b0.unknown_8_ = data_02111020;
     for (var0 = 0; var0 < 4; ++var0) {

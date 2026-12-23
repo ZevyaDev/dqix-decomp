@@ -23,7 +23,7 @@ struct Struct_ov003_02180cb8 {
     void* unknown_0_;
     struct Struct_02000c9c_84* unknown_4_;
 };
-extern struct Struct_ov003_02180cb8 data_ov003_02180cb8;
+extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
 
 // USA: func_ov003_0215e628
 extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
     var0.unknown_2_ = ((Script::Parameter*)var1)->ToInt();
     var0.unknown_3_ = var0.unknown_1_ * var0.unknown_2_;
     signed char var2 = var0.unknown_3_;
-    short* var3 = (short*)((SafeAllocator*)data_ov003_02180cb8.unknown_0_)->Allocate(var2 * 2);
+    short* var3 = (short*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.unknown_0_)->Allocate(var2 * 2);
     var0.unknown_4_ = var3;
     if (var3 != NULL) {
         for (int var4 = 0; var4 < var2; var4++) {
@@ -44,6 +44,6 @@ extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
             var3++;
         }
     }
-    func_ov003_0215e898(data_ov003_02180cb8.unknown_4_, &var0);
+    func_ov003_0215e898(gKeyListScriptContext_ov003_02180cb8.unknown_4_, &var0);
     return 1;
 }

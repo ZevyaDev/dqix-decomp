@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern void *data_ov027_021e33ec;
+extern void *gMultibootParent_ov027_021e33ec;
 
 struct Struct_ov027_021da8d4_3 {
 	int unknown_0_[3];
@@ -36,14 +36,14 @@ extern "C" ARM int func_ov027_021da8d4(Struct_ov027_021da8d4_2 *arg0, Struct_ov0
 	if (var0 < 0) {
 		return 0;
 	}
-	int var1 = *(int *)((char *)data_ov027_021e33ec + 0x1000 + 0x318);
+	int var1 = *(int *)((char *)gMultibootParent_ov027_021e33ec + 0x1000 + 0x318);
 	int var2 = arg2 - arg1->unknown_c_[var0];
 	int var3 = var2 * var1;
 	Struct_ov027_021da8d4 *var4 = (Struct_ov027_021da8d4 *)((char *)arg3 + 0xc);
 	Struct_ov027_021da8d4 *var5 = var4 + var0;
 	int var6 = var5->unknown_8_ - var3;
 	arg0->unknown_4_ = var6;
-	int var7 = *(int *)((char *)data_ov027_021e33ec + 0x1000 + 0x318);
+	int var7 = *(int *)((char *)gMultibootParent_ov027_021e33ec + 0x1000 + 0x318);
 	if ((unsigned int)var6 > (unsigned int)var7) {
 		arg0->unknown_4_ = var7;
 	}

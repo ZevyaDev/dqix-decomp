@@ -6,15 +6,15 @@ struct Struct_02111684_5 {
     void (*unknown_10_)(void*);
     void* unknown_14_;
 };
-extern struct Struct_02111684_5 data_02111684;
+extern struct Struct_02111684_5 gGeometryFifoDMATransfer_02111684;
 
 // USA: func_020ca364
 extern "C" ARM void func_020ca364(void) {
     void (*var0)(void*);
     void* var1;
-    data_02111684.unknown_0_ = 0;
-    var0 = data_02111684.unknown_10_;
-    var1 = data_02111684.unknown_14_;
+    gGeometryFifoDMATransfer_02111684.unknown_0_ = 0;
+    var0 = gGeometryFifoDMATransfer_02111684.unknown_10_;
+    var1 = gGeometryFifoDMATransfer_02111684.unknown_14_;
     if (var0 != NULL) {
         var0(var1);
     }

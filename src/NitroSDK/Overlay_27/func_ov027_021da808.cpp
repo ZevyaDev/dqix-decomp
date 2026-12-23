@@ -2,7 +2,7 @@
 
 extern "C" unsigned int _u32_div_f(unsigned int arg0, unsigned int arg1);
 extern "C" int func_ov027_021daa34(int arg0, int arg1, int arg2);
-extern void *data_ov027_021e33ec;
+extern void *gMultibootParent_ov027_021e33ec;
 
 struct Struct_ov027_021da808 {
 	int unknown_0_[3];
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov027_021da808(Struct_ov027_021da808 *arg0, void *arg1) 
 	unsigned char var6 = 0;
 	do {
 		var4 = &var0[var6];
-		int var7 = *(int *)((char *)data_ov027_021e33ec + 0x1000 + 0x318);
+		int var7 = *(int *)((char *)gMultibootParent_ov027_021e33ec + 0x1000 + 0x318);
 		var5 = var4->unknown_8_;
 		unsigned int var8 = _u32_div_f(var5 + var7 - 1, var7);
 		unsigned short var9 = (unsigned short)(var1[var6] + (unsigned short)var8);

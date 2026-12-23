@@ -25,7 +25,7 @@ struct Struct_020c8854_2 {
     struct Struct_020c8854* unknown_10_;
 };
 
-extern struct Struct_020c8854_2* data_02111564[];
+extern struct Struct_020c8854_2* gArenaHeapTables_02111564[];
 
 // USA: func_020c8854
 extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
@@ -34,7 +34,7 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
     struct Struct_020c87ac* var2;
     int var3;
     var3 = DisableIRQInterrupts();
-    var0 = data_02111564[arg0];
+    var0 = gArenaHeapTables_02111564[arg0];
     if (var0 == 0) {
         SetIRQInterruptState(var3);
         return 0;

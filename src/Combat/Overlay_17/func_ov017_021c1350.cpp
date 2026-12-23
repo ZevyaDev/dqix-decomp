@@ -2,7 +2,7 @@
 
 struct QueueNode_0204693c { signed char type_0_, isFinished_1_, isQueued_2_, isRunning_3_; };
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
-extern int data_ov017_021d8478;
+extern int gAbbeyMenu_ov017_021d8478;
 
 struct Struct_ov017_021c12fc {
     QueueNode_0204693c unknown_0_;
@@ -17,7 +17,7 @@ struct Struct_ov017_021c12fc {
 extern "C" ARM void func_ov017_021c1350(Struct_ov017_021c12fc* arg0, unsigned char arg1, unsigned char arg2) {
     ResetQueueNode_0204693c(&arg0->unknown_0_);
     arg0->unknown_0_.type_0_ = 0x2e;
-    data_ov017_021d8478 = 0;
+    gAbbeyMenu_ov017_021d8478 = 0;
     arg0->unknown_1c_ = 0;
     arg0->unknown_1e_ = arg1;
     arg0->unknown_1f_ = arg2;

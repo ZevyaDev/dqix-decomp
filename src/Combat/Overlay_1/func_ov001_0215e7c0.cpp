@@ -35,7 +35,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 struct Struct_ov001_02153884 { int unknown_0_; int unknown_4_; };
 struct Struct_ov001_021658d8 { struct Struct_ov001_02153884* unknown_0_; int unknown_4_; };
 extern "C" void* func_ov001_02153884(struct Struct_ov001_021658d8* arg0, int arg1);
-extern struct Struct_ov001_021658d8 data_ov001_021658d8;
+extern struct Struct_ov001_021658d8 gEventMessageTable_ov001_021658d8;
 
 extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char* textWindow, int characterDataOffset, int windowId);
 
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov001_0215e7c0(void* arg0) {
     var1.unknown_c5_ = var2 | 0x10;
 
     int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    struct Struct_ov001_02153884* var4 = (struct Struct_ov001_02153884*)func_ov001_02153884(&data_ov001_021658d8, var3);
+    struct Struct_ov001_02153884* var4 = (struct Struct_ov001_02153884*)func_ov001_02153884(&gEventMessageTable_ov001_021658d8, var3);
     if (var4 == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return 0;

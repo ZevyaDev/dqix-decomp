@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern int data_ov027_021dd8b8[3];
+extern int gMultibootRomAreaTypes_ov027_021dd8b8[3];
 
 // USA: func_ov027_021da988
 extern "C" ARM int func_ov027_021da988(int arg0, unsigned int arg1, unsigned int arg2) {
-	int var0 = data_ov027_021dd8b8[arg0];
+	int var0 = gMultibootRomAreaTypes_ov027_021dd8b8[arg0];
 	if (var0 == 0) goto case0;
 	if (var0 == 1) goto case1;
 	if (var0 != 2) goto defaultCase;

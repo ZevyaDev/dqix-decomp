@@ -15,7 +15,7 @@ struct Struct_ov001_021658b8_7 {
     unsigned char unknown_8c_;
 };
 extern Struct_ov001_021658b8_7 data_ov001_021658b8;
-extern int data_ov001_021658d8;
+extern int gEventMessageTable_ov001_021658d8;
 
 // USA: func_ov001_0215e1cc
 extern "C" ARM int func_ov001_0215e1cc(void* arg0) {
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov001_0215e1cc(void* arg0) {
             return 0;
         }
     }
-    func_ov001_021537b0(&data_ov001_021658d8, data_ov001_021658b8.unknown_0_, var1, var2);
+    func_ov001_021537b0(&gEventMessageTable_ov001_021658d8, data_ov001_021658b8.unknown_0_, var1, var2);
     if (var3 != 0) {
         BackgroundLoader::RemoveLockGlobal();
     }

@@ -117,15 +117,15 @@ struct Struct_ov004_0215e5fc_3 {
 
 struct Struct_ov004_0215e5fc_4 { unsigned int :7; unsigned int unknown_0_7_ :4; };
 
-extern int data_ov004_0216fe3c[];
-extern unsigned char data_ov004_0216fdfc[];
+extern int gEquipMenuSlots_ov004_0216fe3c[];
+extern unsigned char gEquipMenuItemCategories_ov004_0216fdfc[];
 extern char data_ov004_021707e8[];
 extern char* data_ov004_021704a4[8][4];
 extern short data_ov004_02170818[];
 extern unsigned char data_ov004_02170814[];
 extern short data_ov004_02170888[][4];
 extern char data_ov004_02170524[];
-extern char data_ov004_02170525[];
+extern char gLineBreakText_ov004_02170525[];
 
 #if defined(jpn)
 extern int data_ov004_021705a4[];
@@ -243,12 +243,12 @@ extern "C" ARM void func_ov004_0215e5fc(void* arg0, int arg1) {
             if (var30 != 0) {
                 var21 = var26 + 0x488;
                 for (var23 = 0; var23 < 8; var23++) {
-                    var22 = *(short*)(var21 + data_ov004_0216fe3c[var23] * 2);
-                    if (var22 == data_ov004_02170888[var23][arg1] && data_ov004_0216fdfc[var23] != 1) continue;
+                    var22 = *(short*)(var21 + gEquipMenuSlots_ov004_0216fe3c[var23] * 2);
+                    if (var22 == data_ov004_02170888[var23][arg1] && gEquipMenuItemCategories_ov004_0216fdfc[var23] != 1) continue;
                     var25 = 1;
                     var19 = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)var30, var22);
                     if (var19 == 0) {
-                        var27 = data_ov004_0216fdfc[var23];
+                        var27 = gEquipMenuItemCategories_ov004_0216fdfc[var23];
                         UnequipCategory_02083738(var26, var27);
                         data_ov004_02170888[var23][arg1] = -1;
                         if (var22 < 0 && var23 == 0) {
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov004_0215e5fc(void* arg0, int arg1) {
             char* var40 = data_ov004_021704a4[var36][arg1];
             struct Struct_ov004_0215e5fc var41 = var37->inline_ov004_0215e5fc_9();
             int var42 = (var36 * 20) << 12;
-            if (func_020d2f88(var40, data_ov004_02170525)) {
+            if (func_020d2f88(var40, gLineBreakText_ov004_02170525)) {
                 var42 -= 0x5000;
             }
             var41.unknown_4_ = var42 + 0x15000;

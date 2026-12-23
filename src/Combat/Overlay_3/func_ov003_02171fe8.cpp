@@ -21,7 +21,7 @@ extern "C" void *func_0202ae18(void);
 extern "C" void GetFoundHost_0202bad4(void *wireless, unsigned char hostIndex);
 #endif
 
-extern const char *data_ov003_021805bc[];
+extern const char *gJapaneseGuestGreetings_ov003_021805bc[];
 
 struct Struct_ov003_02171fe8_4 {
     char unknown_0_[6];
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov003_02171fe8(Struct_ov003_02171fe8_3 *arg0, int arg1,
                 func_ov003_02170a7c((char *) &arg0->unknown_2a0_.unknown_0_, var0);
                 memset(&arg0->unknown_2a0_.unknown_0_, 0, 0xb);
                 func_020426bc(var0, (char *) &var2.unknown_0_, 1);
-                func_020426bc(data_ov003_021805bc[var5], (char *) &var2.unknown_6c_.unknown_0_[2], 1);
+                func_020426bc(gJapaneseGuestGreetings_ov003_021805bc[var5], (char *) &var2.unknown_6c_.unknown_0_[2], 1);
                 Struct_ov003_02171fe8_9 *var6 = (Struct_ov003_02171fe8_9 *) &var2.unknown_6c_;
                 if (var6->unknown_5_1_ >= 100) {
                     if (var6->unknown_5_1_ < 200) {

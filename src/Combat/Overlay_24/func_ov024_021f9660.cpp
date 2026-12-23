@@ -45,7 +45,7 @@ struct Struct_ov024_021f9660_3 {
 typedef void (Struct_ov024_021f9660_3::*Type_ov024_021f9660)();
 struct Struct_ov024_021ffeac { Type_ov024_021f9660 unknown_0_[79]; };
 extern Struct_ov024_021ffeac data_ov024_021ffeac;
-extern unsigned int data_ov024_02200150;
+extern unsigned int gIsActionHandlerTableInitialized_ov024_02200150;
 extern Type_ov024_021f9660 gNullMemberFunctionPointer_020e6d5c;
 extern "C" void* func_02053c6c(unsigned char*);
 extern "C" Struct_ov024_021f9660* FindActionData_02079e2c(char*, int);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov024_021f9660(Struct_ov024_021f9660_3* arg0) {
     GameObject* var0 = arg0->unknown_8_;
     func_02053c6c((unsigned char*)var0);
     ActionTables_02108e10* var1 = GetActionTables_020797dc();
-    if (!(data_ov024_02200150 & 1)) {
+    if (!(gIsActionHandlerTableInitialized_ov024_02200150 & 1)) {
         Type_ov024_021f9660 var2 = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_021ffeac.unknown_0_[0] = var2;
         data_ov024_021ffeac.unknown_0_[11] = var2;
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov024_021f9660(Struct_ov024_021f9660_3* arg0) {
         data_ov024_021ffeac.unknown_0_[60] = var2;
         data_ov024_021ffeac.unknown_0_[65] = var2;
         data_ov024_021ffeac.unknown_0_[66] = var2;
-        data_ov024_02200150 |= 1;
+        gIsActionHandlerTableInitialized_ov024_02200150 |= 1;
     }
     for (int var3 = 0; var3 < arg0->unknown_174_; ++var3) {
         Struct_ov024_021f9660* var4 = FindActionData_02079e2c((char*)var1, arg0->unknown_178_[var3].unknown_0_);

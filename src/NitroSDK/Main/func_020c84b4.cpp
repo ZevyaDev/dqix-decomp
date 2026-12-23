@@ -8,7 +8,7 @@ extern "C" unsigned int func_020c7dcc();
 extern "C" void func_020c8a2c(unsigned int arg0);
 extern "C" void func_020c8a34(unsigned int arg0);
 
-extern int data_0211155c;
+extern int gMemoryArenaState_0211155c;
 
 // USA: func_020c84b4
 extern "C" ARM void func_020c84b4(void) {
@@ -17,7 +17,7 @@ extern "C" ARM void func_020c84b4(void) {
     int var1 = func_020c862c(2);
     func_020c86e8(2, var1);
 
-    int var2 = *(int*)((char*)&data_0211155c + 0x4);
+    int var2 = *(int*)((char*)&gMemoryArenaState_0211155c + 0x4);
     if (var2 != 0) {
         unsigned int var3 = func_020c7dcc();
         if ((var3 & 0x3) != 0x1) {

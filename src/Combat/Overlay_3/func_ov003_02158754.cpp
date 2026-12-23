@@ -17,7 +17,7 @@ unsigned short *GetZone3D_02012fe4(void);
 #define data_ov003_0217fdfa data_ov003_0217e613
 #endif
 extern const char data_ov003_0217fdfa[];
-extern const char data_ov003_0217fe16[];
+extern const char gAbbeyEffectAnimationName_ov003_0217fe16[];
 
 struct Struct_ov003_02158754 {
     char unknown_0_[2];
@@ -90,7 +90,7 @@ extern "C" ARM int func_ov003_02158754(struct Struct_ov003_02158754_3 *arg0) {
                 SetObject3DPositionFromVector_02059f38(var4, (char *) var7 + 0x44);
                 const Vector3fix &var11 = var7->GetScale();
                 var4->SetScale(&var11);
-                var4->MaybeSetRegularAnimation(data_ov003_0217fe16, 9);
+                var4->MaybeSetRegularAnimation(gAbbeyEffectAnimationName_ov003_0217fe16, 9);
                 var4->EnableFlag(0x40000);
             } else {
                 if (var8 != 0 && IsQuestersRestLobbyZone_02098210((int) ((char *) var9 + Enum_ov003_02158754_2112), var10) != 0) {
@@ -104,7 +104,7 @@ extern "C" ARM int func_ov003_02158754(struct Struct_ov003_02158754_3 *arg0) {
                         }
                         const Vector3fix &var12 = var7->GetScale();
                         var4->SetScale(&var12);
-                        var4->MaybeSetRegularAnimation(data_ov003_0217fe16, 9);
+                        var4->MaybeSetRegularAnimation(gAbbeyEffectAnimationName_ov003_0217fe16, 9);
                         var4->EnableFlag(0x40000);
                     }
                 }

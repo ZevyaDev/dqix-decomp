@@ -85,7 +85,7 @@ func_ov027_021dd638 kind:function(arm,size=0x84) addr:0x021dd638
 func_ov027_021dd6bc kind:function(arm,size=0x11c) addr:0x021dd6bc
 func_ov027_021dd7d8 kind:function(arm,size=0x8c) addr:0x021dd7d8
 func_ov027_021dd864 kind:function(arm,size=0x54) addr:0x021dd864
-data_ov027_021dd8b8 kind:data(any) addr:0x021dd8b8
+gMultibootRomAreaTypes_ov027_021dd8b8 kind:data(any) addr:0x021dd8b8
 data_ov027_021dd8c4 kind:data(any) addr:0x021dd8c4
 data_ov027_021dd8e0 kind:data(any) addr:0x021dd8e0
 data_ov027_021dd8e4 kind:data(any) addr:0x021dd8e4
@@ -98,17 +98,17 @@ gameName$85 kind:data(any) addr:0x021dd8f4 local
 data_ov027_021dd8f8 kind:data(any) addr:0x021dd8f8
 @wstringBase0 kind:data(any) addr:0x021dd8fc local
 data_ov027_021dd910 kind:data(any) addr:0x021dd910
-data_ov027_021dd920 kind:bss addr:0x021dd920
+gMultibootRequestedFileMask_ov027_021dd920 kind:bss addr:0x021dd920
 data_ov027_021dd924 kind:bss addr:0x021dd924
-data_ov027_021dd940 kind:bss addr:0x021dd940
-data_ov027_021dd980 kind:bss addr:0x021dd980
+gMultibootHostInfoSender_ov027_021dd940 kind:bss addr:0x021dd940
+gMultibootHostInfoBuffer_ov027_021dd980 kind:bss addr:0x021dd980
 data_ov027_021dd988 kind:bss addr:0x021dd988
 data_ov027_021dd98e kind:bss addr:0x021dd98e
 data_ov027_021dd990 kind:bss addr:0x021dd990
 data_ov027_021dd9e8 kind:bss addr:0x021dd9e8
 data_ov027_021e0b97 kind:bss addr:0x021e0b97
-data_ov027_021e33e0 kind:bss addr:0x021e33e0
-data_ov027_021e33ec kind:bss addr:0x021e33ec
+gMultibootWireless_ov027_021e33e0 kind:bss addr:0x021e33e0
+gMultibootParent_ov027_021e33ec kind:bss addr:0x021e33ec
 data_ov027_021e3400 kind:bss addr:0x021e3400
-data_ov027_021e3420 kind:bss addr:0x021e3420
-data_ov027_021e3424 kind:bss addr:0x021e3424
+gMultibootWorkerContext_ov027_021e3420 kind:bss addr:0x021e3420
+gMultibootFragmentReceiver_ov027_021e3424 kind:bss addr:0x021e3424

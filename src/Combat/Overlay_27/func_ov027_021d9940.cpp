@@ -17,7 +17,7 @@
 #endif
 
 
-extern char* data_ov027_021e33ec;
+extern char* gMultibootParent_ov027_021e33ec;
 
 extern "C" ARM void func_ov027_021d9d5c(int arg0);
 extern "C" ARM int func_ov027_021da8d4(void* arg0, void* arg1, unsigned int arg2, void* arg3);
@@ -54,17 +54,17 @@ struct Struct_ov027_021d9940_3 {
 #pragma optimize_for_size off
 // USA: func_ov027_021d9940
 extern "C" ARM int func_ov027_021d9940(void) {
-    if (*(unsigned char*)(data_ov027_021e33ec + 0x1524) == 0) {
+    if (*(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1524) == 0) {
         return 0x15;
     }
 
     unsigned char var0 = 0;
     unsigned char var1;
     for (;;) {
-        *(unsigned char*)(data_ov027_021e33ec + 0x1525) =
-            (unsigned char)((*(unsigned char*)(data_ov027_021e33ec + 0x1525) + 1) % 0x10);
-        var1 = *(unsigned char*)(data_ov027_021e33ec + 0x1525);
-        char* var2 = data_ov027_021e33ec + var1 * 0x5d4;
+        *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525) =
+            (unsigned char)((*(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525) + 1) % 0x10);
+        var1 = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
+        char* var2 = gMultibootParent_ov027_021e33ec + var1 * 0x5d4;
         if (*(unsigned char*)(var2 + 0x1d52) != 0 && *(unsigned short*)(var2 + 0x1d4c) != 0) {
             break;
         }
@@ -76,7 +76,7 @@ extern "C" ARM int func_ov027_021d9940(void) {
     }
     func_ov027_021d9d5c(var1);
 
-    char* var3 = data_ov027_021e33ec;
+    char* var3 = gMultibootParent_ov027_021e33ec;
     unsigned char var4 = *(unsigned char*)(var3 + 0x1525);
     int var5 = var4 * 0x5d4;
     Struct_ov027_021d9940_2 var6;
@@ -87,23 +87,23 @@ extern "C" ARM int func_ov027_021d9940(void) {
 
     Struct_ov027_021d9940 var8;
     var8.unknown_0_ = 4;
-    unsigned char var9 = *(unsigned char*)(data_ov027_021e33ec + 0x1525);
+    unsigned char var9 = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
     var8.unknown_2_ = var9;
-    var9 = *(unsigned char*)(data_ov027_021e33ec + 0x1525);
-    var8.unknown_4_ = *(unsigned short*)(data_ov027_021e33ec + var9 * 0x5d4 + 0x1d48);
-    void* var10 = func_ov027_021dd638(&var8, data_ov027_021e33ec);
+    var9 = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
+    var8.unknown_4_ = *(unsigned short*)(gMultibootParent_ov027_021e33ec + var9 * 0x5d4 + 0x1d48);
+    void* var10 = func_ov027_021dd638(&var8, gMultibootParent_ov027_021e33ec);
 
     unsigned char var11 = var6.unknown_c_;
-    unsigned char var12 = *(unsigned char*)(data_ov027_021e33ec + 0x1525);
+    unsigned char var12 = *(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525);
     int var13 = var6.unknown_8_;
     int var14 = var6.unknown_4_;
-    char* var15 = data_ov027_021e33ec + var12 * 0x5d4;
+    char* var15 = gMultibootParent_ov027_021e33ec + var12 * 0x5d4;
     void** var16 = *(void***)(var15 + 0x1000 + 0xd58);
     int var17 = *(int*)(var15 + var11 * 4 + 0x1000 + 0xd2c);
     int var18 = (var13 - var17) + (int)var16[var11];
     void* var19 = *(void**)(var15 + 0x1000 + 0xd54);
     if (!func_ov027_021dd180(var19, var18, var10, var14)) {
-        char* var20 = data_ov027_021e33ec + 0x7ce0;
+        char* var20 = gMultibootParent_ov027_021e33ec + 0x7ce0;
         if (func_ov027_021dd3e0(var20)) {
             goto fail;
         }
@@ -138,7 +138,7 @@ extern "C" ARM int func_ov027_021d9940(void) {
         return 0x15;
     }
 
-    unsigned short var25 = *(unsigned short*)(data_ov027_021e33ec +
-        (*(unsigned char*)(data_ov027_021e33ec + 0x1525)) * 0x5d4 + 0x1d4c);
-    return func_ov027_021dab00(var6.unknown_4_ + 6, var25, data_ov027_021e33ec);
+    unsigned short var25 = *(unsigned short*)(gMultibootParent_ov027_021e33ec +
+        (*(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525)) * 0x5d4 + 0x1d4c);
+    return func_ov027_021dab00(var6.unknown_4_ + 6, var25, gMultibootParent_ov027_021e33ec);
 }

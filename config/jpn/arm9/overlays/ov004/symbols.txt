@@ -515,7 +515,7 @@ func_ov004_0216fa08 kind:function(arm,size=0x34) addr:0x02170198
 func_ov004_0216fa3c kind:function(arm,size=0xc) addr:0x021701cc
 func_ov004_0216fa48 kind:function(arm,size=0x2c) addr:0x021701d8
 func_ov004_0216fa74 kind:function(arm,size=0x8) addr:0x02170204
-data_ov004_0216fa7c kind:data(any) addr:0x0217020c
+gWardrobeSortLabelStringIds_ov004_0216fa7c kind:data(any) addr:0x0217020c
 data_ov004_0216fa80 kind:data(any) addr:0x02170210
 data_ov004_0217021c kind:data(any) addr:0x0217021c
 data_ov004_0216fadc kind:data(any) addr:0x02170268
@@ -542,7 +542,7 @@ data_ov004_0217057c kind:data(any) addr:0x0217057c
 data_ov004_02170584 kind:data(any) addr:0x02170584
 data_ov004_021705a4 kind:data(any) addr:0x021705a4
 data_ov004_021705c4 kind:data(any) addr:0x021705c4
-data_ov004_0216fe90 kind:data(any) addr:0x021705f8
+gSkillSetDisplayOrder_ov004_0216fe90 kind:data(any) addr:0x021705f8
 data_ov004_02170660 kind:data(any) addr:0x02170660
 data_ov004_02170668 kind:data(any) addr:0x02170668
 var2$10 kind:data(byte[2]) addr:0x021706f8 local
@@ -551,18 +551,18 @@ var4$12 kind:data(byte[2]) addr:0x021706fa local
 data_ov004_02170708 kind:data(any) addr:0x02170708
 data_ov004_02170750 kind:data(any) addr:0x02170750
 data_ov004_02170752 kind:data(any) addr:0x02170752
-data_ov004_02170010 kind:data(any) addr:0x02170768
+gMiniMedalRewards_ov004_02170010 kind:data(any) addr:0x02170768
 data_ov004_02170012 kind:data(any) addr:0x0217076a
 data_ov004_02170038 kind:data(any) addr:0x02170790
-data_ov004_021700c0 kind:data(any) addr:0x02170818
-data_ov004_021700d4 kind:data(any) addr:0x0217082c
-data_ov004_021700e0 kind:data(any) addr:0x02170838
+gRealmOfTheMightyMenuCallbacks_ov004_021700c0 kind:data(any) addr:0x02170818
+gBattleRecordsSpritePosition_ov004_021700d4 kind:data(any) addr:0x0217082c
+gBattleRecordsSpritePosition_ov004_021700e0 kind:data(any) addr:0x02170838
 data_ov004_02170844 kind:data(any) addr:0x02170844
 data_ov004_0217088c kind:data(any) addr:0x0217088c
 data_ov004_02170138 kind:data(any) addr:0x021708a4
 data_ov004_0217018c kind:data(any) addr:0x021708c0
 data_ov004_02170264 kind:data(any) addr:0x02170998
-data_ov004_0217028c kind:data(any) addr:0x021709c0
+gMonthDayCounts_ov004_0217028c kind:data(any) addr:0x021709c0
 data_ov004_021709f0 kind:data(any) addr:0x021709f0
 data_ov004_021709f4 kind:data(any) addr:0x021709f4
 data_ov004_02170a50 kind:data(any) addr:0x02170a50
@@ -629,7 +629,7 @@ data_ov004_02171090 kind:bss addr:0x02171090
 data_ov004_021710a8 kind:bss addr:0x021710a8
 data_ov004_021710b0 kind:bss addr:0x021710b0
 data_ov004_0217082c kind:bss addr:0x021710bc
-data_ov004_02170838 kind:bss addr:0x021710c8
+gUnlockedVocationFlags_ov004_02170838 kind:bss addr:0x021710c8
 data_ov004_021710d5 kind:bss addr:0x021710d5
 data_ov004_02170854 kind:bss addr:0x021710e4
 data_ov004_02171118 kind:bss addr:0x02171118
@@ -638,7 +638,7 @@ data_ov004_02170b90 kind:bss addr:0x02171420
 data_ov004_02171660 kind:bss addr:0x02171660
 gTreasureMapScreen_ov004_02171010 kind:bss addr:0x021718a0
 gQuestList_ov004_0217101c kind:bss addr:0x021718a4
-data_ov004_02171030 kind:bss addr:0x021718ac
+gBattleRecordsMenu_ov004_02171030 kind:bss addr:0x021718ac
 data_ov004_02171034 kind:bss addr:0x021718b0
 data_ov004_02171048 kind:bss addr:0x021718c4
 data_ov004_021707f2 kind:bss addr:0x02171085

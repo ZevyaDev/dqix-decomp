@@ -19,7 +19,7 @@ extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-extern char data_ov003_0217ff3e;
+extern char gMenuEntrySeparatorText_ov003_0217ff3e;
 
 // USA: BuildInnMenuText_ov003_0215e13c
 extern "C" ARM void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int hasFrame) {
@@ -38,7 +38,7 @@ extern "C" ARM void BuildInnMenuText_ov003_0215e13c(char* inn, char* buffer, int
         int optionName = ((int)((StringList*)(stringList))->GetString(option));
         AppendMenuEntry_02041b70(buffer, i, (const char*)optionName);
         if (i != *(unsigned char*)(inn + Enum_ov003_0215e13c_960) - 1) {
-            AppendText_02042058(buffer, &data_ov003_0217ff3e);
+            AppendText_02042058(buffer, &gMenuEntrySeparatorText_ov003_0217ff3e);
         }
         i++;
     }

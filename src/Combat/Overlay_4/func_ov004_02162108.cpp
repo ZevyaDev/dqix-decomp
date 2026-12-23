@@ -86,7 +86,7 @@ extern unsigned char data_ov004_02171090[];
 #else
 extern struct Struct_ov004_02170b90_4 data_ov004_02170dd0;
 #endif
-extern int data_ov004_0216fe90[];
+extern int gSkillSetDisplayOrder_ov004_0216fe90[];
 extern short data_ov004_02170818[];
 extern unsigned char data_ov004_02170814[];
 extern char data_ov004_02170527[];
@@ -137,7 +137,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         __clear(var11, 2);
         int var12 = 0;
         for (int var13 = var9; var13 < 26; var13++) {
-            int var14 = data_ov004_0216fe90[var13];
+            int var14 = gSkillSetDisplayOrder_ov004_0216fe90[var13];
             if (!var8->unknown_0_[var14 - 1].unknown_15_) continue;
             {
                 int var15 = data_ov004_021707e8.unknown_1c_;
@@ -208,7 +208,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         if (var12) {
             int var30 = 0;
             for (; var9 < 26; var9++) {
-                if (var8->unknown_0_[data_ov004_0216fe90[var9] - 1].unknown_15_) {
+                if (var8->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var9] - 1].unknown_15_) {
                     var30 = 1;
                     break;
                 }

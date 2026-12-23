@@ -6,7 +6,7 @@
 
 typedef void (*Type_ov027_021d8c94)(int, int, int);
 
-extern void* data_ov027_021e33ec;
+extern void* gMultibootParent_ov027_021e33ec;
 
 extern "C" int func_ov027_021d9bdc(void);
 extern "C" void func_ov027_021d9e04(int arg0, short arg1);
@@ -41,33 +41,33 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
 #define V (*(unsigned short*)((char*)arg1 + 0x10))
         unsigned short var1 = V;
         if (var1 != 0 && var1 < 0x10) {
-            *(unsigned short*)((char*)data_ov027_021e33ec + (V - 1) * 2 + 0x1400 + 0x8a) = 0;
-            VectorizedMemset((char*)data_ov027_021e33ec + 0x14a8 + (V - 1) * 4, 0, 4);
-            VectorizedMemset((char*)data_ov027_021e33ec + 0x1340 + (V - 1) * 0x16, 0, 0x16);
+            *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 2 + 0x1400 + 0x8a) = 0;
+            VectorizedMemset((char*)gMultibootParent_ov027_021e33ec + 0x14a8 + (V - 1) * 4, 0, 4);
+            VectorizedMemset((char*)gMultibootParent_ov027_021e33ec + 0x1340 + (V - 1) * 0x16, 0, 0x16);
             func_ov027_021dd5f4(V);
-            *(unsigned short*)((char*)data_ov027_021e33ec + (V - 1) * 2 + 0x1700 + 0x54) = 0;
+            *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 2 + 0x1700 + 0x54) = 0;
             {
                 unsigned short var2 = V;
                 int var3 = var2 - 1;
-                signed char var4 = *(signed char*)((char*)data_ov027_021e33ec + var3 + 0x1500 + 0x26);
+                signed char var4 = *(signed char*)((char*)gMultibootParent_ov027_021e33ec + var3 + 0x1500 + 0x26);
                 if (var4 != -1) {
                     int var5 = ~(1 << var2);
                     int var6 = (unsigned char)var4 * 0x5d4;
-                    *(unsigned short*)((char*)data_ov027_021e33ec + var6 + 0x1d00 + 0x4e) &= var5;
-                    *(unsigned short*)((char*)data_ov027_021e33ec + var6 + 0x1d00 + 0x50) |= (1 << var2);
-                    *(signed char*)((char*)data_ov027_021e33ec + var3 + 0x1000 + 0x526) = -1;
-                    *(unsigned short*)((char*)data_ov027_021e33ec + var6 + 0x1d00 + 0x4c) &= var5;
+                    *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var6 + 0x1d00 + 0x4e) &= var5;
+                    *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var6 + 0x1d00 + 0x50) |= (1 << var2);
+                    *(signed char*)((char*)gMultibootParent_ov027_021e33ec + var3 + 0x1000 + 0x526) = -1;
+                    *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var6 + 0x1d00 + 0x4c) &= var5;
                 }
             }
-            if (*(unsigned short*)((char*)data_ov027_021e33ec + 0x1500 + 0x36) & (1 << V)) {
-                (*(unsigned char*)((char*)data_ov027_021e33ec + 0x1000 + 0x535))--;
-                *(unsigned short*)((char*)data_ov027_021e33ec + 0x1500 + 0x36) &= ~(1 << V);
+            if (*(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + 0x1500 + 0x36) & (1 << V)) {
+                (*(unsigned char*)((char*)gMultibootParent_ov027_021e33ec + 0x1000 + 0x535))--;
+                *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + 0x1500 + 0x36) &= ~(1 << V);
             }
-            if (*(int*)((char*)data_ov027_021e33ec + (V - 1) * 4 + 0x1000 + 0x4e8) == 8) {
+            if (*(int*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 4 + 0x1000 + 0x4e8) == 8) {
                 func_ov027_021d8c20(V, 9, 0);
             }
             func_ov027_021d8c20(V, 3, (int)arg1);
-            *(int*)((char*)data_ov027_021e33ec + (V - 1) * 4 + 0x1000 + 0x4e8) = 0;
+            *(int*)((char*)gMultibootParent_ov027_021e33ec + (V - 1) * 4 + 0x1000 + 0x4e8) = 0;
         }
 #undef V
         break;
@@ -82,13 +82,13 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
         unsigned char var7 = 0;
         do {
             int var8 = var7 * 0x5d4;
-            if (*(unsigned char*)((char*)data_ov027_021e33ec + var8 + 0x1d52) != 0) {
-                unsigned short var9 = *(unsigned short*)((char*)data_ov027_021e33ec + var8 + 0x1d50);
+            if (*(unsigned char*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d52) != 0) {
+                unsigned short var9 = *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d50);
                 if (var9 != 0) {
-                    unsigned short var10 = *(unsigned short*)((char*)data_ov027_021e33ec + var8 + 0x1d4e);
-                    func_ov027_021dad14((Struct_ov027_021d8c94*)((char*)data_ov027_021e33ec + 0x6c + 0x1800 + var8),
-                        (int)((char*)data_ov027_021e33ec + 0x1340), var10, var9);
-                    *(unsigned short*)((char*)data_ov027_021e33ec + var8 + 0x1d50) = 0;
+                    unsigned short var10 = *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d4e);
+                    func_ov027_021dad14((Struct_ov027_021d8c94*)((char*)gMultibootParent_ov027_021e33ec + 0x6c + 0x1800 + var8),
+                        (int)((char*)gMultibootParent_ov027_021e33ec + 0x1340), var10, var9);
+                    *(unsigned short*)((char*)gMultibootParent_ov027_021e33ec + var8 + 0x1d50) = 0;
                 }
             }
             var7++;
@@ -132,10 +132,10 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
     }
 
     if (arg0 == 0x11) {
-        void* var16 = data_ov027_021e33ec;
+        void* var16 = gMultibootParent_ov027_021e33ec;
         Type_ov027_021d8c94 var17 = *(Type_ov027_021d8c94*)((char*)var16 + 0x14e4);
         func_020ca458(0, var16, 0x7d00);
-        data_ov027_021e33ec = 0;
+        gMultibootParent_ov027_021e33ec = 0;
         if (var17) var17(0, 0xc, 0);
     }
 }

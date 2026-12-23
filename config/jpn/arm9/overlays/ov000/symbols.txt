@@ -954,11 +954,11 @@ data_ov000_021845ee kind:data(any) addr:0x021845ee
 data_ov000_021845f0 kind:data(any) addr:0x021845f0
 data_ov000_021846f4 kind:data(any) addr:0x021846f4
 data_ov000_021846f7 kind:data(any) addr:0x021846f7
-data_ov000_02183650 kind:data(any) addr:0x021846fa
+gInitialPartyMemberIndices_ov000_02183650 kind:data(any) addr:0x021846fa
 data_ov000_02184704 kind:data(any) addr:0x02184704
 data_ov000_02184714 kind:data(any) addr:0x02184714
 data_ov000_02184730 kind:data(any) addr:0x02184730
-data_ov000_021836a0 kind:data(any) addr:0x0218475c
+gWirelessMenuSpriteYPositions_ov000_021836a0 kind:data(any) addr:0x0218475c
 data_ov000_021836b0 kind:data(any) addr:0x0218476c
 data_ov000_02184788 kind:data(any) addr:0x02184788
 data_ov000_0218478c kind:data(any) addr:0x0218478c

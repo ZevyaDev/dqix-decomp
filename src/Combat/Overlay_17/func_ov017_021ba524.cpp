@@ -47,7 +47,7 @@ struct Struct_ov017_021d7c54_5 {
     signed char unknown_0_;
     signed char unknown_1_;
 };
-extern struct Struct_ov017_021d7c54_5 data_ov017_021d7c54;
+extern struct Struct_ov017_021d7c54_5 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 
 // USA: func_ov017_021ba524
 extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
@@ -63,11 +63,11 @@ extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
 
     FlagManager_0205faf4_3* var4 = (FlagManager_0205faf4_3*)func_0205ec34();
     int var5 = arg0[0].ToInt();
-    int var6 = data_ov017_021d7c54.unknown_0_;
+    int var6 = gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_;
     if (var6 != var5 && var6 > -1) {
         if (inline_ov017_021ba524(var4, var5, 1) || inline_ov017_021ba524(var4, var5, 2) ||
-            (inline_ov017_021ba524(var4, data_ov017_021d7c54.unknown_0_, 3) && inline_ov017_021ba524(var4, var5, 3) &&
-             data_ov017_021d7c54.unknown_0_ <= var5)) {
+            (inline_ov017_021ba524(var4, gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_, 3) && inline_ov017_021ba524(var4, var5, 3) &&
+             gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ <= var5)) {
         } else {
             return 1;
         }
@@ -113,6 +113,6 @@ extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
     int var9 = arg0[0].ToInt();
     const char* var10 = arg0[1].ToString();
     if (var10 == 0) return 0;
-    if (func_ov017_021b9bcc(var9, var10) != 0) data_ov017_021d7c54.unknown_0_ = var5;
+    if (func_ov017_021b9bcc(var9, var10) != 0) gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = var5;
     return 1;
 }

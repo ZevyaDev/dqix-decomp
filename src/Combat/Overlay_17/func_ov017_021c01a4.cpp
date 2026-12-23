@@ -19,7 +19,7 @@ extern "C" int func_02092bcc(struct CallToArms_02092aa4* arg0, int arg1);
 extern "C" void func_02092b34(struct CallToArms_02092aa4* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern struct CallToArms_02092aa4* data_ov017_021d8474;
+extern struct CallToArms_02092aa4* gCallToArms_ov017_021d8474;
 
 struct Struct_ov017_021c01a4 {
     unsigned char unknown_0_;
@@ -50,21 +50,21 @@ extern "C" ARM void func_ov017_021c01a4(struct Struct_ov017_021c01a4* arg0) {
         }
         arg0->unknown_8_.CreateTypeA(var3, 0xc3c);
         arg0->unknown_8_.Reset();
-        data_ov017_021d8474 = (struct CallToArms_02092aa4*)arg0->unknown_8_.Allocate(0x3c);
-        if (data_ov017_021d8474 == NULL) {
+        gCallToArms_ov017_021d8474 = (struct CallToArms_02092aa4*)arg0->unknown_8_.Allocate(0x3c);
+        if (gCallToArms_ov017_021d8474 == NULL) {
             LoadFileTables_020a0c0c();
             arg0->unknown_1_ = 1;
             return;
         }
-        ResetCallToArms_02092aa4(data_ov017_021d8474, arg0->unknown_20_);
-        func_02092a74((SafeAllocator*)data_ov017_021d8474, &arg0->unknown_8_);
+        ResetCallToArms_02092aa4(gCallToArms_ov017_021d8474, arg0->unknown_20_);
+        func_02092a74((SafeAllocator*)gCallToArms_ov017_021d8474, &arg0->unknown_8_);
         arg0->unknown_1c_++;
     } else if (arg0->unknown_1c_ == 1) {
-        if (func_02092bcc(data_ov017_021d8474, GameState::GetInstance()->GetTickCount())) {
+        if (func_02092bcc(gCallToArms_ov017_021d8474, GameState::GetInstance()->GetTickCount())) {
             arg0->unknown_1c_++;
         }
     } else if (arg0->unknown_1c_ == 2) {
-        func_02092b34(data_ov017_021d8474);
+        func_02092b34(gCallToArms_ov017_021d8474);
         arg0->unknown_1c_++;
     } else if (arg0->unknown_1c_ == 3) {
         func_ov017_021c0160(arg0);

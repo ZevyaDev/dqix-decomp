@@ -47,13 +47,13 @@ extern "C" void func_ov006_02158fd8(KrakPotMenu_ov006_02157a60* arg0, unsigned i
 extern "C" void func_ov006_0215373c(void* arg0, void* arg1);
 extern "C" void func_ov006_021537c8(void* arg0, short** arg1, unsigned char** arg2, unsigned short* arg3);
 
-extern "C" const unsigned short data_ov006_0215fffe[9];
+extern "C" const unsigned short gKrakPotItemListCapacities_ov006_0215fffe[9];
 extern "C" const int data_ov006_02160010[8];
 
 // USA: func_ov006_02158de0
 extern "C" ARM void func_ov006_02158de0(KrakPotMenu_ov006_02157a60* arg0) {
     unsigned short var0[9];
-    memcpy(var0, data_ov006_0215fffe, sizeof(var0));
+    memcpy(var0, gKrakPotItemListCapacities_ov006_0215fffe, sizeof(var0));
 
     for (unsigned char var1 = 0; var1 < 9; var1++) {
         unsigned short var2 = var0[var1];

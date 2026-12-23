@@ -22,7 +22,7 @@ struct Struct_02111684
     InterruptHandlerProc unknown_1c_;
 };
 
-extern Struct_02111684 data_02111684;
+extern Struct_02111684 gGeometryFifoDMATransfer_02111684;
 
 extern "C" void func_020ca1a0();
 
@@ -49,7 +49,7 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
         return;
     }
 
-    while (data_02111684.unknown_0_)
+    while (gGeometryFifoDMATransfer_02111684.unknown_0_)
     {
     }
 
@@ -57,12 +57,12 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
     {
     }
 
-    data_02111684.unknown_0_ = 1;
-    data_02111684.unknown_4_ = arg0;
-    data_02111684.unknown_8_ = (unsigned long)arg1;
-    data_02111684.unknown_c_ = arg2;
-    data_02111684.unknown_10_ = arg3;
-    data_02111684.unknown_14_ = arg4;
+    gGeometryFifoDMATransfer_02111684.unknown_0_ = 1;
+    gGeometryFifoDMATransfer_02111684.unknown_4_ = arg0;
+    gGeometryFifoDMATransfer_02111684.unknown_8_ = (unsigned long)arg1;
+    gGeometryFifoDMATransfer_02111684.unknown_c_ = arg2;
+    gGeometryFifoDMATransfer_02111684.unknown_10_ = arg3;
+    gGeometryFifoDMATransfer_02111684.unknown_14_ = arg4;
 
     VerifyDMASource(arg0, (unsigned long)arg1, arg2, 0);
     AwaitDMACompletion(arg0);
@@ -70,8 +70,8 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
     {
         int var0 = DisableIRQInterrupts();
 
-        data_02111684.unknown_18_ = (REG_GXSTAT & 0xc0000000) >> 30;
-        data_02111684.unknown_1c_ = GetInterruptHandler(0x200000);
+        gGeometryFifoDMATransfer_02111684.unknown_18_ = (REG_GXSTAT & 0xc0000000) >> 30;
+        gGeometryFifoDMATransfer_02111684.unknown_1c_ = GetInterruptHandler(0x200000);
 
         inline_020ca0a8(1);
         SetInterruptHandler(0x200000, (const void*)func_020ca1a0);

@@ -8,11 +8,11 @@ struct Struct_ov000_02183650 {
     signed char unknown_0_[4];
 };
 
-extern Struct_ov000_02183650 data_ov000_02183650;
+extern Struct_ov000_02183650 gInitialPartyMemberIndices_ov000_02183650;
 
 // USA: func_ov000_0217edd4
 extern "C" ARM void func_ov000_0217edd4(void* arg0, signed char* arg1, signed char* arg2) {
-    Struct_ov000_02183650 var0 = data_ov000_02183650;
+    Struct_ov000_02183650 var0 = gInitialPartyMemberIndices_ov000_02183650;
     signed char var1[4];
     int var2 = (signed char)GetPartyOrder_020114ec((char*)GameState::GetInstance(), var1);
     memcpy(&var0, var1, var2);

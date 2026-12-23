@@ -2,12 +2,12 @@
 
 struct Struct_020e6d5c_18 { unsigned int unknown_0_; unsigned int unknown_4_; };
 struct Struct_ov003_0217fb98 { Struct_020e6d5c_18 unknown_0_[6]; };
-extern Struct_ov003_0217fb98 data_ov003_0217fb98;
+extern Struct_ov003_0217fb98 gEnemyAppearanceStateHandlers_ov003_0217fb98;
 extern Struct_020e6d5c_18 gNullMemberFunctionPointer_020e6d5c;
 
 // USA: func_ov003_0217bdb8
 extern "C" ARM unsigned char func_ov003_0217bdb8(char* arg0) {
-    Struct_ov003_0217fb98 var0 = data_ov003_0217fb98;
+    Struct_ov003_0217fb98 var0 = gEnemyAppearanceStateHandlers_ov003_0217fb98;
     var0.unknown_0_[5].unknown_4_ = gNullMemberFunctionPointer_020e6d5c.unknown_4_;
     var0.unknown_0_[5].unknown_0_ = gNullMemberFunctionPointer_020e6d5c.unknown_0_;
 

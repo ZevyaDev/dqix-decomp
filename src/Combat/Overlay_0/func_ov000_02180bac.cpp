@@ -10,7 +10,7 @@ struct Struct_0204bbb4;
 extern "C" int* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
-extern const int data_ov000_021836a0[];
+extern const int gWirelessMenuSpriteYPositions_ov000_021836a0[];
 
 struct Struct_ov000_02180bac {
     char unknown_0_[0x14];
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov000_02180bac(struct Struct_ov000_02180bac_2* arg0) {
             arg0->unknown_1a_ = 0;
         }
         var2->unknown_14_ = 0xc8000;
-        var2->unknown_18_ = data_ov000_021836a0[var3] << 12;
+        var2->unknown_18_ = gWirelessMenuSpriteYPositions_ov000_021836a0[var3] << 12;
 #if defined(jpn)
         var2->unknown_22_ = 0x78;
 #else

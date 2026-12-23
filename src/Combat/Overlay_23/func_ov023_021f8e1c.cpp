@@ -114,7 +114,7 @@ extern "C" void func_ov023_021f98e0(void* arg0, void* arg1);
 extern "C" int func_ov023_021f9da8(void* arg0, void* arg1, int arg2, int arg3);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern unsigned int data_ov023_021fff24;
+extern unsigned int gMenuDirectionRepeatTimer_ov023_021fff24;
 extern const unsigned short data_ov023_021fd922[];
 
 static inline int inline_ov023_021f8e1c_41() { return ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400006c); }
@@ -190,31 +190,31 @@ extern "C" ARM void func_ov023_021f8e1c(Struct_ov023_021f8e1c_2* arg0, void* arg
     if (var5 == 0) {
         unsigned int var16 = GameState::GetInstance()->GetEffectiveDeltaTime();
         if (g_keyManager.TestKeysHeld(0x40)) {
-            if (data_ov023_021fff24 < var16) {
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
                 var12 = 1;
             } else {
-                data_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
             }
         } else if (g_keyManager.TestKeysHeld(0x80)) {
-            if (data_ov023_021fff24 < var16) {
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
                 var13 = 1;
             } else {
-                data_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
             }
         } else if (g_keyManager.TestKeysHeld(0x20)) {
-            if (data_ov023_021fff24 < var16) {
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
                 var14 = 1;
             } else {
-                data_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
             }
         } else if (g_keyManager.TestKeysHeld(0x10)) {
-            if (data_ov023_021fff24 < var16) {
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
                 var15 = 1;
             } else {
-                data_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
             }
         } else {
-            data_ov023_021fff24 = 500;
+            gMenuDirectionRepeatTimer_ov023_021fff24 = 500;
         }
     }
 

@@ -24,15 +24,15 @@ struct Struct_ov017_021d8438_2 {
 extern struct Struct_ov017_021d8438_2 gTalkScriptState_ov017_021d8438;
 
 struct Struct_ov017_021d7c54 { signed char unknown_0_; signed char unknown_1_; };
-extern struct Struct_ov017_021d7c54 data_ov017_021d7c54;
+extern struct Struct_ov017_021d7c54 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 
 // USA: func_ov017_021b9d00
 extern "C" ARM int func_ov017_021b9d00(struct Struct_0201c1c8* arg0, int arg1) {
     if (gTalkScriptState_ov017_021d8438.unknown_10_ != 0) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_0_ != 0) return 1;
-    if (data_ov017_021d7c54.unknown_0_ > -1) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ > -1) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_1_ != 0) return 1;
-    if (data_ov017_021d7c54.unknown_1_ > -1) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
 
     GameState::GetInstance();
     int var0 = ((Script::Parameter*)arg0)->ToInt();

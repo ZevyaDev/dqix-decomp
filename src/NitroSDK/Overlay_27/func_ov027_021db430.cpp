@@ -14,14 +14,14 @@ struct Struct_ov027_021e33e0_2 {
     Struct_ov027_021db430* unknown_8_;
 };
 
-extern Struct_ov027_021e33e0_2 data_ov027_021e33e0;
+extern Struct_ov027_021e33e0_2 gMultibootWireless_ov027_021e33e0;
 
 // USA: func_ov027_021db430
 extern "C" ARM int func_ov027_021db430(void) {
     int var0 = 0;
     int var1 = 0;
     int var2 = 0;
-    Struct_ov027_021db430* var3 = data_ov027_021e33e0.unknown_8_;
+    Struct_ov027_021db430* var3 = gMultibootWireless_ov027_021e33e0.unknown_8_;
     if (var3->unknown_528_ == 1 && var3->unknown_50c_ == 0) {
         var2 = 1;
     }

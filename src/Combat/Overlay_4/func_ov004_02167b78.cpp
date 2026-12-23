@@ -28,7 +28,7 @@ struct Struct_ov004_02170010_2 {
     short unknown_0_;
     short unknown_2_;
 };
-extern struct Struct_ov004_02170010_2 data_ov004_02170010[];
+extern struct Struct_ov004_02170010_2 gMiniMedalRewards_ov004_02170010[];
 
 struct Struct_ov004_02167b78 {
     void* unknown_0_;
@@ -40,7 +40,7 @@ struct Struct_ov004_02171024 {
     struct Struct_ov004_02167b78* unknown_4_;
     void* unknown_8_;
 };
-extern struct Struct_ov004_02171024 data_ov004_02171024;
+extern struct Struct_ov004_02171024 gItemNounBuffers_ov004_02171024;
 
 struct Struct_ov004_02167b78_2 {
     char unknown_0_;
@@ -81,7 +81,7 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
         if (arg1 == 0) {
             int var5 = var0.unknown_8_;
             if (var5 >= 0) {
-                arg1 = &data_ov004_02170010[var5];
+                arg1 = &gMiniMedalRewards_ov004_02170010[var5];
             }
         }
         if (arg1 != 0) {
@@ -91,15 +91,15 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
                 SetMessageString_02046574((struct Struct_02046574_2*)var2, 1, *(char**)((char*)var6 + 4));
             }
 #else
-            if (data_ov004_02171024.unknown_4_ != 0 && data_ov004_02171024.unknown_0_ != 0 && data_ov004_02171024.unknown_8_ != 0) {
-                InitNoun_020e46c4(data_ov004_02171024.unknown_4_);
-                data_ov004_02171024.unknown_4_->unknown_0_ = data_ov004_02171024.unknown_0_;
-                data_ov004_02171024.unknown_4_->unknown_4_ = data_ov004_02171024.unknown_8_;
-                memset(data_ov004_02171024.unknown_0_, 0, 0x80);
-                memset(data_ov004_02171024.unknown_8_, 0, 0x80);
+            if (gItemNounBuffers_ov004_02171024.unknown_4_ != 0 && gItemNounBuffers_ov004_02171024.unknown_0_ != 0 && gItemNounBuffers_ov004_02171024.unknown_8_ != 0) {
+                InitNoun_020e46c4(gItemNounBuffers_ov004_02171024.unknown_4_);
+                gItemNounBuffers_ov004_02171024.unknown_4_->unknown_0_ = gItemNounBuffers_ov004_02171024.unknown_0_;
+                gItemNounBuffers_ov004_02171024.unknown_4_->unknown_4_ = gItemNounBuffers_ov004_02171024.unknown_8_;
+                memset(gItemNounBuffers_ov004_02171024.unknown_0_, 0, 0x80);
+                memset(gItemNounBuffers_ov004_02171024.unknown_8_, 0, 0x80);
             }
-            func_020dcf7c(arg1->unknown_2_, data_ov004_02171024.unknown_4_);
-            *(void**)((char*)var2 + 0x18) = data_ov004_02171024.unknown_4_;
+            func_020dcf7c(arg1->unknown_2_, gItemNounBuffers_ov004_02171024.unknown_4_);
+            *(void**)((char*)var2 + 0x18) = gItemNounBuffers_ov004_02171024.unknown_4_;
 #endif
             SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, arg1->unknown_0_);
         }

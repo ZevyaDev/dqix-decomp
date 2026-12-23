@@ -35,7 +35,7 @@ struct Struct_ov003_0217839c_4 {
     unsigned char unknown_49c_1_ : 7;
 };
 
-extern unsigned char data_ov003_0217fb60[];
+extern unsigned char gEquipmentEntryIndices_ov003_0217fb60[];
 
 // USA: func_ov003_0217839c
 extern "C" ARM int func_ov003_0217839c(int arg0, void* arg1) {
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov003_0217839c(int arg0, void* arg1) {
     unsigned char var4[2];
     var1 = 0;
     while (var1 < 8) {
-        unsigned char var5 = data_ov003_0217fb60[var1];
+        unsigned char var5 = gEquipmentEntryIndices_ov003_0217fb60[var1];
         if (var5 == 0xff) break;
         uintptr_t var6 = var2 + 0x194 + ((unsigned int)var5 << 5);
         if (var6 != 0) {

@@ -90,13 +90,13 @@ func_ov005_0215cb4c kind:function(arm,size=0x88) addr:0x0215cb4c
 data_ov005_0215cbd4 kind:data(any) addr:0x0215cbd4
 data_ov005_0215cbdc kind:data(any) addr:0x0215cbdc
 data_ov005_0215cbec kind:data(any) addr:0x0215cbec
-data_ov005_0215cbf4 kind:data(any) addr:0x0215cbf4
+gEquipMenuRowsByModelPoint_ov005_0215cbf4 kind:data(any) addr:0x0215cbf4
 data_ov005_0215cbfc kind:data(any) addr:0x0215cbfc
 data_ov005_0215cc04 kind:data(any) addr:0x0215cc04
-data_ov005_0215cc0c kind:data(any) addr:0x0215cc0c
+gEquipMenuSlots_ov005_0215cc0c kind:data(any) addr:0x0215cc0c
 data_ov005_0215cc14 kind:data(any) addr:0x0215cc14
 data_ov005_0215cc1c kind:data(any) addr:0x0215cc1c
-data_ov005_0215cc24 kind:data(any) addr:0x0215cc24
+gEquipMenuModelTouchPoints_ov005_0215cc24 kind:data(any) addr:0x0215cc24
 data_ov005_0215cc2c kind:data(any) addr:0x0215cc2c
 data_ov005_0215cc84 kind:data(any) addr:0x0215cc84
 data_ov005_0215cd00 kind:data(any) addr:0x0215cd00
@@ -105,7 +105,7 @@ data_ov005_0215cd10 kind:data(any) addr:0x0215cd10
 data_ov005_0215cd18 kind:data(any) addr:0x0215cd18
 data_ov005_0215cd20 kind:data(any) addr:0x0215cd20
 data_ov005_0215cd28 kind:data(any) addr:0x0215cd28
-data_ov005_0215cd30 kind:data(any) addr:0x0215cd30
+gEquipMenuItemCategories_ov005_0215cd30 kind:data(any) addr:0x0215cd30
 data_ov005_0215cd38 kind:data(any) addr:0x0215cd38
 data_ov005_0215cd40 kind:data(any) addr:0x0215cd40
 data_ov005_0215cd48 kind:data(any) addr:0x0215cd48

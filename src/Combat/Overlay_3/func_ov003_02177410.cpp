@@ -31,7 +31,7 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 struct Struct_ov003_0217faa4 {
     unsigned char unknown_0_[8];
 };
-extern Struct_ov003_0217faa4 data_ov003_0217faa4;
+extern Struct_ov003_0217faa4 gEquipmentListEntryIndices_ov003_0217faa4;
 
 struct Struct_ov003_02177410 {
     char unknown_0_[4];
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
         return;
     }
 
-    Struct_ov003_0217faa4 var3 = data_ov003_0217faa4;
+    Struct_ov003_0217faa4 var3 = gEquipmentListEntryIndices_ov003_0217faa4;
 #if !defined(jpn)
     int var4 = (int)FindMenuLayoutString_02081214((struct MenuLayout_02081214*)var1, 0x14);
 #endif

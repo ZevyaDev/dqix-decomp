@@ -129,7 +129,7 @@ extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(void* frame, int widt
 extern signed char data_ov005_0215cd40[];
 extern unsigned char data_ov005_0215cd38[];
 extern char gSoundEffectManager_02108760[];
-extern unsigned char data_ov005_0215cd30[];
+extern unsigned char gEquipMenuItemCategories_ov005_0215cd30[];
 
 // USA: func_ov005_02157b74
 extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1, int arg2) {
@@ -312,7 +312,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
 
     var2->unknown_634_ |= 4;
 
-    unsigned char var21 = data_ov005_0215cd30[arg0->unknown_3dbc_];
+    unsigned char var21 = gEquipMenuItemCategories_ov005_0215cd30[arg0->unknown_3dbc_];
     signed char var22 = GetEquipmentBagItemCount_0207c7a0(var0 + 0x1d4, arg1, var21);
     signed char var23 = GetEquipmentBagItemCount_0207c7a0(var0 + 0x1d4, var17, var21);
     if (var22 == 1 && var23 == 0) {
@@ -328,7 +328,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         AddEquipmentToBag_0207c378(var0 + 0x1d4, var17, 1, var21);
     }
 
-    func_ov023_021e4e1c(var2, var4, arg1, data_ov005_0215cd30[arg0->unknown_3dbc_]);
+    func_ov023_021e4e1c(var2, var4, arg1, gEquipMenuItemCategories_ov005_0215cd30[arg0->unknown_3dbc_]);
     func_ov005_02155544(arg0);
     arg0->unknown_3dcc_ |= 0x10;
     arg0->unknown_3da8_ = 0;

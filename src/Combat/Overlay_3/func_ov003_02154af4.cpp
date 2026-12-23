@@ -30,8 +30,8 @@ struct Struct_ov003_02154af4_3 {
 struct Struct_ov000_02182a74 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4]; unsigned char unknown_f7c_; };
 struct Struct_020e6d5c_13 { unsigned int unknown_0_, unknown_4_; };
 struct Struct_ov003_0217f340 { Struct_020e6d5c_13 unknown_0_[8]; };
-extern short data_ov003_0217f2a8[3];
-extern Struct_ov003_0217f340 data_ov003_0217f340;
+extern short gMemberListWindowIds_ov003_0217f2a8[3];
+extern Struct_ov003_0217f340 gAbbeyMenuStateHandlers_ov003_0217f340;
 extern Struct_020e6d5c_13 gNullMemberFunctionPointer_020e6d5c;
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" char* GetMessageWindow_020421a0();
@@ -90,7 +90,7 @@ extern "C" ARM int func_ov003_02154af4(Struct_ov003_02154af4_3* arg0,unsigned in
     }
    }
   }
-  if(var4) for(int var15=0;var15<3;var15++) if(func_020811d0((MenuLayout_0207fdcc_2*)var0, data_ov003_0217f2a8[var15])) { func_ov003_02158334(arg0);break; }
+  if(var4) for(int var15=0;var15<3;var15++) if(func_020811d0((MenuLayout_0207fdcc_2*)var0, gMemberListWindowIds_ov003_0217f2a8[var15])) { func_ov003_02158334(arg0);break; }
  }
  if(arg0->unknown_8_) {
   UpdateKeyRepeat_02081f20(arg0->unknown_80_,arg1);
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov003_02154af4(Struct_ov003_02154af4_3* arg0,unsigned in
   if(arg0->unknown_1e8_!=*arg0->unknown_8_) OpenMenuLayoutWindow_020813ec(var0,arg0->unknown_1e6_);
  }
  if(arg0->unknown_1c_ && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)arg0->unknown_1c_)) UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)arg0->unknown_1c_, arg0->unknown_1dc_);
- Struct_ov003_0217f340 var16; var16=data_ov003_0217f340;
+ Struct_ov003_0217f340 var16; var16=gAbbeyMenuStateHandlers_ov003_0217f340;
  unsigned int var17=gNullMemberFunctionPointer_020e6d5c.unknown_4_;
  unsigned int var18=gNullMemberFunctionPointer_020e6d5c.unknown_0_;
  var16.unknown_0_[7].unknown_4_=var17; var16.unknown_0_[7].unknown_0_=var18;

@@ -12,7 +12,7 @@
 #endif
 #include <globaldefs.h>
 
-extern void *data_ov027_021e33ec;
+extern void *gMultibootParent_ov027_021e33ec;
 extern unsigned char data_ov027_021dd8e0;
 
 extern "C" void VectorizedMemset(void *dst, int val, int size);
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov027_021d9704(void) {
 
 	VectorizedMemset(var0, 0, 16);
 
-	var6 = (char *)data_ov027_021e33ec;
+	var6 = (char *)gMultibootParent_ov027_021e33ec;
 
 	var4 = 1;
 	do {
@@ -86,9 +86,9 @@ extern "C" ARM int func_ov027_021d9704(void) {
 		var8.unknown_2_ = (unsigned short)var1;
 		var9 = func_ov027_021dd638(&var8, var6);
 		if (var9 != NULL) {
-			VectorizedInvertedMemcpy((char *)data_ov027_021e33ec + 0x1400 + 0x388 + var1 * 0x5d4, var9, 0xe4);
+			VectorizedInvertedMemcpy((char *)gMultibootParent_ov027_021e33ec + 0x1400 + 0x388 + var1 * 0x5d4, var9, 0xe4);
 		}
 	}
 
-	return func_ov027_021dab00(0xea, var2, data_ov027_021e33ec);
+	return func_ov027_021dab00(0xea, var2, gMultibootParent_ov027_021e33ec);
 }

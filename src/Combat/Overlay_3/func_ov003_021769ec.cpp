@@ -38,7 +38,7 @@ extern "C" int GetPartyMemberHPColor_020dcc98(int partyMemberIndex);
 extern "C" int func_ov003_021753a0(void* arg0, int arg1, void* arg2, void* arg3);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, short windowId);
 
-extern int data_ov003_0217fb18[];
+extern int gItemCategoryEquipmentSlots_ov003_0217fb18[];
 
 struct Struct_ov003_021769ec {
     char unknown_0_[8];
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov003_021769ec(Struct_ov003_021769ec_3* arg0) {
                 ShowMenuLayoutText_02080b40(var9, var5);
             } else {
                 SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0*)var9, var5, 0xf);
-                int var19 = data_ov003_0217fb18[var12->unknown_8_0_];
+                int var19 = gItemCategoryEquipmentSlots_ov003_0217fb18[var12->unknown_8_0_];
                 if (var19 < 0) {
                     return;
                 }

@@ -27,7 +27,7 @@ struct Struct_ov000_021836d0 {
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c* sprite, int x, int y, int z);
 
-extern const Struct_ov000_021836d0 data_ov000_021836d0;
+extern const Struct_ov000_021836d0 gSpritePositionBaseIndicesByLanguage_ov000_021836d0;
 extern const signed char data_ov000_021836d5[][2];
 extern const signed char data_ov000_021836d6[][2];
 
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
         return;
     }
     int var25 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance()) - 1;
-    Struct_ov000_021836d0 var26 = data_ov000_021836d0;
+    Struct_ov000_021836d0 var26 = gSpritePositionBaseIndicesByLanguage_ov000_021836d0;
     int var27 = 30 - arg0->unknown_6ea_;
 
     if (var23 > 1 || var27 >= 0) {

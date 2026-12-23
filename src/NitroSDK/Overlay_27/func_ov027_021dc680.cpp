@@ -62,7 +62,7 @@ struct Struct_ov027_021e33e0_6 {
 	Struct_ov027_021dc680* unknown_c_;
 };
 
-extern Struct_ov027_021e33e0_6 data_ov027_021e33e0;
+extern Struct_ov027_021e33e0_6 gMultibootWireless_ov027_021e33e0;
 
 unsigned short data_ov027_021dd8ec = 5;
 unsigned short data_ov027_021dd8f2 = 0xffff;
@@ -102,7 +102,7 @@ extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2
 	Struct_ov027_021dc680* var1;
 	int var2;
 
-	if (data_ov027_021e33e0.unknown_c_ != 0 && data_ov027_021e33e0.unknown_c_->unknown_1316_ != 0) {
+	if (gMultibootWireless_ov027_021e33e0.unknown_c_ != 0 && gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1316_ != 0) {
 		return 2;
 	}
 	var0 = (Struct_ov027_021dc680_3*)(((unsigned int)arg0 + 31) & ~31);
@@ -116,9 +116,9 @@ extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2
 	data_ov027_021dd8ee = 40;
 	data_ov027_021dd8f0 = 40;
 	data_ov027_021dd8f8 = 1;
-	data_ov027_021e33e0.unknown_0_ = arg4;
-	data_ov027_021e33e0.unknown_8_ = var0;
-	data_ov027_021e33e0.unknown_c_ = var1;
+	gMultibootWireless_ov027_021e33e0.unknown_0_ = arg4;
+	gMultibootWireless_ov027_021e33e0.unknown_8_ = var0;
+	gMultibootWireless_ov027_021e33e0.unknown_c_ = var1;
 	func_020ca3ec(0, var0, sizeof(Struct_ov027_021dc680_3));
 	func_020ca390(0, var1, sizeof(Struct_ov027_021dc680));
 	inline_ov027_021dc680(var0, arg1);

@@ -3,15 +3,15 @@
 
 struct Struct_02000c9c_8;
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
-extern signed char data_ov003_0217fad4[];
+extern signed char gIncreaseDecreaseButtonSpansByLanguage_ov003_0217fad4[];
 
 // USA: func_ov003_02173f08
 extern "C" ARM void func_ov003_02173f08(char* arg0, char* arg1, char* arg2, char* arg3) {
 	signed char var0 = (signed char)func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
-	signed char* var1 = data_ov003_0217fad4;
+	signed char* var1 = gIncreaseDecreaseButtonSpansByLanguage_ov003_0217fad4;
 	while (1) {
 		signed char var2 = *var1;
-		if (var2 < 0) { var1 = data_ov003_0217fad4; break; }
+		if (var2 < 0) { var1 = gIncreaseDecreaseButtonSpansByLanguage_ov003_0217fad4; break; }
 		if (var2 == var0) break;
 		var1++;
 	}

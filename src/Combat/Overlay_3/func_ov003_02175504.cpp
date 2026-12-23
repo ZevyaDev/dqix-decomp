@@ -23,8 +23,8 @@ extern "C" bool IsTextWindowOpen_0204c7e0(unsigned char *);
 extern unsigned char data_ov003_0217e34d[];
 extern unsigned char data_ov003_0217e32c[];
 #else
-extern unsigned char data_ov003_0217fabd[];
-extern unsigned char data_ov003_0217fa9c[];
+extern unsigned char gEquipmentCategoryIconMetatiles_ov003_0217fabd[];
+extern unsigned char gEquipmentListIconMetatiles_ov003_0217fa9c[];
 #endif
 
 struct Struct_ov003_02175504 {
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
 #if defined(jpn)
             func_ov003_0217585c(arg0, var11, var12, data_ov003_0217e34d[(arg0->unknown_1012_ + (var1 - 0x124)) & 0xff], var1);
 #else
-            func_ov003_0217585c(arg0, var11, var12, data_ov003_0217fabd[(arg0->unknown_1012_ + (var1 - 0x124)) & 0xff], var1);
+            func_ov003_0217585c(arg0, var11, var12, gEquipmentCategoryIconMetatiles_ov003_0217fabd[(arg0->unknown_1012_ + (var1 - 0x124)) & 0xff], var1);
 #endif
             return;
         }
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
 #if defined(jpn)
         func_ov003_0217585c(arg0, var15, var16 - 1, data_ov003_0217e32c[var14], var1);
 #else
-        func_ov003_0217585c(arg0, var15, var16 - 1, data_ov003_0217fa9c[var14], var1);
+        func_ov003_0217585c(arg0, var15, var16 - 1, gEquipmentListIconMetatiles_ov003_0217fa9c[var14], var1);
 #endif
         var13++;
         var1++;

@@ -1,15 +1,15 @@
 	.section .text
 
 #if defined(jpn)
-	.extern data_020f2e60
+	.extern gExitState_020f2e60
 	.extern data_020f4620
 	.extern data_020f4638
 	.global BuildInfo
 BuildInfo:
 	.word data_020f4620
 	.word data_020f4638
-	.word data_020f2e60
-	.word data_020f2e60
+	.word gExitState_020f2e60
+	.word gExitState_020f2e60
 	.word 0x02154e60
 	.word 0x00000000
 	.word 0x04027539
@@ -70,15 +70,15 @@ BuildInfo:
 	.word 0x3653554c
 	.word 0x0000005d
 #else
-	.extern data_020f2e60
+	.extern gExitState_020f2e60
 	.extern data_020f4600
 	.extern data_020f4618
 	.global BuildInfo
 BuildInfo:
 	.word data_020f4600
 	.word data_020f4618
-	.word data_020f2e60
-	.word data_020f2e60
+	.word gExitState_020f2e60
+	.word gExitState_020f2e60
 	.word 0x021536e0
 	.word 0x00000000
 	.word 0x04027539

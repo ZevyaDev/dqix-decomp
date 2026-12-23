@@ -107,8 +107,8 @@ public:
     virtual void inline_ov004_02168b44_8(struct Struct_ov004_021700d4* arg0);
 };
 
-extern struct Struct_ov004_02168b44_3* data_ov004_02171030;
-extern struct Struct_ov004_021700d4 data_ov004_021700d4;
+extern struct Struct_ov004_02168b44_3* gBattleRecordsMenu_ov004_02171030;
+extern struct Struct_ov004_021700d4 gBattleRecordsSpritePosition_ov004_021700d4;
 
 // USA: func_ov004_02168b44
 extern "C" ARM int func_ov004_02168b44(void* arg0) {
@@ -127,12 +127,12 @@ extern "C" ARM int func_ov004_02168b44(void* arg0) {
     if ((var4 == 5 && var5 > 1) || var4 == 6) var6 = 1;
     AddElapsedPlayTime_020ac4f8(var6);
 
-    data_ov004_02171030 = 0;
+    gBattleRecordsMenu_ov004_02171030 = 0;
     void* var7 = func_ov011_021845f8(arg0, 0);
     if (!var7) return 0;
     struct Struct_ov004_02168b44_3* var8 =
         (struct Struct_ov004_02168b44_3*)((SafeAllocator*)((char*)var7 + 4))->Allocate(Enum_ov004_02168b44_420);
-    data_ov004_02171030 = var8;
+    gBattleRecordsMenu_ov004_02171030 = var8;
     if (!var8) return 0;
     var8->unknown_180_ = 0;
     var8->unknown_184_ = 0;
@@ -143,7 +143,7 @@ extern "C" ARM int func_ov004_02168b44(void* arg0) {
     var8->unknown_194_ = 0;
     var8->unknown_19c_ = 0;
     var8->unknown_1a0_ = 1;
-    data_ov004_02171030->unknown_190_ = (unsigned char*)var0 + Enum_ov004_02168b44_29180;
+    gBattleRecordsMenu_ov004_02171030->unknown_190_ = (unsigned char*)var0 + Enum_ov004_02168b44_29180;
 
     BattleRecords_02061c04 var9;
     int var10 = GetBattleRecords_020ac4c0(&var9);
@@ -155,52 +155,52 @@ extern "C" ARM int func_ov004_02168b44(void* arg0) {
         (struct Struct_ov004_02168b44_4*)var0->GetProtagonist();
     if (var13) var12 = var13->unknown_150_->unknown_49c_0_;
     struct Struct_ov004_02168b44_6* var14 = (struct Struct_ov004_02168b44_6*)((char*)var0 + Enum_ov004_02168b44_22172);
-    data_ov004_02171030->unknown_194_ =
+    gBattleRecordsMenu_ov004_02171030->unknown_194_ =
         (struct Struct_ov004_02168b44_2*)((SafeAllocator*)((char*)var7 + 4))->Allocate(0x18);
-    memset(data_ov004_02171030->unknown_194_, 0, 0x18);
+    memset(gBattleRecordsMenu_ov004_02171030->unknown_194_, 0, 0x18);
 
     if (var10) {
-        data_ov004_02171030->unknown_194_->unknown_0_0_ = var9.playTimes_0_.playTime_0_.hours_0_;
-        data_ov004_02171030->unknown_194_->unknown_8_0_ = var9.playTimes_0_.playTime_0_.minutes_2_;
-        data_ov004_02171030->unknown_194_->unknown_4_0_ = var9.playTimes_0_.multiplayerTime_4_.hours_0_;
-        data_ov004_02171030->unknown_194_->unknown_8_7_ = var9.playTimes_0_.multiplayerTime_4_.minutes_2_;
-        data_ov004_02171030->unknown_194_->unknown_5_6_ = var9.battleVictoryCount_8_0_;
-        data_ov004_02171030->unknown_194_->unknown_1_6_ = var11;
-        data_ov004_02171030->unknown_194_->unknown_c_0_ = var9.accoladeCount_10_0_;
-        data_ov004_02171030->unknown_194_->unknown_10_0_ = var9.completedQuestCount_b_0_;
-        data_ov004_02171030->unknown_194_->unknown_d_2_ = var9.completedGrottoCount_d_6_;
-        data_ov004_02171030->unknown_194_->unknown_11_1_ = var9.canvassedGuestCount_11_1_;
-        data_ov004_02171030->unknown_194_->unknown_9_6_ =
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_0_0_ = var9.playTimes_0_.playTime_0_.hours_0_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_8_0_ = var9.playTimes_0_.playTime_0_.minutes_2_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_4_0_ = var9.playTimes_0_.multiplayerTime_4_.hours_0_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_8_7_ = var9.playTimes_0_.multiplayerTime_4_.minutes_2_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_5_6_ = var9.battleVictoryCount_8_0_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_1_6_ = var11;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_c_0_ = var9.accoladeCount_10_0_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_10_0_ = var9.completedQuestCount_b_0_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_d_2_ = var9.completedGrottoCount_d_6_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_11_1_ = var9.canvassedGuestCount_11_1_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_9_6_ =
             (unsigned char)GetDefeatedMonsterListCompletion_020a0870(&var9);
-        data_ov004_02171030->unknown_194_->unknown_a_5_ =
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_a_5_ =
             (unsigned char)GetItemListCompletion_020a08a4(&var9);
-        data_ov004_02171030->unknown_194_->unknown_f_0_ =
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_f_0_ =
             (unsigned char)GetWardrobeCompletion_020a08d8(&var9);
-        data_ov004_02171030->unknown_194_->unknown_12_7_ =
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_12_7_ =
             (unsigned char)GetAlchenomiconCompletion_020a090c(&var9);
-        data_ov004_02171030->unknown_194_->unknown_14_ = var14->unknown_6_3_;
-        data_ov004_02171030->unknown_194_->unknown_16_0_ = var12;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_14_ = var14->unknown_6_3_;
+        gBattleRecordsMenu_ov004_02171030->unknown_194_->unknown_16_0_ = var12;
     }
 
-    data_ov004_02171030->unknown_19c_ = ((SafeAllocator*)((char*)var7 + 4))->Allocate(0x800);
-    memset(data_ov004_02171030->unknown_19c_, 0, 4);
+    gBattleRecordsMenu_ov004_02171030->unknown_19c_ = ((SafeAllocator*)((char*)var7 + 4))->Allocate(0x800);
+    memset(gBattleRecordsMenu_ov004_02171030->unknown_19c_, 0, 4);
 
     void* var15 = GetZone3D_02012fe4();
     if (!var15) return 0;
     struct ZoneFeatures_0201e830* var16 = (struct ZoneFeatures_0201e830*)((char*)var15 + Enum_ov004_02168b44_108);
     if (!var16) return 0;
-    data_ov004_02171030->unknown_18c_ = GetZoneClearColor_0201e830(var16);
+    gBattleRecordsMenu_ov004_02171030->unknown_18c_ = GetZoneClearColor_0201e830(var16);
 
     unsigned int* var17 = (unsigned int*)GetGameResources();
-    data_ov004_02171030->unknown_180_ = GetFlags00((GameResources*)var17);
-    data_ov004_02171030->unknown_184_ = GetFlags04((GameResources*)var17);
-    data_ov004_02171030->unknown_188_ = GetFlags08((GameResources*)var17);
+    gBattleRecordsMenu_ov004_02171030->unknown_180_ = GetFlags00((GameResources*)var17);
+    gBattleRecordsMenu_ov004_02171030->unknown_184_ = GetFlags04((GameResources*)var17);
+    gBattleRecordsMenu_ov004_02171030->unknown_188_ = GetFlags08((GameResources*)var17);
     SetFlags00((GameResources*)var17, 4);
     SetFlags04((GameResources*)var17, 0x8de);
     Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
 
     struct Struct_ov004_02168b44_7* var18 = (struct Struct_ov004_02168b44_7*)NODE_LOOKUP_CALL(arg0, 0x64);
-    if (data_ov004_02171030->unknown_190_[0] <= 8) {
+    if (gBattleRecordsMenu_ov004_02171030->unknown_190_[0] <= 8) {
         *(short*)((char*)var18 + 0x5c) = 0;
         *(short*)((char*)var18 + 0x5e) = 1;
     } else {
@@ -209,12 +209,12 @@ extern "C" ARM int func_ov004_02168b44(void* arg0) {
     }
 
     unsigned char* var19 = *(unsigned char**)((char*)var17 + Enum_ov004_02168b44_15236);
-    if (data_ov004_02171030->unknown_190_[0] == 0) {
+    if (gBattleRecordsMenu_ov004_02171030->unknown_190_[0] == 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x65);
     } else if (var19[9] != 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x67);
         struct Struct_ov004_02168b44_7* var20 = (struct Struct_ov004_02168b44_7*)func_ov004_02168ad4(arg0, 2);
-        struct Struct_ov004_021700d4 var21 = data_ov004_021700d4;
+        struct Struct_ov004_021700d4 var21 = gBattleRecordsSpritePosition_ov004_021700d4;
         var20->inline_ov004_02168b44_8(&var21);
     } else {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x64);

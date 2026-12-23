@@ -14,7 +14,7 @@ void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 extern "C" int func_ov001_02164578(void* arg0, int arg1, void* arg2, int arg3, float arg4);
 extern "C" int GetZone3D_02012fe4(void);
 extern "C" int GetGroundHeight_02018fbc(int zone, void* position);
-extern void* data_ov001_02165884;
+extern void* gEventObjectSlots_ov001_02165884;
 
 // USA: func_ov001_021592bc
 extern "C" ARM int func_ov001_021592bc(char* arg0, char* arg1) {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov001_021592bc(char* arg0, char* arg1) {
         }
         void* var4 = arg0 + 0x1c;
         if (var4) {
-            func_ov001_02164578(data_ov001_02165884, *(int*)(arg1 + 0x70), var4, var0, 0.0f);
+            func_ov001_02164578(gEventObjectSlots_ov001_02165884, *(int*)(arg1 + 0x70), var4, var0, 0.0f);
         }
         *(int*)(arg1 + 0x48) = 0;
         return 0;

@@ -16,7 +16,7 @@ struct Struct_ov003_02167a5c { unsigned int unknown_0_[2]; };
 
 struct Struct_ov003_02167a5c_2 { unsigned int unknown_0_; unsigned int unknown_4_; };
 struct Struct_ov003_0217f4f0 { struct Struct_ov003_02167a5c_2 unknown_0_[7]; };
-extern struct Struct_ov003_0217f4f0 data_ov003_0217f4f0;
+extern struct Struct_ov003_0217f4f0 gMemberPanelDrawMethods_ov003_0217f4f0;
 
 struct Struct_ov003_02167a5c_3 {
     char unknown_0_[0x10];
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov003_02167a5c(struct Struct_ov003_02167a5c_3* arg0, in
     arg0->unknown_76_ = (signed char)arg2;
 
     struct Struct_ov003_0217f4f0 var0;
-    var0 = data_ov003_0217f4f0;
+    var0 = gMemberPanelDrawMethods_ov003_0217f4f0;
     *(struct Struct_ov003_02167a5c*)&var0.unknown_0_[0] = *(struct Struct_ov003_02167a5c*)&gNullMemberFunctionPointer_020e6d5c;
 
     if (var0.unknown_0_[arg1].unknown_0_ == 0) return;

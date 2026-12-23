@@ -751,7 +751,7 @@ data_ov024_021ffda4 kind:data(any) addr:0x02200584
 data_ov024_021ffeac kind:data(any) addr:0x0220068c
 data_ov024_02200140 kind:bss addr:0x02200920
 data_ov024_02200144 kind:bss addr:0x02200924
-data_ov024_02200150 kind:bss addr:0x02200930
+gIsActionHandlerTableInitialized_ov024_02200150 kind:bss addr:0x02200930
 data_ov024_02200154 kind:bss addr:0x02200934
 data_ov024_021ff280 kind:data(any) addr:0x021ffa60 ambiguous
 data_ov024_021ff6b8 kind:data(any) addr:0x021ffe98 ambiguous

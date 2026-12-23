@@ -178,8 +178,8 @@ extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 extern "C" void func_ov003_02171f80(Struct_ov003_02170d88_13*);
 extern "C" void ResetWirelessTask_ov017_021b1d44(void*, int, int);
-extern const char* data_ov003_021805e4[5];
-extern const char* data_ov003_021805d0[5];
+extern const char* gLanguageNamesInJapanese_ov003_021805e4[5];
+extern const char* gGuestMessagesInJapanese_ov003_021805d0[5];
 
 #if defined(jpn)
 static inline Struct_ov003_02170d88_8* inline_ov003_02170d88(Struct_ov003_02170d88_11* arg0) { return &arg0->unknown_569c_; }
@@ -275,9 +275,9 @@ extern "C" ARM void func_ov003_02170d88(Struct_ov003_02170d88_4* arg0) {
     arg0->unknown_380_.unknown_ac_.unknown1_0_ = arg0->unknown_1c0_.unknown_ac_.unknown1_0_;
     arg0->unknown_380_.unknown_c4_.unknown1_0_ = arg0->unknown_1c0_.unknown_c4_.unknown1_0_;
     memset(arg0->unknown_380_.unknown_0_.unknown_0_, 0, 0xb);
-    sprintf(arg0->unknown_380_.unknown_0_.unknown_0_, data_ov003_021805e4[var17]);
+    sprintf(arg0->unknown_380_.unknown_0_.unknown_0_, gLanguageNamesInJapanese_ov003_021805e4[var17]);
     memset(arg0->unknown_380_.unknown_14_.unknown_0_.unknown_8_, 0, 0x74);
-    sprintf(arg0->unknown_380_.unknown_14_.unknown_0_.unknown_8_, data_ov003_021805d0[var17]);
+    sprintf(arg0->unknown_380_.unknown_14_.unknown_0_.unknown_8_, gGuestMessagesInJapanese_ov003_021805d0[var17]);
     Struct_ov003_02170d88_14* var18 = &arg0->unknown_380_.unknown_ac_;
     if (var14->unknown_0_.unknown_5_1_ >= 310) {
 #if defined(eur)
@@ -310,10 +310,10 @@ extern "C" ARM void func_ov003_02170d88(Struct_ov003_02170d88_4* arg0) {
         memset(var22->ClearedBy, 0, 10);
         char var23[11] = {0};
         memset(var23, 0, 11);
-        memcpy(var23, data_ov003_021805e4[var17], 11);
+        memcpy(var23, gLanguageNamesInJapanese_ov003_021805e4[var17], 11);
         memcpy(var22->DiscoveredBy, var23, 10);
         memset(var23, 0, 11);
-        memcpy(var23, data_ov003_021805e4[var17], 11);
+        memcpy(var23, gLanguageNamesInJapanese_ov003_021805e4[var17], 11);
         memcpy(var22->ClearedBy, var23, 10);
     }
 #endif

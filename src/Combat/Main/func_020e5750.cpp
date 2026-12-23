@@ -22,7 +22,7 @@ struct Struct_020e5750_2;
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void func_020e587c(struct Struct_020e5750_2* arg0, struct Struct_020e5750* arg1);
 
-extern void* data_021536c4[2];
+extern void* gMovieSubtitleScriptContext_021536c4[2];
 
 // USA: func_020e5750
 extern "C" ARM int func_020e5750(void* arg0) {
@@ -35,10 +35,10 @@ extern "C" ARM int func_020e5750(void* arg0) {
     var1 = (char*)(void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)arg0 + 0x18)))->ToString();
     if (var1) {
         int var2 = func_020d2ff0(var1);
-        char* var3 = (char*)((SafeAllocator*)data_021536c4[0])->Allocate(var2 + 1);
+        char* var3 = (char*)((SafeAllocator*)gMovieSubtitleScriptContext_021536c4[0])->Allocate(var2 + 1);
         var0.unknown_10_ = (int)var3;
         sprintf(var3, var1);
     }
-    func_020e587c((struct Struct_020e5750_2*)data_021536c4[1], &var0);
+    func_020e587c((struct Struct_020e5750_2*)gMovieSubtitleScriptContext_021536c4[1], &var0);
     return 1;
 }

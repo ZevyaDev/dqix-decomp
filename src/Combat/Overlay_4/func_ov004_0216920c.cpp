@@ -121,7 +121,7 @@ extern "C" void func_ov023_021f9da0(void*, unsigned char);
 extern "C" void func_ov004_02169b4c(void*);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
-extern struct Struct_ov004_0216920c_4* data_ov004_02171030;
+extern struct Struct_ov004_0216920c_4* gBattleRecordsMenu_ov004_02171030;
 
 #if defined(jpn)
 extern "C" Struct_ov004_0216920c_8* func_ov004_02168f08(void*, int);
@@ -141,7 +141,7 @@ extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 
 // USA: func_ov004_0216920c
 extern "C" ARM int func_ov004_0216920c(struct Struct_ov004_0216920c_5* arg0) {
-    struct Struct_ov004_0216920c_2* var0 = data_ov004_02171030->unknown_190_;
+    struct Struct_ov004_0216920c_2* var0 = gBattleRecordsMenu_ov004_02171030->unknown_190_;
     if (!var0) return 0;
     Struct_ov004_0216920c_8* var1 = func_ov023_021f6524(arg0, 0x64);
     short var2 = var1->unknown_5c_;
@@ -159,7 +159,7 @@ extern "C" ARM int func_ov004_0216920c(struct Struct_ov004_0216920c_5* arg0) {
 #if defined(jpn)
             var6->unknown_20_ = var10->unknown_6_;
 #else
-            struct Struct_ov004_0216920c_3* var11 = &data_ov004_02171030->unknown1_0_[var5];
+            struct Struct_ov004_0216920c_3* var11 = &gBattleRecordsMenu_ov004_02171030->unknown1_0_[var5];
             func_02042764(var10->unknown_6_, var11, 1);
             var6->unknown_20_ = var11;
 #endif
@@ -187,7 +187,7 @@ extern "C" ARM int func_ov004_0216920c(struct Struct_ov004_0216920c_5* arg0) {
         func_ov023_021f9da0(var1, 0);
     }
     func_ov023_021f65d4(arg0, 0x14, 4);
-    data_ov004_02171030->unknown_198_ = 0;
+    gBattleRecordsMenu_ov004_02171030->unknown_198_ = 0;
     func_ov004_02169b4c(arg0);
     var1->inline_ov004_0216920c_51(3);
     Struct_ov004_0216920c_8* var12 = func_ov004_02168a6c(arg0, 0xc8);

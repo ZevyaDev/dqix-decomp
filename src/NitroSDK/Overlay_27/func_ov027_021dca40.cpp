@@ -50,7 +50,7 @@ struct Struct_ov027_021e33e0_9 {
 	Struct_ov027_021dca40_2* unknown_c_;
 };
 
-extern Struct_ov027_021e33e0_9 data_ov027_021e33e0;
+extern Struct_ov027_021e33e0_9 gMultibootWireless_ov027_021e33e0;
 
 extern "C" void func_ov027_021d8a40(void* arg0);
 extern "C" void func_ov027_021dd5a4(int arg0);
@@ -69,46 +69,46 @@ extern "C" ARM int func_ov027_021dca40(int arg0) {
 	int var3;
 
 	var3 = DisableIRQInterrupts();
-	data_ov027_021e33e0.unknown_8_->unknown_32_ = (unsigned short)arg0;
-	data_ov027_021e33e0.unknown_4_ =
-		(unsigned char*)(((unsigned int)data_ov027_021e33e0.unknown_c_ + sizeof(Struct_ov027_021dca40_2) + 31) & ~31);
-	var2 = data_ov027_021e33e0.unknown_c_->unknown_14e4_;
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_32_ = (unsigned short)arg0;
+	gMultibootWireless_ov027_021e33e0.unknown_4_ =
+		(unsigned char*)(((unsigned int)gMultibootWireless_ov027_021e33e0.unknown_c_ + sizeof(Struct_ov027_021dca40_2) + 31) & ~31);
+	var2 = gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_14e4_;
 
-	func_020ca390(0, (void*)((unsigned int)data_ov027_021e33e0.unknown_c_ + 0x1340), sizeof(Struct_ov027_021dca40_2) - 0x1340);
+	func_020ca390(0, (void*)((unsigned int)gMultibootWireless_ov027_021e33e0.unknown_c_ + 0x1340), sizeof(Struct_ov027_021dca40_2) - 0x1340);
 	func_ov027_021d8a40(var2);
 
-	data_ov027_021e33e0.unknown_c_->unknown_1318_ = data_ov027_021e33e0.unknown_8_->unknown_500_ - 6;
+	gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1318_ = gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_500_ - 6;
 
-	func_ov027_021dd5a4(data_ov027_021e33e0.unknown_8_->unknown_502_);
-	func_ov027_021dd5d4(data_ov027_021e33e0.unknown_c_->unknown_1538_);
+	func_ov027_021dd5a4(gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_502_);
+	func_ov027_021dd5d4(gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1538_);
 
 	for (var0 = 0; var0 < 15; var0++) {
-		data_ov027_021e33e0.unknown_c_->unknown_14e8_[var0] = 0;
-		data_ov027_021e33e0.unknown_c_->unknown_1526_[var0] = -1;
+		gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_14e8_[var0] = 0;
+		gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1526_[var0] = -1;
 	}
 
-	data_ov027_021e33e0.unknown_c_->unknown_1524_ = 0;
+	gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1524_ = 0;
 
-	func_020ca390(0, data_ov027_021e33e0.unknown_c_->unknown_1788_, sizeof(data_ov027_021e33e0.unknown_c_->unknown_1788_));
-	VectorizedMemset(data_ov027_021e33e0.unknown_c_->unknown_1754_, 0, sizeof(data_ov027_021e33e0.unknown_c_->unknown_1754_));
+	func_020ca390(0, gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1788_, sizeof(gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1788_));
+	VectorizedMemset(gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1754_, 0, sizeof(gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_1754_));
 
-	data_ov027_021e33e0.unknown_8_->unknown_524_ = 1;
-	data_ov027_021e33e0.unknown_8_->unknown_51c_ = func_ov027_021d8c94;
-	data_ov027_021e33e0.unknown_8_->unknown_508_ = func_ov027_021db524;
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_524_ = 1;
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_51c_ = func_ov027_021d8c94;
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_508_ = func_ov027_021db524;
 
-	data_ov027_021e33e0.unknown_8_->unknown_34_ = data_ov027_021e33e0.unknown_8_->unknown_500_;
-	data_ov027_021e33e0.unknown_8_->unknown_518_ =
-		(unsigned short)((data_ov027_021e33e0.unknown_8_->unknown_34_ + 0x23) & ~0x1f);
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_34_ = gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_500_;
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_518_ =
+		(unsigned short)((gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_34_ + 0x23) & ~0x1f);
 
-	data_ov027_021e33e0.unknown_8_->unknown_36_ = data_ov027_021e33e0.unknown_8_->unknown_502_;
-	data_ov027_021e33e0.unknown_8_->unknown_51a_ =
-		(unsigned short)((((data_ov027_021e33e0.unknown_8_->unknown_36_ + 0xe) * 15 + 0x29) & ~0x1f) << 1);
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_36_ = gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_502_;
+	gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_51a_ =
+		(unsigned short)((((gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_36_ + 0xe) * 15 + 0x29) & ~0x1f) << 1);
 
 	func_ov027_021dadf0();
 	var1 = func_ov027_021dc96c();
 
 	SetIRQInterruptState(var3);
-	data_ov027_021e33e0.unknown_c_->unknown_74c8_ = IsIPCCommandHandlerRegistered(0xf, IPCSide_Arm7);
+	gMultibootWireless_ov027_021e33e0.unknown_c_->unknown_74c8_ = IsIPCCommandHandlerRegistered(0xf, IPCSide_Arm7);
 
 	return var1;
 }

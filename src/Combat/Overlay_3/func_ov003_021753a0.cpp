@@ -21,7 +21,7 @@ extern "C" int GetEquipRestrictions_020dd4c4(void* memberIndex, void* item);
 extern "C" void InitEquipStatComparison_020dd7ac(void* comparison);
 extern "C" void func_020dd8b4(int arg0, int arg1, int arg2, int arg3);
 
-extern unsigned char data_ov003_0217fac8[];
+extern unsigned char gEquipStatComparisonIndices_ov003_0217fac8[];
 
 struct Struct_ov003_021753a0 {
     char unknown_0_[0xc];
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov003_021753a0(char* arg0, int arg1, int arg2, int arg3)
     func_020dd8b4((int)&var5, arg1, (int)var4, 0);
 
     int var6 = ((struct Struct_ov003_021753a0*)var4)->unknown_c_7_;
-    unsigned char var7 = data_ov003_0217fac8[var6];
+    unsigned char var7 = gEquipStatComparisonIndices_ov003_0217fac8[var6];
     func_020dd9b4(&var5, var7, (void*)arg2, (void*)arg3);
 
     switch (var7) {

@@ -1487,7 +1487,7 @@ data_ov017_021d8395 kind:data(any) addr:0x021d8395
 data_ov017_021d83c0 kind:data(any) addr:0x021d83c0
 data_ov017_021d83e7 kind:data(any) addr:0x021d83e7
 data_ov017_021d7c3c kind:data(any) addr:0x021d8418
-data_ov017_021d7c54 kind:data(any) addr:0x021d8430
+gTalkScriptMatchedQuestIds_ov017_021d7c54 kind:data(any) addr:0x021d8430
 data_ov017_021d8434 kind:data(any) addr:0x021d8434
 data_ov017_021d846c kind:data(any) addr:0x021d846c
 data_ov017_021d8471 kind:data(any) addr:0x021d8471
@@ -1558,12 +1558,12 @@ data_ov017_021d83cc kind:bss addr:0x021d8c8c
 _ZZ21inline_ov017_021b06b0vE1s kind:bss addr:0x021d8c94
 data_ov017_021d83ec kind:bss addr:0x021d8cac
 data_ov017_021d83f0 kind:bss addr:0x021d8cb0
-data_ov017_021d840c kind:bss addr:0x021d8ccc
+gShopMenu_ov017_021d840c kind:bss addr:0x021d8ccc
 data_ov017_021d8410 kind:bss addr:0x021d8cd0
 data_ov017_021d8424 kind:bss addr:0x021d8ce4
 gTalkScriptState_ov017_021d8438 kind:bss addr:0x021d8cf8
 data_ov017_021d845c kind:bss addr:0x021d8d1c
-data_ov017_021d8474 kind:bss addr:0x021d8d34
-data_ov017_021d8478 kind:bss addr:0x021d8d38
+gCallToArms_ov017_021d8474 kind:bss addr:0x021d8d34
+gAbbeyMenu_ov017_021d8478 kind:bss addr:0x021d8d38
 data_ov017_021d847c kind:bss addr:0x021d8d3c
 data_ov017_021d8498 kind:bss addr:0x021d8d58

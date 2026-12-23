@@ -21,7 +21,7 @@ struct Struct_ov017_021d7c54_5 {
     signed char unknown_0_;
     signed char unknown_1_;
 };
-extern struct Struct_ov017_021d7c54_5 data_ov017_021d7c54;
+extern struct Struct_ov017_021d7c54_5 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 
 #if defined(jpn)
 extern "C" Script::OpcodeLookupEntry data_ov017_021d8434[];
@@ -75,11 +75,11 @@ extern "C" ARM int func_ov017_021ba810(const void* arg0, unsigned int arg1, int 
     gTalkScriptState_ov017_021d8438.unknown_4_[5] = arg5;
     gTalkScriptState_ov017_021d8438.unknown_4_[7] = arg6;
     gTalkScriptState_ov017_021d8438.unknown_2_ = 0;
-    data_ov017_021d7c54.unknown_0_ = -1;
+    gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = -1;
     gTalkScriptState_ov017_021d8438.unknown_0_ = 0;
     gTalkScriptState_ov017_021d8438.unknown_1_ = 0;
     gTalkScriptState_ov017_021d8438.unknown_4_[2] = 0;
-    data_ov017_021d7c54.unknown_1_ = -1;
+    gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ = -1;
     var3.Initialize();
 #if defined(jpn)
     var3.SetOpcodeLookup(data_ov017_021d8434);

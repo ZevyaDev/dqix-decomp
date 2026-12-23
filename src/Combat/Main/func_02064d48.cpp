@@ -16,7 +16,7 @@ extern "C" int func_02098268(int arg0, int arg1);
 
 extern "C" void* GetZone3D_02012fe4(void);
 
-extern int data_02108ce0;
+extern int gZoneNPCScriptContext_02108ce0;
 
 struct Struct_02064d48 {
     short unknown_0_;
@@ -41,11 +41,11 @@ extern "C" ARM int func_02064d48(const Script::Parameter* arg0) {
         }
     }
 
-    if (FindNPCPlacement_0206db20(*(void**)((char*)&data_02108ce0 + 4), var1) == NULL) {
+    if (FindNPCPlacement_0206db20(*(void**)((char*)&gZoneNPCScriptContext_02108ce0 + 4), var1) == NULL) {
         return 1;
     }
 
-    Struct_02064d48* var3 = (Struct_02064d48*)(*(SafeAllocator**)((char*)&data_02108ce0 + 0))->Allocate(Enum_02064d48_20);
+    Struct_02064d48* var3 = (Struct_02064d48*)(*(SafeAllocator**)((char*)&gZoneNPCScriptContext_02108ce0 + 0))->Allocate(Enum_02064d48_20);
     if (var3 == NULL) {
         return 0;
     }
@@ -68,7 +68,7 @@ extern "C" ARM int func_02064d48(const Script::Parameter* arg0) {
 
     var3->unknown_3_ = (unsigned char)var0[4].ToInt();
 
-    Struct_02064d48** var6 = *(Struct_02064d48***)((char*)&data_02108ce0 + 8);
+    Struct_02064d48** var6 = *(Struct_02064d48***)((char*)&gZoneNPCScriptContext_02108ce0 + 8);
     var3->unknown_10_ = *var6;
     *var6 = var3;
     return 1;

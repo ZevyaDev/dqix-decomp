@@ -2,14 +2,14 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" void func_ov027_021da690(void* arg0, int* arg1, void* arg2, unsigned int* arg3);
-extern int data_ov027_021dd8b8[3];
+extern int gMultibootRomAreaTypes_ov027_021dd8b8[3];
 
 // USA: func_ov027_021da61c
 extern "C" ARM void func_ov027_021da61c(void* arg0, void* arg1) {
 	unsigned int var0 = 0x22c0000;
 	*(int*)arg0 = *(int*)((char*)arg1 + 0x24);
 	*(int*)((char*)arg0 + 4) = *(int*)((char*)arg1 + 0x34);
-	int* var1 = data_ov027_021dd8b8;
+	int* var1 = gMultibootRomAreaTypes_ov027_021dd8b8;
 	char* var2 = (char*)arg0 + 0xc;
 	int var3 = 0;
 	do {

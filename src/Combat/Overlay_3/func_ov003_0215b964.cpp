@@ -70,7 +70,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned cha
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char*, int, unsigned char);
 
 #if defined(jpn)
-extern const char data_ov003_0217fe7f[];
+extern const char gMenuEntrySeparatorText_ov003_0217fe7f[];
 extern "C" void __clear(void*, int);
 extern "C" void func_020474a8(void*, int, char*, char*);
 #endif
@@ -150,7 +150,7 @@ extern "C" ARM void BuildChurchMemberListText_ov003_0215b964(Struct_ov003_0215b9
             func_020474a8(messageWindow, 10, ((char*)(((int)((StringList*)(&church->stringList_64_))->GetString(12)))), var13);
             AppendText_02042058(buffer, var13);
         }
-        if (i != church->memberCount_590_ - 1) AppendText_02042058(buffer, data_ov003_0217fe7f);
+        if (i != church->memberCount_590_ - 1) AppendText_02042058(buffer, gMenuEntrySeparatorText_ov003_0217fe7f);
 #else
         memset(textBuffer->entryText_8e0_, 0, 0x40);
         memset(textBuffer->entryFormat_920_, 0, 0x40);

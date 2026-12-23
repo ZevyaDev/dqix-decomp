@@ -21,7 +21,7 @@ struct Struct_ov003_0217fa20 {
 };
 
 extern "C" const Struct_ov003_0217fa20 data_ov003_0217fa20;
-extern "C" const Struct_ov003_0217fa20 data_ov003_0217fa58;
+extern "C" const Struct_ov003_0217fa20 gNamePlateSubScreenStateHandlers_ov003_0217fa58;
 extern "C" Type_ov003_021727c8 gNullMemberFunctionPointer_020e6d5c;
 
 // USA: func_ov003_021727c8
@@ -32,7 +32,7 @@ extern "C" ARM bool func_ov003_021727c8(Struct_ov003_021727c8* arg0) {
     Struct_ov003_0217fa20 var2 = data_ov003_0217fa20;
     Type_ov003_021727c8 var3 = gNullMemberFunctionPointer_020e6d5c;
     var2.unknown_0_[6] = var3;
-    Struct_ov003_0217fa20 var4 = data_ov003_0217fa58;
+    Struct_ov003_0217fa20 var4 = gNamePlateSubScreenStateHandlers_ov003_0217fa58;
     var4.unknown_0_[6] = var3;
     if (var2.unknown_0_[arg0->unknown_ec_] != 0) {
         (arg0->*var2.unknown_0_[arg0->unknown_ec_])();

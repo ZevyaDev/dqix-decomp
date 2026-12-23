@@ -57,7 +57,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 extern "C" void DisableTouchMenuCursor_0205cf10(void* windowManager);
 extern "C" void DisableKeyMenuCursor_0205cf1c(TextWindowManager_0205cf1c* windowManager);
 
-extern unsigned char data_ov003_0217f544[];
+extern unsigned char gConfirmCancelTouchSpansByLanguage_ov003_0217f544[];
 extern unsigned char data_ov003_0217f545[];
 extern unsigned char data_ov003_0217f546[];
 extern unsigned char data_ov003_0217f547[];
@@ -345,7 +345,7 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
                 short var39 = 0xc5;
                 short var40 = 0xed;
                 for (int var41 = 0; var41 < 5; var41++) {
-                    if (var36 == data_ov003_0217f544[var41 * 5]) {
+                    if (var36 == gConfirmCancelTouchSpansByLanguage_ov003_0217f544[var41 * 5]) {
                         var37 = data_ov003_0217f545[var41 * 5] - 1;
                         var38 = data_ov003_0217f546[var41 * 5] + var37 + 2;
                         var39 = data_ov003_0217f547[var41 * 5] - 1;

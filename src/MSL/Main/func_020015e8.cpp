@@ -24,42 +24,42 @@ struct Struct_020f2e60 {
     int unknown_c_;
 };
 
-extern void (*data_020f2e70[64])();
+extern void (*gExitHandlers_020f2e70[64])();
 
-extern int data_020f2fb8;
+extern int gRuntimeLockMutexes_020f2fb8;
 extern Struct_02111304_2 gContextScheduler_02111304;
-extern int data_020f2f70;
-extern int data_020f2f94;
-extern Struct_020f2e60 data_020f2e60;
+extern int gRuntimeLockOwners_020f2f70;
+extern int gRuntimeLockDepths_020f2f94;
+extern Struct_020f2e60 gExitState_020f2e60;
 
 // USA: func_020015e8
 extern "C" ARM void func_020015e8() {
-    if (TryLockMutex((Mutex*)&data_020f2fb8) == 0) {
-        data_020f2f70 = gContextScheduler_02111304.unknown_4_->unknown_6c_;
-        data_020f2f94 = 1;
-    } else if (data_020f2f70 == gContextScheduler_02111304.unknown_4_->unknown_6c_) {
-        data_020f2f94++;
+    if (TryLockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8) == 0) {
+        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.unknown_4_->unknown_6c_;
+        gRuntimeLockDepths_020f2f94 = 1;
+    } else if (gRuntimeLockOwners_020f2f70 == gContextScheduler_02111304.unknown_4_->unknown_6c_) {
+        gRuntimeLockDepths_020f2f94++;
     } else {
-        LockMutex((Mutex*)&data_020f2fb8);
-        data_020f2f70 = gContextScheduler_02111304.unknown_4_->unknown_6c_;
-        data_020f2f94 = 1;
+        LockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8);
+        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.unknown_4_->unknown_6c_;
+        gRuntimeLockDepths_020f2f94 = 1;
     }
 
-    Struct_020f2e60* const var0 = &data_020f2e60;
+    Struct_020f2e60* const var0 = &gExitState_020f2e60;
     if (var0->unknown_8_ > 0) {
-        void (**const var1)() = data_020f2e70;
+        void (**const var1)() = gExitHandlers_020f2e70;
         do {
             var1[--var0->unknown_8_]();
         } while (var0->unknown_8_ > 0);
     }
 
-    if (--data_020f2f94 == 0) {
-        UnlockMutex((Mutex*)&data_020f2fb8);
+    if (--gRuntimeLockDepths_020f2f94 == 0) {
+        UnlockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8);
     }
 
-    if (data_020f2e60.unknown_0_ != 0) {
-        data_020f2e60.unknown_0_();
-        data_020f2e60.unknown_0_ = 0;
+    if (gExitState_020f2e60.unknown_0_ != 0) {
+        gExitState_020f2e60.unknown_0_();
+        gExitState_020f2e60.unknown_0_ = 0;
     }
 
     func_02001878(0);

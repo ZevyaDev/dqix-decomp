@@ -13,7 +13,7 @@ struct Struct_0201e828;
 extern "C" void SetZoneClearColor_0201e828(Struct_0201e828*, unsigned short);
 extern "C" void ResetBattleRecordsTask_ov017_021a967c(unsigned char* node, int protagonistObjectIndex);
 extern "C" int GetMessageWindow_020421a0(void);
-extern void* data_ov004_02171030;
+extern void* gBattleRecordsMenu_ov004_02171030;
 struct Struct_ov004_02169144 {
 #if defined(jpn)
  char unknown_0_[0xc];
@@ -30,14 +30,14 @@ extern "C" ARM int func_ov004_02169144(void) {
     ClearFlags00((GameResources*)var0, -1);
     ClearFlags04((GameResources*)var0, -1);
     ClearFlags08((GameResources*)var0, -1);
-    SetFlags00((GameResources*)var0, *(unsigned int*)((char*)data_ov004_02171030 + Enum_ov004_02169144_384));
-    SetFlags04((GameResources*)var0, *(unsigned int*)((char*)data_ov004_02171030 + Enum_ov004_02169144_388));
-    SetFlags08((GameResources*)var0, *(unsigned int*)((char*)data_ov004_02171030 + Enum_ov004_02169144_392));
+    SetFlags00((GameResources*)var0, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_384));
+    SetFlags04((GameResources*)var0, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_388));
+    SetFlags08((GameResources*)var0, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_392));
     void* var2 = GetZone3D_02012fe4();
     if (!var2) return 0;
     struct Struct_0201e828* var3 = (struct Struct_0201e828*)((char*)var2 + Enum_ov004_02169144_108);
     if (!var3) return 0;
-    struct Struct_ov004_02169144* var4 = (struct Struct_ov004_02169144*)((char*)data_ov004_02171030 + Enum_ov004_02169144_256);
+    struct Struct_ov004_02169144* var4 = (struct Struct_ov004_02169144*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_256);
     SetZoneClearColor_0201e828(var3, var4->unknown_8c_);
     ResetBattleRecordsTask_ov017_021a967c(var1, -1);
     int var5 = GetMessageWindow_020421a0();

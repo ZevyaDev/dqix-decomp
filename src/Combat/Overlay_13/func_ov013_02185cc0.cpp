@@ -25,8 +25,8 @@ void CleanCacheRange(const void* start, unsigned int size);
 extern "C" void LoadToSubObjVRAM(const void* src, unsigned int offset, unsigned int size);
 extern "C" void LoadToMainObjVRAM(const void* src, unsigned int offset, unsigned int size);
 
-extern const int data_ov013_02187d9c[2];
-extern const int data_ov013_02187da4[2];
+extern const int gSubScreenVocationIconMetatile_ov013_02187d9c[2];
+extern const int gMainScreenVocationIconMetatile_ov013_02187da4[2];
 
 struct Struct_ov013_02185cc0 {
     char unknown_0_[0xa0];
@@ -95,9 +95,9 @@ extern "C" ARM void OpenSkillPointAllocationStatusWindow_ov013_02185cc0(Struct_o
     isInBattle = allocationWindows->isInBattle_640_;
     if (spriteSet != NULL && characterData != NULL)
     {
-        const int* iconMetatileTable = data_ov013_02187da4;
+        const int* iconMetatileTable = gMainScreenVocationIconMetatile_ov013_02187da4;
         if (isInBattle)
-            iconMetatileTable = data_ov013_02187d9c;
+            iconMetatileTable = gSubScreenVocationIconMetatile_ov013_02187d9c;
         Struct_ov013_02185cc0_3* metatile = GetSpriteSetMetatile_ov013_02184338(spriteSet, (unsigned short)iconMetatileTable[0]);
         unsigned short* oamEntries;
         if (metatile != NULL && (oamEntries = metatile->pOAMEntries_8_) != NULL)

@@ -40,7 +40,7 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void *menuLayout, int windowId);
 #if defined(jpn)
 extern int data_ov003_0217e3ac[];
 #else
-extern int data_ov003_0217fb3c[];
+extern int gItemCategoryEquipmentSlots_ov003_0217fb3c[];
 #endif
 
 struct Struct_ov003_02177550 {
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov003_02177550(Struct_ov003_02177550_2 *arg0) {
 #if defined(jpn)
         int var6 = data_ov003_0217e3ac[var3->unknown_8_0_];
 #else
-        int var6 = data_ov003_0217fb3c[var3->unknown_8_0_];
+        int var6 = gItemCategoryEquipmentSlots_ov003_0217fb3c[var3->unknown_8_0_];
 #endif
         if (var6 < 0) {
             return;

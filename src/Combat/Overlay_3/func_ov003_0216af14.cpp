@@ -38,7 +38,7 @@ extern struct Struct_020e6d5c_16 gNullMemberFunctionPointer_020e6d5c;
 
 struct Struct_ov003_0216af14 { unsigned int unknown_0_; unsigned int unknown_4_; };
 struct Struct_ov003_0217f578 { struct Struct_ov003_0216af14 unknown_0_[8]; };
-extern struct Struct_ov003_0217f578 data_ov003_0217f578;
+extern struct Struct_ov003_0217f578 gInnReceptionStateHandlers_ov003_0217f578;
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
     }
 
     struct Struct_ov003_0217f578 var3;
-    var3 = data_ov003_0217f578;
+    var3 = gInnReceptionStateHandlers_ov003_0217f578;
     unsigned int var4 = gNullMemberFunctionPointer_020e6d5c.unknown_4_;
     unsigned int var5 = gNullMemberFunctionPointer_020e6d5c.unknown_0_;
     var3.unknown_0_[7].unknown_4_ = var4;

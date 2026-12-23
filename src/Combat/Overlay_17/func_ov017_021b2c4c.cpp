@@ -18,6 +18,6 @@ extern "C" ARM void func_ov017_021b2c4c(Struct_ov017_021b2c4c* arg0) {
     arg0->unknown_0_ = 0x12;
     arg0->unknown_c_.ResetAllocatorPointer();
     arg0->unknown_8_ = 0;
-    data_ov017_021d840c = 0;
+    gShopMenu_ov017_021d840c = 0;
     *((unsigned char*)arg0 + 0x20) = 0xff;
 }

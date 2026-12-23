@@ -8,7 +8,7 @@ struct Struct_ov004_02170010 {
     short unknown_0_;
     short unknown_2_;
 };
-extern struct Struct_ov004_02170010 data_ov004_02170010[];
+extern struct Struct_ov004_02170010 gMiniMedalRewards_ov004_02170010[];
 
 // USA: func_ov004_0216794c
 extern "C" ARM void func_ov004_0216794c(short* arg0, short* arg1, short* arg2, char* arg3, int* arg4) {
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov004_0216794c(short* arg0, short* arg1, short* arg2, c
     short var0 = *arg0;
     int var1;
     for (var1 = 0; var1 < 10; var1++) {
-        if (data_ov004_02170010[var1].unknown_0_ > var0) {
+        if (gMiniMedalRewards_ov004_02170010[var1].unknown_0_ > var0) {
             goto found;
         }
     }
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov004_0216794c(short* arg0, short* arg1, short* arg2, c
 found:
     *arg4 = var1;
     if (*arg4 >= 0) {
-        *arg2 = data_ov004_02170010[*arg4].unknown_0_;
+        *arg2 = gMiniMedalRewards_ov004_02170010[*arg4].unknown_0_;
         if (*arg0 + *arg1 >= *arg2) {
             *arg3 = 1;
         }

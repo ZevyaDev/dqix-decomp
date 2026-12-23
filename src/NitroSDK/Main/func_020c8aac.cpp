@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
 // USA: func_020c8aac  (semantic: NitroSDK OSi_ExceptionHandler)
-extern int data_02111588[3];
+extern int gExistingExceptionHandler_02111588[3];
 extern "C" void func_020c8b30(void* p);
 
 extern "C" ARM asm void func_020c8aac(void) {
-    ldr r12, =data_02111588
+    ldr r12, =gExistingExceptionHandler_02111588
     ldr r12, [r12, #0]
     cmp r12, #0
     bne movne1
@@ -33,7 +33,7 @@ bxne2:
     bne usr_return
     bl func_020c8b30
 usr_return:
-    ldr r12, =data_02111588
+    ldr r12, =gExistingExceptionHandler_02111588
     ldr r12, [r12, #0]
     cmp r12, #0
 @2:

@@ -22,7 +22,7 @@ struct Struct_ov003_0217f608 {
     int unknown_8_;
 };
 
-extern Struct_ov003_0217f600 data_ov003_0217f600[];
+extern Struct_ov003_0217f600 gKanaRomanizationTable_ov003_0217f600[];
 extern Struct_ov003_0217f600 data_ov003_0217f604[];
 extern Struct_ov003_0217f608 data_ov003_0217f608[];
 
@@ -35,9 +35,9 @@ extern "C" ARM void func_ov003_02170a7c(signed char* arg0, void* arg1) {
         unsigned char var3 = 0;
         __clear(var0, 0x10);
         int var4 = var3;
-        while (data_ov003_0217f600[var3].unknown_0_ != 0 && var2 != 0) {
+        while (gKanaRomanizationTable_ov003_0217f600[var3].unknown_0_ != 0 && var2 != 0) {
             int var5 = 0;
-            if (StringStartsWith_020d857c(arg0, data_ov003_0217f600[var3].unknown_0_) != 0) {
+            if (StringStartsWith_020d857c(arg0, gKanaRomanizationTable_ov003_0217f600[var3].unknown_0_) != 0) {
                 var5 = 1;
             } else if (StringStartsWith_020d857c(arg0, data_ov003_0217f604[var3].unknown_0_) != 0) {
                 var5 = 1;

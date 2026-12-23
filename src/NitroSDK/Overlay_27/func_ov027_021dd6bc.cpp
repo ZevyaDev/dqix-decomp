@@ -8,7 +8,7 @@ struct Struct_ov027_021e3424_3 {
 	int unknown_c_;
 };
 
-extern Struct_ov027_021e3424_3 data_ov027_021e3424;
+extern Struct_ov027_021e3424_3 gMultibootFragmentReceiver_ov027_021e3424;
 
 extern "C" int func_ov027_021dd864(int arg0);
 extern "C" void* func_ov027_021dd7d8(void* arg0, int arg1);
@@ -22,14 +22,14 @@ extern "C" ARM void* func_ov027_021dd6bc(unsigned char* arg0, unsigned char* arg
 	switch (var0) {
 	case 7: {
 		if (func_ov027_021dd864(arg2) == 0) goto notAllSet;
-		return data_ov027_021e3424.unknown_4_ + (arg2 - 1) * 0x20;
+		return gMultibootFragmentReceiver_ov027_021e3424.unknown_4_ + (arg2 - 1) * 0x20;
 	notAllSet:
 		unsigned char var2 = arg0[1];
 		arg1[2] = var2;
-		if (var2 > data_ov027_021e3424.unknown_c_) {
+		if (var2 > gMultibootFragmentReceiver_ov027_021e3424.unknown_c_) {
 			return 0;
 		}
-		VectorizedInvertedMemcpy(arg0 + 2, arg1 + 3, data_ov027_021e3424.unknown_8_);
+		VectorizedInvertedMemcpy(arg0 + 2, arg1 + 3, gMultibootFragmentReceiver_ov027_021e3424.unknown_8_);
 		var1 = (unsigned char*)func_ov027_021dd7d8(arg1, arg2);
 		break;
 	}
@@ -43,8 +43,8 @@ extern "C" ARM void* func_ov027_021dd6bc(unsigned char* arg0, unsigned char* arg
 		var1 = arg0 + 3;
 		*(unsigned short*)(arg1 + 2) = arg0[1];
 		*(unsigned short*)(arg1 + 2) = *(unsigned short*)(arg1 + 2) | ((arg0[2] << 8) & 0xff00);
-		VectorizedInvertedMemcpy(var1, arg1 + 4, data_ov027_021e3424.unknown_8_);
-		var1 = var1 + data_ov027_021e3424.unknown_8_;
+		VectorizedInvertedMemcpy(var1, arg1 + 4, gMultibootFragmentReceiver_ov027_021e3424.unknown_8_);
+		var1 = var1 + gMultibootFragmentReceiver_ov027_021e3424.unknown_8_;
 		break;
 	}
 	default:

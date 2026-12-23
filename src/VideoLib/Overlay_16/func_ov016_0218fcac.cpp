@@ -10,13 +10,13 @@ struct Struct_ov016_0219d1c0_2 {
 	int unknown_20_;
 };
 
-extern Struct_ov016_0219d1c0_2 data_ov016_0219d1c0;
+extern Struct_ov016_0219d1c0_2 gMovieDecoderTCMAllocator_ov016_0219d1c0;
 
 // USA: func_ov016_0218fcac
 extern "C" ARM void func_ov016_0218fcac(void* arg0, int arg1) {
-	data_ov016_0219d1c0.unknown_10_ = (int)arg0;
-	data_ov016_0219d1c0.unknown_c_ = arg1 & ~3;
-	data_ov016_0219d1c0.unknown_4_ = 0;
-	data_ov016_0219d1c0.unknown_0_ = 0;
-	data_ov016_0219d1c0.unknown_20_ = 0;
+	gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_10_ = (int)arg0;
+	gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_c_ = arg1 & ~3;
+	gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_4_ = 0;
+	gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_0_ = 0;
+	gMovieDecoderTCMAllocator_ov016_0219d1c0.unknown_20_ = 0;
 }

@@ -7,16 +7,16 @@ struct Struct_ov027_021e3424_5 {
     int unknown_c_;
 };
 
-extern Struct_ov027_021e3424_5 data_ov027_021e3424;
+extern Struct_ov027_021e3424_5 gMultibootFragmentReceiver_ov027_021e3424;
 
 // USA: func_ov027_021dd864
 extern "C" ARM int func_ov027_021dd864(int arg0) {
     unsigned short var0 = 0;
     unsigned int var1;
-    int var2 = data_ov027_021e3424.unknown_c_;
+    int var2 = gMultibootFragmentReceiver_ov027_021e3424.unknown_c_;
     if (var2 <= 0) goto allSet;
     {
-        var1 = *(unsigned int*)(data_ov027_021e3424.unknown_4_ + (arg0 - 1) * 4 + 0x1e0);
+        var1 = *(unsigned int*)(gMultibootFragmentReceiver_ov027_021e3424.unknown_4_ + (arg0 - 1) * 4 + 0x1e0);
         do {
             if (!(var1 & (1 << var0))) return 0;
             var0++;

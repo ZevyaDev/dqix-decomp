@@ -136,13 +136,13 @@ public:
     unsigned char unknown_45_1_ : 6;
 };
 
-extern struct Struct_ov004_02169b4c_4* data_ov004_02171030;
-extern char data_ov004_02170704[];
+extern struct Struct_ov004_02169b4c_4* gBattleRecordsMenu_ov004_02171030;
+extern char gLineBreakText_ov004_02170704[];
 
 // JPN: func_ov004_02169b4c (0216a044)
 // USA: func_ov004_02169b4c
 extern "C" ARM int func_ov004_02169b4c(void* arg0) {
-    char* var0 = data_ov004_02171030->unknown_190_;
+    char* var0 = gBattleRecordsMenu_ov004_02171030->unknown_190_;
     if (!var0) return 0;
 
 #if defined(jpn)
@@ -185,9 +185,9 @@ extern "C" ARM int func_ov004_02169b4c(void* arg0) {
 #endif
     char* var14;
     struct Struct_ov004_02169b4c* var15;
-    if (data_ov004_02171030->unknown_198_) {
+    if (gBattleRecordsMenu_ov004_02171030->unknown_198_) {
         var14 = (char*)(var4 + 0x3c);
-        var15 = data_ov004_02171030->unknown_194_;
+        var15 = gBattleRecordsMenu_ov004_02171030->unknown_194_;
     } else {
         var15 = &var12->unknown_14_;
 #if defined(jpn)
@@ -198,7 +198,7 @@ extern "C" ARM int func_ov004_02169b4c(void* arg0) {
 #endif
     }
 
-    char* var16 = data_ov004_02171030->unknown_19c_;
+    char* var16 = gBattleRecordsMenu_ov004_02171030->unknown_19c_;
     memset(var16, 0, 4);
     Struct_ov004_02169b4c_7* var17;
 
@@ -276,7 +276,7 @@ extern "C" ARM int func_ov004_02169b4c(void* arg0) {
 #if !defined(jpn)
     struct Struct_ov004_02169b4c_6 var20 = var17->inline_ov004_02169b4c_9();
     var20.unknown_4_ = 0x7000;
-    if (func_020d2f88(var16, data_ov004_02170704)) var20.unknown_4_ = 0x2000;
+    if (func_020d2f88(var16, gLineBreakText_ov004_02170704)) var20.unknown_4_ = 0x2000;
     var17->inline_ov004_02169b4c_8(&var20);
 #endif
     var16 += strlen(var16) + 1;

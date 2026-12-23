@@ -40,7 +40,7 @@ extern "C" void func_ov003_021549a8(void* arg0);
 extern "C" ARM void func_ov017_021c1264(void);
 extern "C" void func_ov017_021c1394(void* arg0);
 
-extern int data_ov017_021d8478;
+extern int gAbbeyMenu_ov017_021d8478;
 
 struct Struct_ov017_021c1404 {
 	unsigned char unknown_0_;
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021c1404(struct Struct_ov017_021c1404* arg0) {
 		arg0->unknown_8_.CreateTypeA(var5, Enum_ov017_021c1404_147456);
 		arg0->unknown_8_.Reset();
 		void* var6 = arg0->unknown_8_.Allocate(Enum_ov017_021c1404_828);
-		data_ov017_021d8478 = (int)var6;
+		gAbbeyMenu_ov017_021d8478 = (int)var6;
 		if (!var6) {
 			LoadFileTables_020a0c0c();
 			arg0->unknown_1_ = 1;
@@ -84,15 +84,15 @@ extern "C" ARM void func_ov017_021c1404(struct Struct_ov017_021c1404* arg0) {
 		}
 		func_020a1df8(3);
 		PushSubOverlay_020a1ef0(1);
-		func_ov003_02154720((void*)data_ov017_021d8478, arg0->unknown_1e_);
-		func_ov003_021544ec((void*)data_ov017_021d8478, &arg0->unknown_8_);
+		func_ov003_02154720((void*)gAbbeyMenu_ov017_021d8478, arg0->unknown_1e_);
+		func_ov003_021544ec((void*)gAbbeyMenu_ov017_021d8478, &arg0->unknown_8_);
 		func_ov017_021c1264();
 		arg0->unknown_1c_ = arg0->unknown_1c_ + 1;
 		return;
 	}
 	if (var4 == 1) {
 		unsigned int var7 = var0->GetTickCount();
-		if (func_ov003_02154af4((void*)data_ov017_021d8478, var7) == 0) return;
+		if (func_ov003_02154af4((void*)gAbbeyMenu_ov017_021d8478, var7) == 0) return;
 		FontLoader_0208cb08* var8 = GetFontLoader_02094a00();
 		ClearLoadedFontSets_02094b40(var8);
 		CancelFontLoad_02094ab0(var8);
@@ -102,14 +102,14 @@ extern "C" ARM void func_ov017_021c1404(struct Struct_ov017_021c1404* arg0) {
 	}
 	if (var4 == 2) {
 		if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return;
-		func_ov003_021549a8((void*)data_ov017_021d8478);
+		func_ov003_021549a8((void*)gAbbeyMenu_ov017_021d8478);
 		arg0->unknown_1c_ = arg0->unknown_1c_ + 1;
 		return;
 	}
 	if (var4 != 3) return;
 
 	int* var9 = (int*)0x4000000;
-	unsigned int var10 = *(unsigned int*)((char*)data_ov017_021d8478 + Enum_ov017_021c1404_372);
+	unsigned int var10 = *(unsigned int*)((char*)gAbbeyMenu_ov017_021d8478 + Enum_ov017_021c1404_372);
 	*var9 = (var10 << 8) | (*var9 & ~0x1f00);
 	ClearFlags04((GameResources*)var1, 0xc0);
 	EnablePlayerControl_020397c0(var2);

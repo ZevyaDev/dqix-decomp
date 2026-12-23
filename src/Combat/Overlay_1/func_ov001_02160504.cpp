@@ -17,9 +17,9 @@ struct Struct_ov001_02165880_42 {
 extern Struct_ov001_02165880_42 data_ov001_02165880;
 
 struct Struct_ov001_02164d14_2 { char unknown_0_[0x20]; int unknown_20_, unknown_24_, unknown_28_, unknown_2c_; };
-extern Struct_ov001_02164d14_2 data_ov001_02164d14;
+extern Struct_ov001_02164d14_2 gTimeOfDayDurations_ov001_02164d14;
 
-extern int data_ov001_02164d34[];
+extern int gTimeOfDayStartTimes_ov001_02164d34[];
 
 struct Struct_ov001_02160504 { char unknown_0_[0x44]; int unknown_44_; char unknown_48_[0x54 - 0x48]; Struct_ov001_02160504* unknown_54_; };
 struct Struct_ov001_02160504_2 {
@@ -47,13 +47,13 @@ extern "C" ARM int func_ov001_02160504(void) {
     int var3 = var0->GetTimeOfDay();
     var2->unknown_98_ = var3;
     if (!(data_ov001_02165880.unknown_c_ & 1)) {
-        data_ov001_02164d14.unknown_20_ = data_ov001_02165880.unknown_0_;
-        data_ov001_02164d14.unknown_24_ = data_ov001_02165880.unknown_10_;
-        data_ov001_02164d14.unknown_28_ = data_ov001_02165880.unknown_30_;
-        data_ov001_02164d14.unknown_2c_ = data_ov001_02165880.unknown_2c_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_20_ = data_ov001_02165880.unknown_0_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_24_ = data_ov001_02165880.unknown_10_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_28_ = data_ov001_02165880.unknown_30_;
+        gTimeOfDayDurations_ov001_02164d14.unknown_2c_ = data_ov001_02165880.unknown_2c_;
         data_ov001_02165880.unknown_c_ |= 1;
     }
-    var2->unknown_94_ = data_ov001_02164d34[var3];
+    var2->unknown_94_ = gTimeOfDayStartTimes_ov001_02164d34[var3];
     if (var1->unknown_410_ == 1) {
         Struct_ov001_02160504* var4 = var1->unknown_41c_;
         while (var4 != NULL) {

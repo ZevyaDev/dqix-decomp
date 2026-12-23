@@ -69,20 +69,20 @@ extern "C" ARM void func_ov017_021b2ce8(Struct_ov017_021b2ce8* arg0) {
         }
         arg0->unknown_c_.CreateTypeA(var5, 0x32000);
         arg0->unknown_c_.Reset();
-        data_ov017_021d840c = static_cast<Struct_ov003_02173f70*>(arg0->unknown_c_.Allocate(Enum_ov017_021b2ce8_4176));
-        if (data_ov017_021d840c == NULL) {
+        gShopMenu_ov017_021d840c = static_cast<Struct_ov003_02173f70*>(arg0->unknown_c_.Allocate(Enum_ov017_021b2ce8_4176));
+        if (gShopMenu_ov017_021d840c == NULL) {
             LoadFileTables_020a0c0c();
             arg0->unknown_1_ = 1;
             return;
         }
         func_020a1df8(3);
         PushSubOverlay_020a1ef0(1);
-        func_ov003_02174114(data_ov017_021d840c);
-        func_ov003_02173f70(data_ov017_021d840c, &arg0->unknown_c_);
+        func_ov003_02174114(gShopMenu_ov017_021d840c);
+        func_ov003_02173f70(gShopMenu_ov017_021d840c, &arg0->unknown_c_);
         SetFlags00(var1, 0x6000);
         arg0->unknown_8_++;
     } else if (arg0->unknown_8_ == 1) {
-        if (func_ov003_021745fc(data_ov017_021d840c)) {
+        if (func_ov003_021745fc(gShopMenu_ov017_021d840c)) {
             FontLoader_0208cb08* var6 = GetFontLoader_02094a00();
             ClearLoadedFontSets_02094b40(var6);
             CancelFontLoad_02094ab0(var6);
@@ -91,12 +91,12 @@ extern "C" ARM void func_ov017_021b2ce8(Struct_ov017_021b2ce8* arg0) {
         }
     } else if (arg0->unknown_8_ == 2) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) {
-            func_ov003_02174454(data_ov017_021d840c);
+            func_ov003_02174454(gShopMenu_ov017_021d840c);
             arg0->unknown_8_++;
         }
     } else {
         ClearFlags04(var1, 0xc0);
-        DISPCNT = (data_ov017_021d840c->unknown_38_ << 8) | (DISPCNT & ~0x1f00);
+        DISPCNT = (gShopMenu_ov017_021d840c->unknown_38_ << 8) | (DISPCNT & ~0x1f00);
         ClearCameraFlags_020a28b0(var3, 3);
         func_ov017_021b2c88((Struct_ov017_021b2c88*)arg0);
         LoadFileTables_020a0c0c();

@@ -247,7 +247,7 @@ data_ov002_0216ccc0 kind:data(any) addr:0x0216ccc0
 data_ov002_0216ccc4 kind:data(any) addr:0x0216ccc4
 data_ov002_0216cce4 kind:data(any) addr:0x0216cce4
 data_ov002_0216cce8 kind:data(any) addr:0x0216cce8
-data_ov002_0216cd74 kind:data(any) addr:0x0216cd74
+gMainMenuWindowUpdateMethods_ov002_0216cd74 kind:data(any) addr:0x0216cd74
 data_ov002_0216ced4 kind:data(any) addr:0x0216ced4
 data_ov002_0216cee8 kind:data(any) addr:0x0216cee8
 data_ov002_0216cef8 kind:data(any) addr:0x0216cef8
@@ -260,7 +260,7 @@ data_ov002_0216cf83 kind:data(any) addr:0x0216cf83
 data_ov002_0216cf99 kind:data(any) addr:0x0216cf99
 data_ov002_0216cfac kind:data(any) addr:0x0216cfac
 data_ov002_0216d10c kind:data(any) addr:0x0216d10c
-data_ov002_0216d26c kind:data(any) addr:0x0216d26c
+gBlankMessageText_ov002_0216d26c kind:data(any) addr:0x0216d26c
 data_ov002_0216d26e kind:data(any) addr:0x0216d26e
 data_ov002_0216d270 kind:data(any) addr:0x0216d270
 data_ov002_0216d280 kind:data(any) addr:0x0216d280

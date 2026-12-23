@@ -69,53 +69,53 @@ struct Struct_ov016_0218c04c {
 };
 
 #if defined(jpn)
-volatile int data_ov016_0219d0d4;
+volatile int gIsMovieFramePresented_ov016_0219d0d4;
 SafeAllocator* data_ov016_0219d0c8;
 int data_ov016_0219d0c4;
-int data_ov016_0219d0dc;
-int data_ov016_0219d0d8;
-int data_ov016_0219d0fc;
-short* data_ov016_0219d0f0;
-short* data_ov016_0219d0ec;
-int data_ov016_0219d0e8;
-unsigned int data_ov016_0219d0e4;
-int data_ov016_0219d0e0;
-int data_ov016_0219d0d0;
+int gMovieFrameIndex_ov016_0219d0dc;
+int gMovieBufferIndex_ov016_0219d0d8;
+int gMovieFrameTickCount_ov016_0219d0fc;
+short* gMovieLeftAudioBuffer_ov016_0219d0f0;
+short* gMovieRightAudioBuffer_ov016_0219d0ec;
+int gMovieAudioWritePosition_ov016_0219d0e8;
+unsigned int gMovieAudioBufferBlockCount_ov016_0219d0e4;
+int gMovieFramesSinceSkipCount_ov016_0219d0e0;
+int gIsMovieMusicStarted_ov016_0219d0d0;
 int data_ov016_0219cfb4;
-Struct_ov016_0218c04c* data_ov016_0219d0f4;
-int data_ov016_0219d0f8;
-long long data_ov016_0219d110;
-volatile long long data_ov016_0219d108;
-unsigned long long data_ov016_0219d100;
-Alarm data_ov016_0219d118;
+Struct_ov016_0218c04c* gPlayingMovieEntry_ov016_0219d0f4;
+int gIsMovieSuspended_ov016_0219d0f8;
+long long gMovieDecodedAudioBlockCount_ov016_0219d110;
+volatile long long gMoviePlayedAudioBlockCount_ov016_0219d108;
+unsigned long long gMovieStartTime_ov016_0219d100;
+Alarm gMovieFrameAlarm_ov016_0219d118;
 #else
 SafeAllocator* data_ov016_0219d0c8;
 int data_ov016_0219d0c0;
 int data_ov016_0219d0c4;
-int data_ov016_0219d0fc;
-int data_ov016_0219d0f8;
-Struct_ov016_0218c04c* data_ov016_0219d0f4;
-short* data_ov016_0219d0f0;
-short* data_ov016_0219d0ec;
-int data_ov016_0219d0e8;
-unsigned int data_ov016_0219d0e4;
-int data_ov016_0219d0e0;
-int data_ov016_0219d0dc;
-int data_ov016_0219d0d8;
-volatile int data_ov016_0219d0d4;
-int data_ov016_0219d0d0;
+int gMovieFrameTickCount_ov016_0219d0fc;
+int gIsMovieSuspended_ov016_0219d0f8;
+Struct_ov016_0218c04c* gPlayingMovieEntry_ov016_0219d0f4;
+short* gMovieLeftAudioBuffer_ov016_0219d0f0;
+short* gMovieRightAudioBuffer_ov016_0219d0ec;
+int gMovieAudioWritePosition_ov016_0219d0e8;
+unsigned int gMovieAudioBufferBlockCount_ov016_0219d0e4;
+int gMovieFramesSinceSkipCount_ov016_0219d0e0;
+int gMovieFrameIndex_ov016_0219d0dc;
+int gMovieBufferIndex_ov016_0219d0d8;
+volatile int gIsMovieFramePresented_ov016_0219d0d4;
+int gIsMovieMusicStarted_ov016_0219d0d0;
 int data_ov016_0219d0cc;
-volatile long long data_ov016_0219d108;
-unsigned long long data_ov016_0219d100;
-long long data_ov016_0219d110;
-Alarm data_ov016_0219d118;
+volatile long long gMoviePlayedAudioBlockCount_ov016_0219d108;
+unsigned long long gMovieStartTime_ov016_0219d100;
+long long gMovieDecodedAudioBlockCount_ov016_0219d110;
+Alarm gMovieFrameAlarm_ov016_0219d118;
 #endif
 extern char gMusicManager_02109bf4;
 
 // USA: func_ov016_0218c024
 extern "C" ARM void func_ov016_0218c024(void) {
 	data_ov016_0219d0c4 = 1;
-	if (data_ov016_0219d0f8 == 0) data_ov016_0219d0fc++;
+	if (gIsMovieSuspended_ov016_0219d0f8 == 0) gMovieFrameTickCount_ov016_0219d0fc++;
 }
 
 // USA: func_ov016_0218c04c
@@ -171,37 +171,37 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 		var13 = func_ov016_0218e6a8(var11);
 		var7 = (int)(((unsigned long long)(unsigned int)func_ov016_0218e660(var11) << 24) /
 			((unsigned long long)var13 * func_ov016_0218e678(var11)));
-		data_ov016_0219d0e4 = (var7 + 1) * 7;
-		data_ov016_0219d0f0 = (short*)data_ov016_0219d0c8->Allocate(data_ov016_0219d0e4 * var13 * 2);
-		data_ov016_0219d0ec = (short*)data_ov016_0219d0c8->Allocate(data_ov016_0219d0e4 * var13 * 2);
-		memset(data_ov016_0219d0f0, 0, data_ov016_0219d0e4 * var13 * 2);
-		memset(data_ov016_0219d0ec, 0, data_ov016_0219d0e4 * var13 * 2);
+		gMovieAudioBufferBlockCount_ov016_0219d0e4 = (var7 + 1) * 7;
+		gMovieLeftAudioBuffer_ov016_0219d0f0 = (short*)data_ov016_0219d0c8->Allocate(gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
+		gMovieRightAudioBuffer_ov016_0219d0ec = (short*)data_ov016_0219d0c8->Allocate(gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
+		memset(gMovieLeftAudioBuffer_ov016_0219d0f0, 0, gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
+		memset(gMovieRightAudioBuffer_ov016_0219d0ec, 0, gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
 		CleanDataCache();
 		var8 = 0;
-		data_ov016_0219d108 = var8;
-		data_ov016_0219d0e8 = var8;
-		data_ov016_0219d110 = var8;
-		data_ov016_0219d0d8 = var8;
-		data_ov016_0219d0d4 = 1;
-		data_ov016_0219d0dc = var8;
-		data_ov016_0219d0fc = var8;
-		data_ov016_0219d0e0 = var8;
-		ZeroInitializeAlarm(&data_ov016_0219d118);
+		gMoviePlayedAudioBlockCount_ov016_0219d108 = var8;
+		gMovieAudioWritePosition_ov016_0219d0e8 = var8;
+		gMovieDecodedAudioBlockCount_ov016_0219d110 = var8;
+		gMovieBufferIndex_ov016_0219d0d8 = var8;
+		gIsMovieFramePresented_ov016_0219d0d4 = 1;
+		gMovieFrameIndex_ov016_0219d0dc = var8;
+		gMovieFrameTickCount_ov016_0219d0fc = var8;
+		gMovieFramesSinceSkipCount_ov016_0219d0e0 = var8;
+		ZeroInitializeAlarm(&gMovieFrameAlarm_ov016_0219d118);
 		{
 			unsigned long long var19 = GetCurrentTimestamp();
 			unsigned long long var20 = (0xf4240ULL << 24) / func_ov016_0218e678(var11);
 			unsigned long long var21 = ((var20 * 0x82ea) >> 6) / 1000;
-			SetInterval(&data_ov016_0219d118, var19 + 5, (unsigned int)var21, (void (*)(ProcessorContext**))func_ov016_0218c024, (ProcessorContext**)0);
+			SetInterval(&gMovieFrameAlarm_ov016_0219d118, var19 + 5, (unsigned int)var21, (void (*)(ProcessorContext**))func_ov016_0218c024, (ProcessorContext**)0);
 		}
-		data_ov016_0219d100 = (GetCurrentTimestamp() << 6) / 0x82ea;
+		gMovieStartTime_ov016_0219d100 = (GetCurrentTimestamp() << 6) / 0x82ea;
 		var9 = (float)func_ov016_0218e678(var11) / 16777216.0f;
 		var10 = 0;
 
 		while (func_ov016_0218e6c0(var11)) {
-			if (data_ov016_0219d0d0 == 0) {
-				Struct_ov016_0218c04c* var22 = data_ov016_0219d0f4;
+			if (gIsMovieMusicStarted_ov016_0219d0d0 == 0) {
+				Struct_ov016_0218c04c* var22 = gPlayingMovieEntry_ov016_0219d0f4;
 				unsigned long long var23 = (GetCurrentTimestamp() << 6) / 0x82ea;
-				if (data_ov016_0219d100 + var22->unknown_14_ <= var23) {
+				if (gMovieStartTime_ov016_0219d100 + var22->unknown_14_ <= var23) {
 #if defined(jpn)
 					PlayStream_0203ad14(&gMusicManager_02109bf4, var22->unknown_10_, 0, 0);
 #else
@@ -212,21 +212,21 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 					}
 #endif
 					UpdateSound_020bbd9c();
-					data_ov016_0219d0d0 = 1;
+					gIsMovieMusicStarted_ov016_0219d0d0 = 1;
 					var10 = var18;
 				}
 			}
 			if ((*(unsigned short*)0x27fffa8 & 0x8000) >> 15) {
 #if defined(jpn)
 				func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
-				data_ov016_0219d0f8 = 1;
+				gIsMovieSuspended_ov016_0219d0f8 = 1;
 				func_020ce89c(0xc, 0, 0);
 				*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 					(unsigned int)(1000.0f * ((float)(var18 - var10) / var9));
 				func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 #else
-				data_ov016_0219d0f8 = 1;
-				if (data_ov016_0219d0f4->unknown_10_ != 0) {
+				gIsMovieSuspended_ov016_0219d0f8 = 1;
+				if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
 					func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 					func_020ce89c(0xc, 0, 0);
 					*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
@@ -236,7 +236,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 					func_020ce89c(0xc, 0, 0);
 				}
 #endif
-				data_ov016_0219d0f8 = 0;
+				gIsMovieSuspended_ov016_0219d0f8 = 0;
 			}
 			func_ov016_0218e6e4(var11);
 			var18++;
@@ -247,17 +247,17 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 					int var25 = 0;
 					for (; var25 < var24; var25++) {
 						if (var12 != 0) {
-							long long var28; do { var28 = data_ov016_0219d110 - data_ov016_0219d108; } while (data_ov016_0219d0e4 - var28 == 0);
+							long long var28; do { var28 = gMovieDecodedAudioBlockCount_ov016_0219d110 - gMoviePlayedAudioBlockCount_ov016_0219d108; } while (gMovieAudioBufferBlockCount_ov016_0219d0e4 - var28 == 0);
 						}
-						func_ov016_0218e768(var11, data_ov016_0219d0f0 + data_ov016_0219d0e8);
-						func_ov016_0218e768(var11, data_ov016_0219d0ec + data_ov016_0219d0e8);
-						CleanCacheRange(data_ov016_0219d0f0 + data_ov016_0219d0e8, var13 * 2);
-						CleanCacheRange(data_ov016_0219d0ec + data_ov016_0219d0e8, var13 * 2);
-						data_ov016_0219d0e8 = data_ov016_0219d0e8 + var13;
-						if (data_ov016_0219d0e8 == data_ov016_0219d0e4 * var13) {
-							data_ov016_0219d0e8 = 0;
+						func_ov016_0218e768(var11, gMovieLeftAudioBuffer_ov016_0219d0f0 + gMovieAudioWritePosition_ov016_0219d0e8);
+						func_ov016_0218e768(var11, gMovieRightAudioBuffer_ov016_0219d0ec + gMovieAudioWritePosition_ov016_0219d0e8);
+						CleanCacheRange(gMovieLeftAudioBuffer_ov016_0219d0f0 + gMovieAudioWritePosition_ov016_0219d0e8, var13 * 2);
+						CleanCacheRange(gMovieRightAudioBuffer_ov016_0219d0ec + gMovieAudioWritePosition_ov016_0219d0e8, var13 * 2);
+						gMovieAudioWritePosition_ov016_0219d0e8 = gMovieAudioWritePosition_ov016_0219d0e8 + var13;
+						if (gMovieAudioWritePosition_ov016_0219d0e8 == gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13) {
+							gMovieAudioWritePosition_ov016_0219d0e8 = 0;
 						}
-						data_ov016_0219d110 = data_ov016_0219d110 + 1;
+						gMovieDecodedAudioBlockCount_ov016_0219d110 = gMovieDecodedAudioBlockCount_ov016_0219d110 + 1;
 					}
 					if (var12 == 0 && var18 >= 6) {
 						func_ov016_0218bce8(func_ov016_0218e660(var11), var13);
@@ -266,8 +266,8 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 				}
 			}
 			if (var18 >= 6 || func_ov016_0218e660(var11) == 0) {
-				int var29 = (int)(data_ov016_0219d110 - data_ov016_0219d108);
-				if (data_ov016_0219d0f8 != 0 ||
+				int var29 = (int)(gMovieDecodedAudioBlockCount_ov016_0219d110 - gMoviePlayedAudioBlockCount_ov016_0219d108);
+				if (gIsMovieSuspended_ov016_0219d0f8 != 0 ||
 					(var29 <= (var7 + 1) * 3 && var8 == 0 && func_ov016_0218e660(var11) != 0)) {
 					func_ov016_0218e72c(var11);
 					var8 = 1;
@@ -314,14 +314,14 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 							func_020c9778(0, 1);
 						}
 						if (var12 == 1) {
-							memset(data_ov016_0219d0f0, 0, data_ov016_0219d0e4 * var13 * 2);
-							memset(data_ov016_0219d0ec, 0, data_ov016_0219d0e4 * var13 * 2);
+							memset(gMovieLeftAudioBuffer_ov016_0219d0f0, 0, gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
+							memset(gMovieRightAudioBuffer_ov016_0219d0ec, 0, gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
 							CleanDataCache();
-							data_ov016_0219d110 = data_ov016_0219d110 - data_ov016_0219d108;
-							data_ov016_0219d108 = 0;
-							data_ov016_0219d0e8 = (int)data_ov016_0219d110 * var13;
-							if (data_ov016_0219d0e8 == data_ov016_0219d0e4 * var13) {
-								data_ov016_0219d0e8 = 0;
+							gMovieDecodedAudioBlockCount_ov016_0219d110 = gMovieDecodedAudioBlockCount_ov016_0219d110 - gMoviePlayedAudioBlockCount_ov016_0219d108;
+							gMoviePlayedAudioBlockCount_ov016_0219d108 = 0;
+							gMovieAudioWritePosition_ov016_0219d0e8 = (int)gMovieDecodedAudioBlockCount_ov016_0219d110 * var13;
+							if (gMovieAudioWritePosition_ov016_0219d0e8 == gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13) {
+								gMovieAudioWritePosition_ov016_0219d0e8 = 0;
 							}
 							func_ov016_0218bce8(func_ov016_0218e660(var11), var13);
 						}
@@ -393,7 +393,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 #endif
 			}
 		}
-		while (data_ov016_0219d0d4 == 0) {
+		while (gIsMovieFramePresented_ov016_0219d0d4 == 0) {
 		}
 		if ((func_020c7dcc() & 0x40000000) || (func_020c7dcc() & 0x80000000)) {
 			if (var12 == 1) {
@@ -402,19 +402,19 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 				SendSoundCommands_020d24c4(1);
 			}
 		}
-		CancelAlarm(&data_ov016_0219d118);
-		data_ov016_0219d0c8->Free(data_ov016_0219d0f0);
-		data_ov016_0219d0c8->Free(data_ov016_0219d0ec);
+		CancelAlarm(&gMovieFrameAlarm_ov016_0219d118);
+		data_ov016_0219d0c8->Free(gMovieLeftAudioBuffer_ov016_0219d0f0);
+		data_ov016_0219d0c8->Free(gMovieRightAudioBuffer_ov016_0219d0ec);
 		DeleteMovieDecoder_ov016_0218e640(var11);
 		NitroVM_FinishRead((NitroVM*)var0);
 #if defined(jpn)
-		if (data_ov016_0219d0f4->unknown_10_ > -1) {
+		if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ > -1) {
 			StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			UpdateSound_020bbd9c();
 		}
 #else
-		if (data_ov016_0219d0f4->unknown_12_ > -1) {
-			if (data_ov016_0219d0f4->unknown_10_ != 0) {
+		if (gPlayingMovieEntry_ov016_0219d0f4->unknown_12_ > -1) {
+			if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
 				StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
 			} else {
 				StopSequence_0203ac10(&gMusicManager_02109bf4, &data_ov016_0219d0cc, 0);

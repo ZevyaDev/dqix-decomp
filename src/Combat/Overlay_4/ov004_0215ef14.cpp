@@ -83,7 +83,7 @@ short data_ov004_02170818[4];
 unsigned char data_ov004_02170820[12];
 unsigned char data_ov004_0217082c[12];
 unsigned char data_ov004_02170845[13];
-unsigned char data_ov004_02170838[13];
+unsigned char gUnlockedVocationFlags_ov004_02170838[13];
 int data_ov004_02170854[13];
 short data_ov004_02170888[8][4];
 #else
@@ -112,7 +112,7 @@ short data_ov004_02170818[4];
 unsigned char data_ov004_02170820[12];
 unsigned char data_ov004_0217082c[12];
 unsigned char data_ov004_02170845[13];
-unsigned char data_ov004_02170838[13];
+unsigned char gUnlockedVocationFlags_ov004_02170838[13];
 int data_ov004_02170854[13];
 short data_ov004_02170888[8][4];
 #endif
@@ -150,7 +150,7 @@ struct Struct_ov004_02170b90_2 {
 };
 
 extern struct Struct_ov004_02170b90_2 data_ov004_02170b90[];
-extern int data_ov004_0216fe90[] __attribute__((aligned(4)));
+extern int gSkillSetDisplayOrder_ov004_0216fe90[] __attribute__((aligned(4)));
 
 // USA: func_ov004_0215ef9c
 extern "C" ARM void func_ov004_0215ef9c(int arg0) {
@@ -169,7 +169,7 @@ extern "C" ARM void func_ov004_0215ef9c(int arg0) {
             if (--var1 < 0) {
                 break;
             }
-            if (var0->unknown_0_[data_ov004_0216fe90[var1] - 1].unknown_15_) {
+            if (var0->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var1] - 1].unknown_15_) {
                 var3++;
             }
         }
@@ -180,7 +180,7 @@ extern "C" ARM void func_ov004_0215ef9c(int arg0) {
     if (var2 >= 1) {
         int var4 = 0;
         for (int var5 = 0; var5 < 26; var5++) {
-            if (var0->unknown_0_[data_ov004_0216fe90[var5] - 1].unknown_15_) {
+            if (var0->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var5] - 1].unknown_15_) {
                 var4++;
                 if (var4 & 1) {
                     var1 = var5;
@@ -192,7 +192,7 @@ extern "C" ARM void func_ov004_0215ef9c(int arg0) {
             if (--var1 < 0) {
                 break;
             }
-            if (var0->unknown_0_[data_ov004_0216fe90[var1] - 1].unknown_15_) {
+            if (var0->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var1] - 1].unknown_15_) {
                 var6++;
             }
         }
@@ -305,7 +305,7 @@ extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int ar
 extern "C" void* func_ov004_0215e4c0(void* arg0, int arg1);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 
-extern int data_ov004_0216fe04[];
+extern int gVocationLevelXOffsetsByLanguage_ov004_0216fe04[];
 extern unsigned short data_ov004_0216fdd0[];
 
 // JPN: func_ov004_0215f0c0 (0215fbc8)
@@ -451,7 +451,7 @@ extern "C" ARM void func_ov004_0215f0c0(void* arg0) {
         if (var20 != 0) {
             Vector3i var30;
             var30 = var20->inline_ov004_0215f0c0_33();
-            var30.x = (data_ov004_0216fe04[var18] + 0x72) << 12;
+            var30.x = (gVocationLevelXOffsetsByLanguage_ov004_0216fe04[var18] + 0x72) << 12;
             var20->inline_ov004_0215f0c0_32(&var30);
         }
         var20 = FindMenuObjectById_ov023_021f6880(var19, 0x7d);
@@ -493,7 +493,7 @@ extern "C" ARM void func_ov004_0215f0c0(void* arg0) {
         if (var20 != 0) {
             Vector3i var34;
             var34 = var20->inline_ov004_0215f0c0_33();
-            var34.x = (data_ov004_0216fe04[var18] + 0x72) << 12;
+            var34.x = (gVocationLevelXOffsetsByLanguage_ov004_0216fe04[var18] + 0x72) << 12;
             var20->inline_ov004_0215f0c0_32(&var34);
         }
         var20 = FindMenuObjectById_ov023_021f6880(var19, 0x7d);
@@ -698,9 +698,9 @@ extern "C" ARM int func_ov004_0215f770(void* arg0) {
     }
     for (int var14 = 0; var14 < 13; var14++) {
         if (func_ov004_0215eb20(var6, data_ov004_02170854[var14])) {
-            data_ov004_02170838[var14] = 1;
+            gUnlockedVocationFlags_ov004_02170838[var14] = 1;
         } else {
-            data_ov004_02170838[var14] = 0;
+            gUnlockedVocationFlags_ov004_02170838[var14] = 0;
         }
         if (func_ov004_0215eb20(var6, data_ov004_0216fe5c[var14])) {
             data_ov004_02170845[var14] = 1;
