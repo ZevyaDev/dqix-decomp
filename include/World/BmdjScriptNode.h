@@ -59,7 +59,7 @@ struct Struct_02018b34 {
 
 struct BMDJStruct_02013454 {
     int id_0_;
-    Struct_02018b34 unknown_4_;
+    Struct_02018b34 recordTable_4_;
     int unknown_40_;
     BMDJEntry_02016874_2* pEntries_44_;
     Vector3i unknown_48_;

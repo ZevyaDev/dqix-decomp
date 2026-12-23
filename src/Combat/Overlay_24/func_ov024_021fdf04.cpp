@@ -106,7 +106,7 @@ struct Struct_ov024_021fa7ec_8;
 extern "C" int func_ov024_021fb478(Struct_ov024_021fa7ec_8*);
 extern "C" float func_020748d0(int arg0);
 extern "C" float func_020748a8(int arg0);
-extern "C" float func_02074938(int arg0);
+extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 extern "C" int func_ov024_021e67b0(GameObject*);
 extern "C" float func_ov024_021f875c(Struct_ov024_021fdf04_5*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*, int);
 extern "C" int IsAsleep_020882f8(unsigned char*);
@@ -157,9 +157,9 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
         }
         if (action->unknown_10_ & 0x10) {
             if (enemy->unknown_138_->unknown_21_ <= 3) {
-                chanceFactor = chanceFactor * func_02074938((signed char)enemy->unknown_138_->unknown_21_);
+                chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938((signed char)enemy->unknown_138_->unknown_21_);
             } else if (func_ov024_021e67b0((GameObject*)enemy)) {
-                chanceFactor = chanceFactor * func_02074938(1);
+                chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938(1);
             }
         }
         chanceFactor = chanceFactor * func_ov024_021f875c(tacticAI, enemy, action, 1);

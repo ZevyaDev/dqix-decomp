@@ -14,7 +14,7 @@ extern "C" void func_0208beb4(unsigned char* arg0);
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, int ticks);
 struct QuestDisplay_0208ba54;
 extern "C" void ReleaseQuestDisplay_0208ba54(struct QuestDisplay_0208ba54*);
-extern "C" int func_ov001_02153948(unsigned short arg0);
+extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 
 struct Struct_ov001_02156108 {
     char unknown_0_[0xa];
@@ -60,6 +60,6 @@ extern "C" ARM int func_ov001_02156108(struct Struct_ov001_02156108* arg0) {
         RequestFontLoad_02094b34(var5, 0x6f, 0x1388, 1, 1);
     }
     arg0->unknown_fe_ = 0;
-    func_ov001_02153948(arg0->unknown_4e_);
+    StartEventScriptEntry_ov001_02153948(arg0->unknown_4e_);
     return 0xb;
 }

@@ -83,7 +83,7 @@ struct Struct_ov017_021baedc;
 extern "C" void func_ov017_021bb088(Struct_ov017_021baedc*);
 extern "C" int* func_02010768(void* arg0);
 struct SafeAllocator;
-extern "C" void func_ov001_0215aa14(SafeAllocator*);
+extern "C" void ResetScriptAllocators_ov001_0215aa14(SafeAllocator*);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18(void);
 extern "C" ARM int EndEventTask_ov017_021bb27c(Struct_ov017_021bbc10* eventTask);
@@ -130,7 +130,7 @@ extern "C" ARM int func_ov017_021bbc10(Struct_ov017_021bbc10* arg0) {
     if (TestFlags00(var4, 0x1000) == 0 && GetCurrentOverlay_020a1eb0() != 1) {
         func_020a1df8(1);
     }
-    func_ov001_0215aa14((SafeAllocator*)NULL);
+    ResetScriptAllocators_ov001_0215aa14((SafeAllocator*)NULL);
     DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
     DisableCameraTurning_020a27b8(var3);
     ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());

@@ -16,7 +16,7 @@ extern "C" ARM BMDJEntry_02016874_2* FindDoorEntry_02018b34(Zone3D* zone, Struct
     }
     doorEntry = NULL;
     if (bmdj == NULL) return doorEntry;
-    entryCount = bmdj->unknown_4_.entryCount_10_;
+    entryCount = bmdj->recordTable_4_.entryCount_10_;
     for (i = 0; i < entryCount; i++) {
         if (door->unknown_2c_.unknown1_0_.unknown_1_ == bmdj->pEntries_44_[i].id_0_) {
             doorEntry = &bmdj->pEntries_44_[i];

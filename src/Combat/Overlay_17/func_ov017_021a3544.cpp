@@ -22,7 +22,7 @@ extern "C" {
     void func_ov017_021aa41c(void*, void*);
     void func_ov017_021aa59c(void*, void*);
     void func_ov017_021abba8(void*, void*);
-    void func_ov017_021ac3b0(void*, void*);
+    void UpdateBookshelfTask_ov017_021ac3b0(void*, void*);
     void func_ov017_021c01a4(void*, void*);
     void func_ov017_021adcb0(void*, void*);
     void func_ov017_021ae85c(void*, void*);
@@ -153,7 +153,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021abba8(task, queue);
         break;
     case 30:
-        func_ov017_021ac3b0(task, queue);
+        UpdateBookshelfTask_ov017_021ac3b0(task, queue);
         break;
     case 31:
         func_ov017_021acce4(task, queue);

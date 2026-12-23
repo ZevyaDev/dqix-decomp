@@ -121,7 +121,7 @@ struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 struct Struct_ov024_021dd028_5;
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
-extern "C" float func_02074738(int arg0, int arg1);
+extern "C" float GetTensionMultiplier_02074738(int tensionStage, int isNotPartyMember);
 extern "C" int GetLevel_0202053c(void*);
 float CalculateTensionBonus(int tension, int level);
 extern "C" float func_ov024_021f875c(struct Struct_ov024_021fa7ec_3* arg0, struct Struct_ov024_021fa7ec_11* arg1, struct Struct_ov024_021fa7ec* arg2, int arg3);
@@ -132,11 +132,11 @@ extern "C" int HasFireFource_020886b0(Struct_020886b0*);
 struct Struct_020886f8;
 extern "C" int HasFrostFource_020886f8(Struct_020886f8*);
 struct Struct_02088740;
-extern "C" int func_02088740(Struct_02088740*);
+extern "C" int HasGaleFource_02088740(Struct_02088740*);
 struct Struct_02088788;
-extern "C" int func_02088788(Struct_02088788*);
+extern "C" int HasFunerealFource_02088788(Struct_02088788*);
 struct Struct_020887d0;
-extern "C" int func_020887d0(Struct_020887d0*);
+extern "C" int HasLifeFource_020887d0(Struct_020887d0*);
 struct ModifiableCombatStats_02088660;
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
 extern "C" float func_02085968(char*);
@@ -163,7 +163,7 @@ struct Struct_ov024_021fa7ec_8;
 extern "C" int func_ov024_021fb478(Struct_ov024_021fa7ec_8*);
 extern "C" float func_020748d0(int arg0);
 extern "C" float func_020748a8(int arg0);
-extern "C" float func_02074938(int arg0);
+extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
 extern "C" int func_ov024_021e67b0(GameObject*);
 extern "C" int func_020851d8(unsigned char* arg0);
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
     if ((var0->unknown_10_ & 0x2000) &&
         (HasTension_ov024_021da998((Struct_ov024_021da670_6*)var9) ||
          HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var9))) {
-        float var13 = func_02074738(var9->unknown_138_->unknown_24_, 0);
+        float var13 = GetTensionMultiplier_02074738(var9->unknown_138_->unknown_24_, 0);
         var4 = var4 * var13;
         var5 = var5 * var13;
         if (arg8->unknown_144_ == 0 || !arg8->unknown_144_->unknown_b_4_) {
@@ -309,7 +309,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
             var8 = 1.1f * (arg8->unknown_138_->unknown_3e_ / 100.0f);
         } else if (HasFrostFource_020886f8((Struct_020886f8*)var9->unknown_138_)) {
             var8 = 1.1f * (arg8->unknown_138_->unknown_3f_ / 100.0f);
-        } else if (func_02088740((Struct_02088740*)var9->unknown_138_)) {
+        } else if (HasGaleFource_02088740((Struct_02088740*)var9->unknown_138_)) {
             struct Struct_ov024_021fa7ec_4* var22 = arg8->unknown_138_;
             float var23 = 1.1f * (var22->unknown_41_ / 100.0f);
             float var24 = 1.1f * (var22->unknown_40_ / 100.0f);
@@ -317,7 +317,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
             if (var24 < var23) {
                 var8 = var23;
             }
-        } else if (func_02088788((Struct_02088788*)var9->unknown_138_)) {
+        } else if (HasFunerealFource_02088788((Struct_02088788*)var9->unknown_138_)) {
             struct Struct_ov024_021fa7ec_4* var25 = arg8->unknown_138_;
             float var26 = 1.1f * (var25->unknown_43_ / 100.0f);
             float var27 = 1.1f * (var25->unknown_42_ / 100.0f);
@@ -325,7 +325,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
             if (var27 < var26) {
                 var8 = var26;
             }
-        } else if (func_020887d0((Struct_020887d0*)var9->unknown_138_)) {
+        } else if (HasLifeFource_020887d0((Struct_020887d0*)var9->unknown_138_)) {
             var8 = 1.1f * (arg8->unknown_138_->unknown_44_ / 100.0f);
         }
         if (HasFource_02088660((ModifiableCombatStats_02088660*)var9->unknown_138_)) {
@@ -357,9 +357,9 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
     }
     if (var0->unknown_10_ & 0x10) {
         if (arg8->unknown_138_->unknown_21_ <= 3) {
-            var7 = var7 * func_02074938((signed char)arg8->unknown_138_->unknown_21_);
+            var7 = var7 * GetStanceDamageMultiplier_02074938((signed char)arg8->unknown_138_->unknown_21_);
         } else if (func_ov024_021e67b0((GameObject*)arg8)) {
-            var7 = var7 * func_02074938(1);
+            var7 = var7 * GetStanceDamageMultiplier_02074938(1);
         }
     }
     if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)arg8) && var0->unknown_18_5_ == 1) {
@@ -423,7 +423,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
             if ((var0->unknown_10_ & 0x2000) &&
                 (HasTension_ov024_021da998((Struct_ov024_021da670_6*)var9) ||
                  HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var9))) {
-                float var33 = func_02074738(var9->unknown_138_->unknown_24_, 0);
+                float var33 = GetTensionMultiplier_02074738(var9->unknown_138_->unknown_24_, 0);
                 var4 = var4 * var33;
                 var5 = var5 * var33;
             }
