@@ -52,8 +52,8 @@ struct Struct_ov031_0221c5ac_3 {
 };
 
 struct Struct_ov031_0221c5ac_4 {
-    int unknown_0_;
-    int unknown_4_;
+    int seconds_0_;
+    int microseconds_4_;
 };
 
 struct Struct_ov031_0221c5ac_6 {
@@ -415,8 +415,8 @@ extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
             Memset_ov031_0221e52c(var16, 0, 0x5f8);
             func_ov031_0221e6d4(&var9);
             func_ov031_0221e6e0(data_ov031_0224b070.unknown_0_, &var9);
-            var10.unknown_0_ = var17;
-            var10.unknown_4_ = var18;
+            var10.seconds_0_ = var17;
+            var10.microseconds_4_ = var18;
             if (func_ov031_0221e54c(data_ov031_0224b070.unknown_0_ + 1, &var9, 0, 0, &var10) > 0) {
                 break;
             }

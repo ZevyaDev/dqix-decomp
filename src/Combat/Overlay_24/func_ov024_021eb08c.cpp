@@ -12,7 +12,7 @@ struct Struct_020a056c;
 extern "C" void func_020a056c(struct Struct_020a056c* arg0, unsigned int arg1);
 extern "C" int SetBattleRecords_020ac494(void* records);
 
-struct Struct_ov024_021eb08c { char unknown_0_[0x10]; struct Random* unknown_10_; };
+struct Struct_ov024_021eb08c { char unknown_0_[0x10]; struct Random* pBattle_10_; };
 struct Struct_ov024_021eb08c_2 {
 	char unknown_0_[0x24];
 	unsigned int unknown_24_0_ : 7;
@@ -31,12 +31,12 @@ static inline int inline_ov024_021eb08c(int arg0) {
 // USA: func_ov024_021eb08c
 extern "C" ARM int func_ov024_021eb08c(struct Struct_ov024_021eb08c* arg0, int arg1, int arg2, unsigned int arg3) {
 	struct Random* var0;
-	GameObject* var1 = GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_, arg2);
+	GameObject* var1 = GetEnemyByID_ov000_021536f8((int)arg0->pBattle_10_, arg2);
 	if (!var1) return 0;
 	struct Struct_ov024_021eb08c_2* var2 = *(struct Struct_ov024_021eb08c_2**)((char*)var1 + 0x148);
 	if (!var2) return 0;
 	if (!inline_ov024_021eb08c(arg1)) return 0;
-	var0 = arg0->unknown_10_;
+	var0 = arg0->pBattle_10_;
 	unsigned int var3 = NextRandomMax(var0, 100);
 	if (!func_02088dd8((unsigned char*)var1->currentStats_)) return 0;
 	int var4 = NextRandomBetween(var0, var2->unknown_28_, var2->unknown_29_);

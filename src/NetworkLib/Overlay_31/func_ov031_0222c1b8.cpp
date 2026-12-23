@@ -22,7 +22,7 @@ struct Struct_ov031_0222c1b8 {
 struct Struct_ov031_02290c8c_9 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    Struct_ov031_0222c1b8* unknown_4_;
+    Struct_ov031_0222c1b8* pWork_4_;
 };
 struct Struct_ov031_0222c1b8_3 {
     unsigned char unknown_0_[0xf4];
@@ -61,24 +61,24 @@ extern "C" ARM void func_ov031_0222c1b8() {
     if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
     if (func_ov031_02222e54() == 0) return;
-    RemoveTask_ov031_0223e2e0(1, gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_3c_);
+    RemoveTask_ov031_0223e2e0(1, gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_3c_);
     int var0 = 0;
     do {
-        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var0]) FreeOAMEntry_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_10_[var0]);
-        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var0]) FreeOAMEntry_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_24_[var0]);
+        if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_10_[var0]) FreeOAMEntry_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_10_[var0]);
+        if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_24_[var0]) FreeOAMEntry_ov031_0223da58(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_24_[var0]);
     } while (++var0 < 5);
-    func_ov031_0223c760(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_c_);
+    func_ov031_0223c760(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_c_);
     func_ov031_02235194();
     FreeCursorSprites_ov031_022238cc();
     CloseSubScreenMessage_ov031_02223440();
     func_ov031_02234f08();
-    FreeLoadedFile_ov031_0223b710(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_4_);
-    FreeLoadedFile_ov031_0223b710(gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_8_);
+    FreeLoadedFile_ov031_0223b710(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_4_);
+    FreeLoadedFile_ov031_0223b710(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_8_);
     HideScreenLayers_ov031_0223cbbc(1, 1);
     HideScreenLayers_ov031_0223cbbc(0, 0x1d);
     REG_SCROLL = 0;
     REG_SCROLL_SUB = 0;
-    if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_54_ == 0) {
+    if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_54_ == 0) {
         func_ov031_022357b4();
         func_ov031_02236094(((Struct_ov031_0222c1b8_3*)GetEditedConnectionSettings_ov031_02235c70())->unknown_f4_);
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
@@ -88,9 +88,9 @@ extern "C" ARM void func_ov031_0222c1b8() {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02232024);
     } else {
-        func_ov031_02235cac(&gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_0_[gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_52_]);
+        func_ov031_02235cac(&gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_0_[gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_52_]);
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
-        if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_0_[gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_52_].unknown_28_ != 0) {
+        if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_0_[gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_52_].unknown_28_ != 0) {
             SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
             SetWifiSetupPageArguments_ov031_0222750c(1, 1);
             SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222cbe0);

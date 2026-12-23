@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 #include "Util/Random.h"
 
-struct Struct_ov024_021e43e0 { char unknown_0_[0x10]; void* unknown_10_; };
+struct Struct_ov024_021e43e0 { char unknown_0_[0x10]; void* pBattle_10_; };
 struct Struct_ov024_021e43e0_2 {
 	char unknown_0_[0x14];
 	unsigned int unknown_14_0_ : 7;
@@ -39,9 +39,9 @@ static inline int inline_ov000_02169850(int arg0) {
 // USA: func_ov024_021e43e0
 extern "C" ARM unsigned long long func_ov024_021e43e0(struct Struct_ov024_021e43e0* arg0, int arg1, int arg2, struct Struct_ov024_021e43e0_2* arg3, int arg4) {
 	if (arg4 <= 0) return 0;
-	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
-	int var1 = NextRandomMax((struct Random*)arg0->unknown_10_, 100);
+	int var1 = NextRandomMax((struct Random*)arg0->pBattle_10_, 100);
 	float var2;
 	if (inline_ov000_02169850(arg1)) {
 		var2 = arg3->unknown_14_7_;
@@ -59,14 +59,14 @@ extern "C" ARM unsigned long long func_ov024_021e43e0(struct Struct_ov024_021e43
 		var5 = func_ov024_021e9198(arg0, arg2, var7, 1);
 		if (!var5) var5 = 0xf5;
 		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021e43e0_3*)var0->currentStats_)->unknown_14_, 0x40)) {
-			SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var6, 0x2b);
+			SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0x2b);
 		}
 		SetDazzle_02088854((unsigned char*)var0->currentStats_);
 		((struct Struct_ov024_021e43e0_3*)var0->currentStats_)->unknown_22_6_ = (unsigned char)var7;
 	}
 	void* var8 = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)arg0, var5);
 	if (var8) {
-		SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var8, var0, 0, 0, 0, 0);
+		SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var8, var0, 0, 0, 0, 0);
 	}
 	return 0;
 }

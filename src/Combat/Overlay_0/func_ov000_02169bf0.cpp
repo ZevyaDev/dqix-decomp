@@ -18,13 +18,13 @@ struct Struct_ov000_02169bf0 {
 struct Struct_ov000_02184264_3 {
     struct Struct_ov000_02169bf0* unknown_0_;
     struct Struct_ov000_02169bf0* unknown_4_;
-    SafeAllocator* unknown_8_;
+    SafeAllocator* pAllocator_8_;
 };
 extern struct Struct_ov000_02184264_3 gBACTParseState_ov000_02184264;
 
 // USA: func_ov000_02169bf0
 extern "C" ARM int func_ov000_02169bf0(struct Struct_0201c1c8* arg0, int arg1) {
-    struct Struct_ov000_02169bf0* var0 = (struct Struct_ov000_02169bf0*)gBACTParseState_ov000_02184264.unknown_8_->Allocate(0x10);
+    struct Struct_ov000_02169bf0* var0 = (struct Struct_ov000_02169bf0*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x10);
     func_ov000_02169a40((struct Struct_ov000_02169a40*)var0);
     var0->unknown_4_ = arg1;
     if (var0->unknown_4_ != 0) {
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov000_02169bf0(struct Struct_0201c1c8* arg0, int arg1) {
             var1[var0->unknown_4_ + 1] = 0xdb;
             var0->unknown_4_ = var0->unknown_4_ + 2;
         }
-        var0->unknown_0_ = (unsigned short*)gBACTParseState_ov000_02184264.unknown_8_->Allocate(var0->unknown_4_ * 2);
+        var0->unknown_0_ = (unsigned short*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(var0->unknown_4_ * 2);
         memcpy(var0->unknown_0_, var1, var0->unknown_4_ * 2);
     }
     struct Struct_ov000_02169bf0* var4 = gBACTParseState_ov000_02184264.unknown_4_;

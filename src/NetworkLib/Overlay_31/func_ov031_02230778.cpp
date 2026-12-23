@@ -6,9 +6,9 @@ struct Struct_ov031_02230778 {
 };
 struct Struct_ov031_02290ca0_19 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short scrollY_4_;
     unsigned char unknown_6_[2];
-    Struct_ov031_02230778* unknown_8_;
+    Struct_ov031_02230778* pWork_8_;
 };
 extern Struct_ov031_02290ca0_19 gConnectionSettingsPage_ov031_02290ca0;
 extern const unsigned char data_ov031_02249048[];
@@ -24,10 +24,10 @@ static inline void inline_ov031_02230778(int arg0, int arg1) {
 
 // USA: func_ov031_02230778
 extern "C" ARM void func_ov031_02230778() {
-    if (!gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_44_) return;
-    int var0 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 29);
-    int var1 = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 29) - 51;
+    if (!gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_44_) return;
+    int var0 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29);
+    int var1 = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29) - 51;
     int var2 = var1 + data_ov031_02249048[var0];
     inline_ov031_02230778(var1, var2);
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_44_ = 0;
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_44_ = 0;
 }

@@ -3,9 +3,9 @@
 #include <Memory/SafeAllocator.h>
 
 struct Struct_ov000_02169e80 {
-    unsigned int unknown_0_;
+    unsigned int opcode_0_;
     Struct_ov000_02169e80* unknown_4_;
-    short unknown_8_;
+    short moveStartTime_8_;
     short unknown_a_;
     int unknown_c_;
 };
@@ -24,15 +24,15 @@ extern "C" ARM int func_ov000_02169e80(Script::Parameter* arg0, int arg1)
 {
     Struct_ov000_02169e80* var0 = static_cast<Struct_ov000_02169e80*>(
         gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(Struct_ov000_02169e80)));
-    var0->unknown_0_ = 5;
+    var0->opcode_0_ = 5;
     if (arg0->type == 2) {
         float var1 = arg0->ToFloat();
         arg0++;
-        var0->unknown_8_ = 4096.0f * var1;
+        var0->moveStartTime_8_ = 4096.0f * var1;
     } else if (arg0->type == 1) {
         int var2 = arg0->ToInt();
         arg0++;
-        var0->unknown_8_ = 4096.0f * (var2 / 1000.0f);
+        var0->moveStartTime_8_ = 4096.0f * (var2 / 1000.0f);
     }
     if (arg0->type == 2) {
         float var3 = arg0->ToFloat();

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_022231f0 {
-	void* unknown_0_[2];
-	void* unknown_8_;
+	void* sprites_0_[2];
+	void* pBackgroundSprite_8_;
 	unsigned int unknown_c_;
 	void* unknown_10_;
 };
@@ -30,13 +30,13 @@ extern "C" ARM void func_ov031_022231f0(int arg0) {
 
 	int var0 = 0;
 	do {
-		if (gButtonBar_ov031_02250ba8->unknown_0_[var0]) {
-			FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->unknown_0_[var0]);
+		if (gButtonBar_ov031_02250ba8->sprites_0_[var0]) {
+			FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->sprites_0_[var0]);
 		}
 		var0++;
 	} while (var0 < 2);
 
-	FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->unknown_8_);
+	FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->pBackgroundSprite_8_);
 
 #if defined(jpn)
 	FreeAndClearPointer_ov031_0223cf70(&DuplicatePool::gButtonBar_ov031_02250ba8);

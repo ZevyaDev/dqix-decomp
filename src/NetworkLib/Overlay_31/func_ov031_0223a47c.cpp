@@ -11,12 +11,12 @@ extern "C" int ShutDownWirelessDriver_020d503c(int callback);
 extern "C" void func_ov031_02239b98(short* arg0);
 
 struct Struct_ov031_0223a47c { unsigned char unknown_0_[0x40]; int unknown_40_; };
-struct Struct_ov031_02290d18_28 { unsigned char unknown_0_[4]; struct Struct_ov031_0223a47c* unknown_4_; };
+struct Struct_ov031_02290d18_28 { unsigned char unknown_0_[4]; struct Struct_ov031_0223a47c* pWirelessSession_4_; };
 extern struct Struct_ov031_02290d18_28 data_ov031_02290d18;
 
 // USA: func_ov031_0223a47c
 extern "C" ARM int func_ov031_0223a47c(void) {
-    if (data_ov031_02290d18.unknown_4_->unknown_40_ != 1) {
+    if (data_ov031_02290d18.pWirelessSession_4_->unknown_40_ != 1) {
         func_020c9be0();
     }
     func_ov031_02239368(3);

@@ -34,7 +34,7 @@ struct Struct_ov024_021e6104_4 {
     struct BattleAction_ov000_0215440c* unknown_4_;
     void* unknown_8_;
     char unknown_c_[4];
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 
 static inline short inline_ov000_021584e8_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
@@ -64,18 +64,18 @@ extern "C" ARM int func_ov024_021e6104(struct Struct_ov024_021e6104_4* arg0, int
         int var6 = var1 >> 2;
         if (var6 > 0 && inline_ov000_021584e8(var0) < inline_ov024_021e6104(var0)) {
             short var7 = 0;
-            short var8 = HealCombatant_ov000_0215a16c(arg0->unknown_10_, arg1, var6, &var7);
-            struct ActionResult_ov000_021584e8* var9 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+            short var8 = HealCombatant_ov000_0215a16c(arg0->pBattle_10_, arg1, var6, &var7);
+            struct ActionResult_ov000_021584e8* var9 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
             if (!var9) return 0;
-            AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var9, 0x215);
+            AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var9, 0x215);
             struct Struct_ov024_021e6104_5 var10;
             var10.unknown_0_ = 0;
             var10.unknown_4_ = 0;
-            SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var10, 0x25);
-            SetActionResult_ov000_0215ccbc((int)arg0->unknown_10_, var9, var0, -var7, var8,
+            SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var10, 0x25);
+            SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var9, var0, -var7, var8,
                 inline_ov000_021584e8_2(var0), var10, 0);
             AppendActorResult_ov000_0215fe84(arg0->unknown_8_, var9, 3);
-            ((unsigned char*)arg0->unknown_10_)[0x8e02]++;
+            ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
         }
     }
     return 0;

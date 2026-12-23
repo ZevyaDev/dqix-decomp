@@ -14,8 +14,8 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 struct Struct_ov024_021db994 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021db994_2 {
     char unknown_0_[0xc];
-    void* unknown_c_;
-    void* unknown_10_;
+    void* pTarget_c_;
+    void* pBattle_10_;
     int unknown_14_;
     char unknown_18_[0x75 - 0x18];
     unsigned char unknown_75_;
@@ -28,7 +28,7 @@ extern "C" int func_ov024_021e96e4(struct Struct_ov024_021db994_2* arg0, int arg
 
 // USA: ApplyAgilityBuffEffect_ov024_021db994
 extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_021db994_2* arg0, int arg1, int arg2, struct Struct_ov024_021db994_3* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     int var1 = 0;
     int var2 = 0;
@@ -42,19 +42,19 @@ extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_0
             arg0->unknown_75_ = 0;
         } else {
             var2 = ChangeAgilityBuff_020879a8((struct Struct_02087954*)var0->currentStats_, (signed char)var4);
-            UpdateCombatantAgility((int)arg0->unknown_10_, arg2);
+            UpdateCombatantAgility((int)arg0->pBattle_10_, arg2);
             var1 = 1;
             arg0->unknown_14_++;
         }
     } else {
         arg0->unknown_75_ = 0;
     }
-    void* var5 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var5) return 0;
     unsigned short var6 = func_ov024_021e96e4(arg0, arg2, arg3, (unsigned char)var3, (signed char)var2, var1, arg6);
-    func_ov024_021e8bf0(arg0, arg0->unknown_c_, &var6);
-    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var5, var6);
-    struct Struct_ov024_021db994* var7 = (struct Struct_ov024_021db994*)((char*)arg0->unknown_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var5, var0, 0, 0, 0, var7->unknown_0_7_ != 0);
+    func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
+    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var6);
+    struct Struct_ov024_021db994* var7 = (struct Struct_ov024_021db994*)((char*)arg0->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var7->unknown_0_7_ != 0);
     return var5;
 }

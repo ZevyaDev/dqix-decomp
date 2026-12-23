@@ -89,7 +89,7 @@ struct Struct_ov024_021e80e4_4 {
     int unknown_0_;
     struct Struct_ov024_021e80e4_3* unknown_4_;
     char unknown_8_[8];
-    void* unknown_10_;
+    void* pBattle_10_;
     int unknown_14_;
     char unknown_18_[0x2c];
     short unknown_44_;
@@ -121,7 +121,7 @@ extern "C" unsigned short func_ov024_021e9b24(struct Struct_ov024_021e80e4_4* ar
 extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, struct Struct_ov024_021e80e4_3* arg1, struct Struct_ov024_021e80e4_9* arg2, int arg3, unsigned char arg4, struct Struct_ov024_021e80e4_9* arg5) {
     struct Struct_ov024_021fe800 var0;
 
-    if (func_ov000_0215fc60((char*)arg0->unknown_10_) != 0) {
+    if (func_ov000_0215fc60((char*)arg0->pBattle_10_) != 0) {
         struct Struct_ov024_021e80e4_2* var1 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
         if (var1 != 0) {
             if (var1->unknown_20_ == 0) {
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         if (arg2->unknown_18_.unknown_0_5_ == 1) {
             var17 = 0;
             for (var16 = var14->unknown_0_; var16 != 0; var16 = var16->unknown_20_) {
-                if (func_ov000_02159f7c(arg0->unknown_10_, (Struct_ov000_02159f7c*)var16) != 0) {
+                if (func_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var16) != 0) {
                     if (IN_RANGE_021e80e4(var15)) {
                         var9 = 0;
                         var5++;
@@ -266,7 +266,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
             } else {
                 struct Struct_ov024_021e80e4* var26 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
                 if (var26 != 0 && var26->unknown_0_ != 0) {
-                    if (func_ov000_02159f7c(arg0->unknown_10_, (Struct_ov000_02159f7c*)var26->unknown_0_) != 0) {
+                    if (func_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var26->unknown_0_) != 0) {
                         var10 = 0;
                         var9 = 0;
                     }
@@ -297,7 +297,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         }
         int var32 = var28 > 1 ? 0x24a : 0x5b;
         if (var29 != 0 && var29->unknown_0_ != 0) {
-            AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var29->unknown_0_, (unsigned short)var32);
+            AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var29->unknown_0_, (unsigned short)var32);
         }
         return;
     }

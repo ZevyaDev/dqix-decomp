@@ -11,8 +11,8 @@ extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 struct Struct_ov031_02290c8c_17 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_;
-	unsigned short unknown_2_;
-	char* unknown_4_;
+	unsigned short scrollY_2_;
+	char* pWork_4_;
 };
 extern Struct_ov031_02290c8c_17 gAccessPointListPage_ov031_02290c8c;
 
@@ -23,16 +23,16 @@ extern "C" ARM void func_ov031_0222c918(int arg0) {
 	switch (var1) {
 	case 0:
 		if (arg0 == 1) {
-			if (gAccessPointListPage_ov031_02290c8c.unknown_2_ == 0) {
+			if (gAccessPointListPage_ov031_02290c8c.scrollY_2_ == 0) {
 				gAccessPointListPage_ov031_02290c8c.unknown_0_ = 4;
 				break;
 			}
 			PlayWifiSetupSoundEffect_ov031_02236878(0x13);
 			void* var2 = AddTask_ov031_0223e218((void*)0, (void*)func_ov031_0222c71c, (void*)0, 0x78);
-			*(int*)(gAccessPointListPage_ov031_02290c8c.unknown_4_ + 0x38) = (int)var2;
+			*(int*)(gAccessPointListPage_ov031_02290c8c.pWork_4_ + 0x38) = (int)var2;
 			return;
 		}
-		if (*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.unknown_4_ + 0x51) > 1) {
+		if (*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.pWork_4_ + 0x51) > 1) {
 			gAccessPointListPage_ov031_02290c8c.unknown_0_ = var1 + 1;
 		} else {
 			var0 = 0;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_0222c918(int arg0) {
 			gAccessPointListPage_ov031_02290c8c.unknown_0_ = var1 - 1;
 			break;
 		}
-		if (*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.unknown_4_ + 0x51) > var1 + 1) {
+		if (*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.pWork_4_ + 0x51) > var1 + 1) {
 			gAccessPointListPage_ov031_02290c8c.unknown_0_ = var1 + 1;
 		} else {
 			var0 = 0;
@@ -62,16 +62,16 @@ extern "C" ARM void func_ov031_0222c918(int arg0) {
 			var0 = 0;
 			break;
 		}
-		gAccessPointListPage_ov031_02290c8c.unknown_2_ = 0;
+		gAccessPointListPage_ov031_02290c8c.scrollY_2_ = 0;
 		gAccessPointListPage_ov031_02290c8c.unknown_0_ = 0;
 		func_ov031_0222c3b4(0);
 		func_ov031_022351f8(0);
 		break;
 	}
 	if (!var0) {
-		if (*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.unknown_4_ + 0x59) != 0) return;
+		if (*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.pWork_4_ + 0x59) != 0) return;
 		PlayWifiSetupSoundEffect_ov031_02236878(9);
-		*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.unknown_4_ + 0x59) = 1;
+		*(unsigned char*)(gAccessPointListPage_ov031_02290c8c.pWork_4_ + 0x59) = 1;
 		return;
 	}
 	PlayWifiSetupSoundEffect_ov031_02236878(8);

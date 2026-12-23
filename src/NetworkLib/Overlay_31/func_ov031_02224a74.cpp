@@ -12,7 +12,7 @@ extern "C" ARM void func_ov031_022247ec(void);
 struct Struct_ov031_02224a74 {
     unsigned char unknown_0_[0x11c];
     unsigned char unknown_11c_;   // 0x11c
-    unsigned char unknown_11d_;   // 0x11d
+    unsigned char characterSet_11d_;   // 0x11d
     unsigned char unknown_11e_[0x121 - 0x11e];
     signed char unknown_121_;     // 0x121
     unsigned char unknown_122_[0x123 - 0x122];
@@ -41,9 +41,9 @@ extern "C" ARM void func_ov031_02224a74(void) {
                 PlayWifiSetupSoundEffect_ov031_02236878(9);
                 return;
             }
-            unsigned char var2 = var0->unknown_11d_;
+            unsigned char var2 = var0->characterSet_11d_;
             var0->unknown_11c_ = data_ov031_0224b424[var2][var1];
-            if (gKeyboard_ov031_02250bfc->unknown_11d_ == 1) {
+            if (gKeyboard_ov031_02250bfc->characterSet_11d_ == 1) {
                 func_ov031_02224f20(0);
             }
             return;
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov031_02224a74(void) {
                     }
                     break;
                 }
-                if (var0->unknown_11d_ == 1) {
+                if (var0->characterSet_11d_ == 1) {
                     func_ov031_02224f20(0);
                 }
                 gKeyboard_ov031_02250bfc->unknown_11c_ = data_ov031_02248a04[var1 - 0x2f];

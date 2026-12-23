@@ -8,8 +8,8 @@ struct Struct_ov031_0220defc {
     int unknown_10_[16]; unsigned short unknown_50_[16];
 };
 struct Struct_ov031_0220defc_2 {
-    unsigned char unknown_0_[0x2260]; int unknown_2260_; unsigned int unknown_2264_;
-    unsigned char unknown_2268_[0x18]; short unknown_2280_;
+    unsigned char unknown_0_[0x2260]; int state_2260_; unsigned int unknown_2264_;
+    unsigned char unknown_2268_[0x18]; short pendingRequest_2280_;
     unsigned short unknown_2282_; unsigned int unknown_2284_;
     WirelessSearchSettings_02101680 unknown_2288_;
 };
@@ -32,13 +32,13 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
     int var0 = 20;
     switch (arg0->unknown_2_) {
     case 0:
-        if (gAccessPointConnection_ov031_0224e53c->unknown_2260_ == 5) {
+        if (gAccessPointConnection_ov031_0224e53c->state_2260_ == 5) {
             SetAccessPointConnectionState_ov031_0220da1c(6);
             ReportAccessPointRequestResult_ov031_0220d984(0, 0, 0, 0x704);
         }
-        switch (gAccessPointConnection_ov031_0224e53c->unknown_2260_) {
+        switch (gAccessPointConnection_ov031_0224e53c->state_2260_) {
         case 6:
-            gAccessPointConnection_ov031_0224e53c->unknown_2280_ = 7;
+            gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ = 7;
             if (arg0->unknown_8_ == 5) {
                 InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_0_,
                                         gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_4_);

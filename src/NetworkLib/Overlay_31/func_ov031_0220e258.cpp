@@ -16,9 +16,9 @@ struct Struct_ov031_0220e258 {
     char unknown_1b20_[0x620];
     char unknown_2140_[0xc0];
     char unknown_2200_[0x60];
-    int unknown_2260_;
+    int state_2260_;
     char unknown_2264_[0x1c];
-    unsigned short unknown_2280_;
+    unsigned short pendingRequest_2280_;
     unsigned short unknown_2282_;
     char unknown_2284_[0x74];
     unsigned short unknown_22f8_;
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
             break;
         case 8:
         case 9:
-            switch (gAccessPointConnection_ov031_0224e53c->unknown_2260_) {
+            switch (gAccessPointConnection_ov031_0224e53c->state_2260_) {
             case 10:
                 gAccessPointConnection_ov031_0224e53c->unknown_2282_ = 0;
             case 8:
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
                 return;
             case 9:
                 gAccessPointConnection_ov031_0224e53c->unknown_2282_ = 0;
-                gAccessPointConnection_ov031_0224e53c->unknown_2280_ = 6;
+                gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ = 6;
             case 12:
                 func_ov031_0220db6c();
                 return;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
             }
             break;
         case 7:
-            if (gAccessPointConnection_ov031_0224e53c->unknown_2260_ == 12) {
+            if (gAccessPointConnection_ov031_0224e53c->state_2260_ == 12) {
                 SetAccessPointConnectionState_ov031_0220da1c(8);
                 func_ov031_0220db6c();
                 return;

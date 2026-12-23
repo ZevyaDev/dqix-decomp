@@ -2,11 +2,11 @@
 
 struct Struct_ov031_0220d330 {
     char unknown_0_[0x2260];
-    int unknown_2260_;
+    int state_2260_;
     char unknown_2264_[0x226b - 0x2264];
     unsigned char unknown_226b_;
     char unknown_226c_[0x2280 - 0x226c];
-    short unknown_2280_;
+    short pendingRequest_2280_;
 };
 
 extern Struct_ov031_0220d330* gAccessPointConnection_ov031_0224e53c;

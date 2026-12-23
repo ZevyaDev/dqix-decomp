@@ -15,7 +15,7 @@ enum { Enum_ov000_0217964c_92=0x5c, Enum_ov000_0217964c_2400=0x960, Enum_ov000_0
 extern "C" void func_020dcfc8(int arg0, char* arg1);
 struct Struct_ov000_0217964c {
     char unknown_0_[Enum_ov000_0217964c_92];
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 
 struct Struct_ov000_02171ffc_5 {
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov000_0217964c(Struct_ov000_02176e3c* arg0, Struct_ov00
     if (arg1 == NULL) {
         return;
     }
-    char* var3 = GetMessageWindow_020421a0()->unknown_5c_;
+    char* var3 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
     memset(var3, 0, Enum_ov000_0217964c_2400);
     GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1->unknown_4c_);
     if (var4 == NULL) {

@@ -44,7 +44,7 @@ struct Struct_ov000_02179194_5 {
 #else
     unsigned char unknown1_0_[0x5c];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 struct MessageWindow_020465c0;
 struct TextWindowManager_0205d81c;
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
 #endif
     if (!arg1) return;
     int var3 = arg1->unknown_1e_;
-    char* var4 = GetMessageWindow_020421a0()->unknown_5c_;
+    char* var4 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
     memset(var4, 0, 0x800);
 #else

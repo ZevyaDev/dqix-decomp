@@ -3,8 +3,8 @@
 #include <Memory/SafeAllocator.h>
 
 struct Struct_ov000_0216b564 {
-    unsigned int unknown_0_;
-    Struct_ov000_0216b564* unknown_4_;
+    unsigned int opcode_0_;
+    Struct_ov000_0216b564* pNext_4_;
     unsigned int unknown_8_0_ : 1;
     unsigned int unknown_8_1_ : 15;
     unsigned int unknown_a_0_ : 1;
@@ -29,9 +29,9 @@ extern "C" ARM int func_ov000_0216b564(Script::Parameter* arg0, int arg1)
         gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(Struct_ov000_0216b564)));
     if (!var0)
         return 0;
-    var0->unknown_0_ = 0;
-    var0->unknown_4_ = NULL;
-    var0->unknown_0_ = 0x37;
+    var0->opcode_0_ = 0;
+    var0->pNext_4_ = NULL;
+    var0->opcode_0_ = 0x37;
     int var1 = arg0[0].ToInt();
     if (var1 < 0) {
         var0->unknown_8_0_ = 0;

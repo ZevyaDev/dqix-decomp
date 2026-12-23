@@ -6,7 +6,7 @@ struct Struct_ov031_02235234 {
 	unsigned short unknown_16_;
 	unsigned char unknown_18_;
 	unsigned char unknown_19_;
-	unsigned char unknown_1a_;
+	unsigned char thumbOffset_1a_;
 	unsigned char unknown_1b_;
 	unsigned char unknown_1c_;
 	unsigned char unknown_1d_;
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 				func_ov031_0223689c(0);
 				gScrollBar_ov031_02290cf4->unknown_1d_ = 1;
 				func_ov031_0223d69c(&gScrollBar_ov031_02290cf4->unknown_14_);
-				gScrollBar_ov031_02290cf4->unknown_18_ = gScrollBar_ov031_02290cf4->unknown_1a_;
+				gScrollBar_ov031_02290cf4->unknown_18_ = gScrollBar_ov031_02290cf4->thumbOffset_1a_;
 				gScrollBar_ov031_02290cf4->unknown_1c_ = 1;
 			}
 			break;

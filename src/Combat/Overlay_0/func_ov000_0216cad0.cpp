@@ -3,7 +3,7 @@
 #include <Memory/SafeAllocator.h>
 
 struct Struct_ov000_0216cad0 {
-    unsigned int unknown_0_;
+    unsigned int opcode_0_;
     Struct_ov000_0216cad0* unknown_4_;
     short unknown_8_;
     short unknown_a_;
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov000_0216cad0(Script::Parameter* arg0, int arg1)
         }
         break;
     }
-    var0->unknown_0_ = 0x76;
+    var0->opcode_0_ = 0x76;
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;
 }

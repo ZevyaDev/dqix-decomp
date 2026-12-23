@@ -4,11 +4,11 @@ extern "C" ARM void *AddTask_ov031_0223e218(void *listIndex, void *callback, voi
 extern "C" void func_ov031_02236f88(void);
 
 struct Struct_ov031_02236e60 { char unknown_0_[0x14]; int unknown_14_; char unknown_18_; };
-struct Struct_ov031_02290d04_8 { char unknown_0_[4]; struct Struct_ov031_02236e60 *unknown_4_; };
+struct Struct_ov031_02290d04_8 { char unknown_0_[4]; struct Struct_ov031_02236e60 *pStepIndicator_4_; };
 extern struct Struct_ov031_02290d04_8 gSubBG1ScreenData_ov031_02290d04;
 
 // USA: func_ov031_02236e60
 extern "C" ARM void func_ov031_02236e60(void) {
-    gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_18_ = 1;
-    gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_14_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_02236f88, 0, 0x78);
+    gSubBG1ScreenData_ov031_02290d04.pStepIndicator_4_->unknown_18_ = 1;
+    gSubBG1ScreenData_ov031_02290d04.pStepIndicator_4_->unknown_14_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_02236f88, 0, 0x78);
 }

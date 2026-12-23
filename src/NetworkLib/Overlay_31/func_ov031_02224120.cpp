@@ -6,7 +6,7 @@ struct Struct_ov031_02224120 {
     unsigned char unknown_0_[0x90];
     Struct_ov031_02222ddc_4* unknown_90_;
     unsigned char unknown_94_[0x11d - 0x94];
-    unsigned char unknown_11d_;
+    unsigned char characterSet_11d_;
 };
 
 extern Struct_ov031_02224120* gKeyboard_ov031_02250bfc;
@@ -25,10 +25,10 @@ extern "C" ARM void func_ov031_02224120(void* arg0) {
     inline_ov031_02223ff8(gKeyboard_ov031_02250bfc->unknown_90_, (unsigned int*)&var0, (unsigned int*)&var1);
     var1 -= 0xc;
     if (var1 > 0x7d) {
-        SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->unknown_11d_, 2, var1);
+        SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->characterSet_11d_, 2, var1);
         return;
     }
-    SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->unknown_11d_, 2, 0x7d);
-    SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->unknown_11d_, 3, 0xc0);
+    SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->characterSet_11d_, 2, 0x7d);
+    SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->characterSet_11d_, 3, 0xc0);
     SetTaskCallback_ov031_0223e2b8(arg0, (int)func_ov031_022241b4);
 }

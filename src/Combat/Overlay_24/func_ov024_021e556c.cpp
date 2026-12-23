@@ -32,7 +32,7 @@ struct Struct_ov024_021e556c_3 {
 
 struct Struct_ov024_021e556c_4 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pBattle_10_;
     char unknown_14_[0x75 - 0x14];
     unsigned char unknown_75_;
 };
@@ -49,7 +49,7 @@ struct Struct_ov024_021e556c_5 {
 // USA: func_ov024_021e556c
 extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, int arg1, int arg2, struct Struct_ov024_021e556c_3* arg3, int arg4) {
     GameState* var0 = GameState::GetInstance();
-    if (GetCombatantByID((int)arg0->unknown_10_, arg2) == 0) return;
+    if (GetCombatantByID((int)arg0->pBattle_10_, arg2) == 0) return;
     if (!(arg3->unknown_10_ & 1)) return;
     if (arg3->unknown_8_.unknown_1_0_ != 1) return;
     int var1 = (arg2 >= 0 && arg2 <= 3) ? 1 : 0;
@@ -67,6 +67,6 @@ extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, in
     if (IsDead_02010088((struct Struct_02010088*)var3)) return;
     if (!func_020854e8(var3->unknown_150_)) return;
     short var4 = 0;
-    short var5 = RestoreCombatantMP_ov000_0215a1d4(arg0->unknown_10_, arg2, arg3->unknown_8_.unknown_0_0_, &var4);
-    func_ov000_0215acb8(arg0->unknown_10_, arg2, var4, var5);
+    short var5 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg3->unknown_8_.unknown_0_0_, &var4);
+    func_ov000_0215acb8(arg0->pBattle_10_, arg2, var4, var5);
 }
