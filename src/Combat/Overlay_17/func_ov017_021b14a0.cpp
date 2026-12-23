@@ -7,29 +7,29 @@ extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
 extern int data_ov017_021d83ec;
 
 struct Struct_ov017_021b146c {
-	unsigned char unknown_0_;
+	unsigned char type_0_;
 	unsigned char unknown_1_[7];
-	SafeAllocator unknown_8_;
-	int unknown_1c_;
+	SafeAllocator allocator_8_;
+	int pBankSwitch_1c_;
 	unsigned char unknown_20_[0x10];
-	unsigned char unknown_30_;
-	unsigned char unknown_31_;
+	unsigned char isMainSaved_30_;
+	unsigned char isSubSaved_31_;
 	unsigned char unknown_32_[0x16];
-	unsigned char unknown_48_;
-	unsigned char unknown_49_;
-	unsigned char unknown_4a_;
+	unsigned char state_48_;
+	unsigned char isOpenedFromRecordsMenu_49_;
+	unsigned char hasHostDisconnected_4a_;
 };
 
-// USA: func_ov017_021b14a0
-extern "C" ARM void func_ov017_021b14a0(Struct_ov017_021b146c* arg0) {
-	ResetQueueNode_0204693c((QueueNode_0204693c*)arg0);
-	arg0->unknown_0_ = 0x2b;
-	arg0->unknown_8_.ResetAllocatorPointer();
-	arg0->unknown_1c_ = 0;
+// USA: ResetKrakPotTask_ov017_021b14a0
+extern "C" ARM void ResetKrakPotTask_ov017_021b14a0(Struct_ov017_021b146c* node) {
+	ResetQueueNode_0204693c((QueueNode_0204693c*)node);
+	node->type_0_ = 0x2b;
+	node->allocator_8_.ResetAllocatorPointer();
+	node->pBankSwitch_1c_ = 0;
 	data_ov017_021d83ec = 0;
-	arg0->unknown_30_ = 0;
-	arg0->unknown_31_ = 0;
-	arg0->unknown_48_ = 0;
-	arg0->unknown_49_ = 1;
-	arg0->unknown_4a_ = 0;
+	node->isMainSaved_30_ = 0;
+	node->isSubSaved_31_ = 0;
+	node->state_48_ = 0;
+	node->isOpenedFromRecordsMenu_49_ = 1;
+	node->hasHostDisconnected_4a_ = 0;
 }

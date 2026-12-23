@@ -65,7 +65,7 @@ struct Struct_ov017_021c0334;
 extern "C" void func_ov017_021c0334(Struct_ov017_021c0334*);
 extern "C" void func_ov017_021c0760(unsigned char*, unsigned char);
 struct Struct_ov017_021b146c;
-extern "C" void func_ov017_021b14a0(Struct_ov017_021b146c*);
+extern "C" void ResetKrakPotTask_ov017_021b14a0(Struct_ov017_021b146c*);
 extern "C" void ResetWirelessTask_ov017_021b1d44(void* node, int modeFlags, int isFullReset);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char*);
 struct Struct_ov017_021c12fc;
@@ -278,7 +278,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     innReceptionTask[0x3b] = 0;
     *(*(unsigned char**)(resourcesBase + R(0x3920, (0x3000 + 0xb40))) + 0x28) = 0xff;
 
-    func_ov017_021b14a0((Struct_ov017_021b146c*)(*(void**)(resourcesBase + R(0x3924, (0x3000 + 0xb44)))));
+    ResetKrakPotTask_ov017_021b14a0((Struct_ov017_021b146c*)(*(void**)(resourcesBase + R(0x3924, (0x3000 + 0xb44)))));
     ResetWirelessTask_ov017_021b1d44(*(void**)(resourcesBase + R(0x3928, (0x3000 + 0xb48))), 0x40, 1);
     *(*(unsigned char**)(resourcesBase + R(0x3928, (0x3000 + 0xb48))) + 0x33) = R(5, 8);
     ResetMenuTask_ov017_021b2174((unsigned char*)(*(void**)(resourcesBase + R(0x392c, (0x3000 + 0xb4c)))));

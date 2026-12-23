@@ -5,7 +5,7 @@ extern "C" {
     void UpdateEquipMenuTask_ov017_021a1284(void*, void*);
     void UpdateZoneLoadTask_ov017_0219e384(void*, void*);
     void func_ov017_021bb1a4(void*, void*);
-    void func_ov017_021b8e8c(void*, void*);
+    void UpdateTalkTask_ov017_021b8e8c(void*, void*);
     void func_ov017_021ab280(void*, void*);
     void UpdateBattleManager_ov017_021b790c(void*, void*);
     void func_ov017_021a5600(void*, void*);
@@ -31,7 +31,7 @@ extern "C" {
     void func_ov017_021c03a4(void*, void*);
     void UpdateBattleRecordsTask_ov017_021c0850(void*, void*);
     void UpdateInnReceptionTask_ov003_0217ef58(void*, void*);
-    void func_ov017_021b1564(void*, void*);
+    void UpdateKrakPotTask_ov017_021b1564(void*, void*);
     void func_ov017_021b1e24(void*, void*);
     void UpdateMenuTask_ov017_021b228c(void*, void*);
     void func_ov017_021c1404(void*, void*);
@@ -93,7 +93,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateZoneLoadTask_ov017_0219e384(task, queue);
         break;
     case 5:
-        func_ov017_021b8e8c(task, queue);
+        UpdateTalkTask_ov017_021b8e8c(task, queue);
         break;
     case 10:
         UpdateBattleManager_ov017_021b790c(task, queue);
@@ -186,7 +186,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateInnReceptionTask_ov003_0217ef58(task, queue);
         break;
     case 43:
-        func_ov017_021b1564(task, queue);
+        UpdateKrakPotTask_ov017_021b1564(task, queue);
         break;
     case 44:
         func_ov017_021b1e24(task, queue);

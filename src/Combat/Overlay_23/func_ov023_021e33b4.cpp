@@ -191,7 +191,7 @@ void func_ov005_02153ba4(void* arg0);
 void func_ov005_02153954(void* arg0, SafeAllocator* arg1, void* arg2);
 void func_ov004_02154da8(void* arg0, void* arg1, unsigned int arg2);
 void func_ov005_02153b20(void* arg0);
-int func_ov005_0215436c(void* arg0);
+int LoadEquipMenuUI_ov005_0215436c(void* equipMenuUI);
 void func_ov005_0215a960(void* arg0);
 void func_ov005_0215ae7c(void* arg0);
 void LoadItemTableByCategories_020dea64(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* categories, int categoryCount);
@@ -398,7 +398,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
     {
         if (equipMenu->pEquipMenuUI_0_ != NULL)
         {
-            if (func_ov005_0215436c(equipMenu->pEquipMenuUI_0_))
+            if (LoadEquipMenuUI_ov005_0215436c(equipMenu->pEquipMenuUI_0_))
                 equipMenu->step_4e4_++;
         }
     }
