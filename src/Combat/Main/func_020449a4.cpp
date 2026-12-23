@@ -14,17 +14,17 @@ struct Struct_020449a4 {
 extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void SetMessageWindowRect_02042b98(Struct_020449a4*, int, int, int, int);
-extern char data_020f00a9[];
+extern char gMessageWindowRectTag_020f00a9[];
 extern char data_020f00b0[];
-extern char data_020f00b6[];
-extern char data_020f00bc[];
+extern char gCenterTextTag_020f00b6[];
+extern char gLineHeightTag_020f00bc[];
 extern char data_020f00c3[];
 
 // USA: func_020449a4
 extern "C" ARM const char* func_020449a4(Struct_020449a4* arg0, const char* arg1) {
     int var0 = 1;
     while (var0) {
-        if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00a9)) {
+        if (StringStartsWithIgnoreCase_020d85dc(arg1, gMessageWindowRectTag_020f00a9)) {
             int var1;
             int var2;
             int var3;
@@ -84,10 +84,10 @@ extern "C" ARM const char* func_020449a4(Struct_020449a4* arg0, const char* arg1
         } else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00b0)) {
             arg0->unknown_19b1_ = 0;
             arg1 += 5;
-        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00b6)) {
+        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, gCenterTextTag_020f00b6)) {
             arg0->unknown_19b8_ = 1;
             arg1 += 5;
-        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f00bc)) {
+        } else if (StringStartsWithIgnoreCase_020d85dc(arg1, gLineHeightTag_020f00bc)) {
             int var8 = 6;
             int var9 = var8;
             while (arg1[var9] != '>') {

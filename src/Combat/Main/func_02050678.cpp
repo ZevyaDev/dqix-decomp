@@ -13,14 +13,14 @@ extern "C" void func_0204f284(Struct_02050678* arg0, char* arg1, short arg2, sho
 extern "C" char* FindGlyphForFontSize_02042a50(int fontSize, const char* character);
 extern "C" int func_02042764(const char* arg0);
 
-extern const char data_020f0270[];
+extern const char gFontSizeTag_jpn_020f0270[];
 extern const char data_020f0276[];
-extern const char data_020f0279[];
+extern const char gYPositionTag_jpn_020f0279[];
 extern const char data_020f027c[];
-extern const char data_020f0280[];
+extern const char gXOffsetTag_jpn_020f0280[];
 extern const char data_020f0283[];
-extern const char data_020f0286[];
-extern const char data_020f02b4[];
+extern const char gXYOffsetTag_jpn_020f0286[];
+extern const char gTextColorTag_jpn_020f02b4[];
 
 // JPN: func_02050678
 extern "C" ARM void func_02050678(Struct_02050678* arg0, short arg1, short arg2, const char* arg3, short arg4,
@@ -78,7 +78,7 @@ extern "C" ARM void func_02050678(Struct_02050678* arg0, short arg1, short arg2,
         }
         if (*var4 == '<') {
             var4++;
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0280, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gXOffsetTag_jpn_020f0280, var3, 1)) {
                 arg1 += var3[0];
                 continue;
             }
@@ -86,7 +86,7 @@ extern "C" ARM void func_02050678(Struct_02050678* arg0, short arg1, short arg2,
                 arg2 += var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0286, var3, 2)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gXYOffsetTag_jpn_020f0286, var3, 2)) {
                 arg1 += var3[0];
                 arg2 += var3[1];
                 continue;
@@ -95,7 +95,7 @@ extern "C" ARM void func_02050678(Struct_02050678* arg0, short arg1, short arg2,
                 arg1 = var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0279, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gYPositionTag_jpn_020f0279, var3, 1)) {
                 arg2 = var3[0];
                 continue;
             }
@@ -104,13 +104,13 @@ extern "C" ARM void func_02050678(Struct_02050678* arg0, short arg1, short arg2,
                 arg2 = var3[1];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f02b4, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gTextColorTag_jpn_020f02b4, var3, 1)) {
                 var3[0] &= 0xf;
                 var13 = var3[0] << 4;
                 var5 = var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0270, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gFontSizeTag_jpn_020f0270, var3, 1)) {
                 var8 = (unsigned char)var3[0];
                 if (var8 != 8 && var8 != 10 && var8 != 12) var8 = arg4;
                 continue;

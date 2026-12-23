@@ -45,34 +45,34 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(struct Struct_02064e88_2* arg0, void* arg1, int arg2);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
-extern char data_020f0618[];
-extern char data_020f061e[];
-extern char data_020f0624[];
-extern char data_020f062a[];
-extern char data_020f0630[];
-extern char data_020f0636[];
-extern char data_020f063c[];
-extern char data_020f0642[];
-extern char data_020f0648[];
-extern char data_020f064e[];
-extern char data_020f0654[];
-extern char data_020f065a[];
-extern char data_020f0660[];
-extern char data_020f0666[];
-extern char data_020f066c[];
-extern char data_020f0672[];
-extern char data_020f0678[];
-extern char data_020f067e[];
-extern char data_020f0684[];
-extern char data_020f068a[];
-extern char data_020f0690[];
-extern char data_020f0696[];
-extern char data_020f069c[];
-extern char data_020f06a2[];
-extern char data_020f06a8[];
-extern char data_020f06ae[];
-extern char data_020f06b4[];
-extern char data_020f06ba[];
+extern char gMaleGuardianGuestSpriteName_020f0618[];
+extern char gMaleWarriorGuestSpriteName_020f061e[];
+extern char gMalePriestGuestSpriteName_020f0624[];
+extern char gMaleMageGuestSpriteName_020f062a[];
+extern char gMaleMartialArtistGuestSpriteName_020f0630[];
+extern char gMaleThiefGuestSpriteName_020f0636[];
+extern char gMaleMinstrelGuestSpriteName_020f063c[];
+extern char gMaleGladiatorGuestSpriteName_020f0642[];
+extern char gMaleArmamentalistGuestSpriteName_020f0648[];
+extern char gMalePaladinGuestSpriteName_020f064e[];
+extern char gMaleSageGuestSpriteName_020f0654[];
+extern char gMaleLuminaryGuestSpriteName_020f065a[];
+extern char gMaleRangerGuestSpriteName_020f0660[];
+extern char gDefaultMaleGuestSpriteName_020f0666[];
+extern char gFemaleGuardianGuestSpriteName_020f066c[];
+extern char gFemaleWarriorGuestSpriteName_020f0672[];
+extern char gFemalePriestGuestSpriteName_020f0678[];
+extern char gFemaleMageGuestSpriteName_020f067e[];
+extern char gFemaleMartialArtistGuestSpriteName_020f0684[];
+extern char gFemaleThiefGuestSpriteName_020f068a[];
+extern char gFemaleMinstrelGuestSpriteName_020f0690[];
+extern char gFemaleGladiatorGuestSpriteName_020f0696[];
+extern char gFemaleArmamentalistGuestSpriteName_020f069c[];
+extern char gFemalePaladinGuestSpriteName_020f06a2[];
+extern char gFemaleSageGuestSpriteName_020f06a8[];
+extern char gFemaleLuminaryGuestSpriteName_020f06ae[];
+extern char gFemaleRangerGuestSpriteName_020f06b4[];
+extern char gDefaultFemaleGuestSpriteName_020f06ba[];
 
 // USA: func_02064e88
 extern "C" ARM int func_02064e88(struct Struct_02064e88_3** arg0, void* arg1, SafeAllocator* arg2) {
@@ -114,37 +114,37 @@ extern "C" ARM int func_02064e88(struct Struct_02064e88_3** arg0, void* arg1, Sa
 #endif
         if (var7[var4]->unknown_2e_0_ == 0) {
             switch (var7[var4]->unknown_c_0_) {
-            case 0: sprintf(var6->unknown1_4_, data_020f0618); break;
-            case 1: sprintf(var6->unknown1_4_, data_020f061e); break;
-            case 2: sprintf(var6->unknown1_4_, data_020f0624); break;
-            case 3: sprintf(var6->unknown1_4_, data_020f062a); break;
-            case 4: sprintf(var6->unknown1_4_, data_020f0630); break;
-            case 5: sprintf(var6->unknown1_4_, data_020f0636); break;
-            case 6: sprintf(var6->unknown1_4_, data_020f063c); break;
-            case 7: sprintf(var6->unknown1_4_, data_020f0642); break;
-            case 8: sprintf(var6->unknown1_4_, data_020f0648); break;
-            case 9: sprintf(var6->unknown1_4_, data_020f064e); break;
-            case 10: sprintf(var6->unknown1_4_, data_020f0654); break;
-            case 11: sprintf(var6->unknown1_4_, data_020f065a); break;
-            case 12: sprintf(var6->unknown1_4_, data_020f0660); break;
-            default: sprintf(var6->unknown1_4_, data_020f0666); break;
+            case 0: sprintf(var6->unknown1_4_, gMaleGuardianGuestSpriteName_020f0618); break;
+            case 1: sprintf(var6->unknown1_4_, gMaleWarriorGuestSpriteName_020f061e); break;
+            case 2: sprintf(var6->unknown1_4_, gMalePriestGuestSpriteName_020f0624); break;
+            case 3: sprintf(var6->unknown1_4_, gMaleMageGuestSpriteName_020f062a); break;
+            case 4: sprintf(var6->unknown1_4_, gMaleMartialArtistGuestSpriteName_020f0630); break;
+            case 5: sprintf(var6->unknown1_4_, gMaleThiefGuestSpriteName_020f0636); break;
+            case 6: sprintf(var6->unknown1_4_, gMaleMinstrelGuestSpriteName_020f063c); break;
+            case 7: sprintf(var6->unknown1_4_, gMaleGladiatorGuestSpriteName_020f0642); break;
+            case 8: sprintf(var6->unknown1_4_, gMaleArmamentalistGuestSpriteName_020f0648); break;
+            case 9: sprintf(var6->unknown1_4_, gMalePaladinGuestSpriteName_020f064e); break;
+            case 10: sprintf(var6->unknown1_4_, gMaleSageGuestSpriteName_020f0654); break;
+            case 11: sprintf(var6->unknown1_4_, gMaleLuminaryGuestSpriteName_020f065a); break;
+            case 12: sprintf(var6->unknown1_4_, gMaleRangerGuestSpriteName_020f0660); break;
+            default: sprintf(var6->unknown1_4_, gDefaultMaleGuestSpriteName_020f0666); break;
             }
         } else {
             switch (var7[var4]->unknown_c_0_) {
-            case 0: sprintf(var6->unknown1_4_, data_020f066c); break;
-            case 1: sprintf(var6->unknown1_4_, data_020f0672); break;
-            case 2: sprintf(var6->unknown1_4_, data_020f0678); break;
-            case 3: sprintf(var6->unknown1_4_, data_020f067e); break;
-            case 4: sprintf(var6->unknown1_4_, data_020f0684); break;
-            case 5: sprintf(var6->unknown1_4_, data_020f068a); break;
-            case 6: sprintf(var6->unknown1_4_, data_020f0690); break;
-            case 7: sprintf(var6->unknown1_4_, data_020f0696); break;
-            case 8: sprintf(var6->unknown1_4_, data_020f069c); break;
-            case 9: sprintf(var6->unknown1_4_, data_020f06a2); break;
-            case 10: sprintf(var6->unknown1_4_, data_020f06a8); break;
-            case 11: sprintf(var6->unknown1_4_, data_020f06ae); break;
-            case 12: sprintf(var6->unknown1_4_, data_020f06b4); break;
-            default: sprintf(var6->unknown1_4_, data_020f06ba); break;
+            case 0: sprintf(var6->unknown1_4_, gFemaleGuardianGuestSpriteName_020f066c); break;
+            case 1: sprintf(var6->unknown1_4_, gFemaleWarriorGuestSpriteName_020f0672); break;
+            case 2: sprintf(var6->unknown1_4_, gFemalePriestGuestSpriteName_020f0678); break;
+            case 3: sprintf(var6->unknown1_4_, gFemaleMageGuestSpriteName_020f067e); break;
+            case 4: sprintf(var6->unknown1_4_, gFemaleMartialArtistGuestSpriteName_020f0684); break;
+            case 5: sprintf(var6->unknown1_4_, gFemaleThiefGuestSpriteName_020f068a); break;
+            case 6: sprintf(var6->unknown1_4_, gFemaleMinstrelGuestSpriteName_020f0690); break;
+            case 7: sprintf(var6->unknown1_4_, gFemaleGladiatorGuestSpriteName_020f0696); break;
+            case 8: sprintf(var6->unknown1_4_, gFemaleArmamentalistGuestSpriteName_020f069c); break;
+            case 9: sprintf(var6->unknown1_4_, gFemalePaladinGuestSpriteName_020f06a2); break;
+            case 10: sprintf(var6->unknown1_4_, gFemaleSageGuestSpriteName_020f06a8); break;
+            case 11: sprintf(var6->unknown1_4_, gFemaleLuminaryGuestSpriteName_020f06ae); break;
+            case 12: sprintf(var6->unknown1_4_, gFemaleRangerGuestSpriteName_020f06b4); break;
+            default: sprintf(var6->unknown1_4_, gDefaultFemaleGuestSpriteName_020f06ba); break;
             }
         }
         var6->unknown_3_ = var7[var4]->unknown_2e_0_ == 0 ? 0 : 2;

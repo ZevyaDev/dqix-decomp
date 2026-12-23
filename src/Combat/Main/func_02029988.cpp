@@ -50,14 +50,8 @@ struct Struct_020ef74c_2 {
 };
 
 #if defined(jpn)
-#define data_020ef75c data_020ef650
 #define data_020ef75f data_020ef653
 #define data_020ef763 data_020ef655
-#define data_020ef767 data_020ef657
-#define data_020ef76b data_020ef65b
-#define data_020ef76f data_020ef65f
-#define data_020ef77d data_020ef66d
-#define data_020ef782 data_020ef672
 #endif
 
 struct Struct_020fe9a4 {
@@ -86,17 +80,17 @@ extern "C" void func_020292ec(int arg0, int arg1, int arg2, int arg3, int arg4);
 
 extern Struct_020ef74c_2 data_020ef74c;
 extern Struct_020fe9a4 gScreenBitmap_020fe9a4;
-extern const char data_020ef75c[];
+extern const char gStringFormat_020ef75c[];
 extern const char data_020ef75f[];
 extern const char data_020ef763[];
-extern const char data_020ef767[];
-extern const char data_020ef76b[];
-extern const char data_020ef76f[];
-extern const char data_020ef772[];
-extern const char data_020ef775[];
-extern const char data_020ef778[];
-extern const char data_020ef77d[];
-extern const char data_020ef782[];
+extern const char gCheckedMenuItemPrefix_020ef767[];
+extern const char gUncheckedMenuItemPrefix_020ef76b[];
+extern const char gHexFormat_020ef76f[];
+extern const char gCharacterFormat_020ef772[];
+extern const char gDecimalFormat_020ef775[];
+extern const char gBracketedHexFormat_020ef778[];
+extern const char gBracketedCharacterFormat_020ef77d[];
+extern const char gBracketedDecimalFormat_020ef782[];
 
 static inline Struct_02029988_3* inline_02029988(Struct_02029988_2* arg0, int arg1) {
     return GetTextMenuEntry_0202a9ac((Struct_02029634*)arg0, arg1);
@@ -217,7 +211,7 @@ extern "C" ARM void func_02029988(Struct_02029988_2* arg0, int arg1) {
             var7 = inline_02029988(arg0, 0);
             for (var5 = 0; var5 < var8; var5++) {
                 if (var7 == NULL) break;
-                sprintf(var23, data_020ef75c, var7->unknown_4_);
+                sprintf(var23, gStringFormat_020ef75c, var7->unknown_4_);
                 gScreenBitmap_020fe9a4.unknown_4_ = 0;
                 if (var7->unknown_38_) gScreenBitmap_020fe9a4.unknown_4_ = 1;
                 if (data_020ef74c.unknown_c_ == 0) {
@@ -236,7 +230,7 @@ extern "C" ARM void func_02029988(Struct_02029988_2* arg0, int arg1) {
             var7 = inline_02029988(arg0, arg0->unknown_5e_ + 1);
             for (var5 = arg0->unknown_5e_ + 1; var5 < arg0->unknown_5a_; var5++) {
                 if (var7 == NULL) break;
-                sprintf(var26, data_020ef75c, var7->unknown_4_);
+                sprintf(var26, gStringFormat_020ef75c, var7->unknown_4_);
                 gScreenBitmap_020fe9a4.unknown_4_ = 0;
                 if (var7->unknown_38_) gScreenBitmap_020fe9a4.unknown_4_ = 1;
                 if (data_020ef74c.unknown_c_ == 0) {
@@ -280,9 +274,9 @@ extern "C" ARM void func_02029988(Struct_02029988_2* arg0, int arg1) {
                             var7->unknown_40_ = var7->unknown_40_ == 0;
                         }
                         if (var7->unknown_40_) {
-                            sprintf(var29 + var6, data_020ef767);
+                            sprintf(var29 + var6, gCheckedMenuItemPrefix_020ef767);
                         } else {
-                            sprintf(var29 + var6, data_020ef76b);
+                            sprintf(var29 + var6, gUncheckedMenuItemPrefix_020ef76b);
                         }
                         var6 += 3;
                     }
@@ -328,19 +322,19 @@ extern "C" ARM void func_02029988(Struct_02029988_2* arg0, int arg1) {
                         if (!(var7->unknown_4c_ & 0x40)) {
                             if (var7->unknown_4c_ & 0x20) {
                                 if (var7->unknown_4c_ & 1) {
-                                    sprintf(var30, data_020ef76f, var7->unknown_40_);
+                                    sprintf(var30, gHexFormat_020ef76f, var7->unknown_40_);
                                 } else if (var7->unknown_4c_ & 0x80) {
-                                    sprintf(var30, data_020ef772, var7->unknown_40_ + 0x40);
+                                    sprintf(var30, gCharacterFormat_020ef772, var7->unknown_40_ + 0x40);
                                 } else {
-                                    sprintf(var30, data_020ef775, var7->unknown_40_);
+                                    sprintf(var30, gDecimalFormat_020ef775, var7->unknown_40_);
                                 }
                             } else {
                                 if (var7->unknown_4c_ & 1) {
-                                    sprintf(var30, data_020ef778, var7->unknown_40_);
+                                    sprintf(var30, gBracketedHexFormat_020ef778, var7->unknown_40_);
                                 } else if (var7->unknown_4c_ & 0x80) {
-                                    sprintf(var30, data_020ef77d, var7->unknown_40_ + 0x40);
+                                    sprintf(var30, gBracketedCharacterFormat_020ef77d, var7->unknown_40_ + 0x40);
                                 } else {
-                                    sprintf(var30, data_020ef782, var7->unknown_40_);
+                                    sprintf(var30, gBracketedDecimalFormat_020ef782, var7->unknown_40_);
                                 }
                             }
                             var31 = 1;
@@ -348,13 +342,13 @@ extern "C" ARM void func_02029988(Struct_02029988_2* arg0, int arg1) {
                         }
                     }
                     if (var31 == 1) {
-                        sprintf(var29 + var6, data_020ef75c, var30);
+                        sprintf(var29 + var6, gStringFormat_020ef75c, var30);
                         var6 += strlen(var30);
                     }
-                    sprintf(var29 + var6, data_020ef75c, var7->unknown_4_);
+                    sprintf(var29 + var6, gStringFormat_020ef75c, var7->unknown_4_);
                     var6 += strlen(var7->unknown_4_);
                     if (var31 == 2) {
-                        sprintf(var29 + var6, data_020ef75c, var30);
+                        sprintf(var29 + var6, gStringFormat_020ef75c, var30);
                         var6 += strlen(var30);
                     }
                     if (data_020ef74c.unknown_c_ == 0) {

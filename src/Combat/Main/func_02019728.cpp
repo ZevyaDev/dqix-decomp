@@ -11,21 +11,21 @@ void __clear(void* arg0, int arg1);
 int sprintf(char* arg0, const char* arg1, ...);
 }
 
-extern const char data_020ef26f[];
-extern const char data_020ef274[];
-extern const char data_020ef279[];
-extern const char data_020ef27e[];
-extern const char data_020ef283[];
-extern const char data_020ef288[];
-extern const char data_020ef28d[];
+extern const char gSolidWallGrottoTileName_020ef26f[];
+extern const char gOppositeSideWallsGrottoTileName_020ef274[];
+extern const char gAdjacentSidesAndOppositeCornerWallsGrottoTileName_020ef279[];
+extern const char gFourCornerWallsGrottoTileName_020ef27e[];
+extern const char gSideAndBothFarCornerWallsGrottoTileName_020ef283[];
+extern const char gThreeSideWallsGrottoTileName_020ef288[];
+extern const char gOneSideWallGrottoTileName_020ef28d[];
 extern const char data_020ef292[];
-extern const char data_020ef297[];
-extern const char data_020ef29c[];
-extern const char data_020ef2a1[];
-extern const char data_020ef2a6[];
-extern const char data_020ef2ab[];
-extern const char data_020ef2b0[];
-extern const char data_020ef2b5[];
+extern const char gOneCornerWallGrottoTileName_020ef297[];
+extern const char gOpenGrottoTileName_020ef29c[];
+extern const char gDiagonalCornerWallsGrottoTileName_020ef2a1[];
+extern const char gAdjacentCornerWallsGrottoTileName_020ef2a6[];
+extern const char gSideAndLeftFarCornerWallsGrottoTileName_020ef2ab[];
+extern const char gSideAndRightFarCornerWallsGrottoTileName_020ef2b0[];
+extern const char gThreeCornerWallsGrottoTileName_020ef2b5[];
 
 extern "C" void func_02019f6c(void* arg0, unsigned char* arg1, int arg2);
 
@@ -65,31 +65,31 @@ extern "C" ARM int func_02019728(Zone3D* arg0, int arg1, Struct_020134e0* arg2, 
             switch (var6.unknown_0_) {
             case 0xff:
                 var3 = 0xc;
-                sprintf(var0, data_020ef26f);
+                sprintf(var0, gSolidWallGrottoTileName_020ef26f);
                 break;
             case 0xbb: case 0xee:
                 var3 = 3;
-                sprintf(var0, data_020ef274);
+                sprintf(var0, gOppositeSideWallsGrottoTileName_020ef274);
                 break;
             case 0xaf: case 0xbe: case 0xeb: case 0xfa:
                 var3 = 2;
-                sprintf(var0, data_020ef279);
+                sprintf(var0, gAdjacentSidesAndOppositeCornerWallsGrottoTileName_020ef279);
                 break;
             case 0xaa:
                 var3 = 1;
-                sprintf(var0, data_020ef27e);
+                sprintf(var0, gFourCornerWallsGrottoTileName_020ef27e);
                 break;
             case 0xab: case 0xae: case 0xba: case 0xea:
                 var3 = 0;
-                sprintf(var0, data_020ef283);
+                sprintf(var0, gSideAndBothFarCornerWallsGrottoTileName_020ef283);
                 break;
             case 0xbf: case 0xef: case 0xfb: case 0xfe:
                 var3 = 0xd;
-                sprintf(var0, data_020ef288);
+                sprintf(var0, gThreeSideWallsGrottoTileName_020ef288);
                 break;
             case 0x0e: case 0x38: case 0x83: case 0xe0:
                 var3 = 0xa;
-                sprintf(var0, data_020ef28d);
+                sprintf(var0, gOneSideWallGrottoTileName_020ef28d);
                 break;
             case 0x3e: case 0x8f: case 0xe3: case 0xf8:
                 var3 = 9;
@@ -97,31 +97,31 @@ extern "C" ARM int func_02019728(Zone3D* arg0, int arg1, Struct_020134e0* arg2, 
                 break;
             case 0x02: case 0x08: case 0x20: case 0x80:
                 var3 = 8;
-                sprintf(var0, data_020ef297);
+                sprintf(var0, gOneCornerWallGrottoTileName_020ef297);
                 break;
             case 0x00:
                 var3 = 7;
-                sprintf(var0, data_020ef29c);
+                sprintf(var0, gOpenGrottoTileName_020ef29c);
                 break;
             case 0x22: case 0x88:
                 var3 = 6;
-                sprintf(var0, data_020ef2a1);
+                sprintf(var0, gDiagonalCornerWallsGrottoTileName_020ef2a1);
                 break;
             case 0x0a: case 0x28: case 0x82: case 0xa0:
                 var3 = 0x11;
-                sprintf(var0, data_020ef2a6);
+                sprintf(var0, gAdjacentCornerWallsGrottoTileName_020ef2a6);
                 break;
             case 0x3a: case 0x8e: case 0xa3: case 0xe8:
                 var3 = 0x10;
-                sprintf(var0, data_020ef2ab);
+                sprintf(var0, gSideAndLeftFarCornerWallsGrottoTileName_020ef2ab);
                 break;
             case 0x2e: case 0x8b: case 0xb8: case 0xe2:
                 var3 = 0xf;
-                sprintf(var0, data_020ef2b0);
+                sprintf(var0, gSideAndRightFarCornerWallsGrottoTileName_020ef2b0);
                 break;
             case 0x2a: case 0x8a: case 0xa2: case 0xa8:
                 var3 = 0xe;
-                sprintf(var0, data_020ef2b5);
+                sprintf(var0, gThreeCornerWallsGrottoTileName_020ef2b5);
                 break;
             }
 

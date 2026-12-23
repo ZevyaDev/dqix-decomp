@@ -8,17 +8,13 @@
 
 #if defined(jpn)
 #define data_020ef22c data_020ef168
-#define data_020ef233 data_020ef16f
-#define data_020ef242 data_020ef17e
-#define data_020ef251 data_020ef18d
-#define data_020ef260 data_020ef19c
 #endif
 
 extern char data_020ef22c[];
-extern char data_020ef233[];
-extern char data_020ef242[];
-extern char data_020ef251[];
-extern char data_020ef260[];
+extern char gBlueChestBasePaletteFileName_020ef233[];
+extern char gBlueChestLidPaletteFileName_020ef242[];
+extern char gChestBaseModelFileName_020ef251[];
+extern char gChestLidModelFileName_020ef260[];
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* _ZN7Model3DC1Ev(void*);
@@ -43,13 +39,13 @@ extern "C" ARM void func_02018d28(Zone3D* arg0, SafeAllocator* arg1, void* arg2,
     SaveTextureImageAllocationState((unsigned int*)(var1));
     _ZN7Model3DC1Ev(&var5);
     var5.Clear();
-    sprintf(var4, data_020ef22c, data_020ef233);
+    sprintf(var4, data_020ef22c, gBlueChestBasePaletteFileName_020ef233);
     if ((var7 = LoadFileIntoNewAllocation(var4, &(*arg1), &var0)) != 0) {
         var5.SetAndProcessRawFile(var7, var0, Model3D::TextureStagingMode_Normal);
     }
     _ZN7Model3DC1Ev(&var6);
     var6.Clear();
-    sprintf(var4, data_020ef22c, data_020ef242);
+    sprintf(var4, data_020ef22c, gBlueChestLidPaletteFileName_020ef242);
     if ((var7 = LoadFileIntoNewAllocation(var4, &(*arg1), &var0)) != 0) {
         var6.SetAndProcessRawFile(var7, var0, Model3D::TextureStagingMode_Normal);
     }
@@ -70,11 +66,11 @@ extern "C" ARM void func_02018d28(Zone3D* arg0, SafeAllocator* arg1, void* arg2,
 
     arg1->Reset();
     RestoreTextureImageAllocationState((const unsigned int*)(var1));
-    sprintf(var4, data_020ef22c, data_020ef251);
+    sprintf(var4, data_020ef22c, gChestBaseModelFileName_020ef251);
     if ((var7 = LoadFileIntoNewAllocation(var4, &(*arg1), &var0)) != 0) {
         arg0->models_498_[0].SetAndProcessRawFile(var7, var0, Model3D::TextureStagingMode_Normal);
     }
-    sprintf(var4, data_020ef22c, data_020ef260);
+    sprintf(var4, data_020ef22c, gChestLidModelFileName_020ef260);
     if ((var7 = LoadFileIntoNewAllocation(var4, &(*arg1), &var0)) != 0) {
         arg0->models_498_[1].SetAndProcessRawFile(var7, var0, Model3D::TextureStagingMode_Normal);
     }

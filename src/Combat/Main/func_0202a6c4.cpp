@@ -31,8 +31,8 @@ struct Struct_0202a6c4_2 {
     short unknown_66_;
 };
 
-extern char data_020ef772[];
-extern char data_020ef775[];
+extern char gCharacterFormat_020ef772[];
+extern char gDecimalFormat_020ef775[];
 extern "C" int func_020420e8(const char*, int);
 #if defined(jpn)
 extern "C" void func_02028ce4(const char*, int*, int*);
@@ -78,9 +78,9 @@ extern "C" ARM void func_0202a6c4(Struct_0202a6c4_2* arg0) {
             if (var4->unknown_0_ == 3) {
                 var6 += 4;
                 if (var4->unknown_4c_ & 0x80)
-                    sprintf(var0, data_020ef772, var4->unknown_40_ + 0x40);
+                    sprintf(var0, gCharacterFormat_020ef772, var4->unknown_40_ + 0x40);
                 else
-                    sprintf(var0, data_020ef775, var4->unknown_40_);
+                    sprintf(var0, gDecimalFormat_020ef775, var4->unknown_40_);
                 var6 += strlen(var0) * 2;
             }
         } else {
