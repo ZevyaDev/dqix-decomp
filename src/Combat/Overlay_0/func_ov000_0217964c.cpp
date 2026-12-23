@@ -55,7 +55,7 @@ struct Struct_ov000_02176e3c {
 };
 
 extern "C" Struct_ov000_0217964c* GetMessageWindow_020421a0();
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" Struct_ov000_02171ffc_5* GetPanelItem_ov000_02171b9c(void* panel, int itemIndex);
 extern "C" void func_02046608(Struct_ov000_0217964c* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
