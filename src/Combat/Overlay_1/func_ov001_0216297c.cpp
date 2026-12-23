@@ -27,12 +27,12 @@ extern struct Struct_ov001_02165cb8 data_ov001_02165cb8;
 
 struct Struct_ov001_021658b8_12 {
     char unknown_0_[0x494];
-    int unknown_494_;
+    int savedMainBGVRAMBanks_494_;
     char unknown_498_[8];
-    int unknown_4a0_;
-    int unknown_4a4_;
+    int savedMainScreenLayers_4a0_;
+    int savedSubBGVRAMBanks_4a4_;
     char unknown_4a8_[8];
-    int unknown_4b0_;
+    int savedSubScreenLayers_4b0_;
 };
 extern struct Struct_ov001_021658b8_12 data_ov001_021658b8;
 
@@ -40,7 +40,7 @@ extern struct Struct_ov001_021658b8_12 data_ov001_021658b8;
 extern "C" ARM int func_ov001_0216297c(void* arg0) {
     int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     if (var0 == 0) {
-        data_ov001_021658b8.unknown_494_ = GetMainBGVRAMBanks();
+        data_ov001_021658b8.savedMainBGVRAMBanks_494_ = GetMainBGVRAMBanks();
         struct Struct_ov001_0216297c* var1 = (struct Struct_ov001_0216297c*)0x04000008;
         struct Struct_ov001_02165cb8* var2 = &data_ov001_02165cb8;
         volatile short var3, var4, var5, var6;
@@ -65,9 +65,9 @@ extern "C" ARM int func_ov001_0216297c(void* arg0) {
             var2->unknown_9e_ = var10;
             var6;
         }
-        data_ov001_021658b8.unknown_4a0_ = (*(volatile unsigned int*)0x04000000 & 0x1f00) >> 8;
+        data_ov001_021658b8.savedMainScreenLayers_4a0_ = (*(volatile unsigned int*)0x04000000 & 0x1f00) >> 8;
     } else if (var0 == 1) {
-        data_ov001_021658b8.unknown_4a4_ = GetSubBGVRAMBanks();
+        data_ov001_021658b8.savedSubBGVRAMBanks_4a4_ = GetSubBGVRAMBanks();
         struct Struct_ov001_0216297c* var11 = (struct Struct_ov001_0216297c*)0x04001008;
         struct Struct_ov001_02165cb8* var12 = &data_ov001_02165cb8;
         volatile short var13, var14, var15, var16;
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov001_0216297c(void* arg0) {
             var12->unknown_ae_ = var20;
             var16;
         }
-        data_ov001_021658b8.unknown_4b0_ = (*(volatile unsigned int*)0x04001000 & 0x1f00) >> 8;
+        data_ov001_021658b8.savedSubScreenLayers_4b0_ = (*(volatile unsigned int*)0x04001000 & 0x1f00) >> 8;
     }
     return 1;
 }

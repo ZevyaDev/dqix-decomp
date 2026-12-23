@@ -24,8 +24,8 @@ struct SaveProgress_020a9ea4;
 
 struct Struct_ov003_02158bb8_2 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_;
+    unsigned char isMainSaved_10_;
+    unsigned char isSubSaved_11_;
     char unknown_12_[2];
 };
 
@@ -88,8 +88,8 @@ struct Struct_ov003_02158bb8 {
 // USA: func_ov003_02158bb8
 extern "C" ARM void func_ov003_02158bb8(Struct_ov003_02158bb8* arg0)
 {
-    arg0->unknown_80_.unknown_10_ = 0;
-    arg0->unknown_80_.unknown_11_ = 0;
+    arg0->unknown_80_.isMainSaved_10_ = 0;
+    arg0->unknown_80_.isSubSaved_11_ = 0;
     SaveMainBGControl_02074af4(&arg0->unknown_80_);
     arg0->unknown_94_ = (DISPCNT & 0x1f00) >> 8;
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;

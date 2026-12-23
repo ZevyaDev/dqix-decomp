@@ -13,12 +13,12 @@ struct Struct_ov004_02171034_6 {
     unsigned char unknown_3_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
-    unsigned short unknown_8_;
+    unsigned char playSeconds_6_;
+    unsigned char playMinutes_7_;
+    unsigned short playHours_8_;
     unsigned char unknown_a_[2];
     void* unknown_c_;
-    void* unknown_10_;
+    void* pSaveProgress_10_;
 };
 extern Struct_ov004_02171034_6 data_ov004_02171034;
 
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov004_0216dad0(void) {
     }
     if (data_ov004_02171034.unknown_3_ == 1) {
         unsigned char var3[3];
-        if (func_020ab5d4(data_ov004_02171034.unknown_10_, 0, 0, var3) == 0) {
+        if (func_020ab5d4(data_ov004_02171034.pSaveProgress_10_, 0, 0, var3) == 0) {
             unsigned char var4 = var0->unknown_5cc8_;
             if (var4 == 0) {
                 data_ov004_02171034.unknown_3_ = 6;
@@ -65,9 +65,9 @@ extern "C" ARM int func_ov004_0216dad0(void) {
             }
             return 0;
         }
-        data_ov004_02171034.unknown_8_ = *(unsigned short*)var3;
-        data_ov004_02171034.unknown_7_ = var3[2];
-        data_ov004_02171034.unknown_6_ = var3[3];
+        data_ov004_02171034.playHours_8_ = *(unsigned short*)var3;
+        data_ov004_02171034.playMinutes_7_ = var3[2];
+        data_ov004_02171034.playSeconds_6_ = var3[3];
     }
     return 0;
 }

@@ -19,7 +19,7 @@ extern "C" void SetTitleState_02012010(void* gameState, int state);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
 #if defined(jpn)
-struct Struct_ov004_02171034_4 { unsigned char unknown_0_[6]; unsigned char unknown_1_; unsigned char unknown_4_; unsigned char unknown_8_[4]; unsigned char* unknown_10_; };
+struct Struct_ov004_02171034_4 { unsigned char unknown_0_[6]; unsigned char unknown_1_; unsigned char unknown_4_; unsigned char unknown_8_[4]; unsigned char* pSaveProgress_10_; };
 #else
 struct Struct_ov004_02171034_4 {
     unsigned char unknown_0_[1];
@@ -27,7 +27,7 @@ struct Struct_ov004_02171034_4 {
     unsigned char unknown_2_[2];
     unsigned char unknown_4_;
     unsigned char unknown_5_[0xb];
-    unsigned char* unknown_10_;
+    unsigned char* pSaveProgress_10_;
 };
 #endif
 extern Struct_ov004_02171034_4 data_ov004_02171034;
@@ -36,7 +36,7 @@ extern unsigned char gSoundEffectManager_02108760;
 
 // USA: func_ov004_0216d504
 extern "C" ARM int func_ov004_0216d504(void* arg0) {
-    func_020aaf84(data_ov004_02171034.unknown_10_, 0, 0, 0);
+    func_020aaf84(data_ov004_02171034.pSaveProgress_10_, 0, 0, 0);
     data_ov004_02171034.unknown_4_ = GetMusicVolumeLevel_0209ca98(&gMusicManager_02109bf4);
     data_ov004_02171034.unknown_1_ = GetSoundEffectVolumeLevel_0205ea18(&gSoundEffectManager_02108760);
     SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, 3);

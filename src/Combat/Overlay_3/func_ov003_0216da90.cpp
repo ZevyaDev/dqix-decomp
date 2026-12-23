@@ -67,7 +67,7 @@ struct Struct_ov003_0216da90
 #else
     char unknown1_14_[0x12c0 - 0x14];
 #endif
-    Struct_ov003_0216da90_4* unknown_12c0_;
+    Struct_ov003_0216da90_4* pTextWindowManager_12c0_;
     char unknown_12c4_[0x1324 - 0x12c4];
     char unknown_1324_[4];
 };
@@ -93,21 +93,21 @@ extern short data_ov003_0217f560[];
 // USA: func_ov003_0216da90
 extern "C" ARM void func_ov003_0216da90(Struct_ov003_0216da90* arg0)
 {
-    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_12c0_, 0, 1);
-    arg0->unknown_12c0_->unknown_b1_ = 0;
+    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->pTextWindowManager_12c0_, 0, 1);
+    arg0->pTextWindowManager_12c0_->unknown_b1_ = 0;
 #if defined(jpn)
-    arg0->unknown_12c0_->unknown_a0_.inline_ov003_0216da90(0xc, 7);
-    arg0->unknown_12c0_->unknown_a0_.inline_ov003_0216da90_2(0x11, 1);
+    arg0->pTextWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90(0xc, 7);
+    arg0->pTextWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90_2(0x11, 1);
 #endif
-    arg0->unknown_12c0_->unknown_a8_.inline_ov003_0216da90(0xd, 5);
-    arg0->unknown_12c0_->unknown_a8_.inline_ov003_0216da90_2(0xa, 0xc);
-    arg0->unknown_12c0_->unknown_b5_ = 1;
-    EnableTouchMenuCursor_0205cef8(arg0->unknown_12c0_);
+    arg0->pTextWindowManager_12c0_->unknown_a8_.inline_ov003_0216da90(0xd, 5);
+    arg0->pTextWindowManager_12c0_->unknown_a8_.inline_ov003_0216da90_2(0xa, 0xc);
+    arg0->pTextWindowManager_12c0_->unknown_b5_ = 1;
+    EnableTouchMenuCursor_0205cef8(arg0->pTextWindowManager_12c0_);
 
 #if !defined(jpn)
     short var0 = data_ov003_0217f560[func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance())];
-    arg0->unknown_12c0_->unknown_a0_.inline_ov003_0216da90(var0, 7);
-    arg0->unknown_12c0_->unknown_a0_.inline_ov003_0216da90_2(0x1f - var0, 1);
+    arg0->pTextWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90(var0, 7);
+    arg0->pTextWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90_2(0x1f - var0, 1);
 #endif
 
     char var1[0x100];
@@ -115,21 +115,21 @@ extern "C" ARM void func_ov003_0216da90(Struct_ov003_0216da90* arg0)
     __clear(var1, 0x100);
     __clear(var2, 0x40);
     if (arg0->unknown_10_ == 2)
-        AppendFrameTag_02041c08(var1, GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_12c0_), 8, 5, 5, 5);
+        AppendFrameTag_02041c08(var1, GetCursorIndex_0205d794((Struct_0205c570*)arg0->pTextWindowManager_12c0_), 8, 5, 5, 5);
     AppendText_02042058(var1, ((StringList*)((Struct_0201099c_3*)arg0->unknown_1324_))->GetString(0x5c));
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0->unknown_12c0_, var1, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(arg0->pTextWindowManager_12c0_, var1, 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0->unknown_12c0_, var1, 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(arg0->pTextWindowManager_12c0_, var1, 0, 0, 0, 1, 0, 0);
 #endif
 
 #if !defined(jpn)
-    Struct_ov003_0216da90_4* var3 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_12c0_, 0);
+    Struct_ov003_0216da90_4* var3 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->pTextWindowManager_12c0_, 0);
     if (var3)
         var3->unknown_a8_.inline_ov003_0216da90_2(0x1f - var3->unknown_a8_.unknown_0_, var3->unknown_a8_.unknown_6_);
 #endif
 
-    Struct_ov003_0216da90_4* var4 = arg0->unknown_12c0_;
+    Struct_ov003_0216da90_4* var4 = arg0->pTextWindowManager_12c0_;
     var4->unknown_4_.unknown_4_ = 1;
     var4->unknown_54_.unknown_4_ = 1;
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var4->unknown_4_, 1, 4, 0);

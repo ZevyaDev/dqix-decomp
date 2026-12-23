@@ -3,7 +3,7 @@
 extern "C" short func_ov004_02166684(int arg0);
 
 struct Struct_ov004_021666bc {
-    short unknown_0_;
+    short questNumber_0_;
     unsigned short unknown_2_0_ : 2;
     unsigned short unknown_2_2_ : 1;
     unsigned short unknown_2_3_ : 13;
@@ -30,7 +30,7 @@ extern "C" ARM short func_ov004_021666bc(int arg0, char* arg1) {
     }
     if (var1 != 0) {
         *arg1 = var1->unknown_2_2_ != 0;
-        return var1->unknown_0_;
+        return var1->questNumber_0_;
     } else {
         return -1;
     }

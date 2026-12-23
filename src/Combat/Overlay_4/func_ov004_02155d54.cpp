@@ -12,7 +12,7 @@ public:
 
 struct Struct_ov004_02155d54_2 {
     unsigned char unknown_0_[0xe];
-    unsigned short unknown_e_;
+    unsigned short collectedCount_e_;
 };
 extern Struct_ov004_02155d54_2* gItemListCompletion_ov004_021707c4;
 
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov004_02155d54(void* arg0) {
     unsigned short var3;
     unsigned short var4 = 0xd;
     if (var0 == 0) {
-        var3 = (short)gItemListCompletion_ov004_021707c4->unknown_e_;
+        var3 = (short)gItemListCompletion_ov004_021707c4->collectedCount_e_;
     } else if (var1 == 8) {
         var3 = func_ov004_02155090();
         var4 = 0xe;

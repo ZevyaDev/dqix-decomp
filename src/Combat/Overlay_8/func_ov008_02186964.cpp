@@ -17,13 +17,13 @@ struct Struct_ov008_02186964 {
 struct Struct_ov008_02186964_2 {
     char unknown_0_[0x744];
     unsigned char unknown_744_[8];
-    unsigned char unknown_74c_;
+    unsigned char itemCount_74c_;
     char unknown_74d_[0x750 - 0x74d];
     Struct_ov008_02186964 unknown_750_;
     char unknown_758_[0xb10 - 0x758];
-    signed char unknown_b10_;
+    signed char state_b10_;
     char unknown_b11_[0xb18 - 0xb11];
-    unsigned int unknown_b18_;
+    unsigned int flags_b18_;
     char unknown_b1c_[0xb28 - 0xb1c];
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
@@ -39,9 +39,9 @@ extern "C" ARM void func_ov008_02186964(Struct_ov008_02186964_2* arg0) {
     var3 = var1;
     var0 = var1;
     var2 = 0;
-    if (arg0->unknown_b10_ == 3) {
+    if (arg0->state_b10_ == 3) {
         var1 = 1;
-        var3 = arg0->unknown_74c_;
+        var3 = arg0->itemCount_74c_;
         var0 = var3;
         for (int var4 = 0; var4 < var3; var4++) {
             if (arg0->unknown_b28_ == arg0->unknown_744_[var4]) {
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov008_02186964(Struct_ov008_02186964_2* arg0) {
             }
         }
         if (var3 > 6) {
-            arg0->unknown_b18_ |= 0x10;
+            arg0->flags_b18_ |= 0x10;
             if (var2 > arg0->unknown_b29_ + 5) {
                 arg0->unknown_b29_ = var2 - 5;
             } else if (var2 < arg0->unknown_b29_) {

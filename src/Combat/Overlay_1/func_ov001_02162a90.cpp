@@ -92,12 +92,12 @@ union Struct_ov001_02162a90 {
 };
 struct Struct_ov001_021658b8_13 {
     char unknown_0_[0x494];
-    int unknown_494_;
+    int savedMainBGVRAMBanks_494_;
     Struct_ov001_02162a90 unknown_498_[4];
-    unsigned int unknown_4a0_;
-    int unknown_4a4_;
+    unsigned int savedMainScreenLayers_4a0_;
+    int savedSubBGVRAMBanks_4a4_;
     Struct_ov001_02162a90 unknown_4a8_[4];
-    unsigned int unknown_4b0_;
+    unsigned int savedSubScreenLayers_4b0_;
 };
 extern Struct_ov001_021658b8_13 data_ov001_021658b8;
 union ScriptValueData_ov017_021d60f4 {
@@ -121,7 +121,7 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
     int var8 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     if (var8 == 0) {
         ReleaseMainBGVRAMBanks();
-        MapVRAMBanksToMainBG(data_ov001_021658b8.unknown_494_);
+        MapVRAMBanksToMainBG(data_ov001_021658b8.savedMainBGVRAMBanks_494_);
         var0 = data_ov001_021658b8.unknown_498_[0];
         var1 = data_ov001_021658b8.unknown_498_[1];
         var2 = data_ov001_021658b8.unknown_498_[2];
@@ -164,10 +164,10 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
                 | (var19 << 2));
         }
         func_ov001_02162678(var3.unknown1_0_.unknown_1_6_, var3.unknown1_0_.unknown_0_7_, var3.unknown1_0_.unknown_1_0_, var3.unknown1_0_.unknown_0_2_);
-        DISPCNT = (DISPCNT & ~0x1f00) | (data_ov001_021658b8.unknown_4a0_ << 8);
+        DISPCNT = (DISPCNT & ~0x1f00) | (data_ov001_021658b8.savedMainScreenLayers_4a0_ << 8);
     } else if (var8 == 1) {
         ReleaseSubBGVRAMBanks();
-        MapVRAMBanksToSubBG(data_ov001_021658b8.unknown_4a4_);
+        MapVRAMBanksToSubBG(data_ov001_021658b8.savedSubBGVRAMBanks_4a4_);
         var4 = data_ov001_021658b8.unknown_4a8_[0];
         var5 = data_ov001_021658b8.unknown_4a8_[1];
         var6 = data_ov001_021658b8.unknown_4a8_[2];
@@ -186,7 +186,7 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
                 | (var23 << 2));
         }
         func_ov001_021628d4(var7.unknown1_0_.unknown_1_6_, var7.unknown1_0_.unknown_0_7_, var7.unknown1_0_.unknown_1_0_, var7.unknown1_0_.unknown_0_2_);
-        DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (data_ov001_021658b8.unknown_4b0_ << 8);
+        DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (data_ov001_021658b8.savedSubScreenLayers_4b0_ << 8);
     }
     return 1;
 }

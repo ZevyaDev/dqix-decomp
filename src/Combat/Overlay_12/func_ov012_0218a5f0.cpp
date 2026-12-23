@@ -86,7 +86,7 @@ struct StringList_02072a68_2;
 struct Struct_ov012_0218a5f0
 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     int unknown_8_[6];
 };
 
@@ -114,13 +114,13 @@ struct Struct_ov012_0218a5f0_3
 struct Struct_ov012_0218a5f0_4
 {
     char unknown_0_[0xac];
-    Struct_01ff91ac_16 unknown_ac_;
+    Struct_01ff91ac_16 textWindowManager_ac_;
     char unknown_133c_[0x1378 - 0x133c];
-    const char* unknown_1378_;
+    const char* pNewline_1378_;
     char unknown_137c_[0x13d8 - 0x137c];
-    int unknown_13d8_[6];
+    int cursorIndices_13d8_[6];
 
-    Struct_01ff91ac_16* inline_ov012_0218a5f0_2() { return &unknown_ac_; }
+    Struct_01ff91ac_16* inline_ov012_0218a5f0_2() { return &textWindowManager_ac_; }
 };
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -141,7 +141,7 @@ extern "C" ARM void func_ov012_0218a5f0(Struct_ov012_0218a5f0_4* arg0, char* arg
     if (arg1 == 0)
         return;
 
-    int var10 = arg0->unknown_13d8_[5] % 10;
+    int var10 = arg0->cursorIndices_13d8_[5] % 10;
     if (arg2)
         AppendFrameTag_02041c08(arg1, var10, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(arg1, var10);
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov012_0218a5f0(Struct_ov012_0218a5f0_4* arg0, char* arg
     int var12;
     Struct_ov012_0218a5f0* var13 = arg0->inline_ov012_0218a5f0_2()->inline_ov012_0218a5f0();
     int var14 = var13->unknown_8_[3];
-    int var15 = var13->unknown_4_;
+    int var15 = var13->pageCount_4_;
     int var16;
     int var17;
     GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var13, &var16, &var17);
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov012_0218a5f0(Struct_ov012_0218a5f0_4* arg0, char* arg
     for (var12 = var16; var12 < var17; var12++)
     {
         if (var12 != var16)
-            AppendText_02042058(arg1, arg0->unknown_1378_);
+            AppendText_02042058(arg1, arg0->pNewline_1378_);
         if (var12 == 0)
         {
             int var19 = var18;

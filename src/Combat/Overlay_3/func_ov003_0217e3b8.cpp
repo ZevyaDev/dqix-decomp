@@ -22,7 +22,7 @@ struct Struct_ov003_0217e3b8
     unsigned char unknown_1_;
     char unknown_2_[6];
     int unknown_8_;
-    SafeAllocator unknown_c_;
+    SafeAllocator allocator_c_;
     void* unknown_20_;
 };
 
@@ -71,9 +71,9 @@ extern "C" ARM void func_ov003_0217e3b8(Struct_ov003_0217e3b8* arg0)
             arg0->unknown_1_ = 1;
             return;
         }
-        arg0->unknown_c_.CreateTypeA(var5, R(0x16e14,0x16e18));
-        arg0->unknown_c_.Reset();
-        arg0->unknown_20_ = arg0->unknown_c_.Allocate(R(0x5d4,0x5d8));
+        arg0->allocator_c_.CreateTypeA(var5, R(0x16e14,0x16e18));
+        arg0->allocator_c_.Reset();
+        arg0->unknown_20_ = arg0->allocator_c_.Allocate(R(0x5d4,0x5d8));
         if (arg0->unknown_20_ == 0)
         {
             LoadFileTables_020a0c0c();
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov003_0217e3b8(Struct_ov003_0217e3b8* arg0)
         }
         func_020a1df8(3);
         func_ov003_021681c8(arg0->unknown_20_);
-        func_ov003_021680d4(arg0->unknown_20_, &arg0->unknown_c_);
+        func_ov003_021680d4(arg0->unknown_20_, &arg0->allocator_c_);
         arg0->unknown_8_++;
     }
     else if (arg0->unknown_8_ == 1)

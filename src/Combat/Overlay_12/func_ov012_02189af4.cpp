@@ -85,7 +85,7 @@ struct StringList_02072a68_2;
 struct Struct_ov012_02189af4_3
 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     int unknown_8_[6];
 };
 
@@ -101,13 +101,13 @@ struct Struct_01ff91ac_14
 struct Struct_ov012_02189af4_4
 {
     char unknown_0_[0xac];
-    Struct_01ff91ac_14 unknown_ac_;
+    Struct_01ff91ac_14 textWindowManager_ac_;
     char unknown_133c_[0x1378 - 0x133c];
-    const char* unknown_1378_;
+    const char* pNewline_1378_;
     char unknown_137c_[0x13d8 - 0x137c];
-    int unknown_13d8_[6];
+    int cursorIndices_13d8_[6];
 
-    Struct_01ff91ac_14* inline_ov012_02189af4_2() { return &unknown_ac_; }
+    Struct_01ff91ac_14* inline_ov012_02189af4_2() { return &textWindowManager_ac_; }
 };
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -126,14 +126,14 @@ extern "C" ARM void func_ov012_02189af4(Struct_ov012_02189af4_4* arg0, char* arg
     if (arg1 == 0)
         return;
 
-    int var10 = arg0->unknown_13d8_[1] & 0xf;
+    int var10 = arg0->cursorIndices_13d8_[1] & 0xf;
     if (arg2)
         AppendFrameTag_02041c08(arg1, var10, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(arg1, var10);
     GetMessageWindow_020421a0();
     Struct_ov012_02189af4_3* var11 = arg0->inline_ov012_02189af4_2()->inline_ov012_02189af4();
     int var12 = var11->unknown_8_[3];
-    int var13 = var11->unknown_4_;
+    int var13 = var11->pageCount_4_;
     int var14;
     int var15;
     GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var11, &var14, &var15);
@@ -141,7 +141,7 @@ extern "C" ARM void func_ov012_02189af4(Struct_ov012_02189af4_4* arg0, char* arg
     for (int var17 = var14; var17 < var16; var17++)
     {
         if (var17 != var14)
-            AppendText_02042058(arg1, arg0->unknown_1378_);
+            AppendText_02042058(arg1, arg0->pNewline_1378_);
         AppendMenuEntry_02041b70(arg1, var17 & 0xf, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, (short)(var17 + 0x2846)));
         int var18 = var17 + (var15 + 1 - var14) / 2;
         if (var18 < 0xc0)

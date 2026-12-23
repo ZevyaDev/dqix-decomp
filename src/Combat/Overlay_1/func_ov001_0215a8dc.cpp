@@ -5,7 +5,7 @@
 #endif
 #include <globaldefs.h>
 
-struct Struct_ov001_021588bc { int unknown_0_; int unknown_4_; };
+struct Struct_ov001_021588bc { int pCommands_0_; int commandCount_4_; };
 #if defined(jpn)
 extern "C" int func_ov001_021588bc(struct Struct_ov001_021588bc* arg0, int arg1, int arg2);
 #else
