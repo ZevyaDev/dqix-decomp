@@ -48,7 +48,7 @@ struct Struct_0203c1c8 {
 #endif
 };
 extern Struct_0203bdf4* gSpriteTextManager_02105244;
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 extern "C" ARM int func_0203c284(const Struct_0203c1c8* arg0) {
     Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
