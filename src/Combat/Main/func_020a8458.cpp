@@ -10,7 +10,7 @@
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 struct Struct_020a8304_3 { unsigned char unknown_0_; unsigned char unknown_1_; char unknown_2_[0x2c - 2]; };
 struct Struct_020a8304 {
