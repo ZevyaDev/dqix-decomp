@@ -15,7 +15,7 @@
 
 extern "C" void MapVRAMBanksToMainBG(int v);
 extern "C" void MapVRAMBanksToSubBG(int v);
-extern "C" void func_ov020_0218c7bc(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG1Control_ov020_0218c7bc(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 extern "C" void func_ov020_0218cd64(int arg0, int arg1, int arg2, int arg3, int arg4);
 
 struct BGLayer_0204af38;
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov020_0218c98c(void* arg0) {
 
     ((SafeAllocator*)(var0 + REGION(0x400, 0x470)))->Reset();
     MapVRAMBanksToMainBG(8);
-    func_ov020_0218c7bc(0, 1, 1, 1, 0);
+    SetBG1Control_ov020_0218c7bc(0, 1, 1, 1, 0);
 
     ((BGLayer*)((struct BGLayer_02020cb8*)(var0 + REGION(0x42c, 0x49c))))->Reset();
     ((BGLayer*)((unsigned char*)(var0 + REGION(0x42c, 0x49c))))->ConfigureTextMode(0);

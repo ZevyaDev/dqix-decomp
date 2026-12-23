@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #pragma define_section initcode ".init" RX
 
-extern "C" void func_0203a878(void* arg0);
+extern "C" void ConstructBattleNumberPopups_0203a878(void* popups);
 class BattleNumberPopups_0203a54c;
 extern "C" void func_0203a8d4(BattleNumberPopups_0203a54c* arg0);
 
@@ -18,6 +18,6 @@ extern struct Struct_02104b60 data_02104b60;
 
 // USA: func_020e5c00
 extern "C" __declspec(initcode) ARM void __sinit_020e5c00(void) {
-    func_0203a878(&gBattleNumberPopups_02104b6c);
+    ConstructBattleNumberPopups_0203a878(&gBattleNumberPopups_02104b6c);
     __register_global_object((int)&gBattleNumberPopups_02104b6c, (int)func_0203a8d4, &data_02104b60);
 }

@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" int func_02039730(void* arg0, int arg1);
+extern "C" int GetPartyTrickSlot_02039730(void* arg0, int slotIndex);
 extern "C" void func_ov017_0219a544(unsigned char* arg0, char* arg1, int arg2, int arg3);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov017_0219a388(unsigned char* arg0) {
         var8->unknown_b1_ = var10;
         var8->unknown_b5_ = 1;
         __clear(var7, 0x80);
-        func_ov017_0219a544(arg0, var7, var10, (signed char)func_02039730(var1, var6.unknown_0_[var9]));
+        func_ov017_0219a544(arg0, var7, var10, (signed char)GetPartyTrickSlot_02039730(var1, var6.unknown_0_[var9]));
 #if defined(jpn)
         OpenTextWindow_0205d304(var8, var7, 0, 0, 0, 1, 0);
 #else

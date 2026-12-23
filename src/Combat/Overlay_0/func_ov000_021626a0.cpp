@@ -31,8 +31,8 @@ extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern "C" struct Struct_ov000_021626a0* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
-extern "C" void func_020d76b8(struct Struct_020d76b8* arg0, int arg1);
-extern "C" void func_020d76d8(unsigned char* arg0, int arg1);
+extern "C" void MarkCombatantVisible_020d76b8(struct Struct_020d76b8* combatantSlots, int combatantIndex);
+extern "C" void MarkCombatantHidden_020d76d8(unsigned char* combatantSlots, int combatantIndex);
 extern "C" int func_ov000_0215fc60(char* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
@@ -76,10 +76,10 @@ extern "C" ARM void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000
         }
         if (isShown) {
             object->obj3D_.MakeVisible();
-            func_020d76b8(combatantSlots, indices[i]);
+            MarkCombatantVisible_020d76b8(combatantSlots, indices[i]);
         } else {
             object->obj3D_.MakeHidden();
-            func_020d76d8((unsigned char*)combatantSlots, indices[i]);
+            MarkCombatantHidden_020d76d8((unsigned char*)combatantSlots, indices[i]);
         }
     }
     if (func_ov000_0215fc60(battle) == 0) {
@@ -92,7 +92,7 @@ extern "C" ARM void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000
         }
         if (IsPartyMemberInBattle_020a35e0(battleScene->unknown_2a0_, memberIndex)) {
             object->obj3D_.MakeHidden();
-            func_020d76d8((unsigned char*)combatantSlots, memberIndex);
+            MarkCombatantHidden_020d76d8((unsigned char*)combatantSlots, memberIndex);
         }
     }
 }

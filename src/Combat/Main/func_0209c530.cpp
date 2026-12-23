@@ -7,7 +7,7 @@ extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int 
 extern "C" int func_0209c0f4(int arg0, int arg1);
 extern "C" void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int musicIndex);
 extern "C" void RestoreSoundHeapState_0203aa80(void* manager, int heapState);
-extern "C" int func_0203ab6c(void*, void*);
+extern "C" int LoadSequenceDependencies_0203ab6c(void*, void*);
 extern "C" int func_0209c140();
 extern "C" void* func_020bc068(void* arg0, int arg1);
 extern "C" int func_0209c6bc(void* arg0);
@@ -45,7 +45,7 @@ extern "C" ARM void EndBattleMusic_0209c530(struct MusicManager_0209c530* manage
         if (manager->heapState_b4_ > 0) {
             RestoreSoundHeapState_0203aa80(manager, manager->heapState_b4_);
         }
-        func_0203ab6c(manager, (void*)manager->musicIndex_b8_);
+        LoadSequenceDependencies_0203ab6c(manager, (void*)manager->musicIndex_b8_);
         if (func_0209c140() != 0) {
             StopMusic_0209c678((struct MusicManager_02109bf4_4*)manager, 0);
         } else {

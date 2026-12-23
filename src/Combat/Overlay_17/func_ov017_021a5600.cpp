@@ -47,7 +47,7 @@ extern "C" void func_ov002_0215505c(char*);
 extern "C" void AllocateFieldMenuBuffers_ov002_02154d40(char*, SafeAllocator*);
 extern "C" int func_ov002_02155960(char*, int);
 extern "C" void DestroyFieldMenu_ov002_021556fc(char*);
-extern "C" void func_ov017_021a55b0(Struct_ov017_021a5600_2*);
+extern "C" void FreeFieldMenuTaskMemory_ov017_021a55b0(Struct_ov017_021a5600_2*);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov017_021a5600(Struct_ov017_021a5600_2* arg0) {
         unsigned int var11 = *reinterpret_cast<unsigned int*>(gFieldMenu_ov017_021d83ac + Enum_ov017_021a5600_76);
         REG_DISPCNT = (var11 << 8) | (REG_DISPCNT & ~0x1f00);
         gFieldMenu_ov017_021d83ac = 0;
-        func_ov017_021a55b0(arg0);
+        FreeFieldMenuTaskMemory_ov017_021a55b0(arg0);
         int var12 = 1;
         Queue_02038598_5* var13 = (Queue_02038598_5*)var1->unknown_ptr_array_36fc[0];
         if (var13 && (IsTypeInQueue_02046b60(var13, 2) || IsTypeInQueue_02046b60(var13, 47))) var12 = 0;

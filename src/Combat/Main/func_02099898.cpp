@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_02099898
-extern "C" ARM void func_02099898(unsigned int* arg0) {
-    arg0[0] = 0;
-    arg0[1] = 0;
-    arg0[2] = 0;
+// USA: ClearMapList_02099898
+extern "C" ARM void ClearMapList_02099898(unsigned int* mapList) {
+    mapList[0] = 0;
+    mapList[1] = 0;
+    mapList[2] = 0;
 }

@@ -11,7 +11,7 @@
 extern "C" void WriteBrightnessRegister_020c39a0(short* reg, int brightness);
 
 extern "C" void MapVRAMBanksToMainBG(int);
-extern "C" void func_ov020_0218c7bc(int, int, int, int, int);
+extern "C" void SetBG1Control_ov020_0218c7bc(int, int, int, int, int);
 struct BGLayer_02020cb8;
 struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov020_0218d32c(struct Struct_ov020_0218d32c_2* arg0, in
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
     MapVRAMBanksToMainBG(8);
-    func_ov020_0218c7bc(0, 1, 1, 1, 0);
+    SetBG1Control_ov020_0218c7bc(0, 1, 1, 1, 0);
 
     ((BGLayer*)((BGLayer_02020cb8*)(var0 + Enum_ov020_0218d32c_156 + 0x400)))->Reset();
     ((BGLayer*)((unsigned char*)(var0 + Enum_ov020_0218d32c_156 + 0x400)))->ConfigureTextMode(0);

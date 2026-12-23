@@ -5,10 +5,10 @@ extern "C" void InitCamera_0202df68(void* camera);
 extern "C" void InitKeyControlledCamera_020a2cf0(struct Struct_0204a120_2* camera);
 extern "C" void InitFollowCamera_020a2010(void* storage);
 
-// USA: func_ov004_021633e4
-extern "C" ARM void* func_ov004_021633e4(void* arg0) {
-	InitCamera_0202df68(arg0);
-	InitKeyControlledCamera_020a2cf0((struct Struct_0204a120_2*)arg0);
-	InitFollowCamera_020a2010(arg0);
-	return arg0;
+// USA: ConstructFollowCamera_ov004_021633e4
+extern "C" ARM void* ConstructFollowCamera_ov004_021633e4(void* camera) {
+	InitCamera_0202df68(camera);
+	InitKeyControlledCamera_020a2cf0((struct Struct_0204a120_2*)camera);
+	InitFollowCamera_020a2010(camera);
+	return camera;
 }

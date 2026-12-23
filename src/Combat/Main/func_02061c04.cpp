@@ -209,7 +209,7 @@ extern "C" void GetCurrentDate_020cf0fc(int date);
 extern "C" int GetAlchemyRecipeStates_020ac2d4(int arg0, void *recipeIds, void *states, int count);
 extern "C" void SetAlchemyRecipeStates_020ac104(void *scratchBuffer, void *states, int count);
 extern "C" void * ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
-extern "C" void * func_ov017_021beba4(char*);
+extern "C" void * ResetGrottoPopupTask_ov017_021beba4(char*);
 struct Zone3D_02019508_3;
 extern "C" void * FindBMDJEntry_02019508(Zone3D_02019508_3*, int, int);
 extern "C" void func_0206ea8c(void *arg0, unsigned char arg1, short arg2, int arg3);
@@ -1325,7 +1325,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var192 = GetGameResources();
         void *var193 = *(void **)((char *)var192 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var194 = *(void **)((char *)var192 + 0x3000 + REGION_VALUE(0x94c, 0xb6c));
-        func_ov017_021beba4((char*)var194);
+        ResetGrottoPopupTask_ov017_021beba4((char*)var194);
         AppendToQueue_020469b4((Queue_0201bdac_2 *)var193, (QueueNode_0201bdac *)var194);
         return 1;
     }

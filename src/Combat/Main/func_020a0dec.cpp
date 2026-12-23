@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
 struct Struct_0202ef14_2 {
-    int unknown_0_;
+    int motionType_0_;
 };
 
 typedef void (Struct_0202ef14_2::*Type_0202ef14)();
 
 struct Struct_020e8f08 {
-    Type_0202ef14 unknown_0_[3];
+    Type_0202ef14 updateMethods_0_[3];
 };
 
 extern const Struct_020e8f08 data_020e8f08;
 
-// USA: func_020a0dec
-extern "C" ARM void func_020a0dec(Struct_0202ef14_2* arg0) {
-    Struct_020e8f08 var0 = data_020e8f08;
-    (arg0->*var0.unknown_0_[arg0->unknown_0_])();
+// USA: UpdateCameraMotion_020a0dec
+extern "C" ARM void UpdateCameraMotion_020a0dec(Struct_0202ef14_2* motion) {
+    Struct_020e8f08 methodTable = data_020e8f08;
+    (motion->*methodTable.updateMethods_0_[motion->motionType_0_])();
 }

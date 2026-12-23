@@ -13,7 +13,7 @@
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetFollowLineIndex_02039874(void* object);
-extern "C" int func_02053604(signed char* arg0);
+extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 
 extern "C" void StopGesture_020531f0(void* gameObject);
 struct ObjectArchiveLoadInfo;
@@ -141,7 +141,7 @@ extern "C" ARM void func_02053634(void* arg0) {
 
             struct Struct_020e7c94* var15 = data_020e7c94;
             for (; var15->unknown_0_ > 0; var15++) {
-                if (var15->unknown_0_ != func_02053604((signed char*)var0)) continue;
+                if (var15->unknown_0_ != GetCurrentGestureId_02053604((signed char*)var0)) continue;
                 void* var16 = 0;
                 if (var15->unknown_2_ == 0x4e) {
                     var16 = var0 + OBJECT_OFFSET(0x198);
@@ -209,7 +209,7 @@ extern "C" ARM void func_02053634(void* arg0) {
                 int var25 = 0;
                 if (var0[OBJECT_OFFSET(0x17c)] > 1) {
                     var25 = 1;
-                    if (func_02053604((signed char*)var0) == 0x19) {
+                    if (GetCurrentGestureId_02053604((signed char*)var0) == 0x19) {
                         StopSoundEffect_0205eabc((void*)&gSoundEffectManager_02108760, var0 + OBJECT_OFFSET(0x198), 0);
                     }
                 }
@@ -271,7 +271,7 @@ extern "C" ARM void func_02053634(void* arg0) {
             if (((Object3D*)var0)->HasAnimationStopped() == 0) {
                 return;
             }
-            if (func_02053604((signed char*)var0) == 0x19) {
+            if (GetCurrentGestureId_02053604((signed char*)var0) == 0x19) {
                 StopSoundEffect_0205eabc((void*)&gSoundEffectManager_02108760, var0 + OBJECT_OFFSET(0x198), 0);
             }
             var0[OBJECT_OFFSET(0x17d)] = var0[OBJECT_OFFSET(0x17d)] + 1;

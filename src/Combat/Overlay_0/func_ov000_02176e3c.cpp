@@ -15,14 +15,14 @@ struct Struct_ov000_02176e3c {
 };
 
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
-extern "C" void func_ov000_02177330(void*);
-extern "C" void func_ov000_02177558(void*);
+extern "C" void RefreshBattlePartyCommandMenuText_ov000_02177330(void*);
+extern "C" void RefreshBattleMiscMenuText_ov000_02177558(void*);
 extern "C" void func_ov000_02177798(void*);
-extern "C" void func_ov000_02177a7c(void*);
+extern "C" void RefreshBattleTacticsMenuText_ov000_02177a7c(void*);
 extern "C" void func_ov000_02177cb8(void*);
 extern "C" void func_ov000_02177f28(void*);
 extern "C" void func_ov000_0217819c(void*);
-extern "C" void func_ov000_021785fc(void*);
+extern "C" void RefreshBattleLineUpMenuText_ov000_021785fc(void*);
 extern "C" int func_ov000_0217542c(void*);
 extern "C" void func_ov000_02176498(void* arg0, int arg1);
 extern "C" void func_ov000_021788d8(void*, int, int);
@@ -54,16 +54,16 @@ extern "C" ARM void func_ov000_02176e3c(Struct_ov000_02176e3c* arg0, int arg1, i
     }
     switch (arg2) {
     case 1:
-        func_ov000_02177330(arg0);
+        RefreshBattlePartyCommandMenuText_ov000_02177330(arg0);
         break;
     case 2:
-        func_ov000_02177558(arg0);
+        RefreshBattleMiscMenuText_ov000_02177558(arg0);
         break;
     case 3:
         func_ov000_02177798(arg0);
         break;
     case 4:
-        func_ov000_02177a7c(arg0);
+        RefreshBattleTacticsMenuText_ov000_02177a7c(arg0);
         break;
     case 5:
         func_ov000_02177cb8(arg0);
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov000_02176e3c(Struct_ov000_02176e3c* arg0, int arg1, i
         func_ov000_0217819c(arg0);
         break;
     case 8:
-        func_ov000_021785fc(arg0);
+        RefreshBattleLineUpMenuText_ov000_021785fc(arg0);
         break;
     case 13:
         if (arg1 != 0) {

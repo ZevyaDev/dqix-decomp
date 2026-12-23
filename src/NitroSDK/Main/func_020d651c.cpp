@@ -49,7 +49,7 @@ struct WirelessRecordShare_020d5d34
 };
 
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned long size);
-extern "C" unsigned short func_020d46cc();
+extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 
 // USA: func_020d651c
 extern "C" ARM void func_020d651c(void* arg0)
@@ -71,7 +71,7 @@ extern "C" ARM void func_020d651c(void* arg0)
             var5 = (Struct_020d5d34_2*)var0->pPacket_c_;
             var2 = var0->packetSize_10_;
             var3 = var5->consoleMask_0_;
-            var4 = func_020d46cc();
+            var4 = GetLocalConsoleIndex_020d46cc();
             if (var2 != var1->packetSize_814_)
             {
                 if (var2 > sizeof(Struct_020d5d34_2))

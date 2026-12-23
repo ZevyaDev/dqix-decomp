@@ -19,7 +19,7 @@ extern "C" void func_ov023_021ddae4(void* arg0);
 extern "C" void func_ov023_021dc520(void* arg0);
 extern "C" void func_ov023_021dd404(void* arg0);
 extern "C" int GetResources_0200fb8c(int* gameState);
-extern "C" int func_ov023_021ddbb8(void* arg0, int arg1, int arg2);
+extern "C" int SetItemInfoPanelBrightness_ov023_021ddbb8(void* panel, int brightness, int duration);
 
 // USA: func_ov023_021dd974
 extern "C" ARM void func_ov023_021dd974(void* arg0) {
@@ -40,6 +40,6 @@ extern "C" ARM void func_ov023_021dd974(void* arg0) {
 
     if (!(var0->unknown_774_ & 0x20)) return;
 
-    func_ov023_021ddbb8(arg0, 0, 8);
+    SetItemInfoPanelBrightness_ov023_021ddbb8(arg0, 0, 8);
     var0->unknown_774_ &= ~0x20;
 }

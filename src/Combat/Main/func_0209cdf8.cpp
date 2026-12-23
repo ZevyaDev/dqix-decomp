@@ -1,5 +1,5 @@
 #include <globaldefs.h>
 
-// USA: func_0209cdf8
-extern "C" ARM void func_0209cdf8(void*) {
+// USA: ConstructMusicManager_0209cdf8
+extern "C" ARM void ConstructMusicManager_0209cdf8(void*) {
 }

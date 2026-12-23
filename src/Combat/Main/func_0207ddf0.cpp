@@ -13,11 +13,11 @@ struct Struct_0207d798 {
 };
 extern "C" void ResetBattleJoinRecord_0207d7c0(struct Struct_0207d798* record);
 
-// USA: func_0207ddf0
-extern "C" ARM struct Struct_0207d798* func_0207ddf0(struct Struct_0207d798* arg0) {
-    ResetBattleJoinRecord_0207d7c0(&arg0[0]);
-    ResetBattleJoinRecord_0207d7c0(&arg0[1]);
-    ResetBattleJoinRecord_0207d7c0(&arg0[2]);
-    ResetBattleJoinRecord_0207d7c0(&arg0[3]);
-    return arg0;
+// USA: ConstructBattleJoinTable_0207ddf0
+extern "C" ARM struct Struct_0207d798* ConstructBattleJoinTable_0207ddf0(struct Struct_0207d798* battleJoinTable) {
+    ResetBattleJoinRecord_0207d7c0(&battleJoinTable[0]);
+    ResetBattleJoinRecord_0207d7c0(&battleJoinTable[1]);
+    ResetBattleJoinRecord_0207d7c0(&battleJoinTable[2]);
+    ResetBattleJoinRecord_0207d7c0(&battleJoinTable[3]);
+    return battleJoinTable;
 }

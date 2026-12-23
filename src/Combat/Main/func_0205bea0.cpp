@@ -3,13 +3,13 @@
 
 extern "C" int MoveMenuCursorToTouchedEntry_0205bd78(void* cursor, int x, int y);
 
-// USA: func_0205bea0
-extern "C" ARM int func_0205bea0(void* arg0) {
+// USA: MoveMenuCursorToTouchPoint_0205bea0
+extern "C" ARM int MoveMenuCursorToTouchPoint_0205bea0(void* cursor) {
     if (g_touchInput.pressed_ != 0) {
-        int var0;
-        int var1;
-        g_touchInput.GetTouchPoint(&var0, &var1);
-        return (MoveMenuCursorToTouchedEntry_0205bd78(arg0, var0, var1) >= 0) ? 1 : 0;
+        int x;
+        int y;
+        g_touchInput.GetTouchPoint(&x, &y);
+        return (MoveMenuCursorToTouchedEntry_0205bd78(cursor, x, y) >= 0) ? 1 : 0;
     }
     return 0;
 }

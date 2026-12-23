@@ -2,15 +2,15 @@
 
 struct Struct_0203cdd8 {
     char unknown_0_[0x64];
-    int unknown_64_;
+    int targetAngle_64_;
 };
 
-// USA: func_0203cdd8
-extern "C" ARM void func_0203cdd8(struct Struct_0203cdd8* arg0, int arg1) {
-    int var0 = arg1 & ~0xff;
-    arg0->unknown_64_ = arg1;
-    if ((unsigned int)(arg1 & 0xff) >= (unsigned int)-128) {
-        var0 += 0x100;
+// USA: SetSpriteFacing_0203cdd8
+extern "C" ARM void SetSpriteFacing_0203cdd8(struct Struct_0203cdd8* sprite, int angle) {
+    int truncatedAngle = angle & ~0xff;
+    sprite->targetAngle_64_ = angle;
+    if ((unsigned int)(angle & 0xff) >= (unsigned int)-128) {
+        truncatedAngle += 0x100;
     }
-    arg0->unknown_64_ = var0;
+    sprite->targetAngle_64_ = truncatedAngle;
 }

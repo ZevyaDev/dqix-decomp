@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov000_02177330(void* arg0);
-extern "C" int func_ov000_02177558(void* arg0);
+extern "C" int RefreshBattlePartyCommandMenuText_ov000_02177330(void* battleUI);
+extern "C" int RefreshBattleMiscMenuText_ov000_02177558(void* battleUI);
 extern "C" int func_ov000_02177798(void* arg0);
-extern "C" int func_ov000_02177a7c(void* arg0);
+extern "C" int RefreshBattleTacticsMenuText_ov000_02177a7c(void* battleUI);
 extern "C" int func_ov000_02177cb8(void* arg0);
 extern "C" int func_ov000_02177f28(void* arg0);
 extern "C" int func_ov000_0217819c(void* arg0);
-extern "C" int func_ov000_021785fc(void* arg0);
+extern "C" int RefreshBattleLineUpMenuText_ov000_021785fc(void* battleUI);
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" void func_ov000_02176498(void* arg0, int arg1);
 extern "C" void func_ov000_021788d8(void* arg0, int arg1, int arg2);
@@ -26,16 +26,16 @@ extern "C" ARM void func_ov000_02177038(void* arg0, int arg1, int arg2, int arg3
     }
     switch (arg2) {
     case 1:
-        func_ov000_02177330(arg0);
+        RefreshBattlePartyCommandMenuText_ov000_02177330(arg0);
         break;
     case 2:
-        func_ov000_02177558(arg0);
+        RefreshBattleMiscMenuText_ov000_02177558(arg0);
         break;
     case 3:
         func_ov000_02177798(arg0);
         break;
     case 4:
-        func_ov000_02177a7c(arg0);
+        RefreshBattleTacticsMenuText_ov000_02177a7c(arg0);
         break;
     case 5:
         func_ov000_02177cb8(arg0);
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov000_02177038(void* arg0, int arg1, int arg2, int arg3
         func_ov000_0217819c(arg0);
         break;
     case 8:
-        func_ov000_021785fc(arg0);
+        RefreshBattleLineUpMenuText_ov000_021785fc(arg0);
         break;
     case 13:
         if (arg1 != 0) {

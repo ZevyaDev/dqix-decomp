@@ -7,7 +7,7 @@ enum { Enum_ov017_02192400_17500 = 0x445c };
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_ov017_021923e0(void* arg0, unsigned int arg1);
+extern "C" void SetGameObjectPolygonID_ov017_021923e0(void* gameObject, unsigned int polygonID);
 
 struct Struct_ov017_021d619e {
     short objectIndices_0_[8];
@@ -54,7 +54,7 @@ extern "C" ARM void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* g
     for (i = 0; partObjectIndices.objectIndices_0_[i] > -1; i++) {
         GameObject* part = gameState->GetGameObjectByIndex(partObjectIndices.objectIndices_0_[i]);
         if (part && polygonIDs.polygonIDs_0_[i] >= 0) {
-            func_ov017_021923e0(part, polygonIDs.polygonIDs_0_[i]);
+            SetGameObjectPolygonID_ov017_021923e0(part, polygonIDs.polygonIDs_0_[i]);
         }
     }
 }

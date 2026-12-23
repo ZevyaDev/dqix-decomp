@@ -42,7 +42,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
-extern "C" void func_ov017_021be0a0(unsigned char*);
+extern "C" void ResetGrottoDiscoveryTask_ov017_021be0a0(unsigned char*);
 
 // USA: func_ov017_02198aa0
 extern "C" ARM void func_ov017_02198aa0(GameResources* arg0) {
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov017_02198aa0(GameResources* arg0) {
     } else {
         Queue_0201bdac_2* var23 = (Queue_0201bdac_2*)arg0->unknown_ptr_array_36fc[0];
         unsigned char* var24 = (unsigned char*)var3->unknown_ptr_array_3afc[26];
-        func_ov017_021be0a0(var24);
+        ResetGrottoDiscoveryTask_ov017_021be0a0(var24);
         AppendToQueue_020469b4(var23, (QueueNode_0201bdac*)var24);
     }
 }

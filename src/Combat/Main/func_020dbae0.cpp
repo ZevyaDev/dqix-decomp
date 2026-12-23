@@ -14,7 +14,7 @@ extern "C" void HideLoadingIndicator_020db894(void* indicator);
 extern "C" int GetLoadingIndicatorScreen_020db9a8(Struct_020db264* indicator);
 extern "C" void ShowLoadingIndicator_020db3f4(Struct_020db3f4* indicator);
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
-extern "C" void func_020db844(Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetLoadingIndicatorBrightness_020db844(Struct_020db3f4_3* indicator, int isSubScreen, int brightness, int duration);
 extern "C" void SetLoadingIndicatorRequest_020db264(void* indicator, int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 extern "C" void DrawLoadingIndicator_020db5ec(Struct_020db5ec_2* indicator);
@@ -50,7 +50,7 @@ extern "C" ARM void UpdateLoadingIndicator_020dbae0(void* indicator) {
     } else {
         if (isSubScreen != *(unsigned char*)(indicatorBytes + 0x3c)) {
             SaveAndDisableVCounterInterrupt_020d8654();
-            func_020db844((Struct_020db3f4_3*)indicator, *(unsigned char*)(indicatorBytes + 0x3c), *(short*)(indicatorBytes + 0x66), 0);
+            SetLoadingIndicatorBrightness_020db844((Struct_020db3f4_3*)indicator, *(unsigned char*)(indicatorBytes + 0x3c), *(short*)(indicatorBytes + 0x66), 0);
             short brightness = *(short*)(indicatorBytes + 0x6a);
             unsigned char isShown = *(unsigned char*)(indicatorBytes + 0x50);
             unsigned char isFadeWaitSkipped = *(unsigned char*)(indicatorBytes + 0x52);

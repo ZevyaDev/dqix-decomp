@@ -8,7 +8,7 @@
 #define data_ov000_021830d8 data_ov000_02184184
 #endif
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
-extern "C" void func_ov000_02167b54(int* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3fixComponents_ov000_02167b54(int* vector, int x, int y, int z);
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
 extern "C" void SetCombatantCellPosition_02049bd4(unsigned char* combatant, int* cellPosition);
@@ -41,14 +41,14 @@ extern "C" ARM void func_ov000_02167fb0(struct Struct_ov000_02167fb0* arg0, Game
     int var5 = (arg1->obj3D_.unknown_4_ >= 0 && arg1->obj3D_.unknown_4_ <= 3) ? 1 : 0;
     if (var5) {
         var4 = data_ov000_02183198;
-        func_ov000_02167b54(var3, 0, 0x3244, 0);
+        SetVector3fixComponents_ov000_02167b54(var3, 0, 0x3244, 0);
     } else {
         int var6 = (arg1->obj3D_.unknown_4_ >= 0xc0 && arg1->obj3D_.unknown_4_ <= 0xc7) ? 1 : 0;
         if (!var6) {
             return;
         }
         var4 = data_ov000_021831d8;
-        func_ov000_02167b54(var3, 0, 0, 0);
+        SetVector3fixComponents_ov000_02167b54(var3, 0, 0, 0);
     }
     for (int var7 = 0; var7 < 0x10; var7++) {
         int var8 = var4[var7];

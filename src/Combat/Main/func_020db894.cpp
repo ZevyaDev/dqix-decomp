@@ -10,7 +10,7 @@ struct Struct_020db894;
 extern "C" void SaveScreenLayers_020db964(Struct_020db894* indicator);
 
 struct Struct_020db3f4_3;
-extern "C" void func_020db844(Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetLoadingIndicatorBrightness_020db844(Struct_020db3f4_3* indicator, int isSubScreen, int brightness, int duration);
 
 extern "C" void ClearScreenOAM_020db304(int indicator, int isSubScreen);
 
@@ -54,7 +54,7 @@ extern "C" ARM void HideLoadingIndicator_020db894(Struct_020db894_2* indicator) 
     SaveAndDisableVCounterInterrupt_020d8654();
     SaveScreenLayers_020db964((Struct_020db894*)indicator);
     if (indicator->isScreenBlanked_53_) {
-        func_020db844((Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, indicator->brightness_6a_, 0);
+        SetLoadingIndicatorBrightness_020db844((Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, indicator->brightness_6a_, 0);
         gLoadToObjStandardPaletteProcs_020f28dc[6](indicator->savedMainScreenLayers_5c_);
         gLoadToObjStandardPaletteProcs_020f28dc[7](indicator->savedSubScreenLayers_60_);
     } else if (!indicator->isOBJLayerAlreadyShown_64_) {

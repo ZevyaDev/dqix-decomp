@@ -15,14 +15,14 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_ov000_02177ac8(void* arg0, void* arg1);
 
 struct TextWindowManager_0205d5d0;
-// USA: func_ov000_02177a7c
-extern "C" ARM int func_ov000_02177a7c(void* arg0) {
-	void* var0 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
-	memset(var0, 0, REGION_OFFSET_1);
-	func_ov000_02177ac8(arg0, var0);
+// USA: RefreshBattleTacticsMenuText_ov000_02177a7c
+extern "C" ARM int RefreshBattleTacticsMenuText_ov000_02177a7c(void* battleUI) {
+	void* text = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
+	memset(text, 0, REGION_OFFSET_1);
+	func_ov000_02177ac8(battleUI, text);
 #if defined(jpn)
-	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 4, (int)var0, 1);
+	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 4, (int)text, 1);
 #else
-	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 4, (int)var0, 1, 0);
+	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 4, (int)text, 1, 0);
 #endif
 }

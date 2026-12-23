@@ -16,7 +16,7 @@ struct EventSyncEntry_020e3814 {
 struct LocalWireless_0202b2f0;
 
 extern "C" struct EventSyncEntry_020e385c* FindEventSyncEntry_020e385c(struct EventSyncEntry_020e385c* entry, int type, int eventId);
-extern "C" struct EventSyncEntry_020e3814* func_020e38a0(struct EventSyncEntry_020e3814* arg0);
+extern "C" struct EventSyncEntry_020e3814* FindFreeEventSyncEntry_020e38a0(struct EventSyncEntry_020e3814* entry);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
 extern "C" void func_ov017_021cebcc(int, int, int);
@@ -25,7 +25,7 @@ extern "C" void func_ov017_021cebcc(int, int, int);
 extern "C" ARM void AddEventSyncEntry_020e392c(struct EventSyncEntry_020e385c* entry, int type, int eventId) {
     if (IsLocalWirelessGuest_0202c540((struct LocalWireless_0202b2f0*)func_0202ae18())) return;
     if (FindEventSyncEntry_020e385c(entry, type, eventId) != NULL) return;
-    struct EventSyncEntry_020e3814* freeEntry = func_020e38a0((struct EventSyncEntry_020e3814*)entry);
+    struct EventSyncEntry_020e3814* freeEntry = FindFreeEventSyncEntry_020e38a0((struct EventSyncEntry_020e3814*)entry);
     if (freeEntry == NULL) return;
     GameState::GetInstance();
     freeEntry->type_4_ = type & 0xff;

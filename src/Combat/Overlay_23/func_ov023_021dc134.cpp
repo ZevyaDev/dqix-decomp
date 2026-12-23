@@ -9,7 +9,7 @@ extern "C" void* func_020df828(void* arg0);
 extern "C" void func_ov023_021e20c0(void* arg0);
 struct Sprite_02043368_2;
 extern "C" void func_ov023_021db0d4(void* arg0, int arg1);
-extern "C" void func_ov023_021dce88(void* arg0);
+extern "C" void ClearItemInfoPanelTexts_ov023_021dce88(void* panel);
 
 struct Struct_ov023_021ff9e0_3 {
 #if defined(jpn)
@@ -119,7 +119,7 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     *(unsigned char*)(panelBytes + Enum_ov023_021dc134_1918) = 1;
     *(int*)(panelBytes + Enum_ov023_021dc134_1920) = -1;
 
-    func_ov023_021dce88(panelBytes);
+    ClearItemInfoPanelTexts_ov023_021dce88(panelBytes);
 
     *(int*)(panelBytes + Enum_ov023_021dc134_1888) = 0;
     *(int*)(panelBytes + Enum_ov023_021dc134_1892) = 0;

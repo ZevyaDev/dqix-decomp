@@ -83,7 +83,7 @@ extern "C" void SetMessageWindowRect_02042b98(Struct_ov017_021bec00_5*, int, int
 #else
 extern "C" void SetMessageWindowRect_02042b98(Struct_ov017_021bec00_5*, int, int, int, int);
 #endif
-extern "C" void func_ov017_021bef84(Struct_ov017_021bec00_2*);
+extern "C" void FreeGrottoPopupTaskMemory_ov017_021bef84(Struct_ov017_021bec00_2*);
 extern "C" Struct_ov017_021bec00_5* GetMessageWindow_020421a0();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov017_021bec00(Struct_ov017_021bec00_2* arg0) {
                 ResetZoneLoadTask_ov017_0219e310(var12, 0);
                 AppendToQueue_020469b4(var11, (QueueNode_0201bdac*)var12);
                 var4->unknown_260_[2] = 0;
-                func_ov017_021bef84(arg0);
+                FreeGrottoPopupTaskMemory_ov017_021bef84(arg0);
                 arg0->unknown_1_ = 1;
             } else {
 #if defined(jpn)
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov017_021bec00(Struct_ov017_021bec00_2* arg0) {
         FontLoader_0208cb08* var16 = GetFontLoader_02094a00();
         ClearLoadedFontSet_02094b38(var16, 0x1f9);
         CancelFontLoad_02094ab0(var16);
-        func_ov017_021bef84(arg0);
+        FreeGrottoPopupTaskMemory_ov017_021bef84(arg0);
         arg0->unknown_1_ = 1;
     }
 }

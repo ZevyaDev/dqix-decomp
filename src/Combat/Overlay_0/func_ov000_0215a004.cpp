@@ -19,7 +19,7 @@ extern "C" void func_ov000_02155184(void* arg0, int arg1, int arg2);
 extern "C" void func_02088e80(Struct_02088e80*, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void GetBattleRecords_020ac4c0(void*);
-extern "C" void func_020a0608(Struct_020a0608*, unsigned int);
+extern "C" void AddProtagonistDefeatCount_020a0608(Struct_020a0608*, unsigned int);
 extern "C" void func_020a0294(Struct_020a0294*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 
@@ -42,7 +42,7 @@ extern "C" ARM short ApplyDamage_ov000_0215a004(void* battle, void* attackerInde
         if (targetIndex == GetProtagonistObjectIndex_020100a8(GameState::GetInstance())) {
             struct Struct_ov000_0215a004 records;
             GetBattleRecords_020ac4c0(&records);
-            func_020a0608((Struct_020a0608*)&records, 1);
+            AddProtagonistDefeatCount_020a0608((Struct_020a0608*)&records, 1);
             func_020a0294((Struct_020a0294*)&records.unknown_68_, 1);
             SetBattleRecords_020ac494(&records);
         }

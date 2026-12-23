@@ -11,7 +11,7 @@
 extern "C" unsigned char* GetNoticeQueue_020936f8(void);
 extern "C" void func_ov003_021612c0(void* arg0);
 extern "C" int func_ov003_02161344(void* arg0);
-extern "C" int func_ov003_02160b84(void* arg0);
+extern "C" int CountCharactersOutsideParty_ov003_02160b84(void* arg0);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 struct Vector3i;
 extern "C" void GetCameraOrbit_0202e7d4(unsigned char* camera, int* yaw, int* height, int* distance);
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov003_0216552c(Struct_ov003_0216552c_2* arg0) {
             if (var3 != 1) {
                 return;
             }
-            if (func_ov003_02160b84(arg0) != 0) {
+            if (CountCharactersOutsideParty_ov003_02160b84(arg0) != 0) {
                 arg0->unknown_488_ = 0x1a;
                 arg0->unknown_474_ = arg0->unknown_48a_ = 0xa9;
                 var1->unknown_36_ = arg0->unknown_48a_;

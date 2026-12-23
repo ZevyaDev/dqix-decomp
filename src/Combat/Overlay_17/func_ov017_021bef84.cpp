@@ -13,16 +13,16 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021bef84 {
     char unknown_0_[0x44];
-    SafeAllocator unknown_44_;
+    SafeAllocator allocator_44_;
 };
 
-// USA: func_ov017_021bef84
-extern "C" ARM void func_ov017_021bef84(struct Struct_ov017_021bef84* arg0) {
-    int var0 = (int)GetGameResources();
-    void* var1 = arg0->unknown_44_.GetSignedAllocator();
-    if (var1 != NULL) {
-        arg0->unknown_44_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var1);
+// USA: FreeGrottoPopupTaskMemory_ov017_021bef84
+extern "C" ARM void FreeGrottoPopupTaskMemory_ov017_021bef84(struct Struct_ov017_021bef84* task) {
+    int gameResources = (int)GetGameResources();
+    void* block = task->allocator_44_.GetSignedAllocator();
+    if (block != NULL) {
+        task->allocator_44_.Destroy();
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
     }
-    ClearFlags04((GameResources*)var0, 0xc0);
+    ClearFlags04((GameResources*)gameResources, 0xc0);
 }

@@ -59,7 +59,7 @@ extern "C" ARM void SaveNPCStates_0203e0a0(void *manager, unsigned short zoneId)
             short angle = 0;
             if (((unsigned char*)npc->pSprite_14_) != NULL) {
                 position = *(Vector3i *) (((unsigned char*)npc->pSprite_14_) + 4);
-                angle    = (short) func_0203cdd0(((Struct_0203cdd0*)npc->pSprite_14_));
+                angle    = (short) GetSpriteFacing_0203cdd0(((Struct_0203cdd0*)npc->pSprite_14_));
             } else if (((unsigned char*)npc->pModelObject_18_) != NULL) {
                 position = *(Vector3i *) (((unsigned char*)npc->pModelObject_18_) + 0x44);
                 angle    = (short) *(int *) (((unsigned char*)npc->pModelObject_18_) + 0x54);

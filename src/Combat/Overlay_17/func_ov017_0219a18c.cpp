@@ -8,7 +8,7 @@
 extern "C" void func_020534ac(char* arg0);
 extern "C" int func_02039750(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" int func_02053604(signed char* arg0);
+extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 
 struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int unknown_14_; unsigned char unknown_18_[0x20 - 0x18]; };
 extern "C" void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2);
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_0219a18c(unsigned char* arg0) {
     int var5 = 0;
     int var6;
     int var7 = func_02039750(var3);
-    int var8 = func_02053604((signed char*)var4);
+    int var8 = GetCurrentGestureId_02053604((signed char*)var4);
     switch (var7) {
     case -1:
         break;

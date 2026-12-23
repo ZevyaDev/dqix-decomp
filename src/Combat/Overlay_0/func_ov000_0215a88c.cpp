@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov000_0215e9b8(void* arg0);
+extern "C" void* GetNextActionResultMessage_ov000_0215e9b8(void* battle);
 
 struct Struct_ov000_0215a88c_3;
 struct Struct_ov000_0215a88c;
@@ -10,7 +10,7 @@ struct ActionResultMessage_ov000_0215a88c_2 { short messageId_0_; int pNext_4_; 
 
 // USA: AddActionResultMessage_ov000_0215a88c
 extern "C" ARM void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId) {
-    void* node = func_ov000_0215e9b8(battle);
+    void* node = GetNextActionResultMessage_ov000_0215e9b8(battle);
     struct ActionResultMessage_ov000_0215a88c_2* message = (struct ActionResultMessage_ov000_0215a88c_2*)node;
     if (message == 0) {
         return;

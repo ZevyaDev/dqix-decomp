@@ -23,7 +23,7 @@ void DMAMemsetSynchronous(int, unsigned int, unsigned int, unsigned int);
 void CleanCacheRange(const void* addr, unsigned int size);
 
 struct Struct_020db3f4_3;
-extern "C" void func_020db844(struct Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetLoadingIndicatorBrightness_020db844(struct Struct_020db3f4_3* indicator, int isSubScreen, int brightness, int duration);
 
 typedef void (*Type_01ff8b48_8)(int, int, int);
 extern Type_01ff8b48_8 gLoadToOAMProcs_020f2904[];
@@ -59,6 +59,6 @@ extern "C" ARM void DrawLoadingIndicator_020db5ec(struct Struct_020db5ec_2* indi
     gLoadToOAMProcs_020f2904[indicator->isSubScreen_3c_](oamBuffer, 0, 0xe0);
     CleanCacheRange((const void*)oamBuffer, 0xe0);
     DMAMemsetSynchronous(3, oamBuffer + 0x20, 0xc0, 0x60);
-    func_020db844((struct Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, 0, 0);
+    SetLoadingIndicatorBrightness_020db844((struct Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, 0, 0);
     gSetScreenLayersProcs_020f28f4[indicator->isSubScreen_3c_](indicator->displayScreenLayers_58_);
 }

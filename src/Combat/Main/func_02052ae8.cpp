@@ -9,7 +9,7 @@
 #endif
 
 int fix32abs(int x);
-extern "C" void func_0205416c(void* arg0);
+extern "C" void UpdateNoTextureTimer_0205416c(void* partyMember);
 
 extern "C" {
     void _ZN8Object3D14AdvanceEffectsEv(void* arg0);
@@ -69,5 +69,5 @@ extern "C" ARM void func_02052ae8(struct Struct_02037d88_11* arg0) {
         }
     }
 
-    func_0205416c(arg0);
+    UpdateNoTextureTimer_0205416c(arg0);
 }

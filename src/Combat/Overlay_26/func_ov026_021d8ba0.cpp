@@ -158,7 +158,7 @@ extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" void SetCombatantCellPosition_02049bd4(unsigned char*, int*);
 extern "C" void ResetMessageWindow_02043204(char*);
-extern "C" void func_ov000_02174dc0(void*);
+extern "C" void ClearBattleUISpriteText_ov000_02174dc0(void*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" char* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
@@ -193,7 +193,7 @@ extern "C" int func_ov000_0217fb98(void*);
 extern "C" void func_ov000_02162c90(char*, int, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 extern "C" int func_ov000_02168720(char*);
-extern "C" void func_ov000_021813d4(void*);
+extern "C" void CollapsePartyMemberPanels_ov000_021813d4(void*);
 extern "C" void LoadExtraSoundSet_0205eb54(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205eb90(void*, int, int);
 extern "C" void func_ov017_021cefe0(unsigned short, unsigned char, unsigned char);
@@ -725,7 +725,7 @@ state1:
             groups = groupBattle->unknown_81b0_;
             listedEnemyCount = 0;
             func_ov000_02174614(battleScene->unknown_3760_, -1);
-            func_ov000_02174dc0(battleScene->unknown_3760_);
+            ClearBattleUISpriteText_ov000_02174dc0(battleScene->unknown_3760_);
             for (i = 0; i < groups->unknown_1_4_; i++) {
                 for (j = 0; j < groups[i].unknown_e_0_; j++) {
                     enemy = GetEnemyByIndex_0200fea4(enemyGameState, groups[i].unknown_6_[j] + 0xc0);
@@ -749,7 +749,7 @@ state1:
             nameWindow = GetMessageWindow_020421a0();
             listedEnemyCount = 0;
             func_ov000_02174614(battleScene->unknown_3760_, -1);
-            func_ov000_02174dc0(battleScene->unknown_3760_);
+            ClearBattleUISpriteText_ov000_02174dc0(battleScene->unknown_3760_);
             groupNameCount = 0;
             for (i = 0; i < groups->unknown_1_4_; i++) {
                 hasGroupName = 0;
@@ -1132,7 +1132,7 @@ state1:
             }
             battleScene->isCommandInputDone_54e0_ = isCommandInputDone ? 1 : 0;
             if (isCommandInputDone) {
-                func_ov000_021813d4(battleScene->unknown_3760_);
+                CollapsePartyMemberPanels_ov000_021813d4(battleScene->unknown_3760_);
                 func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
                 func_ov000_0217457c(battleScene->unknown_3760_, -1);
                 if (battleScene->unknown_7712_ == -1) {

@@ -3,11 +3,11 @@ extern "C" struct Struct_02011ff0* FindPartyMemberDataByIndex_020108f0(void*, in
 
 struct Struct_02011ff0 {
     char unknown_0_[0x56b];
-    unsigned char unknown_56b_0_ : 4;
+    unsigned char npcCompanionKind_56b_0_ : 4;
 };
 
-// USA: func_02011ff0
-extern "C" ARM int func_02011ff0(void* arg0, int arg1) {
-    struct Struct_02011ff0* var0 = FindPartyMemberDataByIndex_020108f0((void*)(arg0), (int)(arg1));
-    return var0 ? var0->unknown_56b_0_ : 0;
+// USA: GetPartyMemberNPCCompanionKind_02011ff0
+extern "C" ARM int GetPartyMemberNPCCompanionKind_02011ff0(void* gameState, int memberIndex) {
+    struct Struct_02011ff0* memberData = FindPartyMemberDataByIndex_020108f0((void*)(gameState), (int)(memberIndex));
+    return memberData ? memberData->npcCompanionKind_56b_0_ : 0;
 }

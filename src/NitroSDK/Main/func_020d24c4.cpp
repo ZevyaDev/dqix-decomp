@@ -23,7 +23,7 @@ extern Struct_01ff8300_3* data_021127a4[9];
 extern unsigned char data_02112a60[0x1800];
 
 int SendCommandToArm7(int command, int data, bool error);
-extern "C" void func_020d2880();
+extern "C" void SignalSoundCommandsToArm7_020d2880();
 extern "C" void* func_020d22f4(unsigned long arg0);
 
 // USA: SendSoundCommands_020d24c4
@@ -74,6 +74,6 @@ extern "C" ARM int SendSoundCommands_020d24c4(unsigned long flags) {
     gSoundCommandQueue_02112780.nextBatchNumber_20_++;
     SetIRQInterruptState(priorState);
     if (flags & 2)
-        func_020d2880();
+        SignalSoundCommandsToArm7_020d2880();
     return true;
 }

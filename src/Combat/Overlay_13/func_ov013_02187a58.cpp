@@ -29,7 +29,7 @@ struct Struct_0208e024_2;
 extern "C" Struct_0208e024_2* func_0208e024(Struct_0208e024* arg0, int arg1, int arg2);
 #define func_0208e934(list, kind, index) ((Struct_ov013_02187a58*)func_0208e024((Struct_0208e024*)(list), (kind), (index)))
 struct Struct_0208e06c;
-extern "C" Struct_ov013_02187a58* func_0208e06c(Struct_0208e06c* arg0, int arg1);
+extern "C" Struct_ov013_02187a58* FindSkillEntryById_0208e06c(Struct_0208e06c* skillEntries, int id);
 extern "C" int GetVocationSkill_020dd11c(unsigned int, unsigned int);
 extern "C" int func_02053c6c(unsigned char*);
 struct StringList_02072a68_2;
@@ -75,7 +75,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
     QuickSortByKey_020749ac(var10, 0, 9, 0);
     for (unsigned char var17 = 0; var17 < 10; var17++) {
         var2 = 3;
-        Struct_ov013_02187a58* var18 = func_0208e06c((Struct_0208e06c*)(var0 + 0xc), (short)var10[var17].unknown_0_);
+        Struct_ov013_02187a58* var18 = FindSkillEntryById_0208e06c((Struct_0208e06c*)(var0 + 0xc), (short)var10[var17].unknown_0_);
         if (var18) {
             int var19 = var18->unknown_2_2_;
             if (var5 >= var19) var2 = 15;
@@ -119,7 +119,7 @@ struct Struct_0208e06c;
 struct StringList_02072a68_2;
 
 extern "C" ARM struct Struct_ov013_02187a58_3* func_0208e024(struct Struct_0208e024* arg0, int arg1, int arg2);
-extern "C" ARM struct Struct_ov013_02187a58_3* func_0208e06c(struct Struct_0208e06c* arg0, int arg1);
+extern "C" ARM struct Struct_ov013_02187a58_3* FindSkillEntryById_0208e06c(struct Struct_0208e06c* skillEntries, int id);
 extern "C" ARM void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" ARM int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 extern "C" int func_02053c6c(unsigned char* arg0);
@@ -189,7 +189,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
     QuickSortByKey_020749ac(sortEntries, 0, 9, 0);
 
     struct Struct_ov013_02187a58_3* firstEntry =
-        func_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[0].id_0_);
+        FindSkillEntryById_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[0].id_0_);
     int iconIndex = 0;
     while (data_ov013_02187dc8[iconIndex] >= 0) {
         if (data_ov013_02187dc8[iconIndex] == firstEntry->skill_3_1_) {
@@ -202,7 +202,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
     for (unsigned char line = 0; line < 10; line++) {
         textColor = 3;
         struct Struct_ov013_02187a58_3* lineEntry =
-            func_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[line].id_0_);
+            FindSkillEntryById_0208e06c((struct Struct_0208e06c*)(panelBytes + 0xc), (short)sortEntries[line].id_0_);
         if (lineEntry != 0) {
             int requiredPoints = lineEntry->requiredPoints_2_2_;
             if (skillPoints >= requiredPoints) {

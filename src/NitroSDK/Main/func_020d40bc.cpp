@@ -8,7 +8,7 @@ typedef char* Type_02001bdc;
 #define va_end(ap) ((void)0)
 #include "NitroSDK/IPC.h"
 
-extern "C" void* func_020d4064();
+extern "C" void* PopFreeWirelessCommandBuffer_020d4064();
 extern "C" int EnqueueValue_020c7e0c(void* queue, void* value, int flags);
 
 extern int data_021142e8;
@@ -20,7 +20,7 @@ extern "C" ARM int SendWirelessCommand_020d40bc(int command, unsigned short para
     int i;
     int sendResult;
     unsigned long* commandBuffer;
-    commandBuffer = (unsigned long*)func_020d4064();
+    commandBuffer = (unsigned long*)PopFreeWirelessCommandBuffer_020d4064();
     if (commandBuffer == NULL)
         return 8;
     *(unsigned short*)commandBuffer = command;

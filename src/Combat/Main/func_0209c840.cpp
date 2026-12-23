@@ -12,7 +12,7 @@ extern "C" int PlaySequence_0203aba8(struct MusicManager_0203aba8* manager, void
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void UpdateSound_020bbd9c(void);
 extern "C" void StopSequence_0203ac10(void* manager, void* handle, int fadeDuration);
-extern "C" int func_0203ab6c(void* arg0, void* arg1);
+extern "C" int LoadSequenceDependencies_0203ab6c(void* manager, void* sequenceIndex);
 
 struct Struct_0209c840 {
     char unknown_0_[0xb0];
@@ -94,7 +94,7 @@ extern "C" ARM void UpdateJingle_0209c840(struct Struct_0209c840* manager) {
         if (manager->heapState_b4_ > 0) {
             RestoreSoundHeapState_0203aa80(manager, manager->heapState_b4_);
         }
-        func_0203ab6c(manager, (void*)(int)manager->musicIndex_b8_);
+        LoadSequenceDependencies_0203ab6c(manager, (void*)(int)manager->musicIndex_b8_);
         if (manager->isMusicFadeInEnabled_c8_0_) {
             func_020bc068(&manager->musicHandle_bc_, 0);
             FadeSoundHandleVolume_020bc180((struct Struct_0209c2e0_2*)&manager->musicHandle_bc_, 0, 0);

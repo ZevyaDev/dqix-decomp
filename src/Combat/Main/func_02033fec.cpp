@@ -3,9 +3,9 @@
 #include "Combat/ObjectStateInitialization.h"
 struct GameObject_02032e58;
 
-// USA: func_02033fec
-extern "C" ARM void func_02033fec(GameObject_02032e58* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    arg0->obj3D_0_.EnableFlag(0x40000);
-    var0[0xe0] |= 0x2;
+// USA: PauseAnimation_02033fec
+extern "C" ARM void PauseAnimation_02033fec(GameObject_02032e58* object) {
+    unsigned char* objectBytes = (unsigned char*)object;
+    object->obj3D_0_.EnableFlag(0x40000);
+    objectBytes[0xe0] |= 0x2;
 }

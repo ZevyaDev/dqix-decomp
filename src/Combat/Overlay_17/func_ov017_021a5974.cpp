@@ -10,7 +10,7 @@ extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void DestroyFieldMenu_ov002_021556fc(int menu);
 extern "C" void func_020a1e54(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
-extern "C" void func_ov017_021a55b0(void* arg0);
+extern "C" void FreeFieldMenuTaskMemory_ov017_021a55b0(void* fieldMenuTask);
 
 extern int gFieldMenu_ov017_021d83ac;
 
@@ -37,6 +37,6 @@ extern "C" ARM void func_ov017_021a5974(char* arg0) {
         func_020a1e54(1);
         PopSubOverlay_020a1f4c(1);
     }
-    func_ov017_021a55b0(arg0);
+    FreeFieldMenuTaskMemory_ov017_021a55b0(arg0);
     arg0[0x1] = 1;
 }

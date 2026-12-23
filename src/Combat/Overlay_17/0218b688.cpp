@@ -95,7 +95,7 @@ extern "C" char* GetZone3D_02012fe4();
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void InitSkillBonusTable_0201133c(char*);
 extern "C" void* GetPartyMemberColorPalettes_020a6084();
-extern "C" void func_020a6180(void* arg0);
+extern "C" void ClearPartyMemberColorPalettes_020a6180(void* palettes);
 extern "C" void func_020a6194(void* arg0);
 extern "C" void* GetBGVRAMManager_0203b628();
 extern "C" void ResetBGVRAMManager_0203b634(char*);
@@ -109,10 +109,10 @@ extern "C" void ResetLocalWireless_0202aec0(void* wireless);
 extern "C" void* func_0202ae24();
 extern "C" void ResetLocalWirelessPacketQueue_0205e22c(void* packetQueue);
 extern "C" void* func_02011584(void* arg0);
-extern "C" void func_02099898(unsigned int*);
+extern "C" void ClearMapList_02099898(unsigned int*);
 extern "C" void ResetPartyMemberModelLoadTask_ov017_021b2f64(unsigned char*);
 extern "C" void* GetFieldItemSpots_0208e0a8();
-extern "C" void func_0208e4bc(char*);
+extern "C" void ClearFieldItemSpots_0208e4bc(char*);
 extern "C" void* GetWirelessLockTable_020e2ff8();
 struct Struct_020e3004;
 extern "C" void func_020e3004(Struct_020e3004*);
@@ -127,7 +127,7 @@ extern "C" char* GetQuestManager_02094d6c();
 extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" void SetGameMode_0200fb94(char*, unsigned char);
 extern "C" void func_0205facc(void* arg0);
-extern "C" void func_02095518(char*);
+extern "C" void ResetQuestManager_02095518(char*);
 extern "C" void ClearAlchemyRecipeEntries_020ac0dc();
 extern "C" void func_02096524(void* arg0);
 extern "C" void* GetColorFade_020704fc();
@@ -137,7 +137,7 @@ extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDurat
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" void* GetTimedMessageQueue_020d7a50();
 struct Struct_0214e34c;
-extern "C" void func_020d7a5c(Struct_0214e34c*);
+extern "C" void ResetTimedMessageQueue_020d7a5c(Struct_0214e34c*);
 void LockStagedTextureVRAMCopying();
 void UnlockStagedTextureVRAMCopying();
 void UpdateVRAMStagingVRAMBanks();
@@ -167,15 +167,15 @@ struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void func_020c555c(int);
 extern "C" void func_ov017_021a02f0(void* arg0);
-extern "C" void func_02079870(char*);
-extern "C" void func_020798b8(char*);
+extern "C" void ClearActionTables_02079870(char*);
+extern "C" void ClearActionTables_020798b8(char*);
 struct Struct_020995c0;
 extern "C" void func_020998c4(Struct_020995c0*);
 extern "C" void* GetZoneMusicOverrides_0209cb68();
 struct Struct_0209cbb8;
 extern "C" void ResetZoneMusicOverrides_0209cbb8(Struct_0209cbb8*);
 extern "C" void LoadZoneMusicOverrides_0209cbcc(void* overrides);
-extern "C" void* func_02099f60();
+extern "C" void* GetWeaponPlacements_02099f60();
 extern "C" void func_02099f6c(char*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void InitZone_02013718(char* zone, int allocator, int textureArena);
@@ -185,10 +185,10 @@ extern "C" void InitKeyControlledCamera_020a2cf0(Struct_0204a120_2*);
 extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 struct Struct_02046958;
-extern "C" void func_02046958(Struct_02046958*);
+extern "C" void ResetQueue_02046958(Struct_02046958*);
 extern "C" void ResetEquipMenuTask_ov017_021a124c(void* task);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
-extern "C" int func_02011ff0(void* arg0, int arg1);
+extern "C" int GetPartyMemberNPCCompanionKind_02011ff0(void* gameState, int memberIndex);
 extern "C" void* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
 extern "C" char* func_02053c6c(unsigned char*);
@@ -247,11 +247,11 @@ extern "C" void InitMessageGlyphs_020432c4(void* window);
 extern "C" void func_02020554(void* arg0);
 extern "C" void* GetNoticeQueue_020936f8();
 extern "C" void func_020938f0(void* arg0);
-extern "C" void func_020939ac(void* arg0);
+extern "C" void ResetNoticeQueue_020939ac(void* noticeQueue);
 extern "C" void func_0206ebf4(char*);
 extern "C" void* GetBattleJoinTable_0207d78c();
 struct Struct_0207d798;
-extern "C" void func_0207d798(Struct_0207d798*);
+extern "C" void ResetBattleJoinTable_0207d798(Struct_0207d798*);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_ov017_0219bfb4(int arg0, int arg1);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
@@ -277,7 +277,7 @@ extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void func_0206e424(void* arg0, int arg1);
 extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void func_0202ad30();
-extern "C" void func_0202adf0();
+extern "C" void LoadScreenBufferToMainBG1_0202adf0();
 extern "C" void UpdateInput_02012efc();
 int IsBrightnessTransitionActive(GameResources*);
 extern "C" int IsQueueEmpty_02046b08(void**);
@@ -293,7 +293,7 @@ extern "C" int func_02011628(void* arg0);
 extern "C" void func_02011634(void* arg0);
 extern "C" void func_020bc028(int arg0);
 extern "C" void func_020d84e0();
-extern "C" void func_0202aff4(void* arg0);
+extern "C" void StopLocalWireless_0202aff4(void* arg0);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(void* window);
 extern "C" void UpdateGameFrame_ov017_0218cbd4(void* gameResources);
 extern "C" void func_ov017_02191cc0(void* arg0);
@@ -496,7 +496,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     backgroundLoader->MaybeReset();
     InitSkillBonusTable_0201133c((char*)gameState);
     void* palettes = GetPartyMemberColorPalettes_020a6084();
-    func_020a6180(palettes);
+    ClearPartyMemberColorPalettes_020a6180(palettes);
     func_020a6194(palettes);
     void* bgVRAMManager = GetBGVRAMManager_0203b628();
     ResetBGVRAMManager_0203b634((char*)bgVRAMManager);
@@ -509,12 +509,12 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     SetFlags00((GameResources*)gameResources, 2);
     ResetLocalWirelessPacketQueue_0205e22c(func_0202ae24());
     void* mapList = func_02011584(gameState);
-    func_02099898((unsigned int*)mapList);
+    ClearMapList_02099898((unsigned int*)mapList);
     for (int i = 0; i < 4; i++) {
         ResetPartyMemberModelLoadTask_ov017_021b2f64((unsigned char*)&gameResources->modelLoadTasks_373c_[i]);
     }
     LootableContainerManager::GetMainInstance()->Reset();
-    func_0208e4bc((char*)GetFieldItemSpots_0208e0a8());
+    ClearFieldItemSpots_0208e4bc((char*)GetFieldItemSpots_0208e0a8());
     func_020e3004((Struct_020e3004*)GetWirelessLockTable_020e2ff8());
     func_020e3814((EventSyncEntry_020e3814*)GetEventSyncTable_020e3808());
     func_020e358c((Struct_020e358c*)func_020e3580());
@@ -523,7 +523,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState) == 0) {
         if (GetTitleState_0201201c(gameState) == 5 || GetGameMode_0200fb9c((char*)gameState) == 4) {
             func_0205facc(flagManager);
-            func_02095518((char*)questManager);
+            ResetQuestManager_02095518((char*)questManager);
             ClearAlchemyRecipeEntries_020ac0dc();
         }
         func_02096524(questManager);
@@ -534,7 +534,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0x7f, 0);
     SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, 0x7f);
     gMusicManager_02109bf4.unknown_c8_ &= ~4;
-    func_020d7a5c((Struct_0214e34c*)GetTimedMessageQueue_020d7a50());
+    ResetTimedMessageQueue_020d7a5c((Struct_0214e34c*)GetTimedMessageQueue_020d7a50());
     if (GetTitleState_0201201c(gameState) == 5 && GetGameMode_0200fb9c((char*)gameState) != 9) {
         SetGameMode_0200fb94((char*)gameState, 6);
     }
@@ -592,13 +592,13 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     func_ov017_021a02f0(gameResources);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x100);
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
-    func_02079870((char*)actionTables);
+    ClearActionTables_02079870((char*)actionTables);
     func_02079900(actionTables, (SafeAllocator*)gameResources->unknown_150_);
     func_020998c4((Struct_020995c0*)mapList);
     void* overrides = GetZoneMusicOverrides_0209cb68();
     ResetZoneMusicOverrides_0209cbb8((Struct_0209cbb8*)overrides);
     LoadZoneMusicOverrides_0209cbcc(overrides);
-    func_02099f6c((char*)func_02099f60());
+    func_02099f6c((char*)GetWeaponPlacements_02099f60());
     ((SPRSprite*)(&gameResources->sprites_2b90_[11]))->Reset();
     int isAllocatorCreated = 0;
 #if !defined(jpn)
@@ -619,9 +619,9 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     InitKeyControlledCamera_020a2cf0((Struct_0204a120_2*)camera);
     InitFollowCamera_020a2010(camera);
     SetCamera_020100c4(gameState, (int)camera);
-    func_02046958((Struct_02046958*)gameResources->pTaskQueue_36fc_);
-    func_02046958((Struct_02046958*)gameResources->pModelLoadQueue_3700_);
-    func_02046958((Struct_02046958*)gameResources->pTaskQueue_3704_);
+    ResetQueue_02046958((Struct_02046958*)gameResources->pTaskQueue_36fc_);
+    ResetQueue_02046958((Struct_02046958*)gameResources->pModelLoadQueue_3700_);
+    ResetQueue_02046958((Struct_02046958*)gameResources->pTaskQueue_3704_);
     ResetEquipMenuTask_ov017_021a124c(gameResources->pEquipMenuTask_3708_);
     int isWholePartyCreated;
     int isLoadSucceeded;
@@ -685,8 +685,8 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 if (memberIndex == GetProtagonistObjectIndex_020100a8(gameState)) {
                     CreatePartyMemberObject_ov017_0218f064(gameResources, memberIndex, 0x200, 1, 0);
                 } else {
-                    if (func_02011ff0(gameState, memberIndex) > 0) {
-                        CreatePartyMemberObject_ov017_0218f064(gameResources, memberIndex, 4, 1, func_02011ff0(gameState, memberIndex));
+                    if (GetPartyMemberNPCCompanionKind_02011ff0(gameState, memberIndex) > 0) {
+                        CreatePartyMemberObject_ov017_0218f064(gameResources, memberIndex, 4, 1, GetPartyMemberNPCCompanionKind_02011ff0(gameState, memberIndex));
                     } else {
                         CreatePartyMemberObject_ov017_0218f064(gameResources, memberIndex, 0x1000, 1, 0);
                     }
@@ -815,7 +815,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     func_020938f0(noticeQueue);
     func_0206ebf4((char*)gameResources->unknown_44c4_);
     void* battleJoinTable = GetBattleJoinTable_0207d78c();
-    func_0207d798((Struct_0207d798*)battleJoinTable);
+    ResetBattleJoinTable_0207d798((Struct_0207d798*)battleJoinTable);
     char* lightingManager = (char*)LightingManager::GetInstance();
     *(float*)(lightingManager + 0x94) = gameState->GetDayTimer();
     *(int*)(lightingManager + 0x98) = gameState->GetTimeOfDay();
@@ -872,7 +872,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     }
     FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
     func_0202ad30();
-    func_0202adf0();
+    LoadScreenBufferToMainBG1_0202adf0();
 
     for (;;) {
         int hasExtraSleeps = 0;
@@ -921,7 +921,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 func_020bc028(0);
             }
             func_020d84e0();
-            func_0202aff4(wireless);
+            StopLocalWireless_0202aff4(wireless);
             SetMainBrightness((GameResources*)gameResources, -16, 0);
             SetSubBrightness((GameResources*)gameResources, -16, 0);
             if (GetGameMode_0200fb9c((char*)gameState) == 8) {
@@ -1012,9 +1012,9 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     for (int i = 0; i < 0x12; i++) {
         ((SPRSprite*)(&gameResources->sprites_2b90_[i]))->Release();
     }
-    func_020798b8((char*)actionTables);
+    ClearActionTables_020798b8((char*)actionTables);
     DestroyMessageWindow_02043000((char*)messageWindow);
-    func_020939ac(noticeQueue);
+    ResetNoticeQueue_020939ac(noticeQueue);
     ReleaseBattleNumberPopupSprites_0203a54c((BattleNumberPopups_0203a54c*)popups);
     ClearEffectManager_02057978((Struct_02057930*)effectManager);
     ResetActiveZones_020287b4(zones);
@@ -1022,7 +1022,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     func_02013750(zone, 1);
     func_020998ac((int*)mapList);
     FreeZoneMusicOverrides_0209cd24((Struct_0209cbb8*)overrides);
-    func_0207d798((Struct_0207d798*)battleJoinTable);
+    ResetBattleJoinTable_0207d798((Struct_0207d798*)battleJoinTable);
     UnloadFieldIcons_ov017_0219b938(gameResources);
     func_ov017_0219bc50((unsigned char*)gameResources);
     if (GetGameMode_0200fb9c((char*)gameState) == 9 && isAllocatorCreated == 1) {

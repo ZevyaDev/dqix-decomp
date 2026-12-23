@@ -40,9 +40,9 @@ extern "C" int func_020d59bc(Type_020d42e0 arg0, void* arg1, const unsigned shor
 extern "C" void func_020d6318(void* arg0);
 extern "C" void func_020d63f0(void* arg0);
 extern "C" void func_020d651c(void* arg0);
-extern "C" unsigned short func_020d46cc();
+extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 extern "C" unsigned short func_020d46fc();
-extern "C" unsigned char func_020d1ae4(unsigned int arg0);
+extern "C" unsigned char CountSetBits_020d1ae4(unsigned int bits);
 
 // USA: StartWirelessRecordShare_020d5d34
 extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d34* recordShare, unsigned short receiverIndex, unsigned short consoleMask,
@@ -60,7 +60,7 @@ extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d3
         return 6;
     if (consoleMask == 0)
         return 6;
-    consoleIndex = func_020d46cc();
+    consoleIndex = GetLocalConsoleIndex_020d46cc();
     if (consoleIndex == 0)
         connectedMask = func_020d46fc();
     func_020ca458(0, recordShare, sizeof(WirelessRecordShare_020d5d34));
@@ -74,7 +74,7 @@ extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d3
     consoleMask |= 1 << consoleIndex;
     recordShare->consoleMask_80e_ = consoleMask;
     {
-        const unsigned char consoleCount = func_020d1ae4(consoleMask);
+        const unsigned char consoleCount = CountSetBits_020d1ae4(consoleMask);
         recordShare->consoleCount_812_ = consoleCount;
         recordShare->packetSize_814_ = recordSize * consoleCount;
     }

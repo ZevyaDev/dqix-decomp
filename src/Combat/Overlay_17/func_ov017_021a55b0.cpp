@@ -17,19 +17,19 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021a55b0 {
     char unknown_0_[0x8];
-    int unknown_8_;
-    SafeAllocator unknown_c_;
+    int step_8_;
+    SafeAllocator allocator_c_;
 };
 
-// USA: func_ov017_021a55b0
-extern "C" ARM void func_ov017_021a55b0(struct Struct_ov017_021a55b0* arg0) {
-    void* var0 = arg0->unknown_c_.GetSignedAllocator();
-    if (var0 != NULL) {
-        arg0->unknown_c_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+// USA: FreeFieldMenuTaskMemory_ov017_021a55b0
+extern "C" ARM void FreeFieldMenuTaskMemory_ov017_021a55b0(struct Struct_ov017_021a55b0* fieldMenuTask) {
+    void* block = fieldMenuTask->allocator_c_.GetSignedAllocator();
+    if (block != NULL) {
+        fieldMenuTask->allocator_c_.Destroy();
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
         LoadFileTables_020a0c0c();
     }
     ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());
-    arg0->unknown_c_.ResetAllocatorPointer();
-    arg0->unknown_8_ = 0;
+    fieldMenuTask->allocator_c_.ResetAllocatorPointer();
+    fieldMenuTask->step_8_ = 0;
 }

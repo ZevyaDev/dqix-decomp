@@ -9,7 +9,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 
 struct Struct_0214e34c;
-extern "C" void func_020d7a5c(struct Struct_0214e34c* arg0);
+extern "C" void ResetTimedMessageQueue_020d7a5c(struct Struct_0214e34c* queue);
 
 struct Struct_020d7aa0 {
     unsigned char unknown_0_0_ : 6;
@@ -38,5 +38,5 @@ extern "C" ARM void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020
     }
     func_ov017_0218b5c0(1, -1);
     RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);
-    func_020d7a5c((struct Struct_0214e34c*)queue);
+    ResetTimedMessageQueue_020d7a5c((struct Struct_0214e34c*)queue);
 }

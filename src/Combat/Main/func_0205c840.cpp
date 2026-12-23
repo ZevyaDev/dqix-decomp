@@ -10,7 +10,7 @@
 struct Struct_0205c73c;
 extern "C" void func_0205c73c(struct Struct_0205c73c* arg0);
 struct Struct_0205c53c;
-extern "C" void func_0205c564(struct Struct_0205c53c* arg0);
+extern "C" void InitMenuCursors_0205c564(struct Struct_0205c53c* cursors);
 struct Struct_02042c68;
 extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68* frameRect);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -26,7 +26,7 @@ extern "C" ARM void func_0205c840(char* arg0) {
     var0[RG(0x19b0, 0x17e0)] = 0;
 
     func_0205c73c((struct Struct_0205c73c*)(arg0 + 0x4));
-    func_0205c564((struct Struct_0205c53c*)(arg0 + 0x1c));
+    InitMenuCursors_0205c564((struct Struct_0205c53c*)(arg0 + 0x1c));
     InitFrameRect_02042fcc((struct Struct_02042c68*)(arg0 + 0xb4));
 
     *(int*)(arg0 + 0xd0) = 0;

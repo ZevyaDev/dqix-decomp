@@ -17,7 +17,7 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" ARM int func_ov023_021fbe08(void* arg0, void* arg1, int arg2, int arg3, int arg4);
+extern "C" ARM int InitMenuItemTable_ov023_021fbe08(void* menuItemTable, void* menu, int id, int heapId, int flags);
 extern "C" void* InitItemTable_020de824(void* itemTable);
 
 struct MenuObjectList_ov004_0215c30c;
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov011_02186b44(struct ScriptValue_ov011_02184c30* arg0, 
     Struct_ov011_02186b44_2 var6;
     InitItemTable_020de824(var6.unknown_34_);
     memcpy(var5, &var6, sizeof(Struct_ov011_02186b44_2));
-    if (!func_ov023_021fbe08(var5, var3, var1, var2, var0))
+    if (!InitMenuItemTable_ov023_021fbe08(var5, var3, var1, var2, var0))
         return 0;
 
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(var3), (struct MenuObject_ov004_0215c30c_2*)var5);

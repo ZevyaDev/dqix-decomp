@@ -5,11 +5,11 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
 extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 
-// USA: func_ov017_021bef4c
-extern "C" ARM void func_ov017_021bef4c(void*) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = (void*)GetMessageWindow_020421a0();
-    int var2 = var0->GetTickCount();
-    DrawMessageGlyphs_0204359c(var1, var2);
-    UpdateMessageWindowGraphics_020439b0(var1, 0);
+// USA: CopyGrottoPopupTaskToVRAM_ov017_021bef4c
+extern "C" ARM void CopyGrottoPopupTaskToVRAM_ov017_021bef4c(void*) {
+    GameState* gameState = GameState::GetInstance();
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    int tickCount = gameState->GetTickCount();
+    DrawMessageGlyphs_0204359c(messageWindow, tickCount);
+    UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
 }

@@ -12,10 +12,10 @@ extern struct Struct_02108dfc data_02108dfc;
 extern unsigned char data_020f0dc8;
 
 extern "C" void LockSaveMemoryAccess_020d0040(int lockOwnerID);
-extern "C" int func_020d06d4();
+extern "C" int GetSaveMemoryKind_020d06d4();
 extern "C" void UnlockSaveMemoryAccess_020d0050(int lockOwnerID);
 int GetCardReadManagerSharedStatus();
-extern "C" int func_020d0834();
+extern "C" int AwaitCardReadManagerIdle_020d0834();
 extern "C" void func_020758a0(void* arg0);
 extern "C" void func_020d05ec(int arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
 
@@ -37,15 +37,15 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
     int isSuccess = 1;
     LockSaveMemoryAccess_020d0040((int)data_02108dfc.lockOwnerID_2_);
 
-    int isKnownSaveMemoryKind = ((func_020d06d4() & 0xff) == 1);
+    int isKnownSaveMemoryKind = ((GetSaveMemoryKind_020d06d4() & 0xff) == 1);
     if (isKnownSaveMemoryKind) {
         func_020d05ec(offset, destination, length, func_020758a0, 0, 1, 6, 1, 0);
     } else {
-        isKnownSaveMemoryKind = ((func_020d06d4() & 0xff) == 2);
+        isKnownSaveMemoryKind = ((GetSaveMemoryKind_020d06d4() & 0xff) == 2);
         if (isKnownSaveMemoryKind) {
             func_020d05ec(offset, destination, length, func_020758a0, 0, 1, 6, 1, 0);
         } else {
-            isKnownSaveMemoryKind = ((func_020d06d4() & 0xff) == 3);
+            isKnownSaveMemoryKind = ((GetSaveMemoryKind_020d06d4() & 0xff) == 3);
             if (isKnownSaveMemoryKind) {
                 func_020d05ec(offset, destination, length, func_020758a0, 0, 1, 6, 1, 0);
             }
@@ -57,7 +57,7 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
             isSuccess = 0;
         }
     } else {
-        func_020d0834();
+        AwaitCardReadManagerIdle_020d0834();
         if (GetCardReadManagerSharedStatus()) {
             isSuccess = 0;
         }

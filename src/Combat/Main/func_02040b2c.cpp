@@ -6,7 +6,7 @@ enum { Enum_02040b2c_724 = 0x2d4 };
 #endif
 
 struct Struct_0203cda8;
-extern "C" void func_0203cda8(struct Struct_0203cda8* arg0, int arg1);
+extern "C" void SetSpriteFacingInstantly_0203cda8(struct Struct_0203cda8* sprite, int angle);
 extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y, int z);
 
 struct Rotation_02040b2c { int x_0_, y_4_, z_8_; };
@@ -25,7 +25,7 @@ extern "C" ARM void SetNPCFacingInstantly_02040b2c(struct NPC_0203e2c4_2* npc, i
 
     sprite = npc->unknown_14_;
     if (sprite != NULL) {
-        func_0203cda8(sprite, angle);
+        SetSpriteFacingInstantly_0203cda8(sprite, angle);
         return;
     }
     object = npc->unknown_18_;

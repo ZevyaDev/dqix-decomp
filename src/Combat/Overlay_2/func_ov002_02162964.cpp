@@ -37,7 +37,7 @@ extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int FindBagItemSlot_020a0af4(struct Struct_020a095c *bag, int itemId);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
-extern "C" void func_ov002_0215b428(unsigned char *arg0);
+extern "C" void ResetFieldMenuItemSortList_ov002_0215b428(unsigned char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 
 extern "C" char gSoundEffectManager_02108760;
@@ -175,7 +175,7 @@ extern "C" ARM void UpdateEverydayItemsWindow_ov002_02162964(char *arg0) {
             }
         } else if (IsCancelPressed_ov002_02161b48(arg0, 1)) {
 #if !defined(jpn)
-            func_ov002_0215b428((unsigned char *) arg0);
+            ResetFieldMenuItemSortList_ov002_0215b428((unsigned char *) arg0);
 #endif
             SEL                                = -1;
             CUR                                = -1;

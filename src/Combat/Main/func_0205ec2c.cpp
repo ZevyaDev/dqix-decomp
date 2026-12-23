@@ -1,5 +1,5 @@
 #include <globaldefs.h>
 
-// USA: func_0205ec2c
-extern "C" ARM void func_0205ec2c(void* arg0) {
+// USA: ConstructSoundEffectManager_0205ec2c
+extern "C" ARM void ConstructSoundEffectManager_0205ec2c(void* arg0) {
 }

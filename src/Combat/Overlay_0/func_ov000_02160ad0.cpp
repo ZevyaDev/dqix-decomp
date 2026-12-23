@@ -20,7 +20,7 @@
 #define REGION_OFFSET_7 0x3000
 #endif
 
-extern "C" void func_ov000_021742c8(void* arg0);
+extern "C" void CopyBattleUIToVRAM_ov000_021742c8(void* battleUI);
 extern "C" void UpdateSkillEntriesPanel_ov013_021870c0(void* panel);
 struct Struct_ov000_02160ad0;
 extern "C" void CopyTextWindowsToVRAM_ov023_021d8c94(struct Struct_ov000_02160ad0* panel);
@@ -44,5 +44,5 @@ extern "C" ARM void CopyBattleSceneToVRAM_ov000_02160ad0(char* battleScene) {
         return;
     }
     if (*(int*)(battleScene + 0x5000 + REGION_OFFSET_5) & 0x40000) return;
-    func_ov000_021742c8(battleScene + REGION_OFFSET_6 + REGION_OFFSET_7);
+    CopyBattleUIToVRAM_ov000_021742c8(battleScene + REGION_OFFSET_6 + REGION_OFFSET_7);
 }

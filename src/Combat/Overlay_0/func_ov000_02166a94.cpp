@@ -59,7 +59,7 @@ extern "C" void func_020d6d18(Struct_020d6d18_2*);
 extern "C" void func_020d6d90(Struct_020d6d90_3*, const void*, SafeAllocator*, char*);
 extern "C" void func_020d76fc(Struct_020d76fc*);
 extern "C" void func_020d771c(unsigned char*);
-extern "C" void func_020d6ec8(Struct_020d6ec8*, SafeAllocator*);
+extern "C" void InitCombatantSlotsAllocator_020d6ec8(Struct_020d6ec8*, SafeAllocator*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern const char data_ov000_02183a5a[], data_ov000_02183a6f[], data_ov000_02183a7a[], data_ov000_02183a85[], data_ov000_02183a93[];
 extern const char data_ov000_02183910[][16];
@@ -160,7 +160,7 @@ extern "C" ARM void func_ov000_02166a94(Struct_ov000_02166a94_3* arg0) {
     func_020d6d90((Struct_020d6d90_3*)arg0->unknown_ea4_, g_fileScratchSpace, var3, var1->unknown_230_);
     func_020d76fc((Struct_020d76fc*)arg0->unknown_ea4_);
     func_020d771c((unsigned char*)arg0->unknown_ea4_);
-    func_020d6ec8((Struct_020d6ec8*)arg0->unknown_ea4_, arg0->unknown_4_);
+    InitCombatantSlotsAllocator_020d6ec8((Struct_020d6ec8*)arg0->unknown_ea4_, arg0->unknown_4_);
     ((TextureArena*)(var1->unknown_230_))->Restore();
     ((TextureArena*)(var1->unknown_230_))->Save();
     SetBattleSceneFlags_ov000_02160fa8(arg0, 0x40);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_020960cc(int arg0, unsigned char* arg1, int arg2);
+extern "C" void ClearQuestBit_020960cc(int questManager, unsigned char* questBits, int questId);
 
 struct Struct_0209645c {
     unsigned int questId_0_0_ : 9;
@@ -22,7 +22,7 @@ extern "C" ARM int RemoveAcceptedQuest_0209645c(Struct_0209645c_2* questManager,
         if (questId == (int)questManager->acceptedQuests_4_[i].questId_0_0_) break;
     }
     if (i == questManager->acceptedQuestCount_0_) return 0;
-    func_020960cc((int)questManager, (unsigned char*)questManager + 0x4a8, questId);
+    ClearQuestBit_020960cc((int)questManager, (unsigned char*)questManager + 0x4a8, questId);
     Struct_0209645c acceptedQuestsCopy[9];
     memset(acceptedQuestsCopy, 0, sizeof(acceptedQuestsCopy));
     memcpy(acceptedQuestsCopy, questManager->acceptedQuests_4_, 0x80);

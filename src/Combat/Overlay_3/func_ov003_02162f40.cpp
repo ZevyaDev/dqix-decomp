@@ -96,7 +96,7 @@ extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198 *, i
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164 *, int, int);
 extern "C" void func_ov003_02165c9c(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_02166f80(void *, int, int);
-extern "C" int func_ov003_02160b84(void *);
+extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void RemovePattyMember_02086a04(Party_02086a04 *, int);
@@ -187,7 +187,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         arg0->unknown_484_  = 0x16;
         arg0->unknown_4a4_ = 4;
         int var10       = inline_ov003_02162f40()->unknown_f7c_;
-        int var11       = func_ov003_02160b84(arg0);
+        int var11       = CountCharactersOutsideParty_ov003_02160b84(arg0);
         if (var10 + var11 >= var9) {
             return;
         }
@@ -217,7 +217,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
                 int var13 = 4;
 #endif
                 int var14 = inline_ov003_02162f40()->unknown_f7c_;
-                int var15 = func_ov003_02160b84(arg0);
+                int var15 = CountCharactersOutsideParty_ov003_02160b84(arg0);
                 if (var14 + var15 < var13) {
                     arg0->unknown_464_ |= 0xa;
                     arg0->unknown_484_  = 8;

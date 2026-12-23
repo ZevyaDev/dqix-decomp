@@ -102,7 +102,7 @@ extern "C" void func_ov000_0216fe48(Struct_ov000_0216fe48*);
 extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
 extern "C" void func_ov000_0216fd0c(Struct_ov000_0216fd0c*);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
-extern "C" void func_ov000_0216fd38(Struct_ov000_0216fd38*);
+extern "C" void IsStringFileLoaded_ov000_0216fd38(Struct_ov000_0216fd38*);
 extern "C" int GetCurrentAllocator_ov025_021e8a54(char*);
 extern "C" void func_ov000_0216fd80(Struct_ov000_0216fd80*, int);
 extern "C" char* func_ov000_0216fcfc(void*, int);
@@ -183,7 +183,7 @@ extern "C" ARM void func_ov025_021db038(Struct_ov000_021537b8* arg0) {
         var12 = GetMessageWindow_020421a0();
         Struct_ov025_021db038* var13 = &arg0->unknown_a40_;
         if (!var13->unknown_a0_) {
-            func_ov000_0216fd38((Struct_ov000_0216fd38*)var13);
+            IsStringFileLoaded_ov000_0216fd38((Struct_ov000_0216fd38*)var13);
             if (!var13->unknown_a0_) return;
             func_ov000_0216fd80((Struct_ov000_0216fd80*)var13, GetCurrentAllocator_ov025_021e8a54(arg0->unknown_2a8_));
             var11 = GetPartyMemberBaseByIndex_0200ff1c(var9, 0);

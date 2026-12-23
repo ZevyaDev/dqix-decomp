@@ -6,7 +6,7 @@
 #define REG_BG_SCROLL_020439b0 (*(volatile unsigned int*)0x04000018)
 #define REG_DISPLAY_020439b0 (*(volatile unsigned int*)0x04000000)
 
-extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
+extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" void InitMessageTextWindow_02044c74(void* messageWindow, void* textWindow);
 extern "C" void func_02066cf0(void* arg0, int arg1);
 #if defined(jpn)
@@ -91,7 +91,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
     Struct_020439b0_8 frameRect, var4, var5;
 
     if (messageWindow->unknown_19cc_ != 0) {
-        func_0206b804(window, &offsetX, &offsetY);
+        GetMessageWindowShakeOffset_0206b804(window, &offsetX, &offsetY);
         InitMessageTextWindow_02044c74(window, (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)));
 
         TextWindow_020439b0_6* textWindow = (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52));

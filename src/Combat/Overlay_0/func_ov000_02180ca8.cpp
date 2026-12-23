@@ -107,7 +107,7 @@ struct Struct_ov000_02180ca8_3  {
 };
 extern "C" int func_ov000_0217fe30(Struct_ov000_02180ca8_3*);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
-extern "C" int func_ov000_02174e34(int, int);
+extern "C" int GetPartyMemberPanelHPLevel_ov000_02174e34(int, int);
 extern "C" Struct_0203c1c8* func_ov000_02174e1c(void*, int);
 extern "C" int func_ov000_02171ffc(Struct_ov000_02180ca8_5*);
 #if defined(jpn)
@@ -177,7 +177,7 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
         var6 = 3;
         if (arg1->unknown_10_[arg1->unknown_18_] != 0x66)  {
             var6 = 0;
-            int var15 = func_ov000_02174e34((int)arg0, var12);
+            int var15 = GetPartyMemberPanelHPLevel_ov000_02174e34((int)arg0, var12);
             if (var15 != -1)  {
                 var6 = var15;
             }

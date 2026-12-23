@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 
 struct Struct_020bc084;
-extern "C" void func_020bc084(struct Struct_020bc084** arg0);
+extern "C" void DetachSoundHandle_020bc084(struct Struct_020bc084** handle);
 
 struct Struct_020bc2f0_2;
 extern "C" void StopSoundSlotNow_020bc6fc(struct Struct_020bc2f0_2* slot);
@@ -27,7 +27,7 @@ extern "C" ARM void* AllocateGroupSoundSlot_020bc454(struct Struct_020bc454* han
     struct Struct_0210f824_3* group = &data_0210f824[groupIndex];
 
     if (handle->pSlot_0_ != NULL) {
-        func_020bc084((struct Struct_020bc084**)handle);
+        DetachSoundHandle_020bc084((struct Struct_020bc084**)handle);
     }
 
     if (group->slots_0_.numElements >= group->maxSlotCount_18_) {

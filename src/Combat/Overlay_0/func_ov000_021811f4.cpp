@@ -14,7 +14,7 @@ extern "C" ARM void func_ov000_021811f4(char* arg0, int arg1, void* arg2, int ar
     } while (arg3 != 0);
 }
 #else
-extern "C" int func_ov000_02174e34(int arg0, int arg1);
+extern "C" int GetPartyMemberPanelHPLevel_ov000_02174e34(int battleUI, int memberIndex);
 
 struct Struct_ov000_021811f4 {
     char unknown_0_[0x14];
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov000_021811f4(void* arg0, int arg1, short arg2, int ar
     var1->unknown_18_ = arg3 << 0xc;
     var1->unknown_22_ = (unsigned char)(arg1 + 0x48);
     var1->unknown_26_ = 1;
-    var1->unknown_25_ = (unsigned char)func_ov000_02174e34((int)arg0, (signed char)arg1);
+    var1->unknown_25_ = (unsigned char)GetPartyMemberPanelHPLevel_ov000_02174e34((int)arg0, (signed char)arg1);
     ((OBJSpriteSet*)((char*)arg0 + 0x11c))->DrawMetatile((OBJSpriteSet::Metatile*)(var1));
 }
 #endif

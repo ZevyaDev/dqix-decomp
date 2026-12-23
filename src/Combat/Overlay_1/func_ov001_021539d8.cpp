@@ -155,7 +155,7 @@ void func_ov001_0215ab54(int arg0, int arg1, int arg2);
 struct Struct_ov001_021539d8* FindNPCById_0203df78(void* npcManager, int id);
 int FindNPCIndexById_0203dfdc(void* npcManager, int id);
 void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, struct Struct_ov001_021539d8_11* object);
-SafeAllocator* func_ov001_0215aab8(void);
+SafeAllocator* GetEventAllocator_ov001_0215aab8(void);
 void _ZN8Object3D10InitializeEv(struct Struct_ov001_021539d8_11* arg0);
 void _ZN8Object3D11MakeVisibleEv(struct Struct_ov001_021539d8_11* arg0);
 void _ZN8Object3D10MakeHiddenEv(struct Struct_ov001_021539d8_11* arg0);
@@ -331,7 +331,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                     isCCHROrCMOTArchive = 1;
                 }
             }
-            archiveAllocator = func_ov001_0215aab8();
+            archiveAllocator = GetEventAllocator_ov001_0215aab8();
             loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileSize);
             struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)archiveAllocator->Allocate(0xac);
             if (object == 0) {
@@ -431,7 +431,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            allocator = func_ov001_0215aab8();
+            allocator = GetEventAllocator_ov001_0215aab8();
             loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileSize);
             npc = (struct Struct_ov001_021539d8*)allocator->Allocate(0x20);
             placement = allocator->Allocate(0x78);
@@ -495,7 +495,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            allocator = func_ov001_0215aab8();
+            allocator = GetEventAllocator_ov001_0215aab8();
             loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &narcBuffer, &narcFileSize);
             object = (struct Struct_ov001_021539d8_11*)allocator->Allocate(0xac);
             if (object == 0) {
@@ -545,7 +545,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            modelAllocator = func_ov001_0215aab8();
+            modelAllocator = GetEventAllocator_ov001_0215aab8();
             loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &modelLength);
             struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)modelAllocator->Allocate(0xac);
             if (object == 0) {
@@ -576,7 +576,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 break;
             }
-            chrAllocator = func_ov001_0215aab8();
+            chrAllocator = GetEventAllocator_ov001_0215aab8();
             loader->GetLoadedFileByID(actorEntry->loadTaskId_2c_, &fileData, &fileSize);
             struct Struct_ov001_021539d8_11* object = (struct Struct_ov001_021539d8_11*)chrAllocator->Allocate(0xac);
             if (object == 0) {
@@ -622,7 +622,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                         struct Struct_ov001_021539d8_8 loadInfo;
                         void* fileData;
                         unsigned int fileSize;
-                        SafeAllocator* allocator = func_ov001_0215aab8();
+                        SafeAllocator* allocator = GetEventAllocator_ov001_0215aab8();
                         int animationType;
 
                         loader->GetLoadedFileByID(animationFile->loadTaskId_24_, &fileData, &fileSize);

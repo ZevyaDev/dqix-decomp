@@ -8,7 +8,7 @@ extern "C" void RestoreVCounterInterrupt_020d8694(void);
 void SleepCurrentContext(unsigned int);
 extern "C" int GetLocalWirelessLinkState_0202d6a8(void);
 extern "C" void func_0202dd98(void);
-extern "C" int func_0202df10();
+extern "C" int ShutDownLocalWirelessLink_0202df10();
 
 // USA: StopLocalWireless_0202b0f4
 extern "C" ARM unsigned char StopLocalWireless_0202b0f4(int* wireless) {
@@ -47,7 +47,7 @@ extern "C" ARM unsigned char StopLocalWireless_0202b0f4(int* wireless) {
                 return (unsigned char)status;
             }
         }
-        func_0202df10();
+        ShutDownLocalWirelessLink_0202df10();
     }
     ResetLocalWireless_0202aec0(wireless);
     RestoreVCounterInterrupt_020d8694();

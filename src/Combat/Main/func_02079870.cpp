@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_02079870
-extern "C" ARM void func_02079870(char* arg0) {
-    memset(arg0, 0, 0xc);
-    memset(arg0 + 0xc, 0, 0xc);
-    memset(arg0 + 0x18, 0, 0xc);
-    memset(arg0 + 0x24, 0, 0xc);
+// USA: ClearActionTables_02079870
+extern "C" ARM void ClearActionTables_02079870(char* actionTables) {
+    memset(actionTables, 0, 0xc);
+    memset(actionTables + 0xc, 0, 0xc);
+    memset(actionTables + 0x18, 0, 0xc);
+    memset(actionTables + 0x24, 0, 0xc);
 }

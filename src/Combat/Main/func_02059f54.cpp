@@ -52,7 +52,7 @@ extern "C" ARM void DrawEffectSlot_02059f54(unsigned char* effectSlot, int objec
     if (*(int*)(effectSlot + 0xac) == 0) {
         _ZN8Object3D4DrawEb(effectSlot, slot->unknown_cc_2_);
     } else {
-        func_0205578c((int*)effectSlot);
+        DrawEffectParticles_0205578c((int*)effectSlot);
     }
 
     if (slot->isViewRelative_cc_3_) {

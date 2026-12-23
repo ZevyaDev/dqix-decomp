@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov016_0218f4f0(unsigned int arg0);
+extern "C" void* AllocateMovieFileReaderMemory_ov016_0218f4f0(unsigned int size);
 extern "C" int InitMovieFileReader_ov016_0218f508(void* reader, void* machine);
-extern "C" void* func_ov016_0218e7a4(unsigned int arg0);
+extern "C" void* AllocateMovieDecoderMemory_ov016_0218e7a4(unsigned int size);
 extern "C" void* InitMovieDecoder_ov016_0218e7bc(void* decoder);
 extern "C" int OpenMovieDecoder_ov016_0218e528(int decoder, int reader, int pictureBufferCount);
 extern "C" void DestroyMovieDecoder_ov016_0218e7ec(void* decoder);
-extern "C" void func_ov016_0218e7b0(void* arg0);
+extern "C" void FreeMovieDecoderMemory_ov016_0218e7b0(void* decoder);
 
 extern int data_ov016_0219d07c;
 extern int gMovieFileReaderVtable_ov016_0219d0a0;
@@ -20,7 +20,7 @@ struct Struct_ov016_0218e558 {
 
 // USA: CreateMovieDecoder_ov016_0218e558
 extern "C" ARM int CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount) {
-    Struct_ov016_0218e558* reader = (Struct_ov016_0218e558*)func_ov016_0218f4f0(0x14);
+    Struct_ov016_0218e558* reader = (Struct_ov016_0218e558*)AllocateMovieFileReaderMemory_ov016_0218f4f0(0x14);
     if (reader != 0) {
         *(void**)reader = &data_ov016_0219d07c;
         reader->fileSize_4_ = 0;
@@ -40,7 +40,7 @@ extern "C" ARM int CreateMovieDecoder_ov016_0218e558(void* machine, int pictureB
         return 0;
     }
 
-    void* decoder = func_ov016_0218e7a4(
+    void* decoder = AllocateMovieDecoderMemory_ov016_0218e7a4(
 #if defined(jpn)
         0xd4
 #else
@@ -55,7 +55,7 @@ extern "C" ARM int CreateMovieDecoder_ov016_0218e558(void* machine, int pictureB
     case 0:
         if (decoder != 0) {
             DestroyMovieDecoder_ov016_0218e7ec(decoder);
-            func_ov016_0218e7b0(decoder);
+            FreeMovieDecoderMemory_ov016_0218e7b0(decoder);
         }
         return 0;
     }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020bec74
-extern "C" ARM void func_020bec74(int* arg0) {
-    *arg0 = 0;
+// USA: ClearSoundStreamHandle_020bec74
+extern "C" ARM void ClearSoundStreamHandle_020bec74(int* handle) {
+    *handle = 0;
 }

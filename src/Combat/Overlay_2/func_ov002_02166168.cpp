@@ -28,7 +28,7 @@ extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *qu
 extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
 extern "C" int func_ov002_02161920(void *arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" void func_ov017_021c1798(GameResources *arg0, unsigned char arg1);
+extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources *gameResources, unsigned char arg1);
 extern "C" void SaveMenuCursors_ov002_0215a878(char *menu);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" void func_ov017_021bff8c(int arg0, int arg1);
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
                     break;
                 case 4:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                    func_ov017_021c1798(var1, 1);
+                    QueueProfileSettingsTask_ov017_021c1798(var1, 1);
                     SaveMenuCursors_ov002_0215a878(arg0);
                     *(int *) (arg0 + 0x1a80) = 0x2e;
                     *(int *) (arg0 + 0x1a88) = 0;
@@ -219,7 +219,7 @@ extern "C" ARM void func_ov002_02166168(char *arg0) {
                     break;
                 case 4:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                    func_ov017_021c1798(var15, 1);
+                    QueueProfileSettingsTask_ov017_021c1798(var15, 1);
                     SaveMenuCursors_ov002_0215a878(arg0);
                     *(int *) (arg0 + 0x1bb8) = 0x2b;
                     *(int *) (arg0 + 0x1bc0) = 0;

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_020960cc
-extern "C" ARM void func_020960cc(int arg0, unsigned char* arg1, int arg2) {
-    if (arg2 > 0xcc) return;
-    if (arg2 < 0) return;
-    arg1[arg2 >> 3] &= ~(unsigned char)(1 << (arg2 & 7));
+// USA: ClearQuestBit_020960cc
+extern "C" ARM void ClearQuestBit_020960cc(int questManager, unsigned char* questBits, int questId) {
+    if (questId > 0xcc) return;
+    if (questId < 0) return;
+    questBits[questId >> 3] &= ~(unsigned char)(1 << (questId & 7));
 }

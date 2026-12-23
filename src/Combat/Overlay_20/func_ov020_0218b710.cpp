@@ -105,7 +105,7 @@ extern "C" void func_ov020_0218d8d8(Struct_ov020_0218b710_3* arg0);
 extern "C" int IsSceneBrightnessFading_ov020_0218d898(void* scene);
 extern "C" void UpdateSceneBrightness_ov020_0218d644(void* scene);
 extern "C" void UpdateSceneTimer_ov020_0218d854(void* scene);
-extern "C" void func_ov020_0218c7bc(int, int, int, int, int);
+extern "C" void SetBG1Control_ov020_0218c7bc(int, int, int, int, int);
 extern "C" void func_ov020_0218cd98(void* arg0);
 extern "C" void func_ov020_0218cf8c(void* arg0);
 extern "C" void func_ov020_0218d32c(void* arg0, int arg1);
@@ -290,7 +290,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         ((BGLayer*)((BGLayer_02020cb8*)scene->bgLayer_370_))->Reset();
         InitTextWindow_0204c684(scene->textWindow_390_);
         MapVRAMBanksToMainBG(4);
-        func_ov020_0218c7bc(0, 0, 1, 1, 0);
+        SetBG1Control_ov020_0218c7bc(0, 0, 1, 1, 0);
         ((BGLayer*)((unsigned char*)scene->bgLayer_370_))->ConfigureTextMode(0);
         scene->screenAndBGIndex_38c_.unknown_0_0_ = 0;
         scene->screenAndBGIndex_38c_.bgIndex_0_4_ = 1;

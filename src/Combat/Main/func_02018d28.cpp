@@ -23,7 +23,7 @@ extern char data_020ef260[];
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* _ZN7Model3DC1Ev(void*);
 extern "C" void* _ZN7Model3DD1Ev(void*);
-extern "C" void func_02018f30(unsigned char*);
+extern "C" void SetZoneModelsDiffuseColor_02018f30(unsigned char*);
 
 // USA: func_02018d28
 extern "C" ARM void func_02018d28(Zone3D* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_02018d28(Zone3D* arg0, SafeAllocator* arg1, void* arg2,
         var10++;
     }
 
-    func_02018f30((unsigned char*)arg0);
+    SetZoneModelsDiffuseColor_02018f30((unsigned char*)arg0);
     _ZN7Model3DD1Ev(&var6);
     _ZN7Model3DD1Ev(&var5);
 }

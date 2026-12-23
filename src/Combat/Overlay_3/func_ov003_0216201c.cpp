@@ -64,7 +64,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
-extern "C" int func_ov003_02160b84(void *);
+extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_02160c58(Struct_ov003_02154af4_3 *, short *, short *);
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
             switch (arg0->unknown_48a_) {
                 case 0xb4:
                 case 0xb7:
-                    int var6 = func_ov003_02160b84(arg0);
+                    int var6 = CountCharactersOutsideParty_ov003_02160b84(arg0);
                     var6 += var1[0xf7c];
                     if (var6 == 4) {
                         arg0->unknown_484_ = 6;

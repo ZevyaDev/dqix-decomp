@@ -43,7 +43,7 @@ extern "C" void LoadNounTable_020e5604(void*, SafeAllocator*, void*, unsigned in
 extern "C" Struct_ov004_02163944_3* GetZone3D_02012fe4();
 extern "C" void SetTreasureMapInfoTextShown_02026420(unsigned char*, unsigned char);
 extern "C" void SetTreasureMapInfoAllocator_020263dc(unsigned char*, void*);
-extern "C" void func_020dc3b8();
+extern "C" void ShowTreasureMapDisplay_020dc3b8();
 void SetSubBrightness(GameResources*, int, int);
 extern "C" void func_ov004_021636b0(void*, const char*);
 extern "C" char* GetMessageWindow_020421a0();
@@ -95,7 +95,7 @@ extern "C" ARM int func_ov004_02163944(void* arg0) {
     strcpy(gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_18ff_, var10->unknown_26_);
     SetTreasureMapInfoTextShown_02026420((unsigned char*)var11, 1);
     SetTreasureMapInfoAllocator_020263dc((unsigned char*)var11, var1);
-    func_020dc3b8();
+    ShowTreasureMapDisplay_020dc3b8();
     GameResources* var12 = GetGameResources();
     if (IsBrightnessWithinValidRange((GameResources*)var12, true)) SetSubBrightness(var12, -16, 0);
     func_ov004_021636b0(arg0, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var5].mapImageName_);

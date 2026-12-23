@@ -9,16 +9,16 @@
 
 struct Struct_0214e34c {
     unsigned char unknown_0_[(IS_JPN ? 0xf0 : 0x150)];
-    unsigned char unknown_150_;
+    unsigned char countAndFlags_150_;
     unsigned char unknown_151_;
-    unsigned short unknown_152_;
+    unsigned short remainingTimeMs_152_;
 };
 
-// USA: func_020d7a5c
-extern "C" ARM void func_020d7a5c(struct Struct_0214e34c* arg0) {
-    memset(arg0, 0, (IS_JPN ? 0xf0 : 0x150));
-    arg0->unknown_150_ &= ~0x3f;
-    arg0->unknown_152_ = 0;
-    arg0->unknown_150_ &= ~0x40;
-    arg0->unknown_150_ &= ~0x80;
+// USA: ResetTimedMessageQueue_020d7a5c
+extern "C" ARM void ResetTimedMessageQueue_020d7a5c(struct Struct_0214e34c* queue) {
+    memset(queue, 0, (IS_JPN ? 0xf0 : 0x150));
+    queue->countAndFlags_150_ &= ~0x3f;
+    queue->remainingTimeMs_152_ = 0;
+    queue->countAndFlags_150_ &= ~0x40;
+    queue->countAndFlags_150_ &= ~0x80;
 }

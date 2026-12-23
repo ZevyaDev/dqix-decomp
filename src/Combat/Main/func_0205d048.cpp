@@ -2,7 +2,7 @@
 #include "Graphics/BGLayer.h"
 
 struct Struct_0205c53c;
-extern "C" void func_0205c564(struct Struct_0205c53c* arg0);
+extern "C" void InitMenuCursors_0205c564(struct Struct_0205c53c* cursors);
 struct TextWindow_0204c754;
 extern "C" void ResetTextWindow_0204c754(struct TextWindow_0204c754* textWindow);
 struct BGLayer_02020cb8_3;
@@ -19,7 +19,7 @@ struct TextWindowManager_0205d048 {
 
 // USA: ResetTextWindowManager_0205d048
 extern "C" ARM void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d048* windowManager) {
-    func_0205c564((struct Struct_0205c53c*)windowManager);
+    InitMenuCursors_0205c564((struct Struct_0205c53c*)windowManager);
     if (windowManager->pTextWindows_9c_ != 0 && windowManager->textWindowCapacity_b3_ != 0) {
         unsigned char i;
         for (i = 0; i < windowManager->textWindowCapacity_b3_; i++) {

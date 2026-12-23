@@ -5,25 +5,25 @@ unsigned int SetIRQInterruptState(int mask);
 
 struct Struct_02112780_6 {
     unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int finishedBatchNumber_4_;
 };
 extern struct Struct_02112780_6 gSoundCommandQueue_02112780;
 
 
-// USA: func_020d2718
-extern "C" ARM int func_020d2718(unsigned int arg0) {
-    unsigned int var0 = DisableIRQInterrupts();
-    unsigned int var1 = gSoundCommandQueue_02112780.unknown_4_;
-    int var2;
-    if (arg0 > var1) {
-        if ((arg0 - var1) < 0x80000000u) {
-            var2 = 0;
+// USA: IsSoundCommandBatchDone_020d2718
+extern "C" ARM int IsSoundCommandBatchDone_020d2718(unsigned int batchNumber) {
+    unsigned int priorState = DisableIRQInterrupts();
+    unsigned int finishedBatchNumber = gSoundCommandQueue_02112780.finishedBatchNumber_4_;
+    int isDone;
+    if (batchNumber > finishedBatchNumber) {
+        if ((batchNumber - finishedBatchNumber) < 0x80000000u) {
+            isDone = 0;
         } else {
-            var2 = 1;
+            isDone = 1;
         }
     } else {
-        var2 = (var1 - arg0) < 0x80000000u;
+        isDone = (finishedBatchNumber - batchNumber) < 0x80000000u;
     }
-    SetIRQInterruptState(var0);
-    return var2;
+    SetIRQInterruptState(priorState);
+    return isDone;
 }

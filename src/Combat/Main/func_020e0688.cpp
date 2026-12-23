@@ -29,7 +29,7 @@ struct Struct_020e0688_2 {
 struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" void* func_020d6c00(void);
-extern "C" void func_02022b90(void* arg0, int* arg1);
+extern "C" void RemoveLoadTask_02022b90(void* arg0, int* taskId);
 extern "C" void WaitForVBlank_020c9820(void);
 
 struct PacEntry_02020cb8_4;
@@ -106,7 +106,7 @@ extern "C" ARM void func_020e0688(struct Struct_020e0688_2* arg0) {
         ((BGLayer*)((struct BGLayer_02020cb8_3*)&var7))->MaybeDestroy();
     }
 
-    func_02022b90(arg0, &arg0->unknown_a0c_);
+    RemoveLoadTask_02022b90(arg0, &arg0->unknown_a0c_);
     arg0->unknown_55c_ = 1;
     arg0->unknown_9c5_ = 0;
 }
