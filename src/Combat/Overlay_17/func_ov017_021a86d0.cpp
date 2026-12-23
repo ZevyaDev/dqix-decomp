@@ -14,37 +14,37 @@ enum { Enum_ov017_021a86d0_5120 = 0x1400, Enum_ov017_021a86d0_736 = 0x2e0, Enum_
 struct Struct_ov017_021a86d0_2 {
     char unknown_0_[0x4];
     unsigned char unknown_4_[0x1c];
-    unsigned char unknown_20_[0x50];
-    unsigned char unknown_70_[0x40];
-    unsigned char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char touchMenuCursor_20_[0x50];
+    unsigned char keyMenuCursor_70_[0x40];
+    unsigned char isTouchMenuCursorEnabled_b0_;
+    unsigned char isKeyMenuCursorEnabled_b1_;
     char unknown_b2_[2];
-    short unknown_b4_;
-    short unknown_b6_;
-    short unknown_b8_;
-    short unknown_ba_;
+    short x_b4_;
+    short y_b6_;
+    short width_b8_;
+    short height_ba_;
     char unknown_bc_[Enum_ov017_021a86d0_607 - 0xe8];
-    unsigned char unknown_233_;
-    unsigned char unknown_234_;
+    unsigned char isVisible_233_;
+    unsigned char isEnabled_234_;
     char unknown_235_[3];
 };
 
 struct Struct_ov017_021a86d0 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    unsigned char unknown_18_[5];
+    int step_8_;
+    int currentStopId_c_;
+    int selectedStopId_10_;
+    int isSterling_14_;
+    unsigned char stopIds_18_[5];
     char unknown_1d_[3];
-    int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
-    unsigned char unknown_2c_[Enum_ov017_021a86d0_612 - 0x2c];
-    unsigned char unknown_264_[0x14];
-    unsigned char unknown_278_[0x10];
+    int stopCount_20_;
+    int savedMainScreenLayers_24_;
+    int loadTaskId_28_;
+    unsigned char choiceList_2c_[Enum_ov017_021a86d0_612 - 0x2c];
+    unsigned char allocator_264_[0x14];
+    unsigned char stringList_278_[0x10];
 };
 
 extern "C" char* GetMessageWindow_020421a0(void);
@@ -104,7 +104,7 @@ extern "C" void func_0205ce50(unsigned char* arg0);
 extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" void func_ov017_021d1c2c(unsigned char, unsigned short);
 extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
@@ -136,345 +136,345 @@ static inline void inline_ov017_021a86d0_2(unsigned int arg0) {
     *(volatile unsigned int*)0x4000000 = (*(volatile unsigned int*)0x4000000 & ~0x1f00) | (arg0 << 8);
 }
 
-// USA: func_ov017_021a86d0
-extern "C" ARM void func_ov017_021a86d0(Struct_ov017_021a86d0* arg0, void* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    char* var1 = GetMessageWindow_020421a0();
-    char* var2 = GetZone3D_02012fe4();
-    Struct_ov017_021a86d0_2* var3 = (Struct_ov017_021a86d0_2*)arg0->unknown_2c_;
-    UpdateChoiceList_0205c904(arg0->unknown_2c_, var0->GetTickCount());
+// USA: UpdateStarflightStopMenuTask_ov017_021a86d0
+extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021a86d0* task, void* queue) {
+    GameState* gameState = GameState::GetInstance();
+    char* messageWindow = GetMessageWindow_020421a0();
+    char* zone3D = GetZone3D_02012fe4();
+    Struct_ov017_021a86d0_2* choiceList = (Struct_ov017_021a86d0_2*)task->choiceList_2c_;
+    UpdateChoiceList_0205c904(task->choiceList_2c_, gameState->GetTickCount());
 
-    if (arg0->unknown_8_ == 0) {
+    if (task->step_8_ == 0) {
         ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());
-        arg0->unknown_24_ = inline_ov017_021a86d0();
+        task->savedMainScreenLayers_24_ = inline_ov017_021a86d0();
         inline_ov017_021a86d0_2(0x11);
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var0->GetProtagonist(), 1);
+        DisablePlayerControl_020397cc((Struct_02018300_3*)gameState->GetProtagonist(), 1);
         SetFlags04(GetGameResources(), 0x40);
         ColorEffect_ConfigureAlphaBlend((void*)0x4000050, 0x10, 1, 0x1f, 0);
-        void* var4 = GetNPCManager_0203cf4c();
-        void* var5 = NULL;
-        if (arg0->unknown_14_ == 0) {
-            var5 = FindNPCById_0203df78(var4, 2);
-        } else if (arg0->unknown_14_ == 1) {
-            var5 = FindNPCById_0203df78(var4, 0xcb);
+        void* npcManager = GetNPCManager_0203cf4c();
+        void* npc = NULL;
+        if (task->isSterling_14_ == 0) {
+            npc = FindNPCById_0203df78(npcManager, 2);
+        } else if (task->isSterling_14_ == 1) {
+            npc = FindNPCById_0203df78(npcManager, 0xcb);
         }
-        if (var5 != NULL) {
-            GameObject* var6 = var0->GetUnknownGameObject();
-            Vector3fix var7 = GetNPCPosition_020406f8(var5);
-            Vector3fix var8;
-            Vector3fix_Subtract(&var6->obj3D_.position_, &var7, &var8);
-            Vector3fix_Normalize(&var8, &var8);
-            int var9 = fix32_Atan2(var8.x, var8.z);
-            if (var9 < 0) {
-                var9 += 0x6488;
+        if (npc != NULL) {
+            GameObject* currentLeader = gameState->GetUnknownGameObject();
+            Vector3fix npcPosition = GetNPCPosition_020406f8(npc);
+            Vector3fix directionToLeader;
+            Vector3fix_Subtract(&currentLeader->obj3D_.position_, &npcPosition, &directionToLeader);
+            Vector3fix_Normalize(&directionToLeader, &directionToLeader);
+            int angle = fix32_Atan2(directionToLeader.x, directionToLeader.z);
+            if (angle < 0) {
+                angle += 0x6488;
             }
-            SetNPCFacing_02040af0((NPC_0203dce4*)var5, var9);
+            SetNPCFacing_02040af0((NPC_0203dce4*)npc, angle);
         }
-        FontLoader_0208cb08* var10 = GetFontLoader_02094a00();
-        RequestSingleFontLoad_02094b30(var10, 0x205, 0);
-        if (UpdateFontLoad_02094b4c(var10)) {
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        RequestSingleFontLoad_02094b30(fontLoader, 0x205, 0);
+        if (UpdateFontLoad_02094b4c(fontLoader)) {
 #if defined(jpn)
-            arg0->unknown_28_ = ((BackgroundLoader*)BackgroundLoader::GetInstance())->QueueLoadFile(data_ov017_021d7c0c, (SafeAllocator*)NULL);
+            task->loadTaskId_28_ = ((BackgroundLoader*)BackgroundLoader::GetInstance())->QueueLoadFile(data_ov017_021d7c0c, (SafeAllocator*)NULL);
 #else
-            arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d77f0, data_ov017_021d780a, NULL);
+            task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d77f0, data_ov017_021d780a, NULL);
 #endif
-            ((SafeAllocator*)arg0->unknown_264_)->CreateTypeA(AllocateRoundedSize_02012d88((AllocatorUnion*)gMainHeap_02114e20, Enum_ov017_021a86d0_5120), Enum_ov017_021a86d0_5120);
-            arg0->unknown_8_ = 1;
+            ((SafeAllocator*)task->allocator_264_)->CreateTypeA(AllocateRoundedSize_02012d88((AllocatorUnion*)gMainHeap_02114e20, Enum_ov017_021a86d0_5120), Enum_ov017_021a86d0_5120);
+            task->step_8_ = 1;
         }
-    } else if (arg0->unknown_8_ == 1) {
-        void* var11 = BackgroundLoader::GetInstance();
-        if (((BackgroundLoader*)var11)->GetTaskStatus(arg0->unknown_28_)) {
-            void* var12;
-            unsigned int var13;
-            ((BackgroundLoader*)var11)->GetLoadedFileByID(arg0->unknown_28_, &var12, &var13);
-            ((SafeAllocator*)arg0->unknown_264_)->Reset();
-            ((StringList*)(arg0->unknown_278_))->LoadFromMemory((SafeAllocator*)(arg0->unknown_264_), (const void*)(var12), var13);
-            ((BackgroundLoader*)var11)->RemoveTask(arg0->unknown_28_);
-            arg0->unknown_28_ = -1;
-            SetMessageString_02046574((Struct_02046574_2*)var1, 0, *(char**)((char*)var0->GetProtagonist() + 0x134));
+    } else if (task->step_8_ == 1) {
+        void* backgroundLoader = BackgroundLoader::GetInstance();
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(task->loadTaskId_28_)) {
+            void* fileData;
+            unsigned int fileSize;
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(task->loadTaskId_28_, &fileData, &fileSize);
+            ((SafeAllocator*)task->allocator_264_)->Reset();
+            ((StringList*)(task->stringList_278_))->LoadFromMemory((SafeAllocator*)(task->allocator_264_), (const void*)(fileData), fileSize);
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(task->loadTaskId_28_);
+            task->loadTaskId_28_ = -1;
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, *(char**)((char*)gameState->GetProtagonist() + 0x134));
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            func_ov017_021a933c(arg0, 0x64);
-            *(int*)(var1 + Enum_ov017_021a86d0_2456) = 1;
-            arg0->unknown_8_ = 2;
+            func_ov017_021a933c(task, 0x64);
+            *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
+            task->step_8_ = 2;
         }
-    } else if (arg0->unknown_8_ == 2) {
-        if (*(int*)(var1 + Enum_ov017_021a86d0_2464) == 3) {
-            arg0->unknown_20_ = 0;
-            for (int var14 = 0; var14 < 5; var14++) {
-                if (arg0->unknown_18_[var14]) {
-                    arg0->unknown_20_++;
+    } else if (task->step_8_ == 2) {
+        if (*(int*)(messageWindow + Enum_ov017_021a86d0_2464) == 3) {
+            task->stopCount_20_ = 0;
+            for (int i = 0; i < 5; i++) {
+                if (task->stopIds_18_[i]) {
+                    task->stopCount_20_++;
                 }
             }
-            InitChoiceList_0205c790((char*)arg0->unknown_2c_);
-            var3->unknown_b1_ = 1;
-            var3->unknown_b0_ = 1;
-            int var15 = arg0->unknown_20_;
-            SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)var3->unknown_20_, 1, var15 + 1, 0);
-            SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)var3->unknown_70_, 1, var15 + 1, 0);
-            SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)var3->unknown_20_, var15 + 1);
-            SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)var3->unknown_70_, var15 + 1);
-            int var16 = 0;
-            for (int var17 = 0; var17 < arg0->unknown_20_; var17++) {
-                if (arg0->unknown_18_[var17] == 4) {
-                    var16 = 0xc;
+            InitChoiceList_0205c790((char*)task->choiceList_2c_);
+            choiceList->isKeyMenuCursorEnabled_b1_ = 1;
+            choiceList->isTouchMenuCursorEnabled_b0_ = 1;
+            int stopCount = task->stopCount_20_;
+            SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)choiceList->touchMenuCursor_20_, 1, stopCount + 1, 0);
+            SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)choiceList->keyMenuCursor_70_, 1, stopCount + 1, 0);
+            SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)choiceList->touchMenuCursor_20_, stopCount + 1);
+            SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)choiceList->keyMenuCursor_70_, stopCount + 1);
+            int xOffset = 0;
+            for (int i = 0; i < task->stopCount_20_; i++) {
+                if (task->stopIds_18_[i] == 4) {
+                    xOffset = 0xc;
                 }
-                AddChoiceListEntry_0205cb74((char*)arg0->unknown_2c_, (int)(((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_278_))->GetString(arg0->unknown_18_[var17]))));
+                AddChoiceListEntry_0205cb74((char*)task->choiceList_2c_, (int)(((void*)((StringList*)((Struct_0201099c_3*)task->stringList_278_))->GetString(task->stopIds_18_[i]))));
             }
-            AddChoiceListEntry_0205cb74((char*)arg0->unknown_2c_, (int)(((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_278_))->GetString(6))));
-            int var18 = arg0->unknown_20_;
-            int var19 = 0x60 - (var18 + 1) * 0xe;
-            if (var18 == 2) {
-                var19 = 0x38;
+            AddChoiceListEntry_0205cb74((char*)task->choiceList_2c_, (int)(((void*)((StringList*)((Struct_0201099c_3*)task->stringList_278_))->GetString(6))));
+            int layoutStopCount = task->stopCount_20_;
+            int listY = 0x60 - (layoutStopCount + 1) * 0xe;
+            if (layoutStopCount == 2) {
+                listY = 0x38;
             }
-            if (var18 == 4) {
-                var19 = 0x18;
+            if (layoutStopCount == 4) {
+                listY = 0x18;
             }
-            var3->unknown_b4_ = 0x9e - var16;
-            var3->unknown_b6_ = var19;
+            choiceList->x_b4_ = 0x9e - xOffset;
+            choiceList->y_b6_ = listY;
 #if defined(jpn)
-            func_0205dfa8(arg0->unknown_2c_);
+            func_0205dfa8(task->choiceList_2c_);
 #else
-            func_0205cc50(arg0->unknown_2c_, 0, -4);
+            func_0205cc50(task->choiceList_2c_, 0, -4);
 #endif
-            short var20 = *(short*)(var1 + Enum_ov017_021a86d0_2324);
-            short var21 = *(short*)(var1 + Enum_ov017_021a86d0_2328);
-            short var22 = *(short*)(var1 + Enum_ov017_021a86d0_2326);
-            short var23 = var3->unknown_b8_;
-            short var24 = var3->unknown_ba_;
-            var3->unknown_b4_ = var20 + var21 - var23;
-            var3->unknown_b6_ = var22 - var24;
+            short windowX = *(short*)(messageWindow + Enum_ov017_021a86d0_2324);
+            short windowWidth = *(short*)(messageWindow + Enum_ov017_021a86d0_2328);
+            short windowY = *(short*)(messageWindow + Enum_ov017_021a86d0_2326);
+            short listWidth = choiceList->width_b8_;
+            short listHeight = choiceList->height_ba_;
+            choiceList->x_b4_ = windowX + windowWidth - listWidth;
+            choiceList->y_b6_ = windowY - listHeight;
 #if defined(jpn)
-            func_0205dfa8(arg0->unknown_2c_);
+            func_0205dfa8(task->choiceList_2c_);
 #else
-            func_0205cc50(arg0->unknown_2c_, 0, -4);
+            func_0205cc50(task->choiceList_2c_, 0, -4);
 #endif
-            SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)var3->unknown_20_, 0);
-            SetMenuCursorIndex_0205bb04(var3->unknown_70_, 0);
-            var3->unknown_234_ = 1;
-            func_0205c77c((Struct_0205c77c*)var3->unknown_4_, 1);
-            var3->unknown_233_ = 1;
-            var3->unknown_234_ = 1;
-            func_0205c77c((Struct_0205c77c*)var3->unknown_4_, 1);
-            OpenChoiceList_0205cd28(arg0->unknown_2c_);
-            arg0->unknown_8_ = 3;
+            SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)choiceList->touchMenuCursor_20_, 0);
+            SetMenuCursorIndex_0205bb04(choiceList->keyMenuCursor_70_, 0);
+            choiceList->isEnabled_234_ = 1;
+            func_0205c77c((Struct_0205c77c*)choiceList->unknown_4_, 1);
+            choiceList->isVisible_233_ = 1;
+            choiceList->isEnabled_234_ = 1;
+            func_0205c77c((Struct_0205c77c*)choiceList->unknown_4_, 1);
+            OpenChoiceList_0205cd28(task->choiceList_2c_);
+            task->step_8_ = 3;
         }
-    } else if (arg0->unknown_8_ == 3) {
-        void* var25 = *(void**)(var1 + Enum_ov017_021a86d0_736);
-        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)var25))->UpdateAll(var0->GetTickCount());
-        var1[Enum_ov017_021a86d0_6574] = 0;
-        int var26 = GetChoiceListEntryTouchedAgain_0205cecc(arg0->unknown_2c_);
+    } else if (task->step_8_ == 3) {
+        void* spriteList = *(void**)(messageWindow + Enum_ov017_021a86d0_736);
+        ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)spriteList))->UpdateAll(gameState->GetTickCount());
+        messageWindow[Enum_ov017_021a86d0_6574] = 0;
+        int choice = GetChoiceListEntryTouchedAgain_0205cecc(task->choiceList_2c_);
         if (g_keyManager.TestKeysPressed(1)) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            var26 = GetChoiceListCursorIndex_0205cb64(arg0->unknown_2c_);
+            choice = GetChoiceListCursorIndex_0205cb64(task->choiceList_2c_);
         } else if (g_keyManager.TestKeysPressed(2)) {
-            var26 = -2;
+            choice = -2;
         }
-        if (arg0->unknown_20_ > var26 && var26 >= 0) {
-            arg0->unknown_10_ = arg0->unknown_18_[var26];
-            arg0->unknown_8_ = 5;
-        } else if (var26 != -1) {
-            arg0->unknown_8_ = 4;
+        if (task->stopCount_20_ > choice && choice >= 0) {
+            task->selectedStopId_10_ = task->stopIds_18_[choice];
+            task->step_8_ = 5;
+        } else if (choice != -1) {
+            task->step_8_ = 4;
         }
-    } else if (arg0->unknown_8_ == 4) {
-        ResetMessageWindow_02043204(var1);
-        arg0->unknown_8_ = 100;
-    } else if (arg0->unknown_8_ == 5) {
-        arg0->unknown_c_ = *(unsigned short*)(var2 + Enum_ov017_021a86d0_10164);
-        if (arg0->unknown_10_ == arg0->unknown_c_) {
-            *(int*)(var1 + Enum_ov017_021a86d0_2456) = 1;
-            func_ov017_021a933c(arg0, 0x65);
-            func_0205ce50(arg0->unknown_2c_);
-            arg0->unknown_8_ = 6;
+    } else if (task->step_8_ == 4) {
+        ResetMessageWindow_02043204(messageWindow);
+        task->step_8_ = 100;
+    } else if (task->step_8_ == 5) {
+        task->currentStopId_c_ = *(unsigned short*)(zone3D + Enum_ov017_021a86d0_10164);
+        if (task->selectedStopId_10_ == task->currentStopId_c_) {
+            *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
+            func_ov017_021a933c(task, 0x65);
+            func_0205ce50(task->choiceList_2c_);
+            task->step_8_ = 6;
         } else {
-            arg0->unknown_8_ = 99;
-            func_ov017_021a86d0(arg0, arg1);
+            task->step_8_ = 99;
+            UpdateStarflightStopMenuTask_ov017_021a86d0(task, queue);
         }
-    } else if (arg0->unknown_8_ == 6) {
-        if (*(int*)(var1 + Enum_ov017_021a86d0_2464) == 0) {
-            *(int*)(var1 + Enum_ov017_021a86d0_2456) = 1;
-            if (GetMessageChoice_020457e0(var1) == 0) {
-                func_ov017_021a933c(arg0, 0x66);
-                arg0->unknown_8_ = 7;
-            } else if (GetMessageChoice_020457e0(var1) == 1) {
-                func_ov017_021a933c(arg0, 0x67);
-                arg0->unknown_8_ = 2;
+    } else if (task->step_8_ == 6) {
+        if (*(int*)(messageWindow + Enum_ov017_021a86d0_2464) == 0) {
+            *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                func_ov017_021a933c(task, 0x66);
+                task->step_8_ = 7;
+            } else if (GetMessageChoice_020457e0(messageWindow) == 1) {
+                func_ov017_021a933c(task, 0x67);
+                task->step_8_ = 2;
             }
         }
-    } else if (arg0->unknown_8_ == 7) {
-        var1[Enum_ov017_021a86d0_6574] = 0;
-        if (*(int*)(var1 + Enum_ov017_021a86d0_2464) == 0) {
-            arg0->unknown_8_ = 99;
-            func_ov017_021a86d0(arg0, arg1);
+    } else if (task->step_8_ == 7) {
+        messageWindow[Enum_ov017_021a86d0_6574] = 0;
+        if (*(int*)(messageWindow + Enum_ov017_021a86d0_2464) == 0) {
+            task->step_8_ = 99;
+            UpdateStarflightStopMenuTask_ov017_021a86d0(task, queue);
         }
-    } else if (arg0->unknown_8_ == 99) {
-        int var27;
-        int var28;
-        unsigned char* var29 = func_0205ec34();
-        char* var30 = (char*)GetGameResources();
-        void* var31 = *(void**)(var30 + Enum_ov017_021a86d0_14076);
-        unsigned char* var32 = GetZoneEntry_0200fd0c(var0);
-        VectorizedMemset(var32, 0, 0x70);
-        var32[4] = 1;
-        var32[8] = 1;
-        var32[9] = 1;
-        ((signed char*)var32)[0xb] = -1;
-        *(int*)(var32 + 0x20) = -1;
-        *(int*)(var32 + 0x24) = -1;
-        *(int*)(var32 + 0x28) = -1;
-        *(int*)(var32 + 0x2c) = -1;
-        *(short*)(var32 + 0x1e) = -1;
-        var32[0xc] = 0;
-        *(short*)(var32 + 0x6c) = -1;
-        var32[7] = 1;
+    } else if (task->step_8_ == 99) {
+        int storyChapter;
+        int storyStep;
+        unsigned char* flagManager = func_0205ec34();
+        char* gameResources = (char*)GetGameResources();
+        void* queueFromGameResources = *(void**)(gameResources + Enum_ov017_021a86d0_14076);
+        unsigned char* zoneEntry = GetZoneEntry_0200fd0c(gameState);
+        VectorizedMemset(zoneEntry, 0, 0x70);
+        zoneEntry[4] = 1;
+        zoneEntry[8] = 1;
+        zoneEntry[9] = 1;
+        ((signed char*)zoneEntry)[0xb] = -1;
+        *(int*)(zoneEntry + 0x20) = -1;
+        *(int*)(zoneEntry + 0x24) = -1;
+        *(int*)(zoneEntry + 0x28) = -1;
+        *(int*)(zoneEntry + 0x2c) = -1;
+        *(short*)(zoneEntry + 0x1e) = -1;
+        zoneEntry[0xc] = 0;
+        *(short*)(zoneEntry + 0x6c) = -1;
+        zoneEntry[7] = 1;
         DisableInputForDuration_020e1154((void*)0x1f4);
-        if (arg0->unknown_c_ == arg0->unknown_10_) {
-            int var33 = 1;
-            switch (arg0->unknown_10_) {
+        if (task->currentStopId_c_ == task->selectedStopId_10_) {
+            int isFieldStop = 1;
+            switch (task->selectedStopId_10_) {
             case 0:
                 break;
             case 1:
-                var33 = 0;
-                *(unsigned short*)var32 = 0x1198;
-                *(short*)(var32 + 0x1c) = 0;
-                *(int*)(var32 + 0x10) = -0xd000;
-                *(int*)(var32 + 0x14) = 0x4333;
-                *(int*)(var32 + 0x18) = -0xd000;
+                isFieldStop = 0;
+                *(unsigned short*)zoneEntry = 0x1198;
+                *(short*)(zoneEntry + 0x1c) = 0;
+                *(int*)(zoneEntry + 0x10) = -0xd000;
+                *(int*)(zoneEntry + 0x14) = 0x4333;
+                *(int*)(zoneEntry + 0x18) = -0xd000;
                 break;
             case 2:
-                *(unsigned short*)var32 = 0x4e27;
-                *(short*)(var32 + 0x1c) = 0;
-                *(int*)(var32 + 0x10) = -0x2b000;
-                *(int*)(var32 + 0x14) = 0x14cc;
-                *(int*)(var32 + 0x18) = -0x22000;
+                *(unsigned short*)zoneEntry = 0x4e27;
+                *(short*)(zoneEntry + 0x1c) = 0;
+                *(int*)(zoneEntry + 0x10) = -0x2b000;
+                *(int*)(zoneEntry + 0x14) = 0x14cc;
+                *(int*)(zoneEntry + 0x18) = -0x22000;
                 break;
             case 4:
-                *(unsigned short*)var32 = 0x4e42;
-                *(short*)(var32 + 0x1c) = 0;
-                *(int*)(var32 + 0x10) = 0x4000;
-                *(int*)(var32 + 0x14) = 0x14cc;
-                *(int*)(var32 + 0x18) = 0x41000;
+                *(unsigned short*)zoneEntry = 0x4e42;
+                *(short*)(zoneEntry + 0x1c) = 0;
+                *(int*)(zoneEntry + 0x10) = 0x4000;
+                *(int*)(zoneEntry + 0x14) = 0x14cc;
+                *(int*)(zoneEntry + 0x18) = 0x41000;
                 break;
             case 3:
-                *(unsigned short*)var32 = 0x10cd;
-                *(short*)(var32 + 0x1c) = 0x3244;
-                var33 = 0;
-                *(int*)(var32 + 0x10) = 0;
-                *(int*)(var32 + 0x14) = -0x6ccc;
-                *(int*)(var32 + 0x18) = 0;
+                *(unsigned short*)zoneEntry = 0x10cd;
+                *(short*)(zoneEntry + 0x1c) = 0x3244;
+                isFieldStop = 0;
+                *(int*)(zoneEntry + 0x10) = 0;
+                *(int*)(zoneEntry + 0x14) = -0x6ccc;
+                *(int*)(zoneEntry + 0x18) = 0;
                 break;
             case 5:
-                *(unsigned short*)var32 = 0x1130;
-                *(short*)(var32 + 0x1c) = 0x3244;
-                var33 = 0;
-                *(int*)(var32 + 0x10) = 0;
-                *(int*)(var32 + 0x14) = -0x5ccc;
-                *(int*)(var32 + 0x18) = 0x1000;
+                *(unsigned short*)zoneEntry = 0x1130;
+                *(short*)(zoneEntry + 0x1c) = 0x3244;
+                isFieldStop = 0;
+                *(int*)(zoneEntry + 0x10) = 0;
+                *(int*)(zoneEntry + 0x14) = -0x5ccc;
+                *(int*)(zoneEntry + 0x18) = 0x1000;
                 break;
             }
-            int var34[3];
-            func_ov017_021d1c2c(arg0->unknown_10_, 0);
-            func_ov017_021d1dc0(arg0->unknown_10_, 0, var34, 0, 0);
-            SetZoneEntry_0200fcfc(var0, var32);
-            unsigned char* var35 = *(unsigned char**)(var30 + Enum_ov017_021a86d0_14092);
-            ResetZoneLoadTask_ov017_0219e310(var35, 0);
-            AppendToQueue_020469b4((Queue_0201bdac_2*)var31, (QueueNode_0201bdac*)var35);
-            if (var33) {
-                func_ov017_021a65c4(var30, 1, 0);
+            int position[3];
+            func_ov017_021d1c2c(task->selectedStopId_10_, 0);
+            func_ov017_021d1dc0(task->selectedStopId_10_, 0, position, 0, 0);
+            SetZoneEntry_0200fcfc(gameState, zoneEntry);
+            unsigned char* zoneLoadTask = *(unsigned char**)(gameResources + Enum_ov017_021a86d0_14092);
+            ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
+            AppendToQueue_020469b4((Queue_0201bdac_2*)queueFromGameResources, (QueueNode_0201bdac*)zoneLoadTask);
+            if (isFieldStop) {
+                func_ov017_021a65c4(gameResources, 1, 0);
             }
         } else {
-            unsigned char* var36 = *(unsigned char**)(var30 + Enum_ov017_021a86d0_14132);
-            ResetEventTask_ov017_021baedc(var36, 1);
-            int var37 = 0;
-            int var38 = 0;
-            switch (arg0->unknown_c_) {
+            unsigned char* eventTask = *(unsigned char**)(gameResources + Enum_ov017_021a86d0_14132);
+            ResetEventTask_ov017_021baedc(eventTask, 1);
+            int firstEventId = 0;
+            int secondEventId = 0;
+            switch (task->currentStopId_c_) {
             case 0:
                 break;
             case 2:
-                if (arg0->unknown_10_ == 4) {
-                    var37 = 0x733c;
+                if (task->selectedStopId_10_ == 4) {
+                    firstEventId = 0x733c;
                 } else {
-                    var37 = 0x734b;
+                    firstEventId = 0x734b;
                 }
                 break;
             case 4:
-                if (arg0->unknown_10_ == 2) {
-                    var37 = 0x733f;
+                if (task->selectedStopId_10_ == 2) {
+                    firstEventId = 0x733f;
                 } else {
-                    var37 = 0x734c;
+                    firstEventId = 0x734c;
                 }
                 break;
             case 1:
-                var2[Enum_ov017_021a86d0_10271] = 1;
-                var37 = 0x7342;
+                zone3D[Enum_ov017_021a86d0_10271] = 1;
+                firstEventId = 0x7342;
                 break;
             case 3:
-                var2[Enum_ov017_021a86d0_10271] = 1;
-                var37 = 0x7345;
+                zone3D[Enum_ov017_021a86d0_10271] = 1;
+                firstEventId = 0x7345;
                 break;
             case 5:
-                var2[Enum_ov017_021a86d0_10271] = 1;
-                var37 = 0x7348;
+                zone3D[Enum_ov017_021a86d0_10271] = 1;
+                firstEventId = 0x7348;
                 break;
             }
-            switch (arg0->unknown_10_) {
+            switch (task->selectedStopId_10_) {
             case 0:
                 break;
             case 2:
-                var38 = 0x733d;
+                secondEventId = 0x733d;
                 break;
             case 4:
-                var38 = 0x7340;
+                secondEventId = 0x7340;
                 break;
             case 1:
-                var38 = 0x7343;
+                secondEventId = 0x7343;
                 break;
             case 3:
-                var38 = 0x7346;
+                secondEventId = 0x7346;
                 break;
             case 5:
-                var38 = 0x7349;
+                secondEventId = 0x7349;
                 break;
             }
-            var27 = GetStoryChapter_0201079c((char*)var0);
-            var28 = GetStoryStep_020107d0((char*)var0);
-            int var39 = GetStorySubStep_02010804((char*)var0);
-            if (var27 == 10 && var28 == 8 && var39 == 1) {
-                if (arg0->unknown_14_ == 0 && arg0->unknown_10_ == 1 &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 4) &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 5) &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 6) &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 7) &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 8) &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 9) &&
-                    func_0206dfb0((int)var29, var29 + 0x8c, 10)) {
-                    var38 = 0x7080;
+            storyChapter = GetStoryChapter_0201079c((char*)gameState);
+            storyStep = GetStoryStep_020107d0((char*)gameState);
+            int storySubStep = GetStorySubStep_02010804((char*)gameState);
+            if (storyChapter == 10 && storyStep == 8 && storySubStep == 1) {
+                if (task->isSterling_14_ == 0 && task->selectedStopId_10_ == 1 &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 4) &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 5) &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 6) &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 7) &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 8) &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 9) &&
+                    func_0206dfb0((int)flagManager, flagManager + 0x8c, 10)) {
+                    secondEventId = 0x7080;
                 }
-            } else if (var27 == 0x11 && var28 == 1 && var39 == 1 && arg0->unknown_14_ == 1 && arg0->unknown_10_ == 3) {
-                if (func_0206dfb0((int)var29, var29 + 0x8c, 0x15)) {
-                    var38 = 0x721a;
+            } else if (storyChapter == 0x11 && storyStep == 1 && storySubStep == 1 && task->isSterling_14_ == 1 && task->selectedStopId_10_ == 3) {
+                if (func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x15)) {
+                    secondEventId = 0x721a;
                 }
             }
-            if (var37 == 0) {
-                var37 = var38;
-                var38 = 0;
+            if (firstEventId == 0) {
+                firstEventId = secondEventId;
+                secondEventId = 0;
             }
-            if (func_ov017_021a01b4(var30, var37)) {
-                var2[Enum_ov017_021a86d0_10271] = 1;
+            if (func_ov017_021a01b4(gameResources, firstEventId)) {
+                zone3D[Enum_ov017_021a86d0_10271] = 1;
             }
-            *(unsigned short*)(var36 + 8) = var37;
-            func_ov017_021bbbf8(var36, var38);
-            AppendToQueue_020469b4((Queue_0201bdac_2*)var31, (QueueNode_0201bdac*)var36);
-            int var40[3];
-            func_ov017_021d1c2c(arg0->unknown_10_, 0);
-            func_ov017_021d1dc0(arg0->unknown_10_, 0, var40, var37, var38);
+            *(unsigned short*)(eventTask + 8) = firstEventId;
+            func_ov017_021bbbf8(eventTask, secondEventId);
+            AppendToQueue_020469b4((Queue_0201bdac_2*)queueFromGameResources, (QueueNode_0201bdac*)eventTask);
+            int position[3];
+            func_ov017_021d1c2c(task->selectedStopId_10_, 0);
+            func_ov017_021d1dc0(task->selectedStopId_10_, 0, position, firstEventId, secondEventId);
         }
-        arg0->unknown_8_ = 100;
-        ResetMessageWindow_02043204(var1);
-    } else if (arg0->unknown_8_ == 100 && *(int*)(var1 + Enum_ov017_021a86d0_2464) == 0) {
-        ResetMessageWindow_02043204(var1);
-        func_0205ce50(arg0->unknown_2c_);
-        EnablePlayerControl_020397c0(var0->GetProtagonist());
-        func_ov017_021a92a0(arg0);
-        arg0->unknown_1_ = 1;
+        task->step_8_ = 100;
+        ResetMessageWindow_02043204(messageWindow);
+    } else if (task->step_8_ == 100 && *(int*)(messageWindow + Enum_ov017_021a86d0_2464) == 0) {
+        ResetMessageWindow_02043204(messageWindow);
+        func_0205ce50(task->choiceList_2c_);
+        EnablePlayerControl_020397c0(gameState->GetProtagonist());
+        func_ov017_021a92a0(task);
+        task->isFinished_1_ = 1;
     }
 }
