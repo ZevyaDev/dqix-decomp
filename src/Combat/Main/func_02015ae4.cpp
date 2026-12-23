@@ -8,7 +8,7 @@ extern int gSoundEffectManager_02108760;
 
 struct Struct_02015ae4 {
     char unknown_0_[0xe];
-    unsigned short unknown_e_;
+    unsigned short lidAngle_e_;
     unsigned short unknown_10_;
 };
 
@@ -22,7 +22,7 @@ extern "C" ARM int func_02015ae4(Struct_02015ae4* arg0) {
         unsigned int var2 = arg0->unknown_10_;
         int var3 = (arg0->unknown_10_ * var2) << 12;
         int var4 = fix32_Divide(-7290, 0x8fee0);
-        arg0->unknown_e_ = FIX32_MULTIPLY(var4, var3) + 0x647a;
+        arg0->lidAngle_e_ = FIX32_MULTIPLY(var4, var3) + 0x647a;
         arg0->unknown_10_ = arg0->unknown_10_ + 1;
     } else {
         unsigned int var5 = arg0->unknown_10_;
@@ -35,10 +35,10 @@ extern "C" ARM int func_02015ae4(Struct_02015ae4* arg0) {
             int var11 = FIX32_MULTIPLY(var10, var7);
             if (var11 > 0x647a) var11 = 0x647a;
             int var12 = FIX32_MULTIPLY(fix32sin(var11), -0x101);
-            arg0->unknown_e_ = FIX32_MULTIPLY(var12, var9) + 0x4800;
+            arg0->lidAngle_e_ = FIX32_MULTIPLY(var12, var9) + 0x4800;
             arg0->unknown_10_ = arg0->unknown_10_ + 1;
         } else {
-            arg0->unknown_e_ = 0x4800;
+            arg0->lidAngle_e_ = 0x4800;
             return 1;
         }
     }

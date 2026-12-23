@@ -12,9 +12,9 @@ struct MusicManager_0209c5e8 {
     int musicState_b0_;
     char unknown_b4_[0xb8 - 0xb4];
     short musicIndex_b8_;
-    short unknown_ba_;
-    void* unknown_bc_;
-    void* unknown_c0_;
+    short battleMusicIndex_ba_;
+    void* musicHandle_bc_;
+    void* battleMusicHandle_c0_;
     char unknown_c4_[0xc8 - 0xc4];
     struct Struct_0209c5e8_2 unknown_c8_;
 };
@@ -35,11 +35,11 @@ extern "C" ARM void RestartMusic_0209c5e8(struct MusicManager_0209c5e8* manager)
         return;
     }
     if (manager->musicState_b0_ == 1) {
-        StopSequence_0203ac10(manager, &manager->unknown_bc_, 0);
-        PlaySequence_0203aba8((struct MusicManager_0203aba8*)manager, (void*)(int)manager->musicIndex_b8_, &manager->unknown_bc_);
+        StopSequence_0203ac10(manager, &manager->musicHandle_bc_, 0);
+        PlaySequence_0203aba8((struct MusicManager_0203aba8*)manager, (void*)(int)manager->musicIndex_b8_, &manager->musicHandle_bc_);
         return;
     }
     if (manager->musicState_b0_ != 2) return;
-    StopSequence_0203ac10(manager, &manager->unknown_c0_, 0);
-    PlaySequence_0203aba8((struct MusicManager_0203aba8*)manager, (void*)(int)manager->unknown_ba_, &manager->unknown_c0_);
+    StopSequence_0203ac10(manager, &manager->battleMusicHandle_c0_, 0);
+    PlaySequence_0203aba8((struct MusicManager_0203aba8*)manager, (void*)(int)manager->battleMusicIndex_ba_, &manager->battleMusicHandle_c0_);
 }

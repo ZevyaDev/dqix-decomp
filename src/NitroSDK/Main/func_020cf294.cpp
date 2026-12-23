@@ -4,9 +4,9 @@ typedef void (*Type_020cf294)(int result, void* arg);
 typedef void (*Type_020cf020)(void);
 
 struct Struct_020cf294 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int year_0_;
+    unsigned int month_4_;
+    unsigned int day_8_;
     int unknown_c_;
 };
 struct Struct_020cf294_2 {
@@ -148,9 +148,9 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294* var4 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown_0_;
             Struct_020cf294_9* var5 = &RTC_BUF->unknown_0_.unknown_0_;
 
-            var4->unknown_0_ = func_020cf7e4(var5->unknown_0_0_);
-            var4->unknown_4_ = func_020cf7e4(var5->unknown_1_0_);
-            var4->unknown_8_ = func_020cf7e4(var5->unknown_2_0_);
+            var4->year_0_ = func_020cf7e4(var5->unknown_0_0_);
+            var4->month_4_ = func_020cf7e4(var5->unknown_1_0_);
+            var4->day_8_ = func_020cf7e4(var5->unknown_2_0_);
             var4->unknown_c_ = func_020cfc00(var4);
         } break;
         case 1: {
@@ -165,9 +165,9 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294* var8 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown_0_;
             Struct_020cf294_9* var9 = &RTC_BUF->unknown_0_.unknown_0_;
 
-            var8->unknown_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
-            var8->unknown_4_ = func_020cf7e4(var9->unknown_1_0_);
-            var8->unknown_8_ = func_020cf7e4(var9->unknown_2_0_);
+            var8->year_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
+            var8->month_4_ = func_020cf7e4(var9->unknown_1_0_);
+            var8->day_8_ = func_020cf7e4(var9->unknown_2_0_);
             var8->unknown_c_ = func_020cfc00(var8);
         }
             {

@@ -14,14 +14,14 @@ struct Struct_02048284_2 {
 
 struct Struct_02048284 {
     char unknown_0_[0x130];
-    struct Struct_02048284_3* unknown_130_;
-    struct Struct_02048284_2* unknown_134_;
+    struct Struct_02048284_3* pStatus_130_;
+    struct Struct_02048284_2* pBaseStats_134_;
 };
 
 // USA: RestoreMP_02048284
 extern "C" ARM int RestoreMP_02048284(struct Struct_02048284* member, int amount) {
-    struct Struct_02048284_3* status = member->unknown_130_;
-    struct Struct_02048284_2* baseStats = member->unknown_134_;
+    struct Struct_02048284_3* status = member->pStatus_130_;
+    struct Struct_02048284_2* baseStats = member->pBaseStats_134_;
     int missingMP = baseStats->unknown_32_ - status->unknown_6_;
     if (missingMP <= 0) {
         return 0;

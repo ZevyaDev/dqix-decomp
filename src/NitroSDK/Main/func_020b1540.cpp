@@ -44,16 +44,16 @@ struct Struct_020b1540_3 {
 };
 
 struct Struct_020b1300 {
-    const unsigned char* unknown_0_;
-    const unsigned char* unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
-    int unknown_20_;
-    unsigned int unknown_24_;
+    const unsigned char* pDestination_0_;
+    const unsigned char* pGlyphBits_4_;
+    int glyphX_8_;
+    int glyphY_c_;
+    int glyphWidth_10_;
+    int glyphHeight_14_;
+    int bitsPerGlyphRow_18_;
+    int glyphBitsPerPixel_1c_;
+    int destinationBitsPerPixel_20_;
+    unsigned int colorOffset_24_;
 };
 
 extern "C" void func_020b1300(Struct_020b1300* arg0);
@@ -145,19 +145,19 @@ extern "C" ARM void func_020b1540(const Struct_020b1540_3* arg0, const Struct_02
     {
         Struct_020b1300 var20;
 
-        var20.unknown_4_ = arg5->unknown_4_;
-        var20.unknown_10_ = var7;
-        var20.unknown_14_ = var8;
-        var20.unknown_24_ = (unsigned int)(arg4 - 1);
-        var20.unknown_1c_ = inline_020b1540_4(arg1);
-        var20.unknown_20_ = arg0->unknown_c_;
-        var20.unknown_18_ = inline_020b1540_3(arg1) * var20.unknown_1c_;
+        var20.pGlyphBits_4_ = arg5->unknown_4_;
+        var20.glyphWidth_10_ = var7;
+        var20.glyphHeight_14_ = var8;
+        var20.colorOffset_24_ = (unsigned int)(arg4 - 1);
+        var20.glyphBitsPerPixel_1c_ = inline_020b1540_4(arg1);
+        var20.destinationBitsPerPixel_20_ = arg0->unknown_c_;
+        var20.bitsPerGlyphRow_18_ = inline_020b1540_3(arg1) * var20.glyphBitsPerPixel_1c_;
 
         for (; var2 > var4; var2 -= 8) {
-            var20.unknown_c_ = var2;
+            var20.glyphY_c_ = var2;
             for (var1 = var0; var1 > var3; var1 -= 8) {
-                var20.unknown_0_ = var6;
-                var20.unknown_8_ = var1;
+                var20.pDestination_0_ = var6;
+                var20.glyphX_8_ = var1;
                 func_020b1300(&var20);
                 var6 += var9;
             }

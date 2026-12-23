@@ -44,7 +44,7 @@ struct Struct_0208b0f8 {
     char unknown_6_[0xb2 - 6];
     short unknown_b2_;
     char unknown_b4_[0x130 - 0xb4];
-    unsigned int* unknown_130_;
+    unsigned int* pStatus_130_;
 #if defined(jpn)
     char unknown_134_[0x144 - 0x134];
 #else
@@ -120,7 +120,7 @@ extern "C" ARM void func_0208b0f8(void* arg0) {
         var15 = (Struct_0208b0f8*)var1->GetPartyMemberByIndex(var18[var13]);
         if (!IsLocalWirelessOn_0202b7d8(var4) || (IsLocalWirelessOn_0202b7d8(var4) && var14 != 1)) {
             if (var15 == NULL || var12->unknown_b2_ == 0 || IsOnLadder_02039d7c((char*)var12) != 0 ||
-                (var15->unknown_130_[0] & 1) || !IsQueueEmpty_02046b08(var8)) {
+                (var15->pStatus_130_[0] & 1) || !IsQueueEmpty_02046b08(var8)) {
                 var7 = 1;
                 continue;
             }
@@ -131,7 +131,7 @@ extern "C" ARM void func_0208b0f8(void* arg0) {
                 if (var14 != 2 && var14 != 1) QueueWirelessLockRequest_020e3368((unsigned char*)var9, 1);
                 if (var14 == 1) {
                     func_02026f08(var5, (unsigned char)var18[var13], 0);
-                    if (!(var15->unknown_130_[0] & 1)) func_02048228((Struct_02048228*)var15, var16);
+                    if (!(var15->pStatus_130_[0] & 1)) func_02048228((Struct_02048228*)var15, var16);
                     var11[var13] = 0x28;
                     if (IsLocalWirelessOn_0202b7d8(var4)) QueuePartyMemberStatusPacket_ov017_021c9e00(var18[var13], 1, 0, 0);
                     var7 = 1;
@@ -144,7 +144,7 @@ extern "C" ARM void func_0208b0f8(void* arg0) {
                 if (var14 != 2 && var14 != 1) QueueWirelessLockRequest_020e3368((unsigned char*)var9, 1);
                 if (var14 == 1) {
                     func_02026f08(var5, (unsigned char)var18[var13], 0);
-                    if (!(var15->unknown_130_[0] & 1)) RestoreMP_02048284((Struct_02048284*)var15, var17);
+                    if (!(var15->pStatus_130_[0] & 1)) RestoreMP_02048284((Struct_02048284*)var15, var17);
                     var10[var13] = 0x28;
                     if (IsLocalWirelessOn_0202b7d8(var4)) QueuePartyMemberStatusPacket_ov017_021c9e00(var18[var13], 1, 1, 0);
                     var7 = 1;

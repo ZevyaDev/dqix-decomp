@@ -13,14 +13,14 @@ struct Struct_02048228_2 {
 
 struct Struct_02048228 {
     char unknown_0_[0x130];
-    struct Struct_02048228_3* unknown_130_;
-    struct Struct_02048228_2* unknown_134_;
+    struct Struct_02048228_3* pStatus_130_;
+    struct Struct_02048228_2* pBaseStats_134_;
 };
 
 // USA: func_02048228
 extern "C" ARM int func_02048228(struct Struct_02048228* arg0, int arg1) {
-    struct Struct_02048228_3* var0 = arg0->unknown_130_;
-    struct Struct_02048228_2* var1 = arg0->unknown_134_;
+    struct Struct_02048228_3* var0 = arg0->pStatus_130_;
+    struct Struct_02048228_2* var1 = arg0->pBaseStats_134_;
     int var2 = var1->unknown_30_ - var0->unknown_4_;
     if (var2 <= 0) {
         return 0;

@@ -7,7 +7,7 @@ struct Struct_0202ba08 { unsigned int unknown_0_[0x20]; };
 struct Struct_0202ba08_2 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    struct Struct_0202ba08_3 unknown_4_;
+    struct Struct_0202ba08_3 hostId_4_;
     unsigned short unknown_a_;
     struct Struct_0202ba08_4 unknown_c_;
     unsigned short unknown_2c_;
@@ -27,7 +27,7 @@ struct Struct_0202ba08_2 {
 extern "C" ARM struct Struct_0202ba08_2* func_0202ba08(struct Struct_0202ba08_2* arg0, struct Struct_0202ba08_2* arg1) {
     arg0->unknown_0_ = arg1->unknown_0_;
     arg0->unknown_2_ = arg1->unknown_2_;
-    arg0->unknown_4_ = arg1->unknown_4_;
+    arg0->hostId_4_ = arg1->hostId_4_;
     arg0->unknown_a_ = arg1->unknown_a_;
     arg0->unknown_c_ = arg1->unknown_c_;
     arg0->unknown_2c_ = arg1->unknown_2c_;

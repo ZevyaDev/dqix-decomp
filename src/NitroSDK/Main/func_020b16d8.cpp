@@ -44,16 +44,16 @@ struct Struct_020b16d8_5 {
 };
 
 struct Struct_020b16d8_6 {
-    const unsigned char* unknown_0_;
-    const unsigned char* unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
-    int unknown_20_;
-    unsigned int unknown_24_;
+    const unsigned char* pDestination_0_;
+    const unsigned char* pGlyphBits_4_;
+    int glyphX_8_;
+    int glyphY_c_;
+    int glyphWidth_10_;
+    int glyphHeight_14_;
+    int bitsPerGlyphRow_18_;
+    int glyphBitsPerPixel_1c_;
+    int destinationBitsPerPixel_20_;
+    unsigned int colorOffset_24_;
 };
 
 union Struct_020b16d8 {
@@ -155,13 +155,13 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
         unsigned char* const var20 = arg0->unknown_0_;
         union Struct_020b16d8 var21;
 
-        var19.unknown_4_ = arg5->unknown_4_;
-        var19.unknown_10_ = var8;
-        var19.unknown_14_ = var9;
-        var19.unknown_24_ = (unsigned int)(arg4 - 1);
-        var19.unknown_1c_ = inline_020b16d8_3(arg1);
-        var19.unknown_20_ = arg0->unknown_c_;
-        var19.unknown_18_ = inline_020b16d8_2(arg1) * var19.unknown_1c_;
+        var19.pGlyphBits_4_ = arg5->unknown_4_;
+        var19.glyphWidth_10_ = var8;
+        var19.glyphHeight_14_ = var9;
+        var19.colorOffset_24_ = (unsigned int)(arg4 - 1);
+        var19.glyphBitsPerPixel_1c_ = inline_020b16d8_3(arg1);
+        var19.destinationBitsPerPixel_20_ = arg0->unknown_c_;
+        var19.bitsPerGlyphRow_18_ = inline_020b16d8_2(arg1) * var19.glyphBitsPerPixel_1c_;
 
         var21.unknown_0_ = arg0->unknown_10_;
 
@@ -172,13 +172,13 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
             const unsigned int var25 = var21.unknown1_0_.unknown_1_0_;
 
             for (; var2 > var4; var2 -= 8) {
-                var19.unknown_c_ = var2;
+                var19.glyphY_c_ = var2;
                 var5 = var6;
                 for (var1 = var0; var1 > var3; var1 -= 8) {
                     const unsigned int var26 = func_020b10b4((unsigned int)var5, (unsigned int)var7, var22, var23, var24, var25);
 
-                    var19.unknown_8_ = var1;
-                    var19.unknown_0_ = var20 + var26 * var10;
+                    var19.glyphX_8_ = var1;
+                    var19.pDestination_0_ = var20 + var26 * var10;
 
                     func_020b1300(&var19);
                     var5++;

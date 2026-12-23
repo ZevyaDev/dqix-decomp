@@ -2,7 +2,7 @@
 
 struct Struct_0200961c {
     char unknown_0_[2];
-    short unknown_2_;
+    short exponent_2_;
 };
 
 // USA: func_0200961c
@@ -17,7 +17,7 @@ extern "C" ARM void func_0200961c(struct Struct_0200961c* arg0, int arg1) {
         }
         if (var1 == var0) {
             *var1 = 1;
-            arg0->unknown_2_ = arg0->unknown_2_ + 1;
+            arg0->exponent_2_ = arg0->exponent_2_ + 1;
             return;
         }
         *var1-- = 0;

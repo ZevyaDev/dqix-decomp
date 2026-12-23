@@ -10,7 +10,7 @@ struct Struct_0202ae4c_3 { unsigned int unknown_0_[0x20]; };
 struct Struct_020feffc {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    struct Struct_0202baf4 unknown_4_;
+    struct Struct_0202baf4 hostId_4_;
     unsigned short unknown_a_;
     struct Struct_0202ae4c_2 unknown_c_;
     unsigned short unknown_2c_;
@@ -51,9 +51,9 @@ extern "C" ARM void func_0202baf4(struct LocalWireless_020fefec* arg0, struct St
         int var3;
         for (var3 = 0; var3 < var2; var3++) {
             struct Struct_020feffc* var4 = (struct Struct_020feffc*)((char*)data_020feffc + var3 * 0xc0);
-            int var5 = var4->unknown_4_.unknown_0_[0] == arg1->unknown_4_.unknown_0_[0] && var4->unknown_4_.unknown_0_[1] == arg1->unknown_4_.unknown_0_[1] &&
-                        var4->unknown_4_.unknown_0_[2] == arg1->unknown_4_.unknown_0_[2] && var4->unknown_4_.unknown_0_[3] == arg1->unknown_4_.unknown_0_[3] &&
-                        var4->unknown_4_.unknown_0_[4] == arg1->unknown_4_.unknown_0_[4] && var4->unknown_4_.unknown_0_[5] == arg1->unknown_4_.unknown_0_[5];
+            int var5 = var4->hostId_4_.unknown_0_[0] == arg1->hostId_4_.unknown_0_[0] && var4->hostId_4_.unknown_0_[1] == arg1->hostId_4_.unknown_0_[1] &&
+                        var4->hostId_4_.unknown_0_[2] == arg1->hostId_4_.unknown_0_[2] && var4->hostId_4_.unknown_0_[3] == arg1->hostId_4_.unknown_0_[3] &&
+                        var4->hostId_4_.unknown_0_[4] == arg1->hostId_4_.unknown_0_[4] && var4->hostId_4_.unknown_0_[5] == arg1->hostId_4_.unknown_0_[5];
             if (var5) {
                 break;
             }

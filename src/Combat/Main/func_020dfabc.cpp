@@ -10,12 +10,12 @@ struct Struct_020df850_4;
 extern "C" int func_020dfbc0(struct Struct_020df850_4 *);
 
 struct Struct_020df850_3 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short groupCount_0_;
+    unsigned short entryCount_2_;
     unsigned int unknown_4_0_ : 15;
     unsigned int unknown_5_7_ : 1;
     unsigned int unknown_6_0_ : 16;
-    void *unknown_8_;
+    void *pGroups_8_;
     unsigned int unknown_c_;
 };
 
@@ -24,7 +24,7 @@ extern "C" ARM int func_020dfabc(struct Struct_020df850_3 *arg0, struct Struct_0
     *arg2 = 0;
     if (arg1 == NULL) return 0;
     memcpy(arg0, arg1, 8);
-    arg0->unknown_8_ = (void *)((char *)arg1 + 8);
+    arg0->pGroups_8_ = (void *)((char *)arg1 + 8);
     arg0->unknown_c_ = (unsigned int)((func_020dfbc0((struct Struct_020df850_4 *)arg0) + 8) + (char *)arg1);
     if (arg0->unknown_5_7_) {
         *arg2 = 1;
