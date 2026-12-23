@@ -6,7 +6,7 @@
 
 
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
-extern "C" void func_020ca408(void* src, void* dst, int size);
+extern "C" void func_020ca408(void* arg0, void* arg1, int arg2);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" int func_ov031_02212d40(void* arg0);
 extern "C" void func_ov031_02213204(int arg0, void* arg1);

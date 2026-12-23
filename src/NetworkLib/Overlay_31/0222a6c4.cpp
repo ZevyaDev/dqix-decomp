@@ -8,7 +8,7 @@
 
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int isSubScreen, int fontIndex);
 extern "C" void func_ov031_0222a794(void);
-extern "C" void func_020ca390(int a, void* buf, unsigned int size);
+extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" int Memcpy16Bit_020ca3b8(int dst, int src, int size);
 extern "C" void DrawTextInBox_ov031_0223c980(void* textLayer, int x, int y, int width, int height, int color, int drawFlags, void* text);
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
