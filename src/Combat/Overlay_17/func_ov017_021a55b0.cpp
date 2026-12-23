@@ -6,7 +6,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
 struct Struct_0214e34c;
 extern "C" struct Struct_0214e34c* GetTimedMessageQueue_020d7a50();
