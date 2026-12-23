@@ -92,7 +92,7 @@ extern "C" void func_ov017_021c316c(Struct_ov017_02192700_2* arg0, int arg1);
 extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
-extern "C" void func_ov017_0219344c(Struct_ov017_02192700_5* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_02192700_5* object, int isWallAttributeUpdateEnabled, int previousPosition, int stepCount, int hasHitNPC, int hasHitObstacle);
 
 static inline Struct_ov017_02192700_4* inline_ov017_02192700() {
     Struct_ov017_02192700_4* var0 = (Struct_ov017_02192700_4*)GetGameResources();
@@ -210,7 +210,7 @@ extern "C" ARM void func_ov017_02192700(Struct_ov017_02192700_4* arg0) {
             }
             var14->unknown_0_.position_ = var15;
             if (var14->unknown_0_.GetField06() == var3->unknown_0_.GetField06()) {
-                func_ov017_0219344c(var14, 0, 0, 0, 0, 0);
+                UpdateGameObjectCollision_ov017_0219344c(var14, 0, 0, 0, 0, 0);
             }
         }
     } else if (var5 != NULL) {
@@ -219,7 +219,7 @@ extern "C" ARM void func_ov017_02192700(Struct_ov017_02192700_4* arg0) {
             if (var17 == NULL || var17->unknown_0_.unknown_2_ < 0) {
                 continue;
             }
-            func_ov017_0219344c(var17, 0, 0, 0, 0, 0);
+            UpdateGameObjectCollision_ov017_0219344c(var17, 0, 0, 0, 0, 0);
         }
     }
 }

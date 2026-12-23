@@ -26,7 +26,7 @@ extern "C" void* GetMessageWindow_020421a0();
 extern "C" void* func_020100bc(GameState*);
 extern "C" bool IsPerformingGesture_020535c8(signed char*);
 extern "C" void* GetQueueHead_02046b1c(Queue_02046b1c*);
-extern "C" Struct_020133fc* func_020177a8(unsigned char*, int);
+extern "C" Struct_020133fc* GetChest_020177a8(unsigned char*, int);
 int fix32abs(int);
 extern "C" int ComputeFixedPointCosine_020c32f8(int);
 extern "C" int ComputeFixedPointSine_020c3260(int);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_02197e2c(GameResources* arg0) {
     Struct_020133fc* var9 = 0;
     int var10 = -1;
     for (int var11 = 0; var11 < var1->numChests_; var11++) {
-        var8 = func_020177a8((unsigned char*)var1, var11);
+        var8 = GetChest_020177a8((unsigned char*)var1, var11);
         if (!var8) continue;
         Vector3i var12;
         Vector3i var13 = *var3;

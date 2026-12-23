@@ -4,7 +4,7 @@
 #include "std_library_functions.h"
 
 extern "C" void* GetZone3D_02012fe4(void* arg0);
-extern "C" unsigned char* func_020177a8(unsigned char* arg0, int arg1);
+extern "C" unsigned char* GetChest_020177a8(unsigned char* zone, int index);
 
 struct Struct_ov017_021d6318 {
     unsigned char unknown_0_[0xc0];
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov017_02193290(int arg0, int arg1, int arg2, Vector3i* a
     Struct_ov017_02193290_3* var0 = (Struct_ov017_02193290_3*)GetZone3D_02012fe4(GameState::GetInstance());
     int var1 = 0;
     for (int var2 = 0; var2 < var0->unknown_477_; var2++) {
-        Struct_ov017_02193290_2* var3 = (Struct_ov017_02193290_2*)func_020177a8((unsigned char*)var0, var2);
+        Struct_ov017_02193290_2* var3 = (Struct_ov017_02193290_2*)GetChest_020177a8((unsigned char*)var0, var2);
         if (var3 == NULL) {
             continue;
         }

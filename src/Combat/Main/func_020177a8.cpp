@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
-// USA: func_020177a8
-extern "C" ARM void* func_020177a8(unsigned char* arg0, int arg1) {
+// USA: GetChest_020177a8
+extern "C" ARM void* GetChest_020177a8(unsigned char* zone, int index) {
 #if defined(jpn)
-    if (arg1 < 0 || arg0[0x497] <= arg1) {
+    if (index < 0 || zone[0x497] <= index) {
 #else
-    if (arg1 < 0 || arg0[0x477] <= arg1) {
+    if (index < 0 || zone[0x477] <= index) {
 #endif
         return NULL;
     }
 #if defined(jpn)
-    return *(unsigned char**)(arg0 + 0x49c) + arg1 * 0x24;
+    return *(unsigned char**)(zone + 0x49c) + index * 0x24;
 #else
-    return *(unsigned char**)(arg0 + 0x47c) + arg1 * 0x24;
+    return *(unsigned char**)(zone + 0x47c) + index * 0x24;
 #endif
 }

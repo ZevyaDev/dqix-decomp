@@ -75,7 +75,7 @@ extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
 extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
 extern "C" int GetCollisionTriangles_02017d90(Struct_ov017_02193dc4_3* zone, int blockIndex, Struct_ov017_02193dc4_4* packedTriangles, Struct_ov017_02193dc4 searchBox, Struct_ov017_02193dc4_2* object);
-extern "C" void func_02033f2c(struct Struct_02033f2c* arg0);
+extern "C" void ClearWallCollision_02033f2c(struct Struct_02033f2c* object);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
 
 // USA: func_ov017_02193dc4
@@ -100,7 +100,7 @@ extern "C" ARM int func_ov017_02193dc4(Struct_ov017_02193dc4_2* arg0) {
     var5.unknown_c_.x -= arg0->GetRadius() / 2;
     var5.unknown_c_.y -= 0x28000;
     var5.unknown_c_.z -= arg0->GetRadius() / 2;
-    func_02033f2c((Struct_02033f2c*)arg0);
+    ClearWallCollision_02033f2c((Struct_02033f2c*)arg0);
     for (var4 = 0; var4 < var2->unknown_82c_; var4++) {
         int var7 = GetCollisionTriangles_02017d90(var2, var4, &var0, var5, arg0);
         if (var7 > 0) {

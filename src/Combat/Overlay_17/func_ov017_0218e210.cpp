@@ -10,7 +10,7 @@ extern "C" void func_02037d88(GameObject*);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" int func_ov017_0218df50(void*, void*);
 extern "C" int func_ov017_0218dfd8(GameObject*);
-extern "C" void func_ov017_0219344c(GameObject*, int, const Vector3fix*, int, int*, int*);
+extern "C" void UpdateGameObjectCollision_ov017_0219344c(GameObject*, int, const Vector3fix*, int, int*, int*);
 extern "C" Struct_ov017_0218e210* GetCollidedWallTriangle_02033f44(Struct_02033f44*);
 extern "C" int func_02039dcc(unsigned char*);
 extern "C" void func_02039dbc(unsigned char*);
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov017_0218e210(int arg0, int arg1) {
         var8 |= var7;
         var8 |= func_ov017_0218dfd8(var1);
     }
-    func_ov017_0219344c(var1, 1, &var2, var6, &var7, &var8);
+    UpdateGameObjectCollision_ov017_0219344c(var1, 1, &var2, var6, &var7, &var8);
     Struct_ov017_0218e210* var9 = GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1);
     int var10 = 0;
     int var11 = 0;
