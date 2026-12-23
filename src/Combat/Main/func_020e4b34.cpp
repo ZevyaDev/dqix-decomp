@@ -16,12 +16,12 @@ struct Struct_020e4b34_2 {
 };
 
 struct Noun_020e4b34 {
-    int unknown_0_;
-    int unknown_4_;
+    int pSingularText_0_;
+    int pPluralText_4_;
     union {
         unsigned int unknown_0_;
         Struct_020e4b34_2 unknown1_0_;
-    } unknown_8_;
+    } grammar_8_;
 };
 
 // USA: SetNoun_020e4b34
@@ -29,15 +29,15 @@ extern "C" ARM void SetNoun_020e4b34(Noun_020e4b34* noun, int singularText, int 
         unsigned char pluralIndefiniteArticle, unsigned char singularDefiniteArticle, unsigned char pluralDefiniteArticle, unsigned char gender,
         unsigned char isPluralOnly, unsigned char isProperName, unsigned char hasInitialVowelSound, unsigned char isInitialVowelFromText) {
     memset(noun, 0, 0xc);
-    noun->unknown_0_ = singularText;
-    noun->unknown_4_ = pluralText;
-    noun->unknown_8_.unknown1_0_.singularIndefiniteArticle_0_0_ = singularIndefiniteArticle;
-    noun->unknown_8_.unknown1_0_.pluralIndefiniteArticle_0_6_ = pluralIndefiniteArticle;
-    noun->unknown_8_.unknown1_0_.singularDefiniteArticle_1_4_ = singularDefiniteArticle;
-    noun->unknown_8_.unknown1_0_.pluralDefiniteArticle_2_2_ = pluralDefiniteArticle;
-    noun->unknown_8_.unknown1_0_.gender_3_0_ = gender;
-    noun->unknown_8_.unknown1_0_.unknown_3_2_ = isPluralOnly;
-    noun->unknown_8_.unknown1_0_.isProperName_3_3_ = isProperName;
-    noun->unknown_8_.unknown1_0_.unknown_3_4_ = hasInitialVowelSound;
-    noun->unknown_8_.unknown1_0_.isInitialVowelFromText_3_6_ = isInitialVowelFromText;
+    noun->pSingularText_0_ = singularText;
+    noun->pPluralText_4_ = pluralText;
+    noun->grammar_8_.unknown1_0_.singularIndefiniteArticle_0_0_ = singularIndefiniteArticle;
+    noun->grammar_8_.unknown1_0_.pluralIndefiniteArticle_0_6_ = pluralIndefiniteArticle;
+    noun->grammar_8_.unknown1_0_.singularDefiniteArticle_1_4_ = singularDefiniteArticle;
+    noun->grammar_8_.unknown1_0_.pluralDefiniteArticle_2_2_ = pluralDefiniteArticle;
+    noun->grammar_8_.unknown1_0_.gender_3_0_ = gender;
+    noun->grammar_8_.unknown1_0_.unknown_3_2_ = isPluralOnly;
+    noun->grammar_8_.unknown1_0_.isProperName_3_3_ = isProperName;
+    noun->grammar_8_.unknown1_0_.unknown_3_4_ = hasInitialVowelSound;
+    noun->grammar_8_.unknown1_0_.isInitialVowelFromText_3_6_ = isInitialVowelFromText;
 }

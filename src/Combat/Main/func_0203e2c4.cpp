@@ -17,7 +17,7 @@ struct SavedNPCState_0203e0a0_2 {
     short angle_6_;
     unsigned short npcId_8_0_ : 9;
     unsigned short unknown_9_1_ : 1;
-    unsigned short unknown_9_2_ : 5;
+    unsigned short activeNodeIndex_9_2_ : 5;
     unsigned short unknown_9_7_ : 1;
 };
 
@@ -103,12 +103,12 @@ extern "C" ARM void func_0203e2c4(void *arg0, unsigned short arg1) {
                 if (var10 != NULL) {
                     Struct_0203e0a0_4 *var11 = var10->unknown_34_;
                     while (var11 != NULL) {
-                        if (var1->unknown_9_2_ == 0) {
+                        if (var1->activeNodeIndex_9_2_ == 0) {
                             var11->unknown_c_ = 1;
                         } else {
                             var11->unknown_c_ = 0;
                         }
-                        var1->unknown_9_2_--;
+                        var1->activeNodeIndex_9_2_--;
                         var11 = var11->unknown_10_;
                         if (var11 == var10->unknown_34_) {
                             break;

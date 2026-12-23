@@ -30,12 +30,12 @@ extern "C" void *__clear(void *arg0, int arg1);
 
 struct Struct_ov002_021685bc {
     unsigned short unknown_0_0_ : 11;
-    unsigned short unknown_1_3_ : 5;
-    short unknown_2_;
-    unsigned int unknown_4_0_ : 5;
+    unsigned short effectType_1_3_ : 5;
+    short actionId_2_;
+    unsigned int skill_4_0_ : 5;
     unsigned int unknown_4_5_ : 7;
-    unsigned int unknown_5_4_ : 8;
-    unsigned int unknown_6_4_ : 5;
+    unsigned int bonus_5_4_ : 8;
+    unsigned int messageId_6_4_ : 5;
     unsigned int unknown_7_1_ : 7;
 };
 
@@ -77,7 +77,7 @@ extern "C" ARM void ShowLearnedSkillMessage_ov002_021685bc(unsigned char *menu) 
             menu + 0x3c + 0x2400, (*(unsigned short **) (menu + 0x2000 + 0x450))[*(menu + 0x2000 + 0x454)]);
         char *messageText = NULL;
         if (skillEntry != NULL) {
-            messageText = (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), skillEntry->unknown_6_4_);
+            messageText = (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), skillEntry->messageId_6_4_);
         }
         if (messageText != NULL) {
             GameState *gameState = GameState::GetInstance();
@@ -95,8 +95,8 @@ extern "C" ARM void ShowLearnedSkillMessage_ov002_021685bc(unsigned char *menu) 
                 SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 0, *(char **) ((char *) member + 0x134));
                 InitPartyMemberNoun_020e4bf4(memberNoun, memberIndex);
                 *(void **) messageWindow = memberNoun;
-                if (skillEntry->unknown_6_4_ == 1) {
-                    void **noun            = (void **) FindNounInTable_020e5294(*(void **) (menu + 0x2000 + 0x44c), skillEntry->unknown_2_);
+                if (skillEntry->messageId_6_4_ == 1) {
+                    void **noun            = (void **) FindNounInTable_020e5294(*(void **) (menu + 0x2000 + 0x44c), skillEntry->actionId_2_);
                     *(void ***) (messageWindow + 8) = noun;
                     __clear(skillNameText, 0x80);
                     ExpandInflectionTags_020e4864(*noun, skillNameText, 1, 0, 0, 0);
@@ -104,14 +104,14 @@ extern "C" ARM void ShowLearnedSkillMessage_ov002_021685bc(unsigned char *menu) 
                 } else {
                     SetMessageString_02046574(
                         (struct Struct_02046574_2 *) messageWindow, 1,
-                        (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), (short) (skillEntry->unknown_4_0_ + 0x64)));
+                        (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), (short) (skillEntry->skill_4_0_ + 0x64)));
                 }
                 int stringIndex = 2;
-                if (skillEntry->unknown_6_4_ == 4 || skillEntry->unknown_6_4_ == 0x10) stringIndex = 1;
+                if (skillEntry->messageId_6_4_ == 4 || skillEntry->messageId_6_4_ == 0x10) stringIndex = 1;
                 SetMessageString_02046574(
                     (struct Struct_02046574_2 *) messageWindow, stringIndex,
-                    (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), (short) (skillEntry->unknown_1_3_ + 0xc8)));
-                SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, skillEntry->unknown_5_4_);
+                    (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), (short) (skillEntry->effectType_1_3_ + 0xc8)));
+                SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, skillEntry->bonus_5_4_);
                 func_020466c8((struct Struct_020466c8 *) messageWindow, (*(int **) menu)[4]);
                 StartMessage_0204500c(messageWindow, *(char **) (menu + 0x1000 + 0xbd0), 0, 0xe3);
                 *(messageWindow + 0x1000 + 0x9b2) = 0;

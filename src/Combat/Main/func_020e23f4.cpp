@@ -13,11 +13,11 @@ struct Struct_020e23f4 { unsigned char unknown_0_0_ : 1; };
 
 struct Struct_020e23f4_2 {
     char unknown_0_[0x30];
-    int unknown_30_;
-    int unknown_34_;
+    int characterDataOffset_30_;
+    int characterDataSize_34_;
     char unknown_38_[0x6];
     unsigned char unknown_3e_;
-    unsigned char unknown_3f_;
+    unsigned char flags_3f_;
 };
 
 struct Struct_020e23f4_3 {
@@ -29,14 +29,14 @@ struct Struct_020e23f4_3 {
 extern "C" ARM void StageCanvasToVRAM_020e23f4(struct Struct_020e23f4_3* canvasWindow) {
     struct Struct_020e23f4_2* layout = canvasWindow->unknown_4_;
     if (layout == 0 || canvasWindow->unknown_0_ == 0) return;
-    ((struct Struct_020e23f4*)&layout->unknown_3f_)->unknown_0_0_ = 1;
+    ((struct Struct_020e23f4*)&layout->flags_3f_)->unknown_0_0_ = 1;
     layout = canvasWindow->unknown_4_;
-    int characterDataOffset = layout->unknown_30_;
+    int characterDataOffset = layout->characterDataOffset_30_;
     int rectBytes = GetFirstCanvasRectBytes_020e1288((struct CanvasLayout_020e1288*)layout);
     StageMemoryToVRAM(
         data_020ee950[layout->unknown_3e_],
         canvasWindow->unknown_0_ + characterDataOffset,
         characterDataOffset,
-        layout->unknown_34_ + rectBytes,
+        layout->characterDataSize_34_ + rectBytes,
         true, false);
 }

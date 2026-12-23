@@ -25,7 +25,7 @@ struct Struct_ov024_021dff3c_4 {
 };
 
 struct Struct_ov024_021dff3c { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021dff3c_2 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
+struct Struct_ov024_021dff3c_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021dff3c_3 {
     char unknown_0_[0x20];
     struct Struct_ov024_021dff3c_4 unknown_20_;
@@ -36,7 +36,7 @@ struct Struct_ov024_021dff3c_3 {
 
 // USA: ApplyFourceEffect_ov024_021dff3c
 extern "C" ARM void* ApplyFourceEffect_ov024_021dff3c(struct Struct_ov024_021dff3c_2* arg0, int arg1, int arg2, struct Struct_ov024_021dff3c_3* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     unsigned short var1;
     if (arg3->unknown_30_ > 0) {
@@ -65,10 +65,10 @@ extern "C" ARM void* ApplyFourceEffect_ov024_021dff3c(struct Struct_ov024_021dff
     } else {
         var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
     }
-    void* var2 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    void* var2 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var2) return 0;
-    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, var1);
-    struct Struct_ov024_021dff3c* var3 = (struct Struct_ov024_021dff3c*)((char*)arg0->unknown_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var2, var0, 0, 0, 0, var3->unknown_0_7_ != 0);
+    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, var1);
+    struct Struct_ov024_021dff3c* var3 = (struct Struct_ov024_021dff3c*)((char*)arg0->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var2, var0, 0, 0, 0, var3->unknown_0_7_ != 0);
     return var2;
 }
