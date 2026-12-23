@@ -7,15 +7,14 @@ extern "C" void func_020416c0(struct Struct_0204166c* arg0);
 extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 
 #if defined(jpn)
-extern int data_0210773c;
+extern int gMessageGlyphPaletteAddress_021077fc;
 extern int gMessageGlyphPalette_020e7af8;
 extern const char data_020efd90[];
-#define data_021077fc data_0210773c
 extern "C" void func_02041bbc(void*);
 extern "C" int func_02043014(int, unsigned short*);
 extern "C" void func_02046530(void*, unsigned short*, int, int);
 #else
-extern int data_021077fc;
+extern int gMessageGlyphPaletteAddress_021077fc;
 #endif
 extern int gMessageGlyphPalette_020e7af8;
 
@@ -36,10 +35,10 @@ extern "C" ARM void InitMessageGlyphs_020432c4(char* window) {
     int slot;
 
     if (textureVRAMArea != 0) {
-        data_021077fc = textureVRAMArea->paletteAllocation_68_0_ << 3;
+        gMessageGlyphPaletteAddress_021077fc = textureVRAMArea->paletteAllocation_68_0_ << 3;
     }
 
-    StageMemoryToVRAM(VRAMSubregion_TexturePalette, &gMessageGlyphPalette_020e7af8, data_021077fc, 0x20, true, true);
+    StageMemoryToVRAM(VRAMSubregion_TexturePalette, &gMessageGlyphPalette_020e7af8, gMessageGlyphPaletteAddress_021077fc, 0x20, true, true);
 
     for (slot = 0; slot < 0x80; slot++) {
 #if defined(jpn)

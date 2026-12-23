@@ -2686,12 +2686,12 @@ gIPStack_ov031_0224c980 kind:bss addr:0x0224d580
 data_ov031_0224c981 kind:bss addr:0x0224d581 local
 data_ov031_0224c982 kind:bss addr:0x0224d582 local
 pingseq$96 kind:bss(size=0x2) addr:0x0224d584 local
-data_ov031_0224c986 kind:bss(size=0x2) addr:0x0224d586 local
+gSentIPPacketCount_ov031_0224c986 kind:bss(size=0x2) addr:0x0224d586 local
 gIPStackAllocateFunction_ov031_0224c994 kind:bss addr:0x0224d594
 data_ov031_0224c99c kind:bss addr:0x0224d59c
 data_ov031_0224c9ac kind:bss addr:0x0224d5ac
 gIPStackFreeFunction_ov031_0224c9c0 kind:bss addr:0x0224d5c0
-data_ov031_0224c9d0 kind:bss addr:0x0224d5d0
+gLocalIPAddress_ov031_0224c9d0 kind:bss addr:0x0224d5d0
 data_ov031_0224c9e0 kind:bss addr:0x0224d5e0
 data_ov031_0224c9e8 kind:bss addr:0x0224d5e8
 data_ov031_0224ca00 kind:bss addr:0x0224d600
@@ -2714,7 +2714,7 @@ data_ov031_0224e1d0 kind:bss addr:0x0224edd0
 data_ov031_0224e200 kind:bss addr:0x0224ee00
 data_ov031_0224e204 kind:bss addr:0x0224ee04
 data_ov031_0224e224 kind:bss addr:0x0224ee24
-data_ov031_0224e22c kind:bss addr:0x0224ee2c
+gSocketList_ov031_0224e22c kind:bss addr:0x0224ee2c
 data_ov031_0224e230 kind:bss addr:0x0224ee30
 data_ov031_0224e234 kind:bss addr:0x0224ee34
 data_ov031_0224e24c kind:bss addr:0x0224ee4c
@@ -2756,7 +2756,7 @@ data_ov031_0224e68c kind:bss addr:0x0224f28c
 data_ov031_0224e694 kind:bss addr:0x0224f294
 data_ov031_0224e69c kind:bss addr:0x0224f29c
 gConnectionSettingsStorage_ov031_0224e6a0 kind:bss addr:0x0224f2a0
-data_ov031_0224e6ac kind:bss addr:0x0224f2ac
+gPackedWifiCredentials_ov031_0224e6ac kind:bss addr:0x0224f2ac
 data_ov031_0224e6b1 kind:bss addr:0x0224f2b1
 data_ov031_0224e6b2 kind:bss addr:0x0224f2b2
 data_ov031_0224e6b6 kind:bss addr:0x0224f2b6
@@ -2812,11 +2812,11 @@ data_ov031_02250780 kind:bss addr:0x02250780
 data_ov031_0224fba4 kind:bss addr:0x022507a4
 data_ov031_022507ac kind:bss addr:0x022507ac
 data_ov031_022503a4 kind:bss addr:0x02250fa4
-data_ov031_02250ba4 kind:bss addr:0x022517a4
+gWaitIndicator_ov031_02250ba4 kind:bss addr:0x022517a4
 gButtonBar_ov031_02250ba8 kind:bss addr:0x022517a8
 data_ov031_02250bac kind:bss addr:0x022517ac
 data_ov031_02250bb0 kind:bss addr:0x022517b0
-data_ov031_02250bf0 kind:bss addr:0x022517f0
+gCursorSprites_ov031_02250bf0 kind:bss addr:0x022517f0
 data_ov031_02250bf4 kind:bss addr:0x022517f4
 data_ov031_02250bf8 kind:bss addr:0x022517f8
 gKeyboard_ov031_02250bfc kind:bss addr:0x022517fc
@@ -2876,19 +2876,19 @@ data_ov031_02290d14 kind:bss addr:0x02291914
 data_ov031_02290d18 kind:bss addr:0x02291918
 data_ov031_02290d20 kind:bss addr:0x02291920
 data_ov031_02290d24 kind:bss addr:0x02291924
-data_ov031_02290d28 kind:bss addr:0x02291928
-data_ov031_02290d2c kind:bss addr:0x0229192c
-data_ov031_02290d34 kind:bss addr:0x02291934
-data_ov031_02290d38 kind:bss addr:0x02291938
-data_ov031_02290d3c kind:bss addr:0x0229193c
+gOAMRangeAllocators_ov031_02290d28 kind:bss addr:0x02291928
+gSpriteDefinitions_ov031_02290d2c kind:bss addr:0x0229192c
+gBrightnessFades_ov031_02290d34 kind:bss addr:0x02291934
+gScreenTextSystem_ov031_02290d38 kind:bss addr:0x02291938
+gWifiSetupAllocator_ov031_02290d3c kind:bss addr:0x0229193c
 gInput_ov031_02290d40 kind:bss addr:0x02291940
 data_ov031_02290d44 kind:bss addr:0x02291944
 data_ov031_02290d48 kind:bss addr:0x02291948
 data_ov031_02290d58 kind:bss addr:0x02291958
-data_ov031_02290d60 kind:bss addr:0x02291960
-data_ov031_02290d64 kind:bss addr:0x02291964
+gOAMBuffers_ov031_02290d60 kind:bss addr:0x02291960
+gOBJCharacterAllocators_ov031_02290d64 kind:bss addr:0x02291964
 data_ov031_02290d68 kind:bss addr:0x02291968
-data_ov031_02290d9c kind:bss addr:0x0229199c
+gTaskLists_ov031_02290d9c kind:bss addr:0x0229199c
 data_ov031_02290da0 kind:bss addr:0x022919a0
 data_ov031_02290da4 kind:bss addr:0x022919a4
 data_ov031_02290da8 kind:bss addr:0x022919a8

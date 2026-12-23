@@ -7,7 +7,7 @@ extern "C" void LoadToMainBGStandardPalette(int src, int dstOffset, unsigned int
 extern "C" void LoadToSubBGStandardPalette(int src, int dstOffset, unsigned int size);
 extern "C" int func_0203b784(int* arg0, int arg1, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
 
-extern int data_02105254;
+extern int gBGVRAMManager_02105254;
 
 struct Struct_02020fc4_2 {
     unsigned char unknown_0_;
@@ -26,7 +26,7 @@ struct Struct_02020fc4_2 {
 extern "C" ARM void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4) {
     arg0->unknown_16_ = arg3;
     arg0->unknown_18_ = arg4;
-    int* var0 = (int*)&data_02105254;
+    int* var0 = (int*)&gBGVRAMManager_02105254;
     memcpy(arg0, arg1, 8);
     arg1 += 8;
 

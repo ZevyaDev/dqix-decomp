@@ -3,8 +3,8 @@
 extern "C" void LoadToSubBG0ScreenData(int data, int offset, unsigned int length);
 extern "C" void LoadToSubBG1ScreenData(int data, int offset, unsigned int length);
 
-extern char data_02105fd8[] __attribute__((aligned(4)));
-extern char data_021065d8[];
+extern char gSubBG1ScreenBuffer_02105fd8[] __attribute__((aligned(4)));
+extern char gSubBG0ScreenBuffer_021065d8[];
 
 // USA: UploadBGScreenBuffers_0203ba74
 extern "C" ARM void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager) {
@@ -18,8 +18,8 @@ extern "C" ARM void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager) {
                 *isUploadPending = offset;
                 if (screen == 1) {
                     switch (bg) {
-                    case 0: LoadToSubBG0ScreenData((int)data_021065d8, offset, 0x1000); break;
-                    case 1: LoadToSubBG1ScreenData((int)data_02105fd8, offset, 0x600); break;
+                    case 0: LoadToSubBG0ScreenData((int)gSubBG0ScreenBuffer_021065d8, offset, 0x1000); break;
+                    case 1: LoadToSubBG1ScreenData((int)gSubBG1ScreenBuffer_02105fd8, offset, 0x600); break;
                     }
                 }
             }

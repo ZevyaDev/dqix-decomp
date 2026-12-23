@@ -26,7 +26,7 @@ struct Struct_02108d98_2 {
     int allocator_8_;
     int pRecipeList_c_;
 };
-extern struct Struct_02108d98_2 data_02108d98;
+extern struct Struct_02108d98_2 gAlchemyRecipeScriptContext_02108d98;
 
 extern int data_020f0c78;
 
@@ -34,10 +34,10 @@ extern int data_020f0c78;
 extern "C" ARM int LoadAlchemyRecipeList_02071c00(int recipeList, int allocator, struct Struct_02013fb4* fileData, int fileSize) {
     struct Struct_0201f040 runner;
 
-    data_02108d98.pRecipeList_c_ = recipeList;
-    data_02108d98.allocator_8_ = allocator;
-    data_02108d98.pIdFilter_4_ = 0;
-    data_02108d98.idFilterCount_0_ = 0;
+    gAlchemyRecipeScriptContext_02108d98.pRecipeList_c_ = recipeList;
+    gAlchemyRecipeScriptContext_02108d98.allocator_8_ = allocator;
+    gAlchemyRecipeScriptContext_02108d98.pIdFilter_4_ = 0;
+    gAlchemyRecipeScriptContext_02108d98.idFilterCount_0_ = 0;
 
     ((Script*)&runner)->Initialize();
     ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0c78);

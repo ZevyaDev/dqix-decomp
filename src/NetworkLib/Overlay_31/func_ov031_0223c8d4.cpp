@@ -6,7 +6,7 @@ struct Struct_020b1d70;
 
 struct Struct_ov031_0223c8d4 { void* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
 
-extern char* data_ov031_02290d38;
+extern char* gScreenTextSystem_ov031_02290d38;
 
 extern "C" int func_020b0e6c(Struct_020b0e6c* arg0, unsigned int arg1);
 extern "C" void* func_020b0eb4(Struct_020b0eb4** arg0, unsigned int arg1);
@@ -16,7 +16,7 @@ extern "C" int func_ov031_0223c898(Struct_020b1d70* arg0, int arg1, int arg2, in
 extern "C" ARM void func_ov031_0223c8d4(Struct_020b1d70* arg0, int arg1, int arg2, int arg3, int arg4, unsigned short* arg5, int arg6) {
 	if (arg5[0] == 0) return;
 	do {
-		Struct_ov031_0223c8d4* var0 = (Struct_ov031_0223c8d4*)(data_ov031_02290d38 + arg6 * 8);
+		Struct_ov031_0223c8d4* var0 = (Struct_ov031_0223c8d4*)(gScreenTextSystem_ov031_02290d38 + arg6 * 8);
 		unsigned int var1 = func_020b0e6c((Struct_020b0e6c*)var0, arg5[0]);
 		unsigned int var2 = var1;
 		if (var1 == 0xffff) {

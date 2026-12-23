@@ -60,7 +60,7 @@ struct Struct_020e8200 {
     unsigned int unknown_0_[8];
 };
 
-extern Struct_0203bebc_3* data_02105244;
+extern Struct_0203bebc_3* gSpriteTextManager_02105244;
 extern const Struct_020e8200 data_020e8200;
 extern "C" void __clear(void*, int);
 #endif
@@ -126,7 +126,7 @@ extern "C" ARM void func_0203bebc(void* arg0, void* arg1, void* arg2)
     unsigned int var11;
     unsigned int var12;
     unsigned int var13;
-    unsigned char* const var14 = data_02105244->unknown_614_;
+    unsigned char* const var14 = gSpriteTextManager_02105244->unknown_614_;
     memset(var14, 0, 256);
     Struct_020e8200 var15 = data_020e8200;
     var11 = 0;

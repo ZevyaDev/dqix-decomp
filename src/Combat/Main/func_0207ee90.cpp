@@ -14,11 +14,11 @@ struct MenuLayoutWindowEntryList_0207ee90_2 {
     short count_4_;
     short unknown_6_;
 };
-extern void* data_02108ed8[2];
+extern void* gMenuLayoutWindowScriptContext_02108ed8[2];
 
 // USA: RunSetMenuLayoutWindowTextIdsCommand_0207ee90
 extern "C" ARM int RunSetMenuLayoutWindowTextIdsCommand_0207ee90(struct Struct_0201c1c8* params) {
-    struct MenuLayoutWindowEntryList_0207ee90_2* windowEntries = (struct MenuLayoutWindowEntryList_0207ee90_2*)data_02108ed8[1];
+    struct MenuLayoutWindowEntryList_0207ee90_2* windowEntries = (struct MenuLayoutWindowEntryList_0207ee90_2*)gMenuLayoutWindowScriptContext_02108ed8[1];
     struct MenuLayoutWindowEntry_0207ee90* windowEntry = (struct MenuLayoutWindowEntry_0207ee90*)GetMenuLayoutWindowEntryByIndex_0207f100((unsigned char*)windowEntries, (short)(windowEntries->count_4_ - 1));
     unsigned short* textIds = windowEntry->pTextIds_0_;
     unsigned char i = 0;

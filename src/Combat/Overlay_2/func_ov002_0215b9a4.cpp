@@ -5,7 +5,6 @@
 #if defined(jpn)
 enum { Enum_ov002_0215b9a4_3784 = 0xe20, Enum_ov002_0215b9a4_6808 = 0x1a98, Enum_ov002_0215b9a4_7116 = 0x1a94, Enum_ov002_0215b9a4_7096 = 0x1a80, Enum_ov002_0215b9a4_2400 = 0x800, Enum_ov002_0215b9a4_44 = 47 };
 #define data_ov002_0216cfac data_ov002_0216d618
-#define data_ov002_0216d3b0 data_ov002_0216db30
 #else
 enum { Enum_ov002_0215b9a4_3784 = 0xec8, Enum_ov002_0215b9a4_7120 = 0x1bd0, Enum_ov002_0215b9a4_7116 = 0x1bcc, Enum_ov002_0215b9a4_7096 = 0x1bb8, Enum_ov002_0215b9a4_2400 = 0x960, Enum_ov002_0215b9a4_44 = 44 };
 #endif
@@ -29,7 +28,7 @@ struct Struct_ov002_0216cae8 {
 };
 
 extern Type_ov002_0215b9a4 data_ov002_0216cfac[Enum_ov002_0215b9a4_44];
-extern unsigned int data_ov002_0216d3b0[2];
+extern unsigned int gMenuTextBuilderInitFlags_ov002_0216d3b0[2];
 extern Type_ov002_0215b9a4 gNullMemberFunctionPointer_020e6d5c;
 extern Struct_ov002_0216cae8 gLinkedRedrawActiveWindowIds_ov002_0216cae8[];
 extern Struct_ov002_0216cae8 gLinkedRedrawWindowIds_ov002_0216caec[];
@@ -61,7 +60,7 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
         hasFrame = 1;
     }
     memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215b9a4_2400);
-    if (!(data_ov002_0216d3b0[1] & 1)) {
+    if (!(gMenuTextBuilderInitFlags_ov002_0216d3b0[1] & 1)) {
         Type_ov002_0215b9a4 nullBuilder      = gNullMemberFunctionPointer_020e6d5c;
         data_ov002_0216cfac[0]  = nullBuilder;
 #if defined(jpn)
@@ -83,7 +82,7 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
         data_ov002_0216cfac[42] = nullBuilder;
         data_ov002_0216cfac[43] = nullBuilder;
 #endif
-        data_ov002_0216d3b0[1] |= 1;
+        gMenuTextBuilderInitFlags_ov002_0216d3b0[1] |= 1;
     }
     if (data_ov002_0216cfac[windowId] == 0) {
         return;
@@ -119,7 +118,7 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
 
 #if defined(jpn)
 #undef data_ov002_0216cfac
-#undef data_ov002_0216d3b0
+#undef gMenuTextBuilderInitFlags_ov002_0216d3b0
 #undef gLinkedRedrawActiveWindowIds_ov002_0216cae8
 #undef gLinkedRedrawWindowIds_ov002_0216caec
 #endif

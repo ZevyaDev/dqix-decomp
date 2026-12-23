@@ -14,7 +14,7 @@ struct BrightnessFade_ov031_0223c078 {
 	unsigned char isActive_9_;
 	unsigned char unknown_a_[2];
 };
-extern BrightnessFade_ov031_0223c078* data_ov031_02290d34;
+extern BrightnessFade_ov031_0223c078* gBrightnessFades_ov031_02290d34;
 
 // USA: StartBrightnessFade_ov031_0223c078
 extern "C" ARM int StartBrightnessFade_ov031_0223c078(int mode, int useSubScreen, int layerMask, int duration) {
@@ -24,7 +24,7 @@ extern "C" ARM int StartBrightnessFade_ov031_0223c078(int mode, int useSubScreen
 	startBrightnessByMode[2] = data_ov031_022493a0[0xa];
 	startBrightnessByMode[3] = data_ov031_022493a0[0xb];
 
-	BrightnessFade_ov031_0223c078* fade = (useSubScreen == 1) ? data_ov031_02290d34 : (BrightnessFade_ov031_0223c078*)((char*)data_ov031_02290d34 + 0xc);
+	BrightnessFade_ov031_0223c078* fade = (useSubScreen == 1) ? gBrightnessFades_ov031_02290d34 : (BrightnessFade_ov031_0223c078*)((char*)gBrightnessFades_ov031_02290d34 + 0xc);
 	if (fade->isActive_9_ != 0) {
 		return 0;
 	}

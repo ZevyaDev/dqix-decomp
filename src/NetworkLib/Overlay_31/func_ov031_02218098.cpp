@@ -72,7 +72,7 @@ extern "C" void func_ov031_02203670(int);
 extern "C" void func_ov031_022033e8();
 extern "C" void func_ov031_02203424();
 extern char data_ov031_02249d84[];
-extern int data_ov031_0224c9d0;
+extern int gLocalIPAddress_ov031_0224c9d0;
 
 // USA: func_ov031_02218098
 extern "C" ARM void func_ov031_02218098(Struct_ov031_02218098* arg0) {
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov031_02218098(Struct_ov031_02218098* arg0) {
     var0->unknown_8_ = var0->unknown_0_ + var0->unknown_c_;
     unsigned long long var8 = GetCurrentTimestamp();
     while (true) {
-        if (!data_ov031_0224c9d0) {
+        if (!gLocalIPAddress_ov031_0224c9d0) {
             arg0->unknown_1000_.unknown_20_ = 5;
             goto cleanup;
         }

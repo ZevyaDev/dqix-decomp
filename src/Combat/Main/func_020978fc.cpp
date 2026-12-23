@@ -12,13 +12,13 @@ struct Struct_021098e0 {
     unsigned char* pLayoutId_0_;
     void* pBankSwitch_4_;
 };
-extern struct Struct_021098e0 data_021098e0;
+extern struct Struct_021098e0 gVRAMBankScriptContext_021098e0;
 
 // USA: RunSwitchVRAMBanksCommand_020978fc
 extern "C" ARM int RunSwitchVRAMBanksCommand_020978fc(struct Struct_0201c1c8* params) {
     char* paramsBytes = (char*)params;
     int layoutId = ((Script::Parameter*)((struct Struct_0201c1c8*)(paramsBytes + 0x0)))->ToInt();
-    if (*data_021098e0.pLayoutId_0_ != (layoutId & 0xff)) {
+    if (*gVRAMBankScriptContext_021098e0.pLayoutId_0_ != (layoutId & 0xff)) {
         return 1;
     }
     {
@@ -29,8 +29,8 @@ extern "C" ARM int RunSwitchVRAMBanksCommand_020978fc(struct Struct_0201c1c8* pa
         int mainOBJBanks = ((Script::Parameter*)((struct Struct_0201c1c8*)(paramsBytes + 0x28)))->ToInt();
         int subBGBanks = ((Script::Parameter*)((struct Struct_0201c1c8*)(paramsBytes + 0x30)))->ToInt();
         int subOBJBanks = ((Script::Parameter*)((struct Struct_0201c1c8*)(paramsBytes + 0x38)))->ToInt();
-        DisableAndSaveVRAMBanks_02097bc4((struct Struct_020978fc*)data_021098e0.pBankSwitch_4_, engineMask);
-        SwitchVRAMBanks_02097c18(data_021098e0.pBankSwitch_4_, engineMask, textureImageBanks, texturePaletteBanks, mainBGBanks, mainOBJBanks, subBGBanks, subOBJBanks);
+        DisableAndSaveVRAMBanks_02097bc4((struct Struct_020978fc*)gVRAMBankScriptContext_021098e0.pBankSwitch_4_, engineMask);
+        SwitchVRAMBanks_02097c18(gVRAMBankScriptContext_021098e0.pBankSwitch_4_, engineMask, textureImageBanks, texturePaletteBanks, mainBGBanks, mainOBJBanks, subBGBanks, subOBJBanks);
     }
     return 1;
 }

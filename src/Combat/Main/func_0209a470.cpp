@@ -6,7 +6,7 @@
 struct SkillTable_0209a470 {
     void* pEntries_0_;
 };
-extern struct SkillTable_0209a470* data_02109ba4;
+extern struct SkillTable_0209a470* gLoadingSkillTable_02109ba4;
 extern char data_020f15e8[];
 
 struct Struct_0201f040;
@@ -22,11 +22,11 @@ extern "C" ARM void BuildSkillTable_0209a470(struct SkillTable_0209a470* table, 
     table->pEntries_0_ = entries;
     if (entries != NULL) {
         char script[0x430];
-        data_02109ba4 = table;
+        gLoadingSkillTable_02109ba4 = table;
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
         ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f15e8);
         ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, scriptSize);
         ((Script*)((struct Struct_0201f040_3*)script))->Execute();
-        data_02109ba4 = NULL;
+        gLoadingSkillTable_02109ba4 = NULL;
     }
 }

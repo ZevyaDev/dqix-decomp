@@ -24,18 +24,18 @@ struct Struct_ov023_021ffa34_2 {
     int unknown_8_;
     void* unknown_c_;
 };
-extern struct Struct_ov023_021ffa34_2 data_ov023_021ffa34;
+extern struct Struct_ov023_021ffa34_2 gItemSortListScriptContext_ov023_021ffa34;
 
 // USA: func_ov023_021e11ec
 extern "C" ARM int func_ov023_021e11ec(void* arg0) {
     struct Struct_0201c1c8* var0 = (struct Struct_0201c1c8*)arg0;
     short var1 = (short)((Script::Parameter*)var0)->ToInt();
 
-    if (data_ov023_021ffa34.unknown_4_ != 0 && data_ov023_021ffa34.unknown_0_ != 0) {
+    if (gItemSortListScriptContext_ov023_021ffa34.unknown_4_ != 0 && gItemSortListScriptContext_ov023_021ffa34.unknown_0_ != 0) {
         int var2 = 0;
         short var3;
-        for (var3 = 0; var3 < data_ov023_021ffa34.unknown_0_; var3++) {
-            if (var1 == data_ov023_021ffa34.unknown_4_[var3]) {
+        for (var3 = 0; var3 < gItemSortListScriptContext_ov023_021ffa34.unknown_0_; var3++) {
+            if (var1 == gItemSortListScriptContext_ov023_021ffa34.unknown_4_[var3]) {
                 var2 = 1;
                 break;
             }
@@ -50,6 +50,6 @@ extern "C" ARM int func_ov023_021e11ec(void* arg0) {
     var4.unknown_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
     var4.unknown_e_2_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x18)))->ToInt();
     var4.unknown_f_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x20)))->ToInt();
-    func_ov023_021e1410(data_ov023_021ffa34.unknown_c_, &var4);
+    func_ov023_021e1410(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, &var4);
     return 1;
 }

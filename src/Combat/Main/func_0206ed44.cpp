@@ -18,7 +18,7 @@ struct Struct_02108d04 {
     void* pMonsterIds_8_;
     void* pFieldMonsterList_c_;
 };
-extern struct Struct_02108d04 data_02108d04;
+extern struct Struct_02108d04 gFieldMonsterDataScriptContext_02108d04;
 
 struct Struct_0206ed44_3 {
     short unknown_0_;
@@ -37,16 +37,16 @@ extern "C" ARM int func_0206ed44(void* arg0) {
     short* var2;
     int var3;
     var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var2 = (short*)data_02108d04.pMonsterIds_8_;
+    var2 = (short*)gFieldMonsterDataScriptContext_02108d04.pMonsterIds_8_;
     if (var2 != 0) {
-        for (var1 = 0; var1 < data_02108d04.monsterIdCount_0_; var1++) {
+        for (var1 = 0; var1 < gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_; var1++) {
             if (var2[var1] == var3) break;
         }
-        if (var1 == data_02108d04.monsterIdCount_0_) {
+        if (var1 == gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_) {
             return 1;
         }
     }
-    var0 = (struct Struct_0206ed44_3*)((SafeAllocator*)data_02108d04.pMonsterAllocator_4_)->Allocate(0x14);
+    var0 = (struct Struct_0206ed44_3*)((SafeAllocator*)gFieldMonsterDataScriptContext_02108d04.pMonsterAllocator_4_)->Allocate(0x14);
     if (var0 == 0) {
         func_0209953c(2);
         return 0;
@@ -61,6 +61,6 @@ extern "C" ARM int func_0206ed44(void* arg0) {
     if (((unsigned int)var0->unknown_4_ << 26 >> 29) == 0) {
         var0->unknown_4_ &= ~7;
     }
-    AddFieldMonsterData_0206eeec((struct Struct_0206ed44*)data_02108d04.pFieldMonsterList_c_, (struct Struct_0206ed44_2*)var0);
+    AddFieldMonsterData_0206eeec((struct Struct_0206ed44*)gFieldMonsterDataScriptContext_02108d04.pFieldMonsterList_c_, (struct Struct_0206ed44_2*)var0);
     return 1;
 }

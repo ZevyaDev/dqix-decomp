@@ -1523,7 +1523,7 @@ data_ov017_021d82c6 kind:data(any) addr:0x021d82c6
 data_ov017_021d82d4 kind:data(any) addr:0x021d82d4
 data_ov017_021d82e0 kind:bss addr:0x021d82e0
 data_ov017_021d82fc kind:bss addr:0x021d82fc
-data_ov017_021d8340 kind:bss addr:0x021d8340
+gIsFieldTouchHeld_ov017_021d8340 kind:bss addr:0x021d8340
 data_ov017_021d8344 kind:bss addr:0x021d8344
 data_ov017_021d8348 kind:bss addr:0x021d8348
 data_ov017_021d834c kind:bss addr:0x021d834c

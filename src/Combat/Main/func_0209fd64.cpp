@@ -10,7 +10,7 @@ extern "C" void func_020c9be0(void);
 extern "C" void InitScriptVM_ov017_021d4c04(void*, int, void*, int, void*, int);
 extern "C" void SetQuestBattleScriptNatives_0209dc4c(void* scriptVM);
 
-extern void* data_02109d88;
+extern void* gQuestBattleScript_02109d88;
 
 struct Struct_0209fd64 {
     char unknown_0_[0x8];
@@ -21,7 +21,7 @@ struct Struct_0209fd64 {
 
 // USA: LoadQuestBattleScript_0209fd64
 extern "C" ARM void LoadQuestBattleScript_0209fd64(struct Struct_0209fd64* script, struct SafeAllocator* allocator, int scriptData, int scriptSize) {
-    data_02109d88 = script;
+    gQuestBattleScript_02109d88 = script;
     script->unknown_8_ = scriptData;
     script->unknown_c_ = scriptSize;
 

@@ -7,7 +7,7 @@ extern "C" void func_ov031_02200524(int arg0);
 extern void SleepCurrentContext(unsigned int milliseconds);
 
 extern int data_ov031_0224e1c4;
-extern int data_ov031_0224c9d0;
+extern int gLocalIPAddress_ov031_0224c9d0;
 
 struct Struct_ov031_02206c44 {
 	char unknown_0_[0x1c];
@@ -26,7 +26,7 @@ extern Struct_ov031_0224e1d0_2 data_ov031_0224e1d0;
 // USA: func_ov031_02206c44
 extern "C" ARM int func_ov031_02206c44(void) {
 	if (data_ov031_0224e1c4 == 0) {
-		data_ov031_0224e1c4 = data_ov031_0224c9d0;
+		data_ov031_0224e1c4 = gLocalIPAddress_ov031_0224c9d0;
 	}
 
 	int var0 = func_ov031_02206d90();

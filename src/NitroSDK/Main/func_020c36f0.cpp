@@ -16,10 +16,10 @@ extern "C" void func_020c9be0(void);
 extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
 extern "C" void InitializeVRAM(void);
 
-extern unsigned short data_02111220;
+extern unsigned short gMainDisplayMode_02111220;
 extern int gIsMainDisplayOn_020f226c;
 
-#define data_02111222_field (*(unsigned short*)((char*)&data_02111220 + 2))
+#define data_02111222_field (*(unsigned short*)((char*)&gMainDisplayMode_02111220 + 2))
 
 // USA: func_020c36f0
 extern "C" ARM void func_020c36f0(void) {

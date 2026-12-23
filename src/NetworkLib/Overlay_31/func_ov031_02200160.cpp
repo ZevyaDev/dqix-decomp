@@ -56,7 +56,7 @@ extern unsigned char data_ov031_0224ced6[0x12c] __attribute__((aligned(2)));
 
 unsigned char gIPStack_ov031_0224c980;
 static unsigned char data_ov031_0224c981;
-static unsigned short data_ov031_0224c986;
+static unsigned short gSentIPPacketCount_ov031_0224c986;
 static inline unsigned short inline_ov031_02201364(void) {
     static unsigned short pingseq = 0;
     return pingseq++;
@@ -67,7 +67,7 @@ static unsigned short unk_0a;
 static volatile unsigned int lan_buflen;
 static unsigned int dhcp_server;
 static ProcessorContext* volatile recv_waiter;
-unsigned int data_ov031_0224c9d0;
+unsigned int gLocalIPAddress_ov031_0224c9d0;
 static void (*dhcp_callback)(void);
 static unsigned int cps_mode;
 static int calm_down;
@@ -104,10 +104,10 @@ extern "C" void func_ov031_0220ab78();
 
 // USA: func_ov031_02200160
 extern "C" ARM void func_ov031_02200160(int arg0) {
-    int var0 = data_ov031_0224c9d0 != 0;
+    int var0 = gLocalIPAddress_ov031_0224c9d0 != 0;
 
     cps_state = arg0;
-    data_ov031_0224c9d0 = 0;
+    gLocalIPAddress_ov031_0224c9d0 = 0;
     data_ov031_0224c99c = 0;
     data_ov031_0224c9ac = 0;
     data_ov031_0224c9e0[0] = 0;
@@ -361,7 +361,7 @@ extern "C" ARM int func_ov031_022006f0(int arg0) {
 	int var0 = 1;
 	if (arg0 != -1 && arg0 != 0x7F000001) {
 		unsigned int var1 = data_ov031_0224c99c;
-		if ((arg0 & var1) != (data_ov031_0224c9d0 & var1)) var0 = 0;
+		if ((arg0 & var1) != (gLocalIPAddress_ov031_0224c9d0 & var1)) var0 = 0;
 	}
 	return var0;
 }
@@ -394,7 +394,7 @@ extern "C" ARM int func_ov031_02200790(unsigned int arg0) {
 
 // USA: func_ov031_022007a4
 extern "C" ARM int func_ov031_022007a4(int arg0) {
-	int var0 = data_ov031_0224c9d0;
+	int var0 = gLocalIPAddress_ov031_0224c9d0;
 	int var1 = 1;
 	int var2 = 1;
 	int var3 = 1;
@@ -537,7 +537,7 @@ extern "C" ARM unsigned char* func_ov031_02200bfc(unsigned int arg0) {
     unsigned int var0;
     int var1 = DisableIRQInterrupts();
     unsigned char* var2 = NULL;
-    if (arg0 == 0x7f000001 || arg0 == data_ov031_0224c9d0) var2 = gMACAddress_ov031_0224ce68;
+    if (arg0 == 0x7f000001 || arg0 == gLocalIPAddress_ov031_0224c9d0) var2 = gMACAddress_ov031_0224ce68;
     else if (func_ov031_02200754(arg0) || func_ov031_02200790(arg0)) var2 = data_ov031_02249684;
     else {
         Struct_ov031_02200bfc* var3 = (Struct_ov031_02200bfc*)data_ov031_0224ca00;
@@ -592,7 +592,7 @@ extern "C" ARM void func_ov031_02200ccc(unsigned int arg0) {
     VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0.unknown_16_, 6);
     unsigned short var1;
     unsigned short var2;
-    unsigned int var3 = data_ov031_0224c9d0;
+    unsigned int var3 = gLocalIPAddress_ov031_0224c9d0;
     unsigned short var4 = var3 >> 16;
     unsigned short var5 = var3;
     var1 = arg0 >> 16;
@@ -611,7 +611,7 @@ extern "C" ARM int func_ov031_02200dc8(int arg0) {
 		func_ov031_02200ccc(arg0);
 		unsigned int var1 = 0;
 		do {
-			if (data_ov031_0224c9d0 == 0) {
+			if (gLocalIPAddress_ov031_0224c9d0 == 0) {
 				return 0;
 			}
 			SleepCurrentContext(100);
@@ -632,7 +632,7 @@ struct Struct_ov031_02200e38 {
     unsigned short unknown_a_;
 };
 extern "C" ARM void func_ov031_02200e38(const void* arg0, unsigned int arg1, int arg2) {
-    if (arg1 == 0x7f000001 || arg1 == data_ov031_0224c9d0) return;
+    if (arg1 == 0x7f000001 || arg1 == gLocalIPAddress_ov031_0224c9d0) return;
     if (!func_ov031_022006f0(arg1)) return;
     if (func_ov031_02200790(arg1)) return;
     unsigned short var0 = GetCurrentTimestamp() >> 16;
@@ -725,10 +725,10 @@ extern "C" ARM void func_ov031_02201044(unsigned char* arg0, int arg1, void* arg
     ((Struct_ov031_02201044*)arg0)[-1].unknown_a_ = 0;
     int var1 = func_ov031_02200684((Struct_ov031_02201044*)arg0 - 1, 0x14);
     ((Struct_ov031_02201044*)arg0)[-1].unknown_a_ = inline_ov031_02201044(var1);
-    if (arg4 != 0x7f000001 && arg4 != data_ov031_0224c9d0) {
+    if (arg4 != 0x7f000001 && arg4 != gLocalIPAddress_ov031_0224c9d0) {
         func_ov031_02200f74((unsigned char*)((Struct_ov031_02201044*)arg0 - 1), arg1 + 0x14, (int)arg2, arg3, arg4, 0x800);
     }
-    if (arg4 != 0x7f000001 && arg4 != data_ov031_0224c9d0) {
+    if (arg4 != 0x7f000001 && arg4 != gLocalIPAddress_ov031_0224c9d0) {
         if (!func_ov031_02200790(arg4)) return;
     }
     VectorizedInvertedMemcpy(data_ov031_0224968c, ((Struct_ov017_021d1118*)arg0)[-1].unknown_0_, 8);
@@ -754,13 +754,13 @@ extern "C" ARM void func_ov031_0220116c(unsigned char* arg0, unsigned int arg1,
     Struct_ov031_0220116c* var0 = (Struct_ov031_0220116c*)arg0;
     var0[-1].unknown_0_ = 0x45;
     var0[-1].unknown_1_ = 0;
-    data_ov031_0224c986++;
-    var0[-1].unknown_4_ = inline_ov031_0220116c(data_ov031_0224c986);
+    gSentIPPacketCount_ov031_0224c986++;
+    var0[-1].unknown_4_ = inline_ov031_0220116c(gSentIPPacketCount_ov031_0224c986);
     var0[-1].unknown_8_ = 0x80;
     var0[-1].unknown_9_ = arg5;
-    unsigned short var1 = data_ov031_0224c9d0 >> 16;
+    unsigned short var1 = gLocalIPAddress_ov031_0224c9d0 >> 16;
     var0[-1].unknown_c_ = inline_ov031_0220116c(var1);
-    unsigned short var2 = data_ov031_0224c9d0;
+    unsigned short var2 = gLocalIPAddress_ov031_0224c9d0;
     var0[-1].unknown_e_ = inline_ov031_0220116c(var2);
     unsigned short var3 = arg4 >> 16;
     var0[-1].unknown_10_ = inline_ov031_0220116c(var3);
@@ -849,9 +849,9 @@ struct Struct_ov031_02201414 {
 // USA: func_ov031_02201414
 extern "C" ARM void func_ov031_02201414(void* arg0, unsigned int arg1, Struct_ov031_02201414* arg2) {
     unsigned char* var0 = arg2->unknown_4c_ + 0x22;
-    int var1 = (unsigned short)(data_ov031_0224c9d0 >> 16);
+    int var1 = (unsigned short)(gLocalIPAddress_ov031_0224c9d0 >> 16);
     *(unsigned short*)(var0 - 0xc) = SwapBytes16_02201414(var1);
-    int var2 = (unsigned short)data_ov031_0224c9d0;
+    int var2 = (unsigned short)gLocalIPAddress_ov031_0224c9d0;
     *(unsigned short*)(var0 - 0xa) = SwapBytes16_02201414(var2);
     var1 = (unsigned short)(arg2->unknown_1c_ >> 16);
     *(unsigned short*)(var0 - 0x8) = SwapBytes16_02201414(var1);
@@ -911,9 +911,9 @@ extern "C" ARM void func_ov031_02201550(unsigned char* arg0, unsigned int arg1, 
         var1 = 0x14;
     }
     unsigned short var2 = (unsigned short)(var1 + arg1);
-    int var3 = (unsigned short)(data_ov031_0224c9d0 >> 16);
+    int var3 = (unsigned short)(gLocalIPAddress_ov031_0224c9d0 >> 16);
     *(unsigned short*)(var0 - 0xc) = SwapBytes16_02201550(var3);
-    int var4 = (unsigned short)data_ov031_0224c9d0;
+    int var4 = (unsigned short)gLocalIPAddress_ov031_0224c9d0;
     *(unsigned short*)(var0 - 0xa) = SwapBytes16_02201550(var4);
     var3 = (unsigned short)(arg2->unknown_1c_ >> 16);
     *(unsigned short*)(var0 - 0x8) = SwapBytes16_02201550(var3);
@@ -961,12 +961,12 @@ extern "C" ARM void func_ov031_022017c4(void* arg0) {
     VectorizedInvertedMemcpy(var0 + 0x8, var0 + 0x12, 0xa);
     VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 + 0x8, 6);
 
-    unsigned int var1 = data_ov031_0224c9d0;
+    unsigned int var1 = gLocalIPAddress_ov031_0224c9d0;
     unsigned short var2 = (unsigned short)(var1 >> 16);
     var2 = (unsigned short)((var2 >> 8) | (var2 << 8));
     *(unsigned short*)(var0 + 0xe) = var2;
 
-    unsigned int var3 = data_ov031_0224c9d0;
+    unsigned int var3 = gLocalIPAddress_ov031_0224c9d0;
     unsigned short var4 = (unsigned short)var3;
     var4 = (unsigned short)((var4 >> 8) | (var4 << 8));
     *(unsigned short*)(var0 + 0x10) = var4;
@@ -995,7 +995,7 @@ struct Struct_ov031_0220186c {
 extern "C" ARM void func_ov031_0220186c(Struct_ov031_0220186c* arg0, unsigned int arg1) {
     if (arg1 < 0x1c) return;
     if (func_ov031_02200824((unsigned short*)arg0->unknown_8_, (unsigned short*)gMACAddress_ov031_0224ce68) == 0 ||
-        data_ov031_0224c9d0 == 0) return;
+        gLocalIPAddress_ov031_0224c9d0 == 0) return;
 
     if (arg0->unknown_0_ != 0x100 || arg0->unknown_2_ != 8 || arg0->unknown_4_ != 0x406) return;
 
@@ -1004,7 +1004,7 @@ extern "C" ARM void func_ov031_0220186c(Struct_ov031_0220186c* arg0, unsigned in
 
     unsigned int var1 = ((unsigned int)SwapBytes16_0220186c(arg0->unknown_e_) << 16) | SwapBytes16_0220186c(arg0->unknown_10_);
     unsigned int var2 = ((unsigned int)SwapBytes16_0220186c(arg0->unknown_18_) << 16) | SwapBytes16_0220186c(arg0->unknown_1a_);
-    const unsigned int* var3 = &data_ov031_0224c9d0;
+    const unsigned int* var3 = &gLocalIPAddress_ov031_0224c9d0;
     int var4 = var1 == *var3;
     int var5 = *var3 == var2;
 

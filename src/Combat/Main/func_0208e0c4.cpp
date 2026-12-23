@@ -11,7 +11,7 @@ struct Struct_0208e0c4;
 struct Struct_0208e0c4_2;
 extern "C" void func_0208e778(struct Struct_0208e0c4*, struct Struct_0208e0c4_2*);
 
-extern int data_02108fe4;
+extern int gFieldItemSpots_02108fe4;
 
 struct Struct_02108ff4 {
     unsigned short unknown_0_;
@@ -72,6 +72,6 @@ extern "C" ARM int func_0208e0c4(char* arg0) {
     }
     var1->unknown_8_ = 0;
     var1->unknown_4_.unknown_0_ &= 0xe01fffff;
-    func_0208e778((Struct_0208e0c4*)&data_02108fe4, (Struct_0208e0c4_2*)var1);
+    func_0208e778((Struct_0208e0c4*)&gFieldItemSpots_02108fe4, (Struct_0208e0c4_2*)var1);
     return 1;
 }

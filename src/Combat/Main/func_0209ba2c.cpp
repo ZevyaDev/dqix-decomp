@@ -12,13 +12,13 @@ struct Struct_0209ba2c {
     int isCollecting_14_;
     int currentGroupId_18_;
 };
-extern struct Struct_0209ba2c* data_02109bb0;
+extern struct Struct_0209ba2c* gFieldEncounterScriptContext_02109bb0;
 
 // USA: RunSetFieldEncounterGroupSettingsCommand_0209ba2c
 extern "C" ARM int RunSetFieldEncounterGroupSettingsCommand_0209ba2c(struct Struct_0201c1c8* params) {
-    if (data_02109bb0->isCollecting_14_ != 0) {
+    if (gFieldEncounterScriptContext_02109bb0->isCollecting_14_ != 0) {
         int settings = ((Script::Parameter*)params)->ToInt();
-        SetFieldEncounterGroupSettings_0209be28(data_02109bb0->pGroups_0_, data_02109bb0->currentGroupId_18_, &settings);
+        SetFieldEncounterGroupSettings_0209be28(gFieldEncounterScriptContext_02109bb0->pGroups_0_, gFieldEncounterScriptContext_02109bb0->currentGroupId_18_, &settings);
     }
     return 1;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern char data_02105254;
+extern char gBGVRAMManager_02105254;
 
 struct BGImage_02020fc4_3 {
     unsigned char width_0_;
@@ -18,6 +18,6 @@ extern "C" void func_0203b8bc(void* arg0, int arg1, int arg2, int arg3, int arg4
 
 // USA: DrawBGImage_0203bcb8
 extern "C" ARM void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y) {
-    func_0203b8bc(&data_02105254, image->isSubScreen_16_, image->bgIndex_18_, x, y,
+    func_0203b8bc(&gBGVRAMManager_02105254, image->isSubScreen_16_, image->bgIndex_18_, x, y,
                   image->screenData_8_, image->width_0_, image->height_1_, image->characterBase_14_);
 }

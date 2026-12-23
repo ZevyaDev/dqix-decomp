@@ -989,8 +989,8 @@ data_ov023_021fea44 kind:data(any) addr:0x021fea44
 data_ov023_021feb44 kind:data(any) addr:0x021feb44
 data_ov023_021ff9e0 kind:bss addr:0x021fec40
 data_ov023_021ffa0c kind:bss addr:0x021fec6c
-data_ov023_021ffa34 kind:bss addr:0x021fec94
-data_ov023_021ffa4c kind:bss addr:0x021feca4
+gItemSortListScriptContext_ov023_021ffa34 kind:bss addr:0x021fec94
+gSelectionScriptNatives_ov023_021ffa4c kind:bss addr:0x021feca4
 _ZZ21inline_ov023_021f4c04vE1s kind:bss addr:0x021ff154
 data_ov023_021fff08 kind:bss addr:0x021ff160
 data_ov023_021fff1c kind:bss addr:0x021ff174

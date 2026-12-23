@@ -3,10 +3,7 @@
 
 extern "C" void func_020419f4(int arg0, int arg1);
 
-#if defined(jpn)
-#define data_021077fc data_0210773c
-#endif
-extern int data_021077fc;
+extern int gMessageGlyphPaletteAddress_021077fc;
 
 struct Struct_020417b0 {
     int unknown_0_;
@@ -52,7 +49,7 @@ extern "C" ARM void func_020417b0(Struct_0204166c* arg0, int arg1, Struct_020417
     *(volatile unsigned int*)0x040004c0 = 0x7fffffff;
     *(volatile unsigned int*)0x040004c4 = 0x4210;
     *(volatile unsigned int*)0x040004a8 = 0x6c900000u | (arg0->unknown_4_ >> 3);
-    *(volatile unsigned int*)0x040004ac = (unsigned int)data_021077fc >> 4;
+    *(volatile unsigned int*)0x040004ac = (unsigned int)gMessageGlyphPaletteAddress_021077fc >> 4;
     *(volatile unsigned int*)0x040004a4 = 0x3e0000c0 | (arg3 << 16);
     inline_020417b0_2(0x10000, 0x10000, 0x1000);
 

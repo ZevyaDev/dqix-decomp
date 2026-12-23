@@ -20,7 +20,7 @@ struct Struct_ov031_0223e168_2 {
 	char unknown_39_[0x40 - 0x39];
 };
 
-extern Struct_ov031_0223e168_2* data_ov031_02290d9c;
+extern Struct_ov031_0223e168_2* gTaskLists_ov031_02290d9c;
 
 struct Struct_ov031_0223e168;
 extern "C" int func_ov031_0223bfa0(Struct_ov031_0223e168* arg0);
@@ -28,7 +28,7 @@ extern "C" void func_ov031_0223e2ec(int arg0, void* arg1);
 
 // USA: func_ov031_0223e168
 extern "C" ARM void func_ov031_0223e168(int arg0) {
-	Struct_ov031_0223e168_2* var0 = data_ov031_02290d9c;
+	Struct_ov031_0223e168_2* var0 = gTaskLists_ov031_02290d9c;
 	Struct_ov031_0223e168_2* var1 = &var0[arg0];
 	if (var1->unknown_38_ == 0) return;
 
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov031_0223e168(int arg0) {
 	if (var2 != var3) {
 		do {
 			var2->unknown_8_(var2, var2->unknown_c_);
-			var0 = data_ov031_02290d9c;
+			var0 = gTaskLists_ov031_02290d9c;
 			var3 = &var0[arg0].unknown_20_;
 			var2 = var2->unknown_4_;
 		} while (var2 != var3);
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov031_0223e168(int arg0) {
 		void* var9 = (void*)func_ov031_0223bfa0((Struct_ov031_0223e168*)var8->unknown_4_);
 		if (var9 == 0) return;
 		func_ov031_0223e2ec(arg0, var9);
-		var0 = data_ov031_02290d9c;
+		var0 = gTaskLists_ov031_02290d9c;
 		var8 = (Struct_ov031_0223e168_2*)(var6 + (int)var0);
 		var5 = var8->unknown_34_;
 		var7++;

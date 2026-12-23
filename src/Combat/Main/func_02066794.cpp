@@ -636,7 +636,7 @@ extern "C" int func_02067ad8(int arg0, void* arg1);
 extern const char data_020f07b4[], data_020f07b9[], data_020f07c0[], data_020f07c7[];
 extern unsigned char gMusicManager_02109bf4;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern int data_0210773c;
+extern int gMessageGlyphPaletteAddress_021077fc;
 extern Type_02000c9c_11 data_020f079c[2];
 extern const char data_020f07ce[];
 extern signed char data_020f07d1[];
@@ -1709,7 +1709,7 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
     *(volatile unsigned int*)0x040004c0 = 0x7fffffff;
     *(volatile unsigned int*)0x040004c4 = 0x4210;
     *(volatile unsigned int*)0x040004a8 = 0x6e500000u | ((var29 + 0x700) >> 3);
-    *(volatile unsigned int*)0x040004ac = (unsigned int)data_0210773c >> 4;
+    *(volatile unsigned int*)0x040004ac = (unsigned int)gMessageGlyphPaletteAddress_021077fc >> 4;
     *(volatile unsigned int*)0x040004a4 = 0x3e1f00c0;
 
     *(volatile unsigned int*)0x0400046c = 0x100000;

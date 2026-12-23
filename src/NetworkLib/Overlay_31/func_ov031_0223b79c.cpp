@@ -13,7 +13,7 @@ struct Struct_ov031_0223b79c {
     char* unknown_220_;
     void* unknown_224_;
 };
-extern Struct_ov031_0223b79c* data_ov031_02290d28;
+extern Struct_ov031_0223b79c* gOAMRangeAllocators_ov031_02290d28;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int, int);
 extern "C" void func_ov031_0223beec(int, int, int);
 extern "C" char* func_ov031_0223d858(void);
@@ -23,12 +23,12 @@ extern "C" int func_ov031_0223d908(char*);
 typedef int (*Type_ov031_0223b79c)(char*, void*);
 typedef void* (*Type_ov031_0223b79c_2)(int, int, int);
 static inline Struct_ov031_0223b79c* inline_ov000_0217fa60_2(int arg0) {
-    return (Struct_ov031_0223b79c*)((char*)data_ov031_02290d28 + arg0);
+    return (Struct_ov031_0223b79c*)((char*)gOAMRangeAllocators_ov031_02290d28 + arg0);
 }
 
 // USA: func_ov031_0223b79c
 extern "C" ARM void func_ov031_0223b79c(void) {
-    data_ov031_02290d28 = (Struct_ov031_0223b79c*)AllocateZeroedMemory_ov031_0223cf4c(0x450, 4);
+    gOAMRangeAllocators_ov031_02290d28 = (Struct_ov031_0223b79c*)AllocateZeroedMemory_ov031_0223cf4c(0x450, 4);
     int var0 = 0;
     int var1 = 0;
     do {

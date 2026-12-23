@@ -11,7 +11,7 @@ struct Struct_ov031_0223c150 {
     unsigned char unknown_a_[2];
 };
 extern unsigned char data_ov031_022493a0[];
-extern Struct_ov031_0223c150* data_ov031_02290d34;
+extern Struct_ov031_0223c150* gBrightnessFades_ov031_02290d34;
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int, void*);
 
 // USA: func_ov031_0223c150
@@ -23,10 +23,10 @@ extern "C" ARM void func_ov031_0223c150(void* arg0, Struct_ov031_0223c150* arg1)
     unsigned char var3 = var0[arg1->unknown_8_];
     if (var3 & 1) var2 = 16 - var2;
     if (var3 & 16) var2 = -var2;
-    if (arg1 == data_ov031_02290d34) ColorEffect_ChangeBrightness(0x04001050, var2);
+    if (arg1 == gBrightnessFades_ov031_02290d34) ColorEffect_ChangeBrightness(0x04001050, var2);
     else ColorEffect_ChangeBrightness(0x04000050, var2);
     if (arg1->unknown_4_ >= arg1->unknown_6_) {
-        if (arg1 == data_ov031_02290d34) ColorEffect_ChangeBrightness(0x04001050, var1[arg1->unknown_8_]);
+        if (arg1 == gBrightnessFades_ov031_02290d34) ColorEffect_ChangeBrightness(0x04001050, var1[arg1->unknown_8_]);
         else ColorEffect_ChangeBrightness(0x04000050, var1[arg1->unknown_8_]);
         arg1->unknown_9_ = 0;
         QueueTaskRemoval_ov031_0223e2c0(1, arg0);

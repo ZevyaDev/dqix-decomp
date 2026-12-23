@@ -4,12 +4,12 @@
 struct Struct_0201c1c8;
 
 struct Struct_02109dcc { unsigned short unknown_0_[16]; };
-extern struct Struct_02109dcc data_02109dcc[];
+extern struct Struct_02109dcc gPartyMemberColorPalettes_02109dcc[];
 
 // USA: func_020a6090
 extern "C" ARM int func_020a6090(void* arg0) {
     unsigned char var0 = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    struct Struct_02109dcc* var1 = &data_02109dcc[var0];
+    struct Struct_02109dcc* var1 = &gPartyMemberColorPalettes_02109dcc[var0];
     var1->unknown_0_[0] = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x8)))->ToInt();
     var1->unknown_0_[1] = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     var1->unknown_0_[2] = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();

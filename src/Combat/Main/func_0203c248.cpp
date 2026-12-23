@@ -28,14 +28,14 @@ struct Struct_0203bdf4 {
 };
 #endif
 
-extern Struct_0203bdf4* data_02105244;
+extern Struct_0203bdf4* gSpriteTextManager_02105244;
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void func_02042764(const unsigned char* arg0, char* arg1, int arg2);
 
 #if defined(jpn)
 // USA: func_0203c248
 extern "C" ARM void func_0203bdf4(const short* arg0, char* arg1) {
-    Struct_0203bdf4* var0 = data_02105244;
+    Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
     if (var0 == NULL) return;
     Struct_0203bdf4_2* var1;
     int var2 = 0;
@@ -55,7 +55,7 @@ extern "C" ARM void func_0203bdf4(const short* arg0, char* arg1) {
 #else
 // USA: func_0203c248
 extern "C" ARM void func_0203c248(char* arg0, int arg1) {
-    Struct_0203bdf4* var0 = data_02105244;
+    Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
     Struct_0203bdf4_2* var1;
     short var2;
     if (var0 == NULL) return;

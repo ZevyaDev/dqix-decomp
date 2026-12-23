@@ -11,7 +11,7 @@ extern char data_020f1628[];
 extern Script::OpcodeLookupEntry data_020f15e8[];
 
 struct Struct_0209a348 { void* pEntries_0_; };
-extern struct Struct_0209a348* data_02109ba4;
+extern struct Struct_0209a348* gLoadingSkillTable_02109ba4;
 
 // USA: LoadSkillTable_0209a348
 extern "C" ARM void LoadSkillTable_0209a348(struct Struct_0209a348* table, void* entries) {
@@ -23,12 +23,12 @@ extern "C" ARM void LoadSkillTable_0209a348(struct Struct_0209a348* table, void*
     void* scriptData = LoadFileIntoMemory(data_020f1628, g_fileScratchSpace, &scriptSize);
     if (scriptData != NULL) {
         table->pEntries_0_ = entries;
-        data_02109ba4 = table;
+        gLoadingSkillTable_02109ba4 = table;
         runner.Initialize();
         runner.SetOpcodeLookup(data_020f15e8);
         runner.Load(scriptData, scriptSize);
         runner.Execute();
-        data_02109ba4 = NULL;
+        gLoadingSkillTable_02109ba4 = NULL;
     }
     BackgroundLoader::RemoveLockGlobal();
 }

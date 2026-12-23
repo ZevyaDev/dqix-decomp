@@ -21,7 +21,7 @@ struct Struct_0209be38 {
 struct Struct_0209a4f0;
 extern "C" void AppendSkillTableEntry_0209a4f0(struct Struct_0209a4f0* table, struct Struct_0209be38* entry);
 
-extern struct Struct_0209a4f0* data_02109ba4;
+extern struct Struct_0209a4f0* gLoadingSkillTable_02109ba4;
 
 static inline Script::Parameter* inline_0209be38_2(char* arg0, int arg1) { return (Script::Parameter*)(arg0 + arg1); }
 static inline int inline_0209be38(char* arg0, int arg1) { Script::Parameter* var0 = inline_0209be38_2(arg0, arg1); int var1 = var0->ToInt(); return var1; }
@@ -41,7 +41,7 @@ extern "C" ARM int func_0209be38(char* arg0) {
     var0.unknown_8_ = inline_0209be38(arg0, 0x40);
     var0.unknown_a_ = inline_0209be38(arg0, 0x48);
 
-    AppendSkillTableEntry_0209a4f0(data_02109ba4, &var0);
+    AppendSkillTableEntry_0209a4f0(gLoadingSkillTable_02109ba4, &var0);
     return 1;
 }
 #endif

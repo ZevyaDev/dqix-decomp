@@ -10,12 +10,12 @@ extern "C" ARM int RemoveTask_ov031_0223e2e0(int listIndex, void* task);
 extern "C" ARM unsigned int GetMainBG0CharacterBase(void);
 extern "C" ARM unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 
-extern void* data_ov031_02290d38;
+extern void* gScreenTextSystem_ov031_02290d38;
 
 // USA: func_ov031_0223c760
 extern "C" ARM void func_ov031_0223c760(void* arg0) {
     RemoveTask_ov031_0223e2e0(1, *(void**)((char*)arg0 + 0x2c));
-    if (arg0 == (char*)data_ov031_02290d38 + 0x610) {
+    if (arg0 == (char*)gScreenTextSystem_ov031_02290d38 + 0x610) {
         func_020ca390(0, (void*)GetMainBG0CharacterBase(), 0x6000);
     } else {
         func_020ca390(0, (void*)GetMainBG0CharacterBase(), 0x3000);

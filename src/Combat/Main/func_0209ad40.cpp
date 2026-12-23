@@ -19,11 +19,11 @@ struct Struct_0209ad40_4 {
     } eventBattleIdAndChance_4_;
 };
 
-extern void* data_02109bac;
+extern void* gBattleEncounterScriptContext_02109bac;
 
 // USA: RunAddBattleEncounterFieldMonsterCommand_0209ad40
 extern "C" ARM int RunAddBattleEncounterFieldMonsterCommand_0209ad40(struct Struct_0201c1c8* params) {
-    char* context = (char*)data_02109bac;
+    char* context = (char*)gBattleEncounterScriptContext_02109bac;
     if (*(int*)(context + 0x8) == 0) return 1;
 
     char* battleEncounterGroups = *(char**)(context + 0x0);
@@ -37,12 +37,12 @@ extern "C" ARM int RunAddBattleEncounterFieldMonsterCommand_0209ad40(struct Stru
     entry.eventBattleIdAndChance_4_.unknown_0_0_ = (unsigned char)eventBattleIdAndChance;
     entry.eventBattleIdAndChance_4_.unknown_1_0_ = (unsigned char)(eventBattleIdAndChance >> 8);
 
-    battleEncounterGroups = *(char**)((char*)data_02109bac + 0x0);
+    battleEncounterGroups = *(char**)((char*)gBattleEncounterScriptContext_02109bac + 0x0);
     SetBattleEncounterFieldMonster_0209b988((struct Struct_0209ad40_2*)battleEncounterGroups, groupIndex, entryIndex, (struct Struct_0209ad40*)&entry);
 
-    *(int*)(*(char**)((char*)data_02109bac + 0x0) + 0x1cc) = entryIndex + 1;
+    *(int*)(*(char**)((char*)gBattleEncounterScriptContext_02109bac + 0x0) + 0x1cc) = entryIndex + 1;
 
-    battleEncounterGroups = *(char**)((char*)data_02109bac + 0x0);
+    battleEncounterGroups = *(char**)((char*)gBattleEncounterScriptContext_02109bac + 0x0);
     struct Struct_0209ad40_3* group = GetBattleEncounterGroupByIndex_0209b9c0((struct Struct_0209ad40_3*)battleEncounterGroups, groupIndex);
     if (group != 0) {
         unsigned char* fieldMonsterCount = (unsigned char*)group + 2;

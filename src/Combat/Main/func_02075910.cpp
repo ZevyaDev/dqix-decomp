@@ -8,7 +8,7 @@ struct Struct_02108dfc {
     char* pSaveBuffer_4_;
 };
 
-extern struct Struct_02108dfc data_02108dfc;
+extern struct Struct_02108dfc gSaveMemoryState_02108dfc;
 extern unsigned char data_020f0dc8;
 
 extern "C" void LockSaveMemoryAccess_020d0040(int lockOwnerID);
@@ -21,11 +21,11 @@ extern "C" void func_020d05ec(int arg0, int arg1, int arg2, void* arg3, int arg4
 
 // USA: ReadSaveMemory_02075910
 extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int length, int isAsync) {
-    if (data_02108dfc.pSaveBuffer_4_) {
+    if (gSaveMemoryState_02108dfc.pSaveBuffer_4_) {
         if (offset >= 0x8000) {
             offset -= 0x8000;
         }
-        VectorizedInvertedMemcpy(data_02108dfc.pSaveBuffer_4_ + offset, (void*)destination, (unsigned int)length);
+        VectorizedInvertedMemcpy(gSaveMemoryState_02108dfc.pSaveBuffer_4_ + offset, (void*)destination, (unsigned int)length);
         return 1;
     }
 
@@ -33,9 +33,9 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
         return 0;
     }
 
-    data_02108dfc.unknown_0_ = 0;
+    gSaveMemoryState_02108dfc.unknown_0_ = 0;
     int isSuccess = 1;
-    LockSaveMemoryAccess_020d0040((int)data_02108dfc.lockOwnerID_2_);
+    LockSaveMemoryAccess_020d0040((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
 
     int isKnownSaveMemoryKind = ((func_020d06d4() & 0xff) == 1);
     if (isKnownSaveMemoryKind) {
@@ -61,8 +61,8 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
         if (GetCardReadManagerSharedStatus()) {
             isSuccess = 0;
         }
-        UnlockSaveMemoryAccess_020d0050((int)data_02108dfc.lockOwnerID_2_);
-        data_02108dfc.unknown_0_ = 1;
+        UnlockSaveMemoryAccess_020d0050((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
+        gSaveMemoryState_02108dfc.unknown_0_ = 1;
     }
 
     return isSuccess;

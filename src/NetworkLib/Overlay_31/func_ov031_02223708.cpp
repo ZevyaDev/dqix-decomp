@@ -2,10 +2,10 @@
 
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" int FreeAndClearPointer_ov031_0223cf70(void*);
-extern int data_ov031_02250bf0;
+extern int gCursorSprites_ov031_02250bf0;
 
 // USA: func_ov031_02223708
 extern "C" ARM int func_ov031_02223708(void) {
     FreeCursorSprites_ov031_022238cc();
-    return FreeAndClearPointer_ov031_0223cf70(&data_ov031_02250bf0);
+    return FreeAndClearPointer_ov031_0223cf70(&gCursorSprites_ov031_02250bf0);
 }

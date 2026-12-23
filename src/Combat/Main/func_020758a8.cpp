@@ -19,7 +19,7 @@ struct Struct_02108dfc {
     unsigned short lockOwnerID_2_;
 };
 
-extern struct Struct_02108dfc data_02108dfc;
+extern struct Struct_02108dfc gSaveMemoryState_02108dfc;
 extern unsigned char data_020f0dc8;
 
 // USA: func_020758a8
@@ -34,9 +34,9 @@ extern "C" ARM void func_020758a8(void) {
         func_020c9be0();
     }
 
-    data_02108dfc.lockOwnerID_2_ = (unsigned short)var0;
-    LockSaveMemoryAccess_020d0040((int)data_02108dfc.lockOwnerID_2_);
+    gSaveMemoryState_02108dfc.lockOwnerID_2_ = (unsigned short)var0;
+    LockSaveMemoryAccess_020d0040((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
     func_020d06fc((void*)0x1001);
-    UnlockSaveMemoryAccess_020d0050((int)data_02108dfc.lockOwnerID_2_);
+    UnlockSaveMemoryAccess_020d0050((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
     data_020f0dc8 = 1;
 }

@@ -12,7 +12,7 @@ struct Struct_0201c1c8;
 extern "C" int _s32_div_f(int a, int b);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
 
-extern int data_02108fe4;
+extern int gFieldItemSpots_02108fe4;
 
 struct Struct_02108ff4 {
     unsigned short unknown_0_;

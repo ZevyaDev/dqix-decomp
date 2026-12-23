@@ -27,7 +27,7 @@ struct ColorScale_020e78c4 {
     float blue_8_;
 };
 #if defined(jpn)
-extern SpriteTextManager_0203c35c* data_02105244;
+extern SpriteTextManager_0203c35c* gSpriteTextManager_02105244;
 #define data_020e78b0 data_020e81ec
 #else
 extern "C" int GetMessageWindow_020421a0();
@@ -40,7 +40,7 @@ extern const unsigned short gSpriteTextPaletteLastColors_020e78a0[7];
 extern "C" ARM void LoadSpriteTextPalettes_0203c35c(SpriteTextManager_0203c35c* spriteTextManager) {
     unsigned short palette[16] __attribute__((aligned(4))) = {};
 #if defined(jpn)
-    unsigned short* palettes = data_02105244->paletteBuffer_614_;
+    unsigned short* palettes = gSpriteTextManager_02105244->paletteBuffer_614_;
 #else
     unsigned short* palettes = ((MessageWindow_0203c35c_2*)GetMessageWindow_020421a0())->unknown_60_;
 #endif

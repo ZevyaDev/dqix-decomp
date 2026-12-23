@@ -283,4 +283,4 @@ data_ov002_0216db03 kind:data(any) addr:0x0216db03
 data_ov002_0216d3a0 kind:bss addr:0x0216db20
 data_ov002_0216d3a8 kind:bss addr:0x0216db28
 data_ov002_0216d3ac kind:bss addr:0x0216db2c
-data_ov002_0216db30 kind:bss addr:0x0216db30
+gMenuTextBuilderInitFlags_ov002_0216d3b0 kind:bss addr:0x0216db30

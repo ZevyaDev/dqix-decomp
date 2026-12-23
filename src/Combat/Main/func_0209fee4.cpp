@@ -10,7 +10,7 @@ extern "C" void func_020c9be0(void);
 extern "C" void InitScriptVM_ov017_021d4c04(void*, int, void*, int, void*, int);
 extern "C" void SetSelectionScriptNatives_ov023_021eb000(void*);
 
-extern void* data_02109d8c;
+extern void* gSelectionScript_02109d8c;
 
 struct SelectionScript_0209fee4 {
     char unknown_0_[0x4];
@@ -21,7 +21,7 @@ struct SelectionScript_0209fee4 {
 
 // USA: LoadSelectionScript_0209fee4
 extern "C" ARM void LoadSelectionScript_0209fee4(struct SelectionScript_0209fee4* script, struct SafeAllocator* allocator, int scriptData, int scriptSize) {
-    data_02109d8c = script;
+    gSelectionScript_02109d8c = script;
     script->scriptData_4_ = scriptData;
     script->scriptSize_8_ = scriptSize;
 
