@@ -34,7 +34,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void func_0201ba1c(struct Zone3D_02019508_3* arg0, int arg1, int arg2);
 extern "C" void func_ov017_021cfe40(unsigned short arg0, unsigned short arg1, unsigned short arg2);
 extern "C" unsigned char* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" ItemData_02015ef4_4* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
