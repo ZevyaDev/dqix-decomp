@@ -131,7 +131,7 @@ extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov00
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44* menuLayout);
-extern "C" Struct_ov006_0215b7e8* func_ov006_02157368(void* arg0, short arg1);
+extern "C" Struct_ov006_0215b7e8* FindLayoutGroup_ov006_02157368(void* layout, short id);
 extern "C" void func_ov006_02158de0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 
@@ -184,27 +184,27 @@ extern "C" ARM void func_ov006_0215b7e8(KrakPotMenu_ov006_02157a60* arg0) {
                 arg0->state_38f_ = 9;
                 arg0->step_390_ = 0;
                 {
-                    Struct_ov006_0215b7e8* var1 = func_ov006_02157368(arg0->unknown_100_, 0x50);
+                    Struct_ov006_0215b7e8* var1 = FindLayoutGroup_ov006_02157368(arg0->unknown_100_, 0x50);
                     if (var1 != 0)
                         var1->unknown_16_ &= ~1;
                 }
                 {
-                    Struct_ov006_0215b7e8* var2 = func_ov006_02157368(arg0->unknown_100_, 0x4f);
+                    Struct_ov006_0215b7e8* var2 = FindLayoutGroup_ov006_02157368(arg0->unknown_100_, 0x4f);
                     if (var2 != 0)
                         var2->unknown_16_ |= 1;
                 }
                 {
-                    Struct_ov006_0215b7e8* var3 = func_ov006_02157368(arg0->unknown_100_, 0xe);
+                    Struct_ov006_0215b7e8* var3 = FindLayoutGroup_ov006_02157368(arg0->unknown_100_, 0xe);
                     if (var3 != 0)
                         var3->unknown_16_ &= ~1;
                 }
                 {
-                    Struct_ov006_0215b7e8* var4 = func_ov006_02157368(arg0->unknown_100_, 0xf);
+                    Struct_ov006_0215b7e8* var4 = FindLayoutGroup_ov006_02157368(arg0->unknown_100_, 0xf);
                     if (var4 != 0)
                         var4->unknown_16_ |= 1;
                 }
                 {
-                    Struct_ov006_0215b7e8* var5 = func_ov006_02157368(arg0->unknown_100_, 0x15);
+                    Struct_ov006_0215b7e8* var5 = FindLayoutGroup_ov006_02157368(arg0->unknown_100_, 0x15);
                     if (var5 != 0)
                         var5->unknown_16_ &= ~1;
                 }

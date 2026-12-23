@@ -147,7 +147,7 @@ extern "C" int func_ov000_02163c0c(void* arg0, int arg1);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" int func_ov025_021ee438(struct Struct_ov025_021ee438* arg0, int arg1);
-extern "C" void func_ov025_021dcf14(void* arg0);
+extern "C" void UpdateRedirectSequence_ov025_021dcf14(void* battleScene);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
 extern "C" void func_ov000_0216df00(void* arg0, int arg1, int arg2, int arg3, float arg4);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
@@ -549,7 +549,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
             arg0->unknown_0_[var17].unknown_6_ |= 1;
         }
 
-        if (var16 != 0 && func_ov025_021dcc64(var12) == 1) func_ov025_021dcf14(var12);
+        if (var16 != 0 && func_ov025_021dcc64(var12) == 1) UpdateRedirectSequence_ov025_021dcf14(var12);
 
         arg0->unknown_0_[var17].unknown_8_ += var14;
         if (var63 == 0) arg0->unknown_0_[var17].unknown_3c_ += var14;

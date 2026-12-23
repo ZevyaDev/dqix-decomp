@@ -12,29 +12,29 @@ enum { Enum_ov025_021dcf14_3096 = 0xc18, Enum_ov025_021dcf14_3208 = 0xc88, Enum_
 
 struct Struct_ov025_021dcf14 {
     char unknown_0_[4];
-    int unknown_4_;
+    int entryKind_4_;
     char unknown_8_[4];
-    int unknown_c_;
+    int entryIndex_c_;
     char unknown_10_[8];
-    short unknown_18_;
-    short unknown_1a_;
-    unsigned short unknown_1c_;
+    short redirectedTargetIndex_18_;
+    short originalTargetIndex_1a_;
+    unsigned short elapsedTime_1c_;
     unsigned short unknown_1e_;
 };
 
 struct Struct_ov025_021dcf14_2 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
     char unknown_22_[4];
-    unsigned char unknown_26_[6];
+    unsigned char resultCounts_26_[6];
 };
 
 struct Struct_ov025_021dcf14_3 {
     char unknown_0_[0xe];
-    short unknown_e_[3];
-    unsigned char unknown_14_[3];
+    short combatantIndices_e_[3];
+    unsigned char redirectKinds_14_[3];
     unsigned char unknown_17_;
-    unsigned char unknown_18_[3];
+    unsigned char resultCounts_18_[3];
 };
 
 struct Struct_ov025_021dcf14_4 {
@@ -58,9 +58,9 @@ struct Struct_ov025_021dcf14_5 {
 
 struct Struct_ov025_021dcf14_6 {
     char unknown_0_[0x20];
-    short unknown_20_;
+    short effectId_20_;
     char unknown_22_[6];
-    unsigned int unknown_28_;
+    unsigned int effectPositionFlags_28_;
     char unknown_2c_[0x14];
 };
 
@@ -168,485 +168,485 @@ static inline struct Struct_ov025_021dcf14_6 inline_ov025_021dcf14_3(unsigned ch
     return *(struct Struct_ov025_021dcf14_6*)(arg0 + Enum_ov025_021dcf14_28536);
 }
 
-// USA: func_ov025_021dcf14
-extern "C" ARM int func_ov025_021dcf14(unsigned char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov025_021dcf14* var1;
-    GameObject* var2[5];
+// USA: UpdateRedirectSequence_ov025_021dcf14
+extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov025_021dcf14* currentDeferredCall;
+    GameObject* combatants[5];
 
-    if (arg0[Enum_ov025_021dcf14_28235] != 0) {
-        unsigned int var3 = var0->GetEffectiveDeltaTime();
-        struct Struct_ov025_021dcf14* var4 = (struct Struct_ov025_021dcf14*)(arg0 + Enum_ov025_021dcf14_28240);
-        for (int var5 = 0; var5 < arg0[Enum_ov025_021dcf14_28237]; var5++, var4++) {
-            if (var3 < var4->unknown_1e_) {
-                var4->unknown_1e_ -= var3;
+    if (battleScene[Enum_ov025_021dcf14_28235] != 0) {
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        struct Struct_ov025_021dcf14* deferredCall = (struct Struct_ov025_021dcf14*)(battleScene + Enum_ov025_021dcf14_28240);
+        for (int i = 0; i < battleScene[Enum_ov025_021dcf14_28237]; i++, deferredCall++) {
+            if (deltaTime < deferredCall->unknown_1e_) {
+                deferredCall->unknown_1e_ -= deltaTime;
             } else {
-                var4->unknown_1e_ = 0;
+                deferredCall->unknown_1e_ = 0;
             }
-            var4->unknown_1c_ += var3;
+            deferredCall->elapsedTime_1c_ += deltaTime;
         }
     }
 
-    var1 = (struct Struct_ov025_021dcf14*)(arg0 + Enum_ov025_021dcf14_28240) + arg0[Enum_ov025_021dcf14_28236];
-    __clear(var2, sizeof(var2));
+    currentDeferredCall = (struct Struct_ov025_021dcf14*)(battleScene + Enum_ov025_021dcf14_28240) + battleScene[Enum_ov025_021dcf14_28236];
+    __clear(combatants, sizeof(combatants));
 
-    if (arg0[Enum_ov025_021dcf14_28235] == 0) {
+    if (battleScene[Enum_ov025_021dcf14_28235] == 0) {
         return 0;
     }
 
-    if (arg0[Enum_ov025_021dcf14_28235] == 1) {
-        ResetBattleCamera_ov000_0216d370(arg0 + Enum_ov025_021dcf14_3096, 1, 1, 1);
-        func_ov000_0216df00(arg0 + Enum_ov025_021dcf14_3096, var1->unknown_1a_, 0, 0, 1.8f);
-        SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)arg0);
-        void* var6 = GetCurrentBattleAction_ov000_02160f20(arg0);
-        if (*(unsigned short*)var6 == 0x11b || *(unsigned short*)var6 == 0x116) {
-            Vector3fix var7 = *(Vector3fix*)(arg0 + Enum_ov025_021dcf14_3208);
-            var7.z = 0x847a;
-            SetCameraOrbitFromArray_0202e694(arg0 + Enum_ov025_021dcf14_3096, (int*)&var7);
+    if (battleScene[Enum_ov025_021dcf14_28235] == 1) {
+        ResetBattleCamera_ov000_0216d370(battleScene + Enum_ov025_021dcf14_3096, 1, 1, 1);
+        func_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, currentDeferredCall->originalTargetIndex_1a_, 0, 0, 1.8f);
+        SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)battleScene);
+        void* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
+        if (*(unsigned short*)action == 0x11b || *(unsigned short*)action == 0x116) {
+            Vector3fix orbit = *(Vector3fix*)(battleScene + Enum_ov025_021dcf14_3208);
+            orbit.z = 0x847a;
+            SetCameraOrbitFromArray_0202e694(battleScene + Enum_ov025_021dcf14_3096, (int*)&orbit);
         }
-        SetObjectsVisibleBySelector_ov000_021626a0(arg0, 4, 0);
-        for (int var8 = 0; var8 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var8++) {
-            GameObject* var9 = var0->GetCombatantByIndex(((short*)(arg0 + Enum_ov025_021dcf14_28400))[var8]);
-            var2[var8] = var9;
-            if (var9) {
-                var9->obj3D_.MakeVisible();
+        SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
+        for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+            GameObject* combatant = gameState->GetCombatantByIndex(((short*)(battleScene + Enum_ov025_021dcf14_28400))[i]);
+            combatants[i] = combatant;
+            if (combatant) {
+                combatant->obj3D_.MakeVisible();
             }
         }
 
-        GameObject* var10 = var0->GetCombatantByIndex(var1->unknown_1a_);
-        if (var10) {
-            var10->obj3D_.MakeVisible();
+        GameObject* originalTarget = gameState->GetCombatantByIndex(currentDeferredCall->originalTargetIndex_1a_);
+        if (originalTarget) {
+            originalTarget->obj3D_.MakeVisible();
         }
-        Vector3fix var11;
-        if (var10) {
-            var11 = var10->obj3D_.position_;
+        Vector3fix savedPosition;
+        if (originalTarget) {
+            savedPosition = originalTarget->obj3D_.position_;
         }
-        PlaceAllCombatantsOnCells_ov000_02167f10(arg0);
-        if (var10) {
-            var10->obj3D_.position_ = var11;
-            int var12 = var10->obj3D_.GetRadius();
-            Vector3fix var13;
-            __clear(&var13, sizeof(var13));
-            var13.x = var12 / 4;
-            var13.z = var12;
-            if (*(short*)(arg0 + Enum_ov025_021dcf14_28410) >= 2) {
-                if (*(short*)(arg0 + Enum_ov025_021dcf14_28410) == 4) {
-                    var13.x = var12 + var12 / 8;
+        PlaceAllCombatantsOnCells_ov000_02167f10(battleScene);
+        if (originalTarget) {
+            originalTarget->obj3D_.position_ = savedPosition;
+            int radius = originalTarget->obj3D_.GetRadius();
+            Vector3fix baseOffset;
+            __clear(&baseOffset, sizeof(baseOffset));
+            baseOffset.x = radius / 4;
+            baseOffset.z = radius;
+            if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) >= 2) {
+                if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) == 4) {
+                    baseOffset.x = radius + radius / 8;
                 }
-                var13.x = (int)(4096.0f * (0.6f * (var12 / 4096.0f)));
+                baseOffset.x = (int)(4096.0f * (0.6f * (radius / 4096.0f)));
             }
 
-            int var14 = 0;
-            for (int var15 = 0; var15 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var15++) {
-                GameObject* var16 = var2[var15];
-                if (var16 == NULL) {
+            int maxRadius = 0;
+            for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+                GameObject* combatant = combatants[i];
+                if (combatant == NULL) {
                     continue;
                 }
-                Vector3fix var17 = var13;
-                Vector3fix var18 = data_ov025_021eeed4;
-                if (*(short*)(arg0 + Enum_ov025_021dcf14_28410) >= 3) {
-                    if (*(short*)(arg0 + Enum_ov025_021dcf14_28410) == 4) {
-                        if (var15 >= 2) {
-                            var17.x = (int)(4096.0f * (0.2f * (var12 / 4096.0f)));
-                            var17.z = var12 + var14 / 2;
+                Vector3fix memberOffset = baseOffset;
+                Vector3fix approachOffset = data_ov025_021eeed4;
+                if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) >= 3) {
+                    if (*(short*)(battleScene + Enum_ov025_021dcf14_28410) == 4) {
+                        if (i >= 2) {
+                            memberOffset.x = (int)(4096.0f * (0.2f * (radius / 4096.0f)));
+                            memberOffset.z = radius + maxRadius / 2;
                         }
-                    } else if (var15 == 2) {
-                        var17.x = 0;
-                        var17.z = var12 + var14 / 2;
+                    } else if (i == 2) {
+                        memberOffset.x = 0;
+                        memberOffset.z = radius + maxRadius / 2;
                     }
                 }
-                if (var14 < var16->obj3D_.GetRadius()) {
-                    var14 = var2[var15]->obj3D_.GetRadius();
+                if (maxRadius < combatant->obj3D_.GetRadius()) {
+                    maxRadius = combatants[i]->obj3D_.GetRadius();
                 }
-                if (var15 % 2 != 0) {
-                    var17.x = -var17.x;
-                    var18.x = -var18.x;
+                if (i % 2 != 0) {
+                    memberOffset.x = -memberOffset.x;
+                    approachOffset.x = -approachOffset.x;
                 }
-                Matrix4x3 var19 = RotationMatrixY(var10->obj3D_.rotation_.y);
-                Mat4x3_ApplyToVector(&var17, &var19, &var17);
-                Vector3fix var20 = var2[var15]->obj3D_.position_;
-                Vector3fix var21 = var10->obj3D_.position_;
-                Vector3fix_Add(&var21, &var17, &var20);
-                Matrix4x3 var22 = RotationMatrixY(var10->obj3D_.rotation_.y);
-                Mat4x3_ApplyToVector(&var18, &var22, &var18);
-                Vector3fix var23;
-                Vector3fix_Add(&var20, &var18, &var23);
-                Vector3fix var24;
-                Vector3fix_Subtract(&var20, &var23, &var24);
-                Vector3fix_Normalize(&var24, &var24);
-                int var25 = fix32_Atan2(var24.x, var24.z);
-                var2[var15]->obj3D_.position_ = var23;
-                SetFacingInstantly_02033874((Struct_02033834*)var2[var15], var25);
-                struct Struct_ov025_021dcf14_5 var26;
-                ClearCombatantMotion_ov025_021de110(&var26);
-                var26.motionType_0_ = 0;
-                var26.combatantIndex_8_ = ((short*)(arg0 + Enum_ov025_021dcf14_28400))[var15];
-                var26.durationMs_a_ = 0x96;
-                var26.goalPosition_c_ = var20;
-                QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var26);
-                var2[var15]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
-                PauseMovementUpdate_02033fcc((Struct_02033fcc*)var2[var15]);
+                Matrix4x3 offsetRotation = RotationMatrixY(originalTarget->obj3D_.rotation_.y);
+                Mat4x3_ApplyToVector(&memberOffset, &offsetRotation, &memberOffset);
+                Vector3fix goalPosition = combatants[i]->obj3D_.position_;
+                Vector3fix originalTargetPosition = originalTarget->obj3D_.position_;
+                Vector3fix_Add(&originalTargetPosition, &memberOffset, &goalPosition);
+                Matrix4x3 approachRotation = RotationMatrixY(originalTarget->obj3D_.rotation_.y);
+                Mat4x3_ApplyToVector(&approachOffset, &approachRotation, &approachOffset);
+                Vector3fix startPosition;
+                Vector3fix_Add(&goalPosition, &approachOffset, &startPosition);
+                Vector3fix direction;
+                Vector3fix_Subtract(&goalPosition, &startPosition, &direction);
+                Vector3fix_Normalize(&direction, &direction);
+                int angle = fix32_Atan2(direction.x, direction.z);
+                combatants[i]->obj3D_.position_ = startPosition;
+                SetFacingInstantly_02033874((Struct_02033834*)combatants[i], angle);
+                struct Struct_ov025_021dcf14_5 motion;
+                ClearCombatantMotion_ov025_021de110(&motion);
+                motion.motionType_0_ = 0;
+                motion.combatantIndex_8_ = ((short*)(battleScene + Enum_ov025_021dcf14_28400))[i];
+                motion.durationMs_a_ = 0x96;
+                motion.goalPosition_c_ = goalPosition;
+                QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(battleScene + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&motion);
+                combatants[i]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
+                PauseMovementUpdate_02033fcc((Struct_02033fcc*)combatants[i]);
             }
         }
 
-        int var27 = 0;
-        for (int var28 = 0; var28 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var28++) {
-            GameObject* var29 = var0->GetCombatantByIndex(((short*)(arg0 + Enum_ov025_021dcf14_28400))[var28]);
-            if (var29 && var27 < var29->obj3D_.GetHeight()) {
-                var27 = var29->obj3D_.GetHeight();
+        int maxHeight = 0;
+        for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+            GameObject* combatant = gameState->GetCombatantByIndex(((short*)(battleScene + Enum_ov025_021dcf14_28400))[i]);
+            if (combatant && maxHeight < combatant->obj3D_.GetHeight()) {
+                maxHeight = combatant->obj3D_.GetHeight();
             }
         }
-        if (var27 >= 0x1800) {
-            float var30 = 1.0f + 0.8f * (var27 / 4096.0f - 1.5f) / 2.5f;
-            if (var30 >= 1.8f) {
-                var30 = 1.8f;
+        if (maxHeight >= 0x1800) {
+            float zoomFactor = 1.0f + 0.8f * (maxHeight / 4096.0f - 1.5f) / 2.5f;
+            if (zoomFactor >= 1.8f) {
+                zoomFactor = 1.8f;
             }
-            Vector3fix var31 = *(Vector3fix*)(arg0 + Enum_ov025_021dcf14_3208);
-            var31.z = (int)(4096.0f * (var31.z / 4096.0f * var30));
-            SetCameraOrbitFromArray_0202e694(arg0 + Enum_ov025_021dcf14_3096, (int*)&var31);
+            Vector3fix orbit = *(Vector3fix*)(battleScene + Enum_ov025_021dcf14_3208);
+            orbit.z = (int)(4096.0f * (orbit.z / 4096.0f * zoomFactor));
+            SetCameraOrbitFromArray_0202e694(battleScene + Enum_ov025_021dcf14_3096, (int*)&orbit);
         }
-        inline_ov025_021dcf14_2(arg0, 2, 0x9b);
-    } else if (arg0[Enum_ov025_021dcf14_28235] == 2) {
-        unsigned int var32 = var0->GetEffectiveDeltaTime();
-        if (var32 < TIMER) {
-            TIMER -= var32;
+        inline_ov025_021dcf14_2(battleScene, 2, 0x9b);
+    } else if (battleScene[Enum_ov025_021dcf14_28235] == 2) {
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        if (deltaTime < TIMER) {
+            TIMER -= deltaTime;
         } else {
             TIMER = 0;
-            for (int var33 = 0; var33 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var33++) {
-                var2[var33] = var0->GetCombatantByIndex(((short*)(arg0 + Enum_ov025_021dcf14_28400))[var33]);
+            for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+                combatants[i] = gameState->GetCombatantByIndex(((short*)(battleScene + Enum_ov025_021dcf14_28400))[i]);
             }
-            int var34 = 0;
-            int var35;
-            for (var35 = 0; var35 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var35++) {
-                if (var2[var35] == NULL) {
+            int maxHeight = 0;
+            int i;
+            for (i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+                if (combatants[i] == NULL) {
                     continue;
                 }
-                if (var34 < var2[var35]->obj3D_.GetHeight()) {
-                    var34 = var2[var35]->obj3D_.GetHeight();
+                if (maxHeight < combatants[i]->obj3D_.GetHeight()) {
+                    maxHeight = combatants[i]->obj3D_.GetHeight();
                 }
-                int var36 = 0x1922;
-                if (var35 % 2 != 0) {
-                    var36 = -0x1922;
+                int turnAngle = 0x1922;
+                if (i % 2 != 0) {
+                    turnAngle = -0x1922;
                 }
-                int var37 = var2[var35]->obj3D_.rotation_.y;
-                SetFacingInstantly_02033874((Struct_02033834*)var2[var35], fix32ReduceAngle0To2Pi(var37 + var36));
-                SetMotion_02033b88((Struct_02010604*)var2[var35], 0);
+                int yaw = combatants[i]->obj3D_.rotation_.y;
+                SetFacingInstantly_02033874((Struct_02033834*)combatants[i], fix32ReduceAngle0To2Pi(yaw + turnAngle));
+                SetMotion_02033b88((Struct_02010604*)combatants[i], 0);
             }
-            float var38 = 1.0f;
-            if (var34 >= 0x1800) {
-                var38 = var38 + 0.8f * (var34 / 4096.0f - 1.5f) / 2.5f;
-                if (var38 >= 1.8f) {
-                    var38 = 1.8f;
+            float zoomFactor = 1.0f;
+            if (maxHeight >= 0x1800) {
+                zoomFactor = zoomFactor + 0.8f * (maxHeight / 4096.0f - 1.5f) / 2.5f;
+                if (zoomFactor >= 1.8f) {
+                    zoomFactor = 1.8f;
                 }
             }
-            Vector3fix var39 = *(Vector3fix*)(arg0 + Enum_ov025_021dcf14_3208);
-            fix32_Divide((int)(4096.0f * (6.0f * var38)), var39.z);
+            Vector3fix orbit = *(Vector3fix*)(battleScene + Enum_ov025_021dcf14_3208);
+            fix32_Divide((int)(4096.0f * (6.0f * zoomFactor)), orbit.z);
             TIMER = 0xc8;
-            if (arg0[Enum_ov025_021dcf14_28237] != 0) {
-                arg0[Enum_ov025_021dcf14_28235] = 6;
+            if (battleScene[Enum_ov025_021dcf14_28237] != 0) {
+                battleScene[Enum_ov025_021dcf14_28235] = 6;
             } else {
-                arg0[Enum_ov025_021dcf14_28235] = 3;
+                battleScene[Enum_ov025_021dcf14_28235] = 3;
             }
         }
-        if (arg0[Enum_ov025_021dcf14_28235] == 6) {
-            void* var40 = GetCurrentBattleAction_ov000_02160f20(arg0);
-            struct Struct_ov025_021dcf14_4* var41 =
-                FindActionData_02079e2c((char*)GetActionTables_020797dc(), *(short*)var40);
-            if (var41 && var41->unknown_19_4_ == 2) {
-                struct Struct_ov025_021dcf14_3* var42 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var40, var1->unknown_c_);
-                if (var42 == NULL) {
+        if (battleScene[Enum_ov025_021dcf14_28235] == 6) {
+            void* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
+            struct Struct_ov025_021dcf14_4* actionData =
+                FindActionData_02079e2c((char*)GetActionTables_020797dc(), *(short*)action);
+            if (actionData && actionData->unknown_19_4_ == 2) {
+                struct Struct_ov025_021dcf14_3* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, currentDeferredCall->entryIndex_c_);
+                if (target == NULL) {
                     return 0;
                 }
-                if (var42 == NULL) {
+                if (target == NULL) {
                     return 0;
                 }
-                if (var42->unknown_14_[2] != 1 && var42->unknown_14_[2] != 2) {
-                    unsigned int var43 = *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28556);
-                    *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28616) = var43;
-                    if (var43 > 0x9b) {
-                        TIMER = var43 - 0x9b;
+                if (target->redirectKinds_14_[2] != 1 && target->redirectKinds_14_[2] != 2) {
+                    unsigned int firstResultTime = *(unsigned int*)(battleScene + Enum_ov025_021dcf14_28556);
+                    *(unsigned int*)(battleScene + Enum_ov025_021dcf14_28616) = firstResultTime;
+                    if (firstResultTime > 0x9b) {
+                        TIMER = firstResultTime - 0x9b;
                     }
                 }
             }
         }
-    } else if (arg0[Enum_ov025_021dcf14_28235] == 6) {
-        if (*(unsigned short*)(arg0 + Enum_ov025_021dcf14_28270) != 0) {
+    } else if (battleScene[Enum_ov025_021dcf14_28235] == 6) {
+        if (*(unsigned short*)(battleScene + Enum_ov025_021dcf14_28270) != 0) {
             return 0;
         }
-        unsigned int var44 = var0->GetEffectiveDeltaTime();
-        if (var44 < TIMER) {
-            TIMER -= var44;
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        if (deltaTime < TIMER) {
+            TIMER -= deltaTime;
         } else {
-            GameObject* var45 = var0->GetCombatantByIndex(var1->unknown_18_);
-            if (var45) {
-                ResumeMovementUpdate_02033fdc((Struct_02033fdc*)var45);
+            GameObject* object = gameState->GetCombatantByIndex(currentDeferredCall->redirectedTargetIndex_18_);
+            if (object) {
+                ResumeMovementUpdate_02033fdc((Struct_02033fdc*)object);
             }
-            void* var46 = GetCurrentBattleAction_ov000_02160f20(arg0);
-            struct Struct_ov025_021dcf14_2* var47 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var46, 0);
-            if (var47 == NULL) {
+            void* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
+            struct Struct_ov025_021dcf14_2* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+            if (actor == NULL) {
                 return 0;
             }
-            if (var47 == NULL) {
+            if (actor == NULL) {
                 return 0;
             }
-            struct Struct_ov025_021dcf14_3* var48 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var46, var1->unknown_c_);
-            if (var48 == NULL) {
+            struct Struct_ov025_021dcf14_3* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, currentDeferredCall->entryIndex_c_);
+            if (target == NULL) {
                 return 0;
             }
-            if (var48 == NULL) {
+            if (target == NULL) {
                 return 0;
             }
             int var49 = 0;
             int var50 = 0;
-            if (var48->unknown_14_[2] == 3 || var48->unknown_14_[2] == 1) {
-                if (var48->unknown_14_[2] == 1) {
+            if (target->redirectKinds_14_[2] == 3 || target->redirectKinds_14_[2] == 1) {
+                if (target->redirectKinds_14_[2] == 1) {
                     var50 = 1;
                 } else {
                     var49 = 1;
                 }
-                var1->unknown_4_ = 2;
+                currentDeferredCall->entryKind_4_ = 2;
             }
-            if (!var49 && var47->unknown_26_[4] != 0) {
-                arg0[Enum_ov025_021dcf14_28238] = 6;
+            if (!var49 && actor->resultCounts_26_[4] != 0) {
+                battleScene[Enum_ov025_021dcf14_28238] = 6;
             }
-            func_ov025_021d8bfc(arg0, (Struct_ov025_021d8bfc*)var1);
-            if (arg0[Enum_ov025_021dcf14_30533] != var48->unknown_e_[1] || arg0[Enum_ov025_021dcf14_30534] != var48->unknown_e_[0]) {
-                int var51 = 0x7f;
-                int var52 = 0;
-                if (var48->unknown_e_[0] >= 0 && var48->unknown_e_[0] <= 3) {
-                    var52 = 1;
+            func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+            if (battleScene[Enum_ov025_021dcf14_30533] != target->combatantIndices_e_[1] || battleScene[Enum_ov025_021dcf14_30534] != target->combatantIndices_e_[0]) {
+                int messageId = 0x7f;
+                int isOriginalTargetPartyMember = 0;
+                if (target->combatantIndices_e_[0] >= 0 && target->combatantIndices_e_[0] <= 3) {
+                    isOriginalTargetPartyMember = 1;
                 }
-                if (var52) {
-                    var51 = 0x7e;
+                if (isOriginalTargetPartyMember) {
+                    messageId = 0x7e;
                 }
-                func_ov025_021ed444(arg0 + Enum_ov025_021dcf14_2192, var51, var48->unknown_e_[0], 0, 0, var48->unknown_e_[1], 0);
-                arg0[Enum_ov025_021dcf14_30533] = var48->unknown_e_[1];
-                arg0[Enum_ov025_021dcf14_30534] = var48->unknown_e_[0];
+                func_ov025_021ed444(battleScene + Enum_ov025_021dcf14_2192, messageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0);
+                battleScene[Enum_ov025_021dcf14_30533] = target->combatantIndices_e_[1];
+                battleScene[Enum_ov025_021dcf14_30534] = target->combatantIndices_e_[0];
             }
             if (var49 || var50) {
-                ShakeCamera_0202ea10((unsigned char*)(arg0 + Enum_ov025_021dcf14_3096), 0xcc, 0x1f4);
-                func_ov000_02163440(arg0, 0x199, 0x1f4, 0x64);
+                ShakeCamera_0202ea10((unsigned char*)(battleScene + Enum_ov025_021dcf14_3096), 0xcc, 0x1f4);
+                func_ov000_02163440(battleScene, 0x199, 0x1f4, 0x64);
                 if (var50) {
                     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x43, 0);
                 }
             }
-            var1->unknown_4_ = 1;
-            if (arg0[Enum_ov025_021dcf14_28237] <= ++arg0[Enum_ov025_021dcf14_28236]) {
+            currentDeferredCall->entryKind_4_ = 1;
+            if (battleScene[Enum_ov025_021dcf14_28237] <= ++battleScene[Enum_ov025_021dcf14_28236]) {
                 TIMER = 0x64;
                 if (var49) {
                     TIMER = 0x96;
                 }
-                arg0[Enum_ov025_021dcf14_28235] = 3;
+                battleScene[Enum_ov025_021dcf14_28235] = 3;
             } else {
                 TIMER = 0x12c;
-                if (*(unsigned short*)var46 == 1 || *(unsigned short*)var46 == 2 || *(unsigned short*)var46 == 0xdb) {
-                    int var53;
-                    for (var53 = 0; var53 < 3; var53++) {
-                        int var54 = 0;
-                        int var55;
-                        for (var55 = 0; var55 < var48->unknown_18_[var53]; var55++) {
-                            void* var56 = GetTargetResult_ov000_0215fff4(var48, var55, (unsigned char)var53);
-                            if (var56 && HasActionResultFlag_ov000_0215fd90(var56, 0x2a)) {
-                                var54 = 1;
+                if (*(unsigned short*)action == 1 || *(unsigned short*)action == 2 || *(unsigned short*)action == 0xdb) {
+                    int i;
+                    for (i = 0; i < 3; i++) {
+                        int hasFlaggedResult = 0;
+                        int j;
+                        for (j = 0; j < target->resultCounts_18_[i]; j++) {
+                            void* result = GetTargetResult_ov000_0215fff4(target, j, (unsigned char)i);
+                            if (result && HasActionResultFlag_ov000_0215fd90(result, 0x2a)) {
+                                hasFlaggedResult = 1;
                                 TIMER = 0;
                                 break;
                             }
                         }
-                        if (var54) {
+                        if (hasFlaggedResult) {
                             break;
                         }
                     }
                 }
             }
         }
-    } else if (arg0[Enum_ov025_021dcf14_28235] == 3) {
-        if (arg0[Enum_ov025_021dcf14_28237] > arg0[Enum_ov025_021dcf14_28236]) {
-            arg0[Enum_ov025_021dcf14_28235] = 6;
+    } else if (battleScene[Enum_ov025_021dcf14_28235] == 3) {
+        if (battleScene[Enum_ov025_021dcf14_28237] > battleScene[Enum_ov025_021dcf14_28236]) {
+            battleScene[Enum_ov025_021dcf14_28235] = 6;
         } else {
-            unsigned int var57 = var0->GetEffectiveDeltaTime();
-            if (var57 < TIMER) {
-                TIMER -= var57;
+            unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+            if (deltaTime < TIMER) {
+                TIMER -= deltaTime;
             } else {
                 TIMER = 0;
             }
         }
-    } else if (arg0[Enum_ov025_021dcf14_28235] == 4) {
-        unsigned int var58 = var0->GetEffectiveDeltaTime();
-        if (var58 < TIMER) {
-            TIMER -= var58;
+    } else if (battleScene[Enum_ov025_021dcf14_28235] == 4) {
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        if (deltaTime < TIMER) {
+            TIMER -= deltaTime;
         } else {
-            void* var59 = GetCurrentBattleAction_ov000_02160f20(arg0);
-            struct Struct_ov025_021dcf14_2* var60 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var59, 0);
-            if (var60 == NULL) {
+            void* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
+            struct Struct_ov025_021dcf14_2* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+            if (actor == NULL) {
                 return 0;
             }
-            if (var60 == NULL) {
+            if (actor == NULL) {
                 return 0;
             }
-            struct Struct_ov025_021dcf14_3* var61 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var59, var1->unknown_c_);
-            if (var61 == NULL) {
+            struct Struct_ov025_021dcf14_3* entry = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, currentDeferredCall->entryIndex_c_);
+            if (entry == NULL) {
                 return 0;
             }
-            if (var61 == NULL) {
+            if (entry == NULL) {
                 return 0;
             }
             int var62 = 0;
             int var63 = 0;
             unsigned char var64 = 0;
-            unsigned short var65 = 0;
-            if (var61->unknown_14_[2] == 3) {
+            unsigned short actorCombatantIndex = 0;
+            if (entry->redirectKinds_14_[2] == 3) {
                 var62 = 1;
-            } else if (var61->unknown_14_[2] == 1) {
+            } else if (entry->redirectKinds_14_[2] == 1) {
                 var63 = 1;
             }
-            int var66 = 0;
+            int hasActorResult = 0;
             if (!var62 && !var63) {
-                int var67;
-                for (var67 = 0; var67 < 6; var67++) {
-                    if (var60->unknown_26_[var67] != 0) {
-                        var66 = 1;
-                        if (var67 == 4) {
-                            var65 = var60->unknown_20_;
+                int i;
+                for (i = 0; i < 6; i++) {
+                    if (actor->resultCounts_26_[i] != 0) {
+                        hasActorResult = 1;
+                        if (i == 4) {
+                            actorCombatantIndex = actor->combatantIndex_20_;
                             var64 = 1;
-                            arg0[Enum_ov025_021dcf14_28238] = 4;
+                            battleScene[Enum_ov025_021dcf14_28238] = 4;
                         }
                     }
                 }
             }
             if (!var62 && !var64 && !var63) {
-                for (int var68 = 0; var68 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var68++) {
-                    GameObject* var69 = var0->GetCombatantByIndex(((short*)(arg0 + Enum_ov025_021dcf14_28400))[var68]);
-                    if (var69 && !func_02048c68((unsigned char*)var69)) {
-                        var2[var68] = var69;
-                        if (!var66 && var2[var68]) {
-                            var2[var68]->obj3D_.MakeVisible();
+                for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+                    GameObject* combatant = gameState->GetCombatantByIndex(((short*)(battleScene + Enum_ov025_021dcf14_28400))[i]);
+                    if (combatant && !func_02048c68((unsigned char*)combatant)) {
+                        combatants[i] = combatant;
+                        if (!hasActorResult && combatants[i]) {
+                            combatants[i]->obj3D_.MakeVisible();
                         }
                     }
                 }
-                for (int var70 = 0; var70 < *(short*)(arg0 + Enum_ov025_021dcf14_28410); var70++) {
-                    int var71;
-                    GameObject* var72 = var2[var70];
-                    if (var72 == NULL) {
+                for (int i = 0; i < *(short*)(battleScene + Enum_ov025_021dcf14_28410); i++) {
+                    int yaw;
+                    GameObject* combatant = combatants[i];
+                    if (combatant == NULL) {
                         continue;
                     }
-                    if (IsCombatantOnBattlefield_02049ee8((unsigned char*)var72) == 0 || func_02048c68((unsigned char*)var72) != 0) {
-                        var72->obj3D_.TransitionInheritedAlpha(0, 0x12c);
-                        int var73 = 0;
-                        if (var72->obj3D_.unknown_4_ >= 0 && var72->obj3D_.unknown_4_ <= 3) {
-                            var73 = 1;
+                    if (IsCombatantOnBattlefield_02049ee8((unsigned char*)combatant) == 0 || func_02048c68((unsigned char*)combatant) != 0) {
+                        combatant->obj3D_.TransitionInheritedAlpha(0, 0x12c);
+                        int isPartyMember = 0;
+                        if (combatant->obj3D_.unknown_4_ >= 0 && combatant->obj3D_.unknown_4_ <= 3) {
+                            isPartyMember = 1;
                         }
-                        if (var73 || func_02048c68((unsigned char*)var72)) {
-                            func_0204a0c8((unsigned char*)var72);
+                        if (isPartyMember || func_02048c68((unsigned char*)combatant)) {
+                            func_0204a0c8((unsigned char*)combatant);
                         }
                     } else {
-                        Vector3fix var74 = data_ov025_021eeee0;
-                        var74.x = data_ov025_021eeeec[var70];
-                        var71 = var72->obj3D_.rotation_.y;
-                        Matrix4x3 var75 = RotationMatrixY(var71);
-                        Mat4x3_ApplyToVector(&var74, &var75, &var74);
-                        Vector3fix var76 = var72->obj3D_.position_;
-                        Vector3fix var77;
-                        Vector3fix_Add(&var76, &var74, &var77);
-                        struct Struct_ov025_021dcf14_5 var78;
-                        ClearCombatantMotion_ov025_021de110(&var78);
-                        var78.motionType_0_ = 1;
-                        var78.combatantIndex_8_ = var1->unknown_18_;
-                        var78.durationMs_a_ = 0x64;
-                        var78.goalAngle_c_ = fix32ReduceAngle0To2Pi(var71 + data_ov025_021eeef8[var70]);
-                        QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var78);
-                        ClearCombatantMotion_ov025_021de110(&var78);
-                        var78.motionType_0_ = 0;
-                        var78.combatantIndex_8_ = ((short*)(arg0 + Enum_ov025_021dcf14_28400))[var70];
-                        var78.durationMs_a_ = 0x12c;
-                        var78.goalPosition_c_ = var77;
-                        QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(arg0 + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&var78);
-                        var2[var70]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
-                        PauseMovementUpdate_02033fcc((Struct_02033fcc*)var2[var70]);
+                        Vector3fix stepOffset = data_ov025_021eeee0;
+                        stepOffset.x = data_ov025_021eeeec[i];
+                        yaw = combatant->obj3D_.rotation_.y;
+                        Matrix4x3 rotation = RotationMatrixY(yaw);
+                        Mat4x3_ApplyToVector(&stepOffset, &rotation, &stepOffset);
+                        Vector3fix position = combatant->obj3D_.position_;
+                        Vector3fix stepPosition;
+                        Vector3fix_Add(&position, &stepOffset, &stepPosition);
+                        struct Struct_ov025_021dcf14_5 motion;
+                        ClearCombatantMotion_ov025_021de110(&motion);
+                        motion.motionType_0_ = 1;
+                        motion.combatantIndex_8_ = currentDeferredCall->redirectedTargetIndex_18_;
+                        motion.durationMs_a_ = 0x64;
+                        motion.goalAngle_c_ = fix32ReduceAngle0To2Pi(yaw + data_ov025_021eeef8[i]);
+                        QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(battleScene + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&motion);
+                        ClearCombatantMotion_ov025_021de110(&motion);
+                        motion.motionType_0_ = 0;
+                        motion.combatantIndex_8_ = ((short*)(battleScene + Enum_ov025_021dcf14_28400))[i];
+                        motion.durationMs_a_ = 0x12c;
+                        motion.goalPosition_c_ = stepPosition;
+                        QueueCombatantMotion_ov025_021eee48((Struct_ov025_021dcf14_7*)(battleScene + Enum_ov025_021dcf14_2864), (Struct_ov025_021dcf14_8*)&motion);
+                        combatants[i]->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef460, 0);
+                        PauseMovementUpdate_02033fcc((Struct_02033fcc*)combatants[i]);
                     }
                 }
-                arg0[Enum_ov025_021dcf14_28238] = 0;
-                inline_ov025_021dcf14_2(arg0, 5, 0x12c);
+                battleScene[Enum_ov025_021dcf14_28238] = 0;
+                inline_ov025_021dcf14_2(battleScene, 5, 0x12c);
             } else {
-                SetObjectsVisibleBySelector_ov000_021626a0(arg0, 4, 0);
-                GameObject* var79 = NULL;
-                int var80 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var61);
+                SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
+                GameObject* focusedCombatant = NULL;
+                int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
                 if (var62 || var63) {
-                    if (!func_ov025_021dce7c((unsigned char*)arg0, (Struct_ov025_021dce7c*)var59, var80)) {
-                        func_ov000_0216df00(arg0 + Enum_ov025_021dcf14_3096, var80, 0, 0, 1.8f);
+                    if (!func_ov025_021dce7c((unsigned char*)battleScene, (Struct_ov025_021dce7c*)action, targetCombatantIndex)) {
+                        func_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, targetCombatantIndex, 0, 0, 1.8f);
                     }
-                    var79 = var0->GetCombatantByIndex(var80);
+                    focusedCombatant = gameState->GetCombatantByIndex(targetCombatantIndex);
                 } else if (var64) {
-                    func_ov000_0216df00(arg0 + Enum_ov025_021dcf14_3096, var65, 0, 0, 1.8f);
-                    var79 = var0->GetCombatantByIndex(var65);
-                    var1->unknown_4_ = 0;
+                    func_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, actorCombatantIndex, 0, 0, 1.8f);
+                    focusedCombatant = gameState->GetCombatantByIndex(actorCombatantIndex);
+                    currentDeferredCall->entryKind_4_ = 0;
                 }
-                var79->obj3D_.MakeVisible();
+                focusedCombatant->obj3D_.MakeVisible();
                 if (var63) {
-                    int var81 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var61);
-                    struct Struct_ov025_021dcf14_6 var82 = inline_ov025_021dcf14_3(arg0);
-                    void* var83 = GetEffectManager_02057924();
-                    struct EffectParams_02078398_2 var84;
-                    InitEffectParams_02078484(&var84);
-                    var84.parentObjectIndex_14_ = var81;
-                    if (var82.unknown_28_ & 1) {
-                        var84.unknown_2c_.y += var79->obj3D_.GetHeight() / 2;
+                    int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
+                    struct Struct_ov025_021dcf14_6 resultDisplay = inline_ov025_021dcf14_3(battleScene);
+                    void* effectManager = GetEffectManager_02057924();
+                    struct EffectParams_02078398_2 params;
+                    InitEffectParams_02078484(&params);
+                    params.parentObjectIndex_14_ = targetCombatantIndex;
+                    if (resultDisplay.effectPositionFlags_28_ & 1) {
+                        params.unknown_2c_.y += focusedCombatant->obj3D_.GetHeight() / 2;
                     }
-                    PlayEffect_02057fb4(var83, var82.unknown_20_, &var84);
-                    PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, *(short*)(arg0 + Enum_ov025_021dcf14_28570), 0);
+                    PlayEffect_02057fb4(effectManager, resultDisplay.effectId_20_, &params);
+                    PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, *(short*)(battleScene + Enum_ov025_021dcf14_28570), 0);
                 }
                 if (!var63) {
                     if (var62) {
-                        var1->unknown_4_ = 3;
+                        currentDeferredCall->entryKind_4_ = 3;
                     }
-                    func_ov025_021d8bfc(arg0, (Struct_ov025_021d8bfc*)var1);
-                    var1->unknown_4_ = 1;
-                    if (arg0[Enum_ov025_021dcf14_28237] <= ++arg0[Enum_ov025_021dcf14_28236]) {
-                        arg0[Enum_ov025_021dcf14_28238] = 0;
-                        inline_ov025_021dcf14_2(arg0, 5, 1000);
+                    func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+                    currentDeferredCall->entryKind_4_ = 1;
+                    if (battleScene[Enum_ov025_021dcf14_28237] <= ++battleScene[Enum_ov025_021dcf14_28236]) {
+                        battleScene[Enum_ov025_021dcf14_28238] = 0;
+                        inline_ov025_021dcf14_2(battleScene, 5, 1000);
                     }
                 } else {
-                    unsigned int var85 = *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28556);
-                    *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28616) = var85;
-                    arg0[Enum_ov025_021dcf14_28238] = 0;
-                    inline_ov025_021dcf14_2(arg0, 7, var85);
+                    unsigned int firstResultTime = *(unsigned int*)(battleScene + Enum_ov025_021dcf14_28556);
+                    *(unsigned int*)(battleScene + Enum_ov025_021dcf14_28616) = firstResultTime;
+                    battleScene[Enum_ov025_021dcf14_28238] = 0;
+                    inline_ov025_021dcf14_2(battleScene, 7, firstResultTime);
                 }
             }
         }
-    } else if (arg0[Enum_ov025_021dcf14_28235] == 7) {
-        unsigned int var86 = var0->GetEffectiveDeltaTime();
-        if (var86 < TIMER) {
-            TIMER -= var86;
+    } else if (battleScene[Enum_ov025_021dcf14_28235] == 7) {
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        if (deltaTime < TIMER) {
+            TIMER -= deltaTime;
         } else {
-            struct Struct_ov025_021dcf14_3* var87 =
-                GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)GetCurrentBattleAction_ov000_02160f20(arg0), var1->unknown_c_);
-            if (var87 == NULL) {
+            struct Struct_ov025_021dcf14_3* entry =
+                GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)GetCurrentBattleAction_ov000_02160f20(battleScene), currentDeferredCall->entryIndex_c_);
+            if (entry == NULL) {
                 return 0;
             }
-            if (var87 == NULL) {
+            if (entry == NULL) {
                 return 0;
             }
-            int var88 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var87);
-            func_ov025_021eabd0(arg0 + Enum_ov025_021dcf14_680, inline_ov000_02169850(var88));
-            func_ov025_021d8bfc(arg0, (Struct_ov025_021d8bfc*)var1);
-            func_ov025_021ead5c(arg0 + Enum_ov025_021dcf14_680, inline_ov000_02169850(var88));
-            inline_ov025_021dcf14_2(arg0, 5, 1000);
+            int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
+            func_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, inline_ov000_02169850(targetCombatantIndex));
+            func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+            func_ov025_021ead5c(battleScene + Enum_ov025_021dcf14_680, inline_ov000_02169850(targetCombatantIndex));
+            inline_ov025_021dcf14_2(battleScene, 5, 1000);
         }
-    } else if (arg0[Enum_ov025_021dcf14_28235] == 5) {
-        unsigned int var89 = var0->GetEffectiveDeltaTime();
-        if (var89 < TIMER) {
-            TIMER -= var89;
+    } else if (battleScene[Enum_ov025_021dcf14_28235] == 5) {
+        unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+        if (deltaTime < TIMER) {
+            TIMER -= deltaTime;
         } else {
             TIMER = 0;
-            for (int var90 = 0; var90 < arg0[Enum_ov025_021dcf14_28237]; var90++) {
-                GameObject* var91 = var0->GetCombatantByIndex(((struct Struct_ov025_021dcf14*)(arg0 + Enum_ov025_021dcf14_28240))[var90].unknown_18_);
-                if (var91) {
-                    ResumeMovementUpdate_02033fdc((Struct_02033fdc*)var91);
+            for (int i = 0; i < battleScene[Enum_ov025_021dcf14_28237]; i++) {
+                GameObject* object = gameState->GetCombatantByIndex(((struct Struct_ov025_021dcf14*)(battleScene + Enum_ov025_021dcf14_28240))[i].redirectedTargetIndex_18_);
+                if (object) {
+                    ResumeMovementUpdate_02033fdc((Struct_02033fdc*)object);
                 }
-                ((struct Struct_ov025_021dcf14*)(arg0 + Enum_ov025_021dcf14_28240))[var90].unknown_18_ = -1;
-                ((struct Struct_ov025_021dcf14*)(arg0 + Enum_ov025_021dcf14_28240))[var90].unknown_1a_ = -1;
+                ((struct Struct_ov025_021dcf14*)(battleScene + Enum_ov025_021dcf14_28240))[i].redirectedTargetIndex_18_ = -1;
+                ((struct Struct_ov025_021dcf14*)(battleScene + Enum_ov025_021dcf14_28240))[i].originalTargetIndex_1a_ = -1;
             }
-            arg0[Enum_ov025_021dcf14_28237] = 0;
-            arg0[Enum_ov025_021dcf14_28235] = 0;
+            battleScene[Enum_ov025_021dcf14_28237] = 0;
+            battleScene[Enum_ov025_021dcf14_28235] = 0;
         }
     }
     return 0;
@@ -767,10 +767,10 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
         if (!(arg0[Enum_ov025_021dcf14_3640] != 0 && var1->unknown_0_ != 0x246 && var1->unknown_0_ != 0x30d)
             && !(var1->unknown_0_ == 0x30f || var1->unknown_0_ == 0x243)) {
             ResetBattleCamera_ov000_0216d370(arg0 + Enum_ov025_021dcf14_3096, 0, 1, 1);
-            func_ov000_0216df00(arg0 + Enum_ov025_021dcf14_3096, var6->unknown_e_[0], 0, 0, 1.8f);
+            func_ov000_0216df00(arg0 + Enum_ov025_021dcf14_3096, var6->combatantIndices_e_[0], 0, 0, 1.8f);
             SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)arg0);
             SetObjectsVisibleBySelector_ov000_021626a0(arg0, 4, 0);
-            GameObject* var8 = var0->GetCombatantByIndex(var6->unknown_e_[0]);
+            GameObject* var8 = var0->GetCombatantByIndex(var6->combatantIndices_e_[0]);
             if (var8) {
                 var8->obj3D_.MakeVisible();
             }
@@ -783,14 +783,14 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
         TIMER = 0;
         struct Struct_ov025_021dcf14_3* var11 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var1, var9);
         for (int var12 = 1; var12 < var11->unknown_17_; var12++) {
-            if (var11->unknown_14_[var12] == 1 || var11->unknown_14_[var12] == 2) {
+            if (var11->redirectKinds_14_[var12] == 1 || var11->redirectKinds_14_[var12] == 2) {
                 var10 = 1;
             }
         }
-        int var13 = var11->unknown_e_[0];
+        int var13 = var11->combatantIndices_e_[0];
         if (var11->unknown_17_ > 1) {
-            if (var11->unknown_14_[1] == 8 || var11->unknown_14_[1] == 7 || var11->unknown_14_[1] == 6) {
-                var13 = var11->unknown_e_[1];
+            if (var11->redirectKinds_14_[1] == 8 || var11->redirectKinds_14_[1] == 7 || var11->redirectKinds_14_[1] == 6) {
+                var13 = var11->combatantIndices_e_[1];
             }
         }
         GameObject* var14 = var0->GetCombatantByIndex(var13);
@@ -822,10 +822,10 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
             int var23 = 1;
             var21 = 0;
             for (; var23 < var19->unknown_17_; var23++) {
-                if (var19->unknown_14_[var23] == 8 || var19->unknown_14_[var23] == 7 || var19->unknown_14_[var23] == 6) {
+                if (var19->redirectKinds_14_[var23] == 8 || var19->redirectKinds_14_[var23] == 7 || var19->redirectKinds_14_[var23] == 6) {
                     var21 = 1;
                 }
-                if (var19->unknown_14_[var23] == 1 || var19->unknown_14_[var23] == 2) {
+                if (var19->redirectKinds_14_[var23] == 1 || var19->redirectKinds_14_[var23] == 2) {
                     var2->unknown_4_ = 2;
                     var20 = 1;
                     break;
@@ -835,15 +835,15 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
             if (var21) {
                 int var24 = 0x7f;
                 int var25 = 0;
-                if (var19->unknown_e_[1] >= 0 && var19->unknown_e_[1] <= 3) {
+                if (var19->combatantIndices_e_[1] >= 0 && var19->combatantIndices_e_[1] <= 3) {
                     var25 = 1;
                 }
                 if (var25) {
                     var24 = 0x7e;
                 }
                 unsigned short var26 = var24;
-                if (func_ov025_021ed564(arg0 + Enum_ov025_021dcf14_2192, var26, var19->unknown_e_[0], 0, 0, var19->unknown_e_[1], 0) < 0) {
-                    func_ov025_021ed444(arg0 + Enum_ov025_021dcf14_2192, var26, var19->unknown_e_[0], 0, 0, var19->unknown_e_[1], 0);
+                if (func_ov025_021ed564(arg0 + Enum_ov025_021dcf14_2192, var26, var19->combatantIndices_e_[0], 0, 0, var19->combatantIndices_e_[1], 0) < 0) {
+                    func_ov025_021ed444(arg0 + Enum_ov025_021dcf14_2192, var26, var19->combatantIndices_e_[0], 0, 0, var19->combatantIndices_e_[1], 0);
                 }
             }
             arg0[Enum_ov025_021dcf14_28415]++;
@@ -1023,7 +1023,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
                 int var57 = var56 * 0x1c;
                 var53 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var52, *(int*)(arg0 + var57 + Enum_ov025_021dcf14_28436));
                 for (int var58 = 1; var58 < var53->unknown_17_; var58++) {
-                    if (var53->unknown_14_[var58] == 1 || var53->unknown_14_[var58] == 2) {
+                    if (var53->redirectKinds_14_[var58] == 1 || var53->redirectKinds_14_[var58] == 2) {
                         *(int*)(arg0 + Enum_ov025_021dcf14_24576 + var57 + Enum_ov025_021dcf14_3852) = 1;
                         if (var54 < 0) {
                             var54 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var53);
