@@ -56,7 +56,7 @@ extern "C" int func_ov000_0217c5f4(void* arg0);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* gameObject);
+extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* arg0);
 extern "C" void func_ov000_02170ffc(void* arg0);
 extern "C" int func_ov000_02177798(void* arg0);
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();

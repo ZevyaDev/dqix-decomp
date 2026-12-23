@@ -13,7 +13,7 @@ struct Struct_02075cdc;
 extern "C" void func_02075d58(struct Struct_02075cdc* arg0);
 extern "C" void RestoreSavedBGControlAndLayers_ov023_021dcd18(void* panel);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
