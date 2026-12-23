@@ -14,16 +14,16 @@
 
 struct Struct_ov014_02184f78 {
     Struct_ov014_02184f78* unknown_0_;
-    const char* unknown_4_;
+    const char* pModelName_4_;
     const char* unknown_8_;
-    short unknown_c_;
+    short monsterId_c_;
     char unknown_e_[4];
     signed char unknown_12_;
     unsigned char unknown_13_0_ : 1;
-    unsigned char unknown_13_1_ : 1;
+    unsigned char isDefeated_13_1_ : 1;
     unsigned char unknown_13_2_ : 6;
     char unknown_14_[6];
-    short unknown_1a_;
+    short monsterListId_1a_;
     char unknown_1c_[4];
 };
 
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov014_02188010(Struct_ov014_02186bc8* arg0)
             if (arg0->unknown_178_ < 0)
             {
                 Struct_ov014_02184f78* var1 = func_ov014_021873a0(arg0);
-                if (var1->unknown_13_1_)
+                if (var1->isDefeated_13_1_)
                     inline_ov014_02188010_2(arg0, var1, inline_ov014_02188010(arg0, var1));
                 arg0->unknown_178_ = *arg0->unknown_d0_;
             }

@@ -40,10 +40,10 @@ struct Struct_ov014_02188d48_3 {
 };
 
 struct Struct_ov014_02188bfc : public Struct_ov014_02188d48_3 {
-    short unknown_14_;
-    short unknown_16_;
+    short monsterListId_14_;
+    short step_16_;
     int unknown_18_;
-    SafeAllocator* unknown_1c_;
+    SafeAllocator* pAllocator_1c_;
 };
 
 struct Struct_ov014_02188d48_4;

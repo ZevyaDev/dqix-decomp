@@ -62,21 +62,21 @@ struct Struct_ov014_02184dcc {
     Struct_ov006_021580b8* unknown_8_;
     char unknown_c_[0x3c - 0xc];
     SafeAllocator* unknown_3c_;
-    void* unknown_40_;
+    void* pModelObject_40_;
     void* unknown_44_;
     char unknown_48_[0x58 - 0x48];
     void* unknown_58_;
     char unknown_5c_[0x6c - 0x5c];
     int unknown_6c_;
     int unknown_70_;
-    int unknown_74_;
+    int animationIndex_74_;
     int unknown_78_;
     unsigned char unknown_7c_;
     unsigned char unknown_7d_;
     unsigned char unknown_7e_;
-    unsigned char unknown_7f_;
-    unsigned char unknown_80_;
-    unsigned char unknown_81_;
+    unsigned char step_7f_;
+    unsigned char textPage_80_;
+    unsigned char flags_81_;
 };
 
 struct Struct_ov014_02189800 {
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov014_0218580c(Struct_ov014_02184dcc* arg0) {
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
     if (arg0->unknown_7d_ == 0) {
         BG1CNT = (BG1CNT & (BGCNT_MASK_PRIORITY | BGCNT_MASK_MOSAIC)) | (0x1f << 8);
-        arg0->unknown_81_ |= 0x10;
+        arg0->flags_81_ |= 0x10;
         arg0->unknown_7d_++;
     }
 

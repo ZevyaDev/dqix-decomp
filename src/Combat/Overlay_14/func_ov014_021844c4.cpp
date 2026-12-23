@@ -6,11 +6,11 @@ extern int data_ov014_02189800;
 struct Struct_ov014_021844c4;
 extern "C" ARM int func_ov014_02188bd0(struct Struct_ov014_021844c4* arg0);
 struct Struct_ov014_021845d4 {
-	int unknown_0_;
-	short unknown_4_;
-	unsigned short unknown_6_;
+	int experience_0_;
+	short monsterId_4_;
+	unsigned short gold_6_;
 };
-extern "C" ARM void func_ov014_021845d4(struct Struct_ov014_021845d4* arg0);
+extern "C" ARM void ResetMonsterRewards_ov014_021845d4(struct Struct_ov014_021845d4* monsterRewards);
 extern "C" ARM void func_02096fb0(void* arg0);
 
 struct Struct_ov014_021844c4_2 {
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov014_021844c4(struct Struct_ov014_021844c4_3* arg0) {
 		arg0->unknown_86_[var0] = -1;
 	}
 	arg0->unknown_98_ = 0;
-	func_ov014_021845d4(&arg0->unknown_9c_);
+	ResetMonsterRewards_ov014_021845d4(&arg0->unknown_9c_);
 	memset((char*)arg0 + 0x90, 0, 3);
 	((unsigned char*)arg0)[0x93] = 0;
 	((unsigned char*)arg0)[0x94] = 0;

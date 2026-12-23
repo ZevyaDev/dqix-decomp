@@ -17,16 +17,16 @@
 
 struct Struct_ov014_02184f78 {
     Struct_ov014_02184f78* unknown_0_;
-    const char* unknown_4_;
+    const char* pModelName_4_;
     const char* unknown_8_;
-    short unknown_c_;
+    short monsterId_c_;
     char unknown_e_[4];
     signed char unknown_12_;
     unsigned char unknown_13_0_ : 1;
-    unsigned char unknown_13_1_ : 1;
+    unsigned char isDefeated_13_1_ : 1;
     unsigned char unknown_13_2_ : 6;
     char unknown_14_[6];
-    short unknown_1a_;
+    short monsterListId_1a_;
     char unknown_1c_[4];
 };
 
