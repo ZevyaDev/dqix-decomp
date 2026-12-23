@@ -10,7 +10,7 @@
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 extern int data_ov003_0217f304[];
 

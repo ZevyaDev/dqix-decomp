@@ -8,7 +8,7 @@
 #define func_020a1df8 func_020a3b70
 #endif
 
-extern "C" void func_020a1df8(int overlayEntry);
+extern "C" void func_020a1df8(int arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" void InitGrottoBossIntroTask_ov004_0216fa08(void* task);

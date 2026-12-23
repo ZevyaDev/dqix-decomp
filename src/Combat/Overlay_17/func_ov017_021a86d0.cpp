@@ -104,7 +104,7 @@ extern "C" void func_0205ce50(unsigned char* arg0);
 extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" void func_ov017_021d1c2c(unsigned char, unsigned short);
 extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);

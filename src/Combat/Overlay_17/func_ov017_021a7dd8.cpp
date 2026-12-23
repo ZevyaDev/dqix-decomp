@@ -7,7 +7,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 struct Struct_ov017_021a7c94;
 extern "C" void func_ov017_021a7d78(struct Struct_ov017_021a7c94* arg0);
 

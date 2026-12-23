@@ -15,7 +15,7 @@ extern "C" int GetFontLoader_02094a00(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
 
 extern int gMainHeap_02114e20;

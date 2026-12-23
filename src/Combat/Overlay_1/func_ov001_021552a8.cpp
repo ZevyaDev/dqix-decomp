@@ -97,7 +97,7 @@ struct Struct_ov001_021552a8_2 {
 };
 
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void EndEventTask_ov017_021bb27c(void* eventTask);
 extern "C" void ResetQuestDisplay_0208b9a0(void* display, unsigned char arg1);
