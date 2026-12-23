@@ -148,7 +148,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov023_021e7b34(void* arg0, int arg1);
 extern "C" void func_ov012_0218adac(Struct_ov012_021863fc_2* arg0, int arg1, int arg2, int arg3);
 extern "C" void* func_0205ec34();
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_ov012_021863fc_3* window, const char* text, int arg2, int arg3);
