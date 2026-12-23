@@ -102,7 +102,7 @@ extern "C" void func_ov023_021e8270(void* arg0);
 extern "C" void func_ov012_021845f8(void* arg0);
 extern "C" int func_ov012_02184d80(void* arg0, char* arg1);
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8* windowManager, int isVisible, int windowId);
-extern "C" void func_020426bc(const char* text, char* outGlyphIndices, int font);
+extern "C" void func_020426bc(const char* arg0, char* arg1, int arg2);
 extern "C" void func_ov012_0218943c(Struct_ov012_02188cd0* arg0);
 extern "C" Struct_ov012_02188cd0_4* GetMessageWindow_020421a0();
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
