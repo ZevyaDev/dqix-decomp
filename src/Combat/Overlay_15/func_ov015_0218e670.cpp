@@ -21,7 +21,7 @@ struct Struct_ov015_0218e670
 struct Struct_ov015_0218e670_2
 {
     int unknown_0_;
-    Vector3i unknown_4_;
+    Vector3i eye_4_;
     Vector3i unknown_10_;
 };
 
@@ -100,6 +100,6 @@ extern "C" ARM void func_ov015_0218e670(Struct_ov015_0218e670* arg0)
     Vector3fix_Add(&var6, &var10, &var6);
     Vector3fix_Add(&var7, &var10, &var7);
     Vector3fix_Add(&var8, &var10, &var8);
-    (var4->unknown_10_ = var7, var4->unknown_4_) = var6;
+    (var4->unknown_10_ = var7, var4->eye_4_) = var6;
     SetCameraOrbitFromEye_0202eab8(var4);
 }

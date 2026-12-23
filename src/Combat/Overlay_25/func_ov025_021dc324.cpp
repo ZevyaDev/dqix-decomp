@@ -32,8 +32,8 @@ struct Struct_ov025_021dc324_9 {
 #else
             char unknown2_0_[0x29c];
 #endif
-            char* unknown_29c_; char unknown_2a0_[8]; Struct_ov025_021dc324_7 unknown_2a8_;
-            unsigned char unknown_e78_; char unknown_e79_[0x33]; int unknown_eac_;
+            char* pBattle_29c_; char unknown_2a0_[8]; Struct_ov025_021dc324_7 unknown_2a8_;
+            unsigned char unknown_e78_; char unknown_e79_[0x33]; int step_eac_;
 #if defined(jpn)
             char unknown_eb0_[0x5b44 - 0xe2c];
 #else
@@ -65,7 +65,7 @@ extern "C" void func_ov025_021eb6fc(void*, int);
 // USA: func_ov025_021dc324
 extern "C" ARM void func_ov025_021dc324(Struct_ov025_021dc324_9* arg0) {
     GameState* var0 = GameState::GetInstance();
-    char* var1 = arg0->unknown_29c_;
+    char* var1 = arg0->pBattle_29c_;
     Struct_ov025_021dc324_6* var2;
     Struct_ov025_021dc324_4* var3 = GetCurrentBattleAction_ov000_02160f20(arg0);
     var2 = &arg0->unknown_18_;
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov025_021dc324(Struct_ov025_021dc324_9* arg0) {
                 else FaceGameObject_02033920(var11, var9, 1);
             }
         }
-        if (!arg0->unknown_5c3a_) arg0->unknown_eac_ = 3;
+        if (!arg0->unknown_5c3a_) arg0->step_eac_ = 3;
         func_ov025_021ea474(&arg0->unknown_2a8_);
         data_ov025_021ef404.unknown_4_ = 0;
         _ZZ21inline_ov025_021dcf14vE1s.unknown_2_ = 0;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov025_021dc324(Struct_ov025_021dc324_9* arg0) {
             }
             var15 = 1;
         readinessDone:
-            if (var15) arg0->unknown_eac_ = 3;
+            if (var15) arg0->step_eac_ = 3;
         } else _ZZ21inline_ov025_021dcf14vE1s.unknown_2_ -= var12;
     }
     if (var3->unknown_0_ == 0xdb) { arg0->unknown_2a8_.unknown_5ce_ = 750; return; }

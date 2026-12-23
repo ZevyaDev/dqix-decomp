@@ -12,7 +12,7 @@ struct Struct_ov000_0215f500_2 {
     unsigned char unknown_a_;
     unsigned char unknown_b_;
     unsigned char unknown_c_;
-    int unknown_10_;
+    int pFirstActor_10_;
     int unknown_14_;
     struct Struct_ov000_0215f500 unknown_18_;
 };
@@ -28,7 +28,7 @@ extern "C" ARM struct Struct_ov000_0215f500_2* func_ov000_0215f500(struct Struct
     arg0->unknown_a_ = arg1->unknown_a_;
     arg0->unknown_b_ = arg1->unknown_b_;
     arg0->unknown_c_ = arg1->unknown_c_;
-    arg0->unknown_10_ = arg1->unknown_10_;
+    arg0->pFirstActor_10_ = arg1->pFirstActor_10_;
     arg0->unknown_14_ = arg1->unknown_14_;
     arg0->unknown_18_ = arg1->unknown_18_;
     return arg0;

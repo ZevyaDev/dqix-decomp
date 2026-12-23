@@ -40,7 +40,7 @@ struct Struct_ov000_0217d438_3 {
     char unknown_1a78_[0x1d60 - 0x1a78];
 #endif
     unsigned char unknown_1d60_[8];
-    signed char unknown_1d68_;
+    signed char menuStackIndex_1d68_;
     char unknown_1d69_[0x1d6b - 0x1d69];
     signed char unknown_1d6b_;
     signed char unknown_1d6c_;
@@ -117,14 +117,14 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
             return;
         }
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
-        arg0->unknown_1d60_[arg0->unknown_1d68_] = 0;
-        arg0->unknown_1d68_ = arg0->unknown_1d68_ - 1;
+        arg0->unknown_1d60_[arg0->menuStackIndex_1d68_] = 0;
+        arg0->menuStackIndex_1d68_ = arg0->menuStackIndex_1d68_ - 1;
         func_ov000_0217c638(arg0, arg1, arg2);
         SendPartyTacticsAndPositions_ov017_021c847c();
     } else if (func_ov000_0217c5f4(arg0) != 0) {
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
-        arg0->unknown_1d60_[arg0->unknown_1d68_] = 0;
-        arg0->unknown_1d68_ = arg0->unknown_1d68_ - 1;
+        arg0->unknown_1d60_[arg0->menuStackIndex_1d68_] = 0;
+        arg0->menuStackIndex_1d68_ = arg0->menuStackIndex_1d68_ - 1;
         func_ov000_0217c638(arg0, arg1, arg2);
     }
 }

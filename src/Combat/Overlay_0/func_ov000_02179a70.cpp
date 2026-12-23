@@ -19,7 +19,7 @@ extern "C" void __clear(void* arg0, int arg1);
 
 struct Struct_ov000_02179a70_3 {
     char unknown_0_[0x4c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x88 - 0x50];
     char unknown_68_[0x488 - 0x88];
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov000_02179a70(struct Struct_ov000_02179a70* arg0, stru
     struct Struct_ov000_02179a70_3* var2;
     for (int var3 = 0; var3 < arg0->unknown_78_; var3++) {
         var2 = &arg0->unknown_958_[arg0->unknown_74_[var3]];
-        if (var2->unknown_4c_ >= 0) {
+        if (var2->memberIndex_4c_ >= 0) {
             if (var1 != 0) {
                 AppendText_02042058(arg3, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0)));
             }

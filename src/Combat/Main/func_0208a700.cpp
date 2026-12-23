@@ -7,7 +7,7 @@ extern "C" int func_0208a03c(void* arg0, int arg1, int arg2, int* arg3, int arg4
 extern "C" int CollectEnemyActionTargets_ov000_02154a04(int battle, int actorIndex, int actionId, int targetIndices);
 
 struct Struct_0208a700 { char unknown_0_[0x18]; unsigned short unknown_18_[6]; };
-struct Struct_0208a700_2 { char unknown_0_[0x148]; Struct_0208a700* unknown_148_; };
+struct Struct_0208a700_2 { char unknown_0_[0x148]; Struct_0208a700* pMonsterBattleData_148_; };
 
 enum Enum_0208a700 { Enum_0208a700_0 = 0, Enum_0208a700_1 = 1, Enum_0208a700_2 = 2, Enum_0208a700_5 = 5 };
 
@@ -37,7 +37,7 @@ extern "C" ARM int func_0208a700(int* arg0, int arg1, int* arg2, int arg3) {
     var1 = GameState::GetInstance();
     var2 = GetEnemyByIndex_0200fea4(var1, arg1);
     var3 = var2->currentStats_;
-    var15 = ((Struct_0208a700_2*)var2)->unknown_148_;
+    var15 = ((Struct_0208a700_2*)var2)->pMonsterBattleData_148_;
     var4 = (unsigned char*)((char*)var3 + 0x38);
     *var4 = *var4 % 2u;
 

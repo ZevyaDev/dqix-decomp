@@ -13,7 +13,7 @@ struct Struct_ov023_021e0f44_4 {
 
 struct Struct_ov023_021e0f44 {
     int unknown_0_;
-    Struct_ov023_021e0f44_2* unknown_4_;
+    Struct_ov023_021e0f44_2* pTextWindow_4_;
     char unknown_8_[0x12 - 8];
     short unknown_12_;
     char unknown_14_[0x4c - 0x14];
@@ -41,26 +41,26 @@ struct Struct_ov023_021db45c;
 
 struct Struct_ov023_021ff9e0_15 {
 #if defined(jpn)
-    struct Struct_0201099c_3* unknown_14_;
+    struct Struct_0201099c_3* pStringList_14_;
     char unknown1_4_[8];
     int unknown_c_;
     int unknown1_10_;
-    void* unknown_4_;
+    void* pCharacterData_4_;
     int unknown1_18_;
-    Struct_ov023_021e0f44_3* unknown_20_;
+    Struct_ov023_021e0f44_3* pItemInfoPanel_20_;
     char unknown1_20_[8];
     struct Struct_0201099c_3* unknown_28_;
 
 #else
     void* unknown_0_;
-    void* unknown_4_;
+    void* pCharacterData_4_;
     void* unknown_8_;
     int unknown_c_;
     int unknown_10_;
-    struct Struct_0201099c_3* unknown_14_;
+    struct Struct_0201099c_3* pStringList_14_;
     int unknown_18_;
     int unknown_1c_;
-    Struct_ov023_021e0f44_3* unknown_20_;
+    Struct_ov023_021e0f44_3* pItemInfoPanel_20_;
     void* unknown_24_;
     struct Struct_0201099c_3* unknown_28_;
 
@@ -109,20 +109,20 @@ extern "C" ARM void func_ov023_021e0f44(Struct_ov023_021e0f44_3* arg0)
         char var1[2][0x80] = {0};
 #endif
 
-        const char* var2 = ((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x1f);
-        const char* var3 = ((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x1e);
+        const char* var2 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
+        const char* var3 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
         SHOW_ELEMENT(&arg0->unknown_cc_, 0xe);
         SHOW_ELEMENT(&arg0->unknown_cc_, 0xd);
         SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xb, (int)var2, 10, 15);
         SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xc, (int)var2, 10, 15);
         SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xd, (int)var3, 10, 15);
         int var4 = 0;
-        short var5 = data_ov023_021ff9e0.unknown_20_->unknown_c2_;
+        short var5 = data_ov023_021ff9e0.pItemInfoPanel_20_->unknown_c2_;
         for (; var4 < var5; var4++)
         {
             if (var4 >= 2)
                 break;
-            const char* var6 = ((StringList*)(data_ov023_021ff9e0.unknown_28_))->GetString(data_ov023_021ff9e0.unknown_20_->unknown_bc_[var4]);
+            const char* var6 = ((StringList*)(data_ov023_021ff9e0.unknown_28_))->GetString(data_ov023_021ff9e0.pItemInfoPanel_20_->unknown_bc_[var4]);
             if (var6 != NULL)
             {
 #if defined(jpn)
@@ -139,9 +139,9 @@ extern "C" ARM void func_ov023_021e0f44(Struct_ov023_021e0f44_3* arg0)
         short var7;
         short var8;
         MoveTextWindowToLayoutGroup_ov023_021db45c(&arg0->unknown_cc_, (Struct_ov023_021db45c*)&var0, 0xe, &var8, &var7);
-        if (data_ov023_021ff9e0.unknown_4_ != NULL)
+        if (data_ov023_021ff9e0.pCharacterData_4_ != NULL)
         {
-            arg0->unknown_cc_.unknown_4_ = &var0;
+            arg0->unknown_cc_.pTextWindow_4_ = &var0;
             arg0->unknown_cc_.unknown_12_ = 1;
             DrawLayoutElements_ov023_021e257c(&arg0->unknown_cc_);
         }

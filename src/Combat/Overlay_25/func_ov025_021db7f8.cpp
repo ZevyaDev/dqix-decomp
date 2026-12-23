@@ -21,7 +21,7 @@ struct Struct_ov025_021db7f8 {
 
 struct Struct_ov025_021db7f8_2 {
     char unknown_0_[Enum_ov025_021db7f8_668];
-    void* unknown_29c_;
+    void* pBattle_29c_;
     char unknown_2a0_[Enum_ov025_021db7f8_3728 - Enum_ov025_021db7f8_672];
     unsigned char unknown_e90_;
     char unknown_e91_[3];
@@ -35,8 +35,8 @@ extern "C" ARM void func_ov025_021db7f8(Struct_ov025_021db7f8_2* arg0) {
     GameState* var0 = GameState::GetInstance();
     short var1[16];
     int var2 = 0;
-    var2 = var2 + CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_29c_, var1, 0x10, var2);
-    var2 = var2 + CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0->unknown_29c_, var1 + var2, 0x10 - var2, 0);
+    var2 = var2 + CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_29c_, var1, 0x10, var2);
+    var2 = var2 + CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0->pBattle_29c_, var1 + var2, 0x10 - var2, 0);
     short* var3 = var1;
     for (int var4 = 0; var4 < var2; var4++, var3++) {
         GameObject* var5 = var0->GetCombatantByIndex(*var3);

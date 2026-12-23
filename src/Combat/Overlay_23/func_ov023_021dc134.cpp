@@ -13,28 +13,28 @@ extern "C" void func_ov023_021dce88(void* arg0);
 
 struct Struct_ov023_021ff9e0_3 {
 #if defined(jpn)
-    void* unknown_14_;
+    void* pStringList_14_;
     void* unknown_0_;
     int unknown_8_;
     int unknown_c_;
     int unknown1_c_;
-    int unknown_4_;
+    int pCharacterData_4_;
     char unknown_18_[4];
-    void* unknown_20_;
+    void* pItemInfoPanel_20_;
     void* unknown_24_;
     void* unknown1_8_;
     void* unknown_28_;
 
 #else
     void* unknown_0_;   // 0x0
-    int unknown_4_;     // 0x4
+    int pCharacterData_4_;     // 0x4
     void* unknown1_8_;   // 0x8
     int unknown1_c_;     // 0xc
     int unknown_10_;    // 0x10
-    void* unknown_14_;  // 0x14
+    void* pStringList_14_;  // 0x14
     int unknown1_18_;    // 0x18
     unsigned char unknown_1c_[0x20 - 0x1c];
-    void* unknown_20_;  // 0x20
+    void* pItemInfoPanel_20_;  // 0x20
     void* unknown_24_;  // 0x24
     void* unknown_28_;  // 0x28
 
@@ -58,7 +58,7 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
 #endif
     char* panelBytes = (char*)panel;
 
-    data_ov023_021ff9e0.unknown_4_ = 0;
+    data_ov023_021ff9e0.pCharacterData_4_ = 0;
 
     ((SafeAllocator*)(panelBytes + 0x0))->ResetAllocatorPointer();
     ((SafeAllocator*)(panelBytes + 0x14))->ResetAllocatorPointer();
@@ -153,12 +153,12 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     *(short*)(panelBytes + 0xc2) = 0;
     memset(panelBytes + 0xbc, 0, 6);
 
-    data_ov023_021ff9e0.unknown_14_ = panelBytes + 0x54;
+    data_ov023_021ff9e0.pStringList_14_ = panelBytes + 0x54;
     data_ov023_021ff9e0.unknown_24_ = panelBytes + 0x6c;
     data_ov023_021ff9e0.unknown_0_ = panelBytes + 0x7c;
     data_ov023_021ff9e0.unknown1_8_ = panelBytes + 0x8c;
     data_ov023_021ff9e0.unknown_28_ = panelBytes + 0xa4;
-    data_ov023_021ff9e0.unknown_20_ = panelBytes;
+    data_ov023_021ff9e0.pItemInfoPanel_20_ = panelBytes;
 
     *(unsigned short*)(panelBytes + Enum_ov023_021dc134_1908) |= 8;
 

@@ -43,8 +43,8 @@ struct Struct_ov000_02184294_5 {
     }
 #else
     int unknown1_0_;
-    int unknown1_4_;
-    Struct_ov000_0217b6d0_4* unknown1_8_;
+    int panelCount_4_;
+    Struct_ov000_0217b6d0_4* pBattleUI_8_;
 #endif
     short unknown_c_;
 };
@@ -145,11 +145,11 @@ extern "C" ARM int func_ov000_0217b6d0(Struct_ov000_0217b6d0_3* arg0, int arg1, 
 extern "C" ARM int func_ov000_0217b6d0(Struct_ov000_0217b6d0_3* arg0, int arg1, int arg2) {
     Struct_ov000_0217b6d0_4* var7;
     short var8;
-    data_ov000_02184294.unknown1_8_->unknown_1d72_ |= 0x100;
+    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
     short var9 = arg0->unknown_1e_;
     var8 = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_38_);
     arg0->unknown_1e_ = var8;
-    var7 = data_ov000_02184294.unknown1_8_;
+    var7 = data_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var7->unknown1_188_, 1, 0x23);
     if (var9 != var8) {
         return -1;
@@ -182,7 +182,7 @@ extern "C" ARM int func_ov000_0217b6d0(Struct_ov000_0217b6d0_3* arg0, int arg1, 
         arg0->unknown_1e_ = -1;
         arg0->unknown_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        func_ov000_02176e3c(data_ov000_02184294.unknown1_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.unknown1_4_, data_ov000_02184294.unknown1_0_, 0);
+        func_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown1_0_, 0);
     }
     return -1;
 }

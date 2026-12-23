@@ -38,13 +38,13 @@ struct Struct_ov000_02178ba8 {
 
 struct Struct_ov000_02178ba8_2 {
     char unknown_0_[0x44];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
 };
 
 struct Struct_ov000_02178ba8_3 {
     char unknown_0_[0x188];
-    TextWindowManager_0205d81c unknown_188_;
+    TextWindowManager_0205d81c windowManager_188_;
 };
 
 extern "C" Struct_ov000_02178ba8* GetMessageWindow_020421a0();
@@ -63,10 +63,10 @@ extern "C" void func_ov000_02176210(TextWindowManager_0205d81c* arg0, int arg1, 
 // USA: func_ov000_02178ba8
 extern "C" ARM void func_ov000_02178ba8(Struct_ov000_02178ba8_3* arg0, Struct_ov000_02178ba8_2* arg1, int arg2, int arg3) {
     func_ov000_02178d28(arg0, arg1);
-    int var0 = arg1->unknown_44_;
-    int var1 = arg1->unknown_48_;
+    int var0 = arg1->x_44_;
+    int var1 = arg1->y_48_;
     ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
-    TextWindowManager_0205d81c* var2 = &arg0->unknown_188_;
+    TextWindowManager_0205d81c* var2 = &arg0->windowManager_188_;
 #if defined(jpn)
     var2->unknown_a0_ = 0xd;
 #else
@@ -100,5 +100,5 @@ extern "C" ARM void func_ov000_02178ba8(Struct_ov000_02178ba8_3* arg0, Struct_ov
     if (var5 != NULL) {
         var5->palette_c2_ = 0;
     }
-    func_ov000_02176210(&arg0->unknown_188_, 0xf, 0x22);
+    func_ov000_02176210(&arg0->windowManager_188_, 0xf, 0x22);
 }

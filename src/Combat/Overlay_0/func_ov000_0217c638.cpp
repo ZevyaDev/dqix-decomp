@@ -76,7 +76,7 @@ struct Struct_ov000_0217c638_3 {
     char unknown1_22c_[0x1d60 - 0x22c];
 #endif
     signed char unknown_1d60_[8];
-    signed char unknown_1d68_;
+    signed char menuStackIndex_1d68_;
     signed char unknown_1d69_[7];
     char unknown_1d70_[4];
     signed char unknown_1d74_[8];
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov000_0217c638(Struct_ov000_0217c638_3* arg0, int arg1,
 #endif
     GameState* var5 = GameState::GetInstance();
     Struct_ov000_02182a74* var6 = (Struct_ov000_02182a74*)GetParty_02010828(var5);
-    switch (arg0->unknown_1d60_[arg0->unknown_1d68_]) {
+    switch (arg0->unknown_1d60_[arg0->menuStackIndex_1d68_]) {
     case 1: {
         int var7[4];
         var1 = 0;

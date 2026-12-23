@@ -6,10 +6,10 @@ struct Struct_ov025_021e1d54 {
 
 struct Struct_ov025_021e1d54_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char cellMark_1_;
     char unknown_2_[2];
     int unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pCombatant_8_;
 };
 
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned 
     int var4;
     Struct_ov025_021e1d54 var5;
     int var6;
-    var4 = GetCombatantCell_020493a4(arg0->unknown_8_);
+    var4 = GetCombatantCell_020493a4(arg0->pCombatant_8_);
     GetAdjacentCells_ov000_0216f82c(&var3, &var4);
     var0 = var3;
     unsigned char var7 = 0;
@@ -63,10 +63,10 @@ extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned 
     }
     if (var10 >= 0x51) return;
     if (var7 < var9 || arg0->unknown_4_ != 0) {
-        func_ov025_021e169c(arg1, arg0->unknown_1_);
+        func_ov025_021e169c(arg1, arg0->cellMark_1_);
         if (var10 < 0x51) {
             func_ov025_021e13e0(arg1, arg0);
         }
-        SetCombatantDestinationCell_020493b8(arg0->unknown_8_, var10);
+        SetCombatantDestinationCell_020493b8(arg0->pCombatant_8_, var10);
     }
 }

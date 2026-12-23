@@ -34,7 +34,7 @@ struct TextWindowManager_0205d81c {
 
 struct Struct_ov000_02179f94 {
     char unknown_0_[0x188];
-    struct TextWindowManager_0205d81c unknown_188_;
+    struct TextWindowManager_0205d81c windowManager_188_;
 };
 
 extern "C" int GetMessageWindow_020421a0();
@@ -56,7 +56,7 @@ static inline short inline_ov000_02179f94_3(const struct TextWindow_0205d0e0* ar
 extern "C" ARM void func_ov000_02179f94(struct Struct_ov000_02179f94* arg0, void* arg1, int arg2, int arg3) {
     func_ov000_0217a19c(arg0, arg1);
     func_ov000_0217c638(arg0, arg2, arg3);
-    struct TextWindowManager_0205d81c* var0 = &arg0->unknown_188_;
+    struct TextWindowManager_0205d81c* var0 = &arg0->windowManager_188_;
     var0->unknown_a0_ = 0x16;
     var0->unknown_a2_ = 6;
     var0->unknown_a4_ = 5;

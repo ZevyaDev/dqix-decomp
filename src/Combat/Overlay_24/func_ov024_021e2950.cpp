@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct ActionResult_ov000_021584e8;
-struct Struct_ov024_021e2950_4 { int unknown_0_; int unknown_4_; };
+struct Struct_ov024_021e2950_4 { int lowBits_0_; int highBits_4_; };
 
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
@@ -45,8 +45,8 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021e2950(struct St
     struct ActionResult_ov000_021584e8* var1 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var1) return 0;
     struct Struct_ov024_021e2950_4 var2;
-    var2.unknown_0_ = 0;
-    var2.unknown_4_ = 0;
+    var2.lowBits_0_ = 0;
+    var2.highBits_4_ = 0;
     short var3 = var0->currentStats_->primaryStats.currHP;
     short var4 = 0;
     unsigned short var5 = inline_ov024_021dc700(var0);

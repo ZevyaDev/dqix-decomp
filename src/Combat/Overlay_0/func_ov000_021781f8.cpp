@@ -23,8 +23,8 @@ enum { Enum_ov000_021781f8_92=0x5c, Enum_ov000_021781f8_2400=0x960, Enum_ov000_0
 
 struct Struct_ov000_021781f8 {
     char unknown_0_[0x44];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
 };
 
 // USA: func_ov000_021781f8
@@ -50,8 +50,8 @@ extern "C" ARM void func_ov000_021781f8(char* arg0, struct Struct_ov000_021781f8
         APPLY_TEXT((struct TextWindowManager_0205d5d0*)var1, 0x21, var0);
         return;
     }
-    int var4 = arg1->unknown_44_;
-    int var5 = arg1->unknown_48_;
+    int var4 = arg1->x_44_;
+    int var5 = arg1->y_48_;
     *(short*)(var1 + 0xa0) = Enum_ov000_021781f8_16;
     *(short*)(var1 + 0xa2) = Enum_ov000_021781f8_8;
     *(short*)(var1 + 0xa4) = (var4 >> 3) + Enum_ov000_021781f8_16_2;

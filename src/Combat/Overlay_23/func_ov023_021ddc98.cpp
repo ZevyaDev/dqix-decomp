@@ -14,20 +14,20 @@ struct Struct_ov023_021ddc98 {
 struct Struct_ov023_021ff9e0_10 {
 #if defined(jpn)
     char unknown_0_[0x14];
-    void* unknown_4_;
+    void* pCharacterData_4_;
     int unknown_18_;
-    Struct_ov023_021ddc98* unknown_20_;
+    Struct_ov023_021ddc98* pItemInfoPanel_20_;
 
 #else
     void* unknown1_0_;
-    void* unknown_4_;
+    void* pCharacterData_4_;
     void* unknown_8_;
     int unknown_c_;
     int unknown_10_;
     void* unknown_14_;
     int unknown1_18_;
     int unknown_1c_;
-    Struct_ov023_021ddc98* unknown_20_;
+    Struct_ov023_021ddc98* pItemInfoPanel_20_;
 
 #endif
 };
@@ -66,26 +66,26 @@ extern "C" ARM unsigned int func_ov023_021ddc98(Struct_ov023_021ddc98_2* arg0, u
     unsigned short* var9;
     short var10;
     unsigned short var11;
-    if (data_ov023_021ff9e0.unknown_4_ != NULL && arg0 != NULL)
+    if (data_ov023_021ff9e0.pCharacterData_4_ != NULL && arg0 != NULL)
     {
         var1 = arg0->unknown_a8_;
-        var2 = data_ov023_021ff9e0.unknown_20_->unknown_77c_;
+        var2 = data_ov023_021ff9e0.pItemInfoPanel_20_->unknown_77c_;
         var3 = arg0->unknown_aa_;
         var0 = (var1 * var3) << 5;
         var4 = arg0->unknown_ac_;
         var6 = arg0->unknown_ae_;
         if (var2 == 1)
         {
-            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.unknown_4_), var0);
-            LoadToSubBG0CharacterData(data_ov023_021ff9e0.unknown_4_, arg1, var0);
+            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), var0);
+            LoadToSubBG0CharacterData(data_ov023_021ff9e0.pCharacterData_4_, arg1, var0);
         }
         else
         {
-            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.unknown_4_), var0);
+            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), var0);
             if (arg3)
-                LoadToMainBG1CharacterData(data_ov023_021ff9e0.unknown_4_, arg1, var0);
+                LoadToMainBG1CharacterData(data_ov023_021ff9e0.pCharacterData_4_, arg1, var0);
             else
-                LoadToMainBG2CharacterData(data_ov023_021ff9e0.unknown_4_, arg1, var0);
+                LoadToMainBG2CharacterData(data_ov023_021ff9e0.pCharacterData_4_, arg1, var0);
         }
         var5 = (arg1 << 11) >> 16;
 #if defined(jpn)

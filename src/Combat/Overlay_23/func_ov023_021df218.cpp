@@ -174,7 +174,7 @@ struct Struct_ov023_021ff9e0_12 {
     int unknown_14_;
     int unknown_18_;
     int unknown_1c_;
-    void* unknown_20_;
+    void* pItemInfoPanel_20_;
 };
 
 extern "C" Struct_ov023_021ff9e0_12 data_ov023_021ff9e0;
@@ -299,7 +299,7 @@ extern "C" ARM void func_ov023_021df218(Struct_ov023_021df218_4* arg0)
 
     if (&arg0->unknown_cc_ != (Struct_ov023_021df218_2*)0)
     {
-        var10 = func_ov023_021db2b8(*(signed char*)((char*)data_ov023_021ff9e0.unknown_20_ + 0x77c), 0);
+        var10 = func_ov023_021db2b8(*(signed char*)((char*)data_ov023_021ff9e0.pItemInfoPanel_20_ + 0x77c), 0);
         if (var10 != NULL)
         {
             int var19;

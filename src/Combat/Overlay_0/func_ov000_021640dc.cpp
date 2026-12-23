@@ -65,8 +65,8 @@ struct Struct_ov000_021640dc_4 {
 #else
     char unknown1_0_[0x29c];
 #endif
-    struct Struct_02000c9c_33* unknown_29c_;
-    struct Struct_ov000_021640dc_2* unknown_2a0_;
+    struct Struct_02000c9c_33* pBattle_29c_;
+    struct Struct_ov000_021640dc_2* pBattleSetup_2a0_;
 #if defined(jpn)
     char unknown_220_[0x371c - 0x220];
 #else
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov000_021640dc(struct Struct_ov000_021640dc_4* arg0) {
         SetBattleSceneFlags_ov000_02160fa8(arg0, 0x2000000);
         return;
     }
-    struct Struct_ov000_021640dc_2* var2 = arg0->unknown_2a0_;
+    struct Struct_ov000_021640dc_2* var2 = arg0->pBattleSetup_2a0_;
     int var3 = RemoveDepartedPlayer_ov017_02195658(var1);
     if (IsPartyMemberInBattle_020a35e0((unsigned char*)var2, var3)) {
         if (var2->unknown_2a_ == var3) {
@@ -113,21 +113,21 @@ extern "C" ARM void func_ov000_021640dc(struct Struct_ov000_021640dc_4* arg0) {
     if (!func_ov000_02160fd4(arg0, 0x200000)) {
         return;
     }
-    if (arg0->unknown_2a0_->unknown_2a_ != GetProtagonistObjectIndex_020100a8(var0)) {
-        func_ov000_0215f03c(arg0->unknown_29c_);
+    if (arg0->pBattleSetup_2a0_->unknown_2a_ != GetProtagonistObjectIndex_020100a8(var0)) {
+        func_ov000_0215f03c(arg0->pBattle_29c_);
     }
     func_ov000_021663a0(arg0);
     func_ov000_02164d74(arg0);
-    arg0->unknown_2a0_->unknown_30_ = 0;
-    func_ov000_021674f4((unsigned char*)arg0, arg0->unknown_2a0_->unknown_2c_ == 0);
+    arg0->pBattleSetup_2a0_->unknown_30_ = 0;
+    func_ov000_021674f4((unsigned char*)arg0, arg0->pBattleSetup_2a0_->unknown_2c_ == 0);
     func_0208b4c0(func_0208a9b4());
     SetBattleSceneState_ov000_02160d80(arg0, 7);
     SetBattleSceneFlags_ov000_02160fa8(arg0, 0x10000);
     SetBattleSceneFlags_ov000_02160fa8(arg0, 0x40000000);
-    arg0->unknown_3760_.unknown_24_ = arg0->unknown_2a0_->unknown_8_;
-    arg0->unknown_54bc_ = inline_ov000_021640dc(arg0->unknown_29c_)->unknown_1_0_;
-    arg0->unknown_3760_.unknown_20_ = arg0->unknown_2a0_->unknown_c_;
-    arg0->unknown_3760_.unknown_1b_ = arg0->unknown_2a0_->unknown_2a_;
+    arg0->unknown_3760_.unknown_24_ = arg0->pBattleSetup_2a0_->unknown_8_;
+    arg0->unknown_54bc_ = inline_ov000_021640dc(arg0->pBattle_29c_)->unknown_1_0_;
+    arg0->unknown_3760_.unknown_20_ = arg0->pBattleSetup_2a0_->unknown_c_;
+    arg0->unknown_3760_.unknown_1b_ = arg0->pBattleSetup_2a0_->unknown_2a_;
     func_ov000_021750e4(&arg0->unknown_3760_);
     func_ov000_021760d4(&arg0->unknown_3760_);
     ClearFlags00(var1, 0x10);

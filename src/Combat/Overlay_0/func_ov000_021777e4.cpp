@@ -18,7 +18,7 @@ struct Struct_ov000_021777e4 {
     char unknown_0_[0x24];
     unsigned char unknown_24_;
     char unknown_25_[0x4c - 0x25];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x88 - 0x50];
     char unknown_68_[0x488 - 0x88];
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov000_021777e4(Struct_ov000_021777e4_3* arg0, char* arg
     var4 = (Struct_ov000_021777e4_4*)GetParty_02010828(var1);
     for (var5 = 0; var5 < var4->unknown_f7c_; var5++) {
         var0 = &arg0->unknown_958_[arg0->unknown_6c_[var5]];
-        var10 = var0->unknown_4c_;
+        var10 = var0->memberIndex_4c_;
         if (!inline_ov000_02156cc4_2(var10)) continue;
         if (var0->unknown_24_ & 2) continue;
 

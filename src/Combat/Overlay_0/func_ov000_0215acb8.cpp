@@ -19,14 +19,14 @@ struct Struct_ov000_0215acb8_2 {
     unsigned short unknown_22_;
     unsigned short unknown_24_;
     char unknown_26_[0x30 - 0x26];
-    int unknown_30_;
+    int pNext_30_;
 };
 
 struct Struct_ov000_0215acb8_3 {
     char unknown_0_[0xe];
-    short unknown_e_;
+    short combatantIndex_e_;
     char unknown_10_[0x17 - 0x10];
-    unsigned char unknown_17_;
+    unsigned char combatantCount_17_;
     char unknown_18_[0x24 - 0x18];
 };
 
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov000_0215acb8(struct Struct_ov000_0215acb8_4* arg0, in
     struct Struct_ov000_0215acb8_2* var2 = &arg0->unknown_79f0_[arg0->unknown_8e0f_];
     memset(var2, 0, 0x30);
     var2->unknown_1c_ = -1;
-    var2->unknown_30_ = 0;
+    var2->pNext_30_ = 0;
     struct Struct_ov000_0215acb8_3* var3 = &arg0->unknown_7d30_[arg0->unknown_8e0f_];
     InitActionTarget_ov000_02157cdc(var3);
     struct ActionResult_ov000_021584e8* var4 = &arg0->unknown_7f70_[arg0->unknown_8e0f_];
@@ -91,8 +91,8 @@ extern "C" ARM void func_ov000_0215acb8(struct Struct_ov000_0215acb8_4* arg0, in
     var2->unknown_24_ = var0->currentStats_->primaryStats.currMP;
     SetActionResult_ov000_0215ccbc((int)arg0, var4, var0, -arg2, var0->currentStats_->primaryStats.currHP, arg3, 0x800000000ULL, 0);
     AddActionResultMessage_ov000_0215a88c(arg0, var4, 0x243);
-    var3->unknown_e_ = arg1;
-    var3->unknown_17_ = 1;
+    var3->combatantIndex_e_ = arg1;
+    var3->combatantCount_17_ = 1;
     AppendTargetResult_ov000_0215ffc4(var3, var4, 0);
     AppendActionActor_ov000_02160068((struct BattleAction_ov000_0215767c_7*)var1, (struct ActionActor_ov000_0215767c_6*)var2);
     AppendActionTarget_ov000_021600cc((struct BattleAction_ov000_0215767c_5*)var1, (struct ActionTarget_ov000_0215767c_4*)var3);

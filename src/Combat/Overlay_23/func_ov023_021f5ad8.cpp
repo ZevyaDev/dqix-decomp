@@ -49,7 +49,7 @@ struct Struct_ov023_021fff08_8
     unsigned char unknown_3_;
     void* unknown_4_;
     char* unknown_8_;
-    Struct_ov023_021f5ad8_3* unknown_c_;
+    Struct_ov023_021f5ad8_3* pScriptRecord_c_;
     const char* unknown_10_;
 };
 
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov023_021f5ad8(Script::Parameter* arg0, int arg1)
             var0->unknown_1b48_ |= 1 << var2;
             var0->unknown_1b4c_ |= 1 << var2;
             var0->unknown_1b61_ = 1;
-            data_ov023_021fff08.unknown_c_->unknown_10c_0_ |= 0x200;
+            data_ov023_021fff08.pScriptRecord_c_->unknown_10c_0_ |= 0x200;
         }
     }
     return 1;

@@ -15,7 +15,7 @@ struct Struct_ov025_021dffac_5 { char unknown_0_[0x218]; Struct_ov025_021dffac_4
 struct Struct_ov025_021dffac_5 { char unknown_0_[0x29c]; Struct_ov025_021dffac_4* unknown_29c_; char unknown_2a0_[0x5338]; int unknown_55d8_; };
 #endif
 union Struct_ov025_021dffac_6 { Vector3fix unknown_0_; int unknown1_0_[3]; };
-struct Struct_ov025_021dffac_7 { unsigned char unknown_0_; char unknown_1_[3]; int unknown_4_; GameObject* unknown_8_; };
+struct Struct_ov025_021dffac_7 { unsigned char unknown_0_; char unknown_1_[3]; int unknown_4_; GameObject* pCombatant_8_; };
 struct Struct_ov025_021dffac_8 { int unknown_0_, unknown_4_; };
 extern "C" int IsAttackAction_ov000_02163690(int);
 extern "C" void* FindActionData_02079e2c(char*, int);
@@ -69,11 +69,11 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
     int var9 = var1->unknown_8e24_;
     int var10 = arg0->unknown_55d8_;
     for (int var11 = 0; var11 < var7; ++var11) {
-        SetCombatantDestinationCell_020493b8((unsigned char*)var6[var11].unknown_8_, GetCombatantCell_020493a4((unsigned char*)var6[var11].unknown_8_));
-        func_02049400((unsigned char*)var6[var11].unknown_8_, 0xff);
+        SetCombatantDestinationCell_020493b8((unsigned char*)var6[var11].pCombatant_8_, GetCombatantCell_020493a4((unsigned char*)var6[var11].pCombatant_8_));
+        func_02049400((unsigned char*)var6[var11].pCombatant_8_, 0xff);
     }
     for (int var12 = 0; var12 < var7; ++var12) {
-        GameObject* var13 = var6[var12].unknown_8_;
+        GameObject* var13 = var6[var12].pCombatant_8_;
         int var14 = GetCombatantCell_020493a4((unsigned char*)var13);
         if (var14 == GetCombatantReservedCell_020493ec((unsigned char*)var13))
             SetCombatantCell_02049390((unsigned char*)var13, (unsigned char)func_ov025_021e1540(var13->obj3D_.unknown_4_));
@@ -138,16 +138,16 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
         if (!func_ov025_021e1f40(var34, var16)) continue;
         if (var10 == var31) {
             func_ov025_021e16c8(var15, var17, var18, &var8[var10], var5, var6, var7);
-            func_02049400((unsigned char*)var15->unknown_8_, GetCombatantDestinationCell_020493c8((unsigned char*)var17->unknown_8_));
+            func_02049400((unsigned char*)var15->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)var17->pCombatant_8_));
         } else {
             Struct_ov025_021dffac_7* var40 = func_ov025_021e1010((unsigned char*)var6, var7, var30->unknown_20_);
             if (var40 && var40->unknown_4_) func_ov025_021e1d54(var40, var18);
-            else if (var40 && GetCombatantCell_020493a4((unsigned char*)var40->unknown_8_) != 0xff) {
-                int var41 = func_ov025_021e1f08((unsigned char*)var40->unknown_8_, (unsigned char*)var26);
+            else if (var40 && GetCombatantCell_020493a4((unsigned char*)var40->pCombatant_8_) != 0xff) {
+                int var41 = func_ov025_021e1f08((unsigned char*)var40->pCombatant_8_, (unsigned char*)var26);
                 Struct_ov025_021dffac_7* var42 = func_ov025_021e1010((unsigned char*)var6, var7, var41);
                 if (!var42) continue;
                 func_ov025_021e16c8(var40, var42, var18, &var8[var10], var5, var6, var7);
-                func_02049400((unsigned char*)var40->unknown_8_, GetCombatantDestinationCell_020493c8((unsigned char*)var42->unknown_8_));
+                func_02049400((unsigned char*)var40->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)var42->pCombatant_8_));
             }
         }
     }

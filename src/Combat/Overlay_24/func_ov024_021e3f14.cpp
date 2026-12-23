@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct ActionResult_ov000_021584e8;
-struct Struct_ov024_021e3f14_3 { int unknown_0_; int unknown_4_; };
+struct Struct_ov024_021e3f14_3 { int lowBits_0_; int highBits_4_; };
 
 struct Struct_ov024_021e04e0;
 struct Struct_ov024_021da670_6;
@@ -47,8 +47,8 @@ extern "C" ARM unsigned long long func_ov024_021e3f14(struct Struct_ov024_021e3f
         var2 = 1;
     }
     struct Struct_ov024_021e3f14_3 var3;
-    var3.unknown_0_ = 0;
-    var3.unknown_4_ = 0;
+    var3.lowBits_0_ = 0;
+    var3.highBits_4_ = 0;
     if (HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0) || HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)var0)) {
         func_02087704(var0->currentStats_);
         int var4 = 0;

@@ -3,9 +3,9 @@
 
 struct Struct_ov025_021dfce0 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char cellMark_1_;
     char unknown_2_[6];
-    GameObject* unknown_8_;
+    GameObject* pCombatant_8_;
 };
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
@@ -26,8 +26,8 @@ extern "C" ARM int func_ov025_021e1048(void* arg0, Struct_ov025_021dfce0* arg1) 
             continue;
         }
         arg1[var3].unknown_0_ = var1[var4];
-        arg1[var3].unknown_1_ = func_ov025_021dfbd4(var1[var4]);
-        arg1[var3].unknown_8_ = var5;
+        arg1[var3].cellMark_1_ = func_ov025_021dfbd4(var1[var4]);
+        arg1[var3].pCombatant_8_ = var5;
         var3++;
     }
     return var3;

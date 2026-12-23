@@ -16,11 +16,11 @@ struct Struct_ov000_0217feb0 {
     char unknown_0_[0x6c];
     signed char unknown_6c_[4];
     char unknown_70_[0x958 - 0x70];
-    struct Struct_ov000_0217feb0_2 unknown_958_[1];
+    struct Struct_ov000_0217feb0_2 panels_958_[1];
 };
 
 static inline struct Struct_ov000_0217feb0_2* inline_ov000_0217feb0(struct Struct_ov000_0217feb0* arg0, int arg1) {
-    return &arg0->unknown_958_[arg0->unknown_6c_[arg1]];
+    return &arg0->panels_958_[arg0->unknown_6c_[arg1]];
 }
 
 // USA: func_ov000_0217feb0

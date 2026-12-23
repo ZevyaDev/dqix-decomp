@@ -35,12 +35,12 @@ struct Struct_ov000_021620f0_7 {
 struct Struct_ov000_021620f0_8 {
     Object3D unknown_0_;
     unsigned char unknown_ac_[0x134 - 0xac];
-    unsigned char* unknown_134_;
-    Struct_ov000_021620f0_7* unknown_138_;
+    unsigned char* pBaseStats_134_;
+    Struct_ov000_021620f0_7* pCurrentStats_138_;
     unsigned char unknown_13c_[0xc];
-    Struct_02048934* unknown_148_;
+    Struct_02048934* pMonsterBattleData_148_;
     unsigned char unknown_14c_[0x30];
-    unsigned char unknown_17c_;
+    unsigned char groupIndex_17c_;
     unsigned char unknown_17d_[7];
     unsigned char unknown_184_;
     unsigned char unknown_185_;
@@ -186,9 +186,9 @@ extern "C" ARM void func_ov000_021620f0(Struct_ov000_021620f0_6* arg0, int arg1)
                 SetCombatantBattleState_02049c88(var2, &arg0->unknown_6aa4_[var1]);
                 func_02089630(var16, var12->unknown_2c_, 0);
                 var2->unknown_0_.SetField06(arg0->unknown_ec8_);
-                var2->unknown_138_ = var16;
-                var2->unknown_134_ = var12->unknown_2c_;
-                var2->unknown_148_ = var12;
+                var2->pCurrentStats_138_ = var16;
+                var2->pBaseStats_134_ = var12->unknown_2c_;
+                var2->pMonsterBattleData_148_ = var12;
                 func_02048850((Struct_02048850*)var2, var13);
                 var2->unknown_0_.MakeHidden();
                 SetCombatantOffBattlefield_02049f3c((unsigned char*)var2);
@@ -197,10 +197,10 @@ extern "C" ARM void func_ov000_021620f0(Struct_ov000_021620f0_6* arg0, int arg1)
             func_02048934(var2, var12, arg0->unknown_29c_->inline_ov000_021620f0());
             unsigned short var17 = var2->unknown_188_;
             unsigned short var18 = var2->unknown_18a_;
-            var2->unknown_138_->unknown_0_ = var17;
-            var2->unknown_138_->unknown_4_ = var17;
-            var2->unknown_138_->unknown_2_ = var18;
-            var2->unknown_138_->unknown_6_ = var18;
+            var2->pCurrentStats_138_->unknown_0_ = var17;
+            var2->pCurrentStats_138_->unknown_4_ = var17;
+            var2->pCurrentStats_138_->unknown_2_ = var18;
+            var2->pCurrentStats_138_->unknown_6_ = var18;
             unsigned char var19 = func_ov000_02161bb8((unsigned char*)&var3->unknown_4c_[var11]);
             if (var19 == 1) {
                 var19 = 0;
@@ -208,14 +208,14 @@ extern "C" ARM void func_ov000_021620f0(Struct_ov000_021620f0_6* arg0, int arg1)
                 func_ov000_02161274((GameObject*)var2);
             }
             var2->unknown_0_.unknown_2_ = var14;
-            var2->unknown_17c_ = var11;
-            var2->unknown_138_->unknown_25_ = var19;
+            var2->groupIndex_17c_ = var11;
+            var2->pCurrentStats_138_->unknown_25_ = var19;
             BuildEnemyName_020488ec((char*)var2);
             var2->unknown_186_ = var0;
             var2->unknown_18c_ = var11;
             var2->unknown_18d_ = var19;
             var2->unknown_184_ = 1;
-            int var20 = var2->unknown_138_->inline_ov000_021620f0_2();
+            int var20 = var2->pCurrentStats_138_->inline_ov000_021620f0_2();
             var3->unknown_4c_[var11].unknown_4_ |= 1 << var20;
             func_ov000_02161bec((unsigned char*)&var3->unknown_4c_[var11]);
             var3->unknown_4_[var11].unknown_2_[var15] = var1;

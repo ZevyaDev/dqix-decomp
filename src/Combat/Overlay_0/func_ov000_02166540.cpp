@@ -27,9 +27,9 @@ struct Struct_ov000_02166540_7 {
     unsigned char unknown_b2_[0x10];
     unsigned char unknown_c2_;
     unsigned char unknown_c3_[0x75];
-    Struct_ov000_02166540_5* unknown_138_;
+    Struct_ov000_02166540_5* pCurrentStats_138_;
     unsigned char unknown_13c_[0x40];
-    unsigned char unknown_17c_;
+    unsigned char groupIndex_17c_;
     unsigned char unknown_17d_[0x13];
 };
 struct Struct_ov000_02166540_8 { unsigned char unknown_0_[0x70]; };
@@ -118,11 +118,11 @@ extern "C" ARM void func_ov000_02166540(Struct_ov000_02161c0c_3* arg0, int arg1,
     var7->unknown_c2_ |= 0x20;
     func_02048588((unsigned char*)var4, (unsigned char*)var7);
     var7->unknown_0_.SetField06(arg0->unknown_ec8_);
-    var7->unknown_17c_ = arg3;
-    var7->unknown_138_ = &arg0->unknown_2a0_->unknown_158_[var3];
+    var7->groupIndex_17c_ = arg3;
+    var7->pCurrentStats_138_ = &arg0->unknown_2a0_->unknown_158_[var3];
     BuildEnemyName_020488ec((char*)var7);
-    if (var7->unknown_138_->unknown_36_) {
-        char* var9 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)arg0->unknown_2a0_->unknown_684_, var7->unknown_138_->unknown_36_);
+    if (var7->pCurrentStats_138_->unknown_36_) {
+        char* var9 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)arg0->unknown_2a0_->unknown_684_, var7->pCurrentStats_138_->unknown_36_);
         if (var9) func_0204887c((Struct_0204887c*)var7, var9);
     }
     var7->unknown_0_.EnableFlag(8);

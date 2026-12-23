@@ -8,13 +8,13 @@ extern "C" int func_ov000_02156404(GameObject* arg0);
 
 struct Struct_ov000_02156f98 {
     char unknown_0_[0x10];
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
 };
 
 // USA: func_ov000_02156f98
 extern "C" ARM int func_ov000_02156f98(struct Random* arg0, int arg1, struct Struct_ov000_02156f98* arg2) {
     GameState::GetInstance();
-    if (!(arg2->unknown_10_ & 0x20)) {
+    if (!(arg2->flags_10_ & 0x20)) {
         return 0;
     }
     if (IsCombatantIncapacitated_ov000_02155f9c(arg0, arg1, 0) != 0) {

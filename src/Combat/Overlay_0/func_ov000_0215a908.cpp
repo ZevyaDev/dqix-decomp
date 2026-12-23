@@ -21,7 +21,7 @@ struct Struct_ov000_0215a908 {
 };
 struct Struct_ov000_0215a908_2 { char unknown_0_[0x2e]; short unknown_2e_; };
 struct Struct_ov000_0215a908_3 { char unknown_0_[8]; short unknown_8_; };
-struct Struct_ov000_0215a908_4 { char unknown_0_[0x144]; Struct_ov000_0215a908_3* unknown_144_; char unknown_148_[0x39]; unsigned char unknown_181_; unsigned char unknown_182_; };
+struct Struct_ov000_0215a908_4 { char unknown_0_[0x144]; Struct_ov000_0215a908_3* pMonsterData_144_; char unknown_148_[0x39]; unsigned char unknown_181_; unsigned char unknown_182_; };
 struct Struct_02010088;
 struct Party_02048150;
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov000_0215a908(Struct_ov000_0215a908* arg0, int arg1) {
     AppendTargetResult_ov000_0215ffc4(var1, var6, 0);
     AppendActionActor_ov000_02160068(var5, var0);
     AppendActionTarget_ov000_021600cc(inline_ov000_0215a908_4(var5), var1);
-    Struct_ov000_0215a908_3* var7 = ((Struct_ov000_0215a908_4*)var2)->unknown_144_;
+    Struct_ov000_0215a908_3* var7 = ((Struct_ov000_0215a908_4*)var2)->pMonsterData_144_;
     if (IsInParty_02086ef0((Party_02048150*)GetParty_02010828(GameState::GetInstance()), var1->unknown_c_) && var7 && var7->unknown_8_ == 0x143) IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0, 9);
     arg0->unknown_8e0b_++;
     arg0->unknown_8e0c_++;

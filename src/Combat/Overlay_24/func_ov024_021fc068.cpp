@@ -24,7 +24,7 @@ struct Struct_ov024_021fc068_6 {
 	char unknown_0_[4];
 	short unknown_4_;
 	char unknown_6_[0x138 - 0x6];
-	struct Struct_ov024_021fc068_5* unknown_138_;
+	struct Struct_ov024_021fc068_5* pCurrentStats_138_;
 };
 
 struct Struct_ov024_021fc068_6* GetCombatantByID(int unused, int id);
@@ -96,9 +96,9 @@ extern "C" ARM void func_ov024_021fc068(struct Struct_ov024_021fc068_2* arg0) {
 		struct Struct_ov024_021fc068_6* var5 = GetCombatantByID((int)arg0->unknown_0_, (short)var4);
 		if (!var5) continue;
 		if (!IsDead_02010088((struct Struct_02010088*)var5)) continue;
-		if ((var1->unknown_10_ & 0x400) && (var5->unknown_138_->unknown_14_ & 0x200)) continue;
+		if ((var1->unknown_10_ & 0x400) && (var5->pCurrentStats_138_->unknown_14_ & 0x200)) continue;
 		struct Struct_ov024_021fc068_3 var6;
-		var6.unknown_0_ = (float)(var5->unknown_138_->unknown_0_ / 2);
+		var6.unknown_0_ = (float)(var5->pCurrentStats_138_->unknown_0_ / 2);
 		var6.unknown_5_ = 0;
 		var6.unknown_6_ = var4;
 		var6.unknown_7_ = (int)var2;
