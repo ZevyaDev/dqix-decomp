@@ -6681,8 +6681,8 @@ gTwoTo5Digits_020ef038 kind:data(any) addr:0x020ef038
 gTwoTo6Digits_020ef03c kind:data(any) addr:0x020ef03c
 gTwoTo7Digits_020ef040 kind:data(any) addr:0x020ef040
 gTwoTo8Digits_020ef044 kind:data(any) addr:0x020ef044
-data_020ef048 kind:data(any) addr:0x020ef048
-data_020ef070 kind:data(any) addr:0x020ef070
+gDoubleOverflowDigits_020ef048 kind:data(any) addr:0x020ef048
+gExceptionFailureHandlers_020ef070 kind:data(any) addr:0x020ef070
 gStringFormat_020ef078 kind:data(any) addr:0x020ef078
 data_020ef07c kind:data(any) addr:0x020ef07c
 data_020ef08c kind:data(any) addr:0x020ef08c

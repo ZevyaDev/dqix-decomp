@@ -16,7 +16,7 @@ struct Struct_ov031_02290ca0_11 {
     Struct_ov031_0222fe30* unknown_8_;
 };
 extern Struct_ov031_02290ca0_11 gConnectionSettingsPage_ov031_02290ca0;
-extern unsigned char data_ov031_02248f86[];
+extern unsigned char gConnectionSettingsItemSpriteIds_ov031_02248f86[];
 extern "C" int func_ov031_022305e8(int);
 extern "C" void CopySpriteOAMEntries_ov031_0223bdb0(int, int, void*);
 
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov031_0222fe30(int arg0, int arg1, int arg2) {
         else
             var1 = &gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_30_;
     }
-    unsigned char* var2 = data_ov031_02248f86 + arg0 * 3;
+    unsigned char* var2 = gConnectionSettingsItemSpriteIds_ov031_02248f86 + arg0 * 3;
     int var3 = var2[arg1];
     if (var3) {
         CopySpriteOAMEntries_ov031_0223bdb0(0, var3, *var1);

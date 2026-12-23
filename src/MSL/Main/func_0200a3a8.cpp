@@ -23,7 +23,7 @@ extern "C" int func_0200aa74(double arg0);
 
 extern float data_020eecc4;
 extern double data_020eef34[];
-extern const char data_020ef048[];
+extern const char gDoubleOverflowDigits_020ef048[];
 
 // USA: func_0200a3a8
 extern "C" ARM double func_0200a3a8(const Struct_020026b4* arg0) {
@@ -65,7 +65,7 @@ extern "C" ARM double func_0200a3a8(const Struct_020026b4* arg0) {
 
         {
             Struct_020026b4 var7;
-            func_020098fc(&var7, data_020ef048, 308);
+            func_020098fc(&var7, gDoubleOverflowDigits_020ef048, 308);
             if (func_02009dfc(&var7, &var2)) {
                 return func_02008da4(data_020eecc4, arg0->unknown1_0_ == 0 ? 1.0 : -1.0);
             }

@@ -15,7 +15,7 @@ extern "C" void func_ov031_02232fe8(void);
 extern "C" void func_ov031_02236094(void);
 extern "C" void func_ov031_02233178(void);
 extern "C" void func_ov031_02232a84(void);
-extern signed char data_ov031_0224910c[];
+extern signed char gEraseDialogDigitPositions_ov031_0224910c[];
 
 struct Struct_ov031_02232950 { unsigned char unknown_0_[0x1d]; unsigned char unknown_1d_; };
 struct Struct_ov031_02290cc0_3 { unsigned char unknown_0_; unsigned char unknown_1_[3]; Struct_ov031_02232950 *unknown_4_; };
@@ -62,7 +62,7 @@ handleOne:
             return;
         }
         PlayWifiSetupSoundEffect_ov031_02236878(6);
-        signed char var5 = data_ov031_0224910c[GetWifiSetupLanguage_ov031_02227548()];
+        signed char var5 = gEraseDialogDigitPositions_ov031_0224910c[GetWifiSetupLanguage_ov031_02227548()];
         int var6 = var3 + 1;
         OpenDialog_ov031_02237b2c(0x46, 0, 1, var5, var6);
         func_ov031_02232f58();

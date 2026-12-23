@@ -81,7 +81,7 @@ data_ov012_0218b008 kind:data(any) addr:0x0218b008
 data_ov012_0218b088 kind:data(any) addr:0x0218b088
 data_ov012_0218b108 kind:data(any) addr:0x0218b108
 data_ov012_0218b188 kind:data(any) addr:0x0218b188
-data_ov012_0218b220 kind:data(any) addr:0x0218b220
+gCentSignReplacementText_ov012_0218b220 kind:data(any) addr:0x0218b220
 gProfileTitlePathFormat_ov012_0218b224 kind:data(any) addr:0x0218b224
 gProfileTitleFileNameFormat_ov012_0218b23b kind:data(any) addr:0x0218b23b
 gProfileStringPath_ov012_0218b24e kind:data(any) addr:0x0218b24e

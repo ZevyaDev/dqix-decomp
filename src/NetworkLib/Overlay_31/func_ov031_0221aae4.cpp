@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern signed char* data_ov031_0224a2dc;
+extern signed char* gBase64Alphabet_ov031_0224a2dc;
 
 // USA: func_ov031_0221aae4
 extern "C" ARM int func_ov031_0221aae4(unsigned char* arg0, unsigned int arg1, char* arg2, unsigned int arg3) {
@@ -20,13 +20,13 @@ extern "C" ARM int func_ov031_0221aae4(unsigned char* arg0, unsigned int arg1, c
         unsigned char var7[3];
         VectorizedMemset(var7, 0, 3);
         VectorizedInvertedMemcpy(arg0, var7, var5);
-        var4[0] = data_ov031_0224a2dc[var7[0] >> 2];
+        var4[0] = gBase64Alphabet_ov031_0224a2dc[var7[0] >> 2];
         if (var2 < 2) var4[1] = '*';
-        else var4[1] = data_ov031_0224a2dc[((var7[0] << 4) & 0x3f) | (var7[1] >> 4)];
+        else var4[1] = gBase64Alphabet_ov031_0224a2dc[((var7[0] << 4) & 0x3f) | (var7[1] >> 4)];
         if (var2 < 3) var4[2] = '*';
-        else var4[2] = data_ov031_0224a2dc[((var7[1] << 2) & 0x3f) | (var7[2] >> 6)];
+        else var4[2] = gBase64Alphabet_ov031_0224a2dc[((var7[1] << 2) & 0x3f) | (var7[2] >> 6)];
         if (var2 < 4) var4[3] = '*';
-        else var4[3] = data_ov031_0224a2dc[var7[2] & 0x3f];
+        else var4[3] = gBase64Alphabet_ov031_0224a2dc[var7[2] & 0x3f];
         arg0 += var5;
         var4 += 4;
     } while (arg0 != var3);
