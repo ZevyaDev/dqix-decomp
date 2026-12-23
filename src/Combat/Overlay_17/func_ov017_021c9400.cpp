@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021c9400(int arg0, int arg1, int arg2, Struct_ov0
     var1.unknown_7_4_ = (signed char)arg5;
     var1.unknown_c_ = arg3.unknown_0_;
     var1.unknown_a_ = arg3.unknown_4_ >> 4;
-    var1.unknown_10_ = arg3.unknown_8_;
+    var1.unknown_10_ = arg3.z_8_;
     var1.unknown_8_ = arg4.unknown_4_;
     QueueOutgoingPacket_0205e330(var0, &var1, 0);
 }

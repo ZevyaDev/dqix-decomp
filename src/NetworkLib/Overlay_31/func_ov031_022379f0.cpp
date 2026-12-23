@@ -14,10 +14,10 @@ struct Struct_02001aec_2 {
 struct Struct_ov031_022379f0 {
     unsigned char unknown_0_[0x1300];
     Struct_02001aec_2 unknown_1300_[16];
-    Type_02001aec_2 unknown_1370_;
+    Type_02001aec_2 callback_1370_;
     unsigned char unknown_1374_[0x814];
     unsigned long long unknown_1b88_;
-    void* unknown_1b90_;
+    void* pTask_1b90_;
     unsigned char unknown_1b94_[2];
     unsigned char unknown_1b96_;
 };
@@ -56,19 +56,19 @@ extern "C" ARM void func_ov031_022379f0(void* arg0) {
         var6 += 7;
     } while (var2 < 16);
     if (var3 && var4) {
-        if (var1->unknown_1370_ != 0) {
-            var1->unknown_1370_(2);
+        if (var1->callback_1370_ != 0) {
+            var1->callback_1370_(2);
         }
     } else if (var3) {
-        if (var1->unknown_1370_ != 0) {
-            var1->unknown_1370_(1);
+        if (var1->callback_1370_ != 0) {
+            var1->callback_1370_(1);
         }
     } else if (!var4) {
-        if (var1->unknown_1370_ != 0) {
-            var1->unknown_1370_(0);
+        if (var1->callback_1370_ != 0) {
+            var1->callback_1370_(0);
         }
     }
-    gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ = 0;
+    gUSBConnectorSearch_ov031_02290d0c->pTask_1b90_ = 0;
     gUSBConnectorSearch_ov031_02290d0c->unknown_1b96_ = 1;
     QueueTaskRemoval_ov031_0223e2c0(0, arg0);
 }

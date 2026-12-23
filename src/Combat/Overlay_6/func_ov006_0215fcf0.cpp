@@ -13,19 +13,19 @@ extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
 struct Struct_ov006_0215fcf0 {
 #if defined(jpn)
     unsigned char unknown_0_[0xc];
-    void* unknown_14_;
+    void* pMenuLayout_14_;
     unsigned char unknown_10_[0x386 - 0x10];
 #else
     unsigned char unknown1_0_[0x14];
-    void* unknown_14_;
+    void* pMenuLayout_14_;
     unsigned char unknown_18_[0x386 - 0x18];
 #endif
-    unsigned char unknown_386_;
+    unsigned char sortOrder_386_;
 };
 
 extern "C" ARM void func_ov006_0215fcf0(Struct_ov006_0215fcf0* arg0) {
-    void* var0 = arg0->unknown_14_;
-    int var1 = (short)(arg0->unknown_386_ + 0x29);
+    void* var0 = arg0->pMenuLayout_14_;
+    int var1 = (short)(arg0->sortOrder_386_ + 0x29);
     SetMenuLayoutTextStringId_0208103c(var0, 0x5a, var1);
 #if !defined(jpn)
     SetMenuLayoutTextAlignment_02080798(var0, 0x5a, 1);

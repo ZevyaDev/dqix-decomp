@@ -26,13 +26,13 @@ extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menu
 
 struct Struct_ov003_02167e28 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pMenuLayout_10_;
 };
 
 // USA: func_ov003_02167e28
 extern "C" ARM void func_ov003_02167e28(struct Struct_ov003_02167e28* arg0, char* arg1, int arg2, unsigned char arg3,
                                         unsigned char arg4, int arg5, int arg6) {
-    void* var0 = arg0->unknown_10_;
+    void* var0 = arg0->pMenuLayout_10_;
 #if !defined(jpn)
     SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var0, 3, ((int)GetGameString((eGameString)(0x3f3))));
     SetMenuLayoutTextAlignment_02080798(var0, 3, 1);

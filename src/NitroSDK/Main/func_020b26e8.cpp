@@ -6,7 +6,7 @@ struct Struct_020b0fac_2 {
 };
 struct Struct_020b26e8 {
     int unknown_0_;
-    Struct_020b0fac_2* unknown_4_;
+    Struct_020b0fac_2* pFont_4_;
     int unknown_8_;
     int unknown_c_;
 };
@@ -17,12 +17,12 @@ extern "C" void func_020b245c(Struct_020b26e8*, int, int, int, int, int, const c
 // USA: func_020b26e8
 extern "C" ARM void func_020b26e8(Struct_020b26e8* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, const char* arg7, Struct_020b26e8_2 arg8) {
     if (arg6 & 0x100) {
-        int var0 = func_020b0fac(arg0->unknown_4_, arg0->unknown_c_, arg7);
+        int var0 = func_020b0fac(arg0->pFont_4_, arg0->unknown_c_, arg7);
         int var1 = arg4 - var0;
         arg1 += var1 * -arg8.unknown_1_;
         arg2 += var1 * arg8.unknown_0_;
     } else if (arg6 & 0x80) {
-        int var2 = func_020b0fac(arg0->unknown_4_, arg0->unknown_c_, arg7);
+        int var2 = func_020b0fac(arg0->pFont_4_, arg0->unknown_c_, arg7);
         int var3 = (arg4 + 1) / 2 - (var2 + 1) / 2;
         arg1 += var3 * -arg8.unknown_1_;
         arg2 += var3 * arg8.unknown_0_;

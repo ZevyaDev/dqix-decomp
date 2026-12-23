@@ -13,7 +13,7 @@ struct Struct_ov031_0224c980_11 {
 	char unknown_1c_[0x48 - 0x1c];
 	int (*unknown_48_)(void);
 	char unknown_4c_[0x50 - 0x4c];
-	int unknown_50_;
+	int localIPAddress_50_;
 };
 
 extern Struct_ov031_0224c980_11 gIPStack_ov031_0224c980;
@@ -21,13 +21,13 @@ extern Struct_ov031_0224c980_11 gIPStack_ov031_0224c980;
 // USA: func_ov031_02203bcc
 extern "C" ARM int func_ov031_02203bcc(void) {
 	gIPStack_ov031_0224c980.unknown_18_();
-	int var0 = gIPStack_ov031_0224c980.unknown_50_;
+	int var0 = gIPStack_ov031_0224c980.localIPAddress_50_;
 	if (var0 == 0) {
 		return var0;
 	}
-	func_ov031_02200ccc(gIPStack_ov031_0224c980.unknown_50_);
+	func_ov031_02200ccc(gIPStack_ov031_0224c980.localIPAddress_50_);
 	SleepCurrentContext(0x64);
-	func_ov031_02200ccc(gIPStack_ov031_0224c980.unknown_50_);
+	func_ov031_02200ccc(gIPStack_ov031_0224c980.localIPAddress_50_);
 	unsigned int var1 = (unsigned int)(GetCurrentTimestamp() >> 16);
 	goto checkExit;
 retry:

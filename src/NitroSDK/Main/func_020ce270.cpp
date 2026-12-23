@@ -13,7 +13,7 @@ struct Struct_021117ec_3 {
     int unknown_4_;
     int unknown_8_;
     char unknown_c_[0x1c - 0xc];
-    int unknown_1c_;
+    int isBusy_1c_;
     int unknown_20_;
 };
 
@@ -23,7 +23,7 @@ extern struct Struct_021117ec_3 gPowerControl_021117ec;
 extern "C" ARM void func_020ce270(void) {
     if (gPowerControl_021117ec.unknown_0_ != 0) return;
     gPowerControl_021117ec.unknown_0_ = 1;
-    gPowerControl_021117ec.unknown_1c_ = 0;
+    gPowerControl_021117ec.isBusy_1c_ = 0;
     gPowerControl_021117ec.unknown_20_ = 0;
     InitializeInterProcessorCommunication();
     if (IsIPCCommandHandlerRegistered(8, IPCSide_Arm7) == 0) {

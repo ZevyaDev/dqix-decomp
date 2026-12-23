@@ -36,7 +36,7 @@ struct Struct_ov003_02167b34 {
 struct Struct_ov003_02167b34_2;
 struct Struct_ov003_02167b34_3 {
     unsigned char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pMenuLayout_10_;
     unsigned char unknown_14_[Enum_ov003_02167b34_118 - 0x14];
     signed char unknown_76_;
 };
@@ -72,5 +72,5 @@ extern "C" ARM void func_ov003_02167b34(Struct_ov003_02167b34_3* arg0) {
     var2[10] = var0->baseStats_->primaryStats.defense;
     var2[11] = var1->unknown_c_0_;
     func_ov003_02168088((struct Struct_ov003_02167b34_2*)arg0, var2);
-    OpenMenuLayoutWindow_020813ec(arg0->unknown_10_, 0);
+    OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_10_, 0);
 }

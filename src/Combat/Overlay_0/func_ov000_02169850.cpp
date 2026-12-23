@@ -42,8 +42,8 @@ struct Struct_ov000_02169850_4 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     char unknown_2_[4];
-    short unknown_6_;
-    unsigned short unknown_8_;
+    short itemId_6_;
+    unsigned short actionId_8_;
 };
 struct Struct_ov000_0215767c_8 { char unknown_0_[0x16]; unsigned short unknown_16_; };
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
@@ -80,13 +80,13 @@ extern "C" ARM void func_ov000_02169850(Struct_ov000_02169850_2* arg0) {
         GetPartyMemberCommand_ov000_02162c14(arg0, var1, &var7);
         var4 = 1;
         if (var7.unknown_1_ == 0) {}
-        else if (var7.unknown_1_ == 1) var4 = var7.unknown_8_;
+        else if (var7.unknown_1_ == 1) var4 = var7.actionId_8_;
         else if (var7.unknown_1_ == 2) var4 = 3;
-        else if (var7.unknown_1_ == 3) var4 = var7.unknown_8_;
+        else if (var7.unknown_1_ == 3) var4 = var7.actionId_8_;
         else if (var7.unknown_1_ == 4) {
-            Struct_ov000_0215767c_8* var8 = func_ov000_02171d90(var5, var7.unknown_6_);
+            Struct_ov000_0215767c_8* var8 = func_ov000_02171d90(var5, var7.itemId_6_);
             if (var8) var4 = var8->unknown_16_;
-        } else if (var7.unknown_1_ == 5) var4 = var7.unknown_8_;
+        } else if (var7.unknown_1_ == 5) var4 = var7.actionId_8_;
         else if (var7.unknown_1_ == 6) {
             if (arg0->unknown_5950_ == 3 || arg0->unknown_5950_ == 4) {
                 var4 = 0;

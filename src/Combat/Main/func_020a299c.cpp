@@ -15,7 +15,7 @@ struct Struct_020a299c_3 {
 
 struct Struct_020a299c {
     char unknown_0_[0x10];
-    Struct_ov009_0218aa28 unknown_10_;
+    Struct_ov009_0218aa28 target_10_;
     char unknown_1c_[0x220 - 0x1c];
     Struct_ov009_0218aa28 unknown_220_;
     char unknown_22c_[0x245 - 0x22c];
@@ -70,7 +70,7 @@ extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Stru
         struct Struct_ov009_0218aa28 var5;
         struct Struct_ov009_0218aa28 var6;
         struct Struct_ov009_0218aa28 var7;
-        Vector3fix_Add(&arg0->unknown_10_, &arg0->unknown_298_.unknown_20_, &var6);
+        Vector3fix_Add(&arg0->target_10_, &arg0->unknown_298_.unknown_20_, &var6);
         Vector3fixMultiplyScalar((Vector3i const*)arg1, (int)(0x1000u - (unsigned int)var3), (Vector3i*)&var4);
         Vector3fixMultiplyScalar((Vector3i const*)&var6, var3, (Vector3i*)&var5);
         Vector3fix_Add(&var4, &var5, &var7);

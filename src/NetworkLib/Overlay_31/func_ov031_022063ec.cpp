@@ -15,14 +15,14 @@ struct Struct_ov031_02206368 {
 
 struct Struct_ov031_02206368_2 {
     char unknown_0_[0x68];
-    Struct_ov031_02206368* unknown_68_;
+    Struct_ov031_02206368* pSendWorker_68_;
 };
 
 extern "C" ARM int func_ov031_022063ec(Struct_ov031_02206368_2* arg0);
 
 // USA: func_ov031_02206368
 extern "C" ARM int func_ov031_02206368(Struct_ov031_02206368_2* arg0, int arg1, int arg2, int* arg3, int arg4) {
-    Struct_ov031_02206368* var0 = arg0->unknown_68_;
+    Struct_ov031_02206368* var0 = arg0->pSendWorker_68_;
     if (arg2 > arg1) {
         arg2 = arg1;
     }

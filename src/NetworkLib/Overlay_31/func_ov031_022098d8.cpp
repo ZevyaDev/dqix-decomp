@@ -3,7 +3,7 @@
 
 struct Struct_ov031_022098d8 {
     char unknown_0_[0x1d4];
-    void* unknown_1d4_;
+    void* pReadMACSecret_1d4_;
     char unknown_1d8_[0x10c];
     char unknown_2e4_[8];
     char unknown_2ec_[0x168];
@@ -13,9 +13,9 @@ struct Struct_ov031_022098d8 {
     char unknown_457_[0x155];
     unsigned char unknown_5ac_;
     char unknown_5ad_[0x277];
-    unsigned char* unknown_824_;
-    unsigned int unknown_828_;
-    unsigned int unknown_82c_;
+    unsigned char* pRecordBuffer_824_;
+    unsigned int recordLength_828_;
+    unsigned int recordOffset_82c_;
 };
 extern "C" unsigned int func_ov031_0220940c(Struct_ov031_022098d8*, unsigned char*);
 extern "C" void func_ov031_02208b78(Struct_ov031_022098d8*, unsigned char*);
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov031_022098d8(Struct_ov031_022098d8* arg0, unsigned ch
     var2 -= 5;
     switch (var3) {
     case 20:
-        if (!arg0->unknown_1d4_) arg0->unknown_455_ = 9;
+        if (!arg0->pReadMACSecret_1d4_) arg0->unknown_455_ = 9;
         else {
             VectorizedMemset(arg0->unknown_2e4_, 0, 8);
             arg0->unknown_455_ = 7;
@@ -98,9 +98,9 @@ extern "C" ARM void func_ov031_022098d8(Struct_ov031_022098d8* arg0, unsigned ch
         } while (var0 != 9);
         break;
     case 23:
-        arg0->unknown_824_ = arg1;
-        arg0->unknown_82c_ = 5;
-        arg0->unknown_828_ = var2 + 5;
+        arg0->pRecordBuffer_824_ = arg1;
+        arg0->recordOffset_82c_ = 5;
+        arg0->recordLength_828_ = var2 + 5;
         arg0->unknown_456_ = 1;
         return;
     default:

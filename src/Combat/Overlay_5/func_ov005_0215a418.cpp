@@ -42,9 +42,9 @@ struct Struct_ov005_0215a418 {
     char unknown_0_[LOW_REGION(0x19e8, 0x1a70)];
     Struct_ov005_0215a418_2 unknown_1a70_[(LOW_REGION(0x3d30, 0x3db8) - LOW_REGION(0x19e8, 0x1a70)) / 0x88];
     char unknown_3d80_[LOW_REGION(0x3d30, 0x3db8) - LOW_REGION(0x19e8, 0x1a70) - ((LOW_REGION(0x3d30, 0x3db8) - LOW_REGION(0x19e8, 0x1a70)) / 0x88) * 0x88];
-    unsigned char unknown_3db8_;
+    unsigned char mode_3db8_;
     char unknown_3db9_[3];
-    unsigned char unknown_3dbc_;
+    unsigned char categoryIndex_3dbc_;
 };
 
 // USA: func_ov005_0215a418
@@ -53,11 +53,11 @@ extern "C" ARM void func_ov005_0215a418(Struct_ov005_0215a418* arg0) {
     GameResources* var1 = GetGameResources();
     char* var2 = GetEquipMenu_ov017_021a193c((int*)var1->unknown_ptr_array_36fc[3]);
     short* var3 = GetEquippedItems_02052e14((PartyMember_02052e14*)(GetPartyMemberBaseByIndex_0200ff1c(var0,*(int*)(var2 + LOW_REGION(0x4f8, 0x4fc)))));
-    if (arg0->unknown_3db8_ != 0) return;
+    if (arg0->mode_3db8_ != 0) return;
 
     for (int var4 = 0; var4 < 8; var4++) {
         int var5 = 0;
-        if (var4 == arg0->unknown_3dbc_) var5 = 1;
+        if (var4 == arg0->categoryIndex_3dbc_) var5 = 1;
         int var6 = var5 * 11;
         int var7 = (var4 * 0x18) << 12;
         G3_MTX_PUSH = 0;

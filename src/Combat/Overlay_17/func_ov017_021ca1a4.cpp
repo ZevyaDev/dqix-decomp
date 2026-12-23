@@ -30,8 +30,8 @@ struct Struct_ov017_021c6814 {
     unsigned char unknown_3_;
     signed char unknown_4_;
     unsigned char unknown_5_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short itemId_6_;
+    unsigned short actionId_8_;
 };
 extern "C" void func_ov017_021c6814(unsigned short arg0, unsigned short arg1, struct Struct_ov017_021c6814* arg2, unsigned char arg3, signed char arg4, unsigned char arg5);
 

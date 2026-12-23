@@ -11,11 +11,11 @@ struct Struct_ov031_02205d10_2 {
     unsigned char unknown_0_[8];
     unsigned char unknown_8_;
     unsigned char unknown_9_[0x64 - 9];
-    Struct_ov031_02205d10* unknown_64_;
+    Struct_ov031_02205d10* pReceiveWorker_64_;
     unsigned char unknown_68_[8];
     short unknown_70_;
     signed char unknown_72_;
-    signed char unknown_73_;
+    signed char socketType_73_;
 };
 struct Struct_ov031_02205d10_3 {
     unsigned int unknown_0_;
@@ -34,7 +34,7 @@ extern "C" void func_ov031_02205ebc(Struct_ov031_02205d10_2*);
 // USA: func_ov031_02205d10
 extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
     Struct_ov031_02205d10_2* var0 = arg0->unknown_4_;
-    Struct_ov031_02205d10* var1 = var0->unknown_64_;
+    Struct_ov031_02205d10* var1 = var0->pReceiveWorker_64_;
     unsigned int var2 = var1->unknown_f8_;
     unsigned int var3 = arg0->unknown_14_;
     void* var4 = arg0->unknown_10_;
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
         var8 = func_ov031_0220357c(&var7);
         if (!var8 || (int)(var7 - var2) > 0) break;
         int var9 = 1;
-        if (var0->unknown_73_ != 0 && var0->unknown_73_ != 4) var9 = 0;
+        if (var0->socketType_73_ != 0 && var0->socketType_73_ != 4) var9 = 0;
         if (var9 && var0->unknown_8_ != 4) {
             var8 = 0;
             break;
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
         SleepCurrentContext(10);
     }
     if (var0->unknown_70_ & 128) return -15;
-    if (var0->unknown_73_ == 4) {
+    if (var0->socketType_73_ == 4) {
         if (!var8) return 0;
         if (var3 > var7) var3 = var7;
         VectorizedInvertedMemcpy(var8, var4, var3);

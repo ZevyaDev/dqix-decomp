@@ -42,7 +42,7 @@ struct Struct_ov031_0220871c_2 {
     unsigned char* unknown_c4_;
     Struct_0205faf4_23 unknown_c8_;
     unsigned char unknown_1cc_[8];
-    unsigned char* unknown_1d4_;
+    unsigned char* pReadMACSecret_1d4_;
     unsigned char* unknown_1d8_;
     unsigned char* unknown_1dc_;
     Struct_0205faf4_23 unknown_1e0_;
@@ -55,17 +55,17 @@ struct Struct_ov031_0220871c_2 {
     unsigned char unknown_455_;
     unsigned char unknown_456_;
     unsigned char unknown_457_;
-    int unknown_458_;
-    int unknown_45c_;
+    int signatureAlgorithm_458_;
+    int publicKeyAlgorithm_45c_;
     unsigned char* unknown_460_;
     unsigned char* unknown_464_;
     unsigned char unknown_468_[20];
     int unknown_47c_;
     Struct_0205faf4_22 unknown_480_;
     unsigned char unknown_494_[256];
-    unsigned long unknown_594_;
+    unsigned long modulusLength_594_;
     unsigned char unknown_598_[8];
-    int unknown_5a0_;
+    int exponentLength_5a0_;
     unsigned char* unknown_5a4_;
     int unknown_5a8_;
     unsigned char unknown_5ac_;
@@ -78,7 +78,7 @@ struct Struct_ov031_0220871c_2 {
     char* unknown_800_;
     unsigned char* unknown_804_;
     int unknown_808_;
-    unsigned long unknown_80c_;
+    unsigned long currentDate_80c_;
     int (*unknown_810_)(int, Struct_ov031_0220871c_2*, int);
     Struct_0205faf4_22** unknown_814_;
     int unknown_818_;
@@ -147,15 +147,15 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
     }
     unsigned char* var12 = arg0->unknown_74_.unknown1_0_;
     if (arg0->unknown_454_) {
-        arg0->unknown_1d4_ = var12;
+        arg0->pReadMACSecret_1d4_ = var12;
         arg0->unknown_1d8_ = var12 + 2 * var4;
         arg0->unknown_bc_ = var12 + var4;
         arg0->unknown_c0_ = arg0->unknown_bc_ + var4 + var5;
     } else {
         arg0->unknown_bc_ = var12;
         arg0->unknown_c0_ = var12 + 2 * var4;
-        arg0->unknown_1d4_ = var12 + var4;
-        arg0->unknown_1d8_ = arg0->unknown_1d4_ + var4 + var5;
+        arg0->pReadMACSecret_1d4_ = var12 + var4;
+        arg0->unknown_1d8_ = arg0->pReadMACSecret_1d4_ + var4 + var5;
     }
     func_ov031_0220ba44(&arg0->unknown_1e0_, arg0->unknown_1d8_, 16);
     func_ov031_0220ba44(&arg0->unknown_c8_, arg0->unknown_c0_, 16);

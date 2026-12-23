@@ -13,7 +13,7 @@ extern "C" ARM int func_ov001_0215d8f4(void* arg0) {
 	Struct_ov001_02158efc var0;
 	var0.unknown_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
 	var0.unknown_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
-	var0.unknown_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
+	var0.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
 	int var1 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x18);
 	func_ov001_021591d0(data_ov001_02165880.unknown_24_, var0, var1);
 	return 1;

@@ -21,11 +21,11 @@ struct Struct_02108cec_2 {
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short placementCount_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
-    void* unknown_10_;
-    void* unknown_14_;
+    void* pPlacementList_10_;
+    void* pAllocator_14_;
 };
 extern struct Struct_02108cec_2 gNPCPlacementParseState_02108cec;
 
@@ -40,7 +40,7 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     int var6;
     int var7;
 
-    gNPCPlacementParseState_02108cec.unknown_a_ = gNPCPlacementParseState_02108cec.unknown_a_ + 1;
+    gNPCPlacementParseState_02108cec.placementCount_a_ = gNPCPlacementParseState_02108cec.placementCount_a_ + 1;
 
     var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
     if (var2 != gNPCPlacementParseState_02108cec.unknown_2_) return 1;
@@ -63,11 +63,11 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     var7 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
 
     if (var6 != gNPCPlacementParseState_02108cec.unknown_c_) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.unknown_10_, var7);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
         return 1;
     }
 
-    var0 = (struct NPCPlacement_0206bf2c*)((SafeAllocator*)gNPCPlacementParseState_02108cec.unknown_14_)->Allocate(0x78);
+    var0 = (struct NPCPlacement_0206bf2c*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x78);
     if (var0 == 0) return 0;
 
     InitNPCPlacement_0206bf2c(var0);
@@ -80,7 +80,7 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     var0->npcId_0_ = var7;
 
     if (arg1 < 7) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.unknown_10_, var7);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
         return 1;
     }
 
@@ -91,7 +91,7 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
         var0->unknown_1e_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var1 + 8)))->ToInt();
     }
 
-    var0->unknown_44_ = gNPCPlacementParseState_02108cec.unknown_a_;
-    func_0206db48(gNPCPlacementParseState_02108cec.unknown_10_, var0);
+    var0->unknown_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
+    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0);
     return 1;
 }

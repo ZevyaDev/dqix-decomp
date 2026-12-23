@@ -18,11 +18,11 @@ struct GlobalFlags_02012de8;
 
 struct Struct_ov017_021b86f8 {
     char unknown_0_[0x24];
-    unsigned short unknown_24_;
+    unsigned short battleId_24_;
     char unknown_26_[0x6ac - 0x26];
     void* unknown_6ac_;
     char unknown_6b0_[0x6b4 - 0x6b0];
-    unsigned short unknown_6b4_;
+    unsigned short state_6b4_;
     unsigned short unknown_6b6_;
 };
 
@@ -56,7 +56,7 @@ extern "C" void func_ov017_021c98f4(int arg0, int arg1);
 // USA: func_ov017_021b86f8
 extern "C" ARM void func_ov017_021b86f8(Struct_ov017_021b86f8* arg0, int arg1, int arg2, int arg3) {
     if (arg0->unknown_6ac_ == NULL) return;
-    if (arg1 != arg0->unknown_24_ || arg0->unknown_6b4_ != 2) return;
+    if (arg1 != arg0->battleId_24_ || arg0->state_6b4_ != 2) return;
     GameState* var0 = GameState::GetInstance();
     GetMessageWindow_020421a0();
     GameObject* var1 = GetGameObjectByIndex_0200ff94(var0, GetProtagonistObjectIndex_020100a8(var0));
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov017_021b86f8(Struct_ov017_021b86f8* arg0, int arg1, i
     ClearFlags04(var2, 2);
     ClearFlags00(var2, 4);
     arg0->unknown_6b6_ |= 0x2000;
-    arg0->unknown_6b4_ = 3;
+    arg0->state_6b4_ = 3;
     func_ov017_021c9c64(arg1, arg3);
     func_ov017_021c98f4(arg1, 1);
 }

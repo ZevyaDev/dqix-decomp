@@ -15,10 +15,10 @@ extern "C" void func_ov031_0222859c(void);
 extern "C" void func_ov031_02229e28(void);
 
 struct Struct_ov031_02290c5c_5 {
-	unsigned char unknown_0_;
-	unsigned char unknown_1_;
+	unsigned char cursorIndex_0_;
+	unsigned char isOptionChosen_1_;
 	char unknown_2_[2];
-	void* unknown_4_;
+	void* pLoadedFile_4_;
 	void* unknown_8_;
 };
 extern Struct_ov031_02290c5c_5 gOptionsPage_ov031_02290c5c;
@@ -32,17 +32,17 @@ extern "C" ARM void func_ov031_022295ac(void) {
 	FreeOAMEntry_ov031_0223da58(gOptionsPage_ov031_02290c5c.unknown_8_);
 	FreeCursorSprites_ov031_022238cc();
 	CloseSubScreenMessage_ov031_02223440();
-	FreeLoadedFile_ov031_0223b710(gOptionsPage_ov031_02290c5c.unknown_4_);
+	FreeLoadedFile_ov031_0223b710(gOptionsPage_ov031_02290c5c.pLoadedFile_4_);
 	HideScreenLayers_ov031_0223cbbc(1, 1);
 	HideScreenLayers_ov031_0223cbbc(0, 0x14);
 
-	if (gOptionsPage_ov031_02290c5c.unknown_1_ == 0) {
+	if (gOptionsPage_ov031_02290c5c.isOptionChosen_1_ == 0) {
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228024);
 		return;
 	}
 
-	switch (gOptionsPage_ov031_02290c5c.unknown_0_) {
+	switch (gOptionsPage_ov031_02290c5c.cursorIndex_0_) {
 	case 0:
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228bac);

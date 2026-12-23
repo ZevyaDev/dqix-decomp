@@ -28,7 +28,7 @@ extern "C" int IsPointInMenuLayoutWindow_02080d54(struct MenuLayout_0207fdcc_2* 
 
 struct Struct_ov003_02160a68 {
     char unknown_0_[Enum_ov003_02160a68_804];
-    struct MenuLayout_0207fdcc_2* unknown_324_;
+    struct MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_02160a68_912 - Enum_ov003_02160a68_808];
     struct YesNoWindow_020e28dc* unknown_390_;
     char unknown_394_[Enum_ov003_02160a68_1160 - Enum_ov003_02160a68_916];
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov003_02160a68(struct Struct_ov003_02160a68* arg0) {
     } else if (g_touchInput.pressed_ != 0) {
         int var2, var3;
         g_touchInput.GetTouchPoint(&var2, &var3);
-        if (!IsPointInMenuLayoutWindow_02080d54(arg0->unknown_324_, arg0->unknown_488_, (short)var2, (short)var3)) {
+        if (!IsPointInMenuLayoutWindow_02080d54(arg0->pMenuLayout_324_, arg0->unknown_488_, (short)var2, (short)var3)) {
             var0 = 1;
         }
     }

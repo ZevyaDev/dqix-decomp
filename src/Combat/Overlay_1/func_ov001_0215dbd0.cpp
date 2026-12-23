@@ -29,7 +29,7 @@ extern "C" ARM int func_ov001_0215dbd0(void* arg0) {
     memset(&var2, 0, 0xc);
     var2.unknown_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
     var2.unknown_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
-    var2.unknown_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
+    var2.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
 
     Vector3fix var3 = *(Vector3fix*)((char*)func_020100bc(var0) + 0x70);
     Vector3fix var4;

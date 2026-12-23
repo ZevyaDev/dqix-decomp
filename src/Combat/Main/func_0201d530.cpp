@@ -27,7 +27,7 @@ struct Struct_0201d530_2 {
 struct Struct_020fdc20_8 {
     void* unknown_0_;
     int unknown_4_;
-    Struct_020134e0* unknown_8_;
+    Struct_020134e0* pZoneFeatures_8_;
 };
 extern struct Struct_020fdc20_8 gZoneFeatureScriptContext_020fdc20;
 
@@ -55,6 +55,6 @@ extern "C" ARM int func_0201d530(Script::Parameter* arg0, int) {
     int var7 = inline_0201d530(var4, var4);
     var1.unknown_24_ = var7 + var6;
 
-    gZoneFeatureScriptContext_020fdc20.unknown_0_ = gZoneFeatureScriptContext_020fdc20.unknown_8_->func_0201e710(*(Struct_020134e0::Struct_02018300*)&var1);
+    gZoneFeatureScriptContext_020fdc20.unknown_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(*(Struct_020134e0::Struct_02018300*)&var1);
     return 1;
 }

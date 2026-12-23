@@ -10,7 +10,7 @@ struct MenuLayout_02080fa8;
 struct MenuLayout_02081164;
 struct Struct_ov006_0215fa1c {
     char unknown_0_[Enum_ov006_0215fa1c_20];
-    MenuLayout_02080fa8* unknown_14_;
+    MenuLayout_02080fa8* pMenuLayout_14_;
     char unknown_18_[Enum_ov006_0215fa1c_116-Enum_ov006_0215fa1c_20-4];
     int unknown_74_;
     char unknown_78_[0x366-Enum_ov006_0215fa1c_116-4];
@@ -29,10 +29,10 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
 
 // USA: func_ov006_0215fa1c
 extern "C" ARM void func_ov006_0215fa1c(Struct_ov006_0215fa1c* arg0, int arg1) {
-    MenuLayout_02080fa8* var0 = arg0->unknown_14_;
+    MenuLayout_02080fa8* var0 = arg0->pMenuLayout_14_;
     HideMenuLayoutWindowTexts_02080b54(var0, 0xd);
     ShowMenuLayoutText_02080b40(var0, 0x56);
-    SetMenuLayoutTextStringId_0208103c(arg0->unknown_14_, 0x56, 0x2b);
+    SetMenuLayoutTextStringId_0208103c(arg0->pMenuLayout_14_, 0x56, 0x2b);
     if (arg0->unknown_38f_ != 10 && arg0->unknown_38f_ != 3) {
         int var1 = 0x2c;
         if (!arg1) {
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov006_0215fa1c(Struct_ov006_0215fa1c* arg0, int arg1) {
             if (var5 > 100) var5 = 100;
             SetMenuLayoutTextValue_02080fa8(var0, 0x58, var5);
             ShowMenuLayoutText_02080b40(var0, 0x58);
-            SetMenuLayoutTextStringId_0208103c(arg0->unknown_14_, 0x56, 0x2e);
+            SetMenuLayoutTextStringId_0208103c(arg0->pMenuLayout_14_, 0x56, 0x2e);
         }
     }
     SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 0xd, 1);

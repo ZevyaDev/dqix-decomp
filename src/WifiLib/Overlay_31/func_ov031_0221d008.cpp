@@ -15,7 +15,7 @@ struct Struct_ov031_0224e6e0_5 {
     int unknown_28_;
     unsigned int unknown_2c_;
     int unknown_30_;
-    unsigned int unknown_34_;
+    unsigned int peerIPAddress_34_;
 };
 struct Struct_ov031_0224e700_2 {
     unsigned char unknown_0_[0x1c];
@@ -38,6 +38,6 @@ extern "C" THUMB void func_ov031_0221d008(Struct_ov017_021d1118* arg0) {
     gAOSSSession_ov031_0224e6e0.unknown_2c_ = arg0->unknown_0_ & 0xf;
     data_ov031_0224e700.unknown_1d_ = arg0->unknown_2_;
     gAOSSSession_ov031_0224e6e0.unknown_30_ = 0;
-    gAOSSSession_ov031_0224e6e0.unknown_34_ = 0xc0a80b01;
+    gAOSSSession_ov031_0224e6e0.peerIPAddress_34_ = 0xc0a80b01;
     data_ov031_0224e700.unknown_1c_ = 0;
 }

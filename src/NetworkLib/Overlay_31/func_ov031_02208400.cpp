@@ -14,8 +14,8 @@ struct Struct_ov031_02208400 {
 	unsigned char unknown_468_[0x14];
 	int unknown_47c_;
 	unsigned char unknown_480_[0x124];
-	unsigned char* unknown_5a4_;
-	int unknown_5a8_;
+	unsigned char* pSignature_5a4_;
+	int signatureLength_5a8_;
 };
 
 extern "C" void func_ov031_0220c8d0(unsigned short*, unsigned char*, int, int);
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov031_02208400(Struct_ov031_02208400* arg0, Struct_ov031
 	int var6;
 	int var7;
 	unsigned char* var8;
-	if (arg0->unknown_5a4_ == 0 || arg0->unknown_5a8_ == 0 || arg1->unknown_10_ == 0 || arg1->unknown_c_ == 0 ||
+	if (arg0->pSignature_5a4_ == 0 || arg0->signatureLength_5a8_ == 0 || arg1->unknown_10_ == 0 || arg1->unknown_c_ == 0 ||
 	    arg1->unknown_8_ == 0 || arg1->unknown_4_ == 0)
 		return 2;
 	var4 = (arg1->unknown_4_ * 2) / 2;
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov031_02208400(Struct_ov031_02208400* arg0, Struct_ov031
 	var1 = var0 + var4;
 	var2 = var1 + var4;
 	var3 = var2 + var4;
-	func_ov031_0220c8d0(var1, arg0->unknown_5a4_, arg0->unknown_5a8_, var4);
+	func_ov031_0220c8d0(var1, arg0->pSignature_5a4_, arg0->signatureLength_5a8_, var4);
 	func_ov031_0220c8d0(var2, arg1->unknown_10_, arg1->unknown_c_, var4);
 	func_ov031_0220c8d0(var3, arg1->unknown_8_, arg1->unknown_4_, var4);
 	unsigned int var9 = func_ov031_02207cf0();

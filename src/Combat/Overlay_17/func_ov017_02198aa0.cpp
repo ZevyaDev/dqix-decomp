@@ -25,7 +25,7 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 struct Struct_ov017_02198aa0 { int unknown_0_,unknown_4_,unknown_8_; };
 struct Struct_ov017_02198aa0_2 { unsigned char unknown_0_[8]; signed char unknown_8_; unsigned char unknown_9_[3]; int unknown_c_; Struct_ov017_02198aa0 unknown_10_; };
-struct Struct_ov017_02198aa0_3 { unsigned char unknown_0_; unsigned char unknown_1_[19]; };
+struct Struct_ov017_02198aa0_3 { unsigned char kind_0_; unsigned char unknown_1_[19]; };
 struct Struct_ov017_02198aa0_4 { unsigned short unknown_0_; unsigned char unknown_2_[5]; unsigned char unknown_7_; unsigned char unknown_8_[4]; unsigned char unknown_c_; unsigned char unknown_d_[15]; unsigned short unknown_1c_; };
 extern "C" void* func_020100bc(GameState*);
 extern "C" int GetMessageWindow_020421a0();
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov017_02198aa0(GameResources* arg0) {
     if (!var12) return;
     Struct_ov017_02198aa0_3 var13;
     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var13);
-    var13.unknown_0_ = 4;
+    var13.kind_0_ = 4;
     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var13);
     int var14 = 0;
     if (g_keyManager.TestKeysPressed(1)) var14 = 1;

@@ -17,15 +17,15 @@ struct Struct_ov031_02204368 {
 struct Struct_ov031_0224c980_15 {
     unsigned char unknown_0_[0x1c];
     unsigned int unknown_1c_;
-    unsigned int unknown_20_;
+    unsigned int dhcpServerIPAddress_20_;
     unsigned char unknown_24_[8];
     unsigned int unknown_2c_;
     unsigned char unknown_30_[4];
-    unsigned int unknown_34_;
+    unsigned int requestedIPAddress_34_;
     unsigned char unknown_38_[0x10];
     int (*unknown_48_)();
     unsigned int unknown_4c_;
-    unsigned int unknown_50_;
+    unsigned int localIPAddress_50_;
     unsigned char unknown_54_[0xc];
     unsigned int unknown_60_;
     unsigned int unknown_64_;
@@ -85,18 +85,18 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
                         switch (var8[1]) {
                         case 2:
                             var2 = 1;
-                            gIPStack_ov031_0224c980.unknown_34_ = var7;
+                            gIPStack_ov031_0224c980.requestedIPAddress_34_ = var7;
                             break;
                         case 5:
                             var2 = 2;
-                            gIPStack_ov031_0224c980.unknown_50_ = var7;
+                            gIPStack_ov031_0224c980.localIPAddress_50_ = var7;
                             break;
                         default:
                             break;
                         }
                         break;
                     case 54:
-                        gIPStack_ov031_0224c980.unknown_20_ = READ_NETWORK32_02204368(var8 + 1);
+                        gIPStack_ov031_0224c980.dhcpServerIPAddress_20_ = READ_NETWORK32_02204368(var8 + 1);
                         break;
                     default:
                         break;

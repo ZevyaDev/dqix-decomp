@@ -139,7 +139,7 @@ struct Struct_020d42e0_5
 struct Struct_021142e0_3
 {
     unsigned short unknown_0_;
-    Struct_020d424c_2* unknown_4_;
+    Struct_020d424c_2* pDriver_4_;
     char unknown_8_[0x20];
     void* unknown_28_[10];
     Struct_02114330 unknown_50_;
@@ -154,7 +154,7 @@ extern unsigned char data_02114354[24];
 extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned int arg2)
 {
     Struct_020d42e0* const var0 = (Struct_020d42e0*)arg1;
-    Struct_020d424c_2* const var1 = gWirelessIPC_021142e0.unknown_4_;
+    Struct_020d424c_2* const var1 = gWirelessIPC_021142e0.pDriver_4_;
     if (arg2)
         return;
     InvalidateDataCacheRange(var1->unknown_10_, 0x100);

@@ -43,7 +43,7 @@ struct Struct_0208e7d0 {
 };
 
 struct Struct_ov017_021986fc_3 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[19];
 };
 
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
                 var8 = var12;
                 Struct_ov017_021986fc_3 var13;
                 ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var13);
-                var13.unknown_0_ = 3;
+                var13.kind_0_ = 3;
                 SubmitInteractionPrompt_ov017_0219b33c(arg0, &var13);
                 break;
             }

@@ -16,7 +16,7 @@ struct WirelessLock_0208ab34_2 {
 extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
 
 struct Struct_020e3004_2 {
-    unsigned char unknown_0_;
+    unsigned char ownerObjectIndex_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;

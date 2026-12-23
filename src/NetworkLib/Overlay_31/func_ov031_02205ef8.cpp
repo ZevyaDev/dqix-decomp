@@ -24,7 +24,7 @@ struct Struct_ov031_02205ef8_2 {
 
 struct Struct_ov031_02205ef8_3 {
     char unknown_0_[0x64];
-    Struct_ov031_02205ef8_2* unknown_64_;
+    Struct_ov031_02205ef8_2* pReceiveWorker_64_;
     char unknown_68_[8];
     volatile short unknown_70_;
 };
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov031_02205ef8(Struct_ov031_02205ef8_3* arg0, void* arg1
     Struct_ov031_02205ef8* var1;
     int var2;
     int var3;
-    var0 = arg0->unknown_64_;
+    var0 = arg0->pReceiveWorker_64_;
     var1 = var0->unknown_104_;
     var3 = DisableIRQInterrupts();
     var1 = var0->unknown_104_;

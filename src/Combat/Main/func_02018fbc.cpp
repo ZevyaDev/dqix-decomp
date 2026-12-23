@@ -44,7 +44,7 @@ extern "C" ARM int GetGroundHeight_02018fbc(Zone3D* zone, Vector3fix* position) 
                 int scale;
                 for (int j = 0; j < triangleCount; j++, triangle++) {
                     scale = packedTriangles.unknown_904_ << 12;
-                    UnpackCollisionTriangle_02031188(triangle, &packedTriangles.unknown_0_[j][0]);
+                    UnpackCollisionTriangle_02031188(triangle, &packedTriangles.triangles_0_[j][0]);
                     Vector3fixMultiplyScalar(&triangle->unknown_0_, scale, &triangle->unknown_0_);
                     Vector3fixMultiplyScalar(&triangle->unknown_c_, scale, &triangle->unknown_c_);
                     Vector3fixMultiplyScalar(&triangle->unknown_18_, scale, &triangle->unknown_18_);

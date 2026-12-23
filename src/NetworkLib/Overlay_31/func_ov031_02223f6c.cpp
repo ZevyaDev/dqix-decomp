@@ -2,7 +2,7 @@
 
 struct Struct_ov031_02223f6c {
 	unsigned char unknown_0_[0x114];
-	int unknown_114_;
+	int pCursorSprite_114_;
 	int unknown_118_;
 };
 
@@ -14,6 +14,6 @@ extern "C" void func_ov031_02225580(void);
 
 // USA: func_ov031_02223f6c
 extern "C" ARM void func_ov031_02223f6c(void) {
-	FreeSprite_ov031_0223ba20(gKeyboard_ov031_02250bfc->unknown_114_);
+	FreeSprite_ov031_0223ba20(gKeyboard_ov031_02250bfc->pCursorSprite_114_);
 	SetTaskCallback_ov031_0223e2b8((void*)gKeyboard_ov031_02250bfc->unknown_118_, (int)func_ov031_02225580);
 }

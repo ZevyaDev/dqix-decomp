@@ -14,7 +14,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
 extern "C" void func_ov017_021c9544(int arg0, int arg1, int arg2, int arg3);
 
-struct Struct_ov017_021a33e0 { unsigned char unknown_0_[2]; unsigned short unknown_2_0_ : 2; unsigned short unknown_2_2_ : 14; };
+struct Struct_ov017_021a33e0 { unsigned char unknown_0_[2]; unsigned short slotIndex_2_0_ : 2; unsigned short unknown_2_2_ : 14; };
 
 // USA: func_ov017_021a33e0
 extern "C" ARM void func_ov017_021a33e0(void* arg0, int arg1) {
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov017_021a33e0(void* arg0, int arg1) {
 
     int var3;
     for (var3 = 0; var3 < 0xc; var3++) {
-        int var4 = ((struct Struct_ov017_021a33e0*)var2)->unknown_2_0_;
+        int var4 = ((struct Struct_ov017_021a33e0*)var2)->slotIndex_2_0_;
         int var5 = var4 * 0xc + 0x70;
         GameObject* var6 = var0->GetMaybeFieldMonsterByIndex(var3 + var5);
         if (var6) {

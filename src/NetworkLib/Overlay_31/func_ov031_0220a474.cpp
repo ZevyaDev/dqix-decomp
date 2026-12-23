@@ -10,7 +10,7 @@ struct Struct_ov031_0220a474_2 {
 
 struct Struct_ov031_0220a474 {
 	unsigned char unknown_0_[0xc];
-	Struct_ov031_0220a474_2* unknown_c_;
+	Struct_ov031_0220a474_2* pSSLConnection_c_;
 	unsigned char unknown_10_[0x18 - 0x10];
 	unsigned short unknown_18_;
 	int unknown_1c_;
@@ -27,7 +27,7 @@ extern "C" void func_ov031_02207b44(void* arg0, int arg1, int arg2);
 
 // USA: func_ov031_0220a474
 extern "C" ARM int func_ov031_0220a474(Struct_ov031_0220a474* arg0) {
-	Struct_ov031_0220a474_2* var0 = arg0->unknown_c_;
+	Struct_ov031_0220a474_2* var0 = arg0->pSSLConnection_c_;
 	func_ov031_02209ff0(arg0);
 	int var1;
 	do {

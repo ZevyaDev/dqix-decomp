@@ -18,7 +18,7 @@ struct Struct_ov031_0223c980_3 {
 };
 struct Struct_ov031_0223c980_4 {
     void* unknown_0_;
-    Struct_ov031_0223c980_3* unknown_4_;
+    Struct_ov031_0223c980_3* pFont_4_;
     int unknown_8_;
     int unknown_c_;
 };
@@ -32,7 +32,7 @@ extern "C" void func_020b26e8(Struct_ov031_0223c980_4* arg0, int arg1, int arg2,
 
 // USA: DrawTextInBox_ov031_0223c980
 extern "C" ARM void DrawTextInBox_ov031_0223c980(Struct_ov031_0223c980_5* textLayer, int x, int y, int width, int height, int color, int drawFlags, const char* text) {
-    Struct_ov031_0223c980_3* font = textLayer->unknown_18_.unknown_4_;
+    Struct_ov031_0223c980_3* font = textLayer->unknown_18_.pFont_4_;
     TextDirection_ov031_0223c980_6 direction = {0, 0};
     switch (font->unknown_0_->unknown_8_->unknown_7_) {
     case 0:

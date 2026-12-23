@@ -14,7 +14,7 @@ extern "C" ARM int func_ov001_0215d19c(void* arg0) {
     memset(&var0, 0, 0xc);
     var0.unknown_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
     var0.unknown_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
-    var0.unknown_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
+    var0.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
     func_ov001_02158efc(data_ov001_02165880.unknown_24_, var0);
     return 1;
 }

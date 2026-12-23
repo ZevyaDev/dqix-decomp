@@ -12,7 +12,7 @@ extern "C" ARM int func_ov001_0215bfd4(void* arg0) {
     Struct_ov001_02158efc var1;
     var1.unknown_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
     var1.unknown_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
-    var1.unknown_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x18));
+    var1.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x18));
     void* var2 = GetEventActorState_ov001_0215ab20(var0);
     if (var2 != NULL) {
         func_ov001_0215a330(var2, var1);

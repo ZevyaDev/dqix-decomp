@@ -13,7 +13,7 @@ struct Struct_ov017_021d4e38 {
 
 struct Struct_ov017_021d4e38_2 {
 	unsigned char unknown_0_[0x14];
-	Struct_ov017_021d4a38_2* unknown_14_;
+	Struct_ov017_021d4a38_2* pValueStackTop_14_;
 	unsigned char unknown_18_[4];
 	int unknown_1c_;
 	unsigned char unknown_20_[4];
@@ -73,8 +73,8 @@ extern int data_020eec2c;
 #define Slot(base, idx) (*SlotPtr((base), (idx)))
 
 inline Struct_ov017_021d4a38_2 inline_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0) {
-	arg0->unknown_14_--;
-	return *arg0->unknown_14_;
+	arg0->pValueStackTop_14_--;
+	return *arg0->pValueStackTop_14_;
 }
 
 #pragma opt_dead_assignments off
@@ -181,7 +181,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			break;
 
 		case 4:
-			arg0->unknown_14_--;
+			arg0->pValueStackTop_14_--;
 			break;
 
 		case 16:
@@ -404,8 +404,8 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 			break;
 
 		case 20: {
-			arg0->unknown_14_ -= arg0->unknown_38_->unknown_4_;
-			Struct_ov017_021d4a38_2* var19 = arg0->unknown_14_;
+			arg0->pValueStackTop_14_ -= arg0->unknown_38_->unknown_4_;
+			Struct_ov017_021d4a38_2* var19 = arg0->pValueStackTop_14_;
 			int var20 = arg0->unknown_38_->unknown_4_;
 			for (int var21 = 0; var21 < var20; var21++, var19++) {
 				func_02001878(&data_020eec2c);
@@ -414,9 +414,9 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		}
 
 		case 21:
-			arg0->unknown_14_ -= arg0->unknown_38_->unknown_4_;
+			arg0->pValueStackTop_14_ -= arg0->unknown_38_->unknown_4_;
 			if (arg0->unknown_40_ == 0) {
-				CallScriptNative_ov017_021d4bc8((Struct_ov017_021d4bc8_2*)arg0, (Struct_ov017_021d4bc8*)arg0->unknown_14_,
+				CallScriptNative_ov017_021d4bc8((Struct_ov017_021d4bc8_2*)arg0, (Struct_ov017_021d4bc8*)arg0->pValueStackTop_14_,
 				                                arg0->unknown_38_->unknown_4_);
 			}
 			break;
@@ -435,7 +435,7 @@ extern "C" ARM void func_ov017_021d4e38(Struct_ov017_021d4e38_2* arg0, Struct_ov
 		case 15:
 			var0 = inline_ov017_021d4e38(arg0);
 			if (arg0->unknown_28_ != arg0->unknown_24_) {
-				arg0->unknown_14_ = (Struct_ov017_021d4a38_2*)arg0->unknown_30_;
+				arg0->pValueStackTop_14_ = (Struct_ov017_021d4a38_2*)arg0->unknown_30_;
 				arg0->unknown_38_ = (Struct_ov017_021d4e38*)LeaveScriptFunction_ov017_021d4b9c((Struct_ov017_021d4b9c_2*)arg0);
 			} else {
 				arg0->unknown_4c_ = var0.value_4_;

@@ -30,11 +30,11 @@ struct Struct_02108cec_5
     short unknown_4_;
     short unknown_6_;
     short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short placementCount_a_;
     unsigned short unknown_c_;
     char unknown_e_[2];
-    void* unknown_10_;
-    SafeAllocator* unknown_14_;
+    void* pPlacementList_10_;
+    SafeAllocator* pAllocator_14_;
 };
 extern Struct_02108cec_5 gNPCPlacementParseState_02108cec;
 
@@ -43,7 +43,7 @@ extern "C" ARM int func_0206cf58(Script::Parameter* arg0, int arg1)
 {
     FlagManager_0205faf4_3* var0;
     NPCPlacement_0206bf2c* var1;
-    gNPCPlacementParseState_02108cec.unknown_a_++;
+    gNPCPlacementParseState_02108cec.placementCount_a_++;
     int var2 = arg0[0].ToInt();
     int var3 = arg0[1].ToInt();
     int var4 = arg0[2].ToInt();
@@ -115,10 +115,10 @@ extern "C" ARM int func_0206cf58(Script::Parameter* arg0, int arg1)
     }
     if (var11 != gNPCPlacementParseState_02108cec.unknown_c_)
     {
-        func_0206dd68(gNPCPlacementParseState_02108cec.unknown_10_, var12);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var12);
         return 1;
     }
-    var1 = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.unknown_14_->Allocate(0x78);
+    var1 = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.pAllocator_14_->Allocate(0x78);
     if (var1 == NULL)
         return 0;
     InitNPCPlacement_0206bf2c(var1);
@@ -136,7 +136,7 @@ extern "C" ARM int func_0206cf58(Script::Parameter* arg0, int arg1)
         gNPCPlacementParseState_02108cec.unknown_6_ = var12;
     if (arg1 < 12)
     {
-        func_0206dd68(gNPCPlacementParseState_02108cec.unknown_10_, var12);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var12);
         gNPCPlacementParseState_02108cec.unknown_4_ = var2;
         return 1;
     }
@@ -144,9 +144,9 @@ extern "C" ARM int func_0206cf58(Script::Parameter* arg0, int arg1)
     var1->unknown_1c_ = (int)(4096.0f * var17->ToFloat());
     if (arg1 > 15)
         var1->unknown_1e_ = var17[1].ToInt();
-    var1->unknown_44_ = gNPCPlacementParseState_02108cec.unknown_a_;
+    var1->unknown_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
     var1->unknown_a_6_ = 1;
-    func_0206db48(gNPCPlacementParseState_02108cec.unknown_10_, var1);
+    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var1);
     gNPCPlacementParseState_02108cec.unknown_4_ = var2;
     return 1;
 }

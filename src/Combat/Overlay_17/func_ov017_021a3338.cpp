@@ -11,7 +11,7 @@ struct Vector3i;
 struct Struct_02039df4;
 
 struct Struct_ov017_021a3338 { unsigned short unknown_0_; };
-struct Struct_ov017_021a3338_2 { unsigned char unknown_0_[2]; unsigned short unknown_2_0_ : 2; unsigned short unknown_2_2_ : 14; };
+struct Struct_ov017_021a3338_2 { unsigned char unknown_0_[2]; unsigned short slotIndex_2_0_ : 2; unsigned short unknown_2_2_ : 14; };
 
 // USA: func_ov017_021a3338
 extern "C" ARM void func_ov017_021a3338(void*) {
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov017_021a3338(void*) {
 
     int var4;
     for (var4 = 0; var4 < 0xc; var4++) {
-        int var5 = ((struct Struct_ov017_021a3338_2*)var3)->unknown_2_0_;
+        int var5 = ((struct Struct_ov017_021a3338_2*)var3)->slotIndex_2_0_;
         int var6 = var5 * 0xc + 0x70;
         GameObject* var7 = var0->GetMaybeFieldMonsterByIndex(var4 + var6);
         if (var7) {

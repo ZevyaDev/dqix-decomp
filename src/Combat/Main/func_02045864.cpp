@@ -2,7 +2,7 @@
 
 struct Struct_02045864_2 {
     char unknown_0_[4];
-    signed char unknown_4_;
+    signed char width_4_;
     char unknown_5_;
     short unknown_6_;
 };
@@ -37,7 +37,7 @@ extern "C" ARM void DrawGlyphToBuffer_02045864(int arg0, int arg1, Struct_020458
         if (var10 < 0 || arg5 <= var10) {
             continue;
         }
-        for (int var12 = 0; var12 < arg2->unknown_4_; var12++) {
+        for (int var12 = 0; var12 < arg2->width_4_; var12++) {
             int var13 = arg0 + var12;
             if (var13 < 0 || arg4 <= var13) {
                 continue;

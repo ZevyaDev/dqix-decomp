@@ -5,7 +5,7 @@
 
 struct Struct_020a212c_2 {
     unsigned char unknown_0_[0x10];
-    Vector3i unknown_10_;
+    Vector3i target_10_;
     unsigned char unknown_1c_[0x200];
     Random* unknown_21c_;
     unsigned char unknown_220_[0x18];
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov000_0216e3c4(Struct_020a212c_2* arg0) {
         int var21 = fix32_Divide(0x1000, var16 << 12);
         Vector3fixMultiplyScalar((Vector3i*)&var17, var21, (Vector3i*)&var17);
         Vector3i var22;
-        var22 = arg0->unknown_10_;
+        var22 = arg0->target_10_;
         int var23 = func_020c3544(var17.unknown_8_ - var22.z, var17.unknown_0_ - var22.x);
         SetCameraYaw_0202e6a8((Camera_0202e6a8*)arg0, -0x999 + ((var23 / 0xffff) << 12));
     }
