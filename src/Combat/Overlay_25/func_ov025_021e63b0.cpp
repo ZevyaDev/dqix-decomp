@@ -41,8 +41,8 @@ struct Struct_ov025_021e63b0_4 { unsigned char unknown_0_[0x6fd6]; unsigned shor
 struct Struct_ov025_021e63b0 { unsigned char unknown_0_[0x14]; unsigned int unknown_14_; };
 extern Struct_ov025_021ef988_23 data_ov025_021ef988;
 extern Struct_ov025_021ef9a8 data_ov025_021ef9a8;
-extern char data_ov025_021ef809[];
-extern char data_ov025_021ef791[];
+extern char gBattleWeaponModelSuffix_ov025_021ef809[];
+extern char gPCModelArchivePath_ov025_021ef791[];
 extern "C" void ResetBACTCommandState_ov025_021e3158(Struct_ov025_021ef9a8*);
 extern "C" void* GetEquippedWeaponItemData_02054000(PartyMember_02054000*);
 extern "C" void func_02072e94(char*, int, int, void*, int);
@@ -74,12 +74,12 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
         char var5[0x50];
         func_02072e94(var5, var2, 8, var4, 0);
         char* var6 = strrchr(var5, '.');
-        if (var6) sprintf(var6, data_ov025_021ef809);
+        if (var6) sprintf(var6, gBattleWeaponModelSuffix_ov025_021ef809);
         if (!(data_ov025_021ef988.unknown_1c_ & 0x2000)) {
             var1->AddFence();
             data_ov025_021ef988.unknown_1c_ |= 0x2000;
         }
-        data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)data_ov025_021ef791, (int)var5);
+        data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)gPCModelArchivePath_ov025_021ef791, (int)var5);
         data_ov025_021ef988.unknown_20_++;
     } else if (data_ov025_021ef988.unknown_20_ == 1) {
         int var7 = data_ov025_021ef988.unknown_28_;

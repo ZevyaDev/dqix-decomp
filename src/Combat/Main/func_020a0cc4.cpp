@@ -21,7 +21,7 @@ struct Struct_020a0cc4;
 
 extern struct AllocatorTypeB_02114e20 gMainHeap_02114e20;
 extern void* data_02109d90;
-extern const char data_020f18e8[];
+extern const char gROMSignature_020f18e8[];
 
 // USA: ReleaseFileTablesForSpace_020a0cc4
 extern "C" ARM int ReleaseFileTablesForSpace_020a0cc4(int neededSize) {
@@ -37,7 +37,7 @@ extern "C" ARM int ReleaseFileTablesForSpace_020a0cc4(int neededSize) {
             ((BackgroundLoader*)(backgroundLoader))->MaybeWaitIdle();
         }
 
-        NitroHandle_ReleaseFileTables(NitroHandle_FindBySignature(data_020f18e8, 3));
+        NitroHandle_ReleaseFileTables(NitroHandle_FindBySignature(gROMSignature_020f18e8, 3));
         func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, data_02109d90);
         data_02109d90 = NULL;
 

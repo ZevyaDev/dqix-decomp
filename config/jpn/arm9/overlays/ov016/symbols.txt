@@ -110,9 +110,9 @@ data_ov016_0219cbe0 kind:data(any) addr:0x0219cbdc
 data_ov016_0219cee0 kind:data(any) addr:0x0219cee0
 data_ov016_0219cee9 kind:data(any) addr:0x0219cee9
 data_ov016_0219ceef kind:data(any) addr:0x0219ceef
-data_ov016_0219cf00 kind:data(any) addr:0x0219cf00
+gTitleBGPath_ov016_jpn_0219cf00 kind:data(any) addr:0x0219cf00
 data_ov016_0219d044 kind:data(any) addr:0x0219cf14
-data_ov016_0219d054 kind:data(any) addr:0x0219cf24
+gMovieListPath_ov016_0219d054 kind:data(any) addr:0x0219cf24
 data_ov016_0219d07c kind:data(any) addr:0x0219cf48
 gMovieFileReaderVtable_ov016_0219d0a0 kind:data(any) addr:0x0219cf6c
 data_ov016_0219d0c0 kind:bss addr:0x0219cfa0

@@ -21,7 +21,7 @@ extern "C" void RemoveBACTLoadTask_ov025_021eb084(struct Struct_ov025_021e27c8* 
 
 struct Struct_ov025_021ef988_37 { char unknown_0_[Enum_ov025_021e83c4_12]; void* unknown_c_; };
 extern struct Struct_ov025_021ef988_37 data_ov025_021ef988;
-extern char data_ov025_021ef87f;
+extern char gEggOnAnimationPathFormat_ov025_021ef87f;
 
 struct Struct_ov025_021e83c4_2 {
     char unknown_0_[8];
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov025_021e83c4(struct Struct_ov025_021e83c4_2* arg0, str
     }
 
     char var6[0x50];
-    sprintf(var6, &data_ov025_021ef87f, var5);
+    sprintf(var6, &gEggOnAnimationPathFormat_ov025_021ef87f, var5);
 
     char var7[0x50];
     char var8[0x50];

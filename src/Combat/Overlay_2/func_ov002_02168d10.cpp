@@ -6,7 +6,7 @@
 #endif
 
 extern "C" int func_020d2ff0(const char* arg0);
-extern char data_ov002_0216d2fc[];
+extern char gStringFormat_ov002_0216d2fc[];
 
 // USA: SetAccoladeEntryName_ov002_02168d10
 extern "C" ARM void SetAccoladeEntryName_ov002_02168d10(unsigned char* entry, int name) {
@@ -15,5 +15,5 @@ extern "C" ARM void SetAccoladeEntryName_ov002_02168d10(unsigned char* entry, in
     }
     memset(entry + 0xc, 0, 0x38);
     int nameLength = func_020d2ff0((const char*)(entry + 0xc));
-    sprintf((char*)(entry + 0xc) + nameLength, data_ov002_0216d2fc, name);
+    sprintf((char*)(entry + 0xc) + nameLength, gStringFormat_ov002_0216d2fc, name);
 }

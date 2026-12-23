@@ -6,7 +6,7 @@ extern "C" void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" int GetMenuArchiveLoadTaskId_ov011_021849d8(void* menu);
 extern "C" void SetMenuArchiveLoadTaskId_ov011_021849d0(void* menu, int taskId);
 
-extern const char data_ov011_02188b6c[];
+extern const char gDataPathFormat_ov011_02188b6c[];
 
 struct ScriptValue_ov011_0218554c { int type_0_; int value_4_; };
 
@@ -18,7 +18,7 @@ extern "C" ARM int QueueCurrentMenuArchiveLoad_ov011_0218554c(struct ScriptValue
     if (GetMenuArchiveLoadTaskId_ov011_021849d8(menu) >= 0) return 0;
     int loader = (int)BackgroundLoader::GetInstance();
     char path[0x50];
-    sprintf(path, data_ov011_02188b6c, fileName);
+    sprintf(path, gDataPathFormat_ov011_02188b6c, fileName);
     int taskId = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)path), (SafeAllocator*)(0));
     SetMenuArchiveLoadTaskId_ov011_021849d0(menu, taskId);
     return 1;

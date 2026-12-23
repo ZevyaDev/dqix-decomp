@@ -9,7 +9,7 @@ extern "C" void RunVRAMBankScript_02097ac0(void* bankSwitch, void* layoutId, str
 extern "C" {
 }
 
-extern int data_020f14ec;
+extern int gVRAMBankScriptPath_020f14ec;
 
 struct Struct_02097a04 {
     char unknown_0_[0x18];
@@ -23,7 +23,7 @@ extern "C" ARM int UpdateVRAMBankSwitchLoad_02097a04(struct Struct_02097a04* ban
     int loader = (int)BackgroundLoader::GetInstance();
     unsigned char loadState = bankSwitch->loadState_1c_;
     if (loadState == 0) {
-        bankSwitch->loadTaskId_18_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)&data_020f14ec), (SafeAllocator*)(0));
+        bankSwitch->loadTaskId_18_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)&gVRAMBankScriptPath_020f14ec), (SafeAllocator*)(0));
         bankSwitch->loadState_1c_ = bankSwitch->loadState_1c_ + 1;
         goto ret0;
     }

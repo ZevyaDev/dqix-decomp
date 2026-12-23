@@ -20,8 +20,8 @@ extern "C" void LoadItemSortList_ov023_021e133c(void *sortList, void *allocator,
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);
 extern "C" void func_ov023_021e1474(struct Struct_ov002_0215b2c8 *arg0,
                                                                                               struct ItemTable_0201099c_10 *arg1);
-extern "C" char data_ov002_0216cf83[];
-extern "C" char data_ov002_0216cf99[];
+extern "C" char gItemSortListPath_ov002_0216cf83[];
+extern "C" char gItemSortListFileName_ov002_0216cf99[];
 
 // USA: func_ov002_0215b2c8
 extern "C" ARM void func_ov002_0215b2c8(char *arg0) {
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov002_0215b2c8(char *arg0) {
     ClearItemSortList_ov023_021e1318((struct ItemSortList_ov002_0215505c_2 *) (var7 + 0x800));
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-    void *var12 = ExtractFileFromGP2((const char*)(data_ov002_0216cf83), (const char*)(data_ov002_0216cf99), (unsigned int*)(&var0));
+    void *var12 = ExtractFileFromGP2((const char*)(gItemSortListPath_ov002_0216cf83), (const char*)(gItemSortListFileName_ov002_0216cf99), (unsigned int*)(&var0));
     if (var12 != NULL) {
         LoadItemSortList_ov023_021e133c(var7 + 0x800, arg0 + 0x850, (int) var12, var0, (int) var1, var11);
     }

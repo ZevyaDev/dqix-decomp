@@ -51,19 +51,12 @@ int func_02032370(int);
 }
 
 #if defined(jpn)
-#define data_ov026_021dee5c data_ov026_021df50a
-#define data_ov026_021dee77 data_ov026_021df525
-#define data_ov026_021dee84 data_ov026_021df532
-#define data_ov026_021dee88 data_ov026_021df536
 #define data_ov026_021de6e8 data_ov026_021ded04
-#define data_ov026_021dee8f data_ov026_021df53d
-#define data_ov026_021dee9c data_ov026_021df54a
-#define data_ov026_021deeb5 data_ov026_021df563
 #endif
-extern const char data_ov026_021dee5c[];
-extern const char data_ov026_021dee77[];
-extern const char data_ov026_021dee84[];
-extern const char data_ov026_021dee88[];
+extern const char gCharacterAnimationArchivePath_ov026_021dee5c[];
+extern const char gPartyLineupCameraFileName_ov026_021dee77[];
+extern const char gCameraEyeNodeName_ov026_021dee84[];
+extern const char gCameraTargetNodeName_ov026_021dee88[];
 #if defined(jpn)
 struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[2]; unsigned char unknown_4_; unsigned char unknown_5_; };
 #else
@@ -73,7 +66,7 @@ extern const Struct_ov026_021de6a0_3 data_ov026_021de6a0;
 struct Struct_ov026_021de6e8 { int unknown_0_[4]; };
 struct Struct_ov026_021dc440 { signed char unknown_0_[2]; };
 extern const Struct_ov026_021de6e8 data_ov026_021de6e8;
-extern const char data_ov026_021dee8f[];
+extern const char gPartyLineupPositionFileName_ov026_021dee8f[];
 struct Struct_ov026_021d8ba0_3 {
     char unknown_0_[8][3];
     int loadTaskId_18_;
@@ -86,8 +79,8 @@ extern "C" Struct_ov026_021dedac _ZZ23inline_ov026_021d8ba0_2vE1s;
 #else
 extern "C" Struct_ov026_021d8ba0_3 _ZZ23inline_ov026_021d8ba0_2vE1s;
 #endif
-extern const char data_ov026_021dee9c[];
-extern const char data_ov026_021deeb5[];
+extern const char gCompanionStartAnimationPath_ov026_021dee9c[];
+extern const char gCharacterStartAnimationFileNameFormat_ov026_021deeb5[];
 
 // USA: func_ov026_021dc440
 extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, void* arg2, unsigned char* arg3, const char* arg4) {
@@ -109,10 +102,10 @@ extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_0
     unsigned int var8 = 0x30000;
     ZeroInitGPCPointer(&var6->pGPCFile);
     var6->ZeroInitializeMachine();
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, data_ov026_021dee5c, var7, &var1, var8, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, gCharacterAnimationArchivePath_ov026_021dee5c, var7, &var1, var8, false, 0)) {
         var7 += var1;
         var8 -= var1;
-        if (DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, data_ov026_021dee77)) {
+        if (DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, gPartyLineupCameraFileName_ov026_021dee77)) {
             Object3D* var9 = (Object3D*)arg0->Allocate(0xac);
             if (var9) {
                 var9->Initialize();
@@ -127,8 +120,8 @@ extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_0
                 if (var11) {
                     InitBoneCamera_0204a120((BoneCamera_0204a120*)var11);
                     SetBoneCameraObject_0204a3f0((BoneCamera_0204a3f0_2*)var11, (Struct_0204a3f0*)var9);
-                    SetBoneCameraEyeBone_0204a440(var11, data_ov026_021dee84);
-                    SetBoneCameraTargetBone_0204a464(var11, data_ov026_021dee88);
+                    SetBoneCameraEyeBone_0204a440(var11, gCameraEyeNodeName_ov026_021dee84);
+                    SetBoneCameraTargetBone_0204a464(var11, gCameraTargetNodeName_ov026_021dee88);
                     SetCamera_020100c4(var3, (int)var11);
                     Struct_ov026_021dc440 var12;
                     var12.unknown_0_[0] = data_ov026_021de6a0.unknown_4_;
@@ -149,7 +142,7 @@ extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_0
                 }
             }
         }
-        if (DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, data_ov026_021dee8f)) {
+        if (DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, gPartyLineupPositionFileName_ov026_021dee8f)) {
             Object3D* var19 = (Object3D*)arg0->Allocate(0xac);
             if (var19) {
                 var19->Initialize();
@@ -187,11 +180,11 @@ extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_0
                     enum { Enum_ov026_021dc440_452 = 0x1c4 };
 #endif
                     if (*(int*)((char*)var26 + Enum_ov026_021dc440_452)) {
-                        sprintf(var2, data_ov026_021dee9c);
+                        sprintf(var2, gCompanionStartAnimationPath_ov026_021dee9c);
                         LoadFileIntoMemory(var2, g_fileScratchSpace, &var1);
                         var7 = g_fileScratchSpace;
                     } else {
-                        sprintf(var2, data_ov026_021deeb5, var27);
+                        sprintf(var2, gCharacterStartAnimationFileNameFormat_ov026_021deeb5, var27);
                         DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, var2);
                     }
                     if (var1) {

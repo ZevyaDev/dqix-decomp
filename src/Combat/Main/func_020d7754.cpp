@@ -20,7 +20,7 @@ struct Struct_020d7754 { short unknown_0_; short unknown_2_; char* unknown_4_; }
 
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void func_020d78e0(void** arg0, void* arg1);
-extern char data_020f2330[];
+extern char gStringFormat_020f2330[];
 
 // USA: func_020d7754
 extern "C" ARM int func_020d7754(Script::Parameter* arg0) {
@@ -41,7 +41,7 @@ extern "C" ARM int func_020d7754(Script::Parameter* arg0) {
     var0.unknown_4_ = (char*)((SafeAllocator*)data_0214e33c.unknown_8_)->Allocate(var4 + 1);
     if (var0.unknown_4_ == NULL) return 0;
     var0.unknown_4_[var4] = 0;
-    sprintf(var0.unknown_4_, data_020f2330, var3);
+    sprintf(var0.unknown_4_, gStringFormat_020f2330, var3);
     func_020d78e0(data_0214e33c.unknown_c_, (void*)&var0);
     return 1;
 }

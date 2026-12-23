@@ -68,7 +68,7 @@ extern "C" int GetHaloObject_ov017_021bdbcc();
 extern "C" int func_020420e8(char* arg0, int arg1);
 extern "C" void DrawCanvasText_0205b234(struct Struct_ov000_02174738_6* canvas, short x, int y, void* text, unsigned char arg4, unsigned char arg5);
 
-extern char data_ov000_0218405b;
+extern char gDecimalFormat_ov000_0218405b;
 extern int data_ov000_02183ff0;
 
 #if defined(jpn)
@@ -192,7 +192,7 @@ checkvalid:
                 char* var27 = var25 + var26 * 2 + 0x100;
                 unsigned short var28 = *(unsigned short*)(var27 + 0x6c);
                 char var29[8];
-                sprintf(var29, &data_ov000_0218405b, var28);
+                sprintf(var29, &gDecimalFormat_ov000_0218405b, var28);
                 short var30 = (short)(0x10 - func_020420e8(var29, 0));
                 DrawCanvasText_0205b234(&var23, var30, 0, var29, 0xf, 0);
 

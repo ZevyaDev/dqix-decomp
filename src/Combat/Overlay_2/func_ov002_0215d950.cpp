@@ -25,7 +25,7 @@ extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
-extern char data_ov002_0216d270[];
+extern char gRightAlignedItemCountFormat_ov002_0216d270[];
 #if defined(jpn)
 struct Struct_02046574_2;
 struct Struct_0201099c_3;
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov002_0215d950(char *arg0, char *arg1, int arg2) {
             CopyCapitalizedText_0206819c(*(const char **) (var25 + 4), var13, 0);
             AppendMenuEntry_02041b70(arg1, var18, var13);
             __clear(var14, sizeof(var14));
-            sprintf(var14, data_ov002_0216d270,
+            sprintf(var14, gRightAlignedItemCountFormat_ov002_0216d270,
                     GetBagItemCount_020a0b3c((ItemBag_0207cf30_3 *) var17, *(short *) (var25 + 0x18)));
             AppendText_02042058(arg1, var14);
             if (var19 != var16 - 1) AppendText_02042058(arg1, *(char **) (arg0 + 0x1000 + 0xbdc));

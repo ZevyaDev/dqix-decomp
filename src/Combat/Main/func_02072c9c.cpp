@@ -9,7 +9,7 @@
 extern "C" void SetEquippedItem_02052d7c(void* gameObject, int slot, int itemId);
 extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, void* partObjectIndices, void* partModelIds);
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern char data_020f0cf4[];
+extern char gPartyMemberAnimationNameFormat_020f0cf4[];
 
 struct ItemData_02072c9c {
     void* unknown_0_;
@@ -50,5 +50,5 @@ extern "C" ARM void FormatPartyMemberAnimationName_02072c9c(int memberIndex, cha
             weaponAnimationType = (weaponEquipData[1] << 12) >> 24;
         }
     }
-    sprintf(animationName, data_020f0cf4, bodyAnimationType, weaponAnimationType);
+    sprintf(animationName, gPartyMemberAnimationNameFormat_020f0cf4, bodyAnimationType, weaponAnimationType);
 }

@@ -8,9 +8,6 @@
 #include "Graphics/TextureArena.h"
 
 #if defined(jpn)
-#define data_ov026_021dee0c data_ov026_021df4bf
-#define data_ov026_021dee23 data_ov026_021df4d6
-#define data_ov026_021dee3a data_ov026_021df4ed
 #define data_ov026_021dedec data_ov026_021df3f8
 #endif
 
@@ -139,9 +136,9 @@ void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, 
 int func_ov026_021dc040(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, Struct_ov000_02161e30* arg2, Struct_ov000_0217e870_2* arg3);
 }
 
-extern const char data_ov026_021dee0c[];
-extern const char data_ov026_021dee23[];
-extern const char data_ov026_021dee3a[];
+extern const char gCoOpDeGracePartyEffectPath_ov026_021dee0c[];
+extern const char gCoOpDeGraceScreenEffectPath_ov026_021dee23[];
+extern const char gCoOpDeGraceBannerPath_ov026_021dee3a[];
 extern const char data_ov026_021dedec[];
 extern const Struct_ov026_021de6a0 data_ov026_021de6a0;
 extern char gSoundEffectManager_02108760[];
@@ -156,9 +153,9 @@ extern "C" ARM void func_ov026_021db5a4(BattleScene_ov000_02160da0* arg0) {
             ((TextureArena*)(&arg0->unknown_7760_))->Reset();
             arg0->loadTaskId_7714_ = arg0->loadTaskId_771e_ = arg0->loadTaskId_7720_ = -1;
             SetBrightness(var0, -0x10, 0xf);
-            arg0->loadTaskId_7714_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov026_021dee0c, &arg0->unknown_774c_);
-            arg0->loadTaskId_771e_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov026_021dee23, &arg0->unknown_774c_);
-            arg0->loadTaskId_7720_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov026_021dee3a, &arg0->unknown_774c_);
+            arg0->loadTaskId_7714_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGracePartyEffectPath_ov026_021dee0c, &arg0->unknown_774c_);
+            arg0->loadTaskId_771e_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGraceScreenEffectPath_ov026_021dee23, &arg0->unknown_774c_);
+            arg0->loadTaskId_7720_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGraceBannerPath_ov026_021dee3a, &arg0->unknown_774c_);
             arg0->unknown_7712_ = 1;
             arg0->unknown_7749_ = 1;
         }

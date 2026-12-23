@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern int data_ov012_0218b312;
+extern int gPageTag_ov012_0218b312;
 extern "C" int func_02099304(const char* arg0, int arg1, int arg2, int arg3, void* arg4, int arg5, int arg6, void* arg7, void* arg8);
 
 // USA: func_ov012_0218ae74
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov012_0218ae74(unsigned char* arg0, const char* arg1) {
                   *(void**)(arg0 + 0x1374), 0x960, 0, arg0 + 0x1440, arg0 + 0x1400);
 
     char* var1 = (char*)*(void**)(arg0 + 0x1374);
-    char* var2 = strstr(var1, (const char*)&data_ov012_0218b312);
+    char* var2 = strstr(var1, (const char*)&gPageTag_ov012_0218b312);
 
     if (var2 == 0) {
         var0 = 0;

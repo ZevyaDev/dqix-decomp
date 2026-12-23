@@ -31,7 +31,7 @@ extern "C" void func_0205563c(Struct_0205563c* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern const Struct_ov015_02193d80 data_ov015_02193d80;
-extern const Struct_ov015_02193df0 data_ov015_02193df0;
+extern const Struct_ov015_02193df0 gViewerAllocatorSizeTable_ov015_02193df0;
 
 // USA: func_ov015_0218bcb0
 extern "C" ARM int func_ov015_0218bcb0(void* arg0)
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov015_0218bcb0(void* arg0)
     Struct_ov015_0218bcb0* var0 = static_cast<Struct_ov015_0218bcb0*>(arg0);
     if (var0->unknown_1c_ == 0 || var0->unknown_1c_ == 1)
     {
-        Struct_ov015_02193df0 var1 = data_ov015_02193df0;
+        Struct_ov015_02193df0 var1 = gViewerAllocatorSizeTable_ov015_02193df0;
         var0->unknown_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(SafeAllocator));
         if (var0->unknown_8_ == NULL)
         {

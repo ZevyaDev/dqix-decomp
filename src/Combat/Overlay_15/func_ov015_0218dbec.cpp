@@ -55,11 +55,11 @@ struct Struct_ov015_0218dbec_3 {
     int unknown_44_;
 };
 
-extern char data_ov015_021940f5;
-extern char data_ov015_021940fe;
-extern char data_ov015_02194105;
-extern char data_ov015_0219411d;
-extern char data_ov015_02194123;
+extern char gFieldMonsterFileNameFormat_ov015_021940f5;
+extern char gMonsterFileNameFormat_ov015_021940fe;
+extern char gEnemyModelArchivePath_ov015_02194105;
+extern char gCCHRExtension_ov015_0219411d;
+extern char gCMOTExtension_ov015_02194123;
 extern struct Struct_ov015_02193cf0 data_ov015_02193cf0;
 extern int gSoundEffectManager_02108760;
 
@@ -80,9 +80,9 @@ extern "C" ARM int func_ov015_0218dbec(Struct_ov015_0218dbec_3* arg0, Struct_ov0
     ((TextureArena*)(var2))->Restore();
 
     if (arg0->unknown_0_->unknown_1a1_ != 0) {
-        sprintf(var0, &data_ov015_021940f5, arg0->unknown_10_->unknown_4_);
+        sprintf(var0, &gFieldMonsterFileNameFormat_ov015_021940f5, arg0->unknown_10_->unknown_4_);
     } else {
-        sprintf(var0, &data_ov015_021940fe, arg0->unknown_10_->unknown_4_);
+        sprintf(var0, &gMonsterFileNameFormat_ov015_021940fe, arg0->unknown_10_->unknown_4_);
     }
 
     BackgroundLoader::AddLockGlobal();
@@ -91,7 +91,7 @@ extern "C" ARM int func_ov015_0218dbec(Struct_ov015_0218dbec_3* arg0, Struct_ov0
     GPCReadPair var3;
     InitGPCReadPair_02079a3c(&var3);
     unsigned int var4;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var3.pGPCFile, &var3.machine, &data_ov015_02194105, g_fileScratchSpace, &var4, 0x30000, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var3.pGPCFile, &var3.machine, &gEnemyModelArchivePath_ov015_02194105, g_fileScratchSpace, &var4, 0x30000, false, 0)) {
         unsigned int var5;
         char* var6 = (char*)g_fileScratchSpace + var4;
         if (DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var6, &var5, 0x30000 - var4, var0)) {
@@ -101,10 +101,10 @@ extern "C" ARM int func_ov015_0218dbec(Struct_ov015_0218dbec_3* arg0, Struct_ov0
             unsigned int var10 = 0;
             void* var11 = 0;
             void* var12 = 0;
-            if (FindFilesInNarcBySubstring(var6, &data_ov015_0219411d, &var7, &var8, 1)) {
+            if (FindFilesInNarcBySubstring(var6, &gCCHRExtension_ov015_0219411d, &var7, &var8, 1)) {
                 var11 = DecompressLZ77FileIntoAllocatedSpace(&(*arg0->unknown_8_), var7, &var9);
             }
-            if (FindFilesInNarcBySubstring(var6, &data_ov015_02194123, &var7, &var8, 1)) {
+            if (FindFilesInNarcBySubstring(var6, &gCMOTExtension_ov015_02194123, &var7, &var8, 1)) {
                 var12 = DecompressLZ77FileIntoAllocatedSpace(&(*arg0->unknown_8_), var7, &var10);
             }
             ObjectArchiveLoadInfo var13;

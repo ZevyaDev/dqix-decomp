@@ -4,7 +4,7 @@
 
 extern "C" ARM void func_020543ec(char* arg0, char* arg1);
 
-extern unsigned int data_020e7c40[];
+extern unsigned int gPartyMemberSlotAllocatorSizeTable_020e7c40[];
 
 struct PartyMemberSlot_020542b4 {
     unsigned char unknown_0_[4];
@@ -20,7 +20,7 @@ extern "C" ARM void InitPartyMemberSlotAllocators_020542b4(struct PartyMemberSlo
     sourceAllocator->Reset();
 
     for (i = 0; i < 10; i++) {
-        blockSize = data_020e7c40[i];
+        blockSize = gPartyMemberSlotAllocatorSizeTable_020e7c40[i];
         block = sourceAllocator->Allocate(blockSize);
         VectorizedMemset(block, 0, blockSize);
         slot->allocators_4_[i].CreateTypeA(block, blockSize);

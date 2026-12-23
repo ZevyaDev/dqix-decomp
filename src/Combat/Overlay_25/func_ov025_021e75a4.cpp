@@ -12,7 +12,7 @@ extern "C" void ClearCombatantMotion_ov025_021de110(void* motion);
 struct Struct_ov025_021dcf14_7;
 struct Struct_ov025_021dcf14_8;
 extern "C" void QueueCombatantMotion_ov025_021eee48(struct Struct_ov025_021dcf14_7* queue, struct Struct_ov025_021dcf14_8* motion);
-extern char data_ov025_021ef834[];
+extern char gSkillInAnimationName_ov025_021ef834[];
 
 struct Struct_ov025_021e75a4 {
     int unknown_0_;
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov025_021e75a4(void* arg0, void* arg1, struct Struct_ov0
         var12.unknown_a_ = 0x12c;
         *(Vector3i*)((int*)var12.unknown_c_) = *(Vector3i const*)((int*)&var5);
         QueueCombatantMotion_ov025_021eee48(arg2, (struct Struct_ov025_021dcf14_8*)&var12);
-        ((Object3D*)var14)->MaybeSetRegularAnimation((char const*)data_ov025_021ef834, 0);
+        ((Object3D*)var14)->MaybeSetRegularAnimation((char const*)gSkillInAnimationName_ov025_021ef834, 0);
     }
     return 1;
 }

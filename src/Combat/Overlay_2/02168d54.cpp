@@ -13,8 +13,6 @@
 
 #if defined(jpn)
 #define REGION_VALUE(j, u) (j)
-#define data_ov002_0216d350 data_ov002_0216dacf
-#define data_ov002_0216d368 data_ov002_0216dae7
 #else
 #define REGION_VALUE(j, u) (u)
 #endif
@@ -76,8 +74,8 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char* menu);
 extern "C" void SetNextTextWindowBGLayer_0205de24(Struct_ov002_0215624c_11* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void OpenSkillPointsWindows_ov002_02160274(char* menu);
 
-extern char data_ov002_0216d350;
-extern char data_ov002_0216d368;
+extern char gSkillTablePath_ov002_0216d350;
+extern char gSkillAccoladeScriptPath_ov002_0216d368;
 
 // USA: UpdateSkillPointAllocation_ov002_02168d54; JPN: func_ov002_021695d8
 #if defined(jpn)
@@ -94,7 +92,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
         LoadOverlay_020a1940(OVERLAY_ID(13));
         InitSkillPointAllocation_ov002_021682c0(arg0);
         SetSubBrightness(resources, -0x10, 0xf);
-        *(int*)(arg0 + REGION_VALUE(0x228c, 0x2458)) = loader->QueueLoadFile(&data_ov002_0216d350, NULL);
+        *(int*)(arg0 + REGION_VALUE(0x228c, 0x2458)) = loader->QueueLoadFile(&gSkillTablePath_ov002_0216d350, NULL);
 #if !defined(jpn)
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 1);
         SuspendMapDisplay_020dc2bc();
@@ -183,7 +181,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
         arg0[REGION_VALUE(0x22a2, 0x2472)] = 1;
         arg0[REGION_VALUE(0x1afb, 0x1c33)] = 1;
         arg0[REGION_VALUE(0x22bf, 0x248f)] = 1;
-        *(int*)(arg0 + REGION_VALUE(0x228c, 0x2458)) = loader->QueueLoadFile(&data_ov002_0216d368, NULL);
+        *(int*)(arg0 + REGION_VALUE(0x228c, 0x2458)) = loader->QueueLoadFile(&gSkillAccoladeScriptPath_ov002_0216d368, NULL);
     } else if (*(int*)(arg0 + REGION_VALUE(0x1a88, 0x1bc0)) == 9) {
 #if !defined(jpn)
         UpdateSkillEntriesPanel_ov013_021870c0(arg0 + REGION_VALUE(0x1bc8, 0x1d04));

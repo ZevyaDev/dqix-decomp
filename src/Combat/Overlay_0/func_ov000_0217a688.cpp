@@ -36,7 +36,7 @@ extern "C" void CopyNoun_020e4f18(Struct_020200c0_5*, Struct_020200c0_5*, int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
 extern "C" int AppendMenuEntry_02041b70(char*, int, const char*);
-extern char data_ov000_02184060[];
+extern char gListEndXPositionTag_ov000_02184060[];
 
 #if defined(jpn)
 extern "C" void func_0203bdf4(char*, char*);
@@ -146,6 +146,6 @@ extern "C" ARM void func_ov000_0217a688(Struct_ov000_02178938* arg0, void* arg1,
         var2 = 1;
     }
 #if !defined(jpn)
-    AppendText_02042058(arg3, data_ov000_02184060);
+    AppendText_02042058(arg3, gListEndXPositionTag_ov000_02184060);
 #endif
 }

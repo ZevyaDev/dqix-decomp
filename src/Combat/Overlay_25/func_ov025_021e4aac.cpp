@@ -14,7 +14,7 @@ struct Struct_ov025_021e27c8;
 extern "C" void RemoveBACTLoadTask_ov025_021eb084(struct Struct_ov025_021e27c8* arg0, int taskId);
 
 extern int data_ov025_021ef988;
-extern char data_ov025_021eefa0[];
+extern char gDataPathPrefix_ov025_021eefa0[];
 
 struct Struct_ov025_021e4aac_2 {
     char unknown_0_[8];
@@ -38,7 +38,7 @@ extern "C" ARM int RunBACTApplyCharaFileCommand_ov025_021e4aac(struct Struct_ov0
     char path[0x50];
     int copyCount = 0x50;
     unsigned char* pathCursor = (unsigned char*)path;
-    unsigned char* prefixCursor = (unsigned char*)data_ov025_021eefa0;
+    unsigned char* prefixCursor = (unsigned char*)gDataPathPrefix_ov025_021eefa0;
     do {
         *pathCursor = *prefixCursor;
         pathCursor++;

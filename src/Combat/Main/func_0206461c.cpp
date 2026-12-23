@@ -1,7 +1,4 @@
 #include <globaldefs.h>
-#if defined(jpn)
-#define data_020f05dc data_020f0644
-#endif
 #include <GameState/GameState.h>
 #include <Filesystem/BackgroundLoader.h>
 #include <Filesystem/FileIO.h>
@@ -22,7 +19,7 @@ struct Struct_0206461c_2 {
 struct Struct_02108844;
 struct Struct_02013fb4;
 extern Struct_02108844 data_02108844;
-extern char data_020f05dc[] __attribute__((aligned(4)));
+extern char gZoneTriggerPathFormat_020f05dc[] __attribute__((aligned(4)));
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
 extern "C" void func_02064574(Struct_02108844*, int, Struct_02013fb4*, int, int, int, int);
@@ -51,7 +48,7 @@ extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, 
     mapPrefix[3] = 0;
     if (mapPrefix[0] == 'F') mapPrefix[1] = 0;
     BackgroundLoader::AddLockGlobal();
-    sprintf(path, data_020f05dc, mapPrefix);
+    sprintf(path, gZoneTriggerPathFormat_020f05dc, mapPrefix);
     Struct_02013fb4* triggerScript = (Struct_02013fb4*)LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
     if (triggerScript) func_02064574(staticFlagManager, (int)allocator, triggerScript, fileSize, currentMap->unknown_0_, storyChapter, storyStep);
     BackgroundLoader::RemoveLockGlobal();

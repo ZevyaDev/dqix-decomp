@@ -13,7 +13,7 @@ extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int l
 extern "C" void func_020abb64(void);
 struct Struct_02011544;
 extern "C" void RequestErrorScreen_02011544(Struct_02011544* gameState);
-extern char data_020f1bf8[];
+extern char gSaveSignature_020f1bf8[];
 
 // USA: func_020ac910
 extern "C" ARM int func_020ac910() {
@@ -26,9 +26,9 @@ extern "C" ARM int func_020ac910() {
         RequestErrorScreen_02011544((Struct_02011544*)var2);
         return 0;
     }
-    if (strcmp(var0, data_020f1bf8) != 0) {
+    if (strcmp(var0, gSaveSignature_020f1bf8) != 0) {
         func_020abb64();
-        memcpy(var0, data_020f1bf8, 0x10);
+        memcpy(var0, gSaveSignature_020f1bf8, 0x10);
         WriteSaveMemory_02075acc(0, var0, 0x10, 0);
     }
     return 1;

@@ -32,7 +32,7 @@ extern "C" void func_020a825c(Struct_020a825c_2* arg0, Struct_020a7f88_2* arg1);
 
 struct Struct_02109fe0_2 { SafeAllocator* unknown_0_; Struct_020a825c_2* unknown_4_; };
 extern Struct_02109fe0_2 data_02109fe0;
-extern const char data_020f1b94;
+extern const char gStringFormat_020f1b94;
 
 // USA: func_020a7f88
 extern "C" ARM int func_020a7f88(unsigned char* arg0) {
@@ -61,7 +61,7 @@ extern "C" ARM int func_020a7f88(unsigned char* arg0) {
 
     int var3 = func_020d2ff0(var1);
     var0.unknown_4_ = (unsigned int)data_02109fe0.unknown_0_->Allocate(var3 + 1);
-    sprintf((char*)var0.unknown_4_, &data_020f1b94, var1);
+    sprintf((char*)var0.unknown_4_, &gStringFormat_020f1b94, var1);
     ((char*)var0.unknown_4_)[var3] = 0;
 
     func_020a825c(data_02109fe0.unknown_4_, &var0);

@@ -25,7 +25,7 @@ extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int GetHaloObject_ov017_021bdbcc(GameResources *gameResources);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" char data_ov002_0216d2a1[];
+extern "C" char gRevocationCountTagFormat_ov002_0216d2a1[];
 
 static inline unsigned short inline_ov002_0215e644(char *arg0, int arg1) { return *(unsigned short *) (arg0 + arg1); }
 
@@ -63,7 +63,7 @@ extern "C" ARM void BuildPartyMemberCardWindowText_ov002_0215e644(char *menu, ch
     }
     unsigned char revocationCount = *(memberData + *(int *) (memberData + 0x950) + 0x186);
     if (revocationCount != 0) {
-        sprintf(revocationTag, data_ov002_0216d2a1, revocationCount);
+        sprintf(revocationTag, gRevocationCountTagFormat_ov002_0216d2a1, revocationCount);
         __clear(revocationText, 0x20);
         int revocationColor = 5;
         if (revocationCount == 10) revocationColor = 0xd;

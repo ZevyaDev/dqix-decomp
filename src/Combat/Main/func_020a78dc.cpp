@@ -64,10 +64,7 @@ int fix32abs(int);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
 extern "C" short func_020968c4(struct Struct_02038138*);
 
-#if defined(jpn)
-#define data_020e90a8 data_020e91b4
-#endif
-extern struct Struct_020e90a8 data_020e90a8;
+extern struct Struct_020e90a8 gDPadHeadingTable_020e90a8;
 
 // USA: func_020a78dc
 extern "C" ARM void func_020a78dc(struct Struct_020a78dc* arg0) {
@@ -87,7 +84,7 @@ extern "C" ARM void func_020a78dc(struct Struct_020a78dc* arg0) {
     var4 = *(void***)(var2 + Enum_020a78dc_14076);
     var0 = GetZone3D_02012fe4();
     var3 = GetArrowSprites_ov017_0218d268(var2);
-    struct Struct_020e90a8 var5 = data_020e90a8;
+    struct Struct_020e90a8 var5 = gDPadHeadingTable_020e90a8;
 
     arg0->unknown_134_ = 0;
     if (g_keyManager.IsUpHeld() && g_keyManager.IsLeftHeld()) {

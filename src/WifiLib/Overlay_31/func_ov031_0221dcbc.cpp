@@ -12,7 +12,7 @@ struct Struct_ov031_0221dcbc { unsigned char unknown_0_; unsigned char unknown_1
 struct Struct_ov031_0224e6e0_8 { unsigned char unknown_0_[0x14]; unsigned char* unknown_14_; };
 extern Struct_ov031_0224e6e0_8 gAOSSSession_ov031_0224e6e0;
 extern unsigned char data_ov031_0224f440[8];
-extern char data_ov031_0224b0dc[];
+extern char gAOSSCipherKey_ov031_0224b0dc[];
 extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
 extern "C" void* func_ov031_0221c49c(int);
 extern "C" void func_ov031_0221d060(int);
@@ -50,7 +50,7 @@ extern "C" THUMB int func_ov031_0221dcbc(int arg0, const void* arg1, int arg2) {
     var0.unknown_4_ += 4;
     func_ov031_0221dfd4(0, var3, var2, &var0.unknown_4_, &var0.unknown_2_, &var0.unknown_0_);
     var0.unknown_2_ |= 0x10;
-    if (func_ov031_0221e354(&var0.unknown_6_, 8, data_ov031_0224b0dc, 6)) {
+    if (func_ov031_0221e354(&var0.unknown_6_, 8, gAOSSCipherKey_ov031_0224b0dc, 6)) {
         func_ov031_0221d060(2);
         if (var2) func_ov031_0221c4ac((int)var2);
         return -1;

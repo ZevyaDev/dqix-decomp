@@ -16,7 +16,7 @@ struct Struct_ov031_0221d294 {
 
 extern "C" int func_ov031_0221e650(const char* arg0);
 extern "C" int func_ov031_0221e4fc(unsigned char* arg0, unsigned char* arg1, int arg2);
-extern char data_ov031_0224b0d0[];
+extern char gAOSSAccessPointSSID_ov031_0224b0d0[];
 
 // USA: func_ov031_0221d294
 extern "C" THUMB int func_ov031_0221d294(Struct_ov031_0221d294* arg0) {
@@ -32,9 +32,9 @@ extern "C" THUMB int func_ov031_0221d294(Struct_ov031_0221d294* arg0) {
     }
     for (var3 = 0; var3 < var2; var3++) {
         if ((arg0->unknown_4_[var3].unknown_50_ & 1) != 0 &&
-            arg0->unknown_4_[var3].unknown_0_ == func_ov031_0221e650(data_ov031_0224b0d0) &&
-            func_ov031_0221e4fc((unsigned char*)arg0->unknown_4_[var3].unknown_4_, (unsigned char*)data_ov031_0224b0d0,
-                                func_ov031_0221e650(data_ov031_0224b0d0)) == 0) {
+            arg0->unknown_4_[var3].unknown_0_ == func_ov031_0221e650(gAOSSAccessPointSSID_ov031_0224b0d0) &&
+            func_ov031_0221e4fc((unsigned char*)arg0->unknown_4_[var3].unknown_4_, (unsigned char*)gAOSSAccessPointSSID_ov031_0224b0d0,
+                                func_ov031_0221e650(gAOSSAccessPointSSID_ov031_0224b0d0)) == 0) {
             var1++;
         }
     }

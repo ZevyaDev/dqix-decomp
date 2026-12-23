@@ -19,7 +19,7 @@ struct Struct_02099004 {
 };
 struct Struct_021098e8 { unsigned char unknown_0_; unsigned char unknown_1_[3]; Struct_02099004* unknown_4_; char* unknown_8_; };
 extern Struct_021098e8 data_021098e8;
-extern const char data_020f1670[];
+extern const char gPageTag_jpn_020f1670[];
 extern const char data_020f1677[];
 extern const char data_020f1683[];
 extern const char data_020f1686[];
@@ -47,7 +47,7 @@ extern "C" ARM int func_02099004(Script::Parameter* arg0, int arg1) {
     func_020474a8(var6, 12, var7, data_021098e8.unknown_8_);
     char* var8 = data_021098e8.unknown_8_;
     char* var9 = var8 + strlen(var8);
-    memcpy(var2, data_020f1670, sizeof(var2));
+    memcpy(var2, gPageTag_jpn_020f1670, sizeof(var2));
     func_020474a8(var6, 12, data_020f1677, var3);
     memcpy(var0, data_020f1683, sizeof(var0));
     memcpy(var1, data_020f1686, sizeof(var1));
@@ -135,7 +135,7 @@ struct Struct_021098e8 { unsigned char unknown_0_; unsigned char unknown_1_[3]; 
 extern Struct_021098e8 data_021098e8;
 extern unsigned char data_020e8dac[2];
 struct Struct_020e8dae { char unknown_0_[7]; };
-extern const Struct_020e8dae data_020e8dae;
+extern const Struct_020e8dae gPageTag_020e8dae;
 extern "C" int GetMessageWindow_020421a0();
 extern "C" int func_020d2ff0(const char*);
 extern "C" void func_02098f70(int*, void*, int, int);
@@ -157,7 +157,7 @@ extern "C" ARM int func_02099004(Script::Parameter* arg0, int arg1) {
     func_02046608(var0, 12, var1, data_021098e8.unknown_4_, 0xe3, 0, 1);
     char* var2 = data_021098e8.unknown_4_;
     char* var3 = var2 + strlen(var2);
-    Struct_020e8dae var4 = data_020e8dae;
+    Struct_020e8dae var4 = gPageTag_020e8dae;
     int var5 = func_020d2ff0(var4.unknown_0_);
     char var6[0x20];
     char var7[0x400];

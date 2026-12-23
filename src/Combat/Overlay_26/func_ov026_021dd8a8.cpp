@@ -111,10 +111,10 @@ extern "C" char* func_ov026_021d8a78(void*);
 
 extern signed char data_ov026_021de6a6[];
 extern signed char data_ov026_021de6a8[];
-extern char data_ov026_021deebd[];
+extern char gMessageAutoTag_ov026_021deebd[];
 extern signed char data_ov026_021de6a2[];
-extern char data_ov026_021deec7[];
-extern char data_ov026_021deed8[];
+extern char gSurpriseMessageCloseTag_ov026_021deec7[];
+extern char gEncounterMessageCloseTag_ov026_021deed8[];
 
 // USA: func_ov026_021dd8a8
 extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov000_0217e870_2* arg1) {
@@ -277,16 +277,16 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
         GetBattleString_020dd0b0(var26, var24);
         strcat(var0, var24);
     } else if (arg0->surpriseSide_8e49_ == 2) {
-        strcat(var0, data_ov026_021deebd);
+        strcat(var0, gMessageAutoTag_ov026_021deebd);
         strcat(var0, func_ov026_021d8a78((void*)data_ov026_021de6a2[arg1->fieldMonsterId_8_ % 2]));
         if (var13) {
             var8->unknown_19d7_ = 1;
         }
     }
     if (arg0->surpriseSide_8e49_ != 0) {
-        strcat(var0, data_ov026_021deec7);
+        strcat(var0, gSurpriseMessageCloseTag_ov026_021deec7);
     } else {
-        strcat(var0, data_ov026_021deed8);
+        strcat(var0, gEncounterMessageCloseTag_ov026_021deed8);
     }
     StartMessage_0204500c(var8, var0, 0, 0xe3);
     var8->unknown_19b1_ = 0;

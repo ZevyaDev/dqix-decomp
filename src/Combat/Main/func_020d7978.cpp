@@ -15,7 +15,7 @@ extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setu
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void SetupTreasureMapMenu_ov004_02165df4(SafeAllocator* allocator, void* menu);
 extern char gSoundEffectManager_02108760;
-extern char data_020f2334;
+extern char gTreasureMapMenuFileName_020f2334;
 
 // USA: OpenTreasureMapMenu_020d7978
 extern "C" ARM void OpenTreasureMapMenu_020d7978() {
@@ -25,7 +25,7 @@ extern "C" ARM void OpenTreasureMapMenu_020d7978() {
     unsigned char* menuTask = static_cast<unsigned char*>(resources->unknown_ptr_array_3afc[20]);
     queue = static_cast<Queue_0201bdac_2*>(resources->unknown_ptr_array_36fc[0]);
     ResetMenuTask_ov017_021b2174(menuTask);
-    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_020f2334);
+    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gTreasureMapMenuFileName_020f2334);
     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupTreasureMapMenu_ov004_02165df4, OVERLAY_ID(4));
     AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)menuTask);
 }

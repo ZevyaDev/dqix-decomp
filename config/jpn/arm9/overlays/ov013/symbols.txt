@@ -40,13 +40,13 @@ data_ov013_02187dac kind:data(any) addr:0x02188cd4
 data_ov013_02188ce0 kind:data(any) addr:0x02188ce0
 data_ov013_02188cf0 kind:data(any) addr:0x02188cf0
 data_ov013_02188d20 kind:data(any) addr:0x02188d20
-data_ov013_02187e29 kind:data(any) addr:0x02188d39
+gTopMenuBGPath_ov013_02187e29 kind:data(any) addr:0x02188d39
 data_ov013_02188d4c kind:data(any) addr:0x02188d4c
 data_ov013_02187e44 kind:data(any) addr:0x02188ddc
 data_ov013_02187e45 kind:data(any) addr:0x02188ddd
 data_ov013_02188de0 kind:data(any) addr:0x02188de0
 data_ov013_02188dfa kind:data(any) addr:0x02188dfa
-data_ov013_02187eaf kind:data(any) addr:0x02188e11
+gSkillEntriesPanelBGPath_ov013_02187eaf kind:data(any) addr:0x02188e11
 data_ov013_02188e2b kind:data(any) addr:0x02188e2b
 data_ov013_02188e56 kind:data(any) addr:0x02188e56
 data_ov013_02188e61 kind:data(any) addr:0x02188e61

@@ -6,7 +6,6 @@
 #endif
 
 #if defined(jpn)
-#define data_ov002_0216d2b4 data_ov002_0216da66
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" void *GetMessageWindow_020421a0(void);
 extern "C" void ClearMessageParams_02046380(void *window);
@@ -25,7 +24,7 @@ extern "C" int GetPartyTrickListId_ov002_0215a9b4(void *menu, short listIndex);
 extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" char *func_0205ec34(void);
-extern "C" char data_ov002_0216d2b4[];
+extern "C" char gPartyTrickColumnTag_ov002_0216d2b4[];
 
 // USA: BuildPartyTrickListWindowText_ov002_02160aa0
 #if defined(jpn)
@@ -64,7 +63,7 @@ extern "C" ARM void BuildPartyTrickListWindowText_ov002_02160aa0(unsigned char *
         if (var4 & 1) {
             AppendText_02042058(arg1, *(const char **) (arg0 + 0x1000 + 0xaa4));
         } else {
-            AppendText_02042058(arg1, data_ov002_0216d2b4);
+            AppendText_02042058(arg1, gPartyTrickColumnTag_ov002_0216d2b4);
         }
     }
     AppendTextColorTag_02041e70(arg1, 0xf);
@@ -119,7 +118,7 @@ extern "C" ARM void BuildPartyTrickListWindowText_ov002_02160aa0(unsigned char *
         if (i & 1) {
             AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + 0xbdc));
         } else {
-            AppendText_02042058(buffer, data_ov002_0216d2b4);
+            AppendText_02042058(buffer, gPartyTrickColumnTag_ov002_0216d2b4);
         }
     }
     AppendTextColorTag_02041e70(buffer, 0xf);

@@ -40,7 +40,7 @@ extern "C" void SetGameMode_0200fb94(char *gameState, unsigned char mode);
 extern "C" void StopMusic_0209c678(Struct_ov002_02169efc_2 *manager, int fadeDuration);
 extern "C" void RequestGameLoopExit_ov017_0218d258(void *gameResources);
 
-extern "C" char data_ov002_0216d384[];
+extern "C" char gQuickSavePenSpritePath_ov002_0216d384[];
 extern "C" char gMusicManager_02109bf4;
 
 static inline char *inline_ov002_02169efc(char *arg0, int arg1) {
@@ -49,8 +49,7 @@ static inline char *inline_ov002_02169efc(char *arg0, int arg1) {
 #if defined(jpn)
 #define RG(u, j) (j)
 #define OBJ (menu + 0xe20)
-#define data_ov002_0216d384 data_ov002_0216db03
-extern "C" char data_ov002_0216db03[];
+extern "C" char gQuickSavePenSpritePath_ov002_0216d384[];
 #else
 #define RG(u, j) (u)
 #define OBJ (menu + 0x2c8 + 0xc00)
@@ -90,7 +89,7 @@ extern "C" ARM void UpdateQuickSave_ov002_02169efc(char *menu) {
         *(unsigned char *) (menu + RG(0x1c2e, 0x1af6)) = 0;
         *(int *) (menu + RG(0x1bc0, 0x1a88))           = 0;
         SetGlobalFlags_020466e4((unsigned int *) globalFlags, 0x80);
-        *(int *) (menu + RG(0x1bc4, 0x1a8c)) = loader->QueueLoadFile(data_ov002_0216d384, 0);
+        *(int *) (menu + RG(0x1bc4, 0x1a8c)) = loader->QueueLoadFile(gQuickSavePenSpritePath_ov002_0216d384, 0);
     } else if (step == 2) {
         if (loader->GetTaskStatus(*(int *) (menu + RG(0x1bc4, 0x1a8c))) == 0) {
             return;

@@ -22,7 +22,7 @@ extern "C" int func_ov031_0221e164(const void*, void*, int, int, const void*, co
 extern "C" void func_ov031_0221c4ac(int);
 extern "C" int func_ov031_0221d06c();
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
-extern char data_ov031_0224b0dc[8];
+extern char gAOSSCipherKey_ov031_0224b0dc[8];
 extern char data_ov031_0224f440[8];
 
 // USA: func_ov031_0221d6a8
@@ -30,8 +30,8 @@ extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
     Struct_ov031_0221d6a8_2* var0 = &arg0->unknown_18_;
     char var1[8];
     Memcpy_ov031_0221e51c(var1, &arg0->unknown_0_.unknown_10_, 8);
-    if (func_ov031_0221e354(var1, 8, data_ov031_0224b0dc,
-                           func_ov031_0221e650(data_ov031_0224b0dc)) == -1) {
+    if (func_ov031_0221e354(var1, 8, gAOSSCipherKey_ov031_0224b0dc,
+                           func_ov031_0221e650(gAOSSCipherKey_ov031_0224b0dc)) == -1) {
         func_ov031_0221d060(2);
         return -100;
     }

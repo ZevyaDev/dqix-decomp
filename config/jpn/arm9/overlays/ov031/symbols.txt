@@ -2154,8 +2154,8 @@ data_ov031_022493b0 kind:data(any) addr:0x02249fa4
 data_ov031_022493b2 kind:data(any) addr:0x02249fa6
 gFullScreenTouchRect_ov031_022493b8 kind:data(any) addr:0x02249fac
 data_ov031_022493c0 kind:data(any) addr:0x02249fb4
-data_ov031_022493c4 kind:data(any) addr:0x02249fb8
-data_ov031_02249408 kind:data(any) addr:0x02249ffc
+gBase64Alphabet_ov031_022493c4 kind:data(any) addr:0x02249fb8
+gAccessPointInfoTemplate_ov031_02249408 kind:data(any) addr:0x02249ffc
 data_ov031_02249418 kind:data(any) addr:0x0224a00c
 data_ov031_02249424 kind:data(any) addr:0x0224a018
 data_ov031_02249430 kind:data(any) addr:0x0224a024
@@ -2414,12 +2414,12 @@ data_ov031_0224bb6c kind:data(any) addr:0x0224bb6c
 data_ov031_0224b06c kind:data(any) addr:0x0224bc6c
 data_ov031_0224b070 kind:data(any) addr:0x0224bc70
 data_ov031_0224b078 kind:data(any) addr:0x0224bc78
-data_ov031_0224b0d0 kind:data(any) addr:0x0224bcd0
-data_ov031_0224b0dc kind:data(any) addr:0x0224bcdc
+gAOSSAccessPointSSID_ov031_0224b0d0 kind:data(any) addr:0x0224bcd0
+gAOSSCipherKey_ov031_0224b0dc kind:data(any) addr:0x0224bcdc
 data_ov031_0224b0e4 kind:data(any) addr:0x0224bce4
 data_ov031_0224b114 kind:data(any) addr:0x0224bd14
 data_ov031_0224b128 kind:data(any) addr:0x0224bd28
-data_ov031_0224b180 kind:data(any) addr:0x0224bd80
+gMaskedAccessPointSSID_ov031_0224b180 kind:data(any) addr:0x0224bd80
 data_ov031_0224bd88 kind:data(any) addr:0x0224bd88
 data_ov031_0224bd94 kind:data(any) addr:0x0224bd94
 data_ov031_0224bdd4 kind:data(any) addr:0x0224bdd4
@@ -2617,7 +2617,7 @@ data_ov031_0224c520 kind:data(any) addr:0x0224d120
 data_ov031_0224c544 kind:data(any) addr:0x0224d144
 data_ov031_0224c55c kind:data(any) addr:0x0224d15c
 data_ov031_0224c564 kind:data(any) addr:0x0224d164
-data_ov031_0224c56c kind:data(any) addr:0x0224d16c
+gCompressedFileExtension_ov031_0224c56c kind:data(any) addr:0x0224d16c
 data_ov031_0224c570 kind:data(any) addr:0x0224d170
 data_ov031_0224c578 kind:data(any) addr:0x0224d178
 data_ov031_0224d180 kind:data(any) addr:0x0224d180
@@ -2627,7 +2627,7 @@ data_ov031_0224d1b0 kind:data(any) addr:0x0224d1b0
 data_ov031_0224d1b4 kind:data(any) addr:0x0224d1b4
 data_ov031_0224d1c8 kind:data(any) addr:0x0224d1c8
 data_ov031_0224d218 kind:data(any) addr:0x0224d218
-data_ov031_0224c698 kind:data(any) addr:0x0224d298
+gUserAgentFormat_ov031_0224c698 kind:data(any) addr:0x0224d298
 data_ov031_0224c6b0 kind:data(any) addr:0x0224d2b0
 data_ov031_0224c6b4 kind:data(any) addr:0x0224d2b4
 data_ov031_0224c6c4 kind:data(any) addr:0x0224d2c4

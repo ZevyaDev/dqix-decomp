@@ -16,7 +16,7 @@ struct Struct_ov031_02290e4c {
     unsigned char unknown_39_[3];
 };
 
-extern Struct_ov031_02249408 data_ov031_02249408;
+extern Struct_ov031_02249408 gAccessPointInfoTemplate_ov031_02249408;
 Struct_ov031_02290e4c data_ov031_02290e4c;
 extern "C" int func_ov031_02212274(void* arg0);
 extern "C" void func_ov031_0223fb98(char* arg0, unsigned int arg1);
@@ -25,7 +25,7 @@ extern "C" int func_ov031_0223e454(unsigned char* arg0, const signed char* arg1,
 
 // USA: func_ov031_0223e8d4
 extern "C" ARM int func_ov031_0223e8d4(unsigned char* arg0) {
-    Struct_ov031_02249408 var0 = data_ov031_02249408;
+    Struct_ov031_02249408 var0 = gAccessPointInfoTemplate_ov031_02249408;
     if (func_ov031_02212274(&data_ov031_02290e4c)) {
         int var1 = data_ov031_02290e4c.unknown_0_;
         if (var1 >= 0 && var1 < 10)

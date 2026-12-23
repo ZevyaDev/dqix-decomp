@@ -34,8 +34,8 @@ extern "C" int AwardAccolades_ov023_021ed724(void *table, short *accoladeIds, in
 extern "C" void CopyAccoladeEntry_ov002_02168ca8(unsigned char *entry, void *source);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
-extern "C" char data_ov002_0216d326[];
-extern "C" char data_ov002_0216d33d[];
+extern "C" char gProfileTitlePathFormat_ov002_0216d326[];
+extern "C" char gProfileTitleFileNameFormat_ov002_0216d33d[];
 
 #if defined(jpn)
 extern "C" const char data_ov002_0216dab4[];
@@ -76,8 +76,8 @@ extern "C" ARM void AwardScriptAccolades_ov002_021688f8(char *menu) {
         fileSize = 0;
         __clear(archivePath, 0x40);
         __clear(fileName, 0x20);
-        sprintf(archivePath, data_ov002_0216d326, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->unknown_49c_0_);
-        sprintf(fileName, data_ov002_0216d33d, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->unknown_49c_0_);
+        sprintf(archivePath, gProfileTitlePathFormat_ov002_0216d326, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->unknown_49c_0_);
+        sprintf(fileName, gProfileTitleFileNameFormat_ov002_0216d33d, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->unknown_49c_0_);
         void *file = ExtractFileFromGP2((const char*)(archivePath), (const char*)(fileName), (unsigned int*)(&fileSize));
         if (file != NULL) {
             accoladeNames.LoadSubsetFromMemory((SafeAllocator*)(menu + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800)), (void*)(file), fileSize, (const short*)(accoladeIds), accoladeCount);

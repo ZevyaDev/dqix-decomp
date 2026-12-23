@@ -40,9 +40,9 @@ struct Struct_02053634 {
     int unknown_1c_;
 };
 
-extern char data_ov015_0219413f[];
-extern char data_ov015_02194152[];
-extern char data_ov015_02194156[];
+extern char gEffectCHRPathFormat_ov015_0219413f[];
+extern char gArchiveMountName_ov015_02194152[];
+extern char gBeffExtension_ov015_02194156[];
 extern Vector3i data_ov015_02193d08;
 
 // USA: func_ov015_0218e02c
@@ -65,18 +65,18 @@ extern "C" ARM int func_ov015_0218e02c(void* arg0, int* arg1) {
     ((TextureArena*)(var5))->Reset();
     ((TextureArena*)((char*)var5))->Restore();
 
-    sprintf(var3, data_ov015_0219413f, arg1[1]);
+    sprintf(var3, gEffectCHRPathFormat_ov015_0219413f, arg1[1]);
 
     BackgroundLoader::AddLockGlobal();
 
     unsigned int var6 = 0;
     if (LoadFileIntoMemory(var3, g_fileScratchSpace, &var6) != 0) {
-        if (var0.Initialize(data_ov015_02194152, g_fileScratchSpace)) {
+        if (var0.Initialize(gArchiveMountName_ov015_02194152, g_fileScratchSpace)) {
             NitroVM_Initialize(&var1);
             for (unsigned int var7 = 0; PrepareReadFileInNARCByID(&var1, &var0, var7); ++var7) {
                 __clear(var2, 0x50);
                 NitroVM_WriteOutFilePath(&var1, var2, 0x50);
-                if (strstr(var2, data_ov015_02194156) != 0) {
+                if (strstr(var2, gBeffExtension_ov015_02194156) != 0) {
                     const void* var8 = var0.GetFileByIndex(var7);
                     unsigned int var9 = var1.fileInfo.endOffset - var1.fileInfo.startOffset;
                     unsigned int var10 = var6;

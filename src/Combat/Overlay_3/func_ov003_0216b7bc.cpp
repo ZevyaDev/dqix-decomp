@@ -1,8 +1,6 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define REGION_LAYOUT(j,u) j
-#define data_ov003_021801b2 data_ov003_0217e96e
-#define data_ov003_021801c2 data_ov003_0217e97e
 #else
 #define REGION_LAYOUT(j,u) u
 #endif
@@ -53,8 +51,8 @@ extern "C" void StartMessage_0204500c(struct Struct_ov003_0216b7bc* window, char
 extern "C" void func_ov003_0216d8d4(struct Struct_ov003_0216b7bc_3* arg0, int arg1, int arg2, int arg3, int arg4);
 #endif
 
-extern char data_ov003_021801b2[];
-extern char data_ov003_021801c2[];
+extern char gPadWaitAddTag_ov003_021801b2[];
+extern char gPageTag_ov003_021801c2[];
 
 // USA: func_ov003_0216b7bc
 extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
@@ -76,9 +74,9 @@ extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
         memset(var2, 0, REGION_LAYOUT(0x800, 0x960));
         AppendText_02042058(var2, ((StringList*)((struct Struct_0201099c_3*)arg0->unknown_1324_))->GetString(0));
         if (var1->unknown_1b42_ == 0) {
-            AppendText_02042058(var2, data_ov003_021801b2);
+            AppendText_02042058(var2, gPadWaitAddTag_ov003_021801b2);
         } else {
-            AppendText_02042058(var2, data_ov003_021801c2);
+            AppendText_02042058(var2, gPageTag_ov003_021801c2);
         }
         unsigned char var3 = var1->unknown_1b42_;
 #if defined(jpn)

@@ -6,7 +6,7 @@
 #include "Resource/GameResources.h"
 
 extern signed char data_ov003_02180cd0;
-extern const char data_ov003_02180bd8[];
+extern const char gEnemyAppearanceScriptPath_ov003_02180bd8[];
 extern Script::OpcodeLookupEntry data_ov003_02180bc8[];
 
 struct Struct_ov003_0217be40 {
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov003_0217be40(struct Struct_ov003_0217be40* arg0) {
 		GameState::GetInstance();
 		if (arg0->unknown_12d_ >= 0) {
 			data_ov003_02180cd0 = arg0->unknown_12d_;
-			arg0->unknown_13c_ = var0->QueueLoadFile(data_ov003_02180bd8, NULL);
+			arg0->unknown_13c_ = var0->QueueLoadFile(gEnemyAppearanceScriptPath_ov003_02180bd8, NULL);
 			SetBrightness(var1, -16, 10);
 			arg0->unknown_141_++;
 		}

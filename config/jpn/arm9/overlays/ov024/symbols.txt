@@ -600,7 +600,7 @@ data_ov024_021fe860 kind:data(any) addr:0x021ff02c
 data_ov024_021ff082 kind:data(any) addr:0x021ff082
 data_ov024_021fe8f0 kind:data(any) addr:0x021ff0bc
 data_ov024_021fe930 kind:data(any) addr:0x021ff0fc
-data_ov024_021fe970 kind:data(any) addr:0x021ff13c
+gDamageRatioChanceBonusTable_ov024_021fe970 kind:data(any) addr:0x021ff13c
 data_ov024_021fe974 kind:data(any) addr:0x021ff140
 data_ov024_021fe9b8 kind:data(any) addr:0x021ff184
 data_ov024_021fea1c kind:data(any) addr:0x021ff1e8

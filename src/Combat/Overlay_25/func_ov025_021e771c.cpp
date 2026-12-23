@@ -45,12 +45,12 @@ extern "C" void func_ov000_02166070(Struct_ov025_021e771c_3* arg0, GPCReadPair* 
 extern "C" void func_ov000_0216638c(void* arg0, GPCReadPair* arg1, int arg2);
 
 #if defined(jpn)
-extern char data_ov025_021efb1e[];
-extern char data_ov025_021efb3a[];
+extern char gMonsterBattleDataPath_ov025_jpn_021efb1e[];
+extern char gMonsterDataPath_ov025_jpn_021efb3a[];
 #endif
-extern char data_ov025_021ef83e[];
-extern char data_ov025_021ef857[];
-extern char data_ov025_021ef86d[];
+extern char gMonsterBattleDataPath_ov025_021ef83e[];
+extern char gMonsterDataPath_ov025_021ef857[];
+extern char gMonsterDataFileName_ov025_021ef86d[];
 
 // USA: func_ov025_021e771c
 extern "C" ARM int func_ov025_021e771c(short* arg0, int arg1, int arg2, int arg3) {
@@ -65,18 +65,18 @@ extern "C" ARM int func_ov025_021e771c(short* arg0, int arg1, int arg2, int arg3
     BackgroundLoader::AddLockGlobal();
     unsigned int var6;
 #if defined(jpn)
-    void* var7 = LoadFileIntoMemory(data_ov025_021efb1e, g_fileScratchSpace, &var6);
+    void* var7 = LoadFileIntoMemory(gMonsterBattleDataPath_ov025_jpn_021efb1e, g_fileScratchSpace, &var6);
 #else
-    void* var7 = LoadFileIntoMemory(data_ov025_021ef83e, g_fileScratchSpace, &var6);
+    void* var7 = LoadFileIntoMemory(gMonsterBattleDataPath_ov025_021ef83e, g_fileScratchSpace, &var6);
 #endif
 
     if (var7 != 0) {
         ClearMonsterBattleDataTable_020709d8(var4);
         func_02070b6c(var4, var5, var7, var6, arg2, arg3);
 #if defined(jpn)
-        void* var8 = LoadFileIntoMemory(data_ov025_021efb3a, g_fileScratchSpace, &var6);
+        void* var8 = LoadFileIntoMemory(gMonsterDataPath_ov025_jpn_021efb3a, g_fileScratchSpace, &var6);
 #else
-        void* var8 = ExtractFileFromGP2((const char*)(data_ov025_021ef857), (const char*)(data_ov025_021ef86d), (unsigned int*)(&var6));
+        void* var8 = ExtractFileFromGP2((const char*)(gMonsterDataPath_ov025_021ef857), (const char*)(gMonsterDataFileName_ov025_021ef86d), (unsigned int*)(&var6));
 #endif
 
         if (var8 != 0) {

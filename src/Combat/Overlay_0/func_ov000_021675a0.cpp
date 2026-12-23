@@ -37,7 +37,7 @@ extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int*
 extern "C" void func_ov000_0216f708(void* arg0, int arg1);
 extern "C" void func_ov000_0216f710(void* arg0, int arg1);
 
-extern int data_ov000_02183158[][4];
+extern int gPartyLineupFacingTable_ov000_02183158[][4];
 extern struct Struct_ov000_021830b4 data_ov000_021830e4;
 extern struct Struct_ov000_021830b4 data_ov000_021830b4;
 
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov000_021675a0(struct Struct_ov000_021675a0_2* arg0) {
             struct Struct_ov000_021830b4 var9 = data_ov000_021830e4;
             struct Struct_ov000_021830b4 var10 = data_ov000_021830b4;
             var9.unknown_0_ = var3;
-            var10.unknown_4_ = data_ov000_02183158[var2 - 1][var4];
+            var10.unknown_4_ = gPartyLineupFacingTable_ov000_02183158[var2 - 1][var4];
             SetCombatantLineupPosition_02049b20((unsigned char*)var8, (int*)&var9);
             SetCombatantLineupFacing_02049bac((unsigned char*)var8, (int*)&var10);
         }

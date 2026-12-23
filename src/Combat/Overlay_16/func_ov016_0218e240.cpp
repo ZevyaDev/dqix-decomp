@@ -10,7 +10,7 @@ struct Struct_ov016_0218e240 {
 };
 
 extern "C" char data_ov016_0219d06d[];
-extern "C" char data_ov016_0219d06f[];
+extern "C" char gEscapedLineBreak_ov016_0219d06f[];
 
 extern "C" int GetFontDefaultWidth_02042648(int font);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov016_0218e240(unsigned short* arg0, char* arg1, unsign
         int var9 = 1;
         char* var10 = strstr(arg1, data_ov016_0219d06d);
         if (var10 == 0) {
-            var10 = strstr(arg1, data_ov016_0219d06f);
+            var10 = strstr(arg1, gEscapedLineBreak_ov016_0219d06f);
             var9 = 2;
         }
         if (var10 != 0) {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov016_0218e240(unsigned short* arg0, char* arg1, unsign
         if (arg1[0] == 0) break;
         int var13 = 1;
                 int var14 = (arg1[0] == '\n') ? var13 : 0;
-        if (memcmp((unsigned char*)arg1, (unsigned char*)data_ov016_0219d06f, 2) == 0) {
+        if (memcmp((unsigned char*)arg1, (unsigned char*)gEscapedLineBreak_ov016_0219d06f, 2) == 0) {
                         var14 = 1; 1;
             var13 = 2;
         }

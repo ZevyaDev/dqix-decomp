@@ -50,7 +50,7 @@ struct Struct_020ab7a8 {
     struct Struct_020ab7a8_5* unknown_4_;
 };
 
-extern "C" char data_020f1be8;
+extern "C" char gOldSaveFormatVersion_020f1be8;
 
 // USA: func_020ab7a8
 extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
@@ -84,7 +84,7 @@ extern "C" ARM int func_020ab7a8(void* arg0, int arg1) {
         if (var0->unknown_4_->unknown_0_.unknown_4_[1] == 0) {
             return 3;
         }
-        if (strcmp(var0->unknown_4_->unknown_0_.unknown_8_, &data_020f1be8) == 0) {
+        if (strcmp(var0->unknown_4_->unknown_0_.unknown_8_, &gOldSaveFormatVersion_020f1be8) == 0) {
             return 3;
         }
         struct Struct_020ab7a8_5* var4 = var0->unknown_4_;

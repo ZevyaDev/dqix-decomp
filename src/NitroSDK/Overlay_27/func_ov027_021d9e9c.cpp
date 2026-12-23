@@ -68,7 +68,7 @@ struct Struct_ov027_021d9e9c_2
 #define SECURE_AREA_END 0x8000
 
 extern "C" const unsigned long (*data_ov027_021dd8e4)[2];
-extern "C" char data_ov027_021dd8e8[];
+extern "C" char gROMSignature_ov027_021dd8e8[];
 
 extern "C"
 {
@@ -113,7 +113,7 @@ extern "C" ARM int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned long 
                 var8 = 0x01000000;
             var1 = true;
             NitroVM_Initialize(&var9);
-            NitroVM_PrepareRead(&var9, NitroHandle_FindBySignature(data_ov027_021dd8e8, 3), 0, var8 + 0x88,
+            NitroVM_PrepareRead(&var9, NitroHandle_FindBySignature(gROMSignature_ov027_021dd8e8, 3), 0, var8 + 0x88,
                                 (unsigned int)-1);
             arg0 = &var9;
             var7 = arg0->fileInfo.cursorPos - arg0->fileInfo.startOffset;

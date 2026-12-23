@@ -136,7 +136,7 @@ extern "C" void func_02046608(void* arg0, int arg1, int arg2, void* arg3, int ar
 extern "C" void ExpandInflectionTags_020e4864(void* text, void* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 
 extern signed char data_ov013_02187dc8[];
-extern char data_ov013_02187ec3;
+extern char gDecimalFormat_ov013_02187ec3;
 
 struct Struct_ov013_02187a58_4 {
     int id_0_;
@@ -209,7 +209,7 @@ extern "C" ARM void DrawSkillEntriesPanelText_ov013_02187a58(void* panel, void* 
                 textColor = 0xf;
             }
             __clear(pointsText, 0x20);
-            sprintf(pointsText, &data_ov013_02187ec3, requiredPoints);
+            sprintf(pointsText, &gDecimalFormat_ov013_02187ec3, requiredPoints);
             func_0204f41c(textWindow, (short)(0x22 - func_020420e8(pointsText, 0)), (short)y, pointsText,
                           0xa, (unsigned char)textColor, &textWidth, &textHeight, 0);
 

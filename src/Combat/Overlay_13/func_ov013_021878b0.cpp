@@ -19,7 +19,7 @@ struct Struct_0204ae44;
 struct BGLayer_0204b988;
 struct BGLayer_02020cb8_2;
 
-extern const char data_ov013_02187eaf[];
+extern const char gSkillEntriesPanelBGPath_ov013_02187eaf[];
 
 struct Struct_ov013_021878b0 {
     char unknown_0_[0x28];
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov013_021878b0(Struct_ov013_021878b0* arg0) {
         arg0->unknown_6a_ = -1;
 #endif
         var0->MaybeFreeAllocations();
-        arg0->unknown_5c_ = var0->QueueLoadFile(data_ov013_02187eaf, NULL);
+        arg0->unknown_5c_ = var0->QueueLoadFile(gSkillEntriesPanelBGPath_ov013_02187eaf, NULL);
         arg0->unknown_66_++;
     } else if (var1 == 1) {
         if (var0->GetTaskStatus(arg0->unknown_5c_) != 0) {

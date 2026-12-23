@@ -11,7 +11,7 @@ struct Struct_ov024_021fe974 {
     char unknown_1_[7];
 };
 
-extern Struct_ov024_021fe970 data_ov024_021fe970[9];
+extern Struct_ov024_021fe970 gDamageRatioChanceBonusTable_ov024_021fe970[9];
 extern Struct_ov024_021fe974 data_ov024_021fe974[9];
 
 static inline unsigned short inline_ov024_021dc700(GameObject* arg0) {
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov024_021eb344(void* arg0, int arg1, int arg2) {
     unsigned short var1 = inline_ov024_021dc700(var0);
     float var2 = (float)arg2 / (float)var1;
     for (int var3 = 0; var3 < 9; var3++) {
-        if (var2 >= data_ov024_021fe970[var3].unknown_0_) return data_ov024_021fe974[var3].unknown_0_;
+        if (var2 >= gDamageRatioChanceBonusTable_ov024_021fe970[var3].unknown_0_) return data_ov024_021fe974[var3].unknown_0_;
     }
     return 0;
 }

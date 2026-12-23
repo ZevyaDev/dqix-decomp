@@ -1,6 +1,5 @@
 #include <globaldefs.h>
 #if defined(jpn)
-#define data_020f1744 data_020f18ac
 #define data_020f1718 data_020f1880
 #endif
 #include "Filesystem/BackgroundLoader.h"
@@ -14,7 +13,7 @@ struct Struct_02013fb4;
 
 struct Struct_0201f040_3;
 
-extern char data_020f1744;
+extern char gZoneMusicOverridePath_020f1744;
 extern char data_020f1718;
 
 // USA: LoadZoneMusicOverrides_0209cbcc
@@ -23,7 +22,7 @@ extern "C" ARM void LoadZoneMusicOverrides_0209cbcc(void*) {
     char runner[0x430];
 
     BackgroundLoader::AddLockGlobal();
-    if (LoadFileIntoMemory(&data_020f1744, &g_fileScratchSpace, (unsigned int*)&fileSize) != 0) {
+    if (LoadFileIntoMemory(&gZoneMusicOverridePath_020f1744, &g_fileScratchSpace, (unsigned int*)&fileSize) != 0) {
         ((Script*)((struct Struct_0201f040*)runner))->Initialize();
         ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1718);
         ((Script*)((struct Struct_0201f040_2*)runner))->Load((struct Struct_02013fb4*)&g_fileScratchSpace, fileSize);

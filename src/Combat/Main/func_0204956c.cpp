@@ -31,7 +31,7 @@ extern const Vector3i data_020e7b3c;
 extern const Vector3i data_020e7b30;
 struct Struct_020e7b54 { int unknown_0_[3]; };
 extern const Struct_020e7b54 data_020e7b54;
-extern const char data_020f01a4[];
+extern const char gSidestepAnimationName_020f01a4[];
 void Vector3fixMultiplyScalar(const Vector3i*, int, Vector3i*);
 
 static inline CellPosition_02048cf0 inline_0204956c(const int& arg0) {
@@ -99,12 +99,12 @@ extern "C" ARM void func_0204956c(Struct_0204956c_2* arg0) {
             else var2->unknown_4e_ = 3;
         }
         var2->unknown_4f_ = var21 + 1;
-        BCFG::AnimationRecord* var23 = var3->GetLoadedAnimationRecord(data_020f01a4);
+        BCFG::AnimationRecord* var23 = var3->GetLoadedAnimationRecord(gSidestepAnimationName_020f01a4);
         if (var23) {
             unsigned int var24 = (unsigned int)((float)fix32_Divide(var23->endTime - var23->startTime, var23->frameRate) / 4096.0f);
             var2->unknown_50_ = 0xc00 / (var24 * 17);
         }
-        var3->MaybeSetRegularAnimation(data_020f01a4, 1);
+        var3->MaybeSetRegularAnimation(gSidestepAnimationName_020f01a4, 1);
         func_020494c0(reinterpret_cast<Struct_02048f64_2*>(arg0));
         return;
     }
@@ -149,10 +149,10 @@ extern "C" ARM void func_0204956c(Struct_0204956c_2* arg0) {
             ++var2->unknown_54_;
         } else {
             var3->StopCurrentAnimation();
-            var3->MaybeSetRegularAnimation(data_020f01a4, 1);
+            var3->MaybeSetRegularAnimation(gSidestepAnimationName_020f01a4, 1);
             func_020494c0(reinterpret_cast<Struct_02048f64_2*>(arg0));
         }
-    } else if (var3->activeAnimationRecord_ && strcmp(var3->activeAnimationRecord_->name, data_020f01a4)) {
+    } else if (var3->activeAnimationRecord_ && strcmp(var3->activeAnimationRecord_->name, gSidestepAnimationName_020f01a4)) {
         StopCombatantSidestep_02049ae4(var0);
     }
 }

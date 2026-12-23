@@ -14,7 +14,7 @@ struct Struct_ov031_0221fd18 {
     Struct_ov031_0221fd18_2 unknown_4_[1];
 };
 
-extern char data_ov031_0224b180[];
+extern char gMaskedAccessPointSSID_ov031_0224b180[];
 
 // USA: func_ov031_0221fd18
 extern "C" THUMB int func_ov031_0221fd18(Struct_ov031_0221fd18* arg0, Struct_ov031_0221fd18* arg1, unsigned int* arg2) {
@@ -67,7 +67,7 @@ extern "C" THUMB int func_ov031_0221fd18(Struct_ov031_0221fd18* arg0, Struct_ov0
         for (var6 = 0; var6 < arg1->unknown_0_; var6++) {
             memcpy(var11, var8->unknown_4_, 0x20);
             var11[var8->unknown_0_] = 0;
-            if (memcmp(var11, data_ov031_0224b180, strlen(data_ov031_0224b180)) == 0 &&
+            if (memcmp(var11, gMaskedAccessPointSSID_ov031_0224b180, strlen(gMaskedAccessPointSSID_ov031_0224b180)) == 0 &&
                 var8->unknown_2e_ == 0) {
                 var3 = 1;
                 break;
@@ -77,8 +77,8 @@ extern "C" THUMB int func_ov031_0221fd18(Struct_ov031_0221fd18* arg0, Struct_ov0
         for (var5 = 0; var5 < arg0->unknown_0_; var5++) {
             memcpy(var11, var7->unknown_4_, 0x20);
             var11[var7->unknown_0_] = 0;
-            if (strlen(var11) == strlen(data_ov031_0224b180) &&
-                memcmp(var11, data_ov031_0224b180, strlen(data_ov031_0224b180)) == 0 &&
+            if (strlen(var11) == strlen(gMaskedAccessPointSSID_ov031_0224b180) &&
+                memcmp(var11, gMaskedAccessPointSSID_ov031_0224b180, strlen(gMaskedAccessPointSSID_ov031_0224b180)) == 0 &&
                 var7->unknown_2e_ == 0) {
                 var2 = 1;
                 break;

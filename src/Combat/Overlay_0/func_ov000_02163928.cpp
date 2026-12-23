@@ -6,7 +6,7 @@ enum { Enum_ov000_02163928_30524 = 0x773c, Enum_ov000_02163928_30528 = 0x7740 };
 #endif
 #include "GameState/GameState.h"
 
-extern char data_ov000_021838df[];
+extern char gStartAnimationName_ov000_021838df[];
 
 // USA: func_ov000_02163928
 extern "C" ARM void func_ov000_02163928(char* arg0) {
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov000_02163928(char* arg0) {
             *(signed char*)(arg0 + Enum_ov000_02163928_30524 + var1) = -1;
             GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
             if (var4 != 0) {
-                var4->obj3D_.MaybeSetRegularAnimation((char const*)data_ov000_021838df, 1);
+                var4->obj3D_.MaybeSetRegularAnimation((char const*)gStartAnimationName_ov000_021838df, 1);
             }
         } else {
             *(unsigned char*)(arg0 + Enum_ov000_02163928_30528 + var1) = var3;

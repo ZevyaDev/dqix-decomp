@@ -16,7 +16,7 @@ struct CanvasRectDefinition_020e1438 {
     unsigned char height_b_;
 };
 
-extern CanvasRectSize_020ee958 data_020ee958[];
+extern CanvasRectSize_020ee958 gCanvasRectSizeTable_020ee958[];
 
 #pragma opt_common_subs off
 
@@ -37,7 +37,7 @@ extern "C" ARM unsigned int FillCanvasRectDefinitions_020e1438(CanvasRectDefinit
 
     while (offsetY < height) {
         CanvasRectSize_020ee958* rectSize = 0;
-        CanvasRectSize_020ee958* sizeEntry = data_020ee958;
+        CanvasRectSize_020ee958* sizeEntry = gCanvasRectSizeTable_020ee958;
         unsigned int i = 0;
         unsigned int remainingHeight = height - offsetY;
 

@@ -17,7 +17,7 @@ struct Struct_ov016_0218b5c4_4 {
     int pAllocator_8_;
 };
 extern struct Struct_ov016_0218b5c4_4* data_ov016_0219d1bc;
-extern char data_ov016_0219d054[];
+extern char gMovieListPath_ov016_0219d054[];
 extern char data_ov016_0219d044[];
 
 // USA: LoadMovieList_ov016_0218e098
@@ -29,7 +29,7 @@ extern "C" ARM void LoadMovieList_ov016_0218e098(struct Struct_ov016_0218b5c4_4*
     data_ov016_0219d1bc = list;
     BackgroundLoader::AddLockGlobal();
 
-    struct Struct_02013fb4* scriptFile = (struct Struct_02013fb4*)LoadFileIntoMemory(data_ov016_0219d054, g_fileScratchSpace, &fileSize);
+    struct Struct_02013fb4* scriptFile = (struct Struct_02013fb4*)LoadFileIntoMemory(gMovieListPath_ov016_0219d054, g_fileScratchSpace, &fileSize);
     if (scriptFile != 0) {
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
         ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_ov016_0219d044);

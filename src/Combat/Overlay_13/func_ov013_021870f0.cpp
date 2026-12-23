@@ -39,12 +39,12 @@ struct BGLayer_0204b988;
 struct BGLayer_02020cb8_2;
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 
-extern char data_ov013_02187e48[];
-extern char data_ov013_02187e61[];
-extern char data_ov013_02187e77[];
-extern char data_ov013_02187e89[];
-extern char data_ov013_02187e9e[];
-extern char data_ov013_02187eaf[];
+extern char gSkillUpIconSpritePath_ov013_02187e48[];
+extern char gSkillCaptionPath_ov013_02187e61[];
+extern char gSkillCaptionFileName_ov013_02187e77[];
+extern char gSkillNamePath_ov013_02187e89[];
+extern char gSkillNameFileName_ov013_02187e9e[];
+extern char gSkillEntriesPanelBGPath_ov013_02187eaf[];
 extern const unsigned char data_ov013_02187db8[2];
 
 #define BLDCNT (*(volatile unsigned short*)0x04000050)
@@ -155,7 +155,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
             panel->pIconYPositions_54_[i] = -1;
             panel->pIconPalettes_58_[i] = 2;
         }
-        panel->loadTaskId_5c_ = loader->QueueLoadFile(data_ov013_02187e48, NULL);
+        panel->loadTaskId_5c_ = loader->QueueLoadFile(gSkillUpIconSpritePath_ov013_02187e48, NULL);
 #endif
         isLoaded = false;
         panel->loadStep_66_++;
@@ -194,7 +194,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
 #if defined(jpn)
         panel->loadTaskId_5c_ = loader->QueueLoadFile(data_ov013_02188de0, NULL);
 #else
-        panel->loadTaskId_5c_ = loader->QueueLoadFileInGP2(data_ov013_02187e61, data_ov013_02187e77, NULL);
+        panel->loadTaskId_5c_ = loader->QueueLoadFileInGP2(gSkillCaptionPath_ov013_02187e61, gSkillCaptionFileName_ov013_02187e77, NULL);
 #endif
         isLoaded = false;
         panel->loadStep_66_++;
@@ -222,7 +222,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
 #if defined(jpn)
         panel->loadTaskId_5c_ = loader->QueueLoadFile(data_ov013_02188dfa, NULL);
 #else
-        panel->loadTaskId_5c_ = loader->QueueLoadFileInGP2(data_ov013_02187e89, data_ov013_02187e9e, NULL);
+        panel->loadTaskId_5c_ = loader->QueueLoadFileInGP2(gSkillNamePath_ov013_02187e89, gSkillNameFileName_ov013_02187e9e, NULL);
 #endif
         isLoaded = false;
         panel->loadStep_66_++;
@@ -289,7 +289,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
     else if (panel->loadStep_66_ == 7)
     {
         loader->MaybeFreeAllocations();
-        panel->loadTaskId_5c_ = loader->QueueLoadFile(data_ov013_02187eaf, NULL);
+        panel->loadTaskId_5c_ = loader->QueueLoadFile(gSkillEntriesPanelBGPath_ov013_02187eaf, NULL);
         isLoaded = false;
         panel->loadStep_66_++;
     }

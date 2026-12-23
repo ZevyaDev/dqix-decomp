@@ -48,9 +48,9 @@ struct Combatant_02048c90;
 struct Struct_02010604;
 struct SoundEffectManager_02108760;
 extern Struct_ov025_021ef988_4 data_ov025_021ef988;
-extern char data_ov025_021ef7d9[];
-extern char data_ov025_021ef7df[];
-extern char data_ov025_021ef7e6[];
+extern char gMagicAnimationName_ov025_021ef7d9[];
+extern char gMagicVariantAnimationName_ov025_021ef7df[];
+extern char gMagicInAnimationName_ov025_021ef7e6[];
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" int GetCameraClassFlags_0202e09c(int);
 extern "C" Object3D* GetBoneCameraObject_0204a438(Struct_0204a438*);
@@ -94,9 +94,9 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
             var6->unknown_0_.SetAnimationPlaybackSpeed(0x1000, 0);
             var6->unknown_0_.SkipAnimationTransition();
             if (!var6->unknown_0_.MaybeSetRegularAnimation(command->unknown_8_, command->unknown_c_) &&
-                strcmp(command->unknown_8_, data_ov025_021ef7d9) == 0) {
-                if (!var6->unknown_0_.MaybeSetRegularAnimation(data_ov025_021ef7df, command->unknown_c_))
-                    var6->unknown_0_.MaybeSetRegularAnimation(data_ov025_021ef7e6, command->unknown_c_);
+                strcmp(command->unknown_8_, gMagicAnimationName_ov025_021ef7d9) == 0) {
+                if (!var6->unknown_0_.MaybeSetRegularAnimation(gMagicVariantAnimationName_ov025_021ef7df, command->unknown_c_))
+                    var6->unknown_0_.MaybeSetRegularAnimation(gMagicInAnimationName_ov025_021ef7e6, command->unknown_c_);
             }
         }
         LightingManager* var8 = LightingManager::GetInstance();
@@ -108,9 +108,9 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
             }
         }
         const char* var10 = command->unknown_8_;
-        if (strcmp(var10, data_ov025_021ef7e6) == 0 ||
-            strcmp(var10, data_ov025_021ef7d9) == 0 ||
-            strcmp(var10, data_ov025_021ef7df) == 0) {
+        if (strcmp(var10, gMagicInAnimationName_ov025_021ef7e6) == 0 ||
+            strcmp(var10, gMagicAnimationName_ov025_021ef7d9) == 0 ||
+            strcmp(var10, gMagicVariantAnimationName_ov025_021ef7df) == 0) {
             if (!(command->unknown_f_ & 1)) {
                 if (action->unknown_a_ & 1) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x66, 0);
                 else PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x64, 0);

@@ -28,7 +28,7 @@ extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" char data_ov002_0216d288[];
-extern "C" char data_ov002_0216d270[];
+extern "C" char gRightAlignedItemCountFormat_ov002_0216d270[];
 
 struct Struct_ov002_0215de9c {
     char unknown_0_[0x58];
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov002_0215de9c(char *arg0, char *arg1, int arg2) {
             CopyCapitalizedText_0206819c(*(const char **) (var21 + 4), var1, 0);
             AppendMenuEntry_02041b70(arg1, var19, var1);
             __clear(var2, 0x40);
-            sprintf(var2, data_ov002_0216d270,
+            sprintf(var2, gRightAlignedItemCountFormat_ov002_0216d270,
                     GetBagItemCount_020a0b3c((ItemBag_0207cf30_3 *) var6, *(short *) (var21 + 0x18)));
             AppendText_02042058(arg1, var2);
             if (var19 != var18 - 1) {

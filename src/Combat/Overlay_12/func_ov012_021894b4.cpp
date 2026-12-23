@@ -95,7 +95,7 @@ extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 
 extern "C" const short data_ov012_0218af92[];
-extern "C" const char data_ov012_0218b305[];
+extern "C" const char gProfileBirthdayFormat_ov012_0218b305[];
 #endif
 
 static inline Struct_ov012_021894b4* inline_ov012_021894b4(GameState* arg0)
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov012_021894b4(Struct_ov012_021894b4_2* arg0, char* arg
     int var10;
     if (inline_ov012_021894b4(var5)->unknown_3_7_)
     {
-        sprintf(var8, data_ov012_0218b305, var6->unknown_2_0_, var9, inline_ov012_021894b4(var5)->unknown_0_0_);
+        sprintf(var8, gProfileBirthdayFormat_ov012_0218b305, var6->unknown_2_0_, var9, inline_ov012_021894b4(var5)->unknown_0_0_);
         var10 = func_020420e8(var8, 0);
     }
     else

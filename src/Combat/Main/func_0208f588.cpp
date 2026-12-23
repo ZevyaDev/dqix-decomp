@@ -2,9 +2,6 @@
 #include "World/Object3D.h"
 #include "Filesystem/FileIO.h"
 #include "Graphics/TextureArena.h"
-#if defined(jpn)
-#define data_020e8d54 data_020e8e70
-#endif
 
 struct Struct_02000c9c_26 {
     unsigned char unknown_0_[0xac];
@@ -44,7 +41,7 @@ struct Struct_020e8d54 {
     char unknown_0_[0x28];
 };
 
-extern const struct Struct_020e8d54 data_020e8d54;
+extern const struct Struct_020e8d54 gGrottoEntranceModelPath_020e8d54;
 
 extern "C" struct Struct_0208f588_3* GetZone3D_02012fe4(void);
 struct ObjectArchiveLoadInfo;
@@ -64,7 +61,7 @@ extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* 
         return 0;
     }
 
-    var1 = data_020e8d54;
+    var1 = gGrottoEntranceModelPath_020e8d54;
     var3 = LoadFileIntoNewAllocation(var1.unknown_0_, &(*arg1), &var0);
     if (var3 == 0) {
         return 0;
