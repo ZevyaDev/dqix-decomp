@@ -13,7 +13,7 @@ struct Struct_020c189c_2 {
     struct Struct_020c189c translation_24_;
 };
 
-extern "C" void func_020ca528(struct Struct_020c189c_2* src, struct Struct_020c189c_2* dst);
+extern "C" void func_020ca528(struct Struct_020c189c_2* arg0, struct Struct_020c189c_2* arg1);
 
 // USA: func_020c189c
 extern "C" ARM void Mat4x3_ApplyTranslation(struct Struct_020c189c_2* arg0, struct Struct_020c189c_2* arg1, int arg2, int arg3, int arg4) {
