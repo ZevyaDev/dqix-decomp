@@ -2504,8 +2504,8 @@ data_ov031_0224b9cc kind:data(any) addr:0x0224c5cc
 data_ov031_0224b9e0 kind:data(any) addr:0x0224c5e0
 data_ov031_0224b9f4 kind:data(any) addr:0x0224c5f4
 gSettingsEntryMainObjPaletteFileName_ov031_0224ba0c kind:data(any) addr:0x0224c60c
-gTextEntryMainBGCharacterDataFileName_ov031_0224ba20 kind:data(any) addr:0x0224c620
-gTextEntryMainBGPaletteFileName_ov031_0224ba38 kind:data(any) addr:0x0224c638
+gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba20 kind:data(any) addr:0x0224c620
+gConnectionSetupMainBGPaletteFileName_ov031_0224ba38 kind:data(any) addr:0x0224c638
 gTextEntryMainBGScreenDataFileName_ov031_0224ba50 kind:data(any) addr:0x0224c650
 data_ov031_0224ba64 kind:data(any) addr:0x0224c664
 data_ov031_0224ba7c kind:data(any) addr:0x0224c67c
