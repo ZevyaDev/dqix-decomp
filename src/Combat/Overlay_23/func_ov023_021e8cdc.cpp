@@ -8,8 +8,8 @@
 
 extern int gEmptyCharacterText_ov023_021fdd6c;
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 
