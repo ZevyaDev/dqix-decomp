@@ -22,7 +22,7 @@ struct Struct_0205308c {
 
 extern "C" short* GetAppearance_02052e2c(struct Struct_02052e2c*);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 
 extern signed char gGenderFileNameLetters_020e7bf8[];
 extern char gGestureAnimationPathFormat_020f0434;
