@@ -7,7 +7,7 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 
 struct Struct_ov002_02160004 {
     char unknown_0_[0x6c];
-    int unknown_6c_;
+    int cursorColumn_6c_;
     int unknown_70_;
 };
 
@@ -24,7 +24,7 @@ extern "C" ARM void BuildTacticsDescriptionWindowText_ov002_02160004(char *menu,
     }
 
     struct Struct_ov002_02160004 *windowManager = (struct Struct_ov002_02160004 *) (menu + RG(0x2c8 + 0xc00, 0xe20));
-    int *cursorCell      = &windowManager->unknown_6c_;
+    int *cursorCell      = &windowManager->cursorColumn_6c_;
     short row   = cursorCell[1];
     short column    = cursorCell[0];
     if (row == *(signed char *) (menu + RG(0x1c00 + 0x73, 0x1b00 + 0x37))) {

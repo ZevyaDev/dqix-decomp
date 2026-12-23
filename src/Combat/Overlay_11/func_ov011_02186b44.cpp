@@ -32,8 +32,8 @@ struct Struct_ov011_02186b44 {
 };
 
 struct Struct_ov011_02186b44_2 {
-    Struct_ov011_02186b44_2() : unknown_0_(&data_ov024_021ff280) {}
-    void* unknown_0_;
+    Struct_ov011_02186b44_2() : pVtable_0_(&data_ov024_021ff280) {}
+    void* pVtable_0_;
     char unknown_4_[0x20 - 4];
     SafeAllocator unknown_20_;
     char unknown_34_[0x50 - 0x34];

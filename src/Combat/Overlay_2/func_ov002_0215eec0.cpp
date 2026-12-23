@@ -6,7 +6,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, int arg3, int arg4, int arg5, unsigned char arg6);
 
 struct Struct_ov002_0215eec0 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int actionId_0_0_ : 12;
     unsigned int unknown_1_4_ : 20;
 };
 
@@ -20,7 +20,7 @@ extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned cha
         if (cursorIndex >= 0 && cursorIndex < 0x20) {
             void* actionData = *(void**)(menu + cursorIndex * 4 + 0x22d0);
             struct Struct_ov002_0215eec0* actionIdField = (struct Struct_ov002_0215eec0*)((char*)actionData + 4);
-            *(short*)(menu + 0x1a00 + 0xee) = actionIdField->unknown_0_0_;
+            *(short*)(menu + 0x1a00 + 0xee) = actionIdField->actionId_0_0_;
         }
 
         GetActionDescription_020dd040(*(short*)(menu + 0x1a00 + 0xee), buffer);
@@ -37,7 +37,7 @@ extern "C" ARM void BuildActionDescriptionWindowText_ov002_0215eec0(unsigned cha
         if (cursorIndex >= 0 && cursorIndex < 0x20) {
             void* actionData = *(void**)(menu + cursorIndex * 4 + 0x24a0);
             struct Struct_ov002_0215eec0* actionIdField = (struct Struct_ov002_0215eec0*)((char*)actionData + 4);
-            *(short*)(menu + 0x1c00 + 0x26) = actionIdField->unknown_0_0_;
+            *(short*)(menu + 0x1c00 + 0x26) = actionIdField->actionId_0_0_;
         }
 
         __clear(description, 0x100);

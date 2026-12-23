@@ -31,11 +31,11 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_1
 
 struct Struct_ov002_0215f6a4 {
     char unknown_0_[RG(0xbd0, 0xa98)];
-    char *unknown_bd0_;
+    char *pTextBuffer_bd0_;
 };
 struct Struct_ov002_0215f6a4_2 {
     char unknown_0_[RG(0xbb8, 0xa80)];
-    int unknown_bb8_;
+    int activeWindowId_bb8_;
 };
 
 static inline void inline_ov002_0215f6a4(struct Struct_ov002_02155960_4 *arg0, short arg1, short arg2) {
@@ -48,24 +48,24 @@ static inline void inline_ov002_0215f6a4(struct Struct_ov002_02155960_4 *arg0, s
 extern "C" ARM void OpenTacticsWindows_ov002_0215f6a4(char *menu) {
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + RG(0xec8, 0xe20)), 0, 3);
     SetNextTextWindow_ov002_0215be00(menu, RG(0x1b, 0x1c), RG(0x11, 0x13), 1);
-    memset(((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0, RG(0x960, 0x800));
-    BuildTacticsDescriptionWindowText_ov002_02160004(menu, ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0);
-    D304(menu + RG(0xec8, 0xe20), ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 0, 0, 0);
+    memset(((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, RG(0x960, 0x800));
+    BuildTacticsDescriptionWindowText_ov002_02160004(menu, ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
+    D304(menu + RG(0xec8, 0xe20), ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 0, 0, 0);
 
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + RG(0xec8, 0xe20)), 0, 3);
     SetNextTextWindow_ov002_0215be00(menu, RG(0x1a, 0x1b), 1, 1);
-    memset(((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0, RG(0x960, 0x800));
-    BuildTacticsMemberStatsWindowText_ov002_0215fcc0(menu, ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0);
-    D304(menu + RG(0xec8, 0xe20), ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0, 0);
+    memset(((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, RG(0x960, 0x800));
+    BuildTacticsMemberStatsWindowText_ov002_0215fcc0(menu, ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
+    D304(menu + RG(0xec8, 0xe20), ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0, 0);
 
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + RG(0xec8, 0xe20)), 0, 2);
-    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_0215f6a4_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff, 1, 1);
-    memset(((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0, RG(0x960, 0x800));
-    BuildTacticsWindowText_ov002_0215f8b8(menu, ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0);
-    D304(menu + RG(0xec8, 0xe20), ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0, 0);
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_0215f6a4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 1);
+    memset(((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, RG(0x960, 0x800));
+    BuildTacticsWindowText_ov002_0215f8b8(menu, ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
+    D304(menu + RG(0xec8, 0xe20), ((struct Struct_ov002_0215f6a4 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0, 0);
 
     struct Struct_ov002_02155960_4 *window = FindTextWindow_0205d81c(
-        (struct Struct_ov002_02155960_2 *) (menu + RG(0xec8, 0xe20)), ((struct Struct_ov002_0215f6a4_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff);
+        (struct Struct_ov002_02155960_2 *) (menu + RG(0xec8, 0xe20)), ((struct Struct_ov002_0215f6a4_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff);
     if (window == NULL) return;
     short listX = window->unknown_ac_;
     short listY = window->unknown_ae_;

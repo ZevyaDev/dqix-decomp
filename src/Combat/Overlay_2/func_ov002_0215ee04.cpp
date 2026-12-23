@@ -16,7 +16,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-struct Struct_ov002_0215ee04 { char unknown_0_[0xbd0]; void* unknown_bd0_; };
+struct Struct_ov002_0215ee04 { char unknown_0_[0xbd0]; void* pTextBuffer_bd0_; };
 
 // USA: OpenActionDescriptionWindow_ov002_0215ee04
 extern "C" ARM void OpenActionDescriptionWindow_ov002_0215ee04(char* menu) {
@@ -37,9 +37,9 @@ extern "C" ARM void OpenActionDescriptionWindow_ov002_0215ee04(char* menu) {
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11*)(menu + 0xec8), 0, 2);
     SetNextTextWindow_ov002_0215be00(menu, 0x12, var0, 0x11);
 
-    memset(((struct Struct_ov002_0215ee04*)(menu + 0x1000))->unknown_bd0_, 0, 0x960);
-    BuildActionDescriptionWindowText_ov002_0215eec0(menu, ((struct Struct_ov002_0215ee04*)(menu + 0x1000))->unknown_bd0_, 0);
+    memset(((struct Struct_ov002_0215ee04*)(menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
+    BuildActionDescriptionWindowText_ov002_0215eec0(menu, ((struct Struct_ov002_0215ee04*)(menu + 0x1000))->pTextBuffer_bd0_, 0);
 
-    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215ee04*)(menu + 0x1000))->unknown_bd0_, 0, 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215ee04*)(menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 0, 0, 0);
 #endif
 }

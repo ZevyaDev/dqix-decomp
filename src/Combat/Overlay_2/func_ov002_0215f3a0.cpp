@@ -25,11 +25,11 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_1
 
 struct Struct_ov002_0215f3a0 {
     char unknown_0_[0xbd0];
-    char *unknown_bd0_;
+    char *pTextBuffer_bd0_;
 };
 struct Struct_ov002_0215f3a0_2 {
     char unknown_0_[0xbb8];
-    int unknown_bb8_;
+    int activeWindowId_bb8_;
 };
 
 static inline void inline_ov002_0215f3a0(struct Struct_ov002_02155960_4 *arg0, short arg1, short arg2) {
@@ -52,18 +52,18 @@ extern "C" ARM void OpenMiscMenuWindows_ov002_0215f3a0(char *menu) {
     OpenTextWindow_0205d304(menu + 0xe20, *(char **) (menu + 0x1000 + 0xa98), 0, 0, 0, 1, 0);
 #else
     SetNextTextWindow_ov002_0215be00(menu, 0x16, 0x10, 0x14);
-    memset(((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->unknown_bd0_, 0, 0x960);
-    BuildMiscDescriptionWindowText_ov002_0215f644(menu, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->unknown_bd0_, 0);
-    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 0, 0, 0);
+    memset(((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
+    BuildMiscDescriptionWindowText_ov002_0215f644(menu, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 0, 0, 0);
 
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + 0xec8), 0, 2);
-    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_0215f3a0_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff, 1, 1);
-    memset(((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->unknown_bd0_, 0, 0x960);
-    BuildMiscMenuWindowText_ov002_0215f4e8(menu, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->unknown_bd0_, 0);
-    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0, 0);
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_0215f3a0_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 1);
+    memset(((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
+    BuildMiscMenuWindowText_ov002_0215f4e8(menu, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215f3a0 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 1, 0, 0);
 
     struct Struct_ov002_02155960_4 *window = FindTextWindow_0205d81c(
-        (struct Struct_ov002_02155960_2 *) (menu + 0xec8), ((struct Struct_ov002_0215f3a0_2 *) (menu + 0x1000))->unknown_bb8_ & 0xff);
+        (struct Struct_ov002_02155960_2 *) (menu + 0xec8), ((struct Struct_ov002_0215f3a0_2 *) (menu + 0x1000))->activeWindowId_bb8_ & 0xff);
     if (window == NULL) return;
     short listX = window->unknown_ac_;
     short listY = window->unknown_ae_;

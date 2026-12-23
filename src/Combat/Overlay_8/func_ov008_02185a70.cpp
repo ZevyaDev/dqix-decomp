@@ -43,7 +43,7 @@ struct Struct_ov009_02186e00_2 {
 
 struct Struct_ov008_02185a70 {
     char unknown_0_[0x438];
-    unsigned short unknown_438_;
+    unsigned short flags_438_;
     char unknown_43a_[0x44c - 0x43a];
 };
 
@@ -156,21 +156,21 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
             int var4 = arg0->inline_ov008_02185a70(0x8000);
             Struct_ov008_02185a70* var5 = arg0->pAccoladeDisplay_b08_;
             if (var4)
-                var5->unknown_438_ |= 0x400;
+                var5->flags_438_ |= 0x400;
             else
-                var5->unknown_438_ &= ~0x400;
+                var5->flags_438_ &= ~0x400;
         }
         {
             int var6 = arg0->inline_ov008_02185a70(2);
             Struct_ov008_02185a70* var7 = arg0->pAccoladeDisplay_b08_;
             if (var6)
-                var7->unknown_438_ |= 0x800;
+                var7->flags_438_ |= 0x800;
             else
-                var7->unknown_438_ &= ~0x800;
+                var7->flags_438_ &= ~0x800;
         }
         arg0->unknown_b11_++;
     }
-    if (var3 == 3 && (arg0->pAccoladeDisplay_b08_->unknown_438_ & 4))
+    if (var3 == 3 && (arg0->pAccoladeDisplay_b08_->flags_438_ & 4))
         arg0->unknown_b11_++;
     if (var3 == 4)
     {
