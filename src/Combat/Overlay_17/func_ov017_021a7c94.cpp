@@ -9,7 +9,7 @@ enum { Enum_ov017_021a7c94_2456 = 0x998, Enum_ov017_021a7c94_1788 = 0x6fc, Enum_
 
 struct QueueNode_0201bdac { char unknown_0_[2]; unsigned char isQueued_2_; char unknown_3_; QueueNode_0201bdac* pNext_4_; };
 struct Queue_0201bdac_2 { QueueNode_0201bdac* pHead_0_; QueueNode_0201bdac* pTail_4_; };
-struct Struct_ov017_021a7c94 { char unknown_0_[0x30]; short unknown_30_; short unknown_32_; int unknown_34_; };
+struct Struct_ov017_021a7c94 { char unknown_0_[0x30]; short itemId_30_; short unknown_32_; int partyMemberIndex_34_; };
 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
@@ -33,8 +33,8 @@ extern "C" ARM void func_ov017_021a7c94(unsigned char* arg0, int arg1, int arg2)
     int var4 = GetProtagonistObjectIndex_020100a8(var0);
     if (var3) {
         func_ov017_021a7d78(*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972));
-        (*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972))->unknown_34_ = arg1;
-        (*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972))->unknown_30_ = (short)arg2;
+        (*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972))->partyMemberIndex_34_ = arg1;
+        (*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972))->itemId_30_ = (short)arg2;
         AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(arg0 + 0x3000 + Enum_ov017_021a7c94_1788), (struct QueueNode_0201bdac*)*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972));
         func_ov017_021d0198(4, arg1, var4, arg2);
     } else {

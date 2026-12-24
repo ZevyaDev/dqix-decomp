@@ -23,10 +23,10 @@ extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int)
 
 struct Struct_ov008_0218b240 {
     char unknown_0_[R(0xe95,0xe99)];
-    unsigned char unknown_e99_;
-    unsigned char unknown_e9a_;
-    unsigned char unknown_e9b_;
-    unsigned char unknown_e9c_;
+    unsigned char state_e99_;
+    unsigned char step_e9a_;
+    unsigned char viewState_e9b_;
+    unsigned char viewStep_e9c_;
     char unknown_e9d_[0xea0 - 0xe9d];
     int unknown_ea0_;
     int unknown_ea4_;
@@ -51,10 +51,10 @@ extern "C" ARM void func_ov008_0218b240(Struct_ov008_0218b240* arg0) {
     arg0->unknown_ec0_0_ = 0;
     CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)((char*)arg0 + 0x18), 1);
 
-    arg0->unknown_e99_ = 2;
-    arg0->unknown_e9a_ = 0;
-    arg0->unknown_e9b_ = 2;
-    arg0->unknown_e9c_ = 0;
+    arg0->state_e99_ = 2;
+    arg0->step_e9a_ = 0;
+    arg0->viewState_e9b_ = 2;
+    arg0->viewStep_e9c_ = 0;
 
     void* var1 = func_020d6c00();
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var1, 0x2f);

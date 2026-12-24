@@ -26,8 +26,8 @@ struct Struct_ov025_021ead5c {
     unsigned char unknown_5ca_;
     unsigned char unknown_5cb_;
     char unknown_5cc_[0x5d2 - 0x5cc];
-    short unknown_5d2_[9];
-    int unknown_5e4_;
+    short combatantIndices_5d2_[9];
+    int combatantCount_5e4_;
     char unknown_5e8_[1];
 };
 
@@ -93,10 +93,10 @@ extern "C" ARM void func_ov025_021ead5c(Struct_ov025_021ead5c* arg0, int arg1) {
         }
     }
     if (arg1 != 0) {
-        for (int var8 = 0; var8 < arg0->unknown_5e4_; var8++) {
-            func_ov025_021ed380(arg0->unknown_5e8_, 8, arg0->unknown_5d2_[var8], 0, 0, -1, 0);
+        for (int var8 = 0; var8 < arg0->combatantCount_5e4_; var8++) {
+            func_ov025_021ed380(arg0->unknown_5e8_, 8, arg0->combatantIndices_5d2_[var8], 0, 0, -1, 0);
         }
-        arg0->unknown_5e4_ = 0;
+        arg0->combatantCount_5e4_ = 0;
     } else if (var3 != 0) {
         func_ov025_021ed380(arg0->unknown_5e8_, var0->unknown_20_, (short)var3, 0, 0, -1, 0);
     }

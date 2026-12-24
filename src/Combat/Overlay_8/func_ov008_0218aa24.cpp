@@ -97,10 +97,10 @@ struct Struct_ov008_0218aa24_3 {
     char unknown_eb2_[0xeb4 - 0xeb2];
 #else
     char unknown_e20_[0xeb9 - 0xe20];
-    signed char unknown_eb9_;
+    signed char protagonistObjectIndex_eb9_;
     char unknown_eba_[0xebc - 0xeba];
 #endif
-    Struct_ov008_0218aa24_6* unknown_ebc_;
+    Struct_ov008_0218aa24_6* pGuest_ebc_;
 };
 
 struct StringList_02072a68_2;
@@ -162,7 +162,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     unsigned char var5;
     unsigned char var6;
     const char* var7;
-    if (arg0->unknown_ebc_ == 0) {
+    if (arg0->pGuest_ebc_ == 0) {
         int var8 = 0;
         Struct_ov008_0218aa24_7* var9 = (Struct_ov008_0218aa24_7*)var2->GetPartyMemberByIndex(arg0->unknown_eb1_);
         Struct_ov008_0218aa24* var10 = 0;
@@ -183,7 +183,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var7 = arg0->unknown_df2_;
         var6 = var10->unknown_56a_;
     } else {
-        Struct_ov008_0218aa24_6* var12 = arg0->unknown_ebc_;
+        Struct_ov008_0218aa24_6* var12 = arg0->pGuest_ebc_;
         var3 = var12->unknown_c_0_;
         var4 = var12->unknown_d_0_;
         var5 = var12->unknown_4e_1_;
@@ -274,9 +274,9 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     unsigned char var25;
     int var26;
     const void* var27;
-    if (arg0->unknown_ebc_ == 0) {
+    if (arg0->pGuest_ebc_ == 0) {
         int var28 = 0;
-        Struct_ov008_0218aa24_7* var29 = (Struct_ov008_0218aa24_7*)var20->GetPartyMemberByIndex(arg0->unknown_eb9_);
+        Struct_ov008_0218aa24_7* var29 = (Struct_ov008_0218aa24_7*)var20->GetPartyMemberByIndex(arg0->protagonistObjectIndex_eb9_);
         Struct_ov008_0218aa24* var30 = 0;
         if (var29 == 0) {
             var28 = 1;
@@ -296,7 +296,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var24 = var31->unknown_49c_0_;
         var23 = var30->unknown_56a_;
     } else {
-        Struct_ov008_0218aa24_6* var32 = arg0->unknown_ebc_;
+        Struct_ov008_0218aa24_6* var32 = arg0->pGuest_ebc_;
         var22 = var32->unknown_c_0_;
         var26 = var32->unknown_d_0_;
         var24 = var32->unknown_2e_0_;

@@ -662,14 +662,14 @@ extern "C" ARM void ClearCombatantMotion_ov025_021de110(void* motion) {
 struct Struct_ov025_021de124 {
     unsigned short unknown_0_;
     char unknown_2_[7];
-    unsigned char unknown_9_;
+    unsigned char targetCount_9_;
 };
 
 struct Struct_ov025_021de124_2 {
-    struct Struct_ov025_021de124* unknown_0_;
-    int unknown_4_;
+    struct Struct_ov025_021de124* pAction_0_;
+    int entryKind_4_;
     char unknown_8_[4];
-    int unknown_c_;
+    int entryIndex_c_;
     char unknown_10_[8];
     unsigned short unknown_18_;
     unsigned short unknown_1a_;
@@ -747,14 +747,14 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
     var2 = (struct Struct_ov025_021de124_2*)(arg0 + Enum_ov025_021dcf14_28424) + arg0[Enum_ov025_021dcf14_28415];
 
     if (arg0[Enum_ov025_021dcf14_28414] == 1) {
-        var1 = var2->unknown_0_;
-        struct Struct_ov025_021dcf14_3* var6 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var1, var2->unknown_c_);
-        int var7 = var1->unknown_9_ - 1;
+        var1 = var2->pAction_0_;
+        struct Struct_ov025_021dcf14_3* var6 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var1, var2->entryIndex_c_);
+        int var7 = var1->targetCount_9_ - 1;
         if (var7 <= 0) {
             var7 = 1;
         }
         *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28616) = *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28556);
-        if (var1->unknown_9_ > 1) {
+        if (var1->targetCount_9_ > 1) {
             if (*(unsigned int*)(arg0 + Enum_ov025_021dcf14_28556) > *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28548)) {
                 *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28616) = *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28556) - *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28548);
             }
@@ -777,8 +777,8 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
         }
         arg0[Enum_ov025_021dcf14_28414] = 2;
     } else if (arg0[Enum_ov025_021dcf14_28414] == 2) {
-        var1 = var2->unknown_0_;
-        int var9 = var2->unknown_c_;
+        var1 = var2->pAction_0_;
+        int var9 = var2->entryIndex_c_;
         int var10 = 0;
         TIMER = 0;
         struct Struct_ov025_021dcf14_3* var11 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var1, var9);
@@ -812,11 +812,11 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
         if (var17 < TIMER) {
             TIMER -= var17;
         } else {
-            struct Struct_ov025_021de124* var18 = var2->unknown_0_;
+            struct Struct_ov025_021de124* var18 = var2->pAction_0_;
             struct Struct_ov025_021dcf14_3* var19;
             int var20 = 0;
             int var21;
-            int var22 = var2->unknown_c_;
+            int var22 = var2->entryIndex_c_;
             TIMER = 0;
             var19 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var18, var22);
             int var23 = 1;
@@ -826,7 +826,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
                     var21 = 1;
                 }
                 if (var19->redirectKinds_14_[var23] == 1 || var19->redirectKinds_14_[var23] == 2) {
-                    var2->unknown_4_ = 2;
+                    var2->entryKind_4_ = 2;
                     var20 = 1;
                     break;
                 }
@@ -856,12 +856,12 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x43, 0);
                 TIMER = *(unsigned int*)(arg0 + Enum_ov025_021dcf14_28612) + 0x1f4;
             }
-            if (var18->unknown_9_ <= arg0[Enum_ov025_021dcf14_28415]) {
+            if (var18->targetCount_9_ <= arg0[Enum_ov025_021dcf14_28415]) {
                 arg0[Enum_ov025_021dcf14_28417] = 1;
                 bool var27 = inline_ov025_021de124(var19);
                 struct Struct_ov025_021de124* var28 = (struct Struct_ov025_021de124*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
                 int var29 = -1;
-                for (int var30 = 0; var30 < var28->unknown_9_; var30++) {
+                for (int var30 = 0; var30 < var28->targetCount_9_; var30++) {
                     struct Struct_ov025_021dcf14_3* var31 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var28, var30);
                     if (var31 == 0) {
                         continue;
@@ -916,7 +916,7 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
         if (var36) {
             var36->obj3D_.MakeVisible();
         }
-        var1 = var2->unknown_0_;
+        var1 = var2->pAction_0_;
         struct Struct_ov025_021dcf14_4* var37 =
             FindActionData_02079e2c((char*)GetActionTables_020797dc(), *(short*)var1);
         int var38 = 0;
@@ -1015,11 +1015,11 @@ extern "C" ARM int func_ov025_021de124(unsigned char* arg0) {
             struct Struct_ov025_021dcf14_3* var53;
             int var54, var55, var56;
             var56 = 0;
-            var52 = var2->unknown_0_;
+            var52 = var2->pAction_0_;
             TIMER = var56;
             var54 = -1;
             var55 = 1;
-            for (; var56 < var52->unknown_9_; var56++) {
+            for (; var56 < var52->targetCount_9_; var56++) {
                 int var57 = var56 * 0x1c;
                 var53 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var52, *(int*)(arg0 + var57 + Enum_ov025_021dcf14_28436));
                 for (int var58 = 1; var58 < var53->unknown_17_; var58++) {

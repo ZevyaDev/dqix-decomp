@@ -8,7 +8,7 @@ struct Struct_ov025_021def64;
 struct Struct_ov025_021def64_2 {
     int unknown_0_;
     struct Struct_ov025_021def64_2* unknown_4_;
-    struct Struct_ov025_021def64_2* unknown_8_;
+    struct Struct_ov025_021def64_2* pNext_8_;
     GameObject* unknown_c_;
 };
 
@@ -85,14 +85,14 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
             var11 = 0;
             var18 = var12;
             var9 = 0;
-            for (; (var13 = var18->unknown_8_) != NULL; var18 = var18->unknown_8_) {
+            for (; (var13 = var18->pNext_8_) != NULL; var18 = var18->pNext_8_) {
                 var16 = var18->unknown_c_->obj3D_.GetRadius();
                 var17 = (var13->unknown_0_ - var18->unknown_0_) - (var13->unknown_c_->obj3D_.GetRadius() / 2 + var16 / 2);
                 var23[var9] = var17;
                 var10 += var17;
                 var9++;
             }
-            for (var18 = var12; var18 != NULL; var18 = var18->unknown_8_) {
+            for (var18 = var12; var18 != NULL; var18 = var18->pNext_8_) {
                 var11 += var18->unknown_c_->obj3D_.GetRadius();
             }
             var14 = 0;
@@ -102,14 +102,14 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
             var9 = 0;
             var18 = var12;
             var10 = 0;
-            while ((var18 = var18->unknown_8_) != NULL) {
+            while ((var18 = var18->pNext_8_) != NULL) {
                 var23[var9] = inline_02061c04_5(var23[var9], var14);
                 var10 += var23[var9];
                 var9++;
             }
             var15 = -((var11 + var10) / 2);
             var9 = 0;
-            for (var18 = var12; var18 != NULL; var18 = var18->unknown_8_, var9++) {
+            for (var18 = var12; var18 != NULL; var18 = var18->pNext_8_, var9++) {
                 var15 += var18->unknown_c_->obj3D_.GetRadius() / 2;
                 Vector3fix var24 = var18->unknown_c_->obj3D_.position_;
                 var24.x = var15;
@@ -120,7 +120,7 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
             }
         } else {
             int var25 = -((var12->unknown_0_ - var12->unknown_c_->obj3D_.GetRadius() / 2) + var20 / 2);
-            for (; var12 != NULL; var12 = var12->unknown_8_) {
+            for (; var12 != NULL; var12 = var12->pNext_8_) {
                 Vector3fix var26 = var12->unknown_c_->obj3D_.position_;
                 var26.x += var25;
                 var12->unknown_c_->obj3D_.position_ = var26;
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
         var30 = &var1[0];
         for (var39 = 1; var39 < var5; var39++) {
             var30 = func_ov025_021df568(var30, &var1[var39]);
-            for (struct Struct_ov025_021def64_2* var41 = var30; var41 != NULL; var41 = var41->unknown_8_) {
+            for (struct Struct_ov025_021def64_2* var41 = var30; var41 != NULL; var41 = var41->pNext_8_) {
             }
         }
         var31 = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)var30);
@@ -162,14 +162,14 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
             var29 = 0;
             var38 = var30;
             var27 = 0;
-            for (; (var33 = var38->unknown_8_) != NULL; var38 = var38->unknown_8_) {
+            for (; (var33 = var38->pNext_8_) != NULL; var38 = var38->pNext_8_) {
                 var36 = var38->unknown_c_->obj3D_.GetRadius();
                 var37 = (var33->unknown_0_ - var38->unknown_0_) - (var33->unknown_c_->obj3D_.GetRadius() / 2 + var36 / 2);
                 var42[var27] = var37;
                 var28 += var37;
                 var27++;
             }
-            for (var38 = var30; var38 != NULL; var38 = var38->unknown_8_) {
+            for (var38 = var30; var38 != NULL; var38 = var38->pNext_8_) {
                 var29 += var38->unknown_c_->obj3D_.GetRadius();
             }
             var34 = 0;
@@ -179,14 +179,14 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
             var27 = 0;
             var38 = var30;
             var28 = 0;
-            while ((var38 = var38->unknown_8_) != NULL) {
+            while ((var38 = var38->pNext_8_) != NULL) {
                 var42[var27] = inline_02061c04_5(var42[var27], var34);
                 var28 += var42[var27];
                 var27++;
             }
             var35 = -((var29 + var28) / 2);
             var27 = 0;
-            for (var38 = var30; var38 != NULL; var38 = var38->unknown_8_) {
+            for (var38 = var30; var38 != NULL; var38 = var38->pNext_8_) {
                 var35 += var38->unknown_c_->obj3D_.GetRadius() / 2;
                 Vector3fix var43 = var38->unknown_c_->obj3D_.position_;
                 var43.z = var35;
@@ -198,7 +198,7 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
             }
         } else {
             int var44 = -((var30->unknown_0_ - var30->unknown_c_->obj3D_.GetRadius() / 2) + var32 / 2);
-            for (; var30 != NULL; var30 = var30->unknown_8_) {
+            for (; var30 != NULL; var30 = var30->pNext_8_) {
                 Vector3fix var45 = var30->unknown_c_->obj3D_.position_;
                 var45.z += var44;
                 var30->unknown_c_->obj3D_.position_ = var45;

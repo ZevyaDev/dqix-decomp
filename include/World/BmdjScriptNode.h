@@ -17,7 +17,7 @@ struct Struct_02016874 {
     unsigned short unknown_2_;
     union {
         void* pCollision_4_;
-        Model3D* unknown1_4_;
+        Model3D* pModel_4_;
     };
 };
 

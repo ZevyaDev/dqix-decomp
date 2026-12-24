@@ -18,13 +18,13 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
 struct Struct_ov024_021ddc80_6 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021ddc80 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; int unknown_14_; };
+struct Struct_ov024_021ddc80 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; int unknown_14_; };
 struct Struct_ov024_021ddc80_2 { int unknown_0_; unsigned int unknown_4_0_ : 12; unsigned int unknown_5_4_ : 20; };
 struct Struct_ov024_021ddc80_3 { char unknown_0_[0x14]; int unknown_14_; };
 
 // USA: func_ov024_021ddc80
 extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int arg1, int arg2, struct Struct_ov024_021ddc80_2* arg3, int arg4, int arg5, unsigned char arg6) {
-	GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	int var1 = 0;
 	int var2 = func_0208824c((unsigned char*)var0->currentStats_);
@@ -41,22 +41,22 @@ extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int
 	var5.unknown_4_ = 0;
 	if (var1) {
 		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021ddc80_3*)var0->currentStats_)->unknown_14_, 8)) {
-			SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x2b);
+			SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x2b);
 		}
 		SetParalysis_0208826c((unsigned char*)var0->currentStats_);
-		SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x18);
+		SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x18);
 		arg0->unknown_14_++;
 		if (var4) {
 			func_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)arg0, var0, 0, 0);
 		}
 	}
-	void* var6 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var6) return 0;
-	func_ov024_021e8bf0(arg0, arg0->unknown_c_, &var3);
+	func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var3);
 	if (var3 != 0) {
-		AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var6, var3);
+		AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var3);
 	}
-	struct Struct_ov024_021ddc80_6* var7 = (struct Struct_ov024_021ddc80_6*)((char*)arg0->unknown_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var6, var0, 0, var5.unknown1_0_, var7->unknown_0_7_ != 0);
+	struct Struct_ov024_021ddc80_6* var7 = (struct Struct_ov024_021ddc80_6*)((char*)arg0->pTarget_c_ + 0x1c);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var5.unknown1_0_, var7->unknown_0_7_ != 0);
 	return var6;
 }

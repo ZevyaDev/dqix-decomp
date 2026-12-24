@@ -8,7 +8,7 @@ struct ActionRunner_ov024_021e2bd0;
 struct Struct_020885e0;
 struct Struct_02088624;
 struct Struct_ov004_02159fcc { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
-struct Struct_ov024_021e2bd0_3 { char unknown_0_[0xc]; Struct_ov004_02159fcc* unknown_c_; Random* unknown_10_; };
+struct Struct_ov024_021e2bd0_3 { char unknown_0_[0xc]; Struct_ov004_02159fcc* pTarget_c_; Random* pBattle_10_; };
 struct Struct_ov024_021e2bd0_4 {
     char unknown_0_[0x14];
     unsigned int unknown_14_;
@@ -38,15 +38,15 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameOb
 // USA: func_ov024_021e303c
 extern "C" ARM unsigned long long func_ov024_021e303c(Struct_ov024_021e2bd0_3* arg0, int arg1, int arg2, Struct_ov024_021e303c* arg3, int arg4) {
     if (arg4 <= 0) return 0;
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     if (((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_4d_ == 0) return 0;
     if (arg3->unknown_32_ > 0) {
         if (!func_02088540((unsigned char*)var0->currentStats_)) return 0;
     } else if (!func_020885e0((Struct_020885e0*)var0->currentStats_)) return 0;
-    int var1 = NextRandomMax(arg0->unknown_10_, 100);
+    int var1 = NextRandomMax(arg0->pBattle_10_, 100);
     float var2 = 100.0f;
-    if (!arg0->unknown_c_->unknown_1c_7_) {
+    if (!arg0->pTarget_c_->unknown_1c_7_) {
         int var3;
         if (arg1 >= 0 && arg1 <= 3) var3 = 1; else var3 = 0;
         if (var3) var2 = (float)arg3->unknown_14_7_;
@@ -61,11 +61,11 @@ extern "C" ARM unsigned long long func_ov024_021e303c(Struct_ov024_021e2bd0_3* a
     var6.unknown_0_ = 0;
     var6.unknown_4_ = 0;
     if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_14_, 2))
-        SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var6, 0x2b);
+        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0x2b);
     if (var4) SetEnvenomated_02088560((unsigned char*)var0->currentStats_);
     else SetPoisoned_02088624((Struct_02088624*)var0->currentStats_);
-    SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var6, 0xf);
+    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0xf);
     void* var7 = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)arg0, var5);
-    if (var7) SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var7, var0, 0, 0, 0, 0);
+    if (var7) SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var7, var0, 0, 0, 0, 0);
     return var6.unknown1_0_;
 }

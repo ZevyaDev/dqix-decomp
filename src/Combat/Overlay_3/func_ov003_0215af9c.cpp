@@ -21,7 +21,7 @@ struct Struct_ov003_021594c4_2 {
 
 struct Struct_ov003_0215af9c {
     char unknown_0_[Enum_ov003_0215af9c_2456];
-    int unknown_998_;
+    int isOpen_998_;
 };
 
 extern "C" Struct_ov003_0215af9c* GetMessageWindow_020421a0(void);
@@ -61,12 +61,12 @@ extern "C" ARM void func_ov003_0215af9c(Struct_ov003_021594c4_2* arg0) {
             ClearMessageParams_02046380(var1);
             SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)var4->baseStats_);
         }
-        var1->unknown_998_ = 1;
+        var1->isOpen_998_ = 1;
         StartChurchMessage_ov003_02159250(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->stringList_64_))->GetString((short)(arg0->visitType_587_ + 0x438))));
         arg0->step_580_++;
     }
 
-    if (var2 == 2 && var1->unknown_998_ == 0) {
+    if (var2 == 2 && var1->isOpen_998_ == 0) {
         arg0->state_588_ = 0xb;
         arg0->step_580_ = 0;
     }

@@ -10,7 +10,7 @@
 #define func_0202ae24 func_0202a9dc
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
@@ -57,20 +57,20 @@ struct Struct_ov017_021ca534 {
 };
 
 struct Struct_ov017_021ca534_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_0_ : 2;
-    unsigned short unknown_4_2_ : 4;
-    unsigned short unknown_4_6_ : 3;
-    unsigned short unknown_5_1_ : 3;
+    unsigned short fieldMonsterId_0_;
+    unsigned short combatantIndex_2_;
+    unsigned short poisonType_4_0_ : 2;
+    unsigned short inactiveCause_4_2_ : 4;
+    unsigned short dazzleType_4_6_ : 3;
+    unsigned short fourceType_5_1_ : 3;
     unsigned short unknown_5_4_ : 2;
     unsigned short unknown_5_6_ : 2;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
+    unsigned char tensionStage_6_;
+    unsigned char nameSuffixIndex_7_;
+    unsigned short maxHP_8_;
+    unsigned short maxMP_a_;
+    unsigned short attack_c_;
+    unsigned short defense_e_;
 };
 
 struct Struct_ov017_021ca534_3 {
@@ -102,19 +102,19 @@ extern "C" ARM void func_ov017_021ca534(Struct_ov017_021ca534* arg0) {
             Struct_ov017_021ca534_2* var10 = &var6.unknown_4_;
 
             var6.unknown_0_ = 0x5d;
-            var10->unknown_0_ = var2->unknown_8_;
-            var10->unknown_2_ = var5->unknown_2_[var7] + 0xc0;
-            var10->unknown_4_0_ = (unsigned char)var9->unknown_22_0_;
-            var10->unknown_4_2_ = (unsigned char)var9->unknown_22_2_;
-            var10->unknown_4_6_ = (unsigned char)var9->unknown_22_6_;
-            var10->unknown_5_1_ = (unsigned char)var9->unknown_23_1_;
+            var10->fieldMonsterId_0_ = var2->unknown_8_;
+            var10->combatantIndex_2_ = var5->unknown_2_[var7] + 0xc0;
+            var10->poisonType_4_0_ = (unsigned char)var9->unknown_22_0_;
+            var10->inactiveCause_4_2_ = (unsigned char)var9->unknown_22_2_;
+            var10->dazzleType_4_6_ = (unsigned char)var9->unknown_22_6_;
+            var10->fourceType_5_1_ = (unsigned char)var9->unknown_23_1_;
             var10->unknown_5_4_ = (unsigned char)var9->unknown_23_4_;
-            var10->unknown_6_ = var9->unknown_24_;
-            var10->unknown_7_ = var9->unknown_25_;
-            var10->unknown_8_ = var9->unknown_4_;
-            var10->unknown_a_ = var9->unknown_6_;
-            var10->unknown_c_ = var9->unknown_8_;
-            var10->unknown_e_ = var9->unknown_a_;
+            var10->tensionStage_6_ = var9->unknown_24_;
+            var10->nameSuffixIndex_7_ = var9->unknown_25_;
+            var10->maxHP_8_ = var9->unknown_4_;
+            var10->maxMP_a_ = var9->unknown_6_;
+            var10->attack_c_ = var9->unknown_8_;
+            var10->defense_e_ = var9->unknown_a_;
             QueueOutgoingPacket_0205e330(var3, &var6, 0);
         }
     }

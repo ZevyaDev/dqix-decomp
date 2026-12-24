@@ -62,13 +62,13 @@ struct Struct_ov000_0217ab8c_2 {
 };
 struct Struct_ov000_02184294_2 {
 #if defined(jpn)
-    Struct_ov000_0217ab8c_2* unknown1_8_;
+    Struct_ov000_0217ab8c_2* pBattleUI_8_;
     int unknown_4_;
     int unknown_8_;
 #else
     int unknown_0_;
     int unknown1_4_;
-    Struct_ov000_0217ab8c_2* unknown1_8_;
+    Struct_ov000_0217ab8c_2* pBattleUI_8_;
 #endif
 };
 struct PartyMemberData_0207d300;
@@ -209,5 +209,5 @@ extern "C" ARM void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_0217ab
     windowManager->unknown_54_.unknown_4_ = pageCount;
     SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&windowManager->unknown_4_, index);
     SetMenuCursorIndex_0205bb04(&windowManager->unknown_54_, index);
-    data_ov000_02184294.unknown1_8_->unknown_1d72_ &= ~0x100;
+    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ &= ~0x100;
 }

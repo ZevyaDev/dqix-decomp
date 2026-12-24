@@ -14,13 +14,13 @@ struct MessageWindow_020465c0 {
 
 struct Struct_ov000_02179cdc {
     char unknown_0_[0xa0];
-    short unknown_a0_;
+    short nextWidth_a0_;
     short unknown_a2_;
-    short unknown_a4_;
+    short nextX_a4_;
     short unknown_a6_;
     short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
+    short nextTextY_aa_;
+    short nextGlyphWidth_ac_;
     short unknown_ae_;
     char unknown_b0_;
     unsigned char unknown_b1_;
@@ -162,9 +162,9 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
     int var11 = arg1->unknown_44_;
     int var12 = arg1->unknown_48_;
 #if defined(jpn)
-    var10->unknown_a0_ = 0xc;
+    var10->nextWidth_a0_ = 0xc;
 #else
-    var10->unknown_a0_ = 0x10;
+    var10->nextWidth_a0_ = 0x10;
 #endif
 #if defined(jpn)
     var10->unknown_a2_ = 6;
@@ -172,9 +172,9 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
     var10->unknown_a2_ = 0xa;
 #endif
 #if defined(jpn)
-    var10->unknown_a4_ = (var11 >> 3) + 0x16;
+    var10->nextX_a4_ = (var11 >> 3) + 0x16;
 #else
-    var10->unknown_a4_ = (var11 >> 3) + 0x10;
+    var10->nextX_a4_ = (var11 >> 3) + 0x10;
 #endif
 #if defined(jpn)
     var10->unknown_a6_ = var12 >> 3;
@@ -183,11 +183,11 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
 #endif
     var10->unknown_a8_ = 7;
 #if defined(jpn)
-    var10->unknown_aa_ = 8;
+    var10->nextTextY_aa_ = 8;
 #else
-    var10->unknown_aa_ = 6;
+    var10->nextTextY_aa_ = 6;
 #endif
-    var10->unknown_ac_ = 0xa;
+    var10->nextGlyphWidth_ac_ = 0xa;
     var10->unknown_ae_ = 0xe;
     var10->unknown_b1_ = 0x16;
 #if defined(jpn)

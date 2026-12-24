@@ -74,7 +74,7 @@ struct Struct_020acecc_5
 struct Struct_ov017_021d82fc_4
 {
     unsigned char unknown_0_[0xe];
-    unsigned char unknown_e_;
+    unsigned char effectKind_e_;
 };
 
 struct Struct_020acecc_6
@@ -151,7 +151,7 @@ extern "C" ARM void func_020acecc(unsigned int* arg0, int arg1, int arg2)
         ClearFlags04((GameResources*)arg0, 0x10044);
         SetFlags04((GameResources*)arg0, 0x40000);
     } else if (arg1 != 0x2774 && arg2 == 0x2774) {
-        if (data_ov017_021d82fc.unknown_e_ == 3) {
+        if (data_ov017_021d82fc.effectKind_e_ == 3) {
             func_020da244(&data_ov017_021d82fc);
         }
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
