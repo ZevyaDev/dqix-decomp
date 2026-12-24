@@ -13,12 +13,12 @@ struct GameObject;
 struct VocationLevelTask_020e3b8c_2;
 extern "C" void ResetVocationLevelTask_020e3c34(VocationLevelTask_020e3b8c_2* task);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_020897b4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
 extern "C" int QueuePartyMemberModelLoad_ov017_0218f5a4(char* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 extern char* data_020ee9cc[];
-extern char data_020f2cbc;
+extern char gVocationLevelDataPathFormat_020f2cbc;
 
 struct VocationLevelTask_020e3b8c_2 {
     unsigned char type_0_;
@@ -53,7 +53,7 @@ extern "C" ARM void func_020e3c94(VocationLevelTask_020e3b8c_2* arg0) {
             return;
         }
         char var4[80];
-        sprintf(var4, &data_020f2cbc, arg0->vocation_c_);
+        sprintf(var4, &gVocationLevelDataPathFormat_020f2cbc, arg0->vocation_c_);
         const char* var5[2];
         var5[0] = var4;
         var5[1] = data_020ee9cc[1];

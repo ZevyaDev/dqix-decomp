@@ -37,7 +37,7 @@ extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 
-extern "C" char data_ov002_0216d270[];
+extern "C" char gRightAlignedItemCountFormat_ov002_0216d270[];
 #if defined(jpn)
 struct Struct_02046574_2;
 struct Struct_0201099c_3;
@@ -214,7 +214,7 @@ extern "C" ARM void BuildItemListWindowText_ov002_0215c988(char *arg0, char *arg
                 CopyCapitalizedText_0206819c(*(char **) (var47 + 4), var26, 0);
                 AppendMenuEntry_02041b70(arg1, var45, var26);
                 __clear(var27, 0x40);
-                sprintf(var27, data_ov002_0216d270,
+                sprintf(var27, gRightAlignedItemCountFormat_ov002_0216d270,
                         GetBagItemCount_020a0b3c((ItemBag_0207cf30_3 *) var43, *(short *) (var47 + 0x18)));
                 AppendText_02042058(arg1, var27);
                 if (var46 != var29 - 1) {

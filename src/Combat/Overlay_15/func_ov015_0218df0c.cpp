@@ -5,7 +5,6 @@
 #define data_ov014_021894b8 data_ov014_0218a2f8
 #define data_ov015_02193cfc data_ov015_0219482c
 #define data_ov015_02194078 data_ov015_02194bb8
-#define data_ov015_02194129 data_ov015_02194c69
 #define func_ov008_02188730 func_ov008_02189444
 #define func_ov014_02185c90 func_ov014_02186d00
 #else
@@ -29,7 +28,7 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 
 struct Struct_ov015_02193cfc { unsigned int unknown_0_[3]; };
 
-extern char data_ov015_02194129;
+extern char gNPCModelPathFormat_ov015_02194129;
 extern struct Struct_ov015_02193cfc data_ov015_02193cfc;
 
 // USA: func_ov015_0218df0c
@@ -48,7 +47,7 @@ extern "C" ARM int func_ov015_0218df0c(void* arg0, int* arg1) {
     ((TextureArena*)(var2))->Reset();
     ((TextureArena*)((char*)var2))->Restore();
 
-    sprintf(var0, &data_ov015_02194129, arg1[1]);
+    sprintf(var0, &gNPCModelPathFormat_ov015_02194129, arg1[1]);
 
     BackgroundLoader::AddLockGlobal();
 

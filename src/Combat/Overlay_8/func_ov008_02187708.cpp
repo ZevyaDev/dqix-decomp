@@ -65,7 +65,7 @@ struct Struct_ov008_02185dc0 {
     int unknown_0_[2];
 };
 
-extern char data_ov008_0218c0d5[];
+extern char gProfileTitlePathFormat_ov008_jpn_0218c0d5[];
 extern char data_ov008_0218c0fc[];
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
             }
             else
             {
-                var15 = GetStringFromNAT(var4, data_ov008_0218c0d5, var3, var5, 1);
+                var15 = GetStringFromNAT(var4, gProfileTitlePathFormat_ov008_jpn_0218c0d5, var3, var5, 1);
             }
         }
         else
@@ -319,10 +319,10 @@ struct StringList_02072a68_2;
 struct Struct_02013fb4;
 struct Struct_02046574_2;
 
-extern char data_ov008_0218b465[];
-extern char data_ov008_0218b47c[];
-extern char data_ov008_0218b49b[];
-extern char data_ov008_0218b4b0[];
+extern char gProfileTitlePathFormat_ov008_0218b465[];
+extern char gProfileTitleFileNameFormat_ov008_0218b47c[];
+extern char gProfileStringPath_ov008_0218b49b[];
+extern char gProfileStringFileName_ov008_0218b4b0[];
 extern char data_ov008_0218b4c1[];
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
@@ -417,8 +417,8 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
                 char var19[0x20];
                 __clear(var18, sizeof(var18));
                 __clear(var19, sizeof(var19));
-                sprintf(var18, data_ov008_0218b465, var5);
-                sprintf(var19, data_ov008_0218b47c, var5);
+                sprintf(var18, gProfileTitlePathFormat_ov008_0218b465, var5);
+                sprintf(var19, gProfileTitleFileNameFormat_ov008_0218b47c, var5);
                 void* var20 = ExtractFileFromGP2((const char*)(var18), (const char*)(var19), (unsigned int*)(&var17));
                 if (var20 != NULL)
                     var15 = ((const char*)GetStringFromNAT((char*)(var4), (void*)(var20), var17, var3));
@@ -434,7 +434,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
             else
             {
                 BackgroundLoader::AddLockGlobal();
-                void* var21 = ExtractFileFromGP2((const char*)(data_ov008_0218b49b), (const char*)(data_ov008_0218b4b0), (unsigned int*)(&var16));
+                void* var21 = ExtractFileFromGP2((const char*)(gProfileStringPath_ov008_0218b49b), (const char*)(gProfileStringFileName_ov008_0218b4b0), (unsigned int*)(&var16));
                 if (var21 != NULL)
                 {
                     LoadStringById_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);

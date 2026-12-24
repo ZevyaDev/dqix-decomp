@@ -9,15 +9,10 @@ extern unsigned char g_fileScratchSpace[0x30000];
 #include "Resource/MonsterDefinition.h"
 #include "Graphics/TextureArena.h"
 
-#if defined(jpn)
-#define data_ov000_02183a47 data_ov000_02184b7a
-#define data_ov000_02183a4e data_ov000_02184b81
-#define data_ov000_02183a54 data_ov000_02184b87
-#endif
 
-extern char data_ov000_02183a47[];
-extern char data_ov000_02183a4e[];
-extern char data_ov000_02183a54[];
+extern char gMonsterFileNameFormat_ov000_02183a47[];
+extern char gCCHRExtension_ov000_02183a4e[];
+extern char gCMOTExtension_ov000_02183a54[];
 extern char data_ov000_021839e2[];
 extern char gStringFormat_020ef078[];
 
@@ -91,19 +86,19 @@ extern "C" ARM void func_ov000_02166070(Struct_ov000_02166070_2* arg0, GPCReadPa
     unsigned int var13;
     Struct_ov000_02166070_3* var14 = FindMonsterData_0206f4f0(var1, (short)arg3);
     if (var14 == 0) return;
-    sprintf(var4, data_ov000_02183a47, var14->unknown_4_);
+    sprintf(var4, gMonsterFileNameFormat_ov000_02183a47, var14->unknown_4_);
     if (!DecompressFileFromGPCByName(&arg1->pGPCFile, &arg1->machine, g_fileScratchSpace + arg5, &var7, 0x30000 - arg5, var4)) {
         arg1->Reset();
         if (arg4) BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, data_ov000_02183a4e, &var8, &var9, 1)) {
+    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, gCCHRExtension_ov000_02183a4e, &var8, &var9, 1)) {
         arg1->Reset();
         if (arg4) BackgroundLoader::RemoveLockGlobal();
         return;
     }
     void* var15 = DecompressLZ77FileIntoAllocatedSpace(&(*var2), var8, &var10);
-    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, data_ov000_02183a54, &var8, &var9, 1)) {
+    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, gCMOTExtension_ov000_02183a54, &var8, &var9, 1)) {
         arg1->Reset();
         if (arg4) BackgroundLoader::RemoveLockGlobal();
         return;

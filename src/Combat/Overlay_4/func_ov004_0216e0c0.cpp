@@ -23,11 +23,11 @@ struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
 extern char data_ov004_02170752;
-extern char data_ov004_02170761;
-extern char data_ov004_02170770;
-extern char data_ov004_02170780;
-extern char data_ov004_02170790;
-extern char data_ov004_021707a0;
+extern char gTitleUpperDayBGFileName_ov004_02170761;
+extern char gTitleUpperSunsetBGArchivePath_ov004_02170770;
+extern char gTitleUpperSunsetBGFileName_ov004_02170780;
+extern char gTitleUpperNightBGArchivePath_ov004_02170790;
+extern char gTitleUpperNightBGFileName_ov004_021707a0;
 extern char gBackgroundMenuObjectVtable_ov023_021fe4f0;
 
 struct BackgroundMenuObject_ov004_0216e0c0 { void* pVtable_0_; char unknown_4_[Enum_ov004_0216e0c0_84 - 4]; };
@@ -41,19 +41,19 @@ extern "C" ARM int AddTitleUpperBackground_ov004_0216e0c0(void* menu) {
     unsigned char titleBackgroundIndex = *((unsigned char*)GameState::GetInstance() + Enum_ov004_0216e0c0_32625);
     switch (titleBackgroundIndex) {
 #if defined(jpn)
-        case 0: fileName = &data_ov004_02170761; break;
+        case 0: fileName = &gTitleUpperDayBGFileName_ov004_02170761; break;
 #else
-        case 0: archivePath = &data_ov004_02170752; fileName = &data_ov004_02170761; break;
+        case 0: archivePath = &data_ov004_02170752; fileName = &gTitleUpperDayBGFileName_ov004_02170761; break;
 #endif
 #if defined(jpn)
-        case 1: fileName = &data_ov004_02170780; break;
+        case 1: fileName = &gTitleUpperSunsetBGFileName_ov004_02170780; break;
 #else
-        case 1: archivePath = &data_ov004_02170770; fileName = &data_ov004_02170780; break;
+        case 1: archivePath = &gTitleUpperSunsetBGArchivePath_ov004_02170770; fileName = &gTitleUpperSunsetBGFileName_ov004_02170780; break;
 #endif
 #if defined(jpn)
-        case 2: fileName = &data_ov004_021707a0; break;
+        case 2: fileName = &gTitleUpperNightBGFileName_ov004_021707a0; break;
 #else
-        case 2: archivePath = &data_ov004_02170790; fileName = &data_ov004_021707a0; break;
+        case 2: archivePath = &gTitleUpperNightBGArchivePath_ov004_02170790; fileName = &gTitleUpperNightBGFileName_ov004_021707a0; break;
 #endif
     }
 

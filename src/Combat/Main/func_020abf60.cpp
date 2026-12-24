@@ -18,7 +18,7 @@ enum { Enum_020abf60_30192 = 0x75f0 };
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 struct Struct_02097430_2;
 struct Struct_02097430 {
@@ -38,7 +38,7 @@ struct Struct_020abe84_2 {
     unsigned int unknown_75f0_[308];
 };
 
-extern short data_020e90d4[21];
+extern short gStoryBossMonsterIds_020e90d4[21];
 
 // USA: func_020abf60
 
@@ -53,7 +53,7 @@ extern "C" ARM int func_020abf60(void* arg0) {
     }
     SetFlag_0206df6c(var0, var0->unknown_8c_, 0x1143, 1);
     unsigned int* var1 = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->unknown_75f0_;
-    short* var2 = data_020e90d4;
+    short* var2 = gStoryBossMonsterIds_020e90d4;
     int var3;
     for (var3 = 0; var3 < 0x15; var3++) {
         short var4 = *var2;

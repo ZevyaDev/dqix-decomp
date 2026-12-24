@@ -41,7 +41,7 @@ gGameTitleText_ov020_0218dc72 kind:data(any) addr:0x0218dc72
 gProjectNameText_ov020_0218dc82 kind:data(any) addr:0x0218dc82
 gCompanyNameText_ov020_0218dc91 kind:data(any) addr:0x0218dc91
 data_ov020_0218dc9d kind:data(any) addr:0x0218dc9d
-data_ov020_0218dcb3 kind:data(any) addr:0x0218dcb3
-data_ov020_0218dcca kind:data(any) addr:0x0218dcca
+gNintendoLogoBGPath_ov020_0218dcb3 kind:data(any) addr:0x0218dcb3
+gSquareEnixAndVideoCodecLogoBGPath_ov020_0218dcca kind:data(any) addr:0x0218dcca
 data_ov020_0218dce2 kind:data(any) addr:0x0218dce2
-data_ov020_0218dcf8 kind:data(any) addr:0x0218dcf8
+gLevelFiveLogoBGPath_ov020_0218dcf8 kind:data(any) addr:0x0218dcf8

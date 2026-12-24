@@ -1275,7 +1275,7 @@ data_ov017_021d6850 kind:data(any) addr:0x021d6850
 data_ov017_021d6854 kind:data(any) addr:0x021d6854
 data_ov017_021d6858 kind:data(any) addr:0x021d6858
 data_ov017_021d6874 kind:data(any) addr:0x021d6874
-data_ov017_021d6878 kind:data(any) addr:0x021d6878
+gResourceAllocatorSizeTable_ov017_021d6878 kind:data(any) addr:0x021d6878
 data_ov017_021d689c kind:data(any) addr:0x021d689c
 data_ov017_021d68a0 kind:data(any) addr:0x021d68a0
 data_ov017_021d68cc kind:data(any) addr:0x021d68cc
@@ -1342,7 +1342,7 @@ data_ov017_021d736c kind:data(any) addr:0x021d736c
 data_ov017_021d7378 kind:data(any) addr:0x021d7378
 gMiniMedalEffectPath_ov017_021d7383 kind:data(any) addr:0x021d7383
 data_ov017_021d739f kind:data(any) addr:0x021d739f
-data_ov017_021d73a4 kind:data(any) addr:0x021d73a4
+gStandAnimationName_ov017_021d73a4 kind:data(any) addr:0x021d73a4
 data_ov017_021d73d8 kind:data(any) addr:0x021d73d8
 data_ov017_021d73e8 kind:data(any) addr:0x021d73e8
 gGestureStringPath_ov017_021d73f8 kind:data(any) addr:0x021d73f8
@@ -1385,7 +1385,7 @@ data_ov017_021d75fa kind:data(any) addr:0x021d75fa
 data_ov017_021d75fc kind:data(any) addr:0x021d75fc
 data_ov017_021d7619 kind:data(any) addr:0x021d7619
 data_ov017_021d761e kind:data(any) addr:0x021d761e
-data_ov017_021d7638 kind:data(any) addr:0x021d7638
+gMonsterBattleDataOverridesPath_ov017_021d7638 kind:data(any) addr:0x021d7638
 data_ov017_021d7654 kind:data(any) addr:0x021d7654
 gEnemyModelArchivePath_ov017_021d7668 kind:data(any) addr:0x021d7668
 gFieldMonsterFileNameFormat_ov017_021d7680 kind:data(any) addr:0x021d7680
@@ -1408,7 +1408,7 @@ data_ov017_021d773f kind:data(any) addr:0x021d773f
 data_ov017_021d775b kind:data(any) addr:0x021d775b
 data_ov017_021d7778 kind:data(any) addr:0x021d7778
 data_ov017_021d777a kind:data(any) addr:0x021d777a
-data_ov017_021d777c kind:data(any) addr:0x021d777c
+gPartyWarpEffectPath_ov017_021d777c kind:data(any) addr:0x021d777c
 data_ov017_021d7798 kind:data(any) addr:0x021d7798
 data_ov017_021d77b2 kind:data(any) addr:0x021d77b2
 data_ov017_021d77c4 kind:data(any) addr:0x021d77c4
@@ -1425,7 +1425,7 @@ data_ov017_021d7870 kind:data(any) addr:0x021d7870
 data_ov017_021d7883 kind:data(any) addr:0x021d7883
 data_ov017_021d789c kind:data(any) addr:0x021d789c
 data_ov017_021d78a4 kind:data(any) addr:0x021d78a4
-data_ov017_021d78c4 kind:data(any) addr:0x021d78c4
+gExitDestinationScriptPath_ov017_021d78c4 kind:data(any) addr:0x021d78c4
 data_ov017_021d78da kind:data(any) addr:0x021d78da
 gRealmOfTheMightyMenuFileName_ov017_021d78f1 kind:data(any) addr:0x021d78f1
 data_ov017_021d7900 kind:data(any) addr:0x021d7900
@@ -1440,8 +1440,8 @@ data_ov017_021d79a2 kind:data(any) addr:0x021d79a2
 data_ov017_021d79a8 kind:data(any) addr:0x021d79a8
 data_ov017_021d79c0 kind:data(any) addr:0x021d79c0
 data_ov017_021d79d0 kind:data(any) addr:0x021d79d0
-data_ov017_021d79e0 kind:data(any) addr:0x021d79e0
-data_ov017_021d7a28 kind:data(any) addr:0x021d7a28
+gMenuTaskStateMethods_ov017_021d79e0 kind:data(any) addr:0x021d79e0
+gMenuPathFormat_ov017_021d7a28 kind:data(any) addr:0x021d7a28
 data_ov017_021d7a38 kind:data(any) addr:0x021d7a38
 data_ov017_021d7a40 kind:data(any) addr:0x021d7a40
 data_ov017_021d7a5b kind:data(any) addr:0x021d7a5b
@@ -1468,8 +1468,8 @@ gMonsterPaddingSizeTablePath_ov017_021d7b85 kind:data(any) addr:0x021d7b85
 gMonsterDataPath_ov017_021d7b9b kind:data(any) addr:0x021d7b9b
 gMonsterDataFileName_ov017_021d7bb1 kind:data(any) addr:0x021d7bb1
 data_ov017_021d7bc3 kind:data(any) addr:0x021d7bc3
-data_ov017_021d7bdc kind:data(any) addr:0x021d7bdc
-data_ov017_021d7bf8 kind:data(any) addr:0x021d7bf8
+gMonsterBattleDataOverridesPath_ov017_021d7bdc kind:data(any) addr:0x021d7bdc
+gItemSpritePathFormat_ov017_021d7bf8 kind:data(any) addr:0x021d7bf8
 data_ov017_021d7c10 kind:data(any) addr:0x021d7c10
 data_ov017_021d7c2c kind:data(any) addr:0x021d7c2c
 data_ov017_021d7c3c kind:data(any) addr:0x021d7c3c

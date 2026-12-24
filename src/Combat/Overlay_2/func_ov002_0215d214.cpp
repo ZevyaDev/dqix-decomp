@@ -53,8 +53,8 @@ extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3
 
 extern "C" unsigned char data_ov002_0216cac4[];
 extern "C" unsigned char data_ov002_0216cac5[];
-extern "C" char data_ov002_0216d280[];
-extern "C" char data_ov002_0216d285[];
+extern "C" char gXYPositionTagPrefix_ov002_0216d280[];
+extern "C" char gDecimalFormat_ov002_0216d285[];
 
 // USA: BuildTargetStatWindowText_ov002_0215d214
 extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *arg1, int arg2) {
@@ -178,9 +178,9 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
     }
     sprintf(var2, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 0x20)))->GetString(var11)), var18, var17);
     if (var19 != 0) {
-        char *var24 = strstr(var2, data_ov002_0216d280);
+        char *var24 = strstr(var2, gXYPositionTagPrefix_ov002_0216d280);
         if (var24 != 0) {
-            sprintf(var0, data_ov002_0216d285, var19);
+            sprintf(var0, gDecimalFormat_ov002_0216d285, var19);
             memcpy(var24 + 4, var0, 2);
         }
     }

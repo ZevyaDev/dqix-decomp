@@ -82,7 +82,7 @@ extern Struct_ov016_0219d0c0_9 data_ov016_0219d0c0;
 extern int data_ov016_0219d0cc;
 extern int gMusicManager_02109bf4;
 extern AllocatorUnion gMainHeap_02114e20;
-extern const char data_ov016_0219d030[];
+extern const char gTitleBGPath_ov016_0219d030[];
 
 #if defined(jpn)
 struct Struct_ov016_0218caa8 {
@@ -106,7 +106,7 @@ struct Struct_ov016_0219d0c0_8 {
 
 struct BGLayer_02020cb8_6;
 extern "C" void func_ov016_0218ca98(char*);
-extern const char data_ov016_0219cf00[];
+extern const char gTitleBGPath_ov016_jpn_0219cf00[];
 extern Struct_ov016_0219d0c0_8 data_ov016_0219d0c0;
 
 // USA: func_ov016_0218caa8
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
         int var3;
         BackgroundLoader* var4 = BackgroundLoader::GetInstance();
         var4->MaybeReset();
-        var3 = var4->QueueLoadFile(data_ov016_0219cf00, NULL);
+        var3 = var4->QueueLoadFile(gTitleBGPath_ov016_jpn_0219cf00, NULL);
         void* var5;
         void* var6;
         unsigned int var7;
@@ -254,7 +254,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
         int var19;
         BackgroundLoader* var20 = BackgroundLoader::GetInstance();
         var20->MaybeReset();
-        var19 = var20->QueueLoadFile(data_ov016_0219d030, NULL);
+        var19 = var20->QueueLoadFile(gTitleBGPath_ov016_0219d030, NULL);
         void* var21;
         void* var22;
         unsigned int var23;

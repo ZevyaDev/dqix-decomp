@@ -88,8 +88,8 @@ extern "C" {
 void InitTextWindow_0204c684(Struct_ov006_02158478* textWindow);
 }
 
-extern const char data_ov014_02189795[];
-extern const char data_ov014_021897ac[];
+extern const char gDefeatedMonsterListTitleBGPath_ov014_02189795[];
+extern const char gDefeatedMonsterListBGPath_ov014_021897ac[];
 
 // USA: func_ov014_021886f8
 extern "C" ARM void func_ov014_021886f8(Struct_ov014_02186bc8* arg0)
@@ -104,9 +104,9 @@ extern "C" ARM void func_ov014_021886f8(Struct_ov014_02186bc8* arg0)
     BackgroundLoader* var2 = BackgroundLoader::GetInstance();
     if (arg0->unknown_17c_ == 0)
     {
-        const char* var3 = data_ov014_02189795;
+        const char* var3 = gDefeatedMonsterListTitleBGPath_ov014_02189795;
         if (arg0->unknown_17a_ == 4)
-            var3 = data_ov014_021897ac;
+            var3 = gDefeatedMonsterListBGPath_ov014_021897ac;
         arg0->unknown_16c_ = var2->QueueLoadFile(var3, NULL);
         arg0->unknown_17c_++;
     }

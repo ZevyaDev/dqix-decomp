@@ -5,7 +5,7 @@
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 struct Struct_ov001_0215bcc0;
-extern int data_ov001_02165769;
+extern int gStandAnimationName_ov001_02165769;
 
 // USA: func_ov001_0215bcc0
 extern "C" ARM int func_ov001_0215bcc0(void* arg0, int arg1) {
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov001_0215bcc0(void* arg0, int arg1) {
     void* var5 = var3->obj3D_.activeAnimationRecord_;
     ((Object3D*)((struct Struct_ov001_0215bcc0*)var3))->RemoveAnimationPackageByID(var1);
     if (var3->obj3D_.MaybeSetRegularAnimation((char const*)((int)var5), var4) == 0) {
-        var3->obj3D_.MaybeSetRegularAnimation((char const*)((int)&data_ov001_02165769), 0);
+        var3->obj3D_.MaybeSetRegularAnimation((char const*)((int)&gStandAnimationName_ov001_02165769), 0);
     }
     return 1;
 }

@@ -17,7 +17,7 @@ struct Struct_ov025_021eedb0_2 {
 };
 
 typedef int (*Type_02000c9c_4)(struct Struct_ov025_021eedb0*);
-extern Type_02000c9c_4 data_ov025_021ef93c[];
+extern Type_02000c9c_4 gCombatantMotionHandlers_ov025_021ef93c[];
 
 // USA: UpdateCombatantMotions_ov025_021eedb0
 extern "C" ARM void UpdateCombatantMotions_ov025_021eedb0(struct Struct_ov025_021eedb0_2* queue) {
@@ -30,7 +30,7 @@ extern "C" ARM void UpdateCombatantMotions_ov025_021eedb0(struct Struct_ov025_02
             motion->delayMs_4_ -= deltaTime;
         } else {
             motion->delayMs_4_ = 0;
-            if (data_ov025_021ef93c[motion->motionType_0_](motion) != 0) {
+            if (gCombatantMotionHandlers_ov025_021ef93c[motion->motionType_0_](motion) != 0) {
                 if (prevMotion != 0) prevMotion->pNext_18_ = motion->pNext_18_;
                 else queue->pActiveMotions_e0_ = motion->pNext_18_;
                 struct Struct_ov025_021eedb0* nextMotion = motion->pNext_18_;

@@ -47,7 +47,7 @@ int fix32ReduceAngle0To2Pi(int);
 int fix32SignedAngleDistance(int, int);
 extern "C" int func_020968d0(Struct_020968d0*, int*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern const int data_020e9118[8];
+extern const int gDPadHeadingTable_020e9118[8];
 
 // USA: func_020adaac
 extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
@@ -96,7 +96,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
     if (arg0->unknown_134_ == 1 || arg0->unknown_134_ == 2) {
         Struct_020968d0* var5 = (Struct_020968d0*)GetArrowSprites_ov017_0218d268(var1);
         if (arg0->unknown_134_ == 1) {
-            int var6 = data_020e9118[arg0->unknown_1a0_ - 8];
+            int var6 = gDPadHeadingTable_020e9118[arg0->unknown_1a0_ - 8];
             var2 = var6 + GetCameraYaw_0202e7f0(var0);
         } else if (var5->unknown_224_) {
             var2 = func_020968c4((Struct_02038138*)var5);

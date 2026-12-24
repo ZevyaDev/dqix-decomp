@@ -73,12 +73,12 @@ extern "C" float func_ov015_0218f408(Struct_ov015_0218f408_2* arg0);
 extern "C" void func_ov015_0218f794(Struct_ov015_0218c03c_2* arg0);
 
 extern const char data_ov015_02194256[];
-extern const char data_ov015_02194261[];
-extern const char data_ov015_0219426a[];
-extern const char data_ov015_02194273[];
-extern const char data_ov015_0219427b[];
-extern const char data_ov015_02194288[];
-extern const char data_ov015_02194295[];
+extern const char gTriangleCountFormat_ov015_02194261[];
+extern const char gQuadCountFormat_ov015_0219426a[];
+extern const char gBracketedAnimationNameFormat_ov015_02194273[];
+extern const char gAnimationFrameRateFormat_ov015_0219427b[];
+extern const char gAnimationFrameFormat_ov015_02194288[];
+extern const char gNormalizedAnimationTimeFormat_ov015_02194295[];
 
 #define PREPARE_TEXT()                                                    \
     {                                                                     \
@@ -116,13 +116,13 @@ extern "C" ARM void func_ov015_0219050c(Struct_ov015_0219050c_2* arg0)
     unsigned short var3 = 0;
     if (arg0->unknown_30_ != NULL)
         var3 = arg0->unknown_30_->unknown_34_;
-    sprintf(var0, data_ov015_02194261, var3);
+    sprintf(var0, gTriangleCountFormat_ov015_02194261, var3);
     PREPARE_TEXT();
     DRAW_LINE(0, 0xaa, 0x7fff);
     unsigned short var4 = 0;
     if (arg0->unknown_30_ != NULL)
         var4 = arg0->unknown_30_->unknown_36_;
-    sprintf(var0, data_ov015_0219426a, var4);
+    sprintf(var0, gQuadCountFormat_ov015_0219426a, var4);
     PREPARE_TEXT();
     var2->unknown_19b0_ = 1;
 #if defined(jpn)
@@ -144,16 +144,16 @@ extern "C" ARM void func_ov015_0219050c(Struct_ov015_0219050c_2* arg0)
         Struct_ov015_0219050c* var6 = func_ov015_0218f39c(arg0->unknown_30_, func_02029560(var5));
         if (var6 == NULL)
             return;
-        sprintf(var0, data_ov015_02194273, var6->unknown_0_);
+        sprintf(var0, gBracketedAnimationNameFormat_ov015_02194273, var6->unknown_0_);
         PREPARE_TEXT();
         DRAW_LINE(0x96, 0x96, 0x7fff);
-        sprintf(var0, data_ov015_0219427b, (double)(var6->unknown_18_ / 4096.0f));
+        sprintf(var0, gAnimationFrameRateFormat_ov015_0219427b, (double)(var6->unknown_18_ / 4096.0f));
         PREPARE_TEXT();
         DRAW_LINE(0xa0, 0xa0, 0x7fff);
-        sprintf(var0, data_ov015_02194288, (double)(func_ov015_0218f3c4((Struct_ov015_0218f3c4_2*)arg0->unknown_30_)));
+        sprintf(var0, gAnimationFrameFormat_ov015_02194288, (double)(func_ov015_0218f3c4((Struct_ov015_0218f3c4_2*)arg0->unknown_30_)));
         PREPARE_TEXT();
         DRAW_LINE(0xa0, 0xaa, 0x7fff);
-        sprintf(var0, data_ov015_02194295, (double)(func_ov015_0218f408((Struct_ov015_0218f408_2*)arg0->unknown_30_)));
+        sprintf(var0, gNormalizedAnimationTimeFormat_ov015_02194295, (double)(func_ov015_0218f408((Struct_ov015_0218f408_2*)arg0->unknown_30_)));
         PREPARE_TEXT();
         DRAW_LINE(0xa0, 0xb4, 0x7fff);
     }

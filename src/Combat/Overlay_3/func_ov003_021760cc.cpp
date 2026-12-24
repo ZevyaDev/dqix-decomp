@@ -85,8 +85,8 @@ extern "C" void func_ov003_021749c0(char *);
 extern "C" void ResetMessageWindow_02043204(char *);
 extern "C" void CloseMessageWindow_02043124(Struct_ov003_021760cc_4 *);
 
-extern const char data_ov003_02180b9f[];
-extern const char data_ov003_02180bb5[];
+extern const char gItemNamePath_ov003_02180b9f[];
+extern const char gItemNameFileName_ov003_02180bb5[];
 
 #if defined(jpn)
 struct Struct_ov003_021760cc_2 {
@@ -226,7 +226,7 @@ extern "C" ARM void func_ov003_021760cc(Struct_ov003_021760cc_5 *arg0) {
             var14->RemoveTask(arg0->unknown_fec_);
             arg0->unknown_fec_ = -1;
         }
-        arg0->unknown_fec_ = var14->QueueLoadFileInGP2(data_ov003_02180b9f, data_ov003_02180bb5, 0);
+        arg0->unknown_fec_ = var14->QueueLoadFileInGP2(gItemNamePath_ov003_02180b9f, gItemNameFileName_ov003_02180bb5, 0);
         arg0->unknown_1040_++;
     } else if (arg0->unknown_1040_ == 1) {
         if (var14->GetTaskStatus(arg0->unknown_fec_)) {

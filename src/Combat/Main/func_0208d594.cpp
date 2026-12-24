@@ -22,7 +22,7 @@ struct Struct_0208d594 {
 struct Struct_0208d594_2;
 extern "C" void AppendQuestMessage_0208d928(struct Struct_0208d594_2* questMessages, struct Struct_0208d594* message);
 
-extern const char data_020f1244[];
+extern const char gStringFormat_020f1244[];
 
 extern "C" int func_020d2ff0(const char* arg0);
 
@@ -62,7 +62,7 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
         if (length != 0) {
             message.unknown_4_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
             message.unknown_4_[length] = 0;
-            sprintf(message.unknown_4_, data_020f1244, text);
+            sprintf(message.unknown_4_, gStringFormat_020f1244, text);
         }
     }
 
@@ -74,7 +74,7 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
         if (length != 0) {
             message.unknown_8_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
             message.unknown_8_[length] = 0;
-            sprintf(message.unknown_8_, data_020f1244, text);
+            sprintf(message.unknown_8_, gStringFormat_020f1244, text);
         }
     }
 
@@ -95,7 +95,7 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
                 message.unknown_c_[stageIndex] = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
                 progressText = message.unknown_c_[stageIndex];
                 progressText[length] = 0;
-                sprintf(progressText, data_020f1244, text);
+                sprintf(progressText, gStringFormat_020f1244, text);
             }
         }
         progressTextBit <<= 1;
@@ -107,7 +107,7 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
         if (length != 0) {
             message.unknown_10_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
             message.unknown_10_[length] = 0;
-            sprintf(message.unknown_10_, data_020f1244, text);
+            sprintf(message.unknown_10_, gStringFormat_020f1244, text);
         }
     }
 
@@ -117,7 +117,7 @@ extern "C" ARM int RunAppendQuestMessageCommand_0208d594(Script::Parameter* para
         if (length != 0) {
             message.unknown_14_ = (char*)data_02108fc0.pAllocator_0_->Allocate(length + 1);
             message.unknown_14_[length] = 0;
-            sprintf(message.unknown_14_, data_020f1244, text);
+            sprintf(message.unknown_14_, gStringFormat_020f1244, text);
         }
     }
 

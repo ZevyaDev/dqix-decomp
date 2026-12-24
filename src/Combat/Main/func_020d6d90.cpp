@@ -16,7 +16,7 @@ struct Struct_020d6d90 {
 
 struct Struct_020d6d90_2 { char unknown_0_[12]; };
 struct Struct_020ee230 { Struct_020d6d90_2 unknown_0_[6]; };
-extern const Struct_020ee230 data_020ee230;
+extern const Struct_020ee230 gStatusEffectFileNameTable_020ee230;
 
 struct Struct_020ee218 { int unknown_0_[6]; };
 extern const Struct_020ee218 data_020ee218;
@@ -41,7 +41,7 @@ extern "C" ARM int func_020d6d90(Struct_020d6d90_3* arg0, const void* arg1, Safe
 
     ((TextureArena*)(arg3))->Restore();
 
-    var1 = data_020ee230;
+    var1 = gStatusEffectFileNameTable_020ee230;
     var0 = data_020ee218;
 
     var2 = &var1.unknown_0_[0];

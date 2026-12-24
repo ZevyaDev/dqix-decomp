@@ -5,14 +5,14 @@
 
 struct Struct_02012fa4;
 
-extern char data_020f14d0[];
+extern char gArrowSpriteFileNameFormat_020f14d0[];
 
 // USA: LoadArrowSprites_02096604
 extern "C" ARM void LoadArrowSprites_02096604(char* arrowSprites, int allocator) {
     int i;
     char fileName[0x40];
     for (i = 0; i < 4; i++) {
-        sprintf(fileName, data_020f14d0, i);
+        sprintf(fileName, gArrowSpriteFileNameFormat_020f14d0, i);
         ((SPRSprite*)((struct Struct_02012fa4*)(arrowSprites + i * 0x88)))->Reset();
         ((SPRSprite*)((struct Struct_02012fa4*)(arrowSprites + i * 0x88)))->LoadAnimationFromFile((const char*)(fileName), (SafeAllocator*)(allocator));
     }

@@ -16,7 +16,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
-extern const char data_ov004_021707b0[];
+extern const char gQuestCodeFormat_ov004_021707b0[];
 struct Struct_ov004_02171048_5 { char unknown_0_[4]; char* unknown_4_; };
 extern Struct_ov004_02171048_5 data_ov004_02171048;
 
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov004_0216f4fc(void* arg0) {
     if (var5 != NULL) {
         char* var7 = (char*)var1 + Enum_ov004_0216f4fc_9088;
         var7 += Enum_ov004_0216f4fc_16384;
-        FormatToSizedBuffer_020c7170(var0, 0xd, data_ov004_021707b0, *(long long*)(var7 + 0x48));
+        FormatToSizedBuffer_020c7170(var0, 0xd, gQuestCodeFormat_ov004_021707b0, *(long long*)(var7 + 0x48));
 
         var2 = data_ov004_02171048.unknown_4_ + 0xe;
         var3 = var0;

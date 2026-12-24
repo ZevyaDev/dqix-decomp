@@ -31,8 +31,8 @@ extern "C" int AddEffectResource_02057e6c(void* effectManager, int effectId, Saf
 
 extern struct Struct_ov025_021eeff4 data_ov025_021eeff4;
 extern struct Struct_ov025_021eeff0 data_ov025_021eeff0;
-extern char data_ov025_021ef8e0[];
-extern char data_ov025_021ef8e9[];
+extern char gEffectNameFormatFormat_ov025_021ef8e0[];
+extern char gEffectCHRPathFormat_ov025_021ef8e9[];
 
 // USA: func_ov025_021eb204
 extern "C" ARM int func_ov025_021eb204(struct Struct_ov025_021e9778_2* arg0) {
@@ -54,9 +54,9 @@ extern "C" ARM int func_ov025_021eb204(struct Struct_ov025_021e9778_2* arg0) {
             struct Struct_ov025_021eeff0 var8 = data_ov025_021eeff0;
             char var9[0x40];
             char var10[0x40];
-            sprintf(var9, data_ov025_021ef8e0, var7.unknown_0_[var1->unknown_8_], var8.unknown_0_[var1->unknown_8_]);
+            sprintf(var9, gEffectNameFormatFormat_ov025_021ef8e0, var7.unknown_0_[var1->unknown_8_], var8.unknown_0_[var1->unknown_8_]);
             sprintf(var10, var9, var1->unknown_6_);
-            sprintf(var9, data_ov025_021ef8e9, var10);
+            sprintf(var9, gEffectCHRPathFormat_ov025_021ef8e9, var10);
             var1->unknown_0_ = var2->QueueLoadFile(var9, var4);
             if (var1->unknown_0_ != -1) {
                 var1->unknown_9_ = 2;

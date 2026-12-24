@@ -228,9 +228,9 @@ extern Struct_ov000_02183218 data_ov000_02183218;
 extern int data_ov000_02183b0c;
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
-extern const char data_ov000_02183b20[];
-extern const char data_ov000_02183b3b[];
-extern const char data_ov000_02183b55[];
+extern const char gCharacterAnimationArchivePath_ov000_02183b20[];
+extern const char gCompanionModelPathFormat_ov000_02183b3b[];
+extern const char gCharacterAnimationFileNameFormat_ov000_02183b55[];
 extern int gSoundEffectManager_02108760;
 
 extern "C" void SetPartyOrder_020114c0(char* gameState, int count, void* partyOrder);
@@ -508,7 +508,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     ZeroInitGPCPointer(&pair->pGPCFile);
     pair->ZeroInitializeMachine();
 
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, data_ov000_02183b20, outputBuffer, &length, outputCapacity, false, NULL)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, gCharacterAnimationArchivePath_ov000_02183b20, outputBuffer, &length, outputCapacity, false, NULL)) {
         outputBuffer += length;
         outputCapacity -= length;
 
@@ -531,7 +531,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                             partyMemberBase->obj3D_.Destroy();
                             unsigned char* npcCompanionRecord = *(unsigned char**)((char*)partyMemberBase + Enum_ov000_021688dc_452);
                             if (npcCompanionRecord != NULL) {
-                                sprintf(filename, data_ov000_02183b3b, npcCompanionRecord[Enum_ov000_021688dc_17]);
+                                sprintf(filename, gCompanionModelPathFormat_ov000_02183b3b, npcCompanionRecord[Enum_ov000_021688dc_17]);
                             }
                             allocator = (SafeAllocator*)(modelMemory + 4);
                             allocator->Reset();
@@ -540,7 +540,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                             LoadFileIntoMemory(filename, g_fileScratchSpace, &length);
                             outputBuffer = g_fileScratchSpace;
                         } else {
-                            sprintf(filename, data_ov000_02183b55, animationName);
+                            sprintf(filename, gCharacterAnimationFileNameFormat_ov000_02183b55, animationName);
                             allocator = (SafeAllocator*)(modelMemory + 0x52c);
                             DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &length, outputCapacity, filename);
                         }
@@ -558,7 +558,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                         if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)partyMemberBase)) {
                             ((TextureArena*)((char*)(modelMemory + 0xcc)))->Save();
                         } else {
-                            sprintf(filename, data_ov000_02183b55, extraAnimationName);
+                            sprintf(filename, gCharacterAnimationFileNameFormat_ov000_02183b55, extraAnimationName);
                             if (DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &length, outputCapacity, filename)) {
                                 ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&extraLoadInfo);
                                 extraLoadInfo.allocator = (SafeAllocator*)(modelMemory + 0x540);

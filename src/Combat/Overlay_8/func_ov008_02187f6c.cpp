@@ -37,7 +37,7 @@ struct Struct_02081870_2;
 extern "C" void OpenTextWindow_0205d304(Struct_02081870_2* windowManager, char* text, int, int, int, int, int);
 extern "C" void func_02041f50(char*, char*);
 extern "C" int func_020d2ff0(const char*);
-extern char data_ov008_0218c0d5[];
+extern char gProfileTitlePathFormat_ov008_jpn_0218c0d5[];
 #else
 extern "C" void OpenTextWindow_0205d304(Struct_02081870_2* windowManager, char* text, int, int, int, int, int, int);
 #endif
@@ -47,8 +47,8 @@ extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 
-extern char data_ov008_0218b465[];
-extern char data_ov008_0218b47c[];
+extern char gProfileTitlePathFormat_ov008_0218b465[];
+extern char gProfileTitleFileNameFormat_ov008_0218b47c[];
 
 struct Struct_02081870_2
 {
@@ -138,7 +138,7 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
     #if defined(jpn)
             Struct_ov008_02187f6c_3* var1 = (Struct_ov008_02187f6c_3*)GameState::GetInstance()->GetProtagonist();
             char* var2 = arg0->unknown_b8_ + 0x780;
-            GetStringFromNAT(var2, data_ov008_0218c0d5, arg1->unknown_12_7_, var1->unknown_150_->unknown_49c_.unknown_0_0_, 1);
+            GetStringFromNAT(var2, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg1->unknown_12_7_, var1->unknown_150_->unknown_49c_.unknown_0_0_, 1);
             char var3[0x80];
             __clear(var3, sizeof(var3));
             func_02041f50(var2, var3);
@@ -158,8 +158,8 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
                 char var11[0x40];
                 __clear(var11, sizeof(var11));
                 __clear(var10, sizeof(var10));
-                sprintf(var11, data_ov008_0218b465, var7->unknown_150_->unknown_49c_.unknown_0_0_);
-                sprintf(var10, data_ov008_0218b47c, var7->unknown_150_->unknown_49c_.unknown_0_0_);
+                sprintf(var11, gProfileTitlePathFormat_ov008_0218b465, var7->unknown_150_->unknown_49c_.unknown_0_0_);
+                sprintf(var10, gProfileTitleFileNameFormat_ov008_0218b47c, var7->unknown_150_->unknown_49c_.unknown_0_0_);
                 void* var12 = ExtractFileFromGP2((const char*)(var11), (const char*)(var10), (unsigned int*)(&var9));
                 if (var12 != NULL)
                     GetStringFromNAT((char*)(var8), (void*)(var12), var9, (short)arg1->unknown_12_7_);
@@ -215,7 +215,7 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
 #if defined(jpn)
             Struct_ov008_02187f6c_3* var18 = (Struct_ov008_02187f6c_3*)GameState::GetInstance()->GetProtagonist();
             char* var19 = arg0->unknown_b8_ + 0x780;
-            GetStringFromNAT(var19, data_ov008_0218c0d5, arg1->unknown_12_7_, var18->unknown_150_->unknown_49c_.unknown_0_0_, 1);
+            GetStringFromNAT(var19, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg1->unknown_12_7_, var18->unknown_150_->unknown_49c_.unknown_0_0_, 1);
             char var20[0x80];
             __clear(var20, sizeof(var20));
             func_02041f50(var19, var20);
@@ -235,8 +235,8 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
             char var28[0x40];
             __clear(var28, sizeof(var28));
             __clear(var27, sizeof(var27));
-            sprintf(var28, data_ov008_0218b465, var24->unknown_150_->unknown_49c_.unknown_0_0_);
-            sprintf(var27, data_ov008_0218b47c, var24->unknown_150_->unknown_49c_.unknown_0_0_);
+            sprintf(var28, gProfileTitlePathFormat_ov008_0218b465, var24->unknown_150_->unknown_49c_.unknown_0_0_);
+            sprintf(var27, gProfileTitleFileNameFormat_ov008_0218b47c, var24->unknown_150_->unknown_49c_.unknown_0_0_);
             void* var29 = ExtractFileFromGP2((const char*)(var28), (const char*)(var27), (unsigned int*)(&var26));
             if (var29 != NULL)
                 GetStringFromNAT((char*)(var25), (void*)(var29), var26, (short)arg1->unknown_12_7_);

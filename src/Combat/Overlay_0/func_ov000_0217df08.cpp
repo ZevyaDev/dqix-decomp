@@ -86,8 +86,8 @@ extern "C" void func_ov000_0217c638(Struct_ov000_0217df08_9* arg0, int arg1, int
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217df08_9* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 #endif
 
-extern const char data_ov000_02184070[];
-extern const char data_ov000_0218408a[];
+extern const char gEnemyStatusMessagePath_ov000_02184070[];
+extern const char gEnemyStatusMessageFileName_ov000_0218408a[];
 
 #if defined(jpn)
 struct Struct_ov000_0217df08_3 {
@@ -130,7 +130,7 @@ extern "C" void func_020474a8(Struct_ov000_0217df08_4*, int, char*, char*);
 extern "C" void StartMessage_0204500c(Struct_ov000_0217df08_4*, char*, int);
 extern "C" void func_ov000_0217c638(Struct_ov000_0217df08_5* arg0, int arg1, int arg2);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217df08_5* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
-extern const char data_ov000_021851cc[];
+extern const char gEnemyStatusMessagePath_ov000_jpn_021851cc[];
 
 // USA: func_ov000_0217df08
 extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_5* arg0, int arg1, int arg2) {
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_5* arg0, int arg1,
             var2->RemoveTask(arg0->unknown_90c_);
             arg0->unknown_90c_ = -1;
         }
-        arg0->unknown_90c_ = var2->QueueLoadFile(data_ov000_021851cc, 0);
+        arg0->unknown_90c_ = var2->QueueLoadFile(gEnemyStatusMessagePath_ov000_jpn_021851cc, 0);
         arg0->unknown_1fa8_++;
     } else if (arg0->unknown_1fa8_ == 1) {
         if (var2->GetTaskStatus(arg0->unknown_90c_) != 0) {
@@ -257,7 +257,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
             var24->RemoveTask(arg0->unknown_90c_);
             arg0->unknown_90c_ = -1;
         }
-        arg0->unknown_90c_ = var24->QueueLoadFileInGP2(data_ov000_02184070, data_ov000_0218408a, 0);
+        arg0->unknown_90c_ = var24->QueueLoadFileInGP2(gEnemyStatusMessagePath_ov000_02184070, gEnemyStatusMessageFileName_ov000_0218408a, 0);
         arg0->unknown_1d70_++;
     } else if (arg0->unknown_1d70_ == 1) {
         if (var24->GetTaskStatus(arg0->unknown_90c_) != 0) {

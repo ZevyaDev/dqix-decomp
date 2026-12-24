@@ -77,8 +77,8 @@ __sinit_ov014_02189510 kind:function(arm,size=0x88) addr:0x02189510
 .p__sinit_ov014_02189510 kind:data(word) addr:0x02189598
 data_ov014_021895a0 kind:data(any) addr:0x021895a0
 data_ov014_021895b0 kind:data(any) addr:0x021895b0
-data_ov014_021895c8 kind:data(any) addr:0x021895c8
-data_ov014_021895ce kind:data(any) addr:0x021895ce
+gStandAnimationName_ov014_021895c8 kind:data(any) addr:0x021895c8
+gRunAnimationName_ov014_021895ce kind:data(any) addr:0x021895ce
 data_ov014_021895d5 kind:data(any) addr:0x021895d5
 data_ov014_021895ed kind:data(any) addr:0x021895ed
 data_ov014_02189603 kind:data(any) addr:0x02189603
@@ -93,7 +93,7 @@ data_ov014_02189686 kind:data(any) addr:0x02189686
 data_ov014_0218968c kind:data(any) addr:0x0218968c
 data_ov014_02189692 kind:data(any) addr:0x02189692
 data_ov014_021896a7 kind:data(any) addr:0x021896a7
-data_ov014_021896bc kind:data(any) addr:0x021896bc
+gDefeatedMonsterListEmblemBGPath_ov014_021896bc kind:data(any) addr:0x021896bc
 data_ov014_021896d4 kind:data(any) addr:0x021896d4
 data_ov014_021896d4_dup kind:data(any) addr:0x021896d4
 data_ov014_0218970c kind:data(any) addr:0x0218970c
@@ -103,8 +103,8 @@ data_ov014_0218974d kind:data(any) addr:0x0218974d
 data_ov014_02189754 kind:data(any) addr:0x02189754
 data_ov014_0218976a kind:data(any) addr:0x0218976a
 data_ov014_02189784 kind:data(any) addr:0x02189784
-data_ov014_02189795 kind:data(any) addr:0x02189795
-data_ov014_021897ac kind:data(any) addr:0x021897ac
+gDefeatedMonsterListTitleBGPath_ov014_02189795 kind:data(any) addr:0x02189795
+gDefeatedMonsterListBGPath_ov014_021897ac kind:data(any) addr:0x021897ac
 data_ov014_021897c4 kind:data(any) addr:0x021897c4
 data_ov014_021897cc kind:data(any) addr:0x021897cc
 data_ov014_021897dc kind:data(any) addr:0x021897dc

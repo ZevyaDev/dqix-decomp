@@ -64,7 +64,7 @@ struct Struct_ov000_0215767c_2 {
     int unknown_8eb0_;
 };
 
-extern char data_ov000_021838c1[];
+extern char gBattleRandomName_ov000_021838c1[];
 
 extern "C" void func_ov000_0215d090(Struct_ov000_0215767c_2* arg0);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -119,6 +119,6 @@ extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
     }
     arg0->unknown_8e94_ = 0;
     arg0->unknown_8eb0_ = 1;
-    InitRandom(&arg0->unknown_0_, GetCurrentTimestamp(), data_ov000_021838c1, 1);
+    InitRandom(&arg0->unknown_0_, GetCurrentTimestamp(), gBattleRandomName_ov000_021838c1, 1);
     memset(arg0->unknown_8de0_, -1, sizeof(arg0->unknown_8de0_));
 }

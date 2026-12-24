@@ -51,10 +51,10 @@ struct Struct_02040774_2;
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*, int, int, int);
 extern "C" int fix32_Divide(int, int);
 
-extern char data_ov015_021940c0;
-extern char data_ov015_021940db;
-extern char data_ov015_021940e1;
-extern char data_ov015_021940e7;
+extern char gPCModelArchivePath_ov015_021940c0;
+extern char gWaistNodeName_ov015_021940db;
+extern char gRightLowerArmNodeName_ov015_021940e1;
+extern char gLeftLowerArmNodeName_ov015_021940e7;
 extern int data_ov015_02193d48[];
 extern char data_ov015_021940ed;
 
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov015_0218cc24(Struct_ov015_0218cc24_2* arg0) {
     GPCReadPair var9;
     char var10[0x80];
     InitGPCReadPair_02079a3c(&var9);
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var9.pGPCFile, &var9.machine, &data_ov015_021940c0, var7, &var6, var8, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var9.pGPCFile, &var9.machine, &gPCModelArchivePath_ov015_021940c0, var7, &var6, var8, false, 0)) {
         var7 += var6;
         var8 -= var6;
         for (int var11 = 0; var11 < 10; var11++) {
@@ -143,12 +143,12 @@ extern "C" ARM int func_ov015_0218cc24(Struct_ov015_0218cc24_2* arg0) {
                     if (var13->unknown_8_4_ == 4) {
                         SetObject3DPosition_020407b4((Struct_02040774_2*)&arg0->unknown_24_[var11], 0, 0, 0);
                         if (var20) {
-                            arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&data_ov015_021940db);
+                            arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&gWaistNodeName_ov015_021940db);
                         }
                     } else if (var13->unknown_8_4_ == 6) {
                         SetObject3DPosition_020407b4((Struct_02040774_2*)&arg0->unknown_24_[var11], 0, 0, 0);
                         if (var20) {
-                            arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&data_ov015_021940e1);
+                            arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&gRightLowerArmNodeName_ov015_021940e1);
                         }
                         arg0->unknown_54_ = 1;
                     } else {
@@ -158,7 +158,7 @@ extern "C" ARM int func_ov015_0218cc24(Struct_ov015_0218cc24_2* arg0) {
                             int var23 = (int)(((long long)var21 * -1638LL + 0x800) >> 12);
                             SetObject3DPosition_020407b4((Struct_02040774_2*)&arg0->unknown_24_[var11], var22, var23, 0);
                             if (var20) {
-                                arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&data_ov015_021940e7);
+                                arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&gLeftLowerArmNodeName_ov015_021940e7);
                             }
                         } else {
                             short var24 = arg0->unknown_40_;
@@ -166,7 +166,7 @@ extern "C" ARM int func_ov015_0218cc24(Struct_ov015_0218cc24_2* arg0) {
                             int var26 = (int)(((long long)var24 * -1638LL + 0x800) >> 12);
                             SetObject3DPosition_020407b4((Struct_02040774_2*)&arg0->unknown_24_[var11], var25, var26, 0);
                             if (var20) {
-                                arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&data_ov015_021940e1);
+                                arg0->unknown_50_ = ((Model3D*)var20)->GetBoneIndex(&gRightLowerArmNodeName_ov015_021940e1);
                             }
                         }
                     }

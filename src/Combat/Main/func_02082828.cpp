@@ -89,7 +89,7 @@ extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 extern "C" void func_02082d38(Struct_02082828*, Struct_02082828*);
 extern "C" void func_02083508(Struct_02082828_2*);
 extern "C" void GetMACAddress_020c99ac(void*);
-extern char data_020f1010[];
+extern char gDefaultPartyMemberNameFormat_020f1010[];
 extern char gStringFormat_020ef078[];
 
 #if defined(jpn)
@@ -189,7 +189,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     GetMACAddress_020c99ac(macAddress);
     int firstLetterIndex = (macAddress[0] + macAddress[2] + macAddress[4]) % 26;
     int secondLetterIndex = (macAddress[1] + macAddress[3] + macAddress[5]) % 26;
-    sprintf(defaultName, data_020f1010, (signed char)(firstLetterIndex + 65), (signed char)(secondLetterIndex + 65));
+    sprintf(defaultName, gDefaultPartyMemberNameFormat_020f1010, (signed char)(firstLetterIndex + 65), (signed char)(secondLetterIndex + 65));
 #endif
     sprintf(memberData->name_3c_, gStringFormat_020ef078, defaultName);
     memberData->unknown_956_ = 0;

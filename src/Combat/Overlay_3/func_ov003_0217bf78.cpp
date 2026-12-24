@@ -54,10 +54,10 @@ extern "C" int func_ov003_0217c2a0(int arg0);
 extern "C" void func_ov003_0217cb3c(Struct_ov003_0217bf78_2 *arg0, int arg1, int arg2);
 extern "C" void LoadExtraSoundSet_0205ebc0(void *manager, int soundSetToLoad, int soundSet);
 
-extern char data_ov003_02180bef[];
+extern char gEnemyModelArchivePath_ov003_02180bef[];
 extern char data_ov003_02180cf8[];
 extern char data_ov003_02180d08[];
-extern char data_ov003_02180c07[];
+extern char gEnemyAppearanceBGPath_ov003_02180c07[];
 extern Vector3i data_ov003_02180ce0;
 extern int data_ov003_02180cec[3];
 extern int gSoundEffectManager_02108760;
@@ -69,9 +69,9 @@ extern "C" ARM void func_ov003_0217bf78(Struct_ov003_0217bf78_2 *arg0) {
 
     if (arg0->unknown_141_ == 0) {
         GameState *var2          = GameState::GetInstance();
-        arg0->unknown_130_            = var0->QueueLoadFileInGP2(data_ov003_02180bef, data_ov003_02180cf8, 0);
+        arg0->unknown_130_            = var0->QueueLoadFileInGP2(gEnemyModelArchivePath_ov003_02180bef, data_ov003_02180cf8, 0);
         arg0->unknown_138_            = var0->QueueLoadFile(data_ov003_02180d08, 0);
-        arg0->unknown_134_            = var0->QueueLoadFile(data_ov003_02180c07, 0);
+        arg0->unknown_134_            = var0->QueueLoadFile(gEnemyAppearanceBGPath_ov003_02180c07, 0);
         Struct_ov003_0217bf78 *var3 = (Struct_ov003_0217bf78*)func_020100bc(var2);
         DisableCameraFollow_020a27a0(var3);
         EnableCameraTurning_020a27ac(var3);

@@ -30,7 +30,7 @@ struct BGLayer_02020cb8_3;
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, unsigned char c, int d);
 
 extern char data_ov020_0218dce2;
-extern char data_ov020_0218dcf8;
+extern char gLevelFiveLogoBGPath_ov020_0218dcf8;
 
 struct Struct_ov020_0218d32c {
     unsigned char unknown_0_[0x1c];
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov020_0218d32c(struct Struct_ov020_0218d32c_2* arg0, in
     if (arg1 == 1) {
         LoadFileIntoMemory((const char*)&data_ov020_0218dce2, (void*)&g_fileScratchSpace, &var1);
     } else {
-        LoadFileIntoMemory((const char*)&data_ov020_0218dcf8, (void*)&g_fileScratchSpace, &var1);
+        LoadFileIntoMemory((const char*)&gLevelFiveLogoBGPath_ov020_0218dcf8, (void*)&g_fileScratchSpace, &var1);
     }
 
     int var9 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)&g_fileScratchSpace));

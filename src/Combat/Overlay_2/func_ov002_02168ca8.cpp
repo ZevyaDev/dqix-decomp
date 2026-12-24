@@ -6,7 +6,7 @@
 #endif
 
 extern "C" int func_020d2ff0(const char* arg0);
-extern char data_ov002_0216d2fc[];
+extern char gStringFormat_ov002_0216d2fc[];
 
 struct Struct_ov002_02168ca8 { int unknown_0_; char* pText_4_; int unknown_8_; };
 struct Struct_ov002_02168ca8_2 {
@@ -31,5 +31,5 @@ extern "C" ARM void CopyAccoladeEntry_ov002_02168ca8(Struct_ov002_02168ca8_2* en
     const char* text = source->pText_4_;
     if (text == 0) return;
     memset(entry->textBuffer_44_, 0, sizeof(entry->textBuffer_44_));
-    sprintf(entry->textBuffer_44_ + func_020d2ff0((const char*)entry->textBuffer_44_), data_ov002_0216d2fc, text);
+    sprintf(entry->textBuffer_44_ + func_020d2ff0((const char*)entry->textBuffer_44_), gStringFormat_ov002_0216d2fc, text);
 }

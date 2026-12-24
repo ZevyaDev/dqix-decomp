@@ -71,15 +71,15 @@ data_ov008_0218bf78 kind:data(any) addr:0x0218bf78
 @996 kind:data(any) addr:0x0218bf84 local
 data_ov008_0218b340 kind:data(any) addr:0x0218bfc4
 data_ov008_0218b3b8 kind:data(any) addr:0x0218c03c
-data_ov008_0218c060 kind:data(any) addr:0x0218c060
-data_ov008_0218c064 kind:data(any) addr:0x0218c064
+gStringFormat_ov008_0218b3e0 kind:data(any) addr:0x0218c060
+gClearAccoladeScriptPath_ov008_0218b3e4 kind:data(any) addr:0x0218c064
 data_ov008_0218c080 kind:data(any) addr:0x0218c080
-data_ov008_0218c09d kind:data(any) addr:0x0218c09d
-data_ov008_0218c0bc kind:data(any) addr:0x0218c0bc
-data_ov008_0218c0d5 kind:data(any) addr:0x0218c0d5
+gFallbackAccoladeScriptPath_ov008_0218b41d kind:data(any) addr:0x0218c09d
+gBattleRecordsStringPath_ov008_jpn_0218c0bc kind:data(any) addr:0x0218c0bc
+gProfileTitlePathFormat_ov008_jpn_0218c0d5 kind:data(any) addr:0x0218c0d5
 data_ov008_0218c0f0 kind:data(any) addr:0x0218c0f0
 data_ov008_0218c0f1 kind:data(any) addr:0x0218c0f1
-data_ov008_0218b495 kind:data(any) addr:0x0218c0f6
+gStandAnimationName_ov008_0218b495 kind:data(any) addr:0x0218c0f6
 data_ov008_0218c0fc kind:data(any) addr:0x0218c0fc
 gProfileTitlePathFormat_ov008_0218b4c8 kind:data(any) addr:0x0218c110
 gPlayerDetailsStringPath_ov008_0218b4f2 kind:data(any) addr:0x0218c12b
@@ -88,4 +88,4 @@ gPlayerDetailsSpritePath_ov008_0218b52d kind:data(any) addr:0x0218c154
 gProfileStringPath_ov008_0218b544 kind:data(any) addr:0x0218c16b
 data_ov008_0218c184 kind:data(any) addr:0x0218c184
 data_ov008_0218c196 kind:data(any) addr:0x0218c196
-data_ov008_0218c1aa kind:data(any) addr:0x0218c1aa
+gPalsPastAndPresentMenuFileName_ov008_0218b594 kind:data(any) addr:0x0218c1aa

@@ -61,10 +61,7 @@ void func_ov001_0215acd4(int arg0);
 
 extern "C" void* func_0203d004(void* arg0);
 
-#if defined(jpn)
-#define data_ov001_02164bd1 data_ov001_02166171
-#endif
-extern char data_ov001_02164bd1[];
+extern char gStandAnimationName_ov001_02164bd1[];
 
 // USA: func_ov001_02154974
 extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
@@ -90,7 +87,7 @@ extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
                     const char* var10 = (const char*)var8->activeAnimationRecord_;
                     var8->RemoveAnimationPackageByID(3);
                     if (var8->MaybeSetRegularAnimation(var10, var9) == false) {
-                        var8->MaybeSetRegularAnimation(data_ov001_02164bd1, 0);
+                        var8->MaybeSetRegularAnimation(gStandAnimationName_ov001_02164bd1, 0);
                     }
                 }
             }

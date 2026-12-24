@@ -20,7 +20,7 @@ extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setu
 extern "C" void InsertAfterQueueHead_02046a3c(Queue_02046a3c_2* queue, QueueNode_02046a3c* node);
 extern "C" void SetupAttributesMenu_ov004_021633ac(SafeAllocator* allocator, void* menu);
 extern char gSoundEffectManager_02108760;
-extern char data_020f233d;
+extern char gAttributesMenuFileName_020f233d;
 
 // USA: OpenAttributesMenu_020d79e0
 extern "C" ARM void OpenAttributesMenu_020d79e0(void* menu, int memberIndex) {
@@ -31,7 +31,7 @@ extern "C" ARM void OpenAttributesMenu_020d79e0(void* menu, int memberIndex) {
     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
     ResetMenuTask_ov017_021b2174(reinterpret_cast<unsigned char*>(menuTask));
     menuTask->memberIndex_4c_ = memberIndex;
-    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_020f233d);
+    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gAttributesMenuFileName_020f233d);
     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupAttributesMenu_ov004_021633ac, OVERLAY_ID(4));
     InsertAfterQueueHead_02046a3c(queue, (QueueNode_02046a3c*)menuTask);
 }

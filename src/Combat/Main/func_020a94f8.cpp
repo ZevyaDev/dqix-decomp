@@ -13,7 +13,7 @@ struct Struct_020a94f8_2 {
     int unknown_0_;
     Struct_020a94f8 unknown_4_;
 };
-extern char data_020f1be8;
+extern char gOldSaveFormatVersion_020f1be8;
 
 // USA: func_020a94f8
 extern "C" ARM int func_020a94f8(struct Struct_020a94f8_2* arg0, int arg1) {
@@ -22,7 +22,7 @@ extern "C" ARM int func_020a94f8(struct Struct_020a94f8_2* arg0, int arg1) {
         return 0;
     }
     GameState* var1 = GameState::GetInstance();
-    if (strcmp(arg0->unknown_4_.unknown_4_, &data_020f1be8) == 0) {
+    if (strcmp(arg0->unknown_4_.unknown_4_, &gOldSaveFormatVersion_020f1be8) == 0) {
         var1->unknown_5cc8_ = arg1 ? 3 : 2;
         return 0;
     }

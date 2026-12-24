@@ -30,7 +30,7 @@ struct Struct_ov004_021707e8_9 { char unknown_0_[0x10]; int unknown_20_; char un
 struct Struct_ov004_021707e8_9 { char unknown_0_[0x20]; int unknown_20_; int unknown_24_; };
 #endif
 extern Struct_ov004_021707e8_9 data_ov004_021707e8;
-extern char data_ov004_02170542;
+extern char gAttributesMenuBGPath_ov004_02170542;
 
 // USA: func_ov004_02163144
 extern "C" ARM int func_ov004_02163144() {
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov004_02163144() {
     if (data_ov004_021707e8.unknown_24_ == 0) {
         *(int*)0x4001010 = 0;
         *(int*)0x4001014 = 0;
-        data_ov004_021707e8.unknown_20_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&data_ov004_02170542), (SafeAllocator*)(0));
+        data_ov004_021707e8.unknown_20_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gAttributesMenuBGPath_ov004_02170542), (SafeAllocator*)(0));
         data_ov004_021707e8.unknown_24_ = data_ov004_021707e8.unknown_24_ + 1;
     } else if (data_ov004_021707e8.unknown_24_ == 1) {
         if (((BackgroundLoader*)(var1))->GetTaskStatus((int)(data_ov004_021707e8.unknown_20_))) {

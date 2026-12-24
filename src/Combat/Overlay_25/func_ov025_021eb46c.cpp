@@ -58,9 +58,9 @@ struct Struct_ov025_021e267c_3;
 struct Struct_ov025_021e267c_2;
 extern "C" void func_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
 
-extern char data_ov025_021ef8fc[];
-extern char data_ov025_021ef916[];
-extern char data_ov025_021ef91f[];
+extern char gCompanionMagicAnimationPath_ov025_021ef8fc[];
+extern char gCharacterMagicAnimationFileNameFormat_ov025_021ef916[];
+extern char gCharacterAnimationArchivePath_ov025_021ef91f[];
 extern Struct_ov025_021e9778* data_ov025_021ef994;
 
 // USA: func_ov025_021eb46c
@@ -91,12 +91,12 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                 if (var11 && var10 != NULL) {
                     int var12 = var10->unknown_150_ != NULL ? var10->unknown_150_->unknown_56b_0_ : 0;
                     if (var12 == 1) {
-                        sprintf(var1, data_ov025_021ef8fc);
+                        sprintf(var1, gCompanionMagicAnimationPath_ov025_021ef8fc);
                         arg0->unknown_1cc_ = var5->QueueLoadFile(var1, var7);
                     } else {
                         FormatPartyMemberAnimationName_02072c9c(var9, var0);
-                        sprintf(var1, data_ov025_021ef916, var0);
-                        arg0->unknown_1cc_ = var5->QueueLoadFileInGP2(data_ov025_021ef91f, var1, var7);
+                        sprintf(var1, gCharacterMagicAnimationFileNameFormat_ov025_021ef916, var0);
+                        arg0->unknown_1cc_ = var5->QueueLoadFileInGP2(gCharacterAnimationArchivePath_ov025_021ef91f, var1, var7);
                     }
                 }
             }

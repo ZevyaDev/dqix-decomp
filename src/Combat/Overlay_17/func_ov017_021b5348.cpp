@@ -27,7 +27,7 @@ struct Struct_02013fb4;
 extern "C" void RunFieldMonsterDataScript_0206ee80(void* fieldMonsterList, void* monsterAllocator, struct Struct_02013fb4* fileData, int fileSize, void* monsterIds, short monsterIdCount);
 extern "C" void func_ov017_021b5648(void* arg0);
 
-extern char data_ov017_021d7bdc;
+extern char gMonsterBattleDataOverridesPath_ov017_021d7bdc;
 
 struct Struct_ov017_021b5348_2 {
     char unknown_0_[8];
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov017_021b5348(struct Struct_ov017_021b5348_2* arg0) {
     arg0->unknown_c_ = -1;
     int var8 = 0;
     if (((struct Struct_ov017_021b5348*)var0)->unknown_308_ > var8) {
-        arg0->unknown_c_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&data_ov017_021d7bdc), (SafeAllocator*)(0));
+        arg0->unknown_c_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gMonsterBattleDataOverridesPath_ov017_021d7bdc), (SafeAllocator*)(0));
         arg0->unknown_10_ = 8;
     } else {
         func_ov017_021b5648(arg0);

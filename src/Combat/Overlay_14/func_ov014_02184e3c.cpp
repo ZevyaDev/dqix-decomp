@@ -6,8 +6,8 @@ struct Struct_02097054_6;
 struct Struct_02097054_5;
 extern "C" struct Struct_02097054_6* func_02097224(struct Struct_02097054_5* arg0, int arg1);
 
-extern const char data_ov014_021895c8[];
-extern const char data_ov014_021895ce[];
+extern const char gStandAnimationName_ov014_021895c8[];
+extern const char gRunAnimationName_ov014_021895ce[];
 
 // USA: func_ov014_02184e3c
 extern "C" ARM void func_ov014_02184e3c(unsigned char* arg0) {
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov014_02184e3c(unsigned char* arg0) {
 
     var0 = *(unsigned char**)(arg0 + 0x40);
     char* var3 = *(char**)(var0 + 0x14);
-    if (var3 != NULL && strcmp(data_ov014_021895c8, var3) != 0 && strcmp(data_ov014_021895ce, var3) != 0) {
+    if (var3 != NULL && strcmp(gStandAnimationName_ov014_021895c8, var3) != 0 && strcmp(gRunAnimationName_ov014_021895ce, var3) != 0) {
         return;
     }
 

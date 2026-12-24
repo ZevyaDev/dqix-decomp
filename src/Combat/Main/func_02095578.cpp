@@ -15,7 +15,7 @@ extern "C" ARM void RunZoneQuestScript_0209562c(struct Struct_02095578* questMan
 extern "C" void* GetZone3D_02012fe4();
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
-extern int data_020f1474;
+extern int gQuestRecordsPath_020f1474;
 extern char data_02109418[] __attribute__((aligned(4)));
 
 struct Struct_02095578_2 {
@@ -48,7 +48,7 @@ extern "C" ARM int LoadZoneQuestRecords_02095578(void) {
     storyChapter = GetStoryChapter_0201079c((char*)gameState);
     storyStep = GetStoryStep_020107d0((char*)gameState);
     BackgroundLoader::AddLockGlobal();
-    sprintf(path, (const char*)&data_020f1474);
+    sprintf(path, (const char*)&gQuestRecordsPath_020f1474);
     fileData = LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
     if (fileData != NULL) {
         RunZoneQuestScript_0209562c(questManager, (int)allocator, (struct Struct_02013fb4*)fileData, fileSize, zoneId, storyChapter, storyStep);

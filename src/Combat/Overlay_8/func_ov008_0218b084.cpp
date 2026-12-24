@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov008_0218b594 data_ov008_0218c1aa
 #else
 #define R(j,u) (u)
 #endif
@@ -23,7 +22,7 @@ extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void func_ov004_0216aa70(SafeAllocator* arg0, void* arg1);
-extern char data_ov008_0218b594;
+extern char gPalsPastAndPresentMenuFileName_ov008_0218b594;
 
 struct Struct_ov008_0218b084 {
     char unknown_0_[0x2a8];
@@ -87,7 +86,7 @@ extern "C" ARM void func_ov008_0218b084(Struct_ov008_0218b084* arg0) {
         unsigned char* var4 = *(unsigned char**)((char*)var0 + R(0x392c,0x3b4c));
         var3 = *(Queue_0201bdac_2**)((char*)var0 + R(0x34ec,0x36fc));
         ResetMenuTask_ov017_021b2174(var4);
-        SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var4, &data_ov008_0218b594);
+        SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var4, &gPalsPastAndPresentMenuFileName_ov008_0218b594);
         SetMenuTaskSetupFunction_ov017_021b2bd0(var4, (int)func_ov004_0216aa70, OVERLAY_ID(4));
         AppendToQueue_020469b4(var3, (QueueNode_0201bdac*)var4);
     }

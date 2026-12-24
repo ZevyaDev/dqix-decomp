@@ -83,10 +83,7 @@ extern "C" void AttachPartyMemberData_02053c4c(char*, char*);
 extern "C" void AssignPartyMemberData_02053c74(char*, int);
 extern "C" void func_ov017_0218f57c(void*, int);
 extern "C" int QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
-#if defined(jpn)
-#define data_ov017_021d73a4 data_ov017_021d7804
-#endif
-extern const char data_ov017_021d73a4[];
+extern const char gStandAnimationName_ov017_021d73a4[];
 
 static inline Struct_ov017_0218f064_8* inline_ov017_0218f064_2(GameResources* arg0) { SDK_NULL_ASSERT(arg0); return ((Struct_ov017_0218f064_9*)arg0)->unknown_2cc_; }
 
@@ -205,7 +202,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     partyMember->unknown_b4_ = 0x189;
     partyMember->unknown_0_.SetHeight(0x1800);
     partyMember->unknown_0_.SetRadius(0x1000);
-    partyMember->unknown_0_.MaybeSetRegularAnimation(data_ov017_021d73a4, 0);
+    partyMember->unknown_0_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d73a4, 0);
     partyMember->unknown_0_.position_ = zoneEntry->unknown_10_;
     SetObject3DRotation_0203db34((unsigned char*)partyMember, partyMember->unknown_0_.rotation_.x, zoneEntry->unknown_1c_, partyMember->unknown_0_.rotation_.z);
     SetMotion_02033b88((Struct_02010604*)partyMember, 0);
@@ -222,7 +219,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
 }
 
 #if defined(jpn)
-#undef data_ov017_021d73a4
+#undef gStandAnimationName_ov017_021d73a4
 #endif
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

@@ -22,8 +22,8 @@ struct Struct_ov004_02163944_4 {
 };
 struct Struct_ov004_02162dd8 { int unknown_0_; SafeAllocator unknown_4_; };
 extern Struct_ov004_02171010_2 gTreasureMapScreen_ov004_02171010;
-extern char data_ov004_0217055c[];
-extern char data_ov004_02170572[];
+extern char gTreasureMapNounTablePath_ov004_0217055c[];
+extern char gTreasureMapNounTableFileName_ov004_02170572[];
 #if defined(jpn)
 #define func_ov004_0216342c func_ov004_02163a20
 extern "C" {
@@ -85,7 +85,7 @@ extern "C" ARM int func_ov004_02163944(void* arg0) {
     InitNounTable_020e526c(gTreasureMapScreen_ov004_02171010.unknown_8_);
     BackgroundLoader::AddLockGlobal();
     unsigned int var8 = 0;
-    void* var9 = ExtractFileFromGP2((const char*)(data_ov004_0217055c), (const char*)(data_ov004_02170572), (unsigned int*)(&var8));
+    void* var9 = ExtractFileFromGP2((const char*)(gTreasureMapNounTablePath_ov004_0217055c), (const char*)(gTreasureMapNounTableFileName_ov004_02170572), (unsigned int*)(&var8));
     LoadNounTable_020e5604(gTreasureMapScreen_ov004_02171010.unknown_8_, &var7->unknown_4_, var9, var8);
     BackgroundLoader::RemoveLockGlobal();
 #endif

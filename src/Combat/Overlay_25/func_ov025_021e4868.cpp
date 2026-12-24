@@ -16,7 +16,7 @@ struct Struct_ov008_021870e4;
 extern int data_ov025_021ef988;
 
 struct Struct_ov025_021eef58 { const char* animationNames_0_[8]; };
-extern struct Struct_ov025_021eef58 data_ov025_021eef58;
+extern struct Struct_ov025_021eef58 gWaitSkipAnimationNames_ov025_021eef58;
 
 struct Struct_ov025_021e4868 { char unknown_0_[8]; unsigned char selector_8_; char unknown_9_; short progressThreshold_a_; };
 
@@ -74,7 +74,7 @@ extern "C" ARM int RunBACTWaitForAnimationCommand_ov025_021e4868(struct Struct_o
     if (!animationName) {
         goto ReturnZero;
     }
-    selection.animationNames_0_ = data_ov025_021eef58;
+    selection.animationNames_0_ = gWaitSkipAnimationNames_ov025_021eef58;
     {
         const char** animationNames = selection.animationNames_0_.animationNames_0_;
         for (i = 0; i < 8; i++, animationNames++) {

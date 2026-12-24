@@ -94,6 +94,6 @@ gProfileSpriteFileName_ov012_0218b2c2 kind:data(any) addr:0x0218b2c2
 gProfileSharedSpritePath_ov012_0218b2d3 kind:data(any) addr:0x0218b2d3
 data_ov012_0218b2ea kind:data(any) addr:0x0218b2ea
 data_ov012_0218b303 kind:data(any) addr:0x0218b303
-data_ov012_0218b305 kind:data(any) addr:0x0218b305
-data_ov012_0218b310 kind:data(any) addr:0x0218b310
-data_ov012_0218b312 kind:data(any) addr:0x0218b312
+gProfileBirthdayFormat_ov012_0218b305 kind:data(any) addr:0x0218b305
+gSpaceText_ov012_0218b310 kind:data(any) addr:0x0218b310
+gPageTag_ov012_0218b312 kind:data(any) addr:0x0218b312

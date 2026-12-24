@@ -89,7 +89,7 @@ data_ov027_021dd8b8 kind:data(any) addr:0x021dd8b8
 data_ov027_021dd8c4 kind:data(any) addr:0x021dd8c4
 data_ov027_021dd8e0 kind:data(any) addr:0x021dd8e0
 data_ov027_021dd8e4 kind:data(any) addr:0x021dd8e4
-data_ov027_021dd8e8 kind:data(any) addr:0x021dd8e8
+gROMSignature_ov027_021dd8e8 kind:data(any) addr:0x021dd8e8
 data_ov027_021dd8ec kind:data(any) addr:0x021dd8ec
 data_ov027_021dd8ee kind:data(any) addr:0x021dd8ee
 data_ov027_021dd8f0 kind:data(any) addr:0x021dd8f0

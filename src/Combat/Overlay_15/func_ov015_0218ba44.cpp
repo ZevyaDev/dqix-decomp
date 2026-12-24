@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define data_ov015_02193fa0 data_ov015_02194ae0
-#define data_ov015_02193fc8 data_ov015_02194b08
 #else
 #define R(j,u) (u)
 #endif
@@ -34,7 +33,7 @@ struct Struct_0201f040_3;
 extern "C" void func_ov015_0218b828();
 void* LoadFileIntoMemory(const char* path, void* buf, unsigned int* outLen);
 
-extern int data_ov015_02193fc8;
+extern int gCharacterViewerMenuPath_ov015_02193fc8;
 extern void* data_ov015_02194560;
 extern int data_ov015_02193fa0;
 
@@ -48,7 +47,7 @@ extern "C" ARM void func_ov015_0218ba44(void* arg0, const char* arg1) {
     if (arg1 != 0) {
         var1 = LoadFileIntoMemory(arg1, &g_fileScratchSpace, &var0);
     } else {
-        var1 = LoadFileIntoMemory((const char*)&data_ov015_02193fc8, &g_fileScratchSpace, &var0);
+        var1 = LoadFileIntoMemory((const char*)&gCharacterViewerMenuPath_ov015_02193fc8, &g_fileScratchSpace, &var0);
     }
 
     if (var1 != 0) {

@@ -19,7 +19,7 @@ struct PacEntry_02020aec;
 struct BGLayer_0204b8d0;
 struct BGLayer_02020cb8_2;
 
-extern char data_ov020_0218dcb3;
+extern char gNintendoLogoBGPath_ov020_0218dcb3;
 
 struct Struct_ov020_0218cd98 {
     char unknown_0_[0x470];
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov020_0218cd98(struct Struct_ov020_0218cd98* arg0) {
     BackgroundLoader::AddLockGlobal();
 
     unsigned int var4 = 0;
-    LoadFileIntoMemory((const char*)&data_ov020_0218dcb3, (void*)&g_fileScratchSpace, &var4);
+    LoadFileIntoMemory((const char*)&gNintendoLogoBGPath_ov020_0218dcb3, (void*)&g_fileScratchSpace, &var4);
     int var5 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)&g_fileScratchSpace));
 
     for (int var6 = 0; var6 < var5; var6++) {

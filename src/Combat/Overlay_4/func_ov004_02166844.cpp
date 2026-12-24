@@ -33,7 +33,7 @@ extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* func_ov004_02165e70(void* arg0, int arg1);
 
 extern void* gQuestList_ov004_0217101c[2];
-extern int data_ov004_0217059c;
+extern int gQuestListHeapSize_ov004_0217059c;
 
 struct Struct_ov004_02166844 {
     int unknown_0_, unknown_4_, unknown_8_;
@@ -88,10 +88,10 @@ extern "C" ARM int func_ov004_02166844(void* arg0) {
     memset(var4->unknown_51_, 0, sizeof(var4->unknown_51_));
     var4->unknown_b8_ = 0;
 
-    int var5 = data_ov004_0217059c;
+    int var5 = gQuestListHeapSize_ov004_0217059c;
     void* var6 = ((SafeAllocator*)(var0 + 4))->Allocate(var5);
     ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_1c_[0].CreateTypeA(var6, var5);
-    var5 = data_ov004_0217059c;
+    var5 = gQuestListHeapSize_ov004_0217059c;
     var6 = ((SafeAllocator*)(var0 + 4))->Allocate(var5);
     ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_1c_[1].CreateTypeA(var6, var5);
 

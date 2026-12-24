@@ -21,7 +21,7 @@ struct Struct_02108db0_2 {
     Struct_02072a28* pStringList_10_;
 };
 extern Struct_02108db0_2 data_02108db0;
-extern char data_020f0cf0[];
+extern char gStringFormat_020f0cf0[];
 
 // USA: RunStringListEntryCommand_0207267c
 extern "C" ARM int RunStringListEntryCommand_0207267c(Script::Parameter* params) {
@@ -50,7 +50,7 @@ extern "C" ARM int RunStringListEntryCommand_0207267c(Script::Parameter* params)
     entry.pText_4_ = (int)data_02108db0.pAllocator_c_->Allocate(textLength + 1);
     if (entry.pText_4_ == 0) return 0;
     ((char*)entry.pText_4_)[textLength] = 0;
-    if (entry.pText_4_ != 0) sprintf((char*)entry.pText_4_, data_020f0cf0, text);
+    if (entry.pText_4_ != 0) sprintf((char*)entry.pText_4_, gStringFormat_020f0cf0, text);
     AppendStringListEntry_02072a28(data_02108db0.pStringList_10_, &entry);
     return 1;
 }

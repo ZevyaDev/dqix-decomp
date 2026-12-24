@@ -1,11 +1,6 @@
 #include <globaldefs.h>
 #if defined(jpn)
-#define data_ov015_02194020 data_ov015_02194b60
-#define data_ov015_0219403b data_ov015_02194b7b
-#define data_ov015_02194042 data_ov015_02194b82
-#define data_ov015_0219404a data_ov015_02194b8a
 #define data_ov015_02194052 data_ov015_02194b92
-#define data_ov015_02194064 data_ov015_02194ba4
 #define data_ov015_02194078 data_ov015_02194bb8
 #endif
 #include "std_library_functions.h"
@@ -22,14 +17,14 @@ extern "C" void InitGPCReadPair_02079a3c(void* readPair);
 struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 
-extern char data_ov015_02194020[27] __attribute__((aligned(4)));
-extern char data_ov015_0219403b[7];
-extern char data_ov015_02194042[8];
-extern char data_ov015_0219404a[8];
+extern char gCharacterAnimationArchivePath_ov015_02194020[27] __attribute__((aligned(4)));
+extern char gCharacterAnimationFileNameFormat_ov015_0219403b[7];
+extern char gViewerAttackAnimationFileNameFormat_ov015_02194042[8];
+extern char gViewerMagicAnimationFileNameFormat_ov015_0219404a[8];
 extern char data_ov015_02194052[17];
-extern char data_ov015_02194064[20];
+extern char gViewerGestureAnimationPathFormat_ov015_02194064[20];
 extern char data_ov015_02194078[22];
-extern char data_ov015_0219408e[6];
+extern char gStandAnimationName_ov015_0219408e[6];
 
 // USA: func_ov015_0218c538
 extern "C" ARM void func_ov015_0218c538(Struct_ov015_0218bcb0* arg0, char* arg1) {
@@ -54,12 +49,12 @@ extern "C" ARM void func_ov015_0218c538(Struct_ov015_0218bcb0* arg0, char* arg1)
     GPCReadPair var6;
     InitGPCReadPair_02079a3c(&var6);
 
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var6.pGPCFile, &var6.machine, data_ov015_02194020, var4, &var3, var5, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var6.pGPCFile, &var6.machine, gCharacterAnimationArchivePath_ov015_02194020, var4, &var3, var5, false, 0)) {
         var4 += var3;
         var5 -= var3;
 
         func_ov015_0218c274(arg0, var1, 0);
-        sprintf(var2, data_ov015_0219403b, var1);
+        sprintf(var2, gCharacterAnimationFileNameFormat_ov015_0219403b, var1);
         if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
             ObjectArchiveLoadInfo var7;
             ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var7);
@@ -73,7 +68,7 @@ extern "C" ARM void func_ov015_0218c538(Struct_ov015_0218bcb0* arg0, char* arg1)
         }
 
         if (arg0->unknown_48_ == 1) {
-            sprintf(var2, data_ov015_02194042, var1);
+            sprintf(var2, gViewerAttackAnimationFileNameFormat_ov015_02194042, var1);
             if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
                 ObjectArchiveLoadInfo var8;
                 ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var8);
@@ -85,7 +80,7 @@ var8.allocator = &var0;
                 var4 += var3;
                 var5 -= var3;
             }
-            sprintf(var2, data_ov015_0219404a, var1);
+            sprintf(var2, gViewerMagicAnimationFileNameFormat_ov015_0219404a, var1);
             if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
                 ObjectArchiveLoadInfo var9;
                 ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var9);
@@ -101,9 +96,9 @@ var9.allocator = &var0;
 
         func_ov015_0218c274(arg0, var1, 1);
         if (arg0->unknown_48_ == 0) {
-            sprintf(var2, data_ov015_02194042, var1);
+            sprintf(var2, gViewerAttackAnimationFileNameFormat_ov015_02194042, var1);
         } else {
-            sprintf(var2, data_ov015_0219403b, var1);
+            sprintf(var2, gCharacterAnimationFileNameFormat_ov015_0219403b, var1);
         }
         if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
             ObjectArchiveLoadInfo var10;
@@ -125,7 +120,7 @@ var9.allocator = &var0;
         if (*(int*)((char*)arg0->unknown_0_ + 0x1a4) == 0x1f) {
             sprintf(var2, data_ov015_02194052, arg1);
         } else if (*(int*)((char*)arg0->unknown_0_ + 0x1a4) == 0x20) {
-            sprintf(var2, data_ov015_02194064, arg1, var11);
+            sprintf(var2, gViewerGestureAnimationPathFormat_ov015_02194064, arg1, var11);
         } else {
             sprintf(var2, data_ov015_02194078, arg1);
         }
@@ -144,7 +139,7 @@ var9.allocator = &var0;
     var0.Destroy();
     BackgroundLoader::RemoveLockGlobal();
     arg0->unknown_24_[0].StopCurrentAnimation();
-    arg0->unknown_24_[0].MaybeSetRegularAnimation(data_ov015_0219408e, 0);
+    arg0->unknown_24_[0].MaybeSetRegularAnimation(gStandAnimationName_ov015_0219408e, 0);
     var6.Reset();
     ZeroDestroyGPCPointer(&var6.pGPCFile);
 }

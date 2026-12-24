@@ -82,7 +82,7 @@ struct Struct_ov025_021e3178_4 {
 };
 
 extern int data_ov025_021ef988;
-extern int data_ov025_021eef40[];
+extern int gCheckedActionResultFlags_ov025_021eef40[];
 
 extern "C" void SetBACTSkipLabel_ov025_021eb044(void* state, ...);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, unsigned char flagIndex);
@@ -404,7 +404,7 @@ extern "C" ARM int func_ov025_021e3178(struct Struct_ov025_021e3178_6* arg0, str
         void* var67 = GetTargetResult_ov000_0215fff4(var66, 0, 0);
         if (!var67) return 0;
         if (!var67) return 0;
-        for (int* var68 = data_ov025_021eef40; *var68 != -1; var68++) {
+        for (int* var68 = gCheckedActionResultFlags_ov025_021eef40; *var68 != -1; var68++) {
             if (HasActionResultFlag_ov000_0215fd90(var67, *var68)) {
                 NOTIFY();
                 return 1;

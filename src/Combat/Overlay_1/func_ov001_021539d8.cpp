@@ -127,22 +127,17 @@ struct Struct_ov001_021539d8_6 {
 };
 
 #if defined(jpn)
-#define data_ov001_02164bb0 data_ov001_02166150
-#define data_ov001_02164bb6 data_ov001_02166156
-#define data_ov001_02164bc0 data_ov001_02166160
 #define data_ov001_02164bc5 data_ov001_02166165
-#define data_ov001_02164bc8 data_ov001_02166168
-#define data_ov001_02164bcb data_ov001_0216616b
 #define PAIR_TABLES_021539d8 0x27c
 #else
 #define PAIR_TABLES_021539d8 0x2cc
 #endif
-extern char data_ov001_02164bb0[];
-extern char data_ov001_02164bb6[];
-extern char data_ov001_02164bc0[];
+extern char gEnemyPathMarker_ov001_02164bb0[];
+extern char gSubCharacterPathMarker_ov001_02164bb6[];
+extern char gSPRExtension_ov001_02164bc0[];
 extern char data_ov001_02164bc5[];
-extern char data_ov001_02164bc8[];
-extern char data_ov001_02164bcb[];
+extern char gStringFormat_ov001_02164bc8[];
+extern char gCCHRExtension_ov001_02164bcb[];
 
 extern "C" {
 struct Struct_ov001_021539d8_5* GetNPCManager_0203cf4c(void);
@@ -327,7 +322,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             }
             isCCHROrCMOTArchive = 0;
             if (loader->GetTaskFilename(actorEntry->loadTaskId_2c_, buffer)) {
-                if (strstr(buffer, data_ov001_02164bb0) != 0 || strstr(buffer, data_ov001_02164bb6) != 0) {
+                if (strstr(buffer, gEnemyPathMarker_ov001_02164bb0) != 0 || strstr(buffer, gSubCharacterPathMarker_ov001_02164bb6) != 0) {
                     isCCHROrCMOTArchive = 1;
                 }
             }
@@ -445,7 +440,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             InitNPCPlacement_0206bf2c(placement);
             func_0203c794(sprite);
             npcData->npcType_2_ = 3;
-            if (strstr(actorEntry->filename_8_, data_ov001_02164bc0) != 0) {
+            if (strstr(actorEntry->filename_8_, gSPRExtension_ov001_02164bc0) != 0) {
                 nameLength = 5;
                 if (strstr(actorEntry->filename_8_, data_ov001_02164bc5) != 0) {
                     nameLength = 7;
@@ -456,7 +451,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                     npcData->resourceName_4_[nameLength] = 0;
                 }
             } else {
-                sprintf(npcData->resourceName_4_, data_ov001_02164bc8, actorEntry->filename_8_);
+                sprintf(npcData->resourceName_4_, gStringFormat_ov001_02164bc8, actorEntry->filename_8_);
             }
             npc->pSprite_14_ = sprite;
             SetNPCPlacement_02040530(npc, placement);
@@ -504,11 +499,11 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             }
             isCCHROrCMOTArchive = 0;
             if (loader->GetTaskFilename(actorEntry->loadTaskId_2c_, buffer)) {
-                if (strstr(buffer, data_ov001_02164bb0) != 0 || strstr(buffer, data_ov001_02164bb6) != 0) {
+                if (strstr(buffer, gEnemyPathMarker_ov001_02164bb0) != 0 || strstr(buffer, gSubCharacterPathMarker_ov001_02164bb6) != 0) {
                     isCCHROrCMOTArchive = 1;
                 }
             }
-            if (_Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(narcBuffer, data_ov001_02164bcb, &fileData, &fileSize, 1) == 0) {
+            if (_Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(narcBuffer, gCCHRExtension_ov001_02164bcb, &fileData, &fileSize, 1) == 0) {
                 break;
             }
             decompressedData = DecompressLZ77FileIntoAllocatedSpace(allocator, fileData, &decompressedSize);

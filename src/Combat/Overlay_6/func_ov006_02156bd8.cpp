@@ -117,8 +117,8 @@ struct Struct_ov003_021594c4 {
 
 extern "C" void func_ov023_021dcd90(Struct_ov006_02154614_2* arg0, unsigned char arg1);
 
-extern char data_ov006_021601b6[];
-extern char data_ov006_021601cc[];
+extern char gAlchemyEmblemBGPath_ov006_021601b6[];
+extern char gAlchemyPotRoomBGPath_ov006_021601cc[];
 
 // USA: func_ov006_02156bd8
 extern "C" ARM void func_ov006_02156bd8(Struct_ov006_02154614* arg0) {
@@ -127,9 +127,9 @@ extern "C" ARM void func_ov006_02156bd8(Struct_ov006_02154614* arg0) {
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
     if (arg0->unknown_adf_ == 0) {
         if (arg0->unknown_ae2_ & 8)
-            arg0->unknown_ad8_ = var0->QueueLoadFile(data_ov006_021601b6, 0);
+            arg0->unknown_ad8_ = var0->QueueLoadFile(gAlchemyEmblemBGPath_ov006_021601b6, 0);
         else
-            arg0->unknown_ad8_ = var0->QueueLoadFile(data_ov006_021601cc, 0);
+            arg0->unknown_ad8_ = var0->QueueLoadFile(gAlchemyPotRoomBGPath_ov006_021601cc, 0);
         func_ov023_021dcd90(&arg0->unknown_ae4_, 0);
         arg0->unknown_adf_++;
     } else if (arg0->unknown_adf_ == 1) {

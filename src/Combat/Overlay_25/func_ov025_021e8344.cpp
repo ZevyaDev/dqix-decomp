@@ -9,7 +9,7 @@ struct Struct_ov025_021ef988_36 { char unknown_0_[4]; void* unknown_c_; };
 struct Struct_ov025_021ef988_36 { char unknown_0_[0xc]; void* unknown_c_; };
 #endif
 extern struct Struct_ov025_021ef988_36 data_ov025_021ef988;
-extern char data_ov025_021ef87f;
+extern char gEggOnAnimationPathFormat_ov025_021ef87f;
 
 extern "C" void* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" int QueueBACTFileLoad_ov025_021e25a4(char* path);
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov025_021e8344(void* arg0, struct Struct_ov025_021e8344*
     if (var4->unknown_49c_0_ == 1) {
         var5 = 'w';
     }
-    sprintf(var0, &data_ov025_021ef87f, var5);
+    sprintf(var0, &gEggOnAnimationPathFormat_ov025_021ef87f, var5);
     int var6 = QueueBACTFileLoad_ov025_021e25a4(var0);
     AddBACTLoadTask_ov025_021eb05c(data_ov025_021ef988.unknown_c_, var6);
     return 1;

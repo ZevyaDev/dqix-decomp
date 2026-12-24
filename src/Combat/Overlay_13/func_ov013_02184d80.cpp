@@ -28,9 +28,9 @@ struct TextWindowManager_0205cf78;
 struct TextWindow_0205cf78_2;
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 
-extern char data_ov013_02187e00[];
-extern char data_ov013_02187e19[];
-extern char data_ov013_02187e29[];
+extern char gSkillAllocationStringPath_ov013_02187e00[];
+extern char gSkillAllocationStringFileName_ov013_02187e19[];
+extern char gTopMenuBGPath_ov013_02187e29[];
 extern const unsigned char data_ov013_02187d88[2];
 extern const unsigned char data_ov013_02187d8a[2];
 
@@ -101,7 +101,7 @@ extern "C" ARM void LoadSkillPointAllocationWindows_ov013_02184d80(Struct_ov013_
 #if defined(jpn)
             allocationWindows->loadTaskId_650_ = loader->QueueLoadFile(data_ov013_02188d20, NULL);
 #else
-            allocationWindows->loadTaskId_650_ = loader->QueueLoadFileInGP2(data_ov013_02187e00, data_ov013_02187e19, NULL);
+            allocationWindows->loadTaskId_650_ = loader->QueueLoadFileInGP2(gSkillAllocationStringPath_ov013_02187e00, gSkillAllocationStringFileName_ov013_02187e19, NULL);
 #endif
             allocationWindows->step_63e_++;
         }
@@ -188,7 +188,7 @@ extern "C" ARM void LoadSkillPointAllocationWindows_ov013_02184d80(Struct_ov013_
                 BG2CNT = (BG2CNT & (3 | 0x40)) | (0x1e << 8);
 #endif
                 ColorEffect_ConfigureAlphaBlend(0x04000050, 2, 1, 0xa, 6);
-                allocationWindows->loadTaskId_650_ = loader->QueueLoadFile(data_ov013_02187e29, NULL);
+                allocationWindows->loadTaskId_650_ = loader->QueueLoadFile(gTopMenuBGPath_ov013_02187e29, NULL);
                 allocationWindows->step_63e_++;
             }
         }
@@ -230,7 +230,7 @@ extern "C" ARM void LoadSkillPointAllocationWindows_ov013_02184d80(Struct_ov013_
     #if defined(jpn)
             allocationWindows->loadTaskId_650_ = loader->QueueLoadFile(data_ov013_02188d20, NULL);
 #else
-            allocationWindows->loadTaskId_650_ = loader->QueueLoadFileInGP2(data_ov013_02187e00, data_ov013_02187e19, NULL);
+            allocationWindows->loadTaskId_650_ = loader->QueueLoadFileInGP2(gSkillAllocationStringPath_ov013_02187e00, gSkillAllocationStringFileName_ov013_02187e19, NULL);
 #endif
                 allocationWindows->step_63e_++;
             }

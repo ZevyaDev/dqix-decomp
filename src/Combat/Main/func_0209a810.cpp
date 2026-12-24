@@ -14,7 +14,7 @@ struct Struct_0201f040_3;
 
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
-extern char data_020f1668[];
+extern char gSpellTablePath_020f1668[];
 extern char data_020f1640[];
 
 struct SpellTable_0201099c_18 { void* unknown_0_; };
@@ -27,7 +27,7 @@ extern "C" ARM void LoadSpellTable_0209a810(struct SpellTable_0201099c_18* table
 
     BackgroundLoader::AddLockGlobal();
 
-    if (LoadFileIntoMemory(data_020f1668, g_fileScratchSpace, &scriptSize) != NULL) {
+    if (LoadFileIntoMemory(gSpellTablePath_020f1668, g_fileScratchSpace, &scriptSize) != NULL) {
         table->unknown_0_ = block;
         memset(block, 0, 0x550);
         data_02109ba8 = table;

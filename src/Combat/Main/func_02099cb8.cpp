@@ -1,6 +1,5 @@
 #include <globaldefs.h>
 #if defined(jpn)
-#define data_020f15ac data_020f1714
 #define data_020f1574 data_020f16dc
 #endif
 #include "Filesystem/BackgroundLoader.h"
@@ -17,7 +16,7 @@ struct Struct_0201f040_3;
 
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
-extern char data_020f15ac[];
+extern char gCharacterPalettePath_020f15ac[];
 extern char data_020f1574[];
 
 // USA: func_02099cb8
@@ -28,7 +27,7 @@ extern "C" ARM void func_02099cb8(char* arg0) {
     memset(arg0, 0, 0x12c);
     BackgroundLoader::AddLockGlobal();
 
-    struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(data_020f15ac, g_fileScratchSpace, (unsigned int*)&var0);
+    struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(gCharacterPalettePath_020f15ac, g_fileScratchSpace, (unsigned int*)&var0);
     if (var2 != 0) {
         ((Script*)((struct Struct_0201f040*)var1))->Initialize();
         ((Script*)var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f1574);

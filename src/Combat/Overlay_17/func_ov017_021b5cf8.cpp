@@ -13,7 +13,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 struct Struct_020159c0_2;
 extern "C" void func_020159c0(struct Struct_020159c0_2* arg0, int arg1);
-extern char data_ov017_021d7bf8[];
+extern char gItemSpritePathFormat_ov017_021d7bf8[];
 
 // USA: func_ov017_021b5cf8
 extern "C" ARM int func_ov017_021b5cf8(char* arg0) {
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov017_021b5cf8(char* arg0) {
         void* var1 = GetZone3D_02012fe4();
         func_020159c0((struct Struct_020159c0_2*)var1, (signed char)GetProtagonistObjectIndex_020100a8(var0));
         char var2[0x80];
-        sprintf(var2, data_ov017_021d7bf8, *(signed char*)(arg0 + 0x17), *(signed short*)(arg0 + 0x14));
+        sprintf(var2, gItemSpritePathFormat_ov017_021d7bf8, *(signed char*)(arg0 + 0x17), *(signed short*)(arg0 + 0x14));
         *(int*)(arg0 + 0x28) = ((BackgroundLoader*)((int)BackgroundLoader::GetInstance()))->QueueLoadFile((const char*)((int)var2), (SafeAllocator*)(0));
     }
     return 3;

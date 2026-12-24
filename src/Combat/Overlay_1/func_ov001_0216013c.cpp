@@ -18,7 +18,7 @@ struct Struct_ov001_02165880_40 {
     struct Struct_ov001_0216013c* unknown_4_;
 };
 extern struct Struct_ov001_02165880_40 data_ov001_02165880;
-extern int data_ov001_02165769;
+extern int gStandAnimationName_ov001_02165769;
 
 struct Struct_ov001_0216013c_2 {
     char unknown_0_[0x14];
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov001_0216013c(int arg0) {
         if (var2 == 0) {
             return 0;
         }
-        ((Object3D*)var2)->MaybeSetRegularAnimation((char const*)&data_ov001_02165769, 0);
+        ((Object3D*)var2)->MaybeSetRegularAnimation((char const*)&gStandAnimationName_ov001_02165769, 0);
     }
 
     return 1;

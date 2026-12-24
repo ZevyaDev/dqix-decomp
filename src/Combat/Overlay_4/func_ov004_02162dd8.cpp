@@ -13,9 +13,6 @@ extern unsigned char g_fileScratchSpace[0x30000];
 #define func_02053c6c func_02054fe4
 #endif
 
-#if defined(jpn)
-#define data_ov004_0217052d data_ov004_02170deb
-#endif
 
 struct Struct_02013fb4;
 struct Struct_ov004_02162dd8 { int unknown_0_; SafeAllocator unknown_4_; };
@@ -42,11 +39,11 @@ struct Struct_ov004_021707e8_8 {
 
 extern Struct_ov004_021707e8_8 data_ov004_021707e8;
 extern int data_ov004_02170854[];
-extern char data_ov004_0217052d[];
+extern char gVocationLevelDataPathFormat_ov004_0217052d[];
 
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" Struct_ov004_02162dd8* func_ov011_021845f8(void*, int);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int func_0208274c(void* arg0, Struct_02013fb4* arg1, int arg2, int arg3);
 
 static inline Struct_ov004_02162dd8_2* inline_ov000_0217fa60_2(int arg0, Struct_ov004_02162dd8_2* arg1, int arg2) {
@@ -86,7 +83,7 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
                     char var5[0x20] = {0};
                     unsigned int var6;
                     LevelEntries_0201099c_2 var7;
-                    sprintf(var5, data_ov004_0217052d, data_ov004_02170854[var4]);
+                    sprintf(var5, gVocationLevelDataPathFormat_ov004_0217052d, data_ov004_02170854[var4]);
                     if (LoadFileIntoMemory(var5, &g_fileScratchSpace, &var6) != 0) {
                         GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(var0, var1[var3]);
                         if (var8 != 0) {

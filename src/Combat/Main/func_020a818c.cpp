@@ -37,7 +37,7 @@ struct Struct_02109fe0_3 { void* unknown_0_; void* unknown_4_; };
 extern struct Struct_02109fe0_3 data_02109fe0;
 
 extern int data_020f1b97;
-extern int data_020f1baa;
+extern int gTeleportDestinationFileName_020f1baa;
 extern int data_020f1b6c;
 
 // USA: func_020a818c
@@ -47,7 +47,7 @@ extern "C" ARM void func_020a818c(void* arg0, void* arg1) {
     #if defined(jpn)
     void* var1 = LoadFileIntoMemory((const char*)&data_020f1b97, g_fileScratchSpace, (unsigned int*)&var0);
 #else
-    void* var1 = ExtractFileFromGP2((const char*)((const char*)&data_020f1b97), (const char*)((const char*)&data_020f1baa), (unsigned int*)((unsigned int*)&var0));
+    void* var1 = ExtractFileFromGP2((const char*)((const char*)&data_020f1b97), (const char*)((const char*)&gTeleportDestinationFileName_020f1baa), (unsigned int*)((unsigned int*)&var0));
 #endif
     if (var1 != 0) {
         struct Struct_0201f040 var2;

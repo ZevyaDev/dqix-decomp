@@ -115,8 +115,8 @@ extern const char data_ov026_021df601[];
 extern const char data_ov026_021df60e[];
 extern const char data_ov026_021df61b[];
 extern const char data_ov026_021df62e[];
-extern const char data_ov026_021df639[];
-extern const char data_ov026_021df64a[];
+extern const char gSurpriseMessageCloseTag_ov026_jpn_021df639[];
+extern const char gEncounterMessageCloseTag_ov026_jpn_021df64a[];
 
 // JPN: func_ov026_021ddf78
 extern "C" ARM void func_ov026_021ddf78(Struct_ov026_021ddf78_5* arg0, Struct_ov026_021ddf78_6* arg1) {
@@ -244,9 +244,9 @@ extern "C" ARM void func_ov026_021ddf78(Struct_ov026_021ddf78_5* arg0, Struct_ov
         strcat(var0, _ZZ23inline_ov026_021d8ba0_2vE1s.unknown_1c_[arg1->unknown_8_ % 2]);
     }
     if (arg0->unknown_8e49_ != 0) {
-        strcat(var0, data_ov026_021df639);
+        strcat(var0, gSurpriseMessageCloseTag_ov026_jpn_021df639);
     } else {
-        strcat(var0, data_ov026_021df64a);
+        strcat(var0, gEncounterMessageCloseTag_ov026_jpn_021df64a);
     }
     StartMessage_0204500c(var5, var0, 0);
     var5->unknown_17e1_ = 0;

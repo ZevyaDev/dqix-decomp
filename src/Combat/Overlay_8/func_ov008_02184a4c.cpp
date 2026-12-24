@@ -2,13 +2,10 @@
 #include "Resource/FontBankLoader.h"
 #if defined(jpn)
 #define REGION_VALUE(j,u) j
-#define data_ov008_0218b3e4 data_ov008_0218c064
 #define data_ov008_0218b400 data_ov008_0218c080
-#define data_ov008_0218b41d data_ov008_0218c09d
 #define data_ov008_0218b328 data_ov008_0218bf60
 #define data_ov008_0218b334 data_ov008_0218bf6c
 #define data_ov008_0218b31c data_ov008_0218bf78
-#define data_ov008_0218b3e0 data_ov008_0218c060
 #define data_ov008_0218b48f data_ov008_0218c0f0
 #define func_ov008_02188d74 func_ov008_02189a9c
 #define func_ov008_0218712c func_ov008_02188008
@@ -50,14 +47,14 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void* __clear(void* arg0, int arg1);
 
-extern const char data_ov008_0218b3e4[];
+extern const char gClearAccoladeScriptPath_ov008_0218b3e4[];
 extern const char data_ov008_0218b400[];
-extern const char data_ov008_0218b41d[];
-extern const char data_ov008_0218b43c[];
-extern const char data_ov008_0218b455[];
-extern const char data_ov008_0218b3e0[];
-extern const char data_ov008_0218b465[];
-extern const char data_ov008_0218b47c[];
+extern const char gFallbackAccoladeScriptPath_ov008_0218b41d[];
+extern const char gBattleRecordsStringPath_ov008_0218b43c[];
+extern const char gBattleRecordsStringFileName_ov008_0218b455[];
+extern const char gStringFormat_ov008_0218b3e0[];
+extern const char gProfileTitlePathFormat_ov008_0218b465[];
+extern const char gProfileTitleFileNameFormat_ov008_0218b47c[];
 extern const char data_ov008_0218b48f[];
 extern int gMusicManager_02109bf4;
 
@@ -280,8 +277,8 @@ struct Struct_ov008_02184a4c_14 {
 };
 
 #if defined(jpn)
-extern const char data_ov008_0218c0bc[];
-extern const char data_ov008_0218c0d5[];
+extern const char gBattleRecordsStringPath_ov008_jpn_0218c0bc[];
+extern const char gProfileTitlePathFormat_ov008_jpn_0218c0d5[];
 #endif
 
 // USA: OpenBattleRecords_ov008_02184a4c
@@ -329,7 +326,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             }
         } else {
             if (battleRecords->inline_ov008_02184a4c_12(2)) {
-                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(data_ov008_0218b3e4, NULL);
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(gClearAccoladeScriptPath_ov008_0218b3e4, NULL);
             } else {
                 char filename[0x80];
                 __clear(filename, 0x80);
@@ -371,7 +368,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 battleRecords->workAllocator_78_.Reset();
                 battleRecords->pSelectionScript_b04_ = NULL;
                 battleRecords->flags_b18_ &= ~0x400;
-                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(data_ov008_0218b41d, NULL);
+                battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(gFallbackAccoladeScriptPath_ov008_0218b41d, NULL);
                 battleRecords->step_b11_ = 1;
                 return;
             }
@@ -386,7 +383,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             battleRecords->unknown_14_.Reset();
             void* var15 = battleRecords->unknown_14_.Allocate(0x2000);
             unsigned int var16;
-            LoadFileIntoMemory(data_ov008_0218c0bc, var15, &var16);
+            LoadFileIntoMemory(gBattleRecordsStringPath_ov008_jpn_0218c0bc, var15, &var16);
             battleRecords->stringAllocator_28_.Reset();
             ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(var15), var16);
             battleRecords->unknown_14_.Reset();
@@ -394,7 +391,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             BackgroundLoader::AddLockGlobal();
             BackgroundLoader::FreeAllocationsGlobal();
             unsigned int stringDataLength;
-            void* stringData = ExtractFileFromGP2((const char*)(data_ov008_0218b43c), (const char*)(data_ov008_0218b455), (unsigned int*)(&stringDataLength));
+            void* stringData = ExtractFileFromGP2((const char*)(gBattleRecordsStringPath_ov008_0218b43c), (const char*)(gBattleRecordsStringFileName_ov008_0218b455), (unsigned int*)(&stringDataLength));
             battleRecords->stringAllocator_28_.Reset();
             ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(stringData), stringDataLength);
             BackgroundLoader::RemoveLockGlobal();
@@ -564,13 +561,13 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                     const char* description = accolade->pText_4_;
                     if (description != NULL) {
                         memset(displayEntry->textBuffer_44_, 0, REGION_VALUE(0x118, 0x200));
-                        sprintf(displayEntry->textBuffer_44_ + func_020d2ff0(displayEntry->textBuffer_44_), data_ov008_0218b3e0, description);
+                        sprintf(displayEntry->textBuffer_44_ + func_020d2ff0(displayEntry->textBuffer_44_), gStringFormat_ov008_0218b3e0, description);
                     }
                 }
                 Struct_ov008_02184a4c_11* protagonist = (Struct_ov008_02184a4c_11*)GameState::GetInstance()->GetProtagonist();
 #if defined(jpn)
                 int var49 = protagonist->inline_ov008_02184a4c_7();
-                GetStringFromNAT(battleRecords->pDisplayEntry_b0c_->name_c_, data_ov008_0218c0d5, accoladeIds[0], var49, 1);
+                GetStringFromNAT(battleRecords->pDisplayEntry_b0c_->name_c_, gProfileTitlePathFormat_ov008_jpn_0218c0d5, accoladeIds[0], var49, 1);
 #else
                 BackgroundLoader::AddLockGlobal();
                 unsigned int natLength = 0;
@@ -579,8 +576,8 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 char innerFilePath[0x20];
                 __clear(innerFilePath, 0x20);
                 int gender = protagonist->inline_ov008_02184a4c_7();
-                sprintf(gp2Path, data_ov008_0218b465, gender);
-                sprintf(innerFilePath, data_ov008_0218b47c, protagonist->inline_ov008_02184a4c_7());
+                sprintf(gp2Path, gProfileTitlePathFormat_ov008_0218b465, gender);
+                sprintf(innerFilePath, gProfileTitleFileNameFormat_ov008_0218b47c, protagonist->inline_ov008_02184a4c_7());
                 void* nat = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&natLength));
                 if (nat != NULL) {
                     GetStringFromNAT((char*)(battleRecords->pDisplayEntry_b0c_->name_c_), (void*)(nat), natLength, accoladeIds[0]);

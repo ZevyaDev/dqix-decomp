@@ -17,7 +17,7 @@ struct Struct_020534ac;
 struct TextureVRAMArea_0203d028;
 struct Vector3i;
 
-extern char data_ov003_02180c1d;
+extern char gCCHRExtension_ov003_02180c1d;
 extern char data_ov003_02180c23;
 
 struct Struct_ov003_0217fb8c { unsigned int unknown_0_[3]; };
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov003_0217c974(char* arg0) {
 
     unsigned int var4;
     const void* var5;
-    if (FindFilesInNarcBySubstring((const void*)var1, &data_ov003_02180c1d, &var5, &var4, 1) == 0) {
+    if (FindFilesInNarcBySubstring((const void*)var1, &gCCHRExtension_ov003_02180c1d, &var5, &var4, 1) == 0) {
         return;
     }
 

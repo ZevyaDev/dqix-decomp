@@ -43,12 +43,12 @@ extern "C" void *FindNounInTable_020e5294(void *nounTable, int nounId);
 extern "C" void CopyNoun_020e4f18(void *source, void *noun, int copyMask);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_020d2ff0(const char *string);
+extern "C" int func_020d2ff0(const char *arg0);
 
-extern "C" char data_ov002_0216d2bc[];
-extern "C" char data_ov002_0216d2d2[];
+extern "C" char gItemNamePath_ov002_0216d2bc[];
+extern "C" char gItemNameFileName_ov002_0216d2d2[];
 extern "C" char data_ov002_0216d2e4[];
-extern "C" char data_ov002_0216d2ea[];
+extern "C" char gPadWaitAddTag_ov002_0216d2ea[];
 
 static inline int inline_ov002_02161234(int arg0) {
     return (arg0 >= 0 && arg0 <= 3) ? 1 : 0;
@@ -142,7 +142,7 @@ extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(char *arg0, char *
             InitPartyMemberNoun_020e4bf4(&var4, GetOwnPartyLeaderObjectIndex_020100b0(var11));
         }
         BackgroundLoader::AddLockGlobal();
-        void *var23 = ExtractFileFromGP2((const char*)(data_ov002_0216d2bc), (const char*)(data_ov002_0216d2d2), (unsigned int*)(&var10));
+        void *var23 = ExtractFileFromGP2((const char*)(gItemNamePath_ov002_0216d2bc), (const char*)(gItemNameFileName_ov002_0216d2d2), (unsigned int*)(&var10));
         InitNounTable_020e526c(&var9);
         LoadNounTableInPlace_020e56fc(&var9, (int) var23, var10);
         void *var24 = FindNounInTable_020e5294(&var9, *(short *) (arg0 + 0x1c22));
@@ -181,11 +181,11 @@ extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(char *arg0, char *
                  var15 == 0x125d || var15 == 0x125e || var15 == 0x232b || var15 == 0x797c || var15 == 0x2371))
     {
         if (*(short *) (arg0 + 0x1c26) == 0xd5 && var15 == 0x232b) {
-            AppendText_02042058(arg1, data_ov002_0216d2ea);
+            AppendText_02042058(arg1, gPadWaitAddTag_ov002_0216d2ea);
         } else {
             AppendText_02042058(arg1, data_ov002_0216d2e4);
         }
     } else {
-        AppendText_02042058(arg1, data_ov002_0216d2ea);
+        AppendText_02042058(arg1, gPadWaitAddTag_ov002_0216d2ea);
     }
 }

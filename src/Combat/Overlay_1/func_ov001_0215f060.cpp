@@ -11,10 +11,10 @@ extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 
 extern SafeAllocator* data_ov001_021658b8[8];
 extern const char gDataPathFormat_ov001_02165745[];
-extern const char data_ov001_02165791[];
-extern const char data_ov001_02165798[];
-extern const char data_ov001_0216579f[];
-extern const char data_ov001_021657a6[];
+extern const char gNSBCAExtension_ov001_02165791[];
+extern const char gNSBMAExtension_ov001_02165798[];
+extern const char gNSBTPExtension_ov001_0216579f[];
+extern const char gNSBTAExtension_ov001_021657a6[];
 
 // USA: func_ov001_0215f060
 extern "C" ARM int func_ov001_0215f060(char* arg0, int arg1) {
@@ -28,13 +28,13 @@ extern "C" ARM int func_ov001_0215f060(char* arg0, int arg1) {
     sprintf(var4, gDataPathFormat_ov001_02165745, var1);
 
     int var5 = -1;
-    if (strstr(var4, data_ov001_02165791) != NULL) {
+    if (strstr(var4, gNSBCAExtension_ov001_02165791) != NULL) {
         var5 = 0;
-    } else if (strstr(var4, data_ov001_02165798) != NULL) {
+    } else if (strstr(var4, gNSBMAExtension_ov001_02165798) != NULL) {
         var5 = 1;
-    } else if (strstr(var4, data_ov001_0216579f) != NULL) {
+    } else if (strstr(var4, gNSBTPExtension_ov001_0216579f) != NULL) {
         var5 = 2;
-    } else if (strstr(var4, data_ov001_021657a6) != NULL) {
+    } else if (strstr(var4, gNSBTAExtension_ov001_021657a6) != NULL) {
         var5 = 3;
     }
     if (var5 < 0) return 0;

@@ -13,10 +13,7 @@ extern "C" void func_02048c38(unsigned char*);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
 extern "C" void func_020d6f9c(void* arg0, int arg1, int arg2);
 
-#if defined(jpn)
-#define data_ov000_021838d8 data_ov000_02184a18
-#endif
-extern const char data_ov000_021838d8[];
+extern const char gDamageAnimationName_ov000_021838d8[];
 
 enum Enum_ov000_02162dc4 { Enum_ov000_02162dc4_0, Enum_ov000_02162dc4_1, Enum_ov000_02162dc4_2, Enum_ov000_02162dc4_3, Enum_ov000_02162dc4_4, Enum_ov000_02162dc4_5 };
 enum Enum_ov000_02162dc4_B { Enum_ov000_02162dc4_B_0, Enum_ov000_02162dc4_B_1, Enum_ov000_02162dc4_B_2, Enum_ov000_02162dc4_B_3, Enum_ov000_02162dc4_B_4, Enum_ov000_02162dc4_B_5 };
@@ -72,7 +69,7 @@ extern "C" ARM void func_ov000_02162dc4(Struct_ov000_02162dc4* arg0, Struct_ov00
     int var4 = 1;
     if (arg6 == 0 || IsActionResultFlagSet_ov000_02159f18(var0, arg6, 0) || IsActionResultFlagSet_ov000_02159f18(var0, arg6, 8) ||
         IsActionResultFlagSet_ov000_02159f18(var0, arg6, 0x1d) || IsActionResultFlagSet_ov000_02159f18(var0, arg6, 0x27)) {
-        if (arg2->unknown_14_ != NULL && strcmp(arg2->unknown_14_, data_ov000_021838d8) == 0) {
+        if (arg2->unknown_14_ != NULL && strcmp(arg2->unknown_14_, gDamageAnimationName_ov000_021838d8) == 0) {
             var4 = 0;
         } else if (arg4 != 0 && arg7 == 0) {
             var4 = 0;

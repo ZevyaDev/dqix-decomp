@@ -72,10 +72,9 @@ extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 #if defined(jpn)
 #define func_ov017_021a7280 func_ov017_021a7c28
-#define data_ov017_021d777c data_ov017_021d7bb8
 #endif
 extern "C" void func_ov017_021a7280(Struct_ov017_021a6c2c_2*);
-extern char data_ov017_021d777c[];
+extern char gPartyWarpEffectPath_ov017_021d777c[];
 extern AllocatorUnion gMainHeap_02114e20;
 extern Struct_02108760_5 gSoundEffectManager_02108760;
 static inline Struct_ov017_021a6c2c_3* inline_ov017_021a6c2c(GameResources* arg0) {
@@ -112,7 +111,7 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         task->step_8_++;
     } else if (task->step_8_ == 1) {
-        task->loadTaskId_44_ = loader->QueueLoadFile(data_ov017_021d777c, 0);
+        task->loadTaskId_44_ = loader->QueueLoadFile(gPartyWarpEffectPath_ov017_021d777c, 0);
         task->step_8_++;
     } else if (task->step_8_ == 2) {
         if (!loader->GetTaskStatus(task->loadTaskId_44_)) return;

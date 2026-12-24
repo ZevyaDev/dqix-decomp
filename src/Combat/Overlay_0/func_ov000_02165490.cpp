@@ -18,7 +18,6 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 #if defined(jpn)
 #define func_ov000_02165490 func_ov000_02166bdc
 #define func_020a93d0 func_020ab154
-#define data_ov000_021839ee data_ov000_02184b2e
 #define data_ov000_02183070 data_ov000_0218411c
 #define data_ov000_02183010 data_ov000_021840c8
 #define data_ov000_02183014 data_ov000_021840cc
@@ -206,12 +205,12 @@ struct Struct_ov000_02165490_12 {
     char unknown_0_[0x50];
 };
 
-extern char data_ov000_021839ee[];
+extern char gMonsterBattleDataPath_ov000_021839ee[];
 extern int data_ov000_02183070[4][4];
-extern char data_ov000_02183a07[];
-extern char data_ov000_02183a1d[];
+extern char gMonsterDataPath_ov000_02183a07[];
+extern char gMonsterDataFileName_ov000_02183a1d[];
 #if defined(jpn)
-extern char data_ov000_02184b4a[];
+extern char gMonsterDataPath_ov000_jpn_02184b4a[];
 #endif
 
 extern const int data_ov000_02183010[1] = {1};
@@ -246,7 +245,7 @@ extern "C" ARM void func_ov000_02165490(Struct_ov000_02165490_10* arg0) {
 
     var8 = func_ov000_0215ed34(arg0->unknown_29c_, var2, 3);
     BackgroundLoader::AddLockGlobal();
-    if (LoadFileIntoMemory(data_ov000_021839ee, g_fileScratchSpace, &var4)) {
+    if (LoadFileIntoMemory(gMonsterBattleDataPath_ov000_021839ee, g_fileScratchSpace, &var4)) {
         ClearMonsterBattleDataTable_020709d8(&var14->unknown_400_);
         func_02070b6c(&var14->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var4, var2, var8);
 
@@ -438,11 +437,11 @@ extern "C" ARM void func_ov000_02165490(Struct_ov000_02165490_10* arg0) {
     }
 
 #if defined(jpn)
-    if (LoadFileIntoMemory(data_ov000_02184b4a, g_fileScratchSpace, &var4)) {
+    if (LoadFileIntoMemory(gMonsterDataPath_ov000_jpn_02184b4a, g_fileScratchSpace, &var4)) {
         ClearMonsterTable_0206efc4(&var11->unknown_400_);
         func_0206f230(&var11->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var4, var2, var8);
 #else
-    void* var62 = ExtractFileFromGP2((const char*)(data_ov000_02183a07), (const char*)(data_ov000_02183a1d), (unsigned int*)(&var4));
+    void* var62 = ExtractFileFromGP2((const char*)(gMonsterDataPath_ov000_02183a07), (const char*)(gMonsterDataFileName_ov000_02183a1d), (unsigned int*)(&var4));
     if (var62 != 0) {
         ClearMonsterTable_0206efc4(&var11->unknown_400_);
         func_0206f230(&var11->unknown_400_, &arg0->unknown_44_, var62, var4, var2, var8, 0, 0);

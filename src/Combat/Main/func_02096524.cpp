@@ -3,7 +3,7 @@
 #include "Filesystem/FileIO.h"
 #include "Resource/Script.h"
 
-extern char data_020f14b0[] __attribute__((aligned(4)));
+extern char gQuestIdTablePath_020f14b0[] __attribute__((aligned(4)));
 extern Script::OpcodeLookupEntry data_020f1444[];
 
 struct Struct_02109404_2 {
@@ -18,7 +18,7 @@ extern "C" ARM void func_02096524(char* arg0) {
     Script var1;
 
     BackgroundLoader::AddLockGlobal();
-    void* var2 = LoadFileIntoMemory(data_020f14b0, g_fileScratchSpace, &var0);
+    void* var2 = LoadFileIntoMemory(gQuestIdTablePath_020f14b0, g_fileScratchSpace, &var0);
     if (var2 != 0) {
         char* var3 = arg0 + 0xac;
         struct Struct_02109404_2* var4 = &data_02109404;

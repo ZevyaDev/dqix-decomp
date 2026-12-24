@@ -19,7 +19,6 @@
 
 #if defined(jpn)
 #define data_020f1b50 data_020f1cc8
-#define data_020f1b52 data_020f1cca
 #endif
 
 struct Struct_020a6728 {
@@ -52,7 +51,7 @@ extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" void func_020da1ac(void*);
 extern "C" void func_020a72ac(Zone3D*, int);
 extern char data_020f1b50[];
-extern char data_020f1b52[];
+extern char gShipModelPath_020f1b52[];
 extern Struct_ov017_021d82fc data_ov017_021d82fc;
 
 static inline Struct_020236dc_3* inline_020a6728(Zone3D* arg0) { return (Struct_020236dc_3*)(arg0->unk_276c + 8); }
@@ -75,7 +74,7 @@ extern "C" ARM void func_020a6728(GameResources* arg0, int arg1) {
     func_0200ffc0((Struct_0200ffc0*)var0);
     if (var3->GetNumQueuedTasks() > 0) return;
     unsigned int var6;
-    void* var7 = LoadFileIntoNewAllocation(data_020f1b52, var4, &var6);
+    void* var7 = LoadFileIntoNewAllocation(gShipModelPath_020f1b52, var4, &var6);
     if (var7 == 0) return;
     Struct_020a6728* var8 = (Struct_020a6728*)var4->Allocate(0x170);
     if (var8 == 0) return;

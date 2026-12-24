@@ -17,7 +17,7 @@ extern "C" void* func_0203be4c(void);
 struct ItemData_02015ef4_4;
 extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4_4* item, int gender);
 
-extern char data_ov006_02160360[];
+extern char gItemSpritePathFormat_ov006_02160360[];
 
 // USA: func_ov006_0215fe34
 extern "C" ARM void func_ov006_0215fe34(char* arg0, struct ItemData_02015ef4_4* arg1) {
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov006_0215fe34(char* arg0, struct ItemData_02015ef4_4* 
     int var4 = (var3 << 4) >> 0x18;
 
     char var5[0x40];
-    sprintf(var5, data_ov006_02160360, var4, var2);
+    sprintf(var5, gItemSpritePathFormat_ov006_02160360, var4, var2);
 
     int var6 = var0->QueueLoadFile((const char*)var5, (SafeAllocator*)0);
     *(int*)(arg0 + 0x428) = var6;

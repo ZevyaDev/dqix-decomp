@@ -21,7 +21,7 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
 extern short data_020f13d8;
-extern const char data_020f1474[];
+extern const char gQuestRecordsPath_020f1474[];
 extern Script::OpcodeLookupEntry data_020f141c[];
 extern Script::OpcodeLookupEntry data_020f1444[];
 extern char data_020f13dc[];
@@ -35,7 +35,7 @@ extern "C" ARM void LoadQuestRecords_020956b8(struct Struct_020956b8* questManag
     }
 
     BackgroundLoader::AddLockGlobal();
-    void* fileData = LoadFileIntoMemory(data_020f1474, g_fileScratchSpace, &fileSize);
+    void* fileData = LoadFileIntoMemory(gQuestRecordsPath_020f1474, g_fileScratchSpace, &fileSize);
     if (fileData != 0) {
         data_0210940c = 0;
         data_02109407 = 0;

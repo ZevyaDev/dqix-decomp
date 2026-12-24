@@ -14,10 +14,10 @@ struct Struct_ov015_0218c274 {
     unsigned int unknown_6_4_ : 12;
 };
 
-extern char data_ov015_0219400a[3];
-extern char data_ov015_0219400d[3];
-extern char data_ov015_02194010[3];
-extern char data_ov015_02194013[13];
+extern char gDollAnimationPrefix_ov015_0219400a[3];
+extern char gPCAnimationPrefix_ov015_0219400d[3];
+extern char gFemalePCAnimationPrefix_ov015_02194010[3];
+extern char gModelAnimationNameFormat_ov015_02194013[13];
 
 // USA: func_ov015_0218c274
 extern "C" ARM void func_ov015_0218c274(struct Struct_ov015_0218bcb0* arg0, char* arg1, int arg2) {
@@ -42,10 +42,10 @@ extern "C" ARM void func_ov015_0218c274(struct Struct_ov015_0218bcb0* arg0, char
 
     char var9;
     if (arg0->unknown_1c_ == 1) {
-        strcpy(var8, data_ov015_0219400a);
+        strcpy(var8, gDollAnimationPrefix_ov015_0219400a);
         var9 = (arg0->unknown_3b_ == 0) ? 'm' : 'w';
     } else {
-        strcpy(var8, data_ov015_0219400d);
+        strcpy(var8, gPCAnimationPrefix_ov015_0219400d);
         var9 = (arg0->unknown_48_ == 0) ? 'n' : 'b';
         if (arg2 != 0) {
             var9 = 'f';
@@ -53,9 +53,9 @@ extern "C" ARM void func_ov015_0218c274(struct Struct_ov015_0218bcb0* arg0, char
     }
     if (var9 == 'n' || var9 == 'f') {
         if (arg0->unknown_3b_ == 1) {
-            strcpy(var8, data_ov015_02194010);
+            strcpy(var8, gFemalePCAnimationPrefix_ov015_02194010);
         }
     }
 
-    sprintf(arg1, data_ov015_02194013, var8, var4, var5, var9);
+    sprintf(arg1, gModelAnimationNameFormat_ov015_02194013, var8, var4, var5, var9);
 }

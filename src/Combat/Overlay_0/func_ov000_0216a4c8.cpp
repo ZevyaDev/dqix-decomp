@@ -13,8 +13,8 @@ extern struct BACTParseState_ov000_02184264_2 gBACTParseState_ov000_02184264;
 
 struct Struct_0201c3a4;
 
-extern char data_ov000_02183fbc[];
-extern char data_ov000_02183fc1[];
+extern char gPacExtension_ov000_02183fbc[];
+extern char gCHRExtension_ov000_02183fc1[];
 
 struct Struct_ov000_0216a4c8 {
     int unknown_0_;
@@ -31,9 +31,9 @@ extern "C" ARM int AppendBACTLoadFileCommand_ov000_0216a4c8(struct Struct_0201c3
     char* var1 = (char*)(extern void*)((Script::Parameter*)params)->ToString();
     var0->unknown_8_ = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(strlen(var1) + 1);
     strcpy(var0->unknown_8_, var1);
-    char* var2 = strstr(var0->unknown_8_, data_ov000_02183fbc);
+    char* var2 = strstr(var0->unknown_8_, gPacExtension_ov000_02183fbc);
     if (var2 != NULL) {
-        strcpy(var2, data_ov000_02183fc1);
+        strcpy(var2, gCHRExtension_ov000_02183fc1);
     }
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;

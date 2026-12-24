@@ -27,8 +27,8 @@ extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int func_020420e8(const char *arg0, int arg1);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
-extern "C" char data_ov002_0216d285[];
-extern "C" char data_ov002_0216d2ae[];
+extern "C" char gDecimalFormat_ov002_0216d285[];
+extern "C" char gLevelTextFormat_ov002_0216d2ae[];
 extern "C" char data_ov002_0216d2b3[];
 extern "C" struct Struct_ov002_0216ca30 data_ov002_0216ca30;
 
@@ -62,7 +62,7 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
         AppendXOffsetTag_02041acc(header, 4);
         AppendText_02042058(header, GetGameString((eGameString)(0x3f3)));
         __clear(levelDigits, 0x10);
-        sprintf(levelDigits, data_ov002_0216d285, level);
+        sprintf(levelDigits, gDecimalFormat_ov002_0216d285, level);
         AppendText_02042058(header, levelDigits);
     } else {
         func_02041a5c(header, 4);
@@ -70,11 +70,11 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
         AppendXOffsetTag_02041acc(header, 0x12);
         AppendText_02042058(header, GetGameString((eGameString)(0x3f3)));
         __clear(plainLevelDigits, 0x10);
-        sprintf(plainLevelDigits, data_ov002_0216d285, level);
+        sprintf(plainLevelDigits, gDecimalFormat_ov002_0216d285, level);
         AppendText_02042058(header, plainLevelDigits);
     }
     __clear(levelText, 0x100);
-    sprintf(levelText, data_ov002_0216d2ae, GetGameString((eGameString)(0x3f3)), level);
+    sprintf(levelText, gLevelTextFormat_ov002_0216d2ae, GetGameString((eGameString)(0x3f3)), level);
     int headerWidth = nameWidth + 0x12 + func_020420e8(levelText, 0);
     if (revocationCount != 0) headerWidth += 9;
     int headerX                             = (0x80 - headerWidth) >> 1;

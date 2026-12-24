@@ -39,7 +39,7 @@ extern "C" int func_02042658(void* arg0, int arg1);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(void* arg0, void* arg1, int arg2);
 extern "C" void DrawCanvasText_0205b234(struct Struct_020200c0_2* canvas, int x, int y, void* text, int arg4, int arg5);
-extern char data_020f0518;
+extern char gDecimalFormat_020f0518;
 
 // USA: func_0205b674
 extern "C" ARM void func_0205b674(struct Struct_020200c0_2* arg0, short arg1, int arg2, int arg3,
@@ -53,7 +53,7 @@ extern "C" ARM void func_0205b674(struct Struct_020200c0_2* arg0, short arg1, in
         }
         char var2[0xa];
         __clear(var2, 0xa);
-        sprintf(var2, &data_020f0518, arg3);
+        sprintf(var2, &gDecimalFormat_020f0518, arg3);
         DrawCanvasText_0205b234(arg0, arg1, arg2, var2, arg4, arg7);
     }
 }

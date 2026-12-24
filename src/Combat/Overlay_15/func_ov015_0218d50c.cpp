@@ -58,7 +58,7 @@ struct Struct_ov015_0218d50c {
     int unknown_148_;
 };
 
-extern char data_ov015_02194094;
+extern char gCharacterModelArchivePath_ov015_02194094;
 extern int data_ov015_02193d64[];
 extern char data_ov015_021940f0;
 
@@ -96,7 +96,7 @@ extern "C" ARM int func_ov015_0218d50c(Struct_ov015_0218d50c_3* arg0) {
     GPCReadPair var9;
     char var10[0x80];
     InitGPCReadPair_02079a3c(&var9);
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var9.pGPCFile, &var9.machine, &data_ov015_02194094, var7, &var6, var8, false, 0)) {
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var9.pGPCFile, &var9.machine, &gCharacterModelArchivePath_ov015_02194094, var7, &var6, var8, false, 0)) {
         var7 += var6;
         var8 -= var6;
         for (int var11 = 0; var11 < 10; var11++) {

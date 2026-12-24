@@ -6,7 +6,6 @@
 #define data_ov014_021894b8 data_ov014_0218a2f8
 #define data_ov015_02193cfc data_ov015_0219482c
 #define data_ov015_02194078 data_ov015_02194bb8
-#define data_ov015_02194129 data_ov015_02194c69
 #define func_ov008_02188730 func_ov008_02189444
 #define func_ov014_02185c90 func_ov014_02186d00
 #else

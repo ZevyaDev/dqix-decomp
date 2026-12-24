@@ -118,20 +118,17 @@ extern "C" void SetTitleState_02012010(void* gameState, int state);
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
 
 #if defined(jpn)
-#define data_ov019_0218c2c0 data_ov019_0218cea0
-#define data_ov019_0218c2d4 data_ov019_0218ceb4
 #define data_ov019_0218c294 data_ov019_0218ce7c
 #define data_ov019_0218c2a0 data_ov019_0218ce88
-#define data_ov019_0218c2fe data_ov019_0218ced3
 #endif
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4[];
-extern char data_ov019_0218c2c0[];
-extern char data_ov019_0218c2d4[];
-extern char data_ov019_0218c2d8[];
-extern char data_ov019_0218c2ed[];
-extern char data_ov019_0218c2fe[];
+extern char gIconArchivePath_ov019_0218c2c0[];
+extern char gArchiveMountName_ov019_0218c2d4[];
+extern char gErrorScreenStringPath_ov019_0218c2d8[];
+extern char gErrorScreenStringFileName_ov019_0218c2ed[];
+extern char gPenSpritePath_ov019_0218c2fe[];
 extern Vector3fix data_ov019_0218c294;
 extern Vector3fix data_ov019_0218c2a0;
 
@@ -142,7 +139,7 @@ struct Struct_02013fb4;
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void ResetStringList_020727d8(struct StringList_020727d8* stringList);
 extern "C" void LoadStringList_020728ac(int stringList, int allocator, struct Struct_02013fb4* scriptData, int scriptSize, int idFilter, unsigned short idFilterCount, unsigned char skippedStringCount);
-extern char data_ov019_0218ceb8[];
+extern char gErrorScreenStringPath_ov019_jpn_0218ceb8[];
 enum { Enum_ov019_0218b5a8_24 = 0x8, Enum_ov019_0218b5a8_728 = 0x228 };
 #else
 enum { Enum_ov019_0218b5a8_24 = 0x18, Enum_ov019_0218b5a8_728 = 0x2d8 };
@@ -295,7 +292,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
 
     unsigned int length;
     BackgroundLoader::AddLockGlobal();
-    if (LoadFileIntoMemory(data_ov019_0218c2c0, g_fileScratchSpace, &length) == NULL) {
+    if (LoadFileIntoMemory(gIconArchivePath_ov019_0218c2c0, g_fileScratchSpace, &length) == NULL) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
@@ -303,7 +300,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
     SafeAllocator allocator;
     allocator.CreateTypeA(block, 0x19000);
     NarcHandle narc;
-    if (narc.Initialize(data_ov019_0218c2d4, g_fileScratchSpace)) {
+    if (narc.Initialize(gArchiveMountName_ov019_0218c2d4, g_fileScratchSpace)) {
         ((TextureArena*)(iconTextureArena))->Restore();
         func_020440b8((char*)messageWindow, &allocator, g_fileScratchSpace);
         ((TextureArena*)(iconTextureArena))->Save();
@@ -313,14 +310,14 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
     func_0202adf0();
     *(int*)((char*)messageWindow + Enum_ov019_0218b5a8_728) = 0;
 #if defined(jpn)
-    if (LoadFileIntoMemory(data_ov019_0218ceb8, g_fileScratchSpace, &length) == NULL) {
+    if (LoadFileIntoMemory(gErrorScreenStringPath_ov019_jpn_0218ceb8, g_fileScratchSpace, &length) == NULL) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
     ResetStringList_020727d8((struct StringList_020727d8*)gameResources->stringList_34_);
     LoadStringList_020728ac((int)gameResources->stringList_34_, (int)&allocator, (struct Struct_02013fb4*)g_fileScratchSpace, length, 0, 0, 0);
 #else
-    void* stringFile = ExtractFileFromGP2((const char*)(data_ov019_0218c2d8), (const char*)(data_ov019_0218c2ed), (unsigned int*)(&length));
+    void* stringFile = ExtractFileFromGP2((const char*)(gErrorScreenStringPath_ov019_0218c2d8), (const char*)(gErrorScreenStringFileName_ov019_0218c2ed), (unsigned int*)(&length));
     if (stringFile == NULL) {
         BackgroundLoader::RemoveLockGlobal();
         return;
@@ -396,7 +393,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
                 BackgroundLoader::AddLockGlobal();
                 BackgroundLoader::FreeAllocationsGlobal();
                 if (gameResources->unknown_50_ == 0) {
-                    if (LoadFileIntoMemory(data_ov019_0218c2fe, g_fileScratchSpace, &length) == NULL) {
+                    if (LoadFileIntoMemory(gPenSpritePath_ov019_0218c2fe, g_fileScratchSpace, &length) == NULL) {
                         BackgroundLoader::RemoveLockGlobal();
                         return;
                     }

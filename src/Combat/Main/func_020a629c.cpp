@@ -9,13 +9,13 @@ struct Struct_020a629c_2 { char unknown_0_[0xc]; unsigned int unknown_c_; char u
 struct Struct_020a629c_3 { char unknown_0_[0xc]; char unknown_c_[0x200]; };
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
-extern char data_020f1b28;
+extern char gCanvassingSlimeBGPath_020f1b28;
 // USA: func_020a629c
 extern "C" ARM void func_020a629c(Struct_020a629c* arg0) {
     GetGameResources();
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
     if (arg0->unknown_b_ == 0) {
-        arg0->unknown_c_ = var0->QueueLoadFile(&data_020f1b28, 0);
+        arg0->unknown_c_ = var0->QueueLoadFile(&gCanvassingSlimeBGPath_020f1b28, 0);
         arg0->unknown_b_ = 1;
     } else if (arg0->unknown_b_ == 1 && var0->GetTaskStatus(arg0->unknown_c_)) {
         void* var1;

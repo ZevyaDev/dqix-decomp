@@ -40,14 +40,14 @@ extern "C" int GetAlchenomiconCompletion_020a090c(BattleRecords_02061c04* record
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);
 
 #if defined(jpn)
-extern char data_ov008_0218c0d5[];
+extern char gProfileTitlePathFormat_ov008_jpn_0218c0d5[];
 extern "C" void func_02041f50(char*, char*);
 extern "C" int func_020d2ff0(const char*);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned char);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char*, int, unsigned char);
 #endif
-extern char data_ov008_0218b465[];
-extern char data_ov008_0218b47c[];
+extern char gProfileTitlePathFormat_ov008_0218b465[];
+extern char gProfileTitleFileNameFormat_ov008_0218b47c[];
 
 struct Struct_ov008_021843f8_2
 {
@@ -126,7 +126,7 @@ extern "C" ARM void func_ov008_02188408(Struct_ov008_021842a0_2* arg0, char* arg
         Struct_ov008_02187f6c_3* var1 = (Struct_ov008_02187f6c_3*)GameState::GetInstance()->GetProtagonist();
 #if defined(jpn)
         char* var2 = arg0->unknown_b8_ + 0x780;
-        GetStringFromNAT(var2, data_ov008_0218c0d5, arg3->unknown_12_7_, var1->unknown_150_->unknown_49c_.unknown_0_0_, 1);
+        GetStringFromNAT(var2, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg3->unknown_12_7_, var1->unknown_150_->unknown_49c_.unknown_0_0_, 1);
         char var3[0x80];
         __clear(var3, sizeof(var3));
         func_02041f50(var2, var3);
@@ -144,8 +144,8 @@ extern "C" ARM void func_ov008_02188408(Struct_ov008_021842a0_2* arg0, char* arg
         char var10[0x20];
         __clear(var9, sizeof(var9));
         __clear(var10, sizeof(var10));
-        sprintf(var9, data_ov008_0218b465, var1->unknown_150_->unknown_49c_.unknown_0_0_);
-        sprintf(var10, data_ov008_0218b47c, var1->unknown_150_->unknown_49c_.unknown_0_0_);
+        sprintf(var9, gProfileTitlePathFormat_ov008_0218b465, var1->unknown_150_->unknown_49c_.unknown_0_0_);
+        sprintf(var10, gProfileTitleFileNameFormat_ov008_0218b47c, var1->unknown_150_->unknown_49c_.unknown_0_0_);
         void* var11 = ExtractFileFromGP2((const char*)(var9), (const char*)(var10), (unsigned int*)(&var8));
         if (var11 != NULL)
             GetStringFromNAT((char*)(var7), (void*)(var11), var8, (short)arg3->unknown_12_7_);

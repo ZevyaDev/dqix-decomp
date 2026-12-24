@@ -17,10 +17,10 @@ extern "C" AccoladeEntry_020a15bc_2* FindAccolade_020a15bc(AccoladeTable_020a15b
 
 extern void* data_ov004_021707c8;
 #if defined(jpn)
-extern char data_ov004_02170c94[];
+extern char gAccoladeTablePath_ov004_jpn_02170c94[];
 #else
-extern char data_ov004_0217039a[];
-extern char data_ov004_021703af[];
+extern char gAccoladeTablePath_ov004_0217039a[];
+extern char gAccoladeTableFileName_ov004_021703af[];
 #endif
 
 // USA: func_ov004_021567f8
@@ -33,10 +33,10 @@ extern "C" ARM int func_ov004_021567f8(void* arg0) {
     *(void**)((char*)&data_ov004_021707c8 + 8) = var2->Allocate(0x14);
     BackgroundLoader::AddLockGlobal();
     unsigned int var3 = 0;
-    void* var5 = LoadFileIntoMemory(data_ov004_02170c94, g_fileScratchSpace, &var3);
+    void* var5 = LoadFileIntoMemory(gAccoladeTablePath_ov004_jpn_02170c94, g_fileScratchSpace, &var3);
 #else
     *(void**)((char*)&data_ov004_021707c8 + 12) = var2->Allocate(0x14);
-    int var4 = var1->QueueLoadFileInGP2(data_ov004_0217039a, data_ov004_021703af, 0);
+    int var4 = var1->QueueLoadFileInGP2(gAccoladeTablePath_ov004_0217039a, gAccoladeTableFileName_ov004_021703af, 0);
     if (var4 < 0) return 0;
     while (!var1->GetTaskStatus(var4)) {
         var1->RemoveAllLocks();

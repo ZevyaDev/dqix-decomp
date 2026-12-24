@@ -18,10 +18,7 @@ extern "C" int AppendXOffsetTag_02041acc(char* buffer, int xOffset);
 #endif
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 
-#if defined(jpn)
-#define data_ov000_02184069 data_ov000_021851a9
-#endif
-extern char data_ov000_02184069[];
+extern char gEmptyEntryTag_ov000_02184069[];
 
 struct Struct_ov000_0217979c {
     int unknown_0_;
@@ -56,7 +53,7 @@ extern "C" ARM void func_ov000_0217979c(char* arg0, struct Struct_ov000_0217979c
     for (signed char var7 = var2; var7 < var3; var7++) {
         struct Struct_ov000_0217979c* var8 = (struct Struct_ov000_0217979c*)GetPanelItem_ov000_02171b9c(arg1, var7);
         if (var8 == NULL) {
-            AppendMenuEntry_02041b70(arg2, var7 - var2, data_ov000_02184069);
+            AppendMenuEntry_02041b70(arg2, var7 - var2, gEmptyEntryTag_ov000_02184069);
             continue;
         }
         char var9[0x80];

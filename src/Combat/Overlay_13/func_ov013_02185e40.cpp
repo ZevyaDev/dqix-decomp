@@ -63,8 +63,8 @@ extern "C" ARM void SetMessageNumberAlignment_020465d8(unsigned char* window, in
 extern "C" ARM void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
 extern "C" ARM void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window, int index, int number);
 
-extern char data_ov013_02187e3c;
-extern char data_ov013_02187e3f;
+extern char gDecimalFormat_ov013_02187e3c;
+extern char gLevelTextFormat_ov013_02187e3f;
 extern char data_ov013_02187e44;
 extern char data_ov013_02187e45;
 extern short data_ov013_02187dac[];
@@ -119,7 +119,7 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
 
         char levelDigits[0x10];
         __clear(levelDigits, 0x10);
-        sprintf(levelDigits, &data_ov013_02187e3c, allocationWindows->unknown_6b0_);
+        sprintf(levelDigits, &gDecimalFormat_ov013_02187e3c, allocationWindows->unknown_6b0_);
         AppendText_02042058(header, levelDigits);
     } else {
         func_02041a5c(header, 4);
@@ -130,14 +130,14 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
 
         char plainLevelDigits[0x10];
         __clear(plainLevelDigits, 0x10);
-        sprintf(plainLevelDigits, &data_ov013_02187e3c, allocationWindows->unknown_6b0_);
+        sprintf(plainLevelDigits, &gDecimalFormat_ov013_02187e3c, allocationWindows->unknown_6b0_);
         AppendText_02042058(header, plainLevelDigits);
     }
 
     char levelText[0x100];
     __clear(levelText, 0x100);
     int levelLabel = ((int)GetGameString((eGameString)(0x3f3)));
-    sprintf(levelText, &data_ov013_02187e3f, levelLabel, allocationWindows->unknown_6b0_);
+    sprintf(levelText, &gLevelTextFormat_ov013_02187e3f, levelLabel, allocationWindows->unknown_6b0_);
     int levelTextWidth = func_020420e8(levelText, 0);
 
     int var22 = nameWidth + 0x12 + levelTextWidth;

@@ -61,8 +61,8 @@ extern "C" void func_020d76fc(Struct_020d76fc*);
 extern "C" void func_020d771c(unsigned char*);
 extern "C" void func_020d6ec8(Struct_020d6ec8*, SafeAllocator*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
-extern const char data_ov000_02183a5a[], data_ov000_02183a6f[], data_ov000_02183a7a[], data_ov000_02183a85[], data_ov000_02183a93[];
-extern const char data_ov000_02183910[][16];
+extern const char gBattleArchivePath_ov000_02183a5a[], gMonsterDeathEffectFileName_ov000_02183a6f[], gTargetArrowModelFileNameFormat_ov000_02183a7a[], gBattleCursorSpriteFileName_ov000_02183a85[], gOtherMemberBattleCursorSpriteFileName_ov000_02183a93[];
+extern const char gBattleHitEffectFileNameTable_ov000_02183910[][16];
 struct Struct_ov000_02183028 {
     int unknown_0_[3];
     int inline_ov000_02166a94(int arg0) const { return unknown_0_[arg0]; }
@@ -84,9 +84,9 @@ extern "C" ARM void func_ov000_02166a94(Struct_ov000_02166a94_3* arg0) {
     unsigned int var5;
     const void* var6;
     BackgroundLoader::AddLockGlobal();
-    if (!LoadFileIntoMemory(data_ov000_02183a5a, g_fileScratchSpace, &var5)) func_020c9be0();
+    if (!LoadFileIntoMemory(gBattleArchivePath_ov000_02183a5a, g_fileScratchSpace, &var5)) func_020c9be0();
     ((TextureArena*)(var1->unknown_230_))->Restore();
-    if (GetFileInNarc(g_fileScratchSpace, data_ov000_02183a6f, &var6, &var5, 0)) {
+    if (GetFileInNarc(g_fileScratchSpace, gMonsterDeathEffectFileName_ov000_02183a6f, &var6, &var5, 0)) {
         void* var7 = var0->Allocate(var5);
         if (var7) {
             memcpy(var7, var6, var5);
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov000_02166a94(Struct_ov000_02166a94_3* arg0) {
     var11 = var8;
     var12 = var9;
     for (; data_ov000_021838fc[var10] >= 0; ++var10, ++var11, ++var12) {
-        if (GetFileInNarc(g_fileScratchSpace, data_ov000_02183910[var10], &var6, &var5, 0)) {
+        if (GetFileInNarc(g_fileScratchSpace, gBattleHitEffectFileNameTable_ov000_02183910[var10], &var6, &var5, 0)) {
             void* var13 = (*var11)->Allocate(var5);
             if (var13) {
                 memcpy(var13, var6, var5);
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov000_02166a94(Struct_ov000_02166a94_3* arg0) {
     Object3D* var20;
     for (var19 = 0; data_ov000_02183028.unknown_0_[var19] > 0; ++var19) {
         var18 = &data_ov000_02183028;
-        sprintf(var15, data_ov000_02183a7a, var18->inline_ov000_02166a94(var19));
+        sprintf(var15, gTargetArrowModelFileNameFormat_ov000_02183a7a, var18->inline_ov000_02166a94(var19));
         GetFileInNarc(g_fileScratchSpace, var15, &var6, &var5, 0);
         if (var6) {
             var17 = var14;
@@ -140,11 +140,11 @@ extern "C" ARM void func_ov000_02166a94(Struct_ov000_02166a94_3* arg0) {
             var20->SetScale(0x10a, 0x10a, 0x10a);
         }
     }
-    if (GetFileInNarc(g_fileScratchSpace, data_ov000_02183a85, &var6, &var5, 0)) {
+    if (GetFileInNarc(g_fileScratchSpace, gBattleCursorSpriteFileName_ov000_02183a85, &var6, &var5, 0)) {
         ((SPRSprite*)(&arg0->unknown_5600_[0]))->LoadFromSPR((const void*)((int)var6), var5, (SafeAllocator*)((int)var3));
         arg0->unknown_5600_[0].unknown_0_ = 0x3e;
     }
-    if (GetFileInNarc(g_fileScratchSpace, data_ov000_02183a93, &var6, &var5, 0)) {
+    if (GetFileInNarc(g_fileScratchSpace, gOtherMemberBattleCursorSpriteFileName_ov000_02183a93, &var6, &var5, 0)) {
         ((SPRSprite*)(&arg0->unknown_5600_[1]))->LoadFromSPR((const void*)((int)var6), var5, (SafeAllocator*)((int)var3));
         arg0->unknown_5600_[1].unknown_0_ = 0x3e;
     }

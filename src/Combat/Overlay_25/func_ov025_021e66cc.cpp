@@ -59,9 +59,9 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
 extern struct Struct_ov025_021ef9a8 data_ov025_021ef9a8;
-extern char data_ov025_021ef7be[];
-extern char data_ov025_021ef811[];
-extern char data_ov025_021ef81e[];
+extern char gCharacterAnimationArchivePath_ov025_021ef7be[];
+extern char gWhipAnimationFileName_ov025_021ef811[];
+extern char gBowAnimationFileName_ov025_021ef81e[];
 
 // USA: func_ov025_021e66cc
 extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_2* arg1) {
@@ -80,9 +80,9 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
             return 1;
         }
         if (var3->unknown_8_4_ == 4) {
-            data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)data_ov025_021ef7be, (int)data_ov025_021ef811);
+            data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gWhipAnimationFileName_ov025_021ef811);
         } else if (var3->unknown_8_4_ == 0xb) {
-            data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)data_ov025_021ef7be, (int)data_ov025_021ef81e);
+            data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
         } else {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;

@@ -46,7 +46,7 @@ extern const char data_020f1c08[];
 extern const char data_020f1c20[];
 extern const char data_020f1c38[];
 extern const char data_020f1c51[];
-extern const Vector3i data_020e910c;
+extern const Vector3i gStarflightExpressScale_020e910c;
 extern const Vector3i data_020e9100;
 extern struct Struct_ov017_021d82fc_3 data_ov017_021d82fc;
 
@@ -85,7 +85,7 @@ extern "C" ARM void func_020aca88(GameResources* arg0, int arg1) {
         GameObject* var8 = var0->GetUnknownGameObject();
         Vector3i var9 = var8->obj3D_.position_;
         var9.y += 0xa000;
-        Vector3i var10 = data_020e910c;
+        Vector3i var10 = gStarflightExpressScale_020e910c;
         Vector3i var11 = data_020e9100;
         var7->unknown_0_.rotation_ = var11;
         var7->unknown_0_.position_ = var9;

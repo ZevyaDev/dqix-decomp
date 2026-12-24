@@ -88,7 +88,7 @@ void* GetEffectManager_02057924();
 int AddEffectResource_02057e6c(void* effectManager, int effectId, SafeAllocator* allocator, void* fileData, unsigned int fileSize, TextureVRAMArea_0203d028* textureVRAMArea);
 }
 
-extern char data_ov026_021dedf0[];
+extern char gEnemySurpriseEffectPath_ov026_021dedf0[];
 
 // USA: func_ov026_021db3d8
 extern "C" ARM void func_ov026_021db3d8(BattleScene_ov000_02160da0* arg0) {
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov026_021db3d8(BattleScene_ov000_02160da0* arg0) {
         if (arg0->unknown_7728_ == 0) {
             arg0->unknown_774c_.Reset();
             ((TextureArena*)(&arg0->unknown_7760_))->Reset();
-            arg0->unknown_772a_ = var0->QueueLoadFile(data_ov026_021dedf0, &arg0->unknown_774c_);
+            arg0->unknown_772a_ = var0->QueueLoadFile(gEnemySurpriseEffectPath_ov026_021dedf0, &arg0->unknown_774c_);
             arg0->unknown_7728_ = 1;
         } else if (arg0->unknown_7728_ == 1) {
             if (var0->GetTaskStatus(arg0->unknown_772a_)) {
