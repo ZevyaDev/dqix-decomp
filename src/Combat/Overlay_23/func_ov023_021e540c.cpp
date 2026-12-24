@@ -54,7 +54,7 @@ struct Struct_ov023_021e540c {
 };
 
 extern "C" unsigned short (*GetCharacterPalettes_02099cac())[2];
-extern "C" void func_ov023_021e5fdc(void* arg0, short* arg1, short* arg2);
+extern "C" void GetAppearancePartItemIds_ov023_021e5fdc(void* memberIndex, short* partItemIds, short* appearance);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" int func_020de2a4(Struct_020730e0_2* arg0, int arg1, int arg2);
 extern short data_ov023_021fd68a[];
@@ -71,7 +71,7 @@ extern "C" ARM void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e
     StageMemoryToVRAM(VRAMSubregion_TexturePalette, characterPalettes->eightColorSkinPalettes_88_[skinColor], facePaletteAddress + 0x30, 0x10, false, true);
 
     short partItemIds[10];
-    func_ov023_021e5fdc((void*)characterModel->memberIndex_c15_, partItemIds, appearance->itemIds_0_);
+    GetAppearancePartItemIds_ov023_021e5fdc((void*)characterModel->memberIndex_c15_, partItemIds, appearance->itemIds_0_);
     int i = 0;
     int partIndex;
     for (; (partIndex = data_ov023_021fd68a[i]) >= 0; i++) {

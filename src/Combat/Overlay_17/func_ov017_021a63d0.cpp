@@ -17,7 +17,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 
-extern "C" int func_02039750(void* arg0);
+extern "C" int GetGestureDirection_02039750(void* object);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void* func_020daf90(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
@@ -78,7 +78,7 @@ extern "C" ARM void DrawPutMapAwayButton_ov017_021a63d0(unsigned char* gameResou
     if (*(int*)(gameResources + OFF_41b4) == 0) return;
 
     void* wireless = func_0202ae18();
-    int gestureDirection = func_02039750(GameState::GetInstance()->GetProtagonist());
+    int gestureDirection = GetGestureDirection_02039750(GameState::GetInstance()->GetProtagonist());
     int messageWindow = GetMessageWindow_020421a0();
     void* zone = GetZone3D_02012fe4();
     void* loadingIndicator = func_020daf90();

@@ -93,8 +93,8 @@ struct SoundEffectManager_02108760;
 extern "C" unsigned short GetActiveMenuGrid_ov011_02184a00(struct Struct_ov011_02184a00* menu);
 extern "C" int ReadBrightnessRegister_020c39c8(volatile unsigned short* reg);
 extern "C" void* GetMenuObjectSprite_ov023_021f7318(void* object);
-extern "C" unsigned short func_ov023_021f8c50(unsigned char* arg0);
-extern "C" unsigned short func_ov023_021f8c60(unsigned char* arg0);
+extern "C" unsigned short GetMenuTextLabelDrawnWidth_ov023_021f8c50(unsigned char* label);
+extern "C" unsigned short GetMenuTextLabelDrawnHeight_ov023_021f8c60(unsigned char* label);
 extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(struct MenuObject_ov004_02153978* object);
 extern "C" int IsMenuGridRefreshPending_ov011_02184bd8(struct Menu_ov011_02184bd8* menu);
 extern "C" void ClearMenuGridRefreshPending_ov011_02184bcc(struct Menu_ov011_02184bcc* menu);
@@ -353,8 +353,8 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
                     position.z_8_ = textPosition->z_8_;
                     x = (int)(position.x_0_ / 4096.0f) + object->touchOffsetX_30_;
                     y = (int)(position.y_4_ / 4096.0f) + object->touchOffsetY_32_;
-                    width = func_ov023_021f8c50((unsigned char*)object);
-                    height = func_ov023_021f8c60((unsigned char*)object);
+                    width = GetMenuTextLabelDrawnWidth_ov023_021f8c50((unsigned char*)object);
+                    height = GetMenuTextLabelDrawnHeight_ov023_021f8c60((unsigned char*)object);
                 }
                 if (x < touchX && touchX <= x + width && y < touchY && touchY <= y + height) {
                     cursorColumn = cellIndex % grid->columnCount_26_;

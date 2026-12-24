@@ -3,7 +3,7 @@
 
 extern int gPartyCommandMenuOrder_ov000_021833e8;
 
-// USA: func_ov000_02174da4
-extern "C" ARM void* func_ov000_02174da4(int arg0, void* arg1) {
-    return memcpy(arg1, &gPartyCommandMenuOrder_ov000_021833e8, 0x10);
+// USA: CopyPartyCommandMenuOrder_ov000_02174da4
+extern "C" ARM void* CopyPartyCommandMenuOrder_ov000_02174da4(int battleUI, void* commandOrder) {
+    return memcpy(commandOrder, &gPartyCommandMenuOrder_ov000_021833e8, 0x10);
 }

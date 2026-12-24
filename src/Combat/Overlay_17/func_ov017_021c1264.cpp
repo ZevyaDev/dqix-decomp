@@ -37,7 +37,7 @@ extern "C" void AllocateAbbeyMenuBuffers_ov003_021544ec(void* abbey, SafeAllocat
 extern "C" int UpdateAbbeyMenu_ov003_02154af4(void* abbey, unsigned int ticks);
 extern "C" void DestroyAbbeyMenu_ov003_021549a8(void* abbey);
 
-extern "C" ARM void func_ov017_021c1264(void);
+extern "C" ARM void SetPartyStatusAppearanceFlags_ov017_021c1264(void);
 extern "C" void func_ov017_021c1394(void* arg0);
 
 extern int gAbbeyMenu_ov017_021d8478;
@@ -86,7 +86,7 @@ extern "C" ARM void UpdateAbbeyTask_ov017_021c1404(struct Struct_ov017_021c1404*
 		PushSubOverlay_020a1ef0(1);
 		InitAbbeyMenu_ov003_02154720((void*)gAbbeyMenu_ov017_021d8478, task->isVoiceOfVocation_1e_);
 		AllocateAbbeyMenuBuffers_ov003_021544ec((void*)gAbbeyMenu_ov017_021d8478, &task->allocator_8_);
-		func_ov017_021c1264();
+		SetPartyStatusAppearanceFlags_ov017_021c1264();
 		task->step_1c_ = task->step_1c_ + 1;
 		return;
 	}
@@ -117,5 +117,5 @@ extern "C" ARM void UpdateAbbeyTask_ov017_021c1404(struct Struct_ov017_021c1404*
 	func_ov017_021c1394(task);
 	LoadFileTables_020a0c0c();
 	task->isFinished_1_ = 1;
-	func_ov017_021c1264();
+	SetPartyStatusAppearanceFlags_ov017_021c1264();
 }

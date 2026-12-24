@@ -27,7 +27,7 @@ extern "C" void func_02022da0(void*);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" void* func_0203bd08(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
-extern "C" void func_02021428(void* arg0, int arg1);
+extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 
 extern "C" int func_020420e8(void* arg0, int arg1);
 
@@ -102,7 +102,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
 
     if (step == 0) {
         subScreenDisplay->isMapLoadFailed_9c7_ = 0;
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
 #if !defined(jpn)
         loader->AddFence();
         subScreenDisplay->mapNameLoadTaskId_9f8_ = loader->QueueLoadFileInGP2(
@@ -140,7 +140,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
 #endif
     } else if (step == REGION_VALUE(1, 2)) {
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
         ResetSubScreenDisplay_02020720(subScreenDisplay);
         func_02020838(subScreenDisplay);

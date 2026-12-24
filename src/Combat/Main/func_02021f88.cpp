@@ -26,7 +26,7 @@
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void* func_0203bd08(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
-extern "C" void func_02021428(void* arg0, int arg1);
+extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 
 extern "C" void func_0203b66c(char* arg0);
 extern "C" void func_0203bd78(char* arg0);
@@ -145,7 +145,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
     allocator = inline_02021f88(gameResources, 12);
 
     if (step == 0) {
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
         subScreenDisplay->grottoMapSpriteLoadTaskId_a10_ = loader->QueueLoadFile(data_020ef5fa, (SafeAllocator*)0);
         int currentGrottoFloor = *(signed char*)((char*)zone + Enum_02021f88_9146);
@@ -175,7 +175,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
     } else if (step == 1) {
         if (loader->GetTaskStatus(subScreenDisplay->grottoMapSpriteLoadTaskId_a10_) == 0) return;
         if (loader->GetTaskStatus(subScreenDisplay->floorLabelLoadTaskId_a14_) == 0) return;
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
         ResetSubScreenDisplay_02020720(subScreenDisplay);
         subScreenDisplay->scrollMode_14_ = 0;

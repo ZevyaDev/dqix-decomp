@@ -3,7 +3,7 @@
 extern "C" void func_020d1f0c(unsigned long arg0, unsigned long arg1, int arg2, int arg3);
 extern "C" unsigned long func_020d26ec();
 extern "C" void SendSoundCommands_020d24c4(int flags);
-extern "C" void func_020d2680(unsigned int arg0);
+extern "C" void WaitForSoundCommandBatch_020d2680(unsigned int batchNumber);
 extern "C" int DequeueValue_020c7ea0(void* queue, void** value, int flags);
 extern "C" void func_020bbe94(int arg0);
 extern "C" void func_020bbe64(int arg0);
@@ -50,7 +50,7 @@ extern "C" ARM void func_020bcf3c(void) {
     if (var2) {
         var1 = func_020d26ec();
         SendSoundCommands_020d24c4(1);
-        func_020d2680(var1);
+        WaitForSoundCommandBatch_020d2680(var1);
 
         while (DequeueValue_020c7ea0(&data_0210fd7c, NULL, 0)) {
         }

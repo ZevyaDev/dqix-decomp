@@ -81,7 +81,7 @@ extern "C" void StartBACTEntry_ov025_021e8d20(char*, void*);
 extern "C" void StageBattleAction_ov025_021db8d8(Struct_ov025_021dbe10_4*);
 extern "C" Struct_ov025_021dbe10_3* FindActionData_02079e2c(char*, int);
 extern "C" void func_ov025_021d8a40(void*, Struct_ov025_021d8a40*);
-extern "C" void func_ov025_021def30(unsigned char*);
+extern "C" void AdvanceToNextBattleAction_ov025_021def30(unsigned char*);
 static inline int inline_ov000_02156cc4_2(unsigned int arg0) { return arg0 <= 3; }
 
 // USA: StartBattleActionPlayback_ov025_021dbe10
@@ -150,5 +150,5 @@ extern "C" ARM void StartBattleActionPlayback_ov025_021dbe10(Struct_ov025_021dbe
         }
     }
     if (isCameraFlagCleared) battleScene->isCameraSetByScript_6fd5_ = 0;
-    if (battleScene->step_eac_ == 1) func_ov025_021def30((unsigned char*)battleScene);
+    if (battleScene->step_eac_ == 1) AdvanceToNextBattleAction_ov025_021def30((unsigned char*)battleScene);
 }

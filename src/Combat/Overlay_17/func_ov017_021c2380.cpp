@@ -20,7 +20,7 @@ struct Struct_ov017_021c2380 {
     Vector3s position_2_;
 };
 
-extern "C" Struct_ov017_021c2380* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" Struct_ov017_021c2380* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_020340d4(Struct_020340d4* arg0);
 extern "C" void func_020340c4(Struct_020340c4* arg0);
@@ -34,7 +34,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" ARM int TryDropObjectIntoPitfall_ov017_021c2380(int diggerObjectIndex, int objectIndex) {
     GameState* gameState = GameState::GetInstance();
     void* wireless = func_0202ae18();
-    Struct_ov017_021c2380* pit = func_020120a0((char*)gameState, diggerObjectIndex);
+    Struct_ov017_021c2380* pit = GetPitfallZoneIdAndPosition_020120a0((char*)gameState, diggerObjectIndex);
     if (pit == NULL) {
         return 0;
     }

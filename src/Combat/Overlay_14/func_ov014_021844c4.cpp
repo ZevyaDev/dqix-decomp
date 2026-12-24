@@ -11,7 +11,7 @@ struct Struct_ov014_021845d4 {
 	unsigned short gold_6_;
 };
 extern "C" ARM void ResetMonsterRewards_ov014_021845d4(struct Struct_ov014_021845d4* monsterRewards);
-extern "C" ARM void func_02096fb0(void* arg0);
+extern "C" ARM void ClearMonsterInfoTable_02096fb0(void* monsterInfoTable);
 
 struct Struct_ov014_021844c4_2 {
 	unsigned char unknown_0_0_ : 1;
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov014_021844c4(struct Struct_ov014_021844c4_3* arg0) {
 	arg0->unknown_0_ = 0;
 	arg0->unknown_4_ = 0;
 	arg0->unknown_8_ = 0;
-	func_02096fb0(arg0->unknown_c_);
+	ClearMonsterInfoTable_02096fb0(arg0->unknown_c_);
 	func_ov014_02188bd0((struct Struct_ov014_021844c4*)arg0->unknown_1c_);
 	arg0->unknown_3c_ = 0;
 	arg0->unknown_40_ = 0;

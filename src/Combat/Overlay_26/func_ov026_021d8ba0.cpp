@@ -206,9 +206,9 @@ int* func_0202ae18();
 void func_ov026_021d8aac( BattleScene_ov000_02160da0*, int arg1, int arg2);
 void func_ov000_02181608(void*);
 void ResetBattleCommandWindows_ov000_0218048c(void*);
-void func_ov000_02162cbc( BattleScene_ov000_02160da0*);
+void UpdateAllCombatantStatusDisplays_ov000_02162cbc( BattleScene_ov000_02160da0*);
 void SetObjectsVisibleBySelector_ov000_021626a0( BattleScene_ov000_02160da0*, int, int);
-void func_ov000_021629ec( BattleScene_ov000_02160da0*);
+void ResetAllCombatantMovement_ov000_021629ec( BattleScene_ov000_02160da0*);
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
 int CollectAllEnemyCombatantIndices_ov000_0215ec1c(Struct_ov000_02161e30*, short*, int, int);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30*, short*, int, int);
@@ -264,7 +264,7 @@ void QueueTurnProcessingLoad_ov000_02160da0( BattleScene_ov000_02160da0*);
 void LoadPartyLineupScene_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
 int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
 void func_ov000_02163894( BattleScene_ov000_02160da0*);
-void func_ov000_02163928( BattleScene_ov000_02160da0*);
+void UpdateDelayedStartAnimations_ov000_02163928( BattleScene_ov000_02160da0*);
 }
 
 extern char data_ov026_021dedbc[];
@@ -641,12 +641,12 @@ state1:
             func_020d738c(combatantSlots);
         }
         if (battle->turnCount_8e20_ > 0) {
-            func_ov000_02162cbc(battleScene);
+            UpdateAllCombatantStatusDisplays_ov000_02162cbc(battleScene);
         }
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 0);
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 1);
         SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)battleScene);
-        func_ov000_021629ec(battleScene);
+        ResetAllCombatantMovement_ov000_021629ec(battleScene);
         {
             int i;
             int rowShift, columnShift;
@@ -1347,7 +1347,7 @@ state1:
         func_ov000_02163894(battleScene);
         battleScene->step_eac_ = 7;
     } else if (battleScene->step_eac_ == 7) {
-        func_ov000_02163928(battleScene);
+        UpdateDelayedStartAnimations_ov000_02163928(battleScene);
         if (UpdatePartyLineupScene_ov026_021dc040((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_) != 0) {
             battleScene->step_eac_ = 0;
         }

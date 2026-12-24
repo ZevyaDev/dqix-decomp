@@ -22,7 +22,7 @@ struct Struct_020546c8 {
     unsigned char unknown_0_[0x11c];
     SignedAllocatorList keyframes_11c_;
 };
-extern "C" void* func_02055090(Struct_020546c8*);
+extern "C" void* GetBeffSpawnPlacement_02055090(Struct_020546c8*);
 extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
 extern "C" void func_02058c88(Struct_02055ed0_3*);
 
@@ -97,7 +97,7 @@ struct Struct_02055f5c_3 {
 
 // USA: SpawnBeffParticles_02055f5c
 extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitter, int tickCount, int waveCount) {
-    struct Struct_02055f5c* spawnPlacement = (struct Struct_02055f5c*)func_02055090(emitter->pBeffResource_30_);
+    struct Struct_02055f5c* spawnPlacement = (struct Struct_02055f5c*)GetBeffSpawnPlacement_02055090(emitter->pBeffResource_30_);
 
     if (spawnPlacement->keyframeCount_c_ != 0) {
         if (emitter->keyframeIndex_3c_ >= spawnPlacement->keyframeCount_c_) return;

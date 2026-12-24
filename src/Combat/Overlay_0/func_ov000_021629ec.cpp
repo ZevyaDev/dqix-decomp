@@ -22,21 +22,21 @@ struct Struct_ov000_021629ec {
     int pBattle_29c_;
 };
 
-// USA: func_ov000_021629ec
-extern "C" ARM void func_ov000_021629ec(struct Struct_ov000_021629ec* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    short var1[12];
-    int var2 = 0;
-    var2 = var2 + CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_29c_, var1, 0xc, var2);
-    var2 = var2 + CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0->pBattle_29c_, var1 + var2, 0xc - var2, 0);
-    for (int var3 = 0; var3 < var2; var3++) {
-        GameObject* var4 = var0->GetCombatantByIndex(var1[var3]);
-        if (var4) {
-            ClearCombatantPath_02048c90((struct Combatant_02048c90*)var4);
-            StopCombatantSidestep_02049ae4((unsigned char*)var4);
-            SetCombatantTarget_02049458((unsigned char*)var4, 0xff);
-            func_0204947c((unsigned char*)var4, 0xff);
-            SetCombatantReservedCell_020493dc((unsigned char*)var4, 0xff);
+// USA: ResetAllCombatantMovement_ov000_021629ec
+extern "C" ARM void ResetAllCombatantMovement_ov000_021629ec(struct Struct_ov000_021629ec* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    short combatantIndices[12];
+    int combatantCount = 0;
+    combatantCount = combatantCount + CollectPartyCombatantIndices_ov000_0215e9fc(battleScene->pBattle_29c_, combatantIndices, 0xc, combatantCount);
+    combatantCount = combatantCount + CollectAllEnemyCombatantIndices_ov000_0215ec1c(battleScene->pBattle_29c_, combatantIndices + combatantCount, 0xc - combatantCount, 0);
+    for (int i = 0; i < combatantCount; i++) {
+        GameObject* combatant = gameState->GetCombatantByIndex(combatantIndices[i]);
+        if (combatant) {
+            ClearCombatantPath_02048c90((struct Combatant_02048c90*)combatant);
+            StopCombatantSidestep_02049ae4((unsigned char*)combatant);
+            SetCombatantTarget_02049458((unsigned char*)combatant, 0xff);
+            func_0204947c((unsigned char*)combatant, 0xff);
+            SetCombatantReservedCell_020493dc((unsigned char*)combatant, 0xff);
         }
     }
 }

@@ -9,16 +9,16 @@ extern "C" void func_0203fd5c(void* arg0, void* arg1, int arg2, void* arg3);
 
 extern char gNPCSpritePathFormat_020efe50[];
 
-// USA: func_0203fce0
-extern "C" ARM void func_0203fce0(void* arg0, char* arg1, int arg2) {
-    char var0[0x80];
-    char* var1 = arg1 + strlen(arg1);
-    if (var1[-1] == 'r') {
-        sprintf(var0, gNPCSpritePathFormat_020efe50, arg1);
+// USA: LoadNPCSpriteData_0203fce0
+extern "C" ARM void LoadNPCSpriteData_0203fce0(void* spriteData, char* spriteName, int allocator) {
+    char path[0x80];
+    char* nameEnd = spriteName + strlen(spriteName);
+    if (nameEnd[-1] == 'r') {
+        sprintf(path, gNPCSpritePathFormat_020efe50, spriteName);
         BackgroundLoader::AddLockGlobal();
-        void* var2 = LoadFileIntoMemory(var0, g_fileScratchSpace, (unsigned int*)0);
-        if (var2 != NULL) {
-            func_0203fd5c(arg0, var0, arg2, var2);
+        void* fileData = LoadFileIntoMemory(path, g_fileScratchSpace, (unsigned int*)0);
+        if (fileData != NULL) {
+            func_0203fd5c(spriteData, path, allocator, fileData);
         }
         BackgroundLoader::RemoveLockGlobal();
     }

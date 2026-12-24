@@ -143,7 +143,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
 extern "C" void AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_02012084(unsigned char* arg0);
+extern "C" void ClearPitfallZoneIdAndPositions_02012084(unsigned char* gameState);
 extern "C" void func_02011af0(void* arg0);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 extern "C" void func_020d84e0(void);
@@ -238,7 +238,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
         char* baseStats = ((Struct_ov017_021c37a4_8*)gameState->GetPartyMemberByIndex(0))->pBaseStats_134_;
 #endif
         memcpy(nameBuffer, baseStats, strlen(baseStats));
-        func_02012084((unsigned char*)gameState);
+        ClearPitfallZoneIdAndPositions_02012084((unsigned char*)gameState);
         func_02011af0(gameState);
         RemoveFromQueue_02046a8c(gameResources->unknown_ptr_array_36fc[0], gameResources->unknown_ptr_array_3afc[0x14]);
     }

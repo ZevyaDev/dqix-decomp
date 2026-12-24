@@ -16,7 +16,7 @@ extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" char* func_0203bd08(void);
 extern "C" ARM void* GetBGVRAMManager_0203b628(void);
 
-extern "C" void func_02021428(void* arg0, int arg1);
+extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
 extern "C" void func_0203b66c(char* arg0);
 extern "C" void func_0203bd78(char* arg0);
@@ -99,7 +99,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     SafeAllocator* allocator = (SafeAllocator*)(gameResources + 0x128);
 
     if (subScreenDisplay->step_9c2_ == 0) {
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
         subScreenDisplay->worldMapSpriteLoadTaskId_a24_ = loader->QueueLoadFile(&data_020ef67c, 0);
         subScreenDisplay->worldMapImageLoadTaskId_a20_ = loader->QueueLoadFileInGP2((const char*)(*(int*)((char*)&data_020ef460 + 8 - Enum_020227dc_0_2)), &data_020ef692, 0);
@@ -114,7 +114,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     if (loader->GetTaskStatus(subScreenDisplay->worldMapImageLoadTaskId_a20_) == 0) return;
     if (loader->GetTaskStatus(subScreenDisplay->worldMapScriptLoadTaskId_a28_) == 0) return;
 
-    func_02021428(subScreenDisplay, 0x19);
+    FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
     if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
 
     ResetSubScreenDisplay_02020720(subScreenDisplay);

@@ -7,7 +7,7 @@ extern float data_020f33b4[6];
 extern char data_020f33d8[];
 extern char data_020f33cc[];
 
-extern "C" void func_02012200(char*);
+extern "C" void ConstructGameState_02012200(char*);
 extern "C" void func_02012224(char*);
 extern "C" void __register_global_object(void* arg0, void* arg1, void* arg2);
 
@@ -43,6 +43,6 @@ extern "C" __declspec(initcode) ARM void __sinit_020e5920(void) {
     var0 = var0 + var1;
     data_020f33b4[2] = var0;
 #endif
-    func_02012200((char*)&data_020f33d8);
+    ConstructGameState_02012200((char*)&data_020f33d8);
     __register_global_object((void*)&data_020f33d8, (void*)func_02012224, (void*)&data_020f33cc);
 }

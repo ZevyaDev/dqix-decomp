@@ -45,7 +45,7 @@ struct Struct_ov000_02172720 {
 struct Struct_ov000_02184288 {
     int unknown_0_;
     int listedEnemyCount_4_;
-    int unknown_8_;
+    int pBattleUI_8_;
 };
 extern struct Struct_ov000_02184288 data_ov000_02184288;
 
@@ -105,5 +105,5 @@ extern "C" ARM void func_ov000_02172720(Struct_ov000_02172720* arg0) {
     }
     func_ov000_02172850(arg0);
     arg0->unknown_1d72_ &= 0x40;
-    data_ov000_02184288.unknown_8_ = 0;
+    data_ov000_02184288.pBattleUI_8_ = 0;
 }

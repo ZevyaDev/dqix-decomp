@@ -1,6 +1,6 @@
 func_ov004_021537a8 kind:function(arm,size=0x34) addr:0x02154e60
 func_ov004_021537dc kind:function(arm,size=0x4) addr:0x02154e94
-func_ov004_021537e0 kind:function(arm,size=0x80) addr:0x02154e98
+CountCollectedWeapons_ov004_021537e0 kind:function(arm,size=0x80) addr:0x02154e98
 func_ov004_02153860 kind:function(arm,size=0x54) addr:0x02154f18
 func_ov004_021538b4 kind:function(arm,size=0x3c) addr:0x02154f6c
 func_ov004_021538f0 kind:function(arm,size=0x54) addr:0x02154fa8

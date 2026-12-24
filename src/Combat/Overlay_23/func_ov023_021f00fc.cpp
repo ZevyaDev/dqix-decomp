@@ -61,7 +61,7 @@ extern "C" Struct_ov023_021f00fc_3* _ZZ21inline_ov023_021f4c04vE1s;
 extern "C" void GetMessageWindow_020421a0();
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
-extern "C" int func_02010038(GameState* arg0, unsigned char* arg1);
+extern "C" int GetObjectZeroAndCompanionIndices_02010038(GameState* gameState, unsigned char* outMemberObjectIndices);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" Struct_ov023_021f00fc_2* FindBattleEndMemberRecord_ov023_021f0360(void* phaseState, int partyMemberIndex);
 extern "C" unsigned int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
@@ -91,7 +91,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossRewardsPhase_ov023_021f00fc(Struc
         if (battleScene->isExperienceGiven_576c_ != 0)
         {
             unsigned char ownMemberIndices[4];
-            int ownMemberCount = func_02010038(gameState, ownMemberIndices);
+            int ownMemberCount = GetObjectZeroAndCompanionIndices_02010038(gameState, ownMemberIndices);
             for (int i = 0; i < ownMemberCount; i++)
                 giverFlags[ownMemberIndices[i]] = 1;
         }

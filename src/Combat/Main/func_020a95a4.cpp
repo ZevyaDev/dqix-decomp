@@ -156,7 +156,7 @@ extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, u
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 extern "C" void func_0207c6a8(unsigned char* arg0, unsigned int arg1, unsigned char arg2);
-extern "C" unsigned short* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" unsigned short* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
 
@@ -238,7 +238,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     Struct_020a95a4_4* var14 = (Struct_020a95a4_4*)var0;
     var1->returnZoneId_2c94_ = arg0->returnZoneId_2c4c_;
     var14->unknown_7e74_ = arg0->returnZoneId_2c4c_;
-    memcpy(func_020120a0((char*)var0, 0), arg0->zoneIdAndPosition_2c50_, sizeof(arg0->zoneIdAndPosition_2c50_));
+    memcpy(GetPitfallZoneIdAndPosition_020120a0((char*)var0, 0), arg0->zoneIdAndPosition_2c50_, sizeof(arg0->zoneIdAndPosition_2c50_));
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, arg0->musicVolumeLevel_2c58_);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)gSoundEffectManager_02108760, arg0->soundEffectVolumeLevel_2c59_);
     var1->npcCompanionKind_f7d_ = arg0->npcCompanionKind_2c5a_;

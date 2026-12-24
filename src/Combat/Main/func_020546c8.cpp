@@ -4,7 +4,7 @@
 
 struct Struct_020546c8;
 
-extern "C" void* func_02055090(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffSpawnPlacement_02055090(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffEmitterTransformKeys_020550a8(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffSpawnConfig_020550c0(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffLaunchKeys_020550d8(struct Struct_020546c8* beffResource);
@@ -84,7 +84,7 @@ struct Struct_020546c8_8 {
 
 // USA: func_020546c8
 extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
-    struct Struct_020546c8_2* var0 = (struct Struct_020546c8_2*)func_02055090(arg0);
+    struct Struct_020546c8_2* var0 = (struct Struct_020546c8_2*)GetBeffSpawnPlacement_02055090(arg0);
     if (var0 != NULL && var0->unknown_c_ != 0) {
         struct Struct_020546c8_9* var1 = NULL;
         if (func_02054f3c(&var1, arg0->unknown_0_)) {

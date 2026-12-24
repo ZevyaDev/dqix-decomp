@@ -25,7 +25,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 
-extern "C" int func_02039750(void* arg0);
+extern "C" int GetGestureDirection_02039750(void* object);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void* func_020daf90(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
@@ -68,7 +68,7 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
     GameObject* protagonist = gameState->GetProtagonist();
     if (protagonist == 0) return;
 
-    int gestureDirection = func_02039750(protagonist);
+    int gestureDirection = GetGestureDirection_02039750(protagonist);
     int messageWindow = GetMessageWindow_020421a0();
     GrottoStruct* grotto;
     Zone3D_StructPtr_8* currentMap;

@@ -33,7 +33,7 @@ extern "C" void func_020de848(void*);
 extern "C" unsigned int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void* memset(void*,int,unsigned int);
 extern "C" unsigned int GetPartyOrder_020114ec(char*, void*);
-extern "C" void func_ov003_0215873c(void*);
+extern "C" void ResetAbbeyEffect_ov003_0215873c(void*);
 // USA: InitAbbeyMenu_ov003_02154720
 extern "C" ARM void InitAbbeyMenu_ov003_02154720(void* abbeyAddress,unsigned char isVoiceOfVocation) {
  unsigned char isVoiceOfVocationMenu=isVoiceOfVocation;
@@ -75,7 +75,7 @@ extern "C" ARM void InitAbbeyMenu_ov003_02154720(void* abbeyAddress,unsigned cha
  for(emptySlot=0;emptySlot<orderCount-1;emptySlot++) {
   if(abbey->partyOrder_1f2_[emptySlot]==0xff) for(int laterSlot=emptySlot+1;laterSlot<orderCount;laterSlot++) if(abbey->partyOrder_1f2_[laterSlot]!=0xff) {abbey->partyOrder_1f2_[emptySlot]=abbey->partyOrder_1f2_[laterSlot];abbey->partyOrder_1f2_[laterSlot]=0xff;break;}
  }
- func_ov003_0215873c(abbey);
+ ResetAbbeyEffect_ov003_0215873c(abbey);
  if(isVoiceOfVocationMenu) abbey->menuFlags_1fc_|=1;
  abbey->hasCompanions_1fb_=party->memberCount_f7c_!=1;
 }

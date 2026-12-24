@@ -20,7 +20,7 @@ extern "C" void func_020a9ba4(void* arg0);
 extern "C" void func_020a9af8(unsigned char* arg0);
 extern "C" void func_020a9b2c(void* arg0);
 extern "C" void StopFollowingTreasureMap_020116c8(void* gameState);
-extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 
 struct Struct_02011544;
 extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
@@ -77,7 +77,7 @@ extern "C" ARM int RestoreStateFromSave_020abd20() {
         *(unsigned int*)(suiteBitsBase + 0xb48) = *(unsigned int*)(partyData + 0x2c80);
         *(unsigned int*)(suiteBitsBase + 0xb4c) = *(unsigned int*)(partyData + 0x2c84);
         StopFollowingTreasureMap_020116c8(gameState);
-        memcpy(func_020120a0((char*)gameState, 0), body + 0x2c54, 8);
+        memcpy(GetPitfallZoneIdAndPosition_020120a0((char*)gameState, 0), body + 0x2c54, 8);
         BackgroundLoader::RemoveLockGlobal();
         return 1;
     }

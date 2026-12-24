@@ -17,7 +17,7 @@ struct Struct_ov017_021d36b4_2 {
     Vector3s unknown_2_;
 };
 
-extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c1a4* wireless);
 extern "C" void func_ov017_021d360c(int arg0, unsigned char arg1, int arg2, Vector3s arg3);
 extern "C" GameObject* func_0200ffe0(GameState* arg0, int arg1);
@@ -29,7 +29,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 // USA: func_ov017_021d36b4
 extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* arg1, GameState* arg2, int arg3,
                                         struct LocalWireless_0202c1a4* arg4) {
-    struct Struct_ov017_021d36b4_2* var0 = (struct Struct_ov017_021d36b4_2*)func_020120a0((char*)arg2, arg1->unknown_5_);
+    struct Struct_ov017_021d36b4_2* var0 = (struct Struct_ov017_021d36b4_2*)GetPitfallZoneIdAndPosition_020120a0((char*)arg2, arg1->unknown_5_);
     if (var0 == 0) return;
 
     if (arg1->unknown_4_ == 0) {

@@ -84,7 +84,7 @@ struct Struct_ov023_021fd678
 };
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov023_021e5fdc(void* arg0, short* arg1, short* arg2);
+extern "C" void GetAppearancePartItemIds_ov023_021e5fdc(void* memberIndex, short* partItemIds, short* appearance);
 extern "C" ItemData_02015ef4_4* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" unsigned short GetItemGraphicNumber_020de234(ItemData_02015ef4_4* item, int gender);
 extern "C" void RemoveCharacterModelLoadTasks_ov023_021e61a0(Struct_ov023_021e5974* characterModel);
@@ -120,7 +120,7 @@ extern "C" ARM void StartCharacterModelLoad_ov023_021e5974(Struct_ov023_021e5974
     if (memberIndex < 0)
         memberIndex = GetProtagonistObjectIndex_020100a8(gameState);
     characterModel->memberIndex_c15_ = memberIndex;
-    func_ov023_021e5fdc((void*)memberIndex, partItemIds, appearance->itemIds_0_);
+    GetAppearancePartItemIds_ov023_021e5fdc((void*)memberIndex, partItemIds, appearance->itemIds_0_);
     characterModel->partObjects_0_[3].unknown_2_ = -1;
     characterModel->partObjects_0_[4].unknown_2_ = -1;
     FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[7]);

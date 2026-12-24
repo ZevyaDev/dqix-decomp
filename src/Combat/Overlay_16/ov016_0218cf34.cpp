@@ -41,7 +41,7 @@ extern "C" void func_ov016_0218fcac(unsigned int arg0, unsigned int arg1);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
-extern "C" unsigned int func_ov016_0218e678(void* arg0);
+extern "C" unsigned int GetMovieFrameRate_ov016_0218e678(void* decoder);
 extern "C" unsigned int func_ov016_0218e660(void* arg0);
 extern "C" unsigned int func_ov016_0218e750(void* arg0);
 extern "C" int func_ov016_0218e6c0(void* arg0);
@@ -375,7 +375,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 		frameCount = GetMovieFrameCount_ov016_0218e690(topScreenDecoder);
 		blockSampleCount = func_ov016_0218e6a8(topScreenDecoder);
 		blocksPerFrame = (int)(((unsigned long long)func_ov016_0218e660(topScreenDecoder) << 24) /
-			((unsigned long long)blockSampleCount * func_ov016_0218e678(topScreenDecoder)));
+			((unsigned long long)blockSampleCount * GetMovieFrameRate_ov016_0218e678(topScreenDecoder)));
 		data_ov016_0219d168 = (blocksPerFrame + 1) * 7;
 		data_ov016_0219d170 = (short*)data_ov016_0219d0c8->Allocate(data_ov016_0219d168 * blockSampleCount * 2);
 		memset(data_ov016_0219d170, 0, data_ov016_0219d168 * blockSampleCount * 2);
@@ -392,13 +392,13 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 		ZeroInitializeAlarm(&data_ov016_0219d190);
 		{
 			unsigned long long now = GetCurrentTimestamp();
-			unsigned long long frameMicroseconds = (0xf4240ULL << 24) / func_ov016_0218e678(topScreenDecoder);
+			unsigned long long frameMicroseconds = (0xf4240ULL << 24) / GetMovieFrameRate_ov016_0218e678(topScreenDecoder);
 			unsigned long long interval = ((frameMicroseconds * 0x82ea) >> 6) / 1000;
 			SetInterval(&data_ov016_0219d190, now + 5, (unsigned int)interval,
 				(Alarm::PFNCompletion)CountTwoScreenMovieFrameTick_ov016_0218d294, 0);
 		}
 		data_ov016_0219d180 = (GetCurrentTimestamp() << 6) / 0x82ea;
-		framesPerSecond = (float)func_ov016_0218e678(topScreenDecoder) / 16777216.0f;
+		framesPerSecond = (float)GetMovieFrameRate_ov016_0218e678(topScreenDecoder) / 16777216.0f;
 		musicStartFrame = 0;
 
 		while (func_ov016_0218e6c0(topScreenDecoder)) {

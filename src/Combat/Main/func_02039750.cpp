@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02039750
-extern "C" ARM int func_02039750(void* arg0) {
+// USA: GetGestureDirection_02039750
+extern "C" ARM int GetGestureDirection_02039750(void* object) {
 #if defined(jpn)
-    return *(int*)((char*)arg0 + 0x254);
+    return *(int*)((char*)object + 0x254);
 #else
-    return *(int*)((char*)arg0 + 0x260);
+    return *(int*)((char*)object + 0x260);
 #endif
 }

@@ -699,7 +699,7 @@ extern "C" void func_ov009_021847c4(struct Struct_ov009_021847c4_2 *arg0);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" int func_ov009_02185888(Struct_ov009_02185888* arg0);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
-extern "C" void func_ov023_021e4f18(void* arg0);
+extern "C" void DestroyCharacterModel_ov023_021e4f18(void* characterModel);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ClearMessageGlyphs_02045cac(struct MessageWindow_02045cac* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -738,8 +738,8 @@ extern "C" GameResources* GetResources_0200fb8c(int*);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
-extern "C" void func_ov023_021e4fd8(void* arg0);
-extern "C" void func_ov023_021e6198(void* arg0, int arg1);
+extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
+extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
 extern "C" void InitFollowCamera_020a2010(void* storage);
 extern "C" void SetCameraEye_0202e5c0(Camera_0202e5c0* camera, int x, int y, int z);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, int z);
@@ -1058,8 +1058,8 @@ extern "C" ARM void DestroyCompanionCreation_ov009_02184848(CompanionCreationMen
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0xf);
     }
 
-    func_ov023_021e4f18(*(void**)(menuBytes + (0x7b4)));
-    func_ov023_021e4f18(*(void**)(menuBytes + (0x7b8)));
+    DestroyCharacterModel_ov023_021e4f18(*(void**)(menuBytes + (0x7b4)));
+    DestroyCharacterModel_ov023_021e4f18(*(void**)(menuBytes + (0x7b8)));
 
     void* messageWindow = (void*)GetMessageWindow_020421a0();
     ClearMessageGlyphs_02045cac((struct MessageWindow_02045cac*)messageWindow);
@@ -1535,13 +1535,13 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         menu->unknown_7f0_[0] = menu->unknown_0_[3].Allocate(0xc20);
         InitCharacterModel_ov023_021e4e8c(menu->unknown_7f0_[0]);
         CreateCharacterModelAllocators_ov023_021e4f64(menu->unknown_7f0_[0], &menu->unknown_0_[3]);
-        func_ov023_021e4fd8(menu->unknown_7f0_[0]);
-        func_ov023_021e6198(menu->unknown_7f0_[0], (int)menu->unknown_c8_);
+        InitCharacterModelTextureArenas_ov023_021e4fd8(menu->unknown_7f0_[0]);
+        SetCharacterModelItemTable_ov023_021e6198(menu->unknown_7f0_[0], (int)menu->unknown_c8_);
         menu->unknown_7f0_[1] = menu->unknown_0_[3].Allocate(0xc20);
         InitCharacterModel_ov023_021e4e8c(menu->unknown_7f0_[1]);
         CreateCharacterModelAllocators_ov023_021e4f64(menu->unknown_7f0_[1], &menu->unknown_0_[3]);
-        func_ov023_021e4fd8(menu->unknown_7f0_[1]);
-        func_ov023_021e6198(menu->unknown_7f0_[1], (int)menu->unknown_c8_);
+        InitCharacterModelTextureArenas_ov023_021e4fd8(menu->unknown_7f0_[1]);
+        SetCharacterModelItemTable_ov023_021e6198(menu->unknown_7f0_[1], (int)menu->unknown_c8_);
 
         if (menu->unknown_d95_ == 0)
         {

@@ -16,25 +16,25 @@ extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 extern "C" void func_ov017_021d243c(int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int, int, int, int, int);
 
-// USA: func_ov003_0215af00
-extern "C" ARM void func_ov003_0215af00(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    unsigned char* var1 = (unsigned char*)GetMessageWindow_020421a0();
-    unsigned char var2 = *(unsigned char*)(var0 + 0x580);
+// USA: UpdateChurchFarewell_ov003_0215af00
+extern "C" ARM void UpdateChurchFarewell_ov003_0215af00(void* church) {
+    unsigned char* churchBytes = (unsigned char*)church;
+    unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
+    unsigned char step = *(unsigned char*)(churchBytes + 0x580);
 
-    if (var2 == 0) {
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)(var0 + 0xf4), 1);
-        void* var3 = ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x442));
-        StartChurchMessage_ov003_02159250(arg0, var3);
-        *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
+    if (step == 0) {
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)(churchBytes + 0xf4), 1);
+        void* text = ((void*)((StringList*)((Struct_0201099c_3*)(churchBytes + 0x64)))->GetString(0x442));
+        StartChurchMessage_ov003_02159250(church, text);
+        *(unsigned char*)(churchBytes + 0x580) = *(unsigned char*)(churchBytes + 0x580) + 1;
     }
 
-    if (!(var2 == 1 && *(int*)(var1 + Enum_ov003_0215af00_2456) == 0)) return;
+    if (!(step == 1 && *(int*)(messageWindow + Enum_ov003_0215af00_2456) == 0)) return;
 
     func_ov017_021d243c(0);
-    int var4 = (int)GetGameResources();
-    RebuildFieldPartyOrder_ov017_02191108(var4, 1, 1, 1, 1);
+    int gameResources = (int)GetGameResources();
+    RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
 
-    *(unsigned char*)(var0 + 0x588) = 0xb;
-    *(unsigned char*)(var0 + 0x580) = 0;
+    *(unsigned char*)(churchBytes + 0x588) = 0xb;
+    *(unsigned char*)(churchBytes + 0x580) = 0;
 }

@@ -5,12 +5,12 @@ struct Struct_02049efc_2;
 
 struct Struct_ov000_02162cbc_3 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     char unknown_18_[0x22 - 0x18];
     unsigned short unknown_22_0_ : 2;
     unsigned short unknown_22_2_ : 4;
 
-    unsigned int inline_ov000_02162cbc() { return unknown_14_; }
+    unsigned int inline_ov000_02162cbc() { return statusFlags_14_; }
     unsigned char inline_ov000_02162cbc_2() { return unknown_22_2_; }
     unsigned char inline_ov000_02162cbc_3() { return unknown_22_0_; }
 };
@@ -36,17 +36,17 @@ extern "C" void SetCombatantOffBattlefieldIfDead_02049efc(struct Struct_02049efc
 extern "C" void UpdateCombatantStatusDisplay_ov000_02162dc4(Struct_ov000_02162cbc_2* battleScene, GameObject* actor, Struct_ov000_02162cbc* combatant, unsigned int statusFlags,
                                     int inactiveCause, int poisonType, unsigned long long resultFlags, int isStoredResult);
 
-// USA: func_ov000_02162cbc
-extern "C" ARM void func_ov000_02162cbc(Struct_ov000_02162cbc_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    short var1[12];
-    int var2 = CollectCombatantIndices_ov000_02153e40(arg0->pBattle_29c_, var1, 0xc, 0);
-    for (int var3 = 0; var3 < var2; var3++) {
-        Struct_ov000_02162cbc* var4 = (Struct_ov000_02162cbc*)var0->GetCombatantByIndex(var1[var3]);
-        if (!var4) continue;
-        SetCombatantOffBattlefieldIfDead_02049efc((struct Struct_02049efc_2*)var4);
-        if (var4->pCurrentStats_138_->unknown_14_ & 1) continue;
-        var4->unknown_c1_ &= ~0xf0;
-        UpdateCombatantStatusDisplay_ov000_02162dc4(arg0, NULL, var4, var4->pCurrentStats_138_->inline_ov000_02162cbc(), var4->pCurrentStats_138_->inline_ov000_02162cbc_2(), var4->pCurrentStats_138_->inline_ov000_02162cbc_3(), 0, 0);
+// USA: UpdateAllCombatantStatusDisplays_ov000_02162cbc
+extern "C" ARM void UpdateAllCombatantStatusDisplays_ov000_02162cbc(Struct_ov000_02162cbc_2* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    short combatantIndices[12];
+    int combatantCount = CollectCombatantIndices_ov000_02153e40(battleScene->pBattle_29c_, combatantIndices, 0xc, 0);
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_02162cbc* combatant = (Struct_ov000_02162cbc*)gameState->GetCombatantByIndex(combatantIndices[i]);
+        if (!combatant) continue;
+        SetCombatantOffBattlefieldIfDead_02049efc((struct Struct_02049efc_2*)combatant);
+        if (combatant->pCurrentStats_138_->statusFlags_14_ & 1) continue;
+        combatant->unknown_c1_ &= ~0xf0;
+        UpdateCombatantStatusDisplay_ov000_02162dc4(battleScene, NULL, combatant, combatant->pCurrentStats_138_->inline_ov000_02162cbc(), combatant->pCurrentStats_138_->inline_ov000_02162cbc_2(), combatant->pCurrentStats_138_->inline_ov000_02162cbc_3(), 0, 0);
     }
 }

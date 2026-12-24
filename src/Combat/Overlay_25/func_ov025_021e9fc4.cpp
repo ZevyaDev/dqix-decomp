@@ -31,7 +31,7 @@ extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAct
 extern "C" ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char*, int, int);
 extern "C" void* func_ov000_0215fe2c(void*, int);
 extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
-extern "C" void func_ov025_021ed324(void*, const char*);
+extern "C" void SetBattleMessageQueueItemName_ov025_021ed324(void*, const char*);
 extern "C" void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc4*);
 
 static inline unsigned char* inline_ov025_021e9fc4(ActionTarget_ov000_021600f8* arg0) { return arg0->redirectKinds_14_; }
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
                 if (var1 != 0) {
                     GetStringFromNAT((char*)((arg0 + 0x83c)), (void*)(var1), (unsigned int)var2, (short)(*(int*)(arg0 + 0x884)));
                 }
-                func_ov025_021ed324((arg0 + 0x5e8), (arg0 + 0x83c));
+                SetBattleMessageQueueItemName_ov025_021ed324((arg0 + 0x5e8), (arg0 + 0x83c));
 #if !defined(jpn)
                 *(short*)(arg0 + 0x794) = (*(int*)(arg0 + 0x884));
 #endif

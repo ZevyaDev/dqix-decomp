@@ -1,7 +1,7 @@
 func_ov001_021536e0 kind:function(arm,size=0x1c) addr:0x021536e0
 func_ov001_021536fc kind:function(arm,size=0xa4) addr:0x021536fc
 func_ov001_021537a0 kind:function(arm,size=0x10) addr:0x021537a0
-func_ov001_021537b0 kind:function(arm,size=0xd4) addr:0x021537b0
+LoadEventMessageTable_ov001_021537b0 kind:function(arm,size=0xd4) addr:0x021537b0
 func_ov001_02153884 kind:function(arm,size=0x44) addr:0x02153884
 func_ov001_021538c8 kind:function(arm,size=0xc) addr:0x021538c8
 InitEventScriptVM_ov001_021538d4 kind:function(arm,size=0x74) addr:0x021538d4
@@ -169,7 +169,7 @@ func_ov001_0215a954 kind:function(arm,size=0x60) addr:0x0215a954
 func_ov001_0215a9b4 kind:function(arm,size=0x60) addr:0x0215a9b4
 ResetScriptAllocators_ov001_0215aa14 kind:function(arm,size=0x48) addr:0x0215aa14
 DestroyScriptAllocators_ov001_0215aa5c kind:function(arm,size=0x4c) addr:0x0215aa5c
-func_ov001_0215aaa8 kind:function(arm,size=0x10) addr:0x0215aaa8
+SetScriptAllocator_ov001_0215aaa8 kind:function(arm,size=0x10) addr:0x0215aaa8
 GetEventAllocator_ov001_0215aab8 kind:function(arm,size=0x10) addr:0x0215aab8
 func_ov001_0215aac8 kind:function(arm,size=0x58) addr:0x0215aac8
 GetEventActorState_ov001_0215ab20 kind:function(arm,size=0x34) addr:0x0215ab20

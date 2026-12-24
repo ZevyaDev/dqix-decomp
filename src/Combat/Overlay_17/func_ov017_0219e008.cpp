@@ -6,7 +6,7 @@ enum { Enum_ov017_0219e008_2824 = 0x8f8 };
 enum { Enum_ov017_0219e008_2824 = 0xb08 };
 #endif
 
-// USA: func_ov017_0219e008
-extern "C" ARM int func_ov017_0219e008(void* arg0) {
-    return *(int*)((char*)arg0 + 0x2000 + Enum_ov017_0219e008_2824);
+// USA: GetAllocatorLayout_ov017_0219e008
+extern "C" ARM int GetAllocatorLayout_ov017_0219e008(void* gameResources) {
+    return *(int*)((char*)gameResources + 0x2000 + Enum_ov017_0219e008_2824);
 }

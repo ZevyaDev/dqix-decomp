@@ -108,7 +108,7 @@ extern "C" void StopGesture_020531f0(GameObject*);
 extern "C" void EndEventTask_ov017_021bb27c(Struct_ov017_021bbfc4_5*);
 extern "C" void* GetMainBG1CharacterBase();
 extern "C" void* GetMainBG1ScreenBase();
-extern "C" int func_0208dc00(Struct_02013fb4*, int, int);
+extern "C" int FindZoneEntryEvent_0208dc00(Struct_02013fb4*, int, int);
 void SetBrightness(GameResources*, int, int);
 extern "C" Struct_ov017_021bbfc4_2* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc*, int);
@@ -171,7 +171,7 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
     unsigned int fileSize;
     backgroundLoader->GetLoadedFileByID(eventTask->loadTaskId_74_, &fileData, &fileSize);
     if (eventTask->isZoneEntryEvent_9c_) {
-        if (!func_0208dc00((Struct_02013fb4*)fileData, fileSize, (int)&eventTask->zoneEntryEvent_a0_)) {
+        if (!FindZoneEntryEvent_0208dc00((Struct_02013fb4*)fileData, fileSize, (int)&eventTask->zoneEntryEvent_a0_)) {
             SetBrightness(gameResources, 0, 0x28);
             backgroundLoader->RemoveTask(eventTask->loadTaskId_74_);
             EndEventTask_ov017_021bb27c(eventTask);

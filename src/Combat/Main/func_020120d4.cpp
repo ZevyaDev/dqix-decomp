@@ -8,10 +8,10 @@ enum { Enum_020120d4_3290 = 0xa7a };
 enum { Enum_020120d4_3290 = 0xcda };
 #endif
 
-// USA: func_020120d4
-extern "C" ARM void func_020120d4(unsigned char* arg0, unsigned char arg1) {
-    unsigned char* var0 = arg0 + 0x5000;
-    var0[Enum_020120d4_3290] = arg1;
-    unsigned char* var1 = GetFieldItemSpots_0208e0a8(var0);
-    var1[0xa] = 0;
+// USA: SetFieldItemSpotSetIndex_020120d4
+extern "C" ARM void SetFieldItemSpotSetIndex_020120d4(unsigned char* gameState, unsigned char spotSetIndex) {
+    unsigned char* gameStateBytes = gameState + 0x5000;
+    gameStateBytes[Enum_020120d4_3290] = spotSetIndex;
+    unsigned char* fieldItemSpots = GetFieldItemSpots_0208e0a8(gameStateBytes);
+    fieldItemSpots[0xa] = 0;
 }

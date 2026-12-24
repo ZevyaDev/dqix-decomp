@@ -36,7 +36,7 @@ extern "C" Struct_ov000_02161e30_4* GetPartyMemberModelLoadTask_ov017_021a4658(G
 extern "C" void RemoveFromQueue_02046a8c(void*, Struct_ov000_02161e30_4*);
 extern "C" void func_ov017_021b33d8(void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void* func_020120a0(char*, unsigned int);
+extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char*, unsigned int);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" void StopGesture_020531f0(GameObject*);
 extern "C" void func_020545ac(short*);
@@ -81,7 +81,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
     GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
     if (partyMemberBase) {
         if (IsLocalWirelessOn_0202b7d8(wireless) && (partyMemberBase->obj3D_.unknown_0_ & 0x200)) {
-            short* zoneId = (short*)func_020120a0((char*)gameState, memberIndex);
+            short* zoneId = (short*)GetPitfallZoneIdAndPosition_020120a0((char*)gameState, memberIndex);
             if (zoneId) *zoneId = 0;
         }
         if (IsPerformingGesture_020535c8((signed char*)partyMemberBase)) StopGesture_020531f0(partyMemberBase);

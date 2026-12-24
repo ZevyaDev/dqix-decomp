@@ -15,7 +15,7 @@
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void CloseGestureMenu_ov017_02199e98(void* gameResources);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_02039750(void* arg0);
+extern "C" int GetGestureDirection_02039750(void* object);
 extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 extern "C" unsigned char IsControllable_02039820(void* object);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
@@ -62,7 +62,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
     gameState->GetProtagonist();
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
-    int gestureDirection = func_02039750(currentLeader);
+    int gestureDirection = GetGestureDirection_02039750(currentLeader);
 
     if (gestureDirection == -1) {
         if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader) == 0 &&

@@ -5,7 +5,7 @@
 extern "C" void* GetScriptValueAsString_ov017_021d612c(void* value);
 struct Struct_ov001_0215e1cc;
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
-extern "C" void func_ov001_021537b0(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void LoadEventMessageTable_ov001_021537b0(void* messageTable, int allocator, int fileData, int fileSize);
 
 extern const char gDataPathFormat_ov001_02165745[];
 
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov001_0215e1cc(void* arg0) {
             return 0;
         }
     }
-    func_ov001_021537b0(&gEventMessageTable_ov001_021658d8, data_ov001_021658b8.unknown_0_, var1, var2);
+    LoadEventMessageTable_ov001_021537b0(&gEventMessageTable_ov001_021658d8, data_ov001_021658b8.unknown_0_, var1, var2);
     if (var3 != 0) {
         BackgroundLoader::RemoveLockGlobal();
     }

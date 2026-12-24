@@ -60,7 +60,7 @@ extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" int* func_0202ae18();
 extern "C" void InitFieldMonster_02076a8c(void*);
 extern "C" Struct_02072adc* FindMonsterModelTemplate_ov017_021a2738(void*, int);
-extern "C" void func_02072adc(Struct_02072adc*, Struct_02072adc*);
+extern "C" void CloneMonsterModelTemplate_02072adc(Struct_02072adc*, Struct_02072adc*);
 struct Struct_ov017_021a2128_2 { short unknown_0_; short scale_2_; };
 extern "C" Struct_ov017_021a2128_2* FindFieldEncounterMonster_0209be84(FieldEncounterGroupList_02073ec4_2*, unsigned int, int);
 extern "C" int GetGroundHeight_02018fbc(void*, Vector3fix*);
@@ -90,7 +90,7 @@ extern "C" ARM int SpawnFieldMonster_ov017_021a2128(Struct_ov017_021a2128* gameR
     if (!monster) return 0;
     InitFieldMonster_02076a8c(monster);
     Struct_02072adc* modelTemplate = FindMonsterModelTemplate_ov017_021a2738(gameResources, monsterId);
-    if (zoneId == *zone && modelTemplate) func_02072adc(modelTemplate, (Struct_02072adc*)monster);
+    if (zoneId == *zone && modelTemplate) CloneMonsterModelTemplate_02072adc(modelTemplate, (Struct_02072adc*)monster);
     int scale = 0x1000;
     Struct_ov017_021a2128_2* encounterMonster = FindFieldEncounterMonster_0209be84((FieldEncounterGroupList_02073ec4_2*)activeZone->fieldEncounterGroups_60_, monsterId, encounterGroupId);
     if (encounterMonster) scale = encounterMonster->scale_2_;

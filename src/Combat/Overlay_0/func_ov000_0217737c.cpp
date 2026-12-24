@@ -2,7 +2,7 @@
 #include "Resource/GameStrings.h"
 #include "Resource/StringList.h"
 
-extern "C" void* func_ov000_02174da4(int arg0, void* arg1);
+extern "C" void* CopyPartyCommandMenuOrder_ov000_02174da4(int battleUI, void* commandOrder);
 extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov000_0217737c(void* arg0, char* arg1) {
         return;
     }
     int var1[4];
-    func_ov000_02174da4((int)var0, var1);
+    CopyPartyCommandMenuOrder_ov000_02174da4((int)var0, var1);
 #if defined(jpn)
     int var4 = 0;
     Struct_ov000_021845c6 var2(data_ov000_021845c6);

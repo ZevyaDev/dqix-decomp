@@ -2,7 +2,7 @@
 
 extern "C" int GetFreeMemoryStart_020c8534(int regionIndex);
 extern "C" int GetFreeMemoryEnd_020c8520(int regionIndex);
-extern "C" void func_020c86e8(int arg0, int arg1);
+extern "C" void SetFreeMemoryStart_020c86e8(int regionIndex, int freeStart);
 
 // USA: AllocateFromFreeMemoryStart_020c86fc
 extern "C" ARM int AllocateFromFreeMemoryStart_020c86fc(int regionIndex, int size, int alignment) {
@@ -13,6 +13,6 @@ extern "C" ARM int AllocateFromFreeMemoryStart_020c86fc(int regionIndex, int siz
     int newFreeStart = (allocationEnd + alignment - 1) & ~(alignment - 1);
     int freeEnd = GetFreeMemoryEnd_020c8520(regionIndex);
     if ((unsigned int)newFreeStart > (unsigned int)freeEnd) return 0;
-    func_020c86e8(regionIndex, newFreeStart);
+    SetFreeMemoryStart_020c86e8(regionIndex, newFreeStart);
     return allocationStart;
 }

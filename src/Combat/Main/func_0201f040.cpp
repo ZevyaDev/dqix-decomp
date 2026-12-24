@@ -15,34 +15,34 @@ extern char gBMDJScriptOpcodes_020ef418;
 
 struct Struct_020fdc40_7 {
     int unknown_0_;
-    void* unknown_4_;
-    void* unknown_8_;
+    void* pAllocator_4_;
+    void* pBMDJData_8_;
 };
 extern struct Struct_020fdc40_7 data_020fdc40;
 
-// USA: func_0201f040
-extern "C" ARM void func_0201f040(void* arg0, void* arg1, struct Struct_02013fb4* arg2, unsigned int arg3) {
-    unsigned int var0 = arg3;
+// USA: RunBMDJScript_0201f040
+extern "C" ARM void RunBMDJScript_0201f040(void* bmdjData, void* allocator, struct Struct_02013fb4* fileData, unsigned int fileSize) {
+    unsigned int loadSize = fileSize;
     int var1 = 0;
-    struct Struct_02013fb4* var2 = arg2;
-    char var3[0x430];
+    struct Struct_02013fb4* scriptData = fileData;
+    char script[0x430];
 
-    if (var2 == NULL) {
-        int var4;
+    if (scriptData == NULL) {
+        int path;
         BackgroundLoader::AddLockGlobal();
-        var4 = var1;
+        path = var1;
         var1 = 1;
-        var2 = (struct Struct_02013fb4*)LoadFileIntoMemory((const char*)var4, &g_fileScratchSpace, &var0);
+        scriptData = (struct Struct_02013fb4*)LoadFileIntoMemory((const char*)path, &g_fileScratchSpace, &loadSize);
     }
-    if (var2 != NULL) {
-        data_020fdc40.unknown_4_ = arg1;
-        data_020fdc40.unknown_8_ = arg0;
-        ((Script*)((struct Struct_0201f040*)var3))->Initialize();
-        ((Script*)var3)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gBMDJScriptOpcodes_020ef418);
-        ((Script*)((struct Struct_0201f040_2*)var3))->Load(var2, var0);
-        ((Script*)((struct Struct_0201f040_3*)var3))->Execute();
-        data_020fdc40.unknown_8_ = 0;
-        data_020fdc40.unknown_4_ = 0;
+    if (scriptData != NULL) {
+        data_020fdc40.pAllocator_4_ = allocator;
+        data_020fdc40.pBMDJData_8_ = bmdjData;
+        ((Script*)((struct Struct_0201f040*)script))->Initialize();
+        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gBMDJScriptOpcodes_020ef418);
+        ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, loadSize);
+        ((Script*)((struct Struct_0201f040_3*)script))->Execute();
+        data_020fdc40.pBMDJData_8_ = 0;
+        data_020fdc40.pAllocator_4_ = 0;
     }
     if (var1) {
         BackgroundLoader::RemoveLockGlobal();

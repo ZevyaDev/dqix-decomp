@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_02046724
-extern "C" ARM void func_02046724(int* arg0) {
-    *arg0 = 0;
+// USA: ResetGlobalFlags_02046724
+extern "C" ARM void ResetGlobalFlags_02046724(int* globalFlags) {
+    *globalFlags = 0;
 }

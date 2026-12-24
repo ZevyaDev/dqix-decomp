@@ -25,22 +25,22 @@ struct Struct_0201f040_3;
 extern "C" void* GetZone3D_02012fe4(void);
 
 struct Struct_02108fc8_2 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int isFound_0_;
+    int pZoneId_4_;
+    int pZoneEntryEvent_8_;
 };
 extern struct Struct_02108fc8_2 gZoneEntryEventScriptContext_02108fc8;
 extern int data_020f1248;
 
-// USA: func_0208dc00
-extern "C" ARM int func_0208dc00(struct Struct_02013fb4* arg0, int arg1, int arg2) {
-    gZoneEntryEventScriptContext_02108fc8.unknown_8_ = arg2;
-    gZoneEntryEventScriptContext_02108fc8.unknown_0_ = 0;
-    gZoneEntryEventScriptContext_02108fc8.unknown_4_ = *(int*)((char*)GetZone3D_02012fe4() + 8);
-    struct Struct_0201f040 var0;
-    ((Script*)&var0)->Initialize();
-    ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1248);
-    ((Script*)((struct Struct_0201f040_2*)&var0))->Load(arg0, arg1);
-    ((Script*)((struct Struct_0201f040_3*)&var0))->Execute();
-    return gZoneEntryEventScriptContext_02108fc8.unknown_0_;
+// USA: FindZoneEntryEvent_0208dc00
+extern "C" ARM int FindZoneEntryEvent_0208dc00(struct Struct_02013fb4* fileData, int fileSize, int zoneEntryEvent) {
+    gZoneEntryEventScriptContext_02108fc8.pZoneEntryEvent_8_ = zoneEntryEvent;
+    gZoneEntryEventScriptContext_02108fc8.isFound_0_ = 0;
+    gZoneEntryEventScriptContext_02108fc8.pZoneId_4_ = *(int*)((char*)GetZone3D_02012fe4() + 8);
+    struct Struct_0201f040 script;
+    ((Script*)&script)->Initialize();
+    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1248);
+    ((Script*)((struct Struct_0201f040_2*)&script))->Load(fileData, fileSize);
+    ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
+    return gZoneEntryEventScriptContext_02108fc8.isFound_0_;
 }

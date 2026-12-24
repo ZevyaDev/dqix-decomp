@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_0203cff4
-extern "C" ARM void* func_0203cff4(void* arg0) {
-    return (char*)arg0 + 0x90;
+// USA: GetNPCDataList_0203cff4
+extern "C" ARM void* GetNPCDataList_0203cff4(void* npcManager) {
+    return (char*)npcManager + 0x90;
 }

@@ -27,7 +27,7 @@ extern "C" void SendDayTimer_ov017_021cdaa0();
 extern "C" void SendGrottoInfo_ov017_021cf730(int, int);
 extern "C" void func_ov017_021cfc74(unsigned char);
 extern "C" void func_ov017_021d2184(unsigned char);
-extern "C" Struct_ov017_021b06b0_2* func_020120a0(char*, unsigned int);
+extern "C" Struct_ov017_021b06b0_2* GetPitfallZoneIdAndPosition_020120a0(char*, unsigned int);
 extern "C" void func_ov017_021d360c(int, unsigned char, unsigned short, Vector3fix16);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(int, int, int, int);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
@@ -52,7 +52,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
         func_ov017_021cfc74(grotto->unknown_0[3]);
         func_ov017_021d2184(joinTask->joiningPlayerIndex_c_);
         for (int i = 0; i < 4; ++i) {
-            Struct_ov017_021b06b0_2* zoneIdAndPosition = func_020120a0((char*)gameState, i);
+            Struct_ov017_021b06b0_2* zoneIdAndPosition = GetPitfallZoneIdAndPosition_020120a0((char*)gameState, i);
             if (zoneIdAndPosition) func_ov017_021d360c(0, i, zoneIdAndPosition->zoneId_0_, zoneIdAndPosition->position_2_);
         }
         if (zone->isShipAtSea_2788_) QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
