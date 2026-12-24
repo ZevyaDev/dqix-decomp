@@ -15,7 +15,7 @@
 #endif
 
 struct GameState;
-struct Struct_0200f398;
+struct GameObject;
 struct Struct_ov002_0216acf0_4;
 
 extern "C" GameState* _ZN9GameState11GetInstanceEv(void);
@@ -86,10 +86,10 @@ struct Struct_020fdcb0_2 {
 };
 
 struct Struct_ov002_0216acf0_5 {
-    unsigned char unknown_0_;
+    unsigned char result_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned char unknown_4_;
+    unsigned short amount_2_;
+    unsigned char isReplyPending_4_;
     unsigned char unknown_5_;
 };
 
@@ -164,41 +164,41 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
         int tickCount = _ZNK9GameState12GetTickCountEv(_ZN9GameState11GetInstanceEv());
         if (tickCount == 0) tickCount = 1;
         if (U8(RG(0x1c7b, 0x1b3f)) == 0x14) {
-            int var12 = 0;
+            int hasDisconnectedPlayer = 0;
             for (int i = 0; i < U8(RG(0x1ccb, 0x1b8f)); i++) {
                 if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, *(signed char*)(menu + i + RG(0x1ccc, 0x1b90)))) {
-                    var12 = 1;
+                    hasDisconnectedPlayer = 1;
                     break;
                 }
             }
-            if (func_ov002_0216c628((unsigned char*)menu, tickCount) == 0 || var12 != 0) {
-                Struct_ov002_0216acf0_5* var14 = (Struct_ov002_0216acf0_5*)(menu + RG(0xcd0 + 0x1000, 0x1b94));
-                Struct_ov002_0216acf0_5* var15 = (Struct_ov002_0216acf0_5*)(menu + RG(0xe8 + 0x1c00, 0x1bac));
+            if (func_ov002_0216c628((unsigned char*)menu, tickCount) == 0 || hasDisconnectedPlayer != 0) {
+                Struct_ov002_0216acf0_5* effectResults = (Struct_ov002_0216acf0_5*)(menu + RG(0xcd0 + 0x1000, 0x1b94));
+                Struct_ov002_0216acf0_5* addedEffectResults = (Struct_ov002_0216acf0_5*)(menu + RG(0xe8 + 0x1c00, 0x1bac));
                 for (int i = 0; i < U8(RG(0x1ccb, 0x1b8f)); i++) {
-                    if (var14[i].unknown_4_ != 0 || var15[i].unknown_4_ != 0) {
-                        var14[i].unknown_0_ = 0;
-                        var14[i].unknown_2_ = 0;
-                        var15[i].unknown_0_ = 0;
-                        var15[i].unknown_2_ = 0;
+                    if (effectResults[i].isReplyPending_4_ != 0 || addedEffectResults[i].isReplyPending_4_ != 0) {
+                        effectResults[i].result_0_ = 0;
+                        effectResults[i].amount_2_ = 0;
+                        addedEffectResults[i].result_0_ = 0;
+                        addedEffectResults[i].amount_2_ = 0;
                     }
                 }
                 U8(RG(0x1c7b, 0x1b3f)) = 0x15;
             }
         }
         if (U8(RG(0x1c7b, 0x1b3f)) == 0x15) {
-            Struct_ov002_0216acf0_5* var17 = (Struct_ov002_0216acf0_5*)(menu + RG(0xcd0 + 0x1000, 0x1b94));
-            Struct_ov002_0216acf0_5* var18 = (Struct_ov002_0216acf0_5*)(menu + RG(0xe8 + 0x1c00, 0x1bac));
-            int var19 = 0;
+            Struct_ov002_0216acf0_5* effectResults = (Struct_ov002_0216acf0_5*)(menu + RG(0xcd0 + 0x1000, 0x1b94));
+            Struct_ov002_0216acf0_5* addedEffectResults = (Struct_ov002_0216acf0_5*)(menu + RG(0xe8 + 0x1c00, 0x1bac));
+            int isEffectApplied = 0;
             for (int i = 0; i < U8(RG(0x1ccb, 0x1b8f)); i++) {
-                if (var17[i].unknown_0_ == 3 || var18[i].unknown_0_ == 3) {
-                    var19 = 1;
+                if (effectResults[i].result_0_ == 3 || addedEffectResults[i].result_0_ == 3) {
+                    isEffectApplied = 1;
                 }
             }
             if (U8(RG(0x1cc6, 0x1b8a)) != 0) {
-                if (var19 != 0) {
+                if (isEffectApplied != 0) {
                     func_ov002_0215a7b4(menu, S8(RG(0x1c20, 0x1ae8)), S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 1);
                 }
-                func_ov002_02159900(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), var19);
+                func_ov002_02159900(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), isEffectApplied);
                 if (S32(RG(0x1d00, 0x1bc4)) != 0) {
                     S32(RG(0x1bb8, 0x1a80)) = K(0x26, 0x29);
                     S32(RG(0x1bbc, 0x1a84)) = K(0x2b, 0x2e);
@@ -208,7 +208,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                 }
             }
             if (U8(RG(0x1cc7, 0x1b8b)) != 0) {
-                func_ov002_0215a0a4(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), var19);
+                func_ov002_0215a0a4(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), isEffectApplied);
                 PlaySoundEffect_0205eaa0((Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 100, 0);
                 if (S32(RG(0x1d00, 0x1bc4)) != 0) {
                     S32(RG(0x1bb8, 0x1a80)) = K(0x26, 0x29);
@@ -283,12 +283,12 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
         if (U8(RG(0x1c7a, 0x1b3e)) != 0) {
             int tickCount = _ZNK9GameState12GetTickCountEv(_ZN9GameState11GetInstanceEv());
             if (tickCount == 0) tickCount = 1;
-            int var23 = 0;
-            int var24 = g_keyManager.TestKeysPressed(0x601);
-            if (inline_ov002_0216acf0(var24, IsEntryTouchedAgain_0205da38((struct Struct_ov002_02164748*)(menu + RG(0x2c8 + 0xc00, 0xe20)), 0x14)) ||
+            int isInputPressed = 0;
+            int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
+            if (inline_ov002_0216acf0(isConfirmKeyPressed, IsEntryTouchedAgain_0205da38((struct Struct_ov002_02164748*)(menu + RG(0x2c8 + 0xc00, 0xe20)), 0x14)) ||
                 IsCancelPressed_ov002_02161b48(menu, 1) != 0 ||
                 g_keyManager.TestKeysPressed(0xf0) != 0 || g_touchInput.pressed_ != 0) {
-                var23 = 1;
+                isInputPressed = 1;
             }
             switch (U8(RG(0x1c7b, 0x1b3f))) {
             case 10:
@@ -297,7 +297,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                 }
                 break;
             case 11:
-                if (var23 != 0) {
+                if (isInputPressed != 0) {
                     U8(RG(0x1c7a, 0x1b3e)) = 0;
                     U8(RG(0x1c7b, 0x1b3f)) = 0;
                     S32(RG(0x1bb8, 0x1a80)) = K(0x26, 0x29);
@@ -306,7 +306,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                 }
                 break;
             case 12:
-                if (var23 != 0) {
+                if (isInputPressed != 0) {
                     U8(RG(0x1c7a, 0x1b3e)) = 0;
                     U8(RG(0x1c7b, 0x1b3f)) = 0;
                     S16(RG(0x1c28, 0x1af0)) = 0x232b;

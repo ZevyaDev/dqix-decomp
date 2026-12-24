@@ -19,7 +19,7 @@ struct Struct_0200ffc0;
 extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
 struct Vector3i;
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
-extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipBoarded, int arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipAtSea, int arg3);
 
 // USA: func_ov017_02199360
 extern "C" ARM void func_ov017_02199360(void* arg0) {

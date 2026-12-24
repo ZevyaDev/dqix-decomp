@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern int gEmptyCharacterText_ov023_021fdd6c;
-extern "C" int _s32_div_f(int arg0, int arg1);
+extern "C" int _s32_div_f(int a, int b);
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, int left, int top, int right, int bottom);
 extern "C" void* GetFontGlyph_020425b4(int glyphIndex, int font);
 struct FontGlyph_0204254c;

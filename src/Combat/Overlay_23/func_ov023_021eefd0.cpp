@@ -39,9 +39,9 @@ struct Struct_ov023_021eefd0_8 {
 
 struct Struct_ov023_021eefd0_9 {
     char unknown_0_[0x10];
-    Struct_ov023_021eefd0_8* unknown_10_;
+    Struct_ov023_021eefd0_8* pTargetNoun_10_;
     char unknown_14_[0x20 - 0x14];
-    Struct_ov023_021eefd0_8* unknown_20_;
+    Struct_ov023_021eefd0_8* pEnemyTargetNoun_20_;
 #if defined(jpn)
     char unknown1_24_[0x868 - 0x24];
     int isOpen_998_;
@@ -54,7 +54,7 @@ struct Struct_ov023_021eefd0_9 {
     char unknown_99c_[0x19b2 - 0x99c];
     unsigned char hasTextSound_19b2_;
     char unknown_19b3_[0x19d7 - 0x19b3];
-    unsigned char unknown_19d7_;
+    unsigned char isTargetPlural_19d7_;
 
 #endif
 };
@@ -62,7 +62,7 @@ struct Struct_ov023_021eefd0_9 {
 struct Struct_ov023_021eefd0 {
     char unknown_0_[0xc];
     unsigned int unknown_c_0_ : 7;
-    unsigned int unknown_c_7_ : 7;
+    unsigned int highestLegacyMapLevel_c_7_ : 7;
     unsigned int unknown_d_6_ : 14;
     unsigned int unknown_f_4_ : 4;
     char unknown_10_[0x68 - 0x10];
@@ -124,7 +124,7 @@ struct Struct_ov023_021eefd0_7 {
     char resultStringList_5904_[0x7028 - 0x5af4];
     int isMapBossBattle_6e38_;
     char unknown_702c_[0x703a - 0x702c];
-    unsigned char unknown_6e4a_;
+    unsigned char waitCount_6e4a_;
 
 #else
     char unknown1_44_[0x29c - 0x44];
@@ -139,7 +139,7 @@ struct Struct_ov023_021eefd0_7 {
     char resultStringList_5904_[0x6e38 - 0x5904];
     int isMapBossBattle_6e38_;
     char unknown_6e3c_[0x6e4a - 0x6e3c];
-    unsigned char unknown_6e4a_;
+    unsigned char waitCount_6e4a_;
 
 #endif
 };
@@ -334,8 +334,8 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
         if (monsterData != NULL)
         {
             noun = func_ov023_021ed804(noun, monsterData);
-            messageWindow->unknown_20_ = &noun;
-            messageWindow->unknown_10_ = &noun;
+            messageWindow->pEnemyTargetNoun_20_ = &noun;
+            messageWindow->pTargetNoun_10_ = &noun;
         }
         char text[0x12c];
         switch (battleScene->resultMessageKind_58c9_)
@@ -344,7 +344,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1));
             break;
         case 1:
-            messageWindow->unknown_19d7_ = 1;
+            messageWindow->isTargetPlural_19d7_ = 1;
             sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1));
             break;
         case 2:
@@ -357,7 +357,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3));
             break;
         case 4:
-            messageWindow->unknown_19d7_ = 1;
+            messageWindow->isTargetPlural_19d7_ = 1;
             sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3));
             break;
         case 5:
@@ -367,7 +367,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2));
             break;
         case 7:
-            messageWindow->unknown_19d7_ = 1;
+            messageWindow->isTargetPlural_19d7_ = 1;
             sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2));
             break;
         case 8:
@@ -410,8 +410,8 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
     }
     else if (phaseState->state_0_ == 100)
     {
-        battleScene->unknown_6e4a_++;
-        if (IsMessageDismissed_ov023_021f4fc8() || battleScene->unknown_6e4a_ > 30)
+        battleScene->waitCount_6e4a_++;
+        if (IsMessageDismissed_ov023_021f4fc8() || battleScene->waitCount_6e4a_ > 30)
         {
             ResetBattleEndPhaseState_ov023_021eefac((Struct_ov023_021eeaac_2*)phaseState);
             return 0x10;
@@ -435,8 +435,8 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
                 Struct_ov023_021eefd0 records;
                 GetBattleRecords_020ac4c0(&records);
                 func_020a0388((Struct_020a0388*)&records, 1);
-                if (treasureMap != NULL && treasureMap->mapType_ == 2 && treasureMap->legacy_.level_ > records.unknown_c_7_)
-                    records.unknown_c_7_ = treasureMap->legacy_.level_;
+                if (treasureMap != NULL && treasureMap->mapType_ == 2 && treasureMap->legacy_.level_ > records.highestLegacyMapLevel_c_7_)
+                    records.highestLegacyMapLevel_c_7_ = treasureMap->legacy_.level_;
                 SetBattleRecords_020ac494(&records);
             }
             return 4;

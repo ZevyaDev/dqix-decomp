@@ -6,7 +6,7 @@
 
 
 extern char gTextColorTagFormat_020eff74;
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
 // USA: AppendTextColorTag_02041e70

@@ -50,10 +50,10 @@ struct Struct_ov015_02193dc0
 };
 
 extern const Struct_ov015_02193dc0 data_ov015_02193dc0;
-extern const char gHeadNodeName_ov015_0219416b[];
-extern const char gLeftLowerArmNodeName_ov015_021940e7[];
-extern const char gRightLowerArmNodeName_ov015_021940e1[];
-extern const char gLeftLowerLegNodeName_ov015_02194170[];
+extern const char gHeadBoneName_ov015_0219416b[];
+extern const char gLeftLowerArmBoneName_ov015_021940e7[];
+extern const char gRightLowerArmBoneName_ov015_021940e1[];
+extern const char gLeftLowerLegBoneName_ov015_02194170[];
 extern const char data_ov015_02194176[];
 
 // USA: func_ov015_0218e810
@@ -83,10 +83,10 @@ extern "C" ARM void func_ov015_0218e810(void* arg0)
         var6->unknown_36_ += var5->pModel_->rawInternalModel_->numQuads;
     }
     GXFIFO_MATRIX_POP = 1;
-    var0 = var4->GetBoneIndex(gHeadNodeName_ov015_0219416b);
-    var2 = var4->GetBoneIndex(gLeftLowerArmNodeName_ov015_021940e7);
-    var3 = var4->GetBoneIndex(gRightLowerArmNodeName_ov015_021940e1);
-    var4->GetBoneIndex(gLeftLowerLegNodeName_ov015_02194170);
+    var0 = var4->GetBoneIndex(gHeadBoneName_ov015_0219416b);
+    var2 = var4->GetBoneIndex(gLeftLowerArmBoneName_ov015_021940e7);
+    var3 = var4->GetBoneIndex(gRightLowerArmBoneName_ov015_021940e1);
+    var4->GetBoneIndex(gLeftLowerLegBoneName_ov015_02194170);
     var4->GetBoneIndex(data_ov015_02194176);
     Struct_ov015_02193dc0 var7 = data_ov015_02193dc0;
     var7.unknown_0_[0].unknown_4_ = var0;

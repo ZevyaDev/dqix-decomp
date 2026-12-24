@@ -91,8 +91,8 @@ struct Struct_ov014_02184dcc {
     unsigned char flags_81_;
     unsigned char unknown_82_0_ : 1;
     unsigned char unknown_82_1_ : 1;
-    unsigned char isNewMonster_82_2_ : 1;
-    unsigned char isFirstLoad_82_3_ : 1;
+    unsigned char unknown_82_2_ : 1;
+    unsigned char unknown_82_3_ : 1;
     unsigned char unknown_82_4_ : 4;
     short unknown_84_;
     short loadTaskIds_86_[5];
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
         char archivePath[0x40] = {};
 #endif
         char fileName[0x40] = {};
-        if (monsterPage->isNewMonster_82_2_)
+        if (monsterPage->unknown_82_2_)
             monsterPage->loadTaskIds_86_[0] = backgroundLoader->QueueLoadFile(data_ov014_021895d5, NULL);
         monsterPage->unknown_3c_[1].Reset();
         StartMonsterHauntsLoad_ov014_02188bfc(&monsterPage->monsterHaunts_1c_, &monsterPage->unknown_3c_[1], monsterPage->unknown_48_->monsterListId_1a_);
@@ -164,13 +164,13 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
         monsterPage->loadTaskIds_86_[2] = backgroundLoader->QueueLoadFileInGP2(archivePath, fileName, NULL);
         monsterPage->loadTaskIds_86_[3] = backgroundLoader->QueueLoadFileInGP2(data_ov014_0218963f, data_ov014_02189652, NULL);
 #endif
-        if (monsterPage->isNewMonster_82_2_ && monsterPage->unknown_48_ != NULL && monsterPage->pMonsterListEntry_50_ != NULL && monsterPage->unknown_48_->isDefeated_13_1_ && monsterPage->unknown_48_->pModelName_4_ != NULL) {
+        if (monsterPage->unknown_82_2_ && monsterPage->unknown_48_ != NULL && monsterPage->pMonsterListEntry_50_ != NULL && monsterPage->unknown_48_->isDefeated_13_1_ && monsterPage->unknown_48_->pModelName_4_ != NULL) {
             sprintf(fileName, data_ov014_02189661, monsterPage->unknown_48_->pModelName_4_);
             monsterPage->loadTaskIds_86_[4] = backgroundLoader->QueueLoadFileInGP2(data_ov014_02189668, fileName, NULL);
         }
         monsterPage->step_7f_++;
     } else if (monsterPage->step_7f_ == 1) {
-        if (monsterPage->isNewMonster_82_2_) {
+        if (monsterPage->unknown_82_2_) {
             if (backgroundLoader->GetTaskStatus(monsterPage->loadTaskIds_86_[0])) {
                 void* fileData;
                 unsigned int fileSize;
@@ -270,7 +270,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
     }
 
     if (monsterPage->step_7f_ == 7) {
-        if (monsterPage->isNewMonster_82_2_) {
+        if (monsterPage->unknown_82_2_) {
             if (backgroundLoader->GetTaskStatus(monsterPage->loadTaskIds_86_[4])) {
                 monsterPage->flags_81_ &= ~4;
                 monsterPage->step_7f_++;
@@ -279,7 +279,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
             monsterPage->step_7f_++;
         }
     } else if (monsterPage->step_7f_ == 8) {
-        if (monsterPage->isNewMonster_82_2_) {
+        if (monsterPage->unknown_82_2_) {
             SafeAllocator* modelAllocator = &monsterPage->unknown_3c_[2];
             modelAllocator->Reset();
             void* narcBuffer;
@@ -330,8 +330,8 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
         }
         monsterPage->step_7f_ = 0;
         monsterPage->flags_81_ &= ~9;
-        if (monsterPage->isFirstLoad_82_3_)
-            monsterPage->isFirstLoad_82_3_ = false;
+        if (monsterPage->unknown_82_3_)
+            monsterPage->unknown_82_3_ = false;
         monsterPage->isButtonIconShown_94_ = monsterPage->isButtonIconPending_93_;
         monsterPage->isButtonIconPending_93_ = false;
     }

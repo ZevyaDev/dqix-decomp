@@ -37,9 +37,9 @@ struct Struct_ov003_02154af4_3 {
     unsigned char fontLoadStep_3ed_;
     char unknown_3ee_[2];
     unsigned char isQuestersRest_3f0_;
-    unsigned char isStayCancelled_3f1_;
+    unsigned char isReturningToReception_3f1_;
     char unknown_3f2_;
-    unsigned char isMessageSkipped_3f3_;
+    unsigned char isUnattended_3f3_;
     unsigned char isHostDisconnected_3f4_;
     unsigned char isSleeping_3f5_;
     char unknown_3f6_[2];
@@ -120,7 +120,7 @@ extern "C" ARM void UpdateInnSleep_ov003_0215d4fc(Struct_ov003_02154af4_3 *inn) 
     step = inn->step_3b8_;
 
     if (step == 0) {
-        if (inn->isMessageSkipped_3f3_ != 0) {
+        if (inn->isUnattended_3f3_ != 0) {
             ResetMessageWindow_02043204((char*)messageWindow);
             inn->step_3b8_ = inn->step_3b8_ + 1;
             return;
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateInnSleep_ov003_0215d4fc(Struct_ov003_02154af4_3 *inn) 
             if (inn->isQuestersRest_3f0_ != 0) {
                 if (isHost != 0) {
                     stringId        = 0x6c;
-                    inn->isStayCancelled_3f1_ = 1;
+                    inn->isReturningToReception_3f1_ = 1;
                 } else {
                     stringId = 0x72;
                 }
@@ -235,7 +235,7 @@ extern "C" ARM void UpdateInnSleep_ov003_0215d4fc(Struct_ov003_02154af4_3 *inn) 
         if (inn->isHostDisconnected_3f4_ != 0) {
             return;
         }
-        if (inn->isMessageSkipped_3f3_ != 0) {
+        if (inn->isUnattended_3f3_ != 0) {
             inn->step_3b8_ = inn->step_3b8_ + 1;
             return;
         }

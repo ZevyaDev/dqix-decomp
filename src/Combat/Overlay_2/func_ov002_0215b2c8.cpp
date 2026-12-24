@@ -14,7 +14,7 @@ struct ItemSortList_ov002_0215505c_2;
 struct Struct_ov002_0215b2c8;
 struct ItemTable_0201099c_10;
 extern "C" short CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
-extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
+extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
 extern "C" void ClearItemSortList_ov023_021e1318(struct ItemSortList_ov002_0215505c_2 *sortList);
 extern "C" void LoadItemSortList_ov023_021e133c(void *sortList, void *allocator, int scriptData, int scriptSize, int idFilter, short idFilterCount);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);

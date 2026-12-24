@@ -32,7 +32,7 @@ struct ItemBag_0207cf30_4;
 struct PartyMemberData_02083994;
 struct ItemTable_0201099c_10;
 extern "C" int func_ov002_02154f4c(unsigned char *arg0);
-extern "C" void *func_02053c6c(unsigned char *arg0);
+extern "C" void *func_02053c6c(unsigned char *gameObject);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
@@ -146,8 +146,8 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
         if (((isConfirmKeyPressed | isEntryTouchedAgain) ? 1 : 0) || isItemWindowTouched) {
             GameObject *protagonist = gameState->GetProtagonist();
             if (protagonist != NULL) {
-                int targetObjectIndex = *(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21));
-                *(short *) ((char *) func_02053c6c((unsigned char *) protagonist) + REGIONAL_OFFSET(0x800 + 0xc6, 0x900 + 0x5e)) = targetObjectIndex;
+                int targetIndex = *(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21));
+                *(short *) ((char *) func_02053c6c((unsigned char *) protagonist) + REGIONAL_OFFSET(0x800 + 0xc6, 0x900 + 0x5e)) = targetIndex;
             }
             if (*(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21)) == 4) {
                 PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
@@ -200,12 +200,12 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
                 *(unsigned int *) (menu + 0x2000 + REGIONAL_OFFSET(0x2ac, 0x47c)) &= ~4;
                 RebuildMenuWindowText_ov002_0215b9a4(menu, *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xa80, 0xbb8)), 1);
                 if (IsLocalWirelessOn_0202b7d8(func_0202ae18())) {
-                    int isGuestTarget = 1;
+                    int isTargetNotInList = 1;
                     int i  = 0;
                     for (; i < *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xafc, 0xc38)); i++) {
-                        if (*(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21)) == *(int *) (menu + i * 4 + 0x1000 + REGIONAL_OFFSET(0xb00, 0xc3c))) isGuestTarget = 0;
+                        if (*(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21)) == *(int *) (menu + i * 4 + 0x1000 + REGIONAL_OFFSET(0xb00, 0xc3c))) isTargetNotInList = 0;
                     }
-                    if (isGuestTarget) {
+                    if (isTargetNotInList) {
                         int isGivableToGuest = 0;
                         char *item  = FindItemData_020dedd0(
                             (struct ItemTable_0201099c_10 *) (menu + REGIONAL_OFFSET(0x750, 0x3ec + 0x400)), *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xea, 0x1c00 + 0x22)));

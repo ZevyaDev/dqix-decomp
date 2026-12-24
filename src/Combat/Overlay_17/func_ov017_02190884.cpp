@@ -142,7 +142,7 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
     int deadCount = 0;
     Struct_ov017_02190884_3* battleManager = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_3718;
     Struct_ov017_02190884_3* eventTask = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_array_371c[6];
-    Struct_ov017_02190884_3* var21 = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_array_3afc[13];
+    Struct_ov017_02190884_3* joinTask = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_array_3afc[13];
     if (!(leader->pStatus_130_->statusFlags_0_ & 1)) {
         livingIndices[livingCount++] = leaderIndex;
     } else {
@@ -343,7 +343,7 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
         }
     }
 
-    if (battleManager->isRunning_3_ != 0 || eventTask->isRunning_3_ != 0 || var21->isRunning_3_ != 0) {
+    if (battleManager->isRunning_3_ != 0 || eventTask->isRunning_3_ != 0 || joinTask->isRunning_3_ != 0) {
         isOtherPartyLeader = 0;
     }
     if (isOtherPartyLeader != 0) {

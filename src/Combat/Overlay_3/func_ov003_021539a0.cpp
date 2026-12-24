@@ -59,8 +59,8 @@ struct Struct_ov003_021539a0_8 {
     char unknown_ac_[8];
     short fontSize_b4_;
     short lineHeight_b6_;
-    short unknown_b8_;
-    short fontTagLineHeight_ba_;
+    short characterAdvanceOverride_b8_;
+    short lineAdvanceOverride_ba_;
     char unknown_bc_[0x24];
 };
 
@@ -215,8 +215,8 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
                 ((BGLayer*)((BGLayer_0204b988*)vocationDisplay->bgLayer_18_))->BlitSpriteByIndex((unsigned char)(var15 + 1) & 0xff, 3, 2, 0xffff);
                 ((BGLayer*)((BGLayer_02020cb8_2*)vocationDisplay->bgLayer_18_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
                 unsigned char var22 = var15 - 1;
-                var2.unknown_b8_ = 0xa;
-                var2.fontTagLineHeight_ba_ = 0x10;
+                var2.characterAdvanceOverride_b8_ = 0xa;
+                var2.lineAdvanceOverride_ba_ = 0x10;
                 unsigned char var23 = var22 + var22 * 2;
                 SetLayoutGroupText_ov023_021e23d0(var13, 7, (int)((char*)((StringList*)((Struct_0201099c_3*)var16))->GetString(var23)), 0xc, 0xf);
                 SetLayoutGroupText_ov023_021e23d0(var13, 8, (int)((char*)((StringList*)((Struct_0201099c_3*)var16))->GetString((short)(var23 + 1))), 0xc, 0xf);
@@ -349,8 +349,8 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
                 ((BGLayer*)((BGLayer_0204b988*)vocationDisplay->bgLayer_18_))->BlitSpriteByIndex((unsigned char)(requestedVocation + 1) & 0xff, 3, 2, 0xffff);
                 ((BGLayer*)((BGLayer_02020cb8_2*)vocationDisplay->bgLayer_18_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
                 unsigned char vocationIndex = requestedVocation - 1;
-                textWindow.unknown_b8_ = 0xa;
-                textWindow.fontTagLineHeight_ba_ = 0x10;
+                textWindow.characterAdvanceOverride_b8_ = 0xa;
+                textWindow.lineAdvanceOverride_ba_ = 0x10;
                 layout->largeFontLineHeight_4a_ = 0x10;
                 __clear(text, 0x400);
                 unsigned char stringId = vocationIndex + vocationIndex * 2;

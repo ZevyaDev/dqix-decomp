@@ -41,7 +41,7 @@ extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 
-extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short shipFeatureId, short isShipBoarded, unsigned char arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short shipFeatureId, short isShipAtSea, unsigned char arg3);
 
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);

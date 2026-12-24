@@ -68,7 +68,7 @@ extern "C" int *func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int *wireless);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(char *panel);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipBoarded, int arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipAtSea, int arg3);
 extern "C" char gSoundEffectManager_02108760[];
 
 // USA: UpdateTeleportDestinationListWindow_ov002_02165b44

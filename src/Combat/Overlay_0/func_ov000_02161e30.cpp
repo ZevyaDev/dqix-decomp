@@ -60,7 +60,7 @@ struct Struct_ov000_02161e30_2 {
 };
 struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
-    Struct_ov000_02161e30_2* currentStats_138_;
+    Struct_ov000_02161e30_2* pCurrentStats_138_;
     char unknown_13c_[0xc];
     Struct_02048934* unknown_148_;
     char unknown_14c_[0x30];
@@ -87,7 +87,7 @@ extern "C" void func_ov000_02161bec(unsigned char*);
 static inline void* inline_ov000_02161e30(Struct_02048934* arg0) { return arg0->unknown_2c_; }
 static inline int inline_ov000_02161e30_2(Struct_0208ab34_3* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_1_6_; }
 
-static inline unsigned char inline_ov000_02161e30_3(Struct_ov000_0215ab88* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_138_->unknown_25_; }
+static inline unsigned char inline_ov000_02161e30_3(Struct_ov000_0215ab88* arg0) { SDK_NULL_ASSERT(arg0); return arg0->pCurrentStats_138_->unknown_25_; }
 
 // USA: func_ov000_02161e30
 extern "C" ARM void func_ov000_02161e30(Struct_ov000_02161e30* arg0, int arg1, int arg2) {
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov000_02161e30(Struct_ov000_02161e30* arg0, int arg1, i
         var2->unknown_4c_[var9].unknown_0_ = 1;
     }
     func_ov000_02167c28((unsigned char*)arg0, arg1);
-    Struct_ov000_02161e30_2* var11 = var1->currentStats_138_;
+    Struct_ov000_02161e30_2* var11 = var1->pCurrentStats_138_;
     InitModifiableCombatStats_020891cc(var11);
     func_02089630(var11, inline_ov000_02161e30(var0), 0);
     var1->unknown_148_ = var0;
@@ -139,10 +139,10 @@ extern "C" ARM void func_ov000_02161e30(Struct_ov000_02161e30* arg0, int arg1, i
     func_02048934(var1, var0, &arg0->unknown_29c_->unknown_0_);
     unsigned short var14 = var1->unknown_188_;
     unsigned short var15 = var1->unknown_18a_;
-    var1->currentStats_138_->unknown_0_ = var14;
-    var1->currentStats_138_->unknown_4_ = var14;
-    var1->currentStats_138_->unknown_2_ = var15;
-    var1->currentStats_138_->unknown_6_ = var15;
+    var1->pCurrentStats_138_->unknown_0_ = var14;
+    var1->pCurrentStats_138_->unknown_4_ = var14;
+    var1->pCurrentStats_138_->unknown_2_ = var15;
+    var1->pCurrentStats_138_->unknown_6_ = var15;
     Struct_ov000_02161e30_3* var16 = &var2->unknown_4c_[var9];
     unsigned char var17 = func_ov000_02161bb8(var16);
     var1->unknown_186_ = arg2;

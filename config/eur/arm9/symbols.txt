@@ -6386,7 +6386,7 @@ data_020e7ce4 kind:data(any) addr:0x020e7cf4
 data_020e7d30 kind:data(any) addr:0x020e7d40
 data_020e7d34 kind:data(any) addr:0x020e7d44
 data_020e7d84 kind:data(any) addr:0x020e7d94
-gOffsetNodeName_020e7d90 kind:data(any) addr:0x020e7da0
+gOffsetBoneName_020e7d90 kind:data(any) addr:0x020e7da0
 data_020e7da4 kind:data(any) addr:0x020e7db4
 data_020e7db0 kind:data(any) addr:0x020e7dc0
 data_020e7db4 kind:data(any) addr:0x020e7dc4
@@ -6480,7 +6480,7 @@ data_020e8d0c kind:data(any) addr:0x020e8d1c
 data_020e8d3c kind:data(any) addr:0x020e8d4c
 data_020e8d48 kind:data(any) addr:0x020e8d58
 gGrottoEntranceModelPath_020e8d54 kind:data(any) addr:0x020e8d64
-gCallToArmsStateMethods_020e8d84 kind:data(any) addr:0x020e8d94
+gCallToArmsStepMethods_020e8d84 kind:data(any) addr:0x020e8d94
 data_020e8dac kind:data(any) addr:0x020e8dbc
 gPageTag_020e8dae kind:data(any) addr:0x020e8dbe
 data_020e8db8 kind:data(any) addr:0x020e8dc8
@@ -6580,7 +6580,7 @@ data_020ee920 kind:data(any) addr:0x020ee930
 data_020ee94c kind:data(any) addr:0x020ee95c
 data_020ee950 kind:data(any) addr:0x020ee960
 gCanvasRectSizeTable_020ee958 kind:data(any) addr:0x020ee968
-gOffsetNodeName_020ee9b8 kind:data(any) addr:0x020ee9c8
+gOffsetBoneName_020ee9b8 kind:data(any) addr:0x020ee9c8
 data_020ee9cc kind:data(any) addr:0x020ee9dc
 data_020ee9d8 kind:data(any) addr:0x020ee9e8
 data_020ee9f0 kind:data(any) addr:0x020eea00
@@ -6909,8 +6909,8 @@ gReturnAnimationSuffix_020efd84 kind:data(any) addr:0x020efd84
 data_020efd8c kind:data(any) addr:0x020efd8c local
 data_020efd90 kind:data(any) addr:0x020efd90 local
 data_020efd94 kind:data(any) addr:0x020efd94 local
-var40$1243 kind:data(any) addr:0x020efd98 local
-var39$1240 kind:data(any) addr:0x020efd9c local
+cosine$1243 kind:data(any) addr:0x020efd98 local
+sine$1240 kind:data(any) addr:0x020efd9c local
 data_020efda0 kind:data(any) addr:0x020efda0 local
 data_020efda4 kind:data(any) addr:0x020efda4 local
 data_020efdad kind:data(any) addr:0x020efdad local
@@ -7053,13 +7053,13 @@ data_020f0477 kind:data(any) addr:0x020f0477
 gGestureInAnimationName_020f047e kind:data(any) addr:0x020f047e
 gGestureLoopAnimationName_020f0481 kind:data(any) addr:0x020f0481
 data_020f0486 kind:data(any) addr:0x020f0486
-gHeadNodeName_020f048a kind:data(any) addr:0x020f048a
-gWaistNodeName_020f048f kind:data(any) addr:0x020f048f
-gChestNodeName_020f0495 kind:data(any) addr:0x020f0495
-gLeftLowerArmNodeName_020f049b kind:data(any) addr:0x020f049b
-gRightLowerArmNodeName_020f04a1 kind:data(any) addr:0x020f04a1
-gLeftLowerLegNodeName_020f04a7 kind:data(any) addr:0x020f04a7
-gRightLowerLegNodeName_020f04ad kind:data(any) addr:0x020f04ad
+gHeadBoneName_020f048a kind:data(any) addr:0x020f048a
+gWaistBoneName_020f048f kind:data(any) addr:0x020f048f
+gChestBoneName_020f0495 kind:data(any) addr:0x020f0495
+gLeftLowerArmBoneName_020f049b kind:data(any) addr:0x020f049b
+gRightLowerArmBoneName_020f04a1 kind:data(any) addr:0x020f04a1
+gLeftLowerLegBoneName_020f04a7 kind:data(any) addr:0x020f04a7
+gRightLowerLegBoneName_020f04ad kind:data(any) addr:0x020f04ad
 data_020f04b4 kind:data(any) addr:0x020f04b4
 gBeffExtension_020f04b8 kind:data(any) addr:0x020f04b8
 @stringBase0 kind:data(any) addr:0x020f0504 local
@@ -7328,7 +7328,7 @@ gFieldItemRespawnSettingsFileName_020f12fb kind:data(any) addr:0x020f12fb
 data_020f1308 kind:data(any) addr:0x020f1308
 gFieldItemArchivePath_020f1330 kind:data(any) addr:0x020f1330
 gFieldItemRespawnSettingsFileName_020f134a kind:data(any) addr:0x020f134a
-gFieldItemAreaFileNameFormat_020f1356 kind:data(any) addr:0x020f1356
+gFieldItemFileNameFormat_020f1356 kind:data(any) addr:0x020f1356
 gCallToArmsStringPath_020f1368 kind:data(any) addr:0x020f1368
 gCallToArmsStringFileName_020f1382 kind:data(any) addr:0x020f1382
 gNoticeSpritePath_020f1394 kind:data(any) addr:0x020f1394
@@ -7681,10 +7681,10 @@ data_02105ab4 kind:bss addr:0x02105ab4
 data_02105fd8 kind:bss addr:0x02105fd8
 data_021065d8 kind:bss addr:0x021065d8
 data_021075d8 kind:bss addr:0x021075d8 local
-_ZGVvar39$1240 kind:bss addr:0x021075dc local
+_ZGVsine$1240 kind:bss addr:0x021075dc local
 data_021075e0 kind:bss addr:0x021075e0 local
 data_021075e4 kind:bss addr:0x021075e4
-_ZGVvar40$1243 kind:bss addr:0x021075e8 local
+_ZGVcosine$1243 kind:bss addr:0x021075e8 local
 data_021075ec kind:bss addr:0x021075ec local
 data_021075f0 kind:bss addr:0x021075f0 local
 data_021075f4 kind:bss addr:0x021075f4

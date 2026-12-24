@@ -50,11 +50,11 @@ gEnemySurpriseEffectPath_ov026_021dedf0 kind:data(any) addr:0x021df4a3
 gCoOpDeGracePartyEffectPath_ov026_021dee0c kind:data(any) addr:0x021df4bf
 gCoOpDeGraceScreenEffectPath_ov026_021dee23 kind:data(any) addr:0x021df4d6
 gCoOpDeGraceBannerPath_ov026_021dee3a kind:data(any) addr:0x021df4ed
-gMemberPositionNodeNameFormat_ov026_021dee57 kind:data(any) addr:0x021df505
+gMemberPositionBoneNameFormat_ov026_021dee57 kind:data(any) addr:0x021df505
 gCharacterAnimationArchivePath_ov026_021dee5c kind:data(any) addr:0x021df50a
 gPartyLineupCameraFileName_ov026_021dee77 kind:data(any) addr:0x021df525
-gCameraEyeNodeName_ov026_021dee84 kind:data(any) addr:0x021df532
-gCameraTargetNodeName_ov026_021dee88 kind:data(any) addr:0x021df536
+gCameraEyeBoneName_ov026_021dee84 kind:data(any) addr:0x021df532
+gCameraTargetBoneName_ov026_021dee88 kind:data(any) addr:0x021df536
 gPartyLineupPositionFileName_ov026_021dee8f kind:data(any) addr:0x021df53d
 gCompanionStartAnimationPath_ov026_021dee9c kind:data(any) addr:0x021df54a
 gCharacterStartAnimationFileNameFormat_ov026_021deeb5 kind:data(any) addr:0x021df563

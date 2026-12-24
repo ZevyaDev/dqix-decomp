@@ -43,7 +43,7 @@ extern "C" void *FindNounInTable_020e5294(void *nounTable, int nounId);
 extern "C" void CopyNoun_020e4f18(void *source, void *noun, int copyMask);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int func_020d2ff0(const char *arg0);
+extern "C" int func_020d2ff0(const char *string);
 
 extern "C" char gItemNamePath_ov002_0216d2bc[];
 extern "C" char gItemNameFileName_ov002_0216d2d2[];

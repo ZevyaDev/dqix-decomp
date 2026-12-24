@@ -56,7 +56,7 @@ extern "C" int func_ov014_02188b18(Struct_ov014_02188d48* arg0);
 extern "C" Struct_ov014_02188d48* func_ov014_021892d4(Struct_ov014_02188d48_3* arg0, int arg1, int (*arg2)(Struct_ov014_02188d48* entry));
 extern "C" char* func_ov014_02188ba0(Struct_ov014_02188d48_3* arg0, char* arg1, char* arg2);
 extern "C" char* func_0205ec34();
-extern "C" bool func_0206dfb0(int, unsigned char*, int arg2);
+extern "C" bool func_0206dfb0(int, unsigned char*, int flagIndex);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" char* func_020da150(SafeAllocator* arg0, const char* arg1);
 extern "C" bool func_0201b588(int arg0);

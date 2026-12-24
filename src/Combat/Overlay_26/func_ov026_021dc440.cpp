@@ -55,8 +55,8 @@ int func_02032370(int);
 #endif
 extern const char gCharacterAnimationArchivePath_ov026_021dee5c[];
 extern const char gPartyLineupCameraFileName_ov026_021dee77[];
-extern const char gCameraEyeNodeName_ov026_021dee84[];
-extern const char gCameraTargetNodeName_ov026_021dee88[];
+extern const char gCameraEyeBoneName_ov026_021dee84[];
+extern const char gCameraTargetBoneName_ov026_021dee88[];
 #if defined(jpn)
 struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[2]; unsigned char unknown_4_; unsigned char unknown_5_; };
 #else
@@ -120,8 +120,8 @@ extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_0
                 if (var11) {
                     InitBoneCamera_0204a120((BoneCamera_0204a120*)var11);
                     SetBoneCameraObject_0204a3f0((BoneCamera_0204a3f0_2*)var11, (Struct_0204a3f0*)var9);
-                    SetBoneCameraEyeBone_0204a440(var11, gCameraEyeNodeName_ov026_021dee84);
-                    SetBoneCameraTargetBone_0204a464(var11, gCameraTargetNodeName_ov026_021dee88);
+                    SetBoneCameraEyeBone_0204a440(var11, gCameraEyeBoneName_ov026_021dee84);
+                    SetBoneCameraTargetBone_0204a464(var11, gCameraTargetBoneName_ov026_021dee88);
                     SetCamera_020100c4(var3, (int)var11);
                     Struct_ov026_021dc440 var12;
                     var12.unknown_0_[0] = data_ov026_021de6a0.unknown_4_;

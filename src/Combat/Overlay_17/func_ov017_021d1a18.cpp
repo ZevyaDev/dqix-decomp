@@ -33,7 +33,7 @@ struct Struct_ov017_021d1a18 { int x_0_, y_4_, z_8_; };
 
 struct Struct_ov017_021d1a18_2 {
     short shipFeatureId_0_0_ : 14;
-    short unknown_1_6_ : 2;
+    short isShipAtSea_1_6_ : 2;
 };
 
 struct Struct_ov017_021d1a18_3 {
@@ -53,7 +53,7 @@ struct Struct_ov017_021d1a18_4 {
 };
 
 // USA: QueueShipPositionPacket_ov017_021d1a18
-extern "C" ARM void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short shipFeatureId, short isShipBoarded, unsigned char arg3) {
+extern "C" ARM void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short shipFeatureId, short isShipAtSea, unsigned char arg3) {
     if (!IsLocalWirelessOn_0202b7d8(func_0202ae18())) return;
     if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18()) != 0) return;
 
@@ -66,7 +66,7 @@ extern "C" ARM void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, short
     packet.kind_0_ = 0xb2;
     packet.body_4_.shipZoneId_0_ = (shipZoneId == 0) ? 1 : shipZoneId;
     packet.body_4_.shipFeatureId_2_.shipFeatureId_0_0_ = shipFeatureId;
-    packet.body_4_.shipFeatureId_2_.unknown_1_6_ = isShipBoarded;
+    packet.body_4_.shipFeatureId_2_.isShipAtSea_1_6_ = isShipAtSea;
 
     struct Struct_ov017_021d1a18 shipPosition = *(struct Struct_ov017_021d1a18*)((char*)zone + Enum_ov017_021d1a18_10100);
     packet.body_4_.x_4_ = (short)(shipPosition.x_0_ >> 7);

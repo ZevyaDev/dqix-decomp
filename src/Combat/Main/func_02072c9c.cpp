@@ -8,7 +8,7 @@
 
 extern "C" void SetEquippedItem_02052d7c(void* gameObject, int slot, int itemId);
 extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, void* partObjectIndices, void* partModelIds);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern char gPartyMemberAnimationNameFormat_020f0cf4[];
 
 struct ItemData_02072c9c {

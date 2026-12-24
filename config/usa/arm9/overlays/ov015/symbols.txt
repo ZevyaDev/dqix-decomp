@@ -141,9 +141,9 @@ gCharacterModelArchivePath_ov015_02194094 kind:data(any) addr:0x02194094
 gViewerAnimationFileNameFormat_ov015_021940af kind:data(any) addr:0x021940af
 gViewerAnimationConfigFileNameFormat_ov015_021940b8 kind:data(any) addr:0x021940b8
 gPCModelArchivePath_ov015_021940c0 kind:data(any) addr:0x021940c0
-gWaistNodeName_ov015_021940db kind:data(any) addr:0x021940db
-gRightLowerArmNodeName_ov015_021940e1 kind:data(any) addr:0x021940e1
-gLeftLowerArmNodeName_ov015_021940e7 kind:data(any) addr:0x021940e7
+gWaistBoneName_ov015_021940db kind:data(any) addr:0x021940db
+gRightLowerArmBoneName_ov015_021940e1 kind:data(any) addr:0x021940e1
+gLeftLowerArmBoneName_ov015_021940e7 kind:data(any) addr:0x021940e7
 data_ov015_021940ed kind:data(any) addr:0x021940ed
 data_ov015_021940f0 kind:data(any) addr:0x021940f0
 gFieldMonsterFileNameFormat_ov015_021940f5 kind:data(any) addr:0x021940f5
@@ -158,8 +158,8 @@ gBeffExtension_ov015_02194156 kind:data(any) addr:0x02194156
 data_ov015_0219415c kind:data(any) addr:0x0219415c
 data_ov015_02194160 kind:data(any) addr:0x02194160
 data_ov015_02194167 kind:data(any) addr:0x02194167
-gHeadNodeName_ov015_0219416b kind:data(any) addr:0x0219416b
-gLeftLowerLegNodeName_ov015_02194170 kind:data(any) addr:0x02194170
+gHeadBoneName_ov015_0219416b kind:data(any) addr:0x0219416b
+gLeftLowerLegBoneName_ov015_02194170 kind:data(any) addr:0x02194170
 data_ov015_02194176 kind:data(any) addr:0x02194176
 gFaceMemoryUsageFormat_ov015_0219417c kind:data(any) addr:0x0219417c
 gHairMemoryUsageFormat_ov015_02194192 kind:data(any) addr:0x02194192

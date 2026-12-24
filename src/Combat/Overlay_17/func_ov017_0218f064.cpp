@@ -218,10 +218,6 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     if (requestModelLoad) QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, memberIndex, 0, 0, 0);
 }
 
-#if defined(jpn)
-#undef gStandAnimationName_ov017_021d73a4
-#endif
-
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)
 {
     *a = *a;

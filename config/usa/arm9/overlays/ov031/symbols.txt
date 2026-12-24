@@ -2042,7 +2042,7 @@ data_ov031_02248d02 kind:data(any) addr:0x02248d02
 data_ov031_02248d3a kind:data(any) addr:0x02248d3a
 gNumericKeypadDigitCharacters_ov031_02248d74 kind:data(any) addr:0x02248d74
 gAOSSDeviceName_ov031_02248d80 kind:data(any) addr:0x02248d80
-gTopMenuChosenButtonPaletteNumbers_ov031_02248d8c kind:data(any) addr:0x02248d8c
+gWifiSetupMenuChosenButtonPaletteNumbers_ov031_02248d8c kind:data(any) addr:0x02248d8c
 data_ov031_02248d8e kind:data(any) addr:0x02248d8e
 data_ov031_02248d9e kind:data(any) addr:0x02248d9e
 data_ov031_02248da0 kind:data(any) addr:0x02248da0

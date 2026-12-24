@@ -96,7 +96,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" int func_ov017_021ab1a4(struct Struct_ov017_021aa59c_6* arg0);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
-extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipBoarded, int arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipAtSea, int arg3);
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void RemoveFromQueue_02046a8c(struct Queue_02038598_5* queue, void* node);
 extern "C" void func_02010604(GameState* arg0, int arg1, int arg2, int arg3);

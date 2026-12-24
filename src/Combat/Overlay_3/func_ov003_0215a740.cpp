@@ -247,21 +247,21 @@ extern "C" ARM void UpdateChurchMemberService_ov003_0215a740(void* church, int u
         case 0x406 + 20: {
             ClearStatusFlags_02048418((unsigned char*)gameObject, 4);
             unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
-            int var18 = 0;
+            int hasReturnedItem = 0;
             for (int i = 0; i < 0xb; i++) {
                 if (i == 2 || i == 3 || i == 4) continue;
-                unsigned char var20 = (unsigned char)i;
-                unsigned char* equippedItem = *(unsigned char**)(gameObject + Enum_ov003_0215a740_336) + 0x194 + var20 * 0x20;
+                unsigned char recordIndex = (unsigned char)i;
+                unsigned char* equippedItem = *(unsigned char**)(gameObject + Enum_ov003_0215a740_336) + 0x194 + recordIndex * 0x20;
                 if (equippedItem == 0) continue;
-                struct Struct_ov003_0215a740* var22 = (struct Struct_ov003_0215a740*)equippedItem;
-                if (var22->category_8_.unknown_2_2_ == 0) continue;
-                short itemId = var22->itemId_18_;
-                int category = var22->category_8_.unknown_0_0_;
+                struct Struct_ov003_0215a740* equippedItemData = (struct Struct_ov003_0215a740*)equippedItem;
+                if (equippedItemData->category_8_.unknown_2_2_ == 0) continue;
+                short itemId = equippedItemData->itemId_18_;
+                int category = equippedItemData->category_8_.unknown_0_0_;
                 AddEquipmentToBag_0207c378(party + 0x1d4, itemId, 1, category);
                 SetEquippedItem_02052d7c(gameObject, data_ov003_0217f39c[i], -1);
-                var18 = 1;
+                hasReturnedItem = 1;
             }
-            if (var18 != 0) {
+            if (hasReturnedItem != 0) {
                 if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
                     SendPartyMemberEquippedItems_ov017_021c3fb4(memberIndex, 1);
                     SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, -1);

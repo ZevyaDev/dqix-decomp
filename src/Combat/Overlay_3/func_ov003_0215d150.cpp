@@ -47,7 +47,7 @@ struct Struct_ov003_02154af4_3 {
     unsigned char fontLoadStep_3ed_;
     char unknown_3ee_[2];
     unsigned char isQuestersRest_3f0_;
-    unsigned char isStayCancelled_3f1_;
+    unsigned char isReturningToReception_3f1_;
     unsigned char unknown_3f2_;
 };
 

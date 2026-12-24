@@ -108,9 +108,3 @@ extern "C" ARM void func_ov017_021a28a8(Struct_ov017_021a28a8_4* arg0) {
     var5.Reset();
     ZeroDestroyGPCPointer(&var5.pGPCFile);
 }
-
-#if defined(jpn)
-#undef gEnemyModelArchivePath_ov017_021d7668
-#undef gFieldMonsterFileNameFormat_ov017_021d7680
-#undef gCCHRExtension_ov017_021d7689
-#endif

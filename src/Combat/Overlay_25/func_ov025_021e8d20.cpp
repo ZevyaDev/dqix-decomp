@@ -65,7 +65,7 @@ struct Struct_ov000_021700dc {
     unsigned char targetCount_9_;
     char unknown_a_[2];
     unsigned char unknown_c_0_ : 1;
-    unsigned char isPartyResultGrouped_c_1_ : 1;
+    unsigned char unknown_c_1_ : 1;
     unsigned char unknown_c_2_ : 1;
     unsigned char unknown_c_3_ : 1;
     unsigned char unknown_c_4_ : 1;
@@ -78,7 +78,7 @@ struct Struct_ov000_0215b278 {
     char unknown_0_[0x20];
     unsigned short combatantIndex_20_;
     char unknown_22_[10];
-    unsigned char isCoupDeGraceReady_2c_;
+    unsigned char unknown_2c_;
     char unknown_2d_[3];
     struct Struct_ov000_0215b278* unknown_30_;
 };
@@ -101,7 +101,7 @@ struct Struct_ov000_0215ab88 {
     char unknown_0_[2];
     short monsterId_2_;
     char unknown_4_[0x134];
-    char* currentStats_138_;
+    char* pCurrentStats_138_;
     char unknown_13c_[Enum_ov025_021e8d20_20];
     char* pPartyMemberData_150_;
 };
@@ -196,7 +196,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
         {
             void* combatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(target);
             Struct_ov000_0215ab88* combatant = (Struct_ov000_0215ab88*)((GameState*)gameState)->GetCombatantByIndex((int)combatantIndex);
-            if (combatant != 0 && (*(unsigned int*)(combatant->currentStats_138_ + 0x18) & 0x20)) {
+            if (combatant != 0 && (*(unsigned int*)(combatant->pCurrentStats_138_ + 0x18) & 0x20)) {
                 func_ov025_021eb148(bactResources, 0x1f, 0xb2c, 3);
                 *(short*)(bactResources + 0x21c) = 0x1f;
             }
@@ -275,7 +275,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
             }
         }
     }
-    if ((action->isPartyResultGrouped_c_1_ && action->unknown_c_2_) || (action->unknown_c_4_ && action->unknown_c_5_)) {
+    if ((action->unknown_c_1_ && action->unknown_c_2_) || (action->unknown_c_4_ && action->unknown_c_5_)) {
         bactResources[0x5d0] = 1;
     }
     func_ov025_021ed31c(bactResources + 0x5e8, (int)(bactResources + 0x798));
@@ -318,7 +318,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
         void* combatant = ((GameState*)gameState)->GetCombatantByIndex(actorNode->combatantIndex_20_);
         if (combatant != 0) {
             ((Object3D*)combatant)->EnableFlag(0x800);
-            if (actorNode->isCoupDeGraceReady_2c_ != 0) {
+            if (actorNode->unknown_2c_ != 0) {
                 int isPartyActor = actorNode->combatantIndex_20_ <= 3 ? 1 : 0;
                 if (isPartyActor != 0) {
                     void* coupDeGraceData = FindActionData_02079e2c((char*)actionTables, 0x39a);

@@ -53,8 +53,8 @@ struct Struct_02055f5c_2 {
     Vector3fix spawnPosition_10_;
     char unknown_1c_[0x2c - 0x1c];
     unsigned char isActive_2c_;
-    unsigned char unknown_2d_;
-    unsigned char unknown_2e_;
+    unsigned char isWrappedWithShip_2d_;
+    unsigned char isWrappedWithStarflight_2e_;
     char unknown_2f_;
     char unknown_30_[0x6c - 0x30];
     float directionX_6c_, directionY_70_, directionZ_74_;
@@ -68,8 +68,8 @@ struct Struct_02055f5c_3 {
     Object3D* pObject_2c_;
     Struct_020546c8* pBeffResource_30_;
     char unknown_34_[0x3a - 0x34];
-    unsigned char unknown_3a_;
-    unsigned char unknown_3b_;
+    unsigned char isWrappedWithShip_3a_;
+    unsigned char isWrappedWithStarflight_3b_;
     unsigned short keyframeIndex_3c_;
     char unknown_3e_[0x40 - 0x3e];
     Vector3fix baseScale_40_;
@@ -80,7 +80,7 @@ struct Struct_02055f5c_3 {
     char unknown_ac_[0xb0 - 0xac];
     float baseDirectionXStep_b0_, baseDirectionYStep_b4_, baseDirectionZStep_b8_;
     char unknown_bc_[0xe8 - 0xbc];
-    unsigned int orientation_e8_[9];
+    unsigned int transform_e8_[9];
     int translationX_10c_, translationY_110_, translationZ_114_;
     float sizeX_118_, sizeY_11c_, sizeZ_120_;
     char unknown_124_[4];
@@ -97,10 +97,10 @@ struct Struct_02055f5c_3 {
 
 // USA: SpawnBeffParticles_02055f5c
 extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitter, int tickCount, int waveCount) {
-    struct Struct_02055f5c* keyframeTable = (struct Struct_02055f5c*)func_02055090(emitter->pBeffResource_30_);
+    struct Struct_02055f5c* spawnPlacement = (struct Struct_02055f5c*)func_02055090(emitter->pBeffResource_30_);
 
-    if (keyframeTable->keyframeCount_c_ != 0) {
-        if (emitter->keyframeIndex_3c_ >= keyframeTable->keyframeCount_c_) return;
+    if (spawnPlacement->keyframeCount_c_ != 0) {
+        if (emitter->keyframeIndex_3c_ >= spawnPlacement->keyframeCount_c_) return;
 
         struct SignedAllocatorHeader* keyframe = emitter->pBeffResource_30_->keyframes_11c_.GetNthElement(emitter->keyframeIndex_3c_);
 
@@ -139,7 +139,7 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
         particle->isActive_2c_ = 1;
 
         emitter->keyframeIndex_3c_ = emitter->keyframeIndex_3c_ + 1;
-        if (emitter->keyframeIndex_3c_ >= keyframeTable->keyframeCount_c_) return;
+        if (emitter->keyframeIndex_3c_ >= spawnPlacement->keyframeCount_c_) return;
 
         struct SignedAllocatorHeader* nextKeyframe = emitter->pBeffResource_30_->keyframes_11c_.GetNthElement(emitter->keyframeIndex_3c_);
         emitter->spawnTimer_150_ = ((Struct_02055f5c_5*)nextKeyframe)->pKeyframeData_0_->delay_0_;
@@ -151,8 +151,8 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
 
     Struct_02055f5c_6* spawnConfig = (Struct_02055f5c_6*)func_020550c0(emitter->pBeffResource_30_);
     int countVariationPercent = spawnConfig->countVariationPercent_5_;
-    int sampledCountDelta = rand() % (countVariationPercent * 2);
-    float countVariation = (float)(sampledCountDelta - countVariationPercent) / 100.0f;
+    int countVariationRandom = rand() % (countVariationPercent * 2);
+    float countVariation = (float)(countVariationRandom - countVariationPercent) / 100.0f;
     int countAdjustment = (int)(emitter->spawnRate_14c_ * countVariation);
     int particlesPerWave = (int)(emitter->spawnRate_14c_ + (float)countAdjustment);
 
@@ -229,74 +229,74 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
             float angleZ = emitter->angleZ_13c_ + (emitter->angleZStep_78_ * (float)tickCount) / (float)(waveCount - i);
             if (angleZ < 0.0f) angleZ = 360.0f + angleZ;
 
-            int bamAngleX = ToBamAngle(angleX);
+            int angleXRadians = ToBamAngle(angleX);
             Matrix4x3 rotX;
-            rotX = RotationMatrixX(bamAngleX);
-            Matrix4x3 accumX = rotX;
+            rotX = RotationMatrixX(angleXRadians);
+            Matrix4x3 emitterRotation = rotX;
 
-            int bamAngleY = ToBamAngle(angleY);
+            int angleYRadians = ToBamAngle(angleY);
             Matrix4x3 rotY;
-            rotY = RotationMatrixY(bamAngleY);
-            Matrix4x3 accumY = rotY;
+            rotY = RotationMatrixY(angleYRadians);
+            Matrix4x3 rotYCopy = rotY;
 
-            int bamAngleZ = ToBamAngle(angleZ);
+            int angleZRadians = ToBamAngle(angleZ);
             Matrix4x3 rotZ;
-            rotZ = RotationMatrixZ(bamAngleZ);
-            Matrix4x3 accumZ = rotZ;
+            rotZ = RotationMatrixZ(angleZRadians);
+            Matrix4x3 rotZCopy = rotZ;
 
-            Mat4x3_Multiply(&accumX, &accumY, &accumX);
-            Mat4x3_Multiply(&accumX, &accumZ, &accumX);
+            Mat4x3_Multiply(&emitterRotation, &rotYCopy, &emitterRotation);
+            Mat4x3_Multiply(&emitterRotation, &rotZCopy, &emitterRotation);
 
             Vector3fix direction;
             direction.x = (int)(4096.0f * (emitter->baseDirectionX_164_ + (emitter->baseDirectionXStep_b0_ * (float)tickCount) / (float)(waveCount - i)));
             direction.y = (int)(4096.0f * (emitter->baseDirectionY_168_ + (emitter->baseDirectionYStep_b4_ * (float)tickCount) / (float)(waveCount - i)));
             direction.z = (int)(4096.0f * (emitter->baseDirectionZ_16c_ + (emitter->baseDirectionZStep_b8_ * (float)tickCount) / (float)(waveCount - i)));
 
-            Mat4x3_ApplyToVector(&direction, &accumX, &direction);
+            Mat4x3_ApplyToVector(&direction, &emitterRotation, &direction);
 
             Matrix3x3 orientation;
             Mat3x3_WriteIdentity(&orientation);
-            func_020ca528(emitter->orientation_e8_, &orientation);
+            func_020ca528(emitter->transform_e8_, &orientation);
             Mat3x3_ApplyToVector(&direction, &orientation, &direction);
 
             Matrix3x3 spreadRotation;
             Mat3x3_WriteIdentity(&spreadRotation);
 
-            int spreadBamAngle;
+            int spreadRadians;
             int spreadAngle = (int)emitter->spreadAngle_160_;
             if ((float)spreadAngle >= 1.0f) {
                 int spreadDegreesX = rand() % spreadAngle;
-                spreadBamAngle = ToBamAngle((float)spreadDegreesX);
+                spreadRadians = ToBamAngle((float)spreadDegreesX);
                 if (rand() % 2) {
-                    spreadBamAngle -= ToBamAngle((float)spreadAngle);
+                    spreadRadians -= ToBamAngle((float)spreadAngle);
                 }
-                spreadBamAngle = fix32ReduceAngle0To2Pi(spreadBamAngle);
-                int spreadCosX = fix32cos(spreadBamAngle);
-                int spreadSinX = fix32sin(spreadBamAngle);
+                spreadRadians = fix32ReduceAngle0To2Pi(spreadRadians);
+                int spreadCosX = fix32cos(spreadRadians);
+                int spreadSinX = fix32sin(spreadRadians);
                 Matrix3x3 spreadRotationX;
                 Mat3x3_WriteRotationX(&spreadRotationX, spreadSinX, spreadCosX);
                 Mat3x3_Multiply(&spreadRotation, &spreadRotationX, &spreadRotation);
 
                 int spreadDegreesY = rand() % spreadAngle;
-                spreadBamAngle = ToBamAngle((float)spreadDegreesY);
+                spreadRadians = ToBamAngle((float)spreadDegreesY);
                 if (rand() % 2) {
-                    spreadBamAngle -= ToBamAngle((float)spreadAngle);
+                    spreadRadians -= ToBamAngle((float)spreadAngle);
                 }
-                spreadBamAngle = fix32ReduceAngle0To2Pi(spreadBamAngle);
-                int spreadCosY = fix32cos(spreadBamAngle);
-                int spreadSinY = fix32sin(spreadBamAngle);
+                spreadRadians = fix32ReduceAngle0To2Pi(spreadRadians);
+                int spreadCosY = fix32cos(spreadRadians);
+                int spreadSinY = fix32sin(spreadRadians);
                 Matrix3x3 spreadRotationY;
                 Mat3x3_WriteRotationY(&spreadRotationY, spreadSinY, spreadCosY);
                 Mat3x3_Multiply(&spreadRotation, &spreadRotationY, &spreadRotation);
 
                 int spreadDegreesZ = rand() % spreadAngle;
-                spreadBamAngle = ToBamAngle((float)spreadDegreesZ);
+                spreadRadians = ToBamAngle((float)spreadDegreesZ);
                 if (rand() % 2) {
-                    spreadBamAngle -= ToBamAngle((float)spreadAngle);
+                    spreadRadians -= ToBamAngle((float)spreadAngle);
                 }
-                spreadBamAngle = fix32ReduceAngle0To2Pi(spreadBamAngle);
-                int spreadCosZ = fix32cos(spreadBamAngle);
-                int spreadSinZ = fix32sin(spreadBamAngle);
+                spreadRadians = fix32ReduceAngle0To2Pi(spreadRadians);
+                int spreadCosZ = fix32cos(spreadRadians);
+                int spreadSinZ = fix32sin(spreadRadians);
                 Matrix3x3 spreadRotationZ;
                 Mat3x3_WriteRotationZ(&spreadRotationZ, spreadSinZ, spreadCosZ);
                 Mat3x3_Multiply(&spreadRotation, &spreadRotationZ, &spreadRotation);
@@ -313,10 +313,10 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
 
             particle->speed_78_ = emitter->speed_15c_ + (emitter->speedStep_a8_ * (float)tickCount) / (float)(waveCount - i);
 
-            if (emitter->unknown_3a_ != 0) {
-                particle->unknown_2d_ = 1;
-            } else if (emitter->unknown_3b_ != 0) {
-                particle->unknown_2e_ = 1;
+            if (emitter->isWrappedWithShip_3a_ != 0) {
+                particle->isWrappedWithShip_2d_ = 1;
+            } else if (emitter->isWrappedWithStarflight_3b_ != 0) {
+                particle->isWrappedWithStarflight_2e_ = 1;
             }
 
             func_02058d40(particle, emitter->pBeffResource_30_, emitter->pObject_2c_, emitter->age_4_);

@@ -4,7 +4,7 @@ union Struct_ov000_021573a8_2 { struct { short unknown1_0_,unknown1_2_; }; struc
 struct GameObject { char unknown_0_[0x138]; Struct_ov000_021573a8_2* unknown_138_; int inline_ov000_0215b278() const { return unknown_138_->unknown1_0_; } int inline_ov000_0215b278_2() const { return unknown_138_->unknown1_2_; } };
 class GameState { public: static GameState* GetInstance(); GameObject* GetCombatantByIndex(int); };
 struct BattleAction_ov000_0215440c_2 { void* unknown_0_; void* unknown_4_; unsigned char actorCount_8_; };
-struct Struct_ov000_0215b278 { void* unknown_0_[6]; char unknown_18_[4]; short unknown_1c_,unknown_1e_; unsigned short combatantIndex_20_,unknown_22_,unknown_24_; unsigned char unknown_26_[6],isCoupDeGraceReady_2c_,unknown_2d_; char unknown_2e_[2]; int unknown_30_; };
+struct Struct_ov000_0215b278 { void* unknown_0_[6]; char unknown_18_[4]; short unknown_1c_,unknown_1e_; unsigned short combatantIndex_20_,unknown_22_,unknown_24_; unsigned char unknown_26_[6],unknown_2c_,unknown_2d_; char unknown_2e_[2]; int unknown_30_; };
 struct Struct_ov000_021537b8 { unsigned short unknown_0_; char unknown_2_[9]; unsigned char unknown_b_; };
 struct Struct_ov000_0215b278_2 { char unknown_0_[0xe]; unsigned short unknown_e_; char unknown_10_[7]; unsigned char unknown_17_; };
 struct Struct_ov000_0215b278_3 { char unknown_0_[0x20]; int unknown_20_; };

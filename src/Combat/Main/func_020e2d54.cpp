@@ -18,7 +18,7 @@ struct Struct_020f2c14 {
     Vector3fix unknown_30_;
     char unknown_3c_[0xc];
 };
-extern char gOffsetNodeName_020ee9b8[];
+extern char gOffsetBoneName_020ee9b8[];
 extern int data_020ef0e8;
 extern "C" void func_020e2fa8(int*, int, int, int);
 extern "C" void* func_020e2fb0(void*);
@@ -47,7 +47,7 @@ extern "C" ARM void func_020e2d54(int arg0, Nitro3DRenderCommandHandler* arg1, S
             func_020e2fa8(&var2.x, 0, 0, 0);
             Nitro3DModel* var4 = arg1->context->model;
             Nitro3DNameList* var5 = (Nitro3DNameList*)func_020e2fb0(var4);
-            int var6 = var5 ? Nitro3D_GetNameListIndex((const Nitro3DNameList*)(var5), (const char*)(gOffsetNodeName_020ee9b8)) : -1;
+            int var6 = var5 ? Nitro3D_GetNameListIndex((const Nitro3DNameList*)(var5), (const char*)(gOffsetBoneName_020ee9b8)) : -1;
             if (var6 >= 0) {
                 var5 = (Nitro3DNameList*)func_020e2fb0(var4);
                 Struct_020e2d54* var7;

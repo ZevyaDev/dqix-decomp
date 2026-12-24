@@ -19,7 +19,7 @@ union Struct_02092bcc {
     struct Struct_020e6d5c unknown1_0_[5];
 };
 
-extern struct Struct_020e8d84 gCallToArmsStateMethods_020e8d84;
+extern struct Struct_020e8d84 gCallToArmsStepMethods_020e8d84;
 extern struct Struct_020e6d5c gNullMemberFunctionPointer_020e6d5c;
 
 // USA: func_02092bcc
@@ -51,7 +51,7 @@ extern "C" ARM int func_02092bcc(unsigned char* arg0, int arg1) {
         return 0;
     }
 
-    var0.unknown_0_ = gCallToArmsStateMethods_020e8d84;
+    var0.unknown_0_ = gCallToArmsStepMethods_020e8d84;
     {
         int var4 = gNullMemberFunctionPointer_020e6d5c.unknown_4_;
         void* var5 = gNullMemberFunctionPointer_020e6d5c.unknown_0_;

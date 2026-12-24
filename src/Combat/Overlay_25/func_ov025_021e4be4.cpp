@@ -47,8 +47,8 @@ struct Struct_ov025_021e4be4 {
 
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
 extern char gDataPathPrefix_ov025_021eef78[];
-extern const char gCameraEyeNodeName_ov025_021ef7f7[];
-extern const char gCameraTargetNodeName_ov025_021ef7fb[];
+extern const char gCameraEyeBoneName_ov025_021ef7f7[];
+extern const char gCameraTargetBoneName_ov025_021ef7fb[];
 
 // USA: func_ov025_021e4be4
 extern "C" ARM int func_ov025_021e4be4(struct Struct_ov025_021e4be4* arg0) {
@@ -116,8 +116,8 @@ extern "C" ARM int func_ov025_021e4be4(struct Struct_ov025_021e4be4* arg0) {
 
     InitBoneCamera_0204a120((struct BoneCamera_0204a120*)var13);
     SetBoneCameraObject_0204a3f0((struct BoneCamera_0204a3f0_2*)var13, (struct Struct_0204a3f0*)var10);
-    SetBoneCameraEyeBone_0204a440(var13, gCameraEyeNodeName_ov025_021ef7f7);
-    SetBoneCameraTargetBone_0204a464(var13, gCameraTargetNodeName_ov025_021ef7fb);
+    SetBoneCameraEyeBone_0204a440(var13, gCameraEyeBoneName_ov025_021ef7f7);
+    SetBoneCameraTargetBone_0204a464(var13, gCameraTargetBoneName_ov025_021ef7fb);
     SetCamera_020100c4(var0, (int)var13);
     var11->unknown_0_ = 3;
     func_ov025_021e8bac((struct Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var11);

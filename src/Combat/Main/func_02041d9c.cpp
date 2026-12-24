@@ -9,7 +9,7 @@ extern "C" int AppendFontSizeTag_02041d9c(char*, int);
 #endif
 
 extern char gFontSizeTagFormat_020eff43;
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
 // USA: AppendFontSizeTag_02041d9c

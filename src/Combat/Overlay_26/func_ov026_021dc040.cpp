@@ -48,7 +48,7 @@ void __clear(void*, int);
 }
 struct Struct_ov026_021de6a0_2 { signed char unknown_0_[2]; };
 extern const Struct_ov026_021de6a0_2 data_ov026_021de6a0;
-extern const char gMemberPositionNodeNameFormat_ov026_021dee57[];
+extern const char gMemberPositionBoneNameFormat_ov026_021dee57[];
 
 // USA: func_ov026_021dc040
 extern "C" ARM int func_ov026_021dc040(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, Struct_ov000_02161e30* arg2, Struct_ov000_0217e870_2* arg3) {
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov026_021dc040(SafeAllocator* arg0, BattleScene_ov000_02
                         Struct_ov026_021de6a0_2 var12 = data_ov026_021de6a0;
                         char var13[6];
                         int var14 = ((Struct_ov026_021dc040*)var10->baseStats_)->inline_ov026_021dc040();
-                        sprintf(var13, gMemberPositionNodeNameFormat_ov026_021dee57, var12.unknown_0_[var14], var8[var14]);
+                        sprintf(var13, gMemberPositionBoneNameFormat_ov026_021dee57, var12.unknown_0_[var14], var8[var14]);
                         Object3D::TrackedBoneMatrix* var15 = var3->obj3D_.GetTrackedBoneMatrix(var4->GetBoneIndex(var13));
                         if (var15) {
                             Vector3fix var16;

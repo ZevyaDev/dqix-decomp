@@ -83,7 +83,7 @@ struct Struct_ov017_021b0bc0 {
 #else
     char unknown1_1b62_[0x1f74 - 0x1b62];
 #endif
-    unsigned short unknown_1f74_;
+    unsigned short starflightStop_1f74_;
     unsigned short unknown_1f76_;
 };
 
@@ -107,17 +107,17 @@ static inline void inline_ov017_021b0bc0_5(Struct_ov017_021b0bc0* arg0, int arg1
 static inline void inline_ov017_021b0bc0_6(Struct_ov017_021b0bc0* arg0, unsigned char arg1) { arg0->unknown_1b61_ = arg1; }
 
 struct Struct_ov017_021b0bc0_3 {
-    unsigned char fieldItemSpotVariant_0_;
+    unsigned char spotSetIndex_0_;
     char unknown_1_[3];
-    char fieldItemSpotEntries_4_[0x190];
+    char spots_4_[0x190];
     char dqvcBlock_194_[0x110];
-    char unknown_2a4_[0x20];
+    char zoneIdAndPositions_2a4_[0x20];
     int unknown_2c4_;
-    int lastEntryNumber_2c8_;
-    int unknown_2cc_;
-    unsigned short occupiedEntryCount_2d0_;
-    unsigned short lobbyStage_2d2_;
-    unsigned char unknown_2d4_;
+    int guestTotal_2c8_;
+    int suiteGuestBits_2cc_;
+    unsigned short occupiedSlotCount_2d0_;
+    unsigned short questersRestLevel_2d2_;
+    unsigned char starflightStop_2d4_;
     unsigned char unknown_2d5_;
     unsigned short battleIds_2d6_[4];
 };
@@ -130,7 +130,7 @@ struct Struct_ov017_021b0bc0_4 {
     char unknown_8_;
     unsigned char joinRole_9_;
     char unknown_a_[2];
-    unsigned char protagonistObjectIndex_c_;
+    unsigned char joiningPlayerIndex_c_;
 #if defined(jpn)
     char unknown_d_[0x214 - 0xd];
 #else
@@ -138,7 +138,7 @@ struct Struct_ov017_021b0bc0_4 {
 #endif
     unsigned char isLeaderControllable_284_;
     char unknown_285_[3];
-    Struct_ov017_021b0bc0_3* pJoinData_288_;
+    Struct_ov017_021b0bc0_3* pWorldState_288_;
 };
 
 struct Struct_ov017_021b0bc0_5 {
@@ -170,7 +170,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
     if (joinTask->pNext_4_ != NULL && *joinTask->pNext_4_ == 10) {
         isUpdatePlayerControl = 0;
     }
-    GameObject* protagonist = gameState->GetPartyMemberByIndex(joinTask->protagonistObjectIndex_c_);
+    GameObject* protagonist = gameState->GetPartyMemberByIndex(joinTask->joiningPlayerIndex_c_);
     if (protagonist != NULL) {
         SetPartyLeaderObjectIndex_02039880((unsigned char*)protagonist, protagonist->obj3D_.unknown_4_);
     }
@@ -213,36 +213,36 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         }
         ClearFlags00(gameResources, 0x40);
 
-        Struct_ov017_021b0bc0_3* joinData = joinTask->pJoinData_288_;
-        func_020120d4((unsigned char*)gameState, joinData->fieldItemSpotVariant_0_);
+        Struct_ov017_021b0bc0_3* worldState = joinTask->pWorldState_288_;
+        func_020120d4((unsigned char*)gameState, worldState->spotSetIndex_0_);
 #if defined(jpn)
-        memcpy((char*)gameState + 0x5a7c, joinData->fieldItemSpotEntries_4_, sizeof(joinData->fieldItemSpotEntries_4_));
-        memcpy((char*)gameState + 0x5c0c, joinData->dqvcBlock_194_, sizeof(joinData->dqvcBlock_194_));
+        memcpy((char*)gameState + 0x5a7c, worldState->spots_4_, sizeof(worldState->spots_4_));
+        memcpy((char*)gameState + 0x5c0c, worldState->dqvcBlock_194_, sizeof(worldState->dqvcBlock_194_));
 #else
-        memcpy((char*)gameState + 0x5cdc, joinData->fieldItemSpotEntries_4_, sizeof(joinData->fieldItemSpotEntries_4_));
-        memcpy((char*)gameState + 0x5e6c, joinData->dqvcBlock_194_, sizeof(joinData->dqvcBlock_194_));
+        memcpy((char*)gameState + 0x5cdc, worldState->spots_4_, sizeof(worldState->spots_4_));
+        memcpy((char*)gameState + 0x5e6c, worldState->dqvcBlock_194_, sizeof(worldState->dqvcBlock_194_));
 #endif
-        memcpy(func_020120a0((char*)gameState, 0), joinData->unknown_2a4_, sizeof(joinData->unknown_2a4_));
-        func_0201206c(gameState, joinData->unknown_2c4_);
+        memcpy(func_020120a0((char*)gameState, 0), worldState->zoneIdAndPositions_2a4_, sizeof(worldState->zoneIdAndPositions_2a4_));
+        func_0201206c(gameState, worldState->unknown_2c4_);
 #if defined(jpn)
-        inline_ov017_021b0bc0_2(var9, joinData->lastEntryNumber_2c8_);
-        inline_ov017_021b0bc0_5(var9, joinData->unknown_2cc_);
-        inline_ov017_021b0bc0_3(var9, joinData->occupiedEntryCount_2d0_);
-        inline_ov017_021b0bc0_4(var9, (unsigned char)joinData->lobbyStage_2d2_);
+        inline_ov017_021b0bc0_2(var9, worldState->guestTotal_2c8_);
+        inline_ov017_021b0bc0_5(var9, worldState->suiteGuestBits_2cc_);
+        inline_ov017_021b0bc0_3(var9, worldState->occupiedSlotCount_2d0_);
+        inline_ov017_021b0bc0_4(var9, (unsigned char)worldState->questersRestLevel_2d2_);
         inline_ov017_021b0bc0_6(var9, 0);
 #else
-        inline_ov017_021b0bc0_2(inline_ov017_021b0bc0(zone), joinData->lastEntryNumber_2c8_);
-        inline_ov017_021b0bc0_5(inline_ov017_021b0bc0(zone), joinData->unknown_2cc_);
-        inline_ov017_021b0bc0_3(inline_ov017_021b0bc0(zone), joinData->occupiedEntryCount_2d0_);
-        inline_ov017_021b0bc0_4(inline_ov017_021b0bc0(zone), (unsigned char)joinData->lobbyStage_2d2_);
+        inline_ov017_021b0bc0_2(inline_ov017_021b0bc0(zone), worldState->guestTotal_2c8_);
+        inline_ov017_021b0bc0_5(inline_ov017_021b0bc0(zone), worldState->suiteGuestBits_2cc_);
+        inline_ov017_021b0bc0_3(inline_ov017_021b0bc0(zone), worldState->occupiedSlotCount_2d0_);
+        inline_ov017_021b0bc0_4(inline_ov017_021b0bc0(zone), (unsigned char)worldState->questersRestLevel_2d2_);
         inline_ov017_021b0bc0_6(inline_ov017_021b0bc0(zone), 0);
 #endif
-        zone->questersRest_840_.unknown_1f74_ = joinData->unknown_2d4_;
-        zone->questersRest_840_.unknown_1f76_ = joinData->unknown_2d5_;
+        zone->questersRest_840_.starflightStop_1f74_ = worldState->starflightStop_2d4_;
+        zone->questersRest_840_.unknown_1f76_ = worldState->unknown_2d5_;
         for (int i = 0; i < 4; i++) {
             GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
             if (partyMember != NULL) {
-                SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)partyMember, joinData->battleIds_2d6_[i], 1);
+                SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)partyMember, worldState->battleIds_2d6_[i], 1);
             }
         }
 
@@ -280,7 +280,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         func_0207cc18(&itemContext, &item);
         AddItemToBag_020a095c((ItemBag_0207cf30_4*)GetParty_02010828(gameState), 0x5612, 1);
     } else if (joinTask->joinRole_9_ == 0) {
-        func_020dbc5c((char*)gameResources, joinTask->protagonistObjectIndex_c_);
+        func_020dbc5c((char*)gameResources, joinTask->joiningPlayerIndex_c_);
         unsigned char* memberObjectIndices = (unsigned char*)GetParty_02010828(gameState) + 0xf78;
         for (int i = 0; i < 4; i++, memberObjectIndices++) {
             unsigned char memberObjectIndex = *memberObjectIndices;

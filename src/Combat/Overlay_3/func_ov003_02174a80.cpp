@@ -77,7 +77,7 @@ struct Struct_ov003_02174a80_5 {
     Struct_ov003_02174a80_7* pAllocators_4_;
     char unknown_8_[4];
     char unknown_c_[Enum_ov003_02174a80_2096 - 0xc];
-    int pSprites_830_;
+    int pMetatiles_830_;
     unsigned char unknown_834_;
     unsigned char itemCount_835_;
     unsigned char unknown_836_[0x12];
@@ -366,7 +366,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             shop->loadTaskId_fec_ = -1;
             Struct_ov003_02174a80* messageWindow = GetMessageWindow_020421a0();
             messageWindow->pSpriteSet_2d8_ = (char*)shop + Enum_ov003_02174a80_2008;
-            messageWindow->pSprites_2dc_ = shop->pSprites_830_;
+            messageWindow->pSprites_2dc_ = shop->pMetatiles_830_;
             if (shop->pYesNoWindow_0_ != 0) {
                 messageWindow->pAnimationList_2e0_ = shop->pYesNoWindow_0_->pCursorAnimationList_20_;
             }

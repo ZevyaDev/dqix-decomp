@@ -365,8 +365,8 @@ gMagicAnimationName_ov025_021ef7d9 kind:data(any) addr:0x021efab9
 gMagicVariantAnimationName_ov025_021ef7df kind:data(any) addr:0x021efabf
 gMagicInAnimationName_ov025_021ef7e6 kind:data(any) addr:0x021efac6
 gDataPathFormat_ov025_021ef7ef kind:data(any) addr:0x021efacf
-gCameraEyeNodeName_ov025_021ef7f7 kind:data(any) addr:0x021efad7
-gCameraTargetNodeName_ov025_021ef7fb kind:data(any) addr:0x021efadb
+gCameraEyeBoneName_ov025_021ef7f7 kind:data(any) addr:0x021efad7
+gCameraTargetBoneName_ov025_021ef7fb kind:data(any) addr:0x021efadb
 gAppearAnimationName_ov025_021ef802 kind:data(any) addr:0x021efae2
 gBattleWeaponModelSuffix_ov025_021ef809 kind:data(any) addr:0x021efae9
 gWhipAnimationFileName_ov025_021ef811 kind:data(any) addr:0x021efaf1

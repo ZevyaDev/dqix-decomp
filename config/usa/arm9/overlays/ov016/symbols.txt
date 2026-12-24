@@ -124,7 +124,7 @@ gTitleBGPath_ov016_0219d030 kind:data(any) addr:0x0219d030
 data_ov016_0219d044 kind:data(any) addr:0x0219d044
 gMovieListPath_ov016_0219d054 kind:data(any) addr:0x0219d054
 data_ov016_0219d06d kind:data(any) addr:0x0219d06d
-gEscapedLineBreak_ov016_0219d06f kind:data(any) addr:0x0219d06f
+gEscapedNewline_ov016_0219d06f kind:data(any) addr:0x0219d06f
 gMovieReaderBaseVtable_ov016_0219d07c kind:data(any) addr:0x0219d07c
 gMovieFileReaderVtable_ov016_0219d0a0 kind:data(any) addr:0x0219d0a0
 data_ov016_0219d0c0 kind:bss addr:0x0219d0c0

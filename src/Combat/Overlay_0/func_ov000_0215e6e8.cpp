@@ -8,7 +8,7 @@ struct Struct_ov000_0215d63c_2 {
 
 struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
-    Struct_ov000_0215d63c_2* currentStats_138_;
+    Struct_ov000_0215d63c_2* pCurrentStats_138_;
     char unknown_13c_[0x184 - 0x13c];
     unsigned char unknown_184_;
 };
@@ -67,8 +67,8 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
                         SetEnemyRageSubsided_020488cc((unsigned char*)var8, 0);
                     }
                 }
-                func_0208979c((unsigned char*)var5->currentStats_138_);
-                var5->currentStats_138_->unknown_21_ = 0;
+                func_0208979c((unsigned char*)var5->pCurrentStats_138_);
+                var5->pCurrentStats_138_->unknown_21_ = 0;
             }
         }
         func_ov000_0215a23c(arg0);

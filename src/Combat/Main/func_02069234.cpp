@@ -43,7 +43,7 @@ struct Struct_02069234 {
 
 extern "C" char* func_020424ac(char* arg0);
 extern "C" int StringStartsWith_020d857c(signed char* string, signed char* prefix);
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 extern "C" int ParseDecimal_02005a94(void* string);
 extern "C" char* func_020e4958(char** arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
 

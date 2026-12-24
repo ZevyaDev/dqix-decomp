@@ -52,8 +52,8 @@ struct Struct_ov014_02184dcc {
     unsigned char flags_81_;
     unsigned char unknown_82_0_ : 1;
     unsigned char unknown_82_1_ : 1;
-    unsigned char isNewMonster_82_2_ : 1;
-    unsigned char isFirstLoad_82_3_ : 1;
+    unsigned char unknown_82_2_ : 1;
+    unsigned char unknown_82_3_ : 1;
     unsigned char unknown_82_4_ : 4;
     short unknown_84_;
     short loadTaskIds_86_[5];
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov014_02184f78(Struct_ov014_02184dcc* arg0, Struct_ov01
     arg0->pText_68_[0] = '\0';
     arg0->flags_81_ |= 1;
     arg0->flags_81_ &= ~8;
-    arg0->isNewMonster_82_2_ = arg3;
+    arg0->unknown_82_2_ = arg3;
     if (!arg0->unknown_48_->isDefeated_13_1_) {
         arg0->flags_81_ &= ~1;
         arg0->flags_81_ |= 0x10;
