@@ -15,7 +15,7 @@ struct Struct_ov023_021fd510 {
 };
 
 extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern Struct_ov023_021fd510 data_ov023_021fd510;
+extern Struct_ov023_021fd510 gInitialResultPanelStateMethods_ov023_021fd510;
 extern Type_ov023_021d8bb4 gNullMemberFunctionPointer_020e6d5c;
 
 // USA: func_ov023_021d8bb4
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov023_021d8bb4(Struct_ov023_021d8bb4* arg0) {
     if (arg0->unknown_11b_ == 0xff) {
         UpdateTextWindowManager_0205d0e0((char*)arg0 + 0x20, var0);
     }
-    Struct_ov023_021fd510 var1 = data_ov023_021fd510;
+    Struct_ov023_021fd510 var1 = gInitialResultPanelStateMethods_ov023_021fd510;
     *(Type_ov023_021d8bb4*)&var1.unknown_0_[6] = gNullMemberFunctionPointer_020e6d5c;
     Type_ov023_021d8bb4* var2 = (Type_ov023_021d8bb4*)&var1;
     if (var2[arg0->unknown_11a_] == 0) return 0;

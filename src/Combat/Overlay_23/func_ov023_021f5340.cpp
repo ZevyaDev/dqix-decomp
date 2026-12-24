@@ -8,7 +8,7 @@ extern "C" void func_ov023_021f5448(void* arg0, int arg1, int arg2, int arg3);
 extern "C" int func_ov023_021f5410(void* arg0);
 extern "C" int func_ov023_021f5340(void* arg0);
 
-extern int data_ov023_021fe334;
+extern int gExperienceShareTablePath_ov023_021fe334;
 
 // USA: func_ov023_021f5340
 extern "C" ARM int func_ov023_021f5340(void* arg0) {
@@ -17,7 +17,7 @@ extern "C" ARM int func_ov023_021f5340(void* arg0) {
     short var2 = *(short*)(var0 + 0xc);
     switch (var2) {
     case 1:
-        *(int*)(var0 + 0x10) = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)(data_ov023_021fe334), (SafeAllocator*)(0));
+        *(int*)(var0 + 0x10) = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)(gExperienceShareTablePath_ov023_021fe334), (SafeAllocator*)(0));
         *(short*)(var0 + 0xc) = 2;
         return func_ov023_021f5340(var0);
     case 2:

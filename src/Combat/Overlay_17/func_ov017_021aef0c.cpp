@@ -22,11 +22,11 @@ struct Struct_ov017_021d6ad8 {
 	Type_0200f3a4 unknown_0_[5];
 };
 
-extern Struct_ov017_021d6ad8 data_ov017_021d6ad8;
+extern Struct_ov017_021d6ad8 gLocalWirelessJoinStateHandlers_ov017_021d6ad8;
 
 // USA: func_ov017_021aef0c
 extern "C" ARM void func_ov017_021aef0c(Struct_ov017_021a3544_3* arg0, void* arg1) {
-	Struct_ov017_021d6ad8 var0 = data_ov017_021d6ad8;
+	Struct_ov017_021d6ad8 var0 = gLocalWirelessJoinStateHandlers_ov017_021d6ad8;
 	arg0->unknown_8_ = var0.unknown_0_[arg0->unknown_8_](arg0);
 
 	if (arg0->unknown_1_ != 0) {

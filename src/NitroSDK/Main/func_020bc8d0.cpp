@@ -6,7 +6,7 @@ extern "C" void func_020bcde0(struct Struct_020bcde0*);
 struct Struct_020bce2c;
 extern "C" void func_020bce2c(struct Struct_020bce2c*);
 
-extern int data_0210fca4;
+extern int gIsSoundStreamListInitialized_0210fca4;
 extern SignedAllocatorList data_0210fca8;
 
 struct Struct_020bc8d0 {
@@ -25,9 +25,9 @@ struct Struct_020bc8d0 {
 
 // USA: func_020bc8d0
 extern "C" ARM void func_020bc8d0(struct Struct_020bc8d0* arg0) {
-    if (!data_0210fca4) {
+    if (!gIsSoundStreamListInitialized_0210fca4) {
         data_0210fca8.Initialize(0);
-        data_0210fca4 = 1;
+        gIsSoundStreamListInitialized_0210fca4 = 1;
     }
     arg0->unknown_8_ = func_020bcde0;
     arg0->unknown_c_ = arg0;

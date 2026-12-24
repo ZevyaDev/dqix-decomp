@@ -7,4 +7,4 @@ __sinit_ov034_022a2a04 kind:function(arm,size=0x2c) addr:0x022a3170
 gOverlay34BackgroundLoaderVtable_ov034_022a2a48 kind:data(any) addr:0x022a31c8
 gBackgroundLoaderVtable_ov034_022a2a54 kind:data(any) addr:0x022a31d4
 data_ov034_022a2a60 kind:bss addr:0x022a31e0
-data_ov034_022a2a6c kind:bss addr:0x022a31ec
+gBackgroundLoader_ov034_022a2a6c kind:bss addr:0x022a31ec

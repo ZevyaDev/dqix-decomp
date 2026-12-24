@@ -19,9 +19,9 @@ struct Struct_ov023_021fd8a8 { unsigned int unknown_0_[0xc]; };
 #endif
 
 #if defined(jpn)
-extern const struct Struct_ov023_021fd8a8 data_ov023_021fd8a8;
+extern const struct Struct_ov023_021fd8a8 gMonthDayCounts_ov023_021fd8a8;
 #else
-extern struct Struct_ov023_021fd8a8 data_ov023_021fd8a8;
+extern struct Struct_ov023_021fd8a8 gMonthDayCounts_ov023_021fd8a8;
 #endif
 
 // USA: func_ov023_021f6158
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov023_021f6158(struct Struct_ov023_021f6158* arg0) {
 #if defined(jpn)
 
 #else
-    struct Struct_ov023_021fd8a8 var5 = data_ov023_021fd8a8;
+    struct Struct_ov023_021fd8a8 var5 = gMonthDayCounts_ov023_021fd8a8;
     if ((arg0->unknown_0_.unknown_0_0_ & 3) == 0) {
         var5.unknown_0_[1] = 0x1d;
     }
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov023_021f6158(struct Struct_ov023_021f6158* arg0) {
     unsigned int var6 = arg0->unknown_0_.unknown_1_4_;
     unsigned int var7 = arg0->unknown_0_.unknown_2_0_;
 #if defined(jpn)
-    unsigned int var8 = data_ov023_021fd8a8.unknown_0_[var6];
+    unsigned int var8 = gMonthDayCounts_ov023_021fd8a8.unknown_0_[var6];
 #else
     unsigned int var8 = *(unsigned int*)((char*)&var5 - 4 + var6 * 4);
 #endif

@@ -31,7 +31,7 @@ func_ov028_021d98e0 kind:function(arm,size=0x60) addr:0x021da258
 func_ov028_021d9940 kind:function(arm,size=0x5c) addr:0x021da2b8
 func_ov028_021d999c kind:function(arm,size=0x5c) addr:0x021da314
 func_ov028_021d99f8 kind:function(arm,size=0x20) addr:0x021da370
-data_ov028_021d9a34 kind:data(any) addr:0x021da3ac
+gInitialStaffRollStateMethods_ov028_021d9a34 kind:data(any) addr:0x021da3ac
 __sinit_ov028_021d9a54 kind:function(arm,size=0x2c) addr:0x021da3cc
 .p__sinit_ov028_021da3cc kind:data(word) addr:0x021da3f8
 data_ov028_021da400 kind:data(any) addr:0x021da400

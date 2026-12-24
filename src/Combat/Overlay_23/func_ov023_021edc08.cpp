@@ -70,7 +70,7 @@ struct Struct_ov023_021edc08_4 { short unknown_0_, unknown_2_; short unknown_4_[
 struct Struct_ov023_021fd870 { int unknown_0_[6]; };
 extern "C" Struct_ov023_021edc08_2 _ZZ21inline_ov023_021f4c04vE1s;
 extern MusicManager_02109bf4_4 gMusicManager_02109bf4;
-extern const Struct_ov023_021fd870 data_ov023_021fd870;
+extern const Struct_ov023_021fd870 gBattleEndRemovedEffectIds_ov023_021fd870;
 #if defined(jpn)
 extern const char data_ov023_021fd45c[];
 extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int);
@@ -134,7 +134,7 @@ extern "C" ARM int func_ov023_021edc08(Struct_ov023_021edc08_6* arg0) {
     StopMusic_0209c678(&gMusicManager_02109bf4, 0);
     ResetBattleCamera_ov000_0216d370(arg0->unknown_c18_, 0, 0, 1);
     void* var4 = GetEffectManager_02057924();
-    Struct_ov023_021fd870 var5 = data_ov023_021fd870;
+    Struct_ov023_021fd870 var5 = gBattleEndRemovedEffectIds_ov023_021fd870;
     for (int* var6 = var5.unknown_0_; *var6 >= 0; ++var6) RemoveEffectResource_02057f00(var4, *var6);
     if (arg0->unknown_ea4_) {
         func_020d6f0c(arg0->unknown_ea4_);

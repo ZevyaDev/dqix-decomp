@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern int data_ov017_021d8498;
+extern int gPendingFieldMonsterSpawns_ov017_021d8498;
 extern "C" void func_ov017_021d451c(void* arg0, void* arg1);
 extern "C" void func_ov017_021d45e0(void* arg0, void* arg1);
 
@@ -9,7 +9,7 @@ struct Struct_ov017_021c912c_2 { unsigned char unknown_0_[4]; Struct_ov017_021c9
 
 // USA: func_ov017_021c912c
 extern "C" ARM void func_ov017_021c912c(void* arg0, Struct_ov017_021c912c_2* arg1) {
-    void* var0 = &data_ov017_021d8498;
+    void* var0 = &gPendingFieldMonsterSpawns_ov017_021d8498;
     unsigned int var1 = arg1->unknown_4_.unknown_0_0_;
     if (var1 == 0) {
         func_ov017_021d451c(var0, (char*)arg1 + 6);

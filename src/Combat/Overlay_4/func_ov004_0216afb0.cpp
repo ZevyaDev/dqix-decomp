@@ -11,7 +11,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern char data_ov023_021fe708;
+extern char gTextLabelMenuObjectVtable_ov023_021fe708;
 
 struct Struct_ov004_0216afb0_2 { void* pVtable_0_; char unknown_4_[0x50 - 4]; };
 
@@ -23,7 +23,7 @@ extern "C" ARM void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heap
     if (!label) return;
 
     struct Struct_ov004_0216afb0_2 labelTemplate;
-    labelTemplate.pVtable_0_ = &data_ov023_021fe708;
+    labelTemplate.pVtable_0_ = &gTextLabelMenuObjectVtable_ov023_021fe708;
     memcpy(label, &labelTemplate, sizeof(Struct_ov004_0216afb0_2));
 
     int colorIndex = 0xf;

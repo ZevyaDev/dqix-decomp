@@ -53,7 +53,7 @@ data_ov009_0218a994 kind:data(any) addr:0x0218a994
 data_ov009_0218a998 kind:data(any) addr:0x0218a998
 data_ov009_0218a99c kind:data(byte[4]) addr:0x0218a99c
 data_ov009_0218a9a4 kind:data(any) addr:0x0218a9a4
-data_ov009_0218a9ac kind:data(any) addr:0x0218a9ac
+gRandomNameCounts_ov009_0218a9ac kind:data(any) addr:0x0218a9ac
 data_ov009_0218a9b4 kind:data(any) addr:0x0218a9b4
 data_ov009_0218a9bc kind:data(any) addr:0x0218a9bc
 data_ov009_0218a9c8 kind:data(any) addr:0x0218a9c8
@@ -68,10 +68,10 @@ data_ov009_0218aa28 kind:data(any) addr:0x0218aa28
 data_ov009_0218aa34 kind:data(any) addr:0x0218aa34
 data_ov009_0218aa40 kind:data(any) addr:0x0218aa40
 data_ov009_0218aa54 kind:data(any) addr:0x0218aa54
-data_ov009_0218aa70 kind:data(any) addr:0x0218aa70
+gBodyTypeScales_ov009_0218aa70 kind:data(any) addr:0x0218aa70
 data_ov009_0218aa98 kind:data(any) addr:0x0218aa98
 data_ov009_0218aac8 kind:data(any) addr:0x0218aac8
-data_ov009_0218aafc kind:data(any) addr:0x0218aafc
+gNamePatternSymbols_ov009_0218aafc kind:data(any) addr:0x0218aafc
 data_ov009_0218ab48 kind:data(any) addr:0x0218ab48
 data_ov009_0218ab9c kind:data(any) addr:0x0218ab9c
 data_ov009_0218ac04 kind:data(any) addr:0x0218ac04

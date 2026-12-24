@@ -28,7 +28,7 @@ extern "C" unsigned int func_ov031_02207cf0();
 extern "C" void func_ov031_0220c2bc(unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void func_ov031_02207d3c(unsigned int);
 extern "C" void func_ov031_022098ac(void*, int, int);
-extern unsigned char data_ov031_02245fa8[8];
+extern unsigned char gNoCertificateAlertRecord_ov031_02245fa8[8];
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     unsigned char* var4;
     int var5;
     if (var0->unknown_5ac_)
-        func_ov031_022037a8(data_ov031_02245fa8, 7, 0, 0, arg0);
+        func_ov031_022037a8(gNoCertificateAlertRecord_ov031_02245fa8, 7, 0, 0, arg0);
     var0->unknown_0_ = 3;
     var0->unknown_1_ = 0;
     func_ov031_02209cf8(var0->unknown_2_, 0x2e);

@@ -2,7 +2,7 @@
 
 typedef void (*Type_ov031_02226fe4)(void*);
 struct Struct_ov031_02248f0c { Type_ov031_02226fe4 unknown_0_[5]; };
-extern Struct_ov031_02248f0c data_ov031_02248f0c;
+extern Struct_ov031_02248f0c gEnteredAddressStoreProcs_ov031_02248f0c;
 
 extern "C" bool IsDialogOpen_ov031_02237eb0(void);
 
@@ -21,7 +21,7 @@ extern "C" void func_ov031_0222dee0(void);
 
 // USA: func_ov031_0222e0f8
 extern "C" ARM void func_ov031_0222e0f8(void) {
-	Struct_ov031_02248f0c var0 = data_ov031_02248f0c;
+	Struct_ov031_02248f0c var0 = gEnteredAddressStoreProcs_ov031_02248f0c;
 
 	if (IsDialogOpen_ov031_02237eb0()) return;
 

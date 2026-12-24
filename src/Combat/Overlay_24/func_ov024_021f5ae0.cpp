@@ -7,11 +7,11 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 
 struct Struct_ov024_021f5ae0 { int unknown_0_; };
 struct Struct_ov024_021feaec { short unknown_0_[4]; };
-extern struct Struct_ov024_021feaec data_ov024_021feaec;
+extern struct Struct_ov024_021feaec gInitialPartyCombatantIndices_ov024_021feaec;
 
 // USA: func_ov024_021f5ae0
 extern "C" ARM int func_ov024_021f5ae0(struct Struct_ov024_021f5ae0* arg0, int arg1, int arg2, int* arg3, void* arg4) {
-    struct Struct_ov024_021feaec var0 = data_ov024_021feaec;
+    struct Struct_ov024_021feaec var0 = gInitialPartyCombatantIndices_ov024_021feaec;
     int var1 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_0_, var0.unknown_0_, 4, 1);
     if (var1 <= 0) return 0;
     int var2 = 0;

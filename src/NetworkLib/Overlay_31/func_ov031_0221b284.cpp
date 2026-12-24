@@ -10,7 +10,7 @@ struct Struct_ov031_0224e6a0_3 {
     unsigned long unknown_8_;
 };
 extern Struct_ov031_0224e6a0_3 gConnectionSettingsStorage_ov031_0224e6a0;
-extern unsigned char data_ov031_0224e6c0[32] __attribute__((aligned(32)));
+extern unsigned char gNVRAMStatusBuffer_ov031_0224e6c0[32] __attribute__((aligned(32)));
 extern "C" void WaitByLoop(int);
 
 typedef unsigned long Type_020b11c8;
@@ -110,7 +110,7 @@ static inline Type_020b0a1c_2 inline_ov031_0221b284_5(void) {
 // USA: func_ov031_0221b284
 extern "C" ARM int func_ov031_0221b284(int arg0, unsigned long arg1, unsigned long arg2, unsigned char *arg3) {
     Type_020b0a1c_2 var0 = FALSE;
-    Type_020b1300 *var1 = data_ov031_0224e6c0;
+    Type_020b1300 *var1 = gNVRAMStatusBuffer_ov031_0224e6c0;
     Type_ov031_0221b284 var2;
 
     while (TRUE) {

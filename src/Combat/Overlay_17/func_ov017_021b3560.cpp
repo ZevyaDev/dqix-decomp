@@ -7,7 +7,7 @@
 #endif
 
 struct Struct_020534ac;
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 struct Struct_02082828_2;
 extern "C" void func_02083508(struct Struct_02082828_2* arg0);
 extern "C" int func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4);
@@ -19,7 +19,7 @@ extern "C" {
 
 struct Struct_ov017_021d6b74 { int unknown_0_; int unknown_4_; };
 extern struct Struct_ov017_021d6b74 data_ov017_021d6b78[];
-extern struct Struct_ov017_021d6b74 data_ov017_021d6b74[];
+extern struct Struct_ov017_021d6b74 gEquipmentSlotPartSlotPairs_ov017_021d6b74[];
 
 struct Struct_ov017_021b3560 {
     unsigned char unknown_0_[8];
@@ -58,11 +58,11 @@ extern "C" ARM int func_ov017_021b3560(struct Struct_ov017_021b3560* arg0) {
     arg0->unknown_10_ = -1;
 
     int var8;
-    for (var8 = 0; data_ov017_021d6b74[var8].unknown_0_ >= 0; var8++) {
+    for (var8 = 0; gEquipmentSlotPartSlotPairs_ov017_021d6b74[var8].unknown_0_ >= 0; var8++) {
         int var9 = data_ov017_021d6b78[var8].unknown_0_;
         short var10 = *(short*)((char*)var3 + var9 * 0x20 + 0x1ac);
         if (var10 != var5[var9]) {
-            SetEquippedItem_02052d7c(var2, data_ov017_021d6b74[var8].unknown_0_, -1);
+            SetEquippedItem_02052d7c(var2, gEquipmentSlotPartSlotPairs_ov017_021d6b74[var8].unknown_0_, -1);
         }
     }
     return 1;

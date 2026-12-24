@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "Resource/StringList.h"
 
-extern int data_ov009_0218a9ac[];
+extern int gRandomNameCounts_ov009_0218a9ac[];
 
 struct Struct_0201099c_3;
 
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov009_0218a8b8(void* arg0) {
     memset(var2, 0, 0x48);
 
     var6 = *(unsigned char*)(var0 + 0xda3);
-    int var7 = data_ov009_0218a9ac[var6];
+    int var7 = gRandomNameCounts_ov009_0218a9ac[var6];
     var3 = rand() % var7;
 
     var6 = *(unsigned char*)(var0 + 0xda3);

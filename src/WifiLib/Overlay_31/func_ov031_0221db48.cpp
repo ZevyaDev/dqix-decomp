@@ -32,7 +32,7 @@ struct Struct_ov031_0224e6e0_7 {
     char unknown_0_[0x30];
     unsigned int unknown_30_;
 };
-extern unsigned char data_ov031_0224b06c[];
+extern unsigned char gAOSSKeyBlockTypes_ov031_0224b06c[];
 extern Struct_ov031_0224e6e0_7 gAOSSSession_ov031_0224e6e0;
 extern "C" int func_ov031_0221d90c(Struct_ov031_0221db48_3*, Struct_ov031_0221c5ac_8*);
 extern "C" int func_ov031_0221da60(Struct_ov031_0221db48_3*, Struct_ov031_0221c5ac_9*);
@@ -45,7 +45,7 @@ extern "C" THUMB int func_ov031_0221db48(int arg0, Struct_ov031_0221db48_3* arg1
     if (arg2 <= 0) return -2;
     do {
         var1 = arg1;
-        if (var1->unknown_0_ == data_ov031_0224b06c[arg0]) goto found;
+        if (var1->unknown_0_ == gAOSSKeyBlockTypes_ov031_0224b06c[arg0]) goto found;
         int var2 = SwapBytes16_ov031_0221e638(arg1->unknown_2_) + 4;
         arg2 -= var2;
         arg1 = (Struct_ov031_0221db48_3*)((char*)arg1 + var2);

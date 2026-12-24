@@ -104,7 +104,7 @@ extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov025_021ecc54_4
 extern "C" void func_ov025_021ed0b8(struct Struct_ov025_021ecc54_3* arg0, struct Struct_ov025_021ebb90_6* arg1);
 
 extern unsigned int data_ov025_021ef010[];
-extern const int data_ov025_021ef008[];
+extern const int gResultDisplaySides_ov025_021ef008[];
 
 // USA: func_ov025_021ecc54
 extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, struct Struct_ov025_021ecc54_2* arg1) {
@@ -120,14 +120,14 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
         for (int var3 = 0; var3 < var0[var2]; var3++) {
             struct Struct_ov025_021ecc54* var4 = arg1->unknown_0_;
             int var5 = -1;
-            if (data_ov025_021ef008[var2] == 1) {
+            if (gResultDisplaySides_ov025_021ef008[var2] == 1) {
                 struct ActionTarget_ov000_021600f8* var6 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var4, var3);
                 if (var6 != 0) {
                     var5 = var6->unknown_18_[0];
                     var5 += var6->unknown_18_[1];
                     var5 += var6->unknown_18_[2];
                 }
-            } else if (data_ov025_021ef008[var2] == 0) {
+            } else if (gResultDisplaySides_ov025_021ef008[var2] == 0) {
                 struct ActionActor_ov000_02160094* var7 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var4, var3);
                 if (var7 != 0) {
                     var5 = var7->unknown_26_[0];
@@ -144,9 +144,9 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             int var8 = 0;
             struct Struct_ov025_021ecc54_4** var9 = 0;
             unsigned char* var10 = 0;
-            if (data_ov025_021ef008[var2] == 1) {
+            if (gResultDisplaySides_ov025_021ef008[var2] == 1) {
                 var8 = 1;
-            } else if (data_ov025_021ef008[var2] == 0) {
+            } else if (gResultDisplaySides_ov025_021ef008[var2] == 0) {
                 struct ActionActor_ov000_02160094* var11 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1->unknown_0_, var3);
                 if (var11 != 0) {
                     var9 = var11->unknown_0_;
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
                     struct Struct_ov025_021ecc54_4* var13 = *var9;
                     int var14 = *var10;
                     for (int var15 = 0; var15 < var14; var15++) {
-                        if (data_ov025_021ef008[var2] == 0 && var13->unknown_0_ == 0x100) var1.unknown_6_ |= 6;
+                        if (gResultDisplaySides_ov025_021ef008[var2] == 0 && var13->unknown_0_ == 0x100) var1.unknown_6_ |= 6;
                         if (var13->unknown_0_ != 0) {
                             var8 = 1;
                             break;
@@ -173,7 +173,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
 
             var1.unknown_0_ = (int)arg1->unknown_0_;
             var1.unknown_4_0_ = var3;
-            var1.unknown_4_6_ = data_ov025_021ef008[var2];
+            var1.unknown_4_6_ = gResultDisplaySides_ov025_021ef008[var2];
             if (arg1->unknown_26_ & 0x10) {
                 var1.unknown_4_6_ = 2;
             } else if (arg1->unknown_26_ & 0x20) {
@@ -201,7 +201,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             } else {
                 int var16;
                 struct Struct_ov025_021ecc54* var17 = arg1->unknown_0_;
-                if (data_ov025_021ef008[var2] == 1) {
+                if (gResultDisplaySides_ov025_021ef008[var2] == 1) {
                     struct ActionTarget_ov000_021600f8* var18 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var17, var3);
                     if (var18 != 0) {
                         for (struct Struct_ov025_021ecc54_4* var19 = var18->unknown_0_; var19 != 0; var19 = var19->unknown_20_) {
@@ -211,7 +211,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
                             }
                         }
                     }
-                } else if (data_ov025_021ef008[var2] == 0) {
+                } else if (gResultDisplaySides_ov025_021ef008[var2] == 0) {
                     struct ActionActor_ov000_02160094* var20 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var17, var3);
                     if (var20 != 0) {
                         for (struct Struct_ov025_021ecc54_4* var21 = var20->unknown_0_[0]; var21 != 0; var21 = var21->unknown_20_) {

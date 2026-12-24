@@ -618,7 +618,7 @@ data_ov024_021fea74 kind:data(any) addr:0x021fea74
 data_ov024_021fea7c kind:data(any) addr:0x021fea7c
 gInitialCandidateCombatantIndices_ov024_021fea84 kind:data(any) addr:0x021fea84
 data_ov024_021fea8c kind:data(any) addr:0x021fea8c
-data_ov024_021fea94 kind:data(any) addr:0x021fea94
+gInitialPartyCombatantIndices_ov024_021fea94 kind:data(any) addr:0x021fea94
 data_ov024_021fea9c kind:data(any) addr:0x021fea9c
 data_ov024_021feaa4 kind:data(any) addr:0x021feaa4
 gInitialPartyCombatantIndices_ov024_021feaac kind:data(any) addr:0x021feaac
@@ -629,12 +629,12 @@ gInitialPartyCombatantIndices_ov024_021feacc kind:data(any) addr:0x021feacc
 gInitialCandidateCombatantIndices_ov024_021fead4 kind:data(any) addr:0x021fead4
 gInitialCandidateCombatantIndices_ov024_021feadc kind:data(any) addr:0x021feadc
 data_ov024_021feae4 kind:data(any) addr:0x021feae4
-data_ov024_021feaec kind:data(any) addr:0x021feaec
+gInitialPartyCombatantIndices_ov024_021feaec kind:data(any) addr:0x021feaec
 data_ov024_021feaf4 kind:data(any) addr:0x021feaf4
 gInitialPartyCombatantIndices_ov024_021feafc kind:data(any) addr:0x021feafc
 data_ov024_021feb04 kind:data(any) addr:0x021feb04
-data_ov024_021feb14 kind:data(any) addr:0x021feb14
-data_ov024_021feb1c kind:data(any) addr:0x021feb1c
+gInitialPartyCombatantIndices_ov024_021feb14 kind:data(any) addr:0x021feb14
+gInitialPartyCombatantIndices_ov024_021feb1c kind:data(any) addr:0x021feb1c
 data_ov024_021feb24 kind:data(any) addr:0x021feb24
 gInitialCandidateCombatantIndices_ov024_021feb2c kind:data(any) addr:0x021feb2c
 gInitialPartyCombatantIndices_ov024_021feb34 kind:data(any) addr:0x021feb34
@@ -652,7 +652,7 @@ data_ov024_021feb8c kind:data(any) addr:0x021feb8c
 gInitialCandidateCombatantIndices_ov024_021feb94 kind:data(any) addr:0x021feb94
 gInitialPartyCombatantIndices_ov024_021feb9c kind:data(any) addr:0x021feb9c
 data_ov024_021feba4 kind:data(any) addr:0x021feba4
-data_ov024_021febac kind:data(any) addr:0x021febac
+gInitialPartyCombatantIndices_ov024_021febac kind:data(any) addr:0x021febac
 data_ov024_021febb4 kind:data(any) addr:0x021febb4
 gInitialCandidateCombatantIndices_ov024_021febbc kind:data(any) addr:0x021febbc
 gInitialCandidateCombatantIndices_ov024_021febc4 kind:data(any) addr:0x021febc4
@@ -676,7 +676,7 @@ gInitialPartyCombatantIndices_ov024_021fec54 kind:data(any) addr:0x021fec54
 gInitialPickedTargetIndices_ov024_021fec5c kind:data(any) addr:0x021fec5c
 data_ov024_021fec60 kind:data(any) addr:0x021fec60 ambiguous
 data_ov024_021fec6c kind:data(any) addr:0x021fec6c
-data_ov024_021fec7c kind:data(any) addr:0x021fec7c
+gInitialEnemyCombatantIndices_ov024_021fec7c kind:data(any) addr:0x021fec7c
 data_ov024_021fec8c kind:data(any) addr:0x021fec8c
 gInitialEnemyCombatantIndices_ov024_021fec9c kind:data(any) addr:0x021fec9c
 gInitialEnemyCombatantIndices_ov024_021fecac kind:data(any) addr:0x021fecac
@@ -696,7 +696,7 @@ gInitialEnemyGroupCombatantIndices_ov024_021fed6c kind:data(any) addr:0x021fed6c
 gInitialEnemyGroupCombatantIndices_ov024_021fed7c kind:data(any) addr:0x021fed7c
 gInitialPartyCombatantIndices_ov024_021fed8c kind:data(any) addr:0x021fed8c
 data_ov024_021fed9c kind:data(any) addr:0x021fed9c
-data_ov024_021fedac kind:data(any) addr:0x021fedac
+gInitialEnemyCombatantIndices_ov024_021fedac kind:data(any) addr:0x021fedac
 data_ov024_021fedbc kind:data(any) addr:0x021fedbc
 gInitialEnemyCombatantIndices_ov024_021fedcc kind:data(any) addr:0x021fedcc
 gInitialEnemyCombatantIndices_ov024_021feddc kind:data(any) addr:0x021feddc
@@ -735,7 +735,7 @@ data_ov024_021fefc2 kind:data(any) addr:0x021fefc2
 gInitialStatBuffWeights_ov024_021fefd6 kind:data(any) addr:0x021fefd6
 data_ov024_021fefea kind:data(any) addr:0x021fefea
 data_ov024_021fefeb kind:data(any) addr:0x021fefeb
-data_ov024_021ff002 kind:data(any) addr:0x021ff002
+gActionHitPatterns_ov024_021ff002 kind:data(any) addr:0x021ff002
 data_ov024_021ff003 kind:data(any) addr:0x021ff003
 data_ov024_021ff004 kind:data(any) addr:0x021ff004
 gInitialStatusEffectWeights_ov024_021ff026 kind:data(any) addr:0x021ff026
@@ -755,14 +755,14 @@ data_ov024_021ff4b0 kind:data(any) addr:0x021ff4b0 ambiguous
 data_ov024_021ff508 kind:data(any) addr:0x021ff508
 data_ov024_021ff5b4 kind:data(any) addr:0x021ff5b4 ambiguous
 data_ov024_021ff6b8 kind:data(any) addr:0x021ff6b8 ambiguous
-data_ov024_021ff790 kind:data(any) addr:0x021ff790
+gActionTargetSelectMethods_ov024_021ff790 kind:data(any) addr:0x021ff790
 data_ov024_021ff7c4 kind:data(any) addr:0x021ff7c4 ambiguous
 data_ov024_021ff8c8 kind:data(any) addr:0x021ff8c8 ambiguous
 gStatusCureWeightTable_ov024_021ffc98 kind:data(any) addr:0x021ffc98
 gAllyStatusEffectWeightTable_ov024_021ffca4 kind:data(any) addr:0x021ffca4
 gEnemyStatusEffectWeightTable_ov024_021ffcc5 kind:data(any) addr:0x021ffcc5
 data_ov024_021ffcec kind:data(any) addr:0x021ffcec
-data_ov024_021ffda4 kind:data(any) addr:0x021ffda4
+gActionDamageModifierProcs_ov024_021ffda4 kind:data(any) addr:0x021ffda4
 data_ov024_021ffeac kind:data(any) addr:0x021ffeac
 data_ov024_02200140 kind:bss addr:0x02200140
 data_ov024_02200144 kind:bss addr:0x02200144

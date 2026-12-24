@@ -9,7 +9,7 @@ struct Struct_ov031_0223d0b4 {
 };
 
 extern unsigned char gInput_ov031_02290d40[];
-extern unsigned char data_ov031_02290d48[];
+extern unsigned char gKeyHeldFrameCounts_ov031_02290d48[];
 
 #define STATE0223d0b4 (*(Struct_ov031_0223d0b4**)(gInput_ov031_02290d40 + 4))
 
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_0223d0b4(void) {
     STATE0223d0b4->unknown_34_ = STATE0223d0b4->unknown_32_;
 
     int var4 = 0;
-    unsigned char* var5 = data_ov031_02290d48;
+    unsigned char* var5 = gKeyHeldFrameCounts_ov031_02290d48;
     do {
         unsigned short var6 = (unsigned short)(1 << var4);
         if (!(var3 & var6)) {

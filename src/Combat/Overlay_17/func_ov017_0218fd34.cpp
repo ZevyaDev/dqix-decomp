@@ -11,12 +11,12 @@
 
 extern "C" GameObject* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov017_021d6260 {
     int unknown_0_[14];
 };
-extern struct Struct_ov017_021d6260 data_ov017_021d6260;
+extern struct Struct_ov017_021d6260 gInitialPartyMemberPartObjectIndices_ov017_021d6260;
 extern AllocatorUnion gMainHeap_02114e20;
 
 static inline unsigned short inline_ov017_0218f968(unsigned short arg0) {
@@ -39,7 +39,7 @@ static inline unsigned int inline_ov017_0218fd34(Nitro3DTextureSet* arg0) {
 extern "C" ARM void func_ov017_0218fd34(unsigned char* arg0, int arg1, unsigned short arg2) {
     GameState* var0 = GameState::GetInstance();
 
-    struct Struct_ov017_021d6260 var1 = data_ov017_021d6260;
+    struct Struct_ov017_021d6260 var1 = gInitialPartyMemberPartObjectIndices_ov017_021d6260;
     int var2 = arg1 * 12;
     var1.unknown_0_[0] = arg1;
     var1.unknown_0_[1] = var2 + 0x13;

@@ -30,67 +30,67 @@ extern "C" void _ZN16BackgroundLoader4TaskaSERKS0_(BackgroundLoader::Task* arg0,
                                                    const BackgroundLoader::Task* arg1);
 #define TASK_ASSIGN(dst, src) _ZN16BackgroundLoader4TaskaSERKS0_(&(dst), &(src))
 
-extern Struct_ov034_022a2a6c data_ov034_022a2a6c;
+extern Struct_ov034_022a2a6c gBackgroundLoader_ov034_022a2a6c;
 
 // USA: func_ov034_022a21a8
 int Struct_ov034_022a2a6c::Process()
 {
-    GPCFile* pGPC;
+    GPCFile* var0;
     LockResourceMutex();
-    ZeroInitGPCPointer(&pGPC);
-    unsigned int currentArchiveCRC = 0;
+    ZeroInitGPCPointer(&var0);
+    unsigned int var1 = 0;
     while (true)
     {
         flags_78c_0_ = true;
-        Task* pTask = &queuedTasks_[0];
-        for (int i = 0; i < numPendingTasks_; i++, pTask++)
+        Task* var2 = &queuedTasks_[0];
+        for (int var3 = 0; var3 < numPendingTasks_; var3++, var2++)
         {
-            switch (pTask->type_)
+            switch (var2->type_)
             {
             case TaskType_LoadOverlay:
             {
-                pTask->status_ = TaskStatus_InFlight;
+                var2->status_ = TaskStatus_InFlight;
                 UnlockResourceMutex();
-                func_020a1a40(pTask->fileLengthOrOverlayID_);
+                func_020a1a40(var2->fileLengthOrOverlayID_);
                 LockResourceMutex();
-                pTask->status_ = TaskStatus_Complete;
+                var2->status_ = TaskStatus_Complete;
                 break;
             }
             case TaskType_UnloadOverlay:
             {
-                pTask->status_ = TaskStatus_InFlight;
+                var2->status_ = TaskStatus_InFlight;
                 UnlockResourceMutex();
-                func_020a1ccc(pTask->fileLengthOrOverlayID_);
+                func_020a1ccc(var2->fileLengthOrOverlayID_);
                 LockResourceMutex();
-                pTask->status_ = TaskStatus_Complete;
+                var2->status_ = TaskStatus_Complete;
                 break;
             }
             default:
                 continue;
             }
-            Task* qTask = pTask;
-            for (int j = i + 1; j < numPendingTasks_; j++, qTask++)
+            Task* var4 = var2;
+            for (int var5 = var3 + 1; var5 < numPendingTasks_; var5++, var4++)
             {
-                TASK_ASSIGN(qTask[0], qTask[1]);
+                TASK_ASSIGN(var4[0], var4[1]);
             }
-            pTask--;
+            var2--;
             numPendingTasks_--;
         }
 
-        bool allCompleteTasksAreExternallyAllocated = true;
+        bool var6 = true;
         if (rightmostAllocationByte_ != 0)
         {
-            Task* pTask = &queuedTasks_[0];
-            for (int i = 0; i < numPendingTasks_; i++, pTask++)
+            Task* var7 = &queuedTasks_[0];
+            for (int var8 = 0; var8 < numPendingTasks_; var8++, var7++)
             {
-                if (pTask->externalAllocator_ == NULL && pTask->status_ == TaskStatus_Complete)
+                if (var7->externalAllocator_ == NULL && var7->status_ == TaskStatus_Complete)
                 {
-                    allCompleteTasksAreExternallyAllocated = false;
+                    var6 = false;
                     break;
                 }
             }
         }
-        if (allCompleteTasksAreExternallyAllocated)
+        if (var6)
             rightmostAllocationByte_ = 0;
 
         if (numPendingTasks_ <= 0)
@@ -101,118 +101,118 @@ int Struct_ov034_022a2a6c::Process()
             goto end;
         }
 
-        Task* gpcTask = NULL;
-        if (IsGPCPairValid(&pGPC, &reader_))
+        Task* var9 = NULL;
+        if (IsGPCPairValid(&var0, &reader_))
         {
-            Task* pTask = &queuedTasks_[0];
-            for (int j = 0; j < numPendingTasks_; j++, pTask++)
+            Task* var10 = &queuedTasks_[0];
+            for (int var11 = 0; var11 < numPendingTasks_; var11++, var10++)
             {
-                if (pTask->status_ == TaskStatus_Fence)
+                if (var10->status_ == TaskStatus_Fence)
                 {
                     flags_78c_0_ = false;
                     goto end;
                 }
-                else if (pTask->status_ == TaskStatus_Unallocated &&
-                    pTask->type_ == TaskType_LoadFromGP2 &&
-                    currentArchiveCRC == func_01ff860c(pTask->outerFilename_))
+                else if (var10->status_ == TaskStatus_Unallocated &&
+                    var10->type_ == TaskType_LoadFromGP2 &&
+                    var1 == func_01ff860c(var10->outerFilename_))
                 {
                     flags_78c_0_ = false;
-                    gpcTask = pTask;
+                    var9 = var10;
                     break;
                 }
             }
         }
 
-        if (gpcTask == NULL)
+        if (var9 == NULL)
         {
-            ResetGPCPair(&pGPC, &reader_);
-            currentArchiveCRC = 0;
+            ResetGPCPair(&var0, &reader_);
+            var1 = 0;
             scratchRightArenaUsage_ = 0;
             flagMaybeGP2OperationInFlight_ = false;
-            Task* qTask = &queuedTasks_[0];
-            for (int j = 0; j < numPendingTasks_; j++, qTask++)
+            Task* var12 = &queuedTasks_[0];
+            for (int var13 = 0; var13 < numPendingTasks_; var13++, var12++)
             {
-                if (qTask->status_ == TaskStatus_Fence)
+                if (var12->status_ == TaskStatus_Fence)
                 {
                     flags_78c_0_ = false;
                     goto end;
                 }
-                else if (qTask->status_ == TaskStatus_Unallocated)
+                else if (var12->status_ == TaskStatus_Unallocated)
                 {
                     flags_78c_0_ = false;
-                    gpcTask = qTask;
+                    var9 = var12;
                     break;
                 }
             }
         }
 
-        if (gpcTask == NULL)
+        if (var9 == NULL)
             goto end;
 
-        gpcTask->status_ = TaskStatus_InFlight;
-        Task inFlightTask;
-        TASK_ASSIGN(inFlightTask, *gpcTask);
+        var9->status_ = TaskStatus_InFlight;
+        Task var14;
+        TASK_ASSIGN(var14, *var9);
         flags_78c_3_ = true;
         UnlockResourceMutex();
-        char fullName[80];
-        inFlightTask.GetFullFilename(fullName);
-        inFlightTask.pFileData = NULL;
-        inFlightTask.fileLengthOrOverlayID_ = 0;
-        switch (inFlightTask.type_)
+        char var15[80];
+        var14.GetFullFilename(var15);
+        var14.pFileData = NULL;
+        var14.fileLengthOrOverlayID_ = 0;
+        switch (var14.type_)
         {
         case TaskType_LoadFileDefault:
         case TaskType_LoadGP1:
         {
             reader_.ZeroInitialize();
-            if (!reader_.Open(fullName, false))
-                inFlightTask.status_ = TaskStatus_LoadFileFailed;
+            if (!reader_.Open(var15, false))
+                var14.status_ = TaskStatus_LoadFileFailed;
             else
             {
-                if (inFlightTask.type_ == TaskType_LoadFileDefault)
-                    inFlightTask.fileLengthOrOverlayID_ = reader_.GetFileSize();
+                if (var14.type_ == TaskType_LoadFileDefault)
+                    var14.fileLengthOrOverlayID_ = reader_.GetFileSize();
                 else
                 {
-                    CompressionPrefix prefix;
-                    *(unsigned int*)&prefix = 0;
-                    reader_.Read(&prefix, 4);
-                    inFlightTask.fileLengthOrOverlayID_ = prefix.GetDecompressedLength();
+                    CompressionPrefix var16;
+                    *(unsigned int*)&var16 = 0;
+                    reader_.Read(&var16, 4);
+                    var14.fileLengthOrOverlayID_ = var16.GetDecompressedLength();
                     reader_.Seek(0);
                 }
-                unsigned int allocSize;
-                if (inFlightTask.type_ == TaskType_LoadFileDefault)
-                    allocSize = inFlightTask.fileLengthOrOverlayID_;
+                unsigned int var17;
+                if (var14.type_ == TaskType_LoadFileDefault)
+                    var17 = var14.fileLengthOrOverlayID_;
                 else
-                    allocSize = (inFlightTask.fileLengthOrOverlayID_ + 7) & ~3;
+                    var17 = (var14.fileLengthOrOverlayID_ + 7) & ~3;
 
-                if (inFlightTask.externalAllocator_ != NULL)
+                if (var14.externalAllocator_ != NULL)
                 {
-                    inFlightTask.pFileData = inFlightTask.externalAllocator_->Allocate(allocSize);
-                    if (inFlightTask.pFileData == NULL)
-                        inFlightTask.status_ = TaskStatus_Unallocated;
+                    var14.pFileData = var14.externalAllocator_->Allocate(var17);
+                    if (var14.pFileData == NULL)
+                        var14.status_ = TaskStatus_Unallocated;
                 }
                 else
                 {
-                    inFlightTask.pFileData = AllocateInScratchSpace(&inFlightTask.scratchAlloc_, allocSize);
-                    if (inFlightTask.pFileData == NULL)
-                        inFlightTask.status_ = TaskStatus_Unallocated;
+                    var14.pFileData = AllocateInScratchSpace(&var14.scratchAlloc_, var17);
+                    if (var14.pFileData == NULL)
+                        var14.status_ = TaskStatus_Unallocated;
                 }
 
-                if (inFlightTask.pFileData != NULL && inFlightTask.status_ == TaskStatus_InFlight)
+                if (var14.pFileData != NULL && var14.status_ == TaskStatus_InFlight)
                 {
-                    if (inFlightTask.type_ == TaskType_LoadFileDefault)
+                    if (var14.type_ == TaskType_LoadFileDefault)
                     {
-                        reader_.Read(inFlightTask.pFileData, inFlightTask.fileLengthOrOverlayID_);
+                        reader_.Read(var14.pFileData, var14.fileLengthOrOverlayID_);
                     }
                     else
                     {
-                        unsigned int compressedSize = reader_.GetFileSize();
-                        reader_.DecompressBytes(inFlightTask.pFileData, &inFlightTask.fileLengthOrOverlayID_, compressedSize, allocSize);
+                        unsigned int var18 = reader_.GetFileSize();
+                        reader_.DecompressBytes(var14.pFileData, &var14.fileLengthOrOverlayID_, var18, var17);
                     }
                 }
                 else
                 {
-                    FreeScratchSpace(&inFlightTask.scratchAlloc_);
-                    inFlightTask.fileLengthOrOverlayID_ = 0;
+                    FreeScratchSpace(&var14.scratchAlloc_);
+                    var14.fileLengthOrOverlayID_ = 0;
                 }
                 reader_.Close();
             }
@@ -221,55 +221,55 @@ int Struct_ov034_022a2a6c::Process()
         case TaskType_LoadFromGP2:
         {
             flagMaybeGP2OperationInFlight_ = true;
-            GPCFile::Header header;
-            unsigned int outBufferRightMinusLeft = scratchSpaceSize_ - rightmostAllocationByte_ - scratchRightArenaUsage_;
-            unsigned char* outputBufferLeft = (unsigned char*)scratchSpace_ + rightmostAllocationByte_;
-            unsigned int outLength = 0;
-            bool outSuccess = false;
-            if (!IsGPCPairValid(&pGPC, &reader_) &&
-                !LoadAndDecompressGPCHeaderAndInnerFileInfo(&pGPC, &reader_, fullName, outputBufferLeft, &outLength, outBufferRightMinusLeft, true, &outSuccess))
+            GPCFile::Header var19;
+            unsigned int var20 = scratchSpaceSize_ - rightmostAllocationByte_ - scratchRightArenaUsage_;
+            unsigned char* var21 = (unsigned char*)scratchSpace_ + rightmostAllocationByte_;
+            unsigned int var22 = 0;
+            bool var23 = false;
+            if (!IsGPCPairValid(&var0, &reader_) &&
+                !LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0, &reader_, var15, var21, &var22, var20, true, &var23))
             {
                 flagMaybeGP2OperationInFlight_ = false;
-                if (outSuccess)
-                    inFlightTask.status_ = TaskStatus_Unallocated;
+                if (var23)
+                    var14.status_ = TaskStatus_Unallocated;
                 else
-                    inFlightTask.status_ = TaskStatus_LoadFileFailed;
+                    var14.status_ = TaskStatus_LoadFileFailed;
             }
             else
             {
-                currentArchiveCRC = func_01ff860c(inFlightTask.outerFilename_);
-                scratchRightArenaUsage_ += outLength;
-                unsigned int innerFileLength = GetGPCInnerFileLengthByName(&pGPC, &reader_, inFlightTask.innerFilename_);
-                unsigned int allocSize = (innerFileLength + 7) & ~3;
-                if (inFlightTask.externalAllocator_ != NULL)
+                var1 = func_01ff860c(var14.outerFilename_);
+                scratchRightArenaUsage_ += var22;
+                unsigned int var24 = GetGPCInnerFileLengthByName(&var0, &reader_, var14.innerFilename_);
+                unsigned int var25 = (var24 + 7) & ~3;
+                if (var14.externalAllocator_ != NULL)
                 {
-                    inFlightTask.pFileData = inFlightTask.externalAllocator_->Allocate(allocSize);
-                    if (inFlightTask.pFileData == NULL)
-                        inFlightTask.status_ = TaskStatus_Unallocated;
+                    var14.pFileData = var14.externalAllocator_->Allocate(var25);
+                    if (var14.pFileData == NULL)
+                        var14.status_ = TaskStatus_Unallocated;
                     else
                     {
-                        if (!DecompressFileFromGPCByName(&pGPC, &reader_, inFlightTask.pFileData, &inFlightTask.fileLengthOrOverlayID_, allocSize, inFlightTask.innerFilename_))
+                        if (!DecompressFileFromGPCByName(&var0, &reader_, var14.pFileData, &var14.fileLengthOrOverlayID_, var25, var14.innerFilename_))
                         {
-                            inFlightTask.externalAllocator_->Free(inFlightTask.pFileData);
-                            inFlightTask.pFileData = NULL;
-                            inFlightTask.fileLengthOrOverlayID_ = 0;
-                            inFlightTask.status_ = TaskStatus_DecompressionFailed;
+                            var14.externalAllocator_->Free(var14.pFileData);
+                            var14.pFileData = NULL;
+                            var14.fileLengthOrOverlayID_ = 0;
+                            var14.status_ = TaskStatus_DecompressionFailed;
                         }
                     }
                 }
                 else
                 {
-                    inFlightTask.pFileData = AllocateInScratchSpace(&inFlightTask.scratchAlloc_, allocSize);
-                    if (inFlightTask.pFileData == NULL)
-                        inFlightTask.status_ = TaskStatus_Unallocated;
+                    var14.pFileData = AllocateInScratchSpace(&var14.scratchAlloc_, var25);
+                    if (var14.pFileData == NULL)
+                        var14.status_ = TaskStatus_Unallocated;
                     else
                     {
-                        if (!DecompressFileFromGPCByName(&pGPC, &reader_, inFlightTask.pFileData, &inFlightTask.fileLengthOrOverlayID_, allocSize, inFlightTask.innerFilename_))
+                        if (!DecompressFileFromGPCByName(&var0, &reader_, var14.pFileData, &var14.fileLengthOrOverlayID_, var25, var14.innerFilename_))
                         {
-                            FreeScratchSpace(&inFlightTask.scratchAlloc_);
-                            inFlightTask.pFileData = NULL;
-                            inFlightTask.fileLengthOrOverlayID_ = 0;
-                            inFlightTask.status_ = TaskStatus_DecompressionFailed;
+                            FreeScratchSpace(&var14.scratchAlloc_);
+                            var14.pFileData = NULL;
+                            var14.fileLengthOrOverlayID_ = 0;
+                            var14.status_ = TaskStatus_DecompressionFailed;
                         }
                     }
                 }
@@ -277,17 +277,17 @@ int Struct_ov034_022a2a6c::Process()
             break;
         }
         }
-        if (inFlightTask.pFileData != NULL)
+        if (var14.pFileData != NULL)
         {
-            inFlightTask.status_ = TaskStatus_Complete;
+            var14.status_ = TaskStatus_Complete;
 #if !defined(jpn)
-            unsigned int sig[8];
-            GatherRandomSeed_020c9b10(sig);
-            unsigned int x = sig[0] ^ sig[1] ^ sig[2] ^ sig[3] ^ sig[4] ^ sig[5] ^ sig[6] ^ sig[7];
-            unsigned int y = x ^ ((x >> 24) ^ (x >> 16) ^ (x >> 8));
-            int b = (int)(y & 0xff);
-            int z = b ^ ((b >> 6) ^ (b >> 4) ^ (b >> 2));
-            if ((unsigned char)(z & 3) == 0)
+            unsigned int var26[8];
+            GatherRandomSeed_020c9b10(var26);
+            unsigned int var27 = var26[0] ^ var26[1] ^ var26[2] ^ var26[3] ^ var26[4] ^ var26[5] ^ var26[6] ^ var26[7];
+            unsigned int var28 = var27 ^ ((var27 >> 24) ^ (var27 >> 16) ^ (var27 >> 8));
+            int var29 = (int)(var28 & 0xff);
+            int var30 = var29 ^ ((var29 >> 6) ^ (var29 >> 4) ^ (var29 >> 2));
+            if ((unsigned char)(var30 & 3) == 0)
 #endif
                 AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 8);
         }
@@ -295,46 +295,46 @@ int Struct_ov034_022a2a6c::Process()
         LockResourceMutex();
         flags_78c_3_ = false;
         RefreshCounters();
-        Task* pTaskToUpdate = NULL;
-        Task* qTask = &queuedTasks_[0];
-        for (int i = 0; i < numPendingTasks_; i++, qTask++)
+        Task* var31 = NULL;
+        Task* var32 = &queuedTasks_[0];
+        for (int var33 = 0; var33 < numPendingTasks_; var33++, var32++)
         {
-            if (qTask->taskID_ != inFlightTask.taskID_)
+            if (var32->taskID_ != var14.taskID_)
                 continue;
 
-            if (qTask->status_ == TaskStatus_InFlight)
-                pTaskToUpdate = qTask;
+            if (var32->status_ == TaskStatus_InFlight)
+                var31 = var32;
             break;
         }
 
-        if (pTaskToUpdate != NULL)
+        if (var31 != NULL)
         {
-            TASK_ASSIGN(*pTaskToUpdate, inFlightTask);
+            TASK_ASSIGN(*var31, var14);
         }
         else
         {
-            FreeScratchSpace(&inFlightTask.scratchAlloc_);
-            if (inFlightTask.status_ == TaskStatus_Complete && inFlightTask.externalAllocator_ != NULL)
-                inFlightTask.externalAllocator_->Free(inFlightTask.pFileData);
-            if (IsGPCPairValid(&pGPC, &reader_))
+            FreeScratchSpace(&var14.scratchAlloc_);
+            if (var14.status_ == TaskStatus_Complete && var14.externalAllocator_ != NULL)
+                var14.externalAllocator_->Free(var14.pFileData);
+            if (IsGPCPairValid(&var0, &reader_))
             {
-                ResetGPCPair(&pGPC, &reader_);
-                currentArchiveCRC = 0;
+                ResetGPCPair(&var0, &reader_);
+                var1 = 0;
                 scratchRightArenaUsage_ = 0;
                 flagMaybeGP2OperationInFlight_ = false;
             }
         }
 
-        inFlightTask.ZeroInitialize();
+        var14.ZeroInitialize();
     }
 
 end:
     UnlockResourceMutex();
-    ResetGPCPair(&pGPC, &reader_);
+    ResetGPCPair(&var0, &reader_);
     scratchRightArenaUsage_ = 0;
     flagMaybeGP2OperationInFlight_ = false;
     if (numPendingTasks_ <= 0)
         SleepIfResourceMutexNotLocked(5);
-    ZeroDestroyGPCPointer(&pGPC);
+    ZeroDestroyGPCPointer(&var0);
     return 0;
 }

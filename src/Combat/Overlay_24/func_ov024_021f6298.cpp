@@ -5,14 +5,14 @@
 
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, unsigned short* indices, int maxCount, int filterFlags);
 
-extern unsigned short data_ov024_021fedac;
+extern unsigned short gInitialEnemyCombatantIndices_ov024_021fedac;
 
 // USA: func_ov024_021f6298
 #pragma opt_common_subs off
 extern "C" ARM int func_ov024_021f6298(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	unsigned short var0[8];
 	unsigned short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021fedac;
+	unsigned short* var2 = &gInitialEnemyCombatantIndices_ov024_021fedac;
 	int var3 = 8;
 	do {
 		unsigned short* var4 = var1++;

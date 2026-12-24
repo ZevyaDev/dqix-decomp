@@ -112,7 +112,7 @@ func_ov016_0219c514 kind:function(arm,size=0x54c,unknown) addr:0x0219c514
 data_ov016_0219ca60 kind:data(any) addr:0x0219ca60
 data_ov016_0219cbe0 kind:data(any) addr:0x0219cbe0
 data_ov016_0219cee0 kind:data(any) addr:0x0219cee0
-data_ov016_0219cef0 kind:data(any) addr:0x0219cef0
+gNibbleDecodeStepSizes_ov016_0219cef0 kind:data(any) addr:0x0219cef0
 data_ov016_0219cfc0 kind:data(any) addr:0x0219cfc0
 data_ov016_0219cfc6 kind:data(any) addr:0x0219cfc6
 data_ov016_0219cfcc kind:data(any) addr:0x0219cfcc

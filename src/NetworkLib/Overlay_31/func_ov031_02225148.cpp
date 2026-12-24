@@ -10,12 +10,12 @@ struct Struct_ov031_02225148 {
 };
 
 extern Struct_ov031_02225148* gKeyboard_ov031_02250bfc;
-extern signed char data_ov031_02248b9c[53][4];
+extern signed char gKeyboardNextKeys_ov031_02248b9c[53][4];
 
 // USA: func_ov031_02225148
 extern "C" ARM void func_ov031_02225148(int arg0) {
     signed char var0 = gKeyboard_ov031_02250bfc->unknown_121_;
-    gKeyboard_ov031_02250bfc->unknown_121_ = data_ov031_02248b9c[var0][arg0];
+    gKeyboard_ov031_02250bfc->unknown_121_ = gKeyboardNextKeys_ov031_02248b9c[var0][arg0];
 
     Struct_ov031_02225148* var1 = gKeyboard_ov031_02250bfc;
     signed char var2 = var1->unknown_121_;
