@@ -202,7 +202,7 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4* table);
 extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 extern "C" void* FindAccolade_020a15bc(AccoladeTable_020a15bc* table, int accoladeId);
-extern "C" void func_ov023_021f222c(Struct_ov023_021f1868_11* arg0);
+extern "C" void InitAccoladeEntry_ov023_021f222c(Struct_ov023_021f1868_11* entry);
 extern "C" void SetAccoladeEntryName_ov023_021f2304(void* entry, char* name);
 extern "C" void SetAccoladeDisplayFirstAwardFlag_ov023_021f2348(void* display, int isFirstAward);
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
@@ -224,7 +224,7 @@ void StartMessage_0204500c(Struct_ov023_021f1868_3* window, char* text, int arg2
 #endif
 int IsMessageDismissed_ov023_021f4fc8();
 int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds, int idCount);
-void func_ov023_021f229c(Struct_ov023_021f1868_5* arg0, void* arg1);
+void CopyAccoladeEntry_ov023_021f229c(Struct_ov023_021f1868_5* entry, void* source);
 void InitAccoladeDisplay_ov023_021eb138(Struct_ov023_021f1868_6* display, int kind);
 void AllocateAccoladeDisplayBuffers_ov023_021eb080(Struct_ov023_021f1868_6* display, SafeAllocator* allocator);
 void SetAccoladeDisplayEntries_ov023_021eb564(Struct_ov023_021f1868_6* display, Struct_ov023_021f1868_5* entries, int entryCount);
@@ -354,8 +354,8 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
                 const char* var17 = var15.GetString(var9[var10]);
                 if (var17 == NULL)
                     continue;
-                func_ov023_021f222c((Struct_ov023_021f1868_11*)&battleScene->pAccoladeEntries_55d0_[var10]);
-                func_ov023_021f229c(&battleScene->pAccoladeEntries_55d0_[var10], var16);
+                InitAccoladeEntry_ov023_021f222c((Struct_ov023_021f1868_11*)&battleScene->pAccoladeEntries_55d0_[var10]);
+                CopyAccoladeEntry_ov023_021f229c(&battleScene->pAccoladeEntries_55d0_[var10], var16);
                 SetAccoladeEntryName_ov023_021f2304(&battleScene->pAccoladeEntries_55d0_[var10], (char*)var17);
             }
             battleScene->unknown_57b8_ = NULL;
@@ -543,8 +543,8 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
                 const char* name = stringList.GetString(accoladeIds[i]);
                 if (name == NULL)
                     continue;
-                func_ov023_021f222c((Struct_ov023_021f1868_11*)&battleScene->pAccoladeEntries_55d0_[i]);
-                func_ov023_021f229c(&battleScene->pAccoladeEntries_55d0_[i], accolade);
+                InitAccoladeEntry_ov023_021f222c((Struct_ov023_021f1868_11*)&battleScene->pAccoladeEntries_55d0_[i]);
+                CopyAccoladeEntry_ov023_021f229c(&battleScene->pAccoladeEntries_55d0_[i], accolade);
                 SetAccoladeEntryName_ov023_021f2304(&battleScene->pAccoladeEntries_55d0_[i], (char*)name);
             }
             battleScene->pAccoladeTable_55c8_ = NULL;

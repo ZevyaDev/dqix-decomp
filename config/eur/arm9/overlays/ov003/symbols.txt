@@ -102,7 +102,7 @@ CopyInnWindowsToVRAM_ov003_0215ca68 kind:function(arm,size=0x28) addr:0x0215ca68
 SetInnPricePerGuest_ov003_0215ca90 kind:function(arm,size=0x14) addr:0x0215ca90
 func_ov003_0215caa4 kind:function(arm,size=0xc) addr:0x0215caa4
 StartInnMessage_ov003_0215cab0 kind:function(arm,size=0x40) addr:0x0215cab0
-func_ov003_0215caf0 kind:function(arm,size=0x660) addr:0x0215caf0
+UpdateInnLoad_ov003_0215caf0 kind:function(arm,size=0x660) addr:0x0215caf0
 func_ov003_0215d150 kind:function(arm,size=0x3ac) addr:0x0215d150
 UpdateInnSleep_ov003_0215d4fc kind:function(arm,size=0x510) addr:0x0215d4fc
 func_ov003_0215da0c kind:function(arm,size=0x120) addr:0x0215da0c
@@ -523,7 +523,7 @@ data_ov003_0217f320 kind:data(any) addr:0x0217f320
 data_ov003_0217f340 kind:data(any) addr:0x0217f340
 data_ov003_0217f380 kind:data(any) addr:0x0217f380
 data_ov003_0217f39c kind:data(any) addr:0x0217f39c
-data_ov003_0217f3a8 kind:data(any) addr:0x0217f3a8
+gInnBGLayerSettings_ov003_0217f3a8 kind:data(any) addr:0x0217f3a8
 data_ov003_0217f3b0 kind:data(any) addr:0x0217f3b0
 data_ov003_0217f3b2 kind:data(any) addr:0x0217f3b2
 data_ov003_0217f3b4 kind:data(any) addr:0x0217f3b4

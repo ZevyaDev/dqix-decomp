@@ -7,7 +7,7 @@ extern "C" float func_02049fec(char*);
 struct Combatant_02049f50;
 extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50*,int,int);
 extern "C" { int CollectCombatantIndices_ov000_02153e40(void*,short*,int,int); int func_02049fc0(void*); }
-struct Struct_ov000_0215b278 { char unknown_0_[0x20]; unsigned short unknown_20_; char unknown_22_[0xe]; Struct_ov000_0215b278* unknown_30_; };
+struct Struct_ov000_0215b278 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; char unknown_22_[0xe]; Struct_ov000_0215b278* unknown_30_; };
 struct Struct_ov000_0215440c_6 { char unknown_0_[0xe]; short unknown_e_[4]; unsigned char unknown_16_,unknown_17_; char unknown_18_[8]; Struct_ov000_0215440c_6* unknown_20_; };
 struct Struct_ov000_021537b8 { char unknown_0_[0x10]; Struct_ov000_0215b278* unknown_10_; Struct_ov000_0215440c_6* unknown_14_; };
 struct Struct_ov000_0216df00 { char unknown_0_[4]; Vector3i unknown_4_; char unknown_10_[0x21c-0x10]; void* unknown_21c_; unsigned char unknown_220_,unknown_221_; char unknown_222_[2]; int unknown_224_; char unknown_228_[0x260-0x228]; unsigned char unknown_260_,unknown_261_,unknown_262_,unknown_263_; char unknown_264_[0x278-0x264]; unsigned char unknown_278_; char unknown_279_[3]; Struct_ov000_021537b8* unknown_27c_; };
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov000_0216f3d4(Struct_ov000_0216df00* arg0) {
             Struct_ov000_021537b8* var16=arg0->unknown_27c_;
             if(var16) {
                 Struct_ov000_0215b278* var17=var16->unknown_10_;
-                while(var17) { if(var17->unknown_20_==*var4) { var15=1; break; } var17=var17->unknown_30_; }
+                while(var17) { if(var17->combatantIndex_20_==*var4) { var15=1; break; } var17=var17->unknown_30_; }
                 if(!var15) {
                     Struct_ov000_0215440c_6* var18=var16->unknown_14_;
                     while(var18) {

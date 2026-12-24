@@ -77,7 +77,7 @@ extern "C" void* func_ov000_02169a58(void*, int);
 extern "C" void func_ov025_021e88d8(void*);
 extern "C" void func_ov025_021e8a40(char*, int, int);
 extern "C" void func_ov025_021e8a4c(char*, int);
-extern "C" void func_ov025_021e8d20(char*, void*);
+extern "C" void StartBACTEntry_ov025_021e8d20(char*, void*);
 extern "C" void func_ov025_021db8d8(Struct_ov025_021dbe10_4*);
 extern "C" Struct_ov025_021dbe10_3* FindActionData_02079e2c(char*, int);
 extern "C" void func_ov025_021d8a40(void*, Struct_ov025_021d8a40*);
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov025_021dbe10(Struct_ov025_021dbe10_4* arg0) {
             func_ov025_021e88d8(arg0->unknown_2a8_);
             func_ov025_021e8a40(arg0->unknown_2a8_, (int)&arg0->unknown_30_, (int)arg0->unknown_14c_);
             func_ov025_021e8a4c(arg0->unknown_2a8_, (int)arg0->unknown_29c_);
-            func_ov025_021e8d20(arg0->unknown_2a8_, var9);
+            StartBACTEntry_ov025_021e8d20(arg0->unknown_2a8_, var9);
             func_ov025_021db8d8(arg0);
         } else {
             Struct_ov025_021dbe10_3* var11 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)var8);

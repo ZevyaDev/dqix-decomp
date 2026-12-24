@@ -20,7 +20,7 @@ struct Struct_02010088;
 
 struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
-    unsigned char* unknown_138_;
+    unsigned char* currentStats_138_;
     char unknown_13c_[0x181 - 0x13c];
     unsigned char unknown_181_;
 };
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov000_0215ab88(Struct_ov000_0215767c_2* arg0) {
         }
         var6 = inline_ov000_02153aa4(var4->unknown_c_);
         if (var6 == 0 || IsDead_02010088((Struct_02010088*)var6) || HasLeftBattle_ov000_02153c0c(var6)) {
-            ClearRage_02088e64(((Struct_ov000_0215ab88*)var5)->unknown_138_);
+            ClearRage_02088e64(((Struct_ov000_0215ab88*)var5)->currentStats_138_);
             continue;
         }
         memcpy(var1, var2, sizeof(BattleAction_ov000_0215440c_2));
