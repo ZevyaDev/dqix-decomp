@@ -15,17 +15,17 @@ extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalF
 struct QuestDisplay_0208ba54 {
     SafeAllocator* pAllocators_0_; // 0x0
     unsigned char unknown_4_[0xbc - 4];
-    int unknown_bc_;
-    int unknown_c0_;
+    int loadTaskId_bc_;
+    int messageLoadTaskId_c0_;
 };
 
 // USA: ReleaseQuestDisplay_0208ba54
 extern "C" ARM void ReleaseQuestDisplay_0208ba54(struct QuestDisplay_0208ba54* display) {
     int backgroundLoader = (int)BackgroundLoader::GetInstance();
-    ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(display->unknown_bc_));
-    display->unknown_bc_ = -1;
-    ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(display->unknown_c0_));
-    display->unknown_c0_ = -1;
+    ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(display->loadTaskId_bc_));
+    display->loadTaskId_bc_ = -1;
+    ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(display->messageLoadTaskId_c0_));
+    display->messageLoadTaskId_c0_ = -1;
 
     if (display->pAllocators_0_ != NULL) {
         int i;

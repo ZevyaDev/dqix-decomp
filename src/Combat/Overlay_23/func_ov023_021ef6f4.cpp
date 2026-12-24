@@ -20,7 +20,7 @@ struct Struct_0202ea4c { int unknown_0_; Vector3fix eye_4_, target_10_; char unk
 struct Struct_ov023_021ef6f4_3 {
     char unknown_0_[0x2a0]; Struct_ov003_02162f40* unknown_2a0_;
     char unknown_2a4_[0xc18 - 0x2a4]; Struct_0202ea4c unknown_c18_;
-    char unknown_c58_[0xeac - 0xc58]; int unknown_eac_;
+    char unknown_c58_[0xeac - 0xc58]; int step_eac_;
     char unknown_eb0_[0x576c - 0xeb0]; unsigned char unknown_576c_;
     char unknown_576d_[0x58c0 - 0x576d]; int unknown_58c0_;
     char unknown_58c4_[8]; unsigned short unknown_58cc_;
@@ -197,7 +197,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             var1->unknown_0_ = 6;
         }
     } else if (var1->unknown_0_ == 6) {
-        if (var2->messageState_9a0_ != 3) return arg0->unknown_eac_;
+        if (var2->messageState_9a0_ != 3) return arg0->step_eac_;
         if (!GetMessageChoice_020457e0(var2)) var1->unknown_0_ = 7; else var1->unknown_0_ = 8;
     } else if (var1->unknown_0_ == 7) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
@@ -246,5 +246,5 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
     } else if (var1->unknown_0_ == 11) {
         if (IsMessageDismissed_ov023_021f4fc8()) { ResetBattleEndPhaseState_ov023_021eefac(var1); return 5; }
     }
-    return arg0->unknown_eac_;
+    return arg0->step_eac_;
 }

@@ -15,7 +15,7 @@ extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalF
 
 struct Struct_020d9e44 {
     char unknown_0_[0xc];
-    int unknown_c_[1];
+    int loadTaskIds_c_[1];
 };
 
 // USA: func_020d9fc8
@@ -23,9 +23,9 @@ extern "C" ARM void func_020d9fc8(struct Struct_020d9e44* arg0) {
     int var0 = (int)BackgroundLoader::GetInstance();
     int var1;
     for (var1 = 0; var1 < 1; var1++) {
-        if (arg0->unknown_c_[var1] != -1) {
-            ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->unknown_c_[var1]));
-            arg0->unknown_c_[var1] = -1;
+        if (arg0->loadTaskIds_c_[var1] != -1) {
+            ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskIds_c_[var1]));
+            arg0->loadTaskIds_c_[var1] = -1;
         }
     }
     EnablePlayerControl_020397c0(GameState::GetInstance()->GetUnknownGameObject());

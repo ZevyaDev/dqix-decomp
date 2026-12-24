@@ -34,7 +34,7 @@ extern "C" ARM void func_0201aedc(Zone3D* arg0) {
         unsigned short var3 = var2->flags_2_;
         if (!(var3 & 4)) {
             Struct_02016874* var4 = var2->pResource_24_;
-            Model3D* var5 = var4->unknown1_4_;
+            Model3D* var5 = var4->pModel_4_;
             if (var5 != 0 && var5->rawInternalModel_ != 0) {
                 void* var6 = LightingManager::GetInstance();
                 Nitro3DModel* var7 = var5->rawInternalModel_;
@@ -53,7 +53,7 @@ extern "C" ARM void func_0201aedc(Zone3D* arg0) {
     unsigned short var10 = var9->flags_2_;
     if (var10 & 4) return;
     Struct_02016874* var11 = var9->pResource_24_;
-    Model3D* var12 = var11->unknown1_4_;
+    Model3D* var12 = var11->pModel_4_;
     if (var12 != 0 && var12->rawInternalModel_ != 0) {
         void* var13 = LightingManager::GetInstance();
         Nitro3DModel* var14 = var12->rawInternalModel_;

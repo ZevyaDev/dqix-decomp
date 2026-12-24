@@ -74,7 +74,7 @@ struct Struct_ov006_0215a00c_5 {
     char unknown_1ee_[0x300 - 0x1ee];
     struct Struct_ov006_0215a00c_4 unknown_300_;
     char unknown_398_[0x3b0 - 0x398];
-    int unknown_3b0_;
+    int messageTextSoundMode_3b0_;
 };
 
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2*, int);
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov006_0215a00c(struct Struct_ov006_0215a00c_5* arg0) {
         if (((int)((StringList*)(&arg0->unknown_158_))->GetString(arg0->unknown_300_.unknown_7e_)) == 0) {
             arg0->unknown_300_.unknown_7e_ = -1;
         }
-        arg0->unknown_3b0_ = -1;
+        arg0->messageTextSoundMode_3b0_ = -1;
         arg0->unknown_300_.unknown_92_ = arg0->unknown_300_.unknown_92_ + 1;
         return;
     }
@@ -276,19 +276,19 @@ extern "C" ARM void func_ov006_0215a00c(struct Struct_ov006_0215a00c_5* arg0) {
         ShowMenuLayoutWindow_02080c20((struct MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1);
 #if defined(jpn)
         if (strstr(var0, data_ov006_021615c8) != 0) {
-            arg0->unknown_3b0_ = 1;
+            arg0->messageTextSoundMode_3b0_ = 1;
         } else if (strstr(var0, data_ov006_021615cb) != 0) {
-            arg0->unknown_3b0_ = -1;
+            arg0->messageTextSoundMode_3b0_ = -1;
         }
 #else
-        arg0->unknown_3b0_ = 1;
+        arg0->messageTextSoundMode_3b0_ = 1;
 
         short* var22 = (short*)data_ov006_0215ffea;
         for (;;) {
             short var23 = *var22;
             if (var23 < 0) break;
             if (var23 == arg0->unknown_300_.unknown_7e_) {
-                arg0->unknown_3b0_ = -1;
+                arg0->messageTextSoundMode_3b0_ = -1;
                 break;
             }
             var22++;

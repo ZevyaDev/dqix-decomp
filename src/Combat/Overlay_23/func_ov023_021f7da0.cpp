@@ -17,22 +17,22 @@ extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window
 
 struct Struct_ov011_02185318_3 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short type_4_;
+    unsigned short id_6_;
+    unsigned short heapId_8_;
     unsigned short unknown_a_;
     char unknown_c_[4];
     unsigned int unknown_10_;
     char unknown_14_[8];
     unsigned int unknown_1c_;
-    void* unknown_20_;
-    void* unknown_24_;
+    void* pPreviousTextWindow_20_;
+    void* pBGLayer_24_;
     char unknown_28_[0x104 - 0x28];
-    unsigned short unknown_104_;
-    unsigned short unknown_106_;
-    unsigned char unknown_108_;
+    unsigned short page_104_;
+    unsigned short pageCount_106_;
+    unsigned char fillLayerObjectId_108_;
     char unknown_109_[1];
-    unsigned char unknown_10a_;
+    unsigned char pageNumberColorIndex_10a_;
     char unknown_10b_[1];
     unsigned short unknown_10c_;
     unsigned short unknown_10e_;
@@ -41,19 +41,19 @@ struct Struct_ov011_02185318_3 {
 // USA: func_ov023_021f7da0
 extern "C" ARM int func_ov023_021f7da0(struct Struct_ov011_02185318_3* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8) {
     InitMenuObjectBase_ov023_021f6ed8(arg0);
-    arg0->unknown_4_ = 6;
-    arg0->unknown_6_ = arg2;
-    arg0->unknown_8_ = arg3;
+    arg0->type_4_ = 6;
+    arg0->id_6_ = arg2;
+    arg0->heapId_8_ = arg3;
     arg0->unknown_10_ = arg0->unknown_a_ = 0;
     arg0->unknown_1c_ = 2;
-    arg0->unknown_106_ = 0;
-    arg0->unknown_104_ = 0;
-    arg0->unknown_10a_ = 0xf;
+    arg0->pageCount_106_ = 0;
+    arg0->page_104_ = 0;
+    arg0->pageNumberColorIndex_10a_ = 0xf;
     arg0->unknown_10c_ = 0;
     arg0->unknown_10e_ = 1;
-    InitTextWindow_0204c684(&arg0->unknown_20_);
+    InitTextWindow_0204c684(&arg0->pPreviousTextWindow_20_);
 
-    void* var0 = func_ov011_021845f8(arg1, arg0->unknown_8_);
+    void* var0 = func_ov011_021845f8(arg1, arg0->heapId_8_);
     if (var0 == NULL) {
         return 0;
     }
@@ -69,19 +69,19 @@ extern "C" ARM int func_ov023_021f7da0(struct Struct_ov011_02185318_3* arg0, voi
         return 0;
     }
 
-    SetTextWindowBuffers_0204c7a8((struct TextWindow_0204c7a8*)&arg0->unknown_20_, var3, var1, var2);
+    SetTextWindowBuffers_0204c7a8((struct TextWindow_0204c7a8*)&arg0->pPreviousTextWindow_20_, var3, var1, var2);
 
     void* var4 = GetMenuObjectList_ov011_021849c8(arg1);
     void* var5 = FindMenuObjectById_ov023_021f6880(var4, arg4);
     if (var5 == NULL) {
         return 0;
     }
-    arg0->unknown_24_ = GetMenuObjectBGLayer_ov023_021f79e4(var5);
+    arg0->pBGLayer_24_ = GetMenuObjectBGLayer_ov023_021f79e4(var5);
 
-    arg0->unknown_108_ = (unsigned char)arg7;
+    arg0->fillLayerObjectId_108_ = (unsigned char)arg7;
     void* var6 = FindMenuObjectById_ov023_021f6880(var4, arg8);
     if (var6 != NULL) {
-        arg0->unknown_20_ = (char*)var6 + 0x20;
+        arg0->pPreviousTextWindow_20_ = (char*)var6 + 0x20;
     }
     return 1;
 }

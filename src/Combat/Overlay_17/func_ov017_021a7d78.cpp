@@ -13,16 +13,16 @@ struct Struct_ov017_021a7c94 {
 	int unknown_24_;
 	int unknown_28_;
 	int unknown_2c_;
-	short unknown_30_;
+	short itemId_30_;
 	short unknown_32_;
-	int unknown_34_;
-	short unknown_38_;
+	int partyMemberIndex_34_;
+	short waitTime_38_;
 	short unknown_3a_;
-	int unknown_3c_;
-	int unknown_40_;
-	int unknown_44_;
-	int unknown_48_;
-	int unknown_4c_;
+	int pItemNoun_3c_;
+	int pMemberNoun_40_;
+	int pVocationNoun_44_;
+	int pItemSingularText_48_;
+	int pItemPluralText_4c_;
 };
 
 // USA: func_ov017_021a7d78
@@ -35,15 +35,15 @@ extern "C" ARM void func_ov017_021a7d78(Struct_ov017_021a7c94* arg0) {
 	arg0->unknown_24_ = 0;
 	arg0->unknown_28_ = -1;
 	arg0->unknown_2c_ = 0;
-	arg0->unknown_30_ = -1;
-	arg0->unknown_34_ = -1;
-	arg0->unknown_38_ = 0;
+	arg0->itemId_30_ = -1;
+	arg0->partyMemberIndex_34_ = -1;
+	arg0->waitTime_38_ = 0;
 	arg0->unknown_3a_ = 0;
 #if !defined(jpn)
-	arg0->unknown_3c_ = 0;
-	arg0->unknown_40_ = 0;
-	arg0->unknown_44_ = 0;
-	arg0->unknown_48_ = 0;
-	arg0->unknown_4c_ = 0;
+	arg0->pItemNoun_3c_ = 0;
+	arg0->pMemberNoun_40_ = 0;
+	arg0->pVocationNoun_44_ = 0;
+	arg0->pItemSingularText_48_ = 0;
+	arg0->pItemPluralText_4c_ = 0;
 #endif
 }

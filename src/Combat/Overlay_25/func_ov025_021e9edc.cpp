@@ -18,7 +18,7 @@ struct Struct_ov025_021e9edc {
 
 struct Struct_ov025_021e9edc_2 {
     char unknown_0_[0xc];
-    unsigned short unknown_c_;
+    unsigned short currHP_c_;
 };
 
 struct Struct_ov025_021e9edc_3 {
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov025_021e9edc(void* arg0) {
         }
         if (var7 != 0 && var8 != 0) {
             func_ov000_02176134((Struct_ov000_02176134*)var7, var6);
-            var7->unknown_c_ = var6;
+            var7->currHP_c_ = var6;
             var8->unknown_130_->unknown_4_ = var6;
         }
     }

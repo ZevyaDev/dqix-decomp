@@ -26,7 +26,7 @@ struct Struct_ov003_02170b74_2 {
     unsigned int unknown_10_0_ : 2;
     unsigned int unknown_10_2_ : 30;
     unsigned char unknown_14_[6];
-    unsigned short unknown_1a_[0xf];
+    unsigned short appearance_1a_[0xf];
     unsigned char unknown_38_[0x18];
     unsigned char unknown_50_[0x1c];
     unsigned int unknown_6c_0_ : 12;
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov003_02170b74(struct Struct_ov003_02170b74* arg0) {
         var1->unknown_71_1_ = 300;
         var1->unknown_72_3_ = 706;
         arg0->unknown_460_[var0].unknown_74_ = 0;
-        InitAppearance_020827c4((struct Appearance_020827c4*)var1->unknown_1a_);
+        InitAppearance_020827c4((struct Appearance_020827c4*)var1->appearance_1a_);
         VectorizedMemset(var1->unknown_38_, 0, 0x18);
         VectorizedMemset(var1->unknown_50_, 0, 0x1c);
     }

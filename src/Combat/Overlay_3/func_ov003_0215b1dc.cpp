@@ -28,11 +28,11 @@ struct Struct_ov003_021594c4_2 {
 
 struct Struct_ov003_0215af9c {
     char unknown_0_[Enum_ov003_0215b1dc_2456];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[Enum_ov003_0215b1dc_2464 - Enum_ov003_0215b1dc_2460];
-    int unknown_9a0_;
+    int messageState_9a0_;
     char unknown_9a4_[Enum_ov003_0215b1dc_6574 - Enum_ov003_0215b1dc_2468];
-    unsigned char unknown_19ae_;
+    unsigned char nextPageMarkerCounter_19ae_;
 };
 
 extern "C" Struct_ov003_0215af9c* GetMessageWindow_020421a0(void);
@@ -59,14 +59,14 @@ extern "C" ARM void func_ov003_0215b1dc(Struct_ov003_021594c4_2* arg0) {
     Struct_ov003_0215af9c* var0 = GetMessageWindow_020421a0();
     GameResources* var1 = GetResources_0200fb8c((int*)GameState::GetInstance());
 
-    if (var0->unknown_9a0_ == 3) {
-        var0->unknown_19ae_ = 0;
+    if (var0->messageState_9a0_ == 3) {
+        var0->nextPageMarkerCounter_19ae_ = 0;
     }
 
     unsigned char var2 = arg0->unknown_580_;
 
     if (var2 == 0) {
-        if (var0->unknown_9a0_ != 3) return;
+        if (var0->messageState_9a0_ != 3) return;
         StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0xb4);
         SetBrightness(var1, -16, 0xb4);
         arg0->unknown_580_++;
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov003_0215b1dc(Struct_ov003_021594c4_2* arg0) {
         func_ov003_0215c270(arg0, 0, 0x1f);
         if (IsMainBrightnessTransitionActive(var1)) return;
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) return;
-        var0->unknown_998_ = 1;
+        var0->isOpen_998_ = 1;
         StartChurchMessage_ov003_02159250(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(0x6e)));
         if (IsLocalWirelessOn_0202b7d8(func_0202ae18())) {
             EndLocalWirelessSession_ov017_021c37a4();

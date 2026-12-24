@@ -27,7 +27,7 @@ struct Struct_020d9e44_2 {
     unsigned short unknown_8_;
     unsigned char unknown_a_;
     unsigned char unknown_b_;
-    int unknown_c_[1];
+    int loadTaskIds_c_[1];
 };
 
 typedef void (Struct_020d9e44_2::*Type_02000c9c_13)();
@@ -46,18 +46,18 @@ extern "C" ARM void func_020d9e44(Struct_020d9e44_2* arg0) {
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)GameState::GetInstance()->GetUnknownGameObject(), 1);
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x1e);
         if (arg0->unknown_8_ & 1) {
-            arg0->unknown_c_[0] = var0->QueueLoadFile(data_020f2838, NULL);
+            arg0->loadTaskIds_c_[0] = var0->QueueLoadFile(data_020f2838, NULL);
         }
         arg0->unknown_a_++;
     } else if (arg0->unknown_a_ == 1) {
         int var1;
         int var2 = 0;
         for (var1 = 0; var1 < 1; var1++) {
-            if (arg0->unknown_c_[var1] == -1) { var2++; continue; }
-            if (var0->GetTaskStatus(arg0->unknown_c_[var1]) == 0) continue;
-            if (var0->GetDetailedTaskStatus(arg0->unknown_c_[var1]) == 2) break;
-            var0->RemoveTask(arg0->unknown_c_[var1]);
-            arg0->unknown_c_[var1] = -1;
+            if (arg0->loadTaskIds_c_[var1] == -1) { var2++; continue; }
+            if (var0->GetTaskStatus(arg0->loadTaskIds_c_[var1]) == 0) continue;
+            if (var0->GetDetailedTaskStatus(arg0->loadTaskIds_c_[var1]) == 2) break;
+            var0->RemoveTask(arg0->loadTaskIds_c_[var1]);
+            arg0->loadTaskIds_c_[var1] = -1;
         }
         if (var2 == 1) { arg0->unknown_a_ = 0; return; }
         if (var1 == 1) return;
