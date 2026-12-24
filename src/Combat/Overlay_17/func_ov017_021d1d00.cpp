@@ -6,7 +6,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct Struct_02039df4;
 struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
-extern "C" void func_ov017_021a6b9c(void* arg0, int arg1);
+extern "C" void QueueStarflightBoardingTask_ov017_021a6b9c(void* gameResources, int isSkyDestination);
 
 // USA: func_ov017_021d1d00
 extern "C" ARM void func_ov017_021d1d00(int arg0, int arg1, GameState* arg2, unsigned char* arg3, struct LocalWireless_0202c1a4* arg4) {
@@ -27,5 +27,5 @@ extern "C" ARM void func_ov017_021d1d00(int arg0, int arg1, GameState* arg2, uns
     struct Position_02028460_3 var3 = *(struct Position_02028460_3*)((char*)var1 + 0x44);
     struct Position_02028460_3 var4 = *(struct Position_02028460_3*)((char*)var2 + 0x44);
     if (Vector3fix_Distance((const Vector3fix*)&var3, (const Vector3fix*)&var4) >= 0x7800) return;
-    func_ov017_021a6b9c(arg3, 0);
+    QueueStarflightBoardingTask_ov017_021a6b9c(arg3, 0);
 }

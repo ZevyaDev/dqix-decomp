@@ -3,20 +3,20 @@
 #include "Resource/Brightness.h"
 
 struct Struct_ov001_02154974 {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_1_;
-    short unknown_2_;
+    unsigned char actorType_0_0_ : 4;
+    unsigned char actorIndex_1_;
+    short index_2_;
     char unknown_4_[4];
-    int unknown_8_;
+    int npcId_8_;
     char unknown_c_[0x11 - 0xc];
-    char unknown_11_[0x34 - 0x11];
-    struct Struct_ov001_02154974* unknown_34_;
+    char spriteFileName_11_[0x34 - 0x11];
+    struct Struct_ov001_02154974* pNext_34_;
 };
 
 struct Struct_ov001_02154974_2 {
-    unsigned char unknown_0_;
+    unsigned char actorIndex_0_;
     char unknown_1_[0x28 - 1];
-    struct Struct_ov001_02154974_2* unknown_28_;
+    struct Struct_ov001_02154974_2* pNext_28_;
 };
 
 struct Struct_ov001_02154974_3 {
@@ -25,21 +25,21 @@ struct Struct_ov001_02154974_3 {
 #else
     char unknown1_0_[0xd0];
 #endif
-    struct Struct_ov001_02154974* unknown_d0_;
-    struct Struct_ov001_02154974_2* unknown_d4_;
+    struct Struct_ov001_02154974* pActorEntries_d0_;
+    struct Struct_ov001_02154974_2* pAnimationFiles_d4_;
     char unknown_d8_[0xf8 - 0xd8];
     unsigned int unknown_f8_0_ : 27;
 };
 
 struct Struct_ov001_02154974_4 {
     char unknown_0_[0x98];
-    unsigned int unknown_98_;
+    unsigned int hideFlags_98_;
 };
 
 struct Struct_ov001_02154974_5 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     char unknown_4_[0x18 - 4];
-    GameObject* unknown_18_;
+    GameObject* pModelObject_18_;
 };
 
 struct Struct_ov001_02154974_6 {
@@ -63,31 +63,31 @@ extern "C" void* func_0203d004(void* arg0);
 
 extern char gStandAnimationName_ov001_02164bd1[];
 
-// USA: func_ov001_02154974
-extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov001_02154974_4* var1 = GetNPCManager_0203cf4c();
-    GameResources* var2 = GetGameResources();
-    struct Struct_ov001_02154974_2* var3;
-    struct Struct_ov001_02154974* var4;
-    struct Struct_ov001_02154974* var5;
-    int var6;
+// USA: TearDownEventActors_ov001_02154974
+extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154974_3* eventTask) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov001_02154974_4* npcManager = GetNPCManager_0203cf4c();
+    GameResources* gameResources = GetGameResources();
+    struct Struct_ov001_02154974_2* animationFile;
+    struct Struct_ov001_02154974* actorEntry;
+    struct Struct_ov001_02154974* targetEntry;
+    int noNPC;
 
-    for (var3 = arg0->unknown_d4_; var3 != 0; var3 = var3->unknown_28_) {
-        for (var5 = arg0->unknown_d0_; var5 != 0; var5 = var5->unknown_34_) {
-            if (var5->unknown_1_ != var3->unknown_0_) {
+    for (animationFile = eventTask->pAnimationFiles_d4_; animationFile != 0; animationFile = animationFile->pNext_28_) {
+        for (targetEntry = eventTask->pActorEntries_d0_; targetEntry != 0; targetEntry = targetEntry->pNext_34_) {
+            if (targetEntry->actorIndex_1_ != animationFile->actorIndex_0_) {
                 continue;
             }
-            if (var5->unknown_0_0_ == 0 || var5->unknown_0_0_ == 1 || var5->unknown_0_0_ == 9 || var5->unknown_0_0_ == 0xb || var5->unknown_0_0_ == 0xc ||
-                var5->unknown_0_0_ == 0xd || var5->unknown_0_0_ == 0xa || var5->unknown_0_0_ == 4) {
-                GameObject* var7 = var0->GetGameObjectByIndex(var5->unknown_2_);
-                if (var7 != 0) {
-                    Object3D* var8 = &var7->obj3D_;
-                    unsigned char var9 = var8->animationFlags_;
-                    const char* var10 = (const char*)var8->activeAnimationRecord_;
-                    var8->RemoveAnimationPackageByID(3);
-                    if (var8->MaybeSetRegularAnimation(var10, var9) == false) {
-                        var8->MaybeSetRegularAnimation(gStandAnimationName_ov001_02164bd1, 0);
+            if (targetEntry->actorType_0_0_ == 0 || targetEntry->actorType_0_0_ == 1 || targetEntry->actorType_0_0_ == 9 || targetEntry->actorType_0_0_ == 0xb || targetEntry->actorType_0_0_ == 0xc ||
+                targetEntry->actorType_0_0_ == 0xd || targetEntry->actorType_0_0_ == 0xa || targetEntry->actorType_0_0_ == 4) {
+                GameObject* object = gameState->GetGameObjectByIndex(targetEntry->index_2_);
+                if (object != 0) {
+                    Object3D* object3D = &object->obj3D_;
+                    unsigned char animationFlags = object3D->animationFlags_;
+                    const char* activeAnimationName = (const char*)object3D->activeAnimationRecord_;
+                    object3D->RemoveAnimationPackageByID(3);
+                    if (object3D->MaybeSetRegularAnimation(activeAnimationName, animationFlags) == false) {
+                        object3D->MaybeSetRegularAnimation(gStandAnimationName_ov001_02164bd1, 0);
                     }
                 }
             }
@@ -95,22 +95,22 @@ extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
         }
     }
 
-    var6 = 0;
-    for (var4 = arg0->unknown_d0_; var4 != 0; var4 = var4->unknown_34_) {
-        switch (var4->unknown_0_0_) {
+    noNPC = 0;
+    for (actorEntry = eventTask->pActorEntries_d0_; actorEntry != 0; actorEntry = actorEntry->pNext_34_) {
+        switch (actorEntry->actorType_0_0_) {
         case 5: {
-            struct Struct_ov001_02154974_5* var11 = FindNPCById_0203df78(var1, var4->unknown_8_);
-            if (var11 != 0) {
-                var11->unknown_0_ &= ~0x10000;
+            struct Struct_ov001_02154974_5* spriteNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
+            if (spriteNPC != 0) {
+                spriteNPC->flags_0_ &= ~0x10000;
             }
             break;
         }
         case 4: {
-            ClearGameObjectByIndex_0200fd48(var0, var4->unknown_2_);
-            struct Struct_ov001_02154974_5* var12 = FindNPCById_0203df78(var1, var4->unknown_8_);
-            if (var12 != 0 && var12->unknown_18_ != 0) {
-                ((struct Struct_ov001_02154974_6*)var12->unknown_18_)->unknown_d4_0_ = 0;
-                var12->unknown_0_ &= ~0x10000;
+            ClearGameObjectByIndex_0200fd48(gameState, actorEntry->index_2_);
+            struct Struct_ov001_02154974_5* modelNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
+            if (modelNPC != 0 && modelNPC->pModelObject_18_ != 0) {
+                ((struct Struct_ov001_02154974_6*)modelNPC->pModelObject_18_)->unknown_d4_0_ = 0;
+                modelNPC->flags_0_ &= ~0x10000;
             }
             break;
         }
@@ -118,18 +118,18 @@ extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
         case 6:
         case 7:
         case 8:
-            if (var0->GetGameObjectByIndex(var4->unknown_2_) != 0) {
-                ClearGameObjectByIndex_0200fd48(var0, var4->unknown_2_);
+            if (gameState->GetGameObjectByIndex(actorEntry->index_2_) != 0) {
+                ClearGameObjectByIndex_0200fd48(gameState, actorEntry->index_2_);
             }
             break;
         case 3: {
-            int* var13 = GetNPCByIndex_0203dce4(var1, var4->unknown_2_);
-            if (var13 != 0) {
-                void* var14 = func_0203d004(var1);
+            int* npc = GetNPCByIndex_0203dce4(npcManager, actorEntry->index_2_);
+            if (npc != 0) {
+                void* spriteCache = func_0203d004(npcManager);
                 func_0204039c(
-                    var14, FindNPCSpriteSlotByName_02040404(var14, var4->unknown_11_));
-                func_02040504(var13);
-                SetNPCByIndex_0203dd10(var1, var4->unknown_2_, var6);
+                    spriteCache, FindNPCSpriteSlotByName_02040404(spriteCache, actorEntry->spriteFileName_11_));
+                func_02040504(npc);
+                SetNPCByIndex_0203dd10(npcManager, actorEntry->index_2_, noNPC);
             }
             break;
         }
@@ -139,31 +139,31 @@ extern "C" ARM void func_ov001_02154974(struct Struct_ov001_02154974_3* arg0) {
         case 10:
             break;
         }
-        func_ov001_0215acd4(var4->unknown_1_);
+        func_ov001_0215acd4(actorEntry->actorIndex_1_);
     }
 
-    if (arg0->unknown_f8_0_ == 0) {
+    if (eventTask->unknown_f8_0_ == 0) {
         return;
     }
-    if (arg0->unknown_f8_0_ & 1) {
-        ClearFlags04(var2, 8);
+    if (eventTask->unknown_f8_0_ & 1) {
+        ClearFlags04(gameResources, 8);
     }
-    if (arg0->unknown_f8_0_ & 2) {
-        ClearFlags04(var2, 0x10);
+    if (eventTask->unknown_f8_0_ & 2) {
+        ClearFlags04(gameResources, 0x10);
     }
-    if (arg0->unknown_f8_0_ & 4) {
-        int var15;
-        for (var15 = 0; var15 < 4; var15++) {
-            GameObject* var16 = var0->GetGameObjectByIndex(var15);
-            if (var16 != 0) {
-                var16->obj3D_.DisableFlag(1);
+    if (eventTask->unknown_f8_0_ & 4) {
+        int i;
+        for (i = 0; i < 4; i++) {
+            GameObject* partyObject = gameState->GetGameObjectByIndex(i);
+            if (partyObject != 0) {
+                partyObject->obj3D_.DisableFlag(1);
             }
         }
     }
-    if (arg0->unknown_f8_0_ & 8) {
-        ClearFlags04(var2, 0x400);
+    if (eventTask->unknown_f8_0_ & 8) {
+        ClearFlags04(gameResources, 0x400);
     }
-    if (arg0->unknown_f8_0_ & 0x20) {
-        GetNPCManager_0203cf4c()->unknown_98_ &= ~2;
+    if (eventTask->unknown_f8_0_ & 0x20) {
+        GetNPCManager_0203cf4c()->hideFlags_98_ &= ~2;
     }
 }

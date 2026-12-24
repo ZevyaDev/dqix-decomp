@@ -21,8 +21,8 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-extern "C" int func_ov003_021765b4(void* arg0);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 
 struct Struct_ov003_0217a280 {
 #if defined(jpn)
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov003_0217a280(struct Struct_ov003_0217a280* arg0) {
         arg0->unknown_103f_++;
     } else if (arg0->unknown_103f_ == 1) {
         arg0->unknown_ff8_ = &arg0->unknown_100c_;
-        if (func_ov003_021765b4(arg0)) {
+        if (IsShopConfirmPressed_ov003_021765b4(arg0)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
             arg0->unknown_ff8_ = 0;
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov003_0217a280(struct Struct_ov003_0217a280* arg0) {
                 arg0->unknown_1046_ |= 0x20;
                 break;
             }
-        } else if (func_ov003_021766e8(arg0)) {
+        } else if (IsShopCancelPressed_ov003_021766e8(arg0)) {
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
             arg0->unknown_ff8_ = 0;
             arg0->unknown_1036_ = 0xa;

@@ -86,7 +86,7 @@ extern "C" void func_ov003_0216d8d4(void *arg0, int arg1, int arg2, int arg3, in
 extern "C" void func_ov003_0216e02c(void *arg0, SafeAllocator *arg1);
 #endif
 extern "C" int func_ov003_0216e124(void *arg0);
-extern "C" void func_ov003_021700dc(void *arg0);
+extern "C" void CloseGuestList_ov003_021700dc(void *guestList);
 extern "C" void *GetMessageWindow_020421a0();
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         if (func_ov003_0216e124(arg0->unknown_410_) == 0) arg0->unknown_6_ = 2;
     }
     if (arg0->unknown_6_ == 2) {
-        func_ov003_021700dc(arg0->unknown_410_);
+        CloseGuestList_ov003_021700dc(arg0->unknown_410_);
         SignedAllocatorHeader *var6 = arg0->unknown_12d4_.GetSignedAllocator();
         if (var6 != 0) {
             arg0->unknown_12d4_.Destroy();

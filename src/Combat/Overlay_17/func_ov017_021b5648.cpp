@@ -21,51 +21,51 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, void* spawnPosition, int angle, int nodeId, int monsterFlags);
 
-struct Struct_ov017_021d6bcc { unsigned int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov017_021d6bcc { unsigned int unknown_0_, unknown_4_, z_8_; };
 extern struct Struct_ov017_021d6bcc gInitialGrottoMonsterSpawnPosition_ov017_021d6bcc;
 
-// USA: func_ov017_021b5648
-extern "C" ARM void func_ov017_021b5648(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
+// USA: FinishZoneMonsterLoad_ov017_021b5648
+extern "C" ARM void FinishZoneMonsterLoad_ov017_021b5648(char* task) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
 
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
-        if (var3 == 0) continue;
-        void* var4 = *(void**)(arg0 + 0x8);
-        if (*(unsigned short*)var4 != ((Object3D*)((struct Struct_02039df4*)var3))->GetField06()) continue;
+    int i;
+    for (i = 0; i < 4; i++) {
+        GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+        if (partyMemberBase == 0) continue;
+        void* activeZone = *(void**)(task + 0x8);
+        if (*(unsigned short*)activeZone != ((Object3D*)((struct Struct_02039df4*)partyMemberBase))->GetField06()) continue;
 
-        unsigned short var5 = FindNearestNodeGraphNodeIndex_02028460((char*)var4 + Enum_ov017_021b5648_24, (char*)var3 + 0x44);
-        *(unsigned short*)((char*)var3 + 0xb8) = var5;
-        ((unsigned char*)var3)[0xc2] |= 0x40;
+        unsigned short nodeIndex = FindNearestNodeGraphNodeIndex_02028460((char*)activeZone + Enum_ov017_021b5648_24, (char*)partyMemberBase + 0x44);
+        *(unsigned short*)((char*)partyMemberBase + 0xb8) = nodeIndex;
+        ((unsigned char*)partyMemberBase)[0xc2] |= 0x40;
     }
 
-    if (IsNotLocalWirelessGuest_0202c508(var1) != 0 && *(unsigned short*)(arg0 + 0x12) != 0) {
-        GameState* var6 = GameState::GetInstance();
-        void* var7 = GetGameResources();
-        var6->GetGrottoStruct();
-        ActiveGrottoClass* var8 = (ActiveGrottoClass*)((char*)GetZone3D_02012fe4() + Enum_ov017_021b5648_9196);
-        unsigned char var9 = var8->GetActiveGrottoEnviron() & 0xff;
+    if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && *(unsigned short*)(task + 0x12) != 0) {
+        GameState* grottoGameState = GameState::GetInstance();
+        void* gameResources = GetGameResources();
+        grottoGameState->GetGrottoStruct();
+        ActiveGrottoClass* activeGrotto = (ActiveGrottoClass*)((char*)GetZone3D_02012fe4() + Enum_ov017_021b5648_9196);
+        unsigned char environ = activeGrotto->GetActiveGrottoEnviron() & 0xff;
 
-        struct Struct_ov017_021d6bcc var10 = gInitialGrottoMonsterSpawnPosition_ov017_021d6bcc;
-        switch (var9) {
-            case 1: var10.unknown_8_ = 0xfffecccd; break;
-            case 2: var10.unknown_8_ = 0xffff019a; break;
-            case 3: var10.unknown_8_ = -0x13800; break;
-            case 4: var10.unknown_8_ = 0xfffecccd; break;
-            case 5: var10.unknown_8_ = 0xfffebb34; break;
-            default: var10.unknown_8_ = 0xfffecccd; break;
+        struct Struct_ov017_021d6bcc spawnPosition = gInitialGrottoMonsterSpawnPosition_ov017_021d6bcc;
+        switch (environ) {
+            case 1: spawnPosition.z_8_ = 0xfffecccd; break;
+            case 2: spawnPosition.z_8_ = 0xffff019a; break;
+            case 3: spawnPosition.z_8_ = -0x13800; break;
+            case 4: spawnPosition.z_8_ = 0xfffecccd; break;
+            case 5: spawnPosition.z_8_ = 0xfffebb34; break;
+            default: spawnPosition.z_8_ = 0xfffecccd; break;
         }
 
-        unsigned char var11 = 0;
-        if (((unsigned char*)arg0)[0x11] == 1) var11 |= 2;
-        else if (((unsigned char*)arg0)[0x11] == 2) var11 |= 4;
+        unsigned char monsterFlags = 0;
+        if (((unsigned char*)task)[0x11] == 1) monsterFlags |= 2;
+        else if (((unsigned char*)task)[0x11] == 2) monsterFlags |= 4;
 
-        SpawnFieldMonster_ov017_021a2128(var7, *(unsigned short*)(*(void**)(arg0 + 0x8)),
-                             *(unsigned short*)(arg0 + 0x12), -1, &var10, 0, 0, var11);
+        SpawnFieldMonster_ov017_021a2128(gameResources, *(unsigned short*)(*(void**)(task + 0x8)),
+                             *(unsigned short*)(task + 0x12), -1, &spawnPosition, 0, 0, monsterFlags);
     }
 
-    *(unsigned short*)((char*)(*(void**)(arg0 + 0x8)) + 2) |= 0x8;
-    arg0[1] = 1;
+    *(unsigned short*)((char*)(*(void**)(task + 0x8)) + 2) |= 0x8;
+    task[1] = 1;
 }

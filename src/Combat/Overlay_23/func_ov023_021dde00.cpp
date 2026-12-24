@@ -29,48 +29,48 @@ extern "C" int func_02050678(void*, int, int, const char*, int, int, void*, void
 #define DATA_FLAG 1
 #endif
 
-// USA: func_ov023_021dde00
-extern "C" ARM void func_ov023_021dde00(void* arg0) {
-    char* var0 = (char*)arg0;
-    void* var1 = *(void**)(var0 + 0x50);
-    if (var1) {
-        char var2[0xe0];
-        InitTextWindow_0204c684(var2);
+// USA: DrawItemInfoPanelItemName_ov023_021dde00
+extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
+    char* panelBytes = (char*)panel;
+    void* itemData = *(void**)(panelBytes + 0x50);
+    if (itemData) {
+        char textWindow[0xe0];
+        InitTextWindow_0204c684(textWindow);
         #if defined(jpn)
-        if (func_ov023_021ddc34(var2, 5, 1, 0xe, 2)) {
+        if (func_ov023_021ddc34(textWindow, 5, 1, 0xe, 2)) {
 #else
-        if (func_ov023_021ddc34(var2, 4, 1, 0xf, 2)) {
+        if (func_ov023_021ddc34(textWindow, 4, 1, 0xf, 2)) {
 #endif
-            var1 = *(void**)(var0 + 0x50);
-            if (data_ov023_021ff9e0[DATA_FLAG] && var1) {
+            itemData = *(void**)(panelBytes + 0x50);
+            if (data_ov023_021ff9e0[DATA_FLAG] && itemData) {
 #if defined(jpn)
-                char var3[0x40];
-                __clear(var3, 0x40);
-                func_02041f50(*(const char**)((char*)var1 + 4), var3);
-                short var4 = func_020d2ff0(var3);
-                short var5 = var4 >> 1;
-                short var6 = var5 * 10;
-                int var7 = ((0x70 - var6) << 15) >> 16;
-                short var8, var9;
-                func_02050678(var2, var7, 3, *(const char**)((char*)var1 + 4), 0xa, 0xf, &var9, &var8);
+                char plainName[0x40];
+                __clear(plainName, 0x40);
+                func_02041f50(*(const char**)((char*)itemData + 4), plainName);
+                short nameLength = func_020d2ff0(plainName);
+                short characterCount = nameLength >> 1;
+                short nameWidth = characterCount * 10;
+                int textX = ((0x70 - nameWidth) << 15) >> 16;
+                short textHeight, textWidth;
+                func_02050678(textWindow, textX, 3, *(const char**)((char*)itemData + 4), 0xa, 0xf, &textWidth, &textHeight);
 #else
-                int var10 = GetMessageWindow_020421a0();
-                char var11[0x80];
-                char var12[0x80];
-                __clear(var12, 0x80);
-                __clear(var11, 0x80);
-                CopyCapitalizedText_0206819c(*(const char**)((char*)var1 + 4), var12, 0);
-                func_02046608(var10, 0xa, var12, var11, 0x100, 0, 0);
-                int var13 = func_020420e8(var11, 0);
-                int var14 = ((0x70 - (short)var13) << 15) >> 16;
-                short var15, var16;
-                func_0204f41c(var2, var14, 3, var11, 0xa, 0xf, &var16, &var15, 0);
+                int messageWindow = GetMessageWindow_020421a0();
+                char formattedName[0x80];
+                char capitalizedName[0x80];
+                __clear(capitalizedName, 0x80);
+                __clear(formattedName, 0x80);
+                CopyCapitalizedText_0206819c(*(const char**)((char*)itemData + 4), capitalizedName, 0);
+                func_02046608(messageWindow, 0xa, capitalizedName, formattedName, 0x100, 0, 0);
+                int nameWidth = func_020420e8(formattedName, 0);
+                int textX = ((0x70 - (short)nameWidth) << 15) >> 16;
+                short textHeight, textWidth;
+                func_0204f41c(textWindow, textX, 3, formattedName, 0xa, 0xf, &textWidth, &textHeight, 0);
 #endif
             }
-            *(int*)(var0 + LOG_OFFSET) = *(int*)(var0 + LOG_OFFSET) + func_ov023_021ddc98(var2, *(int*)(var0 + LOG_OFFSET), (unsigned short)data_ov023_021ff9e0[3], 0);
+            *(int*)(panelBytes + LOG_OFFSET) = *(int*)(panelBytes + LOG_OFFSET) + func_ov023_021ddc98(textWindow, *(int*)(panelBytes + LOG_OFFSET), (unsigned short)data_ov023_021ff9e0[3], 0);
         }
     }
-    if (*(unsigned short*)(var0 + FLAGS_OFFSET) & 0x800) {
-        func_ov023_021dd344(var0);
+    if (*(unsigned short*)(panelBytes + FLAGS_OFFSET) & 0x800) {
+        func_ov023_021dd344(panelBytes);
     }
 }

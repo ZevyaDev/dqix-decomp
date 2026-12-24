@@ -84,7 +84,7 @@ extern "C" void* GetEffectManager_02057924();
 extern "C" unsigned char* func_ov000_02163524(void*);
 extern "C" unsigned char _ZZ21inline_ov025_021dcf14vE1s __attribute__((aligned(4)));
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern "C" void func_ov025_021db6dc(Struct_ov000_021537b8*);
+extern "C" void ResetBattleActionPlayback_ov025_021db6dc(Struct_ov000_021537b8*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
@@ -114,11 +114,11 @@ extern "C" void UpdateRedirectSequence_ov025_021dcf14(Struct_ov000_021537b8*);
 extern "C" void UpdateReflectSequence_ov025_021de124(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021e9fc4(char*);
 extern "C" void func_ov025_021dc168(Struct_ov000_021537b8*);
-extern "C" void func_ov025_021dc324(Struct_ov000_021537b8*);
+extern "C" void PrepareActionTarget_ov025_021dc324(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021dc590(Struct_ov000_021537b8*);
-extern "C" void func_ov025_021dc694(Struct_ov000_021537b8*);
+extern "C" void StartLoadedBACTEntry_ov025_021dc694(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021dc880(Struct_ov000_021537b8*);
-extern "C" void func_ov025_021db458(Struct_ov000_021537b8*);
+extern "C" void SeparateSidesteppingCombatants_ov025_021db458(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021db7f8(Struct_ov000_021537b8*);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
 inline unsigned int inline_ov025_021db038(unsigned int arg0) { return (arg0 + 3) & ~3; }
@@ -138,7 +138,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     _ZZ21inline_ov025_021dcf14vE1s = 0;
     actionMessages = &battleScene->actionMessages_a40_;
     if (!battleScene->unknown_e78_) _ZZ21inline_ov025_021dcf14vE1s = 1;
-    if (!battleScene->step_eac_) func_ov025_021db6dc(battleScene);
+    if (!battleScene->step_eac_) ResetBattleActionPlayback_ov025_021db6dc(battleScene);
     if (battleScene->step_eac_ == 1) {
         int actorCombatantIndex;
         ActionTarget_ov000_021600f8* target;
@@ -215,11 +215,11 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     UpdateReflectSequence_ov025_021de124(battleScene);
     func_ov025_021e9fc4(battleScene->bactResources_2a8_);
     if (battleScene->unknown_5951_0_ != 1) func_ov025_021dc168(battleScene);
-    if (battleScene->step_eac_ == 6) func_ov025_021dc324(battleScene);
+    if (battleScene->step_eac_ == 6) PrepareActionTarget_ov025_021dc324(battleScene);
     if (battleScene->step_eac_ == 3) func_ov025_021dc590(battleScene);
-    if (battleScene->step_eac_ == 4) func_ov025_021dc694(battleScene);
+    if (battleScene->step_eac_ == 4) StartLoadedBACTEntry_ov025_021dc694(battleScene);
     if (battleScene->step_eac_ == 5) func_ov025_021dc880(battleScene);
-    func_ov025_021db458(battleScene);
+    SeparateSidesteppingCombatants_ov025_021db458(battleScene);
     if (battleScene->actionIndex_55d8_ != battle->unknown_8e24_) return;
     func_ov025_021db7f8(battleScene);
     if (battleScene->pBattle_29c_->unknown_8e14_ == 2) SetBattleSceneState_ov000_02160d80(battleScene, 10);

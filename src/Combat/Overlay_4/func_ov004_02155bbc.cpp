@@ -48,61 +48,61 @@ extern "C" void SetMenuGridCursorIndex_ov023_021f9bdc(struct MenuGrid_ov004_0215
 
 struct Struct_ov004_02155bbc_2 {
     char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
+    short page_5c_;
+    short pageCount_5e_;
 };
 
-// USA: func_ov004_02155bbc
-extern "C" ARM int func_ov004_02155bbc(void* arg0) {
-    void* var0 = (void*)func_ov004_021551a8(arg0);
-    if (!var0) return 0;
+// USA: ToggleItemListSortOrder_ov004_02155bbc
+extern "C" ARM int ToggleItemListSortOrder_ov004_02155bbc(void* menu) {
+    void* selectedItem = (void*)func_ov004_021551a8(menu);
+    if (!selectedItem) return 0;
 
     gItemListCompletion_ov004_021707c4->sortOrder_10_++;
     gItemListCompletion_ov004_021707c4->sortOrder_10_ &= 1;
 
-    func_ov004_02155b6c(arg0);
+    func_ov004_02155b6c(menu);
 
-    void* var1 = GetMenuObjectList_ov011_021849c8(arg0);
-    void* var2 = FindMenuObjectById_ov023_021f6880(var1, 0x39);
-    if (!var2) return 0;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* sortListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x39);
+    if (!sortListObject) return 0;
 
-    void* var3 = ((Struct_ov004_02155bbc*)var2)->inline_ov004_02155bbc_60();
-    if (!var3) return 0;
+    void* sortList = ((Struct_ov004_02155bbc*)sortListObject)->inline_ov004_02155bbc_60();
+    if (!sortList) return 0;
 
-    short var4 = func_ov023_021e1da4((struct Struct_ov004_021549e4*)var3, *(short*)((char*)var0 + 0x18));
-    if (var4 < 0) return 0;
+    short sortedIndex = func_ov023_021e1da4((struct Struct_ov004_021549e4*)sortList, *(short*)((char*)selectedItem + 0x18));
+    if (sortedIndex < 0) return 0;
 
-    void* var5 = GetMenuObjectList_ov011_021849c8(arg0);
-    void* var6 = FindMenuObjectById_ov023_021f6880(var5, 0x2c);
-    if (!var6) return 0;
-    if (func_ov023_021f6f10(var6) != 7) return 0;
+    void* gridObjectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* gridObject = FindMenuObjectById_ov023_021f6880(gridObjectList, 0x2c);
+    if (!gridObject) return 0;
+    if (func_ov023_021f6f10(gridObject) != 7) return 0;
 
-    struct Struct_ov004_02155bbc_2* var7 = (struct Struct_ov004_02155bbc_2*)var6;
-    short var8 = var7->unknown_5e_;
-    var7->unknown_5c_ = (short)(var4 / 16);
-    var7->unknown_5e_ = var8;
-    short var9 = (short)(var4 % 16);
-    unsigned short var10 = (unsigned short)var9;
-    SetMenuGridCursorIndex_ov023_021f9bdc((struct MenuGrid_ov004_021549e4_5*)var6, var10);
+    struct Struct_ov004_02155bbc_2* grid = (struct Struct_ov004_02155bbc_2*)gridObject;
+    short pageCount = grid->pageCount_5e_;
+    grid->page_5c_ = (short)(sortedIndex / 16);
+    grid->pageCount_5e_ = pageCount;
+    short pageRemainder = (short)(sortedIndex % 16);
+    unsigned short cursorIndex = (unsigned short)pageRemainder;
+    SetMenuGridCursorIndex_ov023_021f9bdc((struct MenuGrid_ov004_021549e4_5*)gridObject, cursorIndex);
 
-    func_ov023_021f98e0(var6, arg0);
+    func_ov023_021f98e0(gridObject, menu);
 
-    unsigned int var11 = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)var6);
-    unsigned short var12 = GetMenuGridCursorColumn_ov023_021f9bc0((struct MenuGrid_ov004_021549e4_4*)var6);
-    unsigned int var13 = GetMenuGridCell_ov023_021f9b6c((struct MenuGrid_ov004_021549e4_3*)var6, var11, var12);
+    unsigned int cursorRow = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)gridObject);
+    unsigned short cursorColumn = GetMenuGridCursorColumn_ov023_021f9bc0((struct MenuGrid_ov004_021549e4_4*)gridObject);
+    unsigned int cursorObjectId = GetMenuGridCell_ov023_021f9b6c((struct MenuGrid_ov004_021549e4_3*)gridObject, cursorRow, cursorColumn);
 
-    void* var14 = GetMenuObjectList_ov011_021849c8(arg0);
-    void* var15 = FindMenuObjectById_ov023_021f6880(var14, var13);
-    if (var15) {
-        if (func_ov023_021f6f10(var15) == 8) {
-            void* var16 = FindMenuWindowForText_ov023_021f9cb8(var6, arg0, var15);
-            if (var16) {
-                func_ov023_021f88b8(var16, arg0, 0x8000);
+    void* textObjectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* textObject = FindMenuObjectById_ov023_021f6880(textObjectList, cursorObjectId);
+    if (textObject) {
+        if (func_ov023_021f6f10(textObject) == 8) {
+            void* window = FindMenuWindowForText_ov023_021f9cb8(gridObject, menu, textObject);
+            if (window) {
+                func_ov023_021f88b8(window, menu, 0x8000);
             }
         }
     }
 
-    func_ov004_0215534c(arg0);
+    func_ov004_0215534c(menu);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     return 0;
 }

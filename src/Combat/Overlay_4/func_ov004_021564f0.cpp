@@ -19,7 +19,7 @@ extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 
 extern "C" int GetMessageWindow_020421a0(void);
 
-struct AccoladeEntry_020a15bc_2 { unsigned int id_0_0_ : 9; unsigned int unknown_1_1_ : 23; unsigned int unknown_4_; unsigned int unknown_8_; };
+struct AccoladeEntry_020a15bc_2 { unsigned int id_0_0_ : 9; unsigned int unknown_1_1_ : 23; unsigned int pText_4_; unsigned int unknown_8_; };
 struct AccoladeTable_020a15bc { struct AccoladeEntry_020a15bc_2* pEntries_0_; unsigned short unknown_4_; unsigned short count_6_; };
 extern "C" struct AccoladeEntry_020a15bc_2* FindAccolade_020a15bc(struct AccoladeTable_020a15bc* table, int accoladeId);
 
@@ -34,186 +34,186 @@ extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" int func_02046608(void* arg0, int arg1, unsigned int arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 
 #if defined(jpn)
-struct Struct_ov004_021707c8 { char unknown_0_[4]; short* unknown1_8_; struct AccoladeTable_020a15bc* unknown_8_; };
+struct Struct_ov004_021707c8 { char unknown_0_[4]; short* pAccoladeIds_8_; struct AccoladeTable_020a15bc* unknown_8_; };
 extern "C" void func_02041f50(void* arg0, char* arg1);
 extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
 #else
-struct Struct_ov004_021707c8 { char unknown_0_[8]; short* unknown1_8_; struct AccoladeTable_020a15bc* unknown_c_; };
+struct Struct_ov004_021707c8 { char unknown_0_[8]; short* pAccoladeIds_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };
 #endif
 extern Struct_ov004_021707c8 data_ov004_021707c8;
 
-// USA: func_ov004_021564f0
-extern "C" ARM int func_ov004_021564f0(void* arg0) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
+// USA: ShowSelectedAccolade_ov004_021564f0
+extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
 
-    void* var1 = FindMenuObjectById_ov023_021f6880(var0, 3);
-    if (!var1) {
+    void* grid = FindMenuObjectById_ov023_021f6880(objectList, 3);
+    if (!grid) {
         return 0;
     }
-    if (func_ov024_021f6f10(var1) != 7) {
-        return 0;
-    }
-
-    short var2 = *(short*)((char*)var1 + 0x5c);
-    short var3 = *(short*)((char*)var1 + 0x5e);
-
-    void* var4 = FindMenuObjectById_ov023_021f6880(var0, 0xb);
-    if (!var4) {
-        return 0;
-    }
-    if (func_ov024_021f6f10(var4) != 4) {
+    if (func_ov024_021f6f10(grid) != 7) {
         return 0;
     }
 
-    struct StringList_02072a68_2* var5 = (struct StringList_02072a68_2*)GetMenuObjectStringList_ov023_021fa598(var4);
-    if (!data_ov004_021707c8.unknown1_8_) {
+    short page = *(short*)((char*)grid + 0x5c);
+    short pageCount = *(short*)((char*)grid + 0x5e);
+
+    void* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, 0xb);
+    if (!stringListObject) {
+        return 0;
+    }
+    if (func_ov024_021f6f10(stringListObject) != 4) {
+        return 0;
+    }
+
+    struct StringList_02072a68_2* stringList = (struct StringList_02072a68_2*)GetMenuObjectStringList_ov023_021fa598(stringListObject);
+    if (!data_ov004_021707c8.pAccoladeIds_8_) {
         return 0;
     }
 
 #if defined(jpn)
-    int var6 = GetMenuGridCursorIndex_ov023_021f9bc8(var1) + (short)(var2 * 16);
-    short var7 = data_ov004_021707c8.unknown1_8_[var6];
+    int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + (short)(page * 16);
+    short accoladeId = data_ov004_021707c8.pAccoladeIds_8_[selectedIndex];
 
-    struct AccoladeEntry_020a15bc_2* var8 = FindAccolade_020a15bc(data_ov004_021707c8.unknown_8_, var7);
-    if (var8 != NULL) {
+    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(data_ov004_021707c8.unknown_8_, accoladeId);
+    if (accolade != NULL) {
 
-    void* var9 = (void*)GetMessageWindow_020421a0();
-    char* var10 = *(char**)((char*)var9 + 0x28);
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    char* textBuffer = *(char**)((char*)messageWindow + 0x28);
 
-    void* var11 = FindMenuObjectById_ov023_021f6880(var0, 0x82);
-    if (!var11) {
+    void* nameLabel = FindMenuObjectById_ov023_021f6880(objectList, 0x82);
+    if (!nameLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(var11) != 8) {
+    if (func_ov024_021f6f10(nameLabel) != 8) {
         return 0;
     }
 
-    *(void**)((char*)var11 + 0x20) = 0;
-    if (var7 > 0) {
-        memset(var10, 0, 0x800);
-        void* var12 = FindStringInList_02072a68(var5, var7);
-        func_02041f50(var12, var10 + 0x700);
-        int var13 = func_020d2ff0(var10 + 0x700);
-        int var14 = (0x80 - (var13 / 2) * 12) / 2;
-        int var15 = 6;
-        if (var13 != func_020d2ff0((const char*)var12)) {
-            var15 = 8;
+    *(void**)((char*)nameLabel + 0x20) = 0;
+    if (accoladeId > 0) {
+        memset(textBuffer, 0, 0x800);
+        void* accoladeName = FindStringInList_02072a68(stringList, accoladeId);
+        func_02041f50(accoladeName, textBuffer + 0x700);
+        int nameLength = func_020d2ff0(textBuffer + 0x700);
+        int nameX = (0x80 - (nameLength / 2) * 12) / 2;
+        int nameY = 6;
+        if (nameLength != func_020d2ff0((const char*)accoladeName)) {
+            nameY = 8;
         }
-        AppendFontSizeTag_02041d9c(var10, 0xc);
-        AppendPositionTag_02041a90(var10, var14, var15);
-        AppendText_02042058(var10, (const char*)var12);
-        *(void**)((char*)var11 + 0x20) = var10;
+        AppendFontSizeTag_02041d9c(textBuffer, 0xc);
+        AppendPositionTag_02041a90(textBuffer, nameX, nameY);
+        AppendText_02042058(textBuffer, (const char*)accoladeName);
+        *(void**)((char*)nameLabel + 0x20) = textBuffer;
     }
 
-    void* var16 = FindMenuObjectById_ov023_021f6880(var0, 0x35);
-    if (!var16) {
+    void* nameWindow = FindMenuObjectById_ov023_021f6880(objectList, 0x35);
+    if (!nameWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(var16) != 6) {
+    if (func_ov024_021f6f10(nameWindow) != 6) {
         return 0;
     }
-    *(short*)((char*)var16 + 0x104) = var2;
-    *(short*)((char*)var16 + 0x106) = var3;
-    RedrawMenuWindow_ov023_021f809c(var16, arg0);
+    *(short*)((char*)nameWindow + 0x104) = page;
+    *(short*)((char*)nameWindow + 0x106) = pageCount;
+    RedrawMenuWindow_ov023_021f809c(nameWindow, menu);
 
-    void* var17 = FindMenuObjectById_ov023_021f6880(var0, 0x83);
-    if (!var17) {
+    void* descriptionLabel = FindMenuObjectById_ov023_021f6880(objectList, 0x83);
+    if (!descriptionLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(var17) != 8) {
+    if (func_ov024_021f6f10(descriptionLabel) != 8) {
         return 0;
-    }
-
-    *(void**)((char*)var17 + 0x20) = 0;
-    if (var7 > 0) {
-        *(void**)((char*)var17 + 0x20) = (void*)var8->unknown_4_;
     }
 
-    void* var18 = FindMenuObjectById_ov023_021f6880(var0, 0x36);
-    if (!var18) {
+    *(void**)((char*)descriptionLabel + 0x20) = 0;
+    if (accoladeId > 0) {
+        *(void**)((char*)descriptionLabel + 0x20) = (void*)accolade->pText_4_;
+    }
+
+    void* descriptionWindow = FindMenuObjectById_ov023_021f6880(objectList, 0x36);
+    if (!descriptionWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(var18) != 6) {
+    if (func_ov024_021f6f10(descriptionWindow) != 6) {
         return 0;
     }
-    func_ov023_021f8960((char*)var18, 0, 8);
-    *(short*)((char*)var18 + 0x104) = var2;
-    *(short*)((char*)var18 + 0x106) = var3;
-    RedrawMenuWindow_ov023_021f809c(var18, arg0);
+    func_ov023_021f8960((char*)descriptionWindow, 0, 8);
+    *(short*)((char*)descriptionWindow + 0x104) = page;
+    *(short*)((char*)descriptionWindow + 0x106) = pageCount;
+    RedrawMenuWindow_ov023_021f809c(descriptionWindow, menu);
 
     }
 #else
-    int var19 = GetMenuGridCursorIndex_ov023_021f9bc8(var1) + (short)(var2 * 12);
-    short var20 = data_ov004_021707c8.unknown1_8_[var19];
+    int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + (short)(page * 12);
+    short accoladeId = data_ov004_021707c8.pAccoladeIds_8_[selectedIndex];
 
-    struct AccoladeEntry_020a15bc_2* var21 = FindAccolade_020a15bc(data_ov004_021707c8.unknown_c_, var20);
-    if (var21 != NULL) {
+    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(data_ov004_021707c8.pAccoladeTable_c_, accoladeId);
+    if (accolade != NULL) {
 
-    void* var22 = (void*)GetMessageWindow_020421a0();
-    char* var23 = *(char**)((char*)var22 + 0x5c);
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    char* textBuffer = *(char**)((char*)messageWindow + 0x5c);
 
-    void* var24 = FindMenuObjectById_ov023_021f6880(var0, 0x82);
-    if (!var24) {
+    void* nameLabel = FindMenuObjectById_ov023_021f6880(objectList, 0x82);
+    if (!nameLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(var24) != 8) {
+    if (func_ov024_021f6f10(nameLabel) != 8) {
         return 0;
     }
 
-    *(void**)((char*)var24 + 0x20) = 0;
-    if (var20 > 0) {
-        memset(var23, 0, 0x960);
-        void* var25 = FindStringInList_02072a68(var5, var20);
-        int var26 = 0xa0 - func_020420e8(var25, 1);
-        int var27 = var26 / 2;
-        if (var27 < 0) {
-            var27 = 0;
+    *(void**)((char*)nameLabel + 0x20) = 0;
+    if (accoladeId > 0) {
+        memset(textBuffer, 0, 0x960);
+        void* accoladeName = FindStringInList_02072a68(stringList, accoladeId);
+        int freeWidth = 0xa0 - func_020420e8(accoladeName, 1);
+        int nameX = freeWidth / 2;
+        if (nameX < 0) {
+            nameX = 0;
         }
-        AppendPositionTag_02041a90(var23, var27, 6);
-        if (var25) {
-            AppendText_02042058(var23, (const char*)var25);
+        AppendPositionTag_02041a90(textBuffer, nameX, 6);
+        if (accoladeName) {
+            AppendText_02042058(textBuffer, (const char*)accoladeName);
         }
-        *(void**)((char*)var24 + 0x20) = var23;
+        *(void**)((char*)nameLabel + 0x20) = textBuffer;
     }
 
-    void* var28 = FindMenuObjectById_ov023_021f6880(var0, 0x35);
-    if (!var28) {
+    void* nameWindow = FindMenuObjectById_ov023_021f6880(objectList, 0x35);
+    if (!nameWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(var28) != 6) {
+    if (func_ov024_021f6f10(nameWindow) != 6) {
         return 0;
     }
-    *(short*)((char*)var28 + 0x104) = var2;
-    *(short*)((char*)var28 + 0x106) = var3;
-    RedrawMenuWindow_ov023_021f809c(var28, arg0);
+    *(short*)((char*)nameWindow + 0x104) = page;
+    *(short*)((char*)nameWindow + 0x106) = pageCount;
+    RedrawMenuWindow_ov023_021f809c(nameWindow, menu);
 
-    void* var29 = FindMenuObjectById_ov023_021f6880(var0, 0x83);
-    if (!var29) {
+    void* descriptionLabel = FindMenuObjectById_ov023_021f6880(objectList, 0x83);
+    if (!descriptionLabel) {
         return 0;
     }
-    if (func_ov024_021f6f10(var29) != 8) {
+    if (func_ov024_021f6f10(descriptionLabel) != 8) {
         return 0;
-    }
-
-    *(void**)((char*)var29 + 0x20) = 0;
-    if (var20 > 0) {
-        memset(var23, 0, 0x960);
-        func_02046608(var22, 0xc, var21->unknown_4_, var23, 0xe3, 0, 1);
-        *(void**)((char*)var29 + 0x20) = var23;
     }
 
-    void* var30 = FindMenuObjectById_ov023_021f6880(var0, 0x36);
-    if (!var30) {
+    *(void**)((char*)descriptionLabel + 0x20) = 0;
+    if (accoladeId > 0) {
+        memset(textBuffer, 0, 0x960);
+        func_02046608(messageWindow, 0xc, accolade->pText_4_, textBuffer, 0xe3, 0, 1);
+        *(void**)((char*)descriptionLabel + 0x20) = textBuffer;
+    }
+
+    void* descriptionWindow = FindMenuObjectById_ov023_021f6880(objectList, 0x36);
+    if (!descriptionWindow) {
         return 0;
     }
-    if (func_ov024_021f6f10(var30) != 6) {
+    if (func_ov024_021f6f10(descriptionWindow) != 6) {
         return 0;
     }
-    *(short*)((char*)var30 + 0x104) = var2;
-    *(short*)((char*)var30 + 0x106) = var3;
-    RedrawMenuWindow_ov023_021f809c(var30, arg0);
+    *(short*)((char*)descriptionWindow + 0x104) = page;
+    *(short*)((char*)descriptionWindow + 0x106) = pageCount;
+    RedrawMenuWindow_ov023_021f809c(descriptionWindow, menu);
 
     }
 #endif

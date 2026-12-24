@@ -25,43 +25,43 @@ extern "C" void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d04
 
 extern "C" void func_ov017_021a5b48(unsigned char* arg0);
 
-// USA: func_ov017_021a5bac
+// USA: UnloadPutMapAwayButton_ov017_021a5bac
 #pragma opt_common_subs off
-extern "C" ARM void func_ov017_021a5bac(unsigned char* arg0) {
-    if (*(int*)(arg0 + Enum_ov017_021a5bac_16832) == 0) {
+extern "C" ARM void UnloadPutMapAwayButton_ov017_021a5bac(unsigned char* gameResources) {
+    if (*(int*)(gameResources + Enum_ov017_021a5bac_16832) == 0) {
         return;
     }
 
-    if (*(int*)(arg0 + Enum_ov017_021a5bac_16824) != 0) {
-        volatile unsigned int* var0 = (volatile unsigned int*)0x4000000;
-        *var0 = (*var0 & ~0x1f00) | 0x100;
+    if (*(int*)(gameResources + Enum_ov017_021a5bac_16824) != 0) {
+        volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
+        *displayControl = (*displayControl & ~0x1f00) | 0x100;
 
-        if (*(int*)(arg0 + Enum_ov017_021a5bac_16828) >= 0) {
-            ((BackgroundLoader*)((int)BackgroundLoader::GetInstance()))->RemoveTask((int)(*(int*)(arg0 + Enum_ov017_021a5bac_16828)));
-            *(int*)(arg0 + Enum_ov017_021a5bac_16828) = -1;
+        if (*(int*)(gameResources + Enum_ov017_021a5bac_16828) >= 0) {
+            ((BackgroundLoader*)((int)BackgroundLoader::GetInstance()))->RemoveTask((int)(*(int*)(gameResources + Enum_ov017_021a5bac_16828)));
+            *(int*)(gameResources + Enum_ov017_021a5bac_16828) = -1;
         }
 
-        volatile unsigned short* var1 = (volatile unsigned short*)0x4000050;
-        *var1 = 0;
-        volatile unsigned short* var2 = (volatile unsigned short*)0x4000008;
-        *var2 = (*var2 & ~3) | 1;
+        volatile unsigned short* blendControl = (volatile unsigned short*)0x4000050;
+        *blendControl = 0;
+        volatile unsigned short* bg0Control = (volatile unsigned short*)0x4000008;
+        *bg0Control = (*bg0Control & ~3) | 1;
 
-        if (*(int*)(arg0 + Enum_ov017_021a5bac_16820) != 0) {
+        if (*(int*)(gameResources + Enum_ov017_021a5bac_16820) != 0) {
             memset((void*)GetMainBG1CharacterBase(), 0, 0x20);
-            func_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(arg0 + Enum_ov017_021a5bac_16532), 2, 0x800);
+            func_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(gameResources + Enum_ov017_021a5bac_16532), 2, 0x800);
 
-            void* var3 = *(void**)(arg0 + Enum_ov017_021a5bac_16528);
-            ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)var3);
-            FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)var3);
-            CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)var3);
+            void* windowManager = *(void**)(gameResources + Enum_ov017_021a5bac_16528);
+            ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)windowManager);
+            FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)windowManager);
+            CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)windowManager);
 
-            func_ov017_021a5b08((struct Struct_ov017_021a5ad0*)(arg0 + Enum_ov017_021a5bac_16532), 2);
+            func_ov017_021a5b08((struct Struct_ov017_021a5ad0*)(gameResources + Enum_ov017_021a5bac_16532), 2);
 
-            ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)var3);
+            ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)windowManager);
 
-            *var0 = (*var0 & ~0x1f00) | 0x1300;
+            *displayControl = (*displayControl & ~0x1f00) | 0x1300;
         }
     }
 
-    func_ov017_021a5b48(arg0);
+    func_ov017_021a5b48(gameResources);
 }

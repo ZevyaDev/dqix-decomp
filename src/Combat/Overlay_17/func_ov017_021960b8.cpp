@@ -22,8 +22,8 @@ struct Struct_020707c8 {
 
 struct Struct_ov003_02174114 {
     char unknown_0_[Enum_ov017_021960b8_2456];
-    int unknown_998_;
-    char unknown_99c_[Enum_ov017_021960b8_6603 - (Enum_ov017_021960b8_2456 + 4)];
+    int isOpen_998_;
+    char textSoundType_99c_[Enum_ov017_021960b8_6603 - (Enum_ov017_021960b8_2456 + 4)];
     unsigned char unknown_19cb_;
 };
 
@@ -95,7 +95,7 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
     if (GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 2 &&
         GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 3 &&
         GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 10) {
-        if ((messageWindow->unknown_998_ != 0 || messageWindow->unknown_19cb_ != 0) &&
+        if ((messageWindow->isOpen_998_ != 0 || messageWindow->unknown_19cb_ != 0) &&
             TestFlags04((GameResources*)(resources->unknown_0_), 0x8000) == 0) {
             DrawMessageWindow_020444e0((MessageWindow_020444e0*)messageWindow);
         }

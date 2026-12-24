@@ -22,7 +22,7 @@ extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* model, int pa
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
 extern "C" void func_ov023_021e5e68(void* arg0, int arg1, int arg2);
 extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
-extern "C" void func_ov023_021e540c(void* arg0);
+extern "C" void StageCharacterModelPalettes_ov023_021e540c(void* model);
 
 // USA: func_ov009_02188944
 #if defined(jpn)
@@ -67,12 +67,12 @@ extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* ar
     else if (var1 == 6)
     {
         var0->unknown_14_1_ = arg1;
-        func_ov023_021e540c(arg0->pShownModel_7f8_);
+        StageCharacterModelPalettes_ov023_021e540c(arg0->pShownModel_7f8_);
     }
     else if (var1 == 7)
     {
         var0->unknown_14_4_ = arg1;
-        func_ov023_021e540c(arg0->pShownModel_7f8_);
+        StageCharacterModelPalettes_ov023_021e540c(arg0->pShownModel_7f8_);
     }
 }
 #else
@@ -119,12 +119,12 @@ extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* ar
     else if (var3 == 6)
     {
         var2->unknown_14_1_ = arg1;
-        func_ov023_021e540c(var5);
+        StageCharacterModelPalettes_ov023_021e540c(var5);
     }
     else if (var3 == 7)
     {
         var2->unknown_14_4_ = arg1;
-        func_ov023_021e540c(var5);
+        StageCharacterModelPalettes_ov023_021e540c(var5);
     }
 }
 #endif

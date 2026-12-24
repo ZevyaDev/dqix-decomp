@@ -34,7 +34,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c1a4* w
 extern "C" void func_020103c8(GameState* arg0, int arg1);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" signed char GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" void func_ov017_0219dac4(struct Struct_ov017_021c46ec_3* arg0, int arg1, int arg2);
+extern "C" void MoveMemberToZone_ov017_0219dac4(struct Struct_ov017_021c46ec_3* gameResources, int memberIndex, int zoneId);
 extern "C" void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex, int zoneId);
 
 // USA: func_ov017_021c46ec
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov017_021c46ec(int arg0, struct Struct_ov017_021c46ec* 
         }
     }
 
-    func_ov017_0219dac4(arg3, arg0, var0);
+    MoveMemberToZone_ov017_0219dac4(arg3, arg0, var0);
     if (IsNotLocalWirelessGuest_0202c508(arg4) != 0) {
         SendZoneEntryReply_ov017_021c4fa0(arg0, var0);
     }

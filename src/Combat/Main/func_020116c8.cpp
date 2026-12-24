@@ -11,8 +11,8 @@ extern "C" int GetTreasureMaps_020ac760(void* treasureMaps);
 extern "C" int SetTreasureMaps_020ac734(void* treasureMaps);
 
 extern "C" {
-    void func_ov017_021cfabc(void);
-    void func_ov017_021cf730(int, int);
+    void SendGuestGrottoExit_ov017_021cfabc(void);
+    void SendGrottoInfo_ov017_021cf730(int, int);
 }
 
 // USA: StopFollowingTreasureMap_020116c8
@@ -29,6 +29,6 @@ extern "C" ARM void StopFollowingTreasureMap_020116c8(void* gameState) {
     }
 
     SetTreasureMaps_020ac734(treasureMaps);
-    func_ov017_021cfabc();
-    func_ov017_021cf730(-1, 0);
+    SendGuestGrottoExit_ov017_021cfabc();
+    SendGrottoInfo_ov017_021cf730(-1, 0);
 }

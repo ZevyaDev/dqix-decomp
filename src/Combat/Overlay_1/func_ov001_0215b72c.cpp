@@ -21,65 +21,65 @@ static inline int inline_ov001_0215b72c(Struct_ov001_0215b72c* arg0) {
     return ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(arg0));
 }
 
-// USA: func_ov001_0215b72c
-extern "C" ARM int func_ov001_0215b72c(Struct_ov001_0215b72c* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    SafeAllocator* var1;
-    int var2;
-    Object3D* var3;
-    BackgroundLoader* var4 = BackgroundLoader::GetInstance();
-    const char* var5 = GetScriptValueAsString_ov017_021d612c(arg0);
-    int var6 = inline_ov001_0215b72c(arg0 + 1);
-    int var7 = 0;
-    if (arg1 >= 3) var7 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 2);
-    var1 = data_ov001_021658b8[var7];
-    if (var6 < 160 || var6 > 191) return 0;
-    char var8[80];
-    char var9[80];
-    void* var10 = 0;
-    unsigned int var11 = 0;
-    if (func_ov001_0215ad3c(var5, var8, var9)) {
-        var4->GetLoadedFileInArchive(var9, var8, &var10, &var11);
+// USA: RunLoadObjectModelScriptCommand_ov001_0215b72c
+extern "C" ARM int RunLoadObjectModelScriptCommand_ov001_0215b72c(Struct_ov001_0215b72c* args, int argCount) {
+    GameState* gameState = GameState::GetInstance();
+    SafeAllocator* allocator;
+    int isLoaderLocked;
+    Object3D* object;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    const char* filename = GetScriptValueAsString_ov017_021d612c(args);
+    int eventObjectIndex = inline_ov001_0215b72c(args + 1);
+    int allocatorIndex = 0;
+    if (argCount >= 3) allocatorIndex = GetScriptValueAsInt_ov017_021d60f4(args + 2);
+    allocator = data_ov001_021658b8[allocatorIndex];
+    if (eventObjectIndex < 160 || eventObjectIndex > 191) return 0;
+    char path[80];
+    char archivePath[80];
+    void* fileData = 0;
+    unsigned int fileSize = 0;
+    if (func_ov001_0215ad3c(filename, path, archivePath)) {
+        backgroundLoader->GetLoadedFileInArchive(archivePath, path, &fileData, &fileSize);
     } else {
-        sprintf(var8, gDataPathFormat_ov001_02165745, var5);
-        var4->GetLoadedFileByName(var8, &var10, &var11);
+        sprintf(path, gDataPathFormat_ov001_02165745, filename);
+        backgroundLoader->GetLoadedFileByName(path, &fileData, &fileSize);
     }
-    var2 = 0;
-    if (!var10) {
+    isLoaderLocked = 0;
+    if (!fileData) {
         BackgroundLoader::AddLockGlobal();
-        var2 = 1;
-        if (!LoadFileToScratchSpace_ov001_0215a750(var8, &var10)) {
+        isLoaderLocked = 1;
+        if (!LoadFileToScratchSpace_ov001_0215a750(path, &fileData)) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }
     }
-    var3 = (Object3D*)var1->Allocate(sizeof(Object3D));
-    if (!var3) {
-        if (var2) BackgroundLoader::RemoveLockGlobal();
+    object = (Object3D*)allocator->Allocate(sizeof(Object3D));
+    if (!object) {
+        if (isLoaderLocked) BackgroundLoader::RemoveLockGlobal();
         return 0;
     }
-    var3->Initialize();
-    if (strstr(var8, gCHRExtension_ov001_0216574d)) {
-        int var12 = 0;
-        if (strstr(var8, gEnemyPathMarker_ov001_02165752) || strstr(var8, gSubCharacterPathMarker_ov001_02165758)) var12 = 1;
-        ObjectArchiveLoadInfo var13;
-        var13.allocator = var1;
-        var13.fileData = var10;
-        var13.unk_8 = var11;
-        var13.unk_10 = 1;
-        if (var12 == 0) var3->LoadFromCHRArchive(&var13);
-        else if (var12 == 1) var3->LoadFromCCHROrCMOTArchive(&var13, 0);
-        var3->MaybeSetBCFGAnimation(0, 0);
-    } else if (strstr(var8, gNSBMDExtension_ov001_02165762)) {
-        void* var14 = var1->Allocate(var11);
-        memcpy(var14, var10, var11);
-        var3->SetModelFromFile(var1, var14, var11, Model3D::TextureStagingMode_Normal);
+    object->Initialize();
+    if (strstr(path, gCHRExtension_ov001_0216574d)) {
+        int isCCHROrCMOTArchive = 0;
+        if (strstr(path, gEnemyPathMarker_ov001_02165752) || strstr(path, gSubCharacterPathMarker_ov001_02165758)) isCCHROrCMOTArchive = 1;
+        ObjectArchiveLoadInfo loadInfo;
+        loadInfo.allocator = allocator;
+        loadInfo.fileData = fileData;
+        loadInfo.unk_8 = fileSize;
+        loadInfo.unk_10 = 1;
+        if (isCCHROrCMOTArchive == 0) object->LoadFromCHRArchive(&loadInfo);
+        else if (isCCHROrCMOTArchive == 1) object->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
+        object->MaybeSetBCFGAnimation(0, 0);
+    } else if (strstr(path, gNSBMDExtension_ov001_02165762)) {
+        void* modelFile = allocator->Allocate(fileSize);
+        memcpy(modelFile, fileData, fileSize);
+        object->SetModelFromFile(allocator, modelFile, fileSize, Model3D::TextureStagingMode_Normal);
     } else {
-        if (var2) BackgroundLoader::RemoveLockGlobal();
+        if (isLoaderLocked) BackgroundLoader::RemoveLockGlobal();
         return 0;
     }
-    if (var2) BackgroundLoader::RemoveLockGlobal();
-    SetGameObjectByIndex_0200fd38(var0, var6, (GameObject*)var3);
-    var3->SetScale(266, 266, 266);
+    if (isLoaderLocked) BackgroundLoader::RemoveLockGlobal();
+    SetGameObjectByIndex_0200fd38(gameState, eventObjectIndex, (GameObject*)object);
+    object->SetScale(266, 266, 266);
     return 1;
 }

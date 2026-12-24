@@ -9,7 +9,7 @@ extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
 struct Struct_ov004_0216950c;
 extern "C" void func_ov004_021695fc(struct Struct_ov004_0216950c* arg0);
-extern "C" void func_ov004_0216920c(void* arg0);
+extern "C" void RefreshPalsList_ov004_0216920c(void* menu);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int func_ov004_02169adc(void* arg0);
 
@@ -53,7 +53,7 @@ extern "C" ARM int func_ov004_0216950c(void* arg0) {
         var1->unknown_5c_ = 0;
         var1->unknown_5e_ = 1;
     }
-    func_ov004_0216920c(arg0);
+    RefreshPalsList_ov004_0216920c(arg0);
 
     if (var0[0] == 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x66);

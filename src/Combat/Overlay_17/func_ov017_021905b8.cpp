@@ -26,7 +26,7 @@ extern "C" LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" void func_0207dba8(void* arg0);
 extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
 extern "C" void func_ov000_0215fb04(void* arg0, int arg1);
-extern "C" void func_ov017_02192654(int arg0, int arg1, int arg2);
+extern "C" void SubmitFieldMonsterDespawnVote_ov017_02192654(int playerIndex, int fieldMonsterId, int isDespawnAllowed);
 extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 
@@ -146,7 +146,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
                     }
                 }
             }
-            func_ov017_02192654(GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless), fieldMonster->id_16a_, isDespawnAllowed);
+            SubmitFieldMonsterDespawnVote_ov017_02192654(GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless), fieldMonster->id_16a_, isDespawnAllowed);
             func_0207958c((Struct_0207958c*)fieldMonster);
         }
     }

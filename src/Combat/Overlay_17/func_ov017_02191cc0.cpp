@@ -20,44 +20,44 @@ extern "C" void func_ov017_0219230c(unsigned char* arg0, int arg1, int arg2);
 extern "C" void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* gameResources, int memberIndex);
 extern "C" unsigned char* FindCombatantAppearanceFlags_ov017_0219219c(unsigned char* gameResources, int combatantIndex);
 
-// USA: func_ov017_02191cc0
-extern "C" ARM void func_ov017_02191cc0(unsigned char* arg0) {
+// USA: UpdateCombatantAppearances_ov017_02191cc0
+extern "C" ARM void UpdateCombatantAppearances_ov017_02191cc0(unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_02191cc0_15184=0x3930};
 #else
  enum {Enum_ov017_02191cc0_15184=0x3b50};
 #endif
     if (func_02046708(func_020d6c00(), 0x20000)) return;
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetProtagonist();
-    if (var1 == 0) return;
-    unsigned short var2 = inline_ov017_02191cc0(var1);
+    GameState* gameState = GameState::GetInstance();
+    GameObject* protagonist = gameState->GetProtagonist();
+    if (protagonist == 0) return;
+    unsigned short protagonistZoneId = inline_ov017_02191cc0(protagonist);
 
-    for (int var3 = 0; var3 <= 199; var3++) {
-        int var4 = GetCombatantAppearanceFlags_ov017_02191b58(arg0, var3);
-        if (!(var4 & 1)) continue;
-        GameObject* var5 = var0->GetGameObjectByIndex(var3);
-        if (var5 != 0 && var2 != inline_ov017_02191cc0(var5)) continue;
+    for (int i = 0; i <= 199; i++) {
+        int appearanceFlags = GetCombatantAppearanceFlags_ov017_02191b58(gameResources, i);
+        if (!(appearanceFlags & 1)) continue;
+        GameObject* combatant = gameState->GetGameObjectByIndex(i);
+        if (combatant != 0 && protagonistZoneId != inline_ov017_02191cc0(combatant)) continue;
 
-        int var6 = var4 & 4;
-        int var7 = var4 & 2;
-        if (var6 && var7) {
-            func_ov017_02191e5c((int)arg0, var3, 0x999, 1, 0x65ff);
-            func_ov017_0219230c(arg0, var3, 8);
-        } else if (var6) {
-            func_ov017_02191e5c((int)arg0, var3, 0x1000, 0, 0x282f);
-            RestorePartyMemberPolygonIDs_ov017_02192400(arg0, var3);
-        } else if (var7) {
-            unsigned char* var8 = *(unsigned char**)(arg0 + Enum_ov017_02191cc0_15184);
-            short var9 = 0x999;
-            if (var8[3] != 0 && var8[1] == 0) var9 = 0x1000;
-            func_ov017_02191e5c((int)arg0, var3, var9, 1, 0x79e8);
-            func_ov017_0219230c(arg0, var3, 8);
+        int hasSuperHighTensionLook = appearanceFlags & 4;
+        int hasVanishLook = appearanceFlags & 2;
+        if (hasSuperHighTensionLook && hasVanishLook) {
+            func_ov017_02191e5c((int)gameResources, i, 0x999, 1, 0x65ff);
+            func_ov017_0219230c(gameResources, i, 8);
+        } else if (hasSuperHighTensionLook) {
+            func_ov017_02191e5c((int)gameResources, i, 0x1000, 0, 0x282f);
+            RestorePartyMemberPolygonIDs_ov017_02192400(gameResources, i);
+        } else if (hasVanishLook) {
+            unsigned char* abbeyTask = *(unsigned char**)(gameResources + Enum_ov017_02191cc0_15184);
+            short alphaScale = 0x999;
+            if (abbeyTask[3] != 0 && abbeyTask[1] == 0) alphaScale = 0x1000;
+            func_ov017_02191e5c((int)gameResources, i, alphaScale, 1, 0x79e8);
+            func_ov017_0219230c(gameResources, i, 8);
         } else {
-            func_ov017_02191f4c((int)arg0, var3);
-            RestorePartyMemberPolygonIDs_ov017_02192400(arg0, var3);
+            func_ov017_02191f4c((int)gameResources, i);
+            RestorePartyMemberPolygonIDs_ov017_02192400(gameResources, i);
         }
-        unsigned char* var10 = FindCombatantAppearanceFlags_ov017_0219219c(arg0, var3);
-        if (var10 != 0) *var10 &= ~1;
+        unsigned char* storedAppearanceFlags = FindCombatantAppearanceFlags_ov017_0219219c(gameResources, i);
+        if (storedAppearanceFlags != 0) *storedAppearanceFlags &= ~1;
     }
 }

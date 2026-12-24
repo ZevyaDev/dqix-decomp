@@ -160,8 +160,8 @@ extern "C" int func_ov003_021550dc(void* arg0);
 extern "C" int func_ov003_02155208(void* arg0);
 extern "C" int func_ov003_02155fc0(void* arg0, int arg1);
 extern "C" void func_ov003_02155580(void* arg0, int arg1);
-extern "C" int func_ov003_02155618(void* arg0);
-extern "C" void func_ov003_02155e38(void* arg0);
+extern "C" int UpdateAbbeyYesNoChoice_ov003_02155618(void* abbey);
+extern "C" void ApplyAbbeyRevocation_ov003_02155e38(void* abbeyAddress);
 extern "C" void func_ov003_021580d8(void* arg0, void* arg1);
 extern "C" int UpdateAbbeyEffectLoad_ov003_02158754(void* abbey);
 extern "C" int AwardAccolades_ov023_021ed724(void* table, void* accoladeIds, int idCount);
@@ -257,7 +257,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         OpenMenuLayoutWindow_020813ec(abbeyView->pMenuLayout_18_, abbeyView->windowId_1e6_);
         abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 4) {
-        int answer = func_ov003_02155618(abbey);
+        int answer = UpdateAbbeyYesNoChoice_ov003_02155618(abbey);
         if (answer == -1) goto state4_neg1;
         if (answer != 1) goto state4_done;
         messageIds[0] = 0x15;
@@ -338,7 +338,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             goto tail;
         }
         abbeyView->isEffectVisible_32c_ = 0;
-        func_ov003_02155e38(abbey);
+        ApplyAbbeyRevocation_ov003_02155e38(abbey);
         signed char idx = abbeyView->memberIndex_1f7_;
         Struct_ov003_021575dc_7* partyMember = (Struct_ov003_021575dc_7*)gameState->GetPartyMemberByIndex(idx);
         int vocation = -1;

@@ -24,7 +24,7 @@ struct Struct_ov017_021b06b0_2 { unsigned short zoneId_0_; Vector3fix16 position
 extern "C" Struct_ov031_0224e1d0* GetZone3D_02012fe4();
 extern "C" void* func_0202ae24();
 extern "C" void SendDayTimer_ov017_021cdaa0();
-extern "C" void func_ov017_021cf730(int, int);
+extern "C" void SendGrottoInfo_ov017_021cf730(int, int);
 extern "C" void func_ov017_021cfc74(unsigned char);
 extern "C" void func_ov017_021d2184(unsigned char);
 extern "C" Struct_ov017_021b06b0_2* func_020120a0(char*, unsigned int);
@@ -48,7 +48,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
     void* packetQueue = func_0202ae24();
     if (joinTask->sendStep_25_ == 0) {
         SendDayTimer_ov017_021cdaa0();
-        func_ov017_021cf730(joinTask->joiningPlayerIndex_c_, 1);
+        SendGrottoInfo_ov017_021cf730(joinTask->joiningPlayerIndex_c_, 1);
         func_ov017_021cfc74(grotto->unknown_0[3]);
         func_ov017_021d2184(joinTask->joiningPlayerIndex_c_);
         for (int i = 0; i < 4; ++i) {

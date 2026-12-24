@@ -16,9 +16,9 @@ struct Struct_ov004_02166b40 {
     unsigned char isSortedByStatus_50_7_ : 1;
 };
 #if defined(jpn)
-struct Struct_ov004_0217101c { unsigned int unknown_0_; struct Struct_ov004_02166b40* unknown_4_; };
+struct Struct_ov004_0217101c { unsigned int unknown_0_; struct Struct_ov004_02166b40* pQuestList_4_; };
 extern Struct_ov004_0217101c gQuestList_ov004_0217101c;
-#define CONTEXT_VALUE gQuestList_ov004_0217101c.unknown_4_
+#define CONTEXT_VALUE gQuestList_ov004_0217101c.pQuestList_4_
 #else
 extern struct Struct_ov004_02166b40* gQuestList_ov004_0217101c;
 #define CONTEXT_VALUE gQuestList_ov004_0217101c

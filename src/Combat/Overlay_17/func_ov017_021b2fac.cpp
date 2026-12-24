@@ -48,9 +48,9 @@ extern "C" void func_ov017_021b33d8(void* arg0);
 extern "C" int func_ov017_021b3444(struct Struct_ov017_021b2fac* arg0);
 extern "C" int QueuePartyMemberModelFiles_ov017_021b38c8(struct Struct_ov017_021b2fac* task);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
-extern "C" int func_ov017_021b3560(struct Struct_ov017_021b2fac* arg0);
+extern "C" int LoadPartyMemberEquipmentData_ov017_021b3560(struct Struct_ov017_021b2fac* task);
 extern "C" void func_ov017_021b3678(struct Struct_ov017_021b2fac* arg0);
-extern "C" int func_ov017_021b3780(struct Struct_ov017_021b2fac* arg0);
+extern "C" int LoadPartyMemberItemBattleParams_ov017_021b3780(struct Struct_ov017_021b2fac* task);
 extern "C" int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov017_021b2fac* task);
 extern "C" void TintPartyMemberPalettes_ov017_0218fcf8(int, int, int);
 extern "C" void ClearNPCCompanionTable_020d3c08(char* companionTable);
@@ -59,7 +59,7 @@ struct Struct_02013fb4;
 extern "C" void func_020d3c84(Struct_020d3c28*, Struct_02013fb4*, int);
 struct Struct_020d3d90;
 extern "C" void* func_020d3d90(Struct_020d3d90*, int);
-extern "C" void func_ov017_02191508(int arg0, void* arg1);
+extern "C" void ApplyNPCCompanionRecord_ov017_02191508(int memberIndex, void* companionRecord);
 struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
 struct Struct_02010604;
@@ -142,14 +142,14 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
         return;
     }
     if (task->step_a_ == 1) {
-        if (func_ov017_021b3560(task) != 0) {
+        if (LoadPartyMemberEquipmentData_ov017_021b3560(task) != 0) {
             task->step_a_ = 2;
             func_ov017_021b3678(task);
         }
         return;
     }
     if (task->step_a_ == 2) {
-        if (func_ov017_021b3780(task) != 0) {
+        if (LoadPartyMemberItemBattleParams_ov017_021b3780(task) != 0) {
             QueuePartyMemberModelFiles_ov017_021b38c8(task);
             task->step_a_ = 3;
         }
@@ -185,7 +185,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
                     if (companionRecordCopy != 0) {
                         memcpy(companionRecordCopy, companionRecord, Enum_ov017_021b2fac_36);
                         partyMemberBase->pNPCCompanionRecord_1c4_ = (unsigned char*)companionRecordCopy;
-                        func_ov017_02191508(task->memberIndex_8_, companionRecordCopy);
+                        ApplyNPCCompanionRecord_ov017_02191508(task->memberIndex_8_, companionRecordCopy);
                     }
                 }
             }

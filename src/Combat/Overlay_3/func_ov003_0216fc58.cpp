@@ -10,8 +10,8 @@ struct Struct_0201099c_3;
 
 struct Struct_ov003_0216fc58 {
     char unknown_0_[0xac];
-    short unknown_ac_;
-    short unknown_ae_;
+    short tileX_ac_;
+    short tileY_ae_;
 };
 
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
@@ -38,131 +38,131 @@ extern "C" void* func_ov023_021e2ca8(void* arg0, void* arg1, int arg2, int arg3)
 extern "C" void* func_ov023_021e2cc8(void* arg0, void* arg1, int arg2, int arg3);
 
 #if defined(jpn)
-// USA: func_ov003_0216fc58
-extern "C" ARM void func_ov003_0216fc58(char* arg0, int arg1, int arg2) {
-    char* var0 = *(char**)(arg0 + 0x3c);
-    if (var0 == 0) {
+// USA: OpenGuestMenu_ov003_0216fc58
+extern "C" ARM void OpenGuestMenu_ov003_0216fc58(char* guestList, int isInRoyalSuite, int entryIndex) {
+    char* windowManager = *(char**)(guestList + 0x3c);
+    if (windowManager == 0) {
         return;
     }
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)var0, 0, 1);
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)windowManager, 0, 1);
 
-    (*(char**)(arg0 + 0x3c))[0xb1] = 0;
+    (*(char**)(guestList + 0x3c))[0xb1] = 0;
 
-    var0 = *(char**)(arg0 + 0x3c);
-    *(short*)(var0 + 0xa0) = 0x11;
-    *(short*)(var0 + 0xa2) = 9;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa0) = 0x11;
+    *(short*)(windowManager + 0xa2) = 9;
 
-    var0 = *(char**)(arg0 + 0x3c);
-    *(short*)(var0 + 0xa4) = 6;
-    *(short*)(var0 + 0xa6) = 6;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa4) = 6;
+    *(short*)(windowManager + 0xa6) = 6;
 
-    var0 = *(char**)(arg0 + 0x3c);
-    *(short*)(var0 + 0xa8) = 0;
-    *(short*)(var0 + 0xaa) = 0xe;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa8) = 0;
+    *(short*)(windowManager + 0xaa) = 0xe;
 
-    var0 = *(char**)(arg0 + 0x3c);
-    *(short*)(var0 + 0xac) = 0xa;
-    *(short*)(var0 + 0xae) = 0x10;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0x10;
 
-    (*(char**)(arg0 + 0x3c))[0xb5] = 1;
+    (*(char**)(guestList + 0x3c))[0xb5] = 1;
 
-    EnableTouchMenuCursor_0205cef8(*(char**)(arg0 + 0x3c));
+    EnableTouchMenuCursor_0205cef8(*(char**)(guestList + 0x3c));
 
-    char var1[0x200];
-    char var2[0x80];
-    __clear(var1, 0x200);
-    __clear(var2, 0x80);
-    AppendFrameTag_02041c08(var1, arg2, 8, 5, 5, 5);
+    char menuText[0x200];
+    char entryText[0x80];
+    __clear(menuText, 0x200);
+    __clear(entryText, 0x80);
+    AppendFrameTag_02041c08(menuText, entryIndex, 8, 5, 5, 5);
 
-    if (arg1) {
-        sprintf(var2, data_ov003_0217ea90, ((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xdc)))->GetString(6));
+    if (isInRoyalSuite) {
+        sprintf(entryText, data_ov003_0217ea90, ((StringList*)((struct Struct_0201099c_3*)(guestList + 0xdc)))->GetString(6));
     } else {
-        sprintf(var2, data_ov003_0217ea90, ((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xdc)))->GetString(5));
+        sprintf(entryText, data_ov003_0217ea90, ((StringList*)((struct Struct_0201099c_3*)(guestList + 0xdc)))->GetString(5));
     }
-    AppendText_02042058(var1, var2);
-    sprintf(var2, data_ov003_0217eaac, ((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xdc)))->GetString(7));
-    AppendText_02042058(var1, var2);
-    sprintf(var2, data_ov003_0217eabf, data_ov003_0217ea6f);
-    AppendText_02042058(var1, var2);
+    AppendText_02042058(menuText, entryText);
+    sprintf(entryText, data_ov003_0217eaac, ((StringList*)((struct Struct_0201099c_3*)(guestList + 0xdc)))->GetString(7));
+    AppendText_02042058(menuText, entryText);
+    sprintf(entryText, data_ov003_0217eabf, data_ov003_0217ea6f);
+    AppendText_02042058(menuText, entryText);
 
-    OpenTextWindow_0205d304(*(char**)(arg0 + 0x3c), var1, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(*(char**)(guestList + 0x3c), menuText, 0, 0, 0, 1, 0);
 
-    var0 = *(char**)(arg0 + 0x3c);
-    *(int*)(var0 + 0x8) = 1;
-    *(int*)(var0 + 0x58) = 1;
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var0 + 0x4), 1, 3, 0);
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var0 + 0x54), 1, 3, 0);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + 0x4), 3);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var0 + 0x54), 3);
+    windowManager = *(char**)(guestList + 0x3c);
+    *(int*)(windowManager + 0x8) = 1;
+    *(int*)(windowManager + 0x58) = 1;
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(windowManager + 0x4), 1, 3, 0);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(windowManager + 0x54), 1, 3, 0);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(windowManager + 0x4), 3);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(windowManager + 0x54), 3);
 }
 #else
-// USA: func_ov003_0216fc58
-extern "C" ARM void func_ov003_0216fc58(char* arg0, int arg1, int arg2) {
-    char* var3 = *(char**)(arg0 + 0x3c);
-    if (var3 == 0) {
+// USA: OpenGuestMenu_ov003_0216fc58
+extern "C" ARM void OpenGuestMenu_ov003_0216fc58(char* guestList, int isInRoyalSuite, int entryIndex) {
+    char* windowManager = *(char**)(guestList + 0x3c);
+    if (windowManager == 0) {
         return;
     }
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)var3, 0, 1);
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)windowManager, 0, 1);
 
-    (*(char**)(arg0 + 0x3c))[0xb1] = 0;
+    (*(char**)(guestList + 0x3c))[0xb1] = 0;
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(short*)(var3 + 0xa0) = 0x11;
-    *(short*)(var3 + 0xa2) = 9;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa0) = 0x11;
+    *(short*)(windowManager + 0xa2) = 9;
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(short*)(var3 + 0xa4) = 6;
-    *(short*)(var3 + 0xa6) = 6;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa4) = 6;
+    *(short*)(windowManager + 0xa6) = 6;
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(short*)(var3 + 0xa8) = 0xc;
-    *(short*)(var3 + 0xaa) = 0xe;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa8) = 0xc;
+    *(short*)(windowManager + 0xaa) = 0xe;
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(short*)(var3 + 0xac) = 0xa;
-    *(short*)(var3 + 0xae) = 0x10;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0x10;
 
-    (*(char**)(arg0 + 0x3c))[0xb5] = 1;
+    (*(char**)(guestList + 0x3c))[0xb5] = 1;
 
-    EnableTouchMenuCursor_0205cef8(*(char**)(arg0 + 0x3c));
+    EnableTouchMenuCursor_0205cef8(*(char**)(guestList + 0x3c));
 
-    char var4[0x200];
-    __clear(var4, 0x200);
-    AppendFrameTag_02041c08(var4, arg2, 8, 5, 5, 5);
+    char menuText[0x200];
+    __clear(menuText, 0x200);
+    AppendFrameTag_02041c08(menuText, entryIndex, 8, 5, 5, 5);
 
-    short var5 = func_ov003_0216df38(var4, (struct Struct_0201099c_3*)(arg0 + 0xdc), arg1);
+    short tileWidth = func_ov003_0216df38(menuText, (struct Struct_0201099c_3*)(guestList + 0xdc), isInRoyalSuite);
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(short*)(var3 + 0xa4) = (short)((0x20 - var5) >> 1);
-    *(short*)(var3 + 0xa6) = 6;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa4) = (short)((0x20 - tileWidth) >> 1);
+    *(short*)(windowManager + 0xa6) = 6;
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(short*)(var3 + 0xa0) = var5;
-    *(short*)(var3 + 0xa2) = 9;
+    windowManager = *(char**)(guestList + 0x3c);
+    *(short*)(windowManager + 0xa0) = tileWidth;
+    *(short*)(windowManager + 0xa2) = 9;
 
-    OpenTextWindow_0205d304(*(char**)(arg0 + 0x3c), var4, 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(*(char**)(guestList + 0x3c), menuText, 0, 0, 0, 1, 0, 0);
 
-    var3 = *(char**)(arg0 + 0x3c);
-    *(int*)(var3 + 0x8) = 1;
-    *(int*)(var3 + 0x58) = 1;
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var3 + 0x4), 1, 3, 0);
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(var3 + 0x54), 1, 3, 0);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var3 + 0x4), 3);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(var3 + 0x54), 3);
+    windowManager = *(char**)(guestList + 0x3c);
+    *(int*)(windowManager + 0x8) = 1;
+    *(int*)(windowManager + 0x58) = 1;
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(windowManager + 0x4), 1, 3, 0);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(windowManager + 0x54), 1, 3, 0);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(windowManager + 0x4), 3);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(windowManager + 0x54), 3);
 
-    struct Struct_ov003_0216fc58* var6 = FindTextWindow_0205d81c(*(struct TextWindowManager_0205d81c**)(arg0 + 0x3c), 0);
-    if (var6 == 0) {
+    struct Struct_ov003_0216fc58* textWindow = FindTextWindow_0205d81c(*(struct TextWindowManager_0205d81c**)(guestList + 0x3c), 0);
+    if (textWindow == 0) {
         return;
     }
 
-    short var7 = var6->unknown_ac_ * 8;
-    short var8 = var6->unknown_ae_ * 8;
-    short var9 = 0x16;
-    for (int var10 = 0; var10 < 3; var10++, var9++) {
-        short var11, var12, var13, var14;
-        GetTextWindowEntryRect_0204c610((struct TextWindow_0204c610*)var6, (short)var10, &var11, &var12, &var13, &var14);
-        func_ov023_021e2ca8(*(void**)(arg0 + 0xd4), (void*)var9, (short)(var11 + var7), (short)(var12 + var8));
-        func_ov023_021e2cc8(*(void**)(arg0 + 0xd4), (void*)var9, var13, var14);
+    short windowX = textWindow->tileX_ac_ * 8;
+    short windowY = textWindow->tileY_ae_ * 8;
+    short groupId = 0x16;
+    for (int i = 0; i < 3; i++, groupId++) {
+        short entryX, entryY, entryWidth, entryHeight;
+        GetTextWindowEntryRect_0204c610((struct TextWindow_0204c610*)textWindow, (short)i, &entryX, &entryY, &entryWidth, &entryHeight);
+        func_ov023_021e2ca8(*(void**)(guestList + 0xd4), (void*)groupId, (short)(entryX + windowX), (short)(entryY + windowY));
+        func_ov023_021e2cc8(*(void**)(guestList + 0xd4), (void*)groupId, entryWidth, entryHeight);
     }
 }
 #endif

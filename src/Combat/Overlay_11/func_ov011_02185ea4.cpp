@@ -27,7 +27,7 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" ARM int func_ov023_021fb534(void* arg0, void* arg1, int arg2, int arg3, unsigned int arg4, int arg5);
+extern "C" ARM int InitOBJSPRSpriteMenuObject_ov023_021fb534(void* object, void* menu, int id, int heapId, unsigned int fileName, int isSubScreen);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov011_02185ea4(struct Struct_ov011_02185ea4_3* arg0) {
     ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)var8 + 0x54)))->Reset();
     memcpy(var6, &var7, sizeof(Struct_ov011_02185ea4_2));
 
-    if (func_ov023_021fb534(var6, var4, var0, var1, var2, var3) == 0) {
+    if (InitOBJSPRSpriteMenuObject_ov023_021fb534(var6, var4, var0, var1, var2, var3) == 0) {
         ((SPRSprite::Names*)(&var7.unknown_20_.unknown_54_))->Reset();
         return 0;
     }

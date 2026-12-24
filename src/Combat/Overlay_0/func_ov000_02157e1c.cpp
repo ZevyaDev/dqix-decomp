@@ -38,8 +38,8 @@ extern float data_ov000_02182ad4[];
 extern float data_ov000_02182bd4[];
 
 extern "C" int CollectCombatantIndices_ov000_02153e40(struct Random* battle, short* indices, int maxCount, int filterFlags);
-extern "C" void func_ov000_0215cac8(struct Random* arg0, short* arg1, int arg2, short arg3,
-                                    unsigned short* arg4, unsigned char* arg5);
+extern "C" void AddCombatantMessagesAction_ov000_0215cac8(struct Random* battle, short* combatantIndices, int combatantCount, short actionId,
+                                    unsigned short* messageIds, unsigned char* messageCounts);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 int NextRandomMax(struct Random* random, int max);
 extern "C" void func_02088dc8(unsigned char* arg0);
@@ -193,6 +193,6 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
     }
 
     if (wornOffCount > 0) {
-        func_ov000_0215cac8(battle, wornOffIndices, wornOffCount, 0x3a8, messageIds, messageCounts);
+        AddCombatantMessagesAction_ov000_0215cac8(battle, wornOffIndices, wornOffCount, 0x3a8, messageIds, messageCounts);
     }
 }

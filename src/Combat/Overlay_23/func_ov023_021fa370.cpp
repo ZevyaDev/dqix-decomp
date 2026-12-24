@@ -17,26 +17,26 @@ extern char gDataPathPrefix_ov023_021feb30[];
 
 struct Struct_ov023_021fa370 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 
 struct Struct_ov023_021fa370_2 {
     char unknown_0_[0x10];
-    char* unknown_10_;
+    char* pFileName_10_;
     char unknown_14_[0x28 - 0x14];
 #if defined(jpn)
 
 #else
-    char* unknown_28_;
+    char* pArchiveFileName_28_;
 #endif
 
     char unknown_2c_[0x2c - 0x2c];
-    unsigned char unknown1_2c_;
+    unsigned char genderMode_2c_;
 };
 
 struct Struct_ov023_021fa370_3 {
     char unknown_0_[0x1c];
-    int unknown_1c_;
+    int state_1c_;
 };
 
 struct Struct_ov023_021fa370_4 {
@@ -46,72 +46,72 @@ struct Struct_ov023_021fa370_4 {
     char unknown1_0_[0x150];
 #endif
 
-    struct Struct_ov023_021fa370* unknown_150_;
+    struct Struct_ov023_021fa370* pPartyMemberData_150_;
 };
 
-// USA: func_ov023_021fa370
-extern "C" ARM int func_ov023_021fa370(struct Struct_ov023_021fa370_2* arg0, void* arg1) {
-    void* var0;
-    int var1;
-    int var2;
-    int var3;
-    char var4[0x20];
-    char var5[0x40];
+// USA: QueueStringListMenuObjectLoad_ov023_021fa370
+extern "C" ARM int QueueStringListMenuObjectLoad_ov023_021fa370(struct Struct_ov023_021fa370_2* object, void* menu) {
+    void* objectList;
+    int loadTaskId;
+    int loaderAddress;
+    int gender;
+    char fileName[0x20];
+    char path[0x40];
 
-    var0 = GetMenuObjectList_ov011_021849c8(arg1);
-    var1 = GetMenuLoadTaskId_ov023_021f6bb8((struct MenuObjectList_021f6bb8*)var0);
-    if (var1 >= 0) goto earlyOut;
+    objectList = GetMenuObjectList_ov011_021849c8(menu);
+    loadTaskId = GetMenuLoadTaskId_ov023_021f6bb8((struct MenuObjectList_021f6bb8*)objectList);
+    if (loadTaskId >= 0) goto earlyOut;
 
-    var2 = (int)BackgroundLoader::GetInstance();
-    var3 = 0;
-    if (arg0->unknown1_2c_ == 1) {
-        GameState* var6 = GameState::GetInstance();
-        int var7 = GetProtagonistObjectIndex_020100a8(var6);
-        struct Struct_ov023_021fa370_4* var8 = (struct Struct_ov023_021fa370_4*)var6->GetPartyMemberByIndex(var7);
-        if (var8 != 0) {
-            var3 = var8->unknown_150_->unknown_49c_0_;
+    loaderAddress = (int)BackgroundLoader::GetInstance();
+    gender = 0;
+    if (object->genderMode_2c_ == 1) {
+        GameState* gameState = GameState::GetInstance();
+        int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
+        struct Struct_ov023_021fa370_4* protagonist = (struct Struct_ov023_021fa370_4*)gameState->GetPartyMemberByIndex(protagonistIndex);
+        if (protagonist != 0) {
+            gender = protagonist->pPartyMemberData_150_->gender_49c_0_;
         }
-    } else if (arg0->unknown1_2c_ == 2) {
-    } else if (arg0->unknown1_2c_ == 3) {
-        var3 = 1;
+    } else if (object->genderMode_2c_ == 2) {
+    } else if (object->genderMode_2c_ == 3) {
+        gender = 1;
     }
 
 #if defined(jpn)
-    sprintf(var4, arg0->unknown_10_, var3);
+    sprintf(fileName, object->pFileName_10_, gender);
 
 #else
-    if (arg0->unknown_28_ != 0) {
-        sprintf(var4, arg0->unknown_28_, var3);
+    if (object->pArchiveFileName_28_ != 0) {
+        sprintf(fileName, object->pArchiveFileName_28_, gender);
     } else {
-        sprintf(var4, arg0->unknown_10_, var3);
+        sprintf(fileName, object->pFileName_10_, gender);
     }
 
 #endif
-    __clear(var5, 0x40);
-    if (strncmp(var5, gDataPathPrefix_ov023_021feb30, 5) != 0) {
-        strcpy(var5, gDataPathPrefix_ov023_021feb30);
+    __clear(path, 0x40);
+    if (strncmp(path, gDataPathPrefix_ov023_021feb30, 5) != 0) {
+        strcpy(path, gDataPathPrefix_ov023_021feb30);
     }
-    strcat(var5, var4);
+    strcat(path, fileName);
 
     {
-        int var9;
+        int queuedTaskId;
 #if defined(jpn)
-        var9 = ((BackgroundLoader*)(var2))->QueueLoadFile(var5, (SafeAllocator*)0);
+        queuedTaskId = ((BackgroundLoader*)(loaderAddress))->QueueLoadFile(path, (SafeAllocator*)0);
 
 #else
-        if (arg0->unknown_28_ != 0) {
-            memset(var4, 0, 0x20);
-            sprintf(var4, arg0->unknown_10_, var3);
-            var9 = ((BackgroundLoader*)(var2))->QueueLoadFileInGP2((const char*)((int)var5), (const char*)((int)var4), (SafeAllocator*)(0));
+        if (object->pArchiveFileName_28_ != 0) {
+            memset(fileName, 0, 0x20);
+            sprintf(fileName, object->pFileName_10_, gender);
+            queuedTaskId = ((BackgroundLoader*)(loaderAddress))->QueueLoadFileInGP2((const char*)((int)path), (const char*)((int)fileName), (SafeAllocator*)(0));
         } else {
-            var9 = ((BackgroundLoader*)(var2))->QueueLoadFile((const char*)((int)var5), (SafeAllocator*)(0));
+            queuedTaskId = ((BackgroundLoader*)(loaderAddress))->QueueLoadFile((const char*)((int)path), (SafeAllocator*)(0));
         }
 
 #endif
-        SetMenuLoadTaskId_ov023_021f6bb0(var0, var9);
+        SetMenuLoadTaskId_ov023_021f6bb0(objectList, queuedTaskId);
     }
     return 1;
 
 earlyOut:
-    return ((struct Struct_ov023_021fa370_3*)arg0)->unknown_1c_;
+    return ((struct Struct_ov023_021fa370_3*)object)->state_1c_;
 }

@@ -72,7 +72,7 @@ extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov009_0218aa28;
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02197a64_5* gameResources, Struct_ov017_02197a64* candidate);
-extern "C" void func_ov017_02198f84(Struct_ov017_02197a64_5* arg0);
+extern "C" void OpenPromptDoors_ov017_02198f84(Struct_ov017_02197a64_5* gameResources);
 
 #define FACING_LIMIT ((int)(0.8f * 4096.0f))
 
@@ -168,6 +168,6 @@ extern "C" ARM void UpdateDoorInteraction_ov017_02197a64(Struct_ov017_02197a64_5
         SubmitInteractionPrompt_ov017_0219b33c(gameResources, &prompt);
     }
     if (isOpening) {
-        func_ov017_02198f84(gameResources);
+        OpenPromptDoors_ov017_02198f84(gameResources);
     }
 }

@@ -13,9 +13,9 @@ struct Struct_ov004_021660f4_2 {
     short shownQuestCount_4c_;
 };
 #if defined(jpn)
-struct Struct_ov004_0217101c { unsigned int unknown_0_; struct Struct_ov004_021660f4_2* unknown_4_; };
+struct Struct_ov004_0217101c { unsigned int unknown_0_; struct Struct_ov004_021660f4_2* pQuestList_4_; };
 extern Struct_ov004_0217101c gQuestList_ov004_0217101c;
-#define CONTEXT_VALUE gQuestList_ov004_0217101c.unknown_4_
+#define CONTEXT_VALUE gQuestList_ov004_0217101c.pQuestList_4_
 #else
 extern struct Struct_ov004_021660f4_2* gQuestList_ov004_0217101c;
 #define CONTEXT_VALUE gQuestList_ov004_0217101c

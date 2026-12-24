@@ -12,7 +12,7 @@ struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" int func_ov003_0217f278(int* arg0);
 
-extern "C" void func_ov003_02171fe8(void* arg0, void* arg1, void* arg2, int arg3, unsigned char arg4);
+extern "C" void ReceiveGuestRecord_ov003_02171fe8(void* tagMode, void* senderIndex, void* recordChunk, int chunkSize, unsigned char chunkOffset);
 
 struct Struct_ov017_021d0f94 {
     unsigned char unknown_0_[0x4];
@@ -34,5 +34,5 @@ extern "C" ARM void func_ov017_021d0f94(void* arg0, struct Struct_ov017_021d0f94
     int var3 = func_ov003_0217f278(var2);
     if (var3 == 0) return;
 
-    func_ov003_02171fe8((char*)var3 + Enum_ov017_021d0f94_2016, arg0, &arg1->unknown_7_, arg1->unknown_6_0_, arg1->unknown_5_);
+    ReceiveGuestRecord_ov003_02171fe8((char*)var3 + Enum_ov017_021d0f94_2016, arg0, &arg1->unknown_7_, arg1->unknown_6_0_, arg1->unknown_5_);
 }

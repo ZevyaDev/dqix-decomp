@@ -150,7 +150,7 @@ extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" int func_0206e558(void* arg0);
-extern "C" int func_ov017_0219c774(Struct_ov017_0219d250_6* arg0, int arg1, int arg2);
+extern "C" int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219d250_6* zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 extern "C" void* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(void* noticeQueue, int noticeId, int arg2, int memberIndex);
 extern "C" void func_0203e074(char*);
@@ -189,7 +189,7 @@ extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 struct Struct_0205859c;
 extern "C" void func_0205859c(Struct_0205859c*);
 extern "C" void func_ov017_0219e234(Struct_ov017_0219d250_5*, Struct_ov017_0219d250_7*, Struct_ov017_0219d250_6*, void*);
-extern "C" void func_ov017_0219fda0(Struct_ov017_0219d250_5* arg0);
+extern "C" void SetUpSingleActiveZone_ov017_0219fda0(Struct_ov017_0219d250_5* gameResources);
 extern "C" void func_ov017_0219fec0(void* arg0);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -300,7 +300,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
                 }
                 if (isUnloadCheckNeeded) {
                     int isFlagDataChanged = func_0206e558(flagManager) ? 1 : 0;
-                    int isTimeOfDayChanged = func_ov017_0219c774(zoneMap, 1, 0);
+                    int isTimeOfDayChanged = SyncDayTimerWithHost_ov017_0219c774(zoneMap, 1, 0);
                     isFieldUnloadForced = (isFlagDataChanged | isTimeOfDayChanged) ? 1 : 0;
                 }
                 if (isFieldUnloadForced) {
@@ -413,7 +413,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         SetFlags04((GameResources*)gameResources, 1);
     }
     if ((previousZoneMap == NULL || previousZoneMap->zoneId_0_ != 3) && zoneMap->zoneId_0_ == 3) {
-        func_ov017_0219fda0(gameResources);
+        SetUpSingleActiveZone_ov017_0219fda0(gameResources);
     } else if (previousZoneMap != NULL && previousZoneMap->zoneId_0_ == 3 && zoneMap->zoneId_0_ != 3) {
         func_ov017_0219fec0(gameResources);
     }

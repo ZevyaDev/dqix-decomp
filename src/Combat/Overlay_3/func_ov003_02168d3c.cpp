@@ -9,7 +9,7 @@ struct MessageWindow_020465c0;
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" int AppendText_02042058(char*, const char*);
-extern "C" void func_ov003_0216abd8(void*, char*);
+extern "C" void AppendBankBalanceText_ov003_0216abd8(void*, char*);
 extern "C" void func_ov003_02169c3c(void*);
 extern "C" int RunBankAmountEntry_ov003_02169eec(void*, void*);
 extern "C" void ClearMessageParams_02046380(void*);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
                 memset(bank->pTextBuffer_7c_,0,Enum_ov003_02168d3c_2400);
                 int depositRefusalText=((int)((StringList*)((Struct_0201099c_3*)bank->stringList_64_))->GetString(depositRefusalMessageId));
                 AppendText_02042058(bank->pTextBuffer_7c_,(const char*)depositRefusalText);
-                func_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
+                AppendBankBalanceText_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
                 inline_ov003_02168d3c(messageWindow,(int)bank->pTextBuffer_7c_);
                 bank->step_4e8_=3;
                 return;
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
                 memset(bank->pTextBuffer_7c_,0,Enum_ov003_02168d3c_2400);
                 int withdrawalRefusalText=((int)((StringList*)((Struct_0201099c_3*)bank->stringList_64_))->GetString(withdrawalRefusalMessageId));
                 AppendText_02042058(bank->pTextBuffer_7c_,(const char*)withdrawalRefusalText);
-                func_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
+                AppendBankBalanceText_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
                 inline_ov003_02168d3c(messageWindow,(int)bank->pTextBuffer_7c_);
                 bank->step_4e8_=3;
                 return;
@@ -145,7 +145,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
             memset(bank->pTextBuffer_7c_,0,Enum_ov003_02168d3c_2400);
             int cancelText=((int)((StringList*)((Struct_0201099c_3*)bank->stringList_64_))->GetString(0x406));
             AppendText_02042058(bank->pTextBuffer_7c_,(const char*)cancelText);
-            func_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
+            AppendBankBalanceText_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
             inline_ov003_02168d3c(messageWindow,(int)bank->pTextBuffer_7c_);
             bank->step_4e8_++;
             return;
@@ -185,7 +185,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
             SetMessageNumberWidth_020465f0((unsigned char*)messageWindow,0,0);
             int completedText=((int)((StringList*)((Struct_0201099c_3*)bank->stringList_64_))->GetString((short)(resultMessageId+1)));
             inline_ov003_02168d3c_2(messageWindow,completedText,bank->pTextBuffer_7c_);
-            func_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
+            AppendBankBalanceText_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
             inline_ov003_02168d3c(messageWindow,(int)bank->pTextBuffer_7c_);
             bank->step_4e8_++;
         } else if(isOverLimit) {
@@ -194,7 +194,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
             SetMessageNumberWidth_020465f0((unsigned char*)messageWindow,0,0);
             int overLimitText=((int)((StringList*)((Struct_0201099c_3*)bank->stringList_64_))->GetString(resultMessageId));
             inline_ov003_02168d3c_2(messageWindow,overLimitText,bank->pTextBuffer_7c_);
-            func_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
+            AppendBankBalanceText_ov003_0216abd8(bank,bank->pTextBuffer_7c_);
             inline_ov003_02168d3c(messageWindow,(int)bank->pTextBuffer_7c_);
             bank->step_4e8_++;
         } else {

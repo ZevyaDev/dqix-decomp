@@ -14,7 +14,7 @@ struct Struct_ov023_021dcb70;
 extern "C" unsigned char func_ov023_021dcb70(struct Struct_ov023_021dcb70* arg0);
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_ov023_021dde00(void* arg0);
+extern "C" void DrawItemInfoPanelItemName_ov023_021dde00(void* panel);
 extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
 
 
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov023_021dfc90(void* arg0) {
         }
         *(int*)((char*)arg0 + Enum_ov023_021dfc90_1888) = 0;
         *(int*)((char*)arg0 + Enum_ov023_021dfc90_1896) = 0;
-        func_ov023_021dde00(arg0);
+        DrawItemInfoPanelItemName_ov023_021dde00(arg0);
         func_ov023_021dbd10((char*)arg0 + 0xcc, *(void**)((char*)arg0 + 0x50));
         *(void**)((char*)arg0 + 0x4c) = *(void**)((char*)arg0 + 0x50);
         *(void**)((char*)arg0 + 0x50) = 0;

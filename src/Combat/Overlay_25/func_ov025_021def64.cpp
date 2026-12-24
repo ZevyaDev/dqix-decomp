@@ -6,10 +6,10 @@ struct Struct_02033834;
 struct Struct_ov025_021def64;
 
 struct Struct_ov025_021def64_2 {
-    int unknown_0_;
+    int coordinate_0_;
     struct Struct_ov025_021def64_2* unknown_4_;
     struct Struct_ov025_021def64_2* pNext_8_;
-    GameObject* unknown_c_;
+    GameObject* pCombatant_c_;
 };
 
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
@@ -28,180 +28,180 @@ struct Struct_ov025_021def64_3 {
 #else
     char unknown1_0_[0x29c];
 #endif
-    void* unknown_29c_;
+    void* pBattle_29c_;
 };
 
-// USA: func_ov025_021def64
-extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, int arg1, int arg2) {
-    struct Struct_ov025_021def64_2 var0[16];
-    struct Struct_ov025_021def64_2 var1[16];
-    int var2[16];
-    GameObject* var3[16];
-    GameState* var4 = GameState::GetInstance();
-    int var5 = CollectObjectIndicesBySelector_ov000_021820bc(arg0->unknown_29c_, arg1, arg2, (int)var2);
-    if (var5 == 0) return;
+// USA: GatherCombatantsAtCenter_ov025_021def64
+extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_021def64_3* battleScene, int action, int selector) {
+    struct Struct_ov025_021def64_2 xNodes[16];
+    struct Struct_ov025_021def64_2 zNodes[16];
+    int combatantIndices[16];
+    GameObject* combatants[16];
+    GameState* gameState = GameState::GetInstance();
+    int combatantCount = CollectObjectIndicesBySelector_ov000_021820bc(battleScene->pBattle_29c_, action, selector, (int)combatantIndices);
+    if (combatantCount == 0) return;
 
-    int var6 = 0;
-    int var7;
-    for (var7 = 0; var7 < var5; var7++) {
-        var3[var6] = var4->GetCombatantByIndex(var2[var7]);
-        if (var3[var6] == NULL) continue;
-        GameObject* var8 = var3[var7];
-        var8->obj3D_.position_ = func_02049c08((struct Struct_02049c08_2*)var8);
-        SetFacingInstantly_02033874((struct Struct_02033834*)var8, 0);
-        var6++;
+    int placedCount = 0;
+    int i;
+    for (i = 0; i < combatantCount; i++) {
+        combatants[placedCount] = gameState->GetCombatantByIndex(combatantIndices[i]);
+        if (combatants[placedCount] == NULL) continue;
+        GameObject* placedCombatant = combatants[i];
+        placedCombatant->obj3D_.position_ = func_02049c08((struct Struct_02049c08_2*)placedCombatant);
+        SetFacingInstantly_02033874((struct Struct_02033834*)placedCombatant, 0);
+        placedCount++;
     }
-    var5 = var6;
+    combatantCount = placedCount;
 
     {
-        int var9;
-        int var10;
-        int var11;
-        struct Struct_ov025_021def64_2* var12;
-        struct Struct_ov025_021def64_2* var13;
-        fix32_t var14;
-        int var15;
-        int var16;
-        int var17;
-        struct Struct_ov025_021def64_2* var18;
-        struct Struct_ov025_021def64_2* var19;
-        int var20;
-        int var21;
-        for (var7 = 0; var7 < var5; var7++) {
-            ResetSortedListNode_ov025_021df554(&var0[var7]);
-            GameObject* var22 = var3[var7];
-            var0[var7].unknown_0_ = func_02049c08((struct Struct_02049c08_2*)var22).x;
-            var0[var7].unknown_c_ = var22;
+        int xGapIndex;
+        int xGapSum;
+        int xRadiusSum;
+        struct Struct_ov025_021def64_2* firstXNode;
+        struct Struct_ov025_021def64_2* nextXNode;
+        fix32_t xGapScale;
+        int xCursor;
+        int xNodeRadius;
+        int xGap;
+        struct Struct_ov025_021def64_2* xNode;
+        struct Struct_ov025_021def64_2* lastXNode;
+        int xSpan;
+        int xInsertIndex;
+        for (i = 0; i < combatantCount; i++) {
+            ResetSortedListNode_ov025_021df554(&xNodes[i]);
+            GameObject* xCombatant = combatants[i];
+            xNodes[i].coordinate_0_ = func_02049c08((struct Struct_02049c08_2*)xCombatant).x;
+            xNodes[i].pCombatant_c_ = xCombatant;
         }
-        var12 = &var0[0];
-        for (var21 = 1; var21 < var5; var21++) {
-            var12 = func_ov025_021df568(var12, &var0[var21]);
+        firstXNode = &xNodes[0];
+        for (xInsertIndex = 1; xInsertIndex < combatantCount; xInsertIndex++) {
+            firstXNode = func_ov025_021df568(firstXNode, &xNodes[xInsertIndex]);
         }
-        var19 = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)var12);
-        var20 = (var19->unknown_0_ + var19->unknown_c_->obj3D_.GetRadius() / 2) - (var12->unknown_0_ - var12->unknown_c_->obj3D_.GetRadius() / 2);
-        if (var20 > 0x4000 && var6 > 1) {
-            int var23[16];
-            var10 = 0;
-            var11 = 0;
-            var18 = var12;
-            var9 = 0;
-            for (; (var13 = var18->pNext_8_) != NULL; var18 = var18->pNext_8_) {
-                var16 = var18->unknown_c_->obj3D_.GetRadius();
-                var17 = (var13->unknown_0_ - var18->unknown_0_) - (var13->unknown_c_->obj3D_.GetRadius() / 2 + var16 / 2);
-                var23[var9] = var17;
-                var10 += var17;
-                var9++;
+        lastXNode = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)firstXNode);
+        xSpan = (lastXNode->coordinate_0_ + lastXNode->pCombatant_c_->obj3D_.GetRadius() / 2) - (firstXNode->coordinate_0_ - firstXNode->pCombatant_c_->obj3D_.GetRadius() / 2);
+        if (xSpan > 0x4000 && placedCount > 1) {
+            int xGaps[16];
+            xGapSum = 0;
+            xRadiusSum = 0;
+            xNode = firstXNode;
+            xGapIndex = 0;
+            for (; (nextXNode = xNode->pNext_8_) != NULL; xNode = xNode->pNext_8_) {
+                xNodeRadius = xNode->pCombatant_c_->obj3D_.GetRadius();
+                xGap = (nextXNode->coordinate_0_ - xNode->coordinate_0_) - (nextXNode->pCombatant_c_->obj3D_.GetRadius() / 2 + xNodeRadius / 2);
+                xGaps[xGapIndex] = xGap;
+                xGapSum += xGap;
+                xGapIndex++;
             }
-            for (var18 = var12; var18 != NULL; var18 = var18->pNext_8_) {
-                var11 += var18->unknown_c_->obj3D_.GetRadius();
+            for (xNode = firstXNode; xNode != NULL; xNode = xNode->pNext_8_) {
+                xRadiusSum += xNode->pCombatant_c_->obj3D_.GetRadius();
             }
-            var14 = 0;
-            if (var11 < 0x4000 && var10 != 0) {
-                var14 = fix32_Divide(0x4000 - var11, var10);
+            xGapScale = 0;
+            if (xRadiusSum < 0x4000 && xGapSum != 0) {
+                xGapScale = fix32_Divide(0x4000 - xRadiusSum, xGapSum);
             }
-            var9 = 0;
-            var18 = var12;
-            var10 = 0;
-            while ((var18 = var18->pNext_8_) != NULL) {
-                var23[var9] = inline_02061c04_5(var23[var9], var14);
-                var10 += var23[var9];
-                var9++;
+            xGapIndex = 0;
+            xNode = firstXNode;
+            xGapSum = 0;
+            while ((xNode = xNode->pNext_8_) != NULL) {
+                xGaps[xGapIndex] = inline_02061c04_5(xGaps[xGapIndex], xGapScale);
+                xGapSum += xGaps[xGapIndex];
+                xGapIndex++;
             }
-            var15 = -((var11 + var10) / 2);
-            var9 = 0;
-            for (var18 = var12; var18 != NULL; var18 = var18->pNext_8_, var9++) {
-                var15 += var18->unknown_c_->obj3D_.GetRadius() / 2;
-                Vector3fix var24 = var18->unknown_c_->obj3D_.position_;
-                var24.x = var15;
-                var18->unknown_0_ = var15;
-                var18->unknown_c_->obj3D_.position_ = var24;
-                var15 += var18->unknown_c_->obj3D_.GetRadius() / 2;
-                var15 += var23[var9];
+            xCursor = -((xRadiusSum + xGapSum) / 2);
+            xGapIndex = 0;
+            for (xNode = firstXNode; xNode != NULL; xNode = xNode->pNext_8_, xGapIndex++) {
+                xCursor += xNode->pCombatant_c_->obj3D_.GetRadius() / 2;
+                Vector3fix xSpreadPosition = xNode->pCombatant_c_->obj3D_.position_;
+                xSpreadPosition.x = xCursor;
+                xNode->coordinate_0_ = xCursor;
+                xNode->pCombatant_c_->obj3D_.position_ = xSpreadPosition;
+                xCursor += xNode->pCombatant_c_->obj3D_.GetRadius() / 2;
+                xCursor += xGaps[xGapIndex];
             }
         } else {
-            int var25 = -((var12->unknown_0_ - var12->unknown_c_->obj3D_.GetRadius() / 2) + var20 / 2);
-            for (; var12 != NULL; var12 = var12->pNext_8_) {
-                Vector3fix var26 = var12->unknown_c_->obj3D_.position_;
-                var26.x += var25;
-                var12->unknown_c_->obj3D_.position_ = var26;
+            int xOffset = -((firstXNode->coordinate_0_ - firstXNode->pCombatant_c_->obj3D_.GetRadius() / 2) + xSpan / 2);
+            for (; firstXNode != NULL; firstXNode = firstXNode->pNext_8_) {
+                Vector3fix xShiftedPosition = firstXNode->pCombatant_c_->obj3D_.position_;
+                xShiftedPosition.x += xOffset;
+                firstXNode->pCombatant_c_->obj3D_.position_ = xShiftedPosition;
             }
         }
     }
 
     {
-        int var27;
-        int var28;
-        int var29;
-        struct Struct_ov025_021def64_2* var30;
-        struct Struct_ov025_021def64_2* var31;
-        int var32;
-        struct Struct_ov025_021def64_2* var33;
-        fix32_t var34;
-        int var35;
-        int var36;
-        int var37;
-        struct Struct_ov025_021def64_2* var38;
-        int var39;
-        for (var7 = 0; var7 < var5; var7++) {
-            ResetSortedListNode_ov025_021df554(&var1[var7]);
-            GameObject* var40 = var3[var7];
-            var1[var7].unknown_0_ = func_02049c08((struct Struct_02049c08_2*)var40).z;
-            var1[var7].unknown_c_ = var40;
+        int zGapIndex;
+        int zGapSum;
+        int zRadiusSum;
+        struct Struct_ov025_021def64_2* firstZNode;
+        struct Struct_ov025_021def64_2* lastZNode;
+        int zSpan;
+        struct Struct_ov025_021def64_2* nextZNode;
+        fix32_t zGapScale;
+        int zCursor;
+        int zNodeRadius;
+        int zGap;
+        struct Struct_ov025_021def64_2* zNode;
+        int zInsertIndex;
+        for (i = 0; i < combatantCount; i++) {
+            ResetSortedListNode_ov025_021df554(&zNodes[i]);
+            GameObject* zCombatant = combatants[i];
+            zNodes[i].coordinate_0_ = func_02049c08((struct Struct_02049c08_2*)zCombatant).z;
+            zNodes[i].pCombatant_c_ = zCombatant;
         }
-        var30 = &var1[0];
-        for (var39 = 1; var39 < var5; var39++) {
-            var30 = func_ov025_021df568(var30, &var1[var39]);
-            for (struct Struct_ov025_021def64_2* var41 = var30; var41 != NULL; var41 = var41->pNext_8_) {
+        firstZNode = &zNodes[0];
+        for (zInsertIndex = 1; zInsertIndex < combatantCount; zInsertIndex++) {
+            firstZNode = func_ov025_021df568(firstZNode, &zNodes[zInsertIndex]);
+            for (struct Struct_ov025_021def64_2* walkedZNode = firstZNode; walkedZNode != NULL; walkedZNode = walkedZNode->pNext_8_) {
             }
         }
-        var31 = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)var30);
-        var32 = (var31->unknown_0_ + var31->unknown_c_->obj3D_.GetRadius() / 2) - (var30->unknown_0_ - var30->unknown_c_->obj3D_.GetRadius() / 2);
-        if (var32 > 0x4000 && var6 > 1) {
-            int var42[16];
-            var28 = 0;
-            var29 = 0;
-            var38 = var30;
-            var27 = 0;
-            for (; (var33 = var38->pNext_8_) != NULL; var38 = var38->pNext_8_) {
-                var36 = var38->unknown_c_->obj3D_.GetRadius();
-                var37 = (var33->unknown_0_ - var38->unknown_0_) - (var33->unknown_c_->obj3D_.GetRadius() / 2 + var36 / 2);
-                var42[var27] = var37;
-                var28 += var37;
-                var27++;
+        lastZNode = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)firstZNode);
+        zSpan = (lastZNode->coordinate_0_ + lastZNode->pCombatant_c_->obj3D_.GetRadius() / 2) - (firstZNode->coordinate_0_ - firstZNode->pCombatant_c_->obj3D_.GetRadius() / 2);
+        if (zSpan > 0x4000 && placedCount > 1) {
+            int zGaps[16];
+            zGapSum = 0;
+            zRadiusSum = 0;
+            zNode = firstZNode;
+            zGapIndex = 0;
+            for (; (nextZNode = zNode->pNext_8_) != NULL; zNode = zNode->pNext_8_) {
+                zNodeRadius = zNode->pCombatant_c_->obj3D_.GetRadius();
+                zGap = (nextZNode->coordinate_0_ - zNode->coordinate_0_) - (nextZNode->pCombatant_c_->obj3D_.GetRadius() / 2 + zNodeRadius / 2);
+                zGaps[zGapIndex] = zGap;
+                zGapSum += zGap;
+                zGapIndex++;
             }
-            for (var38 = var30; var38 != NULL; var38 = var38->pNext_8_) {
-                var29 += var38->unknown_c_->obj3D_.GetRadius();
+            for (zNode = firstZNode; zNode != NULL; zNode = zNode->pNext_8_) {
+                zRadiusSum += zNode->pCombatant_c_->obj3D_.GetRadius();
             }
-            var34 = 0;
-            if (var29 < 0x4000 && var28 != 0) {
-                var34 = fix32_Divide(0x4000 - var29, var28);
+            zGapScale = 0;
+            if (zRadiusSum < 0x4000 && zGapSum != 0) {
+                zGapScale = fix32_Divide(0x4000 - zRadiusSum, zGapSum);
             }
-            var27 = 0;
-            var38 = var30;
-            var28 = 0;
-            while ((var38 = var38->pNext_8_) != NULL) {
-                var42[var27] = inline_02061c04_5(var42[var27], var34);
-                var28 += var42[var27];
-                var27++;
+            zGapIndex = 0;
+            zNode = firstZNode;
+            zGapSum = 0;
+            while ((zNode = zNode->pNext_8_) != NULL) {
+                zGaps[zGapIndex] = inline_02061c04_5(zGaps[zGapIndex], zGapScale);
+                zGapSum += zGaps[zGapIndex];
+                zGapIndex++;
             }
-            var35 = -((var29 + var28) / 2);
-            var27 = 0;
-            for (var38 = var30; var38 != NULL; var38 = var38->pNext_8_) {
-                var35 += var38->unknown_c_->obj3D_.GetRadius() / 2;
-                Vector3fix var43 = var38->unknown_c_->obj3D_.position_;
-                var43.z = var35;
-                var38->unknown_0_ = var35;
-                var38->unknown_c_->obj3D_.position_ = var43;
-                var35 += var38->unknown_c_->obj3D_.GetRadius() / 2;
-                var35 += var42[var27];
-                var27++;
+            zCursor = -((zRadiusSum + zGapSum) / 2);
+            zGapIndex = 0;
+            for (zNode = firstZNode; zNode != NULL; zNode = zNode->pNext_8_) {
+                zCursor += zNode->pCombatant_c_->obj3D_.GetRadius() / 2;
+                Vector3fix zSpreadPosition = zNode->pCombatant_c_->obj3D_.position_;
+                zSpreadPosition.z = zCursor;
+                zNode->coordinate_0_ = zCursor;
+                zNode->pCombatant_c_->obj3D_.position_ = zSpreadPosition;
+                zCursor += zNode->pCombatant_c_->obj3D_.GetRadius() / 2;
+                zCursor += zGaps[zGapIndex];
+                zGapIndex++;
             }
         } else {
-            int var44 = -((var30->unknown_0_ - var30->unknown_c_->obj3D_.GetRadius() / 2) + var32 / 2);
-            for (; var30 != NULL; var30 = var30->pNext_8_) {
-                Vector3fix var45 = var30->unknown_c_->obj3D_.position_;
-                var45.z += var44;
-                var30->unknown_c_->obj3D_.position_ = var45;
+            int zOffset = -((firstZNode->coordinate_0_ - firstZNode->pCombatant_c_->obj3D_.GetRadius() / 2) + zSpan / 2);
+            for (; firstZNode != NULL; firstZNode = firstZNode->pNext_8_) {
+                Vector3fix zShiftedPosition = firstZNode->pCombatant_c_->obj3D_.position_;
+                zShiftedPosition.z += zOffset;
+                firstZNode->pCombatant_c_->obj3D_.position_ = zShiftedPosition;
             }
         }
     }

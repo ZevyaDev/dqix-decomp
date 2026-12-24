@@ -118,7 +118,7 @@ struct Struct_ov002_02157634_4 {
 extern "C" struct Struct_ov002_02157634_7* FindItemData_020dedd0(struct Struct_ov002_02157634_5* itemTable, int itemId);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int func_0201b868(void* arg0, int arg1);
-extern "C" void func_ov017_021a6b9c(void* arg0, int arg1);
+extern "C" void QueueStarflightBoardingTask_ov017_021a6b9c(void* gameResources, int isSkyDestination);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void* GetParty_02010828(GameState* gameState);
@@ -180,7 +180,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
         case 0x56f0:
             if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
                 if (func_0201b868(zone, zoneId) != 0) {
-                    func_ov017_021a6b9c(GetGameResources(), 1);
+                    QueueStarflightBoardingTask_ov017_021a6b9c(GetGameResources(), 1);
                     menu->messageId_1c28_ = 0x7530;
                     menu->secondMessageId_1c2a_ = -1;
                     menu->nextWindowId_1bbc_ = Enum_ov002_02157634_43;

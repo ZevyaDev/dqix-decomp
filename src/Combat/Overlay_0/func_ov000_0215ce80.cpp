@@ -39,7 +39,7 @@ struct Struct_ov000_0215767c_2 {
     char unknown_8e16_[2];
     int unknown_8e18_;
     int unknown_8e1c_;
-    int unknown_8e20_;
+    int turnCount_8e20_;
     char unknown_8e24_[4];
     int unknown_8e28_;
     int unknown_8e2c_;
@@ -51,7 +51,7 @@ struct Struct_ov000_0215767c_2 {
     unsigned char unknown_8e44_[3];
     unsigned char unknown_8e47_;
     signed char unknown_8e48_;
-    unsigned char unknown_8e49_;
+    unsigned char surpriseSide_8e49_;
     short unknown_8e4a_;
     short unknown_8e4c_;
     short unknown_8e4e_;
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
     func_ov000_0215d090(arg0);
     arg0->unknown_8e18_ = 0;
     arg0->unknown_8e1c_ = 0;
-    arg0->unknown_8e20_ = 0;
+    arg0->turnCount_8e20_ = 0;
     arg0->unknown_8e47_ = 0;
     arg0->unknown_8e48_ = -1;
     arg0->unknown_8e28_ = 0;
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
     arg0->unknown_8e15_ = 0;
     arg0->unknown_8e3c_ = 1.0f;
     arg0->unknown_8e40_ = 1.0f;
-    arg0->unknown_8e49_ = 0;
+    arg0->surpriseSide_8e49_ = 0;
     memset(arg0->unknown_8e44_, 0, sizeof(arg0->unknown_8e44_));
     memset(arg0->unknown_8e84_, 0, sizeof(arg0->unknown_8e84_));
     arg0->unknown_81b0_ = 0;

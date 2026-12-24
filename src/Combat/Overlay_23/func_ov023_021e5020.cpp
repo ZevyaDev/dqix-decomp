@@ -76,7 +76,7 @@ struct Struct_ov023_021e5020_3
     char unknown_c1f_;
 };
 
-extern "C" void func_ov023_021e540c(Struct_ov023_021e5020_3* arg0);
+extern "C" void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e5020_3* model);
 extern "C" void func_ov023_021e5e68(Struct_ov023_021e5020_3* arg0, int arg1, int arg2);
 
 extern "C" const char gFemaleStandAnimationName_ov023_021fdce0[];
@@ -164,7 +164,7 @@ extern "C" ARM void UpdateCharacterModelLoad_ov023_021e5020(Struct_ov023_021e502
 
         if (!model->isLoading_c12_ && !model->hasStagedPalettes_c1e_)
         {
-            func_ov023_021e540c(model);
+            StageCharacterModelPalettes_ov023_021e540c(model);
             model->hasStagedPalettes_c1e_ = 1;
             model->isLoading_c12_ = 1;
         }

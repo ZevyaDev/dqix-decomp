@@ -4,13 +4,13 @@
 #include "World/Object3D.h"
 
 struct Struct_ov017_0218dfd8 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
 #if defined(jpn)
     char unknown_ac_[0x180 - sizeof(Object3D)];
 #else
     char unknown1_ac_[0x18c - sizeof(Object3D)];
 #endif
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 
 struct PotOrBarrel_0201777c {
@@ -33,19 +33,19 @@ struct Zone3D_02017098 {
 };
 
 struct Struct_ov017_0218dfd8_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_;
-    short unknown_2_;
+    short targetIndex_2_;
     unsigned char unknown_4_[4];
-    PotOrBarrel_0201777c* unknown_8_;
+    PotOrBarrel_0201777c* pPotOrBarrel_8_;
     int unknown_c_;
-    short unknown_10_;
+    short angleOffset_10_;
     unsigned short unknown_12_;
 };
 
 struct Struct_ov017_0218dfd8_3 {
     unsigned char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char isRunning_3_;
 };
 
 extern "C" Zone3D_02017098* GetZone3D_02012fe4(void);
@@ -58,69 +58,69 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(GameResources* gameResources, Struct_ov017_0218dfd8_2* candidate);
 
-// USA: func_ov017_0218dfd8
-extern "C" ARM int func_ov017_0218dfd8(Struct_ov017_0218dfd8* arg0) {
-    GameResources* var0 = GetGameResources();
-    if (((Struct_ov017_0218dfd8_3*)var0->unknown_ptr_array_36fc[4])->unknown_3_ != 0) {
+// USA: UpdatePotOrBarrelContact_ov017_0218dfd8
+extern "C" ARM int UpdatePotOrBarrelContact_ov017_0218dfd8(Struct_ov017_0218dfd8* object) {
+    GameResources* gameResources = GetGameResources();
+    if (((Struct_ov017_0218dfd8_3*)gameResources->unknown_ptr_array_36fc[4])->isRunning_3_ != 0) {
         return 0;
     }
-    Vector3fix var1 = arg0->unknown_0_.position_;
-    int var2 = 0;
-    Zone3D_02017098* var3 = GetZone3D_02012fe4();
-    PotOrBarrel_0201777c* var4 = GetPotOrBarrel_0201777c(var3, 0);
-    if (var4 == NULL) {
+    Vector3fix position = object->obj3D_0_.position_;
+    int isTouching = 0;
+    Zone3D_02017098* zone = GetZone3D_02012fe4();
+    PotOrBarrel_0201777c* potOrBarrel = GetPotOrBarrel_0201777c(zone, 0);
+    if (potOrBarrel == NULL) {
         return 0;
     }
-    int var5 = arg0->unknown_0_.GetRadius() / 2 + 0x800;
-    int var6 = 0x3244;
-    int var7 = -1;
-    PotOrBarrel_0201777c* var8 = NULL;
-    for (int var9 = 0; var9 < var3->potOrBarrelCount_476_; var4++, var9++) {
-        if (var4->unknown_2_ != 0) {
+    int contactDistance = object->obj3D_0_.GetRadius() / 2 + 0x800;
+    int smallestAngleOffset = 0x3244;
+    int facedIndex = -1;
+    PotOrBarrel_0201777c* facedPotOrBarrel = NULL;
+    for (int i = 0; i < zone->potOrBarrelCount_476_; potOrBarrel++, i++) {
+        if (potOrBarrel->unknown_2_ != 0) {
             continue;
         }
-        Vector3fix var10 = var1;
-        Vector3fix var11 = var4->position_24_;
-        if (fix32abs(var10.y - var11.y) >= 0x1000) {
+        Vector3fix flatPosition = position;
+        Vector3fix flatPotOrBarrelPosition = potOrBarrel->position_24_;
+        if (fix32abs(flatPosition.y - flatPotOrBarrelPosition.y) >= 0x1000) {
             continue;
         }
-        var10.y = 0;
-        var11.y = 0;
-        int var12 = Vector3fix_Distance(&var10, &var11);
-        if (var12 < var5) {
-            if (!func_02039dcc((unsigned char*)arg0)) {
-                Vector3fix var13;
-                Vector3fix_Subtract(&var10, &var11, &var13);
-                Vector3fix_Normalize(&var13, &var13);
-                Vector3fixMultiplyScalar(&var13, var5, &var13);
-                Vector3fix_Add(&var11, &var13, &var10);
-                var1.x = var10.x;
-                var1.z = var10.z;
-                arg0->unknown_0_.position_ = var1;
+        flatPosition.y = 0;
+        flatPotOrBarrelPosition.y = 0;
+        int distance = Vector3fix_Distance(&flatPosition, &flatPotOrBarrelPosition);
+        if (distance < contactDistance) {
+            if (!func_02039dcc((unsigned char*)object)) {
+                Vector3fix pushOffset;
+                Vector3fix_Subtract(&flatPosition, &flatPotOrBarrelPosition, &pushOffset);
+                Vector3fix_Normalize(&pushOffset, &pushOffset);
+                Vector3fixMultiplyScalar(&pushOffset, contactDistance, &pushOffset);
+                Vector3fix_Add(&flatPotOrBarrelPosition, &pushOffset, &flatPosition);
+                position.x = flatPosition.x;
+                position.z = flatPosition.z;
+                object->obj3D_0_.position_ = position;
             }
-            var2 = 1;
+            isTouching = 1;
         }
-        if (var12 < var5 + 0x400) {
-            int var14 = GetAbsoluteAngleToTarget_ov017_021a4754(&var1, (short)arg0->unknown_0_.rotation_.y, &var11);
-            if (var14 < var6) {
-                var6 = var14;
-                var7 = var9;
-                var8 = var4;
+        if (distance < contactDistance + 0x400) {
+            int angleOffset = GetAbsoluteAngleToTarget_ov017_021a4754(&position, (short)object->obj3D_0_.rotation_.y, &flatPotOrBarrelPosition);
+            if (angleOffset < smallestAngleOffset) {
+                smallestAngleOffset = angleOffset;
+                facedIndex = i;
+                facedPotOrBarrel = potOrBarrel;
             }
         }
     }
-    void** var15 = (void**)var0->unknown_ptr_array_36fc[0];
-    if (var8 != NULL && IsQueueEmpty_02046b08(var15) != 0 &&
-        IsPerformingGesture_020535c8((signed char*)arg0) == 0 && !(arg0->unknown_18c_ & 0x40) && var6 < 0xc91) {
-        Struct_ov017_0218dfd8_2 var16;
-        ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var16);
-        var16.unknown_0_ = 5;
-        var16.unknown_10_ = var6;
-        var16.unknown_8_ = var8;
-        var16.unknown_2_ = var7;
-        SubmitInteractionPrompt_ov017_0219b33c(var0, &var16);
+    void** queue = (void**)gameResources->unknown_ptr_array_36fc[0];
+    if (facedPotOrBarrel != NULL && IsQueueEmpty_02046b08(queue) != 0 &&
+        IsPerformingGesture_020535c8((signed char*)object) == 0 && !(object->memberFlags_18c_ & 0x40) && smallestAngleOffset < 0xc91) {
+        Struct_ov017_0218dfd8_2 potOrBarrelPrompt;
+        ResetInteractionPrompt_ov017_0219a674((unsigned char*)&potOrBarrelPrompt);
+        potOrBarrelPrompt.kind_0_ = 5;
+        potOrBarrelPrompt.angleOffset_10_ = smallestAngleOffset;
+        potOrBarrelPrompt.pPotOrBarrel_8_ = facedPotOrBarrel;
+        potOrBarrelPrompt.targetIndex_2_ = facedIndex;
+        SubmitInteractionPrompt_ov017_0219b33c(gameResources, &potOrBarrelPrompt);
     }
-    return var2;
+    return isTouching;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

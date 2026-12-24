@@ -40,7 +40,7 @@ extern "C" int* GetQuestManager_02094d6c();
 extern "C" int CountQuestMessages_020957f4(void*, Struct_02013fb4*, int);
 extern "C" int QueueQuestSummaryLoad_02095e90(Struct_02095e90*, SafeAllocator*);
 extern "C" int FinishQuestSummaryLoad_02095ee0(Struct_02095ee0*);
-extern "C" void func_ov004_02166198();
+extern "C" void BuildQuestLists_ov004_02166198();
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
 extern "C" int func_ov004_02166b40(void*);
 extern "C" short func_ov004_021666bc(void*, char*);
@@ -95,7 +95,7 @@ extern "C" ARM int UpdateQuestListLoad_ov004_02167068(void* menu) {
             questList->loadStep_50_0_ = 5;
         }
     } else if (questList->loadStep_50_0_ == 5) {
-        func_ov004_02166198();
+        BuildQuestLists_ov004_02166198();
         questList->loadStep_50_0_ = 6;
     } else {
         questList->loadStep_50_0_ = 0;

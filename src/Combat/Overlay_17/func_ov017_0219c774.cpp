@@ -5,63 +5,63 @@
 
 struct Struct_ov017_0219c774 {
     unsigned char unknown_0_[12];
-    unsigned char unknown_c_0_ : 4;
+    unsigned char zoneType_c_0_ : 4;
     unsigned char unknown_c_4_ : 4;
 };
 extern "C" float func_020103e8(GameState*);
 extern "C" void func_020103c8(GameState*, float);
-// USA: func_ov017_0219c774
-extern "C" ARM int func_ov017_0219c774(Struct_ov017_0219c774* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    float var1 = func_020103e8(var0);
-    float var2 = var1;
-    if (arg1 && arg0 != 0 && arg0->unknown_c_0_ == 0) {
-        var0->SetDayTimer(var1);
-        func_020103c8(var0, var1);
-        LightingManager* var3 = LightingManager::GetInstance();
-        var3->dayNightTimer_ = var0->GetDayTimer();
-        var3->timeOfDayIndex_ = var0->GetTimeOfDay();
+// USA: SyncDayTimerWithHost_ov017_0219c774
+extern "C" ARM int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219c774* zoneMap, int isTimeOfDayChangeAllowed) {
+    GameState* gameState = GameState::GetInstance();
+    float dayTimer = func_020103e8(gameState);
+    float hostDayTimer = dayTimer;
+    if (isTimeOfDayChangeAllowed && zoneMap != 0 && zoneMap->zoneType_c_0_ == 0) {
+        gameState->SetDayTimer(dayTimer);
+        func_020103c8(gameState, dayTimer);
+        LightingManager* lightingManager = LightingManager::GetInstance();
+        lightingManager->dayNightTimer_ = gameState->GetDayTimer();
+        lightingManager->timeOfDayIndex_ = gameState->GetTimeOfDay();
         return 0;
     }
-    int var4 = TimeOfDay_Night;
-    if (var1 >= gTimeOfDayStartTimes_ov017_021d837c.unknown_8_) var4 = TimeOfDay_Evening;
-    else if (var1 >= gTimeOfDayStartTimes_ov017_021d837c.unknown_4_) var4 = TimeOfDay_Day;
-    else if (var1 >= gTimeOfDayStartTimes_ov017_021d837c.unknown_c_) var4 = TimeOfDay_Morning;
-    int var5 = var0->GetTimeOfDay();
-    if (var4 == var5) {
-        int var6;
-        float var7[4] = {gTimeOfDayStartTimes_ov017_021d837c.unknown_c_, gTimeOfDayStartTimes_ov017_021d837c.unknown_4_, gTimeOfDayStartTimes_ov017_021d837c.unknown_8_, gTimeOfDayStartTimes_ov017_021d837c.unknown_8_ + data_ov017_021d75b8.unknown_10_};
-        float var8;
-        var6 = 0;
-        for (; var6 < 4; var6++) {
-            var8 = data_ov017_021d75b8.unknown_0_;
-            if (var7[var6] - 2.0f * var8 < var1 && var1 < var7[var6]) {
-                var1 = var7[var6] - 2.0f * var8;
-                var2 = var7[var6];
+    int hostTimeOfDay = TimeOfDay_Night;
+    if (dayTimer >= gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_) hostTimeOfDay = TimeOfDay_Evening;
+    else if (dayTimer >= gTimeOfDayStartTimes_ov017_021d837c.dayStartTime_4_) hostTimeOfDay = TimeOfDay_Day;
+    else if (dayTimer >= gTimeOfDayStartTimes_ov017_021d837c.morningStartTime_c_) hostTimeOfDay = TimeOfDay_Morning;
+    int currentTimeOfDay = gameState->GetTimeOfDay();
+    if (hostTimeOfDay == currentTimeOfDay) {
+        int i;
+        float timeOfDayEndTimes[4] = {gTimeOfDayStartTimes_ov017_021d837c.morningStartTime_c_, gTimeOfDayStartTimes_ov017_021d837c.dayStartTime_4_, gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_, gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_ + data_ov017_021d75b8.eveningDuration_10_};
+        float boundaryMargin;
+        i = 0;
+        for (; i < 4; i++) {
+            boundaryMargin = data_ov017_021d75b8.boundaryMargin_0_;
+            if (timeOfDayEndTimes[i] - 2.0f * boundaryMargin < dayTimer && dayTimer < timeOfDayEndTimes[i]) {
+                dayTimer = timeOfDayEndTimes[i] - 2.0f * boundaryMargin;
+                hostDayTimer = timeOfDayEndTimes[i];
             }
         }
-        if (gTimeOfDayStartTimes_ov017_021d837c.unknown_14_ <= var2) var2 = 0.0f;
-        if (arg0 == 0 || arg0->unknown_c_0_ != 0) var1 = var2;
+        if (gTimeOfDayStartTimes_ov017_021d837c.dayLength_14_ <= hostDayTimer) hostDayTimer = 0.0f;
+        if (zoneMap == 0 || zoneMap->zoneType_c_0_ != 0) dayTimer = hostDayTimer;
     }
-    if ((var4 + 1) % 4 == var5) {
-        float var9[4] = {gTimeOfDayStartTimes_ov017_021d837c.unknown_c_, gTimeOfDayStartTimes_ov017_021d837c.unknown_4_, gTimeOfDayStartTimes_ov017_021d837c.unknown_8_, gTimeOfDayStartTimes_ov017_021d837c.unknown_8_ + data_ov017_021d75b8.unknown_10_};
-        float var10[4] = {gTimeOfDayStartTimes_ov017_021d837c.unknown_10_, gTimeOfDayStartTimes_ov017_021d837c.unknown_c_, gTimeOfDayStartTimes_ov017_021d837c.unknown_4_, gTimeOfDayStartTimes_ov017_021d837c.unknown_8_};
-        if (var9[var4] - 2.0f * data_ov017_021d75b8.unknown_0_ < var1 && var1 < var9[var4]) {
-            var1 = var10[var5];
-            var2 = var1;
+    if ((hostTimeOfDay + 1) % 4 == currentTimeOfDay) {
+        float timeOfDayEndTimes[4] = {gTimeOfDayStartTimes_ov017_021d837c.morningStartTime_c_, gTimeOfDayStartTimes_ov017_021d837c.dayStartTime_4_, gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_, gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_ + data_ov017_021d75b8.eveningDuration_10_};
+        float timeOfDayStartTimes[4] = {gTimeOfDayStartTimes_ov017_021d837c.nightStartTime_10_, gTimeOfDayStartTimes_ov017_021d837c.morningStartTime_c_, gTimeOfDayStartTimes_ov017_021d837c.dayStartTime_4_, gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_};
+        if (timeOfDayEndTimes[hostTimeOfDay] - 2.0f * data_ov017_021d75b8.boundaryMargin_0_ < dayTimer && dayTimer < timeOfDayEndTimes[hostTimeOfDay]) {
+            dayTimer = timeOfDayStartTimes[currentTimeOfDay];
+            hostDayTimer = dayTimer;
         }
     }
-    var4 = TimeOfDay_Night;
-    if (var1 >= gTimeOfDayStartTimes_ov017_021d837c.unknown_8_) var4 = TimeOfDay_Evening;
-    else if (var1 >= gTimeOfDayStartTimes_ov017_021d837c.unknown_4_) var4 = TimeOfDay_Day;
-    else if (var1 >= gTimeOfDayStartTimes_ov017_021d837c.unknown_c_) var4 = TimeOfDay_Morning;
-    if (var4 == var5) arg1 = 1;
-    if (arg1) {
-        var0->SetDayTimer(var1);
-        func_020103c8(var0, var2);
-        LightingManager* var11 = LightingManager::GetInstance();
-        var11->dayNightTimer_ = var0->GetDayTimer();
-        var11->timeOfDayIndex_ = var0->GetTimeOfDay();
+    hostTimeOfDay = TimeOfDay_Night;
+    if (dayTimer >= gTimeOfDayStartTimes_ov017_021d837c.eveningStartTime_8_) hostTimeOfDay = TimeOfDay_Evening;
+    else if (dayTimer >= gTimeOfDayStartTimes_ov017_021d837c.dayStartTime_4_) hostTimeOfDay = TimeOfDay_Day;
+    else if (dayTimer >= gTimeOfDayStartTimes_ov017_021d837c.morningStartTime_c_) hostTimeOfDay = TimeOfDay_Morning;
+    if (hostTimeOfDay == currentTimeOfDay) isTimeOfDayChangeAllowed = 1;
+    if (isTimeOfDayChangeAllowed) {
+        gameState->SetDayTimer(dayTimer);
+        func_020103c8(gameState, hostDayTimer);
+        LightingManager* lightingManager = LightingManager::GetInstance();
+        lightingManager->dayNightTimer_ = gameState->GetDayTimer();
+        lightingManager->timeOfDayIndex_ = gameState->GetTimeOfDay();
     }
-    return var4 != var5;
+    return hostTimeOfDay != currentTimeOfDay;
 }

@@ -74,7 +74,7 @@ struct Struct_ov003_02172a14 {
 #if defined(jpn)
 struct Struct_ov003_02172a14_5 {
     unsigned char unknown_0_[0x860];
-    Struct_ov003_02172a14 unknown_860_;
+    Struct_ov003_02172a14 questersRest_860_;
 };
 #endif
 
@@ -83,21 +83,21 @@ static inline int inline_ov003_02172a14(Struct_02000c9c_88 *arg0) { return arg0-
 
 struct Struct_ov003_02172a14_2 {
     unsigned char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_[3];
 };
 
 struct Struct_ov003_02172a14_3 {
     void *unknown_0_;
     void *unknown_4_;
-    void *unknown_8_;
+    void *pCharacterData_8_;
     char unknown_c_[0xa8 - 0xc];
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
     char unknown_ac_[0xb4 - 0xac];
-    short unknown_b4_;
-    short unknown_b6_;
+    short characterAdvance_b4_;
+    short lineHeight_b6_;
     char unknown_b8_[0xe0 - 0xb8];
 };
 
@@ -107,180 +107,180 @@ struct Struct_ov003_02172a14_4 {
 #else
     char unknown_0_[0xec];
 #endif
-    unsigned char unknown_ec_;
+    unsigned char state_ec_;
     char unknown_ed_;
-    unsigned char unknown_ee_;
+    unsigned char step_ee_;
 #if defined(jpn)
     char unknown_ef_[0xf4 - 0xeb];
 #else
     char unknown_ef_;
 #endif
-    int unknown_f0_;
+    int loadTaskId_f0_;
 #if defined(jpn)
     char unknown_f4_[0x134 - 0xf8];
 #else
     char unknown_f4_[0x128 - 0xf4];
 #endif
-    int unknown_128_;
-    int unknown_12c_;
-    char unknown_130_[0x16c - 0x130];
-    int unknown_16c_;
-    int unknown_170_;
+    int pSprites_128_;
+    int pAnimationList_12c_;
+    char spriteSet_130_[0x16c - 0x130];
+    int pSpriteList_16c_;
+    int pMetatiles_170_;
     char unknown_174_[0x17c - 0x174];
-    short unknown_17c_;
+    short metatileCount_17c_;
     char unknown_17e_[2];
-    unsigned char unknown_180_;
+    unsigned char isSubScreen_180_;
     char unknown_181_[0x184 - 0x181];
-    char unknown_184_[0x198 - 0x184];
-    char unknown_198_[0x1ac - 0x198];
-    char unknown_1ac_[0x1d0 - 0x1ac];
-    char unknown_1d0_[0x1d8 - 0x1d0];
-    char unknown_1d8_[8];
+    char titleStringAllocator_184_[0x198 - 0x184];
+    char stringAllocator_198_[0x1ac - 0x198];
+    char spriteAllocator_1ac_[0x1d0 - 0x1ac];
+    char titleStringList_1d0_[0x1d8 - 0x1d0];
+    char stringList_1d8_[8];
 };
 
-// USA: func_ov003_02172a14
-extern "C" ARM void func_ov003_02172a14(Struct_ov003_02172a14_4 *arg0) {
-    GameResources *var0       = GetGameResources();
-    BackgroundLoader *var1 = BackgroundLoader::GetInstance();
-    FontLoader_0208cb08* var2 = GetFontLoader_02094a00();
-    if (arg0->unknown_ee_ == 0) {
-        arg0->unknown_180_ = 0;
-        arg0->unknown_170_ = arg0->unknown_128_;
+// USA: LoadCanvassingScreen_ov003_02172a14
+extern "C" ARM void LoadCanvassingScreen_ov003_02172a14(Struct_ov003_02172a14_4 *canvassingScreen) {
+    GameResources *gameResources       = GetGameResources();
+    BackgroundLoader *backgroundLoader = BackgroundLoader::GetInstance();
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    if (canvassingScreen->step_ee_ == 0) {
+        canvassingScreen->isSubScreen_180_ = 0;
+        canvassingScreen->pMetatiles_170_ = canvassingScreen->pSprites_128_;
 #if defined(jpn)
-        arg0->unknown_17c_ = 0xc;
+        canvassingScreen->metatileCount_17c_ = 0xc;
 #else
-        arg0->unknown_17c_ = 0xd;
+        canvassingScreen->metatileCount_17c_ = 0xd;
 #endif
-        arg0->unknown_16c_ = arg0->unknown_12c_;
+        canvassingScreen->pSpriteList_16c_ = canvassingScreen->pAnimationList_12c_;
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(gCanvassingSpritePath_ov003_jpn_0217eb38, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFile(gCanvassingSpritePath_ov003_jpn_0217eb38, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gCanvassingSpritePath_ov003_021809b0, gCanvassingSpriteFileName_ov003_021809c4, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFileInGP2(gCanvassingSpritePath_ov003_021809b0, gCanvassingSpriteFileName_ov003_021809c4, 0);
 #endif
-        arg0->unknown_ee_ = 1;
+        canvassingScreen->step_ee_ = 1;
     }
-    if (arg0->unknown_ee_ == 1) {
-        if (var1->GetTaskStatus(arg0->unknown_f0_) == 0) return;
-        void *var3;
-        void *var4;
-        unsigned int var5;
-        int var6;
-        var1->GetLoadedFileByID(arg0->unknown_f0_, &var4, &var5);
-        int var7 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4 *) var4));
-        for (int var8 = 0; var8 < var7; var8++) {
-            void *var9 = GetFileInPACByIndex((void*)((PacEntry_02020aec *) var4), var8, (const char**)(&var3), (unsigned int*)(&var6));
-            ((OBJSpriteSet*)(arg0->unknown_130_))->LoadFromNitroFile((void*)(var9), var6, (SafeAllocator*)(arg0->unknown_1ac_));
+    if (canvassingScreen->step_ee_ == 1) {
+        if (backgroundLoader->GetTaskStatus(canvassingScreen->loadTaskId_f0_) == 0) return;
+        void *spriteInnerName;
+        void *spriteFileData;
+        unsigned int spriteFileSize;
+        int spriteInnerLength;
+        backgroundLoader->GetLoadedFileByID(canvassingScreen->loadTaskId_f0_, &spriteFileData, &spriteFileSize);
+        int spriteNumFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4 *) spriteFileData));
+        for (int i = 0; i < spriteNumFiles; i++) {
+            void *spriteInnerFile = GetFileInPACByIndex((void*)((PacEntry_02020aec *) spriteFileData), i, (const char**)(&spriteInnerName), (unsigned int*)(&spriteInnerLength));
+            ((OBJSpriteSet*)(canvassingScreen->spriteSet_130_))->LoadFromNitroFile((void*)(spriteInnerFile), spriteInnerLength, (SafeAllocator*)(canvassingScreen->spriteAllocator_1ac_));
         }
-        var1->RemoveTask(arg0->unknown_f0_);
-        arg0->unknown_f0_ = -1;
+        backgroundLoader->RemoveTask(canvassingScreen->loadTaskId_f0_);
+        canvassingScreen->loadTaskId_f0_ = -1;
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(gCanvassingBGPath_ov003_jpn_0217eb4c, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFile(gCanvassingBGPath_ov003_jpn_0217eb4c, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gCanvassingBGPath_ov003_021809d4, gCanvassingBGFileName_ov003_021809e6, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFileInGP2(gCanvassingBGPath_ov003_021809d4, gCanvassingBGFileName_ov003_021809e6, 0);
 #endif
-        arg0->unknown_ee_ = 2;
+        canvassingScreen->step_ee_ = 2;
     }
-    if (arg0->unknown_ee_ == 2) {
-        if (var1->GetTaskStatus(arg0->unknown_f0_) == 0) return;
-        void *var10;
-        void *var11;
-        unsigned int var12;
-        void *var13[3];
-        int var14[3];
-        Struct_ov003_02172a14_3 var15;
-        char var16[0x40];
-        Struct_ov003_02172a14_2 var17;
-        short var18;
-        short var19;
-        var1->GetLoadedFileByID(arg0->unknown_f0_, &var11, &var12);
-        int var20 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4 *) var11));
-        for (int var21 = 0; var21 < var20; var21++) {
-            var13[var21] = GetFileInPACByIndex((void*)((PacEntry_02020aec *) var11), var21, (const char**)(&var10), (unsigned int*)(&var14[var21]));
+    if (canvassingScreen->step_ee_ == 2) {
+        if (backgroundLoader->GetTaskStatus(canvassingScreen->loadTaskId_f0_) == 0) return;
+        void *bgInnerName;
+        void *bgFileData;
+        unsigned int bgFileSize;
+        void *innerFiles[3];
+        int innerLengths[3];
+        Struct_ov003_02172a14_3 textWindow;
+        char textBuffer[0x40];
+        Struct_ov003_02172a14_2 bgLayer;
+        short textWidth;
+        short textHeight;
+        backgroundLoader->GetLoadedFileByID(canvassingScreen->loadTaskId_f0_, &bgFileData, &bgFileSize);
+        int bgNumFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4 *) bgFileData));
+        for (int i = 0; i < bgNumFiles; i++) {
+            innerFiles[i] = GetFileInPACByIndex((void*)((PacEntry_02020aec *) bgFileData), i, (const char**)(&bgInnerName), (unsigned int*)(&innerLengths[i]));
         }
-        InitTextWindow_0204c684(&var15);
-        var15.unknown_8_ = (char *) var13[0] + 0x10;
-        var15.unknown_a8_  = 0x20;
-        var15.unknown_aa_ = 0x18;
-        var15.unknown_b4_  = 8;
-        var15.unknown_b6_  = 8;
+        InitTextWindow_0204c684(&textWindow);
+        textWindow.pCharacterData_8_ = (char *) innerFiles[0] + 0x10;
+        textWindow.width_a8_  = 0x20;
+        textWindow.height_aa_ = 0x18;
+        textWindow.characterAdvance_b4_  = 8;
+        textWindow.lineHeight_b6_  = 8;
 #if defined(jpn)
-        Struct_ov003_02172a14 *var22 = &GetZone3D_02012fe4()->unknown_860_;
+        Struct_ov003_02172a14 *var22 = &GetZone3D_02012fe4()->questersRest_860_;
 #else
         Struct_ov003_02172a14 *var22 = GetZone3D_02012fe4();
 #endif
-        __clear(var16, 0x40);
-        int var23 = inline_ov003_02172a14(inline_ov003_0216e714_2(var22));
-        if (var23 > 9999) var23 = 9999;
-        sprintf(var16, gFourDigitDecimalFormat_ov003_021809f4, var23);
+        __clear(textBuffer, 0x40);
+        int guestTotal = inline_ov003_02172a14(inline_ov003_0216e714_2(var22));
+        if (guestTotal > 9999) guestTotal = 9999;
+        sprintf(textBuffer, gFourDigitDecimalFormat_ov003_021809f4, guestTotal);
 #if defined(jpn)
-        func_02050678(&var15, 0x99, 0x49, var16, 8, 1, &var18, &var19);
+        func_02050678(&textWindow, 0x99, 0x49, textBuffer, 8, 1, &textWidth, &textHeight);
 #else
-        func_0204f41c(&var15, 0xb0, 0x48, var16, 8, 1, &var18, &var19, 0);
+        func_0204f41c(&textWindow, 0xb0, 0x48, textBuffer, 8, 1, &textWidth, &textHeight, 0);
 #endif
-        ((BGLayer*)((BGLayer_02020cb8 *) &var17))->Reset();
-        var17.unknown_1c_0_ = 0;
-        var17.unknown_1c_4_ = 1;
-        ((BGLayer*)((unsigned char *) &var17))->ConfigureTextMode(0);
-        ((BGLayer*)((BGLayer_02020cb8_5 *) &var17))->SetOffset(0, 0);
+        ((BGLayer*)((BGLayer_02020cb8 *) &bgLayer))->Reset();
+        bgLayer.isSubScreen_1c_0_ = 0;
+        bgLayer.bgIndex_1c_4_ = 1;
+        ((BGLayer*)((unsigned char *) &bgLayer))->ConfigureTextMode(0);
+        ((BGLayer*)((BGLayer_02020cb8_5 *) &bgLayer))->SetOffset(0, 0);
 #if defined(jpn)
-        for (int var24 = 0; var24 < var20; var24++) {
-            if (var24 == 2) {
-                char *var29 = (char *) var13[var24];
-                unsigned int var30 = *(unsigned int *) (var29 + 0xc);
-                CleanInvalidateCacheRange((const void*)(var29 + 0x10), var30);
-                LoadToMainBG1ScreenData(var29 + 0x10, 0, var30);
+        for (int i = 0; i < bgNumFiles; i++) {
+            if (i == 2) {
+                char *screenFile = (char *) innerFiles[i];
+                unsigned int screenDataSize = *(unsigned int *) (screenFile + 0xc);
+                CleanInvalidateCacheRange((const void*)(screenFile + 0x10), screenDataSize);
+                LoadToMainBG1ScreenData(screenFile + 0x10, 0, screenDataSize);
             } else {
-                ((BGLayer*)(&var17))->ProcessGraphicsFile((const void*)var13[var24], (SafeAllocator*)0, var14[var24]);
+                ((BGLayer*)(&bgLayer))->ProcessGraphicsFile((const void*)innerFiles[i], (SafeAllocator*)0, innerLengths[i]);
             }
         }
-        ((BGLayer*)(&var17))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-        ((BGLayer*)(&var17))->MaybeDestroy();
+        ((BGLayer*)(&bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+        ((BGLayer*)(&bgLayer))->MaybeDestroy();
 #else
-        for (int var24 = 0; var24 < var20; var24++) {
-            ((BGLayer*)(&var17))->ProcessGraphicsFileMetadata((const void*)((char *) var13[var24]));
-            ((BGLayer*)((BGLayer_02020cb8_6 *) &var17))->StageGraphicsFileBuffer((const void*)((char *) var13[var24]));
+        for (int i = 0; i < bgNumFiles; i++) {
+            ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char *) innerFiles[i]));
+            ((BGLayer*)((BGLayer_02020cb8_6 *) &bgLayer))->StageGraphicsFileBuffer((const void*)((char *) innerFiles[i]));
         }
 #endif
         ColorEffect_ConfigureAlphaBlend(0x04000050, 1, 0x12, 0x1f, 0x1f);
-        SetMainBrightness(var0, 0, 0x18);
-        var1->RemoveTask(arg0->unknown_f0_);
-        arg0->unknown_f0_ = -1;
+        SetMainBrightness(gameResources, 0, 0x18);
+        backgroundLoader->RemoveTask(canvassingScreen->loadTaskId_f0_);
+        canvassingScreen->loadTaskId_f0_ = -1;
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(gProfileStringPath_ov003_jpn_0217eb66, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFile(gProfileStringPath_ov003_jpn_0217eb66, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gProfileStringPath_ov003_021809f8, gProfileStringFileName_ov003_02180a0d, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFileInGP2(gProfileStringPath_ov003_021809f8, gProfileStringFileName_ov003_02180a0d, 0);
 #endif
-        arg0->unknown_ee_ = 3;
+        canvassingScreen->step_ee_ = 3;
     }
-    if (arg0->unknown_ee_ == 3) {
-        if (var1->GetTaskStatus(arg0->unknown_f0_) == 0) return;
-        void *var25;
-        unsigned int var26;
-        var1->GetLoadedFileByID(arg0->unknown_f0_, &var25, &var26);
-        LoadStringList_020728ac(arg0->unknown_1d0_, arg0->unknown_184_, var25, var26, 0, 0, 0);
-        var1->RemoveTask(arg0->unknown_f0_);
+    if (canvassingScreen->step_ee_ == 3) {
+        if (backgroundLoader->GetTaskStatus(canvassingScreen->loadTaskId_f0_) == 0) return;
+        void *titleFileData;
+        unsigned int titleFileSize;
+        backgroundLoader->GetLoadedFileByID(canvassingScreen->loadTaskId_f0_, &titleFileData, &titleFileSize);
+        LoadStringList_020728ac(canvassingScreen->titleStringList_1d0_, canvassingScreen->titleStringAllocator_184_, titleFileData, titleFileSize, 0, 0, 0);
+        backgroundLoader->RemoveTask(canvassingScreen->loadTaskId_f0_);
 #if defined(jpn)
-        arg0->unknown_f0_ = var1->QueueLoadFile(gCanvassingStringPath_ov003_jpn_0217eb81, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFile(gCanvassingStringPath_ov003_jpn_0217eb81, 0);
 #else
-        arg0->unknown_f0_ = var1->QueueLoadFileInGP2(gCanvassingStringPath_ov003_02180a1e, gCanvassingStringFileName_ov003_02180a38, 0);
+        canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFileInGP2(gCanvassingStringPath_ov003_02180a1e, gCanvassingStringFileName_ov003_02180a38, 0);
 #endif
-        arg0->unknown_ee_ = 4;
+        canvassingScreen->step_ee_ = 4;
     }
-    if (arg0->unknown_ee_ == 4) {
-        if (var1->GetTaskStatus(arg0->unknown_f0_) == 0) return;
-        void *var27;
-        unsigned int var28;
-        var1->GetLoadedFileByID(arg0->unknown_f0_, &var27, &var28);
-        LoadStringList_020728ac(arg0->unknown_1d8_, arg0->unknown_198_, var27, var28, 0, 0, 0);
-        var1->RemoveTask(arg0->unknown_f0_);
-        arg0->unknown_f0_ = -1;
-        arg0->unknown_ee_ = 5;
+    if (canvassingScreen->step_ee_ == 4) {
+        if (backgroundLoader->GetTaskStatus(canvassingScreen->loadTaskId_f0_) == 0) return;
+        void *stringFileData;
+        unsigned int stringFileSize;
+        backgroundLoader->GetLoadedFileByID(canvassingScreen->loadTaskId_f0_, &stringFileData, &stringFileSize);
+        LoadStringList_020728ac(canvassingScreen->stringList_1d8_, canvassingScreen->stringAllocator_198_, stringFileData, stringFileSize, 0, 0, 0);
+        backgroundLoader->RemoveTask(canvassingScreen->loadTaskId_f0_);
+        canvassingScreen->loadTaskId_f0_ = -1;
+        canvassingScreen->step_ee_ = 5;
     }
-    if (arg0->unknown_ee_ == 5) {
-        RequestSingleFontLoad_02094b30(var2, 0x1ff, 0);
-        if (UpdateFontLoad_02094b4c(var2) != 0) {
-            arg0->unknown_ec_ = 2;
-            arg0->unknown_ee_  = 0;
+    if (canvassingScreen->step_ee_ == 5) {
+        RequestSingleFontLoad_02094b30(fontLoader, 0x1ff, 0);
+        if (UpdateFontLoad_02094b4c(fontLoader) != 0) {
+            canvassingScreen->state_ec_ = 2;
+            canvassingScreen->step_ee_  = 0;
         }
     }
 }

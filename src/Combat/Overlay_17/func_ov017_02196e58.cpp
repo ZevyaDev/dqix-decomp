@@ -24,17 +24,17 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 
 struct Struct_ov017_02196e58_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned char protagonistObjectIndex_1_;
+    unsigned short monsterIndex_2_;
+    unsigned short battleId_4_;
     unsigned short unknown_6_;
-    int unknown_8_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
+    int scriptedBattleId_8_;
+    unsigned char isRegularMapBoss_c_;
+    unsigned char isLegacyMapBoss_d_;
     unsigned char unknown_e_;
     unsigned char unknown_f_;
     short unknown_10_;
-    unsigned char unknown_12_;
+    unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
     int unknown_14_;
 };
@@ -45,63 +45,63 @@ struct Struct_ov017_02196e58 {
 #else
     unsigned char unknown1_0_[0x36b6];
 #endif
-    unsigned short unknown_36b6_;
+    unsigned short promptTargetIndex_36b6_;
     unsigned char unknown_36b8_[0x36fc - 0x36b8];
-    struct Queue_0201bdac_2* unknown_36fc_;
+    struct Queue_0201bdac_2* pTaskQueue_36fc_;
     unsigned char unknown_3700_[0x3718 - 0x3700];
-    struct QueueNode_0201bdac* unknown_3718_;
+    struct QueueNode_0201bdac* pBattleManager_3718_;
 #if defined(jpn)
     unsigned char unknown_350c_[0x3954 - 0x350c];
 #else
     unsigned char unknown_371c_[0x3b74 - 0x371c];
 #endif
-    struct QueueNode_0201bdac* unknown_3b74_;
+    struct QueueNode_0201bdac* pGrottoBossIntroTask_3b74_;
 };
 
-// USA: func_ov017_02196e58
-extern "C" ARM void func_ov017_02196e58(struct Struct_ov017_02196e58* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    LightingManager* var1 = LightingManager::GetInstance();
-    GameObject* var2 = var0->GetMaybeFieldMonsterByIndex(arg0->unknown_36b6_);
-    if (var2 == NULL) {
+// USA: StartGrottoBossBattle_ov017_02196e58
+extern "C" ARM void StartGrottoBossBattle_ov017_02196e58(struct Struct_ov017_02196e58* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    LightingManager* lightingManager = LightingManager::GetInstance();
+    GameObject* monster = gameState->GetMaybeFieldMonsterByIndex(gameResources->promptTargetIndex_36b6_);
+    if (monster == NULL) {
         return;
     }
     func_020a1df8(4);
-    InitGrottoBossIntroTask_ov004_0216fa08(arg0->unknown_3b74_);
-    *(unsigned short*)((unsigned char*)arg0->unknown_3b74_ + 8) = arg0->unknown_36b6_;
-    func_ov004_0216fa74(arg0->unknown_3b74_, 1);
-    AppendToQueue_020469b4(arg0->unknown_36fc_, arg0->unknown_3b74_);
-    ResetBattleManager_ov017_021b6f18(arg0->unknown_3718_);
+    InitGrottoBossIntroTask_ov004_0216fa08(gameResources->pGrottoBossIntroTask_3b74_);
+    *(unsigned short*)((unsigned char*)gameResources->pGrottoBossIntroTask_3b74_ + 8) = gameResources->promptTargetIndex_36b6_;
+    func_ov004_0216fa74(gameResources->pGrottoBossIntroTask_3b74_, 1);
+    AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, gameResources->pGrottoBossIntroTask_3b74_);
+    ResetBattleManager_ov017_021b6f18(gameResources->pBattleManager_3718_);
 
-    struct Struct_ov017_02196e58_2 var3;
-    func_ov017_02196c08((unsigned char*)&var3);
-    var3.unknown_0_ = 1;
-    var3.unknown_1_ = GetProtagonistObjectIndex_020100a8(var0);
-    var3.unknown_4_ = *(unsigned short*)((unsigned char*)var2 + 0x16a);
-    var3.unknown_2_ = arg0->unknown_36b6_;
-    var3.unknown_12_ = var1->timeOfDayIndex_;
+    struct Struct_ov017_02196e58_2 request;
+    func_ov017_02196c08((unsigned char*)&request);
+    request.unknown_0_ = 1;
+    request.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
+    request.battleId_4_ = *(unsigned short*)((unsigned char*)monster + 0x16a);
+    request.monsterIndex_2_ = gameResources->promptTargetIndex_36b6_;
+    request.timeOfDayIndex_12_ = lightingManager->timeOfDayIndex_;
 
-    Zone3D* var4 = GetZone3D_02012fe4();
-    ActiveGrottoClass* var5 = NULL;
-    if (var4 != NULL) {
+    Zone3D* zone = GetZone3D_02012fe4();
+    ActiveGrottoClass* activeGrotto = NULL;
+    if (zone != NULL) {
 #if defined(jpn)
-        var5 = &var4->grotto_;
+        activeGrotto = &zone->grotto_;
 #else
-        var5 = &var4->grotto_;
+        activeGrotto = &zone->grotto_;
 #endif
     }
-    DetailedTreasureMapData* var6 = NULL;
-    if (var5 != NULL) {
-        var6 = var5->GetDetailedData();
+    DetailedTreasureMapData* detailedMapData = NULL;
+    if (activeGrotto != NULL) {
+        detailedMapData = activeGrotto->GetDetailedData();
     }
-    SetTreasureMapBossFlags_ov017_021b6e70(&var3, var3.unknown_2_);
-    if (var3.unknown_c_) {
-        if (var6 != NULL) {
-            var3.unknown_8_ = func_ov004_0216f990(1, var6->regular_.bossMonsterID_, 0);
+    SetTreasureMapBossFlags_ov017_021b6e70(&request, request.monsterIndex_2_);
+    if (request.isRegularMapBoss_c_) {
+        if (detailedMapData != NULL) {
+            request.scriptedBattleId_8_ = func_ov004_0216f990(1, detailedMapData->regular_.bossMonsterID_, 0);
         }
-    } else if (var3.unknown_d_ && var6 != NULL) {
-        var3.unknown_8_ = func_ov004_0216f990(2, var6->legacy_.bossID_, var6->legacy_.stats_.alternateVersion);
+    } else if (request.isLegacyMapBoss_d_ && detailedMapData != NULL) {
+        request.scriptedBattleId_8_ = func_ov004_0216f990(2, detailedMapData->legacy_.bossID_, detailedMapData->legacy_.stats_.alternateVersion);
     }
-    ApplyBattleRequest_ov017_021b7104(arg0->unknown_3718_, &var3);
-    AppendToQueue_020469b4(arg0->unknown_36fc_, arg0->unknown_3718_);
+    ApplyBattleRequest_ov017_021b7104(gameResources->pBattleManager_3718_, &request);
+    AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, gameResources->pBattleManager_3718_);
 }

@@ -73,7 +73,7 @@ extern "C" void SetLeaderObjectIndex_020546a0(void*, int);
 extern "C" void SetFollowerIndex_020546b4(void*, int);
 extern "C" void SetObject3DPositionFromVector_02059f38(Struct_02059cfc_2*, Struct_02059cfc_3*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_ov017_02191508(int, Struct_ov017_021c1e6c_7*);
+extern "C" void ApplyNPCCompanionRecord_ov017_02191508(int, Struct_ov017_021c1e6c_7*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
@@ -175,7 +175,7 @@ configureCombatant:
                 SetObject3DPositionFromVector_02059f38((Struct_02059cfc_2*)companion, (Struct_02059cfc_3*)&((Struct_ov017_021c1e6c_3*)gameState)->companionPosition_7f60_);
                 SetFacingInstantly_02033874((Struct_02033834*)companion, ((Struct_ov017_021c1e6c_3*)gameState)->companionFacing_7f5c_);
             }
-            if (companionRecord->isPartyMember_10_3_) func_ov017_02191508(companionIndex, companionRecord);
+            if (companionRecord->isPartyMember_10_3_) ApplyNPCCompanionRecord_ov017_02191508(companionIndex, companionRecord);
             GameObject* currentLeader = gameState->GetUnknownGameObject();
             if (currentLeader) ApplyPlayerControlRequest_02039830(currentLeader);
             RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);

@@ -9,7 +9,7 @@ struct NPCManager_0203dce4_2;
 extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce4_2* npcManager, int index);
 extern "C" int GetNPCData_02040528(int* npc);
 
-extern "C" int func_ov017_0218dd18(void* arg0, struct NPC_0203dce4* arg1, void* arg2);
+extern "C" int CollideObjectWithNPC_ov017_0218dd18(void* object, struct NPC_0203dce4* npc, void* isNPCPushed);
 
 #pragma optimize_for_size off
 // USA: func_ov017_0218df50
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov017_0218df50(void* arg0, void* arg1) {
 			if (!var4) continue;
 			int var5 = GetNPCData_02040528(&var4->flags_0_);
 			if (*((unsigned char*)var5 + 2) == 1) continue;
-			if (func_ov017_0218dd18(arg0, var4, arg1) != 0) {
+			if (CollideObjectWithNPC_ov017_0218dd18(arg0, var4, arg1) != 0) {
 				var0 = 1;
 			}
 		}

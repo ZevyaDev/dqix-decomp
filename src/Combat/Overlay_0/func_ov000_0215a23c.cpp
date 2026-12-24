@@ -43,8 +43,8 @@ extern const Struct_ov000_02182b44 gInitialSideCombatantIndices_ov000_02182b54;
 void __clear(void* arg0, int arg1);
 int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
-void func_ov000_0215c758(void* arg0, short* arg1, int arg2, int arg3, short* arg4, short* arg5,
-                         unsigned long long* arg6);
+void AddRoundEndHPOrMPAction_ov000_0215c758(void* battle, short* combatantIndices, int combatantCount, int changeKind, short* newValues, short* amounts,
+                         unsigned long long* resultFlags);
 short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, int action, int isCriticalHit, int defeatFlags);
 int GetEnemyLevel_ov000_02159dbc(void* battle, int combatantIndex);
 Struct_ov000_0215a23c_3* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
@@ -121,7 +121,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
         }
     }
     if (changeCount > 0) {
-        func_ov000_0215c758(battle, changedIndices, changeCount, 0, shownNewValues, shownAmounts, shownResultFlags);
+        AddRoundEndHPOrMPAction_ov000_0215c758(battle, changedIndices, changeCount, 0, shownNewValues, shownAmounts, shownResultFlags);
     }
 
     changeCount = 0;
@@ -155,7 +155,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
         }
     }
     if (changeCount > 0) {
-        func_ov000_0215c758(battle, changedIndices, changeCount, 1, shownNewValues, shownAmounts, shownResultFlags);
+        AddRoundEndHPOrMPAction_ov000_0215c758(battle, changedIndices, changeCount, 1, shownNewValues, shownAmounts, shownResultFlags);
     }
 
     changeCount = 0;
@@ -179,7 +179,7 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
         }
     }
     if (changeCount > 0) {
-        func_ov000_0215c758(battle, changedIndices, changeCount, 2, shownNewValues, shownAmounts, shownResultFlags);
+        AddRoundEndHPOrMPAction_ov000_0215c758(battle, changedIndices, changeCount, 2, shownNewValues, shownAmounts, shownResultFlags);
     }
 
     combatantCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, collectedIndices.combatantIndices_0_, 0x10, 1);
@@ -219,6 +219,6 @@ extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) 
         }
     }
     if (changeCount > 0) {
-        func_ov000_0215c758(battle, changedIndices, changeCount, 2, shownNewValues, shownAmounts, shownResultFlags);
+        AddRoundEndHPOrMPAction_ov000_0215c758(battle, changedIndices, changeCount, 2, shownNewValues, shownAmounts, shownResultFlags);
     }
 }

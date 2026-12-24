@@ -70,7 +70,7 @@ extern "C" void SaveMainBGControl_02074af4(void* save);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void func_020426bc(const char* arg0, char* arg1, int);
 extern "C" void InitBattleRecords_ov008_021843f8(void* battleRecords);
-extern "C" void func_ov017_021d1014(signed char arg0, int, int);
+extern "C" void SendBattleRecordsRequest_ov017_021d1014(signed char recipientIndex, int, int);
 extern "C" void SendBattleRecords_ov017_021d1118(signed char recipientIndex, int, int, int);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
@@ -233,7 +233,7 @@ extern "C" ARM void InitBattleRecordsDialog_ov008_02188f5c(Struct_ov008_02188f5c
                 battleRecordsScreen->unknown_df0_.isUsed_13_6_ = 1;
                 if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()))
                 {
-                    func_ov017_021d1014(protagonistObjectIndex, 0, 0);
+                    SendBattleRecordsRequest_ov017_021d1014(protagonistObjectIndex, 0, 0);
                     SendBattleRecords_ov017_021d1118(protagonistObjectIndex, 1, 1, 0);
                 }
             }

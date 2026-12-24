@@ -7,7 +7,7 @@ struct Struct_ov023_021e0f44_2 {
 
 struct Struct_ov023_021e0f44_4 {
     char unknown_0_[0x16];
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
     unsigned char unknown_17_;
 };
 
@@ -21,19 +21,19 @@ struct Struct_ov023_021e0f44 {
 
 struct Struct_ov023_021e0f44_3 {
     char unknown_0_[0xbc];
-    short unknown_bc_[3];
-    short unknown_c2_;
+    short monsterIds_bc_[3];
+    short monsterCount_c2_;
     char unknown_c4_[0xcc - 0xc4];
-    Struct_ov023_021e0f44 unknown_cc_;
+    Struct_ov023_021e0f44 layout_cc_;
 #if defined(jpn)
     char unknown_118_[0x6d8 - 0x118];
 #else
     char unknown1_118_[0x75c - 0x118];
 #endif
 
-    unsigned int unknown_75c_;
+    unsigned int characterDataOffset_75c_;
     char unknown_760_[0x774 - 0x760];
-    unsigned short unknown_774_;
+    unsigned short flags_774_;
 };
 
 struct Struct_0201099c_3;
@@ -43,26 +43,26 @@ struct Struct_ov023_021ff9e0_15 {
 #if defined(jpn)
     struct Struct_0201099c_3* pStringList_14_;
     char unknown1_4_[8];
-    int unknown_c_;
+    int paletteIndex_c_;
     int unknown1_10_;
     void* pCharacterData_4_;
     int unknown1_18_;
     Struct_ov023_021e0f44_3* pItemInfoPanel_20_;
     char unknown1_20_[8];
-    struct Struct_0201099c_3* unknown_28_;
+    struct Struct_0201099c_3* pMonsterNameList_28_;
 
 #else
     void* unknown_0_;
     void* pCharacterData_4_;
     void* unknown_8_;
-    int unknown_c_;
+    int paletteIndex_c_;
     int unknown_10_;
     struct Struct_0201099c_3* pStringList_14_;
     int unknown_18_;
     int unknown_1c_;
     Struct_ov023_021e0f44_3* pItemInfoPanel_20_;
     void* unknown_24_;
-    struct Struct_0201099c_3* unknown_28_;
+    struct Struct_0201099c_3* pMonsterNameList_28_;
 
 #endif
 };
@@ -84,69 +84,69 @@ extern "C" unsigned int func_ov023_021ddc98(Struct_ov023_021e0f44_2* arg0, unsig
     {                                                                    \
         Struct_ov023_021e0f44_4* element = FindLayoutGroup_ov023_021db4e4(layout, id); \
         if (element != NULL)                                             \
-            element->unknown_16_ |= 1;                                        \
+            element->flags_16_ |= 1;                                        \
     }
 
 #define HIDE_ELEMENT(layout, id)                                         \
     {                                                                    \
         Struct_ov023_021e0f44_4* element = FindLayoutGroup_ov023_021db4e4(layout, id); \
         if (element != NULL)                                             \
-            element->unknown_16_ &= ~1;                                       \
+            element->flags_16_ &= ~1;                                       \
     }
 
-// USA: func_ov023_021e0f44
-extern "C" ARM void func_ov023_021e0f44(Struct_ov023_021e0f44_3* arg0)
+// USA: DrawItemInfoPanelMonsters_ov023_021e0f44
+extern "C" ARM void DrawItemInfoPanelMonsters_ov023_021e0f44(Struct_ov023_021e0f44_3* panel)
 {
-    Struct_ov023_021e0f44_2 var0;
-    InitTextWindow_0204c684(&var0);
-    if (!func_ov023_021ddc34(&var0, 0, 0, 0x1c, 3))
+    Struct_ov023_021e0f44_2 textWindow;
+    InitTextWindow_0204c684(&textWindow);
+    if (!func_ov023_021ddc34(&textWindow, 0, 0, 0x1c, 3))
         return;
-    if (!(arg0->unknown_774_ & 0x400))
+    if (!(panel->flags_774_ & 0x400))
     {
 #if defined(jpn)
 
 #else
-        char var1[2][0x80] = {0};
+        char capitalizedNames[2][0x80] = {0};
 #endif
 
-        const char* var2 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
-        const char* var3 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
-        SHOW_ELEMENT(&arg0->unknown_cc_, 0xe);
-        SHOW_ELEMENT(&arg0->unknown_cc_, 0xd);
-        SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xb, (int)var2, 10, 15);
-        SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xc, (int)var2, 10, 15);
-        SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, 0xd, (int)var3, 10, 15);
-        int var4 = 0;
-        short var5 = data_ov023_021ff9e0.pItemInfoPanel_20_->unknown_c2_;
-        for (; var4 < var5; var4++)
+        const char* emptyText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
+        const char* overflowText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
+        SHOW_ELEMENT(&panel->layout_cc_, 0xe);
+        SHOW_ELEMENT(&panel->layout_cc_, 0xd);
+        SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, 0xb, (int)emptyText, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, 0xc, (int)emptyText, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, 0xd, (int)overflowText, 10, 15);
+        int i = 0;
+        short monsterCount = data_ov023_021ff9e0.pItemInfoPanel_20_->monsterCount_c2_;
+        for (; i < monsterCount; i++)
         {
-            if (var4 >= 2)
+            if (i >= 2)
                 break;
-            const char* var6 = ((StringList*)(data_ov023_021ff9e0.unknown_28_))->GetString(data_ov023_021ff9e0.pItemInfoPanel_20_->unknown_bc_[var4]);
-            if (var6 != NULL)
+            const char* monsterName = ((StringList*)(data_ov023_021ff9e0.pMonsterNameList_28_))->GetString(data_ov023_021ff9e0.pItemInfoPanel_20_->monsterIds_bc_[i]);
+            if (monsterName != NULL)
             {
 #if defined(jpn)
-                SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, data_ov023_021fd5a8[var4], (int)var6, 10, 15);
+                SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, data_ov023_021fd5a8[i], (int)monsterName, 10, 15);
 #else
-                CopyCapitalizedText_0206819c(var6, var1[var4], 0);
-                SetLayoutGroupText_ov023_021e23d0(&arg0->unknown_cc_, data_ov023_021fd5a8[var4], (int)var1[var4], 10, 15);
+                CopyCapitalizedText_0206819c(monsterName, capitalizedNames[i], 0);
+                SetLayoutGroupText_ov023_021e23d0(&panel->layout_cc_, data_ov023_021fd5a8[i], (int)capitalizedNames[i], 10, 15);
 #endif
 
             }
         }
-        if (var5 != 3)
-            HIDE_ELEMENT(&arg0->unknown_cc_, 0xd);
-        short var7;
-        short var8;
-        MoveTextWindowToLayoutGroup_ov023_021db45c(&arg0->unknown_cc_, (Struct_ov023_021db45c*)&var0, 0xe, &var8, &var7);
+        if (monsterCount != 3)
+            HIDE_ELEMENT(&panel->layout_cc_, 0xd);
+        short groupY;
+        short groupX;
+        MoveTextWindowToLayoutGroup_ov023_021db45c(&panel->layout_cc_, (Struct_ov023_021db45c*)&textWindow, 0xe, &groupX, &groupY);
         if (data_ov023_021ff9e0.pCharacterData_4_ != NULL)
         {
-            arg0->unknown_cc_.pTextWindow_4_ = &var0;
-            arg0->unknown_cc_.unknown_12_ = 1;
-            DrawLayoutElements_ov023_021e257c(&arg0->unknown_cc_);
+            panel->layout_cc_.pTextWindow_4_ = &textWindow;
+            panel->layout_cc_.unknown_12_ = 1;
+            DrawLayoutElements_ov023_021e257c(&panel->layout_cc_);
         }
-        SetLayoutGroupPosition_ov023_021db544(&arg0->unknown_cc_, (void*)0xe, var8, var7);
-        HIDE_ELEMENT(&arg0->unknown_cc_, 0xe);
+        SetLayoutGroupPosition_ov023_021db544(&panel->layout_cc_, (void*)0xe, groupX, groupY);
+        HIDE_ELEMENT(&panel->layout_cc_, 0xe);
     }
-    arg0->unknown_75c_ += func_ov023_021ddc98(&var0, arg0->unknown_75c_, data_ov023_021ff9e0.unknown_c_, 0);
+    panel->characterDataOffset_75c_ += func_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.paletteIndex_c_, 0);
 }

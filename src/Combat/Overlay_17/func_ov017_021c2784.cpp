@@ -24,7 +24,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202b2f0* w
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void func_02046608(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" int func_ov017_021a23e4(char* arg0, int arg1, unsigned int arg2, unsigned int arg3);
+extern "C" int SummonFieldMonster_ov017_021a23e4(char* gameResources, int memberIndex, unsigned int encounterMask, unsigned int monsterId);
 
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateMonsterSummonTask_ov017_021c2784(Struct_ov017_021c2784
         }
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {
             int targetMemberIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
-            int spawnedMonsterId = func_ov017_021a23e4((char*)gameResources, targetMemberIndex, 0, task->monsterId_18_);
+            int spawnedMonsterId = SummonFieldMonster_ov017_021a23e4((char*)gameResources, targetMemberIndex, 0, task->monsterId_18_);
             task->spawnedMonsterId_12_ = (unsigned short)spawnedMonsterId;
             if (task->spawnedMonsterId_12_ != 0) {
                 task->step_10_ = 5;

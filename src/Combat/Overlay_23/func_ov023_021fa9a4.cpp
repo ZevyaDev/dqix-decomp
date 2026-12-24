@@ -7,7 +7,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" {
     int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
     void SetMenuLoadTaskId_ov023_021f6bb0(void* objectList, int taskId);
-    void func_ov023_021fab48(void* arg0, void* arg1, const void* arg2, int arg3);
+    void LoadMenuObjectSpriteSet_ov023_021fab48(void* object, void* menu, const void* archive, int archiveSize);
 }
 
 struct Struct_ov023_021fa9a4 {
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov023_021fa9a4(struct Struct_ov023_021fa9a4* arg0, void*
             void* var3;
             unsigned int var4;
             var1->GetLoadedFileByID(var2, &var3, &var4);
-            func_ov023_021fab48(arg0, arg1, var3, var4);
+            LoadMenuObjectSpriteSet_ov023_021fab48(arg0, arg1, var3, var4);
         }
 
         var1->RemoveTask(var2);

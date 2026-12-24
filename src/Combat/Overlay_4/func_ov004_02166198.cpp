@@ -8,9 +8,9 @@
 
 
 struct Struct_ov004_02166198 {
-    unsigned short unknown_0_0_ : 9;
-    unsigned short unknown_1_1_ : 1;
-    unsigned short unknown_1_2_ : 1;
+    unsigned short questId_0_0_ : 9;
+    unsigned short isNonStoryQuest_1_1_ : 1;
+    unsigned short isExtraQuest_1_2_ : 1;
     unsigned short unknown_1_3_ : 1;
     unsigned short unknown_1_4_ : 1;
     unsigned short unknown_1_5_ : 3;
@@ -24,25 +24,25 @@ struct FlagManager_0205faf4_3;
 struct FlagManager_0205faf4_13;
 struct Struct_ov000_02179cdc_2 {
     short unknown_0_;
-    unsigned short unknown_2_0_ : 2;
-    unsigned short unknown_2_2_ : 1;
+    unsigned short questState_2_0_ : 2;
+    unsigned short isExtraQuest_2_2_ : 1;
     unsigned short unknown_2_3_ : 1;
-    unsigned short unknown_2_4_ : 1;
+    unsigned short isNonStoryQuest_2_4_ : 1;
     unsigned short unknown_2_5_ : 1;
     unsigned short unknown_2_6_ : 10;
-    char unknown_4_[4];
-    int unknown_8_;
+    char numberText_4_[4];
+    int pNext_8_;
 };
 struct Struct_ov004_02166198_2 {
-    Struct_ov000_02179cdc_2* unknown_0_;
-    Struct_ov000_02179cdc_2* unknown_4_;
+    Struct_ov000_02179cdc_2* pQuests_0_;
+    Struct_ov000_02179cdc_2* pExtraQuests_4_;
     unsigned char unknown_8_[0x28];
-    SafeAllocator unknown_30_;
+    SafeAllocator questAllocator_30_;
     unsigned char unknown_44_[4];
-    short unknown_48_;
-    short unknown_4a_;
+    short questCount_48_;
+    short extraQuestCount_4a_;
     short unknown_4c_;
-    short unknown_4e_;
+    short questMessageCount_4e_;
 };
 extern "C" int* GetQuestManager_02094d6c();
 extern "C" void* func_0205ec34();
@@ -68,121 +68,121 @@ extern char gQuestNumberFormat_ov004_jpn_02170e54[];
 extern char gQuestNumberFormat_ov004_021705a0[];
 #endif
 
-// USA: func_ov004_02166198
-extern "C" ARM void func_ov004_02166198() {
-    Struct_ov000_02179cdc_2* var0;
-    Struct_ov000_02179cdc_2* var1;
-    Struct_ov004_02166198* var2;
-    Struct_ov004_02166198_2* var3 = gQuestList_ov004_0217101c.inline_ov004_02166198();
-    short var4 = var3->unknown_4e_;
-    QuestManager_02065990_3* var5 = (QuestManager_02065990_3*)(GetQuestManager_02094d6c());
-    var2 = var5->unknown_a8_;
-    void* var6 = func_0205ec34();
-    short var7 = 0;
-    short var8 = 0;
-    Struct_ov004_02166198* var9;
-    short var10;
-    for (var10 = 1; var10 <= var4; var10++) {
-        int var11 = GetQuestIdByNumber_020965ac(var5, (unsigned char)(var10));
-        var9 = var2;
-        int var12;
-        for (var12 = 0; var12 < 0xcc; var12++, var9++) {
-            if (var9->unknown_0_0_ == var11) break;
+// USA: BuildQuestLists_ov004_02166198
+extern "C" ARM void BuildQuestLists_ov004_02166198() {
+    Struct_ov000_02179cdc_2* quests;
+    Struct_ov000_02179cdc_2* extraQuests;
+    Struct_ov004_02166198* questSummaries;
+    Struct_ov004_02166198_2* questList = gQuestList_ov004_0217101c.inline_ov004_02166198();
+    short questMessageCount = questList->questMessageCount_4e_;
+    QuestManager_02065990_3* questManager = (QuestManager_02065990_3*)(GetQuestManager_02094d6c());
+    questSummaries = questManager->unknown_a8_;
+    void* flagManager = func_0205ec34();
+    short questCount = 0;
+    short extraQuestCount = 0;
+    Struct_ov004_02166198* candidateSummary;
+    short candidateQuestNumber;
+    for (candidateQuestNumber = 1; candidateQuestNumber <= questMessageCount; candidateQuestNumber++) {
+        int candidateQuestId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)(candidateQuestNumber));
+        candidateSummary = questSummaries;
+        int candidateIndex;
+        for (candidateIndex = 0; candidateIndex < 0xcc; candidateIndex++, candidateSummary++) {
+            if (candidateSummary->questId_0_0_ == candidateQuestId) break;
         }
-        if (var12 == 0xcc) continue;
-        if (var9->unknown_0_0_ == 0 || var9->unknown_0_0_ >= 0xff) continue;
-        int var13 = GetQuestState_0206e120((FlagManager_0205faf4_3*)(var6), var9->unknown_0_0_);
-        if (var9->unknown_1_2_) {
-            if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)(var6), var9->unknown_0_0_)) var8++;
+        if (candidateIndex == 0xcc) continue;
+        if (candidateSummary->questId_0_0_ == 0 || candidateSummary->questId_0_0_ >= 0xff) continue;
+        int candidateQuestState = GetQuestState_0206e120((FlagManager_0205faf4_3*)(flagManager), candidateSummary->questId_0_0_);
+        if (candidateSummary->isExtraQuest_1_2_) {
+            if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)(flagManager), candidateSummary->questId_0_0_)) extraQuestCount++;
         } else {
-            switch (var13) {
+            switch (candidateQuestState) {
             case 1:
-                if (IsQuestCompleted_02096088(var5, var9->unknown_0_0_)) var7++;
+                if (IsQuestCompleted_02096088(questManager, candidateSummary->questId_0_0_)) questCount++;
                 break;
             case 2:
             case 3:
-                var7++;
+                questCount++;
                 break;
 #if !defined(jpn)
             case 0:
-                if (IsQuestCompleted_02096088(var5, var9->unknown_0_0_)) var7++;
+                if (IsQuestCompleted_02096088(questManager, candidateSummary->questId_0_0_)) questCount++;
                 break;
 #endif
             }
         }
     }
-    var3->unknown_48_ = var7;
-    var3->unknown_4a_ = var8;
-    var3->unknown_0_ = 0;
-    var3->unknown_4_ = 0;
-    var3->unknown_30_.Reset();
-    if (var7) var3->unknown_0_ = (Struct_ov000_02179cdc_2*)(var3->unknown_30_.Allocate(var7 * sizeof(Struct_ov000_02179cdc_2)));
-    if (var8) var3->unknown_4_ = (Struct_ov000_02179cdc_2*)(var3->unknown_30_.Allocate(var8 * sizeof(Struct_ov000_02179cdc_2)));
-    short var14 = 0;
-    short var15 = 0;
-    var0 = var3->unknown_0_;
-    var1 = var3->unknown_4_;
-    for (short var16 = 1; var16 <= var4; var16++) {
-        int var17;
-        int var18 = GetQuestIdByNumber_020965ac(var5, (unsigned char)(var16));
-        Struct_ov004_02166198* var19 = var2;
-        int var20;
-        for (var20 = 0; var20 < 0xcc; var20++, var19++) {
-            if (var19->unknown_0_0_ == var18) break;
+    questList->questCount_48_ = questCount;
+    questList->extraQuestCount_4a_ = extraQuestCount;
+    questList->pQuests_0_ = 0;
+    questList->pExtraQuests_4_ = 0;
+    questList->questAllocator_30_.Reset();
+    if (questCount) questList->pQuests_0_ = (Struct_ov000_02179cdc_2*)(questList->questAllocator_30_.Allocate(questCount * sizeof(Struct_ov000_02179cdc_2)));
+    if (extraQuestCount) questList->pExtraQuests_4_ = (Struct_ov000_02179cdc_2*)(questList->questAllocator_30_.Allocate(extraQuestCount * sizeof(Struct_ov000_02179cdc_2)));
+    short filledQuestCount = 0;
+    short filledExtraQuestCount = 0;
+    quests = questList->pQuests_0_;
+    extraQuests = questList->pExtraQuests_4_;
+    for (short i = 1; i <= questMessageCount; i++) {
+        int questState;
+        int questId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)(i));
+        Struct_ov004_02166198* questSummary = questSummaries;
+        int summaryIndex;
+        for (summaryIndex = 0; summaryIndex < 0xcc; summaryIndex++, questSummary++) {
+            if (questSummary->questId_0_0_ == questId) break;
         }
-        if (var20 == 0xcc) continue;
-        if (var19->unknown_0_0_ == 0 || var19->unknown_0_0_ >= 0xff) continue;
-        var17 = GetQuestState_0206e120((FlagManager_0205faf4_3*)(var6), var19->unknown_0_0_);
-        bool var21 = false;
-        if (var19->unknown_1_2_) {
-            if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)(var6), var19->unknown_0_0_)) {
-                var21 = true;
-                if (var17 == 1 && IsQuestCompleted_02096088(var5, var19->unknown_0_0_)) var17 = 3;
+        if (summaryIndex == 0xcc) continue;
+        if (questSummary->questId_0_0_ == 0 || questSummary->questId_0_0_ >= 0xff) continue;
+        questState = GetQuestState_0206e120((FlagManager_0205faf4_3*)(flagManager), questSummary->questId_0_0_);
+        bool isListed = false;
+        if (questSummary->isExtraQuest_1_2_) {
+            if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)(flagManager), questSummary->questId_0_0_)) {
+                isListed = true;
+                if (questState == 1 && IsQuestCompleted_02096088(questManager, questSummary->questId_0_0_)) questState = 3;
             }
         } else {
-            switch (var17) {
+            switch (questState) {
             case 1:
-                if (IsQuestCompleted_02096088(var5, var19->unknown_0_0_)) { var21 = true; var17 = 3; }
+                if (IsQuestCompleted_02096088(questManager, questSummary->questId_0_0_)) { isListed = true; questState = 3; }
                 break;
             case 2:
             case 3:
-                var21 = true;
+                isListed = true;
                 break;
 #if !defined(jpn)
             case 0:
-                if (IsQuestCompleted_02096088(var5, var19->unknown_0_0_)) { var21 = true; var17 = 3; }
+                if (IsQuestCompleted_02096088(questManager, questSummary->questId_0_0_)) { isListed = true; questState = 3; }
                 break;
 #endif
             }
         }
-        if (!var21) continue;
-        short* var22 = &var14;
-        Struct_ov000_02179cdc_2* var23 = &var0[var14];
-        if (var19->unknown_1_2_) {
-            var22 = &var15;
-            var23 = &var1[var15];
+        if (!isListed) continue;
+        short* filledCount = &filledQuestCount;
+        Struct_ov000_02179cdc_2* quest = &quests[filledQuestCount];
+        if (questSummary->isExtraQuest_1_2_) {
+            filledCount = &filledExtraQuestCount;
+            quest = &extraQuests[filledExtraQuestCount];
         }
-        var23->unknown_0_ = -1;
-        var23->unknown_2_0_ = 0;
-        var23->unknown_2_2_ = 0;
-        var23->unknown_2_3_ = 0;
-        var23->unknown_2_4_ = 0;
-        var23->unknown_2_5_ = 0;
-        var23->unknown_8_ = 0;
-        memset(var23->unknown_4_, 0, sizeof(var23->unknown_4_));
-        var23->unknown_0_ = var16;
-        var23->unknown_2_0_ = (unsigned short)(var17);
-        var23->unknown_2_2_ = var19->unknown_1_2_;
-        var23->unknown_2_3_ = var19->unknown_1_4_;
-        var23->unknown_2_4_ = var19->unknown_1_1_;
-        var23->unknown_2_5_ = var19->unknown_1_3_;
+        quest->unknown_0_ = -1;
+        quest->questState_2_0_ = 0;
+        quest->isExtraQuest_2_2_ = 0;
+        quest->unknown_2_3_ = 0;
+        quest->isNonStoryQuest_2_4_ = 0;
+        quest->unknown_2_5_ = 0;
+        quest->pNext_8_ = 0;
+        memset(quest->numberText_4_, 0, sizeof(quest->numberText_4_));
+        quest->unknown_0_ = i;
+        quest->questState_2_0_ = (unsigned short)(questState);
+        quest->isExtraQuest_2_2_ = questSummary->isExtraQuest_1_2_;
+        quest->unknown_2_3_ = questSummary->unknown_1_4_;
+        quest->isNonStoryQuest_2_4_ = questSummary->isNonStoryQuest_1_1_;
+        quest->unknown_2_5_ = questSummary->unknown_1_3_;
 #if defined(jpn)
-        sprintf(var23->unknown_4_, gQuestNumberFormat_ov004_jpn_02170e54, var16);
+        sprintf(quest->numberText_4_, gQuestNumberFormat_ov004_jpn_02170e54, i);
 #else
-        sprintf(var23->unknown_4_, gQuestNumberFormat_ov004_021705a0, var16);
+        sprintf(quest->numberText_4_, gQuestNumberFormat_ov004_021705a0, i);
 #endif
-        var23->unknown_8_ = 0;
-        (*var22)++;
+        quest->pNext_8_ = 0;
+        (*filledCount)++;
     }
     func_ov004_021660f4();
 }

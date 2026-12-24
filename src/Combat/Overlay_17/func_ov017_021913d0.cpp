@@ -21,29 +21,29 @@ struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 extern "C" void func_ov017_021ce400(int arg0, int arg1);
 
-struct Struct_ov017_021913d0_2 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov017_021913d0_2 { int x_0_; int y_4_; int z_8_; };
 
-// USA: func_ov017_021913d0
-extern "C" ARM void func_ov017_021913d0(unsigned char* arg0, int arg1) {
-    if (arg1 > 0) {
-        unsigned char* var0 = *(unsigned char**)(arg0 + 0x3000 + Enum_ov017_021913d0_2976);
-        if (var0[2] == 0) {
-            if (var0[0xb] == 0) {
-                GameState* var1 = GameState::GetInstance();
-                GameObject* var2 = var1->GetPartyMemberByIndex(0);
-                struct Struct_ov017_021913d0_2 var3 = *(struct Struct_ov017_021913d0_2*)((char*)var2 + 0x44);
-                int* var4 = (int*)((char*)var1 + Enum_ov017_021913d0_3936 + Enum_ov017_021913d0_28672);
-                func_ov017_0218f574(var4, var3.unknown_0_, var3.unknown_4_, var3.unknown_8_);
+// USA: QueueNPCCompanionLoad_ov017_021913d0
+extern "C" ARM void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameResources, int npcCompanionKind) {
+    if (npcCompanionKind > 0) {
+        unsigned char* companionLoadTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021913d0_2976);
+        if (companionLoadTask[2] == 0) {
+            if (companionLoadTask[0xb] == 0) {
+                GameState* gameState = GameState::GetInstance();
+                GameObject* firstMember = gameState->GetPartyMemberByIndex(0);
+                struct Struct_ov017_021913d0_2 firstMemberPosition = *(struct Struct_ov017_021913d0_2*)((char*)firstMember + 0x44);
+                int* companionPosition = (int*)((char*)gameState + Enum_ov017_021913d0_3936 + Enum_ov017_021913d0_28672);
+                func_ov017_0218f574(companionPosition, firstMemberPosition.x_0_, firstMemberPosition.y_4_, firstMemberPosition.z_8_);
             }
-            func_ov017_021c1e40((struct Struct_ov017_021913d0*)var0);
-            var0[0xb] = (unsigned char)arg1;
-            struct Queue_0201bdac_2* var5 = *(struct Queue_0201bdac_2**)(arg0 + 0x3000 + Enum_ov017_021913d0_1792);
-            AppendToQueue_020469b4(var5, (struct QueueNode_0201bdac*)var0);
+            func_ov017_021c1e40((struct Struct_ov017_021913d0*)companionLoadTask);
+            companionLoadTask[0xb] = (unsigned char)npcCompanionKind;
+            struct Queue_0201bdac_2* queue = *(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_021913d0_1792);
+            AppendToQueue_020469b4(queue, (struct QueueNode_0201bdac*)companionLoadTask);
         }
         func_0202ae18();
         if (IsNotLocalWirelessGuest_0202c508()) {
-            unsigned short* var6 = (unsigned short*)GetZone3D_02012fe4();
-            func_ov017_021ce400(arg1, (unsigned short)*var6);
+            unsigned short* zone = (unsigned short*)GetZone3D_02012fe4();
+            func_ov017_021ce400(npcCompanionKind, (unsigned short)*zone);
         }
     }
 }

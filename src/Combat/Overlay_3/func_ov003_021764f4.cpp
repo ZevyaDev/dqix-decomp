@@ -15,8 +15,8 @@ enum { Enum_ov003_021764f4_2188 = 0x88c };
 enum { Enum_ov003_021764f4_4088 = 0xff8 };
 #endif
 
-extern "C" int func_ov003_021765b4(void* arg0);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov003_021764f4(unsigned char* arg0) {
     *(void**)(arg0 + 0xff8) = arg0 + 0x2 + 0x1000;
 #endif
     int var0 = 0;
-    if (func_ov003_021765b4(arg0) != 0) {
+    if (IsShopConfirmPressed_ov003_021765b4(arg0) != 0) {
         goto dispatch;
     }
     if (g_keyManager.TestKeysPressed(0x200) == 0) {
@@ -54,7 +54,7 @@ dispatch:
     }
     goto merge;
 alt:
-    if (func_ov003_021766e8(arg0) != 0) {
+    if (IsShopCancelPressed_ov003_021766e8(arg0) != 0) {
         var0 = -1;
     }
 merge:

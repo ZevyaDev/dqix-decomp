@@ -106,8 +106,8 @@ extern "C" unsigned char* func_0205ec34(void);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
-extern "C" void func_ov017_021d1c2c(unsigned char, unsigned short);
-extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
+extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char, unsigned short);
+extern "C" void SendStarflightDestination_ov017_021d1dc0(unsigned short, int, int*, int, int);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -372,8 +372,8 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
                 break;
             }
             int position[3];
-            func_ov017_021d1c2c(task->selectedStopId_10_, 0);
-            func_ov017_021d1dc0(task->selectedStopId_10_, 0, position, 0, 0);
+            SetStarflightStop_ov017_021d1c2c(task->selectedStopId_10_, 0);
+            SendStarflightDestination_ov017_021d1dc0(task->selectedStopId_10_, 0, position, 0, 0);
             SetZoneEntry_0200fcfc(gameState, zoneEntry);
             unsigned char* zoneLoadTask = *(unsigned char**)(gameResources + Enum_ov017_021a86d0_14092);
             ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
@@ -465,8 +465,8 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
             func_ov017_021bbbf8(eventTask, secondEventId);
             AppendToQueue_020469b4((Queue_0201bdac_2*)queueFromGameResources, (QueueNode_0201bdac*)eventTask);
             int position[3];
-            func_ov017_021d1c2c(task->selectedStopId_10_, 0);
-            func_ov017_021d1dc0(task->selectedStopId_10_, 0, position, firstEventId, secondEventId);
+            SetStarflightStop_ov017_021d1c2c(task->selectedStopId_10_, 0);
+            SendStarflightDestination_ov017_021d1dc0(task->selectedStopId_10_, 0, position, firstEventId, secondEventId);
         }
         task->step_8_ = 100;
         ResetMessageWindow_02043204(messageWindow);

@@ -66,7 +66,7 @@ extern "C" int TryStartFieldBattle_ov017_02196430(GameResources*);
 extern "C" int TryStartShipEncounter_ov017_02196c4c(GameResources*);
 extern "C" void func_ov017_021c25ac(GameResources*);
 extern "C" void UpdateInteractionTarget_ov017_021a476c(GameResources*);
-extern "C" void func_ov017_0219755c(unsigned char*);
+extern "C" void UpdateZoneFeatureInteractions_ov017_0219755c(unsigned char*);
 extern "C" void UpdateFieldMenuButtons_ov017_021a51a4(GameResources*);
 extern "C" void QueueBattleRecordsTask_ov017_021c05f4(GameResources*, int, int, int);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
@@ -155,7 +155,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3 &&
             GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 2 && !gameResources->unknown_3658_[0]) {
             UpdateInteractionTarget_ov017_021a476c(gameResources);
-            func_ov017_0219755c((unsigned char*)gameResources);
+            UpdateZoneFeatureInteractions_ov017_0219755c((unsigned char*)gameResources);
             UpdateFieldMenuButtons_ov017_021a51a4(gameResources);
             QueueBattleRecordsTask_ov017_021c05f4(gameResources, 1, 0, 1);
         }

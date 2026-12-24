@@ -17,8 +17,8 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId, in
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(struct MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
-extern "C" int func_ov003_021765b4(void* arg0);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int _s32_div_f(int a, int b);
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov003_021786bc(unsigned char* arg0) {
     if (var0 != 1) return;
 
     *(void**)(arg0 + J(0xff8)) = arg0 + J(0x1000 + 4);
-    if (func_ov003_021765b4(arg0) != 0) {
+    if (IsShopConfirmPressed_ov003_021765b4(arg0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + J(0x88c)));
         *(void**)(arg0 + J(0xff8)) = 0;
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov003_021786bc(unsigned char* arg0) {
         return;
     }
 
-    if (func_ov003_021766e8(arg0) == 0) return;
+    if (IsShopCancelPressed_ov003_021766e8(arg0) == 0) return;
     ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + J(0x88c)));
     *(void**)(arg0 + J(0xff8)) = 0;
     *(unsigned char*)(arg0 + J(0x1000 + 0x3e)) = 9;

@@ -25,7 +25,7 @@ extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize, int arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
-extern "C" void func_ov003_02174114(void* arg0);
+extern "C" void InitShop_ov003_02174114(void* shop);
 extern "C" int UpdateShop_ov003_021745fc(void* shop);
 extern "C" void func_ov003_02174454(void* arg0);
 extern "C" void func_ov017_021b2c88(Struct_ov017_021b2c88* arg0);
@@ -77,7 +77,7 @@ extern "C" ARM void UpdateShopTask_ov017_021b2ce8(Struct_ov017_021b2ce8* task) {
         }
         func_020a1df8(3);
         PushSubOverlay_020a1ef0(1);
-        func_ov003_02174114(gShopMenu_ov017_021d840c);
+        InitShop_ov003_02174114(gShopMenu_ov017_021d840c);
         func_ov003_02173f70(gShopMenu_ov017_021d840c, &task->allocator_c_);
         SetFlags00(gameResources, 0x6000);
         task->step_8_++;

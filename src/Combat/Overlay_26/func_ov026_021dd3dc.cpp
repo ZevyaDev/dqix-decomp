@@ -54,7 +54,7 @@ extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int func_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
-extern "C" int func_ov000_0215f7a8(Struct_ov000_02161e30*, short*, unsigned char);
+extern "C" int RollFleeSuccess_ov000_0215f7a8(Struct_ov000_02161e30*, short*, unsigned char);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
 extern "C" void GetBattleRecords_020ac4c0(void*);
 extern "C" void func_020a0780(struct Struct_020a0780*, unsigned int);
@@ -169,7 +169,7 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
                     ableMemberCount++;
                 }
             }
-            if (func_ov000_0215f7a8(battle, ableMemberIndices.combatantIndices_0_, ableMemberCount)) {
+            if (RollFleeSuccess_ov000_0215f7a8(battle, ableMemberIndices.combatantIndices_0_, ableMemberCount)) {
                 result = 2;
             } else {
                 result = 3;

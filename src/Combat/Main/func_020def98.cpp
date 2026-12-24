@@ -4,7 +4,7 @@
 
 struct ItemData_0201099c_9 {
     void* unknown_0_;
-    void* unknown_4_;
+    void* pName_4_;
     unsigned char unknown_8_[0x18];
 };
 

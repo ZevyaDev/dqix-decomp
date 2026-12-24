@@ -20,7 +20,7 @@ extern "C" void StartMessage_0204500c(void*, void*, int);
 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int CloseTopTextWindows_0205d6e4(void* windowManager, int count);
-extern "C" void func_ov003_0216abd8(void* arg0, void* arg1);
+extern "C" void AppendBankBalanceText_ov003_0216abd8(void* bank, void* buffer);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
 #endif
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov003_02169430(void* arg0) {
     if (var2 == 0) {
         CloseTopTextWindows_0205d6e4(var0 + Enum_ov003_02169430_228, 1);
         memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_02169430_2400);
-        func_ov003_0216abd8(var0, *(void**)(var0 + 0x7c));
+        AppendBankBalanceText_ov003_0216abd8(var0, *(void**)(var0 + 0x7c));
 #if defined(jpn)
         StartMessage_0204500c((void*)var1, *(void**)(var0 + 0x7c), 0);
 #else

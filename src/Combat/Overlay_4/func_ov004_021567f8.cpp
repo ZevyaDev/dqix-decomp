@@ -23,90 +23,90 @@ extern char gAccoladeTablePath_ov004_0217039a[];
 extern char gAccoladeTableFileName_ov004_021703af[];
 #endif
 
-// USA: func_ov004_021567f8
+// USA: LoadEarnedAccolades_ov004_021567f8
 // KEEP-NAME
-extern "C" ARM int func_ov004_021567f8(void* arg0) {
-    char* var0 = (char*)func_ov011_021845f8((unsigned char*)arg0, 4);
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    SafeAllocator* var2 = (SafeAllocator*)(var0 + 4);
+extern "C" ARM int LoadEarnedAccolades_ov004_021567f8(void* menu) {
+    char* heap = (char*)func_ov011_021845f8((unsigned char*)menu, 4);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    SafeAllocator* allocator = (SafeAllocator*)(heap + 4);
 #if defined(jpn)
-    *(void**)((char*)&data_ov004_021707c8 + 8) = var2->Allocate(0x14);
+    *(void**)((char*)&data_ov004_021707c8 + 8) = allocator->Allocate(0x14);
     BackgroundLoader::AddLockGlobal();
-    unsigned int var3 = 0;
-    void* var5 = LoadFileIntoMemory(gAccoladeTablePath_ov004_jpn_02170c94, g_fileScratchSpace, &var3);
+    unsigned int scriptSize = 0;
+    void* scriptData = LoadFileIntoMemory(gAccoladeTablePath_ov004_jpn_02170c94, g_fileScratchSpace, &scriptSize);
 #else
-    *(void**)((char*)&data_ov004_021707c8 + 12) = var2->Allocate(0x14);
-    int var4 = var1->QueueLoadFileInGP2(gAccoladeTablePath_ov004_0217039a, gAccoladeTableFileName_ov004_021703af, 0);
-    if (var4 < 0) return 0;
-    while (!var1->GetTaskStatus(var4)) {
-        var1->RemoveAllLocks();
+    *(void**)((char*)&data_ov004_021707c8 + 12) = allocator->Allocate(0x14);
+    int loadTaskId = backgroundLoader->QueueLoadFileInGP2(gAccoladeTablePath_ov004_0217039a, gAccoladeTableFileName_ov004_021703af, 0);
+    if (loadTaskId < 0) return 0;
+    while (!backgroundLoader->GetTaskStatus(loadTaskId)) {
+        backgroundLoader->RemoveAllLocks();
     }
-    if (var1->GetDetailedTaskStatus(var4) != 2) {
-        var1->RemoveTask(var4);
+    if (backgroundLoader->GetDetailedTaskStatus(loadTaskId) != 2) {
+        backgroundLoader->RemoveTask(loadTaskId);
         return 0;
     }
-    void* var5;
-    unsigned int var6;
-    var1->GetLoadedFileByID(var4, &var5, &var6);
+    void* scriptData;
+    unsigned int scriptSize;
+    backgroundLoader->GetLoadedFileByID(loadTaskId, &scriptData, &scriptSize);
 #endif
-    if (var5 != 0) {
+    if (scriptData != 0) {
 #if defined(jpn)
         ClearAccoladeTable_020a13c4(*(Struct_020a13c4**)((char*)&data_ov004_021707c8 + 8));
-        func_020a147c(*(void**)((char*)&data_ov004_021707c8 + 8), var2, (Struct_02013fb4*)var5, var3, 0, 0, 0xf);
+        func_020a147c(*(void**)((char*)&data_ov004_021707c8 + 8), allocator, (Struct_02013fb4*)scriptData, scriptSize, 0, 0, 0xf);
 #else
         ClearAccoladeTable_020a13c4(*(Struct_020a13c4**)((char*)&data_ov004_021707c8 + 12));
-        func_020a147c(*(void**)((char*)&data_ov004_021707c8 + 12), var2, (Struct_02013fb4*)var5, var6, 0, 0, 0xf);
+        func_020a147c(*(void**)((char*)&data_ov004_021707c8 + 12), allocator, (Struct_02013fb4*)scriptData, scriptSize, 0, 0, 0xf);
 #endif
     }
 #if defined(jpn)
     BackgroundLoader::RemoveLockGlobal();
 #else
-    var1->RemoveTask(var4);
+    backgroundLoader->RemoveTask(loadTaskId);
 #endif
-    if (var5 == 0) return 0;
+    if (scriptData == 0) return 0;
 
 #if defined(jpn)
-    short* var7 = (short*)var2->Allocate(0x3c0);
-    *(short**)((char*)&data_ov004_021707c8 + 4) = var7;
-    memset(var7, 0, 0x3c0);
+    short* accoladeIds = (short*)allocator->Allocate(0x3c0);
+    *(short**)((char*)&data_ov004_021707c8 + 4) = accoladeIds;
+    memset(accoladeIds, 0, 0x3c0);
 #else
-    short* var8 = (short*)var2->Allocate(0x3c0);
-    *(short**)((char*)&data_ov004_021707c8 + 8) = var8;
-    memset(var8, 0, 0x3c0);
+    short* accoladeIds = (short*)allocator->Allocate(0x3c0);
+    *(short**)((char*)&data_ov004_021707c8 + 8) = accoladeIds;
+    memset(accoladeIds, 0, 0x3c0);
 #endif
-    unsigned int var9[15];
-    __clear(var9, sizeof(var9));
-    GetEarnedAccoladeBits_020ac460(var9);
+    unsigned int earnedBits[15];
+    __clear(earnedBits, sizeof(earnedBits));
+    GetEarnedAccoladeBits_020ac460(earnedBits);
 
-    int var10, var11, var12;
-    for (var12 = 0, var10 = 0; var10 < 0x1e0; var10++) {
-        var11 = var10 + 1;
+    int i, accoladeId, earnedCount;
+    for (earnedCount = 0, i = 0; i < 0x1e0; i++) {
+        accoladeId = i + 1;
 #if defined(jpn)
-        AccoladeTable_020a15bc* var13 = *(AccoladeTable_020a15bc**)((char*)&data_ov004_021707c8 + 8);
+        AccoladeTable_020a15bc* table = *(AccoladeTable_020a15bc**)((char*)&data_ov004_021707c8 + 8);
 #else
-        AccoladeTable_020a15bc* var13 = *(AccoladeTable_020a15bc**)((char*)&data_ov004_021707c8 + 12);
+        AccoladeTable_020a15bc* table = *(AccoladeTable_020a15bc**)((char*)&data_ov004_021707c8 + 12);
 #endif
-        if (FindAccolade_020a15bc(var13, (short)var11)) {
-            int var14 = var11 / 32;
-            int var15 = var11 % 32;
-            if (var9[var14] & (1u << var15)) {
+        if (FindAccolade_020a15bc(table, (short)accoladeId)) {
+            int wordIndex = accoladeId / 32;
+            int bitIndex = accoladeId % 32;
+            if (earnedBits[wordIndex] & (1u << bitIndex)) {
 #if defined(jpn)
-                (*(short**)((char*)&data_ov004_021707c8 + 4))[var12] = var11;
+                (*(short**)((char*)&data_ov004_021707c8 + 4))[earnedCount] = accoladeId;
 #else
-                (*(short**)((char*)&data_ov004_021707c8 + 8))[var12] = var11;
+                (*(short**)((char*)&data_ov004_021707c8 + 8))[earnedCount] = accoladeId;
 #endif
-                var12++;
+                earnedCount++;
             }
         }
     }
 #if defined(jpn)
-    data_ov004_021707c8 = var2->Allocate(0x3c0);
+    data_ov004_021707c8 = allocator->Allocate(0x3c0);
     memset(data_ov004_021707c8, 0, 0x3c0);
 #else
-    short* var16 = (short*)var2->Allocate(0x3c0);
-    *(short**)((char*)&data_ov004_021707c8 + 4) = var16;
-    memset(var16, 0, 0x3c0);
-    data_ov004_021707c8 = var2->Allocate(0x1000);
+    short* sortedAccoladeIds = (short*)allocator->Allocate(0x3c0);
+    *(short**)((char*)&data_ov004_021707c8 + 4) = sortedAccoladeIds;
+    memset(sortedAccoladeIds, 0, 0x3c0);
+    data_ov004_021707c8 = allocator->Allocate(0x1000);
     memset(data_ov004_021707c8, 0, 0x1000);
 #endif
     return 0;

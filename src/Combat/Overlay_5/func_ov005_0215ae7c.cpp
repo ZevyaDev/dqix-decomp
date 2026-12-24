@@ -24,7 +24,7 @@ struct Struct_ov005_02153ba4_2
 struct ItemData_0201099c_9
 {
     int unknown_0_;
-    const char* unknown_4_;
+    const char* pName_4_;
 };
 
 struct Struct_ov005_02153954
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov005_0215ae7c(Struct_ov005_02153954* arg0)
 #if defined(jpn)
         if (var8 != NULL)
         {
-            ConvertTextToMessageGlyphs_02045d14(var0, var8->unknown_4_, arg0->unknown_3e84_[var6], 0xa);
+            ConvertTextToMessageGlyphs_02045d14(var0, var8->pName_4_, arg0->unknown_3e84_[var6], 0xa);
         }
         else if (var7 <= 0)
         {
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov005_0215ae7c(Struct_ov005_02153954* arg0)
         {
             char var10[0x80];
             __clear(var10, sizeof(var10));
-            CopyCapitalizedText_0206819c(var8->unknown_4_, var10, 0);
+            CopyCapitalizedText_0206819c(var8->pName_4_, var10, 0);
             func_02046608(var0, 0, var10, var9, 0x58, 0, 0);
         }
         else if (var7 <= 0)

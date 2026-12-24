@@ -16,9 +16,9 @@ struct Struct_ov004_021700e0 { int unknown_0_, unknown_4_, unknown_8_; };
 class Struct_ov004_02169658_3 {
 public:
     char unknown_4_[0x8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x13];
-    void* unknown_20_;
+    void* pText_20_;
 
     virtual void inline_ov004_02169658_12();
     virtual void inline_ov004_02169658_13();
@@ -60,12 +60,12 @@ struct Struct_ov004_02169658 {
 #else
  char unknown1_0_[0x198];
 #endif
-    unsigned char unknown_198_;
+    unsigned char isOwnRecordsShown_198_;
 };
 
 struct Struct_ov004_02169658_2 {
     char unknown_0_[0x1be];
-    short unknown_1be_;
+    short defaultCallback_1be_;
 };
 
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
@@ -91,48 +91,48 @@ extern "C" void ShowPlayerRecords_ov004_02169b4c(void* menu);
 extern struct Struct_ov004_021700e0 gBattleRecordsSpritePosition_ov004_021700e0;
 extern struct Struct_ov004_02169658* gBattleRecordsMenu_ov004_02171030;
 
-// USA: func_ov004_02169658
-extern "C" ARM int func_ov004_02169658(struct Struct_ov004_02169658_2* arg0) {
-    unsigned char* var0 = func_02053c6c((unsigned char*)GameState::GetInstance()->GetUnknownGameObject()) + 0x3c;
-    Struct_ov004_02169658_3* var1 = func_ov023_021f6524(arg0, 0x64);
-    int var2;
-    for (var2 = 0; var2 < 8; var2++) {
-        Struct_ov004_02169658_3* var3 = FindMenuTextLabel_ov004_02168a6c(arg0, var2 + 0xc8);
-        Struct_ov004_02169658_3* var4 = FindMenuTextLabel_ov004_02168a6c(arg0, var2 + 0xd8);
-        Struct_ov004_02169658_3* var5 = FindMenuNumber_ov004_02168a38(arg0, var2 + 0xd0);
-        Struct_ov004_02169658_3* var6 = FindMenuNumber_ov004_02168a38(arg0, var2 + 0xe0);
-        if (var2 == 0) {
-            var3->unknown_20_ = var0;
-            var3->unknown_c_ &= ~8;
-            SetMenuGridCell_ov023_021f9b30((struct MenuGrid_ov004_02153e20*)var1, (unsigned short)(var2 + 0xc8), (unsigned short)var2, 0);
-            var3->inline_ov004_02169658_31(0);
+// USA: ShowOwnRecords_ov004_02169658
+extern "C" ARM int ShowOwnRecords_ov004_02169658(struct Struct_ov004_02169658_2* menu) {
+    unsigned char* ownName = func_02053c6c((unsigned char*)GameState::GetInstance()->GetUnknownGameObject()) + 0x3c;
+    Struct_ov004_02169658_3* grid = func_ov023_021f6524(menu, 0x64);
+    int i;
+    for (i = 0; i < 8; i++) {
+        Struct_ov004_02169658_3* nameLabel = FindMenuTextLabel_ov004_02168a6c(menu, i + 0xc8);
+        Struct_ov004_02169658_3* colonLabel = FindMenuTextLabel_ov004_02168a6c(menu, i + 0xd8);
+        Struct_ov004_02169658_3* hoursNumber = FindMenuNumber_ov004_02168a38(menu, i + 0xd0);
+        Struct_ov004_02169658_3* minutesNumber = FindMenuNumber_ov004_02168a38(menu, i + 0xe0);
+        if (i == 0) {
+            nameLabel->pText_20_ = ownName;
+            nameLabel->flags_c_ &= ~8;
+            SetMenuGridCell_ov023_021f9b30((struct MenuGrid_ov004_02153e20*)grid, (unsigned short)(i + 0xc8), (unsigned short)i, 0);
+            nameLabel->inline_ov004_02169658_31(0);
         } else {
-            var3->unknown_c_ |= 8;
-            SetMenuGridCell_ov023_021f9b30((struct MenuGrid_ov004_02153e20*)var1, 0, (unsigned short)var2, 0);
-            var3->inline_ov004_02169658_31(0);
+            nameLabel->flags_c_ |= 8;
+            SetMenuGridCell_ov023_021f9b30((struct MenuGrid_ov004_02153e20*)grid, 0, (unsigned short)i, 0);
+            nameLabel->inline_ov004_02169658_31(0);
         }
-        var4->unknown_c_ |= 8;
-        var5->unknown_c_ |= 8;
-        var6->unknown_c_ |= 8;
+        colonLabel->flags_c_ |= 8;
+        hoursNumber->flags_c_ |= 8;
+        minutesNumber->flags_c_ |= 8;
     }
-    func_ov023_021f6600(arg0, 2, 8);
-    SetMenuGridCursorRow_ov023_021f9ba8(var1, 0);
-    func_ov023_021f6600(arg0, 0x14, 4);
+    func_ov023_021f6600(menu, 2, 8);
+    SetMenuGridCursorRow_ov023_021f9ba8(grid, 0);
+    func_ov023_021f6600(menu, 0x14, 4);
 #if defined(jpn)
-    void* var7 = func_ov004_02168fa4(arg0, 0x14);
-    if (var7) RedrawMenuWindow_ov023_021f809c(var7, arg0);
+    void* window = func_ov004_02168fa4(menu, 0x14);
+    if (window) RedrawMenuWindow_ov023_021f809c(window, menu);
 #else
-    func_ov023_021f6680(arg0, 0x14);
+    func_ov023_021f6680(menu, 0x14);
 #endif
-    var1->inline_ov004_02169658(0);
-    Struct_ov004_02169658_3* var8 = FindMenuTextLabel_ov004_02168a6c(arg0, 0xc8);
-    var8->inline_ov004_02169658_29(0);
-    var8->inline_ov004_02169658_11(0);
-    Struct_ov004_02169658_3* var9 = func_ov004_02168ad4(arg0, 2);
-    struct Struct_ov004_021700e0 var10 = gBattleRecordsSpritePosition_ov004_021700e0;
-    var9->inline_ov004_02169658_19(&var10);
-    gBattleRecordsMenu_ov004_02171030->unknown_198_ = 1;
-    ShowPlayerRecords_ov004_02169b4c(arg0);
-    arg0->unknown_1be_ = 0;
+    grid->inline_ov004_02169658(0);
+    Struct_ov004_02169658_3* firstNameLabel = FindMenuTextLabel_ov004_02168a6c(menu, 0xc8);
+    firstNameLabel->inline_ov004_02169658_29(0);
+    firstNameLabel->inline_ov004_02169658_11(0);
+    Struct_ov004_02169658_3* cursorSprite = func_ov004_02168ad4(menu, 2);
+    struct Struct_ov004_021700e0 spritePosition = gBattleRecordsSpritePosition_ov004_021700e0;
+    cursorSprite->inline_ov004_02169658_19(&spritePosition);
+    gBattleRecordsMenu_ov004_02171030->isOwnRecordsShown_198_ = 1;
+    ShowPlayerRecords_ov004_02169b4c(menu);
+    menu->defaultCallback_1be_ = 0;
     return 0;
 }

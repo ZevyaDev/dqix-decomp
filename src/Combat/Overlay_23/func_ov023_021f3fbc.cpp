@@ -33,32 +33,32 @@ extern "C" void PopSubOverlay_020a1f4c(int);
 
 extern char gMusicManager_02109bf4;
 
-// USA: func_ov023_021f3fbc
-extern "C" ARM int func_ov023_021f3fbc(char* arg0) {
+// USA: UpdateBattleEndFinishPhase_ov023_021f3fbc
+extern "C" ARM int UpdateBattleEndFinishPhase_ov023_021f3fbc(char* battleScene) {
     if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4)) {
-        return *(int*)(arg0 + Enum_ov023_021f3fbc_3756);
+        return *(int*)(battleScene + Enum_ov023_021f3fbc_3756);
     }
 
-    if (*(void**)(arg0 + Enum_ov023_021f3fbc_21896) != 0) {
-        func_ov023_021d8af8(*(void**)(arg0 + Enum_ov023_021f3fbc_21896));
-        *(void**)(arg0 + Enum_ov023_021f3fbc_21896) = 0;
+    if (*(void**)(battleScene + Enum_ov023_021f3fbc_21896) != 0) {
+        func_ov023_021d8af8(*(void**)(battleScene + Enum_ov023_021f3fbc_21896));
+        *(void**)(battleScene + Enum_ov023_021f3fbc_21896) = 0;
     }
 
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18())) {
-        GameState* var0 = GameState::GetInstance();
-        unsigned char* var1 = (unsigned char*)GetParty_02010828(var0);
-        for (int var2 = 0; var2 < var1[0xf7c]; var2++) {
-            unsigned char* var3 = var1 + var2;
-            func_ov017_021cc730(var3[0xf78], 0, 0, 1);
+        GameState* gameState = GameState::GetInstance();
+        unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+        for (int i = 0; i < party[0xf7c]; i++) {
+            unsigned char* memberBase = party + i;
+            func_ov017_021cc730(memberBase[0xf78], 0, 0, 1);
         }
     }
 
-    int var4 = GetMessageWindow_020421a0();
-    ResetMessageWindow_02043204((char*)var4);
-    CloseMessageWindow_02043124((char*)var4);
+    int messageWindowAddress = GetMessageWindow_020421a0();
+    ResetMessageWindow_02043204((char*)messageWindowAddress);
+    CloseMessageWindow_02043124((char*)messageWindowAddress);
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x20000);
-    SetBattleSceneState_ov000_02160d80(arg0, 4);
+    SetBattleSceneState_ov000_02160d80(battleScene, 4);
     StopMusic_0209c678((struct MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
     PopSubOverlay_020a1f4c(1);
-    return *(int*)(arg0 + Enum_ov023_021f3fbc_3756);
+    return *(int*)(battleScene + Enum_ov023_021f3fbc_3756);
 }

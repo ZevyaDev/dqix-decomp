@@ -37,8 +37,8 @@ struct Struct_ov017_021b11d8_2 {
 extern "C" void* func_0202ae18(void);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int sectionMask, int isForStoredRecords, int arg3);
-extern "C" void func_ov017_021d1014(int arg0, int arg1, int arg2);
-extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
+extern "C" void SendBattleRecordsRequest_ov017_021d1014(int recipientIndex, int isForStoredRecords, int isPlayerIdRequested);
+extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" int SetLocalWirelessPlayerOutOfParty_0202c660(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -67,7 +67,7 @@ extern "C" ARM void UpdatePlayerLeaveTask_ov017_021b11d8(void* task, void* queue
         }
         SendNotice_ov017_021d1810(2, -1, (signed char)GetProtagonistObjectIndex_020100a8(gameState));
         SendBattleRecords_ov017_021d1118(-1, 1, 1, 2);
-        func_ov017_021d1014(-1, 1, 0);
+        SendBattleRecordsRequest_ov017_021d1014(-1, 1, 0);
         leaveTask->step_8_++;
         return;
     }
@@ -92,7 +92,7 @@ extern "C" ARM void UpdatePlayerLeaveTask_ov017_021b11d8(void* task, void* queue
         return;
     }
     if (step == 2) {
-        func_ov017_021d0b30(9, 0, 0);
+        SendJoinLeaveProgress_ov017_021d0b30(9, 0, 0);
         SetLocalWirelessPlayerOutOfParty_0202c660(wireless, 0);
         leaveTask->step_8_++;
         return;

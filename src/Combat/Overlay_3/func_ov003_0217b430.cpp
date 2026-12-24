@@ -21,7 +21,7 @@ extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int CountShopSellListItems_ov003_02179f34(char *shop);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void *menuLayout, int windowId);
 extern "C" int func_ov003_02175f20(void *arg0);
-extern "C" void func_ov003_02177dd4(void *arg0);
+extern "C" void ShowShopSellList_ov003_02177dd4(void *shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void *shop);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId, int hasCursorMark);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *menuLayout, int windowId, int palette);
@@ -29,7 +29,7 @@ extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2 *keyRepeat);
 extern "C" void func_ov003_021748c4(unsigned char *arg0);
 extern "C" void func_ov003_0217a14c(void *arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910 *panel, int itemId);
-extern "C" int func_ov003_021765b4(void *arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void *shop);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 struct ItemData_0201099c_9 {
     char unknown_0_[8];
@@ -38,7 +38,7 @@ struct ItemData_0201099c_9 {
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2 *menuLayout, int windowId);
 extern "C" int func_ov003_02179da8(void *arg0, int arg1);
-extern "C" int func_ov003_021766e8(void *arg0);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void *shop);
 extern "C" void func_ov003_02177208(char *arg0);
 extern "C" void func_ov003_0217726c(char *arg0);
 extern "C" int func_ov003_02178218(void *arg0);
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         }
         *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a)         = (short) func_ov003_02175f20(shop);
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3c) = 1;
-        func_ov003_02177dd4(shop);
+        ShowShopSellList_ov003_02177dd4(shop);
         ShowShopEquipComparison_ov003_021769ec(shop);
         SetMenuLayoutWindowCursorMark_02081ea4((struct MenuLayout_0207fdcc_2 *) menuLayout, *(short *) (shop + 0xf00 + REGIONAL_OFFSET(0x7a, 0xfe)), 0);
         SetMenuLayoutWindowPalette_02080c68(menuLayout, *(short *) (shop + 0xf00 + REGIONAL_OFFSET(0x7a, 0xfe)), 0);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         *(void **) (shop + REGIONAL_OFFSET(0xf74, 0xff8)) = shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0xe;
         func_ov003_0217a14c(shop);
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910 *) (shop + 0x3c), *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a));
-        if (func_ov003_021765b4(shop) != 0 && previousItemId == *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a)) {
+        if (IsShopConfirmPressed_ov003_021765b4(shop) != 0 && previousItemId == *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2 *) (shop + REGIONAL_OFFSET(0x808, 0x88c)));
             *(void **) (shop + REGIONAL_OFFSET(0xf74, 0xff8)) = 0;
@@ -146,7 +146,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
                 default: return;
             }
         }
-        if (func_ov003_021766e8(shop) == 0) return;
+        if (IsShopCancelPressed_ov003_021766e8(shop) == 0) return;
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2 *) (shop + REGIONAL_OFFSET(0x808, 0x88c)));
         *(void **) (shop + REGIONAL_OFFSET(0xf74, 0xff8)) = 0;
         CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) menuLayout, 0);

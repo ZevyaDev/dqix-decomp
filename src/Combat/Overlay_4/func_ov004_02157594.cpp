@@ -32,8 +32,8 @@ extern "C" void func_ov023_021f9d14(Struct_ov004_02157594*, void*);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 extern "C" int func_ov004_021560e8(void*);
 
-// JPN: func_ov004_02157594
-extern "C" ARM int func_ov004_02157594(void* arg0) {
+// JPN: RefreshAccoladeList_ov004_021561b0
+extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* arg0) {
     void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
     short var2;
     Struct_ov004_02157594* var1 = (Struct_ov004_02157594*)FindMenuObjectById_ov023_021f6880(var0, 3);

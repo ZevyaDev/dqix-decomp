@@ -35,7 +35,7 @@ extern "C" int func_02015a2c(struct Struct_02015a2c_2* arg0);
 
 extern "C" int func_020db2d4(void* arg0);
 
-extern "C" void func_ov017_021a5bac(unsigned char* arg0);
+extern "C" void UnloadPutMapAwayButton_ov017_021a5bac(unsigned char* gameResources);
 extern "C" void func_ov017_021a5b48(unsigned char* arg0);
 extern "C" void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResources);
 
@@ -87,7 +87,7 @@ extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameRes
         currentMap == 0 || currentMap->unknown_c_low_ != 0 ||
         func_020db2d4(loadingIndicator)) {
         grotto->unknown_0[2] = 1;
-        func_ov017_021a5bac((unsigned char*)gameResources);
+        UnloadPutMapAwayButton_ov017_021a5bac((unsigned char*)gameResources);
     } else if (*(int*)(gameResources->unknown_4094 + 0x12c) == 0) {
         *(Struct_ov017_021a624c*)gameResources->unknown_ptr_array_4088[0] = inline_ov017_021a624c();
         *(Struct_ov017_021a624c*)gameResources->unknown_ptr_array_4088[1] = inline_ov017_021a624c_2();

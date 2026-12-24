@@ -56,7 +56,7 @@ extern "C" int* func_0202ae18();
 extern "C" void func_ov001_0215aac8();
 extern "C" void CloseStaffRoll_ov028_021d8c20(void*);
 extern "C" void func_ov001_0215aaa8(int, int);
-extern "C" void func_ov001_02154974(void*);
+extern "C" void TearDownEventActors_ov001_02154974(void*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void DestroyScriptAllocators_ov001_0215aa5c();
 extern "C" void* GetZone3D_02012fe4();
@@ -68,7 +68,7 @@ extern "C" Struct_ov001_021561e0_3* func_0205ec34();
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
-extern "C" void func_ov017_021d0490(int);
+extern "C" void SendHostSyncOrRequest_ov017_021d0490(int);
 extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: UpdateEventTeardownState_ov001_021561e0
@@ -86,7 +86,7 @@ extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0
         eventTask->pStaffRollPlayer_160_ = 0;
     }
     if (eventTask->flags_50_ & 4) func_ov001_0215aaa8(1, 0);
-    func_ov001_02154974(eventTask);
+    TearDownEventActors_ov001_02154974(eventTask);
     if ((eventTask->flags_50_ & 2) || (eventTask->flags_50_ & 8)) {
         SignedAllocatorHeader* questDisplayBlock = eventTask->questDisplayAllocator_124_.GetSignedAllocator();
         if (questDisplayBlock) {
@@ -133,7 +133,7 @@ extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0
         }
     }
     if (!IsLocalWirelessOn_0202b7d8(wireless) || IsNotLocalWirelessGuest_0202c508(wireless)) return 10;
-    func_ov017_021d0490(0);
+    SendHostSyncOrRequest_ov017_021d0490(0);
     eventTask->isHostSyncReceived_fc_ = 0;
     eventTask->isMemberPositionSyncBlocked_103_ = 0;
     return 16;

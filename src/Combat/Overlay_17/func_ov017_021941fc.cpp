@@ -171,7 +171,7 @@ extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void func_ov017_021cd6d8(struct Struct_02061c04_10* arg0);
-extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
+extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" void func_ov017_0219593c(void);
 extern "C" void func_020939dc(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -201,7 +201,7 @@ extern "C" void func_ov017_02195250(void* arg0, void* arg1);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021cc198(unsigned char arg0, int arg1);
-extern "C" void func_ov017_021d0b30(int arg0, int arg1, void* arg2);
+extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, void* joiningPlayerName);
 extern "C" void func_0202c69c(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void func_0202c718(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -288,7 +288,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         if (*(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_739) != 0) {
             unsigned char* currentEventTask = *(unsigned char**)((unsigned char*)resources + 0x3000 + Enum_ov017_021941fc_1844);
             if (currentEventTask[3] != 0 && *(unsigned short*)(currentEventTask + 8) == 0 && currentEventTask[Enum_ov017_021941fc_207] == 2) {
-                func_ov017_0219577c(0, 0, 0);
+                QueueReturnHomeTask_ov017_0219577c(0, 0, 0);
             } else {
                 func_ov017_0219593c();
                 func_020939dc(GetNoticeQueue_020936f8());
@@ -296,7 +296,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             isReturnStarted = 1;
         } else if (IsQueueEmpty_02046b08(queue) != 0 && *(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_738) != 0) {
             if (GetProtagonistObjectIndex_020100a8(gameState) != 0) {
-                func_ov017_0219577c(0, 1, 1);
+                QueueReturnHomeTask_ov017_0219577c(0, 1, 1);
             }
             isReturnStarted = 1;
         }
@@ -365,7 +365,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             if (isJoinAccepted != 0) {
                 SetGlobalFlags_020466e4((unsigned int*)globalFlags, 0x800);
                 func_ov017_021cc198(joinRequest[0], 1);
-                func_ov017_021d0b30(0, joinRequest[0], joinRequest + 2);
+                SendJoinLeaveProgress_ov017_021d0b30(0, joinRequest[0], joinRequest + 2);
                 func_0202c69c(wireless, joinRequest[0]);
                 func_0202c718(wireless, joinRequest[0]);
                 (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] = 1;

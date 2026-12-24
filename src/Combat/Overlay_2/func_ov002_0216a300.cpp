@@ -40,7 +40,7 @@ extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8 *yesNoWind
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0 *windowManager, int isAll);
-extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
+extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" void func_ov002_0216bfd4(char *arg0, int arg1);
 extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
@@ -167,7 +167,7 @@ extern "C" ARM void UpdateMenuYesNoWindow_ov002_0216a300(char *menu) {
                         *(int *) (menu + 0x1000 + RG(0xbbc, 0xa84))           = K(0x2b, 0x2e);
                         *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88))           = 0;
                         *(unsigned char *) (menu + 0x1000 + RG(0xc2e, 0xaf6)) = 0;
-                        func_ov017_0219577c(1, 1, 1);
+                        QueueReturnHomeTask_ov017_0219577c(1, 1, 1);
                         return;
                     }
                     if (*(unsigned char *) (menu + 0x1000 + RG(0xc30, 0xaf8)) != 0) {

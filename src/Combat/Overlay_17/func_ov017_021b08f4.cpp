@@ -14,7 +14,7 @@ enum { Enum_ov017_021b08f4_1816 = 0x718, Enum_ov017_021b08f4_1792 = 0x700 };
 
 extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void UpdatePartyMemberAnimationLoads_ov000_021682ec(void* battleScene);
-extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
+extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 extern "C" void FinishLocalWirelessJoin_ov017_021b0bc0(void* joinTask);
 extern "C" int func_ov017_021b0b4c(void*);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
@@ -47,7 +47,7 @@ extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
 
     if (arg0->unknown_9_ == 0) {
         if (arg0->unknown_26_ == 0) {
-            func_ov017_021d0b30(5, 0, 0);
+            SendJoinLeaveProgress_ov017_021d0b30(5, 0, 0);
             if (func_ov017_021b0b4c(arg0) != 0) {
                 arg0->unknown_26_ = arg0->unknown_26_ + 1;
             } else {
@@ -60,7 +60,7 @@ extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
         } else if (arg0->unknown_26_ == 2) {
             if ((arg0->unknown_27_ & 0x10) != 0) {
                 FinishLocalWirelessJoin_ov017_021b0bc0(arg0);
-                func_ov017_021d0b30(7, 0, 0);
+                SendJoinLeaveProgress_ov017_021d0b30(7, 0, 0);
                 arg0->unknown_26_ = arg0->unknown_26_ + 1;
             }
         }
@@ -70,13 +70,13 @@ extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
                 if (func_ov017_021b0b4c(arg0) != 0) {
                     arg0->unknown_26_ = arg0->unknown_26_ + 1;
                 } else {
-                    func_ov017_021d0b30(6, 0, 0);
+                    SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);
                     arg0->unknown_26_ = 2;
                 }
             }
         } else if (arg0->unknown_26_ == 1) {
             if (IsQueueEmpty_02046b08((void**)var3) != 0) {
-                func_ov017_021d0b30(6, 0, 0);
+                SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);
                 arg0->unknown_26_ = arg0->unknown_26_ + 1;
             }
         } else if (arg0->unknown_26_ == 2 && arg0->unknown_2c_ == 2) {

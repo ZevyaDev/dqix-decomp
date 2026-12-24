@@ -26,52 +26,52 @@ extern "C" int func_020ad4c4(struct Struct_020ad4c4* arg0);
 extern "C" int func_02098080(void* arg0);
 struct Struct_02039df4;
 extern "C" int func_0206e558(void* arg0);
-extern "C" int func_ov017_0219c774(int arg0, int arg1, int arg2);
+extern "C" int SyncDayTimerWithHost_ov017_0219c774(int zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 
-// USA: func_ov017_0219bddc
-extern "C" ARM int func_ov017_0219bddc(unsigned char* arg0) {
+// USA: IsGuestZoneReloadNeeded_ov017_0219bddc
+extern "C" ARM int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuestersRestLevelApplied) {
     GetGameResources();
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    void* var2 = func_0205ec34();
-    void* var3 = GetZone3D_02012fe4();
-    GameObject* var4 = var0->GetGameObjectByIndex(0);
-    GameObject* var5 = var0->GetProtagonist();
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    void* flagManager = func_0205ec34();
+    void* zone = GetZone3D_02012fe4();
+    GameObject* hostProtagonist = gameState->GetGameObjectByIndex(0);
+    GameObject* protagonist = gameState->GetProtagonist();
 
-    if (IsNotLocalWirelessGuest_0202c508(var1) != 0) {
+    if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
         return 0;
     }
-    if (var4 == NULL) {
+    if (hostProtagonist == NULL) {
         return 0;
     }
-    if (var5 == NULL) {
+    if (protagonist == NULL) {
         return 0;
     }
 
-    int var6 = 0;
-    if (func_020ad4c4((struct Struct_020ad4c4*)var3) != 0) {
-        var6 = 1;
+    int isReloadNeeded = 0;
+    if (func_020ad4c4((struct Struct_020ad4c4*)zone) != 0) {
+        isReloadNeeded = 1;
         goto end;
     }
-    if (func_02098080((char*)var3 + Enum_ov017_0219bddc_2112) != 0) {
-        var6 = 1;
-        arg0[0] = (unsigned char)var6;
+    if (func_02098080((char*)zone + Enum_ov017_0219bddc_2112) != 0) {
+        isReloadNeeded = 1;
+        isQuestersRestLevelApplied[0] = (unsigned char)isReloadNeeded;
         goto end;
     }
 
-    unsigned short var7 = ((Object3D*)((struct Struct_02039df4*)var4))->GetField06();
-    unsigned short var8 = ((Object3D*)((struct Struct_02039df4*)var5))->GetField06();
-    if (var7 != var8) {
-        return var6;
+    unsigned short hostZoneId = ((Object3D*)((struct Struct_02039df4*)hostProtagonist))->GetField06();
+    unsigned short protagonistZoneId = ((Object3D*)((struct Struct_02039df4*)protagonist))->GetField06();
+    if (hostZoneId != protagonistZoneId) {
+        return isReloadNeeded;
     }
 
-    if (func_0206e558(var2) != 0) {
-        var6 = 1;
+    if (func_0206e558(flagManager) != 0) {
+        isReloadNeeded = 1;
     }
-    if (func_ov017_0219c774(*(int*)((char*)var3 + 8), 0, 0) != 0) {
-        var6 = 1;
+    if (SyncDayTimerWithHost_ov017_0219c774(*(int*)((char*)zone + 8), 0, 0) != 0) {
+        isReloadNeeded = 1;
     }
 
 end:
-    return var6;
+    return isReloadNeeded;
 }

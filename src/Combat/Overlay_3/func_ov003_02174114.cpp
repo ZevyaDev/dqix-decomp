@@ -13,20 +13,20 @@ struct BGLayer_02020cb8;
 struct Struct_ov003_02174114 {
 #if defined(jpn)
     char unknown_0_[0x28];
-    int unknown_5c_;
+    int pTextBuffer_5c_;
     char unknown_2c_[0x868 - 0x2c];
 #else
     char unknown1_0_[0x5c];
-    int unknown_5c_;
+    int pTextBuffer_5c_;
     char unknown_60_[0x998 - 0x60];
 #endif
-    int unknown_998_;
-    int unknown_99c_;
+    int isOpen_998_;
+    int textSoundType_99c_;
 };
 
 struct Struct_ov003_02174114_2 {
     char unknown_0_[0x56b];
-    unsigned char unknown_56b_0_ : 4;
+    unsigned char npcCompanionKind_56b_0_ : 4;
     unsigned char unknown_56b_4_ : 4;
 };
 
@@ -34,10 +34,10 @@ struct Struct_ov003_02174114_3 {
     int unknown_0_;
     int pAllocators_4_;
     int pSelectedItem_8_;
-    char unknown_c_[0x24 - 0xc];
-    char unknown_24_[0x34 - 0x24];
-    unsigned char unknown_34_;
-    unsigned char unknown_35_;
+    char stringList_c_[0x24 - 0xc];
+    char bgControlSave_24_[0x34 - 0x24];
+    unsigned char isMainSaved_34_;
+    unsigned char isSubSaved_35_;
     char unknown_36_[2];
     int savedDisplayPlanes_38_;
 #if defined(jpn)
@@ -45,14 +45,14 @@ struct Struct_ov003_02174114_3 {
 #else
     char unknown1_3c_[0x7d8 - 0x3c];
 #endif
-    char unknown_7d8_[0x830 - 0x7d8];
+    char spriteSet_7d8_[0x830 - 0x7d8];
     int pMetatiles_830_;
-    char unknown_834_[0x88c - 0x834];
-    char unknown_88c_[0x898 - 0x88c];
-    char unknown_898_[0x89c - 0x898];
+    char shopData_834_[0x88c - 0x834];
+    char keyRepeat_88c_[0x898 - 0x88c];
+    char repeatedKey_898_[0x89c - 0x898];
     int pMenuLayout_89c_;
-    char unknown_8a0_[0x8e0 - 0x8a0];
-    char unknown_8e0_[0xfe0 - 0x8e0];
+    char bgLayers_8a0_[0x8e0 - 0x8a0];
+    char textWindows_8e0_[0xfe0 - 0x8e0];
     int ticks_fe0_;
     int cursorMoveFlags_fe4_;
     int unknown_fe8_;
@@ -85,7 +85,7 @@ struct Struct_ov003_02174114_3 {
     unsigned char isQuantityRaised_104b_;
     unsigned char isQuantityLowered_104c_;
     char unknown_104d_;
-    unsigned char unknown_104e_;
+    unsigned char isForceClosed_104e_;
     unsigned char isPurchasePending_104f_;
 };
 
@@ -109,112 +109,112 @@ extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *, int);
 #define FIGHTER_OFF_02174114 0x150
 #endif
 
-// USA: func_ov003_02174114
-extern "C" ARM void func_ov003_02174114(Struct_ov003_02174114_3 *arg0) {
-    Struct_ov003_02174114 *var0 = GetMessageWindow_020421a0();
-    int var1             = var0->unknown_5c_;
-    arg0->savedTextSoundType_ff0_       = var0->unknown_99c_;
+// USA: InitShop_ov003_02174114
+extern "C" ARM void InitShop_ov003_02174114(Struct_ov003_02174114_3 *shop) {
+    Struct_ov003_02174114 *messageWindow = GetMessageWindow_020421a0();
+    int messageText             = messageWindow->pTextBuffer_5c_;
+    shop->savedTextSoundType_ff0_       = messageWindow->textSoundType_99c_;
 #if defined(jpn)
-    StartMessage_0204500c(var0, var1, 0);
+    StartMessage_0204500c(messageWindow, messageText, 0);
 #else
-    StartMessage_0204500c(var0, var1, 0, 0xe3);
+    StartMessage_0204500c(messageWindow, messageText, 0, 0xe3);
 #endif
-    var0->unknown_998_ = 1;
-    var0->unknown_99c_ = arg0->savedTextSoundType_ff0_;
+    messageWindow->isOpen_998_ = 1;
+    messageWindow->textSoundType_99c_ = shop->savedTextSoundType_ff0_;
 
-    arg0->pAllocators_4_ = 0;
-    arg0->pSelectedItem_8_ = 0;
-    ((StringList*)((StringTable_0201099c_14 *) (arg0->unknown_c_)))->Reset();
-    arg0->unknown_34_ = 0;
-    arg0->unknown_35_ = 0;
-    SaveMainBGControl_02074af4(arg0->unknown_24_);
-    volatile unsigned int *var2 = (volatile unsigned int *) 0x4000000;
-    unsigned int var3             = *var2;
-    arg0->savedDisplayPlanes_38_             = (var3 & 0x1f00u) >> 8;
-    var3                          = *var2;
-    *var2                       = (var3 & ~0x1f00u) | 0x100u;
-    InitItemInfoPanel_ov023_021dc134((char *) arg0 + 0x3c, -1, 0);
-    ((OBJSpriteSet*)(arg0->unknown_7d8_))->Reset();
-    arg0->pMetatiles_830_ = 0;
-    func_ov003_02174408((Struct_ov003_02174114_4 *) arg0->unknown_834_);
-    InitKeyRepeat_02081ee4((KeyRepeat_02081ee4 *) arg0->unknown_88c_, (RepeatedKey_02081ee4_2 *) arg0->unknown_898_);
-    arg0->pMenuLayout_89c_ = 0;
-    for (int var4 = 0; var4 < 2; var4++)
-        ((BGLayer*)((BGLayer_02020cb8 *) (arg0->unknown_8a0_ + var4 * 32)))->Reset();
-    for (int var5 = 0; var5 < 8; var5++)
-        InitTextWindow_0204c684(arg0->unknown_8e0_ + var5 * 0xe0);
+    shop->pAllocators_4_ = 0;
+    shop->pSelectedItem_8_ = 0;
+    ((StringList*)((StringTable_0201099c_14 *) (shop->stringList_c_)))->Reset();
+    shop->isMainSaved_34_ = 0;
+    shop->isSubSaved_35_ = 0;
+    SaveMainBGControl_02074af4(shop->bgControlSave_24_);
+    volatile unsigned int *displayControl = (volatile unsigned int *) 0x4000000;
+    unsigned int displayControlValue             = *displayControl;
+    shop->savedDisplayPlanes_38_             = (displayControlValue & 0x1f00u) >> 8;
+    displayControlValue                          = *displayControl;
+    *displayControl                       = (displayControlValue & ~0x1f00u) | 0x100u;
+    InitItemInfoPanel_ov023_021dc134((char *) shop + 0x3c, -1, 0);
+    ((OBJSpriteSet*)(shop->spriteSet_7d8_))->Reset();
+    shop->pMetatiles_830_ = 0;
+    func_ov003_02174408((Struct_ov003_02174114_4 *) shop->shopData_834_);
+    InitKeyRepeat_02081ee4((KeyRepeat_02081ee4 *) shop->keyRepeat_88c_, (RepeatedKey_02081ee4_2 *) shop->repeatedKey_898_);
+    shop->pMenuLayout_89c_ = 0;
+    for (int i = 0; i < 2; i++)
+        ((BGLayer*)((BGLayer_02020cb8 *) (shop->bgLayers_8a0_ + i * 32)))->Reset();
+    for (int i = 0; i < 8; i++)
+        InitTextWindow_0204c684(shop->textWindows_8e0_ + i * 0xe0);
 
-    arg0->ticks_fe0_     = 0;
-    arg0->cursorMoveFlags_fe4_     = 0;
-    arg0->unknown_fe8_     = 0;
+    shop->ticks_fe0_     = 0;
+    shop->cursorMoveFlags_fe4_     = 0;
+    shop->unknown_fe8_     = 0;
 #if defined(jpn)
-    arg0->loadTaskId_fec_     = 0;
+    shop->loadTaskId_fec_     = 0;
 #else
-    arg0->loadTaskId_fec_     = -1;
+    shop->loadTaskId_fec_     = -1;
 #endif
-    arg0->pCharacterData_ff4_     = 0;
-    arg0->pCursorTextId_ff8_     = 0;
-    arg0->cursorMarkWindowId_ffc_     = -1;
-    arg0->windowId_ffe_     = -1;
-    arg0->cursorTextIds_1000_[0] = -1;
-    arg0->cursorTextIds_1000_[1] = -1;
-    arg0->cursorTextIds_1000_[2] = -1;
-    arg0->cursorTextIds_1000_[3] = -1;
-    arg0->cursorTextIds_1000_[4] = -1;
-    arg0->cursorTextIds_1000_[5] = -1;
-    arg0->cursorTextIds_1000_[6] = -1;
-    arg0->cursorTextIds_1000_[7] = -1;
-    arg0->cursorTextIds_1000_[8] = -1;
-    arg0->cursorTextIds_1000_[9] = -1;
-    arg0->page_1014_    = 0;
-    arg0->pageCount_1016_    = 0;
-    arg0->unknown_1018_    = 0;
-    for (int var6 = 0; var6 < 5; var6++)
-        arg0->memberIndices_101c_[var6] = -1;
-    arg0->memberCount_1030_    = 0;
-    arg0->unknown_1034_[0] = -1;
-    arg0->unknown_1034_[1] = -1;
-    arg0->unknown_1034_[2] = -1;
-    arg0->unknown_1034_[3] = -1;
-    arg0->quantity_103c_    = 1;
-    arg0->unknown_103d_    = 0;
-    arg0->state_103e_    = 0;
-    arg0->step_103f_    = 0;
-    arg0->messageStep_1040_    = 0;
-    arg0->fontLoadStep_1041_    = 0;
-    arg0->unknown_1042_    = 0;
-    arg0->memberIndex_1043_    = -1;
-    arg0->previousMemberIndex_1044_    = -1;
-    arg0->flags_1046_    = 0;
-    arg0->equippedItemId_1048_    = -1;
-    arg0->isQuantityLowered_104c_    = 0;
-    arg0->isQuantityRaised_104b_    = 0;
-    arg0->unknown_104e_    = 0;
-    arg0->isPurchasePending_104f_    = 0;
+    shop->pCharacterData_ff4_     = 0;
+    shop->pCursorTextId_ff8_     = 0;
+    shop->cursorMarkWindowId_ffc_     = -1;
+    shop->windowId_ffe_     = -1;
+    shop->cursorTextIds_1000_[0] = -1;
+    shop->cursorTextIds_1000_[1] = -1;
+    shop->cursorTextIds_1000_[2] = -1;
+    shop->cursorTextIds_1000_[3] = -1;
+    shop->cursorTextIds_1000_[4] = -1;
+    shop->cursorTextIds_1000_[5] = -1;
+    shop->cursorTextIds_1000_[6] = -1;
+    shop->cursorTextIds_1000_[7] = -1;
+    shop->cursorTextIds_1000_[8] = -1;
+    shop->cursorTextIds_1000_[9] = -1;
+    shop->page_1014_    = 0;
+    shop->pageCount_1016_    = 0;
+    shop->unknown_1018_    = 0;
+    for (int i = 0; i < 5; i++)
+        shop->memberIndices_101c_[i] = -1;
+    shop->memberCount_1030_    = 0;
+    shop->unknown_1034_[0] = -1;
+    shop->unknown_1034_[1] = -1;
+    shop->unknown_1034_[2] = -1;
+    shop->unknown_1034_[3] = -1;
+    shop->quantity_103c_    = 1;
+    shop->unknown_103d_    = 0;
+    shop->state_103e_    = 0;
+    shop->step_103f_    = 0;
+    shop->messageStep_1040_    = 0;
+    shop->fontLoadStep_1041_    = 0;
+    shop->unknown_1042_    = 0;
+    shop->memberIndex_1043_    = -1;
+    shop->previousMemberIndex_1044_    = -1;
+    shop->flags_1046_    = 0;
+    shop->equippedItemId_1048_    = -1;
+    shop->isQuantityLowered_104c_    = 0;
+    shop->isQuantityRaised_104b_    = 0;
+    shop->isForceClosed_104e_    = 0;
+    shop->isPurchasePending_104f_    = 0;
 
-    GameState *var7 = GameState::GetInstance();
-    unsigned char var8[8];
-    int var9 = GetOwnPartyOrder_02011494((char *) var7, var8);
-    for (int var10 = 0; var10 < var9; var10++)
-        arg0->memberIndices_101c_[var10] = var8[var10];
-    arg0->memberCount_1030_ = var9;
+    GameState *gameState = GameState::GetInstance();
+    unsigned char ownPartyOrder[8];
+    int ownPartyCount = GetOwnPartyOrder_02011494((char *) gameState, ownPartyOrder);
+    for (int i = 0; i < ownPartyCount; i++)
+        shop->memberIndices_101c_[i] = ownPartyOrder[i];
+    shop->memberCount_1030_ = ownPartyCount;
 
-    int var11 = 0;
-    while (var11 < arg0->memberCount_1030_) {
-        GameObject *var12 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg0->memberIndices_101c_[var11]);
-        if (var12) {
-            Struct_ov003_02174114_2 *var13 = *(Struct_ov003_02174114_2 **) ((char *) var12 + FIGHTER_OFF_02174114);
-            bool var14         = var13 ? (var13->unknown_56b_0_ != 0) : false;
-            if (var14) {
-                int var15 = var11;
-                while (var15 < arg0->memberCount_1030_) {
-                    arg0->memberIndices_101c_[var15] = arg0->memberIndices_101c_[var15 + 1];
-                    var15++;
-                    arg0->memberIndices_101c_[var15] = -1;
+    int memberSlot = 0;
+    while (memberSlot < shop->memberCount_1030_) {
+        GameObject *partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, shop->memberIndices_101c_[memberSlot]);
+        if (partyMember) {
+            Struct_ov003_02174114_2 *memberData = *(Struct_ov003_02174114_2 **) ((char *) partyMember + FIGHTER_OFF_02174114);
+            bool isNPCCompanion         = memberData ? (memberData->npcCompanionKind_56b_0_ != 0) : false;
+            if (isNPCCompanion) {
+                int shiftIndex = memberSlot;
+                while (shiftIndex < shop->memberCount_1030_) {
+                    shop->memberIndices_101c_[shiftIndex] = shop->memberIndices_101c_[shiftIndex + 1];
+                    shiftIndex++;
+                    shop->memberIndices_101c_[shiftIndex] = -1;
                 }
-                arg0->memberCount_1030_--;
+                shop->memberCount_1030_--;
             }
         }
-        var11++;
+        memberSlot++;
     }
 }

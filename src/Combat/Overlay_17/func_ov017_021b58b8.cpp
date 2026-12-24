@@ -20,73 +20,73 @@ extern "C" void func_ov017_0218d5ac(void* arg0);
 struct Queue_02046b38;
 struct QueueNode_02046b38_2;
 extern "C" int IsNodeInQueue_02046b38(Queue_02046b38* queue, QueueNode_02046b38_2* node);
-extern "C" void func_ov017_021b5a30(void* arg0);
+extern "C" void EndPotOrBarrelLoot_ov017_021b5a30(void* task);
 
 typedef int (*Type_ov017_021b58b8)(void*);
-struct Struct_ov017_021d6c04 { Type_ov017_021b58b8 unknown_0_[7]; };
+struct Struct_ov017_021d6c04 { Type_ov017_021b58b8 stepHandlers_0_[7]; };
 extern Struct_ov017_021d6c04 gPotOrBarrelLootStepHandlers_ov017_021d6c04;
 
 struct Struct_ov017_021b58b8 {
     unsigned char unknown_0_[0x1];
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[0x6];
-    int unknown_8_;
+    int step_8_;
     unsigned char unknown_c_[0xc];
-    unsigned short unknown_18_;
+    unsigned short waitTime_18_;
     unsigned char unknown_1a_[0x3a];
-    unsigned char unknown_54_;
+    unsigned char isMiniMedal_54_;
 };
 
-// USA: func_ov017_021b58b8
-extern "C" ARM void func_ov017_021b58b8(Struct_ov017_021b58b8* arg0, QueueNode_02046b38_2* arg1) {
-    if (arg0->unknown_18_ != 0) {
-        GameState* var0 = GameState::GetInstance();
-        GameObject* var1 = var0->GetUnknownGameObject();
-        if (var1 != 0) {
-            unsigned int var2 = (unsigned int)var0->GetEffectiveDeltaTime();
-            if (var2 < arg0->unknown_18_) {
-                DisablePlayerControl_020397cc((Struct_02018300_3*)var1, 1);
-                *(unsigned short*)((char*)var1 + 0xb2) = 0;
-                arg0->unknown_18_ = arg0->unknown_18_ - var2;
-                int var3 = GetFollowCamera_020100f8((char*)var0);
-                if (var3 != 0) {
-                    DisableCameraFollow_020a27a0((void*)var3);
+// USA: UpdatePotOrBarrelLootTask_ov017_021b58b8
+extern "C" ARM void UpdatePotOrBarrelLootTask_ov017_021b58b8(Struct_ov017_021b58b8* task, QueueNode_02046b38_2* queue) {
+    if (task->waitTime_18_ != 0) {
+        GameState* gameState = GameState::GetInstance();
+        GameObject* currentLeader = gameState->GetUnknownGameObject();
+        if (currentLeader != 0) {
+            unsigned int deltaTime = (unsigned int)gameState->GetEffectiveDeltaTime();
+            if (deltaTime < task->waitTime_18_) {
+                DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+                *(unsigned short*)((char*)currentLeader + 0xb2) = 0;
+                task->waitTime_18_ = task->waitTime_18_ - deltaTime;
+                int followCamera = GetFollowCamera_020100f8((char*)gameState);
+                if (followCamera != 0) {
+                    DisableCameraFollow_020a27a0((void*)followCamera);
                 }
-                GameResources* var4 = GetGameResources();
-                if (var4 != 0) {
-                    SetFlags04(var4, 0x80);
+                GameResources* resources = GetGameResources();
+                if (resources != 0) {
+                    SetFlags04(resources, 0x80);
                 }
-            } else if (arg0->unknown_54_ == 0) {
-                EnablePlayerControl_020397c0((void*)var1);
-                arg0->unknown_18_ = 0;
-                int var5 = GetFollowCamera_020100f8((char*)var0);
-                if (var5 != 0) {
-                    EnableCameraFollow_020a2794((void*)var5);
+            } else if (task->isMiniMedal_54_ == 0) {
+                EnablePlayerControl_020397c0((void*)currentLeader);
+                task->waitTime_18_ = 0;
+                int followCamera = GetFollowCamera_020100f8((char*)gameState);
+                if (followCamera != 0) {
+                    EnableCameraFollow_020a2794((void*)followCamera);
                 }
-                GameResources* var6 = GetGameResources();
-                if (var6 != 0) {
-                    ClearFlags04(var6, 0x80);
+                GameResources* resources = GetGameResources();
+                if (resources != 0) {
+                    ClearFlags04(resources, 0x80);
                 }
             }
         }
     }
 
-    GameResources* var7 = GetGameResources();
-    if (var7 != 0) {
-        func_ov017_0218d5ac((void*)var7);
+    GameResources* gameResources = GetGameResources();
+    if (gameResources != 0) {
+        func_ov017_0218d5ac((void*)gameResources);
     }
 
-    Struct_ov017_021d6c04 var8 = gPotOrBarrelLootStepHandlers_ov017_021d6c04;
-    Type_ov017_021b58b8 var9 = var8.unknown_0_[arg0->unknown_8_];
-    if (var9 != 0) {
-        arg0->unknown_8_ = var9(arg0);
+    Struct_ov017_021d6c04 stepHandlers = gPotOrBarrelLootStepHandlers_ov017_021d6c04;
+    Type_ov017_021b58b8 stepHandler = stepHandlers.stepHandlers_0_[task->step_8_];
+    if (stepHandler != 0) {
+        task->step_8_ = stepHandler(task);
     }
 
-    if (IsNodeInQueue_02046b38((Queue_02046b38*)arg1, *(QueueNode_02046b38_2**)((char*)var7 + 0x3000 + Enum_ov017_021b58b8_1804)) != 0) {
-        arg0->unknown_1_ = 1;
-        func_ov017_021b5a30(arg0);
+    if (IsNodeInQueue_02046b38((Queue_02046b38*)queue, *(QueueNode_02046b38_2**)((char*)gameResources + 0x3000 + Enum_ov017_021b58b8_1804)) != 0) {
+        task->isFinished_1_ = 1;
+        EndPotOrBarrelLoot_ov017_021b5a30(task);
     }
-    if (arg0->unknown_1_ != 0) {
-        ClearFlags04(var7, 0x40);
+    if (task->isFinished_1_ != 0) {
+        ClearFlags04(gameResources, 0x40);
     }
 }

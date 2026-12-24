@@ -37,94 +37,94 @@ extern "C" void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021e
 struct Struct_ov023_021f288c_2 {
     int state_0_;
     char unknown_4_[0x12 - 4];
-    unsigned char unknown_12_[4];
+    unsigned char hasLevelUp_12_[4];
     char unknown_16_[0x18 - 0x16];
     int memberIndex_18_;
 };
 extern "C" struct Struct_ov023_021f288c_2* _ZZ21inline_ov023_021f4c04vE1s;
 
-struct Struct_ov023_021f288c { unsigned short unknown_0_0_ : 7; unsigned short unknown_0_7_ : 9; };
+struct Struct_ov023_021f288c { unsigned short unknown_0_0_ : 7; unsigned short skillPoints_0_7_ : 9; };
 
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*,char*,int);
 #endif
-// USA: func_ov023_021f288c
-extern "C" ARM int func_ov023_021f288c(unsigned char* arg0) {
+// USA: UpdateBattleEndSkillPointPhase_ov023_021f288c
+extern "C" ARM int UpdateBattleEndSkillPointPhase_ov023_021f288c(unsigned char* battleScene) {
 #if defined(jpn)
  enum {Enum_ov023_021f288c_22788=0x5af4, Enum_ov023_021f288c_6578=0x17e2, Enum_ov023_021f288c_2456=0x868, Enum_ov023_021f288c_6602=0x17fb, Enum_ov023_021f288c_6574=0x17de, Enum_ov023_021f288c_6575=0x17df, Enum_ov023_021f288c_22376=0x5958, Enum_ov023_021f288c_3756=0xe28};
 #else
  enum {Enum_ov023_021f288c_22788=0x5904, Enum_ov023_021f288c_6578=0x19b2, Enum_ov023_021f288c_2456=0x998, Enum_ov023_021f288c_6602=0x19ca, Enum_ov023_021f288c_6574=0x19ae, Enum_ov023_021f288c_6575=0x19af, Enum_ov023_021f288c_22376=0x5768, Enum_ov023_021f288c_3756=0xeac};
 #endif
-    char var0[0x100];
-    GameState* var1 = GameState::GetInstance();
-    struct Struct_ov023_021f288c_2* var2 = _ZZ21inline_ov023_021f4c04vE1s;
-    int var3 = var2->memberIndex_18_;
-    int var4 = GetMessageWindow_020421a0();
-    unsigned char* var5 = (unsigned char*)var4;
+    char text[0x100];
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov023_021f288c_2* phaseState = _ZZ21inline_ov023_021f4c04vE1s;
+    int memberIndex = phaseState->memberIndex_18_;
+    int messageWindowAddress = GetMessageWindow_020421a0();
+    unsigned char* messageWindow = (unsigned char*)messageWindowAddress;
 #if defined(jpn)
 
 #else
     ClearMessageParams_02046380();
 #endif
 
-    int var6;
-    if (var2->state_0_ == 0) {
-        char* var7 = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021f288c_22788), 0xd);
+    int hasAllocatableSkill;
+    if (phaseState->state_0_ == 0) {
+        char* skillPointMessage = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + Enum_ov023_021f288c_22788), 0xd);
 #if defined(jpn)
-        sprintf(var0, var7, ((struct Struct_ov023_021f288c*)(arg0 + var3 * 0x54 + 0x5900 + 0x8c))->unknown_0_7_);
+        sprintf(text, skillPointMessage, ((struct Struct_ov023_021f288c*)(battleScene + memberIndex * 0x54 + 0x5900 + 0x8c))->skillPoints_0_7_);
 #else
-        sprintf(var0, var7);
+        sprintf(text, skillPointMessage);
 #endif
 
-        char* var8 = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021f288c_22788), 0x22);
-        strcat(var0, var8);
+        char* addTag = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + Enum_ov023_021f288c_22788), 0x22);
+        strcat(text, addTag);
 #if defined(jpn)
 
 #else
-        struct Struct_ov023_021f288c* var9 = (struct Struct_ov023_021f288c*)(arg0 + var3 * 0x54 + 0x5700 + 0x9c);
-        int var10 = var9->unknown_0_7_;
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var5, 0, var10);
+        struct Struct_ov023_021f288c* levelUpGains = (struct Struct_ov023_021f288c*)(battleScene + memberIndex * 0x54 + 0x5700 + 0x9c);
+        int skillPoints = levelUpGains->skillPoints_0_7_;
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, skillPoints);
 #endif
 
 #if defined(jpn)
-        StartMessage_0204500c(var5, var0, 1);
+        StartMessage_0204500c(messageWindow, text, 1);
 #else
-        StartMessage_0204500c(var5, var0, 1, 0xe3);
+        StartMessage_0204500c(messageWindow, text, 1, 0xe3);
 #endif
 
-        var5[Enum_ov023_021f288c_6578] = 0;
-        *(int*)(var5 + Enum_ov023_021f288c_2456) = 1;
-        var2->state_0_ = var2->state_0_ + 1;
-    } else if (var2->state_0_ == 1) {
-        void* var11 = GetParty_02010828(var1);
-        var6 = 0;
-        if (IsInParty_02086ef0((struct Party_02048150*)var11, var3)) {
-            if (func_ov023_021f5228(var3)) {
-                var6 = 1;
-                void* var12 = func_0205ec34();
-                if (func_0206dfb0((int)var12, (unsigned char*)var12 + 0x8c, 0x119c)) {
-                    var5[Enum_ov023_021f288c_6602] = 0;
+        messageWindow[Enum_ov023_021f288c_6578] = 0;
+        *(int*)(messageWindow + Enum_ov023_021f288c_2456) = 1;
+        phaseState->state_0_ = phaseState->state_0_ + 1;
+    } else if (phaseState->state_0_ == 1) {
+        void* party = GetParty_02010828(gameState);
+        hasAllocatableSkill = 0;
+        if (IsInParty_02086ef0((struct Party_02048150*)party, memberIndex)) {
+            if (func_ov023_021f5228(memberIndex)) {
+                hasAllocatableSkill = 1;
+                void* flagManager = func_0205ec34();
+                if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119c)) {
+                    messageWindow[Enum_ov023_021f288c_6602] = 0;
                 }
             }
         }
-        int var13 = 0;
-        int var14;
-        for (var14 = var2->memberIndex_18_ + 1; var14 < 4; var14++) {
-            if (var2->unknown_12_[var14] != 0) {
-                var13 = 1;
+        int hasLaterLevelUp = 0;
+        int i;
+        for (i = phaseState->memberIndex_18_ + 1; i < 4; i++) {
+            if (phaseState->hasLevelUp_12_[i] != 0) {
+                hasLaterLevelUp = 1;
                 break;
             }
         }
-        int var15 = func_ov023_021f4438(arg0);
-        if (var13 == 0 && var15 == 0 && *(int*)(arg0 + Enum_ov023_021f288c_22376) == 0) {
-            var5[Enum_ov023_021f288c_6574] = 0;
-            var5[Enum_ov023_021f288c_6602] = 0;
-            var5[Enum_ov023_021f288c_6575] = 0;
+        int hasLoot = func_ov023_021f4438(battleScene);
+        if (hasLaterLevelUp == 0 && hasLoot == 0 && *(int*)(battleScene + Enum_ov023_021f288c_22376) == 0) {
+            messageWindow[Enum_ov023_021f288c_6574] = 0;
+            messageWindow[Enum_ov023_021f288c_6602] = 0;
+            messageWindow[Enum_ov023_021f288c_6575] = 0;
         }
         if (IsMessageDismissed_ov023_021f4fc8()) {
-            ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)var2);
-            return var6 ? 8 : 7;
+            ResetBattleEndPhaseState_ov023_021eefac((struct Struct_ov023_021eeaac_2*)phaseState);
+            return hasAllocatableSkill ? 8 : 7;
         }
     }
-    return *(int*)(arg0 + Enum_ov023_021f288c_3756);
+    return *(int*)(battleScene + Enum_ov023_021f288c_3756);
 }

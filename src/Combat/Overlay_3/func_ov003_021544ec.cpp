@@ -13,36 +13,36 @@ struct Sprite_02043368_2;
 
 struct Struct_ov003_021544ec {
     char unknown_0_[4];
-    void* unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_;
+    void* pStringList_4_;
+    void* pLevelEntries_8_;
+    void* pLayout_c_;
     char unknown_10_[0x59 - 0x10];
-    signed char unknown_59_;
+    signed char memberIndex_59_;
 };
 extern "C" void func_ov003_0215376c(struct Struct_ov003_021544ec* arg0);
 extern "C" void func_ov003_021536e0(struct Struct_ov003_021544ec* arg0, SafeAllocator* arg1);
 
 struct Struct_ov003_0217f320 {
-    unsigned int unknown_0_[8];
+    unsigned int allocatorSizes_0_[8];
 };
 extern Struct_ov003_0217f320 gAbbeyAllocatorSizes_ov003_0217f320;
 
 struct Struct_ov003_021544ec_2 {
-    SafeAllocator* unknown_0_;
-    struct Struct_ov003_021544ec* unknown_4_;
+    SafeAllocator* pAllocators_0_;
+    struct Struct_ov003_021544ec* pVocationDisplay_4_;
     char unknown_8_[4];
-    void* unknown_c_;
-    struct BGLayer_02020cb8* unknown_10_;
-    char* unknown_14_;
-    MenuLayout_0207f7f0* unknown_18_;
-    struct YesNoWindow_020e2490* unknown_1c_;
-    int* unknown_20_;
-    struct Sprite_02043368_2* unknown_24_;
-    void* unknown_28_;
+    void* pCharacterData_c_;
+    struct BGLayer_02020cb8* pBGLayers_10_;
+    char* pWindows_14_;
+    MenuLayout_0207f7f0* pMenuLayout_18_;
+    struct YesNoWindow_020e2490* pYesNoWindow_1c_;
+    int* pVocations_20_;
+    struct Sprite_02043368_2* pMetatiles_24_;
+    void* pCursorAnimationList_28_;
     char unknown_2c_[0x90 - 0x2c];
-    char unknown_90_[0xfc - 0x90];
-    char unknown_fc_[0x114 - 0xfc];
-    char unknown_114_[1];
+    char levelEntries_90_[0xfc - 0x90];
+    char vocationTexts_fc_[0x114 - 0xfc];
+    char layout_114_[1];
 };
 
 #if defined(jpn)
@@ -51,49 +51,49 @@ enum { Enum_ov003_021544ec_128 = 0x68, Enum_ov003_021544ec_4 = 3 };
 enum { Enum_ov003_021544ec_128 = 0x80, Enum_ov003_021544ec_4 = 4 };
 #endif
 
-// USA: func_ov003_021544ec
-extern "C" ARM void func_ov003_021544ec(struct Struct_ov003_021544ec_2* arg0, SafeAllocator* arg1) {
-    if (arg1 != 0) {
-        arg0->unknown_0_ = (SafeAllocator*)arg1->Allocate(0xa0);
-        arg0->unknown_4_ = (struct Struct_ov003_021544ec*)arg1->Allocate(0x60);
-        arg0->unknown_c_ = arg1->Allocate(0x4c00);
-        arg0->unknown_10_ = (struct BGLayer_02020cb8*)arg1->Allocate(0x40);
-        arg0->unknown_14_ = (char*)arg1->Allocate(0x2a0);
-        arg0->unknown_18_ = static_cast<MenuLayout_0207f7f0*>(arg1->Allocate(Enum_ov003_021544ec_128));
-        arg0->unknown_20_ = (int*)arg1->Allocate(0x30);
-        arg0->unknown_24_ = (struct Sprite_02043368_2*)arg1->Allocate(0x190);
-        arg0->unknown_28_ = arg1->Allocate(8);
-        arg0->unknown_1c_ = (struct YesNoWindow_020e2490*)arg1->Allocate(0x24);
-        InitYesNoWindow_020e2490(arg0->unknown_1c_, 0, 1, arg0->unknown_28_, arg1, Enum_ov003_021544ec_4, 0x40);
+// USA: AllocateAbbeyMenuBuffers_ov003_021544ec
+extern "C" ARM void AllocateAbbeyMenuBuffers_ov003_021544ec(struct Struct_ov003_021544ec_2* abbey, SafeAllocator* allocator) {
+    if (allocator != 0) {
+        abbey->pAllocators_0_ = (SafeAllocator*)allocator->Allocate(0xa0);
+        abbey->pVocationDisplay_4_ = (struct Struct_ov003_021544ec*)allocator->Allocate(0x60);
+        abbey->pCharacterData_c_ = allocator->Allocate(0x4c00);
+        abbey->pBGLayers_10_ = (struct BGLayer_02020cb8*)allocator->Allocate(0x40);
+        abbey->pWindows_14_ = (char*)allocator->Allocate(0x2a0);
+        abbey->pMenuLayout_18_ = static_cast<MenuLayout_0207f7f0*>(allocator->Allocate(Enum_ov003_021544ec_128));
+        abbey->pVocations_20_ = (int*)allocator->Allocate(0x30);
+        abbey->pMetatiles_24_ = (struct Sprite_02043368_2*)allocator->Allocate(0x190);
+        abbey->pCursorAnimationList_28_ = allocator->Allocate(8);
+        abbey->pYesNoWindow_1c_ = (struct YesNoWindow_020e2490*)allocator->Allocate(0x24);
+        InitYesNoWindow_020e2490(abbey->pYesNoWindow_1c_, 0, 1, abbey->pCursorAnimationList_28_, allocator, Enum_ov003_021544ec_4, 0x40);
 
-        Struct_ov003_0217f320 var0 = gAbbeyAllocatorSizes_ov003_0217f320;
-        for (unsigned char var1 = 0; var1 < 8; var1++) {
-            SafeAllocator* var2 = arg0->unknown_0_;
-            unsigned int var3 = var0.unknown_0_[var1];
-            var2[var1].ResetAllocatorPointer();
-            var2[var1].CreateTypeA(arg1->Allocate(var3), var3);
-            var2[var1].Reset();
+        Struct_ov003_0217f320 allocatorSizes = gAbbeyAllocatorSizes_ov003_0217f320;
+        for (unsigned char i = 0; i < 8; i++) {
+            SafeAllocator* allocators = abbey->pAllocators_0_;
+            unsigned int allocatorSize = allocatorSizes.allocatorSizes_0_[i];
+            allocators[i].ResetAllocatorPointer();
+            allocators[i].CreateTypeA(allocator->Allocate(allocatorSize), allocatorSize);
+            allocators[i].Reset();
         }
-        for (unsigned char var4 = 0; var4 < 2; var4++) {
-            ((BGLayer*)((struct BGLayer_02020cb8*)((char*)arg0->unknown_10_ + var4 * 0x20)))->Reset();
+        for (unsigned char i = 0; i < 2; i++) {
+            ((BGLayer*)((struct BGLayer_02020cb8*)((char*)abbey->pBGLayers_10_ + i * 0x20)))->Reset();
         }
-        for (unsigned char var5 = 0; var5 < 3; var5++) {
-            InitTextWindow_0204c684(arg0->unknown_14_ + var5 * 0xe0);
+        for (unsigned char i = 0; i < 3; i++) {
+            InitTextWindow_0204c684(abbey->pWindows_14_ + i * 0xe0);
         }
-        ResetMenuLayout_0207f84c(arg0->unknown_18_);
-        for (unsigned char var6 = 0; var6 < 12; var6++) {
-            arg0->unknown_20_[var6] = 0;
+        ResetMenuLayout_0207f84c(abbey->pMenuLayout_18_);
+        for (unsigned char i = 0; i < 12; i++) {
+            abbey->pVocations_20_[i] = 0;
         }
-        for (unsigned char var7 = 0; var7 < 10; var7++) {
-            ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)arg0->unknown_24_ + var7 * 0x28)))->Reset();
+        for (unsigned char i = 0; i < 10; i++) {
+            ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)((char*)abbey->pMetatiles_24_ + i * 0x28)))->Reset();
         }
         GameState::GetInstance();
-        struct Struct_ov003_021544ec* var8 = arg0->unknown_4_;
-        func_ov003_0215376c(var8);
-        func_ov003_021536e0(var8, arg1);
-        var8->unknown_8_ = arg0->unknown_90_;
-        var8->unknown_4_ = arg0->unknown_fc_;
-        var8->unknown_c_ = arg0->unknown_114_;
-        var8->unknown_59_ = -1;
+        struct Struct_ov003_021544ec* vocationDisplay = abbey->pVocationDisplay_4_;
+        func_ov003_0215376c(vocationDisplay);
+        func_ov003_021536e0(vocationDisplay, allocator);
+        vocationDisplay->pLevelEntries_8_ = abbey->levelEntries_90_;
+        vocationDisplay->pStringList_4_ = abbey->vocationTexts_fc_;
+        vocationDisplay->pLayout_c_ = abbey->layout_114_;
+        vocationDisplay->memberIndex_59_ = -1;
     }
 }

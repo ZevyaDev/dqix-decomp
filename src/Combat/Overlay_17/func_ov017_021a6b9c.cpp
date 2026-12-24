@@ -12,14 +12,14 @@ static const int kList=0x4ec, kNode=0x970, kFirst=0x41fe, kSecond=0x4200;
 static const int kList=0x6fc, kNode=0xb90, kFirst=0x44ae, kSecond=0x44b0;
 #endif
 
-// USA: func_ov017_021a6b9c
-extern "C" ARM void func_ov017_021a6b9c(void* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)GetGameResources();
-    unsigned char* var1 = *(unsigned char**)(var0 + 0x3000 + kList);
-    unsigned char* var2 = *(unsigned char**)(var0 + 0x3000 + kNode);
-    func_ov017_021a6be4(var2);
-    var2[0x10] = arg1;
-    AppendToQueue_020469b4((struct Queue_0201bdac_2*)var1, (struct QueueNode_0201bdac*)var2);
-    *(unsigned short*)(var0 + kFirst) = 0;
-    *(unsigned short*)(var0 + kSecond) = 0;
+// USA: QueueStarflightBoardingTask_ov017_021a6b9c
+extern "C" ARM void QueueStarflightBoardingTask_ov017_021a6b9c(void* gameResources, int isSkyDestination) {
+    unsigned char* resourcesBytes = (unsigned char*)GetGameResources();
+    unsigned char* taskQueue = *(unsigned char**)(resourcesBytes + 0x3000 + kList);
+    unsigned char* boardingTask = *(unsigned char**)(resourcesBytes + 0x3000 + kNode);
+    func_ov017_021a6be4(boardingTask);
+    boardingTask[0x10] = isSkyDestination;
+    AppendToQueue_020469b4((struct Queue_0201bdac_2*)taskQueue, (struct QueueNode_0201bdac*)boardingTask);
+    *(unsigned short*)(resourcesBytes + kFirst) = 0;
+    *(unsigned short*)(resourcesBytes + kSecond) = 0;
 }

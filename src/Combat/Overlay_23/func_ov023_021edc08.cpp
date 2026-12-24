@@ -54,7 +54,7 @@ struct Struct_ov023_021edc08 {
 struct Struct_ov023_021edc08_2 { Struct_ov023_021edc08* pPhaseState_0_; int unknown_4_; int unknown_8_; };
 struct Struct_02081870 {
 #if defined(jpn)
-    char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x868 - 0x14]; int isOpen_998_;
+    char unknown_0_[0x10]; void* pTargetNoun_10_; char unknown_14_[0x868 - 0x14]; int isOpen_998_;
 #else
     char unknown1_0_[0x10]; void* pNoun_10_; char unknown1_14_[0x998 - 0x14]; int isOpen_998_;
 #endif

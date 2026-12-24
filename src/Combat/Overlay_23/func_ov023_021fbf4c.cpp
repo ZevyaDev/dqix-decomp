@@ -5,7 +5,7 @@
 struct Struct_ov023_021fbf4c
 {
     int unknown_0_;
-    SafeAllocator unknown_4_;
+    SafeAllocator allocator_4_;
 };
 
 struct Struct_02000c9c_74
@@ -18,17 +18,17 @@ class Struct_ov023_021fbf4c_2
 public:
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short heapId_8_;
     unsigned short unknown_a_;
     unsigned char unknown_c_;
     char unknown_d_[3];
     const char* unknown_10_;
     void* unknown_14_;
     void* unknown_18_;
-    int unknown_1c_;
-    SafeAllocator unknown_20_;
-    Struct_02000c9c_74 unknown_34_;
-    int unknown_4c_;
+    int state_1c_;
+    SafeAllocator allocator_20_;
+    Struct_02000c9c_74 itemTable_34_;
+    int flags_4c_;
 
     virtual void inline_ov023_021fbf4c(void* arg0);
 };
@@ -45,94 +45,94 @@ extern "C" void func_020de888(Struct_02000c9c_74* arg0, SafeAllocator* arg1, voi
 extern "C" void LoadItemTableByCategories_020dea64(Struct_02000c9c_74* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize,
                               unsigned char* categories, int categoryCount);
 
-// USA: func_ov023_021fbf4c
-extern "C" ARM int func_ov023_021fbf4c(Struct_ov023_021fbf4c_2* arg0, void* arg1)
+// USA: UpdateMenuItemTableLoad_ov023_021fbf4c
+extern "C" ARM int UpdateMenuItemTableLoad_ov023_021fbf4c(Struct_ov023_021fbf4c_2* menuItemTable, void* menu)
 {
 #if defined(jpn)
  enum {Enum_ov023_021fbf4c_106496=0x19000};
 #else
  enum {Enum_ov023_021fbf4c_106496=0x1a000};
 #endif
-    Struct_ov023_021fbf4c* var0;
-    Struct_ov023_021fbf4c_3* var1 = GetMenuObjectList_ov011_021849c8(arg1);
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    int var3 = GetMenuLoadTaskId_ov023_021f6bb8(var1);
-    if (var2->GetTaskStatus(var3))
+    Struct_ov023_021fbf4c* heap;
+    Struct_ov023_021fbf4c_3* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    int loadTaskId = GetMenuLoadTaskId_ov023_021f6bb8(objectList);
+    if (loader->GetTaskStatus(loadTaskId))
     {
-        if (var2->GetDetailedTaskStatus(var3) == 2)
+        if (loader->GetDetailedTaskStatus(loadTaskId) == 2)
         {
-            void* var4;
-            unsigned int var5;
-            var2->GetLoadedFileByID(var3, &var4, &var5);
-            var0 = func_ov011_021845f8(arg1, arg0->unknown_8_);
-            if (var0 == NULL)
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(loadTaskId, &fileData, &fileSize);
+            heap = func_ov011_021845f8(menu, menuItemTable->heapId_8_);
+            if (heap == NULL)
             {
-                var2->RemoveTask(var3);
-                SetMenuLoadTaskId_ov023_021f6bb0(var1, -1);
+                loader->RemoveTask(loadTaskId);
+                SetMenuLoadTaskId_ov023_021f6bb0(objectList, -1);
                 return 2;
             }
-            if (arg0->unknown_4c_ == 0)
+            if (menuItemTable->flags_4c_ == 0)
             {
-                arg0->unknown_20_.CreateTypeA(var0->unknown_4_.Allocate(Enum_ov023_021fbf4c_106496), Enum_ov023_021fbf4c_106496);
-                arg0->unknown_20_.Reset();
-                func_020de888(&arg0->unknown_34_, &arg0->unknown_20_, var4, var5);
+                menuItemTable->allocator_20_.CreateTypeA(heap->allocator_4_.Allocate(Enum_ov023_021fbf4c_106496), Enum_ov023_021fbf4c_106496);
+                menuItemTable->allocator_20_.Reset();
+                func_020de888(&menuItemTable->itemTable_34_, &menuItemTable->allocator_20_, fileData, fileSize);
             }
             else
             {
-                unsigned int var6 = 0;
-                short var7 = 0;
-                unsigned char var8[12] = {0};
-                if (arg0->unknown_4c_ & 1)
+                unsigned int allocatorSize = 0;
+                short categoryCount = 0;
+                unsigned char categories[12] = {0};
+                if (menuItemTable->flags_4c_ & 1)
                 {
 #if defined(jpn)
-                    var6 += 0x12c00;
+                    allocatorSize += 0x12c00;
 #else
-                    var6 = func_0200af90(_dadd(var6, 79872.0));
+                    allocatorSize = func_0200af90(_dadd(allocatorSize, 79872.0));
 #endif
 
-                    for (short var9 = 0; var9 <= 7; var9++)
-                        var8[var7++] = var9;
+                    for (short i = 0; i <= 7; i++)
+                        categories[categoryCount++] = i;
                 }
-                if (arg0->unknown_4c_ & 2)
+                if (menuItemTable->flags_4c_ & 2)
                 {
 #if defined(jpn)
-                    var6 += 0x1c00;
+                    allocatorSize += 0x1c00;
 #else
-                    var6 = func_0200af90(_dadd(var6, 7987.2));
+                    allocatorSize = func_0200af90(_dadd(allocatorSize, 7987.2));
 #endif
 
-                    var8[var7++] = 8;
+                    categories[categoryCount++] = 8;
                 }
-                if (arg0->unknown_4c_ & 4)
+                if (menuItemTable->flags_4c_ & 4)
                 {
 #if defined(jpn)
-                    var6 += 0x1400;
+                    allocatorSize += 0x1400;
 #else
-                    var6 = func_0200af90(_dadd(var6, 4915.2));
+                    allocatorSize = func_0200af90(_dadd(allocatorSize, 4915.2));
 #endif
 
-                    var8[var7++] = 9;
+                    categories[categoryCount++] = 9;
                 }
-                if (arg0->unknown_4c_ & 8)
+                if (menuItemTable->flags_4c_ & 8)
                 {
 #if defined(jpn)
-                    var6 += 0x4000;
+                    allocatorSize += 0x4000;
 #else
-                    var6 = func_0200af90(_dadd(var6, 15872.0));
+                    allocatorSize = func_0200af90(_dadd(allocatorSize, 15872.0));
 #endif
 
-                    var8[var7++] = 11;
+                    categories[categoryCount++] = 11;
                 }
-                if (var6 > Enum_ov023_021fbf4c_106496)
-                    var6 = Enum_ov023_021fbf4c_106496;
-                arg0->unknown_20_.CreateTypeA(var0->unknown_4_.Allocate(var6), var6);
-                arg0->unknown_20_.Reset();
-                LoadItemTableByCategories_020dea64(&arg0->unknown_34_, &arg0->unknown_20_, var4, var5, var8, var7);
+                if (allocatorSize > Enum_ov023_021fbf4c_106496)
+                    allocatorSize = Enum_ov023_021fbf4c_106496;
+                menuItemTable->allocator_20_.CreateTypeA(heap->allocator_4_.Allocate(allocatorSize), allocatorSize);
+                menuItemTable->allocator_20_.Reset();
+                LoadItemTableByCategories_020dea64(&menuItemTable->itemTable_34_, &menuItemTable->allocator_20_, fileData, fileSize, categories, categoryCount);
             }
         }
-        var2->RemoveTask(var3);
-        SetMenuLoadTaskId_ov023_021f6bb0(var1, -1);
+        loader->RemoveTask(loadTaskId);
+        SetMenuLoadTaskId_ov023_021f6bb0(objectList, -1);
         return 2;
     }
-    return arg0->unknown_1c_;
+    return menuItemTable->state_1c_;
 }

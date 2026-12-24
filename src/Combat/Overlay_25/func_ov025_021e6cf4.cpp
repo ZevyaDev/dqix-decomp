@@ -28,7 +28,7 @@ extern "C" unsigned char* GetBattleScene_ov000_02160130(void);
 extern "C" void func_ov000_02167e6c(unsigned char* arg0);
 extern "C" void func_ov000_02167dd8(unsigned char* arg0);
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(unsigned char* battleScene);
-extern "C" void func_ov025_021def64(unsigned char* arg0, void* arg1, int arg2);
+extern "C" void GatherCombatantsAtCenter_ov025_021def64(unsigned char* battleScene, void* action, int selector);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" void func_ov025_021e4448(int* arg0, int arg1, int arg2, int arg3);
@@ -84,7 +84,7 @@ extern "C" ARM int RunBACTArrangeCombatantsCommand_ov025_021e6cf4(Struct_ov025_0
         }
     } else if (command->arrangement_8_0_ == 3) {
         PlaceAllCombatantsOnCells_ov000_02167f10(battleScene);
-        func_ov025_021def64(battleScene, action, command->selector_9_);
+        GatherCombatantsAtCenter_ov025_021def64(battleScene, action, command->selector_9_);
     }
     return 1;
 }

@@ -3,7 +3,7 @@
 
 struct Struct_ov000_0215c2d0 {
     char unknown_0_[0x20];
-    int unknown_20_;
+    int pNext_20_;
 };
 
 struct Struct_ov000_0215767c_8 {
@@ -14,7 +14,7 @@ struct Struct_ov000_0215767c_8 {
     short unknown_1e_;
     unsigned short unknown_20_;
     char unknown_22_[0x27 - 0x22];
-    unsigned char unknown_27_;
+    unsigned char messageResultCount_27_;
     char unknown_28_[0x30 - 0x28];
     int next_30_;
 };
@@ -29,17 +29,17 @@ struct Struct_ov000_0215767c_9 {
 struct Struct_ov000_0215767c_10 {
     unsigned short unknown_0_;
     char unknown_2_[6];
-    unsigned char unknown_8_;
+    unsigned char actorCount_8_;
     unsigned char targetCount_9_;
     char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char flags_b_;
 };
 
 struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x8e00];
     unsigned char unknown_8e00_;
     unsigned char unknown_8e01_;
-    unsigned char unknown_8e02_;
+    unsigned char resultCount_8e02_;
     char unknown_8e03_[0x8e24 - 0x8e03];
     int unknown_8e24_;
 };
@@ -72,60 +72,60 @@ static inline GameObject* inline_ov000_02153aa4(int arg0) {
 static inline short inline_ov000_021584e8(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
 static inline short inline_ov000_021584e8_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
 
-// USA: func_ov000_0215c2d0
-extern "C" ARM void func_ov000_0215c2d0(Struct_ov000_0215767c_2* arg0, Struct_ov000_0215767c_10* arg1) {
-    for (int var0 = 0; var0 < arg1->unknown_8_; var0++) {
-        Struct_ov000_0215767c_8* var1 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, var0);
-        if (var1 == 0) {
+// USA: MoveActorMessagesToNewAction_ov000_0215c2d0
+extern "C" ARM void MoveActorMessagesToNewAction_ov000_0215c2d0(Struct_ov000_0215767c_2* battle, Struct_ov000_0215767c_10* action) {
+    for (int i = 0; i < action->actorCount_8_; i++) {
+        Struct_ov000_0215767c_8* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, i);
+        if (actor == 0) {
             continue;
         }
-        GameObject* var2 = inline_ov000_02153aa4((short)var1->unknown_20_);
-        if (var2 == 0) {
+        GameObject* combatant = inline_ov000_02153aa4((short)actor->unknown_20_);
+        if (combatant == 0) {
             continue;
         }
-        int var3 = var1->unknown_27_;
-        if (var3 <= 0) {
+        int messageResultCount = actor->messageResultCount_27_;
+        if (messageResultCount <= 0) {
             continue;
         }
-        Struct_ov000_0215767c_10* var4 = GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (var4 == 0) {
+        Struct_ov000_0215767c_10* newAction = GetNextBattleAction_ov000_0215e9d8(battle);
+        if (newAction == 0) {
             continue;
         }
-        InitBattleAction_ov000_02160030(var4);
-        Struct_ov000_0215767c_8* var5 = GetNextActionActor_ov000_0215e918(arg0);
-        if (var5 == 0) {
+        InitBattleAction_ov000_02160030(newAction);
+        Struct_ov000_0215767c_8* newActor = GetNextActionActor_ov000_0215e918(battle);
+        if (newActor == 0) {
             continue;
         }
-        memset(var5, 0, 0x30);
-        var5->unknown_1c_ = -1;
-        var5->next_30_ = 0;
-        Struct_ov000_0215767c_9* var6 = GetNextActionTarget_ov000_0215e938(arg0);
-        if (var6 == 0) {
+        memset(newActor, 0, 0x30);
+        newActor->unknown_1c_ = -1;
+        newActor->next_30_ = 0;
+        Struct_ov000_0215767c_9* newTarget = GetNextActionTarget_ov000_0215e938(battle);
+        if (newTarget == 0) {
             continue;
         }
-        InitActionTarget_ov000_02157cdc(var6);
-        Struct_ov000_0215c2d0* var7 = GetNextActionResult_ov000_0215e958(arg0);
-        if (var7 == 0) {
+        InitActionTarget_ov000_02157cdc(newTarget);
+        Struct_ov000_0215c2d0* newResult = GetNextActionResult_ov000_0215e958(battle);
+        if (newResult == 0) {
             continue;
         }
-        memset(var7, 0, 0x20);
-        var7->unknown_20_ = 0;
-        var4->unknown_0_ = 0x3b0;
-        memcpy(var5, var1, sizeof(Struct_ov000_0215767c_8));
-        var1->unknown_4_ = 0;
-        var1->unknown_27_ = 0;
-        var1->unknown_1c_ = -1;
-        var1->unknown_1e_ = 0;
-        SetActionResult_ov000_0215ccbc((int)arg0, (ActionResult_ov000_021584e8*)var7, var2, 0, inline_ov000_021584e8(var2), inline_ov000_021584e8_2(var2), 0, 0);
-        var6->unknown_e_ = var1->unknown_20_;
-        var6->indexCount_17_ = 1;
-        AppendTargetResult_ov000_0215ffc4(var6, var7, 0);
-        var4->unknown_b_ |= 4;
-        AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var4, (ActionActor_ov000_0215767c_6*)var5);
-        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var4, (ActionTarget_ov000_0215767c_4*)var6);
-        arg0->unknown_8e24_++;
-        arg0->unknown_8e00_++;
-        arg0->unknown_8e01_++;
-        arg0->unknown_8e02_++;
+        memset(newResult, 0, 0x20);
+        newResult->pNext_20_ = 0;
+        newAction->unknown_0_ = 0x3b0;
+        memcpy(newActor, actor, sizeof(Struct_ov000_0215767c_8));
+        actor->unknown_4_ = 0;
+        actor->messageResultCount_27_ = 0;
+        actor->unknown_1c_ = -1;
+        actor->unknown_1e_ = 0;
+        SetActionResult_ov000_0215ccbc((int)battle, (ActionResult_ov000_021584e8*)newResult, combatant, 0, inline_ov000_021584e8(combatant), inline_ov000_021584e8_2(combatant), 0, 0);
+        newTarget->unknown_e_ = actor->unknown_20_;
+        newTarget->indexCount_17_ = 1;
+        AppendTargetResult_ov000_0215ffc4(newTarget, newResult, 0);
+        newAction->flags_b_ |= 4;
+        AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)newAction, (ActionActor_ov000_0215767c_6*)newActor);
+        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)newAction, (ActionTarget_ov000_0215767c_4*)newTarget);
+        battle->unknown_8e24_++;
+        battle->unknown_8e00_++;
+        battle->unknown_8e01_++;
+        battle->resultCount_8e02_++;
     }
 }

@@ -214,14 +214,14 @@ extern "C" void ResetZone_020134e0(void* zone);
 extern "C" void FreeFieldAllocatorsForBattle_ov017_021a050c(GameResources* gameResources);
 extern "C" int func_ov017_0219e008(void*);
 extern "C" void func_ov017_021a1114(char*);
-extern "C" void func_ov017_021a07f4(int arg0);
+extern "C" void CreateLayoutAllocators_ov017_021a07f4(int gameResources);
 extern "C" void func_ov017_0219dffc(void*, int);
 struct Struct_02053da0;
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
 extern "C" void func_ov000_02161300(Struct_ov000_021643d4_7* arg0, int arg1);
 extern "C" void func_02039894(unsigned char*);
 extern "C" int IsLocalWirelessGuest_0202c540(int wireless);
-extern "C" void func_ov017_0219c774(int arg0, int arg1, int arg2);
+extern "C" void SyncDayTimerWithHost_ov017_0219c774(int zoneMap, int isTimeOfDayChangeAllowed, int arg2);
 extern "C" void SendDayTimer_ov017_021cdaa0();
 extern "C" void GetBattleRecords_020ac4c0(void*);
 struct Struct_020a07e0;
@@ -382,7 +382,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     FreeFieldAllocatorsForBattle_ov017_021a050c(gameResourcesForAllocators);
     if (func_ov017_0219e008((void*)gameResources) == 4) {
         func_ov017_021a1114((char*)gameResources);
-        func_ov017_021a07f4(gameResources);
+        CreateLayoutAllocators_ov017_021a07f4(gameResources);
         func_ov017_0219dffc((void*)gameResources, 1);
     }
     Struct_ov000_02183034 allocatorTable = data_ov000_02183034;
@@ -425,7 +425,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 2);
     }
     if (IsLocalWirelessGuest_0202c540(wireless)) {
-        func_ov017_0219c774(0, 1, 0);
+        SyncDayTimerWithHost_ov017_0219c774(0, 1, 0);
     }
     Struct_ov000_021643d4_4* lightingManager = (Struct_ov000_021643d4_4*)LightingManager::GetInstance();
     float dayNightTimer = lightingManager->dayNightTimer_94_;

@@ -30,36 +30,36 @@ extern "C" void func_ov017_021cf078(int arg0, unsigned short arg1, unsigned char
 extern "C" void func_ov017_021ccc34(int arg0);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
-// USA: func_ov003_02155e38
-extern "C" ARM void func_ov003_02155e38(void* arg0) {
-    char* var0 = (char*)arg0;
-    GameState* var1 = GameState::GetInstance();
-    signed char var2 = *(signed char*)(var0 + Enum_ov003_02155e38_503);
-    GameObject* var3 = var1->GetPartyMemberByIndex(var2);
-    if (var3 == 0) {
+// USA: ApplyAbbeyRevocation_ov003_02155e38
+extern "C" ARM void ApplyAbbeyRevocation_ov003_02155e38(void* abbeyAddress) {
+    char* abbey = (char*)abbeyAddress;
+    GameState* gameState = GameState::GetInstance();
+    signed char memberIndex = *(signed char*)(abbey + Enum_ov003_02155e38_503);
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+    if (partyMember == 0) {
         return;
     }
-    int var4 = *(int*)((char*)var3 + Enum_ov003_02155e38_336);
-    int var5 = *(int*)((char*)var4 + Enum_ov003_02155e38_2384);
-    int var6 = func_02053c6c((unsigned char*)var3);
-    char* var7 = (char*)var6;
-    *(short*)(var7 + var5 * 2 + 0x16c) = 1;
-    unsigned char* var8 = (unsigned char*)(var7 + 0x186);
-    *(int*)(var7 + var5 * 4 + 0x138) = 0;
-    unsigned char var9 = ++var8[var5];
-    if (var9 > 10) {
-        var8[var5] = var9 = 10;
+    int partyMemberDataAddress = *(int*)((char*)partyMember + Enum_ov003_02155e38_336);
+    int vocation = *(int*)((char*)partyMemberDataAddress + Enum_ov003_02155e38_2384);
+    int memberDataAddress = func_02053c6c((unsigned char*)partyMember);
+    char* memberData = (char*)memberDataAddress;
+    *(short*)(memberData + vocation * 2 + 0x16c) = 1;
+    unsigned char* revocationCounts = (unsigned char*)(memberData + 0x186);
+    *(int*)(memberData + vocation * 4 + 0x138) = 0;
+    unsigned char revocationCount = ++revocationCounts[vocation];
+    if (revocationCount > 10) {
+        revocationCounts[vocation] = revocationCount = 10;
     }
-    SetLevelStats_02083cbc(var7, var0 + 0x90, var0 + 0xcc);
-    CalculatePartyMemberStats_02083e28(var7, 0);
-    *(unsigned short*)(*(char**)((char*)var3 + 0x130) + 4) = *(unsigned short*)(*(char**)((char*)var3 + 0x134) + 0x30);
-    *(unsigned short*)(*(char**)((char*)var3 + 0x130) + 6) = *(unsigned short*)(*(char**)((char*)var3 + 0x134) + 0x32);
+    SetLevelStats_02083cbc(memberData, abbey + 0x90, abbey + 0xcc);
+    CalculatePartyMemberStats_02083e28(memberData, 0);
+    *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 4) = *(unsigned short*)(*(char**)((char*)partyMember + 0x134) + 0x30);
+    *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 6) = *(unsigned short*)(*(char**)((char*)partyMember + 0x134) + 0x32);
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) == 0) {
         return;
     }
-    signed char var10 = *(signed char*)(var0 + Enum_ov003_02155e38_503);
-    func_ov017_021cc730(var10, 1, 0, 0);
-    func_ov017_021cf078(var10, (unsigned char)var5, 0);
-    func_ov017_021ccc34(var10);
-    QueuePartyMemberStatusPacket_ov017_021c9e00(var10, 1, 0, 1);
+    signed char packetMemberIndex = *(signed char*)(abbey + Enum_ov003_02155e38_503);
+    func_ov017_021cc730(packetMemberIndex, 1, 0, 0);
+    func_ov017_021cf078(packetMemberIndex, (unsigned char)vocation, 0);
+    func_ov017_021ccc34(packetMemberIndex);
+    QueuePartyMemberStatusPacket_ov017_021c9e00(packetMemberIndex, 1, 0, 1);
 }

@@ -364,7 +364,7 @@ struct Struct_0208978c;
 extern "C" void func_0208978c(Struct_0208978c*, short);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int func_ov024_021eb08c(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov000_0215a908(void* arg0, int arg1);
+extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(void* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void func_ov024_021e6060(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
 extern "C" void func_ov024_021e6104(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
@@ -935,7 +935,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             if ((action->flags_a_ & 1) != 0) {
                 if (func_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x18) != 0) isEnraged = 1;
             }
-            if (isEnraged != 0) func_ov000_0215a908(actionRunner->pBattle_10_, enemyIndices.combatantIndices_0_[i]);
+            if (isEnraged != 0) QueueRageAction_ov000_0215a908(actionRunner->pBattle_10_, enemyIndices.combatantIndices_0_[i]);
         }
     }
     if (GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex) != 0 && IsCombatantIncapacitated_ov000_02155f9c(actionRunner->pBattle_10_, actorIndex, 0) == 0) {

@@ -14,22 +14,22 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
-// USA: func_ov017_021d1c2c
-extern "C" ARM void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1) {
+// USA: SetStarflightStop_ov017_021d1c2c
+extern "C" ARM void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1) {
 	func_0202ae18();
 	if (!IsNotLocalWirelessGuest_0202c508()) return;
-	unsigned char* var0 = (unsigned char*)GetZone3D_02012fe4();
+	unsigned char* zone = (unsigned char*)GetZone3D_02012fe4();
 #if defined(jpn)
-	*(unsigned short*)(var0 + 0x27f4) = arg0;
-	*(unsigned short*)(var0 + 0x27f6) = arg1;
+	*(unsigned short*)(zone + 0x27f4) = starflightStop;
+	*(unsigned short*)(zone + 0x27f6) = arg1;
 #else
-	*(unsigned short*)(var0 + 0x27b4) = arg0;
-	*(unsigned short*)(var0 + 0x27b6) = arg1;
+	*(unsigned short*)(zone + 0x27b4) = starflightStop;
+	*(unsigned short*)(zone + 0x27b6) = arg1;
 #endif
-	void* var1 = func_0202ae24();
-	unsigned char var2[0x14];
-	var2[0] = 0xb3;
-	var2[4] = (unsigned char)arg0;
-	var2[5] = (unsigned char)arg1;
-	QueueOutgoingPacket_0205e330(var1, var2, 0);
+	void* packetQueue = func_0202ae24();
+	unsigned char packet[0x14];
+	packet[0] = 0xb3;
+	packet[4] = (unsigned char)starflightStop;
+	packet[5] = (unsigned char)arg1;
+	QueueOutgoingPacket_0205e330(packetQueue, packet, 0);
 }

@@ -18,62 +18,62 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 struct Struct_ov003_0216abd8 {
     char unknown_0_[0xf68];
-    int unknown_f68_;
+    int depositedGold_f68_;
 };
 
 struct Struct_ov003_0216abd8_2 {
     char unknown_0_[0x600];
-    char unknown_600_[0x100];
+    char formattedText_600_[0x100];
 };
 
 struct Struct_ov003_0216abd8_3 {
     char unknown_0_[0x64];
-    char unknown_64_[0x18];
-    struct Struct_ov003_0216abd8_2* unknown_7c_;
+    char stringList_64_[0x18];
+    struct Struct_ov003_0216abd8_2* pTextBuffer_7c_;
 };
 
-// USA: func_ov003_0216abd8
-extern "C" ARM void func_ov003_0216abd8(struct Struct_ov003_0216abd8_3* arg0, char* arg1) {
+// USA: AppendBankBalanceText_ov003_0216abd8
+extern "C" ARM void AppendBankBalanceText_ov003_0216abd8(struct Struct_ov003_0216abd8_3* bank, char* buffer) {
 #if defined(jpn)
-    const volatile struct Struct_ov003_0216abd8_3* var0 = arg0;
+    const volatile struct Struct_ov003_0216abd8_3* bankView = bank;
 #else
-    struct Struct_ov003_0216abd8_3* var0 = arg0;
+    struct Struct_ov003_0216abd8_3* bankView = bank;
 #endif
-    if (arg1 == NULL) {
+    if (buffer == NULL) {
         return;
     }
-    GameState* var1 = GameState::GetInstance();
-    void* var2 = GetMessageWindow_020421a0();
-    struct Struct_ov003_0216abd8* var3 = (struct Struct_ov003_0216abd8*)GetParty_02010828(var1);
-    struct Struct_ov003_0216abd8_2* var4 = var0->unknown_7c_;
-    ClearMessageParams_02046380(var2);
-    if (var3->unknown_f68_ != 0) {
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 0, var3->unknown_f68_);
-        SetMessageNumberWidth_020465f0((unsigned char*)var2, 0, 0);
-        int var5 = ((int)((StringList*)((struct Struct_0201099c_3*)var0->unknown_64_))->GetString(0x443));
+    GameState* gameState = GameState::GetInstance();
+    void* messageWindow = GetMessageWindow_020421a0();
+    struct Struct_ov003_0216abd8* party = (struct Struct_ov003_0216abd8*)GetParty_02010828(gameState);
+    struct Struct_ov003_0216abd8_2* textBuffer = bankView->pTextBuffer_7c_;
+    ClearMessageParams_02046380(messageWindow);
+    if (party->depositedGold_f68_ != 0) {
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, party->depositedGold_f68_);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 0);
+        int balanceFormat = ((int)((StringList*)((struct Struct_0201099c_3*)bankView->stringList_64_))->GetString(0x443));
 #if defined(jpn)
-        func_020474a8(var2, 0xc, var5, var4->unknown_600_);
+        func_020474a8(messageWindow, 0xc, balanceFormat, textBuffer->formattedText_600_);
 #else
 #if defined(jpn)
-        func_020474a8(var2, 0xc, fmt, var4->text);
+        func_020474a8(messageWindow, 0xc, fmt, textBuffer->text);
 #else
-        func_02046608(var2, 0xc, var5, var4->unknown_600_, 0xe3, 0, 1);
+        func_02046608(messageWindow, 0xc, balanceFormat, textBuffer->formattedText_600_, 0xe3, 0, 1);
 #endif
 #endif
-        AppendText_02042058(arg1, var4->unknown_600_);
+        AppendText_02042058(buffer, textBuffer->formattedText_600_);
     } else {
-        char* var6 = (char*)var1->GetProtagonist()->baseStats_;
-        SetMessageString_02046574((struct Struct_02046574_2*)var2, 0, var6);
-        int var7 = ((int)((StringList*)((struct Struct_0201099c_3*)var0->unknown_64_))->GetString(0x442));
+        char* protagonistName = (char*)gameState->GetProtagonist()->baseStats_;
+        SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, protagonistName);
+        int noDepositFormat = ((int)((StringList*)((struct Struct_0201099c_3*)bankView->stringList_64_))->GetString(0x442));
 #if defined(jpn)
-        func_020474a8(var2, 0xc, var7, var4->unknown_600_);
+        func_020474a8(messageWindow, 0xc, noDepositFormat, textBuffer->formattedText_600_);
 #else
 #if defined(jpn)
-        func_020474a8(var2, 0xc, fmt, var4->text);
+        func_020474a8(messageWindow, 0xc, fmt, textBuffer->text);
 #else
-        func_02046608(var2, 0xc, var7, var4->unknown_600_, 0xe3, 0, 1);
+        func_02046608(messageWindow, 0xc, noDepositFormat, textBuffer->formattedText_600_, 0xe3, 0, 1);
 #endif
 #endif
-        AppendText_02042058(arg1, var4->unknown_600_);
+        AppendText_02042058(buffer, textBuffer->formattedText_600_);
     }
 }

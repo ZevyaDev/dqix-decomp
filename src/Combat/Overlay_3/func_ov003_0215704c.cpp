@@ -27,7 +27,7 @@ int IsSelectedVocationCurrent_ov003_02155f40(void *, int);
 int func_ov003_02155208(void *);
 void func_ov003_02153874(void *);
 void func_ov003_02155580(void *, int);
-int func_ov003_02155618(void *);
+int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 void *func_02053c6c(void *);
 void *GetVocationItemIds_ov003_02155e14(void *, int);
 void LoadItemTableByIds_020de9a4(void *, void *, void *, unsigned int, void *, int);
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
         func_ov003_02155580(abbey, 0);
         abbey->step_1f9_ = abbey->step_1f9_ + 1;
     } else if (step == 3) {
-        int answer = func_ov003_02155618(abbey);
+        int answer = UpdateAbbeyYesNoChoice_ov003_02155618(abbey);
         if (answer != -1) {
             if (answer == 1) {
                 abbey->messageIds_1ec_             = 0xc;

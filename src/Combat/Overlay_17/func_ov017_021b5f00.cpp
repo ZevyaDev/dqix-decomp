@@ -9,7 +9,7 @@ extern "C" void func_ov017_0218d644(GameResources* arg0, void* arg1, int arg2);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void func_ov017_021b6090(void* arg0);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021b5a30(void* arg0);
+extern "C" void EndPotOrBarrelLoot_ov017_021b5a30(void* task);
 
 struct Struct_ov017_021b5f00 {
     unsigned char unknown_0_[0x1];
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov017_021b5f00(Struct_ov017_021b5f00* arg0) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0xe, 0);
         return 5;
     }
-    func_ov017_021b5a30(arg0);
+    EndPotOrBarrelLoot_ov017_021b5a30(arg0);
     arg0->unknown_1_ = 1;
     return 6;
 }

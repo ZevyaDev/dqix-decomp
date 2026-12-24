@@ -20,15 +20,15 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" void func_ov003_021749c0(char* arg0);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
-extern "C" void func_ov003_02177820(void* arg0);
-extern "C" void func_ov003_02177938(void* arg0);
+extern "C" void ShowShopMemberList_ov003_02177820(void* shop);
+extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(struct MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
-extern "C" int func_ov003_021765b4(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 struct Struct_ov003_0217a4ac {
@@ -94,8 +94,8 @@ extern "C" ARM void UpdateShopSellOwnerSelect_ov003_0217a4ac(struct Struct_ov003
             shop->ownerCursorTextId_1010_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, shop->windowId_ffe_);
         }
         menuLayout->cursorTextId_36_ = shop->ownerCursorTextId_1010_;
-        func_ov003_02177820(shop);
-        func_ov003_02177938(shop);
+        ShowShopMemberList_ov003_02177820(shop);
+        ShowShopSellFirstItems_ov003_02177938(shop);
         SetMenuLayoutWindowCursorMark_02081ea4(menuLayout, shop->windowId_ffe_, 0);
         SetMenuLayoutWindowPalette_02080c68(menuLayout, shop->windowId_ffe_, 0);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
@@ -105,9 +105,9 @@ extern "C" ARM void UpdateShopSellOwnerSelect_ov003_0217a4ac(struct Struct_ov003
     }
     if (shop->step_103f_ == 2) {
         shop->pCursorTextId_ff8_ = &shop->ownerCursorTextId_1010_;
-        func_ov003_02177938(shop);
+        ShowShopSellFirstItems_ov003_02177938(shop);
         SetMenuLayoutWindowPalette_02080c68(shop->pMenuLayout_89c_, 0x15, 1);
-        if (func_ov003_021765b4(shop)) {
+        if (IsShopConfirmPressed_ov003_021765b4(shop)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
             shop->pCursorTextId_ff8_ = 0;
@@ -139,7 +139,7 @@ extern "C" ARM void UpdateShopSellOwnerSelect_ov003_0217a4ac(struct Struct_ov003
             shop->quantity_103c_ = 1;
             return;
         }
-        if (!func_ov003_021766e8(shop)) {
+        if (!IsShopCancelPressed_ov003_021766e8(shop)) {
             return;
         }
 #if !defined(jpn)

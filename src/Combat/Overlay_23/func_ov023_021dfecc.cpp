@@ -27,7 +27,7 @@ extern "C" int LoadLayout_ov023_021e20f0(void*, void*, void*, void*);
 
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 
-extern "C" void func_ov023_021dde00(void* arg0);
+extern "C" void DrawItemInfoPanelItemName_ov023_021dde00(void* panel);
 extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
 
 extern "C" unsigned int GetSubBG0ScreenBase(void);
@@ -121,14 +121,14 @@ extern "C" ARM int LoadItemInfoPanelBackground_ov023_021dfecc(void* panel) {
             if (*(signed char*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124) == 1) {
                 memset((void*)GetSubBG0ScreenBase(), 0, 0x800);
                 if (*(void**)(panelBytes + 0x50) != 0) {
-                    func_ov023_021dde00(panelBytes);
+                    DrawItemInfoPanelItemName_ov023_021dde00(panelBytes);
                     volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
                     *subDisplayControl = (*subDisplayControl & ~0x1f00) | 0x1300;
                 }
             } else {
                 memset((void*)GetMainBG2ScreenBase(), 0, 0x800);
                 if (*(void**)(panelBytes + 0x50) != 0) {
-                    func_ov023_021dde00(panelBytes);
+                    DrawItemInfoPanelItemName_ov023_021dde00(panelBytes);
                 }
             }
             func_ov023_021dbd10(panelBytes + 0xcc, *(void**)(panelBytes + 0x50));

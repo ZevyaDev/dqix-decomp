@@ -132,7 +132,7 @@ struct Struct_ov004_021571f4_3 {
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void**, int);
 extern "C" int func_ov023_021f6f10(void*);
-extern "C" void func_ov023_021fa078(void* arg0, void* arg1, unsigned short arg2, Struct_ov004_021571f4* arg3, int arg4, int arg5);
+extern "C" void StartMenuObjectMove_ov023_021fa078(void* objectMover, void* menu, unsigned short objectId, Struct_ov004_021571f4* targetPosition, int maxSpeed, int acceleration);
 
 // USA: func_ov004_021571f4
 extern "C" ARM void func_ov004_021571f4(void* arg0, int arg1) {
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov004_021571f4(void* arg0, int arg1) {
 
         void* var10 = ((Struct_ov004_021571f4_2*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(arg0)), 0xffff));
         if (!var10) return;
-        func_ov023_021fa078(var10, arg0, var6, &var9, 0xd000, 0xd000);
+        StartMenuObjectMove_ov023_021fa078(var10, arg0, var6, &var9, 0xd000, 0xd000);
     }
     ((Struct_ov004_021571f4_3*)data_ov004_021707e0)->unknown_28_ = arg1;
 }
@@ -1270,7 +1270,7 @@ extern "C" void ClearMenuOutsideTouchAction_ov023_021f6eb8(void* objectList, int
 extern "C" int ShowDQVCItemHeldCounts_ov004_0215d738(void*);
 extern "C" void func_ov023_021f6600(void*, int, int);
 extern "C" int ShowDQVCEquipComparison_ov004_0215cec4(void*);
-extern "C" int func_ov004_0215d384(void* arg0);
+extern "C" int ShowSelectedDQVCItemOwnedCount_ov004_0215d384(void* menu);
 extern "C" void SetMenuOutsideTouchAction_ov023_021f6e90(char* objectList, int index, const void* action);
 
 struct Struct_ov004_02158bd4_2 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
@@ -1332,7 +1332,7 @@ extern "C" ARM int ShowSelectedDQVCItemInfo_ov004_02158bd4(void* menu) {
             break;
         default:
             ShowDQVCEquipComparison_ov004_0215cec4(menu);
-            func_ov004_0215d384(menu);
+            ShowSelectedDQVCItemOwnedCount_ov004_0215d384(menu);
             func_ov023_021f6600(menu, 0x17, 8);
             func_ov023_021f6600(menu, 0x1b, 8);
             func_ov023_021f65d4(menu, 0x1c, 8);
@@ -1517,116 +1517,116 @@ struct Struct_ov004_02158fec {
     virtual void inline_ov004_02158fec_56();
     virtual void inline_ov004_02158fec_57(unsigned int);
     char unknown_4_[8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x20 - 0xd];
-    void* unknown_20_;
+    void* pText_20_;
 };
 struct MenuGrid_ov004_02153e20 {
     char unknown_0_[0x2c];
-    Vector3i unknown_2c_;
+    Vector3i cursorOffset_2c_;
     char unknown_38_[0x5c - 0x38];
     short page_5c_, pageCount_5e_;
 };
 struct Struct_ov004_02158fec_2 {
-    short unknown_0_;
+    short itemId_0_;
     short unknown_2_;
-    unsigned int unknown_4_0_ : 7;
-    unsigned int unknown_4_7_ : 25;
+    unsigned int remainingStock_4_0_ : 7;
+    unsigned int price_4_7_ : 25;
 };
 struct Struct_ov004_02158fec_3 {
     unsigned int unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_0_ : 4;
-    unsigned int unknown_8_4_ : 5;
+    void* pName_4_;
+    unsigned int category_8_0_ : 4;
+    unsigned int subcategory_8_4_ : 5;
     unsigned int unknown_9_1_ : 23;
 };
 struct Struct_ov004_02158fec_4 {
     char unknown_0_[0x31];
     unsigned char unknown_31_;
 };
-struct Struct_ov004_0216fb28 { unsigned char unknown_0_[9]; };
+struct Struct_ov004_0216fb28 { unsigned char categoryIcons_0_[9]; };
 extern const Struct_ov004_0216fb28 data_ov004_0216fb28 __attribute__((aligned(4)));
 extern const Vector3i data_ov004_0216fb34;
-extern "C" void* func_ov004_02156f04(void*, int);
+extern "C" void* FindMenuTextLabel_ov004_02156f04(void*, int);
 extern "C" void func_ov023_021fb27c(void*, int);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20*, short, unsigned int, unsigned int);
 extern "C" int ShowSelectedDQVCItemInfo_ov004_02158bd4(void*);
 
-// USA: func_ov004_02158fec
-extern "C" ARM int func_ov004_02158fec(void* arg0) {
-    int var0 = 0x12c;
-    int var1 = var0 + 6;
-    int var2 = 0x138;
-    int var3 = var2 + 6;
-    int var4 = 0x144;
-    MenuGrid_ov004_02153e20* var5 = ((MenuGrid_ov004_02153e20*)FindMenuGrid_ov004_02156ed0(arg0, 0x5b));
-    if (var5->pageCount_5e_ <= 1) {
-        var5->page_5c_ = 0;
-        var5->pageCount_5e_ = 1;
+// USA: ShowDQVCItemPage_ov004_02158fec
+extern "C" ARM int ShowDQVCItemPage_ov004_02158fec(void* menu) {
+    int nameLabelId = 0x12c;
+    int stockUnitLabelId = nameLabelId + 6;
+    int goldLabelId = 0x138;
+    int stockNumberId = goldLabelId + 6;
+    int priceNumberId = 0x144;
+    MenuGrid_ov004_02153e20* grid = ((MenuGrid_ov004_02153e20*)FindMenuGrid_ov004_02156ed0(menu, 0x5b));
+    if (grid->pageCount_5e_ <= 1) {
+        grid->page_5c_ = 0;
+        grid->pageCount_5e_ = 1;
     }
-    ItemTable_0201099c_10* var6 = ((ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-    if (!var6) return 0;
-    Struct_ov004_0216fb28 var7 = data_ov004_0216fb28;
-    for (unsigned char var8 = 0; var8 < 6; var8++) {
-        Struct_ov004_02158fec_2* var9 = ((Struct_ov004_02158fec_2*)GetDQVCEntry_ov004_021570a4(arg0, var8));
-        if (var9) {
-            int var10 = 15;
-            if (var9->unknown_4_0_ == 0) var10 = 3;
-            if (var9->unknown_0_ > 0) {
-                Struct_ov004_02158fec* var11 = ((Struct_ov004_02158fec*)func_ov004_02156f04(arg0, var0));
-                if (var11) {
-                    Struct_ov004_02158fec_3* var12 = ((Struct_ov004_02158fec_3*)FindItemData_020dedd0(var6, var9->unknown_0_));
-                    if (var12) {
-                        var11->unknown_20_ = var12->unknown_4_;
-                        Struct_ov004_02158fec* var13 = ((Struct_ov004_02158fec*)func_ov004_02156fa0(arg0, var8 + 0x14a));
-                        if (var12->unknown_8_0_ == 0) {
-                            if (var13) func_ov023_021fb27c(var13, (unsigned short)(var12->unknown_8_4_ + 0x26));
+    ItemTable_0201099c_10* itemTable = ((ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(menu, 5));
+    if (!itemTable) return 0;
+    Struct_ov004_0216fb28 categoryIcons = data_ov004_0216fb28;
+    for (unsigned char i = 0; i < 6; i++) {
+        Struct_ov004_02158fec_2* entry = ((Struct_ov004_02158fec_2*)GetDQVCEntry_ov004_021570a4(menu, i));
+        if (entry) {
+            int color = 15;
+            if (entry->remainingStock_4_0_ == 0) color = 3;
+            if (entry->itemId_0_ > 0) {
+                Struct_ov004_02158fec* nameLabel = ((Struct_ov004_02158fec*)FindMenuTextLabel_ov004_02156f04(menu, nameLabelId));
+                if (nameLabel) {
+                    Struct_ov004_02158fec_3* item = ((Struct_ov004_02158fec_3*)FindItemData_020dedd0(itemTable, entry->itemId_0_));
+                    if (item) {
+                        nameLabel->pText_20_ = item->pName_4_;
+                        Struct_ov004_02158fec* iconSprite = ((Struct_ov004_02158fec*)func_ov004_02156fa0(menu, i + 0x14a));
+                        if (item->category_8_0_ == 0) {
+                            if (iconSprite) func_ov023_021fb27c(iconSprite, (unsigned short)(item->subcategory_8_4_ + 0x26));
                         } else {
-                            if (var13) func_ov023_021fb27c(var13, (unsigned short)(var7.unknown_0_[var12->unknown_8_0_] + 9));
+                            if (iconSprite) func_ov023_021fb27c(iconSprite, (unsigned short)(categoryIcons.categoryIcons_0_[item->category_8_0_] + 9));
                         }
                     }
-                    var11->inline_ov004_02158fec_55(var10);
+                    nameLabel->inline_ov004_02158fec_55(color);
                 }
-                Struct_ov004_02158fec* var14 = ((Struct_ov004_02158fec*)func_ov004_02156f04(arg0, var1));
-                if (var14) var14->inline_ov004_02158fec_55(var10);
-                Struct_ov004_02158fec* var15 = ((Struct_ov004_02158fec*)func_ov004_02156f04(arg0, var2));
-                if (var15) var15->inline_ov004_02158fec_55(var10);
-                Struct_ov004_02158fec* var16 = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(arg0, var3));
-                if (var16) {
-                    var16->inline_ov004_02158fec_57(var9->unknown_4_0_);
-                    var16->inline_ov004_02158fec_55(var10);
+                Struct_ov004_02158fec* stockUnitLabel = ((Struct_ov004_02158fec*)FindMenuTextLabel_ov004_02156f04(menu, stockUnitLabelId));
+                if (stockUnitLabel) stockUnitLabel->inline_ov004_02158fec_55(color);
+                Struct_ov004_02158fec* goldLabel = ((Struct_ov004_02158fec*)FindMenuTextLabel_ov004_02156f04(menu, goldLabelId));
+                if (goldLabel) goldLabel->inline_ov004_02158fec_55(color);
+                Struct_ov004_02158fec* stockNumber = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(menu, stockNumberId));
+                if (stockNumber) {
+                    stockNumber->inline_ov004_02158fec_57(entry->remainingStock_4_0_);
+                    stockNumber->inline_ov004_02158fec_55(color);
                 }
-                Struct_ov004_02158fec* var17 = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(arg0, var4));
-                if (var17) {
-                    var17->inline_ov004_02158fec_57(var9->unknown_4_7_);
-                    var17->inline_ov004_02158fec_55(var10);
+                Struct_ov004_02158fec* priceNumber = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(menu, priceNumberId));
+                if (priceNumber) {
+                    priceNumber->inline_ov004_02158fec_57(entry->price_4_7_);
+                    priceNumber->inline_ov004_02158fec_55(color);
                 }
             } else {
-                Struct_ov004_02158fec* var18 = ((Struct_ov004_02158fec*)func_ov004_02156f04(arg0, var0));
-                if (var18) var18->unknown_c_ |= 8;
-                Struct_ov004_02158fec* var19 = ((Struct_ov004_02158fec*)func_ov004_02156f04(arg0, var1));
-                if (var19) var19->unknown_c_ |= 8;
-                Struct_ov004_02158fec* var20 = ((Struct_ov004_02158fec*)func_ov004_02156f04(arg0, var2));
-                if (var20) var20->unknown_c_ |= 8;
-                Struct_ov004_02158fec* var21 = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(arg0, var3));
-                if (var21) var21->unknown_c_ |= 8;
-                Struct_ov004_02158fec* var22 = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(arg0, var4));
-                if (var22) var22->unknown_c_ |= 8;
-                SetMenuGridCell_ov023_021f9b30(var5, 0, var8, 0);
-                Struct_ov004_02158fec* var23 = ((Struct_ov004_02158fec*)func_ov004_02156fa0(arg0, var8 + 0x14a));
-                if (var23) var23->unknown_c_ |= 8;
+                Struct_ov004_02158fec* hiddenNameLabel = ((Struct_ov004_02158fec*)FindMenuTextLabel_ov004_02156f04(menu, nameLabelId));
+                if (hiddenNameLabel) hiddenNameLabel->flags_c_ |= 8;
+                Struct_ov004_02158fec* hiddenStockUnitLabel = ((Struct_ov004_02158fec*)FindMenuTextLabel_ov004_02156f04(menu, stockUnitLabelId));
+                if (hiddenStockUnitLabel) hiddenStockUnitLabel->flags_c_ |= 8;
+                Struct_ov004_02158fec* hiddenGoldLabel = ((Struct_ov004_02158fec*)FindMenuTextLabel_ov004_02156f04(menu, goldLabelId));
+                if (hiddenGoldLabel) hiddenGoldLabel->flags_c_ |= 8;
+                Struct_ov004_02158fec* hiddenStockNumber = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(menu, stockNumberId));
+                if (hiddenStockNumber) hiddenStockNumber->flags_c_ |= 8;
+                Struct_ov004_02158fec* hiddenPriceNumber = ((Struct_ov004_02158fec*)FindMenuNumber_ov004_02156f38(menu, priceNumberId));
+                if (hiddenPriceNumber) hiddenPriceNumber->flags_c_ |= 8;
+                SetMenuGridCell_ov023_021f9b30(grid, 0, i, 0);
+                Struct_ov004_02158fec* hiddenIconSprite = ((Struct_ov004_02158fec*)func_ov004_02156fa0(menu, i + 0x14a));
+                if (hiddenIconSprite) hiddenIconSprite->flags_c_ |= 8;
             }
         }
-        var0++;
-        var1++;
-        var2++;
-        var3++;
-        var4++;
+        nameLabelId++;
+        stockUnitLabelId++;
+        goldLabelId++;
+        stockNumberId++;
+        priceNumberId++;
     }
-    ShowSelectedDQVCItemInfo_ov004_02158bd4(arg0);
+    ShowSelectedDQVCItemInfo_ov004_02158bd4(menu);
     if (((Struct_ov004_02158fec_4*)data_ov004_021707e0)->unknown_31_ == 0) {
-        Vector3i var24 = data_ov004_0216fb34;
-        var5->unknown_2c_ = var24;
+        Vector3i cursorOffset = data_ov004_0216fb34;
+        grid->cursorOffset_2c_ = cursorOffset;
         ((Struct_ov004_02158fec_4*)data_ov004_021707e0)->unknown_31_ = 0;
     }
     return 0;
@@ -1716,7 +1716,7 @@ extern "C" ARM int func_ov004_02159470(void* arg0) {
         signed char var5 = func_ov004_021570f0(var4);
         GameObject* var6 = var0->GetPartyMemberByIndex(var5);
         if (!var6) continue;
-        Struct_ov004_02159470* var7 = (Struct_ov004_02159470*)func_ov004_02156f04(arg0, var3);
+        Struct_ov004_02159470* var7 = (Struct_ov004_02159470*)FindMenuTextLabel_ov004_02156f04(arg0, var3);
         if (!var7) continue;
         var7->unknown_20_ = var6->baseStats_;
         int var8 = GetPartyMemberHPColor_020dcc98(var5);
@@ -1805,7 +1805,7 @@ extern "C" ARM int func_ov004_0215951c(void* arg0) {
             }
         }
     skip:
-        Struct_ov004_0215951c_2* var17 = (Struct_ov004_0215951c_2*)func_ov004_02156f04(arg0, var9);
+        Struct_ov004_0215951c_2* var17 = (Struct_ov004_0215951c_2*)FindMenuTextLabel_ov004_02156f04(arg0, var9);
         if (var17) {
             var17->unknown_20_ = var12;
             var17->inline_ov004_0215951c_55(var11);
@@ -2133,10 +2133,10 @@ extern "C" ARM int ShowDQVCBuyerEquipComparison_ov004_02159ce0(void* menu) {
         statLabelIndex = 3;
     }
 
-    Struct_ov004_02159ce0_5* itemNameLabel = (Struct_ov004_02159ce0_5*)func_ov004_02156f04(menu, 0x3e8);
+    Struct_ov004_02159ce0_5* itemNameLabel = (Struct_ov004_02159ce0_5*)FindMenuTextLabel_ov004_02156f04(menu, 0x3e8);
     if (itemNameLabel) itemNameLabel->pText_20_ = *(int*)((char*)item + 4);
 
-    Struct_ov004_02159ce0_6* statLabel = (Struct_ov004_02159ce0_6*)func_ov004_02156f04(menu, 0x3ea);
+    Struct_ov004_02159ce0_6* statLabel = (Struct_ov004_02159ce0_6*)FindMenuTextLabel_ov004_02156f04(menu, 0x3ea);
     if (statLabel) statLabel->stringId_38_ = (short)(statLabelIndex + 0xb);
 
     if (GetEquipRestrictions_020dd4c4((int)((void*)memberIndex), (ItemData_020dd4c4_3*)item) != 0) {
@@ -2197,20 +2197,20 @@ extern "C" ARM int func_ov004_02159fb0(int arg0) {
     return 0;
 }
 
-struct Struct_ov004_02159fcc { unsigned int unknown_0_0_ : 27; unsigned int unknown_3_3_ : 1; unsigned int unknown_3_4_ : 1; unsigned int unknown_3_5_ : 1; unsigned int unknown_3_6_ : 2; };
+struct Struct_ov004_02159fcc { unsigned int unknown_0_0_ : 27; unsigned int isEquippableByMale_3_3_ : 1; unsigned int isEquippableByFemale_3_4_ : 1; unsigned int isGenderLockedWithAward_3_5_ : 1; unsigned int unknown_3_6_ : 2; };
 struct Struct_ov000_0215767c_10 { int unknown_0_; Struct_ov004_02159fcc unknown_4_; };
-struct Struct_ov000_0215767c_8 { Struct_ov000_0215767c_10* unknown_0_; void* unknown_4_; unsigned int unknown_8_0_ : 4; unsigned int unknown_8_4_ : 14; unsigned int unknown_a_2_ : 1; unsigned int unknown_a_3_ : 13; char unknown_c_[12]; short unknown_18_; char unknown_1a_[6]; };
-struct Struct_ov004_02159fcc_2 { char unknown_0_[0x194]; Struct_ov000_0215767c_8 unknown_194_[24]; char unknown_494_[8]; unsigned char unknown_49c_0_ : 1; unsigned char unknown_49c_1_ : 7; };
+struct Struct_ov000_0215767c_8 { Struct_ov000_0215767c_10* unknown_0_; void* unknown_4_; unsigned int category_8_0_ : 4; unsigned int unknown_8_4_ : 14; unsigned int isCursed_a_2_ : 1; unsigned int unknown_a_3_ : 13; char unknown_c_[12]; short itemId_18_; char unknown_1a_[6]; };
+struct Struct_ov004_02159fcc_2 { char unknown_0_[0x194]; Struct_ov000_0215767c_8 equipment_194_[24]; char unknown_494_[8]; unsigned char gender_49c_0_ : 1; unsigned char unknown_49c_1_ : 7; };
 #if defined(jpn)
 enum { Enum_ov004_021570f0_336_2 = 0x144, Enum_ov004_021570f0_16 = 0x1c };
 #else
 enum { Enum_ov004_021570f0_336_2 = 0x150, Enum_ov004_021570f0_16 = 0x10 };
 #endif
 struct Struct_ov004_02159fcc_3 { char unknown_0_[Enum_ov004_021570f0_336_2]; Struct_ov004_02159fcc_2* unknown_150_; };
-struct Struct_ov004_02159fcc_4 { char unknown_0_[0xe]; short unknown_e_; char unknown_10_[0x2c]; short unknown_3c_; char unknown_3e_[0x4e]; char unknown_8c_[Enum_ov004_021570f0_16]; unsigned char unknown_9c_; };
-struct Struct_ov004_0216fbf8 { int unknown_0_[9]; };
-struct Struct_ov004_0216fb18 { unsigned char unknown_0_[8]; };
-struct Struct_ov004_02159fcc_5 { char unknown_0_[0x18]; void* unknown_18_; };
+struct Struct_ov004_02159fcc_4 { char unknown_0_[0xe]; short purchaseItemId_e_; char unknown_10_[0x2c]; short selectedMemberIndex_3c_; char unknown_3e_[0x4e]; char itemNames_8c_[Enum_ov004_021570f0_16]; unsigned char isPanelMemberCleared_9c_; };
+struct Struct_ov004_0216fbf8 { int slots_0_[9]; };
+struct Struct_ov004_0216fb18 { unsigned char recordIndices_0_[8]; };
+struct Struct_ov004_02159fcc_5 { char unknown_0_[0x18]; void* pItemNoun_18_; };
 extern Struct_ov004_0216fbf8 data_ov004_0216fbf8;
 extern Struct_ov004_0216fb18 data_ov004_0216fb18;
 extern "C" int SetDQVCPurchaseMessageParams_ov004_02159650(void*);
@@ -2224,79 +2224,79 @@ extern "C" int EquipPurchasedDQVCItem_ov004_02157a28(void*, int);
 
 static inline Struct_ov004_02159fcc_2* inline_ov004_02159fcc(Struct_ov004_02159fcc_3* arg0) { return arg0->unknown_150_; }
 
-// USA: func_ov004_02159fcc
-extern "C" ARM int func_ov004_02159fcc(void* arg0) {
-    int var0 = GetSelectedDQVCMemberIndex_ov004_02157128(arg0);
-    ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->unknown_3c_ = var0;
+// USA: TryEquipPurchasedDQVCItem_ov004_02159fcc
+extern "C" ARM int TryEquipPurchasedDQVCItem_ov004_02159fcc(void* menu) {
+    int memberIndex = GetSelectedDQVCMemberIndex_ov004_02157128(menu);
+    ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->selectedMemberIndex_3c_ = memberIndex;
     func_0202ae18();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);
-    if (!var1) return 0;
-    ItemTable_0201099c_10* var2 = ((ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-    if (!var2) return 0;
-    Struct_ov000_0215767c_8* var3 = ((Struct_ov000_0215767c_8*)FindItemData_020dedd0(var2, ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->unknown_e_));
-    if (!var3) return 0;
-    unsigned int var4 = var3->unknown_8_0_;
-    if (GetEquipRestrictions_020dd4c4(var0, (ItemData_020dd4c4_3*)var3)) {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x392);
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (!member) return 0;
+    ItemTable_0201099c_10* itemTable = ((ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(menu, 5));
+    if (!itemTable) return 0;
+    Struct_ov000_0215767c_8* item = ((Struct_ov000_0215767c_8*)FindItemData_020dedd0(itemTable, ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->purchaseItemId_e_));
+    if (!item) return 0;
+    unsigned int category = item->category_8_0_;
+    if (GetEquipRestrictions_020dd4c4(memberIndex, (ItemData_020dd4c4_3*)item)) {
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x392);
         return 0;
     }
-    Struct_ov004_0216fbf8 var5 = data_ov004_0216fbf8;
-    int var6 = GetEquippedItem_02052df8((Struct_02052df8*)var1, var5.unknown_0_[var3->unknown_8_0_]);
-    if (var6 > 0) {
-        Struct_ov000_0215767c_8* var7 = ((Struct_ov000_0215767c_8*)FindItemData_020dedd0(var2, var6));
-        if (var7 && var7->unknown_a_2_) {
-            SetDQVCPurchaseMessageParams_ov004_02159650(arg0);
-            Struct_ov004_02159fcc_5* var8 = ((Struct_ov004_02159fcc_5*)GetMessageWindow_020421a0());
+    Struct_ov004_0216fbf8 equipmentSlots = data_ov004_0216fbf8;
+    int equippedItemId = GetEquippedItem_02052df8((Struct_02052df8*)member, equipmentSlots.slots_0_[item->category_8_0_]);
+    if (equippedItemId > 0) {
+        Struct_ov000_0215767c_8* equippedItem = ((Struct_ov000_0215767c_8*)FindItemData_020dedd0(itemTable, equippedItemId));
+        if (equippedItem && equippedItem->isCursed_a_2_) {
+            SetDQVCPurchaseMessageParams_ov004_02159650(menu);
+            Struct_ov004_02159fcc_5* messageWindow = ((Struct_ov004_02159fcc_5*)GetMessageWindow_020421a0());
 #if defined(jpn)
-            char var9[80];
-            ((StringList*)(((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->unknown_8c_))->GetAndCopyString(var9, var7->unknown_18_);
-            SetMessageString_02046574((Struct_02046574_2*)var8, 1, var9);
+            char itemName[80];
+            ((StringList*)(((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->itemNames_8c_))->GetAndCopyString(itemName, equippedItem->itemId_18_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, itemName);
 #else
-            var8->unknown_18_ = FindNounInTable_020e5294(((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->unknown_8c_, var7->unknown_18_);
+            messageWindow->pItemNoun_18_ = FindNounInTable_020e5294(((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->itemNames_8c_, equippedItem->itemId_18_);
 #endif
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x23b6);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x23b6);
             return 0;
         }
     }
-    if (var4 == 7 && GetEquippedItem_02052df8((Struct_02052df8*)var1, 9) == 0x4680) {
-        int var10;
-        if (!var1) var10 = 0;
+    if (category == 7 && GetEquippedItem_02052df8((Struct_02052df8*)member, 9) == 0x4680) {
+        int hasCrossGenderEquipment;
+        if (!member) hasCrossGenderEquipment = 0;
         else {
-            Struct_ov004_0216fb18 var11 = data_ov004_0216fb18;
-            unsigned char var12[2];
-            for (unsigned char var13 = 0; var13 < 8; var13++) {
-                unsigned char var14 = var11.unknown_0_[var13];
-                if (var14 == 0xff) break;
-                Struct_ov000_0215767c_8* var15;
-                Struct_ov004_02159fcc_2* var16 = inline_ov004_02159fcc((Struct_ov004_02159fcc_3*)var1);
-                var15 = &var16->unknown_194_[var14];
-                if (var15 && var15->unknown_18_ >= 0) {
-                    Struct_ov000_0215767c_10* var17 = var15->unknown_0_;
-                    if (var17 && !var17->unknown_4_.unknown_3_5_) {
-                        unsigned int var18 = var17->unknown_4_.unknown_3_3_ ? 1 : 0;
-                        var12[0] = var18;
-                        var12[1] = var17->unknown_4_.unknown_3_4_ ? 1 : 0;
-                        if (!var12[var16->unknown_49c_0_]) {
-                            var10 = 1;
+            Struct_ov004_0216fb18 recordIndices = data_ov004_0216fb18;
+            unsigned char isEquippableByGender[2];
+            for (unsigned char i = 0; i < 8; i++) {
+                unsigned char recordIndex = recordIndices.recordIndices_0_[i];
+                if (recordIndex == 0xff) break;
+                Struct_ov000_0215767c_8* equipmentRecord;
+                Struct_ov004_02159fcc_2* memberData = inline_ov004_02159fcc((Struct_ov004_02159fcc_3*)member);
+                equipmentRecord = &memberData->equipment_194_[recordIndex];
+                if (equipmentRecord && equipmentRecord->itemId_18_ >= 0) {
+                    Struct_ov000_0215767c_10* equipData = equipmentRecord->unknown_0_;
+                    if (equipData && !equipData->unknown_4_.isGenderLockedWithAward_3_5_) {
+                        unsigned int isEquippableByMale = equipData->unknown_4_.isEquippableByMale_3_3_ ? 1 : 0;
+                        isEquippableByGender[0] = isEquippableByMale;
+                        isEquippableByGender[1] = equipData->unknown_4_.isEquippableByFemale_3_4_ ? 1 : 0;
+                        if (!isEquippableByGender[memberData->gender_49c_0_]) {
+                            hasCrossGenderEquipment = 1;
                             goto checked;
                         }
                     }
                 }
             }
-            var10 = 0;
+            hasCrossGenderEquipment = 0;
         }
     checked:
-        if (var10) {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x23b5);
+        if (hasCrossGenderEquipment) {
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x23b5);
             return 0;
         }
     }
-    Struct_ov004_02158bd4* var19 = ((Struct_ov004_02158bd4*)func_ov004_02157054(arg0, 7));
-    if (var19) {
-        func_ov023_021fbdf4(var19, -1);
-        ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->unknown_9c_ = 1;
+    Struct_ov004_02158bd4* itemInfoPanel = ((Struct_ov004_02158bd4*)func_ov004_02157054(menu, 7));
+    if (itemInfoPanel) {
+        func_ov023_021fbdf4(itemInfoPanel, -1);
+        ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->isPanelMemberCleared_9c_ = 1;
     }
-    return EquipPurchasedDQVCItem_ov004_02157a28(arg0, 0);
+    return EquipPurchasedDQVCItem_ov004_02157a28(menu, 0);
 }
 extern "C" void* func_ov004_0215a2f8(void*);
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
@@ -2386,7 +2386,7 @@ extern "C" ARM int ShowDQVCSaleOwnerItems_ov004_0215a31c(void* menu) {
         if (!party) return 0;
         itemIds = (short*)(party + 0xc);
         signed char* counts = (signed char*)(party + 0x13c);
-        Struct_ov004_0215a31c* label = ((Struct_ov004_0215a31c*)func_ov004_02156f04(menu, 0x454));
+        Struct_ov004_0215a31c* label = ((Struct_ov004_0215a31c*)FindMenuTextLabel_ov004_02156f04(menu, 0x454));
         if (label) {
             label->pText_20_ = FindStringInList_02072a68(stringList, 0xb);
         }
@@ -2400,7 +2400,7 @@ extern "C" ARM int ShowDQVCSaleOwnerItems_ov004_0215a31c(void* menu) {
             grid->pageCount_5e_ = pageCount;
         }
         itemIds += page * 8;
-        label = ((Struct_ov004_0215a31c*)func_ov004_02156f04(menu, 0x458));
+        label = ((Struct_ov004_0215a31c*)FindMenuTextLabel_ov004_02156f04(menu, 0x458));
         if (label) label->flags_c_ &= ~8;
         ((Struct_ov004_0215a31c*)FindMenuNumber_ov004_02156f38(menu, 0x456))->inline_ov004_0215a31c_57(page + 1);
         ((Struct_ov004_0215a31c*)FindMenuNumber_ov004_02156f38(menu, 0x457))->inline_ov004_0215a31c_57(pageCount);
@@ -2417,12 +2417,12 @@ extern "C" ARM int ShowDQVCSaleOwnerItems_ov004_0215a31c(void* menu) {
         GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
         if (!member) return 0;
         itemIds = (short*)(((unsigned char*)func_02053c6c((unsigned char*)member)) + 0x454);
-        Struct_ov004_0215a31c* label = ((Struct_ov004_0215a31c*)func_ov004_02156f04(menu, 0x454));
+        Struct_ov004_0215a31c* label = ((Struct_ov004_0215a31c*)FindMenuTextLabel_ov004_02156f04(menu, 0x454));
         if (label) {
             label->pText_20_ = member->baseStats_;
             label->inline_ov004_0215a31c_55(GetPartyMemberHPColor_020dcc98(memberIndex));
         }
-        label = ((Struct_ov004_0215a31c*)func_ov004_02156f04(menu, 0x458));
+        label = ((Struct_ov004_0215a31c*)FindMenuTextLabel_ov004_02156f04(menu, 0x458));
         if (label) label->flags_c_ |= 8;
         func_ov023_021f65d4(menu, 0x456, 8);
         func_ov023_021f65d4(menu, 0x457, 8);
@@ -2436,7 +2436,7 @@ extern "C" ARM int ShowDQVCSaleOwnerItems_ov004_0215a31c(void* menu) {
 
     for (j = 0; j < 8; j++) {
         Struct_ov004_0215a31c_3* item = ((Struct_ov004_0215a31c_3*)FindItemData_020dedd0(itemTable, itemIds[j]));
-        Struct_ov004_0215a31c* nameLabel = ((Struct_ov004_0215a31c*)func_ov004_02156f04(menu, j + 0x44c));
+        Struct_ov004_0215a31c* nameLabel = ((Struct_ov004_0215a31c*)FindMenuTextLabel_ov004_02156f04(menu, j + 0x44c));
         if (!item) {
             nameLabel->flags_c_ |= 8;
             func_ov023_021f65d4(menu, j + 0x459, 8);
@@ -2530,7 +2530,7 @@ extern "C" ARM int ShowDQVCSaleItemPage_ov004_0215a738(void* menu) {
     for (int i = 0; i < 8; i++) {
         int itemIndex = i + page * 8;
         Struct_ov004_0215a738_2* item = ((Struct_ov004_0215a738_2*)FindItemData_020dedd0(itemTable, itemIds[itemIndex]));
-        Struct_ov004_0215a738_3* nameLabel = ((Struct_ov004_0215a738_3*)func_ov004_02156f04(menu, i + 0x44c));
+        Struct_ov004_0215a738_3* nameLabel = ((Struct_ov004_0215a738_3*)FindMenuTextLabel_ov004_02156f04(menu, i + 0x44c));
         if (item == 0) {
             nameLabel->flags_c_ |= 8;
             ((Type_ov004_0215a31c)SetMenuGridCell_ov023_021f9b30)((Struct_ov004_0215a31c_2*)grid, 0, (unsigned short)i, (unsigned short)0);
@@ -3103,7 +3103,7 @@ extern "C" ARM int ShowDQVCSaleEquipmentCategory_ov004_0215b360(void* menu) {
     if (!party) return 0;
     for (int i = 0; i < 8; i++) {
         if (i == categoryIndex) {
-            Struct_ov004_0215b360* headingLabel = ((Struct_ov004_0215b360*)func_ov004_02156f04(menu, 0x454));
+            Struct_ov004_0215b360* headingLabel = ((Struct_ov004_0215b360*)FindMenuTextLabel_ov004_02156f04(menu, 0x454));
             if (headingLabel) headingLabel->pText_20_ = FindStringInList_02072a68(stringList, (short)(i + 0x1b));
             func_ov023_021f6600(menu, i + 0x38c, 8);
             itemIds = ((short*)GetEquipmentBagItemIds_0207c5f8(party->equipmentBag_1d4_, ((Struct_ov004_0215b360_3*)data_ov004_021707e0)->equipmentCategories_7c_[categoryIndex]));
@@ -3125,7 +3125,7 @@ extern "C" ARM int ShowDQVCSaleEquipmentCategory_ov004_0215b360(void* menu) {
         ((Struct_ov004_0215b360*)FindMenuNumber_ov004_02156f38(menu, i + 0x461))->inline_ov004_0215b360_57(counts[i]);
     for (int i = 0; i < 8; i++) {
         Struct_ov004_0215b360_5* item = ((Struct_ov004_0215b360_5*)FindItemData_020dedd0(itemTable, itemIds[i]));
-        Struct_ov004_0215b360* nameLabel = ((Struct_ov004_0215b360*)func_ov004_02156f04(menu, i + 0x44c));
+        Struct_ov004_0215b360* nameLabel = ((Struct_ov004_0215b360*)FindMenuTextLabel_ov004_02156f04(menu, i + 0x44c));
         if (!item) {
             nameLabel->flags_c_ |= 8;
             func_ov023_021f65d4(menu, i + 0x459, 8);
@@ -3223,27 +3223,27 @@ enum { Enum_ov004_0215b7f8_620 = 0x26c, Enum_ov004_0215b7f8_2456 = 0x998 };
 
 struct Struct_ov004_0215b7f8 {
     char unknown_0_[0x18];
-    Struct_ov004_021589e8 unknown_18_;
+    Struct_ov004_021589e8 openDateTime_18_;
     char unknown_1c_[0x14];
-    unsigned char unknown_30_;
+    unsigned char isFontReloadNeeded_30_;
     char unknown_31_[9];
-    short unknown_3a_;
+    short memberCount_3a_;
 };
 
 struct Struct_ov004_0215b7f8_2 {
-    Struct_ov004_021589e8 unknown_0_;
+    Struct_ov004_021589e8 endDateTime_0_;
     char unknown_4_[0xc];
-    int unknown_10_;
-    char unknown_14_[0x200];
-    char unknown_214_[0x200];
+    int fontDataSize_10_;
+    char messageText_14_[0x200];
+    char fontData_214_[0x200];
 };
-struct Struct_ov004_0215b7f8_3 { char unknown_0_[0x100]; Struct_ov004_0215b7f8_2 unknown_100_; };
-struct Struct_ov004_0215b7f8_4 { char unknown_0_[Enum_ov004_0215b7f8_620 + 0x5d00]; Struct_ov004_0215b7f8_2 unknown_5f6c_; };
+struct Struct_ov004_0215b7f8_3 { char unknown_0_[0x100]; Struct_ov004_0215b7f8_2 news_100_; };
+struct Struct_ov004_0215b7f8_4 { char unknown_0_[Enum_ov004_0215b7f8_620 + 0x5d00]; Struct_ov004_0215b7f8_2 news_5f6c_; };
 
 struct Struct_ov004_0215b7f8_5 {
     char unknown_0_[Enum_ov004_0215b7f8_2456];
-    int unknown_998_;
-    int unknown_99c_;
+    int isOpen_998_;
+    int textSoundType_99c_;
 };
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c508*);
 #if defined(jpn)
@@ -3263,37 +3263,37 @@ static inline void inline_ov004_0215b7f8(char* arg0, const char* arg1) {
 extern "C" void func_02096660(FontLoader_0208cb08*, int, char*, int);
 #endif
 
-// USA: func_ov004_0215b7f8
-extern "C" ARM int func_ov004_0215b7f8(void* arg0) {
-    if (!((struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4))) return 0;
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov004_0215b7f8_3* var1 = (Struct_ov004_0215b7f8_3*)((char*)var0 + Enum_ov004_0215b7f8_620 + 0x5c00);
-    if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)(func_0202ae18())) && func_ov017_021b213c(var1->unknown_100_.unknown_0_, ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->unknown_18_)) {
-        char var2[0x200];
-        char var3[0x220];
-        int var4 = ((Struct_ov004_0215b7f8_4*)var0)->unknown_5f6c_.unknown_10_;
-        memcpy(var2, ((Struct_ov004_0215b7f8_4*)var0)->unknown_5f6c_.unknown_214_, var4);
+// USA: StartDQVCNewsMessage_ov004_0215b7f8
+extern "C" ARM int StartDQVCNewsMessage_ov004_0215b7f8(void* menu) {
+    if (!((struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(menu, 4))) return 0;
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov004_0215b7f8_3* dqvcBlock = (Struct_ov004_0215b7f8_3*)((char*)gameState + Enum_ov004_0215b7f8_620 + 0x5c00);
+    if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)(func_0202ae18())) && func_ov017_021b213c(dqvcBlock->news_100_.endDateTime_0_, ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->openDateTime_18_)) {
+        char fontData[0x200];
+        char messageText[0x220];
+        int fontDataSize = ((Struct_ov004_0215b7f8_4*)gameState)->news_5f6c_.fontDataSize_10_;
+        memcpy(fontData, ((Struct_ov004_0215b7f8_4*)gameState)->news_5f6c_.fontData_214_, fontDataSize);
 #if defined(jpn)
-        func_02096660(GetFontLoader_02094a00(), 5001, var2, var4);
+        func_02096660(GetFontLoader_02094a00(), 5001, fontData, fontDataSize);
 #else
-        func_02094b54(GetFontLoader_02094a00(), 5001, var2, var4);
+        func_02094b54(GetFontLoader_02094a00(), 5001, fontData, fontDataSize);
 #endif
-        inline_ov004_0215b7f8(var3, ((Struct_ov004_0215b7f8_4*)var0)->unknown_5f6c_.unknown_14_);
-        Struct_ov004_0215b7f8_5* var5 = ((Struct_ov004_0215b7f8_5*)GetMessageWindow_020421a0());
+        inline_ov004_0215b7f8(messageText, ((Struct_ov004_0215b7f8_4*)gameState)->news_5f6c_.messageText_14_);
+        Struct_ov004_0215b7f8_5* messageWindow = ((Struct_ov004_0215b7f8_5*)GetMessageWindow_020421a0());
 #if defined(jpn)
-        StartMessage_0204500c(var5, var3, 0);
+        StartMessage_0204500c(messageWindow, messageText, 0);
 #else
-        StartMessage_0204500c(var5, var3, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, messageText, 0, 0xe3);
 #endif
-        var5->unknown_998_ = 1;
-        var5->unknown_99c_ = 2;
-        ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->unknown_30_ = 1;
+        messageWindow->isOpen_998_ = 1;
+        messageWindow->textSoundType_99c_ = 2;
+        ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->isFontReloadNeeded_30_ = 1;
     }
-    short var6 = ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->unknown_3a_;
-    int var7;
-    for (var7 = 0; var7 < var6; var7++) {
+    short memberCount = ((Struct_ov004_0215b7f8*)data_ov004_021707e0)->memberCount_3a_;
+    int i;
+    for (i = 0; i < memberCount; i++) {
     }
-    QueueMenuScriptEntry_ov011_021848a0(arg0, var6 + 0x2486);
+    QueueMenuScriptEntry_ov011_021848a0(menu, memberCount + 0x2486);
     return 0;
 }
 
@@ -3305,37 +3305,37 @@ enum{Enum_ov004_0215b934_620=0x26c};
 
 struct Struct_ov004_0215b934 {
     char unknown_0_[0x14];
-    unsigned char unknown_14_;
+    unsigned char isUpdateSuccessful_14_;
     char unknown_15_[0x77];
-    unsigned char unknown_8c_[1];
+    unsigned char itemNames_8c_[1];
 };
 
 struct Struct_ov004_0215b934_2 {
-    short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    short saleItemId_0_;
+    unsigned short saleCount_2_;
+    unsigned short saleUnitPrice_4_;
     char unknown_6_[0xe];
-    unsigned short unknown_14_0_ : 13;
+    unsigned short dqvcFlags_14_0_ : 13;
 };
 
 struct Struct_ov004_0215b934_3 {
     char unknown_0_[0xf8];
-    Struct_ov004_0215b934_2 unknown_f8_;
+    Struct_ov004_0215b934_2 sale_f8_;
 };
 
 struct Struct_ov004_0215b934_4 {
     char unknown_0_[0xf6c];
-    unsigned int unknown_f6c_;
+    unsigned int gold_f6c_;
 };
 
 struct Struct_ov004_0215b934_5 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov004_0215b934_6 {
     char unknown_0_[0x18];
-    int unknown_18_;
+    int itemNoun_18_;
 };
 struct Struct_02046574_2;
 #if defined(jpn)
@@ -3345,64 +3345,64 @@ extern "C" void* FindNounInTable_020e5294(void*, int);
 
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
 
-// USA: func_ov004_0215b934
-extern "C" ARM int func_ov004_0215b934(void* arg0) {
-    if (((Struct_ov004_0215b934*)data_ov004_021707e0)->unknown_14_) {
-        GameState* var0 = GameState::GetInstance();
-        Struct_ov004_0215b934_4* var1 = (Struct_ov004_0215b934_4*)GetParty_02010828(var0);
-        Struct_ov004_0215b934_5* var2;
-        Struct_ov004_0215b934_6* var3;
-        unsigned int var4;
-        Struct_ov004_0215b934_3* var5 = (Struct_ov004_0215b934_3*)((char*)var0 + Enum_ov004_0215b934_620 + 0x5c00);
-        if (var5->unknown_f8_.unknown_0_ <= 0 || var5->unknown_f8_.unknown_2_ == 0) {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x387);
+// USA: SettleDQVCItemSale_ov004_0215b934
+extern "C" ARM int SettleDQVCItemSale_ov004_0215b934(void* menu) {
+    if (((Struct_ov004_0215b934*)data_ov004_021707e0)->isUpdateSuccessful_14_) {
+        GameState* gameState = GameState::GetInstance();
+        Struct_ov004_0215b934_4* party = (Struct_ov004_0215b934_4*)GetParty_02010828(gameState);
+        Struct_ov004_0215b934_5* item;
+        Struct_ov004_0215b934_6* messageWindow;
+        unsigned int saleProceeds;
+        Struct_ov004_0215b934_3* dqvcBlock = (Struct_ov004_0215b934_3*)((char*)gameState + Enum_ov004_0215b934_620 + 0x5c00);
+        if (dqvcBlock->sale_f8_.saleItemId_0_ <= 0 || dqvcBlock->sale_f8_.saleCount_2_ == 0) {
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x387);
             return 0;
         }
-        struct ItemTable_0201099c_10* var6 = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(arg0, 5));
-        var2 = ((Struct_ov004_0215b934_5*)FindItemData_020dedd0(var6, var5->unknown_f8_.unknown_0_));
-        if (!var2) return 0;
-        var3 = ((Struct_ov004_0215b934_6*)GetMessageWindow_020421a0());
-        ClearMessageParams_02046380(var3);
-        unsigned int var7 = var5->unknown_f8_.unknown_14_0_;
-        if (var7 & 1) {
-            var4 = var5->unknown_f8_.unknown_2_ * var5->unknown_f8_.unknown_4_;
-            if (9999999 - var1->unknown_f6c_ < var4) {
-                var4 = 9999999 - var1->unknown_f6c_;
+        struct ItemTable_0201099c_10* itemTable = ((struct ItemTable_0201099c_10*)FindMenuItemTable_ov004_02156fd4(menu, 5));
+        item = ((Struct_ov004_0215b934_5*)FindItemData_020dedd0(itemTable, dqvcBlock->sale_f8_.saleItemId_0_));
+        if (!item) return 0;
+        messageWindow = ((Struct_ov004_0215b934_6*)GetMessageWindow_020421a0());
+        ClearMessageParams_02046380(messageWindow);
+        unsigned int dqvcFlags = dqvcBlock->sale_f8_.dqvcFlags_14_0_;
+        if (dqvcFlags & 1) {
+            saleProceeds = dqvcBlock->sale_f8_.saleCount_2_ * dqvcBlock->sale_f8_.saleUnitPrice_4_;
+            if (9999999 - party->gold_f6c_ < saleProceeds) {
+                saleProceeds = 9999999 - party->gold_f6c_;
             }
-            var1->unknown_f6c_ += var4;
-            struct StringList_02072a68_2* var8 = ((struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 9));
+            party->gold_f6c_ += saleProceeds;
+            struct StringList_02072a68_2* stringList = ((struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(menu, 9));
 #if defined(jpn)
-            char var9[80];
-            ((StringList*)((((Struct_ov004_0215b934*)data_ov004_021707e0)->unknown_8c_)))->GetAndCopyString(var9, var2->unknown_18_);
-            SetMessageString_02046574((Struct_02046574_2*)var3, 1, var9);
+            char soldItemName[80];
+            ((StringList*)((((Struct_ov004_0215b934*)data_ov004_021707e0)->itemNames_8c_)))->GetAndCopyString(soldItemName, item->itemId_18_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, soldItemName);
 #else
-            var3->unknown_18_ = ((int)FindNounInTable_020e5294(((Struct_ov004_0215b934*)data_ov004_021707e0)->unknown_8c_, var2->unknown_18_));
+            messageWindow->itemNoun_18_ = ((int)FindNounInTable_020e5294(((Struct_ov004_0215b934*)data_ov004_021707e0)->itemNames_8c_, item->itemId_18_));
 #endif
-            SetMessageString_02046574((struct Struct_02046574_2*)var3, 2, ((char*)FindStringInList_02072a68(var8, (short)(rand() % 0x3a))));
-            SetMessageString_02046574((struct Struct_02046574_2*)var3, 3, ((char*)FindStringInList_02072a68(var8, (short)(rand() % 6 + 1000))));
-            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var3, 0, var4);
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3a8);
-        } else if (var7 & 2) {
-            char var10[0x38];
-            ((SafeAllocator*)var10)->ResetAllocatorPointer();
-            InitItemTable_020de824(var10 + 0x14);
-            ResetItemContext_0207cbe8(var10);
-            ResetItemContext_0207cbe8(var10);
-            AddItem_0207d300(var10, var5->unknown_f8_.unknown_0_, (signed char)var5->unknown_f8_.unknown_2_, 0);
+            SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 2, ((char*)FindStringInList_02072a68(stringList, (short)(rand() % 0x3a))));
+            SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 3, ((char*)FindStringInList_02072a68(stringList, (short)(rand() % 6 + 1000))));
+            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, saleProceeds);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x3a8);
+        } else if (dqvcFlags & 2) {
+            char itemContext[0x38];
+            ((SafeAllocator*)itemContext)->ResetAllocatorPointer();
+            InitItemTable_020de824(itemContext + 0x14);
+            ResetItemContext_0207cbe8(itemContext);
+            ResetItemContext_0207cbe8(itemContext);
+            AddItem_0207d300(itemContext, dqvcBlock->sale_f8_.saleItemId_0_, (signed char)dqvcBlock->sale_f8_.saleCount_2_, 0);
 #if defined(jpn)
-            char var11[80];
-            ((StringList*)((((Struct_ov004_0215b934*)data_ov004_021707e0)->unknown_8c_)))->GetAndCopyString(var11, var2->unknown_18_);
-            SetMessageString_02046574((Struct_02046574_2*)var3, 1, var11);
+            char returnedItemName[80];
+            ((StringList*)((((Struct_ov004_0215b934*)data_ov004_021707e0)->itemNames_8c_)))->GetAndCopyString(returnedItemName, item->itemId_18_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, returnedItemName);
 #else
-            var3->unknown_18_ = ((int)FindNounInTable_020e5294(((Struct_ov004_0215b934*)data_ov004_021707e0)->unknown_8c_, var2->unknown_18_));
+            messageWindow->itemNoun_18_ = ((int)FindNounInTable_020e5294(((Struct_ov004_0215b934*)data_ov004_021707e0)->itemNames_8c_, item->itemId_18_));
 #endif
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3a9);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x3a9);
         } else {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x387);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x387);
         }
-        func_ov004_0215b7c8((Struct_ov004_0215b740*)(&var5->unknown_f8_));
+        func_ov004_0215b7c8((Struct_ov004_0215b740*)(&dqvcBlock->sale_f8_));
     } else {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x387);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x387);
     }
     return 0;
 }
@@ -3472,61 +3472,61 @@ extern "C" void StartMessage_0204500c(void*, const char*, int);
 extern "C" void StartMessage_0204500c(void*, const char*, int, int);
 #endif
 
-// USA: func_ov004_0215bc9c
-extern "C" ARM int func_ov004_0215bc9c(void* arg0) {
-    int var0;
-    GameResources* var1 = GetGameResources();
-    void* var2 = var1->unknown_ptr_array_36fc[0];
-    void* var3 = var1->unknown_ptr_array_3afc[19];
-    void* var4 = (void*)FindMenuStringList_ov004_02157018(arg0, 4);
-    var0 = GetMessageWindow_020421a0();
-    unsigned char var5 = data_ov004_021707e0[0x13];
+// USA: UpdateDQVCSaleConnection_ov004_0215bc9c
+extern "C" ARM int UpdateDQVCSaleConnection_ov004_0215bc9c(void* menu) {
+    int messageWindow;
+    GameResources* gameResources = GetGameResources();
+    void* taskQueue = gameResources->unknown_ptr_array_36fc[0];
+    void* wirelessTask = gameResources->unknown_ptr_array_3afc[19];
+    void* stringList = (void*)FindMenuStringList_ov004_02157018(menu, 4);
+    messageWindow = GetMessageWindow_020421a0();
+    unsigned char connectionStep = data_ov004_021707e0[0x13];
 
-    if (var5 == 2) {
-        func_ov004_0215781c(arg0);
-        UpdateWirelessTask_ov017_021b1e24(var3, (int)var2);
-        int var6 = func_ov017_021b1fd4(var3) >> 12;
-        func_ov004_021571f4(arg0, var6);
-        func_ov017_021b2024((Struct_ov004_021583a8_4*)var3);
-        func_ov017_021b2038((Struct_ov004_021583a8_5*)var3);
-        if (*(int*)(var1->unknown_4490_ + 4) == 0) {
+    if (connectionStep == 2) {
+        func_ov004_0215781c(menu);
+        UpdateWirelessTask_ov017_021b1e24(wirelessTask, (int)taskQueue);
+        int connectionProgress = func_ov017_021b1fd4(wirelessTask) >> 12;
+        func_ov004_021571f4(menu, connectionProgress);
+        func_ov017_021b2024((Struct_ov004_021583a8_4*)wirelessTask);
+        func_ov017_021b2038((Struct_ov004_021583a8_5*)wirelessTask);
+        if (*(int*)(gameResources->unknown_4490_ + 4) == 0) {
             data_ov004_021707e0[0x13]++;
         }
         goto returnOne;
-    } else if (var5 == 3) {
-        func_ov004_02157874(arg0);
-        char* var7 = *(char**)((char*)var0 + Enum_ov004_0215bc9c_92);
-        memset(var7, 0, Enum_ov004_0215bc9c_2400);
+    } else if (connectionStep == 3) {
+        func_ov004_02157874(menu);
+        char* messageText = *(char**)((char*)messageWindow + Enum_ov004_0215bc9c_92);
+        memset(messageText, 0, Enum_ov004_0215bc9c_2400);
 
-        if (func_ov017_021b1fe8((Struct_ov004_021583a8*)var3) & 4) {
+        if (func_ov017_021b1fe8((Struct_ov004_021583a8*)wirelessTask) & 4) {
             data_ov004_021707e0[0x15] = 1;
-            const char* var8 = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)var4, 0x26);
-            memcpy(var7, var8, strlen(var8));
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3af);
+            const char* successText = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, 0x26);
+            memcpy(messageText, successText, strlen(successText));
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x3af);
         } else {
             data_ov004_021707e0[0x15] = 0;
-            const char* var9 = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)var4, 0x15);
-            int var10 = strlen(var9);
-            memcpy(var7, var9, var10);
+            const char* reasonText = (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, 0x15);
+            int reasonLength = strlen(reasonText);
+            memcpy(messageText, reasonText, reasonLength);
 
-            int var11 = func_ov017_021b1ffc((Struct_ov004_021583a8_2*)var3);
-            int var12 = func_ov017_021b2010((Struct_ov004_021583a8_3*)var3);
-            func_ov004_02157374(arg0, var11, var12, var7 + var10, 0);
-            strlen(var7 + var10);
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x242d);
+            int errorCode = func_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
+            int errorKind = func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask);
+            func_ov004_02157374(menu, errorCode, errorKind, messageText + reasonLength, 0);
+            strlen(messageText + reasonLength);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x242d);
         }
 
-        *((unsigned char*)var3 + 1) = 1;
+        *((unsigned char*)wirelessTask + 1) = 1;
         data_ov004_021707e0[0x13] = 0;
-        unsigned char* var13 = data_ov004_021707e0;
-        memset(var13 + 0x1c, 0, 0xc);
-        *(int*)(var13 + 0x28) = 0;
+        unsigned char* screen = data_ov004_021707e0;
+        memset(screen + 0x1c, 0, 0xc);
+        *(int*)(screen + 0x28) = 0;
 #if defined(jpn)
-        StartMessage_0204500c((void*)var0, (const char*)(*(char**)((char*)var0 + Enum_ov004_0215bc9c_92)), 0);
+        StartMessage_0204500c((void*)messageWindow, (const char*)(*(char**)((char*)messageWindow + Enum_ov004_0215bc9c_92)), 0);
 #else
-        StartMessage_0204500c((void*)var0, *(char**)((char*)var0 + Enum_ov004_0215bc9c_92), 0, 0xe3);
+        StartMessage_0204500c((void*)messageWindow, *(char**)((char*)messageWindow + Enum_ov004_0215bc9c_92), 0, 0xe3);
 #endif
-        *(int*)((char*)var0 + Enum_ov004_0215bc9c_2456) = 1;
+        *(int*)((char*)messageWindow + Enum_ov004_0215bc9c_2456) = 1;
         return 0;
     }
 
@@ -3594,15 +3594,15 @@ struct Struct_01ff8b48_21 {
 #endif
 struct Struct_ov004_0215bf94 {
     unsigned char unknown_0_[0x2d];
-    unsigned char unknown_2d_;
+    unsigned char savedMusicVolumeLevel_2d_;
     unsigned char unknown_2e_[0x8c - 0x2e];
-    Struct_01ff8b48_21 unknown_8c_;
+    Struct_01ff8b48_21 itemNames_8c_;
 #if defined(jpn)
     unsigned char unknown_94_[0x10];
 #else
     unsigned char unknown1_94_[4];
 #endif
-    void* unknown_98_;
+    void* pItemNameBuffer_98_;
 };
 
 extern "C" unsigned int GetSubBG0ScreenBase(void);
@@ -3614,43 +3614,43 @@ extern "C" void SuspendMapDisplay_020dc2bc(void);
 extern "C" int LoadNounTableInPlace_020e56fc(void* nounTable, int fileData, int fileSize);
 
 #if defined(jpn)
-// USA: func_ov004_0215bf94
+// USA: PrepareDQVCScreen_ov004_0215bf94
 extern "C" ARM int func_ov004_0215cfdc() {
 #else
-// USA: func_ov004_0215bf94
-extern "C" ARM int func_ov004_0215bf94() {
+// USA: PrepareDQVCScreen_ov004_0215bf94
+extern "C" ARM int PrepareDQVCScreen_ov004_0215bf94() {
 #endif
-    unsigned short* var0 = (unsigned short*)GetSubBG0ScreenBase();
-    int var1;
-    for (var1 = 0; var1 < 0x800; var1++) {
-        *var0++ = 0;
+    unsigned short* screenEntry = (unsigned short*)GetSubBG0ScreenBase();
+    int i;
+    for (i = 0; i < 0x800; i++) {
+        *screenEntry++ = 0;
     }
     memset((void*)GetMainBG3ScreenBase(), 0, 0x1000);
     struct Struct_ov004_0215bf94_2 {
         unsigned char unknown_0_[0xd];
-        unsigned char unknown_d_0_ : 7;
+        unsigned char baseMusicIndex_d_0_ : 7;
         unsigned char unknown_d_7_ : 1;
     };
     struct Struct_ov004_0215bf94_3 {
         unsigned char unknown_0_[8];
-        Struct_ov004_0215bf94_2* unknown_8_;
+        Struct_ov004_0215bf94_2* pCurrentMap_8_;
     };
-    Struct_ov004_0215bf94_3* var2 = (Struct_ov004_0215bf94_3*)GetZone3D_02012fe4();
-    unsigned char var3 = var2->unknown_8_->unknown_d_0_;
-    PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, var3);
-    SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, ((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_2d_);
+    Struct_ov004_0215bf94_3* zone = (Struct_ov004_0215bf94_3*)GetZone3D_02012fe4();
+    unsigned char musicIndex = zone->pCurrentMap_8_->baseMusicIndex_d_0_;
+    PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, musicIndex);
+    SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, ((Struct_ov004_0215bf94*)data_ov004_021707e0)->savedMusicVolumeLevel_2d_);
     SuspendMapDisplay_020dc2bc();
 #if defined(jpn)
-    unsigned int var4;
-    LoadFileIntoMemory("data/prm/itemname.nat", ((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_98_, &var4);
-    ((StringList::NATData*)(&((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_8c_))->LoadFromMemory((void*)(((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_98_), (int)var4);
+    unsigned int itemNameFileSize;
+    LoadFileIntoMemory("data/prm/itemname.nat", ((Struct_ov004_0215bf94*)data_ov004_021707e0)->pItemNameBuffer_98_, &itemNameFileSize);
+    ((StringList::NATData*)(&((Struct_ov004_0215bf94*)data_ov004_021707e0)->itemNames_8c_))->LoadFromMemory((void*)(((Struct_ov004_0215bf94*)data_ov004_021707e0)->pItemNameBuffer_98_), (int)itemNameFileSize);
 #else
     BackgroundLoader::AddLockGlobal();
-    unsigned int var5;
-    void* var6 = ExtractFileFromGP2((const char*)("data/prm/itemname.gp2"), (const char*)("itemname_<LG>.nat"), (unsigned int*)(&var5));
-    if (var5 <= 0x10800) {
-        memcpy(((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_98_, var6, var5);
-        LoadNounTableInPlace_020e56fc(&((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_8c_, (int)((Struct_ov004_0215bf94*)data_ov004_021707e0)->unknown_98_, (int)var5);
+    unsigned int itemNameFileSize;
+    void* itemNameFile = ExtractFileFromGP2((const char*)("data/prm/itemname.gp2"), (const char*)("itemname_<LG>.nat"), (unsigned int*)(&itemNameFileSize));
+    if (itemNameFileSize <= 0x10800) {
+        memcpy(((Struct_ov004_0215bf94*)data_ov004_021707e0)->pItemNameBuffer_98_, itemNameFile, itemNameFileSize);
+        LoadNounTableInPlace_020e56fc(&((Struct_ov004_0215bf94*)data_ov004_021707e0)->itemNames_8c_, (int)((Struct_ov004_0215bf94*)data_ov004_021707e0)->pItemNameBuffer_98_, (int)itemNameFileSize);
     }
     BackgroundLoader::RemoveLockGlobal();
 #endif
@@ -3742,7 +3742,7 @@ public:
 // USA: func_ov004_0215c1ac
 extern "C" ARM int func_ov004_0215c1ac(void* arg0) {
     for (int var0 = 0; var0 < 8; var0++) {
-        void* var1 = func_ov004_02156f04(arg0, var0 + 0x44c);
+        void* var1 = FindMenuTextLabel_ov004_02156f04(arg0, var0 + 0x44c);
         *(unsigned char*)((char*)var1 + 0x45) &= ~1;
         ((Struct_ov004_0215c1ac*)var1)->inline_ov004_0215c1ac_55(0xf);
     }
@@ -4155,7 +4155,7 @@ extern "C" void StartMessage_0204500c(void*, const char*, int);
 extern "C" void StartMessage_0204500c(void*, const char*, int, int);
 #endif
 
-struct Struct_ov004_0215c974_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov004_0215c974_2 { unsigned char baseMusicIndex_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 
 #if defined(jpn)
 enum { Enum_ov004_0215c974_12 = 0xc, Enum_ov004_0215c974_15176 = 0x3928, Enum_ov004_0215c974_92 = 0x28, Enum_ov004_0215c974_2400 = 0x800, Enum_ov004_0215c974_2456 = 0x868 };
@@ -4163,118 +4163,118 @@ enum { Enum_ov004_0215c974_12 = 0xc, Enum_ov004_0215c974_15176 = 0x3928, Enum_ov
 enum { Enum_ov004_0215c974_620 = 0x26c, Enum_ov004_0215c974_15176 = 0x3b48, Enum_ov004_0215c974_92 = 0x5c, Enum_ov004_0215c974_2400 = 0x960, Enum_ov004_0215c974_2456 = 0x998 };
 #endif
 
-// USA: func_ov004_0215c974
-extern "C" ARM int func_ov004_0215c974(void* arg0) {
-    void* var0;
-    bool var1;
+// USA: SaveAfterDQVCConnection_ov004_0215c974
+extern "C" ARM int SaveAfterDQVCConnection_ov004_0215c974(void* menu) {
+    void* globalFlags;
+    bool isSaveFinished;
     char* var2;
-    int var3;
-    char* var4;
-    struct StringList_02072a68_2* var5;
-    const char* var6;
-    int var7;
-    char* var8;
-    char* var9;
-    int var10;
+    int messageWindow;
+    char* messageText;
+    struct StringList_02072a68_2* stringList;
+    const char* savedText;
+    int savedTextLength;
+    char* fileRecord;
+    char* fileData;
+    int i;
 
-    func_ov023_021f6600(arg0, 0x36, 8);
+    func_ov023_021f6600(menu, 0x36, 8);
 
-    var0 = func_020d6c00();
-    SetGlobalFlags_020466e4((unsigned int*)var0, 0x80);
+    globalFlags = func_020d6c00();
+    SetGlobalFlags_020466e4((unsigned int*)globalFlags, 0x80);
 
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-    var1 = UpdateSaveProgress_020aad1c(data_ov004_021707e0 + 0x84, g_fileScratchSpace, 0xa, 0) != 0;
+    isSaveFinished = UpdateSaveProgress_020aad1c(data_ov004_021707e0 + 0x84, g_fileScratchSpace, 0xa, 0) != 0;
     BackgroundLoader::RemoveLockGlobal();
-    if (!var1) return 1;
+    if (!isSaveFinished) return 1;
 
-    ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var0, 0x80);
+    ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x80);
 
-    func_ov023_021f65d4(arg0, 0x36, 8);
+    func_ov023_021f65d4(menu, 0x36, 8);
 
-    var3 = GetMessageWindow_020421a0();
-    var4 = *(char**)((char*)var3 + Enum_ov004_0215c974_92);
-    memset(var4, 0, Enum_ov004_0215c974_2400);
+    messageWindow = GetMessageWindow_020421a0();
+    messageText = *(char**)((char*)messageWindow + Enum_ov004_0215c974_92);
+    memset(messageText, 0, Enum_ov004_0215c974_2400);
 
 #if defined(jpn)
-    GameState* var11 = GameState::GetInstance();
-    var2 = (char*)var11 + Enum_ov004_0215c974_12;
-    int* var12 = (int*)((char*)var11 + 0x6120);
+    GameState* gameState = GameState::GetInstance();
+    var2 = (char*)gameState + Enum_ov004_0215c974_12;
+    int* var12 = (int*)((char*)gameState + 0x6120);
 #else
     var2 = (char*)GameState::GetInstance() + Enum_ov004_0215c974_620;
 #endif
-    var5 = (struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(arg0, 4);
+    stringList = (struct StringList_02072a68_2*)FindMenuStringList_ov004_02157018(menu, 4);
 
-    var6 = (const char*)FindStringInList_02072a68(var5, 0x21);
-    var7 = strlen(var6);
-    memcpy(var4, var6, var7);
-    var4 += var7;
+    savedText = (const char*)FindStringInList_02072a68(stringList, 0x21);
+    savedTextLength = strlen(savedText);
+    memcpy(messageText, savedText, savedTextLength);
+    messageText += savedTextLength;
 
     if (data_ov004_021707e0[0x15] != 0) {
-        func_ov004_0215b1d4(arg0);
-        void* var13 = GetZone3D_02012fe4();
-        Struct_ov004_0215c974_2* var14 = (Struct_ov004_0215c974_2*)((char*)(*(void**)((char*)var13 + 8)) + 0xd);
-        PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, var14->unknown_0_0_);
+        func_ov004_0215b1d4(menu);
+        void* zone = GetZone3D_02012fe4();
+        Struct_ov004_0215c974_2* mapMusic = (Struct_ov004_0215c974_2*)((char*)(*(void**)((char*)zone + 8)) + 0xd);
+        PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, mapMusic->baseMusicIndex_0_0_);
         SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, data_ov004_021707e0[0x2d]);
     } else if (data_ov004_021707e0[0x14] != 0) {
-        void* var15 = GetGameResources();
-        void* var16 = *(void**)((char*)var15 + Enum_ov004_0215c974_15176);
-        var8 = (char*)func_ov017_021b1fc0(var16);
-        var9 = *(char**)((char*)var16 + 0x34);
+        void* gameResources = GetGameResources();
+        void* wirelessTask = *(void**)((char*)gameResources + Enum_ov004_0215c974_15176);
+        fileRecord = (char*)func_ov017_021b1fc0(wirelessTask);
+        fileData = *(char**)((char*)wirelessTask + 0x34);
 
-        for (var10 = 0; var10 < 4; var10++) {
-            if (strstr((char*)var8 + 0x88, "info")) {
-                func_ov011_02184534((struct Struct_ov004_0215c974*)arg0, (int)var9, *(int*)((char*)var8 + 0xac));
+        for (i = 0; i < 4; i++) {
+            if (strstr((char*)fileRecord + 0x88, "info")) {
+                func_ov011_02184534((struct Struct_ov004_0215c974*)menu, (int)fileData, *(int*)((char*)fileRecord + 0xac));
                 break;
             }
-            var9 += *(int*)((char*)var8 + 0xac);
-            var8 += 0xb0;
+            fileData += *(int*)((char*)fileRecord + 0xac);
+            fileRecord += 0xb0;
         }
 
-        if (var10 != 4) {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x394);
+        if (i != 4) {
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x394);
         } else {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3ad);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x3ad);
         }
 
-        int var17 = *(unsigned short*)(var2 + 0x5d00 + 0xc);
-        var17 = var17 << 0x13;
-        var17 = (unsigned)var17 >> 0x13;
-        if (var17 & 0x40) {
-            const char* var18 = (const char*)FindStringInList_02072a68(var5, 0x1c);
-            int var19 = strlen(var18);
-            memcpy(var4, var18, var19);
-            var4 += var19;
+        int dqvcFlags = *(unsigned short*)(var2 + 0x5d00 + 0xc);
+        dqvcFlags = dqvcFlags << 0x13;
+        dqvcFlags = (unsigned)dqvcFlags >> 0x13;
+        if (dqvcFlags & 0x40) {
+            const char* newQuestText = (const char*)FindStringInList_02072a68(stringList, 0x1c);
+            int newQuestTextLength = strlen(newQuestText);
+            memcpy(messageText, newQuestText, newQuestTextLength);
+            messageText += newQuestTextLength;
         }
 #if defined(jpn)
-        int var20 = (var12[0x50 / 4] & 1) != 0;
-        if (data_ov004_021707e0[0x2f] != var20) {
-            const char* var21;
-            if (var20) {
-                var21 = (const char*)FindStringInList_02072a68(var5, 0x1d);
+        int isUploadOptionAvailable = (var12[0x50 / 4] & 1) != 0;
+        if (data_ov004_021707e0[0x2f] != isUploadOptionAvailable) {
+            const char* uploadOptionText;
+            if (isUploadOptionAvailable) {
+                uploadOptionText = (const char*)FindStringInList_02072a68(stringList, 0x1d);
             } else {
-                var21 = (const char*)FindStringInList_02072a68(var5, 0x1e);
+                uploadOptionText = (const char*)FindStringInList_02072a68(stringList, 0x1e);
             }
-            int var22 = strlen(var21);
-            memcpy(var4, var21, var22);
-            var4 += var22;
+            int uploadOptionTextLength = strlen(uploadOptionText);
+            memcpy(messageText, uploadOptionText, uploadOptionTextLength);
+            messageText += uploadOptionTextLength;
         }
 #endif
-        var17 = *(unsigned short*)(var2 + 0x5d00 + 0xc);
-        var17 = var17 << 0x13;
-        var17 = (unsigned)var17 >> 0x13;
-        if (var17 & 0x200) {
-            const char* var23 = (const char*)FindStringInList_02072a68(var5, 0x1f);
-            memcpy(var4, var23, strlen(var23));
+        dqvcFlags = *(unsigned short*)(var2 + 0x5d00 + 0xc);
+        dqvcFlags = dqvcFlags << 0x13;
+        dqvcFlags = (unsigned)dqvcFlags >> 0x13;
+        if (dqvcFlags & 0x200) {
+            const char* specialGuestText = (const char*)FindStringInList_02072a68(stringList, 0x1f);
+            memcpy(messageText, specialGuestText, strlen(specialGuestText));
         }
     }
 
 #if defined(jpn)
-    StartMessage_0204500c((void*)var3, *(char**)((char*)var3 + Enum_ov004_0215c974_92), 0);
+    StartMessage_0204500c((void*)messageWindow, *(char**)((char*)messageWindow + Enum_ov004_0215c974_92), 0);
 #else
-    StartMessage_0204500c((void*)var3, *(char**)((char*)var3 + Enum_ov004_0215c974_92), 0, 0xe3);
+    StartMessage_0204500c((void*)messageWindow, *(char**)((char*)messageWindow + Enum_ov004_0215c974_92), 0, 0xe3);
 #endif
-    *(int*)((char*)var3 + Enum_ov004_0215c974_2456) = 1;
+    *(int*)((char*)messageWindow + Enum_ov004_0215c974_2456) = 1;
     return 0;
 }
 
@@ -4368,7 +4368,7 @@ extern "C" ARM int func_ov004_0215cd88(void* arg0) {
 }
 
 struct Struct_ov004_0215cdac { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
-extern "C" int func_ov004_02158fec(void*);
+extern "C" int ShowDQVCItemPage_ov004_02158fec(void*);
 
 // USA: func_ov004_0215cdac
 extern "C" ARM int func_ov004_0215cdac(void* arg0) {
@@ -4379,7 +4379,7 @@ extern "C" ARM int func_ov004_0215cdac(void* arg0) {
     if (var2 <= var3) var3 = 0;
     var0->unknown_5c_ = var3;
     var0->unknown_5e_ = var2;
-    func_ov004_02158fec(arg0);
+    ShowDQVCItemPage_ov004_02158fec(arg0);
     return 0;
 }
 
@@ -4394,7 +4394,7 @@ extern "C" ARM int func_ov004_0215cdf0(void* arg0) {
     if (var3 < 0) var3 = var2 - 1;
     var0->unknown_5c_ = var3;
     var0->unknown_5e_ = var2;
-    func_ov004_02158fec(arg0);
+    ShowDQVCItemPage_ov004_02158fec(arg0);
     return 0;
 }
 
@@ -4484,7 +4484,7 @@ extern "C" ARM int ShowDQVCEquipComparison_ov004_0215cec4(void* menu) {
     int statLabelIndex = 1;
     if (item->category_8_0_ != 0) statLabelIndex = 3;
 
-    Struct_ov004_0215cec4_9* statLabel = (Struct_ov004_0215cec4_9*)func_ov004_02156f04(menu, 0x1d6);
+    Struct_ov004_0215cec4_9* statLabel = (Struct_ov004_0215cec4_9*)FindMenuTextLabel_ov004_02156f04(menu, 0x1d6);
     if (statLabel) statLabel->stringId_38_ = statLabelIndex + 0xb;
 
     Struct_ov004_0216fb70 memberIndices = data_ov004_0216fb70;
@@ -4500,7 +4500,7 @@ extern "C" ARM int ShowDQVCEquipComparison_ov004_0215cec4(void* menu) {
         int memberIndex = memberIndices.memberIndices_0_[j];
         GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
         if (member) {
-            Struct_ov004_0215cec4_8* nameLabel = (Struct_ov004_0215cec4_8*)func_ov004_02156f04(menu, j + 0x1c2);
+            Struct_ov004_0215cec4_8* nameLabel = (Struct_ov004_0215cec4_8*)FindMenuTextLabel_ov004_02156f04(menu, j + 0x1c2);
             if (!nameLabel) return 0;
             nameLabel->pText_20_ = member->baseStats_;
             nameLabel->inline_ov004_0215cec4_55(GetPartyMemberHPColor_020dcc98(memberIndices.memberIndices_0_[j]));
@@ -4570,7 +4570,7 @@ extern "C" int func_ov024_021f6f10(void*);
 struct Struct_02000c9c_8;
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8*);
 
-struct Struct_ov004_0215d384 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov004_0215d384 { int x_0_; int y_4_; int z_8_; };
 
 class Struct_ov004_0215d384_2 {
 public:
@@ -4598,46 +4598,46 @@ public:
     virtual void inline_ov004_0215d384_65(const Struct_ov004_0215d384& arg0);
 };
 
-// USA: func_ov004_0215d384
-extern "C" ARM int func_ov004_0215d384(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = GetMenuGridCursorIndex_ov004_02156e2c(arg0, 0x5b);
-    if (var1 < 0) return 0;
-    void* var2 = GetDQVCEntry_ov004_021570a4(arg0, var1 & 0xff);
-    if (!var2) return 0;
-    Struct_ov004_0215d384_2* var3 = (Struct_ov004_0215d384_2*)FindMenuNumber_ov004_02156f38(arg0, 0x1dc);
-    if (!var3) return 0;
+// USA: ShowSelectedDQVCItemOwnedCount_ov004_0215d384
+extern "C" ARM int ShowSelectedDQVCItemOwnedCount_ov004_0215d384(void* menu) {
+    GameState* gameState = GameState::GetInstance();
+    int cursorIndex = GetMenuGridCursorIndex_ov004_02156e2c(menu, 0x5b);
+    if (cursorIndex < 0) return 0;
+    void* entry = GetDQVCEntry_ov004_021570a4(menu, cursorIndex & 0xff);
+    if (!entry) return 0;
+    Struct_ov004_0215d384_2* ownedCountNumber = (Struct_ov004_0215d384_2*)FindMenuNumber_ov004_02156f38(menu, 0x1dc);
+    if (!ownedCountNumber) return 0;
 
-    int var4 = CountOwnedItem_02086aec((struct Party_02053f7c*)GetParty_02010828(var0), *(short*)var2);
-    var3->inline_ov004_0215d384_57(var4);
+    int ownedCount = CountOwnedItem_02086aec((struct Party_02053f7c*)GetParty_02010828(gameState), *(short*)entry);
+    ownedCountNumber->inline_ov004_0215d384_57(ownedCount);
 
-    void* var5 = FindMenuWindow_ov004_02156f6c(arg0, 0x1b);
-    if (var5) RedrawMenuWindow_ov023_021f809c(var5, arg0);
+    void* window = FindMenuWindow_ov004_02156f6c(menu, 0x1b);
+    if (window) RedrawMenuWindow_ov023_021f809c(window, menu);
 
 #if !defined(jpn)
-    Struct_ov004_0215d384_3* var6 = (Struct_ov004_0215d384_3*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(arg0)), 0x1dd);
-    if (!var6) return 0;
-    if (func_ov024_021f6f10(var6) != 8) return 0;
+    Struct_ov004_0215d384_3* ownedCountLabel = (Struct_ov004_0215d384_3*)FindMenuObjectById_ov023_021f6880((void**)(GetMenuObjectList_ov011_021849c8(menu)), 0x1dd);
+    if (!ownedCountLabel) return 0;
+    if (func_ov024_021f6f10(ownedCountLabel) != 8) return 0;
 
-    Struct_ov004_0215d384 var7;
-    var7.unknown_4_ = 0x4000;
-    var7.unknown_8_ = 0;
-    int var8 = ((int)func_0200fb08((struct Struct_02000c9c_8*)var0));
-    switch (var8) {
-    case 1: var7.unknown_0_ = 0x14000; var6->inline_ov004_0215d384_65(var7); break;
-    case 2: var7.unknown_0_ = 0xe000; var6->inline_ov004_0215d384_65(var7); break;
-    case 3: var7.unknown_0_ = 0xb000; var6->inline_ov004_0215d384_65(var7); break;
-    case 4: var7.unknown_0_ = 0x6000; var6->inline_ov004_0215d384_65(var7); break;
-    case 5: var7.unknown_0_ = 0x9000; var6->inline_ov004_0215d384_65(var7); break;
+    Struct_ov004_0215d384 labelPosition;
+    labelPosition.y_4_ = 0x4000;
+    labelPosition.z_8_ = 0;
+    int language = ((int)func_0200fb08((struct Struct_02000c9c_8*)gameState));
+    switch (language) {
+    case 1: labelPosition.x_0_ = 0x14000; ownedCountLabel->inline_ov004_0215d384_65(labelPosition); break;
+    case 2: labelPosition.x_0_ = 0xe000; ownedCountLabel->inline_ov004_0215d384_65(labelPosition); break;
+    case 3: labelPosition.x_0_ = 0xb000; ownedCountLabel->inline_ov004_0215d384_65(labelPosition); break;
+    case 4: labelPosition.x_0_ = 0x6000; ownedCountLabel->inline_ov004_0215d384_65(labelPosition); break;
+    case 5: labelPosition.x_0_ = 0x9000; ownedCountLabel->inline_ov004_0215d384_65(labelPosition); break;
     default: break;
     }
 #endif
     return 0;
 }
 
-struct Struct_ov004_0215d534 { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
-struct Struct_ov004_0215d534_2 { short unknown_0_; short unknown_2_; unsigned int unknown_4_0_ : 7; };
-struct Struct_ov004_0215d534_3 { char unknown_0_[0x11]; unsigned char unknown_11_; };
+struct Struct_ov004_0215d534 { char unknown_0_[0x5c]; short page_5c_; short unknown_5e_; };
+struct Struct_ov004_0215d534_2 { short unknown_0_; short unknown_2_; unsigned int remainingStock_4_0_ : 7; };
+struct Struct_ov004_0215d534_3 { char unknown_0_[0x11]; unsigned char purchaseCount_11_; };
 
 struct LocalWireless_0202b2f0;
 extern "C" int GetMenuGridCursorIndex_ov004_02156e2c(void* menu, int id);
@@ -4646,37 +4646,37 @@ extern "C" void func_ov017_021d3bbc(int arg0, int arg1, int arg2, int arg3);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void StartMenuCallback_ov011_02184a40(void* menu, int callbackIndex);
 
-// USA: func_ov004_0215d534
-extern "C" ARM int func_ov004_0215d534(void* arg0) {
+// USA: ConfirmDQVCPurchase_ov004_0215d534
+extern "C" ARM int ConfirmDQVCPurchase_ov004_0215d534(void* menu) {
 #if defined(jpn)
  enum { Enum_ov004_0215d534_620 = 0xc };
 #else
  enum { Enum_ov004_0215d534_620 = 0x26c };
 #endif
-    int var0 = GetMenuGridCursorIndex_ov004_02156e2c(arg0, 0x5b);
-    if (var0 < 0) return 0;
+    int cursorIndex = GetMenuGridCursorIndex_ov004_02156e2c(menu, 0x5b);
+    if (cursorIndex < 0) return 0;
 
-    LocalWireless_0202b2f0* var1 = ((LocalWireless_0202b2f0*)func_0202ae18());
-    if (!IsLocalWirelessOn_0202b7d8((int*)var1)) {
-        func_ov004_0215c0c0(arg0);
+    LocalWireless_0202b2f0* wireless = ((LocalWireless_0202b2f0*)func_0202ae18());
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        func_ov004_0215c0c0(menu);
     } else {
-        int var2 = ((Struct_ov004_0215d534*)FindMenuGrid_ov004_02156ed0(arg0, 0x5b))->unknown_5c_ * 6 + var0;
-        Struct_ov004_0215d534_2* var3 = (Struct_ov004_0215d534_2*)GetDQVCEntry_ov004_021570a4(arg0, (unsigned char)var0);
+        int entryIndex = ((Struct_ov004_0215d534*)FindMenuGrid_ov004_02156ed0(menu, 0x5b))->page_5c_ * 6 + cursorIndex;
+        Struct_ov004_0215d534_2* entry = (Struct_ov004_0215d534_2*)GetDQVCEntry_ov004_021570a4(menu, (unsigned char)cursorIndex);
 
-        if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)var1)) {
-            if (var3->unknown_4_0_ >= ((Struct_ov004_0215d534_3*)data_ov004_021707e0)->unknown_11_) {
-                func_ov004_0215c0c0(arg0);
-                func_ov017_021d3bbc(var2, ((Struct_ov004_0215d534_3*)data_ov004_021707e0)->unknown_11_, 1, 0);
+        if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)wireless)) {
+            if (entry->remainingStock_4_0_ >= ((Struct_ov004_0215d534_3*)data_ov004_021707e0)->purchaseCount_11_) {
+                func_ov004_0215c0c0(menu);
+                func_ov017_021d3bbc(entryIndex, ((Struct_ov004_0215d534_3*)data_ov004_021707e0)->purchaseCount_11_, 1, 0);
             } else {
-                QueueMenuScriptEntry_ov011_021848a0(arg0, 0x2367);
+                QueueMenuScriptEntry_ov011_021848a0(menu, 0x2367);
             }
-        } else if (!IsLocalWirelessPlayerDisconnected_0202c578(var1, 0)) {
+        } else if (!IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0)) {
             char* var4 = (char*)GameState::GetInstance() + Enum_ov004_0215d534_620;
             *(unsigned short*)(var4 + 0x5d00 + 0xc) &= ~0xe000;
-            func_ov017_021d3bbc(var2, ((Struct_ov004_0215d534_3*)data_ov004_021707e0)->unknown_11_, 3, 0);
-            StartMenuCallback_ov011_02184a40(arg0, 0x5c);
+            func_ov017_021d3bbc(entryIndex, ((Struct_ov004_0215d534_3*)data_ov004_021707e0)->purchaseCount_11_, 3, 0);
+            StartMenuCallback_ov011_02184a40(menu, 0x5c);
         } else {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x2369);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x2369);
         }
     }
     return 0;
@@ -4775,7 +4775,7 @@ extern "C" ARM int ShowDQVCItemHeldCounts_ov004_0215d738(void* menu) {
         int memberIndex = memberIndices[j];
         GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
         if (member) {
-            Struct_ov004_0215d738_2* nameLabel = ((Struct_ov004_0215d738_2*)func_ov004_02156f04(menu, j + 0x1df));
+            Struct_ov004_0215d738_2* nameLabel = ((Struct_ov004_0215d738_2*)FindMenuTextLabel_ov004_02156f04(menu, j + 0x1df));
             if (!nameLabel) return 0;
             nameLabel->pText_20_ = *(int*)((char*)member + 0x134);
             memberIndex = memberIndices[j];
@@ -4814,28 +4814,28 @@ extern "C" ARM int ShowDQVCItemHeldCounts_ov004_0215d738(void* menu) {
 }
 extern "C" void AddItemToBagThenHeldItems_0207cf30(void*, int, int, int);
 
-// USA: func_ov004_0215da0c
-extern "C" ARM int func_ov004_0215da0c(void* arg0) {
-    void* var0 = GetParty_02010828(GameState::GetInstance());
-    int var1 = CountItemInBags_02086bf4((char*)var0, *(short*)(data_ov004_021707e0 + 0xe));
+// USA: PutPurchasedDQVCItemInBag_ov004_0215da0c
+extern "C" ARM int PutPurchasedDQVCItemInBag_ov004_0215da0c(void* menu) {
+    void* party = GetParty_02010828(GameState::GetInstance());
+    int bagCount = CountItemInBags_02086bf4((char*)party, *(short*)(data_ov004_021707e0 + 0xe));
 
 #if !defined(jpn)
-    unsigned char var2 = data_ov004_021707e0[0x9d];
-    if (!var2) return 0;
+    unsigned char isDeliveryPending = data_ov004_021707e0[0x9d];
+    if (!isDeliveryPending) return 0;
 #endif
 
-    int var3 = FindMenuItemTable_ov004_02156fd4(arg0, 5);
-    if (var3) {
-        unsigned char var4[0x38];
-        ((SafeAllocator*)var4)->ResetAllocatorPointer();
-        InitItemTable_020de824(var4 + 0x14);
-        ResetItemContext_0207cbe8((char*)var4);
-        ResetItemContext_0207cbe8((char*)var4);
+    int itemTable = FindMenuItemTable_ov004_02156fd4(menu, 5);
+    if (itemTable) {
+        unsigned char itemContext[0x38];
+        ((SafeAllocator*)itemContext)->ResetAllocatorPointer();
+        InitItemTable_020de824(itemContext + 0x14);
+        ResetItemContext_0207cbe8((char*)itemContext);
+        ResetItemContext_0207cbe8((char*)itemContext);
 
-        *(int*)(var4 + 0x2c) = var3;
-        AddItemToBagThenHeldItems_0207cf30(var4, *(short*)(data_ov004_021707e0 + 0xe), data_ov004_021707e0[0x11], 1);
+        *(int*)(itemContext + 0x2c) = itemTable;
+        AddItemToBagThenHeldItems_0207cf30(itemContext, *(short*)(data_ov004_021707e0 + 0xe), data_ov004_021707e0[0x11], 1);
 
-        DestroyItemContext_0207cc0c((char*)var4);
+        DestroyItemContext_0207cc0c((char*)itemContext);
 #if defined(jpn)
         data_ov004_021707e0[0xa9] = 0;
 #else
@@ -4843,13 +4843,13 @@ extern "C" ARM int func_ov004_0215da0c(void* arg0) {
 #endif
     }
 
-    int var5 = var1 + data_ov004_021707e0[0x11];
-    if (var5 > 0x63) {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x2385);
+    int newBagCount = bagCount + data_ov004_021707e0[0x11];
+    if (newBagCount > 0x63) {
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x2385);
     } else {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x38d);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x38d);
     }
-    func_ov023_021f65d4(arg0, 2, 8);
+    func_ov023_021f65d4(menu, 2, 8);
     return 0;
 }
 
@@ -4873,7 +4873,7 @@ struct Struct_ov004_0216fb40 { int memberIndices_0_[4]; };
 extern Struct_ov004_0216fb40 data_ov004_0216fb40;
 struct Struct_ov004_0215db14_2 { SafeAllocator unknown_0_; char itemTable_14_[0x18]; int pItemTable_2c_; char unknown_30_[8]; };
 struct Struct_ov004_0215db14_3 { char unknown_0_[0x130]; unsigned int* pStatus_130_; };
-extern "C" int func_ov004_0215da0c(void*);
+extern "C" int PutPurchasedDQVCItemInBag_ov004_0215da0c(void*);
 extern "C" int CountHeldItems_02083960(PartyMemberData_0207d300*);
 extern "C" short CountItemInBags_02086bf4(char*, int);
 extern "C" void AddItemToPartyMember_0207ccf0(void*, int, int, int, int, int, int);
@@ -4898,7 +4898,7 @@ extern "C" ARM int GivePurchasedDQVCItem_ov004_0215db14(void* menu) {
     memberCount = screen->memberCount_3a_;
     for (i = 0; i < memberCount; i++) memberIndices.memberIndices_0_[i] = screen->memberSelection_32_[i];
     if (memberCount == cursorIndex) {
-        func_ov004_0215da0c(menu);
+        PutPurchasedDQVCItemInBag_ov004_0215da0c(menu);
         return 0;
     }
     memberIndex = memberIndices.memberIndices_0_[cursorIndex];

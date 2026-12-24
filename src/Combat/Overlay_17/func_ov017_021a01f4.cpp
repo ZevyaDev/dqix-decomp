@@ -10,7 +10,7 @@ extern Vector3i gLeaderRepositionPositions_ov017_021d6600[];
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* FindNPCById_0203df78(void* npcManager, int id);
 extern "C" int GetNPCData_02040528(int* npc);
-extern "C" int func_ov017_0218dd18(void* arg0, void* arg1, int arg2);
+extern "C" int CollideObjectWithNPC_ov017_0218dd18(void* object, void* npc, int isNPCPushed);
 
 // USA: func_ov017_021a01f4
 extern "C" ARM int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg3, int* arg4) {
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg
 
 			if (*((unsigned char*)var6 + 2) == 1) { var4++; continue; }
 
-			if (func_ov017_0218dd18(arg3, var5, 0)) {
+			if (CollideObjectWithNPC_ov017_0218dd18(arg3, var5, 0)) {
 				*(Vector3i*)arg4 = gLeaderRepositionPositions_ov017_021d6600[var1];
 				return 1;
 			}

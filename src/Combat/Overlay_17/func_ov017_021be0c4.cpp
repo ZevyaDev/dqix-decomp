@@ -64,7 +64,7 @@ extern char data_ov017_021d8658[];
 #endif
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
-extern "C" void func_ov017_021cf730(int, int);
+extern "C" void SendGrottoInfo_ov017_021cf730(int, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" void func_02011408(void*);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateGrottoDiscoveryTask_ov017_021be0c4(Struct_ov017_021be0
             messageWindow->unknown_998_ = 1;
             int* wireless = func_0202ae18();
             if (IsLocalWirelessOn_0202b7d8(wireless) && IsNotLocalWirelessGuest_0202c508(wireless)) {
-                func_ov017_021cf730(-1, 0);
+                SendGrottoInfo_ov017_021cf730(-1, 0);
                 SendNotice_ov017_021d1810(0x2713, -1, GetProtagonistObjectIndex_020100a8(gameState));
             }
             func_02011408(gameState);

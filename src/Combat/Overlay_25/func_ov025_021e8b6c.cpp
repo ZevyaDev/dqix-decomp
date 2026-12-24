@@ -12,11 +12,11 @@ struct Struct_ov025_021e8b6c {
     unsigned char resourceLevel_30_;
 };
 
-extern "C" void func_ov025_021e8bc4(Struct_ov025_021e8b6c*, unsigned int);
+extern "C" void ReleaseBACTResourcesFromLevel_ov025_021e8bc4(Struct_ov025_021e8b6c*, unsigned int);
 
 // USA: func_ov025_021e8b6c
 extern "C" ARM void func_ov025_021e8b6c(Struct_ov025_021e8b6c* arg0) {
     arg0->pAllocators_10_[arg0->resourceLevel_30_]->Reset();
     ((TextureArena*)(arg0->pTextureArenas_20_[arg0->resourceLevel_30_]))->Reset();
-    func_ov025_021e8bc4(arg0, arg0->resourceLevel_30_);
+    ReleaseBACTResourcesFromLevel_ov025_021e8bc4(arg0, arg0->resourceLevel_30_);
 }

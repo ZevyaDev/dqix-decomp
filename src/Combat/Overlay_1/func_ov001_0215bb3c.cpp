@@ -12,75 +12,75 @@ extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, 
 extern const char gDataPathFormat_ov001_02165745[];
 extern SafeAllocator* data_ov001_021658b8[8];
 
-// USA: func_ov001_0215bb3c
-extern "C" ARM int func_ov001_0215bb3c(char* arg0, int arg1) {
-    char var0[0x50];
-    ObjectArchiveLoadInfo var1;
-    void* var2;
-    unsigned int var3;
-    GameState* var4;
-    BackgroundLoader* var5;
-    SafeAllocator* var6;
-    int var7;
-    void* var8;
-    int var9;
-    int var10;
+// USA: RunLoadObjectAnimationScriptCommand_ov001_0215bb3c
+extern "C" ARM int RunLoadObjectAnimationScriptCommand_ov001_0215bb3c(char* args, int argCount) {
+    char path[0x50];
+    ObjectArchiveLoadInfo loadInfo;
+    void* fileData;
+    unsigned int fileSize;
+    GameState* gameState;
+    BackgroundLoader* backgroundLoader;
+    SafeAllocator* allocator;
+    int packageID;
+    void* filename;
+    int eventObjectIndex;
+    int allocatorIndex;
 
-    var4 =GameState::GetInstance();
-    var5 = BackgroundLoader::GetInstance();
-    var8 = GetScriptValueAsString_ov017_021d612c(arg0);
-    char* var11 = arg0 + 0x8;
-    arg0 += 0x10;
-    var9 = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(var11));
+    gameState =GameState::GetInstance();
+    backgroundLoader = BackgroundLoader::GetInstance();
+    filename = GetScriptValueAsString_ov017_021d612c(args);
+    char* scriptObjectIdArg = args + 0x8;
+    args += 0x10;
+    eventObjectIndex = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(scriptObjectIdArg));
 
-    var10 = 0;
-    if (arg1 >= 3) {
-        var10 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-        arg0 += 0x8;
+    allocatorIndex = 0;
+    if (argCount >= 3) {
+        allocatorIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+        args += 0x8;
     }
-    var6 = data_ov001_021658b8[var10];
+    allocator = data_ov001_021658b8[allocatorIndex];
 
-    var7 = 3;
-    if (arg1 >= 4) {
-        var7 = GetScriptValueAsInt_ov017_021d60f4(arg0);
+    packageID = 3;
+    if (argCount >= 4) {
+        packageID = GetScriptValueAsInt_ov017_021d60f4(args);
     }
 
-    GameObject* var12 = var4->GetGameObjectByIndex(var9);
-    if (var12 == NULL) return 0;
+    GameObject* object = gameState->GetGameObjectByIndex(eventObjectIndex);
+    if (object == NULL) return 0;
 
-    sprintf(var0, gDataPathFormat_ov001_02165745, var8);
-    int var13 = 0;
-    var5->GetLoadedFileByName(var0, &var2, &var3);
-    if (var2 == NULL) {
+    sprintf(path, gDataPathFormat_ov001_02165745, filename);
+    int isLoaderLocked = 0;
+    backgroundLoader->GetLoadedFileByName(path, &fileData, &fileSize);
+    if (fileData == NULL) {
         BackgroundLoader::AddLockGlobal();
-        var13 = 1;
-        if (LoadFileToScratchSpace_ov001_0215a750(var0, &var2) == 0) {
+        isLoaderLocked = 1;
+        if (LoadFileToScratchSpace_ov001_0215a750(path, &fileData) == 0) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }
     }
 
-    AnimationPackage* var14 = var12->obj3D_.loadedAnimationPackageList_;
-    int var15 = 0;
-    if (var14 != NULL) {
-        var15 = var14->animationType;
+    AnimationPackage* animationPackage = object->obj3D_.loadedAnimationPackageList_;
+    int animationType = 0;
+    if (animationPackage != NULL) {
+        animationType = animationPackage->animationType;
     }
 
-    var1.allocator = var6;
-    var1.fileData = var2;
-    var1.unk_8 = var3;
-    var1.unk_10 = 1;
-    var1.packageID = var7;
+    loadInfo.allocator = allocator;
+    loadInfo.fileData = fileData;
+    loadInfo.unk_8 = fileSize;
+    loadInfo.unk_10 = 1;
+    loadInfo.packageID = packageID;
 
-    if (var15 == 0) {
-        var12->obj3D_.LoadFromCHRArchive(&var1);
-    } else if (var15 == 1) {
-        var12->obj3D_.LoadFromCCHROrCMOTArchive(&var1, NULL);
+    if (animationType == 0) {
+        object->obj3D_.LoadFromCHRArchive(&loadInfo);
+    } else if (animationType == 1) {
+        object->obj3D_.LoadFromCCHROrCMOTArchive(&loadInfo, NULL);
     }
 
-    if (var13) {
+    if (isLoaderLocked) {
         BackgroundLoader::RemoveLockGlobal();
     }
-    var12->obj3D_.MaybeSetBCFGAnimation(0, 0);
+    object->obj3D_.MaybeSetBCFGAnimation(0, 0);
     return 1;
 }

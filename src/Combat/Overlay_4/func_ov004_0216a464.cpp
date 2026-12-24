@@ -18,7 +18,7 @@ extern "C" StringList_02072a68_2* FindMenuStringList_ov004_02168b08(void* menu, 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
 extern "C" void func_ov004_0216950c(void* arg0);
-extern "C" void func_ov004_0216920c(void* arg0);
+extern "C" void RefreshPalsList_ov004_0216920c(void* menu);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void ClearMessageParams_02046380(void* window);
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov004_0216a464(void* arg0) {
         }
     }
 
-    func_ov004_0216920c(arg0);
+    RefreshPalsList_ov004_0216920c(arg0);
 
 #if !defined(jpn)
     char var8[0x30];

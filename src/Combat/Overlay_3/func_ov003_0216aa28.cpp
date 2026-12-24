@@ -15,7 +15,7 @@ extern "C" void AppendFontSizeTag_02041d9c(char*, int);
 #endif
 struct Struct_ov003_0216aa28 {
     char unknown_0_[0x30];
-    int unknown_30_;
+    int touchedIndex_30_;
     char unknown_34_[0x50 - 0x34];
 };
 
@@ -29,22 +29,22 @@ struct TextWindowManager_0205d5d0;
 
 struct Struct_ov003_0216aa28_2 {
     char unknown_0_[0x64];
-    char unknown_64_[0x7c - 0x64];
-    char* unknown_7c_;
+    char stringList_64_[0x7c - 0x64];
+    char* pTextBuffer_7c_;
     char unknown_80_[0xe4 - MENU_SHIFT - 0x80];
-    struct Struct_02000c9c_86 unknown_e4_;
+    struct Struct_02000c9c_86 windowManager_e4_;
     char unknown_188_[0x194 - 0x188];
-    unsigned char unknown_194_;
+    unsigned char cursorWindowId_194_;
     char unknown_195_[0x4ea - 0x195];
-    unsigned char unknown_4ea_;
-    unsigned char unknown_4eb_;
+    unsigned char cursorChange_4ea_;
+    unsigned char isGoldTextStale_4eb_;
     char unknown_4ec_[0x56c - 0x4ec];
-    int unknown_56c_;
+    int arrowTouchedIndex_56c_;
 };
 
 struct Struct_ov003_0216aa28_3 {
     char unknown_0_[0xf6c];
-    int unknown_f6c_;
+    int gold_f6c_;
 };
 
 struct MessageWindow_020465c0;
@@ -65,59 +65,59 @@ extern "C" void SetMessageNumberAlignment_020465d8(unsigned char* window, int in
 
 static inline struct Struct_ov003_0216aa28* inline_ov003_02169594(void* arg0) { SDK_NULL_ASSERT(arg0); return ((struct Struct_02000c9c_86*)arg0)->unknown_4_; }
 
-// USA: func_ov003_0216aa28
-extern "C" ARM void func_ov003_0216aa28(struct Struct_ov003_0216aa28_2* arg0) {
-    unsigned char var0 = arg0->unknown_4ea_;
-    if (var0 != 0) {
-        int var1 = 0;
-        if (var0 == 2) {
+// USA: RefreshBankWindows_ov003_0216aa28
+extern "C" ARM void RefreshBankWindows_ov003_0216aa28(struct Struct_ov003_0216aa28_2* bank) {
+    unsigned char cursorChange = bank->cursorChange_4ea_;
+    if (cursorChange != 0) {
+        int hasFrame = 0;
+        if (cursorChange == 2) {
             if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) {
-                if (inline_ov003_02169594(&arg0->unknown_e4_)->unknown_30_ >= 0) {
-                    var1 = 1;
-                } else if (arg0->unknown_56c_ >= 0) {
-                    var1 = 1;
+                if (inline_ov003_02169594(&bank->windowManager_e4_)->touchedIndex_30_ >= 0) {
+                    hasFrame = 1;
+                } else if (bank->arrowTouchedIndex_56c_ >= 0) {
+                    hasFrame = 1;
                 } else {
                     return;
                 }
             }
-        } else if (var0 == 4) {
-            var1 = 1;
+        } else if (cursorChange == 4) {
+            hasFrame = 1;
         }
-        memset(arg0->unknown_7c_, 0, TEXT_BYTES);
-        unsigned char var2 = arg0->unknown_194_;
-        switch (var2) {
+        memset(bank->pTextBuffer_7c_, 0, TEXT_BYTES);
+        unsigned char cursorWindowId = bank->cursorWindowId_194_;
+        switch (cursorWindowId) {
         case 1:
-            func_ov003_02169a84(arg0, arg0->unknown_7c_, var1);
+            func_ov003_02169a84(bank, bank->pTextBuffer_7c_, hasFrame);
             break;
         case 2:
-            BuildBankAmountText_ov003_02169d10(arg0, arg0->unknown_7c_, var1);
+            BuildBankAmountText_ov003_02169d10(bank, bank->pTextBuffer_7c_, hasFrame);
             break;
         }
 #if defined(jpn)
-        APPLY_MENU((struct TextWindowManager_0205d5d0*)&arg0->unknown_e4_, var2, (int)arg0->unknown_7c_, 1, 0);
+        APPLY_MENU((struct TextWindowManager_0205d5d0*)&bank->windowManager_e4_, cursorWindowId, (int)bank->pTextBuffer_7c_, 1, 0);
 #else
-        if (var2 == 2) {
-            APPLY_MENU((struct TextWindowManager_0205d5d0*)&arg0->unknown_e4_, var2, (int)arg0->unknown_7c_, 0, 1);
+        if (cursorWindowId == 2) {
+            APPLY_MENU((struct TextWindowManager_0205d5d0*)&bank->windowManager_e4_, cursorWindowId, (int)bank->pTextBuffer_7c_, 0, 1);
         } else {
-            APPLY_MENU((struct TextWindowManager_0205d5d0*)&arg0->unknown_e4_, var2, (int)arg0->unknown_7c_, 1, 0);
+            APPLY_MENU((struct TextWindowManager_0205d5d0*)&bank->windowManager_e4_, cursorWindowId, (int)bank->pTextBuffer_7c_, 1, 0);
         }
 #endif
     }
-    if (arg0->unknown_4eb_ == 0) {
+    if (bank->isGoldTextStale_4eb_ == 0) {
         return;
     }
-    GameState* var3 = GameState::GetInstance();
-    struct MessageWindow_020465c0* var4 = GetMessageWindow_020421a0();
-    struct Struct_ov003_0216aa28_3* var5 = (struct Struct_ov003_0216aa28_3*)GetParty_02010828(var3);
-    memset(arg0->unknown_7c_, 0, TEXT_BYTES);
+    GameState* gameState = GameState::GetInstance();
+    struct MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
+    struct Struct_ov003_0216aa28_3* party = (struct Struct_ov003_0216aa28_3*)GetParty_02010828(gameState);
+    memset(bank->pTextBuffer_7c_, 0, TEXT_BYTES);
 #if defined(jpn)
-    AppendFontSizeTag_02041d9c(arg0->unknown_7c_, 8);
+    AppendFontSizeTag_02041d9c(bank->pTextBuffer_7c_, 8);
 #endif
-    AppendText_02042058(arg0->unknown_7c_, ((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(0x65));
-    ClearMessageParams_02046380(var4);
-    SetMessageNumber_020465c0(var4, 0, var5->unknown_f6c_);
-    SetMessageNumberWidth_020465f0((unsigned char*)var4, 0, 7);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var4, 0, 1);
-    APPLY_MENU((struct TextWindowManager_0205d5d0*)&arg0->unknown_e4_, 0, (int)arg0->unknown_7c_, 1, 0);
-    arg0->unknown_4eb_ = 0;
+    AppendText_02042058(bank->pTextBuffer_7c_, ((StringList*)((struct Struct_0201099c_3*)bank->stringList_64_))->GetString(0x65));
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0(messageWindow, 0, party->gold_f6c_);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 7);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+    APPLY_MENU((struct TextWindowManager_0205d5d0*)&bank->windowManager_e4_, 0, (int)bank->pTextBuffer_7c_, 1, 0);
+    bank->isGoldTextStale_4eb_ = 0;
 }

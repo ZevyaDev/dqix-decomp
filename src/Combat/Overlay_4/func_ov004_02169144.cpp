@@ -20,28 +20,28 @@ struct Struct_ov004_02169144 {
 #else
  char unknown1_0_[0x8c];
 #endif
- unsigned short unknown_8c_; };
+ unsigned short savedClearColor_8c_; };
 
-// USA: func_ov004_02169144
-extern "C" ARM int func_ov004_02169144(void) {
+// USA: ClosePalsMenu_ov004_02169144
+extern "C" ARM int ClosePalsMenu_ov004_02169144(void) {
     GameState::GetInstance();
-    void* var0 = GetGameResources();
-    unsigned char* var1 = *(unsigned char**)((char*)var0 + 0x3000 + Enum_ov004_02169144_2948);
-    ClearFlags00((GameResources*)var0, -1);
-    ClearFlags04((GameResources*)var0, -1);
-    ClearFlags08((GameResources*)var0, -1);
-    SetFlags00((GameResources*)var0, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_384));
-    SetFlags04((GameResources*)var0, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_388));
-    SetFlags08((GameResources*)var0, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_392));
-    void* var2 = GetZone3D_02012fe4();
-    if (!var2) return 0;
-    struct Struct_0201e828* var3 = (struct Struct_0201e828*)((char*)var2 + Enum_ov004_02169144_108);
-    if (!var3) return 0;
-    struct Struct_ov004_02169144* var4 = (struct Struct_ov004_02169144*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_256);
-    SetZoneClearColor_0201e828(var3, var4->unknown_8c_);
-    ResetBattleRecordsTask_ov017_021a967c(var1, -1);
-    int var5 = GetMessageWindow_020421a0();
-    var5 += 0x1000;
-    *(unsigned char*)(var5 + Enum_ov004_02169144_2402) = 0;
+    void* gameResources = GetGameResources();
+    unsigned char* battleRecordsTask = *(unsigned char**)((char*)gameResources + 0x3000 + Enum_ov004_02169144_2948);
+    ClearFlags00((GameResources*)gameResources, -1);
+    ClearFlags04((GameResources*)gameResources, -1);
+    ClearFlags08((GameResources*)gameResources, -1);
+    SetFlags00((GameResources*)gameResources, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_384));
+    SetFlags04((GameResources*)gameResources, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_388));
+    SetFlags08((GameResources*)gameResources, *(unsigned int*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_392));
+    void* zone3D = GetZone3D_02012fe4();
+    if (!zone3D) return 0;
+    struct Struct_0201e828* zoneFeatures = (struct Struct_0201e828*)((char*)zone3D + Enum_ov004_02169144_108);
+    if (!zoneFeatures) return 0;
+    struct Struct_ov004_02169144* recordsMenuFields = (struct Struct_ov004_02169144*)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_02169144_256);
+    SetZoneClearColor_0201e828(zoneFeatures, recordsMenuFields->savedClearColor_8c_);
+    ResetBattleRecordsTask_ov017_021a967c(battleRecordsTask, -1);
+    int messageWindow = GetMessageWindow_020421a0();
+    messageWindow += 0x1000;
+    *(unsigned char*)(messageWindow + Enum_ov004_02169144_2402) = 0;
     return 0;
 }

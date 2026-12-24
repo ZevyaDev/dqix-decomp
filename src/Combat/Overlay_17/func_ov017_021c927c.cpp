@@ -36,8 +36,8 @@ extern "C" ARM void func_ov017_021c927c(int arg0, int arg1, int arg2, Struct_ov0
     var1.unknown_7_.unknown_0_.unknown_0_0_ = (unsigned char)arg1;
     var1.unknown_7_.unknown1_0_.unknown_0_4_ = (char)arg6;
     var1.unknown_6_0_ = arg5;
-    var1.unknown_c_ = arg3.unknown_0_;
-    var1.unknown_a_ = arg3.unknown_4_ >> 4;
+    var1.unknown_c_ = arg3.x_0_;
+    var1.unknown_a_ = arg3.y_4_ >> 4;
     var1.unknown_10_ = arg3.z_8_;
     var1.unknown_8_ = (unsigned short)arg4;
 

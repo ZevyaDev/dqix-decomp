@@ -13,7 +13,7 @@
 #endif
 
 extern "C" int IsQueueEmpty_02046b08(void** queue);
-extern "C" void func_ov017_02199e98(void* arg0);
+extern "C" void CloseGestureMenu_ov017_02199e98(void* gameResources);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int func_02039750(void* arg0);
 extern "C" int func_0203402c(struct Struct_0203402c* arg0);
@@ -22,7 +22,7 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_ov017_021a5bac(unsigned char* arg0);
+extern "C" void UnloadPutMapAwayButton_ov017_021a5bac(unsigned char* gameResources);
 extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void UpdateGestureMenuLoad_ov017_021999fc(unsigned char* gameResources);
@@ -54,7 +54,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
 
     struct QueueNode_02015438;
     if (IsQueueEmpty_02046b08((void**)*(struct QueueNode_02015438***)(gameResources + 0x3000 + Enum_ov017_02199f08_1788)) == 0) {
-        func_ov017_02199e98(gameResources);
+        CloseGestureMenu_ov017_02199e98(gameResources);
         return;
     }
 
@@ -75,7 +75,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
                 DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
                 *(unsigned short*)((char*)currentLeader + 0xb2) = 0;
                 SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x400);
-                func_ov017_021a5bac(gameResources);
+                UnloadPutMapAwayButton_ov017_021a5bac(gameResources);
 
                 volatile unsigned short* bgControl = (volatile unsigned short*)0x400000a;
                 volatile short bg1ControlCopy, bg2ControlCopy;
@@ -102,7 +102,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
     if (g_keyManager.TestKeysReleased(2) != 0 ||
         *(short*)((char*)currentLeader + 0xac) != 0 ||
         func_0203402c((Struct_0203402c*)currentLeader) != 0) {
-        func_ov017_02199e98(gameResources);
+        CloseGestureMenu_ov017_02199e98(gameResources);
         return;
     }
 
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
     }
 
     if (func_02046708((GlobalFlags_02012de8*)func_020d6c00(), 4) != 0) {
-        func_ov017_02199e98(gameResources);
+        CloseGestureMenu_ov017_02199e98(gameResources);
         return;
     }
 

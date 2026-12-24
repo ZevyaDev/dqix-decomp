@@ -39,8 +39,8 @@ extern "C" void func_02011408(void*);
 extern "C" int* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
-extern "C" void func_ov017_021cfabc();
-extern "C" void func_ov017_021cf730(int, int);
+extern "C" void SendGuestGrottoExit_ov017_021cfabc();
+extern "C" void SendGrottoInfo_ov017_021cf730(int, int);
 extern "C" void func_ov017_021d3ec8();
 extern "C" void ResetTreasureMapTask_020d8080(Struct_020d8080*);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
@@ -118,8 +118,8 @@ extern "C" ARM int SetOutForTreasureMap_ov004_02164928(void* menu) {
     func_02011408(gameState);
     int* wireless = func_0202ae18();
     if (IsLocalWirelessOn_0202b7d8(wireless) && IsNotLocalWirelessGuest_0202c508(wireless)) {
-        func_ov017_021cfabc();
-        func_ov017_021cf730(-1, 0);
+        SendGuestGrottoExit_ov017_021cfabc();
+        SendGrottoInfo_ov017_021cf730(-1, 0);
         func_ov017_021d3ec8();
     }
 #if defined(jpn)

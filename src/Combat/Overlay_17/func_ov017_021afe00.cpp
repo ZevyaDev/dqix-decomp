@@ -79,7 +79,7 @@ extern "C" void* func_0202ae18();
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
-extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
+extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
@@ -241,6 +241,6 @@ extern "C" ARM int PreparePlayerJoin_ov017_021afe00(Struct_ov017_021afe00_5* joi
         StopFollowingTreasureMap_020116c8(gameState);
         RestartMapDisplay_020dc2d0(0);
     }
-    func_ov017_021d0b30(1, 0, 0);
+    SendJoinLeaveProgress_ov017_021d0b30(1, 0, 0);
     return 3;
 }

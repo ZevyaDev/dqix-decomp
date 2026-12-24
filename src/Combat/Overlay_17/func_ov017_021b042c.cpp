@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
+extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 
 // USA: func_ov017_021b042c
 extern "C" ARM int func_ov017_021b042c(unsigned char* arg0) {
@@ -15,6 +15,6 @@ extern "C" ARM int func_ov017_021b042c(unsigned char* arg0) {
 		}
 	}
 	if (!var0) return arg0[0xa];
-	func_ov017_021d0b30(3, 0, 0);
+	SendJoinLeaveProgress_ov017_021d0b30(3, 0, 0);
 	return 5;
 }

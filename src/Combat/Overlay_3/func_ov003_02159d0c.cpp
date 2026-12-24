@@ -49,7 +49,7 @@ extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void*);
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void SendBattleRecords_ov017_021d1118(int, int, int, int);
-extern "C" void func_ov017_021d1014(int, int, int);
+extern "C" void SendBattleRecordsRequest_ov017_021d1014(int, int, int);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" int CountPlayingSequences_020bc0a4(int);
@@ -149,7 +149,7 @@ extern "C" ARM void UpdateChurchConfession_ov003_02159d0c(void* church) {
         *(int*)(churchBytes + 0x598) = 0xf;
         if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
             SendBattleRecords_ov017_021d1118(-1, 1, 1, 2);
-            func_ov017_021d1014(-1, 1, 0);
+            SendBattleRecordsRequest_ov017_021d1014(-1, 1, 0);
         }
         *(unsigned char*)(churchBytes + 0x580) = 0x64;
     }

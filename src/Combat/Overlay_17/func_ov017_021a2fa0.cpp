@@ -36,7 +36,7 @@ extern "C" void LoadStarflight_020aca88(unsigned char* gameResources, unsigned s
 extern "C" int func_0208f588(Struct_ov017_021a2fa0* arg0, void* arg1, char* arg2);
 extern "C" int ShowGrottoEntrance_0208f748(Struct_ov017_021a2fa0* grottoEntrance, int arg1);
 extern "C" void LoadZoneMonsterModelTemplates_ov017_021a28a8(unsigned char* gameResources);
-extern "C" void func_ov017_021913d0(unsigned char* arg0, int arg1);
+extern "C" void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameResources, int npcCompanionKind);
 extern "C" void func_ov017_021ce494(void);
 
 // USA: ReloadFieldObjects_ov017_021a2fa0
@@ -85,7 +85,7 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
 
     Struct_ov017_021a2fa0_3* party = (Struct_ov017_021a2fa0_3*)GetParty_02010828(gameState);
     if (party->unknown_f7d_ != 0) {
-        func_ov017_021913d0(gameResources, party->unknown_f7d_);
+        QueueNPCCompanionLoad_ov017_021913d0(gameResources, party->unknown_f7d_);
     } else {
         func_ov017_021ce494();
     }

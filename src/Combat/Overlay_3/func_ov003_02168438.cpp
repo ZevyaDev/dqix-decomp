@@ -17,7 +17,7 @@ extern "C" void UpdateBankGreeting_ov003_02168b50(void* bank);
 extern "C" ARM void func_ov003_02168cc8(void* arg0);
 extern "C" void UpdateBankTransaction_ov003_02168d3c(void* bank, void* ticks, int promptMessageId);
 extern "C" ARM void func_ov003_02169430(void* arg0);
-extern "C" void func_ov003_0216aa28(void* arg0);
+extern "C" void RefreshBankWindows_ov003_0216aa28(void* bank);
 
 // USA: func_ov003_02168438
 extern "C" ARM int func_ov003_02168438(struct Struct_ov003_02168438* arg0, void* arg1) {
@@ -47,6 +47,6 @@ extern "C" ARM int func_ov003_02168438(struct Struct_ov003_02168438* arg0, void*
         case 6: return 1;
         default: break;
     }
-    func_ov003_0216aa28(arg0);
+    RefreshBankWindows_ov003_0216aa28(arg0);
     return 0;
 }

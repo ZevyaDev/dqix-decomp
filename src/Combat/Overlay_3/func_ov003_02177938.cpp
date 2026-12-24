@@ -71,9 +71,9 @@ extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8 *menu
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9 {
     char unknown_0_[4];
-    int unknown_4_;
+    int pName_4_;
     char unknown_8_[0x1a - 8];
-    unsigned short unknown_1a_;
+    unsigned short sellPrice_1a_;
 };
 extern "C" struct ItemData_0201099c_9 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void *menuLayout, int textId);
@@ -85,136 +85,136 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void *menuLayout, int windowId);
 
 struct Struct_ov003_02177938 {
     unsigned char unknown_0_[Enum_ov003_02177938_2204];
-    struct MenuLayout_0207fdcc_2 *unknown_89c_;
+    struct MenuLayout_0207fdcc_2 *pMenuLayout_89c_;
     unsigned char unknown_8a0_[Enum_ov003_02177938_4108 - Enum_ov003_02177938_2208];
-    short unknown_100c_;
+    short sellKindCursorTextId_100c_;
     short unknown_100e_;
     short unknown_1010_;
-    short unknown_1012_;
-    short unknown_1014_;
-    short unknown_1016_;
+    short categoryCursorTextId_1012_;
+    short page_1014_;
+    short pageCount_1016_;
     unsigned char unknown_1018_[Enum_ov003_02177938_4163 - Enum_ov003_02177938_4120];
-    signed char unknown_1043_;
+    signed char memberIndex_1043_;
 };
 
-// USA: func_ov003_02177938
-extern "C" ARM void func_ov003_02177938(Struct_ov003_02177938 *arg0) {
-    func_ov003_02179e44(arg0);
-    GameState *var0       = GameState::GetInstance();
-    unsigned char *var1     = (unsigned char *) GetParty_02010828(var0);
-    struct MenuLayout_0207fdcc_2 *var2 = arg0->unknown_89c_;
-    int var3              = 1;
-    short var4               = 0x8b;
-    short var5               = 0x93;
-    short var6               = 0x9b;
-    short var7               = 0x3c;
-    int var8;
-    short var9[8];
+// USA: ShowShopSellFirstItems_ov003_02177938
+extern "C" ARM void ShowShopSellFirstItems_ov003_02177938(Struct_ov003_02177938 *shop) {
+    func_ov003_02179e44(shop);
+    GameState *gameState       = GameState::GetInstance();
+    unsigned char *party     = (unsigned char *) GetParty_02010828(gameState);
+    struct MenuLayout_0207fdcc_2 *menuLayout = shop->pMenuLayout_89c_;
+    int hasItems              = 1;
+    short nameTextId               = 0x8b;
+    short priceTextId               = 0x93;
+    short priceSuffixTextId               = 0x9b;
+    short emptyStringId               = 0x3c;
+    int hasPageNumber;
+    short itemIds[8];
 
-    ShowMenuLayoutWindow_02080c20(var2, 0x15);
-    SetMenuLayoutWindowPalette_02080c68(var2, 0x15, 0);
-    HideMenuLayoutWindowTexts_02080b54(var2, 0x15);
-    SetMenuLayoutWindowTextsUnselectable_02080608(var2, 0x15);
-    var8 = 0;
-    memset(var9, 0xff, sizeof(var9));
+    ShowMenuLayoutWindow_02080c20(menuLayout, 0x15);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 0x15, 0);
+    HideMenuLayoutWindowTexts_02080b54(menuLayout, 0x15);
+    SetMenuLayoutWindowTextsUnselectable_02080608(menuLayout, 0x15);
+    hasPageNumber = 0;
+    memset(itemIds, 0xff, sizeof(itemIds));
 
-    if (arg0->unknown_100c_ == 0x77) {
-        short var10   = arg0->unknown_1012_ - 0x11e;
-        unsigned int var11 = func_0207ca94(var10);
-        var7 += var10 + 1;
-        int var12       = CountUsedEquipmentBagSlots_0207c638(var1 + 0x1d4, var11);
-        arg0->unknown_1016_ = (var12 + 7) / 8;
-        if (arg0->unknown_1016_ == 0) {
-            arg0->unknown_1016_ = 1;
+    if (shop->sellKindCursorTextId_100c_ == 0x77) {
+        short categoryIndex   = shop->categoryCursorTextId_1012_ - 0x11e;
+        unsigned int category = func_0207ca94(categoryIndex);
+        emptyStringId += categoryIndex + 1;
+        int equipmentCount       = CountUsedEquipmentBagSlots_0207c638(party + 0x1d4, category);
+        shop->pageCount_1016_ = (equipmentCount + 7) / 8;
+        if (shop->pageCount_1016_ == 0) {
+            shop->pageCount_1016_ = 1;
         }
-        if (var12 > 8) {
-            var12 = 8;
+        if (equipmentCount > 8) {
+            equipmentCount = 8;
         }
-        for (short var13 = 0; var13 < var12; var13++) {
-            var9[var13] = func_0207c6b8(var1 + 0x1d4, var11, var13);
+        for (short i = 0; i < equipmentCount; i++) {
+            itemIds[i] = func_0207c6b8(party + 0x1d4, category, i);
         }
-        ShowMenuLayoutText_02080b40(var2, 0x8a);
-        SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) var2, 0x8a,
-                                   FindMenuLayoutTextStringIdString_02081010(var2, arg0->unknown_1012_));
-        SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0 *) var2, 0x8a, 0xf);
-        var8 = 1;
-        var3    = var12 != 0;
+        ShowMenuLayoutText_02080b40(menuLayout, 0x8a);
+        SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) menuLayout, 0x8a,
+                                   FindMenuLayoutTextStringIdString_02081010(menuLayout, shop->categoryCursorTextId_1012_));
+        SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0 *) menuLayout, 0x8a, 0xf);
+        hasPageNumber = 1;
+        hasItems    = equipmentCount != 0;
     } else {
-        int var14 = 0;
-        if (arg0->unknown_1043_ >= 0 && arg0->unknown_1043_ <= 3) {
-            var14 = 1;
+        int isMemberChosen = 0;
+        if (shop->memberIndex_1043_ >= 0 && shop->memberIndex_1043_ <= 3) {
+            isMemberChosen = 1;
         }
-        if (var14) {
-            GameObject *var15 = var0->GetPartyMemberByIndex(arg0->unknown_1043_);
-            if (var15 != NULL) {
-                unsigned char *var16 = func_02053c6c((unsigned char *) var15);
-                int var17              = CountHeldItems_02083960((struct PartyMemberData_0207d300 *) var16);
-                for (int var18 = 0; var18 < var17; var18++) {
-                    var9[var18] = ((short *) (var16 + 0x454))[var18];
+        if (isMemberChosen) {
+            GameObject *partyMember = gameState->GetPartyMemberByIndex(shop->memberIndex_1043_);
+            if (partyMember != NULL) {
+                unsigned char *memberData = func_02053c6c((unsigned char *) partyMember);
+                int heldCount              = CountHeldItems_02083960((struct PartyMemberData_0207d300 *) memberData);
+                for (int i = 0; i < heldCount; i++) {
+                    itemIds[i] = ((short *) (memberData + 0x454))[i];
                 }
-                ShowMenuLayoutText_02080b40(var2, 0x8a);
-                SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) var2, 0x8a, *(int *) ((char *) var15 + 0x134));
-                SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0 *) var2, 0x8a, GetPartyMemberHPColor_020dcc98(arg0->unknown_1043_));
-                var3 = var17 != 0;
+                ShowMenuLayoutText_02080b40(menuLayout, 0x8a);
+                SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) menuLayout, 0x8a, *(int *) ((char *) partyMember + 0x134));
+                SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0 *) menuLayout, 0x8a, GetPartyMemberHPColor_020dcc98(shop->memberIndex_1043_));
+                hasItems = heldCount != 0;
             } else {
-                HideMenuLayoutWindowTexts_02080b54(var2, 0x15);
+                HideMenuLayoutWindowTexts_02080b54(menuLayout, 0x15);
             }
         } else {
-            int var19 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var1);
-            if (var19 > 8) {
-                var19 = 8;
+            int bagItemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) party);
+            if (bagItemCount > 8) {
+                bagItemCount = 8;
             }
-            for (short var20 = 0; var20 < var19; var20++) {
-                var9[var20] = ((short *) (var1 + 0xc))[var20];
+            for (short i = 0; i < bagItemCount; i++) {
+                itemIds[i] = ((short *) (party + 0xc))[i];
             }
-            ShowMenuLayoutText_02080b40(var2, 0x8a);
-            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) var2, 0x8a,
-                                       FindMenuLayoutTextStringIdString_02081010(var2, 0x7a));
-            SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0 *) var2, 0x8a, 0xf);
-            var8 = 1;
-            var3    = var19 != 0;
+            ShowMenuLayoutText_02080b40(menuLayout, 0x8a);
+            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) menuLayout, 0x8a,
+                                       FindMenuLayoutTextStringIdString_02081010(menuLayout, 0x7a));
+            SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0 *) menuLayout, 0x8a, 0xf);
+            hasPageNumber = 1;
+            hasItems    = bagItemCount != 0;
         }
     }
 
-    if (var8 != 0) {
-        SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) var2, 0xa3, arg0->unknown_1014_ + 1);
-        SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) var2, 0xa4, arg0->unknown_1016_);
-        ShowMenuLayoutText_02080b40(var2, 0xa3);
-        ShowMenuLayoutText_02080b40(var2, 0xa4);
-        ShowMenuLayoutText_02080b40(var2, 0xa5);
+    if (hasPageNumber != 0) {
+        SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) menuLayout, 0xa3, shop->page_1014_ + 1);
+        SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) menuLayout, 0xa4, shop->pageCount_1016_);
+        ShowMenuLayoutText_02080b40(menuLayout, 0xa3);
+        ShowMenuLayoutText_02080b40(menuLayout, 0xa4);
+        ShowMenuLayoutText_02080b40(menuLayout, 0xa5);
     }
 
-    for (unsigned char var21 = 0; var21 < 8; var21++) {
-        int var22 = 0;
-        int var23 = 0;
-        if (var9[var21] > 0) {
-            struct ItemData_0201099c_9 *var24 = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) ((unsigned char *) arg0 + Enum_ov003_02177938_2048 + 0x74), var9[var21]);
-            if (var24 != NULL) {
-                var23 = var24->unknown_1a_;
-                var22 = var24->unknown_4_;
+    for (unsigned char i = 0; i < 8; i++) {
+        int name = 0;
+        int price = 0;
+        if (itemIds[i] > 0) {
+            struct ItemData_0201099c_9 *item = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) ((unsigned char *) shop + Enum_ov003_02177938_2048 + 0x74), itemIds[i]);
+            if (item != NULL) {
+                price = item->sellPrice_1a_;
+                name = item->pName_4_;
             }
 #if !defined(jpn)
-            CapitalizeMenuLayoutText_020805f4(var2, var4);
+            CapitalizeMenuLayoutText_020805f4(menuLayout, nameTextId);
 #endif
-            SetMenuLayoutTextSelectable_020806c4(var2, var4);
-            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) var2, var4, var22);
-            SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) var2, var5, var23);
-            ShowMenuLayoutText_02080b40(var2, var4);
-            ShowMenuLayoutText_02080b40(var2, var5);
-            ShowMenuLayoutText_02080b40(var2, var6);
-            func_ov003_0217818c(arg0, var24, var5, var6);
+            SetMenuLayoutTextSelectable_020806c4(menuLayout, nameTextId);
+            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) menuLayout, nameTextId, name);
+            SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8 *) menuLayout, priceTextId, price);
+            ShowMenuLayoutText_02080b40(menuLayout, nameTextId);
+            ShowMenuLayoutText_02080b40(menuLayout, priceTextId);
+            ShowMenuLayoutText_02080b40(menuLayout, priceSuffixTextId);
+            func_ov003_0217818c(shop, item, priceTextId, priceSuffixTextId);
         }
-        var4 = var4 + 1;
-        var5 = var5 + 1;
-        var6 = var6 + 1;
+        nameTextId = nameTextId + 1;
+        priceTextId = priceTextId + 1;
+        priceSuffixTextId = priceSuffixTextId + 1;
     }
 
-    if (var3 == 0) {
-        SetMenuLayoutTextStringId_0208103c(var2, 0x143, var7);
-        ShowMenuLayoutText_02080b40(var2, 0x143);
-        ShowMenuLayoutText_02080b40(var2, 0x144);
-        CenterMenuLayoutText_0208108c(var2, 0x143);
-        CenterMenuLayoutText_0208108c(var2, 0x144);
+    if (hasItems == 0) {
+        SetMenuLayoutTextStringId_0208103c(menuLayout, 0x143, emptyStringId);
+        ShowMenuLayoutText_02080b40(menuLayout, 0x143);
+        ShowMenuLayoutText_02080b40(menuLayout, 0x144);
+        CenterMenuLayoutText_0208108c(menuLayout, 0x143);
+        CenterMenuLayoutText_0208108c(menuLayout, 0x144);
     }
-    OpenMenuLayoutWindow_020813ec(var2, 0x15);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 0x15);
 }

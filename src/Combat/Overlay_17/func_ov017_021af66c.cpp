@@ -96,7 +96,7 @@ extern "C" void EndLocalWirelessSession_ov017_021c37a4();
 extern "C" Struct_ov017_021af66c_3* GetZone3D_02012fe4();
 extern "C" void ResetEventTask_ov017_021baedc(Struct_ov017_021af66c* node, int isRestart);
 extern "C" void func_ov017_021bbae4(Struct_ov017_021af66c* arg0, int arg1, int arg2);
-extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
+extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* arg0);
 extern "C" void OpenPlayerConnectingWindow_ov017_021afb8c(Struct_ov017_021af66c_4* joinTask, unsigned char* joiningPlayerName);
@@ -186,7 +186,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
             }
             ClearFlags00(gameResources, 0x40);
         } else {
-            func_ov017_0219577c(0, 0, 0);
+            QueueReturnHomeTask_ov017_0219577c(0, 0, 0);
             Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
             if (eventTask->isQueued_2_ != 0 && eventTask->unknown_cf_ == 2) {
                 ClearNoticeQueue_02093a14(noticeQueue);

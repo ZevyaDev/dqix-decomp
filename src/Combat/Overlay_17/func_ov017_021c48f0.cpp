@@ -25,7 +25,7 @@ extern "C" unsigned short* GetZone3D_02012fe4(); extern "C" void ResetFollowTrai
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*,int,int,int); extern "C" void SetFacingInstantly_02033874(Struct_02033834*,int); extern "C" void SetMotion_02033b88(Struct_02010604*,int);
 extern "C" void func_ov017_02193428(void*,void*); extern "C" void func_02026bc8(unsigned char*,int);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" void func_ov017_0219dc90(GameResources*,int,int,int,int);
+extern "C" void ActivateZoneForMember_ov017_0219dc90(GameResources*,int,int,int,int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(); extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*,int);
 extern "C" void func_ov017_021c8f3c(int,int); extern "C" void __clear(void*,int);
 extern "C" void func_ov017_021c95ec(int,int,int,int,int,Struct_ov017_021c48f0_3,int,int,int);
@@ -75,7 +75,7 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
         }
     }
     if(GetOwnProtagonistObjectIndex_0202c1a4(wireless)==0) {
-        func_ov017_0219dc90(gameResources,protagonistObjectIndex,packet->zoneId_4_,packet->mapType_6_,packet->bossMonsterId_8_);
+        ActivateZoneForMember_ov017_0219dc90(gameResources,protagonistObjectIndex,packet->zoneId_4_,packet->mapType_6_,packet->bossMonsterId_8_);
         activeZone=FindActiveZone_02028bd0(GetActiveZones_02027ca4(),zoneId);
         if(activeZone!=NULL) {
             int targetFacing;

@@ -136,7 +136,7 @@ void FillPartyMemberPanel_ov026_021dc8fc(BattleScene_ov000_02160da0*, Struct_ov0
 void StopGesture_020531f0(void*);
 void func_ov000_02167fb0(void*, GameObject*);
 int IsLocalWirelessGuest_0202c540(int*);
-int func_ov017_0219c774(int, int, int);
+int SyncDayTimerWithHost_ov017_0219c774(int, int, int);
 void AttachPartyMemberWeapon_ov017_021917f0(int, int);
 void func_ov000_021675a0(BattleScene_ov000_02160da0*);
 void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
@@ -217,7 +217,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             func_02039894((unsigned char*)member);
             func_ov000_02167fb0(battleScene, member);
             if (member->obj3D_.unknown_4_ == 0 && IsLocalWirelessGuest_0202c540(wireless)) {
-                func_ov017_0219c774(battleZone->unknown_8_, 0, 0);
+                SyncDayTimerWithHost_ov017_0219c774(battleZone->unknown_8_, 0, 0);
             }
         }
         AttachPartyMemberWeapon_ov017_021917f0(memberIndex, 1);

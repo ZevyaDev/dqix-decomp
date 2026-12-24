@@ -45,7 +45,7 @@ struct Struct_ov000_0215767c_9 {
 struct Struct_ov000_0215767c_10 {
     unsigned short unknown_0_;
     char unknown_2_[6];
-    unsigned char unknown_8_;
+    unsigned char actorCount_8_;
     unsigned char targetCount_9_;
     char unknown_a_[6];
     Struct_ov000_0215767c_8* pFirstActor_10_;
@@ -79,10 +79,10 @@ struct Struct_ov000_0215767c_2 {
     char unknown_8e15_[0x8e18 - 0x8e15];
     char* unknown_8e18_;
     char unknown_8e1c_[4];
-    int unknown_8e20_;
+    int turnCount_8e20_;
     int unknown_8e24_;
     char unknown_8e28_[0x8e49 - 0x8e28];
-    unsigned char unknown_8e49_;
+    unsigned char surpriseSide_8e49_;
     char unknown_8e4a_[0x8e70 - 0x8e4a];
     Struct_ov000_0215767c_8* unknown_8e70_;
     Struct_ov000_0215767c_9* pPlannedTargets_8e74_;
@@ -158,9 +158,9 @@ extern "C" void InitActionRunner_ov024_021eb510(void*);
 extern "C" void RunBattleAction_ov024_021eb5d0(Struct_ov000_0215d63c_3* actionRunner, void* battle, Struct_ov000_0215767c_10* action, Struct_ov000_0215767c_10* plannedAction, int isRepeatedAction);
 extern "C" void func_ov000_02157d3c(void* arg0, Struct_ov000_0215767c_10* arg1, int arg2);
 extern "C" void MoveActorDamageToNewAction_ov000_0215bf5c(void* battle, Struct_ov000_0215767c_10* action);
-extern "C" void func_ov000_0215bbbc(void* arg0, Struct_ov000_0215767c_10* arg1);
-extern "C" void func_ov000_0215c2d0(void* arg0, Struct_ov000_0215767c_10* arg1);
-extern "C" void func_ov000_0215b278(void* arg0, Struct_ov000_0215767c_10* arg1);
+extern "C" void MoveActorResultsToNewAction_ov000_0215bbbc(void* battle, Struct_ov000_0215767c_10* action);
+extern "C" void MoveActorMessagesToNewAction_ov000_0215c2d0(void* battle, Struct_ov000_0215767c_10* action);
+extern "C" void SplitOmnipotenseTargets_ov000_0215b278(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void func_ov000_0215ae80(void* arg0);
 extern "C" void RaiseFeelTheBurnTension_ov000_0215b5a0(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void func_ov000_0215ab88(void* arg0);
@@ -211,8 +211,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         if (var11 == 0) {
             continue;
         }
-        if (arg0->unknown_8e20_ == 0) {
-            if (arg0->unknown_8e49_ == 2) {
+        if (arg0->turnCount_8e20_ == 0) {
+            if (arg0->surpriseSide_8e49_ == 2) {
                 int var12 = 0;
                 if (var3.combatantIndices_0_[var9] >= 0 && var3.combatantIndices_0_[var9] <= 3) {
                     var12 = 1;
@@ -223,7 +223,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var8 != 0 && NextRandomMax((Random*)arg0, 100) >= 0x43) {
                     continue;
                 }
-            } else if (arg0->unknown_8e49_ == 1) {
+            } else if (arg0->surpriseSide_8e49_ == 1) {
                 int var13 = 0;
                 if (var3.combatantIndices_0_[var9] >= 0 && var3.combatantIndices_0_[var9] <= 3) {
                     var13 = 1;
@@ -293,7 +293,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
     for (long var26 = 0; var26 < var4; var26++) {
         Struct_ov000_0215767c_10* var27 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
         InitBattleAction_ov000_02160030(var27);
-        var27->unknown_8_ = 1;
+        var27->actorCount_8_ = 1;
         var27->pFirstActor_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
         InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var27->pFirstActor_10_);
         var27->pFirstActor_10_->unknown_20_ = var3.combatantIndices_0_[var26];
@@ -398,7 +398,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         for (int var49 = 0; var49 < var48; var49++) {
             Struct_ov000_0215767c_10* var50 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
             InitBattleAction_ov000_02160030(var50);
-            var50->unknown_8_ = 1;
+            var50->actorCount_8_ = 1;
             var50->pFirstActor_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
             InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var50->pFirstActor_10_);
             var50->pFirstActor_10_->unknown_20_ = var3.combatantIndices_0_[var26];
@@ -504,12 +504,12 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         arg0->unknown_8e24_++;
         if (arg0->unknown_8e14_ != 0) {
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
-            func_ov000_0215bbbc(arg0, var67);
-            func_ov000_0215c2d0(arg0, var67);
+            MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
+            MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
             break;
         }
 
-        func_ov000_0215b278(arg0, var67);
+        SplitOmnipotenseTargets_ov000_0215b278(arg0, var67);
         if (var66 == 0) {
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
         }
@@ -518,8 +518,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         func_ov000_0215ab88(arg0);
         func_ov000_0215b198(arg0);
         if (var66 == 0) {
-            func_ov000_0215bbbc(arg0, var67);
-            func_ov000_0215c2d0(arg0, var67);
+            MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
+            MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
         }
         EndRageAtGoneTargets_ov000_0215c4cc(arg0);
         if (var66 == 0) {
@@ -555,7 +555,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var71, (ActionTarget_ov000_0215767c_4*)var77);
                     arg0->plannedTargetCount_8e81_++;
                 }
-                for (int var78 = 0; var78 < var67->unknown_8_; var78++) {
+                for (int var78 = 0; var78 < var67->actorCount_8_; var78++) {
                     Struct_ov000_0215767c_8* var79 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var67, var78);
                     int var80 = (short)var79->unknown_20_;
                     Struct_ov000_0215ab88* var81 = inline_ov000_02153aa4(var80);
@@ -586,7 +586,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var71, (ActionActor_ov000_0215767c_6*)var82);
                     arg0->unknown_8e80_++;
                 }
-                if (var71->targetCount_9_ != 0 && var67->unknown_8_ == var72->unknown_8_) {
+                if (var71->targetCount_9_ != 0 && var67->actorCount_8_ == var72->actorCount_8_) {
                     var70 = 0;
                     Struct_ov000_0215d63c_3 var83;
                     InitActionRunner_ov024_021eb510(&var83);
@@ -595,7 +595,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     func_ov000_02157d3c(arg0, var72, 0);
                     arg0->unknown_8e24_++;
                     if (arg0->unknown_8e14_ == 0) {
-                        func_ov000_0215b278(arg0, var67);
+                        SplitOmnipotenseTargets_ov000_0215b278(arg0, var67);
                     }
                     MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
                     if (arg0->unknown_8e14_ == 0) {
@@ -604,8 +604,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                         func_ov000_0215ab88(arg0);
                         func_ov000_0215b198(arg0);
                     }
-                    func_ov000_0215bbbc(arg0, var72);
-                    func_ov000_0215c2d0(arg0, var72);
+                    MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var72);
+                    MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var72);
                     if (arg0->unknown_8e14_ == 0) {
                         EndRageAtGoneTargets_ov000_0215c4cc(arg0);
                     }
@@ -615,8 +615,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         if (var70) {
             func_ov000_02157d3c(arg0, var67, 0);
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
-            func_ov000_0215bbbc(arg0, var67);
-            func_ov000_0215c2d0(arg0, var67);
+            MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
+            MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
         }
         if (arg0->unknown_8e14_ != 0) {
             break;

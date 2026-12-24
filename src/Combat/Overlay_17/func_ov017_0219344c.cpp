@@ -58,7 +58,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
 extern "C" void ClearWallCollision_02033f2c(Struct_02033f2c* object);
 extern "C" int func_ov017_0218df50(void* arg0, void* arg1);
-extern "C" int func_ov017_0218dfd8(Struct_ov017_0219344c_2* arg0);
+extern "C" int UpdatePotOrBarrelContact_ov017_0218dfd8(Struct_ov017_0219344c_2* object);
 extern "C" int GetCollidedWallTriangle_02033f44(Struct_02033f44* object);
 extern "C" int func_02039dcc(unsigned char* arg0);
 extern "C" int func_ov017_02193290(Struct_ov017_0219344c_4* arg0, Struct_ov017_0219344c_2* arg1, Vector3i* arg2, Vector3i* arg3, int* arg4, int* arg5, int arg6);
@@ -169,7 +169,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
             stepFallbackPosition = &stepEntryPosition;
             hasHitNPCAtMidPosition |= func_ov017_0218df50(object, 0);
             hasHitObstacleAtMidPosition |= hasHitNPCAtMidPosition;
-            hasHitObstacleAtMidPosition |= func_ov017_0218dfd8(object);
+            hasHitObstacleAtMidPosition |= UpdatePotOrBarrelContact_ov017_0218dfd8(object);
             Vector3i pushedPosition = object->position_;
             position = pushedPosition;
             *hasHitNPC = hasHitNPCAtMidPosition;
@@ -187,7 +187,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
                 if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)object)) {
                     *hasHitNPC |= func_ov017_0218df50(object, 0);
                     *hasHitObstacle |= *hasHitNPC;
-                    *hasHitObstacle |= func_ov017_0218dfd8(object);
+                    *hasHitObstacle |= UpdatePotOrBarrelContact_ov017_0218dfd8(object);
                     if (*hasHitObstacle != 0) {
                         object->position_ = *previousPosition;
                         break;
@@ -200,7 +200,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
             if (hasHitNPC != NULL && hasHitObstacle != NULL) {
                 *hasHitNPC |= func_ov017_0218df50(object, 0);
                 *hasHitObstacle |= *hasHitNPC;
-                *hasHitObstacle |= func_ov017_0218dfd8(object);
+                *hasHitObstacle |= UpdatePotOrBarrelContact_ov017_0218dfd8(object);
                 if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)object) && *hasHitObstacle != 0) {
                     object->position_ = *previousPosition;
                     break;

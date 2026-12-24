@@ -29,7 +29,7 @@ extern "C" ARM void func_ov017_021a3338(void*) {
         if (var7) {
             if (var2 == ((Object3D*)((struct Struct_02039df4*)var7))->GetField06()) {
                 Struct_ov001_02158efc var8 = *(Struct_ov001_02158efc*)((char*)var7 + 0x44);
-                var8.unknown_4_ = GetGroundHeight_02018fbc((int)var1, &var8);
+                var8.y_4_ = GetGroundHeight_02018fbc((int)var1, &var8);
                 *(Vector3i*)(&var7->obj3D_.position_.x) = *(Vector3i const*)((int*)&var8);
             }
         }

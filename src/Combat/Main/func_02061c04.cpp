@@ -77,7 +77,7 @@ extern "C" void ResetPartyHPToOneTask_ov017_021aa16c(Struct_02061c04_8*);
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(Queue_020469f8*, QueueNode_020469f8_2*);
-extern "C" void func_ov017_021a6b9c(void*, int);
+extern "C" void QueueStarflightBoardingTask_ov017_021a6b9c(void*, int);
 extern "C" void * func_02064904(void*, int, unsigned int);
 extern "C" void ResetFieldMenuTask_ov017_021a5568(void *fieldMenuTask);
 extern "C" void func_ov017_021a55a4(unsigned char*, unsigned char, unsigned char);
@@ -106,18 +106,18 @@ extern "C" void func_ov017_021b994c(Struct_02061c04_11*);
 extern "C" void func_ov017_021d079c(unsigned char, unsigned char, unsigned short);
 extern "C" void func_020ae990(int arg0);
 extern "C" void func_020aea40(int arg0, int arg1);
-extern "C" void func_ov017_02191484(void *arg0);
+extern "C" void RemoveNPCCompanions_ov017_02191484(void *gameResources);
 extern "C" void ClearNPCCompanionTable_020d3c08(char*);
 struct Struct_02061c04_12;
 extern "C" void func_020d3c28(Struct_02061c04_12*);
 extern "C" void * func_020d3d78(unsigned char*, int);
-extern "C" void func_ov017_021913d0(void *arg0, int arg1);
+extern "C" void QueueNPCCompanionLoad_ov017_021913d0(void *gameResources, int npcCompanionKind);
 struct Struct_02061c04_13 { unsigned char unknown_0_0_ : 3; unsigned char unknown_0_3_ : 5; };
 extern int data_02108844;
 extern "C" void func_ov017_0218b664(char*);
 extern "C" void func_ov017_021d0860(int, int, int);
 extern "C" void func_ov017_02198f70(void*, int);
-extern "C" void func_ov017_0219c520(void);
+extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520(void);
 extern "C" void func_ov017_0218d7b0(unsigned char*, char*);
 struct Struct_02061c04_14 { unsigned int unknown_0_0_ : 17; unsigned int unknown_2_1_ : 1; };
 
@@ -146,8 +146,8 @@ struct Struct_02061c04_17 { unsigned short unknown_0_, unknown_2_, unknown_4_, u
 struct Struct_02061c04_18 { unsigned short unknown_0_0_ : 4; unsigned short unknown_0_4_ : 12; };
 
 extern "C" void func_020732cc(int arg0);
-extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
-extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
+extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
+extern "C" void SendStarflightDestination_ov017_021d1dc0(unsigned short, int, int*, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void *AllocateRoundedSize_02012d88(AllocatorUnion *allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion *arg0, void *arg1);
@@ -953,7 +953,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0xb9: {
         void *var117 = GetGameResources();
-        func_ov017_021a6b9c(var117, 0);
+        QueueStarflightBoardingTask_ov017_021a6b9c(var117, 0);
         return 1;
     }
     case 0xba:
@@ -1174,7 +1174,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xcc:
-        func_ov017_02191484(GetGameResources());
+        RemoveNPCCompanions_ov017_02191484(GetGameResources());
         return 1;
     case 0xcd: {
         void *var158 = GetGameResources();
@@ -1183,7 +1183,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var159 = func_020d3d78((unsigned char*)var0, action->unknown_2_);
         if (var159) {
             Struct_02061c04_13 *var160 = (Struct_02061c04_13 *)((char *)var159 + REGION_VALUE(0xb, 0x10));
-            func_ov017_021913d0(var158, var160->unknown_0_0_);
+            QueueNPCCompanionLoad_ov017_021913d0(var158, var160->unknown_0_0_);
         }
         return 1;
     }
@@ -1279,7 +1279,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0xd4:
-        func_ov017_0219c520();
+        QueueRealmOfTheMightyMenuTask_ov017_0219c520();
         return 1;
     case 0xd5: {
         var17.unknown_e_ = 0;
@@ -1315,8 +1315,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             void *var191 = GetZone3D_02012fe4();
             *(short *)((char *)var191 + 0x2700 + REGION_VALUE(0xf4, 0xb4)) = var189;
             if (IsLocalWirelessOn_0202b7d8((int *)var190)) {
-                func_ov017_021d1c2c(var189, 0);
-                func_ov017_021d1dc0((unsigned short)var189, 0, (int *)&var11, 0, 0);
+                SetStarflightStop_ov017_021d1c2c(var189, 0);
+                SendStarflightDestination_ov017_021d1dc0((unsigned short)var189, 0, (int *)&var11, 0, 0);
             }
         }
         return 1;

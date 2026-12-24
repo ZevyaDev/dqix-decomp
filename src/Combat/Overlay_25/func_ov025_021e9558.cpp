@@ -45,7 +45,7 @@ struct Struct_ov025_021e9558_4 {
 };
 
 extern "C" Struct_ov025_021e9558_2* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" void func_ov025_021e8bc4(struct Struct_ov025_021e9558_4* arg0, int arg1);
+extern "C" void ReleaseBACTResourcesFromLevel_ov025_021e8bc4(struct Struct_ov025_021e9558_4* bactResources, int minResourceLevel);
 
 extern unsigned int data_ov025_021ef990;
 extern const char data_ov025_021ef8dc[];
@@ -69,7 +69,7 @@ extern "C" ARM void ReleaseBACTResources_ov025_021e9558(struct Struct_ov025_021e
         bactResources->messageLoadTaskId_880_ = -1;
     }
 
-    func_ov025_021e8bc4(bactResources, 0);
+    ReleaseBACTResourcesFromLevel_ov025_021e8bc4(bactResources, 0);
 
     for (unsigned int i = 0; i < data_ov025_021ef990; i++) {
         RemoveEffectResource_02057f00(effectManager, i + 100);

@@ -11,7 +11,7 @@ struct StringTable_0201099c_14;
 extern "C" {
     void DrawItemInfoPanelStats_ov023_021ddf5c(void* panel);
     void DrawItemInfoPanelVocations_ov023_021df218(void* panel);
-    void func_ov023_021df558(void* arg0);
+    void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(void* panel);
 }
 
 struct Struct_ov023_021ff9e0_14 {
@@ -21,78 +21,78 @@ struct Struct_ov023_021ff9e0_14 {
 extern struct Struct_ov023_021ff9e0_14 data_ov023_021ff9e0;
 
 struct Struct_ov023_021e0690 {
-    unsigned int unknown_0_0_ : 4;
+    unsigned int category_0_0_ : 4;
 };
 
 #if defined(jpn)
 extern char data_ov023_021fcf09[];
 #endif
-// USA: func_ov023_021e0690
-extern "C" ARM int func_ov023_021e0690(void* arg0) {
+// USA: LoadItemInfoPanelDescription_ov023_021e0690
+extern "C" ARM int LoadItemInfoPanelDescription_ov023_021e0690(void* panel) {
 #if defined(jpn)
  enum {Enum_ov023_021e0690_1908=0x6f0, Enum_ov023_021e0690_1584=0x62c, Enum_ov023_021e0690_256=0x80, Enum_ov023_021e0690_1856=0x6bc, Enum_ov023_021e0690_1904=0x6ec};
 #else
  enum {Enum_ov023_021e0690_1908=0x774, Enum_ov023_021e0690_1584=0x630, Enum_ov023_021e0690_256=0x100, Enum_ov023_021e0690_1856=0x740, Enum_ov023_021e0690_1904=0x770};
 #endif
 #if defined(jpn)
-    int var1 = (int)BackgroundLoader::GetInstance();
-    char* var0 = (char*)arg0;
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    char* panelBytes = (char*)panel;
 #else
-    char* var0 = (char*)arg0;
-    int var1 = (int)BackgroundLoader::GetInstance();
+    char* panelBytes = (char*)panel;
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
 #endif
 
-    unsigned short var2 = *(unsigned short*)(var0 + Enum_ov023_021e0690_1908);
-    if ((var2 & 0x1000) || ((BackgroundLoader*)(var1))->GetTaskStatus((int)(*(int*)(var0 + Enum_ov023_021e0690_1856)))) {
-        memset(var0 + Enum_ov023_021e0690_1584, 0, Enum_ov023_021e0690_256);
-        var2 = *(unsigned short*)(var0 + Enum_ov023_021e0690_1908);
-        if (var2 & 0x1000) {
+    unsigned short flags = *(unsigned short*)(panelBytes + Enum_ov023_021e0690_1908);
+    if ((flags & 0x1000) || ((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(*(int*)(panelBytes + Enum_ov023_021e0690_1856)))) {
+        memset(panelBytes + Enum_ov023_021e0690_1584, 0, Enum_ov023_021e0690_256);
+        flags = *(unsigned short*)(panelBytes + Enum_ov023_021e0690_1908);
+        if (flags & 0x1000) {
 #if defined(jpn)
-            strcpy(var0 + Enum_ov023_021e0690_1584, data_ov023_021fcf09);
+            strcpy(panelBytes + Enum_ov023_021e0690_1584, data_ov023_021fcf09);
 #else
-            char* var3 = (char*)((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x29));
-            strcpy(var0 + Enum_ov023_021e0690_1584, var3);
+            char* notMadeYetText = (char*)((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x29));
+            strcpy(panelBytes + Enum_ov023_021e0690_1584, notMadeYetText);
 #endif
 
         } else {
-            int var4, var5;
-            ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(*(int*)(var0 + Enum_ov023_021e0690_1856)), (void**)(&var4), (unsigned int*)(&var5));
+            int descriptionFile, descriptionFileSize;
+            ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(*(int*)(panelBytes + Enum_ov023_021e0690_1856)), (void**)(&descriptionFile), (unsigned int*)(&descriptionFileSize));
 #if defined(jpn)
             {
 #else
-            if (var4 != 0 && var5 != 0) {
+            if (descriptionFile != 0 && descriptionFileSize != 0) {
 #endif
 
-                int var6 = *(short*)(var0 + Enum_ov023_021e0690_1904);
-                GetStringFromNAT((char*)(var0 + Enum_ov023_021e0690_1584), (void*)((void*)var4), (unsigned int)var5, var6);
+                int itemId = *(short*)(panelBytes + Enum_ov023_021e0690_1904);
+                GetStringFromNAT((char*)(panelBytes + Enum_ov023_021e0690_1584), (void*)((void*)descriptionFile), (unsigned int)descriptionFileSize, itemId);
             }
-            ((BackgroundLoader*)(var1))->RemoveTask((int)(*(int*)(var0 + Enum_ov023_021e0690_1856)));
-            *(int*)(var0 + Enum_ov023_021e0690_1856) = -1;
+            ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int*)(panelBytes + Enum_ov023_021e0690_1856)));
+            *(int*)(panelBytes + Enum_ov023_021e0690_1856) = -1;
         }
 
-        func_020df83c(var0 + 0x6c);
-        ((StringList*)((struct StringTable_0201099c_14*)(var0 + 0x8c)))->Destroy();
-        func_020df83c(var0 + 0x7c);
-        ((StringList*)((struct StringTable_0201099c_14*)(var0 + 0xa4)))->Destroy();
+        func_020df83c(panelBytes + 0x6c);
+        ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0x8c)))->Destroy();
+        func_020df83c(panelBytes + 0x7c);
+        ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0xa4)))->Destroy();
 
-        void* var7 = *(void**)(var0 + 0x4c);
-        if (var7 == NULL) {
+        void* itemData = *(void**)(panelBytes + 0x4c);
+        if (itemData == NULL) {
             return -1;
         }
 
-        struct Struct_ov023_021e0690* var8 = (struct Struct_ov023_021e0690*)((char*)var7 + 8);
-        int var9 = (var8->unknown_0_0_ <= 7) ? 1 : 0;
-        if (var9) {
-            DrawItemInfoPanelStats_ov023_021ddf5c(var0);
-            DrawItemInfoPanelVocations_ov023_021df218(var0);
-            func_ov023_021df558(var0);
+        struct Struct_ov023_021e0690* categoryBits = (struct Struct_ov023_021e0690*)((char*)itemData + 8);
+        int isEquipment = (categoryBits->category_0_0_ <= 7) ? 1 : 0;
+        if (isEquipment) {
+            DrawItemInfoPanelStats_ov023_021ddf5c(panelBytes);
+            DrawItemInfoPanelVocations_ov023_021df218(panelBytes);
+            DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(panelBytes);
             return -1;
         }
 
-        func_ov023_021df558(var0);
-        var2 = *(unsigned short*)(var0 + Enum_ov023_021e0690_1908);
-        return (var2 & 0x400) ? -1 : 9;
+        DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(panelBytes);
+        flags = *(unsigned short*)(panelBytes + Enum_ov023_021e0690_1908);
+        return (flags & 0x400) ? -1 : 9;
     }
 
-    return (*(int*)(var0 + Enum_ov023_021e0690_1856) != -1) ? 7 : -1;
+    return (*(int*)(panelBytes + Enum_ov023_021e0690_1856) != -1) ? 7 : -1;
 }

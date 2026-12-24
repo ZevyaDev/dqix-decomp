@@ -7,7 +7,7 @@
 extern "C" int GetMenuArchiveLoadTaskId_ov011_021849d8(void* menu);
 
 
-extern "C" void func_ov023_021fab48(void* arg0, void* arg1, const void* arg2, int arg3);
+extern "C" void LoadMenuObjectSpriteSet_ov023_021fab48(void* object, void* menu, const void* archive, int archiveSize);
 
 struct Struct_ov023_021faa60 {
     char unknown_0_[0x10];
@@ -37,7 +37,7 @@ extern "C" ARM void LoadSpriteSetMenuObjectFile_ov023_021faa60(struct Struct_ov0
     const void* file;
     unsigned int fileSize;
     if (GetFileInNarc(archive, object->pFileName_10_, &file, &fileSize, 0)) {
-        func_ov023_021fab48(object, menu, archive, archiveSize);
+        LoadMenuObjectSpriteSet_ov023_021fab48(object, menu, archive, archiveSize);
         object->state_1c_ = 2;
         return;
     }
@@ -47,6 +47,6 @@ extern "C" ARM void LoadSpriteSetMenuObjectFile_ov023_021faa60(struct Struct_ov0
         return;
     }
 
-    func_ov023_021fab48(object, menu, archive, archiveSize);
+    LoadMenuObjectSpriteSet_ov023_021fab48(object, menu, archive, archiveSize);
     object->state_1c_ = 2;
 }

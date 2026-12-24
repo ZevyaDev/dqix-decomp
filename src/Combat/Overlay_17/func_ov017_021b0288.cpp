@@ -40,7 +40,7 @@ extern "C" void func_ov017_021c32b0(Struct_ov017_021b0288* arg0, int arg1);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void func_ov017_021b0a7c(Struct_ov017_021b0288_2* arg0);
-extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
+extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 extern "C" void* func_0202ae24(void);
 extern "C" void* func_0205e854(struct Struct_0205e854* arg0);
 
@@ -90,7 +90,7 @@ extern "C" ARM int ApplyJoinPlayerStates_ov017_021b0288(Struct_ov017_021b0288_2*
             RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, isUpdatePlayerControl, 1, 1);
         }
         func_ov017_021b0a7c(joinTask);
-        func_ov017_021d0b30(2, 0, 0);
+        SendJoinLeaveProgress_ov017_021d0b30(2, 0, 0);
         if (joinTask->joinRole_9_ != 2) return 0xb;
         func_0205e854((Struct_0205e854*)func_0202ae24());
         return 6;

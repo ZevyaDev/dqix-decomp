@@ -22,7 +22,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 
 struct Struct_02071488 {
     char unknown_0_[0x46];
-    short unknown_46_;
+    short doneFlagOffset_46_;
     char unknown_48_[0x68 - 0x48];
 };
 extern "C" struct Struct_02071488* func_02071574(unsigned int arg0, struct Struct_02071488* arg1);
@@ -56,52 +56,52 @@ struct Struct_ov017_0219fc88 {
 
 struct Struct_ov017_0219fc88_2 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int zoneId_c_;
     char unknown_10_[0x34 - 0x10];
 };
 
-// USA: func_ov017_0219fc88
-extern "C" ARM int func_ov017_0219fc88(void* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned short* var1 = (unsigned short*)GetZone3D_02012fe4();
-    void* var2;
-    int var3;
-    void* var4 = GetGameResources();
-    struct Queue_0201bdac_2* var5 = *(struct Queue_0201bdac_2**)((char*)var4 + 0x3000 + Enum_ov017_0219fc88_1788);
-    var2 = GetZoneEntry_0200fd0c(var0);
+// USA: StartZoneEntryEvent_ov017_0219fc88
+extern "C" ARM int StartZoneEntryEvent_ov017_0219fc88(void* task, int eventId) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned short* zone = (unsigned short*)GetZone3D_02012fe4();
+    void* zoneEntry;
+    int isEventStarted;
+    void* gameResources = GetGameResources();
+    struct Queue_0201bdac_2* taskQueue = *(struct Queue_0201bdac_2**)((char*)gameResources + 0x3000 + Enum_ov017_0219fc88_1788);
+    zoneEntry = GetZoneEntry_0200fd0c(gameState);
 
-    struct Struct_02071488 var6;
-    var3 = 0;
+    struct Struct_02071488 eventEntry;
+    isEventStarted = 0;
 
-    if (func_02071574((unsigned short)arg1, &var6) != NULL) {
-        void* var7 = func_0205ec34();
-        if (func_0206dfb0((int)var7, (unsigned char*)var7 + 0x8c, var6.unknown_46_ + 0x38e) == 0) {
-            struct Struct_ov017_0219fc88* var8 = *(struct Struct_ov017_0219fc88**)((char*)var4 + 0x3000 + Enum_ov017_0219fc88_1844);
+    if (func_02071574((unsigned short)eventId, &eventEntry) != NULL) {
+        void* flagManager = func_0205ec34();
+        if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, eventEntry.doneFlagOffset_46_ + 0x38e) == 0) {
+            struct Struct_ov017_0219fc88* eventTask = *(struct Struct_ov017_0219fc88**)((char*)gameResources + 0x3000 + Enum_ov017_0219fc88_1844);
 
-            if (var8->isQueued_2_ != 0) {
-                var8->eventId_8_ = arg1;
-            } else if (var8->isRunning_3_ == 0) {
-                ResetEventTask_ov017_021baedc(var8, 1);
-                var8->eventId_8_ = arg1;
-                SetSubScreenFadeInHeld_020213fc(*(struct Struct_020213fc**)((char*)var4 + 0x3000 + Enum_ov017_0219fc88_1744), 1);
-                AppendToQueue_020469b4(var5, (struct QueueNode_0201bdac*)var8);
+            if (eventTask->isQueued_2_ != 0) {
+                eventTask->eventId_8_ = eventId;
+            } else if (eventTask->isRunning_3_ == 0) {
+                ResetEventTask_ov017_021baedc(eventTask, 1);
+                eventTask->eventId_8_ = eventId;
+                SetSubScreenFadeInHeld_020213fc(*(struct Struct_020213fc**)((char*)gameResources + 0x3000 + Enum_ov017_0219fc88_1744), 1);
+                AppendToQueue_020469b4(taskQueue, (struct QueueNode_0201bdac*)eventTask);
             }
 
-            func_ov017_021bd398(var8);
+            func_ov017_021bd398(eventTask);
 
-            if (*((unsigned char*)var2 + 0xd) != 0) var8->unknown_10a_ = 1;
-            var3 = 1;
+            if (*((unsigned char*)zoneEntry + 0xd) != 0) eventTask->unknown_10a_ = 1;
+            isEventStarted = 1;
         }
     }
 
-    if (!var3) {
-        void* var9 = func_0205ec34();
-        struct Struct_ov017_0219fc88_2 var10;
-        var10.unknown_c_ = *var1;
-        if (RunZoneEnterTrigger_020649f4(var9, &var10)) {
-            RunDeferredTriggerActions_0206f81c(&var10);
+    if (!isEventStarted) {
+        void* triggerFlagManager = func_0205ec34();
+        struct Struct_ov017_0219fc88_2 triggerResult;
+        triggerResult.zoneId_c_ = *zone;
+        if (RunZoneEnterTrigger_020649f4(triggerFlagManager, &triggerResult)) {
+            RunDeferredTriggerActions_0206f81c(&triggerResult);
         }
     }
 
-    return var3;
+    return isEventStarted;
 }

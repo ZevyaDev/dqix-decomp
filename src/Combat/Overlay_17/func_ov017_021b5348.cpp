@@ -25,54 +25,54 @@ struct FieldMonsterList_020287b4_4;
 extern "C" void ResetFieldMonsterList_0206ee60(struct FieldMonsterList_020287b4_4* fieldMonsterList);
 struct Struct_02013fb4;
 extern "C" void RunFieldMonsterDataScript_0206ee80(void* fieldMonsterList, void* monsterAllocator, struct Struct_02013fb4* fileData, int fileSize, void* monsterIds, short monsterIdCount);
-extern "C" void func_ov017_021b5648(void* arg0);
+extern "C" void FinishZoneMonsterLoad_ov017_021b5648(void* task);
 
 extern char gMonsterBattleDataOverridesPath_ov017_021d7bdc;
 
 struct Struct_ov017_021b5348_2 {
     char unknown_0_[8];
-    void* unknown_8_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    void* pActiveZone_8_;
+    int loadTaskId_c_;
+    unsigned char step_10_;
 };
 
 struct Struct_ov017_021b5348 {
     char unknown_0_[Enum_ov017_021b5348_776];
-    unsigned char unknown_308_;
+    unsigned char fieldMonsterCount_308_;
 };
 
-// USA: func_ov017_021b5348
-extern "C" ARM void func_ov017_021b5348(struct Struct_ov017_021b5348_2* arg0) {
-    void* var0;
+// USA: LoadFieldMonsterData_ov017_021b5348
+extern "C" ARM void LoadFieldMonsterData_ov017_021b5348(struct Struct_ov017_021b5348_2* task) {
+    void* activeZone;
     GameState::GetInstance();
-    int var1 = (int)BackgroundLoader::GetInstance();
+    int loader = (int)BackgroundLoader::GetInstance();
     func_0202ae18();
-    if (!((BackgroundLoader*)(var1))->GetTaskStatus((int)(arg0->unknown_c_))) {
+    if (!((BackgroundLoader*)(loader))->GetTaskStatus((int)(task->loadTaskId_c_))) {
         return;
     }
 
-    var0 = arg0->unknown_8_;
-    if (((BackgroundLoader*)((struct Struct_020534ac_2*)var1))->GetDetailedTaskStatus((int)(arg0->unknown_c_)) == 2) {
-        int var2, var3;
-        ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(arg0->unknown_c_), (void**)(&var3), (unsigned int*)(&var2));
-        if (var3 != 0) {
-            char* var4 = (char*)arg0->unknown_8_;
-            unsigned short var5[12];
-            __clear(var5, 0x18);
-            short var6 = (short)CopyZoneMonsterIds_0209c0c0((struct Struct_0209c0c0*)(var4 + Enum_ov017_021b5348_68), (struct Struct_0209c0c0*)var5);
-            ResetFieldMonsterList_0206ee60((struct FieldMonsterList_020287b4_4*)((char*)var0 + Enum_ov017_021b5348_772));
-            void* var7 = *(void**)((char*)arg0->unknown_8_ + 0x10);
-            RunFieldMonsterDataScript_0206ee80((char*)var0 + Enum_ov017_021b5348_772, var7, (struct Struct_02013fb4*)var3, (short)var2, var5, var6);
+    activeZone = task->pActiveZone_8_;
+    if (((BackgroundLoader*)((struct Struct_020534ac_2*)loader))->GetDetailedTaskStatus((int)(task->loadTaskId_c_)) == 2) {
+        int fileSize, fileData;
+        ((BackgroundLoader*)((struct Struct_020534ac*)loader))->GetLoadedFileByID((int)(task->loadTaskId_c_), (void**)(&fileData), (unsigned int*)(&fileSize));
+        if (fileData != 0) {
+            char* activeZoneBytes = (char*)task->pActiveZone_8_;
+            unsigned short monsterIds[12];
+            __clear(monsterIds, 0x18);
+            short monsterCount = (short)CopyZoneMonsterIds_0209c0c0((struct Struct_0209c0c0*)(activeZoneBytes + Enum_ov017_021b5348_68), (struct Struct_0209c0c0*)monsterIds);
+            ResetFieldMonsterList_0206ee60((struct FieldMonsterList_020287b4_4*)((char*)activeZone + Enum_ov017_021b5348_772));
+            void* monsterAllocator = *(void**)((char*)task->pActiveZone_8_ + 0x10);
+            RunFieldMonsterDataScript_0206ee80((char*)activeZone + Enum_ov017_021b5348_772, monsterAllocator, (struct Struct_02013fb4*)fileData, (short)fileSize, monsterIds, monsterCount);
         }
     }
 
-    ((BackgroundLoader*)(var1))->RemoveTask((int)(arg0->unknown_c_));
-    arg0->unknown_c_ = -1;
+    ((BackgroundLoader*)(loader))->RemoveTask((int)(task->loadTaskId_c_));
+    task->loadTaskId_c_ = -1;
     int var8 = 0;
-    if (((struct Struct_ov017_021b5348*)var0)->unknown_308_ > var8) {
-        arg0->unknown_c_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gMonsterBattleDataOverridesPath_ov017_021d7bdc), (SafeAllocator*)(0));
-        arg0->unknown_10_ = 8;
+    if (((struct Struct_ov017_021b5348*)activeZone)->fieldMonsterCount_308_ > var8) {
+        task->loadTaskId_c_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)&gMonsterBattleDataOverridesPath_ov017_021d7bdc), (SafeAllocator*)(0));
+        task->step_10_ = 8;
     } else {
-        func_ov017_021b5648(arg0);
+        FinishZoneMonsterLoad_ov017_021b5648(task);
     }
 }

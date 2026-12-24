@@ -72,13 +72,13 @@ extern "C" int func_ov003_02179e18(struct Struct_ov003_02179e18* arg0);
 extern "C" void func_ov003_02175d78(char* arg0);
 
 extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
-extern "C" void func_ov003_02177dd4(void* arg0);
+extern "C" void ShowShopSellList_ov003_02177dd4(void* shop);
 extern "C" void func_ov003_021748c4(void* arg0);
 extern "C" void func_ov003_0217a14c(void* arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
-extern "C" int func_ov003_021765b4(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int func_ov003_02179da8(void* arg0, int arg1);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern "C" void func_ov003_02177208(void* arg0);
 extern "C" void func_ov003_0217726c(void* arg0);
 extern "C" int func_ov003_02178218(void* arg0);
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
         struct Struct_ov003_0217ab34* bag = (struct Struct_ov003_0217ab34*)party;
         shop->itemId_103a_ = bag->itemIds_c_[(short)(shop->page_1014_ * 8 + rowIndex)];
         shop->quantity_103c_ = 1;
-        func_ov003_02177dd4(shop);
+        ShowShopSellList_ov003_02177dd4(shop);
         SetMenuLayoutWindowCursorMark_02081ea4(menuLayout, shop->windowId_ffe_, 0);
         SetMenuLayoutWindowPalette_02080c68(menuLayout, shop->windowId_ffe_, 0);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
@@ -125,7 +125,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
         shop->pCursorTextId_ff8_ = &shop->itemCursorTextId_100e_;
         func_ov003_0217a14c(shop);
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)shop->itemInfoPanel_3c_, shop->itemId_103a_);
-        if (func_ov003_021765b4(shop) && previousItemId == shop->itemId_103a_) {
+        if (IsShopConfirmPressed_ov003_021765b4(shop) && previousItemId == shop->itemId_103a_) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
             shop->pCursorTextId_ff8_ = 0;
@@ -167,7 +167,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
             }
             return;
         }
-        if (func_ov003_021766e8(shop) == 0) {
+        if (IsShopCancelPressed_ov003_021766e8(shop) == 0) {
             return;
         }
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);

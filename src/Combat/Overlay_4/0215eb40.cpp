@@ -44,7 +44,7 @@ struct Struct_0209a654_2 { struct Struct_ov004_0215eb40_4* pEntries_0_; int coun
 
 struct ItemData_0201099c_9 {
     unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int pName_4_;
     unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 5;
     unsigned int unknown_9_1_ : 23;

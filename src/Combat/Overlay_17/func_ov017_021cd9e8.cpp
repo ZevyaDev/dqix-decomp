@@ -3,7 +3,7 @@
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_ov017_021cf730(int arg0, int arg1);
+extern "C" void SendGrottoInfo_ov017_021cf730(int recipientIndex, int areChestsMarkedOpened);
 extern "C" void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex, int zoneId);
 struct Struct_02039df4;
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov017_021cd9e8(int arg0, struct Struct_ov017_021cd9e8* 
         SendDayTimer_ov017_021cdaa0();
     }
     if (arg1->unknown_8_ & 0x20) {
-        func_ov017_021cf730((signed char)arg1->unknown_4_4_, 0);
+        SendGrottoInfo_ov017_021cf730((signed char)arg1->unknown_4_4_, 0);
     }
 
     int var1 = -1;

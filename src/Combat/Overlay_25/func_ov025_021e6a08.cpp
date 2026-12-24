@@ -10,7 +10,7 @@ struct Struct_ov025_021ef988_24 { char unknown_0_[0x20]; int commandStep_20_; };
 struct Struct_ov025_021e6a08 { int unknown_0_, unknown_4_, gapDistance_8_; };
 struct Combatant_02048c90;
 struct Struct_02010604 { Object3D unknown_0_; char unknown_ac_[0x14]; unsigned char animationIndex_c0_; };
-struct Struct_ov023_021f2a48 { char unknown_0_[0x14]; unsigned int statusFlags_14_; };
+struct Struct_ov023_021f2a48 { char statusFlags_0_[0x14]; unsigned int statusFlags_14_; };
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" void ResetBACTCommandState_ov025_021e3158(Struct_ov025_021ef9a8*);

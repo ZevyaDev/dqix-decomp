@@ -6,7 +6,7 @@ struct ActionResult_ov000_021584e8;
 
 struct Struct_ov000_0215767c {
     char unknown_0_[0x20];
-    unsigned int unknown_20_0_ : 10;
+    unsigned int firstMessageId_20_0_ : 10;
 };
 
 struct Struct_ov000_0215767c_8 {
@@ -15,7 +15,7 @@ struct Struct_ov000_0215767c_8 {
     short unknown_1e_;
     unsigned short unknown_20_;
     unsigned short unknown_22_;
-    unsigned short unknown_24_;
+    unsigned short currMP_24_;
     char unknown_26_[0x30 - 0x26];
     int next_30_;
 };
@@ -30,14 +30,14 @@ struct Struct_ov000_0215767c_9 {
 struct Struct_ov000_0215767c_10 {
     unsigned short unknown_0_;
     char unknown_2_[0x18 - 2];
-    unsigned short unknown_18_;
+    unsigned short messageId_18_;
 };
 
 struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x8e00];
     unsigned char unknown_8e00_;
     unsigned char unknown_8e01_;
-    unsigned char unknown_8e02_;
+    unsigned char resultCount_8e02_;
     char unknown_8e03_[0x8e24 - 0x8e03];
     int unknown_8e24_;
 };
@@ -69,53 +69,53 @@ static inline GameObject* inline_ov000_02153aa4(int arg0) {
 static inline short inline_ov000_021584e8(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
 static inline short inline_ov000_021584e8_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
 
-// USA: func_ov000_0215cac8
-extern "C" ARM void func_ov000_0215cac8(Struct_ov000_0215767c_2* arg0, short* arg1, int arg2, short arg3,
-                                        unsigned short* arg4, unsigned char* arg5) {
-    Struct_ov000_0215767c_10* var0 = GetNextBattleAction_ov000_0215e9d8(arg0);
-    Struct_ov000_0215767c_8* var1 = GetNextActionActor_ov000_0215e918(arg0);
-    if (var0 == 0 || var1 == 0) {
+// USA: AddCombatantMessagesAction_ov000_0215cac8
+extern "C" ARM void AddCombatantMessagesAction_ov000_0215cac8(Struct_ov000_0215767c_2* battle, short* combatantIndices, int combatantCount, short actionId,
+                                        unsigned short* messageIds, unsigned char* messageCounts) {
+    Struct_ov000_0215767c_10* action = GetNextBattleAction_ov000_0215e9d8(battle);
+    Struct_ov000_0215767c_8* actor = GetNextActionActor_ov000_0215e918(battle);
+    if (action == 0 || actor == 0) {
         return;
     }
-    InitBattleAction_ov000_02160030(var0);
-    memset(var1, 0, 0x30);
-    var1->unknown_1c_ = -1;
-    var1->next_30_ = 0;
-    var0->unknown_0_ = arg3;
-    Struct_ov000_0215767c* var2 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)var0->unknown_0_);
-    if (var2 != 0) {
-        var0->unknown_18_ = var2->unknown_20_0_;
+    InitBattleAction_ov000_02160030(action);
+    memset(actor, 0, 0x30);
+    actor->unknown_1c_ = -1;
+    actor->next_30_ = 0;
+    action->unknown_0_ = actionId;
+    Struct_ov000_0215767c* actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)action->unknown_0_);
+    if (actionData != 0) {
+        action->messageId_18_ = actionData->firstMessageId_20_0_;
     }
-    GameObject* var3 = inline_ov000_02153aa4(arg1[0]);
-    var1->unknown_20_ = arg1[0];
-    if (var3 != 0) {
-        var1->unknown_22_ = var3->currentStats_->primaryStats.currHP;
-        var1->unknown_24_ = var3->currentStats_->primaryStats.currMP;
+    GameObject* firstCombatant = inline_ov000_02153aa4(combatantIndices[0]);
+    actor->unknown_20_ = combatantIndices[0];
+    if (firstCombatant != 0) {
+        actor->unknown_22_ = firstCombatant->currentStats_->primaryStats.currHP;
+        actor->currMP_24_ = firstCombatant->currentStats_->primaryStats.currMP;
     }
-    AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var0, (ActionActor_ov000_0215767c_6*)var1);
+    AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)action, (ActionActor_ov000_0215767c_6*)actor);
 
-    for (int var4 = 0; var4 < arg2; var4++) {
-        Struct_ov000_0215767c_9* var5 = GetNextActionTarget_ov000_0215e938(arg0);
-        if (var5 == 0) {
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215767c_9* target = GetNextActionTarget_ov000_0215e938(battle);
+        if (target == 0) {
             continue;
         }
-        InitActionTarget_ov000_02157cdc(var5);
-        GameObject* var6 = inline_ov000_02153aa4(arg1[var4]);
-        ActionResult_ov000_021584e8* var7 = GetNextActionResult_ov000_0215e958(arg0);
-        if (var7 == 0) {
+        InitActionTarget_ov000_02157cdc(target);
+        GameObject* combatant = inline_ov000_02153aa4(combatantIndices[i]);
+        ActionResult_ov000_021584e8* result = GetNextActionResult_ov000_0215e958(battle);
+        if (result == 0) {
             continue;
         }
-        SetActionResult_ov000_0215ccbc((int)arg0, var7, var6, 0, inline_ov000_021584e8(var6), inline_ov000_021584e8_2(var6), 0, 0);
-        var5->unknown_e_ = arg1[var4];
-        var5->indexCount_17_ = 1;
-        AppendTargetResult_ov000_0215ffc4(var5, var7, 0);
-        for (int var8 = 0; var8 < arg5[var4]; var8++) {
-            AddActionResultMessage_ov000_0215a88c(arg0, var7, *arg4++);
+        SetActionResult_ov000_0215ccbc((int)battle, result, combatant, 0, inline_ov000_021584e8(combatant), inline_ov000_021584e8_2(combatant), 0, 0);
+        target->unknown_e_ = combatantIndices[i];
+        target->indexCount_17_ = 1;
+        AppendTargetResult_ov000_0215ffc4(target, result, 0);
+        for (int j = 0; j < messageCounts[i]; j++) {
+            AddActionResultMessage_ov000_0215a88c(battle, result, *messageIds++);
         }
-        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var0, (ActionTarget_ov000_0215767c_4*)var5);
-        arg0->unknown_8e01_++;
-        arg0->unknown_8e02_++;
+        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)action, (ActionTarget_ov000_0215767c_4*)target);
+        battle->unknown_8e01_++;
+        battle->resultCount_8e02_++;
     }
-    arg0->unknown_8e24_++;
-    arg0->unknown_8e00_++;
+    battle->unknown_8e24_++;
+    battle->unknown_8e00_++;
 }

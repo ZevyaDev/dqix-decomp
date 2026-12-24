@@ -130,8 +130,8 @@ extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFull
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void ResetEventTask_ov017_021baedc(QueueNode_0201bdac* node, int isRestart);
-extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
-extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
+extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
+extern "C" void SendStarflightDestination_ov017_021d1dc0(unsigned short, int, int*, int, int);
 extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" Struct_ov017_021a7378_2* FindAcceptedQuest_02096134(QuestManager_0205faf4_7* questManager, int questId);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -304,12 +304,12 @@ extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7
         }
         Vector3i position;
         if (task->stopId_18_ == 3) {
-            func_ov017_021d1c2c(3, 0);
-            func_ov017_021d1dc0(3, 0, (int*)&position, 0x7346, 0);
+            SetStarflightStop_ov017_021d1c2c(3, 0);
+            SendStarflightDestination_ov017_021d1dc0(3, 0, (int*)&position, 0x7346, 0);
         } else {
             position = starflight->position_44_;
-            func_ov017_021d1c2c(0, 0);
-            func_ov017_021d1dc0(0, zoneEntry->zoneId_0_, (int*)&position, 0, 0);
+            SetStarflightStop_ov017_021d1c2c(0, 0);
+            SendStarflightDestination_ov017_021d1dc0(0, zoneEntry->zoneId_0_, (int*)&position, 0, 0);
         }
         if (zone->starflightDepartureCount_27d0_ < 0xff) {
             zone->starflightDepartureCount_27d0_++;

@@ -20,78 +20,78 @@ extern "C" void func_ov017_021afb84(void* arg0, int arg1);
 struct Struct_ov017_021d0bd4_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    char unknown_8_[12];
+    unsigned short progressCode_4_;
+    unsigned short joiningPlayerIndex_6_;
+    char joiningPlayerName_8_[12];
 };
 
 struct Struct_ov017_021d0bd4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    char unknown_2_[14];
+    unsigned char joiningPlayerIndex_0_;
+    unsigned char memberCount_1_;
+    char joiningPlayerName_2_[14];
 };
 
-// USA: func_ov017_021d0bd4
-extern "C" ARM void func_ov017_021d0bd4(int arg0, Struct_ov017_021d0bd4_2* arg1, int arg2, unsigned char* arg3, struct LocalWireless_0202c1a4* arg4) {
+// USA: HandleJoinLeaveProgressPacket_ov017_021d0bd4
+extern "C" ARM void HandleJoinLeaveProgressPacket_ov017_021d0bd4(int senderIndex, Struct_ov017_021d0bd4_2* packet, int gameState, unsigned char* gameResources, struct LocalWireless_0202c1a4* wireless) {
 #if defined(jpn)
  enum {Enum_ov017_021d0bd4_2864=0x910, Enum_ov017_021d0bd4_860=0x13c, Enum_ov017_021d0bd4_48=0xc};
 #else
  enum {Enum_ov017_021d0bd4_2864=0xb30, Enum_ov017_021d0bd4_860=0x35c, Enum_ov017_021d0bd4_48=0x30};
 #endif
-    unsigned char* var0 = *(unsigned char**)(arg3 + 0x3000 + Enum_ov017_021d0bd4_2864);
-    switch (arg1->unknown_4_) {
+    unsigned char* joinTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021d0bd4_2864);
+    switch (packet->progressCode_4_) {
     case 0: {
-        func_ov017_021954c4(arg3, arg1->unknown_6_);
-        Struct_ov017_021d0bd4 var1;
-        var1.unknown_0_ = arg1->unknown_6_;
-        var1.unknown_1_ = 1;
-        strcpy(var1.unknown_2_, arg1->unknown_8_);
-        func_ov017_0219541c(arg3, arg1->unknown_6_, (char*)&var1);
-        unsigned char* var2 = arg3 + Enum_ov017_021d0bd4_860 + 0x4000 + arg1->unknown_6_ * Enum_ov017_021d0bd4_48;
-        if (var2 == 0) break;
+        func_ov017_021954c4(gameResources, packet->joiningPlayerIndex_6_);
+        Struct_ov017_021d0bd4 joinRequest;
+        joinRequest.joiningPlayerIndex_0_ = packet->joiningPlayerIndex_6_;
+        joinRequest.memberCount_1_ = 1;
+        strcpy(joinRequest.joiningPlayerName_2_, packet->joiningPlayerName_8_);
+        func_ov017_0219541c(gameResources, packet->joiningPlayerIndex_6_, (char*)&joinRequest);
+        unsigned char* storedName = gameResources + Enum_ov017_021d0bd4_860 + 0x4000 + packet->joiningPlayerIndex_6_ * Enum_ov017_021d0bd4_48;
+        if (storedName == 0) break;
 #if defined(jpn)
-        strcpy((char*)var2, arg1->unknown_8_);
+        strcpy((char*)storedName, packet->joiningPlayerName_8_);
 #else
-        char var3[Enum_ov017_021d0bd4_48];
-        __clear(var3, Enum_ov017_021d0bd4_48);
-        func_02042764(arg1->unknown_8_, var3, 1);
-        strcpy((char*)var2, var3);
+        char decodedName[Enum_ov017_021d0bd4_48];
+        __clear(decodedName, Enum_ov017_021d0bd4_48);
+        func_02042764(packet->joiningPlayerName_8_, decodedName, 1);
+        strcpy((char*)storedName, decodedName);
 #endif
 
         break;
     }
     case 1:
-        if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) == 0) {
-            func_ov017_021afae8(var0, (unsigned char)arg0);
+        if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {
+            func_ov017_021afae8(joinTask, (unsigned char)senderIndex);
         }
         break;
     case 2:
-        if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) == 0) {
-            func_ov017_021afafc(var0, (unsigned char)arg0);
+        if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {
+            func_ov017_021afafc(joinTask, (unsigned char)senderIndex);
         }
         break;
     case 3:
-        if (var0[9] == 2) {
-            func_ov017_021afb10(var0);
+        if (joinTask[9] == 2) {
+            func_ov017_021afb10(joinTask);
         }
         break;
     case 4:
-        func_ov017_021afb1c(var0);
+        func_ov017_021afb1c(joinTask);
         break;
     case 5:
-        func_ov017_021afb28(var0);
+        func_ov017_021afb28(joinTask);
         break;
     case 6:
-        func_ov017_021afb34(var0, (unsigned char)arg0);
+        func_ov017_021afb34(joinTask, (unsigned char)senderIndex);
         break;
     case 7:
-        func_ov017_021afb84(var0, 2);
+        func_ov017_021afb84(joinTask, 2);
         break;
     case 8:
-        func_ov017_021afb84(var0, 1);
+        func_ov017_021afb84(joinTask, 1);
         break;
     case 9:
-        func_ov017_0219558c(arg3, arg0);
+        func_ov017_0219558c(gameResources, senderIndex);
         break;
     }
 }

@@ -19,7 +19,7 @@ struct Struct_ov023_021e3030 {
 
 extern "C" Struct_ov023_021e3030* StartRequestedEquipMenuClose_ov023_021e4e3c(Struct_ov023_021e3030* equipMenu);
 extern "C" void LoadEquipMenu_ov023_021e33b4(void* equipMenu);
-extern "C" void func_ov023_021e3db0(void* arg0);
+extern "C" void UpdateOpenEquipMenu_ov023_021e3db0(void* equipMenu);
 extern "C" void CloseEquipMenu_ov023_021e3f34(void* equipMenu);
 
 // USA: UpdateEquipMenu_ov023_021e3030
@@ -30,7 +30,7 @@ extern "C" ARM void UpdateEquipMenu_ov023_021e3030(Struct_ov023_021e3030* equipM
         LoadEquipMenu_ov023_021e33b4(equipMenu);
         break;
     case 3:
-        func_ov023_021e3db0(equipMenu);
+        UpdateOpenEquipMenu_ov023_021e3db0(equipMenu);
         break;
     case 1:
         CloseEquipMenu_ov023_021e3f34(equipMenu);

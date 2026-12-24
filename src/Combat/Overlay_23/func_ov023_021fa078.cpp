@@ -18,29 +18,29 @@ public:
 extern "C" Struct_ov023_021fa078* FindMenuObjectById_ov023_021f6880(void*, int);
 
 struct Struct_ov023_021fa078_2 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned short objectId_0_;
+    unsigned char moveType_2_;
     unsigned char unknown_3_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    Vector3i unknown_10_;
-    Vector3i unknown_1c_;
+    int speed_4_;
+    int acceleration_8_;
+    int maxSpeed_c_;
+    Vector3i position_10_;
+    Vector3i targetPosition_1c_;
 };
 
-// USA: func_ov023_021fa078
-extern "C" ARM void func_ov023_021fa078(Struct_ov023_021fa03c* arg0, void* arg1, unsigned short arg2, Vector3i* arg3, int arg4, int arg5) {
-    Struct_ov023_021fa078_2* var0 = (Struct_ov023_021fa078_2*)func_ov023_021fa03c(arg0);
-    if (var0 == NULL) return;
-    func_ov023_021f9eb4((Struct_ov023_021f9eb4*)var0);
-    var0->unknown_2_ = 1;
-    var0->unknown_0_ = arg2;
-    void* var1 = GetMenuObjectList_ov011_021849c8(arg1);
-    Struct_ov023_021fa078* var2 = FindMenuObjectById_ov023_021f6880(var1, var0->unknown_0_);
-    if (var2 == NULL) return;
-    var0->unknown_4_ = 0;
-    var0->unknown_8_ = arg5;
-    var0->unknown_c_ = arg4;
-    var0->unknown_10_ = var2->inline_ov023_021fa078_9();
-    var0->unknown_1c_ = *arg3;
+// USA: StartMenuObjectMove_ov023_021fa078
+extern "C" ARM void StartMenuObjectMove_ov023_021fa078(Struct_ov023_021fa03c* objectMover, void* menu, unsigned short objectId, Vector3i* targetPosition, int maxSpeed, int acceleration) {
+    Struct_ov023_021fa078_2* move = (Struct_ov023_021fa078_2*)func_ov023_021fa03c(objectMover);
+    if (move == NULL) return;
+    func_ov023_021f9eb4((Struct_ov023_021f9eb4*)move);
+    move->moveType_2_ = 1;
+    move->objectId_0_ = objectId;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    Struct_ov023_021fa078* object = FindMenuObjectById_ov023_021f6880(objectList, move->objectId_0_);
+    if (object == NULL) return;
+    move->speed_4_ = 0;
+    move->acceleration_8_ = acceleration;
+    move->maxSpeed_c_ = maxSpeed;
+    move->position_10_ = object->inline_ov023_021fa078_9();
+    move->targetPosition_1c_ = *targetPosition;
 }

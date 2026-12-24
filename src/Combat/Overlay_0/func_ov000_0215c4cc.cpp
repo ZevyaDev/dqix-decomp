@@ -8,7 +8,7 @@ struct ActionActor_ov000_0215767c_6 { char unknown_0_[0x1c]; short drainedCombat
 struct ActionTarget_ov000_0215767c_4 { char unknown_0_[0xe]; short combatantIndex_e_; char unknown_10_[7]; unsigned char indexCount_17_; char unknown_18_[8]; ActionTarget_ov000_0215767c_4* pNext_20_; };
 struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; ActionResult_ov000_021584e8* unknown_20_; };
 struct Struct_ov000_0215a908 { char unknown_0_[0x8e00]; unsigned char actorCount_8e00_; unsigned char targetCount_8e01_; unsigned char resultCount_8e02_; char unknown_8e03_[0x21]; int actionCount_8e24_; };
-struct Struct_ov000_0215a908_2 { char unknown_0_[0x2e]; short unknown_2e_; };
+struct Struct_ov000_0215a908_2 { char unknown_0_[0x2e]; short rageTargetIndex_2e_; };
 struct Struct_02010088;
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_0215a908*, short*, int, int);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
@@ -29,7 +29,7 @@ extern "C" void AppendTargetResult_ov000_0215ffc4(void*, void*, int);
 extern "C" void AppendActionActor_ov000_02160068(BattleAction_ov000_0215767c_7*, ActionActor_ov000_0215767c_6*);
 extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*, ActionTarget_ov000_0215767c_4*);
 extern short gInitialEnemyCombatantIndices_ov000_02182c24[8];
-static inline short inline_ov000_0215a908(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return ((Struct_ov000_0215a908_2*)arg0->currentStats_)->unknown_2e_; }
+static inline short inline_ov000_0215a908(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return ((Struct_ov000_0215a908_2*)arg0->currentStats_)->rageTargetIndex_2e_; }
 static inline short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
 static inline short inline_ov000_0215a908_3(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
 static inline short inline_ov000_0215c4cc(short* arg0, int arg1) { SDK_NULL_ASSERT(arg0); return arg0[arg1]; }

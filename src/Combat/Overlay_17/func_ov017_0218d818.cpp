@@ -14,7 +14,7 @@ struct WirelessLock_0208ab34_2;
 extern "C" void func_020e3468(struct WirelessLock_0208ab34_2* arg0, int arg1);
 extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
 
-extern "C" void func_ov017_0218d2f0(int arg0, int arg1, int arg2, int arg3);
+extern "C" void RecoverFieldParty_ov017_0218d2f0(int hasRevival, int hasAilmentCure, int recoveryAmount, int isWholeParty);
 
 // USA: func_ov017_0218d818
 extern "C" ARM void func_ov017_0218d818(unsigned char* arg0) {
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov017_0218d818(unsigned char* arg0) {
 	void* var0 = GetWirelessLockTable_020e2ff8();
 	int var1 = GetWirelessLockStatus_020e34bc((struct WirelessLockTable_0208ab34*)var0, 1);
 	if (var1 == 1) {
-		func_ov017_0218d2f0(arg0[Enum_ov017_0218d818_17238], arg0[Enum_ov017_0218d818_17239], *(unsigned short*)(arg0 + Enum_ov017_0218d818_17240), arg0[Enum_ov017_0218d818_17242]);
+		RecoverFieldParty_ov017_0218d2f0(arg0[Enum_ov017_0218d818_17238], arg0[Enum_ov017_0218d818_17239], *(unsigned short*)(arg0 + Enum_ov017_0218d818_17240), arg0[Enum_ov017_0218d818_17242]);
 		ReleaseWirelessLock_020e3428(var0, 1);
 		func_ov017_0218d7fc(arg0 + Enum_ov017_0218d818_17238);
 	} else if ((unsigned int)(var1 - 3) <= 2) {

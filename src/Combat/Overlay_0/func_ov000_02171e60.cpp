@@ -37,7 +37,7 @@ struct Struct_ov000_0215767c_8 {
     const char* unknown_4_;
     char unknown_8_[0xe];
     short unknown_16_;
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov000_02171e60 {
@@ -63,7 +63,7 @@ struct Struct_ov000_02171e60 {
 // USA: func_ov000_02171e60
 extern "C" ARM void func_ov000_02171e60(struct Struct_ov000_02171e60* arg0) {
     struct Struct_ov000_0215767c_8* var0 = arg0->unknown_3f0_[arg0->unknown_22_];
-    if (var0->unknown_18_ <= 0) {
+    if (var0->itemId_18_ <= 0) {
         arg0->unknown_18_++;
         arg0->unknown_10_[arg0->unknown_18_] = 0xe;
         arg0->unknown_1d_ = 0;

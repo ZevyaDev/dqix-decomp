@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021def64_2 {
-    int unknown_0_;
+    int coordinate_0_;
     struct Struct_ov025_021def64_2* unknown_4_;
     struct Struct_ov025_021def64_2* pNext_8_;
 };
@@ -10,7 +10,7 @@ struct Struct_ov025_021def64_2 {
 extern "C" ARM struct Struct_ov025_021def64_2* func_ov025_021df568(struct Struct_ov025_021def64_2* arg0, struct Struct_ov025_021def64_2* arg1) {
     struct Struct_ov025_021def64_2* var0 = arg0;
     while (var0 != NULL) {
-        if (arg1->unknown_0_ < var0->unknown_0_) {
+        if (arg1->coordinate_0_ < var0->coordinate_0_) {
             if (var0->unknown_4_ != NULL) {
                 var0->unknown_4_->pNext_8_ = arg1;
             }

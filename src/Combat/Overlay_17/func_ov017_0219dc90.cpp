@@ -44,17 +44,17 @@ struct Struct_ov017_0219dc90_5 {
 };
 
 struct Struct_ov017_0219dc90_6 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short zoneId_0_;
+    unsigned short brokenPotOrBarrelMask_2_;
 };
 
 struct Struct_ov017_0219dc90_7 {
     unsigned char unknown_0_[0x44];
-    int unknown_44_[3];
+    int position_44_[3];
     unsigned char unknown_50_[0x68];
-    unsigned short unknown_b8_;
+    unsigned short nodeIndex_b8_;
     unsigned char unknown_ba_[8];
-    unsigned char unknown_c2_;
+    unsigned char flags_c2_;
 };
 
 struct Struct_ov017_0219dc90 {
@@ -63,15 +63,15 @@ struct Struct_ov017_0219dc90 {
 #else
     unsigned char unknown1_0_[0x3704];
 #endif
-    Queue_0201bdac_2* unknown_3704_;
+    Queue_0201bdac_2* pTaskQueue_3704_;
     unsigned char unknown_3708_[0x3a9c - 0x3708];
-    Struct_ov017_0219dc90_5 unknown_3a9c_[4];
+    Struct_ov017_0219dc90_5 activeZoneTasks_3a9c_[4];
 #if defined(jpn)
     unsigned char unknown_38dc_[0x4204 - 0x38dc];
 #else
     unsigned char unknown_3afc_[0x44b4 - 0x3afc];
 #endif
-    Struct_ov017_0219dc90_6 unknown_44b4_;
+    Struct_ov017_0219dc90_6 brokenMaskRecord_44b4_;
 };
 
 extern "C" void* func_0202ae18(void);
@@ -94,56 +94,56 @@ struct Struct_ov017_0219dc90_4;
 extern "C" void func_ov017_021b4760(Struct_ov017_0219dc90_4*);
 extern "C" void RemoveFromQueue_02046a8c(Queue_0201bdac_2* queue, Struct_ov017_0219dc90_5* node);
 
-// USA: func_ov017_0219dc90
-extern "C" ARM void func_ov017_0219dc90(Struct_ov017_0219dc90* arg0, int arg1, int arg2, unsigned char arg3, unsigned short arg4) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    Struct_ov017_0219dc90_2* var2 = GetActiveZones_02027ca4();
+// USA: ActivateZoneForMember_ov017_0219dc90
+extern "C" ARM void ActivateZoneForMember_ov017_0219dc90(Struct_ov017_0219dc90* gameResources, int protagonistObjectIndex, int zoneId, unsigned char mapType, unsigned short bossMonsterId) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    Struct_ov017_0219dc90_2* activeZones = GetActiveZones_02027ca4();
     GetZone3D_02012fe4();
-    Struct_ov017_0219dc90_7* var3 = (Struct_ov017_0219dc90_7*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-    if (GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1) != 0) return;
-    ResetUnoccupiedActiveZones_020288e0(var2);
-    ResetUnusedZoneMonsters_ov017_0219e0ec(arg0);
-    if (var3 == NULL) return;
-    int var4 = func_02028a54(var2, arg2);
-    func_ov017_0219e180(arg0, arg2);
-    Struct_ov017_0219dc90_2* var5 = FindActiveZone_02028bd0((ActiveZone_020fdd44*)var2, arg2);
-    Struct_ov017_0219dc90_6* var6 = &arg0->unknown_44b4_;
-    if (var5 != NULL) {
-        var3->unknown_b8_ = var5->unknown_34_ != 0 ? FindNearestNodeGraphNodeIndex_02028460(var5->nodeGraph_18_, var3->unknown_44_) : 0;
-        signed char* var7 = (signed char*)var0->GetGrottoStruct();
-        if (func_0201b588(arg2) && var4) {
-            var5->unknown_d_ = var7[8];
+    Struct_ov017_0219dc90_7* member = (Struct_ov017_0219dc90_7*)GetPartyMemberBaseByIndex_0200ff1c(gameState, protagonistObjectIndex);
+    if (GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) != 0) return;
+    ResetUnoccupiedActiveZones_020288e0(activeZones);
+    ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);
+    if (member == NULL) return;
+    int isNewlyActivated = func_02028a54(activeZones, zoneId);
+    func_ov017_0219e180(gameResources, zoneId);
+    Struct_ov017_0219dc90_2* activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)activeZones, zoneId);
+    Struct_ov017_0219dc90_6* brokenMaskRecord = &gameResources->brokenMaskRecord_44b4_;
+    if (activeZone != NULL) {
+        member->nodeIndex_b8_ = activeZone->unknown_34_ != 0 ? FindNearestNodeGraphNodeIndex_02028460(activeZone->nodeGraph_18_, member->position_44_) : 0;
+        signed char* grotto = (signed char*)gameState->GetGrottoStruct();
+        if (func_0201b588(zoneId) && isNewlyActivated) {
+            activeZone->unknown_d_ = grotto[8];
         }
-        var5->unknown_8_ = 0;
-        if (var4) {
-            if (var6->unknown_0_ == arg2) {
-                var5->unknown_2_4_ = var6->unknown_2_;
-                var6->unknown_0_ = 0;
-                var6->unknown_2_ = 0;
+        activeZone->unknown_8_ = 0;
+        if (isNewlyActivated) {
+            if (brokenMaskRecord->zoneId_0_ == zoneId) {
+                activeZone->unknown_2_4_ = brokenMaskRecord->brokenPotOrBarrelMask_2_;
+                brokenMaskRecord->zoneId_0_ = 0;
+                brokenMaskRecord->brokenPotOrBarrelMask_2_ = 0;
             }
-            Struct_ov017_0219dc90_5* var8 = &arg0->unknown_3a9c_[var5->slotIndex_2_0_];
-            if (var8->isQueued_2_ == 0) {
-                func_ov017_021b46d8((Struct_ov017_0219dc90_3*)var8);
-                var8->pActiveZone_8_ = var5;
-                var8->mapType_11_ = arg3;
-                var8->bossMonsterId_12_ = arg4;
-                AppendToQueue_020469b4(arg0->unknown_3704_, (QueueNode_0201bdac*)var8);
+            Struct_ov017_0219dc90_5* activeZoneTask = &gameResources->activeZoneTasks_3a9c_[activeZone->slotIndex_2_0_];
+            if (activeZoneTask->isQueued_2_ == 0) {
+                func_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
+                activeZoneTask->pActiveZone_8_ = activeZone;
+                activeZoneTask->mapType_11_ = mapType;
+                activeZoneTask->bossMonsterId_12_ = bossMonsterId;
+                AppendToQueue_020469b4(gameResources->pTaskQueue_3704_, (QueueNode_0201bdac*)activeZoneTask);
             } else {
-                func_ov017_021b4760((Struct_ov017_0219dc90_4*)var8);
-                RemoveFromQueue_02046a8c(arg0->unknown_3704_, var8);
-                func_ov017_021b46d8((Struct_ov017_0219dc90_3*)var8);
-                var8->pActiveZone_8_ = var5;
-                var8->mapType_11_ = arg3;
-                var8->bossMonsterId_12_ = arg4;
-                AppendToQueue_020469b4(arg0->unknown_3704_, (QueueNode_0201bdac*)var8);
+                func_ov017_021b4760((Struct_ov017_0219dc90_4*)activeZoneTask);
+                RemoveFromQueue_02046a8c(gameResources->pTaskQueue_3704_, activeZoneTask);
+                func_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
+                activeZoneTask->pActiveZone_8_ = activeZone;
+                activeZoneTask->mapType_11_ = mapType;
+                activeZoneTask->bossMonsterId_12_ = bossMonsterId;
+                AppendToQueue_020469b4(gameResources->pTaskQueue_3704_, (QueueNode_0201bdac*)activeZoneTask);
             }
         } else {
-            var3->unknown_c2_ |= 0x40;
+            member->flags_c2_ |= 0x40;
         }
     }
-    if (var6->unknown_0_ == arg2) {
-        var6->unknown_0_ = 0;
-        var6->unknown_2_ = 0;
+    if (brokenMaskRecord->zoneId_0_ == zoneId) {
+        brokenMaskRecord->zoneId_0_ = 0;
+        brokenMaskRecord->brokenPotOrBarrelMask_2_ = 0;
     }
 }

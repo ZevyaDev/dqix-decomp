@@ -27,65 +27,65 @@ extern char data_ov003_02180a76[];
 
 struct Struct_ov003_021735c4 {
     char unknown_0_[Enum_ov003_021735c4_198];
-    short unknown_c6_;
+    short scrollY_c6_;
     char unknown_c8_[Enum_ov003_021735c4_216 - Enum_ov003_021735c4_200];
-    unsigned char unknown_d8_[0x15];
-    unsigned char unknown_ed_;
+    unsigned char scrollingBackground_d8_[0x15];
+    unsigned char subScreenState_ed_;
     char unknown_ee_;
-    unsigned char unknown_ef_;
+    unsigned char subScreenStep_ef_;
     #if defined(jpn)
     char unknown_ec_[12];
 #else
     char unknown_f0_[4];
 #endif
-    int unknown_f4_;
+    int subScreenLoadTaskId_f4_;
 };
 
-// USA: func_ov003_021735c4
-extern "C" ARM void func_ov003_021735c4(struct Struct_ov003_021735c4* arg0) {
-    GameResources* var0 = GetGameResources();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    func_020a620c(arg0->unknown_d8_);
+// USA: LoadNamePlateSubScreen_ov003_021735c4
+extern "C" ARM void LoadNamePlateSubScreen_ov003_021735c4(struct Struct_ov003_021735c4* canvassingScreen) {
+    GameResources* gameResources = GetGameResources();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    func_020a620c(canvassingScreen->scrollingBackground_d8_);
 
-    if (arg0->unknown_ef_ == 0) {
-        arg0->unknown_f4_ = var1->QueueLoadFile(data_ov003_02180a76, 0);
-        arg0->unknown_ef_ = 1;
-    } else if (arg0->unknown_ef_ == 1) {
-        if (var1->GetTaskStatus(arg0->unknown_f4_) != 0) {
-            void* var2;
-            void* var3;
-            unsigned int var4;
-            unsigned char* var5[3];
-            int var6[3];
-            var1->GetLoadedFileByID(arg0->unknown_f4_, &var3, &var4);
-            int var7 = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)var3));
-            for (int var8 = 0; var8 < var7; var8++) {
-                var5[var8] = (unsigned char*)GetFileInPACByIndex((void*)((struct PacEntry_02020aec*)var3), var8, (const char**)(&var2), (unsigned int*)(&var6[var8]));
+    if (canvassingScreen->subScreenStep_ef_ == 0) {
+        canvassingScreen->subScreenLoadTaskId_f4_ = backgroundLoader->QueueLoadFile(data_ov003_02180a76, 0);
+        canvassingScreen->subScreenStep_ef_ = 1;
+    } else if (canvassingScreen->subScreenStep_ef_ == 1) {
+        if (backgroundLoader->GetTaskStatus(canvassingScreen->subScreenLoadTaskId_f4_) != 0) {
+            void* innerName;
+            void* fileData;
+            unsigned int fileSize;
+            unsigned char* innerFiles[3];
+            int innerLengths[3];
+            backgroundLoader->GetLoadedFileByID(canvassingScreen->subScreenLoadTaskId_f4_, &fileData, &fileSize);
+            int numFiles = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)fileData));
+            for (int i = 0; i < numFiles; i++) {
+                innerFiles[i] = (unsigned char*)GetFileInPACByIndex((void*)((struct PacEntry_02020aec*)fileData), i, (const char**)(&innerName), (unsigned int*)(&innerLengths[i]));
             }
             memset((void*)GetSubBG0ScreenBase(), 0, 0x800);
-            unsigned char* var9 = var5[2];
-            CleanInvalidateCacheRange((const void*)(var9 + 0x4c), 0x40);
-            LoadToSubBGStandardPalette(var9 + 0x4c, 0x40, 0x40);
-            arg0->unknown_c6_ = -0xc0;
-            *(volatile unsigned int*)0x4001010 = (arg0->unknown_c6_ << 16) & 0x1ff0000;
-            var1->RemoveTask(arg0->unknown_f4_);
-            arg0->unknown_f4_ = -1;
-            if (func_020a64a8(arg0->unknown_d8_) == 0) {
-                arg0->unknown_ef_ = 2;
+            unsigned char* paletteFile = innerFiles[2];
+            CleanInvalidateCacheRange((const void*)(paletteFile + 0x4c), 0x40);
+            LoadToSubBGStandardPalette(paletteFile + 0x4c, 0x40, 0x40);
+            canvassingScreen->scrollY_c6_ = -0xc0;
+            *(volatile unsigned int*)0x4001010 = (canvassingScreen->scrollY_c6_ << 16) & 0x1ff0000;
+            backgroundLoader->RemoveTask(canvassingScreen->subScreenLoadTaskId_f4_);
+            canvassingScreen->subScreenLoadTaskId_f4_ = -1;
+            if (func_020a64a8(canvassingScreen->scrollingBackground_d8_) == 0) {
+                canvassingScreen->subScreenStep_ef_ = 2;
             } else {
-                SetSubBrightness(var0, 0, 0x18);
-                arg0->unknown_ef_ = 3;
+                SetSubBrightness(gameResources, 0, 0x18);
+                canvassingScreen->subScreenStep_ef_ = 3;
             }
         }
-    } else if (arg0->unknown_ef_ == 2) {
-        if (func_020a64a8(arg0->unknown_d8_) != 0) {
-            SetSubBrightness(var0, 0, 0x18);
-            arg0->unknown_ef_ = 3;
+    } else if (canvassingScreen->subScreenStep_ef_ == 2) {
+        if (func_020a64a8(canvassingScreen->scrollingBackground_d8_) != 0) {
+            SetSubBrightness(gameResources, 0, 0x18);
+            canvassingScreen->subScreenStep_ef_ = 3;
         }
-    } else if (arg0->unknown_ef_ == 3) {
-        if (IsSubBrightnessTransitionActive(var0) == 0) {
-            arg0->unknown_ed_ = 2;
-            arg0->unknown_ef_ = 0;
+    } else if (canvassingScreen->subScreenStep_ef_ == 3) {
+        if (IsSubBrightnessTransitionActive(gameResources) == 0) {
+            canvassingScreen->subScreenState_ed_ = 2;
+            canvassingScreen->subScreenStep_ef_ = 0;
         }
     }
 }

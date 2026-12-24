@@ -12,7 +12,7 @@ enum { Enum_ov003_0217a14c_4088 = 0xff8 };
 
 
 extern "C" void func_ov003_02179ff0(void* arg0);
-extern "C" void func_ov003_02177dd4(void* arg0);
+extern "C" void ShowShopSellList_ov003_02177dd4(void* shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
 
 // USA: func_ov003_0217a14c
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov003_0217a14c(void* arg0) {
 
     if (var2 != 0) {
         func_ov003_02179ff0(var0);
-        func_ov003_02177dd4(var0);
+        ShowShopSellList_ov003_02177dd4(var0);
         if (*(short*)(var0 + Enum_ov003_0217a14c_4096 + 0xc) == 0x77) {
             ShowShopEquipComparison_ov003_021769ec(var0);
         }
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov003_0217a14c(void* arg0) {
     func_ov003_02179ff0(var0);
 
     if (*(short*)(var0 + Enum_ov003_0217a14c_4096) == **(short**)(var0 + Enum_ov003_0217a14c_4088)) return;
-    func_ov003_02177dd4(var0);
+    ShowShopSellList_ov003_02177dd4(var0);
     if (*(short*)(var0 + Enum_ov003_0217a14c_4096 + 0xc) != 0x77) return;
     ShowShopEquipComparison_ov003_021769ec(var0);
 }

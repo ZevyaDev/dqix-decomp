@@ -16,7 +16,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void func_020da77c(void* arg0, int arg1, void* arg2);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
-extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
+extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
 extern "C" int func_0201b868(void* arg0, int arg1);
 struct Struct_020acecc_7;
 extern "C" void func_020ad1f0(struct Struct_020acecc_7* arg0, int arg1, int arg2, int arg3);
@@ -123,7 +123,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         SetCameraTargetObjectIndex_020a2770(camera, 0xca);
         starflight->isControllable_19c_ = 1;
         starflight->flightPhase_13c_ = 0;
-        func_ov017_021d1c2c(0, 1);
+        SetStarflightStop_ov017_021d1c2c(0, 1);
         if (func_0201b868(zone, previousZoneId) != 0) {
             Vector3i starflightPosition;
             func_020ad1f0((struct Struct_020acecc_7*)&starflightPosition, 0, 0, 0);
@@ -145,7 +145,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         SetFlags04((GameResources*)gameResources, 0x10044);
         ClearFlags04((GameResources*)gameResources, 0x40000);
     } else if (zoneId >= 0x4e20 && zoneId <= 0x752f && previousZoneId == 0x2774) {
-        func_ov017_021d1c2c(zone->starflightState_27b4_.starflightStop_0_, (unsigned char)zone->starflightState_27b4_.unknown_2_);
+        SetStarflightStop_ov017_021d1c2c(zone->starflightState_27b4_.starflightStop_0_, (unsigned char)zone->starflightState_27b4_.unknown_2_);
         short leaderIndex = gameState->GetUnknownGameObject()->obj3D_.unknown_4_;
         SetCameraTargetObjectIndex_020a2770(camera, leaderIndex);
         ClearFlags04((GameResources*)gameResources, 0x10044);
@@ -155,7 +155,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
             UnloadVehicleEffects_020da244(&data_ov017_021d82fc);
         }
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
-        func_ov017_021d1c2c(zone->starflightState_27b4_.starflightStop_0_, (unsigned char)zone->starflightState_27b4_.unknown_2_);
+        SetStarflightStop_ov017_021d1c2c(zone->starflightState_27b4_.starflightStop_0_, (unsigned char)zone->starflightState_27b4_.unknown_2_);
         SetCameraTargetObjectIndex_020a2770(camera, GetProtagonistObjectIndex_020100a8(gameState));
         ClearFlags04((GameResources*)gameResources, 0x10044);
         SetFlags04((GameResources*)gameResources, 0x40000);

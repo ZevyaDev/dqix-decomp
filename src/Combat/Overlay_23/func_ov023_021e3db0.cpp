@@ -13,53 +13,53 @@ int IsBrightnessTransitionActive(GameResources*);
 
 extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* model);
 extern "C" void func_ov023_021e4c18(void* arg0);
-extern "C" void func_ov023_021e463c(void* arg0, int arg1);
+extern "C" void RotateEquipMenuModel_ov023_021e463c(void* equipMenu, int tickCount);
 extern "C" void SwapInNextEquipMenuModel_ov023_021e447c(void* equipMenu);
 extern "C" void func_ov023_021e456c(void* arg0);
 extern "C" void func_ov023_021e3e98(void* arg0);
 extern "C" void func_ov005_02154de8(void* arg0);
 
 struct Struct_ov023_021e3db0 {
-    void* unknown_0_;
+    void* pEquipMenuUI_0_;
     char unknown_4_[Enum_ov023_021e3db0_296 - 0x4];
-    void* unknown_128_;
-    void* unknown_12c_;
+    void* pShownModel_128_;
+    void* pNextModel_12c_;
     char unknown_130_[Enum_ov023_021e3db0_1252 - Enum_ov023_021e3db0_304];
-    unsigned char unknown_4e4_;
+    unsigned char step_4e4_;
 };
 
-// USA: func_ov023_021e3db0
-extern "C" ARM void func_ov023_021e3db0(struct Struct_ov023_021e3db0* arg0) {
-    int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
+// USA: UpdateOpenEquipMenu_ov023_021e3db0
+extern "C" ARM void UpdateOpenEquipMenu_ov023_021e3db0(struct Struct_ov023_021e3db0* equipMenu) {
+    int resources = GetResources_0200fb8c((int*)GameState::GetInstance());
 
-    if (arg0->unknown_128_ != 0) {
-        UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_128_);
+    if (equipMenu->pShownModel_128_ != 0) {
+        UpdateCharacterModelLoad_ov023_021e5020(equipMenu->pShownModel_128_);
     }
-    if (arg0->unknown_12c_ != 0) {
-        UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_12c_);
+    if (equipMenu->pNextModel_12c_ != 0) {
+        UpdateCharacterModelLoad_ov023_021e5020(equipMenu->pNextModel_12c_);
     }
 
-    if (arg0->unknown_4e4_ == 0) {
-        if (arg0->unknown_128_ != 0 && *((unsigned char*)arg0->unknown_128_ + 0xc12) != 0) {
+    if (equipMenu->step_4e4_ == 0) {
+        if (equipMenu->pShownModel_128_ != 0 && *((unsigned char*)equipMenu->pShownModel_128_ + 0xc12) != 0) {
             return;
         }
-        SetBrightness((GameResources*)var0, 0, 15);
-        arg0->unknown_4e4_++;
-    } else if (arg0->unknown_4e4_ == 1) {
-        if (!IsBrightnessTransitionActive((GameResources*)var0)) {
-            arg0->unknown_4e4_++;
+        SetBrightness((GameResources*)resources, 0, 15);
+        equipMenu->step_4e4_++;
+    } else if (equipMenu->step_4e4_ == 1) {
+        if (!IsBrightnessTransitionActive((GameResources*)resources)) {
+            equipMenu->step_4e4_++;
         }
-    } else if (arg0->unknown_4e4_ == 2) {
-        func_ov023_021e4c18(arg0);
-        int var1 = GameState::GetInstance()->GetTickCount();
-        func_ov023_021e463c(arg0, var1);
-        SwapInNextEquipMenuModel_ov023_021e447c(arg0);
-        func_ov023_021e456c(arg0);
-        func_ov023_021e3e98(arg0);
+    } else if (equipMenu->step_4e4_ == 2) {
+        func_ov023_021e4c18(equipMenu);
+        int tickCount = GameState::GetInstance()->GetTickCount();
+        RotateEquipMenuModel_ov023_021e463c(equipMenu, tickCount);
+        SwapInNextEquipMenuModel_ov023_021e447c(equipMenu);
+        func_ov023_021e456c(equipMenu);
+        func_ov023_021e3e98(equipMenu);
     }
 
-    if (arg0->unknown_0_ == 0) {
+    if (equipMenu->pEquipMenuUI_0_ == 0) {
         return;
     }
-    func_ov005_02154de8(arg0->unknown_0_);
+    func_ov005_02154de8(equipMenu->pEquipMenuUI_0_);
 }

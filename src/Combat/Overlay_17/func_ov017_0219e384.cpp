@@ -372,7 +372,7 @@ extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void PlaceShipOnZoneEntry_020a6aac(void* gameResources, int zoneId, int previousZoneId);
 extern "C" void PlaceStarflightOnZoneEntry_020acecc(void* gameResources, int zoneId, int previousZoneId);
 extern "C" int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg3, int* arg4);
-extern "C" void func_ov017_0219fc88(void* arg0, int arg1);
+extern "C" void StartZoneEntryEvent_ov017_0219fc88(void* task, int eventId);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
@@ -877,7 +877,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			}
 		}
 		if (hasEventId != 0) {
-			func_ov017_0219fc88(task, zoneEntry->eventId_20_);
+			StartZoneEntryEvent_ov017_0219fc88(task, zoneEntry->eventId_20_);
 		} else if (zoneEntry->scriptedBattleId_28_ >= 0 && zoneEntry->battleZoneId_2c_ == zone->currentZoneID_ && zoneEntry->lastScriptedBattleId_1e_ != zoneEntry->scriptedBattleId_28_) {
 			if (func_0201b5d8(zone->currentZoneID_) == 0) {
 			void* battleManager = *(void**)(gameResources + Enum_ov017_0219e384_14104);
@@ -897,7 +897,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			ClearFlags00((GameResources*)gameResources, 0x800);
 			}
 		} else if (zoneEntry->arrivalEventId_24_ >= 0) {
-			func_ov017_0219fc88(task, zoneEntry->arrivalEventId_24_);
+			StartZoneEntryEvent_ov017_0219fc88(task, zoneEntry->arrivalEventId_24_);
 		} else {
 			void* flagManager = func_0205ec34();
 			int isEventTaskQueued;

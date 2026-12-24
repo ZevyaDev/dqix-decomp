@@ -7,7 +7,7 @@ extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMemb
 
 extern "C" void SetCombatantAlpha_ov017_021919c8(int gameResources, int combatantIndex, short alphaScale);
 extern "C" void func_ov017_0218fd34(int arg0, int arg1, unsigned short arg2);
-extern "C" void func_ov017_0218f968(int arg0, int arg1, unsigned short arg2);
+extern "C" void TintGameObjectPalette_ov017_0218f968(int gameResources, int objectIndex, unsigned short color);
 
 // USA: func_ov017_02191e5c
 extern "C" ARM void func_ov017_02191e5c(int arg0, int arg1, short arg2, unsigned char arg3, unsigned short arg4) {
@@ -30,5 +30,5 @@ extern "C" ARM void func_ov017_02191e5c(int arg0, int arg1, short arg2, unsigned
 			return;
 		}
 	}
-	func_ov017_0218f968(arg0, arg1, arg4);
+	TintGameObjectPalette_ov017_0218f968(arg0, arg1, arg4);
 }

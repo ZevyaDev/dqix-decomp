@@ -32,10 +32,10 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void LoadFileTables_020a0c0c(void);
 
-extern "C" void func_ov003_02154720(void* arg0, unsigned char arg1);
-extern "C" void func_ov003_021544ec(void* arg0, SafeAllocator* arg1);
-extern "C" int func_ov003_02154af4(void* arg0, unsigned int arg1);
-extern "C" void func_ov003_021549a8(void* arg0);
+extern "C" void InitAbbeyMenu_ov003_02154720(void* abbeyAddress, unsigned char isVoiceOfVocation);
+extern "C" void AllocateAbbeyMenuBuffers_ov003_021544ec(void* abbey, SafeAllocator* allocator);
+extern "C" int UpdateAbbeyMenu_ov003_02154af4(void* abbey, unsigned int ticks);
+extern "C" void DestroyAbbeyMenu_ov003_021549a8(void* abbey);
 
 extern "C" ARM void func_ov017_021c1264(void);
 extern "C" void func_ov017_021c1394(void* arg0);
@@ -84,15 +84,15 @@ extern "C" ARM void UpdateAbbeyTask_ov017_021c1404(struct Struct_ov017_021c1404*
 		}
 		func_020a1df8(3);
 		PushSubOverlay_020a1ef0(1);
-		func_ov003_02154720((void*)gAbbeyMenu_ov017_021d8478, task->isVoiceOfVocation_1e_);
-		func_ov003_021544ec((void*)gAbbeyMenu_ov017_021d8478, &task->allocator_8_);
+		InitAbbeyMenu_ov003_02154720((void*)gAbbeyMenu_ov017_021d8478, task->isVoiceOfVocation_1e_);
+		AllocateAbbeyMenuBuffers_ov003_021544ec((void*)gAbbeyMenu_ov017_021d8478, &task->allocator_8_);
 		func_ov017_021c1264();
 		task->step_1c_ = task->step_1c_ + 1;
 		return;
 	}
 	if (step == 1) {
 		unsigned int tickCount = gameState->GetTickCount();
-		if (func_ov003_02154af4((void*)gAbbeyMenu_ov017_021d8478, tickCount) == 0) return;
+		if (UpdateAbbeyMenu_ov003_02154af4((void*)gAbbeyMenu_ov017_021d8478, tickCount) == 0) return;
 		FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
 		ClearLoadedFontSets_02094b40(fontLoader);
 		CancelFontLoad_02094ab0(fontLoader);
@@ -102,7 +102,7 @@ extern "C" ARM void UpdateAbbeyTask_ov017_021c1404(struct Struct_ov017_021c1404*
 	}
 	if (step == 2) {
 		if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return;
-		func_ov003_021549a8((void*)gAbbeyMenu_ov017_021d8478);
+		DestroyAbbeyMenu_ov003_021549a8((void*)gAbbeyMenu_ov017_021d8478);
 		task->step_1c_ = task->step_1c_ + 1;
 		return;
 	}

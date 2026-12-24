@@ -20,7 +20,7 @@ struct Struct_ov000_0215767c_2 {
     char unknown_81b2_[0x8e14 - 0x81b2];
     signed char unknown_8e14_;
     char unknown_8e15_[0x8e20 - 0x8e15];
-    int unknown_8e20_;
+    int turnCount_8e20_;
 };
 
 struct Struct_ov000_02182c74 { short combatantIndices_0_[16]; };
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
     if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
         arg0->unknown_8e14_ = 0;
     }
-    arg0->unknown_8e20_++;
+    arg0->turnCount_8e20_++;
     if (arg0->unknown_8e14_ != 0) {
         var0 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var1.combatantIndices_0_, 0x10, 0);
         void* var10 = GameState::GetInstance();

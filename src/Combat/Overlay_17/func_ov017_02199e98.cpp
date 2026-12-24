@@ -22,15 +22,15 @@ static const int kActive=0x3e60, kList=0x4ec;
 static const int kActive=0x4080, kList=0x6fc;
 #endif
 
-// USA: func_ov017_02199e98
-extern "C" ARM void func_ov017_02199e98(void* arg0) {
-    if (*(int*)((char*)arg0 + kActive) == 0) return;
-    GameObject* var0 = GameState::GetInstance()->GetUnknownGameObject();
-    EnablePlayerControl_020397c0(var0);
+// USA: CloseGestureMenu_ov017_02199e98
+extern "C" ARM void CloseGestureMenu_ov017_02199e98(void* gameResources) {
+    if (*(int*)((char*)gameResources + kActive) == 0) return;
+    GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+    EnablePlayerControl_020397c0(currentLeader);
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x400);
-    UnloadGestureMenu_ov017_02199780(arg0);
-    struct QueueNode_02015438** var1 = *(struct QueueNode_02015438***)((char*)arg0 + 0x3000 + kList);
-    int var2 = GetQueueHeadType_02046b24(var1);
-    if (var2 != 0xa && var2 != 4 && var2 != 3 && var2 != 0x21 && var2 != 0x24) return;
-    DisablePlayerControl_020397cc((struct Struct_02018300_3*)var0, 1);
+    UnloadGestureMenu_ov017_02199780(gameResources);
+    struct QueueNode_02015438** queue = *(struct QueueNode_02015438***)((char*)gameResources + 0x3000 + kList);
+    int queueHeadType = GetQueueHeadType_02046b24(queue);
+    if (queueHeadType != 0xa && queueHeadType != 4 && queueHeadType != 3 && queueHeadType != 0x21 && queueHeadType != 0x24) return;
+    DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
 }

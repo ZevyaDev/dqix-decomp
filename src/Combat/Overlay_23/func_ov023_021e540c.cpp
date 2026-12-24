@@ -8,22 +8,22 @@
 #endif
 
 struct Struct_ov023_021e540c_2 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    short itemIds_0_[10];
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
 };
 
 struct Struct_ov023_021e540c_3 {
     char unknown_0_[0x488];
-    Struct_ov023_021e540c_2 unknown_488_;
+    Struct_ov023_021e540c_2 appearance_488_;
 };
 
 struct Struct_ov023_021e540c_4 {
     char unknown_0_[0x68];
-    unsigned int unknown_68_0_ : 16;
+    unsigned int paletteAllocation_68_0_ : 16;
     unsigned int unknown_6a_0_ : 16;
     unsigned int unknown_6c_;
 };
@@ -36,21 +36,21 @@ struct Struct_ov023_021e540c_5 {
     Object3D partObjects_0_[10];
     SafeAllocator unknown_6b8_[10];
     SafeAllocator unknown_780_;
-    Struct_ov023_021e540c_4 unknown_794_[10];
+    Struct_ov023_021e540c_4 partTextureArenas_794_[10];
     short unknown_bf4_[12];
-    ItemTable_0201099c_10* unknown_c0c_;
+    ItemTable_0201099c_10* pItemTable_c0c_;
     char unknown_c10_[5];
-    unsigned char unknown_c15_;
+    unsigned char memberIndex_c15_;
     char unknown_c16_[2];
-    Struct_ov023_021e540c_3* unknown_c18_;
+    Struct_ov023_021e540c_3* pMemberData_c18_;
 };
 
 struct Struct_ov023_021e540c {
-    unsigned short unknown_0_[10][2];
-    unsigned short unknown_28_[8][2];
-    unsigned short unknown_48_[8][4];
-    unsigned short unknown_88_[8][8];
-    unsigned short unknown_108_[16][2];
+    unsigned short hairPalettes_0_[10][2];
+    unsigned short twoColorSkinPalettes_28_[8][2];
+    unsigned short fourColorSkinPalettes_48_[8][4];
+    unsigned short eightColorSkinPalettes_88_[8][8];
+    unsigned short eyePalettes_108_[16][2];
 };
 
 extern "C" unsigned short (*GetCharacterPalettes_02099cac())[2];
@@ -59,56 +59,56 @@ extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* ite
 extern "C" int func_020de2a4(Struct_020730e0_2* arg0, int arg1, int arg2);
 extern short data_ov023_021fd68a[];
 
-// USA: func_ov023_021e540c
-extern "C" ARM void func_ov023_021e540c(Struct_ov023_021e540c_5* arg0) {
-    Struct_ov023_021e540c_2* var0 = &arg0->unknown_c18_->unknown_488_;
-    Struct_ov023_021e540c* var1 = (Struct_ov023_021e540c*)GetCharacterPalettes_02099cac();
-    unsigned int var2 = var0->unknown_14_1_;
-    unsigned int var3 = var0->unknown_14_4_;
-    unsigned int var4 = arg0->unknown_794_[2].unknown_68_0_ << 3;
-    StageMemoryToVRAM(VRAMSubregion_TexturePalette, var1->unknown_0_[var0->unknown_15_0_], var4 + 0x24, 4, false, true);
-    StageMemoryToVRAM(VRAMSubregion_TexturePalette, var1->unknown_108_[var3], var4 + 0x28, 4, false, true);
-    StageMemoryToVRAM(VRAMSubregion_TexturePalette, var1->unknown_88_[var2], var4 + 0x30, 0x10, false, true);
+// USA: StageCharacterModelPalettes_ov023_021e540c
+extern "C" ARM void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e540c_5* model) {
+    Struct_ov023_021e540c_2* appearance = &model->pMemberData_c18_->appearance_488_;
+    Struct_ov023_021e540c* characterPalettes = (Struct_ov023_021e540c*)GetCharacterPalettes_02099cac();
+    unsigned int skinColor = appearance->skinColor_14_1_;
+    unsigned int eyeColor = appearance->eyeColor_14_4_;
+    unsigned int facePaletteAddress = model->partTextureArenas_794_[2].paletteAllocation_68_0_ << 3;
+    StageMemoryToVRAM(VRAMSubregion_TexturePalette, characterPalettes->hairPalettes_0_[appearance->hairColor_15_0_], facePaletteAddress + 0x24, 4, false, true);
+    StageMemoryToVRAM(VRAMSubregion_TexturePalette, characterPalettes->eyePalettes_108_[eyeColor], facePaletteAddress + 0x28, 4, false, true);
+    StageMemoryToVRAM(VRAMSubregion_TexturePalette, characterPalettes->eightColorSkinPalettes_88_[skinColor], facePaletteAddress + 0x30, 0x10, false, true);
 
-    short var5[10];
-    func_ov023_021e5fdc((void*)arg0->unknown_c15_, var5, var0->unknown_0_);
-    int var6 = 0;
-    int var7;
-    for (; (var7 = data_ov023_021fd68a[var6]) >= 0; var6++) {
-        ItemTable_0201099c_10* var8 = arg0->unknown_c0c_;
-        int var9 = var5[var7];
-        int var10 = var0->unknown_14_0_;
-        if (var8 != NULL) {
-          Struct_ov023_021e540c_4* var11 = &arg0->unknown_794_[var7];
-          if (var11 != NULL) {
-            ItemData_0201099c_9* var12 = FindItemData_020dedd0(var8, (short)var9);
-            if (var12 != NULL && var12->unknown_0_ != NULL) {
-                int var13 = func_020de2a4((Struct_020730e0_2*)var12, 0, var10);
-                if (var13 != 0) {
-                    var13 *= 2;
-                    Model3D* var14 = arg0->partObjects_0_[var7].pModel_;
-                    if (var14 != NULL) {
-                        Nitro3DTextureSet* var15 = var14->GetTEX0();
-                        if (var15 != NULL) {
-                            int var16 = 0x30;
-                            unsigned short var17 = var15->block4NumEightBytes << 3;
-                            var17 = (var17 + 0x1f) & ~0x1f;
-                            int var18 = 0x20;
-                            if (var7 == 0) var18 = 0x200;
-                            var16 -= var17 - var18;
-                            Struct_ov023_021e540c* var19 = (Struct_ov023_021e540c*)GetCharacterPalettes_02099cac();
-                            if (var19 != NULL) {
-                                const void* var20 = NULL;
-                                unsigned int var21 = var13 * 2;
-                                switch (var13) {
-                                case 2: var20 = var19->unknown_28_[var2]; break;
-                                case 4: var20 = var19->unknown_48_[var2]; break;
-                                case 8: var20 = var19->unknown_88_[var2]; break;
+    short partItemIds[10];
+    func_ov023_021e5fdc((void*)model->memberIndex_c15_, partItemIds, appearance->itemIds_0_);
+    int i = 0;
+    int partIndex;
+    for (; (partIndex = data_ov023_021fd68a[i]) >= 0; i++) {
+        ItemTable_0201099c_10* itemTable = model->pItemTable_c0c_;
+        int itemId = partItemIds[partIndex];
+        int gender = appearance->gender_14_0_;
+        if (itemTable != NULL) {
+          Struct_ov023_021e540c_4* partTextureArena = &model->partTextureArenas_794_[partIndex];
+          if (partTextureArena != NULL) {
+            ItemData_0201099c_9* itemData = FindItemData_020dedd0(itemTable, (short)itemId);
+            if (itemData != NULL && itemData->unknown_0_ != NULL) {
+                int skinColorCount = func_020de2a4((Struct_020730e0_2*)itemData, 0, gender);
+                if (skinColorCount != 0) {
+                    skinColorCount *= 2;
+                    Model3D* partModel = model->partObjects_0_[partIndex].pModel_;
+                    if (partModel != NULL) {
+                        Nitro3DTextureSet* textureSet = partModel->GetTEX0();
+                        if (textureSet != NULL) {
+                            int skinPaletteOffset = 0x30;
+                            unsigned short paletteSize = textureSet->block4NumEightBytes << 3;
+                            paletteSize = (paletteSize + 0x1f) & ~0x1f;
+                            int reservedPaletteSize = 0x20;
+                            if (partIndex == 0) reservedPaletteSize = 0x200;
+                            skinPaletteOffset -= paletteSize - reservedPaletteSize;
+                            Struct_ov023_021e540c* skinPalettes = (Struct_ov023_021e540c*)GetCharacterPalettes_02099cac();
+                            if (skinPalettes != NULL) {
+                                const void* skinPalette = NULL;
+                                unsigned int skinPaletteSize = skinColorCount * 2;
+                                switch (skinColorCount) {
+                                case 2: skinPalette = skinPalettes->twoColorSkinPalettes_28_[skinColor]; break;
+                                case 4: skinPalette = skinPalettes->fourColorSkinPalettes_48_[skinColor]; break;
+                                case 8: skinPalette = skinPalettes->eightColorSkinPalettes_88_[skinColor]; break;
                                 }
-                                if (var20 != NULL) {
-                                    unsigned int var22 = arg0->unknown_794_[var7].unknown_68_0_ << 3;
-                                    var22 += var16;
-                                    StageMemoryToVRAM(VRAMSubregion_TexturePalette, var20, var22, var21, false, true);
+                                if (skinPalette != NULL) {
+                                    unsigned int partPaletteAddress = model->partTextureArenas_794_[partIndex].paletteAllocation_68_0_ << 3;
+                                    partPaletteAddress += skinPaletteOffset;
+                                    StageMemoryToVRAM(VRAMSubregion_TexturePalette, skinPalette, partPaletteAddress, skinPaletteSize, false, true);
                                 }
                             }
                         }

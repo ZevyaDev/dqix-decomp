@@ -10,7 +10,7 @@ struct Struct_ov001_021658d8;
 extern "C" void* func_ov001_02153884(struct Struct_ov001_021658d8* arg0, int arg1);
 extern struct Struct_ov001_021658d8 gEventMessageTable_ov001_021658d8;
 
-struct Struct_ov001_02153884 { int unknown_0_; int unknown_4_; };
+struct Struct_ov001_02153884 { int unknown_0_; int pText_4_; };
 
 extern unsigned char data_ov001_02165944[0x11];
 
@@ -21,8 +21,8 @@ extern "C" ARM int func_ov001_0215e444(void* arg0) {
     if (var0 < 0) return 1;
     struct Struct_ov001_02153884* var1 = (struct Struct_ov001_02153884*)func_ov001_02153884(&gEventMessageTable_ov001_021658d8, var0);
     if (var1 == NULL) return 0;
-    if (var1->unknown_4_ == 0) return 0;
-    memcpy(data_ov001_02165944, (void*)var1->unknown_4_, 0x11);
+    if (var1->pText_4_ == 0) return 0;
+    memcpy(data_ov001_02165944, (void*)var1->pText_4_, 0x11);
     data_ov001_021658b8.unknown_9c_ = 0;
     return 1;
 }

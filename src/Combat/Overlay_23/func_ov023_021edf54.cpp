@@ -26,8 +26,8 @@ struct Struct_020a0300;
 struct Struct_ov023_021ed7e0 {
     unsigned int unknown_0_0_ : 10;
     unsigned int isFullyRecorded_1_2_ : 1;
-    unsigned int unknown_1_3_ : 7;
-    unsigned int unknown_2_2_ : 7;
+    unsigned int firstDropCount_1_3_ : 7;
+    unsigned int secondDropCount_2_2_ : 7;
     unsigned int unknown_3_1_ : 7;
 };
 

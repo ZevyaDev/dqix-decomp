@@ -21,7 +21,7 @@ extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void func_020d9a58(void* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov017_021cf730(int arg0, int arg1);
+extern "C" void SendGrottoInfo_ov017_021cf730(int recipientIndex, int areChestsMarkedOpened);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void StopGesture_020531f0(void* gameObject);
 struct Struct_02018300_3;
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateEvacOfferTask_020d9870(struct Struct_020d9870* task) {
 
     if (task->step_8_ == 0) {
         if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0 && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
-            func_ov017_021cf730(-1, 0);
+            SendGrottoInfo_ov017_021cf730(-1, 0);
         }
         DisableCameraTurning_020a27b8((unsigned char*)camera);
         task->step_8_ = 1;

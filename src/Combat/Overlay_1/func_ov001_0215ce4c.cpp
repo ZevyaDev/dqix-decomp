@@ -15,57 +15,57 @@ extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, G
 extern SafeAllocator* data_ov001_021658b8[8];
 extern const char data_ov001_02165775[];
 
-// USA: func_ov001_0215ce4c
-extern "C" ARM int func_ov001_0215ce4c(char* arg0, int arg1) {
-    char var0[0x50];
-    ObjectArchiveLoadInfo var1;
-    void* var2;
-    unsigned int var3;
-    int var4;
-    GameState* var5;
-    BackgroundLoader* var6;
-    SafeAllocator* var7;
-    int var8;
-    Object3D* var9;
-    int var10;
+// USA: RunLoadHiddenEffectModelScriptCommand_ov001_0215ce4c
+extern "C" ARM int RunLoadHiddenEffectModelScriptCommand_ov001_0215ce4c(char* args, int argCount) {
+    char path[0x50];
+    ObjectArchiveLoadInfo loadInfo;
+    void* fileData;
+    unsigned int fileSize;
+    int allocatorIndex;
+    GameState* gameState;
+    BackgroundLoader* backgroundLoader;
+    SafeAllocator* allocator;
+    int isLoaderLocked;
+    Object3D* effectObject;
+    int eventObjectIndex;
 
-    var5 = GameState::GetInstance();
-    var6 = BackgroundLoader::GetInstance();
-    var10 = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(arg0));
-    var4 = 0;
-    if (arg1 >= 2) {
-        var4 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 8);
+    gameState = GameState::GetInstance();
+    backgroundLoader = BackgroundLoader::GetInstance();
+    eventObjectIndex = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(args));
+    allocatorIndex = 0;
+    if (argCount >= 2) {
+        allocatorIndex = GetScriptValueAsInt_ov017_021d60f4(args + 8);
     }
-    var7 = data_ov001_021658b8[var4];
-    sprintf(var0, data_ov001_02165775);
+    allocator = data_ov001_021658b8[allocatorIndex];
+    sprintf(path, data_ov001_02165775);
 
-    var8 = 0;
-    var6->GetLoadedFileByName(var0, &var2, &var3);
-    if (var2 == NULL) {
+    isLoaderLocked = 0;
+    backgroundLoader->GetLoadedFileByName(path, &fileData, &fileSize);
+    if (fileData == NULL) {
         BackgroundLoader::AddLockGlobal();
-        var8 = 1;
-        if (LoadFileToScratchSpace_ov001_0215a750(var0, &var2) == 0) {
+        isLoaderLocked = 1;
+        if (LoadFileToScratchSpace_ov001_0215a750(path, &fileData) == 0) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }
     }
 
-    var9 = (Object3D*)var7->Allocate(0xac);
-    var9->Initialize();
-    var1.allocator = var7;
-    var1.fileData = var2;
-    var1.unk_8 = var3;
-    var1.unk_10 = 1;
-    var9->LoadFromCHRArchive(&var1);
-    if (var8 != 0) {
+    effectObject = (Object3D*)allocator->Allocate(0xac);
+    effectObject->Initialize();
+    loadInfo.allocator = allocator;
+    loadInfo.fileData = fileData;
+    loadInfo.unk_8 = fileSize;
+    loadInfo.unk_10 = 1;
+    effectObject->LoadFromCHRArchive(&loadInfo);
+    if (isLoaderLocked != 0) {
         BackgroundLoader::RemoveLockGlobal();
     }
-    Nitro3D_SetModelPolygonID((Nitro3DModel*)(var9->pModel_->rawInternalModel_), 0x3d);
-    var9->position_.x = 0;
-    var9->position_.y = -0xa000;
-    var9->position_.z = 0x1000;
-    var9->MaybeSetBCFGAnimation(0, 0);
-    var9->MakeHidden();
-    SetGameObjectByIndex_0200fd38(var5, var10, (GameObject*)var9);
+    Nitro3D_SetModelPolygonID((Nitro3DModel*)(effectObject->pModel_->rawInternalModel_), 0x3d);
+    effectObject->position_.x = 0;
+    effectObject->position_.y = -0xa000;
+    effectObject->position_.z = 0x1000;
+    effectObject->MaybeSetBCFGAnimation(0, 0);
+    effectObject->MakeHidden();
+    SetGameObjectByIndex_0200fd38(gameState, eventObjectIndex, (GameObject*)effectObject);
     return 1;
 }

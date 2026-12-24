@@ -807,7 +807,7 @@ extern "C" Vector3i GetCharacterModelRotation_ov023_021e613c(void* rotation);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void*, Struct_ov009_02188454*);
 extern "C" int func_020d2ff0(const char*);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void func_ov023_021e540c(void* arg0);
+extern "C" void StageCharacterModelPalettes_ov023_021e540c(void* model);
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68*, int, int, int);
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc*, int);
 extern "C" void SetMenuCursorIndex_0205bb04(void*, int);
@@ -2834,12 +2834,12 @@ extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* ar
     else if (var1 == 6)
     {
         var0->unknown_14_1_ = arg1;
-        func_ov023_021e540c(arg0->pShownModel_7f8_);
+        StageCharacterModelPalettes_ov023_021e540c(arg0->pShownModel_7f8_);
     }
     else if (var1 == 7)
     {
         var0->unknown_14_4_ = arg1;
-        func_ov023_021e540c(arg0->pShownModel_7f8_);
+        StageCharacterModelPalettes_ov023_021e540c(arg0->pShownModel_7f8_);
     }
 }
 

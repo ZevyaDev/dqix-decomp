@@ -15,7 +15,7 @@ extern "C" {
     void UpdateBankTask_ov003_0217e3b8(void*, void*);
     void UpdateShopTask_ov017_021b2ce8(void*, void*);
     void UpdatePartyMemberModelLoadTask_ov017_021b2fac(void*, void*);
-    void func_ov017_021b58b8(void*, void*);
+    void UpdatePotOrBarrelLootTask_ov017_021b58b8(void*, void*);
     void UpdateBattleTransitionTask_ov017_021b6290(void*, void*);
     void UpdatePattyMenuTask_ov017_021b688c(void*, void*);
     void UpdateCompanionCreationTask_ov003_0217e6b0(void*, void*);
@@ -47,7 +47,7 @@ extern "C" {
     void UpdateShipPromptTask_ov017_021a9454(void*, void*);
     void UpdateBattleRecordsDialogTask_ov017_021a9768(void*, void*);
     void UpdateTreasureMapRewardTask_ov017_021a9bf8(void*, void*);
-    void func_ov017_021aa1ac(void*, void*);
+    void UpdatePartyHPToOneTask_ov017_021aa1ac(void*, void*);
     void UpdateArrivalEffectTask_ov017_021a6648(void*, void*);
     void UpdateStarflightBoardingTask_ov017_021a6c2c(void*, void*);
     void UpdateStarflightPromptTask_ov017_021a7378(void*, void*);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021b4710((Struct_ov017_021a3544*)task, queue);
         break;
     case 21:
-        func_ov017_021b58b8(task, queue);
+        UpdatePotOrBarrelLootTask_ov017_021b58b8(task, queue);
         break;
     case 22:
         UpdateBattleTransitionTask_ov017_021b6290(task, queue);
@@ -234,7 +234,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateBattleRecordsDialogTask_ov017_021a9768(task, queue);
         break;
     case 60:
-        func_ov017_021aa1ac(task, queue);
+        UpdatePartyHPToOneTask_ov017_021aa1ac(task, queue);
         break;
     case 61:
         UpdateArrivalEffectTask_ov017_021a6648(task, queue);

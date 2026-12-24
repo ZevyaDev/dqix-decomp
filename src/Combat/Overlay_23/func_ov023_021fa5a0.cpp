@@ -5,7 +5,7 @@
 
 extern "C" int GetMenuArchiveLoadTaskId_ov011_021849d8(void* menu);
 
-extern "C" void func_ov023_021fa644(void* arg0, void* arg1, char* arg2, int arg3);
+extern "C" void LoadMenuObjectStringList_ov023_021fa644(void* object, void* menu, char* file, int fileSize);
 
 struct Struct_ov023_021fa5a0 {
     char unknown_0_[0x10];
@@ -39,5 +39,5 @@ extern "C" ARM void LoadStringListMenuObjectFile_ov023_021fa5a0(struct Struct_ov
         return;
     }
 
-    func_ov023_021fa644(object, menu, file, fileSize);
+    LoadMenuObjectStringList_ov023_021fa644(object, menu, file, fileSize);
 }

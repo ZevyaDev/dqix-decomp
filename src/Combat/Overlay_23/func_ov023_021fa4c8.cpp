@@ -6,7 +6,7 @@ extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(void* objectList, int taskId);
 struct Struct_020534ac_2;
 struct Struct_020534ac;
-extern "C" void func_ov023_021fa644(void* arg0, void* arg1, char* arg2, void* arg3);
+extern "C" void LoadMenuObjectStringList_ov023_021fa644(void* object, void* menu, char* file, void* fileSize);
 
 struct Struct_ov023_021fa4c8 {
     char unknown_0_[0x1c];
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov023_021fa4c8(struct Struct_ov023_021fa4c8* arg0, void*
             int var3, var4;
             ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(var2), (void**)(&var3), (unsigned int*)(&var4));
             if (var3 != 0 && var4 != 0) {
-                func_ov023_021fa644(arg0, arg1, (char*)var3, (void*)var4);
+                LoadMenuObjectStringList_ov023_021fa644(arg0, arg1, (char*)var3, (void*)var4);
             }
         }
         ((BackgroundLoader*)(var1))->RemoveTask((int)(var2));

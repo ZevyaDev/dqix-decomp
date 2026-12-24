@@ -12,49 +12,49 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(char* arg0, void* arg1, int arg2);
 
 struct Struct_ov017_021d0b30 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    char unknown_4_[12];
+    unsigned short progressCode_0_;
+    unsigned short joiningPlayerIndex_2_;
+    char joiningPlayerName_4_[12];
 };
 struct Struct_ov017_021d0b30_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021d0b30 unknown_4_;
+    struct Struct_ov017_021d0b30 body_4_;
 };
 
-// USA: func_ov017_021d0b30
-extern "C" ARM void func_ov017_021d0b30(unsigned short arg0, unsigned short arg1, char* arg2) {
+// USA: SendJoinLeaveProgress_ov017_021d0b30
+extern "C" ARM void SendJoinLeaveProgress_ov017_021d0b30(unsigned short progressCode, unsigned short joiningPlayerIndex, char* joiningPlayerName) {
 #if defined(jpn)
  enum {Enum_ov017_021d0b30_860=0x13c, Enum_ov017_021d0b30_48=0xc};
 #else
  enum {Enum_ov017_021d0b30_860=0x35c, Enum_ov017_021d0b30_48=0x30};
 #endif
-    void* var0 = func_0202ae24();
-    struct Struct_ov017_021d0b30_2 var1;
-    struct Struct_ov017_021d0b30* var2 = &var1.unknown_4_;
+    void* packetQueue = func_0202ae24();
+    struct Struct_ov017_021d0b30_2 packet;
+    struct Struct_ov017_021d0b30* body = &packet.body_4_;
 
-    var1.unknown_0_ = 0x2a;
-    var2->unknown_0_ = arg0;
-    var2->unknown_2_ = arg1;
-    if (arg2 != 0) {
-        strcpy(var2->unknown_4_, arg2);
+    packet.kind_0_ = 0x2a;
+    body->progressCode_0_ = progressCode;
+    body->joiningPlayerIndex_2_ = joiningPlayerIndex;
+    if (joiningPlayerName != 0) {
+        strcpy(body->joiningPlayerName_4_, joiningPlayerName);
     }
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 
-    if (arg0 != 0) return;
+    if (progressCode != 0) return;
 
-    unsigned char* var3 = (unsigned char*)GetGameResources();
-    unsigned char* var4 = var3 + Enum_ov017_021d0b30_860 + 0x4000 + arg1 * Enum_ov017_021d0b30_48;
-    if (var4 == 0) return;
+    unsigned char* gameResources = (unsigned char*)GetGameResources();
+    unsigned char* storedName = gameResources + Enum_ov017_021d0b30_860 + 0x4000 + joiningPlayerIndex * Enum_ov017_021d0b30_48;
+    if (storedName == 0) return;
 
 #if defined(jpn)
-    strcpy((char*)var4, arg2);
+    strcpy((char*)storedName, joiningPlayerName);
 
 #else
-    char var5[Enum_ov017_021d0b30_48];
-    __clear(var5, Enum_ov017_021d0b30_48);
-    func_02042764(arg2, var5, 1);
-    strcpy((char*)var4, var5);
+    char decodedName[Enum_ov017_021d0b30_48];
+    __clear(decodedName, Enum_ov017_021d0b30_48);
+    func_02042764(joiningPlayerName, decodedName, 1);
+    strcpy((char*)storedName, decodedName);
 
 #endif
 }

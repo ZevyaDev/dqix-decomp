@@ -12,7 +12,7 @@ extern "C" void func_ov017_021a1114(char* arg0);
 extern "C" void func_ov017_021a0d6c(char* arg0);
 
 extern "C" void func_ov017_021a0630(char* arg0);
-extern "C" void func_ov017_021a07f4(char* arg0);
+extern "C" void CreateLayoutAllocators_ov017_021a07f4(char* gameResources);
 extern "C" void func_ov017_021a09c8(char* arg0);
 extern "C" void func_ov017_021a0c0c(char* arg0);
 extern "C" void func_ov017_021a0dd0(char* arg0);
@@ -67,7 +67,7 @@ extern "C" ARM void SwitchAllocatorLayout_ov017_0219de70(char* gameResources, vo
 
 	switch (newLayout) {
 	case 0: func_ov017_021a0630(gameResources); break;
-	case 1: func_ov017_021a07f4(gameResources); break;
+	case 1: CreateLayoutAllocators_ov017_021a07f4(gameResources); break;
 	case 3: func_ov017_021a0dd0(gameResources); break;
 	case 4: func_ov017_021a0fa4(gameResources); break;
 	case 2: func_ov017_021a09c8(gameResources); break;

@@ -25,7 +25,7 @@ extern "C" int func_020bbdcc(int arg0);
 extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" int SetScreenPower_020cedc0(int isOn);
 extern "C" int GetResources_0200fb8c(int* gameState);
-extern "C" void func_ov017_02199e98(void* arg0);
+extern "C" void CloseGestureMenu_ov017_02199e98(void* gameResources);
 extern "C" int func_020cede0(void);
 
 // USA: UpdateLidSleep_02012de8
@@ -55,7 +55,7 @@ extern "C" ARM void UpdateLidSleep_02012de8(void) {
         {
             int gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
             if (gameResources == 0) return;
-            func_ov017_02199e98((void*)gameResources);
+            CloseGestureMenu_ov017_02199e98((void*)gameResources);
         }
         return;
     }

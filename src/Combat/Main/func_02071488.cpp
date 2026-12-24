@@ -32,7 +32,7 @@ struct Struct_02071488 {
     unsigned char unknown_7_;
     unsigned char isQuestEvent_8_;
     char unknown_9_[0x46 - 0x9];
-    short unknown_46_;
+    short doneFlagOffset_46_;
 };
 
 // USA: func_02071488
@@ -53,13 +53,13 @@ extern "C" ARM int func_02071488(struct Struct_02013fb4* arg0, int arg1, int arg
     arg3->isQuestEvent_8_ = 0;
     if (arg2 >= 0x5208 && arg2 < 0x9c40) {
         arg3->unknown_7_ = 1;
-        if (arg3->unknown_46_ >= 0) {
-            arg3->unknown_46_ = arg3->unknown_46_ + data_02108d70.unknown_2_;
+        if (arg3->doneFlagOffset_46_ >= 0) {
+            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + data_02108d70.unknown_2_;
         }
     } else if (arg2 >= 0x9c40) {
         arg3->isQuestEvent_8_ = 1;
-        if (arg3->unknown_46_ >= 0) {
-            arg3->unknown_46_ = arg3->unknown_46_ + data_02108d70.unknown_6_;
+        if (arg3->doneFlagOffset_46_ >= 0) {
+            arg3->doneFlagOffset_46_ = arg3->doneFlagOffset_46_ + data_02108d70.unknown_6_;
         }
     }
 

@@ -94,7 +94,7 @@ extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, un
 extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int selectedMemberId);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
-extern "C" int func_ov017_0219bddc(unsigned char* arg0);
+extern "C" int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuestersRestLevelApplied);
 extern "C" void func_ov017_0219bf04(int arg0, int arg1);
 extern "C" void func_ov017_021c178c(unsigned char* arg0);
 extern "C" void func_ov017_021b8bb0(unsigned short arg0);
@@ -434,7 +434,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                     goto checked;
                 }
             }
-            int var41 = func_ov017_0219bddc(&var38);
+            int var41 = IsGuestZoneReloadNeeded_ov017_0219bddc(&var38);
             if (var41) {
                 func_ov017_0219bf04(0, 1);
                 eventTaskBytes[Enum_ov017_021bc77c_268] = 1;

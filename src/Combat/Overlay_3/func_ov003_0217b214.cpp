@@ -11,10 +11,10 @@ extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int window
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int func_ov003_02175f90(void* arg0);
-extern "C" void func_ov003_02177938(void* arg0);
+extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
 extern "C" void func_ov003_021749c0(char* arg0);
-extern "C" int func_ov003_021765b4(void* arg0);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
@@ -44,16 +44,16 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + 0x808));
         *(void**)(arg0 + 0xf74) = 0;
         (*(unsigned char*)(arg0 + 0xf00 + 0xbb))++;
-        func_ov003_02177938(arg0);
+        ShowShopSellFirstItems_ov003_02177938(arg0);
         func_ov003_021749c0(arg0);
         return;
     }
 
     if (var1 == 2) {
         *(void**)(arg0 + 0xf74) = arg0 + 0xf00 + 0x8e;
-        func_ov003_02177938(arg0);
+        ShowShopSellFirstItems_ov003_02177938(arg0);
         SetMenuLayoutWindowPalette_02080c68(var0, 0x15, 1);
-        if (func_ov003_021765b4(arg0)) {
+        if (IsShopConfirmPressed_ov003_021765b4(arg0)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + 0x808));
             *(void**)(arg0 + 0xf74) = 0;
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             *(short*)(arg0 + 0xf00 + 0xb6) = 1;
             return;
         }
-        if (func_ov003_021766e8(arg0)) {
+        if (IsShopCancelPressed_ov003_021766e8(arg0)) {
             CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var0, 0);
             *(unsigned char*)(arg0 + 0xf00 + 0xba) = 3;
             *(unsigned char*)(arg0 + 0xf00 + 0xbb) = 0;
@@ -105,16 +105,16 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + 0x88c));
         *(void**)(arg0 + 0xff8) = 0;
         (*(unsigned char*)(arg0 + 0x1000 + 0x3f))++;
-        func_ov003_02177938(arg0);
+        ShowShopSellFirstItems_ov003_02177938(arg0);
         func_ov003_021749c0(arg0);
         return;
     }
 
     if (var3 == 2) {
         *(void**)(arg0 + 0xff8) = arg0 + 0x1000 + 0x12;
-        func_ov003_02177938(arg0);
+        ShowShopSellFirstItems_ov003_02177938(arg0);
         SetMenuLayoutWindowPalette_02080c68(var2, 0x15, 1);
-        if (func_ov003_021765b4(arg0)) {
+        if (IsShopConfirmPressed_ov003_021765b4(arg0)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + 0x88c));
             *(void**)(arg0 + 0xff8) = 0;
@@ -134,7 +134,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
             *(short*)(arg0 + 0x1000 + 0x3a) = 1;
             return;
         }
-        if (func_ov003_021766e8(arg0)) {
+        if (IsShopCancelPressed_ov003_021766e8(arg0)) {
             CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var2, 0);
             *(unsigned char*)(arg0 + 0x1000 + 0x3e) = 3;
             *(unsigned char*)(arg0 + 0x1000 + 0x3f) = 0;

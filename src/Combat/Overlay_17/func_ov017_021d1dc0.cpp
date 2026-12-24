@@ -20,36 +20,36 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d1dc0 {
-	short unknown_0_;
-	short unknown_2_;
-	short unknown_4_;
-	short unknown_6_;
-	short unknown_8_;
-	short unknown_a_;
-	short unknown_c_;
+	short starflightStop_0_;
+	short zoneId_2_;
+	short eventId_4_;
+	short secondEventId_6_;
+	short positionX_8_;
+	short positionY_a_;
+	short positionZ_c_;
 };
 
 struct Struct_ov017_021d1dc0_2 {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	Struct_ov017_021d1dc0 unknown_4_;
+	Struct_ov017_021d1dc0 body_4_;
 	unsigned char unknown_12_[2];
 };
 
-// USA: func_ov017_021d1dc0
-extern "C" ARM void func_ov017_021d1dc0(unsigned short arg0, int arg1, int* arg2, int arg3, int arg4) {
+// USA: SendStarflightDestination_ov017_021d1dc0
+extern "C" ARM void SendStarflightDestination_ov017_021d1dc0(unsigned short starflightStop, int zoneId, int* position, int eventId, int secondEventId) {
 	if (!IsLocalWirelessOn_0202b7d8(func_0202ae18())) return;
 	if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)func_0202ae18()) != 0) return;
-	void* var0 = func_0202ae24();
+	void* packetQueue = func_0202ae24();
 
-	struct Struct_ov017_021d1dc0_2 var1;
-	var1.unknown_0_ = 0xb5;
-	var1.unknown_4_.unknown_0_ = arg0;
-	var1.unknown_4_.unknown_2_ = arg1;
-	var1.unknown_4_.unknown_4_ = arg3;
-	var1.unknown_4_.unknown_6_ = (short)arg4;
-	var1.unknown_4_.unknown_8_ = (short)(arg2[0] >> 7);
-	var1.unknown_4_.unknown_a_ = (short)(arg2[1] >> 7);
-	var1.unknown_4_.unknown_c_ = (short)(arg2[2] >> 7);
-	QueueOutgoingPacket_0205e330(var0, &var1, 0);
+	struct Struct_ov017_021d1dc0_2 packet;
+	packet.kind_0_ = 0xb5;
+	packet.body_4_.starflightStop_0_ = starflightStop;
+	packet.body_4_.zoneId_2_ = zoneId;
+	packet.body_4_.eventId_4_ = eventId;
+	packet.body_4_.secondEventId_6_ = (short)secondEventId;
+	packet.body_4_.positionX_8_ = (short)(position[0] >> 7);
+	packet.body_4_.positionY_a_ = (short)(position[1] >> 7);
+	packet.body_4_.positionZ_c_ = (short)(position[2] >> 7);
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

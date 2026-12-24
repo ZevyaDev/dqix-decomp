@@ -8,26 +8,26 @@ extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int member
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" void* GetParty_02010828(GameState* gameState);
 
-// USA: func_ov017_02191484
-extern "C" ARM void func_ov017_02191484(unsigned char* arg0) {
+// USA: RemoveNPCCompanions_ov017_02191484
+extern "C" ARM void RemoveNPCCompanions_ov017_02191484(unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_02191484_2976=0x980};
 #else
  enum {Enum_ov017_02191484_2976=0xba0};
 #endif
-    GameState* var0 = GameState::GetInstance();
-    int var1 = ((int)GetGameResources());
-    for (int var2 = 0; var2 < 4; var2++) {
-        GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
-        if (var3) {
-            if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)var3)) {
-                RemovePartyMember_ov017_02190264((void*)var1, var2);
+    GameState* gameState = GameState::GetInstance();
+    int fetchedGameResources = ((int)GetGameResources());
+    for (int i = 0; i < 4; i++) {
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+        if (partyMember) {
+            if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)partyMember)) {
+                RemovePartyMember_ov017_02190264((void*)fetchedGameResources, i);
             }
         }
     }
-    ClearGameObjectByIndex_0200fd48(var0, 0xce);
-    unsigned char* var4 = (unsigned char*)GetParty_02010828(var0);
-    var4[0xf7d] = 0;
-    unsigned char* var5 = *(unsigned char**)(arg0 + 0x3000 + Enum_ov017_02191484_2976);
-    var5[0xb] = 0;
+    ClearGameObjectByIndex_0200fd48(gameState, 0xce);
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    party[0xf7d] = 0;
+    unsigned char* companionLoadTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_02191484_2976);
+    companionLoadTask[0xb] = 0;
 }

@@ -44,8 +44,8 @@ int GetHaloObject_ov017_021bdbcc(GameResources*);
 void UpdateMessageWindowGraphics_020439b0(MessageWindow_02045cac*, int);
 }
 
-// JPN: func_ov023_021e4bc8
-extern "C" ARM void func_ov023_021e4bc8(Struct_ov023_021e4bc8_4* arg0) {
+// JPN: ConvertEquipMenuMemberTexts_ov023_021e49a4
+extern "C" ARM void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e4bc8_4* arg0) {
     Struct_0201099c_3* var0;
     GameState* var1 = GameState::GetInstance();
     MessageWindow_02045cac* var2 = GetMessageWindow_020421a0();

@@ -4,7 +4,7 @@
 #include "Resource/StringList.h"
 
 extern "C" int ParseDecimal_02005a94(signed char* string);
-extern "C" void func_ov023_021e0f44(void* arg0);
+extern "C" void DrawItemInfoPanelMonsters_ov023_021e0f44(void* panel);
 
 struct Struct_020534ac;
 
@@ -89,7 +89,7 @@ extern "C" ARM int func_ov023_021e0c80(void* arg0) {
     }
 
     if (*(short*)((char*)arg0 + 0xc2) <= 0) {
-        func_ov023_021e0f44(arg0);
+        DrawItemInfoPanelMonsters_ov023_021e0f44(arg0);
         return -1;
     }
 
@@ -120,7 +120,7 @@ extern "C" ARM int func_ov023_021e0c80(void* arg0) {
 
     ((BackgroundLoader*)(var17))->RemoveTask((int)(*(int*)((char*)arg0 + Enum_ov023_021e0c80_1872)));
     *(int*)((char*)arg0 + Enum_ov023_021e0c80_1872) = -1;
-    func_ov023_021e0f44(arg0);
+    DrawItemInfoPanelMonsters_ov023_021e0f44(arg0);
     return -1;
 
 retf_021e0c80:

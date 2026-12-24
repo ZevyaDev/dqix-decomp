@@ -30,7 +30,7 @@ struct Struct_ov025_021ea604_3 {
     char unknown_739_[0xf];
     unsigned short unknown_748_;
 };
-struct Struct_ov023_021f2a48 { char unknown_0_[0x28]; short unknown_28_; };
+struct Struct_ov023_021f2a48 { char statusFlags_0_[0x28]; short unknown_28_; };
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" BattleAction_ov000_0215440c* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);

@@ -12,8 +12,8 @@ struct StringList_02072a68_2 {
 };
 struct Struct_ov023_021ed7e0 {
     unsigned int unknown_0_0_ : 11;
-    unsigned int unknown_1_3_ : 7;
-    unsigned int unknown_2_2_ : 7;
+    unsigned int firstDropCount_1_3_ : 7;
+    unsigned int secondDropCount_2_2_ : 7;
     unsigned int unknown_3_1_ : 7;
 };
 struct SoundEffectManager_02108760;
@@ -26,7 +26,7 @@ struct Struct_ov023_021f2248_5 {
 };
 struct Struct_020a95a4_8 {
     char unknown_0_[0x678];
-    Struct_0206f01c_2 unknown_678_;
+    Struct_0206f01c_2 monsterTable_678_;
 };
 struct Struct_ov023_021f2248_6 {
     char unknown_0_[0x21c];
@@ -94,7 +94,7 @@ extern "C" ARM int func_ov023_021f2248(Struct_ov023_021f2248_6* arg0) {
         GameObject* var8 = var0->GetProtagonist();
         if (!var8) return arg0->unknown_e28_;
         char* var9 = ((Struct_ov023_021f2248*)var8)->unknown_134_;
-        var10 = FindMonsterData_0206f4f0(&arg0->unknown_21c_->unknown_678_, (short)var4);
+        var10 = FindMonsterData_0206f4f0(&arg0->unknown_21c_->monsterTable_678_, (short)var4);
         if (!var10) return arg0->unknown_e28_;
         char* var19 = var10->unknown_0_;
         char var11[0x40] = {0};
@@ -123,8 +123,8 @@ extern "C" ARM int func_ov023_021f2248(Struct_ov023_021f2248_6* arg0) {
             short var16 = var10->unknown_10_;
             if (GetDefeatedMonsterListEntries_020ac020(0, &var16, (int*)&var15, 1)) {
                 switch (arg0->unknown_5ac0_[var1->unknown_e4_].unknown_4_) {
-                case 1: { unsigned int var17 = var15.unknown_1_3_ + 1; if (var17 > 99) var17 = 99; var15.unknown_1_3_ = var17; break; }
-                case 2: { unsigned int var18 = var15.unknown_2_2_ + 1; if (var18 > 99) var18 = 99; var15.unknown_2_2_ = var18; break; }
+                case 1: { unsigned int var17 = var15.firstDropCount_1_3_ + 1; if (var17 > 99) var17 = 99; var15.firstDropCount_1_3_ = var17; break; }
+                case 2: { unsigned int var18 = var15.secondDropCount_2_2_ + 1; if (var18 > 99) var18 = 99; var15.secondDropCount_2_2_ = var18; break; }
                 }
                 func_020abe84(0, &var16, &var15, 1);
             }

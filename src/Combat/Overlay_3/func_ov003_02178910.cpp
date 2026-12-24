@@ -74,8 +74,8 @@ extern "C" void func_ov003_021748c4(unsigned char* arg0);
 extern "C" void func_ov003_021785d4(unsigned char* arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 extern "C" void DrawItemInfoPanelStats_ov023_021ddf5c(void* panel);
-extern "C" int func_ov003_021765b4(void* arg0);
-extern "C" int func_ov003_021766e8(void* arg0);
+extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
+extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern "C" ARM int func_ov003_021764f4(unsigned char* arg0);
 extern "C" int func_ov003_021784bc(void* arg0, int arg1, unsigned int arg2, int arg3);
 extern "C" void func_ov003_02176468(unsigned char* arg0);
@@ -84,7 +84,7 @@ extern "C" void func_ov003_0217726c(char* arg0);
 extern "C" void func_ov003_02177300(char* arg0);
 extern "C" void func_ov003_02177410(void* arg0);
 extern "C" void ShowShopMemberEquipComparison_ov003_02177550(void* shop);
-extern "C" void func_ov003_02177820(char* arg0);
+extern "C" void ShowShopMemberList_ov003_02177820(char* shop);
 extern "C" int func_ov003_02178218(void* arg0);
 extern "C" int func_ov003_021782a0(struct MenuLayout_0207fdcc_2* arg0);
 extern "C" void func_ov003_02175cb0(char* arg0, int arg1);
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         signed char memberIndex = -1;
         *(signed char*)(shop + (0x7b6 - Enum_ov003_02178910_0)) = memberIndex;
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)(shop + 0x3c), *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)));
-        int isConfirmed = func_ov003_021765b4(shop);
+        int isConfirmed = IsShopConfirmPressed_ov003_021765b4(shop);
         if (isConfirmed != 0 && previousItemId == *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0))) {
             *(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)) = 1;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x2000;
             return;
         }
-        int isCancelled = func_ov003_021766e8(shop);
+        int isCancelled = IsShopCancelPressed_ov003_021766e8(shop);
         if (isCancelled == 0) return;
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = 0;
@@ -476,7 +476,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             inline_ov003_02178910(shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)));
         }
 
-        int isConfirmed = func_ov003_021765b4(shop);
+        int isConfirmed = IsShopConfirmPressed_ov003_021765b4(shop);
         if (isConfirmed != 0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
@@ -519,7 +519,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             return;
         }
 
-        int isCancelled = func_ov003_021766e8(shop);
+        int isCancelled = IsShopCancelPressed_ov003_021766e8(shop);
         if (isCancelled == 0) return;
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = 0;
@@ -549,7 +549,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         *(short*)((char*)menuLayout + Enum_ov003_02178910_54) = *(short*)(shop + (0x1000 + 0xa - Enum_ov003_02178910_0));
         SetMenuLayoutWindowCursorMark_02081ea4(menuLayout, *(short*)(shop + (0xf00 + 0xfe - Enum_ov003_02178910_0)), 0);
         SetMenuLayoutWindowPalette_02080c68(menuLayout, *(short*)(shop + (0xf00 + 0xfe - Enum_ov003_02178910_0)), 0);
-        func_ov003_02177820((char*)shop);
+        ShowShopMemberList_ov003_02177820((char*)shop);
         short firstSelectableTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short*)(shop + (0xf00 + 0xfe - Enum_ov003_02178910_0)));
         short rowIndex = *(short*)(shop + (0x1000 + 0xa - Enum_ov003_02178910_0)) - firstSelectableTextId;
         int memberIndex = ((int*)(shop + (0x1000 + 0x1c - Enum_ov003_02178910_0)))[rowIndex];
@@ -563,7 +563,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
 
     if (step == 0xc) {
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = shop + (0x1000 + 0xa - Enum_ov003_02178910_0);
-        int isConfirmed = func_ov003_021765b4(shop);
+        int isConfirmed = IsShopConfirmPressed_ov003_021765b4(shop);
         if (isConfirmed != 0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
@@ -642,7 +642,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             return;
         }
 
-        int isCancelled = func_ov003_021766e8(shop);
+        int isCancelled = IsShopCancelPressed_ov003_021766e8(shop);
         if (isCancelled == 0) return;
         CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));

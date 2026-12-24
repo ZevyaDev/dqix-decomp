@@ -146,7 +146,7 @@ void* func_0202ae18(void);
 int IsNotLocalWirelessGuest_0202c508(void* wireless);
 unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-void func_ov001_0215ab54(int arg0, int arg1, int arg2);
+void BindEventActor_ov001_0215ab54(int objectType, int objectIndex, int actorIndex);
 struct Struct_ov001_021539d8* FindNPCById_0203df78(void* npcManager, int id);
 int FindNPCIndexById_0203dfdc(void* npcManager, int id);
 void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, struct Struct_ov001_021539d8_11* object);
@@ -264,9 +264,9 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 break;
             }
             if ((eventTask->unknown_f8_0_ & 0x10) || !(*member->pStatus_130_ & 1)) {
-                func_ov001_0215ab54(4, 0, actorEntry->actorIndex_1_);
+                BindEventActor_ov001_0215ab54(4, 0, actorEntry->actorIndex_1_);
             } else if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
-                func_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
+                BindEventActor_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
             } else {
                 int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
                 int i;
@@ -274,7 +274,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                     if (protagonistIndex != i) {
                         member = (struct Struct_ov001_021539d8_11*)gameState->GetPartyMemberByIndex(i);
                         if (member != 0 && (member->unknown_0_ & 0x1000) && !(*member->pStatus_130_ & 1)) {
-                            func_ov001_0215ab54(5, i, actorEntry->actorIndex_1_);
+                            BindEventActor_ov001_0215ab54(5, i, actorEntry->actorIndex_1_);
                             break;
                         }
                     }
@@ -287,16 +287,16 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             break;
         }
         case 1:
-            func_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(5, GetOwnPartyLeaderObjectIndex_020100b0(gameState), actorEntry->actorIndex_1_);
             break;
         case 9:
         case 11:
         case 12:
         case 13:
-            func_ov001_0215ab54(5, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(5, actorEntry->index_2_, actorEntry->actorIndex_1_);
             break;
         case 10:
-            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
             break;
         case 4: {
             struct Struct_ov001_021539d8* modelNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
@@ -304,7 +304,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                 modelNPC->pModelObject_18_->unknown_d4_0_ = 1;
                 SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, modelNPC->pModelObject_18_);
                 modelNPC->flags_0_ |= 0x10000;
-                func_ov001_0215ab54(6, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);
+                BindEventActor_ov001_0215ab54(6, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);
             }
             break;
         }
@@ -403,7 +403,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
                     }
                 }
             }
-            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
             loader->RemoveTask(actorEntry->loadTaskId_2c_);
             actorEntry->unknown_31_ = 1;
             break;
@@ -412,7 +412,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             struct Struct_ov001_021539d8* spriteNPC = FindNPCById_0203df78(npcManager, actorEntry->npcId_8_);
             if (spriteNPC != 0 && spriteNPC->pSprite_14_ != 0) {
                 spriteNPC->flags_0_ |= 0x10000;
-                func_ov001_0215ab54(2, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);
+                BindEventActor_ov001_0215ab54(2, FindNPCIndexById_0203dfdc(npcManager, actorEntry->npcId_8_), actorEntry->actorIndex_1_);
             }
             break;
         }
@@ -467,7 +467,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             if (actorEntry->index_2_ != -1) {
                 SetNPCByIndex_0203dd10(npcManager, actorEntry->index_2_, npc);
                 npc->flags_0_ |= 0x10000;
-                func_ov001_0215ab54(2, actorEntry->index_2_, actorEntry->actorIndex_1_);
+                BindEventActor_ov001_0215ab54(2, actorEntry->index_2_, actorEntry->actorIndex_1_);
                 loader->RemoveTask(actorEntry->loadTaskId_2c_);
                 actorEntry->unknown_31_ = 1;
             }
@@ -525,7 +525,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             _ZN8Object3D8SetScaleEiii(object, 0x10a, 0x10a, 0x10a);
             _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
             SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
-            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
             loader->RemoveTask(actorEntry->loadTaskId_2c_);
             actorEntry->unknown_31_ = 1;
             break;
@@ -556,7 +556,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             _ZN8Object3D8SetScaleEiii(object, 0x10a, 0x10a, 0x10a);
             _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
             SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
-            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
             loader->RemoveTask(actorEntry->loadTaskId_2c_);
             actorEntry->unknown_31_ = 1;
             break;
@@ -593,7 +593,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             _ZN8Object3D21MaybeSetBCFGAnimationEii(object, 0, 0);
             SetGameObjectByIndex_0200fd38(gameState, actorEntry->index_2_, object);
             _ZN8Object3D10MakeHiddenEv(object);
-            func_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
+            BindEventActor_ov001_0215ab54(1, actorEntry->index_2_, actorEntry->actorIndex_1_);
             loader->RemoveTask(actorEntry->loadTaskId_2c_);
             actorEntry->unknown_31_ = 1;
             break;

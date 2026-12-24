@@ -89,7 +89,7 @@ struct Struct_ov000_0217964c_3 {
 };
 
 struct Struct_ov023_021f2a48_4 {
-    char unknown_0_[0x5c];
+    char pSingularText_0_[0x5c];
     char* pTextBuffer_5c_;
 };
 

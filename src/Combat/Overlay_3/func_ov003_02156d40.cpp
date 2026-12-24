@@ -12,7 +12,7 @@ void CloseMenuLayoutWindows_0207fe44(void *);
 void *GetParty_02010828(void *);
 int func_ov003_02155208(void *);
 void func_ov003_02155580(void *, int);
-int func_ov003_02155618(void *);
+int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 int func_ov003_02155fc0(void *, int);
 void func_ov003_02158334(void *);
 }
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         return;
     }
     if (arg0->unknown_1f9_ == 1) {
-        int var3 = func_ov003_02155618(arg0);
+        int var3 = UpdateAbbeyYesNoChoice_ov003_02155618(arg0);
         if (var3 != -1) {
             if (var3 == 1) {
                 if (arg0->unknown_1fb_ == 0) {

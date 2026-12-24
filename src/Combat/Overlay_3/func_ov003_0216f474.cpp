@@ -3,7 +3,7 @@
 
 extern "C" char *GetMessageWindow_020421a0(void);
 extern "C" char *GetZone3D_02012fe4(void);
-extern "C" void func_ov003_0216fc58(void *arg0, int arg1, int arg2);
+extern "C" void OpenGuestMenu_ov003_0216fc58(void *guestList, int isInRoyalSuite, int entryIndex);
 extern "C" void func_ov003_0216ff90(void *arg0);
 extern "C" void func_ov003_0216fe74(void *arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov003_02170960(void *arg0, int arg1, void *arg2);
@@ -38,7 +38,7 @@ extern int gSoundEffectManager_02108760;
 
 struct Struct_ov003_0216f474 {
     unsigned char unknown_0_[0x16];
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
 };
 
 struct Struct_ov003_0216f474_2 {
@@ -55,34 +55,34 @@ struct Struct_ov003_0216f474_2 {
 struct Struct_ov003_0216f474_3 {
     char unknown_0_[0xc];
     unsigned int unknown_c_0_ : 4;
-    unsigned int unknown_c_4_ : 4;
+    unsigned int suiteNumber_c_4_ : 4;
     unsigned int unknown_d_0_ : 22;
-    unsigned int unknown_f_6_ : 1;
+    unsigned int isDrawnFromAppearance_f_6_ : 1;
     unsigned int unknown_f_7_ : 1;
     char unknown_10_[0xe8 - 0x10];
 };
 
 struct Struct_ov003_0216f474_4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    signed char unknown_2_;
+    unsigned char page_0_;
+    unsigned char state_1_;
+    signed char step_2_;
     char unknown_3_;
     char unknown_4_[2];
-    signed char unknown_6_;
-    signed char unknown_7_;
-    signed char unknown_8_;
-    signed char unknown_9_;
-    signed char unknown_a_;
+    signed char cursorRow_6_;
+    signed char touchedRow_7_;
+    signed char menuCursorIndex_8_;
+    signed char touchedMenuIndex_9_;
+    signed char isRemovalConfirmed_a_;
     char unknown_b_;
-    short unknown_c_;
-    short unknown_e_;
+    short touchedGroupId_c_;
+    short pressedGroupId_e_;
     char unknown_10_[0x20 - 0x10];
-    unsigned short unknown_20_;
+    unsigned short flags_20_;
     char unknown_22_[0xd4 - 0x22];
-    Struct_ov003_0216efdc_2 *unknown_d4_;
+    Struct_ov003_0216efdc_2 *pLayout_d4_;
     char unknown_d8_[0xf4 - 0xd8];
-    Struct_ov003_0216f474_3 *unknown_f4_[30];
-    int unknown_16c_;
+    Struct_ov003_0216f474_3 *pGuests_f4_[30];
+    int hasMovedGuest_16c_;
 };
 
 #if defined(jpn)
@@ -91,213 +91,213 @@ enum { Enum_ov003_0216f474_2112 = 0x860 };
 enum { Enum_ov003_0216f474_2112 = 0x840 };
 #endif
 
-// USA: func_ov003_0216f474
-extern "C" ARM void func_ov003_0216f474(Struct_ov003_0216f474_4 *arg0) {
-    char *var0;
-    Struct_ov003_0216f474_2 *var1;
-    var1    = (Struct_ov003_0216f474_2 *) GetMessageWindow_020421a0();
-    var0      = GetZone3D_02012fe4();
-    int var2 = arg0->unknown_2_;
-    if (var2 == 0) {
-        if (arg0->unknown_d4_ != 0) {
-            Struct_ov003_0216f474 *var3 = func_ov003_0216f414(arg0->unknown_d4_, 0x19);
-            if (var3 != 0) {
-                var3->unknown_16_ &= ~2;
+// USA: UpdateGuestMenu_ov003_0216f474
+extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *guestList) {
+    char *zone;
+    Struct_ov003_0216f474_2 *messageWindow;
+    messageWindow    = (Struct_ov003_0216f474_2 *) GetMessageWindow_020421a0();
+    zone      = GetZone3D_02012fe4();
+    int step = guestList->step_2_;
+    if (step == 0) {
+        if (guestList->pLayout_d4_ != 0) {
+            Struct_ov003_0216f474 *layoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x19);
+            if (layoutGroup != 0) {
+                layoutGroup->flags_16_ &= ~2;
             }
-            var3 = func_ov003_0216f414(arg0->unknown_d4_, 0x1a);
-            if (var3 != 0) {
-                var3->unknown_16_ |= 2;
+            layoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x1a);
+            if (layoutGroup != 0) {
+                layoutGroup->flags_16_ |= 2;
             }
         }
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-        Struct_ov003_0216f474_3 *var4 = arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_];
-        if (var4->unknown_c_4_ == 9 || var4->unknown_c_4_ == 0xa) {
-            func_ov003_0216fc58(arg0, 1, 0);
+        Struct_ov003_0216f474_3 *menuGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
+        if (menuGuest->suiteNumber_c_4_ == 9 || menuGuest->suiteNumber_c_4_ == 0xa) {
+            OpenGuestMenu_ov003_0216fc58(guestList, 1, 0);
         } else {
-            func_ov003_0216fc58(arg0, 0, 0);
+            OpenGuestMenu_ov003_0216fc58(guestList, 0, 0);
         }
-        arg0->unknown_2_ = 1;
-    } else if (var2 == 1) {
-        Struct_ov003_0216f474_3 *var5 = arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_];
+        guestList->step_2_ = 1;
+    } else if (step == 1) {
+        Struct_ov003_0216f474_3 *cursorGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
         if (g_keyManager.TestKeysPressed(0x80) != 0) {
-            arg0->unknown_8_ = arg0->unknown_8_ + 1;
-            if (arg0->unknown_8_ > 2) {
-                arg0->unknown_8_ = 0;
+            guestList->menuCursorIndex_8_ = guestList->menuCursorIndex_8_ + 1;
+            if (guestList->menuCursorIndex_8_ > 2) {
+                guestList->menuCursorIndex_8_ = 0;
             }
-            arg0->unknown_9_ = -1;
+            guestList->touchedMenuIndex_9_ = -1;
         } else if (g_keyManager.TestKeysPressed(0x40) != 0) {
-            arg0->unknown_8_ = arg0->unknown_8_ - 1;
-            if (arg0->unknown_8_ < 0) {
-                arg0->unknown_8_ = 2;
+            guestList->menuCursorIndex_8_ = guestList->menuCursorIndex_8_ - 1;
+            if (guestList->menuCursorIndex_8_ < 0) {
+                guestList->menuCursorIndex_8_ = 2;
             }
-            arg0->unknown_9_ = -1;
+            guestList->touchedMenuIndex_9_ = -1;
         }
-        int var6 = -2;
-        if (arg0->unknown_e_ <= 0x18) {
-            if (arg0->unknown_e_ >= 0x16) {
-                var6 = arg0->unknown_e_ - 0x16;
+        int pressedMenuIndex = -2;
+        if (guestList->pressedGroupId_e_ <= 0x18) {
+            if (guestList->pressedGroupId_e_ >= 0x16) {
+                pressedMenuIndex = guestList->pressedGroupId_e_ - 0x16;
             }
         }
         if (g_keyManager.TestKeysPressed(2) != 0) {
-            arg0->unknown_7_ = -1;
-            func_ov003_0216ff90(arg0);
-            arg0->unknown_1_  = 2;
-            arg0->unknown_2_ = 0;
+            guestList->touchedRow_7_ = -1;
+            func_ov003_0216ff90(guestList);
+            guestList->state_1_  = 2;
+            guestList->step_2_ = 0;
         } else {
-            if (g_keyManager.TestKeysPressed(0x401) != 0 || var6 == arg0->unknown_9_) {
-                switch (arg0->unknown_8_) {
+            if (g_keyManager.TestKeysPressed(0x401) != 0 || pressedMenuIndex == guestList->touchedMenuIndex_9_) {
+                switch (guestList->menuCursorIndex_8_) {
                     case 0:
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                        func_ov003_0216ff90(arg0);
-                        arg0->unknown_2_ = 2;
+                        func_ov003_0216ff90(guestList);
+                        guestList->step_2_ = 2;
                         break;
                     case 1:
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                        func_ov003_0216ff90(arg0);
-                        arg0->unknown_2_ = 3;
+                        func_ov003_0216ff90(guestList);
+                        guestList->step_2_ = 3;
                         break;
                     case 2:
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                        func_ov003_0216ff90(arg0);
-                        arg0->unknown_7_  = -1;
-                        arg0->unknown_1_  = 2;
-                        arg0->unknown_2_ = 0;
+                        func_ov003_0216ff90(guestList);
+                        guestList->touchedRow_7_  = -1;
+                        guestList->state_1_  = 2;
+                        guestList->step_2_ = 0;
                         break;
                 }
             }
         }
-        if (arg0->unknown_c_ <= 0x18 && arg0->unknown_c_ >= 0x16) {
-            arg0->unknown_8_ = arg0->unknown_c_ - 0x16;
-            if (arg0->unknown_9_ != arg0->unknown_8_) {
-                arg0->unknown_9_ = arg0->unknown_8_;
+        if (guestList->touchedGroupId_c_ <= 0x18 && guestList->touchedGroupId_c_ >= 0x16) {
+            guestList->menuCursorIndex_8_ = guestList->touchedGroupId_c_ - 0x16;
+            if (guestList->touchedMenuIndex_9_ != guestList->menuCursorIndex_8_) {
+                guestList->touchedMenuIndex_9_ = guestList->menuCursorIndex_8_;
             }
         }
-        if (var5->unknown_c_4_ == 9 || var5->unknown_c_4_ == 0xa) {
-            func_ov003_0216fe74(arg0, 1, arg0->unknown_8_, arg0->unknown_9_);
+        if (cursorGuest->suiteNumber_c_4_ == 9 || cursorGuest->suiteNumber_c_4_ == 0xa) {
+            func_ov003_0216fe74(guestList, 1, guestList->menuCursorIndex_8_, guestList->touchedMenuIndex_9_);
         } else {
-            func_ov003_0216fe74(arg0, 0, arg0->unknown_8_, arg0->unknown_9_);
+            func_ov003_0216fe74(guestList, 0, guestList->menuCursorIndex_8_, guestList->touchedMenuIndex_9_);
         }
-    } else if (var2 == 2) {
-        Struct_ov003_0216f474_3 *var7 = arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_];
+    } else if (step == 2) {
+        Struct_ov003_0216f474_3 *movedGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
 #if defined(jpn)
-        SetMessageString_02046574((Struct_02046574_2 *) var1, 0, (char *) var7);
+        SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) movedGuest);
 #endif
-        if (var7->unknown_c_4_ == 9 || var7->unknown_c_4_ == 0xa) {
-            REGION_NOTIFY(arg0, 0x25, var7);
-            var1->isOpen_998_   = 1;
-            Struct_ov003_0216f474_3 var8 = *var7;
-            func_02098970((Struct_02098970 *) (var0 + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) var7);
-            func_ov003_02170898(arg0);
-            func_ov003_02170688(arg0);
-            func_ov003_0216fb6c(var0 + Enum_ov003_0216f474_2112);
-            func_02098630(var0 + Enum_ov003_0216f474_2112, &var8, 0, 0);
-            func_ov003_0216fb6c(var0 + Enum_ov003_0216f474_2112);
-            func_ov003_02170898(arg0);
-            func_ov003_02170688(arg0);
-            arg0->unknown_16c_ = 1;
-            arg0->unknown_20_ |= 8;
-            arg0->unknown_2_ = 0x64;
+        if (movedGuest->suiteNumber_c_4_ == 9 || movedGuest->suiteNumber_c_4_ == 0xa) {
+            REGION_NOTIFY(guestList, 0x25, movedGuest);
+            messageWindow->isOpen_998_   = 1;
+            Struct_ov003_0216f474_3 guestCopy = *movedGuest;
+            func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) movedGuest);
+            func_ov003_02170898(guestList);
+            func_ov003_02170688(guestList);
+            func_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
+            func_02098630(zone + Enum_ov003_0216f474_2112, &guestCopy, 0, 0);
+            func_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
+            func_ov003_02170898(guestList);
+            func_ov003_02170688(guestList);
+            guestList->hasMovedGuest_16c_ = 1;
+            guestList->flags_20_ |= 8;
+            guestList->step_2_ = 0x64;
         } else {
-            int var9 = func_02098e70((Struct_02098e70 *) (var0 + Enum_ov003_0216f474_2112));
-            int var10 = func_02098eac((Struct_02098eac *) (var0 + Enum_ov003_0216f474_2112));
-            if (var9 + var10 >= 6) {
-                REGION_NOTIFY(arg0, 0x21, var7);
-                var1->isOpen_998_ = 1;
-                arg0->unknown_2_    = 0x64;
+            int firstRoyalSuiteGuestCount = func_02098e70((Struct_02098e70 *) (zone + Enum_ov003_0216f474_2112));
+            int secondRoyalSuiteGuestCount = func_02098eac((Struct_02098eac *) (zone + Enum_ov003_0216f474_2112));
+            if (firstRoyalSuiteGuestCount + secondRoyalSuiteGuestCount >= 6) {
+                REGION_NOTIFY(guestList, 0x21, movedGuest);
+                messageWindow->isOpen_998_ = 1;
+                guestList->step_2_    = 0x64;
             } else {
-                REGION_NOTIFY(arg0, 0x23, var7);
-                var1->isOpen_998_ = 1;
-                if (var10 > var9) {
-                    var7->unknown_c_4_ = 9;
+                REGION_NOTIFY(guestList, 0x23, movedGuest);
+                messageWindow->isOpen_998_ = 1;
+                if (secondRoyalSuiteGuestCount > firstRoyalSuiteGuestCount) {
+                    movedGuest->suiteNumber_c_4_ = 9;
                 } else {
-                    var7->unknown_c_4_ = 0xa;
+                    movedGuest->suiteNumber_c_4_ = 0xa;
                 }
-                var7->unknown_f_6_ = 1;
-                func_ov003_02170898(arg0);
-                func_ov003_02170688(arg0);
-                arg0->unknown_16c_ = 1;
-                arg0->unknown_20_ |= 8;
-                arg0->unknown_2_ = 0x64;
+                movedGuest->isDrawnFromAppearance_f_6_ = 1;
+                func_ov003_02170898(guestList);
+                func_ov003_02170688(guestList);
+                guestList->hasMovedGuest_16c_ = 1;
+                guestList->flags_20_ |= 8;
+                guestList->step_2_ = 0x64;
             }
         }
-    } else if (var2 == 3) {
+    } else if (step == 3) {
 #if defined(jpn)
-        SetMessageString_02046574((Struct_02046574_2 *) var1, 0, (char *) arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_]);
-        func_ov003_021701e4(arg0, 0x26);
+        SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_]);
+        func_ov003_021701e4(guestList, 0x26);
 #else
-        func_ov003_02170960(arg0, 0x26, arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_]);
+        func_ov003_02170960(guestList, 0x26, guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_]);
 #endif
-        var1->isOpen_998_ = 1;
-        arg0->unknown_2_    = 0x65;
-    } else if (var2 == 4) {
-        if (arg0->unknown_20_ & 2) {
-            arg0->unknown_2_ = 5;
+        messageWindow->isOpen_998_ = 1;
+        guestList->step_2_    = 0x65;
+    } else if (step == 4) {
+        if (guestList->flags_20_ & 2) {
+            guestList->step_2_ = 5;
         }
-    } else if (var2 == 5) {
-        Struct_ov003_0216f474_3 *var11 = arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_];
-        if (arg0->unknown_d4_ != 0) {
-            Struct_ov003_0216f474 *var12 = func_ov003_0216f414(arg0->unknown_d4_, 0x19);
-            if (var12 != 0) {
-                var12->unknown_16_ &= ~2;
+    } else if (step == 5) {
+        Struct_ov003_0216f474_3 *leavingGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
+        if (guestList->pLayout_d4_ != 0) {
+            Struct_ov003_0216f474 *leavingLayoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x19);
+            if (leavingLayoutGroup != 0) {
+                leavingLayoutGroup->flags_16_ &= ~2;
             }
-            var12 = func_ov003_0216f414(arg0->unknown_d4_, 0x1a);
-            if (var12 != 0) {
-                var12->unknown_16_ &= ~2;
+            leavingLayoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x1a);
+            if (leavingLayoutGroup != 0) {
+                leavingLayoutGroup->flags_16_ &= ~2;
             }
-            var12 = func_ov003_0216f414(arg0->unknown_d4_, 0x1b);
-            if (var12 != 0) {
-                var12->unknown_16_ |= 2;
+            leavingLayoutGroup = func_ov003_0216f414(guestList->pLayout_d4_, 0x1b);
+            if (leavingLayoutGroup != 0) {
+                leavingLayoutGroup->flags_16_ |= 2;
             }
         }
-        if ((arg0->unknown_20_ & 0x10) == 0) {
-            if (arg0->unknown_a_ != 0) {
-                REGION_NOTIFY(arg0, 0x27, var11);
-                if (func_02098970((Struct_02098970 *) (var0 + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) var11) != 0) {
-                    func_ov003_02170898(arg0);
-                    func_ov003_02170688(arg0);
+        if ((guestList->flags_20_ & 0x10) == 0) {
+            if (guestList->isRemovalConfirmed_a_ != 0) {
+                REGION_NOTIFY(guestList, 0x27, leavingGuest);
+                if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) leavingGuest) != 0) {
+                    func_ov003_02170898(guestList);
+                    func_ov003_02170688(guestList);
                 }
-                arg0->unknown_20_ |= 8;
-                arg0->unknown_2_ = 0x65;
+                guestList->flags_20_ |= 8;
+                guestList->step_2_ = 0x65;
             } else {
-                REGION_NOTIFY(arg0, 0x28, var11);
-                arg0->unknown_2_ = 0x64;
+                REGION_NOTIFY(guestList, 0x28, leavingGuest);
+                guestList->step_2_ = 0x64;
             }
         }
-    } else if (var2 == 0x64) {
-        if (var1->messageState_9a0_ == 0 && var1->isOpen_998_ == 0) {
-            if (arg0->unknown_20_ & 8) {
-                arg0->unknown_7_ = -1;
-                arg0->unknown_20_ &= ~8;
-                arg0->unknown_1_  = 2;
-                arg0->unknown_2_ = 0;
+    } else if (step == 0x64) {
+        if (messageWindow->messageState_9a0_ == 0 && messageWindow->isOpen_998_ == 0) {
+            if (guestList->flags_20_ & 8) {
+                guestList->touchedRow_7_ = -1;
+                guestList->flags_20_ &= ~8;
+                guestList->state_1_  = 2;
+                guestList->step_2_ = 0;
             } else {
-                arg0->unknown_7_  = -1;
-                arg0->unknown_1_  = 2;
-                arg0->unknown_2_ = 0;
+                guestList->touchedRow_7_  = -1;
+                guestList->state_1_  = 2;
+                guestList->step_2_ = 0;
             }
         }
-    } else if (var2 == 0x65) {
-        if (var1->messageState_9a0_ != 0 || var1->isOpen_998_ != 0) {
+    } else if (step == 0x65) {
+        if (messageWindow->messageState_9a0_ != 0 || messageWindow->isOpen_998_ != 0) {
             return;
         }
         {
-            Struct_ov003_0216f474_3 *var13 = arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_];
-            if (GetMessageChoice_020457e0(var1) == 0) {
-                if (func_02098970((Struct_02098970 *) (var0 + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) var13) != 0) {
-                    func_ov003_02170898(arg0);
-                    func_ov003_02170688(arg0);
+            Struct_ov003_0216f474_3 *dismissedGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) dismissedGuest) != 0) {
+                    func_ov003_02170898(guestList);
+                    func_ov003_02170688(guestList);
                 }
-                arg0->unknown_20_ |= 8;
+                guestList->flags_20_ |= 8;
             }
-            if (arg0->unknown_20_ & 8) {
-                arg0->unknown_7_ = -1;
-                arg0->unknown_20_ &= ~8;
-                arg0->unknown_1_  = 2;
-                arg0->unknown_2_ = 0;
+            if (guestList->flags_20_ & 8) {
+                guestList->touchedRow_7_ = -1;
+                guestList->flags_20_ &= ~8;
+                guestList->state_1_  = 2;
+                guestList->step_2_ = 0;
             } else {
-                arg0->unknown_7_  = -1;
-                arg0->unknown_1_  = 2;
-                arg0->unknown_2_ = 0;
+                guestList->touchedRow_7_  = -1;
+                guestList->state_1_  = 2;
+                guestList->step_2_ = 0;
             }
         }
     }

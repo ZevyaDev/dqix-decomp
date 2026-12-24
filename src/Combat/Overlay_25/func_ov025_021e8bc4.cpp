@@ -17,60 +17,60 @@ struct Struct_ov001_0215bcc0;
 struct Struct_0208f410;
 
 struct Struct_ov025_021e8bc4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    struct Struct_ov025_021e8bc4* unknown_8_;
+    unsigned char recordType_0_;
+    unsigned char resourceLevel_1_;
+    unsigned short objectIndex_2_;
+    unsigned short resourceId_4_;
+    struct Struct_ov025_021e8bc4* pNext_8_;
 };
 struct Struct_ov025_021e8bc4_2 {
     char unknown_0_[0x1d8];
-    struct Struct_ov025_021e8bc4* unknown_1d8_;
+    struct Struct_ov025_021e8bc4* pFirstRecord_1d8_;
 };
 
-// USA: func_ov025_021e8bc4
-extern "C" ARM void func_ov025_021e8bc4(struct Struct_ov025_021e8bc4_2* arg0, int arg1) {
-    if (!arg0->unknown_1d8_) return;
+// USA: ReleaseBACTResourcesFromLevel_ov025_021e8bc4
+extern "C" ARM void ReleaseBACTResourcesFromLevel_ov025_021e8bc4(struct Struct_ov025_021e8bc4_2* bactResources, int minResourceLevel) {
+    if (!bactResources->pFirstRecord_1d8_) return;
 
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetEffectManager_02057924();
-    func_020100bc(var0);
+    GameState* gameState = GameState::GetInstance();
+    void* effectManager = GetEffectManager_02057924();
+    func_020100bc(gameState);
 
-    struct Struct_ov025_021e8bc4* var2 = arg0->unknown_1d8_;
-    while (var2 != 0 && arg1 <= var2->unknown_1_) {
-        switch (var2->unknown_0_) {
+    struct Struct_ov025_021e8bc4* record = bactResources->pFirstRecord_1d8_;
+    while (record != 0 && minResourceLevel <= record->resourceLevel_1_) {
+        switch (record->recordType_0_) {
         case 0: {
-            GameObject* var3 = var0->GetGameObjectByIndex(var2->unknown_2_);
-            if (var3) {
-                char* var4 = *(char**)((char*)var3 + 0x14);
-                char var5[0x28];
-                if (var4) strcpy(var5, var4);
-                unsigned char var6 = var3->obj3D_.animationFlags_;
-                unsigned int var7 = var3->obj3D_.animationTime_;
-                ((Object3D*)((struct Struct_ov001_0215bcc0*)var3))->RemoveAnimationPackageByID(var2->unknown_4_);
-                var3->obj3D_.MaybeSetRegularAnimation((char const*)var5, var6);
-                ((Object3D*)((struct Struct_0208f410*)var3))->SetCurrentAnimationTime(var7);
+            GameObject* animatedObject = gameState->GetGameObjectByIndex(record->objectIndex_2_);
+            if (animatedObject) {
+                char* currentAnimationName = *(char**)((char*)animatedObject + 0x14);
+                char animationName[0x28];
+                if (currentAnimationName) strcpy(animationName, currentAnimationName);
+                unsigned char animationFlags = animatedObject->obj3D_.animationFlags_;
+                unsigned int animationTime = animatedObject->obj3D_.animationTime_;
+                ((Object3D*)((struct Struct_ov001_0215bcc0*)animatedObject))->RemoveAnimationPackageByID(record->resourceId_4_);
+                animatedObject->obj3D_.MaybeSetRegularAnimation((char const*)animationName, animationFlags);
+                ((Object3D*)((struct Struct_0208f410*)animatedObject))->SetCurrentAnimationTime(animationTime);
             }
             break;
         }
         case 1:
-            RemoveEffectResource_02057f00(var1, var2->unknown_4_);
+            RemoveEffectResource_02057f00(effectManager, record->resourceId_4_);
             break;
         case 3:
-            SetCamera_020100c4(var0, (int)GetBattleCamera_ov000_02160f14(GetBattleScene_ov000_02160130()));
+            SetCamera_020100c4(gameState, (int)GetBattleCamera_ov000_02160f14(GetBattleScene_ov000_02160130()));
             break;
         case 4: {
-            GameObject* var8 = var0->GetGameObjectByIndex(var2->unknown_2_);
-            if (var8) {
-                ((Object3D*)((unsigned char*)var8))->Destroy();
-                ClearGameObjectByIndex_0200fd48(var0, var2->unknown_2_);
+            GameObject* spawnedObject = gameState->GetGameObjectByIndex(record->objectIndex_2_);
+            if (spawnedObject) {
+                ((Object3D*)((unsigned char*)spawnedObject))->Destroy();
+                ClearGameObjectByIndex_0200fd48(gameState, record->objectIndex_2_);
             }
             break;
         }
         default:
             break;
         }
-        var2 = var2->unknown_8_;
+        record = record->pNext_8_;
     }
-    arg0->unknown_1d8_ = var2;
+    bactResources->pFirstRecord_1d8_ = record;
 }

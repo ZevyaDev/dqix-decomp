@@ -47,8 +47,8 @@ extern "C" Struct_ov017_021c1af0_2* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void ResetEventTask_ov017_021baedc(QueueNode_0201bdac*, int);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
-extern "C" void func_ov017_021d1c2c(unsigned char, unsigned short);
-extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
+extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char, unsigned short);
+extern "C" void SendStarflightDestination_ov017_021d1dc0(unsigned short, int, int*, int, int);
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" void StartMessage_0204500c(void*, const char*, int
 #if !defined(jpn)
@@ -56,7 +56,7 @@ extern "C" void StartMessage_0204500c(void*, const char*, int
 #endif
 );
 extern "C" int func_02011b50(void*, int);
-extern "C" void func_ov017_0219c520();
+extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520();
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 
@@ -94,9 +94,9 @@ extern "C" ARM void UpdateVehicleDepartureTask_ov017_021c1af0(Struct_ov017_021c1
                 eventTask->eventId_8_ = 0x7345;
                 (*reinterpret_cast<unsigned char*>(zone->unk_276c + 0xb3)) = 1;
                 AppendToQueue_020469b4(queue, eventTask);
-                func_ov017_021d1c2c(0, 1);
+                SetStarflightStop_ov017_021d1c2c(0, 1);
                 int position[3];
-                func_ov017_021d1dc0(0, 0, position, 0x7345, 0);
+                SendStarflightDestination_ov017_021d1dc0(0, 0, position, 0x7345, 0);
             } else {
                 InitZoneEntry_02070378((char*)zoneEntry);
                 zoneEntry->isZoneChangeRequested_2_ = 1;
@@ -124,7 +124,7 @@ extern "C" ARM void UpdateVehicleDepartureTask_ov017_021c1af0(Struct_ov017_021c1
         }
     } else if (task->step_8_ == 2) {
         if (func_02011b50(gameState, 1)) {
-            func_ov017_0219c520();
+            QueueRealmOfTheMightyMenuTask_ov017_0219c520();
         }
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         ClearLoadedFontSet_02094b38(fontLoader, 0x1f9);

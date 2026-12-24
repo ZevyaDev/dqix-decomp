@@ -74,7 +74,7 @@ extern "C" int func_ov023_021f6f10(void*);
 extern "C" void func_ov023_021fb27c(void* arg0, unsigned short arg1);
 extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queue);
 extern "C" int func_ov017_021b1fd4(void* arg0);
-extern "C" void func_ov023_021fa078(void* arg0, void* arg1, unsigned short arg2, Struct_ov004_0216ed9c_2* arg3, int arg4, int arg5);
+extern "C" void StartMenuObjectMove_ov023_021fa078(void* objectMover, void* menu, unsigned short objectId, Struct_ov004_0216ed9c_2* targetPosition, int maxSpeed, int acceleration);
 extern "C" unsigned char func_ov017_021b2024(Struct_ov004_021583a8_4* arg0);
 extern "C" unsigned char func_ov017_021b2038(Struct_ov004_021583a8_5* arg0);
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
@@ -162,7 +162,7 @@ extern "C" ARM int func_ov004_0216ed9c(void* arg0) {
 
                 void* var20 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xffff);
                 if (!var20) goto spawned;
-                func_ov023_021fa078(var20, arg0, var15, &var18, 0xd000, 0xd000);
+                StartMenuObjectMove_ov023_021fa078(var20, arg0, var15, &var18, 0xd000, 0xd000);
             }
             data_ov004_02171048.unknown_4_->unknown_48_ = var16;
         }
