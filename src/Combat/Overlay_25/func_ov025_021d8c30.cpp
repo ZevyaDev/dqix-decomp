@@ -180,7 +180,7 @@ struct Struct_ov000_021537b8_6;
 
 extern "C" void* func_0202ae18(void);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
-extern "C" int func_ov000_02163524(void* arg0);
+extern "C" int GetCombatantSlots_ov000_02163524(void* battleScene);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
@@ -337,7 +337,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
     func_0202ae18();
     camera = (unsigned char*)func_020100bc(gameState);
     numberPopups = (struct Struct_0203a48c_3*)GetBattleNumberPopups_02039e70();
-    combatantSlots = func_ov000_02163524(battleScene);
+    combatantSlots = GetCombatantSlots_ov000_02163524(battleScene);
     actionData = (struct Struct_ov025_021d8c30_5*)FindActionData_02079e2c((char*)GetActionTables_020797dc(), *(short*)action);
     isSpell = 0;
     if (actionData != 0 && actionData->actionType_19_4_ == 2) {

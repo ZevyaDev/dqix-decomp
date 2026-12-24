@@ -19,50 +19,50 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov000_0217992c
-extern "C" ARM void func_ov000_0217992c(char* arg0, void* arg1, int arg2, int arg3) {
-    if (arg1 == NULL) return;
+// USA: OpenPanelMemberListWindow_ov000_0217992c
+extern "C" ARM void OpenPanelMemberListWindow_ov000_0217992c(char* battleUI, void* panel, int panelCount, int enemyTargetCount) {
+    if (panel == NULL) return;
 
-    int var0 = *(int*)((char*)arg1 + 0x44);
-    int var1 = *(int*)((char*)arg1 + 0x48);
-    ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
+    int panelX = *(int*)((char*)panel + 0x44);
+    int panelY = *(int*)((char*)panel + 0x48);
+    ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
 
-    signed char var2 = *(signed char*)(arg0 + 0x78);
-    char* var3 = arg0 + 0x188;
-    if (var2 == 3) {
+    signed char memberCount = *(signed char*)(battleUI + 0x78);
+    char* windowManager = battleUI + 0x188;
+    if (memberCount == 3) {
 #if defined(jpn)
-        *(short*)(var3 + 0xa0) = 0xa;
+        *(short*)(windowManager + 0xa0) = 0xa;
 #else
-        *(short*)(var3 + 0xa0) = 0xc;
+        *(short*)(windowManager + 0xa0) = 0xc;
 #endif
-        *(short*)(var3 + 0xa2) = 6;
+        *(short*)(windowManager + 0xa2) = 6;
     } else {
 #if defined(jpn)
-        *(short*)(var3 + 0xa0) = 0xa;
+        *(short*)(windowManager + 0xa0) = 0xa;
 #else
-        *(short*)(var3 + 0xa0) = 0xc;
+        *(short*)(windowManager + 0xa0) = 0xc;
 #endif
-        *(short*)(var3 + 0xa2) = 1;
+        *(short*)(windowManager + 0xa2) = 1;
     }
 #if defined(jpn)
-    *(short*)(var3 + 0xa4) = (var0 >> 3) + 0x16;
+    *(short*)(windowManager + 0xa4) = (panelX >> 3) + 0x16;
 #else
-    *(short*)(var3 + 0xa4) = (var0 >> 3) + 0x14;
+    *(short*)(windowManager + 0xa4) = (panelX >> 3) + 0x14;
 #endif
-    *(short*)(var3 + 0xa6) = (var1 >> 3);
-    *(short*)(var3 + 0xa8) = 0xc;
-    *(short*)(var3 + 0xaa) = 8;
-    *(short*)(var3 + 0xac) = 0xa;
-    *(short*)(var3 + 0xae) = 0xb;
-    *(unsigned char*)(var3 + 0xb1) = 0x12;
+    *(short*)(windowManager + 0xa6) = (panelY >> 3);
+    *(short*)(windowManager + 0xa8) = 0xc;
+    *(short*)(windowManager + 0xaa) = 8;
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0xb;
+    *(unsigned char*)(windowManager + 0xb1) = 0x12;
 
-    int var4 = GetMessageWindow_020421a0();
-    void* var5 = *(void**)((char*)var4 + REGION_OFFSET_0);
-    memset(var5, 0, REGION_OFFSET_1);
-    func_ov000_02179a70(arg0, arg1, arg2, var5);
+    int messageWindow = GetMessageWindow_020421a0();
+    void* textBuffer = *(void**)((char*)messageWindow + REGION_OFFSET_0);
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    func_ov000_02179a70(battleUI, panel, panelCount, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var3, var5, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var3, var5, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
 }

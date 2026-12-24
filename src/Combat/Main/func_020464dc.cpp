@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_020464dc
-extern "C" ARM void func_020464dc(void* arg0, signed char arg1) {
+// USA: SetMessageActorIndex_020464dc
+extern "C" ARM void SetMessageActorIndex_020464dc(void* messageWindow, signed char actorIndex) {
 #if defined(jpn)
-    *((unsigned char*)arg0 + 0x1750) = arg1;
+    *((unsigned char*)messageWindow + 0x1750) = actorIndex;
 #else
-    *((unsigned char*)arg0 + 0x1880) = arg1;
+    *((unsigned char*)messageWindow + 0x1880) = actorIndex;
 #endif
 }

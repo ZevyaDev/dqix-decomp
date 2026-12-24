@@ -239,9 +239,9 @@ int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov023_021edf54_14* battle
 int CollectAllEnemyCombatantIndices_ov000_0215ec1c(Struct_ov023_021edf54_14* battle, short* indices, int maxCount, int arg3);
 int CalculateExperienceShare_ov023_021f4098(Struct_ov023_021edf54_16* battleScene, int partyMemberIndex, int experienceOverride);
 void RollBattleDrops_ov023_021f454c(Struct_ov023_021edf54_16* battleScene);
-void func_ov017_021cd218(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5);
-void func_ov017_021cd590(unsigned short arg0, int* arg1, int arg2, int arg3);
-void func_ov017_021cd35c(unsigned short arg0, char* arg1, unsigned char arg2, signed char arg3);
+void QueueBattleResultPacket_ov017_021cd218(unsigned short fieldMonsterId, unsigned short totalGold, unsigned short turnCount, unsigned short livingMemberMask, unsigned short resultMessageKind, unsigned short resultMonsterId);
+void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, int arg2, int arg3);
+void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, char* drops, unsigned char dropCount, signed char dropRecipientMask);
 void func_ov017_021cd4c8(unsigned short arg0, unsigned short arg1, signed char arg2);
 int IsLocalWirelessGuest_0202c540(void* wireless);
 int SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_ov023_021ed7e0* entries, int count);
@@ -393,10 +393,10 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
         }
 
         RollBattleDrops_ov023_021f454c(battleScene);
-        func_ov017_021cd218(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->totalGold_58c4_, battleScene->turnCount_58cc_, battleScene->livingMemberMask_58c8_, battleScene->resultMessageKind_58c9_, battleScene->resultMonsterId_58ca_);
+        QueueBattleResultPacket_ov017_021cd218(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->totalGold_58c4_, battleScene->turnCount_58cc_, battleScene->livingMemberMask_58c8_, battleScene->resultMessageKind_58c9_, battleScene->resultMonsterId_58ca_);
         if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0) {
-            func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, 0, 0);
-            func_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
+            QueueBattleExperiencePacket_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, 0, 0);
+            QueueBattleDropPackets_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
             if (battleScene->isTreasureMapDropped_6e24_ != 0)
                 func_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
             if (battleScene->pBattle_29c_->metalExperience_8e34_ != 0) {
@@ -406,7 +406,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                     if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, i))
                         gainedMetalExperience[i] = CalculateExperienceShare_ov023_021f4098(battleScene, i, metalExperience);
                 }
-                func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, gainedMetalExperience, 0, 1);
+                QueueBattleExperiencePacket_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, gainedMetalExperience, 0, 1);
                 int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
                 Struct_ov023_021edf54_21 records;
                 GetBattleRecords_020ac4c0(&records);

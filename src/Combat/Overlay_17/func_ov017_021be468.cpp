@@ -48,7 +48,7 @@ struct Struct_ov017_021be468_4 {
 #endif
 extern AllocatorUnion gMainHeap_02114e20; extern char data_ov017_021d7e80[]; extern char gSoundEffectManager_02108760[];
 extern "C" void func_0202ae18(); extern "C" void* GetEffectManager_02057924(); extern "C" unsigned char* GetZone3D_02012fe4();
-extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*,int); extern "C" void func_0201bf98(unsigned char*,int,int);
+extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*,int); extern "C" void SetZoneFlag_0201bf98(unsigned char*,int,int);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*,int); extern "C" void func_02046b8c(void*,int); extern "C" void RemoveFromQueue_02046a8c(void*,void*);
 extern "C" void func_ov017_021d2738(unsigned char,unsigned char); extern "C" int IsQueueEmpty_02046b08(void**); 
 extern "C" void* GetFontLoader_02094a00(); extern "C" void CancelFontLoad_02094ab0(void*); extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
@@ -56,7 +56,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*,unsigned int);
 extern "C" void AddEffectResource_02057e6c(void*,int,SafeAllocator*,void*,unsigned int,TextureVRAMArea_0203d028*);
 int IsMainBrightnessTransitionActive(GameResources*); extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834*,int,int*,int*);
 extern "C" void PlayEffect_02057fb4(void*,int,void*); extern "C" void LoadExtraSoundSet_0205ebc0(void*,int,int); extern "C" void PlayExtraSoundEffect_0205ebfc(void*,int,int);
-void SetBrightness(GameResources*,int,int);  extern "C" void func_ov017_02197528();
+void SetBrightness(GameResources*,int,int);  extern "C" void RemoveIdleEventTask_ov017_02197528();
 extern "C" Struct_ov017_021be468_3* GetZoneEntry_0200fd0c(GameState*); extern "C" void VectorizedMemset(void*,int,int);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*,int); extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*,QueueNode_0201bdac*);
 extern "C" void EnablePlayerControl_020397c0(void*); extern "C" void func_ov017_021beb48(Struct_ov017_021be468_5*); extern "C" void UnloadExtraSoundSet_0205ebec(void*);
@@ -68,7 +68,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
     GameObject* currentLeader=gameState->GetUnknownGameObject();
     void* effectManager=GetEffectManager_02057924(); BackgroundLoader* loader=BackgroundLoader::GetInstance(); unsigned char* zone=GetZone3D_02012fe4();
     if(task->step_8_==0) {
-        DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader,1); func_0201bf98(zone,1,0);
+        DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader,1); SetZoneFlag_0201bf98(zone,1,0);
         if(IsTypeInQueue_02046b60(queue,3)) func_02046b8c(queue,3);
         else {
             if(IsTypeInQueue_02046b60(queue,0x34)) RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[28]);
@@ -122,7 +122,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
         task->updateCount_c_++;
         if(task->updateCount_c_>85) {
             for(int i=0;i<5;i++) if(task->memberObjectMask_38_&(1<<i)) { GameObject* partyMember=gameState->GetGameObjectByIndex(i); if(partyMember!=NULL) partyMember->obj3D_.DisableFlag(1); }
-            ClearFlags00(gameResources, 0x10); func_ov017_02197528();
+            ClearFlags00(gameResources, 0x10); RemoveIdleEventTask_ov017_02197528();
             Struct_ov017_021be468_3* zoneEntry=GetZoneEntry_0200fd0c(gameState); VectorizedMemset(zoneEntry,0,0x70);
             zoneEntry->unknown_4_=1; zoneEntry->unknown_8_=1; zoneEntry->unknown_9_=1; zoneEntry->unknown_b_=-1;
             zoneEntry->eventId_20_=-1; zoneEntry->arrivalEventId_24_=-1; zoneEntry->scriptedBattleId_28_=-1; zoneEntry->battleZoneId_2c_=-1; zoneEntry->lastScriptedBattleId_1e_=-1; zoneEntry->hasEntrySound_c_=0; zoneEntry->unknown_6c_=-1;

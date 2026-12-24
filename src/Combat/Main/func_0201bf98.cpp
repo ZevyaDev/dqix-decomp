@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 
-// USA: func_0201bf98
-extern "C" ARM void func_0201bf98(unsigned char* arg0, int arg1, int arg2) {
-    if (arg2) {
+// USA: SetZoneFlag_0201bf98
+extern "C" ARM void SetZoneFlag_0201bf98(unsigned char* zone, int flagIndex, int isSet) {
+    if (isSet) {
 #if defined(jpn)
-        arg0[0x2784] |= (1 << arg1);
+        zone[0x2784] |= (1 << flagIndex);
 #else
-        arg0[0x2744] |= (1 << arg1);
+        zone[0x2744] |= (1 << flagIndex);
 #endif
     } else {
 #if defined(jpn)
-        arg0[0x2784] &= ~(1 << arg1);
+        zone[0x2784] &= ~(1 << flagIndex);
 #else
-        arg0[0x2744] &= ~(1 << arg1);
+        zone[0x2744] &= ~(1 << flagIndex);
 #endif
     }
 }

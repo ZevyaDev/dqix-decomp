@@ -32,7 +32,7 @@
 
 extern "C" void func_0202ae18(void);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov000_0215faa4(struct Random* arg0, unsigned int arg1, unsigned int arg2);
+extern "C" void SeedBattleRandom_ov000_0215faa4(struct Random* random, unsigned int stateHi, unsigned int stateLo);
 extern "C" void func_ov000_02169850(void* arg0);
 extern "C" void ProcessCombatTurn(void* arg0, void* arg1);
 extern "C" void EndBattleRound_ov000_0215e6e8(void* battle);
@@ -49,7 +49,7 @@ extern "C" ARM void ProcessBattleTurn_ov000_02169770(unsigned char* battleScene)
     func_0202ae18();
     void* battle = *(void**)(battleScene + REGION_OFFSET_0);
     GetProtagonistObjectIndex_020100a8(gameState);
-    func_ov000_0215faa4((struct Random*)battle,
+    SeedBattleRandom_ov000_0215faa4((struct Random*)battle,
         *(unsigned int*)(battleScene + REGION_OFFSET_1 + REGION_OFFSET_2),
         *(unsigned int*)(battleScene + REGION_OFFSET_1 + REGION_OFFSET_3));
     func_ov000_02169850(battleScene);

@@ -100,7 +100,7 @@ extern "C" ARM void TryStartLadderClimb_ov017_021975e4(GameResources* gameResour
                 continue;
             }
 
-            Struct_02018300* otherFeature = func_0201e6d4((Struct_020134e0*)(&zone->substruct_6c_), ladderFeature->typeData_2c_.unknown5_0_.unknown_2_);
+            Struct_02018300* otherFeature = FindLadderFeatureById_0201e6d4((Struct_020134e0*)(&zone->substruct_6c_), ladderFeature->typeData_2c_.unknown5_0_.unknown_2_);
             if (!otherFeature) return;
 
             newAction.isOnLadder_0_ = 1;
@@ -140,7 +140,7 @@ extern "C" ARM void TryStartLadderClimb_ov017_021975e4(GameResources* gameResour
                 newAction.bottomExitFacing_8_ -= 0x3243;
                 if (newAction.bottomExitFacing_8_ < 0) newAction.bottomExitFacing_8_ += 0x6487;
             }
-            func_020398b4(currentLeader, &newAction);
+            SetLadderAction_020398b4(currentLeader, &newAction);
             SetGlobalFlags_020466e4(globalFlags, 0x400);
         }
         ladderFeature = ladderFeature->pNext_70_;

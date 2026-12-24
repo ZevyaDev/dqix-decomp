@@ -191,7 +191,7 @@ void func_ov005_02153954(void* arg0, SafeAllocator* arg1, void* arg2);
 void func_ov004_02154da8(void* arg0, void* arg1, unsigned int arg2);
 void InitEquipMenuUITextureArenas_ov005_02153b20(void* equipMenuUI);
 int LoadEquipMenuUI_ov005_0215436c(void* equipMenuUI);
-void func_ov005_0215a960(void* arg0);
+void BuildEquipMenuDigitGlyphs_ov005_0215a960(void* equipMenuUI);
 void func_ov005_0215ae7c(void* arg0);
 void LoadItemTableByCategories_020dea64(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* categories, int categoryCount);
 void InitMessageGlyphs_020432c4(void* window);
@@ -453,7 +453,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
         ConvertEquipMenuMemberTexts_ov023_021e49a4(equipMenu);
         if (equipMenu->mode_4e5_ == 3 && equipMenu->pEquipMenuUI_0_ != NULL)
         {
-            func_ov005_0215a960(equipMenu->pEquipMenuUI_0_);
+            BuildEquipMenuDigitGlyphs_ov005_0215a960(equipMenu->pEquipMenuUI_0_);
             func_ov005_0215ae7c(equipMenu->pEquipMenuUI_0_);
         }
         func_020c555c((int)data_ov023_021fdc94);

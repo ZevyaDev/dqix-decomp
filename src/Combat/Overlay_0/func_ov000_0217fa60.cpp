@@ -5,7 +5,7 @@
 struct Struct_ov000_02170fd0;
 extern "C" void SyncPartyMemberPanelStatusFlags_ov000_02175754(void* battleUI);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
-extern "C" void func_ov000_02170fd0(struct Struct_ov000_02170fd0* arg0, int arg1);
+extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int arg1);
 
 struct Struct_ov000_0217fa60 {
     char unknown_0_[0x24];
@@ -64,7 +64,7 @@ extern "C" ARM void RestartPartyCommandInput_ov000_0217fa60(struct Struct_ov000_
         if (panel->isInParty_87_ == 0) continue;
         if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
         if (panel->isShown_445_ == 0) continue;
-        func_ov000_02170fd0((struct Struct_ov000_02170fd0*)panel, 0);
+        OpenPanelCommandMenu_ov000_02170fd0((struct Struct_ov000_02170fd0*)panel, 0);
         panel->flags_24_ &= ~4;
         if (firstMemberIndex < 0) {
             firstMemberIndex = panel->memberIndex_4c_;

@@ -140,7 +140,7 @@ extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int fl
 int IsBrightnessTransitionActive(GameResources* resources);
 extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
-extern "C" void func_ov017_02197528(void);
+extern "C" void RemoveIdleEventTask_ov017_02197528(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
@@ -428,7 +428,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         }
         RemoveEffectResource_02057f00(effectManager, 8);
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
-        func_ov017_02197528();
+        RemoveIdleEventTask_ov017_02197528();
         task->isFinished_1_ = 1;
         EnablePlayerControl_020397c0(object);
         ((Object3D*)object)->SetInheritedAlpha(0x1f);

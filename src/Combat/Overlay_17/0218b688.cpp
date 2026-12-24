@@ -320,7 +320,7 @@ extern "C" void func_ov017_0219a18c(void* arg0);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void func_02027438(void* arg0);
 struct Struct_020275e4;
-extern "C" void func_020275e4(Struct_020275e4*);
+extern "C" void ScrollMapNamePlate_020275e4(Struct_020275e4*);
 struct Struct_0205eac8;
 extern "C" int GetLoadedSoundSet_0205eac8(Struct_0205eac8*);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
@@ -333,7 +333,7 @@ struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(void* gameResources);
 extern "C" void DestroyMessageWindow_02043000(char*);
-extern "C" void func_ov017_02190238(void* arg0);
+extern "C" void RemoveAllPartyMembers_ov017_02190238(void* gameResources);
 extern "C" void func_02013750(void* arg0, int arg1);
 extern "C" void func_020998ac(int*);
 extern "C" void FreeZoneMusicOverrides_0209cd24(Struct_0209cbb8*);
@@ -986,7 +986,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         UploadBGScreenBuffers_0203ba74(bgVRAMManager);
         func_02027438(gameResources->pSubScreenDisplay_36d0_);
 #if !defined(jpn)
-        func_020275e4((Struct_020275e4*)gameResources->pSubScreenDisplay_36d0_);
+        ScrollMapNamePlate_020275e4((Struct_020275e4*)gameResources->pSubScreenDisplay_36d0_);
 #endif
         if (hasExtraSleeps != 0) {
             SleepOrCycleCurrentContext_020d9834(1);
@@ -1018,7 +1018,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     ReleaseBattleNumberPopupSprites_0203a54c((BattleNumberPopups_0203a54c*)popups);
     ClearEffectManager_02057978((Struct_02057930*)effectManager);
     ResetActiveZones_020287b4(zones);
-    func_ov017_02190238(gameResources);
+    RemoveAllPartyMembers_ov017_02190238(gameResources);
     func_02013750(zone, 1);
     func_020998ac((int*)mapList);
     FreeZoneMusicOverrides_0209cd24((Struct_0209cbb8*)overrides);

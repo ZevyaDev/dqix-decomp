@@ -308,7 +308,7 @@ extern "C" int func_ov024_021ea500(struct Struct_ov024_021ea4d0* arg0, struct St
 extern "C" int RollCriticalHit_ov000_02156cc4(void* battle, int attackerIndex, struct Struct_ov024_021eaa50_2* actionData, int hitCount);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" int func_ov024_021e6798(GameObject*);
+extern "C" int HasLeftBattle_ov024_021e6798(GameObject*);
 extern "C" struct Struct_ov024_021eb5d0_5* GetNextActionTarget_ov000_0215e938(void* battle);
 struct Struct_ov000_0215fef0;
 extern "C" void func_ov000_0215fef0(Struct_ov000_0215fef0*);
@@ -591,7 +591,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
     previousTargetIndex = hasCounterattack - 1;
     for (hitIndex = hasCounterattack; hitIndex < targetCount; hitIndex++, actionRunner->hitIndex_18_ = actionRunner->hitIndex_18_ + 1) {
         if (IsDead_02010088((Struct_02010088*)actor) != 0) break;
-        if (func_ov024_021e6798((GameObject*)actor) != 0) break;
+        if (HasLeftBattle_ov024_021e6798((GameObject*)actor) != 0) break;
         if (effectType == 0x21 && actorIndex == targetIndices.combatantIndices_0_[hitIndex]) continue;
         actionRunner->pTarget_c_ = GetNextActionTarget_ov000_0215e938(actionRunner->pBattle_10_);
         struct Struct_ov024_021eb5d0_5* target = actionRunner->pTarget_c_;
@@ -610,7 +610,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         if (actionData->idWord_4_.id_0_0_ == 0x79 && actionRunner->hitIndex_18_ == (targetCount - 1)) {
             struct Struct_ov024_021eb5d0_12* lastHitTarget = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, targetIndices.combatantIndices_0_[hitIndex]);
             if (lastHitTarget == 0 || IsDead_02010088((Struct_02010088*)lastHitTarget) != 0 ||
-                func_ov024_021e6798((GameObject*)lastHitTarget) != 0) {
+                HasLeftBattle_ov024_021e6798((GameObject*)lastHitTarget) != 0) {
                 targetIndices.combatantIndices_0_[hitIndex] = func_ov000_0215cda0(actionRunner->pBattle_10_);
                 if (targetIndices.combatantIndices_0_[hitIndex] < 0) continue;
                 actionRunner->pTarget_c_->combatantIndex_e_ = targetIndices.combatantIndices_0_[hitIndex];
@@ -985,7 +985,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         struct Struct_ov024_021eb5d0_12* tensionSpender = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
         if (tensionSpender != 0) {
             if (IsDead_02010088((Struct_02010088*)tensionSpender) == 0 &&
-                func_ov024_021e6798((GameObject*)tensionSpender) == 0) {
+                HasLeftBattle_ov024_021e6798((GameObject*)tensionSpender) == 0) {
                 struct Struct_ov024_021eb5d0_6* tensionLossResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
                 if (tensionLossResult != 0) {
                     AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, tensionLossResult, (unsigned short)0x1f1);

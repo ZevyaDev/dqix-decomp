@@ -7,7 +7,7 @@
 
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 struct Struct_ov000_02170fd0;
-extern "C" void func_ov000_02170fd0(struct Struct_ov000_02170fd0* arg0, int arg1);
+extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int arg1);
 extern "C" void* func_02053c6c(unsigned char* gameObject);
 
 struct Struct_ov000_0217f7d4 {
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov000_0217f7d4(char* arg0) {
         if (var2->unknown_445_ == 0) continue;
 
         if (*(int*)(arg0 + 0x17c) == var2->unknown_4c_) {
-            func_ov000_02170fd0((struct Struct_ov000_02170fd0*)var2, 0);
+            OpenPanelCommandMenu_ov000_02170fd0((struct Struct_ov000_02170fd0*)var2, 0);
             var2->unknown_24_ = var2->unknown_24_ & ~4;
             break;
         }

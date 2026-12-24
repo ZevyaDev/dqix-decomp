@@ -39,7 +39,7 @@ extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(struct Struct_ov024_021e62cc* entry);
 extern "C" struct Struct_ov024_021e62cc* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" struct Struct_ov024_021e62cc_2* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
-extern "C" int func_ov024_021e6798(GameObject* arg0);
+extern "C" int HasLeftBattle_ov024_021e6798(GameObject* combatant);
 extern "C" int HasPincushion_ov024_021e67b0(GameObject* combatant);
 extern "C" int func_02085400(unsigned char* arg0);
 extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, int kind, int traitType);
@@ -101,7 +101,7 @@ extern "C" ARM void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021e6
         GameObject* combatant = GetCombatantByID((int)actionRunner->pBattle_10_, (short)targetDamages[i].combatantIndex_0_);
         if (!combatant) continue;
         if (IsDead_02010088((struct Struct_02010088*)combatant)) continue;
-        if (func_ov024_021e6798(combatant)) continue;
+        if (HasLeftBattle_ov024_021e6798(combatant)) continue;
         if (targetDamages[i].damage_4_ <= 0) continue;
         float damageRatio = 0.25f;
         int isPartyMember = 0;

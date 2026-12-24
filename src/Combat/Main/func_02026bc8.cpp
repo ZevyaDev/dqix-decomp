@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02026bc8
-extern "C" ARM void func_02026bc8(unsigned char* arg0, int arg1) {
+// USA: InvalidatePartyMapIcon_02026bc8
+extern "C" ARM void InvalidatePartyMapIcon_02026bc8(unsigned char* subScreenDisplay, int memberIndex) {
 #if defined(jpn)
-    arg0[0x9ca] |= 1 << arg1;
+    subScreenDisplay[0x9ca] |= 1 << memberIndex;
 #else
-    arg0[0xA96] |= 1 << arg1;
+    subScreenDisplay[0xA96] |= 1 << memberIndex;
 #endif
 }

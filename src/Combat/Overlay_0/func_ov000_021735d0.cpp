@@ -37,7 +37,7 @@ extern "C" {
 int* func_0202ae18(); void LoadPartyMemberColors_020dc7e8(int,int); int UpdateTextWindowManager_0205d0e0(void*,int);
 void func_ov000_02175fc8(void*);void func_ov000_02174d08(void*);void func_ov000_02175024(void*,int);
 void* FindPartyMemberPanel_ov000_02161318(void*,int);
-void func_ov000_0217f304(void*,int,int,void*);void UpdateBattleMenu_ov000_0217c908(void*,int,int);
+void SyncEnemyTargetGroupCursor_ov000_0217f304(void*,int,int,void*);void UpdateBattleMenu_ov000_0217c908(void*,int,int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,void*,int,int,int,int);
 int func_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
 void UpdateSelectedMemberPanelMenu_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
@@ -71,7 +71,7 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
     func_ov000_02175024(battleUI,ticks);func_ov000_021754fc((Struct_ov000_021735d0_4*)battleUI,ticks);
     if(battleUI->flags_1d72_&0x200){
         void* protagonistPanel=FindPartyMemberPanel_ov000_02161318(battleUI,(signed char)GetProtagonistObjectIndex_020100a8(GameState::GetInstance()));
-        func_ov000_0217f304(battleUI,data_ov000_02183ff0,data_ov000_02184288[1],protagonistPanel);
+        SyncEnemyTargetGroupCursor_ov000_0217f304(battleUI,data_ov000_02183ff0,data_ov000_02184288[1],protagonistPanel);
         UpdateBattleMenu_ov000_0217c908(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);
         func_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
         int var7=battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==100;

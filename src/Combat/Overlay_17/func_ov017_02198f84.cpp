@@ -55,7 +55,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
-extern "C" void func_ov017_021ab250(struct Struct_ov017_021ab250* arg0);
+extern "C" void ResetDoorZoneChangeTask_ov017_021ab250(struct Struct_ov017_021ab250* task);
 extern "C" Struct_ov017_02198f84* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void func_ov017_021ab698(char* arg0, int arg1);
 struct QueueNode_0201bdac;
@@ -81,7 +81,7 @@ extern "C" ARM void OpenPromptDoors_ov017_02198f84(Struct_ov017_02198f84_3* game
         if (!(door->typeData_2c_.unknown1_0_.unknown_2_4_ & 4)) {
             OpenDoor_02018300(zone, door, 1, 1, 1);
             if ((door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8) && door->typeData_2c_.unknown1_0_.unknown_4_ != 0) {
-                func_ov017_021ab250(gameResources->pDoorZoneChangeTask_3b10_);
+                ResetDoorZoneChangeTask_ov017_021ab250(gameResources->pDoorZoneChangeTask_3b10_);
                 Struct_ov017_02198f84* zoneEntry = GetZoneEntry_0200fd0c(GameState::GetInstance());
                 if (zoneEntry->isZoneChangeRequested_2_ != 0) {
                     door->typeData_2c_.unknown1_0_.unknown_4_ = zoneEntry->zoneId_0_;

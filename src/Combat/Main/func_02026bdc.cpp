@@ -19,8 +19,8 @@ struct Struct_02021f88 {
     unsigned char zoneCount_2_;
     unsigned char unknown_3_;
     short *pZoneIds_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int mapX_8_;
+    int mapZ_c_;
     struct Struct_02021f88 *pNext_10_;
 };
 
@@ -30,102 +30,102 @@ struct Struct_02026bdc {
 #else
     char unknown1_0_[0x754];
 #endif
-    Struct_02021f88 *unknown_754_;
+    Struct_02021f88 *pZoneGroups_754_;
 #if defined(jpn)
     char unknown_6ac_[0x9ca - 0x6ac];
 #else
     char unknown_758_[0xa96 - 0x758];
 #endif
-    unsigned char unknown_a96_;
+    unsigned char invalidMapIconMask_a96_;
 };
 
-// USA: func_02026bdc
-extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
-    Struct_02026bdc *var0 = static_cast<Struct_02026bdc *>(arg0);
-    GameState *var1             = GameState::GetInstance();
-    for (int var2 = 0; var2 < 4; var2++) {
-        if (var1->GetGameObjectByIndex(var2) == 0) {
+// USA: UpdatePartyMapIcons_02026bdc
+extern "C" ARM void UpdatePartyMapIcons_02026bdc(void *subScreenDisplay, int isInvalidationCleared) {
+    Struct_02026bdc *display = static_cast<Struct_02026bdc *>(subScreenDisplay);
+    GameState *gameState             = GameState::GetInstance();
+    for (int i = 0; i < 4; i++) {
+        if (gameState->GetGameObjectByIndex(i) == 0) {
             continue;
         }
-        if ((var0->unknown_a96_ & (1 << var2)) == 0) {
+        if ((display->invalidMapIconMask_a96_ & (1 << i)) == 0) {
             continue;
         }
         GetGameResources();
-        Struct_020236dc_2 *var3 = static_cast<Struct_020236dc_2 *>(GetPartyMemberBaseByIndex_0200ff1c(var1, var2));
-        if (var3 == 0) {
+        Struct_020236dc_2 *member = static_cast<Struct_020236dc_2 *>(GetPartyMemberBaseByIndex_0200ff1c(gameState, i));
+        if (member == 0) {
             continue;
         }
-        Zone3D *var4 = static_cast<Zone3D *>(GetZone3D_02012fe4());
-        if (&var4->substruct_c_ == 0 || var4->pUnknownStruct_8_ == 0) {
+        Zone3D *zone = static_cast<Zone3D *>(GetZone3D_02012fe4());
+        if (&zone->substruct_c_ == 0 || zone->pUnknownStruct_8_ == 0) {
             return;
         }
-        if ((var3->obj3D_.unknown_0_ & 0x1000) != 0) {
-            if (var4->currentZoneID_ == 10000 || var4->currentZoneID_ == 10100) {
-                var3->memberFlags_18c_ &= ~8;
+        if ((member->obj3D_.unknown_0_ & 0x1000) != 0) {
+            if (zone->currentZoneID_ == 10000 || zone->currentZoneID_ == 10100) {
+                member->memberFlags_18c_ &= ~8;
                 continue;
             }
         }
-        Struct_02021f88 *var5;
+        Struct_02021f88 *group;
         int var6 = 0;
-        if (arg1 != 0) {
-            var0->unknown_a96_ &= ~(1 << var2);
+        if (isInvalidationCleared != 0) {
+            display->invalidMapIconMask_a96_ &= ~(1 << i);
         }
-        var5      = var0->unknown_754_;
-        int var7 = var3->obj3D_.GetField06();
-        if (var4->currentZoneID_ == 10000 || var4->currentZoneID_ == 10100) {
-            if (var7 < 20000 || var7 > 29999) {
-                var7 = var7 / 100 * 100;
+        group      = display->pZoneGroups_754_;
+        int zoneId = member->obj3D_.GetField06();
+        if (zone->currentZoneID_ == 10000 || zone->currentZoneID_ == 10100) {
+            if (zoneId < 20000 || zoneId > 29999) {
+                zoneId = zoneId / 100 * 100;
             }
-            while (var5 != 0 && var6 == 0) {
-                for (int var8 = 0; var8 < var5->zoneCount_2_ && var6 == 0; var8++) {
-                    int var9 = static_cast<unsigned short>(var5->pZoneIds_4_[var8]);
-                    if (var9 < 20000 || var9 > 29999) {
-                        var9 = var9 / 100 * 100;
+            while (group != 0 && var6 == 0) {
+                for (int j = 0; j < group->zoneCount_2_ && var6 == 0; j++) {
+                    int groupZoneId = static_cast<unsigned short>(group->pZoneIds_4_[j]);
+                    if (groupZoneId < 20000 || groupZoneId > 29999) {
+                        groupZoneId = groupZoneId / 100 * 100;
                     }
-                    if (var9 == var7) {
-                        var3->memberFlags_18c_ |= 8;
-                        if (var5->hasMapPosition_0_ == 0) {
-                            var3->memberFlags_18c_ &= ~0x10;
+                    if (groupZoneId == zoneId) {
+                        member->memberFlags_18c_ |= 8;
+                        if (group->hasMapPosition_0_ == 0) {
+                            member->memberFlags_18c_ &= ~0x10;
                         } else {
-                            var3->memberFlags_18c_ |= 0x10;
-                            SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
-                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->groupNumber_1_);
+                            member->memberFlags_18c_ |= 0x10;
+                            SetPartyMemberMinimapMarkerPosition_02053f4c(member, group->mapX_8_, group->mapZ_c_);
+                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(member, group->groupNumber_1_);
                         }
                         var6 = 1;
                     }
                 }
-                var5 = var5->pNext_10_;
+                group = group->pNext_10_;
             }
-        } else if (func_0201b5d8(var7) != 0) {
-            GameObject *var10 = var1->GetUnknownGameObject();
-            if (var10 != 0) {
-                int var11 = var10->obj3D_.GetField06();
-                if (var11 == var7) {
-                    var3->memberFlags_18c_ |= 8;
-                    var3->memberFlags_18c_ &= ~0x10;
+        } else if (func_0201b5d8(zoneId) != 0) {
+            GameObject *currentLeader = gameState->GetUnknownGameObject();
+            if (currentLeader != 0) {
+                int leaderZoneId = currentLeader->obj3D_.GetField06();
+                if (leaderZoneId == zoneId) {
+                    member->memberFlags_18c_ |= 8;
+                    member->memberFlags_18c_ &= ~0x10;
                     var6 = 1;
                 }
             }
         } else {
-            while (var5 != 0 && var6 == 0) {
-                for (int var12 = 0; var12 < var5->zoneCount_2_ && var6 == 0; var12++) {
-                    if (var7 == static_cast<unsigned short>(var5->pZoneIds_4_[var12])) {
-                        var3->memberFlags_18c_ |= 8;
-                        if (var5->hasMapPosition_0_ == 0) {
-                            var3->memberFlags_18c_ &= ~0x10;
+            while (group != 0 && var6 == 0) {
+                for (int j = 0; j < group->zoneCount_2_ && var6 == 0; j++) {
+                    if (zoneId == static_cast<unsigned short>(group->pZoneIds_4_[j])) {
+                        member->memberFlags_18c_ |= 8;
+                        if (group->hasMapPosition_0_ == 0) {
+                            member->memberFlags_18c_ &= ~0x10;
                         } else {
-                            var3->memberFlags_18c_ |= 0x10;
-                            SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
-                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->groupNumber_1_);
+                            member->memberFlags_18c_ |= 0x10;
+                            SetPartyMemberMinimapMarkerPosition_02053f4c(member, group->mapX_8_, group->mapZ_c_);
+                            SetPartyMemberMinimapZoneGroupNumber_02053f6c(member, group->groupNumber_1_);
                         }
                         var6 = 1;
                     }
                 }
-                var5 = var5->pNext_10_;
+                group = group->pNext_10_;
             }
         }
         if (var6 == 0) {
-            var3->memberFlags_18c_ &= ~8;
+            member->memberFlags_18c_ &= ~8;
         }
     }
 }

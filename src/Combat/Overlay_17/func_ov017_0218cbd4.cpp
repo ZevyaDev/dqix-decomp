@@ -61,7 +61,7 @@ extern "C" void UpdateBoneCamera_0204a170(void*);
 extern "C" void func_ov017_0218d0ec(GameResources*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" void func_ov017_021a205c(GameResources*);
+extern "C" void UpdateActiveZoneMonsterSpawns_ov017_021a205c(GameResources*);
 extern "C" int TryStartFieldBattle_ov017_02196430(GameResources*);
 extern "C" int TryStartShipEncounter_ov017_02196c4c(GameResources*);
 extern "C" void func_ov017_021c25ac(GameResources*);
@@ -145,7 +145,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     func_ov017_0218d0ec(gameResources);
     if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3) {
         if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) == 0)
-            func_ov017_021a205c(gameResources);
+            UpdateActiveZoneMonsterSpawns_ov017_021a205c(gameResources);
     }
     int fieldBattleResult = TryStartFieldBattle_ov017_02196430(gameResources);
     int countdownBattleResult = TryStartShipEncounter_ov017_02196c4c(gameResources);

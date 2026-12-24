@@ -25,10 +25,10 @@ extern "C" void ReloadBattleMonsters_ov025_021e771c(short*, int, short*, int);
 extern "C" void RebuildEnemyAsNextMonster_ov000_02161c0c(void*, int);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void*);
-extern "C" void func_ov000_02167e6c(unsigned char*);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" Struct_ov001_02158ae4_3* GetBattleCamera_ov000_02160f14(void*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" unsigned char* func_ov000_02163524(void*);
+extern "C" unsigned char* GetCombatantSlots_ov000_02163524(void*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void func_ov000_02167fb0(void*, GameObject*);
@@ -74,7 +74,7 @@ extern "C" ARM int RunBACTReloadEnemiesCommand_ov025_021e7b74(void*, void*, void
         if (!*enemyPresentFlag) ClearGameObjectByIndex_0200fd48(gameState, clearedIndex);
     }
     ArrangeEnemyLineup_ov000_021677fc(battleScene);
-    func_ov000_02167e6c((unsigned char*)battleScene);
+    MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
     Vector3i lineupEye = GetBattleCamera_ov000_02160f14(battleScene)->lineupEye_240_;
     int eyeZ = lineupEye.z;
     for (int turnedIndex = 0xc0; turnedIndex < 0xc8; ++turnedIndex) {
@@ -90,7 +90,7 @@ extern "C" ARM int RunBACTReloadEnemiesCommand_ov025_021e7b74(void*, void*, void
         Vector3fix_Normalize(&direction, &direction);
         SetFacingInstantly_02033874((Struct_02033834*)enemy, fix32_Atan2(direction.x, direction.z));
     }
-    unsigned char* combatantSlots = func_ov000_02163524(battleScene);
+    unsigned char* combatantSlots = GetCombatantSlots_ov000_02163524(battleScene);
     short* placedEnemyIndex = enemyIndices;
     for (int i = 0; i < enemyCount; ++placedEnemyIndex, ++i) {
         GameObject* placedEnemy = GetEnemyByIndex_0200fea4(gameState, *placedEnemyIndex);

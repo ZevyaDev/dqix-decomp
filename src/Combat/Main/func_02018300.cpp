@@ -90,22 +90,22 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
             if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 128) {
                 doorEntry->flags_2_ |= 16;
                 if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 2) {
-                    doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
-                    doorEntry->currentRotation_38_ = doorEntry->unknown_34_;
+                    doorEntry->targetRotation_34_ = doorEntry->rotation_6_ - swingAngle;
+                    doorEntry->currentRotation_38_ = doorEntry->targetRotation_34_;
                 } else {
-                    doorEntry->unknown_34_ = doorEntry->rotation_6_ + swingAngle;
-                    doorEntry->currentRotation_38_ = doorEntry->unknown_34_;
+                    doorEntry->targetRotation_34_ = doorEntry->rotation_6_ + swingAngle;
+                    doorEntry->currentRotation_38_ = doorEntry->targetRotation_34_;
                 }
             } else doorEntry->flags_2_ |= 4;
         } else {
             if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 128) doorEntry->flags_2_ |= 16;
             if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 2) {
-                doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
+                doorEntry->targetRotation_34_ = doorEntry->rotation_6_ - swingAngle;
             } else {
-                doorEntry->unknown_34_ = doorEntry->rotation_6_ + swingAngle;
+                doorEntry->targetRotation_34_ = doorEntry->rotation_6_ + swingAngle;
             }
         }
-        doorEntry->unknown_36_ = 0x199;
+        doorEntry->rotationSpeed_36_ = 0x199;
     }
     door->typeData_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->typeData_2c_.unknown1_0_.unknown_2_4_ | 1);
     doorEntry->flags_2_ |= 1;

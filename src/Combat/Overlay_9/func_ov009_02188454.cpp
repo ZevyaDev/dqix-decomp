@@ -5,13 +5,10 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-#if defined(jpn)
-#define func_ov009_02188454 func_ov009_02189214
-#endif
 
 struct Struct_ov009_021863d0 {
     char unknown_0_[0xc12];
-    unsigned char unknown_c12_;
+    unsigned char isLoading_c12_;
 };
 
 struct Struct_ov009_02187b34 {
@@ -53,48 +50,48 @@ extern "C" void func_ov009_02188bf8(unsigned char*, int, short*, short*);
 extern "C" void func_ov023_021e5e68(Struct_ov009_021863d0* arg0, int arg1, int arg2);
 extern "C" int func_020d2ff0(const char* arg0);
 
-// USA: func_ov009_02188454
-extern "C" ARM void func_ov009_02188454(Struct_ov009_021842a0_2* arg0) {
-    if (arg0->flags_d9c_ & 4) {
-        Struct_ov009_021863d0* var0 = arg0->unknown_7fc_;
-        if (var0 != NULL && var0->unknown_c12_ != 0)
+// USA: ShowNextCompanionModel_ov009_02188454
+extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_2* menu) {
+    if (menu->flags_d9c_ & 4) {
+        Struct_ov009_021863d0* nextModel = menu->unknown_7fc_;
+        if (nextModel != NULL && nextModel->isLoading_c12_ != 0)
             return;
 
-        if (arg0->flags_d9c_ & 0x40000) {
-            SetCharacterModelFacing_ov023_021e60e0(arg0->pShownModel_7f8_, 0x1eb);
-            arg0->flags_d9c_ &= ~0x40000;
+        if (menu->flags_d9c_ & 0x40000) {
+            SetCharacterModelFacing_ov023_021e60e0(menu->pShownModel_7f8_, 0x1eb);
+            menu->flags_d9c_ &= ~0x40000;
         }
-        const Vector3i& var1 = GetCharacterModelRotation_ov023_021e613c(arg0->pShownModel_7f8_);
-        SetCharacterModelRotation_ov023_021e6088(arg0->unknown_7fc_, (Struct_ov009_02188454*)&var1);
+        const Vector3i& rotation = GetCharacterModelRotation_ov023_021e613c(menu->pShownModel_7f8_);
+        SetCharacterModelRotation_ov023_021e6088(menu->unknown_7fc_, (Struct_ov009_02188454*)&rotation);
 
-        Object3D* var2 = GetCharacterModelObject_ov023_021e6194(arg0->pShownModel_7f8_);
-        Object3D* var3 = GetCharacterModelObject_ov023_021e6194(arg0->unknown_7fc_);
-        const BCFG::AnimationRecord* var4 = var3->activeAnimationRecord_;
-        int var5 = 0;
-        int var6 = 0;
-        const BCFG::AnimationRecord* var7 = var2->activeAnimationRecord_;
-        if (var4 != NULL)
-            var5 = func_020d2ff0(var4->name);
-        if (var7 != NULL)
-            var6 = func_020d2ff0(var7->name);
-        if (var5 == var6 && var7 != NULL) {
-            var3->MaybeSetRegularAnimation(var7->name, 0);
-            var3->SetCurrentAnimationTime(var2->animationTime_);
+        Object3D* shownObject = GetCharacterModelObject_ov023_021e6194(menu->pShownModel_7f8_);
+        Object3D* nextObject = GetCharacterModelObject_ov023_021e6194(menu->unknown_7fc_);
+        const BCFG::AnimationRecord* nextAnimation = nextObject->activeAnimationRecord_;
+        int nextAnimationNameLength = 0;
+        int shownAnimationNameLength = 0;
+        const BCFG::AnimationRecord* shownAnimation = shownObject->activeAnimationRecord_;
+        if (nextAnimation != NULL)
+            nextAnimationNameLength = func_020d2ff0(nextAnimation->name);
+        if (shownAnimation != NULL)
+            shownAnimationNameLength = func_020d2ff0(shownAnimation->name);
+        if (nextAnimationNameLength == shownAnimationNameLength && shownAnimation != NULL) {
+            nextObject->MaybeSetRegularAnimation(shownAnimation->name, 0);
+            nextObject->SetCurrentAnimationTime(shownObject->animationTime_);
         }
 
-        Struct_ov009_021863d0* var8 = arg0->pShownModel_7f8_;
-        arg0->pShownModel_7f8_ = arg0->unknown_7fc_;
-        arg0->unknown_7fc_ = var8;
+        Struct_ov009_021863d0* previousModel = menu->pShownModel_7f8_;
+        menu->pShownModel_7f8_ = menu->unknown_7fc_;
+        menu->unknown_7fc_ = previousModel;
 
-        if (arg0->flags_d9c_ & 0x20000) {
-            unsigned char var9 = arg0->gender_da3_;
-            Struct_ov009_02187b34* var10 = &arg0->pMemberData_d88_->appearance_488_;
-            unsigned char var11 = arg0->unknown_da4_[var9];
-            func_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
-            func_ov023_021e5e68(arg0->pShownModel_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
-            func_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
-            arg0->flags_d9c_ &= ~0x20000;
+        if (menu->flags_d9c_ & 0x20000) {
+            unsigned char gender = menu->gender_da3_;
+            Struct_ov009_02187b34* appearance = &menu->pMemberData_d88_->appearance_488_;
+            unsigned char bodyType = menu->unknown_da4_[gender];
+            func_ov009_02188bf8((unsigned char*)menu, bodyType, &appearance->widthScale_18_, &appearance->heightScale_1a_);
+            func_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
+            func_ov023_021e5e68(menu->unknown_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
+            menu->flags_d9c_ &= ~0x20000;
         }
-        arg0->flags_d9c_ &= ~4;
+        menu->flags_d9c_ &= ~4;
     }
 }

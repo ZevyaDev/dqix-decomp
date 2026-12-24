@@ -148,8 +148,8 @@ extern "C" void func_ov000_02180b3c(void*);
 extern "C" Struct_ov026_021d8ba0_8* func_ov000_0216f208(void*);
 extern "C" void func_ov000_0216118c(void*, int);
 extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void*, int);
-extern "C" void func_ov000_02167e6c(unsigned char*);
-extern "C" Struct_020d6ec8* func_ov000_02163524(void*);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
+extern "C" Struct_020d6ec8* GetCombatantSlots_ov000_02163524(void*);
 extern "C" void func_020d6f44(Struct_020d6ec8*);
 extern "C" void func_020d738c(void*);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
@@ -634,9 +634,9 @@ state1:
             func_ov000_0216118c(battleScene, 1);
         }
         RestoreBattleZoneModelVisibility_ov000_02163710(battleScene, 1);
-        func_ov000_02167e6c((unsigned char*)battleScene);
+        MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
         {
-            Struct_020d6ec8* combatantSlots = func_ov000_02163524(battleScene);
+            Struct_020d6ec8* combatantSlots = GetCombatantSlots_ov000_02163524(battleScene);
             func_020d6f44(combatantSlots);
             func_020d738c(combatantSlots);
         }
@@ -1165,7 +1165,7 @@ state1:
                     int isPartyDead;
                     int i;
                     if (battleScene->unknown_7749_ == 0) {
-                        func_ov000_02167e6c((unsigned char*)battleScene);
+                        MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
                     }
                     TurnEnemiesTowardCamera_ov026_021daec8(battle, GetBattleCamera_ov000_02160f14(battleScene), 0);
                     if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {

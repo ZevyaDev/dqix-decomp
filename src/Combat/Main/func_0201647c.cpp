@@ -75,7 +75,7 @@ extern "C" ARM void SetUpZoneLootContainers_0201647c(Zone3D* zone) {
     for (; container; container = container->pNext) {
         if (container->containerType == 0 || container->containerType == 4) {
             Struct_020133fc* chest = &((Struct_020133fc*)zone->unknown_47c_)[zone->numChests_];
-            func_020133fc((Struct_020133fc*)((int)(chest)));
+            ResetChest_020133fc((Struct_020133fc*)((int)(chest)));
             chest->position_0_ = container->position;
             chest->rotationY_c_ = container->unk_6;
             chest->stateTimer_10_ = 0;
@@ -150,7 +150,7 @@ extern "C" ARM void SetUpZoneLootContainers_0201647c(Zone3D* zone) {
         (*(unsigned short*)(zone->unk_276c + 0x6e)) = 0;
     }
     if ((*(unsigned short*)(zone->unk_276c + 0x6c))) {
-        func_02018c74(zone, (*(unsigned short*)(zone->unk_276c + 0x6c)));
+        OpenDoorsByMask_02018c74(zone, (*(unsigned short*)(zone->unk_276c + 0x6c)));
         (*(unsigned short*)(zone->unk_276c + 0x6c)) = 0;
     }
 }

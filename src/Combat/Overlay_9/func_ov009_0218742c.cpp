@@ -106,7 +106,7 @@ extern "C" void ReadLevelEntries_02082490(void*, void*, unsigned int, int, int);
 extern "C" void SetLevelStats_02083cbc(void*, void*, void*);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" void CalculatePartyMemberStats_02083e28(void*, int);
-extern "C" void func_020863c4(unsigned char*);
+extern "C" void ClearPartyMemberFlagsAndRefillHPAndMP_020863c4(unsigned char*);
 extern "C" void ClearSpellTable_0209a804(int*);
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18*, void*);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
@@ -210,7 +210,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
                 if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[data_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
             }
             CalculatePartyMemberStats_02083e28(menu->pMemberData_d88_, 0);
-            func_020863c4((unsigned char*)menu->pMemberData_d88_);
+            ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)menu->pMemberData_d88_);
             Struct_ov009_0218742c_7* var17 = inline_ov009_0218742c_4(&var8);
             Struct_ov009_0218742c_9* var18 = menu->pMemberData_d88_;
             var17[0].unknown_0_0_ = var18->stats_0_[0].unknown_0_0_;
@@ -270,7 +270,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
                 if (itemData) memcpy(&memberData->equipment_194_[data_ov009_0218aac8[i].equipmentSlot_1_], itemData, 32);
             }
             CalculatePartyMemberStats_02083e28(memberData, 0);
-            func_020863c4((unsigned char*)memberData);
+            ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)memberData);
             Struct_ov009_0218742c_7* packedStats = inline_ov009_0218742c_4(&pattyMember);
             packedStats[0].unknown_0_0_ = memberData->stats_0_[0].unknown_0_0_;
             packedStats[0].unknown_1_2_ = memberData->stats_0_[0].unknown_1_2_;

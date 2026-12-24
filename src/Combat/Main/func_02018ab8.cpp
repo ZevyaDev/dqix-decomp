@@ -3,20 +3,20 @@
 
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char*, unsigned int);
 
-// USA: func_02018ab8
-extern "C" ARM void func_02018ab8(Zone3D* arg0) {
-    Struct_020134e0::Struct_02018300* var0;
-    BMDJEntry_02016874_2* var1;
+// USA: MarkDoorEntries_02018ab8
+extern "C" ARM void MarkDoorEntries_02018ab8(Zone3D* zone) {
+    Struct_020134e0::Struct_02018300* door;
+    BMDJEntry_02016874_2* doorEntry;
     int var2;
 
-    var0 = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&arg0->substruct_6c_, 2);
-    while (var0 != NULL) {
-        var1 = FindDoorEntry_02018b34(arg0, var0);
-        var2 = (var0->typeData_2c_.unknown1_0_.unknown_2_4_ & 0x80) != 0;
-        if (var1 != NULL) {
-            var1->flags_2_ |= 0x8;
-            if (var2) var1->flags_2_ |= 0x10;
+    door = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&zone->substruct_6c_, 2);
+    while (door != NULL) {
+        doorEntry = FindDoorEntry_02018b34(zone, door);
+        var2 = (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 0x80) != 0;
+        if (doorEntry != NULL) {
+            doorEntry->flags_2_ |= 0x8;
+            if (var2) doorEntry->flags_2_ |= 0x10;
         }
-        var0 = var0->pNext_70_;
+        door = door->pNext_70_;
     }
 }

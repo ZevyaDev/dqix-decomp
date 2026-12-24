@@ -61,7 +61,7 @@ extern "C" void func_02022bb0(Struct_02020554*);
 extern "C" void UpdateTreasureMapInfoMinimapLoad_020e0688(Struct_02020554*);
 extern "C" void func_02026694(Struct_02020554*);
 extern "C" void UpdateMapDisplayLoad_020214f0(Struct_020214f0*);
-extern "C" void func_02026bdc(Struct_02020554*, int);
+extern "C" void UpdatePartyMapIcons_02026bdc(Struct_02020554*, int);
 
 // USA: UpdateSubScreenDisplay_02022dc8
 extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDisplay) {
@@ -119,6 +119,6 @@ extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDi
         if (subScreenDisplay->isMinimapLoadPending_9c5_ && subScreenDisplay->isTreasureMapInfoVisible_764_) UpdateTreasureMapInfoMinimapLoad_020e0688(subScreenDisplay);
         if (subScreenDisplay->isTreasureMarkerLoadPending_9b8_) func_02026694(subScreenDisplay);
         if (subScreenDisplay->isLoading_9c3_) UpdateMapDisplayLoad_020214f0((Struct_020214f0*)subScreenDisplay);
-        else func_02026bdc(subScreenDisplay, 1);
+        else UpdatePartyMapIcons_02026bdc(subScreenDisplay, 1);
     }
 }

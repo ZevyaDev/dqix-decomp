@@ -1245,7 +1245,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
 
 struct Struct_ov009_021863d0 {
     char unknown_0_[0xc12];
-    unsigned char unknown_c12_;
+    unsigned char isLoading_c12_;
 };
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
@@ -1299,7 +1299,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
         if (var2 != arg0->step_c58_)
         {
             Struct_ov009_021863d0* var3 = (Struct_ov009_021863d0*)arg0->pNextModel_7fc_;
-            if (var3->unknown_c12_ == 0)
+            if (var3->isLoading_c12_ == 0)
             {
 #if defined(jpn)
                 ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 0);

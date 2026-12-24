@@ -2,7 +2,7 @@
 #include "NitroSDK/ColorEffects.h"
 
 
-extern "C" void func_ov023_021dacd4(void*, int, int);
+extern "C" void DrawFadeQuad_ov023_021dacd4(void*, int, int);
 
 struct Struct_ov023_021dac40 {
 #if defined(jpn)
@@ -24,7 +24,7 @@ extern "C" ARM void UpdateFade_ov023_021dac40(Struct_ov023_021dac40* menu, int t
     if (menu->fadeTicks_d98_ < 0) menu->fadeTicks_d98_ = 0;
     if (menu->flags_d9c_ & 0x800000) {
         int transparency = menu->fadeTicks_d98_ * Enum_ov023_021dac40_31 / Enum_ov023_021dac40_90;
-        func_ov023_021dacd4(menu, 0, Enum_ov023_021dac40_31 - transparency);
+        DrawFadeQuad_ov023_021dacd4(menu, 0, Enum_ov023_021dac40_31 - transparency);
         return;
     }
     int adjust = -((Enum_ov023_021dac40_90 - menu->fadeTicks_d98_) * Enum_ov023_021dac40_16) / Enum_ov023_021dac40_90;

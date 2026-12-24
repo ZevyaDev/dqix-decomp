@@ -18,37 +18,37 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameSt
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d3f00 {
-    unsigned char unknown_0_;
+    unsigned char phase_0_;
     unsigned char unknown_1_;
-    unsigned char unknown_2_0_ : 4;
+    unsigned char climbDirection_2_0_ : 4;
     unsigned char unknown_2_4_ : 4;
-    unsigned char unknown_3_;
-    int unknown_4_;
+    unsigned char leaderObjectIndex_3_;
+    int animationTime_4_;
 };
 
 struct Struct_ov017_021d3f00_2 {
-    unsigned char unknown_0_;
+    unsigned char packetType_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021d3f00 unknown_4_;
+    struct Struct_ov017_021d3f00 body_4_;
     unsigned char unknown_c_[8];
 };
 
-// USA: func_ov017_021d3f00
-extern "C" ARM void func_ov017_021d3f00(LadderAction_02037d10* arg0, unsigned char arg1, unsigned char arg2) {
-    if (!arg0) return;
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    if (IsLocalWirelessPlayerDisconnected_0202c578((struct LocalWireless_0202b2f0*)var1, 0)) return;
-    void* var2 = func_0202ae24();
+// USA: QueueLadderActionPacket_ov017_021d3f00
+extern "C" ARM void QueueLadderActionPacket_ov017_021d3f00(LadderAction_02037d10* ladderAction, unsigned char climbDirection, unsigned char arg2) {
+    if (!ladderAction) return;
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    if (IsLocalWirelessPlayerDisconnected_0202c578((struct LocalWireless_0202b2f0*)wireless, 0)) return;
+    void* packetQueue = func_0202ae24();
 
-    struct Struct_ov017_021d3f00_2 var3;
-    struct Struct_ov017_021d3f00* var4 = &var3.unknown_4_;
-    var3.unknown_0_ = 0x3b;
-    var4->unknown_0_ = arg0->phase_1_;
-    var4->unknown_1_ = arg0->isEnteredAtTop_3_;
-    var4->unknown_2_0_ = arg1;
-    var4->unknown_2_4_ = arg2;
-    var4->unknown_4_ = arg0->pausedAnimationTime_48_;
-    var4->unknown_3_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-    QueueOutgoingPacket_0205e330(var2, &var3, 0);
+    struct Struct_ov017_021d3f00_2 packet;
+    struct Struct_ov017_021d3f00* body = &packet.body_4_;
+    packet.packetType_0_ = 0x3b;
+    body->phase_0_ = ladderAction->phase_1_;
+    body->unknown_1_ = ladderAction->isEnteredAtTop_3_;
+    body->climbDirection_2_0_ = climbDirection;
+    body->unknown_2_4_ = arg2;
+    body->animationTime_4_ = ladderAction->pausedAnimationTime_48_;
+    body->leaderObjectIndex_3_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

@@ -18,7 +18,7 @@ extern "C" ARM int func_ov001_02160b08(void* arg0, int arg1) {
     while (var3 != NULL) {
         if ((var3->typeData_2c_.unknown1_0_.unknown_2_4_ & 1) && var3->typeData_2c_.unknown1_0_.unknown_0_ == var0 && var3->typeData_2c_.unknown1_0_.unknown_1_ == var1) {
             var3->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~0x200;
-            func_0201874c(var2, var3);
+            CloseDoor_0201874c(var2, var3);
         }
         var3 = var3->pNext_70_;
     }

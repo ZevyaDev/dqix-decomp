@@ -451,7 +451,7 @@ enum Enum_ov009_02185634_B { Enum_ov009_02185634_B_48 = 0x30 };
 
 struct Struct_ov009_021863d0 {
     char unknown_0_[0xc12];
-    unsigned char unknown_c12_;
+    unsigned char isLoading_c12_;
 };
 
 struct Struct_ov005_0215840c_2 { char unknown_0_[0x3c]; char name_3c_[1]; };
@@ -716,7 +716,7 @@ extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(Struct_02081870_2* windowManager, unsigned int ticks);
 extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* characterModel);
 extern "C" void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned int arg1);
-extern "C" void func_ov009_02189214(Struct_ov009_021842a0_8* arg0);
+extern "C" void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_8* arg0);
 extern "C" void func_ov009_021885b8(Struct_ov009_02184a18* arg0);
 extern "C" void func_ov009_02184d70(void* arg0);
 extern "C" int func_ov009_02185ed8(unsigned int* arg0);
@@ -788,7 +788,7 @@ extern "C" void ReadLevelEntries_02082490(void*, void*, unsigned int, int, int);
 extern "C" void SetLevelStats_02083cbc(void*, void*, void*);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" void CalculatePartyMemberStats_02083e28(void*, int);
-extern "C" void func_020863c4(unsigned char*);
+extern "C" void ClearPartyMemberFlagsAndRefillHPAndMP_020863c4(unsigned char*);
 extern "C" void ClearSpellTable_0209a804(int*);
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18*, void*);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
@@ -1150,7 +1150,7 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_3* arg0)
     if (arg0->unknown_7fc_ != NULL)
         UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_7fc_);
     func_ov009_021893c4((Struct_ov009_021842a0_9*)arg0, var0);
-    func_ov009_02189214((Struct_ov009_021842a0_8*)arg0);
+    ShowNextCompanionModel_ov009_02188454((Struct_ov009_021842a0_8*)arg0);
     func_ov009_021885b8((Struct_ov009_02184a18*)arg0);
 
     Struct_ov008_0218b340 var2 = *(const Struct_ov008_0218b340*)data_ov009_0218bb04;
@@ -1902,7 +1902,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
         if (var2 != arg0->step_c58_)
         {
             Struct_ov009_021863d0* var3 = (Struct_ov009_021863d0*)arg0->pNextModel_7fc_;
-            if (var3->unknown_c12_ == 0)
+            if (var3->isLoading_c12_ == 0)
             {
                 ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 0);
                 ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 2);
@@ -2387,7 +2387,7 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
                 if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[data_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
             }
             CalculatePartyMemberStats_02083e28(menu->pMemberData_d88_, 0);
-            func_020863c4((unsigned char*)menu->pMemberData_d88_);
+            ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)menu->pMemberData_d88_);
             Struct_ov009_0218742c_7* var17 = inline_ov009_0218742c_4(&var8);
             Struct_ov009_0218742c_9* var18 = menu->pMemberData_d88_;
             var17[0].unknown_0_0_ = var18->stats_0_[0].unknown_0_0_;
@@ -2659,10 +2659,10 @@ extern "C" ARM void func_ov009_021883cc(unsigned char* arg0) {
     SetCompanionCreationStep_ov009_021855dc(arg0, 12);
 }
 
-extern "C" ARM void func_ov009_02189214(Struct_ov009_021842a0_8* arg0) {
+extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_8* arg0) {
     if (arg0->unknown_d9c_ & 4) {
         Struct_ov009_021863d0* var0 = arg0->unknown_7fc_;
-        if (var0 != NULL && var0->unknown_c12_ != 0)
+        if (var0 != NULL && var0->isLoading_c12_ != 0)
             return;
 
         if (arg0->unknown_d9c_ & 0x40000) {

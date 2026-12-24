@@ -18,11 +18,11 @@ extern "C" int func_ov000_0217f910(struct Struct_ov000_0217c908* arg0);
 extern "C" int func_ov000_0217f3e4(struct Struct_ov000_0217c908* arg0);
 extern "C" void UpdatePartyCommandMenu_ov000_0217cb5c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleMiscMenu_ov000_0217ce24(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217d324(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateBattleTacticsMemberMenu_ov000_0217d324(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_0217d438(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void UpdateBattleEquipmentMemberList_ov000_0217d674(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleWeaponTypeMenu_ov000_0217d87c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217db4c(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateBattleEquipItemMenu_ov000_0217db4c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_0217dcf0(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217de64(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217df08(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
@@ -59,7 +59,7 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         UpdateBattleMiscMenu_ov000_0217ce24(battleUI, panelCount, enemyTargetCount);
         break;
     case 3:
-        func_ov000_0217d324(battleUI, panelCount, enemyTargetCount);
+        UpdateBattleTacticsMemberMenu_ov000_0217d324(battleUI, panelCount, enemyTargetCount);
         break;
     case 4:
         func_ov000_0217d438(battleUI, panelCount, enemyTargetCount);
@@ -71,7 +71,7 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         UpdateBattleWeaponTypeMenu_ov000_0217d87c(battleUI, panelCount, enemyTargetCount);
         break;
     case 7:
-        func_ov000_0217db4c(battleUI, panelCount, enemyTargetCount);
+        UpdateBattleEquipItemMenu_ov000_0217db4c(battleUI, panelCount, enemyTargetCount);
         break;
     case 8:
         func_ov000_0217dcf0(battleUI, panelCount, enemyTargetCount);

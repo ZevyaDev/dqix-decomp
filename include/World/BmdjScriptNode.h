@@ -24,7 +24,7 @@ struct Struct_02016874 {
 struct BMDJEntry_02016874_2 {
     unsigned short id_0_;
     unsigned short flags_2_;
-    signed char unknown_4_0_ : 7;
+    signed char alpha_4_0_ : 7;
     signed char unknown_4_7_ : 1;
     char unknown_5_;
     short rotation_6_;
@@ -34,8 +34,8 @@ struct BMDJEntry_02016874_2 {
     BMDJEntry_02016874_2* pParent_28_;
     BMDJEntry_02016874_2* pFirstChild_2c_;
     unsigned char unknown_30_[4];
-    short unknown_34_;
-    short unknown_36_;
+    short targetRotation_34_;
+    short rotationSpeed_36_;
     short currentRotation_38_;
     short slideSpeed_3a_;
     Vector3i slideTarget_3c_;

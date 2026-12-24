@@ -80,7 +80,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int ReloadBattleMonsters_ov025_021e771c(short* modelMonsterIds, int modelMonsterCount, int monsterIds, int monsterIdCount);
 extern "C" void RebuildEnemyAsNextMonster_ov000_02161c0c(void* battleScene, int combatantIndex);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
-extern "C" void func_ov000_02167e6c(unsigned char*);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 struct Vector3i;
 
 #if defined(jpn)
@@ -153,7 +153,7 @@ extern "C" ARM int RunBACTMergeSlimesCommand_ov025_021e7890(int command, Struct_
         if (actor->combatantIndex_20_ != combatantIndex) ClearGameObjectByIndex_0200fd48(gameState, combatantIndex);
     }
     ArrangeEnemyLineup_ov000_021677fc(battleScene);
-    func_ov000_02167e6c((unsigned char*)battleScene);
+    MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
     Struct_ov025_021e7890* mergedSlime = (Struct_ov025_021e7890*)gameState->GetCombatantByIndex(actor->combatantIndex_20_);
     if (mergedSlime != 0) {
         Struct_ov025_021e7890_8* mergedBattleState = mergedSlime->pBattleState_13c_;

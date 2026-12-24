@@ -8,7 +8,7 @@ enum { Enum_ov003_0216664c_1184 = 0x4a0 };
 #endif
 
 
-extern "C" void func_ov003_021666c4(void* arg0);
+extern "C" void RefreshVisitWorldList_ov003_021666c4(void* menu);
 
 // USA: func_ov003_0216664c
 extern "C" ARM void func_ov003_0216664c(void* arg0) {
@@ -30,6 +30,6 @@ extern "C" ARM void func_ov003_0216664c(void* arg0) {
         *((signed char*)arg0 + Enum_ov003_0216664c_1184) = 1;
     }
     if (var1) {
-        func_ov003_021666c4(arg0);
+        RefreshVisitWorldList_ov003_021666c4(arg0);
     }
 }

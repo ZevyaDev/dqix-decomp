@@ -66,13 +66,13 @@ struct Struct_ov000_0215767c_2 {
 
 extern char gBattleRandomName_ov000_021838c1[];
 
-extern "C" void func_ov000_0215d090(Struct_ov000_0215767c_2* arg0);
+extern "C" void ResetBattleActions_ov000_0215d090(Struct_ov000_0215767c_2* battle);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 unsigned long long GetCurrentTimestamp(void);
 
 // USA: func_ov000_0215ce80
 extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
-    func_ov000_0215d090(arg0);
+    ResetBattleActions_ov000_0215d090(arg0);
     arg0->unknown_8e18_ = 0;
     arg0->unknown_8e1c_ = 0;
     arg0->turnCount_8e20_ = 0;

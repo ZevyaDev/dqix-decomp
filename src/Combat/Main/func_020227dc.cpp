@@ -64,7 +64,7 @@ extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
-extern "C" void func_02026bdc(void* arg0, int arg1);
+extern "C" void UpdatePartyMapIcons_02026bdc(void* subScreenDisplay, int isInvalidationCleared);
 
 extern char data_020ef67c;
 extern int data_020ef460;
@@ -193,5 +193,5 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     WaitForVBlank_020c9820();
     DrawSubScreenDisplay_0202343c(subScreenDisplay);
     InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
-    func_02026bdc(subScreenDisplay, 0);
+    UpdatePartyMapIcons_02026bdc(subScreenDisplay, 0);
 }

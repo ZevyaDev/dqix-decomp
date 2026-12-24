@@ -25,8 +25,8 @@ struct Struct_ov025_021e6cf4 {
 };
 
 extern "C" unsigned char* GetBattleScene_ov000_02160130(void);
-extern "C" void func_ov000_02167e6c(unsigned char* arg0);
-extern "C" void func_ov000_02167dd8(unsigned char* arg0);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char* battleScene);
+extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char* battleScene);
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(unsigned char* battleScene);
 extern "C" void GatherCombatantsAtCenter_ov025_021def64(unsigned char* battleScene, void* action, int selector);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
@@ -38,9 +38,9 @@ extern "C" void FacePositionInstantly_020338d4(Struct_020338d4* object, Struct_o
 extern "C" ARM int RunBACTArrangeCombatantsCommand_ov025_021e6cf4(Struct_ov025_021e6cf4* command, void* action) {
     unsigned char* battleScene = GetBattleScene_ov000_02160130();
     if (command->arrangement_8_0_ == 0) {
-        func_ov000_02167e6c(battleScene);
+        MoveAllCombatantsToLineupPositions_ov000_02167e6c(battleScene);
     } else if (command->arrangement_8_0_ == 1) {
-        func_ov000_02167dd8(battleScene);
+        MoveAllCombatantsToCellPositions_ov000_02167dd8(battleScene);
     } else if (command->arrangement_8_0_ == 2) {
         GameState* gameState = GameState::GetInstance();
         ActionActor_ov000_02160094* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);

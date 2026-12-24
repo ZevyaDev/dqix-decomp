@@ -8,30 +8,30 @@ static const double C4 = -2.75573143513906633035e-07;
 static const double C5 = 2.08757232129817482790e-09;
 static const double C6 = -1.13596475577881948265e-11;
 
-// USA: func_020076f0
-extern "C" ARM double func_020076f0(double arg0, double arg1) {
-    double var0, var1, var2, var3, var4;
-    int var5;
+// USA: ComputeReducedAngleCosine_020076f0
+extern "C" ARM double ComputeReducedAngleCosine_020076f0(double angle, double angleTail) {
+    double oneLessOffset, halfSquareLessOffset, angleSquared, polynomial, offset;
+    int highWord;
 
-    var5 = ((int*)&arg0)[1] & 0x7fffffff;
-    if (var5 < 0x3e400000) {
-        if ((int)arg0 == 0) {
+    highWord = ((int*)&angle)[1] & 0x7fffffff;
+    if (highWord < 0x3e400000) {
+        if ((int)angle == 0) {
             return one;
         }
     }
-    var2 = arg0 * arg0;
-    var3 = var2 * (C1 + var2 * (C2 + var2 * (C3 + var2 * (C4 + var2 * (C5 + var2 * C6)))));
-    if (var5 < 0x3fd33333) {
-        return one - (0.5 * var2 - (var2 * var3 - arg0 * arg1));
+    angleSquared = angle * angle;
+    polynomial = angleSquared * (C1 + angleSquared * (C2 + angleSquared * (C3 + angleSquared * (C4 + angleSquared * (C5 + angleSquared * C6)))));
+    if (highWord < 0x3fd33333) {
+        return one - (0.5 * angleSquared - (angleSquared * polynomial - angle * angleTail));
     } else {
-        if (var5 > 0x3fe90000) {
-            var4 = 0.28125;
+        if (highWord > 0x3fe90000) {
+            offset = 0.28125;
         } else {
-            ((int*)&var4)[1] = var5 - 0x00200000;
-            ((int*)&var4)[0] = 0;
+            ((int*)&offset)[1] = highWord - 0x00200000;
+            ((int*)&offset)[0] = 0;
         }
-        var1 = 0.5 * var2 - var4;
-        var0 = one - var4;
-        return var0 - (var1 - (var2 * var3 - arg0 * arg1));
+        halfSquareLessOffset = 0.5 * angleSquared - offset;
+        oneLessOffset = one - offset;
+        return oneLessOffset - (halfSquareLessOffset - (angleSquared * polynomial - angle * angleTail));
     }
 }

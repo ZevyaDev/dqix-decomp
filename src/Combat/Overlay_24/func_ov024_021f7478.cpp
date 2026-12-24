@@ -177,18 +177,18 @@ extern "C" void func_ov024_021f68c8(struct Struct_ov024_021f68c8* arg0);
 extern "C" struct Struct_ov024_021f7478_10* GetEnemyByID_ov000_021536f8(int battle, int index);
 struct Struct_ov024_021f7478_10* GetCombatantByID(int unused, int id);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" int func_ov024_021e6798(GameObject* arg0);
+extern "C" int HasLeftBattle_ov024_021e6798(GameObject* combatant);
 extern "C" float GetHPRatio_ov024_021db358(struct Struct_ov024_021f7478_10* combatant);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" double func_02008f5c(double);
+extern "C" double RoundDownDouble_02008f5c(double);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int func_ov000_02159cb4(int arg0, int arg1);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" void* func_ov024_021f69b4(char* arg0, int arg1);
+extern "C" void* FindPartyMemberPanel_ov024_021f69b4(char* battleUI, int memberIndex);
 extern "C" int CountPanelAbilities_ov000_021719c0(struct Struct_ov000_02171968* panel);
 extern "C" void UpdatePanelUsableAbilities_ov000_0217c32c(void* panel);
 extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
@@ -198,7 +198,7 @@ extern "C" struct Struct_ov024_021f7478* GetPanelSpell_ov000_02171674(void* pane
 extern "C" int CountPanelItems_ov000_02171bc0(void* panel);
 extern "C" struct Struct_ov024_021f7478_2* GetPanelItem_ov000_02171b9c(void* panel, int itemIndex);
 extern "C" struct Struct_ov024_021f7478* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" int func_02085748(unsigned char* arg0);
+extern "C" int GetEquippedWeaponAttributeCode_02085748(unsigned char* memberData);
 float NextRandomFloat01(struct Random* rng);
 int NextRandomMax(struct Random* rng, int max);
 int NextRandomBetween(struct Random* rng, int lo, int hi);
@@ -265,7 +265,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
             struct Struct_ov024_021f7478_10* enemy = GetEnemyByID_ov000_021536f8((int)tacticAI->pBattle_0_, (short)(groups[i].enemySlots_6_[j] + 0xc0));
             if (enemy == 0) continue;
             if (IsDead_02010088((struct Struct_02010088*)enemy)) continue;
-            if (func_ov024_021e6798((GameObject*)enemy)) continue;
+            if (HasLeftBattle_ov024_021e6798((GameObject*)enemy)) continue;
             tacticAI->enemies_7c_[tacticAI->enemyCount_9c_] = enemy;
             tacticAI->groupEnemyIndices_a0_[i][groupEnemyCount] = tacticAI->enemyCount_9c_;
             tacticAI->estimatedEnemyHP_c4_[tacticAI->enemyCount_9c_] = enemy->pCurrentStats_138_->primaryStats.currHP;
@@ -341,7 +341,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     int estimatedAttackCount = 0;
     int enemyCount = tacticAI->enemyCount_9c_;
     for (int i = 0; i < enemyCount; i++) {
-        estimatedAttackCount += (int)(float)func_02008f5c((double)((float)tacticAI->estimatedEnemyHP_c4_[i] / (0.5f + 0.9375f * (float)averageDamage[i]))) + 1;
+        estimatedAttackCount += (int)(float)RoundDownDouble_02008f5c((double)((float)tacticAI->estimatedEnemyHP_c4_[i] / (0.5f + 0.9375f * (float)averageDamage[i]))) + 1;
     }
     tacticAI->estimatedAttackCount_c_ = estimatedAttackCount;
 
@@ -366,7 +366,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
         }
     }
 
-    void* panel = func_ov024_021f69b4((char*)GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130()), tacticAI->memberIndex_4_);
+    void* panel = FindPartyMemberPanel_ov024_021f69b4((char*)GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130()), tacticAI->memberIndex_4_);
     int count = CountPanelAbilities_ov000_021719c0((struct Struct_ov000_02171968*)panel);
     if (count > 0) {
         if (data_ov024_02200154[tacticAI->memberIndex_4_] == 0) {
@@ -425,7 +425,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     actor = (struct Struct_ov024_021f7478_10*)(Struct_0203d028_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, tacticAI->memberIndex_4_);
     if (actor != 0) {
         for (; pair[0] != -1; pair += 2) {
-            if (pair[1] == func_02085748(actor->pPartyMemberData_150_)) {
+            if (pair[1] == GetEquippedWeaponAttributeCode_02085748(actor->pPartyMemberData_150_)) {
                 tacticAI->weaponAttribute_654_ = pair[0];
                 break;
             }

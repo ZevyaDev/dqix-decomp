@@ -177,7 +177,7 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
             ResetLadderAction_02038508(leaderAction);
             ((Struct_ov017_021a6c2c_5*)currentLeader)->stateFlags_e0_ &= ~1;
             currentLeader->obj3D_.DisableFlag(0x1180);
-            func_ov017_021d3f00(leaderAction, 0, 1);
+            QueueLadderActionPacket_ov017_021d3f00(leaderAction, 0, 1);
         }
         Struct_ov017_021a6c2c_6* zoneEntry = (Struct_ov017_021a6c2c_6*)GetZoneEntry_0200fd0c(gameState);
         VectorizedMemset(zoneEntry, 0, 0x70);

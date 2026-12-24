@@ -98,7 +98,7 @@ extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, in
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 void SetBrightness(GameResources* resources, int brightness, int duration);
 int IsBrightnessTransitionActive(GameResources* resources);
-extern "C" void func_ov017_02197528(void);
+extern "C" void RemoveIdleEventTask_ov017_02197528(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" void* func_0205ec34(void);
@@ -263,7 +263,7 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
                 }
             }
             ClearFlags00(gameResources, 0x10);
-            func_ov017_02197528();
+            RemoveIdleEventTask_ov017_02197528();
             task->isFinished_1_ = 1;
             EnablePlayerControl_020397c0(currentLeader);
             func_ov017_021ac2a8(task);

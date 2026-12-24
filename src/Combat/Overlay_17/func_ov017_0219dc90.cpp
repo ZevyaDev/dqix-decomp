@@ -87,7 +87,7 @@ extern "C" Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*
 extern "C" unsigned short FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
 extern "C" int func_0201b588(int arg0);
 struct Struct_ov017_0219dc90_3;
-extern "C" void func_ov017_021b46d8(Struct_ov017_0219dc90_3*);
+extern "C" void ResetZoneMonsterLoadTask_ov017_021b46d8(Struct_ov017_0219dc90_3*);
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 struct Struct_ov017_0219dc90_4;
@@ -124,7 +124,7 @@ extern "C" ARM void ActivateZoneForMember_ov017_0219dc90(Struct_ov017_0219dc90* 
             }
             Struct_ov017_0219dc90_5* activeZoneTask = &gameResources->activeZoneTasks_3a9c_[activeZone->slotIndex_2_0_];
             if (activeZoneTask->isQueued_2_ == 0) {
-                func_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
+                ResetZoneMonsterLoadTask_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
                 activeZoneTask->pActiveZone_8_ = activeZone;
                 activeZoneTask->mapType_11_ = mapType;
                 activeZoneTask->bossMonsterId_12_ = bossMonsterId;
@@ -132,7 +132,7 @@ extern "C" ARM void ActivateZoneForMember_ov017_0219dc90(Struct_ov017_0219dc90* 
             } else {
                 func_ov017_021b4760((Struct_ov017_0219dc90_4*)activeZoneTask);
                 RemoveFromQueue_02046a8c(gameResources->pTaskQueue_3704_, activeZoneTask);
-                func_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
+                ResetZoneMonsterLoadTask_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
                 activeZoneTask->pActiveZone_8_ = activeZone;
                 activeZoneTask->mapType_11_ = mapType;
                 activeZoneTask->bossMonsterId_12_ = bossMonsterId;

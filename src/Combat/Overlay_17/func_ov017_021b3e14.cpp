@@ -35,11 +35,11 @@ struct Struct_02013fb4;
 extern "C" void func_ov000_0216d1c4(int arg0, struct Struct_02013fb4* arg1, int arg2, int* arg3);
 
 struct Struct_02053cf8;
-extern "C" void func_02053cf8(struct Struct_02053cf8* arg0);
+extern "C" void UsePartyMemberRenderConfigDiffuseColor_02053cf8(struct Struct_02053cf8* member);
 struct Struct_02053e10;
 extern "C" void func_02053e10(struct Struct_02053e10* arg0);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
-extern "C" void func_02026bc8(unsigned char* arg0, int arg1);
+extern "C" void InvalidatePartyMapIcon_02026bc8(unsigned char* subScreenDisplay, int memberIndex);
 struct Struct_02010604;
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 struct LocalWireless_0202b2f0;
@@ -53,8 +53,8 @@ extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int SetStatusFlags_020483f0(unsigned char* gameObject, unsigned short statusFlags);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 void ApplyCombatantBuffs(int world, int id);
-extern "C" void func_ov017_021c6bc8(void);
-extern "C" void func_ov017_021cf078(int arg0, int arg1, int arg2);
+extern "C" void QueueBattleMemberStatusPackets_ov017_021c6bc8(void);
+extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, int vocation, int recalculateStats);
 struct ItemData_02015ef4_4;
 extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4_4* item, int gender);
 
@@ -282,14 +282,14 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
 
     if (isAllLoaded) {
         GameResources* gameResources = GetGameResources();
-        func_02053cf8((struct Struct_02053cf8*)member);
+        UsePartyMemberRenderConfigDiffuseColor_02053cf8((struct Struct_02053cf8*)member);
         func_02053e10((struct Struct_02053e10*)member);
         int isHeld = 0;
         if (isPartyMemberInBattle) {
             isHeld = 1;
         }
         AttachPartyMemberWeapon_ov017_021917f0(task->memberIndex_8_, isHeld);
-        func_02026bc8((unsigned char*)gameResources->unknown_ptr_36d0, task->memberIndex_8_);
+        InvalidatePartyMapIcon_02026bc8((unsigned char*)gameResources->unknown_ptr_36d0, task->memberIndex_8_);
 
         GameObject* texturedPart = gameState->GetGameObjectByIndex(partObjectIndices.unknown_0_[3]);
         GameObject* textureSourcePart = gameState->GetGameObjectByIndex(partObjectIndices.unknown_0_[4]);
@@ -342,8 +342,8 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
                     }
                 }
                 ApplyCombatantBuffs(battle, task->memberIndex_8_);
-                func_ov017_021c6bc8();
-                func_ov017_021cf078(task->memberIndex_8_, (unsigned char)*(int*)((char*)member->pPartyMemberData_150_ + EXT150_WORD_021b3e14), 1);
+                QueueBattleMemberStatusPackets_ov017_021c6bc8();
+                QueuePartyMemberSeedBonusesPacket_ov017_021cf078(task->memberIndex_8_, (unsigned char)*(int*)((char*)member->pPartyMemberData_150_ + EXT150_WORD_021b3e14), 1);
             }
         } else {
             member->obj3D_0_.MakeVisible();

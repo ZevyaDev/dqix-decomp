@@ -36,5 +36,5 @@ struct LadderAction_02037d10 {
 
 extern "C" void ResetLadderAction_02038508(LadderAction_02037d10* ladderAction);
 extern "C" LadderAction_02037d10* GetLadderAction_020399a8(void* object);
-extern "C" void func_020398b4(GameObject* arg0, LadderAction_02037d10* arg1);
-extern "C" void func_ov017_021d3f00(LadderAction_02037d10* arg0, unsigned char arg1, unsigned char arg2);
+extern "C" void SetLadderAction_020398b4(GameObject* object, LadderAction_02037d10* ladderAction);
+extern "C" void QueueLadderActionPacket_ov017_021d3f00(LadderAction_02037d10* ladderAction, unsigned char climbDirection, unsigned char arg2);

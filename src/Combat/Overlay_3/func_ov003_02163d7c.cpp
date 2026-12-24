@@ -43,12 +43,12 @@ extern "C" Struct_0209a678_2* GetAppearance_02052e2c(Struct_02052e2c*);
 extern "C" char* GetZone3D_02012fe4();
 extern "C" char* func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508(char*);
-extern "C" void func_ov003_02161480();
+extern "C" void ResetPartyFollowTrails_ov003_02161480();
 extern "C" void func_ov017_021bbae4(char*, unsigned int, int);
 
 // USA: func_ov003_02163d7c
 extern "C" ARM void func_ov003_02163d7c(char* arg0) {
-    func_ov003_02161480();
+    ResetPartyFollowTrails_ov003_02161480();
     GameState* var0 = GameState::GetInstance();
     char* var1 = GetZone3D_02012fe4();
     GameResources* var2 = GetGameResources();

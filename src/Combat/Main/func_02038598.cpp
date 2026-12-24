@@ -146,7 +146,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         ladderAction->shadowY_4c_ = ladderAction->pBottomFeature_58_->center_8_.unknown1_0_.y;
         ladderAction->shadowAlpha_50_ = zone->substruct_c_.unknown_30_;
         if (fix32abs(objectView->targetFacing_2_) - angle >= 0x333) goto Exit;
-        func_ov017_021d3f00(ladderAction, 0, 0);
+        QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
         ladderAction->phase_1_ = 1;
         ladderAction->fromPosition_24_.unknown1_0_ = object->gameObject_0_.obj3D_.position_;
         if (ladderAction->isEnteredAtTop_3_ == 0) {
@@ -206,7 +206,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             goto Exit;
         }
 
-        func_ov017_021d3f00(ladderAction, 0, 0);
+        QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
         goto Exit;
     }
 
@@ -292,7 +292,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             object->gameObject_0_.obj3D_.DisableFlag(0x1000);
             object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
             if (ladderAction->lastClimbDirection_54_ != climbDirection || ladderAction->ticksSinceSend_4_ > 6) {
-                func_ov017_021d3f00(ladderAction, climbDirection, 0);
+                QueueLadderActionPacket_ov017_021d3f00(ladderAction, climbDirection, 0);
                 ladderAction->ticksSinceSend_4_ = 0;
             }
             if (ladderAction->pausedAnimationTime_48_ != 0) {
@@ -303,7 +303,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             object->gameObject_0_.obj3D_.DisableFlag(0x1000);
             object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 4);
             if (ladderAction->lastClimbDirection_54_ != climbDirection || ladderAction->ticksSinceSend_4_ > 6) {
-                func_ov017_021d3f00(ladderAction, climbDirection, 0);
+                QueueLadderActionPacket_ov017_021d3f00(ladderAction, climbDirection, 0);
                 ladderAction->ticksSinceSend_4_ = 0;
             }
             if (ladderAction->pausedAnimationTime_48_ != 0) {
@@ -314,7 +314,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             object->gameObject_0_.obj3D_.EnableFlag(0x1000);
             ladderAction->pausedAnimationTime_48_ = object->gameObject_0_.obj3D_.animationTime_;
             if (ladderAction->lastClimbDirection_54_ != climbDirection || ladderAction->ticksSinceSend_4_ > 6) {
-                func_ov017_021d3f00(ladderAction, climbDirection, 0);
+                QueueLadderActionPacket_ov017_021d3f00(ladderAction, climbDirection, 0);
                 ladderAction->ticksSinceSend_4_ = 0;
             }
         }
@@ -335,7 +335,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             func_02033e18(object, ladderAction->bottomExitPoint_30_.unknown_0_, objectView->maxMoveSpeed_8_);
             SetMotion_02033b88((struct Struct_02010604*)object, 1);
             SetFacing_02033834((struct Struct_02033834_2*)object, ladderAction->bottomExitFacing_8_);
-            func_ov017_021d3f00(ladderAction, 0, 0);
+            QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
             goto Exit;
         }
 
@@ -353,7 +353,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         ladderAction->fromPosition_24_.unknown1_0_ = position;
         object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb5a, 1);
         ladderAction->phase_1_ = 4;
-        func_ov017_021d3f00(ladderAction, 0, 0);
+        QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
         goto Exit;
     }
 
@@ -379,7 +379,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             func_02033e18(object, ladderAction->topExitPoint_3c_.unknown_0_, objectView->maxMoveSpeed_8_);
             SetMotion_02033b88((struct Struct_02010604*)object, 1);
             SetFacing_02033834((struct Struct_02033834_2*)object, ladderAction->topExitFacing_a_);
-            func_ov017_021d3f00(ladderAction, 0, 0);
+            QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x400);
         }
         goto Exit;
@@ -396,7 +396,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         object->isControlRequested_253_ = 1;
         objectView->stateFlags_34_.isOnLadder_0_0_ = 0;
         object->gameObject_0_.obj3D_.DisableFlag(0x1180);
-        func_ov017_021d3f00(ladderAction, 0, 1);
+        QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 1);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x400);
         if (isPartyOrderRebuildPending == 0) goto Exit;
 

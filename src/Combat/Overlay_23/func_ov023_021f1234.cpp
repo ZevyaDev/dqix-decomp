@@ -149,7 +149,7 @@ extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringLi
 extern "C" void ResetMessageWindow_02043204(char* window);
 void SetMainBrightness(GameResources* resources, int brightness, int duration);
 int IsMainBrightnessTransitionActive(GameResources* resources);
-extern "C" void func_020de868(void* arg0);
+extern "C" void ClearItemTable_020de868(void* itemTable);
 extern "C" void CreateSkillEntriesPanelAllocators_ov013_02186e74(Struct_ov002_021682c0* panel, SafeAllocator* allocator);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
@@ -178,7 +178,7 @@ void ApplySkillPointAllocation_ov013_02184c8c(Struct_ov023_021f1234_5* allocatio
 unsigned char LearnNewSkillEntries_0209a678(char* skillTable, void* partyMember, unsigned short* outLearnedSkillEntryIds);
 void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
 void func_ov017_021cc730(int arg0, int arg1, int arg2, int arg3);
-void func_ov017_021ccc34(int arg0);
+void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short* learnedSkillEntryIds, int learnedSkillEntryCount);
 }
@@ -261,7 +261,7 @@ extern "C" ARM int UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234(Struc
             {
                 phaseState->state_0_++;
                 ResetMessageWindow_02043204((char*)messageWindow);
-                func_020de868(&battleScene->battleUI_3760_[0xd0]);
+                ClearItemTable_020de868(&battleScene->battleUI_3760_[0xd0]);
                 SafeAllocator* allocator = &battleScene->phaseAllocator_5228_;
                 allocator->Reset();
 #if defined(jpn)
@@ -347,7 +347,7 @@ extern "C" ARM int UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234(Struc
                     CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char*)partyMember), 0);
                 }
                 func_ov017_021cc730(memberIndex, 0, 0, 1);
-                func_ov017_021ccc34(memberIndex);
+                QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
                 QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 0);
                 if (phaseState->learnedSkillEntryCount_e2_ != 0)
                 {

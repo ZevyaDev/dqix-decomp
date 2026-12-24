@@ -8,7 +8,7 @@ enum { Enum_ov003_02155f40_2384 = 0x950 };
 #endif
 #include "GameState/GameState.h"
 
-extern "C" void* func_ov003_02156034(void* arg0);
+extern "C" void* GetSelectedVocation_ov003_02156034(void* abbey);
 
 // USA: IsSelectedVocationCurrent_ov003_02155f40
 extern "C" ARM int IsSelectedVocationCurrent_ov003_02155f40(void* abbey, int memberIndex) {
@@ -18,7 +18,7 @@ extern "C" ARM int IsSelectedVocationCurrent_ov003_02155f40(void* abbey, int mem
     if (partyMember != NULL) {
         void* partyMemberData = *(void**)((char*)partyMember + Enum_ov003_02155f40_336);
         int vocation = *(int*)((char*)partyMemberData + Enum_ov003_02155f40_2384);
-        isCurrent = (vocation == (int)func_ov003_02156034(abbey)) ? 1 : 0;
+        isCurrent = (vocation == (int)GetSelectedVocation_ov003_02156034(abbey)) ? 1 : 0;
     } else {
         isCurrent = 0;
     }

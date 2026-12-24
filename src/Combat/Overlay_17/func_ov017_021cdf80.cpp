@@ -10,7 +10,7 @@ extern "C" void func_ov017_021ca81c(void* arg0);
 extern "C" void func_ov017_021ca9bc(void* arg0);
 extern "C" void func_ov017_021caea8(void* arg0);
 extern "C" void func_ov017_021cb5f8(void* arg0);
-extern "C" void func_ov017_021c6bc8(void);
+extern "C" void QueueBattleMemberStatusPackets_ov017_021c6bc8(void);
 extern "C" void func_ov017_021c6d50(void);
 extern "C" void func_ov017_021c6ff0(void);
 extern "C" void func_ov017_021c71a4(void);
@@ -30,7 +30,7 @@ extern "C" ARM void SendBattleState_ov017_021cdf80(char* battle, unsigned char i
     func_ov017_021ca9bc(battle + 0x1b0 + 0x8000);
     func_ov017_021caea8(battle + 0x1b0 + 0x8000);
     func_ov017_021cb5f8(battle + 0x1b0 + 0x8000);
-    func_ov017_021c6bc8();
+    QueueBattleMemberStatusPackets_ov017_021c6bc8();
     func_ov017_021c6d50();
     func_ov017_021c6ff0();
     func_ov017_021c71a4();

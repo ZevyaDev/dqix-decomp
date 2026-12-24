@@ -58,7 +58,7 @@ struct Struct_0207f914;
 extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
-extern "C" void func_02081058(void* arg0, int arg1, int arg2);
+extern "C" void SetMenuLayoutTextWrap_02081058(void* menuLayout, int textId, int wrapWidth);
 extern "C" void SetMenuLayoutTextAlignment_02080798(void* menuLayout, int textId, int alignment);
 struct Sprite_02043368_2;
 struct SpriteAnimationList_02043368;
@@ -313,12 +313,12 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
             if (*nextTextId < 0) {
                 break;
             }
-            func_02081058(menuLayout, *nextTextId, 0x90);
+            SetMenuLayoutTextWrap_02081058(menuLayout, *nextTextId, 0x90);
             nextTextId++;
         }
-        func_02081058(menuLayout, 0xc1, 0x9c);
-        func_02081058(menuLayout, 0xc2, 0x9c);
-        func_02081058(menuLayout, 0xc3, 0x9c);
+        SetMenuLayoutTextWrap_02081058(menuLayout, 0xc1, 0x9c);
+        SetMenuLayoutTextWrap_02081058(menuLayout, 0xc2, 0x9c);
+        SetMenuLayoutTextWrap_02081058(menuLayout, 0xc3, 0x9c);
         short textId = 0x64;
         for (int i = 0; i < 8; i++) {
             SetMenuLayoutTextAlignment_02080798(menuLayout, textId, 1);

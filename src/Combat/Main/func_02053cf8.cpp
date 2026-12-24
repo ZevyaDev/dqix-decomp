@@ -1,33 +1,33 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_020e7bfc { int unknown_0_[7]; };
+struct Struct_020e7bfc { int objectIndices_0_[7]; };
 extern struct Struct_020e7bfc data_020e7bfc;
 
 struct Struct_02053cf8 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
 };
 
-// USA: func_02053cf8
-extern "C" ARM void func_02053cf8(struct Struct_02053cf8* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    ((Object3D*)arg0)->UseRenderConfigDiffuseColor();
-    int var1 = arg0->unknown_4_ * 0xc;
-    struct Struct_020e7bfc var2 = data_020e7bfc;
-    var2.unknown_0_[0] = var1 + 0x13;
-    var2.unknown_0_[1] = var1 + 0x14;
-    var2.unknown_0_[2] = var1 + 0x15;
-    var2.unknown_0_[3] = var1 + 0x1b;
-    var2.unknown_0_[4] = var1 + 0x1c;
-    var2.unknown_0_[5] = var1 + 0x1d;
+// USA: UsePartyMemberRenderConfigDiffuseColor_02053cf8
+extern "C" ARM void UsePartyMemberRenderConfigDiffuseColor_02053cf8(struct Struct_02053cf8* member) {
+    GameState* gameState = GameState::GetInstance();
+    ((Object3D*)member)->UseRenderConfigDiffuseColor();
+    int partObjectIndexBase = member->objectIndex_4_ * 0xc;
+    struct Struct_020e7bfc partObjectIndices = data_020e7bfc;
+    partObjectIndices.objectIndices_0_[0] = partObjectIndexBase + 0x13;
+    partObjectIndices.objectIndices_0_[1] = partObjectIndexBase + 0x14;
+    partObjectIndices.objectIndices_0_[2] = partObjectIndexBase + 0x15;
+    partObjectIndices.objectIndices_0_[3] = partObjectIndexBase + 0x1b;
+    partObjectIndices.objectIndices_0_[4] = partObjectIndexBase + 0x1c;
+    partObjectIndices.objectIndices_0_[5] = partObjectIndexBase + 0x1d;
 
-    int* var3 = var2.unknown_0_;
-    while (*var3 >= 0) {
-        GameObject* var4 = var0->GetGameObjectByIndex(*var3);
-        if (var4 != 0) {
-            ((Object3D*)var4)->UseRenderConfigDiffuseColor();
+    int* partObjectIndex = partObjectIndices.objectIndices_0_;
+    while (*partObjectIndex >= 0) {
+        GameObject* part = gameState->GetGameObjectByIndex(*partObjectIndex);
+        if (part != 0) {
+            ((Object3D*)part)->UseRenderConfigDiffuseColor();
         }
-        var3++;
+        partObjectIndex++;
     }
 }

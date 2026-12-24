@@ -40,7 +40,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void func_ov000_02172850(void* arg0);
-extern "C" float func_020709ac(unsigned char* arg0);
+extern "C" float GetColorFadeLevel_020709ac(unsigned char* colorFade);
 extern "C" void StartColorFadeToClear_020708c8(Struct_020708c8* colorFade, unsigned int frames);
 extern "C" int abs(int arg0);
 void SetMainBrightness(GameResources* res, int level, int b);
@@ -79,7 +79,7 @@ extern "C" ARM void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b86f8* battl
         }
         func_ov000_02172850(GetBattleUI_ov000_02160f08(battleManager->pBattleScene_6ac_));
     }
-    if ((int)func_020709ac((unsigned char*)colorFade) > 0x1e) {
+    if ((int)GetColorFadeLevel_020709ac((unsigned char*)colorFade) > 0x1e) {
         StartColorFadeToClear_020708c8(colorFade, 0x1e);
     }
     if (abs(GetBrightness((GameResources*)gameResources, false)) == 0x10) {

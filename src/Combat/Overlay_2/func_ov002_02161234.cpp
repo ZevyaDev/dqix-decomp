@@ -35,7 +35,7 @@ extern "C" void *__clear(void *arg0, int arg1);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int index, int number);
 extern "C" void *FindActionData_02079e2c(char *actionTables, int actionId);
-extern "C" void func_020e4e38(void *arg0, struct Struct_020e4e38 *arg1);
+extern "C" void SetActionNoun_020e4e38(void *noun, struct Struct_020e4e38 *actionData);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState *gameState);
 extern "C" void InitNounTable_020e526c(void *nounTable);
 extern "C" void LoadNounTableInPlace_020e56fc(void *nounTable, int fileData, int fileSize);
@@ -120,7 +120,7 @@ extern "C" ARM void BuildMenuMessageWindowText_ov002_02161234(char *arg0, char *
             var13 = *var20;
         }
         SetMessageString_02046574((struct Struct_02046574_2 *) var12, 1, var13);
-        func_020e4e38(&var8, (struct Struct_020e4e38 *) var20);
+        SetActionNoun_020e4e38(&var8, (struct Struct_020e4e38 *) var20);
         *(void **) (var12 + 8) = &var8;
         if (inline_ov002_02161234(var16)) {
             SetMessageString_02046574((struct Struct_02046574_2 *) var12, 2, arg0 + 0x1ab0 + var16 * 0x3c);

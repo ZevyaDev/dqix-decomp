@@ -109,7 +109,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 extern "C" Struct_020aaf84_5* GetQuestManager_02094d6c();
-extern "C" void* func_020108d8(char*, int);
+extern "C" void* GetPartyMemberDataByIndex_020108d8(char*, int);
 extern "C" void func_020a9af8(unsigned char*);
 extern "C" void func_020a9ba4(void*);
 extern "C" void func_020a9d78(void*);
@@ -176,7 +176,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     }
     flagManager = func_0205ec34();
     questManager = GetQuestManager_02094d6c();
-    func_020a95a4(body->partyData_4_, func_020108d8((char*)gameState, 0));
+    func_020a95a4(body->partyData_4_, GetPartyMemberDataByIndex_020108d8((char*)gameState, 0));
     func_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);
@@ -265,7 +265,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     flagManager = func_0205ec34();
     questManager = GetQuestManager_02094d6c();
     isGuestSave = 0;
-    func_020a95a4(body->partyData_4_, func_020108d8((char*)gameState, 0), &isGuestSave);
+    func_020a95a4(body->partyData_4_, GetPartyMemberDataByIndex_020108d8((char*)gameState, 0), &isGuestSave);
     func_020a9a50(body->storyData_2cac_, flagManager, 0);
     memcpy(questManager, body->questState_2ff0_, 0xa0);
     memcpy(GetQuestManager_02094d6c()->questRecords_178_, body->questRecords_3090_, 0x330);
