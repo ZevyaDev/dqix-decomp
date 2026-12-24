@@ -10,35 +10,35 @@ extern "C" void func_ov017_021bd2f0(void* arg0, void* arg1);
 
 struct Struct_ov017_021d069c {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_0_ : 2;
+    unsigned char storyChapter_4_;
+    unsigned char storyStep_5_;
+    unsigned char storySubStep_6_;
+    unsigned char requesterObjectIndex_7_0_ : 2;
     unsigned char unknown_7_2_ : 1;
-    unsigned char unknown_7_3_ : 2;
+    unsigned char hostSyncType_7_3_ : 2;
     unsigned char unknown_7_5_ : 1;
     unsigned char unknown_7_6_ : 2;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
+    unsigned short hostZoneId_8_;
+    unsigned short alternateZoneId_a_;
+    unsigned short eventOrBattleId_c_;
+    unsigned short doneFlagOffset_e_;
+    unsigned short eventZoneId_10_;
+    unsigned short hostSyncEventId_12_;
 };
 
 struct Struct_ov017_021d069c_2 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned char hostSyncType_0_;
+    unsigned char storyChapter_1_;
+    unsigned char storyStep_2_;
+    unsigned char storySubStep_3_;
+    unsigned short hostZoneId_4_;
+    unsigned short alternateZoneId_6_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
-    unsigned short unknown_10_;
+    unsigned short eventOrBattleId_a_;
+    unsigned short doneFlagOffset_c_;
+    unsigned short eventZoneId_e_;
+    unsigned short hostSyncEventId_10_;
 };
 
 // USA: func_ov017_021d069c
@@ -58,29 +58,29 @@ extern "C" ARM void func_ov017_021d069c(int arg0, struct Struct_ov017_021d069c* 
     if (arg0 != 0) {
         return;
     }
-    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != arg1->unknown_7_0_) {
+    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != arg1->requesterObjectIndex_7_0_) {
         return;
     }
 
     struct Struct_ov017_021d069c_2 var1;
-    unsigned char var2 = arg1->unknown_7_3_;
-    var1.unknown_0_ = var2;
-    var1.unknown_1_ = arg1->unknown_4_;
-    var1.unknown_2_ = arg1->unknown_5_;
-    var1.unknown_3_ = arg1->unknown_6_;
-    var1.unknown_4_ = arg1->unknown_8_;
-    var1.unknown_6_ = arg1->unknown_a_;
+    unsigned char var2 = arg1->hostSyncType_7_3_;
+    var1.hostSyncType_0_ = var2;
+    var1.storyChapter_1_ = arg1->storyChapter_4_;
+    var1.storyStep_2_ = arg1->storyStep_5_;
+    var1.storySubStep_3_ = arg1->storySubStep_6_;
+    var1.hostZoneId_4_ = arg1->hostZoneId_8_;
+    var1.alternateZoneId_6_ = arg1->alternateZoneId_a_;
     var1.unknown_8_ = arg1->unknown_7_5_;
 
     var2 = var2 & 0xff;
     if (var2 == 0) {
-        var1.unknown_a_ = (unsigned short)*(short*)((char*)arg1 + 0xc);
-        var1.unknown_c_ = arg1->unknown_e_;
+        var1.eventOrBattleId_a_ = (unsigned short)*(short*)((char*)arg1 + 0xc);
+        var1.doneFlagOffset_c_ = arg1->doneFlagOffset_e_;
     } else if (var2 == 1) {
-        var1.unknown_a_ = arg1->unknown_c_;
-        var1.unknown_c_ = arg1->unknown_e_;
-        var1.unknown_e_ = arg1->unknown_10_;
-        var1.unknown_10_ = arg1->unknown_12_;
+        var1.eventOrBattleId_a_ = arg1->eventOrBattleId_c_;
+        var1.doneFlagOffset_c_ = arg1->doneFlagOffset_e_;
+        var1.eventZoneId_e_ = arg1->eventZoneId_10_;
+        var1.hostSyncEventId_10_ = arg1->hostSyncEventId_12_;
     }
 
     func_ov017_021bd2f0(var0, &var1);

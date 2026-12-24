@@ -90,27 +90,27 @@ struct Struct_ov023_021f454c_6 {
 #else
     char unknown1_0_[0x29c];
 #endif
-    struct Struct_ov023_021f454c_3* unknown_29c_;
-    struct Struct_ov023_021f454c_4* unknown_2a0_;
+    struct Struct_ov023_021f454c_3* pBattle_29c_;
+    struct Struct_ov023_021f454c_4* pBattleSetup_2a0_;
 #if defined(jpn)
     char unknown_220_[0x5abc - 0x220];
 #else
     char unknown_2a4_[0x58cc - 0x2a4];
 #endif
-    unsigned short unknown_58cc_;
+    unsigned short turnCount_58cc_;
     char unknown_58ce_[2];
-    struct Struct_ov023_021f454c_5 unknown_58d0_[8];
-    unsigned char unknown_5900_;
-    signed char unknown_5901_;
+    struct Struct_ov023_021f454c_5 drops_58d0_[8];
+    unsigned char dropCount_5900_;
+    signed char dropRecipientMask_5901_;
 #if defined(jpn)
     char unknown_5af2_[0x7014 - 0x5af2];
 #else
     char unknown_5902_[0x6e24 - 0x5902];
 #endif
     int unknown_6e24_;
-    unsigned short unknown_6e28_;
-    unsigned char unknown_6e2a_;
-    unsigned char unknown_6e2b_;
+    unsigned short treasureMapItemId_6e28_;
+    unsigned char treasureMapType_6e2a_;
+    unsigned char treasureMapLegacyBossId_6e2b_;
     unsigned short unknown_6e2c_;
 };
 
@@ -144,11 +144,11 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
     struct Struct_ov023_021f454c_5* var17;
 
     var1 = GameState::GetInstance();
-    var12 = (struct Struct_02070b6c_3*)((char*)arg0->unknown_2a0_ + 0x684);
+    var12 = (struct Struct_02070b6c_3*)((char*)arg0->pBattleSetup_2a0_ + 0x684);
     func_0202ae18();
     var13 = ((ActiveGrottoClass*)((char*)GetZone3D_02012fe4() + Enum_ov023_021f454c_9196))->GetDetailedData();
     var2 = 0;
-    if (IsSpecial(arg0->unknown_2a0_)) {
+    if (IsSpecial(arg0->pBattleSetup_2a0_)) {
         if (var13->mapType_ == 1) {
             var2 = var13->regular_.bossMonsterID_;
         } else if (var13->mapType_ == 2) {
@@ -156,19 +156,19 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
         }
     }
 
-    arg0->unknown_5900_ = 0;
-    arg0->unknown_5901_ = 0;
-    var3 = arg0->unknown_29c_->unknown_8e30_;
-    var9 = arg0->unknown_29c_->unknown_8d66_;
-    var17 = arg0->unknown_58d0_;
-    var4 = (float)arg0->unknown_58cc_;
+    arg0->dropCount_5900_ = 0;
+    arg0->dropRecipientMask_5901_ = 0;
+    var3 = arg0->pBattle_29c_->unknown_8e30_;
+    var9 = arg0->pBattle_29c_->unknown_8d66_;
+    var17 = arg0->drops_58d0_;
+    var4 = (float)arg0->turnCount_58cc_;
     for (var14 = 0; var14 < 5; var14++) {
         var5 = 100;
         if (var14 > 0) {
             int var18 = GetPartyOrderEntry_02011518(var1, (unsigned char)(var14 - 1));
             struct Struct_ov023_021f454c* var19 = (struct Struct_ov023_021f454c*)GetPartyMemberBaseByIndex_0200ff1c(var1, var18);
             if (var19 == 0) continue;
-            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var18)) continue;
+            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->pBattleSetup_2a0_, var18)) continue;
             if (IsDead_02010088((struct Struct_02010088*)var19)) continue;
             if ((float)(unsigned int)func_02053dfc((struct Struct_02053dfc*)var19) / var4 < 0.5f) continue;
             if (!HasLearnedSkillEntry_02083b00(var19->unknown_150_, 0xa4)) continue;
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
             var17->unknown_5_ = -1;
         }
 
-        if (IsSpecial(arg0->unknown_2a0_)) {
+        if (IsSpecial(arg0->pBattleSetup_2a0_)) {
             int var20;
             for (var20 = 0; var20 < var3; var20++) {
                 if (var2 == var9[var20].unknown_2_) break;
@@ -201,9 +201,9 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
                 if (GetTreasureMapTypeFromItemID(var13->treasureItemIDs_[var22], var0)) {
                     if (arg0->unknown_6e24_ == 0) {
                         arg0->unknown_6e24_ = 1;
-                        arg0->unknown_6e28_ = var13->treasureItemIDs_[var22];
-                        arg0->unknown_6e2a_ = var0[0];
-                        arg0->unknown_6e2b_ = var0[1];
+                        arg0->treasureMapItemId_6e28_ = var13->treasureItemIDs_[var22];
+                        arg0->treasureMapType_6e2a_ = var0[0];
+                        arg0->treasureMapLegacyBossId_6e2b_ = var0[1];
                         arg0->unknown_6e2c_ = *(unsigned short*)&var0[2];
                     }
                     continue;
@@ -220,15 +220,15 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
                         var17->unknown_4_ = 0;
                     }
                 }
-                arg0->unknown_5900_++;
-                if (arg0->unknown_5900_ >= 8) break;
+                arg0->dropCount_5900_++;
+                if (arg0->dropCount_5900_ >= 8) break;
                 signed char var25 = var17->unknown_5_;
                 var17++;
                 var17->unknown_5_ = var25;
             }
         }
 
-        if (arg0->unknown_5900_ >= 8) break;
+        if (arg0->dropCount_5900_ >= 8) break;
 
         for (var7 = 0; var7 < var3; var7++) {
             var16 = &var9[var7];
@@ -236,7 +236,7 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
             var8 = var16->unknown_2_;
             struct Struct_ov023_021f454c_7* var26 = FindMonsterBattleData_02070fd0(var12, var8);
             if (var26 == 0) continue;
-            if (IsSpecial(arg0->unknown_2a0_) && var2 == var8) continue;
+            if (IsSpecial(arg0->pBattleSetup_2a0_) && var2 == var8) continue;
 
             var10 = var26->unknown_3_;
             int var27 = data_ov023_021fd888[var10];
@@ -252,8 +252,8 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
                     var17->unknown_0_ = var26->unknown_6_;
                     var17->unknown_2_0_ = var8;
                     var17->unknown_4_ = 2;
-                    arg0->unknown_5900_++;
-                    if (arg0->unknown_5900_ >= 8) break;
+                    arg0->dropCount_5900_++;
+                    if (arg0->dropCount_5900_ >= 8) break;
                     signed char var29 = var17->unknown_5_;
                     var17++;
                     var17->unknown_5_ = var29;
@@ -276,23 +276,23 @@ extern "C" ARM void func_ov023_021f454c(struct Struct_ov023_021f454c_6* arg0) {
             var17->unknown_0_ = var26->unknown_4_;
             var17->unknown_2_0_ = var8;
             var17->unknown_4_ = 1;
-            arg0->unknown_5900_++;
-            if (arg0->unknown_5900_ >= 8) break;
+            arg0->dropCount_5900_++;
+            if (arg0->dropCount_5900_ >= 8) break;
             signed char var32 = var17->unknown_5_;
             var17++;
             var17->unknown_5_ = var32;
         }
 
-        if (arg0->unknown_5900_ >= 8) break;
+        if (arg0->dropCount_5900_ >= 8) break;
     }
 
-    if (arg0->unknown_5900_ != 0 || arg0->unknown_6e24_ != 0) {
+    if (arg0->dropCount_5900_ != 0 || arg0->unknown_6e24_ != 0) {
         for (int var33 = 0; var33 < 4; var33++) {
-            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var33)) continue;
+            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->pBattleSetup_2a0_, var33)) continue;
             struct Struct_ov023_021f454c* var34 = (struct Struct_ov023_021f454c*)GetPartyMemberBaseByIndex_0200ff1c(var1, var33);
             if (var34 == 0) continue;
             if (!((float)(unsigned int)func_02053dfc((struct Struct_02053dfc*)var34) / var4 < 0.5f)) {
-                arg0->unknown_5901_ |= 1 << var33;
+                arg0->dropRecipientMask_5901_ |= 1 << var33;
             }
         }
     }
