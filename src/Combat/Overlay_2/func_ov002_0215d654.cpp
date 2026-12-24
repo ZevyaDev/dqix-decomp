@@ -21,25 +21,25 @@ extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8* 
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 
-// USA: func_ov002_0215d654
-extern "C" ARM void func_ov002_0215d654(unsigned char* arg0) {
-    SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, RG(4, 6), 1);
+// USA: OpenItemTransferTargetWindow_ov002_0215d654
+extern "C" ARM void OpenItemTransferTargetWindow_ov002_0215d654(unsigned char* menu) {
+    SetNextTextWindow_ov002_0215be00(menu, (*(int*)(menu + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, RG(4, 6), 1);
 
-    memset(*(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
+    memset(*(void**)(menu + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
 
-    func_ov002_0215d72c(arg0, *(void**)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0);
+    func_ov002_0215d72c(menu, *(void**)(menu + 0x1000 + RG(0xbd0, 0xa98)), 0);
 
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + 0xe20, *(int*)(arg0 + 0x1000 + 0xa98), 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(menu + 0xe20, *(int*)(menu + 0x1000 + 0xa98), 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + 0x2c8 + 0xc00, *(int*)(arg0 + 0x1000 + RG(0xbd0, 0xa98)), 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(menu + 0x2c8 + 0xc00, *(int*)(menu + 0x1000 + RG(0xbd0, 0xa98)), 0, 1, 0, 1, 0, 0);
 #endif
 
-    func_ov002_0215ddbc(arg0);
+    func_ov002_0215ddbc(menu);
 
-    SetNextTextWindow_ov002_0215be00(arg0, (*(int*)(arg0 + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, 7, 1);
+    SetNextTextWindow_ov002_0215be00(menu, (*(int*)(menu + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, 7, 1);
 
-    SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), (*(int*)(arg0 + 0x1000 + RG(0xbb8, 0xa80))) & 0xff);
+    SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)(menu + RG(0x2c8 + 0xc00, 0xe20)), (*(int*)(menu + 0x1000 + RG(0xbb8, 0xa80))) & 0xff);
 
-    SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)(arg0 + RG(0x2c8 + 0xc00, 0xe20)), (*(int*)(arg0 + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, 0);
+    SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)(menu + RG(0x2c8 + 0xc00, 0xe20)), (*(int*)(menu + 0x1000 + RG(0xbb8, 0xa80))) & 0xff, 0);
 }
