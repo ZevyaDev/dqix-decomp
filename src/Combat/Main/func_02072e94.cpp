@@ -7,7 +7,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 struct Struct_02052e2c;
 extern "C" short* GetAppearance_02052e2c(Struct_02052e2c* gameObject);
 struct ItemData_02015ef4_4 {
@@ -28,10 +28,10 @@ struct Struct_02072e94 {
 };
 struct Struct_020e8834 { char unknown_0_[8]; };
 struct Struct_020e883c { char unknown_0_[10]; };
-extern Struct_020e8834 data_020e8834;
-extern Struct_020e883c data_020e883c;
-extern char data_020f0d04[];
-extern char data_020f0d0a[];
+extern Struct_020e8834 gCharacterModelExtension_020e8834;
+extern Struct_020e883c gHairModelVariantLetterTable_020e883c;
+extern char gCharacterTextureExtension_020f0d04[];
+extern char gCharacterPartFileNameFormat_020f0d0a[];
 
 // USA: func_02072e94
 extern "C" ARM int func_02072e94(char* arg0, int arg1, int arg2,
@@ -47,11 +47,11 @@ extern "C" ARM int func_02072e94(char* arg0, int arg1, int arg2,
         var6 = (ItemData_02015ef4_4*)arg4;
         var5 = (ItemData_02015ef4_4*)((char*)arg4 + 0xe0);
     }
-    Struct_020e8834 var7 = data_020e8834;
+    Struct_020e8834 var7 = gCharacterModelExtension_020e8834;
     char var8[2] = {};
     char var9[2] = {};
     if (arg2 == 4) {
-        strcpy(var7.unknown_0_, data_020f0d04);
+        strcpy(var7.unknown_0_, gCharacterTextureExtension_020f0d04);
         var8[0] = 'a';
         var8[1] = 0;
         var4 += var2->unknown_15_0_;
@@ -66,7 +66,7 @@ extern "C" ARM int func_02072e94(char* arg0, int arg1, int arg2,
         if (var10 >= 0) {
             unsigned int var11 = var10 / 100;
             if (var11 < 10) {
-                Struct_020e883c var12 = data_020e883c;
+                Struct_020e883c var12 = gHairModelVariantLetterTable_020e883c;
                 char var13 = var12.unknown_0_[var11];
                 if (var13 == 0) return 0;
                 var8[0] = var13;
@@ -82,10 +82,10 @@ extern "C" ARM int func_02072e94(char* arg0, int arg1, int arg2,
         if (var2->unknown_0_[4] == 8010 || var2->unknown_0_[4] < 0) {
             var4 = GetItemGraphicNumber_020de234(var6, var3);
         }
-        strcpy(var7.unknown_0_, data_020f0d04);
+        strcpy(var7.unknown_0_, gCharacterTextureExtension_020f0d04);
     }
-    if (arg2 == 6) strcpy(var7.unknown_0_, data_020f0d04);
+    if (arg2 == 6) strcpy(var7.unknown_0_, gCharacterTextureExtension_020f0d04);
     if (arg3->itemId_18_ == 1000) var4 += var1[0x56a];
-    sprintf(arg0, data_020f0d0a, (char)arg3->unknown_12_4_, var4, var8, var9, var7.unknown_0_);
+    sprintf(arg0, gCharacterPartFileNameFormat_020f0d0a, (char)arg3->unknown_12_4_, var4, var8, var9, var7.unknown_0_);
     return 1;
 }

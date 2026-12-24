@@ -20,7 +20,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int func_020420e8(void* arg0, void* arg1);
 extern "C" void func_0204f41c(int arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
-extern char data_020f0ff2;
+extern char gOneDecimalPlaceFormat_020f0ff2;
 
 // USA: func_02081ce8
 extern "C" ARM void func_02081ce8(void* arg0, int arg1, struct Struct_02081ce8* arg2, int arg3) {
@@ -30,7 +30,7 @@ extern "C" ARM void func_02081ce8(void* arg0, int arg1, struct Struct_02081ce8* 
     }
     char var1[0x40];
     __clear(var1, 0x40);
-    sprintf(var1, &data_020f0ff2, (double)arg2->unknown_0_);
+    sprintf(var1, &gOneDecimalPlaceFormat_020f0ff2, (double)arg2->unknown_0_);
     int var2 = func_020420e8(var1, 0);
     int var3 = arg2->unknown_13_0_;
     short var4 = (short)((arg2->unknown_6_ + arg2->unknown_28_) - var2);

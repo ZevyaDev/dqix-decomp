@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern int data_ov023_021fdd6c;
-extern "C" int _s32_div_f(int a, int b);
+extern int gEmptyCharacterText_ov023_021fdd6c;
+extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, int left, int top, int right, int bottom);
 extern "C" void* GetFontGlyph_020425b4(int glyphIndex, int font);
 struct FontGlyph_0204254c;
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov023_021e709c(void* arg0, unsigned char* arg1, int arg
     }
     void* var5 = GetFontGlyph_020425b4(var0, 1);
     if (var0 == 0) {
-        var5 = FindFontGlyph_0204254c((int)&data_ov023_021fdd6c, 1);
+        var5 = FindFontGlyph_0204254c((int)&gEmptyCharacterText_ov023_021fdd6c, 1);
     }
     short var6;
     short var7;

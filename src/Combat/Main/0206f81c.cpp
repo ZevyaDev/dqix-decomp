@@ -73,7 +73,7 @@ extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* req
 
 struct GameState;
 extern "C" void* InitItemTable_020de824(void* itemTable);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern char* gItemDataPath_020f2a38;
 extern char* data_020f2a30;
 extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
@@ -83,7 +83,7 @@ extern "C" void AddItem_0207d300(void* itemContext, short itemId, int count, int
 extern "C" int RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, int itemId);
 extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 struct Struct_0203d028_3;
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 struct PartyMemberData_0206f81c;
 extern "C" void* FindEquippedItem_02083554(struct PartyMemberData_0206f81c* memberData, int itemId);
 extern "C" void UnequipCategory_02083738(void* memberData, int category);
@@ -122,9 +122,9 @@ extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct Que
 extern "C" void func_ov004_0215e25c(void*, void*);
 extern "C" void func_ov004_02168684();
 extern "C" void func_ov004_021689d8(SafeAllocator*, void*);
-extern char data_020f0b40[];
-extern char data_020f0b4c[];
-extern char data_020f0b56[];
+extern char gDQVCMenuFileName_020f0b40[];
+extern char gMedalMenuFileName_020f0b4c[];
+extern char gRealmOfTheMightyMenuFileName_020f0b56[];
 
 struct Struct_0206f81c_6 {
     char unknown_0_[0x164 - sizeof(SafeAllocator)];
@@ -520,7 +520,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                 case 5: {
                     unsigned char* menuTask = *(unsigned char**)((char*)var74 + 0x3000 + REGION_VALUE(0x92c, 0xb4c));
                     ResetMenuTask_ov017_021b2174(menuTask);
-                    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, data_020f0b40);
+                    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gDQVCMenuFileName_020f0b40);
                     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_0215e25c, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);
                     break;
@@ -530,7 +530,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                     ResetMenuTask_ov017_021b2174(menuTask);
                     func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
                     func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
-                    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, data_020f0b4c);
+                    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gMedalMenuFileName_020f0b4c);
                     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_02168684, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);
                     break;
@@ -541,7 +541,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                     func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
                     func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
                     SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
-                    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, data_020f0b56);
+                    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gRealmOfTheMightyMenuFileName_020f0b56);
                     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);
                     break;

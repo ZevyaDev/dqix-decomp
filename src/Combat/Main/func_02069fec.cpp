@@ -11,7 +11,7 @@ extern "C" int ParseDecimal_02005a94(char* string);
 extern "C" char* func_020424ac(char* arg0);
 extern "C" int StringStartsWith_020d857c(signed char* string, signed char* prefix);
 extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_020e7f84 {
     const char* unknown_0_;
@@ -24,9 +24,9 @@ struct Struct_020e7e74 {
     char* unknown_0_[6];
 };
 extern struct Struct_020e7e74 data_020e7e74;
-extern char data_020f091b[];
-extern char data_020f092a[];
-extern char data_020f092f[];
+extern char gSoundEffectVolumeTag_020f091b[];
+extern char gJingleTag_020f092a[];
+extern char gSoundEffectTag_020f092f[];
 struct Struct_020e7e04_2 {
     char unknown_0_[0x24];
     unsigned short unknown_24_[2];
@@ -105,7 +105,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
                     }
                 }
 
-                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)data_020f091b)) {
+                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)gSoundEffectVolumeTag_020f091b)) {
                     int var15 = 0xe;
                     int var16 = ParseDecimal_02005a94(var1 + 0xe);
                     while (var1[var15] != '>') {
@@ -120,7 +120,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
                     var3 = (unsigned short)(var3 + 1) & 3;
                     continue;
                 }
-                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)data_020f092a)) {
+                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)gJingleTag_020f092a)) {
                     int var18 = 4;
                     int var19 = ParseDecimal_02005a94(var1 + 4);
                     while (var1[var18] != '>') {
@@ -133,7 +133,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
                     var2 += 2;
                     continue;
                 }
-                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)data_020f092f)) {
+                if (StringStartsWith_020d857c((signed char*)var1, (signed char*)gSoundEffectTag_020f092f)) {
                     int var21 = 4;
                     int var22 = ParseDecimal_02005a94(var1 + 4);
                     while (var1[var21] != '>') {

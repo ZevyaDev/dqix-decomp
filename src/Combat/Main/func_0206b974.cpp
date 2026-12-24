@@ -53,9 +53,9 @@ struct Struct_020e7e04
 extern char data_020f08dc[];
 extern char data_020f0979[];
 extern char data_020f097c[];
-extern char data_020f0981[];
-extern char data_020f0988[];
-extern char data_020f098c[];
+extern char gPageTag_020f0981[];
+extern char gSlashBlockEndTag_020f0988[];
+extern char gSoftHyphenTag_020f098c[];
 extern char data_020f0990[];
 extern char data_020f0992[];
 
@@ -148,7 +148,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
             continue;
         }
 
-        if (memcmp(arg2, data_020f0981, 6) == 0)
+        if (memcmp(arg2, gPageTag_020f0981, 6) == 0)
         {
             var4 = 0;
             var0 = arg5;
@@ -165,7 +165,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
 
         if (memcmp(arg2, data_020f08dc, 2) == 0)
         {
-            char* var14 = strstr(arg2, data_020f0988);
+            char* var14 = strstr(arg2, gSlashBlockEndTag_020f0988);
             if (var14 != NULL)
             {
                 var0 = NULL;
@@ -227,7 +227,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
         {
             var9 = 0;
         }
-        if (memcmp(arg2, data_020f098c, 3) == 0)
+        if (memcmp(arg2, gSoftHyphenTag_020f098c, 3) == 0)
         {
             var16 = -1;
             arg2 += 3;

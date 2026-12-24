@@ -48,9 +48,8 @@ struct TextWindow_0205cf78_2;
 struct Struct_02000c9c_8;
 #if defined(jpn)
 enum { Enum_ov017_021a5cbc_1280 = 0x400 };
-#define data_ov017_021d76e8 data_ov017_021d7b28
 #define data_ov017_021d7719 data_ov017_021d7b54
-extern const char data_ov017_021d7b3b[];
+extern const char gTreasureMapFieldSpritePath_ov017_jpn_021d7b3b[];
 #else
 enum { Enum_ov017_021a5cbc_1280 = 0x500 };
 #endif
@@ -67,9 +66,9 @@ extern "C" void OpenTextWindow_0205d304(Struct_ov017_021a5cbc_3*, const char*, i
 );
 extern "C" void UpdateTextWindowManager_0205d0e0(Struct_ov017_021a5cbc_3*, unsigned int);
 extern const unsigned char data_ov017_021d6a8c[];
-extern const char data_ov017_021d76e8[];
-extern const char data_ov017_021d76fb[];
-extern const char data_ov017_021d770c[];
+extern const char gTopMenuBGPath_ov017_021d76e8[];
+extern const char gTreasureMapFieldSpritePath_ov017_021d76fb[];
+extern const char gTreasureMapFieldSpriteFileName_ov017_021d770c[];
 extern const short data_ov017_021d6a94[];
 extern const char data_ov017_021d7719[];
 #define REG_DISPLAY_CONTROL (*(volatile unsigned int*)0x04000000)
@@ -97,7 +96,7 @@ extern "C" ARM void func_ov017_021a5cbc(GameResources* arg0) {
         REG_BACKGROUND_1 = (REG_BACKGROUND_1 & 0x43) | 0x1d00;
         REG_BACKGROUND_2 = (REG_BACKGROUND_2 & 0x43) | 0x1e00;
         ColorEffect_ConfigureAlphaBlend((void*)0x04000050, 2, 1, 9, 7);
-        (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d76e8, 0);
+        (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFile(gTopMenuBGPath_ov017_021d76e8, 0);
         ++(*reinterpret_cast<int*>(arg0->unknown_4094 + 0x124));
     } else if ((*reinterpret_cast<int*>(arg0->unknown_4094 + 0x124)) == 1) {
         BackgroundLoader* var4 = BackgroundLoader::GetInstance();
@@ -122,9 +121,9 @@ extern "C" ARM void func_ov017_021a5cbc(GameResources* arg0) {
         var14->pMetatiles_40_ = reinterpret_cast<Sprite_02043368_2*>(arg0->unknown_41c8);
         var14->metatileCount_4c_ = 7;
         #if defined(jpn)
-        (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7b3b, 0);
+        (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFile(gTreasureMapFieldSpritePath_ov017_jpn_021d7b3b, 0);
 #else
-        (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d76fb, data_ov017_021d770c, 0);
+        (*reinterpret_cast<int*>(arg0->unknown_4094 + 0x128)) = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gTreasureMapFieldSpritePath_ov017_021d76fb, gTreasureMapFieldSpriteFileName_ov017_021d770c, 0);
 #endif
         ++(*reinterpret_cast<int*>(arg0->unknown_4094 + 0x124));
     } else if ((*reinterpret_cast<int*>(arg0->unknown_4094 + 0x124)) == 2) {

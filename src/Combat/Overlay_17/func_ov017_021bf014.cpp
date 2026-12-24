@@ -17,7 +17,7 @@ struct Struct_02046574_2;
 #if defined(jpn)
 enum { Enum_ov017_021bf014_92 = 0x28, Enum_ov017_021bf014_712 = 0x218, Enum_ov017_021bf014_2456 = 0x868,
        Enum_ov017_021bf014_2464 = 0x870, Enum_ov017_021bf014_6578 = 0x17e2, Enum_ov017_021bf014_800 = 0x1f4 };
-extern const char data_ov017_021d86d4[];
+extern const char gTreasureMapSearchEndStringPath_ov017_jpn_021d86d4[];
 #else
 enum { Enum_ov017_021bf014_92 = 0x5c, Enum_ov017_021bf014_712 = 0x2c8, Enum_ov017_021bf014_2456 = 0x998,
        Enum_ov017_021bf014_2464 = 0x9a0, Enum_ov017_021bf014_6578 = 0x19b2, Enum_ov017_021bf014_800 = 0x320 };
@@ -26,8 +26,8 @@ enum { Enum_ov017_021bf014_92 = 0x5c, Enum_ov017_021bf014_712 = 0x2c8, Enum_ov01
 struct TimedMessageQueue_020d7aa0_2;
 struct Struct_02018300_3;
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_ov017_021d7ec0[];
-extern char data_ov017_021d7ed5[];
+extern char gTreasureMapSearchEndStringPath_ov017_021d7ec0[];
+extern char gTreasureMapSearchEndStringFileName_ov017_021d7ed5[];
 extern "C" void func_0202ae18();
 extern "C" Struct_02046574_2* GetMessageWindow_020421a0();
 extern "C" void* GetZone3D_02012fe4();
@@ -70,9 +70,9 @@ extern "C" ARM void UpdateStopFollowingTreasureMapTask_ov017_021bf014(Struct_ov0
         void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021bf014_800);
         task->allocator_14_.CreateTypeA(bufferStart, Enum_ov017_021bf014_800);
 #if defined(jpn)
-        task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d86d4, 0);
+        task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTreasureMapSearchEndStringPath_ov017_jpn_021d86d4, 0);
 #else
-        task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d7ec0, data_ov017_021d7ed5, 0);
+        task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gTreasureMapSearchEndStringPath_ov017_021d7ec0, gTreasureMapSearchEndStringFileName_ov017_021d7ed5, 0);
 #endif
         task->step_8_ = 1;
     } else if (task->step_8_ == 1) {

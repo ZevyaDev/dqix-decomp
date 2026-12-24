@@ -5,7 +5,7 @@
 extern "C" void* GetMenuObjectList_ov011_021849c8(int menu);
 extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(void* objectList, int taskId);
-extern char data_ov023_021fec3c;
+extern char gDataPathFormat_ov023_021fec3c;
 
 // USA: func_ov023_021fa8fc
 #if defined(jpn)
@@ -31,9 +31,9 @@ extern "C" ARM int func_ov023_021fa8fc(void* arg0, int arg1) {
         int var6 = (int)BackgroundLoader::GetInstance();
         char var7[0x50];
         if (*(int*)((char*)arg0 + 0x20) != 0) {
-            sprintf(var7, &data_ov023_021fec3c, *(int*)((char*)arg0 + 0x20));
+            sprintf(var7, &gDataPathFormat_ov023_021fec3c, *(int*)((char*)arg0 + 0x20));
         } else {
-            sprintf(var7, &data_ov023_021fec3c, *(int*)((char*)arg0 + 0x10));
+            sprintf(var7, &gDataPathFormat_ov023_021fec3c, *(int*)((char*)arg0 + 0x10));
         }
         int var8;
         if (*(int*)((char*)arg0 + 0x20) != 0) {

@@ -13,10 +13,10 @@ extern "C" void UnpackWifiCredentials_ov031_0221ae00(unsigned int*);
 extern "C" void FreeLoadedFile_ov031_0223b710(void*);
 struct Struct_ov031_02248dcc { char unknown_0_[22]; };
 struct Struct_ov031_02248de2 { char unknown_0_[23]; };
-extern Struct_ov031_02248dcc data_ov031_02248dcc;
-extern Struct_ov031_02248de2 data_ov031_02248de2;
-extern char data_ov031_0224b8f4[];
-extern char data_ov031_0224b90c[];
+extern Struct_ov031_02248dcc gOptionsMainBGPaletteFileName_ov031_02248dcc;
+extern Struct_ov031_02248de2 gOptionsChosenButtonPaletteFileName_ov031_02248de2;
+extern char gOptionsMainBGCharacterDataFileName_ov031_0224b8f4[];
+extern char gOptionsMainBGScreenDataFileName_ov031_0224b90c[];
 extern Struct_ov031_02290c5c_2 gOptionsPage_ov031_02290c5c;
 // USA: func_ov031_02229124
 extern "C" ARM void func_ov031_02229124() {
@@ -24,11 +24,11 @@ extern "C" ARM void func_ov031_02229124() {
     unsigned char* var1;
     int var2;
     Struct_ov031_02229124* var3;
-    Struct_ov031_02248dcc var4 = data_ov031_02248dcc;
-    Struct_ov031_02248de2 var5 = data_ov031_02248de2;
+    Struct_ov031_02248dcc var4 = gOptionsMainBGPaletteFileName_ov031_02248dcc;
+    Struct_ov031_02248de2 var5 = gOptionsChosenButtonPaletteFileName_ov031_02248de2;
     unsigned int var6[5];
-    LoadFileToVRAM_ov031_022234d8(data_ov031_0224b8f4, LoadToMainBG2CharacterData);
-    LoadFileToVRAM_ov031_022234d8(data_ov031_0224b90c, LoadToMainBG2ScreenData);
+    LoadFileToVRAM_ov031_022234d8(gOptionsMainBGCharacterDataFileName_ov031_0224b8f4, LoadToMainBG2CharacterData);
+    LoadFileToVRAM_ov031_022234d8(gOptionsMainBGScreenDataFileName_ov031_0224b90c, LoadToMainBG2ScreenData);
     gOptionsPage_ov031_02290c5c.unknown_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var5.unknown_0_), 0, 4);
     var3 = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var4.unknown_0_), 0, 4);
     UnpackWifiCredentials_ov031_0221ae00(var6);

@@ -3,16 +3,16 @@
 extern "C" void InitializeClock_020cf020(void);
 extern "C" int GetCurrentTime_020cf1a8(int time);
 
-extern unsigned int data_020f2304;
+extern unsigned int gClockSeededSequenceNumber_020f2304;
 
 // USA: func_020d4dd4
 extern "C" ARM unsigned short func_020d4dd4(void) {
     unsigned int var0[3];
-    if (data_020f2304 == 0x10000) {
+    if (gClockSeededSequenceNumber_020f2304 == 0x10000) {
         InitializeClock_020cf020();
         if (GetCurrentTime_020cf1a8((int)var0) == 0) {
-            data_020f2304 = (unsigned short)(var0[2] + (var0[1] << 8));
+            gClockSeededSequenceNumber_020f2304 = (unsigned short)(var0[2] + (var0[1] << 8));
         }
     }
-    return data_020f2304 = (unsigned short)(data_020f2304 + 1);
+    return gClockSeededSequenceNumber_020f2304 = (unsigned short)(gClockSeededSequenceNumber_020f2304 + 1);
 }

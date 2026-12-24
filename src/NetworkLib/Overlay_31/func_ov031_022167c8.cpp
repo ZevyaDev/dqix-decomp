@@ -35,7 +35,7 @@ struct Struct_ov031_0224e5e8 {
     Struct_ov031_022167c8_2* unknown_8_;
 };
 extern Struct_ov031_0224e5e8 gAccountRequest_ov031_0224e5e8;
-extern const char data_ov031_02249b98[];
+extern const char gAccountRequestAllocDebugLabel_ov031_02249b98[];
 extern "C" int func_ov031_02216b90(int);
 extern "C" void func_ov031_022168ec();
 
@@ -43,7 +43,7 @@ extern "C" void func_ov031_022168ec();
 extern "C" ARM int func_ov031_022167c8(Struct_ov031_022167c8* arg0, void* arg1) {
     Type_ov031_022167c8 var0 = arg0->unknown_0_.unknown_40_;
     if (gAccountRequest_ov031_0224e5e8.unknown_8_) return 2;
-    gAccountRequest_ov031_0224e5e8.unknown_8_ = (Struct_ov031_022167c8_2*)var0(data_ov031_02249b98, 0x13f4);
+    gAccountRequest_ov031_0224e5e8.unknown_8_ = (Struct_ov031_022167c8_2*)var0(gAccountRequestAllocDebugLabel_ov031_02249b98, 0x13f4);
     if (!gAccountRequest_ov031_0224e5e8.unknown_8_) return 2;
     VectorizedMemset(gAccountRequest_ov031_0224e5e8.unknown_8_, 0, 0x13f4);
     gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_ = arg1;

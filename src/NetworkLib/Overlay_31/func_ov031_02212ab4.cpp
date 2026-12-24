@@ -35,7 +35,7 @@ struct Struct_ov031_02212ab4 {
     ProcessorContext unknown_9c0_;
 };
 extern Struct_ov031_02212ab4* data_ov031_0224e5c0;
-extern char data_ov031_02249ab4[];
+extern char gDownloadServiceCode_ov031_02249ab4[];
 extern "C" int func_ov031_02211aec();
 extern "C" void* func_ov031_02212790(void*, int);
 extern "C" void* func_ov031_022127a8(void*);
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov031_02212ab4(Type_ov031_02212ab4 arg0, char* arg1, cha
     data_ov031_0224e5c0->unknown_0_ = arg0;
     strncpy(data_ov031_0224e5c0->unknown_8_, arg1, 31);
     strncpy(data_ov031_0224e5c0->unknown_28_, arg2, 31);
-    if (!func_ov031_02212524(data_ov031_02249ab4, data_ov031_0224e5c0->unknown_4c_)) {
+    if (!func_ov031_02212524(gDownloadServiceCode_ov031_02249ab4, data_ov031_0224e5c0->unknown_4c_)) {
         func_ov031_022127a8(data_ov031_0224e5c0);
         data_ov031_0224e5c0 = 0;
         return 0;

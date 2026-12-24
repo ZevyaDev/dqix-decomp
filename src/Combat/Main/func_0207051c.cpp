@@ -7,11 +7,11 @@ struct Struct_020e8804 {
     int unknown_0_[12];
 };
 
-extern struct Struct_020e8804 data_020e8804;
+extern struct Struct_020e8804 gQuadVertexPositions_020e8804;
 
 // USA: func_0207051c
 extern "C" ARM void func_0207051c(int arg0, int arg1, int arg2) {
-    struct Struct_020e8804 var0 = data_020e8804;
+    struct Struct_020e8804 var0 = gQuadVertexPositions_020e8804;
 
     *(volatile int*)0x40004a8 = 0x900000;
     func_0207076c(0, 0, 3, 0x3a, arg2, 0x8000);

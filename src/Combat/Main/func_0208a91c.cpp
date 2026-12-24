@@ -15,7 +15,7 @@ struct Struct_020f10b0 {
     int unknown_0_;
     int unknown_4_;
 };
-extern struct Struct_020f10b0 data_020f10b0[];
+extern struct Struct_020f10b0 gEnemyActionSelectMethods_020f10b0[];
 
 typedef int (*Type_0208a91c)(void*, int, int*, int);
 
@@ -30,7 +30,7 @@ extern "C" ARM int func_0208a91c(int* arg0, int arg1, int arg2, int* arg3, int a
         *arg3 = CollectEnemyActionTargets_ov000_02154a04(*arg0, arg2, 2, arg4);
         return 2;
     } else {
-        struct Struct_020f10b0* var4 = &data_020f10b0[var3];
+        struct Struct_020f10b0* var4 = &gEnemyActionSelectMethods_020f10b0[var3];
         int var5 = var4->unknown_4_;
         void* var6 = (char*)arg0 + (var5 >> 1);
         Type_0208a91c var7;

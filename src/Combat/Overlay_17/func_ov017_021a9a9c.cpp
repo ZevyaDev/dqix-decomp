@@ -7,7 +7,7 @@
 
 extern "C" void func_020a3720();
 extern "C" void func_020a395c();
-extern char data_ov017_021d781c;
+extern char gStringFormat_ov017_021d781c;
 #if defined(jpn)
 extern const char data_ov017_021d7c80[];
 extern const char data_ov017_021d7c8c[];
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov017_021a9a9c(void* arg0, unsigned char arg1, unsigned
         strcpy((char*)(var0 + 0x1ec), (char*)(var0 + 0x16c));
     }
 
-    sprintf((char*)(var0 + 0x22c), &data_ov017_021d781c, (char*)(var0 + 0x1ec));
+    sprintf((char*)(var0 + 0x22c), &gStringFormat_ov017_021d781c, (char*)(var0 + 0x1ec));
 
 #endif
 }

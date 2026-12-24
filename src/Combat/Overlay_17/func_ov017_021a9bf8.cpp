@@ -34,8 +34,8 @@ struct Struct_ov017_021a9bf8_2 { unsigned char unknown_0_; unsigned char unknown
 #if defined(jpn)
 enum { Enum_ov017_021a9bf8_96 = 0x2c, Enum_ov017_021a9bf8_712 = 0x218, Enum_ov017_021a9bf8_2456 = 0x868, Enum_ov017_021a9bf8_6578 = 0x17e2 };
 extern const char data_ov017_021d7c96[];
-extern const char data_ov017_021d7cbf[];
-extern const char data_ov017_021d7ccb[];
+extern const char gPageAddTag_ov017_jpn_021d7cbf[];
+extern const char gEndTag_ov017_jpn_021d7ccb[];
 extern const char data_ov017_021d7cd1[];
 #else
 enum { Enum_ov017_021a9bf8_96 = 0x60, Enum_ov017_021a9bf8_712 = 0x2c8, Enum_ov017_021a9bf8_2456 = 0x998, Enum_ov017_021a9bf8_6578 = 0x19b2 };
@@ -87,8 +87,8 @@ extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_ov017_021a9fa0(Struct_ov017_021a9bf8*);
-extern const char data_ov017_021d781f[];
-extern const char data_ov017_021d782b[];
+extern const char gPageAddTag_ov017_021d781f[];
+extern const char gEndTag_ov017_021d782b[];
 
 // USA: func_ov017_021a9bf8
 extern "C" ARM void func_ov017_021a9bf8(Struct_ov017_021a9bf8* arg0) {
@@ -123,9 +123,9 @@ extern "C" ARM void func_ov017_021a9bf8(Struct_ov017_021a9bf8* arg0) {
         if (GetTreasureMapCount_02011804(var0) >= 99) {
             arg0->unknown_26c_ = 1;
 #if defined(jpn)
-            strcat(var8, data_ov017_021d7cbf);
+            strcat(var8, gPageAddTag_ov017_jpn_021d7cbf);
 #else
-            strcat(var8, data_ov017_021d781f);
+            strcat(var8, gPageAddTag_ov017_021d781f);
 #endif
             arg0->unknown_8_ = 2;
         } else {
@@ -135,9 +135,9 @@ extern "C" ARM void func_ov017_021a9bf8(Struct_ov017_021a9bf8* arg0) {
             var2.unknown_0_++;
             SetTreasureMaps_020ac734(&var2);
 #if defined(jpn)
-            strcat(var8, data_ov017_021d7ccb);
+            strcat(var8, gEndTag_ov017_jpn_021d7ccb);
 #else
-            strcat(var8, data_ov017_021d782b);
+            strcat(var8, gEndTag_ov017_021d782b);
 #endif
             arg0->unknown_8_ = 4;
         }

@@ -79,8 +79,8 @@ struct Struct_ov023_021e5020_3
 extern "C" void func_ov023_021e540c(Struct_ov023_021e5020_3* arg0);
 extern "C" void func_ov023_021e5e68(Struct_ov023_021e5020_3* arg0, int arg1, int arg2);
 
-extern "C" const char data_ov023_021fdce0[];
-extern "C" const char data_ov023_021fdce9[];
+extern "C" const char gFemaleStandAnimationName_ov023_021fdce0[];
+extern "C" const char gStandAnimationName_ov023_021fdce9[];
 
 // USA: func_ov023_021e5020
 extern "C" ARM void func_ov023_021e5020(Struct_ov023_021e5020_3* arg0)
@@ -179,13 +179,13 @@ extern "C" ARM void func_ov023_021e5020(Struct_ov023_021e5020_3* arg0)
                     if (arg0->unknown_0_[0].unknown_2_ >= 0)
                     {
                         arg0->unknown_0_[0].StopCurrentAnimation();
-                        arg0->unknown_0_[0].MaybeSetRegularAnimation(data_ov023_021fdce0, 0);
+                        arg0->unknown_0_[0].MaybeSetRegularAnimation(gFemaleStandAnimationName_ov023_021fdce0, 0);
                     }
                 }
                 else if (arg0->unknown_0_[0].unknown_2_ >= 0)
                 {
                     arg0->unknown_0_[0].StopCurrentAnimation();
-                    arg0->unknown_0_[0].MaybeSetRegularAnimation(data_ov023_021fdce9, 0);
+                    arg0->unknown_0_[0].MaybeSetRegularAnimation(gStandAnimationName_ov023_021fdce9, 0);
                 }
                 Struct_ov023_021e5020_2 var6 = {0};
                 var6.unknown_4_ = arg0->unknown_c1c_;

@@ -24,10 +24,9 @@
 
 
 #if defined(jpn)
-#define data_ov003_0217fdbb data_ov003_0217e5e3
 #define data_ov003_0217f2e8 data_ov003_0217dfe8
 #define data_ov003_0217f2ce data_ov003_0217dfce
-extern char data_ov003_0217e5f8;
+extern char gProfileTitlePathFormat_ov003_jpn_0217e5f8;
 #endif
 
 struct Struct_ov003_021575dc_3 { unsigned char gender_0_0_ : 1; };
@@ -173,14 +172,14 @@ extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void* display);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(void* display);
 
 extern char gSoundEffectManager_02108760;
-extern char data_ov003_0217fdbb;
+extern char gVocationLevelDataPathFormat_ov003_0217fdbb;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern short data_ov003_0217f2e8[];
 extern char gMusicManager_02109bf4;
 extern short data_ov003_0217f2ce[];
-extern char data_ov003_0217fdd0;
-extern char data_ov003_0217fde7;
+extern char gProfileTitlePathFormat_ov003_0217fdd0;
+extern char gProfileTitleFileNameFormat_ov003_0217fde7;
 
 // USA: UpdateAbbeyRevocation_ov003_021575dc
 extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
@@ -279,7 +278,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         }
         char filename[0x18];
         __clear(filename, 0x18);
-        sprintf(filename, &data_ov003_0217fdbb, vocation);
+        sprintf(filename, &gVocationLevelDataPathFormat_ov003_0217fdbb, vocation);
         abbeyView->taskID_1d0_ = backgroundLoader->QueueLoadFile(filename, (SafeAllocator*)0);
         abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 6) {
@@ -418,7 +417,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                     char buffer[0x38];
                     __clear(buffer, 0x38);
 #if defined(jpn)
-                    GetStringFromNAT(buffer, &data_ov003_0217e5f8, idFilter[i], protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_, true);
+                    GetStringFromNAT(buffer, &gProfileTitlePathFormat_ov003_jpn_0217e5f8, idFilter[i], protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_, true);
 #else
                     BackgroundLoader::AddLockGlobal();
                     unsigned int natLength = 0;
@@ -427,9 +426,9 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                     char innerFilePath[0x20];
                     __clear(innerFilePath, 0x20);
                     int gender = protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_;
-                    sprintf(gp2Path, &data_ov003_0217fdd0, gender);
+                    sprintf(gp2Path, &gProfileTitlePathFormat_ov003_0217fdd0, gender);
                     int innerFileGender = protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_;
-                    sprintf(innerFilePath, &data_ov003_0217fde7, innerFileGender);
+                    sprintf(innerFilePath, &gProfileTitleFileNameFormat_ov003_0217fde7, innerFileGender);
                     void* nat = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&natLength));
                     if (nat != 0) {
                         GetStringFromNAT((char*)(buffer), (void*)(nat), natLength, idFilter[i]);

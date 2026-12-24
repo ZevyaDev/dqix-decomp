@@ -44,11 +44,11 @@ extern "C" void RunBattleEncounterScript_0209af58(void* battleEncounterGroups, S
 void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength);
 
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
-extern char data_ov017_021d7b85[];
-extern char data_ov017_021d7b9b[];
-extern char data_ov017_021d7bb1[];
+extern char gMonsterPaddingSizeTablePath_ov017_021d7b85[];
+extern char gMonsterDataPath_ov017_021d7b9b[];
+extern char gMonsterDataFileName_ov017_021d7bb1[];
 #if defined(jpn)
-extern char data_ov017_021d82c5[];
+extern char gMonsterDataPath_ov017_jpn_021d82c5[];
 #endif
 
 // USA: func_ov017_021b5070
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov017_021b5070(Struct_ov017_021b5070_2* arg0) {
     var0->RemoveTask(arg0->unknown_c_);
     arg0->unknown_c_ = -1;
 #if defined(jpn)
-    arg0->unknown_c_ = var0->QueueLoadFile(data_ov017_021d82c5, NULL);
+    arg0->unknown_c_ = var0->QueueLoadFile(gMonsterDataPath_ov017_jpn_021d82c5, NULL);
 
 #else
     Struct_ov017_021b5070* var4 = arg0->unknown_8_;
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov017_021b5070(Struct_ov017_021b5070_2* arg0) {
         unsigned int var9;
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        short* var10 = (short*)LoadFileIntoMemory(data_ov017_021d7b85, g_fileScratchSpace, &var9);
+        short* var10 = (short*)LoadFileIntoMemory(gMonsterPaddingSizeTablePath_ov017_021d7b85, g_fileScratchSpace, &var9);
         BackgroundLoader::RemoveLockGlobal();
         if (var10 == NULL) {
             var8 = NULL;
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov017_021b5070(Struct_ov017_021b5070_2* arg0) {
         }
     }
     arg0->unknown_14_ = var8;
-    arg0->unknown_c_ = var0->QueueLoadFileInGP2(data_ov017_021d7b9b, data_ov017_021d7bb1, NULL);
+    arg0->unknown_c_ = var0->QueueLoadFileInGP2(gMonsterDataPath_ov017_021d7b9b, gMonsterDataFileName_ov017_021d7bb1, NULL);
 
 #endif
     arg0->unknown_10_ = 6;

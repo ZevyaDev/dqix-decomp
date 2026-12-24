@@ -4,8 +4,8 @@
 extern "C" void __clear(void* arg0, int arg1);
 
 extern char data_020f08f8[];
-extern char data_020e80cc[];
-extern char data_020f08fa[];
+extern char gTextTagWords_020e80cc[];
+extern char gTextTagFormat_020f08fa[];
 
 // USA: func_02068ea0
 extern "C" ARM void func_02068ea0(signed char* arg0, char* arg1) {
@@ -23,7 +23,7 @@ extern "C" ARM void func_02068ea0(signed char* arg0, char* arg1) {
             strcat(var0, data_020f08f8);
         }
         signed char var2 = *arg0++;
-        strcat(var0, &data_020e80cc[var2 * 0xc]);
+        strcat(var0, &gTextTagWords_020e80cc[var2 * 0xc]);
     }
-    sprintf(arg1, data_020f08fa, var0);
+    sprintf(arg1, gTextTagFormat_020f08fa, var0);
 }

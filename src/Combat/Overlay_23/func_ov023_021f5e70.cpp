@@ -71,8 +71,8 @@ extern "C" void ApplyRC4Keystream_ov031_02211938(Struct_ov023_021f5e70_2* contex
 
 extern "C" Struct_ov023_021fff08_12 data_ov023_021fff08;
 extern "C" unsigned char data_ov023_021fff1c[];
-extern "C" Script::OpcodeLookupEntry data_ov023_021fe34c[];
-extern "C" unsigned char data_ov023_021fe3c8[];
+extern "C" Script::OpcodeLookupEntry gDownloadScriptOpcodes_ov023_021fe34c[];
+extern "C" unsigned char gRC4Key_ov023_021fe3c8[];
 
 // USA: func_ov023_021f5e70
 extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2)
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
         return 0;
     int var2;
     Struct_ov023_021f5e70_2 var3;
-    const char* var4 = (const char*)data_ov023_021fe3c8;
+    const char* var4 = (const char*)gRC4Key_ov023_021fe3c8;
     InitRC4State_ov031_022118a8(&var3, var4, strlen(var4));
     ApplyRC4Keystream_ov031_02211938(&var3, arg0, arg1 - 4, arg2);
     arg0 = (unsigned char*)arg2;
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     data_ov023_021fff08.unknown_3_ = 0;
     data_ov023_021fff08.unknown_c_ = var5;
     var0.Initialize();
-    var0.SetOpcodeLookup(data_ov023_021fe34c);
+    var0.SetOpcodeLookup(gDownloadScriptOpcodes_ov023_021fe34c);
     int var6 = arg1 - 4;
     var0.Load(arg2, var6);
     var0.Execute();
@@ -124,7 +124,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     data_ov023_021fff08.unknown_3_ = 0;
     data_ov023_021fff08.unknown_c_ = var5;
     var1.Initialize();
-    var1.SetOpcodeLookup(data_ov023_021fe34c);
+    var1.SetOpcodeLookup(gDownloadScriptOpcodes_ov023_021fe34c);
     var1.Load(arg0, var6);
     var1.Execute();
     return 1;

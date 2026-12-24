@@ -135,16 +135,16 @@ extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78 *windowMa
 extern "C" int func_020420e8(const char *arg0, int arg1);
 
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern char data_ov003_02180c2c[];
-extern char data_ov003_02180c43[];
-extern char data_ov003_02180c56[];
-extern char data_ov003_02180c6f[];
+extern char gRoomSelectSpritePath_ov003_02180c2c[];
+extern char gTopMenuBGPath_ov003_02180c43[];
+extern char gRoomSelectStringPath_ov003_02180c56[];
+extern char gRoomSelectStringFileName_ov003_02180c6f[];
 #if defined(jpn)
 extern char data_ov003_0217ee58[];
 extern char data_ov003_0217ee8c[];
-extern char data_ov003_0217eecc[];
-extern char data_ov003_0217eee3[];
-extern char data_ov003_0217eef6[];
+extern char gRoomSelectSpritePath_ov003_jpn_0217eecc[];
+extern char gTopMenuBGPath_ov003_jpn_0217eee3[];
+extern char gRoomSelectStringPath_ov003_jpn_0217eef6[];
 #endif
 
 // USA: func_ov003_0217cf10
@@ -186,7 +186,7 @@ extern "C" ARM void func_ov003_0217cf10(Struct_ov003_0217cf10_5 *arg0) {
         arg0->unknown_3c_.unknown_40_ = arg0->unknown_34_;
         arg0->unknown_3c_.unknown_4c_ = 7;
         arg0->unknown_3c_.unknown_3c_ = arg0->unknown_38_;
-        arg0->unknown_c_ = var2->QueueLoadFile(data_ov003_0217eecc, 0);
+        arg0->unknown_c_ = var2->QueueLoadFile(gRoomSelectSpritePath_ov003_jpn_0217eecc, 0);
         arg0->unknown_5_ = 1;
     } else if (var5 == 1) {
         if (var2->GetTaskStatus(arg0->unknown_c_) == 0) return;
@@ -202,7 +202,7 @@ extern "C" ARM void func_ov003_0217cf10(Struct_ov003_0217cf10_5 *arg0) {
         }
         var2->RemoveTask(arg0->unknown_c_);
         arg0->unknown_c_ = -1;
-        arg0->unknown_c_ = var2->QueueLoadFile(data_ov003_0217eee3, 0);
+        arg0->unknown_c_ = var2->QueueLoadFile(gTopMenuBGPath_ov003_jpn_0217eee3, 0);
         arg0->unknown_5_ = 2;
     } else if (var5 == 2) {
         if (var2->GetTaskStatus(arg0->unknown_c_) == 0) return;
@@ -254,7 +254,7 @@ extern "C" ARM void func_ov003_0217cf10(Struct_ov003_0217cf10_5 *arg0) {
         BG2CNT = (BG2CNT & ~3) | 2;
         BG3CNT = (BG3CNT & ~3) | 0;
         ColorEffect_ConfigureAlphaBlend(0x04000050, 4, 1, 10, 6);
-        arg0->unknown_c_ = var2->QueueLoadFile(data_ov003_0217eef6, 0);
+        arg0->unknown_c_ = var2->QueueLoadFile(gRoomSelectStringPath_ov003_jpn_0217eef6, 0);
         arg0->unknown_5_ = 3;
     } else if (var5 == 3) {
         if (var2->GetTaskStatus(arg0->unknown_c_) == 0) return;
@@ -308,7 +308,7 @@ extern "C" ARM void func_ov003_0217cf10(Struct_ov003_0217cf10_5 *arg0) {
         arg0->unknown_3c_.unknown_40_ = arg0->unknown_34_;
         arg0->unknown_3c_.unknown_4c_ = 7;
         arg0->unknown_3c_.unknown_3c_ = arg0->unknown_38_;
-        arg0->unknown_c_ = var28->QueueLoadFile(data_ov003_02180c2c, 0);
+        arg0->unknown_c_ = var28->QueueLoadFile(gRoomSelectSpritePath_ov003_02180c2c, 0);
         arg0->unknown_5_ = 1;
     } else if (var30 == 1) {
         if (var28->GetTaskStatus(arg0->unknown_c_) == 0) return;
@@ -324,7 +324,7 @@ extern "C" ARM void func_ov003_0217cf10(Struct_ov003_0217cf10_5 *arg0) {
         }
         var28->RemoveTask(arg0->unknown_c_);
         arg0->unknown_c_ = -1;
-        arg0->unknown_c_ = var28->QueueLoadFile(data_ov003_02180c43, 0);
+        arg0->unknown_c_ = var28->QueueLoadFile(gTopMenuBGPath_ov003_02180c43, 0);
         arg0->unknown_5_ = 2;
     } else if (var30 == 2) {
         if (var28->GetTaskStatus(arg0->unknown_c_) == 0) return;
@@ -376,7 +376,7 @@ extern "C" ARM void func_ov003_0217cf10(Struct_ov003_0217cf10_5 *arg0) {
         BG2CNT = (BG2CNT & ~3) | 2;
         BG3CNT = (BG3CNT & ~3) | 0;
         ColorEffect_ConfigureAlphaBlend(0x04000050, 4, 1, 10, 6);
-        arg0->unknown_c_ = var28->QueueLoadFileInGP2(data_ov003_02180c56, data_ov003_02180c6f, 0);
+        arg0->unknown_c_ = var28->QueueLoadFileInGP2(gRoomSelectStringPath_ov003_02180c56, gRoomSelectStringFileName_ov003_02180c6f, 0);
         arg0->unknown_5_ = 3;
     } else if (var30 == 3) {
         if (var28->GetTaskStatus(arg0->unknown_c_) == 0) return;

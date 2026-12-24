@@ -25,7 +25,7 @@ struct Struct_020ef0dc {
     int unknown_c_;
     float unknown_10_;
 };
-extern Struct_020ef0dc data_020ef0dc;
+extern Struct_020ef0dc gTimeOfDayDurations_020ef0dc;
 extern "C" void func_0201730c(Struct_02016874_3*);
 extern "C" void func_02017540(Zone3D*);
 extern "C" int func_0201b5b0(int);
@@ -39,7 +39,7 @@ extern "C" ARM void DrawZone_02016874(Zone3D* zone) {
     func_0201730c((Struct_02016874_3*)zone);
     func_02017540(zone);
     zone->unk_276c[0xb0] = 0;
-    data_020ef0dc.unknown_c_ = 1;
+    gTimeOfDayDurations_020ef0dc.unknown_c_ = 1;
     if (func_0201b5b0(zone->currentZoneID_)) {
         if (((unsigned char*)zone->unk_23bc)[0] == 0) return;
         func_0201aedc(zone);

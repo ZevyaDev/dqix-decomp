@@ -15,7 +15,7 @@ struct Struct_ov031_02214600 {
 
 extern "C" int func_ov031_0221474c(void*);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
-extern unsigned char data_ov031_02245fe0[];
+extern unsigned char gFreeSpotSSID_ov031_02245fe0[];
 
 // USA: func_ov031_02214600
 extern "C" ARM int func_ov031_02214600(void* arg0) {
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov031_02214600(void* arg0) {
     unsigned int var2 = ((Struct_ov031_02214600*)((char*)arg0 + 0xd0c))->unknown_0_0_;
     var0 += var1;
     if (var2 == 0 || var2 == 6) {
-        VectorizedInvertedMemcpy(data_ov031_02245fe0, var0->unknown_4_, 8);
+        VectorizedInvertedMemcpy(gFreeSpotSSID_ov031_02245fe0, var0->unknown_4_, 8);
         var0->unknown_3_ = 8;
         var0->unknown_1_ = 8;
         var1 = (var1 + 1) & 0xff;

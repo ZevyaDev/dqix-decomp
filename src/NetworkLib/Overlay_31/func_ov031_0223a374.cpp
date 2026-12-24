@@ -14,8 +14,8 @@ struct Struct_ov031_02290d18_27 {
 };
 
 extern Struct_ov031_02290d18_27 data_ov031_02290d18;
-extern const char data_ov031_0224c4fc[];
-extern const char data_ov031_0224c520[];
+extern const char gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc[];
+extern const char gWirelessFinalizeStateLogFormat_ov031_0224c520[];
 
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_ov031_02239a24();
@@ -30,14 +30,14 @@ extern "C" ARM void func_ov031_0223a374(void) {
     if (var0 == 1) {
         Type_ov031_0223a374 var1 = data_ov031_02290d18.unknown_0_;
         if (var1 != 0) {
-            var1(0x8000000, data_ov031_0224c4fc);
+            var1(0x8000000, gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc);
         }
         return;
     }
     {
         Type_ov031_0223a374 var2 = data_ov031_02290d18.unknown_0_;
         if (var2 != 0) {
-            var2(0x8000000, data_ov031_0224c520, var0);
+            var2(0x8000000, gWirelessFinalizeStateLogFormat_ov031_0224c520, var0);
         }
     }
 

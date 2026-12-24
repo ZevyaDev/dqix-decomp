@@ -28,13 +28,9 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
-#if defined(jpn)
-#define data_ov017_021d7b53 data_ov017_021d8293
-#define data_ov017_021d7b57 data_ov017_021d8297
-#endif
-extern const char data_ov017_021d7b53[];
-extern const char data_ov017_021d7b57[];
-extern const char data_ov017_021d7b3a[];
+extern const char gArchiveMountName_ov017_021d7b53[];
+extern const char gZoneFeatureScriptExtension_ov017_021d7b57[];
+extern const char gZoneMonsterIdsScriptPath_ov017_021d7b3a[];
 
 struct Struct_ov017_021b4a88 {
     unsigned char unknown_0_[8];
@@ -64,7 +60,7 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
             var6.Reset();
 
             NarcHandle var7;
-            if (var7.Initialize(data_ov017_021d7b53, (const unsigned char*)var5)) {
+            if (var7.Initialize(gArchiveMountName_ov017_021d7b53, (const unsigned char*)var5)) {
                 NitroVM var8;
                 NitroVM_Initialize(&var8);
                 char var9[0x50];
@@ -79,7 +75,7 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
                     }
                     NitroVM_FinishRead(&var8);
                     const void* var12 = var7.GetFileByIndex(var10);
-                    if (strcmp(data_ov017_021d7b57, var11) == 0) {
+                    if (strcmp(gZoneFeatureScriptExtension_ov017_021d7b57, var11) == 0) {
                         unsigned int var13;
                         void* var14 = DecompressLZ77FileIntoScratchSpace(&var6, var12, &var13);
                         func_0201e248(&var3);
@@ -123,7 +119,7 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
         }
         var0->RemoveTask(arg0->unknown_c_);
         arg0->unknown_c_ = -1;
-        arg0->unknown_c_ = var0->QueueLoadFile(data_ov017_021d7b3a, 0);
+        arg0->unknown_c_ = var0->QueueLoadFile(gZoneMonsterIdsScriptPath_ov017_021d7b3a, 0);
         arg0->unknown_10_ = 3;
     }
     func_0201e248(&var3);

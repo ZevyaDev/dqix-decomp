@@ -22,7 +22,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int func_ov017_021a2128(void* arg0, int arg1, int arg2, int arg3, void* arg4, int arg5, int arg6, int arg7);
 
 struct Struct_ov017_021d6bcc { unsigned int unknown_0_, unknown_4_, unknown_8_; };
-extern struct Struct_ov017_021d6bcc data_ov017_021d6bcc;
+extern struct Struct_ov017_021d6bcc gInitialGrottoMonsterSpawnPosition_ov017_021d6bcc;
 
 // USA: func_ov017_021b5648
 extern "C" ARM void func_ov017_021b5648(char* arg0) {
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov017_021b5648(char* arg0) {
         ActiveGrottoClass* var8 = (ActiveGrottoClass*)((char*)GetZone3D_02012fe4() + Enum_ov017_021b5648_9196);
         unsigned char var9 = var8->GetActiveGrottoEnviron() & 0xff;
 
-        struct Struct_ov017_021d6bcc var10 = data_ov017_021d6bcc;
+        struct Struct_ov017_021d6bcc var10 = gInitialGrottoMonsterSpawnPosition_ov017_021d6bcc;
         switch (var9) {
             case 1: var10.unknown_8_ = 0xfffecccd; break;
             case 2: var10.unknown_8_ = 0xffff019a; break;

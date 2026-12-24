@@ -11,8 +11,8 @@ struct Struct_ov031_022188e4 {
 	unsigned short unknown_1134_;
 };
 
-extern int data_ov031_02249f24;
-extern int data_ov031_02249f2c;
+extern int gHTTPURLPrefix_ov031_02249f24;
+extern int gHTTPSURLPrefix_ov031_02249f2c;
 extern int data_ov031_02249f38;
 extern int data_ov031_02249f3c;
 
@@ -29,12 +29,12 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 	if (strlen(arg1) != strlen(var0->unknown_1024_)) {
 		return 0;
 	}
-	if (strstr(var0->unknown_1024_, (const char*)&data_ov031_02249f24) != NULL) {
+	if (strstr(var0->unknown_1024_, (const char*)&gHTTPURLPrefix_ov031_02249f24) != NULL) {
 		var0->unknown_1124_ = var0->unknown_1024_ + 7;
 		var0->unknown_1130_ = 0;
 		var0->unknown_1134_ = 0x50;
 	} else {
-		char* var2 = strstr(var0->unknown_1024_, (const char*)&data_ov031_02249f2c);
+		char* var2 = strstr(var0->unknown_1024_, (const char*)&gHTTPSURLPrefix_ov031_02249f2c);
 		if (var2 == NULL) {
 			return 0;
 		}

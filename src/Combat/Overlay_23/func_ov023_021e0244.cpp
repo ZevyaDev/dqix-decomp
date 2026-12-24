@@ -8,8 +8,8 @@ extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4
 struct Struct_02075d64;
 extern "C" void func_02075d64(struct Struct_02075d64* arg0);
 
-extern char data_ov023_021fdc23[];
-extern char data_ov023_021fdc36[];
+extern char gQuestionMarkSpritePath_ov023_021fdc23[];
+extern char gItemSpritePathFormat_ov023_021fdc36[];
 
 // USA: func_ov023_021e0244
 extern "C" ARM int func_ov023_021e0244(void* arg0) {
@@ -31,14 +31,14 @@ extern "C" ARM int func_ov023_021e0244(void* arg0) {
             struct ItemData_02015ef4_4* var5 = *(struct ItemData_02015ef4_4**)((char*)arg0 + 0x4c);
             unsigned int var6 = *(unsigned int*)((char*)var5 + 0x10);
             int var7 = (var6 << 4) >> 0x18;
-            sprintf(var2, data_ov023_021fdc23, var7, var4);
+            sprintf(var2, gQuestionMarkSpritePath_ov023_021fdc23, var7, var4);
         } else {
             struct ItemData_02015ef4_4* var8 = *(struct ItemData_02015ef4_4**)((char*)arg0 + 0x4c);
             unsigned short var9 = GetItemGraphicNumber_020de234(var8, 0);
             struct ItemData_02015ef4_4* var10 = *(struct ItemData_02015ef4_4**)((char*)arg0 + 0x4c);
             unsigned int var11 = *(unsigned int*)((char*)var10 + 0x10);
             int var12 = (var11 << 4) >> 0x18;
-            sprintf(var2, data_ov023_021fdc36, var12, var9);
+            sprintf(var2, gItemSpritePathFormat_ov023_021fdc36, var12, var9);
         }
 
         int var13 = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)var2), (SafeAllocator*)(0));

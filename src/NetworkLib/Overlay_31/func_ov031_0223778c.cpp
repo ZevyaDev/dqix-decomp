@@ -61,7 +61,7 @@ struct Struct_ov031_0223778c {
 struct Struct_ov031_0223778c_2 { unsigned char unknown_0_[6]; unsigned char unknown_6_; };
 struct Struct_ov031_0223778c_3 { unsigned char unknown_0_[0x1300]; Struct_ov031_0223778c_2 unknown_1300_[16]; void (*unknown_1370_)(int); };
 extern Struct_ov031_0223778c_3* gUSBConnectorSearch_ov031_02290d0c;
-extern unsigned char data_ov031_02249288[8];
+extern unsigned char gUSBConnectorSSID_ov031_02249288[8];
 extern unsigned char data_ov031_02249280[6];
 
 // USA: func_ov031_0223778c
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
     do {
         var0 = arg0->unknown_10_[var1];
         InvalidateDataCacheRange(var0, 0xc0);
-        if (memcmp(var0->unknown_c_, data_ov031_02249288, 8) == 0) {
+        if (memcmp(var0->unknown_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0) {
             int var2 = 0;
             Struct_ov031_0223778c_2* var3;
             Struct_ov031_0223778c_2* var4;

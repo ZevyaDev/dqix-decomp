@@ -14,14 +14,13 @@
 #endif
 
 #if defined(jpn)
-#define data_ov031_0224c90c data_ov031_0224d50c
 #define data_ov031_0224c920 data_ov031_0224d520
 #endif
 
 #define REG_IME (*(volatile unsigned short*)0x04000208)
 struct Struct_02018300_3;
 extern SafeAllocator data_ov031_02291e3c;
-extern char data_ov031_0224c90c[];
+extern char gAccessPointInfoPath_ov031_0224c90c[];
 extern char data_ov031_0224c920[];
 extern "C" void* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
@@ -63,7 +62,7 @@ extern "C" ARM int func_ov031_02243850(void* arg0) {
     if (*(unsigned char*)((char*)arg0 + 0x374) & 0x20) {
         BackgroundLoader::AddLockGlobal();
         *(void**)((char*)arg0 + 0x388) = &g_fileScratchSpace;
-        *(int*)((char*)arg0 + 0x39c) = var2->QueueLoadFile(data_ov031_0224c90c, 0);
+        *(int*)((char*)arg0 + 0x39c) = var2->QueueLoadFile(gAccessPointInfoPath_ov031_0224c90c, 0);
         *(int*)((char*)arg0 + 0x3a0) = var2->QueueLoadFile(data_ov031_0224c920, 0);
         var3 = 3;
         BackgroundLoader::RemoveLockGlobal();

@@ -14,9 +14,9 @@ public:
 };
 typedef void (Struct_ov003_0216c00c::*Type_01ff91ac_2)();
 
-extern Type_01ff91ac_2 data_ov003_0218070c[12];
+extern Type_01ff91ac_2 gTagModeStateHandlers_ov003_0218070c[12];
 extern Type_01ff91ac_2 gNullMemberFunctionPointer_020e6d5c;
-extern int data_ov003_02180cc4;
+extern int gIsTagModeStateHandlersInitialized_ov003_02180cc4;
 
 extern "C" void* func_0202ae18(void);
 extern "C" void func_ov017_021d48f0(void* arg0);
@@ -36,12 +36,12 @@ extern "C" ARM int func_ov003_021714a0(Struct_ov003_0216c00c* arg0) {
         return 0;
     }
 
-    if (!(data_ov003_02180cc4 & 1)) {
-        data_ov003_0218070c[11] = gNullMemberFunctionPointer_020e6d5c;
-        data_ov003_02180cc4 |= 1;
+    if (!(gIsTagModeStateHandlersInitialized_ov003_02180cc4 & 1)) {
+        gTagModeStateHandlers_ov003_0218070c[11] = gNullMemberFunctionPointer_020e6d5c;
+        gIsTagModeStateHandlersInitialized_ov003_02180cc4 |= 1;
     }
 
     unsigned char var1 = *(unsigned char*)arg0;
-    (arg0->*data_ov003_0218070c[var1])();
+    (arg0->*gTagModeStateHandlers_ov003_0218070c[var1])();
     return 1;
 }

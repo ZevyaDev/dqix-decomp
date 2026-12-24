@@ -64,7 +64,7 @@ extern char data_ov003_0217ec99[];
 extern char data_ov003_0217eca2[];
 extern char data_ov003_0217ecbc[];
 extern char data_ov003_0217ecc3[];
-extern char data_ov003_0217ebff[];
+extern char gStringFormat_ov003_jpn_0217ebff[];
 
 // USA: func_ov003_021737e4
 extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
             func_02050678(&var9, var15 + 1, var16 + 0x16, var12, 0xc, 0xe, &var13, &var14);
             func_02050678(&var9, var15, var16 + 0x16, var12, 0xc, 0xf, &var13, &var14);
         } else {
-            sprintf(var10, data_ov003_0217ebff, arg0->unknown_42_);
+            sprintf(var10, gStringFormat_ov003_jpn_0217ebff, arg0->unknown_42_);
             func_02041f50(var10, var11);
             sprintf(var12, data_ov003_0217ec90, arg0->unknown_2_);
             var15 = func_02042798(var10, 0x100, 0xc);

@@ -191,8 +191,8 @@ extern "C" const char *FindStringInList_02072a68(StringList_02072a68_2 *stringLi
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const char *text, int arg2);
 extern char data_ov003_0217eb9b[];
-extern char data_ov003_0217ebff[];
-extern char data_ov003_0217ec02[];
+extern char gStringFormat_ov003_jpn_0217ebff[];
+extern char gProfileTitlePathFormat_ov003_jpn_0217ec02[];
 extern char data_ov003_0217ec1d[];
 #else
 extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const char *text, int arg2, int arg3);
@@ -209,9 +209,9 @@ extern "C" int func_ov003_021734dc(int arg0, int arg1, int arg2);
 extern "C" int GetMessageChoice_020457e0(Struct_ov003_02172e84_3 *window);
 extern "C" int func_ov003_02172570(unsigned char *arg0, void *arg1);
 
-extern char data_ov003_02180a49[];
-extern char data_ov003_02180a4c[];
-extern char data_ov003_02180a63[];
+extern char gStringFormat_ov003_02180a49[];
+extern char gProfileTitlePathFormat_ov003_02180a4c[];
+extern char gProfileTitleFileNameFormat_ov003_02180a63[];
 
 // USA: func_ov003_02172e84
 #if defined(jpn)
@@ -247,7 +247,7 @@ extern "C" ARM void func_ov003_02172e84(Struct_ov003_02172e84_7 *arg0) {
             }
             var4->unknown_1000_.unknown_b48_ |= 1 << var7;
             var4->unknown_1000_.unknown_b4c_ |= 1 << var7;
-            sprintf(arg0->unknown_2_, data_ov003_0217ebff, FindStringInList_02072a68(&arg0->unknown_1e4_, (short) var7));
+            sprintf(arg0->unknown_2_, gStringFormat_ov003_jpn_0217ebff, FindStringInList_02072a68(&arg0->unknown_1e4_, (short) var7));
             arg0->unknown_c2_++;
             arg0->unknown_ea_ = 99;
         } else if (arg0->unknown_d1_ != var5 && arg0->unknown_d0_ < 3) {
@@ -255,12 +255,12 @@ extern "C" ARM void func_ov003_02172e84(Struct_ov003_02172e84_7 *arg0) {
             arg0->unknown_d1_++;
             arg0->unknown_c9_ = 1;
             arg0->unknown_d0_++;
-            sprintf(arg0->unknown_2_, data_ov003_0217ebff, var8);
+            sprintf(arg0->unknown_2_, gStringFormat_ov003_jpn_0217ebff, var8);
             int var9 = inline_ov003_02172e84_2(inline_ov003_02172e84(var8));
             if (var9 < 700) {
-                GetStringFromNAT(arg0->unknown_42_, data_ov003_0217ec02, (short) var9, var8->unknown_6c_.unknown_3_1_, 1);
+                GetStringFromNAT(arg0->unknown_42_, gProfileTitlePathFormat_ov003_jpn_0217ec02, (short) var9, var8->unknown_6c_.unknown_3_1_, 1);
             } else {
-                sprintf(arg0->unknown_42_, data_ov003_0217ebff,
+                sprintf(arg0->unknown_42_, gStringFormat_ov003_jpn_0217ebff,
                         FindStringInList_02072a68(&arg0->unknown_1dc_, (short) (var8->unknown_6c_.unknown_6_3_ + 20000)));
             }
             arg0->unknown_ea_ = 99;
@@ -356,7 +356,7 @@ extern "C" ARM void func_ov003_02172e84(Struct_ov003_02172e84_7 *arg0) {
             }
             var20->unknown_1000_.unknown_b48_ |= 1 << var23;
             var20->unknown_1000_.unknown_b4c_ |= 1 << var23;
-            sprintf(arg0->unknown_4_, data_ov003_02180a49, FindStringInList_02072a68(&arg0->unknown_1d8_, (short) var23));
+            sprintf(arg0->unknown_4_, gStringFormat_ov003_02180a49, FindStringInList_02072a68(&arg0->unknown_1d8_, (short) var23));
             arg0->unknown_2_ = var23;
             arg0->unknown_c4_++;
             arg0->unknown_ee_ = 99;
@@ -368,7 +368,7 @@ extern "C" ARM void func_ov003_02172e84(Struct_ov003_02172e84_7 *arg0) {
             char var25[0x30];
             __clear(var25, sizeof(var25));
             func_02042764(var24, var25, 1);
-            sprintf(arg0->unknown_4_, data_ov003_02180a49, var25);
+            sprintf(arg0->unknown_4_, gStringFormat_ov003_02180a49, var25);
             if (inline_ov003_02172e84_2(inline_ov003_02172e84(var24)) < 700) {
                 BackgroundLoader::AddLockGlobal();
                 unsigned int var26 = 0;
@@ -376,15 +376,15 @@ extern "C" ARM void func_ov003_02172e84(Struct_ov003_02172e84_7 *arg0) {
                 char var28[0x20];
                 __clear(var27, sizeof(var27));
                 __clear(var28, sizeof(var28));
-                sprintf(var27, data_ov003_02180a4c, var24->unknown_6c_.unknown_3_1_);
-                sprintf(var28, data_ov003_02180a63, var24->unknown_6c_.unknown_3_1_);
+                sprintf(var27, gProfileTitlePathFormat_ov003_02180a4c, var24->unknown_6c_.unknown_3_1_);
+                sprintf(var28, gProfileTitleFileNameFormat_ov003_02180a63, var24->unknown_6c_.unknown_3_1_);
                 void *var29 = ExtractFileFromGP2((const char*)(var27), (const char*)(var28), (unsigned int*)(&var26));
                 if (var29 != 0) {
                     GetStringFromNAT((char*)(arg0->unknown_44_), (void*)(var29), var26, (short) var24->unknown_6c_.unknown_6_3_);
                 }
                 BackgroundLoader::RemoveLockGlobal();
             } else {
-                sprintf(arg0->unknown_44_, data_ov003_02180a49,
+                sprintf(arg0->unknown_44_, gStringFormat_ov003_02180a49,
                         FindStringInList_02072a68(&arg0->unknown_1d0_, (short) (var24->unknown_6c_.unknown_6_3_ + 20000)));
             }
             arg0->unknown_ee_ = 99;

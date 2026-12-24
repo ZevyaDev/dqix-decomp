@@ -4,8 +4,8 @@
 #include "std_library_functions.h"
 
 extern "C" void *__clear(void *arg0, int arg1);
-extern const char data_020f0049[24];
-extern const char data_020f0061[24];
+extern const char gFontInfoPathFormat_020f0049[24];
+extern const char gFontBitmapPathFormat_020f0061[24];
 
 struct FontGlyph_0204254c {
     int unknown_0_;
@@ -40,7 +40,7 @@ extern "C" ARM void func_02042804(void *arg0, const char *arg1, int *arg2, int *
     SafeAllocator *var0 = static_cast<SafeAllocator *>(arg0);
     char var1[64];
     __clear(var1, sizeof(var1));
-    sprintf(var1, data_020f0049, arg1);
+    sprintf(var1, gFontInfoPathFormat_020f0049, arg1);
     unsigned int var2 = 0;
     LoadFileIntoMemory(var1, g_fileScratchSpace, &var2);
     if (var2 != 0) {
@@ -57,7 +57,7 @@ extern "C" ARM void func_02042804(void *arg0, const char *arg1, int *arg2, int *
     }
 
     memset(var1, 0, sizeof(var1));
-    sprintf(var1, data_020f0061, arg1);
+    sprintf(var1, gFontBitmapPathFormat_020f0061, arg1);
     var2 = 0;
     LoadFileIntoMemory(var1, g_fileScratchSpace, &var2);
     if (var2 != 0) {

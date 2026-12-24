@@ -22,8 +22,8 @@ extern "C" void StartMessage_0204500c(void*, void*, int);
 #endif
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern const char data_020f2810[];
-extern const char data_020f2826[];
+extern const char gQuestTutorialStringPath_020f2810[];
+extern const char gQuestTutorialStringFileName_020f2826[];
 
 struct AllocatorTypeB_02114e20;
 extern "C" unsigned int GetMaxPossibleAllocation_02012dd0(AllocatorTypeB_02114e20* allocator);
@@ -75,7 +75,7 @@ extern "C" ARM void func_020d9b34(struct Struct_020d9b34_2* arg0) {
 #if defined(jpn)
         arg0->unknown_c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_020f2a18, NULL);
 #else
-        arg0->unknown_c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_020f2810, data_020f2826, NULL);
+        arg0->unknown_c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gQuestTutorialStringPath_020f2810, gQuestTutorialStringFileName_020f2826, NULL);
 #endif
         arg0->unknown_9_++;
     } else if (arg0->unknown_9_ == 1) {

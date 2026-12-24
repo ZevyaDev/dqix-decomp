@@ -31,7 +31,7 @@ struct Struct_ov031_02237448_2 {
 };
 Struct_ov031_02237448* gUSBConnectorSearch_ov031_02290d0c __attribute__((aligned(4)));
 extern const Struct_ov031_02249294 data_ov031_02249294;
-extern const unsigned char data_ov031_02249288[];
+extern const unsigned char gUSBConnectorSSID_ov031_02249288[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 extern "C" void func_ov031_022376fc(void);
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov031_02237448(int arg0) {
         var2->unknown_1374_.unknown_0_ = var2->unknown_f00_;
         gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_8_ = func_020d4be8();
         GetUserSettings_020c99c8(&var0);
-        VectorizedInvertedMemcpy(data_ov031_02249288, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_14_, 8);
+        VectorizedInvertedMemcpy(gUSBConnectorSSID_ov031_02249288, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_14_, 8);
         gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_1d_ = 1;
         VectorizedInvertedMemcpy(var0.unknown_4_, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_20_, var0.unknown_1a_ << 1);
         if (func_ov031_022375cc()) {

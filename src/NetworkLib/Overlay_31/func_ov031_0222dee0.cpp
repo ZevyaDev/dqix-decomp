@@ -12,7 +12,7 @@ extern "C" void func_ov031_0222ea24(void);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 
 extern "C" int LoadToMainObjStandardPalette(int arg0, int arg1, unsigned int arg2);
-extern int data_ov031_0224badc;
+extern int gWifiSetupMainObjPaletteFileName_ov031_0224badc;
 
 typedef void (*VRAMLoader_ov031_022234d8)(void*, int, int);
 extern "C" void LoadFileToVRAM_ov031_022234d8(int path, VRAMLoader_ov031_022234d8 loadToVRAM);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_0222dee0(void) {
 	CloseSubScreenMessage_ov031_02223440();
 	FreeOAMEntry_ov031_0223da58(*(void**)((char*)gAddressEntryPage_ov031_02290c98 + 4));
 	CloseScreenTextLayer_ov031_0223c7c4(0);
-	LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224badc, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
+	LoadFileToVRAM_ov031_022234d8((int)&gWifiSetupMainObjPaletteFileName_ov031_0224badc, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
 	HideScreenLayers_ov031_0223cbbc(1, 1);
 	HideScreenLayers_ov031_0223cbbc(0, 0x15);
 

@@ -128,8 +128,8 @@ extern "C" void func_ov031_02243484(int, void*);
 #if defined(jpn)
 extern "C" unsigned char func_ov031_0220eb30();
 extern "C" void func_ov031_02246444(Struct_ov031_02244ad0_5*);
-extern Script::OpcodeLookupEntry data_ov031_0224d4bc[];
-extern Script::OpcodeLookupEntry data_ov031_0224c8dc[];
+extern Script::OpcodeLookupEntry gAccessPointNameOpcodes_ov031_jpn_0224d4bc[];
+extern Script::OpcodeLookupEntry gNetworkSessionOpcodes_ov031_0224c8dc[];
 #endif
 
 #if defined(jpn)
@@ -176,7 +176,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
             data_ov031_02292a0c.unknown_28_ = (Struct_ov031_02244ad0_5*)((char*)arg0 + 0x43c);
             Script var6;
             var6.Initialize();
-            var6.SetOpcodeLookup(data_ov031_0224d4bc);
+            var6.SetOpcodeLookup(gAccessPointNameOpcodes_ov031_jpn_0224d4bc);
             var6.Load(((Struct_ov031_02244ad0_6*)arg0)->unknown_388_, ((Struct_ov031_02244ad0_6*)arg0)->unknown_38c_);
             var6.Execute();
             if (data_ov031_02292a08) {
@@ -223,7 +223,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
                     data_ov031_02292a05 = 0;
                     Script var18;
                     var18.Initialize();
-                    var18.SetOpcodeLookup(data_ov031_0224c8dc);
+                    var18.SetOpcodeLookup(gNetworkSessionOpcodes_ov031_0224c8dc);
                     var18.Load(((Struct_ov031_02244ad0_6*)arg0)->unknown_388_, ((Struct_ov031_02244ad0_6*)arg0)->unknown_38c_);
                     var18.Execute();
                     if (data_ov031_02292a07) break;
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov031_02244ad0(Struct_02245528* arg0) {
                     data_ov031_02292a09 = 1;
                     Script var19;
                     var19.Initialize();
-                    var19.SetOpcodeLookup(data_ov031_0224c8dc);
+                    var19.SetOpcodeLookup(gNetworkSessionOpcodes_ov031_0224c8dc);
                     var19.Load(((Struct_ov031_02244ad0_6*)arg0)->unknown_388_, ((Struct_ov031_02244ad0_6*)arg0)->unknown_38c_);
                     var19.Execute();
                 }

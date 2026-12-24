@@ -27,7 +27,6 @@ struct TextureVRAMArea_02015ef4_5;
 struct Struct_02015ef4;
 
 #if defined(jpn)
-#define data_020e6e88 data_020e772c
 #define data_020ef20b data_020ef147
 #endif
 
@@ -81,7 +80,7 @@ extern "C" void func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 struct Struct_020e6e88 {
     char unknown_0_[0x20];
 };
-extern Struct_020e6e88 data_020e6e88;
+extern Struct_020e6e88 gGoldSpritePath_020e6e88;
 extern char data_020ef20b[];
 
 // USA: func_02015ef4
@@ -119,7 +118,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         func_020159c0((Struct_020159c0_2*)arg0, (signed char)var4);
         if (var1->unknown_14_ == var5) {
             if (var9->unknown_4_2_ == 1) {
-                Struct_020e6e88 var10 = data_020e6e88;
+                Struct_020e6e88 var10 = gGoldSpritePath_020e6e88;
                 var1->unknown_12_ = var3->QueueLoadFile(var10.unknown_0_, 0);
                 var1->unknown_16_ = 4;
                 return 0;

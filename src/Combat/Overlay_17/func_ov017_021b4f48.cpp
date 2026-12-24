@@ -23,7 +23,7 @@ extern "C" void RunFieldEncounterScript_0209bc98(
     void* groups, struct Struct_02013fb4* fileData, int fileSize, int monsterAllocator,
     int zoneId, int storyChapter, int storyStep);
 
-extern const char data_ov017_021d7b71;
+extern const char gBattleEncounterScriptPath_ov017_021d7b71;
 
 struct Struct_ov017_021b4f48 {
     unsigned short unknown_0_;
@@ -67,6 +67,6 @@ extern "C" ARM void func_ov017_021b4f48(struct Struct_ov017_021b4f48_2* arg0) {
     }
     var1->RemoveTask(arg0->unknown_c_);
     arg0->unknown_c_ = -1;
-    arg0->unknown_c_ = var1->QueueLoadFile(&data_ov017_021d7b71, 0);
+    arg0->unknown_c_ = var1->QueueLoadFile(&gBattleEncounterScriptPath_ov017_021d7b71, 0);
     arg0->unknown_10_ = BackgroundLoader::TaskStatus_Fence;
 }

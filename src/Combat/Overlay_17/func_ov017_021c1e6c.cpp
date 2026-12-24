@@ -84,9 +84,9 @@ extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char*);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
 #if defined(jpn)
-extern char data_ov017_021d87c4[], data_ov017_021d87d8[];
+extern char gNPCCompanionTablePath_ov017_jpn_021d87c4[], gCompanionModelPathFormat_ov017_jpn_021d87d8[];
 #else
-extern char data_ov017_021d7f2c[], data_ov017_021d7f40[], data_ov017_021d7f50[];
+extern char gNPCCompanionTablePath_ov017_021d7f2c[], gNPCCompanionTableFileName_ov017_021d7f40[], gCompanionModelPathFormat_ov017_021d7f50[];
 #endif
 
 // USA: UpdateNPCCompanionLoadTask_ov017_021c1e6c
@@ -97,9 +97,9 @@ extern "C" ARM void UpdateNPCCompanionLoadTask_ov017_021c1e6c(Struct_ov017_021c1
     unsigned short* zone = GetZone3D_02012fe4();
     if (task->step_a_ == 0) {
 #if defined(jpn)
-        task->loadTaskId_8_ = loader->QueueLoadFile(data_ov017_021d87c4, 0);
+        task->loadTaskId_8_ = loader->QueueLoadFile(gNPCCompanionTablePath_ov017_jpn_021d87c4, 0);
 #else
-        task->loadTaskId_8_ = loader->QueueLoadFileInGP2(data_ov017_021d7f2c, data_ov017_021d7f40, 0);
+        task->loadTaskId_8_ = loader->QueueLoadFileInGP2(gNPCCompanionTablePath_ov017_021d7f2c, gNPCCompanionTableFileName_ov017_021d7f40, 0);
 #endif
         task->step_a_ = 1;
     } else if (task->step_a_ == 1) {
@@ -158,9 +158,9 @@ extern "C" ARM void UpdateNPCCompanionLoadTask_ov017_021c1e6c(Struct_ov017_021c1
             SetGameObjectByIndex_0200fd38(gameState, 0xce, &npcCompanion->gameObject_0_);
             char chrPath[0x50];
 #if defined(jpn)
-            sprintf(chrPath, data_ov017_021d87d8, companionRecord->unknown_c_);
+            sprintf(chrPath, gCompanionModelPathFormat_ov017_jpn_021d87d8, companionRecord->unknown_c_);
 #else
-            sprintf(chrPath, data_ov017_021d7f50, companionRecord->chrModelNumber_11_);
+            sprintf(chrPath, gCompanionModelPathFormat_ov017_021d7f50, companionRecord->chrModelNumber_11_);
 #endif
             task->loadTaskId_8_ = loader->QueueLoadFile(chrPath, &gameResources->allocator_11c0);
             task->step_a_ = 2;

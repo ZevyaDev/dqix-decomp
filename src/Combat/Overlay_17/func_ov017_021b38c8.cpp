@@ -41,11 +41,9 @@ extern "C" int func_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_020
 extern "C" void func_02072d58(int, char*, char*);
 #if defined(jpn)
 #define data_ov017_021d7a38 data_ov017_021d8188
-#define data_ov017_021d7ace data_ov017_021d8210
-#define data_ov017_021d7ad6 data_ov017_021d8218
 #endif
 extern const char* data_ov017_021d7a38[2];
-extern char data_ov017_021d7ace[], data_ov017_021d7ad6[];
+extern char gCharacterAnimationVariantFileNameFormat_ov017_021d7ace[], gCharacterAnimationFileNameFormat_ov017_021d7ad6[];
 static inline int inline_ov017_021b38c8(int arg0, int arg1) { return (int)(((long long)arg0 * arg1 + 0x800) >> 12); }
 
 // USA: func_ov017_021b38c8
@@ -156,14 +154,14 @@ extern "C" ARM int func_ov017_021b38c8(Struct_ov017_021b38c8* arg0) {
         func_02072d58(arg0->unknown_8_, var35, var36);
         if (arg0->unknown_b_ & 4) {
             var35[0] = 'm';
-            sprintf(var37, data_ov017_021d7ace, var35);
+            sprintf(var37, gCharacterAnimationVariantFileNameFormat_ov017_021d7ace, var35);
             arg0->unknown_b_ &= ~4;
-        } else sprintf(var37, data_ov017_021d7ad6, var35);
+        } else sprintf(var37, gCharacterAnimationFileNameFormat_ov017_021d7ad6, var35);
         var4->obj3D_.RemoveAllAnimationPackages();
         var5->unknown_52c_.Reset();
         var5->unknown_540_.Reset();
         arg0->unknown_3c_ = var3->QueueLoadFileInGP2(data_ov017_021d7a38[1], var37, &var5->unknown_52c_);
-        sprintf(var37, data_ov017_021d7ad6, var36);
+        sprintf(var37, gCharacterAnimationFileNameFormat_ov017_021d7ad6, var36);
         arg0->unknown_44_ = var3->QueueLoadFileInGP2(data_ov017_021d7a38[1], var37, 0);
         var21 = 1;
     }

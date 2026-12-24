@@ -71,7 +71,7 @@ extern char data_020f0025;
 extern char data_020f0038;
 extern char data_020f0050;
 extern char data_020f006c;
-extern char data_020f0073;
+extern char gFontFileName_jpn_020f0073;
 extern char data_020f007a;
 extern char data_020f0082;
 extern Script::OpcodeLookupEntry data_020efe20[];
@@ -152,7 +152,7 @@ extern "C" ARM void func_020421c4(SafeAllocator* arg0) {
         var10 = (var3 + 3) & ~3;
         var11 += var10;
         var12 -= var10;
-        DecompressFileFromGPCByName(&var2.pGPCFile, &var2.machine, var11, &var3, var12, &data_020f0073);
+        DecompressFileFromGPCByName(&var2.pGPCFile, &var2.machine, var11, &var3, var12, &gFontFileName_jpn_020f0073);
         var17 = (var3 + 3) & ~3;
         var11 += var17;
         var12 -= var17;
@@ -235,7 +235,7 @@ extern struct Struct_02107800 data_02107800;
 extern SafeAllocator data_0210783c;
 extern char data_020f000b;
 extern char data_020f0023;
-extern char data_020f003f;
+extern char gFontFileName_020f003f;
 
 extern "C" void func_02042944(void*);
 extern "C" void func_02094a24(struct Struct_020421c4_4*);
@@ -293,7 +293,7 @@ extern "C" ARM void func_020421c4(SafeAllocator* arg0) {
     var13->ZeroInitializeMachine();
     if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var2.pGPCFile, &var2.machine, &data_020f0023, var11, &var3, var12, 0, 0)) {
         var5 = var3;
-        DecompressFileFromGPCByName(&var2.pGPCFile, &var2.machine, var11 + var5, &var3, var12 - var5, &data_020f003f);
+        DecompressFileFromGPCByName(&var2.pGPCFile, &var2.machine, var11 + var5, &var3, var12 - var5, &gFontFileName_020f003f);
         var12 = (var3 + 3) & ~3;
         var2.Reset();
         var12 = var10 + (var10 + (var10 + var12));

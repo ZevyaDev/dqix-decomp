@@ -119,17 +119,17 @@ extern "C" void func_0202ed0c(Struct_0202ed0c_2*, Struct_0202ed0c*);
 
 extern "C" int* _ZZ21inline_ov023_021f4c04vE1s;
 extern char gMusicManager_02109bf4;
-extern char data_ov023_021fe2ca;
-extern char data_ov023_021fe2e5;
+extern char gBattleQuestMessagePath_ov023_021fe2ca;
+extern char gBattleQuestMessageFileName_ov023_021fe2e5;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern char data_ov023_021fd862;
-extern char data_ov023_021fe2f7;
+extern char gBattleQuestScriptPathFormat_ov023_021fe2f7;
 
 #if defined(jpn)
 extern char data_ov023_021fd54e[];
 extern char data_ov023_021fd578[];
-extern char data_ov023_021fd5a2[];
+extern char gBattleQuestMessagePath_ov023_jpn_021fd5a2[];
 struct Struct_0206f01c_2;
 extern "C" void* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 struct Struct_02046574_2;
@@ -260,9 +260,9 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         }
     } else if (state == 11) {
 #if defined(jpn)
-        phaseState[2] = backgroundLoader->QueueLoadFile(data_ov023_021fd5a2, 0);
+        phaseState[2] = backgroundLoader->QueueLoadFile(gBattleQuestMessagePath_ov023_jpn_021fd5a2, 0);
 #else
-        phaseState[2] = backgroundLoader->QueueLoadFileInGP2(&data_ov023_021fe2ca, &data_ov023_021fe2e5, 0);
+        phaseState[2] = backgroundLoader->QueueLoadFileInGP2(&gBattleQuestMessagePath_ov023_021fe2ca, &gBattleQuestMessageFileName_ov023_021fe2e5, 0);
 #endif
 
         phaseState[0]++;
@@ -349,7 +349,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             return 0xf;
         }
         char filename[0x40];
-        sprintf(filename, &data_ov023_021fe2f7, acceptedQuests[*(short*)(battleScene + Enum_ov023_021f2e6c_21900)].idAndFlags_0_.questId_0_0_ / 50 + 1);
+        sprintf(filename, &gBattleQuestScriptPathFormat_ov023_021fe2f7, acceptedQuests[*(short*)(battleScene + Enum_ov023_021f2e6c_21900)].idAndFlags_0_.questId_0_0_ / 50 + 1);
         phaseState[1] = backgroundLoader->QueueLoadFile(filename, 0);
         phaseState[0] = 3;
     } else if (state == 3) {

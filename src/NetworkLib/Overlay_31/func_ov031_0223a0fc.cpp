@@ -27,9 +27,9 @@ struct Struct_ov031_0223a0fc {
 };
 struct Struct_ov031_02290d18_23 { void (*unknown_0_)(int, const char*, ...); Struct_ov031_0223a0fc* unknown_4_; };
 extern Struct_ov031_02290d18_23 data_ov031_02290d18 __attribute__((aligned(4)));
-extern const char data_ov031_0224c41c[];
-extern const char data_ov031_0224c434[];
-extern const char data_ov031_0224c47c[];
+extern const char gWirelessReceiveBufferSizeLogFormat_ov031_0224c41c[];
+extern const char gWirelessSendBufferSizeLogFormat_ov031_0224c434[];
+extern const char gUnrecognizedConnectModeLogFormat_ov031_0224c47c[];
 extern "C" void func_020c9be0(void);
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_ov031_02239404(void);
@@ -40,8 +40,8 @@ extern "C" ARM int func_ov031_0223a0fc(int arg0, int arg1, int arg2) {
     (data_ov031_02290d18.unknown_4_->unknown_40_ == 1) || (func_020c9be0(), 0);
     data_ov031_02290d18.unknown_4_->unknown_12a4_ = 0x180;
     data_ov031_02290d18.unknown_4_->unknown_12a0_ = 0xe0;
-    if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, data_ov031_0224c41c, data_ov031_02290d18.unknown_4_->unknown_12a4_);
-    if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, data_ov031_0224c434, data_ov031_02290d18.unknown_4_->unknown_12a0_);
+    if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessReceiveBufferSizeLogFormat_ov031_0224c41c, data_ov031_02290d18.unknown_4_->unknown_12a4_);
+    if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessSendBufferSizeLogFormat_ov031_0224c434, data_ov031_02290d18.unknown_4_->unknown_12a0_);
     data_ov031_02290d18.unknown_4_->unknown_44_ = arg0;
     func_ov031_02239368(3);
     data_ov031_02290d18.unknown_4_->unknown_c_ = arg1;
@@ -55,6 +55,6 @@ extern "C" ARM int func_ov031_0223a0fc(int arg0, int arg1, int arg2) {
     data_ov031_02290d18.unknown_4_->unknown_e_ = 1;
     data_ov031_02290d18.unknown_4_->unknown_14_ = arg0 == 2;
     if (arg0 == 0 || arg0 == 2 || arg0 == 4) return func_ov031_02239404();
-    if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, data_ov031_0224c47c, arg0);
+    if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gUnrecognizedConnectModeLogFormat_ov031_0224c47c, arg0);
     return 0;
 }

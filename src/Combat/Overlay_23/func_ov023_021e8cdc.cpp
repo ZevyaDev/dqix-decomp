@@ -6,10 +6,10 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern int data_ov023_021fdd6c;
+extern int gEmptyCharacterText_ov023_021fdd6c;
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov023_021e8cdc(char* arg0) {
         memcpy(var6, var5 + 8, var0);
     }
 
-    signed char var8 = (signed char)FindFontGlyphIndex_020424e4((int)&data_ov023_021fdd6c, 1);
+    signed char var8 = (signed char)FindFontGlyphIndex_020424e4((int)&gEmptyCharacterText_ov023_021fdd6c, 1);
     for (; var0 < 0x39; var0++) var6[var0] = var8;
 
     func_02042764(var6, var6 + 0x3a, 1);

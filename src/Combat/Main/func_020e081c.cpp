@@ -23,14 +23,13 @@
 enum { Enum_020e081c_1900 = 0x6c0, Enum_020e081c_1904 = 0x6c4, Enum_020e081c_1908 = 0x6c8,
        Enum_020e081c_2498 = 0x916, Enum_020e081c_2499 = 0x917, Enum_020e081c_2556 = 0x950, Enum_020e081c_2568 = 0x95c,
        Enum_020e081c_13312 = 0x2500, Enum_020e081c_600 = 0x200, Enum_020e081c_1288 = 0x608 };
-#define data_020f2b78 data_020f2cd0
-extern const char data_020f2ce8[];
+extern const char gTreasureMapSpritePath_jpn_020f2ce8[];
 #else
 enum { Enum_020e081c_1900 = 0x76c, Enum_020e081c_1904 = 0x770, Enum_020e081c_1908 = 0x774,
        Enum_020e081c_2498 = 0x9c2, Enum_020e081c_2499 = 0x9c3, Enum_020e081c_2556 = 0x9fc, Enum_020e081c_2568 = 0xa08,
        Enum_020e081c_13312 = 0x3400, Enum_020e081c_600 = 0x258, Enum_020e081c_1288 = 0x508 };
-extern const char data_020f2b90[];
-extern const char data_020f2ba2[];
+extern const char gTreasureMapSpritePath_020f2b90[];
+extern const char gTreasureMapSpriteFileName_020f2ba2[];
 #endif
 
 struct Sprite_02043368_2 { char unknown_0_[0x28]; };
@@ -66,7 +65,7 @@ extern "C" void func_02020cb8(void*, int*);
 #endif
 extern "C" void func_02022b90(void*, int*);
 extern "C" void func_02021410(Struct_02021410*, int, int);
-extern const char data_020f2b78[];
+extern const char gTreasureMapBGPath_020f2b78[];
 
 static inline SafeAllocator* inline_02021578(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
@@ -97,11 +96,11 @@ extern "C" ARM void func_020e081c(char* arg0) {
         var6->unknown_40_ = (Sprite_02043368_2*)(arg0 + 0xe8);
         var6->unknown_4c_ = 5;
         var0->AddFence();
-        *(int*)(arg0 + Enum_020e081c_2556) = var0->QueueLoadFile(data_020f2b78, 0);
+        *(int*)(arg0 + Enum_020e081c_2556) = var0->QueueLoadFile(gTreasureMapBGPath_020f2b78, 0);
 #if defined(jpn)
-        *(int*)(arg0 + Enum_020e081c_2568) = var0->QueueLoadFile(data_020f2ce8, 0);
+        *(int*)(arg0 + Enum_020e081c_2568) = var0->QueueLoadFile(gTreasureMapSpritePath_jpn_020f2ce8, 0);
 #else
-        *(int*)(arg0 + Enum_020e081c_2568) = var0->QueueLoadFileInGP2(data_020f2b90, data_020f2ba2, 0);
+        *(int*)(arg0 + Enum_020e081c_2568) = var0->QueueLoadFileInGP2(gTreasureMapSpritePath_020f2b90, gTreasureMapSpriteFileName_020f2ba2, 0);
 #endif
         ++*(signed char*)(arg0 + Enum_020e081c_2498);
     } else if (*(signed char*)(arg0 + Enum_020e081c_2498) == 1) {

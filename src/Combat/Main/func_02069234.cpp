@@ -43,7 +43,7 @@ struct Struct_02069234 {
 
 extern "C" char* func_020424ac(char* arg0);
 extern "C" int StringStartsWith_020d857c(signed char* string, signed char* prefix);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int ParseDecimal_02005a94(void* string);
 extern "C" char* func_020e4958(char** arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
 
@@ -67,9 +67,9 @@ struct Struct_020e7f04 {
 
 extern Struct_020e7e8c data_020e7e8c[];
 extern Struct_020e7f04 data_020e7f04;
-extern char data_020f0904[4];
-extern char data_020f0909[6];
-extern char data_020f0910[];
+extern char gWeaponBracketTag_020f0904[4];
+extern char gActorBracketTag_020f0909[6];
+extern char gUnterminatedTagErrorText_020f0910[];
 
 // USA: func_02069234
 extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2, unsigned char) {
@@ -166,7 +166,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             continue;
         }
         if (var1 == '[') {
-            if (memcmp(arg1, data_020f0904, 4) == 0) {
+            if (memcmp(arg1, gWeaponBracketTag_020f0904, 4) == 0) {
                 arg1 += 4;
                 GameState* var20 = GameState::GetInstance();
                 Struct_02069234_4* var21 = (Struct_02069234_4*)GetPartyMemberBaseByIndex_0200ff1c(var20, arg0->unknown_1880_);
@@ -182,7 +182,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
                 }
                 goto skip_bracket;
             }
-            if (memcmp(arg1, data_020f0909, 6) == 0) {
+            if (memcmp(arg1, gActorBracketTag_020f0909, 6) == 0) {
                 arg1 += 6;
                 var0 += sprintf(var0, arg0->unknown_3ac_);
                 goto skip_bracket;
@@ -198,7 +198,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             arg1++;
         }
         if (*arg1 == 0) {
-            var0 += sprintf(var0, data_020f0910);
+            var0 += sprintf(var0, gUnterminatedTagErrorText_020f0910);
             break;
         }
         arg1++;

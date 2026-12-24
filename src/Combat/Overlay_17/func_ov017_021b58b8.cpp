@@ -24,7 +24,7 @@ extern "C" void func_ov017_021b5a30(void* arg0);
 
 typedef int (*Type_ov017_021b58b8)(void*);
 struct Struct_ov017_021d6c04 { Type_ov017_021b58b8 unknown_0_[7]; };
-extern Struct_ov017_021d6c04 data_ov017_021d6c04;
+extern Struct_ov017_021d6c04 gPotOrBarrelLootStepHandlers_ov017_021d6c04;
 
 struct Struct_ov017_021b58b8 {
     unsigned char unknown_0_[0x1];
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021b58b8(Struct_ov017_021b58b8* arg0, QueueNode_0
         func_ov017_0218d5ac((void*)var7);
     }
 
-    Struct_ov017_021d6c04 var8 = data_ov017_021d6c04;
+    Struct_ov017_021d6c04 var8 = gPotOrBarrelLootStepHandlers_ov017_021d6c04;
     Type_ov017_021b58b8 var9 = var8.unknown_0_[arg0->unknown_8_];
     if (var9 != 0) {
         arg0->unknown_8_ = var9(arg0);

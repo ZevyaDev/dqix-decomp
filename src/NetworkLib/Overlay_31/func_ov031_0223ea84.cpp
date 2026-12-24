@@ -28,7 +28,7 @@ struct Struct_ov031_02290dc0 {
 extern Struct_ov031_02290dc0 data_ov031_02290dc0;
 extern int data_ov031_02290dc4;
 extern int data_ov031_02290dbc;
-extern const unsigned char data_ov031_0224c6b4[];
+extern const unsigned char gHTTPStatusCodeKey_ov031_0224c6b4[];
 extern const unsigned char data_ov031_0224c6c4[];
 extern "C" int func_ov031_022411e4(Struct_ov031_0223ea84*, const void*, void**);
 extern "C" int func_ov031_0223fb8c(const char*, int);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
 
     switch (arg0) {
     case 0:
-        if (func_ov031_022411e4(arg1, data_ov031_0224c6b4, &var5) != 3) {
+        if (func_ov031_022411e4(arg1, gHTTPStatusCodeKey_ov031_0224c6b4, &var5) != 3) {
             var4 = Enum_ov031_0223ea84_B_3;
             break;
         } else {

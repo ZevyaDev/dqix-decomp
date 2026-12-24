@@ -9,8 +9,8 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 extern "C" void func_0202f310(char*, void*, void*);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_020ef7ac[];
-extern char data_020ef7c0[];
+extern char gIconArchivePath_020ef7ac[];
+extern char gArchiveMountName_020ef7c0[];
 
 struct Struct_0202f24c {
     char unknown_0_[0x444];
@@ -31,10 +31,10 @@ extern "C" ARM void func_0202f24c(struct Struct_0202f24c* arg0) {
     BackgroundLoader::AddLockGlobal();
 
     unsigned int var1;
-    void* var2 = LoadFileIntoMemory(data_020ef7ac, g_fileScratchSpace, &var1);
+    void* var2 = LoadFileIntoMemory(gIconArchivePath_020ef7ac, g_fileScratchSpace, &var1);
     if (var2 != 0) {
         NarcHandle var3;
-        if (var3.Initialize(data_020ef7c0, (const unsigned char*)var2)) {
+        if (var3.Initialize(gArchiveMountName_020ef7c0, (const unsigned char*)var2)) {
             func_0202f310((char*)arg0, arg0->unknown_444_, var2);
             var3.Destroy();
         }

@@ -10,7 +10,7 @@ extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
 extern char data_ov023_021fdb28;
 #if defined(jpn)
-extern const char data_ov023_021fcdec[];
+extern const char gDecimalFormat_ov023_021fdb3b[];
 extern "C" void func_02050678(void*, int, short, void*, int, int, void*, void*);
 #endif
 
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov023_021db3c0(void* arg0, int arg1, short arg2, float 
     var0 /= 10;
     char var3[3];
     __clear(var3, 3);
-    sprintf(var3, (void*)data_ov023_021fcdec, var2);
+    sprintf(var3, (void*)gDecimalFormat_ov023_021fdb3b, var2);
     short var4;
     short var5;
     func_02050678(arg0, arg1, arg2, var3, 8, var1, &var4, &var5);
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov023_021db3c0(void* arg0, int arg1, short arg2, float 
         var0 /= 10;
         char var7[2];
         __clear(var7, 2);
-        sprintf(var7, (void*)data_ov023_021fcdec, var6);
+        sprintf(var7, (void*)gDecimalFormat_ov023_021fdb3b, var6);
         func_02050678(arg0, arg1, arg2, var7, 8, var1, &var4, &var5);
         arg1 = (short)(arg1 - 6);
     } while (var0 != 0);

@@ -44,8 +44,8 @@ extern "C" void StartMessage_0204500c(Struct_ov017_021aa1ac_2* window, const cha
 #endif
 extern "C" int func_ov017_021aa080(void);
 
-extern char data_ov017_021d783c[];
-extern char data_ov017_021d7868[];
+extern char gHPDroppedToOneMessageFormat_ov017_021d783c[];
+extern char gAddTag_ov017_021d7868[];
 
 // USA: func_ov017_021aa1ac
 extern "C" ARM void func_ov017_021aa1ac(Struct_ov017_021aa1ac_3* arg0) {
@@ -74,11 +74,11 @@ extern "C" ARM void func_ov017_021aa1ac(Struct_ov017_021aa1ac_3* arg0) {
         if (arg0->unknown_10_ != 0) {
             char var8[0x100];
             __clear(var8, sizeof(var8));
-            sprintf(var8, data_ov017_021d783c, GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_8_[0])->baseStats_);
+            sprintf(var8, gHPDroppedToOneMessageFormat_ov017_021d783c, GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_8_[0])->baseStats_);
             if (++arg0->unknown_11_ >= arg0->unknown_10_) {
                 arg0->unknown_12_++;
             } else {
-                strcat(var8, data_ov017_021d7868);
+                strcat(var8, gAddTag_ov017_021d7868);
             }
 #if defined(jpn)
             StartMessage_0204500c(var2, var8, 0);
@@ -98,11 +98,11 @@ extern "C" ARM void func_ov017_021aa1ac(Struct_ov017_021aa1ac_3* arg0) {
         }
         char var9[0x100];
         __clear(var9, sizeof(var9));
-        sprintf(var9, data_ov017_021d783c, GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_8_[arg0->unknown_11_])->baseStats_);
+        sprintf(var9, gHPDroppedToOneMessageFormat_ov017_021d783c, GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_8_[arg0->unknown_11_])->baseStats_);
         if (++arg0->unknown_11_ >= arg0->unknown_10_) {
             arg0->unknown_12_++;
         } else {
-            strcat(var9, data_ov017_021d7868);
+            strcat(var9, gAddTag_ov017_021d7868);
         }
 #if defined(jpn)
         StartMessage_0204500c(var2, var9, 0);

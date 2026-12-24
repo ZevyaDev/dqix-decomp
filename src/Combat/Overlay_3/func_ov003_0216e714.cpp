@@ -26,14 +26,14 @@ struct BGLayer_02020cb8_5;
 struct BGLayer_02020cb8_2;
 struct BGLayer_02020cb8_3;
 
-extern char data_ov003_0218028b[];
-extern char data_ov003_0218029b[];
-extern char data_ov003_021802a7[];
-extern char data_ov003_021802b3[];
-extern char data_ov003_021802b6[];
+extern char gGuestListBGPath_ov003_0218028b[];
+extern char gGuestListBGFileName_ov003_0218029b[];
+extern char gHighlightedStringFormat_ov003_021802a7[];
+extern char gStringFormat_ov003_021802b3[];
+extern char gDecimalFormat_ov003_021802b6[];
 extern char data_ov003_021802b9[];
 extern char data_ov003_021802bc[];
-extern char data_ov003_0217f5bc[];
+extern char gPageSeparatorText_ov003_0217f5bc[];
 
 struct Struct_01ff8b48_17 {
     unsigned char unknown_0_[0xb38];
@@ -119,9 +119,9 @@ struct Struct_ov003_0216e714_7 {
 };
 
 #if defined(jpn)
-extern char data_ov003_0217e264[];
-extern char data_ov003_0217ea1f[];
-extern char data_ov003_0217ea2b[];
+extern char gGuestListBGPath_ov003_jpn_0217e264[];
+extern char gHighlightedStringFormat_ov003_jpn_0217ea1f[];
+extern char gStringFormat_ov003_jpn_0217ea2b[];
 extern char data_ov003_0217ea2e[];
 extern char data_ov003_0217ea33[];
 extern char data_ov003_0217ea38[];
@@ -155,7 +155,7 @@ extern "C" ARM void func_ov003_0216e714(Struct_ov003_0216e714_7 *arg0) {
     Struct_ov003_0216e714 *var5         = &GetZone3D_02012fe4()->unknown_860_;
     BackgroundLoader *var6 = BackgroundLoader::GetInstance();
     if (arg0->unknown_2_ == 0) {
-        Struct_ov003_0216e714_8 var7 = *(Struct_ov003_0216e714_8 *) data_ov003_0217e264;
+        Struct_ov003_0216e714_8 var7 = *(Struct_ov003_0216e714_8 *) gGuestListBGPath_ov003_jpn_0217e264;
         arg0->unknown_1c_        = var6->QueueLoadFile(var7.unknown_0_, 0);
         if (!(arg0->unknown_20_ & 0x20)) {
             ColorEffect_ConfigureAlphaBlend(0x04000050, 0x18, 1, 0, 0x10);
@@ -195,9 +195,9 @@ extern "C" ARM void func_ov003_0216e714(Struct_ov003_0216e714_7 *arg0) {
                 var8.unknown_b4_ = 10;
                 var8.unknown_b6_ = 10;
                 if (var2 == arg0->unknown_7_ + (arg0->unknown_0_ - 1) * 8) {
-                    sprintf(var9, data_ov003_0217ea1f, var3);
+                    sprintf(var9, gHighlightedStringFormat_ov003_jpn_0217ea1f, var3);
                 } else {
-                    sprintf(var9, data_ov003_0217ea2b, var3);
+                    sprintf(var9, gStringFormat_ov003_jpn_0217ea2b, var3);
                 }
                 func_02050678(&var8, 0x14, var0 * 16 + 0x2f, var9, 10, 15, &var16, &var17);
                 switch (var3->unknown_c_0_) {
@@ -298,7 +298,7 @@ extern "C" ARM void func_ov003_0216e714(Struct_ov003_0216e714_7 *arg0) {
     Struct_ov003_0216e714 *var25         = GetZone3D_02012fe4();
     BackgroundLoader *var26 = BackgroundLoader::GetInstance();
     if (arg0->unknown_2_ == 0) {
-        arg0->unknown_1c_ = var26->QueueLoadFileInGP2(data_ov003_0218028b, data_ov003_0218029b, 0);
+        arg0->unknown_1c_ = var26->QueueLoadFileInGP2(gGuestListBGPath_ov003_0218028b, gGuestListBGFileName_ov003_0218029b, 0);
         if (!(arg0->unknown_20_ & 0x20)) {
             ColorEffect_ConfigureAlphaBlend(0x04000050, 0x18, 1, 0, 0x10);
         }
@@ -348,9 +348,9 @@ extern "C" ARM void func_ov003_0216e714(Struct_ov003_0216e714_7 *arg0) {
                 __clear(var31, sizeof(var31));
                 func_02042764(var41, var31, 1);
                 if (var40 == arg0->unknown_7_ + (arg0->unknown_0_ - 1) * 8) {
-                    sprintf(var28, data_ov003_021802a7, var31);
+                    sprintf(var28, gHighlightedStringFormat_ov003_021802a7, var31);
                 } else {
-                    sprintf(var28, data_ov003_021802b3, var31);
+                    sprintf(var28, gStringFormat_ov003_021802b3, var31);
                 }
                 func_0204f41c(&var27, 0x14, var42, var28, 10, 15, &var36, &var37, 0);
                 arg0->unknown_3b0_[var43] = var41->unknown_c_0_;
@@ -369,12 +369,12 @@ extern "C" ARM void func_ov003_0216e714(Struct_ov003_0216e714_7 *arg0) {
                 func_0204f41c(&var27, 0xb0 - func_020420e8(var28, 0), var42, var28, 10, 15, &var36, &var37, 0);
                 var27.unknown_b4_ = 8;
                 var27.unknown_b6_ = 8;
-                sprintf(var28, data_ov003_021802b6, var41->unknown_e_3_);
+                sprintf(var28, gDecimalFormat_ov003_021802b6, var41->unknown_e_3_);
                 func_0204f41c(&var27, 0xc8 - func_020420e8(var28, 0), var42, var28, 10, 15, &var36, &var37, 0);
-                sprintf(var28, data_ov003_021802b3,
+                sprintf(var28, gStringFormat_ov003_021802b3,
                         (char *) ((int)((StringList*)((Struct_0201099c_3 *) arg0->unknown_dc_))->GetString((short) (var41->unknown_d_7_ + 0xe))));
                 func_0204f41c(&var27, 0xce, var42, var28, 10, 15, &var36, &var37, 0);
-                sprintf(var28, data_ov003_021802b6, var41->unknown_b_0_ + 2000);
+                sprintf(var28, gDecimalFormat_ov003_021802b6, var41->unknown_b_0_ + 2000);
                 func_0204f41c(&var27, 0xf4 - func_020420e8(var28, 0), var42, var28, 10, 15, &var36, &var37, 0);
             }
             if (inline_ov003_0216e714(inline_ov003_0216e714_2(var25)) > 8) {
@@ -386,10 +386,10 @@ extern "C" ARM void func_ov003_0216e714(Struct_ov003_0216e714_7 *arg0) {
                 if (var47 != 0) {
                     func_0204e038(&var27, var47, 0xee, 0xb2, 8, 8, 0xf0, 0xf);
                 }
-                func_0204f41c(&var27, 0x7e, 0xaf, data_ov003_0217f5bc, 8, 15, &var36, &var37, 0);
-                sprintf(var28, data_ov003_021802b6, arg0->unknown_0_);
+                func_0204f41c(&var27, 0x7e, 0xaf, gPageSeparatorText_ov003_0217f5bc, 8, 15, &var36, &var37, 0);
+                sprintf(var28, gDecimalFormat_ov003_021802b6, arg0->unknown_0_);
                 func_0204f41c(&var27, 0x7d - func_020420e8(var28, 0), 0xaf, var28, 8, 15, &var36, &var37, 0);
-                sprintf(var28, data_ov003_021802b6, arg0->unknown_4_);
+                sprintf(var28, gDecimalFormat_ov003_021802b6, arg0->unknown_4_);
                 func_0204f41c(&var27, 0x82, 0xaf, var28, 8, 15, &var36, &var37, 0);
             }
             switch (arg0->unknown_3_) {

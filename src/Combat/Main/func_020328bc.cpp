@@ -2,7 +2,7 @@
 
 #include "Resource/TextEncoding.h"
 
-extern Struct_020e743c data_020e74ec[];
+extern Struct_020e743c gShiftJISSymbolTable_020e74ec[];
 extern Struct_020e743c data_020e74c8[];
 extern Struct_020e743c data_020e74bc[];
 extern Struct_020e743c data_020e743c[];
@@ -24,7 +24,7 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
         } else if (var0 >= 0x20 && var0 < 0x7e) {
             var1 = var0;
         } else if (var0 >= 0xa2 && var0 <= 0xf7) {
-            var1 = func_02032e24(var0, data_020e74ec, 0xab);
+            var1 = func_02032e24(var0, gShiftJISSymbolTable_020e74ec, 0xab);
         } else if (var0 >= 0xff61 && var0 <= 0xff9f) {
             var1 = var0 - 0xfec0;
         } else if (var0 == 0x4edd) {

@@ -35,7 +35,7 @@ struct PacEntry_02020aec;
 
 extern "C" unsigned char IsMainScreenOnBottom_020938cc();
 extern "C" int GetOBJVRAMSize_020937f0(int isSubScreen);
-extern const char data_020f1394[];
+extern const char gNoticeSpritePath_020f1394[];
 
 // USA: func_020941f8
 extern "C" ARM int func_020941f8(struct Struct_020941f8_2* arg0) {
@@ -49,7 +49,7 @@ extern "C" ARM int func_020941f8(struct Struct_020941f8_2* arg0) {
             var0->RemoveTask(arg0->unknown_340_);
             arg0->unknown_340_ = -1;
         }
-        arg0->unknown_340_ = var0->QueueLoadFile(data_020f1394, 0);
+        arg0->unknown_340_ = var0->QueueLoadFile(gNoticeSpritePath_020f1394, 0);
         arg0->unknown_3cd_ &= ~8;
         arg0->unknown_3cd_ |= 2;
         arg0->unknown_3c8_0_ = arg0->unknown_3c8_0_ + 1;

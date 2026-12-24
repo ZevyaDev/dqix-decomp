@@ -12,7 +12,7 @@ struct Struct_02068418 {
 extern "C" struct Struct_02068418* FindFontGlyph_0204254c(int text, int font);
 extern "C" char* func_020424ac(char* arg0);
 extern "C" void func_02067f5c(signed char* arg0, int arg1);
-extern char data_020f08f4[];
+extern char gMissingGlyphTag_020f08f4[];
 
 // USA: func_02068418
 extern "C" ARM void func_02068418(void* arg0, char* arg1, char* arg2, unsigned char arg3) {
@@ -53,7 +53,7 @@ extern "C" ARM void func_02068418(void* arg0, char* arg1, char* arg2, unsigned c
             *arg2++ = *arg1++;
             continue;
         }
-        memcpy(arg2, data_020f08f4, 3);
+        memcpy(arg2, gMissingGlyphTag_020f08f4, 3);
         arg1++;
         arg2 += 3;
     }

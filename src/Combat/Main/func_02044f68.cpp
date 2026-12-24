@@ -20,7 +20,7 @@ struct Struct_02044f68_2 {
 };
 
 extern Struct_02044f68_2 data_020efd90;
-extern const char data_020f00a7[];
+extern const char gTimeTag_jpn_020f00a7[];
 extern const char data_020f00ad[];
 extern const char data_020f00b0[];
 extern const char data_020f00b3[];
@@ -75,7 +75,7 @@ extern "C" ARM void func_02044f68(Struct_02044f68* arg0, char* arg1, char* arg2,
                 break;
             }
             var31 = var4 + 1;
-            if (StringStartsWithIgnoreCase_020d85dc(var3, data_020f00a7)) {
+            if (StringStartsWithIgnoreCase_020d85dc(var3, gTimeTag_jpn_020f00a7)) {
                 int var5 = ParseDecimal_02005a94(var3 + 5);
                 if (var5 < 0) {
                     var5 = 0;

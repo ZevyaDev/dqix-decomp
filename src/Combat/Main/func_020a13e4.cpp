@@ -1,7 +1,4 @@
 #include <globaldefs.h>
-#if defined(jpn)
-#define data_020f1917 data_020f1a7f
-#endif
 #include "Filesystem/BackgroundLoader.h"
 #include "Resource/Script.h"
 #include "Filesystem/FileIO.h"
@@ -42,8 +39,8 @@ struct Struct_02109d94_2 {
 };
 extern struct Struct_02109d94_2 data_02109d94;
 
-extern int data_020f1917;
-extern int data_020f192c;
+extern int gAccoladeTablePath_020f1917;
+extern int gAccoladeTableFileName_020f192c;
 extern int data_020f18ec;
 
 // USA: LoadAccoladeTable_020a13e4
@@ -59,9 +56,9 @@ extern "C" ARM void LoadAccoladeTable_020a13e4(void* table, void* allocator, int
         BackgroundLoader::AddLockGlobal();
         scriptSize = 0;
         #if defined(jpn)
-        scriptData = LoadFileIntoMemory((const char*)&data_020f1917, g_fileScratchSpace, (unsigned int*)&scriptSize);
+        scriptData = LoadFileIntoMemory((const char*)&gAccoladeTablePath_020f1917, g_fileScratchSpace, (unsigned int*)&scriptSize);
 #else
-        scriptData = ExtractFileFromGP2((const char*)((const char*)&data_020f1917), (const char*)((const char*)&data_020f192c), (unsigned int*)((unsigned int*)&scriptSize));
+        scriptData = ExtractFileFromGP2((const char*)((const char*)&gAccoladeTablePath_020f1917), (const char*)((const char*)&gAccoladeTableFileName_020f192c), (unsigned int*)((unsigned int*)&scriptSize));
 #endif
         if (scriptData != 0) {
             struct Struct_0201f040 runner;

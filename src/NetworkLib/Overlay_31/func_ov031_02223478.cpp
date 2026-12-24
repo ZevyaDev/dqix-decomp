@@ -4,7 +4,7 @@
 extern "C" unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 
 extern char data_ov031_02250bb0[0x40];
-extern unsigned char data_ov031_02248990[];
+extern unsigned char gLocalizedFileNameLanguageLetters_ov031_02248990[];
 
 // USA: GetLocalizedPath_ov031_02223478
 extern "C" ARM char* GetLocalizedPath_ov031_02223478(unsigned char* path) {
@@ -18,6 +18,6 @@ extern "C" ARM char* GetLocalizedPath_ov031_02223478(unsigned char* path) {
             return data_ov031_02250bb0;
         }
     }
-    data_ov031_02250bb0[5] = data_ov031_02248990[language];
+    data_ov031_02250bb0[5] = gLocalizedFileNameLanguageLetters_ov031_02248990[language];
     return data_ov031_02250bb0;
 }

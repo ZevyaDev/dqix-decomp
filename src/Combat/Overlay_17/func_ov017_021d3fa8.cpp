@@ -21,7 +21,7 @@ struct Struct_ov017_021d3fa8_2 {
 };
 struct Struct_ov017_021d6cfc { signed char unknown_0_[4]; };
 extern const Struct_ov017_021d6cfc data_ov017_021d6cfc, data_ov017_021d6d08;
-extern const char data_ov017_021d82b1[], data_ov017_021d82bb[], data_ov017_021d82c6[];
+extern const char gLadderInAnimationName_ov017_021d82b1[], gLadderOutAnimationName_ov017_021d82bb[], gLadderLoopAnimationName_ov017_021d82c6[];
 extern "C" void GetLeaderGroupOfMember_020dc548(signed char, Struct_ov017_021d6cfc*, signed char*);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
 extern "C" void ResetFollowTrail_02039d24(unsigned char*);
@@ -86,11 +86,11 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
     } else if (var5 == 0) {
         var1->obj3D_.DisableFlag(0x1000);
         var1->obj3D_.EnableFlag(0x10);
-        var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82b1, 1);
+        var1->obj3D_.MaybeSetRegularAnimation(gLadderInAnimationName_ov017_021d82b1, 1);
         var2->isOnLadder_0_ = 1;
         var2->phase_1_ = 0;
     } else if (var5 == 1) {
-        var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82b1, 1);
+        var1->obj3D_.MaybeSetRegularAnimation(gLadderInAnimationName_ov017_021d82b1, 1);
         var2->isOnLadder_0_ = 1;
         var2->phase_1_ = 1;
     } else if (var5 == 5) {
@@ -100,25 +100,25 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
         var2->phase_1_ = 5;
     } else if (var5 == 4) {
         var1->obj3D_.DisableFlag(0x1010);
-        var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82bb, 1);
+        var1->obj3D_.MaybeSetRegularAnimation(gLadderOutAnimationName_ov017_021d82bb, 1);
         var2->isOnLadder_0_ = 1;
         var2->phase_1_ = 4;
     } else if (var5 == 2) {
         if (var3 == 1) {
             var1->obj3D_.DisableFlag(0x1000);
             var1->obj3D_.EnableFlag(0x10);
-            var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82c6, 0);
+            var1->obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_ov017_021d82c6, 0);
             if (var6) var1->obj3D_.SetCurrentAnimationTime(var6);
             var2->isOnLadder_0_ = 1;
         } else if (var3 == 2) {
             var1->obj3D_.DisableFlag(0x1000);
             var1->obj3D_.EnableFlag(0x10);
-            var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82c6, 4);
+            var1->obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_ov017_021d82c6, 4);
             if (var6) var1->obj3D_.SetCurrentAnimationTime(var6);
             var2->isOnLadder_0_ = 1;
         } else {
             var1->obj3D_.EnableFlag(0x1010);
-            var1->obj3D_.MaybeSetRegularAnimation(data_ov017_021d82c6, 0);
+            var1->obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_ov017_021d82c6, 0);
             if (var6) var1->obj3D_.SetCurrentAnimationTime(var6);
             var2->isOnLadder_0_ = 1;
         }

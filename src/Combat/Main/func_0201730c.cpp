@@ -81,7 +81,7 @@ extern "C" void func_02016d8c(void* arg0);
 extern "C" int func_020c56b0(int* arg0);
 
 extern Vector3i data_020e6e20;
-extern int data_020e6e64[4];
+extern int gQuarterTurnAngles_020e6e64[4];
 
 // USA: func_0201730c
 extern "C" ARM void func_0201730c(Struct_02016874_3* arg0) {
@@ -154,7 +154,7 @@ extern "C" ARM void func_0201730c(Struct_02016874_3* arg0) {
                 Matrix3x3* var11 = (Matrix3x3*)func_0202ed74(var1);
                 Matrix3x3 var12;
                 Matrix3x3 var13;
-                fix32_t var14 = data_020e6e64[var9];
+                fix32_t var14 = gQuarterTurnAngles_020e6e64[var9];
                 fix32_t var15 = fix32cos(var14);
                 fix32_t var16 = fix32sin(var14);
                 Mat3x3_WriteRotationY(&var12, var16, var15);

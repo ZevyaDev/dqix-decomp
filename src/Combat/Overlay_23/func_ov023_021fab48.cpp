@@ -18,10 +18,10 @@ struct Struct_ov023_021f6d14_2 { unsigned int startOffset_0_; int unknown_4_; vo
 struct Struct_ov023_021f6d14;
 extern "C" void ReserveOBJVRAMRange_ov023_021f6d14(struct Struct_ov023_021f6d14* objectList, struct Struct_ov023_021f6d14_2* range);
 
-extern const char data_ov023_021fec44[];
-extern const char data_ov023_021fec49[];
-extern const char data_ov023_021fec4e[];
-extern const char data_ov023_021fec53[];
+extern const char gNCERExtension_ov023_021fec44[];
+extern const char gNCGRExtension_ov023_021fec49[];
+extern const char gNCLRExtension_ov023_021fec4e[];
+extern const char gNANRExtension_ov023_021fec53[];
 
 // USA: func_ov023_021fab48
 extern "C" ARM void func_ov023_021fab48(void* arg0, void* arg1, const void* arg2, int arg3) {
@@ -37,16 +37,16 @@ extern "C" ARM void func_ov023_021fab48(void* arg0, void* arg1, const void* arg2
 
     const void* var1;
     unsigned int var2;
-    if (func_ov023_021fad20(arg2, data_ov023_021fec44, &var1, &var2) != 0) {
+    if (func_ov023_021fad20(arg2, gNCERExtension_ov023_021fec44, &var1, &var2) != 0) {
         ((OBJSpriteSet*)((char*)arg0 + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)var1), (int)var2, (SafeAllocator*)((char*)var0 + 4));
     }
-    if (func_ov023_021fad20(arg2, data_ov023_021fec49, &var1, &var2) != 0) {
+    if (func_ov023_021fad20(arg2, gNCGRExtension_ov023_021fec49, &var1, &var2) != 0) {
         ((OBJSpriteSet*)((char*)arg0 + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)var1), (int)var2, (SafeAllocator*)((char*)var0 + 4));
     }
-    if (func_ov023_021fad20(arg2, data_ov023_021fec4e, &var1, &var2) != 0) {
+    if (func_ov023_021fad20(arg2, gNCLRExtension_ov023_021fec4e, &var1, &var2) != 0) {
         ((OBJSpriteSet*)((char*)arg0 + Enum_ov023_021fab48_36))->LoadFromNitroFile((void*)((void*)var1), (int)var2, (SafeAllocator*)((char*)var0 + 4));
     }
-    if (func_ov023_021fad20(arg2, data_ov023_021fec53, &var1, &var2) != 0) {
+    if (func_ov023_021fad20(arg2, gNANRExtension_ov023_021fec53, &var1, &var2) != 0) {
         void* var3 = ((SafeAllocator*)((char*)var0 + 4))->Allocate(8);
         if (var3 != 0) {
             ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)var3))->Reset();

@@ -13,7 +13,7 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
 extern int data_ov031_02291e04;
-extern int data_ov031_0224c8dc;
+extern int gNetworkSessionOpcodes_ov031_0224c8dc;
 
 // USA: func_ov031_02243714
 extern "C" ARM int func_ov031_02243714(char* arg0) {
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov031_02243714(char* arg0) {
 	memset(var4, 0, 0x38);
 	((BackgroundLoader*)((struct Struct_020534ac*)var3))->GetLoadedFileByID((int)(*(int*)(arg0 + 0x3a0)), (void**)(&var1), (unsigned int*)(&var2));
 	((Script*)((struct Struct_0201f040*)var0))->Initialize();
-	((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_ov031_0224c8dc);
+	((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gNetworkSessionOpcodes_ov031_0224c8dc);
 	((Script*)((struct Struct_0201f040_2*)var0))->Load((struct Struct_02013fb4*)var1, var2);
 	((Script*)((struct Struct_0201f040_3*)var0))->Execute();
 	return 1;

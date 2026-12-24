@@ -34,7 +34,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void func_0201ba1c(struct Zone3D_02019508_3* arg0, int arg1, int arg2);
 extern "C" void func_ov017_021cfe40(unsigned short arg0, unsigned short arg1, unsigned short arg2);
 extern "C" unsigned char* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" ItemData_02015ef4_4* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
@@ -46,8 +46,8 @@ struct Struct_ov017_021d6ca4 {
 };
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern const Struct_ov017_021d6ca4 data_ov017_021d6ca4;
-extern const char data_ov017_021d7ee8[];
+extern const Struct_ov017_021d6ca4 gGoldSpritePath_ov017_021d6ca4;
+extern const char gItemSpritePathFormat_ov017_021d7ee8[];
 
 struct Struct_ov017_021bf7ac {
     char unknown_0_[0x2c];
@@ -100,7 +100,7 @@ extern "C" ARM int func_ov017_021bf7ac(struct Struct_ov017_021bf7ac_2* arg0) {
         arg0->unknown_10_ = (struct Struct_02012fa4*)(var10 + Enum_ov017_021bf7ac_1536 + GetProtagonistObjectIndex_020100a8(var0) * 0x88);
         ((SPRSprite*)(arg0->unknown_10_))->Release();
         if (var9->lootType == 1) {
-            Struct_ov017_021d6ca4 var12 = data_ov017_021d6ca4;
+            Struct_ov017_021d6ca4 var12 = gGoldSpritePath_ov017_021d6ca4;
             arg0->unknown_14_ = var3->QueueLoadFile(var12.unknown_0_, 0);
         } else {
             ItemData_02015ef4_4* var13 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(var11 + 0x2400), (short)var9->itemIDOrRank);
@@ -113,7 +113,7 @@ extern "C" ARM int func_ov017_021bf7ac(struct Struct_ov017_021bf7ac_2* arg0) {
                     func_ov017_0218d510((int)GetGameResources(), &arg0->unknown_4c_);
                 } else {
                     char var14[0x80];
-                    sprintf(var14, data_ov017_021d7ee8, (signed char)var13->unknown_12_4_, GetItemGraphicNumber_020de234(var13, 0));
+                    sprintf(var14, gItemSpritePathFormat_ov017_021d7ee8, (signed char)var13->unknown_12_4_, GetItemGraphicNumber_020de234(var13, 0));
                     arg0->unknown_14_ = var3->QueueLoadFile(var14, 0);
                 }
             }

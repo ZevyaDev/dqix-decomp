@@ -32,17 +32,15 @@ struct Struct_ov017_021d643c {
 };
 
 #if defined(jpn)
-#define data_ov017_021d73f8 data_ov017_021d7858
-#define data_ov017_021d7423 data_ov017_021d7872
 #define data_ov017_021d643c data_ov017_021d688c
 enum { Enum_ov017_021999fc_15536 = 0x3a90, Enum_ov017_021999fc_15956 = 0x3e54 };
 #else
 enum { Enum_ov017_021999fc_15536 = 0x3cb0, Enum_ov017_021999fc_16500 = 0x4074 };
 #endif
 
-extern char data_ov017_021d73f8[];
-extern char data_ov017_021d7412[];
-extern char data_ov017_021d7423[];
+extern char gGestureStringPath_ov017_021d73f8[];
+extern char gGestureStringFileName_ov017_021d7412[];
+extern char gTopMenuBGPath_ov017_021d7423[];
 extern const Struct_ov017_021d643c data_ov017_021d643c[2];
 
 struct Struct_ov017_021999fc_2 {
@@ -93,9 +91,9 @@ extern "C" ARM void func_ov017_021999fc(Struct_ov017_021999fc* arg0) {
         arg0->unknown_4084_ = (StringTable_0201099c_14*)arg0->unknown_178_.Allocate(0x18);
         ((StringList*)(arg0->unknown_4084_))->Reset();
 #if defined(jpn)
-        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d73f8, NULL);
+        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(gGestureStringPath_ov017_021d73f8, NULL);
 #else
-        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d73f8, data_ov017_021d7412, NULL);
+        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gGestureStringPath_ov017_021d73f8, gGestureStringFileName_ov017_021d7412, NULL);
 #endif
         arg0->unknown_4078_++;
     }
@@ -131,7 +129,7 @@ extern "C" ARM void func_ov017_021999fc(Struct_ov017_021999fc* arg0) {
         func_ov017_02199964(0, 0, 0x1d, 0, 0);
         func_ov017_021999b4(0, 0, 0x1e, 0);
         ColorEffect_ConfigureAlphaBlend(0x04000050, 2, 1, 0xa, 6);
-        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7423, NULL);
+        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTopMenuBGPath_ov017_021d7423, NULL);
         arg0->unknown_4078_++;
     }
     else if (arg0->unknown_4078_ == 3)

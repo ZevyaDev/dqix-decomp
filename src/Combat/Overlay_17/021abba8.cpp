@@ -114,7 +114,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bd
 extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
 
 extern char data_ov017_021d78da;
-extern char data_ov017_021d78f1;
+extern char gRealmOfTheMightyMenuFileName_ov017_021d78f1;
 extern char gSoundEffectManager_02108760;
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -277,7 +277,7 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
                 unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
                 queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
                 ResetMenuTask_ov017_021b2174(menuTask);
-                SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_ov017_021d78f1);
+                SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gRealmOfTheMightyMenuFileName_ov017_021d78f1);
                 SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
                 func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
                 func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);

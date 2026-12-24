@@ -8,8 +8,8 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 struct Struct_020dc3d4;
 extern "C" void func_020e063c(Struct_020dc3d4* arg0, int arg1, int arg2);
 
-extern char data_020f2948[];
-extern char data_020f294f[];
+extern char gMinimapFileNameFormat_020f2948[];
+extern char gMinimapArchivePath_020f294f[];
 
 // USA: func_020dc3d4
 extern "C" ARM void func_020dc3d4(void) {
@@ -17,6 +17,6 @@ extern "C" ARM void func_020dc3d4(void) {
     GameResources* var1 = GetGameResources();
     Struct_02020554* var2 = var1->unknown_ptr_36d0;
     ResetSubScreenDisplay_02020720(var2);
-    sprintf(var0, data_020f2948, GetZone3D_02012fe4() + 0x26);
-    func_020e063c((Struct_020dc3d4*)var2, (int)data_020f294f, (int)var0);
+    sprintf(var0, gMinimapFileNameFormat_020f2948, GetZone3D_02012fe4() + 0x26);
+    func_020e063c((Struct_020dc3d4*)var2, (int)gMinimapArchivePath_020f294f, (int)var0);
 }

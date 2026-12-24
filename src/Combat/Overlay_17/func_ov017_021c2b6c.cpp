@@ -24,7 +24,7 @@ extern "C" void PlayEffect_02057fb4(void*, int, void*);
 extern "C" void func_ov017_021d24a8(int);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_ov017_021d7f6c[];
+extern char gSafePassageEffectPath_ov017_021d7f6c[];
 
 struct Struct_ov017_021c2b6c_2 {
     unsigned char unknown_0_;
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov017_021c2b6c(Struct_ov017_021c2b6c* arg0) {
         char* var6 = var1->unknown_2cc_;
         ((TextureArena*)((TextureVRAMArea_02015ef4_5*)(var6 + 0xc40)))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)arg0->unknown_1c_));
         var4 = 0;
-        void* var7 = LoadFileIntoNewAllocation(data_ov017_021d7f6c, &arg0->unknown_8_, &var4);
+        void* var7 = LoadFileIntoNewAllocation(gSafePassageEffectPath_ov017_021d7f6c, &arg0->unknown_8_, &var4);
         if (var7 == 0) {
             arg0->unknown_8c_ = 3;
             return;

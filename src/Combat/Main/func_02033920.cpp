@@ -7,7 +7,7 @@ struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
 int fix32SignedAngleDistance(int a, int b);
 int fix32abs(int x);
-extern char data_020efa3c;
+extern char gRunAnimationName_020efa3c;
 
 struct Struct_02033920 {
     char unknown_0_[4];
@@ -39,7 +39,7 @@ extern "C" ARM void FaceGameObject_02033920(struct Struct_02033920* object, int 
     int absTurnAngle = fix32abs(turnAngle);
     if (absTurnAngle <= 0x1000) return;
     if (object->unknown_b0_ > 0x10c) return;
-    int isRunAnimationSet = ((Object3D*)object)->MaybeSetRegularAnimation(&data_020efa3c, 0x11);
+    int isRunAnimationSet = ((Object3D*)object)->MaybeSetRegularAnimation(&gRunAnimationName_020efa3c, 0x11);
     if (isRunAnimationSet != 0) {
         object->unknown_c4_ |= 0x8000;
     }

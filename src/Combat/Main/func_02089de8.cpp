@@ -4,8 +4,8 @@
 #include "Filesystem/FileIO.h"
 #include "Resource/Script.h"
 
-extern char data_020f1088;
-extern char data_020f109e;
+extern char gPresetTablePath_020f1088;
+extern char gPresetTableFileName_020f109e;
 extern Script::OpcodeLookupEntry data_020f1048[];
 
 struct PresetScriptContext_02108efc_4 {
@@ -28,9 +28,9 @@ extern "C" ARM void LoadPresetTable_02089de8(void* table, void* allocator, const
         scriptData = LoadFileIntoMemory(path, buffer, outSize);
     } else {
         #if defined(jpn)
-        scriptData = LoadFileIntoMemory(&data_020f1088, buffer, outSize);
+        scriptData = LoadFileIntoMemory(&gPresetTablePath_020f1088, buffer, outSize);
 #else
-        scriptData = ExtractFileFromGP2((const char*)(&data_020f1088), (const char*)(&data_020f109e), (unsigned int*)(outSize));
+        scriptData = ExtractFileFromGP2((const char*)(&gPresetTablePath_020f1088), (const char*)(&gPresetTableFileName_020f109e), (unsigned int*)(outSize));
 #endif
     }
     if (scriptData != 0) {
