@@ -70,7 +70,7 @@ struct Struct_ov025_021e7890_2 {
     unsigned short unknown_0_;
 };
 
-extern "C" Struct_ov025_021e7890_6* func_ov017_021b8478(void* battleManager);
+extern "C" Struct_ov025_021e7890_6* func_ov017_021b8478(void* arg0);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 extern "C" int GetMonsterBattleDataCount_02070fe4(Struct_02070fe4* table);

@@ -43,7 +43,7 @@ struct Struct_ov009_021847c4 {
 
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 #if defined(jpn)
 #define func_ov009_021847ec func_ov009_02185850
 #endif

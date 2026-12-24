@@ -26,7 +26,7 @@ extern "C" void func_02072e34(int arg0, struct Struct_02072e34* arg1);
 struct TextureVRAMArea_0203d028;
 extern "C" void func_020730e0(int arg0, int arg1);
 extern "C" int GetBattle_ov017_021b8470(void* battleManager);
-extern "C" unsigned char* func_ov017_021b8478(void* battleManager);
+extern "C" unsigned char* func_ov017_021b8478(void* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
 struct ObjectArchiveLoadInfo_0203d028_11;
@@ -49,7 +49,7 @@ extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" int func_0202be08(struct LocalWireless_0202b2f0* arg0, int arg1);
 struct PartyMember_02054000;
 extern "C" void* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int SetStatusFlags_020483f0(unsigned char* gameObject, unsigned short statusFlags);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 void ApplyCombatantBuffs(int world, int id);

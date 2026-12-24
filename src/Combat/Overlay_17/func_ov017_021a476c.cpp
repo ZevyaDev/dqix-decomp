@@ -144,7 +144,7 @@ extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" unsigned int func_02039de8(unsigned char* arg0);
 extern "C" Struct_ov017_021a476c_7* func_0205ec34(void);
 extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 // USA: func_ov017_021a476c
 extern "C" ARM void func_ov017_021a476c(Struct_ov017_021a476c_9* arg0) {
