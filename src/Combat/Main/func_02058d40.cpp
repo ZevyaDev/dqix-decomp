@@ -25,7 +25,7 @@ struct Struct_020546c8 {
     SignedAllocatorList unknown_c8_[2];
     SignedAllocatorList unknown_e0_;
     SignedAllocatorList unknown_ec_[4];
-    SignedAllocatorList unknown_11c_;
+    SignedAllocatorList keyframes_11c_;
 };
 
 struct Struct_02058d40_11 {

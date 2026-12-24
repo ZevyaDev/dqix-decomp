@@ -24,7 +24,7 @@ struct Struct_020546c8 {
     SignedAllocatorList unknown_b0_[4];
     unsigned char unknown_e0_[12];
     SignedAllocatorList unknown_ec_[4];
-    SignedAllocatorList unknown_11c_;
+    SignedAllocatorList keyframes_11c_;
 };
 struct Struct_02056d80_5 {
     unsigned char unknown_0_[16];
@@ -204,6 +204,6 @@ extern "C" ARM void func_02056d80(Struct_02056d80_4* arg0) {
     arg0->unknown_154_ = var10->unknown_1_;
     if (var10->unknown_2_) arg0->unknown_c_ = 1;
     if (((Struct_02056d80_3*)func_02055090(arg0->unknown_30_))->unknown_c_ == 0) return;
-    var1 = (Struct_020557a4*)arg0->unknown_30_->unknown_11c_.ElementAfter(0);
+    var1 = (Struct_020557a4*)arg0->unknown_30_->keyframes_11c_.ElementAfter(0);
     arg0->unknown_150_ = var1->unknown_0_->unknown_0_;
 }
