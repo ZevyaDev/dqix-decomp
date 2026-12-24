@@ -38,7 +38,7 @@ extern "C" struct Struct_0205faf4_8* FindAcceptedQuest_02096134(struct QuestMana
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2*, struct QueueNode_0201bdac*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
-extern "C" void func_ov017_021beba4(char*);
+extern "C" void ResetGrottoPopupTask_ov017_021beba4(char*);
 extern "C" int func_0201b588(int);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 
@@ -115,13 +115,13 @@ extern "C" ARM void func_0208fc30(ActiveGrottoClass* arg0) {
         }
         if (!var11 && (unsigned char)arg0->unknown_260_[0] == 0) {
             void* var14 = var3->unknown_ptr_array_3afc[28];
-            func_ov017_021beba4((char*)var14);
+            ResetGrottoPopupTask_ov017_021beba4((char*)var14);
             AppendToQueue_020469b4(var7, (struct QueueNode_0201bdac*)var14);
         }
     } else {
         if ((unsigned char)arg0->unknown_260_[1] != 0) {
             void* var15 = var3->unknown_ptr_array_3afc[28];
-            func_ov017_021beba4((char*)var15);
+            ResetGrottoPopupTask_ov017_021beba4((char*)var15);
             AppendToQueue_020469b4(var7, (struct QueueNode_0201bdac*)var15);
             arg0->unknown_260_[1] = 0;
         }

@@ -6,7 +6,7 @@ extern "C" struct Struct_020d2404* func_020d28a8(void);
 extern "C" int func_020d27e0(void);
 extern "C" int func_020d22f4(int);
 extern "C" void SendSoundCommands_020d24c4(int);
-extern "C" void func_020d2880(void);
+extern "C" void SignalSoundCommandsToArm7_020d2880(void);
 
 // USA: func_020d2404
 extern "C" ARM int func_020d2404(int arg0) {
@@ -23,7 +23,7 @@ extern "C" ARM int func_020d2404(int arg0) {
     } else {
         SendSoundCommands_020d24c4(1);
     }
-    func_020d2880();
+    SignalSoundCommandsToArm7_020d2880();
     do {
         func_020d22f4(1);
         var0 = func_020d28a8();

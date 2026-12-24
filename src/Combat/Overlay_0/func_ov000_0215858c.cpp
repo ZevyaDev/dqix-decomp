@@ -61,7 +61,7 @@ int NextRandomMax(struct Random* random, int max);
 extern "C" void* GetNextActionResult_ov000_0215e958(struct Random* battle);
 extern "C" void AddCombatantMessageResult_ov000_021584e8(struct Random* battle, void* result, GameObject* combatant, int actor, int messageId, int flagIndex);
 
-extern "C" void func_020884f8(unsigned char* arg0);
+extern "C" void ClearInactive_020884f8(unsigned char* stats);
 extern "C" int func_ov000_02155154(GameObject* arg0);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
@@ -141,7 +141,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
     stats = AILMENTS(combatant);
 
     if (stats->unknown_3b_1_ != 0) {
-        func_020884f8((unsigned char*)combatant->currentStats_);
+        ClearInactive_020884f8((unsigned char*)combatant->currentStats_);
         AILMENTS(combatant)->unknown_3c_ |= 0x40;
     }
     if (func_ov000_02155154(combatant) != 0) {

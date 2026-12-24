@@ -2,7 +2,7 @@
 #include "Graphics/BGLayer.h"
 
 struct Struct_0208df10;
-extern "C" void func_0208df10(struct Struct_0208df10* arg0);
+extern "C" void ClearSkillEntryList_0208df10(struct Struct_0208df10* skillEntries);
 struct StringList_020727d8;
 extern "C" void ResetStringList_020727d8(struct StringList_020727d8* stringList);
 struct BGLayer_02020cb8;
@@ -22,7 +22,7 @@ extern "C" ARM void InitSkillEntriesPanel_ov013_02186eec(void* panel, unsigned c
 #endif
 
     *(int*)(panelBytes + 0x0) = 0;
-    func_0208df10((struct Struct_0208df10*)(panelBytes + 0xc));
+    ClearSkillEntryList_0208df10((struct Struct_0208df10*)(panelBytes + 0xc));
     ResetStringList_020727d8((struct StringList_020727d8*)(panelBytes + 0x4));
     panelBytes[0x24] = 0;
     panelBytes[0x25] = 0;

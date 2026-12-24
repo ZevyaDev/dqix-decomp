@@ -182,7 +182,7 @@ extern "C" void SetPartyWipedOut_0201075c(char* gameState, unsigned char isWiped
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void func_ov017_021aa4cc(void* arg0, int arg1);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a0810(Struct_020a0810* arg0, unsigned int arg1);
+extern "C" void AddPartyWipeCount_020a0810(Struct_020a0810* records, unsigned int count);
 extern "C" void func_020a01ec(Struct_020a01ec* arg0, unsigned int arg1);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" unsigned char* GetZone3D_02012fe4(void);
@@ -190,7 +190,7 @@ extern "C" void func_0201bf98(unsigned char* arg0, int arg1, int arg2);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_02064a24(void*, Struct_02064a08*);
+extern "C" int RunBattleLostTrigger_02064a24(void*, Struct_02064a08*);
 extern "C" int func_02064a08(void*, Struct_02064a08*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int IsScriptedBattle_020a3694(int* battleSetup);
@@ -232,7 +232,7 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
 #else
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
-extern "C" void func_02042b3c(void* arg0);
+extern "C" void SetMessageWindowBottomLayout_02042b3c(void* messageWindow);
 #if defined(jpn)
 extern "C" void func_020d7e10(void* arg0, char* arg1, int arg2, int arg3, int arg4);
 #else
@@ -317,7 +317,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         if (isPartyDead) {
             Struct_ov017_021b790c_5 records;
             GetBattleRecords_020ac4c0(&records);
-            func_020a0810((Struct_020a0810*)&records, 1);
+            AddPartyWipeCount_020a0810((Struct_020a0810*)&records, 1);
             func_020a01ec((Struct_020a01ec*)records.unknown_68_, 1);
             SetBattleRecords_020ac494(&records);
             func_0201bf98(GetZone3D_02012fe4(), 3, 1);
@@ -336,7 +336,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             memset(&triggerResult, 0, sizeof(triggerResult));
             triggerResult.scriptedBattleId_18_ = battleManager->scriptedBattleId_28_;
             if (battleManager->pBattle_6b0_->battleOutcome_8e14_ == 2) {
-                if (func_02064a24(flagManager, &triggerResult)) {
+                if (RunBattleLostTrigger_02064a24(flagManager, &triggerResult)) {
                     RunDeferredTriggerActions_0206f81c(&triggerResult);
                 }
             } else {
@@ -461,7 +461,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 StartMessage_0204500c(messageWindow, text, 0, 0xe3);
 #endif
                 messageWindow->unknown_998_ = 1;
-                func_02042b3c(messageWindow);
+                SetMessageWindowBottomLayout_02042b3c(messageWindow);
             } else {
 #if defined(jpn)
                 func_020d7e10(timedMessageQueue, var34, 0, 0, 1);
@@ -562,7 +562,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 }
             }
             StartMessage_0204500c(messageWindow, text, 0, 0xe3);
-            func_02042b3c(messageWindow);
+            SetMessageWindowBottomLayout_02042b3c(messageWindow);
 #endif
             messageWindow->unknown_998_ = 1;
             messageWindow->hasTextSound_19b2_ = 1;

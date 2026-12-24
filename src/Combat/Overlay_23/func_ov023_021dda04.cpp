@@ -4,9 +4,9 @@
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void func_ov023_021dc520(void* arg0);
 extern "C" void func_ov023_021dd404(void* arg0);
-extern "C" int func_ov023_021ddbb8(void* arg0, int arg1, int arg2);
+extern "C" int SetItemInfoPanelBrightness_ov023_021ddbb8(void* panel, int brightness, int duration);
 struct Struct_ov023_021dd59c;
-extern "C" int func_ov023_021ddbf8(struct Struct_ov023_021dd59c* arg0);
+extern "C" int IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8(struct Struct_ov023_021dd59c* panel);
 extern "C" void ReleaseItemInfoPanel_ov023_021dc354(void* panel);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 
@@ -34,14 +34,14 @@ extern "C" ARM void func_ov023_021dda04(struct Struct_ov023_021dda04* arg0) {
             arg0->unknown_776_ = 3;
             return;
         }
-        func_ov023_021ddbb8(arg0, ~0xf, 8);
+        SetItemInfoPanelBrightness_ov023_021ddbb8(arg0, ~0xf, 8);
         arg0->unknown_777_ = arg0->unknown_777_ + 1;
     }
 
     if (arg0->unknown_777_ == 1) {
         func_ov023_021dc520(arg0);
         func_ov023_021dd404(arg0);
-        if (func_ov023_021ddbf8((struct Struct_ov023_021dd59c*)arg0) == 0) {
+        if (IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8((struct Struct_ov023_021dd59c*)arg0) == 0) {
             arg0->unknown_777_ = arg0->unknown_777_ + 1;
         }
     }

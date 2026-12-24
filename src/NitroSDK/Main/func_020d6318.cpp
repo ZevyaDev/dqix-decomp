@@ -68,7 +68,7 @@ struct WirelessRecordShare_020d5d34
 extern "C" void func_020d63f0(void* arg0);
 extern "C" void func_020d651c(void* arg0);
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
-extern "C" unsigned short func_020d46cc();
+extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 
 // USA: func_020d6318
 extern "C" ARM void func_020d6318(void* arg0)
@@ -84,7 +84,7 @@ extern "C" ARM void func_020d6318(void* arg0)
         return;
     if (var3 != var1->unknown_20_)
         return;
-    var4 = func_020d46cc();
+    var4 = GetLocalConsoleIndex_020d46cc();
     if (var1->unknown_2_ == 0)
     {
         if (var4 == 0)

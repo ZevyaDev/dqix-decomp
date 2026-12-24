@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 
 struct Struct_0203a950;
-extern "C" void func_020bd984(struct Struct_0203a950* arg0);
+extern "C" void DestroySoundHeap_020bd984(struct Struct_0203a950* heap);
 
 struct Struct_020bc820_2 {
     char unknown_0_[8];
@@ -27,7 +27,7 @@ struct Struct_020bc820 {
 extern "C" ARM void func_020bc820(struct Struct_020bc820* arg0) {
     struct Struct_0203a950* var0 = arg0->unknown_8_;
     if (var0 == NULL) return;
-    func_020bd984(var0);
+    DestroySoundHeap_020bd984(var0);
     if (arg0->unknown_c_ != NULL) {
         arg0->unknown_c_->unknown_8_ = NULL;
         return;

@@ -87,7 +87,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov023_021e5fdc(void* arg0, short* arg1, short* arg2);
 extern "C" ItemData_02015ef4_4* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" unsigned short GetItemGraphicNumber_020de234(ItemData_02015ef4_4* item, int gender);
-extern "C" void func_ov023_021e61a0(Struct_ov023_021e5974* arg0);
+extern "C" void RemoveCharacterModelLoadTasks_ov023_021e61a0(Struct_ov023_021e5974* characterModel);
 
 extern const int data_ov023_021fd698[5];
 extern const Struct_ov023_021fd678 gCharacterModelExtension_ov023_021fd678;
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov02
         return;
 
     arg0->unknown_c18_ = arg1;
-    func_ov023_021e61a0(arg0);
+    RemoveCharacterModelLoadTasks_ov023_021e61a0(arg0);
     GameState* var4 = GameState::GetInstance();
     BackgroundLoader* var5 = BackgroundLoader::GetInstance();
     Struct_ov023_021e5974_3* var6 = &arg1->unknown_488_;

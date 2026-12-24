@@ -30,7 +30,7 @@ extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int la
 extern "C" void* func_0205ec34(void);
 extern "C" void func_02095b30(int* arg0, int arg1);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
-extern "C" void* func_ov004_02165e70(void* arg0, int arg1);
+extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
 
 extern void* gQuestList_ov004_0217101c[2];
 extern int gQuestListHeapSize_ov004_0217059c;
@@ -95,7 +95,7 @@ extern "C" ARM int func_ov004_02166844(void* arg0) {
     var6 = ((SafeAllocator*)(var0 + 4))->Allocate(var5);
     ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_1c_[1].CreateTypeA(var6, var5);
 
-    char* var7 = (char*)func_ov004_02165e70(arg0, 7);
+    char* var7 = (char*)FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
     if (var7 != 0) {
         unsigned short* var8 = (unsigned short*)(var7 + 0x34);
         var8[0x6d] |= 0x10;

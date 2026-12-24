@@ -9,16 +9,16 @@ enum { Enum_0206b804_6592 = 0x19c0, Enum_0206b804_6605 = 0x19cd, Enum_0206b804_6
 extern const signed char data_020e7e10[];
 extern const signed char data_020e7e1c[];
 
-// USA: func_0206b804
-extern "C" ARM void func_0206b804(char* arg0, int* arg1, int* arg2) {
-    *arg2 = 0;
-    *arg1 = 0;
-    if (*(unsigned char*)(arg0 + Enum_0206b804_6592) != 0) {
-        int var0;
-        *(unsigned char*)(arg0 + Enum_0206b804_6605) = 1;
-        *(int*)(arg0 + Enum_0206b804_64) = 0;
-        var0 = *(unsigned char*)(arg0 + Enum_0206b804_6493) & 3;
-        *arg1 = data_020e7e10[var0];
-        *arg2 = data_020e7e1c[var0];
+// USA: GetMessageWindowShakeOffset_0206b804
+extern "C" ARM void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY) {
+    *offsetY = 0;
+    *offsetX = 0;
+    if (*(unsigned char*)(messageWindow + Enum_0206b804_6592) != 0) {
+        int shakeStep;
+        *(unsigned char*)(messageWindow + Enum_0206b804_6605) = 1;
+        *(int*)(messageWindow + Enum_0206b804_64) = 0;
+        shakeStep = *(unsigned char*)(messageWindow + Enum_0206b804_6493) & 3;
+        *offsetX = data_020e7e10[shakeStep];
+        *offsetY = data_020e7e1c[shakeStep];
     }
 }

@@ -2,12 +2,12 @@
 #include "Combat/EntryGetterTypes.h"
 
 struct Struct_0203cdd8;
-extern "C" void func_0203cdd8(Struct_0203cdd8*, int);
+extern "C" void SetSpriteFacing_0203cdd8(Struct_0203cdd8*, int);
 
 // USA: SetNPCFacing_02040af0
 extern "C" ARM void SetNPCFacing_02040af0(NPC_0203dce4* npc, int angle) {
     if (npc->pSprite_14_) {
-        func_0203cdd8((Struct_0203cdd8*)npc->pSprite_14_, angle);
+        SetSpriteFacing_0203cdd8((Struct_0203cdd8*)npc->pSprite_14_, angle);
         return;
     }
     if (npc->pModelObject_18_) {

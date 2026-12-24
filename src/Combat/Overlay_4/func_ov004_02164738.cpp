@@ -27,7 +27,7 @@ extern "C" void FreeTreasureMapInfoCharacterData_020263e4(Struct_020263e4* displ
 extern "C" void SetTreasureMapInfoVisible_02026418(unsigned char* display, unsigned char isVisible);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
-extern "C" void func_020a39d8(SafeAllocator* arg0);
+extern "C" void FreeTreasureMapLanguageData_020a39d8(SafeAllocator* allocator);
 extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
 extern "C" void* func_0205ec34(void);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
@@ -78,7 +78,7 @@ extern "C" ARM int CloseTreasureMapScreen_ov004_02164738(void* menu) {
     if (heap != NULL && gTreasureMapScreen_ov004_02171010 != NULL) {
         ((SafeAllocator*)(heap + 4))->Free(gTreasureMapScreen_ov004_02171010);
         gTreasureMapScreen_ov004_02171010 = NULL;
-        func_020a39d8((SafeAllocator*)(heap + 4));
+        FreeTreasureMapLanguageData_020a39d8((SafeAllocator*)(heap + 4));
     }
 
     if (func_02011930(gameState, NULL, NULL, NULL) != 0) {

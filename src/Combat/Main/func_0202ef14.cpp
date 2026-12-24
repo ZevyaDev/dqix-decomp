@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
 struct Struct_0202ef14_2 {
-    int unknown_0_;
+    int motionType_0_;
 };
 
 extern "C" int IsCameraMotionActive_020a10a8(int*);
-extern "C" void func_020a0dec(struct Struct_0202ef14_2*);
+extern "C" void UpdateCameraMotion_020a0dec(struct Struct_0202ef14_2*);
 extern "C" void func_0202e894(void*, int);
 int fix32ReduceAngle0To2Pi(int);
 
@@ -36,7 +36,7 @@ extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera)
         struct Struct_020e73cc orbitTargetSetters = gCameraOrbitMotionSetterMethods_020e73e4;
         for (i = 0; i < 3; i++) {
             if (IsCameraMotionActive_020a10a8((int*)motions[i])) {
-                func_020a0dec(motions[i]);
+                UpdateCameraMotion_020a0dec(motions[i]);
                 void* motionValue = (void*)((char*)motions[i] + 4);
                 (camera->*orbitTargetSetters.setters_0_[i])(motionValue);
             }
@@ -45,7 +45,7 @@ extern "C" ARM void UpdateCameraMotions_0202ef14(struct Struct_0202ef14* camera)
         struct Struct_020e73cc setters = gCameraMotionSetterMethods_020e73cc;
         for (i = 0; i < 3; i++) {
             if (IsCameraMotionActive_020a10a8((int*)motions[i])) {
-                func_020a0dec(motions[i]);
+                UpdateCameraMotion_020a0dec(motions[i]);
                 void* motionValue = (void*)((char*)motions[i] + 4);
                 (camera->*setters.setters_0_[i])(motionValue);
             }

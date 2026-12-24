@@ -10,8 +10,8 @@
 #endif
 
 struct Struct_0205e3ec { unsigned int unknown_0_[4]; };
-struct LocalWirelessPacket_0205e330_3 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_[2]; struct Struct_0205e3ec unknown_4_; };
-extern "C" struct LocalWirelessPacket_0205e330_3* func_0205e3ec(struct LocalWirelessPacket_0205e330_3* arg0, struct LocalWirelessPacket_0205e330_3* arg1);
+struct LocalWirelessPacket_0205e330_3 { unsigned char kind_0_; unsigned char sequenceNumber_1_; unsigned char unknown_2_[2]; struct Struct_0205e3ec payload_4_; };
+extern "C" struct LocalWirelessPacket_0205e330_3* CopyLocalWirelessPacket_0205e3ec(struct LocalWirelessPacket_0205e330_3* destination, struct LocalWirelessPacket_0205e330_3* packet);
 
 struct Struct_0205e1e4_2 {
     char unknown_0_[0x18];
@@ -91,22 +91,22 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
 
     struct Struct_0205e57c_2* var1 = (struct Struct_0205e57c_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(var0);
     for (int var2 = 0; var2 < 5; var2++) {
-        if (var1->unknown_10_[var2].unknown_0_ != 0xff) {
+        if (var1->unknown_10_[var2].kind_0_ != 0xff) {
             data_0210874c += 0x10;
         }
-        var1->unknown_10_[var2].unknown_0_ = 0xff;
+        var1->unknown_10_[var2].kind_0_ = 0xff;
     }
 
     for (int var3 = 0; var3 < 5; var3++) {
         int var4;
-        if (var1->unknown_10_[var3].unknown_0_ != 0xff) continue;
+        if (var1->unknown_10_[var3].kind_0_ != 0xff) continue;
         struct Struct_0205e57c_3* var5 = arg0->unknown_150c_.unknown_0_;
         if (var5 == NULL) continue;
         if (var5->unknown_16_ & 1) {
             var4 = 1;
             struct Struct_0205e57c_2* var6 = (struct Struct_0205e57c_2*)GetOwnLocalWirelessPlayerRecord_0202c19c(func_0202ae18());
             for (int var7 = 0; var7 < 5; var7++) {
-                if (var6->unknown_10_[var7].unknown_0_ != 0xff) {
+                if (var6->unknown_10_[var7].kind_0_ != 0xff) {
                     var4 = 0;
                     break;
                 }
@@ -117,8 +117,8 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
         }
         if (var5->unknown_16_ & 1) continue;
         PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->unknown_150c_);
-        func_0205e3ec(&var1->unknown_10_[var3], &var5->unknown_0_);
-        var1->unknown_10_[var3].unknown_1_ = ++sSeq;
+        CopyLocalWirelessPacket_0205e3ec(&var1->unknown_10_[var3], &var5->unknown_0_);
+        var1->unknown_10_[var3].sequenceNumber_1_ = ++sSeq;
         AppendPacketNode_0205e18c((struct Struct_0205e18c*)&arg0->unknown_1500_, (struct Struct_0205e18c_2*)var5);
     }
 
@@ -130,11 +130,11 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
         if (var9->unknown_0_.unknown_0_.unknown_0_0_ == 0) continue;
         for (int var10 = 0; var10 < 5; var10++) {
             GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
-            if (var9->unknown_10_[var10].unknown_0_ == 0xff) continue;
-            if (!func_0205e830((struct Struct_0205e57c_6*)arg0, var9->unknown_10_[var10].unknown_0_)) continue;
+            if (var9->unknown_10_[var10].kind_0_ == 0xff) continue;
+            if (!func_0205e830((struct Struct_0205e57c_6*)arg0, var9->unknown_10_[var10].kind_0_)) continue;
             struct Struct_0205e57c_3* var11 = (struct Struct_0205e57c_3*)PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->unknown_1500_);
             if (var11 == NULL) continue;
-            func_0205e3ec(&var11->unknown_0_, &var9->unknown_10_[var10]);
+            CopyLocalWirelessPacket_0205e3ec(&var11->unknown_0_, &var9->unknown_10_[var10]);
             var11->unknown_14_ = var8;
             AppendPacketNode_0205e18c((struct Struct_0205e18c*)&arg0->unknown_1518_, (struct Struct_0205e18c_2*)var11);
             data_02108750 += 0x10;

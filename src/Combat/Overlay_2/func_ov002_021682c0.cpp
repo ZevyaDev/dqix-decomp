@@ -8,7 +8,7 @@ struct SafeAllocator;
 extern "C" void CreateSkillEntriesPanelAllocators_ov013_02186e74(Struct_ov002_021682c0*, SafeAllocator*);
 extern "C" int GetMemberListEntry_ov002_021574d4(void*, int);
 extern "C" void SaveMenuCursors_ov002_0215a878(char*);
-extern "C" void func_ov002_0215b428(unsigned char*);
+extern "C" void ResetFieldMenuItemSortList_ov002_0215b428(unsigned char*);
 #if defined(jpn)
 #define RG(usa, jpn) (jpn)
 #else
@@ -24,7 +24,7 @@ extern "C" ARM void InitSkillPointAllocation_ov002_021682c0(char* menu) {
     *(unsigned char*)(menu + RG(0x2454, 0x2288)) = 0;
     *(unsigned char*)(menu + RG(0x2455, 0x2289)) = 0;
 #if !defined(jpn)
-    func_ov002_0215b428((unsigned char*)menu);
+    ResetFieldMenuItemSortList_ov002_0215b428((unsigned char*)menu);
 #endif
     ((SafeAllocator*)(menu + RG(0x850, 0x7b4)))->Reset();
     InitSkillEntriesPanel_ov013_02186eec(menu + RG(0x1d04, 0x1bc8), 1);

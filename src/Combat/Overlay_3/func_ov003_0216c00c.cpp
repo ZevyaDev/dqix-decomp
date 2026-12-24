@@ -70,13 +70,13 @@ extern "C" void func_ov003_02173d40(char* arg0);
 
 extern "C" void GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_02011a40(char*);
+extern "C" void ClearCanvassMap_02011a40(char*);
 extern "C" void* func_02053c6c(unsigned char*);
 struct GameState;
 extern "C" int GetTreasureMapCount_02011804(GameState*);
-extern "C" void func_020119d8(void*);
+extern "C" void SetCanvassChoosingFlag_020119d8(void*);
 extern "C" void func_ov017_021a9ff0(int arg0);
-extern "C" void func_ov017_021c1798(GameResources* arg0, unsigned char arg1);
+extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources* gameResources, unsigned char arg1);
 int IsBrightnessTransitionActive(void* word);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -101,7 +101,7 @@ extern "C" int func_ov017_021b1fb0(void* arg0);
 extern "C" void* func_ov017_021b1fb8(void* arg0);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 struct Struct_020a03f8;
-extern "C" void func_020a03f8(Struct_020a03f8*, unsigned int);
+extern "C" void AddCanvassedGuestCount_020a03f8(Struct_020a03f8*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void* records);
 extern "C" void GetTreasureMaps_020ac760(void* treasureMaps);
 extern "C" void SetTreasureMaps_020ac734(void* treasureMaps);
@@ -211,7 +211,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         } else {
             func_ov003_0216d8d4(reception, 0x2b);
             *(short*)(reception + 6) = 1;
-            func_02011a40((char*)var0);
+            ClearCanvassMap_02011a40((char*)var0);
         }
     } else if (var9 == 1) {
         if (*(int*)(var2 + 0x870) != 3) return;
@@ -241,7 +241,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
             ResetMessageWindow_02043204(var2);
             *(short*)(reception + 4) = 7;
             *(short*)(reception + 6) = 0;
-            func_ov017_021c1798(var1, 0);
+            QueueProfileSettingsTask_ov017_021c1798(var1, 0);
         }
     } else if (var9 == 3) {
         if (*(int*)(var2 + 0x870) != 0) return;
@@ -297,7 +297,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         ResetMessageWindow_02043204(var2);
         *(short*)(reception + 4) = 7;
         *(short*)(reception + 6) = 0;
-        func_020119d8(var0);
+        SetCanvassChoosingFlag_020119d8(var0);
         func_ov017_021a9ff0(0);
     } else if (var9 == 0x66) {
         if (*(int*)(var2 + 0x870) != 0) return;
@@ -380,7 +380,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         }
         int var22[0x2c];
         GetBattleRecords_020ac4c0(var22);
-        func_020a03f8((Struct_020a03f8*)var22, *(unsigned char*)(reception + 0x1000 + 0x27e));
+        AddCanvassedGuestCount_020a03f8((Struct_020a03f8*)var22, *(unsigned char*)(reception + 0x1000 + 0x27e));
         SetBattleRecords_020ac494(var22);
         { int var23 = inline_ov003_0216c00c_5(var4); inline_ov003_0216c00c_6(var4, *(unsigned char*)(reception + 0x1000 + 0x27d) + var23); }
         if (var20 != 0) {
@@ -720,7 +720,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         } else {
             func_ov003_0216d8d4(reception, 0x2b, -1, -1, -1);
             *(short*)(reception + 6) = 1;
-            func_02011a40((char*)gameState);
+            ClearCanvassMap_02011a40((char*)gameState);
         }
     } else if (step == 1) {
         if (*(int*)(messageWindow + 0x9a0) != 3) return;
@@ -752,7 +752,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
             ResetMessageWindow_02043204(messageWindow);
             *(short*)(reception + 4) = 7;
             *(short*)(reception + 6) = 0;
-            func_ov017_021c1798(gameResources, 0);
+            QueueProfileSettingsTask_ov017_021c1798(gameResources, 0);
         }
     } else if (step == 3) {
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
@@ -808,7 +808,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         ResetMessageWindow_02043204(messageWindow);
         *(short*)(reception + 4) = 7;
         *(short*)(reception + 6) = 0;
-        func_020119d8(gameState);
+        SetCanvassChoosingFlag_020119d8(gameState);
         func_ov017_021a9ff0(0);
     } else if (step == 0x66) {
         if (*(int*)(messageWindow + 0x9a0) != 0) return;
@@ -891,7 +891,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         }
         int records[0x2c];
         GetBattleRecords_020ac4c0(records);
-        func_020a03f8((Struct_020a03f8*)records, *(unsigned char*)(reception + 0x1000 + 0x3ee));
+        AddCanvassedGuestCount_020a03f8((Struct_020a03f8*)records, *(unsigned char*)(reception + 0x1000 + 0x3ee));
         SetBattleRecords_020ac494(records);
         inline_ov003_0216c00c_6(inline_ov003_0216c00c_4(zone), *(unsigned char*)(reception + 0x1000 + 0x3ed) + inline_ov003_0216c00c_5(inline_ov003_0216c00c_4(zone)));
         if (hasLegacyBossMap != 0) {

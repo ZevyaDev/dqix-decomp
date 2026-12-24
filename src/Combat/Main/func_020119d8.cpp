@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_020119d8
-extern "C" ARM void func_020119d8(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: SetCanvassChoosingFlag_020119d8
+extern "C" ARM void SetCanvassChoosingFlag_020119d8(void* gameState) {
+    unsigned char* gameStateBytes = (unsigned char*)gameState;
 #if defined(jpn)
-    (var0 + 0x6000)[0x200] = 1;
+    (gameStateBytes + 0x6000)[0x200] = 1;
 #else
-    (var0 + 0x6000)[0x480] = 1;
+    (gameStateBytes + 0x6000)[0x480] = 1;
 #endif
 }

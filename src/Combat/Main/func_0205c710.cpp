@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_0205c710
-extern "C" ARM unsigned int func_0205c710(unsigned char* arg0) {
-    unsigned int var0 = 0;
-    if (arg0[0x94] && arg0[0x50]) var0 = *(unsigned int*)(arg0 + 0x18);
-    if (arg0[0x95]) var0 = *(unsigned int*)(arg0 + 0x68);
-    return var0;
+// USA: GetMenuCursorsPage_0205c710
+extern "C" ARM unsigned int GetMenuCursorsPage_0205c710(unsigned char* cursors) {
+    unsigned int page = 0;
+    if (cursors[0x94] && cursors[0x50]) page = *(unsigned int*)(cursors + 0x18);
+    if (cursors[0x95]) page = *(unsigned int*)(cursors + 0x68);
+    return page;
 }

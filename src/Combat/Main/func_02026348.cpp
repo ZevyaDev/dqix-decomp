@@ -10,19 +10,19 @@
 #endif
 extern unsigned char data_020fdcce;
 
-// USA: func_02026348
-extern "C" ARM void func_02026348(char* arg0, unsigned char* arg1, int arg2) {
-    int var0;
-    if ((unsigned int)arg2 > 4) {
-        arg0[LIST_COUNT] = 0;
+// USA: SetSubScreenPartyOrder_02026348
+extern "C" ARM void SetSubScreenPartyOrder_02026348(char* subScreenDisplay, unsigned char* partyOrder, int partyCount) {
+    int i;
+    if ((unsigned int)partyCount > 4) {
+        subScreenDisplay[LIST_COUNT] = 0;
         return;
     }
-    for (var0 = 0; var0 < arg2; var0++) {
-        char* var1 = arg0 + var0;
-        unsigned char var2 = arg1[var0];
-        var1[LIST_VALUES] = var2;
-        (&data_020fdcce)[var2 << 5] = 1;
+    for (i = 0; i < partyCount; i++) {
+        char* slot = subScreenDisplay + i;
+        unsigned char objectIndex = partyOrder[i];
+        slot[LIST_VALUES] = objectIndex;
+        (&data_020fdcce)[objectIndex << 5] = 1;
     }
-    arg0[LIST_COUNT] = arg2;
+    subScreenDisplay[LIST_COUNT] = partyCount;
 }
 

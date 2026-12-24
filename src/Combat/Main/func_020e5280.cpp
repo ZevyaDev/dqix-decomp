@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_020e5280
-extern "C" ARM void func_020e5280(void* arg0) {
-    memset(arg0, 0, 4);
+// USA: ClearNounTable_020e5280
+extern "C" ARM void ClearNounTable_020e5280(void* nounTable) {
+    memset(nounTable, 0, 4);
 }

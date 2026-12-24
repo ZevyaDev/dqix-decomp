@@ -44,7 +44,7 @@ extern "C" void SetCameraYaw_0202e6a8(struct Camera_0202e6a8* camera, int yaw);
 extern "C" void SetCameraHeight_0202e6c0(struct Struct_0202e6c0* camera, int height);
 extern "C" void SetCameraDistance_0202e71c(struct Camera_0202e71c* camera, int distance);
 extern "C" int IsCameraMotionActive_020a10a8(int* motion);
-extern "C" void func_020a0dec(struct Struct_0202ef14_2* arg0);
+extern "C" void UpdateCameraMotion_020a0dec(struct Struct_0202ef14_2* motion);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char* camera, int* target);
 void Vector3fixMultiplyScalar(const Vector3i* in, int scale, Vector3i* out);
 extern "C" void __clear(void* arg0, int arg1);
@@ -147,7 +147,7 @@ extern "C" ARM void func_020a212c(Struct_020a212c_2* arg0, int arg1) {
         Vector3i var13 = var11;
         if (IsCameraMotionActive_020a10a8(&arg0->unknown_248_.unknown_0_)) {
             arg0->unknown_248_.unknown_10_ = var13;
-            func_020a0dec((struct Struct_0202ef14_2*)&arg0->unknown_248_);
+            UpdateCameraMotion_020a0dec((struct Struct_0202ef14_2*)&arg0->unknown_248_);
             var13 = arg0->unknown_248_.unknown_4_;
         }
         SetCameraOrbitTarget_0202ec5c((char*)arg0, (int*)&var13);

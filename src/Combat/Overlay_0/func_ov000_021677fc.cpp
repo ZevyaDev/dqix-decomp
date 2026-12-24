@@ -5,7 +5,7 @@
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
 extern "C" int GetEnemyLineupWidthScale_ov000_021681f8(int monsterId, int enemyCount);
 extern "C" int GetEnemyLineupGap_ov000_02167b5c(int lineupWidth, int enemyCount);
-extern "C" void func_ov000_02167b54(int* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3fixComponents_ov000_02167b54(int* vector, int x, int y, int z);
 extern "C" void SetCombatantLineupPosition_02049b20(unsigned char* combatant, int* position);
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
 extern "C" void SetCameraEnemyLineupWidth_ov000_0216f718(void* camera, int lineupWidth);
@@ -135,9 +135,9 @@ done:
             int position[3];
             int rotation[3];
             x += halfWidth;
-            func_ov000_02167b54(position, x, 0xcc, -0x2800);
+            SetVector3fixComponents_ov000_02167b54(position, x, 0xcc, -0x2800);
             SetCombatantLineupPosition_02049b20((unsigned char*)enemy, position);
-            func_ov000_02167b54(rotation, 0, 0, 0);
+            SetVector3fixComponents_ov000_02167b54(rotation, 0, 0, 0);
             SetCombatantLineupFacing_02049bac((unsigned char*)enemy, rotation);
             x += halfWidth;
             x += gap;

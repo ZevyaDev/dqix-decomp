@@ -8,7 +8,7 @@
 extern "C" void WriteBrightnessRegister_020c39a0(short* reg, int brightness);
 
 extern "C" void MapVRAMBanksToMainBG(int);
-extern "C" void func_ov020_0218c7bc(int, int, int, int, int);
+extern "C" void SetBG1Control_ov020_0218c7bc(int, int, int, int, int);
 struct BGLayer_02020cb8;
 struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
@@ -47,7 +47,7 @@ extern "C" ARM void LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(struct Struct_
 
     scene->allocator_470_.Reset();
     MapVRAMBanksToMainBG(8);
-    func_ov020_0218c7bc(0, 0, 0x1f, 2, 0);
+    SetBG1Control_ov020_0218c7bc(0, 0, 0x1f, 2, 0);
 
     ((BGLayer*)((BGLayer_02020cb8*)(sceneBytes + Enum_ov020_0218cf8c_156 + 0x400)))->Reset();
     ((BGLayer*)((unsigned char*)(sceneBytes + Enum_ov020_0218cf8c_156 + 0x400)))->ConfigureTextMode(0);

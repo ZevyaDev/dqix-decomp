@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov000_02177330(void* arg0);
-extern "C" int func_ov000_02177558(void* arg0);
+extern "C" int RefreshBattlePartyCommandMenuText_ov000_02177330(void* battleUI);
+extern "C" int RefreshBattleMiscMenuText_ov000_02177558(void* battleUI);
 extern "C" int func_ov000_02177798(void* arg0);
-extern "C" int func_ov000_02177a7c(void* arg0);
+extern "C" int RefreshBattleTacticsMenuText_ov000_02177a7c(void* battleUI);
 extern "C" int func_ov000_02177cb8(void* arg0);
 extern "C" int func_ov000_02177f28(void* arg0);
 extern "C" int func_ov000_0217819c(void* arg0);
-extern "C" int func_ov000_021785fc(void* arg0);
+extern "C" int RefreshBattleLineUpMenuText_ov000_021785fc(void* battleUI);
 extern "C" int func_ov000_0217542c(void* arg0);
-extern "C" void func_ov000_02176498(void* arg0, int arg1);
+extern "C" void RefreshPanelCommandMenuText_ov000_02176498(void* panel, int hasFrame);
 extern "C" void func_ov000_021788d8(void* arg0, int arg1, int arg2);
-extern "C" int func_ov000_02178cbc(void* arg0, int arg1, int arg2);
+extern "C" int RefreshSpellListText_ov000_02178cbc(void* battleUI, int arg1, int arg2);
 extern "C" int func_ov000_02179128(void* arg0, int arg1, int arg2);
 extern "C" int func_ov000_021795e0(void* arg0, int arg1, int arg2);
 extern "C" void func_ov000_02179a14(void* arg0, int arg1, int arg2);
@@ -26,16 +26,16 @@ extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, in
     }
     switch (windowId) {
     case 1:
-        func_ov000_02177330(battleUI);
+        RefreshBattlePartyCommandMenuText_ov000_02177330(battleUI);
         break;
     case 2:
-        func_ov000_02177558(battleUI);
+        RefreshBattleMiscMenuText_ov000_02177558(battleUI);
         break;
     case 3:
         func_ov000_02177798(battleUI);
         break;
     case 4:
-        func_ov000_02177a7c(battleUI);
+        RefreshBattleTacticsMenuText_ov000_02177a7c(battleUI);
         break;
     case 5:
         func_ov000_02177cb8(battleUI);
@@ -47,18 +47,18 @@ extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, in
         func_ov000_0217819c(battleUI);
         break;
     case 8:
-        func_ov000_021785fc(battleUI);
+        RefreshBattleLineUpMenuText_ov000_021785fc(battleUI);
         break;
     case 13:
         if (panel != 0) {
-            func_ov000_02176498((void*)panel, func_ov000_0217542c(battleUI));
+            RefreshPanelCommandMenuText_ov000_02176498((void*)panel, func_ov000_0217542c(battleUI));
         }
         break;
     case 14:
         func_ov000_021788d8(battleUI, panel, enemyTargetCount);
         break;
     case 15:
-        func_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
+        RefreshSpellListText_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
         break;
     case 16:
         func_ov000_02179128(battleUI, panelCount, enemyTargetCount);

@@ -2,8 +2,8 @@
 
 int SendCommandToArm7(int, int, bool);
 
-// USA: func_020d2880
-extern "C" ARM void func_020d2880() {
+// USA: SignalSoundCommandsToArm7_020d2880
+extern "C" ARM void SignalSoundCommandsToArm7_020d2880() {
     while (SendCommandToArm7(7, 0, 0) < 0)
         ;
 }

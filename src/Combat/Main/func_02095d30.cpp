@@ -11,7 +11,7 @@ extern "C" void* GetParty_02010828(GameState*);
 extern "C" int RemoveAcceptedQuest_0209645c(void* questManager, int questId);
 struct FlagManager_0205faf4_3;
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" void func_0206e218(unsigned char*, int);
+extern "C" void MarkQuestCancelled_0206e218(unsigned char*, int);
 extern "C" void func_0206eb64(unsigned char*, int, int);
 struct Party_02053f7c;
 extern "C" int CountOwnedItem_02086aec(Party_02053f7c*, int);
@@ -51,7 +51,7 @@ extern "C" ARM int CancelQuest_02095d30(struct Struct_02095d30_2* questManager, 
             if (!record->isCancellable_1_2_) {
                 return 0;
             }
-            func_0206e218((unsigned char*)flagManager, questId);
+            MarkQuestCancelled_0206e218((unsigned char*)flagManager, questId);
             RemoveAcceptedQuest_0209645c(questManager, questId);
             if (isFlagsCleared != 0) {
                 int i = 0;

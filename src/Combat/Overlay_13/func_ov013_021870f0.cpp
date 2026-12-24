@@ -22,7 +22,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 extern "C" void LoadStringList_020728ac(void* stringList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize, int, int, int);
 struct Struct_0208df10;
-extern "C" void func_0208df10(Struct_0208df10* arg0);
+extern "C" void ClearSkillEntryList_0208df10(Struct_0208df10* skillEntries);
 extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" signed char GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 struct Struct_0208df20;
@@ -217,7 +217,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
     }
     else if (panel->loadStep_66_ == 4)
     {
-        func_0208df10((Struct_0208df10*)panel->skillEntryTable_c_);
+        ClearSkillEntryList_0208df10((Struct_0208df10*)panel->skillEntryTable_c_);
         loader->MaybeFreeAllocations();
 #if defined(jpn)
         panel->loadTaskId_5c_ = loader->QueueLoadFile(data_ov013_02188dfa, NULL);

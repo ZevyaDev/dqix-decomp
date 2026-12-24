@@ -10,12 +10,12 @@ struct Struct_020db3f4_3 {
     unsigned char unknown_6c_;
 };
 
-// USA: func_020db844
-extern "C" ARM void func_020db844(struct Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3) {
-    int var0 = (int)GetGameResources();
-    if (var0 == 0) return;
-    arg0->unknown_6c_ = 0;
-    if (arg1 == 0) SetMainBrightness((GameResources*)var0, arg2, arg3);
-    else SetSubBrightness((GameResources*)var0, arg2, arg3);
-    arg0->unknown_6c_ = 1;
+// USA: SetLoadingIndicatorBrightness_020db844
+extern "C" ARM void SetLoadingIndicatorBrightness_020db844(struct Struct_020db3f4_3* indicator, int isSubScreen, int brightness, int duration) {
+    int gameResources = (int)GetGameResources();
+    if (gameResources == 0) return;
+    indicator->unknown_6c_ = 0;
+    if (isSubScreen == 0) SetMainBrightness((GameResources*)gameResources, brightness, duration);
+    else SetSubBrightness((GameResources*)gameResources, brightness, duration);
+    indicator->unknown_6c_ = 1;
 }

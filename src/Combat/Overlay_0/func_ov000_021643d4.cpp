@@ -206,7 +206,7 @@ extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(int gameResources);
 extern "C" void func_ov000_02163524(void*);
 extern "C" void func_ov000_0216d2d0(void* arg0);
-extern "C" void func_ov000_0216f700(void* arg0, int arg1);
+extern "C" void SetBattleCameraBattle_ov000_0216f700(void* battleCamera, int battle);
 struct Struct_0202df68;
 extern "C" void SetCameraFieldOfView_0202e9a4(Struct_0202df68*, int);
 extern "C" void SetCamera_020100c4(GameState*, int);
@@ -366,7 +366,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     inline_ov000_021643d4_2(*zone).inline_ov000_021643d4() = 0;
     SetFlags08((GameResources*)gameResources, 4);
     func_ov000_0216d2d0(battleScene->battleCamera_c18_);
-    func_ov000_0216f700(battleScene->battleCamera_c18_, battleScene->pBattle_29c_);
+    SetBattleCameraBattle_ov000_0216f700(battleScene->battleCamera_c18_, battleScene->pBattle_29c_);
     battleScene->minEyeHeight_e20_ = 0x800;
     battleScene->hasMinEyeHeight_e24_ = 1;
     battleScene->pSavedCamera_2a4_ = func_020100bc(gameState);

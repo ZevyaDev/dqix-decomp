@@ -3,8 +3,8 @@ struct Struct_02064a08;
 
 extern "C" int RunTrigger_020649b0(void*, int, void*);
 
-// USA: func_02064a24
-extern "C" ARM void func_02064a24(void* arg0, Struct_02064a08* arg1) {
-    *(int*)((char*)arg0 + 0x498) = 0;
-    RunTrigger_020649b0(arg0, 0x10, (void*)arg1);
+// USA: RunBattleLostTrigger_02064a24
+extern "C" ARM void RunBattleLostTrigger_02064a24(void* flagManager, Struct_02064a08* triggerResult) {
+    *(int*)((char*)flagManager + 0x498) = 0;
+    RunTrigger_020649b0(flagManager, 0x10, (void*)triggerResult);
 }

@@ -25,8 +25,8 @@ struct WeaponPlacement_ov017_021917f0 {
 };
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" PartyMemberData_ov017_021917f0_2* func_02053c6c(unsigned char* gameObject);
-extern "C" WeaponPlacement_ov017_021917f0* func_02099f60(void);
+extern "C" PartyMemberData_ov017_021917f0_2* func_02053c6c(unsigned char* arg0);
+extern "C" WeaponPlacement_ov017_021917f0* GetWeaponPlacements_02099f60(void);
 extern "C" int GetBoneIndexForSlot_02053eb4(void*, int);
 extern "C" void SetWeaponBoneIndex_02053ec0(unsigned char*, int);
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2* object, int x, int y, int z);
@@ -46,7 +46,7 @@ extern "C" ARM void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int 
     if (partyMemberBase == NULL || weaponObject == NULL) return;
     memberData = func_02053c6c((unsigned char*)partyMemberBase);
     if (memberData == NULL) return;
-    WeaponPlacement_ov017_021917f0* placement = &func_02099f60()[memberData->weaponType_29c_4_];
+    WeaponPlacement_ov017_021917f0* placement = &GetWeaponPlacements_02099f60()[memberData->weaponType_29c_4_];
     if (isHeld == 1) {
         int heldBoneIndex = GetBoneIndexForSlot_02053eb4(partyMemberBase, placement->heldBoneSlot_e_);
         SetWeaponBoneIndex_02053ec0((unsigned char*)partyMemberBase, heldBoneIndex);

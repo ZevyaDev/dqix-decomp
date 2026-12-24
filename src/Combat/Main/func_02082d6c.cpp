@@ -80,7 +80,7 @@ struct PartyMemberData_02082d6c {
 
 extern "C" void InitPartyMemberData_02082828(struct PartyMemberData_02082d6c*);
 extern "C" void func_02082fc4(void*, void*);
-extern "C" void func_02082fa8(struct Struct_02082fa8*, struct Struct_02082fa8*);
+extern "C" void CopySeedBonus_02082fa8(struct Struct_02082fa8*, struct Struct_02082fa8*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_02042764(void*, void*, int);
 extern char gStringFormat_020ef078[];
@@ -101,7 +101,7 @@ extern "C" ARM void BuildPartyMemberData_02082d6c(struct PartyMemberData_02082d6
     }
     func_02082fc4(memberData, NULL);
     for (int i = 0; i < 13; i++) {
-        func_02082fa8(&memberData->seedBonuses_850_[i], &pattyMember->seedBonuses_58_[i]);
+        CopySeedBonus_02082fa8(&memberData->seedBonuses_850_[i], &pattyMember->seedBonuses_58_[i]);
     }
     memberData->remainingSkillPoints_564_ = pattyMember->remainingSkillPoints_f4_;
     for (int i = 0; i < 27; i++) {

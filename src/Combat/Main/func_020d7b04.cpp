@@ -16,7 +16,7 @@ extern "C" void StartMessage_0204500c(void*, void*, int);
 #else
 extern "C" void StartMessage_0204500c(void*, void*, int, int);
 #endif
-extern "C" void func_02042b3c(void*);
+extern "C" void SetMessageWindowBottomLayout_02042b3c(void*);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern char data_020f2348[];
 
@@ -127,7 +127,7 @@ extern "C" ARM void func_020d7b04(Struct_020d7b04_3* arg0) {
                 StartMessage_0204500c(var3, var0, 0, 0x100);
             }
 #endif
-            func_02042b3c(var3);
+            SetMessageWindowBottomLayout_02042b3c(var3);
             var3->unknown_998_ = 1;
             var3->unknown_19b2_ = 1;
             arg0->unknown_150_6_ = 1;

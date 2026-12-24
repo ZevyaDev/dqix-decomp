@@ -40,8 +40,8 @@ struct Struct_0205e18c {
 extern "C" void AppendPacketNode_0205e18c(struct Struct_0205e18c* list, struct Struct_0205e18c_2* node);
 
 struct Struct_0205e3ec { unsigned int unknown_0_[4]; };
-struct LocalWirelessPacket_0205e330_3 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_[2]; struct Struct_0205e3ec unknown_4_; };
-extern "C" struct LocalWirelessPacket_0205e330_3* func_0205e3ec(struct LocalWirelessPacket_0205e330_3* arg0, struct LocalWirelessPacket_0205e330_3* arg1);
+struct LocalWirelessPacket_0205e330_3 { unsigned char kind_0_; unsigned char sequenceNumber_1_; unsigned char unknown_2_[2]; struct Struct_0205e3ec payload_4_; };
+extern "C" struct LocalWirelessPacket_0205e330_3* CopyLocalWirelessPacket_0205e3ec(struct LocalWirelessPacket_0205e330_3* destination, struct LocalWirelessPacket_0205e330_3* packet);
 
 struct LocalWirelessPacketNode_0205e330 {
     char unknown_0_[0x16];
@@ -67,7 +67,7 @@ extern "C" ARM void QueueOutgoingPacket_0205e330(unsigned char* packetQueue, str
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18())) {
         node = PopPacketNode_0205e1e4((struct Struct_0205e1e4*)(packetQueue + 0x1500));
         if (node != NULL) {
-            func_0205e3ec((struct LocalWirelessPacket_0205e330_3*)node, packet);
+            CopyLocalWirelessPacket_0205e3ec((struct LocalWirelessPacket_0205e330_3*)node, packet);
             ((struct LocalWirelessPacketNode_0205e330*)node)->flags_16_ = flags;
             AppendPacketNode_0205e18c((struct Struct_0205e18c*)(packetQueue + 0x150c), (struct Struct_0205e18c_2*)node);
         } else {

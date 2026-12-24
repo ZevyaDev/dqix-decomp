@@ -566,7 +566,7 @@ extern "C" void func_02066934(unsigned char* arg0, void* arg1, void* arg2, int a
 extern "C" void func_02066794(void* arg0, int arg1, int arg2, char* arg3, short arg4, short arg5, unsigned char arg6);
 extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, char* arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void func_020417b0(void* arg0, int arg1, void* arg2, int arg3);
-extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
+extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y);
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3* frame, int x, int y);
 extern "C" void DrawWindowFrame_0202f404(void* frame, int isBorderDrawn, int arg2);
@@ -815,7 +815,7 @@ ARM int MessageWindow_02021b84::func_020656e4(int arg0) {
     SetNPCFacing_02040af0(var0,
         npcTargetFacing_1844_);
 
-    if (func_020409e0(var0) ==
+    if (GetNPCTargetFacing_020409e0(var0) ==
         func_02040a20(var0)) {
         isTurningNPC_19b6_ = 0;
         var1 = 0;
@@ -1440,7 +1440,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
     if (var2) {
         int var4, var5;
         short var6, var7;
-        func_0206b804((char*)arg0, &var4, &var5);
+        GetMessageWindowShakeOffset_0206b804((char*)arg0, &var4, &var5);
         GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)var0, &var6, &var7);
         var7 -= 19;
         var0->unknown_440_ = &arg0->unknown_800_;
@@ -1496,7 +1496,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     if (window->unknown_17fd_) return;
 
     int var5, var6;
-    func_0206b804((char*)window, &var5, &var6);
+    GetMessageWindowShakeOffset_0206b804((char*)window, &var5, &var6);
 
     if ((window->unknown_868_ && window->unknown_17e1_) || window->unknown_17fc_) {
         if (window->unknown_17fc_) {
@@ -3623,16 +3623,16 @@ extern "C" ARM void func_0206cfd4(char* arg0) {
     *(short*)(arg0 + Enum_0206b7b0_324 + 2) = var6;
 }
 
-extern "C" ARM void func_0206b804(char* arg0, int* arg1, int* arg2) {
-    *arg2 = 0;
-    *arg1 = 0;
-    if (*(unsigned char*)(arg0 + Enum_0206b804_6592) != 0) {
-        int var0;
-        *(unsigned char*)(arg0 + Enum_0206b804_6605) = 1;
-        *(int*)(arg0 + Enum_0206b804_64) = 0;
-        var0 = *(unsigned char*)(arg0 + Enum_0206b804_6493) & 3;
-        *arg1 = data_020e7e10[var0];
-        *arg2 = data_020e7e1c[var0];
+extern "C" ARM void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY) {
+    *offsetY = 0;
+    *offsetX = 0;
+    if (*(unsigned char*)(messageWindow + Enum_0206b804_6592) != 0) {
+        int shakeStep;
+        *(unsigned char*)(messageWindow + Enum_0206b804_6605) = 1;
+        *(int*)(messageWindow + Enum_0206b804_64) = 0;
+        shakeStep = *(unsigned char*)(messageWindow + Enum_0206b804_6493) & 3;
+        *offsetX = data_020e7e10[shakeStep];
+        *offsetY = data_020e7e1c[shakeStep];
     }
 }
 #endif

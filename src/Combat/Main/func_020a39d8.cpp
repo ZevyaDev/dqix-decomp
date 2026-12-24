@@ -10,14 +10,14 @@
 #define BATTLE_BUFFER_FIELD 0x48c
 #endif
 
-// USA: func_020a39d8
-extern "C" ARM void func_020a39d8(SafeAllocator* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = ((int)GetGameResources());
-    int var2 = (int)var0->GetTreasureMapLanguageData();
-    arg0->Free(*(void**)(var1 + 0x4000 + BATTLE_BUFFER_FIELD));
-    arg0->Free((void*)var2);
-    var0->SetTreasureMapLanguageDataPtr(0);
-    *(void**)(var1 + 0x4000 + BATTLE_BUFFER_FIELD) = NULL;
+// USA: FreeTreasureMapLanguageData_020a39d8
+extern "C" ARM void FreeTreasureMapLanguageData_020a39d8(SafeAllocator* allocator) {
+    GameState* gameState = GameState::GetInstance();
+    int gameResources = ((int)GetGameResources());
+    int languageData = (int)gameState->GetTreasureMapLanguageData();
+    allocator->Free(*(void**)(gameResources + 0x4000 + BATTLE_BUFFER_FIELD));
+    allocator->Free((void*)languageData);
+    gameState->SetTreasureMapLanguageDataPtr(0);
+    *(void**)(gameResources + 0x4000 + BATTLE_BUFFER_FIELD) = NULL;
 }
 

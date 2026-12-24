@@ -9,7 +9,7 @@ extern "C" ARM int func_02040a20(NPC_0203dce4* arg0) {
 
     var0 = arg0->pSprite_14_;
     if (var0 != NULL) {
-        return func_0203cdd0((struct Struct_0203cdd0*)var0);
+        return GetSpriteFacing_0203cdd0((struct Struct_0203cdd0*)var0);
     }
 
     var0 = arg0->pModelObject_18_;

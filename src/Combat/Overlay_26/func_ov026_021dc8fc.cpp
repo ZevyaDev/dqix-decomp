@@ -94,7 +94,7 @@ extern "C" int CollectLearnedSpellIds_020839dc(PartyMemberData_020839dc*, unsign
 extern "C" SpellEntry_0209a9dc_3* FindSpellEntry_0209a9dc(SpellTable_0209a9dc_2*, int);
 extern "C" Struct_ov026_021dc8fc_5* FindActionData_02079e2c(char*, int);
 extern "C" void func_ov000_02171640(Struct_ov000_02171640*, int, int);
-extern "C" void func_ov000_02171968(Struct_ov000_02171968*, int, int);
+extern "C" void SetPanelAbility_ov000_02171968(Struct_ov000_02171968*, int, int);
 extern "C" int CountHeldItems_02083960(PartyMemberData_0207d300*);
 extern "C" void func_ov000_02171b3c(Struct_ov000_02171b3c*);
 extern "C" void SetPanelItem_ov000_02171b68(void*, int, void*);
@@ -174,7 +174,7 @@ extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8b
                 func_ov000_02171640((Struct_ov000_02171640*)var3, var23, (int)var26);
                 ++var23;
             } else if (var26->unknown_19_4_ == 1) {
-                func_ov000_02171968((Struct_ov000_02171968*)var3, var25, (int)var26);
+                SetPanelAbility_ov000_02171968((Struct_ov000_02171968*)var3, var25, (int)var26);
                 ++var25;
             }
         }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_ov017_021923e0(void* arg0, unsigned int arg1);
+extern "C" void SetGameObjectPolygonID_ov017_021923e0(void* gameObject, unsigned int polygonID);
 extern unsigned short data_ov017_021d618e[8];
 
 // USA: func_ov017_0219230c
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov017_0219230c(int arg0, int arg1, unsigned int arg2) {
     for (var3 = 0; var2[var3] > -1; var3++) {
         GameObject* var8 = var1->GetGameObjectByIndex(var2[var3]);
         if (var8) {
-            func_ov017_021923e0(var8, arg2);
+            SetGameObjectPolygonID_ov017_021923e0(var8, arg2);
         }
     }
 }

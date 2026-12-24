@@ -31,7 +31,7 @@ struct Struct_ov017_021c03a4 {
     unsigned char unknown_24_;
 };
 
-extern "C" void func_ov017_021c0364(Struct_ov017_021c03a4* arg0);
+extern "C" void FreeMonsterListTaskMemory_ov017_021c0364(Struct_ov017_021c03a4* task);
 
 // USA: func_ov017_021c03a4
 extern "C" ARM void func_ov017_021c03a4(Struct_ov017_021c03a4* arg0) {
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov017_021c03a4(Struct_ov017_021c03a4* arg0) {
     }
     func_ov014_02186b30(arg0->unknown_20_);
     RestoreVRAMBanks_02097b34(arg0->unknown_1c_);
-    func_ov017_021c0364(arg0);
+    FreeMonsterListTaskMemory_ov017_021c0364(arg0);
     LoadFileTables_020a0c0c();
     PopSubOverlay_020a1f4c(1);
     arg0->unknown_1_ = 1;

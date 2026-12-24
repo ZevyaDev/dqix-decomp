@@ -14,14 +14,14 @@ struct Struct_ov023_021dd59c { char unknown_0_[
 #endif
 ]; signed char unknown_77c_; };
 
-// USA: func_ov023_021ddbf8
-extern "C" ARM int func_ov023_021ddbf8(Struct_ov023_021dd59c* arg0) {
-    int* var0 = (int*)GetResources_0200fb8c((int*)GameState::GetInstance());
-    int var1;
-    if (arg0->unknown_77c_ == 1) {
-        var1 = IsSubBrightnessTransitionActive((GameResources*)var0);
+// USA: IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8
+extern "C" ARM int IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8(Struct_ov023_021dd59c* panel) {
+    int* gameResources = (int*)GetResources_0200fb8c((int*)GameState::GetInstance());
+    int isActive;
+    if (panel->unknown_77c_ == 1) {
+        isActive = IsSubBrightnessTransitionActive((GameResources*)gameResources);
     } else {
-        var1 = IsMainBrightnessTransitionActive((GameResources*)var0);
+        isActive = IsMainBrightnessTransitionActive((GameResources*)gameResources);
     }
-    return var1 != 0;
+    return isActive != 0;
 }

@@ -3,7 +3,7 @@
 
 extern "C" void func_020bdc60();
 extern "C" int func_020bd99c(void* arg0);
-extern "C" int func_020bdc24(void* arg0);
+extern "C" int AddSoundHeapSection_020bdc24(void* heap);
 
 struct Struct_020bdb0c {
     HMRFAllocator* unknown_0_;
@@ -45,5 +45,5 @@ extern "C" ARM void func_020bdb0c(struct Struct_020bdb0c* arg0, int arg1) {
         func_020bdc60();
     }
     arg0->unknown_0_->SaveCurrentState(arg0->unknown_4_.numElements);
-    func_020bdc24(arg0);
+    AddSoundHeapSection_020bdc24(arg0);
 }

@@ -47,7 +47,7 @@ extern "C" void func_ov002_0215505c(char*);
 extern "C" void AllocateFieldMenuBuffers_ov002_02154d40(char*, SafeAllocator*);
 extern "C" int UpdateFieldMenu_ov002_02155960(char*, int);
 extern "C" void DestroyFieldMenu_ov002_021556fc(char*);
-extern "C" void func_ov017_021a55b0(Struct_ov017_021a5600_2*);
+extern "C" void FreeFieldMenuTaskMemory_ov017_021a55b0(Struct_ov017_021a5600_2*);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -64,7 +64,7 @@ extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_0202ac74();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void func_ov017_021a01bc(unsigned char*);
-extern "C" void func_02039830(void*);
+extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void func_ov017_021a5974(char*);
 extern AllocatorUnion gMainHeap_02114e20;
 extern char* gFieldMenu_ov017_021d83ac;
@@ -119,7 +119,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
         unsigned int savedLayerBits = *reinterpret_cast<unsigned int*>(gFieldMenu_ov017_021d83ac + Enum_ov017_021a5600_76);
         REG_DISPCNT = (savedLayerBits << 8) | (REG_DISPCNT & ~0x1f00);
         gFieldMenu_ov017_021d83ac = 0;
-        func_ov017_021a55b0(fieldMenuTask);
+        FreeFieldMenuTaskMemory_ov017_021a55b0(fieldMenuTask);
         int isReturningToField = 1;
         Queue_02038598_5* queue = (Queue_02038598_5*)gameResources->unknown_ptr_array_36fc[0];
         if (queue && (IsTypeInQueue_02046b60(queue, 2) || IsTypeInQueue_02046b60(queue, 47))) isReturningToField = 0;
@@ -138,7 +138,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
         }
         func_ov017_021a01bc((unsigned char*)gameResources);
         EnablePlayerControl_020397c0(currentLeader);
-        func_02039830(currentLeader);
+        ApplyPlayerControlRequest_02039830(currentLeader);
         fieldMenuTask->isFinished_1_ = 1;
         func_ov017_021a5974((char*)fieldMenuTask);
     }

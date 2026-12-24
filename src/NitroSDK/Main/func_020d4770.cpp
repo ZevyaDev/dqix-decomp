@@ -47,7 +47,7 @@ extern "C" void GetMACAddress_020c99ac(void* macAddress);
 extern "C" int CheckWirelessDriverStarted_020d41e8();
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
 extern "C" unsigned short func_020d46fc();
-extern "C" unsigned short func_020d46cc();
+extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 
 // USA: SetWirelessReceiveCallback_020d4770
 extern "C" ARM int SetWirelessReceiveCallback_020d4770(unsigned short receiverIndex, Type_020d42e0 callback, void* callbackData)
@@ -85,7 +85,7 @@ extern "C" ARM int SetWirelessReceiveCallback_020d4770(unsigned short receiverIn
     if (callback != NULL)
     {
         notice.connectedMask_22_ = func_020d46fc();
-        notice.localConsoleIndex_20_ = func_020d46cc();
+        notice.localConsoleIndex_20_ = GetLocalConsoleIndex_020d46cc();
         callback(&notice);
     }
     SetIRQInterruptState(priorState);

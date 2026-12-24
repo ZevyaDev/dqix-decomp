@@ -20,7 +20,7 @@ extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 struct BGLayer_02020cb8;
 extern "C" void func_ov017_0218b664(char* arg0);
 struct Struct_02046958;
-extern "C" void func_02046958(Struct_02046958*);
+extern "C" void ResetQueue_02046958(Struct_02046958*);
 extern "C" void ResetEquipMenuTask_ov017_021a124c(void* task);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
 extern "C" void ResetTalkTask_ov017_021b8d1c(void* talkTask);
@@ -75,9 +75,9 @@ extern "C" void func_ov017_021c16a8(unsigned char*);
 struct Struct_ov017_021b61e4;
 extern "C" void func_ov017_021b61e4(Struct_ov017_021b61e4*);
 extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
-extern "C" void func_ov017_021be0a0(unsigned char*);
+extern "C" void ResetGrottoDiscoveryTask_ov017_021be0a0(unsigned char*);
 extern "C" void func_ov017_021a9bc4(void* arg0, int arg1);
-extern "C" void func_ov017_021beba4(char*);
+extern "C" void ResetGrottoPopupTask_ov017_021beba4(char*);
 struct Struct_ov017_021befe4;
 extern "C" void func_ov017_021befe4(Struct_ov017_021befe4*);
 struct Struct_02061c04_8;
@@ -200,9 +200,9 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     resourcesBase[R(0x41d9, (0x4000 + 0x489))] = 1;
     resourcesBase[R(0x41da, (0x4000 + 0x48a))] = 0;
 
-    func_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34ec, (0x3000 + 0x6fc)))));
-    func_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34f0, (0x3000 + 0x700)))));
-    func_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34f4, (0x3000 + 0x704)))));
+    ResetQueue_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34ec, (0x3000 + 0x6fc)))));
+    ResetQueue_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34f0, (0x3000 + 0x700)))));
+    ResetQueue_02046958((Struct_02046958*)(*(void**)(resourcesBase + R(0x34f4, (0x3000 + 0x704)))));
     ResetEquipMenuTask_ov017_021a124c(*(void**)(resourcesBase + R(0x34f8, (0x3000 + 0x708))));
     ResetZoneLoadTask_ov017_0219e310((unsigned char*)(*(void**)(resourcesBase + R(0x34fc, (0x3000 + 0x70c)))), 1);
     ResetTalkTask_ov017_021b8d1c(*(void**)(resourcesBase + R(0x3500, (0x3000 + 0x710))));
@@ -287,9 +287,9 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_021c16a8((unsigned char*)(*(void**)(resourcesBase + R(0x3938, (0x3000 + 0xb58)))));
     func_ov017_021b61e4((Struct_ov017_021b61e4*)(*(void**)(resourcesBase + R(0x393c, (0x3000 + 0xb5c)))));
     ResetWingsAndHaloTask_ov017_021bdbf0((unsigned char*)(*(void**)(resourcesBase + R(0x3940, (0x3000 + 0xb60)))));
-    func_ov017_021be0a0((unsigned char*)(*(void**)(resourcesBase + R(0x3944, (0x3000 + 0xb64)))));
+    ResetGrottoDiscoveryTask_ov017_021be0a0((unsigned char*)(*(void**)(resourcesBase + R(0x3944, (0x3000 + 0xb64)))));
     func_ov017_021a9bc4(*(void**)(resourcesBase + R(0x3948, (0x3000 + 0xb68))), 0);
-    func_ov017_021beba4((char*)(*(void**)(resourcesBase + R(0x394c, (0x3000 + 0xb6c)))));
+    ResetGrottoPopupTask_ov017_021beba4((char*)(*(void**)(resourcesBase + R(0x394c, (0x3000 + 0xb6c)))));
     func_ov017_021befe4((Struct_ov017_021befe4*)(*(void**)(resourcesBase + R(0x3950, (0x3000 + 0xb70)))));
 
     ResetQueueNode_0204693c((QueueNode_0204693c*)(*(void**)(resourcesBase + R(0x3954, (0x3000 + 0xb74)))));

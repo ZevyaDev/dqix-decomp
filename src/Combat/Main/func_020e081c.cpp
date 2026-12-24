@@ -63,7 +63,7 @@ extern "C" void func_02020cb8(void*, int);
 #else
 extern "C" void func_02020cb8(void*, int*);
 #endif
-extern "C" void func_02022b90(void*, int*);
+extern "C" void RemoveLoadTask_02022b90(void*, int*);
 extern "C" void func_02021410(Struct_02021410*, int, int);
 extern const char gTreasureMapBGPath_020f2b78[];
 
@@ -127,7 +127,7 @@ extern "C" ARM void func_020e081c(char* arg0) {
 #else
         func_02020cb8(arg0, (int*)(arg0 + Enum_020e081c_2556));
 #endif
-        func_02022b90(arg0, (int*)(arg0 + Enum_020e081c_2568));
+        RemoveLoadTask_02022b90(arg0, (int*)(arg0 + Enum_020e081c_2568));
         func_02021410((Struct_02021410*)arg0, 1, 3);
         *(unsigned char*)(arg0 + Enum_020e081c_2499) = 0;
         ++*(signed char*)(arg0 + Enum_020e081c_2498);

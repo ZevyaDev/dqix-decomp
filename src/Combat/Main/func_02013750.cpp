@@ -17,9 +17,9 @@
 #define func_020de848 func_020e01c4
 #endif
 
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 struct Struct_02013750;
-extern "C" void func_02012fa4(char* arg0);
+extern "C" void ReleaseZoneSprites_02012fa4(char* sprites);
 
 struct Struct_02013750_2 {
     char unknown_0_[(IS_JPN ? 0x74 : 0x54)];
@@ -59,7 +59,7 @@ extern "C" ARM void func_02013750(void* arg0, int arg1) {
     func_0201e248((Struct_020134e0*)((char*)arg0 + (IS_JPN ? 0x8c : 0x6c)));
     func_020de848((char*)arg0 + (IS_JPN ? 0x394 : 0x354) + 0x2400);
     ((AtmosphericEffectSet*)((struct Struct_02013750*)((char*)arg0 + (IS_JPN ? 0x114 : 0xf4))))->Reset();
-    func_02012fa4((char*)arg0 + (IS_JPN ? 0x620 : 0x600));
+    ReleaseZoneSprites_02012fa4((char*)arg0 + (IS_JPN ? 0x620 : 0x600));
     if (!arg1) {
         return;
     }

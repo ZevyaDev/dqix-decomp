@@ -2,7 +2,7 @@
 
 #include "Combat/EntryGetterTypes.h"
 
-// USA: func_0203cdd0
-extern "C" ARM int func_0203cdd0(struct Struct_0203cdd0* arg0) {
-    return arg0->unknown_60_;
+// USA: GetSpriteFacing_0203cdd0
+extern "C" ARM int GetSpriteFacing_0203cdd0(struct Struct_0203cdd0* sprite) {
+    return sprite->angle_60_;
 }

@@ -68,7 +68,7 @@ struct Struct_02066cf0_3 {
 };
 
 struct Struct_0205ce28_2;
-extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
+extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" int func_0205ce28(struct Struct_0205ce28_2* arg0);
 struct Struct_0202f6a4;
 extern "C" void OpenWindowFrame_0202f6a4(struct Struct_0202f6a4* frame);
@@ -108,7 +108,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     if (window->unknown_17fd_) return;
 
     int var5, var6;
-    func_0206b804((char*)window, &var5, &var6);
+    GetMessageWindowShakeOffset_0206b804((char*)window, &var5, &var6);
 
     if ((window->unknown_868_ && window->unknown_17e1_) || window->unknown_17fc_) {
         if (window->unknown_17fc_) {
@@ -362,7 +362,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
 }
 #else
 struct Struct_0205ce28_2;
-extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
+extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" int func_0205ce28(struct Struct_0205ce28_2* arg0);
 struct Struct_0202f6a4;
 extern "C" void OpenWindowFrame_0202f6a4(struct Struct_0202f6a4* frame);
@@ -484,7 +484,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     if (window->unknown_19cc_) return;
 
     int shakeX, shakeY;
-    func_0206b804((char*)window, &shakeX, &shakeY);
+    GetMessageWindowShakeOffset_0206b804((char*)window, &shakeX, &shakeY);
 
     if ((window->isOpen_998_ && window->isFrameVisible_19b1_) || window->unknown_19cb_) {
         if (window->unknown_19cb_) {

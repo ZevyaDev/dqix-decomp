@@ -9,7 +9,7 @@ extern "C" void SetLoadingIndicatorRequest_020db264(void* indicator, int isShown
 struct Struct_020db264;
 extern "C" void SetLoadingIndicatorOAMUpload_020db360(struct Struct_020db264* indicator, int isOAMUploadEnabled);
 struct Struct_020db3f4_3;
-extern "C" void func_020db844(struct Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetLoadingIndicatorBrightness_020db844(struct Struct_020db3f4_3* indicator, int isSubScreen, int brightness, int duration);
 extern "C" void HideLoadingIndicator_020db894(void* indicator);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 
@@ -38,7 +38,7 @@ extern "C" ARM int func_020db9cc(void* arg0, int arg1, int arg2, int arg3) {
     } else {
         HideLoadingIndicator_020db894(arg0);
         SetLoadingIndicatorRequest_020db264(arg0, 0, 0, 0, 0);
-        func_020db844((struct Struct_020db3f4_3*)arg0, arg1, arg2, arg3);
+        SetLoadingIndicatorBrightness_020db844((struct Struct_020db3f4_3*)arg0, arg1, arg2, arg3);
         SetLoadingIndicatorOAMUpload_020db360((struct Struct_020db264*)arg0, var1);
         var1 = 0;
     }

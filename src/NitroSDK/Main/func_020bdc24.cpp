@@ -4,16 +4,16 @@
 extern "C" void func_020bdbe0(SignedAllocatorList* arg0);
 
 struct Struct_020bdc24 {
-    HMRFAllocator* unknown_0_;
-    SignedAllocatorList unknown_4_;
+    HMRFAllocator* pAllocator_0_;
+    SignedAllocatorList sectionList_4_;
 };
 
-// USA: func_020bdc24
-extern "C" ARM int func_020bdc24(void* arg0) {
-    struct Struct_020bdc24* var0 = (struct Struct_020bdc24*)arg0;
-    void* var1 = var0->unknown_0_->Allocate(0x14, 4);
-    if (var1 == NULL) return 0;
-    func_020bdbe0((SignedAllocatorList*)var1);
-    var0->unknown_4_.InsertAtEnd((SignedAllocatorHeader*)var1);
+// USA: AddSoundHeapSection_020bdc24
+extern "C" ARM int AddSoundHeapSection_020bdc24(void* heap) {
+    struct Struct_020bdc24* soundHeap = (struct Struct_020bdc24*)heap;
+    void* section = soundHeap->pAllocator_0_->Allocate(0x14, 4);
+    if (section == NULL) return 0;
+    func_020bdbe0((SignedAllocatorList*)section);
+    soundHeap->sectionList_4_.InsertAtEnd((SignedAllocatorHeader*)section);
     return 1;
 }

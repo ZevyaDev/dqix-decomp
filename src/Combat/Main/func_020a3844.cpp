@@ -12,7 +12,7 @@
 #endif
 
 
-extern "C" void func_020a39d8(SafeAllocator* arg0);
+extern "C" void FreeTreasureMapLanguageData_020a39d8(SafeAllocator* allocator);
 extern "C" void func_020c9be0(void);
 
 #if defined(jpn)
@@ -29,7 +29,7 @@ extern "C" ARM int func_020a3844(SafeAllocator* arg0) {
     GameResources* var1 = GetGameResources();
     unsigned char* var2 = var0->GetTreasureMapLanguageData();
     if (var2 != 0 || var1->pTMapLanguageOffsets != 0) {
-        func_020a39d8(arg0);
+        FreeTreasureMapLanguageData_020a39d8(arg0);
     }
 
     unsigned char* var3 = static_cast<unsigned char*>(arg0->Allocate(0x2000));

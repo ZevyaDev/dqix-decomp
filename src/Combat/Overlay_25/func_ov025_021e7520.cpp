@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 struct GameObject_02032e58;
 
-extern "C" void func_02033fec(GameObject_02032e58* arg0);
+extern "C" void PauseAnimation_02033fec(GameObject_02032e58* object);
 extern "C" void ResumeAnimation_0203400c(GameObject_02032e58* object);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov025_021e7520(struct Struct_ov025_021e7520* arg0, int a
         GameObject* var4 = var0->GetMaybeWanderingMonsterByIndex(var1[var3]);
         if (var4) {
             if (arg0->unknown_c_ != 0) {
-                func_02033fec((GameObject_02032e58*)var4);
+                PauseAnimation_02033fec((GameObject_02032e58*)var4);
             } else {
                 ResumeAnimation_0203400c((GameObject_02032e58*)var4);
             }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0203c0cc;
-extern "C" void func_0203c0f0(struct Struct_0203c0cc* arg0);
+extern "C" void ResetSpriteText_0203c0f0(struct Struct_0203c0cc* spriteText);
 extern "C" void func_ov000_0216fe9c(void* arg0);
 extern "C" void func_ov000_021710ac(void* arg0, int arg1, int arg2);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(void* battleUI);
@@ -28,13 +28,13 @@ extern "C" ARM void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int me
         signed char panelIndex = *(signed char*)((char*)battleUI + i + 0x6c);
         struct PartyMemberPanel_ov000_02174a50* panel = panels + panelIndex;
         if (memberIndex == panel->memberIndex_4c_) {
-            func_0203c0f0((struct Struct_0203c0cc*)((char*)panel + 0x50));
+            ResetSpriteText_0203c0f0((struct Struct_0203c0cc*)((char*)panel + 0x50));
 #if defined(jpn)
             enum { Enum_ov000_02174a50_104 = 0x88 };
 #else
             enum { Enum_ov000_02174a50_104 = 0x68 };
 #endif
-            func_0203c0f0((struct Struct_0203c0cc*)((char*)panel + Enum_ov000_02174a50_104));
+            ResetSpriteText_0203c0f0((struct Struct_0203c0cc*)((char*)panel + Enum_ov000_02174a50_104));
             func_ov000_0216fe9c((char*)panel + 0x8);
             func_ov000_021710ac(panel, -1, 0);
             data_ov000_02183ff0 -= 1;

@@ -11,7 +11,7 @@ extern "C" ARM void func_ov015_0218ee38(void* arg0) {
     *(unsigned short*)((char*)arg0 + 0x34) = *(unsigned short*)((char*)arg0 + 0x36) = 0;
     if (*(int*)((char*)*(void**)((char*)arg0 + 0x28) + 0xc) != 0) {
         *(volatile unsigned int*)0x04000444 = 0;
-        func_0205578c((int*)*(void**)((char*)arg0 + 0x28));
+        DrawEffectParticles_0205578c((int*)*(void**)((char*)arg0 + 0x28));
         *(volatile unsigned int*)0x04000448 = 1;
         void* var0 = *(void**)((char*)*(void**)((char*)arg0 + 0x28) + 4);
         if (var0 == 0) {

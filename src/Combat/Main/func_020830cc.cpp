@@ -83,7 +83,7 @@ struct PartyMemberData_020830cc {
     unsigned short takenVocations_954_;
 };
 
-extern "C" void func_02082fa8(struct Struct_02082fa8*, struct Struct_02082fa8*);
+extern "C" void CopySeedBonus_02082fa8(struct Struct_02082fa8*, struct Struct_02082fa8*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_020426bc(void*, char*, int);
 
@@ -100,7 +100,7 @@ extern "C" ARM void BuildPattyMember_020830cc(struct PartyMemberData_020830cc* m
         pattyMember->experience_1c_[i] = memberData->experience_138_[i];
     }
     for (int i = 0; i < 13; i++) {
-        func_02082fa8(&pattyMember->seedBonuses_58_[i], &memberData->seedBonuses_850_[i]);
+        CopySeedBonus_02082fa8(&pattyMember->seedBonuses_58_[i], &memberData->seedBonuses_850_[i]);
     }
     pattyMember->remainingSkillPoints_f4_ = memberData->remainingSkillPoints_564_;
     for (int i = 0; i < 27; i++) {

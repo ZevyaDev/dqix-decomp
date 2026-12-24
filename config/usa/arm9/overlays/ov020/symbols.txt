@@ -1,7 +1,7 @@
 func_ov020_0218b5a0 kind:function(arm,size=0x160) addr:0x0218b5a0
 func_ov020_0218b700 kind:function(arm,size=0x10) addr:0x0218b700
 RunBootScene_ov020_0218b710 kind:function(arm,size=0x10ac) addr:0x0218b710
-func_ov020_0218c7bc kind:function(arm,size=0x34) addr:0x0218c7bc
+SetBG1Control_ov020_0218c7bc kind:function(arm,size=0x34) addr:0x0218c7bc
 func_ov020_0218c7f0 kind:function(arm,size=0x50) addr:0x0218c7f0
 func_ov020_0218c840 kind:function(arm,size=0x14c) addr:0x0218c840
 LoadBootMenuBackgrounds_ov020_0218c98c kind:function(arm,size=0x3d8) addr:0x0218c98c

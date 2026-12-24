@@ -13,15 +13,15 @@ struct Struct_0201f8d0_2 {
 #else
     char unknown1_0_[0x77a];
 #endif
-    unsigned char unknown_77a_;
+    unsigned char treasureZoneCount_77a_;
     unsigned char unknown_77b_;
-    Struct_02026b0c* unknown_77c_;
+    Struct_02026b0c* pTreasureZones_77c_;
 };
 
-// USA: func_02026b0c
-extern "C" ARM void func_02026b0c(struct Struct_0201f8d0_2* arg0, int arg1) {
-    GameResources* var0 = GetGameResources();
-    SafeAllocator* var1 = &var0->allocator_array_38[12];
-    arg0->unknown_77a_ = arg1;
-    arg0->unknown_77c_ = static_cast<Struct_02026b0c*>(var1->Allocate((arg1 & 0xff) * sizeof(Struct_02026b0c)));
+// USA: AllocateTreasureZones_02026b0c
+extern "C" ARM void AllocateTreasureZones_02026b0c(struct Struct_0201f8d0_2* subScreenDisplay, int treasureZoneCount) {
+    GameResources* gameResources = GetGameResources();
+    SafeAllocator* allocator = &gameResources->allocator_array_38[12];
+    subScreenDisplay->treasureZoneCount_77a_ = treasureZoneCount;
+    subScreenDisplay->pTreasureZones_77c_ = static_cast<Struct_02026b0c*>(allocator->Allocate((treasureZoneCount & 0xff) * sizeof(Struct_02026b0c)));
 }

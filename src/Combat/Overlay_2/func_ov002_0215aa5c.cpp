@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_02039730(void* arg0, int arg1);
+extern "C" int GetPartyTrickSlot_02039730(void* arg0, int slotIndex);
 
 // USA: LoadPartyTrickSlots_ov002_0215aa5c
 extern "C" ARM void LoadPartyTrickSlots_ov002_0215aa5c(char* menu) {
@@ -13,7 +13,7 @@ extern "C" ARM void LoadPartyTrickSlots_ov002_0215aa5c(char* menu) {
     GameObject* protagonist = GameState::GetInstance()->GetProtagonist();
     if (!protagonist) return;
     for (int i = 0; i < 7; i++) {
-        signed char trick = (signed char)func_02039730(protagonist, i);
+        signed char trick = (signed char)GetPartyTrickSlot_02039730(protagonist, i);
         *(signed char*)(menu + i + 0x1000 + Enum_ov002_0215aa5c_3196) = trick;
     }
 }

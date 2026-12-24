@@ -3,7 +3,7 @@
 
 extern "C" void __clear(void* arg0, int arg1);
 
-extern "C" int func_0203cdd0(struct Struct_0203cdd0* arg0);
+extern "C" int GetSpriteFacing_0203cdd0(struct Struct_0203cdd0* sprite);
 
 struct Struct_020407c4 { unsigned int unknown_0_[3]; };
 
@@ -19,7 +19,7 @@ extern "C" ARM void func_020407c4(struct Struct_020407c4* arg0, struct Struct_02
     Struct_020407c4 var0;
     if (arg1->unknown_14_ != NULL) {
         __clear(&var0, 0xc);
-        var0.unknown_0_[1] = func_0203cdd0((struct Struct_0203cdd0*)arg1->unknown_14_);
+        var0.unknown_0_[1] = GetSpriteFacing_0203cdd0((struct Struct_0203cdd0*)arg1->unknown_14_);
         *arg0 = var0;
         return;
     }

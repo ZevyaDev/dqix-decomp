@@ -5,7 +5,7 @@
 #define func_02022bb0 func_02022644
 #endif
 
-extern "C" void func_02022b90(void *arg0, int *arg1);
+extern "C" void RemoveLoadTask_02022b90(void *arg0, int *taskId);
 
 struct Struct_02022bb0 {
 #if defined(jpn)
@@ -69,7 +69,7 @@ extern "C" ARM void func_02022bb0(void *arg0) {
     var0->unknown_9d4_ = -1;
 
     for (int var1 = 0; var1 < 8; var1++) {
-        func_02022b90(arg0, &var0->unknown_9d8_[var1]);
+        RemoveLoadTask_02022b90(arg0, &var0->unknown_9d8_[var1]);
     }
 
     BackgroundLoader::GetInstance()->RemoveTask(var0->unknown_9fc_);

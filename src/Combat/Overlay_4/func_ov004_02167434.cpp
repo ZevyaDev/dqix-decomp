@@ -41,7 +41,7 @@ extern "C" void func_ov004_02166198(void);
 extern "C" void func_ov004_02165f2c(void);
 extern "C" void func_ov004_02165ef4(void* arg0);
 extern "C" void func_ov004_02166730(void* arg0, int arg1);
-extern "C" void* func_ov004_02165e70(void* arg0, int arg1);
+extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
 extern "C" void ReloadQuestDisplay_0208bf28(struct QuestDisplay_02065990_2* display, int questNumber, unsigned char isExtraQuest);
 extern "C" void RefreshQuestList_ov004_02166bd8(void* menu);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov004_02167434(void* arg0) {
         func_ov004_02166730(arg0, var12->unknown_0_);
         unsigned char var14 = var2;
         var1 = var12->unknown_0_;
-        void* var15 = func_ov004_02165e70(arg0, 7);
+        void* var15 = FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
         if (var15 != 0) {
             ReloadQuestDisplay_0208bf28((struct QuestDisplay_02065990_2*)((char*)var15 + 0x34), var1, var14);
         }
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov004_02167434(void* arg0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x6c);
     } else {
         unsigned char var16 = var2;
-        void* var17 = func_ov004_02165e70(arg0, 7);
+        void* var17 = FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
         if (var17 != 0) {
             ReloadQuestDisplay_0208bf28((struct QuestDisplay_02065990_2*)((char*)var17 + 0x34), 9999, var16);
         }

@@ -8,13 +8,13 @@ enum { Enum_02018f30_1260 = 0x50c, Enum_02018f30_54 = 0x56 };
 enum { Enum_02018f30_1260 = 0x4ec, Enum_02018f30_54 = 0x36 };
 #endif
 
-// USA: func_02018f30
-extern "C" ARM void func_02018f30(unsigned char* arg0) {
-    int var0;
-    for (var0 = 0; var0 < 2; var0++) {
-        void* var1 = *(void**)(arg0 + var0 * 0xac + Enum_02018f30_1260);
-        if (var1 != NULL) {
-            Nitro3D_SetModelDiffuseColor((Nitro3DModel*)(var1), *(unsigned short*)(arg0 + Enum_02018f30_54));
+// USA: SetZoneModelsDiffuseColor_02018f30
+extern "C" ARM void SetZoneModelsDiffuseColor_02018f30(unsigned char* zone) {
+    int i;
+    for (i = 0; i < 2; i++) {
+        void* model = *(void**)(zone + i * 0xac + Enum_02018f30_1260);
+        if (model != NULL) {
+            Nitro3D_SetModelDiffuseColor((Nitro3DModel*)(model), *(unsigned short*)(zone + Enum_02018f30_54));
         }
     }
 }

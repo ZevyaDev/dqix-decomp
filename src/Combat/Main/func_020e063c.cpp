@@ -7,7 +7,7 @@
 
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" void func_02022b90(void* arg0, int* arg1);
+extern "C" void RemoveLoadTask_02022b90(void* arg0, int* taskId);
 
 struct Struct_020dc3d4 {
     unsigned char unknown_0_[IS_JPN ? 0x919 : 0x9c5];
@@ -20,6 +20,6 @@ struct Struct_020dc3d4 {
 extern "C" ARM void func_020e063c(struct Struct_020dc3d4* arg0, int arg1, int arg2) {
     int var0 = (int)BackgroundLoader::GetInstance();
     arg0->unknown_9c5_ = 1;
-    func_02022b90(arg0, &arg0->unknown_a0c_);
+    RemoveLoadTask_02022b90(arg0, &arg0->unknown_a0c_);
     arg0->unknown_a0c_ = ((BackgroundLoader*)(var0))->QueueLoadFileInGP2((const char*)(arg1), (const char*)(arg2), (SafeAllocator*)(0));
 }

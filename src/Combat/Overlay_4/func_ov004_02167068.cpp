@@ -44,7 +44,7 @@ extern "C" void func_ov004_02166198();
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
 extern "C" int func_ov004_02166b40(void*);
 extern "C" short func_ov004_021666bc(void*, char*);
-extern "C" void* func_ov004_02165e70(void*, int);
+extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void*, int);
 extern "C" void func_0208becc(Struct_0208becc*, int, unsigned char);
 
 // USA: func_ov004_02167068
@@ -110,7 +110,7 @@ extern "C" ARM int func_ov004_02167068(void* arg0) {
             QueueMenuScriptEntry_ov011_021848a0(arg0, 0x12c);
         }
         unsigned char var9 = var8;
-        Struct_ov004_02167068* var10 = (Struct_ov004_02167068*)func_ov004_02165e70(arg0, 7);
+        Struct_ov004_02167068* var10 = (Struct_ov004_02167068*)FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
         if (var10) func_0208becc(&var10->unknown_34_, 0x270f, var9);
     }
     return var3;

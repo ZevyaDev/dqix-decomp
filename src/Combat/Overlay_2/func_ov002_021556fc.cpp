@@ -63,7 +63,7 @@ extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManag
 extern "C" void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d048 *windowManager);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" void LoadToMainBG1CharacterData(const void *data, unsigned int offset, unsigned int length);
-extern "C" void func_ov002_0215b428(unsigned char *arg0);
+extern "C" void ResetFieldMenuItemSortList_ov002_0215b428(unsigned char *menu);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(void *display);
 
@@ -107,7 +107,7 @@ extern "C" ARM void DestroyFieldMenu_ov002_021556fc(char *menu) {
     }
     *(void **) (menu + FIELD_1bd8) = 0;
 #if !defined(jpn)
-    func_ov002_0215b428((unsigned char *) menu);
+    ResetFieldMenuItemSortList_ov002_0215b428((unsigned char *) menu);
 #endif
     PopSubOverlay_020a1f4c(1);
     if (*(void **) (menu + FIELD_2468) != 0) {

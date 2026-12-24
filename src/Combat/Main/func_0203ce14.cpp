@@ -2,10 +2,10 @@
 #include "NitroSDK/Matrix.h"
 
 struct Struct_ov001_021592bc { int unknown_0_; int unknown_4_; int unknown_8_; };
-struct Struct_0203cdd8 { char unknown_0_[0x64]; int unknown_64_; };
+struct Struct_0203cdd8 { char unknown_0_[0x64]; int targetAngle_64_; };
 
 ARM void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
-extern "C" void func_0203cdd8(struct Struct_0203cdd8* arg0, int arg1);
+extern "C" void SetSpriteFacing_0203cdd8(struct Struct_0203cdd8* sprite, int angle);
 
 // USA: func_0203ce14
 extern "C" ARM void func_0203ce14(void* arg0, Vector3i* arg1) {
@@ -26,7 +26,7 @@ extern "C" ARM void func_0203ce14(void* arg0, Vector3i* arg1) {
     int var4 = fix32_Divide(0x1000, var1);
     Vector3fixMultiplyScalar(&var3, var4, &var3);
     int var5 = fix32_Atan2(var3.x, var3.z);
-    func_0203cdd8((struct Struct_0203cdd8*)arg0, var5);
+    SetSpriteFacing_0203cdd8((struct Struct_0203cdd8*)arg0, var5);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

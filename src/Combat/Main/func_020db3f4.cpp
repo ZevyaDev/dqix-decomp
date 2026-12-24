@@ -7,7 +7,7 @@
 #endif
 
 struct Struct_020db3f4_3;
-extern "C" void func_020db844(struct Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetLoadingIndicatorBrightness_020db844(struct Struct_020db3f4_3* indicator, int isSubScreen, int brightness, int duration);
 
 extern "C" void* func_020d6c00(void);
 
@@ -67,7 +67,7 @@ extern "C" ARM void ShowLoadingIndicator_020db3f4(struct Struct_020db3f4* indica
         return;
     }
 
-    func_020db844((struct Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, indicator->brightness_6a_, 0);
+    SetLoadingIndicatorBrightness_020db844((struct Struct_020db3f4_3*)indicator, indicator->isSubScreen_3c_, indicator->brightness_6a_, 0);
     indicator->isDisplayed_51_ = 1;
 
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x8000);

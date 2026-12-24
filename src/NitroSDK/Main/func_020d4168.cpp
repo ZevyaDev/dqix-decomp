@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" void* func_020d4064(void);
+extern "C" void* PopFreeWirelessCommandBuffer_020d4064(void);
 void CleanCacheRange(const void* addr, unsigned int size);
 int SendCommandToArm7(int a, int p, bool c);
 extern "C" int EnqueueValue_020c7e0c(void* queue, void* value, int flags);
@@ -10,7 +10,7 @@ extern int data_021142e8;
 
 // USA: func_020d4168
 extern "C" ARM int func_020d4168(void* arg0, unsigned int arg1) {
-    void* var0 = func_020d4064();
+    void* var0 = PopFreeWirelessCommandBuffer_020d4064();
     if (var0 == NULL) {
         return 8;
     }

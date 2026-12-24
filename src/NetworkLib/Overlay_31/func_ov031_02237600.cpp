@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" ARM int func_020d4848(void* arg0);
+extern "C" ARM int CopyWirelessStatus_020d4848(void* status);
 extern "C" ARM int ResetWirelessDriver_020d5004(int callback);
 extern "C" ARM int ShutDownWirelessDriver_020d503c(int callback);
 extern "C" ARM int RemoveTask_ov031_0223e2e0(int listIndex, void* task);
@@ -23,14 +23,14 @@ namespace DuplicatePool {
 // USA: func_ov031_02237600
 extern "C" ARM int func_ov031_02237600(void) {
 	gUSBConnectorSearch_ov031_02290d0c->unknown_1b94_ = 1;
-	func_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
+	CopyWirelessStatus_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
 
 	if (gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_ != 2) {
 		if (ResetWirelessDriver_020d5004((int)func_ov031_022376fc) != 2) {
 			return 0;
 		}
 		do {
-			func_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
+			CopyWirelessStatus_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
 		} while (gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_ != 2);
 	}
 

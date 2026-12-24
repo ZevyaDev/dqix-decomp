@@ -9,7 +9,7 @@ struct Struct_02011930;
 extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char* gameState, void* canvassMap);
-extern "C" void func_02011a40(char* arg0);
+extern "C" void ClearCanvassMap_02011a40(char* gameState);
 extern "C" void func_ov017_0218d77c(int arg0, int arg1);
 
 // USA: func_ov004_021650f8
@@ -35,7 +35,7 @@ mainlogic:
     }
 
     if (GetCanvassMapAndChoosingFlag_020119f8((char*)var0, NULL) != 0) {
-        func_02011a40((char*)GameState::GetInstance());
+        ClearCanvassMap_02011a40((char*)GameState::GetInstance());
         func_ov017_0218d77c((int)((struct Struct_ov004_02164670*)GetGameResources()), 2);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x64);
         goto end;

@@ -60,7 +60,7 @@ extern "C" int IsSelectionScriptIdle_ov002_02168c00(unsigned char* script);
 extern "C" void DestroySkillEntriesPanel_ov013_02186fa0(char* panel);
 extern "C" void AwardScriptAccolades_ov002_021688f8(char* menu);
 extern "C" void DestroyStringList_020727ec(Struct_ov002_02168d54_8* stringList);
-extern "C" void func_020e5280(void* arg0);
+extern "C" void ClearNounTable_020e5280(void* nounTable);
 extern "C" void InitAccoladeDisplay_ov023_021eb138(char* display, int kind);
 extern "C" void AllocateAccoladeDisplayBuffers_ov023_021eb080(char* display, SafeAllocator* allocator);
 extern "C" void SetAccoladeDisplayEntries_ov023_021eb564(char* display, int entries, int entryCount);
@@ -220,7 +220,7 @@ extern "C" ARM void UpdateSkillPointAllocation_ov002_02168d54(char* arg0) {
         }
         *(void**)(arg0 + 0x2448) = NULL;
         if (*(void**)(arg0 + 0x244c) != NULL) {
-            func_020e5280(*(void**)(arg0 + 0x244c));
+            ClearNounTable_020e5280(*(void**)(arg0 + 0x244c));
         }
         *(void**)(arg0 + 0x244c) = NULL;
 #endif

@@ -10,9 +10,9 @@
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 
-extern "C" int func_ov023_021ddbb8(void* arg0, int arg1, int arg2);
+extern "C" int SetItemInfoPanelBrightness_ov023_021ddbb8(void* panel, int brightness, int duration);
 struct Struct_ov023_021dd59c;
-extern "C" int func_ov023_021ddbf8(struct Struct_ov023_021dd59c* arg0);
+extern "C" int IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8(struct Struct_ov023_021dd59c* panel);
 extern "C" void SuspendMapDisplay_020dc2bc(void);
 
 struct BGControlSave_02074b64;
@@ -68,13 +68,13 @@ extern "C" ARM void func_ov023_021dd59c(void* arg0) {
             return;
         }
         if (*(signed char*)(var0 + Enum_ov023_021dd59c_1915) != 1) {
-            func_ov023_021ddbb8(var0, ~0xf, 8);
+            SetItemInfoPanelBrightness_ov023_021ddbb8(var0, ~0xf, 8);
         }
         *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) = *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) + 1;
     }
 
     if (*(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) == 1) {
-        if (func_ov023_021ddbf8((struct Struct_ov023_021dd59c*)var0) == 0) {
+        if (IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8((struct Struct_ov023_021dd59c*)var0) == 0) {
             if (*(signed char*)(var0 + Enum_ov023_021dd59c_1915) != 1) {
                 SuspendMapDisplay_020dc2bc();
             }

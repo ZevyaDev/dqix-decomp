@@ -85,7 +85,7 @@ extern "C" int *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int *);
 extern "C" void func_ov017_02195540(unsigned char *);
-extern "C" int func_ov003_02160b84(void *);
+extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02161344(Struct_ov003_02154af4_3 *);
@@ -187,7 +187,7 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
                 func_ov017_02195540(var6);
             }
             int var8 = *((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0xf7c);
-            int var9 = func_ov003_02160b84(arg0);
+            int var9 = CountCharactersOutsideParty_ov003_02160b84(arg0);
             if (var8 + var9 == 4) {
                 CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var0);
                 arg0->flags_464_ |= 0x80000;

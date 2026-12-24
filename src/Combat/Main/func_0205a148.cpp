@@ -19,5 +19,5 @@ extern "C" ARM void func_0205a148(struct Struct_0205a148* arg0) {
         _ZN8Object3D4DrawEb(arg0, ((unsigned int)arg0->unknown_cc_ << 29) >> 31);
         return;
     }
-    func_0205578c((int*)arg0);
+    DrawEffectParticles_0205578c((int*)arg0);
 }

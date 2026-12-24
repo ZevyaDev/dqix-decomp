@@ -12,13 +12,13 @@ extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern int gMainHeap_02114e20;
 
-// USA: func_ov017_021c0364
-extern "C" ARM void func_ov017_021c0364(char* arg0) {
-	VRAMBankSwitch_020979c0* var0 = *(VRAMBankSwitch_020979c0**)(arg0 + 0x1c);
-	if (var0 != NULL) {
-		ResetVRAMBankSwitch_020979f4(var0);
+// USA: FreeMonsterListTaskMemory_ov017_021c0364
+extern "C" ARM void FreeMonsterListTaskMemory_ov017_021c0364(char* task) {
+	VRAMBankSwitch_020979c0* vramBankSwitch = *(VRAMBankSwitch_020979c0**)(task + 0x1c);
+	if (vramBankSwitch != NULL) {
+		ResetVRAMBankSwitch_020979f4(vramBankSwitch);
 	}
-	void* var1 = ((SafeAllocator*)(arg0 + 0x8))->GetSignedAllocator();
-	((SafeAllocator*)(arg0 + 0x8))->Destroy();
-	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var1);
+	void* block = ((SafeAllocator*)(task + 0x8))->GetSignedAllocator();
+	((SafeAllocator*)(task + 0x8))->Destroy();
+	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
 }

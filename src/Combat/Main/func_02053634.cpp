@@ -13,7 +13,7 @@
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetFollowLineIndex_02039874(void* object);
-extern "C" int func_02053604(signed char* arg0);
+extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 
 extern "C" void StopGesture_020531f0(void* gameObject);
 struct ObjectArchiveLoadInfo;
@@ -141,7 +141,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
 
             struct Struct_020e7c94* gestureSound = data_020e7c94;
             for (; gestureSound->gestureId_0_ > 0; gestureSound++) {
-                if (gestureSound->gestureId_0_ != func_02053604((signed char*)gameObjectBytes)) continue;
+                if (gestureSound->gestureId_0_ != GetCurrentGestureId_02053604((signed char*)gameObjectBytes)) continue;
                 void* handle = 0;
                 if (gestureSound->soundEffectIndex_2_ == 0x4e) {
                     handle = gameObjectBytes + OBJECT_OFFSET(0x198);
@@ -209,7 +209,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
                 int isPlayedOnce = 0;
                 if (gameObjectBytes[OBJECT_OFFSET(0x17c)] > 1) {
                     isPlayedOnce = 1;
-                    if (func_02053604((signed char*)gameObjectBytes) == 0x19) {
+                    if (GetCurrentGestureId_02053604((signed char*)gameObjectBytes) == 0x19) {
                         StopSoundEffect_0205eabc((void*)&gSoundEffectManager_02108760, gameObjectBytes + OBJECT_OFFSET(0x198), 0);
                     }
                 }
@@ -271,7 +271,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
             if (((Object3D*)gameObjectBytes)->HasAnimationStopped() == 0) {
                 return;
             }
-            if (func_02053604((signed char*)gameObjectBytes) == 0x19) {
+            if (GetCurrentGestureId_02053604((signed char*)gameObjectBytes) == 0x19) {
                 StopSoundEffect_0205eabc((void*)&gSoundEffectManager_02108760, gameObjectBytes + OBJECT_OFFSET(0x198), 0);
             }
             gameObjectBytes[OBJECT_OFFSET(0x17d)] = gameObjectBytes[OBJECT_OFFSET(0x17d)] + 1;
