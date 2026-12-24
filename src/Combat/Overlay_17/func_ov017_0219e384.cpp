@@ -366,7 +366,7 @@ extern "C" void func_0208f168(void* arg0, void* arg1);
 extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
 extern "C" void func_0208fc30(void* arg0);
 struct Struct_020733c8;
-extern "C" void func_020733c8(Struct_020733c8*);
+extern "C" void ResetFieldMonsterSpawnTimer_020733c8(Struct_020733c8*);
 extern "C" int FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
 extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void func_020a6aac(void* arg0, int arg1, int arg2);
@@ -860,7 +860,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		_ZN8Object3D10SetField06Et(protagonist, currentZoneId);
 		func_0208fc30(activeGrotto);
 		if (activeZone != 0) {
-			func_020733c8((Struct_020733c8*)activeZone);
+			ResetFieldMonsterSpawnTimer_020733c8((Struct_020733c8*)activeZone);
 			if (activeZone->unknown_34_ != 0) {
 				currentLeader->nodeIndex_b8_ = FindNearestNodeGraphNodeIndex_02028460(activeZone->nodeGraph_18_, currentLeader->position_44_);
 				currentLeader->unknown_c2_ |= 0x40;
