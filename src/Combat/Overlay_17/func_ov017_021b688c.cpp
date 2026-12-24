@@ -69,7 +69,7 @@ extern "C" void EnableCameraTurning_020a27ac(void*);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char*, int);
 extern "C" void* func_0205ec34();
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_0206e424(void*, int);
+extern "C" void RecordEquippedWardrobeItems_0206e424(void*, int);
 
 // USA: UpdatePattyMenuTask_ov017_021b688c
 extern "C" ARM void UpdatePattyMenuTask_ov017_021b688c(Struct_ov017_021b688c_2* task) {
@@ -131,6 +131,6 @@ extern "C" ARM void UpdatePattyMenuTask_ov017_021b688c(Struct_ov017_021b688c_2* 
         void* flagManager = func_0205ec34();
         GetParty_02010828(gameState);
         Struct_ov000_02175808_4* party = (Struct_ov000_02175808_4*)GetParty_02010828(gameState);
-        for (int i = 0; i < party->memberCount_f7c_; i++) func_0206e424(flagManager, party->memberObjectIndices_f78_[i]);
+        for (int i = 0; i < party->memberCount_f7c_; i++) RecordEquippedWardrobeItems_0206e424(flagManager, party->memberObjectIndices_f78_[i]);
     }
 }

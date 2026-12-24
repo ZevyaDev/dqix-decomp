@@ -18,10 +18,10 @@ struct Struct_ov008_021843f8_2 {
 
 struct Struct_ov008_02187278 {
     unsigned int unknown_0_0_ : 14;
-    unsigned int unknown_1_6_ : 17;
+    unsigned int alchemyCount_1_6_ : 17;
     unsigned int unknown_3_7_ : 1;
     unsigned int unknown_4_0_ : 14;
-    unsigned int unknown_5_6_ : 17;
+    unsigned int battleVictoryCount_5_6_ : 17;
     unsigned int unknown_7_7_ : 1;
     unsigned int unknown_8_0_ : 7;
     unsigned int unknown_8_7_ : 7;
@@ -72,33 +72,33 @@ struct Struct_ov008_021842a0_2 {
     void* unknown_73c_;
     void* unknown_740_;
     unsigned char unknown_744_[8];
-    unsigned char unknown_74c_;
+    unsigned char entryCount_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
     Object3D obj3D_790_;
-    char unknown_83c_[0x2c8];
+    char camera_83c_[0x2c8];
     void* pSelectionScript_b04_;
     void* pAccoladeDisplay_b08_;
-    void* unknown_b0c_;
+    void* pDisplayEntry_b0c_;
     signed char state_b10_;
-    unsigned char unknown_b11_;
-    unsigned char unknown_b12_;
+    unsigned char step_b11_;
+    unsigned char loadStep_b12_;
     unsigned char unknown_b13_;
-    short unknown_b14_;
-    short unknown_b16_;
+    short commentId_b14_;
+    short commentFileId_b16_;
     int flags_b18_;
     int unknown_b1c_;
     int loadTaskId_b20_;
     int isSubScreenOnly_b24_;
-    unsigned char unknown_b28_;
-    unsigned char unknown_b29_;
-    unsigned char unknown_b2a_;
+    unsigned char listId_b28_;
+    unsigned char firstVisibleIndex_b29_;
+    unsigned char isHostDisconnectHandled_b2a_;
 #if !defined(jpn)
     int unknown_b2c_;
 #endif
     const void* unknown_b30_;
     Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
-    void* unknown_b3c_;
+    void* pAccoladeNames_b3c_;
     PlayTime_020ac4f8 unknown_b40_[2];
 };
 

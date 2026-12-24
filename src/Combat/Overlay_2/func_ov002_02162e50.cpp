@@ -32,7 +32,7 @@ extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
-extern "C" void func_ov002_0215b458(char *arg0, int arg1);
+extern "C" void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept);
 extern "C" int IsTextWindowTouched_0205df38(void *windowManager, int windowId);
 extern "C" void func_ov023_021dc9e8(char *arg0, SafeAllocator *arg1, int arg2, char *arg3, int arg4);
 extern "C" void InitItemInfoPanel_ov023_021dc134(char *panel, int itemId, int isEmbedded);
@@ -47,8 +47,7 @@ static inline int inline_02000c9c_6(int arg0) {
 
 // USA: UpdateItemListWindow_ov002_02162e50
 #if defined(jpn)
-extern "C" void func_ov002_0215c618(char *arg0, int arg1);
-#define func_ov002_0215b458 func_ov002_0215c618
+extern "C" void SortBagItems_ov002_0215b458(char *arg0, int arg1);
 extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
     int var0 = *(int *) (arg0 + 0x1a88);
     char *var1 = arg0 + 0x38;
@@ -86,7 +85,7 @@ extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
             GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0xe20));
         if (g_keyManager.TestKeysPressed(4) || IsTextWindowTouched_0205df38(arg0 + 0xe20, 0x2b)) {
             if (*(short *) (arg0 + 0x1aae) == *(signed char *) (arg0 + 0x1b37)) {
-                func_ov002_0215b458(arg0, 1);
+                SortBagItems_ov002_0215b458(arg0, 1);
                 *(short *) (arg0 + 0x1aea) =
                     GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1ab0), *(signed char *) (arg0 + 0x1ae8));
                 SetItemInfoPanelItem_ov023_021dcae0(var1, *(short *) (arg0 + 0x1aea));
@@ -164,7 +163,7 @@ extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
             GetCursorIndex_0205d794((struct Struct_0205c570 *) (arg0 + 0x2c8 + 0xc00));
         if (g_keyManager.TestKeysPressed(4) || IsTextWindowTouched_0205df38(arg0 + 0x2c8 + 0xc00, 0x28)) {
             if (*(short *) (arg0 + 0x1b00 + 0xe6) == *(signed char *) (arg0 + 0x1c00 + 0x73)) {
-                func_ov002_0215b458(arg0, 1);
+                SortBagItems_ov002_0215b458(arg0, 1);
                 *(short *) (arg0 + 0x1c00 + 0x22) =
                     GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1b00 + 0xe8), *(signed char *) (arg0 + 0x1c00 + 0x20));
                 SetItemInfoPanelItem_ov023_021dcae0(arg0 + 0x50, *(short *) (arg0 + 0x1c00 + 0x22));

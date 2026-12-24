@@ -12,18 +12,18 @@ struct GlobalFlags_02038598_4;
 
 struct Struct_ov031_022439d8 {
 	unsigned char unknown_0_[0x28];
-	SafeAllocator* unknown_28_;
+	SafeAllocator* pParentAllocator_28_;
 	unsigned char unknown_2c_[0x30 - 0x2c];
-	int unknown_30_;
+	int isFinished_30_;
 	unsigned char unknown_34_[0x44 - 0x34];
-	unsigned char unknown_44_;
+	unsigned char resultFlags_44_;
 	unsigned char unknown_45_[0x374 - 0x45];
-	unsigned char unknown_374_;
+	unsigned char modeFlags_374_;
 	unsigned char unknown_375_[0x37c - 0x375];
-	void* unknown_37c_;
+	void* pBuffer_37c_;
 	unsigned char unknown_380_[0x39c - 0x380];
-	int unknown_39c_;
-	int unknown_3a0_;
+	int accessPointInfoLoadTaskId_39c_;
+	int bossTableLoadTaskId_3a0_;
 };
 
 extern SafeAllocator data_ov031_02291e3c;
@@ -32,55 +32,55 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" GlobalFlags_02038598_4* func_020d6c00(void);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 
-// USA: func_ov031_022439d8
-extern "C" ARM int func_ov031_022439d8(Struct_ov031_022439d8* arg0) {
-	void* var0 = GetGameResources();
-	BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-	GameObject* var2 = GameState::GetInstance()->GetUnknownGameObject();
-	if (var2 != 0) {
-		EnablePlayerControl_020397c0(var2);
+// USA: CloseWirelessSession_ov031_022439d8
+extern "C" ARM int CloseWirelessSession_ov031_022439d8(Struct_ov031_022439d8* wirelessSession) {
+	void* gameResources = GetGameResources();
+	BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+	GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+	if (currentLeader != 0) {
+		EnablePlayerControl_020397c0(currentLeader);
 	}
 #if defined(jpn)
-	*(int*)((char*)var0 + 0x41e4) = 0;
+	*(int*)((char*)gameResources + 0x41e4) = 0;
 #else
-	*(int*)((char*)var0 + 0x4494) = 0;
+	*(int*)((char*)gameResources + 0x4494) = 0;
 #endif
-	if (arg0->unknown_39c_ >= 0) {
-		var1->RemoveTask(arg0->unknown_39c_);
-		arg0->unknown_39c_ = -1;
+	if (wirelessSession->accessPointInfoLoadTaskId_39c_ >= 0) {
+		backgroundLoader->RemoveTask(wirelessSession->accessPointInfoLoadTaskId_39c_);
+		wirelessSession->accessPointInfoLoadTaskId_39c_ = -1;
 	}
-	if (arg0->unknown_3a0_ >= 0) {
-		var1 = BackgroundLoader::GetInstance();
-		var1->RemoveTask(arg0->unknown_3a0_);
-		arg0->unknown_3a0_ = -1;
+	if (wirelessSession->bossTableLoadTaskId_3a0_ >= 0) {
+		backgroundLoader = BackgroundLoader::GetInstance();
+		backgroundLoader->RemoveTask(wirelessSession->bossTableLoadTaskId_3a0_);
+		wirelessSession->bossTableLoadTaskId_3a0_ = -1;
 	}
-	SignedAllocatorHeader* var3 = data_ov031_02291e3c.GetSignedAllocator();
-	if (var3 != 0) {
+	SignedAllocatorHeader* allocatorHeader = data_ov031_02291e3c.GetSignedAllocator();
+	if (allocatorHeader != 0) {
 		data_ov031_02291e3c.Destroy();
-		((SafeAllocator*)arg0)->Free(var3);
+		((SafeAllocator*)wirelessSession)->Free(allocatorHeader);
 	}
-	var3 = ((SafeAllocator*)arg0)->GetSignedAllocator();
-	if (var3 != 0) {
-		((SafeAllocator*)arg0)->Destroy();
-		arg0->unknown_28_->Free(var3);
+	allocatorHeader = ((SafeAllocator*)wirelessSession)->GetSignedAllocator();
+	if (allocatorHeader != 0) {
+		((SafeAllocator*)wirelessSession)->Destroy();
+		wirelessSession->pParentAllocator_28_->Free(allocatorHeader);
 	}
-	if (arg0->unknown_44_ & 1) {
-		((SafeAllocator*)arg0)->ResetAllocatorPointer();
-		void* var4 = arg0->unknown_28_->Allocate(0xf000);
-		if (var4 != 0) {
-			((SafeAllocator*)arg0)->CreateTypeA(var4, 0xf000);
-			((SafeAllocator*)arg0)->Reset();
-			func_ov023_021f5b9c(arg0->unknown_37c_, (char*)arg0 + 0x50, 4, arg0);
+	if (wirelessSession->resultFlags_44_ & 1) {
+		((SafeAllocator*)wirelessSession)->ResetAllocatorPointer();
+		void* heapBlock = wirelessSession->pParentAllocator_28_->Allocate(0xf000);
+		if (heapBlock != 0) {
+			((SafeAllocator*)wirelessSession)->CreateTypeA(heapBlock, 0xf000);
+			((SafeAllocator*)wirelessSession)->Reset();
+			func_ov023_021f5b9c(wirelessSession->pBuffer_37c_, (char*)wirelessSession + 0x50, 4, wirelessSession);
 		}
-		var3 = ((SafeAllocator*)arg0)->GetSignedAllocator();
-		if (var3 != 0) {
-			((SafeAllocator*)arg0)->Destroy();
-			arg0->unknown_28_->Free(var3);
+		allocatorHeader = ((SafeAllocator*)wirelessSession)->GetSignedAllocator();
+		if (allocatorHeader != 0) {
+			((SafeAllocator*)wirelessSession)->Destroy();
+			wirelessSession->pParentAllocator_28_->Free(allocatorHeader);
 		}
 	}
-	if ((arg0->unknown_374_ & 0x20) == 0) {
+	if ((wirelessSession->modeFlags_374_ & 0x20) == 0) {
 		ClearGlobalFlags_020466f4(func_020d6c00(), 0x80);
 	}
-	arg0->unknown_30_ = 1;
+	wirelessSession->isFinished_30_ = 1;
 	return 2;
 }

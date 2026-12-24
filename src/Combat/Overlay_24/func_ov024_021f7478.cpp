@@ -190,7 +190,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* func_ov024_021f69b4(char* arg0, int arg1);
 extern "C" int CountPanelAbilities_ov000_021719c0(struct Struct_ov000_02171968* panel);
-extern "C" void func_ov000_0217c32c(void* arg0);
+extern "C" void UpdatePanelUsableAbilities_ov000_0217c32c(void* panel);
 extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
 extern "C" struct Struct_ov024_021f7478* GetPanelAbility_ov000_0217199c(void* panel, int index);
 extern "C" int CountPanelSpells_ov000_02171698(struct Struct_ov000_02171640* panel);
@@ -370,7 +370,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     int count = CountPanelAbilities_ov000_021719c0((struct Struct_ov000_02171968*)panel);
     if (count > 0) {
         if (data_ov024_02200154[tacticAI->memberIndex_4_] == 0) {
-            func_ov000_0217c32c(panel);
+            UpdatePanelUsableAbilities_ov000_0217c32c(panel);
             data_ov024_02200154[tacticAI->memberIndex_4_] = 1;
         }
         for (int i = 0; i < count; i++) {

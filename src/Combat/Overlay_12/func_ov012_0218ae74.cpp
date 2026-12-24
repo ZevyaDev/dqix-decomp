@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern int gPageTag_ov012_0218b312;
-extern "C" int func_02099304(const char* arg0, int arg1, int arg2, int arg3, void* arg4, int arg5, int arg6, void* arg7, void* arg8);
+extern "C" int BuildProfileText_02099304(const char* profile, int profileName, int profileScript, int profileScriptSize, void* profileText, int bufferSize, int profileTextFlags, void* locationText, void* titleText);
 
 // USA: func_ov012_0218ae74
 extern "C" ARM int func_ov012_0218ae74(unsigned char* arg0, const char* arg1) {
@@ -11,7 +11,7 @@ extern "C" ARM int func_ov012_0218ae74(unsigned char* arg0, const char* arg1) {
 
     memset(*(void**)(arg0 + 0x1374), 0, 0x960);
 
-    func_02099304(arg1, *(int*)(arg0 + 0x13b0), *(int*)(arg0 + 0x13b4), *(int*)(arg0 + 0x13b8),
+    BuildProfileText_02099304(arg1, *(int*)(arg0 + 0x13b0), *(int*)(arg0 + 0x13b4), *(int*)(arg0 + 0x13b8),
                   *(void**)(arg0 + 0x1374), 0x960, 0, arg0 + 0x1440, arg0 + 0x1400);
 
     char* var1 = (char*)*(void**)(arg0 + 0x1374);

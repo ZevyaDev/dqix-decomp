@@ -66,16 +66,16 @@ struct Struct_ov009_021842a0_2 {
     SafeAllocator* pArchiveAllocators_b8_;
 #if !defined(jpn)
     void* unknown_bc_;
-    void* unknown_c0_;
+    void* pKeyboard_c0_;
     void* unknown_c4_;
 #endif
     char unknown_c8_[0x18];
     StringTable_0201099c_14 stringList_e0_;
     void* unknown_f8_;
 #if defined(jpn)
-    char unknown_fc_[0x20];
+    char bannedWordChecker_fc_[0x20];
 #else
-    char unknown_fc_[0x3c];
+    char bannedWordChecker_fc_[0x3c];
 #endif
     BGLayer_02020cb8 unknown_138_[6];
     TextWindowManager_0205cfd4 unknown_1f8_[2];
@@ -99,13 +99,13 @@ struct Struct_ov009_021842a0_2 {
     char camera_924_[0x2c8];
     KeyMenuCursor_0205bef8 unknown_bec_;
     Struct_ov009_021847c4 unknown_c2c_;
-    short unknown_c4c_;
-    short unknown_c4e_;
-    short unknown_c50_;
-    short unknown_c52_;
+    short cursorX_c4c_;
+    short cursorY_c4e_;
+    short cursorWidth_c50_;
+    short cursorHeight_c52_;
     short unknown_c54_;
     short unknown_c56_;
-    signed char unknown_c58_;
+    signed char step_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
     int loadTaskIds_c5c_[3];
@@ -117,8 +117,8 @@ struct Struct_ov009_021842a0_2 {
     void* pMemberData_d88_;
     int unknown_d8c_;
     int unknown_d90_;
-    unsigned char unknown_d94_;
-    unsigned char unknown_d95_;
+    unsigned char loadState_d94_;
+    unsigned char isCompanion_d95_;
     short unknown_d96_;
     short fadeTicks_d98_;
     char unknown_d9a_[2];
@@ -142,7 +142,7 @@ struct Struct_ov009_021842a0_2 {
 #else
     char** unknown_db0_;
     unsigned char unknown_db4_;
-    unsigned char unknown_db5_;
+    unsigned char keyboardEvent_db5_;
     unsigned char unknown_db6_;
     char unknown_db7_;
 #endif
@@ -151,8 +151,8 @@ struct Struct_ov009_021842a0_2 {
 // USA: func_ov009_0218454c
 extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1, int arg2)
 {
-    arg0->unknown_d95_ = arg2;
-    if (arg0->unknown_d95_ == 1)
+    arg0->isCompanion_d95_ = arg2;
+    if (arg0->isCompanion_d95_ == 1)
         SetGlobalFlags_020466e4(func_020d6c00(), 0xf);
     arg0->unknown_0_[0].ResetAllocatorPointer();
     arg0->unknown_0_[1].ResetAllocatorPointer();
@@ -168,13 +168,13 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_b4_ = NULL;
     arg0->pArchiveAllocators_b8_ = NULL;
 #if !defined(jpn)
-    arg0->unknown_c0_ = NULL;
+    arg0->pKeyboard_c0_ = NULL;
     arg0->unknown_c4_ = NULL;
 #endif
     func_020de848(&arg0->unknown_c8_);
     ((StringList*)(&arg0->stringList_e0_))->Reset();
     arg0->unknown_f8_ = NULL;
-    func_ov009_021847ec(&arg0->unknown_fc_);
+    func_ov009_021847ec(&arg0->bannedWordChecker_fc_);
     ((BGLayer*)(&arg0->unknown_138_[0]))->Reset();
     ((BGLayer*)(&arg0->unknown_138_[1]))->Reset();
     ((BGLayer*)(&arg0->unknown_138_[2]))->Reset();
@@ -205,20 +205,20 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->effectModel_cd8_.Initialize();
     InitKeyMenuCursor_0205bef8(&arg0->unknown_bec_);
     func_ov009_021847c4(&arg0->unknown_c2c_);
-    arg0->unknown_c4c_ = -1;
-    arg0->unknown_c4e_ = -1;
-    arg0->unknown_c50_ = -1;
-    arg0->unknown_c52_ = -1;
+    arg0->cursorX_c4c_ = -1;
+    arg0->cursorY_c4e_ = -1;
+    arg0->cursorWidth_c50_ = -1;
+    arg0->cursorHeight_c52_ = -1;
     arg0->unknown_c54_ = -1;
     arg0->unknown_c56_ = -1;
-    arg0->unknown_c58_ = 0;
+    arg0->step_c58_ = 0;
     arg0->unknown_c59_ = 0;
     arg0->unknown_d84_ = 0;
     arg0->unknown_d85_ = 0;
     arg0->pMemberData_d88_ = NULL;
     arg0->unknown_d8c_ = -1;
     arg0->unknown_d90_ = 0;
-    arg0->unknown_d94_ = 0;
+    arg0->loadState_d94_ = 0;
     arg0->unknown_d96_ = 0;
     arg0->fadeTicks_d98_ = 0;
     memset(&arg0->flags_d9c_, 0, sizeof(arg0->flags_d9c_));

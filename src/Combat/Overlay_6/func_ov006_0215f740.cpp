@@ -88,13 +88,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     char unknown_3b8_[0x70];
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };

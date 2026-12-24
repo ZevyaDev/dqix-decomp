@@ -109,18 +109,18 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     int unknown_3b8_[0x70 / 4];
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
 
-extern "C" void func_ov006_0215fa1c(KrakPotMenu_ov006_02157a60* arg0, int arg1);
+extern "C" void OpenAlchenomiconTitle_ov006_0215fa1c(KrakPotMenu_ov006_02157a60* menu, int isCompletionShown);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov006_0215b1a0(KrakPotMenu_ov006_02157a60* arg0) {
     if (arg0->step_390_ == 0)
     {
         arg0->bgSpriteIndex_397_ = 2;
-        func_ov006_0215fa1c(arg0, 1);
+        OpenAlchenomiconTitle_ov006_0215fa1c(arg0, 1);
         arg0->activeWindowId_36e_ = 8;
         if (arg0->unknown_366_ < 0)
             arg0->unknown_366_ = 0x24;
@@ -211,7 +211,7 @@ extern "C" ARM void func_ov006_0215b1a0(KrakPotMenu_ov006_02157a60* arg0) {
     else if (arg0->step_390_ == 2)
     {
         arg0->bgSpriteIndex_397_ = 2;
-        func_ov006_0215fa1c(arg0, 0);
+        OpenAlchenomiconTitle_ov006_0215fa1c(arg0, 0);
         short var3 = arg0->unknown_366_;
         if (var3 == 0x25)
         {

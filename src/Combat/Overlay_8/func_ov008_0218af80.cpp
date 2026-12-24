@@ -9,7 +9,7 @@
 #include "Resource/GameResources.h"
 
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
-extern "C" void func_ov008_021843f8(void* arg0);
+extern "C" void InitBattleRecords_ov008_021843f8(void* battleRecords);
 extern "C" void func_ov008_021842a0(void* arg0, void* arg1);
 extern "C" void func_ov008_02184a3c(char* arg0, unsigned char arg1);
 extern "C" void SuspendMapDisplay_020dc2bc();
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov008_0218af80(Struct_ov008_0218af80* arg0) {
     GameResources* var0 = GetGameResources();
     if (arg0->unknown_e9c_ == 0 && arg0->unknown_ec0_1_ && !IsBrightnessTransitionActive(var0)) {
         LoadOverlay_020a1940(OVERLAY_ID(8));
-        func_ov008_021843f8(arg0->unknown_2a8_);
+        InitBattleRecords_ov008_021843f8(arg0->unknown_2a8_);
         arg0->unknown_dcc_ = 1;
         func_ov008_021842a0(arg0->unknown_2a8_, arg0->unknown_228_);
         func_ov008_02184a3c(arg0->unknown_2a8_, 1);

@@ -16,7 +16,7 @@ struct Struct_ov012_02187320
     int unknown_99c_;
     int messageState_9a0_;
     char unknown_9a4_[R(0x17de,0x19ae) - R(0x874,0x9a4)];
-    unsigned char unknown_19ae_;
+    unsigned char nextPageMarkerCounter_19ae_;
 };
 
 struct Struct_ov012_02187320_2
@@ -31,23 +31,23 @@ struct Struct_ov012_02187320_2
     unsigned int unknown_3_4_ : 1;
     unsigned int unknown_3_5_ : 1;
     unsigned int unknown_3_6_ : 1;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int isAgeShown_3_7_ : 1;
 };
 
 struct Struct_ov012_02187320_3
 {
     char unknown_0_[R(0x90,0xac)];
-    char unknown_ac_[R(0x1314,0x133c) - R(0x90,0xac)];
-    char unknown_133c_[R(0x1340,0x1370) - R(0x1314,0x133c)];
+    char windowManager_ac_[R(0x1314,0x133c) - R(0x90,0xac)];
+    char stringList_133c_[R(0x1340,0x1370) - R(0x1314,0x133c)];
     unsigned char step_1370_;
     unsigned char activeWindowId_1371_;
     char unknown_1372_[R(0x1368,0x13a0) - R(0x1342,0x1372)];
     unsigned char isCursorShown_13a0_;
     char unknown_13a1_[R(0x1370,0x13a8) - R(0x1369,0x13a1)];
-    signed char unknown_13a8_;
-    signed char unknown_13a9_;
+    signed char pressedArrowIndex_13a8_;
+    signed char arrowRepeatCount_13a9_;
     char unknown_13aa_[R(0x1450,0x13f8) - R(0x1372,0x13aa)];
-    unsigned int unknown_13f8_;
+    unsigned int cursorIndex_13f8_;
 };
 
 struct StringList_02072a68_2;
@@ -89,118 +89,118 @@ static inline Struct_ov012_02187320_2* inline_ov012_02187320(GameState* arg0)
     return (Struct_ov012_02187320_2*)((char*)arg0 + R(0x543c,0x569c));
 }
 
-// USA: func_ov012_02187320
-extern "C" ARM void func_ov012_02187320(Struct_ov012_02187320_3* arg0)
+// USA: UpdateProfileAgeSecretPrompt_ov012_02187320
+extern "C" ARM void UpdateProfileAgeSecretPrompt_ov012_02187320(Struct_ov012_02187320_3* profileMenu)
 {
-    Struct_ov012_02187320* var0 = GetMessageWindow_020421a0();
-    int var1 = var0->messageState_9a0_;
-    if (var1 == 3)
-        var0->unknown_19ae_ = 0;
-    if (arg0->step_1370_ == 0)
+    Struct_ov012_02187320* messageWindow = GetMessageWindow_020421a0();
+    int messageState = messageWindow->messageState_9a0_;
+    if (messageState == 3)
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
+    if (profileMenu->step_1370_ == 0)
     {
 #if defined(jpn)
-        StartMessage_0204500c(var0, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, 0xf), 0);
+        StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 0xf), 0);
 #else
-        StartMessage_0204500c(var0, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, 0xf), 0, 0xe3);
+        StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 0xf), 0, 0xe3);
 #endif
-        var0->isOpen_998_ = 1;
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
-        arg0->step_1370_ = 10;
+        messageWindow->isOpen_998_ = 1;
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)profileMenu->windowManager_ac_, 1);
+        profileMenu->step_1370_ = 10;
         return;
     }
-    else if (arg0->step_1370_ == 1)
+    else if (profileMenu->step_1370_ == 1)
     {
-        if (var1 == 0 || var1 == 3)
-            arg0->step_1370_++;
+        if (messageState == 0 || messageState == 3)
+            profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->step_1370_ == 2)
+    else if (profileMenu->step_1370_ == 2)
     {
-        arg0->isCursorShown_13a0_ = 0;
-        arg0->unknown_13f8_ = 0;
-        SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_ac_, 0, 2);
-        ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_02189f38((char*)arg0);
+        profileMenu->isCursorShown_13a0_ = 0;
+        profileMenu->cursorIndex_13f8_ = 0;
+        SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)profileMenu->windowManager_ac_, 0, 2);
+        ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
+        func_ov012_02189f38((char*)profileMenu);
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 5, 0);
-        arg0->step_1370_++;
+        profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->step_1370_ == 3)
+    else if (profileMenu->step_1370_ == 3)
     {
-        arg0->isCursorShown_13a0_ = 1;
-        arg0->unknown_13f8_ = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_ac_);
-        int var2 = 0;
-        if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0) || IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)arg0))
+        profileMenu->isCursorShown_13a0_ = 1;
+        profileMenu->cursorIndex_13f8_ = GetCursorIndex_0205d794((Struct_0205c570*)profileMenu->windowManager_ac_);
+        int isAnswered = 0;
+        if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu) || IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)profileMenu))
         {
-            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
+            func_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            Struct_ov012_02187320_2* var3 = inline_ov012_02187320(GameState::GetInstance());
-            switch (arg0->unknown_13f8_)
+            Struct_ov012_02187320_2* profile = inline_ov012_02187320(GameState::GetInstance());
+            switch (profileMenu->cursorIndex_13f8_)
             {
                 case 1:
-                    var3->unknown_3_7_ = 1;
+                    profile->isAgeShown_3_7_ = 1;
                     break;
                 case 0:
-                    var3->unknown_3_7_ = 0;
+                    profile->isAgeShown_3_7_ = 0;
                     break;
             }
-            if (IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)arg0))
-                var3->unknown_3_7_ = 1;
+            if (IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)profileMenu))
+                profile->isAgeShown_3_7_ = 1;
 #if defined(jpn)
-            func_ov012_0218adac(arg0, 0, -1);
+            func_ov012_0218adac(profileMenu, 0, -1);
 #else
     #if defined(jpn)
-        func_ov012_0218adac(arg0, 0, -1);
+        func_ov012_0218adac(profileMenu, 0, -1);
 #else
-        func_ov012_0218adac(arg0, 0, -1, 0);
+        func_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
 #endif
-            var2 = 1;
+            isAnswered = 1;
         }
-        if (!var2)
+        if (!isAnswered)
             return;
-        Struct_ov012_02187320* var4 = GetMessageWindow_020421a0();
-        int var5 = var4->isOpen_998_ == 0 ? 1 : 0;
-        if (!var5)
-            ResetMessageWindow_02043204((char*)var4);
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
-        arg0->step_1370_++;
+        Struct_ov012_02187320* openMessageWindow = GetMessageWindow_020421a0();
+        int isMessageClosed = openMessageWindow->isOpen_998_ == 0 ? 1 : 0;
+        if (!isMessageClosed)
+            ResetMessageWindow_02043204((char*)openMessageWindow);
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)profileMenu->windowManager_ac_, 1);
+        profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->step_1370_ == 4)
+    else if (profileMenu->step_1370_ == 4)
     {
-        arg0->step_1370_++;
+        profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->step_1370_ == 5)
+    else if (profileMenu->step_1370_ == 5)
     {
-        arg0->step_1370_++;
+        profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->step_1370_ == 6)
+    else if (profileMenu->step_1370_ == 6)
     {
-        arg0->activeWindowId_1371_ = 1;
-        ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_0218943c(arg0);
-        arg0->isCursorShown_13a0_ = 1;
-        arg0->unknown_13a8_ = -1;
-        arg0->unknown_13a9_ = 0;
-        arg0->step_1370_ = 1;
+        profileMenu->activeWindowId_1371_ = 1;
+        ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
+        func_ov012_0218943c(profileMenu);
+        profileMenu->isCursorShown_13a0_ = 1;
+        profileMenu->pressedArrowIndex_13a8_ = -1;
+        profileMenu->arrowRepeatCount_13a9_ = 0;
+        profileMenu->step_1370_ = 1;
         return;
     }
-    else if (arg0->step_1370_ == 10 && var0->isOpen_998_ == 0)
+    else if (profileMenu->step_1370_ == 10 && messageWindow->isOpen_998_ == 0)
     {
-        Struct_ov012_02187320_2* var6 = inline_ov012_02187320(GameState::GetInstance());
-        if (GetMessageChoice_020457e0(var0) == 0)
-            var6->unknown_3_7_ = 0;
+        Struct_ov012_02187320_2* answeredProfile = inline_ov012_02187320(GameState::GetInstance());
+        if (GetMessageChoice_020457e0(messageWindow) == 0)
+            answeredProfile->isAgeShown_3_7_ = 0;
         else
-            var6->unknown_3_7_ = 1;
+            answeredProfile->isAgeShown_3_7_ = 1;
 #if defined(jpn)
-        func_ov012_0218adac(arg0, 0, -1);
+        func_ov012_0218adac(profileMenu, 0, -1);
 #else
-        func_ov012_0218adac(arg0, 0, -1, 0);
+        func_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
-        arg0->step_1370_ = 5;
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)profileMenu->windowManager_ac_, 1);
+        profileMenu->step_1370_ = 5;
     }
 }

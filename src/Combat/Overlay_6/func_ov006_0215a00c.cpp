@@ -9,9 +9,9 @@ struct MenuLayout_02080f8c;
 struct Struct_ov006_02159fb0;
 struct Struct_ov006_0215a00c;
 #if defined(jpn)
-struct Struct_ov006_0215a00c_2 { char unknown_0_[0x134]; char* unknown_134_; };
+struct Struct_ov006_0215a00c_2 { char unknown_0_[0x134]; char* pName_134_; };
 #else
-struct Struct_ov006_0215a00c_2 { char unknown_0_[4]; short unknown_4_; };
+struct Struct_ov006_0215a00c_2 { char unknown_0_[4]; short partyMemberIndex_4_; };
 #endif
 struct Struct_0207d538 { int unknown_0_[3]; };
 
@@ -28,22 +28,22 @@ struct MessageWindow_020465c0 {
 };
 
 struct Struct_01ff8b48_23 { char unknown_0_[0x7c]; };
-struct Struct_ov006_0215a00c_3 { char unknown_0_[5]; signed char unknown_5_0_:6; };
+struct Struct_ov006_0215a00c_3 { char unknown_0_[5]; signed char codeLength_5_0_:6; };
 
 struct Struct_ov006_0215a00c_4 {
     char unknown_0_[0x4c];
-    int unknown_4c_;
+    int tickCount_4c_;
     char unknown_50_[0x78 - 0x50];
-    short unknown_78_[3];
-    short unknown_7e_;
-    unsigned short unknown_80_;
-    short unknown_82_;
+    short ingredientIds_78_[3];
+    short messageId_7e_;
+    unsigned short shownLength_80_;
+    short recipeChance_82_;
     char unknown_84_[3];
-    unsigned char unknown_87_;
+    unsigned char batchCount_87_;
     char unknown_88_[0x92 - 0x88];
-    unsigned char unknown_92_;
+    unsigned char messageStep_92_;
     char unknown_93_[1];
-    unsigned short unknown_94_;
+    unsigned short flags_94_;
     char unknown_96_[2];
 };
 
@@ -51,26 +51,26 @@ struct Struct_ov006_0215a00c_5 {
 #if defined(jpn)
     char unknown_4_[0xc];
 #else
-    int unknown_0_;
+    int typingProgress_0_;
     char unknown_4_[0x10];
 #endif
-    void* unknown_14_;
+    void* pMenuLayout_14_;
     char unknown_18_[0x1c];
-    int unknown_34_;
+    int pRecipe_34_;
 #if defined(jpn)
     char unknown_38_[0x11c];
 #else
     char unknown_38_[0x158 - 0x38];
 #endif
-    struct Struct_0201099c_3 unknown_158_;
+    struct Struct_0201099c_3 stringList_158_;
     char unknown_160_[0x170 - 0x160];
 #if defined(jpn)
-    struct Struct_0201099c_3 unknown_170_;
+    struct Struct_0201099c_3 itemNames_170_;
     char unknown_16c_[0x80];
 #else
-    struct Struct_01ff8b48_23 unknown_170_;
+    struct Struct_01ff8b48_23 itemNames_170_;
 #endif
-    short unknown_1ec_;
+    short nounId_1ec_;
     char unknown_1ee_[0x300 - 0x1ee];
     struct Struct_ov006_0215a00c_4 unknown_300_;
     char unknown_398_[0x3b0 - 0x398];
@@ -98,202 +98,202 @@ extern char data_ov006_021615c8[];
 extern char data_ov006_021615cb[];
 #endif
 
-// USA: func_ov006_0215a00c
-extern "C" ARM void func_ov006_0215a00c(struct Struct_ov006_0215a00c_5* arg0) {
-    char var0[0x400];
-    struct Struct_0207d538 var1;
+// USA: TypeKrakPotMessage_ov006_0215a00c
+extern "C" ARM void TypeKrakPotMessage_ov006_0215a00c(struct Struct_ov006_0215a00c_5* menu) {
+    char shownText[0x400];
+    struct Struct_0207d538 leaderNoun;
     int var2;
 
-    unsigned char var3 = arg0->unknown_300_.unknown_92_;
-    if (var3 == 0) {
-        if (arg0->unknown_300_.unknown_94_ & 0x20) {
-            ShowMenuLayoutWindow_02080c20((struct MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
-            OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, 0);
+    unsigned char messageStep = menu->unknown_300_.messageStep_92_;
+    if (messageStep == 0) {
+        if (menu->unknown_300_.flags_94_ & 0x20) {
+            ShowMenuLayoutWindow_02080c20((struct MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
+            OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0);
         }
-        arg0->unknown_300_.unknown_94_ &= ~0x20;
-        arg0->unknown_300_.unknown_80_ = 0;
-        if (((int)((StringList*)(&arg0->unknown_158_))->GetString(arg0->unknown_300_.unknown_7e_)) == 0) {
-            arg0->unknown_300_.unknown_7e_ = -1;
+        menu->unknown_300_.flags_94_ &= ~0x20;
+        menu->unknown_300_.shownLength_80_ = 0;
+        if (((int)((StringList*)(&menu->stringList_158_))->GetString(menu->unknown_300_.messageId_7e_)) == 0) {
+            menu->unknown_300_.messageId_7e_ = -1;
         }
-        arg0->messageTextSoundMode_3b0_ = -1;
-        arg0->unknown_300_.unknown_92_ = arg0->unknown_300_.unknown_92_ + 1;
+        menu->messageTextSoundMode_3b0_ = -1;
+        menu->unknown_300_.messageStep_92_ = menu->unknown_300_.messageStep_92_ + 1;
         return;
     }
-    if (var3 == 1) {
-        struct MessageWindow_020465c0* var4 = GetMessageWindow_020421a0();
-        char* var5 = var4->pTextBuffer_5c_;
+    if (messageStep == 1) {
+        struct MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
+        char* textBuffer = messageWindow->pTextBuffer_5c_;
 #if defined(jpn)
-        memset(var5, 0, 0x800);
+        memset(textBuffer, 0, 0x800);
 #else
-        memset(var5, 0, 0x960);
+        memset(textBuffer, 0, 0x960);
 #endif
-        ClearMessageParams_02046380(var4);
+        ClearMessageParams_02046380(messageWindow);
 
-        unsigned short var6 = 0;
-        if (arg0->unknown_34_ != 0) {
+        unsigned short roundedChance = 0;
+        if (menu->pRecipe_34_ != 0) {
 #if defined(jpn)
-            SetMessageString_02046574(var4, 0, (char*)((int)((StringList*)(&arg0->unknown_170_))->GetString(arg0->unknown_1ec_)));
+            SetMessageString_02046574(messageWindow, 0, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->nounId_1ec_)));
 #else
-            void* var7 = FindNounInTable_020e5294(&arg0->unknown_170_, arg0->unknown_1ec_);
-            if (var7 != 0) {
-                var4->pItemNoun_18_ = var7;
+            void* itemNoun = FindNounInTable_020e5294(&menu->itemNames_170_, menu->nounId_1ec_);
+            if (itemNoun != 0) {
+                messageWindow->pItemNoun_18_ = itemNoun;
             }
 #endif
-            var6 = (unsigned short)((arg0->unknown_300_.unknown_82_ / 10) * 10);
+            roundedChance = (unsigned short)((menu->unknown_300_.recipeChance_82_ / 10) * 10);
         }
-        SetMessageNumber_020465c0(var4, 0, arg0->unknown_300_.unknown_87_);
-        SetMessageNumber_020465c0(var4, 1, var6);
+        SetMessageNumber_020465c0(messageWindow, 0, menu->unknown_300_.batchCount_87_);
+        SetMessageNumber_020465c0(messageWindow, 1, roundedChance);
 
-        struct Struct_ov006_0215a00c_2* var8 = (struct Struct_ov006_0215a00c_2*)((GameState*)((struct Struct_ov006_0215a00c*)GameState::GetInstance()))->GetUnknownGameObject();
-        if (var8 != 0) {
+        struct Struct_ov006_0215a00c_2* currentLeader = (struct Struct_ov006_0215a00c_2*)((GameState*)((struct Struct_ov006_0215a00c*)GameState::GetInstance()))->GetUnknownGameObject();
+        if (currentLeader != 0) {
 #if defined(jpn)
-            SetMessageString_02046574(var4, 1, var8->unknown_134_);
+            SetMessageString_02046574(messageWindow, 1, currentLeader->pName_134_);
 #else
-            InitPartyMemberNoun_020e4bf4(&var1, var8->unknown_4_);
-            var4->unknown_0_ = &var1;
+            InitPartyMemberNoun_020e4bf4(&leaderNoun, currentLeader->partyMemberIndex_4_);
+            messageWindow->unknown_0_ = &leaderNoun;
 #endif
         }
 
 #if defined(jpn)
-        SetMessageString_02046574(var4, 2, (char*)((int)((StringList*)(&arg0->unknown_170_))->GetString(arg0->unknown_300_.unknown_78_[0])));
-        SetMessageString_02046574(var4, 3, (char*)((int)((StringList*)(&arg0->unknown_170_))->GetString(arg0->unknown_300_.unknown_78_[1])));
-        SetMessageString_02046574(var4, 4, (char*)((int)((StringList*)(&arg0->unknown_170_))->GetString(arg0->unknown_300_.unknown_78_[2])));
+        SetMessageString_02046574(messageWindow, 2, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->unknown_300_.ingredientIds_78_[0])));
+        SetMessageString_02046574(messageWindow, 3, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->unknown_300_.ingredientIds_78_[1])));
+        SetMessageString_02046574(messageWindow, 4, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->unknown_300_.ingredientIds_78_[2])));
 #else
-        short* var9 = (short*)data_ov006_0215ffd2;
+        short* ingredientMessageIds = (short*)data_ov006_0215ffd2;
         for (var2 = 0; ; var2++) {
-            short var10 = *var9;
-            if (var10 < 0) break;
-            if (var10 == arg0->unknown_300_.unknown_7e_) {
-                void* var11 = FindNounInTable_020e5294(&arg0->unknown_170_, arg0->unknown_300_.unknown_78_[var2]);
-                if (var11 != 0) {
-                    var4->pItemNoun_18_ = var11;
+            short ingredientMessageId = *ingredientMessageIds;
+            if (ingredientMessageId < 0) break;
+            if (ingredientMessageId == menu->unknown_300_.messageId_7e_) {
+                void* ingredientNoun = FindNounInTable_020e5294(&menu->itemNames_170_, menu->unknown_300_.ingredientIds_78_[var2]);
+                if (ingredientNoun != 0) {
+                    messageWindow->pItemNoun_18_ = ingredientNoun;
                 }
                 break;
             }
-            var9++;
+            ingredientMessageIds++;
         }
 #endif
 
-        const char* var12 = (const char*)((int)((StringList*)(&arg0->unknown_158_))->GetString(arg0->unknown_300_.unknown_7e_));
+        const char* text = (const char*)((int)((StringList*)(&menu->stringList_158_))->GetString(menu->unknown_300_.messageId_7e_));
 #if defined(jpn)
-        func_020474a8(var4, 0xc, var12, var5);
+        func_020474a8(messageWindow, 0xc, text, textBuffer);
 #else
-        func_02046608(var4, 0xc, var12, var5, 0xe3, 0, 1);
+        func_02046608(messageWindow, 0xc, text, textBuffer, 0xe3, 0, 1);
 #endif
 
-        char* var13 = var5 + arg0->unknown_300_.unknown_80_;
-        unsigned short var14 = arg0->unknown_300_.unknown_80_;
+        char* textCursor = textBuffer + menu->unknown_300_.shownLength_80_;
+        unsigned short shownLength = menu->unknown_300_.shownLength_80_;
 #if defined(jpn)
-        unsigned int var16 = arg0->unknown_300_.unknown_4c_;
-        unsigned int var17;
-        for (var17 = 0; var17 < var16; var17++) {
-            if (*var13 == 0) break;
-            unsigned short var24 = 0;
-            if (*var13 == 0x5b) {
-                int var25 = 0;
-                int var26 = 0;
-                while (*var13 != 0) {
-                    if (*var13 == 0x2f) {
-                        var13++;
-                        var24++;
-                        var25 = 1;
+        unsigned int charactersToAdd = menu->unknown_300_.tickCount_4c_;
+        unsigned int i;
+        for (i = 0; i < charactersToAdd; i++) {
+            if (*textCursor == 0) break;
+            unsigned short bracketLength = 0;
+            if (*textCursor == 0x5b) {
+                int hasSlash = 0;
+                int hasClosingBracket = 0;
+                while (*textCursor != 0) {
+                    if (*textCursor == 0x2f) {
+                        textCursor++;
+                        bracketLength++;
+                        hasSlash = 1;
                         break;
                     }
-                    unsigned char var27 = *(unsigned char*)var13;
-                    if ((var27 >= 0x81 && var27 <= 0x9f) || (var27 >= 0xe0 && var27 <= 0xea)) {
-                        var13++;
-                        var24++;
+                    unsigned char bracketCharacter = *(unsigned char*)textCursor;
+                    if ((bracketCharacter >= 0x81 && bracketCharacter <= 0x9f) || (bracketCharacter >= 0xe0 && bracketCharacter <= 0xea)) {
+                        textCursor++;
+                        bracketLength++;
                     }
-                    var13++;
-                    var24++;
+                    textCursor++;
+                    bracketLength++;
                 }
-                if (var25) {
-                    while (*var13 != 0) {
-                        if (*var13 == 0x5d) {
-                            var24++;
-                            var26 = 1;
+                if (hasSlash) {
+                    while (*textCursor != 0) {
+                        if (*textCursor == 0x5d) {
+                            bracketLength++;
+                            hasClosingBracket = 1;
                             break;
                         }
-                        unsigned char var28 = *(unsigned char*)var13;
-                        if ((var28 >= 0x81 && var28 <= 0x9f) || (var28 >= 0xe0 && var28 <= 0xea)) {
-                            var13++;
-                            var24++;
+                        unsigned char bracketCharacter = *(unsigned char*)textCursor;
+                        if ((bracketCharacter >= 0x81 && bracketCharacter <= 0x9f) || (bracketCharacter >= 0xe0 && bracketCharacter <= 0xea)) {
+                            textCursor++;
+                            bracketLength++;
                         }
-                        var13++;
-                        var24++;
+                        textCursor++;
+                        bracketLength++;
                     }
                 }
-                if (var25 && var26) {
-                    var14 += var24;
+                if (hasSlash && hasClosingBracket) {
+                    shownLength += bracketLength;
                     break;
                 }
             }
-            unsigned char var29 = *(unsigned char*)var13;
-            if ((var29 >= 0x81 && var29 <= 0x9f) || (var29 >= 0xe0 && var29 <= 0xea)) {
-                var13++;
-                var14++;
+            unsigned char character = *(unsigned char*)textCursor;
+            if ((character >= 0x81 && character <= 0x9f) || (character >= 0xe0 && character <= 0xea)) {
+                textCursor++;
+                shownLength++;
             }
-            var13++;
-            var14++;
+            textCursor++;
+            shownLength++;
         }
 #else
-        int var15 = arg0->unknown_0_ >> 4;
-        arg0->unknown_0_ += (arg0->unknown_300_.unknown_4c_ << 4);
-        var2 = arg0->unknown_0_ >> 4;
-        int var16 = var2 - var15;
-        if (arg0->unknown_0_ >= 0xffffff) {
-            arg0->unknown_0_ = 0;
+        int previousProgress = menu->typingProgress_0_ >> 4;
+        menu->typingProgress_0_ += (menu->unknown_300_.tickCount_4c_ << 4);
+        var2 = menu->typingProgress_0_ >> 4;
+        int charactersToAdd = var2 - previousProgress;
+        if (menu->typingProgress_0_ >= 0xffffff) {
+            menu->typingProgress_0_ = 0;
         }
 
-        int var17 = 0;
+        int i = 0;
         int var18 = 1;
-        while (var17 < var16) {
-            signed char var19 = ((signed char*)var13)[0];
-            if (var19 == 0) break;
-            signed char var20 = 1;
-            if (var19 == 0x5c && ((signed char*)var13)[1] == 0x6e) {
-                var13 += 2;
-                var14 += 2;
+        while (i < charactersToAdd) {
+            signed char character = ((signed char*)textCursor)[0];
+            if (character == 0) break;
+            signed char codeLength = 1;
+            if (character == 0x5c && ((signed char*)textCursor)[1] == 0x6e) {
+                textCursor += 2;
+                shownLength += 2;
             } else {
-                Struct_ov006_0215a00c_3* var21 = (Struct_ov006_0215a00c_3*)FindFontGlyph_0204254c((int)var13, 1);
-                if (var21 != 0) {
-                    var20 = var21->unknown_5_0_;
+                Struct_ov006_0215a00c_3* glyph = (Struct_ov006_0215a00c_3*)FindFontGlyph_0204254c((int)textCursor, 1);
+                if (glyph != 0) {
+                    codeLength = glyph->codeLength_5_0_;
                 }
-                var13 += var20;
-                var14 = (unsigned short)(var14 + var20);
+                textCursor += codeLength;
+                shownLength = (unsigned short)(shownLength + codeLength);
             }
-            var17++;
+            i++;
         }
 #endif
-        if (arg0->unknown_300_.unknown_80_ >= var14) {
-            arg0->unknown_300_.unknown_7e_ = -1;
+        if (menu->unknown_300_.shownLength_80_ >= shownLength) {
+            menu->unknown_300_.messageId_7e_ = -1;
         }
-        arg0->unknown_300_.unknown_80_ = var14;
-        __clear(var0, 0x400);
-        memcpy(var0, var5, var14);
-        SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)arg0->unknown_14_, 1, (int)var0);
-        OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, 1);
-        ShowMenuLayoutWindow_02080c20((struct MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1);
+        menu->unknown_300_.shownLength_80_ = shownLength;
+        __clear(shownText, 0x400);
+        memcpy(shownText, textBuffer, shownLength);
+        SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)menu->pMenuLayout_14_, 1, (int)shownText);
+        OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 1);
+        ShowMenuLayoutWindow_02080c20((struct MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1);
 #if defined(jpn)
-        if (strstr(var0, data_ov006_021615c8) != 0) {
-            arg0->messageTextSoundMode_3b0_ = 1;
-        } else if (strstr(var0, data_ov006_021615cb) != 0) {
-            arg0->messageTextSoundMode_3b0_ = -1;
+        if (strstr(shownText, data_ov006_021615c8) != 0) {
+            menu->messageTextSoundMode_3b0_ = 1;
+        } else if (strstr(shownText, data_ov006_021615cb) != 0) {
+            menu->messageTextSoundMode_3b0_ = -1;
         }
 #else
-        arg0->messageTextSoundMode_3b0_ = 1;
+        menu->messageTextSoundMode_3b0_ = 1;
 
-        short* var22 = (short*)data_ov006_0215ffea;
+        short* silentMessageIds = (short*)data_ov006_0215ffea;
         for (;;) {
-            short var23 = *var22;
-            if (var23 < 0) break;
-            if (var23 == arg0->unknown_300_.unknown_7e_) {
-                arg0->messageTextSoundMode_3b0_ = -1;
+            short silentMessageId = *silentMessageIds;
+            if (silentMessageId < 0) break;
+            if (silentMessageId == menu->unknown_300_.messageId_7e_) {
+                menu->messageTextSoundMode_3b0_ = -1;
                 break;
             }
-            var22++;
+            silentMessageIds++;
         }
 #endif
-        func_ov006_02159fb0((struct Struct_ov006_02159fb0*)arg0);
+        func_ov006_02159fb0((struct Struct_ov006_02159fb0*)menu);
     }
 }

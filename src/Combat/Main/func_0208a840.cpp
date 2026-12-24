@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" int func_0208a03c(void* arg0, int arg1, int arg2, int* arg3, int arg4);
+extern "C" int TryChooseEnemyActionSlot_0208a03c(void* actionChooser, int slotIndex, int actorIndex, int* targetCount, int targetIndices);
 extern "C" int CollectEnemyActionTargets_ov000_02154a04(int battle, int actorIndex, int actionId, int targetIndices);
 
 // USA: func_0208a840
@@ -23,7 +23,7 @@ extern "C" ARM int func_0208a840(int* arg0, int arg1, int* arg2, int arg3) {
         var4 = *var3;
         *var3 = var4 + 1;
         *var3 = *var3 % 6;
-        if (func_0208a03c(arg0, var4, arg1, arg2, arg3) != 0) {
+        if (TryChooseEnemyActionSlot_0208a03c(arg0, var4, arg1, arg2, arg3) != 0) {
             return *(unsigned short*)(var2 + var4 * 2 + 0x18);
         }
     }

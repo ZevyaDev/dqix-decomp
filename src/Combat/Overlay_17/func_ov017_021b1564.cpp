@@ -91,7 +91,7 @@ extern "C" void PushSubOverlay_020a1ef0(int);
 extern "C" void SetMainScreenOnTop_ov017_021b1ca8(int);
 extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0*, unsigned char);
 extern "C" void func_ov006_02157a60(Struct_ov017_021b1564*);
-extern "C" void func_ov006_021576a0(Struct_ov017_021b1564*, SafeAllocator*, void*);
+extern "C" void AllocateKrakPotMenuBuffers_ov006_021576a0(Struct_ov017_021b1564*, SafeAllocator*, void*);
 extern "C" int UpdateVRAMBankSwitchLoad_02097a04(VRAMBankSwitch_020979c0*);
 extern "C" void SaveMainBGControl_02074af4(void*);
 extern "C" void SaveSubBGControl_02074b64(BGControlSave_02074b64*);
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         InitVRAMBankSwitch_020979c0(task->pBankSwitch_1c_, 2);
         func_ov006_02157a60(data_ov017_021d83ec);
         if (task->isOpenedFromRecordsMenu_49_) data_ov017_021d83ec->flags_394_ |= 2;
-        func_ov006_021576a0(data_ov017_021d83ec, &task->allocator_8_, characterDataBlock->characterData_1000_);
+        AllocateKrakPotMenuBuffers_ov006_021576a0(data_ov017_021d83ec, &task->allocator_8_, characterDataBlock->characterData_1000_);
         ++task->state_48_;
         return;
     } else if (task->state_48_ == 3) {

@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" int func_ov000_02159d94(void* arg0, int arg1);
+extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void* battle, int enemyIndex);
 
 struct Struct_ov024_021f66cc {
 	char unknown_0_[0xc];
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov024_021f66cc(Struct_ov024_021f66cc_2* arg0, void* arg1
 	GetEnemyByIndex_0200fea4(GameState::GetInstance(), arg3);
 	struct Struct_ov024_021f66cc* var0 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)arg2);
 	int var1 = 0;
-	int var2 = func_ov000_02159d94(arg0->unknown_0_, (short)arg3);
+	int var2 = GetEnemyActionChoiceTiming_ov000_02159d94(arg0->unknown_0_, (short)arg3);
 	switch (var2) {
 	case 1:
 		var1 = var0->unknown_c_;

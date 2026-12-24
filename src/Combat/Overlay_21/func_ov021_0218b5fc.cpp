@@ -106,7 +106,7 @@ extern "C" void func_020bbcb4();
 extern "C" void func_ov009_02184ca4(void* arg0);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
 void UpdateAndApplyBrightness(GameResources* resources);
-extern "C" void func_ov009_02184848(void* arg0);
+extern "C" void DestroyCompanionCreation_ov009_02184848(void* menu);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 extern "C" void PlayPendingSound_0203aa08(void* manager);
@@ -250,7 +250,7 @@ extern "C" ARM void RunHeroCreationScene_ov021_0218b5fc(Struct_ov021_0218b5fc* s
         gameState->CalculateDeltaTime(0x411b);
     }
 
-    func_ov009_02184848(scene->pCreationMenu_40_);
+    DestroyCompanionCreation_ov009_02184848(scene->pCreationMenu_40_);
     StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
     StopStream_0203ad88(&gMusicManager_02109bf4, 0, 0);
     PlayPendingSound_0203aa08(&gMusicManager_02109bf4);

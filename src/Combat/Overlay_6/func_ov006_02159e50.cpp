@@ -23,7 +23,7 @@ struct KrakPotMenu_ov006_02157a60 {
     short yesNoTextId_36c_;
     short activeWindowId_36e_;
     char unknown_370_[0xbc];
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
 };
 
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
@@ -38,7 +38,7 @@ extern "C" char gSoundEffectManager_02108760[];
 // USA: func_ov006_02159e50
 extern "C" ARM signed char func_ov006_02159e50(KrakPotMenu_ov006_02157a60* arg0) {
     signed char var0 = 0;
-    arg0->unknown_42c_ = 0;
+    arg0->blinkTimer_42c_ = 0;
     arg0->pCursorTextId_44_ = &arg0->yesNoTextId_36c_;
     if (IsKrakPotConfirmPressed_ov006_02158a28(arg0) || g_keyManager.TestKeysPressed(0x200)) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);

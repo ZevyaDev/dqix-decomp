@@ -24,8 +24,8 @@ struct Struct_ov006_02156f04 {
 };
 
 struct Struct_ov006_021537d0 {
-    short unknown_0_;
-    short unknown_2_;
+    short recipeId_0_;
+    short resultItemId_2_;
     short unknown_4_[3];
     char unknown_a_[0xa];
     short unknown_14_;
@@ -80,7 +80,7 @@ extern "C" ARM unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg
             if (var6 != 0) {
                 if (arg1)
                     var6 = FindAlchemyRecipe_02071d60((Struct_02071d60*)arg0->unknown_14c_, var6->unknown_14_);
-                short var7 = var6->unknown_2_;
+                short var7 = var6->resultItemId_2_;
                 arg0->unknown_17c_[0].unknown_70_ = var7;
                 var3.unknown_0_[0] = var7;
             }

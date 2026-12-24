@@ -18,8 +18,8 @@ extern "C" ARM void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepInd
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 
-extern "C" void* func_ov031_0222ea24(void);
-extern "C" void* func_ov031_0222b644(void);
+extern "C" void* OpenConnectionSettingsPage_ov031_0222ea24(void);
+extern "C" void* OpenAccessPointListPage_ov031_0222b644(void);
 extern "C" void* func_ov031_022340c0(void);
 
 extern void* gTextEntryPage_ov031_02290c94;
@@ -40,12 +40,12 @@ extern "C" ARM void func_ov031_0222d1b8(void) {
     if (var1 == 0) {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 1);
         SetWifiSetupPageArguments_ov031_0222750c(0, var0);
-        SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222ea24);
+        SetWifiSetupFrameHandler_ov031_022274c0((int)OpenConnectionSettingsPage_ov031_0222ea24);
     } else {
         if (*((unsigned char*)gTextEntryPage_ov031_02290c94 + 0x2a) == 0) {
             SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
             SetWifiSetupPageArguments_ov031_0222750c(1, 0);
-            SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222b644);
+            SetWifiSetupFrameHandler_ov031_022274c0((int)OpenAccessPointListPage_ov031_0222b644);
         } else {
             SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
             SetWifiSetupPageArguments_ov031_0222750c(0, 1);

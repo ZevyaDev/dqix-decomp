@@ -21,7 +21,7 @@ struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
     unsigned char isSubScreen_1c_0_ : 4;
     unsigned char bgIndex_1c_4_ : 4;
-    unsigned char unknown_1d_;
+    unsigned char screenBlockCount_1d_;
     char unknown_1e_[2];
 };
 

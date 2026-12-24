@@ -2,22 +2,22 @@
 
 struct Struct_ov031_02290ca0_8 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isOpenedFromSetupMethodPage_1_;
     unsigned char unknown_2_[6];
     struct Struct_ov031_0222f6f8* pWork_8_;
 };
 
 struct Struct_ov031_0222f6f8 {
-    void* unknown_0_;
+    void* pButtonPressTask_0_;
     void* unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_[2];
+    void* pScreenDataFile_8_;
+    void* paletteFiles_c_[2];
     void* unknown_14_;
-    void* unknown_18_[7];
-    void* unknown_34_;
+    void* buttonOAMEntries_18_[7];
+    void* pSetupMethodOAMEntry_34_;
     void* unknown_38_;
-    void* unknown_3c_;
-    unsigned char unknown_40_;
+    void* pScrollTask_3c_;
+    unsigned char chosenItem_40_;
 };
 
 extern struct Struct_ov031_02290ca0_8 gConnectionSettingsPage_ov031_02290ca0;
@@ -52,39 +52,39 @@ extern "C" void func_ov031_02230f00(void);
 extern "C" void func_ov031_02232508(void);
 extern "C" void func_ov031_02233248(void);
 
-// USA: func_ov031_0222f6f8
-extern "C" ARM void func_ov031_0222f6f8(void) {
+// USA: CloseConnectionSettingsPage_ov031_0222f6f8
+extern "C" ARM void CloseConnectionSettingsPage_ov031_0222f6f8(void) {
     if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
 
-    RemoveTask_ov031_0223e2e0(0, gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_0_);
-    RemoveTask_ov031_0223e2e0(1, gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_3c_);
+    RemoveTask_ov031_0223e2e0(0, gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pButtonPressTask_0_);
+    RemoveTask_ov031_0223e2e0(1, gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pScrollTask_3c_);
 
-    int var0 = 0;
+    int buttonIndex = 0;
     do {
-        void* var1 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[var0];
-        FreeOAMEntry_ov031_0223da58(var1);
-        var0++;
-    } while (var0 < 7);
-    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_ != 0) {
-        FreeOAMEntry_ov031_0223da58(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_);
+        void* buttonOAMEntry = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[buttonIndex];
+        FreeOAMEntry_ov031_0223da58(buttonOAMEntry);
+        buttonIndex++;
+    } while (buttonIndex < 7);
+    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pSetupMethodOAMEntry_34_ != 0) {
+        FreeOAMEntry_ov031_0223da58(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pSetupMethodOAMEntry_34_);
     }
 
     func_ov031_02235194();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     FreeCursorSprites_ov031_022238cc();
 
-    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_ != 0xc) CloseSubScreenMessage_ov031_02223440();
+    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->chosenItem_40_ != 0xc) CloseSubScreenMessage_ov031_02223440();
 
     func_ov031_02234f08();
-    FreeLoadedFile_ov031_0223b710(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_8_);
+    FreeLoadedFile_ov031_0223b710(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pScreenDataFile_8_);
 
-    int var2 = 0;
+    int paletteIndex = 0;
     do {
-        void* var3 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_c_[var2];
-        FreeLoadedFile_ov031_0223b710(var3);
-        var2++;
-    } while (var2 < 2);
+        void* paletteFile = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->paletteFiles_c_[paletteIndex];
+        FreeLoadedFile_ov031_0223b710(paletteFile);
+        paletteIndex++;
+    } while (paletteIndex < 2);
 
     LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224bb64, LoadToMainObjStandardPalette);
 
@@ -95,35 +95,35 @@ extern "C" ARM void func_ov031_0222f6f8(void) {
     *(volatile unsigned int*)0x4000018 = 0;
     *(volatile unsigned short*)0x400000c = (*(volatile unsigned short*)0x400000c & 0x43) | 0xe10;
 
-    int var4 = 0;
-    switch (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_) {
+    int hasButtonBar = 0;
+    switch (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->chosenItem_40_) {
     case 0:
     case 1:
-        SetWifiSetupPageArguments_ov031_0222750c(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_, var4);
+        SetWifiSetupPageArguments_ov031_0222750c(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->chosenItem_40_, hasButtonBar);
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222cbe0);
         break;
     case 4: case 5: case 6: case 9: case 10: {
-        unsigned int var5 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_;
-        int var6 = var5 - 4;
-        if (var5 >= 9) var6 -= 2;
+        unsigned int chosenItem = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->chosenItem_40_;
+        int addressIndex = chosenItem - 4;
+        if (chosenItem >= 9) addressIndex -= 2;
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
-        SetWifiSetupPageArguments_ov031_0222750c(var6, 0);
+        SetWifiSetupPageArguments_ov031_0222750c(addressIndex, 0);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222d720);
         break;
     }
     case 11: {
-        unsigned char* var7 = (unsigned char*)GetEditedConnectionSettings_ov031_02235c70();
-        int var8 = func_ov031_0221b158(var7 + 0xf0);
-        var7[0xd0] = (unsigned char)var8;
-        if (var7[0xf5] != 0) {
-            VectorizedMemset(var7 + 0xc0, 0, 4);
-            VectorizedMemset(var7 + 0xc4, 0, 4);
-            VectorizedMemset(var7 + 0xf0, 0, 4);
-            var7[0xd0] = 0;
+        unsigned char* connectionSettings = (unsigned char*)GetEditedConnectionSettings_ov031_02235c70();
+        int maskBitCount = func_ov031_0221b158(connectionSettings + 0xf0);
+        connectionSettings[0xd0] = (unsigned char)maskBitCount;
+        if (connectionSettings[0xf5] != 0) {
+            VectorizedMemset(connectionSettings + 0xc0, 0, 4);
+            VectorizedMemset(connectionSettings + 0xc4, 0, 4);
+            VectorizedMemset(connectionSettings + 0xf0, 0, 4);
+            connectionSettings[0xd0] = 0;
         }
-        if (var7[0xf6] != 0) {
-            VectorizedMemset(var7 + 0xc8, 0, 8);
+        if (connectionSettings[0xf6] != 0) {
+            VectorizedMemset(connectionSettings + 0xc8, 0, 8);
         }
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
         SetWifiSetupPageArguments_ov031_0222750c(0, 0);
@@ -131,18 +131,18 @@ extern "C" ARM void func_ov031_0222f6f8(void) {
         break;
     }
     case 12:
-        SetStepIndicatorAndButtonBarModes_ov031_022274d0(var4, var4);
+        SetStepIndicatorAndButtonBarModes_ov031_022274d0(hasButtonBar, hasButtonBar);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02230f00);
         break;
     case 13:
-        if (gConnectionSettingsPage_ov031_02290ca0.unknown_1_ == 0) {
-            var4 = 1;
-            SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, var4);
+        if (gConnectionSettingsPage_ov031_02290ca0.isOpenedFromSetupMethodPage_1_ == 0) {
+            hasButtonBar = 1;
+            SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, hasButtonBar);
             SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02232508);
         } else {
             func_ov031_02236094(((unsigned char*)GetEditedConnectionSettings_ov031_02235c70())[0xf4]);
-            var4 = 1;
-            SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, var4);
+            hasButtonBar = 1;
+            SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, hasButtonBar);
             SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233248);
         }
         break;

@@ -105,7 +105,7 @@ struct MenuLayout_0207fdcc_2;
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* arg0);
-extern "C" void func_ov006_02153cbc(void* arg0, int arg1, int arg2, void* arg3);
+extern "C" void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, int madeRecipeId, int baseRecipeId, void* recipeList);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215cc70* arg1, int arg2);
 extern "C" void func_ov006_02158de0(Struct_ov006_0215cc70_3* arg0);
 extern "C" unsigned int* func_020d6c00(void);
@@ -293,9 +293,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
         if (choice != -1) {
             if (choice == 1) {
                 if (menu->inline_ov006_0215cc70()) {
-                    func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_, menu->pRecipe_34_->recipeId_0_, menu->recipeList_14c_);
+                    RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_, menu->pRecipe_34_->recipeId_0_, menu->recipeList_14c_);
                 } else {
-                    func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
+                    RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
                 }
                 func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
                 func_ov006_02158de0(menu);
@@ -465,7 +465,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             CapitalizeMenuLayoutText_020805f4(menu->pMenuLayout_14_, 0x7f);
 #endif
             OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0x12);
-            func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
+            RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
             func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
             func_ov006_02158de0(menu);
             menu->itemListTextId_364_ = -1;

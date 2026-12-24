@@ -169,7 +169,7 @@ extern "C" void* GetFollowCamera_020100f8(char* gameState);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" void* func_0205ec34(void);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13* flagManager, int questId);
-extern "C" void func_020abd20(int arg0);
+extern "C" void RestoreStateFromSave_020abd20(int arg0);
 extern "C" void UnlockQuest_0206e2a0(Struct_0206e2a0* flagManager, int questId);
 extern "C" void func_020d9ae8(Struct_02061c04_7* arg0, int arg1);
 extern "C" void func_020d9dc4(char* arg0, char* arg1);
@@ -335,7 +335,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
                 bitIndex = 0;
             }
         }
-        func_020abd20(0);
+        RestoreStateFromSave_020abd20(0);
         party->returnZoneId_2c94_ = gameStateView->savedReturnZoneId_7e74_;
 
         bitIndex = 0;

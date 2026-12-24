@@ -32,8 +32,8 @@ struct Queue_02038598_5;
 extern "C" void* GetZone3D_02012fe4();
 extern "C" unsigned char* GetColorFade_020704fc();
 extern "C" void SaveBMDJEntryVisibility_02017c58(void*);
-extern "C" int func_02046cc8(Struct_02046f84*);
-extern "C" int func_0204700c(Struct_02046f84*);
+extern "C" int LoadBattleTransitionObject_02046cc8(Struct_02046f84*);
+extern "C" int UpdateBattleTransitionEffect_0204700c(Struct_02046f84*);
 extern "C" void* func_ov017_021b8478(void*);
 extern "C" void StartBattleMusic_0209c480(MusicManager_02109bf4_4*, int);
 extern "C" void SetMusicVolume_0209c2e0(MusicManager_02109bf4_4*, int, int);
@@ -79,7 +79,7 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
     }
     if (task->delayFrames_fd_) --task->delayFrames_fd_;
     if (task->step_fc_ == 1) {
-        if (func_02046cc8(&task->transitionEffect_c_)) task->step_fc_ = 2;
+        if (LoadBattleTransitionObject_02046cc8(&task->transitionEffect_c_)) task->step_fc_ = 2;
     } else if (task->step_fc_ == 2) {
         if (task->delayFrames_fd_ == 0) {
             int battleMusicIndex = 23;
@@ -113,7 +113,7 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
             } else task->step_fc_ = 3;
         }
     } else if (task->step_fc_ == 3) {
-        if (func_0204700c(&task->transitionEffect_c_)) task->step_fc_ = 4;
+        if (UpdateBattleTransitionEffect_0204700c(&task->transitionEffect_c_)) task->step_fc_ = 4;
     } else if (task->step_fc_ == 4) {
         if (!IsBrightnessTransitionActive(gameResources)) {
             SetFlags04(gameResources, 4);

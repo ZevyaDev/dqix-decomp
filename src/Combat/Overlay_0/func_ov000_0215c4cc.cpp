@@ -4,10 +4,10 @@
 
 struct BattleAction_ov000_0215767c_7 { short unknown_0_; char unknown_2_[0x26]; };
 struct BattleAction_ov000_0215767c_5;
-struct ActionActor_ov000_0215767c_6 { char unknown_0_[0x1c]; short unknown_1c_; char unknown_1e_[2]; short unknown_20_; unsigned short unknown_22_; unsigned short unknown_24_; char unknown_26_[0xa]; ActionActor_ov000_0215767c_6* pNext_30_; };
-struct ActionTarget_ov000_0215767c_4 { char unknown_0_[0xe]; short unknown_e_; char unknown_10_[7]; unsigned char unknown_17_; char unknown_18_[8]; ActionTarget_ov000_0215767c_4* pNext_20_; };
+struct ActionActor_ov000_0215767c_6 { char unknown_0_[0x1c]; short drainedCombatantIndex_1c_; char unknown_1e_[2]; short combatantIndex_20_; unsigned short currHP_22_; unsigned short currMP_24_; char unknown_26_[0xa]; ActionActor_ov000_0215767c_6* pNext_30_; };
+struct ActionTarget_ov000_0215767c_4 { char unknown_0_[0xe]; short combatantIndex_e_; char unknown_10_[7]; unsigned char indexCount_17_; char unknown_18_[8]; ActionTarget_ov000_0215767c_4* pNext_20_; };
 struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; ActionResult_ov000_021584e8* unknown_20_; };
-struct Struct_ov000_0215a908 { char unknown_0_[0x8e00]; unsigned char unknown_8e00_; unsigned char unknown_8e01_; unsigned char unknown_8e02_; char unknown_8e03_[0x21]; int unknown_8e24_; };
+struct Struct_ov000_0215a908 { char unknown_0_[0x8e00]; unsigned char actorCount_8e00_; unsigned char targetCount_8e01_; unsigned char resultCount_8e02_; char unknown_8e03_[0x21]; int actionCount_8e24_; };
 struct Struct_ov000_0215a908_2 { char unknown_0_[0x2e]; short unknown_2e_; };
 struct Struct_02010088;
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_0215a908*, short*, int, int);
@@ -34,53 +34,53 @@ static inline short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(
 static inline short inline_ov000_0215a908_3(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
 static inline short inline_ov000_0215c4cc(short* arg0, int arg1) { SDK_NULL_ASSERT(arg0); return arg0[arg1]; }
 
-// USA: func_ov000_0215c4cc
-extern "C" ARM void func_ov000_0215c4cc(Struct_ov000_0215a908* arg0) {
-    short var0[8];
-    unsigned short* var1 = (unsigned short*)gInitialEnemyCombatantIndices_ov000_02182c24;
-    int var2 = 8;
-    unsigned short* var3 = (unsigned short*)var0;
-    do { *var3 = *var1++; var3++; } while (--var2);
-    int var4 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0, var0, 8, 1);
-    for (int var5 = 0; var5 < var4; var5++) {
-        short var6 = inline_ov000_0215c4cc(var0, var5);
-        GameObject* var7 = GetEnemyByIndex_0200fea4(GameState::GetInstance(), var6);
-        if (!var7 || !func_ov000_02155154(var7)) continue;
-        short var8 = inline_ov000_0215a908(var7);
-        GameObject* var9 = GameState::GetInstance()->GetCombatantByIndex(var8);
-        if (var9 && !IsDead_02010088((Struct_02010088*)var9) && !HasLeftBattle_ov000_02153c0c(var9)) continue;
-        SetEnemyRageSubsided_020488cc((unsigned char*)var7, 1);
-        ClearRage_02088e64((unsigned char*)var7->currentStats_);
-        BattleAction_ov000_0215767c_7* var10 = (BattleAction_ov000_0215767c_7*)GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (!var10) continue;
-        InitBattleAction_ov000_02160030(var10);
-        ActionActor_ov000_0215767c_6* var11 = (ActionActor_ov000_0215767c_6*)GetNextActionActor_ov000_0215e918(arg0);
-        if (!var11) continue;
-        memset(var11, 0, 0x30);
-        var11->unknown_1c_ = -1;
-        var11->pNext_30_ = 0;
-        ActionTarget_ov000_0215767c_4* var12 = (ActionTarget_ov000_0215767c_4*)GetNextActionTarget_ov000_0215e938(arg0);
-        if (!var12) continue;
-        InitActionTarget_ov000_02157cdc(var12);
-        ActionResult_ov000_021584e8* var13 = GetNextActionResult_ov000_0215e958(arg0);
-        if (!var13) continue;
-        memset(var13, 0, 0x20);
-        var13->unknown_20_ = 0;
-        var10->unknown_0_ = 0x3ab;
-        var11->unknown_20_ = var0[var5];
-        var11->unknown_22_ = var7->currentStats_->primaryStats.currHP;
-        var11->unknown_24_ = var7->currentStats_->primaryStats.currMP;
-        SetActionResult_ov000_0215ccbc((int)arg0, var13, var7, 0, inline_ov000_0215a908_2(var7), inline_ov000_0215a908_3(var7), 0, 0);
-        AddActionResultMessage_ov000_0215a88c(arg0, var13, 0x164);
-        var12->unknown_e_ = var0[var5];
-        var12->unknown_17_ = 1;
-        AppendTargetResult_ov000_0215ffc4(var12, var13, 0);
-        arg0->unknown_8e02_++;
-        AppendActionActor_ov000_02160068(var10, var11);
-        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var10, var12);
-        arg0->unknown_8e24_++;
-        arg0->unknown_8e00_++;
-        arg0->unknown_8e01_++;
-        arg0->unknown_8e02_++;
+// USA: EndRageAtGoneTargets_ov000_0215c4cc
+extern "C" ARM void EndRageAtGoneTargets_ov000_0215c4cc(Struct_ov000_0215a908* battle) {
+    short enemyIndices[8];
+    unsigned short* source = (unsigned short*)gInitialEnemyCombatantIndices_ov000_02182c24;
+    int remaining = 8;
+    unsigned short* destination = (unsigned short*)enemyIndices;
+    do { *destination = *source++; destination++; } while (--remaining);
+    int enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndices, 8, 1);
+    for (int i = 0; i < enemyCount; i++) {
+        short enemyIndex = inline_ov000_0215c4cc(enemyIndices, i);
+        GameObject* enemy = GetEnemyByIndex_0200fea4(GameState::GetInstance(), enemyIndex);
+        if (!enemy || !func_ov000_02155154(enemy)) continue;
+        short rageTargetIndex = inline_ov000_0215a908(enemy);
+        GameObject* rageTarget = GameState::GetInstance()->GetCombatantByIndex(rageTargetIndex);
+        if (rageTarget && !IsDead_02010088((Struct_02010088*)rageTarget) && !HasLeftBattle_ov000_02153c0c(rageTarget)) continue;
+        SetEnemyRageSubsided_020488cc((unsigned char*)enemy, 1);
+        ClearRage_02088e64((unsigned char*)enemy->currentStats_);
+        BattleAction_ov000_0215767c_7* action = (BattleAction_ov000_0215767c_7*)GetNextBattleAction_ov000_0215e9d8(battle);
+        if (!action) continue;
+        InitBattleAction_ov000_02160030(action);
+        ActionActor_ov000_0215767c_6* actor = (ActionActor_ov000_0215767c_6*)GetNextActionActor_ov000_0215e918(battle);
+        if (!actor) continue;
+        memset(actor, 0, 0x30);
+        actor->drainedCombatantIndex_1c_ = -1;
+        actor->pNext_30_ = 0;
+        ActionTarget_ov000_0215767c_4* target = (ActionTarget_ov000_0215767c_4*)GetNextActionTarget_ov000_0215e938(battle);
+        if (!target) continue;
+        InitActionTarget_ov000_02157cdc(target);
+        ActionResult_ov000_021584e8* result = GetNextActionResult_ov000_0215e958(battle);
+        if (!result) continue;
+        memset(result, 0, 0x20);
+        result->unknown_20_ = 0;
+        action->unknown_0_ = 0x3ab;
+        actor->combatantIndex_20_ = enemyIndices[i];
+        actor->currHP_22_ = enemy->currentStats_->primaryStats.currHP;
+        actor->currMP_24_ = enemy->currentStats_->primaryStats.currMP;
+        SetActionResult_ov000_0215ccbc((int)battle, result, enemy, 0, inline_ov000_0215a908_2(enemy), inline_ov000_0215a908_3(enemy), 0, 0);
+        AddActionResultMessage_ov000_0215a88c(battle, result, 0x164);
+        target->combatantIndex_e_ = enemyIndices[i];
+        target->indexCount_17_ = 1;
+        AppendTargetResult_ov000_0215ffc4(target, result, 0);
+        battle->resultCount_8e02_++;
+        AppendActionActor_ov000_02160068(action, actor);
+        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)action, target);
+        battle->actionCount_8e24_++;
+        battle->actorCount_8e00_++;
+        battle->targetCount_8e01_++;
+        battle->resultCount_8e02_++;
     }
 }

@@ -23,130 +23,130 @@ static inline int inline_0206cf58(FlagManager_0205faf4_3* arg0, int arg1, int ar
 }
 struct Struct_02108cec_5
 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char storySubStep_0_;
+    unsigned char storyStep_1_;
+    unsigned char storyChapter_2_;
     char unknown_3_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
+    short questStoryPlacementQuestId_4_;
+    short npcId_6_;
+    short questPlacementQuestId_8_;
     unsigned short placementCount_a_;
-    unsigned short unknown_c_;
+    unsigned short zoneId_c_;
     char unknown_e_[2];
     void* pPlacementList_10_;
     SafeAllocator* pAllocator_14_;
 };
 extern Struct_02108cec_5 gNPCPlacementParseState_02108cec;
 
-// USA: func_0206cf58
-extern "C" ARM int func_0206cf58(Script::Parameter* arg0, int arg1)
+// USA: RunQuestStoryNPCPlacementCommand_0206cf58
+extern "C" ARM int RunQuestStoryNPCPlacementCommand_0206cf58(Script::Parameter* params, int numParams)
 {
-    FlagManager_0205faf4_3* var0;
-    NPCPlacement_0206bf2c* var1;
+    FlagManager_0205faf4_3* flagManager;
+    NPCPlacement_0206bf2c* placement;
     gNPCPlacementParseState_02108cec.placementCount_a_++;
-    int var2 = arg0[0].ToInt();
-    int var3 = arg0[1].ToInt();
-    int var4 = arg0[2].ToInt();
-    int var5 = arg0[3].ToInt();
-    int var6 = arg0[4].ToInt();
-    int var7 = arg0[5].ToInt();
-    int var8 = arg0[6].ToInt();
-    int var9 = arg0[7].ToInt();
-    int var10 = arg0[8].ToInt();
-    int var11 = arg0[9].ToInt();
-    int var12 = arg0[10].ToInt();
-    if (gNPCPlacementParseState_02108cec.unknown_6_ != var12)
+    int questId = params[0].ToInt();
+    int questCondition = params[1].ToInt();
+    int startStoryChapter = params[2].ToInt();
+    int startStoryStep = params[3].ToInt();
+    int startStorySubStep = params[4].ToInt();
+    int endStoryChapter = params[5].ToInt();
+    int endStoryStep = params[6].ToInt();
+    int endStorySubStep = params[7].ToInt();
+    int timeOfDayCondition = params[8].ToInt();
+    int zoneId = params[9].ToInt();
+    int npcId = params[10].ToInt();
+    if (gNPCPlacementParseState_02108cec.npcId_6_ != npcId)
     {
-        gNPCPlacementParseState_02108cec.unknown_6_ = var12;
-        gNPCPlacementParseState_02108cec.unknown_8_ = -1;
-        gNPCPlacementParseState_02108cec.unknown_4_ = -1;
+        gNPCPlacementParseState_02108cec.npcId_6_ = npcId;
+        gNPCPlacementParseState_02108cec.questPlacementQuestId_8_ = -1;
+        gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ = -1;
     }
-    var0 = func_0205ec34();
-    if (gNPCPlacementParseState_02108cec.unknown_4_ != var2 && gNPCPlacementParseState_02108cec.unknown_4_ > -1)
+    flagManager = func_0205ec34();
+    if (gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ != questId && gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ > -1)
     {
-        if (inline_0206cf58(var0, var2, 1) || inline_0206cf58(var0, var2, 2))
+        if (inline_0206cf58(flagManager, questId, 1) || inline_0206cf58(flagManager, questId, 2))
         {
         }
-        else if (inline_0206cf58(var0, gNPCPlacementParseState_02108cec.unknown_4_, 3) && inline_0206cf58(var0, var2, 3))
+        else if (inline_0206cf58(flagManager, gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_, 3) && inline_0206cf58(flagManager, questId, 3))
         {
-            if (gNPCPlacementParseState_02108cec.unknown_4_ > var2)
+            if (gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ > questId)
                 return 1;
         }
     }
-    switch (var3)
+    switch (questCondition)
     {
     case -1:
-        if (!inline_0206cf58(var0, var2, 0)) return 1;
+        if (!inline_0206cf58(flagManager, questId, 0)) return 1;
         break;
     case 3:
-        if (!inline_0206cf58(var0, var2, 1)) return 1;
+        if (!inline_0206cf58(flagManager, questId, 1)) return 1;
         break;
     case 0:
-        if (!inline_0206cf58(var0, var2, 2)) return 1;
+        if (!inline_0206cf58(flagManager, questId, 2)) return 1;
         break;
     case 1:
-        if (!func_0206e260((Struct_0205faf4_4*)var0, var2)) return 1;
+        if (!func_0206e260((Struct_0205faf4_4*)flagManager, questId)) return 1;
         break;
     case 2:
-        if (!inline_0206cf58(var0, var2, 3)) return 1;
+        if (!inline_0206cf58(flagManager, questId, 3)) return 1;
         break;
     case 4:
-        if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)var0, var2) && inline_0206cf58(var0, var2, 0))
+        if (IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)flagManager, questId) && inline_0206cf58(flagManager, questId, 0))
         {
         }
         else return 1;
         break;
     }
-    int var13 = var9 + (var7 * 1000 + var8 * 10);
-    int var14 = gNPCPlacementParseState_02108cec.unknown_0_ + (gNPCPlacementParseState_02108cec.unknown_2_ * 1000 + (short)gNPCPlacementParseState_02108cec.unknown_1_ * (short)10);
-    int var15 = var6 + (var4 * 1000 + var5 * 10);
-    if (var14 < var15 || var13 < var14)
+    int endStoryProgress = endStorySubStep + (endStoryChapter * 1000 + endStoryStep * 10);
+    int storyProgress = gNPCPlacementParseState_02108cec.storySubStep_0_ + (gNPCPlacementParseState_02108cec.storyChapter_2_ * 1000 + (short)gNPCPlacementParseState_02108cec.storyStep_1_ * (short)10);
+    int startStoryProgress = startStorySubStep + (startStoryChapter * 1000 + startStoryStep * 10);
+    if (storyProgress < startStoryProgress || endStoryProgress < storyProgress)
         return 1;
-    GameState* var16 = GameState::GetInstance();
-    if (var10 == 1)
+    GameState* gameState = GameState::GetInstance();
+    if (timeOfDayCondition == 1)
     {
-        if (var16->IsMorningDayOrEvening())
+        if (gameState->IsMorningDayOrEvening())
             return 1;
     }
-    else if (var10 == 0)
+    else if (timeOfDayCondition == 0)
     {
-        if (!var16->IsMorningDayOrEvening())
+        if (!gameState->IsMorningDayOrEvening())
             return 1;
     }
-    if (var11 != gNPCPlacementParseState_02108cec.unknown_c_)
+    if (zoneId != gNPCPlacementParseState_02108cec.zoneId_c_)
     {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var12);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
         return 1;
     }
-    var1 = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.pAllocator_14_->Allocate(0x78);
-    if (var1 == NULL)
+    placement = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.pAllocator_14_->Allocate(0x78);
+    if (placement == NULL)
         return 0;
-    InitNPCPlacement_0206bf2c(var1);
-    var1->unknown_46_ = var2;
-    var1->unknown_4_ = var4;
-    var1->unknown_5_ = var5;
-    var1->unknown_6_ = var6;
-    var1->unknown_7_ = var7;
-    var1->unknown_8_ = var8;
-    var1->unknown_9_ = var9;
-    var1->unknown_a_0_ = (unsigned char)var10;
-    var1->unknown_2_ = var11;
-    var1->npcId_0_ = var12;
-    if (gNPCPlacementParseState_02108cec.unknown_6_ != var12)
-        gNPCPlacementParseState_02108cec.unknown_6_ = var12;
-    if (arg1 < 12)
+    InitNPCPlacement_0206bf2c(placement);
+    placement->questId_46_ = questId;
+    placement->startStoryChapter_4_ = startStoryChapter;
+    placement->startStoryStep_5_ = startStoryStep;
+    placement->startStorySubStep_6_ = startStorySubStep;
+    placement->endStoryChapter_7_ = endStoryChapter;
+    placement->endStoryStep_8_ = endStoryStep;
+    placement->endStorySubStep_9_ = endStorySubStep;
+    placement->timeOfDayCondition_a_0_ = (unsigned char)timeOfDayCondition;
+    placement->zoneId_2_ = zoneId;
+    placement->npcId_0_ = npcId;
+    if (gNPCPlacementParseState_02108cec.npcId_6_ != npcId)
+        gNPCPlacementParseState_02108cec.npcId_6_ = npcId;
+    if (numParams < 12)
     {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var12);
-        gNPCPlacementParseState_02108cec.unknown_4_ = var2;
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+        gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ = questId;
         return 1;
     }
-    Script::Parameter* var17 = arg0[11].ToVec3fix((Vector3fix*)var1->unknown1_10_);
-    var1->unknown_1c_ = (int)(4096.0f * var17->ToFloat());
-    if (arg1 > 15)
-        var1->unknown_1e_ = var17[1].ToInt();
-    var1->unknown_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
-    var1->unknown_a_6_ = 1;
-    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var1);
-    gNPCPlacementParseState_02108cec.unknown_4_ = var2;
+    Script::Parameter* angleParam = params[11].ToVec3fix((Vector3fix*)placement->position_10_);
+    placement->angle_1c_ = (int)(4096.0f * angleParam->ToFloat());
+    if (numParams > 15)
+        placement->animationIndex_1e_ = angleParam[1].ToInt();
+    placement->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
+    placement->hasQuestAndStoryRange_a_6_ = 1;
+    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, placement);
+    gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ = questId;
     return 1;
 }

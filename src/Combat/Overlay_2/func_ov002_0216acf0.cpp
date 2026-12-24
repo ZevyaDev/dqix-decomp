@@ -28,8 +28,8 @@ extern "C" void _ZN8Vector3iaSERKS_(int* arg0, const void* arg1);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(Struct_ov002_0216acf0_4* wireless, int protagonistObjectIndex);
 extern "C" int func_ov002_0216c628(unsigned char*, int);
 extern "C" void RebuildMemberListWindows_ov002_0215b6c0(char* menu);
-extern "C" void func_ov002_0215a7b4(char* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov002_02159900(char* arg0, char* arg1, int arg2);
+extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char* menu, int holderIndex, int itemId, int heldItemIndex, int isConsumableOnly);
+extern "C" void BuildItemUseMessage_ov002_02159900(char* menu, char* request, int isEffectApplied);
 extern "C" void func_ov002_0215a0a4(char* arg0, char* arg1, int arg2);
 struct Struct_ov002_02157d40_7;
 extern "C" void PlaySoundEffect_0205eaa0(Struct_ov002_02157d40_7*, int, int);
@@ -196,9 +196,9 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
             }
             if (U8(RG(0x1cc6, 0x1b8a)) != 0) {
                 if (isEffectApplied != 0) {
-                    func_ov002_0215a7b4(menu, S8(RG(0x1c20, 0x1ae8)), S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 1);
+                    RemoveItemFromHolder_ov002_0215a7b4(menu, S8(RG(0x1c20, 0x1ae8)), S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 1);
                 }
-                func_ov002_02159900(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), isEffectApplied);
+                BuildItemUseMessage_ov002_02159900(menu, menu + RG(0xc8 + 0x1c00, 0x1b8c), isEffectApplied);
                 if (S32(RG(0x1d00, 0x1bc4)) != 0) {
                     S32(RG(0x1bb8, 0x1a80)) = K(0x26, 0x29);
                     S32(RG(0x1bbc, 0x1a84)) = K(0x2b, 0x2e);
@@ -270,9 +270,9 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                 break;
             case 8:
                 if (U8(RG(0x1c78, 0x1b3c)) == 0) {
-                    func_ov002_0215a7b4(menu, S8(RG(0x1c20, 0x1ae8)), S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 0);
+                    RemoveItemFromHolder_ov002_0215a7b4(menu, S8(RG(0x1c20, 0x1ae8)), S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 0);
                 } else {
-                    func_ov002_0215a7b4(menu, 4, S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 0);
+                    RemoveItemFromHolder_ov002_0215a7b4(menu, 4, S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 0);
                 }
                 func_ov017_021d0198(3, S8(RG(0x1c20, 0x1ae8)), S8(RG(0x1c21, 0x1ae9)), S16(RG(0x1c22, 0x1aea)));
                 func_ov002_0216bfd4(menu, 9);

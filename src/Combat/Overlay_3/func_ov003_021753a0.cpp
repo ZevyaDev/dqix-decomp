@@ -19,7 +19,7 @@ extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int i
 
 extern "C" int GetEquipRestrictions_020dd4c4(void* memberIndex, void* item);
 extern "C" void InitEquipStatComparison_020dd7ac(void* comparison);
-extern "C" void func_020dd8b4(int arg0, int arg1, int arg2, int arg3);
+extern "C" void FillEquipStatComparison_020dd8b4(int comparison, int memberIndex, int candidateItem, int arg3);
 
 extern unsigned char gEquipStatComparisonIndices_ov003_0217fac8[];
 
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov003_021753a0(char* arg0, int arg1, int arg2, int arg3)
 
     EquipStatComparison_020dd7ac var5;
     InitEquipStatComparison_020dd7ac(&var5);
-    func_020dd8b4((int)&var5, arg1, (int)var4, 0);
+    FillEquipStatComparison_020dd8b4((int)&var5, arg1, (int)var4, 0);
 
     int var6 = ((struct Struct_ov003_021753a0*)var4)->unknown_c_7_;
     unsigned char var7 = gEquipStatComparisonIndices_ov003_0217fac8[var6];

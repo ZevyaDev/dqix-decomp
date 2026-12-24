@@ -38,36 +38,36 @@ enum Enum_ov031_02243850 {
     Enum_ov031_02243850_179200 = 0x2bc00
 };
 
-// USA: func_ov031_02243850
-extern "C" ARM int func_ov031_02243850(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int* var1 = (int*)func_0202ae18();
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    int var3 = 1;
-    if (IsLocalWirelessOn_0202b7d8(var1)) return -1;
-    GameObject* var4 = var0->GetUnknownGameObject();
-    if (var4) DisablePlayerControl_020397cc((Struct_02018300_3*)var4, 1);
-    Enum_ov031_02243850 var5 = Enum_ov031_02243850_183616;
-    SafeAllocator* var6 = *(SafeAllocator**)((char*)arg0 + 0x28);
-    if (!var6) return -1;
-    void* var7 = var6->Allocate(var5);
-    if (!var7) return -1;
-    SafeAllocator* var8 = (SafeAllocator*)arg0;
-    var8->CreateTypeB(var7, var5, 4);
-    var8->Reset();
-    var5 = Enum_ov031_02243850_179200;
-    void* var9 = var8->Allocate(var5);
-    if (!var9) return -1;
-    data_ov031_02291e3c.CreateTypeB(var9, var5, 0x20);
-    if (*(unsigned char*)((char*)arg0 + 0x374) & 0x20) {
+// USA: OpenWirelessSession_ov031_02243850
+extern "C" ARM int OpenWirelessSession_ov031_02243850(void* wirelessSession) {
+    GameState* gameState = GameState::GetInstance();
+    int* wireless = (int*)func_0202ae18();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    int nextState = 1;
+    if (IsLocalWirelessOn_0202b7d8(wireless)) return -1;
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader) DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+    Enum_ov031_02243850 blockSize = Enum_ov031_02243850_183616;
+    SafeAllocator* parentAllocator = *(SafeAllocator**)((char*)wirelessSession + 0x28);
+    if (!parentAllocator) return -1;
+    void* sessionBlock = parentAllocator->Allocate(blockSize);
+    if (!sessionBlock) return -1;
+    SafeAllocator* sessionAllocator = (SafeAllocator*)wirelessSession;
+    sessionAllocator->CreateTypeB(sessionBlock, blockSize, 4);
+    sessionAllocator->Reset();
+    blockSize = Enum_ov031_02243850_179200;
+    void* networkBlock = sessionAllocator->Allocate(blockSize);
+    if (!networkBlock) return -1;
+    data_ov031_02291e3c.CreateTypeB(networkBlock, blockSize, 0x20);
+    if (*(unsigned char*)((char*)wirelessSession + 0x374) & 0x20) {
         BackgroundLoader::AddLockGlobal();
-        *(void**)((char*)arg0 + 0x388) = &g_fileScratchSpace;
-        *(int*)((char*)arg0 + 0x39c) = var2->QueueLoadFile(gAccessPointInfoPath_ov031_0224c90c, 0);
-        *(int*)((char*)arg0 + 0x3a0) = var2->QueueLoadFile(data_ov031_0224c920, 0);
-        var3 = 3;
+        *(void**)((char*)wirelessSession + 0x388) = &g_fileScratchSpace;
+        *(int*)((char*)wirelessSession + 0x39c) = backgroundLoader->QueueLoadFile(gAccessPointInfoPath_ov031_0224c90c, 0);
+        *(int*)((char*)wirelessSession + 0x3a0) = backgroundLoader->QueueLoadFile(data_ov031_0224c920, 0);
+        nextState = 3;
         BackgroundLoader::RemoveLockGlobal();
     } else {
-        *(void**)((char*)arg0 + 0x4c) = var8->Allocate(0x700);
+        *(void**)((char*)wirelessSession + 0x4c) = sessionAllocator->Allocate(0x700);
         SetGlobalFlags_020466e4(func_020d6c00(), 0x80);
     }
 #if defined(jpn)
@@ -80,5 +80,5 @@ extern "C" ARM int func_ov031_02243850(void* arg0) {
     (void)REG_IME;
     REG_IME = 1;
     EnableIRQInterrupts();
-    return var3;
+    return nextState;
 }

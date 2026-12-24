@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" int func_ov031_0220bb4c(unsigned short*, int);
-extern "C" void func_ov031_0220c0dc(unsigned short*, unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
+extern "C" void DivideBigNumber_ov031_0220c0dc(unsigned short*, unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void func_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void func_ov031_0220bcbc(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void func_ov031_0220bb7c(unsigned short*, unsigned short*, unsigned short*, int);
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_0220c450(unsigned short* arg0, unsigned short* ar
     var2[0] = 1;
     if (func_ov031_0220bb4c(arg4, arg3) > 0) {
         do {
-            func_ov031_0220c0dc(var0, var1, arg4, var4, arg3, var5);
+            DivideBigNumber_ov031_0220c0dc(var0, var1, arg4, var4, arg3, var5);
             VectorizedInvertedMemcpy(arg4, var1, var6);
             VectorizedInvertedMemcpy(var4, arg4, var6);
             func_ov031_0220be38(var4, var0, var2, arg3);
@@ -31,5 +31,5 @@ extern "C" ARM void func_ov031_0220c450(unsigned short* arg0, unsigned short* ar
         } while (func_ov031_0220bb4c(arg4, arg3) > 0);
     }
     func_ov031_0220bb7c(var3, var3, arg2, arg3);
-    func_ov031_0220c0dc(NULL, var3, arg2, arg0, arg3, var5);
+    DivideBigNumber_ov031_0220c0dc(NULL, var3, arg2, arg0, arg3, var5);
 }

@@ -36,7 +36,7 @@ struct BGLayer_02020cb8 {
     char unknown_4_[8];
     unsigned char unknown_c_;
     unsigned char unknown_d_;
-    unsigned short unknown_e_;
+    unsigned short palettesInUse_e_;
     int screenBlocks_10_, screenData_14_, screenSize_18_;
     unsigned char isSubScreen_1c_0_ : 4;
     unsigned char bgIndex_1c_4_ : 4;
@@ -103,7 +103,7 @@ struct Struct_02020554 {
     unsigned char unknown_764_;
     unsigned char unknown_765_;
     short unknown_766_;
-    unsigned char unknown_768_;
+    unsigned char hasTreasureMapImage_768_;
     unsigned char unknown_769_[3];
     int unknown_76c_;
     int unknown_770_;

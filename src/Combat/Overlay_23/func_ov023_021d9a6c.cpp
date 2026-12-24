@@ -49,11 +49,11 @@ extern "C" ARM void func_ov023_021d9a6c(char* arg0) {
             AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var6)));
             AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4273)));
         } else if (var5 == 7) {
-            if (CompareStrings_020d3018(var0->unknown_d74_[var0->gender_da3_], (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4272))) == 0) {
+            if (CompareStrings_020d3018(var0->names_d74_[var0->gender_da3_], (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4272))) == 0) {
                 AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4274)));
             } else {
                 char var7[11] = {};
-                memcpy(var7, var0->unknown_d74_[var0->gender_da3_], sizeof(var7));
+                memcpy(var7, var0->names_d74_[var0->gender_da3_], sizeof(var7));
                 char var8[3] = {};
                 for (int var9 = 1; var9 < 5; var9++) {
                     memcpy(var8, &var7[var9 * 2], 2);

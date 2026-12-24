@@ -52,7 +52,7 @@ struct Struct_ov003_021594c4
     char unknown_0_[0x1c];
     unsigned char isSubScreen_1c_0_ : 4;
     unsigned char bgIndex_1c_4_ : 4;
-    unsigned char unknown_1d_;
+    unsigned char screenBlockCount_1d_;
     char unknown_1e_[2];
 };
 
@@ -154,9 +154,9 @@ extern const unsigned char data_ov008_0218b3b8[4];
 struct Struct_ov008_02188f5c_3
 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_;
-    unsigned int unknown_14_;
+    unsigned char isMainSaved_10_;
+    unsigned char isSubSaved_11_;
+    unsigned int savedMainScreenLayers_14_;
     Struct_02081870_2 windowManager_18_;
     Struct_ov003_021594c4 bgLayers_d4_[2];
     Struct_ov006_02158478 textWindow_114_;
@@ -165,27 +165,27 @@ struct Struct_ov008_02188f5c_3
     void* pSpriteList_1fc_;
     SafeAllocator bgAllocator_200_;
     SafeAllocator stringAllocator_214_;
-    SafeAllocator unknown_228_;
+    SafeAllocator battleRecordsAllocator_228_;
     SafeAllocator spriteAllocator_23c_;
-    SafeAllocator unknown_250_;
+    SafeAllocator profileStringAllocator_250_;
     SafeAllocator accoladeNameAllocator_264_;
     char stringList_278_[8];
-    char unknown_280_[8];
+    char profileStringList_280_[8];
     char accoladeNames_288_[0x18];
     char* pTextBuffer_2a0_;
     void* pCharacterData_2a4_;
 #if defined(jpn)
-    char unknown_2a8_[0xb44];
+    char battleRecords_2a8_[0xb44];
 #else
     char unknown1_2a8_[0xb48];
 #endif
     char unknown_df0_[0x2c];
     char unknown_e1c_[0x7c];
-    unsigned char unknown_e98_;
+    unsigned char receivedFlags_e98_;
     signed char state_e99_;
     signed char step_e9a_;
-    signed char unknown_e9b_;
-    signed char unknown_e9c_;
+    signed char viewState_e9b_;
+    signed char viewStep_e9c_;
     int stringLoadTaskId_ea0_;
     int bgLoadTaskId_ea4_;
     int spriteLoadTaskId_ea8_;
@@ -194,18 +194,18 @@ struct Struct_ov008_02188f5c_3
     int profileScriptLoadTaskId_eb0_;
 #endif
     int accoladeNamesLoadTaskId_eb4_;
-    unsigned char unknown_eb8_;
+    unsigned char isFinished_eb8_;
     signed char protagonistObjectIndex_eb9_;
-    unsigned char unknown_eba_;
-    unsigned char unknown_ebb_;
+    unsigned char isPalsMenuRequested_eba_;
+    unsigned char isPalsListFull_ebb_;
     Struct_ov008_02188f5c_2* pGuest_ebc_;
-    unsigned char unknown_ec0_0_ : 1;
-    unsigned char unknown_ec0_1_ : 1;
+    unsigned char isBattleRecordsVisible_ec0_0_ : 1;
+    unsigned char isStringListLoaded_ec0_1_ : 1;
     unsigned char hasLoadedAccoladeNames_ec0_2_ : 1;
-    unsigned char unknown_ec0_3_ : 1;
+    unsigned char isForceClosed_ec0_3_ : 1;
     unsigned char unknown_ec0_4_ : 4;
-    void* unknown_ec4_;
-    unsigned int unknown_ec8_;
+    void* pProfileScript_ec4_;
+    unsigned int profileScriptSize_ec8_;
 };
 
 // USA: UpdateBattleRecordsDialogLoad_ov008_021895a8

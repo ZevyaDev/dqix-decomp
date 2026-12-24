@@ -59,9 +59,9 @@ extern "C" void* func_0203be4c(char*);
 extern "C" void func_020c9be0();
 extern "C" void WaitForVBlank_020c9820();
 #if defined(jpn)
-extern "C" void func_02020cb8(void*, int);
+extern "C" void UploadTreasureMapBG_02020cb8(void*, int);
 #else
-extern "C" void func_02020cb8(void*, int*);
+extern "C" void UploadTreasureMapBG_02020cb8(void*, int*);
 #endif
 extern "C" void RemoveLoadTask_02022b90(void*, int*);
 extern "C" void func_02021410(Struct_02021410*, int, int);
@@ -123,9 +123,9 @@ extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) 
         VectorizedInvertedMemcpy((const void*)0x06600000, *(void**)(subScreenDisplay + Enum_020e081c_1904), *(unsigned int*)(subScreenDisplay + Enum_020e081c_1908));
         WaitForVBlank_020c9820();
 #if defined(jpn)
-        func_02020cb8(subScreenDisplay, *(int*)(subScreenDisplay + Enum_020e081c_2556));
+        UploadTreasureMapBG_02020cb8(subScreenDisplay, *(int*)(subScreenDisplay + Enum_020e081c_2556));
 #else
-        func_02020cb8(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2556));
+        UploadTreasureMapBG_02020cb8(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2556));
 #endif
         RemoveLoadTask_02022b90(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2568));
         func_02021410((Struct_02021410*)subScreenDisplay, 1, 3);

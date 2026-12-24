@@ -38,7 +38,7 @@ extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(Struct_ov000_0215767c_2* battle);
-extern "C" void func_ov000_02157e1c(Struct_ov000_0215767c_2* arg0);
+extern "C" void UpdateRoundEndEffectWearOff_ov000_02157e1c(Struct_ov000_0215767c_2* battle);
 extern "C" void func_ov000_02155e94(Struct_ov000_0215767c_2* arg0);
 
 // USA: func_ov000_0215e6e8
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
         }
         ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(arg0);
         if (arg0->unknown_8e14_ == 0) {
-            func_ov000_02157e1c(arg0);
+            UpdateRoundEndEffectWearOff_ov000_02157e1c(arg0);
         }
         func_ov000_02155e94(arg0);
         Struct_ov000_02182b04 var9 = data_ov000_02182bc4;

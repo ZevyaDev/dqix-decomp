@@ -114,7 +114,7 @@ struct Struct_ov009_021842a0_2 {
     char unknown_c8_[0x18];
     StringTable_0201099c_14 stringList_e0_;
     void* unknown_f8_;
-    char unknown_fc_[0x20];
+    char bannedWordChecker_fc_[0x20];
     BGLayer_02020cb8 unknown_138_[6];
     TextWindowManager_0205cfd4 unknown_1f8_[2];
     Struct_ov006_02158478 unknown_370_[1];
@@ -137,13 +137,13 @@ struct Struct_ov009_021842a0_2 {
     char camera_924_[0x2c8];
     KeyMenuCursor_0205bef8 unknown_bec_;
     Struct_ov009_021847c4 unknown_c2c_;
-    short unknown_c4c_;
-    short unknown_c4e_;
-    short unknown_c50_;
-    short unknown_c52_;
+    short cursorX_c4c_;
+    short cursorY_c4e_;
+    short cursorWidth_c50_;
+    short cursorHeight_c52_;
     short unknown_c54_;
     short unknown_c56_;
-    signed char unknown_c58_;
+    signed char step_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
     int loadTaskIds_c5c_[3];
@@ -155,8 +155,8 @@ struct Struct_ov009_021842a0_2 {
     void* pMemberData_d88_;
     int unknown_d8c_;
     int unknown_d90_;
-    unsigned char unknown_d94_;
-    unsigned char unknown_d95_;
+    unsigned char loadState_d94_;
+    unsigned char isCompanion_d95_;
     short unknown_d96_;
     short fadeTicks_d98_;
     char unknown_d9a_[2];
@@ -260,13 +260,13 @@ struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
     unsigned char isSubScreen_1c_0_ : 4;
     unsigned char bgIndex_1c_4_ : 4;
-    unsigned char unknown_1d_;
+    unsigned char screenBlockCount_1d_;
     char unknown_1e_[2];
 };
 
 struct Struct_ov009_02184e58 {
     char unknown_0_[0xc];
-    void* unknown_c_;
+    void* pIndexBuffer_c_;
 };
 
 struct Struct_ov009_021842a0_4 {
@@ -287,20 +287,20 @@ struct Struct_ov009_021842a0_4 {
 };
 
 struct Struct_ov009_02184e58_2 {
-    SafeAllocator unknown_0_[2];
+    SafeAllocator allocators_0_[2];
     char unknown_28_[0xfc - 0x28];
-    Struct_ov003_021594c4 unknown_fc_[5];
+    Struct_ov003_021594c4 bgLayers_fc_[5];
     char unknown_19c_[0xc1c - 0x19c];
-    signed char unknown_c1c_;
+    signed char step_c1c_;
     unsigned char unknown_c1d_;
     char unknown_c1e_[0xd54 - 0xc1e];
-    int unknown_d54_;
-    unsigned char unknown_d58_;
-    unsigned char unknown_d59_;
+    int loadTaskId_d54_;
+    unsigned char loadState_d58_;
+    unsigned char isCompanion_d59_;
     char unknown_d5a_[0xd60 - 0xd5a];
-    unsigned int unknown_d60_;
+    unsigned int flags_d60_;
     char unknown_d64_[0xd8f - 0xd64];
-    unsigned char unknown_d8f_;
+    unsigned char isMetadataPass_d8f_;
 };
 
 struct Struct_ov009_021842a0_5 {
@@ -454,7 +454,7 @@ struct Struct_ov009_021863d0 {
     unsigned char unknown_c12_;
 };
 
-struct Struct_ov005_0215840c_2 { char unknown_0_[0x3c]; char unknown_3c_[1]; };
+struct Struct_ov005_0215840c_2 { char unknown_0_[0x3c]; char name_3c_[1]; };
 
 struct Struct_ov009_0218742c_7 {
     unsigned int unknown_0_0_ : 10;
@@ -728,7 +728,7 @@ extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov023_021e5628(void*, void*);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
-extern "C" void func_ov009_02184e58(Struct_ov009_02184e58_2* arg0);
+extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_02184e58_2* menu);
 extern "C" void func_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
@@ -862,7 +862,7 @@ extern "C" void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void func_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu);
 extern "C" void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a0_7* menu);
 extern "C" void func_ov009_021883cc(unsigned char* arg0);
@@ -877,7 +877,7 @@ static const unsigned short data_ov009_0218b990[4] = {0x200, 0x80, 0x80, 0x80};
 static const unsigned char data_ov009_0218b978[4] = {0, 0, 0, 1};
 static const signed char data_ov009_0218b968[4] = {3, 1, 0, 0};
 static const short data_ov009_0218bab0[41] __attribute__((aligned(4))) = {994, 1000, 8001, 8010, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 20004, 20403, 20600, 20100, 13005, 16213, 14005, 13007, 13008, 16215, 17120, 14007, 14008, 17406, 20500, 20700, 19050};
-static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())func_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())UpdateHeroCreationReveal_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
+static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())UpdateCompanionCreationNameEntry_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())UpdateHeroCreationReveal_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
 static const Struct_ov009_0218aa40 data_ov009_0218ba1c = {{-1, -1, 0, 0, -1, -1, -1, -1, -1, -1}};
 static const signed char data_ov009_0218b998[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static const unsigned char data_ov009_0218b95c[4] = {1, 2, 3, 2};
@@ -933,8 +933,8 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
 
 extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1, int arg2)
 {
-    arg0->unknown_d95_ = arg2;
-    if (arg0->unknown_d95_ == 1)
+    arg0->isCompanion_d95_ = arg2;
+    if (arg0->isCompanion_d95_ == 1)
         SetGlobalFlags_020466e4(func_020d6c00(), 0xf);
     arg0->unknown_0_[0].ResetAllocatorPointer();
     arg0->unknown_0_[1].ResetAllocatorPointer();
@@ -949,7 +949,7 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     func_020de848(&arg0->unknown_c8_);
     ((StringList*)(&arg0->stringList_e0_))->Reset();
     arg0->unknown_f8_ = NULL;
-    func_ov009_02185850((Struct_ov009_021847ec*)(&arg0->unknown_fc_));
+    func_ov009_02185850((Struct_ov009_021847ec*)(&arg0->bannedWordChecker_fc_));
     ((BGLayer*)(&arg0->unknown_138_[0]))->Reset();
     ((BGLayer*)(&arg0->unknown_138_[1]))->Reset();
     ((BGLayer*)(&arg0->unknown_138_[2]))->Reset();
@@ -980,20 +980,20 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->effectModel_cd8_.Initialize();
     InitKeyMenuCursor_0205bef8(&arg0->unknown_bec_);
     func_ov009_021847c4((Struct_ov009_021847c4_2*)(&arg0->unknown_c2c_));
-    arg0->unknown_c4c_ = -1;
-    arg0->unknown_c4e_ = -1;
-    arg0->unknown_c50_ = -1;
-    arg0->unknown_c52_ = -1;
+    arg0->cursorX_c4c_ = -1;
+    arg0->cursorY_c4e_ = -1;
+    arg0->cursorWidth_c50_ = -1;
+    arg0->cursorHeight_c52_ = -1;
     arg0->unknown_c54_ = -1;
     arg0->unknown_c56_ = -1;
-    arg0->unknown_c58_ = 0;
+    arg0->step_c58_ = 0;
     arg0->unknown_c59_ = 0;
     arg0->unknown_d84_ = 0;
     arg0->unknown_d85_ = 0;
     arg0->pMemberData_d88_ = NULL;
     arg0->unknown_d8c_ = -1;
     arg0->unknown_d90_ = 0;
-    arg0->unknown_d94_ = 0;
+    arg0->loadState_d94_ = 0;
     arg0->unknown_d96_ = 0;
     arg0->fadeTicks_d98_ = 0;
     memset(&arg0->flags_d9c_, 0, sizeof(arg0->flags_d9c_));
@@ -1052,76 +1052,76 @@ extern "C" ARM int func_ov009_02185888(Struct_ov009_02185888* arg0) {
     return 1;
 }
 
-extern "C" ARM void func_ov009_02184848(CompanionCreationMenu_ov009_021842a0* arg0) {
-    char* var0 = (char*)arg0;
-    if (*(unsigned char*)(var0 + (0xd59)) == 1) {
+extern "C" ARM void DestroyCompanionCreation_ov009_02184848(CompanionCreationMenu_ov009_021842a0* menu) {
+    char* menuBytes = (char*)menu;
+    if (*(unsigned char*)(menuBytes + (0xd59)) == 1) {
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0xf);
     }
 
-    func_ov023_021e4f18(*(void**)(var0 + (0x7b4)));
-    func_ov023_021e4f18(*(void**)(var0 + (0x7b8)));
+    func_ov023_021e4f18(*(void**)(menuBytes + (0x7b4)));
+    func_ov023_021e4f18(*(void**)(menuBytes + (0x7b8)));
 
-    void* var1 = (void*)GetMessageWindow_020421a0();
-    ClearMessageGlyphs_02045cac((struct MessageWindow_02045cac*)var1);
-    ResetMessageWindow_02043204((char*)var1);
-    CloseMessageWindow_02043124((char*)var1);
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    ClearMessageGlyphs_02045cac((struct MessageWindow_02045cac*)messageWindow);
+    ResetMessageWindow_02043204((char*)messageWindow);
+    CloseMessageWindow_02043124((char*)messageWindow);
 
-    if (*(void**)(var0 + (0x79c)) != 0) {
-        ((OBJSpriteSet*)(*(void**)(var0 + (0x79c))))->Destroy();
+    if (*(void**)(menuBytes + (0x79c)) != 0) {
+        ((OBJSpriteSet*)(*(void**)(menuBytes + (0x79c))))->Destroy();
     }
-    if (*(void**)(var0 + (0x7a8)) != 0) {
-        ((OBJSpriteSet*)(*(void**)(var0 + (0x7a8))))->Destroy();
+    if (*(void**)(menuBytes + (0x7a8)) != 0) {
+        ((OBJSpriteSet*)(*(void**)(menuBytes + (0x7a8))))->Destroy();
     }
     func_0203c4c4((char*)GetSpriteTextManager_0203bd14());
 
     {
-        void* var2[6];
-        var2[0] = var0 + (0xfc);
-        var2[1] = var0 + (0x11c);
-        var2[2] = var0 + (0x13c);
-        var2[3] = var0 + (0x15c);
-        var2[4] = var0 + (0x17c);
-        var2[5] = var0 + (0x19c);
-        for (int var3 = 0; var3 < 6; var3++) {
-            void* var4 = var2[var3];
-            ((BGLayer*)((BGLayer_0204b010*)var4))->PrepareIndexBuffer((void*)(0));
-            ((BGLayer*)(var4))->CleanIndexBufferCache((const void*)(0));
-            ((BGLayer*)(var4))->UploadIndexBuffer((const void*)(0));
-            ((BGLayer*)((struct BGLayer_02020cb8_3*)var4))->MaybeDestroy();
+        void* bgLayers[6];
+        bgLayers[0] = menuBytes + (0xfc);
+        bgLayers[1] = menuBytes + (0x11c);
+        bgLayers[2] = menuBytes + (0x13c);
+        bgLayers[3] = menuBytes + (0x15c);
+        bgLayers[4] = menuBytes + (0x17c);
+        bgLayers[5] = menuBytes + (0x19c);
+        for (int i = 0; i < 6; i++) {
+            void* bgLayer = bgLayers[i];
+            ((BGLayer*)((BGLayer_0204b010*)bgLayer))->PrepareIndexBuffer((void*)(0));
+            ((BGLayer*)(bgLayer))->CleanIndexBufferCache((const void*)(0));
+            ((BGLayer*)(bgLayer))->UploadIndexBuffer((const void*)(0));
+            ((BGLayer*)((struct BGLayer_02020cb8_3*)bgLayer))->MaybeDestroy();
         }
     }
 
-    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)(var0 + (0x1bc)));
-    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)(var0 + (0x278)));
-    *(int*)(var0 + (0xd8)) = 0;
-    *(int*)(var0 + (0x794)) = 0;
-    *(int*)(var0 + (0x798)) = 0;
+    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)(menuBytes + (0x1bc)));
+    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)(menuBytes + (0x278)));
+    *(int*)(menuBytes + (0xd8)) = 0;
+    *(int*)(menuBytes + (0x794)) = 0;
+    *(int*)(menuBytes + (0x798)) = 0;
 
-    if (*(void**)(var0 + (0xa4)) != 0) {
-        ((SafeAllocator*)(*(void**)(var0 + (0xa4))))->Destroy();
-        ((SafeAllocator*)((char*)(*(void**)(var0 + (0xa4))) + 0x14))->Destroy();
+    if (*(void**)(menuBytes + (0xa4)) != 0) {
+        ((SafeAllocator*)(*(void**)(menuBytes + (0xa4))))->Destroy();
+        ((SafeAllocator*)((char*)(*(void**)(menuBytes + (0xa4))) + 0x14))->Destroy();
     }
-    if (*(void**)(var0 + (0xa0)) != 0) {
-        ((SafeAllocator*)(*(void**)(var0 + (0xa0))))->Destroy();
+    if (*(void**)(menuBytes + (0xa0)) != 0) {
+        ((SafeAllocator*)(*(void**)(menuBytes + (0xa0))))->Destroy();
     }
 
-    SafeAllocator* var5[(9)];
-    __clear(var5, (0x24));
-    var5[0] = (SafeAllocator*)(var0 + 0x8c);
-    var5[1] = (SafeAllocator*)(var0 + 0x78);
-    var5[2] = (SafeAllocator*)(var0 + 0x64);
-    var5[3] = (SafeAllocator*)(var0 + 0x50);
-    var5[4] = (SafeAllocator*)(var0 + 0x3c);
-    var5[5] = (SafeAllocator*)(var0 + 0x28);
-    var5[6] = (SafeAllocator*)(var0 + 0x14);
-    var5[7] = (SafeAllocator*)var0;
+    SafeAllocator* allocators[(9)];
+    __clear(allocators, (0x24));
+    allocators[0] = (SafeAllocator*)(menuBytes + 0x8c);
+    allocators[1] = (SafeAllocator*)(menuBytes + 0x78);
+    allocators[2] = (SafeAllocator*)(menuBytes + 0x64);
+    allocators[3] = (SafeAllocator*)(menuBytes + 0x50);
+    allocators[4] = (SafeAllocator*)(menuBytes + 0x3c);
+    allocators[5] = (SafeAllocator*)(menuBytes + 0x28);
+    allocators[6] = (SafeAllocator*)(menuBytes + 0x14);
+    allocators[7] = (SafeAllocator*)menuBytes;
 
-    int var6 = 0;
-    while (var5[var6] != 0) {
-        if (var5[var6]->GetSignedAllocator() != 0) {
-            var5[var6]->Destroy();
+    int allocatorIndex = 0;
+    while (allocators[allocatorIndex] != 0) {
+        if (allocators[allocatorIndex]->GetSignedAllocator() != 0) {
+            allocators[allocatorIndex]->Destroy();
         }
-        var6++;
+        allocatorIndex++;
     }
 }
 
@@ -1276,7 +1276,7 @@ extern "C" ARM void func_ov009_02184c30(void* arg0) {
 
 extern "C" ARM void func_ov009_02184ca4(unsigned char* arg0) {
     CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    func_ov009_02184e58((Struct_ov009_02184e58_2*)arg0);
+    BuildCompanionCreationStepBG_ov009_02184e58((Struct_ov009_02184e58_2*)arg0);
     signed char var1 = var0->step_c58_;
     if (var1 == 0 || var1 == 12)
         return;
@@ -1320,182 +1320,182 @@ extern "C" ARM void func_ov009_02184d70(void* arg0) {
     }
 }
 
-extern "C" ARM void func_ov009_02184e58(Struct_ov009_02184e58_2* arg0)
+extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_02184e58_2* menu)
 {
-    int var0;
-    int var1;
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_d58_ != 2)
+    int firstLayerScreenBlockCount;
+    int secondLayerFirstFile;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (menu->loadState_d58_ != 2)
         return;
 
-    if (arg0->unknown_c1c_ == 10)
+    if (menu->step_c1c_ == 10)
     {
-        arg0->unknown_0_[0].Reset();
-        Struct_ov003_021594c4* var3[] = {&arg0->unknown_fc_[0], &arg0->unknown_fc_[1], &arg0->unknown_fc_[2]};
-        for (int var4 = 0; var4 < 3; var4++)
+        menu->allocators_0_[0].Reset();
+        Struct_ov003_021594c4* mainLayers[] = {&menu->bgLayers_fc_[0], &menu->bgLayers_fc_[1], &menu->bgLayers_fc_[2]};
+        for (int i = 0; i < 3; i++)
         {
-            Struct_ov003_021594c4* var5 = var3[var4];
-            ((BGLayer*)((BGLayer_02020cb8*)var5))->Reset();
-            ((BGLayer*)((unsigned char*)var5))->ConfigureTextMode(0);
-            var5->isSubScreen_1c_0_ = 0;
-            var5->bgIndex_1c_4_ = data_ov009_0218b93d[var4];
-            ((BGLayer*)(var5))->SetPriority(data_ov009_0218b946[var4]);
-            ((BGLayer*)((BGLayer_02020cb8_5*)var5))->SetOffset(0, 0);
-            ((BGLayer*)((BGLayer_0204b12c*)var5))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[0]));
-            if (data_ov009_0218b943[var4] > 0)
-                ((BGLayer*)((BGLayer_0204af38*)var5))->AllocateSprites((unsigned char)data_ov009_0218b943[var4], (SafeAllocator*)(&arg0->unknown_0_[0]));
+            Struct_ov003_021594c4* mainLayer = mainLayers[i];
+            ((BGLayer*)((BGLayer_02020cb8*)mainLayer))->Reset();
+            ((BGLayer*)((unsigned char*)mainLayer))->ConfigureTextMode(0);
+            mainLayer->isSubScreen_1c_0_ = 0;
+            mainLayer->bgIndex_1c_4_ = data_ov009_0218b93d[i];
+            ((BGLayer*)(mainLayer))->SetPriority(data_ov009_0218b946[i]);
+            ((BGLayer*)((BGLayer_02020cb8_5*)mainLayer))->SetOffset(0, 0);
+            ((BGLayer*)((BGLayer_0204b12c*)mainLayer))->AllocateIndexBuffer((SafeAllocator*)(&menu->allocators_0_[0]));
+            if (data_ov009_0218b943[i] > 0)
+                ((BGLayer*)((BGLayer_0204af38*)mainLayer))->AllocateSprites((unsigned char)data_ov009_0218b943[i], (SafeAllocator*)(&menu->allocators_0_[0]));
         }
-        char var6[4];
-        void* var7;
-        unsigned int var8;
-        var2->GetLoadedFileByID(arg0->unknown_d54_, &var7, &var8);
-        int var9 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var7));
-        if (arg0->unknown_d59_ == 1)
-            var9--;
-        for (int var10 = 0; var10 < var9; var10++)
+        char mainFileName[4];
+        void* mainPac;
+        unsigned int mainPacSize;
+        backgroundLoader->GetLoadedFileByID(menu->loadTaskId_d54_, &mainPac, &mainPacSize);
+        int mainFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)mainPac));
+        if (menu->isCompanion_d59_ == 1)
+            mainFileCount--;
+        for (int i = 0; i < mainFileCount; i++)
         {
-            unsigned int var11;
-            void* var12 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var7), var10, (const char**)((void**)var6), (unsigned int*)((int*)&var11));
-            if (var12 != NULL)
+            unsigned int mainFileSize;
+            void* mainFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)mainPac), i, (const char**)((void**)mainFileName), (unsigned int*)((int*)&mainFileSize));
+            if (mainFile != NULL)
             {
-                if (var10 == 2)
+                if (i == 2)
                 {
-                    ((BGLayer*)(&arg0->unknown_fc_[1]))->ProcessGraphicsFile((const void*)var12, (SafeAllocator*)(&arg0->unknown_0_[0]), var11);
-                    ((BGLayer*)(&arg0->unknown_fc_[2]))->ProcessGraphicsFile((const void*)var12, (SafeAllocator*)(&arg0->unknown_0_[0]), var11);
+                    ((BGLayer*)(&menu->bgLayers_fc_[1]))->ProcessGraphicsFile((const void*)mainFile, (SafeAllocator*)(&menu->allocators_0_[0]), mainFileSize);
+                    ((BGLayer*)(&menu->bgLayers_fc_[2]))->ProcessGraphicsFile((const void*)mainFile, (SafeAllocator*)(&menu->allocators_0_[0]), mainFileSize);
                 }
                 else
                 {
-                    ((BGLayer*)(&arg0->unknown_fc_[0]))->ProcessGraphicsFile((const void*)var12, (SafeAllocator*)(&arg0->unknown_0_[0]), var11);
+                    ((BGLayer*)(&menu->bgLayers_fc_[0]))->ProcessGraphicsFile((const void*)mainFile, (SafeAllocator*)(&menu->allocators_0_[0]), mainFileSize);
                 }
             }
         }
-        var2->RemoveTask(arg0->unknown_d54_);
-        arg0->unknown_d54_ = -1;
-        ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_fc_[0]))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-        ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_fc_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-        ((BGLayer*)(&arg0->unknown_fc_[1]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-        ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_fc_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-        ((BGLayer*)(&arg0->unknown_fc_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-        ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_fc_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-        arg0->unknown_d60_ &= ~0x80;
-        arg0->unknown_d58_ = 0;
+        backgroundLoader->RemoveTask(menu->loadTaskId_d54_);
+        menu->loadTaskId_d54_ = -1;
+        ((BGLayer*)((BGLayer_0204b8d0*)&menu->bgLayers_fc_[0]))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+        ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[0]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+        ((BGLayer*)(&menu->bgLayers_fc_[1]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+        ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+        ((BGLayer*)(&menu->bgLayers_fc_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+        ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+        menu->flags_d60_ &= ~0x80;
+        menu->loadState_d58_ = 0;
         return;
     }
 
     DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | 0x1500;
-    arg0->unknown_0_[1].Reset();
-    var0 = 0;
-    Struct_ov003_021594c4* var13[] = {&arg0->unknown_fc_[3], &arg0->unknown_fc_[4]};
-    for (int var14 = 0; var14 < 2; var14++)
+    menu->allocators_0_[1].Reset();
+    firstLayerScreenBlockCount = 0;
+    Struct_ov003_021594c4* subLayers[] = {&menu->bgLayers_fc_[3], &menu->bgLayers_fc_[4]};
+    for (int i = 0; i < 2; i++)
     {
-        Struct_ov003_021594c4* var15 = var13[var14];
-        ((BGLayer*)((BGLayer_02020cb8*)var15))->Reset();
-        ((BGLayer*)((unsigned char*)var15))->ConfigureTextMode(0);
-        var15->isSubScreen_1c_0_ = 1;
-        var15->bgIndex_1c_4_ = data_ov009_0218b93b[var14];
-        ((BGLayer*)(var15))->SetPriority(data_ov009_0218b939[var14]);
-        ((BGLayer*)((BGLayer_02020cb8_5*)var15))->SetOffset(0, 0);
-        ((BGLayer*)((BGLayer_0204b12c*)var15))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_0_[1]));
-        unsigned char var16 = 0;
-        for (int var17 = 0; data_ov009_0218ba30[var17] >= 0; var17 += 3)
+        Struct_ov003_021594c4* subLayer = subLayers[i];
+        ((BGLayer*)((BGLayer_02020cb8*)subLayer))->Reset();
+        ((BGLayer*)((unsigned char*)subLayer))->ConfigureTextMode(0);
+        subLayer->isSubScreen_1c_0_ = 1;
+        subLayer->bgIndex_1c_4_ = data_ov009_0218b93b[i];
+        ((BGLayer*)(subLayer))->SetPriority(data_ov009_0218b939[i]);
+        ((BGLayer*)((BGLayer_02020cb8_5*)subLayer))->SetOffset(0, 0);
+        ((BGLayer*)((BGLayer_0204b12c*)subLayer))->AllocateIndexBuffer((SafeAllocator*)(&menu->allocators_0_[1]));
+        unsigned char screenBlockCount = 0;
+        for (int j = 0; data_ov009_0218ba30[j] >= 0; j += 3)
         {
-            if (arg0->unknown_c1c_ == data_ov009_0218ba30[var17])
+            if (menu->step_c1c_ == data_ov009_0218ba30[j])
             {
-                var16 = data_ov009_0218ba30[var17 + var14 + 1];
-                if (var14 == 0)
-                    var0 = var16;
+                screenBlockCount = data_ov009_0218ba30[j + i + 1];
+                if (i == 0)
+                    firstLayerScreenBlockCount = screenBlockCount;
                 break;
             }
         }
-        if (var16 != 0)
-            ((BGLayer*)((BGLayer_0204af38*)var15))->AllocateSprites(var16, (SafeAllocator*)(&arg0->unknown_0_[1]));
+        if (screenBlockCount != 0)
+            ((BGLayer*)((BGLayer_0204af38*)subLayer))->AllocateSprites(screenBlockCount, (SafeAllocator*)(&menu->allocators_0_[1]));
     }
 
-    char var18[4];
-    void* var19;
-    unsigned int var20;
-    unsigned int var21;
-    var2->GetLoadedFileByID(arg0->unknown_d54_, &var19, &var20);
-    void* var22;
-    int var23 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var19));
-    if (arg0->unknown_c1c_ == 8)
+    char subFileName[4];
+    void* subPac;
+    unsigned int subPacSize;
+    unsigned int subFileSize;
+    backgroundLoader->GetLoadedFileByID(menu->loadTaskId_d54_, &subPac, &subPacSize);
+    void* subFile;
+    int subFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)subPac));
+    if (menu->step_c1c_ == 8)
     {
-        if (arg0->unknown_d8f_ != 0)
-            arg0->unknown_d8f_ = 0;
+        if (menu->isMetadataPass_d8f_ != 0)
+            menu->isMetadataPass_d8f_ = 0;
         else
-            arg0->unknown_d8f_ = 1;
+            menu->isMetadataPass_d8f_ = 1;
     }
-    if (arg0->unknown_d59_ == 1)
-        var23--;
-    int var24 = var0 * 2 + 1;
-    var1 = var0 + 1;
-    for (int var25 = 0; var25 < var23; var25++)
+    if (menu->isCompanion_d59_ == 1)
+        subFileCount--;
+    int nameLayerFileEnd = firstLayerScreenBlockCount * 2 + 1;
+    secondLayerFirstFile = firstLayerScreenBlockCount + 1;
+    for (int i = 0; i < subFileCount; i++)
     {
-        var22 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var19), var25, (const char**)((void**)var18), (unsigned int*)((int*)&var21));
-        if (var22 == NULL)
+        subFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)subPac), i, (const char**)((void**)subFileName), (unsigned int*)((int*)&subFileSize));
+        if (subFile == NULL)
             continue;
-        if (arg0->unknown_c1c_ == 8)
+        if (menu->step_c1c_ == 8)
         {
-            Struct_ov003_021594c4* var26 = &arg0->unknown_fc_[4];
-            if (var25 < var24)
+            Struct_ov003_021594c4* targetLayer = &menu->bgLayers_fc_[4];
+            if (i < nameLayerFileEnd)
             {
-                if (arg0->unknown_d59_ == 1)
+                if (menu->isCompanion_d59_ == 1)
                 {
-                    if (var25 >= var1)
+                    if (i >= secondLayerFirstFile)
                         continue;
                 }
-                else if (var25 < var1 && var25 != 0)
+                else if (i < secondLayerFirstFile && i != 0)
                 {
                     continue;
                 }
-                var26 = &arg0->unknown_fc_[3];
+                targetLayer = &menu->bgLayers_fc_[3];
             }
-            if (arg0->unknown_d8f_ != 0)
+            if (menu->isMetadataPass_d8f_ != 0)
             {
-                ((BGLayer*)(var26))->ProcessGraphicsFileMetadata((const void*)((char*)var22));
+                ((BGLayer*)(targetLayer))->ProcessGraphicsFileMetadata((const void*)((char*)subFile));
             }
             else
             {
-                char var27[5] = {};
-                memcpy(var27, var22, 4);
-                ((BGLayer*)((BGLayer_02020cb8_6*)var26))->StageGraphicsFileBuffer((const void*)((char*)var22));
-                if (memcmp(var27, data_ov009_0218bc20, 4) == 0)
-                    ((BGLayer*)var26)->ProcessGraphicsFile((const void*)var22, (SafeAllocator*)(&arg0->unknown_0_[1]), var21);
+                char fileTag[5] = {};
+                memcpy(fileTag, subFile, 4);
+                ((BGLayer*)((BGLayer_02020cb8_6*)targetLayer))->StageGraphicsFileBuffer((const void*)((char*)subFile));
+                if (memcmp(fileTag, data_ov009_0218bc20, 4) == 0)
+                    ((BGLayer*)targetLayer)->ProcessGraphicsFile((const void*)subFile, (SafeAllocator*)(&menu->allocators_0_[1]), subFileSize);
             }
         }
-        else if (var25 < var1)
+        else if (i < secondLayerFirstFile)
         {
-            ((BGLayer*)(&arg0->unknown_fc_[3]))->ProcessGraphicsFile((const void*)var22, (SafeAllocator*)(&arg0->unknown_0_[1]), var21);
+            ((BGLayer*)(&menu->bgLayers_fc_[3]))->ProcessGraphicsFile((const void*)subFile, (SafeAllocator*)(&menu->allocators_0_[1]), subFileSize);
         }
         else
         {
-            ((BGLayer*)(&arg0->unknown_fc_[4]))->ProcessGraphicsFile((const void*)var22, (SafeAllocator*)(&arg0->unknown_0_[1]), var21);
+            ((BGLayer*)(&menu->bgLayers_fc_[4]))->ProcessGraphicsFile((const void*)subFile, (SafeAllocator*)(&menu->allocators_0_[1]), subFileSize);
         }
     }
 
-    if (arg0->unknown_d8f_ != 0)
+    if (menu->isMetadataPass_d8f_ != 0)
         return;
-    var2->RemoveTask(arg0->unknown_d54_);
-    arg0->unknown_d54_ = -1;
-    int var28 = 0;
-    if (arg0->unknown_d59_ == 0 && arg0->unknown_c1c_ == 1)
-        var28 = 1;
-    ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_fc_[3]))->BlitSpriteByIndex(var28, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-    ((BGLayer*)(&arg0->unknown_fc_[4]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-    arg0->unknown_d60_ |= 0x2000;
-    if (arg0->unknown_fc_[4].unknown_1d_ != 0)
-        func_ov023_021da274(arg0);
-    arg0->unknown_d60_ &= ~0x2000;
-    ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_fc_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-    ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_fc_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-    arg0->unknown_d60_ |= 0x4000;
-    func_ov023_021d9d34((char*)arg0);
-    arg0->unknown_d60_ &= ~0x4000;
-    arg0->unknown_d60_ |= 0x8000;
-    func_ov023_021d9e60((char*)arg0);
-    arg0->unknown_d60_ &= ~0x8000;
-    arg0->unknown_d60_ &= ~0x80;
-    arg0->unknown_d58_ = 0;
+    backgroundLoader->RemoveTask(menu->loadTaskId_d54_);
+    menu->loadTaskId_d54_ = -1;
+    int isHeroFirstStep = 0;
+    if (menu->isCompanion_d59_ == 0 && menu->step_c1c_ == 1)
+        isHeroFirstStep = 1;
+    ((BGLayer*)((BGLayer_0204b8d0*)&menu->bgLayers_fc_[3]))->BlitSpriteByIndex(isHeroFirstStep, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+    ((BGLayer*)(&menu->bgLayers_fc_[4]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+    menu->flags_d60_ |= 0x2000;
+    if (menu->bgLayers_fc_[4].screenBlockCount_1d_ != 0)
+        func_ov023_021da274(menu);
+    menu->flags_d60_ &= ~0x2000;
+    ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+    ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+    menu->flags_d60_ |= 0x4000;
+    func_ov023_021d9d34((char*)menu);
+    menu->flags_d60_ &= ~0x4000;
+    menu->flags_d60_ |= 0x8000;
+    func_ov023_021d9e60((char*)menu);
+    menu->flags_d60_ &= ~0x8000;
+    menu->flags_d60_ &= ~0x80;
+    menu->loadState_d58_ = 0;
     DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | 0x1700;
 }
 
@@ -2248,60 +2248,60 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
     }
 }
 
-extern "C" ARM void func_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* arg0)
+extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* menu)
 {
-    if (arg0->subStep_c59_ == 0) {
-        arg0->unknown1_d8c_ = 0;
-        ConfigureStepCursor_ov009_02188c2c(arg0);
-        func_ov009_02188d9c(arg0);
-        SetCursorRectToItem_ov009_02188e70(arg0, arg0->unknown1_d8c_);
-        arg0->flags_d9c_ |= 1;
-        arg0->unknown_d8d_ = arg0->unknown_d8e_ = 0;
-        arg0->flags_d9c_ &= ~0x800;
-        if (arg0->unknown_d8a_[arg0->gender_da3_] != 0 && arg0->unknown_d74_[arg0->gender_da3_][8] == 0) {
-            for (int var0 = 1; var0 < 5; var0++) {
-                if (arg0->unknown_d74_[arg0->gender_da3_][var0 * 2] == 0) {
-                    for (int var1 = var0; var1 < 5; var1++)
-                        memcpy(&arg0->unknown_d74_[arg0->gender_da3_][var1 * 2], data_ov009_0218bc59, 2);
+    if (menu->subStep_c59_ == 0) {
+        menu->nameKeyIndex_d8c_ = 0;
+        ConfigureStepCursor_ov009_02188c2c(menu);
+        func_ov009_02188d9c(menu);
+        SetCursorRectToItem_ov009_02188e70(menu, menu->nameKeyIndex_d8c_);
+        menu->flags_d9c_ |= 1;
+        menu->keyboardPage_d8d_ = menu->drawnKeyboardPage_d8e_ = 0;
+        menu->flags_d9c_ &= ~0x800;
+        if (menu->nameLengths_d8a_[menu->gender_da3_] != 0 && menu->names_d74_[menu->gender_da3_][8] == 0) {
+            for (int i = 1; i < 5; i++) {
+                if (menu->names_d74_[menu->gender_da3_][i * 2] == 0) {
+                    for (int j = i; j < 5; j++)
+                        memcpy(&menu->names_d74_[menu->gender_da3_][j * 2], data_ov009_0218bc59, 2);
                 }
             }
-            arg0->flags_d9c_ |= 0x8000;
+            menu->flags_d9c_ |= 0x8000;
         }
-        arg0->subStep_c59_++;
-    } else if (arg0->subStep_c59_ == 1) {
-        if (arg0->flags_d9c_ & 0x80)
+        menu->subStep_c59_++;
+    } else if (menu->subStep_c59_ == 1) {
+        if (menu->flags_d9c_ & 0x80)
             return;
-        if (!func_ov009_02185c58((Struct_ov009_02185c58*)arg0->unknown_dc_))
+        if (!func_ov009_02185c58((Struct_ov009_02185c58*)menu->bannedWordChecker_dc_))
             return;
-        int var2 = func_ov009_02188ee8(arg0);
-        if (var2 == -2) {
-            func_ov009_0218ad0c((Struct_ov009_0218ad0c*)arg0);
-        } else if (var2 == -3) {
-            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 7);
-        } else if (var2 >= 101 && var2 <= 108) {
-            var2 -= 100;
-            if (var2 <= arg0->furthestSteps_da0_[arg0->gender_da3_] && var2 != arg0->step_c58_)
-                SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, (unsigned char)var2);
+        int choice = func_ov009_02188ee8(menu);
+        if (choice == -2) {
+            func_ov009_0218ad0c((Struct_ov009_0218ad0c*)menu);
+        } else if (choice == -3) {
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 7);
+        } else if (choice >= 101 && choice <= 108) {
+            choice -= 100;
+            if (choice <= menu->furthestSteps_da0_[menu->gender_da3_] && choice != menu->step_c58_)
+                SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, (unsigned char)choice);
         }
-        if (arg0->flags_d9c_ & 0x400000) {
-            arg0->flags_d9c_ |= 0x2000;
-            arg0->subStep_c59_++;
+        if (menu->flags_d9c_ & 0x400000) {
+            menu->flags_d9c_ |= 0x2000;
+            menu->subStep_c59_++;
         }
-        if (arg0->flags_d9c_ & 0x800) {
-            if (var2 == -2)
-                arg0->flags_d9c_ |= 0x1000000;
-            Struct_ov005_0215840c_2* var3 = (Struct_ov005_0215840c_2*)arg0->pMemberData_d88_;
-            sprintf(var3->unknown_3c_, gStringFormat_020ef078, arg0->unknown_d74_[arg0->gender_da3_]);
-            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 9);
+        if (menu->flags_d9c_ & 0x800) {
+            if (choice == -2)
+                menu->flags_d9c_ |= 0x1000000;
+            Struct_ov005_0215840c_2* memberData = (Struct_ov005_0215840c_2*)menu->pMemberData_d88_;
+            sprintf(memberData->name_3c_, gStringFormat_020ef078, menu->names_d74_[menu->gender_da3_]);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 9);
         }
-    } else if (arg0->subStep_c59_ == 2) {
+    } else if (menu->subStep_c59_ == 2) {
         if (g_keyManager.TestKeysPressed(0x401) || g_touchInput.pressed_ != 0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            arg0->flags_d9c_ = (arg0->flags_d9c_ & ~0x400000) | 0x2000;
-            arg0->subStep_c59_ = 1;
+            menu->flags_d9c_ = (menu->flags_d9c_ & ~0x400000) | 0x2000;
+            menu->subStep_c59_ = 1;
         } else if (g_keyManager.TestKeysPressed(2)) {
-            arg0->flags_d9c_ = (arg0->flags_d9c_ & ~0x400000) | 0x2000;
-            arg0->subStep_c59_ = 1;
+            menu->flags_d9c_ = (menu->flags_d9c_ & ~0x400000) | 0x2000;
+            menu->subStep_c59_ = 1;
         }
     }
 }
@@ -2966,7 +2966,7 @@ extern "C" ARM void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov0
         rowCount = 6;
         itemCount = 0x42;
         pageCount = 1;
-        index = menu->unknown1_d8c_;
+        index = menu->nameKeyIndex_d8c_;
         break;
     default:
         break;
@@ -3117,9 +3117,9 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
                     var1 = arg0->furthestSteps_da0_[arg0->gender_da3_] - 1;
                 }
                 if (g_keyManager.TestKeysPressed(0x80)) {
-                    RESET_NAVIGATION(11, 6, 66, arg0->unknown1_d8c_);
+                    RESET_NAVIGATION(11, 6, 66, arg0->nameKeyIndex_d8c_);
                     SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, arg0->keyCursor_bec_.unknown_18_);
-                    arg0->unknown1_d8c_ = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_);
+                    arg0->nameKeyIndex_d8c_ = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_);
                     arg0->flags_d9c_ |= 0x2000;
                     SetCursorRectToItem_ov009_02188e70(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->keyCursor_bec_));
                     return -1;
@@ -3130,7 +3130,7 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
                     if (var0 - 100 <= arg0->furthestSteps_da0_[arg0->gender_da3_] && var0 - 100 != arg0->step_c58_)
                         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
                 } else if (g_keyManager.TestKeysPressed(2)) {
-                    if (memcmp(arg0->unknown_d74_[arg0->gender_da3_], (const void*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272), 10) == 0)
+                    if (memcmp(arg0->names_d74_[arg0->gender_da3_], (const void*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272), 10) == 0)
                         var0 = -3;
                     else {
                         func_ov009_0218b200(arg0, 0);
@@ -3152,7 +3152,7 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
                     func_ov009_0218b850(arg0);
                     arg0->flags_d9c_ |= 0x8100;
                 } else if (g_keyManager.TestKeysPressed(1)) {
-                    if (func_ov009_0218aab0(arg0, arg0->unknown1_d8c_) && arg0->unknown_d8a_[arg0->gender_da3_] == 5) {
+                    if (func_ov009_0218aab0(arg0, arg0->nameKeyIndex_d8c_) && arg0->nameLengths_d8a_[arg0->gender_da3_] == 5) {
                         var1 = 65;
                         SetMenuCursorIndex_0205bb04(&arg0->keyCursor_bec_, var1);
                     }
@@ -3162,7 +3162,7 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
                         arg0->flags_d9c_ &= ~0x200000;
                     }
                 } else if (g_keyManager.TestKeysPressed(2)) {
-                    if (memcmp(arg0->unknown_d74_[arg0->gender_da3_], (const void*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272), 10) == 0)
+                    if (memcmp(arg0->names_d74_[arg0->gender_da3_], (const void*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272), 10) == 0)
                         var0 = -3;
                     else {
                         func_ov009_0218b200(arg0, 0);
@@ -3215,7 +3215,7 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
         case 5: if (arg0->faces_da6_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->faces_da6_[arg0->gender_da3_] = var1; break;
         case 6: if (arg0->skinColors_daa_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->skinColors_daa_[arg0->gender_da3_] = var1; break;
         case 7: if (arg0->eyeColors_da8_[arg0->gender_da3_] != var1) arg0->flags_d9c_ |= 0x10; arg0->eyeColors_da8_[arg0->gender_da3_] = var1; break;
-        case 8: if (arg0->unknown1_d8c_ != var1) arg0->flags_d9c_ |= 0x10; arg0->unknown1_d8c_ = var1; break;
+        case 8: if (arg0->nameKeyIndex_d8c_ != var1) arg0->flags_d9c_ |= 0x10; arg0->nameKeyIndex_d8c_ = var1; break;
         }
     }
     if (arg0->flags_d9c_ & 0x10) {
@@ -3315,26 +3315,26 @@ extern "C" ARM int func_ov009_0218aab0(CompanionCreationMenu_ov009_021842a0* arg
     char var0[3] = {};
     int var1 = -1;
     int var2 = 0;
-    const char* var3 = (const char*)((StringList*)(&arg0->stringList_e0_))->GetString((short)(arg0->unknown_d8d_ + 0x4268));
+    const char* var3 = (const char*)((StringList*)(&arg0->stringList_e0_))->GetString((short)(arg0->keyboardPage_d8d_ + 0x4268));
     memcpy(var0, var3 + arg1 * 2, 2);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     if (memcmp(var0, data_ov009_0218bc73, 2) == 0) {
         arg0->flags_d9c_ |= 0x200000;
     } else if (memcmp(var0, data_ov009_0218bc76, 2) == 0) {
         func_ov009_0218b200(arg0, 0);
-        var1 = arg0->unknown_d8a_[arg0->gender_da3_];
+        var1 = arg0->nameLengths_d8a_[arg0->gender_da3_];
     } else if (memcmp(var0, data_ov009_0218bc79, 2) == 0) {
-        arg0->unknown_d8d_ = 0;
+        arg0->keyboardPage_d8d_ = 0;
         arg0->flags_d9c_ |= 0x2000;
     } else if (memcmp(var0, data_ov009_0218bc7c, 2) == 0) {
-        arg0->unknown_d8d_ = 1;
+        arg0->keyboardPage_d8d_ = 1;
         arg0->flags_d9c_ |= 0x2000;
     } else if (memcmp(var0, data_ov009_0218bc7f, 2) == 0) {
         func_ov009_0218b2e8(arg0);
-        var1 = arg0->unknown_d8a_[arg0->gender_da3_] - 1;
+        var1 = arg0->nameLengths_d8a_[arg0->gender_da3_] - 1;
     } else if (memcmp(var0, data_ov009_0218bc82, 2) == 0) {
         func_ov009_0218b680(arg0);
-        var1 = arg0->unknown_d8a_[arg0->gender_da3_] - 1;
+        var1 = arg0->nameLengths_d8a_[arg0->gender_da3_] - 1;
     } else if (memcmp(var0, data_ov009_0218bc85, 2) == 0) {
     } else if (memcmp(var0, data_ov009_0218bc88, 2) == 0) {
         if (arg0->unknown_d95_ == 1) {
@@ -3342,10 +3342,10 @@ extern "C" ARM int func_ov009_0218aab0(CompanionCreationMenu_ov009_021842a0* arg
             arg0->flags_d9c_ |= 0x8000;
         }
     } else {
-        var1 = arg0->unknown_d8a_[arg0->gender_da3_];
+        var1 = arg0->nameLengths_d8a_[arg0->gender_da3_];
         if (var1 >= 5) --var1;
-        memcpy(&arg0->unknown_d74_[arg0->gender_da3_][var1 * 2], var0, 2);
-        arg0->unknown_d8a_[arg0->gender_da3_] = var1 + 1;
+        memcpy(&arg0->names_d74_[arg0->gender_da3_][var1 * 2], var0, 2);
+        arg0->nameLengths_d8a_[arg0->gender_da3_] = var1 + 1;
         var2 = 1;
     }
     if (var1 >= 0) arg0->flags_d9c_ |= 0x8000;
@@ -3531,13 +3531,13 @@ extern "C" ARM void func_ov009_0218b200(CompanionCreationMenu_ov009_021842a0* ar
     char var0[3];
     __clear(var0, 3);
     for (int var1 = 4; var1 >= 0; var1--) {
-        memcpy(var0, &arg0->unknown_d74_[arg0->gender_da3_][var1 * 2], 2);
+        memcpy(var0, &arg0->names_d74_[arg0->gender_da3_][var1 * 2], 2);
         if (memcmp(var0, data_ov009_0218bc59, 2) != 0) {
             char var2[3];
             __clear(var2, 3);
-            memcpy(var2, &arg0->unknown_d74_[arg0->gender_da3_][var1 * 2], 2);
-            memcpy(&arg0->unknown_d74_[arg0->gender_da3_][var1 * 2], data_ov009_0218bc59, 2);
-            arg0->unknown_d8a_[arg0->gender_da3_] = var1;
+            memcpy(var2, &arg0->names_d74_[arg0->gender_da3_][var1 * 2], 2);
+            memcpy(&arg0->names_d74_[arg0->gender_da3_][var1 * 2], data_ov009_0218bc59, 2);
+            arg0->nameLengths_d8a_[arg0->gender_da3_] = var1;
             return;
         }
     }
@@ -3548,15 +3548,15 @@ extern "C" ARM void func_ov009_0218b2e8(CompanionCreationMenu_ov009_021842a0* ar
     for (int var1 = 4; var1 >= 0; var1--) {
         int var9 = var1 * 2;
         __clear(var0, 3);
-        memcpy(var0, &arg0->unknown_d74_[arg0->gender_da3_][var9], 2);
+        memcpy(var0, &arg0->names_d74_[arg0->gender_da3_][var9], 2);
         if (memcmp(var0, data_ov009_0218bc59, 2) != 0) {
             unsigned char var2[3];
             __clear(var2, 3);
-            memcpy(var2, &arg0->unknown_d74_[arg0->gender_da3_][var9], 2);
+            memcpy(var2, &arg0->names_d74_[arg0->gender_da3_][var9], 2);
             if (var2[0] == 0x83 && var2[1] == 0x45) {
-                arg0->unknown_d74_[arg0->gender_da3_][var9] = 0x83;
-                arg0->unknown_d74_[arg0->gender_da3_][var9 + 1] = 0x94;
-                arg0->unknown_d8a_[arg0->gender_da3_] = var1 + 1;
+                arg0->names_d74_[arg0->gender_da3_][var9] = 0x83;
+                arg0->names_d74_[arg0->gender_da3_][var9 + 1] = 0x94;
+                arg0->nameLengths_d8a_[arg0->gender_da3_] = var1 + 1;
             } else if (var2[0] == 0x82 && var2[1] >= 0x9f && var2[1] <= 0xf1) {
                 unsigned char var3[3] = {0xa9, 0xc2, 0xcd};
                 unsigned char var4[3] = {0xbf, 0xc7, 0xdb};
@@ -3580,8 +3580,8 @@ extern "C" ARM void func_ov009_0218b2e8(CompanionCreationMenu_ov009_021842a0* ar
                             var2[1] += 2;
                             break;
                         }
-                        arg0->unknown_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
-                        arg0->unknown_d8a_[arg0->gender_da3_] = var1 + 1;
+                        arg0->names_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
+                        arg0->nameLengths_d8a_[arg0->gender_da3_] = var1 + 1;
                         break;
                     }
                 }
@@ -3608,8 +3608,8 @@ extern "C" ARM void func_ov009_0218b2e8(CompanionCreationMenu_ov009_021842a0* ar
                             var2[1] += 3;
                             break;
                         }
-                        arg0->unknown_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
-                        arg0->unknown_d8a_[arg0->gender_da3_] = var1 + 1;
+                        arg0->names_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
+                        arg0->nameLengths_d8a_[arg0->gender_da3_] = var1 + 1;
                         break;
                     }
                 }
@@ -3624,25 +3624,25 @@ extern "C" ARM void func_ov009_0218b680(CompanionCreationMenu_ov009_021842a0* ar
     for (int var1 = 4; var1 >= 0; var1--) {
         int var9 = var1 * 2;
         __clear(var0, 3);
-        memcpy(var0, &arg0->unknown_d74_[arg0->gender_da3_][var9], 2);
+        memcpy(var0, &arg0->names_d74_[arg0->gender_da3_][var9], 2);
         if (memcmp(var0, data_ov009_0218bc59, 2) != 0) {
             unsigned char var2[3];
             __clear(var2, 3);
-            memcpy(var2, &arg0->unknown_d74_[arg0->gender_da3_][var9], 2);
+            memcpy(var2, &arg0->names_d74_[arg0->gender_da3_][var9], 2);
             unsigned char var3[2] = {0xcd, 0x6e};
             unsigned char var4[2] = {0xdb, 0x7c};
             if (var2[0] == 0x82 && var3[0] <= var2[1] && var2[1] <= var4[0]) {
                 var2[1]--;
                 var2[1] -= var2[1] % 3;
                 var2[1] += 3;
-                arg0->unknown_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
-                arg0->unknown_d8a_[arg0->gender_da3_] = var1 + 1;
+                arg0->names_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
+                arg0->nameLengths_d8a_[arg0->gender_da3_] = var1 + 1;
             } else if (var2[0] == 0x83 && var3[1] <= var2[1] && var2[1] <= var4[1]) {
                 var2[1] -= 2;
                 var2[1] -= var2[1] % 3;
                 var2[1] += 4;
-                arg0->unknown_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
-                arg0->unknown_d8a_[arg0->gender_da3_] = var1 + 1;
+                arg0->names_d74_[arg0->gender_da3_][var9 + 1] = var2[1];
+                arg0->nameLengths_d8a_[arg0->gender_da3_] = var1 + 1;
             }
             return;
         }
@@ -3652,13 +3652,13 @@ extern "C" ARM void func_ov009_0218b680(CompanionCreationMenu_ov009_021842a0* ar
 extern "C" ARM void func_ov009_0218b850(CompanionCreationMenu_ov009_021842a0* arg0)
 {
     const char* var0 = (const char*)((StringList*)(&arg0->stringList_e0_))->GetString(0x4272);
-    memcpy(arg0->unknown_d74_[arg0->gender_da3_], var0, 11);
+    memcpy(arg0->names_d74_[arg0->gender_da3_], var0, 11);
     int var1 = rand() % 101;
     short var2 = (arg0->gender_da3_ * 1000 + 0x4e20) + var1;
     int var3 = func_020d2ff0((const char*)((StringList*)(&arg0->stringList_e0_))->GetString(var2));
     const char* var4 = (const char*)((StringList*)(&arg0->stringList_e0_))->GetString(var2);
-    memcpy(arg0->unknown_d74_[arg0->gender_da3_], var4, var3);
-    arg0->unknown_d8a_[arg0->gender_da3_] = var3 / 2;
+    memcpy(arg0->names_d74_[arg0->gender_da3_], var4, var3);
+    arg0->nameLengths_d8a_[arg0->gender_da3_] = var3 / 2;
 }
 
 extern "C" ARM int CountDownWaitTime_ov009_0218a930(char* arg0, int arg1) {

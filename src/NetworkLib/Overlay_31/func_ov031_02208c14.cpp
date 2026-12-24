@@ -24,8 +24,8 @@ extern "C" void func_ov031_0220bcbc(unsigned short* arg0, unsigned short* arg1, 
 extern "C" void func_ov031_0220be38(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3);
 extern "C" void func_ov031_0220bb7c(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3);
 extern "C" void func_ov031_0220bc7c(unsigned short* arg0, int arg1);
-extern "C" void func_ov031_0220c0dc(unsigned short* arg0, unsigned short* arg1,
-    unsigned short* arg2, unsigned short* arg3, int arg4, unsigned short* arg5);
+extern "C" void DivideBigNumber_ov031_0220c0dc(unsigned short* quotient, unsigned short* dividend,
+    unsigned short* divisor, unsigned short* remainder, int wordCount, unsigned short* workWords);
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
@@ -72,10 +72,10 @@ extern "C" ARM void func_ov031_02208c14(unsigned char* arg0, unsigned char* arg1
     func_ov031_0220c8d0(var2, arg2->unknown_0_.unknown_4_, arg2->unknown_0_.unknown_0_, var0);
     if (func_ov031_0220bb4c(var3, var0) < 0) {
         func_ov031_0220bc7c(var3, var0);
-        func_ov031_0220c0dc(0, var3, var2, var7, var0, var8);
+        DivideBigNumber_ov031_0220c0dc(0, var3, var2, var7, var0, var8);
         func_ov031_0220bcbc(var7, var2, var7, var0);
     } else {
-        func_ov031_0220c0dc(0, var3, var2, var7, var0, var8);
+        DivideBigNumber_ov031_0220c0dc(0, var3, var2, var7, var0, var8);
     }
     func_ov031_0220c92c(arg0, var7, 0x30, var0);
     gIPStackFreeFunction_ov031_0224c9c0(var1);

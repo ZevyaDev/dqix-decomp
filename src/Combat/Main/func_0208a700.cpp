@@ -3,7 +3,7 @@
 #include "Util/Random.h"
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" int func_0208a03c(void* arg0, int arg1, int arg2, int* arg3, int arg4);
+extern "C" int TryChooseEnemyActionSlot_0208a03c(void* actionChooser, int slotIndex, int actorIndex, int* targetCount, int targetIndices);
 extern "C" int CollectEnemyActionTargets_ov000_02154a04(int battle, int actorIndex, int actionId, int targetIndices);
 
 struct Struct_0208a700 { char unknown_0_[0x18]; unsigned short unknown_18_[6]; };
@@ -54,7 +54,7 @@ extern "C" ARM int func_0208a700(int* arg0, int arg1, int* arg2, int arg3) {
         *var4 = *var4 % 2u;
         for (var13 = 0; var13 < var11; var13++) {
             var14 = var9 + var12;
-            if (func_0208a03c(arg0, var14, arg1, arg2, arg3) != 0) {
+            if (TryChooseEnemyActionSlot_0208a03c(arg0, var14, arg1, arg2, arg3) != 0) {
                 return var15->unknown_18_[var14];
             }
             var12++;

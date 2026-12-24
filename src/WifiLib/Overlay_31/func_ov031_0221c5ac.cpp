@@ -5,50 +5,50 @@
 #endif
 
 struct Struct_ov031_0221c5ac_2 {
-    int unknown_0_;
+    int isConnected_0_;
 };
 
 struct Struct_ov031_0221c5ac_5 {
-    int unknown_0_;
-    int unknown_4_;
+    int pSocket_0_;
+    int length_4_;
     int unknown_8_;
-    unsigned char unknown_c_[0x5dc];
+    unsigned char payload_c_[0x5dc];
 };
 
 struct Struct_ov031_0224e6e0_3 {
     int unknown_0_;
-    void* unknown_4_;
+    void* pSearchResults_4_;
     int unknown_8_;
-    Struct_ov031_0221c5ac_2* unknown_c_;
+    Struct_ov031_0221c5ac_2* pConnectResult_c_;
     int unknown_10_;
-    Struct_ov031_0221c5ac_5* unknown_14_;
+    Struct_ov031_0221c5ac_5* pPacketBuffer_14_;
     char unknown_18_[0x2c - 0x18];
-    unsigned int unknown_2c_;
+    unsigned int requestedKeyFlags_2c_;
     int unknown_30_;
-    unsigned int unknown_34_;
-    unsigned int unknown_38_;
+    unsigned int peerIPAddress_34_;
+    unsigned int subnetMask_38_;
 };
 
 struct Struct_ov031_0224e700 {
     char unknown_0_[0x1c];
-    signed char unknown_1c_;
+    signed char hasRejoinedNetwork_1c_;
 };
 
 struct Struct_ov031_0224b070 {
-    int unknown_0_;
+    int pSocket_0_;
     int unknown_4_;
 };
 
 struct Struct_ov031_022460dc {
-    short unknown_0_;
-    short unknown_2_;
+    short attemptLimit_0_;
+    short retryDelay_2_;
 };
 
 struct Struct_ov031_0221c5ac_3 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned int unknown_4_;
+    unsigned short port_2_;
+    unsigned int ipAddress_4_;
 };
 
 struct Struct_ov031_0221c5ac_4 {
@@ -63,22 +63,22 @@ struct Struct_ov031_0221c5ac_6 {
 };
 
 struct Struct_ov031_0221c5ac_7 {
-    unsigned int unknown_0_;
+    unsigned int peerIPAddress_0_;
     int unknown_4_;
     int unknown_8_;
     int unknown_c_;
-    unsigned int unknown_10_;
+    unsigned int localIPAddress_10_;
 };
 
 struct Struct_ov031_0221c5ac {
     char unknown_0_[0x106];
-    short unknown_106_;
-    short unknown_108_;
-    short unknown_10a_;
-    short unknown_10c_;
-    short unknown_10e_;
-    char unknown_110_[6];
-    unsigned char unknown_116_;
+    short connectAttemptLimit_106_;
+    short connectRetryDelay_108_;
+    short messageAttemptLimit_10a_;
+    short messageRetryDelay_10c_;
+    short replyTimeout_10e_;
+    char macAddress_110_[6];
+    unsigned char resultCode_116_;
 };
 
 extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int length);
@@ -123,486 +123,486 @@ static inline Struct_ov031_0221c5ac_2* inline_ov031_0221c5ac_4(void) {
     return (Struct_ov031_0221c5ac_2*)func_ov031_0221c49c(0x58);
 }
 
-// USA: func_ov031_0221c5ac
-extern "C" THUMB int func_ov031_0221c5ac(Struct_ov031_0221c5ac* arg0) {
-    unsigned char var0[0x18] __attribute__((aligned(4)));
-    unsigned char var1[0x3c];
-    Struct_ov031_0221c5ac_7 var2;
-    Struct_ov031_022460dc var3 = {-1, -1};
-    Struct_ov031_022460dc var4 = {0, 0};
+// USA: RunAOSSSession_ov031_0221c5ac
+extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parameters) {
+    unsigned char messageIds[0x18] __attribute__((aligned(4)));
+    unsigned char connectSettings[0x3c];
+    Struct_ov031_0221c5ac_7 addresses;
+    Struct_ov031_022460dc connectRetry = {-1, -1};
+    Struct_ov031_022460dc messageRetry = {0, 0};
     int var5;
-    int var6;
-    Struct_ov031_0221c5ac_3 var7;
-    int var8;
-    Struct_ov031_0221c5ac_6 var9;
-    Struct_ov031_0221c5ac_4 var10;
-    Struct_ov031_0221c5ac_3 var11;
-    int var12;
-    int var13;
-    int var14;
-    unsigned int var15;
-    Struct_ov031_0221c5ac_5* var16;
-    int var17;
-    int var18;
-    int var19;
-    int var20;
-    short var21;
-    short var22;
-    int var23;
-    int var24;
+    int messageFailureCount;
+    Struct_ov031_0221c5ac_3 senderAddress;
+    int senderAddressLength;
+    Struct_ov031_0221c5ac_6 pollEntry;
+    Struct_ov031_0221c5ac_4 receiveTimeout;
+    Struct_ov031_0221c5ac_3 localAddress;
+    int searchResult;
+    int stage;
+    int nextStage;
+    unsigned int sessionIPAddress;
+    Struct_ov031_0221c5ac_5* packet;
+    int timeoutSeconds;
+    int timeoutMicroseconds;
+    int timeoutMilliseconds;
+    int result;
+    short attemptCount;
+    short retryDelay;
+    int status;
+    int socket;
 
-    var13 = 0;
+    stage = 0;
     var5 = 1;
-    var6 = 0;
-    var15 = 0;
-    Memset_ov031_0221e52c(var0, 0, 0x18);
+    messageFailureCount = 0;
+    sessionIPAddress = 0;
+    Memset_ov031_0221e52c(messageIds, 0, 0x18);
 
-    var3.unknown_0_ = arg0->unknown_106_;
-    if (var3.unknown_0_ == -1) {
-        var3.unknown_0_ = 10;
+    connectRetry.attemptLimit_0_ = parameters->connectAttemptLimit_106_;
+    if (connectRetry.attemptLimit_0_ == -1) {
+        connectRetry.attemptLimit_0_ = 10;
     }
-    var4.unknown_0_ = arg0->unknown_10a_;
-    if (var4.unknown_0_ == -1) {
-        var4.unknown_0_ = 10;
+    messageRetry.attemptLimit_0_ = parameters->messageAttemptLimit_10a_;
+    if (messageRetry.attemptLimit_0_ == -1) {
+        messageRetry.attemptLimit_0_ = 10;
     }
-    var3.unknown_2_ = arg0->unknown_108_;
-    if (var3.unknown_2_ == -1) {
-        var3.unknown_2_ = 100;
+    connectRetry.retryDelay_2_ = parameters->connectRetryDelay_108_;
+    if (connectRetry.retryDelay_2_ == -1) {
+        connectRetry.retryDelay_2_ = 100;
     }
-    var4.unknown_2_ = arg0->unknown_10c_;
-    if (var4.unknown_2_ == -1) {
-        var4.unknown_2_ = 100;
+    messageRetry.retryDelay_2_ = parameters->messageRetryDelay_10c_;
+    if (messageRetry.retryDelay_2_ == -1) {
+        messageRetry.retryDelay_2_ = 100;
     }
-    var19 = arg0->unknown_10e_;
-    if (var19 == -1) {
-        var19 = 2000;
+    timeoutMilliseconds = parameters->replyTimeout_10e_;
+    if (timeoutMilliseconds == -1) {
+        timeoutMilliseconds = 2000;
     }
 
-    func_ov031_0221d008(arg0);
-    if ((gAOSSSession_ov031_0224e6e0.unknown_2c_ & 1) != 1) {
+    func_ov031_0221d008(parameters);
+    if ((gAOSSSession_ov031_0224e6e0.requestedKeyFlags_2c_ & 1) != 1) {
         func_ov031_0221d060(0x13);
-        arg0->unknown_116_ = 0xf;
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
 
-    var21 = 0;
+    attemptCount = 0;
     func_ov031_0221d384(0);
-    var22 = var3.unknown_2_;
+    retryDelay = connectRetry.retryDelay_2_;
     for (;;) {
-        if (gAOSSSession_ov031_0224e6e0.unknown_4_ != 0) {
-            func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.unknown_4_);
-            gAOSSSession_ov031_0224e6e0.unknown_4_ = 0;
+        if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
+            func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+            gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = 0;
         }
         if (func_ov031_0221e964(&data_ov031_0224e6e4) == -1) {
-            arg0->unknown_116_ = 0xf;
+            parameters->resultCode_116_ = 0xf;
             func_ov031_0221cfdc();
             return -1;
         }
-        var23 = func_ov031_0221d294(gAOSSSession_ov031_0224e6e0.unknown_4_);
-        if (var23 == 4) {
-            arg0->unknown_116_ = 2;
+        status = func_ov031_0221d294(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+        if (status == 4) {
+            parameters->resultCode_116_ = 2;
             func_ov031_0221cfdc();
             return -1;
         }
-        if (var23 == 0) {
+        if (status == 0) {
             break;
         }
-        if (var21 >= var3.unknown_0_) {
-            arg0->unknown_116_ = 1;
+        if (attemptCount >= connectRetry.attemptLimit_0_) {
+            parameters->resultCode_116_ = 1;
             func_ov031_0221cfdc();
             return -1;
         }
-        func_ov031_0221ecac(var22);
-        var21++;
+        func_ov031_0221ecac(retryDelay);
+        attemptCount++;
     }
 
     func_ov031_0221d384(1);
-    Memset_ov031_0221e52c(var1, 0, 0x3c);
-    if (func_ov031_0221d310(var1) != 0) {
-        arg0->unknown_116_ = 0xf;
+    Memset_ov031_0221e52c(connectSettings, 0, 0x3c);
+    if (func_ov031_0221d310(connectSettings) != 0) {
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
-    gAOSSSession_ov031_0224e6e0.unknown_c_ = inline_ov031_0221c5ac_4();
-    if (gAOSSSession_ov031_0224e6e0.unknown_c_ == 0) {
-        arg0->unknown_116_ = 0xf;
+    gAOSSSession_ov031_0224e6e0.pConnectResult_c_ = inline_ov031_0221c5ac_4();
+    if (gAOSSSession_ov031_0224e6e0.pConnectResult_c_ == 0) {
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
-    Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
-    var21 = 0;
-    if (var3.unknown_0_ > 0) {
+    Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.pConnectResult_c_, 0, 0x58);
+    attemptCount = 0;
+    if (connectRetry.attemptLimit_0_ > 0) {
         do {
-            var23 = func_ov031_0221eadc(var1, gAOSSSession_ov031_0224e6e0.unknown_c_);
-            if (var23 == -1) {
-                arg0->unknown_116_ = 0xf;
+            status = func_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
+            if (status == -1) {
+                parameters->resultCode_116_ = 0xf;
                 func_ov031_0221cfdc();
                 return -1;
             }
-            if (var23 == 0) {
-                if (var23 != 0 || gAOSSSession_ov031_0224e6e0.unknown_c_->unknown_0_ == 1) {
+            if (status == 0) {
+                if (status != 0 || gAOSSSession_ov031_0224e6e0.pConnectResult_c_->isConnected_0_ == 1) {
                     break;
                 }
             }
-            func_ov031_0221ecac(var22);
-            var21++;
-        } while (var21 < var3.unknown_0_);
+            func_ov031_0221ecac(retryDelay);
+            attemptCount++;
+        } while (attemptCount < connectRetry.attemptLimit_0_);
     }
-    if (var21 == var3.unknown_0_) {
-        arg0->unknown_116_ = 0xf;
+    if (attemptCount == connectRetry.attemptLimit_0_) {
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
 
     if (func_ov031_0221e480(0xc0a80b65, 0xffffff00, 0xc0a80b65) != 0) {
         func_ov031_0221d060(0xc);
-        arg0->unknown_116_ = 0xf;
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
     func_ov031_0221cfdc();
-    func_ov031_0221d354(3, var0, arg0->unknown_110_);
-    var24 = func_ov031_0221e5b4(2, 2, 0);
-    data_ov031_0224b070.unknown_0_ = var24;
-    if (var24 < 0) {
-        arg0->unknown_116_ = 0xf;
+    func_ov031_0221d354(3, messageIds, parameters->macAddress_110_);
+    socket = func_ov031_0221e5b4(2, 2, 0);
+    data_ov031_0224b070.pSocket_0_ = socket;
+    if (socket < 0) {
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
-    if (func_ov031_0221e5b0(var24, 0xffff, 1, &var5, 4) < 0) {
+    if (func_ov031_0221e5b0(socket, 0xffff, 1, &var5, 4) < 0) {
         func_ov031_0221d060(0xb);
-        arg0->unknown_116_ = 0xf;
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
-    Memset_ov031_0221e52c(&var11, 0, 8);
-    var11.unknown_1_ = 2;
-    var11.unknown_4_ = func_ov031_0221e5d0(0xc0a80b65);
-    var11.unknown_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
-    if (func_ov031_0221e5bc(data_ov031_0224b070.unknown_0_, &var11, 8) < 0) {
-        arg0->unknown_116_ = 0xf;
+    Memset_ov031_0221e52c(&localAddress, 0, 8);
+    localAddress.unknown_1_ = 2;
+    localAddress.ipAddress_4_ = func_ov031_0221e5d0(0xc0a80b65);
+    localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
+    if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
 
     for (;;) {
-        var16 = gAOSSSession_ov031_0224e6e0.unknown_14_;
-        Memset_ov031_0221e52c(&var2, 0, 0x14);
-        var2.unknown_10_ = 0xc0a80b65;
-        var2.unknown_0_ = 0xc0a80b01;
-        var17 = var19 / 1000;
-        var18 = var19 % 1000 * 1000;
+        packet = gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_;
+        Memset_ov031_0221e52c(&addresses, 0, 0x14);
+        addresses.localIPAddress_10_ = 0xc0a80b65;
+        addresses.peerIPAddress_0_ = 0xc0a80b01;
+        timeoutSeconds = timeoutMilliseconds / 1000;
+        timeoutMicroseconds = timeoutMilliseconds % 1000 * 1000;
         for (;;) {
-            if (var13 == 1 && data_ov031_0224e700.unknown_1c_ != 1) {
-                if (data_ov031_0224b070.unknown_0_ != -1) {
-                    func_ov031_0221e5c8(data_ov031_0224b070.unknown_0_);
+            if (stage == 1 && data_ov031_0224e700.hasRejoinedNetwork_1c_ != 1) {
+                if (data_ov031_0224b070.pSocket_0_ != -1) {
+                    func_ov031_0221e5c8(data_ov031_0224b070.pSocket_0_);
                 }
-                data_ov031_0224b070.unknown_0_ = -1;
+                data_ov031_0224b070.pSocket_0_ = -1;
                 if (func_ov031_0221e4d8() != 0) {
-                    arg0->unknown_116_ = 0xf;
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                gAOSSSession_ov031_0224e6e0.unknown_4_ = func_ov031_0221c49c(0x58);
-                if (gAOSSSession_ov031_0224e6e0.unknown_4_ == 0) {
-                    arg0->unknown_116_ = 0xf;
+                gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = func_ov031_0221c49c(0x58);
+                if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ == 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
                 for (;;) {
-                    if (gAOSSSession_ov031_0224e6e0.unknown_4_ != 0) {
-                        func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.unknown_4_);
-                        gAOSSSession_ov031_0224e6e0.unknown_4_ = 0;
+                    if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
+                        func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+                        gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = 0;
                     }
-                    var12 = func_ov031_0221e964(&data_ov031_0224e6e4);
-                    if (var12 == -1) {
-                        arg0->unknown_116_ = 0xf;
+                    searchResult = func_ov031_0221e964(&data_ov031_0224e6e4);
+                    if (searchResult == -1) {
+                        parameters->resultCode_116_ = 0xf;
                         func_ov031_0221cfdc();
                         return -1;
                     }
-                    var23 = func_ov031_0221d294(gAOSSSession_ov031_0224e6e0.unknown_4_);
-                    if (var23 == 4) {
-                        arg0->unknown_116_ = 2;
+                    status = func_ov031_0221d294(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+                    if (status == 4) {
+                        parameters->resultCode_116_ = 2;
                         func_ov031_0221cfdc();
                         return -1;
                     }
-                    if (var23 == 0) {
+                    if (status == 0) {
                         break;
                     }
-                    if (var21 >= var3.unknown_0_) {
-                        arg0->unknown_116_ = 1;
+                    if (attemptCount >= connectRetry.attemptLimit_0_) {
+                        parameters->resultCode_116_ = 1;
                         func_ov031_0221cfdc();
                         return -1;
                     }
-                    func_ov031_0221ecac(var22);
-                    var21++;
+                    func_ov031_0221ecac(retryDelay);
+                    attemptCount++;
                 }
-                if (var12 == -1) {
-                    arg0->unknown_116_ = 0xf;
+                if (searchResult == -1) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                gAOSSSession_ov031_0224e6e0.unknown_c_ = inline_ov031_0221c5ac_4();
-                if (gAOSSSession_ov031_0224e6e0.unknown_c_ == 0) {
-                    arg0->unknown_116_ = 0xf;
+                gAOSSSession_ov031_0224e6e0.pConnectResult_c_ = inline_ov031_0221c5ac_4();
+                if (gAOSSSession_ov031_0224e6e0.pConnectResult_c_ == 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
-                var21 = 0;
-                if (var3.unknown_0_ > 0) {
+                Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.pConnectResult_c_, 0, 0x58);
+                attemptCount = 0;
+                if (connectRetry.attemptLimit_0_ > 0) {
                     do {
-                        var23 = func_ov031_0221eadc(var1, gAOSSSession_ov031_0224e6e0.unknown_c_);
-                        if (var23 == -1) {
-                            arg0->unknown_116_ = 0xf;
+                        status = func_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
+                        if (status == -1) {
+                            parameters->resultCode_116_ = 0xf;
                             func_ov031_0221cfdc();
                             return -1;
                         }
-                        if (var23 == 0) {
-                            if (var23 != 0 || gAOSSSession_ov031_0224e6e0.unknown_c_->unknown_0_ == 1) {
+                        if (status == 0) {
+                            if (status != 0 || gAOSSSession_ov031_0224e6e0.pConnectResult_c_->isConnected_0_ == 1) {
                                 break;
                             }
                         }
-                        func_ov031_0221ecac(var22);
-                        var21++;
-                    } while (var21 < var3.unknown_0_);
+                        func_ov031_0221ecac(retryDelay);
+                        attemptCount++;
+                    } while (attemptCount < connectRetry.attemptLimit_0_);
                 }
-                if (var21 == var3.unknown_0_) {
-                    arg0->unknown_116_ = 0xf;
+                if (attemptCount == connectRetry.attemptLimit_0_) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                var15 = func_ov031_0221cfc4(gAOSSSession_ov031_0224e6e0.unknown_34_, gAOSSSession_ov031_0224e6e0.unknown_38_);
-                if (func_ov031_0221e480(var15, gAOSSSession_ov031_0224e6e0.unknown_38_, var15) != 0) {
+                sessionIPAddress = func_ov031_0221cfc4(gAOSSSession_ov031_0224e6e0.peerIPAddress_34_, gAOSSSession_ov031_0224e6e0.subnetMask_38_);
+                if (func_ov031_0221e480(sessionIPAddress, gAOSSSession_ov031_0224e6e0.subnetMask_38_, sessionIPAddress) != 0) {
                     func_ov031_0221d060(0xc);
-                    arg0->unknown_116_ = 0xf;
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                data_ov031_0224e700.unknown_1c_ = 1;
+                data_ov031_0224e700.hasRejoinedNetwork_1c_ = 1;
                 func_ov031_0221cfdc();
-                var24 = func_ov031_0221e5b4(2, 2, 0);
-                data_ov031_0224b070.unknown_0_ = var24;
-                if (var24 < 0) {
-                    arg0->unknown_116_ = 0xf;
+                socket = func_ov031_0221e5b4(2, 2, 0);
+                data_ov031_0224b070.pSocket_0_ = socket;
+                if (socket < 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                if (func_ov031_0221e5b0(var24, 0xffff, 1, &var5, 4) < 0) {
+                if (func_ov031_0221e5b0(socket, 0xffff, 1, &var5, 4) < 0) {
                     func_ov031_0221d060(0xb);
-                    arg0->unknown_116_ = 0xf;
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                Memset_ov031_0221e52c(&var11, 0, 8);
-                var11.unknown_1_ = 2;
-                var11.unknown_4_ = func_ov031_0221e5d0(var15);
-                var11.unknown_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
-                if (func_ov031_0221e5bc(data_ov031_0224b070.unknown_0_, &var11, 8) < 0) {
-                    arg0->unknown_116_ = 0xf;
+                Memset_ov031_0221e52c(&localAddress, 0, 8);
+                localAddress.unknown_1_ = 2;
+                localAddress.ipAddress_4_ = func_ov031_0221e5d0(sessionIPAddress);
+                localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
+                if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
             }
 
-            if (func_ov031_0221dc68(var13, &var2, var0, data_ov031_0224b070.unknown_0_) == -1) {
-                func_ov031_0221d060(var13 + 0x1000);
-                arg0->unknown_116_ = 0xf;
+            if (func_ov031_0221dc68(stage, &addresses, messageIds, data_ov031_0224b070.pSocket_0_) == -1) {
+                func_ov031_0221d060(stage + 0x1000);
+                parameters->resultCode_116_ = 0xf;
                 func_ov031_0221cfdc();
                 return -1;
             }
-            Memset_ov031_0221e52c(var16, 0, 0x5f8);
-            func_ov031_0221e6d4(&var9);
-            func_ov031_0221e6e0(data_ov031_0224b070.unknown_0_, &var9);
-            var10.seconds_0_ = var17;
-            var10.microseconds_4_ = var18;
-            if (func_ov031_0221e54c(data_ov031_0224b070.unknown_0_ + 1, &var9, 0, 0, &var10) > 0) {
+            Memset_ov031_0221e52c(packet, 0, 0x5f8);
+            func_ov031_0221e6d4(&pollEntry);
+            func_ov031_0221e6e0(data_ov031_0224b070.pSocket_0_, &pollEntry);
+            receiveTimeout.seconds_0_ = timeoutSeconds;
+            receiveTimeout.microseconds_4_ = timeoutMicroseconds;
+            if (func_ov031_0221e54c(data_ov031_0224b070.pSocket_0_ + 1, &pollEntry, 0, 0, &receiveTimeout) > 0) {
                 break;
             }
-            if (++var6 > var4.unknown_0_) {
-                if (var13 == 0) {
+            if (++messageFailureCount > messageRetry.attemptLimit_0_) {
+                if (stage == 0) {
                     func_ov031_0221d060(0xf);
-                } else if (var13 == 1) {
+                } else if (stage == 1) {
                     func_ov031_0221d060(0x10);
                 } else {
                     func_ov031_0221d060(0x11);
                 }
-                var20 = -1;
+                result = -1;
                 goto end;
             }
-            func_ov031_0221ecac(var4.unknown_2_);
+            func_ov031_0221ecac(messageRetry.retryDelay_2_);
         }
 
-        var8 = 8;
-        var23 = func_ov031_0221e538(data_ov031_0224b070.unknown_0_, var16->unknown_c_, 0x5dc, 0, &var7, &var8);
-        var16->unknown_0_ = data_ov031_0224b070.unknown_0_;
-        var16->unknown_4_ = SwapBytes16_ov031_0221e638(var23);
-        var14 = func_ov031_0221d3b0(var13, var16, &var6, var0, data_ov031_0224b070.unknown_0_);
-        if (var14 == 100) {
-            var20 = 0;
+        senderAddressLength = 8;
+        status = func_ov031_0221e538(data_ov031_0224b070.pSocket_0_, packet->payload_c_, 0x5dc, 0, &senderAddress, &senderAddressLength);
+        packet->pSocket_0_ = data_ov031_0224b070.pSocket_0_;
+        packet->length_4_ = SwapBytes16_ov031_0221e638(status);
+        nextStage = func_ov031_0221d3b0(stage, packet, &messageFailureCount, messageIds, data_ov031_0224b070.pSocket_0_);
+        if (nextStage == 100) {
+            result = 0;
             goto end;
         }
-        if (var14 == -1) {
-            var20 = -1;
+        if (nextStage == -1) {
+            result = -1;
             goto end;
         }
-        if (var13 != var14) {
-            if (var14 == 2) {
-                if (data_ov031_0224b070.unknown_0_ != -1) {
-                    func_ov031_0221e5c8(data_ov031_0224b070.unknown_0_);
+        if (stage != nextStage) {
+            if (nextStage == 2) {
+                if (data_ov031_0224b070.pSocket_0_ != -1) {
+                    func_ov031_0221e5c8(data_ov031_0224b070.pSocket_0_);
                 }
-                data_ov031_0224b070.unknown_0_ = -1;
+                data_ov031_0224b070.pSocket_0_ = -1;
                 if (func_ov031_0221e4d8() != 0) {
-                    arg0->unknown_116_ = 0xf;
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                var21 = 0;
+                attemptCount = 0;
                 func_ov031_0221d384(4);
                 for (;;) {
-                    if (gAOSSSession_ov031_0224e6e0.unknown_4_ != 0) {
-                        func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.unknown_4_);
-                        gAOSSSession_ov031_0224e6e0.unknown_4_ = 0;
+                    if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
+                        func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+                        gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = 0;
                     }
                     if (func_ov031_0221e964(&data_ov031_0224e6e4) == -1) {
-                        arg0->unknown_116_ = 0xf;
+                        parameters->resultCode_116_ = 0xf;
                         func_ov031_0221cfdc();
                         return -1;
                     }
-                    var23 = func_ov031_0221d294(gAOSSSession_ov031_0224e6e0.unknown_4_);
-                    if (var23 == 4) {
-                        arg0->unknown_116_ = 2;
+                    status = func_ov031_0221d294(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+                    if (status == 4) {
+                        parameters->resultCode_116_ = 2;
                         func_ov031_0221cfdc();
                         return -1;
                     }
-                    if (var23 == 0) {
+                    if (status == 0) {
                         break;
                     }
-                    if (var21 >= var3.unknown_0_) {
-                        arg0->unknown_116_ = 1;
+                    if (attemptCount >= connectRetry.attemptLimit_0_) {
+                        parameters->resultCode_116_ = 1;
                         func_ov031_0221cfdc();
                         return -1;
                     }
-                    func_ov031_0221ecac(var22);
-                    var21++;
+                    func_ov031_0221ecac(retryDelay);
+                    attemptCount++;
                 }
-                gAOSSSession_ov031_0224e6e0.unknown_c_ = inline_ov031_0221c5ac_4();
-                if (gAOSSSession_ov031_0224e6e0.unknown_c_ == 0) {
-                    arg0->unknown_116_ = 0xf;
+                gAOSSSession_ov031_0224e6e0.pConnectResult_c_ = inline_ov031_0221c5ac_4();
+                if (gAOSSSession_ov031_0224e6e0.pConnectResult_c_ == 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.unknown_c_, 0, 0x58);
-                var21 = 0;
-                if (var3.unknown_0_ > 0) {
+                Memset_ov031_0221e52c(gAOSSSession_ov031_0224e6e0.pConnectResult_c_, 0, 0x58);
+                attemptCount = 0;
+                if (connectRetry.attemptLimit_0_ > 0) {
                     do {
-                        var23 = func_ov031_0221eadc(var1, gAOSSSession_ov031_0224e6e0.unknown_c_);
-                        if (var23 == -1) {
-                            arg0->unknown_116_ = 0xf;
+                        status = func_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
+                        if (status == -1) {
+                            parameters->resultCode_116_ = 0xf;
                             func_ov031_0221cfdc();
                             return -1;
                         }
-                        if (var23 == 0) {
-                            if (var23 != 0 || gAOSSSession_ov031_0224e6e0.unknown_c_->unknown_0_ == 1) {
+                        if (status == 0) {
+                            if (status != 0 || gAOSSSession_ov031_0224e6e0.pConnectResult_c_->isConnected_0_ == 1) {
                                 break;
                             }
                         }
-                        func_ov031_0221ecac(var22);
-                        var21++;
-                    } while (var21 < var3.unknown_0_);
+                        func_ov031_0221ecac(retryDelay);
+                        attemptCount++;
+                    } while (attemptCount < connectRetry.attemptLimit_0_);
                 }
-                if (var21 == var3.unknown_0_) {
-                    arg0->unknown_116_ = 0xf;
+                if (attemptCount == connectRetry.attemptLimit_0_) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                if (func_ov031_0221e480(var15, gAOSSSession_ov031_0224e6e0.unknown_38_, var15) != 0) {
+                if (func_ov031_0221e480(sessionIPAddress, gAOSSSession_ov031_0224e6e0.subnetMask_38_, sessionIPAddress) != 0) {
                     func_ov031_0221d060(0xc);
-                    arg0->unknown_116_ = 0xf;
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
                 func_ov031_0221cfdc();
-                var24 = func_ov031_0221e5b4(2, 2, 0);
-                data_ov031_0224b070.unknown_0_ = var24;
-                if (var24 < 0) {
-                    arg0->unknown_116_ = 0xf;
+                socket = func_ov031_0221e5b4(2, 2, 0);
+                data_ov031_0224b070.pSocket_0_ = socket;
+                if (socket < 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                if (func_ov031_0221e5b0(var24, 0xffff, 1, &var5, 4) < 0) {
+                if (func_ov031_0221e5b0(socket, 0xffff, 1, &var5, 4) < 0) {
                     func_ov031_0221d060(0xb);
-                    arg0->unknown_116_ = 0xf;
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                Memset_ov031_0221e52c(&var11, 0, 8);
-                var11.unknown_1_ = 2;
-                var11.unknown_4_ = func_ov031_0221e5d0(var15);
-                var11.unknown_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
-                if (func_ov031_0221e5bc(data_ov031_0224b070.unknown_0_, &var11, 8) < 0) {
-                    arg0->unknown_116_ = 0xf;
+                Memset_ov031_0221e52c(&localAddress, 0, 8);
+                localAddress.unknown_1_ = 2;
+                localAddress.ipAddress_4_ = func_ov031_0221e5d0(sessionIPAddress);
+                localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
+                if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
+                    parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
             }
-            var13 = var14;
+            stage = nextStage;
             continue;
         }
-        var13 = var14;
-        if (var6 > var4.unknown_0_) {
-            if (var13 == 0) {
+        stage = nextStage;
+        if (messageFailureCount > messageRetry.attemptLimit_0_) {
+            if (stage == 0) {
                 func_ov031_0221d060(0xf);
-            } else if (var13 == 1) {
+            } else if (stage == 1) {
                 func_ov031_0221d060(0x10);
             } else {
                 func_ov031_0221d060(0x11);
             }
-            var20 = -1;
+            result = -1;
             goto end;
         }
-        func_ov031_0221ecac(var4.unknown_2_);
+        func_ov031_0221ecac(messageRetry.retryDelay_2_);
     }
 
 end:
-    if (data_ov031_0224b070.unknown_0_ != -1) {
-        func_ov031_0221e5c8(data_ov031_0224b070.unknown_0_);
+    if (data_ov031_0224b070.pSocket_0_ != -1) {
+        func_ov031_0221e5c8(data_ov031_0224b070.pSocket_0_);
     }
-    data_ov031_0224b070.unknown_0_ = -1;
+    data_ov031_0224b070.pSocket_0_ = -1;
     if (func_ov031_0221e4d8() != 0) {
-        arg0->unknown_116_ = 0xf;
+        parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
-    if (var20 != 0) {
-        unsigned char var25;
+    if (result != 0) {
+        unsigned char resultCode;
         switch (func_ov031_0221d06c()) {
         case 15:
-            var25 = 3;
+            resultCode = 3;
             break;
         case 16:
-            var25 = 4;
+            resultCode = 4;
             break;
         case 17:
-            var25 = 5;
+            resultCode = 5;
             break;
         case 20:
-            var25 = 7;
+            resultCode = 7;
             break;
         case 21:
-            var25 = 8;
+            resultCode = 8;
             break;
         default:
-            var25 = 0xf;
+            resultCode = 0xf;
             break;
         }
-        arg0->unknown_116_ = var25;
+        parameters->resultCode_116_ = resultCode;
         func_ov031_0221cfdc();
         return -1;
     }
-    if (func_ov031_0221d078(arg0) != 0) {
-        arg0->unknown_116_ = 6;
+    if (func_ov031_0221d078(parameters) != 0) {
+        parameters->resultCode_116_ = 6;
         func_ov031_0221cfdc();
         return -1;
     }

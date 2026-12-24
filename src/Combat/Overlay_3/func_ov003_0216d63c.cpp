@@ -36,7 +36,7 @@ struct SaveProgress_020a9ea4 {
 };
 
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
-extern "C" void func_ov003_0215c650(void* arg0);
+extern "C" void ResetInn_ov003_0215c650(void* inn);
 extern "C" void func_ov003_0216ffbc(void* arg0);
 extern "C" void func_ov003_02170b74(void* arg0);
 
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov003_0216d63c(struct Struct_ov003_0216d63c* arg0) {
 	arg0->entryMode_a_ = 0;
 	arg0->unknown_c_ = 0;
 	arg0->unknown_10_ = 0;
-	func_ov003_0215c650(arg0->unknown_14_);
+	ResetInn_ov003_0215c650(arg0->unknown_14_);
 	func_ov003_0216ffbc(arg0->unknown_410_);
 	func_ov003_02170b74(arg0->unknown_7e0_);
 	arg0->unknown_f08_ = arg0->unknown_410_;

@@ -9,8 +9,8 @@
 
 struct Struct_ov006_021580b8 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
     unsigned char unknown_22_;
     char unknown_23_[2];
@@ -25,7 +25,7 @@ struct Struct_ov006_02156e54_2 {
 
 struct Struct_ov006_02154614 {
     char unknown_0_[R(0x1054, 0x1258)];
-    unsigned short unknown_1258_;
+    unsigned short flags_1258_;
 };
 
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void*, int, short*, short*);
@@ -114,13 +114,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     Struct_ov006_02156e54_2 unknown_3b8_;
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
@@ -134,8 +134,8 @@ extern "C" ARM void func_ov006_0215868c(KrakPotMenu_ov006_02157a60* arg0)
     short var1;
     GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_100_, 0x78, &var0, &var1);
     Struct_ov006_021580b8* var2 = &arg0->pMetatiles_24_[10];
-    var2->unknown_14_ = var0 << 12;
-    var2->unknown_18_ = var1 << 12;
+    var2->positionX_14_ = var0 << 12;
+    var2->positionY_18_ = var1 << 12;
     var2->unknown_22_ = 0xc;
     var2->unknown_25_ = 9;
     var2->unknown_26_ = 2;
@@ -144,17 +144,17 @@ extern "C" ARM void func_ov006_0215868c(KrakPotMenu_ov006_02157a60* arg0)
     ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var2));
     GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_100_, 0x10, &var0, &var1);
     var2 = &arg0->pMetatiles_24_[9];
-    var2->unknown_14_ = var0 << 12;
-    var2->unknown_18_ = var1 << 12;
+    var2->positionX_14_ = var0 << 12;
+    var2->positionY_18_ = var1 << 12;
     var2->unknown_22_ = 0xe;
     var2->unknown_26_ = 2;
     ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var2));
     GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_100_, 0x25, &var0, &var1);
     var2 = &arg0->pMetatiles_24_[15];
-    if (!(arg0->unknown_10_->unknown_1258_ & 0x800))
+    if (!(arg0->unknown_10_->flags_1258_ & 0x800))
         var2 = &arg0->pMetatiles_24_[16];
-    var2->unknown_14_ = var0 << 12;
-    var2->unknown_18_ = var1 << 12;
+    var2->positionX_14_ = var0 << 12;
+    var2->positionY_18_ = var1 << 12;
     var2->unknown_22_ = 0x10;
     var2->unknown_26_ = 2;
     ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var2));

@@ -3,7 +3,7 @@
 #include "World/Zone3DTypes.h"
 
 struct Struct_02019728 {
-    unsigned char unknown_0_;
+    unsigned char adjacencyBits_0_;
 };
 
 extern "C" {
@@ -31,150 +31,150 @@ extern "C" void func_02019f6c(void* arg0, unsigned char* arg1, int arg2);
 
 static inline Struct_02019728 inline_02019728(const FloorMap* arg0, int arg1, int arg2) {
     Struct_02019728 var0;
-    var0.unknown_0_ = arg0->GetAdjacencyBits(arg1, arg2);
+    var0.adjacencyBits_0_ = arg0->GetAdjacencyBits(arg1, arg2);
     return var0;
 }
 
-// USA: func_02019728
-extern "C" ARM int func_02019728(Zone3D* arg0, int arg1, Struct_020134e0* arg2, TileFeaturePlacementData* arg3, FloorMap* arg4)
+// USA: BuildGrottoTileMap_02019728
+extern "C" ARM int BuildGrottoTileMap_02019728(Zone3D* zone, int floor, Struct_020134e0* zoneFeaturesOverride, TileFeaturePlacementData* featurePlacements, FloorMap* floorMapOverride)
 {
-    char var0[8];
-    Struct_020134e0* var1 = arg2 ? arg2 : ((Struct_020134e0*)arg0->substruct_6c_);
-    FloorMap* var2 = arg4 ? arg4 : &arg0->grotto_.floorMap_;
-    int var3;
-    int var4;
+    char tileName[8];
+    Struct_020134e0* zoneFeatures = zoneFeaturesOverride ? zoneFeaturesOverride : ((Struct_020134e0*)zone->substruct_6c_);
+    FloorMap* floorMap = floorMapOverride ? floorMapOverride : &zone->grotto_.floorMap_;
+    int bmdjIndex;
+    int row;
 
-    __clear(var0, 8);
-    var3 = 0;
+    __clear(tileName, 8);
+    bmdjIndex = 0;
 
-    for (var4 = 0; var4 < 16; var4++) {
-        int var5;
-        for (var5 = 0; var5 < 16; var5++) {
-            Struct_02019728 var6;
-            Matrix3x3 var7;
-            GrottoTile_02013490* var8;
-            TileFeaturePlacementData* var9;
-            int var10;
-            int var11;
+    for (row = 0; row < 16; row++) {
+        int column;
+        for (column = 0; column < 16; column++) {
+            Struct_02019728 adjacency;
+            Matrix3x3 rotation;
+            GrottoTile_02013490* tile;
+            TileFeaturePlacementData* featurePlacement;
+            int rotationAngle;
+            int quarterTurns;
 
-            var6 = inline_02019728(var2, var5, var4);
-            var8 = &((GrottoTile_02013490*)arg0->grottoTileMapData_420_)[var4 * 16];
-            var8 = &var8[var5];
-            Mat3x3_WriteIdentity(&var7);
+            adjacency = inline_02019728(floorMap, column, row);
+            tile = &((GrottoTile_02013490*)zone->grottoTileMapData_420_)[row * 16];
+            tile = &tile[column];
+            Mat3x3_WriteIdentity(&rotation);
 
-            switch (var6.unknown_0_) {
+            switch (adjacency.adjacencyBits_0_) {
             case 0xff:
-                var3 = 0xc;
-                sprintf(var0, gSolidWallGrottoTileName_020ef26f);
+                bmdjIndex = 0xc;
+                sprintf(tileName, gSolidWallGrottoTileName_020ef26f);
                 break;
             case 0xbb: case 0xee:
-                var3 = 3;
-                sprintf(var0, gOppositeSideWallsGrottoTileName_020ef274);
+                bmdjIndex = 3;
+                sprintf(tileName, gOppositeSideWallsGrottoTileName_020ef274);
                 break;
             case 0xaf: case 0xbe: case 0xeb: case 0xfa:
-                var3 = 2;
-                sprintf(var0, gAdjacentSidesAndOppositeCornerWallsGrottoTileName_020ef279);
+                bmdjIndex = 2;
+                sprintf(tileName, gAdjacentSidesAndOppositeCornerWallsGrottoTileName_020ef279);
                 break;
             case 0xaa:
-                var3 = 1;
-                sprintf(var0, gFourCornerWallsGrottoTileName_020ef27e);
+                bmdjIndex = 1;
+                sprintf(tileName, gFourCornerWallsGrottoTileName_020ef27e);
                 break;
             case 0xab: case 0xae: case 0xba: case 0xea:
-                var3 = 0;
-                sprintf(var0, gSideAndBothFarCornerWallsGrottoTileName_020ef283);
+                bmdjIndex = 0;
+                sprintf(tileName, gSideAndBothFarCornerWallsGrottoTileName_020ef283);
                 break;
             case 0xbf: case 0xef: case 0xfb: case 0xfe:
-                var3 = 0xd;
-                sprintf(var0, gThreeSideWallsGrottoTileName_020ef288);
+                bmdjIndex = 0xd;
+                sprintf(tileName, gThreeSideWallsGrottoTileName_020ef288);
                 break;
             case 0x0e: case 0x38: case 0x83: case 0xe0:
-                var3 = 0xa;
-                sprintf(var0, gOneSideWallGrottoTileName_020ef28d);
+                bmdjIndex = 0xa;
+                sprintf(tileName, gOneSideWallGrottoTileName_020ef28d);
                 break;
             case 0x3e: case 0x8f: case 0xe3: case 0xf8:
-                var3 = 9;
-                sprintf(var0, data_020ef292);
+                bmdjIndex = 9;
+                sprintf(tileName, data_020ef292);
                 break;
             case 0x02: case 0x08: case 0x20: case 0x80:
-                var3 = 8;
-                sprintf(var0, gOneCornerWallGrottoTileName_020ef297);
+                bmdjIndex = 8;
+                sprintf(tileName, gOneCornerWallGrottoTileName_020ef297);
                 break;
             case 0x00:
-                var3 = 7;
-                sprintf(var0, gOpenGrottoTileName_020ef29c);
+                bmdjIndex = 7;
+                sprintf(tileName, gOpenGrottoTileName_020ef29c);
                 break;
             case 0x22: case 0x88:
-                var3 = 6;
-                sprintf(var0, gDiagonalCornerWallsGrottoTileName_020ef2a1);
+                bmdjIndex = 6;
+                sprintf(tileName, gDiagonalCornerWallsGrottoTileName_020ef2a1);
                 break;
             case 0x0a: case 0x28: case 0x82: case 0xa0:
-                var3 = 0x11;
-                sprintf(var0, gAdjacentCornerWallsGrottoTileName_020ef2a6);
+                bmdjIndex = 0x11;
+                sprintf(tileName, gAdjacentCornerWallsGrottoTileName_020ef2a6);
                 break;
             case 0x3a: case 0x8e: case 0xa3: case 0xe8:
-                var3 = 0x10;
-                sprintf(var0, gSideAndLeftFarCornerWallsGrottoTileName_020ef2ab);
+                bmdjIndex = 0x10;
+                sprintf(tileName, gSideAndLeftFarCornerWallsGrottoTileName_020ef2ab);
                 break;
             case 0x2e: case 0x8b: case 0xb8: case 0xe2:
-                var3 = 0xf;
-                sprintf(var0, gSideAndRightFarCornerWallsGrottoTileName_020ef2b0);
+                bmdjIndex = 0xf;
+                sprintf(tileName, gSideAndRightFarCornerWallsGrottoTileName_020ef2b0);
                 break;
             case 0x2a: case 0x8a: case 0xa2: case 0xa8:
-                var3 = 0xe;
-                sprintf(var0, gThreeCornerWallsGrottoTileName_020ef2b5);
+                bmdjIndex = 0xe;
+                sprintf(tileName, gThreeCornerWallsGrottoTileName_020ef2b5);
                 break;
             }
 
-            if (arg3 == 0) {
-                var8->pBMDJStruct_0_ = GetBMDJStructByIndex_020196fc(arg0, var3);
-                var9 = func_0201e434(var1, var0);
-                if (var9 != 0) {
-                    func_02019f24(&var8->unknown_4_, var9);
+            if (featurePlacements == 0) {
+                tile->pBMDJStruct_0_ = GetBMDJStructByIndex_020196fc(zone, bmdjIndex);
+                featurePlacement = func_0201e434(zoneFeatures, tileName);
+                if (featurePlacement != 0) {
+                    func_02019f24(&tile->featurePlacement_4_, featurePlacement);
                 }
             } else {
-                var9 = func_0201e434(var1, var0);
-                if (var9 != 0 && arg3 != 0) {
-                    func_02019f24(&(arg3 + var4 * 16)[var5], var9);
+                featurePlacement = func_0201e434(zoneFeatures, tileName);
+                if (featurePlacement != 0 && featurePlacements != 0) {
+                    func_02019f24(&(featurePlacements + row * 16)[column], featurePlacement);
                 }
             }
 
-            var10 = 0;
-            var11 = 0;
-            switch (var6.unknown_0_) {
+            rotationAngle = 0;
+            quarterTurns = 0;
+            switch (adjacency.adjacencyBits_0_) {
             case 0x02: case 0x82: case 0x83: case 0x88: case 0x8a: case 0x8e:
             case 0x8f: case 0xab: case 0xaf: case 0xe2: case 0xee: case 0xef:
-                var10 = 0x3243 >> 1;
-                Mat3x3_WriteRotationY(&var7, 0x1000, 0);
-                var11 = 1;
+                rotationAngle = 0x3243 >> 1;
+                Mat3x3_WriteRotationY(&rotation, 0x1000, 0);
+                quarterTurns = 1;
                 break;
             case 0x08: case 0x0a: case 0x0e: case 0x2a: case 0x3a: case 0x3e:
             case 0x8b: case 0xae: case 0xbe: case 0xbf:
-                var10 = 0x3243;
-                Mat3x3_WriteRotationY(&var7, 0, -0x1000);
-                var11 = 2;
+                rotationAngle = 0x3243;
+                Mat3x3_WriteRotationY(&rotation, 0, -0x1000);
+                quarterTurns = 2;
                 break;
             case 0x20: case 0x28: case 0x2e: case 0x38: case 0xa8: case 0xba:
             case 0xe8: case 0xf8: case 0xfa: case 0xfe:
-                var10 = 0x4b65;
-                Mat3x3_WriteRotationY(&var7, -0x1000, 0);
-                var11 = 3;
+                rotationAngle = 0x4b65;
+                Mat3x3_WriteRotationY(&rotation, -0x1000, 0);
+                quarterTurns = 3;
                 break;
             case 0xff:
                 break;
             default:
-                var10 = 0;
+                rotationAngle = 0;
                 break;
             }
 
-            if (arg3 == 0) {
-                var8->rotationAngle_38_ = var10;
-                func_02019f6c(arg0, var8->unknown_4_.directionBitmasks, var11);
-                var8->position_3c_.x = (int)(4096.0f * (8.0f * (float)var5));
-                var8->position_3c_.y = 0;
-                var8->position_3c_.z = (int)(4096.0f * (8.0f * (float)var4));
-                var8->rotation_14_ = var7;
+            if (featurePlacements == 0) {
+                tile->rotationAngle_38_ = rotationAngle;
+                func_02019f6c(zone, tile->featurePlacement_4_.directionBitmasks, quarterTurns);
+                tile->position_3c_.x = (int)(4096.0f * (8.0f * (float)column));
+                tile->position_3c_.y = 0;
+                tile->position_3c_.z = (int)(4096.0f * (8.0f * (float)row));
+                tile->rotation_14_ = rotation;
             } else {
-                func_02019f6c(arg0, (arg3 + var4 * 16)[var5].directionBitmasks, var11);
+                func_02019f6c(zone, (featurePlacements + row * 16)[column].directionBitmasks, quarterTurns);
             }
         }
     }

@@ -92,7 +92,7 @@ struct CompanionCreationMenu_ov009_021842a0 {
     unsigned char unknown_e8_[0x10];
     char* pTextBuffer_f8_;
 #if defined(jpn)
-    unsigned char unknown_dc_[0x11c - 0xdc];
+    unsigned char bannedWordChecker_dc_[0x11c - 0xdc];
 #else
     unsigned char unknown_fc_[0x158 - 0xfc];
 #endif
@@ -142,10 +142,10 @@ struct CompanionCreationMenu_ov009_021842a0 {
     unsigned char hairstyles_dac_[2];
     unsigned char hairColors_dae_[2];
 #if defined(jpn)
-    char unknown_d74_[2][11];
-    unsigned char unknown_d8a_[2];
-    unsigned char unknown1_d8c_;
-    signed char unknown_d8d_;
-    signed char unknown_d8e_;
+    char names_d74_[2][11];
+    unsigned char nameLengths_d8a_[2];
+    unsigned char nameKeyIndex_d8c_;
+    signed char keyboardPage_d8d_;
+    signed char drawnKeyboardPage_d8e_;
 #endif
 };

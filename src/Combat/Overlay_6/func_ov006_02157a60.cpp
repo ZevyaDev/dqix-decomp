@@ -141,13 +141,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     int unknown_3b8_[0x70 / 4];
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
@@ -241,8 +241,8 @@ extern "C" ARM void func_ov006_02157a60(KrakPotMenu_ov006_02157a60* arg0)
     arg0->messageTextSoundMode_3b0_ = -1;
     arg0->isJinglePlaying_42f_ = 0;
     arg0->isQuantityRaised_430_ = arg0->isQuantityLowered_431_ = 0;
-    arg0->unknown_432_ = 0;
+    arg0->isItemInfoPanelHideRequested_432_ = 0;
     arg0->isCloseRequested_433_ = 0;
     arg0->hasHostDisconnected_434_ = 0;
-    arg0->unknown_42c_ = 0;
+    arg0->blinkTimer_42c_ = 0;
 }

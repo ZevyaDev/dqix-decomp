@@ -79,31 +79,31 @@ struct Struct_ov008_021842a0_2 {
     void* unknown_73c_;
     void* unknown_740_;
     unsigned char unknown_744_[8];
-    unsigned char unknown_74c_;
+    unsigned char entryCount_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
     Object3D obj3D_790_;
-    char unknown_83c_[0x2c8];
+    char camera_83c_[0x2c8];
     void* pSelectionScript_b04_;
     void* pAccoladeDisplay_b08_;
-    void* unknown_b0c_;
+    void* pDisplayEntry_b0c_;
     signed char state_b10_;
-    unsigned char unknown_b11_;
-    unsigned char unknown_b12_;
+    unsigned char step_b11_;
+    unsigned char loadStep_b12_;
     unsigned char unknown_b13_;
-    short unknown_b14_;
-    short unknown_b16_;
+    short commentId_b14_;
+    short commentFileId_b16_;
     int flags_b18_;
     int unknown_b1c_;
     int loadTaskId_b20_;
     int isSubScreenOnly_b24_;
-    unsigned char unknown_b28_;
-    unsigned char unknown_b29_;
-    unsigned char unknown_b2a_;
+    unsigned char listId_b28_;
+    unsigned char firstVisibleIndex_b29_;
+    unsigned char isHostDisconnectHandled_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
     void* pRecordsSummary_b34_;
     void* unknown_b38_;
-    void* unknown_b3c_;
+    void* pAccoladeNames_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
 
     int inline_ov008_02185a70(int arg0)
@@ -118,7 +118,7 @@ struct Struct_ov008_021842a0_2 {
 
 struct Struct_ov000_02171ffc_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 
 struct Struct_ov000_02179cdc_4 : GameObject {
@@ -162,109 +162,109 @@ int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void func_020727f8(void*, const char*, int, void*, int);
 #endif
 
-// USA: func_ov008_02185dc0
-extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned int arg1)
+// USA: UpdateBattleRecordsMenu_ov008_02185dc0
+extern "C" ARM void UpdateBattleRecordsMenu_ov008_02185dc0(Struct_ov008_021842a0_2* battleRecords, unsigned int ticks)
 {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetResources_0200fb8c((int*)var0);
-    MessageWindow_02021b84* var2 = GetMessageWindow_020421a0();
-    if (var2->isOpen_998_ != NULL)
-        var2->unknown_19ae_ = 0;
-    signed char var3 = arg0->unknown_b11_;
-    if (var3 == 0)
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetResources_0200fb8c((int*)gameState);
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    if (messageWindow->isOpen_998_ != NULL)
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
+    signed char step = battleRecords->step_b11_;
+    if (step == 0)
     {
-        func_ov008_02186964(arg0);
-        arg0->unknown_b11_++;
+        func_ov008_02186964(battleRecords);
+        battleRecords->step_b11_++;
     }
-    if (var3 == 1)
+    if (step == 1)
     {
-        if (REGION_FLAG(arg0, 0x20000) && REGION_FLAG(arg0, 0x200))
+        if (REGION_FLAG(battleRecords, 0x20000) && REGION_FLAG(battleRecords, 0x200))
         {
-            if (var2->messageState_9a0_ != 3)
+            if (messageWindow->messageState_9a0_ != 3)
                 return;
-            arg0->flags_b18_ &= ~0x20000;
+            battleRecords->flags_b18_ &= ~0x20000;
         }
-        if (REGION_FLAG(arg0, 0x20000))
-            var3++;
+        if (REGION_FLAG(battleRecords, 0x20000))
+            step++;
         else
-            SetBrightness(var1, 0, 0xf);
-        arg0->unknown_b11_++;
+            SetBrightness(gameResources, 0, 0xf);
+        battleRecords->step_b11_++;
     }
-    if (var3 == 2)
+    if (step == 2)
     {
-        if (IsBrightnessTransitionActive(var1))
+        if (IsBrightnessTransitionActive(gameResources))
             return;
-        if (!REGION_FLAG(arg0, 0x80))
+        if (!REGION_FLAG(battleRecords, 0x80))
         {
 #if !defined(jpn)
-            int var4 = 1;
+            int isMessageShown = 1;
 #endif
-            var2->isOpen_998_ = 1;
-            if (arg0->unknown_b14_ > 0)
+            messageWindow->isOpen_998_ = 1;
+            if (battleRecords->commentId_b14_ > 0)
             {
 #if !defined(jpn)
-                if (!(arg0->flags_b18_ & 0x200))
-                    var4 = 0;
+                if (!(battleRecords->flags_b18_ & 0x200))
+                    isMessageShown = 0;
 #endif
-                if (REGION_MESSAGE(arg0, var4))
+                if (REGION_MESSAGE(battleRecords, isMessageShown))
                 {
-                    if (REGION_FLAG(arg0, 1) && !REGION_FLAG(arg0, 0x8000))
+                    if (REGION_FLAG(battleRecords, 1) && !REGION_FLAG(battleRecords, 0x8000))
                     {
-                        Struct_ov008_021843f8_3 var5;
-                        GetBattleRecords_020ac4c0(&var5);
-                        func_020a05d8((Struct_020a05d8*)&var5, 1);
-                        SetBattleRecords_020ac494(&var5);
+                        Struct_ov008_021843f8_3 records;
+                        GetBattleRecords_020ac4c0(&records);
+                        func_020a05d8((Struct_020a05d8*)&records, 1);
+                        SetBattleRecords_020ac494(&records);
                     }
-                    memset(arg0->unknown_b8_, 0, REGION_LAYOUT(0x800, 0x960));
+                    memset(battleRecords->unknown_b8_, 0, REGION_LAYOUT(0x800, 0x960));
 #if defined(jpn)
-                    char* var6 = arg0->unknown_b8_;
-                    char* var12 = var6 + 0x80;
-                    Struct_ov008_02185dc0 var7;
-                    ResetStringList_020727d8((StringList_020727d8*)&var7);
-                    func_020727f8(&var7, data_ov008_0218b400, arg0->unknown_b16_, var6, 0);
-                    Struct_ov000_02179cdc_4* var8 = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(var0, GetProtagonistObjectIndex_020100a8(var0));
-                    ResetStringList_020727d8((StringList_020727d8*)&var7);
-                    int var9 = var8->unknown_150_->unknown_49c_0_;
-                    func_020727f8(&var7, var6, arg0->unknown_b14_, var12, var9);
+                    char* commentFilePath = battleRecords->unknown_b8_;
+                    char* commentText = commentFilePath + 0x80;
+                    Struct_ov008_02185dc0 stringList;
+                    ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                    func_020727f8(&stringList, data_ov008_0218b400, battleRecords->commentFileId_b16_, commentFilePath, 0);
+                    Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
+                    ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                    int gender = protagonist->unknown_150_->gender_49c_0_;
+                    func_020727f8(&stringList, commentFilePath, battleRecords->commentId_b14_, commentText, gender);
 #else
-                    char* var10 = arg0->unknown_b8_;
-                    char* var11 = var10 + 0x80;
-                    char* var12 = var10 + 0x100;
+                    char* gp2Path = battleRecords->unknown_b8_;
+                    char* innerFilePath = gp2Path + 0x80;
+                    char* commentText = gp2Path + 0x100;
                     BackgroundLoader::AddLockGlobal();
-                    Struct_ov008_02185dc0 var13;
-                    unsigned int var14;
-                    void* var15 = LoadFileIntoMemory(data_ov008_0218b400, g_fileScratchSpace, &var14);
-                    if (var15 != NULL)
+                    Struct_ov008_02185dc0 stringList;
+                    unsigned int scriptSize;
+                    void* scriptData = LoadFileIntoMemory(data_ov008_0218b400, g_fileScratchSpace, &scriptSize);
+                    if (scriptData != NULL)
                     {
-                        ResetStringList_020727d8((StringList_020727d8*)&var13);
-                        LoadStringById_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b16_, var10, 0);
-                        ResetStringList_020727d8((StringList_020727d8*)&var13);
-                        LoadStringById_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b16_, var11, 1);
+                        ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                        LoadStringById_02072928(&stringList, (Struct_02013fb4*)scriptData, scriptSize, battleRecords->commentFileId_b16_, gp2Path, 0);
+                        ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                        LoadStringById_02072928(&stringList, (Struct_02013fb4*)scriptData, scriptSize, battleRecords->commentFileId_b16_, innerFilePath, 1);
                     }
-                    var15 = ExtractFileFromGP2((const char*)(var10), (const char*)(var11), (unsigned int*)(&var14));
-                    if (var15 != NULL)
+                    scriptData = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&scriptSize));
+                    if (scriptData != NULL)
                     {
-                        Struct_ov000_02179cdc_4* var16 = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(var0, GetProtagonistObjectIndex_020100a8(var0));
-                        ResetStringList_020727d8((StringList_020727d8*)&var13);
-                        int var17 = var16->unknown_150_->unknown_49c_0_;
-                        LoadStringById_02072928(&var13, (Struct_02013fb4*)var15, var14, arg0->unknown_b14_, var12, var17);
+                        Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
+                        ResetStringList_020727d8((StringList_020727d8*)&stringList);
+                        int gender = protagonist->unknown_150_->gender_49c_0_;
+                        LoadStringById_02072928(&stringList, (Struct_02013fb4*)scriptData, scriptSize, battleRecords->commentId_b14_, commentText, gender);
                     }
                     BackgroundLoader::RemoveLockGlobal();
 #endif
-                    AppendText_02042058(var12, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(1000));
+                    AppendText_02042058(commentText, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(1000));
 #if defined(jpn)
-                    StartMessage_0204500c(var2, var12, 0);
+                    StartMessage_0204500c(messageWindow, commentText, 0);
 #else
-                    StartMessage_0204500c(var2, var12, 0, 0xe3);
+                    StartMessage_0204500c(messageWindow, commentText, 0, 0xe3);
 #endif
-                    var2->hasTextSound_19b2_ = 1;
-                    var2->hasSpeakerlessTextSound_19c8_ = 1;
-                    var2->textSoundType_99c_ = 2;
-                    if (arg0->unknown_b0c_ != NULL)
+                    messageWindow->hasTextSound_19b2_ = 1;
+                    messageWindow->hasSpeakerlessTextSound_19c8_ = 1;
+                    messageWindow->textSoundType_99c_ = 2;
+                    if (battleRecords->pDisplayEntry_b0c_ != NULL)
                     {
-                        arg0->flags_b18_ |= 0x200;
-                        arg0->state_b10_ = 2;
-                        arg0->unknown_b11_ = 0;
+                        battleRecords->flags_b18_ |= 0x200;
+                        battleRecords->state_b10_ = 2;
+                        battleRecords->step_b11_ = 0;
                         return;
                     }
                 }
@@ -272,71 +272,71 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
             else
             {
 #if !defined(jpn)
-                if (!(arg0->flags_b18_ & 0x200))
-                    var4 = 0;
+                if (!(battleRecords->flags_b18_ & 0x200))
+                    isMessageShown = 0;
 #endif
-                if (REGION_MESSAGE(arg0, var4))
+                if (REGION_MESSAGE(battleRecords, isMessageShown))
                 {
 #if defined(jpn)
-                    StartMessage_0204500c(var2, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(10000), 0);
+                    StartMessage_0204500c(messageWindow, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(10000), 0);
 #else
-                    StartMessage_0204500c(var2, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(10000), 0, 0xe3);
+                    StartMessage_0204500c(messageWindow, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(10000), 0, 0xe3);
 #endif
-                    var2->hasTextSound_19b2_ = 1;
-                    var2->hasSpeakerlessTextSound_19c8_ = 1;
-                    var2->textSoundType_99c_ = 2;
+                    messageWindow->hasTextSound_19b2_ = 1;
+                    messageWindow->hasSpeakerlessTextSound_19c8_ = 1;
+                    messageWindow->textSoundType_99c_ = 2;
                 }
             }
-            if (REGION_FLAG(arg0, 0x20000))
+            if (REGION_FLAG(battleRecords, 0x20000))
             {
-                var2->isFastText_19c5_ = 1;
-                var2->hasTextSound_19b2_ = 0;
-                arg0->flags_b18_ |= 0x200;
-                arg0->unknown_b11_ = 1;
+                messageWindow->isFastText_19c5_ = 1;
+                messageWindow->hasTextSound_19b2_ = 0;
+                battleRecords->flags_b18_ |= 0x200;
+                battleRecords->step_b11_ = 1;
                 return;
             }
-            arg0->flags_b18_ |= 0x20;
+            battleRecords->flags_b18_ |= 0x20;
         }
-        arg0->flags_b18_ |= 8;
-        arg0->unknown_b11_++;
+        battleRecords->flags_b18_ |= 8;
+        battleRecords->step_b11_++;
     }
-    if (var3 == 3)
+    if (step == 3)
     {
-        int var18 = UpdateBattleRecordsMenuInput_ov008_02186a30(arg0, arg1);
-        int var19 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->unknown_750_);
+        int inputResult = UpdateBattleRecordsMenuInput_ov008_02186a30(battleRecords, ticks);
+        int cursorIndex = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&battleRecords->unknown_750_);
 #if defined(jpn)
-        int var20 = 5;
-        int var21 = arg0->unknown_b29_;
-        var20 += var21;
-        if (var19 > var20)
-            arg0->unknown_b29_ = var19 - 5;
-        else if (var19 < var21)
-            arg0->unknown_b29_ = var19;
+        int lastVisibleIndex = 5;
+        int firstVisibleIndex = battleRecords->firstVisibleIndex_b29_;
+        lastVisibleIndex += firstVisibleIndex;
+        if (cursorIndex > lastVisibleIndex)
+            battleRecords->firstVisibleIndex_b29_ = cursorIndex - 5;
+        else if (cursorIndex < firstVisibleIndex)
+            battleRecords->firstVisibleIndex_b29_ = cursorIndex;
 #else
-        if (var19 > arg0->unknown_b29_ + 5)
-            arg0->unknown_b29_ = var19 - 5;
-        else if (var19 < arg0->unknown_b29_)
-            arg0->unknown_b29_ = var19;
+        if (cursorIndex > battleRecords->firstVisibleIndex_b29_ + 5)
+            battleRecords->firstVisibleIndex_b29_ = cursorIndex - 5;
+        else if (cursorIndex < battleRecords->firstVisibleIndex_b29_)
+            battleRecords->firstVisibleIndex_b29_ = cursorIndex;
 #endif
-        unsigned char var22 = arg0->unknown_744_[var19];
-        if (g_keyManager.TestKeysPressed(0x401) || var18 == 1)
+        unsigned char entryId = battleRecords->unknown_744_[cursorIndex];
+        if (g_keyManager.TestKeysPressed(0x401) || inputResult == 1)
         {
-            if (!IsLocalWirelessGuest_0202c540(func_0202ae18()) || var22 != 5)
+            if (!IsLocalWirelessGuest_0202c540(func_0202ae18()) || entryId != 5)
             {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-                arg0->state_b10_ = var22 + 5;
-                arg0->unknown_b11_ = 0;
-                arg0->flags_b18_ &= ~8;
-                arg0->flags_b18_ &= ~0x20;
+                battleRecords->state_b10_ = entryId + 5;
+                battleRecords->step_b11_ = 0;
+                battleRecords->flags_b18_ &= ~8;
+                battleRecords->flags_b18_ &= ~0x20;
                 return;
             }
         }
-        else if (g_keyManager.TestKeysPressed(0x806) || var18 == -2)
+        else if (g_keyManager.TestKeysPressed(0x806) || inputResult == -2)
         {
-            arg0->state_b10_ = 13;
-            arg0->unknown_b11_ = 0;
-            arg0->flags_b18_ &= ~8;
-            arg0->flags_b18_ &= ~0x20;
+            battleRecords->state_b10_ = 13;
+            battleRecords->step_b11_ = 0;
+            battleRecords->flags_b18_ &= ~8;
+            battleRecords->flags_b18_ &= ~0x20;
         }
     }
 }

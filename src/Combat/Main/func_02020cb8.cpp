@@ -26,66 +26,66 @@ struct BGLayer_02020cb8_2;
 
 struct BGLayer_02020cb8_3;
 
-// USA: func_02020cb8
-extern "C" ARM void func_02020cb8(void* arg0, Type_02020aec arg1) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    void* var1 = 0;
-    unsigned int var2 = 0;
-    void* var3;
-    void* var4[3];
-    int var5[3];
-    BGLayer_02020cb8 var6;
-    unsigned char var7[0x10];
+// USA: UploadTreasureMapBG_02020cb8
+extern "C" ARM void UploadTreasureMapBG_02020cb8(void* subScreenDisplay, Type_02020aec taskId) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    void* fileData = 0;
+    unsigned int fileSize = 0;
+    void* innerFileName;
+    void* innerFiles[3];
+    int innerFileSizes[3];
+    BGLayer_02020cb8 bgLayer;
+    unsigned char screenSprite[0x10];
 
-    var0->GetLoadedFileByID(
+    loader->GetLoadedFileByID(
 #if defined(jpn)
-        arg1
+        taskId
 #else
-        *arg1
+        *taskId
 #endif
-, &var1, &var2);
-    int var8 = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)var1));
-    for (int var9 = 0; var9 < var8; var9++) {
-        var4[var9] = GetFileInPACByIndex((void*)((struct PacEntry_02020aec*)var1), var9, (const char**)(&var3), (unsigned int*)(&var5[var9]));
+, &fileData, &fileSize);
+    int fileCount = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)fileData));
+    for (int i = 0; i < fileCount; i++) {
+        innerFiles[i] = GetFileInPACByIndex((void*)((struct PacEntry_02020aec*)fileData), i, (const char**)(&innerFileName), (unsigned int*)(&innerFileSizes[i]));
     }
 
-    ((BGLayer*)((struct BGLayer_02020cb8*)&var6))->Reset();
-    var6.isSubScreen_1c_0_ = 1;
-    var6.bgIndex_1c_4_ = 1;
-    ((BGLayer*)(&var6))->SetPriority(3);
-    ((BGLayer*)((unsigned char*)&var6))->ConfigureTextMode(0);
-    ((BGLayer*)((struct BGLayer_02020cb8_5*)&var6))->SetOffset(0, 0);
+    ((BGLayer*)((struct BGLayer_02020cb8*)&bgLayer))->Reset();
+    bgLayer.isSubScreen_1c_0_ = 1;
+    bgLayer.bgIndex_1c_4_ = 1;
+    ((BGLayer*)(&bgLayer))->SetPriority(3);
+    ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
+    ((BGLayer*)((struct BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
 
-    var6.unknown_0_ = 0x6000;
-    var6.unknown_e_ = 0xfffe;
-    unsigned short* var10 = (unsigned short*)((char*)var4[2] + 0x10);
-    for (int var11 = 0; var11 < 0x300; var11++) {
-        var10[var11] = var10[var11] + 0x300;
+    bgLayer.unknown_0_ = 0x6000;
+    bgLayer.palettesInUse_e_ = 0xfffe;
+    unsigned short* screenEntries = (unsigned short*)((char*)innerFiles[2] + 0x10);
+    for (int i = 0; i < 0x300; i++) {
+        screenEntries[i] = screenEntries[i] + 0x300;
     }
 
-    for (int var12 = 0; var12 < 2; var12++) {
-        ((BGLayer*)(&var6))->ProcessGraphicsFileMetadata((const void*)((char*)var4[var12]));
-        ((BGLayer*)((struct BGLayer_02020cb8_6*)&var6))->StageGraphicsFileBuffer((const void*)((char*)var4[var12]));
+    for (int i = 0; i < 2; i++) {
+        ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)innerFiles[i]));
+        ((BGLayer*)((struct BGLayer_02020cb8_6*)&bgLayer))->StageGraphicsFileBuffer((const void*)((char*)innerFiles[i]));
     }
 
-    ((BGLayer::Sprite*)((struct BGScreenBlock_02020cb8_7*)var7))->Reset();
-    ((BGLayer::Sprite*)(var7))->GetLengthAndClearCache((const void*)(var4[2]));
-    Type_02020cb8 var13 = (Type_02020cb8)((int)GetScreenVRAMLoadProc(1, 1));
-    ((BGLayer::Sprite*)(var7))->StageBNSC((void (*)(const void*, unsigned int, unsigned int))(var13), (const void*)((unsigned char*)var4[2]));
-    ((BGLayer::Sprite*)((struct BGScreenBlock_02020cb8_7*)var7))->MaybeDestroy();
+    ((BGLayer::Sprite*)((struct BGScreenBlock_02020cb8_7*)screenSprite))->Reset();
+    ((BGLayer::Sprite*)(screenSprite))->GetLengthAndClearCache((const void*)(innerFiles[2]));
+    Type_02020cb8 screenVRAMLoadProc = (Type_02020cb8)((int)GetScreenVRAMLoadProc(1, 1));
+    ((BGLayer::Sprite*)(screenSprite))->StageBNSC((void (*)(const void*, unsigned int, unsigned int))(screenVRAMLoadProc), (const void*)((unsigned char*)innerFiles[2]));
+    ((BGLayer::Sprite*)((struct BGScreenBlock_02020cb8_7*)screenSprite))->MaybeDestroy();
 
-    ((BGLayer*)((struct BGLayer_02020cb8_2*)&var6))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-    ((BGLayer*)((struct BGLayer_02020cb8_3*)&var6))->MaybeDestroy();
+    ((BGLayer*)((struct BGLayer_02020cb8_2*)&bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+    ((BGLayer*)((struct BGLayer_02020cb8_3*)&bgLayer))->MaybeDestroy();
 
-    BackgroundLoader* var14 = BackgroundLoader::GetInstance();
-    var14->RemoveTask(
+    BackgroundLoader* taskLoader = BackgroundLoader::GetInstance();
+    taskLoader->RemoveTask(
 #if defined(jpn)
-        arg1
+        taskId
 #else
-        *arg1
+        *taskId
 #endif
 );
 #if !defined(jpn)
-    *arg1 = -1;
+    *taskId = -1;
 #endif
 }

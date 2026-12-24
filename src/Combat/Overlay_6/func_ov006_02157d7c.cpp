@@ -17,7 +17,7 @@ extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern char gMusicManager_02109bf4[];
 extern "C" void func_ov006_021549ac(void* arg0, int arg1);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c* menuLayout, int ticks);
-extern "C" void func_ov006_0215a00c(void* arg0, int arg1);
+extern "C" void TypeKrakPotMessage_ov006_0215a00c(void* menu, int arg1);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70();
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
@@ -103,7 +103,7 @@ extern "C" ARM int func_ov006_02157d7c(struct Struct_ov006_02157d7c* arg0, int a
     if (*(short*)((char*)arg0 + 0x300 + 0x7e) >= 0)
     {
         arg0->unknown_42c_ = 0;
-        func_ov006_0215a00c(arg0, 0);
+        TypeKrakPotMessage_ov006_0215a00c(arg0, 0);
         return 0;
     }
 

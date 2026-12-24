@@ -23,7 +23,7 @@ struct Struct_020ce308
 struct Struct_021117ec_5
 {
     char unknown_0_[0xc];
-    volatile int unknown_c_;
+    volatile int hasWoken_c_;
     char unknown_10_[0xc];
     Struct_020ce308 unknown_1c_;
 };
@@ -65,7 +65,7 @@ extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned
     case COMMAND_SLEEP_START:
         break;
     case COMMAND_SLEEP_END:
-        gPowerControl_021117ec.unknown_c_ = true;
+        gPowerControl_021117ec.hasWoken_c_ = true;
         break;
     }
     func_020ce240(var1);

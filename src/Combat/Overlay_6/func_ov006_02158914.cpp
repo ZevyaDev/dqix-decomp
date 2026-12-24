@@ -17,8 +17,8 @@ struct MenuLayout_0207fdcc_2;
 
 struct Struct_ov006_021580b8 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
     unsigned char unknown_22_;
     char unknown_23_[2];
@@ -33,7 +33,7 @@ struct Struct_ov006_02156e54_2 {
 
 struct Struct_ov006_02154614 {
     char unknown_0_[R(0x1054, 0x1258)];
-    unsigned short unknown_1258_;
+    unsigned short flags_1258_;
 };
 
 struct Struct_ov006_02158478;
@@ -132,13 +132,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     Struct_ov006_02156e54_2 unknown_3b8_;
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
@@ -160,10 +160,10 @@ extern "C" ARM void func_ov006_02158914(KrakPotMenu_ov006_02157a60* arg0)
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_100_, var1, &var2, &var3);
             short var4 = data_ov006_0215ffc4[var0];
             Struct_ov006_021580b8* var5 = &arg0->pMetatiles_24_[var4];
-            if (var0 == 2 && !(arg0->unknown_10_->unknown_1258_ & 0x800))
+            if (var0 == 2 && !(arg0->unknown_10_->flags_1258_ & 0x800))
                 var5 = &arg0->pMetatiles_24_[var4 + 1];
-            var5->unknown_14_ = var2 << 12;
-            var5->unknown_18_ = var3 << 12;
+            var5->positionX_14_ = var2 << 12;
+            var5->positionY_18_ = var3 << 12;
             var5->unknown_22_ = data_ov006_0215ffb4[var0];
             var5->unknown_26_ = 2;
             if (var4 == 8)

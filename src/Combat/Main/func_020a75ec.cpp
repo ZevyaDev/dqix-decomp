@@ -47,7 +47,7 @@ struct Queue_02038598_5;
 struct Struct_02010604;
 struct Struct_02015ef4;
 extern "C" Zone3D* GetZone3D_02012fe4();
-extern "C" void func_020332ac(Struct_020a75ec*);
+extern "C" void UpdateGameObject_020332ac(Struct_020a75ec*);
 extern "C" void UpdateShipMovementFromInput_020a78dc(Struct_020a75ec*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void* GetParty_02010828(GameState*);
@@ -70,7 +70,7 @@ extern "C" ARM void UpdateShip_020a75ec(Struct_020a75ec* ship) {
     GameState* gameState = GameState::GetInstance();
     Zone3D* zone = GetZone3D_02012fe4();
     short maxMoveSpeed = ship->maxMoveSpeed_b4_;
-    func_020332ac(ship);
+    UpdateGameObject_020332ac(ship);
     ship->maxMoveSpeed_b4_ = maxMoveSpeed;
     UpdateShipMovementFromInput_020a78dc(ship);
     ship->swayAngle_13c_ += gameState->GetTickCount() * 364;

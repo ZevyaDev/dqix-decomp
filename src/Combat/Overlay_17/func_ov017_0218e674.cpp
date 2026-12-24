@@ -32,7 +32,7 @@ extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" int GetFollowLineIndex_02039874(void* object);
 extern "C" void func_ov017_02193428(void* arg0, void* arg1);
-extern "C" void func_02052ae8(struct Struct_02037d88_11* arg0);
+extern "C" void UpdatePartyMemberBase_02052ae8(struct Struct_02037d88_11* partyMember);
 extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 
 // USA: MoveFieldPartyMembers_ov017_0218e674
@@ -88,7 +88,7 @@ extern "C" ARM void MoveFieldPartyMembers_ov017_0218e674(unsigned char* gameReso
         } else if (GetFollowLineIndex_02039874(otherMember) != 0) {
             UpdateFieldPartyMember_02037d88(otherMember);
         } else {
-            func_02052ae8((struct Struct_02037d88_11*)otherMember);
+            UpdatePartyMemberBase_02052ae8((struct Struct_02037d88_11*)otherMember);
         }
     }
 

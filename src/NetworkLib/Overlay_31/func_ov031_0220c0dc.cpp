@@ -11,50 +11,50 @@ extern "C" void func_ov031_0220bee4(unsigned short* arg0, unsigned short* arg1, 
 extern "C" int func_ov031_0220bdcc(unsigned short* arg0, unsigned short* arg1, int arg2);
 extern "C" void func_ov031_0220bcbc(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3);
 
-// USA: func_ov031_0220c0dc
-extern "C" ARM void func_ov031_0220c0dc(unsigned short* arg0, unsigned short* arg1,
-    unsigned short* arg2, unsigned short* arg3, int arg4, unsigned short* arg5) {
-    int var0;
-    unsigned int var1;
-    int var2;
-    unsigned short* var3;
-    unsigned short* var4;
-    int var5;
-    unsigned long long var6;
-    int var7;
+// USA: DivideBigNumber_ov031_0220c0dc
+extern "C" ARM void DivideBigNumber_ov031_0220c0dc(unsigned short* quotient, unsigned short* dividend,
+    unsigned short* divisor, unsigned short* remainder, int wordCount, unsigned short* workWords) {
+    int wordOffset;
+    unsigned int quotientWord;
+    int divisorWordCount;
+    unsigned short* quotientWords;
+    unsigned short* remainderWords;
+    int dividendWordCount;
+    unsigned long long divisorHead;
+    int shiftSize;
 
-    var3 = arg5 + arg4;
-    var4 = var3 + arg4;
-    VectorizedMemset(var3, 0, arg4 * 4);
-    var5 = GetSignificantWordCount_ov031_0220bb24(arg1, arg4);
-    var2 = GetSignificantWordCount_ov031_0220bb24(arg2, arg4);
-    if (var5 > 0 && var2 > 0) {
-        var0 = arg4 - var5 + var2 - 1;
-        if (var0 >= arg4) {
-            VectorizedInvertedMemcpy(arg1, var4, arg4 * 2);
+    quotientWords = workWords + wordCount;
+    remainderWords = quotientWords + wordCount;
+    VectorizedMemset(quotientWords, 0, wordCount * 4);
+    dividendWordCount = GetSignificantWordCount_ov031_0220bb24(dividend, wordCount);
+    divisorWordCount = GetSignificantWordCount_ov031_0220bb24(divisor, wordCount);
+    if (dividendWordCount > 0 && divisorWordCount > 0) {
+        wordOffset = wordCount - dividendWordCount + divisorWordCount - 1;
+        if (wordOffset >= wordCount) {
+            VectorizedInvertedMemcpy(dividend, remainderWords, wordCount * 2);
         } else {
-            VectorizedInvertedMemcpy(arg1, var3 + var0, var5 * 2);
-            if (var2 > 2) var6 = func_ov031_0220c0ac(arg2 + var2 - 1);
-            else if (var2 > 1) var6 = func_ov031_0220c09c(arg2 + var2 - 1);
-            else var6 = func_ov031_0220c090(arg2 + var2 - 1);
-            if (var0 < arg4) {
-                var7 = (arg4 * 2 - 1) * 2;
+            VectorizedInvertedMemcpy(dividend, quotientWords + wordOffset, dividendWordCount * 2);
+            if (divisorWordCount > 2) divisorHead = func_ov031_0220c0ac(divisor + divisorWordCount - 1);
+            else if (divisorWordCount > 1) divisorHead = func_ov031_0220c09c(divisor + divisorWordCount - 1);
+            else divisorHead = func_ov031_0220c090(divisor + divisorWordCount - 1);
+            if (wordOffset < wordCount) {
+                shiftSize = (wordCount * 2 - 1) * 2;
                 do {
-                    memmove(var3 + 1, var3, var7);
-                    var1 = func_ov031_0220c0c0(var4 + var2) / var6;
-                    if (var1 > 0xffff) var1 = 0xffff;
+                    memmove(quotientWords + 1, quotientWords, shiftSize);
+                    quotientWord = func_ov031_0220c0c0(remainderWords + divisorWordCount) / divisorHead;
+                    if (quotientWord > 0xffff) quotientWord = 0xffff;
                     while (1) {
-                        func_ov031_0220bee4(arg5, arg2, (unsigned short)var1, arg4);
-                        if (func_ov031_0220bdcc(var4, arg5, arg4) >= 0) break;
-                        var1--;
+                        func_ov031_0220bee4(workWords, divisor, (unsigned short)quotientWord, wordCount);
+                        if (func_ov031_0220bdcc(remainderWords, workWords, wordCount) >= 0) break;
+                        quotientWord--;
                     }
-                    func_ov031_0220bcbc(var4, var4, arg5, arg4);
-                    *var3 = var1;
-                    var0++;
-                } while (var0 < arg4);
+                    func_ov031_0220bcbc(remainderWords, remainderWords, workWords, wordCount);
+                    *quotientWords = quotientWord;
+                    wordOffset++;
+                } while (wordOffset < wordCount);
             }
         }
     }
-    if (arg0) VectorizedInvertedMemcpy(var3, arg0, arg4 * 2);
-    if (arg3) VectorizedInvertedMemcpy(var4, arg3, arg4 * 2);
+    if (quotient) VectorizedInvertedMemcpy(quotientWords, quotient, wordCount * 2);
+    if (remainder) VectorizedInvertedMemcpy(remainderWords, remainder, wordCount * 2);
 }

@@ -11,8 +11,8 @@ struct Struct_0205563c {
     int unknown_14_;
     int unknown_18_;
 };
-struct Struct_020d6f9c_5 { unsigned char unknown_0_[0xe8]; Matrix4x3 unknown_e8_; };
-struct Struct_02055660 { void* unknown_0_; void* unknown_4_; int unknown_8_; int unknown_c_; };
+struct Struct_020d6f9c_5 { unsigned char unknown_0_[0xe8]; Matrix4x3 transform_e8_; };
+struct Struct_02055660 { void* unknown_0_; void* pEffectInstance_4_; int unknown_8_; int unknown_c_; };
 
 extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
 extern "C" void func_0205563c(Struct_0205563c* arg0);
@@ -21,169 +21,169 @@ extern const Vector3fix gCombatantEffectModelScale_020ee20c;
 extern const Vector3fix gCombatantEffectSharedModelScale_020ee200;
 
 struct Struct_020d6f9c_6 {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char isFixedView_0_0_ : 1;
     unsigned char unknown_0_1_ : 1;
-    unsigned char unknown_0_2_ : 1;
+    unsigned char isClipped_0_2_ : 1;
     unsigned char unknown_0_3_ : 1;
     unsigned char unknown_0_4_ : 1;
     unsigned char unknown_0_5_ : 1;
-    unsigned char unknown_0_6_ : 1;
-    unsigned char unknown_0_7_ : 1;
+    unsigned char isWrappedWithShip_0_6_ : 1;
+    unsigned char isWrappedWithStarflight_0_7_ : 1;
 };
 
 struct Struct_020d6f9c_7 {
-    char unknown_0_[16];
-    unsigned char unknown_10_;
-    Struct_020d6f9c_6 unknown_11_;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
-    short unknown_1c_;
-    Vector3fix unknown_20_;
-    Vector3fix unknown_2c_;
-    Vector3fix unknown_38_;
-    Vector3fix unknown_44_;
+    char animName_0_[16];
+    unsigned char animationFlags_10_;
+    Struct_020d6f9c_6 flags_11_;
+    short startDelay_12_;
+    short parentObjectIndex_14_;
+    short parentBoneIndex_16_;
+    short lifetime_18_;
+    short soundEffectIndex_1a_;
+    short soundEffectTime_1c_;
+    Vector3fix velocity_20_;
+    Vector3fix position_2c_;
+    Vector3fix rotation_38_;
+    Vector3fix scale_44_;
 
 };
 
 union Struct_020d6f9c {
-    Object3D unknown_0_;
-    Struct_0205563c unknown1_0_;
-    Struct_02055660 unknown2_0_;
+    Object3D object_0_;
+    Struct_0205563c beffEffectWords_0_;
+    Struct_02055660 beffEffect_0_;
 };
 
 struct Struct_020d6f9c_2 {
-    Struct_020d6f9c unknown_0_;
-    int unknown_ac_;
-    short unknown_b0_;
-    short unknown_b2_;
-    short unknown_b4_;
-    short unknown_b6_;
-    int unknown_b8_;
-    int unknown_bc_;
-    Vector3fix unknown_c0_;
-    Struct_020d6f9c_6 unknown_cc_;
+    Struct_020d6f9c drawnEffect_0_;
+    int hasBeffFile_ac_;
+    short startDelay_b0_;
+    short parentObjectIndex_b2_;
+    short parentBoneIndex_b4_;
+    short lifetime_b6_;
+    int soundEffectIndex_b8_;
+    int soundEffectTime_bc_;
+    Vector3fix velocity_c0_;
+    Struct_020d6f9c_6 flags_cc_;
     unsigned char unknown_cd_[3];
-    int unknown_d0_;
+    int effectId_d0_;
     int unknown_d4_;
 };
 
 struct Struct_020d6f9c_3 {
-    int unknown_0_;
+    int id_0_;
     unsigned char unknown_4_[0x10];
-    Object3D unknown_14_;
-    unsigned char unknown_c0_[0x128];
-    int unknown_1e8_;
-    Struct_020d6f9c_3* unknown_1ec_;
+    Object3D object_14_;
+    unsigned char beffResource_c0_[0x128];
+    int hasBeffFile_1e8_;
+    Struct_020d6f9c_3* pNext_1ec_;
 };
 
 struct Struct_020d6f9c_4 {
-    Struct_020d6f9c_2 unknown_0_[12];
-    Struct_020d6f9c_3* unknown_a20_;
-    unsigned short unknown_a24_;
-    unsigned short unknown_a26_;
-    SafeAllocator unknown_a28_;
+    Struct_020d6f9c_2 slots_0_[12];
+    Struct_020d6f9c_3* pEffects_a20_;
+    unsigned short usedMask_a24_;
+    unsigned short visibleMask_a26_;
+    SafeAllocator allocator_a28_;
 };
 
-// USA: func_020d6f9c
-extern "C" ARM void func_020d6f9c(void* arg0, int arg1, int arg2) {
-    Struct_020d6f9c_3* var0;
-    Struct_020d6f9c_4* var1 = (Struct_020d6f9c_4*)arg0;
-    if (var1->unknown_a28_.GetMaxPossibleAllocation() < 0x7e4) return;
-    if (arg1 >= 0xc0) arg1 -= 0xbc;
-    if (var1->unknown_a24_ & (1 << arg1)) {
-        if (var1->unknown_0_[arg1].unknown_d0_ == arg2) return;
-        ResetEffectSlot_02059cc8((unsigned char*)&var1->unknown_0_[arg1]);
-        var1->unknown_0_[arg1].unknown_d4_ = 0;
+// USA: SetCombatantStatusEffect_020d6f9c
+extern "C" ARM void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int combatantIndex, int effectId) {
+    Struct_020d6f9c_3* effect;
+    Struct_020d6f9c_4* combatantSlotsView = (Struct_020d6f9c_4*)combatantSlots;
+    if (combatantSlotsView->allocator_a28_.GetMaxPossibleAllocation() < 0x7e4) return;
+    if (combatantIndex >= 0xc0) combatantIndex -= 0xbc;
+    if (combatantSlotsView->usedMask_a24_ & (1 << combatantIndex)) {
+        if (combatantSlotsView->slots_0_[combatantIndex].effectId_d0_ == effectId) return;
+        ResetEffectSlot_02059cc8((unsigned char*)&combatantSlotsView->slots_0_[combatantIndex]);
+        combatantSlotsView->slots_0_[combatantIndex].unknown_d4_ = 0;
     }
-    Struct_020d6f9c_7 var2;
-    var2.unknown_0_[0] = 0;
-    var2.unknown_10_ = 1;
-    var2.unknown_12_ = 0;
-    var2.unknown_14_ = -1;
-    var2.unknown_16_ = -1;
-    var2.unknown_18_ = -1;
-    var2.unknown_1a_ = -1;
-    var2.unknown_1c_ = -0x1000;
-    var2.unknown_20_.x = 0;
-    var2.unknown_20_.y = 0;
-    var2.unknown_20_.z = 0;
-    var2.unknown_2c_.x = 0;
-    var2.unknown_2c_.y = 0;
-    var2.unknown_2c_.z = 0;
-    var2.unknown_38_.x = 0;
-    var2.unknown_38_.y = 0;
-    var2.unknown_38_.z = 0;
-    var2.unknown_44_.x = 0x1000;
-    var2.unknown_44_.y = 0x1000;
-    var2.unknown_44_.z = 0x1000;
-    var2.unknown_11_.unknown_0_0_ = 0;
-    var2.unknown_11_.unknown_0_1_ = 0;
-    var2.unknown_11_.unknown_0_2_ = 1;
-    var2.unknown_11_.unknown_0_3_ = 0;
-    var2.unknown_11_.unknown_0_4_ = 0;
-    var2.unknown_11_.unknown_0_5_ = 0;
-    var2.unknown_11_.unknown_0_6_ = 0;
-    var2.unknown_11_.unknown_0_7_ = 0;
-    var2.unknown_10_ = 0;
-    Vector3fix var3 = gCombatantEffectModelScale_020ee20c;
-    var2.unknown_44_ = var3;
-    var1->unknown_a24_ |= 1 << arg1;
-    var1->unknown_a26_ |= 1 << arg1;
-    var0 = var1->unknown_a20_;
-    while (var0 != NULL) {
-        if (arg2 == var0->unknown_0_) break;
-        var0 = var0->unknown_1ec_;
+    Struct_020d6f9c_7 params;
+    params.animName_0_[0] = 0;
+    params.animationFlags_10_ = 1;
+    params.startDelay_12_ = 0;
+    params.parentObjectIndex_14_ = -1;
+    params.parentBoneIndex_16_ = -1;
+    params.lifetime_18_ = -1;
+    params.soundEffectIndex_1a_ = -1;
+    params.soundEffectTime_1c_ = -0x1000;
+    params.velocity_20_.x = 0;
+    params.velocity_20_.y = 0;
+    params.velocity_20_.z = 0;
+    params.position_2c_.x = 0;
+    params.position_2c_.y = 0;
+    params.position_2c_.z = 0;
+    params.rotation_38_.x = 0;
+    params.rotation_38_.y = 0;
+    params.rotation_38_.z = 0;
+    params.scale_44_.x = 0x1000;
+    params.scale_44_.y = 0x1000;
+    params.scale_44_.z = 0x1000;
+    params.flags_11_.isFixedView_0_0_ = 0;
+    params.flags_11_.unknown_0_1_ = 0;
+    params.flags_11_.isClipped_0_2_ = 1;
+    params.flags_11_.unknown_0_3_ = 0;
+    params.flags_11_.unknown_0_4_ = 0;
+    params.flags_11_.unknown_0_5_ = 0;
+    params.flags_11_.isWrappedWithShip_0_6_ = 0;
+    params.flags_11_.isWrappedWithStarflight_0_7_ = 0;
+    params.animationFlags_10_ = 0;
+    Vector3fix modelScale = gCombatantEffectModelScale_020ee20c;
+    params.scale_44_ = modelScale;
+    combatantSlotsView->usedMask_a24_ |= 1 << combatantIndex;
+    combatantSlotsView->visibleMask_a26_ |= 1 << combatantIndex;
+    effect = combatantSlotsView->pEffects_a20_;
+    while (effect != NULL) {
+        if (effectId == effect->id_0_) break;
+        effect = effect->pNext_1ec_;
     }
-    if (var0 == NULL) return;
-    if (var0->unknown_1e8_ == 0) {
-        Struct_020d6f9c_2* var4 = &var1->unknown_0_[arg1];
-        var4->unknown_0_.unknown_0_.Initialize();
-        var4->unknown_0_.unknown_0_.SetFlag16();
-        var4->unknown_d0_ = var0->unknown_0_;
-        var4->unknown_ac_ = var0->unknown_1e8_;
-        var0->unknown_14_.ShallowCloneTo(&var4->unknown_0_.unknown_0_);
-        var4->unknown_0_.unknown_0_.position_ = var2.unknown_2c_;
-        var4->unknown_0_.unknown_0_.SetScale(&var2.unknown_44_);
-        int var5 = var2.unknown_38_.y;
-        int var6 = var2.unknown_38_.x;
-        var4->unknown_0_.unknown_0_.rotation_.x = var6;
-        var4->unknown_0_.unknown_0_.rotation_.y = var5;
-        var4->unknown_0_.unknown_0_.rotation_.z = 0x3244;
-        if (var2.unknown_0_[0] == 0) {
-            var4->unknown_0_.unknown_0_.MaybeSetBCFGAnimation(0, var2.unknown_10_);
+    if (effect == NULL) return;
+    if (effect->hasBeffFile_1e8_ == 0) {
+        Struct_020d6f9c_2* slot = &combatantSlotsView->slots_0_[combatantIndex];
+        slot->drawnEffect_0_.object_0_.Initialize();
+        slot->drawnEffect_0_.object_0_.SetFlag16();
+        slot->effectId_d0_ = effect->id_0_;
+        slot->hasBeffFile_ac_ = effect->hasBeffFile_1e8_;
+        effect->object_14_.ShallowCloneTo(&slot->drawnEffect_0_.object_0_);
+        slot->drawnEffect_0_.object_0_.position_ = params.position_2c_;
+        slot->drawnEffect_0_.object_0_.SetScale(&params.scale_44_);
+        int rotationY = params.rotation_38_.y;
+        int rotationX = params.rotation_38_.x;
+        slot->drawnEffect_0_.object_0_.rotation_.x = rotationX;
+        slot->drawnEffect_0_.object_0_.rotation_.y = rotationY;
+        slot->drawnEffect_0_.object_0_.rotation_.z = 0x3244;
+        if (params.animName_0_[0] == 0) {
+            slot->drawnEffect_0_.object_0_.MaybeSetBCFGAnimation(0, params.animationFlags_10_);
         } else {
-            var4->unknown_0_.unknown_0_.MaybeSetRegularAnimation(var2.unknown_0_, var2.unknown_10_);
+            slot->drawnEffect_0_.object_0_.MaybeSetRegularAnimation(params.animName_0_, params.animationFlags_10_);
         }
-        var4->unknown_b0_ = var2.unknown_12_;
-        var4->unknown_b2_ = var2.unknown_14_;
-        var4->unknown_b4_ = var2.unknown_16_;
-        var4->unknown_b6_ = var2.unknown_18_;
-        var4->unknown_b8_ = var2.unknown_1a_;
-        var4->unknown_bc_ = var2.unknown_1c_;
-        var4->unknown_c0_ = var2.unknown_20_;
-        var4->unknown_cc_.unknown_0_1_ = var2.unknown_11_.unknown_0_0_ != 0;
+        slot->startDelay_b0_ = params.startDelay_12_;
+        slot->parentObjectIndex_b2_ = params.parentObjectIndex_14_;
+        slot->parentBoneIndex_b4_ = params.parentBoneIndex_16_;
+        slot->lifetime_b6_ = params.lifetime_18_;
+        slot->soundEffectIndex_b8_ = params.soundEffectIndex_1a_;
+        slot->soundEffectTime_bc_ = params.soundEffectTime_1c_;
+        slot->velocity_c0_ = params.velocity_20_;
+        slot->flags_cc_.unknown_0_1_ = params.flags_11_.isFixedView_0_0_ != 0;
     } else {
-        var1->unknown_0_[arg1].unknown_d0_ = var0->unknown_0_;
-        var1->unknown_0_[arg1].unknown_ac_ = var0->unknown_1e8_;
-        var1->unknown_0_[arg1].unknown_b0_ = var2.unknown_12_;
-        var1->unknown_0_[arg1].unknown_b2_ = var2.unknown_14_;
-        var1->unknown_0_[arg1].unknown_b4_ = var2.unknown_16_;
-        var1->unknown_0_[arg1].unknown_b6_ = var2.unknown_18_;
-        var1->unknown_0_[arg1].unknown_b8_ = var2.unknown_1a_;
-        var1->unknown_0_[arg1].unknown_bc_ = var2.unknown_1c_;
-        var1->unknown_0_[arg1].unknown_c0_ = var2.unknown_20_;
-        var1->unknown_0_[arg1].unknown_cc_.unknown_0_1_ = var2.unknown_11_.unknown_0_0_ != 0;
-        func_0205563c(&var1->unknown_0_[arg1].unknown_0_.unknown1_0_);
-        func_02055660(&var1->unknown_0_[arg1].unknown_0_.unknown2_0_, (int)&var0->unknown_c0_, (int)&var0->unknown_14_, (int)&var1->unknown_a28_);
-        Matrix4x3 var7;
-        Mat4x3_WriteIdentity(&var7);
-        Mat4x3_ApplyTranslation(&var7, &var7, var2.unknown_2c_.x, var2.unknown_2c_.y, var2.unknown_2c_.z);
-        Struct_020d6f9c_5* var8 = (Struct_020d6f9c_5*)var1->unknown_0_[arg1].unknown_0_.unknown2_0_.unknown_4_;
-        var8->unknown_e8_ = var7;
-        Vector3fix var9 = gCombatantEffectSharedModelScale_020ee200;
-        var0->unknown_14_.SetScale(&var9);
+        combatantSlotsView->slots_0_[combatantIndex].effectId_d0_ = effect->id_0_;
+        combatantSlotsView->slots_0_[combatantIndex].hasBeffFile_ac_ = effect->hasBeffFile_1e8_;
+        combatantSlotsView->slots_0_[combatantIndex].startDelay_b0_ = params.startDelay_12_;
+        combatantSlotsView->slots_0_[combatantIndex].parentObjectIndex_b2_ = params.parentObjectIndex_14_;
+        combatantSlotsView->slots_0_[combatantIndex].parentBoneIndex_b4_ = params.parentBoneIndex_16_;
+        combatantSlotsView->slots_0_[combatantIndex].lifetime_b6_ = params.lifetime_18_;
+        combatantSlotsView->slots_0_[combatantIndex].soundEffectIndex_b8_ = params.soundEffectIndex_1a_;
+        combatantSlotsView->slots_0_[combatantIndex].soundEffectTime_bc_ = params.soundEffectTime_1c_;
+        combatantSlotsView->slots_0_[combatantIndex].velocity_c0_ = params.velocity_20_;
+        combatantSlotsView->slots_0_[combatantIndex].flags_cc_.unknown_0_1_ = params.flags_11_.isFixedView_0_0_ != 0;
+        func_0205563c(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffectWords_0_);
+        func_02055660(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffect_0_, (int)&effect->beffResource_c0_, (int)&effect->object_14_, (int)&combatantSlotsView->allocator_a28_);
+        Matrix4x3 startTransform;
+        Mat4x3_WriteIdentity(&startTransform);
+        Mat4x3_ApplyTranslation(&startTransform, &startTransform, params.position_2c_.x, params.position_2c_.y, params.position_2c_.z);
+        Struct_020d6f9c_5* effectInstance = (Struct_020d6f9c_5*)combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffect_0_.pEffectInstance_4_;
+        effectInstance->transform_e8_ = startTransform;
+        Vector3fix sharedModelScale = gCombatantEffectSharedModelScale_020ee200;
+        effect->object_14_.SetScale(&sharedModelScale);
     }
 }

@@ -276,7 +276,7 @@ extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 struct StringList_02072a68_2;
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 struct Struct_0201099c_3;
-extern "C" void func_02099304(void* arg0, void* arg1, void* arg2, unsigned int arg3, char* arg4, int arg5, int arg6, char* arg7, char* arg8);
+extern "C" void BuildProfileText_02099304(void* profile, void* profileName, void* profileScript, unsigned int profileScriptSize, char* profileText, int bufferSize, int profileTextFlags, char* locationText, char* titleText);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
@@ -448,7 +448,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         } else {
             titleText = FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsScreen + 0x280), (short)(titleId + 20000));
         }
-        func_02099304((char*)battleRecordsScreen + LOW_REGION(0xe18,0xe1c), profileName, battleRecordsScreen->pProfileScript_ec4_, battleRecordsScreen->profileScriptSize_ec8_, messageText, 0x400, profileTextFlags, locationText, titleText);
+        BuildProfileText_02099304((char*)battleRecordsScreen + LOW_REGION(0xe18,0xe1c), profileName, battleRecordsScreen->pProfileScript_ec4_, battleRecordsScreen->profileScriptSize_ec8_, messageText, 0x400, profileTextFlags, locationText, titleText);
         ClearMessageParams_02046380(messageWindow);
         int isInPalsList = 0;
         char* textEnd = messageText;

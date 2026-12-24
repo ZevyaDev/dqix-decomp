@@ -3,7 +3,7 @@
 extern "C" int func_ov031_022270ac(int arg0, unsigned int arg1);
 extern "C" int func_ov031_022167b8(void);
 extern "C" void func_ov031_022167a8(int arg0);
-extern "C" void func_ov031_02227128(void);
+extern "C" void InitializeWifiSetupSystems_ov031_02227128(void);
 extern "C" void func_ov031_022271f0(void);
 extern "C" void func_ov031_0223677c(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov031_02226fe4(void* arg0, int arg1, unsigned int arg2) 
 	int var0 = func_ov031_022167b8();
 	func_ov031_022167a8((int)&gAccountServerURL_ov031_0224b608);
 	gWifiSetup_ov031_02250c0c.unknown_1_ = 0;
-	func_ov031_02227128();
+	InitializeWifiSetupSystems_ov031_02227128();
 	func_ov031_022271f0();
 	func_ov031_0223677c();
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02227d94);

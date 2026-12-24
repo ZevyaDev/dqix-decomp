@@ -30,7 +30,7 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 
-extern "C" void func_ov003_0215c650(void* arg0);
+extern "C" void ResetInn_ov003_0215c650(void* inn);
 extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, void* allocator);
 extern "C" void func_ov003_0215caa4(void* arg0);
 extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov017_021bacd8(Struct_ov017_021bacd8* arg0) {
             return;
         }
         func_020a1df8(3);
-        func_ov003_0215c650(arg0->pInn_20_);
+        ResetInn_ov003_0215c650(arg0->pInn_20_);
         CreateInnAllocators_ov003_0215c568(arg0->pInn_20_, &arg0->allocator_c_);
         arg0->unknown_8_ += 1;
         return;

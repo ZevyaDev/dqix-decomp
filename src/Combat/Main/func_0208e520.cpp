@@ -28,59 +28,59 @@ struct Struct_0208e4f8 {
 
 extern "C" void func_0208e4f8(struct Struct_0208e4f8*);
 
-// USA: func_0208e520
-extern "C" ARM void func_0208e520(struct Struct_0208e4f8* arg0, char* arg1) {
-    char var0[0x40];
-    unsigned int var1;
-    char var2[4];
-    unsigned int var3;
-    const void* var4;
+// USA: LoadFieldItemSpots_0208e520
+extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpots, char* mapShortName) {
+    char spotFileName[0x40];
+    unsigned int fileSize;
+    char mapPrefix[4];
+    unsigned int entrySize;
+    const void* entryFile;
 
     if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) {
         return;
     }
     BackgroundLoader::AddLockGlobal();
-    var1 = 0;
-    if (memcmp(arg1, gGuardianFountainZoneName_020f12b8, 6) == 0 && memcmp(arg1, arg0->unknown_0_, 3) != 0 &&
-        LoadFileIntoMemory(gGuardianFountainItemSpotsScriptPath_020f12bf, g_fileScratchSpace, &var1)) {
-        func_0208e4f8(arg0);
-        Script var5;
-        var5.Initialize();
-        var5.SetOpcodeLookup(data_020f1278);
-        var5.Load(g_fileScratchSpace, var1);
-        var5.Execute();
-        strncpy(arg0->unknown_0_, arg1, 3);
+    fileSize = 0;
+    if (memcmp(mapShortName, gGuardianFountainZoneName_020f12b8, 6) == 0 && memcmp(mapShortName, itemSpots->unknown_0_, 3) != 0 &&
+        LoadFileIntoMemory(gGuardianFountainItemSpotsScriptPath_020f12bf, g_fileScratchSpace, &fileSize)) {
+        func_0208e4f8(itemSpots);
+        Script guardianFountainScript;
+        guardianFountainScript.Initialize();
+        guardianFountainScript.SetOpcodeLookup(data_020f1278);
+        guardianFountainScript.Load(g_fileScratchSpace, fileSize);
+        guardianFountainScript.Execute();
+        strncpy(itemSpots->unknown_0_, mapShortName, 3);
     }
-    if (arg1[0] != 'F') {
+    if (mapShortName[0] != 'F') {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    if (memcmp(arg1, arg0->unknown_0_, 3) == 0) {
+    if (memcmp(mapShortName, itemSpots->unknown_0_, 3) == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    __clear(var2, 4);
-    strncpy(var2, arg1, 3);
-    __clear(var0, 0x40);
-    sprintf(var0, gFieldItemFileNameFormat_020f12d3, var2);
-    if (LoadFileIntoMemory(gFieldItemArchivePath_020f12e1, g_fileScratchSpace, &var1)) {
-        if (arg0->unknown_a_ == 0 && GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f12fb, &var4, &var3, 0)) {
-            Script var6;
-            var6.Initialize();
-            var6.SetOpcodeLookup(data_020f1290);
-            var6.Load(var4, var3);
-            var6.Execute();
-            arg0->unknown_a_ = 1;
+    __clear(mapPrefix, 4);
+    strncpy(mapPrefix, mapShortName, 3);
+    __clear(spotFileName, 0x40);
+    sprintf(spotFileName, gFieldItemFileNameFormat_020f12d3, mapPrefix);
+    if (LoadFileIntoMemory(gFieldItemArchivePath_020f12e1, g_fileScratchSpace, &fileSize)) {
+        if (itemSpots->unknown_a_ == 0 && GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f12fb, &entryFile, &entrySize, 0)) {
+            Script respawnSettingsScript;
+            respawnSettingsScript.Initialize();
+            respawnSettingsScript.SetOpcodeLookup(data_020f1290);
+            respawnSettingsScript.Load(entryFile, entrySize);
+            respawnSettingsScript.Execute();
+            itemSpots->unknown_a_ = 1;
         }
-        func_0208e4f8(arg0);
-        if (GetFileInNarc(g_fileScratchSpace, var0, &var4, &var3, 0)) {
-            Script var7;
-            var7.Initialize();
-            var7.SetOpcodeLookup(data_020f1290);
-            var7.Load(var4, var3);
-            var7.Execute();
+        func_0208e4f8(itemSpots);
+        if (GetFileInNarc(g_fileScratchSpace, spotFileName, &entryFile, &entrySize, 0)) {
+            Script itemSpotsScript;
+            itemSpotsScript.Initialize();
+            itemSpotsScript.SetOpcodeLookup(data_020f1290);
+            itemSpotsScript.Load(entryFile, entrySize);
+            itemSpotsScript.Execute();
         }
-        strcpy(arg0->unknown_0_, var2);
+        strcpy(itemSpots->unknown_0_, mapPrefix);
     }
     BackgroundLoader::RemoveLockGlobal();
 }

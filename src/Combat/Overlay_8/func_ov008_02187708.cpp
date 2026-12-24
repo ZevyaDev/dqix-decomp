@@ -10,7 +10,7 @@ extern unsigned char g_fileScratchSpace[0x30000];
 #include <Filesystem/FileIO.h>
 struct Struct_ov008_02187278 {
     char unknown_0_[0x14];
-    short unknown_14_;
+    short titleId_14_;
     unsigned char gender_16_0_ : 1;
 };
 
@@ -28,7 +28,7 @@ struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
     unsigned char gender_49c_0_ : 1;
     char unknown_49d_[0x8b8 - 0x49d];
-    int unknown_8b8_;
+    int vocation_8b8_;
 };
 
 struct GameObject {
@@ -45,7 +45,7 @@ struct GameState {
 
 struct Struct_ov008_02187708 {
     unsigned int unknown_0_0_ : 19;
-    int unknown_2_3_ : 11;
+    int titleId_2_3_ : 11;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -88,82 +88,82 @@ static inline unsigned int inline_ov008_02187708_3(const Struct_ov008_021842a0_2
     return arg0->unknown_b30_->gender_16_0_;
 }
 
-// JPN: func_ov008_02187708
-extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg1, Struct_ov008_021843f8_2* arg2)
+// JPN: AppendBattleRecordsHeading_ov008_02187708
+extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_021842a0_2* battleRecords, char* buffer, Struct_ov008_021843f8_2* clearRecords)
 {
-    if (arg1 == NULL)
+    if (buffer == NULL)
         return;
-    GameState* var0 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
     BackgroundLoader::GetInstance();
-    MessageWindow_02021b84* var1 = GetMessageWindow_020421a0();
-    short var3 = 0;
-    char var4[0x40];
-    __clear(var4, sizeof(var4));
-    short var5 = 0;
-    ClearMessageParams_02046380(var1);
-    if (!inline_ov008_02187708_2(arg0))
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    short titleId = 0;
+    char titleNameBuffer[0x40];
+    __clear(titleNameBuffer, sizeof(titleNameBuffer));
+    short gender = 0;
+    ClearMessageParams_02046380(messageWindow);
+    if (!inline_ov008_02187708_2(battleRecords))
     {
-        char* var9 = inline_ov008_02187708(var0);
-        var3 = ((Struct_ov008_02187708*)(var9 + 4))->unknown_2_3_;
-        GameObject* var10 = var0->GetProtagonist();
-        if (var10 != NULL)
+        char* profileBase = inline_ov008_02187708(gameState);
+        titleId = ((Struct_ov008_02187708*)(profileBase + 4))->titleId_2_3_;
+        GameObject* protagonist = gameState->GetProtagonist();
+        if (protagonist != NULL)
         {
-            if (var3 <= 0)
-                var3 = 700 + var10->unknown_144_->unknown_8b8_;
-            var5 = var10->unknown_144_->gender_49c_0_;
-            SetMessageString_02046574(var1, 1, var10->unknown_134_);
+            if (titleId <= 0)
+                titleId = 700 + protagonist->unknown_144_->vocation_8b8_;
+            gender = protagonist->unknown_144_->gender_49c_0_;
+            SetMessageString_02046574(messageWindow, 1, protagonist->unknown_134_);
         }
     }
     else
     {
-        if (arg0->unknown_b30_ != NULL)
-            var3 = arg0->unknown_b30_->unknown_14_;
-        var5 = inline_ov008_02187708_3(arg0);
-        SetMessageString_02046574(var1, 1, arg0->unknown_b2c_);
+        if (battleRecords->unknown_b30_ != NULL)
+            titleId = battleRecords->unknown_b30_->titleId_14_;
+        gender = inline_ov008_02187708_3(battleRecords);
+        SetMessageString_02046574(messageWindow, 1, battleRecords->unknown_b2c_);
     }
-    if (var3 > 0)
+    if (titleId > 0)
     {
-        Struct_ov008_02185dc0 var14;
-        ResetStringList_020727d8((StringList_020727d8*)&var14);
-        const char* var15 = NULL;
-        unsigned int var16 = 0;
-        if (var3 < 700)
+        Struct_ov008_02185dc0 stringList;
+        ResetStringList_020727d8((StringList_020727d8*)&stringList);
+        const char* titleName = NULL;
+        unsigned int scriptSize = 0;
+        if (titleId < 700)
         {
-            if (arg0->unknown_b38_ != NULL)
+            if (battleRecords->unknown_b38_ != NULL)
             {
-                var15 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_b38_))->GetString(var3);
+                titleName = ((StringList*)((Struct_0201099c_3*)battleRecords->unknown_b38_))->GetString(titleId);
             }
             else
             {
-                var15 = GetStringFromNAT(var4, gProfileTitlePathFormat_ov008_jpn_0218c0d5, var3, var5, 1);
+                titleName = GetStringFromNAT(titleNameBuffer, gProfileTitlePathFormat_ov008_jpn_0218c0d5, titleId, gender, 1);
             }
         }
         else
         {
-            if (arg0->pRecordsSummary_b34_ != NULL)
+            if (battleRecords->pRecordsSummary_b34_ != NULL)
             {
-                var15 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->pRecordsSummary_b34_, (short)(var3 + 20000));
+                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->pRecordsSummary_b34_, (short)(titleId + 20000));
             }
             else
             {
                 char var17[0x40] = "data/bin/";
                 AppendText_02042058(var17, data_ov008_0218c0fc);
                 BackgroundLoader::AddLockGlobal();
-                void* var21 = LoadFileIntoMemory(var17, g_fileScratchSpace, &var16);
-                if (var21 != NULL)
+                void* scriptData = LoadFileIntoMemory(var17, g_fileScratchSpace, &scriptSize);
+                if (scriptData != NULL)
                 {
-                    LoadStringById_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);
-                    var15 = var4;
+                    LoadStringById_02072928(&stringList, (Struct_02013fb4*)scriptData, scriptSize, (short)(titleId + 20000), titleNameBuffer, 0);
+                    titleName = titleNameBuffer;
                 }
                 BackgroundLoader::RemoveLockGlobal();
             }
         }
-        SetMessageString_02046574(var1, 0, var15);
+        SetMessageString_02046574(messageWindow, 0, titleName);
     }
-    int var23 = 100;
-    if (arg2 != NULL)
-        var23 = 101;
-    func_020474a8(var1, 10, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(var23), arg1);
+    int headingStringId = 100;
+    if (clearRecords != NULL)
+        headingStringId = 101;
+    func_020474a8(messageWindow, 10, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(headingStringId), buffer);
 }
 #else
 
@@ -177,25 +177,25 @@ struct Struct_ov008_021843f8_2;
 
 struct Struct_ov008_02187278 {
     unsigned int unknown_0_0_ : 14;
-    unsigned int unknown_1_6_ : 17;
+    unsigned int alchemyCount_1_6_ : 17;
     unsigned int unknown_3_7_ : 1;
     unsigned int unknown_4_0_ : 14;
-    unsigned int unknown_5_6_ : 17;
+    unsigned int battleVictoryCount_5_6_ : 17;
     unsigned int unknown_7_7_ : 1;
     unsigned int unknown_8_0_ : 7;
     unsigned int unknown_8_7_ : 7;
     unsigned int defeatedMonsterListCompletion_9_6_ : 7;
     unsigned int itemListCompletion_a_5_ : 7;
     unsigned int unknown_b_4_ : 4;
-    unsigned int unknown_c_0_ : 10;
-    unsigned int unknown_d_2_ : 14;
+    unsigned int accoladeCount_c_0_ : 10;
+    unsigned int completedGrottoCount_d_2_ : 14;
     unsigned int wardrobeCompletion_f_0_ : 7;
     unsigned int unknown_f_7_ : 1;
-    unsigned int unknown_10_0_ : 9;
-    unsigned int unknown_11_1_ : 14;
+    unsigned int completedQuestCount_10_0_ : 9;
+    unsigned int canvassedGuestCount_11_1_ : 14;
     unsigned int alchenomiconCompletion_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
-    short unknown_14_;
+    short titleId_14_;
     unsigned char gender_16_0_ : 1;
     unsigned char unknown_16_1_ : 4;
     unsigned char unknown_16_5_ : 3;
@@ -248,31 +248,31 @@ struct Struct_ov008_021842a0_2 {
     void* unknown_73c_;
     void* unknown_740_;
     unsigned char unknown_744_[8];
-    unsigned char unknown_74c_;
+    unsigned char entryCount_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
     Object3D obj3D_790_;
-    char unknown_83c_[0x2c8];
+    char camera_83c_[0x2c8];
     void* pSelectionScript_b04_;
     void* pAccoladeDisplay_b08_;
-    void* unknown_b0c_;
+    void* pDisplayEntry_b0c_;
     signed char state_b10_;
-    unsigned char unknown_b11_;
-    unsigned char unknown_b12_;
+    unsigned char step_b11_;
+    unsigned char loadStep_b12_;
     unsigned char unknown_b13_;
-    short unknown_b14_;
-    short unknown_b16_;
+    short commentId_b14_;
+    short commentFileId_b16_;
     int flags_b18_;
     int unknown_b1c_;
     int loadTaskId_b20_;
     int isSubScreenOnly_b24_;
-    unsigned char unknown_b28_;
-    unsigned char unknown_b29_;
-    unsigned char unknown_b2a_;
+    unsigned char listId_b28_;
+    unsigned char firstVisibleIndex_b29_;
+    unsigned char isHostDisconnectHandled_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
     Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
-    void* unknown_b3c_;
+    void* pAccoladeNames_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
 };
 
@@ -280,7 +280,7 @@ struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
     unsigned char gender_49c_0_ : 1;
     char unknown_49d_[0x950 - 0x49d];
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct GameObject {
@@ -295,7 +295,7 @@ struct GameState {
 
 struct Struct_ov008_02187708 {
     unsigned int unknown_0_0_ : 19;
-    int unknown_2_3_ : 11;
+    int titleId_2_3_ : 11;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -306,7 +306,7 @@ static inline char* inline_ov008_02187708(GameState* arg0)
 
 struct MessageWindow_02021b84 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pTargetNoun_10_;
 };
 
 struct Struct_ov008_02187708_2 {
@@ -347,123 +347,123 @@ void func_02046608(MessageWindow_02021b84* arg0, int arg1, const char* arg2, cha
 int func_020420e8(const char* arg0, int arg1);
 }
 
-// USA: func_ov008_02187708
-extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg1, Struct_ov008_021843f8_2* arg2)
+// USA: AppendBattleRecordsHeading_ov008_02187708
+extern "C" ARM void AppendBattleRecordsHeading_ov008_02187708(Struct_ov008_021842a0_2* battleRecords, char* buffer, Struct_ov008_021843f8_2* clearRecords)
 {
-    if (arg1 == NULL)
+    if (buffer == NULL)
         return;
-    GameState* var0 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
     BackgroundLoader::GetInstance();
-    MessageWindow_02021b84* var1 = GetMessageWindow_020421a0();
-    char var2[0x30];
-    __clear(var2, sizeof(var2));
-    short var3 = 0;
-    char var4[0x40];
-    __clear(var4, sizeof(var4));
-    unsigned int var5 = 0;
-    ClearMessageParams_02046380(var1);
-    Struct_ov008_02187708_2 var6;
-    Struct_ov008_02187708_2 var7;
-    const void* var8 = arg0->unknown_b30_;
-    if (var8 == NULL)
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    char ownerNameText[0x30];
+    __clear(ownerNameText, sizeof(ownerNameText));
+    short titleId = 0;
+    char titleNameBuffer[0x40];
+    __clear(titleNameBuffer, sizeof(titleNameBuffer));
+    unsigned int gender = 0;
+    ClearMessageParams_02046380(messageWindow);
+    Struct_ov008_02187708_2 protagonistNoun;
+    Struct_ov008_02187708_2 ownerNoun;
+    const void* ownerName = battleRecords->unknown_b30_;
+    if (ownerName == NULL)
     {
-        char* var9 = inline_ov008_02187708(var0);
-        var3 = ((Struct_ov008_02187708*)(var9 + 4))->unknown_2_3_;
-        GameObject* var10 = var0->GetProtagonist();
-        if (var10 != NULL)
+        char* profileBase = inline_ov008_02187708(gameState);
+        titleId = ((Struct_ov008_02187708*)(profileBase + 4))->titleId_2_3_;
+        GameObject* protagonist = gameState->GetProtagonist();
+        if (protagonist != NULL)
         {
-            if (var3 <= 0)
+            if (titleId <= 0)
             {
-                Struct_ov005_0215840c_2* var11 = var10->unknown_150_;
-                int var12 = 0x50dc;
-                if (var11->gender_49c_0_ == 1)
-                    var12 = 0x510e;
-                var3 = var12 - 20000 + var11->unknown_950_;
+                Struct_ov005_0215840c_2* memberData = protagonist->unknown_150_;
+                int vocationTitleBaseId = 0x50dc;
+                if (memberData->gender_49c_0_ == 1)
+                    vocationTitleBaseId = 0x510e;
+                titleId = vocationTitleBaseId - 20000 + memberData->vocation_950_;
             }
-            var5 = var10->unknown_150_->gender_49c_0_;
-            InitNoun_020e46c4(&var6);
-            InitMemberNoun_020e4c74(&var6, var10);
-            var1->unknown_10_ = &var6;
+            gender = protagonist->unknown_150_->gender_49c_0_;
+            InitNoun_020e46c4(&protagonistNoun);
+            InitMemberNoun_020e4c74(&protagonistNoun, protagonist);
+            messageWindow->pTargetNoun_10_ = &protagonistNoun;
         }
     }
     else
     {
-        Struct_ov008_02187278* var13 = arg0->pRecordsSummary_b34_;
-        if (var13 != NULL)
-            var3 = var13->unknown_14_;
-        var5 = var13->gender_16_0_;
-        func_02042764(var8, var2, 1);
-        InitNoun_020e46c4(&var7);
-        SetNoun_020e4b34(&var7, var2, var2, 0, 0, 0, 0, var5, 0, 1, 0, 1);
-        var1->unknown_10_ = &var7;
+        Struct_ov008_02187278* recordsSummary = battleRecords->pRecordsSummary_b34_;
+        if (recordsSummary != NULL)
+            titleId = recordsSummary->titleId_14_;
+        gender = recordsSummary->gender_16_0_;
+        func_02042764(ownerName, ownerNameText, 1);
+        InitNoun_020e46c4(&ownerNoun);
+        SetNoun_020e4b34(&ownerNoun, ownerNameText, ownerNameText, 0, 0, 0, 0, gender, 0, 1, 0, 1);
+        messageWindow->pTargetNoun_10_ = &ownerNoun;
     }
-    if (var3 > 0)
+    if (titleId > 0)
     {
-        Struct_ov008_02185dc0 var14;
-        ResetStringList_020727d8((StringList_020727d8*)&var14);
-        const char* var15 = NULL;
-        unsigned int var16 = 0;
-        if (var3 < 700)
+        Struct_ov008_02185dc0 stringList;
+        ResetStringList_020727d8((StringList_020727d8*)&stringList);
+        const char* titleName = NULL;
+        unsigned int scriptSize = 0;
+        if (titleId < 700)
         {
-            if (arg0->unknown_b3c_ != NULL)
+            if (battleRecords->pAccoladeNames_b3c_ != NULL)
             {
-                var15 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_b3c_))->GetString(var3);
+                titleName = ((StringList*)((Struct_0201099c_3*)battleRecords->pAccoladeNames_b3c_))->GetString(titleId);
             }
             else
             {
                 BackgroundLoader::AddLockGlobal();
                 unsigned int var17 = 0;
-                char var18[0x40];
-                char var19[0x20];
-                __clear(var18, sizeof(var18));
-                __clear(var19, sizeof(var19));
-                sprintf(var18, gProfileTitlePathFormat_ov008_0218b465, var5);
-                sprintf(var19, gProfileTitleFileNameFormat_ov008_0218b47c, var5);
-                void* var20 = ExtractFileFromGP2((const char*)(var18), (const char*)(var19), (unsigned int*)(&var17));
-                if (var20 != NULL)
-                    var15 = ((const char*)GetStringFromNAT((char*)(var4), (void*)(var20), var17, var3));
+                char gp2Path[0x40];
+                char innerFilePath[0x20];
+                __clear(gp2Path, sizeof(gp2Path));
+                __clear(innerFilePath, sizeof(innerFilePath));
+                sprintf(gp2Path, gProfileTitlePathFormat_ov008_0218b465, gender);
+                sprintf(innerFilePath, gProfileTitleFileNameFormat_ov008_0218b47c, gender);
+                void* nat = ExtractFileFromGP2((const char*)(gp2Path), (const char*)(innerFilePath), (unsigned int*)(&var17));
+                if (nat != NULL)
+                    titleName = ((const char*)GetStringFromNAT((char*)(titleNameBuffer), (void*)(nat), var17, titleId));
                 BackgroundLoader::RemoveLockGlobal();
             }
         }
         else
         {
-            if (arg0->unknown_b38_ != NULL)
+            if (battleRecords->unknown_b38_ != NULL)
             {
-                var15 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_b38_, (short)(var3 + 20000));
+                titleName = FindStringInList_02072a68((StringList_02072a68_2*)battleRecords->unknown_b38_, (short)(titleId + 20000));
             }
             else
             {
                 BackgroundLoader::AddLockGlobal();
-                void* var21 = ExtractFileFromGP2((const char*)(gProfileStringPath_ov008_0218b49b), (const char*)(gProfileStringFileName_ov008_0218b4b0), (unsigned int*)(&var16));
-                if (var21 != NULL)
+                void* scriptData = ExtractFileFromGP2((const char*)(gProfileStringPath_ov008_0218b49b), (const char*)(gProfileStringFileName_ov008_0218b4b0), (unsigned int*)(&scriptSize));
+                if (scriptData != NULL)
                 {
-                    LoadStringById_02072928(&var14, (Struct_02013fb4*)var21, var16, (short)(var3 + 20000), var4, 0);
-                    var15 = var4;
+                    LoadStringById_02072928(&stringList, (Struct_02013fb4*)scriptData, scriptSize, (short)(titleId + 20000), titleNameBuffer, 0);
+                    titleName = titleNameBuffer;
                 }
                 BackgroundLoader::RemoveLockGlobal();
             }
         }
-        SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)var15);
+        SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)titleName);
     }
-    char* var22 = arg0->unknown_b8_;
-    int var23 = 100;
-    int var24 = 0xee;
-    if (arg2 != NULL)
+    char* textBuffer = battleRecords->unknown_b8_;
+    int headingStringId = 100;
+    int wrapWidth = 0xee;
+    if (clearRecords != NULL)
     {
-        var23 = 101;
-        var24 = 0xdf;
+        headingStringId = 101;
+        wrapWidth = 0xdf;
     }
-    func_02046608(var1, 10, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(var23), var22 + 0x760, var24, 1, 0);
-    int var25 = 7;
-    if (func_020d2f88(var22 + 0x760, data_ov008_0218b4c1) != NULL)
-        var25 = 2;
-    if (arg2 != NULL)
+    func_02046608(messageWindow, 10, ((StringList*)((Struct_0201099c_3*)&battleRecords->unknown_a0_))->GetString(headingStringId), textBuffer + 0x760, wrapWidth, 1, 0);
+    int y = 7;
+    if (func_020d2f88(textBuffer + 0x760, data_ov008_0218b4c1) != NULL)
+        y = 2;
+    if (clearRecords != NULL)
     {
-        arg0->unknown_b2c_ = (func_020420e8(var22 + 0x760, 0) + 0x10) << 12;
-        if (var25 == 2)
-            arg0->unknown_b2c_ = 0xe0000;
+        battleRecords->unknown_b2c_ = (func_020420e8(textBuffer + 0x760, 0) + 0x10) << 12;
+        if (y == 2)
+            battleRecords->unknown_b2c_ = 0xe0000;
     }
-    func_02041a5c(arg1, var25);
-    AppendText_02042058(arg1, var22 + 0x760);
+    func_02041a5c(buffer, y);
+    AppendText_02042058(buffer, textBuffer + 0x760);
 }
 #endif

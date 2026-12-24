@@ -87,7 +87,7 @@ extern "C" void CloseTextWindows_0205d6a0(void* windowManager, int isAll);
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" int LoadLayout_ov023_021e20f0(void* layout, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
-extern "C" int func_02099304(Struct_ov012_02189314_2* arg0, char* arg1, const void* arg2, unsigned int arg3, void* arg4, int arg5, unsigned char arg6, char* arg7, char* arg8);
+extern "C" int BuildProfileText_02099304(Struct_ov012_02189314_2* profile, char* profileName, const void* profileScript, unsigned int profileScriptSize, void* profileText, int bufferSize, unsigned char profileTextFlags, char* locationText, char* titleText);
 extern "C" void SetNextTextWindowBGLayer_0205de24(void* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02189314* menu);
 extern "C" void func_ov012_0218aabc(Struct_ov012_02189314* arg0);
@@ -164,7 +164,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
         AppendFontSizeTag_02041d9c(arg0->unknown_1344_, 0xc);
         char* var5 = arg0->unknown_1344_;
         int var6 = strlen(var5);
-        func_02099304(var4, arg0->unknown_1408_, arg0->unknown_140c_, arg0->unknown_1410_, var5 + var6, 0x800 - var6, 0, arg0->unknown_1498_, arg0->unknown_1458_);
+        BuildProfileText_02099304(var4, arg0->unknown_1408_, arg0->unknown_140c_, arg0->unknown_1410_, var5 + var6, 0x800 - var6, 0, arg0->unknown_1498_, arg0->unknown_1458_);
         memset(arg0->unknown_1414_, 0, 0xf2);
         char* var7 = arg0->unknown_1344_;
         memcpy(arg0->unknown_1414_, var7, strlen(var7));

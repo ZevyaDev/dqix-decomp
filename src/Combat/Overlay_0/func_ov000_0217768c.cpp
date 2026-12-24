@@ -3,7 +3,7 @@
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_021777e4(void* arg0, void* arg1);
+extern "C" void BuildTacticsMemberListText_ov000_021777e4(void* battleUI, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov000_0217768c(void* arg0, struct Struct_ov000_0217768c
 #else
     memset(var4, 0, 0x960);
 #endif
-    func_ov000_021777e4(var0, var4);
+    BuildTacticsMemberListText_ov000_021777e4(var0, var4);
 #if defined(jpn)
     OpenTextWindow_0205d304(var3, var4, 0, 1, 0, 1, 0);
 #else

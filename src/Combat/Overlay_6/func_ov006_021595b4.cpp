@@ -18,7 +18,7 @@ struct SoundEffectManager_02108760;
 
 struct Struct_ov006_02154614 {
     char unknown_0_[R(0x1054, 0x1258)];
-    unsigned short unknown_1258_;
+    unsigned short flags_1258_;
 };
 
 struct KrakPotMenu_ov006_02157a60 {
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov006_021595b4(KrakPotMenu_ov006_02157a60* arg0) {
     if (arg0->unknown_394_ & 0x10) {
         if (g_keyManager.TestKeysPressed(0x300) || var2) {
             Struct_ov006_02154614* var3 = arg0->unknown_10_;
-            func_ov006_021570fc(var3, (var3->unknown_1258_ & 0x800) ? 0 : 1);
+            func_ov006_021570fc(var3, (var3->flags_1258_ & 0x800) ? 0 : 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             return 1;
         }

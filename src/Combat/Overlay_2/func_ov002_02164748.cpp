@@ -32,7 +32,7 @@ extern "C" int GetHeldItemCount_02083994(struct Struct_ov002_02164748_4 *memberD
 extern "C" void AddItemToBag_020a095c(struct Struct_ov002_02164748_5 *bag, int itemId, int count);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215bba8(char *arg0);
-extern "C" void func_ov002_0215a7b4(char *arg0, int arg1, short arg2, int arg3, int arg4);
+extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char *menu, int holderIndex, short itemId, int heldItemIndex, int isConsumableOnly);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" char gSoundEffectManager_02108760[];
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov002_02164748(char *arg0) {
             short var9                           = SLOT(var6, *(short *) (arg0 + RG(0x1b00 + 0xf4, 0x1abc)));
             *(short *) (arg0 + RG(0x1c00 + 0x24, 0x1aec)) = var9;
             if (var9 <= 0) {
-                func_ov002_0215a7b4(arg0, *(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)), *(short *) (arg0 + RG(0x1c00 + 0x22, 0x1aea)),
+                RemoveItemFromHolder_ov002_0215a7b4(arg0, *(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)), *(short *) (arg0 + RG(0x1c00 + 0x22, 0x1aea)),
                                     *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1ab0)), 0);
                 func_02083834((struct Struct_ov002_02164748_3 *) var6,
                                                                  *(short *) (arg0 + RG(0x1c00 + 0x22, 0x1aea)));
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov002_02164748(char *arg0) {
                 var8 = 1;
                 if (*(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)) == 4) {
                     void *var11 = GetParty_02010828(var4);
-                    func_ov002_0215a7b4(arg0, *(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)), *(short *) (arg0 + RG(0x1c00 + 0x22, 0x1aea)),
+                    RemoveItemFromHolder_ov002_0215a7b4(arg0, *(signed char *) (arg0 + RG(0x1c00 + 0x20, 0x1ae8)), *(short *) (arg0 + RG(0x1c00 + 0x22, 0x1aea)),
                                         *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1ab0)), 0);
                     AddItemToBag_020a095c((struct Struct_ov002_02164748_5 *) var11,
                                                                       *(short *) (arg0 + RG(0x1c00 + 0x24, 0x1aec)), var8);

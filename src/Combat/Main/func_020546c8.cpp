@@ -24,7 +24,7 @@ extern "C" int func_02054e70(struct Struct_020546c8_12** arg0, SafeAllocator* ar
 
 struct Struct_020546c8 {
     SafeAllocator* unknown_0_;
-    void* unknown_4_;
+    void* pBeffFile_4_;
     SignedAllocatorList unknown_8_[3];
     SignedAllocatorList unknown_2c_[3];
     SignedAllocatorList unknown_50_[3];

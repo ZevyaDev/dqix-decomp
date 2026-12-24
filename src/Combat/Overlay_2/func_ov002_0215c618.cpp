@@ -24,7 +24,7 @@ extern "C" void func_ov023_021e1870(void *arg0, void *arg1, int arg2, int arg3, 
 extern "C" void func_ov023_021e1814(void *arg0, void *arg1, int arg2, int arg3, int arg4);
 struct Struct_ov002_0215b458_4 {
     char unknown_0_[0xc5];
-    unsigned char unknown_c5_;
+    unsigned char flags_c5_;
 };
 extern "C" struct Struct_ov002_0215b458_4 *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
@@ -34,19 +34,19 @@ extern "C" const char data_ov002_0216d5b6[];
 
 struct Struct_ov002_0215b458 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 struct Struct_ov002_0215b458_2 {
-    struct Struct_ov002_0215b458_2 *unknown_0_;
-    struct Struct_ov002_0215b458 *unknown_4_;
+    struct Struct_ov002_0215b458_2 *pNext_0_;
+    struct Struct_ov002_0215b458 *pItem_4_;
 };
 struct Struct_ov002_0215b458_3 {
-    short *unknown_0_;
+    short *pItemIds_0_;
     signed char *pCounts_4_;
 };
 
-// JPN: func_ov002_0215c618
-extern "C" ARM void func_ov002_0215c618(char *arg0, int arg1) {
+// JPN: SortBagItems_ov002_0215b458
+extern "C" ARM void SortBagItems_ov002_0215b458(char *arg0, int arg1) {
     GameState *var0;
     int var2;
     char *var1;
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov002_0215c618(char *arg0, int arg1) {
     var0 = GameState::GetInstance();
     var4 = (struct Struct_ov002_0215b458_3 *) GetParty_02010828(var0);
     var2 = GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1a00 + 0xb0), *(signed char *) (arg0 + 0x1a00 + 0xe8));
-    var3 = var4->unknown_0_;
+    var3 = var4->pItemIds_0_;
     var6 = var4->pCounts_4_;
     var5 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var4);
     if (var5 == 0) return;
@@ -91,10 +91,10 @@ extern "C" ARM void func_ov002_0215c618(char *arg0, int arg1) {
     memcpy(var11, var6, var5);
     func_020a0bcc((struct Struct_020a0bcc *) var4);
 
-    for (var7 = *(struct Struct_ov002_0215b458_2 **) (var1 + 0x400); var7 != NULL; var7 = var7->unknown_0_) {
-        struct Struct_ov002_0215b458 *var12 = var7->unknown_4_;
+    for (var7 = *(struct Struct_ov002_0215b458_2 **) (var1 + 0x400); var7 != NULL; var7 = var7->pNext_0_) {
+        struct Struct_ov002_0215b458 *var12 = var7->pItem_4_;
         if (var12 == NULL) continue;
-        short var13 = var12->unknown_18_;
+        short var13 = var12->itemId_18_;
         for (short var14 = 0; var14 < var5; var14++) {
             if (var13 == ((short *) var10)[var14]) {
                 AddItemToBag_020a095c((struct ItemBag_0207cf30_4 *) var4, var13, ((signed char *) var11)[var14]);
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov002_0215c618(char *arg0, int arg1) {
             SetCursorIndex_0205d7a0(arg0 + 0xe20, var15);
             struct Struct_ov002_0215b458_4 *var16 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0xe20), 5);
             if (var16 != NULL) {
-                var16->unknown_c5_ &= ~2;
+                var16->flags_c5_ &= ~2;
             }
         }
     }

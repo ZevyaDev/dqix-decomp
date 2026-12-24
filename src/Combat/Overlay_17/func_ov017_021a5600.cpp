@@ -43,7 +43,7 @@ extern "C" void SetPartyMemberPanelFlags_0202738c(unsigned char*, int, int, int)
 extern "C" void HidePartyMemberPanels_02027304(unsigned char*, int);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(int);
 extern "C" void LoadFileTables_020a0c0c();
-extern "C" void func_ov002_0215505c(char*);
+extern "C" void InitFieldMenu_ov002_0215505c(char*);
 extern "C" void AllocateFieldMenuBuffers_ov002_02154d40(char*, SafeAllocator*);
 extern "C" int UpdateFieldMenu_ov002_02155960(char*, int);
 extern "C" void DestroyFieldMenu_ov002_021556fc(char*);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
             func_020a1df8(2);
             PushSubOverlay_020a1ef0(1);
             gFieldMenu_ov017_021d83ac = (char*)fieldMenuTask->allocator_c_.Allocate(Enum_ov017_021a5600_9552);
-            func_ov002_0215505c(gFieldMenu_ov017_021d83ac);
+            InitFieldMenu_ov002_0215505c(gFieldMenu_ov017_021d83ac);
             func_ov002_021556ec(gFieldMenu_ov017_021d83ac, fieldMenuTask->isItemHandover_20_, fieldMenuTask->isChosenItemRemoved_21_);
             AllocateFieldMenuBuffers_ov002_02154d40(gFieldMenu_ov017_021d83ac, &fieldMenuTask->allocator_c_);
             Struct_ov017_021a5600 savedCursors = fieldMenuTask->savedCursors_24_;

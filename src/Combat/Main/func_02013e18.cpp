@@ -22,7 +22,7 @@ extern "C" {
     int FinishZoneMapListLoad_02013fb4(void*);
     int _ZN6Zone3D27FinishZoneAMDJLoad_020146fcEv(void*);
     int FinishZoneAtmosphericEffectsLoad_0201498c(void*);
-    int func_0201a600(void*);
+    int SetUpGrottoZoneExits_0201a600(void*);
     void func_02017a94(Zone3D*);
     int func_0201b5b0(int);
     int func_0201b5d8(int);
@@ -57,12 +57,12 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
 
     if (func_0201b5b0(zoneId))
     {
-        func_02019728(zone, zoneId % 20, 0, 0, 0);
-        func_0201a600(zone);
+        BuildGrottoTileMap_02019728(zone, zoneId % 20, 0, 0, 0);
+        SetUpGrottoZoneExits_0201a600(zone);
     }
     else if (func_0201b5d8(zoneId))
     {
-        func_0201a600(zone);
+        SetUpGrottoZoneExits_0201a600(zone);
     }
 
     LightingManager* lightingManager = LightingManager::GetInstance();

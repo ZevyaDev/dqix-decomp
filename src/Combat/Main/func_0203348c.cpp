@@ -18,9 +18,9 @@ struct Struct_0203348c_2 {
 
 struct Struct_020332ac : Object3D {
     short unknown_ac_, unknown_ae_, unknown_b0_;
-    short unknown_b2_, unknown_b4_, unknown_b6_;
+    short moveSpeed_b2_, maxMoveSpeed_b4_, moveAcceleration_b6_;
     char unknown_b8_[6];
-    unsigned char unknown_be_, previousMotion_bf_;
+    unsigned char motion_be_, previousMotion_bf_;
     char unknown_c0_;
     unsigned char unknown_c1_0_ : 2;
     unsigned char unknown_c1_2_ : 1;
@@ -28,11 +28,11 @@ struct Struct_020332ac : Object3D {
     unsigned char unknown_c2_0_ : 5;
     unsigned char unknown_c2_5_ : 1;
     unsigned char unknown_c2_6_ : 2;
-    unsigned char unknown_c3_;
+    unsigned char battleCooldown_c3_;
     Struct_0203348c_2 unknown_c4_;
     short unknown_c6_;
     Vector3fix unknown_c8_;
-    Vector3fix unknown_d4_;
+    Vector3fix moveTarget_d4_;
     unsigned char unknown_e0_0_ : 1;
     unsigned char unknown_e0_1_ : 7;
     char unknown_e1_[0x1f];
@@ -55,20 +55,20 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
             arg0->unknown_c4_.unknown_0_0_ -= var1;
         }
     }
-    int var4 = arg0->unknown_b2_;
-    int var5 = arg0->unknown_b6_ * var2;
-    if (arg0->unknown_be_ == 1) {
-        if (var4 < arg0->unknown_b4_) {
-            arg0->unknown_b2_ = var5 + var4;
-        } else if (var4 - arg0->unknown_b4_ < var5) {
-            arg0->unknown_b2_ = arg0->unknown_b4_;
+    int var4 = arg0->moveSpeed_b2_;
+    int var5 = arg0->moveAcceleration_b6_ * var2;
+    if (arg0->motion_be_ == 1) {
+        if (var4 < arg0->maxMoveSpeed_b4_) {
+            arg0->moveSpeed_b2_ = var5 + var4;
+        } else if (var4 - arg0->maxMoveSpeed_b4_ < var5) {
+            arg0->moveSpeed_b2_ = arg0->maxMoveSpeed_b4_;
         } else {
-            arg0->unknown_b2_ = var4 - var5;
+            arg0->moveSpeed_b2_ = var4 - var5;
         }
     } else if (var4 > 0) {
-        arg0->unknown_b2_ = var4 - var5;
+        arg0->moveSpeed_b2_ = var4 - var5;
     } else {
-        arg0->unknown_b2_ = 0;
+        arg0->moveSpeed_b2_ = 0;
     }
     int var6 = arg0->unknown_c4_.unknown_0_0_ != 0;
     if (var6 || arg0->unknown_100_.unknown_24_ != 0) {
@@ -76,7 +76,7 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
     }
     if (0.0f < _fflt(var4)) {
         int var7 = arg0->rotation_.y;
-        int var8 = arg0->unknown_b4_;
+        int var8 = arg0->maxMoveSpeed_b4_;
         int var9 = fix32SignedAngleDistance(var7, arg0->unknown_ae_);
         int var10 = fix32abs(var9);
         int var11 = FIX32_MULTIPLY(var8, 0x1000 - fix32_Divide(var10, 0x3244));

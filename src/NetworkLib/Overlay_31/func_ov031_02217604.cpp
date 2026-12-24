@@ -10,49 +10,49 @@
 #endif
 
 struct Struct_ov031_02217604 {
-    unsigned long long unknown_0_;
-    unsigned long long unknown_8_;
-    unsigned short unknown_10_;
+    unsigned long long userId_0_;
+    unsigned long long fallbackUserId_8_;
+    unsigned short password_10_;
     unsigned short unknown_12_;
 };
 struct Struct_ov031_02217604_2 {
-    unsigned char unknown_0_;
+    unsigned char language_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
-    unsigned short unknown_4_[11];
+    unsigned short deviceName_4_[11];
     unsigned short unknown_1a_;
     unsigned short unknown_1c_[27];
     unsigned short unknown_52_;
 };
 struct Struct_ov031_02217604_3 {
-    unsigned long unknown_0_;
-    unsigned long unknown_4_;
-    unsigned long unknown_8_;
+    unsigned long year_0_;
+    unsigned long month_4_;
+    unsigned long day_8_;
     int unknown_c_;
 };
 struct Struct_ov031_02217604_4 {
-    unsigned long unknown_0_;
-    unsigned long unknown_4_;
-    unsigned long unknown_8_;
+    unsigned long hour_0_;
+    unsigned long minute_4_;
+    unsigned long second_8_;
 };
 struct Struct_ov031_02217604_5 {
-    char unknown_0_[14];
-    char unknown_e_[7];
-    char unknown_15_[4];
+    char userId_0_[14];
+    char password_e_[7];
+    char gameCode_15_[4];
     char unknown_19_;
-    char unknown_1a_[2];
+    char makerCode_1a_[2];
     char unknown_1c_;
-    char unknown_1d_;
+    char unitCode_1d_;
     char unknown_1e_;
-    char unknown_1f_[13];
-    char unknown_2c_[3];
-    char unknown_2f_[5];
-    char unknown_34_[13];
-    char unknown_41_[13];
-    char unknown_4e_[33];
-    char unknown_6f_[14];
-    unsigned short unknown_7e_[11];
+    char macAddress_1f_[13];
+    char language_2c_[3];
+    char birthDate_2f_[5];
+    char deviceTime_34_[13];
+    char bssid_41_[13];
+    char ssid_4e_[33];
+    char accessPointInfo_6f_[14];
+    unsigned short deviceName_7e_[11];
 };
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
 extern "C" int func_020c7130(char*, const char*, ...);
@@ -71,80 +71,80 @@ extern char gBirthDateFormat_ov031_02249c9c[];
 extern char gDeviceTimeFormat_ov031_02249ca8[];
 extern char gAccessPointInfoFormat_ov031_02249cc4[];
 
-// USA: func_ov031_02217604
-extern "C" ARM int func_ov031_02217604(Struct_ov031_02217604_5* arg0, const Struct_ov031_02217604* arg1) {
-    Struct_ov031_02217604_2 var0;
-    Struct_ov031_02217604_3 var1;
-    Struct_ov031_02217604_4 var2;
-    unsigned char var3[6];
-    unsigned short var4;
-    VectorizedMemset(arg0, 0, sizeof(*arg0));
-    if (arg1->unknown_0_ != 0) {
-        FormatToSizedBuffer_020c7170(arg0->unknown_0_, 14, gUserIdFormat_ov031_02249c84, arg1->unknown_0_);
+// USA: FormatAccountRequestFields_ov031_02217604
+extern "C" ARM int FormatAccountRequestFields_ov031_02217604(Struct_ov031_02217604_5* loginInfo, const Struct_ov031_02217604* credentials) {
+    Struct_ov031_02217604_2 userSettings;
+    Struct_ov031_02217604_3 date;
+    Struct_ov031_02217604_4 time;
+    unsigned char macAddress[6];
+    unsigned short ssidLength;
+    VectorizedMemset(loginInfo, 0, sizeof(*loginInfo));
+    if (credentials->userId_0_ != 0) {
+        FormatToSizedBuffer_020c7170(loginInfo->userId_0_, 14, gUserIdFormat_ov031_02249c84, credentials->userId_0_);
     } else {
-        FormatToSizedBuffer_020c7170(arg0->unknown_0_, 14, gUserIdFormat_ov031_02249c84, arg1->unknown_8_);
+        FormatToSizedBuffer_020c7170(loginInfo->userId_0_, 14, gUserIdFormat_ov031_02249c84, credentials->fallbackUserId_8_);
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_e_, 7, gPasswordFormat_ov031_02249c8c, arg1->unknown_10_);
-    const unsigned char* var5 = (const unsigned char*)((const CartridgeHeader*)BIOS_ADDR_CARTRIDGE_HEADER)->gameCode;
-    const unsigned char* var6 = (const unsigned char*)((const CartridgeHeader*)BIOS_ADDR_CARTRIDGE_HEADER)->makerCode;
-    if (var5[0] == 0) {
+    FormatToSizedBuffer_020c7170(loginInfo->password_e_, 7, gPasswordFormat_ov031_02249c8c, credentials->password_10_);
+    const unsigned char* gameCode = (const unsigned char*)((const CartridgeHeader*)BIOS_ADDR_CARTRIDGE_HEADER)->gameCode;
+    const unsigned char* makerCode = (const unsigned char*)((const CartridgeHeader*)BIOS_ADDR_CARTRIDGE_HEADER)->makerCode;
+    if (gameCode[0] == 0) {
         func_020c9be0();
     }
-    VectorizedInvertedMemcpy(var5, arg0->unknown_15_, 4);
-    if (var6[0] == 0) {
+    VectorizedInvertedMemcpy(gameCode, loginInfo->gameCode_15_, 4);
+    if (makerCode[0] == 0) {
         func_020c9be0();
     }
-    VectorizedInvertedMemcpy(var6, arg0->unknown_1a_, 2);
-    arg0->unknown_1d_ = '0';
-    GetMACAddress_020c99ac(var3);
-    signed long var7 = 0;
-    unsigned char* var8 = var3;
-    char* var9 = arg0->unknown_1f_;
+    VectorizedInvertedMemcpy(makerCode, loginInfo->makerCode_1a_, 2);
+    loginInfo->unitCode_1d_ = '0';
+    GetMACAddress_020c99ac(macAddress);
+    signed long macByteIndex = 0;
+    unsigned char* macByte = macAddress;
+    char* macText = loginInfo->macAddress_1f_;
     do {
-        func_020c7130(var9, gHexByteFormat_ov031_02249c94, *var8);
-        ++var8;
-        ++var7;
-        var9 += 2;
-    } while (var7 < 6);
-    GetUserSettings_020c99c8(&var0);
-    if (var0.unknown_0_ >= 8) {
-        var0.unknown_0_ = 1;
+        func_020c7130(macText, gHexByteFormat_ov031_02249c94, *macByte);
+        ++macByte;
+        ++macByteIndex;
+        macText += 2;
+    } while (macByteIndex < 6);
+    GetUserSettings_020c99c8(&userSettings);
+    if (userSettings.language_0_ >= 8) {
+        userSettings.language_0_ = 1;
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_2c_, 3, gHexByteFormat_ov031_02249c94, var0.unknown_0_);
-    VectorizedInvertedMemcpy(var0.unknown_4_, arg0->unknown_7e_, 20);
-    FormatToSizedBuffer_020c7170(arg0->unknown_2f_, 5, gBirthDateFormat_ov031_02249c9c, var0.unknown_2_, var0.unknown_3_);
-    if (func_020cf25c(&var1, &var2) != 0) {
+    FormatToSizedBuffer_020c7170(loginInfo->language_2c_, 3, gHexByteFormat_ov031_02249c94, userSettings.language_0_);
+    VectorizedInvertedMemcpy(userSettings.deviceName_4_, loginInfo->deviceName_7e_, 20);
+    FormatToSizedBuffer_020c7170(loginInfo->birthDate_2f_, 5, gBirthDateFormat_ov031_02249c9c, userSettings.unknown_2_, userSettings.unknown_3_);
+    if (func_020cf25c(&date, &time) != 0) {
         return 0;
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_34_, 13, gDeviceTimeFormat_ov031_02249ca8,
-        var1.unknown_0_, var1.unknown_4_, var1.unknown_8_, var2.unknown_0_, var2.unknown_4_, var2.unknown_8_);
-    unsigned long var10 = DisableIRQInterrupts();
-    unsigned char* var11 = func_ov031_0220f040();
-    InvalidateDataCacheRange(var11, 6);
-    if (var11 == 0) {
-        SetIRQInterruptState(var10);
+    FormatToSizedBuffer_020c7170(loginInfo->deviceTime_34_, 13, gDeviceTimeFormat_ov031_02249ca8,
+        date.year_0_, date.month_4_, date.day_8_, time.hour_0_, time.minute_4_, time.second_8_);
+    unsigned long priorState = DisableIRQInterrupts();
+    unsigned char* bssid = func_ov031_0220f040();
+    InvalidateDataCacheRange(bssid, 6);
+    if (bssid == 0) {
+        SetIRQInterruptState(priorState);
         return 0;
     }
-    char* var12 = arg0->unknown_41_;
-    signed long var13 = 0;
+    char* bssidText = loginInfo->bssid_41_;
+    signed long bssidByteIndex = 0;
     do {
-        func_020c7130(var12, gHexByteFormat_ov031_02249c94, var11[var13]);
-        ++var13;
-        var12 += 2;
-    } while (var13 < 6);
-    unsigned char var14 = func_ov031_02213024();
-    if (var14 == 0xff || var14 > 99) {
-        var14 = 99;
+        func_020c7130(bssidText, gHexByteFormat_ov031_02249c94, bssid[bssidByteIndex]);
+        ++bssidByteIndex;
+        bssidText += 2;
+    } while (bssidByteIndex < 6);
+    unsigned char accessPointInfoNumber = func_ov031_02213024();
+    if (accessPointInfoNumber == 0xff || accessPointInfoNumber > 99) {
+        accessPointInfoNumber = 99;
     }
-    FormatToSizedBuffer_020c7170(arg0->unknown_6f_, 14, gAccessPointInfoFormat_ov031_02249cc4, var14);
-    unsigned char* var15 = func_ov031_0220f084(&var4);
-    InvalidateDataCacheRange(var15, 32);
-    if (var15 == 0) {
-        SetIRQInterruptState(var10);
+    FormatToSizedBuffer_020c7170(loginInfo->accessPointInfo_6f_, 14, gAccessPointInfoFormat_ov031_02249cc4, accessPointInfoNumber);
+    unsigned char* ssid = func_ov031_0220f084(&ssidLength);
+    InvalidateDataCacheRange(ssid, 32);
+    if (ssid == 0) {
+        SetIRQInterruptState(priorState);
         return 0;
     }
-    VectorizedInvertedMemcpy(var15, arg0->unknown_4e_, 32);
-    func_ov031_02213054(arg0->unknown_6f_ + 3);
-    SetIRQInterruptState(var10);
+    VectorizedInvertedMemcpy(ssid, loginInfo->ssid_4e_, 32);
+    func_ov031_02213054(loginInfo->accessPointInfo_6f_ + 3);
+    SetIRQInterruptState(priorState);
     return 1;
 }

@@ -14,7 +14,7 @@
 extern "C" {
 int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 void func_ov003_0215385c(void *);
-void func_ov003_02158480(void *);
+void ShowAbbeyVocationList_ov003_02158480(void *);
 void ResetKeyRepeat_0208203c(void *);
 void func_ov003_021538f4(void *, int);
 int func_ov003_02156034(void *);
@@ -149,7 +149,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
 #else
         ((short *) menuLayout)[0x36 / 2] = abbey->vocationCursorTextId_1e4_;
 #endif
-        func_ov003_02158480(abbey);
+        ShowAbbeyVocationList_ov003_02158480(abbey);
         ResetKeyRepeat_0208203c(abbey->keyRepeat_80_);
         abbey->pCursorTextId_8_   = 0;
         abbey->step_1f9_ = abbey->step_1f9_ + 1;

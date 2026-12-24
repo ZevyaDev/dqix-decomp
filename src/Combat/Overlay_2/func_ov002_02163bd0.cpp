@@ -61,8 +61,8 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenItemTransferTargetWindow_ov002_0215d654(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
-extern "C" void func_ov002_0215a7b4(char *arg0, int arg1, short arg2, int arg3, int arg4);
-extern "C" void func_ov002_0215b2c8(char *arg0);
+extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char *menu, int holderIndex, short itemId, int heldItemIndex, int isConsumableOnly);
+extern "C" void LoadFieldMenuItemSortList_ov002_0215b2c8(char *menu);
 extern "C" void func_ov002_0216bfd4(char *arg0, int arg1);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" char gSoundEffectManager_02108760[];
@@ -165,12 +165,12 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
                     void *bag     = GetParty_02010828(gameState);
                     char *sourceMember       = (char *)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe8, 0x1c00 + 0x20)));
                     if (sourceMember != NULL) {
-                        func_ov002_0215a7b4(menu, *(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe8, 0x1c00 + 0x20)), *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xea, 0x1c00 + 0x22)),
+                        RemoveItemFromHolder_ov002_0215a7b4(menu, *(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe8, 0x1c00 + 0x20)), *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xea, 0x1c00 + 0x22)),
                                             *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xb0, 0x1b00 + 0xe8)), 0);
                         AddItemToBag_020a095c((struct ItemBag_0207cf30_4 *) bag,
                                                                           *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xea, 0x1c00 + 0x22)), 1);
 #if !defined(jpn)
-                        func_ov002_0215b2c8(menu);
+                        LoadFieldMenuItemSortList_ov002_0215b2c8(menu);
 #endif
                         if (**(int **) (sourceMember + 0x130) & 1) {
                             *(short *) (menu + REGIONAL_OFFSET(0x1a00 + 0xf0, 0x1c00 + 0x28)) = 0x2362;

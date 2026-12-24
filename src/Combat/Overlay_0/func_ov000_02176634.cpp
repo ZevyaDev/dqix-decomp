@@ -114,7 +114,7 @@ struct Struct_ov000_02176634_8 {
     unsigned int statusFlags_a8_;
 };
 
-extern "C" void func_ov000_02177184(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenPartyCommandMenu_ov000_02177184(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02177454(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_0217768c(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_021779b4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
@@ -203,7 +203,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     panelY = panel->y_48_;
     switch (windowId) {
     case 1:
-        func_ov000_02177184(battleUI, panel, panelCount, enemyTargetCount);
+        OpenPartyCommandMenu_ov000_02177184(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 2:
         func_ov000_02177454(battleUI, panel, panelCount, enemyTargetCount);

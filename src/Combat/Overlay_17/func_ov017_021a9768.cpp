@@ -26,7 +26,7 @@ extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* qu
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
-extern "C" void func_ov008_02188f5c(void* arg0, int arg1, int arg2);
+extern "C" void InitBattleRecordsDialog_ov008_02188f5c(void* battleRecordsScreen, int protagonistObjectIndex, int guest);
 extern "C" void func_ov008_02189284(Struct_ov008_02189284* arg0, SafeAllocator* arg1);
 extern "C" unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, unsigned int arg1);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -91,9 +91,9 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
         task->pBattleRecordsDialog_20_ = (Struct_ov017_021a9768*)task->allocator_c_.Allocate(0xecc);
 #endif
         if (task->pGuest_54_ == 0) {
-            func_ov008_02188f5c(task->pBattleRecordsDialog_20_, task->protagonistObjectIndex_24_, 0);
+            InitBattleRecordsDialog_ov008_02188f5c(task->pBattleRecordsDialog_20_, task->protagonistObjectIndex_24_, 0);
         } else {
-            func_ov008_02188f5c(task->pBattleRecordsDialog_20_, -1, task->pGuest_54_);
+            InitBattleRecordsDialog_ov008_02188f5c(task->pBattleRecordsDialog_20_, -1, task->pGuest_54_);
         }
         func_ov008_02189284((Struct_ov008_02189284*)task->pBattleRecordsDialog_20_, &task->allocator_c_);
         task->step_8_++;

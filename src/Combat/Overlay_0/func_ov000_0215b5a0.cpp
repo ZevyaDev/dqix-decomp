@@ -5,26 +5,26 @@
 
 struct Struct_ov000_0215b5a0 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     char unknown_18_[0x22 - 0x18];
     unsigned short unknown_22_0_ : 14;
-    unsigned short unknown_23_6_ : 1;
+    unsigned short isBurnTensionPending_23_6_ : 1;
     unsigned short unknown_23_7_ : 1;
-    unsigned char unknown_24_;
+    unsigned char tensionStage_24_;
 };
 
 struct Struct_ov000_0215b5a0_2 {
-    Random unknown_0_;
+    Random random_0_;
     char unknown_20_[0x8e00 - sizeof(Random)];
-    unsigned char unknown_8e00_;
-    unsigned char unknown_8e01_;
-    unsigned char unknown_8e02_;
+    unsigned char actorCount_8e00_;
+    unsigned char targetCount_8e01_;
+    unsigned char resultCount_8e02_;
     char unknown_8e03_[0x8e24 - 0x8e03];
-    int unknown_8e24_;
+    int actionCount_8e24_;
 };
 
-struct Struct_ov000_0215b5a0_3 { unsigned short unknown_0_; char unknown_2_[0xb - 2]; unsigned char unknown_b_; };
-struct Struct_ov000_0215b5a0_4 { char unknown_0_[0x1c]; short unknown_1c_; short unknown_1e_; unsigned short unknown_20_, unknown_22_, unknown_24_; char unknown_26_[0x30 - 0x26]; int pNext_30_; };
+struct Struct_ov000_0215b5a0_3 { unsigned short actionId_0_; char unknown_2_[0xb - 2]; unsigned char flags_b_; };
+struct Struct_ov000_0215b5a0_4 { char unknown_0_[0x1c]; short drainedCombatantIndex_1c_; short unknown_1e_; unsigned short combatantIndex_20_, currHP_22_, currMP_24_; char unknown_26_[0x30 - 0x26]; int pNext_30_; };
 struct Struct_ov000_0215b5a0_5 { char unknown_0_[0xe]; short combatantIndices_e_[4]; char unknown_16_; unsigned char indexCount_17_; };
 struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; int unknown_20_; };
 struct BattleAction_ov000_0215440c { unsigned short unknown_0_; char unknown_2_[9 - 2]; unsigned char targetCount_9_; };
@@ -58,115 +58,115 @@ static inline short inline_ov000_021584e8(GameObject* arg0) { return arg0->curre
 static inline short inline_ov000_021584e8_2(GameObject* arg0) { return arg0->currentStats_->primaryStats.currMP; }
 static inline bool inline_ov000_021537b8(short arg0) { return arg0 >= 0 && arg0 <= 3; }
 
-// USA: func_ov000_0215b5a0
-extern "C" ARM void func_ov000_0215b5a0(Struct_ov000_0215b5a0_2* arg0, BattleAction_ov000_0215440c* arg1) {
-    short var0[8] = {-1};
+// USA: RaiseFeelTheBurnTension_ov000_0215b5a0
+extern "C" ARM void RaiseFeelTheBurnTension_ov000_0215b5a0(Struct_ov000_0215b5a0_2* battle, BattleAction_ov000_0215440c* action) {
+    short targetIndices[8] = {-1};
     static const int sSleepChance[4] = {100, 50, 25, 25};
-    short var1 = 0;
-    for (int var2 = 0; var2 < arg1->targetCount_9_; var2++) {
-        Struct_ov000_0215b5a0_5* var3 = GetActionTarget_ov000_021600f8(arg1, var2);
-        if (!var3) continue;
-        short var4 = var3->combatantIndices_e_[(signed char)(var3->indexCount_17_ - 1)];
-        bool var5 = false;
-        for (int var6 = 0; var6 < var1; var6++) {
-            if (var4 == var0[var6]) { var5 = true; break; }
+    short targetCount = 0;
+    for (int i = 0; i < action->targetCount_9_; i++) {
+        Struct_ov000_0215b5a0_5* target = GetActionTarget_ov000_021600f8(action, i);
+        if (!target) continue;
+        short targetIndex = target->combatantIndices_e_[(signed char)(target->indexCount_17_ - 1)];
+        bool isListed = false;
+        for (int j = 0; j < targetCount; j++) {
+            if (targetIndex == targetIndices[j]) { isListed = true; break; }
         }
-        if (!var5) var0[var1++] = var4;
+        if (!isListed) targetIndices[targetCount++] = targetIndex;
     }
-    for (int var7 = 0; var7 < var1; var7++) {
-        Struct_ov000_0215b5a0_3* var8; Struct_ov000_0215b5a0_4* var9; Struct_ov000_0215b5a0_5* var10; ActionResult_ov000_021584e8* var11;
-        GameState* var12 = GameState::GetInstance();
-        short var13 = var0[var7];
-        GameObject* var14 = var12->GetCombatantByIndex(var13);
-        if (!var14) continue;
-        if (!inline_ov000_0215b5a0(var14)->unknown_23_6_) continue;
-        inline_ov000_0215b5a0(var14)->unknown_23_6_ = 0;
-        if (IsDead_02010088((Struct_02010088*)var14)) continue;
-        if (HasLeftBattle_ov000_02153c0c(var14)) continue;
-        if (IsAsleep_020882f8((unsigned char*)var14->currentStats_)) continue;
-        if (func_ov000_02156038(var14)) continue;
-        if (IsInactive_ov000_02156050(var14)) continue;
-        if (inline_ov000_0215b5a0(var14)->unknown_14_ & 0x1000000) continue;
-        if (!CanRaiseTension_020881c4((unsigned char*)var14->currentStats_)) continue;
-        int var15 = inline_ov000_0215b5a0(var14)->unknown_24_;
-        if (NextRandomMax(&arg0->unknown_0_, 100) >= sSleepChance[var15]) continue;
+    for (int i = 0; i < targetCount; i++) {
+        Struct_ov000_0215b5a0_3* newAction; Struct_ov000_0215b5a0_4* newActor; Struct_ov000_0215b5a0_5* newTarget; ActionResult_ov000_021584e8* newResult;
+        GameState* gameState = GameState::GetInstance();
+        short combatantIndex = targetIndices[i];
+        GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
+        if (!combatant) continue;
+        if (!inline_ov000_0215b5a0(combatant)->isBurnTensionPending_23_6_) continue;
+        inline_ov000_0215b5a0(combatant)->isBurnTensionPending_23_6_ = 0;
+        if (IsDead_02010088((Struct_02010088*)combatant)) continue;
+        if (HasLeftBattle_ov000_02153c0c(combatant)) continue;
+        if (IsAsleep_020882f8((unsigned char*)combatant->currentStats_)) continue;
+        if (func_ov000_02156038(combatant)) continue;
+        if (IsInactive_ov000_02156050(combatant)) continue;
+        if (inline_ov000_0215b5a0(combatant)->statusFlags_14_ & 0x1000000) continue;
+        if (!CanRaiseTension_020881c4((unsigned char*)combatant->currentStats_)) continue;
+        int tensionStage = inline_ov000_0215b5a0(combatant)->tensionStage_24_;
+        if (NextRandomMax(&battle->random_0_, 100) >= sSleepChance[tensionStage]) continue;
 
-        var8 = GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (!var8) continue;
-        InitBattleAction_ov000_02160030(var8);
-        var9 = GetNextActionActor_ov000_0215e918(arg0);
-        if (!var9) continue;
-        memset(var9, 0, 0x30); var9->unknown_1c_ = -1; var9->pNext_30_ = 0;
-        var10 = GetNextActionTarget_ov000_0215e938(arg0);
-        if (!var10) continue;
-        InitActionTarget_ov000_02157cdc(var10);
-        var11 = GetNextActionResult_ov000_0215e958(arg0);
-        if (!var11) continue;
-        memset(var11, 0, 0x20); var11->unknown_20_ = 0;
-        var8->unknown_0_ = 0x3a0;
-        unsigned long long var16 = 0;
-        var16 |= 1ULL << 36;
-        if (var15 + 1 >= 4) {
-            SetSuperHighTension_02088150(var14->currentStats_);
-            var16 |= 1ULL << 7;
+        newAction = GetNextBattleAction_ov000_0215e9d8(battle);
+        if (!newAction) continue;
+        InitBattleAction_ov000_02160030(newAction);
+        newActor = GetNextActionActor_ov000_0215e918(battle);
+        if (!newActor) continue;
+        memset(newActor, 0, 0x30); newActor->drainedCombatantIndex_1c_ = -1; newActor->pNext_30_ = 0;
+        newTarget = GetNextActionTarget_ov000_0215e938(battle);
+        if (!newTarget) continue;
+        InitActionTarget_ov000_02157cdc(newTarget);
+        newResult = GetNextActionResult_ov000_0215e958(battle);
+        if (!newResult) continue;
+        memset(newResult, 0, 0x20); newResult->unknown_20_ = 0;
+        newAction->actionId_0_ = 0x3a0;
+        unsigned long long resultFlags = 0;
+        resultFlags |= 1ULL << 36;
+        if (tensionStage + 1 >= 4) {
+            SetSuperHighTension_02088150(combatant->currentStats_);
+            resultFlags |= 1ULL << 7;
         } else {
-            SetTension_02088220(var14->currentStats_, var15 + 1);
+            SetTension_02088220(combatant->currentStats_, tensionStage + 1);
         }
-        int var17 = 0;
-        switch (var15 + 1) {
-        case 1: var17 = 0x31; break;
-        case 2: var17 = 0x32; break;
-        case 3: var17 = 0x33; break;
-        case 4: var17 = 0x34; break;
+        int messageId = 0;
+        switch (tensionStage + 1) {
+        case 1: messageId = 0x31; break;
+        case 2: messageId = 0x32; break;
+        case 3: messageId = 0x33; break;
+        case 4: messageId = 0x34; break;
         }
-        var9->unknown_20_ = var0[var7];
-        var9->unknown_22_ = var14->currentStats_->primaryStats.currHP;
-        var9->unknown_24_ = var14->currentStats_->primaryStats.currMP;
+        newActor->combatantIndex_20_ = targetIndices[i];
+        newActor->currHP_22_ = combatant->currentStats_->primaryStats.currHP;
+        newActor->currMP_24_ = combatant->currentStats_->primaryStats.currMP;
         {
-            short var18 = inline_ov000_021584e8_2(var14);
-            short var19 = inline_ov000_021584e8(var14);
-            SetActionResult_ov000_0215ccbc((int)arg0, var11, var14, var15 + 1, var19, var18, var16, 0);
+            short currMP = inline_ov000_021584e8_2(combatant);
+            short currHP = inline_ov000_021584e8(combatant);
+            SetActionResult_ov000_0215ccbc((int)battle, newResult, combatant, tensionStage + 1, currHP, currMP, resultFlags, 0);
         }
-        AddActionResultMessage_ov000_0215a88c(arg0, var11, var17);
-        var10->combatantIndices_e_[0] = var0[var7];
-        var10->indexCount_17_ = 1;
-        AppendTargetResult_ov000_0215ffc4(var10, var11, 0);
-        AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var8, (ActionActor_ov000_0215767c_6*)var9);
-        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var8, (ActionTarget_ov000_0215767c_4*)var10);
-        var8->unknown_b_ |= 4;
-        arg0->unknown_8e24_++; arg0->unknown_8e00_++; arg0->unknown_8e01_++; arg0->unknown_8e02_++;
+        AddActionResultMessage_ov000_0215a88c(battle, newResult, messageId);
+        newTarget->combatantIndices_e_[0] = targetIndices[i];
+        newTarget->indexCount_17_ = 1;
+        AppendTargetResult_ov000_0215ffc4(newTarget, newResult, 0);
+        AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)newAction, (ActionActor_ov000_0215767c_6*)newActor);
+        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)newAction, (ActionTarget_ov000_0215767c_4*)newTarget);
+        newAction->flags_b_ |= 4;
+        battle->actionCount_8e24_++; battle->actorCount_8e00_++; battle->targetCount_8e01_++; battle->resultCount_8e02_++;
 
-        if (!IsActionResultFlagSet_ov000_02159f18(arg0, var16, 7)) continue;
-        var8 = GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (!var8) continue;
-        InitBattleAction_ov000_02160030(var8);
-        var9 = GetNextActionActor_ov000_0215e918(arg0);
-        if (!var9) continue;
-        memset(var9, 0, 0x30); var9->unknown_1c_ = -1; var9->pNext_30_ = 0;
-        var10 = GetNextActionTarget_ov000_0215e938(arg0);
-        if (!var10) continue;
-        InitActionTarget_ov000_02157cdc(var10);
-        var11 = GetNextActionResult_ov000_0215e958(arg0);
-        if (!var11) continue;
-        memset(var11, 0, 0x20); var11->unknown_20_ = 0;
-        int var20 = inline_ov000_021537b8(var13);
-        var8->unknown_0_ = var20 ? 0x39c : 0x39d;
-        var9->unknown_20_ = var0[var7];
-        var9->unknown_22_ = var14->currentStats_->primaryStats.currHP;
-        var9->unknown_24_ = var14->currentStats_->primaryStats.currMP;
-        var8->unknown_b_ |= 4;
+        if (!IsActionResultFlagSet_ov000_02159f18(battle, resultFlags, 7)) continue;
+        newAction = GetNextBattleAction_ov000_0215e9d8(battle);
+        if (!newAction) continue;
+        InitBattleAction_ov000_02160030(newAction);
+        newActor = GetNextActionActor_ov000_0215e918(battle);
+        if (!newActor) continue;
+        memset(newActor, 0, 0x30); newActor->drainedCombatantIndex_1c_ = -1; newActor->pNext_30_ = 0;
+        newTarget = GetNextActionTarget_ov000_0215e938(battle);
+        if (!newTarget) continue;
+        InitActionTarget_ov000_02157cdc(newTarget);
+        newResult = GetNextActionResult_ov000_0215e958(battle);
+        if (!newResult) continue;
+        memset(newResult, 0, 0x20); newResult->unknown_20_ = 0;
+        int isPartyMember = inline_ov000_021537b8(combatantIndex);
+        newAction->actionId_0_ = isPartyMember ? 0x39c : 0x39d;
+        newActor->combatantIndex_20_ = targetIndices[i];
+        newActor->currHP_22_ = combatant->currentStats_->primaryStats.currHP;
+        newActor->currMP_24_ = combatant->currentStats_->primaryStats.currMP;
+        newAction->flags_b_ |= 4;
         {
-            short var21 = inline_ov000_021584e8_2(var14);
-            short var22 = inline_ov000_021584e8(var14);
-            SetActionResult_ov000_0215ccbc((int)arg0, var11, var14, 0, var22, var21, 0, 0);
+            short secondMP = inline_ov000_021584e8_2(combatant);
+            short secondHP = inline_ov000_021584e8(combatant);
+            SetActionResult_ov000_0215ccbc((int)battle, newResult, combatant, 0, secondHP, secondMP, 0, 0);
         }
-        AddActionResultMessage_ov000_0215a88c(arg0, var11, 0x35);
-        var10->combatantIndices_e_[0] = var0[var7];
-        var10->indexCount_17_ = 1;
-        AppendTargetResult_ov000_0215ffc4(var10, var11, 0);
-        arg0->unknown_8e02_++;
-        AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var8, (ActionActor_ov000_0215767c_6*)var9);
-        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var8, (ActionTarget_ov000_0215767c_4*)var10);
-        arg0->unknown_8e24_++; arg0->unknown_8e00_++; arg0->unknown_8e01_++; arg0->unknown_8e02_++;
+        AddActionResultMessage_ov000_0215a88c(battle, newResult, 0x35);
+        newTarget->combatantIndices_e_[0] = targetIndices[i];
+        newTarget->indexCount_17_ = 1;
+        AppendTargetResult_ov000_0215ffc4(newTarget, newResult, 0);
+        battle->resultCount_8e02_++;
+        AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)newAction, (ActionActor_ov000_0215767c_6*)newActor);
+        AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)newAction, (ActionTarget_ov000_0215767c_4*)newTarget);
+        battle->actionCount_8e24_++; battle->actorCount_8e00_++; battle->targetCount_8e01_++; battle->resultCount_8e02_++;
     }
 }

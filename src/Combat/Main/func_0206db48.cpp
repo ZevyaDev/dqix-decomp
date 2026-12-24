@@ -9,13 +9,13 @@ extern "C" ARM void func_0206db48(void *arg0, NPCPlacement_0206bf2c *arg1) {
     int var1;
     if (arg1->unknown_a_2_) {
         var1 = 0;
-    } else if (arg1->unknown_a_6_) {
+    } else if (arg1->hasQuestAndStoryRange_a_6_) {
         var1 = 1;
-    } else if (arg1->unknown_46_ >= 0) {
+    } else if (arg1->questId_46_ >= 0) {
         var1 = 2;
-    } else if (arg1->unknown_5_ && !arg1->unknown_8_) {
+    } else if (arg1->startStoryStep_5_ && !arg1->endStoryStep_8_) {
         var1 = 3;
-    } else if (arg1->unknown_8_) {
+    } else if (arg1->endStoryStep_8_) {
         var1 = 4;
     } else {
         var1 = 5;
@@ -25,13 +25,13 @@ extern "C" ARM void func_0206db48(void *arg0, NPCPlacement_0206bf2c *arg1) {
             int var2;
             if (var0->unknown_a_2_) {
                 var2 = 0;
-            } else if (var0->unknown_a_6_) {
+            } else if (var0->hasQuestAndStoryRange_a_6_) {
                 var2 = 1;
-            } else if (var0->unknown_46_ >= 0) {
+            } else if (var0->questId_46_ >= 0) {
                 var2 = 2;
-            } else if (var0->unknown_5_ && !var0->unknown_8_) {
+            } else if (var0->startStoryStep_5_ && !var0->endStoryStep_8_) {
                 var2 = 3;
-            } else if (var0->unknown_8_) {
+            } else if (var0->endStoryStep_8_) {
                 var2 = 4;
             } else {
                 var2 = 5;
@@ -41,14 +41,14 @@ extern "C" ARM void func_0206db48(void *arg0, NPCPlacement_0206bf2c *arg1) {
                 var3 = true;
             } else if (var1 == var2) {
                 if (var1 == 4 || var1 == 1) {
-                    int var4      = arg1->unknown_4_ * 1000 + arg1->unknown_5_ * 10 + arg1->unknown_6_;
-                    int var5 = var0->unknown_4_ * 1000 + var0->unknown_5_ * 10 + var0->unknown_6_;
-                    if (var4 == var5 && arg1->unknown_44_ < var0->unknown_44_) {
+                    int var4      = arg1->startStoryChapter_4_ * 1000 + arg1->startStoryStep_5_ * 10 + arg1->startStorySubStep_6_;
+                    int var5 = var0->startStoryChapter_4_ * 1000 + var0->startStoryStep_5_ * 10 + var0->startStorySubStep_6_;
+                    if (var4 == var5 && arg1->scriptOrder_44_ < var0->scriptOrder_44_) {
                         var3 = true;
                     } else if (var4 < var5) {
                         var3 = true;
                     }
-                } else if (arg1->unknown_44_ < var0->unknown_44_) {
+                } else if (arg1->scriptOrder_44_ < var0->scriptOrder_44_) {
                     var3 = true;
                 }
             }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "World/Object3D.h"
 
-extern "C" void func_020489e8(void* arg0);
+extern "C" void UpdateCombatant_020489e8(void* combatant);
 struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void* GetEffectManager_02057924(void);
@@ -48,7 +48,7 @@ struct Struct_02048690_2 {
 extern "C" ARM void func_02048690(void* arg0) {
     struct Struct_02048690_2* var0 = (struct Struct_02048690_2*)arg0;
 
-    func_020489e8(var0);
+    UpdateCombatant_020489e8(var0);
 
     if (var0->unknown_183_ != 0) {
         var0->unknown_183_--;

@@ -11,20 +11,20 @@ struct Struct_0201099c_3;
 
 struct Struct_ov000_021777e4_4 {
     char unknown_0_[0xf7c];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 struct Struct_ov000_021777e4 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[0x4c - 0x25];
     int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x88 - 0x50];
-    char unknown_68_[0x488 - 0x88];
+    char nameText_68_[0x488 - 0x88];
 #else
     char unknown1_50_[0x68 - 0x50];
-    char unknown_68_[0x448 - 0x68];
+    char nameText_68_[0x448 - 0x68];
 #endif
 };
 
@@ -34,22 +34,22 @@ struct Struct_ov000_021777e4_2 {
 #else
     char unknown1_0_[0x94c];
 #endif
-    int unknown_94c_;
+    int tactic_94c_;
 };
 
 struct Struct_ov000_021777e4_3 {
     char unknown_0_[0x6c];
-    signed char unknown_6c_[0xb8 - 0x6c];
-    char unknown_b8_[0x958 - 0xb8];
-    Struct_ov000_021777e4 unknown_958_[4];
+    signed char panelOrder_6c_[0xb8 - 0x6c];
+    char stringList_b8_[0x958 - 0xb8];
+    Struct_ov000_021777e4 panels_958_[4];
 #if defined(jpn)
     char unknown_1b78_[0x1fa3 - 0x958 - 4 * 0x488];
 #else
     char unknown_1a78_[0x1d6b - 0x958 - 4 * 0x448];
 #endif
-    signed char unknown_1d6b_;
+    signed char memberListRow_1d6b_;
     char unknown_1d6c_[0x1d74 - 0x1d6c];
-    unsigned char unknown_1d74_[8];
+    unsigned char memberIndices_1d74_[8];
 };
 
 extern "C" int func_ov000_0217542c(void* arg0);
@@ -76,62 +76,62 @@ static inline int inline_ov000_02156cc4_2(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
 }
 
-// USA: func_ov000_021777e4
-extern "C" ARM void func_ov000_021777e4(Struct_ov000_021777e4_3* arg0, char* arg1) {
-    if (arg1 == NULL) return;
+// USA: BuildTacticsMemberListText_ov000_021777e4
+extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_021777e4_3* battleUI, char* buffer) {
+    if (buffer == NULL) return;
 
-    Struct_ov000_021777e4* var0;
-    GameState* var1;
-    int var2;
-    int var3;
-    Struct_ov000_021777e4_4* var4;
-    unsigned char var5;
-    GameObject* var6;
-    Struct_ov000_021777e4_2* var7;
-    signed char var8;
+    Struct_ov000_021777e4* panel;
+    GameState* gameState;
+    int memberListRow;
+    int entryIndex;
+    Struct_ov000_021777e4_4* party;
+    unsigned char i;
+    GameObject* partyMember;
+    Struct_ov000_021777e4_2* memberData;
+    signed char tactic;
 #if defined(jpn)
-    char var9[0x20];
+    char memberName[0x20];
 #else
-    char var9[0x80];
+    char memberName[0x80];
 #endif
-    int var10;
+    int memberIndex;
 
-    var1 = GameState::GetInstance();
-    var2 = arg0->unknown_1d6b_;
-    var3 = 0;
+    gameState = GameState::GetInstance();
+    memberListRow = battleUI->memberListRow_1d6b_;
+    entryIndex = 0;
 
-    if (func_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg1, var2, 8, 5, 5, 5);
+    if (func_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(buffer, memberListRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var2);
+    AppendCursorTag_02041ea4(buffer, memberListRow);
 
-    var4 = (Struct_ov000_021777e4_4*)GetParty_02010828(var1);
-    for (var5 = 0; var5 < var4->unknown_f7c_; var5++) {
-        var0 = &arg0->unknown_958_[arg0->unknown_6c_[var5]];
-        var10 = var0->memberIndex_4c_;
-        if (!inline_ov000_02156cc4_2(var10)) continue;
-        if (var0->unknown_24_ & 2) continue;
+    party = (Struct_ov000_021777e4_4*)GetParty_02010828(gameState);
+    for (i = 0; i < party->memberCount_f7c_; i++) {
+        panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
+        memberIndex = panel->memberIndex_4c_;
+        if (!inline_ov000_02156cc4_2(memberIndex)) continue;
+        if (panel->flags_24_ & 2) continue;
 
-        var6 = var1->GetPartyMemberByIndex(var10);
-        if (var6 == NULL) return;
-        var7 = func_02053c6c((unsigned char*)var6);
-        __clear(var9, sizeof(var9));
-        var8 = var7->unknown_94c_;
+        partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+        if (partyMember == NULL) return;
+        memberData = func_02053c6c((unsigned char*)partyMember);
+        __clear(memberName, sizeof(memberName));
+        tactic = memberData->tactic_94c_;
 
-        AppendHPColorTag_02041dd0(arg1, GetHPLevel_ov000_02170c7c(var0));
-        func_0203c248(var0->unknown_68_, var9);
-        AppendMenuEntry_02041b70(arg1, var3, var9);
-        AppendXPositionTag_02041a28(arg1, 0x4e);
-        AppendHPColorTag_02041dd0(arg1, 0);
-        AppendText_02042058(arg1, ((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString((short)(var8 + 0x753e)));
-        AppendText_02042058(arg1, ((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0));
-        arg0->unknown_1d74_[var3] = var10;
-        var3++;
+        AppendHPColorTag_02041dd0(buffer, GetHPLevel_ov000_02170c7c(panel));
+        func_0203c248(panel->nameText_68_, memberName);
+        AppendMenuEntry_02041b70(buffer, entryIndex, memberName);
+        AppendXPositionTag_02041a28(buffer, 0x4e);
+        AppendHPColorTag_02041dd0(buffer, 0);
+        AppendText_02042058(buffer, ((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString((short)(tactic + 0x753e)));
+        AppendText_02042058(buffer, ((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0));
+        battleUI->memberIndices_1d74_[entryIndex] = memberIndex;
+        entryIndex++;
     }
-    arg0->unknown_1d74_[var3] = 4;
+    battleUI->memberIndices_1d74_[entryIndex] = 4;
 #if defined(jpn)
-    AppendMenuEntry_02041b70(arg1, var3, data_ov000_02185160);
+    AppendMenuEntry_02041b70(buffer, entryIndex, data_ov000_02185160);
 #else
-    AppendMenuEntry_02041b70(arg1, var3, GetGameString((eGameString)(0x1a)));
+    AppendMenuEntry_02041b70(buffer, entryIndex, GetGameString((eGameString)(0x1a)));
 #endif
 }

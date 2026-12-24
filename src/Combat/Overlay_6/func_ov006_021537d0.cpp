@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
 struct Struct_ov006_021537d0 {
-    short unknown_0_;
-    short unknown_2_;
+    short recipeId_0_;
+    short resultItemId_2_;
     short unknown_4_[3];
-    unsigned short unknown_a_0_ : 4;
-    unsigned short unknown_a_4_ : 4;
-    unsigned short unknown_b_0_ : 4;
+    unsigned short firstIngredientCount_a_0_ : 4;
+    unsigned short secondIngredientCount_a_4_ : 4;
+    unsigned short thirdIngredientCount_b_0_ : 4;
     unsigned short unknown_b_4_ : 4;
     unsigned int unknown_c_0_ : 10;
     unsigned int unknown_d_2_ : 10;
-    unsigned int unknown_e_4_ : 8;
+    unsigned int category_e_4_ : 8;
     unsigned int unknown_f_4_ : 4;
     unsigned int unknown_10_0_ : 10;
     unsigned int unknown_11_2_ : 10;
@@ -21,7 +21,7 @@ struct Struct_ov006_021537d0 {
     short unknown_16_;
     short unknown_18_;
     short unknown_1a_;
-    Struct_ov006_021537d0* unknown_1c_;
+    Struct_ov006_021537d0* pNext_1c_;
 };
 
 struct Struct_02071d60;
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov006_021537d0(Struct_ov006_021537c8* arg0, short arg1) 
     arg0->unknown_10_ = FindAlchemyRecipe_02071d60(arg0->unknown_0_, arg1);
     if (arg0->unknown_10_ == 0)
         return 0;
-    if (arg0->unknown_10_->unknown_4_[0] > 0 && arg0->unknown_10_->unknown_a_0_ != 0) {
+    if (arg0->unknown_10_->unknown_4_[0] > 0 && arg0->unknown_10_->firstIngredientCount_a_0_ != 0) {
         arg0->unknown_14_[0] = -1;
         arg0->unknown_1a_[0] = -1;
         for (signed char var0 = 0; var0 < 9; var0++) {
@@ -63,10 +63,10 @@ extern "C" ARM int func_ov006_021537d0(Struct_ov006_021537c8* arg0, short arg1) 
         }
         if (arg0->unknown_14_[0] < 0)
             return 0;
-        if (arg0->unknown_10_->unknown_a_0_ > arg0->unknown_8_[arg0->unknown_1a_[0]][arg0->unknown_14_[0]])
+        if (arg0->unknown_10_->firstIngredientCount_a_0_ > arg0->unknown_8_[arg0->unknown_1a_[0]][arg0->unknown_14_[0]])
             return 0;
     }
-    if (arg0->unknown_10_->unknown_4_[1] > 0 && arg0->unknown_10_->unknown_a_4_ != 0) {
+    if (arg0->unknown_10_->unknown_4_[1] > 0 && arg0->unknown_10_->secondIngredientCount_a_4_ != 0) {
         arg0->unknown_14_[1] = -1;
         arg0->unknown_1a_[1] = -1;
         for (signed char var4 = 0; var4 < 9; var4++) {
@@ -82,10 +82,10 @@ extern "C" ARM int func_ov006_021537d0(Struct_ov006_021537c8* arg0, short arg1) 
         }
         if (arg0->unknown_14_[1] < 0)
             return 0;
-        if (arg0->unknown_10_->unknown_a_4_ > arg0->unknown_8_[arg0->unknown_1a_[1]][arg0->unknown_14_[1]])
+        if (arg0->unknown_10_->secondIngredientCount_a_4_ > arg0->unknown_8_[arg0->unknown_1a_[1]][arg0->unknown_14_[1]])
             return 0;
     }
-    if (arg0->unknown_10_->unknown_4_[2] > 0 && arg0->unknown_10_->unknown_b_0_ != 0) {
+    if (arg0->unknown_10_->unknown_4_[2] > 0 && arg0->unknown_10_->thirdIngredientCount_b_0_ != 0) {
         arg0->unknown_14_[2] = -1;
         arg0->unknown_1a_[2] = -1;
         for (signed char var8 = 0; var8 < 9; var8++) {
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov006_021537d0(Struct_ov006_021537c8* arg0, short arg1) 
         }
         if (arg0->unknown_14_[2] < 0)
             return 0;
-        if (arg0->unknown_10_->unknown_b_0_ > arg0->unknown_8_[arg0->unknown_1a_[2]][arg0->unknown_14_[2]])
+        if (arg0->unknown_10_->thirdIngredientCount_b_0_ > arg0->unknown_8_[arg0->unknown_1a_[2]][arg0->unknown_14_[2]])
             return 0;
     }
     return 1;

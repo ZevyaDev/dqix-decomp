@@ -274,7 +274,7 @@ extern "C" void ResetGameSpeedAndDeltaTime_02010124(GameState_0200f3a4_9*);
 extern "C" void func_020c3a0c(int arg0);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
-extern "C" void func_0206e424(void* arg0, int arg1);
+extern "C" void RecordEquippedWardrobeItems_0206e424(void* flagManager, int memberIndex);
 extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void func_0202ad30();
 extern "C" void LoadScreenBufferToMainBG1_0202adf0();
@@ -861,7 +861,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         backgroundLoader->RemoveAllLocks();
         UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)modelLoadQueue);
     }
-    func_0206e424(flagManager, 0);
+    RecordEquippedWardrobeItems_0206e424(flagManager, 0);
     if (isWingsAndHaloTaskNeeded != 0) {
         ResetWingsAndHaloTask_ov017_021bdbf0((unsigned char*)gameResources->pWingsAndHaloTask_3b60_);
         gameResources->pWingsAndHaloTask_3b60_[0x11] = 2;

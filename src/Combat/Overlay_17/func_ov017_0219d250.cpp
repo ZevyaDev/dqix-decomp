@@ -177,7 +177,7 @@ extern "C" void SwitchAllocatorLayout_ov017_0219de70(Struct_ov017_0219d250_5* ga
 extern "C" void func_02012040(void*);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(Struct_ov017_0219d250_5* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
-extern "C" void func_0208fa8c(void* arg0);
+extern "C" void UpdateActiveGrottoForZoneChange_0208fa8c(void* activeGrotto);
 struct ActiveZone_020fdd44;
 extern "C" void* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 struct Struct_ov017_0219d250_8;
@@ -398,7 +398,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, GetProtagonistObjectIndex_020100a8(gameState), 1, 0, 0);
         zoneEntry->isModelReloadPending_3_ = 0;
     }
-    func_0208fa8c(activeGrotto);
+    UpdateActiveGrottoForZoneChange_0208fa8c(activeGrotto);
     UnloadZoneMonsters_ov017_0219e014((unsigned char*)gameResources, (Struct_ov017_0219d250_8*)(FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, previousZoneId)));
     ResetUnoccupiedActiveZones_020288e0(zones);
     ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);

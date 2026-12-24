@@ -9,9 +9,9 @@
 #include "Resource/StringList.h"
 
 struct Struct_ov014_02184f78 {
-    Struct_ov014_02184f78* unknown_0_;
+    Struct_ov014_02184f78* pNextItem_0_;
     const char* pModelName_4_;
-    const char* unknown_8_;
+    const char* pName_8_;
     short monsterId_c_;
     char unknown_e_[4];
     signed char unknown_12_;
@@ -64,27 +64,27 @@ struct Struct_ov014_02188bfc {
 
 struct Struct_ov014_02184dcc {
     void** unknown_0_;
-    void* unknown_4_;
-    void* unknown_8_;
+    void* pSpriteSet_4_;
+    void* pButtonIcons_8_;
     Struct_02000c9c_52 unknown_c_;
     Struct_ov014_02188bfc monsterHaunts_1c_;
     SafeAllocator* unknown_3c_;
     Object3D* pModelObject_40_;
-    void* unknown_44_;
+    void* pCamera_44_;
     Struct_ov014_02184f78* unknown_48_;
     Struct_ov014_02184f78* unknown_4c_;
     Struct_020a95a4_5* pMonsterListEntry_50_;
     Struct_020a95a4_5* unknown_54_;
-    void* unknown_58_;
+    void* pLayout_58_;
     void* unknown_5c_;
     char* pDropItemNames_60_[2];
     char* pText_68_;
-    int unknown_6c_;
+    int loadTaskId_6c_;
     int unknown_70_;
     int animationIndex_74_;
     int unknown_78_;
-    unsigned char unknown_7c_;
-    unsigned char unknown_7d_;
+    unsigned char state_7c_;
+    unsigned char loadStep_7d_;
     unsigned char unknown_7e_;
     unsigned char step_7f_;
     unsigned char textPage_80_;

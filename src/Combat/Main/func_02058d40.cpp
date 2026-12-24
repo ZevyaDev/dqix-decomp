@@ -14,7 +14,7 @@ extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffR
 
 struct Struct_020546c8 {
     SafeAllocator* unknown_0_;
-    void* unknown_4_;
+    void* pBeffFile_4_;
     SignedAllocatorList unknown_8_[3];
     SignedAllocatorList unknown_2c_[3];
     SignedAllocatorList unknown_50_[3];

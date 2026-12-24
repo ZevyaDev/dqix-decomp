@@ -1,4 +1,4 @@
-// USA: func_ov000_0217b8a4
+// USA: UpdatePanelItemMenu_ov000_0217b8a4
 #include <globaldefs.h>
 #include "Input/Input.h"
 
@@ -26,106 +26,106 @@ extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void*, void*, int, in
 struct Struct_ov000_0217b8a4_4 {
     char unknown_0_[0x188];
 #if defined(jpn)
-    char unknown_188_[0x1faa - 0x188];
+    char windowManager_188_[0x1faa - 0x188];
 #else
-    char unknown_188_[0x1d72 - 0x188];
+    char windowManager_188_[0x1d72 - 0x188];
 #endif
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 struct Struct_ov000_02184294_6 {
 #if defined(jpn)
     Struct_ov000_0217b8a4_4* pBattleUI_8_;
-    int unknown_0_;
+    int enemyTargetCount_0_;
     int panelCount_4_;
 #else
-    int unknown_0_;
+    int enemyTargetCount_0_;
     int panelCount_4_;
     Struct_ov000_0217b8a4_4* pBattleUI_8_;
 #endif
 };
 struct Struct_ov000_0217b8a4 {
     char unknown_0_[4];
-    char unknown_4_[0x54 - 4];
-    char unknown_54_[0x68 - 0x54];
-    int unknown_68_;
+    char touchCursor_4_[0x54 - 4];
+    char keyCursor_54_[0x68 - 0x54];
+    int page_68_;
     char unknown_6c_[0xb8 - 0x6c];
-    unsigned char unknown_b8_;
+    unsigned char cursorMarkWindowId_b8_;
 };
-struct Struct_ov000_0217b8a4_2 { char unknown_0_[0x18]; short unknown_18_; };
+struct Struct_ov000_0217b8a4_2 { char unknown_0_[0x18]; short itemId_18_; };
 struct Struct_ov000_0217b8a4_3 {
     char unknown_0_[0x10];
-    signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStack_10_[8];
+    signed char windowStackTop_18_;
     char unknown_19_[0x22 - 0x19];
-    signed char unknown_22_;
+    signed char itemIndex_22_;
     char unknown_23_[0x2c - 0x23];
-    short unknown_2c_;
+    short itemId_2c_;
     char unknown_2e_[0x38 - 0x2e];
-    Struct_ov000_0217b8a4* unknown_38_;
+    Struct_ov000_0217b8a4* pWindowManager_38_;
 #if defined(jpn)
     char unknown_3c_[0x430 - 0x3c];
 #else
     char unknown1_3c_[0x3f0 - 0x3c];
 #endif
-    Struct_ov000_0217b8a4_2* unknown_3f0_[21];
-    unsigned char unknown_444_;
+    Struct_ov000_0217b8a4_2* items_3f0_[21];
+    unsigned char isTargetListReopening_444_;
 };
 extern Struct_ov000_02184294_6 data_ov000_02184294;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov000_0217b8a4
-extern "C" ARM int func_ov000_0217b8a4(Struct_ov000_0217b8a4_3* arg0, int arg1, int arg2) {
-    signed char var0;
-    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
-    Struct_ov000_0217b8a4* var1 = arg0->unknown_38_;
-    signed char var2 = arg0->unknown_22_;
-    signed char var3 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_38_);
-    var0 = var1->unknown_68_;
-    signed char var4 = var3;
-    signed char var5 = arg0->unknown_22_ & 3;
-    signed char var6 = var3 & 3;
-    if ((signed char)abs(var6 - var5) == 1 && var5 < var6) {
-        if (!arg0->unknown_3f0_[var3]) var3 = var0 * 4;
+// USA: UpdatePanelItemMenu_ov000_0217b8a4
+extern "C" ARM int UpdatePanelItemMenu_ov000_0217b8a4(Struct_ov000_0217b8a4_3* panel, int panelCount, int enemyTargetCount) {
+    signed char page;
+    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    Struct_ov000_0217b8a4* windowManager = panel->pWindowManager_38_;
+    signed char previousIndex = panel->itemIndex_22_;
+    signed char itemIndex = GetCursorIndex_0205d794((Struct_0205c570*)panel->pWindowManager_38_);
+    page = windowManager->page_68_;
+    signed char cursorIndex = itemIndex;
+    signed char previousPageRow = panel->itemIndex_22_ & 3;
+    signed char pageRow = itemIndex & 3;
+    if ((signed char)abs(pageRow - previousPageRow) == 1 && previousPageRow < pageRow) {
+        if (!panel->items_3f0_[itemIndex]) itemIndex = page * 4;
     }
-    while (!arg0->unknown_3f0_[var3]) var3--;
-    while (arg0->unknown_3f0_[var3]) {
-        if (arg0->unknown_3f0_[var3]->unknown_18_ > 0) break;
-        var3--;
+    while (!panel->items_3f0_[itemIndex]) itemIndex--;
+    while (panel->items_3f0_[itemIndex]) {
+        if (panel->items_3f0_[itemIndex]->itemId_18_ > 0) break;
+        itemIndex--;
     }
-    if (var4 != var3) {
-        SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)var1->unknown_4_, var3);
-        SetMenuCursorIndex_0205bb04(var1->unknown_54_, var3);
+    if (cursorIndex != itemIndex) {
+        SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)windowManager->touchCursor_4_, itemIndex);
+        SetMenuCursorIndex_0205bb04(windowManager->keyCursor_54_, itemIndex);
     }
-    arg0->unknown_22_ = var3;
-    arg0->unknown_2c_ = -1;
-    Struct_ov000_0217b8a4_4* var7 = data_ov000_02184294.pBattleUI_8_;
-    SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)var7->unknown_188_, 1, 0x24);
-    if (var2 != var3) return -1;
-    int var8 = g_keyManager.TestKeysPressed(0x601);
-    int var9 = (var8 | IsEntryTouchedAgain_0205da38((TextWindowManager_0205da38*)arg0->unknown_38_, 0x14)) != 0;
-    if (var9 || arg0->unknown_444_) {
-        Struct_ov000_0217b8a4_2* var10 = arg0->unknown_3f0_[var3];
-        if (!var10) return -1;
-        short var11 = var10->unknown_18_;
-        if (var11 <= 0) return -1;
-        arg0->unknown_2c_ = var11;
-        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)var7->unknown_188_, 0, 0x24);
+    panel->itemIndex_22_ = itemIndex;
+    panel->itemId_2c_ = -1;
+    Struct_ov000_0217b8a4_4* battleUI = data_ov000_02184294.pBattleUI_8_;
+    SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x24);
+    if (previousIndex != itemIndex) return -1;
+    int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
+    int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) != 0;
+    if (isConfirmed || panel->isTargetListReopening_444_) {
+        Struct_ov000_0217b8a4_2* item = panel->items_3f0_[itemIndex];
+        if (!item) return -1;
+        short itemId = item->itemId_18_;
+        if (itemId <= 0) return -1;
+        panel->itemId_2c_ = itemId;
+        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x24);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 #if defined(jpn)
-        func_ov000_02171e60(arg0);
+        func_ov000_02171e60(panel);
 #else
-        func_ov000_02171e60(arg0);
+        func_ov000_02171e60(panel);
 #endif
-        if (arg0->unknown_10_[arg0->unknown_18_] != 100) arg0->unknown_38_->unknown_b8_ = 0x11;
-        return arg0->unknown_10_[arg0->unknown_18_];
+        if (panel->windowStack_10_[panel->windowStackTop_18_] != 100) panel->pWindowManager_38_->cursorMarkWindowId_b8_ = 0x11;
+        return panel->windowStack_10_[panel->windowStackTop_18_];
     }
-    if (func_ov000_0217ab48(arg0)) {
-        func_ov000_0217629c(arg0);
-        arg0->unknown_10_[arg0->unknown_18_] = 0;
-        arg0->unknown_18_--;
-        arg0->unknown_22_ = -1;
-        ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_, 0);
+    if (func_ov000_0217ab48(panel)) {
+        func_ov000_0217629c(panel);
+        panel->windowStack_10_[panel->windowStackTop_18_] = 0;
+        panel->windowStackTop_18_--;
+        panel->itemIndex_22_ = -1;
+        ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

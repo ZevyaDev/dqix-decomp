@@ -101,7 +101,7 @@ extern "C" void func_ov017_021cc97c(int);
 extern "C" void func_ov017_021cca5c(int, int);
 extern "C" void func_ov017_021ccb58(int, int);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_0206e424(void*, int);
+extern "C" void RecordEquippedWardrobeItems_0206e424(void*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void RebuildPartyOrders_ov017_02191234(unsigned char*);
@@ -212,7 +212,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
             func_ov017_021ccb58(menu->memberIndex_4a2_, 7);
             func_ov017_021ccb58(menu->memberIndex_4a2_, 10);
         }
-        func_0206e424(func_0205ec34(), menu->memberIndex_4a2_);
+        RecordEquippedWardrobeItems_0206e424(func_0205ec34(), menu->memberIndex_4a2_);
         gameState->GetPartyMemberByIndex(menu->memberIndex_4a2_);
         Struct_ov003_02166a90_4* flagManager = (Struct_ov003_02166a90_4*)func_0205ec34();
         SetFlag_0206df6c(flagManager, flagManager->flags_8c_, 0x784, 1);

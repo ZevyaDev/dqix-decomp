@@ -11,7 +11,7 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void*,void*,int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*,unsigned long long*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,short,unsigned long long,unsigned char);
-extern "C" void func_ov000_0215af54(void*,int,int);
+extern "C" void QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(void*,int,int);
 struct Struct_ov024_021e191c_3 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char unknown_1c_7_:1;unsigned char unknown_1d_;};
 struct Struct_ov024_021e191c_4 {char unknown_0_[0xc];Struct_ov024_021e191c_3* unknown_c_;void* unknown_10_;char unknown_14_[0x58];unsigned char unknown_6c_;char unknown_6d_[7];unsigned char unknown_74_;};
 struct Struct_ov024_021e191c_5 {unsigned int unknown_0_0_:12;unsigned int unknown_1_4_:20;};
@@ -71,7 +71,7 @@ extern "C" ARM void* func_ov024_021e191c(Struct_ov024_021e191c_4* arg0,int arg1,
    ++*((unsigned char*)arg0->unknown_10_+0x8e02);
    arg0->unknown_74_=1;
    if(arg3->unknown_4_.unknown_0_0_==0x20b)arg0->unknown_c_->unknown_1d_|=2;
-   else func_ov000_0215af54(arg0->unknown_10_,arg2,0);
+   else QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(arg0->unknown_10_,arg2,0);
   }
  }
  return 0;

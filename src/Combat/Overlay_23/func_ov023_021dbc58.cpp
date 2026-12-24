@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void InitEquipStatComparison_020dd7ac(void*);
-extern "C" void func_020dd8b4(int, int, int, int);
+extern "C" void FillEquipStatComparison_020dd8b4(int, int, int, int);
 
 struct Struct_ov023_021dbc58 {
     char unknown_0_[0x3e];
@@ -47,7 +47,7 @@ struct Struct_ov023_021dbc58_2 {
 extern "C" ARM void func_ov023_021dbc58(void* arg0, Struct_ov023_021dbc58_2* arg1, int arg2) {
     Struct_ov023_021dbc58 var0;
     InitEquipStatComparison_020dd7ac(&var0);
-    func_020dd8b4((int)&var0, (int)arg0, arg2, 1);
+    FillEquipStatComparison_020dd8b4((int)&var0, (int)arg0, arg2, 1);
 
     arg1->unknown_0_ = var0.candidateAttack_3e_;
     arg1->unknown_4_ = var0.candidateDefense_42_;

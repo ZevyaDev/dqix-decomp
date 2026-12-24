@@ -43,7 +43,7 @@ struct Struct_ov009_021842a0_2 {
     SafeAllocator* unknown_b4_;
     SafeAllocator* pArchiveAllocators_b8_;
     void* unknown_bc_;
-    Struct_ov003_0215efb8* unknown_c0_;
+    Struct_ov003_0215efb8* pKeyboard_c0_;
     Struct_ov003_0215e6d8* unknown_c4_;
     char unknown_c8_[0x7d8 - 0xc8];
     void* unknown_7d8_;
@@ -53,7 +53,7 @@ struct Struct_ov009_021842a0_2 {
     void* unknown_7e8_;
     void* unknown_7ec_;
     char unknown_7f0_[0xd95 - 0x7f0];
-    unsigned char unknown_d95_;
+    unsigned char isCompanion_d95_;
     char unknown_d96_[0xdb0 - 0xd96];
     char** unknown_db0_;
 };
@@ -79,9 +79,9 @@ extern "C" ARM void func_ov009_021842a0(Struct_ov009_021842a0_2* arg0, SafeAlloc
         arg0->unknown_db0_[var2] = (char*)arg1->Allocate(0x48);
         memset(arg0->unknown_db0_[var2], 0, 0x48);
     }
-    arg0->unknown_c0_ = (Struct_ov003_0215efb8*)arg1->Allocate(0x28);
+    arg0->pKeyboard_c0_ = (Struct_ov003_0215efb8*)arg1->Allocate(0x28);
     arg0->unknown_c4_ = (Struct_ov003_0215e6d8*)arg1->Allocate(0x10);
-    func_ov003_0215efb8(arg0->unknown_c0_);
+    func_ov003_0215efb8(arg0->pKeyboard_c0_);
     func_ov003_0215e6d8(arg0->unknown_c4_);
     arg0->unknown_7d8_ = arg1->Allocate(0x54);
     arg0->unknown_7dc_ = arg1->Allocate(0xf0);
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov009_021842a0(Struct_ov009_021842a0_2* arg0, SafeAlloc
     arg0->unknown_7e4_ = arg1->Allocate(0x54);
     arg0->unknown_7e8_ = arg1->Allocate(0x3e8);
     arg0->unknown_7ec_ = arg1->Allocate(8);
-    if (arg0->unknown_d95_ != 0)
+    if (arg0->isCompanion_d95_ != 0)
         return;
 
     arg0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);

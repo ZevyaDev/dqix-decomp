@@ -22,7 +22,7 @@ struct Struct_02055718;
 extern "C" int func_02055718(struct Struct_02055718* arg0, int arg1, int arg2);
 
 extern "C" void InitBeffResource_02054f80(void* beffResource);
-extern "C" int func_02055180(void* arg0, void* arg1, void* arg2, void* arg3);
+extern "C" int LoadBeffResource_02055180(void* beffResource, void* allocator, void* beffFile, void* beffFileSize);
 
 struct Struct_ov015_0218e02c {
     unsigned int unknown_0_[3];
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov015_0218e02c(void* arg0, int* arg1) {
                         (*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_ =
                             (*(SafeAllocator**)((char*)arg0 + 8))->Allocate(0x128);
                         InitBeffResource_02054f80((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_);
-                        if (func_02055180((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_,
+                        if (LoadBeffResource_02055180((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_,
                                           (*(SafeAllocator**)((char*)arg0 + 8)),
                                           var11, (void*)var9) == 0) {
                             var4 = 0;

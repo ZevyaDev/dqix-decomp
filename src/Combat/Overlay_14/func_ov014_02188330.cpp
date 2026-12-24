@@ -5,14 +5,11 @@
 #endif
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov014_02188330 func_ov014_02189234
-#endif
 
 struct Struct_ov014_02184f78 {
-    Struct_ov014_02184f78* unknown_0_;
+    Struct_ov014_02184f78* pNextItem_0_;
     const char* pModelName_4_;
-    const char* unknown_8_;
+    const char* pName_8_;
     short monsterId_c_;
     char unknown_e_[4];
     signed char unknown_12_;
@@ -41,41 +38,41 @@ struct Struct_020974b0 {
 
 struct Struct_ov014_02186bc8 {
     char unknown_0_[0xa4];
-    Struct_020974b0 unknown_a4_;
+    Struct_020974b0 monsterList_a4_;
     void* pAllocators_b4_;
-    Struct_ov014_02184f78* unknown_b8_;
-    Struct_ov014_02184f78* unknown_bc_;
-    Struct_ov000_0217ab8c* unknown_c0_;
+    Struct_ov014_02184f78* pFirstListItem_b8_;
+    Struct_ov014_02184f78* pPageFirstItem_bc_;
+    Struct_ov000_0217ab8c* pMenuLayout_c0_;
     void* pBGLayers_c4_;
     void* pTextWindows_c8_;
     void* pCharacterData_cc_;
-    short* unknown_d0_;
-    void* unknown_d4_;
-    void* unknown_d8_;
-    void* unknown_dc_;
-    char unknown_e0_[0x18];
-    char unknown_f8_[0x54];
-    char unknown_14c_[0xc];
+    short* pCursorTextId_d0_;
+    void* pMetatiles_d4_;
+    void* pSpriteList_d8_;
+    void* pMonsterListEntries_dc_;
+    char stringList_e0_[0x18];
+    char spriteSet_f8_[0x54];
+    char keyRepeat_14c_[0xc];
     unsigned short unknown_158_;
     unsigned char unknown_15a_;
     char unknown_15b_;
     int unknown_15c_;
-    int unknown_160_;
+    int cursorResult_160_;
     int unknown_164_;
-    int unknown_168_;
+    int loadTaskId_168_;
     int bgLoadTaskId_16c_;
-    short unknown_170_;
+    short activeWindowId_170_;
     short unknown_172_;
     short unknown_174_;
-    short unknown_176_;
-    short unknown_178_;
+    short nameCursorTextId_176_;
+    short previousCursorTextId_178_;
     unsigned char state_17a_;
-    unsigned char unknown_17b_;
+    unsigned char stateStep_17b_;
     unsigned char bgLoadStep_17c_;
-    signed char unknown_17d_;
+    signed char family_17d_;
     unsigned char flags_17e_;
     bool unknown_17f_;
-    short unknown_180_;
+    short totalMonsterCount_180_;
     short unknown_182_[8];
 };
 
@@ -97,51 +94,51 @@ void OpenMenuLayoutWindow_020813ec(Struct_ov000_0217ab8c* menuLayout, short wind
 
 extern const short data_ov014_021894cc[3][11];
 
-// USA: func_ov014_02188330
-extern "C" ARM void func_ov014_02188330(Struct_ov014_02186bc8* arg0)
+// USA: OpenDefeatedMonsterListHeaderWindow_ov014_02188330
+extern "C" ARM void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList)
 {
-    int var0 = 0;
-    if (arg0->state_17a_ == 4)
-        var0 = 1;
-    if (arg0->state_17a_ == 3)
-        var0 = 2;
+    int hiddenTextRow = 0;
+    if (defeatedMonsterList->state_17a_ == 4)
+        hiddenTextRow = 1;
+    if (defeatedMonsterList->state_17a_ == 3)
+        hiddenTextRow = 2;
 #if !defined(jpn)
-    func_020806d8(arg0->unknown_c0_, 0, 2, 1, 4);
+    func_020806d8(defeatedMonsterList->pMenuLayout_c0_, 0, 2, 1, 4);
 #endif
-    ShowMenuLayoutWindowTexts_02080bac(arg0->unknown_c0_, 0);
-    if (arg0->unknown_17d_ >= 0)
-        SetMenuLayoutTextStringId_0208103c(arg0->unknown_c0_, 0x2f, (short)(arg0->unknown_17d_ + 0x1e));
+    ShowMenuLayoutWindowTexts_02080bac(defeatedMonsterList->pMenuLayout_c0_, 0);
+    if (defeatedMonsterList->family_17d_ >= 0)
+        SetMenuLayoutTextStringId_0208103c(defeatedMonsterList->pMenuLayout_c0_, 0x2f, (short)(defeatedMonsterList->family_17d_ + 0x1e));
 
-    short var1 = 0;
-    Struct_ov014_02184f78* var2 = arg0->unknown_b8_;
-    if (var2 != NULL)
+    short defeatedCount = 0;
+    Struct_ov014_02184f78* monsterListItem = defeatedMonsterList->pFirstListItem_b8_;
+    if (monsterListItem != NULL)
     {
-        for (; var2 != NULL; var2 = var2->unknown_0_)
-            var1 += var2->isDefeated_13_1_;
+        for (; monsterListItem != NULL; monsterListItem = monsterListItem->pNextItem_0_)
+            defeatedCount += monsterListItem->isDefeated_13_1_;
     }
 
-    short var3 = arg0->unknown_180_;
-    short var4 = 0;
-    if (var3 != 0)
+    short totalCount = defeatedMonsterList->totalMonsterCount_180_;
+    short completionPercent = 0;
+    if (totalCount != 0)
     {
-        float var5 = (float)var1 / (float)var3;
-        var5 *= 10000.0f;
-        if (var5 < 100.0f)
-            var5 = 100.0f;
-        if (var1 == 0)
-            var5 = 0.0f;
-        short var6 = var5;
-        var4 = var6 / 100;
+        float completionRate = (float)defeatedCount / (float)totalCount;
+        completionRate *= 10000.0f;
+        if (completionRate < 100.0f)
+            completionRate = 100.0f;
+        if (defeatedCount == 0)
+            completionRate = 0.0f;
+        short percentHundredths = completionRate;
+        completionPercent = percentHundredths / 100;
     }
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)arg0->unknown_c0_, 4, var4);
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)arg0->unknown_c0_, 5, var1);
-    for (unsigned char var7 = 0;; var7++)
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)defeatedMonsterList->pMenuLayout_c0_, 4, completionPercent);
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)defeatedMonsterList->pMenuLayout_c0_, 5, defeatedCount);
+    for (unsigned char i = 0;; i++)
     {
-        short var8 = data_ov014_021894cc[var0][var7];
-        if (var8 < 0)
+        short hiddenTextId = data_ov014_021894cc[hiddenTextRow][i];
+        if (hiddenTextId < 0)
             break;
-        HideMenuLayoutText_02080b2c(arg0->unknown_c0_, var8);
+        HideMenuLayoutText_02080b2c(defeatedMonsterList->pMenuLayout_c0_, hiddenTextId);
     }
-    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)arg0->unknown_c0_, 0, 1);
-    OpenMenuLayoutWindow_020813ec(arg0->unknown_c0_, 0);
+    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)defeatedMonsterList->pMenuLayout_c0_, 0, 1);
+    OpenMenuLayoutWindow_020813ec(defeatedMonsterList->pMenuLayout_c0_, 0);
 }

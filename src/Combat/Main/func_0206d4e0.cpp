@@ -94,7 +94,7 @@ extern "C" ARM int func_0206d4e0(void* arg0, int arg1) {
         return 0;
     }
     InitNPCPlacement_0206bf2c(var15);
-    var15->unknown_2_ = (unsigned short)var13;
+    var15->zoneId_2_ = (unsigned short)var13;
     int var16 = arg1 - var3 * 2 - var0;
     var15->npcId_0_ = (unsigned char)var14;
     if (var16 < 4) {
@@ -102,12 +102,12 @@ extern "C" ARM int func_0206d4e0(void* arg0, int arg1) {
         return 1;
     }
 
-    struct Struct_0201d530* var17 = (Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)var5 + 0x18)))->ToVec3fix((Vector3i*)var15->unknown1_10_);
-    var15->unknown_1c_ = (short)(4096.0f * ((Script::Parameter*)var17)->ToFloat());
+    struct Struct_0201d530* var17 = (Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)var5 + 0x18)))->ToVec3fix((Vector3i*)var15->position_10_);
+    var15->angle_1c_ = (short)(4096.0f * ((Script::Parameter*)var17)->ToFloat());
     if (var0) {
-        var15->unknown_1e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var17 + 8)))->ToInt();
+        var15->animationIndex_1e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var17 + 8)))->ToInt();
     }
-    var15->unknown_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
+    var15->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
     var15->unknown_a_2_ = 1;
     func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var15);
     return 1;

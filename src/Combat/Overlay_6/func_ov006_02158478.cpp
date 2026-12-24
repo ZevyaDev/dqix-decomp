@@ -23,8 +23,8 @@ struct Struct_ov006_02154614;
 
 struct Struct_ov006_021580b8 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
     unsigned char unknown_22_;
     char unknown_23_[2];
@@ -47,14 +47,14 @@ struct Struct_ov003_021594c4 {
     char unknown_0_[0x1c];
     unsigned char isSubScreen_1c_0_ : 4;
     unsigned char bgIndex_1c_4_ : 4;
-    unsigned char unknown_1d_;
+    unsigned char screenBlockCount_1d_;
     char unknown_1e_[2];
 };
 
 struct Struct_ov006_02158478 {
     char unknown_0_[0xac];
-    short unknown_ac_;
-    short unknown_ae_;
+    short tileX_ac_;
+    short tileY_ae_;
 };
 
 extern "C" void* GetSubBG0ScreenBase();
@@ -148,58 +148,58 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     Struct_ov006_02156e54_2 unknown_3b8_;
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
 
-// USA: func_ov006_02158478
-extern "C" ARM void func_ov006_02158478(KrakPotMenu_ov006_02157a60* arg0)
+// USA: CopyKrakPotMenuToVRAM_ov006_02158478
+extern "C" ARM void CopyKrakPotMenuToVRAM_ov006_02158478(KrakPotMenu_ov006_02157a60* menu)
 {
-    if (arg0->state_38f_ == 0)
+    if (menu->state_38f_ == 0)
         return;
-    unsigned short* var0 = (unsigned short*)GetSubBG0ScreenBase();
-    memset(var0, 0, 0x800);
-    if (func_ov006_02158080((MenuLayout_0207fdcc_2*)R(*(void**)((char*)arg0+0xc),arg0->unknown_14_), 1))
+    unsigned short* screenBase = (unsigned short*)GetSubBG0ScreenBase();
+    memset(screenBase, 0, 0x800);
+    if (func_ov006_02158080((MenuLayout_0207fdcc_2*)R(*(void**)((char*)menu+0xc),menu->unknown_14_), 1))
     {
-        Struct_ov006_02158478* var1 = FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)R(*(void**)((char*)arg0+0xc),arg0->unknown_14_), 1);
-        if (var1 == 0)
+        Struct_ov006_02158478* textWindow = FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)R(*(void**)((char*)menu+0xc),menu->unknown_14_), 1);
+        if (textWindow == 0)
             return;
-        short var2;
-        short var3;
-        void* var4 = (char*)var1 + 0xc8;
-        if (var4 == 0)
+        short tileX;
+        short tileY;
+        void* windowSprite = (char*)textWindow + 0xc8;
+        if (windowSprite == 0)
             return;
-        var2 = var1->unknown_ac_;
-        var3 = var1->unknown_ae_;
-        Struct_ov003_021594c4 var5;
-        ((BGLayer*)((BGLayer_02020cb8*)&var5))->Reset();
-        var5.isSubScreen_1c_0_ = 1;
-        var5.bgIndex_1c_4_ = 0;
-        *(unsigned short**)&var5.unknown_0_[0x14] = var0;
-        ((BGLayer*)((BGLayer_02020cb8_5*)&var5))->SetOffset(0, 0);
-        ((BGLayer*)(&var5))->BlitSprite((const BGLayer::Sprite*)(var4), var2, var3, 0xffff);
+        tileX = textWindow->tileX_ac_;
+        tileY = textWindow->tileY_ae_;
+        Struct_ov003_021594c4 bgLayer;
+        ((BGLayer*)((BGLayer_02020cb8*)&bgLayer))->Reset();
+        bgLayer.isSubScreen_1c_0_ = 1;
+        bgLayer.bgIndex_1c_4_ = 0;
+        *(unsigned short**)&bgLayer.unknown_0_[0x14] = screenBase;
+        ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
+        ((BGLayer*)(&bgLayer))->BlitSprite((const BGLayer::Sprite*)(windowSprite), tileX, tileY, 0xffff);
     }
-    func_ov006_02154fe4(R(*(Struct_ov006_02154614**)((char*)arg0+8),arg0->unknown_10_));
-    if (arg0->unknown_432_ != 0)
+    func_ov006_02154fe4(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
+    if (menu->isItemInfoPanelHideRequested_432_ != 0)
     {
-        func_ov006_02155480((Struct_ov006_02155480_2*)R(*(Struct_ov006_02154614**)((char*)arg0+8),arg0->unknown_10_));
-        func_ov006_021570fc(R(*(Struct_ov006_02154614**)((char*)arg0+8),arg0->unknown_10_), 1);
-        arg0->unknown_432_ = 0;
+        func_ov006_02155480((Struct_ov006_02155480_2*)R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
+        func_ov006_021570fc(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_), 1);
+        menu->isItemInfoPanelHideRequested_432_ = 0;
     }
-    ((BGLayer*)(R((int*)((char*)arg0+0x4c),arg0->unknown_54_)))->UploadIndexBuffer((const void*)(0));
-    if (R(*(void**)((char*)arg0+0x10),arg0->unknown_18_) != 0)
+    ((BGLayer*)(R((int*)((char*)menu+0x4c),menu->unknown_54_)))->UploadIndexBuffer((const void*)(0));
+    if (R(*(void**)((char*)menu+0x10),menu->unknown_18_) != 0)
     {
-        void* var6 = *(void**)((char*)R(*(void**)((char*)arg0+0x10),arg0->unknown_18_) + 0x10);
-        SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)((char*)var6 + 0x28), IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)R(*(void**)((char*)arg0+0x10),arg0->unknown_18_)));
-        ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((YesNoWindow_020e2834*)R(*(void**)((char*)arg0+0x10),arg0->unknown_18_));
+        void* yesNoCanvasWindow = *(void**)((char*)R(*(void**)((char*)menu+0x10),menu->unknown_18_) + 0x10);
+        SetDisplayWindowEnabled_020e2cc4((DisplayWindow_020439b0*)((char*)yesNoCanvasWindow + 0x28), IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)R(*(void**)((char*)menu+0x10),menu->unknown_18_)));
+        ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834((YesNoWindow_020e2834*)R(*(void**)((char*)menu+0x10),menu->unknown_18_));
     }
-    if (R(*(void**)((char*)arg0+0xc),arg0->unknown_14_) != 0)
-        CopyMenuLayoutBGScreenDataToVRAM_0207fd88((MenuLayout_0207fd88*)R(*(void**)((char*)arg0+0xc),arg0->unknown_14_));
+    if (R(*(void**)((char*)menu+0xc),menu->unknown_14_) != 0)
+        CopyMenuLayoutBGScreenDataToVRAM_0207fd88((MenuLayout_0207fd88*)R(*(void**)((char*)menu+0xc),menu->unknown_14_));
 }

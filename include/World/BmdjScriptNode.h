@@ -68,7 +68,7 @@ struct BMDJStruct_02013454 {
 
 struct GrottoTile_02013490 {
     BMDJStruct_02013454* pBMDJStruct_0_;
-    TileFeaturePlacementData unknown_4_;
+    TileFeaturePlacementData featurePlacement_4_;
     Matrix3x3 rotation_14_;
     int rotationAngle_38_;
     Vector3i position_3c_;
@@ -81,5 +81,5 @@ extern "C" void func_0201f01c(Struct_02018b34* arg0);
 extern "C" void func_0201aedc(Zone3D* arg0);
 extern "C" TileFeaturePlacementData* func_0201e434(Struct_020134e0* arg0, const char* arg1);
 extern "C" TileFeaturePlacementData* func_02019f24(TileFeaturePlacementData* arg0, const TileFeaturePlacementData* arg1);
-extern "C" int func_02019728(Zone3D* arg0, int arg1, Struct_020134e0* arg2, TileFeaturePlacementData* arg3, FloorMap* arg4);
+extern "C" int BuildGrottoTileMap_02019728(Zone3D* zone, int floor, Struct_020134e0* zoneFeaturesOverride, TileFeaturePlacementData* featurePlacements, FloorMap* floorMapOverride);
 

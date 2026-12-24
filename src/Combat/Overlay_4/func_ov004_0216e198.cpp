@@ -5,7 +5,7 @@
 
 extern "C" void SetTitleIdleTimeoutEnabled_02012028(void* gameState, unsigned char isEnabled);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
-extern "C" int func_020ab5d4(void* arg0, int arg1, int arg2, void* arg3);
+extern "C" int LoadSaveSummary_020ab5d4(void* saveProgress, int arg1, int arg2, void* playTime);
 
 struct Struct_ov004_02171034 {
     unsigned char unknown_0_;
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov004_0216e198(void) {
     }
     if (data_ov004_02171034[0].unknown_5_ == 1) {
         unsigned char var3[3];
-        if (func_020ab5d4(data_ov004_02171034[0].unknown_c_, 0, 0, var3) == 0) {
+        if (LoadSaveSummary_020ab5d4(data_ov004_02171034[0].unknown_c_, 0, 0, var3) == 0) {
             unsigned char var4 = var0->unknown_5cc8_;
             if (var4 == 0) {
                 data_ov004_02171034[0].unknown_5_ = 6;

@@ -43,13 +43,13 @@ struct Struct_ov008_021842a0_2 {
     char unknown_28_[0xa0 - 0x28];
     Struct_0201099c_3 unknown_a0_;
     char unknown_a8_[0xf0 - 0xa8];
-    BGLayer_02020cb8 unknown_f0_;
-    BGLayer_02020cb8 unknown_110_;
+    BGLayer_02020cb8 backgroundLayer_f0_;
+    BGLayer_02020cb8 textLayer_110_;
     Struct_02081870_2 unknown_130_;
     Struct_ov006_02158478 unknown_1ec_[6];
     int unknown_72c_;
     char unknown_730_[0xb12 - 0x730];
-    unsigned char unknown_b12_;
+    unsigned char loadStep_b12_;
     char unknown_b13_[0xb20 - 0xb13];
     int loadTaskId_b20_;
 };
@@ -58,82 +58,82 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8*, SafeAllocator*, int, unsigned int);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78*, TextWindow_0205cf78_2*, unsigned char);
 
-// USA: func_ov008_02188a54
-extern "C" ARM int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1) {
-    GameResources* var0 = GetGameResources();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    int var2 = arg0->unknown_b12_;
-    if (var2 == 0) {
+// USA: LoadBattleRecordsSubScreenBG_ov008_02188a54
+extern "C" ARM int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords) {
+    GameResources* gameResources = GetGameResources();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    int loadStep = battleRecords->loadStep_b12_;
+    if (loadStep == 0) {
 #if defined(jpn)
-        int var3 = 1;
-        if (arg1) var3 = 2;
-        const char* var4 = ((StringList*)(&arg0->unknown_a0_))->GetString(var3);
-        arg0->loadTaskId_b20_ = var1->QueueLoadFile(var4, 0);
+        int filenameId = 1;
+        if (isClearRecords) filenameId = 2;
+        const char* filename = ((StringList*)(&battleRecords->unknown_a0_))->GetString(filenameId);
+        battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(filename, 0);
 #else
-        int var5 = 1;
-        int var6 = 2;
-        if (arg1) {
-            var5 = 3;
-            var6 = 4;
+        int gp2PathId = 1;
+        int innerFilePathId = 2;
+        if (isClearRecords) {
+            gp2PathId = 3;
+            innerFilePathId = 4;
         }
-        const char* var7 = ((StringList*)(&arg0->unknown_a0_))->GetString(var6);
-        const char* var8 = ((StringList*)(&arg0->unknown_a0_))->GetString(var5);
-        arg0->loadTaskId_b20_ = var1->QueueLoadFileInGP2(var8, var7, 0);
+        const char* innerFilePath = ((StringList*)(&battleRecords->unknown_a0_))->GetString(innerFilePathId);
+        const char* gp2Path = ((StringList*)(&battleRecords->unknown_a0_))->GetString(gp2PathId);
+        battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFileInGP2(gp2Path, innerFilePath, 0);
 #endif
-        ++arg0->unknown_b12_;
+        ++battleRecords->loadStep_b12_;
     }
-    if (var2 == 1) {
-        if (IsBrightnessTransitionActive(var0)) return 0;
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&arg0->unknown_130_, 1);
-        ++arg0->unknown_b12_;
+    if (loadStep == 1) {
+        if (IsBrightnessTransitionActive(gameResources)) return 0;
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&battleRecords->unknown_130_, 1);
+        ++battleRecords->loadStep_b12_;
     }
-    if (var2 == 2) {
-        if (var1->GetTaskStatus(arg0->loadTaskId_b20_)) {
-            arg0->subBGAllocator_14_.Reset();
-            ((BGLayer*)(&arg0->unknown_f0_))->Reset();
-            ((BGLayer*)((unsigned char*)&arg0->unknown_f0_))->ConfigureTextMode(0);
-            arg0->unknown_f0_.isSubScreen_1c_0_ = 1;
-            arg0->unknown_f0_.bgIndex_1c_4_ = 0;
-            ((BGLayer*)(&arg0->unknown_f0_))->SetPriority(1);
-            ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_f0_))->SetOffset(0, 0);
-            ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_f0_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->subBGAllocator_14_));
-            ((BGLayer*)((BGLayer_0204af38*)&arg0->unknown_f0_))->AllocateSprites(1, (SafeAllocator*)(&arg0->subBGAllocator_14_));
-            ((BGLayer*)(&arg0->unknown_110_))->Reset();
-            ((BGLayer*)((unsigned char*)&arg0->unknown_110_))->ConfigureTextMode(0);
-            arg0->unknown_110_.isSubScreen_1c_0_ = 1;
-            arg0->unknown_110_.bgIndex_1c_4_ = 1;
-            ((BGLayer*)(&arg0->unknown_110_))->SetPriority(0);
-            ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_110_))->SetOffset(0, 0);
-            ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_110_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->subBGAllocator_14_));
-            void* var9;
-            void* var10;
-            unsigned int var11;
-            var1->GetLoadedFileByID(arg0->loadTaskId_b20_, &var10, &var11);
-            int var12 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var10));
-            int var13;
-            for (int var14 = 0; var14 < var12; ++var14) {
-                void* var15 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var10), var14, (const char**)(&var9), (unsigned int*)(&var13));
-                if (var15) {
-                    if (var14 == var12 - 1) ((BGLayer*)(&arg0->unknown_110_))->ProcessGraphicsFile((const void*)var15, (SafeAllocator*)(&arg0->subBGAllocator_14_), var13);
-                    else ((BGLayer*)(&arg0->unknown_f0_))->ProcessGraphicsFile((const void*)var15, (SafeAllocator*)(&arg0->subBGAllocator_14_), var13);
+    if (loadStep == 2) {
+        if (backgroundLoader->GetTaskStatus(battleRecords->loadTaskId_b20_)) {
+            battleRecords->subBGAllocator_14_.Reset();
+            ((BGLayer*)(&battleRecords->backgroundLayer_f0_))->Reset();
+            ((BGLayer*)((unsigned char*)&battleRecords->backgroundLayer_f0_))->ConfigureTextMode(0);
+            battleRecords->backgroundLayer_f0_.isSubScreen_1c_0_ = 1;
+            battleRecords->backgroundLayer_f0_.bgIndex_1c_4_ = 0;
+            ((BGLayer*)(&battleRecords->backgroundLayer_f0_))->SetPriority(1);
+            ((BGLayer*)((BGLayer_02020cb8_5*)&battleRecords->backgroundLayer_f0_))->SetOffset(0, 0);
+            ((BGLayer*)((BGLayer_0204b12c*)&battleRecords->backgroundLayer_f0_))->AllocateIndexBuffer((SafeAllocator*)(&battleRecords->subBGAllocator_14_));
+            ((BGLayer*)((BGLayer_0204af38*)&battleRecords->backgroundLayer_f0_))->AllocateSprites(1, (SafeAllocator*)(&battleRecords->subBGAllocator_14_));
+            ((BGLayer*)(&battleRecords->textLayer_110_))->Reset();
+            ((BGLayer*)((unsigned char*)&battleRecords->textLayer_110_))->ConfigureTextMode(0);
+            battleRecords->textLayer_110_.isSubScreen_1c_0_ = 1;
+            battleRecords->textLayer_110_.bgIndex_1c_4_ = 1;
+            ((BGLayer*)(&battleRecords->textLayer_110_))->SetPriority(0);
+            ((BGLayer*)((BGLayer_02020cb8_5*)&battleRecords->textLayer_110_))->SetOffset(0, 0);
+            ((BGLayer*)((BGLayer_0204b12c*)&battleRecords->textLayer_110_))->AllocateIndexBuffer((SafeAllocator*)(&battleRecords->subBGAllocator_14_));
+            void* bgFileName;
+            void* bgPacData;
+            unsigned int bgPacSize;
+            backgroundLoader->GetLoadedFileByID(battleRecords->loadTaskId_b20_, &bgPacData, &bgPacSize);
+            int bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPacData));
+            int bgFileSize;
+            for (int i = 0; i < bgFileCount; ++i) {
+                void* bgFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), i, (const char**)(&bgFileName), (unsigned int*)(&bgFileSize));
+                if (bgFileData) {
+                    if (i == bgFileCount - 1) ((BGLayer*)(&battleRecords->textLayer_110_))->ProcessGraphicsFile((const void*)bgFileData, (SafeAllocator*)(&battleRecords->subBGAllocator_14_), bgFileSize);
+                    else ((BGLayer*)(&battleRecords->backgroundLayer_f0_))->ProcessGraphicsFile((const void*)bgFileData, (SafeAllocator*)(&battleRecords->subBGAllocator_14_), bgFileSize);
                 }
             }
-            var1->RemoveTask(arg0->loadTaskId_b20_);
-            arg0->loadTaskId_b20_ = -1;
-            ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_f0_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 32, 24, 0xffff);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_f0_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BGLayer*)(&arg0->unknown_110_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_110_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            Struct_ov006_02158478* var16;
-            for (int var17 = 0; var17 < 6; ++var17) {
-                var16 = &arg0->unknown_1ec_[var17];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var16, &arg0->subBGAllocator_14_, arg0->unknown_72c_, 512);
-                var16->pBGLayer_4_ = &arg0->unknown_110_;
+            backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+            battleRecords->loadTaskId_b20_ = -1;
+            ((BGLayer*)((BGLayer_0204b8d0*)&battleRecords->backgroundLayer_f0_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 32, 24, 0xffff);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&battleRecords->backgroundLayer_f0_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BGLayer*)(&battleRecords->textLayer_110_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)&battleRecords->textLayer_110_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            Struct_ov006_02158478* textWindow;
+            for (int i = 0; i < 6; ++i) {
+                textWindow = &battleRecords->unknown_1ec_[i];
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, &battleRecords->subBGAllocator_14_, battleRecords->unknown_72c_, 512);
+                textWindow->pBGLayer_4_ = &battleRecords->textLayer_110_;
             }
-            arg0->unknown_130_.unknown_98_ = &arg0->unknown_110_;
-            arg0->unknown_130_.unknown_b2_ = 1;
-            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->unknown_130_, (TextWindow_0205cf78_2*)arg0->unknown_1ec_, 6);
-            arg0->unknown_b12_ = 0;
+            battleRecords->unknown_130_.unknown_98_ = &battleRecords->textLayer_110_;
+            battleRecords->unknown_130_.unknown_b2_ = 1;
+            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&battleRecords->unknown_130_, (TextWindow_0205cf78_2*)battleRecords->unknown_1ec_, 6);
+            battleRecords->loadStep_b12_ = 0;
             return 1;
         }
     }

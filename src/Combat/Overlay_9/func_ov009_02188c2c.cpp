@@ -83,7 +83,7 @@ extern "C" ARM void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov0
         itemCount = 0x42;
         pageCount = 1;
 #if defined(jpn)
-        index = menu->unknown1_d8c_;
+        index = menu->nameKeyIndex_d8c_;
 #else
         index = 0;
 #endif

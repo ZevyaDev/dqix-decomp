@@ -14,7 +14,7 @@ struct SoundEffectManager_02108760;
 struct TimedMessageQueue_020d7aa0_2;
 struct Struct_020a095c;
 
-extern "C" void func_ov002_0215b2c8(char *arg0);
+extern "C" void LoadFieldMenuItemSortList_ov002_0215b2c8(char *menu);
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
@@ -24,7 +24,7 @@ extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, i
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 *windowManager, int isVisible, int windowId);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" int IsTextWindowTouched_0205df38(void *windowManager, int windowId);
-extern "C" void func_ov002_0215b458(char *arg0, int arg1);
+extern "C" void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
@@ -44,8 +44,7 @@ extern "C" char gSoundEffectManager_02108760;
 
 #if defined(jpn)
 #define RG(u, j) (j)
-extern "C" void func_ov002_0215c618(char *arg0, int arg1);
-#define func_ov002_0215b458 func_ov002_0215c618
+extern "C" void SortBagItems_ov002_0215b458(char *arg0, int arg1);
 #else
 #define RG(u, j) (u)
 #endif
@@ -70,7 +69,7 @@ extern "C" ARM void UpdateEverydayItemsWindow_ov002_02162964(char *arg0) {
 #endif
         *(unsigned char *) (arg0 + RG(0x248d, 0x22bd)) = 0;
 #if !defined(jpn)
-        func_ov002_0215b2c8(arg0);
+        LoadFieldMenuItemSortList_ov002_0215b2c8(arg0);
 #endif
         CUR = 0;
         SEL = *(int *) (arg0 + CUR * 4 + RG(0x1c3c, 0x1b00));
@@ -104,7 +103,7 @@ extern "C" ARM void UpdateEverydayItemsWindow_ov002_02162964(char *arg0) {
             return;
         }
         if ((g_keyManager.TestKeysPressed(4) || IsTextWindowTouched_0205df38(OBJ, RG(0x28, 0x2b))) && CUR == LAST) {
-            func_ov002_0215b458(arg0, 0);
+            SortBagItems_ov002_0215b458(arg0, 0);
             return;
         }
         int var4 = 0;

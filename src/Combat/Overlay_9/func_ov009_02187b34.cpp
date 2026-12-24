@@ -105,7 +105,7 @@ struct Struct_ov009_021842a0_2 {
     Object3D wingsModel_878_;
     char camera_924_[0x2c8];
     char unknown_bec_[0xc58 - 0xbec];
-    signed char unknown_c58_;
+    signed char step_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
     int loadTaskIds_c5c_[3];

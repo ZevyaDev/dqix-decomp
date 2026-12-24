@@ -15,8 +15,8 @@
 
 struct Struct_ov006_021580b8 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
     unsigned char unknown_22_;
     char unknown_23_[2];
@@ -124,13 +124,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     Struct_ov006_02156e54_2 unknown_3b8_;
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
@@ -166,8 +166,8 @@ extern "C" ARM void func_ov006_021587d0(KrakPotMenu_ov006_02157a60* arg0)
             var2++;
             var3++;
         }
-        var5->unknown_14_ = var2 << 12;
-        var5->unknown_18_ = var3 << 12;
+        var5->positionX_14_ = var2 << 12;
+        var5->positionY_18_ = var3 << 12;
         var5->unknown_22_ = data_ov006_0215ffc0[var1];
         ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var5));
     }

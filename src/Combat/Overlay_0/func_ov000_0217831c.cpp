@@ -9,27 +9,27 @@ struct ItemTable_0201099c_10;
 struct PartyMember_02054000;
 struct Struct_ov000_0217831c {
     unsigned int unknown_0_;
-    const char* unknown_4_;
+    const char* pName_4_;
 };
 struct Struct_ov000_0217831c_2 {
     unsigned char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov000_0217831c_3 {
     unsigned char unknown_0_[0x26];
-    short unknown_26_[37];
-    signed char unknown_70_[0x48];
-    unsigned char unknown_b8_[0x48];
-    unsigned char unknown_100_[0xdc];
+    short itemIds_26_[37];
+    signed char partyOrder_70_[0x48];
+    unsigned char stringList_b8_[0x48];
+    unsigned char itemTable_100_[0xdc];
 #if defined(jpn)
-    unsigned char unknown_1dc_[0x1dc7];
+    unsigned char keyCursor_1dc_[0x1dc7];
 #else
-    unsigned char unknown_1dc_[0x1b8f];
+    unsigned char keyCursor_1dc_[0x1b8f];
 #endif
-    signed char unknown_1d6b_;
+    signed char memberListRow_1d6b_;
     unsigned char unknown_1d6c_[3];
-    signed char unknown_1d6f_;
+    signed char weaponListRow_1d6f_;
 };
 
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
@@ -48,60 +48,60 @@ extern "C" int AppendXOffsetTag_02041acc(char* buffer, int xOffset);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 
-// USA: func_ov000_0217831c
-extern "C" ARM void func_ov000_0217831c(Struct_ov000_0217831c_3* arg0, char* arg1)
+// USA: BuildBattleWeaponListText_ov000_0217831c
+extern "C" ARM void BuildBattleWeaponListText_ov000_0217831c(Struct_ov000_0217831c_3* battleUI, char* buffer)
 {
-    int var0;
-    int var1;
-    GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)arg0->unknown_1dc_, &var0, &var1);
-    signed char var2 = var0;
-    signed char var3 = var1;
-    struct Struct_0201099c_3* var4 = (struct Struct_0201099c_3*)arg0->unknown_b8_;
-    const char* var5 = ((StringList*)(var4))->GetString(0);
-    signed char var6 = arg0->unknown_1d6f_;
-    const char* var7 = ((StringList*)(var4))->GetString(5);
-    int var8 = 0;
-    signed char var9 = arg0->unknown_70_[arg0->unknown_1d6b_];
-    int var10 = -1;
-    GameState* var11 = GameState::GetInstance();
-    GameObject* var12 = GetPartyMemberBaseByIndex_0200ff1c(var11, var9);
-    struct Struct_ov000_0217831c_2* var13 = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)var12);
-    if (var13 != NULL) {
-        var10 = var13->unknown_18_;
+    int pageStartIndex;
+    int pageEndIndex;
+    GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)battleUI->keyCursor_1dc_, &pageStartIndex, &pageEndIndex);
+    signed char pageStart = pageStartIndex;
+    signed char pageEnd = pageEndIndex;
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)battleUI->stringList_b8_;
+    const char* separatorText = ((StringList*)(stringList))->GetString(0);
+    signed char weaponListRow = battleUI->weaponListRow_1d6f_;
+    const char* fallbackName = ((StringList*)(stringList))->GetString(5);
+    int entryIndex = 0;
+    signed char memberIndex = battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_];
+    int equippedItemId = -1;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    struct Struct_ov000_0217831c_2* weaponItemData = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)partyMember);
+    if (weaponItemData != NULL) {
+        equippedItemId = weaponItemData->itemId_18_;
     }
-    if (func_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg1, var6 - var2, 8, 5, 5, 5);
+    if (func_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(buffer, weaponListRow - pageStart, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var6 - var2);
-    for (signed char var14 = var2; var14 < var3; var14++) {
-        char var15[0x40];
-        __clear(var15, sizeof(var15));
-        int var16 = arg0->unknown_26_[var14];
-        struct Struct_ov000_0217831c* var17 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)arg0->unknown_100_, var16);
-        const char* var18 = var7;
-        if (var17 != NULL) {
+    AppendCursorTag_02041ea4(buffer, weaponListRow - pageStart);
+    for (signed char i = pageStart; i < pageEnd; i++) {
+        char entryText[0x40];
+        __clear(entryText, sizeof(entryText));
+        int itemId = battleUI->itemIds_26_[i];
+        struct Struct_ov000_0217831c* itemData = FindItemData_020dedd0((struct ItemTable_0201099c_10*)battleUI->itemTable_100_, itemId);
+        const char* itemName = fallbackName;
+        if (itemData != NULL) {
 #if defined(jpn)
-            var18 = var17->unknown_4_;
+            itemName = itemData->pName_4_;
 #else
-            char var19[0x100];
-            __clear(var19, sizeof(var19));
-            CopyCapitalizedText_0206819c(var17->unknown_4_, var19, 0);
-            var18 = var19;
+            char capitalizedName[0x100];
+            __clear(capitalizedName, sizeof(capitalizedName));
+            CopyCapitalizedText_0206819c(itemData->pName_4_, capitalizedName, 0);
+            itemName = capitalizedName;
 #endif
         }
-        if (var10 == var16) {
-            AppendText_02042058(var15, ((StringList*)(var4))->GetString(0x13));
+        if (equippedItemId == itemId) {
+            AppendText_02042058(entryText, ((StringList*)(stringList))->GetString(0x13));
 #if !defined(jpn)
-            AppendXOffsetTag_02041acc(var15, 3);
+            AppendXOffsetTag_02041acc(entryText, 3);
 #endif
         } else {
-            AppendXOffsetTag_02041acc(var15, 8);
+            AppendXOffsetTag_02041acc(entryText, 8);
         }
-        AppendText_02042058(var15, var18);
-        AppendMenuEntry_02041b70(arg1, var8, var15);
-        if (var14 != var3 - 1) {
-            AppendText_02042058(arg1, var5);
+        AppendText_02042058(entryText, itemName);
+        AppendMenuEntry_02041b70(buffer, entryIndex, entryText);
+        if (i != pageEnd - 1) {
+            AppendText_02042058(buffer, separatorText);
         }
-        var8++;
+        entryIndex++;
     }
 }

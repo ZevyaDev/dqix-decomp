@@ -6,14 +6,14 @@ struct Vector3i;
 
 struct Struct_020489e8 {
     char unknown_0_[0x41];
-    unsigned char unknown_41_0_ : 5;
+    unsigned char ownAlpha_41_0_ : 5;
     unsigned char unknown_41_5_ : 3;
 };
 
 struct Struct_020489e8_2 {
-    unsigned short unknown_0_;
+    unsigned short current_0_;
     unsigned short unknown_2_;
-    float unknown_4_;
+    float changePerTick_4_;
 };
 
 extern "C" void MoveCombatantAlongPath_02048f64(void* combatant);
@@ -24,41 +24,41 @@ extern "C" void func_0204a054(struct Struct_020489e8_3* arg0);
 
 struct Struct_020489e8_4 {
     char unknown_0_[0x10];
-    int unknown_10_[3];
+    int cellPosition_10_[3];
     char unknown_1c_[0x20 - 0x1c];
-    int unknown_20_;
+    int flags_20_;
 };
 
 struct Struct_020489e8_5 {
     char unknown_0_[0x44];
-    int unknown_44_[3];
+    int position_44_[3];
     char unknown_50_[0x54 - 0x50];
-    int unknown_54_;
+    int rotationY_54_;
     char unknown_58_[0x13c - 0x58];
     struct Struct_020489e8_4* pBattleState_13c_;
 };
 
-// USA: func_020489e8
-extern "C" ARM void func_020489e8(struct Struct_020489e8_5* arg0) {
-    func_02048144(arg0);
-    if (arg0->pBattleState_13c_ == NULL) return;
-    if (arg0->pBattleState_13c_->unknown_20_ & 1) {
-        *(Vector3i*)arg0->pBattleState_13c_->unknown_10_ = *(Vector3i const*)arg0->unknown_44_;
-        arg0->pBattleState_13c_->unknown_10_[1] = arg0->unknown_54_;
+// USA: UpdateCombatant_020489e8
+extern "C" ARM void UpdateCombatant_020489e8(struct Struct_020489e8_5* combatant) {
+    func_02048144(combatant);
+    if (combatant->pBattleState_13c_ == NULL) return;
+    if (combatant->pBattleState_13c_->flags_20_ & 1) {
+        *(Vector3i*)combatant->pBattleState_13c_->cellPosition_10_ = *(Vector3i const*)combatant->position_44_;
+        combatant->pBattleState_13c_->cellPosition_10_[1] = combatant->rotationY_54_;
     }
-    int var0 = 0.0f != ((struct Struct_020489e8_2*)((char*)arg0->pBattleState_13c_ + 0x60))->unknown_4_;
-    if (var0) {
-        GameState* var1 = GameState::GetInstance();
-        int var2 = var1->GetEffectiveDeltaTime();
-        int var3 = ((Object3D*)((struct Struct_020489e8*)arg0))->GetOwnAlpha();
-        ((AlphaTween*)(&((struct Struct_020489e8_2*)((char*)arg0->pBattleState_13c_ + 0x60))->unknown_0_))->SetCurrentValue((float)var3);
-        float var4 = ((AlphaTween*)((struct Struct_020489e8_2*)((char*)arg0->pBattleState_13c_ + 0x60)))->Advance(var2);
-        unsigned char var5 = (unsigned char)(int)var4;
-        ((struct Struct_020489e8*)arg0)->unknown_41_0_ = var5;
+    int isAlphaChanging = 0.0f != ((struct Struct_020489e8_2*)((char*)combatant->pBattleState_13c_ + 0x60))->changePerTick_4_;
+    if (isAlphaChanging) {
+        GameState* gameState = GameState::GetInstance();
+        int deltaTime = gameState->GetEffectiveDeltaTime();
+        int ownAlpha = ((Object3D*)((struct Struct_020489e8*)combatant))->GetOwnAlpha();
+        ((AlphaTween*)(&((struct Struct_020489e8_2*)((char*)combatant->pBattleState_13c_ + 0x60))->current_0_))->SetCurrentValue((float)ownAlpha);
+        float tweenedAlpha = ((AlphaTween*)((struct Struct_020489e8_2*)((char*)combatant->pBattleState_13c_ + 0x60)))->Advance(deltaTime);
+        unsigned char newAlpha = (unsigned char)(int)tweenedAlpha;
+        ((struct Struct_020489e8*)combatant)->ownAlpha_41_0_ = newAlpha;
     }
-    MoveCombatantAlongPath_02048f64(arg0);
-    UpdateCombatantSidestep_0204956c(arg0);
-    func_0204a054((struct Struct_020489e8_3*)arg0);
+    MoveCombatantAlongPath_02048f64(combatant);
+    UpdateCombatantSidestep_0204956c(combatant);
+    func_0204a054((struct Struct_020489e8_3*)combatant);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

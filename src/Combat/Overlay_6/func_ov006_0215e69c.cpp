@@ -108,7 +108,7 @@ struct MenuLayout_0207fdcc_2;
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215e69c_3* arg0);
-extern "C" void func_ov006_02153cbc(void* arg0, int arg1, int arg2, void* arg3);
+extern "C" void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, int madeRecipeId, int baseRecipeId, void* recipeList);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215e69c_4* arg1, int arg2);
 extern "C" void func_ov006_02158de0(Struct_ov006_0215e69c_3* arg0);
 extern "C" unsigned int* func_020d6c00(void);
@@ -235,9 +235,9 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
                 unsigned char page;
                 unsigned char pageCount;
                 if (menu->inline_ov006_0215e69c()) {
-                    func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_, menu->pRecipe_34_->recipeId_0_, menu->recipeList_14c_);
+                    RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_, menu->pRecipe_34_->recipeId_0_, menu->recipeList_14c_);
                 } else {
-                    func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
+                    RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
                 }
                 func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
                 page = menu->page_388_;
@@ -390,7 +390,7 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
         void** noun;
         unsigned char page;
         unsigned char pageCount;
-        func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
+        RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
         func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
         page = menu->page_388_;
         pageCount = menu->pageCount_389_;

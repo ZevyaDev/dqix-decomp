@@ -8,9 +8,9 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 
 struct Struct_020d7b04_2 {
 #if defined(jpn)
-    char unknown_0_[0x4f];
+    char text_0_[0x4f];
 #else
-    char unknown_0_[0x6f];
+    char text_0_[0x6f];
 #endif
     unsigned char unknown_6f_;
 };
@@ -41,9 +41,9 @@ extern "C" ARM void func_020d7e10(void *arg0, void *arg1, int arg2, int arg3, un
     const char *var1       = static_cast<const char *>(arg1);
     if (IsLocalWirelessHostDisconnected_ov017_021959b4()) return;
     unsigned int var2 = var0->unknown_150_0_;
-    if (var2 != 0 && arg4 != 0 && strcmp(var0->unknown_0_[0].unknown_0_, var1) == 0) return;
+    if (var2 != 0 && arg4 != 0 && strcmp(var0->unknown_0_[0].text_0_, var1) == 0) return;
     if (var2 < 3) {
-        strcpy(var0->unknown_0_[var2].unknown_0_, var1);
+        strcpy(var0->unknown_0_[var2].text_0_, var1);
         Struct_020d7b04_2 *var3 = &var0->unknown_0_[var0->unknown_150_0_];
         var3->unknown_6f_           = (var3->unknown_6f_ & ~QUEUE_STYLE_MASK) | (arg2 & QUEUE_STYLE_MASK);
         var3                  = &var0->unknown_0_[var0->unknown_150_0_];
@@ -65,7 +65,7 @@ extern "C" ARM void func_020d7e10(void *arg0, void *arg1, int arg2, int arg3, un
         }
     }
     if (var0->unknown_150_0_ >= 3) return;
-    strcpy(var0->unknown_0_[var0->unknown_150_0_].unknown_0_, var1);
+    strcpy(var0->unknown_0_[var0->unknown_150_0_].text_0_, var1);
     Struct_020d7b04_2 *var4 = &var0->unknown_0_[var0->unknown_150_0_];
     var4->unknown_6f_           = (var4->unknown_6f_ & ~QUEUE_STYLE_MASK) | (arg2 & QUEUE_STYLE_MASK);
     var4                  = &var0->unknown_0_[var0->unknown_150_0_];

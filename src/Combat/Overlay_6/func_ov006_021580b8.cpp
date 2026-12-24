@@ -37,8 +37,8 @@ struct KrakPotMenu_ov006_02157a60;
 
 struct Struct_ov006_021580b8 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
     unsigned char unknown_22_;
     char unknown_23_[2];
@@ -67,7 +67,7 @@ struct Struct_ov006_02156e54_2 {
 
 extern "C" int func_ov006_02158080(MenuLayout_0207fdcc_2*, int);
 extern "C" void func_ov006_02158054(void*, Struct_ov006_02158054*, int, int, unsigned char, unsigned char);
-extern "C" void func_ov006_02154a60(Struct_ov006_02154614*);
+extern "C" void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154614*);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" void ClearMenuLayoutBGScreenData_0207fcb8(MenuLayout_0207fcb8*);
 extern "C" void DrawMenuLayoutWindows_0207fd00(MenuLayout_0207fd00*);
@@ -166,13 +166,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     Struct_ov006_02156e54_2 unknown_3b8_;
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
@@ -187,14 +187,14 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
         if (func_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1))
         {
             func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[27], 2, 0x74, 0x66, 1);
-            if (arg0->unknown_42c_ > 0x1f)
+            if (arg0->blinkTimer_42c_ > 0x1f)
                 func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[28], 0x78, 0xb6, 0x63, 1);
         }
         else
         {
-            arg0->unknown_42c_ = 0;
+            arg0->blinkTimer_42c_ = 0;
         }
-        func_ov006_02154a60(arg0->unknown_10_);
+        DrawKrakPotItemSprites_ov006_02154a60(arg0->unknown_10_);
         ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_54_))->PrepareIndexBuffer((void*)(0));
         void* var0 = ((void*)((BGLayer*)((BGLayer_0204af14*)arg0->unknown_54_))->GetSprite(arg0->bgSpriteIndex_397_));
         if (var0 != 0)
@@ -231,7 +231,7 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
         FlushMenuLayoutBGScreenData_0207fd44((MenuLayout_0207fd44_2*)var3);
         if (arg0->unknown_394_ & 0x200)
         {
-            arg0->unknown_42c_ = 0;
+            arg0->blinkTimer_42c_ = 0;
             ((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->PlaySpriteAnimation(1);
             Struct_ov006_021580b8_2* var4 = ((Struct_ov006_021580b8_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->pSpriteList_28_))->GetSprite(0));
             if (var4 != 0)
@@ -278,8 +278,8 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
         Struct_ov006_021580b8* var9 = &arg0->pMetatiles_24_[17];
         if (var9 != 0)
         {
-            var9->unknown_14_ = (var7 + 4) << 12;
-            var9->unknown_18_ = (var8 + 4) << 12;
+            var9->positionX_14_ = (var7 + 4) << 12;
+            var9->positionY_18_ = (var8 + 4) << 12;
             var9->unknown_22_ = 0x32;
             var9->unknown_26_ = 1;
             ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawMetatile((OBJSpriteSet::Metatile*)(var9));

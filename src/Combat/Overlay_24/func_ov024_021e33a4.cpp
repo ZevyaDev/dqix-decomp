@@ -6,11 +6,11 @@
 struct Struct_ov024_021dbd84_6;
 struct ActionRunner_ov024_021e2bd0;
 struct Struct_ov024_021da670_6;
-struct Struct_ov004_02159fcc { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
+struct Struct_ov004_02159fcc { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char isCriticalHit_1c_7_ : 1; };
 struct Struct_ov024_021e2bd0_3 { char unknown_0_[0xc]; Struct_ov004_02159fcc* pTarget_c_; Random* pBattle_10_; };
 struct Struct_ov024_021e2bd0_4 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     char unknown_18_[0x2f];
     unsigned char unknown_47_;
 };
@@ -20,7 +20,7 @@ struct Struct_ov024_021e303c {
     unsigned int unknown_14_7_ : 7;
     unsigned int unknown_15_6_ : 18;
 };
-union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; };
+union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
 
 extern "C" int func_0208830c(unsigned char*);
 extern "C" int SelectSleepMessage_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
@@ -41,7 +41,7 @@ extern "C" ARM unsigned long long func_ov024_021e33a4(Struct_ov024_021e2bd0_3* a
     if (!func_0208830c((unsigned char*)var0->currentStats_)) return 0;
     int var1 = NextRandomMax(arg0->pBattle_10_, 100);
     float var2 = 100.0f;
-    if (!arg0->pTarget_c_->unknown_1c_7_) {
+    if (!arg0->pTarget_c_->isCriticalHit_1c_7_) {
         int var3;
         if (arg1 >= 0 && arg1 <= 3) var3 = 1; else var3 = 0;
         if (var3) var2 = (float)arg3->unknown_14_7_;
@@ -52,8 +52,8 @@ extern "C" ARM unsigned long long func_ov024_021e33a4(Struct_ov024_021e2bd0_3* a
     int var4 = SelectSleepMessage_ov024_021e929c((Struct_ov024_021dbd84_6*)arg0, arg2, 1);
     Struct_ov024_021e2bd0_6 var5;
     var5.unknown_0_ = 0;
-    var5.unknown_4_ = 0;
-    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_14_, 0x10))
+    var5.highBits_4_ = 0;
+    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->statusFlags_14_, 0x10))
         SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x2b);
     int var6 = HasTension_ov024_021da998((Struct_ov024_021da670_6*)var0);
     SetSleep_02088338((unsigned char*)var0->currentStats_);

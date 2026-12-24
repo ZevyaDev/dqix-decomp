@@ -2,7 +2,7 @@
 #include "Resource/ActionDataTables.h"
 #include "GameState/GameState.h"
 
-extern "C" void func_ov000_021540fc(void*, int, int, int);
+extern "C" void CollectPartyMemberActionTargets_ov000_021540fc(void*, int, int, int);
 
 // USA: CollectPartyActionTargets_ov000_021540c8
 extern "C" ARM void CollectPartyActionTargets_ov000_021540c8(void* battle, void* action, int targetIndices) {
@@ -12,5 +12,5 @@ extern "C" ARM void CollectPartyActionTargets_ov000_021540c8(void* battle, void*
     int* actor = *(int**)(actionBytes + 0x10);
     unsigned short actorIndex = *(unsigned short*)((char*)actor + 0x20);
     unsigned short actionId = *(unsigned short*)(actionBytes + 0x0);
-    func_ov000_021540fc(battle, actorIndex, actionId, targetIndices);
+    CollectPartyMemberActionTargets_ov000_021540fc(battle, actorIndex, actionId, targetIndices);
 }

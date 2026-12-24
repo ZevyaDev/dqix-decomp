@@ -23,7 +23,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int GetHeldItemCount_02083994(struct PartyMemberData_02083994* memberData, int itemId);
 extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4* bag, int itemId, int count);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-extern "C" void func_ov002_0215b2c8(char* arg0);
+extern "C" void LoadFieldMenuItemSortList_ov002_0215b2c8(char* menu);
 
 // USA: func_ov002_0215a658
 #if defined(jpn)
@@ -103,6 +103,6 @@ extern "C" ARM void func_ov002_0215a658(char* arg0, int arg1) {
             }
         }
     }
-    func_ov002_0215b2c8(arg0);
+    LoadFieldMenuItemSortList_ov002_0215b2c8(arg0);
 }
 #endif

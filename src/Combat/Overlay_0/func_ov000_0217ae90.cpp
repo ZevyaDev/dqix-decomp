@@ -49,7 +49,7 @@ extern "C" {
 void GetZone3D_02012fe4();
 void* func_ov000_02174504(Struct_ov000_0217ab8c_2*);
 int func_ov000_0217c2a0(void*);int FindSavedActionIndex_ov000_0217aa78(void*,int,int);
-void func_ov000_0217c32c(void*);void func_ov000_02171c04(void*);
+void UpdatePanelUsableAbilities_ov000_0217c32c(void*);void func_ov000_02171c04(void*);
 }
 
 // USA: UpdatePanelCommandMenu_ov000_0217ae90
@@ -103,7 +103,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
             if(panel->abilityCount_84_){
                 commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=16;commandState->abilityIndex_16_=0;
                 if(memberData)commandState->abilityIndex_16_=FindSavedActionIndex_ov000_0217aa78(panel,panel->abilityCount_84_,1);
-                func_ov000_0217c32c(panel);
+                UpdatePanelUsableAbilities_ov000_0217c32c(panel);
                 return commandState->windowStack_8_[commandState->windowStackTop_10_];
             }else{
                 data_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;

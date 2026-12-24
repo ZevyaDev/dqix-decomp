@@ -39,10 +39,10 @@ struct Struct_021117ec_5
     unsigned short unknown_0_;
     unsigned long unknown_4_;
     unsigned long unknown_8_;
-    volatile int unknown_c_;
+    volatile int hasWoken_c_;
     unsigned long unknown_10_;
-    Struct_020cef0c* unknown_14_;
-    Struct_020cef0c* unknown_18_;
+    Struct_020cef0c* pWakeCallbacks_14_;
+    Struct_020cef0c* pSleepCallbacks_18_;
 };
 
 extern Struct_021117ec_5 gPowerControl_021117ec;
@@ -90,42 +90,42 @@ extern "C" unsigned long func_020ce614(int arg0);
 extern "C" unsigned long func_020ce45c(int arg0, int arg1);
 extern "C" unsigned long func_020ce7a4();
 
-// USA: func_020ce89c
-extern "C" ARM void func_020ce89c(int arg0, int arg1, unsigned short arg2)
+// USA: SleepUntilWoken_020ce89c
+extern "C" ARM void SleepUntilWoken_020ce89c(int wakeCauses, int arg1, unsigned short arg2)
 {
-    int var0;
-    int var1;
-    unsigned int var2;
-    int var3 = false;
+    int savedInterruptMaster;
+    int savedInterruptState;
+    unsigned int savedInterruptMask;
+    int isHaltNeeded = false;
     int var4;
     int var5;
-    unsigned long var6;
-    unsigned long var7;
-    int var8;
+    unsigned long mainDisplayControl;
+    unsigned long subDisplayControl;
+    int isScreenPowerOn;
 
-    func_020cef0c(gPowerControl_021117ec.unknown_18_);
+    func_020cef0c(gPowerControl_021117ec.pSleepCallbacks_18_);
 
-    var0 = inline_020ce89c();
-    var1 = DisableIRQInterrupts();
-    var2 = DisableSpecificInterrupts(IE_ALL);
+    savedInterruptMaster = inline_020ce89c();
+    savedInterruptState = DisableIRQInterrupts();
+    savedInterruptMask = DisableSpecificInterrupts(IE_ALL);
     SetSpecificInterruptsEnabled(IE_FIFO_RECV | (Is64BitTimerInitialized() ? IE_TIMER0 : 0));
-    SetIRQInterruptState(var1);
+    SetIRQInterruptState(savedInterruptState);
     inline_020ce89c_2();
 
-    if (arg0 & PM_TRIGGER_CARD)
+    if (wakeCauses & PM_TRIGGER_CARD)
     {
         if (BOOT_TYPE == BOOT_TYPE_MULTIBOOT)
-            arg0 &= ~PM_TRIGGER_CARD;
+            wakeCauses &= ~PM_TRIGGER_CARD;
     }
-    if (arg0 & PM_TRIGGER_CARTRIDGE)
+    if (wakeCauses & PM_TRIGGER_CARTRIDGE)
     {
         if (!func_020d135c())
-            arg0 &= ~PM_TRIGGER_CARTRIDGE;
+            wakeCauses &= ~PM_TRIGGER_CARTRIDGE;
     }
 
-    var6 = DISPCNT;
-    var7 = DISPCNTSUB;
-    var8 = func_020cede0();
+    mainDisplayControl = DISPCNT;
+    subDisplayControl = DISPCNTSUB;
+    isScreenPowerOn = func_020cede0();
     if (func_020ce810(&var4, &var5) != PM_SUCCESS)
         do
             BusyWait_020c976c(RETRY_WAIT_CYCLES);
@@ -136,37 +136,37 @@ extern "C" ARM void func_020ce89c(int arg0, int arg1, unsigned short arg2)
         while (func_020ce6d0(PM_LCD_ALL, PM_BACKLIGHT_OFF) != PM_SUCCESS);
 
     {
-        volatile unsigned long var9 = inline_020ce89c_4();
-        while (var9 == inline_020ce89c_4())
+        volatile unsigned long vblankCount = inline_020ce89c_4();
+        while (vblankCount == inline_020ce89c_4())
         {
         }
-        var9 = inline_020ce89c_4();
+        vblankCount = inline_020ce89c_4();
         DISPCNT = DISPCNT & ~0x30000;
         DISPCNTSUB = DISPCNTSUB & ~0x10000;
-        while (var9 == inline_020ce89c_4())
+        while (vblankCount == inline_020ce89c_4())
         {
         }
-        var9 = inline_020ce89c_4();
-        while (var9 == inline_020ce89c_4())
+        vblankCount = inline_020ce89c_4();
+        while (vblankCount == inline_020ce89c_4())
         {
         }
     }
 
-    gPowerControl_021117ec.unknown_c_ = false;
+    gPowerControl_021117ec.hasWoken_c_ = false;
     func_020ce45c(
-        (unsigned short)(arg0 | (var4 ? BACKLIGHT_RECOVER_TOP_ON : 0) | (var5 ? BACKLIGHT_RECOVER_BOTTOM_ON : 0)),
+        (unsigned short)(wakeCauses | (var4 ? BACKLIGHT_RECOVER_TOP_ON : 0) | (var5 ? BACKLIGHT_RECOVER_BOTTOM_ON : 0)),
         (unsigned short)(arg1 | arg2));
-    if (!gPowerControl_021117ec.unknown_c_)
+    if (!gPowerControl_021117ec.hasWoken_c_)
         do
             func_020c9bf0();
-        while (!gPowerControl_021117ec.unknown_c_);
+        while (!gPowerControl_021117ec.hasWoken_c_);
 
-    if ((arg0 & PM_TRIGGER_CARD) && (IF & IE_CARD_IREQ))
-        var3 = true;
+    if ((wakeCauses & PM_TRIGGER_CARD) && (IF & IE_CARD_IREQ))
+        isHaltNeeded = true;
 
-    if (!var3)
+    if (!isHaltNeeded)
     {
-        if (var8 == PM_LCD_POWER_ON)
+        if (isScreenPowerOn == PM_LCD_POWER_ON)
         {
             while (func_020ceba8(PM_LCD_POWER_ON, PM_LED_ON, true, true) != true)
             {
@@ -179,19 +179,19 @@ extern "C" ARM void func_020ce89c(int arg0, int arg1, unsigned short arg2)
                     BusyWait_020c976c(RETRY_WAIT_CYCLES);
                 while (func_020ce614(PM_LED_ON) != PM_SUCCESS);
         }
-        DISPCNT = var6;
-        DISPCNTSUB = var7;
+        DISPCNT = mainDisplayControl;
+        DISPCNTSUB = subDisplayControl;
     }
 
     BusyWait_020c976c(LCD_POWER_WAIT_CYCLES);
 
     DisableIRQInterrupts();
-    SetSpecificInterruptsEnabled(var2);
-    SetIRQInterruptState(var1);
-    inline_020ce89c_3(var0);
+    SetSpecificInterruptsEnabled(savedInterruptMask);
+    SetIRQInterruptState(savedInterruptState);
+    inline_020ce89c_3(savedInterruptMaster);
 
-    if (var3)
+    if (isHaltNeeded)
         func_020ce7a4();
 
-    func_020cef0c(gPowerControl_021117ec.unknown_14_);
+    func_020cef0c(gPowerControl_021117ec.pWakeCallbacks_14_);
 }

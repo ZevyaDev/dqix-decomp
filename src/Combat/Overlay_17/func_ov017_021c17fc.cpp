@@ -31,7 +31,7 @@ extern "C" void func_020a1df8(int arg0);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void func_ov012_021843d4(void* arg0);
 extern "C" void func_ov012_02184884(void* arg0, SafeAllocator* arg1);
-extern "C" int func_ov012_02184acc(void* arg0, unsigned int arg1);
+extern "C" int UpdateProfileMenu_ov012_02184acc(void* profileMenu, unsigned int ticks);
 extern "C" void func_ov012_02185af0(void* arg0);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov017_021a5530(char* arg0);
@@ -91,7 +91,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
         return;
     }
     if (task->step_1c_ == 1) {
-        if (func_ov012_02184acc(task->pProfileMenu_20_, gameState->GetTickCount())) {
+        if (UpdateProfileMenu_ov012_02184acc(task->pProfileMenu_20_, gameState->GetTickCount())) {
             task->step_1c_++;
         }
         return;

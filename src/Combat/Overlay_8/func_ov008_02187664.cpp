@@ -7,7 +7,7 @@
 
 #include "std_library_functions.h"
 
-extern "C" void func_ov008_02187708(void* arg0, void* arg1, int arg2);
+extern "C" void AppendBattleRecordsHeading_ov008_02187708(void* battleRecords, void* buffer, int clearRecords);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov008_02187664(Struct_ov008_02184a4c_13* arg0, int arg1
     arg0->unknown_1e5_ = 1;
     arg0->unknown_1e6_ = 1;
     memset(arg0->unknown_b8_, 0, LOW_REGION(0x800, 0x960));
-    func_ov008_02187708(arg0, arg0->unknown_b8_, arg1);
+    AppendBattleRecordsHeading_ov008_02187708(arg0, arg0->unknown_b8_, arg1);
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x130, arg0->unknown_b8_, 0, 0, 0, 0, 0);
 #else

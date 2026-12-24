@@ -160,7 +160,7 @@ struct Struct_ov000_02184220_3 { int unknown_0_; Struct_ov000_02160140_2* pBattl
 extern Struct_ov000_02184220_3 data_ov000_02184220;
 extern "C" void ResetZone_020134e0(void*);
 extern "C" void func_ov000_0216d2d0(void*);
-extern "C" void func_ov000_021723a8(void*, void*);
+extern "C" void InitBattleUI_ov000_021723a8(void*, void*);
 extern "C" void func_ov000_02168230(char*);
 extern "C" void InitEnemy_02048614(unsigned char*);
 extern "C" void func_ov000_02163b60(void*);
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov000_02160140(Struct_ov000_02160140_2* arg0) {
     arg0->unknown_5724_ = 0;
     ResetZone_020134e0(arg0->unknown_ec8_);
     func_ov000_0216d2d0(arg0->unknown_c18_);
-    func_ov000_021723a8(arg0->unknown_3760_, 0);
+    InitBattleUI_ov000_021723a8(arg0->unknown_3760_, 0);
     memset(arg0->unknown_54f4_, 0, 0x10);
     memset(arg0->unknown_5728_, 0, 0x30);
     for (int var0 = 0; var0 < 4; ++var0) arg0->unknown_eb8_[var0] = 0;

@@ -27,12 +27,12 @@ extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alig
 extern "C" int func_ov031_0221b9b0(void*);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 
-// USA: func_ov031_02227128
-extern "C" ARM void func_ov031_02227128(void) {
-    volatile unsigned short* var0 = (volatile unsigned short*)0x4000208;
-    unsigned short var1 = *var0;
-    (void)var1;
-    *var0 = 0;
+// USA: InitializeWifiSetupSystems_ov031_02227128
+extern "C" ARM void InitializeWifiSetupSystems_ov031_02227128(void) {
+    volatile unsigned short* interruptMasterEnable = (volatile unsigned short*)0x4000208;
+    unsigned short oldIME = *interruptMasterEnable;
+    (void)oldIME;
+    *interruptMasterEnable = 0;
     func_020c3898();
     *(volatile unsigned int*)0x4001000 &= ~0x10000;
     if (!Is64BitTimerInitialized()) {
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_02227128(void) {
     func_ov031_0223b324();
     func_ov031_0223cff0();
     func_ov031_0223bff8();
-    void* var2 = AllocateZeroedMemory_ov031_0223cf4c(0x700, 0x20);
-    func_ov031_0221b9b0(var2);
-    FreeAndClearPointer_ov031_0223cf70(&var2);
+    void* workBuffer = AllocateZeroedMemory_ov031_0223cf4c(0x700, 0x20);
+    func_ov031_0221b9b0(workBuffer);
+    FreeAndClearPointer_ov031_0223cf70(&workBuffer);
 }

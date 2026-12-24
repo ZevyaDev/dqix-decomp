@@ -2,7 +2,6 @@
 #if defined(jpn)
 #define REGION_MEMBER_SHORT_OFFSET 0x2a
 #define REGION_MENU_LEADING_SIZE 0x20
-#define func_ov014_02188330 func_ov014_02189234
 #else
 #define REGION_MEMBER_SHORT_OFFSET 0x36
 #define REGION_MENU_LEADING_SIZE 0x2c
@@ -10,7 +9,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int GetResources_0200fb8c(int* gameState);
-extern "C" void func_ov014_02188330(void* arg0);
+extern "C" void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(void* defeatedMonsterList);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 struct GameResources;
@@ -23,7 +22,7 @@ extern "C" ARM void func_ov014_02187b38(void* arg0) {
     unsigned char var1 = *((unsigned char*)arg0 + 0x17b);
     if (var1 == 0) {
         *(void**)((char*)arg0 + 0x5c) = (char*)arg0 + 0xe0;
-        func_ov014_02188330(arg0);
+        OpenDefeatedMonsterListHeaderWindow_ov014_02188330(arg0);
         *(short*)((char*)arg0 + 0x170) = 1;
         if (*(short*)((char*)arg0 + 0x172) < 0) {
             *(short*)((char*)arg0 + 0x172) = GetMenuLayoutWindowFirstSelectableTextId_02080468(*(void**)((char*)arg0 + 0xc0), *(short*)((char*)arg0 + 0x170));

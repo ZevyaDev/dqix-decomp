@@ -7,7 +7,7 @@ struct Struct_020d738c {
     unsigned short unknown_0_6_ : 10;
 };
 
-extern "C" void func_020d6f9c(void* arg0, int arg1, int arg2);
+extern "C" void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int combatantIndex, int effectId);
 
 // USA: func_020d738c
 extern "C" ARM void func_020d738c(void* arg0) {
@@ -37,23 +37,23 @@ extern "C" ARM void func_020d738c(void* arg0) {
             continue;
         }
         if (var5 & 2) {
-            func_020d6f9c(arg0, var2, 0);
+            SetCombatantStatusEffect_020d6f9c(arg0, var2, 0);
             continue;
         }
         if (var5 & 0x10) {
-            func_020d6f9c(arg0, var2, 1);
+            SetCombatantStatusEffect_020d6f9c(arg0, var2, 1);
             continue;
         }
         if (var5 & 8) {
-            func_020d6f9c(arg0, var2, 3);
+            SetCombatantStatusEffect_020d6f9c(arg0, var2, 3);
             continue;
         }
         if (var5 & 0x20) {
-            func_020d6f9c(arg0, var2, 4);
+            SetCombatantStatusEffect_020d6f9c(arg0, var2, 4);
             continue;
         }
         if ((var5 & 0x80000) && var6 == 6) {
-            func_020d6f9c(arg0, var2, 2);
+            SetCombatantStatusEffect_020d6f9c(arg0, var2, 2);
         }
     }
 }

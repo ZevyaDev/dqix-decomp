@@ -42,7 +42,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760 __attribute__((a
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void func_ov006_02158cfc(Struct_ov006_02158cfc_2*, Struct_ov006_02158cfc*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
-extern "C" void func_ov006_0215f7e8(Struct_ov006_02158cfc_2*);
+extern "C" void DrawRecipeListPage_ov006_0215f7e8(Struct_ov006_02158cfc_2*);
 extern "C" void func_ov006_0215fcf0(Struct_ov006_02158cfc_2*);
 
 // USA: func_ov006_02159c64
@@ -71,6 +71,6 @@ extern "C" ARM void func_ov006_02159c64(Struct_ov006_02158cfc_2* arg0) {
     func_ov006_02158cfc(arg0, var0);
     arg0->unknown_36a_ = var4 + 0x29;
     ClearMenuLayoutWindowHighlights_020804fc(arg0->unknown_14_, 9);
-    func_ov006_0215f7e8(arg0);
+    DrawRecipeListPage_ov006_0215f7e8(arg0);
     func_ov006_0215fcf0(arg0);
 }

@@ -50,7 +50,7 @@ extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void func_ov000_021781f8(struct Struct_ov000_02178074_2* arg0, struct Struct_ov000_02178074_3* arg1);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(struct Struct_ov000_02178074_2* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217831c(struct Struct_ov000_02178074_2* arg0, void* arg1);
+extern "C" void BuildBattleWeaponListText_ov000_0217831c(struct Struct_ov000_02178074_2* battleUI, void* buffer);
 extern "C" void func_ov000_02176210(struct Struct_ov000_02178074* arg0, int arg1, int arg2);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_02178074* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov000_02178074(struct Struct_ov000_02178074_2* arg0, st
 #else
     memset(var4, 0, 0x960);
 #endif
-    func_ov000_0217831c(arg0, var4);
+    BuildBattleWeaponListText_ov000_0217831c(arg0, var4);
     int var5 = (var3 > 1) ? 1 : 0;
 #if defined(jpn)
     OpenTextWindow_0205d304(&arg0->unknown_188_, var4, 0, 0, var5, 1, 0);

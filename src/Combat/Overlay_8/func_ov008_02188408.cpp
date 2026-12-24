@@ -52,30 +52,30 @@ extern char gProfileTitleFileNameFormat_ov008_0218b47c[];
 struct Struct_ov008_021843f8_2
 {
     char unknown_0_[0x10];
-    unsigned int unknown_10_0_ : 9;
-    unsigned int unknown_11_1_ : 14;
+    unsigned int accoladeCount_10_0_ : 9;
+    unsigned int completedGrottoCount_11_1_ : 14;
     unsigned int clearAccoladeId_12_7_ : 9;
 };
 
 struct Struct_ov008_02187278
 {
     unsigned int unknown_0_0_ : 14;
-    unsigned int unknown_1_6_ : 17;
+    unsigned int alchemyCount_1_6_ : 17;
     unsigned int unknown_3_7_ : 1;
     unsigned int unknown_4_0_ : 14;
-    unsigned int unknown_5_6_ : 17;
+    unsigned int battleVictoryCount_5_6_ : 17;
     unsigned int unknown_7_7_ : 1;
     unsigned int unknown_8_0_ : 7;
     unsigned int unknown_8_7_ : 7;
     unsigned int defeatedMonsterListCompletion_9_6_ : 7;
     unsigned int itemListCompletion_a_5_ : 7;
     unsigned int unknown_b_4_ : 4;
-    unsigned int unknown_c_0_ : 10;
-    unsigned int unknown_d_2_ : 14;
+    unsigned int accoladeCount_c_0_ : 10;
+    unsigned int completedGrottoCount_d_2_ : 14;
     unsigned int wardrobeCompletion_f_0_ : 7;
     unsigned int unknown_f_7_ : 1;
-    unsigned int unknown_10_0_ : 9;
-    unsigned int unknown_11_1_ : 14;
+    unsigned int completedQuestCount_10_0_ : 9;
+    unsigned int canvassedGuestCount_11_1_ : 14;
     unsigned int alchenomiconCompletion_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
 };

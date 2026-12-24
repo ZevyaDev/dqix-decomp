@@ -21,83 +21,83 @@ extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources *gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 
 struct Struct_ov002_02154230 {
-    short unknown_0_;
-    signed char unknown_2_;
-    unsigned char unknown_3_;
-    signed char unknown_4_[4];
+    short actionId_0_;
+    signed char casterIndex_2_;
+    unsigned char targetCount_3_;
+    signed char targetIndices_4_[4];
 };
 
 struct Struct_ov002_02154230_2 {
-    unsigned char unknown_0_;
+    unsigned char result_0_;
     unsigned char unknown_1_;
-    short unknown_2_;
-    unsigned char unknown_4_;
+    short amount_2_;
+    unsigned char isReplyPending_4_;
     unsigned char unknown_5_;
 };
 
-// USA: func_ov002_02154230
-extern "C" ARM int func_ov002_02154230(char *arg0, struct Struct_ov002_02154230 *arg1, int arg2, int arg3) {
-    if (arg1 == NULL) return 0;
-    if (arg2 == 0) return 0;
-    GameState *var0                  = GameState::GetInstance();
-    GameResources *var1             = GetGameResources();
-    Party_02048150 *var2 = (Party_02048150 *) GetParty_02010828(var0);
-    int *var3                       = func_0202ae18();
-    struct Struct_ov002_02154230_2 *var4       = (struct Struct_ov002_02154230_2 *) ((char *) arg1 + 8);
-    unsigned char var5              = 0;
-    if (arg3) var4 = (struct Struct_ov002_02154230_2 *) ((char *) arg1 + 0x20);
-    for (int var6 = 0; var6 < 4; var6++) {
-        func_ov002_02153e90((char *) &var4[var6]);
+// USA: ReviveFieldActionTargets_ov002_02154230
+extern "C" ARM int ReviveFieldActionTargets_ov002_02154230(char *actionContext, struct Struct_ov002_02154230 *request, int actionData, int isAddedEffect) {
+    if (request == NULL) return 0;
+    if (actionData == 0) return 0;
+    GameState *gameState                  = GameState::GetInstance();
+    GameResources *gameResources             = GetGameResources();
+    Party_02048150 *party = (Party_02048150 *) GetParty_02010828(gameState);
+    int *wireless                       = func_0202ae18();
+    struct Struct_ov002_02154230_2 *results       = (struct Struct_ov002_02154230_2 *) ((char *) request + 8);
+    unsigned char isAnyRevived              = 0;
+    if (isAddedEffect) results = (struct Struct_ov002_02154230_2 *) ((char *) request + 0x20);
+    for (int i = 0; i < 4; i++) {
+        func_ov002_02153e90((char *) &results[i]);
     }
-    for (int var7 = 0; var7 < arg1->unknown_3_; var7++) {
-        struct Struct_ov002_02154230_2 *var8 = &var4[var7];
-        int var9                  = arg1->unknown_4_[var7];
-        if (!IsInParty_02086ef0(var2, var9)) var8->unknown_4_ = 1;
-        if (!func_ov002_02154a6c(arg0, var9, arg1->unknown_2_)) {
-            var8->unknown_0_ = 1;
+    for (int i = 0; i < request->targetCount_3_; i++) {
+        struct Struct_ov002_02154230_2 *effectResult = &results[i];
+        int targetIndex                  = request->targetIndices_4_[i];
+        if (!IsInParty_02086ef0(party, targetIndex)) effectResult->isReplyPending_4_ = 1;
+        if (!func_ov002_02154a6c(actionContext, targetIndex, request->casterIndex_2_)) {
+            effectResult->result_0_ = 1;
             continue;
         }
-        if (func_ov002_02154b94(arg0, var9)) {
-            var8->unknown_0_ = 2;
+        if (func_ov002_02154b94(actionContext, targetIndex)) {
+            effectResult->result_0_ = 2;
             continue;
         }
-        if (HasPartyMemberHP_ov002_02154a34(arg0, var9)) continue;
-        int var10       = 0;
-        unsigned char var11 = 0;
-        GameObject *var12    = GetPartyMemberBaseByIndex_0200ff1c(var0, var9);
-        if (var12 == NULL) continue;
-        if (arg1->unknown_0_ == 0x27) {
-            var11     = 1;
-            var10 = var12->baseStats_->primaryStats.maxHP / 2;
-            if (var12->baseStats_->primaryStats.maxHP % 2) var10++;
-        } else if (arg1->unknown_0_ == 0x26) {
-            var11       = 0;
-            int var13 = func_ov002_02153be0(arg0, arg2, arg1->unknown_2_);
-            if (NextRandomMax(GetBTRandom(), 100) < var13) {
-                var11     = 1;
-                int var14  = var12->baseStats_->primaryStats.maxHP * (var13 - 25);
-                var10 = var14 / 100;
-                if (var14 % 100) var10++;
+        if (HasPartyMemberHP_ov002_02154a34(actionContext, targetIndex)) continue;
+        int restoredHP       = 0;
+        unsigned char isRevived = 0;
+        GameObject *target    = GetPartyMemberBaseByIndex_0200ff1c(gameState, targetIndex);
+        if (target == NULL) continue;
+        if (request->actionId_0_ == 0x27) {
+            isRevived     = 1;
+            restoredHP = target->baseStats_->primaryStats.maxHP / 2;
+            if (target->baseStats_->primaryStats.maxHP % 2) restoredHP++;
+        } else if (request->actionId_0_ == 0x26) {
+            isRevived       = 0;
+            int successChance = func_ov002_02153be0(actionContext, actionData, request->casterIndex_2_);
+            if (NextRandomMax(GetBTRandom(), 100) < successChance) {
+                isRevived     = 1;
+                int scaledHP  = target->baseStats_->primaryStats.maxHP * (successChance - 25);
+                restoredHP = scaledHP / 100;
+                if (scaledHP % 100) restoredHP++;
             }
-        } else if (arg1->unknown_0_ == 0x197) {
-            var11     = 1;
-            var10 = 999;
+        } else if (request->actionId_0_ == 0x197) {
+            isRevived     = 1;
+            restoredHP = 999;
         }
-        if (!var11) continue;
-        var8->unknown_0_ = 3;
-        if (var8->unknown_4_) {
-            var8->unknown_2_ = var10;
-            var8->unknown_0_  = 3;
+        if (!isRevived) continue;
+        effectResult->result_0_ = 3;
+        if (effectResult->isReplyPending_4_) {
+            effectResult->amount_2_ = restoredHP;
+            effectResult->result_0_  = 3;
         } else {
-            RevivePartyMember_02048150(var12, var10, 1);
+            RevivePartyMember_02048150(target, restoredHP, 1);
         }
-        if (IsLocalWirelessOn_0202b7d8(var3) && IsInParty_02086ef0(var2, var9)) {
-            QueuePartyMemberStatusPacket_ov017_021c9e00(var9, 1, 0, 1);
+        if (IsLocalWirelessOn_0202b7d8(wireless) && IsInParty_02086ef0(party, targetIndex)) {
+            QueuePartyMemberStatusPacket_ov017_021c9e00(targetIndex, 1, 0, 1);
         }
-        if (IsInParty_02086ef0(var2, var9)) {
-            RebuildFieldPartyOrder_ov017_02191108(var1, 1, 1, 1, 1);
+        if (IsInParty_02086ef0(party, targetIndex)) {
+            RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
         }
-        var5 = 1;
+        isAnyRevived = 1;
     }
-    return var5;
+    return isAnyRevived;
 }

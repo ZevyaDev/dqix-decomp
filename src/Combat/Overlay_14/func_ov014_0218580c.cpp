@@ -36,14 +36,14 @@ struct Struct_ov006_0215b7e8 {
     short unknown_10_;
     short unknown_12_;
     short unknown_14_;
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
     unsigned char unknown_17_;
 };
 
 struct Struct_ov006_021580b8 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[6];
     unsigned char unknown_22_;
     char unknown_23_[2];
@@ -58,21 +58,21 @@ struct PacEntry_02020aec;
 
 struct Struct_ov014_02184dcc {
     void** unknown_0_;
-    Struct_ov008_02188d74* unknown_4_;
-    Struct_ov006_021580b8* unknown_8_;
+    Struct_ov008_02188d74* pSpriteSet_4_;
+    Struct_ov006_021580b8* pButtonIcons_8_;
     char unknown_c_[0x3c - 0xc];
     SafeAllocator* unknown_3c_;
     void* pModelObject_40_;
-    void* unknown_44_;
+    void* pCamera_44_;
     char unknown_48_[0x58 - 0x48];
-    void* unknown_58_;
+    void* pLayout_58_;
     char unknown_5c_[0x6c - 0x5c];
-    int unknown_6c_;
+    int loadTaskId_6c_;
     int unknown_70_;
     int animationIndex_74_;
     int unknown_78_;
-    unsigned char unknown_7c_;
-    unsigned char unknown_7d_;
+    unsigned char state_7c_;
+    unsigned char loadStep_7d_;
     unsigned char unknown_7e_;
     unsigned char step_7f_;
     unsigned char textPage_80_;
@@ -81,7 +81,7 @@ struct Struct_ov014_02184dcc {
 
 struct Struct_ov014_02189800 {
     char unknown_0_[0xc];
-    void* unknown_c_;
+    void* pPreviousCamera_c_;
 };
 extern Struct_ov014_02189800 data_ov014_02189800;
 extern char data_ov014_02189692[];
@@ -105,103 +105,103 @@ extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
     {                                                                   \
         Struct_ov006_0215b7e8* element = func_ov014_021842a0(layout, id);       \
         if (element != NULL)                                            \
-            element->unknown_16_ &= ~1;                                      \
+            element->flags_16_ &= ~1;                                      \
     }
 
-// USA: func_ov014_0218580c
-extern "C" ARM void func_ov014_0218580c(Struct_ov014_02184dcc* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_7d_ == 0) {
+// USA: LoadMonsterPageGraphics_ov014_0218580c
+extern "C" ARM void LoadMonsterPageGraphics_ov014_0218580c(Struct_ov014_02184dcc* monsterPage) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (monsterPage->loadStep_7d_ == 0) {
         BG1CNT = (BG1CNT & (BGCNT_MASK_PRIORITY | BGCNT_MASK_MOSAIC)) | (0x1f << 8);
-        arg0->flags_81_ |= 0x10;
-        arg0->unknown_7d_++;
+        monsterPage->flags_81_ |= 0x10;
+        monsterPage->loadStep_7d_++;
     }
 
-    if (arg0->unknown_7d_ == 1) {
-        ResetLayout_ov023_021e20c0(arg0->unknown_58_);
-        arg0->unknown_6c_ = var0->QueueLoadFile(data_ov014_02189692, NULL);
-        arg0->unknown_7d_++;
+    if (monsterPage->loadStep_7d_ == 1) {
+        ResetLayout_ov023_021e20c0(monsterPage->pLayout_58_);
+        monsterPage->loadTaskId_6c_ = backgroundLoader->QueueLoadFile(data_ov014_02189692, NULL);
+        monsterPage->loadStep_7d_++;
     }
 
-    if (arg0->unknown_7d_ == 2 && var0->GetTaskStatus(arg0->unknown_6c_)) {
-        void* var1;
-        unsigned int var2;
-        var0->GetLoadedFileByID(arg0->unknown_6c_, &var1, &var2);
-        if (var1 != NULL) {
-            SafeAllocator* var3 = arg0->unknown_3c_;
-            var3[3].Reset();
-            LoadLayout_ov023_021e20f0(arg0->unknown_58_, &var3[3], var1, var2);
-            HIDE_ELEMENT(arg0->unknown_58_, 1);
+    if (monsterPage->loadStep_7d_ == 2 && backgroundLoader->GetTaskStatus(monsterPage->loadTaskId_6c_)) {
+        void* layoutFile;
+        unsigned int layoutFileSize;
+        backgroundLoader->GetLoadedFileByID(monsterPage->loadTaskId_6c_, &layoutFile, &layoutFileSize);
+        if (layoutFile != NULL) {
+            SafeAllocator* allocators = monsterPage->unknown_3c_;
+            allocators[3].Reset();
+            LoadLayout_ov023_021e20f0(monsterPage->pLayout_58_, &allocators[3], layoutFile, layoutFileSize);
+            HIDE_ELEMENT(monsterPage->pLayout_58_, 1);
         }
-        var0->RemoveTask(arg0->unknown_6c_);
-        arg0->unknown_6c_ = -1;
-        arg0->unknown_6c_ = var0->QueueLoadFile(data_ov014_021896a7, NULL);
-        arg0->unknown_7d_++;
+        backgroundLoader->RemoveTask(monsterPage->loadTaskId_6c_);
+        monsterPage->loadTaskId_6c_ = -1;
+        monsterPage->loadTaskId_6c_ = backgroundLoader->QueueLoadFile(data_ov014_021896a7, NULL);
+        monsterPage->loadStep_7d_++;
     }
 
-    if (arg0->unknown_7d_ == 3 && var0->GetTaskStatus(arg0->unknown_6c_)) {
-        void* var4;
-        void* var5;
-        unsigned int var6;
-        int var7;
-        var0->GetLoadedFileByID(arg0->unknown_6c_, &var5, &var6);
-        int var8 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var5));
-        arg0->unknown_3c_[5].Reset();
-        for (int var9 = 0; var9 < var8; var9++) {
-            void* var10 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var5), var9, (const char**)(&var4), (unsigned int*)(&var7));
-            if (var10 != NULL)
-                ((OBJSpriteSet*)(arg0->unknown_4_))->LoadFromNitroFile((void*)(var10), var7, (SafeAllocator*)(&arg0->unknown_3c_[5]));
+    if (monsterPage->loadStep_7d_ == 3 && backgroundLoader->GetTaskStatus(monsterPage->loadTaskId_6c_)) {
+        void* spriteFileName;
+        void* spritePac;
+        unsigned int spritePacSize;
+        int spriteFileSize;
+        backgroundLoader->GetLoadedFileByID(monsterPage->loadTaskId_6c_, &spritePac, &spritePacSize);
+        int spriteFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePac));
+        monsterPage->unknown_3c_[5].Reset();
+        for (int i = 0; i < spriteFileCount; i++) {
+            void* spriteFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)spritePac), i, (const char**)(&spriteFileName), (unsigned int*)(&spriteFileSize));
+            if (spriteFile != NULL)
+                ((OBJSpriteSet*)(monsterPage->pSpriteSet_4_))->LoadFromNitroFile((void*)(spriteFile), spriteFileSize, (SafeAllocator*)(&monsterPage->unknown_3c_[5]));
         }
 
-        short var11 = 0;
-        short var12 = 0;
-        Struct_ov006_021580b8* var13;
-        HIDE_ELEMENT(arg0->unknown_58_, 0x1a);
-        GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_58_, 0x1a, &var11, &var12);
-        var13 = &arg0->unknown_8_[0];
-        var13->unknown_14_ = var11 << 12;
-        var13->unknown_18_ = var12 << 12;
-        var13->unknown_22_ = 0x21;
-        var13->unknown_26_ = 0;
-        HIDE_ELEMENT(arg0->unknown_58_, 0x1b);
-        GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_58_, 0x1b, &var11, &var12);
-        var13 = &arg0->unknown_8_[1];
-        var13->unknown_14_ = var11 << 12;
-        var13->unknown_18_ = var12 << 12;
-        var13->unknown_22_ = 0x22;
-        var13->unknown_26_ = 0;
-        GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_58_, 0x14, &var11, &var12);
-        var13 = &arg0->unknown_8_[2];
-        var13->unknown_14_ = var11 << 12;
-        var13->unknown_18_ = var12 << 12;
-        var13->unknown_22_ = 0x20;
-        var13->unknown_26_ = 0;
-        var0->RemoveTask(arg0->unknown_6c_);
-        arg0->unknown_6c_ = -1;
-        arg0->unknown_7d_++;
+        short elementX = 0;
+        short elementY = 0;
+        Struct_ov006_021580b8* buttonIcon;
+        HIDE_ELEMENT(monsterPage->pLayout_58_, 0x1a);
+        GetLayoutGroupFirstElementPosition_ov023_021e2bdc(monsterPage->pLayout_58_, 0x1a, &elementX, &elementY);
+        buttonIcon = &monsterPage->pButtonIcons_8_[0];
+        buttonIcon->positionX_14_ = elementX << 12;
+        buttonIcon->positionY_18_ = elementY << 12;
+        buttonIcon->unknown_22_ = 0x21;
+        buttonIcon->unknown_26_ = 0;
+        HIDE_ELEMENT(monsterPage->pLayout_58_, 0x1b);
+        GetLayoutGroupFirstElementPosition_ov023_021e2bdc(monsterPage->pLayout_58_, 0x1b, &elementX, &elementY);
+        buttonIcon = &monsterPage->pButtonIcons_8_[1];
+        buttonIcon->positionX_14_ = elementX << 12;
+        buttonIcon->positionY_18_ = elementY << 12;
+        buttonIcon->unknown_22_ = 0x22;
+        buttonIcon->unknown_26_ = 0;
+        GetLayoutGroupFirstElementPosition_ov023_021e2bdc(monsterPage->pLayout_58_, 0x14, &elementX, &elementY);
+        buttonIcon = &monsterPage->pButtonIcons_8_[2];
+        buttonIcon->positionX_14_ = elementX << 12;
+        buttonIcon->positionY_18_ = elementY << 12;
+        buttonIcon->unknown_22_ = 0x20;
+        buttonIcon->unknown_26_ = 0;
+        backgroundLoader->RemoveTask(monsterPage->loadTaskId_6c_);
+        monsterPage->loadTaskId_6c_ = -1;
+        monsterPage->loadStep_7d_++;
     }
 
-    if (arg0->unknown_7d_ == 4) {
+    if (monsterPage->loadStep_7d_ == 4) {
         BG0CNT = (BG0CNT & ~BGCNT_MASK_PRIORITY);
         BG1CNT = (BG1CNT & ~BGCNT_MASK_PRIORITY) | 1;
         BG2CNT = (BG2CNT & ~BGCNT_MASK_PRIORITY) | 2;
         BG3CNT = (BG3CNT & ~BGCNT_MASK_PRIORITY) | 3;
         DISPCNT = (DISPCNT & ~0x1f00) | (0x13 << 8);
-        GameState* var14 = GameState::GetInstance();
-        data_ov014_02189800.unknown_c_ = GetFollowCamera_020100f8((char*)var14);
-        InitFollowCamera_020a2010(arg0->unknown_44_);
-        SetCameraTarget_0202e5c8((unsigned char*)arg0->unknown_44_, 0, 0, 0);
-        SetCameraOrbit_0202e5d8(arg0->unknown_44_, 0, 0, 0xa000);
-        UpdateCamera_0202e0a4(arg0->unknown_44_);
-        DisableCameraFollow_020a27a0(arg0->unknown_44_);
-        SetCamera_020100c4(var14, (int)arg0->unknown_44_);
-        GameResources* var15 = GetGameResources();
-        SetFlags04(var15, 0x6093e);
-        ClearFlags04(var15, 0x20);
+        GameState* gameState = GameState::GetInstance();
+        data_ov014_02189800.pPreviousCamera_c_ = GetFollowCamera_020100f8((char*)gameState);
+        InitFollowCamera_020a2010(monsterPage->pCamera_44_);
+        SetCameraTarget_0202e5c8((unsigned char*)monsterPage->pCamera_44_, 0, 0, 0);
+        SetCameraOrbit_0202e5d8(monsterPage->pCamera_44_, 0, 0, 0xa000);
+        UpdateCamera_0202e0a4(monsterPage->pCamera_44_);
+        DisableCameraFollow_020a27a0(monsterPage->pCamera_44_);
+        SetCamera_020100c4(gameState, (int)monsterPage->pCamera_44_);
+        GameResources* gameResources = GetGameResources();
+        SetFlags04(gameResources, 0x6093e);
+        ClearFlags04(gameResources, 0x20);
         func_020c54a4(0, 0, 0, 0);
         Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
         LightingManager::GetInstance()->fogEnabled_ = false;
-        arg0->unknown_7c_ = 1;
-        arg0->unknown_7d_ = 0;
+        monsterPage->state_7c_ = 1;
+        monsterPage->loadStep_7d_ = 0;
     }
 }

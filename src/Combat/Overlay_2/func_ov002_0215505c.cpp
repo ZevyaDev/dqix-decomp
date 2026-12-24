@@ -15,7 +15,7 @@ struct BGLayer_02020cb8;
 struct SaveProgress_020a9ea4;
 
 struct Struct_ov002_0215505c {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char isUsableInField_0_0_ : 1;
     unsigned char unknown_0_1_ : 7;
 };
 
@@ -37,16 +37,16 @@ extern "C" void func_ov002_0215b814(char *arg0);
 
 extern "C" unsigned char data_ov002_0216d3ac;
 
-#define RESET(off) ((SafeAllocator *) (arg0 + (off)))->ResetAllocatorPointer()
-#define S16(off) (*(short *) (arg0 + (off)))
-#define S32(off) (*(int *) (arg0 + (off)))
-#define U8(off) (*(unsigned char *) (arg0 + (off)))
-#define S8(off) (*(signed char *) (arg0 + (off)))
+#define RESET(off) ((SafeAllocator *) (menu + (off)))->ResetAllocatorPointer()
+#define S16(off) (*(short *) (menu + (off)))
+#define S32(off) (*(int *) (menu + (off)))
+#define U8(off) (*(unsigned char *) (menu + (off)))
+#define S8(off) (*(signed char *) (menu + (off)))
 
-// USA: func_ov002_0215505c
-extern "C" ARM void func_ov002_0215505c(char *arg0) {
+// USA: InitFieldMenu_ov002_0215505c
+extern "C" ARM void InitFieldMenu_ov002_0215505c(char *menu) {
 #if defined(jpn)
-    unsigned char var0[4];
+    unsigned char partyOrder[4];
     RESET(0x7f0);
     RESET(0x7dc);
     RESET(0x7b4);
@@ -54,29 +54,29 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     RESET(0x7a0);
     RESET(0x78c);
     RESET(0x774);
-    ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)(arg0 + 0x768));
+    ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)(menu + 0x768));
     RESET(0x804);
-    ((StringList*)((struct StringTable_0201099c_14 *) (arg0 + 0x8)))->Reset();
+    ((StringList*)((struct StringTable_0201099c_14 *) (menu + 0x8)))->Reset();
     U8(0x30) = 0;
     U8(0x31) = 0;
-    SaveMainBGControl_02074af4(arg0 + 0x20);
+    SaveMainBGControl_02074af4(menu + 0x20);
     S32(0x34)                            = (*(volatile unsigned int *) 0x4000000 & 0x1f00) >> 8;
     *(volatile unsigned int *) 0x4000000 = (*(volatile unsigned int *) 0x4000000 & ~0x1f00) | 0x100;
-    for (int var1 = 0; var1 < 5; var1++) {
-        *(int *) (arg0 + var1 * 4 + 0x1a6c) = -1;
+    for (int i = 0; i < 5; i++) {
+        *(int *) (menu + i * 4 + 0x1a6c) = -1;
     }
-    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4 *) (arg0 + 0xe20));
-    for (int var2 = 0; var2 < 3; var2++) {
-        ((BGLayer*)((struct BGLayer_02020cb8 *) (arg0 + 0xedc + var2 * 0x20)))->Reset();
+    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4 *) (menu + 0xe20));
+    for (int i = 0; i < 3; i++) {
+        ((BGLayer*)((struct BGLayer_02020cb8 *) (menu + 0xedc + i * 0x20)))->Reset();
     }
-    for (int var3 = 0; var3 < 12; var3++) {
-        InitTextWindow_0204c684(arg0 + 0xf3c + var3 * 0xe0);
+    for (int i = 0; i < 12; i++) {
+        InitTextWindow_0204c684(menu + 0xf3c + i * 0xe0);
     }
     S32(0x19bc) = 0;
     S32(0x19c0) = 0;
-    for (int var4 = 0; var4 < 4; var4++) {
-        memset(arg0 + 0x19c8 + var4 * 0x10, 0, 4);
-        memset(arg0 + 0x1a08 + var4 * 0x18, 0, 4);
+    for (int i = 0; i < 4; i++) {
+        memset(menu + 0x19c8 + i * 0x10, 0, 4);
+        memset(menu + 0x1a08 + i * 0x18, 0, 4);
     }
     S32(0x1a68) = 0;
     S32(0x1a80) = 0;
@@ -90,8 +90,8 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     S32(0x1a9c) = 0;
     S32(0x1aa0) = 0;
     S32(0x1aa4) = 0;
-    for (int var5 = 0; var5 < 2; var5++) {
-        *(int *) (arg0 + var5 * 4 + 0x22c0) = 0;
+    for (int i = 0; i < 2; i++) {
+        *(int *) (menu + i * 4 + 0x22c0) = 0;
     }
     S16(0x1aa8)         = 0;
     S16(0x1aaa)         = -1;
@@ -157,56 +157,56 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     U8(0x1afa)          = 0;
     data_ov002_0216d3ac = 0;
     U8(0x1afb)          = 0;
-    for (int var6 = 0; var6 < 5; var6++) {
-        *(int *) (arg0 + var6 * 4 + 0x1b00) = -1;
+    for (int i = 0; i < 5; i++) {
+        *(int *) (menu + i * 4 + 0x1b00) = -1;
     }
-    for (int var7 = 0; var7 < 5; var7++) {
-        *(int *) (arg0 + var7 * 4 + 0x1b18) = -1;
+    for (int i = 0; i < 5; i++) {
+        *(int *) (menu + i * 4 + 0x1b18) = -1;
     }
-    for (int var8 = 0; var8 < 5; var8++) {
-        *(unsigned char *) (arg0 + var8 + 0x1b2c) = 0;
+    for (int i = 0; i < 5; i++) {
+        *(unsigned char *) (menu + i + 0x1b2c) = 0;
     }
     U8(0x1b31)                              = 0;
     U8(0x1b47)                              = 0;
     U8(0x1b48)                              = 0;
-    ((Struct_ov002_0215505c *) (arg0 + 0x1b49))->unknown_0_0_ = 0;
+    ((Struct_ov002_0215505c *) (menu + 0x1b49))->isUsableInField_0_0_ = 0;
     U8(0x1b3c)                              = 0;
     S32(0x1b38)                             = 0;
     U8(0x1b3d)                              = 2;
     U8(0x1b3e)                              = 0;
     U8(0x1b3f)                              = 0;
     S8(0x1b37)                              = 0;
-    GameState *var9                           = GameState::GetInstance();
-    S32(0x1afc)                             = GetOwnPartyOrder_02011494((char *) var9, var0);
-    for (int var10 = 0; var10 < S32(0x1afc); var10++) {
-        *(int *) (arg0 + var10 * 4 + 0x1b00) = var0[var10];
-        GameObject *var11                    = var9->GetPartyMemberByIndex(var0[var10]);
-        if (var11 != 0 && *(int *) ((char *) var11 + 0x1b8) == 0) {
-            *(unsigned char *) (arg0 + S8(0x1b37) + 0x1b32) = var0[var10];
+    GameState *gameState                           = GameState::GetInstance();
+    S32(0x1afc)                             = GetOwnPartyOrder_02011494((char *) gameState, partyOrder);
+    for (int i = 0; i < S32(0x1afc); i++) {
+        *(int *) (menu + i * 4 + 0x1b00) = partyOrder[i];
+        GameObject *member                    = gameState->GetPartyMemberByIndex(partyOrder[i]);
+        if (member != 0 && *(int *) ((char *) member + 0x1b8) == 0) {
+            *(unsigned char *) (menu + S8(0x1b37) + 0x1b32) = partyOrder[i];
             S8(0x1b37)++;
         }
     }
-    S32(0x1b14) = GetOwnPartyOrder_02011494((char *) var9, var0);
-    for (int var12 = 0; var12 < S32(0x1b14); var12++) {
-        *(int *) (arg0 + var12 * 4 + 0x1b18) = var0[var12];
+    S32(0x1b14) = GetOwnPartyOrder_02011494((char *) gameState, partyOrder);
+    for (int i = 0; i < S32(0x1b14); i++) {
+        *(int *) (menu + i * 4 + 0x1b18) = partyOrder[i];
     }
-    *(int *) (arg0 + S32(0x1b14) * 4 + 0x1b18) = 4;
+    *(int *) (menu + S32(0x1b14) * 4 + 0x1b18) = 4;
     S32(0x1b14) += 1;
     U8(0x1b87)        = 0;
     U8(0x22a8)        = 0;
     U8(0x22aa)        = 0;
-    char *var13           = func_0205ec34();
-    unsigned int var14 = (func_0206e384((unsigned char *) var13) << 16) | 0xffff;
+    char *flagManager           = func_0205ec34();
+    unsigned int unlockedTrickBits = (func_0206e384((unsigned char *) flagManager) << 16) | 0xffff;
     S32(0x22b0)       = 0;
-    for (int var15 = 0; var15 < 0x20; var15++) {
-        if (var14 & 1) {
-            short var16 = GetPartyTrickByListId_0206e3d4((int) var13, (short) (var15 + 1));
-            *(unsigned int *) (arg0 + 0x22b0) |= 1 << (var16 - 1);
+    for (int i = 0; i < 0x20; i++) {
+        if (unlockedTrickBits & 1) {
+            short partyTrick = GetPartyTrickByListId_0206e3d4((int) flagManager, (short) (i + 1));
+            *(unsigned int *) (menu + 0x22b0) |= 1 << (partyTrick - 1);
         }
-        var14 >>= 1;
+        unlockedTrickBits >>= 1;
     }
     U8(0x22b4) = 0;
-    memset(arg0 + 0x1b40, -1, 7);
+    memset(menu + 0x1b40, -1, 7);
     U8(0x22ab)  = 0;
     S32(0x22ac) = 0;
     U8(0x22b5)  = 0;
@@ -219,9 +219,9 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     U8(0x2351)  = 0;
     U8(0x2352)  = 0;
     U8(0x2353)  = 0;
-    memset(arg0 + 0x2354, 0, 0xc);
+    memset(menu + 0x2354, 0, 0xc);
     S32(0x2360) = 0;
-    CopyVolumeLevelsToMenu_ov002_0215b234(arg0);
+    CopyVolumeLevelsToMenu_ov002_0215b234(menu);
     RESET(0x774);
     RESET(0x78c);
     RESET(0x7a0);
@@ -229,9 +229,9 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     RESET(0x7c8);
     RESET(0x7dc);
     RESET(0x7f0);
-    ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4 *) (arg0 + 0x22c8));
-    for (unsigned char var17 = 0; var17 < 0x20; var17++) {
-        *(int *) (arg0 + var17 * 4 + 0x22d0) = 0;
+    ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4 *) (menu + 0x22c8));
+    for (unsigned char i = 0; i < 0x20; i++) {
+        *(int *) (menu + i * 4 + 0x22d0) = 0;
     }
     U8(0x2350)  = 0;
     S16(0x2370) = 0;
@@ -240,11 +240,11 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     func_ov016_0218b5c0(1, -1);
     U8(0x22be) = 0;
     U8(0x22bf) = 0;
-    func_ov002_0215b814(arg0);
+    func_ov002_0215b814(menu);
 #else
-    unsigned char var18[4];
-    InitNoun_020e46c4(arg0 + 8);
-    InitNoun_020e46c4(arg0 + 0x14);
+    unsigned char partyOrder[4];
+    InitNoun_020e46c4(menu + 8);
+    InitNoun_020e46c4(menu + 0x14);
     RESET(0x88c);
     RESET(0x878);
     RESET(0x850);
@@ -252,29 +252,29 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     RESET(0x83c);
     RESET(0x828);
     RESET(0x810);
-    ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)(arg0 + 0x804));
+    ClearItemSortList_ov023_021e1318((ItemSortList_ov002_0215505c_2*)(menu + 0x804));
     RESET(0x8a0);
-    ((StringList*)((struct StringTable_0201099c_14 *) (arg0 + 0x20)))->Reset();
+    ((StringList*)((struct StringTable_0201099c_14 *) (menu + 0x20)))->Reset();
     U8(0x48) = 0;
     U8(0x49) = 0;
-    SaveMainBGControl_02074af4(arg0 + 0x38);
+    SaveMainBGControl_02074af4(menu + 0x38);
     S32(0x4c)                            = (*(volatile unsigned int *) 0x4000000 & 0x1f00) >> 8;
     *(volatile unsigned int *) 0x4000000 = (*(volatile unsigned int *) 0x4000000 & ~0x1f00) | 0x100;
-    for (int var19 = 0; var19 < 5; var19++) {
-        *(int *) (arg0 + var19 * 4 + 0x1ba4) = -1;
+    for (int i = 0; i < 5; i++) {
+        *(int *) (menu + i * 4 + 0x1ba4) = -1;
     }
-    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4 *) (arg0 + 0x2c8 + 0xc00));
-    for (int var20 = 0; var20 < 3; var20++) {
-        ((BGLayer*)((struct BGLayer_02020cb8 *) (arg0 + 0x384 + 0xc00 + var20 * 0x20)))->Reset();
+    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4 *) (menu + 0x2c8 + 0xc00));
+    for (int i = 0; i < 3; i++) {
+        ((BGLayer*)((struct BGLayer_02020cb8 *) (menu + 0x384 + 0xc00 + i * 0x20)))->Reset();
     }
-    for (int var21 = 0; var21 < 12; var21++) {
-        InitTextWindow_0204c684(arg0 + 0x3e4 + 0xc00 + var21 * 0xe0);
+    for (int i = 0; i < 12; i++) {
+        InitTextWindow_0204c684(menu + 0x3e4 + 0xc00 + i * 0xe0);
     }
     S32(0x1a64) = 0;
     S32(0x1a68) = 0;
-    for (int var22 = 0; var22 < 4; var22++) {
-        memset(arg0 + 0xa70 + 0x1000 + var22 * 0x10, 0, 4);
-        memset(arg0 + 0xab0 + 0x1000 + var22 * 0x3c, 0, 4);
+    for (int i = 0; i < 4; i++) {
+        memset(menu + 0xa70 + 0x1000 + i * 0x10, 0, 4);
+        memset(menu + 0xab0 + 0x1000 + i * 0x3c, 0, 4);
     }
     S32(0x1ba0) = 0;
     S32(0x1bb8) = 0;
@@ -288,8 +288,8 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     S32(0x1bd4) = 0;
     S32(0x1bd8) = 0;
     S32(0x1bdc) = 0;
-    for (int var23 = 0; var23 < 2; var23++) {
-        *(int *) (arg0 + var23 * 4 + 0x2490) = 0;
+    for (int i = 0; i < 2; i++) {
+        *(int *) (menu + i * 4 + 0x2490) = 0;
     }
     S16(0x1be0)         = 0;
     S16(0x1be2)         = -1;
@@ -358,56 +358,56 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     data_ov002_0216d3ac = 0;
     U8(0x1c33)          = 0;
     U8(0x1c34)          = 0;
-    for (int var24 = 0; var24 < 5; var24++) {
-        *(int *) (arg0 + var24 * 4 + 0x1c3c) = -1;
+    for (int i = 0; i < 5; i++) {
+        *(int *) (menu + i * 4 + 0x1c3c) = -1;
     }
-    for (int var25 = 0; var25 < 5; var25++) {
-        *(int *) (arg0 + var25 * 4 + 0x1c54) = -1;
+    for (int i = 0; i < 5; i++) {
+        *(int *) (menu + i * 4 + 0x1c54) = -1;
     }
-    for (int var26 = 0; var26 < 5; var26++) {
-        *(unsigned char *) (arg0 + var26 + 0x1c68) = 0;
+    for (int i = 0; i < 5; i++) {
+        *(unsigned char *) (menu + i + 0x1c68) = 0;
     }
     U8(0x1c6d)                              = 0;
     U8(0x1c83)                              = 0;
     U8(0x1c84)                              = 0;
-    ((Struct_ov002_0215505c *) (arg0 + 0x1c85))->unknown_0_0_ = 0;
+    ((Struct_ov002_0215505c *) (menu + 0x1c85))->isUsableInField_0_0_ = 0;
     U8(0x1c78)                              = 0;
     S32(0x1c74)                             = 0;
     U8(0x1c79)                              = 2;
     U8(0x1c7a)                              = 0;
     U8(0x1c7b)                              = 0;
     S8(0x1c73)                              = 0;
-    GameState *var27                           = GameState::GetInstance();
-    S32(0x1c38)                             = GetOwnPartyOrder_02011494((char *) var27, var18);
-    for (int var28 = 0; var28 < S32(0x1c38); var28++) {
-        *(int *) (arg0 + var28 * 4 + 0x1c3c) = var18[var28];
-        GameObject *var29                    = var27->GetPartyMemberByIndex(var18[var28]);
-        if (var29 != 0 && *(int *) ((char *) var29 + 0x1c4) == 0) {
-            *(unsigned char *) (arg0 + S8(0x1c73) + 0x1c6e) = var18[var28];
+    GameState *gameState                           = GameState::GetInstance();
+    S32(0x1c38)                             = GetOwnPartyOrder_02011494((char *) gameState, partyOrder);
+    for (int i = 0; i < S32(0x1c38); i++) {
+        *(int *) (menu + i * 4 + 0x1c3c) = partyOrder[i];
+        GameObject *member                    = gameState->GetPartyMemberByIndex(partyOrder[i]);
+        if (member != 0 && *(int *) ((char *) member + 0x1c4) == 0) {
+            *(unsigned char *) (menu + S8(0x1c73) + 0x1c6e) = partyOrder[i];
             S8(0x1c73)++;
         }
     }
-    S32(0x1c50) = GetOwnPartyOrder_02011494((char *) var27, var18);
-    for (int var30 = 0; var30 < S32(0x1c50); var30++) {
-        *(int *) (arg0 + var30 * 4 + 0x1c54) = var18[var30];
+    S32(0x1c50) = GetOwnPartyOrder_02011494((char *) gameState, partyOrder);
+    for (int i = 0; i < S32(0x1c50); i++) {
+        *(int *) (menu + i * 4 + 0x1c54) = partyOrder[i];
     }
-    *(int *) (arg0 + S32(0x1c50) * 4 + 0x1c54) = 4;
+    *(int *) (menu + S32(0x1c50) * 4 + 0x1c54) = 4;
     S32(0x1c50) += 1;
     U8(0x1cc3)        = 0;
     U8(0x2478)        = 0;
     U8(0x247a)        = 0;
-    char *var31           = func_0205ec34();
-    unsigned int var32 = (func_0206e384((unsigned char *) var31) << 16) | 0xffff;
+    char *flagManager           = func_0205ec34();
+    unsigned int unlockedTrickBits = (func_0206e384((unsigned char *) flagManager) << 16) | 0xffff;
     S32(0x2480)       = 0;
-    for (int var33 = 0; var33 < 0x20; var33++) {
-        if (var32 & 1) {
-            short var34 = GetPartyTrickByListId_0206e3d4((int) var31, (short) (var33 + 1));
-            *(unsigned int *) (arg0 + 0x2480) |= 1 << (var34 - 1);
+    for (int i = 0; i < 0x20; i++) {
+        if (unlockedTrickBits & 1) {
+            short partyTrick = GetPartyTrickByListId_0206e3d4((int) flagManager, (short) (i + 1));
+            *(unsigned int *) (menu + 0x2480) |= 1 << (partyTrick - 1);
         }
-        var32 >>= 1;
+        unlockedTrickBits >>= 1;
     }
     U8(0x2484) = 0;
-    memset(arg0 + 0x7c + 0x1c00, -1, 7);
+    memset(menu + 0x7c + 0x1c00, -1, 7);
     U8(0x247b)  = 0;
     S32(0x247c) = 0;
     U8(0x2485)  = 0;
@@ -420,11 +420,11 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     U8(0x2521)  = 0;
     U8(0x2522)  = 0;
     U8(0x2523)  = 0;
-    memset(arg0 + 0x124 + 0x2400, 0, 0xc);
+    memset(menu + 0x124 + 0x2400, 0, 0xc);
     S32(0x2530) = 0;
     S32(0x2534) = 0;
     S32(0x2538) = 0;
-    CopyVolumeLevelsToMenu_ov002_0215b234(arg0);
+    CopyVolumeLevelsToMenu_ov002_0215b234(menu);
     RESET(0x810);
     RESET(0x828);
     RESET(0x83c);
@@ -432,9 +432,9 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     RESET(0x864);
     RESET(0x878);
     RESET(0x88c);
-    ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4 *) (arg0 + 0x98 + 0x2400));
-    for (unsigned char var35 = 0; var35 < 0x20; var35++) {
-        *(int *) (arg0 + var35 * 4 + 0x24a0) = 0;
+    ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4 *) (menu + 0x98 + 0x2400));
+    for (unsigned char i = 0; i < 0x20; i++) {
+        *(int *) (menu + i * 4 + 0x24a0) = 0;
     }
     U8(0x2520)  = 0;
     S16(0x2548) = 0;
@@ -443,6 +443,6 @@ extern "C" ARM void func_ov002_0215505c(char *arg0) {
     func_ov016_0218b5c0(1, -1);
     U8(0x248e) = 0;
     U8(0x248f) = 0;
-    func_ov002_0215b814(arg0);
+    func_ov002_0215b814(menu);
 #endif
 }

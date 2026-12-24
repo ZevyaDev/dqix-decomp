@@ -4,13 +4,13 @@
 
 struct Struct_ov006_02153cbc {
     short recipeId_0_;
-    unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 1;
+    unsigned short isMade_2_0_ : 1;
+    unsigned short isKnown_2_1_ : 1;
     unsigned short unknown_2_2_ : 14;
 };
 struct Struct_ov006_02153cbc_2 {
     char unknown_0_[0x10];
-    unsigned int unknown_10_;
+    unsigned int statBoundsFlagsAndSubcategory_10_;
 };
 struct Struct_ov006_02153cbc_3 {
     char unknown_0_[0x68];
@@ -29,45 +29,45 @@ int GetBattleRecords_020ac4c0(void*);
 void func_020a0228(void*, int);
 int SetBattleRecords_020ac494(void*);
 }
-extern "C" ARM void func_ov006_02153cbc(void* arg0, short arg1, short arg2, void* arg3)
+extern "C" ARM void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, short madeRecipeId, short baseRecipeId, void* recipeList)
 {
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-    Struct_ov006_02153cbc var0;
-    func_ov006_02153e54(&var0);
-    if (GetAlchemyRecipeStates_020ac2d4(0, &arg1, &var0, 1)) {
-        var0.unknown_2_0_ = 1;
-        var0.unknown_2_1_ = 1;
-        SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &var0, 1);
-        func_ov006_02153e8c(arg0, &var0);
-        if (arg3) {
-            Struct_ov006_02153cbc_2* var1 = FindAlchemyRecipe_02071d60(arg3, arg1);
-            if (var1) var1->unknown_10_ |= 0x400000;
+    Struct_ov006_02153cbc recipeState;
+    func_ov006_02153e54(&recipeState);
+    if (GetAlchemyRecipeStates_020ac2d4(0, &madeRecipeId, &recipeState, 1)) {
+        recipeState.isMade_2_0_ = 1;
+        recipeState.isKnown_2_1_ = 1;
+        SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &recipeState, 1);
+        func_ov006_02153e8c(recipeBook, &recipeState);
+        if (recipeList) {
+            Struct_ov006_02153cbc_2* madeRecipe = FindAlchemyRecipe_02071d60(recipeList, madeRecipeId);
+            if (madeRecipe) madeRecipe->statBoundsFlagsAndSubcategory_10_ |= 0x400000;
         }
     }
-    if (arg2 > 0) {
-        func_ov006_02153e54(&var0);
-        if (GetAlchemyRecipeStates_020ac2d4(0, &arg2, &var0, 1)) {
-            var0.recipeId_0_ = arg2;
-            var0.unknown_2_1_ = 1;
-            SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &var0, 1);
-            func_ov006_02153e8c(arg0, &var0);
-            if (arg3) {
-                Struct_ov006_02153cbc_2* var2 = FindAlchemyRecipe_02071d60(arg3, arg2);
-                if (var2) var2->unknown_10_ |= 0x400000;
+    if (baseRecipeId > 0) {
+        func_ov006_02153e54(&recipeState);
+        if (GetAlchemyRecipeStates_020ac2d4(0, &baseRecipeId, &recipeState, 1)) {
+            recipeState.recipeId_0_ = baseRecipeId;
+            recipeState.isKnown_2_1_ = 1;
+            SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &recipeState, 1);
+            func_ov006_02153e8c(recipeBook, &recipeState);
+            if (recipeList) {
+                Struct_ov006_02153cbc_2* baseRecipe = FindAlchemyRecipe_02071d60(recipeList, baseRecipeId);
+                if (baseRecipe) baseRecipe->statBoundsFlagsAndSubcategory_10_ |= 0x400000;
             }
-            func_ov006_02154138(arg0);
+            func_ov006_02154138(recipeBook);
         }
     }
-    unsigned int var3 = 0;
-    if (GetAlchemyCount_020ac0b4(&var3)) {
-        var3++;
-        if (var3 > 99999) var3 = 99999;
-        SetAlchemyCount_020ac08c(&var3);
-        Struct_ov006_02153cbc_3 var4;
-        GetBattleRecords_020ac4c0(&var4);
-        func_020a0228(var4.unknown_68_, 1);
-        SetBattleRecords_020ac494(&var4);
+    unsigned int alchemyCount = 0;
+    if (GetAlchemyCount_020ac0b4(&alchemyCount)) {
+        alchemyCount++;
+        if (alchemyCount > 99999) alchemyCount = 99999;
+        SetAlchemyCount_020ac08c(&alchemyCount);
+        Struct_ov006_02153cbc_3 battleRecords;
+        GetBattleRecords_020ac4c0(&battleRecords);
+        func_020a0228(battleRecords.unknown_68_, 1);
+        SetBattleRecords_020ac494(&battleRecords);
     }
     BackgroundLoader::RemoveLockGlobal();
 }

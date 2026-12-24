@@ -14,7 +14,7 @@ extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicat
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void func_ov031_02233248(void);
-extern "C" void func_ov031_0222b644(void);
+extern "C" void OpenAccessPointListPage_ov031_0222b644(void);
 
 extern unsigned char gAccessPointSearchingPage_ov031_02290cbc;
 
@@ -44,5 +44,5 @@ extern "C" ARM void func_ov031_022323f0(void) {
 
 	SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
 	SetWifiSetupPageArguments_ov031_0222750c(0, 0);
-	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222b644);
+	SetWifiSetupFrameHandler_ov031_022274c0((int)OpenAccessPointListPage_ov031_0222b644);
 }

@@ -3,15 +3,15 @@
 
 struct Struct_ov000_02171c04 {
     unsigned char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     unsigned char unknown_c_[0xc];
-    short unknown_18_;
+    short itemId_18_;
     unsigned char unknown_1a_[6];
 };
 struct Struct_ov000_02171c04_2 {
     unsigned char unknown_0_[0x194];
-    Struct_ov000_02171c04 unknown_194_[8];
+    Struct_ov000_02171c04 equipment_194_[8];
 };
 struct ItemTable_0201099c_10;
 struct Struct_ov000_02171c04_3 {
@@ -46,10 +46,10 @@ extern "C" ARM Struct_ov000_02171c04* func_ov000_02171d90(Struct_ov000_02171c04_
 #else
             Struct_ov000_02171c04_2* var7 = *reinterpret_cast<Struct_ov000_02171c04_2**>(var0 + 0x150);
 #endif
-            Struct_ov000_02171c04* var8 = &var7->unknown_194_[var1[var6]];
-            if (var8 && var8->unknown_18_ > 0) {
-                int var9 = var8->unknown_8_0_ <= 7;
-                if (var9 && var8->unknown_18_ == arg1) {
+            Struct_ov000_02171c04* var8 = &var7->equipment_194_[var1[var6]];
+            if (var8 && var8->itemId_18_ > 0) {
+                int var9 = var8->category_8_0_ <= 7;
+                if (var9 && var8->itemId_18_ == arg1) {
                     return var8;
                 }
             }

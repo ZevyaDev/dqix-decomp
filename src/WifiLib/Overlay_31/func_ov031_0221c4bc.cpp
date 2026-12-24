@@ -25,7 +25,7 @@ extern int data_ov031_0224b070;
 extern "C" void func_ov031_0221c49c(int);
 extern "C" void func_ov031_0221c4ac(int);
 extern "C" int func_ov031_0221d384(int);
-extern "C" int func_ov031_0221c5ac(Struct_ov031_0221c4bc*);
+extern "C" int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c4bc*);
 extern "C" void func_ov031_0221cfdc(void);
 extern "C" int func_ov031_0221e5c8(void*);
 
@@ -60,7 +60,7 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
         return -1;
     }
     func_ov031_0221d384(-1);
-    int var1 = func_ov031_0221c5ac(arg0);
+    int var1 = RunAOSSSession_ov031_0221c5ac(arg0);
     func_ov031_0221c4ac((int)gAOSSSession_ov031_0224e6e0.unknown_14_);
     func_ov031_0221cfdc();
     if (data_ov031_0224b070 != -1)

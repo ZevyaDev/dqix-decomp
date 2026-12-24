@@ -2,9 +2,9 @@
 #include "Filesystem/BackgroundLoader.h"
 
 struct Struct_ov014_02184f78 {
-    Struct_ov014_02184f78* unknown_0_;
+    Struct_ov014_02184f78* pNextItem_0_;
     const char* pModelName_4_;
-    const char* unknown_8_;
+    const char* pName_8_;
     short monsterId_c_;
     char unknown_e_[4];
     signed char unknown_12_;
@@ -36,16 +36,16 @@ struct Struct_ov014_02184dcc {
     Struct_ov014_02184f78* unknown_4c_;
     Struct_020a95a4_5* pMonsterListEntry_50_;
     Struct_020a95a4_5* unknown_54_;
-    void* unknown_58_;
+    void* pLayout_58_;
     void* unknown_5c_;
     char* pDropItemNames_60_[2];
     char* pText_68_;
-    int unknown_6c_;
+    int loadTaskId_6c_;
     int unknown_70_;
     int animationIndex_74_;
     int unknown_78_;
-    unsigned char unknown_7c_;
-    unsigned char unknown_7d_;
+    unsigned char state_7c_;
+    unsigned char loadStep_7d_;
     unsigned char unknown_7e_;
     unsigned char step_7f_;
     unsigned char textPage_80_;
@@ -66,7 +66,7 @@ extern "C" bool ResetMonsterHauntsLoad_ov014_02188d10(Struct_ov014_021845ec* mon
 
 // USA: func_ov014_02184f78
 extern "C" ARM void func_ov014_02184f78(Struct_ov014_02184dcc* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2, bool arg3) {
-    if (arg0->unknown_7c_ == 0)
+    if (arg0->state_7c_ == 0)
         return;
     if (arg1 == NULL || arg2 == NULL) {
         arg0->unknown_48_ = arg1;
@@ -74,9 +74,9 @@ extern "C" ARM void func_ov014_02184f78(Struct_ov014_02184dcc* arg0, Struct_ov01
     }
 
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_6c_ >= 0) {
-        var0->RemoveTask(arg0->unknown_6c_);
-        arg0->unknown_6c_ = -1;
+    if (arg0->loadTaskId_6c_ >= 0) {
+        var0->RemoveTask(arg0->loadTaskId_6c_);
+        arg0->loadTaskId_6c_ = -1;
     }
     for (int var1 = 0; var1 < 5; var1++) {
         short var2 = arg0->loadTaskIds_86_[var1];

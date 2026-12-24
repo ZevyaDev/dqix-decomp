@@ -281,7 +281,7 @@ extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" void* func_020d6c00(void);
 extern "C" int IsOnLadder_02039d7c(char* object);
 struct Vector3i;
-extern "C" void func_02097cac(void* arg0);
+extern "C" void ApplyQuestersRestLevelToZoneEntry_02097cac(void* questersRest);
 struct Struct_0208f944;
 extern "C" void func_0208f944(Struct_0208f944*);
 extern "C" void func_020a696c(void* arg0, int arg1, int arg2);
@@ -338,7 +338,7 @@ extern "C" int func_02039790(void* arg0, int arg1);
 extern "C" void func_ov017_021bd4d0(void* arg0, unsigned char arg1, int arg2, int arg3);
 extern "C" void func_ov017_021ce400(unsigned char arg0, int arg1);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
-extern "C" void func_0208e520(void* arg0, void* arg1);
+extern "C" void LoadFieldItemSpots_0208e520(void* itemSpots, void* mapShortName);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" char* strcpy(char* arg0, const char* arg1);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
@@ -362,9 +362,9 @@ extern "C" void func_02095b30(void* arg0, int arg1);
 extern "C" void func_02097ec8(void* arg0);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" void func_ov017_0219e180(void* arg0, int arg1);
-extern "C" void func_0208f168(void* arg0, void* arg1);
+extern "C" void BuildFieldItemSpotMarkers_0208f168(void* itemSpotMarkers, void* allocator);
 extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
-extern "C" void func_0208fc30(void* arg0);
+extern "C" void QueueGrottoEntryTask_0208fc30(void* activeGrotto);
 struct Struct_020733c8;
 extern "C" void ResetFieldMonsterSpawnTimer_020733c8(Struct_020733c8*);
 extern "C" int FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
@@ -401,7 +401,7 @@ extern "C" void ResetFollowCameraAngle_020a2718(char*);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 struct FollowCamera_020a2cbc;
 extern "C" void SetFollowCameraZoomAllowed_020a2cbc(FollowCamera_020a2cbc*, int);
-extern "C" void func_020ae53c(int arg0);
+extern "C" void ApplyEventFlagsToMap_020ae53c(int isSendAllowed);
 extern "C" void func_020a8740(void);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char*);
 extern "C" void func_ov017_021a3338(void* arg0);
@@ -463,7 +463,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			void* zoneMap;
 			unsigned char* currentMap;
 
-			func_02097cac((void*)questersRest);
+			ApplyQuestersRestLevelToZoneEntry_02097cac((void*)questersRest);
 			func_0208f944((Struct_0208f944*)activeGrotto);
 			currentZoneId = zone->currentZoneID_;
 			func_020a696c(gameResources, zoneEntry->zoneId_0_, currentZoneId);
@@ -712,7 +712,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		return;
 	}
 	if (task->state_8_ == 5) {
-		func_0208e520(GetFieldItemSpots_0208e0a8(), zone->pUnknownStruct_8_->mapShortName_);
+		LoadFieldItemSpots_0208e520(GetFieldItemSpots_0208e0a8(), zone->pUnknownStruct_8_->mapShortName_);
 		((SafeAllocator*)(gameResources + 0x18c))->Reset();
 		((LootableContainerManager*)lootableContainerManager)->Reset();
 		data_ov017_021d75b8.treasureLoadTaskId_4_ = loader->QueueLoadFile(data_ov017_021d75fc, 0);
@@ -737,7 +737,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 						strcpy(var17.zoneName_9c_, (char*)currentMap + 5);
 					}
 					((LootableContainerManager*)lootableContainerManager)->LoadZoneContainers(var18.pTreasureArchive_8_, var18.archiveLength_4_, var17.zoneName_9c_, (SafeAllocator*)0);
-					func_0201647c(zone);
+					SetUpZoneLootContainers_0201647c(zone);
 				}
 			}
 		}
@@ -855,10 +855,10 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		if (zoneEntry->isSetupSkipped_a_ == 0) {
 			struct Struct_ov017_0219e384_12* allocator = (struct Struct_ov017_0219e384_12*)(gameResources + 0x18c) + 1;
 			((SafeAllocator*)allocator)->Reset();
-			func_0208f168(itemSpotMarkers, allocator);
+			BuildFieldItemSpotMarkers_0208f168(itemSpotMarkers, allocator);
 		}
 		_ZN8Object3D10SetField06Et(protagonist, currentZoneId);
-		func_0208fc30(activeGrotto);
+		QueueGrottoEntryTask_0208fc30(activeGrotto);
 		if (activeZone != 0) {
 			ResetFieldMonsterSpawnTimer_020733c8((Struct_020733c8*)activeZone);
 			if (activeZone->unknown_34_ != 0) {
@@ -968,7 +968,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			RestartMapDisplay_020dc2d0(0);
 		}
 		SetFollowCameraZoomAllowed_020a2cbc((FollowCamera_020a2cbc*)camera, ((struct Struct_ov017_0219e384_5*)(currentMap + 4))->isZoomDisabled_0_0_ == 0 ? 1 : 0);
-		func_020ae53c(1);
+		ApplyEventFlagsToMap_020ae53c(1);
 		func_020a8740();
 		InvalidatePartyMapIcons_02026b7c((unsigned char*)(*(void**)(gameResources + Enum_ov017_0219e384_14032)));
 		func_ov017_021a3338(gameResources);

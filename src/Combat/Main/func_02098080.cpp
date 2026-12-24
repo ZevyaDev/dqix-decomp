@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short unknown_2_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short previousZoneId_2_; };
 struct Struct_02017a94;
 struct Struct_02097ec8_2 {
     char unknown_0_[0x1b3c];

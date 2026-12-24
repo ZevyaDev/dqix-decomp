@@ -6,7 +6,7 @@ struct BGLayer_02020cb8 {
     char unknown_0_[0xc];
     unsigned char unknown_c_;
     unsigned char unknown_d_;
-    unsigned short unknown_e_;
+    unsigned short palettesInUse_e_;
     int screenBlocks_10_;
     int screenData_14_;
     int screenSize_18_;

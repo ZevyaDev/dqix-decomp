@@ -20,7 +20,7 @@ struct EffectResource_020553ac {
 };
 
 extern "C" void InitBeffResource_02054f80(void* beffResource);
-extern "C" ARM int func_02055180(void* arg0, void* arg1, void* arg2, void* arg3);
+extern "C" ARM int LoadBeffResource_02055180(void* beffResource, void* allocator, void* beffFile, void* beffFileSize);
 
 extern const char data_020f04b4[];
 extern const char gBeffExtension_020f04b8[];
@@ -62,7 +62,7 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
                 const void* beffFile = narc.GetFileByIndex(fileIndex);
                 unsigned int beffFileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
                 unsigned int var8 = beffFileSize;
-                func_02055180((void*)&resource->beffResource_c0_, allocator, (void*)beffFile, (void*)var8);
+                LoadBeffResource_02055180((void*)&resource->beffResource_c0_, allocator, (void*)beffFile, (void*)var8);
                 resource->hasBeffFile_1e8_ = 1;
                 NitroVM_FinishRead(&machine);
                 break;

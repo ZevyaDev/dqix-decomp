@@ -15,7 +15,7 @@ struct EffectLoader_020dbd9c {
 
 struct Struct_ov006_02154614_2 {
     char unknown_0_[0x774];
-    unsigned short unknown_774_;
+    unsigned short flags_774_;
     char unknown_776_[0x7];
     signed char unknown_77d_;
     char unknown_77e_[0x1d];
@@ -28,13 +28,13 @@ struct Struct_ov006_02156e54 {
 };
 
 struct Struct_ov006_021537d0 {
-    short unknown_0_;
+    short recipeId_0_;
 };
 
 struct Struct_ov006_021555b0 {
     short unknown_0_;
-    unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 1;
+    unsigned short isMade_2_0_ : 1;
+    unsigned short isKnown_2_1_ : 1;
     unsigned short unknown_2_2_ : 14;
 };
 
@@ -43,25 +43,25 @@ struct Struct_ov006_02154614 {
     char unknown_0_[3][0x80];
 #endif
     SafeAllocator* unknown_180_;
-    SafeAllocator* unknown_184_;
-    SafeAllocator* unknown_188_;
+    SafeAllocator* pItemDataAllocator_184_;
+    SafeAllocator* pNextItemDataAllocator_188_;
     SafeAllocator unknown_18c_;
     void* unknown_1a0_;
     void* unknown_1a4_;
-    unsigned char* unknown_1a8_;
-    void* unknown_1ac_;
-    void* unknown_1b0_;
-    Struct_ov006_021537d0* unknown_1b4_;
-    Struct_ov006_021537d0* unknown_1b8_;
+    unsigned char* pIngredientHeldCounts_1a8_;
+    void* pItemNames_1ac_;
+    void* pStringList_1b0_;
+    Struct_ov006_021537d0* pShownRecipe_1b4_;
+    Struct_ov006_021537d0* pRequestedRecipe_1b8_;
     int unknown_1bc_;
-    Struct_ov006_021555b0* unknown_1c0_;
+    Struct_ov006_021555b0* pRecipeState_1c0_;
     unsigned char* unknown_1c4_;
     void* unknown_1c8_;
     void* unknown_1cc_;
     void* unknown_1d0_;
     void* unknown_1d4_;
-    void* unknown_1d8_;
-    void* unknown_1dc_;
+    void* pShownItemData_1d8_;
+    void* pLoadedItemData_1dc_;
     void* unknown_1e0_;
     char unknown_1e4_[0x54];
     Object3D unknown_238_;
@@ -73,22 +73,22 @@ struct Struct_ov006_02154614 {
     char unknown_5cc_[0x2c8];
     Struct_ov006_02156e54 unknown_894_[4];
     SafeAllocator unknown_a84_[4];
-    int unknown_ad4_;
+    int loadTaskId_ad4_;
     int unknown_ad8_;
     unsigned char unknown_adc_;
     unsigned char unknown_add_;
-    unsigned char unknown_ade_;
+    unsigned char itemInfoLoadStep_ade_;
     unsigned char unknown_adf_;
     unsigned char unknown_ae0_;
     unsigned char unknown_ae1_;
-    unsigned short unknown_ae2_;
-    Struct_ov006_02154614_2 unknown_ae4_;
+    unsigned short flags_ae2_;
+    Struct_ov006_02154614_2 itemInfoPanel_ae4_;
     SafeAllocator* unknown_1280_;
     SafeAllocator* unknown_1284_;
-    char unknown_1288_[0x18];
+    char itemTable_1288_[0x18];
     EffectLoader_020dbd9c unknown_12a0_;
-    short unknown_12b8_;
-    signed char unknown_12ba_;
+    short ingredientId_12b8_;
+    signed char itemCategory_12ba_;
     unsigned char unknown_12bb_;
     unsigned char unknown_12bc_;
     unsigned char unknown_12bd_;
@@ -114,7 +114,7 @@ extern char gStandAnimationName_ov006_021600a9[];
 // USA: func_ov006_02155068
 extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
     unsigned int* var0 = (unsigned int*)GetResources_0200fb8c((int*)GameState::GetInstance());
-    unsigned short var1 = arg0->unknown_ae2_;
+    unsigned short var1 = arg0->flags_ae2_;
     if (var1 & 0x2000) {
         SetFlags04((GameResources*)var0, 0x2000);
         arg0->unknown_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
             arg0->unknown_4e8_.DisableFlag(0x1000);
         } else if (arg0->unknown_ae1_ >= 1 && arg0->unknown_2e4_.HasAnimationStopped()) {
             arg0->unknown_ae1_ = 0;
-            arg0->unknown_ae2_ &= ~0x80;
+            arg0->flags_ae2_ &= ~0x80;
             arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_02160089, 1);
             arg0->unknown_2e4_.MaybeSetRegularAnimation(gAlchemyAnimationName_ov006_0216008b, 0);
             arg0->unknown_4e8_.StopCurrentAnimation();
@@ -153,14 +153,14 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
             arg0->unknown_2e4_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
             arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_0216009e, 0);
             arg0->unknown_4e8_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
-            arg0->unknown_ae2_ &= ~0x100;
+            arg0->flags_ae2_ &= ~0x100;
             return;
         }
         arg0->unknown_ae1_++;
         return;
     }
     if (var1 & 0x200) {
-        arg0->unknown_ae2_ = var1 | 0x800;
+        arg0->flags_ae2_ = var1 | 0x800;
         if (!arg0->unknown_2e4_.HasAnimationStopped()) {
             arg0->unknown_ae1_++;
             return;
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
         arg0->unknown_ae1_ = 0;
         arg0->unknown_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
         arg0->unknown_43c_.StopCurrentAnimation();
-        arg0->unknown_ae2_ &= ~0x200;
+        arg0->flags_ae2_ &= ~0x200;
         return;
     }
     if (var1 & 0x400) {
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
             arg0->unknown_ae1_ = 0;
             arg0->unknown_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
             arg0->unknown_43c_.StopCurrentAnimation();
-            arg0->unknown_ae2_ &= ~0x400;
+            arg0->flags_ae2_ &= ~0x400;
             return;
         }
         arg0->unknown_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);

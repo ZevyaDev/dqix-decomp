@@ -14,15 +14,15 @@ enum { Enum_ov000_02171c04_134 = 0x86, Enum_ov000_02171c04_135 = 0x87, Enum_ov00
 
 struct Struct_ov000_02171c04 {
     unsigned char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     unsigned char unknown_c_[0xc];
-    short unknown_18_;
+    short itemId_18_;
     unsigned char unknown_1a_[6];
 };
 struct Struct_ov000_02171c04_2 {
     unsigned char unknown_0_[0x194];
-    Struct_ov000_02171c04 unknown_194_[8];
+    Struct_ov000_02171c04 equipment_194_[8];
 };
 struct Struct_ov000_02171c04_3 {
     unsigned char unknown_0_[0x4c];
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov000_02171c04(Struct_ov000_02171c04_3* arg0)
                 Struct_ov000_02171c04* var4 = arg0->unknown_3f0_[var3];
                 if (!var4)
                     break;
-                int var5 = var4->unknown_8_0_ <= 7;
+                int var5 = var4->category_8_0_ <= 7;
                 if (var5)
                     break;
                 ++arg0->unknown_86_;
@@ -71,9 +71,9 @@ extern "C" ARM void func_ov000_02171c04(Struct_ov000_02171c04_3* arg0)
             } while (--var9);
             for (unsigned char var13 = 0; var13 < 8; ++var13) {
                 Struct_ov000_02171c04_2* var14 = *reinterpret_cast<Struct_ov000_02171c04_2**>(var2 + Enum_ov000_02171c04_336);
-                Struct_ov000_02171c04* var15 = &var14->unknown_194_[var8[var13]];
-                if (var15 && var15->unknown_18_ > 0) {
-                    int var16 = var15->unknown_8_0_ <= 7;
+                Struct_ov000_02171c04* var15 = &var14->equipment_194_[var8[var13]];
+                if (var15 && var15->itemId_18_ > 0) {
+                    int var16 = var15->category_8_0_ <= 7;
                     if (var16) {
                         SetPanelItem_ov000_02171b68(arg0, var6, var15);
                         ++var6;

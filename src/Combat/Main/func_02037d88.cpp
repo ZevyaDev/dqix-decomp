@@ -28,7 +28,7 @@ struct Struct_02037d88_10;
 extern "C" void func_02039df4(struct Struct_02037d88_10* arg0);
 
 struct Struct_02037d88_11;
-extern "C" void func_02052ae8(struct Struct_02037d88_11* arg0);
+extern "C" void UpdatePartyMemberBase_02052ae8(struct Struct_02037d88_11* partyMember);
 
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int func_ov017_0219a370(unsigned char* arg0);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
         char* partyMemberBytes = (char*)partyMember + 0x100;
         signed char followLineIndex = ((signed char*)partyMemberBytes)[0xc9 - Enum_02037d88_0];
         if (followLineIndex != 0) {
-            func_02052ae8((struct Struct_02037d88_11*)partyMember);
+            UpdatePartyMemberBase_02052ae8((struct Struct_02037d88_11*)partyMember);
             FollowPartyMember_020391ac(partyMember);
             return;
         }
@@ -146,13 +146,13 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
             || *(int*)((char*)zone + Enum_02037d88_1060) != 0
             || camera == 0
             || partyMember->isInBattle_c2_5_) {
-            func_02052ae8((struct Struct_02037d88_11*)partyMember);
+            UpdatePartyMemberBase_02052ae8((struct Struct_02037d88_11*)partyMember);
             return;
         }
 
         {
             short maxMoveSpeed = partyMember->maxMoveSpeed_b4_;
-            func_02052ae8((struct Struct_02037d88_11*)partyMember);
+            UpdatePartyMemberBase_02052ae8((struct Struct_02037d88_11*)partyMember);
             partyMember->maxMoveSpeed_b4_ = maxMoveSpeed;
         }
 

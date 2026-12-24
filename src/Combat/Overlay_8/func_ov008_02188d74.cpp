@@ -55,7 +55,7 @@ struct Struct_ov008_021842a0_2
     Struct_ov008_02188d74* unknown_73c_;
     Struct_ov006_021580b8* unknown_740_;
     char unknown_744_[0xb12 - 0x744];
-    unsigned char unknown_b12_;
+    unsigned char loadStep_b12_;
     char unknown_b13_[0xb20 - 0xb13];
     int loadTaskId_b20_;
 };
@@ -64,7 +64,7 @@ struct Struct_ov008_021842a0_2
 extern "C" ARM int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0)
 {
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    unsigned char var1 = arg0->unknown_b12_;
+    unsigned char var1 = arg0->loadStep_b12_;
     if (var1 == 0)
     {
         arg0->unknown_73c_ = NULL;
@@ -79,7 +79,7 @@ extern "C" ARM int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0)
         for (int var3 = 0; var3 < 1; var3++)
             ((OBJSpriteSet::Metatile*)((Sprite_02043368_2*)&arg0->unknown_740_[var3]))->Reset();
         arg0->loadTaskId_b20_ = var0->QueueLoadFile(((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(LOW_REGION(4, 7)), NULL);
-        arg0->unknown_b12_++;
+        arg0->loadStep_b12_++;
     }
     if (var1 == 1 && var0->GetTaskStatus(arg0->loadTaskId_b20_))
     {
@@ -97,7 +97,7 @@ extern "C" ARM int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0)
         }
         var0->RemoveTask(arg0->loadTaskId_b20_);
         arg0->loadTaskId_b20_ = -1;
-        arg0->unknown_b12_ = 0;
+        arg0->loadStep_b12_ = 0;
         return 1;
     }
     return 0;

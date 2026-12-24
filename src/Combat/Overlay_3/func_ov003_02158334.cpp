@@ -26,7 +26,7 @@ struct Struct_ov003_02158334_2;
 
 struct Struct_ov003_02158334_3 {
     char unknown_0_[0x18];
-    Struct_ov003_02158334_2* unknown_18_;
+    Struct_ov003_02158334_2* pMenuLayout_18_;
     char unknown_1c_[Enum_ov003_02158334_498 - 0x1c];
     unsigned char unknown_1f2_[4];
     unsigned char unknown_1f6_;
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov003_02158334(Struct_ov003_02158334_3* arg0) {
         break;
     }
 
-    Struct_ov003_02158334_2* var3 = arg0->unknown_18_;
+    Struct_ov003_02158334_2* var3 = arg0->pMenuLayout_18_;
     for (unsigned char var4 = 0; var4 < arg0->unknown_1f6_; var4++) {
         Struct_ov000_0215ab88* var5 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_1f2_[var4]);
         if (var5 != NULL) {

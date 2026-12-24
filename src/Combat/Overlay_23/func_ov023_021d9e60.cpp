@@ -29,7 +29,7 @@ extern "C" ARM void func_ov023_021d9e60(char* arg0) {
         var1->unknown_b8_ = 0x11;
         var1->unknown_ba_ = 0x10;
         AppendFontSizeTag_02041d9c(var0->pTextBuffer_f8_, 12);
-        AppendText_02042058(var0->pTextBuffer_f8_, var0->unknown_d74_[var0->gender_da3_]);
+        AppendText_02042058(var0->pTextBuffer_f8_, var0->names_d74_[var0->gender_da3_]);
     } else {
         int var2 = ((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4274));
         AppendText_02042058(var0->pTextBuffer_f8_, (const char*)var2);

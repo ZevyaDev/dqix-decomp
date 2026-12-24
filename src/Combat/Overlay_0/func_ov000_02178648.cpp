@@ -17,13 +17,13 @@ extern "C" int GetHPLevel_ov000_02170c7c(void* panel);
 struct Struct_ov000_02178648 {
     char unknown_0_[0x3c];
     unsigned int unknown_3c_0_ : 30;
-    unsigned int unknown_3f_6_ : 1;
+    unsigned int isInBackLine_3f_6_ : 1;
     unsigned int unknown_3f_7_ : 1;
 };
 
 struct Struct_ov000_02178648_2 {
     char unknown_0_[0x4c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -31,43 +31,43 @@ struct Struct_ov000_02178648_2 {
 #endif
 };
 
-// USA: func_ov000_02178648
-extern "C" ARM void func_ov000_02178648(char* arg0, char* arg1) {
-    if (arg1 == NULL) return;
+// USA: BuildBattleLineUpMenuText_ov000_02178648
+extern "C" ARM void BuildBattleLineUpMenuText_ov000_02178648(char* battleUI, char* buffer) {
+    if (buffer == NULL) return;
 
 #if defined(jpn)
-    signed char var0 = *(signed char*)(arg0 + 0x1fa3);
+    signed char memberListRow = *(signed char*)(battleUI + 0x1fa3);
 #else
-    signed char var0 = *(signed char*)(arg0 + 0x1d6b);
+    signed char memberListRow = *(signed char*)(battleUI + 0x1d6b);
 #endif
-    int var1 = 0;
-    unsigned char var2;
-    GameState* var3 = GameState::GetInstance();
-    GetParty_02010828(var3);
+    int entryIndex = 0;
+    unsigned char lineUpMemberCount;
+    GameState* gameState = GameState::GetInstance();
+    GetParty_02010828(gameState);
 
-    if (func_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    if (func_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(buffer, memberListRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, memberListRow);
 
-    var2 = *(unsigned char*)(arg0 + 0x79);
-    for (unsigned char var4 = 0; var4 < var2; var4++) {
-        struct Struct_ov000_02178648_2* var5 = &((struct Struct_ov000_02178648_2*)(arg0 + 0x958))[*(signed char*)(arg0 + var4 + 0x70)];
-        GameObject* var6 = var3->GetPartyMemberByIndex((signed char)var5->unknown_4c_);
-        if (var6 != NULL) {
-            AppendHPColorTag_02041dd0(arg1, GetHPLevel_ov000_02170c7c(var5));
-            AppendMenuEntry_02041b70(arg1, var1, (const char*)var6->baseStats_);
-            AppendTextColorTag_02041e70(arg1, 0xf);
-            AppendXPositionTag_02041a28(arg1, 0x46);
-            struct Struct_ov000_02178648* var7 = (struct Struct_ov000_02178648*)var6->baseStats_;
-            AppendText_02042058(arg1, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString((short)((unsigned short)var7->unknown_3f_6_ + 0x7551))));
-            if (var4 != var2 - 1) {
-                AppendText_02042058(arg1, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString(0)));
+    lineUpMemberCount = *(unsigned char*)(battleUI + 0x79);
+    for (unsigned char i = 0; i < lineUpMemberCount; i++) {
+        struct Struct_ov000_02178648_2* panel = &((struct Struct_ov000_02178648_2*)(battleUI + 0x958))[*(signed char*)(battleUI + i + 0x70)];
+        GameObject* partyMember = gameState->GetPartyMemberByIndex((signed char)panel->memberIndex_4c_);
+        if (partyMember != NULL) {
+            AppendHPColorTag_02041dd0(buffer, GetHPLevel_ov000_02170c7c(panel));
+            AppendMenuEntry_02041b70(buffer, entryIndex, (const char*)partyMember->baseStats_);
+            AppendTextColorTag_02041e70(buffer, 0xf);
+            AppendXPositionTag_02041a28(buffer, 0x46);
+            struct Struct_ov000_02178648* baseStats = (struct Struct_ov000_02178648*)partyMember->baseStats_;
+            AppendText_02042058(buffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)((unsigned short)baseStats->isInBackLine_3f_6_ + 0x7551))));
+            if (i != lineUpMemberCount - 1) {
+                AppendText_02042058(buffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
             }
         }
-        var1++;
+        entryIndex++;
     }
 #if !defined(jpn)
-    AppendXPositionTag_02041a28(arg1, 0x7a);
+    AppendXPositionTag_02041a28(buffer, 0x7a);
 #endif
 }

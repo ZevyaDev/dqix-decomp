@@ -41,7 +41,7 @@ extern "C" void func_020d1fd0(int arg0, int arg1);
 extern "C" void SendSoundCommands_020d24c4(int flags);
 extern "C" void func_020c9778(int arg0, int arg1);
 extern "C" void UpdateSound_020bbd9c(void);
-extern "C" int func_020ce89c(int arg0, int arg1, int arg2);
+extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" unsigned short ComputeCurrentKeys_ov016_0218ca70(void);
 extern "C" int func_020c7dcc(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 #if defined(jpn)
 				func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 				gIsMovieSuspended_ov016_0219d0f8 = 1;
-				func_020ce89c(0xc, 0, 0);
+				SleepUntilWoken_020ce89c(0xc, 0, 0);
 				*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 					(unsigned int)(1000.0f * ((float)(var18 - var10) / var9));
 				func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
@@ -228,12 +228,12 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 				gIsMovieSuspended_ov016_0219d0f8 = 1;
 				if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
 					func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
-					func_020ce89c(0xc, 0, 0);
+					SleepUntilWoken_020ce89c(0xc, 0, 0);
 					*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 						(unsigned int)(1000.0f * ((float)(var18 - var10) / var9));
 					func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 				} else {
-					func_020ce89c(0xc, 0, 0);
+					SleepUntilWoken_020ce89c(0xc, 0, 0);
 				}
 #endif
 				gIsMovieSuspended_ov016_0219d0f8 = 0;

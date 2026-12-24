@@ -10,16 +10,16 @@ struct MenuLayout_02080cc0;
 struct MenuLayout_0207fdcc_2;
 
 struct Struct_ov006_021537d0 {
-    short unknown_0_;
-    short unknown_2_;
+    short recipeId_0_;
+    short resultItemId_2_;
     char unknown_4_[0x18];
-    Struct_ov006_021537d0* unknown_1c_;
+    Struct_ov006_021537d0* pNext_1c_;
 };
 
 struct Struct_ov006_021555b0 {
     short unknown_0_;
-    unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 1;
+    unsigned short isMade_2_0_ : 1;
+    unsigned short isKnown_2_1_ : 1;
     unsigned short unknown_2_2_ : 14;
 };
 
@@ -111,13 +111,13 @@ struct KrakPotMenu_ov006_02157a60 {
     int isResultShown_3b4_;
     int unknown_3b8_[0x70 / 4];
     int spriteLoadTaskId_428_;
-    signed char unknown_42c_;
+    signed char blinkTimer_42c_;
     unsigned char unknown_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
     unsigned char isQuantityLowered_431_;
-    unsigned char unknown_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
     unsigned char isCloseRequested_433_;
     unsigned char hasHostDisconnected_434_;
 };
@@ -140,64 +140,64 @@ extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* me
 extern "C" void SetMenuLayoutWindowPageArrows_02081130(void* menuLayout, int windowId, int hasPageArrows);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov006_0215f7e8
-extern "C" ARM void func_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* arg0) {
-    Struct_ov006_021537d0* var0 = func_ov006_02158d50((Struct_ov006_02158d50_2*)arg0, arg0->page_388_);
-    arg0->pPageFirstRecipe_30_ = var0;
-    if (var0 == 0)
+// USA: DrawRecipeListPage_ov006_0215f7e8
+extern "C" ARM void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* menu) {
+    Struct_ov006_021537d0* pageFirstRecipe = func_ov006_02158d50((Struct_ov006_02158d50_2*)menu, menu->page_388_);
+    menu->pPageFirstRecipe_30_ = pageFirstRecipe;
+    if (pageFirstRecipe == 0)
         return;
-    arg0->unknown_394_ &= ~4;
-    if (arg0->pageCount_389_ > 1)
-        arg0->unknown_394_ |= 4;
-    void* var1 = arg0->unknown_14_;
-    ShowMenuLayoutWindowTexts_02080bac(var1, 9);
-    SetMenuLayoutWindowTextsSelectable_0208065c(var1, 9);
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)var1, 0x3a, arg0->page_388_ + 1);
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)var1, 0x3b, arg0->pageCount_389_);
-    Struct_ov006_021537d0* var2 = arg0->pPageFirstRecipe_30_;
-    const char* var3 = ((StringList*)((Struct_0201099c_3*)arg0->stringList_158_))->GetString(0x25);
-    short var4 = 0x29;
-    for (unsigned char var5 = 0; var5 < 0x10; var5++)
+    menu->unknown_394_ &= ~4;
+    if (menu->pageCount_389_ > 1)
+        menu->unknown_394_ |= 4;
+    void* menuLayout = menu->unknown_14_;
+    ShowMenuLayoutWindowTexts_02080bac(menuLayout, 9);
+    SetMenuLayoutWindowTextsSelectable_0208065c(menuLayout, 9);
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 0x3a, menu->page_388_ + 1);
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 0x3b, menu->pageCount_389_);
+    Struct_ov006_021537d0* recipe = menu->pPageFirstRecipe_30_;
+    const char* unknownRecipeText = ((StringList*)((Struct_0201099c_3*)menu->stringList_158_))->GetString(0x25);
+    short nameTextId = 0x29;
+    for (unsigned char i = 0; i < 0x10; i++)
     {
-        if (var2 != 0)
+        if (recipe != 0)
         {
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var1, var4, (int)var3);
-            SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)var1, var4, 3);
-            Struct_ov006_021555b0* var6 = func_ov006_02153c6c(arg0->unknown_74_, var2->unknown_0_);
-            if (var6 != 0)
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, nameTextId, (int)unknownRecipeText);
+            SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)menuLayout, nameTextId, 3);
+            Struct_ov006_021555b0* recipeState = func_ov006_02153c6c(menu->unknown_74_, recipe->recipeId_0_);
+            if (recipeState != 0)
             {
-                const char* var7 = var3;
+                const char* name = unknownRecipeText;
 #if defined(jpn)
-                if (var6->unknown_2_1_)
-                    var7 = ((StringList*)((Struct_0201099c_3*)arg0->itemNames_170_))->GetString(var2->unknown_2_);
-                SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var1, var4, (int)var7);
+                if (recipeState->isKnown_2_1_)
+                    name = ((StringList*)((Struct_0201099c_3*)menu->itemNames_170_))->GetString(recipe->resultItemId_2_);
+                SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, nameTextId, (int)name);
 #else
-                if (var6->unknown_2_1_)
+                if (recipeState->isKnown_2_1_)
                 {
-                    const char** var8 = FindNounInTable_020e5294(arg0->itemNames_170_, var2->unknown_2_);
-                    if (var8 != 0)
+                    const char** noun = FindNounInTable_020e5294(menu->itemNames_170_, recipe->resultItemId_2_);
+                    if (noun != 0)
                     {
-                        memset(arg0->pRowNames_4_[var5], 0, 4);
-                        ExpandInflectionTags_020e4864(*var8, arg0->pRowNames_4_[var5], 1, 0, 0, 0);
-                        var7 = arg0->pRowNames_4_[var5];
+                        memset(menu->pRowNames_4_[i], 0, 4);
+                        ExpandInflectionTags_020e4864(*noun, menu->pRowNames_4_[i], 1, 0, 0, 0);
+                        name = menu->pRowNames_4_[i];
                     }
                 }
-                SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var1, var4, (int)var7);
-                CapitalizeMenuLayoutText_020805f4(var1, var4);
+                SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, nameTextId, (int)name);
+                CapitalizeMenuLayoutText_020805f4(menuLayout, nameTextId);
 #endif
-                SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)var1, var4, 0xf);
+                SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)menuLayout, nameTextId, 0xf);
             }
-            var2 = var2->unknown_1c_;
+            recipe = recipe->pNext_1c_;
         }
         else
         {
-            SetMenuLayoutTextUnselectable_020806b0(var1, var4);
-            HideMenuLayoutText_02080b2c(var1, var4);
+            SetMenuLayoutTextUnselectable_020806b0(menuLayout, nameTextId);
+            HideMenuLayoutText_02080b2c(menuLayout, nameTextId);
         }
-        var4++;
+        nameTextId++;
     }
-    SetMenuLayoutWindowPalette_02080c68(var1, 9, 0);
-    SetMenuLayoutWindowCursorMark_02081ea4((MenuLayout_0207fdcc_2*)var1, 9, 0);
-    SetMenuLayoutWindowPageArrows_02081130(var1, 9, (arg0->unknown_394_ & 4) ? 1 : 0);
-    OpenMenuLayoutWindow_020813ec(var1, 9);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 9, 0);
+    SetMenuLayoutWindowCursorMark_02081ea4((MenuLayout_0207fdcc_2*)menuLayout, 9, 0);
+    SetMenuLayoutWindowPageArrows_02081130(menuLayout, 9, (menu->unknown_394_ & 4) ? 1 : 0);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 9);
 }

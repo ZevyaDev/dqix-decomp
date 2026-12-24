@@ -55,7 +55,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     subScreenDisplay->unknown_760_ = 0;
     subScreenDisplay->unknown_764_ = 0;
     subScreenDisplay->unknown_766_ = 0;
-    subScreenDisplay->unknown_768_ = 1;
+    subScreenDisplay->hasTreasureMapImage_768_ = 1;
 
     func_0202445c(subScreenDisplay);
 

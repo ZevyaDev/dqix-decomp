@@ -41,61 +41,61 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern int gSoundEffectManager_02108760;
 struct Struct_0201099c_3;
 
-struct Struct_ov012_02188924 { unsigned short unknown_0_0_ : 5; unsigned short unknown_0_5_ : 11; };
+struct Struct_ov012_02188924 { unsigned short unknown_0_0_ : 5; unsigned short accoladeCount_0_5_ : 11; };
 
-// USA: func_ov012_02188924
-extern "C" ARM void func_ov012_02188924(char* arg0) {
-    int var0 = *(unsigned char*)(arg0 + R(0x1340,0x1370));
-    if (var0 == 0) {
-        *(unsigned char*)(arg0 + R(0x1368,0x13a0)) = 0;
-        int var1 = ((struct Struct_ov012_02188924*)(arg0 + R(0x1400,0x1300) + R(0x1c,0xc4)))->unknown_0_5_;
-        void* var2 = *(void**)(arg0 + 0x1000 + R(0x420,0x3c8));
-        int var3 = func_ov012_02184384(var2, var1);
-        *(int*)(arg0 + 0x1000 + R(0x448,0x3f0)) = var3;
-        if (var3 < 0) {
-            *(int*)(arg0 + 0x1000 + R(0x448,0x3f0)) = 0;
+// USA: UpdateProfileAccoladeWindow_ov012_02188924
+extern "C" ARM void UpdateProfileAccoladeWindow_ov012_02188924(char* profileMenu) {
+    int step = *(unsigned char*)(profileMenu + R(0x1340,0x1370));
+    if (step == 0) {
+        *(unsigned char*)(profileMenu + R(0x1368,0x13a0)) = 0;
+        int accoladeCount = ((struct Struct_ov012_02188924*)(profileMenu + R(0x1400,0x1300) + R(0x1c,0xc4)))->accoladeCount_0_5_;
+        void* accoladeIds = *(void**)(profileMenu + 0x1000 + R(0x420,0x3c8));
+        int currentTitleIndex = func_ov012_02184384(accoladeIds, accoladeCount);
+        *(int*)(profileMenu + 0x1000 + R(0x448,0x3f0)) = currentTitleIndex;
+        if (currentTitleIndex < 0) {
+            *(int*)(profileMenu + 0x1000 + R(0x448,0x3f0)) = 0;
         }
-        SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + R(0x90,0xac)), 0, 3);
-        ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_0218a7a0(arg0);
-        (*(unsigned char*)(arg0 + R(0x1340,0x1370)))++;
+        SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + R(0x90,0xac)), 0, 3);
+        ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
+        func_ov012_0218a7a0(profileMenu);
+        (*(unsigned char*)(profileMenu + R(0x1340,0x1370)))++;
         return;
     }
-    if (var0 != 1) return;
-    *(unsigned char*)(arg0 + R(0x1368,0x13a0)) = 1;
-    *(int*)(arg0 + R(0x1448,0x13f0)) = GetCursorIndex_0205d794((struct Struct_0205c570*)(arg0 + R(0x90,0xac)));
-    if (func_ov023_021e6448(arg0)) {
-        *(int*)(arg0 + R(0x1448,0x13f0)) = GetCursorIndex_0205d794((struct Struct_0205c570*)(arg0 + R(0x90,0xac)));
+    if (step != 1) return;
+    *(unsigned char*)(profileMenu + R(0x1368,0x13a0)) = 1;
+    *(int*)(profileMenu + R(0x1448,0x13f0)) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + R(0x90,0xac)));
+    if (func_ov023_021e6448(profileMenu)) {
+        *(int*)(profileMenu + R(0x1448,0x13f0)) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + R(0x90,0xac)));
     }
-    if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0)) {
-        short* var4 = *(short**)(arg0 + 0x1000 + R(0x420,0x3c8));
-        int var5 = *(int*)(arg0 + 0x1000 + R(0x448,0x3f0));
-        short var6 = var4[var5];
-        struct Struct_0201099c_3* var7 = (struct Struct_0201099c_3*)(arg0 + R(0x131c,0x1344));
-        char* var8 = (char*)((int)((StringList*)(var7))->GetString(var6));
-        if (!var8) return;
+    if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu)) {
+        short* shownAccoladeIds = *(short**)(profileMenu + 0x1000 + R(0x420,0x3c8));
+        int cursorIndex = *(int*)(profileMenu + 0x1000 + R(0x448,0x3f0));
+        short accoladeId = shownAccoladeIds[cursorIndex];
+        struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(profileMenu + R(0x131c,0x1344));
+        char* accoladeName = (char*)((int)((StringList*)(stringList))->GetString(accoladeId));
+        if (!accoladeName) return;
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        memset(arg0 + R(0x1458,0x1400), 0, 0x40);
-        memcpy(arg0 + R(0x1458,0x1400), var8, strlen(var8));
-        GameState* var9 = GameState::GetInstance();
-        char* var10 = (char*)var9 + R(0x3c,0x29c) + 0x5400;
-        int var11 = *(int*)(var10 + 0x4);
-        int var12 = *(int*)(arg0 + 0x1000 + R(0x448,0x3f0));
-        unsigned short* var13 = *(unsigned short**)(arg0 + 0x1000 + R(0x420,0x3c8));
-        unsigned int var14 = var13[var12];
-        *(int*)(var10 + 0x4) = (var11 & 0xc007ffff) | ((var14 & 0x7ff) << 19);
-        int var15 = *(int*)((char*)var9 + 0x5000 + R(0x43c,0x69c));
-        var15 = (var15 & ~0x40000000) | 0x20000000;
-        *(int*)((char*)var9 + 0x5000 + R(0x43c,0x69c)) = var15;
+        memset(profileMenu + R(0x1458,0x1400), 0, 0x40);
+        memcpy(profileMenu + R(0x1458,0x1400), accoladeName, strlen(accoladeName));
+        GameState* gameState = GameState::GetInstance();
+        char* profile = (char*)gameState + R(0x3c,0x29c) + 0x5400;
+        int titleWord = *(int*)(profile + 0x4);
+        int chosenIndex = *(int*)(profileMenu + 0x1000 + R(0x448,0x3f0));
+        unsigned short* selectableTitleIds = *(unsigned short**)(profileMenu + 0x1000 + R(0x420,0x3c8));
+        unsigned int titleId = selectableTitleIds[chosenIndex];
+        *(int*)(profile + 0x4) = (titleWord & 0xc007ffff) | ((titleId & 0x7ff) << 19);
+        int profileFlags = *(int*)((char*)gameState + 0x5000 + R(0x43c,0x69c));
+        profileFlags = (profileFlags & ~0x40000000) | 0x20000000;
+        *(int*)((char*)gameState + 0x5000 + R(0x43c,0x69c)) = profileFlags;
 #if defined(jpn)
-        func_ov012_0218adac(arg0, 0, -1);
+        func_ov012_0218adac(profileMenu, 0, -1);
 #else
-        func_ov012_0218adac(arg0, 0, -1, 0);
+        func_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
-        CloseProfileChoiceWindows_ov012_0218930c(arg0, 0);
+        CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 0);
         return;
     }
-    if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)arg0)) {
-        CloseProfileChoiceWindows_ov012_0218930c(arg0, 1);
+    if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)profileMenu)) {
+        CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 1);
     }
 }

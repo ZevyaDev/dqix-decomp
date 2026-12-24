@@ -52,61 +52,61 @@ extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menu
 extern "C" void SetMenuLayoutTextSelectable_020806c4(void* menuLayout, int textId);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov003_021767ec
-extern "C" ARM int func_ov003_021767ec(char* arg0) {
-    struct MenuLayout_0207fdcc_2* var0 = *(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_021767ec_2204);
-    short var1 = 7;
-    short var2 = 13;
-    short var3 = 19;
+// USA: ShowShopItemList_ov003_021767ec
+extern "C" ARM int ShowShopItemList_ov003_021767ec(char* shop) {
+    struct MenuLayout_0207fdcc_2* menuLayout = *(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_021767ec_2204);
+    short nameTextId = 7;
+    short priceTextId = 13;
+    short priceSuffixTextId = 19;
 
-    ShowMenuLayoutWindow_02080c20(var0, 3);
-    SetMenuLayoutWindowPalette_02080c68(var0, 3, 0);
-    HideMenuLayoutWindowTexts_02080b54(var0, 3);
-    SetMenuLayoutWindowTextsUnselectable_02080608(var0, 3);
+    ShowMenuLayoutWindow_02080c20(menuLayout, 3);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 3, 0);
+    HideMenuLayoutWindowTexts_02080b54(menuLayout, 3);
+    SetMenuLayoutWindowTextsUnselectable_02080608(menuLayout, 3);
 
-    unsigned short var4 = *(unsigned short*)(arg0 + Enum_ov003_021767ec_4166);
-    SetMenuLayoutWindowPageArrows_02081130(var0, 3, (var4 & 0x400) != 0);
+    unsigned short flags = *(unsigned short*)(shop + Enum_ov003_021767ec_4166);
+    SetMenuLayoutWindowPageArrows_02081130(menuLayout, 3, (flags & 0x400) != 0);
 
-    short var5 = *(short*)(arg0 + Enum_ov003_021767ec_4116);
-    unsigned char var6;
-    unsigned char var7 = var5 * 6;
-    var6 = var7 + 6;
+    short page = *(short*)(shop + Enum_ov003_021767ec_4116);
+    unsigned char endIndex;
+    unsigned char itemIndex = page * 6;
+    endIndex = itemIndex + 6;
 
-    for (; var7 < var6; ) {
-        int var8 = 0;
-        unsigned int var9 = 0;
-        unsigned char var10 = *(unsigned char*)(arg0 + Enum_ov003_021767ec_2101);
-        if (var7 < var10) {
-            short var11 = *(short*)(arg0 + Enum_ov003_021767ec_2120 + var7 * 2);
-            struct ItemData_0201099c_9* var12 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + Enum_ov003_021767ec_2164), var11);
-            if (var12 != NULL) {
-                var8 = *(unsigned int*)((char*)var12 + 4);
-                var9 = func_ov003_02175898(arg0, var12);
-                func_0208077c(var0, var1, Enum_ov003_021767ec_13);
-                ShowMenuLayoutText_02080b40(var0, var1);
-                ShowMenuLayoutText_02080b40(var0, var2);
-                ShowMenuLayoutText_02080b40(var0, var3);
+    for (; itemIndex < endIndex; ) {
+        int name = 0;
+        unsigned int price = 0;
+        unsigned char itemCount = *(unsigned char*)(shop + Enum_ov003_021767ec_2101);
+        if (itemIndex < itemCount) {
+            short itemId = *(short*)(shop + Enum_ov003_021767ec_2120 + itemIndex * 2);
+            struct ItemData_0201099c_9* item = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(shop + Enum_ov003_021767ec_2164), itemId);
+            if (item != NULL) {
+                name = *(unsigned int*)((char*)item + 4);
+                price = func_ov003_02175898(shop, item);
+                func_0208077c(menuLayout, nameTextId, Enum_ov003_021767ec_13);
+                ShowMenuLayoutText_02080b40(menuLayout, nameTextId);
+                ShowMenuLayoutText_02080b40(menuLayout, priceTextId);
+                ShowMenuLayoutText_02080b40(menuLayout, priceSuffixTextId);
 #if !defined(jpn)
-                func_ov003_0217818c(arg0, (struct Struct_ov003_021767ec*)var12, var2, var3);
+                func_ov003_0217818c(shop, (struct Struct_ov003_021767ec*)item, priceTextId, priceSuffixTextId);
 #endif
             }
 #if !defined(jpn)
-            CapitalizeMenuLayoutText_020805f4(var0, var1);
+            CapitalizeMenuLayoutText_020805f4(menuLayout, nameTextId);
 #endif
-            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var0, var1, var8);
-            SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, var2, var9);
-            SetMenuLayoutTextSelectable_020806c4(var0, var1);
+            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)menuLayout, nameTextId, name);
+            SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, priceTextId, price);
+            SetMenuLayoutTextSelectable_020806c4(menuLayout, nameTextId);
         }
-        var1 = var1 + 1;
-        var2 = var2 + 1;
-        var3 = var3 + 1;
-        var7 = var7 + 1;
+        nameTextId = nameTextId + 1;
+        priceTextId = priceTextId + 1;
+        priceSuffixTextId = priceSuffixTextId + 1;
+        itemIndex = itemIndex + 1;
     }
 
-    ShowMenuLayoutText_02080b40(var0, 0x19);
-    ShowMenuLayoutText_02080b40(var0, 0x1a);
-    ShowMenuLayoutText_02080b40(var0, 0x1b);
-    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, 0x19, *(short*)(arg0 + Enum_ov003_021767ec_4116) + 1);
-    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, 0x1a, *(short*)(arg0 + Enum_ov003_021767ec_4118));
-    return OpenMenuLayoutWindow_020813ec(var0, 3);
+    ShowMenuLayoutText_02080b40(menuLayout, 0x19);
+    ShowMenuLayoutText_02080b40(menuLayout, 0x1a);
+    ShowMenuLayoutText_02080b40(menuLayout, 0x1b);
+    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0x19, *(short*)(shop + Enum_ov003_021767ec_4116) + 1);
+    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0x1a, *(short*)(shop + Enum_ov003_021767ec_4118));
+    return OpenMenuLayoutWindow_020813ec(menuLayout, 3);
 }

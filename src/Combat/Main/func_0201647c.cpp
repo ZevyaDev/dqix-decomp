@@ -23,18 +23,18 @@
 
 
 struct Struct_0201647c {
-    unsigned int unknown_0_0_ : 16;
+    unsigned int itemId_0_0_ : 16;
     unsigned int unknown_2_0_ : 16;
-    unsigned int unknown_4_0_ : 4;
+    unsigned int presetIndex_4_0_ : 4;
     unsigned int unknown_4_4_ : 28;
     unsigned char unknown_8_[0x64];
-    Struct_0201647c* unknown_6c_;
+    Struct_0201647c* pNext_6c_;
 };
 struct Struct_0201647c_2 {
     unsigned int unknown_0_;
-    Struct_0201647c* unknown_4_;
+    Struct_0201647c* pFirstMapSpot_4_;
     unsigned int unknown_8_;
-    short* unknown_c_;
+    short* pFountainItemIds_c_;
 };
 struct Struct_020130b0;
 extern "C" void* func_0205ec34();
@@ -54,104 +54,104 @@ extern const char* data_020f2a30;
 extern "C" int func_020e0484(void*, SafeAllocator*, const char*, short*, unsigned short, bool);
 #endif
 
-// USA: func_0201647c
-extern "C" ARM void func_0201647c(Zone3D* arg0) {
-    SafeAllocator* var0 = arg0->pAllocator_68_;
-    LootableContainerManager* var1 = LootableContainerManager::GetMainInstance();
-    unsigned char* var2 = (unsigned char*)func_0205ec34();
-    int* var3 = func_0202ae18();
-    Struct_0201647c_2* var4 = (Struct_0201647c_2*)GetFieldItemSpots_0208e0a8();
-    LootableContainerManager::Container* var5 = var1->pContainerList_;
-    bool var6 = false;
-    if (HasFieldItemSpots_0208e824(var4, arg0->pUnknownStruct_8_->mapShortName_)) var6 = true;
-    int var7 = 0;
-    for (; var5; var5 = var5->pNext) {
-        if (var5->containerType == 0 || var5->containerType == 4) var7++;
+// USA: SetUpZoneLootContainers_0201647c
+extern "C" ARM void SetUpZoneLootContainers_0201647c(Zone3D* zone) {
+    SafeAllocator* allocator = zone->pAllocator_68_;
+    LootableContainerManager* containerManager = LootableContainerManager::GetMainInstance();
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
+    int* wireless = func_0202ae18();
+    Struct_0201647c_2* itemSpots = (Struct_0201647c_2*)GetFieldItemSpots_0208e0a8();
+    LootableContainerManager::Container* container = containerManager->pContainerList_;
+    bool hasItemSpots = false;
+    if (HasFieldItemSpots_0208e824(itemSpots, zone->pUnknownStruct_8_->mapShortName_)) hasItemSpots = true;
+    int chestCount = 0;
+    for (; container; container = container->pNext) {
+        if (container->containerType == 0 || container->containerType == 4) chestCount++;
     }
-    arg0->unknown_47c_ = (int)((Struct_020133fc*)var0->Allocate(var7 * sizeof(Struct_020133fc)));
-    if (!arg0->unknown_47c_) return;
-    var5 = var1->pContainerList_;
-    arg0->numChests_ = 0;
-    for (; var5; var5 = var5->pNext) {
-        if (var5->containerType == 0 || var5->containerType == 4) {
-            Struct_020133fc* var8 = &((Struct_020133fc*)arg0->unknown_47c_)[arg0->numChests_];
-            func_020133fc((Struct_020133fc*)((int)(var8)));
-            var8->position_0_ = var5->position;
-            var8->rotationY_c_ = var5->unk_6;
-            var8->stateTimer_10_ = 0;
-            var8->index_1a_ = arg0->numChests_;
-            var8->containerId_1c_ = var5->uniqueID;
-            var8->chestType_17_ = 0;
-            if (var5->containerType == 4) var8->chestType_17_ = 1;
-            if ((var5->containerType == 0 &&
-                 func_0206dfb0((int)var2, var2 + 0x8c, var5->uniqueID + 0x212)) ||
-                (var5->containerType == 4 &&
-                 func_0206dfb0((int)var2, var2 + 0x8c, var5->uniqueID + 0x79e))) {
-                var8->state_16_ = 8;
-                var8->lidAngle_e_ = 0x4000;
-                var5->lootType = 0;
+    zone->unknown_47c_ = (int)((Struct_020133fc*)allocator->Allocate(chestCount * sizeof(Struct_020133fc)));
+    if (!zone->unknown_47c_) return;
+    container = containerManager->pContainerList_;
+    zone->numChests_ = 0;
+    for (; container; container = container->pNext) {
+        if (container->containerType == 0 || container->containerType == 4) {
+            Struct_020133fc* chest = &((Struct_020133fc*)zone->unknown_47c_)[zone->numChests_];
+            func_020133fc((Struct_020133fc*)((int)(chest)));
+            chest->position_0_ = container->position;
+            chest->rotationY_c_ = container->unk_6;
+            chest->stateTimer_10_ = 0;
+            chest->index_1a_ = zone->numChests_;
+            chest->containerId_1c_ = container->uniqueID;
+            chest->chestType_17_ = 0;
+            if (container->containerType == 4) chest->chestType_17_ = 1;
+            if ((container->containerType == 0 &&
+                 func_0206dfb0((int)flagManager, flagManager + 0x8c, container->uniqueID + 0x212)) ||
+                (container->containerType == 4 &&
+                 func_0206dfb0((int)flagManager, flagManager + 0x8c, container->uniqueID + 0x79e))) {
+                chest->state_16_ = 8;
+                chest->lidAngle_e_ = 0x4000;
+                container->lootType = 0;
             } else {
-                var8->state_16_ = 1;
-                var8->lidAngle_e_ = 0x647a;
+                chest->state_16_ = 1;
+                chest->lidAngle_e_ = 0x647a;
             }
-            if (IsLocalWirelessOn_0202b7d8(var3) && var5->containerType == 4)
-                var8->isClosedAfterOpening_18_ = 1;
-            arg0->numChests_++;
-        } else if (var5->containerType == 3) {
-            Struct_020130b0* var9 = func_0201e844(((Struct_020134e0*)arg0->substruct_6c_), 5, (unsigned short)var5->unk_6);
-            if (var9) *(unsigned short*)((char*)var9 + 0x30) = var5->uniqueID;
+            if (IsLocalWirelessOn_0202b7d8(wireless) && container->containerType == 4)
+                chest->isClosedAfterOpening_18_ = 1;
+            zone->numChests_++;
+        } else if (container->containerType == 3) {
+            Struct_020130b0* feature = func_0201e844(((Struct_020134e0*)zone->substruct_6c_), 5, (unsigned short)container->unk_6);
+            if (feature) *(unsigned short*)((char*)feature + 0x30) = container->uniqueID;
         }
     }
-    short var10[100];
-    int var11 = 0;
-    for (var5 = var1->pContainerList_; var5; var5 = var5->pNext) {
-        if (var5->lootType == 2) {
-            unsigned int var12 = var5->itemIDOrRank;
-            bool var13 = true;
-            for (int var14 = 0; var14 < var11; var14++) {
-                if (var12 == var10[var14]) {
-                    var13 = false;
+    short itemIds[100];
+    int itemIdCount = 0;
+    for (container = containerManager->pContainerList_; container; container = container->pNext) {
+        if (container->lootType == 2) {
+            unsigned int itemId = container->itemIDOrRank;
+            bool isNewItemId = true;
+            for (int i = 0; i < itemIdCount; i++) {
+                if (itemId == itemIds[i]) {
+                    isNewItemId = false;
                     break;
                 }
             }
-            if (var13) var10[var11++] = var12;
+            if (isNewItemId) itemIds[itemIdCount++] = itemId;
         }
     }
-    if (var6 && var4->unknown_4_) {
-        Struct_0201647c* var15 = var4->unknown_4_;
-        if (var15->unknown_4_0_ == 9) {
-            short* var16 = var4->unknown_c_;
-            if (var16) {
-                for (int var17 = 0; var17 < 16; var11++, var16++, var17++) var10[var11] = *var16;
+    if (hasItemSpots && itemSpots->pFirstMapSpot_4_) {
+        Struct_0201647c* mapSpot = itemSpots->pFirstMapSpot_4_;
+        if (mapSpot->presetIndex_4_0_ == 9) {
+            short* fountainItemIdCursor = itemSpots->pFountainItemIds_c_;
+            if (fountainItemIdCursor) {
+                for (int i = 0; i < 16; itemIdCount++, fountainItemIdCursor++, i++) itemIds[itemIdCount] = *fountainItemIdCursor;
             }
         } else {
-            while (var15) {
-                var10[var11++] = var15->unknown_0_0_;
-                var15 = var15->unknown_6c_;
+            while (mapSpot) {
+                itemIds[itemIdCount++] = mapSpot->itemId_0_0_;
+                mapSpot = mapSpot->pNext_6c_;
             }
         }
     }
-    func_020de848(arg0->unknown_struct_2754_);
-    if (var11 > 0) {
+    func_020de848(zone->unknown_struct_2754_);
+    if (itemIdCount > 0) {
 #if defined(jpn)
-        func_020e0484(arg0->unknown_struct_2754_, var0, gItemDataPath_020f2a38, var10,
-            (unsigned short)var11, true);
+        func_020e0484(zone->unknown_struct_2754_, allocator, gItemDataPath_020f2a38, itemIds,
+            (unsigned short)itemIdCount, true);
 #else
         BackgroundLoader::AddLockGlobal();
-        unsigned int var18 = 0;
-        void* var19 = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&var18));
-        if (var19) LoadItemTableByIds_020de9a4(arg0->unknown_struct_2754_, var0, var19, var18, var10, (unsigned short)var11);
+        unsigned int fileSize = 0;
+        void* fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
+        if (fileData) LoadItemTableByIds_020de9a4(zone->unknown_struct_2754_, allocator, fileData, fileSize, itemIds, (unsigned short)itemIdCount);
         BackgroundLoader::RemoveLockGlobal();
 #endif
     }
-    func_02013b70(arg0, arg0->pAllocator_68_);
-    if ((*(unsigned short*)(arg0->unk_276c + 0x6e))) {
-        func_02013cb0(arg0, (*(unsigned short*)(arg0->unk_276c + 0x6e)));
-        (*(unsigned short*)(arg0->unk_276c + 0x6e)) = 0;
+    func_02013b70(zone, zone->pAllocator_68_);
+    if ((*(unsigned short*)(zone->unk_276c + 0x6e))) {
+        func_02013cb0(zone, (*(unsigned short*)(zone->unk_276c + 0x6e)));
+        (*(unsigned short*)(zone->unk_276c + 0x6e)) = 0;
     }
-    if ((*(unsigned short*)(arg0->unk_276c + 0x6c))) {
-        func_02018c74(arg0, (*(unsigned short*)(arg0->unk_276c + 0x6c)));
-        (*(unsigned short*)(arg0->unk_276c + 0x6c)) = 0;
+    if ((*(unsigned short*)(zone->unk_276c + 0x6c))) {
+        func_02018c74(zone, (*(unsigned short*)(zone->unk_276c + 0x6c)));
+        (*(unsigned short*)(zone->unk_276c + 0x6c)) = 0;
     }
 }
 

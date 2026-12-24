@@ -7,11 +7,11 @@ struct Struct_ov024_021dbaf4_4;
 struct ActionRunner_ov024_021e2bd0;
 struct Struct_020885e0;
 struct Struct_02088624;
-struct Struct_ov004_02159fcc { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
+struct Struct_ov004_02159fcc { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char isCriticalHit_1c_7_ : 1; };
 struct Struct_ov024_021e2bd0_3 { char unknown_0_[0xc]; Struct_ov004_02159fcc* pTarget_c_; Random* pBattle_10_; };
 struct Struct_ov024_021e2bd0_4 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     char unknown_18_[0x35];
     unsigned char unknown_4d_;
 };
@@ -23,7 +23,7 @@ struct Struct_ov024_021e303c {
     char unknown_18_[0x1a];
     short unknown_32_;
 };
-union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; };
+union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
 
 extern "C" int func_02088540(unsigned char*);
 extern "C" int func_020885e0(Struct_020885e0*);
@@ -46,7 +46,7 @@ extern "C" ARM unsigned long long func_ov024_021e303c(Struct_ov024_021e2bd0_3* a
     } else if (!func_020885e0((Struct_020885e0*)var0->currentStats_)) return 0;
     int var1 = NextRandomMax(arg0->pBattle_10_, 100);
     float var2 = 100.0f;
-    if (!arg0->pTarget_c_->unknown_1c_7_) {
+    if (!arg0->pTarget_c_->isCriticalHit_1c_7_) {
         int var3;
         if (arg1 >= 0 && arg1 <= 3) var3 = 1; else var3 = 0;
         if (var3) var2 = (float)arg3->unknown_14_7_;
@@ -59,8 +59,8 @@ extern "C" ARM unsigned long long func_ov024_021e303c(Struct_ov024_021e2bd0_3* a
     int var5 = func_ov024_021e939c((Struct_ov024_021dbaf4_4*)arg0, arg2, var4, 1);
     Struct_ov024_021e2bd0_6 var6;
     var6.unknown_0_ = 0;
-    var6.unknown_4_ = 0;
-    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_14_, 2))
+    var6.highBits_4_ = 0;
+    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->statusFlags_14_, 2))
         SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0x2b);
     if (var4) SetEnvenomated_02088560((unsigned char*)var0->currentStats_);
     else SetPoisoned_02088624((Struct_02088624*)var0->currentStats_);

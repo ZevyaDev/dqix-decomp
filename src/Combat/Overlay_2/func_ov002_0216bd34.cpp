@@ -23,7 +23,7 @@ extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllow
 extern "C" void func_ov002_02161798(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
-extern "C" void func_ov002_0215a7b4(char *arg0, int arg1, short arg2, int arg3, int arg4);
+extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char *menu, int holderIndex, short itemId, int heldItemIndex, int isConsumableOnly);
 extern "C" char gSoundEffectManager_02108760[];
 
 // USA: func_ov002_0216bd34
@@ -72,9 +72,9 @@ extern "C" ARM void func_ov002_0216bd34(char *arg0) {
                     if (*(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0)) < 0) break;
                     if (*(unsigned char *) (arg0 + 0x2000 + RG(0x486, 0x2b6)) != 0) {
                         if (var2 >= 0 && var2 <= 3) {
-                            func_ov002_0215a7b4(arg0, var2, var3, *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0)), 0);
+                            RemoveItemFromHolder_ov002_0215a7b4(arg0, var2, var3, *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0)), 0);
                         } else {
-                            func_ov002_0215a7b4(arg0, 4, var3, *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0)), 0);
+                            RemoveItemFromHolder_ov002_0215a7b4(arg0, 4, var3, *(short *) (arg0 + RG(0x1b00 + 0xe8, 0x1a00 + 0xb0)), 0);
                         }
                     }
                     var4 = 1;

@@ -3,7 +3,6 @@
 #if defined(jpn)
 #define func_ov008_02188d74 func_ov008_02189a9c
 #define func_ov008_0218712c func_ov008_02188008
-#define func_ov008_02187f6c func_ov008_02188ccc
 #endif
 
 #include <Memory/SafeAllocator.h>
@@ -33,7 +32,7 @@ struct Struct_02081870_2 {
 
 struct Struct_ov006_02158478 {
     char unknown_0_[0xc2];
-    unsigned short unknown_c2_;
+    unsigned short palette_c2_;
     char unknown_c4_[0xe0 - 0xc4];
 };
 
@@ -69,31 +68,31 @@ struct Struct_ov008_021842a0_2 {
     void* unknown_73c_;
     void* unknown_740_;
     unsigned char unknown_744_[8];
-    unsigned char unknown_74c_;
+    unsigned char entryCount_74c_;
     Struct_ov009_02186e00_2 unknown_750_;
     Object3D obj3D_790_;
-    char unknown_83c_[0x2c8];
+    char camera_83c_[0x2c8];
     void* pSelectionScript_b04_;
     Struct_ov008_02185a70* pAccoladeDisplay_b08_;
-    void* unknown_b0c_;
+    void* pDisplayEntry_b0c_;
     signed char state_b10_;
-    unsigned char unknown_b11_;
-    unsigned char unknown_b12_;
+    unsigned char step_b11_;
+    unsigned char loadStep_b12_;
     unsigned char unknown_b13_;
-    short unknown_b14_;
-    short unknown_b16_;
+    short commentId_b14_;
+    short commentFileId_b16_;
     int flags_b18_;
     int unknown_b1c_;
     int loadTaskId_b20_;
     int isSubScreenOnly_b24_;
-    unsigned char unknown_b28_;
-    unsigned char unknown_b29_;
-    unsigned char unknown_b2a_;
+    unsigned char listId_b28_;
+    unsigned char firstVisibleIndex_b29_;
+    unsigned char isHostDisconnectHandled_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
     void* pRecordsSummary_b34_;
     void* unknown_b38_;
-    void* unknown_b3c_;
+    void* pAccoladeNames_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
 
     int inline_ov008_02185a70(int arg0)
@@ -121,113 +120,113 @@ void SetAccoladeDisplayEntries_ov023_021eb564(Struct_ov008_02185a70* display, vo
 void DestroyAccoladeDisplay_ov023_021eb26c(Struct_ov008_02185a70* display);
 void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
 int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0);
-int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1);
+int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords);
 void func_ov008_0218712c(Struct_ov008_021842a0_2* arg0, void* arg1);
 void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, void* arg1);
-void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, void* arg1);
+void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842a0_2* battleRecords, void* clearRecords);
 void BuildBattleRecordsMenuEntries_ov008_02186cec(Struct_ov008_021842a0_2* battleRecords);
 }
 
-// USA: func_ov008_02185a70
-extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned int arg1)
+// USA: ShowAwardedAccolade_ov008_02185a70
+extern "C" ARM void ShowAwardedAccolade_ov008_02185a70(Struct_ov008_021842a0_2* battleRecords, unsigned int tickCount)
 {
-    MessageWindow_02021b84* var0 = GetMessageWindow_020421a0();
-    GameResources* var1 = GetGameResources();
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    GameResources* gameResources = GetGameResources();
     BackgroundLoader::GetInstance();
-    FontLoader_0208cb08* var2 = GetFontLoader_02094a00();
-    unsigned char var3 = arg0->unknown_b11_;
-    if (var3 >= 2)
-        var0->unknown_19ae_ = 0;
-    if (var3 == 0)
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    unsigned char step = battleRecords->step_b11_;
+    if (step >= 2)
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
+    if (step == 0)
     {
-        if (var0->messageState_9a0_ != 3)
+        if (messageWindow->messageState_9a0_ != 3)
             return;
-        arg0->unknown_b11_++;
+        battleRecords->step_b11_++;
     }
-    if (var3 == 1 && (g_keyManager.TestKeysPressed(0xff3) || g_touchInput.pressed_))
-        arg0->unknown_b11_++;
-    if (var3 == 2)
+    if (step == 1 && (g_keyManager.TestKeysPressed(0xff3) || g_touchInput.pressed_))
+        battleRecords->step_b11_++;
+    if (step == 2)
     {
-        arg0->pAccoladeDisplay_b08_ = (Struct_ov008_02185a70*)arg0->workAllocator_78_.Allocate(sizeof(Struct_ov008_02185a70));
-        InitAccoladeDisplay_ov023_021eb138(arg0->pAccoladeDisplay_b08_, 0);
-        AllocateAccoladeDisplayBuffers_ov023_021eb080(arg0->pAccoladeDisplay_b08_, &arg0->workAllocator_78_);
-        SetAccoladeDisplayEntries_ov023_021eb564(arg0->pAccoladeDisplay_b08_, arg0->unknown_b0c_, 1);
+        battleRecords->pAccoladeDisplay_b08_ = (Struct_ov008_02185a70*)battleRecords->workAllocator_78_.Allocate(sizeof(Struct_ov008_02185a70));
+        InitAccoladeDisplay_ov023_021eb138(battleRecords->pAccoladeDisplay_b08_, 0);
+        AllocateAccoladeDisplayBuffers_ov023_021eb080(battleRecords->pAccoladeDisplay_b08_, &battleRecords->workAllocator_78_);
+        SetAccoladeDisplayEntries_ov023_021eb564(battleRecords->pAccoladeDisplay_b08_, battleRecords->pDisplayEntry_b0c_, 1);
         {
-            int var4 = arg0->inline_ov008_02185a70(0x8000);
-            Struct_ov008_02185a70* var5 = arg0->pAccoladeDisplay_b08_;
-            if (var4)
-                var5->flags_438_ |= 0x400;
+            int isFirstAward = battleRecords->inline_ov008_02185a70(0x8000);
+            Struct_ov008_02185a70* accoladeDisplay = battleRecords->pAccoladeDisplay_b08_;
+            if (isFirstAward)
+                accoladeDisplay->flags_438_ |= 0x400;
             else
-                var5->flags_438_ &= ~0x400;
+                accoladeDisplay->flags_438_ &= ~0x400;
         }
         {
-            int var6 = arg0->inline_ov008_02185a70(2);
-            Struct_ov008_02185a70* var7 = arg0->pAccoladeDisplay_b08_;
-            if (var6)
-                var7->flags_438_ |= 0x800;
+            int isClearAccolade = battleRecords->inline_ov008_02185a70(2);
+            Struct_ov008_02185a70* clearAccoladeDisplay = battleRecords->pAccoladeDisplay_b08_;
+            if (isClearAccolade)
+                clearAccoladeDisplay->flags_438_ |= 0x800;
             else
-                var7->flags_438_ &= ~0x800;
+                clearAccoladeDisplay->flags_438_ &= ~0x800;
         }
-        arg0->unknown_b11_++;
+        battleRecords->step_b11_++;
     }
-    if (var3 == 3 && (arg0->pAccoladeDisplay_b08_->flags_438_ & 4))
-        arg0->unknown_b11_++;
-    if (var3 == 4)
+    if (step == 3 && (battleRecords->pAccoladeDisplay_b08_->flags_438_ & 4))
+        battleRecords->step_b11_++;
+    if (step == 4)
     {
-        DestroyAccoladeDisplay_ov023_021eb26c(arg0->pAccoladeDisplay_b08_);
-        arg0->workAllocator_78_.Reset();
-        arg0->pAccoladeDisplay_b08_ = NULL;
-        arg0->unknown_b0c_ = NULL;
-        arg0->flags_b18_ &= ~0x200000;
-        func_ov008_02186964(arg0);
-        int var8 = arg0->flags_b18_;
-        if ((var8 & 0x8000) || (var8 & 2))
-            arg0->flags_b18_ &= ~0x200;
-        arg0->flags_b18_ &= ~0x8000;
-        arg0->unknown_b11_++;
+        DestroyAccoladeDisplay_ov023_021eb26c(battleRecords->pAccoladeDisplay_b08_);
+        battleRecords->workAllocator_78_.Reset();
+        battleRecords->pAccoladeDisplay_b08_ = NULL;
+        battleRecords->pDisplayEntry_b0c_ = NULL;
+        battleRecords->flags_b18_ &= ~0x200000;
+        func_ov008_02186964(battleRecords);
+        int flags = battleRecords->flags_b18_;
+        if ((flags & 0x8000) || (flags & 2))
+            battleRecords->flags_b18_ &= ~0x200;
+        battleRecords->flags_b18_ &= ~0x8000;
+        battleRecords->step_b11_++;
     }
-    if (var3 == 5)
+    if (step == 5)
     {
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&arg0->unknown_130_, 1);
-        ClearLoadedFontSets_02094b40(var2);
-        RequestFontLoad_02094b34(var2, 0x6b, 0x1fc, 0, 0);
-        arg0->unknown_b11_++;
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&battleRecords->unknown_130_, 1);
+        ClearLoadedFontSets_02094b40(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x6b, 0x1fc, 0, 0);
+        battleRecords->step_b11_++;
     }
-    if (var3 == 6)
+    if (step == 6)
     {
-        if (!UpdateFontLoad_02094b4c(var2))
+        if (!UpdateFontLoad_02094b4c(fontLoader))
             return;
-        if (func_ov008_02188d74(arg0))
+        if (func_ov008_02188d74(battleRecords))
         {
-            arg0->unknown_b11_++;
-            var3++;
+            battleRecords->step_b11_++;
+            step++;
         }
     }
-    if (var3 == 7 && func_ov008_02188a54(arg0, 0))
+    if (step == 7 && LoadBattleRecordsSubScreenBG_ov008_02188a54(battleRecords, 0))
     {
-        SetMainBrightness(var1, 0, 0xf);
-        func_ov008_0218712c(arg0, NULL);
-        func_ov008_02187664((Struct_ov008_02184a4c_13*)arg0, 0);
-        func_ov008_02187a70(arg0, NULL);
-        func_ov008_02187f6c(arg0, NULL);
-        for (int var9 = 0; var9 < 6; var9++)
+        SetMainBrightness(gameResources, 0, 0xf);
+        func_ov008_0218712c(battleRecords, NULL);
+        func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
+        func_ov008_02187a70(battleRecords, NULL);
+        OpenListCompletionWindows_ov008_02187f6c(battleRecords, NULL);
+        for (int i = 0; i < 6; i++)
         {
-            Struct_ov006_02158478* var10 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->unknown_130_, (unsigned char)var9);
-            if (var10 != NULL)
-                var10->unknown_c2_ = 0;
+            Struct_ov006_02158478* textWindow = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&battleRecords->unknown_130_, (unsigned char)i);
+            if (textWindow != NULL)
+                textWindow->palette_c2_ = 0;
         }
-        arg0->unknown_b11_++;
+        battleRecords->step_b11_++;
     }
-    if (var3 == 8 && !IsBrightnessTransitionActive(var1))
+    if (step == 8 && !IsBrightnessTransitionActive(gameResources))
     {
-        arg0->flags_b18_ |= 0x2000;
-        BuildBattleRecordsMenuEntries_ov008_02186cec(arg0);
-        arg0->state_b10_ = 3;
-        arg0->unknown_b11_ = 0;
-        arg0->flags_b18_ |= 0x20000;
-        if (arg0->flags_b18_ & 2)
-            arg0->unknown_b28_ = 7;
-        func_ov008_02186964(arg0);
-        arg0->unknown_b11_ = 1;
+        battleRecords->flags_b18_ |= 0x2000;
+        BuildBattleRecordsMenuEntries_ov008_02186cec(battleRecords);
+        battleRecords->state_b10_ = 3;
+        battleRecords->step_b11_ = 0;
+        battleRecords->flags_b18_ |= 0x20000;
+        if (battleRecords->flags_b18_ & 2)
+            battleRecords->listId_b28_ = 7;
+        func_ov008_02186964(battleRecords);
+        battleRecords->step_b11_ = 1;
     }
 }

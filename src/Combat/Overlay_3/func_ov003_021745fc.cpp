@@ -20,31 +20,31 @@ struct Struct_ov003_021745fc {
 
 class Struct_ov003_021745fc_2 {
 public:
-    YesNoWindow_020e28dc* unknown_0_;
+    YesNoWindow_020e28dc* pYesNoWindow_0_;
 #if defined(jpn)
     char unknown_4_[0x808 - 0x4];
 #else
     char unknown1_4_[0x88c - 0x4];
 #endif
-    char unknown_88c_[0xc];
-    unsigned short unknown_898_;
-    unsigned char unknown_89a_;
+    char keyRepeat_88c_[0xc];
+    unsigned short key_898_;
+    unsigned char keyEvent_89a_;
     char unknown_89b_;
-    Struct_ov003_021745fc* unknown_89c_;
+    Struct_ov003_021745fc* pMenuLayout_89c_;
     char unknown_8a0_[0xfe0 - 0x8a0];
-    int unknown_fe0_;
-    int unknown_fe4_;
+    int ticks_fe0_;
+    int cursorMoveFlags_fe4_;
     char unknown_fe8_[0xff8 - 0xfe8];
-    short* unknown_ff8_;
+    short* pCursorTextId_ff8_;
     short unknown_ffc_;
-    short unknown_ffe_;
-    short unknown_1000_;
+    short windowId_ffe_;
+    short currentTextId_1000_;
     char unknown_1002_[0x1036 - 0x1002];
-    short unknown_1036_;
+    short messageId_1036_;
     char unknown_1038_[0x103e - 0x1038];
-    unsigned char unknown_103e_;
+    unsigned char state_103e_;
     char unknown_103f_[0x1046 - 0x103f];
-    unsigned short unknown_1046_;
+    unsigned short flags_1046_;
 };
 
 typedef void (Struct_ov003_021745fc_2::*Type_020200c0)();
@@ -72,18 +72,18 @@ extern unsigned int data_ov003_02180cc8[2];
 extern Type_020200c0 gNullMemberFunctionPointer_020e6d5c;
 extern Type_020200c0 data_ov003_02180aa4[10];
 
-// USA: func_ov003_021745fc
-extern "C" ARM bool func_ov003_021745fc(Struct_ov003_021745fc_2* arg0, int arg1) {
-    arg0->unknown_fe0_ = arg1;
+// USA: UpdateShop_ov003_021745fc
+extern "C" ARM bool UpdateShop_ov003_021745fc(Struct_ov003_021745fc_2* shop, int ticks) {
+    shop->ticks_fe0_ = ticks;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4())
-        func_ov003_02174550(arg0);
-    func_ov003_021749f0(arg0);
-    func_ov003_02174988((char*)arg0);
-    func_ov003_0217451c((char*)arg0);
+        func_ov003_02174550(shop);
+    func_ov003_021749f0(shop);
+    func_ov003_02174988((char*)shop);
+    func_ov003_0217451c((char*)shop);
 
-    if (arg0->unknown_103e_ != 0) {
-        if (arg0->unknown_1036_ >= 0) {
-            UpdateShopMessage_ov003_021760cc(arg0);
+    if (shop->state_103e_ != 0) {
+        if (shop->messageId_1036_ >= 0) {
+            UpdateShopMessage_ov003_021760cc(shop);
             return false;
         }
 #if defined(jpn)
@@ -91,32 +91,32 @@ extern "C" ARM bool func_ov003_021745fc(Struct_ov003_021745fc_2* arg0, int arg1)
 #else
         ((unsigned char*)GetMessageWindow_020421a0())[0x19ae] = 0;
 #endif
-        Struct_ov003_021745fc* var0 = arg0->unknown_89c_;
-        if (var0 != NULL)
-            UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)var0, arg1);
-        if (arg0->unknown_ff8_ != NULL) {
-            UpdateKeyRepeat_02081f20(arg0->unknown_88c_, arg1);
-            arg0->unknown_1000_ = *arg0->unknown_ff8_;
-            arg0->unknown_fe4_ = UpdateMenuLayoutCursor_020800fc(var0, arg0->unknown_ff8_, arg0->unknown_1000_, arg0->unknown_898_, arg0->unknown_89a_, (arg0->unknown_1046_ & 0x400) != 0);
-            var0->cursorTextId_36_ = *arg0->unknown_ff8_;
-            if (arg0->unknown_fe4_ != 0)
-                ClearMenuLayoutWindowHighlights_020804fc(var0, arg0->unknown_ffe_);
-            if (arg0->unknown_1000_ != *arg0->unknown_ff8_)
-                OpenMenuLayoutWindow_020813ec(var0, arg0->unknown_ffe_);
+        Struct_ov003_021745fc* menuLayout = shop->pMenuLayout_89c_;
+        if (menuLayout != NULL)
+            UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)menuLayout, ticks);
+        if (shop->pCursorTextId_ff8_ != NULL) {
+            UpdateKeyRepeat_02081f20(shop->keyRepeat_88c_, ticks);
+            shop->currentTextId_1000_ = *shop->pCursorTextId_ff8_;
+            shop->cursorMoveFlags_fe4_ = UpdateMenuLayoutCursor_020800fc(menuLayout, shop->pCursorTextId_ff8_, shop->currentTextId_1000_, shop->key_898_, shop->keyEvent_89a_, (shop->flags_1046_ & 0x400) != 0);
+            menuLayout->cursorTextId_36_ = *shop->pCursorTextId_ff8_;
+            if (shop->cursorMoveFlags_fe4_ != 0)
+                ClearMenuLayoutWindowHighlights_020804fc(menuLayout, shop->windowId_ffe_);
+            if (shop->currentTextId_1000_ != *shop->pCursorTextId_ff8_)
+                OpenMenuLayoutWindow_020813ec(menuLayout, shop->windowId_ffe_);
         }
     }
 
-    if (arg0->unknown_0_ != NULL && IsYesNoWindowOpen_020e28dc(arg0->unknown_0_))
-        UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)arg0->unknown_0_, arg0->unknown_fe0_);
+    if (shop->pYesNoWindow_0_ != NULL && IsYesNoWindowOpen_020e28dc(shop->pYesNoWindow_0_))
+        UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)shop->pYesNoWindow_0_, shop->ticks_fe0_);
 
     if (!(data_ov003_02180cc8[0] & 1)) {
         data_ov003_02180aa4[9] = gNullMemberFunctionPointer_020e6d5c;
         data_ov003_02180cc8[0] |= 1;
     }
-    if (data_ov003_02180aa4[arg0->unknown_103e_] == NULL) {
+    if (data_ov003_02180aa4[shop->state_103e_] == NULL) {
         ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
-        return !(arg0->unknown_1046_ & 0x80);
+        return !(shop->flags_1046_ & 0x80);
     }
-    (arg0->*data_ov003_02180aa4[arg0->unknown_103e_])();
+    (shop->*data_ov003_02180aa4[shop->state_103e_])();
     return false;
 }

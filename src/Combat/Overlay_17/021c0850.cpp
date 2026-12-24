@@ -120,7 +120,7 @@ extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
-extern "C" void func_ov008_021843f8(void* arg0);
+extern "C" void InitBattleRecords_ov008_021843f8(void* battleRecords);
 extern "C" void func_ov008_021842a0(void* arg0, SafeAllocator* arg1);
 struct Struct_0209cae8;
 extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
@@ -230,7 +230,7 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
         }
         LoadOverlay_020a1940(OVERLAY_ID(8));
         PushSubOverlay_020a1ef0(1);
-        func_ov008_021843f8(recordsMenu->pBattleRecords_1c_);
+        InitBattleRecords_ov008_021843f8(recordsMenu->pBattleRecords_1c_);
         func_ov008_021842a0(recordsMenu->pBattleRecords_1c_, &recordsMenu->allocator_8_);
         recordsMenu->pBattleRecords_1c_->listId_b28_ = recordsMenu->listId_24_;
         recordsMenu->pBattleRecords_1c_->firstVisibleIndex_b29_ = recordsMenu->firstVisibleIndex_25_;

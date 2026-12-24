@@ -13,16 +13,16 @@
 #include <globaldefs.h>
 
 struct Struct_ov006_021537d0 {
-    short unknown_0_;
-    short unknown_2_;
+    short recipeId_0_;
+    short resultItemId_2_;
     short unknown_4_[3];
-    unsigned short unknown_a_0_ : 4;
-    unsigned short unknown_a_4_ : 4;
-    unsigned short unknown_b_0_ : 4;
+    unsigned short firstIngredientCount_a_0_ : 4;
+    unsigned short secondIngredientCount_a_4_ : 4;
+    unsigned short thirdIngredientCount_b_0_ : 4;
     unsigned short unknown_b_4_ : 4;
     unsigned int unknown_c_0_ : 10;
     unsigned int unknown_d_2_ : 10;
-    unsigned int unknown_e_4_ : 8;
+    unsigned int category_e_4_ : 8;
     unsigned int unknown_f_4_ : 4;
     unsigned int unknown_10_0_ : 10;
     unsigned int unknown_11_2_ : 10;

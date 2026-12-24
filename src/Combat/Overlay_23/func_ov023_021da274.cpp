@@ -56,14 +56,14 @@ extern "C" ARM void func_ov023_021da274(CompanionCreationMenu_ov009_021842a0* ar
             if (arg0->flags_d9c_ & 0x400000) {
                 ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(3, 0, 0, 0, 14, 32, 10, 0xffff);
             } else {
-                if (arg0->unknown_d8e_ != arg0->unknown_d8d_) {
-                    ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[2]))->BlitSpriteByIndex((unsigned char)arg0->unknown_d8d_, 0, 0, 0, 0, 32, 24, 0xffff);
+                if (arg0->drawnKeyboardPage_d8e_ != arg0->keyboardPage_d8d_) {
+                    ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[2]))->BlitSpriteByIndex((unsigned char)arg0->keyboardPage_d8d_, 0, 0, 0, 0, 32, 24, 0xffff);
                 }
-                arg0->unknown_d8e_ = arg0->unknown_d8d_;
+                arg0->drawnKeyboardPage_d8e_ = arg0->keyboardPage_d8d_;
                 ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[2]))->SetPaletteInRegion(2, 7, 28, 12, 1);
                 if (arg0->keyCursor_bec_.unknown_c_ != 1) {
-                    short var11 = arg0->unknown1_d8c_ / 11;
-                    short var12 = arg0->unknown1_d8c_ % 11;
+                    short var11 = arg0->nameKeyIndex_d8c_ / 11;
+                    short var12 = arg0->nameKeyIndex_d8c_ % 11;
                     short var13 = var12 * 2 + 3;
                     if (var12 >= 5) var13 += 1;
                     if (var12 == 10) var13 += 2;

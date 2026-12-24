@@ -87,14 +87,14 @@ extern "C" ARM int func_0206c2c0(void* arg0, int arg1) {
 
     InitNPCPlacement_0206bf2c(var0);
 
-    var0->unknown_4_ = var2;
-    var0->unknown_5_ = var3;
-    var0->unknown_6_ = var4;
-    var0->unknown_7_ = var5;
-    var0->unknown_8_ = var6;
-    var0->unknown_9_ = var7;
-    var0->unknown_a_0_ = var8;
-    var0->unknown_2_ = var9;
+    var0->startStoryChapter_4_ = var2;
+    var0->startStoryStep_5_ = var3;
+    var0->startStorySubStep_6_ = var4;
+    var0->endStoryChapter_7_ = var5;
+    var0->endStoryStep_8_ = var6;
+    var0->endStorySubStep_9_ = var7;
+    var0->timeOfDayCondition_a_0_ = var8;
+    var0->zoneId_2_ = var9;
     var0->npcId_0_ = var10;
 
     if (arg1 < 10) {
@@ -102,14 +102,14 @@ extern "C" ARM int func_0206c2c0(void* arg0, int arg1) {
         return 1;
     }
 
-    var1 = (Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x48)))->ToVec3fix((Vector3i*)var0->unknown1_10_);
-    var0->unknown_1c_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var1)->ToFloat());
+    var1 = (Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x48)))->ToVec3fix((Vector3i*)var0->position_10_);
+    var0->angle_1c_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var1)->ToFloat());
 
     if (arg1 > 13) {
-        var0->unknown_1e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var1 + 8)))->ToInt();
+        var0->animationIndex_1e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var1 + 8)))->ToInt();
     }
 
-    var0->unknown_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
+    var0->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
     func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0);
     return 1;
 }

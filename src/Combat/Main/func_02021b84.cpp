@@ -38,11 +38,11 @@ extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void WaitForVBlank_020c9820(void);
 #if defined(jpn)
-extern "C" void func_02020cb8(void* arg0, int arg1);
-extern "C" void func_02020e58(void* arg0, int arg1);
+extern "C" void UploadTreasureMapBG_02020cb8(void* subScreenDisplay, int taskId);
+extern "C" void UploadTreasureMapImage_02020e58(void* subScreenDisplay, int taskId);
 #else
-extern "C" void func_02020cb8(void* arg0, int* arg1);
-extern "C" void func_02020e58(void* arg0, int* arg1);
+extern "C" void UploadTreasureMapBG_02020cb8(void* subScreenDisplay, int* taskId);
+extern "C" void UploadTreasureMapImage_02020e58(void* subScreenDisplay, int* taskId);
 #endif
 extern "C" void SetSubScreenMapName_02026428(void* display, const char* mapName);
 extern "C" void SetSubScreenMapLevel_02026470(void* display, int level);
@@ -148,14 +148,14 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         UploadBGScreenBuffers_0203ba74(bgVRAMManager);
         WaitForVBlank_020c9820();
 #if defined(jpn)
-        func_02020cb8(subScreenDisplay, subScreenDisplay->treasureMapBGLoadTaskId_9fc_);
+        UploadTreasureMapBG_02020cb8(subScreenDisplay, subScreenDisplay->treasureMapBGLoadTaskId_9fc_);
 #else
-        func_02020cb8(subScreenDisplay, &subScreenDisplay->treasureMapBGLoadTaskId_9fc_);
+        UploadTreasureMapBG_02020cb8(subScreenDisplay, &subScreenDisplay->treasureMapBGLoadTaskId_9fc_);
 #endif
 #if defined(jpn)
-        func_02020e58(subScreenDisplay, subScreenDisplay->treasureMapImageLoadTaskId_a00_);
+        UploadTreasureMapImage_02020e58(subScreenDisplay, subScreenDisplay->treasureMapImageLoadTaskId_a00_);
 #else
-        func_02020e58(subScreenDisplay, &subScreenDisplay->treasureMapImageLoadTaskId_a00_);
+        UploadTreasureMapImage_02020e58(subScreenDisplay, &subScreenDisplay->treasureMapImageLoadTaskId_a00_);
 #endif
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     } else if (step == 2) {

@@ -11,7 +11,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604* object, int motion);
 extern "C" void PauseAnimation_02033fec(GameObject_02032e58*);
 extern "C" void func_02048c38(unsigned char*);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
-extern "C" void func_020d6f9c(void* arg0, int arg1, int arg2);
+extern "C" void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int combatantIndex, int effectId);
 
 extern const char gDamageAnimationName_ov000_021838d8[];
 
@@ -139,7 +139,7 @@ extern "C" ARM void UpdateCombatantStatusDisplay_ov000_02162dc4(Struct_ov000_021
     if (statusEffectId == Enum_ov000_02162dc4_5) {
         ClearCombatantEffectSlot_020d7334(combatantSlots, combatantIndex);
     } else {
-        func_020d6f9c(combatantSlots, combatantIndex, statusEffectId);
+        SetCombatantStatusEffect_020d6f9c(combatantSlots, combatantIndex, statusEffectId);
     }
     if (idlePose != Enum_ov000_02162dc4_B_0) combatant->idlePose_c1_4_ = idlePose;
     if (isMotionReset) {

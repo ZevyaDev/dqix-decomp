@@ -22,7 +22,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" int func_020bbdcc(int arg0);
-extern "C" int func_020ce89c(int arg0, int arg1, int arg2);
+extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" int SetScreenPower_020cedc0(int isOn);
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void func_ov017_02199e98(void* arg0);
@@ -40,7 +40,7 @@ extern "C" ARM void UpdateLidSleep_02012de8(void) {
         }
         if (!func_02046708(globalFlags, 0x80)) {
             func_020bbdcc(0);
-            func_020ce89c(0xc, 0, 0);
+            SleepUntilWoken_020ce89c(0xc, 0, 0);
             if (func_020d1198() == 0) {
                 func_020bbdcc(0x7f);
             }

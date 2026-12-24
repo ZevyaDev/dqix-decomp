@@ -6,11 +6,11 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short unknown_2_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short previousZoneId_2_; };
 struct Struct_02097cac {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     char unknown_2_[0x63];
-    unsigned char unknown_65_;
+    unsigned char isQuestersRestLevelApplied_65_;
 };
 struct Struct_02097cac_2 {
     char unknown_0_[0x1b3c];
@@ -30,55 +30,55 @@ extern "C" void func_ov017_021d3e3c(unsigned char arg0);
 
 #define FLAG130(obj) (*(int*)(*(void**)((char*)(obj) + 0x130)))
 
-// USA: func_02097cac
-extern "C" ARM void func_02097cac(Struct_02097cac_2* arg0) {
-    void* var0 = func_0202ae18();
-    GameState* var1 = GameState::GetInstance();
-    Struct_02097cac* var2 = (Struct_02097cac*)GetZoneEntry_0200fd0c(var1);
-    Struct_0208fa8c* var3 = GetZone3D_02012fe4();
-    int var4 = var2->unknown_0_;
-    GameObject* var5;
-    int var6 = var3->zoneId_0_;
+// USA: ApplyQuestersRestLevelToZoneEntry_02097cac
+extern "C" ARM void ApplyQuestersRestLevelToZoneEntry_02097cac(Struct_02097cac_2* questersRest) {
+    void* wireless = func_0202ae18();
+    GameState* gameState = GameState::GetInstance();
+    Struct_02097cac* zoneEntry = (Struct_02097cac*)GetZoneEntry_0200fd0c(gameState);
+    Struct_0208fa8c* zone = GetZone3D_02012fe4();
+    int destinationZoneId = zoneEntry->zoneId_0_;
+    GameObject* protagonist;
+    int currentZoneId = zone->zoneId_0_;
 
-    if (!IsQuestersRestZone_020981e4((int)arg0, var4) &&
-        !IsQuestersRestZone_020981e4((int)arg0, var6)) return;
+    if (!IsQuestersRestZone_020981e4((int)questersRest, destinationZoneId) &&
+        !IsQuestersRestZone_020981e4((int)questersRest, currentZoneId)) return;
 
-    var5 = var1->GetProtagonist();
+    protagonist = gameState->GetProtagonist();
 
-    if (IsQuestersRestLobbyZone_02098210((int)arg0, var4) &&
-        (!IsQuestersRestLobbyZone_02098210((int)arg0, var6) || var2->unknown_65_ != 0)) {
-        if (IsNotLocalWirelessGuest_0202c508(var0) != 0 && (FLAG130(var5) & 1) == 0) {
-            func_020989cc(arg0);
+    if (IsQuestersRestLobbyZone_02098210((int)questersRest, destinationZoneId) &&
+        (!IsQuestersRestLobbyZone_02098210((int)questersRest, currentZoneId) || zoneEntry->isQuestersRestLevelApplied_65_ != 0)) {
+        if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && (FLAG130(protagonist) & 1) == 0) {
+            func_020989cc(questersRest);
         }
-        int var7 = arg0->unknown_1b3c_;
-        func_ov017_021d3e3c(var7);
-        switch (var7) {
+        int questersRestLevel = questersRest->unknown_1b3c_;
+        func_ov017_021d3e3c(questersRestLevel);
+        switch (questersRestLevel) {
             case 1:
-            case 2: var2->unknown_0_ = 0xc3b5; break;
+            case 2: zoneEntry->zoneId_0_ = 0xc3b5; break;
             case 3:
-            case 4: var2->unknown_0_ = 0xc419; break;
-            case 5: var2->unknown_0_ = 0xc47d; break;
-            case 6: var2->unknown_0_ = 0xc4e1; break;
+            case 4: zoneEntry->zoneId_0_ = 0xc419; break;
+            case 5: zoneEntry->zoneId_0_ = 0xc47d; break;
+            case 6: zoneEntry->zoneId_0_ = 0xc4e1; break;
         }
-        SetZoneEntry_0200fcfc(var1, var2);
+        SetZoneEntry_0200fcfc(gameState, zoneEntry);
     } else {
-        if (IsLocalWirelessGuest_0202c540(var0) == 0 || var2->unknown_65_ == 0) return;
-        int var8 = arg0->unknown_1b3c_;
-        if (!IsQuestersRestZone_020981e4((int)arg0, var4)) return;
-        if (func_02098240((int)arg0, var4)) return;
-        if (var4 == 0xc3bb) return;
-        if (var4 == 0xc3bc) return;
-        if (var4 == 0xc3bd) return;
-        if (var4 == 0xc3be) return;
-        int var9 = var2->unknown_0_ % 100;
-        int var10 = var9 + 0xc350;
-        switch (var8) {
+        if (IsLocalWirelessGuest_0202c540(wireless) == 0 || zoneEntry->isQuestersRestLevelApplied_65_ == 0) return;
+        int hostQuestersRestLevel = questersRest->unknown_1b3c_;
+        if (!IsQuestersRestZone_020981e4((int)questersRest, destinationZoneId)) return;
+        if (func_02098240((int)questersRest, destinationZoneId)) return;
+        if (destinationZoneId == 0xc3bb) return;
+        if (destinationZoneId == 0xc3bc) return;
+        if (destinationZoneId == 0xc3bd) return;
+        if (destinationZoneId == 0xc3be) return;
+        int roomNumber = zoneEntry->zoneId_0_ % 100;
+        int baseZoneId = roomNumber + 0xc350;
+        switch (hostQuestersRestLevel) {
             case 1:
-            case 2: var2->unknown_0_ = (unsigned short)(var10 + 0x64); break;
+            case 2: zoneEntry->zoneId_0_ = (unsigned short)(baseZoneId + 0x64); break;
             case 3:
-            case 4: var2->unknown_0_ = (unsigned short)(var10 + 0xc8); break;
-            case 5: var2->unknown_0_ = (unsigned short)(var10 + 0x12c); break;
-            case 6: var2->unknown_0_ = (unsigned short)(var10 + 0x190); break;
+            case 4: zoneEntry->zoneId_0_ = (unsigned short)(baseZoneId + 0xc8); break;
+            case 5: zoneEntry->zoneId_0_ = (unsigned short)(baseZoneId + 0x12c); break;
+            case 6: zoneEntry->zoneId_0_ = (unsigned short)(baseZoneId + 0x190); break;
         }
     }
 }

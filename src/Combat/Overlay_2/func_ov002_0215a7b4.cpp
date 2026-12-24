@@ -33,31 +33,31 @@ extern "C" void RemoveHeldItemByIndex_0208386c(struct PartyMemberData_02061c04_2
 #define DIRTY_0215a7b4 0x2478
 #endif
 
-// USA: func_ov002_0215a7b4
-extern "C" ARM void func_ov002_0215a7b4(char* arg0, int arg1, int arg2, int arg3, unsigned char arg4) {
-    GameState* var0 = GameState::GetInstance();
-    if (arg1 == 4) {
-        if (arg4 != 0) {
-            struct ItemData_0201099c_9* var1 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + CONTAINER_0215a7b4), arg2);
-            if (var1 != 0) {
-                func_020dddcc(var1);
+// USA: RemoveItemFromHolder_ov002_0215a7b4
+extern "C" ARM void RemoveItemFromHolder_ov002_0215a7b4(char* menu, int holderIndex, int itemId, int heldItemIndex, unsigned char isConsumableOnly) {
+    GameState* gameState = GameState::GetInstance();
+    if (holderIndex == 4) {
+        if (isConsumableOnly != 0) {
+            struct ItemData_0201099c_9* item = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(menu + CONTAINER_0215a7b4), itemId);
+            if (item != 0) {
+                func_020dddcc(item);
             }
         } else {
-            void* var2 = GetParty_02010828(var0);
-            RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)var2, arg2, 1);
+            void* bag = GetParty_02010828(gameState);
+            RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)bag, itemId, 1);
         }
-        *(unsigned char*)(arg0 + DIRTY_0215a7b4) = 1;
+        *(unsigned char*)(menu + DIRTY_0215a7b4) = 1;
         return;
     }
-    if (arg4 != 0) {
-        func_020ddcbc(arg1, arg3, (struct ItemTable_0201099c_10*)(arg0 + CONTAINER_0215a7b4), 0);
+    if (isConsumableOnly != 0) {
+        func_020ddcbc(holderIndex, heldItemIndex, (struct ItemTable_0201099c_10*)(menu + CONTAINER_0215a7b4), 0);
     } else {
-        GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-        if (var3 == 0) return;
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, holderIndex);
+        if (member == 0) return;
         {
-            int var4 = func_02053c6c((unsigned char*)var3);
-            RemoveHeldItemByIndex_0208386c((struct PartyMemberData_02061c04_22*)var4, (signed char)arg3);
+            int memberData = func_02053c6c((unsigned char*)member);
+            RemoveHeldItemByIndex_0208386c((struct PartyMemberData_02061c04_22*)memberData, (signed char)heldItemIndex);
         }
     }
-    *(unsigned char*)(arg0 + DIRTY_0215a7b4) = 1;
+    *(unsigned char*)(menu + DIRTY_0215a7b4) = 1;
 }

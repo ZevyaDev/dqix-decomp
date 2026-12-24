@@ -51,7 +51,7 @@ extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void UpdateMenuIconTouch_ov017_0219a6b8(GameResources*);
 extern "C" void func_020966e0(void*);
 extern "C" void UpdateTaskQueue_ov017_021a3498(Queue_0203d028_4*);
-extern "C" void func_020a654c(GameResources*);
+extern "C" void UpdateShipAndLanding_020a654c(GameResources*);
 extern "C" void func_020ac9ac(GameResources*);
 extern "C" void func_02011b68(GameState*);
 extern "C" int GetCameraClassFlags_0202e09c(int);
@@ -79,7 +79,7 @@ extern "C" void func_ov017_0218d06c(GameResources*);
 extern "C" void func_020da2fc(Struct_ov017_021d82fc_6*);
 extern "C" void UpdateEffects_020579b4(EffectManager_020579b4*, int);
 extern "C" void UpdateMemberContactsAndMonsterCollision_ov017_02192700(GameResources*);
-extern "C" void func_020d7b04(Struct_0214e34c*);
+extern "C" void UpdateTimedMessageQueue_020d7b04(Struct_0214e34c*);
 extern "C" void func_ov028_021d9734();
 extern "C" void UpdateZoneExits_ov017_0219ca88(GameResources*);
 extern "C" void func_ov017_02191bdc(unsigned char*, int);
@@ -133,7 +133,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     }
     func_020966e0(gameResources->unknown_ptr_4328);
     UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[0]);
-    func_020a654c(gameResources);
+    UpdateShipAndLanding_020a654c(gameResources);
     func_020ac9ac(gameResources);
     func_02011b68(gameState);
     void* camera = func_020100bc(gameState);
@@ -175,7 +175,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
             UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[1]);
         if (!TestFlags00(gameResources, 128))
             UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[2]);
-        func_020d7b04(timedMessageQueue);
+        UpdateTimedMessageQueue_020d7b04(timedMessageQueue);
         if (TestFlags00(gameResources, 0x1000)) func_ov028_021d9734();
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(1);
     }

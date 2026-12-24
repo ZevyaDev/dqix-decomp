@@ -20,7 +20,7 @@ extern "C" void func_ov023_021e1870(void *arg0, void *arg1, int arg2, int arg3, 
 extern "C" void func_ov023_021e1814(void *arg0, void *arg1, int arg2, int arg3, int arg4);
 struct Struct_ov002_0215b458_4 {
     char unknown_0_[0xc5];
-    unsigned char unknown_c5_;
+    unsigned char flags_c5_;
 };
 extern "C" struct Struct_ov002_0215b458_4 *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
@@ -29,76 +29,76 @@ extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, i
 
 struct Struct_ov002_0215b458 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 struct Struct_ov002_0215b458_2 {
-    struct Struct_ov002_0215b458_2 *unknown_0_;
-    struct Struct_ov002_0215b458 *unknown_4_;
+    struct Struct_ov002_0215b458_2 *pNext_0_;
+    struct Struct_ov002_0215b458 *pItem_4_;
 };
 struct Struct_ov002_0215b458_3 {
-    short *unknown_0_;
+    short *pItemIds_0_;
     signed char *pCounts_4_;
 };
 
-// USA: func_ov002_0215b458
-extern "C" ARM void func_ov002_0215b458(char *arg0, int arg1) {
-    GameState *var0;
-    char *var1;
-    int var2;
-    short *var3;
-    struct Struct_ov002_0215b458_3 *var4;
-    int var5;
-    signed char *var6;
-    struct Struct_ov002_0215b458_2 *var7;
-    var0    = GameState::GetInstance();
-    var4 = (struct Struct_ov002_0215b458_3 *) GetParty_02010828(var0);
-    var2   = GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1b00 + 0xe8), *(signed char *) (arg0 + 0x1c00 + 0x20));
-    var3  = var4->unknown_0_;
-    var6  = var4->pCounts_4_;
-    var5 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var4);
-    if (var5 == 0) return;
+// USA: SortBagItems_ov002_0215b458
+extern "C" ARM void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept) {
+    GameState *gameState;
+    char *sortListBase;
+    int selectedItemId;
+    short *itemIds;
+    struct Struct_ov002_0215b458_3 *bag;
+    int usedSlotCount;
+    signed char *itemCounts;
+    struct Struct_ov002_0215b458_2 *entry;
+    gameState    = GameState::GetInstance();
+    bag = (struct Struct_ov002_0215b458_3 *) GetParty_02010828(gameState);
+    selectedItemId   = GetInventoryItemByID(menu, *(short *) (menu + 0x1b00 + 0xe8), *(signed char *) (menu + 0x1c00 + 0x20));
+    itemIds  = bag->pItemIds_0_;
+    itemCounts  = bag->pCounts_4_;
+    usedSlotCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) bag);
+    if (usedSlotCount == 0) return;
 
-    var1 = arg0 + 4;
-    ResetItemSortOrder_ov023_021e1518(var1 + 0x800);
+    sortListBase = menu + 4;
+    ResetItemSortOrder_ov023_021e1518(sortListBase + 0x800);
     func_ov023_021e1474(
-        (struct Struct_ov002_0215b2c8 *) (var1 + 0x800), (struct ItemTable_0201099c_10 *) (arg0 + 0x3ec + 0x400));
-    if (*(unsigned char *) (arg0 + 0x2000 + 0x48d) == 2) {
-        func_ov023_021e1870(var1 + 0x800, (void *) 1, -1, -1, 0);
-        *(unsigned char *) (arg0 + 0x2000 + 0x48d) = 1;
+        (struct Struct_ov002_0215b2c8 *) (sortListBase + 0x800), (struct ItemTable_0201099c_10 *) (menu + 0x3ec + 0x400));
+    if (*(unsigned char *) (menu + 0x2000 + 0x48d) == 2) {
+        func_ov023_021e1870(sortListBase + 0x800, (void *) 1, -1, -1, 0);
+        *(unsigned char *) (menu + 0x2000 + 0x48d) = 1;
     } else {
-        func_ov023_021e1814(var1 + 0x800, (void *) 1, -1, -1, 0);
-        *(unsigned char *) (arg0 + 0x2000 + 0x48d) = 2;
+        func_ov023_021e1814(sortListBase + 0x800, (void *) 1, -1, -1, 0);
+        *(unsigned char *) (menu + 0x2000 + 0x48d) = 2;
     }
-    memset(*(void **) (arg0 + 0x2000 + 0x534), 0, 0x140);
-    memset(*(void **) (arg0 + 0x2000 + 0x538), 0, 0xa0);
-    memcpy(*(void **) (arg0 + 0x2000 + 0x534), var3, var5 * 2);
-    memcpy(*(void **) (arg0 + 0x2000 + 0x538), var6, var5);
-    func_020a0bcc((struct Struct_020a0bcc *) var4);
+    memset(*(void **) (menu + 0x2000 + 0x534), 0, 0x140);
+    memset(*(void **) (menu + 0x2000 + 0x538), 0, 0xa0);
+    memcpy(*(void **) (menu + 0x2000 + 0x534), itemIds, usedSlotCount * 2);
+    memcpy(*(void **) (menu + 0x2000 + 0x538), itemCounts, usedSlotCount);
+    func_020a0bcc((struct Struct_020a0bcc *) bag);
 
-    for (var7 = *(struct Struct_ov002_0215b458_2 **) (var1 + 0x800); var7 != NULL; var7 = var7->unknown_0_) {
-        struct Struct_ov002_0215b458 *var8 = var7->unknown_4_;
-        if (var8 == NULL) continue;
-        short var9 = var8->unknown_18_;
-        for (short var10 = 0; var10 < var5; var10++) {
-            if (var9 == (*(short **) (arg0 + 0x2000 + 0x534))[var10]) {
-                AddItemToBag_020a095c((struct ItemBag_0207cf30_4 *) var4, var9,
-                                                                  (*(signed char **) (arg0 + 0x2000 + 0x538))[var10]);
+    for (entry = *(struct Struct_ov002_0215b458_2 **) (sortListBase + 0x800); entry != NULL; entry = entry->pNext_0_) {
+        struct Struct_ov002_0215b458 *item = entry->pItem_4_;
+        if (item == NULL) continue;
+        short itemId = item->itemId_18_;
+        for (short i = 0; i < usedSlotCount; i++) {
+            if (itemId == (*(short **) (menu + 0x2000 + 0x534))[i]) {
+                AddItemToBag_020a095c((struct ItemBag_0207cf30_4 *) bag, itemId,
+                                                                  (*(signed char **) (menu + 0x2000 + 0x538))[i]);
                 break;
             }
         }
     }
 
-    if (var2 >= 0 && arg1) {
-        int var11 = FindBagItemSlot_020a0af4((struct Struct_020a095c *) var4, var2);
-        if (var11 >= 0) {
-            *(short *) (arg0 + 0x1b00 + 0xe8) = var11;
-            SetCursorIndex_0205d7a0(arg0 + 0x2c8 + 0xc00, var11);
-            struct Struct_ov002_0215b458_4 *var12 =
-                FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0x2c8 + 0xc00), 5);
-            if (var12 != NULL) {
-                var12->unknown_c5_ &= ~2;
+    if (selectedItemId >= 0 && isSelectionKept) {
+        int slot = FindBagItemSlot_020a0af4((struct Struct_020a095c *) bag, selectedItemId);
+        if (slot >= 0) {
+            *(short *) (menu + 0x1b00 + 0xe8) = slot;
+            SetCursorIndex_0205d7a0(menu + 0x2c8 + 0xc00, slot);
+            struct Struct_ov002_0215b458_4 *textWindow =
+                FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (menu + 0x2c8 + 0xc00), 5);
+            if (textWindow != NULL) {
+                textWindow->flags_c5_ &= ~2;
             }
         }
     }
-    RebuildMenuWindowText_ov002_0215b9a4(arg0, 5, 0);
+    RebuildMenuWindowText_ov002_0215b9a4(menu, 5, 0);
 }

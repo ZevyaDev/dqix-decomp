@@ -60,7 +60,7 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2 *queue, struct Qu
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenTeleportDestinationListWindow_ov002_0215f170(char *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
-extern "C" void func_ov002_0215a7b4(char *arg0, int arg1, short arg2, int arg3, int arg4);
+extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char *menu, int holderIndex, short itemId, int heldItemIndex, int isConsumableOnly);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" char *func_0205ec34(void);
 extern "C" char *GetZone3D_02012fe4(void);
@@ -125,7 +125,7 @@ extern "C" ARM void UpdateTeleportDestinationListWindow_ov002_02165b44(char *men
                         *(short *) (menu + 0x22b8)          = -1;
                         *(unsigned char *) (menu + 0x22ba) = 0;
                         if (*(unsigned int *) (menu + 0x22ac) & 1) CloseItemInfoPanel_ov023_021dca88(menu + 0x38);
-                        func_ov002_0215a7b4(menu, *(signed char *) (menu + 0x1ae8), *(short *) (menu + 0x1aea),
+                        RemoveItemFromHolder_ov002_0215a7b4(menu, *(signed char *) (menu + 0x1ae8), *(short *) (menu + 0x1aea),
                                             *(short *) (menu + 0x1ab0), 0);
                     } else {
                         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 0x64, 0);
@@ -279,7 +279,7 @@ extern "C" ARM void UpdateTeleportDestinationListWindow_ov002_02165b44(char *men
                         *(short *) (menu + 0x2400 + 0x88)          = -1;
                         *(unsigned char *) (menu + 0x2000 + 0x48a) = 0;
                         if (*(unsigned int *) (menu + 0x2000 + 0x47c) & 1) CloseItemInfoPanel_ov023_021dca88(menu + 0x50);
-                        func_ov002_0215a7b4(menu, *(signed char *) (menu + 0x1c00 + 0x20), *(short *) (menu + 0x1c00 + 0x22),
+                        RemoveItemFromHolder_ov002_0215a7b4(menu, *(signed char *) (menu + 0x1c00 + 0x20), *(short *) (menu + 0x1c00 + 0x22),
                                             *(short *) (menu + 0x1b00 + 0xe8), 0);
                     } else {
                         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 0x64, 0);

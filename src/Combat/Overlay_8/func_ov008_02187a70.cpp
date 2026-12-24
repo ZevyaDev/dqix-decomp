@@ -3,7 +3,6 @@
 #define func_ov012_02189d68 func_ov012_0218a804
 #define data_ov009_0218ac04 data_ov009_0218bb6c
 #define data_ov013_02187d94 data_ov013_02188cd0
-#define func_ov008_02187b20 func_ov008_021888fc
 #define func_ov012_0218432c func_ov012_021853a0
 #define func_ov012_0218adac func_ov012_0218bba0
 #else
@@ -12,7 +11,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov008_02187b20(void* arg0, void* arg1, int arg2);
+extern "C" void AppendBattleRecordsCounts_ov008_02187b20(void* battleRecords, void* buffer, int clearRecords);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -54,7 +53,7 @@ extern "C" ARM void func_ov008_02187a70(Struct_ov008_02187a70* arg0, int arg1) {
     arg0->unknown_1e5_ = 1;
     arg0->unknown_1e6_ = 1;
     memset(arg0->pTextBuffer_b8_, 0, R(0x800,0x960));
-    func_ov008_02187b20(arg0, arg0->pTextBuffer_b8_, arg1);
+    AppendBattleRecordsCounts_ov008_02187b20(arg0, arg0->pTextBuffer_b8_, arg1);
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x130, arg0->pTextBuffer_b8_, 0, 0, 0, 0, 0);
 #else

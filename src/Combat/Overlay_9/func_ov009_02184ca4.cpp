@@ -6,13 +6,13 @@
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 #if defined(jpn)
-extern "C" void func_ov009_02184e58(unsigned char*);
+extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(unsigned char*);
 extern "C" void func_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
 #else
-extern "C" void func_ov009_02184e58(unsigned char*);
+extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(unsigned char*);
 extern "C" void func_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
@@ -22,9 +22,9 @@ extern "C" void func_ov023_021da1dc(unsigned char*);
 extern "C" ARM void func_ov009_02184ca4(unsigned char* arg0) {
     CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
 #if defined(jpn)
-    func_ov009_02184e58(arg0);
+    BuildCompanionCreationStepBG_ov009_02184e58(arg0);
 #else
-    func_ov009_02184e58(arg0);
+    BuildCompanionCreationStepBG_ov009_02184e58(arg0);
 #endif
     signed char var1 = var0->step_c58_;
     if (var1 == 0 || var1 == 12)

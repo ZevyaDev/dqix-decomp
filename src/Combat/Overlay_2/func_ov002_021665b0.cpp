@@ -8,14 +8,14 @@
 #endif
 
 struct Struct_ov002_021665b0_3 {
-    int unknown_0_;
-    unsigned short unknown_4_;
-    short unknown_6_;
+    int statusFlags_0_;
+    unsigned short currHP_4_;
+    short currMP_6_;
 };
 
 struct Struct_ov002_021665b0_5 {
     char unknown_0_[0x30];
-    unsigned short unknown_30_;
+    unsigned short maxHP_30_;
 };
 
 struct Struct_ov002_021665b0_7 {
@@ -24,19 +24,19 @@ struct Struct_ov002_021665b0_7 {
 #else
     char unknown1_0_[0x950];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov002_021665b0_8 {
     char unknown_0_[0x130];
     Struct_ov002_021665b0_3* pStatus_130_;
-    Struct_ov002_021665b0_5* unknown_134_;
+    Struct_ov002_021665b0_5* pBaseStats_134_;
 #if defined(jpn)
     char unknown_138_[0x144 - 0x138];
 #else
     char unknown1_138_[0x150 - 0x138];
 #endif
-    Struct_ov002_021665b0_7* unknown_150_;
+    Struct_ov002_021665b0_7* pPartyMemberData_150_;
 };
 
 struct Struct_ov002_021665b0_9 {
@@ -49,79 +49,79 @@ struct Struct_ov002_021665b0_9 {
 struct Struct_ov002_021665b0_10 {
     int unknown_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 8;
+    unsigned int mpCost_8_0_ : 8;
     unsigned int : 6;
     unsigned int damageId_9_6_ : 8;
     unsigned int : 10;
 };
 
 struct Struct_ov002_021665b0_11 {
-    short unknown_0_;
-    short unknown_2_;
+    short amount_0_;
+    short actionId_2_;
 };
 
 struct Struct_ov002_021665b0 {
-    signed char unknown_0_;
-    signed char unknown_1_;
+    signed char memberIndex_0_;
+    signed char healSpellCount_1_;
 };
 
 struct Struct_ov002_021665b0_2 {
 #if defined(jpn)
     char unknown_0_[0x1a80];
-    int unknown_1bb8_;
-    int unknown_1bbc_;
-    int unknown_1bc0_;
+    int activeWindowId_1bb8_;
+    int nextWindowId_1bbc_;
+    int step_1bc0_;
     char unknown_1a8c_[0x1ae8 - 0x1a8c];
-    signed char unknown_1c20_;
-    signed char unknown_1c21_;
+    signed char holderIndex_1c20_;
+    signed char targetIndex_1c21_;
     char unknown_1aea_[0x1aee - 0x1aea];
-    short unknown_1c26_;
-    short unknown_1c28_;
-    short unknown_1c2a_;
+    short actionId_1c26_;
+    short messageId_1c28_;
+    short secondMessageId_1c2a_;
     char unknown_1af4_[0x1b14 - 0x1af4];
 #else
     char unknown1_0_[0x1bb8];
-    int unknown_1bb8_;
-    int unknown_1bbc_;
-    int unknown_1bc0_;
+    int activeWindowId_1bb8_;
+    int nextWindowId_1bbc_;
+    int step_1bc0_;
     char unknown_1bc4_[0x1c20 - 0x1bc4];
-    signed char unknown_1c20_;
-    signed char unknown_1c21_;
+    signed char holderIndex_1c20_;
+    signed char targetIndex_1c21_;
     char unknown_1c22_[0x1c26 - 0x1c22];
-    short unknown_1c26_;
-    short unknown_1c28_;
-    short unknown_1c2a_;
+    short actionId_1c26_;
+    short messageId_1c28_;
+    short secondMessageId_1c2a_;
     char unknown_1c2c_[0x1c50 - 0x1c2c];
 #endif
-    int unknown_1c50_;
-    int unknown_1c54_[12];
+    int memberListCount_1c50_;
+    int memberList_1c54_[12];
     char unknown_1c84_[2];
-    short unknown_1c86_[4];
-    short unknown_1c8e_[4];
-    Struct_ov002_021665b0_11 unknown_1c96_[5];
-    short unknown_1caa_;
-    signed char unknown_1cac_;
-    signed char unknown_1cad_;
-    signed char unknown_1cae_;
-    signed char unknown_1caf_;
-    signed char unknown_1cb0_;
-    unsigned char unknown_1cb1_;
-    Struct_ov002_021665b0 unknown_1cb2_[4];
-    signed char unknown_1cba_[4];
-    unsigned char unknown_1cbe_[4];
+    short maxHPs_1c86_[4];
+    short currHPs_1c8e_[4];
+    Struct_ov002_021665b0_11 spellHeals_1c96_[5];
+    short chosenActionId_1caa_;
+    signed char casterRank_1cac_;
+    signed char cureCasterRank_1cad_;
+    signed char healAllStep_1cae_;
+    signed char messageState_1caf_;
+    signed char targetListIndex_1cb0_;
+    unsigned char hasCastOnTarget_1cb1_;
+    Struct_ov002_021665b0 rankedCasters_1cb2_[4];
+    signed char healSpellCounts_1cba_[4];
+    unsigned char isPoisoned_1cbe_[4];
 };
 
 struct Struct_ov002_021665b0_4 {
-    unsigned short unknown_0_;
-    signed char unknown_2_;
+    unsigned short actionId_0_;
+    signed char casterIndex_2_;
     signed char unknown_3_;
-    signed char unknown_4_;
+    signed char targetIndex_4_;
     char unknown_5_[0x3c - 5];
 };
 
 struct Struct_ov002_021665b0_6 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short score_0_;
+    unsigned short memberIndex_2_;
 };
 
 extern "C" void func_ov002_02157ce0(char*);
@@ -169,600 +169,600 @@ extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(int memberIndex);
 #define NEXT_NONE_021665b0 0x26
 #endif
 
-// USA: func_ov002_021665b0
-extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov002_021665b0_4 var1;
-    Struct_ov002_021665b0_9* var2;
-    Struct_ov002_021665b0_8* var3;
-    func_ov002_02157ce0((char*)&var1);
-    ActionTables_02108e10* var4 = GetActionTables_020797dc();
-    signed char var5 = arg0->unknown_1c50_ - 1;
-    short* var6 = arg0->unknown_1c86_;
-    short* var7 = arg0->unknown_1c8e_;
-    signed char* var8 = arg0->unknown_1cba_;
-    unsigned char* var9 = arg0->unknown_1cbe_;
-    signed char var10 = arg0->unknown_1cae_;
-    Struct_ov002_021665b0_8* var11;
+// USA: UpdateHealAll_ov002_021665b0
+extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov002_021665b0_4 request;
+    Struct_ov002_021665b0_9* memberData;
+    Struct_ov002_021665b0_8* member;
+    func_ov002_02157ce0((char*)&request);
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    signed char memberCount = menu->memberListCount_1c50_ - 1;
+    short* maxHPs = menu->maxHPs_1c86_;
+    short* currHPs = menu->currHPs_1c8e_;
+    signed char* healSpellCounts = menu->healSpellCounts_1cba_;
+    unsigned char* isPoisoned = menu->isPoisoned_1cbe_;
+    signed char healAllStep = menu->healAllStep_1cae_;
+    Struct_ov002_021665b0_8* memberBase;
 
-    if (var10 == 0) {
-        unsigned short var12[4];
-        int var13;
-        func_ov002_0215b814(arg0);
-        arg0->unknown_1cb1_ = 0;
-        arg0->unknown_1cae_ = 1;
-        arg0->unknown_1c28_ = -1;
-        arg0->unknown_1c2a_ = -1;
-        for (int var14 = 0; var14 < 4; var14++) {
-            var6[var14] = 0;
-            var7[var14] = 0;
-            var9[var14] = 0;
-            var8[var14] = 0;
-            arg0->unknown_1cb2_[var14].unknown_0_ = -1;
-            var12[var14] = 0;
-            arg0->unknown_1cb2_[var14].unknown_1_ = -1;
+    if (healAllStep == 0) {
+        unsigned short missingHPs[4];
+        int memberIndex;
+        func_ov002_0215b814(menu);
+        menu->hasCastOnTarget_1cb1_ = 0;
+        menu->healAllStep_1cae_ = 1;
+        menu->messageId_1c28_ = -1;
+        menu->secondMessageId_1c2a_ = -1;
+        for (int i = 0; i < 4; i++) {
+            maxHPs[i] = 0;
+            currHPs[i] = 0;
+            isPoisoned[i] = 0;
+            healSpellCounts[i] = 0;
+            menu->rankedCasters_1cb2_[i].memberIndex_0_ = -1;
+            missingHPs[i] = 0;
+            menu->rankedCasters_1cb2_[i].healSpellCount_1_ = -1;
         }
-        memset(arg0->unknown_1c96_, -1, sizeof(arg0->unknown_1c96_));
-        int var15 = 0;
-        for (int var16 = 0; var16 < var5; var16++) {
-            var13 = arg0->unknown_1c54_[var16];
-            var3 = GetGameObjectByIndex_0200ff94(var0, var13);
-            if (var3 == NULL) {
+        memset(menu->spellHeals_1c96_, -1, sizeof(menu->spellHeals_1c96_));
+        int isHealPossible = 0;
+        for (int i = 0; i < memberCount; i++) {
+            memberIndex = menu->memberList_1c54_[i];
+            member = GetGameObjectByIndex_0200ff94(gameState, memberIndex);
+            if (member == NULL) {
                 continue;
             }
-            var11 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var13);
-            if (var11 == NULL) {
+            memberBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+            if (memberBase == NULL) {
                 continue;
             }
-            var2 = func_02053c6c((unsigned char*)var11);
-            if (var2 == NULL) {
+            memberData = func_02053c6c((unsigned char*)memberBase);
+            if (memberData == NULL) {
                 continue;
             }
-            var6[var13] = var11->unknown_134_->unknown_30_;
-            var7[var13] = var11->pStatus_130_->unknown_4_;
-            var12[var13] = var6[var13] - var7[var13];
-            if (var3->pStatus_130_->unknown_0_ & 2) {
-                var9[var13] = 1;
+            maxHPs[memberIndex] = memberBase->pBaseStats_134_->maxHP_30_;
+            currHPs[memberIndex] = memberBase->pStatus_130_->currHP_4_;
+            missingHPs[memberIndex] = maxHPs[memberIndex] - currHPs[memberIndex];
+            if (member->pStatus_130_->statusFlags_0_ & 2) {
+                isPoisoned[memberIndex] = 1;
             }
-            if (var3->pStatus_130_->unknown_0_ & 1) {
+            if (member->pStatus_130_->statusFlags_0_ & 1) {
                 continue;
             }
-            for (int var17 = 0x1a; var17 < 0x1f; var17++) {
-                if (func_02083bc0((unsigned char*)var2, var17) && IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, var17)) {
-                    if (var11->pStatus_130_->unknown_6_ >= 2) {
-                        var8[var13]++;
+            for (int spellId = 0x1a; spellId < 0x1f; spellId++) {
+                if (func_02083bc0((unsigned char*)memberData, spellId) && IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, spellId)) {
+                    if (memberBase->pStatus_130_->currMP_6_ >= 2) {
+                        healSpellCounts[memberIndex]++;
                     }
                 }
             }
         }
-        int var18 = 0;
-        for (int var19 = 0; var19 < var5; var19++) {
-            var13 = arg0->unknown_1c54_[var19];
-            if ((Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var13) == NULL) {
+        int hasTreatableMember = 0;
+        for (int i = 0; i < memberCount; i++) {
+            memberIndex = menu->memberList_1c54_[i];
+            if ((Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex) == NULL) {
                 continue;
             }
-            var3 = GetGameObjectByIndex_0200ff94(var0, var13);
-            if (var3 == NULL) {
+            member = GetGameObjectByIndex_0200ff94(gameState, memberIndex);
+            if (member == NULL) {
                 continue;
             }
-            if (var3->pStatus_130_->unknown_0_ & 1) {
+            if (member->pStatus_130_->statusFlags_0_ & 1) {
                 continue;
             }
-            if (var12[var13] != 0) {
-                for (int var20 = 0; var20 < var5; var20++) {
-                    int var21 = arg0->unknown_1c54_[var20];
-                    if ((Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var21) != NULL && var7[var21] > 0 && var8[var21] > 0) {
-                        var18 = 1;
+            if (missingHPs[memberIndex] != 0) {
+                for (int j = 0; j < memberCount; j++) {
+                    int healerIndex = menu->memberList_1c54_[j];
+                    if ((Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, healerIndex) != NULL && currHPs[healerIndex] > 0 && healSpellCounts[healerIndex] > 0) {
+                        hasTreatableMember = 1;
                         break;
                     }
                 }
             }
-            if (var9[var13] != 0) {
-                for (int var22 = 0; var22 < var5; var22++) {
-                    int var23 = arg0->unknown_1c54_[var22];
-                    Struct_ov002_021665b0_8* var24 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var23);
-                    if (var24 == NULL) {
+            if (isPoisoned[memberIndex] != 0) {
+                for (int j = 0; j < memberCount; j++) {
+                    int curerIndex = menu->memberList_1c54_[j];
+                    Struct_ov002_021665b0_8* curerBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, curerIndex);
+                    if (curerBase == NULL) {
                         continue;
                     }
-                    Struct_ov002_021665b0_9* var25 = func_02053c6c((unsigned char*)var24);
-                    if (var25 == NULL) {
+                    Struct_ov002_021665b0_9* curerData = func_02053c6c((unsigned char*)curerBase);
+                    if (curerData == NULL) {
                         continue;
                     }
-                    if (var7[var23] <= 0) {
+                    if (currHPs[curerIndex] <= 0) {
                         continue;
                     }
-                    if (!func_02083bc0((unsigned char*)var25, 0x20)) {
+                    if (!func_02083bc0((unsigned char*)curerData, 0x20)) {
                         continue;
                     }
-                    Struct_ov002_021665b0_8* var26 = GetGameObjectByIndex_0200ff94(var0, var23);
-                    if (func_02048448((Struct_02048448_2*)var26, (unsigned short)FindActionData_02079e2c((char*)var4, (short)0x23)->unknown_8_0_)) {
-                        var18 = 1;
+                    Struct_ov002_021665b0_8* curer = GetGameObjectByIndex_0200ff94(gameState, curerIndex);
+                    if (func_02048448((Struct_02048448_2*)curer, (unsigned short)FindActionData_02079e2c((char*)actionTables, (short)0x23)->mpCost_8_0_)) {
+                        hasTreatableMember = 1;
                         break;
                     }
                 }
             }
-            if (var18) {
+            if (hasTreatableMember) {
                 break;
             }
         }
-        if (var18) {
-            var15 = 1;
+        if (hasTreatableMember) {
+            isHealPossible = 1;
         }
-        if (!var15) {
-            arg0->unknown_1cae_ = 5;
-            arg0->unknown_1caf_ = 2;
+        if (!isHealPossible) {
+            menu->healAllStep_1cae_ = 5;
+            menu->messageState_1caf_ = 2;
         }
-    } else if (var10 == 1) {
-        Struct_ov002_021665b0_6 var27[4];
+    } else if (healAllStep == 1) {
+        Struct_ov002_021665b0_6 casterScores[4];
         Struct_ov002_021665b0_6 var28[4];
-        arg0->unknown_1cae_ = 2;
-        __clear(var27, sizeof(var27));
+        menu->healAllStep_1cae_ = 2;
+        __clear(casterScores, sizeof(casterScores));
         __clear(var28, sizeof(var28));
-        Struct_ov002_021665b0_6* var29;
-        for (int var30 = 0; var30 < var5; var30++) {
-            int var31 = arg0->unknown_1c54_[var30];
-            var29 = &var27[var30];
-            var29->unknown_2_ = var31;
-            Struct_ov002_021665b0_8* var32 = GetGameObjectByIndex_0200ff94(var0, var31);
-            if (var32 == NULL) {
+        Struct_ov002_021665b0_6* casterScore;
+        for (int i = 0; i < memberCount; i++) {
+            int candidateIndex = menu->memberList_1c54_[i];
+            casterScore = &casterScores[i];
+            casterScore->memberIndex_2_ = candidateIndex;
+            Struct_ov002_021665b0_8* candidate = GetGameObjectByIndex_0200ff94(gameState, candidateIndex);
+            if (candidate == NULL) {
                 continue;
             }
-            var11 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var31);
-            if (var11 == NULL) {
+            memberBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, candidateIndex);
+            if (memberBase == NULL) {
                 continue;
             }
-            var2 = func_02053c6c((unsigned char*)var11);
-            if (var2 == NULL) {
+            memberData = func_02053c6c((unsigned char*)memberBase);
+            if (memberData == NULL) {
                 continue;
             }
-            unsigned char var33 = var11->unknown_150_->unknown_950_;
-            if (var32->pStatus_130_->unknown_0_ & 1) {
+            unsigned char vocation = memberBase->pPartyMemberData_150_->vocation_950_;
+            if (candidate->pStatus_130_->statusFlags_0_ & 1) {
                 continue;
             }
-            int var34 = 0;
-            switch (var33) {
+            int isNotHealer = 0;
+            switch (vocation) {
             case 2:
-                var29->unknown_0_ += 10;
+                casterScore->score_0_ += 10;
                 break;
             case 10:
-                var29->unknown_0_ += 8;
+                casterScore->score_0_ += 8;
                 break;
             case 6:
             case 9:
             case 11:
-                var29->unknown_0_ += 5;
+                casterScore->score_0_ += 5;
                 break;
             case 5:
             case 12:
-                var29->unknown_0_ += 3;
+                casterScore->score_0_ += 3;
                 break;
             default:
-                var34 = 1;
+                isNotHealer = 1;
                 break;
             }
-            if (var34) {
+            if (isNotHealer) {
                 continue;
             }
-            if ((unsigned short)var2->unknown_7b_6_) {
-                var29->unknown_0_ += 5;
+            if ((unsigned short)memberData->unknown_7b_6_) {
+                casterScore->score_0_ += 5;
             }
-            var29->unknown_0_ = var29->unknown_0_ + var8[var31] * 4;
-            if (func_02083bc0((unsigned char*)var2, 0x1f)) {
-                if (IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, 0x1f)) {
-                    var29->unknown_0_ += 200;
+            casterScore->score_0_ = casterScore->score_0_ + healSpellCounts[candidateIndex] * 4;
+            if (func_02083bc0((unsigned char*)memberData, 0x1f)) {
+                if (IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, 0x1f)) {
+                    casterScore->score_0_ += 200;
                 }
-            } else if (func_02083bc0((unsigned char*)var2, 0x1e)) {
-                if (IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, 0x1e)) {
-                    var29->unknown_0_ += 100;
-                }
-            }
-        }
-        for (int var35 = 0; var35 < 4; var35++) {
-            for (int var36 = 3; var36 > var35; var36--) {
-                unsigned short var37 = var27[var36 - 1].unknown_0_;
-                unsigned short var38 = var27[var36].unknown_0_;
-                if (var38 > var37) {
-                    unsigned char var39 = var27[var36].unknown_2_;
-                    var27[var36].unknown_0_ = var37;
-                    var27[var36].unknown_2_ = var27[var36 - 1].unknown_2_;
-                    var27[var36 - 1].unknown_0_ = var38;
-                    var27[var36 - 1].unknown_2_ = var39;
+            } else if (func_02083bc0((unsigned char*)memberData, 0x1e)) {
+                if (IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, 0x1e)) {
+                    casterScore->score_0_ += 100;
                 }
             }
         }
-        for (int var40 = 0; var40 < 4; var40++) {
-            if (var27[var40].unknown_0_ == 0) {
+        for (int i = 0; i < 4; i++) {
+            for (int j = 3; j > i; j--) {
+                unsigned short upperScore = casterScores[j - 1].score_0_;
+                unsigned short lowerScore = casterScores[j].score_0_;
+                if (lowerScore > upperScore) {
+                    unsigned char movedMemberIndex = casterScores[j].memberIndex_2_;
+                    casterScores[j].score_0_ = upperScore;
+                    casterScores[j].memberIndex_2_ = casterScores[j - 1].memberIndex_2_;
+                    casterScores[j - 1].score_0_ = lowerScore;
+                    casterScores[j - 1].memberIndex_2_ = movedMemberIndex;
+                }
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            if (casterScores[i].score_0_ == 0) {
                 break;
             }
-            unsigned char var41 = var27[var40].unknown_2_;
-            arg0->unknown_1cb2_[var40].unknown_0_ = var41;
-            arg0->unknown_1cb2_[var40].unknown_1_ = var8[var41];
+            unsigned char rankedMemberIndex = casterScores[i].memberIndex_2_;
+            menu->rankedCasters_1cb2_[i].memberIndex_0_ = rankedMemberIndex;
+            menu->rankedCasters_1cb2_[i].healSpellCount_1_ = healSpellCounts[rankedMemberIndex];
         }
-    } else if (var10 == 2) {
-        arg0->unknown_1cae_ = 3;
-        for (int var42 = 0; var42 < 5; var42++) {
-            arg0->unknown_1c96_[var42].unknown_0_ = -1;
-            arg0->unknown_1c96_[var42].unknown_2_ = -1;
+    } else if (healAllStep == 2) {
+        menu->healAllStep_1cae_ = 3;
+        for (int i = 0; i < 5; i++) {
+            menu->spellHeals_1c96_[i].amount_0_ = -1;
+            menu->spellHeals_1c96_[i].actionId_2_ = -1;
         }
-        func_ov002_02157ce0((char*)&var1);
-        var1.unknown_4_ = arg0->unknown_1c54_[arg0->unknown_1cb0_];
-        var1.unknown_2_ = arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_;
-        arg0->unknown_1c20_ = arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_;
-        int var43 = 0;
-        if (var1.unknown_2_ >= 0 && var1.unknown_2_ <= 3) {
-            var43 = 1;
+        func_ov002_02157ce0((char*)&request);
+        request.targetIndex_4_ = menu->memberList_1c54_[menu->targetListIndex_1cb0_];
+        request.casterIndex_2_ = menu->rankedCasters_1cb2_[menu->casterRank_1cac_].memberIndex_0_;
+        menu->holderIndex_1c20_ = menu->rankedCasters_1cb2_[menu->casterRank_1cac_].memberIndex_0_;
+        int isCasterValid = 0;
+        if (request.casterIndex_2_ >= 0 && request.casterIndex_2_ <= 3) {
+            isCasterValid = 1;
         }
-        if (!var43) {
-            arg0->unknown_1cae_ = 2;
-            arg0->unknown_1cac_ = arg0->unknown_1cac_ + 1;
-            if (var5 <= arg0->unknown_1cac_) {
-                arg0->unknown_1cae_ = 5;
-                arg0->unknown_1caf_ = 1;
-                arg0->unknown_1c28_ = -1;
+        if (!isCasterValid) {
+            menu->healAllStep_1cae_ = 2;
+            menu->casterRank_1cac_ = menu->casterRank_1cac_ + 1;
+            if (memberCount <= menu->casterRank_1cac_) {
+                menu->healAllStep_1cae_ = 5;
+                menu->messageState_1caf_ = 1;
+                menu->messageId_1c28_ = -1;
             }
             return;
         }
-        Struct_ov002_021665b0_8* var44 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var1.unknown_2_);
-        if (var44->pStatus_130_->unknown_0_ & 1) {
-            arg0->unknown_1cae_ = 2;
-            arg0->unknown_1cac_ = arg0->unknown_1cac_ + 1;
-            if (var5 <= arg0->unknown_1cac_) {
-                arg0->unknown_1cae_ = 5;
-                arg0->unknown_1caf_ = 2;
-                arg0->unknown_1c28_ = -1;
+        Struct_ov002_021665b0_8* casterBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, request.casterIndex_2_);
+        if (casterBase->pStatus_130_->statusFlags_0_ & 1) {
+            menu->healAllStep_1cae_ = 2;
+            menu->casterRank_1cac_ = menu->casterRank_1cac_ + 1;
+            if (memberCount <= menu->casterRank_1cac_) {
+                menu->healAllStep_1cae_ = 5;
+                menu->messageState_1caf_ = 2;
+                menu->messageId_1c28_ = -1;
             }
             return;
         }
-        char* var45;
-        ResetActionContext_ov002_021536e0(&var45);
-        var45 = (char*)var4;
-        int var46;
-        int var47;
-        for (var47 = 0, var46 = 0x1a; var47 < 5; var47++, var46++) {
-            arg0->unknown_1c96_[var47].unknown_0_ = 0;
-            arg0->unknown_1c96_[var47].unknown_2_ = 0;
-            if (!func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)var44)), var46)) {
+        char* actionContext;
+        ResetActionContext_ov002_021536e0(&actionContext);
+        actionContext = (char*)actionTables;
+        int healSpellId;
+        int healSpellIndex;
+        for (healSpellIndex = 0, healSpellId = 0x1a; healSpellIndex < 5; healSpellIndex++, healSpellId++) {
+            menu->spellHeals_1c96_[healSpellIndex].amount_0_ = 0;
+            menu->spellHeals_1c96_[healSpellIndex].actionId_2_ = 0;
+            if (!func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)casterBase)), healSpellId)) {
                 continue;
             }
-            if (!IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var44, var46)) {
+            if (!IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, casterBase, healSpellId)) {
                 continue;
             }
-            if (var44->pStatus_130_->unknown_6_ < 2) {
+            if (casterBase->pStatus_130_->currMP_6_ < 2) {
                 continue;
             }
-            var1.unknown_0_ = var47 + 0x1e;
-            Struct_ov002_021665b0_10* var48 = FindActionData_02079e2c((char*)var4, (short)var1.unknown_0_);
-            void* var49 = FindActionDamageData_02079ee0((char*)var4, var48->damageId_9_6_);
-            arg0->unknown_1c96_[var47].unknown_0_ = func_ov002_021538e4(&var45, var48, var49, var1.unknown_2_);
-            arg0->unknown_1c96_[var47].unknown_2_ = var1.unknown_0_;
+            request.actionId_0_ = healSpellIndex + 0x1e;
+            Struct_ov002_021665b0_10* healActionData = FindActionData_02079e2c((char*)actionTables, (short)request.actionId_0_);
+            void* damageData = FindActionDamageData_02079ee0((char*)actionTables, healActionData->damageId_9_6_);
+            menu->spellHeals_1c96_[healSpellIndex].amount_0_ = func_ov002_021538e4(&actionContext, healActionData, damageData, request.casterIndex_2_);
+            menu->spellHeals_1c96_[healSpellIndex].actionId_2_ = request.actionId_0_;
         }
-    } else if (var10 == 3) {
-        arg0->unknown_1cae_ = 4;
-        arg0->unknown_1c28_ = -1;
-        arg0->unknown_1c2a_ = -1;
-        arg0->unknown_1caa_ = 0x1e;
-        short var50;
-        short var51;
-        unsigned char var52;
-        int var53;
-        int var54;
-        int var55 = arg0->unknown_1c54_[arg0->unknown_1cb0_];
-        arg0->unknown_1c21_ = var55;
-        for (int var56 = 0; var56 < var5; var56++) {
-            signed char var57 = arg0->unknown_1c54_[var56];
-            Struct_ov002_021665b0_8* var58 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var57);
-            if (var58 != NULL) {
-                var7[var57] = var58->pStatus_130_->unknown_4_;
+    } else if (healAllStep == 3) {
+        menu->healAllStep_1cae_ = 4;
+        menu->messageId_1c28_ = -1;
+        menu->secondMessageId_1c2a_ = -1;
+        menu->chosenActionId_1caa_ = 0x1e;
+        short healAmount;
+        short morehealAmount;
+        unsigned char isSpellSettled;
+        int casterIndex;
+        int missingHP;
+        int targetIndex = menu->memberList_1c54_[menu->targetListIndex_1cb0_];
+        menu->targetIndex_1c21_ = targetIndex;
+        for (int i = 0; i < memberCount; i++) {
+            signed char refreshedIndex = menu->memberList_1c54_[i];
+            Struct_ov002_021665b0_8* refreshedMember = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, refreshedIndex);
+            if (refreshedMember != NULL) {
+                currHPs[refreshedIndex] = refreshedMember->pStatus_130_->currHP_4_;
             }
         }
-        var54 = (unsigned short)(var6[var55] - var7[var55]);
-        int var59 = 0;
-        unsigned char var60 = 0;
-        if (var9[var55] == 1) {
-            while (var60 < var5) {
-                Struct_ov002_021665b0_8* var61 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_1cb2_[var60].unknown_0_);
-                if (var61 == NULL) {
-                    var60++;
+        missingHP = (unsigned short)(maxHPs[targetIndex] - currHPs[targetIndex]);
+        int isSpellChosen = 0;
+        unsigned char cureCasterRank = 0;
+        if (isPoisoned[targetIndex] == 1) {
+            while (cureCasterRank < memberCount) {
+                Struct_ov002_021665b0_8* cureCasterBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, menu->rankedCasters_1cb2_[cureCasterRank].memberIndex_0_);
+                if (cureCasterBase == NULL) {
+                    cureCasterRank++;
                     continue;
                 }
-                Struct_ov002_021665b0_9* var62 = func_02053c6c((unsigned char*)var61);
-                if (var62 == NULL) {
-                    var60++;
+                Struct_ov002_021665b0_9* cureCasterData = func_02053c6c((unsigned char*)cureCasterBase);
+                if (cureCasterData == NULL) {
+                    cureCasterRank++;
                     continue;
                 }
-                if (GetGameObjectByIndex_0200ff94(var0, arg0->unknown_1cb2_[var60].unknown_0_)->pStatus_130_->unknown_0_ & 1) {
-                    var60++;
+                if (GetGameObjectByIndex_0200ff94(gameState, menu->rankedCasters_1cb2_[cureCasterRank].memberIndex_0_)->pStatus_130_->statusFlags_0_ & 1) {
+                    cureCasterRank++;
                     continue;
                 }
-                if (func_02083bc0((unsigned char*)var62, 0x20)) {
-                    if (!IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var61, 0x20)) {
-                        var60++;
+                if (func_02083bc0((unsigned char*)cureCasterData, 0x20)) {
+                    if (!IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, cureCasterBase, 0x20)) {
+                        cureCasterRank++;
                         continue;
                     }
-                    var1.unknown_0_ = 0x23;
-                    Struct_ov002_021665b0_10* var63 = FindActionData_02079e2c((char*)var4, (short)var1.unknown_0_);
-                    Struct_ov002_021665b0_8* var64 = GetGameObjectByIndex_0200ff94(var0, arg0->unknown_1cb2_[var60].unknown_0_);
-                    if (!func_02048448((Struct_02048448_2*)var64, (unsigned short)var63->unknown_8_0_)) {
-                        var60++;
+                    request.actionId_0_ = 0x23;
+                    Struct_ov002_021665b0_10* cureActionData = FindActionData_02079e2c((char*)actionTables, (short)request.actionId_0_);
+                    Struct_ov002_021665b0_8* cureCaster = GetGameObjectByIndex_0200ff94(gameState, menu->rankedCasters_1cb2_[cureCasterRank].memberIndex_0_);
+                    if (!func_02048448((Struct_02048448_2*)cureCaster, (unsigned short)cureActionData->mpCost_8_0_)) {
+                        cureCasterRank++;
                         continue;
                     }
-                    arg0->unknown_1caa_ = var1.unknown_0_;
-                    var59 = 1;
-                    arg0->unknown_1cb1_ = 1;
+                    menu->chosenActionId_1caa_ = request.actionId_0_;
+                    isSpellChosen = 1;
+                    menu->hasCastOnTarget_1cb1_ = 1;
                     break;
                 }
-                var60++;
+                cureCasterRank++;
             }
         }
-        if (var59) {
-            arg0->unknown_1cad_ = var60;
-            CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[var60].unknown_0_, var55);
-            Struct_ov002_021665b0_8* var65 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var55);
-            Struct_ov002_021665b0_8* var66 = GetGameObjectByIndex_0200ff94(var0, var55);
-            var7[var55] = var65->pStatus_130_->unknown_4_;
-            if (!(var66->pStatus_130_->unknown_0_ & 2)) {
-                var9[var55] = 0;
+        if (isSpellChosen) {
+            menu->cureCasterRank_1cad_ = cureCasterRank;
+            CastHealAllSpell_ov002_021594e8(menu, menu->chosenActionId_1caa_, menu->rankedCasters_1cb2_[cureCasterRank].memberIndex_0_, targetIndex);
+            Struct_ov002_021665b0_8* curedMemberBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, targetIndex);
+            Struct_ov002_021665b0_8* curedMember = GetGameObjectByIndex_0200ff94(gameState, targetIndex);
+            currHPs[targetIndex] = curedMemberBase->pStatus_130_->currHP_4_;
+            if (!(curedMember->pStatus_130_->statusFlags_0_ & 2)) {
+                isPoisoned[targetIndex] = 0;
             }
-            arg0->unknown_1cae_ = 6;
+            menu->healAllStep_1cae_ = 6;
             return;
         }
-        var53 = arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_;
-        signed char var67 = arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_1_;
-        arg0->unknown_1c20_ = var53;
-        Struct_ov002_021665b0_8* var68 = GetGameObjectByIndex_0200ff94(var0, var55);
-        if (var67 == 0) {
-            arg0->unknown_1cac_ = arg0->unknown_1cac_ + 1;
-            arg0->unknown_1cae_ = 2;
-            if (var5 <= arg0->unknown_1cac_) {
-                arg0->unknown_1cae_ = 5;
-                if (arg0->unknown_1cb1_ == 0) {
-                    arg0->unknown_1caf_ = 2;
+        casterIndex = menu->rankedCasters_1cb2_[menu->casterRank_1cac_].memberIndex_0_;
+        signed char casterSpellCount = menu->rankedCasters_1cb2_[menu->casterRank_1cac_].healSpellCount_1_;
+        menu->holderIndex_1c20_ = casterIndex;
+        Struct_ov002_021665b0_8* target = GetGameObjectByIndex_0200ff94(gameState, targetIndex);
+        if (casterSpellCount == 0) {
+            menu->casterRank_1cac_ = menu->casterRank_1cac_ + 1;
+            menu->healAllStep_1cae_ = 2;
+            if (memberCount <= menu->casterRank_1cac_) {
+                menu->healAllStep_1cae_ = 5;
+                if (menu->hasCastOnTarget_1cb1_ == 0) {
+                    menu->messageState_1caf_ = 2;
                 }
             }
             return;
         }
-        if (var68->pStatus_130_->unknown_0_ & 1) {
-            arg0->unknown_1cae_ = 2;
-            arg0->unknown_1cb0_ = arg0->unknown_1cb0_ + 1;
-            if (var5 <= arg0->unknown_1cb0_) {
-                arg0->unknown_1cae_ = 5;
-                if (arg0->unknown_1cb1_ == 0) {
-                    arg0->unknown_1caf_ = 2;
+        if (target->pStatus_130_->statusFlags_0_ & 1) {
+            menu->healAllStep_1cae_ = 2;
+            menu->targetListIndex_1cb0_ = menu->targetListIndex_1cb0_ + 1;
+            if (memberCount <= menu->targetListIndex_1cb0_) {
+                menu->healAllStep_1cae_ = 5;
+                if (menu->hasCastOnTarget_1cb1_ == 0) {
+                    menu->messageState_1caf_ = 2;
                 }
             }
             return;
         }
-        if (var9[var55] == 1 && var5 <= arg0->unknown_1cb0_) {
-            arg0->unknown_1cae_ = 5;
-            if (arg0->unknown_1cb1_ == 0) {
-                arg0->unknown_1caf_ = 2;
+        if (isPoisoned[targetIndex] == 1 && memberCount <= menu->targetListIndex_1cb0_) {
+            menu->healAllStep_1cae_ = 5;
+            if (menu->hasCastOnTarget_1cb1_ == 0) {
+                menu->messageState_1caf_ = 2;
             }
             return;
         }
-        if (var54 == 0) {
-            arg0->unknown_1cae_ = 2;
-            arg0->unknown_1cb0_ = arg0->unknown_1cb0_ + 1;
-            if (var5 <= arg0->unknown_1cb0_) {
-                arg0->unknown_1cae_ = 5;
-                if (arg0->unknown_1cb1_ == 0) {
-                    arg0->unknown_1caf_ = 2;
+        if (missingHP == 0) {
+            menu->healAllStep_1cae_ = 2;
+            menu->targetListIndex_1cb0_ = menu->targetListIndex_1cb0_ + 1;
+            if (memberCount <= menu->targetListIndex_1cb0_) {
+                menu->healAllStep_1cae_ = 5;
+                if (menu->hasCastOnTarget_1cb1_ == 0) {
+                    menu->messageState_1caf_ = 2;
                 }
             }
             return;
         }
-        Struct_ov002_021665b0_8* var69 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var53);
-        if (func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)var69)), 0x1e) && arg0->unknown_1c96_[4].unknown_2_ > 0) {
-            var1.unknown_0_ = 0x22;
-            if (func_02048448((Struct_02048448_2*)var69, (unsigned short)FindActionData_02079e2c((char*)var4, (short)0x22)->unknown_8_0_)) {
-                var50 = arg0->unknown_1c96_[0].unknown_0_;
-                short var70 = arg0->unknown_1c96_[1].unknown_0_;
-                var51 = arg0->unknown_1c96_[2].unknown_0_;
-                short var71 = arg0->unknown_1c96_[4].unknown_0_;
-                int var72 = arg0->unknown_1c96_[3].unknown_2_;
-                signed char var73 = 0;
-                signed char var74 = 0;
-                signed char var75 = 0;
-                for (unsigned char var76 = 0; var76 < var5; var76++) {
-                    signed char var77 = arg0->unknown_1c54_[var76];
-                    short var78 = var7[var77];
-                    if (var78 <= 0) {
+        Struct_ov002_021665b0_8* activeCasterBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, casterIndex);
+        if (func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)activeCasterBase)), 0x1e) && menu->spellHeals_1c96_[4].actionId_2_ > 0) {
+            request.actionId_0_ = 0x22;
+            if (func_02048448((Struct_02048448_2*)activeCasterBase, (unsigned short)FindActionData_02079e2c((char*)actionTables, (short)0x22)->mpCost_8_0_)) {
+                healAmount = menu->spellHeals_1c96_[0].amount_0_;
+                short midhealAmount = menu->spellHeals_1c96_[1].amount_0_;
+                morehealAmount = menu->spellHeals_1c96_[2].amount_0_;
+                short multihealAmount = menu->spellHeals_1c96_[4].amount_0_;
+                int fullhealActionId = menu->spellHeals_1c96_[3].actionId_2_;
+                signed char aboveHealCount = 0;
+                signed char aboveMidhealCount = 0;
+                signed char belowMultihealCount = 0;
+                for (unsigned char i = 0; i < memberCount; i++) {
+                    signed char woundedIndex = menu->memberList_1c54_[i];
+                    short woundedCurrHP = currHPs[woundedIndex];
+                    if (woundedCurrHP <= 0) {
                         continue;
                     }
-                    unsigned short var79 = var6[var77] - var78;
-                    if (var79 == 0) {
+                    unsigned short woundedMissingHP = maxHPs[woundedIndex] - woundedCurrHP;
+                    if (woundedMissingHP == 0) {
                         continue;
                     }
-                    if (var79 < var70) {
+                    if (woundedMissingHP < midhealAmount) {
                         continue;
                     }
-                    if (var70 >= var71) {
+                    if (midhealAmount >= multihealAmount) {
                         continue;
                     }
-                    if (var50 < var79) {
-                        var73++;
+                    if (healAmount < woundedMissingHP) {
+                        aboveHealCount++;
                     }
-                    if (var70 < var79) {
-                        var74++;
+                    if (midhealAmount < woundedMissingHP) {
+                        aboveMidhealCount++;
                     }
-                    if (var51 <= 0) {
+                    if (morehealAmount <= 0) {
                         continue;
                     }
-                    if (var79 < var71 * 2) {
-                        var75++;
+                    if (woundedMissingHP < multihealAmount * 2) {
+                        belowMultihealCount++;
                     }
                 }
-                if (var72 > 0) {
-                    for (unsigned char var80 = 0; var80 < var5; var80++) {
-                        signed char var81 = arg0->unknown_1c54_[var80];
-                        short var82 = var7[var81];
-                        if (var82 <= 0) {
+                if (fullhealActionId > 0) {
+                    for (unsigned char i = 0; i < memberCount; i++) {
+                        signed char checkedIndex = menu->memberList_1c54_[i];
+                        short checkedCurrHP = currHPs[checkedIndex];
+                        if (checkedCurrHP <= 0) {
                             continue;
                         }
-                        unsigned short var83 = var6[var81] - var82;
-                        if (var83 == 0) {
+                        unsigned short checkedMissingHP = maxHPs[checkedIndex] - checkedCurrHP;
+                        if (checkedMissingHP == 0) {
                             continue;
                         }
-                        if (var71 * 6 >= var83) {
+                        if (multihealAmount * 6 >= checkedMissingHP) {
                             continue;
                         }
-                        var73--;
-                        var74--;
-                        var75--;
+                        aboveHealCount--;
+                        aboveMidhealCount--;
+                        belowMultihealCount--;
                     }
                 }
-                if (var73 == 4 || var74 >= 4 || var75 >= 4) {
-                    arg0->unknown_1caa_ = 0x22;
-                    var59 = 1;
+                if (aboveHealCount == 4 || aboveMidhealCount >= 4 || belowMultihealCount >= 4) {
+                    menu->chosenActionId_1caa_ = 0x22;
+                    isSpellChosen = 1;
                 }
             }
         }
-        if (var59) {
-            CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_ = 0x22, var53, 0);
-            for (int var84 = 0; var84 < var5; var84++) {
-                unsigned char var85 = arg0->unknown_1c54_[var84];
-                Struct_ov002_021665b0_8* var86 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var85);
-                if (var86 != NULL) {
-                    var7[var85] = var86->pStatus_130_->unknown_4_;
+        if (isSpellChosen) {
+            CastHealAllSpell_ov002_021594e8(menu, menu->chosenActionId_1caa_ = 0x22, casterIndex, 0);
+            for (int i = 0; i < memberCount; i++) {
+                unsigned char healedIndex = menu->memberList_1c54_[i];
+                Struct_ov002_021665b0_8* healedMember = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, healedIndex);
+                if (healedMember != NULL) {
+                    currHPs[healedIndex] = healedMember->pStatus_130_->currHP_4_;
                 }
             }
-            arg0->unknown_1cae_ = 6;
+            menu->healAllStep_1cae_ = 6;
             return;
         }
-        if (var54 <= arg0->unknown_1c96_[0].unknown_0_) {
-            if (!var59) {
-                var59 = 1;
-                arg0->unknown_1caa_ = arg0->unknown_1c96_[0].unknown_2_;
+        if (missingHP <= menu->spellHeals_1c96_[0].amount_0_) {
+            if (!isSpellChosen) {
+                isSpellChosen = 1;
+                menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[0].actionId_2_;
             }
         }
-        if (!var59) {
-            if (var54 < arg0->unknown_1c96_[1].unknown_0_) {
-                var59 = 1;
-                arg0->unknown_1caa_ = arg0->unknown_1c96_[1].unknown_2_;
+        if (!isSpellChosen) {
+            if (missingHP < menu->spellHeals_1c96_[1].amount_0_) {
+                isSpellChosen = 1;
+                menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[1].actionId_2_;
             }
         }
-        if (!var59) {
-            if (var54 < arg0->unknown_1c96_[1].unknown_0_ * 2) {
-                var59 = 1;
-                arg0->unknown_1caa_ = arg0->unknown_1c96_[1].unknown_2_;
-            } else if (var54 < arg0->unknown_1c96_[2].unknown_0_) {
-                var59 = 1;
-                arg0->unknown_1caa_ = arg0->unknown_1c96_[2].unknown_2_;
+        if (!isSpellChosen) {
+            if (missingHP < menu->spellHeals_1c96_[1].amount_0_ * 2) {
+                isSpellChosen = 1;
+                menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[1].actionId_2_;
+            } else if (missingHP < menu->spellHeals_1c96_[2].amount_0_) {
+                isSpellChosen = 1;
+                menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[2].actionId_2_;
             }
         }
-        if (!var59) {
-            if (var54 < arg0->unknown_1c96_[2].unknown_0_ * 3) {
-                var59 = 1;
-                arg0->unknown_1caa_ = arg0->unknown_1c96_[2].unknown_2_;
-            } else if (arg0->unknown_1c96_[3].unknown_2_ != 0) {
-                arg0->unknown_1caa_ = arg0->unknown_1c96_[3].unknown_2_;
-                var59 = 1;
+        if (!isSpellChosen) {
+            if (missingHP < menu->spellHeals_1c96_[2].amount_0_ * 3) {
+                isSpellChosen = 1;
+                menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[2].actionId_2_;
+            } else if (menu->spellHeals_1c96_[3].actionId_2_ != 0) {
+                menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[3].actionId_2_;
+                isSpellChosen = 1;
             }
         }
-        if (!var59 && arg0->unknown_1c96_[0].unknown_2_ != 0) {
-            for (int var87 = 3; var87 >= 0; var87--) {
-                if (arg0->unknown_1c96_[var87].unknown_0_ != 0) {
-                    arg0->unknown_1caa_ = arg0->unknown_1c96_[var87].unknown_2_;
+        if (!isSpellChosen && menu->spellHeals_1c96_[0].actionId_2_ != 0) {
+            for (int i = 3; i >= 0; i--) {
+                if (menu->spellHeals_1c96_[i].amount_0_ != 0) {
+                    menu->chosenActionId_1caa_ = menu->spellHeals_1c96_[i].actionId_2_;
                     break;
                 }
             }
         }
-        var52 = 0;
-        while (!var52) {
-            Struct_ov002_021665b0_10* var88 = FindActionData_02079e2c((char*)var4, (short)arg0->unknown_1caa_);
-            Struct_ov002_021665b0_8* var89 = GetGameObjectByIndex_0200ff94(var0, var53);
-            if (var89 == NULL || var88 == NULL) {
+        isSpellSettled = 0;
+        while (!isSpellSettled) {
+            Struct_ov002_021665b0_10* chosenActionData = FindActionData_02079e2c((char*)actionTables, (short)menu->chosenActionId_1caa_);
+            Struct_ov002_021665b0_8* caster = GetGameObjectByIndex_0200ff94(gameState, casterIndex);
+            if (caster == NULL || chosenActionData == NULL) {
                 continue;
             }
-            if (func_02048448((Struct_02048448_2*)var89, (unsigned short)var88->unknown_8_0_) == 0) {
-                arg0->unknown_1caa_--;
-                if (arg0->unknown_1caa_ < 0x1e) {
-                    arg0->unknown_1cac_++;
-                    arg0->unknown_1cae_ = 2;
-                    if (var5 <= arg0->unknown_1cac_) {
-                        arg0->unknown_1cae_ = 5;
-                        arg0->unknown_1caf_ = 1;
-                        arg0->unknown_1c28_ = -1;
+            if (func_02048448((Struct_02048448_2*)caster, (unsigned short)chosenActionData->mpCost_8_0_) == 0) {
+                menu->chosenActionId_1caa_--;
+                if (menu->chosenActionId_1caa_ < 0x1e) {
+                    menu->casterRank_1cac_++;
+                    menu->healAllStep_1cae_ = 2;
+                    if (memberCount <= menu->casterRank_1cac_) {
+                        menu->healAllStep_1cae_ = 5;
+                        menu->messageState_1caf_ = 1;
+                        menu->messageId_1c28_ = -1;
                     }
-                    var52 = 1;
+                    isSpellSettled = 1;
                 }
             } else {
-                var52 = 1;
+                isSpellSettled = 1;
             }
         }
-    } else if (var10 == 4) {
-        int var90 = arg0->unknown_1c54_[arg0->unknown_1cb0_];
-        CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_, var90);
-        Struct_ov002_021665b0_8* var91 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var90);
-        Struct_ov002_021665b0_8* var92 = GetGameObjectByIndex_0200ff94(var0, var90);
-        var7[var90] = var91->pStatus_130_->unknown_4_;
-        if (!(var92->pStatus_130_->unknown_0_ & 2)) {
-            var9[var90] = 0;
+    } else if (healAllStep == 4) {
+        int castTargetIndex = menu->memberList_1c54_[menu->targetListIndex_1cb0_];
+        CastHealAllSpell_ov002_021594e8(menu, menu->chosenActionId_1caa_, menu->rankedCasters_1cb2_[menu->casterRank_1cac_].memberIndex_0_, castTargetIndex);
+        Struct_ov002_021665b0_8* castTargetBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, castTargetIndex);
+        Struct_ov002_021665b0_8* castTarget = GetGameObjectByIndex_0200ff94(gameState, castTargetIndex);
+        currHPs[castTargetIndex] = castTargetBase->pStatus_130_->currHP_4_;
+        if (!(castTarget->pStatus_130_->statusFlags_0_ & 2)) {
+            isPoisoned[castTargetIndex] = 0;
         }
-        arg0->unknown_1cb1_ = 1;
-        arg0->unknown_1cae_ = 6;
-    } else if (var10 == 5) {
-        int var93 = 0;
-        arg0->unknown_1cac_ = 0;
-        arg0->unknown_1cb0_ = 0;
-        arg0->unknown_1c26_ = -1;
-        arg0->unknown_1bb8_ = NEXT_IDLE_021665b0;
-        arg0->unknown_1bbc_ = NEXT_IDLE_021665b0;
-        arg0->unknown_1bc0_ = var93;
-        char* var94 = GetMessageWindow_020421a0();
-        if (arg0->unknown_1cb1_ == 0 && arg0->unknown_1caf_ == 1) {
-            arg0->unknown_1caf_ = 2;
+        menu->hasCastOnTarget_1cb1_ = 1;
+        menu->healAllStep_1cae_ = 6;
+    } else if (healAllStep == 5) {
+        int isWindowChanged = 0;
+        menu->casterRank_1cac_ = 0;
+        menu->targetListIndex_1cb0_ = 0;
+        menu->actionId_1c26_ = -1;
+        menu->activeWindowId_1bb8_ = NEXT_IDLE_021665b0;
+        menu->nextWindowId_1bbc_ = NEXT_IDLE_021665b0;
+        menu->step_1bc0_ = isWindowChanged;
+        char* messageWindow = GetMessageWindow_020421a0();
+        if (menu->hasCastOnTarget_1cb1_ == 0 && menu->messageState_1caf_ == 1) {
+            menu->messageState_1caf_ = 2;
         }
-        signed char var95 = arg0->unknown_1caf_;
-        if (!(var95 != 0 && var95 != 1)) {
-            var94[CTL_FLAG_021665b0] = 0;
-            int var96 = g_keyManager.TestKeysPressed(0x601);
-            int var97 = (var96 | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)((char*)arg0 + LIST_021665b0), 0x14)) ? 1 : 0;
-            int var98 = HitTestCursorWindowTouch_0205d97c((char*)arg0 + LIST_021665b0) == 1 ? 1 : 0;
-            int var99 = IsCancelPressed_ov002_02161b48((char*)arg0, 1);
-            int var100 = g_keyManager.TestKeysPressed(0xf0);
-            if (var98 | (var99 | (var97 | (var100 | g_keyManager.TestKeysPressed(0x100))))) {
-                ResetMessageWindow_02043204(var94);
-                arg0->unknown_1bb8_ = NEXT_BACK_021665b0;
-                arg0->unknown_1bbc_ = NEXT_MENU_021665b0;
-                SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)((char*)arg0 + LIST_021665b0), 1, FLAG_KEY_021665b0);
-                arg0->unknown_1caf_ = 0;
-                arg0->unknown_1c28_ = -1;
-                arg0->unknown_1c2a_ = -1;
-                arg0->unknown_1cae_ = 0;
-                arg0->unknown_1cb1_ = 0;
-                var93 = 1;
+        signed char messageState = menu->messageState_1caf_;
+        if (!(messageState != 0 && messageState != 1)) {
+            messageWindow[CTL_FLAG_021665b0] = 0;
+            int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
+            int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)((char*)menu + LIST_021665b0), 0x14)) ? 1 : 0;
+            int isCursorWindowTouched = HitTestCursorWindowTouch_0205d97c((char*)menu + LIST_021665b0) == 1 ? 1 : 0;
+            int isCancelPressed = IsCancelPressed_ov002_02161b48((char*)menu, 1);
+            int isDirectionKeyPressed = g_keyManager.TestKeysPressed(0xf0);
+            if (isCursorWindowTouched | (isCancelPressed | (isConfirmed | (isDirectionKeyPressed | g_keyManager.TestKeysPressed(0x100))))) {
+                ResetMessageWindow_02043204(messageWindow);
+                menu->activeWindowId_1bb8_ = NEXT_BACK_021665b0;
+                menu->nextWindowId_1bbc_ = NEXT_MENU_021665b0;
+                SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)((char*)menu + LIST_021665b0), 1, FLAG_KEY_021665b0);
+                menu->messageState_1caf_ = 0;
+                menu->messageId_1c28_ = -1;
+                menu->secondMessageId_1c2a_ = -1;
+                menu->healAllStep_1cae_ = 0;
+                menu->hasCastOnTarget_1cb1_ = 0;
+                isWindowChanged = 1;
             } else if (g_keyManager.TestKeysPressed(0x800)) {
-                ResetMessageWindow_02043204(var94);
-                arg0->unknown_1bb8_ = NEXT_MENU_021665b0;
-                arg0->unknown_1bbc_ = NEXT_MENU_021665b0;
-                arg0->unknown_1caf_ = 0;
-                arg0->unknown_1c28_ = -1;
-                arg0->unknown_1c2a_ = -1;
-                arg0->unknown_1cae_ = 0;
-                arg0->unknown_1cb1_ = 0;
-                var93 = 1;
+                ResetMessageWindow_02043204(messageWindow);
+                menu->activeWindowId_1bb8_ = NEXT_MENU_021665b0;
+                menu->nextWindowId_1bbc_ = NEXT_MENU_021665b0;
+                menu->messageState_1caf_ = 0;
+                menu->messageId_1c28_ = -1;
+                menu->secondMessageId_1c2a_ = -1;
+                menu->healAllStep_1cae_ = 0;
+                menu->hasCastOnTarget_1cb1_ = 0;
+                isWindowChanged = 1;
             }
-        } else if (var95 == 2) {
-            arg0->unknown_1c28_ = 0x232b;
-            arg0->unknown_1bb8_ = NEXT_NONE_021665b0;
-            arg0->unknown_1bbc_ = NEXT_IDLE_021665b0;
-            arg0->unknown_1caf_ = 4;
-            var93 = 1;
+        } else if (messageState == 2) {
+            menu->messageId_1c28_ = 0x232b;
+            menu->activeWindowId_1bb8_ = NEXT_NONE_021665b0;
+            menu->nextWindowId_1bbc_ = NEXT_IDLE_021665b0;
+            menu->messageState_1caf_ = 4;
+            isWindowChanged = 1;
         }
-        if (var93) {
+        if (isWindowChanged) {
             func_ov016_0218b5c0(1, -1);
             RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);
         }
-    } else if (var10 == 6) {
-        arg0->unknown_1cae_ = 3;
-        signed char var101 = arg0->unknown_1cb0_;
-        int var102 = arg0->unknown_1c54_[var101];
-        if (var7[var102] == var6[var102] && var9[var102] == 0) {
-            arg0->unknown_1cb0_ = var101 + 1;
-            arg0->unknown_1cac_ = 0;
-            arg0->unknown_1cae_ = 2;
-            if (var5 <= arg0->unknown_1cb0_) {
-                arg0->unknown_1cae_ = 5;
+    } else if (healAllStep == 6) {
+        menu->healAllStep_1cae_ = 3;
+        signed char targetListIndex = menu->targetListIndex_1cb0_;
+        int checkedTargetIndex = menu->memberList_1c54_[targetListIndex];
+        if (currHPs[checkedTargetIndex] == maxHPs[checkedTargetIndex] && isPoisoned[checkedTargetIndex] == 0) {
+            menu->targetListIndex_1cb0_ = targetListIndex + 1;
+            menu->casterRank_1cac_ = 0;
+            menu->healAllStep_1cae_ = 2;
+            if (memberCount <= menu->targetListIndex_1cb0_) {
+                menu->healAllStep_1cae_ = 5;
             }
         }
     }

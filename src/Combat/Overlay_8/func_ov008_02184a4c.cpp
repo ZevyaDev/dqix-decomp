@@ -9,7 +9,6 @@
 #define data_ov008_0218b48f data_ov008_0218c0f0
 #define func_ov008_02188d74 func_ov008_02189a9c
 #define func_ov008_0218712c func_ov008_02188008
-#define func_ov008_02187f6c func_ov008_02188ccc
 #else
 #define REGION_VALUE(j,u) u
 #endif
@@ -230,7 +229,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct BGLayer_0204b8d0;
 struct BGLayer_02020cb8_2;
-extern "C" int func_ov008_02188a54(Struct_ov008_02184a4c_12* arg0, int arg1);
+extern "C" int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_02184a4c_12* battleRecords, int isClearRecords);
 struct Sprite_02043368_2;
 struct SpriteAnimationList_02043368;
 extern "C" int func_ov008_02188d74(Struct_ov008_02184a4c_12* arg0);
@@ -256,7 +255,7 @@ extern "C" void func_ov008_0218712c(Struct_ov008_02184a4c_12* arg0, int arg1);
 struct Struct_ov008_02184a4c_13;
 extern "C" void func_ov008_02187664(Struct_ov008_02184a4c_13*, int);
 extern "C" void func_ov008_02187a70(Struct_ov008_02184a4c_12* arg0, int arg1);
-extern "C" void func_ov008_02187f6c(Struct_ov008_02184a4c_12* arg0, int arg1);
+extern "C" void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_02184a4c_12* battleRecords, int clearRecords);
 struct TextWindowManager_0205d81c;
 extern "C" Struct_ov008_02184a4c_10* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" char* GetMessageWindow_020421a0(void);
@@ -431,7 +430,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             battleRecords->step_b11_++;
         }
     } else if (step == 5) {
-        if (func_ov008_02188a54(battleRecords, 0) != 0) {
+        if (LoadBattleRecordsSubScreenBG_ov008_02188a54(battleRecords, 0) != 0) {
             if (battleRecords->isSubScreenOnly_b24_ == 0) {
                 ((OBJSpriteSet*)((char*)battleRecords->pSpriteSet_730_))->Reset();
                 battleRecords->pSpriteSet_730_->isSubScreen_50_ = 0;
@@ -662,7 +661,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
         func_ov008_0218712c(battleRecords, 0);
         func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
         func_ov008_02187a70(battleRecords, 0);
-        func_ov008_02187f6c(battleRecords, 0);
+        OpenListCompletionWindows_ov008_02187f6c(battleRecords, 0);
         for (int i = 0; i < 6; i++) {
             Struct_ov008_02184a4c_10* window = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)battleRecords->windowManager_130_, (unsigned char)i);
             if (window != NULL) {

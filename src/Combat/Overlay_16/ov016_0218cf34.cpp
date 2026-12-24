@@ -57,7 +57,7 @@ extern "C" void func_020d1fd0(int arg0, int arg1);
 extern "C" void SendSoundCommands_020d24c4(int flags);
 extern "C" void func_020c9778(int arg0, int arg1);
 extern "C" void UpdateSound_020bbd9c(void);
-extern "C" int func_020ce89c(int arg0, int arg1, int arg2);
+extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" int func_020c7dcc(void);
 extern "C" void PlayStream_0203ad14(void*, int, void*, int);
 extern "C" void PlaySequence_0203aba8(void* manager, int sequenceIndex, void* handle);
@@ -424,19 +424,19 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 				gIsTwoScreenMovieSuspended_ov016_0219d158 = 1;
 #if defined(jpn)
 				func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
-				func_020ce89c(0xc, 0, 0);
+				SleepUntilWoken_020ce89c(0xc, 0, 0);
 				*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 					(unsigned int)(1000.0f * ((float)(frameNumber - musicStartFrame) / framesPerSecond));
 				func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 #else
 				if (data_ov016_0219d154->unknown_10_ != 0) {
 					func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
-					func_020ce89c(0xc, 0, 0);
+					SleepUntilWoken_020ce89c(0xc, 0, 0);
 					*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 						(unsigned int)(1000.0f * ((float)(frameNumber - musicStartFrame) / framesPerSecond));
 					func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 				} else {
-					func_020ce89c(0xc, 0, 0);
+					SleepUntilWoken_020ce89c(0xc, 0, 0);
 				}
 #endif
 				gIsTwoScreenMovieSuspended_ov016_0219d158 = 0;

@@ -10,7 +10,7 @@ enum { Enum_ov000_02166978_22289 = 0x5711, Enum_ov000_02166978_14176 = 0x3760, E
 #include "Resource/GameResources.h"
 
 extern "C" void UpdateLidSleep_02012de8(void);
-extern "C" void func_ov000_021723a8(void* arg0, void* arg1);
+extern "C" void InitBattleUI_ov000_021723a8(void* battleUI, void* allocator);
 extern "C" void func_ov000_02172128(void* arg0, void* arg1);
 extern "C" int LoadBattleUI_ov000_021729ac(void* battleUI);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
@@ -36,7 +36,7 @@ extern "C" ARM void LoadBattleSceneUI_ov000_02166978(unsigned char* battleScene)
         backgroundLoader->RemoveAllLocks();
         UpdateLidSleep_02012de8();
     }
-    func_ov000_021723a8(battleScene + Enum_ov000_02166978_14176, gameResources + 0x128);
+    InitBattleUI_ov000_021723a8(battleScene + Enum_ov000_02166978_14176, gameResources + 0x128);
     func_ov000_02172128(battleScene + Enum_ov000_02166978_14176, battleScene + 0x1c);
     *(unsigned char**)(battleScene + Enum_ov000_02166978_21076) = battleScene + 0x30;
     while (LoadBattleUI_ov000_021729ac(battleScene + Enum_ov000_02166978_14176) == 0) {

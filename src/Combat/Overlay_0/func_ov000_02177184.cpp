@@ -23,20 +23,20 @@ extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void* battleUI);
 
 struct Struct_ov000_02177184 {
     char unknown_0_[0x54];
-    char unknown_54_[4];
-    int unknown_58_;
+    char keyCursor_54_[4];
+    int pageCount_58_;
     char unknown_5c_[0x9c - 0x5c];
-    unsigned char* unknown_9c_;
-    short unknown_a0_;
-    short unknown_a2_;
-    short unknown_a4_;
-    short unknown_a6_;
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    unsigned char* pTextWindows_9c_;
+    short nextWidth_a0_;
+    short nextHeight_a2_;
+    short nextX_a4_;
+    short nextY_a6_;
+    short nextTextX_a8_;
+    short nextTextY_aa_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
 };
 
 struct Struct_ov000_02177184_2 {
@@ -47,72 +47,72 @@ struct Struct_ov000_02177184_2 {
 #else
     char unknown1_23c_[0x1d69 - 0x188 - sizeof(struct Struct_ov000_02177184)];
 #endif
-    signed char unknown_1d69_;
+    signed char partyCommandRow_1d69_;
     char unknown_1d6a_[0x1d72 - 0x1d6a];
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 
-// USA: func_ov000_02177184
-extern "C" ARM void func_ov000_02177184(struct Struct_ov000_02177184_2* arg0, int arg1) {
-    if (!arg1) {
+// USA: OpenPartyCommandMenu_ov000_02177184
+extern "C" ARM void OpenPartyCommandMenu_ov000_02177184(struct Struct_ov000_02177184_2* battleUI, int panel) {
+    if (!panel) {
         return;
     }
-    struct Struct_ov000_02177184* var0 = &arg0->windowManager_188_;
-    unsigned char* var1 = var0->unknown_9c_;
-    if (IsTextWindowOpen_0204c7e0(var1)) {
-        UpdateTextWindowAndScreenData_0204c964((struct Struct_0204c87c*)var1);
-        arg0->unknown_1d72_ &= ~2;
+    struct Struct_ov000_02177184* windowManager = &battleUI->windowManager_188_;
+    unsigned char* textWindows = windowManager->pTextWindows_9c_;
+    if (IsTextWindowOpen_0204c7e0(textWindows)) {
+        UpdateTextWindowAndScreenData_0204c964((struct Struct_0204c87c*)textWindows);
+        battleUI->flags_1d72_ &= ~2;
         return;
     }
-    int var2[4];
-    func_ov000_02174da4((int)arg0, var2);
-    int var3 = 0;
-    for (int var4 = 0; var4 < 4; var4++) {
-        if (var2[var4] >= 0) {
-            var3++;
+    int commandOrder[4];
+    func_ov000_02174da4((int)battleUI, commandOrder);
+    int commandCount = 0;
+    for (int i = 0; i < 4; i++) {
+        if (commandOrder[i] >= 0) {
+            commandCount++;
         }
     }
-    arg0->unknown_1d69_ = 0;
-    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)var0, 1);
-    EnableKeyMenuCursor_0205cf04(var0);
-    EnableTouchMenuCursor_0205cef8(var0);
-    SetMenuCursorsGrid_0205cf28((unsigned char*)var0, 1, var3, 0);
-    var0->unknown_58_ = 1;
-    SetMenuCursorIndex_0205bb04(var0->unknown_54_, 0);
-    if (var3 == 3) {
-        var0->unknown_a0_ = 8;
-        var0->unknown_a2_ = 6;
+    battleUI->partyCommandRow_1d69_ = 0;
+    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)windowManager, 1);
+    EnableKeyMenuCursor_0205cf04(windowManager);
+    EnableTouchMenuCursor_0205cef8(windowManager);
+    SetMenuCursorsGrid_0205cf28((unsigned char*)windowManager, 1, commandCount, 0);
+    windowManager->pageCount_58_ = 1;
+    SetMenuCursorIndex_0205bb04(windowManager->keyCursor_54_, 0);
+    if (commandCount == 3) {
+        windowManager->nextWidth_a0_ = 8;
+        windowManager->nextHeight_a2_ = 6;
     }
-    if (var3 == 4) {
-        var0->unknown_a0_ = 8;
-        var0->unknown_a2_ = 1;
+    if (commandCount == 4) {
+        windowManager->nextWidth_a0_ = 8;
+        windowManager->nextHeight_a2_ = 1;
     }
-    var0->unknown_a4_ = 9;
-    var0->unknown_a6_ = 1;
-    if (var3 == 3) {
-        var0->unknown_a8_ = 0xc;
-        var0->unknown_aa_ = 8;
+    windowManager->nextX_a4_ = 9;
+    windowManager->nextY_a6_ = 1;
+    if (commandCount == 3) {
+        windowManager->nextTextX_a8_ = 0xc;
+        windowManager->nextTextY_aa_ = 8;
     }
-    if (var3 == 4) {
-        var0->unknown_a8_ = 0xc;
-        var0->unknown_aa_ = 4;
+    if (commandCount == 4) {
+        windowManager->nextTextX_a8_ = 0xc;
+        windowManager->nextTextY_aa_ = 4;
     }
-    var0->unknown_ac_ = 0xa;
-    var0->unknown_ae_ = 0xb;
-    var0->unknown_b1_ = 1;
-    SetCursorIndex_0205d7a0((unsigned char*)var0, arg0->unknown_1d69_);
+    windowManager->nextCharacterAdvance_ac_ = 0xa;
+    windowManager->nextLineHeight_ae_ = 0xb;
+    windowManager->nextWindowId_b1_ = 1;
+    SetCursorIndex_0205d7a0((unsigned char*)windowManager, battleUI->partyCommandRow_1d69_);
 #if defined(jpn)
-    void* var5 = *(void**)(GetMessageWindow_020421a0() + 0x28);
-    memset(var5, 0, 0x800);
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + 0x28);
+    memset(textBuffer, 0, 0x800);
 #else
-    void* var5 = *(void**)(GetMessageWindow_020421a0() + 0x5c);
-    memset(var5, 0, 0x960);
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + 0x5c);
+    memset(textBuffer, 0, 0x960);
 #endif
-    func_ov000_0217737c(arg0, var5);
+    func_ov000_0217737c(battleUI, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var0, var5, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var0, var5, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
-    PositionPanelMenuWindows_ov000_0217a8f4(arg0);
+    PositionPanelMenuWindows_ov000_0217a8f4(battleUI);
 }

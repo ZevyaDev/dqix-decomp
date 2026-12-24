@@ -138,9 +138,9 @@ extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex, int isWhole
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
-extern "C" void func_ov002_0215a7b4(char* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char* menu, int holderIndex, int itemId, int heldItemIndex, unsigned char isConsumableOnly);
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
-extern "C" void func_ov002_02159900(char* arg0, char* arg1, int arg2);
+extern "C" void BuildItemUseMessage_ov002_02159900(char* menu, char* request, int isEffectApplied);
 
 #if defined(jpn)
 enum { Enum_ov002_02157634_6 = 7, Enum_ov002_02157634_7 = 8, Enum_ov002_02157634_20 = 0x15, Enum_ov002_02157634_38 = 0x29, Enum_ov002_02157634_43 = 0x2e };
@@ -240,7 +240,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
                     menu->hasPendingMessage_248a_ = 0;
                     menu->pendingMessageId_2488_ = -1;
                     menu->nextWindowId_1bbc_ = Enum_ov002_02157634_43;
-                    func_ov002_0215a7b4((char*)menu, menu->holderIndex_1c20_, menu->itemId_1c22_, menu->itemCursorIndex_1be8_, 1);
+                    RemoveItemFromHolder_ov002_0215a7b4((char*)menu, menu->holderIndex_1c20_, menu->itemId_1c22_, menu->itemCursorIndex_1be8_, 1);
                 }
             }
             return;
@@ -340,10 +340,10 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
                 return;
             }
             if (useResult != 0) {
-                func_ov002_0215a7b4((char*)menu, menu->holderIndex_1c20_, menu->itemId_1c22_, menu->itemCursorIndex_1be8_, 1);
+                RemoveItemFromHolder_ov002_0215a7b4((char*)menu, menu->holderIndex_1c20_, menu->itemId_1c22_, menu->itemCursorIndex_1be8_, 1);
             }
         }
-        func_ov002_02159900((char*)menu, (char*)&request, useResult);
+        BuildItemUseMessage_ov002_02159900((char*)menu, (char*)&request, useResult);
         if (request.isClosingMenu_38_ != 0) {
             menu->activeWindowId_1bb8_ = Enum_ov002_02157634_38;
             menu->nextWindowId_1bbc_ = Enum_ov002_02157634_43;

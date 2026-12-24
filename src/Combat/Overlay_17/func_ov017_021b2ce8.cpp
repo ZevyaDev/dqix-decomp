@@ -26,7 +26,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize, int arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void func_ov003_02174114(void* arg0);
-extern "C" int func_ov003_021745fc(void* arg0);
+extern "C" int UpdateShop_ov003_021745fc(void* shop);
 extern "C" void func_ov003_02174454(void* arg0);
 extern "C" void func_ov017_021b2c88(Struct_ov017_021b2c88* arg0);
 
@@ -82,7 +82,7 @@ extern "C" ARM void UpdateShopTask_ov017_021b2ce8(Struct_ov017_021b2ce8* task) {
         SetFlags00(gameResources, 0x6000);
         task->step_8_++;
     } else if (task->step_8_ == 1) {
-        if (func_ov003_021745fc(gShopMenu_ov017_021d840c)) {
+        if (UpdateShop_ov003_021745fc(gShopMenu_ov017_021d840c)) {
             FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
             ClearLoadedFontSets_02094b40(fontLoader);
             CancelFontLoad_02094ab0(fontLoader);

@@ -34,266 +34,266 @@ extern "C" void func_02046608(void *arg0, int arg1, int arg2, void *arg3, int ar
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 
 struct Struct_ov002_02159900 {
-    char *unknown_0_;
-    char *unknown_4_;
+    char *pSingularText_0_;
+    char *pPluralText_4_;
     int unknown_8_;
 };
 
-#define TXT(k) ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + REGION_LAYOUT(8, 0x20))))->GetString((k)))
-#define BD0 (*(char **) (arg0 + REGION_LAYOUT(0x1a98, 0x1000 + 0xbd0)))
+#define TXT(k) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + REGION_LAYOUT(8, 0x20))))->GetString((k)))
+#define BD0 (*(char **) (menu + REGION_LAYOUT(0x1a98, 0x1000 + 0xbd0)))
 
-// USA: func_ov002_02159900
-extern "C" ARM void func_ov002_02159900(char *arg0, char *arg1, int arg2) {
+// USA: BuildItemUseMessage_ov002_02159900
+extern "C" ARM void BuildItemUseMessage_ov002_02159900(char *menu, char *request, int isEffectApplied) {
     ReleaseWirelessLock_020e3428(GetWirelessLockTable_020e2ff8(), 1);
-    GameState *var0      = GameState::GetInstance();
-    char *var1            = (char *) GetMessageWindow_020421a0();
-    unsigned char *var2 = (unsigned char *) (arg1 + 8);
-    char *var3            = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (arg0 + REGION_LAYOUT(0x750, 0x3ec + 0x400)),
-                                                                           *(short *) (arg0 + REGION_LAYOUT(0x1aea, 0x1c00 + 0x22)));
-    if (var3 == NULL) return;
+    GameState *gameState      = GameState::GetInstance();
+    char *messageWindow            = (char *) GetMessageWindow_020421a0();
+    unsigned char *effectResults = (unsigned char *) (request + 8);
+    char *item            = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (menu + REGION_LAYOUT(0x750, 0x3ec + 0x400)),
+                                                                           *(short *) (menu + REGION_LAYOUT(0x1aea, 0x1c00 + 0x22)));
+    if (item == NULL) return;
 #if defined(jpn)
-    memset(*(void **) (arg0 + 0x1a98), 0, 0x800);
-    memset(*(void **) (arg0 + 0x1a9c), 0, 0x800);
-    ClearMessageParams_02046380(var1);
-    char *var4 = *(char **) (arg0 + 0x1a98);
-    char *var5   = (char *)GetPartyMemberBaseByIndex_0200ff1c(var0, *(signed char *) (arg1 + 2));
-    if (var5 != NULL) {
-        SetMessageString_02046574((struct Struct_02046574_2 *) var1, 0, *(char **) (var5 + 0x134));
+    memset(*(void **) (menu + 0x1a98), 0, 0x800);
+    memset(*(void **) (menu + 0x1a9c), 0, 0x800);
+    ClearMessageParams_02046380(messageWindow);
+    char *textBuffer = *(char **) (menu + 0x1a98);
+    char *caster   = (char *)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(signed char *) (request + 2));
+    if (caster != NULL) {
+        SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 0, *(char **) (caster + 0x134));
     }
-    char var6[0x40];
-    __clear(var6, 0x40);
-    func_020dcf7c(*(short *) (var3 + 0x18), var6);
-    SetMessageString_02046574((struct Struct_02046574_2 *) var1, 1, var6);
-    char *var7 = (char *)GetPartyMemberBaseByIndex_0200ff1c(var0, *(signed char *) (arg1 + 4));
-    if (var7 != NULL) {
-        SetMessageString_02046574((struct Struct_02046574_2 *) var1, 2, *(char **) (var7 + 0x134));
-        SetMessageNumberWidth_020465f0((unsigned char *) var1, 9, 0);
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 9, *(short *) (var7 + 4));
+    char itemName[0x40];
+    __clear(itemName, 0x40);
+    func_020dcf7c(*(short *) (item + 0x18), itemName);
+    SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 1, itemName);
+    char *target = (char *)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(signed char *) (request + 4));
+    if (target != NULL) {
+        SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 2, *(char **) (target + 0x134));
+        SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, 9, 0);
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 9, *(short *) (target + 4));
     }
 #else
-    memset(*(void **) (arg0 + 0x1000 + 0xbd0), 0, 0x960);
-    memset(*(void **) (arg0 + 0x1000 + 0xbd4), 0, 0x960);
-    ClearMessageParams_02046380(var1);
-    InitNoun_020e46c4(arg0 + 8);
-    InitNoun_020e46c4(arg0 + 0x14);
-    char *var8 = *(char **) (arg0 + 0x1000 + 0xbd0);
-    char *var9   = (char *)GetPartyMemberBaseByIndex_0200ff1c(var0, *(signed char *) (arg1 + 2));
-    if (var9 != NULL) {
-        SetMessageString_02046574((struct Struct_02046574_2 *) var1, 0, *(char **) (var9 + 0x134));
-        InitPartyMemberNoun_020e4bf4(arg0 + 8, *(signed char *) (arg1 + 2));
-        *(char **) var1 = arg0 + 8;
+    memset(*(void **) (menu + 0x1000 + 0xbd0), 0, 0x960);
+    memset(*(void **) (menu + 0x1000 + 0xbd4), 0, 0x960);
+    ClearMessageParams_02046380(messageWindow);
+    InitNoun_020e46c4(menu + 8);
+    InitNoun_020e46c4(menu + 0x14);
+    char *textBuffer = *(char **) (menu + 0x1000 + 0xbd0);
+    char *caster   = (char *)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(signed char *) (request + 2));
+    if (caster != NULL) {
+        SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 0, *(char **) (caster + 0x134));
+        InitPartyMemberNoun_020e4bf4(menu + 8, *(signed char *) (request + 2));
+        *(char **) messageWindow = menu + 8;
     }
-    struct Struct_ov002_02159900 var10;
-    char var11[0x80];
-    char var12[0x80];
-    InitNoun_020e46c4(&var10);
-    __clear(var11, 0x80);
-    __clear(var12, 0x80);
-    var10.unknown_0_ = var11;
-    var10.unknown_4_ = var12;
-    func_020dcf7c(*(short *) (var3 + 0x18), &var10);
-    *(struct Struct_ov002_02159900 **) (var1 + 0x18) = &var10;
-    SetMessageString_02046574((struct Struct_02046574_2 *) var1, 1, var10.unknown_0_);
-    char *var13 = (char *)GetPartyMemberBaseByIndex_0200ff1c(var0, *(signed char *) (arg1 + 4));
-    if (var13 != NULL) {
-        SetMessageString_02046574((struct Struct_02046574_2 *) var1, 2, *(char **) (var13 + 0x134));
-        InitPartyMemberNoun_020e4bf4(arg0 + 0x14, *(signed char *) (arg1 + 4));
-        *(char **) (var1 + 0x10) = arg0 + 0x14;
-        SetMessageNumberWidth_020465f0((unsigned char *) var1, 9, 0);
-        SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 9, *(short *) (var13 + 4));
+    struct Struct_ov002_02159900 itemNoun;
+    char singularText[0x80];
+    char pluralText[0x80];
+    InitNoun_020e46c4(&itemNoun);
+    __clear(singularText, 0x80);
+    __clear(pluralText, 0x80);
+    itemNoun.pSingularText_0_ = singularText;
+    itemNoun.pPluralText_4_ = pluralText;
+    func_020dcf7c(*(short *) (item + 0x18), &itemNoun);
+    *(struct Struct_ov002_02159900 **) (messageWindow + 0x18) = &itemNoun;
+    SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 1, itemNoun.pSingularText_0_);
+    char *target = (char *)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(signed char *) (request + 4));
+    if (target != NULL) {
+        SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 2, *(char **) (target + 0x134));
+        InitPartyMemberNoun_020e4bf4(menu + 0x14, *(signed char *) (request + 4));
+        *(char **) (messageWindow + 0x10) = menu + 0x14;
+        SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, 9, 0);
+        SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 9, *(short *) (target + 4));
     }
 #endif
-    int var14              = 0x7918;
-    int var15              = 0x7919;
-    unsigned char var16 = 0;
-    switch ((*(unsigned int *) (var3 + 8) << 1) >> 27) {
+    int messageId              = 0x7918;
+    int secondMessageId              = 0x7919;
+    unsigned char isTextBuilt = 0;
+    switch ((*(unsigned int *) (item + 8) << 1) >> 27) {
         case 2:
-            var14 = 0x7922;
-            var15 = 0x7923;
+            messageId = 0x7922;
+            secondMessageId = 0x7923;
             break;
         case 3:
-            if (var2[0] == 3) {
-                var14 = 0x792c;
-                var15 = 0x7941;
+            if (effectResults[0] == 3) {
+                messageId = 0x792c;
+                secondMessageId = 0x7941;
             } else {
-                var14 = 0x7936;
+                messageId = 0x7936;
             }
             break;
         case 4:
-            if (var2[0] == 3) {
-                var14 = 0x792c;
-                var15 = 0x794b;
+            if (effectResults[0] == 3) {
+                messageId = 0x792c;
+                secondMessageId = 0x794b;
             } else {
-                var14 = 0x7936;
+                messageId = 0x7936;
             }
             break;
         case 5:
-            if (arg2) {
-                var16 = 1;
+            if (isEffectApplied) {
+                isTextBuilt = 1;
                 AppendText_02042058(BD0, (const char *) TXT(0x792c));
-                if (var2[0] == 3) {
+                if (effectResults[0] == 3) {
                     AppendText_02042058(BD0, (const char *) TXT(8));
                     AppendText_02042058(BD0, (const char *) TXT(0x7941));
                 }
-                if (*(unsigned char *) (arg1 + 0x20) == 3) {
+                if (*(unsigned char *) (request + 0x20) == 3) {
                     AppendText_02042058(BD0, (const char *) TXT(8));
                     AppendText_02042058(BD0, (const char *) TXT(0x794b));
                 }
             } else {
-                var14 = 0x7936;
+                messageId = 0x7936;
             }
             break;
         case 6:
-            if (var2[0] == 3) {
-                *(signed char *) (arg0 + REGION_LAYOUT(0x1ae8, 0x1000 + 0xc20))   = *(signed char *) (arg1 + 2);
-                *(short *) (arg0 + REGION_LAYOUT(0x1af0, 0x1c00 + 0x28))          = 0x792c;
-                *(short *) (arg0 + REGION_LAYOUT(0x1af2, 0x1c00 + 0x2a))          = var16 - 1;
-                *(short *) (arg0 + REGION_LAYOUT(0x22b8, 0x2400 + 0x88))          = 0x7955;
-                *(unsigned char *) (arg0 + REGION_LAYOUT(0x22ba, 0x2000 + 0x48a)) = 1;
+            if (effectResults[0] == 3) {
+                *(signed char *) (menu + REGION_LAYOUT(0x1ae8, 0x1000 + 0xc20))   = *(signed char *) (request + 2);
+                *(short *) (menu + REGION_LAYOUT(0x1af0, 0x1c00 + 0x28))          = 0x792c;
+                *(short *) (menu + REGION_LAYOUT(0x1af2, 0x1c00 + 0x2a))          = isTextBuilt - 1;
+                *(short *) (menu + REGION_LAYOUT(0x22b8, 0x2400 + 0x88))          = 0x7955;
+                *(unsigned char *) (menu + REGION_LAYOUT(0x22ba, 0x2000 + 0x48a)) = 1;
                 return;
             }
-            var14 = 0x7936;
+            messageId = 0x7936;
             break;
         case 7:
-            if (arg2) {
-                var16 = 1;
+            if (isEffectApplied) {
+                isTextBuilt = 1;
 #if defined(jpn)
-                func_020474a8(var1, 0xc, (const char *) TXT(0x792c), var4 + 0x700);
-                AppendText_02042058(BD0, var4 + 0x700);
+                func_020474a8(messageWindow, 0xc, (const char *) TXT(0x792c), textBuffer + 0x700);
+                AppendText_02042058(BD0, textBuffer + 0x700);
 #else
-                func_02046608(var1, 0xc, TXT(0x792c), var8 + 0x860, 0xe3, 0, 1);
-                AppendText_02042058(BD0, var8 + 0x860);
+                func_02046608(messageWindow, 0xc, TXT(0x792c), textBuffer + 0x860, 0xe3, 0, 1);
+                AppendText_02042058(BD0, textBuffer + 0x860);
 #endif
-                int var17;
-                for (var17 = 0; var17 < *(unsigned char *) (arg1 + 3); var17++) {
-                    if (var2[var17 * 6] == 3) {
-                        var15 = 0x7941;
+                int i;
+                for (i = 0; i < *(unsigned char *) (request + 3); i++) {
+                    if (effectResults[i * 6] == 3) {
+                        secondMessageId = 0x7941;
                     } else {
-                        var15 = 0x233a;
+                        secondMessageId = 0x233a;
                     }
-                    if (var15 >= 0) {
-                        int var18 = *(signed char *) (arg1 + var17 + 4);
-                        char *var19 = (char *)GetPartyMemberBaseByIndex_0200ff1c(var0, var18);
-                        if (var19 != NULL) {
-                            ClearMessageParams_02046380(var1);
+                    if (secondMessageId >= 0) {
+                        int targetIndex = *(signed char *) (request + i + 4);
+                        char *targetMember = (char *)GetPartyMemberBaseByIndex_0200ff1c(gameState, targetIndex);
+                        if (targetMember != NULL) {
+                            ClearMessageParams_02046380(messageWindow);
 #if defined(jpn)
-                            SetMessageString_02046574((struct Struct_02046574_2 *) var1, 2, *(char **) (var19 + 0x134));
-                            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 9, var18);
-                            func_020474a8(var1, 0xc, (const char *) TXT(var15), var4 + 0x700);
+                            SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 2, *(char **) (targetMember + 0x134));
+                            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 9, targetIndex);
+                            func_020474a8(messageWindow, 0xc, (const char *) TXT(secondMessageId), textBuffer + 0x700);
                             AppendText_02042058(BD0, (const char *) TXT(8));
-                            AppendText_02042058(BD0, var4 + 0x700);
+                            AppendText_02042058(BD0, textBuffer + 0x700);
 #else
-                            SetMessageString_02046574((struct Struct_02046574_2 *) var1, 2, *(char **) (var19 + 0x134));
-                            InitPartyMemberNoun_020e4bf4(arg0 + 0x14, var18);
-                            *(char **) (var1 + 0x10) = arg0 + 0x14;
-                            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 9, var18);
-                            func_02046608(var1, 0xc, TXT(var15), var8 + 0x860, 0xe3, 0, 1);
+                            SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 2, *(char **) (targetMember + 0x134));
+                            InitPartyMemberNoun_020e4bf4(menu + 0x14, targetIndex);
+                            *(char **) (messageWindow + 0x10) = menu + 0x14;
+                            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 9, targetIndex);
+                            func_02046608(messageWindow, 0xc, TXT(secondMessageId), textBuffer + 0x860, 0xe3, 0, 1);
                             AppendText_02042058(BD0, (const char *) TXT(8));
-                            AppendText_02042058(BD0, var8 + 0x860);
+                            AppendText_02042058(BD0, textBuffer + 0x860);
 #endif
                         }
                     }
                 }
             } else {
                 func_ov016_0218b5c0(1, -1);
-                var14 = 0x7936;
-                var15 = 0x7919;
+                messageId = 0x7936;
+                secondMessageId = 0x7919;
             }
             break;
         case 8:
-            if (var2[0] != 3) {
-                var14 = 0x7936;
+            if (effectResults[0] != 3) {
+                messageId = 0x7936;
                 break;
             }
-            SetMessageNumberWidth_020465f0((unsigned char *) var1, var16, var16);
-            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 0, *(short *) (var2 + 2));
-            var14 = 0x792c;
-            var15 = 0x795f;
+            SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, isTextBuilt, isTextBuilt);
+            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, *(short *) (effectResults + 2));
+            messageId = 0x792c;
+            secondMessageId = 0x795f;
             break;
         case 9:
-            var14 = 0x7968;
-            if (var2[0] == 3) var15 = 0x7969;
+            messageId = 0x7968;
+            if (effectResults[0] == 3) secondMessageId = 0x7969;
             break;
         case 12:
-            var14 = 0x7986;
-            var15 = 0x7987;
+            messageId = 0x7986;
+            secondMessageId = 0x7987;
             break;
         case 13:
-            if (var2[0] == 3) {
-                SetMessageNumberWidth_020465f0((unsigned char *) var1, var16, var16);
-                SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 0, *(short *) (var2 + 2));
-                int var20 = -1;
-                switch (*(short *) (var3 + 0x18)) {
-                    case 0x561d: var20 = 0x7991; break;
-                    case 0x561e: var20 = 0x7992; break;
-                    case 0x561f: var20 = 0x7993; break;
-                    case 0x5620: var20 = 0x7994; break;
-                    case 0x5621: var20 = 0x7995; break;
-                    case 0x5622: var20 = 0x7996; break;
-                    case 0x5623: var20 = 0x7998; break;
-                    case 0x5624: var20 = 0x7999; break;
-                    case 0x5619: var20 = 0x7997; break;
+            if (effectResults[0] == 3) {
+                SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, isTextBuilt, isTextBuilt);
+                SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, *(short *) (effectResults + 2));
+                int statNameId = -1;
+                switch (*(short *) (item + 0x18)) {
+                    case 0x561d: statNameId = 0x7991; break;
+                    case 0x561e: statNameId = 0x7992; break;
+                    case 0x561f: statNameId = 0x7993; break;
+                    case 0x5620: statNameId = 0x7994; break;
+                    case 0x5621: statNameId = 0x7995; break;
+                    case 0x5622: statNameId = 0x7996; break;
+                    case 0x5623: statNameId = 0x7998; break;
+                    case 0x5624: statNameId = 0x7999; break;
+                    case 0x5619: statNameId = 0x7997; break;
                 }
-                SetMessageString_02046574((struct Struct_02046574_2 *) var1, 5, (char *) TXT(var20));
-                var14 = 0x792c;
-                var15 = 0x7990;
+                SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 5, (char *) TXT(statNameId));
+                messageId = 0x792c;
+                secondMessageId = 0x7990;
             } else {
-                var14 = 0x7936;
+                messageId = 0x7936;
             }
             break;
         case 14:
-            if (var2[0] != 3) {
-                var14 = 0x7936;
+            if (effectResults[0] != 3) {
+                messageId = 0x7936;
                 break;
             }
-            SetMessageNumberWidth_020465f0((unsigned char *) var1, var16, var16);
-            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) var1, 0, *(short *) (var2 + 2));
-            var14 = 0x792c;
-            var15 = 0x799b;
+            SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, isTextBuilt, isTextBuilt);
+            SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, *(short *) (effectResults + 2));
+            messageId = 0x792c;
+            secondMessageId = 0x799b;
             break;
         case 15:
-            var14 = 0x79a4;
-            var15 = 0x79a5;
+            messageId = 0x79a4;
+            secondMessageId = 0x79a5;
             break;
         case 16:
-            var14 = 0x79ae;
-            var15 = 0x79af;
+            messageId = 0x79ae;
+            secondMessageId = 0x79af;
             break;
         case 17:
-            var14 = 0x79b8;
-            var15 = 0x79b9;
+            messageId = 0x79b8;
+            secondMessageId = 0x79b9;
             break;
         case 18:
-            var14 = 0x79c2;
-            var15 = 0x79c3;
+            messageId = 0x79c2;
+            secondMessageId = 0x79c3;
             break;
         case 19:
-            var14 = 0x79cc;
-            var15 = 0x79cd;
+            messageId = 0x79cc;
+            secondMessageId = 0x79cd;
             break;
         case 20:
-            var14 = 0x79d6;
-            var15 = 0x79d7;
+            messageId = 0x79d6;
+            secondMessageId = 0x79d7;
             break;
         case 21:
-            var14 = 0x79e0;
-            var15 = 0x79e1;
+            messageId = 0x79e0;
+            secondMessageId = 0x79e1;
             break;
     }
-    if (!var16) {
-        AppendText_02042058(BD0, (const char *) TXT(var14));
+    if (!isTextBuilt) {
+        AppendText_02042058(BD0, (const char *) TXT(messageId));
         AppendText_02042058(BD0, (const char *) TXT(8));
-        AppendText_02042058(BD0, (const char *) TXT(var15));
+        AppendText_02042058(BD0, (const char *) TXT(secondMessageId));
     }
 #if defined(jpn)
-    func_020474a8(var1, 0xc, *(const char **) (arg0 + 0x1a98), *(char **) (arg0 + 0x1a9c));
-    *(unsigned char *) (arg0 + 0x1af9) = 1;
-    *(short *) (arg0 + 0x22b8)          = -1;
-    *(unsigned char *) (arg0 + 0x22ba) = 0;
+    func_020474a8(messageWindow, 0xc, *(const char **) (menu + 0x1a98), *(char **) (menu + 0x1a9c));
+    *(unsigned char *) (menu + 0x1af9) = 1;
+    *(short *) (menu + 0x22b8)          = -1;
+    *(unsigned char *) (menu + 0x22ba) = 0;
 #else
-    func_02046608(var1, 0xc, *(int *) (arg0 + 0x1000 + 0xbd0), *(void **) (arg0 + 0x1000 + 0xbd4), 0xe3, 0, 1);
-    *(unsigned char *) (arg0 + 0x1000 + 0xc31) = 1;
-    *(short *) (arg0 + 0x2400 + 0x88)          = -1;
-    *(unsigned char *) (arg0 + 0x2000 + 0x48a) = 0;
+    func_02046608(messageWindow, 0xc, *(int *) (menu + 0x1000 + 0xbd0), *(void **) (menu + 0x1000 + 0xbd4), 0xe3, 0, 1);
+    *(unsigned char *) (menu + 0x1000 + 0xc31) = 1;
+    *(short *) (menu + 0x2400 + 0x88)          = -1;
+    *(unsigned char *) (menu + 0x2000 + 0x48a) = 0;
 #endif
 }

@@ -17,7 +17,7 @@ struct Struct_021117ec_5
     unsigned short unknown_0_;
     unsigned long unknown_4_;
     unsigned long unknown_8_;
-    volatile int unknown_c_;
+    volatile int hasWoken_c_;
     unsigned long unknown_10_;
 };
 
