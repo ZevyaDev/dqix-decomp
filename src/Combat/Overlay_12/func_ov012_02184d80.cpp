@@ -60,7 +60,7 @@ struct Struct_ov012_02184d80_2 {
     char unknown_50_[12];
 };
 extern const char* data_020f285c;
-extern char data_ov012_0218b220[];
+extern char gCentSignReplacementText_ov012_0218b220[];
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_ov012_021855f0(void*, char*, char*);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
@@ -179,7 +179,7 @@ extern "C" ARM int func_ov012_02184d80(Struct_ov012_02184d80* arg0, char* arg1, 
             arg2 += var30;
         } else if (var28 == var7) {
             int var33 = var27->unknown_5_0_;
-            memcpy(arg2, data_ov012_0218b220, 1);
+            memcpy(arg2, gCentSignReplacementText_ov012_0218b220, 1);
             arg1 += var33;
             arg2++;
         } else {

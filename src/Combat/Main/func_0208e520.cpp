@@ -5,21 +5,17 @@
 #include "Resource/Script.h"
 
 #if defined(jpn)
-#define data_020f12bf data_020f138f
-#define data_020f12d3 data_020f13a3
-#define data_020f12e1 data_020f13b1
-#define data_020f12fb data_020f13cb
 #define data_020f1278 data_020f1348
 #define data_020f1290 data_020f1360
 #endif
 
 extern "C" void __clear(void* arg0, int arg1);
 
-extern char data_020f12b8[];
-extern char data_020f12bf[];
-extern char data_020f12d3[];
-extern char data_020f12e1[];
-extern char data_020f12fb[];
+extern char gGuardianFountainZoneName_020f12b8[];
+extern char gGuardianFountainItemSpotsScriptPath_020f12bf[];
+extern char gFieldItemFileNameFormat_020f12d3[];
+extern char gFieldItemArchivePath_020f12e1[];
+extern char gFieldItemRespawnSettingsFileName_020f12fb[];
 extern Script::OpcodeLookupEntry data_020f1278[];
 extern Script::OpcodeLookupEntry data_020f1290[];
 
@@ -45,8 +41,8 @@ extern "C" ARM void func_0208e520(struct Struct_0208e4f8* arg0, char* arg1) {
     }
     BackgroundLoader::AddLockGlobal();
     var1 = 0;
-    if (memcmp(arg1, data_020f12b8, 6) == 0 && memcmp(arg1, arg0->unknown_0_, 3) != 0 &&
-        LoadFileIntoMemory(data_020f12bf, g_fileScratchSpace, &var1)) {
+    if (memcmp(arg1, gGuardianFountainZoneName_020f12b8, 6) == 0 && memcmp(arg1, arg0->unknown_0_, 3) != 0 &&
+        LoadFileIntoMemory(gGuardianFountainItemSpotsScriptPath_020f12bf, g_fileScratchSpace, &var1)) {
         func_0208e4f8(arg0);
         Script var5;
         var5.Initialize();
@@ -66,9 +62,9 @@ extern "C" ARM void func_0208e520(struct Struct_0208e4f8* arg0, char* arg1) {
     __clear(var2, 4);
     strncpy(var2, arg1, 3);
     __clear(var0, 0x40);
-    sprintf(var0, data_020f12d3, var2);
-    if (LoadFileIntoMemory(data_020f12e1, g_fileScratchSpace, &var1)) {
-        if (arg0->unknown_a_ == 0 && GetFileInNarc(g_fileScratchSpace, data_020f12fb, &var4, &var3, 0)) {
+    sprintf(var0, gFieldItemFileNameFormat_020f12d3, var2);
+    if (LoadFileIntoMemory(gFieldItemArchivePath_020f12e1, g_fileScratchSpace, &var1)) {
+        if (arg0->unknown_a_ == 0 && GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f12fb, &var4, &var3, 0)) {
             Script var6;
             var6.Initialize();
             var6.SetOpcodeLookup(data_020f1290);

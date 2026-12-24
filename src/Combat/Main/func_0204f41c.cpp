@@ -17,14 +17,14 @@ extern "C" Struct_0204f41c* FindFontGlyph_0204254c(int text, int font);
 extern "C" Struct_0204f41c* GetFontGlyph_020425b4(int glyphIndex, int font);
 
 extern const unsigned char data_020e7bd8[];
-extern const char data_020f0248[];
-extern const char data_020f0258[];
-extern const char data_020f025b[];
-extern const char data_020f025e[];
-extern const char data_020f024e[];
-extern const char data_020f0251[];
-extern const char data_020f0254[];
-extern const char data_020f028c[];
+extern const char gFontSizeTag_020f0248[];
+extern const char gXOffsetTag_020f0258[];
+extern const char gYOffsetTag_020f025b[];
+extern const char gXYOffsetTag_020f025e[];
+extern const char gXPositionTag_020f024e[];
+extern const char gYPositionTag_020f0251[];
+extern const char gXYPositionTag_020f0254[];
+extern const char gTextColorTag_020f028c[];
 
 // USA: func_0204f41c
 extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
@@ -59,34 +59,34 @@ extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg
         }
         if (var6 == '<') {
             var4++;
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0248, var3, 1)) continue;
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0258, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gFontSizeTag_020f0248, var3, 1)) continue;
+            if (ParseTextTag_0204fc40(arg0, &var4, gXOffsetTag_020f0258, var3, 1)) {
                 arg1 += var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f025b, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gYOffsetTag_020f025b, var3, 1)) {
                 arg2 += var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f025e, var3, 2)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gXYOffsetTag_020f025e, var3, 2)) {
                 arg1 += var3[0];
                 arg2 += var3[1];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f024e, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gXPositionTag_020f024e, var3, 1)) {
                 arg1 = var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0251, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gYPositionTag_020f0251, var3, 1)) {
                 arg2 = var3[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f0254, var3, 2)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gXYPositionTag_020f0254, var3, 2)) {
                 arg1 = var3[0];
                 arg2 = var3[1];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, data_020f028c, var3, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var4, gTextColorTag_020f028c, var3, 1)) {
                 var3[0] &= 0xf;
                 var5 = var3[0];
                 continue;

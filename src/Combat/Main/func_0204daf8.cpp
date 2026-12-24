@@ -44,37 +44,37 @@ extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204daf8* textWindow, s
 extern "C" void func_0204f284(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, int arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void func_0204e038(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, short arg4, short arg5, unsigned char arg6, unsigned char arg7);
 
-extern char data_020f0270[];
+extern char gFontSizeTag_jpn_020f0270[];
 extern char data_020f0276[];
-extern char data_020f0279[];
+extern char gYPositionTag_jpn_020f0279[];
 extern char data_020f027c[];
-extern char data_020f0280[];
+extern char gXOffsetTag_jpn_020f0280[];
 extern char data_020f0283[];
-extern char data_020f0286[];
-extern char data_020f028a[];
-extern char data_020f0290[];
-extern char data_020f0297[];
-extern char data_020f029e[];
-extern char data_020f02a4[];
-extern char data_020f02ab[];
-extern char data_020f02b0[];
-extern char data_020f02b4[];
-extern char data_020f02ba[];
-extern char data_020f02c0[];
+extern char gXYOffsetTag_jpn_020f0286[];
+extern char gHorizontalLineTag_jpn_020f028a[];
+extern char gHorizontalSegmentTag_jpn_020f0290[];
+extern char gVerticalSegmentTag_jpn_020f0297[];
+extern char gWhiteTextColorTag_jpn_020f029e[];
+extern char gYellowTextColorTag_jpn_020f02a4[];
+extern char gOrangeTextColorTag_jpn_020f02ab[];
+extern char gRedTextColorTag_jpn_020f02b0[];
+extern char gTextColorTag_jpn_020f02b4[];
+extern char gFillRectangleTag_jpn_020f02ba[];
+extern char gBorderWidthTag_jpn_020f02c0[];
 extern char data_020f02c5[];
-extern char data_020f02c8[];
+extern char gEntryEndTag_jpn_020f02c8[];
 extern char data_020f02cb[];
-extern char data_020f02d2[];
-extern char data_020f02d9[];
-extern char data_020f02e1[];
-extern char data_020f02e5[];
-extern char data_020f02e9[];
-extern char data_020f02ed[];
+extern char gFramedEntryTag_jpn_020f02d2[];
+extern char gCursorEntryTag_jpn_020f02d9[];
+extern char gUpMarkAboveTag_jpn_020f02e1[];
+extern char gUpMarkBelowTag_jpn_020f02e5[];
+extern char gDownMarkAboveTag_jpn_020f02e9[];
+extern char gDownMarkBelowTag_jpn_020f02ed[];
 extern char data_020f02f1[];
-extern char data_020f02f7[];
+extern char gSquareMarksTag_jpn_020f02f7[];
 extern char data_020f02fc[];
 extern char data_020f0303[];
-extern char data_020f030a[];
+extern char gSelectedEntryTag_jpn_020f030a[];
 extern char data_020f030f[];
 extern char data_020f0312[];
 
@@ -218,7 +218,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         }
         if (*var66 == '<') {
             var1 = var66 + 1;
-            if (ParseTextTag_0204fc40(arg0, &var1, data_020f0270, var2, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var1, gFontSizeTag_jpn_020f0270, var2, 1)) {
                 switch (var2[0]) {
                 case 8:
                     var4 = 8;
@@ -240,47 +240,47 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
                 if (arg0->unknown_ba_ != 0) var40 = arg0->unknown_ba_;
             } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0276, var2, 1)) {
                 var5 = var2[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0279, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gYPositionTag_jpn_020f0279, var2, 1)) {
                 var6 = var2[0];
                 var7 = var9 + var8 * var6;
             } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f027c, var2, 2)) {
                 var6 = var2[1];
                 var5 = var2[0];
                 var7 = var9 + var8 * var6;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0280, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gXOffsetTag_jpn_020f0280, var2, 1)) {
                 var5 += var2[0];
             } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0283, var2, 1)) {
                 var6 += var2[0];
                 var7 += var8 * var2[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0286, var2, 2)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gXYOffsetTag_jpn_020f0286, var2, 2)) {
                 var5 += var2[0];
                 var6 += var2[1];
                 var7 += var8 * var2[1];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f028a, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gHorizontalLineTag_jpn_020f028a, var2, 1)) {
                 DrawTextWindowHorizontalLine_0204f3bc(arg0, var2[0]);
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0290, var2, 4)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gHorizontalSegmentTag_jpn_020f0290, var2, 4)) {
                 FillTextWindowRect_0204cc68(arg0, (unsigned char)var2[0], var2[1], var2[3], var2[2], var2[3] + 1);
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f0297, var2, 4)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gVerticalSegmentTag_jpn_020f0297, var2, 4)) {
                 FillTextWindowRect_0204cc68(arg0, (unsigned char)var2[0], var2[1], var2[2], var2[1] + 1, var2[3]);
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f029e, var2, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gWhiteTextColorTag_jpn_020f029e, var2, 0)) {
                 var53 = 0xf0;
                 var54 = 0xf;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02a4, var2, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gYellowTextColorTag_jpn_020f02a4, var2, 0)) {
                 var53 = 0xd0;
                 var54 = 0xd;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02ab, var2, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gOrangeTextColorTag_jpn_020f02ab, var2, 0)) {
                 var53 = 0xb0;
                 var54 = 0xb;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02b0, var2, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gRedTextColorTag_jpn_020f02b0, var2, 0)) {
                 var53 = 0x90;
                 var54 = 0x9;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02b4, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gTextColorTag_jpn_020f02b4, var2, 1)) {
                 var2[0] &= 0xf;
                 var53 = var2[0] << 4;
                 var54 = var2[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02ba, var2, 5)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gFillRectangleTag_jpn_020f02ba, var2, 5)) {
                 FillTextWindowRect_0204cc68(arg0, (unsigned char)var2[0], var2[1], var2[2], var2[1] + var2[3], var2[2] + var2[4]);
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02c0, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gBorderWidthTag_jpn_020f02c0, var2, 1)) {
             } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02c5, var2, 1)) {
                 var3 = var2[0];
                 if (var3 >= 0 && var3 < 18) {
@@ -298,7 +298,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
                     var53 = 0x50;
                     var54 = 0x5;
                 }
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02c8, var2, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gEntryEndTag_jpn_020f02c8, var2, 0)) {
                 if (var3 >= 0) {
                     if (var3 == var11 || var3 == var34) {
                         var53 = var55;
@@ -335,27 +335,27 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
                 }
                 var3 = -1;
             } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02cb, var2, 2)) {
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02d2, var2, 5)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gFramedEntryTag_jpn_020f02d2, var2, 5)) {
                 var34 = var2[0];
                 var35 = var2[1];
                 var36 = var2[2];
                 var37 = var2[3];
                 var38 = var2[4];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02d9, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gCursorEntryTag_jpn_020f02d9, var2, 1)) {
                 var21 = var2[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02e1, var2, 3)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gUpMarkAboveTag_jpn_020f02e1, var2, 3)) {
                 var22 = (signed char)var2[0];
                 var30 = (signed char)var2[1];
                 var26 = (unsigned char)var2[2];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02e5, var2, 3)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gUpMarkBelowTag_jpn_020f02e5, var2, 3)) {
                 var23 = (signed char)var2[0];
                 var31 = (signed char)var2[1];
                 var27 = (unsigned char)var2[2];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02e9, var2, 3)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gDownMarkAboveTag_jpn_020f02e9, var2, 3)) {
                 var24 = (signed char)var2[0];
                 var32 = (signed char)var2[1];
                 var28 = (unsigned char)var2[2];
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02ed, var2, 3)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gDownMarkBelowTag_jpn_020f02ed, var2, 3)) {
                 var25 = (signed char)var2[0];
                 var33 = (signed char)var2[1];
                 var29 = (unsigned char)var2[2];
@@ -367,7 +367,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
                 var19 = var2[3];
                 var20 = var2[4];
                 if (var16 == 0) var15 = 0;
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02f7, var2, 2)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gSquareMarksTag_jpn_020f02f7, var2, 2)) {
                 var13 = var2[0];
                 var14 = var2[1];
             } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f02fc, var2, 1)) {
@@ -382,7 +382,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
                     var12 = 0;
                     var7 = var9 + var6 * var8;
                 }
-            } else if (ParseTextTag_0204fc40(arg0, &var1, data_020f030a, var2, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var1, gSelectedEntryTag_jpn_020f030a, var2, 1)) {
                 var11 = var2[0];
             } else {
                 while (*var1 != '>' && *var1 != 0) var1++;

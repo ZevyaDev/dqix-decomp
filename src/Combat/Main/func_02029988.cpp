@@ -50,14 +50,8 @@ struct Struct_020ef74c_2 {
 };
 
 #if defined(jpn)
-#define data_020ef75c data_020ef650
 #define data_020ef75f data_020ef653
 #define data_020ef763 data_020ef655
-#define data_020ef767 data_020ef657
-#define data_020ef76b data_020ef65b
-#define data_020ef76f data_020ef65f
-#define data_020ef77d data_020ef66d
-#define data_020ef782 data_020ef672
 #endif
 
 struct Struct_020fe9a4 {
@@ -86,17 +80,17 @@ extern "C" void func_020292ec(int arg0, int arg1, int arg2, int arg3, int arg4);
 
 extern Struct_020ef74c_2 data_020ef74c;
 extern Struct_020fe9a4 gScreenBitmap_020fe9a4;
-extern const char data_020ef75c[];
+extern const char gStringFormat_020ef75c[];
 extern const char data_020ef75f[];
 extern const char data_020ef763[];
-extern const char data_020ef767[];
-extern const char data_020ef76b[];
-extern const char data_020ef76f[];
-extern const char data_020ef772[];
-extern const char data_020ef775[];
-extern const char data_020ef778[];
-extern const char data_020ef77d[];
-extern const char data_020ef782[];
+extern const char gCheckedMenuItemPrefix_020ef767[];
+extern const char gUncheckedMenuItemPrefix_020ef76b[];
+extern const char gHexFormat_020ef76f[];
+extern const char gCharacterFormat_020ef772[];
+extern const char gDecimalFormat_020ef775[];
+extern const char gBracketedHexFormat_020ef778[];
+extern const char gBracketedCharacterFormat_020ef77d[];
+extern const char gBracketedDecimalFormat_020ef782[];
 
 static inline Struct_02029988_3* inline_02029988(Struct_02029988_2* arg0, int arg1) {
     return GetTextMenuEntry_0202a9ac((Struct_02029634*)arg0, arg1);
@@ -217,7 +211,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
             entry = inline_02029988(menu, 0);
             for (i = 0; i < firstSelectableIndex; i++) {
                 if (entry == NULL) break;
-                sprintf(lineText, data_020ef75c, entry->text_4_);
+                sprintf(lineText, gStringFormat_020ef75c, entry->text_4_);
                 gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
                 if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
                 if (data_020ef74c.mode_c_ == 0) {
@@ -236,7 +230,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
             entry = inline_02029988(menu, menu->lastSelectableIndex_5e_ + 1);
             for (i = menu->lastSelectableIndex_5e_ + 1; i < menu->entryCount_5a_; i++) {
                 if (entry == NULL) break;
-                sprintf(lineText, data_020ef75c, entry->text_4_);
+                sprintf(lineText, gStringFormat_020ef75c, entry->text_4_);
                 gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
                 if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
                 if (data_020ef74c.mode_c_ == 0) {
@@ -280,9 +274,9 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                             entry->value_40_ = entry->value_40_ == 0;
                         }
                         if (entry->value_40_) {
-                            sprintf(lineText + textLength, data_020ef767);
+                            sprintf(lineText + textLength, gCheckedMenuItemPrefix_020ef767);
                         } else {
-                            sprintf(lineText + textLength, data_020ef76b);
+                            sprintf(lineText + textLength, gUncheckedMenuItemPrefix_020ef76b);
                         }
                         textLength += 3;
                     }
@@ -328,19 +322,19 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                         if (!(entry->flags_4c_ & 0x40)) {
                             if (entry->flags_4c_ & 0x20) {
                                 if (entry->flags_4c_ & 1) {
-                                    sprintf(valueText, data_020ef76f, entry->value_40_);
+                                    sprintf(valueText, gHexFormat_020ef76f, entry->value_40_);
                                 } else if (entry->flags_4c_ & 0x80) {
-                                    sprintf(valueText, data_020ef772, entry->value_40_ + 0x40);
+                                    sprintf(valueText, gCharacterFormat_020ef772, entry->value_40_ + 0x40);
                                 } else {
-                                    sprintf(valueText, data_020ef775, entry->value_40_);
+                                    sprintf(valueText, gDecimalFormat_020ef775, entry->value_40_);
                                 }
                             } else {
                                 if (entry->flags_4c_ & 1) {
-                                    sprintf(valueText, data_020ef778, entry->value_40_);
+                                    sprintf(valueText, gBracketedHexFormat_020ef778, entry->value_40_);
                                 } else if (entry->flags_4c_ & 0x80) {
-                                    sprintf(valueText, data_020ef77d, entry->value_40_ + 0x40);
+                                    sprintf(valueText, gBracketedCharacterFormat_020ef77d, entry->value_40_ + 0x40);
                                 } else {
-                                    sprintf(valueText, data_020ef782, entry->value_40_);
+                                    sprintf(valueText, gBracketedDecimalFormat_020ef782, entry->value_40_);
                                 }
                             }
                             valuePlacement = 1;
@@ -348,13 +342,13 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                         }
                     }
                     if (valuePlacement == 1) {
-                        sprintf(lineText + textLength, data_020ef75c, valueText);
+                        sprintf(lineText + textLength, gStringFormat_020ef75c, valueText);
                         textLength += strlen(valueText);
                     }
-                    sprintf(lineText + textLength, data_020ef75c, entry->text_4_);
+                    sprintf(lineText + textLength, gStringFormat_020ef75c, entry->text_4_);
                     textLength += strlen(entry->text_4_);
                     if (valuePlacement == 2) {
-                        sprintf(lineText + textLength, data_020ef75c, valueText);
+                        sprintf(lineText + textLength, gStringFormat_020ef75c, valueText);
                         textLength += strlen(valueText);
                     }
                     if (data_020ef74c.mode_c_ == 0) {

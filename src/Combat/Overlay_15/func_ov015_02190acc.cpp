@@ -25,52 +25,52 @@ extern "C" void func_020290e8(int arg0, int arg1, const char* arg2, ...);
 extern "C" int func_ov015_02190c2c(Struct_ov015_02190acc* arg0);
 
 extern char data_ov015_021942a2[];
-extern char data_ov015_021942ae[];
-extern char data_ov015_021942ba[];
-extern char data_ov015_021942c8[];
-extern char data_ov015_021942d4[];
-extern char data_ov015_021942e0[];
-extern char data_ov015_021942ec[];
-extern char data_ov015_021942f6[];
-extern char data_ov015_02194302[];
-extern char data_ov015_0219430e[];
-extern char data_ov015_0219431a[];
-extern char data_ov015_02194324[];
+extern char gSelectHelpLabel_ov015_021942ae[];
+extern char gStepChangeHelpLabel_ov015_021942ba[];
+extern char gNoLoopHelpLabel_ov015_021942c8[];
+extern char gLoopHelpLabel_ov015_021942d4[];
+extern char gPlayHelpLabel_ov015_021942e0[];
+extern char gFrameAdvanceHelpLabel_ov015_021942ec[];
+extern char gStopHelpLabel_ov015_021942f6[];
+extern char gBattleHelpLabel_ov015_02194302[];
+extern char gNoBattleHelpLabel_ov015_0219430e[];
+extern char gMonsterBattleHelpLabel_ov015_0219431a[];
+extern char gMonsterFieldHelpLabel_ov015_02194324[];
 
 // USA: func_ov015_02190acc
 extern "C" ARM void func_ov015_02190acc(Struct_ov015_02190acc* arg0)
 {
     func_020290e8(0x87, 0xa, data_ov015_021942a2);
-    func_020290e8(0x91, 0x18, data_ov015_021942ae);
+    func_020290e8(0x91, 0x18, gSelectHelpLabel_ov015_021942ae);
     if (arg0->unknown_194_ == 1)
     {
-        func_020290e8(0x91, 0x26, data_ov015_021942ba);
+        func_020290e8(0x91, 0x26, gStepChangeHelpLabel_ov015_021942ba);
         if (arg0->unknown_30_->unknown_44_ == 0)
-            func_020290e8(0x91, 0x34, data_ov015_021942c8);
+            func_020290e8(0x91, 0x34, gNoLoopHelpLabel_ov015_021942c8);
         else
-            func_020290e8(0x91, 0x34, data_ov015_021942d4);
+            func_020290e8(0x91, 0x34, gLoopHelpLabel_ov015_021942d4);
         if (arg0->unknown_30_->unknown_3a_)
         {
-            func_020290e8(0x91, 0x42, data_ov015_021942e0);
-            func_020290e8(0x91, 0x50, data_ov015_021942ec);
+            func_020290e8(0x91, 0x42, gPlayHelpLabel_ov015_021942e0);
+            func_020290e8(0x91, 0x50, gFrameAdvanceHelpLabel_ov015_021942ec);
             return;
         }
-        func_020290e8(0x91, 0x42, data_ov015_021942f6);
+        func_020290e8(0x91, 0x42, gStopHelpLabel_ov015_021942f6);
         return;
     }
     if (arg0->unknown_1a4_ == 0x22 || func_ov015_02190c2c(arg0))
     {
         if (arg0->unknown_30_->unknown_48_ == 0)
-            func_020290e8(0x91, 0x26, data_ov015_02194302);
+            func_020290e8(0x91, 0x26, gBattleHelpLabel_ov015_02194302);
         else
-            func_020290e8(0x91, 0x26, data_ov015_0219430e);
+            func_020290e8(0x91, 0x26, gNoBattleHelpLabel_ov015_0219430e);
     }
     if (arg0->unknown_1a4_ != 6)
         return;
     if (arg0->unknown_1a1_)
     {
-        func_020290e8(0x91, 0x26, data_ov015_0219431a);
+        func_020290e8(0x91, 0x26, gMonsterBattleHelpLabel_ov015_0219431a);
         return;
     }
-    func_020290e8(0x91, 0x26, data_ov015_02194324);
+    func_020290e8(0x91, 0x26, gMonsterFieldHelpLabel_ov015_02194324);
 }

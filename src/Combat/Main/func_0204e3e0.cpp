@@ -28,18 +28,18 @@ extern "C" Struct_0204e3e0* GetFontGlyph_020425b4(int glyphIndex, int font);
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern const unsigned char data_020e7bd6[];
-extern char data_020f0248[];
-extern char data_020f024e[];
-extern char data_020f0251[];
-extern char data_020f0254[];
-extern char data_020f0258[];
-extern char data_020f025b[];
-extern char data_020f025e[];
-extern char data_020f0298[];
-extern char data_020f02d4[];
-extern char data_020f02db[];
-extern char data_020f02e7[];
-extern char data_020f02eb[];
+extern char gFontSizeTag_020f0248[];
+extern char gXPositionTag_020f024e[];
+extern char gYPositionTag_020f0251[];
+extern char gXYPositionTag_020f0254[];
+extern char gXOffsetTag_020f0258[];
+extern char gYOffsetTag_020f025b[];
+extern char gXYOffsetTag_020f025e[];
+extern char gBorderWidthTag_020f0298[];
+extern char gTitleTag_020f02d4[];
+extern char gTitleEndTag_020f02db[];
+extern char gRightAlignTag_020f02e7[];
+extern char gRightAlignEndTag_020f02eb[];
 extern char data_020f02f1[];
 
 // USA: func_0204e3e0
@@ -96,51 +96,51 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         if (*var12 == '<' && var20 < 0) {
             var13 = var12 + 1;
             var11 = func_020424ac(var12);
-            if (ParseTextTag_0204fc40(arg0, &var13, data_020f0248, var14, 1)) {
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f024e, var14, 1)) {
+            if (ParseTextTag_0204fc40(arg0, &var13, gFontSizeTag_020f0248, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gXPositionTag_020f024e, var14, 1)) {
                 if (var3 < var1) var3 = var1;
                 var1 = var14[0];
                 var5 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0251, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gYPositionTag_020f0251, var14, 1)) {
                 if (var4 < var2) var4 = var2;
                 var2 = var14[0];
                 var5 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0254, var14, 2)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gXYPositionTag_020f0254, var14, 2)) {
                 if (var3 < var1) var3 = var1;
                 if (var4 < var2) var4 = var2;
                 var1 = var14[0];
                 var2 = var14[1];
                 var5 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0258, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gXOffsetTag_020f0258, var14, 1)) {
                 var1 += var14[0];
                 var5 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f025b, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gYOffsetTag_020f025b, var14, 1)) {
                 var2 += var14[0];
                 var5 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f025e, var14, 2)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gXYOffsetTag_020f025e, var14, 2)) {
                 var1 += var14[0];
                 var2 += var14[1];
                 var5 = 0xff;
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0298, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gBorderWidthTag_020f0298, var14, 1)) {
                 var8 = var14[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02d4, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gTitleTag_020f02d4, var14, 1)) {
                 var7 = 1;
                 var0 = var14[0];
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02db, var14, 0)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gTitleEndTag_020f02db, var14, 0)) {
                 if (var7) {
                     if (var3 < var1) var3 = var1;
                     if (var4 < var2) var4 = var2;
                     var1 = arg0->unknown_b0_;
                     var2 = var0 + arg0->unknown_b2_;
                 }
-            } else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02e7, var14, 1)) {
+            } else if (ParseTextTag_0204fc40(arg0, &var13, gRightAlignTag_020f02e7, var14, 1)) {
                 if (var3 < var1) var3 = var1;
                 var1 = var14[0];
                 var5 = 0xff;
                 var9 = var1;
                 __clear(var15, 0x100);
                 char* var21 = var13;
-                char* var22 = strstr(var21, data_020f02eb);
+                char* var22 = strstr(var21, gRightAlignEndTag_020f02eb);
                 if (var22 != 0) {
                     int var23 = var22 - var21;
                     if (var23 < 0x100) {

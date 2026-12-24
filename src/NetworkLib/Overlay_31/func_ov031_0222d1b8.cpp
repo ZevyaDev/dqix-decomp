@@ -24,14 +24,14 @@ extern "C" void* func_ov031_022340c0(void);
 
 extern void* gTextEntryPage_ov031_02290c94;
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
-extern int data_ov031_0224ba64;
+extern int gWifiSetupMainObjPaletteFileName_ov031_0224ba64;
 
 // USA: func_ov031_0222d1b8
 extern "C" ARM void func_ov031_0222d1b8(void) {
     CloseSubScreenMessage_ov031_02223440();
     FreeOAMEntry_ov031_0223da58(*(Struct_ov031_0222d1b8**)((char*)gTextEntryPage_ov031_02290c94 + 4));
     CloseScreenTextLayer_ov031_0223c7c4(0);
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224ba64, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
+    LoadFileToVRAM_ov031_022234d8((int)&gWifiSetupMainObjPaletteFileName_ov031_0224ba64, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
     HideScreenLayers_ov031_0223cbbc(1, 1);
     HideScreenLayers_ov031_0223cbbc(0, 0x15);
 

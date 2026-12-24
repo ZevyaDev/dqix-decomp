@@ -2,11 +2,11 @@
 #include "std_library_functions.h"
 
 extern signed char data_020efc18;
-extern char data_020efd54[];
-extern char data_020efd60[];
-extern char data_020efd6c[];
-extern char data_020efd78[];
-extern char data_020efd84[];
+extern char gTalkDownRightAnimationName_020efd54[];
+extern char gTalkDownLeftAnimationName_020efd60[];
+extern char gTalkLeftDownAnimationName_020efd6c[];
+extern char gTalkRightDownAnimationName_020efd78[];
+extern char gReturnAnimationSuffix_020efd84[];
 
 extern "C" float _fflt(int arg0);
 extern "C" float _fsub(float arg0, float arg1);
@@ -59,9 +59,9 @@ extern "C" ARM void func_0203ca24(struct Struct_0203ca24_3* arg0, void* arg1) {
 
 pathB:
     if (arg0->unknown_98_ > arg0->unknown_4_) {
-        memcpy(var0, data_020efd54, 11);
+        memcpy(var0, gTalkDownRightAnimationName_020efd54, 11);
     } else {
-        memcpy(var0, data_020efd60, 11);
+        memcpy(var0, gTalkDownLeftAnimationName_020efd60, 11);
     }
     data_020efc18 = 0;
     goto tail;
@@ -77,17 +77,17 @@ pathC:
     }
 
 path1:
-    memcpy(var0, data_020efd6c, 11);
+    memcpy(var0, gTalkLeftDownAnimationName_020efd6c, 11);
     data_020efc18 = 1;
     goto tail;
 
 path2:
-    memcpy(var0, data_020efd78, 11);
+    memcpy(var0, gTalkRightDownAnimationName_020efd78, 11);
     data_020efc18 = 2;
 
 tail:
     if (arg0->unknown_5c_ & 0x20) {
-        memcpy((char*)var0 + 11, data_020efd84, 7);
+        memcpy((char*)var0 + 11, gReturnAnimationSuffix_020efd84, 7);
         var0[19] = 0;
         arg0->unknown_94_--;
         if (arg0->unknown_94_ == 0) {

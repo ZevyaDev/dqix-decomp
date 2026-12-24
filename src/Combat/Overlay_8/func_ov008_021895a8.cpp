@@ -139,16 +139,16 @@ extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 
-extern char data_ov008_0218b4c8[];
-extern char data_ov008_0218b4df[];
-extern char data_ov008_0218b4f2[];
-extern char data_ov008_0218b508[];
-extern char data_ov008_0218b51a[];
-extern char data_ov008_0218b52d[];
-extern char data_ov008_0218b544[];
-extern char data_ov008_0218b559[];
-extern char data_ov008_0218b56a[];
-extern char data_ov008_0218b57f[];
+extern char gProfileTitlePathFormat_ov008_0218b4c8[];
+extern char gProfileTitleFileNameFormat_ov008_0218b4df[];
+extern char gPlayerDetailsStringPath_ov008_0218b4f2[];
+extern char gPlayerDetailsStringFileName_ov008_0218b508[];
+extern char gTopMenuBGPath_ov008_0218b51a[];
+extern char gPlayerDetailsSpritePath_ov008_0218b52d[];
+extern char gProfileStringPath_ov008_0218b544[];
+extern char gProfileStringFileName_ov008_0218b559[];
+extern char gProfileGreetingPath_ov008_0218b56a[];
+extern char gProfileGreetingFileName_ov008_0218b57f[];
 extern const unsigned char data_ov008_0218b3b8[4];
 
 struct Struct_ov008_02188f5c_3
@@ -249,19 +249,19 @@ extern "C" ARM void UpdateBattleRecordsDialogLoad_ov008_021895a8(Struct_ov008_02
         }
 #if defined(jpn)
         char var8[0x40];
-        sprintf(var8, data_ov008_0218b4c8, gender);
-        battleRecordsScreen->stringLoadTaskId_ea0_ = backgroundLoader->QueueLoadFile(data_ov008_0218b4f2, NULL);
+        sprintf(var8, gProfileTitlePathFormat_ov008_0218b4c8, gender);
+        battleRecordsScreen->stringLoadTaskId_ea0_ = backgroundLoader->QueueLoadFile(gPlayerDetailsStringPath_ov008_0218b4f2, NULL);
         battleRecordsScreen->accoladeNamesLoadTaskId_eb4_ = backgroundLoader->QueueLoadFile(var8, NULL);
 #else
         char accoladeArchiveName[0x40];
         char accoladeFileName[0x20];
-        sprintf(accoladeArchiveName, data_ov008_0218b4c8, gender);
-        sprintf(accoladeFileName, data_ov008_0218b4df, gender);
-        battleRecordsScreen->stringLoadTaskId_ea0_ = backgroundLoader->QueueLoadFileInGP2(data_ov008_0218b4f2, data_ov008_0218b508, NULL);
+        sprintf(accoladeArchiveName, gProfileTitlePathFormat_ov008_0218b4c8, gender);
+        sprintf(accoladeFileName, gProfileTitleFileNameFormat_ov008_0218b4df, gender);
+        battleRecordsScreen->stringLoadTaskId_ea0_ = backgroundLoader->QueueLoadFileInGP2(gPlayerDetailsStringPath_ov008_0218b4f2, gPlayerDetailsStringFileName_ov008_0218b508, NULL);
         battleRecordsScreen->accoladeNamesLoadTaskId_eb4_ = backgroundLoader->QueueLoadFileInGP2(accoladeArchiveName, accoladeFileName, NULL);
 #endif
-        battleRecordsScreen->bgLoadTaskId_ea4_ = backgroundLoader->QueueLoadFile(data_ov008_0218b51a, NULL);
-        battleRecordsScreen->spriteLoadTaskId_ea8_ = backgroundLoader->QueueLoadFile(data_ov008_0218b52d, NULL);
+        battleRecordsScreen->bgLoadTaskId_ea4_ = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov008_0218b51a, NULL);
+        battleRecordsScreen->spriteLoadTaskId_ea8_ = backgroundLoader->QueueLoadFile(gPlayerDetailsSpritePath_ov008_0218b52d, NULL);
         battleRecordsScreen->step_e9a_++;
     }
     else if (step == 1)
@@ -390,10 +390,10 @@ extern "C" ARM void UpdateBattleRecordsDialogLoad_ov008_021895a8(Struct_ov008_02
         {
             func_ov008_0218aa24(battleRecordsScreen);
 #if defined(jpn)
-            battleRecordsScreen->profileStringsLoadTaskId_eac_ = backgroundLoader->QueueLoadFile(data_ov008_0218b544, NULL);
+            battleRecordsScreen->profileStringsLoadTaskId_eac_ = backgroundLoader->QueueLoadFile(gProfileStringPath_ov008_0218b544, NULL);
 #else
-            battleRecordsScreen->profileStringsLoadTaskId_eac_ = backgroundLoader->QueueLoadFileInGP2(data_ov008_0218b544, data_ov008_0218b559, NULL);
-            battleRecordsScreen->profileScriptLoadTaskId_eb0_ = backgroundLoader->QueueLoadFileInGP2(data_ov008_0218b56a, data_ov008_0218b57f, NULL);
+            battleRecordsScreen->profileStringsLoadTaskId_eac_ = backgroundLoader->QueueLoadFileInGP2(gProfileStringPath_ov008_0218b544, gProfileStringFileName_ov008_0218b559, NULL);
+            battleRecordsScreen->profileScriptLoadTaskId_eb0_ = backgroundLoader->QueueLoadFileInGP2(gProfileGreetingPath_ov008_0218b56a, gProfileGreetingFileName_ov008_0218b57f, NULL);
 #endif
             battleRecordsScreen->state_e99_ = 1;
             battleRecordsScreen->step_e9a_ = 0;

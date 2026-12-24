@@ -73,8 +73,8 @@ struct Struct_ov031_02244e44_3 {
 };
 struct Struct_ov031_02249594 { int unknown_0_; int unknown_4_; };
 struct Struct_ov031_02244e44_4 { unsigned char unknown_0_[0x14]; };
-extern Struct_ov031_02249594 data_ov031_02249594[4];
-extern int data_ov031_0224c8a4;
+extern Struct_ov031_02249594 gConnectRetryDelays_ov031_02249594[4];
+extern int gIsHostLookupMutexUninitialized_ov031_0224c8a4;
 extern Mutex data_ov031_02291e50;
 extern Struct_ov031_02291e04_4 data_ov031_02291e04;
 extern "C" Struct_ov031_022075a4* func_ov031_022071d8(int, int, int);
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
             if (var0 < 0) var0 = 0;
             else if (var0 >= 4) var0 = 3;
             signed char var1 = var0;
-            int var2 = arg0->unknown_2e_ ? 0 : data_ov031_02249594[var1].unknown_0_;
+            int var2 = arg0->unknown_2e_ ? 0 : gConnectRetryDelays_ov031_02249594[var1].unknown_0_;
             unsigned long long var3 = GetCurrentTimestamp();
             unsigned long long var4 = arg0->unknown_3c8_.unknown_0_;
             if (((var3 - var4) << 6) / 0x82ea >= (unsigned long long)var2 || var3 < var4) {
@@ -129,9 +129,9 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         }
     }
     case 1: {
-        if (data_ov031_0224c8a4) {
+        if (gIsHostLookupMutexUninitialized_ov031_0224c8a4) {
             ZeroInitializeMutex(&data_ov031_02291e50);
-            data_ov031_0224c8a4 = 0;
+            gIsHostLookupMutexUninitialized_ov031_0224c8a4 = 0;
         }
         LockMutex(&data_ov031_02291e50);
         Struct_ov031_02244e44* var5 = func_ov031_02207440(data_ov031_02291e04.unknown_34_);

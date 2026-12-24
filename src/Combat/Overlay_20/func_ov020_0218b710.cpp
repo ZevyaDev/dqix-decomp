@@ -18,21 +18,8 @@
 #endif
 
 #if defined(jpn)
-#define data_ov020_0218dbdc data_ov020_0218e41c
-#define data_ov020_0218dbef data_ov020_0218e42f
-#define data_ov020_0218dbf5 data_ov020_0218e435
-#define data_ov020_0218dbfc data_ov020_0218e43d
-#define data_ov020_0218dc08 data_ov020_0218e449
-#define data_ov020_0218dc1b data_ov020_0218e45c
-#define data_ov020_0218dc2b data_ov020_0218e46c
-#define data_ov020_0218dc3f data_ov020_0218e480
 #define data_ov020_0218dc55 data_ov020_0218e496
 #define data_ov020_0218dc65 data_ov020_0218e4a6
-#define data_ov020_0218dc72 data_ov020_0218e4b3
-#define data_ov020_0218dc82 data_ov020_0218e4fa
-#define data_ov020_0218dc91 data_ov020_0218e54f
-#define data_ov020_0218da90 data_ov020_0218e2e0
-#define data_ov020_0218d9b0 data_ov020_0218e200
 #endif
 
 struct Struct_ov020_0218b710;
@@ -140,21 +127,21 @@ extern "C" void MapVRAMBanksToTexturePalette(int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gSoundEffectManager_02108760[];
 extern char gMusicManager_02109bf4[];
-extern char data_ov020_0218dbdc[];
-extern char data_ov020_0218dbef[];
-extern char data_ov020_0218dbf5[];
-extern char data_ov020_0218dbfc[];
-extern char data_ov020_0218dc08[];
-extern char data_ov020_0218dc1b[];
-extern char data_ov020_0218dc2b[];
-extern char data_ov020_0218dc3f[];
+extern char gTopMenuBGPath_ov020_0218dbdc[];
+extern char gVersionDateFormat_ov020_0218dbef[];
+extern char gVersionText_ov020_0218dbf5[];
+extern char gVersionDateText_ov020_0218dbfc[];
+extern char gSDKVersionLineFormat_ov020_0218dc08[];
+extern char gSystemLibraryVersionLineFormat_ov020_0218dc1b[];
+extern char gWifiLibraryVersionLineFormat_ov020_0218dc2b[];
+extern char gCryptoLibraryVersionLineFormat_ov020_0218dc3f[];
 extern char data_ov020_0218dc55[];
 extern char data_ov020_0218dc65[];
-extern char data_ov020_0218dc72[];
-extern char data_ov020_0218dc82[];
-extern char data_ov020_0218dc91[];
-extern char data_ov020_0218da90[];
-extern char data_ov020_0218d9b0[];
+extern char gGameTitleText_ov020_0218dc72[];
+extern char gProjectNameText_ov020_0218dc82[];
+extern char gCompanyNameText_ov020_0218dc91[];
+extern char gQuickSaveDebugMenuEntries_ov020_0218da90[];
+extern char gDebugMenuEntries_ov020_0218d9b0[];
 
 struct Struct_ov020_0218b710_4 {
     unsigned char unknown_0_0_ : 4;
@@ -301,7 +288,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         int taskID;
         BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
         backgroundLoader->MaybeReset();
-        taskID = backgroundLoader->QueueLoadFile(data_ov020_0218dbdc, 0);
+        taskID = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov020_0218dbdc, 0);
         for (;;) {
             if (backgroundLoader->GetTaskStatus(taskID) != 0) {
                 void* filename;
@@ -351,19 +338,19 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
 #endif
         char text[0x80] = {0};
         AppendPositionTag_02041a90(buffer, 4, 0x68);
-        sprintf(text, data_ov020_0218dbef, data_ov020_0218dbf5, data_ov020_0218dbfc);
+        sprintf(text, gVersionDateFormat_ov020_0218dbef, gVersionText_ov020_0218dbf5, gVersionDateText_ov020_0218dbfc);
         AppendText_02042058(buffer, text);
         AppendPositionTag_02041a90(buffer, 4, 0x74);
-        sprintf(text, data_ov020_0218dc08, 4, 2, 0x7539);
+        sprintf(text, gSDKVersionLineFormat_ov020_0218dc08, 4, 2, 0x7539);
         AppendText_02042058(buffer, text);
         AppendPositionTag_02041a90(buffer, 4, 0x80);
-        sprintf(text, data_ov020_0218dc1b, 0x13242d6);
+        sprintf(text, gSystemLibraryVersionLineFormat_ov020_0218dc1b, 0x13242d6);
         AppendText_02042058(buffer, text);
         AppendPositionTag_02041a90(buffer, 4, 0x8c);
-        sprintf(text, data_ov020_0218dc2b, 2, 1, 0x7533);
+        sprintf(text, gWifiLibraryVersionLineFormat_ov020_0218dc2b, 2, 1, 0x7533);
         AppendText_02042058(buffer, text);
         AppendPositionTag_02041a90(buffer, 4, 0x98);
-        sprintf(text, data_ov020_0218dc3f, 2, 1, 0x7533);
+        sprintf(text, gCryptoLibraryVersionLineFormat_ov020_0218dc3f, 2, 1, 0x7533);
         AppendText_02042058(buffer, text);
         AppendPositionTag_02041a90(buffer, 4, 0xa4);
         sprintf(text, data_ov020_0218dc55, 3, 1, 0x7536);
@@ -373,18 +360,18 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         AppendText_02042058(buffer, text);
 #if defined(jpn)
         AppendPositionTag_02041a90(buffer, 0x4e, 0x28);
-        AppendText_02042058(buffer, data_ov020_0218dc72);
+        AppendText_02042058(buffer, gGameTitleText_ov020_0218dc72);
         AppendPositionTag_02041a90(buffer, 0x4b, 0x36);
-        AppendText_02042058(buffer, data_ov020_0218dc82);
+        AppendText_02042058(buffer, gProjectNameText_ov020_0218dc82);
         AppendPositionTag_02041a90(buffer, 0x4b, 0x50);
-        AppendText_02042058(buffer, data_ov020_0218dc91);
+        AppendText_02042058(buffer, gCompanyNameText_ov020_0218dc91);
 #else
         AppendPositionTag_02041a90(buffer, 0, 0x28);
-        func_02042084(buffer, data_ov020_0218dc72, 0x100, 0);
+        func_02042084(buffer, gGameTitleText_ov020_0218dc72, 0x100, 0);
         AppendPositionTag_02041a90(buffer, 0, 0x36);
-        func_02042084(buffer, data_ov020_0218dc82, 0x100, 0);
+        func_02042084(buffer, gProjectNameText_ov020_0218dc82, 0x100, 0);
         AppendPositionTag_02041a90(buffer, 0, 0x50);
-        func_02042084(buffer, data_ov020_0218dc91, 0x100, 0);
+        func_02042084(buffer, gCompanyNameText_ov020_0218dc91, 0x100, 0);
 #endif
 
 #if defined(jpn)
@@ -600,7 +587,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         scene->isTouchMenuCursorEnabled_bc_ = 1;
 #if defined(jpn)
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
-            Struct_ov020_0218b710_6 var18 = *(Struct_ov020_0218b710_6*)data_ov020_0218da90;
+            Struct_ov020_0218b710_6 var18 = *(Struct_ov020_0218b710_6*)gQuickSaveDebugMenuEntries_ov020_0218da90;
             for (int var19 = 0; var19 < 8; var19++) {
                 AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(var18.unknown_0_ + var19 * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x80);
@@ -608,7 +595,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
             }
             func_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
-            Struct_ov020_0218b710_7 var20 = *(Struct_ov020_0218b710_7*)data_ov020_0218d9b0;
+            Struct_ov020_0218b710_7 var20 = *(Struct_ov020_0218b710_7*)gDebugMenuEntries_ov020_0218d9b0;
             for (int var21 = 0; var21 < 7; var21++) {
                 AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(var20.unknown_0_ + var21 * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x80);
@@ -622,14 +609,14 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
 #else
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
             for (int i = 0; i < 8; i++) {
-                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(data_ov020_0218da90 + i * 0x20));
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(gQuickSaveDebugMenuEntries_ov020_0218da90 + i * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x10);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
             func_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
             for (int i = 0; i < 7; i++) {
-                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(data_ov020_0218d9b0 + i * 0x20));
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(gDebugMenuEntries_ov020_0218d9b0 + i * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x10);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }

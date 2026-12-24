@@ -37,7 +37,7 @@ struct Struct_ov031_02290cc0_6 {
 };
 
 extern Struct_ov031_02290cc0_6 gConnectionListPage_ov031_02290cc0;
-extern int data_ov031_0224bcec;
+extern int gWifiSetupMainObjPaletteFileName_ov031_0224bcec;
 extern char data_ov031_02290cc4;
 
 // USA: func_ov031_02232b44
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov031_02232b44(void) {
 	FreeCursorSprites_ov031_022238cc();
 	CloseSubScreenMessage_ov031_02223440();
 	FreeLoadedFile_ov031_0223b710(gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_0_);
-	LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224bcec, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
+	LoadFileToVRAM_ov031_022234d8((int)&gWifiSetupMainObjPaletteFileName_ov031_0224bcec, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
 	HideScreenLayers_ov031_0223cbbc(1, 1);
 	HideScreenLayers_ov031_0223cbbc(0, 0x14);
 

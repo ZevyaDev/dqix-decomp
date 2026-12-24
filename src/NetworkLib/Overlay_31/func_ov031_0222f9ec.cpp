@@ -3,7 +3,7 @@
 struct Struct_ov031_0222f9ec { char unknown_0_[8]; unsigned short* unknown_8_; char unknown_c_[8]; void* unknown_14_; };
 struct Struct_ov031_02290ca0_9 { char unknown_0_[4]; unsigned short unknown_4_; char unknown_6_[2]; Struct_ov031_0222f9ec* unknown_8_; };
 extern Struct_ov031_02290ca0_9 gConnectionSettingsPage_ov031_02290ca0;
-extern unsigned short data_ov031_02248f96[];
+extern unsigned short gConnectionSettingsScrollScreenOffsets_ov031_02248f96[];
 extern "C" int FastIntDivide(int, int);
 extern "C" void func_ov031_0223ca40(void*, int);
 extern "C" void func_ov031_0222faac(int, int);
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_0222f9ec() {
         ++var2;
         ++var1;
     } while (var2 < 5);
-    func_ov031_02234f4c(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_8_ + data_ov031_02248f96[var0], 0, 0x1e, 0x13);
+    func_ov031_02234f4c(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_8_ + gConnectionSettingsScrollScreenOffsets_ov031_02248f96[var0], 0, 0x1e, 0x13);
     int var3 = 0;
     do {
         func_ov031_0222fc48(var0, var3);

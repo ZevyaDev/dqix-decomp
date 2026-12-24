@@ -41,11 +41,11 @@ extern "C" void func_ov017_021bdb78(int);
 extern "C" void TintPartyMemberPalettes_ov017_0218fcf8(int, int, int);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void*, int, int, int, int);
 #if defined(jpn)
-extern const char data_ov017_021d85ec[], data_ov017_021d8606[], data_ov017_021d861e[];
-extern const char data_ov017_021d8639[], data_ov017_021d8644[], data_ov017_021d864d[], data_ov017_021d8653[];
+extern const char gWingsModelPath_ov017_jpn_021d85ec[], gHaloModelPath_ov017_jpn_021d8606[], gCharacterModelArchivePath_ov017_jpn_021d861e[];
+extern const char gMenuWingsModelFileName_ov017_jpn_021d8639[], gMenuHaloModelFileName_ov017_jpn_021d8644[], gStandAnimationName_ov017_jpn_021d864d[], gRunAnimationName_ov017_jpn_021d8653[];
 #else
-extern const char data_ov017_021d7e14[], data_ov017_021d7e2e[], data_ov017_021d7e46[];
-extern const char data_ov017_021d7e61[], data_ov017_021d7e6c[], data_ov017_021d7e75[], data_ov017_021d7e7b[];
+extern const char gWingsModelPath_ov017_021d7e14[], gHaloModelPath_ov017_021d7e2e[], gCharacterModelArchivePath_ov017_021d7e46[];
+extern const char gMenuWingsModelFileName_ov017_021d7e61[], gMenuHaloModelFileName_ov017_021d7e6c[], gStandAnimationName_ov017_021d7e75[], gRunAnimationName_ov017_021d7e7b[];
 #endif
 
 // USA: func_ov017_021bdc34
@@ -76,15 +76,15 @@ extern "C" ARM void func_ov017_021bdc34(Struct_ov017_021bdc34_3* arg0) {
         if (arg0->unknown_11_ == 1 || arg0->unknown_11_ == 2) {
             if (var1->unknown_4334_ == 0) {
 #if defined(jpn)
-                arg0->unknown_8_[0] = var2->QueueLoadFile(data_ov017_021d85ec, 0);
-                arg0->unknown_8_[1] = var2->QueueLoadFile(data_ov017_021d8606, 0);
-                arg0->unknown_8_[2] = var2->QueueLoadFileInGP2(data_ov017_021d861e, data_ov017_021d8639, 0);
-                arg0->unknown_8_[3] = var2->QueueLoadFileInGP2(data_ov017_021d861e, data_ov017_021d8644, 0);
+                arg0->unknown_8_[0] = var2->QueueLoadFile(gWingsModelPath_ov017_jpn_021d85ec, 0);
+                arg0->unknown_8_[1] = var2->QueueLoadFile(gHaloModelPath_ov017_jpn_021d8606, 0);
+                arg0->unknown_8_[2] = var2->QueueLoadFileInGP2(gCharacterModelArchivePath_ov017_jpn_021d861e, gMenuWingsModelFileName_ov017_jpn_021d8639, 0);
+                arg0->unknown_8_[3] = var2->QueueLoadFileInGP2(gCharacterModelArchivePath_ov017_jpn_021d861e, gMenuHaloModelFileName_ov017_jpn_021d8644, 0);
 #else
-                arg0->unknown_8_[0] = var2->QueueLoadFile(data_ov017_021d7e14, 0);
-                arg0->unknown_8_[1] = var2->QueueLoadFile(data_ov017_021d7e2e, 0);
-                arg0->unknown_8_[2] = var2->QueueLoadFileInGP2(data_ov017_021d7e46, data_ov017_021d7e61, 0);
-                arg0->unknown_8_[3] = var2->QueueLoadFileInGP2(data_ov017_021d7e46, data_ov017_021d7e6c, 0);
+                arg0->unknown_8_[0] = var2->QueueLoadFile(gWingsModelPath_ov017_021d7e14, 0);
+                arg0->unknown_8_[1] = var2->QueueLoadFile(gHaloModelPath_ov017_021d7e2e, 0);
+                arg0->unknown_8_[2] = var2->QueueLoadFileInGP2(gCharacterModelArchivePath_ov017_021d7e46, gMenuWingsModelFileName_ov017_021d7e61, 0);
+                arg0->unknown_8_[3] = var2->QueueLoadFileInGP2(gCharacterModelArchivePath_ov017_021d7e46, gMenuHaloModelFileName_ov017_021d7e6c, 0);
 #endif
                 for (int var7 = 0; var7 < 4; var7++) {
                     var5[var7]->Reset();
@@ -151,11 +151,11 @@ extern "C" ARM void func_ov017_021bdc34(Struct_ov017_021bdc34_3* arg0) {
         }
         if (var1->unknown_4334_ != 0) {
 #if defined(jpn)
-            if (arg0->unknown_11_ == 1) var1->unknown_4334_->MaybeSetRegularAnimation(data_ov017_021d864d, 0);
-            else var1->unknown_4334_->MaybeSetRegularAnimation(data_ov017_021d8653, 0);
+            if (arg0->unknown_11_ == 1) var1->unknown_4334_->MaybeSetRegularAnimation(gStandAnimationName_ov017_jpn_021d864d, 0);
+            else var1->unknown_4334_->MaybeSetRegularAnimation(gRunAnimationName_ov017_jpn_021d8653, 0);
 #else
-            if (arg0->unknown_11_ == 1) var1->unknown_4334_->MaybeSetRegularAnimation(data_ov017_021d7e75, 0);
-            else var1->unknown_4334_->MaybeSetRegularAnimation(data_ov017_021d7e7b, 0);
+            if (arg0->unknown_11_ == 1) var1->unknown_4334_->MaybeSetRegularAnimation(gStandAnimationName_ov017_021d7e75, 0);
+            else var1->unknown_4334_->MaybeSetRegularAnimation(gRunAnimationName_ov017_021d7e7b, 0);
 #endif
         }
         arg0->unknown_1_ = 1;

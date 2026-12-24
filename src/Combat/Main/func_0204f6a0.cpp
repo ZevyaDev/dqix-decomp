@@ -16,8 +16,8 @@ struct Struct_0204f6a0
 };
 
 extern "C" int ParseTextTag_0204fc40(Struct_0204f6a0*, char**, const char*, short*, int);
-extern const char data_020f0270[], data_020f0276[], data_020f0279[], data_020f027c[], data_020f0280[];
-extern const char data_020f0283[], data_020f0286[], data_020f02c0[], data_020f02fc[], data_020f0303[];
+extern const char gFontSizeTag_jpn_020f0270[], data_020f0276[], gYPositionTag_jpn_020f0279[], data_020f027c[], gXOffsetTag_jpn_020f0280[];
+extern const char data_020f0283[], gXYOffsetTag_jpn_020f0286[], gBorderWidthTag_jpn_020f02c0[], data_020f02fc[], data_020f0303[];
 
 // JPN: func_0204f6a0
 extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, unsigned char arg3, unsigned char arg4)
@@ -74,7 +74,7 @@ extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, 
         if (var15 == '<')
         {
             var13 = var12 + 1;
-            if (ParseTextTag_0204fc40(arg0, &var13, data_020f0270, var14, 1))
+            if (ParseTextTag_0204fc40(arg0, &var13, gFontSizeTag_jpn_020f0270, var14, 1))
             {
                 switch (var14[0])
                 {
@@ -92,7 +92,7 @@ extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, 
                 if (var3 < var1) var3 = var1;
                 var1 = var14[0];
             }
-            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0279, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, gYPositionTag_jpn_020f0279, var14, 1))
             {
                 if (var4 < var2) var4 = var2;
                 var2 = var14[0];
@@ -104,7 +104,7 @@ extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, 
                 var1 = var14[0];
                 var2 = var14[1];
             }
-            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0280, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, gXOffsetTag_jpn_020f0280, var14, 1))
             {
                 var1 += var14[0];
             }
@@ -112,12 +112,12 @@ extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, 
             {
                 var2 += var14[0];
             }
-            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f0286, var14, 2))
+            else if (ParseTextTag_0204fc40(arg0, &var13, gXYOffsetTag_jpn_020f0286, var14, 2))
             {
                 var1 += var14[0];
                 var2 += var14[1];
             }
-            else if (ParseTextTag_0204fc40(arg0, &var13, data_020f02c0, var14, 1))
+            else if (ParseTextTag_0204fc40(arg0, &var13, gBorderWidthTag_jpn_020f02c0, var14, 1))
             {
                 var8 = var14[0];
             }

@@ -13,9 +13,9 @@ extern "C" char* GetMessageWindow_020421a0(void);
 struct TextureVRAMArea_0203d028;
 extern "C" void func_020440b8(char* arg0, void* arg1, void* arg2);
 
-extern char data_ov017_021d7504[];
-extern char data_ov017_021d7510[];
-extern char data_ov017_021d751b[];
+extern char gDataBinPathFormat_ov017_021d7504[];
+extern char gIconArchiveFileName_ov017_021d7510[];
+extern char gArchiveMountName_ov017_021d751b[];
 extern char data_ov017_021d7577[];
 extern char data_ov017_021d7584[];
 extern char data_ov017_021d758d[];
@@ -37,14 +37,14 @@ extern "C" ARM void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameR
     ((TextureArena*)(textureArena))->Restore();
 
     char path[0x50];
-    sprintf(path, data_ov017_021d7504, data_ov017_021d7510);
+    sprintf(path, gDataBinPathFormat_ov017_021d7504, gIconArchiveFileName_ov017_021d7510);
     if (!LoadFileIntoMemory(path, g_fileScratchSpace, &archiveSize)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
 
     NarcHandle archive;
-    if (!archive.Initialize(data_ov017_021d751b, g_fileScratchSpace)) {
+    if (!archive.Initialize(gArchiveMountName_ov017_021d751b, g_fileScratchSpace)) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }

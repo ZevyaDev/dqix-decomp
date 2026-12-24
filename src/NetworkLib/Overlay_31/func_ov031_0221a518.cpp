@@ -27,10 +27,10 @@ struct Struct_ov031_0221a518_2 {
 };
 extern Struct_ov031_0221a518* data_ov031_0224e69c;
 extern const char* data_ov031_02249b54;
-extern const char data_ov031_0224a264[];
-extern const char data_ov031_0224a284[];
-extern const char data_ov031_0224a28c[];
-extern const char data_ov031_0224a294[];
+extern const char gAccountServerURL_ov031_0224a264[];
+extern const char gActionKey_ov031_0224a284[];
+extern const char gServiceHostActionValue_ov031_0224a28c[];
+extern const char gServiceCodeKey_ov031_0224a294[];
 extern "C" void func_020c9be0();
 extern "C" int func_ov031_02217c00(void*, Struct_ov031_0221a518_2*);
 extern "C" int func_ov031_022178b4(void*, void*, int);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     var0.unknown_8_ = 0x1000;
     var0.unknown_c_ = var1->unknown_0_;
     var0.unknown_10_ = var1->unknown_4_;
-    if (strcmp(var0.unknown_0_, data_ov031_0224a264) != 0) var0.unknown_14_ = 1;
+    if (strcmp(var0.unknown_0_, gAccountServerURL_ov031_0224a264) != 0) var0.unknown_14_ = 1;
     else var0.unknown_14_ = 0;
     var0.unknown_18_ = 20000;
     if (func_ov031_02217c00(var1->unknown_8_, &var0)) {
@@ -67,8 +67,8 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
         func_ov031_02211b08(9, -24100);
         return 0;
     }
-    if (func_ov031_02218604(data_ov031_0224e69c->unknown_8_, data_ov031_0224a284, data_ov031_0224a28c, 6) ||
-        func_ov031_02218604(data_ov031_0224e69c->unknown_8_, data_ov031_0224a294, arg0, 4)) {
+    if (func_ov031_02218604(data_ov031_0224e69c->unknown_8_, gActionKey_ov031_0224a284, gServiceHostActionValue_ov031_0224a28c, 6) ||
+        func_ov031_02218604(data_ov031_0224e69c->unknown_8_, gServiceCodeKey_ov031_0224a294, arg0, 4)) {
         func_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
         func_ov031_02211b08(9, -24100);
         return 0;
