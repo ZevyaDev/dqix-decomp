@@ -30,12 +30,12 @@ struct Struct_ov017_021d7c54_5 {
     signed char unknown_0_;
     signed char unknown_1_;
 };
-extern struct Struct_ov017_021d7c54_5 data_ov017_021d7c54;
+extern struct Struct_ov017_021d7c54_5 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 
 // USA: func_ov017_021ba3dc
 extern "C" ARM int func_ov017_021ba3dc(Script::Parameter* arg0, int arg1) {
     if (gTalkScriptState_ov017_021d8438.unknown_10_ != 0) return 1;
-    if (data_ov017_021d7c54.unknown_1_ > -1) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
 
     GameState* var0 = GameState::GetInstance();
     if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) return 1;

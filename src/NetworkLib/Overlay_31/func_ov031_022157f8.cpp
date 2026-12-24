@@ -13,7 +13,7 @@ struct Struct_ov031_02246083 {
 extern "C" void func_ov031_02215b64(void* arg0, unsigned char* arg1, int arg2, int arg3);
 
 extern Struct_ov031_02246083 data_ov031_02246083;
-extern Struct_ov031_02249ad4 data_ov031_02249ad4;
+extern Struct_ov031_02249ad4 gSSIDXorKeys_ov031_02249ad4;
 
 // USA: func_ov031_022157f8
 extern "C" ARM void func_ov031_022157f8(void* arg0, unsigned char* arg1) {
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_022157f8(void* arg0, unsigned char* arg1) {
     func_ov031_02215b64(arg0, arg1, 0x20, 0x18);
 
     for (int var1 = 0; var1 < 0x18; var1++) {
-        arg1[var1] ^= data_ov031_02249ad4.unknown_8_[var1];
+        arg1[var1] ^= gSSIDXorKeys_ov031_02249ad4.unknown_8_[var1];
     }
 
     {
@@ -50,6 +50,6 @@ extern "C" ARM void func_ov031_022157f8(void* arg0, unsigned char* arg1) {
     }
 
     for (int var8 = 0; var8 < 0x18; var8++) {
-        arg1[var8] ^= data_ov031_02249ad4.unknown_0_[var8];
+        arg1[var8] ^= gSSIDXorKeys_ov031_02249ad4.unknown_0_[var8];
     }
 }

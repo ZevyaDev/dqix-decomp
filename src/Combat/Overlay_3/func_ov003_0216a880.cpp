@@ -11,7 +11,7 @@ struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(struct Struct_02000c9c_8*);
 
 
-extern unsigned char data_ov003_0217f530;
+extern unsigned char gConfirmCancelSpritesByLanguage_ov003_0217f530;
 extern unsigned char data_ov003_0217f532;
 extern unsigned char data_ov003_0217f533;
 extern unsigned char data_ov003_0217f531;
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov003_0216a880(unsigned char* arg0) {
 #if !defined(jpn)
     int var5;
     for (var5 = 0; var5 < 5; var5++) {
-        if (var1 == (&data_ov003_0217f530)[var5 * 4]) {
+        if (var1 == (&gConfirmCancelSpritesByLanguage_ov003_0217f530)[var5 * 4]) {
             var2 = (&data_ov003_0217f532)[var5 * 4] << 0xc;
             var4 = (&data_ov003_0217f531)[var5 * 4];
             var3 = (&data_ov003_0217f533)[var5 * 4] << 0xc;

@@ -12,7 +12,7 @@ struct Struct_ov031_0224e254 {
 extern "C" int func_ov031_02206e0c(const char* arg0);
 extern "C" int func_020d2f28(char* arg0, const char* arg1, int arg2);
 
-unsigned int data_ov031_0224e234;
+unsigned int gResolvedHostAddress_ov031_0224e234;
 void* data_ov031_0224e238;
 void* data_ov031_0224e248;
 void* data_ov031_0224e244;
@@ -34,8 +34,8 @@ extern "C" ARM Struct_ov031_0224e254* func_ov031_02207440(const char* arg0) {
     data_ov031_0224e254.unknown_8_ = 2;
     data_ov031_0224e254.unknown_a_ = 4;
     data_ov031_0224e254.unknown_c_ = data_ov031_0224e24c;
-    data_ov031_0224e24c[0] = (char*)&data_ov031_0224e234;
+    data_ov031_0224e24c[0] = (char*)&gResolvedHostAddress_ov031_0224e234;
     data_ov031_0224e24c[1] = 0;
-    data_ov031_0224e234 = ((var0 >> 24) & 0xff) | ((var0 >> 8) & 0xff00) | ((var0 << 8) & 0xff0000) | ((var0 << 24) & 0xff000000);
+    gResolvedHostAddress_ov031_0224e234 = ((var0 >> 24) & 0xff) | ((var0 >> 8) & 0xff00) | ((var0 << 8) & 0xff0000) | ((var0 << 24) & 0xff000000);
     return &data_ov031_0224e254;
 }

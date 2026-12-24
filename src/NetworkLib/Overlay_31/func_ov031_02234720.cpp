@@ -2,7 +2,7 @@
 
 extern "C" int GetButtonBarChoice_ov031_02222e0c(void);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
-extern unsigned char data_ov031_02290ce0;
+extern unsigned char gIsUSBConnectorInstallConfirmed_ov031_02290ce0;
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02234770(void);
 
@@ -17,7 +17,7 @@ isZero:
 	goto shared;
 isOne:
 	PlayWifiSetupSoundEffect_ov031_02236878(6);
-	data_ov031_02290ce0 = 1;
+	gIsUSBConnectorInstallConfirmed_ov031_02290ce0 = 1;
 shared:
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02234770);
 }

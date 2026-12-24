@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02239284 { unsigned char unknown_0_[2]; unsigned short unknown_2_; };
-extern Struct_ov031_02239284* data_ov031_02290d14;
+extern Struct_ov031_02239284* gDownloadPlayState_ov031_02290d14;
 
 // USA: func_ov031_02239284
 extern "C" ARM int func_ov031_02239284(unsigned char* arg0) {
-    Struct_ov031_02239284* var0 = data_ov031_02290d14;
+    Struct_ov031_02239284* var0 = gDownloadPlayState_ov031_02290d14;
     unsigned int var1 = 1;
     unsigned short var2 = var1;
     unsigned short var3 = var0->unknown_2_;

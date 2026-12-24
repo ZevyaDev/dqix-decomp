@@ -6,7 +6,7 @@ struct Struct_0211155c {
     int unknown_0_;
     int unknown_4_;
 };
-extern Struct_0211155c data_0211155c;
+extern Struct_0211155c gMemoryArenaState_0211155c;
 
 // USA: func_020c862c
 extern "C" ARM unsigned int func_020c862c(unsigned int arg0) {
@@ -18,7 +18,7 @@ extern "C" ARM unsigned int func_020c862c(unsigned int arg0) {
         return 0x022a3200;
 #endif
     case 2: {
-        if (data_0211155c.unknown_4_ == 0 || (func_020c7dcc() & 3) == 1) return 0;
+        if (gMemoryArenaState_0211155c.unknown_4_ == 0 || (func_020c7dcc() & 3) == 1) return 0;
         return 0x023e0000;
     }
     case 3:

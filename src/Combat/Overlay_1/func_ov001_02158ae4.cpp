@@ -40,7 +40,7 @@ extern "C" Struct_ov001_02158ae4* func_ov001_02158e8c(Struct_ov001_02158ae4_3*, 
 extern "C" void SetCameraOrbit_0202e5d8(Struct_ov000_0216df00*, int, int, int);
 extern "C" void SetCameraOrbitFromEye_0202eab8(Struct_ov000_0216df00*);
 typedef int (*Type_01ff8b48_10)(Struct_ov001_02158ae4*, Struct_ov001_02158ae4_3*);
-extern Type_01ff8b48_10 data_ov001_02164c54[20];
+extern Type_01ff8b48_10 gCameraCommandHandlers_ov001_02164c54[20];
 
 // USA: func_ov001_02158ae4
 extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
         var0 = *var9;
         while (var0) {
             if (var0->unknown_0_ > 0 && var0->unknown_0_ < 19) {
-                int var11 = data_ov001_02164c54[var0->unknown_0_](var0, arg0);
+                int var11 = gCameraCommandHandlers_ov001_02164c54[var0->unknown_0_](var0, arg0);
                 if (var11 == 0) {
                 } else if (var11 == 1) break;
                 else if (var11 == 2) {

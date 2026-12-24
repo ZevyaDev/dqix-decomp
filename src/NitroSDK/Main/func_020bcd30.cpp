@@ -2,7 +2,7 @@
 
 extern "C" unsigned int _u32_div_f(unsigned int arg0, unsigned int arg1);
 
-extern int data_0210fcf4;
+extern int gSoundStreamChannels_0210fcf4;
 extern int data_0210fcb4;
 
 struct Struct_020bcd30 {
@@ -34,7 +34,7 @@ extern "C" ARM void func_020bcd30(Struct_020bcd30* arg0, void* arg1) {
     if (arg0->unknown_48_ > 0) {
         do {
             unsigned char var3 = arg0->unknown_4c_[var2];
-            int var4 = ((Struct_020bcd30_2*)&data_0210fcf4)[var3].unknown_0_;
+            int var4 = ((Struct_020bcd30_2*)&gSoundStreamChannels_0210fcf4)[var3].unknown_0_;
             ((int*)&data_0210fcb4)[var2] = var4 + var1;
             var2++;
         } while (var2 < arg0->unknown_48_);

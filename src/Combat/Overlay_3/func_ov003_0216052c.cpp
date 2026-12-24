@@ -33,7 +33,7 @@ struct Struct_ov003_0217f3ec {
 };
 
 extern struct Struct_ov003_0217f3ec data_ov003_0217f3ec;
-extern short data_ov003_0217f448[3][2];
+extern short gWirelessEntryTextIds_ov003_0217f448[3][2];
 
 struct Struct_ov003_0216052c_2 {
     char unknown_0_[Enum_ov003_0216052c_804];
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
         if (func_020811d0(var0, var3)) {
             unsigned char var4 = 1;
             for (unsigned char var5 = 0; var5 < 2; var5++) {
-                short var6 = data_ov003_0217f448[var2][var5];
+                short var6 = gWirelessEntryTextIds_ov003_0217f448[var2][var5];
                 if (var6 >= 0) {
                     short var7, var8, var9, var10;
                     GetMenuLayoutTextRect_02080a6c(var0, var3, var6, &var7, &var8, &var9, &var10);

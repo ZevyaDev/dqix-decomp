@@ -8,7 +8,7 @@ struct Struct_ov031_02211020 {
     void* unknown_c_;
     unsigned char unknown_10_[0x38];
 };
-extern Struct_ov031_02211020* data_ov031_0224e590;
+extern Struct_ov031_02211020* gDataTransferSession_ov031_0224e590;
 extern "C" int func_ov031_02211410();
 extern "C" void* func_ov031_02211b64(void*, void*, int);
 extern "C" void func_ov031_02211864(int, int);
@@ -27,15 +27,15 @@ extern "C" ARM void func_ov031_02211020(void* arg0, int arg1) {
         return;
     }
     int var1 = 0;
-    data_ov031_0224e590 = (Struct_ov031_02211020*)var0;
+    gDataTransferSession_ov031_0224e590 = (Struct_ov031_02211020*)var0;
     VectorizedMemset(var0, var1, 0x48);
     var1 += 0x60;
-    data_ov031_0224e590->unknown_8_ = var0 + var1;
+    gDataTransferSession_ov031_0224e590->unknown_8_ = var0 + var1;
     var1 += ((unsigned int)(func_ov031_02210044() + 31) >> 5) << 5;
-    data_ov031_0224e590->unknown_c_ = var0 + var1;
+    gDataTransferSession_ov031_0224e590->unknown_c_ = var0 + var1;
     func_ov031_0220f3f4();
-    data_ov031_0224e590->unknown_4_ = arg1;
-    func_ov031_0220f400(data_ov031_0224e590->unknown_c_);
-    func_ov031_02210050(data_ov031_0224e590->unknown_8_, arg0, data_ov031_0224e590->unknown_4_);
+    gDataTransferSession_ov031_0224e590->unknown_4_ = arg1;
+    func_ov031_0220f400(gDataTransferSession_ov031_0224e590->unknown_c_);
+    func_ov031_02210050(gDataTransferSession_ov031_0224e590->unknown_8_, arg0, gDataTransferSession_ov031_0224e590->unknown_4_);
     func_ov031_022101ac((int)func_ov031_02211440);
 }

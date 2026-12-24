@@ -9,19 +9,19 @@
 
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" void func_ov003_02170a7c(char *arg0, char *arg1);
-extern "C" void func_020426bc(const char *text, char *outGlyphIndices, int font);
+extern "C" void func_020426bc(const char *arg0, char *arg1, int arg2);
 extern "C" void *GetZone3D_02012fe4(void);
 extern "C" int func_ov003_021725a4(void *arg0, void *arg1);
 
 struct Struct_02000c9c_8;
-extern "C" int func_0200fb08(Struct_02000c9c_8 *gameState);
+extern "C" int func_0200fb08(Struct_02000c9c_8 *arg0);
 extern "C" int func_0209890c(void *arg0, void *arg1);
 #if defined(jpn)
 extern "C" void *func_0202ae18(void);
 extern "C" void GetFoundHost_0202bad4(void *wireless, unsigned char hostIndex);
 #endif
 
-extern const char *data_ov003_021805bc[];
+extern const char *gJapaneseGuestGreetings_ov003_021805bc[];
 
 struct Struct_ov003_02171fe8_4 {
     char unknown_0_[6];
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov003_02171fe8(Struct_ov003_02171fe8_3 *arg0, int arg1,
                 func_ov003_02170a7c((char *) &arg0->unknown_2a0_.unknown_0_, var0);
                 memset(&arg0->unknown_2a0_.unknown_0_, 0, 0xb);
                 func_020426bc(var0, (char *) &var2.unknown_0_, 1);
-                func_020426bc(data_ov003_021805bc[var5], (char *) &var2.unknown_6c_.unknown_0_[2], 1);
+                func_020426bc(gJapaneseGuestGreetings_ov003_021805bc[var5], (char *) &var2.unknown_6c_.unknown_0_[2], 1);
                 Struct_ov003_02171fe8_9 *var6 = (Struct_ov003_02171fe8_9 *) &var2.unknown_6c_;
                 if (var6->unknown_5_1_ >= 100) {
                     if (var6->unknown_5_1_ < 200) {

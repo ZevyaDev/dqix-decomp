@@ -20,7 +20,7 @@ struct Struct_ov031_0220f814_2 {
     int unknown_14_;
 
 };
-extern Struct_ov031_0220f814* data_ov031_0224e580;
+extern Struct_ov031_0220f814* gDataTransferWorker_ov031_0224e580;
 extern "C" int func_ov031_0220fe44(int (*)(int*));
 extern "C" int func_ov031_0220f770(int*);
 extern "C" int func_ov031_0220ff18(void*);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_0220f814() {
     Struct_ov031_0220f814_2* var1 = (Struct_ov031_0220f814_2*)var0;
     var1->unknown_0_ = 0x18;
     var1->unknown_4_ = 0x44535359;
-    Struct_ov031_0220f814* var2 = data_ov031_0224e580;
+    Struct_ov031_0220f814* var2 = gDataTransferWorker_ov031_0224e580;
     var1->unknown_8_ = 0xdb;
     var1->unknown_c_ = var2->unknown_24_->unknown_4_;
     var1->unknown_10_ = var2->unknown_24_->unknown_10_;

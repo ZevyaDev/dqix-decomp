@@ -4,7 +4,7 @@ extern "C" unsigned char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
 extern "C" void func_ov031_022307fc(void);
 extern unsigned char gConnectionSettingsPage_ov031_02290ca0;
-extern unsigned char data_ov031_0224903c;
+extern unsigned char gConnectionSettingsRowItems_ov031_0224903c;
 
 // USA: func_ov031_022308d4
 extern "C" ARM void func_ov031_022308d4(void) {
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_022308d4(void) {
 			}
 			break;
 		default:
-			(&gConnectionSettingsPage_ov031_02290ca0)[0] = (&data_ov031_0224903c)[var6];
+			(&gConnectionSettingsPage_ov031_02290ca0)[0] = (&gConnectionSettingsRowItems_ov031_0224903c)[var6];
 			break;
 	}
 	func_ov031_022307fc();

@@ -36,9 +36,9 @@ struct Struct_02101640 {
     unsigned int unknown_8_;
 };
 extern Struct_021015a0_2 gLocalWirelessLink_021015a0;
-extern unsigned char data_02101b80[0x400];
-extern Struct_02101640 data_02101640;
-extern Struct_021016e0 data_021016e0;
+extern unsigned char gWirelessScanBuffer_02101b80[0x400];
+extern Struct_02101640 gWirelessHostSettings_02101640;
+extern Struct_021016e0 gSelectedWirelessHost_021016e0;
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
 extern "C" int func_0202d0e0();
 extern "C" void InvalidateDataCacheRange(const void*, unsigned int);
@@ -59,7 +59,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
         return;
     }
     if (arg0->unknown_8_ != 4 && arg0->unknown_8_ == 5) {
-        if (arg0->unknown_e_ != 0) InvalidateDataCacheRange(data_02101b80, 0x400);
+        if (arg0->unknown_e_ != 0) InvalidateDataCacheRange(gWirelessScanBuffer_02101b80, 0x400);
         int var0;
         int var1 = 0;
         var0 = 0;
@@ -71,10 +71,10 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
                 int var3 = 0;
                 if (var2->unknown_3c_ >= 0x10) var3 = inline_0202cefc(var2);
                 if (var3 == 0) continue;
-                if (var2->unknown_44_ != data_02101640.unknown_8_) continue;
+                if (var2->unknown_44_ != gWirelessHostSettings_02101640.unknown_8_) continue;
                 switch (var2->unknown_4b_ & 3) {
                 case 1:
-                    VectorizedInvertedMemcpy(var2, &data_021016e0, 0xc0);
+                    VectorizedInvertedMemcpy(var2, &gSelectedWirelessHost_021016e0, 0xc0);
                     var1 = 1;
                     goto finished;
                 }
@@ -82,7 +82,7 @@ extern "C" ARM void func_0202cefc(Struct_0202cefc* arg0) {
         }
 finished:
         if (var1) {
-            if (gLocalWirelessLink_021015a0.unknown_44_) gLocalWirelessLink_021015a0.unknown_44_(&data_021016e0);
+            if (gLocalWirelessLink_021015a0.unknown_44_) gLocalWirelessLink_021015a0.unknown_44_(&gSelectedWirelessHost_021016e0);
             if (gLocalWirelessLink_021015a0.unknown_4_ != 0) {
                 if (!func_0202d0e0()) gLocalWirelessLink_021015a0.unknown_10_ = 9;
                 return;

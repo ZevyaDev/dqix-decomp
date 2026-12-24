@@ -3,7 +3,7 @@
 struct Struct_ov031_02233248 { unsigned short unknown_0_; unsigned short unknown_2_[3]; };
 struct Struct_ov031_02249198 { Struct_ov031_02233248 unknown_0_[4]; };
 struct Struct_ov031_02290cc8 { signed char unknown_0_; signed char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; int unknown_4_; };
-extern Struct_ov031_02249198 data_ov031_02249198[];
+extern Struct_ov031_02249198 gSetupMethodCursorPositions_ov031_02249198[];
 extern Struct_ov031_02249198 data_ov031_0224919a[];
 extern Struct_ov031_02249198 data_ov031_0224919c[];
 extern Struct_ov031_02249198 data_ov031_0224919e[];
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov031_02233248(void) {
     ShowSubScreenMessage_ov031_0222336c(0x32, data_ov031_02249150[GetWifiSetupLanguage_ov031_02227548()], (unsigned char)var0[0xf4] + 1);
     ShowStepIndicator_ov031_02223518(1);
     ShowCornerCursor_ov031_022237dc(
-        data_ov031_02249198[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
+        gSetupMethodCursorPositions_ov031_02249198[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
         data_ov031_0224919c[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
         data_ov031_0224919a[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
         data_ov031_0224919e[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_);

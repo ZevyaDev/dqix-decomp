@@ -25,7 +25,7 @@ struct Struct_ov031_0224f670_3 {
     unsigned long unknown_60_;
 };
 
-extern Struct_ov031_0224f670_3 data_ov031_0224f670;
+extern Struct_ov031_0224f670_3 gSimpleStartState_ov031_0224f670;
 extern unsigned char data_ov031_0224fb28[6];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[8];
 extern unsigned char data_ov031_0224fb60[32];
@@ -38,17 +38,17 @@ extern "C" THUMB int func_ov031_0221f6dc(unsigned char* arg0, unsigned char* arg
     int var0;
     unsigned long var1;
     var1 = DisableIRQInterrupts();
-    data_ov031_0224f670.unknown_60_ = arg3;
-    data_ov031_0224f670.unknown_44_ = data_ov031_0224fb28;
+    gSimpleStartState_ov031_0224f670.unknown_60_ = arg3;
+    gSimpleStartState_ov031_0224f670.unknown_44_ = data_ov031_0224fb28;
     if (arg0 != 0) {
         for (var0 = 0; var0 < 6; var0++) {
             data_ov031_0224fb28[var0] = *arg0++;
         }
     } else {
         VectorizedMemset(data_ov031_0224fb28, 255, 6);
-        data_ov031_0224f670.unknown_44_ = gDefaultAccessPointAddress_ov031_02245fb0;
+        gSimpleStartState_ov031_0224f670.unknown_44_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
-    data_ov031_0224f670.unknown_48_ = data_ov031_0224fb60;
+    gSimpleStartState_ov031_0224f670.unknown_48_ = data_ov031_0224fb60;
     if (arg1 != 0 && arg2 > 0 && arg2 < 32) {
         for (var0 = 0; var0 < arg2; var0++) {
             data_ov031_0224fb60[var0] = *arg1++;
@@ -58,18 +58,18 @@ extern "C" THUMB int func_ov031_0221f6dc(unsigned char* arg0, unsigned char* arg
         }
     } else {
         VectorizedMemset(data_ov031_0224fb60, 255, 32);
-        data_ov031_0224f670.unknown_48_ = data_ov031_02245fb8;
+        gSimpleStartState_ov031_0224f670.unknown_48_ = data_ov031_02245fb8;
     }
-    if (data_ov031_0224f670.unknown_2c_ == Enum_ov031_0221f6dc_3) {
+    if (gSimpleStartState_ov031_0224f670.unknown_2c_ == Enum_ov031_0221f6dc_3) {
         if (func_ov031_0220cdd4(
-                (int)data_ov031_0224fb28, (int)data_ov031_0224f670.unknown_48_,
-                data_ov031_0224f670.unknown_60_) == 3) {
-            data_ov031_0224f670.unknown_2c_ = Enum_ov031_0221f6dc_6;
+                (int)data_ov031_0224fb28, (int)gSimpleStartState_ov031_0224f670.unknown_48_,
+                gSimpleStartState_ov031_0224f670.unknown_60_) == 3) {
+            gSimpleStartState_ov031_0224f670.unknown_2c_ = Enum_ov031_0221f6dc_6;
             SetIRQInterruptState(var1);
             return 1;
         }
     } else if (func_ov031_0221f630() == 1) {
-        data_ov031_0224f670.unknown_2c_ = Enum_ov031_0221f6dc_6;
+        gSimpleStartState_ov031_0224f670.unknown_2c_ = Enum_ov031_0221f6dc_6;
         SetIRQInterruptState(var1);
         return 1;
     }

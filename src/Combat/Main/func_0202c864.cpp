@@ -2,7 +2,7 @@
 
 extern char gLocalWirelessLink_021015a0;
 extern char data_02101600;
-extern char data_02101640;
+extern char gWirelessHostSettings_02101640;
 
 extern "C" int func_0202c958(void);
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
@@ -25,7 +25,7 @@ extern "C" ARM void func_0202c864(unsigned short* arg0)
     if (var1 != 0) {
         int var2;
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 3;
-        unsigned int var3 = var1(&data_02101600, &data_02101640);
+        unsigned int var3 = var1(&data_02101600, &gWirelessHostSettings_02101640);
         var2 = func_020d68dc((int)func_0202c918, var3, &data_02101600);
         if (var2 == 2) {
             var2 = 1;

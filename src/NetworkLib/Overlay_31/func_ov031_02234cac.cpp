@@ -10,16 +10,16 @@ extern "C" void func_ov031_02234d98(void);
 extern "C" void func_ov031_02234b2c(void);
 extern "C" void func_ov031_02234de4(void);
 
-extern unsigned char data_ov031_02290ce4;
+extern unsigned char gUSBConnectorWaitResult_ov031_02290ce4;
 
 // USA: func_ov031_02234cac
 extern "C" ARM void func_ov031_02234cac(int arg0) {
-    if (data_ov031_02290ce4 != 0) {
+    if (gUSBConnectorWaitResult_ov031_02290ce4 != 0) {
         return;
     }
     switch (arg0) {
     case 0:
-        data_ov031_02290ce4 = 3;
+        gUSBConnectorWaitResult_ov031_02290ce4 = 3;
         StopWifiSetupSoundEffect_ov031_022368e0();
         PlayWifiSetupSoundEffect_ov031_02236878(0x12);
         OpenDialog_ov031_02237b2c(0x10, 1, 1, -1, 0);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_02234cac(int arg0) {
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02234d98);
         break;
     case 1:
-        data_ov031_02290ce4 = 1;
+        gUSBConnectorWaitResult_ov031_02290ce4 = 1;
         StopWifiSetupSoundEffect_ov031_022368e0();
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02234b2c);
         break;
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_02234cac(int arg0) {
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02234de4);
         break;
     case 3:
-        data_ov031_02290ce4 = 2;
+        gUSBConnectorWaitResult_ov031_02290ce4 = 2;
         StopWifiSetupSoundEffect_ov031_022368e0();
         PlayWifiSetupSoundEffect_ov031_02236878(9);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02234b2c);

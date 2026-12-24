@@ -19,7 +19,7 @@ struct Struct_ov031_0223ab6c {
 	unsigned char unknown_a91_[7];
 	int unknown_a98_;
 };
-extern struct Struct_ov031_0223ab6c* data_ov031_02290d20;
+extern struct Struct_ov031_0223ab6c* gConfigurationTransfer_ov031_02290d20;
 
 // USA: func_ov031_0223ab6c
 extern "C" ARM void func_ov031_0223ab6c(void) {
@@ -29,14 +29,14 @@ extern "C" ARM void func_ov031_0223ab6c(void) {
 		break;
 	case 7: {
 		int var0 = func_ov031_02239e68();
-		data_ov031_02290d20->unknown_64a_ = (unsigned short)var0;
-		data_ov031_02290d20->unknown_a98_ = 0;
-		data_ov031_02290d20->unknown_a90_ = 3;
+		gConfigurationTransfer_ov031_02290d20->unknown_64a_ = (unsigned short)var0;
+		gConfigurationTransfer_ov031_02290d20->unknown_a98_ = 0;
+		gConfigurationTransfer_ov031_02290d20->unknown_a90_ = 3;
 		break;
 	}
 	case 0:
-		data_ov031_02290d20->unknown_a98_ = 0;
-		data_ov031_02290d20->unknown_a90_ = 3;
+		gConfigurationTransfer_ov031_02290d20->unknown_a98_ = 0;
+		gConfigurationTransfer_ov031_02290d20->unknown_a90_ = 3;
 		break;
 	case 9:
 		func_ov031_0223a358();

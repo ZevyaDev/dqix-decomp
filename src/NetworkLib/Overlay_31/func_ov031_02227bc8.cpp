@@ -5,7 +5,7 @@
 #endif
 
 
-extern int* data_ov031_02290c48;
+extern int* gSimpleStartStatus_ov031_02290c48;
 
 extern "C" int func_ov031_02222adc(void* arg0);
 extern "C" void func_020c9be0(void);
@@ -13,7 +13,7 @@ extern "C" void func_020c9be0(void);
 // USA: func_ov031_02227bc8
 extern "C" ARM int func_ov031_02227bc8(void) {
 	char var0[0xe8];
-	int var1 = *data_ov031_02290c48;
+	int var1 = *gSimpleStartStatus_ov031_02290c48;
 	switch (var1) {
 		case 0:
 		case 1:

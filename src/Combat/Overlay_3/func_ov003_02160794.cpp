@@ -8,7 +8,7 @@ enum { Enum_ov003_02160794_1136 = 0x470 };
 enum { Enum_ov003_02160794_804 = 0x324 };
 #endif
 
-extern short data_ov003_0217f420[3];
+extern short gNameTextFirstIds_ov003_0217f420[3];
 
 extern "C" void GetMenuLayoutTextOffset_02080828(void* menuLayout, int textId, short* outX, short* outY);
 extern "C" void SetMenuLayoutTextOffset_02080854(void* menuLayout, int textId, int x, int y);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov003_02160794(void* arg0) {
     void* var1 = *(void**)((char*)arg0 + Enum_ov003_02160794_804);
     for (int var2 = 0; var2 < 3; var2++) {
         short* var3 = *(short**)((char*)arg0 + Enum_ov003_02160794_1136);
-        short var4 = data_ov003_0217f420[var2];
+        short var4 = gNameTextFirstIds_ov003_0217f420[var2];
         short var5 = *var3;
         if (var4 > var5) {
             continue;

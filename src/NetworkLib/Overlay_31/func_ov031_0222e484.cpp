@@ -10,7 +10,7 @@ extern "C" void func_ov031_0223c8d4(void*, int, int, int, int, void*, int);
 extern "C" int func_ov031_022236d0(void);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, int);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
-extern int data_ov031_02290c9c;
+extern int gConnectionErrorCode_ov031_02290c9c;
 extern unsigned char data_ov031_02248f2c[];
 extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern const char data_ov031_0224bb08[];
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_0222e484(void) {
     char var1[8];
     unsigned short var2[8];
     GetWifiSetupPageArguments_ov031_02227520(0, &var0);
-    int var3 = data_ov031_02290c9c;
+    int var3 = gConnectionErrorCode_ov031_02290c9c;
     int var4;
     if (var3 >= -20099) var4 = 0;
     else if (var3 >= -20100) var4 = 2;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov031_0222e484(void) {
     else var4 = 0;
     void* var5 = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[GetWifiSetupLanguage_ov031_02227548()]);
     int var6 = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, var4);
-    FormatToSizedBuffer_020c7170(var1, 8, data_ov031_0224bb08, -data_ov031_02290c9c);
+    FormatToSizedBuffer_020c7170(var1, 8, data_ov031_0224bb08, -gConnectionErrorCode_ov031_02290c9c);
     func_ov031_0223dd60(var2, var1, 8);
     unsigned short var7 = data_ov031_02248f3e[GetWifiSetupLanguage_ov031_02227548() * 2];
     unsigned short var8 = data_ov031_02248f3c[GetWifiSetupLanguage_ov031_02227548() * 2];

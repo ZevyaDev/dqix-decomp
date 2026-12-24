@@ -7,7 +7,7 @@ extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-extern char data_ov003_0217fe7f;
+extern char gMenuEntrySeparatorText_ov003_0217fe7f;
 
 // USA: BuildChurchServiceMenuText_ov003_0215b6f0
 extern "C" ARM void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char* buffer, int hasFrame) {
@@ -26,7 +26,7 @@ extern "C" ARM void BuildChurchServiceMenuText_ov003_0215b6f0(char* church, char
         int optionName = ((int)((StringList*)(stringList))->GetString(option));
         AppendMenuEntry_02041b70(buffer, i, (const char*)optionName);
         if (i != *(unsigned char*)(church + 0x589) - 1) {
-            AppendText_02042058(buffer, &data_ov003_0217fe7f);
+            AppendText_02042058(buffer, &gMenuEntrySeparatorText_ov003_0217fe7f);
         }
         i++;
     }

@@ -17,8 +17,8 @@ struct WirelessSearchSettings_02101680 {
 extern "C" int StartWirelessSearch_020d5340(int callback, struct WirelessSearchSettings_02101680* searchSettings);
 
 extern unsigned char gLocalWirelessLink_021015a0[0xc];
-extern struct WirelessSearchSettings_02101680 data_02101680;
-extern int data_02101b80;
+extern struct WirelessSearchSettings_02101680 gWirelessSearchSettings_02101680;
+extern int gWirelessScanBuffer_02101b80;
 extern unsigned char data_02101694[0x20];
 extern "C" void func_0202cefc(void);
 
@@ -36,7 +36,7 @@ extern "C" ARM int func_0202cddc(void) {
 
     unsigned short var1 = *(unsigned short*)(gLocalWirelessLink_021015a0 + 8);
     if (var1 == 0) {
-        unsigned int var2 = data_02101680.unknown_6_;
+        unsigned int var2 = gWirelessSearchSettings_02101680.unknown_6_;
         unsigned int var3 = (~var2) & (var2 - 1);
         unsigned int var4;
         asm {
@@ -50,19 +50,19 @@ extern "C" ARM int func_0202cddc(void) {
             if ((unsigned int)var6 > 0x10) var6 = 1;
             var7 = 1 << (var6 - 1);
         } while ((var0 & var7) == 0);
-        data_02101680.unknown_6_ = var7;
+        gWirelessSearchSettings_02101680.unknown_6_ = var7;
     } else {
-        data_02101680.unknown_6_ = (unsigned short)(1 << (var1 - 1));
+        gWirelessSearchSettings_02101680.unknown_6_ = (unsigned short)(1 << (var1 - 1));
     }
 
-    data_02101680.unknown_8_ = func_020d4be8();
-    data_02101680.unknown_0_ = (int)&data_02101b80;
-    data_02101680.unknown_4_ = 0x400;
-    data_02101680.unknown_10_ = 1;
-    data_02101680.unknown_12_ = 0;
+    gWirelessSearchSettings_02101680.unknown_8_ = func_020d4be8();
+    gWirelessSearchSettings_02101680.unknown_0_ = (int)&gWirelessScanBuffer_02101b80;
+    gWirelessSearchSettings_02101680.unknown_4_ = 0x400;
+    gWirelessSearchSettings_02101680.unknown_10_ = 1;
+    gWirelessSearchSettings_02101680.unknown_12_ = 0;
     VectorizedMemset(data_02101694, 0xff, 0x20);
 
-    int var8 = StartWirelessSearch_020d5340((int)func_0202cefc, &data_02101680);
+    int var8 = StartWirelessSearch_020d5340((int)func_0202cefc, &gWirelessSearchSettings_02101680);
     if (var8 == 2) return 1;
     SetLocalWirelessLinkError_0202c848(var8);
     return 0;

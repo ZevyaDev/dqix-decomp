@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern int data_02111588[3];
+extern int gExistingExceptionHandler_02111588[3];
 extern char data_021115b4;
 extern int data_0211158c;
 extern int data_02111590;
@@ -10,7 +10,7 @@ extern "C" void func_020c8a08();
 // USA: func_020c8bd4
 extern "C" ARM void func_020c8bd4()
 {
-    if (data_02111588[2])
+    if (gExistingExceptionHandler_02111588[2])
     {
         asm
         {

@@ -9,7 +9,7 @@ struct Struct_ov031_0224f620_3 {
     int unknown_18_;
 };
 
-extern Struct_ov031_0224f620_3 data_ov031_0224f620;
+extern Struct_ov031_0224f620_3 gAOSSWirelessState_ov031_0224f620;
 extern unsigned char data_ov031_0224f648[6];
 extern unsigned char data_ov031_0224f650[0x20];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[];
@@ -23,15 +23,15 @@ extern "C" THUMB int func_ov031_0221f02c(const unsigned char* arg0, const unsign
                                          int arg3) {
     int var0 = DisableIRQInterrupts();
     int var1;
-    data_ov031_0224f620.unknown_4_ = arg3;
+    gAOSSWirelessState_ov031_0224f620.unknown_4_ = arg3;
     if (arg0 != NULL) {
         for (var1 = 0; var1 < 6; var1++) {
             data_ov031_0224f648[var1] = *arg0++;
         }
-        data_ov031_0224f620.unknown_10_ = data_ov031_0224f648;
+        gAOSSWirelessState_ov031_0224f620.unknown_10_ = data_ov031_0224f648;
     } else {
         VectorizedMemset(data_ov031_0224f648, 0xff, 6);
-        data_ov031_0224f620.unknown_10_ = gDefaultAccessPointAddress_ov031_02245fb0;
+        gAOSSWirelessState_ov031_0224f620.unknown_10_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
     if (arg1 != NULL && arg2 > 0 && arg2 <= 0x20) {
         for (var1 = 0; var1 < arg2; var1++) {
@@ -40,20 +40,20 @@ extern "C" THUMB int func_ov031_0221f02c(const unsigned char* arg0, const unsign
         for (; var1 < 0x20; var1++) {
             data_ov031_0224f650[var1] = 0;
         }
-        data_ov031_0224f620.unknown_14_ = data_ov031_0224f650;
+        gAOSSWirelessState_ov031_0224f620.unknown_14_ = data_ov031_0224f650;
     } else {
         VectorizedMemset(data_ov031_0224f650, 0xff, 0x20);
-        data_ov031_0224f620.unknown_14_ = data_ov031_02245fb8;
+        gAOSSWirelessState_ov031_0224f620.unknown_14_ = data_ov031_02245fb8;
     }
-    if (data_ov031_0224f620.unknown_18_ == 3) {
-        if (func_ov031_0220cdd4((int)data_ov031_0224f620.unknown_10_, (int)data_ov031_0224f620.unknown_14_,
-                                        data_ov031_0224f620.unknown_4_) == 3) {
-            data_ov031_0224f620.unknown_18_ = 6;
+    if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 3) {
+        if (func_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.unknown_10_, (int)gAOSSWirelessState_ov031_0224f620.unknown_14_,
+                                        gAOSSWirelessState_ov031_0224f620.unknown_4_) == 3) {
+            gAOSSWirelessState_ov031_0224f620.unknown_18_ = 6;
             SetIRQInterruptState(var0);
             return 1;
         }
     } else if (func_ov031_0221ef80() == 1) {
-        data_ov031_0224f620.unknown_18_ = 6;
+        gAOSSWirelessState_ov031_0224f620.unknown_18_ = 6;
         SetIRQInterruptState(var0);
         return 1;
     }

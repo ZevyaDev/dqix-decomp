@@ -8,7 +8,7 @@ struct Struct_ov031_02249ad4_2 {
     const signed char* unknown_c_;
 };
 
-extern Struct_ov031_02249ad4_2 data_ov031_02249ad4;
+extern Struct_ov031_02249ad4_2 gSSIDXorKeys_ov031_02249ad4;
 extern const unsigned char data_ov031_0224609c[13];
 extern const unsigned char data_ov031_022460ac[16];
 
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char
     {
         int var4 = 0;
         do {
-            arg1[var4] ^= data_ov031_02249ad4.unknown_4_[var4];
+            arg1[var4] ^= gSSIDXorKeys_ov031_02249ad4.unknown_4_[var4];
             var4++;
         } while (var4 < 13);
     }
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char
     {
         int var11 = 0;
         do {
-            arg1[var11] ^= data_ov031_02249ad4.unknown_c_[var11];
+            arg1[var11] ^= gSSIDXorKeys_ov031_02249ad4.unknown_c_[var11];
             var11++;
         } while (var11 < 13);
     }

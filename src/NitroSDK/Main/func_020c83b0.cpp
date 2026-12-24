@@ -5,14 +5,14 @@ extern "C" int func_020c862c(int);
 extern "C" void func_020c86d4(int arg0, int arg1);
 extern "C" void func_020c86e8(int arg0, int arg1);
 
-extern int data_0211155c;
+extern int gMemoryArenaState_0211155c;
 
 // USA: func_020c83b0
 extern "C" ARM void func_020c83b0(void) {
-    if (data_0211155c != 0) {
+    if (gMemoryArenaState_0211155c != 0) {
         return;
     }
-    data_0211155c = 1;
+    gMemoryArenaState_0211155c = 1;
 
     int var0 = func_020c8548(0);
     func_020c86d4(0, var0);

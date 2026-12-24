@@ -13,16 +13,16 @@ extern "C" void func_ov004_0216920c(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int func_ov004_02169adc(void* arg0);
 
-extern void* data_ov004_02171030;
+extern void* gBattleRecordsMenu_ov004_02171030;
 
 struct Struct_ov004_0216950c_2 { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; };
 
 // USA: func_ov004_0216950c
 extern "C" ARM int func_ov004_0216950c(void* arg0) {
 #if defined(jpn)
-    unsigned char* var0 = *(unsigned char**)((char*)data_ov004_02171030 + 0x10);
+    unsigned char* var0 = *(unsigned char**)((char*)gBattleRecordsMenu_ov004_02171030 + 0x10);
 #else
-    unsigned char* var0 = *(unsigned char**)((char*)data_ov004_02171030 + 0x190);
+    unsigned char* var0 = *(unsigned char**)((char*)gBattleRecordsMenu_ov004_02171030 + 0x190);
 #endif
     if (!var0) return 0;
 

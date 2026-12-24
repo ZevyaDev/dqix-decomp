@@ -6,12 +6,12 @@
 
 
 
-extern unsigned char data_ov031_02290ce4;
+extern unsigned char gUSBConnectorWaitResult_ov031_02290ce4;
 extern "C" ARM void func_ov031_02234960(void);
 extern "C" void ShowPageTitle_ov031_02223998(int titleIndex);
 extern "C" int ShowStepIndicator_ov031_02223518(void* step);
 extern "C" void GetUserSettings_020c99c8(void* buffer);
-extern "C" void func_020ca390(int a, void* buf, unsigned int size);
+extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" int Memcpy16Bit_020ca3b8(int dst, int src, int size);
 extern "C" void func_ov031_02223614(void* arg0, int arg1);
 extern "C" void ShowWaitIndicator_ov031_02222b0c(int);
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_02234a08(void);
 // USA: func_ov031_022348cc
 extern "C" ARM void func_ov031_022348cc(void) {
 	unsigned char var0[0x6c];
-	data_ov031_02290ce4 = 0;
+	gUSBConnectorWaitResult_ov031_02290ce4 = 0;
 	func_ov031_02234960();
 	ShowPageTitle_ov031_02223998(8);
 	ShowStepIndicator_ov031_02223518((void*)2);

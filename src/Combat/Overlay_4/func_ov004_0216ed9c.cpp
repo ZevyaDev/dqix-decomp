@@ -50,7 +50,7 @@ struct Struct_ov004_02171048_3 {
 extern Struct_ov004_02171048_3 data_ov004_02171048;
 
 struct Struct_ov004_0217028c { unsigned int unknown_0_[12]; };
-extern Struct_ov004_0217028c data_ov004_0217028c;
+extern Struct_ov004_0217028c gMonthDayCounts_ov004_0217028c;
 
 struct Struct_ov004_0216ed9c {
     unsigned char unknown_0_[0x44];
@@ -213,7 +213,7 @@ spawned:
             Struct_ov004_021589e8* var30 = &var29->unknown_38_;
             var30->unknown_2_0_++;
             if (var30->unknown_2_0_ == 0) var30->unknown_2_0_ = 1;
-            Struct_ov004_0217028c var31 = data_ov004_0217028c;
+            Struct_ov004_0217028c var31 = gMonthDayCounts_ov004_0217028c;
             if ((&var31.unknown_0_[-1])[var30->unknown_1_4_] < var30->unknown_2_0_ || var30->unknown_2_0_ == 0) {
                 var30->unknown_2_0_ = 1;
                 var30->unknown_1_4_++;

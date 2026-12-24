@@ -4,11 +4,11 @@
 unsigned int DisableIRQInterrupts(void);
 unsigned int SetIRQInterruptState(int mask);
 
-extern SignedAllocatorList data_021103bc;
+extern SignedAllocatorList gFreeStreamBufferRequests_021103bc;
 
 // USA: func_020bf458
 extern "C" ARM void func_020bf458(SignedAllocatorHeader* arg0) {
     unsigned int var0 = DisableIRQInterrupts();
-    data_021103bc.InsertAtEnd(arg0);
+    gFreeStreamBufferRequests_021103bc.InsertAtEnd(arg0);
     SetIRQInterruptState(var0);
 }

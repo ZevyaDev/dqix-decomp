@@ -7,7 +7,7 @@ extern "C" void func_ov031_02235488(int arg0);
 extern "C" void func_ov031_02235744(int arg0);
 
 extern int gFullScreenTouchRect_ov031_022493b8;
-extern unsigned char data_ov031_022491f4[];
+extern unsigned char gScrollBarThumbHeights_ov031_022491f4[];
 
 struct Struct_ov031_022353b8 {
     char unknown_0_[0x10];
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_022353b8(void) {
         if (var3 < 0) {
             var3 = 0;
         } else {
-            unsigned char var4 = data_ov031_022491f4[var1->unknown_1b_];
+            unsigned char var4 = gScrollBarThumbHeights_ov031_022491f4[var1->unknown_1b_];
             int var5 = var1->unknown_19_ - var4;
             if (var3 >= var5) var3 = var5;
         }

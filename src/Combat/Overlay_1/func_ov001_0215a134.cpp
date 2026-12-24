@@ -38,7 +38,7 @@ struct Struct_020130a8;
 
 typedef int (*Type_020130a8)(struct Struct_ov001_02159ef0* node, struct Struct_ov001_0215a134_2* actor);
 
-extern struct Struct_020130a8* data_ov001_02165884;
+extern struct Struct_020130a8* gEventObjectSlots_ov001_02165884;
 extern Type_020130a8 data_ov001_02164ca4[];
 
 extern "C" int func_ov001_02164418(struct Struct_020130a8* arg0, int arg1, Vector3fix* arg2);
@@ -60,11 +60,11 @@ extern "C" ARM void func_ov001_0215a134(struct Struct_ov001_0215a134_2* arg0) {
     if (arg0->unknown_70_ <= -1) {
         return;
     }
-    if (func_ov001_02164418(data_ov001_02165884, arg0->unknown_70_, &arg0->unknown_74_) == 0) {
+    if (func_ov001_02164418(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, &arg0->unknown_74_) == 0) {
         func_ov001_02159d9c(arg0);
         return;
     }
-    func_ov001_021644c8(data_ov001_02165884, arg0->unknown_70_, &arg0->unknown_80_);
+    func_ov001_021644c8(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, &arg0->unknown_80_);
 
     for (var1 = 0; var1 < 8; var1++) {
         switch (var1) {
@@ -121,9 +121,9 @@ extern "C" ARM void func_ov001_0215a134(struct Struct_ov001_0215a134_2* arg0) {
     }
 
     Vector3fix var4 = arg0->unknown_74_;
-    func_ov001_0216427c(data_ov001_02165884, arg0->unknown_70_, var4.x, var4.y, var4.z);
+    func_ov001_0216427c(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, var4.x, var4.y, var4.z);
     Vector3fix var5 = arg0->unknown_80_;
-    func_ov001_02164320(data_ov001_02165884, arg0->unknown_70_, var5.x, var5.y, var5.z);
-    func_ov001_02164908(data_ov001_02165884, arg0->unknown_70_, arg0->unknown_8c_);
-    func_ov001_021649d4(data_ov001_02165884, arg0->unknown_70_, arg0->unknown_90_);
+    func_ov001_02164320(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, var5.x, var5.y, var5.z);
+    func_ov001_02164908(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, arg0->unknown_8c_);
+    func_ov001_021649d4(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, arg0->unknown_90_);
 }

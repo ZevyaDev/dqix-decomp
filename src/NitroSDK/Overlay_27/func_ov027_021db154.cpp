@@ -7,7 +7,7 @@
 
 
 extern "C" unsigned short func_ov027_021dab38(unsigned short* arg0, int arg1);
-extern "C" void func_020ca390(int val, void* dst, unsigned int size);
+extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" void Memcpy16Bit_020ca3b8(int src, void* dst, int size);
 extern "C" void func_ov027_021db124(void);
 extern "C" int SetWirelessHostInfo_020d69cc(int callback, int hostInfo, int hostInfoSize, int gameId, unsigned short sessionId, unsigned char hostFlags);
@@ -56,49 +56,49 @@ struct Struct_ov027_021dd940_9 {
     unsigned short unknown_4e_;
 };
 
-extern Struct_ov027_021dd940_9 data_ov027_021dd940;
-extern int data_ov027_021dd980 __attribute__((aligned(32)));
+extern Struct_ov027_021dd940_9 gMultibootHostInfoSender_ov027_021dd940;
+extern int gMultibootHostInfoBuffer_ov027_021dd980 __attribute__((aligned(32)));
 extern unsigned short data_ov027_021dd988;
 extern unsigned char data_ov027_021dd990[0x58];
 extern unsigned char data_ov027_021dd9e8[8];
 
 // USA: func_ov027_021db154
 extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned char arg2) {
-    if (data_ov027_021dd940.unknown_26_ != data_ov027_021dd940.unknown_1c_->unknown_4b4_) {
+    if (gMultibootHostInfoSender_ov027_021dd940.unknown_26_ != gMultibootHostInfoSender_ov027_021dd940.unknown_1c_->unknown_4b4_) {
         func_ov027_021db124();
     }
 
-    data_ov027_021dd940.unknown_44_ = (data_ov027_021dd940.unknown_44_ & ~3) | 2;
-    Struct_ov027_021db154* var0 = data_ov027_021dd940.unknown_1c_;
-    data_ov027_021dd940.unknown_45_ = var0->unknown_4b3_;
-    data_ov027_021dd940.unknown_46_ = data_ov027_021dd940.unknown_26_;
-    data_ov027_021dd940.unknown_40_ = var0->unknown_4b8_;
-    data_ov027_021dd940.unknown_44_ = (data_ov027_021dd940.unknown_44_ & ~0xfc) | (((unsigned int)var0->unknown_4b5_ << 26) >> 24);
-    unsigned char var1 = data_ov027_021dd940.unknown_29_;
-    data_ov027_021dd940.unknown_29_ = var1 + 1;
-    data_ov027_021dd940.unknown_47_ = var1;
-    data_ov027_021dd940.unknown_4a_ = var0->unknown_358_;
-    data_ov027_021dd940.unknown_4c_ = var0->unknown_35a_;
-    data_ov027_021dd940.unknown_4e_ = var0->unknown_35c_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_44_ = (gMultibootHostInfoSender_ov027_021dd940.unknown_44_ & ~3) | 2;
+    Struct_ov027_021db154* var0 = gMultibootHostInfoSender_ov027_021dd940.unknown_1c_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_45_ = var0->unknown_4b3_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_46_ = gMultibootHostInfoSender_ov027_021dd940.unknown_26_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_40_ = var0->unknown_4b8_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_44_ = (gMultibootHostInfoSender_ov027_021dd940.unknown_44_ & ~0xfc) | (((unsigned int)var0->unknown_4b5_ << 26) >> 24);
+    unsigned char var1 = gMultibootHostInfoSender_ov027_021dd940.unknown_29_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_29_ = var1 + 1;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_47_ = var1;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_4a_ = var0->unknown_358_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_4c_ = var0->unknown_35a_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_4e_ = var0->unknown_35c_;
 
-    if (data_ov027_021dd940.unknown_10_ == 0 && data_ov027_021dd940.unknown_14_ != 0) {
-        data_ov027_021dd940.unknown_14_(var0->unknown_4b8_);
+    if (gMultibootHostInfoSender_ov027_021dd940.unknown_10_ == 0 && gMultibootHostInfoSender_ov027_021dd940.unknown_14_ != 0) {
+        gMultibootHostInfoSender_ov027_021dd940.unknown_14_(var0->unknown_4b8_);
     }
 
     int var2;
     for (var2 = 0; var2 < 8; var2++) {
-        data_ov027_021dd9e8[var2] = data_ov027_021dd940.unknown_1c_->unknown_4a8_[var2];
+        data_ov027_021dd9e8[var2] = gMultibootHostInfoSender_ov027_021dd940.unknown_1c_->unknown_4a8_[var2];
     }
 
     func_020ca390(0, data_ov027_021dd990, 0x58);
 
-    var0 = data_ov027_021dd940.unknown_1c_;
+    var0 = gMultibootHostInfoSender_ov027_021dd940.unknown_1c_;
     unsigned int var3 = 0;
     unsigned short var4 = var0->unknown_4b0_ ^ var0->unknown_35a_;
     for (var2 = 0; var2 < 15; var2++) {
         if (var4 & (2 << var2)) {
-            Memcpy16Bit_020ca3b8((int)((char*)data_ov027_021dd940.unknown_1c_ + 0x35e + var2 * 0x16), data_ov027_021dd990 + var3 * 0x16, 0x16);
-            data_ov027_021dd940.unknown_1c_->unknown_4b0_ |= (2u << var2);
+            Memcpy16Bit_020ca3b8((int)((char*)gMultibootHostInfoSender_ov027_021dd940.unknown_1c_ + 0x35e + var2 * 0x16), data_ov027_021dd990 + var3 * 0x16, 0x16);
+            gMultibootHostInfoSender_ov027_021dd940.unknown_1c_->unknown_4b0_ |= (2u << var2);
             var3++;
             if (var3 == 4) break;
         }
@@ -107,18 +107,18 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
         data_ov027_021dd990[var3 * 0x16] &= ~0xf0;
     }
 
-    data_ov027_021dd940.unknown_48_ = 0;
-    data_ov027_021dd940.unknown_48_ = func_ov027_021dab38(&data_ov027_021dd988, 0x68);
+    gMultibootHostInfoSender_ov027_021dd940.unknown_48_ = 0;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_48_ = func_ov027_021dab38(&data_ov027_021dd988, 0x68);
 
-    var0 = data_ov027_021dd940.unknown_1c_;
+    var0 = gMultibootHostInfoSender_ov027_021dd940.unknown_1c_;
     if (var0->unknown_4b0_ == var0->unknown_35a_) {
-        data_ov027_021dd940.unknown_24_ = 1;
+        gMultibootHostInfoSender_ov027_021dd940.unknown_24_ = 1;
     }
 
-    SetWirelessHostInfo_020d69cc(0, (int)&data_ov027_021dd980, 0x70, arg0, arg1, (unsigned char)(arg2 | 3));
+    SetWirelessHostInfo_020d69cc(0, (int)&gMultibootHostInfoBuffer_ov027_021dd980, 0x70, arg0, arg1, (unsigned char)(arg2 | 3));
 
-    if (data_ov027_021dd940.unknown_10_ != 1) return;
-    if (data_ov027_021dd940.unknown_14_ == 0) return;
-    var0 = data_ov027_021dd940.unknown_1c_;
-    data_ov027_021dd940.unknown_14_(var0->unknown_4b8_);
+    if (gMultibootHostInfoSender_ov027_021dd940.unknown_10_ != 1) return;
+    if (gMultibootHostInfoSender_ov027_021dd940.unknown_14_ == 0) return;
+    var0 = gMultibootHostInfoSender_ov027_021dd940.unknown_1c_;
+    gMultibootHostInfoSender_ov027_021dd940.unknown_14_(var0->unknown_4b8_);
 }

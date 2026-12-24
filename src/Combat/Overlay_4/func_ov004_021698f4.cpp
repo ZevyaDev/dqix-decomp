@@ -33,7 +33,7 @@ struct Struct_ov004_0216986c {
  char unknown1_0_[0x1a0];
 #endif
  unsigned char unknown_1a0_; };
-extern Struct_ov004_0216986c* data_ov004_02171030;
+extern Struct_ov004_0216986c* gBattleRecordsMenu_ov004_02171030;
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: func_ov004_021698f4
@@ -74,9 +74,9 @@ extern "C" ARM int func_ov004_021698f4(void* arg0) {
         SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)arg0, 0x64);
     }
 
-    if (data_ov004_02171030->unknown_1a0_ != 0) {
+    if (gBattleRecordsMenu_ov004_02171030->unknown_1a0_ != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     }
-    data_ov004_02171030->unknown_1a0_ = 0;
+    gBattleRecordsMenu_ov004_02171030->unknown_1a0_ = 0;
     return 0;
 }

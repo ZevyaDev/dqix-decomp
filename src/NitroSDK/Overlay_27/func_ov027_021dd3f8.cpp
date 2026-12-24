@@ -16,14 +16,14 @@ struct Struct_ov027_021dd3f8 {
 };
 
 struct Struct_ov027_021e3420_3 { void* unknown_0_; };
-extern Struct_ov027_021e3420_3 data_ov027_021e3420;
+extern Struct_ov027_021e3420_3 gMultibootWorkerContext_ov027_021e3420;
 
 extern "C" int func_ov027_021dd3b0(void);
 
 // USA: func_ov027_021dd3f8
 extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3) {
 	Struct_ov027_021dd3f8* var0 = (Struct_ov027_021dd3f8*)arg0;
-	ProcessorContext* var1 = (ProcessorContext*)data_ov027_021e3420.unknown_0_;
+	ProcessorContext* var1 = (ProcessorContext*)gMultibootWorkerContext_ov027_021e3420.unknown_0_;
 	if (!func_ov027_021dd3b0()) return;
 	if (var0->unknown_4_0_) return;
 
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned 
 	Struct_ov027_021dd3f8* var6 = *var5;
 	if (var6 == 0) {
 		if (var0 == (Struct_ov027_021dd3f8*)((char*)var1 + 0xc4)) {
-			data_ov027_021e3420.unknown_0_ = 0;
+			gMultibootWorkerContext_ov027_021e3420.unknown_0_ = 0;
 		}
 		*var5 = var0;
 		MarkContextReadyAndSwitch(var1);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned 
 				} while (var9 != 0);
 			}
 			var8->unknown_0_ = var0;
-			data_ov027_021e3420.unknown_0_ = 0;
+			gMultibootWorkerContext_ov027_021e3420.unknown_0_ = 0;
 		} else {
 			if (var2 < var7->unknown_4_1_) {
 				*var5 = var0;

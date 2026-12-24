@@ -17,7 +17,7 @@ struct Struct_ov031_0224e5b4_6
     int unknown_0_;
     Struct_ov031_02211f24* unknown_4_;
 };
-extern Struct_ov031_0224e5b4_6 data_ov031_0224e5b4;
+extern Struct_ov031_0224e5b4_6 gNetworkConnectionState_ov031_0224e5b4;
 enum Enum_ov031_02211f24 { Enum_ov031_02211f24_2 = 2 };
 extern "C" void func_ov031_02211e08();
 extern "C" void func_ov031_02211b08(int, int);
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov031_02211f24()
     int var1;
     unsigned short var2;
     Struct_ov031_02211f24* var3;
-    Struct_ov031_02211f24* var4 = data_ov031_0224e5b4.unknown_4_;
+    Struct_ov031_02211f24* var4 = gNetworkConnectionState_ov031_0224e5b4.unknown_4_;
     if (var4 == NULL) return 0;
     switch (var4->unknown_10_)
     {
@@ -42,9 +42,9 @@ extern "C" ARM int func_ov031_02211f24()
     case 2: return 2;
     case 3:
         func_ov031_02211e08();
-        func_ov031_02211b08(5, data_ov031_0224e5b4.unknown_0_);
-        data_ov031_0224e5b4.unknown_4_->unknown_4_ = 7;
-        data_ov031_0224e5b4.unknown_4_->unknown_10_ = 4;
+        func_ov031_02211b08(5, gNetworkConnectionState_ov031_0224e5b4.unknown_0_);
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_4_ = 7;
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_10_ = 4;
         return 7;
     case 4: return 7;
     case 5: return 5;
@@ -53,38 +53,38 @@ extern "C" ARM int func_ov031_02211f24()
     var1 = func_ov031_02212fb8();
     if (var1 == 5)
     {
-        data_ov031_0224e5b4.unknown_4_->unknown_4_ = 4;
-        data_ov031_0224e5b4.unknown_4_->unknown_6_ = 1;
-        data_ov031_0224e5b4.unknown_4_->unknown_c_ = 1;
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_4_ = 4;
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_6_ = 1;
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_c_ = 1;
         return 4;
     }
     if (var1 < 0)
     {
         if (var1 >= -10)
         {
-            data_ov031_0224e5b4.unknown_4_->unknown_c_ = 1;
+            gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_c_ = 1;
             func_ov031_02211b08(9, -50199);
-            data_ov031_0224e5b4.unknown_4_->unknown_4_ = 8;
+            gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_4_ = 8;
             return 8;
         }
-        var3 = data_ov031_0224e5b4.unknown_4_;
+        var3 = gNetworkConnectionState_ov031_0224e5b4.unknown_4_;
         if (!var3->unknown_c_)
         {
             var2 = var3->unknown_8_;
             var0 = func_ov031_02207cd0();
-            data_ov031_0224e5b4.unknown_0_ = var1;
+            gNetworkConnectionState_ov031_0224e5b4.unknown_0_ = var1;
             func_ov031_022120f8();
             func_ov031_02211bd4(var3, var2, 1, (unsigned short)var0);
-            func_ov031_022162f0(&data_ov031_0224e5b4.unknown_4_->unknown_14_, (void*)1);
+            func_ov031_022162f0(&gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_14_, (void*)1);
             Enum_ov031_02211f24 var5 = Enum_ov031_02211f24_2;
-            data_ov031_0224e5b4.unknown_4_->unknown_10_ = 1;
-            data_ov031_0224e5b4.unknown_4_->unknown_0_ = 0;
+            gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_10_ = 1;
+            gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_0_ = 0;
             return var5;
         }
-        if (data_ov031_0224e5b4.unknown_0_ < var1)
-            var1 = data_ov031_0224e5b4.unknown_0_;
+        if (gNetworkConnectionState_ov031_0224e5b4.unknown_0_ < var1)
+            var1 = gNetworkConnectionState_ov031_0224e5b4.unknown_0_;
         func_ov031_02211b08(5, var1);
-        data_ov031_0224e5b4.unknown_4_->unknown_4_ = 7;
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_4_ = 7;
         return 7;
     }
     return 2;

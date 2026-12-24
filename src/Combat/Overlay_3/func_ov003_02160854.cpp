@@ -39,7 +39,7 @@ extern "C" int HighlightTouchedMenuLayoutText_02080dd4(void* layout, int windowI
 
 extern "C" {
 extern short data_ov003_0217f484[];
-extern short data_ov003_0217f426[];
+extern short gLevelLabelTextFirstIds_ov003_0217f426[];
 void HighlightMenuLayoutText_02080558(void* menuLayout, int windowId, int textId, int isExclusive, unsigned char isRedrawn);
 void OpenMenuLayoutWindow_020813ec(Struct_ov003_02160854* menuLayout, int windowId);
 void func_ov003_02160794(void* arg0);
@@ -93,7 +93,7 @@ extern "C" ARM unsigned char func_ov003_02160854(Struct_ov003_02160854_2* arg0) 
             HighlightMenuLayoutText_02080558(var5, arg0->unknown_488_, (short)(var6 + 4), 0, 0);
             HighlightMenuLayoutText_02080558(var5, arg0->unknown_488_, (short)(var6 + 8), 0, 0);
 #if !defined(jpn)
-            short var9 = data_ov003_0217f426[(var7 >> 1) - 1];
+            short var9 = gLevelLabelTextFirstIds_ov003_0217f426[(var7 >> 1) - 1];
             if (var9 < 0)
                 continue;
             HighlightMenuLayoutText_02080558(var5, arg0->unknown_488_, (short)(var9 + (var6 - var8)), 0, 0);

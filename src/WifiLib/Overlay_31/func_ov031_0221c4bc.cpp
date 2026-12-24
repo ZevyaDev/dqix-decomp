@@ -18,7 +18,7 @@ struct Struct_ov031_0224e6e0_2 {
 };
 typedef void (*Type_ov031_0221c49c)(int);
 typedef void (*Type_ov031_0221c49c_2)(int);
-extern Type_ov031_0221c49c data_ov031_0224f4c0;
+extern Type_ov031_0221c49c gAOSSAllocatorProcs_ov031_0224f4c0;
 extern Type_ov031_0221c49c_2 data_ov031_0224f4cc;
 extern Struct_ov031_0224e6e0_2 gAOSSSession_ov031_0224e6e0;
 extern int data_ov031_0224b070;
@@ -46,7 +46,7 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
         var0 = -1;
     else
         var0 = 0;
-    if (data_ov031_0224f4c0 == 0 || data_ov031_0224f4cc == 0)
+    if (gAOSSAllocatorProcs_ov031_0224f4c0 == 0 || data_ov031_0224f4cc == 0)
         var0 = -1;
     if (var0 == -1) {
         arg0->unknown_116_ = 15;

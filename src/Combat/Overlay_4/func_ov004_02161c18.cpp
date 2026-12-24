@@ -67,7 +67,7 @@ extern "C" void func_ov004_0215f6f4(void* arg0, short arg1, short arg2, int arg3
 
 extern struct Struct_ov004_021707e8_4 data_ov004_021707e8;
 extern struct Struct_ov004_02170b90_3 data_ov004_02170b90;
-extern int data_ov004_0216fe90[];
+extern int gSkillSetDisplayOrder_ov004_0216fe90[];
 #if defined(jpn)
 extern short data_ov004_021710a8[];
 extern unsigned char data_ov004_02171090[];
@@ -128,7 +128,7 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         __clear(var13, 2);
         var10 = 0;
         for (var6 = var12; var6 < 26; var6++) {
-            var11 = data_ov004_0216fe90[var6];
+            var11 = gSkillSetDisplayOrder_ov004_0216fe90[var6];
             var15 = &var14->unknown_0_[var11 - 1];
             if (!var15->unknown_15_) continue;
             {
@@ -174,7 +174,7 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         if (var10) {
             int var19 = 0;
             for (; var12 < 26; var12++) {
-                if (var14->unknown_0_[data_ov004_0216fe90[var12] - 1].unknown_15_) {
+                if (var14->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var12] - 1].unknown_15_) {
                     var19 = 1;
                     break;
                 }

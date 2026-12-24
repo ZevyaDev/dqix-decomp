@@ -25,7 +25,7 @@ extern "C" void func_ov003_021536e0(struct Struct_ov003_021544ec* arg0, SafeAllo
 struct Struct_ov003_0217f320 {
     unsigned int unknown_0_[8];
 };
-extern Struct_ov003_0217f320 data_ov003_0217f320;
+extern Struct_ov003_0217f320 gAbbeyAllocatorSizes_ov003_0217f320;
 
 struct Struct_ov003_021544ec_2 {
     SafeAllocator* unknown_0_;
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov003_021544ec(struct Struct_ov003_021544ec_2* arg0, Sa
         arg0->unknown_1c_ = (struct YesNoWindow_020e2490*)arg1->Allocate(0x24);
         InitYesNoWindow_020e2490(arg0->unknown_1c_, 0, 1, arg0->unknown_28_, arg1, Enum_ov003_021544ec_4, 0x40);
 
-        Struct_ov003_0217f320 var0 = data_ov003_0217f320;
+        Struct_ov003_0217f320 var0 = gAbbeyAllocatorSizes_ov003_0217f320;
         for (unsigned char var1 = 0; var1 < 8; var1++) {
             SafeAllocator* var2 = arg0->unknown_0_;
             unsigned int var3 = var0.unknown_0_[var1];

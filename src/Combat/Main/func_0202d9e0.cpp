@@ -2,9 +2,9 @@
 #include "NitroSDK/Memory.h"
 
 extern char gLocalWirelessLink_021015a0;
-extern char data_02101640;
-extern char data_02101b80;
-extern char data_021016e0;
+extern char gWirelessHostSettings_02101640;
+extern char gWirelessScanBuffer_02101b80;
+extern char gSelectedWirelessHost_021016e0;
 extern char data_02101614;
 extern char data_02103400;
 
@@ -32,11 +32,11 @@ extern "C" ARM int func_0202d9e0(void) {
     *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x0) = 0;
     *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xa) = 1;
     *(int*)(&gLocalWirelessLink_021015a0 + 0x48) = 0;
-    *(int*)(&data_02101640 + 0x0) = 0;
-    *(unsigned short*)(&data_02101640 + 0x4) = 0;
+    *(int*)(&gWirelessHostSettings_02101640 + 0x0) = 0;
+    *(unsigned short*)(&gWirelessHostSettings_02101640 + 0x4) = 0;
 
-    VectorizedMemset(&data_02101b80, 0, 0x400);
-    VectorizedMemset(&data_021016e0, 0, 0xc0);
+    VectorizedMemset(&gWirelessScanBuffer_02101b80, 0, 0x400);
+    VectorizedMemset(&gSelectedWirelessHost_021016e0, 0, 0xc0);
     VectorizedMemset(&data_02101614, 0, 0x18);
 
     *(int*)(&gLocalWirelessLink_021015a0 + 0x24) = 0;

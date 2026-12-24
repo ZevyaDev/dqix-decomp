@@ -32,18 +32,18 @@ struct Struct_ov031_0224f9b0 {
     char unknown_14_;
 };
 
-extern Struct_ov031_0224f670_17 data_ov031_0224f670;
+extern Struct_ov031_0224f670_17 gSimpleStartState_ov031_0224f670;
 namespace DuplicatePool {
-    extern "C" Struct_ov031_0224f670_17 data_ov031_0224f670;
+    extern "C" Struct_ov031_0224f670_17 gSimpleStartState_ov031_0224f670;
 }
-extern Struct_ov031_0224b114_3 data_ov031_0224b114;
+extern Struct_ov031_0224b114_3 gSimpleStartParameters_ov031_0224b114;
 extern unsigned char data_ov031_0224fb30[0x10];
 extern unsigned char data_ov031_022503a4[0x800];
 extern unsigned char data_ov031_0224f6c0[0x30];
-extern unsigned char data_ov031_0224fba4[];
+extern unsigned char gSimpleStartMessageBody_ov031_0224fba4[];
 extern Struct_ov031_0224fb40 data_ov031_0224fb40;
 extern unsigned char data_ov031_0224fb48[0x10];
-extern Struct_ov031_0224f8c4 data_ov031_0224f8c4;
+extern Struct_ov031_0224f8c4 gSimpleStartReceivedSettings_ov031_0224f8c4;
 extern Struct_ov031_0224f9b0 data_ov031_0224f9b0;
 
 void SleepCurrentContext(unsigned int milliseconds);
@@ -77,19 +77,19 @@ extern "C" THUMB int func_ov031_02220af0() {
     unsigned int var4 = 0;
     int var5 = 0;
     int var6 = 0;
-    data_ov031_0224f670.unknown_1c_ = 1;
-    while (!var6 && !data_ov031_0224f670.unknown_10_) {
+    gSimpleStartState_ov031_0224f670.unknown_1c_ = 1;
+    while (!var6 && !gSimpleStartState_ov031_0224f670.unknown_10_) {
         SleepCurrentContext(500);
-        switch (data_ov031_0224f670.unknown_1c_) {
+        switch (gSimpleStartState_ov031_0224f670.unknown_1c_) {
         case 1:
             var3 = func_ov031_0221fee4();
             if (var3 != 1) {
                 var6 = 1;
                 break;
             }
-            data_ov031_0224f670.unknown_38_ = 3;
+            gSimpleStartState_ov031_0224f670.unknown_38_ = 3;
             func_ov031_02222af0();
-            data_ov031_0224f670.unknown_1c_ = 2;
+            gSimpleStartState_ov031_0224f670.unknown_1c_ = 2;
             break;
         case 2:
             var3 = func_ov031_0221fb90();
@@ -97,7 +97,7 @@ extern "C" THUMB int func_ov031_02220af0() {
                 var6 = 1;
                 break;
             }
-            data_ov031_0224f670.unknown_1c_ = 3;
+            gSimpleStartState_ov031_0224f670.unknown_1c_ = 3;
             break;
         case 3: {
             typedef int (*Type_ov031_02220af0_2)(int, int, int);
@@ -118,11 +118,11 @@ extern "C" THUMB int func_ov031_02220af0() {
                 var6 = 1;
                 break;
             }
-            data_ov031_0224f670.unknown_1c_ = 4;
+            gSimpleStartState_ov031_0224f670.unknown_1c_ = 4;
             break;
         }
         case 4:
-            if (func_ov031_02222870() >= data_ov031_0224b114.unknown_c_) {
+            if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_) {
                 func_ov031_02207434(var2);
                 var3 = -3;
                 var6 = 1;
@@ -132,87 +132,87 @@ extern "C" THUMB int func_ov031_02220af0() {
             func_ov031_022205e4(data_ov031_0224fb30, &var1);
             if (func_ov031_022072d0(var2, data_ov031_022503a4, 0x800, 4, &var1) > 0 &&
                 func_ov031_02220418(data_ov031_022503a4, data_ov031_0224f6c0) != 0) {
-                data_ov031_0224b114.unknown_c_ = func_ov031_02222870() + 30000;
-                data_ov031_0224f670.unknown_1c_ = 5;
-                data_ov031_0224f670.unknown_38_ = 4;
+                gSimpleStartParameters_ov031_0224b114.unknown_c_ = func_ov031_02222870() + 30000;
+                gSimpleStartState_ov031_0224f670.unknown_1c_ = 5;
+                gSimpleStartState_ov031_0224f670.unknown_38_ = 4;
                 func_ov031_02222af0();
             }
             break;
         case 5: {
             int var7 = func_ov031_0222053c(data_ov031_022503a4);
-            data_ov031_0224f670.unknown_14_ = var7;
+            gSimpleStartState_ov031_0224f670.unknown_14_ = var7;
             func_ov031_022201cc(var2, &var1, data_ov031_022503a4, var7);
             var4 = func_ov031_02222870();
-            data_ov031_0224f670.unknown_1c_ = 6;
+            gSimpleStartState_ov031_0224f670.unknown_1c_ = 6;
             break;
         }
         case 6:
-            if (func_ov031_02222870() >= data_ov031_0224b114.unknown_c_) {
+            if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_) {
                 func_ov031_02207434(var2);
                 var3 = -4;
                 var6 = 1;
                 break;
             }
             if (func_ov031_022072d0(var2, data_ov031_022503a4, 0x800, 4, &var1) > 0 &&
-                func_ov031_022204ec(data_ov031_022503a4, 3, data_ov031_0224fba4, data_ov031_0224fb30) != 0) {
+                func_ov031_022204ec(data_ov031_022503a4, 3, gSimpleStartMessageBody_ov031_0224fba4, data_ov031_0224fb30) != 0) {
                 int var8;
                 int var9;
-                const Struct_ov031_0224fb40* var10 = func_ov031_02220298(data_ov031_0224fba4, &var8, &var9);
+                const Struct_ov031_0224fb40* var10 = func_ov031_02220298(gSimpleStartMessageBody_ov031_0224fba4, &var8, &var9);
                 if (var8 == 0x101) {
                     unsigned int var11 = func_ov031_02222870();
                     data_ov031_0224fb40 = *var10;
                     func_ov031_02222848(data_ov031_0224fb48, &var11, 4);
                     var5 = 0;
-                    data_ov031_0224f670.unknown_1c_ = 7;
-                    data_ov031_0224f670.unknown_38_ = 5;
-                    data_ov031_0224b114.unknown_c_ = -1;
+                    gSimpleStartState_ov031_0224f670.unknown_1c_ = 7;
+                    gSimpleStartState_ov031_0224f670.unknown_38_ = 5;
+                    gSimpleStartParameters_ov031_0224b114.unknown_c_ = -1;
                     func_ov031_02222af0();
                 } else if (var8 == 0x102) {
                     break;
                 }
             } else if (func_ov031_02222870() >= var4 + 1000) {
-                data_ov031_0224f670.unknown_1c_ = 5;
+                gSimpleStartState_ov031_0224f670.unknown_1c_ = 5;
             }
             break;
         case 7: {
-            data_ov031_0224f670.unknown_34_ = func_ov031_022203f0(data_ov031_0224fba4, 0x102, data_ov031_0224fb48, 8);
-            int var12 = func_ov031_022202cc(data_ov031_022503a4, 4, data_ov031_0224fba4, data_ov031_0224f670.unknown_34_, data_ov031_0224fb30);
-            data_ov031_0224f670.unknown_14_ = var12;
+            gSimpleStartState_ov031_0224f670.unknown_34_ = func_ov031_022203f0(gSimpleStartMessageBody_ov031_0224fba4, 0x102, data_ov031_0224fb48, 8);
+            int var12 = func_ov031_022202cc(data_ov031_022503a4, 4, gSimpleStartMessageBody_ov031_0224fba4, gSimpleStartState_ov031_0224f670.unknown_34_, data_ov031_0224fb30);
+            gSimpleStartState_ov031_0224f670.unknown_14_ = var12;
             func_ov031_022201cc(var2, &var1, data_ov031_022503a4, var12);
             var4 = func_ov031_02222870();
-            __builtin__clear(&data_ov031_0224f8c4, sizeof(data_ov031_0224f8c4));
-            data_ov031_0224f670.unknown_1c_ = 8;
+            __builtin__clear(&gSimpleStartReceivedSettings_ov031_0224f8c4, sizeof(gSimpleStartReceivedSettings_ov031_0224f8c4));
+            gSimpleStartState_ov031_0224f670.unknown_1c_ = 8;
             break;
         }
         case 8:
             if (func_ov031_022072d0(var2, data_ov031_022503a4, 0x800, 4, &var1) > 0 &&
-                (data_ov031_0224f670.unknown_34_ = func_ov031_022204ec(data_ov031_022503a4, 5, data_ov031_0224fba4, &data_ov031_0224fb40)) != 0 &&
-                func_ov031_022206e0(data_ov031_0224fba4) != 0) {
-                if (data_ov031_0224f9b0.unknown_14_) data_ov031_0224f670.unknown_0_ = 1;
-                else data_ov031_0224f670.unknown_0_ = 0;
+                (gSimpleStartState_ov031_0224f670.unknown_34_ = func_ov031_022204ec(data_ov031_022503a4, 5, gSimpleStartMessageBody_ov031_0224fba4, &data_ov031_0224fb40)) != 0 &&
+                func_ov031_022206e0(gSimpleStartMessageBody_ov031_0224fba4) != 0) {
+                if (data_ov031_0224f9b0.unknown_14_) gSimpleStartState_ov031_0224f670.unknown_0_ = 1;
+                else gSimpleStartState_ov031_0224f670.unknown_0_ = 0;
                 var5 = 0;
-                data_ov031_0224f670.unknown_1c_ = 9;
+                gSimpleStartState_ov031_0224f670.unknown_1c_ = 9;
             } else if (func_ov031_02222870() >= var4 + 1000) {
                 if (++var5 >= 10) {
                     func_ov031_02207434(var2);
                     var3 = -2;
                     var6 = 1;
                 } else {
-                    data_ov031_0224f670.unknown_1c_ = 7;
+                    gSimpleStartState_ov031_0224f670.unknown_1c_ = 7;
                 }
             }
             break;
         case 9:
-            data_ov031_0224f670.unknown_34_ = func_ov031_022203f0(data_ov031_0224fba4, 0x301, &DuplicatePool::data_ov031_0224f670.unknown_0_, 1);
-            data_ov031_0224f670.unknown_14_ = func_ov031_022202cc(data_ov031_022503a4, 6, data_ov031_0224fba4, data_ov031_0224f670.unknown_34_, &data_ov031_0224fb40);
+            gSimpleStartState_ov031_0224f670.unknown_34_ = func_ov031_022203f0(gSimpleStartMessageBody_ov031_0224fba4, 0x301, &DuplicatePool::gSimpleStartState_ov031_0224f670.unknown_0_, 1);
+            gSimpleStartState_ov031_0224f670.unknown_14_ = func_ov031_022202cc(data_ov031_022503a4, 6, gSimpleStartMessageBody_ov031_0224fba4, gSimpleStartState_ov031_0224f670.unknown_34_, &data_ov031_0224fb40);
             if (func_ov031_0221f994() != 7) {
                 var4 = func_ov031_02222870() + 1000;
                 var5 = 10;
-                data_ov031_0224f670.unknown_1c_ = 10;
+                gSimpleStartState_ov031_0224f670.unknown_1c_ = 10;
             } else {
-                func_ov031_022201cc(var2, &var1, data_ov031_022503a4, data_ov031_0224f670.unknown_14_);
+                func_ov031_022201cc(var2, &var1, data_ov031_022503a4, gSimpleStartState_ov031_0224f670.unknown_14_);
                 var4 = func_ov031_02222870();
-                data_ov031_0224f670.unknown_1c_ = 10;
+                gSimpleStartState_ov031_0224f670.unknown_1c_ = 10;
             }
             break;
         case 10:
@@ -221,13 +221,13 @@ extern "C" THUMB int func_ov031_02220af0() {
                     var6 = 1;
                     var3 = func_ov031_02220968();
                 } else {
-                    data_ov031_0224f670.unknown_1c_ = 9;
+                    gSimpleStartState_ov031_0224f670.unknown_1c_ = 9;
                 }
             }
             break;
         }
     }
     if (var2 != 0) func_ov031_02207434(var2);
-    if (data_ov031_0224f670.unknown_10_) var3 = -8;
+    if (gSimpleStartState_ov031_0224f670.unknown_10_) var3 = -8;
     return var3;
 }

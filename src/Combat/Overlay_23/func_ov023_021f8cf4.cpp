@@ -5,7 +5,7 @@
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 
-extern int data_ov023_021fff24;
+extern int gMenuDirectionRepeatTimer_ov023_021fff24;
 
 struct Struct_ov023_021f8cf4 {
     char unknown_0_[0x4];
@@ -82,7 +82,7 @@ extern "C" ARM int func_ov023_021f8cf4(struct Struct_ov023_021f8cf4* arg0, void*
     var3[14] = 0;
     var3[15] = 0;
 
-    data_ov023_021fff24 = 0x1f4;
+    gMenuDirectionRepeatTimer_ov023_021fff24 = 0x1f4;
 
     var3[16] = 0;
 

@@ -18,12 +18,12 @@ struct Struct_ov027_021e33ec_3 {
 	void *unknown_0_;
 };
 
-extern struct Struct_ov027_021e33ec_3 data_ov027_021e33ec;
+extern struct Struct_ov027_021e33ec_3 gMultibootParent_ov027_021e33ec;
 
 // USA: func_ov027_021d96c4
 extern "C" ARM void func_ov027_021d96c4(unsigned char arg0, int arg1) {
 	struct Struct_ov027_021d96c4 var0;
 	var0.unknown_0_ = arg0;
-	func_ov027_021dd638(&var0, data_ov027_021e33ec.unknown_0_);
-	func_ov027_021dab00(6, arg1, data_ov027_021e33ec.unknown_0_);
+	func_ov027_021dd638(&var0, gMultibootParent_ov027_021e33ec.unknown_0_);
+	func_ov027_021dab00(6, arg1, gMultibootParent_ov027_021e33ec.unknown_0_);
 }

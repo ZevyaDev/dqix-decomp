@@ -71,7 +71,7 @@ struct Struct_ov006_021576a0_5 {
     unsigned short unknown_394_;
 };
 extern "C" {
-extern unsigned short data_ov006_0215fffe[];
+extern unsigned short gKrakPotItemListCapacities_ov006_0215fffe[];
 extern unsigned int data_ov006_02160054[];
 void* memcpy(void*, const void*, unsigned int);
 void* memset(void*, int, unsigned int);
@@ -85,7 +85,7 @@ void func_020ac234(Struct_ov006_021576a0_2*);
 extern "C" ARM void func_ov006_021576a0(Struct_ov006_021576a0_5* arg0, SafeAllocator* arg1, void* arg2)
 {
     unsigned short var0[9];
-    memcpy(var0, data_ov006_0215fffe, 0x12);
+    memcpy(var0, gKrakPotItemListCapacities_ov006_0215fffe, 0x12);
     arg0->unknown_48_ = (short**)arg1->Allocate(0x24);
     arg0->unknown_4c_ = (unsigned char**)arg1->Allocate(0x24);
     arg0->unknown_50_ = (unsigned short*)arg1->Allocate(0x12);

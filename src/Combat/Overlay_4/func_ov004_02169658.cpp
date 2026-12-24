@@ -68,7 +68,7 @@ struct Struct_ov004_02169658_2 {
     short unknown_1be_;
 };
 
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" Struct_ov004_02169658_3* func_ov023_021f6524(void* arg0, int arg1);
 extern "C" Struct_ov004_02169658_3* func_ov004_02168a6c(void* arg0, int arg1);
 extern "C" Struct_ov004_02169658_3* func_ov004_02168a38(void* arg0, int arg1);
@@ -88,8 +88,8 @@ extern "C" int func_ov023_021f6680(void* arg0, int arg1);
 #endif
 extern "C" void func_ov004_02169b4c(void* arg0);
 
-extern struct Struct_ov004_021700e0 data_ov004_021700e0;
-extern struct Struct_ov004_02169658* data_ov004_02171030;
+extern struct Struct_ov004_021700e0 gBattleRecordsSpritePosition_ov004_021700e0;
+extern struct Struct_ov004_02169658* gBattleRecordsMenu_ov004_02171030;
 
 // USA: func_ov004_02169658
 extern "C" ARM int func_ov004_02169658(struct Struct_ov004_02169658_2* arg0) {
@@ -129,9 +129,9 @@ extern "C" ARM int func_ov004_02169658(struct Struct_ov004_02169658_2* arg0) {
     var8->inline_ov004_02169658_29(0);
     var8->inline_ov004_02169658_11(0);
     Struct_ov004_02169658_3* var9 = func_ov004_02168ad4(arg0, 2);
-    struct Struct_ov004_021700e0 var10 = data_ov004_021700e0;
+    struct Struct_ov004_021700e0 var10 = gBattleRecordsSpritePosition_ov004_021700e0;
     var9->inline_ov004_02169658_19(&var10);
-    data_ov004_02171030->unknown_198_ = 1;
+    gBattleRecordsMenu_ov004_02171030->unknown_198_ = 1;
     func_ov004_02169b4c(arg0);
     arg0->unknown_1be_ = 0;
     return 0;

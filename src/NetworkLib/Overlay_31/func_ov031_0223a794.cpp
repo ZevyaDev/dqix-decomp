@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern unsigned char* data_ov031_02290d20;
+extern unsigned char* gConfigurationTransfer_ov031_02290d20;
 
 extern "C" int func_ov031_0223a718(void);
 extern "C" void func_ov031_0223ab6c(void);
@@ -17,7 +17,7 @@ extern "C" void func_ov031_0223a374(void);
 
 // USA: func_ov031_0223a794
 extern "C" ARM void func_ov031_0223a794(void) {
-	switch (data_ov031_02290d20[0xa90]) {
+	switch (gConfigurationTransfer_ov031_02290d20[0xa90]) {
 	case 0:
 	case 12:
 	case 13:
@@ -31,15 +31,15 @@ extern "C" ARM void func_ov031_0223a794(void) {
 	case 34:
 		break;
 	case 1: {
-		unsigned char var0 = data_ov031_02290d20[0xaac];
+		unsigned char var0 = gConfigurationTransfer_ov031_02290d20[0xaac];
 		if (var0 == 1) {
-			data_ov031_02290d20[0xaac] = 0;
+			gConfigurationTransfer_ov031_02290d20[0xaac] = 0;
 			func_ov031_0223a718();
 			break;
 		}
 		if (var0 != 2) break;
-		data_ov031_02290d20[0xaac] = 0;
-		data_ov031_02290d20[0xa90] = 0x22;
+		gConfigurationTransfer_ov031_02290d20[0xaac] = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x22;
 		break;
 	}
 	case 2:
@@ -47,10 +47,10 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		break;
 	case 3:
 		func_ov031_0223ac14();
-		data_ov031_02290d20[0xa90] = 4;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 4;
 		break;
 	case 4:
-		(*(int*)(data_ov031_02290d20 + 0xa98))++;
+		(*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa98))++;
 		func_ov031_0223ac38();
 		break;
 	case 5:
@@ -69,74 +69,74 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		func_ov031_0223aff8();
 		break;
 	case 16:
-		*(int*)(data_ov031_02290d20 + 0xa9c) = 0;
-		data_ov031_02290d20[0xa90] = 0x11;
+		*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x11;
 		break;
 	case 17: {
-		unsigned int var1 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(data_ov031_02290d20 + 0xa9c) = var1 + 1;
+		unsigned int var1 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = var1 + 1;
 		if (var1 <= 0x1e) break;
 		func_ov031_0223b010();
 		break;
 	}
 	case 18:
 		func_ov027_021dcd20();
-		*(int*)(data_ov031_02290d20 + 0xa9c) = 0;
-		data_ov031_02290d20[0xa90] = 0x16;
+		*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x16;
 		break;
 	case 19: {
-		unsigned int var2 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(data_ov031_02290d20 + 0xa9c) = var2 + 1;
+		unsigned int var2 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = var2 + 1;
 		if (var2 <= 0x1e) break;
 		if (func_ov031_02239be8() != 1) break;
 		func_ov031_0223a47c();
-		data_ov031_02290d20[0xa90] = 0x14;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x14;
 		break;
 	}
 	case 21:
 		func_ov031_0223a374();
-		*(int*)(data_ov031_02290d20 + 0xa9c) = 0;
-		data_ov031_02290d20[0xa90] = 0x16;
+		*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x16;
 		break;
 	case 22: {
-		unsigned int var3 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(data_ov031_02290d20 + 0xa9c) = var3 + 1;
+		unsigned int var3 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = var3 + 1;
 		if (var3 <= 0x1e) break;
 		if (func_ov031_02239be8() != 1) break;
 		func_ov031_0223a47c();
-		data_ov031_02290d20[0xa90] = 0x17;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x17;
 		break;
 	}
 	case 24:
 		func_ov031_0223a374();
-		*(int*)(data_ov031_02290d20 + 0xa9c) = 0;
-		data_ov031_02290d20[0xa90] = 0x19;
+		*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x19;
 		break;
 	case 25: {
-		unsigned int var4 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(data_ov031_02290d20 + 0xa9c) = var4 + 1;
+		unsigned int var4 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = var4 + 1;
 		if (var4 <= 0x1e) break;
 		if (func_ov031_02239be8() != 1) break;
 		func_ov031_0223a47c();
-		data_ov031_02290d20[0xa90] = 0x1a;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x1a;
 		break;
 	}
 	case 27:
 		func_ov031_0223a374();
-		*(int*)(data_ov031_02290d20 + 0xa9c) = 0;
-		data_ov031_02290d20[0xa90] = 0x1c;
+		*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x1c;
 		break;
 	case 28: {
-		unsigned int var5 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(data_ov031_02290d20 + 0xa9c) = var5 + 1;
+		unsigned int var5 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = var5 + 1;
 		if (var5 <= 0x1e) break;
 		if (func_ov031_02239be8() == 1) {
 			func_ov031_0223a47c();
-			data_ov031_02290d20[0xa90] = 0x1d;
+			gConfigurationTransfer_ov031_02290d20[0xa90] = 0x1d;
 			break;
 		}
 		{
-			unsigned int var6 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
+			unsigned int var6 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
 			if (var6 % 30 != 1) break;
 			if (var6 <= 0x37) break;
 			func_ov031_0223a374();
@@ -145,16 +145,16 @@ extern "C" ARM void func_ov031_0223a794(void) {
 	}
 	case 32:
 		func_ov031_0223a374();
-		*(int*)(data_ov031_02290d20 + 0xa9c) = 0;
-		data_ov031_02290d20[0xa90] = 0x21;
+		*(int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = 0;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x21;
 		break;
 	case 33: {
-		unsigned int var7 = *(unsigned int*)(data_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(data_ov031_02290d20 + 0xa9c) = var7 + 1;
+		unsigned int var7 = *(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gConfigurationTransfer_ov031_02290d20 + 0xa9c) = var7 + 1;
 		if (var7 <= 0x1e) break;
 		if (func_ov031_02239be8() != 1) break;
 		func_ov031_0223a47c();
-		data_ov031_02290d20[0xa90] = 0x22;
+		gConfigurationTransfer_ov031_02290d20[0xa90] = 0x22;
 		break;
 	}
 	case 30:

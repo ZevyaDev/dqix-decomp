@@ -60,9 +60,9 @@ extern "C" void func_ov031_02238a88(int arg0);
 extern "C" void* func_ov027_021d8a68(int arg0);
 extern "C" void func_020c9be0(void);
 
-extern struct Struct_ov031_02238de4_5* data_ov031_02290d14;
-#define sMbpState (data_ov031_02290d14->unknown_0_)
-#define sChildInfo (data_ov031_02290d14->unknown_e_)
+extern struct Struct_ov031_02238de4_5* gDownloadPlayState_ov031_02290d14;
+#define sMbpState (gDownloadPlayState_ov031_02290d14->unknown_0_)
+#define sChildInfo (gDownloadPlayState_ov031_02290d14->unknown_e_)
 
 // USA: func_ov031_02238de4
 extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, void* arg2) {
@@ -153,13 +153,13 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 			func_ov031_02239108(0);
 		}
 		{
-			struct Struct_ov031_02238de4_5* var8 = data_ov031_02290d14;
+			struct Struct_ov031_02238de4_5* var8 = gDownloadPlayState_ov031_02290d14;
 			if (var8->unknown_1b144_ != NULL) {
 				var8->unknown_1b144_ = NULL;
 			}
 		}
 		{
-			struct Struct_ov031_02238de4_5* var9 = data_ov031_02290d14;
+			struct Struct_ov031_02238de4_5* var9 = gDownloadPlayState_ov031_02290d14;
 			if (var9->unknown_1b140_ != NULL) {
 				var9->unknown_1b140_ = NULL;
 			}

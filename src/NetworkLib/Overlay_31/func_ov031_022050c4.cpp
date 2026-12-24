@@ -7,7 +7,7 @@ struct Struct_ov031_0224e200 {
 	char unknown_1c_[4];
 	int unknown_20_;
 };
-extern Struct_ov031_0224e200 data_ov031_0224e200;
+extern Struct_ov031_0224e200 gSocketCommandMemory_ov031_0224e200;
 
 struct Struct_ov031_022050c4 {
 	char unknown_0_[0x1c];
@@ -17,8 +17,8 @@ extern void* gIPStackConfig_ov031_022496a4;
 
 // USA: func_ov031_022050c4
 extern "C" ARM int func_ov031_022050c4(void) {
-	if (data_ov031_0224e200.unknown_20_ < data_ov031_0224e200.unknown_18_) return -1;
-	((Struct_ov031_022050c4*)gIPStackConfig_ov031_022496a4)->unknown_1c_(data_ov031_0224e200.unknown_0_);
-	data_ov031_0224e200.unknown_0_ = 0;
+	if (gSocketCommandMemory_ov031_0224e200.unknown_20_ < gSocketCommandMemory_ov031_0224e200.unknown_18_) return -1;
+	((Struct_ov031_022050c4*)gIPStackConfig_ov031_022496a4)->unknown_1c_(gSocketCommandMemory_ov031_0224e200.unknown_0_);
+	gSocketCommandMemory_ov031_0224e200.unknown_0_ = 0;
 	return 0;
 }

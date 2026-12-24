@@ -15,7 +15,7 @@ struct Struct_ov017_021d8438_3 {
 };
 struct Struct_ov017_021d7c54_2 { signed char unknown_0_; signed char unknown_1_; };
 extern Struct_ov017_021d8438_3 gTalkScriptState_ov017_021d8438;
-extern Struct_ov017_021d7c54_2 data_ov017_021d7c54;
+extern Struct_ov017_021d7c54_2 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 struct FlagManager_0205faf4_3;
 struct Struct_0205faf4_4;
 struct FlagManager_0205faf4_13;
@@ -33,12 +33,12 @@ static inline int inline_ov017_021b9e30(FlagManager_0205faf4_3* arg0, int arg1, 
 extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
     if (gTalkScriptState_ov017_021d8438.unknown_10_) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_1_) return 1;
-    if (data_ov017_021d7c54.unknown_1_ > -1) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
     FlagManager_0205faf4_3* var0 = func_0205ec34(GameState::GetInstance());
     int var1 = arg0->ToInt();
     if (!func_0206e31c((int)var0, var1)) return 1;
-    if (data_ov017_021d7c54.unknown_0_ != var1 && data_ov017_021d7c54.unknown_0_ > -1 && !inline_ov017_021b9e30(var0, var1, 1) && !inline_ov017_021b9e30(var0, var1, 2)) {
-        if (!inline_ov017_021b9e30(var0, data_ov017_021d7c54.unknown_0_, 3) || !inline_ov017_021b9e30(var0, var1, 3) || data_ov017_021d7c54.unknown_0_ > var1) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ != var1 && gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ > -1 && !inline_ov017_021b9e30(var0, var1, 1) && !inline_ov017_021b9e30(var0, var1, 2)) {
+        if (!inline_ov017_021b9e30(var0, gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_, 3) || !inline_ov017_021b9e30(var0, var1, 3) || gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ > var1) return 1;
     }
     Script::Parameter* var2 = arg0 + 1;
     arg0 += 2;
@@ -73,6 +73,6 @@ extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
     int var4 = arg0->ToInt();
     const char* var5 = arg0[1].ToString();
     if (!var5) return 0;
-    if (func_ov017_021b9bcc(var4, var5)) data_ov017_021d7c54.unknown_0_ = var1;
+    if (func_ov017_021b9bcc(var4, var5)) gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = var1;
     return 1;
 }

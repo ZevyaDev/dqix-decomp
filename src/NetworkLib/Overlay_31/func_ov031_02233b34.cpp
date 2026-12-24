@@ -6,7 +6,7 @@
 
 
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
-extern "C" void func_020ca408(void* src, void* dst, int size);
+extern "C" void func_020ca408(void* arg0, void* arg1, int arg2);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" int func_ov031_02212d40(void* arg0);
 extern "C" void func_ov031_02213204(int arg0, void* arg1);
@@ -20,7 +20,7 @@ struct Struct_ov031_02290cd0_2 {
 	unsigned char unknown_1_[3];
 	int unknown_4_;
 };
-extern Struct_ov031_02290cd0_2 data_ov031_02290cd0;
+extern Struct_ov031_02290cd0_2 gConnectionTestPage_ov031_02290cd0;
 
 // USA: func_ov031_02233b34
 extern "C" ARM void func_ov031_02233b34(void) {
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov031_02233b34(void) {
 	}
 
 	int var3 = func_ov031_02212d40(var1);
-	data_ov031_02290cd0.unknown_4_ = var3;
+	gConnectionTestPage_ov031_02290cd0.unknown_4_ = var3;
 	if (var3 != 0 && var2 == 0) {
 		func_ov031_02213204(var0[0xf4], var0);
 	}

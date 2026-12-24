@@ -13,12 +13,12 @@ extern "C" {
     void func_ov027_021db154(int, int, int);
 }
 
-extern Struct_ov027_021dd940_4 data_ov027_021dd940;
+extern Struct_ov027_021dd940_4 gMultibootHostInfoSender_ov027_021dd940;
 
 // USA: func_ov027_021dae40
 extern "C" ARM void func_ov027_021dae40(int arg0, int arg1, int arg2) {
     for (;;) {
-        switch (data_ov027_021dd940.unknown_24_) {
+        switch (gMultibootHostInfoSender_ov027_021dd940.unknown_24_) {
             case 0:
             case 1:
                 if (func_ov027_021daecc() == 0)

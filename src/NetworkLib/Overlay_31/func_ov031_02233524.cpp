@@ -6,7 +6,7 @@ struct Struct_ov031_02233524 { unsigned short unknown_0_; unsigned short unknown
 struct Struct_ov031_02249198_2 { Struct_ov031_02233524 unknown_0_[4]; };
 struct Struct_ov031_02290cc8_3 { unsigned char unknown_0_; signed char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; int unknown_4_; };
 extern Struct_ov031_02249158 data_ov031_02249158[];
-extern Struct_ov031_02249198_2 data_ov031_02249198[];
+extern Struct_ov031_02249198_2 gSetupMethodCursorPositions_ov031_02249198[];
 extern Struct_ov031_02249198_2 data_ov031_0224919a[];
 extern Struct_ov031_02249198_2 data_ov031_0224919c[];
 extern Struct_ov031_02249198_2 data_ov031_0224919e[];
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_02233524(void) {
             SetButtonBarChoice_ov031_02222e20(1);
             gSetupMethodPage_ov031_02290cc8.unknown_1_ = var0;
             ShowCornerCursor_ov031_022237dc(
-                data_ov031_02249198[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
+                gSetupMethodCursorPositions_ov031_02249198[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
                 data_ov031_0224919c[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
                 data_ov031_0224919a[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_,
                 data_ov031_0224919e[func_ov031_02227570(1)].unknown_0_[gSetupMethodPage_ov031_02290cc8.unknown_1_].unknown_0_);

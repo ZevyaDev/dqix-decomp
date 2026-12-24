@@ -14,12 +14,12 @@ struct Struct_ov031_02222af0 {
     int unknown_8_;
 };
 
-extern Struct_ov031_0224f670_21 data_ov031_0224f670;
+extern Struct_ov031_0224f670_21 gSimpleStartState_ov031_0224f670;
 extern "C" THUMB void func_ov031_02222aa4(Struct_ov031_02222af0* arg0);
 
 // USA: func_ov031_02222af0
 extern "C" THUMB void func_ov031_02222af0(void) {
     Struct_ov031_02222af0 var0;
     func_ov031_02222aa4(&var0);
-    data_ov031_0224f670.unknown_7c_(&var0);
+    gSimpleStartState_ov031_0224f670.unknown_7c_(&var0);
 }

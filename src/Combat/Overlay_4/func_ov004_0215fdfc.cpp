@@ -105,7 +105,7 @@ extern "C" void func_ov004_0215fa1c();
 extern int data_ov004_0216fe5c[];
 #endif
 extern int data_ov004_02170854[];
-extern unsigned char data_ov004_02170838[];
+extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
 extern unsigned char data_ov004_02170845[];
 extern unsigned char data_ov004_02170b90[];
 
@@ -219,8 +219,8 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
         if (var11 == data_ov004_02170854[data_ov004_021707e8.unknown_8_]) break;
     }
     for (int var16 = 0; var16 < 13; var16++) {
-        if (func_ov004_0215eb20(var1, data_ov004_02170854[var16]) != 0) data_ov004_02170838[var16] = 1;
-        else data_ov004_02170838[var16] = 0;
+        if (func_ov004_0215eb20(var1, data_ov004_02170854[var16]) != 0) gUnlockedVocationFlags_ov004_02170838[var16] = 1;
+        else gUnlockedVocationFlags_ov004_02170838[var16] = 0;
 #if defined(jpn)
         if (func_ov004_0215eb20(var1, data_ov004_021705c4[var16]) != 0) data_ov004_021710d5[var16] = 1;
         else data_ov004_021710d5[var16] = 0;

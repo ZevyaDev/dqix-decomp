@@ -53,9 +53,9 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 
 extern Struct_ov001_02165880_51 data_ov001_02165880;
-extern Struct_ov001_02164d14_3 data_ov001_02164d14;
+extern Struct_ov001_02164d14_3 gTimeOfDayDurations_ov001_02164d14;
 extern int data_ov001_02164a30[];
-extern int data_ov001_02164d44[];
+extern int gEquipmentObjectIndices_ov001_02164d44[];
 
 // USA: func_ov001_02162db0
 extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
@@ -82,15 +82,15 @@ extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
 
     if (!(data_ov001_02165880.unknown_18_ & 1)) {
         int var8 = var5 * 0xc;
-        data_ov001_02164d14.unknown_30_ = var5;
-        data_ov001_02164d14.unknown_34_[0] = var8 + 0x13;
-        data_ov001_02164d14.unknown_34_[1] = var8 + 0x14;
-        data_ov001_02164d14.unknown_34_[2] = var8 + 0x15;
-        data_ov001_02164d14.unknown_34_[3] = var8 + 0x17;
-        data_ov001_02164d14.unknown_34_[4] = var8 + 0x19;
-        data_ov001_02164d14.unknown_34_[5] = var8 + 0x1b;
-        data_ov001_02164d14.unknown_34_[6] = var8 + 0x1c;
-        data_ov001_02164d14.unknown_34_[7] = var8 + 0x1d;
+        gTimeOfDayDurations_ov001_02164d14.unknown_30_ = var5;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[0] = var8 + 0x13;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[1] = var8 + 0x14;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[2] = var8 + 0x15;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[3] = var8 + 0x17;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[4] = var8 + 0x19;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[5] = var8 + 0x1b;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[6] = var8 + 0x1c;
+        gTimeOfDayDurations_ov001_02164d14.unknown_34_[7] = var8 + 0x1d;
         data_ov001_02165880.unknown_18_ |= 1;
     }
 
@@ -105,7 +105,7 @@ extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
     var3 = GetGameResources();
     var4 = (Struct_ov001_02162db0_3*)var3->unknown_ptr_array_371c[6];
     GetParty_02010828(var0);
-    var0->GetGameObjectByIndex(data_ov001_02164d44[var6]);
+    var0->GetGameObjectByIndex(gEquipmentObjectIndices_ov001_02164d44[var6]);
 
     if (var2 == 0) {
         var4->unknown_182_ = -1;

@@ -70,11 +70,11 @@ extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int menu, int id, short page, short pageCount);
 
-extern struct Struct_ov004_0216a610_3* data_ov004_02171030;
+extern struct Struct_ov004_0216a610_3* gBattleRecordsMenu_ov004_02171030;
 
 // USA: func_ov004_0216a610
 extern "C" ARM int func_ov004_0216a610(void* arg0) {
-    struct Struct_ov004_0216a610_2* var0 = data_ov004_02171030->unknown_190_;
+    struct Struct_ov004_0216a610_2* var0 = gBattleRecordsMenu_ov004_02171030->unknown_190_;
     if (var0 == 0) {
         return 0;
     }
@@ -92,7 +92,7 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
 #if defined(jpn)
             var5->unknown_20_ = var9->unknown_6_;
 #else
-            char* var10 = data_ov004_02171030->unknown_0_[var4];
+            char* var10 = gBattleRecordsMenu_ov004_02171030->unknown_0_[var4];
             func_02042764(var9->unknown_6_, var10, 1);
             var5->unknown_20_ = var10;
 #endif

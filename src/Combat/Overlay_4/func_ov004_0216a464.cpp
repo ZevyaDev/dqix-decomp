@@ -36,7 +36,7 @@ extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* men
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
 struct StringList_02072a68_2 { struct StringListEntry_02072a68* unknown_0_; short capacity_4_; };
-extern void* data_ov004_02171030;
+extern void* gBattleRecordsMenu_ov004_02171030;
 
 struct Struct_ov004_0216a464 {
     unsigned char unknown_0_[6];
@@ -55,7 +55,7 @@ struct Struct_ov004_0216a464_2 {
 
 // USA: func_ov004_0216a464
 extern "C" ARM int func_ov004_0216a464(void* arg0) {
-    if (!*(void**)((char*)data_ov004_02171030 + Enum_ov004_0216a464_400)) return 0;
+    if (!*(void**)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_0216a464_400)) return 0;
 
     void* var0 = func_ov023_021f6524(arg0, 0x64);
     StringList_02072a68_2* var1 = func_ov004_02168b08(arg0, 3);
@@ -65,14 +65,14 @@ extern "C" ARM int func_ov004_0216a464(void* arg0) {
 
     GameResources* var3 = GetGameResources();
     var0 = var3->unknown_ptr_array_3afc[34];
-    Struct_ov004_0216a464_2* var4 = *(Struct_ov004_0216a464_2**)((char*)data_ov004_02171030 + Enum_ov004_0216a464_400);
+    Struct_ov004_0216a464_2* var4 = *(Struct_ov004_0216a464_2**)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_0216a464_400);
 
     Struct_ov004_0216a464* var5 = var4->unknown_4_;
     int var6;
     for (var6 = 0; var6 < 16; var5++, var6++) {
         if (!var5->unknown_13_6_) {
             memcpy(var5, (char*)var0 + 0x28, sizeof(*var5));
-            Struct_ov004_0216a464_2* var7 = *(Struct_ov004_0216a464_2**)((char*)data_ov004_02171030 + Enum_ov004_0216a464_400);
+            Struct_ov004_0216a464_2* var7 = *(Struct_ov004_0216a464_2**)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_0216a464_400);
             ++var7->unknown_0_;
             break;
         }

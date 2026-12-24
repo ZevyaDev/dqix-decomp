@@ -26,7 +26,7 @@ struct Struct_0204a4ac_2 {
     int unknown_25c_;
 };
 
-extern struct Struct_02107870 data_02107870[3];
+extern struct Struct_02107870 gCameraTrackedBoneMatrices_02107870[3];
 extern struct Struct_02107870 data_021078a8;
 extern struct Struct_02107870 data_021078e0;
 
@@ -45,15 +45,15 @@ extern "C" ARM void func_0204a4ac(struct Struct_0204a4ac_2* arg0) {
     if (arg0->unknown_25c_ == -1) arg0->unknown_25c_ = ((Model3D*)var0)->GetBoneIndex(arg0->unknown_244_);
 
     if (arg0->unknown_258_ >= 0) {
-        data_02107870[0].unknown_0_ = arg0->unknown_254_;
-        ((Object3D*)arg0->unknown_21c_)->TrackBone((Object3D::TrackedBoneMatrix*)&data_02107870[0]);
+        gCameraTrackedBoneMatrices_02107870[0].unknown_0_ = arg0->unknown_254_;
+        ((Object3D*)arg0->unknown_21c_)->TrackBone((Object3D::TrackedBoneMatrix*)&gCameraTrackedBoneMatrices_02107870[0]);
     }
     if (arg0->unknown_258_ >= 0) {
-        data_02107870[1].unknown_0_ = arg0->unknown_258_;
+        gCameraTrackedBoneMatrices_02107870[1].unknown_0_ = arg0->unknown_258_;
         ((Object3D*)arg0->unknown_21c_)->TrackBone((Object3D::TrackedBoneMatrix*)&data_021078a8);
     }
     if (arg0->unknown_25c_ >= 0) {
-        data_02107870[2].unknown_0_ = arg0->unknown_25c_;
+        gCameraTrackedBoneMatrices_02107870[2].unknown_0_ = arg0->unknown_25c_;
         ((Object3D*)arg0->unknown_21c_)->TrackBone((Object3D::TrackedBoneMatrix*)&data_021078e0);
     }
 }

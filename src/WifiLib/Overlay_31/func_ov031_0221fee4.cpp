@@ -47,8 +47,8 @@ struct Struct_ov031_0224fb20 {
     unsigned char unknown_0_[6];
 };
 
-extern Struct_ov031_0224f670 data_ov031_0224f670;
-extern Struct_ov031_0224b114 data_ov031_0224b114;
+extern Struct_ov031_0224f670 gSimpleStartState_ov031_0224f670;
+extern Struct_ov031_0224b114 gSimpleStartParameters_ov031_0224b114;
 extern char data_ov031_0224fb80[];
 extern Struct_ov031_0224fb20 data_ov031_0224fb20;
 
@@ -78,17 +78,17 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
     char var8[0x20];
     Alarm var9;
 
-    var4 = data_ov031_0224f670.unknown_70_ * sizeof(Struct_ov031_0221fd18_2) + sizeof(Struct_ov031_0221fd18);
+    var4 = gSimpleStartState_ov031_0224f670.unknown_70_ * sizeof(Struct_ov031_0221fd18_2) + sizeof(Struct_ov031_0221fd18);
     var5 = func_ov031_0222288c(1, var4);
     if (NULL == var5 || (var6 = func_ov031_0222288c(1, var4)) == NULL)
         goto cleanup;
 
-    for (var1 = 0; var1 < 30 && 0 == data_ov031_0224f670.unknown_10_; var1++) {
+    for (var1 = 0; var1 < 30 && 0 == gSimpleStartState_ov031_0224f670.unknown_10_; var1++) {
         unsigned int var10;
         unsigned int var11;
         Struct_ov031_0220ec04_3* var12;
 
-        if (func_ov031_02222870() >= data_ov031_0224b114.unknown_c_)
+        if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_)
             break;
         if (func_ov031_0221f6dc(0, 0, 0, (unsigned)0x30bffe) == 0) {
             var0 = -2;
@@ -100,7 +100,7 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
         var0 = 0;
         do {
             SleepCurrentContext(10);
-            if (func_ov031_02222870() >= data_ov031_0224b114.unknown_c_ || 0 != data_ov031_0224f670.unknown_10_)
+            if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_ || 0 != gSimpleStartState_ov031_0224f670.unknown_10_)
                 break;
             var11 = func_ov031_0221fa20();
             if (0 != var11) {
@@ -114,7 +114,7 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
                         var10 = 0;
                         break;
                     case 5: {
-                        int var13 = func_ov031_0221f698(data_ov031_0224f670.unknown_5c_, data_ov031_0224f670.unknown_70_);
+                        int var13 = func_ov031_0221f698(gSimpleStartState_ov031_0224f670.unknown_5c_, gSimpleStartState_ov031_0224f670.unknown_70_);
                         if (var13 > var0) {
                             var0 = var13;
                             CancelAlarm(&var9);
@@ -138,14 +138,14 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
         CancelAlarm(&var9);
         while (func_ov031_0221fa20() != 0) {
         }
-        if (data_ov031_0224f670.unknown_10_ != 0)
+        if (gSimpleStartState_ov031_0224f670.unknown_10_ != 0)
             break;
         var3 = 0;
-        if (var0 >= data_ov031_0224f670.unknown_70_) {
+        if (var0 >= gSimpleStartState_ov031_0224f670.unknown_70_) {
             var0 = -6;
             goto cleanup;
         }
-        var12 = data_ov031_0224f670.unknown_5c_;
+        var12 = gSimpleStartState_ov031_0224f670.unknown_5c_;
         var2 = 0;
         if (var0 > 0) {
             for (; var2 < var0; var2++) {
@@ -166,12 +166,12 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
             }
         }
         var5->unknown_0_ = var0;
-        if (data_ov031_0224f670.unknown_38_ != 1) {
+        if (gSimpleStartState_ov031_0224f670.unknown_38_ != 1) {
             var3 = func_ov031_0221fd18(var5, var6, &var7);
             if (var3 != 0) {
                 Struct_ov031_0221fd18_2* var15 = &var5->unknown_4_[var7];
                 unsigned char* var16;
-                data_ov031_0224f670.unknown_18_ = var7;
+                gSimpleStartState_ov031_0224f670.unknown_18_ = var7;
                 strcpy(data_ov031_0224fb80, (char*)var15->unknown_4_);
                 var16 = var15->unknown_28_;
                 data_ov031_0224fb20.unknown_0_[0] = var16[0];
@@ -185,12 +185,12 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
             }
         }
         memcpy(var6, var5, var4);
-        data_ov031_0224f670.unknown_38_ = 2;
+        gSimpleStartState_ov031_0224f670.unknown_38_ = 2;
         func_ov031_02222af0();
     }
-    if (var1 >= 30 || func_ov031_02222870() > data_ov031_0224b114.unknown_c_)
+    if (var1 >= 30 || func_ov031_02222870() > gSimpleStartParameters_ov031_0224b114.unknown_c_)
         var0 = -3;
-    else if (data_ov031_0224f670.unknown_10_ != 0)
+    else if (gSimpleStartState_ov031_0224f670.unknown_10_ != 0)
         var0 = -8;
     else
         var0 = 1;

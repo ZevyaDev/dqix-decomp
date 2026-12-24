@@ -5,7 +5,7 @@
 
 struct Struct_ov031_0223883c { char* unknown_0_; };
 
-extern void* data_ov031_02290d14;
+extern void* gDownloadPlayState_ov031_02290d14;
 extern "C" int func_ov027_021d9e1c(NitroVM* arg0);
 extern "C" int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned int arg2);
 extern "C" int func_ov027_021da38c(Struct_ov031_0223883c* arg0, void* arg1);
@@ -27,11 +27,11 @@ extern "C" ARM int func_ov031_0223883c(Struct_ov031_0223883c* arg0) {
 	}
 
 	if (func_ov027_021d9e1c(var1) != 0) {
-		*(void**)((char*)data_ov031_02290d14 + 0x1b000 + 0x144) = (char*)data_ov031_02290d14 + 0x2c;
-		void* var3 = *(void**)((char*)data_ov031_02290d14 + 0x1b000 + 0x144);
+		*(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144) = (char*)gDownloadPlayState_ov031_02290d14 + 0x2c;
+		void* var3 = *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144);
 		if (var3 != NULL) {
 			if (func_ov027_021d9e9c(var1, var3, 0x10000) != 0) {
-				if (func_ov027_021da38c(arg0, *(void**)((char*)data_ov031_02290d14 + 0x1b000 + 0x144)) != 0) {
+				if (func_ov027_021da38c(arg0, *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144)) != 0) {
 					var2 = 1;
 				}
 			}

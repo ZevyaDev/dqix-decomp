@@ -7,7 +7,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_021638cc* value);
 extern "C" void func_0205ebb4(void* arg0, void* arg1, int arg2);
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 
-extern int data_ov001_02165958[16];
+extern int gEventScriptSoundHandles_ov001_02165958[16];
 extern int gSoundEffectManager_02108760;
 
 // USA: func_ov001_021638cc
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov001_021638cc(Struct_ov001_021638cc* arg0, int arg1) {
     if ((unsigned int)var0 >= 0x10) {
         return 0;
     }
-    int* var1 = &data_ov001_02165958[var0];
+    int* var1 = &gEventScriptSoundHandles_ov001_02165958[var0];
     if (*var1 == 0) {
         return 0;
     }

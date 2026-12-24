@@ -36,7 +36,7 @@ struct Struct_020bc9d0_2 {
     unsigned char unknown_4c_[16];
 };
 
-extern Struct_0210fcf4 data_0210fcf4[16];
+extern Struct_0210fcf4 gSoundStreamChannels_0210fcf4[16];
 extern SignedAllocatorList data_0210fca8;
 
 // USA: func_020bc9d0
@@ -65,7 +65,7 @@ extern "C" ARM int func_020bc9d0(Struct_020bc9d0_2* arg0, int arg1, void* arg2, 
 
     for (var4 = 0; var4 < arg0->unknown_48_; var4++) {
         var3 = arg0->unknown_4c_[var4];
-        var0 = &data_0210fcf4[var3];
+        var0 = &gSoundStreamChannels_0210fcf4[var3];
         var0->unknown_0_ = (unsigned char*)arg2 + arg0->unknown_28_ * var4;
         var0->unknown_4_ = 0;
         func_020d2038(var3, arg1, (int)var0->unknown_0_, 1, 0, (int)(arg0->unknown_28_ >> 2), 127, 0,

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 extern char gLocalWirelessLink_021015a0;
-extern char data_021017a0;
-extern char data_02101f80;
+extern char gWirelessSendBuffer_021017a0;
+extern char gWirelessReceiveBuffer_02101f80;
 
 extern "C" void func_0202cb50();
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
@@ -47,9 +47,9 @@ extern "C" ARM void func_0202c9ac(unsigned short* arg0) {
         int var8;
         if (!(var6 != 4 && var6 != 6 && var6 != 5)) { var7 = 1; goto done0; }
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 4;
-        var8 = func_020d5898((int)func_0202cb50, (int)&data_02101f80,
+        var8 = func_020d5898((int)func_0202cb50, (int)&gWirelessReceiveBuffer_02101f80,
                                      (unsigned short)*(int*)((char*)&gLocalWirelessLink_021015a0 + 0x2c),
-                                     (int)&data_021017a0,
+                                     (int)&gWirelessSendBuffer_021017a0,
                                      (unsigned short)*(int*)((char*)&gLocalWirelessLink_021015a0 + 0x38),
                                      1);
         if (var8 == 2) { var7 = 1; goto done0; }

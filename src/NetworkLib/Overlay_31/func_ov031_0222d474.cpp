@@ -11,7 +11,7 @@ struct Struct_ov031_02248eb4_2 {
 	void (*unknown_10_)(void*);
 	void (*unknown_14_)(void*);
 };
-extern Struct_ov031_02248eb4_2 data_ov031_02248eb4;
+extern Struct_ov031_02248eb4_2 gTextEntryMessageIds_ov031_02248eb4;
 
 struct Struct_ov031_0222d474 {
 	char unknown_0_[4];
@@ -24,8 +24,8 @@ extern Struct_ov031_0222d474* gTextEntryPage_ov031_02290c94;
 // USA: func_ov031_0222d474
 extern "C" ARM void func_ov031_0222d474() {
 	void (*var0[2])(void*);
-	var0[0] = data_ov031_02248eb4.unknown_10_;
-	var0[1] = data_ov031_02248eb4.unknown_14_;
+	var0[0] = gTextEntryMessageIds_ov031_02248eb4.unknown_10_;
+	var0[1] = gTextEntryMessageIds_ov031_02248eb4.unknown_14_;
 	if (IsDialogOpen_ov031_02237eb0()) {
 		return;
 	}

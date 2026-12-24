@@ -16,7 +16,7 @@ struct Struct_ov004_0216fa7c {
     unsigned short unknown_0_[2];
 };
 extern Struct_ov004_0215482c* gWardrobeCompletion_ov004_021707c0;
-extern const Struct_ov004_0216fa7c data_ov004_0216fa7c;
+extern const Struct_ov004_0216fa7c gWardrobeSortLabelStringIds_ov004_0216fa7c;
 
 class Struct_ov004_0215482c_2 {
 public:
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov004_0215482c(void* arg0) {
 
     SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
 
-    Struct_ov004_0216fa7c var4 = data_ov004_0216fa7c;
+    Struct_ov004_0216fa7c var4 = gWardrobeSortLabelStringIds_ov004_0216fa7c;
     SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var4.unknown_0_[gWardrobeCompletion_ov004_021707c0->unknown_7c_], 0xf);
 
     int var5 = (gWardrobeCompletion_ov004_021707c0->unknown_7c_ == 0) ? 1 : 0;

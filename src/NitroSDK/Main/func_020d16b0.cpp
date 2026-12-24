@@ -48,7 +48,7 @@ inline Struct_020d16b0_2& inline_020d16b0() {
     static Struct_020d16b0_2 s;
     return s;
 }
-extern Struct_0211214c data_0211214c;
+extern Struct_0211214c gIsGBAHeaderAcknowledged_0211214c;
 extern Struct_02112180 data_02112180 __attribute__((aligned(32)));
 extern unsigned char data_02112184[0x9c];
 
@@ -64,7 +64,7 @@ extern "C" unsigned int func_020d1540(int arg0, Struct_020d135c_3* arg1);
 extern "C" {
     void func_020d14e4(unsigned short arg0, Struct_020d135c_3* arg1);
     int func_020d135c();
-    void func_020ca408(const void* src, void* dst, unsigned int length);
+    void func_020ca408(const void* arg0, void* arg1, unsigned int arg2);
     void WaitByLoop(int arg0);
 }
 
@@ -87,7 +87,7 @@ extern "C" ARM void func_020d16b0() {
     var2 = *(volatile unsigned short*)0x04000208;
     *(volatile unsigned short*)0x04000208 = 1;
 
-    func_020d14e4(data_0211214c.unknown_2_, &var0);
+    func_020d14e4(gIsGBAHeaderAcknowledged_0211214c.unknown_2_, &var0);
     {
         int var3 = (*(volatile unsigned short*)0x04000204 & 0x8000) >> 15;
         int var4[2];
@@ -101,7 +101,7 @@ extern "C" ARM void func_020d16b0() {
             (unsigned short)((*(volatile unsigned short*)0x04000204 & ~0x8000) | (var3 << 15));
         func_020d14b0(var4);
     }
-    func_020d1540(data_0211214c.unknown_2_, &var0);
+    func_020d1540(gIsGBAHeaderAcknowledged_0211214c.unknown_2_, &var0);
 
     if (*(unsigned char*)0x027fff9b || !*(unsigned char*)0x027fff9a) {
         int var5;
@@ -122,7 +122,7 @@ extern "C" ARM void func_020d16b0() {
     CleanInvalidateDataCache();
     func_020d1564(1 | ((((unsigned long)&data_02112180 - 0x02000000) >> 5) << 6));
 
-    while (data_0211214c.unknown_0_ != true) {
+    while (gIsGBAHeaderAcknowledged_0211214c.unknown_0_ != true) {
         WaitByLoop(1);
     }
 

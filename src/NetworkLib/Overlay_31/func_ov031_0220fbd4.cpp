@@ -18,7 +18,7 @@ struct Struct_ov031_0220fbd4_2
     int unknown_2c_;
     int unknown_30_;
 };
-extern Struct_ov031_0220fbd4_2* data_ov031_0224e580;
+extern Struct_ov031_0220fbd4_2* gDataTransferWorker_ov031_0224e580;
 extern "C" void func_ov031_0220fd78(int, Struct_ov031_0220fbd4_3*);
 extern "C" int func_ov031_0220fe44(int);
 extern "C" int func_ov031_0220ff78(int*);
@@ -31,12 +31,12 @@ extern "C" ARM void func_ov031_0220fbd4(void)
 {
     unsigned char var0[0x414];
     Struct_ov031_0220fbd4_3* var1 = (Struct_ov031_0220fbd4_3*)var0;
-    func_ov031_0220fd78(data_ov031_0224e580->unknown_24_->unknown_8_, var1);
+    func_ov031_0220fd78(gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_8_, var1);
     var1->unknown_0_ = 20;
     var1->unknown_4_ = 0x44535359;
     var1->unknown_8_ = 0xda;
-    var1->unknown_c_ = data_ov031_0224e580->unknown_24_->unknown_4_;
-    if ((var1->unknown_10_ = data_ov031_0224e580->unknown_30_) == 0)
+    var1->unknown_c_ = gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_4_;
+    if ((var1->unknown_10_ = gDataTransferWorker_ov031_0224e580->unknown_30_) == 0)
         return;
     if (func_ov031_0220fe44((int)func_ov031_0220ff78) != 0)
     {

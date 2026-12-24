@@ -12,8 +12,8 @@
 #endif
 
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
-extern "C" void func_020a1e54(int isPreviousReloaded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_020a1e54(int arg0);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern int gMainHeap_02114e20;
 
@@ -24,10 +24,10 @@ struct Struct_ov017_021b2c88 {
 
 // USA: func_ov017_021b2c88
 extern "C" ARM void func_ov017_021b2c88(struct Struct_ov017_021b2c88* arg0) {
-	if (data_ov017_021d840c != 0) {
+	if (gShopMenu_ov017_021d840c != 0) {
 		PopSubOverlay_020a1f4c(1);
 		func_020a1e54(1);
-		data_ov017_021d840c = 0;
+		gShopMenu_ov017_021d840c = 0;
 	}
 
 	void* var0 = arg0->unknown_c_.GetSignedAllocator();

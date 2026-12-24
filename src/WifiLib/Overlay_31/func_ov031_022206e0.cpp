@@ -15,7 +15,7 @@ struct Struct_ov031_0224f9f0 {
     int unknown_30_;
     int unknown_34_;
 };
-extern unsigned char data_ov031_0224f8c4[];
+extern unsigned char gSimpleStartReceivedSettings_ov031_0224f8c4[];
 extern Struct_ov031_0224f9c4 data_ov031_0224f9c4;
 extern Struct_ov031_0224f9f0 data_ov031_0224f9f0;
 extern char data_ov031_0224fa28[4][0x28];
@@ -55,7 +55,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
                 break;
             case 0x203: {
                 int var7 = 0;
-                unsigned char* var8 = data_ov031_0224f8c4;
+                unsigned char* var8 = gSimpleStartReceivedSettings_ov031_0224f8c4;
                 unsigned int var9 = SWAP16(*(unsigned short*)var6);
                 do {
                     *(unsigned int*)(var8 + 0x15c) = var9;
@@ -65,7 +65,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
                 break;
             }
             case 0x204: {
-                unsigned char* var10 = data_ov031_0224f8c4;
+                unsigned char* var10 = gSimpleStartReceivedSettings_ov031_0224f8c4;
                 int var11 = 0;
                 unsigned int var12 = SWAP16(*(unsigned short*)var6);
                 do {

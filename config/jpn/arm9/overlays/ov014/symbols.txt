@@ -66,9 +66,9 @@ func_ov014_021893c4 kind:function(arm,size=0x20) addr:0x0218a204
 func_ov014_021893e4 kind:function(arm,size=0x28) addr:0x0218a224
 func_ov014_0218940c kind:function(arm,size=0x24) addr:0x0218a24c
 func_ov014_02189430 kind:function(arm,size=0x38) addr:0x0218a270
-data_ov014_02189478 kind:data(any) addr:0x0218a2b8
+gButtonIconElementIds_ov014_02189478 kind:data(any) addr:0x0218a2b8
 data_ov014_0218a2c0 kind:data(any) addr:0x0218a2c0
-data_ov014_0218948c kind:data(any) addr:0x0218a2cc
+gButtonIconPressOffsets_ov014_0218948c kind:data(any) addr:0x0218a2cc
 data_ov014_0218948e kind:data(any) addr:0x0218a2ce
 data_ov014_0218a2d8 kind:data(any) addr:0x0218a2d8
 data_ov014_0218a2f8 kind:data(any) addr:0x0218a2f8

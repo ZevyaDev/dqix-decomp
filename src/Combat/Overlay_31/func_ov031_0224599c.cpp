@@ -46,9 +46,9 @@ struct Struct_ov031_02292040 {
 	char unknown_2_[0xbe];
 };
 
-extern struct Struct_ov031_02291f24_3 data_ov031_02291f24;
-extern struct Struct_ov031_02292040 data_ov031_02292040;
-extern int data_ov031_02291f60;
+extern struct Struct_ov031_02291f24_3 gWirelessConnectState_ov031_02291f24;
+extern struct Struct_ov031_02292040 gFoundAccessPointDescription_ov031_02292040;
+extern int gWirelessConnectEvents_ov031_02291f60;
 
 static inline void inline_ov031_0224599c(void* arg0, int arg1) {
 	func_020ca458(0, arg0, arg1);
@@ -62,7 +62,7 @@ enum Enum_ov031_0224599c { Enum_ov031_0224599c_1 = 1, Enum_ov031_0224599c_4 = 4,
 
 // USA: func_ov031_0224599c
 extern "C" ARM void func_ov031_0224599c(void) {
-	void* var0 = data_ov031_02291f24.unknown_14_;
+	void* var0 = gWirelessConnectState_ov031_02291f24.unknown_14_;
 	unsigned int var1;
 	char* var2;
 	int var3;
@@ -70,8 +70,8 @@ extern "C" ARM void func_ov031_0224599c(void) {
 	if (var0 == NULL) {
 		return;
 	}
-	if (data_ov031_02291f24.unknown_0_ != 0) {
-		var1 = data_ov031_02291f24.unknown_0_ * 0xd0 + 0xc;
+	if (gWirelessConnectState_ov031_02291f24.unknown_0_ != 0) {
+		var1 = gWirelessConnectState_ov031_02291f24.unknown_0_ * 0xd0 + 0xc;
 	} else {
 		var1 = 0x11ec;
 	}
@@ -83,34 +83,34 @@ extern "C" ARM void func_ov031_0224599c(void) {
 	if (func_ov031_0220c970(var0, 0x2300) != 0) {
 		return;
 	}
-	data_ov031_02291f24.unknown_2c_.unknown_0_ = 2;
-	data_ov031_02291f24.unknown_2c_.unknown_4_ = var2;
-	data_ov031_02291f24.unknown_2c_.unknown_8_ = var1;
-	data_ov031_02291f24.unknown_2c_.unknown_c_ = 0;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_0_ = 2;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_4_ = var2;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_8_ = var1;
+	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_c_ = 0;
 
-	while (data_ov031_02291f24.unknown_4_ == 0) {
+	while (gWirelessConnectState_ov031_02291f24.unknown_4_ == 0) {
 		switch (GetAccessPointConnectionState_ov031_0220d540()) {
 		case 1:
 			func_ov031_02245c68(1);
 			break;
 		case 3:
-			if (data_ov031_02292040.unknown_0_ == 0) {
+			if (gFoundAccessPointDescription_ov031_02292040.unknown_0_ == 0) {
 				func_ov031_0220eadc();
 				func_ov031_02245c68(3);
 			} else if (func_ov031_02245c68(5) == 0) {
-				inline_ov031_0224599c(&data_ov031_02292040, 0xc0);
+				inline_ov031_0224599c(&gFoundAccessPointDescription_ov031_02292040, 0xc0);
 			}
 			break;
 		case 6:
-			DequeueValue_020c7ea0(&data_ov031_02291f60, &var3, 1);
+			DequeueValue_020c7ea0(&gWirelessConnectEvents_ov031_02291f60, &var3, 1);
 			{
 				Enum_ov031_0224599c var4 = Enum_ov031_0224599c_1;
 				Enum_ov031_0224599c var5 = Enum_ov031_0224599c_4;
 				if (var3 == var4) {
-					if (data_ov031_02291f24.unknown_c_ == 0) {
+					if (gWirelessConnectState_ov031_02291f24.unknown_c_ == 0) {
 						func_ov031_0220eb88(1);
 						if (func_ov031_0220eb30() >= 1) {
-							inline_ov031_0224599c_2(func_ov031_0220ec04(0), &data_ov031_02292040, 0xc0);
+							inline_ov031_0224599c_2(func_ov031_0220ec04(0), &gFoundAccessPointDescription_ov031_02292040, 0xc0);
 						}
 						func_ov031_0220eb88(0);
 						func_ov031_02245c68(4);
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov031_0224599c(void) {
 			}
 			break;
 		case 9:
-			DequeueValue_020c7ea0(&data_ov031_02291f60, &var3, 1);
+			DequeueValue_020c7ea0(&gWirelessConnectEvents_ov031_02291f60, &var3, 1);
 			{
 				Enum_ov031_0224599c var6 = Enum_ov031_0224599c_5;
 				if (var3 == var6) {
@@ -140,10 +140,10 @@ extern "C" ARM void func_ov031_0224599c(void) {
 		}
 	}
 
-	while (data_ov031_02291f24.unknown_4_ != 0) {
+	while (gWirelessConnectState_ov031_02291f24.unknown_4_ != 0) {
 		switch (GetAccessPointConnectionState_ov031_0220d540()) {
 		case 1:
-			data_ov031_02291f24.unknown_4_ = 0;
+			gWirelessConnectState_ov031_02291f24.unknown_4_ = 0;
 			break;
 		case 3:
 			func_ov031_02245c68(2);

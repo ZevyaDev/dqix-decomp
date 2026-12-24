@@ -145,7 +145,7 @@ data_ov006_0215ffda kind:data(any) addr:0x0215ffda
 data_ov006_0215ffe2 kind:data(any) addr:0x0215ffe2
 data_ov006_0215ffea kind:data(any) addr:0x0215ffea
 data_ov006_0215fff4 kind:data(any) addr:0x0215fff4
-data_ov006_0215fffe kind:data(any) addr:0x0215fffe
+gKrakPotItemListCapacities_ov006_0215fffe kind:data(any) addr:0x0215fffe
 data_ov006_02160010 kind:data(any) addr:0x02160010
 data_ov006_02160030 kind:data(any) addr:0x02160030
 data_ov006_02160054 kind:data(any) addr:0x02160054

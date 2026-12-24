@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void func_ov001_02164808(int, int, void*);
-extern int data_ov001_02165884;
+extern int gEventObjectSlots_ov001_02165884;
 
 struct Struct_ov001_02159bbc { int unknown_0_, unknown_4_, unknown_8_; };
 struct Vector3i;
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov001_02159bbc(struct Struct_ov001_02159bbc_2* arg0, str
     if (var2 <= 0) {
         Struct_ov001_02159bbc var3;
         Struct_ov001_02159bbc var4;
-        func_ov001_02164808(data_ov001_02165884, arg1->unknown_70_, &var4);
+        func_ov001_02164808(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, &var4);
         int var5 = arg0->unknown_10_ << 12;
         Vector3fix_Subtract((const Vector3fix*)&arg0->unknown_4_, (const Vector3fix*)&var4, (Vector3fix*)&var3);
         arg1->unknown_108_.unknown_0_ = fix32_Divide((fix32_t)var3.unknown_0_, (fix32_t)var5);
@@ -37,10 +37,10 @@ extern "C" ARM int func_ov001_02159bbc(struct Struct_ov001_02159bbc_2* arg0, str
         int var7 = fix32_Divide((fix32_t)var1, (fix32_t)(0x2000));
         Vector3fixMultiplyScalar((Vector3i const*)&var6, var7, (Vector3i*)&var6);
         Struct_ov001_02159bbc var8;
-        func_ov001_02164808(data_ov001_02165884, arg1->unknown_70_, &var8);
+        func_ov001_02164808(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, &var8);
         Vector3fix_Add((const Vector3fix*)&var8, (const Vector3fix*)&var6, (Vector3fix*)&var8);
         struct Struct_ov001_02159b94 var9 = *(struct Struct_ov001_02159b94*)&var8;
-        func_ov001_02159b94(data_ov001_02165884, arg1->unknown_70_, var9);
+        func_ov001_02159b94(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, var9);
     }
     arg1->unknown_5c_ += ((GameState*)var0)->GetTickCount();
     return 1;

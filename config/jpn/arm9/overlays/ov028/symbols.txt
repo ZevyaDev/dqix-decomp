@@ -38,6 +38,6 @@ data_ov028_021da400 kind:data(any) addr:0x021da400
 data_ov028_021da41d kind:data(any) addr:0x021da41d
 data_ov028_021d9ac0 kind:data(any) addr:0x021da424
 data_ov028_021d9ae0 kind:bss addr:0x021da460
-data_ov028_021d9aec kind:bss addr:0x021da46c
-data_ov028_021d9b14 kind:bss addr:0x021da494
-data_ov028_021d9bc4 kind:bss addr:0x021da544
+gStaffRollVCounterAlarm_ov028_021d9aec kind:bss addr:0x021da46c
+gStaffRollPlayer_ov028_021d9b14 kind:bss addr:0x021da494
+gStaffRollScriptContext_ov028_021d9bc4 kind:bss addr:0x021da544

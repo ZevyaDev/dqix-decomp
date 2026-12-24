@@ -35,7 +35,7 @@ union Struct_ov031_02220968_4 {
     Struct_ov031_02220968_3 unknown3_0_;
 };
 
-extern char data_ov031_0224f7dc[];
+extern char gSimpleStartResult_ov031_0224f7dc[];
 extern char data_ov031_0224f9c4[];
 extern Struct_ov031_0224f9f0_2 data_ov031_0224f9f0;
 extern Struct_ov031_0224f7f0 data_ov031_0224f7f0;
@@ -53,7 +53,7 @@ extern "C" void func_ov031_022208b4(Struct_ov031_0224f804* arg0, const char* arg
 // USA: func_ov031_02220968
 extern "C" THUMB int func_ov031_02220968() {
     int var0 = 1;
-    strcpy(data_ov031_0224f7dc, data_ov031_0224f9c4);
+    strcpy(gSimpleStartResult_ov031_0224f7dc, data_ov031_0224f9c4);
     switch (data_ov031_0224f9f0.unknown_0_) {
     case 0:
         data_ov031_0224f7f0.unknown_c_ = 0;

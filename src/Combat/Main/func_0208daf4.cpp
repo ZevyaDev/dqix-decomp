@@ -38,7 +38,7 @@ struct Struct_02108fc8 {
     struct Struct_0208daf4* unknown_8_;
 };
 
-extern struct Struct_02108fc8 data_02108fc8;
+extern struct Struct_02108fc8 gZoneEntryEventScriptContext_02108fc8;
 
 // USA: func_0208daf4
 extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
@@ -47,7 +47,7 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
     unsigned short var5;
     struct Struct_0201d530* var6;
 
-    if (data_02108fc8.unknown_0_ == 1) {
+    if (gZoneEntryEventScriptContext_02108fc8.unknown_0_ == 1) {
         return 0;
     }
 
@@ -55,27 +55,27 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
     var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 1)))->ToInt();
     var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 2)))->ToInt();
 
-    var5 = *data_02108fc8.unknown_4_;
+    var5 = *gZoneEntryEventScriptContext_02108fc8.unknown_4_;
     if (var1 != var5 && var2 != var5) {
         return 0;
     }
 
-    data_02108fc8.unknown_8_->unknown_0_ = (unsigned char)var0;
-    data_02108fc8.unknown_8_->unknown_2_ = (unsigned short)var1;
-    data_02108fc8.unknown_8_->unknown_2a_ = (unsigned short)var2;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_0_ = (unsigned char)var0;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_2_ = (unsigned short)var1;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_2a_ = (unsigned short)var2;
 
     var4 = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)(arg0 + 3)))->ToString();
-    memcpy(data_02108fc8.unknown_8_->unknown_4_, var4, 0x10);
-    data_02108fc8.unknown_8_->unknown_4_[0xf] = 0;
+    memcpy(gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_4_, var4, 0x10);
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_4_[0xf] = 0;
 
     var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 4)))->ToInt();
-    data_02108fc8.unknown_8_->unknown_14_ = (unsigned char)var3;
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_14_ = (unsigned char)var3;
 
-    data_02108fc8.unknown_8_->unknown_18_ = ((Script::Parameter*)((struct Struct_0201d530*)(arg0 + 5)))->ToFloat();
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_18_ = ((Script::Parameter*)((struct Struct_0201d530*)(arg0 + 5)))->ToFloat();
 
-    var6 = (Struct_0201d530*)((Script::Parameter*)(arg0 + 6))->ToVec3fix((Vector3i*)data_02108fc8.unknown_8_->unknown_1c_);
-    data_02108fc8.unknown_8_->unknown_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var6)->ToFloat());
+    var6 = (Struct_0201d530*)((Script::Parameter*)(arg0 + 6))->ToVec3fix((Vector3i*)gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_1c_);
+    gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var6)->ToFloat());
 
-    data_02108fc8.unknown_0_ = 1;
+    gZoneEntryEventScriptContext_02108fc8.unknown_0_ = 1;
     return 1;
 }

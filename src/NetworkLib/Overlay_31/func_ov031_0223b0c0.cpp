@@ -27,34 +27,34 @@ struct Struct_ov031_0223b0c0_2 {
 	Struct_ov031_0223b0c0* unknown_ab0_;
 };
 
-extern Struct_ov031_0223b0c0_2* data_ov031_02290d20;
+extern Struct_ov031_0223b0c0_2* gConfigurationTransfer_ov031_02290d20;
 
 // USA: func_ov031_0223b0c0
 extern "C" ARM void func_ov031_0223b0c0(unsigned short arg0, unsigned short arg1, const void* arg2) {
-	if (data_ov031_02290d20->unknown_a93_ == 1) {
-		data_ov031_02290d20->unknown_ab0_->unknown_0_ = arg0;
-		data_ov031_02290d20->unknown_ab0_->unknown_2_ = arg1;
-		VectorizedInvertedMemcpy(arg2, data_ov031_02290d20->unknown_ab0_->unknown_4_, 0x40);
+	if (gConfigurationTransfer_ov031_02290d20->unknown_a93_ == 1) {
+		gConfigurationTransfer_ov031_02290d20->unknown_ab0_->unknown_0_ = arg0;
+		gConfigurationTransfer_ov031_02290d20->unknown_ab0_->unknown_2_ = arg1;
+		VectorizedInvertedMemcpy(arg2, gConfigurationTransfer_ov031_02290d20->unknown_ab0_->unknown_4_, 0x40);
 	} else {
-		data_ov031_02290d20->unknown_204_++;
-		data_ov031_02290d20->unknown_ab0_->unknown_0_ = 0xbc;
-		data_ov031_02290d20->unknown_ab0_->unknown_4_[0] = data_ov031_02290d20->unknown_a92_;
+		gConfigurationTransfer_ov031_02290d20->unknown_204_++;
+		gConfigurationTransfer_ov031_02290d20->unknown_ab0_->unknown_0_ = 0xbc;
+		gConfigurationTransfer_ov031_02290d20->unknown_ab0_->unknown_4_[0] = gConfigurationTransfer_ov031_02290d20->unknown_a92_;
 	}
 
 	if (func_ov031_02239be8() != 5) {
 		return;
 	}
-	if (func_ov031_0223a2b0(data_ov031_02290d20) == 0) {
-		data_ov031_02290d20->unknown_204_ += 4;
+	if (func_ov031_0223a2b0(gConfigurationTransfer_ov031_02290d20) == 0) {
+		gConfigurationTransfer_ov031_02290d20->unknown_204_ += 4;
 		return;
 	}
 
-	if (data_ov031_02290d20->unknown_a93_ == 0) {
-		data_ov031_02290d20->unknown_204_++;
+	if (gConfigurationTransfer_ov031_02290d20->unknown_a93_ == 0) {
+		gConfigurationTransfer_ov031_02290d20->unknown_204_++;
 	} else {
-		data_ov031_02290d20->unknown_204_ = 0;
+		gConfigurationTransfer_ov031_02290d20->unknown_204_ = 0;
 		if (func_ov031_02239bd4() != 3) {
-			data_ov031_02290d20->unknown_a90_ = 0x1b;
+			gConfigurationTransfer_ov031_02290d20->unknown_a90_ = 0x1b;
 			return;
 		}
 	}
@@ -63,10 +63,10 @@ extern "C" ARM void func_ov031_0223b0c0(unsigned short arg0, unsigned short arg1
 	do {
 		int var1 = func_ov031_0223a288(var0);
 		if (var1 != 0) {
-			VectorizedInvertedMemcpy((const void*)var1, data_ov031_02290d20->unknown_100_[var0], 0x44);
-			data_ov031_02290d20->unknown_208_[var0] = 1;
+			VectorizedInvertedMemcpy((const void*)var1, gConfigurationTransfer_ov031_02290d20->unknown_100_[var0], 0x44);
+			gConfigurationTransfer_ov031_02290d20->unknown_208_[var0] = 1;
 		} else {
-			data_ov031_02290d20->unknown_208_[var0] = 0;
+			gConfigurationTransfer_ov031_02290d20->unknown_208_[var0] = 0;
 		}
 	} while (++var0 < 2);
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern void* data_ov031_0224e580;
+extern void* gDataTransferWorker_ov031_0224e580;
 extern "C" void func_ov031_02211864(int arg0, int arg1);
 
 // USA: func_ov031_0220fff8
@@ -10,7 +10,7 @@ extern "C" ARM int func_ov031_0220fff8(int* arg0) {
 		if (var0 == 0) {
 			func_ov031_02211864(6, 6 - 0x1a);
 		}
-		*(int*)((char*)data_ov031_0224e580 + 0x30) = var0;
+		*(int*)((char*)gDataTransferWorker_ov031_0224e580 + 0x30) = var0;
 	}
 	return 1;
 }

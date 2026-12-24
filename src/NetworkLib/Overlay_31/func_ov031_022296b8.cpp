@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern unsigned char gOptionsPage_ov031_02290c5c;
-extern unsigned short data_ov031_02248e12[];
+extern unsigned short gOptionsCursorPositions_ov031_02248e12[];
 extern unsigned short data_ov031_02248e16[];
 extern unsigned short data_ov031_02248e14[];
 extern unsigned short data_ov031_02248e18[];
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_022296b8(int arg0) {
 	}
 	PlayWifiSetupSoundEffect_ov031_02236878(8);
 	int var2 = gOptionsPage_ov031_02290c5c << 3;
-	unsigned short var3 = *(unsigned short*)((char*)data_ov031_02248e12 + var2);
+	unsigned short var3 = *(unsigned short*)((char*)gOptionsCursorPositions_ov031_02248e12 + var2);
 	unsigned short var4 = *(unsigned short*)((char*)data_ov031_02248e16 + var2);
 	unsigned short var5 = *(unsigned short*)((char*)data_ov031_02248e14 + var2);
 	unsigned short var6 = *(unsigned short*)((char*)data_ov031_02248e18 + var2);

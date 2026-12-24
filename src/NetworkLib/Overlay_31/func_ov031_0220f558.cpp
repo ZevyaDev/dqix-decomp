@@ -2,7 +2,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 bool IsContextInactive(ProcessorContext* context);
-extern void* data_ov031_0224e580;
+extern void* gDataTransferWorker_ov031_0224e580;
 
 // USA: func_ov031_0220f558
 extern "C" ARM void func_ov031_0220f558(void) {
@@ -10,8 +10,8 @@ extern "C" ARM void func_ov031_0220f558(void) {
 	unsigned short var1 = *var0;
 	*var0 = 0;
 	AddContextSwitchLock();
-	if (!IsContextInactive((ProcessorContext*)((char*)data_ov031_0224e580 + 0x34))) {
-		MarkContextReadyAndSwitch((ProcessorContext*)((char*)data_ov031_0224e580 + 0x34));
+	if (!IsContextInactive((ProcessorContext*)((char*)gDataTransferWorker_ov031_0224e580 + 0x34))) {
+		MarkContextReadyAndSwitch((ProcessorContext*)((char*)gDataTransferWorker_ov031_0224e580 + 0x34));
 	}
 	RemoveContextSwitchLock();
 	(void)*var0;

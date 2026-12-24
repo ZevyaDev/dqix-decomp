@@ -36,7 +36,7 @@ struct Struct_020d19f4_3 {
     unsigned long unknown_0_[sizeof(Struct_020d19f4) / 4];
 };
 
-extern Struct_02112328 data_02112328;
+extern Struct_02112328 gGBASlotWorkerContext_02112328;
 
 // USA: func_020d19f4
 extern "C" ARM void func_020d19f4(void* arg0) {
@@ -63,11 +63,11 @@ extern "C" ARM void func_020d19f4(void* arg0) {
             int var3 = DisableIRQInterrupts();
             Type_020d19f4 var4 = var1.unknown_4_;
 
-            data_02112328.unknown_4_.unknown_22_ = false;
+            gGBASlotWorkerContext_02112328.unknown_4_.unknown_22_ = false;
             if (var4) {
                 var4(&var1);
             }
-            if (data_02112328.unknown_0_ == NULL) {
+            if (gGBASlotWorkerContext_02112328.unknown_0_ == NULL) {
                 break;
             }
             var0->unknown_c0_ = NULL;

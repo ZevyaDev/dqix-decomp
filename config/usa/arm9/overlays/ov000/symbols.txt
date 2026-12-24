@@ -948,12 +948,12 @@ data_ov000_0218352c kind:data(any) addr:0x0218352c
 gPanelWindowTileOffsetTable_ov000_02183548 kind:data(any) addr:0x02183548
 data_ov000_0218354a kind:data(any) addr:0x0218354a
 data_ov000_0218354c kind:data(any) addr:0x0218354c
-data_ov000_02183650 kind:data(any) addr:0x02183650
+gInitialPartyMemberIndices_ov000_02183650 kind:data(any) addr:0x02183650
 data_ov000_02183658 kind:data(any) addr:0x02183658
 data_ov000_02183674 kind:data(any) addr:0x02183674
-data_ov000_021836a0 kind:data(any) addr:0x021836a0
+gWirelessMenuSpriteYPositions_ov000_021836a0 kind:data(any) addr:0x021836a0
 data_ov000_021836b0 kind:data(any) addr:0x021836b0
-data_ov000_021836d0 kind:data(any) addr:0x021836d0
+gSpritePositionBaseIndicesByLanguage_ov000_021836d0 kind:data(any) addr:0x021836d0
 data_ov000_021836d5 kind:data(any) addr:0x021836d5
 data_ov000_021836d6 kind:data(any) addr:0x021836d6
 __sinit_ov000_02183710 kind:function(arm,size=0x84) addr:0x02183710

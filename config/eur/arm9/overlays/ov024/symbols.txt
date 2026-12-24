@@ -766,5 +766,5 @@ data_ov024_021ffda4 kind:data(any) addr:0x021ffda4
 data_ov024_021ffeac kind:data(any) addr:0x021ffeac
 data_ov024_02200140 kind:bss addr:0x02200140
 data_ov024_02200144 kind:bss addr:0x02200144
-data_ov024_02200150 kind:bss addr:0x02200150
+gIsActionHandlerTableInitialized_ov024_02200150 kind:bss addr:0x02200150
 data_ov024_02200154 kind:bss addr:0x02200154

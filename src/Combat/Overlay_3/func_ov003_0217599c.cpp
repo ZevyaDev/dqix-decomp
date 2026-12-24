@@ -108,8 +108,8 @@ extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources *, int, i
 extern int data_ov003_0217e388[9];
 extern Struct_ov003_0217e33c data_ov003_0217e33c;
 #else
-extern int data_ov003_0217faf4[9];
-extern Struct_ov003_0217e33c data_ov003_0217faac;
+extern int gItemCategoryEquipmentSlots_ov003_0217faf4[9];
+extern Struct_ov003_0217e33c gEquipmentEntryIndicesByCategory_ov003_0217faac;
 #endif
 
 // JPN: func_ov003_0217599c (021749d4)
@@ -136,7 +136,7 @@ extern "C" ARM int func_ov003_0217599c(Struct_ov003_0217599c_2 *arg0) {
 #if defined(jpn)
     int var6 = data_ov003_0217e388[var4];
 #else
-    int var6 = data_ov003_0217faf4[var4];
+    int var6 = gItemCategoryEquipmentSlots_ov003_0217faf4[var4];
 #endif
     if (var6 < 0) return 1;
     char *var7      = (char *) GetParty_02010828(var0);
@@ -155,7 +155,7 @@ extern "C" ARM int func_ov003_0217599c(Struct_ov003_0217599c_2 *arg0) {
 #if defined(jpn)
         Struct_ov003_0217e33c var10 = data_ov003_0217e33c;
 #else
-        Struct_ov003_0217e33c var10 = data_ov003_0217faac;
+        Struct_ov003_0217e33c var10 = gEquipmentEntryIndicesByCategory_ov003_0217faac;
 #endif
         unsigned char var11[2];
         for (unsigned char var12 = 0; var12 < 8; var12++) {
@@ -171,7 +171,7 @@ extern "C" ARM int func_ov003_0217599c(Struct_ov003_0217599c_2 *arg0) {
 #if defined(jpn)
             SetEquippedItem_02052d7c(var2, data_ov003_0217e388[var12], -1);
 #else
-            SetEquippedItem_02052d7c(var2, data_ov003_0217faf4[var12], -1);
+            SetEquippedItem_02052d7c(var2, gItemCategoryEquipmentSlots_ov003_0217faf4[var12], -1);
 #endif
             if (!var14) continue;
             AddEquipmentToBag_0207c378(var7 + 0x1d4, var14->unknown_18_, 1, var14->unknown_8_0_);

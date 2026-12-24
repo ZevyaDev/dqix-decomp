@@ -51,19 +51,19 @@ struct Struct_ov023_021ff9e0_11 {
 
 extern struct Struct_ov023_021ff9e0_11 data_ov023_021ff9e0;
 
-extern const short data_ov023_021fd5be[];
-extern const short data_ov023_021fd5c6[];
+extern const short gItemStatRowElementIds_ov023_021fd5be[];
+extern const short gItemStatNameElementIds_ov023_021fd5c6[];
 extern const short data_ov023_021fd5ce[];
 extern const short data_ov023_021fd5d6[];
 extern const short data_ov023_021fd5de[];
-extern const short data_ov023_021fd5e6[];
+extern const short gEquippedItemStatNameElementIds_ov023_021fd5e6[];
 extern const short data_ov023_021fd5ee[];
 extern const short data_ov023_021fd5f6[];
-extern const short data_ov023_021fd5fe[];
-extern const short data_ov023_021fd606[];
-extern const short data_ov023_021fd60e[];
-extern const short data_ov023_021fd616[];
-extern const short data_ov023_021fd61e[];
+extern const short gCompareStatRowElementIds_ov023_021fd5fe[];
+extern const short gCompareStatNameElementIds_ov023_021fd606[];
+extern const short gCompareCurrentStatElementIds_ov023_021fd60e[];
+extern const short gCompareArrowElementIds_ov023_021fd616[];
+extern const short gCompareNewStatElementIds_ov023_021fd61e[];
 
 struct Struct_ov023_021ddf5c {
     int unknown_0_;
@@ -164,21 +164,21 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
             }
         }
         for (var1 = 0; var1 < 4; var1++) {
-            var2 = data_ov023_021fd5be[var1];
+            var2 = gItemStatRowElementIds_ov023_021fd5be[var1];
             if (var1 < var8) {
                 SetEntryOn(arg0, var2);
-                SetEntryOn(arg0, data_ov023_021fd5c6[var1]);
+                SetEntryOn(arg0, gItemStatNameElementIds_ov023_021fd5c6[var1]);
                 SetEntryOff(arg0, data_ov023_021fd5ce[var1]);
             } else {
                 SetEntryOff(arg0, var2);
-                SetEntryOff(arg0, data_ov023_021fd5c6[var1]);
+                SetEntryOff(arg0, gItemStatNameElementIds_ov023_021fd5c6[var1]);
                 SetEntryOff(arg0, data_ov023_021fd5ce[var1]);
             }
         }
         for (var1 = 0; var1 < var8; var1++) {
             var4 = var16[var1];
             var3 = (short)(var18[var1] + 12);
-            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd5c6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var3)), 10, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, gItemStatNameElementIds_ov023_021fd5c6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var3)), 10, 0xf);
             var5 = data_ov023_021fd5d6[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var5, &var11, &var10);
             switch (var3) {
@@ -282,18 +282,18 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
             var19 = data_ov023_021fd5de[var1];
             if (var1 < var25) {
                 SetEntryOn(arg0, var19);
-                SetEntryOn(arg0, data_ov023_021fd5e6[var1]);
+                SetEntryOn(arg0, gEquippedItemStatNameElementIds_ov023_021fd5e6[var1]);
                 SetEntryOn(arg0, data_ov023_021fd5ee[var1]);
             } else {
                 SetEntryOff(arg0, var19);
-                SetEntryOff(arg0, data_ov023_021fd5e6[var1]);
+                SetEntryOff(arg0, gEquippedItemStatNameElementIds_ov023_021fd5e6[var1]);
                 SetEntryOff(arg0, data_ov023_021fd5ee[var1]);
             }
         }
         for (var1 = 0; var1 < var25; var1++) {
             var21 = var34[var1];
             var20 = (short)(var37[var1] + 12);
-            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd5e6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var20)), 10, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, gEquippedItemStatNameElementIds_ov023_021fd5e6[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var20)), 10, 0xf);
             var22 = data_ov023_021fd5f6[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var22, &var29, &var28);
             switch (var20) {
@@ -408,20 +408,20 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
             }
         }
         for (var40 = 0; var40 < 4; var40++) {
-            var39 = data_ov023_021fd5fe[var40];
+            var39 = gCompareStatRowElementIds_ov023_021fd5fe[var40];
             if (var40 < var48) {
                 SetEntryOn(arg0, var39);
-                SetEntryOn(arg0, data_ov023_021fd606[var40]);
+                SetEntryOn(arg0, gCompareStatNameElementIds_ov023_021fd606[var40]);
             } else {
                 SetEntryOff(arg0, var39);
-                SetEntryOff(arg0, data_ov023_021fd606[var40]);
+                SetEntryOff(arg0, gCompareStatNameElementIds_ov023_021fd606[var40]);
             }
         }
         for (var1 = 0; var1 < var48; var1++) {
             var40 = var61[var1];
             var41 = var40 + 12;
-            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd606[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var41)), 10, 0xf);
-            var42 = data_ov023_021fd60e[var1];
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, gCompareStatNameElementIds_ov023_021fd606[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(var41)), 10, 0xf);
+            var42 = gCompareCurrentStatElementIds_ov023_021fd60e[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var42, &var52, &var51);
             var43 = var59[var40];
             switch (var41) {
@@ -467,16 +467,16 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
                 break;
             default:
                 var47 = labs((int)var43);
-                SetLayoutGroupNumber_ov023_021e24b0(arg0->unknown_cc_, data_ov023_021fd60e[var1], var47, 8, 0xf, 1, 3, 0, 0);
-                SetEntryOn(arg0, data_ov023_021fd60e[var1]);
+                SetLayoutGroupNumber_ov023_021e24b0(arg0->unknown_cc_, gCompareCurrentStatElementIds_ov023_021fd60e[var1], var47, 8, 0xf, 1, 3, 0, 0);
+                SetEntryOn(arg0, gCompareCurrentStatElementIds_ov023_021fd60e[var1]);
                 break;
             }
-            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, data_ov023_021fd616[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x20)), 8, 0xf);
+            SetLayoutGroupText_ov023_021e23d0(arg0->unknown_cc_, gCompareArrowElementIds_ov023_021fd616[var1], ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x20)), 8, 0xf);
             var44 = var58[var40];
             var45 = 9;
             if (var43 == var44) var45 = 0xf;
             else if (var43 < var44) var45 = 5;
-            var46 = data_ov023_021fd61e[var1];
+            var46 = gCompareNewStatElementIds_ov023_021fd61e[var1];
             GetLayoutGroupFirstElementPosition_ov023_021e2bdc(arg0->unknown_cc_, var46, &var52, &var51);
             switch (var41) {
             case 14:
@@ -501,8 +501,8 @@ extern "C" ARM void func_ov023_021ddf5c(struct Struct_ov023_021ddf5c_4* arg0) {
                 break;
             default:
                 var47 = labs((int)var44);
-                SetLayoutGroupNumber_ov023_021e24b0(arg0->unknown_cc_, data_ov023_021fd61e[var1], var47, 8, var45, 1, 3, 0, 0);
-                SetEntryOn(arg0, data_ov023_021fd61e[var1]);
+                SetLayoutGroupNumber_ov023_021e24b0(arg0->unknown_cc_, gCompareNewStatElementIds_ov023_021fd61e[var1], var47, 8, var45, 1, 3, 0, 0);
+                SetEntryOn(arg0, gCompareNewStatElementIds_ov023_021fd61e[var1]);
                 break;
             }
         }

@@ -32,4 +32,4 @@ struct Struct_ov003_02173f70 {
 };
 
 extern "C" void func_ov003_02173f70(Struct_ov003_02173f70*, SafeAllocator*);
-extern Struct_ov003_02173f70* data_ov017_021d840c;
+extern Struct_ov003_02173f70* gShopMenu_ov017_021d840c;

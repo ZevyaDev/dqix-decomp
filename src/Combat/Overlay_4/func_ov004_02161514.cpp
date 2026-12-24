@@ -7,7 +7,7 @@
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 struct GameState;
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void ClearSpellTable_0209a804(int* table);
 struct SpellTable_0201099c_18 { void* unknown_0_; };
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18* table, void* block);
@@ -82,9 +82,9 @@ extern int data_ov004_02170854[];
 extern unsigned char data_ov004_02170568[];
 extern unsigned char data_ov004_021710b0[];
 #else
-extern unsigned char data_ov004_0216fde8[];
+extern unsigned char gSpellPageTextObjectIds_ov004_0216fde8[];
 #endif
-extern unsigned char data_ov004_02170838[];
+extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
 extern unsigned char data_ov004_02170820[];
 
 // JPN: func_ov004_02161514 (02161ea4)
@@ -201,7 +201,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
 #if defined(jpn)
                 var15 = FindMenuObjectById_ov023_021f6880(var2, data_ov004_02170568[var20]);
 #else
-                var15 = FindMenuObjectById_ov023_021f6880(var2, data_ov004_0216fde8[var20]);
+                var15 = FindMenuObjectById_ov023_021f6880(var2, gSpellPageTextObjectIds_ov004_0216fde8[var20]);
 #endif
                 if (var15) {
                     if (var14) var15->inline_ov004_02161514_44(0xf);
@@ -234,7 +234,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
 #if defined(jpn)
             var15 = FindMenuObjectById_ov023_021f6880(var2, data_ov004_02170568[var22]);
 #else
-            var15 = FindMenuObjectById_ov023_021f6880(var2, data_ov004_0216fde8[var22]);
+            var15 = FindMenuObjectById_ov023_021f6880(var2, gSpellPageTextObjectIds_ov004_0216fde8[var22]);
 #endif
             if (var15) {
                 if (var14) var15->inline_ov004_02161514_44(0xf);
@@ -256,7 +256,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
         unsigned char var24 = 0;
         int var25;
         for (var25 = 1; var25 < 0xd; var25++) {
-            if (data_ov004_02170838[var25]) var24++;
+            if (gUnlockedVocationFlags_ov004_02170838[var25]) var24++;
             if (var24 > 1) break;
         }
         if (var24 <= 1) FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ &= ~4;
