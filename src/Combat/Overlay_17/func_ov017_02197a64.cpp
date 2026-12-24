@@ -70,7 +70,7 @@ extern "C" int func_ov017_0218da48(void* arg0, int arg1, int arg2, int arg3, uns
 extern "C" int func_020968d0(Struct_020968d0* arg0, int* arg1);
 extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov009_0218aa28;
-extern "C" short func_ov017_021a4754(Vector3fix*, int, Vector3fix*);
+extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02197a64_5* gameResources, Struct_ov017_02197a64* candidate);
 extern "C" void func_ov017_02198f84(Struct_ov017_02197a64_5* arg0);
 
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov017_02197a64(Struct_ov017_02197a64_5* arg0) {
             Vector3fix_Add(&var18, &var8.unknown_8_[var19]->unknown_8_, &var18);
         }
         Vector3fixDivideScalar(&var18, var8.unknown_4_ << 12, &var18);
-        var8.unknown_10_ = func_ov017_021a4754(&var3->unknown_44_, (short)var3->unknown_54_, &var18);
+        var8.unknown_10_ = GetAbsoluteAngleToTarget_ov017_021a4754(&var3->unknown_44_, (short)var3->unknown_54_, &var18);
         var8.unknown_0_ = 4;
         SubmitInteractionPrompt_ov017_0219b33c(arg0, &var8);
     }

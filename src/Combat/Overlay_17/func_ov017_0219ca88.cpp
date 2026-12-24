@@ -57,7 +57,7 @@ extern "C" int IsPointInRotatedBoundingBox_020321e0(const Vector3fix*, Struct_02
 extern "C" void* func_ov017_0219c6f4(void*);
 extern "C" unsigned char IsControllable_02039820(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
-extern "C" short func_ov017_021a4754(Vector3fix*, int, Vector3fix*);
+extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(GameResources*, Struct_ov017_0219ca88_3*);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov017_0219ca88(GameResources* arg0) {
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var11);
                     var11.unknown_0_ = 8;
                     var11.unknown_8_ = var10;
-                    var11.unknown_10_ = func_ov017_021a4754(var4, (short)var1->obj3D_.rotation_.y, &var10->unknown_58_);
+                    var11.unknown_10_ = GetAbsoluteAngleToTarget_ov017_021a4754(var4, (short)var1->obj3D_.rotation_.y, &var10->unknown_58_);
                     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var11);
                 }
                 if (var5) {

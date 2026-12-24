@@ -11,7 +11,7 @@ extern "C" void* __clear(void* arg0, int arg1);
 
 struct Struct_02039df4;
 
-extern "C" int func_ov017_02196fc8(GameObject* arg0, GameObject* arg1, int arg2);
+extern "C" int AreObjectsTouching_ov017_02196fc8(GameObject* object, GameObject* other, int margin);
 
 struct Struct_ov017_021971c4 {
     char unknown_0_[0xf78];
@@ -52,7 +52,7 @@ extern "C" ARM unsigned short func_ov017_021971c4(unsigned char* arg0) {
         if (*((unsigned char*)var7 + 0xbe) != 2) {
             continue;
         }
-        if (func_ov017_02196fc8(var1, var7, 0x1000)) {
+        if (AreObjectsTouching_ov017_02196fc8(var1, var7, 0x1000)) {
             unsigned short var8 = *(unsigned short*)((unsigned char*)var7 + Enum_ov017_021971c4_434);
             if (*(unsigned short*)(arg0 + Enum_ov017_021971c4_17408 + Enum_ov017_021971c4_194) != var8) {
                 var4 = var8;

@@ -173,7 +173,7 @@ extern "C" void SetUpBattle_ov017_021b7284(Struct_ov017_021b790c_4* battleManage
 extern "C" int GetMusicState_0209ca68(char* manager);
 extern "C" void func_ov017_021b621c(void* arg0, void* arg1, void* arg2);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
-extern "C" void func_ov000_02160620(void* arg0);
+extern "C" void UpdateBattleScene_ov000_02160620(void* battleScene);
 extern "C" int IsBattleSceneFinished_ov000_02161264(void* battleScene);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void func_02054248(void* arg0);
@@ -278,7 +278,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         }
         battleManager->state_6b4_ = 0;
     } else if (state == 0) {
-        func_ov000_02160620(battleManager->pBattleScene_6ac_);
+        UpdateBattleScene_ov000_02160620(battleManager->pBattleScene_6ac_);
         if (IsBattleSceneFinished_ov000_02161264(battleManager->pBattleScene_6ac_) == 0) return;
         void* wireless = func_0202ae18();
         battleManager->battleFlags_6b6_ |= 0x1000;

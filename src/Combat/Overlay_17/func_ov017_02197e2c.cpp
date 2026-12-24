@@ -31,7 +31,7 @@ int fix32abs(int);
 extern "C" int ComputeFixedPointCosine_020c32f8(int);
 extern "C" int ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(int);
-extern "C" int func_ov017_021a4754(Vector3fix*, int, Vector3fix*);
+extern "C" int GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
 extern "C" Struct_ov017_02197e2c_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(GameResources*, Struct_ov017_02197e2c_3*);
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov017_02197e2c(GameResources* arg0) {
         Matrix3x3 var20;
         Mat3x3_WriteRotationY(&var20, var19, var18);
         Mat3x3_ApplyToVector(&var16, &var20, &var16);
-        int var21 = func_ov017_021a4754(var3, (short)var2->unknown_0_.rotation_.y, &var14);
+        int var21 = GetAbsoluteAngleToTarget_ov017_021a4754(var3, (short)var2->unknown_0_.rotation_.y, &var14);
         if (var21 >= var7) continue;
         var7 = var21;
         var10 = var11;
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov017_02197e2c(GameResources* arg0) {
     Struct_ov017_02197e2c_3 var24;
     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var24);
     var24.unknown_0_ = 2;
-    var24.unknown_10_ = func_ov017_021a4754(&var2->unknown_0_.position_, (short)var2->unknown_0_.rotation_.y, &var9->position_0_);
+    var24.unknown_10_ = GetAbsoluteAngleToTarget_ov017_021a4754(&var2->unknown_0_.position_, (short)var2->unknown_0_.rotation_.y, &var9->position_0_);
     var24.unknown_8_ = var9;
     var24.unknown_2_ = var10;
     var24.unknown_12_ = var4;
