@@ -45,7 +45,7 @@ extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" void func_ov017_02190884(int, Struct_ov017_02190264_2*, int*, int, int, int);
+extern "C" void OrderPartyFollowers_ov017_02190884(int, Struct_ov017_02190264_2*, int*, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
 #if defined(jpn)
 #define data_ov017_021d622c data_ov017_021d667c
@@ -127,7 +127,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
         else {
             Struct_ov017_02190264_2 partyOrder;
             int partyCount = 0;
-            func_ov017_02190884(i, &partyOrder, &partyCount, 1, 1, 1);
+            OrderPartyFollowers_ov017_02190884(i, &partyOrder, &partyCount, 1, 1, 1);
         }
     }
     RebuildPartyOrders_ov017_02191234(gameResources);

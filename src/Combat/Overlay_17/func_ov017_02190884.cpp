@@ -22,35 +22,35 @@ struct Struct_02033834;
 struct LocalWireless_0202c1a4;
 
 struct Struct_ov017_02190884 {
-    unsigned int unknown_0_;
+    unsigned int statusFlags_0_;
 };
 
 struct Struct_ov017_02190884_2 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     char unknown_ac_[4];
-    short unknown_b0_;
+    short turnSpeed_b0_;
     char unknown_b2_[2];
-    short unknown_b4_;
-    short unknown_b6_;
+    short maxMoveSpeed_b4_;
+    short moveAcceleration_b6_;
     char unknown_b8_[0xc1 - 0xb8];
     unsigned char unknown_c1_0_ : 2;
     char unknown_c2_[0x130 - 0xc2];
-    Struct_ov017_02190884* unknown_130_;
+    Struct_ov017_02190884* pStatus_130_;
 #if defined(jpn)
     char unknown_134_[0x2c6 - 0x134];
 #else
     char unknown1_134_[0x2d2 - 0x134];
 #endif
-    unsigned char unknown_2d2_;
+    unsigned char partyOrderIndex_2d2_;
 };
 
 struct Struct_ov017_02190884_3 {
     char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char isRunning_3_;
 };
 
 struct Struct_ov017_021d61dc {
-    int unknown_0_[8];
+    int memberIndices_0_[8];
 };
 
 extern "C" GlobalFlags_02012de8* func_020d6c00();
@@ -92,271 +92,271 @@ extern "C" void func_0202006c(unsigned char* arg0, int arg1);
 #endif
 extern Struct_ov017_021d61dc data_ov017_021d61dc;
 
-// USA: func_ov017_02190884
-extern "C" ARM void func_ov017_02190884(int arg0, int* arg1, int* arg2, int arg3, int arg4, int arg5) {
-    GameState* var0 = GameState::GetInstance();
+// USA: OrderPartyFollowers_ov017_02190884
+extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* partyOrder, int* partyCount, int resumeFollowing, int updatePlayerControl, int clearFollowTrails) {
+    GameState* gameState = GameState::GetInstance();
 
     if (func_02046708(func_020d6c00(), 0x2000) != 0) {
-        unsigned char* var1 = (unsigned char*)GetParty_02010828(var0);
-        int var2;
-        for (var2 = 0; var2 < var1[0xf7c]; var2++) {
-            arg1[var2] = (var1 + var2)[0xf78];
+        unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+        int i;
+        for (i = 0; i < party[0xf7c]; i++) {
+            partyOrder[i] = (party + i)[0xf78];
         }
-        *arg2 = var1[0xf7c];
+        *partyCount = party[0xf7c];
         return;
     }
 
-    signed char var3;
-    signed char var4[6];
-    unsigned char var5[5];
-    var3 = 0;
-    GetLeaderGroupOfMember_020dc548((signed char)arg0, var4, &var3);
-    for (int var6 = 0; var6 < var3; var6++) {
-        GameObject* var7 = var0->GetPartyMemberByIndex(var4[var6]);
-        if (var7 != NULL && IsOnLadder_02039d7c((char*)var7) != 0) {
+    signed char count;
+    signed char members[6];
+    unsigned char memberIndices[5];
+    count = 0;
+    GetLeaderGroupOfMember_020dc548((signed char)leaderIndex, members, &count);
+    for (int i = 0; i < count; i++) {
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(members[i]);
+        if (partyMember != NULL && IsOnLadder_02039d7c((char*)partyMember) != 0) {
             return;
         }
     }
 
-    LocalWireless_0202c1a4* var8 = func_0202ae18();
-    GameResources* var9 = GetGameResources();
-    if (var9 == NULL) {
+    LocalWireless_0202c1a4* wireless = func_0202ae18();
+    GameResources* gameResources = GetGameResources();
+    if (gameResources == NULL) {
         return;
     }
-    Struct_ov017_02190884_2* var10 = (Struct_ov017_02190884_2*)GetPlayerByIndex_0200fee0(var0, arg0);
-    if (var10 == NULL) {
+    Struct_ov017_02190884_2* leader = (Struct_ov017_02190884_2*)GetPlayerByIndex_0200fee0(gameState, leaderIndex);
+    if (leader == NULL) {
         return;
     }
 
-    char* var11 = GetZone3D_02012fe4();
-    int var12 = 0;
-    int var13;
-    GameObject* var14;
-    if (IsQuestersRestZone_020981e4((int)((Zone3D*)var11)->unk_840, *(unsigned short*)var11)) {
-        var12 = 1;
+    char* zone = GetZone3D_02012fe4();
+    int isQuestersRest = 0;
+    int isOtherPartyLeader;
+    GameObject* part;
+    if (IsQuestersRestZone_020981e4((int)((Zone3D*)zone)->unk_840, *(unsigned short*)zone)) {
+        isQuestersRest = 1;
     }
 
-    int var15[4];
-    int var16[4];
-    int var17 = 0;
-    int var18 = 0;
-    Struct_ov017_02190884_3* var19 = (Struct_ov017_02190884_3*)var9->unknown_ptr_3718;
-    Struct_ov017_02190884_3* var20 = (Struct_ov017_02190884_3*)var9->unknown_ptr_array_371c[6];
-    Struct_ov017_02190884_3* var21 = (Struct_ov017_02190884_3*)var9->unknown_ptr_array_3afc[13];
-    if (!(var10->unknown_130_->unknown_0_ & 1)) {
-        var15[var17++] = arg0;
+    int livingIndices[4];
+    int deadIndices[4];
+    int livingCount = 0;
+    int deadCount = 0;
+    Struct_ov017_02190884_3* battleManager = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_3718;
+    Struct_ov017_02190884_3* eventTask = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_array_371c[6];
+    Struct_ov017_02190884_3* var21 = (Struct_ov017_02190884_3*)gameResources->unknown_ptr_array_3afc[13];
+    if (!(leader->pStatus_130_->statusFlags_0_ & 1)) {
+        livingIndices[livingCount++] = leaderIndex;
     } else {
-        var16[var18++] = arg0;
+        deadIndices[deadCount++] = leaderIndex;
     }
 
-    for (int var22 = 3; var22 >= 0; var22--) {
-        Struct_ov017_02190884_2* var23 = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(var0, var22);
-        if (var23 != NULL && arg0 == GetLeaderObjectIndex_020546a8(var23)) {
-            if (!(var23->unknown_130_->unknown_0_ & 1)) {
-                var15[var17++] = var22;
+    for (int i = 3; i >= 0; i--) {
+        Struct_ov017_02190884_2* companion = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(gameState, i);
+        if (companion != NULL && leaderIndex == GetLeaderObjectIndex_020546a8(companion)) {
+            if (!(companion->pStatus_130_->statusFlags_0_ & 1)) {
+                livingIndices[livingCount++] = i;
             } else {
-                var16[var18++] = var22;
+                deadIndices[deadCount++] = i;
             }
         }
     }
 
-    Struct_ov017_021d61dc var24 = data_ov017_021d61dc;
-    int* var25 = var15;
-    for (int var26 = 0; var26 < var17; var26++, var25++) {
-        Struct_ov017_02190884_2* var27 = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(var0, *var25);
-        if (var27 != NULL) {
-            var24.unknown_0_[var27->unknown_2d2_] = *var25;
+    Struct_ov017_021d61dc partySlots = data_ov017_021d61dc;
+    int* cursor = livingIndices;
+    for (int i = 0; i < livingCount; i++, cursor++) {
+        Struct_ov017_02190884_2* companion = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(gameState, *cursor);
+        if (companion != NULL) {
+            partySlots.memberIndices_0_[companion->partyOrderIndex_2d2_] = *cursor;
         } else {
-            var24.unknown_0_[0] = *var25;
+            partySlots.memberIndices_0_[0] = *cursor;
         }
     }
-    var25 = var16;
-    for (int var28 = 0; var28 < var18; var28++, var25++) {
-        Struct_ov017_02190884_2* var29 = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(var0, *var25);
-        if (var29 != NULL) {
-            var24.unknown_0_[var29->unknown_2d2_ + 4] = *var25;
+    cursor = deadIndices;
+    for (int i = 0; i < deadCount; i++, cursor++) {
+        Struct_ov017_02190884_2* companion = (Struct_ov017_02190884_2*)GetCompanionByIndex_0200ff58(gameState, *cursor);
+        if (companion != NULL) {
+            partySlots.memberIndices_0_[companion->partyOrderIndex_2d2_ + 4] = *cursor;
         } else {
-            var24.unknown_0_[4] = *var25;
+            partySlots.memberIndices_0_[4] = *cursor;
         }
     }
 
-    *arg2 = 0;
-    var25 = var24.unknown_0_;
-    for (int var30 = 0; var30 < 8; var30++, var25++) {
-        if (*var25 >= 0) {
-            arg1[(*arg2)++] = *var25;
+    *partyCount = 0;
+    cursor = partySlots.memberIndices_0_;
+    for (int i = 0; i < 8; i++, cursor++) {
+        if (*cursor >= 0) {
+            partyOrder[(*partyCount)++] = *cursor;
         }
     }
 
-    if (var12 != 0 && func_ov017_02190818(arg1[0])) {
-        for (int var31 = 1; var31 < *arg2; var31++) {
-            if (!func_ov017_02190818(arg1[var31])) {
-                int var32 = arg1[var31];
-                arg1[var31] = arg1[0];
-                arg1[0] = var32;
+    if (isQuestersRest != 0 && func_ov017_02190818(partyOrder[0])) {
+        for (int i = 1; i < *partyCount; i++) {
+            if (!func_ov017_02190818(partyOrder[i])) {
+                int memberIndex = partyOrder[i];
+                partyOrder[i] = partyOrder[0];
+                partyOrder[0] = memberIndex;
                 break;
             }
         }
     }
 
-    GetParty_02010828(var0);
-    var0->GetProtagonist();
-    int var33 = 1;
-    GameObject* var34 = var0->GetPartyMemberByIndex(GetPartyLeaderObjectIndex_02039888(var10));
-    if (var34 != NULL) {
-        if (IsControllable_02039820(var34) == 0) {
-            var33 = 0;
+    GetParty_02010828(gameState);
+    gameState->GetProtagonist();
+    int hasControl = 1;
+    GameObject* previousLeader = gameState->GetPartyMemberByIndex(GetPartyLeaderObjectIndex_02039888(leader));
+    if (previousLeader != NULL) {
+        if (IsControllable_02039820(previousLeader) == 0) {
+            hasControl = 0;
         } else {
-            var33 = 1;
+            hasControl = 1;
         }
-        if (IsControlRequested_02039828(var34) != 0) {
-            var33 = 1;
+        if (IsControlRequested_02039828(previousLeader) != 0) {
+            hasControl = 1;
         }
     }
 
-    if (var34 != NULL && arg1[0] != var34->obj3D_.unknown_4_) {
-        GameObject* var35 = GetCompanionByIndex_0200ff58(var0, arg0);
-        int var36;
-        if (arg0 == 0 || var35 != NULL) {
-            var36 = func_02010038(var0, var5);
+    if (previousLeader != NULL && partyOrder[0] != previousLeader->obj3D_.unknown_4_) {
+        GameObject* companion = GetCompanionByIndex_0200ff58(gameState, leaderIndex);
+        int memberCount;
+        if (leaderIndex == 0 || companion != NULL) {
+            memberCount = func_02010038(gameState, memberIndices);
         } else {
-            var5[0] = arg0;
-            var36 = 1;
+            memberIndices[0] = leaderIndex;
+            memberCount = 1;
         }
-        for (int var37 = 0; var37 < var36; var37++) {
-            GameObject* var38 = var0->GetPartyMemberByIndex(var5[var37]);
-            if (var38 != NULL && IsPerformingGesture_020535c8((signed char*)var38)) {
-                StopGesture_020531f0(var38);
+        for (int i = 0; i < memberCount; i++) {
+            GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndices[i]);
+            if (partyMember != NULL && IsPerformingGesture_020535c8((signed char*)partyMember)) {
+                StopGesture_020531f0(partyMember);
             }
         }
     }
 
-    Vector3i var39[4];
-    int var40[4];
-    for (int var41 = 0; var41 < *arg2; var41++) {
-        GameObject* var42 = var0->GetPartyMemberByIndex(arg1[var41]);
-        if (var42 != NULL) {
-            var39[GetFollowLineIndex_02039874(var42)] = var42->obj3D_.position_;
-            var40[GetFollowLineIndex_02039874(var42)] = var42->obj3D_.rotation_.y;
+    Vector3i savedPositions[4];
+    int savedAngles[4];
+    for (int i = 0; i < *partyCount; i++) {
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(partyOrder[i]);
+        if (partyMember != NULL) {
+            savedPositions[GetFollowLineIndex_02039874(partyMember)] = partyMember->obj3D_.position_;
+            savedAngles[GetFollowLineIndex_02039874(partyMember)] = partyMember->obj3D_.rotation_.y;
         }
     }
 
-    var13 = 0;
-    if (arg1[0] != GetOwnPartyLeaderObjectIndex_020100b0(var0)) {
-        var13 = 1;
+    isOtherPartyLeader = 0;
+    if (partyOrder[0] != GetOwnPartyLeaderObjectIndex_020100b0(gameState)) {
+        isOtherPartyLeader = 1;
     }
 
     int var43;
-    if (var10->unknown_c1_0_ & 2) {
+    if (leader->unknown_c1_0_ & 2) {
         var43 = 1;
     } else {
         var43 = 0;
     }
-    short var44 = 0;
-    int var45 = 0;
-    for (; var45 < *arg2; var45++) {
-        Struct_ov017_02190884_2* var46 = (Struct_ov017_02190884_2*)var0->GetPartyMemberByIndex(arg1[var45]);
-        var14 = var0->GetGameObjectByIndex(arg1[var45] * 0xc + 0x14);
-        if (var46 == NULL) {
+    short chainLength = 0;
+    int i = 0;
+    for (; i < *partyCount; i++) {
+        Struct_ov017_02190884_2* partyMember = (Struct_ov017_02190884_2*)gameState->GetPartyMemberByIndex(partyOrder[i]);
+        part = gameState->GetGameObjectByIndex(partyOrder[i] * 0xc + 0x14);
+        if (partyMember == NULL) {
             continue;
         }
-        ClearRemoteLeaderFlag_020340f4((unsigned char*)var46);
-        if (var45 == 0) {
-            SetFollowedObjectIndex_02039858((unsigned char*)var46, -1);
-            var46->unknown_b6_ = 0x28;
-            var46->unknown_b0_ = 0x324;
-            if (arg4 != 0) {
-                if (var33 != 0) {
-                    EnablePlayerControl_020397c0(var46);
-                    var46->unknown_0_.DisableFlag(0x1000000);
+        ClearRemoteLeaderFlag_020340f4((unsigned char*)partyMember);
+        if (i == 0) {
+            SetFollowedObjectIndex_02039858((unsigned char*)partyMember, -1);
+            partyMember->moveAcceleration_b6_ = 0x28;
+            partyMember->turnSpeed_b0_ = 0x324;
+            if (updatePlayerControl != 0) {
+                if (hasControl != 0) {
+                    EnablePlayerControl_020397c0(partyMember);
+                    partyMember->obj3D_0_.DisableFlag(0x1000000);
                 } else {
-                    DisablePlayerControl_020397cc((Struct_02018300_3*)var46, 1);
+                    DisablePlayerControl_020397cc((Struct_02018300_3*)partyMember, 1);
                 }
             }
-            ClearFadeInOnMove_02039d58((unsigned char*)var46);
-            var46->unknown_0_.SetInheritedAlpha(0x1f);
-            if (IsLocalWirelessOn_0202b7d8((int*)var8) && arg0 != GetOwnProtagonistObjectIndex_0202c1a4(var8)) {
-                SetRemoteLeaderFlag_020340e4((unsigned char*)var46);
+            ClearFadeInOnMove_02039d58((unsigned char*)partyMember);
+            partyMember->obj3D_0_.SetInheritedAlpha(0x1f);
+            if (IsLocalWirelessOn_0202b7d8((int*)wireless) && leaderIndex != GetOwnProtagonistObjectIndex_0202c1a4(wireless)) {
+                SetRemoteLeaderFlag_020340e4((unsigned char*)partyMember);
             }
         } else {
-            SetFollowedObjectIndex_02039858((unsigned char*)var46, arg1[var44 - 1]);
-            var46->unknown_b6_ = 0x66;
-            var46->unknown_b0_ = 0x648;
-            if (arg5 != 0) {
-                ResetFollowTrail_02039d24((unsigned char*)var46);
+            SetFollowedObjectIndex_02039858((unsigned char*)partyMember, partyOrder[chainLength - 1]);
+            partyMember->moveAcceleration_b6_ = 0x66;
+            partyMember->turnSpeed_b0_ = 0x648;
+            if (clearFollowTrails != 0) {
+                ResetFollowTrail_02039d24((unsigned char*)partyMember);
             }
-            if (arg4 != 0) {
-                DisablePlayerControl_020397cc((Struct_02018300_3*)var46, 1);
+            if (updatePlayerControl != 0) {
+                DisablePlayerControl_020397cc((Struct_02018300_3*)partyMember, 1);
             }
-            var46->unknown_0_.EnableFlag(0x80);
+            partyMember->obj3D_0_.EnableFlag(0x80);
         }
-        SetFollowLineIndex_0203986c((unsigned char*)var46, var45);
-        var46->unknown_b4_ = 0x189;
-        SetPartyLeaderObjectIndex_02039880((unsigned char*)var46, arg1[0]);
-        if (arg3 != 0) {
-            func_020398a4((unsigned char*)var46);
+        SetFollowLineIndex_0203986c((unsigned char*)partyMember, i);
+        partyMember->maxMoveSpeed_b4_ = 0x189;
+        SetPartyLeaderObjectIndex_02039880((unsigned char*)partyMember, partyOrder[0]);
+        if (resumeFollowing != 0) {
+            func_020398a4((unsigned char*)partyMember);
         }
-        if (var20->unknown_3_ != 0) {
+        if (eventTask->isRunning_3_ != 0) {
             if (var43 != 0) {
-                var46->unknown_c1_0_ |= 2;
+                partyMember->unknown_c1_0_ |= 2;
             } else {
-                var46->unknown_c1_0_ &= ~2;
+                partyMember->unknown_c1_0_ &= ~2;
             }
         }
-        if (var14 != NULL) {
-            short var47 = var14->obj3D_.unknown_2_;
-            if (var47 != 0x2347 && var47 != 0x2348 && var47 != 0x2349) {
-                var44++;
-            } else if (var12 != 0) {
-                var46->unknown_0_.SetInheritedAlpha(0);
+        if (part != NULL) {
+            short partId = part->obj3D_.unknown_2_;
+            if (partId != 0x2347 && partId != 0x2348 && partId != 0x2349) {
+                chainLength++;
+            } else if (isQuestersRest != 0) {
+                partyMember->obj3D_0_.SetInheritedAlpha(0);
             } else {
-                if (var46->unknown_0_.GetInheritedAlpha() == 0) {
-                    ClearFadeInOnMove_02039d58((unsigned char*)var46);
-                    var46->unknown_0_.SetInheritedAlpha(0x1f);
+                if (partyMember->obj3D_0_.GetInheritedAlpha() == 0) {
+                    ClearFadeInOnMove_02039d58((unsigned char*)partyMember);
+                    partyMember->obj3D_0_.SetInheritedAlpha(0x1f);
                 }
-                var44++;
+                chainLength++;
             }
         } else {
-            var44++;
+            chainLength++;
         }
     }
 
-    unsigned char var48 = *arg2;
-    unsigned char var49 = arg1[*arg2 - 1];
-    if (arg0 == 0 && var0->GetPartyMemberByIndex(0xce) != NULL) {
-        Struct_ov017_02190884_2* var50 = (Struct_ov017_02190884_2*)var0->GetPartyMemberByIndex(0xce);
-        if (var50 != NULL) {
-            SetFollowedObjectIndex_02039858((unsigned char*)var50, var49);
-            var50->unknown_b6_ = 0x66;
-            var50->unknown_b0_ = 0x648;
-            ResetFollowTrail_02039d24((unsigned char*)var50);
-            if (arg4 != 0) {
-                DisablePlayerControl_020397cc((Struct_02018300_3*)var50, 1);
+    unsigned char lineIndex = *partyCount;
+    unsigned char index = partyOrder[*partyCount - 1];
+    if (leaderIndex == 0 && gameState->GetPartyMemberByIndex(0xce) != NULL) {
+        Struct_ov017_02190884_2* extraFollower = (Struct_ov017_02190884_2*)gameState->GetPartyMemberByIndex(0xce);
+        if (extraFollower != NULL) {
+            SetFollowedObjectIndex_02039858((unsigned char*)extraFollower, index);
+            extraFollower->moveAcceleration_b6_ = 0x66;
+            extraFollower->turnSpeed_b0_ = 0x648;
+            ResetFollowTrail_02039d24((unsigned char*)extraFollower);
+            if (updatePlayerControl != 0) {
+                DisablePlayerControl_020397cc((Struct_02018300_3*)extraFollower, 1);
             }
-            SetFollowLineIndex_0203986c((unsigned char*)var50, var48);
-            var50->unknown_b4_ = 0x189;
-            SetPartyLeaderObjectIndex_02039880((unsigned char*)var50, arg1[0]);
-            var50->unknown_0_.EnableFlag(0x80);
-            if (arg3 != 0) {
-                func_020398a4((unsigned char*)var50);
-            }
-        }
-    }
-
-    if (var19->unknown_3_ != 0 || var20->unknown_3_ != 0 || var21->unknown_3_ != 0) {
-        var13 = 0;
-    }
-    if (var13 != 0) {
-        for (int var51 = 0; var51 < *arg2; var51++) {
-            GameObject* var52 = var0->GetPartyMemberByIndex(arg1[var51]);
-            if (var52 != NULL) {
-                var52->obj3D_.position_ = var39[var51];
-                SetFacingInstantly_02033874((Struct_02033834*)var52, var40[var51]);
+            SetFollowLineIndex_0203986c((unsigned char*)extraFollower, lineIndex);
+            extraFollower->maxMoveSpeed_b4_ = 0x189;
+            SetPartyLeaderObjectIndex_02039880((unsigned char*)extraFollower, partyOrder[0]);
+            extraFollower->obj3D_0_.EnableFlag(0x80);
+            if (resumeFollowing != 0) {
+                func_020398a4((unsigned char*)extraFollower);
             }
         }
     }
 
-    if (var9->unknown_ptr_36d0 != NULL) {
-        func_0202006c((unsigned char*)var9->unknown_ptr_36d0, 1);
+    if (battleManager->isRunning_3_ != 0 || eventTask->isRunning_3_ != 0 || var21->isRunning_3_ != 0) {
+        isOtherPartyLeader = 0;
+    }
+    if (isOtherPartyLeader != 0) {
+        for (int i = 0; i < *partyCount; i++) {
+            GameObject* partyMember = gameState->GetPartyMemberByIndex(partyOrder[i]);
+            if (partyMember != NULL) {
+                partyMember->obj3D_.position_ = savedPositions[i];
+                SetFacingInstantly_02033874((Struct_02033834*)partyMember, savedAngles[i]);
+            }
+        }
+    }
+
+    if (gameResources->unknown_ptr_36d0 != NULL) {
+        func_0202006c((unsigned char*)gameResources->unknown_ptr_36d0, 1);
     }
 }

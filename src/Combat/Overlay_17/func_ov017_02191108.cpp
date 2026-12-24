@@ -15,7 +15,7 @@ typedef void (*Type_ov017_02191108)(void* obj, int value);
 extern "C" void UpdateLocalWirelessPartyMemberCount_0202c3e0(void* wireless);
 
 struct PartyOrder_ov017_02191108 { int memberIndices_0_[4]; };
-extern "C" void func_ov017_02190884(int arg0, struct PartyOrder_ov017_02191108* arg1, int* arg2, int arg3, int arg4, int arg5);
+extern "C" void OrderPartyFollowers_ov017_02190884(int leaderIndex, struct PartyOrder_ov017_02191108* partyOrder, int* partyCount, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
 extern "C" void* func_0202ae18(void* arg0);
 
 extern "C" void func_020a2be8(void* arg0);
@@ -35,7 +35,7 @@ extern "C" ARM void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, i
     int partyCount = 0;
     int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
     struct PartyOrder_ov017_02191108 partyOrder;
-    func_ov017_02190884(protagonistIndex, &partyOrder, &partyCount, resumeFollowing, updatePlayerControl, clearFollowTrails);
+    OrderPartyFollowers_ov017_02190884(protagonistIndex, &partyOrder, &partyCount, resumeFollowing, updatePlayerControl, clearFollowTrails);
     int leaderIndex = partyOrder.memberIndices_0_[0];
 
     GameObject* newLeader = gameState->GetGameObjectByIndex(leaderIndex);
