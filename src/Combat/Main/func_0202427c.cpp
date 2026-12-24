@@ -8,7 +8,7 @@
 
 extern "C" void *GetZone3D_02012fe4(void);
 extern "C" int func_0201b588(int arg0);
-extern "C" int func_020d2ff0(const char *string);
+extern "C" int func_020d2ff0(const char *arg0);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
                               unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 

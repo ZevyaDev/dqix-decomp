@@ -25,7 +25,7 @@ enum { Enum_ov003_02163e4c_128 = 0x80 };
 enum { Enum_ov003_02163e4c_1124 = 0x464 };
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void AddPartyMemberHeldItemsToBag_ov017_021b6bb8(int partyMemberIndex);
 extern "C" int func_ov017_021b6d60(int arg0, void* arg1);
 extern "C" void AddPattyMember_02086778(void* party, void* pattyMember, int arg2, int arg3);
