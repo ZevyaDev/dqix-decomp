@@ -61,7 +61,7 @@ extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
 extern "C" void func_02026bdc(void* arg0, int arg1);
-extern "C" int func_02020b98(void* arg0);
+extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 
 extern char data_020ef5c0[];
 extern char data_020ef5d8[];
@@ -123,7 +123,7 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
 #endif
             var0, (SafeAllocator*)0);
         strcpy((char*)arg0->unknown_a45_, var9->activeMapImageName);
-        arg0->unknown_9d0_ = func_02020b98(arg0);
+        arg0->unknown_9d0_ = QueueMinimapScript_02020b98(arg0);
         arg0->unknown_a04_ = var4->QueueLoadFile(
 #if defined(jpn)
             data_020ef4d0,

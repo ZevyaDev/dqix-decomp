@@ -26,35 +26,35 @@ extern "C" void* func_0203be4c(void);
 struct PacEntry_02020aec;
 
 
-// USA: func_02020aec
-extern "C" ARM void func_02020aec(Struct_02020554* arg0, Type_02020aec arg1, SafeAllocator* arg2) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    void* var1 = 0;
-    unsigned int var2 = 0;
+// USA: LoadMinimapSprites_02020aec
+extern "C" ARM void LoadMinimapSprites_02020aec(Struct_02020554* subScreenDisplay, Type_02020aec loadTaskId, SafeAllocator* allocator) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    void* fileData = 0;
+    unsigned int length = 0;
     #if defined(jpn)
-    var0->GetLoadedFileByID(arg1, &var1, &var2);
+    loader->GetLoadedFileByID(loadTaskId, &fileData, &length);
 #else
-    var0->GetLoadedFileByID(*arg1, &var1, &var2);
+    loader->GetLoadedFileByID(*loadTaskId, &fileData, &length);
 #endif
 
-    char* var3 = (char*)GetSpriteTextManager_0203bd14();
-    *(int*)(var3 + (IS_JPN ? 0x608 : 0x508)) = 0x2000;
+    char* spriteTextManager = (char*)GetSpriteTextManager_0203bd14();
+    *(int*)(spriteTextManager + (IS_JPN ? 0x608 : 0x508)) = 0x2000;
     func_0203bd08();
 
-    char* var4 = (char*)func_0203be4c() + 0x2c0;
-    var3 = (char*)GetSpriteTextManager_0203bd14();
-    *(char**)var3 = var4;
+    char* subOAMEntries = (char*)func_0203be4c() + 0x2c0;
+    spriteTextManager = (char*)GetSpriteTextManager_0203bd14();
+    *(char**)spriteTextManager = subOAMEntries;
 
-    ((OBJSpriteSet*)(&arg0->unknown_94_))->LoadFromPAC((void*)((PacEntry_02020aec*)var1), var2, (SafeAllocator*)(arg2));
+    ((OBJSpriteSet*)(&subScreenDisplay->unknown_94_))->LoadFromPAC((void*)((PacEntry_02020aec*)fileData), length, (SafeAllocator*)(allocator));
 
-    var0 = BackgroundLoader::GetInstance();
+    loader = BackgroundLoader::GetInstance();
 #if defined(jpn)
-    var0->RemoveTask(arg1);
+    loader->RemoveTask(loadTaskId);
 #else
-    var0->RemoveTask(*arg1);
-    *arg1 = -1;
+    loader->RemoveTask(*loadTaskId);
+    *loadTaskId = -1;
 #endif
 
-    ((OBJSpriteSet*)((int)&arg0->unknown_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->unknown_e8_[9]), 1, 1);
-    ((OBJSpriteSet*)((int)&arg0->unknown_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->unknown_e8_[11]), 1, 1);
+    ((OBJSpriteSet*)((int)&subScreenDisplay->unknown_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[9]), 1, 1);
+    ((OBJSpriteSet*)((int)&subScreenDisplay->unknown_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[11]), 1, 1);
 }

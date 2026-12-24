@@ -8,7 +8,7 @@ struct Struct_020fdc4c {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
 #if !defined(jpn)
-    const char* unknown_4_;
+    const char* pMapName_4_;
 #endif
     SafeAllocator* unknown_8_;
     unsigned int unknown_c_;
