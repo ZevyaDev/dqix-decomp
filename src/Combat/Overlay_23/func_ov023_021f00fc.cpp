@@ -63,11 +63,11 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" int func_02010038(GameState* arg0, unsigned char* arg1);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
-extern "C" Struct_ov023_021f00fc_2* func_ov023_021f0360(void* arg0, int arg1);
+extern "C" Struct_ov023_021f00fc_2* FindBattleEndMemberRecord_ov023_021f0360(void* phaseState, int partyMemberIndex);
 extern "C" unsigned int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
 extern "C" void func_ov017_021cd4c8(unsigned short, unsigned short, signed char);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
+extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
@@ -99,7 +99,7 @@ extern "C" ARM int func_ov023_021f00fc(Struct_ov023_021f00fc_4* arg0)
         {
             if (IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var7) && var3[var7] != 0)
             {
-                Struct_ov023_021f00fc_2* var8 = func_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var7);
+                Struct_ov023_021f00fc_2* var8 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, var7);
                 GameObject* var9 = GetPartyMemberBaseByIndex_0200ff1c(var0, var7);
                 if (var8 != NULL)
                     var8->unknown_4_ = func_ov023_021eea98((Struct_ov023_021edf54*)var9);

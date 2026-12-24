@@ -7,7 +7,7 @@ struct MenuLayout_0207fdcc_2 {
 #else
     unsigned char unknown1_0_[0x36];
 #endif
-    unsigned short unknown_36_;
+    unsigned short cursorTextId_36_;
 };
 struct Struct_02015554_2 {
     unsigned short unknown_0_;
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov006_02159db0(Struct_ov006_02159db0* arg0) {
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
     arg0->unknown_36e_ = 7;
     arg0->unknown_35e_ = arg0->unknown_36c_ = 0x22;
-    arg0->unknown1_14_->unknown_36_ = arg0->unknown_36c_;
+    arg0->unknown1_14_->cursorTextId_36_ = arg0->unknown_36c_;
     OpenMenuLayoutWindow_020813ec(arg0->unknown1_14_, arg0->unknown_36e_);
     ResetKeyRepeat_0208203c(&arg0->unknown_9c_);
     arg0->unknown_44_ = 0;
