@@ -20,16 +20,16 @@ extern "C" int IsSpellcastingBlocked_ov024_021dd010(struct Struct_ov024_021dced0
 
 struct Struct_ov024_021edcc8_2 {
 	char unknown_0_[0x58];
-	signed int unknown_58_0_ : 3;
-	signed int unknown_58_3_ : 3;
-	signed int unknown_58_6_ : 3;
-	signed int unknown_59_1_ : 3;
-	signed int unknown_59_4_ : 3;
-	signed int unknown_59_7_ : 3;
-	signed int unknown_5a_2_ : 3;
-	signed int unknown_5a_5_ : 3;
-	signed int unknown_5b_0_ : 3;
-	signed int unknown_5b_3_ : 3;
+	signed int attackBuff_58_0_ : 3;
+	signed int defenseBuff_58_3_ : 3;
+	signed int agilityBuff_58_6_ : 3;
+	signed int charmBuff_59_1_ : 3;
+	signed int magicalMightBuff_59_4_ : 3;
+	signed int magicalMendingBuff_59_7_ : 3;
+	signed int spellResistanceBuff_5a_2_ : 3;
+	signed int breathResistanceBuff_5a_5_ : 3;
+	signed int blockChanceBuff_5b_0_ : 3;
+	signed int evasionBuff_5b_3_ : 3;
 };
 
 struct Struct_ov024_021edcc8 { int unknown_0_; };
@@ -47,14 +47,14 @@ extern "C" ARM int func_ov024_021edcc8(struct Struct_ov024_021edcc8* arg0, int a
 	if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)var0)) return 1;
 	if (IsSpellcastingBlocked_ov024_021dd010((struct Struct_ov024_021dced0_2*)var0)) return 1;
 	struct Struct_ov024_021edcc8_2* var1 = (struct Struct_ov024_021edcc8_2*)var0->currentStats_;
-	if (var1->unknown_58_0_ < 0) return 1;
-	if (var1->unknown_58_3_ < 0) return 1;
-	if (var1->unknown_58_6_ < 0) return 1;
-	if (var1->unknown_59_1_ < 0) return 1;
-	if (var1->unknown_59_4_ < 0) return 1;
-	if (var1->unknown_59_7_ < 0) return 1;
-	if (var1->unknown_5a_2_ < 0) return 1;
-	if (var1->unknown_5a_5_ < 0) return 1;
-	if (var1->unknown_5b_3_ < 0) return 1;
-	return var1->unknown_5b_0_ < 0;
+	if (var1->attackBuff_58_0_ < 0) return 1;
+	if (var1->defenseBuff_58_3_ < 0) return 1;
+	if (var1->agilityBuff_58_6_ < 0) return 1;
+	if (var1->charmBuff_59_1_ < 0) return 1;
+	if (var1->magicalMightBuff_59_4_ < 0) return 1;
+	if (var1->magicalMendingBuff_59_7_ < 0) return 1;
+	if (var1->spellResistanceBuff_5a_2_ < 0) return 1;
+	if (var1->breathResistanceBuff_5a_5_ < 0) return 1;
+	if (var1->evasionBuff_5b_3_ < 0) return 1;
+	return var1->blockChanceBuff_5b_0_ < 0;
 }

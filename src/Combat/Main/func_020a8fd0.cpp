@@ -11,19 +11,19 @@ struct Struct_020a9304 { unsigned char unknown_0_[24]; };
 struct Struct_020a9304_2 { unsigned short unknown_0_[6]; };
 
 struct Struct_020a8fd0_3 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short monsterId_0_;
+    unsigned short maxHP_2_;
+    unsigned short maxMP_4_;
+    unsigned short agility_6_;
+    unsigned short attack_8_;
+    unsigned short defense_a_;
     unsigned int unknown_c_;
     struct Struct_020a9304 unknown_10_;
-    unsigned int unknown_28_;
-    unsigned int unknown_2c_;
+    unsigned int rewardExp_28_;
+    unsigned int rewardGold_2c_;
     unsigned char unknown_30_;
     unsigned char unknown_31_;
-    struct Struct_020a9304_2 unknown_32_;
+    struct Struct_020a9304_2 actionIds_32_;
 };
 
 typedef void (*Type_020a8f70)(void*, void*);
@@ -111,7 +111,7 @@ extern "C" ARM void func_020a8fd0(struct Struct_020a8fd0* arg0, SafeAllocator* a
         var14 = -1;
         var11 = arg0->unknown_4_ + var16;
         for (var9 = var16; var9 < var1; var9++) {
-            if (var11[0].unknown_0_ > var11[1].unknown_0_) {
+            if (var11[0].monsterId_0_ > var11[1].monsterId_0_) {
                 var14 = var9;
                 inline_020a8fd0(&var11[0], &var11[1]);
             }
@@ -123,7 +123,7 @@ extern "C" ARM void func_020a8fd0(struct Struct_020a8fd0* arg0, SafeAllocator* a
         var13 = arg0->unknown_4_ + var1;
         for (var15 = var1; var15 > var16; var15--) {
             var10 = var13 - 1;
-            if (var10->unknown_0_ > var13->unknown_0_) {
+            if (var10->monsterId_0_ > var13->monsterId_0_) {
                 var12 = var15;
                 struct Struct_020a8fd0_3 var18 = *var13;
                 func_020a9304(var13, var10);

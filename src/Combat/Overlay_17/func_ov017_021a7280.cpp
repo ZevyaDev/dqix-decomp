@@ -23,7 +23,7 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021a7280 {
 	char unknown_0_[0x30];
-	SafeAllocator unknown_30_;
+	SafeAllocator allocator_30_;
 };
 
 // USA: func_ov017_021a7280
@@ -34,9 +34,9 @@ extern "C" ARM void func_ov017_021a7280(struct Struct_ov017_021a7280* arg0) {
 
 	UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
 
-	void* var0 = arg0->unknown_30_.GetSignedAllocator();
+	void* var0 = arg0->allocator_30_.GetSignedAllocator();
 	if (var0 != NULL) {
-		arg0->unknown_30_.Destroy();
+		arg0->allocator_30_.Destroy();
 		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
 	}
 

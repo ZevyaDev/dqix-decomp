@@ -25,9 +25,9 @@ struct Struct_ov003_02156ad4_3 {
 
 struct Struct_ov003_02156ad4_4 {
     char unknown_0_[8];
-    void* unknown_8_;
+    void* pCursorTextId_8_;
     char unknown_c_[0xc];
-    void* unknown_18_;
+    void* pMenuLayout_18_;
     char unknown_1c_[0x80 - 0x1c];
     char unknown_80_[0x80];
 #if defined(jpn)
@@ -35,20 +35,20 @@ struct Struct_ov003_02156ad4_4 {
 #else
     char unknown1_100_[0x1e0 - 0x100];
 #endif
-    short unknown_1e0_;
+    short mainCursorTextId_1e0_;
     char unknown_1e2_[4];
-    short unknown_1e6_;
+    short windowId_1e6_;
     char unknown_1e8_[0x1ec - 0x1e8];
-    struct Struct_ov003_02156ad4_3 unknown_1ec_;
+    struct Struct_ov003_02156ad4_3 messageIds_1ec_;
     char unknown_1f0_[2];
-    unsigned char unknown_1f2_;
+    unsigned char partyOrder_1f2_;
     char unknown_1f3_[4];
-    char unknown_1f7_;
-    unsigned char unknown_1f8_;
-    unsigned char unknown_1f9_;
+    char memberIndex_1f7_;
+    unsigned char state_1f8_;
+    unsigned char step_1f9_;
     char unknown_1fa_;
     unsigned char unknown_1fb_;
-    unsigned int unknown_1fc_;
+    unsigned int menuFlags_1fc_;
 };
 
 struct Struct_ov003_02156ad4 {
@@ -68,66 +68,66 @@ struct Struct_ov003_02156ad4_2 {
 
 // USA: func_ov003_02156ad4
 extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
-    struct Struct_ov003_02156ad4* var0 = (struct Struct_ov003_02156ad4*)arg0->unknown_18_;
-    struct Struct_ov003_02156ad4_3* var1 = &arg0->unknown_1ec_;
+    struct Struct_ov003_02156ad4* var0 = (struct Struct_ov003_02156ad4*)arg0->pMenuLayout_18_;
+    struct Struct_ov003_02156ad4_3* var1 = &arg0->messageIds_1ec_;
     int var2;
-    if (arg0->unknown_1f9_ == 0) {
-        arg0->unknown_1e6_ = 2;
-        if (arg0->unknown_1e0_ < 0) {
-            arg0->unknown_1e0_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->unknown_1e6_);
+    if (arg0->step_1f9_ == 0) {
+        arg0->windowId_1e6_ = 2;
+        if (arg0->mainCursorTextId_1e0_ < 0) {
+            arg0->mainCursorTextId_1e0_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->windowId_1e6_);
         }
-        var0->unknown_36_ = arg0->unknown_1e0_;
-        OpenMenuLayoutWindow_020813ec(var0, arg0->unknown_1e6_);
+        var0->unknown_36_ = arg0->mainCursorTextId_1e0_;
+        OpenMenuLayoutWindow_020813ec(var0, arg0->windowId_1e6_);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
-        arg0->unknown_8_ = 0;
-        arg0->unknown_1f9_ = arg0->unknown_1f9_ + 1;
+        arg0->pCursorTextId_8_ = 0;
+        arg0->step_1f9_ = arg0->step_1f9_ + 1;
         return;
     }
-    if (arg0->unknown_1f9_ != 1) {
+    if (arg0->step_1f9_ != 1) {
         return;
     }
-    arg0->unknown_8_ = &arg0->unknown_1e0_;
+    arg0->pCursorTextId_8_ = &arg0->mainCursorTextId_1e0_;
     if (IsAbbeyConfirmPressed_ov003_021550dc(arg0) != 0) {
         PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
-        arg0->unknown_8_ = 0;
+        arg0->pCursorTextId_8_ = 0;
         void* var3 = _ZN9GameState11GetInstanceEv();
-        switch (arg0->unknown_1e0_) {
+        switch (arg0->mainCursorTextId_1e0_) {
         case 8:
             if (arg0->unknown_1fb_ == 0) {
-                arg0->unknown_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
-                arg0->unknown_1f9_ = 0;
-                if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
+                arg0->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
+                arg0->step_1f9_ = 0;
+                if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->memberIndex_1f7_)) {
                     var1->unknown_0_ = 8;
-                    arg0->unknown_1f8_ = 7;
+                    arg0->state_1f8_ = 7;
                     CloseMenuLayoutWindows_0207fe44(var0);
                     return;
                 }
-                arg0->unknown_1fc_ = arg0->unknown_1fc_ | 2;
+                arg0->menuFlags_1fc_ = arg0->menuFlags_1fc_ | 2;
                 var1->unknown_0_ = 9;
-                arg0->unknown_1f8_ = 3;
-                arg0->unknown_1f9_ = 0;
+                arg0->state_1f8_ = 3;
+                arg0->step_1f9_ = 0;
             } else {
-                arg0->unknown_1f7_ = arg0->unknown_1f2_;
+                arg0->memberIndex_1f7_ = arg0->partyOrder_1f2_;
                 var1->unknown_0_ = 6;
-                arg0->unknown_1f8_ = 2;
-                arg0->unknown_1f9_ = 2;
+                arg0->state_1f8_ = 2;
+                arg0->step_1f9_ = 2;
             }
             break;
         case 9: {
             unsigned char var4;
             if (arg0->unknown_1fb_ == 0) {
-                arg0->unknown_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
+                arg0->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
                 var1->unknown_0_ = 0xe;
-                arg0->unknown_1f8_ = 4;
+                arg0->state_1f8_ = 4;
                 var4 = 2;
             } else {
                 var1->unknown_0_ = 0xe;
                 var1->unknown_2_ = 0xf;
-                arg0->unknown_1f8_ = 4;
+                arg0->state_1f8_ = 4;
                 var4 = 0;
             }
-            arg0->unknown_1f9_ = var4;
+            arg0->step_1f9_ = var4;
             unsigned char var5;
             struct Struct_ov003_02156ad4_2* var6;
             void* var7 = _ZN9GameState11GetInstanceEv();
@@ -145,7 +145,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         found_done:
             if (var8 == 0) {
                 var1->unknown_2_ = 0x42;
-                arg0->unknown_1f8_ = 7;
+                arg0->state_1f8_ = 7;
             }
             break;
         }
@@ -155,10 +155,10 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         CloseMenuLayoutWindows_0207fe44(var0);
     } else {
         if (IsAbbeyCancelPressed_ov003_02155208(arg0) != 0) {
-            arg0->unknown_8_ = 0;
+            arg0->pCursorTextId_8_ = 0;
             CloseMenuLayoutWindows_0207fe44(var0);
             var1->unknown_0_ = 5;
-            arg0->unknown_1f8_ = 7;
+            arg0->state_1f8_ = 7;
         }
     }
 }

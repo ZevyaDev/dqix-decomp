@@ -18,24 +18,24 @@
 
 struct Struct_ov001_0215657c_2 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short eventId_8_;
+    unsigned short state_a_;
     char unknown_c_[0xa];
-    unsigned short unknown_16_;
-    unsigned short unknown_18_;
+    unsigned short entryEventId_16_;
+    unsigned short syncEventId_18_;
 #if defined(jpn)
     char unknown_1a_[0x76];
 #else
     char unknown1_1a_[0x7a];
 #endif
-    int unknown_94_;
+    int savedMusicVolume_94_;
     char unknown_98_[0xba];
-    unsigned short unknown_152_;
-    unsigned short unknown_154_;
-    unsigned short unknown_156_;
-    unsigned short unknown_158_;
+    unsigned short receivedEventId_152_;
+    unsigned short receivedDoneFlagOffset_154_;
+    unsigned short receivedZoneId_156_;
+    unsigned short receivedSyncEventId_158_;
 };
 #if defined(jpn)
 struct Struct_02046574_2 {
@@ -88,7 +88,7 @@ extern int gMusicManager_02109bf4 __attribute__((aligned(4)));
 
 // USA: func_ov001_0215657c
 extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1) {
-    if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) return arg0->unknown_a_;
+    if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) return arg0->state_a_;
     GameState* var0 = GameState::GetInstance();
     GameResources* var1 = GetGameResources();
     var0->GetUnknownGameObject();
@@ -96,12 +96,12 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
     int var3 = 0;
     int var4 = 0;
     void* var5 = var1->unknown_ptr_3718;
-    if (arg0->unknown_16_ == arg0->unknown_152_) var3 = 1;
-    else if (arg0->unknown_18_ == arg0->unknown_158_) var3 = 1;
+    if (arg0->entryEventId_16_ == arg0->receivedEventId_152_) var3 = 1;
+    else if (arg0->syncEventId_18_ == arg0->receivedSyncEventId_158_) var3 = 1;
     else {
         Struct_ov001_0215657c* var6 = func_0205ec34();
-        if (func_0206dfb0((int)var6, var6->unknown_8c_, arg0->unknown_154_ + 0x38e)) var3 = 1;
-        else if (arg0->unknown_156_ == *GetZone3D_02012fe4()) var4 = 1;
+        if (func_0206dfb0((int)var6, var6->unknown_8c_, arg0->receivedDoneFlagOffset_154_ + 0x38e)) var3 = 1;
+        else if (arg0->receivedZoneId_156_ == *GetZone3D_02012fe4()) var4 = 1;
     }
     if (var3) {
         GameState* var7 = GameState::GetInstance();
@@ -133,8 +133,8 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
         return 5;
     }
     if (var4) {
-        arg0->unknown_8_ = arg0->unknown_152_;
-        SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, arg0->unknown_94_, 0);
+        arg0->eventId_8_ = arg0->receivedEventId_152_;
+        SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, arg0->savedMusicVolume_94_, 0);
         RemoveFromQueue_02046a8c(arg1, var5);
         func_ov017_021bb0c4((unsigned char*)arg0);
         return 0;
@@ -142,9 +142,9 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
     SetBrightness(var1, 0, 30);
     EnableCameraFollow_020a2794(var2);
     ResetFollowCameraAngle_020a2718(var2);
-    SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, arg0->unknown_94_, 0);
+    SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, arg0->savedMusicVolume_94_, 0);
     EndEventTask_ov017_021bb27c(arg0);
-    arg0->unknown_1_ = 1;
+    arg0->isFinished_1_ = 1;
     RemoveFromQueue_02046a8c(arg1, var5);
-    return arg0->unknown_a_;
+    return arg0->state_a_;
 }
