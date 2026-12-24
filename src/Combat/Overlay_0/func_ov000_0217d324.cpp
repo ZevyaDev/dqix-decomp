@@ -19,7 +19,7 @@ extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0
 extern "C" int func_ov000_0217c5f4(void* arg0);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void OpenPanelMenu_ov000_02176634(void* battleUI, struct Struct_ov000_021735d0_2* panel, int windowId, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: func_ov000_0217d324
@@ -41,6 +41,6 @@ extern "C" ARM void func_ov000_0217d324(char* arg0, int arg1, int arg2) {
         *(unsigned char*)(arg0 + *(signed char*)(arg0 + Enum_ov000_0217d324_7528) + Enum_ov000_0217d324_7520) = 0;
         *(signed char*)(arg0 + Enum_ov000_0217d324_7528) = *(signed char*)(arg0 + Enum_ov000_0217d324_7528) - 1;
         *(signed char*)(arg0 + Enum_ov000_0217d324_7531) = -1;
-        func_ov000_0217c638(arg0, arg1, arg2);
+        ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
     }
 }

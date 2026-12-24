@@ -41,7 +41,7 @@ struct Struct_ov000_02178074_4 {
 
 extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
 
-extern "C" void func_ov000_0217c638(struct Struct_ov000_021784d4_2* arg0, int arg1, int arg2);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(struct Struct_ov000_021784d4_2* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_02178648(struct Struct_ov000_021784d4_2* arg0, void* arg1);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_021784d4* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov000_021784d4(struct Struct_ov000_021784d4_2* arg0, st
     int var1 = arg1->unknown_48_;
     GetParty_02010828(GameState::GetInstance());
     unsigned char var2 = arg0->unknown_79_;
-    func_ov000_0217c638(arg0, arg2, arg3);
+    ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
     struct Struct_ov000_021784d4* var3 = &arg0->unknown_188_;
 #if defined(jpn)
     var3->unknown_a0_ = 0xa;

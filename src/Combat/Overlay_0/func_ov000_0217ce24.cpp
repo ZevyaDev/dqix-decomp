@@ -44,7 +44,7 @@ void UpdateBattleMenuWindowText_ov000_02177038(void*,int,int,int,int);
 void OpenPanelMenu_ov000_02176634(void*,void*,int,int,int);
 int func_020dd3cc(int);int func_ov000_0217c514(int,int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,int,int,int,int,int);
-void func_ov000_0217c638(void*,int,int);
+void ConfigureBattleMenuCursors_ov000_0217c638(void*,int,int);
 }
 
 // USA: func_ov000_0217ce24
@@ -121,6 +121,6 @@ extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,i
         arg0->unknown_956_=0;
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->windowManager_188_,0);
         arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=0;arg0->windowStackTop_1d68_--;
-        func_ov000_0217c638(arg0,arg1,arg2);
+        ConfigureBattleMenuCursors_ov000_0217c638(arg0,arg1,arg2);
     }
 }

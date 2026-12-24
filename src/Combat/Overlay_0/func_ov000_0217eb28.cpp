@@ -67,7 +67,7 @@ extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
 extern "C" void func_ov000_02171c04(Struct_ov000_0217e870*);
 extern "C" Struct_ov000_02179cdc_2* GetLastOpenedTextWindow_0205d888(TextWindowManager_0205d0e0_2*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
-extern "C" void func_ov000_0217c638(Struct_ov004_021707e8*, int, int);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov004_021707e8*, int, int);
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8*, int, int);
 
 // USA: func_ov000_0217eb28
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov000_0217eb28(Struct_ov004_021707e8* arg0, int arg1, i
                 break;
             }
         }
-        func_ov000_0217c638(arg0, arg1, arg2);
+        ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_188_, 1, 1);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_188_, 1, 2);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_188_, 1, 5);
@@ -124,6 +124,6 @@ extern "C" ARM void func_ov000_0217eb28(Struct_ov004_021707e8* arg0, int arg1, i
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
         arg0->unknown_1d60_[arg0->unknown_1d68_] = 0;
         arg0->unknown_1d68_--;
-        func_ov000_0217c638(arg0, arg1, arg2);
+        ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
     }
 }

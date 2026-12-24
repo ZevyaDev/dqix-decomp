@@ -204,110 +204,110 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
 
-// USA: func_ov023_021f4c04
-extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
-    char var0[REGION_LAYOUT(0x50, 0xb4)];
+// USA: UpdatePartyWipeout_ov023_021f4c04
+extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0* battleScene) {
+    char textBuffer[REGION_LAYOUT(0x50, 0xb4)];
 #if !defined(jpn)
-    unsigned int var1;
-    unsigned char var2[4];
+    unsigned int fileSize;
+    unsigned char partyOrder[4];
 #endif
 
-    GameState* var3 = GameState::GetInstance();
-    Struct_ov023_021f4c04* var4 = GetMessageWindow_020421a0();
-    int var5 = GetResources_0200fb8c((int*)var3);
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov023_021f4c04* messageWindow = GetMessageWindow_020421a0();
+    int gameResources = GetResources_0200fb8c((int*)gameState);
     GetZone3D_02012fe4();
-    BackgroundLoader* var6 = BackgroundLoader::GetInstance();
-    GlobalFlags_02038598_4* var7 = (GlobalFlags_02038598_4*)func_020d6c00();
-    void* var8 = GetParty_02010828(var3);
-    void* var9 = func_0202ae18();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    GlobalFlags_02038598_4* globalFlags = (GlobalFlags_02038598_4*)func_020d6c00();
+    void* party = GetParty_02010828(gameState);
+    void* wireless = func_0202ae18();
 
-    inline_ov023_021f4c04().unknown_4_ += var3->GetEffectiveDeltaTime();
-    int var10 = arg0->step_eac_;
+    inline_ov023_021f4c04().unknown_4_ += gameState->GetEffectiveDeltaTime();
+    int step = battleScene->step_eac_;
 
-    if (var10 == 0) {
-        SetPartyWipedOut_0201075c((char*)var3, 1);
-        for (int var11 = 0; var11 < 4; var11++) {
-            GameObject* var12 = var3->GetPartyMemberByIndex(var11);
-            if (var12 == NULL) continue;
-            if (((Struct_ov023_021f4c04_3*)var12)->pStatus_130_->statusFlags_0_ & 1) continue;
-            if (IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var11)) continue;
-            SetPartyWipedOut_0201075c((char*)var3, 0);
+    if (step == 0) {
+        SetPartyWipedOut_0201075c((char*)gameState, 1);
+        for (int i = 0; i < 4; i++) {
+            GameObject* member = gameState->GetPartyMemberByIndex(i);
+            if (member == NULL) continue;
+            if (((Struct_ov023_021f4c04_3*)member)->pStatus_130_->statusFlags_0_ & 1) continue;
+            if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, i)) continue;
+            SetPartyWipedOut_0201075c((char*)gameState, 0);
         }
-        if (IsPartyWipedOut_02010750((char*)var3) != 0 && IsLocalWirelessOn_0202b7d8((int*)var9) != 0) {
+        if (IsPartyWipedOut_02010750((char*)gameState) != 0 && IsLocalWirelessOn_0202b7d8((int*)wireless) != 0) {
             func_ov017_021d2400();
         }
         StopMusic_0209c678(&gMusicManager_02109bf4, 0x1e);
-        SetBattleSceneFlags_ov000_02160fa8(arg0, 0x800000);
-        ClearGlobalFlags_020466f4(var7, 0x40000);
+        SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x800000);
+        ClearGlobalFlags_020466f4(globalFlags, 0x40000);
         inline_ov023_021f4c04().unknown_4_ = 0;
-        arg0->step_eac_ = 1;
-    } else if (var10 == 1) {
+        battleScene->step_eac_ = 1;
+    } else if (step == 1) {
         if (inline_ov023_021f4c04().unknown_4_ < 1000) return;
-        if (var6->GetNumQueuedTasks() > 0) return;
-        ((SafeAllocator*)arg0->unknown_30_)->Reset();
-        ResetStringList_020727d8((StringList_020727d8*)arg0->resultStringList_5904_);
+        if (backgroundLoader->GetNumQueuedTasks() > 0) return;
+        ((SafeAllocator*)battleScene->unknown_30_)->Reset();
+        ResetStringList_020727d8((StringList_020727d8*)battleScene->resultStringList_5904_);
 #if defined(jpn)
-        func_02073864(arg0->resultStringList_5904_, arg0->unknown_30_, data_ov023_021fd49e, 0, 0, 0);
+        func_02073864(battleScene->resultStringList_5904_, battleScene->unknown_30_, data_ov023_021fd49e, 0, 0, 0);
 #else
         BackgroundLoader::AddLockGlobal();
-        var1 = 0;
-        void* var13 = ExtractFileFromGP2((const char*)(data_ov023_021fe1d8), (const char*)(data_ov023_021fe1ee), (unsigned int*)(&var1));
-        if (var13 != NULL) {
-            LoadStringList_020728ac(arg0->resultStringList_5904_, arg0->unknown_30_, var13, var1, 0, 0, 0);
+        fileSize = 0;
+        void* scriptData = ExtractFileFromGP2((const char*)(data_ov023_021fe1d8), (const char*)(data_ov023_021fe1ee), (unsigned int*)(&fileSize));
+        if (scriptData != NULL) {
+            LoadStringList_020728ac(battleScene->resultStringList_5904_, battleScene->unknown_30_, scriptData, fileSize, 0, 0, 0);
         }
         BackgroundLoader::RemoveLockGlobal();
 #endif
         func_ov023_021f50fc();
-        int var14 = arg0->unknown_2a0_->fieldMonsterId_8_;
-        if (func_ov000_02163c80(arg0, 1)) {
-            GameObject* var15 = FindFieldMonsterById_ov017_021a278c((void*)var5, var14);
-            if (var15 != NULL) {
-                func_ov017_021c9b20((unsigned short)var14, 1);
-                SetFieldMonsterState_02076ccc(var15, 1);
-                *(unsigned char*)((char*)var15 + 0x17d) &= ~0x80;
+        int fieldMonsterId = battleScene->unknown_2a0_->fieldMonsterId_8_;
+        if (func_ov000_02163c80(battleScene, 1)) {
+            GameObject* fieldMonster = FindFieldMonsterById_ov017_021a278c((void*)gameResources, fieldMonsterId);
+            if (fieldMonster != NULL) {
+                func_ov017_021c9b20((unsigned short)fieldMonsterId, 1);
+                SetFieldMonsterState_02076ccc(fieldMonster, 1);
+                *(unsigned char*)((char*)fieldMonster + 0x17d) &= ~0x80;
             }
         } else {
-            func_ov017_021c9b20((unsigned short)var14, 0);
-            DespawnFieldMonster_ov017_021a23b0((void*)var5, var14);
+            func_ov017_021c9b20((unsigned short)fieldMonsterId, 0);
+            DespawnFieldMonster_ov017_021a23b0((void*)gameResources, fieldMonsterId);
         }
 #if !defined(jpn)
-        unsigned char var16 = GetPartyOrder_020114ec((char*)var3, var2);
-        unsigned char var17 = 0;
-        unsigned char var18 = 0;
-        for (int var19 = 0; var19 < var16; var19++) {
-            GameObject* var20 = var3->GetCombatantByIndex(var2[var19]);
-            if (var20 == NULL) continue;
-            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var2[var19])) continue;
-            var17++;
-            if ((((Struct_ov023_021f4c04_3*)var20)->pStatus_130_->statusFlags_0_ & 1) == 0) var18++;
+        unsigned char partyMemberCount = GetPartyOrder_020114ec((char*)gameState, partyOrder);
+        unsigned char battleMemberCount = 0;
+        unsigned char livingMemberCount = 0;
+        for (int i = 0; i < partyMemberCount; i++) {
+            GameObject* member = gameState->GetCombatantByIndex(partyOrder[i]);
+            if (member == NULL) continue;
+            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, partyOrder[i])) continue;
+            battleMemberCount++;
+            if ((((Struct_ov023_021f4c04_3*)member)->pStatus_130_->statusFlags_0_ & 1) == 0) livingMemberCount++;
         }
-        var4->battleMemberCount_30_ = var17;
-        var4->livingMemberCount_31_ = var18;
+        messageWindow->battleMemberCount_30_ = battleMemberCount;
+        messageWindow->livingMemberCount_31_ = livingMemberCount;
 #endif
-        ResetBattleCamera_ov000_0216d370(arg0->unknown_c18_, 0, 0, 1);
+        ResetBattleCamera_ov000_0216d370(battleScene->unknown_c18_, 0, 0, 1);
 #if defined(jpn)
-        int var21 = *(int*)((char*)var3->GetProtagonist() + 0x134);
-        sprintf(var0, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)arg0->resultStringList_5904_, 0x14), var21);
-        StartMessage_0204500c(var4, var0, 1);
+        int var21 = *(int*)((char*)gameState->GetProtagonist() + 0x134);
+        sprintf(textBuffer, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x14), var21);
+        StartMessage_0204500c(messageWindow, textBuffer, 1);
 #else
-        var3->GetProtagonist();
-        sprintf(var0, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)arg0->resultStringList_5904_, 0x14));
-        StartMessage_0204500c(var4, var0, 1, 0xe3);
+        gameState->GetProtagonist();
+        sprintf(textBuffer, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x14));
+        StartMessage_0204500c(messageWindow, textBuffer, 1, 0xe3);
 #endif
-        var4->unknown_998_ = 1;
+        messageWindow->unknown_998_ = 1;
         PlayJingle_0209c6d8(&gMusicManager_02109bf4, 0x3a);
-        arg0->step_eac_ = 2;
-    } else if (var10 == 2) {
-        if (IsLocalWirelessHostDisconnected_ov017_021959b4() == 0 && *(unsigned char*)((char*)var3 + REGION_LAYOUT(0x54c8, 0x5728)) == 0) {
-            if (var4->unknown_998_ != 0) return;
+        battleScene->step_eac_ = 2;
+    } else if (step == 2) {
+        if (IsLocalWirelessHostDisconnected_ov017_021959b4() == 0 && *(unsigned char*)((char*)gameState + REGION_LAYOUT(0x54c8, 0x5728)) == 0) {
+            if (messageWindow->unknown_998_ != 0) return;
         }
-        if (IsInParty_02086ef0((Party_02048150*)var8, arg0->unknown_2a0_->unknown_2a_)) {
-            func_ov017_021cbfb8(arg0->unknown_2a0_->fieldMonsterId_8_, 1);
+        if (IsInParty_02086ef0((Party_02048150*)party, battleScene->unknown_2a0_->unknown_2a_)) {
+            func_ov017_021cbfb8(battleScene->unknown_2a0_->fieldMonsterId_8_, 1);
         }
-        *(unsigned char*)((char*)var3 + REGION_LAYOUT(0x54c8, 0x5728)) = 0;
+        *(unsigned char*)((char*)gameState + REGION_LAYOUT(0x54c8, 0x5728)) = 0;
         StopJingle_0209c7fc(&gMusicManager_02109bf4);
-        ResetMessageWindow_02043204((char*)var4);
-        CloseMessageWindow_02043124(var4);
-        SetBattleSceneState_ov000_02160d80(arg0, 4);
+        ResetMessageWindow_02043204((char*)messageWindow);
+        CloseMessageWindow_02043124(messageWindow);
+        SetBattleSceneState_ov000_02160d80(battleScene, 4);
     }
 }

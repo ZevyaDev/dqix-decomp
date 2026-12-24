@@ -81,7 +81,7 @@ extern "C" void UpdateBattleCommandState_ov026_021d8ba0(Struct_ov000_02160620_2*
 extern "C" void ProcessBattleTurn_ov000_02169770(unsigned char*);
 extern "C" void UpdateBattleActionState_ov025_021db038(Struct_ov000_02160620_2*);
 extern "C" void func_ov023_021ed9f8(Struct_ov000_02160620_2*);
-extern "C" void func_ov023_021f4c04(Struct_ov000_02160620_2*);
+extern "C" void UpdatePartyWipeout_ov023_021f4c04(Struct_ov000_02160620_2*);
 extern "C" void func_ov026_021db090(Struct_ov000_02160620_2*);
 extern "C" void UpdateTurnProcessingLoad_ov000_02160de4(void*);
 extern "C" void UpdateActionDisplayLoad_ov000_02160e94(void*);
@@ -145,7 +145,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
         }
     case 10:
         if (GetCurrentSubOverlay_020a1fa8() == 1) {
-            func_ov023_021f4c04(battleScene);
+            UpdatePartyWipeout_ov023_021f4c04(battleScene);
             break;
         }
     case 11:

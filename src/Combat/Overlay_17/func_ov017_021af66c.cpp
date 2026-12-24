@@ -137,121 +137,121 @@ struct Struct_ov017_021af66c_5 {
     Struct_ov017_021af66c_2* unknown_150_;
 };
 
-// USA: func_ov017_021af66c
-extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    LocalWireless_0202b2f0* var2 = (LocalWireless_0202b2f0*)func_0202ae18();
-    Struct_ov017_021af66c_5* var3 = (Struct_ov017_021af66c_5*)var0->GetUnknownGameObject();
-    GlobalFlags_02038598_4* var4 = (GlobalFlags_02038598_4*)func_020d6c00();
-    char* var5 = (char*)GetNoticeQueue_020936f8();
-    Struct_ov017_021af66c* var6 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_3718);
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var3, 0);
-    var3->unknown_b2_ = 0;
-    Struct_ov017_021d6aec var7 = data_ov017_021d6aec;
-    if (var7.stepHandlers_0_[arg0->step_a_] != 0) {
-        int var8 = var0->GetTickCount();
-        if (var8 == 0) {
-            var8 = 1;
+// USA: UpdatePlayerJoinTask_ov017_021af66c
+extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4* task, void* queue) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    LocalWireless_0202b2f0* wireless = (LocalWireless_0202b2f0*)func_0202ae18();
+    Struct_ov017_021af66c_5* currentLeader = (Struct_ov017_021af66c_5*)gameState->GetUnknownGameObject();
+    GlobalFlags_02038598_4* globalFlags = (GlobalFlags_02038598_4*)func_020d6c00();
+    char* noticeQueue = (char*)GetNoticeQueue_020936f8();
+    Struct_ov017_021af66c* battleManager = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_3718);
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 0);
+    currentLeader->unknown_b2_ = 0;
+    Struct_ov017_021d6aec stepHandlers = data_ov017_021d6aec;
+    if (stepHandlers.stepHandlers_0_[task->step_a_] != 0) {
+        int ticks = gameState->GetTickCount();
+        if (ticks == 0) {
+            ticks = 1;
         }
-        UpdateChoiceList_0205c904(arg0->choiceList_48_, var8);
-        arg0->step_a_ = var7.stepHandlers_0_[arg0->step_a_](arg0);
+        UpdateChoiceList_0205c904(task->choiceList_48_, ticks);
+        task->step_a_ = stepHandlers.stepHandlers_0_[task->step_a_](task);
     }
-    if (arg0->isEndRequested_8_ != 0) {
-        arg0->isFinished_1_ = 1;
+    if (task->isEndRequested_8_ != 0) {
+        task->isFinished_1_ = 1;
     }
-    if (arg0->joinRole_9_ != 2 && *reinterpret_cast<int*>(reinterpret_cast<char*>(var2) + 0xfc0) == 0) {
-        if (IsLocalWirelessPlayerConnected_0202bd34(var2, arg0->joiningPlayerIndex_c_) == 0) {
-            arg0->isFinished_1_ = 1;
+    if (task->joinRole_9_ != 2 && *reinterpret_cast<int*>(reinterpret_cast<char*>(wireless) + 0xfc0) == 0) {
+        if (IsLocalWirelessPlayerConnected_0202bd34(wireless, task->joiningPlayerIndex_c_) == 0) {
+            task->isFinished_1_ = 1;
         }
     }
-    if (var1->unknown_42e2_ != 0) {
-        if (arg0->joinRole_9_ == 2) {
+    if (gameResources->unknown_42e2_ != 0) {
+        if (task->joinRole_9_ == 2) {
             EndLocalWirelessSession_ov017_021c37a4();
-            var1->unknown_42e3_[0] = 1;
-            Struct_ov017_021af66c_3* var9 = GetZone3D_02012fe4();
-            if (var9->currentZoneID_0_ == 1) {
-                SetBrightness(var1, 0, 30);
-                UnlockAndSetBrightness(var1, 0, 30);
+            gameResources->unknown_42e3_[0] = 1;
+            Struct_ov017_021af66c_3* zone = GetZone3D_02012fe4();
+            if (zone->currentZoneID_0_ == 1) {
+                SetBrightness(gameResources, 0, 30);
+                UnlockAndSetBrightness(gameResources, 0, 30);
             }
-            Struct_ov017_021af66c* var10 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
-            if (var10->isQueued_2_ == 0) {
-                ResetEventTask_ov017_021baedc(var10, 1);
-                func_ov017_021bbae4(var10, var9->pMapRecord_8_, 2);
-                var10->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-                var10->gender_ce_ = var3->unknown_150_->gender_49c_0_;
-                var10->unknown_cc_ = 1;
-                var10->unknown_cf_ = 3;
-                AppendToQueue_020469b4((Queue_0201bdac_2*)arg1, (QueueNode_0201bdac*)var10);
+            Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
+            if (eventTask->isQueued_2_ == 0) {
+                ResetEventTask_ov017_021baedc(eventTask, 1);
+                func_ov017_021bbae4(eventTask, zone->pMapRecord_8_, 2);
+                eventTask->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+                eventTask->gender_ce_ = currentLeader->unknown_150_->gender_49c_0_;
+                eventTask->unknown_cc_ = 1;
+                eventTask->unknown_cf_ = 3;
+                AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)eventTask);
             }
-            ClearFlags00(var1, 0x40);
+            ClearFlags00(gameResources, 0x40);
         } else {
             func_ov017_0219577c(0, 0, 0);
-            Struct_ov017_021af66c* var11 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
-            if (var11->isQueued_2_ != 0 && var11->unknown_cf_ == 2) {
-                ClearNoticeQueue_02093a14(var5);
+            Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
+            if (eventTask->isQueued_2_ != 0 && eventTask->unknown_cf_ == 2) {
+                ClearNoticeQueue_02093a14(noticeQueue);
                 RestartMapDisplay_020dc2d0(0);
             }
         }
-        arg0->isFinished_1_ = 1;
+        task->isFinished_1_ = 1;
     }
-    int var12 = RemoveDepartedPlayer_ov017_02195658(var1);
-    if (var12 > 0) {
-        arg0->playerStates_1b_[var12] = 0;
-        if (var6->isQueued_2_ != 0) {
-            void* var13 = func_ov017_021b8468(var6);
-            if (var13 != 0) {
-                func_ov000_02163b14(var13, (void*)var12);
-                func_ov017_021afb8c(arg0, arg0->joiningPlayerName_e_);
+    int departedPlayerIndex = RemoveDepartedPlayer_ov017_02195658(gameResources);
+    if (departedPlayerIndex > 0) {
+        task->playerStates_1b_[departedPlayerIndex] = 0;
+        if (battleManager->isQueued_2_ != 0) {
+            void* battleScene = func_ov017_021b8468(battleManager);
+            if (battleScene != 0) {
+                func_ov000_02163b14(battleScene, (void*)departedPlayerIndex);
+                func_ov017_021afb8c(task, task->joiningPlayerName_e_);
             }
         }
     }
-    if (var6->isQueued_2_ != 0) {
-        void* var14 = func_ov017_021b8468(var6);
-        if (var14 != 0) {
-            func_ov000_02163b40(var14);
+    if (battleManager->isQueued_2_ != 0) {
+        void* battleScene = func_ov017_021b8468(battleManager);
+        if (battleScene != 0) {
+            func_ov000_02163b40(battleScene);
         }
     }
-    if (arg0->isFinished_1_ == 0) {
+    if (task->isFinished_1_ == 0) {
         return;
     }
-    if (arg0->isDisplaySaved_42_ != 0) {
-        SetMainBrightness(var1, arg0->savedBrightness_3c_, 0);
-        Set3DClearColorAndDepth_020c5588(arg0->savedClearColor_40_, 0, 0x7fff, 0, 0);
-        ClearFlags04(var1, 0xffffffff);
-        SetFlags04(var1, arg0->savedDisplayFlags_38_);
+    if (task->isDisplaySaved_42_ != 0) {
+        SetMainBrightness(gameResources, task->savedBrightness_3c_, 0);
+        Set3DClearColorAndDepth_020c5588(task->savedClearColor_40_, 0, 0x7fff, 0, 0);
+        ClearFlags04(gameResources, 0xffffffff);
+        SetFlags04(gameResources, task->savedDisplayFlags_38_);
     }
-    arg0->isJoining_b_ = 0;
-    func_02046968((Struct_02046968*)arg1);
-    Struct_ov017_021af66c* var15 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
-    int var16 = 1;
-    if (var15->isQueued_2_ != 0 && var15->unknown_cf_ == 2) {
-        var16 = 0;
+    task->isJoining_b_ = 0;
+    func_02046968((Struct_02046968*)queue);
+    Struct_ov017_021af66c* eventTask = static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_array_371c[6]);
+    int isControlRestored = 1;
+    if (eventTask->isQueued_2_ != 0 && eventTask->unknown_cf_ == 2) {
+        isControlRestored = 0;
     }
-    if (var16) {
-        GameObject* var17 = var0->GetUnknownGameObject();
-        if (var17 != 0) {
-            EnablePlayerControl_020397c0(var17);
-            ApplyPlayerControlRequest_02039830(var17);
+    if (isControlRestored) {
+        GameObject* currentLeader = gameState->GetUnknownGameObject();
+        if (currentLeader != 0) {
+            EnablePlayerControl_020397c0(currentLeader);
+            ApplyPlayerControlRequest_02039830(currentLeader);
         }
     }
-    func_0205ce94(arg0->choiceList_48_);
+    func_0205ce94(task->choiceList_48_);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x800000);
     func_ov017_0218b5c0(1, -1);
     SetLoadingIndicator_020daf9c(0, 1, 0, 1);
-    DISPCNT = (DISPCNT & ~0x1f00) | (arg0->savedPlaneMask_280_ << 8);
-    ClearFlags04(var1, 0x40);
-    if (arg0->pWorldState_288_ != 0) {
-        func_02012da4(&gMainHeap_02114e20, arg0->pWorldState_288_);
-        arg0->pWorldState_288_ = 0;
+    DISPCNT = (DISPCNT & ~0x1f00) | (task->savedPlaneMask_280_ << 8);
+    ClearFlags04(gameResources, 0x40);
+    if (task->pWorldState_288_ != 0) {
+        func_02012da4(&gMainHeap_02114e20, task->pWorldState_288_);
+        task->pWorldState_288_ = 0;
     }
-    MessageWindow_02021b84* var18 = GetMessageWindow_020421a0();
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
 #if defined(jpn)
-    var18->unknown_17ff_.unknown_0_2_ = 0;
+    messageWindow->unknown_17ff_.unknown_0_2_ = 0;
 #else
-    var18->isMessageHeld_19d0_ = 0;
+    messageWindow->isMessageHeld_19d0_ = 0;
 #endif
-    if (static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_3718)->isQueued_2_ == 0) {
-        ClearGlobalFlags_020466f4(var4, 0x40000);
+    if (static_cast<Struct_ov017_021af66c*>(gameResources->unknown_ptr_3718)->isQueued_2_ == 0) {
+        ClearGlobalFlags_020466f4(globalFlags, 0x40000);
     }
 }

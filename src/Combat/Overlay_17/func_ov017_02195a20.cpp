@@ -29,7 +29,7 @@ extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void DrawWithFixedView_ov017_02195ecc(unsigned char* resources, int drawFlags);
 extern "C" void UpdateGameStateCamera_ov017_021959ec(void* arg0);
 extern "C" void func_020c3a0c(int arg0);
-extern "C" void func_ov017_02195bbc(unsigned char* arg0);
+extern "C" void DrawField3D_ov017_02195bbc(unsigned char* gameResources);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_02195a20(unsigned char* arg0) {
     if (var2) {
         func_020c3a0c(-1);
     }
-    func_ov017_02195bbc(arg0);
+    DrawField3D_ov017_02195bbc(arg0);
     if (var2) {
         func_020c3a0c(0);
     }

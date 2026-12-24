@@ -728,7 +728,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (var18.pTreasureArchive_8_ != 0) {
 				unsigned char* currentMap = (unsigned char*)zone->pUnknownStruct_8_;
 				if (*(unsigned char*)((char*)zone + Enum_ov017_0219e384_9144) != 0) {
-					func_0201afd0(zone, var18.pTreasureArchive_8_, var18.archiveLength_4_, 0);
+					PlaceGrottoChests_0201afd0(zone, var18.pTreasureArchive_8_, var18.archiveLength_4_, 0);
 				} else {
 					unsigned short zoneId = *(unsigned short*)currentMap;
 					if (zoneId >= 0xc546 && zoneId <= 0xc546 + 0x15) {

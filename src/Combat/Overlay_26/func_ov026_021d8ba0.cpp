@@ -240,7 +240,7 @@ void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int);
 void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int, int);
 #endif
 int func_ov026_021d8a40();
-void func_ov026_021dce34(int, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, void*, void*, void*, void*, void*);
+void AddPendingMembersToBattle_ov026_021dce34(int, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, void*, void*, void*, void*, void*);
 void func_ov026_021dd8a8(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
 void func_ov000_0217fbf4(void*, int);
 void ClearMessageParams_02046380(Struct_ov023_021f4c04*);
@@ -941,7 +941,7 @@ state1:
             return;
         }
         if (func_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
-            func_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
+            AddPendingMembersToBattle_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
         }
     }
     if (battleScene->step_eac_ == 4) {
@@ -1008,7 +1008,7 @@ state1:
             }
         }
         if (func_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
-            func_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
+            AddPendingMembersToBattle_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
         }
         if (battle->pendingJoinCount_8e47_ == 0) {
             if (func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200) == 0) {

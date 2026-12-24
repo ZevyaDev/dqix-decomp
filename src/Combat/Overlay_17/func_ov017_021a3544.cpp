@@ -26,7 +26,7 @@ extern "C" {
     void func_ov017_021c01a4(void*, void*);
     void func_ov017_021adcb0(void*, void*);
     void UpdateFieldItemSpotPickupTask_ov017_021ae85c(void*, void*);
-    void func_ov017_021af66c(void*, void*);
+    void UpdatePlayerJoinTask_ov017_021af66c(void*, void*);
     void func_ov017_021b11d8(void*, void*);
     void func_ov017_021c03a4(void*, void*);
     void UpdateBattleRecordsTask_ov017_021c0850(void*, void*);
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021aef0c((Struct_ov017_021a3544_3*)task, queue);
         break;
     case 38:
-        func_ov017_021af66c(task, queue);
+        UpdatePlayerJoinTask_ov017_021af66c(task, queue);
         break;
     case 39:
         func_ov017_021b11d8(task, queue);

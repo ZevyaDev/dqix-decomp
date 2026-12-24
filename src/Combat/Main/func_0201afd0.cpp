@@ -89,185 +89,185 @@ static inline int inline_0201afd0_4(const ActiveGrottoClass* arg0, int arg1) {
     return var0 + arg1;
 }
 
-// USA: func_0201afd0
-extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int arg2, int arg3) {
-    Struct_020134e0* var0 = (Struct_020134e0*)(((Struct_020134e0*)arg0->substruct_6c_));
-    GameState* var1 = GameState::GetInstance();
-    ActiveGrottoClass* var2 = &arg0->grotto_;
-    int var3;
-    FloorMap* var4 = &var2->floorMap_;
-    void* var5 = func_0202ae18();
-    Struct_0201afd0_2* var6 = (Struct_0201afd0_2*)(arg0->unknown_struct_2724_);
+// USA: PlaceGrottoChests_0201afd0
+extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasureArchive, unsigned int archiveLength, int arg3) {
+    Struct_020134e0* zoneFeatures = (Struct_020134e0*)(((Struct_020134e0*)zone->substruct_6c_));
+    GameState* gameState = GameState::GetInstance();
+    ActiveGrottoClass* grotto = &zone->grotto_;
+    int i;
+    FloorMap* floorMap = &grotto->floorMap_;
+    void* wireless = func_0202ae18();
+    Struct_0201afd0_2* containers = (Struct_0201afd0_2*)(zone->unknown_struct_2724_);
 
-    arg0->numChests_ = var4->chestCount;
-    if (arg0->numChests_ == 0) {
-        int var7;
+    zone->numChests_ = floorMap->chestCount;
+    if (zone->numChests_ == 0) {
+        int elapsedSeconds;
 
-        func_020105a8((Struct_020105a8*)(var1), &var7);
-        srand(var7 + inline_0201afd0_4(var2, arg0->currentGrottoFloor_23ba_));
+        func_020105a8((Struct_020105a8*)(gameState), &elapsedSeconds);
+        srand(elapsedSeconds + inline_0201afd0_4(grotto, zone->currentGrottoFloor_23ba_));
         return 0;
     }
 
-    arg0->unknown_47c_ = (int)((Struct_020133fc*)arg0->pAllocator_68_->Allocate(arg0->numChests_ * sizeof(Struct_020133fc)));
-    var0->AllocateZoneFeatures_0201e634(arg0->numChests_, arg0->pAllocator_68_);
-    srand(inline_0201afd0_4(var2, arg0->currentGrottoFloor_23ba_));
+    zone->unknown_47c_ = (int)((Struct_020133fc*)zone->pAllocator_68_->Allocate(zone->numChests_ * sizeof(Struct_020133fc)));
+    zoneFeatures->AllocateZoneFeatures_0201e634(zone->numChests_, zone->pAllocator_68_);
+    srand(inline_0201afd0_4(grotto, zone->currentGrottoFloor_23ba_));
 
-    for (var3 = 0; var3 < arg0->numChests_; var3++) {
-        Struct_020134e0::Struct_02018300 var8;
-        GrottoTilePoint var9;
-        Struct_0201afd0_3 var10;
-        int var11;
-        int var12;
+    for (i = 0; i < zone->numChests_; i++) {
+        Struct_020134e0::Struct_02018300 feature;
+        GrottoTilePoint tile;
+        Struct_0201afd0_3 adjacency;
+        int orientation;
+        int isListedAdjacency;
 
-        VectorizedMemset(&var8, 0, sizeof(var8));
-        var8.facing_20_ = 0;
-        var8.angle_22_ = 0;
-        var8.maxDistanceSq_24_ = 0;
-        var8.center_8_.unknown1_0_.x = 0;
-        var8.center_8_.unknown1_0_.y = 0;
-        var8.center_8_.unknown1_0_.z = 0;
-        var8.triggerFlags_28_ = 0;
-        var8.pNext_70_ = NULL;
+        VectorizedMemset(&feature, 0, sizeof(feature));
+        feature.facing_20_ = 0;
+        feature.angle_22_ = 0;
+        feature.maxDistanceSq_24_ = 0;
+        feature.center_8_.unknown1_0_.x = 0;
+        feature.center_8_.unknown1_0_.y = 0;
+        feature.center_8_.unknown1_0_.z = 0;
+        feature.triggerFlags_28_ = 0;
+        feature.pNext_70_ = NULL;
 
-        var8.id_0_ = var3;
-        var8.size_14_.unknown1_0_.z = 0x1000;
-        var8.size_14_.unknown1_0_.y = 0x1000;
-        var8.size_14_.unknown1_0_.x = 0x1000;
-        var8.type_4_ = 1;
+        feature.id_0_ = i;
+        feature.size_14_.unknown1_0_.z = 0x1000;
+        feature.size_14_.unknown1_0_.y = 0x1000;
+        feature.size_14_.unknown1_0_.x = 0x1000;
+        feature.type_4_ = 1;
 
-        var9 = inline_0201afd0(var4, var3);
-        var11 = GenerateGrottoObjectPositionOrientation(
-            arg0, (unsigned char)(var9.x), (unsigned char)(var9.y), &var8.center_8_.unknown1_0_.x, &var8.center_8_.unknown1_0_.z, NULL, false);
-        var10 = inline_0201afd0_3(var4, (unsigned char)(var9.x), (unsigned char)(var9.y));
-        var12 = 0;
-        if (var2->GetActiveGrottoEnviron() == 2) {
-            for (int var13 = 0; var13 < 15; var13++) {
-                if (var10.adjacencyBits_0_ == data_020e6e44[var13]) {
-                    var12 = 1;
+        tile = inline_0201afd0(floorMap, i);
+        orientation = GenerateGrottoObjectPositionOrientation(
+            zone, (unsigned char)(tile.x), (unsigned char)(tile.y), &feature.center_8_.unknown1_0_.x, &feature.center_8_.unknown1_0_.z, NULL, false);
+        adjacency = inline_0201afd0_3(floorMap, (unsigned char)(tile.x), (unsigned char)(tile.y));
+        isListedAdjacency = 0;
+        if (grotto->GetActiveGrottoEnviron() == 2) {
+            for (int j = 0; j < 15; j++) {
+                if (adjacency.adjacencyBits_0_ == data_020e6e44[j]) {
+                    isListedAdjacency = 1;
                     break;
                 }
             }
-            if (!var12) {
-                var8.center_8_.unknown1_0_.y = -0x4cc;
+            if (!isListedAdjacency) {
+                feature.center_8_.unknown1_0_.y = -0x4cc;
             }
         }
 
-        switch (var11) {
+        switch (orientation) {
         case 0:
-            var8.facing_20_ = var8.angle_22_ = 0x3244;
+            feature.facing_20_ = feature.angle_22_ = 0x3244;
             break;
         case 1:
-            var8.facing_20_ = var8.angle_22_ = 0x1922;
+            feature.facing_20_ = feature.angle_22_ = 0x1922;
             break;
         case 2:
-            var8.facing_20_ = var8.angle_22_ = 0;
+            feature.facing_20_ = feature.angle_22_ = 0;
             break;
         case 3:
-            var8.facing_20_ = var8.angle_22_ = 0x4b66;
+            feature.facing_20_ = feature.angle_22_ = 0x4b66;
             break;
         }
 
         {
-            fix32_t var14 = var8.size_14_.unknown1_0_.x / 2;
-            fix32_t var15 = var8.size_14_.unknown1_0_.z / 2;
-            fix32_t var16 = inline_0201afd0_2(var15);
-            fix32_t var17 = inline_0201afd0_2(var14);
+            fix32_t halfWidth = feature.size_14_.unknown1_0_.x / 2;
+            fix32_t halfDepth = feature.size_14_.unknown1_0_.z / 2;
+            fix32_t halfDepthSq = inline_0201afd0_2(halfDepth);
+            fix32_t halfWidthSq = inline_0201afd0_2(halfWidth);
 
-            var8.maxDistanceSq_24_ = var17 + var16;
+            feature.maxDistanceSq_24_ = halfWidthSq + halfDepthSq;
         }
-        var8.pNext_70_ = NULL;
-        var0->func_0201e710(var8);
+        feature.pNext_70_ = NULL;
+        zoneFeatures->func_0201e710(feature);
     }
 
     {
-        SafeAllocator var18;
-        char var19[0x400];
-        LootDistribution var20;
-        Struct_020e6df0 var21;
-        const void* var22;
-        unsigned int var23;
-        int var24[32];
-        unsigned short var25[100];
-        int var26;
-        int var27;
-        int var28;
-        int var29;
+        SafeAllocator allocator;
+        char allocatorBuffer[0x400];
+        LootDistribution lootDistribution;
+        Struct_020e6df0 filename;
+        const void* script;
+        unsigned int length;
+        int chestRanks[32];
+        unsigned short itemIds[100];
+        int elapsedSeconds;
+        int itemIdCount;
+        int i;
+        int chestIndex;
 
-        var18.CreateTypeA(var19, sizeof(var19));
-        var21 = gGrottoChestLootFileName_020e6df0;
-        if (GetFileInNarcPermissive(arg1, var21.filename_0_, &var22, &var23)) {
-            var20.Reset();
-            var20.LoadFromScript(&var18, var22, var23);
+        allocator.CreateTypeA(allocatorBuffer, sizeof(allocatorBuffer));
+        filename = gGrottoChestLootFileName_020e6df0;
+        if (GetFileInNarcPermissive(treasureArchive, filename.filename_0_, &script, &length)) {
+            lootDistribution.Reset();
+            lootDistribution.LoadFromScript(&allocator, script, length);
         }
 
-        func_02094d00((Struct_020134e0_2*)(var6));
-        func_02094cdc((Struct_0201afd0_5*)(var6), arg0->numChests_, arg0->pAllocator_68_);
-        memset(var24, 1, sizeof(var24));
-        for (var28 = 0; var28 < arg0->numChests_; var28++) {
-            var24[var28] = var2->RandomizeChestRank(arg0->currentGrottoFloor_23ba_);
+        func_02094d00((Struct_020134e0_2*)(containers));
+        func_02094cdc((Struct_0201afd0_5*)(containers), zone->numChests_, zone->pAllocator_68_);
+        memset(chestRanks, 1, sizeof(chestRanks));
+        for (i = 0; i < zone->numChests_; i++) {
+            chestRanks[i] = grotto->RandomizeChestRank(zone->currentGrottoFloor_23ba_);
         }
 
-        func_020105a8((Struct_020105a8*)(var1), &var26);
-        srand(var26 + inline_0201afd0_4(var2, arg0->currentGrottoFloor_23ba_));
+        func_020105a8((Struct_020105a8*)(gameState), &elapsedSeconds);
+        srand(elapsedSeconds + inline_0201afd0_4(grotto, zone->currentGrottoFloor_23ba_));
 
-        __clear(var25, sizeof(var25));
-        var27 = 0;
-        for (var29 = 0; var29 < arg0->numChests_; var29++) {
-            Struct_020134e0::Struct_02018300* var30 = (Struct_020134e0::Struct_02018300*)(func_0201e690((Struct_0201afd0_4*)(var0), var29));
-            const LootDistribution::Outcome* var31 = var20.Sample(var24[var29]);
+        __clear(itemIds, sizeof(itemIds));
+        itemIdCount = 0;
+        for (chestIndex = 0; chestIndex < zone->numChests_; chestIndex++) {
+            Struct_020134e0::Struct_02018300* feature = (Struct_020134e0::Struct_02018300*)(func_0201e690((Struct_0201afd0_4*)(zoneFeatures), chestIndex));
+            const LootDistribution::Outcome* loot = lootDistribution.Sample(chestRanks[chestIndex]);
 
-            if (var31 != NULL) {
-                Struct_020133fc* var32 = &((Struct_020133fc*)arg0->unknown_47c_)[var29];
-                Struct_0201afd0 var33;
+            if (loot != NULL) {
+                Struct_020133fc* chest = &((Struct_020133fc*)zone->unknown_47c_)[chestIndex];
+                Struct_0201afd0 container;
 
-                func_020133fc((Struct_020133fc*)((int)(var32)));
-                var32->position_0_ = var30->center_8_.unknown1_0_;
-                var32->rotationY_c_ = var30->facing_20_;
-                var32->stateTimer_10_ = 0;
-                var32->index_1a_ = var29;
-                var32->containerId_1c_ = var29;
-                var32->chestType_17_ = 2;
-                if (func_02011430((Struct_02011430*)(var1), arg0->currentGrottoFloor_23ba_, var29)) {
-                    var32->state_16_ = 8;
-                    var32->lidAngle_e_ = 0x4000;
+                func_020133fc((Struct_020133fc*)((int)(chest)));
+                chest->position_0_ = feature->center_8_.unknown1_0_;
+                chest->rotationY_c_ = feature->facing_20_;
+                chest->stateTimer_10_ = 0;
+                chest->index_1a_ = chestIndex;
+                chest->containerId_1c_ = chestIndex;
+                chest->chestType_17_ = 2;
+                if (func_02011430((Struct_02011430*)(gameState), zone->currentGrottoFloor_23ba_, chestIndex)) {
+                    chest->state_16_ = 8;
+                    chest->lidAngle_e_ = 0x4000;
                 } else {
-                    var32->state_16_ = 1;
-                    var32->lidAngle_e_ = 0x647a;
+                    chest->state_16_ = 1;
+                    chest->lidAngle_e_ = 0x647a;
                 }
-                if (IsLocalWirelessOn_0202b7d8((int*)(var5))) {
-                    var32->isClosedAfterOpening_18_ = 1;
+                if (IsLocalWirelessOn_0202b7d8((int*)(wireless))) {
+                    chest->isClosedAfterOpening_18_ = 1;
                 }
-                if (var31->lootType == 2) {
-                    var25[var27++] = var31->itemID;
+                if (loot->lootType == 2) {
+                    itemIds[itemIdCount++] = loot->itemID;
                 }
 
-                var33.uniqueID_0_ = 0;
-                var33.itemID_2_ = var31->itemID;
-                var33.unknown_4_0_ = 0;
-                var33.lootType_4_2_ = var31->lootType;
-                var33.containerType_4_4_ = 4;
-                var33.position_8_ = var30->center_8_.unknown1_0_;
-                func_02094d14((Struct_0201afd0_6*)(var6), (Struct_0201afd0_7*)(&var33), var32->containerId_1c_);
+                container.uniqueID_0_ = 0;
+                container.itemID_2_ = loot->itemID;
+                container.unknown_4_0_ = 0;
+                container.lootType_4_2_ = loot->lootType;
+                container.containerType_4_4_ = 4;
+                container.position_8_ = feature->center_8_.unknown1_0_;
+                func_02094d14((Struct_0201afd0_6*)(containers), (Struct_0201afd0_7*)(&container), chest->containerId_1c_);
             }
         }
 
-        func_020de848(arg0->unknown_struct_2754_);
-        if (var27 > 0) {
+        func_020de848(zone->unknown_struct_2754_);
+        if (itemIdCount > 0) {
 #if defined(jpn)
-            func_020e0484(arg0->unknown_struct_2754_, arg0->pAllocator_68_, gItemDataPath_020f2a38, var25, var27, true);
+            func_020e0484(zone->unknown_struct_2754_, zone->pAllocator_68_, gItemDataPath_020f2a38, itemIds, itemIdCount, true);
 #else
             BackgroundLoader::AddLockGlobal();
-            unsigned int var34 = 0;
-            void* var35 = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&var34));
+            unsigned int fileSize = 0;
+            void* fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
 
-            if (var35 != NULL) {
-                LoadItemTableByIds_020de9a4(arg0->unknown_struct_2754_, arg0->pAllocator_68_, var35, var34, var25, var27);
+            if (fileData != NULL) {
+                LoadItemTableByIds_020de9a4(zone->unknown_struct_2754_, zone->pAllocator_68_, fileData, fileSize, itemIds, itemIdCount);
             }
             BackgroundLoader::RemoveLockGlobal();
 #endif
         }
-        var18.Reset();
-        var18.Destroy();
+        allocator.Reset();
+        allocator.Destroy();
     }
     return 1;
 }

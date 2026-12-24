@@ -26,10 +26,10 @@ extern "C" ARM void func_02026694(Struct_02020554* arg0) {
     unsigned int var2 = 0;
     var0->GetLoadedFileByID(arg0->unknown_a2c_, &var1, &var2);
     if (func_02026780(arg0, var1, var2) == 0) {
-        arg0->unknown_9ba_ = 1;
+        arg0->isTreasureMarkerShown_9ba_ = 1;
     } else {
         arg0->hasLoadedTreasureMarkers_779_ = 1;
-        arg0->unknown_9ba_ = 1;
+        arg0->isTreasureMarkerShown_9ba_ = 1;
     }
     var0->RemoveTask(arg0->unknown_a2c_);
     arg0->unknown_a2c_ = -1;

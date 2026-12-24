@@ -60,7 +60,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_5a4_ |= 1;
     arg0->unknown_765_ = 1;
     arg0->unknown_5a8_ = 0;
-    arg0->unknown_12_  = 0;
+    arg0->isMinimapNameChanged_12_  = 0;
     arg0->isMapLoadFailed_9c7_ = 0;
     arg0->unknown_778_ = 0;
     arg0->unknown_9c5_ = 0;
@@ -68,7 +68,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_770_ = 0;
     arg0->unknown_774_ = 0;
     arg0->hasLoadedTreasureMarkers_779_ = 0;
-    arg0->unknown_9ba_ = 0;
+    arg0->isTreasureMarkerShown_9ba_ = 0;
     arg0->unknown_77c_ = 0;
     arg0->unknown_780_ = 0;
     ClearTreasureMarkers_02026644((char *) arg0);
@@ -84,18 +84,18 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
 #endif
     arg0->unknown_9d0_ = -1;
     arg0->unknown_9d4_ = -1;
-    arg0->unknown_9fc_ = -1;
-    arg0->unknown_a00_ = -1;
-    arg0->unknown_a04_ = -1;
+    arg0->treasureMapBGLoadTaskId_9fc_ = -1;
+    arg0->treasureMapImageLoadTaskId_a00_ = -1;
+    arg0->treasureMapMinimapSpriteLoadTaskId_a04_ = -1;
     arg0->unknown_a08_ = -1;
     arg0->unknown_a0c_ = -1;
     arg0->unknown_a10_ = -1;
     arg0->unknown_a14_ = -1;
     arg0->unknown_a18_ = -1;
     arg0->unknown_a1c_ = -1;
-    arg0->unknown_a20_ = -1;
-    arg0->unknown_a24_ = -1;
-    arg0->unknown_a28_ = -1;
+    arg0->worldMapImageLoadTaskId_a20_ = -1;
+    arg0->worldMapSpriteLoadTaskId_a24_ = -1;
+    arg0->worldMapScriptLoadTaskId_a28_ = -1;
     arg0->unknown_a2c_ = -1;
     arg0->shipMapPositionsLoadTaskId_a30_ = -1;
     for (int var1 = 0; var1 < 8; var1++) {
@@ -103,9 +103,9 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     }
     arg0->unknown_a34_ = 0xff;
     VectorizedMemset(arg0->unknown_a35_, 0, 0x10);
-    VectorizedMemset(arg0->unknown_a45_, 0, 0x10);
-    VectorizedMemset(arg0->unknown_a55_, 0, 0x20);
-    arg0->unknown_a95_ = 0;
+    VectorizedMemset(arg0->treasureMapImageName_a45_, 0, 0x10);
+    VectorizedMemset(arg0->treasureMapName_a55_, 0, 0x20);
+    arg0->treasureMapLevel_a95_ = 0;
     arg0->unknown_a97_ = 0;
 #if !defined(jpn)
     VectorizedMemset(arg0->mapName_ba2_, 0, 0x40);

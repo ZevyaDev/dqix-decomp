@@ -87,111 +87,111 @@ struct Struct_020fdc4c_7 {
 };
 extern struct Struct_020fdc4c_7 data_020fdc4c;
 
-// USA: func_020227dc
-extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
+// USA: LoadWorldMapDisplay_020227dc
+extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDisplay) {
     GameState::GetInstance();
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    unsigned short* var1 = GetZone3D_02012fe4();
-    char* var2 = ((char*)GetGameResources());
-    char* var3 = func_0203bd08();
-    void* var4 = GetBGVRAMManager_0203b628();
-    int var5;
-    SafeAllocator* var6 = (SafeAllocator*)(var2 + 0x128);
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    unsigned short* zone = GetZone3D_02012fe4();
+    char* gameResources = ((char*)GetGameResources());
+    char* oamManager = func_0203bd08();
+    void* bgVRAMManager = GetBGVRAMManager_0203b628();
+    int i;
+    SafeAllocator* allocator = (SafeAllocator*)(gameResources + 0x128);
 
-    if (arg0->unknown_9c2_ == 0) {
-        func_02021428(arg0, 0x19);
-        var0->AddFence();
-        arg0->unknown_a24_ = var0->QueueLoadFile(&data_020ef67c, 0);
-        arg0->unknown_a20_ = var0->QueueLoadFileInGP2((const char*)(*(int*)((char*)&data_020ef460 + 8 - Enum_020227dc_0_2)), &data_020ef692, 0);
-        arg0->unknown_a28_ = var0->QueueLoadFile(&data_020ef69f, 0);
-        arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+    if (subScreenDisplay->unknown_9c2_ == 0) {
+        func_02021428(subScreenDisplay, 0x19);
+        loader->AddFence();
+        subScreenDisplay->worldMapSpriteLoadTaskId_a24_ = loader->QueueLoadFile(&data_020ef67c, 0);
+        subScreenDisplay->worldMapImageLoadTaskId_a20_ = loader->QueueLoadFileInGP2((const char*)(*(int*)((char*)&data_020ef460 + 8 - Enum_020227dc_0_2)), &data_020ef692, 0);
+        subScreenDisplay->worldMapScriptLoadTaskId_a28_ = loader->QueueLoadFile(&data_020ef69f, 0);
+        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
         return;
     }
 
-    if (arg0->unknown_9c2_ != 1) return;
+    if (subScreenDisplay->unknown_9c2_ != 1) return;
 
-    if (var0->GetTaskStatus(arg0->unknown_a24_) == 0) return;
-    if (var0->GetTaskStatus(arg0->unknown_a20_) == 0) return;
-    if (var0->GetTaskStatus(arg0->unknown_a28_) == 0) return;
+    if (loader->GetTaskStatus(subScreenDisplay->worldMapSpriteLoadTaskId_a24_) == 0) return;
+    if (loader->GetTaskStatus(subScreenDisplay->worldMapImageLoadTaskId_a20_) == 0) return;
+    if (loader->GetTaskStatus(subScreenDisplay->worldMapScriptLoadTaskId_a28_) == 0) return;
 
-    func_02021428(arg0, 0x19);
-    if (IsBrightnessWithinValidRange((GameResources*)var2, true) != 0) return;
+    func_02021428(subScreenDisplay, 0x19);
+    if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
 
-    ResetSubScreenDisplay_02020720(arg0);
-    SetUpSubScreenBackgrounds_020209d0(arg0);
-    func_0203b66c((char*)var4);
-    var6->Reset();
-    func_0203bd78(var3);
-    ResetOAMManager_0203bd24(var3);
+    ResetSubScreenDisplay_02020720(subScreenDisplay);
+    SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
+    func_0203b66c((char*)bgVRAMManager);
+    allocator->Reset();
+    func_0203bd78(oamManager);
+    ResetOAMManager_0203bd24(oamManager);
 
-    char var7[0x20];
-    memset(var7, 0, 0x20);
-    AppendBGCharacterData_0203b784((int*)var4, 1, 1, (int)var7, 0x20, 1);
-    FillBGScreenBuffer_0203b718(var4, 1, 0, 0);
-    FillBGScreenBuffer_0203b718(var4, 1, 1, 0);
-    UploadBGScreenBuffers_0203ba74(var4);
+    char blankTile[0x20];
+    memset(blankTile, 0, 0x20);
+    AppendBGCharacterData_0203b784((int*)bgVRAMManager, 1, 1, (int)blankTile, 0x20, 1);
+    FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, 0);
+    FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 1, 0);
+    UploadBGScreenBuffers_0203ba74(bgVRAMManager);
 
-    for (var5 = 0; var5 < 0x1c; var5++) {
-        ((OBJSpriteSet::Metatile*)(&arg0->unknown_e8_[var5]))->Reset();
+    for (i = 0; i < 0x1c; i++) {
+        ((OBJSpriteSet::Metatile*)(&subScreenDisplay->unknown_e8_[i]))->Reset();
     }
 
-    ((OBJSpriteSet*)((char*)&arg0->unknown_94_))->Reset();
-    arg0->unknown_94_.isSubScreen_50_ = 1;
-    arg0->unknown_94_.pMetatiles_40_ = arg0->unknown_e8_;
-    arg0->unknown_94_.metatileCount_4c_ = 0x1c;
-    arg0->unknown_14_ = 1;
+    ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->Reset();
+    subScreenDisplay->unknown_94_.isSubScreen_50_ = 1;
+    subScreenDisplay->unknown_94_.pMetatiles_40_ = subScreenDisplay->unknown_e8_;
+    subScreenDisplay->unknown_94_.metatileCount_4c_ = 0x1c;
+    subScreenDisplay->unknown_14_ = 1;
 #if defined(jpn)
-    LoadMinimapSprites_02020aec(arg0, arg0->unknown_a24_, var6);
+    LoadMinimapSprites_02020aec(subScreenDisplay, subScreenDisplay->worldMapSpriteLoadTaskId_a24_, allocator);
 #else
-    LoadMinimapSprites_02020aec(arg0, &arg0->unknown_a24_, var6);
+    LoadMinimapSprites_02020aec(subScreenDisplay, &subScreenDisplay->worldMapSpriteLoadTaskId_a24_, allocator);
 #endif
 
-    func_02020aa0(arg0);
-    arg0->unknown_24_ = 1;
-    arg0->unknown_30_ = 1;
+    func_02020aa0(subScreenDisplay);
+    subScreenDisplay->unknown_24_ = 1;
+    subScreenDisplay->unknown_30_ = 1;
 
-    void* var8 = 0;
-    unsigned int var9 = 0;
-    var0->GetLoadedFileByID(arg0->unknown_a20_, &var8, &var9);
+    void* fileData = 0;
+    unsigned int length = 0;
+    loader->GetLoadedFileByID(subScreenDisplay->worldMapImageLoadTaskId_a20_, &fileData, &length);
 
-    arg0->unknown_20_ = (Struct_020210f8*)var6->Allocate(sizeof(Struct_020210f8));
-    func_0203bb1c((struct Struct_02020fc4*)((char*)arg0->unknown_20_ + 8));
+    subScreenDisplay->unknown_20_ = (Struct_020210f8*)allocator->Allocate(sizeof(Struct_020210f8));
+    func_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay->unknown_20_ + 8));
 
-    func_0203bb3c((struct Struct_02020fc4_2*)((char*)arg0->unknown_20_ + 8), (char*)var8, var6, 1, 0);
-    DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)arg0->unknown_20_ + 8), 0, 0);
+    func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay->unknown_20_ + 8), (char*)fileData, allocator, 1, 0);
+    DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)subScreenDisplay->unknown_20_ + 8), 0, 0);
 
-    BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a20_);
-    arg0->unknown_a20_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->worldMapImageLoadTaskId_a20_);
+    subScreenDisplay->worldMapImageLoadTaskId_a20_ = -1;
 
-    var0->GetLoadedFileByID(arg0->unknown_a28_, &var8, &var9);
+    loader->GetLoadedFileByID(subScreenDisplay->worldMapScriptLoadTaskId_a28_, &fileData, &length);
 
-    struct Struct_0201f040 var10;
-    data_020fdc4c.pSubScreenDisplay_10_ = arg0;
-    data_020fdc4c.pAllocator_8_ = var6;
-    ((Script*)&var10)->Initialize();
-    ((Script*)&var10)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020ef498);
-    ((Script*)((struct Struct_0201f040_2*)&var10))->Load((struct Struct_02013fb4*)var8, (int)var9);
-    ((Script*)((struct Struct_0201f040_3*)&var10))->Execute();
+    struct Struct_0201f040 script;
+    data_020fdc4c.pSubScreenDisplay_10_ = subScreenDisplay;
+    data_020fdc4c.pAllocator_8_ = allocator;
+    ((Script*)&script)->Initialize();
+    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020ef498);
+    ((Script*)((struct Struct_0201f040_2*)&script))->Load((struct Struct_02013fb4*)fileData, (int)length);
+    ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
 
-    if (*var1 == 10000 || *var1 == 10100) {
-        arg0->unknown_12_ = 1;
-        arg0->hasLoadedTreasureMarkers_779_ = 0;
-        arg0->unknown_9ba_ = 0;
-        strcpy(arg0->unknown_2_, &data_020ef6b5);
+    if (*zone == 10000 || *zone == 10100) {
+        subScreenDisplay->isMinimapNameChanged_12_ = 1;
+        subScreenDisplay->hasLoadedTreasureMarkers_779_ = 0;
+        subScreenDisplay->isTreasureMarkerShown_9ba_ = 0;
+        strcpy(subScreenDisplay->minimapName_2_, &data_020ef6b5);
     }
 
-    BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_a28_);
-    arg0->unknown_a28_ = -1;
+    BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->worldMapScriptLoadTaskId_a28_);
+    subScreenDisplay->worldMapScriptLoadTaskId_a28_ = -1;
 
-    func_0202445c(arg0);
-    RebuildPartyOrders_ov017_02191234(var2);
-    arg0->unknown_55c_ = 1;
-    arg0->unknown_9c4_ = 1;
-    arg0->unknown_9c8_ = 0;
-    arg0->unknown_9c3_ = 0;
-    arg0->unknown_9c2_ = arg0->unknown_9c2_ + 1;
+    func_0202445c(subScreenDisplay);
+    RebuildPartyOrders_ov017_02191234(gameResources);
+    subScreenDisplay->unknown_55c_ = 1;
+    subScreenDisplay->unknown_9c4_ = 1;
+    subScreenDisplay->unknown_9c8_ = 0;
+    subScreenDisplay->unknown_9c3_ = 0;
+    subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     WaitForVBlank_020c9820();
-    DrawSubScreenDisplay_0202343c(arg0);
-    InvalidatePartyMapIcons_02026b7c((unsigned char*)arg0);
-    func_02026bdc(arg0, 0);
+    DrawSubScreenDisplay_0202343c(subScreenDisplay);
+    InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
+    func_02026bdc(subScreenDisplay, 0);
 }

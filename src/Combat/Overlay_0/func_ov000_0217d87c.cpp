@@ -81,7 +81,7 @@ extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov000_02178d28_2
 extern "C" Struct_ov000_0217d674* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02178d28_2* battleUI, int memberIndex);
 extern "C" void ExpandSelectedMemberPanel_ov000_02175258(Struct_ov000_02178d28_2* battleUI);
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_02178d28_2* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217c638(Struct_ov000_02178d28_2* arg0, int arg1, int arg2);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_02178d28_2* battleUI, int panelCount, int enemyTargetCount);
 
 // USA: UpdateBattleWeaponTypeMenu_ov000_0217d87c
 extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178d28_2* battleUI, int panelCount, int enemyTargetCount) {
@@ -159,7 +159,7 @@ extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->unknown_188_, 0);
         battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 0;
         battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ - 1;
-        func_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
+        ConfigureBattleMenuCursors_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 1, 1);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 1, 2);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 1, 5);

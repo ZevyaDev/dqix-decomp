@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_021777e4(void* arg0, void* arg1);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov000_0217768c(void* arg0, struct Struct_ov000_0217768c
     }
     int var1 = arg1->x_44_;
     int var2 = arg1->y_48_;
-    func_ov000_0217c638(var0, arg2, arg3);
+    ConfigureBattleMenuCursors_ov000_0217c638(var0, arg2, arg3);
     char* var3 = var0 + 0x188;
     *(short*)(var3 + 0xa0) = 0x15;
     *(short*)(var3 + 0xa2) = 1;

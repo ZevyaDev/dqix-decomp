@@ -147,145 +147,145 @@ void SendPartyTacticsAndPositions_ov017_021c847c();
 void func_ov000_0217fcc4(void*, int);
 }
 
-// USA: func_ov026_021dce34
-extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* arg1, Struct_ov000_02161e30* arg2, Struct_ov000_0217e870_2* arg3,
-                                        void* arg4, Struct_ov026_021dce34_2* arg5, Struct_ov026_021dce34_3* arg6, Struct_ov017_021ce704* arg7,
-                                        void* arg8, void* arg9, Struct_ov000_021643d4_8* arg10, void* arg11) {
-    Struct_ov017_021cbc48 var0;
-    short var1[4];
-    short var2[4];
-    GameState* var3 = GameState::GetInstance();
+// USA: AddPendingMembersToBattle_ov026_021dce34
+extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* battleScene, Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup,
+                                        void* battleUI, Struct_ov026_021dce34_2* battleZone, Struct_ov026_021dce34_3* battleStates, Struct_ov017_021ce704* battleCommands,
+                                        void* skillTable, void* spellTable, Struct_ov000_021643d4_8* fieldPositions, void* battleCamera) {
+    Struct_ov017_021cbc48 joinPacket;
+    short previousCombatantIndices[4];
+    short combatantIndices[4];
+    GameState* gameState = GameState::GetInstance();
     GetGameResources();
-    int* var4 = func_0202ae18();
-    if (!IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)arg3) && !func_ov000_02160fd4(arg1, 0x80000000)) {
+    int* wireless = func_0202ae18();
+    if (!IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleSetup) && !func_ov000_02160fd4(battleScene, 0x80000000)) {
         return;
     }
-    ClearBattleSceneFlags_ov000_02160fbc(arg1, 0x80000000);
-    int var5 = 0;
-    int var6 = func_ov000_0215fad4(arg2);
-    CollectPartyCombatantIndices_ov000_0215e9fc(arg2, var1, 4, 0);
-    while (var6 >= 0) {
-        AddPartyMemberToBattle_020a35cc((unsigned char*)arg3, var6);
-        AddPartyMemberPanel_ov000_02174738(arg4, var6);
-        Struct_ov026_021d8ba0_6* var7 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
-        if (var7) {
-            GameObject* var8 = var3->GetPartyMemberByIndex(var6);
-            if (var8) {
-                var7->statusFlags_28_ = *((Struct_ov023_021f2a48_2*)var8)->pStatus_130_;
+    ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);
+    int hasAddedMember = 0;
+    int memberIndex = func_ov000_0215fad4(battle);
+    CollectPartyCombatantIndices_ov000_0215e9fc(battle, previousCombatantIndices, 4, 0);
+    while (memberIndex >= 0) {
+        AddPartyMemberToBattle_020a35cc((unsigned char*)battleSetup, memberIndex);
+        AddPartyMemberPanel_ov000_02174738(battleUI, memberIndex);
+        Struct_ov026_021d8ba0_6* panel = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)battleUI, memberIndex);
+        if (panel) {
+            GameObject* panelMember = gameState->GetPartyMemberByIndex(memberIndex);
+            if (panelMember) {
+                panel->statusFlags_28_ = *((Struct_ov023_021f2a48_2*)panelMember)->pStatus_130_;
             }
         }
         if (arg0 >= 0) {
-            Struct_ov026_021d8ba0_6* var9 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
-            if (var9) {
-                var9->unknown_10_[var9->windowStackTop_18_] = 100;
-                var9->unknown_24_0_ = 0;
+            Struct_ov026_021d8ba0_6* panel = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)battleUI, memberIndex);
+            if (panel) {
+                panel->unknown_10_[panel->windowStackTop_18_] = 100;
+                panel->unknown_24_0_ = 0;
             }
         }
-        unsigned short var10 = arg5->currentZoneID_0_;
-        GameObject* var11 = var3->GetPartyMemberByIndex(var6);
-        if (var11) {
-            var11->obj3D_.MakeHidden();
-            var11->obj3D_.SetField06(var10);
-            memset(&arg6[var6], 0, sizeof(Struct_ov026_021dce34_3));
-            SetCombatantBattleState_02049c88(var11, &arg6[var6]);
-            SetBattleCommand_02053da0((char*)var11, (Struct_02053da0*)&arg7[var6]);
-            func_0208936c((char*)var11->currentStats_, (char*)((Struct_ov023_021f2a48_2*)var11)->pStatus_130_, (char*)var11->baseStats_);
-            func_ov026_021dc8fc(arg1, arg2, arg3, arg4, arg8, arg9, var6);
-            StopGesture_020531f0(var11);
-            StopLadderAction_02039d84((Struct_02039d84*)var11);
-            ((Struct_ov023_021f2a48_2*)var11)->unknown_c1_.unknown_0_0_ |= 3;
-            ((Struct_ov023_021f2a48_2*)var11)->isInBattle_c2_5_ = 1;
-            ResumeMovementUpdate_02033fdc((Struct_02033fdc*)var11);
-            SetMotion_02033b88((Struct_02010604*)var11, 0);
-            func_0203409c((unsigned char*)var11);
-            var11->obj3D_.SetInheritedAlpha(0x1f);
-            ClearFadeInOnMove_02039d58((unsigned char*)var11);
-            if (!(*((Struct_ov023_021f2a48_2*)var11)->pStatus_130_ & 1)) {
-                if (((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ & 1) {
-                    ((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ &= ~1;
+        unsigned short zoneId = battleZone->currentZoneID_0_;
+        GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
+        if (member) {
+            member->obj3D_.MakeHidden();
+            member->obj3D_.SetField06(zoneId);
+            memset(&battleStates[memberIndex], 0, sizeof(Struct_ov026_021dce34_3));
+            SetCombatantBattleState_02049c88(member, &battleStates[memberIndex]);
+            SetBattleCommand_02053da0((char*)member, (Struct_02053da0*)&battleCommands[memberIndex]);
+            func_0208936c((char*)member->currentStats_, (char*)((Struct_ov023_021f2a48_2*)member)->pStatus_130_, (char*)member->baseStats_);
+            func_ov026_021dc8fc(battleScene, battle, battleSetup, battleUI, skillTable, spellTable, memberIndex);
+            StopGesture_020531f0(member);
+            StopLadderAction_02039d84((Struct_02039d84*)member);
+            ((Struct_ov023_021f2a48_2*)member)->unknown_c1_.unknown_0_0_ |= 3;
+            ((Struct_ov023_021f2a48_2*)member)->isInBattle_c2_5_ = 1;
+            ResumeMovementUpdate_02033fdc((Struct_02033fdc*)member);
+            SetMotion_02033b88((Struct_02010604*)member, 0);
+            func_0203409c((unsigned char*)member);
+            member->obj3D_.SetInheritedAlpha(0x1f);
+            ClearFadeInOnMove_02039d58((unsigned char*)member);
+            if (!(*((Struct_ov023_021f2a48_2*)member)->pStatus_130_ & 1)) {
+                if (((Struct_ov023_021f2a48_2*)member)->unknown_18c_ & 1) {
+                    ((Struct_ov023_021f2a48_2*)member)->unknown_18c_ &= ~1;
                 }
             }
-            if (*((Struct_ov023_021f2a48_2*)var11)->pStatus_130_ & 1) {
-                if (!(((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ & 1)) {
-                    ((Struct_ov023_021f2a48_2*)var11)->unknown_18c_ |= 1;
+            if (*((Struct_ov023_021f2a48_2*)member)->pStatus_130_ & 1) {
+                if (!(((Struct_ov023_021f2a48_2*)member)->unknown_18c_ & 1)) {
+                    ((Struct_ov023_021f2a48_2*)member)->unknown_18c_ |= 1;
                 }
             }
-            arg10[var6].unknown_0_ = var11->obj3D_.position_;
-            arg10[var6].unknown_c_ = var11->obj3D_.rotation_.y;
-            var5 = 1;
-            func_ov000_02168644((char*)arg1, var6);
-            func_02039894((unsigned char*)var11);
-            func_ov000_02167fb0(arg1, var11);
-            if (var11->obj3D_.unknown_4_ == 0 && IsLocalWirelessGuest_0202c540(var4)) {
-                func_ov017_0219c774(arg5->unknown_8_, 0, 0);
+            fieldPositions[memberIndex].unknown_0_ = member->obj3D_.position_;
+            fieldPositions[memberIndex].unknown_c_ = member->obj3D_.rotation_.y;
+            hasAddedMember = 1;
+            func_ov000_02168644((char*)battleScene, memberIndex);
+            func_02039894((unsigned char*)member);
+            func_ov000_02167fb0(battleScene, member);
+            if (member->obj3D_.unknown_4_ == 0 && IsLocalWirelessGuest_0202c540(wireless)) {
+                func_ov017_0219c774(battleZone->unknown_8_, 0, 0);
             }
         }
-        AttachPartyMemberWeapon_ov017_021917f0(var6, 1);
-        var6 = func_ov000_0215fad4(arg2);
+        AttachPartyMemberWeapon_ov017_021917f0(memberIndex, 1);
+        memberIndex = func_ov000_0215fad4(battle);
     }
-    if (var5) {
-        ClearBattleSceneFlags_ov000_02160fbc(arg1, 0x80000000);
-        func_ov000_021675a0(arg1);
-        func_ov000_02167e6c((unsigned char*)arg1);
-        func_ov026_021daec8(arg2, arg11, 0);
-        if (arg2->turnCount_8e20_ == 0) {
-            func_ov000_021676a8(arg1);
+    if (hasAddedMember) {
+        ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);
+        func_ov000_021675a0(battleScene);
+        func_ov000_02167e6c((unsigned char*)battleScene);
+        func_ov026_021daec8(battle, battleCamera, 0);
+        if (battle->turnCount_8e20_ == 0) {
+            func_ov000_021676a8(battleScene);
         }
-        PositionPartyMemberPanels_ov000_02174b14(arg4);
-        PositionPanelMenuWindows_ov000_0217a8f4(arg4);
-        if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)arg3)) {
-            unsigned char var12 = 0;
-            unsigned char var13 = 0;
-            int var14 = CollectPartyCombatantIndices_ov000_0215e9fc(arg2, var2, 4, 0);
-            int var15;
-            for (var15 = 0; var15 < var14; var15++) {
-                GameObject* var16 = var3->GetCombatantByIndex(var2[var15]);
-                if (var16 && ((Struct_ov023_021f2a48_2*)var16)->motion_be_ != 4 && ((Struct_ov023_021f2a48_2*)var16)->motion_be_ != 6) {
-                    var12 |= 1 << var15;
+        PositionPartyMemberPanels_ov000_02174b14(battleUI);
+        PositionPanelMenuWindows_ov000_0217a8f4(battleUI);
+        if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleSetup)) {
+            unsigned char activeMemberMask = 0;
+            unsigned char livingEnemyMask = 0;
+            int memberCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, combatantIndices, 4, 0);
+            int i;
+            for (i = 0; i < memberCount; i++) {
+                GameObject* member = gameState->GetCombatantByIndex(combatantIndices[i]);
+                if (member && ((Struct_ov023_021f2a48_2*)member)->motion_be_ != 4 && ((Struct_ov023_021f2a48_2*)member)->motion_be_ != 6) {
+                    activeMemberMask |= 1 << i;
                 }
             }
-            for (var15 = 0; var15 < 8; var15++) {
-                GameObject* var17 = var3->GetCombatantByIndex(var15 + 0xc0);
-                if (var17 && var17->obj3D_.IsVisible() && !IsDead_02010088((Struct_02010088*)var17) &&
-                    !func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)var17)) {
-                    var13 |= 1 << var15;
+            for (i = 0; i < 8; i++) {
+                GameObject* enemy = gameState->GetCombatantByIndex(i + 0xc0);
+                if (enemy && enemy->obj3D_.IsVisible() && !IsDead_02010088((Struct_02010088*)enemy) &&
+                    !func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
+                    livingEnemyMask |= 1 << i;
                 }
             }
-            var0.fieldMonsterId_0_ = arg3->fieldMonsterId_8_;
-            var0.livingEnemyMask_b_ = var13;
-            var0.activeMemberMask_a_ = var12;
-            var0.unknown_4_ = arg0;
-            var0.surpriseSide_c_ = arg3->surpriseSide_35_;
-            var0.scriptedBattleId_e_ = arg3->unknown_c_;
-            for (int var18 = 0; var18 < 4; var18++) {
-                if (IsPartyMemberInBattle_020a35e0((unsigned char*)arg3, var18)) {
-                    var0.battleMemberMask_8_ |= 1 << var18;
+            joinPacket.fieldMonsterId_0_ = battleSetup->fieldMonsterId_8_;
+            joinPacket.livingEnemyMask_b_ = livingEnemyMask;
+            joinPacket.activeMemberMask_a_ = activeMemberMask;
+            joinPacket.unknown_4_ = arg0;
+            joinPacket.surpriseSide_c_ = battleSetup->surpriseSide_35_;
+            joinPacket.scriptedBattleId_e_ = battleSetup->unknown_c_;
+            for (int j = 0; j < 4; j++) {
+                if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, j)) {
+                    joinPacket.battleMemberMask_8_ |= 1 << j;
                 } else {
-                    var0.battleMemberMask_8_ &= ~(1 << var18);
+                    joinPacket.battleMemberMask_8_ &= ~(1 << j);
                 }
             }
-            var0.ownerObjectIndex_9_ = arg3->unknown_2a_;
-            var0.battleZoneId_2_ = arg3->battleZoneId_2_;
-            func_ov017_021cbc48(&var0);
-            func_ov017_021cdf80((char*)arg2, 1);
+            joinPacket.ownerObjectIndex_9_ = battleSetup->unknown_2a_;
+            joinPacket.battleZoneId_2_ = battleSetup->battleZoneId_2_;
+            func_ov017_021cbc48(&joinPacket);
+            func_ov017_021cdf80((char*)battle, 1);
             SendPartyTacticsAndPositions_ov017_021c847c();
-            if (arg3->surpriseSide_35_ == 2) {
-                func_ov000_0217fcc4(arg4, -1);
+            if (battleSetup->surpriseSide_35_ == 2) {
+                func_ov000_0217fcc4(battleUI, -1);
             }
         }
     }
-    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg2) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
-            func_ov000_02181364(arg4);
-            func_ov000_0217fcc4(arg4, -1);
-            func_ov000_021816e8(arg4, -1);
-            func_ov000_02181694(arg4, 0);
+            func_ov000_02181364(battleUI);
+            func_ov000_0217fcc4(battleUI, -1);
+            func_ov000_021816e8(battleUI, -1);
+            func_ov000_02181694(battleUI, 0);
         } else {
-            for (int var19 = 1; var19 < 4; var19++) {
-                Struct_ov026_021d8ba0_6* var20 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var19);
-                if (var20 != 0) {
-                    func_ov000_0217f5d0(var20);
-                    var20->unknown_10_[var20->windowStackTop_18_] = 100;
+            for (int i = 1; i < 4; i++) {
+                Struct_ov026_021d8ba0_6* panel = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)battleUI, i);
+                if (panel != 0) {
+                    func_ov000_0217f5d0(panel);
+                    panel->unknown_10_[panel->windowStackTop_18_] = 100;
                 }
             }
         }

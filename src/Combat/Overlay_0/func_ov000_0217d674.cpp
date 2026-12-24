@@ -52,7 +52,7 @@ extern "C" int func_ov000_0217c514(int arg0, int arg1);
 extern "C" Struct_ov000_0217d674* FindPartyMemberPanel_ov000_02161318(Struct_ov000_02178d28_2* battleUI, int memberIndex);
 extern "C" void ExpandSelectedMemberPanel_ov000_02175258(Struct_ov000_02178d28_2* battleUI);
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_02178d28_2* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217c638(Struct_ov000_02178d28_2* arg0, int arg1, int arg2);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_02178d28_2* battleUI, int panelCount, int enemyTargetCount);
 
 // USA: func_ov000_0217d674
 extern "C" ARM void func_ov000_0217d674(Struct_ov000_02178d28_2* arg0, int arg1, int arg2) {
@@ -88,6 +88,6 @@ extern "C" ARM void func_ov000_0217d674(Struct_ov000_02178d28_2* arg0, int arg1,
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
         arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 0;
         arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;
-        func_ov000_0217c638(arg0, arg1, arg2);
+        ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
     }
 }

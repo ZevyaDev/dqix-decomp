@@ -15,7 +15,7 @@ struct MenuCursor_0205bacc;
 
 extern "C" int func_ov000_0217538c(void* arg0);
 extern "C" int func_ov000_021753d8(void* arg0, int arg1);
-extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
+extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov000_0217a514(char* arg0, char* arg1, int arg2, int ar
 
     int var0 = func_ov000_0217538c(arg0);
     int var1 = func_ov000_021753d8(arg0, *(signed char*)(arg1 + 0x1d));
-    func_ov000_0217c638(arg0, arg2, arg3);
+    ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
 
     char* var2 = arg0 + 0x188;
 #if defined(jpn)

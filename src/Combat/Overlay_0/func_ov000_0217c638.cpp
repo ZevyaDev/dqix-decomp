@@ -82,117 +82,117 @@ struct Struct_ov000_0217c638_3 {
     signed char memberIndices_1d74_[8];
 };
 
-// USA: func_ov000_0217c638
-extern "C" ARM void func_ov000_0217c638(Struct_ov000_0217c638_3* arg0, int arg1, int arg2) {
-    int var0 = 1;
-    int var1 = arg2;
-    int var2;
-    int var3 = var0;
-    signed char var4;
+// USA: ConfigureBattleMenuCursors_ov000_0217c638
+extern "C" ARM void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_0217c638_3* battleUI, int panelCount, int enemyTargetCount) {
+    int columnCount = 1;
+    int itemCount = enemyTargetCount;
+    int rowCount;
+    int pageCount = columnCount;
+    signed char index;
 #if defined(jpn)
-    data_ov000_02184294[2] = arg1;
-    data_ov000_02184294[1] = arg2;
+    data_ov000_02184294[2] = panelCount;
+    data_ov000_02184294[1] = enemyTargetCount;
 #else
-    data_ov000_02184294[1] = arg1;
-    data_ov000_02184294[0] = arg2;
+    data_ov000_02184294[1] = panelCount;
+    data_ov000_02184294[0] = enemyTargetCount;
 #endif
-    GameState* var5 = GameState::GetInstance();
-    Struct_ov000_02182a74* var6 = (Struct_ov000_02182a74*)GetParty_02010828(var5);
-    switch (arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov000_02182a74* party = (Struct_ov000_02182a74*)GetParty_02010828(gameState);
+    switch (battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]) {
     case 1: {
-        int var7[4];
-        var1 = 0;
-        func_ov000_02174da4((int)arg0, var7);
-        for (int var8 = 0; var8 < 4; var8++) {
-            if (var7[var8] >= 0) var1++;
+        int options[4];
+        itemCount = 0;
+        func_ov000_02174da4((int)battleUI, options);
+        for (int i = 0; i < 4; i++) {
+            if (options[i] >= 0) itemCount++;
         }
-        var2 = var1;
-        var4 = arg0->cursorPositions_1d69_[0];
+        rowCount = itemCount;
+        index = battleUI->cursorPositions_1d69_[0];
         break;
     }
     case 2: {
-        void* var9 = func_0202ae18();
-        var2 = 3;
-        if (IsLocalWirelessOn_0202b7d8((int*)var9)) {
-            if (GetProtagonistObjectIndex_020100a8(var5) == 0) var2 = 4;
+        void* wireless = func_0202ae18();
+        rowCount = 3;
+        if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+            if (GetProtagonistObjectIndex_020100a8(gameState) == 0) rowCount = 4;
         }
-        var1 = var2;
-        var4 = arg0->cursorPositions_1d69_[1];
+        itemCount = rowCount;
+        index = battleUI->cursorPositions_1d69_[1];
         break;
     }
     case 3:
-        var1 = var6->memberCount_f7c_;
-        var4 = arg0->cursorPositions_1d69_[2];
-        var2 = var1;
+        itemCount = party->memberCount_f7c_;
+        index = battleUI->cursorPositions_1d69_[2];
+        rowCount = itemCount;
         break;
     case 5:
-        var1 = var6->memberCount_f7c_;
-        var4 = arg0->cursorPositions_1d69_[2];
-        var2 = var1;
+        itemCount = party->memberCount_f7c_;
+        index = battleUI->cursorPositions_1d69_[2];
+        rowCount = itemCount;
         break;
     case 6: {
-        var2 = 4;
-        int var10 = func_ov000_0218155c(arg0);
-        var1 = var10;
-        var4 = arg0->cursorPositions_1d69_[5];
-        if (var10 < 4) var2 = var10;
-        var3 = (var10 + 3) / 4;
+        rowCount = 4;
+        int categoryCount = func_ov000_0218155c(battleUI);
+        itemCount = categoryCount;
+        index = battleUI->cursorPositions_1d69_[5];
+        if (categoryCount < 4) rowCount = categoryCount;
+        pageCount = (categoryCount + 3) / 4;
         break;
     }
     case 7: {
-        var1 = arg0->itemCount_66_;
-        var4 = arg0->cursorPositions_1d69_[6];
-        var2 = 4;
-        if (var1 < 4) var2 = var1;
-        var3 = (var1 + 3) / 4;
+        itemCount = battleUI->itemCount_66_;
+        index = battleUI->cursorPositions_1d69_[6];
+        rowCount = 4;
+        if (itemCount < 4) rowCount = itemCount;
+        pageCount = (itemCount + 3) / 4;
         break;
     }
     case 4: {
-        var0 = 2;
-        var2 = 3;
-        int var11 = arg0->memberIndices_1d74_[arg0->cursorPositions_1d69_[2]];
-        var1 = 6;
-        signed char var12 = 0;
-        int var13 = var11 >= 0 && var11 <= 3;
-        if (var13 && FindPartyMemberPanel_ov000_02161318(arg0, var11)) {
-            GameObject* var14 = var5->GetPartyMemberByIndex(var11);
-            if (var14) {
-                var12 = (signed char)((Struct_ov000_0217c638*)func_02053c6c((unsigned char*)var14))->tactic_94c_;
+        columnCount = 2;
+        rowCount = 3;
+        int memberIndex = battleUI->memberIndices_1d74_[battleUI->cursorPositions_1d69_[2]];
+        itemCount = 6;
+        signed char tactic = 0;
+        int isPartyMemberIndex = memberIndex >= 0 && memberIndex <= 3;
+        if (isPartyMemberIndex && FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex)) {
+            GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
+            if (member) {
+                tactic = (signed char)((Struct_ov000_0217c638*)func_02053c6c((unsigned char*)member))->tactic_94c_;
             }
         }
-        arg0->cursorPositions_1d69_[3] = var12;
-        var4 = arg0->cursorPositions_1d69_[3];
+        battleUI->cursorPositions_1d69_[3] = tactic;
+        index = battleUI->cursorPositions_1d69_[3];
         break;
     }
     case 8:
-        var1 = arg0->lineUpMemberCount_79_;
-        var4 = arg0->cursorPositions_1d69_[2];
-        var2 = var1;
+        itemCount = battleUI->lineUpMemberCount_79_;
+        index = battleUI->cursorPositions_1d69_[2];
+        rowCount = itemCount;
         break;
     case 23:
-        var2 = arg0->actionCount_1a_;
-        var4 = arg0->cursorPositions_1d69_[4];
-        var1 = var2;
+        rowCount = battleUI->actionCount_1a_;
+        index = battleUI->cursorPositions_1d69_[4];
+        itemCount = rowCount;
         break;
     case 25:
-        var2 = 1;
-        var0 = var1;
-        var3 = var2;
-        var4 = arg0->selectedEnemyIndex_1c_;
+        rowCount = 1;
+        columnCount = itemCount;
+        pageCount = rowCount;
+        index = battleUI->selectedEnemyIndex_1c_;
         break;
     default:
-        DisableTouchMenuCursor_0205cf10(arg0->windowManager_188_);
-        DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)arg0->windowManager_188_);
+        DisableTouchMenuCursor_0205cf10(battleUI->windowManager_188_);
+        DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)battleUI->windowManager_188_);
         return;
     }
-    EnableTouchMenuCursor_0205cef8(arg0->windowManager_188_);
-    EnableKeyMenuCursor_0205cf04(arg0->windowManager_188_);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&arg0->touchCursor_18c_, var0, var2, 0);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&arg0->keyCursor_1dc_, var0, var2, 0);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&arg0->touchCursor_18c_, var1);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&arg0->keyCursor_1dc_, var1);
-    arg0->touchCursor_18c_.unknown_4_ = var3;
-    arg0->keyCursor_1dc_.unknown_4_ = var3;
-    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&arg0->touchCursor_18c_, var4);
-    SetMenuCursorIndex_0205bb04(&arg0->keyCursor_1dc_, var4);
+    EnableTouchMenuCursor_0205cef8(battleUI->windowManager_188_);
+    EnableKeyMenuCursor_0205cf04(battleUI->windowManager_188_);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&battleUI->touchCursor_18c_, columnCount, rowCount, 0);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&battleUI->keyCursor_1dc_, columnCount, rowCount, 0);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&battleUI->touchCursor_18c_, itemCount);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&battleUI->keyCursor_1dc_, itemCount);
+    battleUI->touchCursor_18c_.unknown_4_ = pageCount;
+    battleUI->keyCursor_1dc_.unknown_4_ = pageCount;
+    SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&battleUI->touchCursor_18c_, index);
+    SetMenuCursorIndex_0205bb04(&battleUI->keyCursor_1dc_, index);
 }

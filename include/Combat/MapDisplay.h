@@ -51,8 +51,8 @@ struct Struct_02020554 {
     char* inline_02023218_2() { return (char*)&unknown_5b4_[0x40]; }
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    char unknown_2_[0x10];
-    unsigned char unknown_12_;
+    char minimapName_2_[0x10];
+    unsigned char isMinimapNameChanged_12_;
     unsigned char unknown_13_;
     int unknown_14_;
     int unknown_18_;
@@ -118,7 +118,7 @@ struct Struct_02020554 {
     int unknown_9b4_;
     unsigned char isTreasureMarkerLoadPending_9b8_;
     unsigned char treasureMarkerLoadStep_9b9_;
-    unsigned char unknown_9ba_;
+    unsigned char isTreasureMarkerShown_9ba_;
     unsigned char unknown_9bb_;
     int unknown_9bc_;
     unsigned char unknown_9c0_;
@@ -136,28 +136,28 @@ struct Struct_02020554 {
     int unknown_9d4_;
     int unknown_9d8_[8];
     int mapNameLoadTaskId_9f8_;
-    int unknown_9fc_;
-    int unknown_a00_;
-    int unknown_a04_;
+    int treasureMapBGLoadTaskId_9fc_;
+    int treasureMapImageLoadTaskId_a00_;
+    int treasureMapMinimapSpriteLoadTaskId_a04_;
     int unknown_a08_;
     int unknown_a0c_;
     int unknown_a10_;
     int unknown_a14_;
     int unknown_a18_;
     int unknown_a1c_;
-    int unknown_a20_;
-    int unknown_a24_;
-    int unknown_a28_;
+    int worldMapImageLoadTaskId_a20_;
+    int worldMapSpriteLoadTaskId_a24_;
+    int worldMapScriptLoadTaskId_a28_;
     int unknown_a2c_;
     int shipMapPositionsLoadTaskId_a30_;
     unsigned char unknown_a34_;
     unsigned char unknown_a35_[0x10];
-    unsigned char unknown_a45_[0x10];
-    unsigned char unknown_a55_[0x20];
+    unsigned char treasureMapImageName_a45_[0x10];
+    unsigned char treasureMapName_a55_[0x20];
 #if !defined(jpn)
     unsigned char unknown_a75_[0x20];
 #endif
-    unsigned char unknown_a95_;
+    unsigned char treasureMapLevel_a95_;
     unsigned char unknown_a96_;
     unsigned char unknown_a97_;
     unsigned char unknown_a98_[4];
