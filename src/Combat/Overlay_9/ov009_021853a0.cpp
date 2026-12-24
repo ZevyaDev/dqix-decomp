@@ -110,9 +110,9 @@ struct Struct_ov009_021847c4 {
 struct Struct_ov009_021842a0_2 {
     SafeAllocator unknown_0_[8];
     SafeAllocator* unknown_b4_;
-    SafeAllocator* unknown_b8_;
+    SafeAllocator* pArchiveAllocators_b8_;
     char unknown_c8_[0x18];
-    StringTable_0201099c_14 unknown_e0_;
+    StringTable_0201099c_14 stringList_e0_;
     void* unknown_f8_;
     char unknown_fc_[0x20];
     BGLayer_02020cb8 unknown_138_[6];
@@ -128,13 +128,13 @@ struct Struct_ov009_021842a0_2 {
     void* unknown_7e8_;
     void* unknown_7ec_;
     void* unknown_7f0_[2];
-    void* unknown_7f8_;
+    void* pShownModel_7f8_;
     void* unknown_7fc_;
     int unknown_800_;
-    int unknown_804_;
+    int targetFacing_804_;
     char unknown_808_[0x70];
-    Object3D unknown_878_;
-    char unknown_924_[0x2c8];
+    Object3D wingsModel_878_;
+    char camera_924_[0x2c8];
     KeyMenuCursor_0205bef8 unknown_bec_;
     Struct_ov009_021847c4 unknown_c2c_;
     short unknown_c4c_;
@@ -146,24 +146,24 @@ struct Struct_ov009_021842a0_2 {
     signed char unknown_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
-    int unknown_c5c_[3];
-    char unknown_c68_[0x70];
-    Object3D unknown_cd8_;
+    int loadTaskIds_c5c_[3];
+    char textureArena_c68_[0x70];
+    Object3D effectModel_cd8_;
     unsigned char unknown_d84_;
     unsigned char unknown_d85_;
     char unknown_d86_[2];
-    void* unknown_d88_;
+    void* pMemberData_d88_;
     int unknown_d8c_;
     int unknown_d90_;
     unsigned char unknown_d94_;
     unsigned char unknown_d95_;
     short unknown_d96_;
-    short unknown_d98_;
+    short fadeTicks_d98_;
     char unknown_d9a_[2];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     signed char unknown_da0_[2];
     unsigned char unknown_da2_;
-    unsigned char unknown_da3_;
+    unsigned char gender_da3_;
     unsigned char unknown_da4_[2];
     unsigned char unknown_da6_[2];
     unsigned char unknown_da8_[2];
@@ -523,8 +523,8 @@ struct Struct_ov009_0218aac8 { unsigned char itemSlot_0_; unsigned char equipmen
 struct Struct_ov009_02187b34 {
     short unknown_0_[10];
     unsigned char unknown_14_[4];
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct Struct_ov005_0215840c_3 {
@@ -533,13 +533,13 @@ struct Struct_ov005_0215840c_3 {
 };
 
 struct Struct_ov009_02187b34_2 {
-    SafeAllocator* unknown_0_;
-    const char* unknown_4_;
-    unsigned char unknown_8_;
+    SafeAllocator* pAllocator_0_;
+    const char* pFileName_4_;
+    unsigned char taskIndex_8_;
 };
 
 struct Struct_ov009_0218aa98 {
-    Struct_ov009_02187b34_2 unknown_0_[4];
+    Struct_ov009_02187b34_2 entries_0_[4];
 };
 
 struct Struct_ov009_0218aa28 {
@@ -772,7 +772,7 @@ extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, 
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov023_021e6158(void*, int);
 extern "C" int EaseCameraEyeTo_0202ee38(char*, int, int);
-extern "C" void func_0202ee58(char* arg0, int arg1, int arg2);
+extern "C" void EaseCameraTargetTo_0202ee58(char* camera, int destination, int stepDivisor);
 extern "C" void func_ov009_0218ad0c(Struct_ov009_0218ad0c* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void func_ov023_021d9f88(Struct_ov009_0218742c_6*);
@@ -795,10 +795,10 @@ extern "C" void LearnSpell_02083b60(unsigned char*, int);
 extern "C" void BuildPattyMember_020830cc(void*, Struct_ov009_0218742c*);
 extern "C" void AddPattyMember_02086778(void*, Struct_ov009_0218742c*, unsigned char, unsigned char);
 extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(void*);
-extern "C" void func_ov023_021db4b4(void* arg0, unsigned int arg1);
-extern "C" int func_ov009_0218b908(char* arg0, int arg1);
+extern "C" void UpdateFade_ov023_021dac40(void* arg0, unsigned int arg1);
+extern "C" int CountDownWaitTime_ov009_0218a930(char* arg0, int arg1);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
-extern "C" int func_0202eeb4(char* arg0);
+extern "C" int IsAnyCameraMotionActive_0202eeb4(char* camera);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 extern "C" void WriteBrightnessRegister_020c39a0(short* arg0, int arg1);
@@ -864,7 +864,7 @@ extern "C" void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu);
-extern "C" void func_ov009_02187b34(Struct_ov009_021842a0_7* arg0);
+extern "C" void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a0_7* menu);
 extern "C" void func_ov009_021883cc(unsigned char* arg0);
 static const Vector3fix data_ov009_0218b9e0 = {0x9000, 0x12800, 0x0};
 static const unsigned char data_ov009_0218b93b[2] = {0, 1};
@@ -877,7 +877,7 @@ static const unsigned short data_ov009_0218b990[4] = {0x200, 0x80, 0x80, 0x80};
 static const unsigned char data_ov009_0218b978[4] = {0, 0, 0, 1};
 static const signed char data_ov009_0218b968[4] = {3, 1, 0, 0};
 static const short data_ov009_0218bab0[41] __attribute__((aligned(4))) = {994, 1000, 8001, 8010, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 20004, 20403, 20600, 20100, 13005, 16213, 14005, 13007, 13008, 16215, 17120, 14007, 14008, 17406, 20500, 20700, 19050};
-static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())func_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())func_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
+static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())func_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())UpdateHeroCreationReveal_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
 static const Struct_ov009_0218aa40 data_ov009_0218ba1c = {{-1, -1, 0, 0, -1, -1, -1, -1, -1, -1}};
 static const signed char data_ov009_0218b998[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static const unsigned char data_ov009_0218b95c[4] = {1, 2, 3, 2};
@@ -945,9 +945,9 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_0_[6].ResetAllocatorPointer();
     arg0->unknown_0_[7].ResetAllocatorPointer();
     arg0->unknown_b4_ = NULL;
-    arg0->unknown_b8_ = NULL;
+    arg0->pArchiveAllocators_b8_ = NULL;
     func_020de848(&arg0->unknown_c8_);
-    ((StringList*)(&arg0->unknown_e0_))->Reset();
+    ((StringList*)(&arg0->stringList_e0_))->Reset();
     arg0->unknown_f8_ = NULL;
     func_ov009_02185850((Struct_ov009_021847ec*)(&arg0->unknown_fc_));
     ((BGLayer*)(&arg0->unknown_138_[0]))->Reset();
@@ -972,12 +972,12 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_7ec_ = NULL;
     arg0->unknown_7f0_[0] = NULL;
     arg0->unknown_7f0_[1] = NULL;
-    arg0->unknown_7f8_ = NULL;
+    arg0->pShownModel_7f8_ = NULL;
     arg0->unknown_7fc_ = NULL;
     arg0->unknown_800_ = 0;
-    arg0->unknown_804_ = 0;
-    arg0->unknown_878_.Initialize();
-    arg0->unknown_cd8_.Initialize();
+    arg0->targetFacing_804_ = 0;
+    arg0->wingsModel_878_.Initialize();
+    arg0->effectModel_cd8_.Initialize();
     InitKeyMenuCursor_0205bef8(&arg0->unknown_bec_);
     func_ov009_021847c4((Struct_ov009_021847c4_2*)(&arg0->unknown_c2c_));
     arg0->unknown_c4c_ = -1;
@@ -990,17 +990,17 @@ extern "C" ARM void func_ov009_0218454c(Struct_ov009_021842a0_2* arg0, int arg1,
     arg0->unknown_c59_ = 0;
     arg0->unknown_d84_ = 0;
     arg0->unknown_d85_ = 0;
-    arg0->unknown_d88_ = NULL;
+    arg0->pMemberData_d88_ = NULL;
     arg0->unknown_d8c_ = -1;
     arg0->unknown_d90_ = 0;
     arg0->unknown_d94_ = 0;
     arg0->unknown_d96_ = 0;
-    arg0->unknown_d98_ = 0;
-    memset(&arg0->unknown_d9c_, 0, sizeof(arg0->unknown_d9c_));
+    arg0->fadeTicks_d98_ = 0;
+    memset(&arg0->flags_d9c_, 0, sizeof(arg0->flags_d9c_));
     for (int var2 = 0; var2 < 2; var2++)
         arg0->unknown_da0_[var2] = 1;
     arg0->unknown_da2_ = arg1;
-    arg0->unknown_da3_ = 0;
+    arg0->gender_da3_ = 0;
     for (int var3 = 0; var3 < 2; var3++)
     {
         arg0->unknown_da4_[var3] = 0;
@@ -1994,7 +1994,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         Vector3fix var3 = data_ov009_0218b9a4;
         Vector3fix var4 = data_ov009_0218b9b0;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var3, 0x1e000);
-        func_0202ee58((char*)arg0->camera_924_, (int)&var4, 0x1e000);
+        EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var4, 0x1e000);
 
         arg0->flags_d9c_ |= 1;
         arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
@@ -2039,7 +2039,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         Vector3fix var13 = data_ov009_0218b9bc;
         Vector3fix var14 = data_ov009_0218b9c8;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var13, 0x1e000);
-        func_0202ee58((char*)arg0->camera_924_, (int)&var14, 0x1e000);
+        EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var14, 0x1e000);
     }
 }
 
@@ -2201,7 +2201,7 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
         Vector3fix var0 = data_ov009_0218b9d4;
         Vector3fix var1 = data_ov009_0218b9e0;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var0, 0x1e000);
-        func_0202ee58((char*)arg0->camera_924_, (int)&var1, 0x1e000);
+        EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var1, 0x1e000);
         arg0->targetFacing_804_ = 0x1eb;
         arg0->flags_d9c_ = (arg0->flags_d9c_ | 8) & ~1;
         arg0->subStep_c59_++;
@@ -2243,7 +2243,7 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
             Vector3fix var5 = data_ov009_0218b9ec;
             Vector3fix var6 = data_ov009_0218b9f8;
             EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var5, 0x1e000);
-            func_0202ee58((char*)arg0->camera_924_, (int)&var6, 0x1e000);
+            EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var6, 0x1e000);
         }
     }
 }
@@ -2432,212 +2432,212 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
     }
 }
 
-extern "C" ARM void func_ov009_02187b34(Struct_ov009_021842a0_7* arg0)
+extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a0_7* menu)
 {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetResources_0200fb8c((int*)var0);
-    Object3D* var2 = GetCharacterModelObject_ov023_021e6194(arg0->unknown_7f8_);
-    unsigned int* var3 = func_020d6c00();
-    BackgroundLoader* var4 = BackgroundLoader::GetInstance();
-    if (var4 == NULL)
+    GameState* gameState = GameState::GetInstance();
+    GameResources* resources = GetResources_0200fb8c((int*)gameState);
+    Object3D* shownObject = GetCharacterModelObject_ov023_021e6194(menu->unknown_7f8_);
+    unsigned int* globalFlags = func_020d6c00();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (loader == NULL)
         return;
-    unsigned int var5 = var0->GetTickCount();
-    if (var5 == 0)
-        var5 = 1;
-    func_ov023_021db4b4(arg0, var5);
-    if (func_ov009_0218b908((char*)arg0, (unsigned int)var5) > 0)
+    unsigned int tickCount = gameState->GetTickCount();
+    if (tickCount == 0)
+        tickCount = 1;
+    UpdateFade_ov023_021dac40(menu, tickCount);
+    if (CountDownWaitTime_ov009_0218a930((char*)menu, (unsigned int)tickCount) > 0)
         return;
 
-    switch (arg0->unknown_c59_)
+    switch (menu->unknown_c59_)
     {
     case 0:
     {
-        arg0->unknown_d9c_ &= ~1;
-        arg0->unknown_804_ = 0x7a;
-        arg0->unknown_d9c_ |= 8;
-        Struct_ov009_0218aa28 var6 = data_ov009_0218ba04;
-        Struct_ov009_0218aa28 var7 = data_ov009_0218ba10;
-        EaseCameraEyeTo_0202ee38(arg0->unknown_924_, (int)&var6, 0x1e000);
-        func_0202ee58(arg0->unknown_924_, (int)&var7, 0x1e000);
-        arg0->unknown_d98_ = 90;
-        arg0->unknown_d9c_ |= 0x10000;
+        menu->unknown_d9c_ &= ~1;
+        menu->unknown_804_ = 0x7a;
+        menu->unknown_d9c_ |= 8;
+        Struct_ov009_0218aa28 eyeDestination = data_ov009_0218ba04;
+        Struct_ov009_0218aa28 targetDestination = data_ov009_0218ba10;
+        EaseCameraEyeTo_0202ee38(menu->unknown_924_, (int)&eyeDestination, 0x1e000);
+        EaseCameraTargetTo_0202ee58(menu->unknown_924_, (int)&targetDestination, 0x1e000);
+        menu->unknown_d98_ = 90;
+        menu->unknown_d9c_ |= 0x10000;
         StopMusic_0209c678((MusicManager_02109bf4_4*)gMusicManager_02109bf4, 120);
-        arg0->unknown_c59_ = 1;
-        int* var8 = arg0->unknown_c5c_;
-        for (unsigned char var9 = 0; var9 < 3; var9++)
-            *var8++ = -1;
-        SafeAllocator* var10 = arg0->unknown_b8_;
-        for (unsigned char var11 = 0; var11 < 2; var11++, var10++)
-            var10->Reset();
+        menu->unknown_c59_ = 1;
+        int* taskId = menu->unknown_c5c_;
+        for (unsigned char i = 0; i < 3; i++)
+            *taskId++ = -1;
+        SafeAllocator* allocator = menu->unknown_b8_;
+        for (unsigned char i = 0; i < 2; i++, allocator++)
+            allocator->Reset();
         break;
     }
     case 1:
-        if (arg0->unknown_d9c_ & 8)
+        if (menu->unknown_d9c_ & 8)
             break;
-        if (func_0202eeb4(arg0->unknown_924_) != 0)
+        if (IsAnyCameraMotionActive_0202eeb4(menu->unknown_924_) != 0)
             break;
-        arg0->unknown_d9c_ |= 0x800000;
-        if (GetCharacterModelObject_ov023_021e6194(arg0->unknown_7f8_)->normalizedAnimationTime_ >= 0xccc)
+        menu->unknown_d9c_ |= 0x800000;
+        if (GetCharacterModelObject_ov023_021e6194(menu->unknown_7f8_)->normalizedAnimationTime_ >= 0xccc)
         {
             LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0x6f, 0x6f);
-            arg0->unknown_c59_ = 2;
+            menu->unknown_c59_ = 2;
         }
         break;
     case 2:
     {
-        short var12 = arg0->unknown_da3_ * 100 + 2001;
-        short var13 = arg0->unknown_da3_ * 100 + 2002;
-        Struct_ov009_0218aa98 var14 = data_ov009_0218ba4c;
-        var14.unknown_0_[0].unknown_0_ = arg0->unknown_b8_;
-        var14.unknown_0_[0].unknown_4_ = ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(var13);
-        var14.unknown_0_[1].unknown_0_ = &arg0->unknown_b8_[1];
-        var14.unknown_0_[1].unknown_4_ = ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(var12);
-        var14.unknown_0_[2].unknown_0_ = arg0->unknown_b4_;
-        var14.unknown_0_[2].unknown_4_ = ((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(0x898);
-        Struct_ov009_02187b34_2* var15 = var14.unknown_0_;
-        const char* var16 = data_ov009_0218bc3e;
-        for (; var15->unknown_0_ != NULL; var15++)
+        short wingsFileStringId = menu->unknown_da3_ * 100 + 2001;
+        short shownFileStringId = menu->unknown_da3_ * 100 + 2002;
+        Struct_ov009_0218aa98 loadList = data_ov009_0218ba4c;
+        loadList.entries_0_[0].pAllocator_0_ = menu->unknown_b8_;
+        loadList.entries_0_[0].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(shownFileStringId);
+        loadList.entries_0_[1].pAllocator_0_ = &menu->unknown_b8_[1];
+        loadList.entries_0_[1].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(wingsFileStringId);
+        loadList.entries_0_[2].pAllocator_0_ = menu->unknown_b4_;
+        loadList.entries_0_[2].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(0x898);
+        Struct_ov009_02187b34_2* entry = loadList.entries_0_;
+        const char* gp2 = data_ov009_0218bc3e;
+        for (; entry->pAllocator_0_ != NULL; entry++)
         {
-            int var17;
-            if (var15->unknown_8_ == 2)
-                var17 = var4->QueueLoadFile(var15->unknown_4_, var15->unknown_0_);
+            int taskId;
+            if (entry->taskIndex_8_ == 2)
+                taskId = loader->QueueLoadFile(entry->pFileName_4_, entry->pAllocator_0_);
             else
-                var17 = var4->QueueLoadFileInGP2(var16, var15->unknown_4_, var15->unknown_0_);
-            arg0->unknown_c5c_[var15->unknown_8_] = var17;
+                taskId = loader->QueueLoadFileInGP2(gp2, entry->pFileName_4_, entry->pAllocator_0_);
+            menu->unknown_c5c_[entry->taskIndex_8_] = taskId;
         }
-        arg0->unknown_c59_ = 3;
+        menu->unknown_c59_ = 3;
         break;
     }
     case 3:
     {
-        int var18 = 1;
-        int* var19 = arg0->unknown_c5c_;
-        for (unsigned char var20 = 0; var20 < 3; var20++, var19++)
+        int isLoadDone = 1;
+        int* taskId = menu->unknown_c5c_;
+        for (unsigned char i = 0; i < 3; i++, taskId++)
         {
-            if (*var19 != -1 && var4->GetTaskStatus(*var19) == 0)
-                var18 = 0;
+            if (*taskId != -1 && loader->GetTaskStatus(*taskId) == 0)
+                isLoadDone = 0;
         }
-        if (var18)
-            arg0->unknown_c59_ = 4;
+        if (isLoadDone)
+            menu->unknown_c59_ = 4;
         break;
     }
     case 4:
     {
-        int* var21 = arg0->unknown_c5c_;
-        for (unsigned char var22 = 0; var22 < 3; var22++, var21++)
+        int* taskId = menu->unknown_c5c_;
+        for (unsigned char i = 0; i < 3; i++, taskId++)
         {
-            if (*var21 == -1)
+            if (*taskId == -1)
                 continue;
-            if (var4->GetTaskStatus(*var21) == 1)
+            if (loader->GetTaskStatus(*taskId) == 1)
             {
-                unsigned int var23 = 0;
-                void* var24 = NULL;
-                var4->GetLoadedFileByID(*var21, &var24, &var23);
-                ObjectArchiveLoadInfo var25;
-                var25.unk_0 = 0;
-                var25.allocator = NULL;
-                var25.unk_14 = 0;
-                var25.unk_18 = 0;
-                var25.unk_10 = 0;
-                var25.packageID = 0;
-                var25.fileData = var24;
-                var25.unk_8 = var23;
-                switch (var22)
+                unsigned int fileSize = 0;
+                void* fileData = NULL;
+                loader->GetLoadedFileByID(*taskId, &fileData, &fileSize);
+                ObjectArchiveLoadInfo loadInfo;
+                loadInfo.unk_0 = 0;
+                loadInfo.allocator = NULL;
+                loadInfo.unk_14 = 0;
+                loadInfo.unk_18 = 0;
+                loadInfo.unk_10 = 0;
+                loadInfo.packageID = 0;
+                loadInfo.fileData = fileData;
+                loadInfo.unk_8 = fileSize;
+                switch (i)
                 {
                 case 0:
-                    var25.allocator = arg0->unknown_b8_;
-                    var25.packageID = 1;
-                    var2->LoadFromCHRArchive(&var25);
+                    loadInfo.allocator = menu->unknown_b8_;
+                    loadInfo.packageID = 1;
+                    shownObject->LoadFromCHRArchive(&loadInfo);
                     break;
                 case 1:
-                    var25.allocator = &arg0->unknown_b8_[1];
-                    arg0->unknown_878_.LoadFromCHRArchive(&var25);
+                    loadInfo.allocator = &menu->unknown_b8_[1];
+                    menu->unknown_878_.LoadFromCHRArchive(&loadInfo);
                     break;
                 case 2:
-                    var25.allocator = arg0->unknown_b4_;
-                    ((TextureArena*)((TextureVRAMArea_0203d028*)arg0->unknown_c68_))->Reset();
-                    ((TextureArena*)(arg0->unknown_c68_))->Restore();
-                    arg0->unknown_cd8_.LoadFromCHRArchive(&var25);
-                    ((TextureArena*)(arg0->unknown_c68_))->Save();
+                    loadInfo.allocator = menu->unknown_b4_;
+                    ((TextureArena*)((TextureVRAMArea_0203d028*)menu->unknown_c68_))->Reset();
+                    ((TextureArena*)(menu->unknown_c68_))->Restore();
+                    menu->unknown_cd8_.LoadFromCHRArchive(&loadInfo);
+                    ((TextureArena*)(menu->unknown_c68_))->Save();
                     break;
                 }
             }
-            var4->RemoveTask(*var21);
-            *var21 = -1;
+            loader->RemoveTask(*taskId);
+            *taskId = -1;
         }
-        arg0->unknown_c59_ = 5;
-        var2->StopCurrentAnimation();
-        var2->MaybeSetRegularAnimation(((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(2500), 0);
-        Vector3fix var26;
-        memset(&var26, 0, sizeof(var26));
-        var26 = var2->rotation_;
-        Struct_ov009_02187b34* var27 = &arg0->unknown_d88_->unknown_488_;
-        int var28;
-        int var29;
-        short var30 = var27->unknown_18_;
-        var28 = ((int)((var30 / 4096.0f) > 0.0f ? 0.5f + 4096.0f * (var30 / 4096.0f) : 4096.0f * (var30 / 4096.0f) - 0.5f));
-        var29 = ((int)((var27->unknown_1a_ / 4096.0f) > 0.0f ? 0.5f + 4096.0f * (var27->unknown_1a_ / 4096.0f) : 4096.0f * (var27->unknown_1a_ / 4096.0f) - 0.5f));
-        int var31 = ((int)((var30 / 4096.0f) > 0.0f ? 0.5f + 4096.0f * (var30 / 4096.0f) : 4096.0f * (var30 / 4096.0f) - 0.5f));
-        arg0->unknown_878_.SetScale(var28, var29, var31);
-        arg0->unknown_878_.rotation_ = var26;
-        arg0->unknown_878_.StopCurrentAnimation();
-        arg0->unknown_878_.MaybeSetRegularAnimation(((StringList*)((Struct_0201099c_3*)arg0->unknown_e0_))->GetString(2500), 0);
-        Vector3fix var32;
-        var32 = ((Object3D*)((char*)var2 + 0x408))->position_;
-        arg0->unknown_cd8_.rotation_ = var26;
-        arg0->unknown_cd8_.position_ = var32;
-        arg0->unknown_cd8_.StopCurrentAnimation();
-        arg0->unknown_cd8_.MaybeSetRegularAnimation(data_ov009_0218bc71, 0);
-        arg0->unknown_d9c_ |= 0x200;
-        arg0->unknown_d96_ = 30;
-        arg0->unknown_c59_ = 6;
+        menu->unknown_c59_ = 5;
+        shownObject->StopCurrentAnimation();
+        shownObject->MaybeSetRegularAnimation(((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(2500), 0);
+        Vector3fix rotation;
+        memset(&rotation, 0, sizeof(rotation));
+        rotation = shownObject->rotation_;
+        Struct_ov009_02187b34* appearance = &menu->unknown_d88_->unknown_488_;
+        int x;
+        int y;
+        short widthScale = appearance->widthScale_18_;
+        x = ((int)((widthScale / 4096.0f) > 0.0f ? 0.5f + 4096.0f * (widthScale / 4096.0f) : 4096.0f * (widthScale / 4096.0f) - 0.5f));
+        y = ((int)((appearance->heightScale_1a_ / 4096.0f) > 0.0f ? 0.5f + 4096.0f * (appearance->heightScale_1a_ / 4096.0f) : 4096.0f * (appearance->heightScale_1a_ / 4096.0f) - 0.5f));
+        int z = ((int)((widthScale / 4096.0f) > 0.0f ? 0.5f + 4096.0f * (widthScale / 4096.0f) : 4096.0f * (widthScale / 4096.0f) - 0.5f));
+        menu->unknown_878_.SetScale(x, y, z);
+        menu->unknown_878_.rotation_ = rotation;
+        menu->unknown_878_.StopCurrentAnimation();
+        menu->unknown_878_.MaybeSetRegularAnimation(((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(2500), 0);
+        Vector3fix position;
+        position = ((Object3D*)((char*)shownObject + 0x408))->position_;
+        menu->unknown_cd8_.rotation_ = rotation;
+        menu->unknown_cd8_.position_ = position;
+        menu->unknown_cd8_.StopCurrentAnimation();
+        menu->unknown_cd8_.MaybeSetRegularAnimation(data_ov009_0218bc71, 0);
+        menu->unknown_d9c_ |= 0x200;
+        menu->unknown_d96_ = 30;
+        menu->unknown_c59_ = 6;
         break;
     }
     case 6:
         PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 0, 0);
-        arg0->unknown_d96_ = 150;
-        arg0->unknown_c59_ = 7;
+        menu->unknown_d96_ = 150;
+        menu->unknown_c59_ = 7;
         break;
     case 7:
-        SetGlobalFlags_020466e4(var3, 0x100);
-        SetBrightness(var1, 16, 40);
+        SetGlobalFlags_020466e4(globalFlags, 0x100);
+        SetBrightness(resources, 16, 40);
         PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 1, 0);
-        arg0->unknown_c59_ = 8;
+        menu->unknown_c59_ = 8;
         break;
     case 8:
-        if (IsBrightnessTransitionActive(var1))
+        if (IsBrightnessTransitionActive(resources))
             break;
         ColorEffect_ConfigureBrightnessAdjust(0x04000050, 0x1f, -16);
         ColorEffect_ConfigureBrightnessAdjust(0x04001050, 0x1f, -16);
-        arg0->unknown_d96_ = 120;
-        arg0->unknown_c59_ = 9;
+        menu->unknown_d96_ = 120;
+        menu->unknown_c59_ = 9;
         break;
     case 9:
-        if (arg0->unknown_d96_ > 0)
+        if (menu->unknown_d96_ > 0)
         {
-            unsigned int var36 = var0->GetTickCount();
-            if (var36 == 0)
-                var36 = 1;
-            arg0->unknown_d96_ -= var36;
+            unsigned int tickCount = gameState->GetTickCount();
+            if (tickCount == 0)
+                tickCount = 1;
+            menu->unknown_d96_ -= tickCount;
             break;
         }
-        SetBrightness(var1, -16, 120);
-        arg0->unknown_c59_ = 10;
+        SetBrightness(resources, -16, 120);
+        menu->unknown_c59_ = 10;
         break;
     case 10:
-        if (IsBrightnessTransitionActive(var1))
+        if (IsBrightnessTransitionActive(resources))
             break;
         WriteBrightnessRegister_020c39a0(((short*)0x0400006c), -16);
         WriteBrightnessRegister_020c39a0(((short*)0x0400106c), -16);
-        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var3, 0x100);
+        ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x100);
         ColorEffect_ConfigureBrightnessAdjust(0x04000050, 0x1f, 0);
         ColorEffect_ConfigureBrightnessAdjust(0x04001050, 0x1f, 0);
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
-        arg0->unknown_c59_ = 11;
+        menu->unknown_c59_ = 11;
         break;
     case 11:
-        arg0->unknown_c59_ = 0xff;
-        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
+        menu->unknown_c59_ = 0xff;
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 11);
         break;
     }
 }
@@ -2695,9 +2695,9 @@ extern "C" ARM void func_ov009_02189214(Struct_ov009_021842a0_8* arg0) {
             unsigned char var9 = arg0->unknown_da3_;
             Struct_ov009_02187b34* var10 = &arg0->unknown_d88_->unknown_488_;
             unsigned char var11 = arg0->unknown_da4_[var9];
-            func_ov009_02188bf8((unsigned char*)arg0, var11, &var10->unknown_18_, &var10->unknown_1a_);
-            func_ov023_021e5e68(arg0->unknown_7f8_, var10->unknown_18_, var10->unknown_1a_);
-            func_ov023_021e5e68(arg0->unknown_7fc_, var10->unknown_18_, var10->unknown_1a_);
+            func_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
+            func_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
+            func_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
             arg0->unknown_d9c_ &= ~0x20000;
         }
         arg0->unknown_d9c_ &= ~4;
@@ -3661,7 +3661,7 @@ extern "C" ARM void func_ov009_0218b850(CompanionCreationMenu_ov009_021842a0* ar
     arg0->unknown_d8a_[arg0->gender_da3_] = var3 / 2;
 }
 
-extern "C" ARM int func_ov009_0218b908(char* arg0, int arg1) {
+extern "C" ARM int CountDownWaitTime_ov009_0218a930(char* arg0, int arg1) {
     short var0 = *(short*)(arg0 + 0xd5a);
     if (var0 > arg1) {
         *(short*)(arg0 + 0xd5a) = var0 - arg1;

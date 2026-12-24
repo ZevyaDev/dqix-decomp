@@ -41,7 +41,7 @@ extern "C" void func_ov003_0215e6d8(Struct_ov003_0215e6d8* arg0);
 struct Struct_ov009_021842a0_2 {
     SafeAllocator unknown_0_[9];
     SafeAllocator* unknown_b4_;
-    SafeAllocator* unknown_b8_;
+    SafeAllocator* pArchiveAllocators_b8_;
     void* unknown_bc_;
     Struct_ov003_0215efb8* unknown_c0_;
     Struct_ov003_0215e6d8* unknown_c4_;
@@ -93,12 +93,12 @@ extern "C" ARM void func_ov009_021842a0(Struct_ov009_021842a0_2* arg0, SafeAlloc
         return;
 
     arg0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
-    arg0->unknown_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
+    arg0->pArchiveAllocators_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
     arg0->unknown_b4_->ResetAllocatorPointer();
     for (int var3 = 0; var3 < 2; var3++)
-        arg0->unknown_b8_[var3].ResetAllocatorPointer();
+        arg0->pArchiveAllocators_b8_[var3].ResetAllocatorPointer();
     arg0->unknown_b4_->CreateTypeA(arg1->Allocate(0xc000), 0xc000);
-    arg0->unknown_b8_[0].CreateTypeA(arg1->Allocate(0x3000), 0x3000);
-    arg0->unknown_b8_[1].CreateTypeA(arg1->Allocate(0x1800), 0x1800);
+    arg0->pArchiveAllocators_b8_[0].CreateTypeA(arg1->Allocate(0x3000), 0x3000);
+    arg0->pArchiveAllocators_b8_[1].CreateTypeA(arg1->Allocate(0x1800), 0x1800);
 }
 #endif

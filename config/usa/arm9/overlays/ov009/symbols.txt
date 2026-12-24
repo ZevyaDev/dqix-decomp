@@ -20,7 +20,7 @@ func_ov009_02186aec kind:function(arm,size=0x114) addr:0x02186aec
 func_ov009_02186c00 kind:function(arm,size=0x200) addr:0x02186c00
 func_ov009_02186e00 kind:function(arm,size=0x62c) addr:0x02186e00
 UpdateCompanionCreationConfirmation_ov009_0218742c kind:function(arm,size=0x708) addr:0x0218742c
-func_ov009_02187b34 kind:function(arm,size=0x898) addr:0x02187b34
+UpdateHeroCreationReveal_ov009_02187b34 kind:function(arm,size=0x898) addr:0x02187b34
 func_ov009_021883cc kind:function(arm,size=0x88) addr:0x021883cc
 func_ov009_02188454 kind:function(arm,size=0x164) addr:0x02188454
 func_ov009_021885b8 kind:function(arm,size=0x4c) addr:0x021885b8
@@ -40,7 +40,7 @@ func_ov009_0218a4c8 kind:function(arm,size=0x50) addr:0x0218a4c8
 func_ov009_0218a518 kind:function(arm,size=0x370) addr:0x0218a518
 func_ov009_0218a888 kind:function(arm,size=0x30) addr:0x0218a888
 func_ov009_0218a8b8 kind:function(arm,size=0x78) addr:0x0218a8b8
-func_ov009_0218a930 kind:function(arm,size=0x2c) addr:0x0218a930
+CountDownWaitTime_ov009_0218a930 kind:function(arm,size=0x2c) addr:0x0218a930
 var9$2361 kind:data(byte[1]) addr:0x0218a95c local
 data_ov009_0218a95d kind:data(byte[2]) addr:0x0218a95d local
 data_ov009_0218a95f kind:data(byte[2]) addr:0x0218a95f local

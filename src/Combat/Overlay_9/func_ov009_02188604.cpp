@@ -24,50 +24,50 @@ struct Struct_ov009_021842a0_2 {
 #else
     char unknown1_0_[0x7f8];
 #endif
-    void* unknown_7f8_;
+    void* pShownModel_7f8_;
     void* unknown_7fc_;
     int unknown_800_;
-    int unknown_804_;
+    int targetFacing_804_;
     char unknown_808_[0xd9c - 0x808];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
 };
 
 // USA: func_ov009_02188604
 extern "C" ARM void func_ov009_02188604(Struct_ov009_021842a0_2* arg0, unsigned int arg1)
 {
-    if (arg0->unknown_d9c_ & 8)
+    if (arg0->flags_d9c_ & 8)
     {
         int var0 = 0;
-        Vector3fix var1 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
+        Vector3fix var1 = GetCharacterModelRotation_ov023_021e613c(arg0->pShownModel_7f8_);
         int var2;
         int var3 = var1.unknown_4_;
-        int var4 = fix32ReduceAngle0To2Pi(arg0->unknown_804_ - var3);
+        int var4 = fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var3);
         if (var4 >= 0 && var4 < 0x3244)
         {
             var2 = var3 + var4 / 12;
             for (unsigned int var5 = 0; var5 < arg1 - 1; var5++)
-                var2 += fix32ReduceAngle0To2Pi(arg0->unknown_804_ - var2) / 12;
+                var2 += fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var2) / 12;
         }
         else if (var4 >= 0x3244 && var4 < 0x6488)
         {
             var2 = var3 - (0x6488 - var4) / 12;
             for (unsigned int var6 = 0; var6 < arg1 - 1; var6++)
-                var2 -= (0x6488 - fix32ReduceAngle0To2Pi(arg0->unknown_804_ - var2)) / 12;
+                var2 -= (0x6488 - fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var2)) / 12;
         }
-        SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_7f8_, fix32ReduceAngle0To2Pi(var2));
-        int var7 = fix32ReduceAngle0To2Pi(arg0->unknown_804_ - var2);
+        SetCharacterModelFacing_ov023_021e60e0(arg0->pShownModel_7f8_, fix32ReduceAngle0To2Pi(var2));
+        int var7 = fix32ReduceAngle0To2Pi(arg0->targetFacing_804_ - var2);
         if ((var7 < 0 ? -var7 : var7) < 40)
             var0 = 1;
         else if (((0x6488 - var7) < 0 ? -(0x6488 - var7) : (0x6488 - var7)) < 40)
             var0 = 1;
         if (var0)
         {
-            SetCharacterModelFacing_ov023_021e60e0(arg0->unknown_7f8_, fix32ReduceAngle0To2Pi(arg0->unknown_804_));
-            arg0->unknown_804_ = 0;
-            arg0->unknown_d9c_ &= ~8;
+            SetCharacterModelFacing_ov023_021e60e0(arg0->pShownModel_7f8_, fix32ReduceAngle0To2Pi(arg0->targetFacing_804_));
+            arg0->targetFacing_804_ = 0;
+            arg0->flags_d9c_ &= ~8;
         }
     }
-    else if (arg0->unknown_d9c_ & 1)
+    else if (arg0->flags_d9c_ & 1)
     {
         int var8 = 0;
         int var9 = 0;
@@ -96,18 +96,18 @@ extern "C" ARM void func_ov009_02188604(Struct_ov009_021842a0_2* arg0, unsigned 
         }
         if (var8 != 0 && var9 != 0)
         {
-            arg0->unknown_804_ = 0x1eb;
-            arg0->unknown_d9c_ |= 8;
+            arg0->targetFacing_804_ = 0x1eb;
+            arg0->flags_d9c_ |= 8;
         }
         else if (var8 != 0 || var9 != 0)
         {
-            Vector3fix var13 = GetCharacterModelRotation_ov023_021e613c(arg0->unknown_7f8_);
+            Vector3fix var13 = GetCharacterModelRotation_ov023_021e613c(arg0->pShownModel_7f8_);
             if (var8 != 0)
                 var13.unknown_4_ += (int)(4096.0f * (0.08f * arg1));
             if (var9 != 0)
                 var13.unknown_4_ -= (int)(4096.0f * (0.08f * arg1));
             var13.unknown_4_ = fix32ReduceAngle0To2Pi(var13.unknown_4_);
-            SetCharacterModelRotation_ov023_021e6088(arg0->unknown_7f8_, (Struct_ov009_02188454*)&var13);
+            SetCharacterModelRotation_ov023_021e6088(arg0->pShownModel_7f8_, (Struct_ov009_02188454*)&var13);
         }
     }
 }

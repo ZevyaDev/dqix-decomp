@@ -107,7 +107,7 @@ unsigned int NextRandomMax(Random*, int);
 struct MenuLayout_0207fdcc_2;
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
-extern "C" int func_ov006_02158c70(Struct_ov006_0215e69c_3* arg0);
+extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215e69c_3* unused);
 extern "C" void func_ov006_02153cbc(void* arg0, int arg1, int arg2, void* arg3);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215e69c_4* arg1, int arg2);
 extern "C" void func_ov006_02158de0(Struct_ov006_0215e69c_3* arg0);
@@ -153,7 +153,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
 
     if (arg0->unknown_390_ == 0) {
         arg0->unknown_3b4_ = 0;
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1);
             SetMenuLayoutWindowPalette_02080c68(arg0->unknown_14_, 9, 0);
@@ -177,7 +177,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             }
         }
     } else if (arg0->unknown_390_ == 1) {
-        if (func_ov006_02158c70(arg0) && arg0->unknown_428_ == -1) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0) && arg0->unknown_428_ == -1) {
             if (func_ov006_0215a384(arg0, arg0->inline_ov006_0215e69c())) {
                 func_ov006_0215fe34(arg0, arg0->unknown_17c_);
             }
@@ -189,7 +189,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             }
         }
     } else if (arg0->unknown_390_ == 2) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             short var1 = 0x10;
             if (arg0->unknown_382_ >= 3 && arg0->unknown_382_ < 10) {
                 var1 = 0x11;
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             arg0->unknown_390_++;
         }
     } else if (arg0->unknown_390_ == 3) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             short var2 = 0x13;
             arg0->unknown_390_++;
             if (arg0->unknown_382_ == 100) {
@@ -214,13 +214,13 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             arg0->unknown_392_ = 0;
         }
     } else if (arg0->unknown_390_ == 4) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             arg0->unknown_37e_ = 0x14;
             arg0->unknown_392_ = 0;
             arg0->unknown_390_++;
         }
     } else if (arg0->unknown_390_ == 5) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             arg0->unknown_37e_ = 0x15;
             arg0->unknown_392_ = 0;
             arg0->unknown_390_++;
@@ -254,7 +254,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             arg0->unknown_390_ = 0x5a;
         }
     } else if (arg0->unknown_390_ == 0x5a) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
             arg0->unknown_37e_ = 1;
             arg0->unknown_392_ = 0;
@@ -296,7 +296,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
         arg0->unknown_392_ = 0;
         arg0->unknown_390_++;
     } else if (arg0->unknown_390_ == 0xd) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             arg0->unknown_37e_ = 0x1a;
             arg0->unknown_392_ = 0;
             arg0->unknown_394_ |= 0x20;
@@ -304,7 +304,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
         }
     } else if (arg0->unknown_390_ == 0xe) {
         arg0->unknown_42c_ = 0;
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             func_ov006_0215e5f8((Struct_ov006_0215e5f8*)arg0, (MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0, &arg0->unknown_397_);
             var0->unknown_ae2_ &= ~0x40;
             arg0->unknown_42d_ = 0;
@@ -347,7 +347,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
         arg0->unknown_392_ = 0;
         arg0->unknown_390_++;
     } else if (arg0->unknown_390_ == 0x12) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             if (arg0->inline_ov006_0215e69c()) {
                 func_ov006_0215728c(var0);
             }
@@ -356,7 +356,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             arg0->unknown_390_++;
         }
     } else if (arg0->unknown_390_ == 0x13) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             short var9;
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0x12);
             arg0->unknown_3b4_ = 0;
@@ -371,7 +371,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             arg0->unknown_390_++;
         }
     } else if (arg0->unknown_390_ == 0x14) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             short var10 = 0x20;
             if (arg0->inline_ov006_0215e69c()) {
                 var10 = arg0->unknown_396_ + 0x1d;
@@ -418,7 +418,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
         arg0->unknown_392_ = 0;
         arg0->unknown_390_++;
     } else if (arg0->unknown_390_ == 0x67) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             arg0->unknown_37e_ = 0x38;
             arg0->unknown_392_ = 0;
             arg0->unknown_390_ = 0x78;
@@ -428,7 +428,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             arg0->unknown_42c_ = 0;
         } else {
             Struct_ov006_0215e69c* var14 = var0->inline_ov006_0215e69c_2();
-            if (!(var14 != 0 && var14->unknown_14_ != 0) && func_ov006_02158c70(arg0)) {
+            if (!(var14 != 0 && var14->unknown_14_ != 0) && IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
                 CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0x12);
                 arg0->unknown_3b4_ = 0;
                 var0->unknown_ae2_ &= ~0x800;
@@ -439,7 +439,7 @@ extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
             }
         }
     } else if (arg0->unknown_390_ == 0x79) {
-        if (func_ov006_02158c70(arg0)) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
             func_ov006_0215e5f8((Struct_ov006_0215e5f8*)arg0, (MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1, &arg0->unknown_397_);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1);

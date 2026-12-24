@@ -12,7 +12,7 @@ void func_ov009_02186aec();
 void func_ov009_02186c00();
 void func_ov009_02186e00();
 void UpdateCompanionCreationConfirmation_ov009_0218742c();
-void func_ov009_02187b34();
+void UpdateHeroCreationReveal_ov009_02187b34();
 void func_ov009_021883cc();
 
 // USA: data_ov009_0218ab9c
@@ -27,7 +27,7 @@ void (*const data_ov009_0218ab9c[26])() = {
     func_ov009_02186c00, 0,
     func_ov009_02186e00, 0,
     UpdateCompanionCreationConfirmation_ov009_0218742c, 0,
-    func_ov009_02187b34, 0,
+    UpdateHeroCreationReveal_ov009_02187b34, 0,
     func_ov009_021883cc, 0,
     0, 0,
 };

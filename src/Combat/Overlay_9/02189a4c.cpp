@@ -57,9 +57,9 @@ struct Struct_ov009_021842a0_2 {
     char unknown_0_[0xfc];
     Struct_ov009_02189a4c_5 unknown_fc_;
     char unknown_138_[0xd9c - 0x138];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     char unknown_da0_[3];
-    unsigned char unknown_da3_;
+    unsigned char gender_da3_;
     char unknown_da4_[0xc];
     char** unknown_db0_;
     char unknown_db4_[4];
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov009_02189a4c(Struct_ov009_021842a0_2* arg0) {
     char var8[12];
     char var9[12];
     unsigned int var10[2];
-    char* var11 = arg0->unknown_db0_[arg0->unknown_da3_];
+    char* var11 = arg0->unknown_db0_[arg0->gender_da3_];
     if (!*var11) return;
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
@@ -394,6 +394,6 @@ match_done:
     var20 = 0;
 finished:
     BackgroundLoader::RemoveLockGlobal();
-    if (var20) arg0->unknown_d9c_ |= 0x400000;
-    else arg0->unknown_d9c_ |= 0x800;
+    if (var20) arg0->flags_d9c_ |= 0x400000;
+    else arg0->flags_d9c_ |= 0x800;
 }

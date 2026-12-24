@@ -67,7 +67,7 @@ struct Struct_ov009_021842a0_2 {
     unsigned char unknown_d94_;
     unsigned char unknown_d95_;
     char unknown_d96_[0xd9c - 0xd96];
-    unsigned int unknown_d9c_;
+    unsigned int flags_d9c_;
     char unknown_da0_[0xdb6 - 0xda0];
     unsigned char unknown_db6_;
 };
@@ -338,7 +338,7 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_021842a0_2* arg0)
         ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
         ((BGLayer*)(&arg0->unknown_138_[2]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
         ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[2]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-        arg0->unknown_d9c_ &= ~0x80;
+        arg0->flags_d9c_ &= ~0x80;
         arg0->unknown_d94_ = 0;
         return;
     }
@@ -465,19 +465,19 @@ extern "C" ARM void func_ov009_02184e58(Struct_ov009_021842a0_2* arg0)
             ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_138_[3]))->BlitSpriteByIndex(var65, 0, 0, 1, 1, 0xd, 3, 0xffff);
     }
     ((BGLayer*)(&arg0->unknown_138_[4]))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-    arg0->unknown_d9c_ |= 0x2000;
+    arg0->flags_d9c_ |= 0x2000;
     if (arg0->unknown_138_[4].unknown_1d_ != 0)
         func_ov023_021da274(arg0);
-    arg0->unknown_d9c_ &= ~0x2000;
+    arg0->flags_d9c_ &= ~0x2000;
     ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_138_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-    arg0->unknown_d9c_ |= 0x4000;
+    arg0->flags_d9c_ |= 0x4000;
     func_ov023_021d9d34((char*)arg0);
-    arg0->unknown_d9c_ &= ~0x4000;
-    arg0->unknown_d9c_ |= 0x8000;
+    arg0->flags_d9c_ &= ~0x4000;
+    arg0->flags_d9c_ |= 0x8000;
     func_ov023_021d9e60((char*)arg0);
-    arg0->unknown_d9c_ &= ~0x8000;
-    arg0->unknown_d9c_ &= ~0x80;
+    arg0->flags_d9c_ &= ~0x8000;
+    arg0->flags_d9c_ &= ~0x80;
     arg0->unknown_d94_ = 0;
     DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | 0x1700;
 }
@@ -1414,7 +1414,7 @@ extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu,
 #endif
 
 extern "C" int EaseCameraEyeTo_0202ee38(char* camera, int destination, int stepDivisor);
-extern "C" void func_0202ee58(char* arg0, int arg1, int arg2);
+extern "C" void EaseCameraTargetTo_0202ee58(char* camera, int destination, int stepDivisor);
 
 #if defined(jpn)
 #define data_ov009_0218a9c8 data_ov009_0218b9a4
@@ -1446,7 +1446,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         Vector3fix var3 = data_ov009_0218a9c8;
         Vector3fix var4 = data_ov009_0218a9d4;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var3, 0x1e000);
-        func_0202ee58((char*)arg0->camera_924_, (int)&var4, 0x1e000);
+        EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var4, 0x1e000);
 
         arg0->flags_d9c_ |= 1;
         arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
@@ -1491,7 +1491,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         Vector3fix var13 = data_ov009_0218a9e0;
         Vector3fix var14 = data_ov009_0218a9ec;
         EaseCameraEyeTo_0202ee38((char*)arg0->camera_924_, (int)&var13, 0x1e000);
-        func_0202ee58((char*)arg0->camera_924_, (int)&var14, 0x1e000);
+        EaseCameraTargetTo_0202ee58((char*)arg0->camera_924_, (int)&var14, 0x1e000);
     }
 }
 

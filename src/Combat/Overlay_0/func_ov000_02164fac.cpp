@@ -35,9 +35,9 @@ extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11* partyMember);
 extern "C" void FormatPartyMemberAnimationName_02072c9c(int memberIndex, char* animationName);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
-extern "C" void func_ov000_02165480(void*, int);
+extern "C" void SetCombatantFirstBACTEntry_ov000_02165480(void*, int);
 struct Struct_ov000_02164fac;
-extern "C" Struct_ov000_02164fac* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov000_02164fac* func_02053c6c(unsigned char* arg0);
 extern "C" void func_ov000_02166a94(void* arg0);
 #if defined(jpn)
 extern "C" void func_0207ab68(ActionTables_02108e10* arg0, SafeAllocator* arg1);
@@ -60,30 +60,30 @@ static inline SafeAllocator* inline_ov000_02164fac(GameResources* arg0, int arg1
 
 struct Struct_ov000_02164fac_3 {
     char unknown_0_[4];
-    int unknown_4_;
+    int pBattleManagerAllocator_4_;
     char unknown_8_[0x44 - 0x8];
-    SafeAllocator unknown_44_;
-    SafeAllocator unknown_58_;
+    SafeAllocator enemyAllocator_44_;
+    SafeAllocator actionTextAllocator_58_;
 #if defined(jpn)
     char unknown_6c_[0x1a8 - 0x6c];
-    char unknown_1bc_[0x21c - 0x1a8];
-    unsigned char* unknown_2a0_;
+    char enemyTextureArena_1bc_[0x21c - 0x1a8];
+    unsigned char* pBattleSetup_2a0_;
     char unknown_220_[0x5914 - 0x220];
-    int unknown_5724_;
+    int pFirstBACTEntry_5724_;
     char unknown_5918_[0x5e2c - 0x5918];
 #else
     char unknown1_6c_[0x1bc - 0x6c];
-    char unknown_1bc_[0x2a0 - 0x1bc];
-    unsigned char* unknown_2a0_;
+    char enemyTextureArena_1bc_[0x2a0 - 0x1bc];
+    unsigned char* pBattleSetup_2a0_;
     char unknown_2a4_[0x5724 - 0x2a4];
-    int unknown_5724_;
+    int pFirstBACTEntry_5724_;
     char unknown_5728_[0x5c3c - 0x5728];
 #endif
-    Struct_01ff91ac_11 unknown_5c3c_[4];
+    Struct_01ff91ac_11 battleStates_5c3c_[4];
 };
 
 struct Struct_ov000_02164fac_4 {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char gender_0_0_ : 1;
     unsigned char unknown_0_1_ : 7;
 };
 
@@ -95,7 +95,7 @@ struct Struct_ov000_02164fac {
 #else
     char unknown1_49d_[0x94c - 0x49d];
 #endif
-    int unknown_94c_;
+    int tactic_94c_;
 };
 
 #if defined(jpn)
@@ -105,160 +105,160 @@ struct Struct_ov000_02164fac {
 #endif
 
 struct Struct_ov000_02164fac_5 {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     char unknown_ac_[0xc2 - 0xac];
-    unsigned char unknown_c2_;
+    unsigned char flags_c2_;
 #if defined(jpn)
     char unknown_c3_[0x144 - 0xc3];
-    Struct_ov000_02164fac* unknown_150_;
-    unsigned char* unknown_154_;
+    Struct_ov000_02164fac* pPartyMemberData_150_;
+    unsigned char* pModelMemory_154_;
     char unknown_14c_[0x1b8 - 0x14c];
 #else
     char unknown1_c3_[0x150 - 0xc3];
-    Struct_ov000_02164fac* unknown_150_;
-    unsigned char* unknown_154_;
+    Struct_ov000_02164fac* pPartyMemberData_150_;
+    unsigned char* pModelMemory_154_;
     char unknown_158_[0x1c4 - 0x158];
 #endif
-    unsigned char* unknown_1c4_;
+    unsigned char* pNPCCompanionRecord_1c4_;
 };
 
-// USA: func_ov000_02164fac
-extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
-    GPCReadPair var0;
-    char var1[0x50];
-    ObjectArchiveLoadInfo var2;
-    ObjectArchiveLoadInfo var3;
-    unsigned int var4;
-    const void* var5;
-    unsigned int var6;
-    char var7[8];
-    const void* var8;
-    unsigned int var9;
-    int var10;
-    Struct_ov000_02164fac_2* var11;
+// USA: LoadBattleResources_ov000_02164fac
+extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* battleScene) {
+    GPCReadPair reader;
+    char filename[0x50];
+    ObjectArchiveLoadInfo loadInfo;
+    ObjectArchiveLoadInfo extraLoadInfo;
+    unsigned int length;
+    const void* defaultBACTData;
+    unsigned int defaultBACTSize;
+    char animationName[8];
+    const void* modelBACTData;
+    unsigned int modelBACTSize;
+    int firstBACTEntry;
+    Struct_ov000_02164fac_2* textureArenas;
 
-    GameState* var12 = GameState::GetInstance();
-    GameResources* var13 = GetGameResources();
-    int* var14 = (int*)func_0202ae18();
-    SafeAllocator* var15 = inline_ov000_02164fac(var13, 7);
-    var11 = (Struct_ov000_02164fac_2*)var13->unknown_2cc_;
-    var15->Reset();
-    ((TextureArena*)((TextureVRAMArea_0203d028*)&var11[7]))->Reset();
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    int* wireless = (int*)func_0202ae18();
+    SafeAllocator* battleAllocator = inline_ov000_02164fac(gameResources, 7);
+    textureArenas = (Struct_ov000_02164fac_2*)gameResources->unknown_2cc_;
+    battleAllocator->Reset();
+    ((TextureArena*)((TextureVRAMArea_0203d028*)&textureArenas[7]))->Reset();
     BackgroundLoader::AddLockGlobal();
     UpdateLidSleep_02012de8();
-    ActionTables_02108e10* var16 = GetActionTables_020797dc();
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
 #if defined(jpn)
-    func_0207ab68(var16, var15);
+    func_0207ab68(actionTables, battleAllocator);
 #else
-    arg0->unknown_58_.Reset();
-    func_02079cf8(var16, var15, &arg0->unknown_58_);
+    battleScene->actionTextAllocator_58_.Reset();
+    func_02079cf8(actionTables, battleAllocator, &battleScene->actionTextAllocator_58_);
 #endif
     UpdateLidSleep_02012de8();
 
-    if (LoadFileIntoMemory(data_ov000_02183960, g_fileScratchSpace, &var4)) {
-        GetFileInNarc(g_fileScratchSpace, data_ov000_02183976, &var5, &var6, 0);
-        if (var5 != NULL) {
+    if (LoadFileIntoMemory(data_ov000_02183960, g_fileScratchSpace, &length)) {
+        GetFileInNarc(g_fileScratchSpace, data_ov000_02183976, &defaultBACTData, &defaultBACTSize, 0);
+        if (defaultBACTData != NULL) {
             UpdateLidSleep_02012de8();
-            func_ov000_0216d1c4(arg0->unknown_4_, (Struct_02013fb4*)var5, var6, &arg0->unknown_5724_);
+            func_ov000_0216d1c4(battleScene->pBattleManagerAllocator_4_, (Struct_02013fb4*)defaultBACTData, defaultBACTSize, &battleScene->pFirstBACTEntry_5724_);
         }
     }
-    if (IsLocalWirelessOn_0202b7d8(var14)) {
+    if (IsLocalWirelessOn_0202b7d8(wireless)) {
         func_020d84f4();
     }
 
-    unsigned char* var17 = g_fileScratchSpace;
-    int var18 = 0x30000;
-    InitGPCReadPair_02079a3c(&var0);
-    const char* var19 = data_ov000_02183983;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, var19, var17, &var4, var18, false, 0)) {
-        var17 += var4;
-        var18 -= var4;
+    unsigned char* outputBuffer = g_fileScratchSpace;
+    int outputCapacity = 0x30000;
+    InitGPCReadPair_02079a3c(&reader);
+    const char* gpcFilePath = data_ov000_02183983;
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, gpcFilePath, outputBuffer, &length, outputCapacity, false, 0)) {
+        outputBuffer += length;
+        outputCapacity -= length;
 
-        for (int var20 = 0; var20 < 4; var20++) {
-            if (!IsPartyMemberInBattle_020a35e0(arg0->unknown_2a0_, var20)) {
+        for (int i = 0; i < 4; i++) {
+            if (!IsPartyMemberInBattle_020a35e0(battleScene->pBattleSetup_2a0_, i)) {
                 continue;
             }
-            Struct_ov000_02164fac_5* var21 = (Struct_ov000_02164fac_5*)GetPartyMemberBaseByIndex_0200ff1c(var12, var20);
-            unsigned char* var22;
-            if (var21 == NULL || (var22 = var21->unknown_154_) == NULL) {
+            Struct_ov000_02164fac_5* partyMemberBase = (Struct_ov000_02164fac_5*)GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+            unsigned char* modelMemory;
+            if (partyMemberBase == NULL || (modelMemory = partyMemberBase->pModelMemory_154_) == NULL) {
                 continue;
             }
 
-            SafeAllocator* var23;
+            SafeAllocator* allocator;
             UpdateLidSleep_02012de8();
-            if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)var21)) {
-                var21->unknown_0_.Destroy();
-                if (var21->unknown_1c4_ != NULL) {
-                    sprintf(var1, data_ov000_0218399e, var21->unknown_1c4_[INFO_NAME_ID]);
+            if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)partyMemberBase)) {
+                partyMemberBase->obj3D_0_.Destroy();
+                if (partyMemberBase->pNPCCompanionRecord_1c4_ != NULL) {
+                    sprintf(filename, data_ov000_0218399e, partyMemberBase->pNPCCompanionRecord_1c4_[INFO_NAME_ID]);
                 }
-                var23 = (SafeAllocator*)(var22 + 4);
-                var23->Reset();
-                ((TextureArena*)((TextureVRAMArea_0203d028*)(var22 + 0xcc)))->Reset();
-                ((TextureArena*)((char*)(var22 + 0xcc)))->Restore();
-                LoadFileIntoMemory(var1, g_fileScratchSpace, &var4);
-                var17 = g_fileScratchSpace;
+                allocator = (SafeAllocator*)(modelMemory + 4);
+                allocator->Reset();
+                ((TextureArena*)((TextureVRAMArea_0203d028*)(modelMemory + 0xcc)))->Reset();
+                ((TextureArena*)((char*)(modelMemory + 0xcc)))->Restore();
+                LoadFileIntoMemory(filename, g_fileScratchSpace, &length);
+                outputBuffer = g_fileScratchSpace;
             } else {
-                FormatPartyMemberAnimationName_02072c9c(var20, var7);
-                if (var21->unknown_150_->unknown_49c_.unknown_0_0_ == 1) {
-                    var7[0] = 'w';
+                FormatPartyMemberAnimationName_02072c9c(i, animationName);
+                if (partyMemberBase->pPartyMemberData_150_->unknown_49c_.gender_0_0_ == 1) {
+                    animationName[0] = 'w';
                 }
-                sprintf(var1, data_ov000_021839b8, var7);
-                var23 = (SafeAllocator*)(var22 + 0x52c);
-                DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var17, &var4, var18, var1);
+                sprintf(filename, data_ov000_021839b8, animationName);
+                allocator = (SafeAllocator*)(modelMemory + 0x52c);
+                DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &length, outputCapacity, filename);
             }
 
-            if (var4 != 0) {
-                var21->unknown_0_.RemoveAllAnimationPackages();
-                ((SafeAllocator*)(var22 + 0x52c))->Reset();
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var2);
-                var2.allocator = var23;
-                var2.unk_10 = 1;
-                var2.packageID = 0;
-                var2.unk_8 = var4;
-                var2.fileData = var17;
-                var21->unknown_0_.LoadFromCCHROrCMOTArchive(&var2, NULL);
+            if (length != 0) {
+                partyMemberBase->obj3D_0_.RemoveAllAnimationPackages();
+                ((SafeAllocator*)(modelMemory + 0x52c))->Reset();
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+                loadInfo.allocator = allocator;
+                loadInfo.unk_10 = 1;
+                loadInfo.packageID = 0;
+                loadInfo.unk_8 = length;
+                loadInfo.fileData = outputBuffer;
+                partyMemberBase->obj3D_0_.LoadFromCCHROrCMOTArchive(&loadInfo, NULL);
             }
 
-            SetCombatantBattleState_02049c88(var21, &arg0->unknown_5c3c_[var20]);
+            SetCombatantBattleState_02049c88(partyMemberBase, &battleScene->battleStates_5c3c_[i]);
             UpdateLidSleep_02012de8();
-            if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)var21)) {
-                ((TextureArena*)((char*)(var22 + 0xcc)))->Save();
-                if (var21->unknown_1c4_ != NULL) {
-                    sprintf(var1, data_ov000_021839c0, var21->unknown_1c4_[INFO_NAME_ID]);
+            if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)partyMemberBase)) {
+                ((TextureArena*)((char*)(modelMemory + 0xcc)))->Save();
+                if (partyMemberBase->pNPCCompanionRecord_1c4_ != NULL) {
+                    sprintf(filename, data_ov000_021839c0, partyMemberBase->pNPCCompanionRecord_1c4_[INFO_NAME_ID]);
                 }
-                LoadFileIntoMemory(var1, g_fileScratchSpace, &var4);
-                var17 = g_fileScratchSpace;
+                LoadFileIntoMemory(filename, g_fileScratchSpace, &length);
+                outputBuffer = g_fileScratchSpace;
             } else {
-                var7[0] = 'm';
-                sprintf(var1, data_ov000_021839da, var7);
-                DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var17, &var4, var18, var1);
+                animationName[0] = 'm';
+                sprintf(filename, data_ov000_021839da, animationName);
+                DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &length, outputCapacity, filename);
             }
 
-            if (var4 != 0) {
-                var21->unknown_0_.RemoveAnimationPackageByID(1);
-                ((SafeAllocator*)(var22 + 0x540))->Reset();
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var3);
-                var3.unk_10 = 1;
-                var3.packageID = 1;
-                var3.allocator = (SafeAllocator*)(var22 + 0x540);
-                var3.unk_8 = var4;
-                var3.fileData = var17;
-                var21->unknown_0_.LoadFromCCHROrCMOTArchive(&var3, NULL);
-                if (FindFilesInNarcBySubstring(var17, data_ov000_021839e2, &var8, &var9, 1)) {
-                    func_ov000_0216d1c4((int)(var22 + 0x540), (Struct_02013fb4*)var8, var9, &var10);
-                    func_ov000_02165480(var21, var10);
+            if (length != 0) {
+                partyMemberBase->obj3D_0_.RemoveAnimationPackageByID(1);
+                ((SafeAllocator*)(modelMemory + 0x540))->Reset();
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&extraLoadInfo);
+                extraLoadInfo.unk_10 = 1;
+                extraLoadInfo.packageID = 1;
+                extraLoadInfo.allocator = (SafeAllocator*)(modelMemory + 0x540);
+                extraLoadInfo.unk_8 = length;
+                extraLoadInfo.fileData = outputBuffer;
+                partyMemberBase->obj3D_0_.LoadFromCCHROrCMOTArchive(&extraLoadInfo, NULL);
+                if (FindFilesInNarcBySubstring(outputBuffer, data_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
+                    func_ov000_0216d1c4((int)(modelMemory + 0x540), (Struct_02013fb4*)modelBACTData, modelBACTSize, &firstBACTEntry);
+                    SetCombatantFirstBACTEntry_ov000_02165480(partyMemberBase, firstBACTEntry);
                 }
             }
 
-            var21->unknown_c2_ |= 0x20;
-            var21->unknown_0_.MaybeSetRegularAnimation(data_ov000_021839e8, 0);
-            if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)var21)) {
-                Struct_ov000_02164fac* var24 = func_02053c6c((unsigned char*)var21);
-                if (var24 != NULL) {
-                    var24->unknown_94c_ = 0;
+            partyMemberBase->flags_c2_ |= 0x20;
+            partyMemberBase->obj3D_0_.MaybeSetRegularAnimation(data_ov000_021839e8, 0);
+            if (IsNPCCompanion_02061bd8((PartyMember_0205faf4_11*)partyMemberBase)) {
+                Struct_ov000_02164fac* partyMemberData = func_02053c6c((unsigned char*)partyMemberBase);
+                if (partyMemberData != NULL) {
+                    partyMemberData->tactic_94c_ = 0;
                 }
             }
-            if (IsLocalWirelessOn_0202b7d8(var14)) {
+            if (IsLocalWirelessOn_0202b7d8(wireless)) {
                 func_020d84f4();
             }
         }
@@ -266,21 +266,21 @@ extern "C" ARM void func_ov000_02164fac(Struct_ov000_02164fac_3* arg0) {
 
     BackgroundLoader::RemoveLockGlobal();
     UpdateLidSleep_02012de8();
-    func_ov000_02166a94(arg0);
+    func_ov000_02166a94(battleScene);
 #if defined(jpn)
-    unsigned int var25 = var15->GetMaxPossibleAllocation();
+    unsigned int bufferSize = battleAllocator->GetMaxPossibleAllocation();
 #else
-    unsigned int var25 = 0x26a80;
+    unsigned int bufferSize = 0x26a80;
 #endif
-    void* var26 = var15->Allocate(var25);
-    if (var26 != NULL) {
-        arg0->unknown_44_.CreateTypeA(var26, var25);
+    void* bufferStart = battleAllocator->Allocate(bufferSize);
+    if (bufferStart != NULL) {
+        battleScene->enemyAllocator_44_.CreateTypeA(bufferStart, bufferSize);
     }
-    if (func_ov017_0219e008(var13) == 0) {
-        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)var13->unknown_2cc_))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)arg0->unknown_1bc_));
+    if (func_ov017_0219e008(gameResources) == 0) {
+        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)gameResources->unknown_2cc_))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)battleScene->enemyTextureArena_1bc_));
     } else {
-        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)&var11[7]))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)arg0->unknown_1bc_));
+        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)&textureArenas[7]))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)battleScene->enemyTextureArena_1bc_));
     }
-    var0.Reset();
-    ZeroDestroyGPCPointer(&var0.pGPCFile);
+    reader.Reset();
+    ZeroDestroyGPCPointer(&reader.pGPCFile);
 }

@@ -50,7 +50,7 @@ extern "C" void UpdateLidSleep_02012de8();
 extern "C" void func_ov000_02164280(void*);
 extern "C" void func_ov000_02166e5c(void*);
 extern "C" void SwitchFieldToBattle_ov000_021643d4(void*);
-extern "C" void func_ov000_02164fac(void*);
+extern "C" void LoadBattleResources_ov000_02164fac(void*);
 extern "C" void func_ov000_02165490(void*);
 extern "C" void func_ov000_02166880(unsigned char*);
 extern "C" void func_ov000_02166978(void*);
@@ -132,7 +132,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     UpdateLidSleep_02012de8();
     SwitchFieldToBattle_ov000_021643d4(battleScene);
     UpdateLidSleep_02012de8();
-    func_ov000_02164fac(battleScene);
+    LoadBattleResources_ov000_02164fac(battleScene);
     UpdateLidSleep_02012de8();
     func_ov000_02165490(battleScene);
     UpdateLidSleep_02012de8();
