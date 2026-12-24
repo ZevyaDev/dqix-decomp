@@ -12,7 +12,7 @@ struct Struct_02000c9c_30 {
 #else
     char unknown1_0_[0x150];
 #endif
-    unsigned char* unknown_150_;
+    unsigned char* pPartyMemberData_150_;
 };
 
 struct Struct_ov000_02156e30 {
@@ -35,7 +35,7 @@ extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, in
 extern "C" float GetCombatantBlockChance_ov000_02156118(struct Random* battle, int combatantIndex);
 
 static inline unsigned char* inline_ov000_02156cc4(GameObject* arg0) {
-    return ((Struct_02000c9c_30*)arg0)->unknown_150_;
+    return ((Struct_02000c9c_30*)arg0)->pPartyMemberData_150_;
 }
 
 static inline int inline_ov000_02156cc4_2(int arg0) {

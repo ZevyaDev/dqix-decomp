@@ -11,16 +11,16 @@ struct Struct_ov031_022394b4 {
     unsigned char unknown_13b0_[0x10];
     void* unknown_13c0_;
 };
-struct Struct_ov031_02290d18_8 { void* unknown_0_; Struct_ov031_022394b4* unknown_4_; };
+struct Struct_ov031_02290d18_8 { void* unknown_0_; Struct_ov031_022394b4* pWirelessSession_4_; };
 extern struct Struct_ov031_02290d18_8 data_ov031_02290d18;
 
 // USA: func_ov031_022394b4
 extern "C" ARM int func_ov031_022394b4(void) {
     func_ov031_02239368(3);
-    Struct_ov031_022394b4* var0 = data_ov031_02290d18.unknown_4_;
+    Struct_ov031_022394b4* var0 = data_ov031_02290d18.pWirelessSession_4_;
     unsigned int var1 = var0->unknown_13ac_((void*)((char*)var0 + 0x13c0), var0);
     int var2 = func_020d68dc((int)func_ov031_02239518, var1,
-                                          (void*)((char*)data_ov031_02290d18.unknown_4_ + 0x13c0));
+                                          (void*)((char*)data_ov031_02290d18.pWirelessSession_4_ + 0x13c0));
     if (var2 == 2) {
         return 1;
     }

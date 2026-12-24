@@ -33,7 +33,7 @@ struct Struct_0200d958_3 {
 
 struct Struct_0200dbf8 {
     char* unknown_0_;
-    char* unknown_4_;
+    char* pUnwindData_4_;
     char* unknown_8_;
     void* unknown_c_;
     void* unknown_10_;
@@ -200,7 +200,7 @@ extern "C" ARM unsigned char func_0200dbf8(Struct_0200dbf8_2* arg0) {
     for (;;) {
         if ((var0 = arg0->unknown_0_.unknown_8_) == 0 || ((var1 = *var0) & 0x80) != 0) {
             func_0200dad4(func_0200f1a0(&arg0->unknown_18_, &arg0->unknown_0_), &arg0->unknown_0_);
-            if (arg0->unknown_0_.unknown_4_ == 0)
+            if (arg0->unknown_0_.pUnwindData_4_ == 0)
                 return 0xff;
             func_0200f1fc(&arg0->unknown_18_, &arg0->unknown_0_);
             if (arg0->unknown_0_.unknown_8_ != 0)

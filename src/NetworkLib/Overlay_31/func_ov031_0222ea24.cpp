@@ -30,9 +30,9 @@ struct Struct_ov031_02290ca0 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short scrollY_4_;
     unsigned short unknown_6_;
-    Struct_ov031_0222ea24_2* unknown_8_;
+    Struct_ov031_0222ea24_2* pWork_8_;
 };
 extern Struct_ov031_02290ca0 gConnectionSettingsPage_ov031_02290ca0;
 extern signed char data_ov031_02249034[];
@@ -58,9 +58,9 @@ extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 // USA: func_ov031_0222ea24
 extern "C" ARM void func_ov031_0222ea24() {
     Struct_ov031_0222ea24_3* var0 = GetEditedConnectionSettings_ov031_02235c70();
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_ = AllocateZeroedMemory_ov031_0223cf4c(0x48, 4);
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_43_ = var0->unknown_f6_;
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_42_ = 12;
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_ = AllocateZeroedMemory_ov031_0223cf4c(0x48, 4);
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_43_ = var0->unknown_f6_;
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_ = 12;
     func_ov031_0222ee34();
     func_ov031_0222ec20();
     if (gConnectionSettingsPage_ov031_02290ca0.unknown_1_ == 0) {
@@ -70,26 +70,26 @@ extern "C" ARM void func_ov031_0222ea24() {
     }
     ShowStepIndicator_ov031_02223518(1);
     func_ov031_02223a0c();
-    int var1 = gConnectionSettingsPage_ov031_02290ca0.unknown_4_ * 55;
+    int var1 = gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ * 55;
     int var2 = var1 / 145;
     func_ov031_022350bc(2, 0x55, 0xf1, 0x41, var2);
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_ = OpenScreenTextLayer_ov031_0223c560(0, 1);
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_14_ = OpenScreenTextLayer_ov031_0223c560(0, 1);
     int var3 = 0;
     do {
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_18_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x29);
+        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[var3] = CreateSpriteOAMEntry_ov031_0223be44(0, 0x29);
     } while (++var3 < 7);
     switch (var0->unknown_e7_) {
     case 1:
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ = CreateSpriteOAMEntry_ov031_0223be44(0, 0x50);
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ = (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ & ~0xc00) | 0xc00;
+        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_ = CreateSpriteOAMEntry_ov031_0223be44(0, 0x50);
+        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_->unknown_4_ = (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_->unknown_4_ & ~0xc00) | 0xc00;
         break;
     case 2:
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ = CreateSpriteOAMEntry_ov031_0223be44(0, 0x51);
-        gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ = (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_->unknown_4_ & ~0xc00) | 0xc00;
+        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_ = CreateSpriteOAMEntry_ov031_0223be44(0, 0x51);
+        gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_->unknown_4_ = (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_->unknown_4_ & ~0xc00) | 0xc00;
         break;
     }
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_3c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02230778, 0, 0x6e);
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_0_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02230cd8, 0, 0x78);
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_3c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02230778, 0, 0x6e);
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_0_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02230cd8, 0, 0x78);
     func_ov031_0222f9ec();
     func_ov031_022307fc();
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222ee70);

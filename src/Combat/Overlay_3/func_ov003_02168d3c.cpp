@@ -47,9 +47,9 @@ struct Struct_ov003_02168d3c {
 };
 struct Struct_ov003_02168d3c_2 {
     char unknown_0_[Enum_ov003_02168d3c_2464-8];
-    int unknown_998_;
+    int isOpen_998_;
     int unknown_99c_;
-    int unknown_9a0_;
+    int messageState_9a0_;
     char unknown_9a4_[Enum_ov003_02168d3c_6574-Enum_ov003_02168d3c_2464-4];
     unsigned char unknown_19ae_;
 };
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov003_02168d3c(Struct_ov003_02168d3c* arg0, void* arg1,
     GameState* var0=GameState::GetInstance();
     Struct_ov003_02168d3c_2* var1=(Struct_ov003_02168d3c_2*)GetMessageWindow_020421a0();
     Struct_ov003_02168d3c_3* var2=(Struct_ov003_02168d3c_3*)GetParty_02010828(var0);
-    if(var1->unknown_9a0_==3) var1->unknown_19ae_=0;
+    if(var1->messageState_9a0_==3) var1->unknown_19ae_=0;
     if(arg0->unknown_4e8_==0) {
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_e4_,1,1);
         if(arg2==0x3f2) {
@@ -130,7 +130,7 @@ extern "C" ARM void func_ov003_02168d3c(Struct_ov003_02168d3c* arg0, void* arg1,
         inline_ov003_02168d3c(var1,var18);
         arg0->unknown_4e8_++;
     } else if(arg0->unknown_4e8_==1) {
-        if(var1->unknown_9a0_==3) {
+        if(var1->messageState_9a0_==3) {
             func_ov003_02169c3c(arg0);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_e4_,0,0);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_e4_,2,0);
@@ -209,6 +209,6 @@ extern "C" ARM void func_ov003_02168d3c(Struct_ov003_02168d3c* arg0, void* arg1,
             arg0->unknown_4e8_=1;
         }
     } else if(arg0->unknown_4e8_==3) {
-        if(var1->unknown_998_==0) { arg0->unknown_4ec_=6; arg0->unknown_4e8_=0; }
+        if(var1->isOpen_998_==0) { arg0->unknown_4ec_=6; arg0->unknown_4e8_=0; }
     }
 }

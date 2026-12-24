@@ -6,7 +6,7 @@ extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatant
 
 struct Struct_ov024_021e94c4 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int pBattle_10_;
 };
 
 struct Struct_ov024_021e94c4_2 {
@@ -21,7 +21,7 @@ struct Struct_ov024_021e94c4_2 {
 extern "C" ARM int func_ov024_021e94c4(Struct_ov024_021e94c4* arg0, int arg1,
     Struct_ov024_021e94c4_2* arg2, int arg3, signed char arg4,
     unsigned char arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID(arg0->unknown_10_, arg1);
+    GameObject* var0 = GetCombatantByID(arg0->pBattle_10_, arg1);
     if (!var0) return 0;
     if (arg5 != 0) {
         if (arg3 == 0) {
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov024_021e94c4(Struct_ov024_021e94c4* arg0, int arg1,
     }
     if (arg3 == 1) {
         if (arg6 != 0) return 0x1f;
-        if (*(unsigned char*)(arg0->unknown_10_ + 0x8e95) != 0 ||
+        if (*(unsigned char*)(arg0->pBattle_10_ + 0x8e95) != 0 ||
             (int)*((unsigned char*)var0->currentStats_ + 0x4f) <= 0) {
 #if defined(jpn)
             return 0x1b;

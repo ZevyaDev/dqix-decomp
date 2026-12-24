@@ -2,10 +2,10 @@
 
 struct Struct_0204e038 {
     char unknown_0_[8];
-    unsigned char* unknown_8_;
+    unsigned char* pCharacterData_8_;
     char unknown_c_[0xa8 - 0xc];
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
 };
 
 // USA: func_0204e038
@@ -18,15 +18,15 @@ extern "C" ARM void func_0204e038(Struct_0204e038* arg0, unsigned char* arg1, sh
     if (arg1 == NULL) {
         return;
     }
-    short var5 = arg0->unknown_a8_;
-    short var6 = arg0->unknown_aa_;
+    short var5 = arg0->width_a8_;
+    short var6 = arg0->height_aa_;
     var2 = 0;
     for (var3 = 0; var3 < arg5; var3++) {
         short var7 = arg3 + var3;
         short var8 = (var7 & 7) << 2;
         var1 = var7 >> 3;
         bool var9 = var1 >= 0 && var1 < var6;
-        var1 *= arg0->unknown_a8_;
+        var1 *= arg0->width_a8_;
         for (var4 = 0; var4 < arg4; var4++) {
             if (var9 && (*arg1 & (1 << var2))) {
                 int var10 = (short)(arg2 + var4);
@@ -36,7 +36,7 @@ extern "C" ARM void func_0204e038(Struct_0204e038* arg0, unsigned char* arg1, sh
                 bool var13 = var12 | var9;
                 if (var13) {
                     short var14 = var8 + (var0 + var1) * 32 + (var11 >> 1);
-                    unsigned char* var15 = arg0->unknown_8_;
+                    unsigned char* var15 = arg0->pCharacterData_8_;
                     if (var10 & 1) {
                         var15[var14] &= 0x0f;
                         var15[var14] |= arg6;

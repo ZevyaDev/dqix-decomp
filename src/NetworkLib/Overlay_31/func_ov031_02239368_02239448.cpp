@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_02290d18_6 { void* unknown_0_; void* unknown_4_; };
+struct Struct_ov031_02290d18_6 { void* unknown_0_; void* pWirelessSession_4_; };
 extern struct Struct_ov031_02290d18_6 data_ov031_02290d18;
 
 extern "C" void func_ov031_022393e4(int arg0);
@@ -16,7 +16,7 @@ extern "C" ARM void func_ov031_02239448(unsigned short* arg0) {
 		func_ov031_02239368(9);
 		return;
 	}
-	if (*(int*)((char*)data_ov031_02290d18.unknown_4_ + 0x1000 + 0x3ac) != 0) {
+	if (*(int*)((char*)data_ov031_02290d18.pWirelessSession_4_ + 0x1000 + 0x3ac) != 0) {
 		if (func_ov031_022394b4() == 0) {
 			func_ov031_02239368(9);
 		}

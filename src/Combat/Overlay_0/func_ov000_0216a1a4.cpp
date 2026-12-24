@@ -6,7 +6,7 @@ extern "C" void AppendBACTCommand_ov000_02169b78(void*);
 
 struct Struct_ov000_02184264_7 {
 	unsigned char unknown_0_[8];
-	SafeAllocator* unknown_8_;
+	SafeAllocator* pAllocator_8_;
 };
 extern struct Struct_ov000_02184264_7 gBACTParseState_ov000_02184264;
 
@@ -21,7 +21,7 @@ struct Struct_ov000_0216a1a4 {
 
 // USA: AppendBACTWaitCommand_ov000_0216a1a4
 extern "C" ARM int AppendBACTWaitCommand_ov000_0216a1a4(struct Struct_0201c1c8* params, int numParams) {
-	struct Struct_ov000_0216a1a4* var0 = (struct Struct_ov000_0216a1a4*)gBACTParseState_ov000_02184264.unknown_8_->Allocate(0x10);
+	struct Struct_ov000_0216a1a4* var0 = (struct Struct_ov000_0216a1a4*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x10);
 	var0->unknown_0_ = 8;
 	var0->unknown_8_ = ((Script::Parameter*)params)->ToInt();
 	var0->unknown_c_ = 0;

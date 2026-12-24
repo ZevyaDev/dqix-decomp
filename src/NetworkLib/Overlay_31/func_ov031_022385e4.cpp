@@ -2,9 +2,9 @@
 
 struct Struct_ov031_02226d48;
 struct Struct_ov031_022385e4 {
-    void* unknown_0_;
+    void* pBackgroundSprite_0_;
     void* unknown_4_;
-    void* unknown_8_[2];
+    void* buttonSprites_8_[2];
     Struct_ov031_02226d48* unknown_10_;
     void* unknown_14_;
     unsigned char unknown_18_[4];
@@ -24,12 +24,12 @@ extern "C" void FreeAndClearPointer_ov031_0223cf70(Struct_ov031_022385e4**);
 // USA: func_ov031_022385e4
 extern "C" ARM void func_ov031_022385e4(int arg0) {
     REG_DISPLAY_CONTROL &= ~0xe000;
-    FreeSprite_ov031_0223ba20(gDialog_ov031_02290d10->unknown_0_);
+    FreeSprite_ov031_0223ba20(gDialog_ov031_02290d10->pBackgroundSprite_0_);
     FreeSprite_ov031_0223ba20(gDialog_ov031_02290d10->unknown_4_);
     int var0 = 0;
     if (var0 < data_ov031_02249394[gDialog_ov031_02290d10->unknown_1c_]) do {
-        if (gDialog_ov031_02290d10->unknown_8_[var0] != 0)
-            FreeSprite_ov031_0223ba20(gDialog_ov031_02290d10->unknown_8_[var0]);
+        if (gDialog_ov031_02290d10->buttonSprites_8_[var0] != 0)
+            FreeSprite_ov031_0223ba20(gDialog_ov031_02290d10->buttonSprites_8_[var0]);
         var0++;
     } while (var0 < data_ov031_02249394[gDialog_ov031_02290d10->unknown_1c_]);
     func_ov031_0223c534(gDialog_ov031_02290d10->unknown_10_);

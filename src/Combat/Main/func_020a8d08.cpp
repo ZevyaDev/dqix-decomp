@@ -23,7 +23,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 struct Struct_020a8d08 {
     Object3D unknown_0_;
     short unknown_ac_;
-    short unknown_ae_;
+    short targetFacing_ae_;
     char unknown_b0_[0xc1 - 0xb0];
     unsigned char unknown_c1_;
 };
@@ -69,7 +69,7 @@ extern "C" ARM void func_020a8d08(struct Struct_020a8d08_2* arg0, unsigned char 
         func_ov017_021d2c34(arg1, 0x1f, 0);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x402);
     } else {
-        SetFacingInstantly_02033874((struct Struct_02033834*)var1, var1->unknown_ae_ + arg0->unknown_8_);
+        SetFacingInstantly_02033874((struct Struct_02033834*)var1, var1->targetFacing_ae_ + arg0->unknown_8_);
         if (var1->unknown_0_.unknown_4_ == var2->unknown_4_) {
             arg0->unknown_8_ -= 40;
         }

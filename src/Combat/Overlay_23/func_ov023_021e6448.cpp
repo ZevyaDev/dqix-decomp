@@ -39,7 +39,7 @@ struct Struct_ov023_021e6448_4 {
     char unknown_150_[0x1371 - 0xac - sizeof(Struct_ov023_021e6448_3)];
 #endif
 
-    unsigned char unknown_1371_;
+    unsigned char activeWindowId_1371_;
 #if defined(jpn)
     char unknown_1342_[0x1360 - 0x1342];
 #else
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov023_021e6448(Struct_ov023_021e6448_4* arg0) {
     if (g_touchInput.pressed_ != 0) {
         int var0, var1;
         g_touchInput.GetTouchPoint(&var0, &var1);
-        Struct_ov023_021e6448* var2 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->unknown_ac_, arg0->unknown_1371_);
+        Struct_ov023_021e6448* var2 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->unknown_ac_, arg0->activeWindowId_1371_);
         if (var2 != NULL) {
             short var3 = var2->unknown_ac_;
             short var4 = var2->unknown_ae_;

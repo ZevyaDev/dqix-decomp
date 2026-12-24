@@ -28,7 +28,7 @@ struct Struct_ov000_02179194_3 {
     short unknown_a4_;
     short unknown_a6_;
     short unknown_a8_;
-    short unknown_aa_;
+    short textY_aa_;
     short unknown_ac_;
     short unknown_ae_;
     unsigned char unknown_b0_;
@@ -44,7 +44,7 @@ struct Struct_ov000_02179194_5 {
 #else
     unsigned char unknown1_0_[0x5c];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 struct MessageWindow_020465c0;
 struct TextWindowManager_0205d81c;
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
 #endif
     if (!arg1) return;
     int var3 = arg1->unknown_1e_;
-    char* var4 = GetMessageWindow_020421a0()->unknown_5c_;
+    char* var4 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
     memset(var4, 0, 0x800);
 #else
@@ -145,9 +145,9 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
         var11->unknown_a6_ = var13 >> 3;
         var11->unknown_a8_ = 7;
 #if defined(jpn)
-        var11->unknown_aa_ = 8;
+        var11->textY_aa_ = 8;
 #else
-        var11->unknown_aa_ = 6;
+        var11->textY_aa_ = 6;
 #endif
         var11->unknown_ac_ = 10;
         var11->unknown_ae_ = 14;

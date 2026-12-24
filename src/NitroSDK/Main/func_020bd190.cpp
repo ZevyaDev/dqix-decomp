@@ -28,9 +28,9 @@ struct Struct_020bd190_2 {
     int unknown_30_;
     NitroVM unknown_34_;
     char unknown_7c_[8];
-    void* unknown_84_;
+    void* pFileTable_84_;
     void* unknown_88_;
-    void* unknown_8c_;
+    void* pRecordLists_8c_;
     long unknown_90_;
 };
 
@@ -48,27 +48,27 @@ extern "C" ARM int func_020bd190(Struct_020bd190_2* arg0, Struct_020bbf84_2* arg
         return 0;
 
     if (arg1 != NULL) {
-        arg0->unknown_8c_ = func_020bda58(arg1, arg0->unknown_0_.unknown_1c_, (Type_020bbf84)func_020bd8f0, (int)arg0, 0);
-        if (arg0->unknown_8c_ == NULL)
+        arg0->pRecordLists_8c_ = func_020bda58(arg1, arg0->unknown_0_.unknown_1c_, (Type_020bbf84)func_020bd8f0, (int)arg0, 0);
+        if (arg0->pRecordLists_8c_ == NULL)
             return 0;
 
         var0 = NitroVM_Seek(&arg0->unknown_34_, (long)arg0->unknown_0_.unknown_18_, 0);
         if (!var0)
             return 0;
 
-        var1 = NitroVM_ReadSync(&arg0->unknown_34_, arg0->unknown_8c_, (long)arg0->unknown_0_.unknown_1c_);
+        var1 = NitroVM_ReadSync(&arg0->unknown_34_, arg0->pRecordLists_8c_, (long)arg0->unknown_0_.unknown_1c_);
         if (var1 != arg0->unknown_0_.unknown_1c_)
             return 0;
 
-        arg0->unknown_84_ = func_020bda58(arg1, arg0->unknown_0_.unknown_24_, (Type_020bbf84)func_020bd8fc, (int)arg0, 0);
-        if (arg0->unknown_84_ == NULL)
+        arg0->pFileTable_84_ = func_020bda58(arg1, arg0->unknown_0_.unknown_24_, (Type_020bbf84)func_020bd8fc, (int)arg0, 0);
+        if (arg0->pFileTable_84_ == NULL)
             return 0;
 
         var0 = NitroVM_Seek(&arg0->unknown_34_, (long)arg0->unknown_0_.unknown_20_, 0);
         if (!var0)
             return 0;
 
-        var1 = NitroVM_ReadSync(&arg0->unknown_34_, arg0->unknown_84_, (long)arg0->unknown_0_.unknown_24_);
+        var1 = NitroVM_ReadSync(&arg0->unknown_34_, arg0->pFileTable_84_, (long)arg0->unknown_0_.unknown_24_);
         if (var1 != arg0->unknown_0_.unknown_24_)
             return 0;
 

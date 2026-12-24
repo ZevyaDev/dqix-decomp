@@ -47,9 +47,9 @@ struct Struct_ov003_0216f474_2 {
 #else
     char unknown1_0_[0x998];
 #endif
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[4];
-    int unknown_9a0_;
+    int messageState_9a0_;
 };
 
 struct Struct_ov003_0216f474_3 {
@@ -184,7 +184,7 @@ extern "C" ARM void func_ov003_0216f474(Struct_ov003_0216f474_4 *arg0) {
 #endif
         if (var7->unknown_c_4_ == 9 || var7->unknown_c_4_ == 0xa) {
             REGION_NOTIFY(arg0, 0x25, var7);
-            var1->unknown_998_   = 1;
+            var1->isOpen_998_   = 1;
             Struct_ov003_0216f474_3 var8 = *var7;
             func_02098970((Struct_02098970 *) (var0 + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) var7);
             func_ov003_02170898(arg0);
@@ -202,11 +202,11 @@ extern "C" ARM void func_ov003_0216f474(Struct_ov003_0216f474_4 *arg0) {
             int var10 = func_02098eac((Struct_02098eac *) (var0 + Enum_ov003_0216f474_2112));
             if (var9 + var10 >= 6) {
                 REGION_NOTIFY(arg0, 0x21, var7);
-                var1->unknown_998_ = 1;
+                var1->isOpen_998_ = 1;
                 arg0->unknown_2_    = 0x64;
             } else {
                 REGION_NOTIFY(arg0, 0x23, var7);
-                var1->unknown_998_ = 1;
+                var1->isOpen_998_ = 1;
                 if (var10 > var9) {
                     var7->unknown_c_4_ = 9;
                 } else {
@@ -227,7 +227,7 @@ extern "C" ARM void func_ov003_0216f474(Struct_ov003_0216f474_4 *arg0) {
 #else
         func_ov003_02170960(arg0, 0x26, arg0->unknown_f4_[(arg0->unknown_0_ - 1) * 8 + arg0->unknown_6_]);
 #endif
-        var1->unknown_998_ = 1;
+        var1->isOpen_998_ = 1;
         arg0->unknown_2_    = 0x65;
     } else if (var2 == 4) {
         if (arg0->unknown_20_ & 2) {
@@ -264,7 +264,7 @@ extern "C" ARM void func_ov003_0216f474(Struct_ov003_0216f474_4 *arg0) {
             }
         }
     } else if (var2 == 0x64) {
-        if (var1->unknown_9a0_ == 0 && var1->unknown_998_ == 0) {
+        if (var1->messageState_9a0_ == 0 && var1->isOpen_998_ == 0) {
             if (arg0->unknown_20_ & 8) {
                 arg0->unknown_7_ = -1;
                 arg0->unknown_20_ &= ~8;
@@ -277,7 +277,7 @@ extern "C" ARM void func_ov003_0216f474(Struct_ov003_0216f474_4 *arg0) {
             }
         }
     } else if (var2 == 0x65) {
-        if (var1->unknown_9a0_ != 0 || var1->unknown_998_ != 0) {
+        if (var1->messageState_9a0_ != 0 || var1->isOpen_998_ != 0) {
             return;
         }
         {

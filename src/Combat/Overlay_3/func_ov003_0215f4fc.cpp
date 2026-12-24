@@ -16,7 +16,7 @@ struct Struct_ov003_0215f4fc_2 {
 
 struct Struct_ov003_0215f4fc_3 {
     int unknown_0_;
-    Struct_ov003_0215f4fc_2* unknown_4_;
+    Struct_ov003_0215f4fc_2* pKeyList_4_;
 };
 
 // USA: func_ov003_0215f4fc
@@ -26,8 +26,8 @@ extern "C" ARM Struct_ov003_0215f4fc* func_ov003_0215f4fc(Struct_ov003_0215f4fc_
     short var2;
     short var3;
     var0 = strlen(arg1);
-    var3 = arg0->unknown_4_->unknown_6_;
-    var1 = arg0->unknown_4_->unknown_0_;
+    var3 = arg0->pKeyList_4_->unknown_6_;
+    var1 = arg0->pKeyList_4_->unknown_0_;
     for (var2 = 0; var2 < var3; var2++, var1++) {
         if (var1->unknown_4_ != 0 && memcmp(var1->unknown_4_, arg1, var0) == 0) {
             return var1;

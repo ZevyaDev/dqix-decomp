@@ -26,7 +26,7 @@ struct Struct_020de888_2 {
         unsigned int unknown_0_;
         struct Struct_020de888 unknown1_0_;
     } unknown_8_;
-    void* unknown_c_;
+    void* pEntries_c_;
     void* unknown_10_;
 };
 
@@ -44,12 +44,12 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
         var0 = func_020de7a4((Struct_020de714_3*)arg0);
         var1 = arg0->unknown_8_.unknown1_0_.unknown_0_0_;
         if (var0 != 0)
-            arg0->unknown_c_ = arg1->Allocate(var0);
+            arg0->pEntries_c_ = arg1->Allocate(var0);
         else
-            arg0->unknown_c_ = 0;
+            arg0->pEntries_c_ = 0;
         arg0->unknown_10_ = (var1 != 0) ? arg1->Allocate(var1) : 0;
-        if (arg0->unknown_c_ != 0) {
-            memcpy(arg0->unknown_c_, (char*)arg2 + 0xc, var0);
+        if (arg0->pEntries_c_ != 0) {
+            memcpy(arg0->pEntries_c_, (char*)arg2 + 0xc, var0);
         }
         if (arg0->unknown_10_ != 0) {
             memcpy(arg0->unknown_10_, (char*)arg2 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);

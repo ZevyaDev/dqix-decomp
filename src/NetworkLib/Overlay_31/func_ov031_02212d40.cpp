@@ -24,7 +24,7 @@ struct Struct_ov031_0224e5c4_2 {
     void* unknown_0_;
     void* unknown_4_;
     void* unknown_8_;
-    void* unknown_c_;
+    void* pConnectionControl_c_;
     void* unknown_10_;
 };
 
@@ -34,10 +34,10 @@ extern Struct_ov031_0224e5c4_2 gWifiConnectionBuffers_ov031_0224e5c4;
 extern "C" ARM int func_ov031_02212d40(Struct_ov031_02212d40* arg0) {
     Struct_ov031_0224e5c4_2* var0 = &gWifiConnectionBuffers_ov031_0224e5c4;
     void* var1 = (void*)((int (*)(int, int))arg0->unknown_0_)(1, 0x24);
-    var0->unknown_c_ = var1;
+    var0->pConnectionControl_c_ = var1;
     func_020ca3ec(0, var1, 0x24);
 
-    void* var2 = var0->unknown_c_;
+    void* var2 = var0->pConnectionControl_c_;
     *(void**)var2 = arg0->unknown_0_;
     *(void**)((char*)var2 + 4) = arg0->unknown_4_;
     *((unsigned char*)var2 + 9) = 1;

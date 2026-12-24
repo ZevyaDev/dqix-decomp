@@ -26,7 +26,7 @@ struct Struct_ov001_02161ab8_3 {
 #else
     char unknown1_134_[0x150 - 0x134];
 #endif
-    Struct_ov001_02161ab8_2* unknown_150_;
+    Struct_ov001_02161ab8_2* pPartyMemberData_150_;
 };
 
 struct Struct_ov001_02161ab8_4 {
@@ -99,7 +99,7 @@ extern "C" ARM int func_ov001_02161ab8(char* arg0, int arg1) {
         Struct_ov001_02161ab8_3* var9 = (Struct_ov001_02161ab8_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, var3->unknown_2_);
         if (var9 == NULL) return 0;
         var6 = var3->unknown_2_;
-        Struct_ov001_02161ab8_2* var10 = var9->unknown_150_;
+        Struct_ov001_02161ab8_2* var10 = var9->pPartyMemberData_150_;
         int var11;
         if (var10 != NULL) {
             var11 = var10->unknown_56b_4_ != 0;

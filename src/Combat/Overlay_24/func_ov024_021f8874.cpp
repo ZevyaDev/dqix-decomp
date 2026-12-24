@@ -8,7 +8,7 @@ struct Struct_ov024_021f8874_3 {
 };
 struct Struct_ov024_021f8874 {
     char unknown_0_[0x4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x138 - 0x6];
     struct Struct_ov024_021f8874_3* unknown_138_;
 };
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov024_021f8874(struct Struct_ov024_021f8874_2* arg0, str
     if (!arg1) return 0;
     if (arg1->unknown_b_3_ == 0) return 0;
     int var0 = 0;
-    short var1 = arg2->unknown_4_;
+    short var1 = arg2->objectIndex_4_;
     if (var1 >= 0 && var1 <= 3) {
         var0 = 1;
     }

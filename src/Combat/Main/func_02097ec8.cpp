@@ -12,7 +12,7 @@ enum { Enum_02097ec8_2404 = 0x964 };
 
 struct Struct_02054280;
 struct Struct_02097ec8;
-struct Struct_0208fa8c { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short unknown_2_; };
 struct Struct_02097ec8_2 {
     char unknown_0_[0x1b3c];
     unsigned int unknown_1b3c_;
@@ -42,7 +42,7 @@ static inline char& inline_0203d028_5(GameResources* arg0, int arg1) {
 // USA: func_02097ec8
 extern "C" ARM void func_02097ec8(Struct_02097ec8_2* arg0) {
     Struct_0208fa8c* var0 = GetZone3D_02012fe4();
-    int var1 = var0->unknown_0_;
+    int var1 = var0->zoneId_0_;
     int var2 = var0->unknown_2_;
     if (!IsQuestersRestZone_020981e4((int)arg0, var1) &&
         !IsQuestersRestZone_020981e4((int)arg0, var2)) return;

@@ -8,9 +8,9 @@ struct Struct_0203a974
     int unknown_30_;
     NitroVM unknown_34_;
     NitroFileAccessor unknown_7c_;
-    void* unknown_84_;
+    void* pFileTable_84_;
     unsigned int unknown_88_;
-    void* unknown_8c_;
+    void* pRecordLists_8c_;
     unsigned int unknown_90_;
 };
 
@@ -20,8 +20,8 @@ extern "C" int func_020bd190(struct Struct_0203a974* arg0, int arg1, int arg2);
 // USA: func_020bd110
 extern "C" ARM int func_020bd110(struct Struct_0203a974* arg0, const char* arg1, int arg2, int arg3)
 {
-    arg0->unknown_8c_ = 0;
-    arg0->unknown_84_ = 0;
+    arg0->pRecordLists_8c_ = 0;
+    arg0->pFileTable_84_ = 0;
     arg0->unknown_88_ = 0;
     arg0->unknown_90_ = 0;
 

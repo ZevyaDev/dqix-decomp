@@ -25,7 +25,7 @@ struct Struct_02048e2c {
     char unknown_50_[0x6e];
     unsigned char unknown_be_;
     char unknown_bf_[0x7d];
-    Struct_02048e2c_2* unknown_13c_;
+    Struct_02048e2c_2* pBattleState_13c_;
 };
 
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
@@ -54,12 +54,12 @@ static inline CellPosition_02048cf0 inline_02048e2c_2(const int& arg0) {
 
 // USA: func_02048f64
 extern "C" ARM void func_02048f64(Struct_02048e2c* arg0) {
-    if (!(arg0->unknown_13c_->unknown_20_ & 0x10)) {
+    if (!(arg0->pBattleState_13c_->unknown_20_ & 0x10)) {
         return;
     }
     fix32_t var0;
     GameState* var1            = GameState::GetInstance();
-    Struct_02048e2c_2* var2 = arg0->unknown_13c_;
+    Struct_02048e2c_2* var2 = arg0->pBattleState_13c_;
     int var3                = var2->unknown_34_;
     unsigned char* var4     = var2->unknown_24_;
     if (var3 == 0) {
@@ -142,7 +142,7 @@ extern "C" ARM void func_02048f64(Struct_02048e2c* arg0) {
         var25 = func_ov025_021ee488(var6, var11, var5 + var21);
     } else {
         var25 = var6[var20];
-        if (IsCombatantOnBattlefield_02049ee8((unsigned char*)arg0) && (arg0->unknown_13c_->unknown_20_ & 0x40)) {
+        if (IsCombatantOnBattlefield_02049ee8((unsigned char*)arg0) && (arg0->pBattleState_13c_->unknown_20_ & 0x40)) {
             func_02049520((Struct_02048f64_3*)arg0);
             func_02049a74((Struct_02048f64*)arg0);
         }

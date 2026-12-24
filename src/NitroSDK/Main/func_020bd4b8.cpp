@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-struct Struct_020bd4b8_2 { char unknown_0_[0x8c]; unsigned char* unknown_8c_; };
+struct Struct_020bd4b8_2 { char unknown_0_[0x8c]; unsigned char* pRecordLists_8c_; };
 extern struct Struct_020bd4b8_2* gCurrentSoundArchive_02110370;
 
 struct Struct_020bd4b8 { int unknown_0_; int unknown_4_[1]; };
 
 // USA: func_020bd4b8
 extern "C" ARM void* func_020bd4b8(int arg0) {
-    unsigned char* var0 = gCurrentSoundArchive_02110370->unknown_8c_;
+    unsigned char* var0 = gCurrentSoundArchive_02110370->pRecordLists_8c_;
     int var1 = *(int*)(var0 + 0xc);
     var0 = (var1 == 0) ? 0 : var0 + var1;
     if (var0 == 0) return 0;

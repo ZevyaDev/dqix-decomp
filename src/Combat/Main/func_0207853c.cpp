@@ -53,7 +53,7 @@ extern "C" void func_ov017_021c95ec(int arg0, int arg1, int arg2, int arg3, int 
 struct Struct_0207853c_2 {
     char unknown_0_[0x2];
     short unknown_2_;
-    short unknown_4_;
+    short objectIndex_4_;
     unsigned short unknown_6_;
     char unknown_8_[0x3c];
     int unknown_44_; int unknown_48_; int unknown_4c_;
@@ -82,7 +82,7 @@ extern "C" ARM int func_0207853c(struct Struct_0207853c_2* arg0) {
     if (IsLocalWirelessOn_0202b7d8((int*)var0) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0) == 0) {
         int var4 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
         int var5 = arg0->unknown_2_;
-        int var6 = (arg0->unknown_4_ - 0x70) % 0xc;
+        int var6 = (arg0->objectIndex_4_ - 0x70) % 0xc;
         if (var6 >= 0 && var6 < 0xc) {
             struct Struct_0207853c var7;
             __clear(&var7, 0xc);

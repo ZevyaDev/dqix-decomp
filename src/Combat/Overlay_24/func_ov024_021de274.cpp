@@ -19,7 +19,7 @@ struct Struct_ov024_021de274_3 { unsigned char unknown_0_0_ : 7; unsigned char u
 
 struct Struct_ov024_021de274_4 {char unknown_0_[0x20]; short unknown_20_;};
 struct Struct_ov024_021de274_5 {char unknown_0_[0x10];Struct_ov024_021de274_4* unknown_10_;};
-struct Struct_ov024_021de274_6 {char unknown_0_[4];Struct_ov024_021de274_5* unknown_4_;void* unknown_8_;void* unknown_c_;void* unknown_10_;char unknown_14_[0x61];unsigned char unknown_75_;};
+struct Struct_ov024_021de274_6 {char unknown_0_[4];Struct_ov024_021de274_5* unknown_4_;void* unknown_8_;void* pTarget_c_;void* pBattle_10_;char unknown_14_[0x61];unsigned char unknown_75_;};
 
 struct ActionResult_ov000_021584e8;
 
@@ -43,9 +43,9 @@ extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021
  GameObject* var1;
  int var2;
  int var3=arg4;
- var0=GetCombatantByID((int)arg0->unknown_10_,arg0->unknown_4_->unknown_10_->unknown_20_);
+ var0=GetCombatantByID((int)arg0->pBattle_10_,arg0->unknown_4_->unknown_10_->unknown_20_);
  if(!var0)return 0;
- var1=GetCombatantByID((int)arg0->unknown_10_,arg2);
+ var1=GetCombatantByID((int)arg0->pBattle_10_,arg2);
  if(!var1)return 0;
  var2=arg6;
  int var4=var1->currentStats_->primaryStats.currMP;
@@ -55,8 +55,8 @@ extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021
  unsigned short var7=0;
  if(var2 && arg4>0){
   var7=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->unknown_20_.unknown_2_4_,arg3->unknown_24_.unknown_0_0_);
-  SetActionResultFlag_ov000_02159eac(arg0->unknown_10_,&var5,1);
-  SetActionResultFlag_ov000_02159eac(arg0->unknown_10_,&var5,0x2a);
+  SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var5,1);
+  SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var5,0x2a);
  }else{
 #if defined(jpn)
   if(var3<=0)var7=0x1b;
@@ -71,25 +71,25 @@ extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021
  short var8=var1->currentStats_->primaryStats.currMP;
  int var9=1;
  if(!inline_ov000_021537b8(arg2) && var1->currentStats_->primaryStats.currMP>=0xff)var9=0;
- if(var9)var8=ReduceCombatantMP_ov000_0215a124(arg0->unknown_10_,arg2,arg4);
+ if(var9)var8=ReduceCombatantMP_ov000_0215a124(arg0->pBattle_10_,arg2,arg4);
  if((unsigned short)arg0->unknown_4_->unknown_10_->unknown_20_!=arg2){
   short var10=0;
-  short var11=RestoreCombatantMP_ov000_0215a1d4(arg0->unknown_10_,arg1,arg4,&var10);
+  short var11=RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_,arg1,arg4,&var10);
   if(var2 && arg4>0){
-   SetActionResultFlag_ov000_02159eac(arg0->unknown_10_,&var6,0x22);
-   ActionResult_ov000_021584e8* var12=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+   SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var6,0x22);
+   ActionResult_ov000_021584e8* var12=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
    if(!var12)return 0;
-   AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_,var12,0x26c);
-   SetActionResult_ov000_0215ccbc(arg0->unknown_10_,var12,var0,-arg4,var0->currentStats_->primaryStats.currHP,var11,var6,0);
+   AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var12,0x26c);
+   SetActionResult_ov000_0215ccbc(arg0->pBattle_10_,var12,var0,-arg4,var0->currentStats_->primaryStats.currHP,var11,var6,0);
    AppendActorResult_ov000_0215fe84(arg0->unknown_8_,var12,0);
-   ++*((unsigned char*)arg0->unknown_10_+0x8e02);
+   ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
   }
  }
- ActionResult_ov000_021584e8* var13=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+ ActionResult_ov000_021584e8* var13=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
  if(!var13)return 0;
- func_ov024_021e8bf0(arg0,arg0->unknown_c_,&var7);
- AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_,var13,var7);
- Struct_ov024_021de274_3* var14=(Struct_ov024_021de274_3*)((char*)arg0->unknown_c_+0x1c);
- SetActionResult_ov000_0215ccbc(arg0->unknown_10_,var13,var1,arg4,inline_ov024_021dc540(var1),var8,var5,var14->unknown_0_7_!=0);
+ func_ov024_021e8bf0(arg0,arg0->pTarget_c_,&var7);
+ AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var13,var7);
+ Struct_ov024_021de274_3* var14=(Struct_ov024_021de274_3*)((char*)arg0->pTarget_c_+0x1c);
+ SetActionResult_ov000_0215ccbc(arg0->pBattle_10_,var13,var1,arg4,inline_ov024_021dc540(var1),var8,var5,var14->unknown_0_7_!=0);
  return var13;
 }

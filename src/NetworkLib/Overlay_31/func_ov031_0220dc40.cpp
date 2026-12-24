@@ -24,7 +24,7 @@ struct Struct_ov031_0220dc40_2 {
     char unknown_2252_[0x12];
     unsigned int unknown_2264_;
     char unknown_2268_[0x18];
-    short unknown_2280_;
+    short pendingRequest_2280_;
 };
 
 extern Struct_ov031_0220dc40_2* gAccessPointConnection_ov031_0224e53c;
@@ -79,24 +79,24 @@ extern "C" ARM void func_ov031_0220dc40(Struct_ov031_0220dc40* arg0) {
             return;
         case 8:
             SetAccessPointConnectionState_ov031_0220da1c(0xc);
-            ReportAccessPointRequestResult_ov031_0220d984(1, gAccessPointConnection_ov031_0224e53c->unknown_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6af);
+            ReportAccessPointRequestResult_ov031_0220d984(1, gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6af);
             return;
         case 3:
         default:
             SetAccessPointConnectionState_ov031_0220da1c(0xb);
-            ReportAccessPointRequestResult_ov031_0220d984(7, gAccessPointConnection_ov031_0224e53c->unknown_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6b8);
+            ReportAccessPointRequestResult_ov031_0220d984(7, gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6b8);
             return;
         }
     case 1:
         SetAccessPointConnectionState_ov031_0220da1c(0xc);
-        ReportAccessPointRequestResult_ov031_0220d984(1, gAccessPointConnection_ov031_0224e53c->unknown_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6de);
+        ReportAccessPointRequestResult_ov031_0220d984(1, gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6de);
         break;
     case 2:
     case 3:
     case 4:
     default:
         SetAccessPointConnectionState_ov031_0220da1c(0xb);
-        ReportAccessPointRequestResult_ov031_0220d984(7, gAccessPointConnection_ov031_0224e53c->unknown_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6e8);
+        ReportAccessPointRequestResult_ov031_0220d984(7, gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ == 5 ? gAccessPointConnection_ov031_0224e53c->unknown_2140_ : 0, 0, 0x6e8);
         break;
     }
 }

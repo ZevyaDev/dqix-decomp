@@ -7,7 +7,7 @@ struct ItemData_0201099c_9 {
 struct Struct_020de5b0_2 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[10];
-    struct ItemData_0201099c_9* unknown_c_;
+    struct ItemData_0201099c_9* pItems_c_;
 };
 
 typedef int (*Type_020de5fc)(struct ItemData_0201099c_9*);
@@ -22,7 +22,7 @@ extern "C" ARM struct ItemData_0201099c_9* BinarySearchItemTable_020de650(struct
     struct ItemData_0201099c_9* midEntry;
     int midKey;
 
-    entries = itemTable->unknown_c_;
+    entries = itemTable->pItems_c_;
     if (entries == NULL || getKey == NULL) return NULL;
     count = itemTable->unknown_0_;
     if (count == 0) return NULL;

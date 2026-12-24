@@ -4,7 +4,7 @@ struct Struct_ov031_02290ca0_8 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_[6];
-    struct Struct_ov031_0222f6f8* unknown_8_;
+    struct Struct_ov031_0222f6f8* pWork_8_;
 };
 
 struct Struct_ov031_0222f6f8 {
@@ -41,7 +41,7 @@ extern "C" void LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" int func_ov031_0221b158(void* arg0);
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void func_ov031_02236094(int arg0);
-extern "C" void* VectorizedMemset(void* dst, int val, int n);
+extern "C" void* VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
@@ -57,31 +57,31 @@ extern "C" ARM void func_ov031_0222f6f8(void) {
     if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
 
-    RemoveTask_ov031_0223e2e0(0, gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_0_);
-    RemoveTask_ov031_0223e2e0(1, gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_3c_);
+    RemoveTask_ov031_0223e2e0(0, gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_0_);
+    RemoveTask_ov031_0223e2e0(1, gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_3c_);
 
     int var0 = 0;
     do {
-        void* var1 = gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_18_[var0];
+        void* var1 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[var0];
         FreeOAMEntry_ov031_0223da58(var1);
         var0++;
     } while (var0 < 7);
-    if (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_ != 0) {
-        FreeOAMEntry_ov031_0223da58(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_34_);
+    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_ != 0) {
+        FreeOAMEntry_ov031_0223da58(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_);
     }
 
     func_ov031_02235194();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     FreeCursorSprites_ov031_022238cc();
 
-    if (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_40_ != 0xc) CloseSubScreenMessage_ov031_02223440();
+    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_ != 0xc) CloseSubScreenMessage_ov031_02223440();
 
     func_ov031_02234f08();
-    FreeLoadedFile_ov031_0223b710(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_8_);
+    FreeLoadedFile_ov031_0223b710(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_8_);
 
     int var2 = 0;
     do {
-        void* var3 = gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_c_[var2];
+        void* var3 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_c_[var2];
         FreeLoadedFile_ov031_0223b710(var3);
         var2++;
     } while (var2 < 2);
@@ -96,15 +96,15 @@ extern "C" ARM void func_ov031_0222f6f8(void) {
     *(volatile unsigned short*)0x400000c = (*(volatile unsigned short*)0x400000c & 0x43) | 0xe10;
 
     int var4 = 0;
-    switch (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_40_) {
+    switch (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_) {
     case 0:
     case 1:
-        SetWifiSetupPageArguments_ov031_0222750c(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_40_, var4);
+        SetWifiSetupPageArguments_ov031_0222750c(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_, var4);
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222cbe0);
         break;
     case 4: case 5: case 6: case 9: case 10: {
-        unsigned int var5 = gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_40_;
+        unsigned int var5 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_;
         int var6 = var5 - 4;
         if (var5 >= 9) var6 -= 2;
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);

@@ -2,8 +2,8 @@
 #include "NitroSDK/ProcessorContext.h"
 
 struct Struct_ov031_0220783c {
-    void* unknown_0_;
-    short unknown_4_;
+    void* pSocket_0_;
+    short eventMask_4_;
     unsigned short unknown_6_;
 };
 extern "C" int func_ov031_02206fa4(void*);
@@ -19,8 +19,8 @@ extern "C" ARM int func_ov031_0220783c(Struct_ov031_0220783c* arg0, unsigned int
         var2 = var3 = 0;
         if (var2 < arg1) {
             do {
-                int var4 = var1->unknown_4_ | 0xe0;
-                int var5 = var4 & func_ov031_02206fa4(var1->unknown_0_);
+                int var4 = var1->eventMask_4_ | 0xe0;
+                int var5 = var4 & func_ov031_02206fa4(var1->pSocket_0_);
                 var1->unknown_6_ = var5;
                 var2++;
                 var1++;

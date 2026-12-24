@@ -43,7 +43,7 @@ static inline struct Struct_ov003_0217d53c_4* inline_ov003_0216e714_2(void* arg0
 
 struct Struct_ov003_0217d53c {
     unsigned char unknown_0_[0x8];
-    unsigned short unknown_8_;
+    unsigned short eventId_8_;
     unsigned char unknown_a_[Enum_ov003_0217d53c_267 - 0xa];
     unsigned char unknown_10b_;
 };
@@ -91,17 +91,17 @@ extern "C" ARM void func_ov003_0217d53c(Struct_ov003_0217d53c_3* arg0) {
             case 0:
             case 1:
             case 2:
-                var6->unknown_8_ = 0xd067;
+                var6->eventId_8_ = 0xd067;
                 break;
             case 3:
             case 4:
-                var6->unknown_8_ = 0xd068;
+                var6->eventId_8_ = 0xd068;
                 break;
             case 5:
-                var6->unknown_8_ = 0xd069;
+                var6->eventId_8_ = 0xd069;
                 break;
             case 6:
-                var6->unknown_8_ = 0xd06a;
+                var6->eventId_8_ = 0xd06a;
                 break;
         }
         AppendToQueue_020469b4(var3, (struct QueueNode_0201bdac*)var6);

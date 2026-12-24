@@ -75,7 +75,7 @@ struct Struct_ov002_0215a0a4_3 {
 };
 struct Struct_ov002_0215a0a4_4 {
     unsigned char unknown_0_[0x130];
-    unsigned int* unknown_130_;
+    unsigned int* pStatus_130_;
 };
 
 extern "C" void* GetWirelessLockTable_020e2ff8();
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
         } else if (!var11) {
             arg0->unknown_1c28_ = 0x232d;
             arg0->unknown_2488_ = 0x232b;
-        } else if (*((Struct_ov002_0215a0a4_4*)var11)->unknown_130_ & 1) {
+        } else if (*((Struct_ov002_0215a0a4_4*)var11)->pStatus_130_ & 1) {
             if (arg0->unknown_1c26_ == 0x26) {
                 arg0->unknown_2488_ = 0x2337;
                 var12 = 1;

@@ -12,7 +12,7 @@ struct Struct_020793c0 {
     char unknown_c1_[2];
     unsigned char unknown_c3_;
     char unknown_c4_[0x130-0xc4];
-    Struct_020793c0_4* unknown_130_;
+    Struct_020793c0_4* pStatus_130_;
 };
 struct Struct_020793c0_2 { char unknown_0_[0x56c]; unsigned char unknown_56c_; };
 extern "C" int GetFollowedObjectIndex_02039860(void*);
@@ -38,7 +38,7 @@ extern "C" ARM short func_020793c0(Object3D* arg0, int arg1) {
         if (var3->unknown_c0_ == 6) continue;
         if (var2->obj3D_.GetField06() != arg0->GetField06()) continue;
         if (func_02053c6c((unsigned char*)var2)->unknown_56c_ != 0) continue;
-        if (var3->unknown_130_->unknown_0_ & 1) continue;
+        if (var3->pStatus_130_->unknown_0_ & 1) continue;
         if ((int)var3->unknown_c3_ > 0) continue;
         if (func_02034340(var2)) continue;
         Struct_020793c0_3 var4 = func_02034104(var2);

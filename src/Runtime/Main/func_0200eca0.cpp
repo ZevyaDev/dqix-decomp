@@ -12,7 +12,7 @@ struct Struct_0200eca0_2 {
 
 struct Struct_0200eca0 {
     unsigned int unknown_0_;
-    void* unknown_4_;
+    void* pUnwindData_4_;
     void* unknown_8_;
     void* unknown_c_;
     void* unknown_10_;
@@ -43,7 +43,7 @@ extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
     Struct_0200eca0 var0;
     Struct_0200eca0_3 var1;
     func_0200dad4(arg0->unknown_10_, &var0);
-    if (!var0.unknown_4_) func_0200efb8();
+    if (!var0.pUnwindData_4_) func_0200efb8();
     func_0200f1fc(arg0, &var0);
     if (arg0->unknown_0_) arg0->unknown_c_ = 0;
     else {

@@ -40,7 +40,7 @@ extern int data_020f83d8;
 
 struct Struct_02010604_2 {
     char unknown_0_[0x130];
-    unsigned int* unknown_130_;
+    unsigned int* pStatus_130_;
     char unknown_134_[Enum_02010604_396 - 0x134];
     unsigned int unknown_18c_;
 };
@@ -62,7 +62,7 @@ extern "C" ARM void func_02010604(GameState* arg0, int arg1, int arg2, int arg3)
         struct Struct_02010604_2* var4;
         if (var3 == NULL) continue;
         var4 = (struct Struct_02010604_2*)var3;
-        if ((*var4->unknown_130_ & 1) == 0) continue;
+        if ((*var4->pStatus_130_ & 1) == 0) continue;
         RevivePartyMember_02048150(var3, 0, 1);
         RestoreFullMP_020482bc((struct Struct_02010604_3*)var3);
         var4->unknown_18c_ &= ~1;

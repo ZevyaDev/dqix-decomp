@@ -25,8 +25,8 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 
 struct Struct_ov017_0219bd1c_2 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char isQueued_2_;
+    unsigned char isRunning_3_;
 };
 
 struct Struct_ov017_0219bd1c {
@@ -45,8 +45,8 @@ extern "C" ARM void func_ov017_0219bd1c(int arg0, unsigned char arg1, int arg2, 
     void* var4 = *(void**)(var2 + Enum_ov017_0219bd1c_1788);
     struct Struct_ov017_0219bd1c_2* var5 = *(struct Struct_ov017_0219bd1c_2**)(var2 + Enum_ov017_0219bd1c_1804);
     var3 = (struct Struct_ov017_0219bd1c*)GetZoneEntry_0200fd0c(var0);
-    if (var5->unknown_3_) return;
-    if (var5->unknown_2_) {
+    if (var5->isRunning_3_) return;
+    if (var5->isQueued_2_) {
         RemoveFromQueue_02046a8c(var4, var5);
     }
     func_ov017_0219bcac(arg3);

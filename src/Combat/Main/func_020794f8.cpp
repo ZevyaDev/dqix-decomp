@@ -4,7 +4,7 @@
 struct Struct_020794f8 {
     Object3D unknown_0_;
     char unknown_ac_[0xae - 0xac];
-    short unknown_ae_;
+    short targetFacing_ae_;
 };
 
 extern "C" void func_ov017_021c95ec(int arg0, int arg1, int arg2, int arg3, int arg4,
@@ -16,7 +16,7 @@ extern "C" ARM void func_020794f8(struct Struct_020794f8* arg0, int arg1, int ar
     int var1 = arg0->unknown_0_.unknown_4_ - 0x70;
     int var2 = arg0->unknown_0_.unknown_2_;
     Vector3fix var3 = arg0->unknown_0_.position_;
-    short var4 = arg0->unknown_ae_;
+    short var4 = arg0->targetFacing_ae_;
     var1 %= 12;
     if (var1 < 0 || var1 >= 12) {
         return;

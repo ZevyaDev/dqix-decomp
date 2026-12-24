@@ -28,7 +28,7 @@ struct Struct_02071488 {
 extern "C" struct Struct_02071488* func_02071574(unsigned int arg0, struct Struct_02071488* arg1);
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 
@@ -46,10 +46,10 @@ extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 
 struct Struct_ov017_0219fc88 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char isQueued_2_;
+    unsigned char isRunning_3_;
     char unknown_4_[8 - 4];
-    unsigned short unknown_8_;
+    unsigned short eventId_8_;
     char unknown_a_[Enum_ov017_0219fc88_266 - 0xa];
     unsigned char unknown_10a_;
 };
@@ -78,11 +78,11 @@ extern "C" ARM int func_ov017_0219fc88(void* arg0, int arg1) {
         if (func_0206dfb0((int)var7, (unsigned char*)var7 + 0x8c, var6.unknown_46_ + 0x38e) == 0) {
             struct Struct_ov017_0219fc88* var8 = *(struct Struct_ov017_0219fc88**)((char*)var4 + 0x3000 + Enum_ov017_0219fc88_1844);
 
-            if (var8->unknown_2_ != 0) {
-                var8->unknown_8_ = arg1;
-            } else if (var8->unknown_3_ == 0) {
+            if (var8->isQueued_2_ != 0) {
+                var8->eventId_8_ = arg1;
+            } else if (var8->isRunning_3_ == 0) {
                 ResetEventTask_ov017_021baedc(var8, 1);
-                var8->unknown_8_ = arg1;
+                var8->eventId_8_ = arg1;
                 SetSubScreenFadeInHeld_020213fc(*(struct Struct_020213fc**)((char*)var4 + 0x3000 + Enum_ov017_0219fc88_1744), 1);
                 AppendToQueue_020469b4(var5, (struct QueueNode_0201bdac*)var8);
             }

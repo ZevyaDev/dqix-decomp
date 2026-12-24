@@ -6,7 +6,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_0208fa8c { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short unknown_2_; };
 struct Struct_02097cac {
     unsigned short unknown_0_;
     char unknown_2_[0x63];
@@ -38,7 +38,7 @@ extern "C" ARM void func_02097cac(Struct_02097cac_2* arg0) {
     Struct_0208fa8c* var3 = GetZone3D_02012fe4();
     int var4 = var2->unknown_0_;
     GameObject* var5;
-    int var6 = var3->unknown_0_;
+    int var6 = var3->zoneId_0_;
 
     if (!IsQuestersRestZone_020981e4((int)arg0, var4) &&
         !IsQuestersRestZone_020981e4((int)arg0, var6)) return;

@@ -65,7 +65,7 @@ struct Struct_0201a600_2 {
 };
 
 struct Struct_0201a600_3 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     unsigned short unknown_2_;
     char unknown_4_[4];
     Struct_0201a600_2* unknown_8_;
@@ -150,7 +150,7 @@ extern "C" ARM int func_0201a600(Struct_0201a600_3* arg0) {
     unsigned char var6 = _ZNK19TreasureMapMetadata10GetMapTypeEv(var4->unknown_6c_);
     _ZN9GameState20GetUnknownGameObjectEv(var0);
     int var7 = arg0->unknown_8_->unknown_0_;
-    int var8 = arg0->unknown_0_ % 20;
+    int var8 = arg0->currentZoneID_0_ % 20;
     Struct_0201a600 var9;
     int var10;
     int var11;

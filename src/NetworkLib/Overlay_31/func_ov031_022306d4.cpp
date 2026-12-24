@@ -11,24 +11,24 @@ extern "C" void func_ov031_022308d4();
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int, void*);
 
 struct Struct_ov031_022306d4 { char unknown_0_[0x38]; int unknown_38_; };
-struct Struct_ov031_02290ca0_18 { unsigned char unknown_0_, unknown_1_, unknown_2_, unknown_3_; unsigned short unknown_4_; unsigned short unknown_6_; Struct_ov031_022306d4* unknown_8_; };
+struct Struct_ov031_02290ca0_18 { unsigned char unknown_0_, unknown_1_, unknown_2_, unknown_3_; unsigned short scrollY_4_; unsigned short unknown_6_; Struct_ov031_022306d4* pWork_8_; };
 extern Struct_ov031_02290ca0_18 gConnectionSettingsPage_ov031_02290ca0;
 
 // USA: func_ov031_022306d4
 extern "C" ARM void func_ov031_022306d4(void* arg0) {
     func_ov031_0223521c();
     FreeCursorSprites_ov031_022238cc();
-    gConnectionSettingsPage_ov031_02290ca0.unknown_4_ += 6;
-    int var0 = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 29);
+    gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ += 6;
+    int var0 = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29);
     if (var0 >= 6) {
         func_ov031_02230120();
         return;
     }
-    gConnectionSettingsPage_ov031_02290ca0.unknown_4_ -= var0;
+    gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ -= var0;
     func_ov031_0222f9ec();
-    func_ov031_022351f8(gConnectionSettingsPage_ov031_02290ca0.unknown_4_ * 55 / 145);
+    func_ov031_022351f8(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ * 55 / 145);
     func_ov031_02235204();
     func_ov031_022308d4();
-    gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_38_ = 0;
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = 0;
     QueueTaskRemoval_ov031_0223e2c0(0, arg0);
 }

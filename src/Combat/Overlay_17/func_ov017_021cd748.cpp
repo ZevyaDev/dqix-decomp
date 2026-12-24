@@ -23,10 +23,10 @@ struct Struct_ov017_021cd748_6 {
 };
 struct Struct_ov017_021cd748_7 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char isQueued_2_;
+    unsigned char isRunning_3_;
     char unknown_4_[4];
-    unsigned short unknown_8_;
+    unsigned short eventId_8_;
     char unknown_a_[0xc];
     unsigned short unknown_16_;
     unsigned short unknown_18_;
@@ -110,16 +110,16 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
         if (!var7) return;
         if (IsQueueEmpty_02046b08((void**)var4) || arg1->unknown_e_) {
             int var8 = 0;
-            if (!var2->unknown_3_) {
-                if (var2->unknown_2_) {
+            if (!var2->isRunning_3_) {
+                if (var2->isQueued_2_) {
                     if (arg1->unknown_8_ == var2->unknown_118_) return;
-                    var2->unknown_8_ = var7;
+                    var2->eventId_8_ = var7;
                     if (arg1->unknown_e_) var2->unknown_116_ = arg0;
                     var8 = 1;
                 } else {
                     if (var7 == var5->unknown_27d6_) return;
                     ResetEventTask_ov017_021baedc(var2, 1);
-                    var2->unknown_8_ = var7;
+                    var2->eventId_8_ = var7;
                     if (arg1->unknown_e_) var2->unknown_116_ = arg0;
                     AppendToQueue_020469b4(var4, (QueueNode_0201bdac*)var2);
                     var8 = 1;

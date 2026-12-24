@@ -26,7 +26,7 @@ struct Struct_ov024_021dbd84 { unsigned char unknown_0_0_ : 7; unsigned char unk
 struct Struct_ov024_021dbd84_2 {
     char unknown_0_[0xc];
     void* unknown_c_;
-    void* unknown_10_;
+    void* pBattle_10_;
     int unknown_14_;
     char unknown_18_[0x75 - 0x18];
     unsigned char unknown_75_;
@@ -43,7 +43,7 @@ struct Struct_ov024_021dbd84_5 { char unknown_0_[0x14]; int unknown_14_; };
 
 // USA: ApplySleepEffect_ov024_021dbd84
 extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd84_2* arg0, int arg1, int arg2, struct Struct_ov024_021dbd84_4* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
     int var1 = 0;
     union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var2;
@@ -56,20 +56,20 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
     if (var1) {
         if (arg3->unknown_4_.unknown_0_0_ == 0x233) var4 = arg3->unknown_20_.unknown_2_4_;
         if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dbd84_5*)var0->currentStats_)->unknown_14_, 0x10)) {
-            SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var2, 0x2b);
+            SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x2b);
         }
         SetSleep_02088338((unsigned char*)var0->currentStats_);
-        SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var2, 0xe);
+        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0xe);
         arg0->unknown_14_++;
         if (var5) func_ov024_021e8cfc(arg0, var0, 0, 0);
     } else {
         arg0->unknown_75_ = 0;
     }
-    void* var6 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;
     func_ov024_021e8bf0(arg0, arg0->unknown_c_, &var4);
-    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var6, var4);
+    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var4);
     struct Struct_ov024_021dbd84* var7 = (struct Struct_ov024_021dbd84*)((char*)arg0->unknown_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var6, var0, 0, var2.unknown1_0_, var7->unknown_0_7_ != 0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var2.unknown1_0_, var7->unknown_0_7_ != 0);
     return var6;
 }

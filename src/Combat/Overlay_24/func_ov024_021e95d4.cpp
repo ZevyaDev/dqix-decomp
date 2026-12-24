@@ -11,7 +11,7 @@ struct Struct_ov024_021e95d4 {
 
 struct Struct_ov024_021e95d4_2 {
     char unknown_0_[0x10];
-    Struct_ov024_021e95d4* unknown_10_;
+    Struct_ov024_021e95d4* pBattle_10_;
 };
 
 struct Struct_ov024_021e95d4_3 {
@@ -26,7 +26,7 @@ struct Struct_ov024_021e95d4_3 {
 extern "C" ARM int func_ov024_021e95d4(Struct_ov024_021e95d4_2* arg0, int arg1,
     Struct_ov024_021e95d4_3* arg2, int arg3, signed char arg4,
     unsigned char arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg1);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
     if (!var0) return 0;
     if (arg5 != 0) {
         if (arg3 == 0) {
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov024_021e95d4(Struct_ov024_021e95d4_2* arg0, int arg1,
     }
     if (arg3 == 1) {
         if (arg6 != 0) return 0x1f;
-        if (arg0->unknown_10_->unknown_8e95_ != 0 ||
+        if (arg0->pBattle_10_->unknown_8e95_ != 0 ||
             (int)((unsigned char*)var0->currentStats_)[0x50] <= 0) {
 #if defined(jpn)
             return 0x1b;

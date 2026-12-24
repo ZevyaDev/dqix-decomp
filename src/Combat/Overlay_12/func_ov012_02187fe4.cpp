@@ -51,10 +51,10 @@ struct Struct_ov012_02187fe4
 #if defined(jpn)
     char unknown_0_[0x90];
     char unknown_ac_[0x1340 - 0x90];
-    unsigned char unknown_1370_;
-    unsigned char unknown_1371_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
     char unknown_1342_[0x1368 - 0x1342];
-    unsigned char unknown_13a0_;
+    unsigned char isCursorShown_13a0_;
     char unknown_1369_[0x1370 - 0x1369];
     signed char unknown_13a8_;
     signed char unknown_13a9_;
@@ -64,10 +64,10 @@ struct Struct_ov012_02187fe4
 #else
     char unknown1_0_[0xac];
     char unknown_ac_[0x1370 - 0xac];
-    unsigned char unknown_1370_;
-    unsigned char unknown_1371_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
     char unknown_1372_[0x13a0 - 0x1372];
-    unsigned char unknown_13a0_;
+    unsigned char isCursorShown_13a0_;
     char unknown_13a1_[0x13a8 - 0x13a1];
     signed char unknown_13a8_;
     signed char unknown_13a9_;
@@ -118,23 +118,23 @@ static inline Struct_ov012_02187fe4_2* inline_ov012_02187fe4(GameState* arg0)
 extern "C" ARM void func_ov012_02187fe4(Struct_ov012_02187fe4* arg0)
 {
 #if !defined(jpn)
-    if (arg0->unknown_1370_ == 0)
+    if (arg0->step_1370_ == 0)
     {
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 1)
+    else if (arg0->step_1370_ == 1)
     {
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 2)
+    else if (arg0->step_1370_ == 2)
     {
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 3)
+    else if (arg0->step_1370_ == 3)
     {
         GameState* var0 = GameState::GetInstance();
         arg0->unknown_13fc_ = inline_ov012_02187fe4(var0)->unknown_0_0_;
@@ -143,13 +143,13 @@ extern "C" ARM void func_ov012_02187fe4(Struct_ov012_02187fe4* arg0)
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_ac_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218a054(arg0);
-        arg0->unknown_13a0_ = 0;
-        arg0->unknown_1370_++;
+        arg0->isCursorShown_13a0_ = 0;
+        arg0->step_1370_++;
         return;
     }
     else
 #endif
-    if (arg0->unknown_1370_ == 4)
+    if (arg0->step_1370_ == 4)
     {
         int var1 = 0;
         int var2 = 1;
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov012_02187fe4(Struct_ov012_02187fe4* arg0)
         }
         if (var1)
         {
-            func_ov012_02185bf0(arg0, arg0->unknown_1371_, 1);
+            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
         }
 
@@ -241,7 +241,7 @@ extern "C" ARM void func_ov012_02187fe4(Struct_ov012_02187fe4* arg0)
         {
             GameState* var5 = GameState::GetInstance();
             Struct_ov012_02187fe4_2* var6 = inline_ov012_02187fe4(var5);
-            func_ov012_02185bf0(arg0, arg0->unknown_1371_, 1);
+            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             var6->unknown_0_0_ = arg0->unknown_13fc_;
             var6->unknown_1_4_ = arg0->unknown_13fe_;
@@ -253,8 +253,8 @@ extern "C" ARM void func_ov012_02187fe4(Struct_ov012_02187fe4* arg0)
 #else
             func_ov012_0218adac(arg0, 0, -1, 0);
 #endif
-            arg0->unknown_1371_ = 6;
-            arg0->unknown_1370_ = 0;
+            arg0->activeWindowId_1371_ = 6;
+            arg0->step_1370_ = 0;
         }
         else if (IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)arg0) && var2)
         {
@@ -263,28 +263,28 @@ extern "C" ARM void func_ov012_02187fe4(Struct_ov012_02187fe4* arg0)
         if (!var4)
             return;
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 5)
+    else if (arg0->step_1370_ == 5)
     {
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 6)
+    else if (arg0->step_1370_ == 6)
     {
-        arg0->unknown_1370_++;
+        arg0->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 7)
+    else if (arg0->step_1370_ == 7)
     {
-        arg0->unknown_1371_ = 1;
+        arg0->activeWindowId_1371_ = 1;
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218943c(arg0);
-        arg0->unknown_13a0_ = 1;
+        arg0->isCursorShown_13a0_ = 1;
         arg0->unknown_13a8_ = -1;
         arg0->unknown_13a9_ = 0;
-        arg0->unknown_1370_ = 1;
+        arg0->step_1370_ = 1;
         return;
     }
 }

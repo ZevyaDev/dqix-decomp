@@ -8,7 +8,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_0208fa8c { unsigned short unknown_0_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; };
 struct Struct_0208fa8c_2 {
 #if defined(jpn)
     char unknown_0_[0x280];
@@ -43,8 +43,8 @@ extern "C" ARM void func_0208fa8c(DetailedTreasureMapData* arg0) {
     int var5;
     void* var6 = var2->unknown_ptr_36d0;
     Struct_0208fa8c* var7 = GetZone3D_02012fe4();
-    var5 = var0->unknown_0_;
-    int var8 = var7->unknown_0_;
+    var5 = var0->zoneId_0_;
+    int var8 = var7->zoneId_0_;
     if (func_0201b588(var5) && !func_0201b588(var8) &&
         (var8 < 30000 || var8 > 39999)) {
         arg0->Clear();

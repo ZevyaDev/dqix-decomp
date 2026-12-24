@@ -27,7 +27,7 @@ struct Struct_0200e830_2 {
     Struct_0200e830* unknown_c_;
     char* unknown_10_;
     char* unknown_14_;
-    char* unknown_18_;
+    char* pFrame_18_;
     Struct_0200d958_13 unknown_1c_;
 };
 
@@ -89,7 +89,7 @@ extern "C" ARM Struct_0200e830* func_0200e830(Struct_0200e830_2* arg0, Struct_02
     }
 
     func_0200d958(var0.unknown_0_.unknown_8_ + 1, &var3);
-    var2 = (Struct_0200e830*)(var0.unknown_18_.unknown_18_ + var3);
+    var2 = (Struct_0200e830*)(var0.unknown_18_.pFrame_18_ + var3);
     arg0->unknown_0_ = (unsigned char*)var2->unknown_4_;
     arg0->unknown_4_ = var2->unknown_0_;
     arg0->unknown_8_ = 0;

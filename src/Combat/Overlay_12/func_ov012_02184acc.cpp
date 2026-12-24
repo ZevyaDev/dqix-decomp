@@ -57,13 +57,13 @@ struct Struct_ov012_02184acc
     char unknown_ac_[0xd0c - 0x90];
     char unknown_d28_[0x608];
     char unknown_1314_[0x1340 - 0x1314];
-    unsigned char unknown1_1370_;
-    unsigned char unknown_1371_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
     char unknown_1342_[0x1350 - 0x1342];
     int unknown_1380_[4];
     int unknown_1398_;
     int unknown_139c_;
-    unsigned char unknown_13a0_;
+    unsigned char isCursorShown_13a0_;
     char unknown_1369_[3];
     int unknown_13a4_;
     char unknown_1370_[0x1428 - 0x1370];
@@ -80,13 +80,13 @@ struct Struct_ov012_02184acc
     char unknown_d28_[0x60c];
     unsigned char unknown_1334_;
     char unknown_1335_[0x1370 - 0x1335];
-    unsigned char unknown1_1370_;
-    unsigned char unknown_1371_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
     char unknown_1372_[0x1380 - 0x1372];
     int unknown_1380_[6];
     int unknown_1398_;
     int unknown_139c_;
-    unsigned char unknown_13a0_;
+    unsigned char isCursorShown_13a0_;
     char unknown_13a1_[3];
     int unknown_13a4_;
     char unknown_13a8_[0x13d0 - 0x13a8];
@@ -145,22 +145,22 @@ extern "C" ARM int func_ov012_02184acc(Struct_ov012_02184acc* arg0, int arg1)
     arg0->unknown_1398_ = UpdateTextWindowManager_0205d0e0(arg0->unknown_ac_, arg1);
     Struct_ov012_0218b188 var0 = data_ov012_0218b188;
     var0.unknown_0_[16] = gNullMemberFunctionPointer_020e6d5c;
-    if (var0.unknown_0_[arg0->unknown_1371_] != 0)
-        (arg0->*var0.unknown_0_[arg0->unknown_1371_])();
+    if (var0.unknown_0_[arg0->activeWindowId_1371_] != 0)
+        (arg0->*var0.unknown_0_[arg0->activeWindowId_1371_])();
     func_ov012_02185cf8(arg0);
 
     Struct_ov012_02184acc_2* var1 = GetMessageWindow_020421a0();
 #if !defined(jpn)
     GameState* var2 = GameState::GetInstance();
 #endif
-    if ((arg0->unknown_1371_ != 0 && arg0->unknown_1371_ < 15) || (arg0->unknown_1371_ == 0 && var1->unknown_998_ != 0))
+    if ((arg0->activeWindowId_1371_ != 0 && arg0->activeWindowId_1371_ < 15) || (arg0->activeWindowId_1371_ == 0 && var1->unknown_998_ != 0))
     {
 #if !defined(jpn)
         if (var1->unknown_998_ == 0 && g_keyManager.TestKeysPressed(0x800))
         {
             arg0->unknown_14bd_ = ++arg0->unknown_14bd_ & 1;
             arg0->unknown_1334_ = arg0->unknown_14bd_;
-            if (arg0->unknown_1371_ == 13 && arg0->unknown1_1370_ == 3)
+            if (arg0->activeWindowId_1371_ == 13 && arg0->step_1370_ == 3)
                 func_ov012_0218adac(arg0, 0, inline_ov012_02184acc(var2)->unknown_3_1_ + arg0->unknown_13f4_ * 2, 1);
             else
                 func_ov012_0218adac(arg0, 0, -1, 1);
@@ -175,9 +175,9 @@ extern "C" ARM int func_ov012_02184acc(Struct_ov012_02184acc* arg0, int arg1)
 #endif
         {
 #if defined(jpn)
-            if (arg0->unknown_1371_ == 14 && arg0->unknown1_1370_ == 4)
+            if (arg0->activeWindowId_1371_ == 14 && arg0->step_1370_ == 4)
 #else
-            if (arg0->unknown_1371_ == 14 && arg0->unknown1_1370_ == 4 && *arg0->unknown_13d0_ != 0)
+            if (arg0->activeWindowId_1371_ == 14 && arg0->step_1370_ == 4 && *arg0->unknown_13d0_ != 0)
 #endif
             {
                 GameState::GetInstance();
@@ -193,17 +193,17 @@ extern "C" ARM int func_ov012_02184acc(Struct_ov012_02184acc* arg0, int arg1)
                 if (var3)
                 {
                     SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_ac_, 0, 14);
-                    arg0->unknown1_1370_ = 10;
+                    arg0->step_1370_ = 10;
                     return 0;
                 }
             }
 
             arg0->unknown_14bc_ = 1;
-            arg0->unknown_13a0_ = 0;
+            arg0->isCursorShown_13a0_ = 0;
             arg0->unknown_13d4_ = 0;
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
-            arg0->unknown_1371_ = 15;
-            arg0->unknown1_1370_ = 0;
+            arg0->activeWindowId_1371_ = 15;
+            arg0->step_1370_ = 0;
             if (var1->unknown_998_ != 0)
                 ResetMessageWindow_02043204((char*)var1);
 

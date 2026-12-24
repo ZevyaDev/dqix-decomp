@@ -7,7 +7,7 @@ struct ItemData_0201099c_9 {
 struct Struct_020de5b0_2 {
     unsigned short unknown_0_;
     unsigned char unknown_2_[10];
-    struct ItemData_0201099c_9* unknown_c_;
+    struct ItemData_0201099c_9* pItems_c_;
 };
 
 typedef int (*Type_020de5fc)(struct ItemData_0201099c_9*);

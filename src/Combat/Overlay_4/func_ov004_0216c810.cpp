@@ -36,7 +36,7 @@ public:
 
 struct Struct_ov004_0216c810 {
     char unknown_0_[0x998];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[0x19af - 0x99c];
     unsigned char unknown_19af_;
     char unknown_19b0_[0x19ca - 0x19b0];
@@ -224,7 +224,7 @@ extern "C" ARM int func_ov004_0216c810(void* arg0) {
         if (func_ov023_021f6f10(var14) != 4) return 0;
         struct StringList_02072a68_2* var15 = GetMenuObjectStringList_ov023_021fa598(var14);
         Struct_ov004_0216c810* var16 = GetMessageWindow_020421a0();
-        var16->unknown_998_ = 1;
+        var16->isOpen_998_ = 1;
         StartMessage_0204500c(var16, FindStringInList_02072a68(var15, 0x5dc), 0, 0xe3);
         var16->unknown_19ca_ = 0;
         var16->unknown_19af_ = 0;

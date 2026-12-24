@@ -14,7 +14,7 @@ struct Struct_ov024_021e62cc {
 struct Struct_ov024_021e62cc_2 { char unknown_0_[0xc]; short unknown_c_; };
 struct Struct_ov024_021e62cc_3 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
 };
 struct Struct_ov024_021e62cc_4 {
 #if defined(jpn)
@@ -22,7 +22,7 @@ struct Struct_ov024_021e62cc_4 {
 #else
     char unknown1_0_[0x150];
 #endif
-    unsigned char* unknown_150_;
+    unsigned char* pPartyMemberData_150_;
 };
 struct Struct_ov024_021e62cc_5 { char unknown_0_[0x10]; int unknown_10_; };
 struct Struct_ov024_021e62cc_6 {
@@ -30,7 +30,7 @@ struct Struct_ov024_021e62cc_6 {
     struct BattleAction_ov000_0215440c* unknown_4_;
     void* unknown_8_;
     char unknown_c_[4];
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 struct Struct_ov024_021e62cc_7 { int unknown_0_; int unknown_4_; };
 
@@ -59,9 +59,9 @@ static inline short inline_ov024_021e57e0(ModifiableCombatStats* arg0) {
 // USA: func_ov024_021e62cc
 extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, int arg1, struct Struct_ov024_021e62cc_5* arg2) {
     GameState* var0 = GameState::GetInstance();
-    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) != 0) return;
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->pBattle_10_) != 0) return;
     if (!(arg2->unknown_10_ & 0x80)) return;
-    GameObject* var1 = GetCombatantByID((int)arg0->unknown_10_, arg1);
+    GameObject* var1 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
     if (!var1) return;
     if (IsDead_02010088((struct Struct_02010088*)var1)) return;
 
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, in
     }
 
     for (int var15 = 0; var15 < var2; var15++) {
-        GameObject* var16 = GetCombatantByID((int)arg0->unknown_10_, (short)var3[var15].unknown_0_);
+        GameObject* var16 = GetCombatantByID((int)arg0->pBattle_10_, (short)var3[var15].unknown_0_);
         if (!var16) continue;
         if (IsDead_02010088((struct Struct_02010088*)var16)) continue;
         if (func_ov024_021e6798(var16)) continue;
@@ -109,12 +109,12 @@ extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, in
         if (var18) {
             GameObject* var19 = GetPartyMemberBaseByIndex_0200ff1c(var0, var3[var15].unknown_0_);
             if (!var19) continue;
-            struct Random* var20 = (struct Random*)arg0->unknown_10_;
+            struct Random* var20 = (struct Random*)arg0->pBattle_10_;
             int var21 = 0;
             if (func_ov024_021e67b0(var19)) {
                 var17 = 0.25f;
                 var21 = 1;
-            } else if (func_02085400(((struct Struct_ov024_021e62cc_4*)var19)->unknown_150_)) {
+            } else if (func_02085400(((struct Struct_ov024_021e62cc_4*)var19)->pPartyMemberData_150_)) {
                 if (NextRandomMax(var20, 100) < 50) {
                     var17 = 0.2f;
                     var21 = 1;
@@ -125,26 +125,26 @@ extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, in
             if (!func_ov024_021e67b0(var16)) continue;
         }
         int var22 = var17 * var3[var15].unknown_4_;
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_10_, arg1, 0, 1)) {
-            var22 = NextRandomMax((struct Random*)arg0->unknown_10_, 2);
+        if (HasEnemyTrait_ov000_02156068(arg0->pBattle_10_, arg1, 0, 1)) {
+            var22 = NextRandomMax((struct Random*)arg0->pBattle_10_, 2);
         }
         if (var22 <= 0) continue;
         unsigned long long var23 = 0;
-        short var24 = ApplyDamage_ov000_0215a004(arg0->unknown_10_, ((struct Struct_ov024_021e62cc_3*)var16)->unknown_4_, arg1, var22, &var23, arg2, 0, 0);
-        struct ActionResult_ov000_021584e8* var25 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+        short var24 = ApplyDamage_ov000_0215a004(arg0->pBattle_10_, ((struct Struct_ov024_021e62cc_3*)var16)->objectIndex_4_, arg1, var22, &var23, arg2, 0, 0);
+        struct ActionResult_ov000_021584e8* var25 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
         if (!var25) return;
-        AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var25, SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x1b4, 0x22b));
-        SetActionResult_ov000_0215ccbc((int)arg0->unknown_10_, var25, var1, var22, var24, inline_ov024_021e57e0(var1->currentStats_), var23, 0);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var25, SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x1b4, 0x22b));
+        SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var25, var1, var22, var24, inline_ov024_021e57e0(var1->currentStats_), var23, 0);
         AppendActorResult_ov000_0215fe84(arg0->unknown_8_, var25, 4);
-        ((unsigned char*)arg0->unknown_10_)[0x8e02]++;
-        if (IsActionResultFlagSet_ov000_02159f18(arg0->unknown_10_, var23, 2)) {
-            var25 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+        ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
+        if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var23, 2)) {
+            var25 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
             if (!var25) return;
-            AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var25, SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x1b3, 0x22a));
-            SetActionResult_ov000_0215ccbc((int)arg0->unknown_10_, var25, var1, 0, var24, inline_ov024_021e57e0(var1->currentStats_), 0, 0);
+            AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var25, SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x1b3, 0x22a));
+            SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var25, var1, 0, var24, inline_ov024_021e57e0(var1->currentStats_), 0, 0);
             AppendActorResult_ov000_0215fe84(arg0->unknown_8_, var25, 4);
-            ((unsigned char*)arg0->unknown_10_)[0x8e02]++;
+            ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
         }
-        if (IsActionResultFlagSet_ov000_02159f18(arg0->unknown_10_, var23, 2)) return;
+        if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var23, 2)) return;
     }
 }

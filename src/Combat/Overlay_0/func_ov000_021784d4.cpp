@@ -10,7 +10,7 @@ struct Struct_ov000_021784d4 {
     short unknown_a4_;
     short unknown_a6_;
     short unknown_a8_;
-    short unknown_aa_;
+    short textY_aa_;
     short unknown_ac_;
     short unknown_ae_;
     char unknown_b0_;
@@ -69,20 +69,20 @@ extern "C" ARM void func_ov000_021784d4(struct Struct_ov000_021784d4_2* arg0, st
     var3->unknown_a4_ = (var0 >> 3) + 9;
     var3->unknown_a6_ = (var1 >> 3) + 1;
     var3->unknown_a8_ = 0xc;
-    var3->unknown_aa_ = 0xa;
+    var3->textY_aa_ = 0xa;
     var3->unknown_ac_ = 0xa;
     var3->unknown_ae_ = 0xd;
     if (var2 == 2) {
         var3->unknown_a8_ = 0xc;
-        var3->unknown_aa_ = 0xa;
+        var3->textY_aa_ = 0xa;
     }
     if (var2 == 3) {
         var3->unknown_a8_ = 0xc;
-        var3->unknown_aa_ = 8;
+        var3->textY_aa_ = 8;
     }
     if (var2 == 4) {
         var3->unknown_a8_ = 0xc;
-        var3->unknown_aa_ = 4;
+        var3->textY_aa_ = 4;
         var3->unknown_ac_ = 0xa;
         var3->unknown_ae_ = 0xb;
     }

@@ -30,7 +30,7 @@ struct Struct_02081870 {
     char unknown_99c_[0x19b2 - 0x99c]; unsigned char unknown_19b2_;
 };
 struct Struct_ov023_021f2a48 { unsigned int unknown_0_; };
-struct Struct_ov023_021f2a48_2 { char unknown_0_[0x130]; Struct_ov023_021f2a48* unknown_130_; };
+struct Struct_ov023_021f2a48_2 { char unknown_0_[0x130]; Struct_ov023_021f2a48* pStatus_130_; };
 struct Struct_ov023_021f2a48_3 { char unknown_0_[0x10]; unsigned short unknown_10_; };
 struct Struct_ov023_021f2a48_4 { char* unknown_0_; char* unknown_4_; int unknown_8_; };
 extern "C" Struct_ov023_021f2a48_8 _ZZ21inline_ov023_021f4c04vE1s;
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov023_021f2a48(Struct_ov023_021f2a48_6* arg0) {
             GameObject* var11 = var0->GetCombatantByIndex(var8[var10]);
             if (!var11) continue;
             if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var8[var10])) continue;
-            if (((Struct_ov023_021f2a48_2*)var11)->unknown_130_->unknown_0_ & 1) continue;
+            if (((Struct_ov023_021f2a48_2*)var11)->pStatus_130_->unknown_0_ & 1) continue;
             var9 = var0->GetPartyMemberByIndex(var8[var10]);
             break;
         }

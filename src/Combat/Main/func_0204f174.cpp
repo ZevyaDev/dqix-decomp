@@ -3,13 +3,13 @@
 
 struct Struct_0204f174 {
     char unknown_0_[8];
-    unsigned char* unknown_8_;
+    unsigned char* pCharacterData_8_;
     char unknown_c_[0x9c - 0xc];
     int unknown_9c_;
     int unknown_a0_;
     int unknown_a4_;
-    short unknown_a8_;
-    short unknown_aa_;
+    short width_a8_;
+    short height_aa_;
     short unknown_ac_;
     short unknown_ae_;
     char unknown_b0_[0xc2 - 0xb0];
@@ -47,12 +47,12 @@ extern "C" ARM void func_0204f174(Struct_0204f174* arg0, short arg1, short arg2,
     }
     int var0 = arg3 * arg4 * 2;
     if (arg0->unknown_c5_ & 1) {
-        if (arg0->unknown_a8_ < arg3) arg3 = arg0->unknown_a8_;
-        if (arg0->unknown_aa_ < arg4) arg4 = arg0->unknown_aa_;
+        if (arg0->width_a8_ < arg3) arg3 = arg0->width_a8_;
+        if (arg0->height_aa_ < arg4) arg4 = arg0->height_aa_;
         arg0->unknown_c8_ = arg3;
         arg0->unknown_ca_ = arg4;
         arg0->unknown_d0_ = var0;
-        memset(arg0->unknown_8_, 0, arg0->unknown_a4_);
+        memset(arg0->pCharacterData_8_, 0, arg0->unknown_a4_);
         if (!arg6) {
             short var1 = 0;
             short var2 = 0;
@@ -68,10 +68,10 @@ extern "C" ARM void func_0204f174(Struct_0204f174* arg0, short arg1, short arg2,
         }
     } else {
         arg0->unknown_c5_ |= 1;
-        arg0->unknown_a8_ = arg3;
-        arg0->unknown_aa_ = arg4;
+        arg0->width_a8_ = arg3;
+        arg0->height_aa_ = arg4;
         arg0->unknown_a4_ = arg3 * arg4 * 32;
-        memset(arg0->unknown_8_, 0, arg0->unknown_a4_);
+        memset(arg0->pCharacterData_8_, 0, arg0->unknown_a4_);
         if (!arg6) {
             short var5 = 0;
             short var6 = 0;
@@ -86,8 +86,8 @@ extern "C" ARM void func_0204f174(Struct_0204f174* arg0, short arg1, short arg2,
             FillTextWindowRect_0204f914(arg0, 0x11, var5, var6, var7, var8);
         }
         memset(arg0->unknown_d4_, 0, var0);
-        short var9 = arg0->unknown_a8_;
-        short var10 = arg0->unknown_aa_;
+        short var9 = arg0->width_a8_;
+        short var10 = arg0->height_aa_;
         arg0->unknown_c8_ = var9;
         arg0->unknown_ca_ = var10;
         arg0->unknown_d0_ = var0;

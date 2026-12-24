@@ -14,9 +14,9 @@ struct Struct_ov031_0222ef08 {
 struct Struct_ov031_02290ca0_3 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_[3];
-	unsigned short unknown_4_;
+	unsigned short scrollY_4_;
 	unsigned char unknown_6_[2];
-	struct Struct_ov031_0222ef08* unknown_8_;
+	struct Struct_ov031_0222ef08* pWork_8_;
 };
 
 extern struct Struct_ov031_02290ca0_3 gConnectionSettingsPage_ov031_02290ca0;
@@ -36,7 +36,7 @@ extern "C" ARM void* AddTask_ov031_0223e218(void* listIndex, void* callback, voi
 
 // USA: func_ov031_0222ef08
 extern "C" ARM void func_ov031_0222ef08(void) {
-	if (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_38_ != 0 || gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_45_ != 0) {
+	if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ != 0 || gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_45_ != 0) {
 		return;
 	}
 	if (func_ov031_0222f188() != 0) {
@@ -48,42 +48,42 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 	}
 	if (AreKeysPressed_ov031_0223d354(2) != 0) {
 		PlayWifiSetupSoundEffect_ov031_02236878(7);
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_40_ = 0xd;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_40_ = 0xd;
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222f68c);
 		return;
 	}
 	if (func_ov031_0223d394(0x200) != 0) {
-		if (gConnectionSettingsPage_ov031_02290ca0.unknown_4_ == 0x91) {
-			if (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ != 0) {
+		if (gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ == 0x91) {
+			if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ != 0) {
 				return;
 			}
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
-			gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ = 1;
+			gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 1;
 			return;
 		}
 		PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
 		return;
 	}
 	if (func_ov031_0223d3d4(0x200) != 0) {
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ = 0;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
 	if (func_ov031_0223d394(0x100) != 0) {
-		if (gConnectionSettingsPage_ov031_02290ca0.unknown_4_ == 0) {
-			if (gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ != 0) {
+		if (gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ == 0) {
+			if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ != 0) {
 				return;
 			}
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
-			gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ = 1;
+			gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 1;
 			return;
 		}
 		PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
 		return;
 	}
 	if (func_ov031_0223d3d4(0x100) != 0) {
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ = 0;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
 	if (func_ov031_0223d394(0x40) != 0) {
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 		return;
 	}
 	if (func_ov031_0223d3d4(0x40) != 0) {
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ = 0;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
 	if (func_ov031_0223d394(0x80) != 0) {
@@ -99,7 +99,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 		return;
 	}
 	if (func_ov031_0223d3d4(0x80) != 0) {
-		gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_47_ = 0;
+		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
 	if (func_ov031_0223d394(0x20) != 0) {

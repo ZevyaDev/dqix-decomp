@@ -21,7 +21,7 @@
 extern const char data_020f1438[];
 #endif
 
-struct Struct_0208fa8c { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short unknown_2_; };
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 struct QuestManager_0205faf4_7;
@@ -65,7 +65,7 @@ extern "C" ARM void func_0208fc30(ActiveGrottoClass* arg0) {
     struct Queue_0201bdac_2* var7;
 #endif
     Struct_0208fa8c* var8 = GetZone3D_02012fe4();
-    var5 = var8->unknown_0_;
+    var5 = var8->zoneId_0_;
     var6 = var8->unknown_2_;
     var1 = func_0202ae18();
     var2 = func_0205ec34();

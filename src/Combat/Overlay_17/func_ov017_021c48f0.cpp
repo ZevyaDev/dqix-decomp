@@ -6,8 +6,8 @@ struct ActiveZone_020fdd44 { unsigned short zoneId_0_; unsigned short unknown_2_
 struct Struct_ov017_021c48f0_3 { int unknown_0_,unknown_4_,unknown_8_; };
 union Struct_ov017_021c48f0_4 { Struct_ov017_021c48f0_3 unknown_0_; Vector3i unknown1_0_; };
 struct Struct_ov017_021c48f0_5 { unsigned char unknown_0_,unknown_1_[3]; unsigned short unknown_4_; unsigned char unknown_6_,unknown_7_; unsigned short unknown_8_; short unknown_a_,unknown_c_,unknown_e_,unknown_10_; };
-struct Struct_ov017_021c48f0_6 { Object3D unknown_0_; char unknown_ac_[2]; short unknown_ae_; char unknown_b0_[0xd4-0xb0]; Vector3i unknown_d4_; unsigned char unknown_e0_; char unknown_e1_[0x130-0xe1]; unsigned int unknown_130_; char unknown_134_[0x158-0x134]; Vector3i unknown_158_; unsigned short unknown_164_,unknown_166_; };
-struct Struct_ov017_021c48f0_7 { char unknown_0_[0x130]; unsigned int* unknown_130_; };
+struct Struct_ov017_021c48f0_6 { Object3D unknown_0_; char unknown_ac_[2]; short unknown_ae_; char unknown_b0_[0xd4-0xb0]; Vector3i unknown_d4_; unsigned char unknown_e0_; char unknown_e1_[0x130-0xe1]; unsigned int state_130_; char unknown_134_[0x158-0x134]; Vector3i unknown_158_; unsigned short unknown_164_,unknown_166_; };
+struct Struct_ov017_021c48f0_7 { char unknown_0_[0x130]; unsigned int* pStatus_130_; };
 #if defined(jpn)
 struct Struct_ov017_021c48f0_8 { char unknown_0_[3]; unsigned char unknown_3_; char unknown_4_[0xfd-4]; unsigned char unknown_101_; };
 #else
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov017_021c48f0(int arg0,Struct_ov017_021c48f0_5* arg1,G
     GameObject* var6[4]; var6[var5++]=arg2->GetPartyMemberByIndex(arg0);
     if(var6[0]!=NULL) {
         GameObject* var7=var6[0];
-        if(*((Struct_ov017_021c48f0_7*)var7)->unknown_130_&1) { var0=GetPartyLeaderObjectIndex_02039888(var7); GameObject* var8=arg2->GetPartyMemberByIndex(var0); if(var8!=NULL) ClearFadeInOnMove_02039d58((unsigned char*)var8); }
+        if(*((Struct_ov017_021c48f0_7*)var7)->pStatus_130_&1) { var0=GetPartyLeaderObjectIndex_02039888(var7); GameObject* var8=arg2->GetPartyMemberByIndex(var0); if(var8!=NULL) ClearFadeInOnMove_02039d58((unsigned char*)var8); }
         else { ClearFadeInOnMove_02039d58((unsigned char*)var7); var0=arg0; }
         for(int var9=0;var9<4;var9++) { GameObject* var10=GetCompanionByIndex_0200ff58(arg2,var9); if(var10!=NULL && arg0==GetLeaderObjectIndex_020546a8(var10)) var6[var5++]=var10; }
         int var11=(var2->unknown_3_==0 || var2->unknown_101_==0)?1:0;
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov017_021c48f0(int arg0,Struct_ov017_021c48f0_5* arg1,G
                 var16=*(Struct_ov017_021c48f0_4*)&var23->obj3D_.rotation_;
                 var24=((Struct_ov017_021c48f0_6*)var23)->unknown_166_;
                 func_ov017_021c8f3c(var21+var22,arg0);
-                switch(((Struct_ov017_021c48f0_6*)var23)->unknown_130_) {
+                switch(((Struct_ov017_021c48f0_6*)var23)->state_130_) {
                 case 1: __clear(&var18,12); func_ov017_021c95ec(var3,var21,var25,1,-1,var18,0,0,0); break;
                 case 2: func_ov017_021c9168(var3,var21,var25,((Struct_ov017_021c48f0_6*)var23)->unknown_164_,var15.unknown_0_,var16.unknown_0_,arg0); break;
                 case 3: var17.unknown1_0_=((Struct_ov017_021c48f0_6*)var23)->unknown_158_; func_ov017_021c927c(var3,var21,var25,var17.unknown_0_,var14,3,-1); break;

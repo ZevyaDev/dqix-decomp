@@ -7,7 +7,7 @@ struct Struct_0200ea68_2 {
     void* unknown_0_; int unknown_4_[6]; Struct_0200ea68 unknown_1c_;
 };
 struct Struct_0200ea68_3 {
-    int unknown_0_, unknown_4_; unsigned char* unknown_8_;
+    int unknown_0_, pUnwindData_4_; unsigned char* unknown_8_;
     int unknown_c_, unknown_10_, unknown_14_;
 };
 struct Struct_0200ea68_4 { Struct_0200ea68_3 unknown_0_; Struct_0200ea68_2 unknown_18_; };
@@ -27,7 +27,7 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
     Struct_0200ea68_5 var1;
     Struct_0200e984 var2;
     var0.unknown_0_.unknown_0_ = arg1->unknown_0_;
-    var0.unknown_0_.unknown_4_ = arg1->unknown_4_;
+    var0.unknown_0_.pUnwindData_4_ = arg1->pUnwindData_4_;
     var0.unknown_0_.unknown_8_ = arg1->unknown_8_;
     var0.unknown_0_.unknown_c_ = arg1->unknown_c_;
     var0.unknown_0_.unknown_10_ = arg1->unknown_10_;

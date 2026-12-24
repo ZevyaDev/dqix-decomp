@@ -4,13 +4,13 @@ extern "C" void* func_0200d9e4(void* arg0, int* arg1);
 
 struct Struct_0200f1fc_2 {
     char unknown_0_[4];
-    unsigned char* unknown_4_;
+    unsigned char* pUnwindData_4_;
 };
 
 struct Struct_0200f1fc {
     char unknown_0_[0x14];
     int unknown_14_;
-    int unknown_18_;
+    int pFrame_18_;
     char unknown_1c_[0x38 - 0x1c];
     int unknown_38_;
     char unknown_3c_[0x48 - 0x3c];
@@ -26,7 +26,7 @@ struct Struct_0200f1fc {
 
 // USA: func_0200f1fc
 extern "C" ARM void func_0200f1fc(Struct_0200f1fc* arg0, Struct_0200f1fc_2* arg1) {
-    unsigned char* var0 = arg1->unknown_4_;
+    unsigned char* var0 = arg1->pUnwindData_4_;
     unsigned char var1 = var0[0];
     int var2 = var1 & 0x40;
     arg0->unknown_6b_ = var2 ? 1 : 0;
@@ -43,11 +43,11 @@ extern "C" ARM void func_0200f1fc(Struct_0200f1fc* arg0, Struct_0200f1fc_2* arg1
     }
     if (var2 != 0) {
         if (var3 != 0) {
-            arg0->unknown_18_ = arg0->unknown_38_;
+            arg0->pFrame_18_ = arg0->unknown_38_;
         } else {
-            arg0->unknown_18_ = arg0->unknown_48_;
+            arg0->pFrame_18_ = arg0->unknown_48_;
         }
     } else {
-        arg0->unknown_18_ = arg0->unknown_14_;
+        arg0->pFrame_18_ = arg0->unknown_14_;
     }
 }

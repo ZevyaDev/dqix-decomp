@@ -10,7 +10,7 @@ struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 struct Struct_02000c9c_54;
 extern "C" Struct_02000c9c_54* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int length);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
@@ -46,7 +46,7 @@ struct Struct_ov017_0219577c_2 {
 
 struct Struct_ov017_0219577c {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
 #if defined(jpn)
     unsigned char unknown_3_[0x20c];
 #else
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov017_0219577c(unsigned char arg0, int arg1, int arg2) 
     void* var2 = *(void**)(var1 + 0x3000 + Enum_ov017_0219577c_1788);
     GetZone3D_02012fe4();
     Struct_ov017_0219577c* var3 = *(Struct_ov017_0219577c**)(var1 + 0x3000 + Enum_ov017_0219577c_2848);
-    if (var3->unknown_2_) return;
+    if (var3->isQueued_2_) return;
 
     func_ov017_021acd7c(var3);
     var3->unknown_280_ = 1;
