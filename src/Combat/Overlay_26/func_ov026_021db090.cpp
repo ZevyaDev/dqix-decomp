@@ -76,14 +76,14 @@ struct Struct_ov026_021db090_3 {
 struct Struct_ov000_0217964c_3 {
     Struct_ov026_021db090_3* unknown_0_;
     char unknown_4_[Enum_ov026_021db090_2456 - 4];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[4];
-    int unknown_9a0_;
+    int messageState_9a0_;
     char unknown_9a4_[Enum_ov026_021db090_6491 - Enum_ov026_021db090_2468];
     unsigned char unknown_195b_;
     char unknown_195c_[Enum_ov026_021db090_6577 - Enum_ov026_021db090_6492];
     unsigned char unknown_19b1_;
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
     char unknown_19b3_[Enum_ov026_021db090_6590 - Enum_ov026_021db090_6579];
     unsigned char unknown_19be_;
 };
@@ -256,13 +256,13 @@ extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
         StartMessage_0204500c(var1, var3, 0, 0xe3);
 #endif
         var1->unknown_19b1_ = 0;
-        var1->unknown_19b2_ = 0;
+        var1->hasTextSound_19b2_ = 0;
         var1->unknown_19be_ = 1;
         var1->unknown_195b_ |= 2;
-        var1->unknown_998_ = 1;
+        var1->isOpen_998_ = 1;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 9, 0);
         arg0->step_eac_++;
-    } else if (var1->unknown_9a0_ == 0) {
+    } else if (var1->messageState_9a0_ == 0) {
         arg0->step_eac_++;
         if (arg0->step_eac_ >= 0x1e) {
             ResetMessageWindow_02043204((char*)var1);

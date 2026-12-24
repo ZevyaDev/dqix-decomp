@@ -17,7 +17,7 @@ struct Struct_02040774_2 {
 extern "C" void SetObject3DPosition_020407b4(struct Struct_02040774_2* object, int x, int y, int z);
 extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y, int z);
 extern "C" void* func_02033fa0(void* arg0);
-extern "C" int func_0204bedc(unsigned short* arg0);
+extern "C" int CanDisembark_0204bedc(unsigned short* groundAttributes);
 
 // USA: func_020ae20c
 extern "C" ARM void func_020ae20c(void* arg0, struct Struct_02040774_2* arg1, int* arg2, int arg3) {
@@ -29,7 +29,7 @@ extern "C" ARM void func_020ae20c(void* arg0, struct Struct_02040774_2* arg1, in
     int var0 = 0xc;
     void* var1 = func_02033fa0(arg0);
     if (var1 != NULL) {
-        if (func_0204bedc((unsigned short*)var1))
+        if (CanDisembark_0204bedc((unsigned short*)var1))
             var0 = 0x14;
     }
 
