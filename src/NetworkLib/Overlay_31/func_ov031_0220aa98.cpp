@@ -4,7 +4,7 @@
 
 struct Struct_ov031_0224e3b8_5 {
     char unknown_0_[0x50];
-    unsigned int unknown_50_;
+    unsigned int lastUsedTime_50_;
     char unknown_54_[0x5a - 0x54];
     unsigned char unknown_5a_;
     char unknown_5b_[0x5c - 0x5b];
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_0220aa98(unsigned int arg0) {
     int var1 = 0;
     Struct_ov031_0224e3b8_5* var2 = gSSLSessionCache_ov031_0224e3b8;
     do {
-        if (var2->unknown_5a_ != 0 && (int)(arg0 - var2->unknown_50_) > 0x3bd) {
+        if (var2->unknown_5a_ != 0 && (int)(arg0 - var2->lastUsedTime_50_) > 0x3bd) {
             var2->unknown_5a_ = 0;
         }
         var1++;

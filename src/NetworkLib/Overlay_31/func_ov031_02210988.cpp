@@ -20,7 +20,7 @@ struct Struct_ov031_02210988 {
 	char unknown_26_[0x48 - 0x26];
 	char unknown_48_[1];
 	char unknown_49_[0x1b8 - 0x49];
-	int unknown_1b8_;
+	int pSocket_1b8_;
 	char unknown_1bc_[0x1d4 - 0x1bc];
 };
 extern Struct_ov031_02210988* data_ov031_0224e588;
@@ -64,14 +64,14 @@ extern "C" ARM void func_ov031_02210988(void) {
 		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 		return;
 	}
-	data_ov031_0224e588->unknown_1b8_ = var5;
+	data_ov031_0224e588->pSocket_1b8_ = var5;
 
 	if (data_ov031_0224e588->unknown_4_ == 2) {
 		SetDataTransferConnectionState_ov031_022103dc((void*)5);
 		return;
 	}
 
-	int var6 = func_ov031_022078f0((struct Struct_ov031_022078f0*)data_ov031_0224e588->unknown_1b8_, (char*)data_ov031_0224e588 + 0x1d4);
+	int var6 = func_ov031_022078f0((struct Struct_ov031_022078f0*)data_ov031_0224e588->pSocket_1b8_, (char*)data_ov031_0224e588 + 0x1d4);
 	if (var6 < 0) {
 		AbortDataTransferConnection_ov031_02210358(5, 5 - 0x37);
 		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov031_02210988(void) {
 		return;
 	}
 
-	int var7 = ConnectSocket_ov031_02207230((void*)data_ov031_0224e588->unknown_1b8_, (struct Struct_ov031_02207230*)var0);
+	int var7 = ConnectSocket_ov031_02207230((void*)data_ov031_0224e588->pSocket_1b8_, (struct Struct_ov031_02207230*)var0);
 	if (var7 < 0) {
 		AbortDataTransferConnection_ov031_02210358(6, 6 - 0x42);
 		EndDataTransferConnectRequest_ov031_022103f8((void*)5);

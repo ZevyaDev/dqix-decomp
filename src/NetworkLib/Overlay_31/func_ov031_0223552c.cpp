@@ -2,13 +2,13 @@
 
 struct Struct_ov031_0223552c {
 	unsigned char unknown_0_[0x12];
-	unsigned short unknown_12_;
+	unsigned short y_12_;
 	unsigned char unknown_14_[0x19 - 0x14];
-	unsigned char unknown_19_;
+	unsigned char trackHeight_19_;
 	unsigned char unknown_1a_[0x1b - 0x1a];
-	unsigned char unknown_1b_;
+	unsigned char thumbSizeIndex_1b_;
 	unsigned char unknown_1c_[0x1d - 0x1c];
-	unsigned char unknown_1d_;
+	unsigned char event_1d_;
 };
 extern Struct_ov031_0223552c* gScrollBar_ov031_02290cf4;
 extern unsigned char gScrollBarThumbHeights_ov031_022491f4[];
@@ -22,15 +22,15 @@ extern "C" ARM void func_ov031_0223552c(void) {
 	struct Struct_ov031_0223552c_2 var0;
 	func_ov031_0223d69c(&var0);
 	Struct_ov031_0223552c* var1 = gScrollBar_ov031_02290cf4;
-	unsigned int var2 = gScrollBarThumbHeights_ov031_022491f4[var1->unknown_1b_];
-	int var3 = var0.unknown_2_ - var1->unknown_12_;
+	unsigned int var2 = gScrollBarThumbHeights_ov031_022491f4[var1->thumbSizeIndex_1b_];
+	int var3 = var0.unknown_2_ - var1->y_12_;
 	var3 -= var2 >> 1;
 	if (var3 < 0) {
 		var3 = 0;
 	} else {
-		int var4 = var1->unknown_19_ - var2;
+		int var4 = var1->trackHeight_19_ - var2;
 		if (var3 >= var4) var3 = var4;
 	}
 	func_ov031_02235744(var3);
-	gScrollBar_ov031_02290cf4->unknown_1d_ = 3;
+	gScrollBar_ov031_02290cf4->event_1d_ = 3;
 }

@@ -57,24 +57,24 @@ struct Struct_ov004_021707e8_3 {
     unsigned char unknown_2_;
 #if defined(jpn)
     unsigned char unknown_3_;
-    signed char unknown_6_;
+    signed char pageCount_6_;
     unsigned char unknown_5_;
 #else
     unsigned char unknown1_3_[3];
-    signed char unknown_6_;
+    signed char pageCount_6_;
 #endif
-    unsigned char unknown_7_;
+    unsigned char category_7_;
     unsigned char unknown_8_;
 #if !defined(jpn)
     unsigned char unknown_9_[2];
 #endif
-    signed char unknown_b_;
+    signed char page_b_;
 #if defined(jpn)
     unsigned char unknown1_9_[0x1c - 9];
 #else
     unsigned char unknown_c_[0x1c - 0xc];
 #endif
-    int unknown_1c_;
+    int memberIndex_1c_;
 };
 extern Struct_ov004_021707e8_3 data_ov004_021707e8;
 extern int data_ov004_02170854[];
@@ -107,14 +107,14 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
     int var14;
     Struct_ov004_02161514_4* var15;
 
-    data_ov004_021707e8.unknown_7_ = 0x65;
+    data_ov004_021707e8.category_7_ = 0x65;
     var2 = GetMenuObjectList_ov011_021849c8(arg0);
     var3 = 0;
     var4 = 0;
     if (data_ov004_021707e8.unknown_2_ != data_ov004_02170854[data_ov004_021707e8.unknown_8_]) var4 = 1;
 
 #if defined(jpn)
-    if (data_ov004_021707e8.unknown_6_ == 0) {
+    if (data_ov004_021707e8.pageCount_6_ == 0) {
         FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ &= ~4;
     } else {
         FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ |= 4;
@@ -125,7 +125,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
 
     var5 = data_ov004_02170854[data_ov004_021707e8.unknown_8_];
     if (var5 != 1 && var5 != 4 && var5 != 7) {
-        unsigned char* var16 = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)(void*)GameState::GetInstance(), data_ov004_021707e8.unknown_1c_);
+        unsigned char* var16 = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)(void*)GameState::GetInstance(), data_ov004_021707e8.memberIndex_1c_);
         if (!var16) return 0;
         var6 = (unsigned char*)func_02053c6c(var16);
         if (!var6) return 0;
@@ -245,7 +245,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
         if (!var14) var21 = 3;
         var15 = FindMenuObjectById_ov023_021f6880(var2, 0x64);
         if (var15) var15->inline_ov004_02161514_44(var21);
-        if (data_ov004_021707e8.unknown_6_ == 0) {
+        if (data_ov004_021707e8.pageCount_6_ == 0) {
             Struct_ov004_02161514_3* var23 = FindMenuObject_ov004_0215e47c(arg0, 3);
             if (var23) var23->unknown_c_ &= ~4;
         }
@@ -267,15 +267,15 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
     {
         int var26;
 #if defined(jpn)
-        data_ov004_021707e8.unknown_b_ = data_ov004_021710b0[data_ov004_02170854[data_ov004_021707e8.unknown_8_] - 1];
-        var26 = data_ov004_021707e8.unknown_b_ - data_ov004_021710b0[data_ov004_021707e8.unknown_2_ - 1];
+        data_ov004_021707e8.page_b_ = data_ov004_021710b0[data_ov004_02170854[data_ov004_021707e8.unknown_8_] - 1];
+        var26 = data_ov004_021707e8.page_b_ - data_ov004_021710b0[data_ov004_021707e8.unknown_2_ - 1];
 #else
-        data_ov004_021707e8.unknown_b_ = data_ov004_02170820[data_ov004_02170854[data_ov004_021707e8.unknown_8_] - 1];
-        var26 = data_ov004_021707e8.unknown_b_ - data_ov004_02170820[data_ov004_021707e8.unknown_2_ - 1];
+        data_ov004_021707e8.page_b_ = data_ov004_02170820[data_ov004_02170854[data_ov004_021707e8.unknown_8_] - 1];
+        var26 = data_ov004_021707e8.page_b_ - data_ov004_02170820[data_ov004_021707e8.unknown_2_ - 1];
 #endif
-        if (var26 < 0) var26 += data_ov004_021707e8.unknown_6_;
-        data_ov004_021707e8.unknown_b_ = var26;
+        if (var26 < 0) var26 += data_ov004_021707e8.pageCount_6_;
+        data_ov004_021707e8.page_b_ = var26;
     }
-    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var4);
+    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, var4);
     return 0;
 }

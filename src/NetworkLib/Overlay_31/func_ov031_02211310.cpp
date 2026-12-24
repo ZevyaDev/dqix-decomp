@@ -15,7 +15,7 @@ struct Struct_ov031_02211310 {
 	int unknown_28_;
 	char unknown_2c_[0x14];
 	int unknown_40_;
-	int unknown_44_;
+	int callbackData_44_;
 };
 extern Struct_ov031_02211310* gDataTransferSession_ov031_0224e590;
 
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov031_02211310(int arg0, int arg1, int arg2, int arg3, i
 	var0 = gDataTransferSession_ov031_0224e590;
 	var0->unknown_40_ = arg3;
 	var0 = gDataTransferSession_ov031_0224e590;
-	var0->unknown_44_ = arg4;
+	var0->callbackData_44_ = arg4;
 	var0 = gDataTransferSession_ov031_0224e590;
 	if (!func_ov031_0220f518((char*)var0 + 0x14)) {
 		return 0;

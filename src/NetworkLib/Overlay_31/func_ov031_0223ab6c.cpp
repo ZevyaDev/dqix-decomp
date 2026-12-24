@@ -13,7 +13,7 @@ extern "C" int func_020c9be0(void);
 
 struct Struct_ov031_0223ab6c {
 	unsigned char unknown_0_[0x64a];
-	unsigned short unknown_64a_;
+	unsigned short channel_64a_;
 	unsigned char unknown_64c_[0x444];
 	unsigned char unknown_a90_;
 	unsigned char unknown_a91_[7];
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov031_0223ab6c(void) {
 		break;
 	case 7: {
 		int var0 = func_ov031_02239e68();
-		gSettingsTransfer_ov031_02290d20->unknown_64a_ = (unsigned short)var0;
+		gSettingsTransfer_ov031_02290d20->channel_64a_ = (unsigned short)var0;
 		gSettingsTransfer_ov031_02290d20->unknown_a98_ = 0;
 		gSettingsTransfer_ov031_02290d20->unknown_a90_ = 3;
 		break;

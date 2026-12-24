@@ -3,22 +3,22 @@
 struct Struct_ov004_021707e8_5 {
 #if defined(jpn)
     unsigned char unknown1_0_[4];
-    signed char unknown_6_;
+    signed char pageCount_6_;
     unsigned char unknown_5_;
-    unsigned char unknown1_7_;
+    unsigned char category_7_;
     unsigned char unknown_7_;
-    signed char unknown_b_;
+    signed char page_b_;
     unsigned char unknown_9_[3];
 #else
     unsigned char unknown_0_[6];
-    signed char unknown_6_;
-    unsigned char unknown1_7_;
+    signed char pageCount_6_;
+    unsigned char category_7_;
     unsigned char unknown_8_[3];
-    signed char unknown_b_;
+    signed char page_b_;
 #endif
-    char* unknown_c_;
+    char* pTraitNameBuffer_c_;
     unsigned char unknown_10_[0xc];
-    int unknown_1c_;
+    int memberIndex_1c_;
 };
 
 struct Struct_ov004_02162108 {
@@ -94,13 +94,13 @@ extern char data_ov004_02170527[];
 // JPN: func_ov004_02162108 (02162964)
 // USA: func_ov004_02162108
 extern "C" ARM int func_ov004_02162108(void* arg0) {
-    data_ov004_021707e8.unknown1_7_ = 0x67;
+    data_ov004_021707e8.category_7_ = 0x67;
     int var0 = 0;
 #if !defined(jpn)
-    memset(data_ov004_021707e8.unknown_c_, 0, 0x800);
+    memset(data_ov004_021707e8.pTraitNameBuffer_c_, 0, 0x800);
 #endif
     void* var1 = GetMenuObjectList_ov011_021849c8(arg0);
-    if (data_ov004_021707e8.unknown_6_ == 0) {
+    if (data_ov004_021707e8.pageCount_6_ == 0) {
         Struct_ov004_02162108_2* var2 = FindMenuObject_ov004_0215e47c(arg0, 3);
         if (var2 != 0) var2->unknown_c_ &= ~4;
     } else {
@@ -140,7 +140,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
             int var14 = gSkillSetDisplayOrder_ov004_0216fe90[var13];
             if (!var8->unknown_0_[var14 - 1].unknown_15_) continue;
             {
-                int var15 = data_ov004_021707e8.unknown_1c_;
+                int var15 = data_ov004_021707e8.memberIndex_1c_;
                 int var16;
                 short* var17;
                 int var18 = 0xf;
@@ -188,7 +188,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
                         struct StringList_02072a68_2* var27;
                         Struct_ov004_02162108_2* var28;
                         var27 = GetMenuObjectStringList_ov023_021fa598(var24);
-                        var26 = data_ov004_021707e8.unknown_c_ + (var21 + var16) * 0x80;
+                        var26 = data_ov004_021707e8.pTraitNameBuffer_c_ + (var21 + var16) * 0x80;
                         memset(var26, 0, 0x80);
                         var25 = 0;
                         if (func_020d2f88(FindStringInList_02072a68(var27, var22), data_ov004_02170527)) var25 = 0x14;
@@ -232,7 +232,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         CenterMenuTextLabel_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
         CenterMenuTextLabel_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
 #endif
-        if (data_ov004_021707e8.unknown_6_ == 0) {
+        if (data_ov004_021707e8.pageCount_6_ == 0) {
             Struct_ov004_02162108_2* var36 = FindMenuObject_ov004_0215e47c(arg0, 3);
             if (var36 != 0) var36->unknown_c_ &= ~4;
         }
@@ -246,6 +246,6 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         Struct_ov004_02162108_2* var40 = FindMenuObjectById_ov023_021f6880(var1, var39 + 0x64);
         if (var40 != 0 && func_ov023_021f6f10(var40) == 0x13) var40->inline_ov004_02162108_45(var37);
     }
-    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var0);
+    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, var0);
     return 0;
 }

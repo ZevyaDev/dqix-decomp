@@ -4,13 +4,13 @@ struct Struct_ov031_02235234 {
 	unsigned char unknown_0_[0x14];
 	unsigned short unknown_14_;
 	unsigned short unknown_16_;
-	unsigned char unknown_18_;
+	unsigned char dragStartThumbOffset_18_;
 	unsigned char unknown_19_;
 	unsigned char thumbOffset_1a_;
-	unsigned char unknown_1b_;
+	unsigned char thumbSizeIndex_1b_;
 	unsigned char unknown_1c_;
-	unsigned char unknown_1d_;
-	unsigned char unknown_1e_;
+	unsigned char event_1d_;
+	unsigned char isInputDisabled_1e_;
 };
 
 extern Struct_ov031_02235234* gScrollBar_ov031_02290cf4;
@@ -26,20 +26,20 @@ extern "C" void func_ov031_02235500(int arg0);
 
 // USA: func_ov031_02235234
 extern "C" ARM void func_ov031_02235234(void) {
-	gScrollBar_ov031_02290cf4->unknown_1d_ = 0;
+	gScrollBar_ov031_02290cf4->event_1d_ = 0;
 	switch (gScrollBar_ov031_02290cf4->unknown_1c_) {
 	case 0:
-		if (gScrollBar_ov031_02290cf4->unknown_1e_ != 0) {
+		if (gScrollBar_ov031_02290cf4->isInputDisabled_1e_ != 0) {
 			break;
 		}
 		switch (func_ov031_02235594()) {
 		case 1:
-			if (gScrollBar_ov031_02290cf4->unknown_1b_ != 0) {
+			if (gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_ != 0) {
 				PlayWifiSetupSoundEffect_ov031_02236878(0x16);
 				func_ov031_0223689c(0);
-				gScrollBar_ov031_02290cf4->unknown_1d_ = 1;
+				gScrollBar_ov031_02290cf4->event_1d_ = 1;
 				func_ov031_0223d69c(&gScrollBar_ov031_02290cf4->unknown_14_);
-				gScrollBar_ov031_02290cf4->unknown_18_ = gScrollBar_ov031_02290cf4->thumbOffset_1a_;
+				gScrollBar_ov031_02290cf4->dragStartThumbOffset_18_ = gScrollBar_ov031_02290cf4->thumbOffset_1a_;
 				gScrollBar_ov031_02290cf4->unknown_1c_ = 1;
 			}
 			break;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		break;
 	case 2:
 		if (func_ov031_02235620(2) != 2) {
-			gScrollBar_ov031_02290cf4->unknown_1d_ = 5;
+			gScrollBar_ov031_02290cf4->event_1d_ = 5;
 			gScrollBar_ov031_02290cf4->unknown_1c_ = 0;
 		} else if (func_ov031_02235594() == 2) {
 			func_ov031_02235500(2);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		break;
 	case 3:
 		if (func_ov031_02235620(3) != 3) {
-			gScrollBar_ov031_02290cf4->unknown_1d_ = 7;
+			gScrollBar_ov031_02290cf4->event_1d_ = 7;
 			gScrollBar_ov031_02290cf4->unknown_1c_ = 0;
 		} else if (func_ov031_02235594() == 3) {
 			func_ov031_02235500(3);

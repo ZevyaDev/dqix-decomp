@@ -3,22 +3,22 @@
 struct Struct_ov004_021707e8_4 {
 #if defined(jpn)
     unsigned char unknown1_0_[4];
-    signed char unknown_6_;
+    signed char pageCount_6_;
     unsigned char unknown_5_;
-    unsigned char unknown1_7_;
+    unsigned char category_7_;
     unsigned char unknown_7_;
-    signed char unknown_b_;
+    signed char page_b_;
     unsigned char unknown_9_[3];
 #else
     unsigned char unknown_0_[6];
-    signed char unknown_6_;
-    unsigned char unknown1_7_;
+    signed char pageCount_6_;
+    unsigned char category_7_;
     unsigned char unknown_8_[3];
-    signed char unknown_b_;
+    signed char page_b_;
 #endif
     char* unknown_c_;
     unsigned char unknown_10_[0xc];
-    int unknown_1c_;
+    int memberIndex_1c_;
 };
 
 struct Struct_ov004_02161c18 {
@@ -96,10 +96,10 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
     struct Struct_ov004_02170b90_3* var14;
     struct Struct_ov004_02161c18* var15;
 
-    data_ov004_021707e8.unknown1_7_ = 0x66;
+    data_ov004_021707e8.category_7_ = 0x66;
     var3 = 0;
     var2 = GetMenuObjectList_ov011_021849c8(arg0);
-    if (data_ov004_021707e8.unknown_6_ == 0) {
+    if (data_ov004_021707e8.pageCount_6_ == 0) {
         var9 = FindMenuObject_ov004_0215e47c(arg0, 3);
         if (var9 != 0) var9->unknown_c_ &= ~4;
     } else {
@@ -144,7 +144,7 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
 #endif
                 var9 = FindMenuObjectById_ov023_021f6880(var2, var4 + 0xd);
                 if (var9 == 0) continue;
-                var16 = data_ov004_021707e8.unknown_1c_;
+                var16 = data_ov004_021707e8.memberIndex_1c_;
 #if defined(jpn)
                 if (var11 != data_ov004_021710a8[var16] && var11 <= 0xe) var7 = 3;
                 else var7 = 0xf;
@@ -206,6 +206,6 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         var9 = FindMenuObjectById_ov023_021f6880(var2, var1 + 0x64);
         if (var9 != 0 && func_ov023_021f6f10(var9) == 0x13) var9->inline_ov004_02161c18_45(var0);
     }
-    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var3);
+    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, var3);
     return 0;
 }

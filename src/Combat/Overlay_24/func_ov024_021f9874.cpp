@@ -69,18 +69,18 @@ struct TacticAI_ov024_021f9874_3 {
     char unknown_7_[1];
     GameObject* pMember_8_;
     char unknown_c_[8];
-    unsigned char unknown_14_;
+    unsigned char isDeathChanceOptionEnabled_14_;
     char unknown_15_[0x17];
     unsigned char unknown_2c_;
     char unknown_2d_[3];
-    float unknown_30_;
-    unsigned char unknown_34_;
+    float randomWeight_30_;
+    unsigned char isChainEnemyTargeted_34_;
     char unknown_35_[3];
     int option_38_;
-    int unknown_3c_;
-    unsigned char unknown_40_;
+    int addedEffectOption_3c_;
+    unsigned char isAddedEffectOptionEnabled_40_;
     char unknown_41_[3];
-    float unknown_44_[4];
+    float relativeAttack_44_[4];
     unsigned char optionWeights_54_[0x28];
     GameObject* enemies_7c_[8];
     int enemyCount_9c_;
@@ -88,14 +88,14 @@ struct TacticAI_ov024_021f9874_3 {
     int estimatedEnemyHP_c4_[25];
     int lowestHPMemberIndex_128_;
     char unknown_12c_[4];
-    int unknown_130_;
+    int nearDeathMemberCount_130_;
     char unknown_134_[5];
-    unsigned char unknown_139_;
+    unsigned char hasMultipleLowHPMembers_139_;
     char unknown_13a_[0x32];
-    int unknown_16c_;
+    int highestSusceptibility_16c_;
     char unknown_170_[0x238];
     struct RankedAction_ov024_021f9874_7 totalRanking_3a8_[4];
-    struct RankedAction_ov024_021f9874_7 unknown_3d8_[4];
+    struct RankedAction_ov024_021f9874_7 noCostlyDamageRanking_3d8_[4];
     struct RankedAction_ov024_021f9874_7 damageRanking_408_[4];
     struct RankedAction_ov024_021f9874_7 costFreeDamageRanking_438_[4];
     char unknown_468_[0x30];
@@ -183,7 +183,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         {
             int enemyIndex = effect->targetIndex_6_;
             float damage = effect->amount_0_ * effect->unknown_9_.unknown_0_0_;
-            if (tacticAI->unknown_34_ != 0) damage *= 1.2f;
+            if (tacticAI->isChainEnemyTargeted_34_ != 0) damage *= 1.2f;
             enemyDamage[enemyIndex] += damage;
             if (enemyDamage[enemyIndex] >= tacticAI->estimatedEnemyHP_c4_[enemyIndex]) isEnemyDefeated[enemyIndex] = 10;
             scoredCategories.unknown_2_ = 1;
@@ -192,7 +192,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     }
 
     hasDeathEffect = 0;
-    if (tacticAI->unknown_14_ != 0) {
+    if (tacticAI->isDeathChanceOptionEnabled_14_ != 0) {
         for (int i = 0; i < effects->count_c0_; i++) {
             struct ActionEffect_ov024_021f9874_6* effect = &effects->effects_0_[i];
             if (effect->kind_8_ != 2) continue;
@@ -270,9 +270,9 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         }
         if (tacticAI->mpCost_650_ != 0) {
             if (tacticAI->pCandidate_648_->actionId_0_ == 0x310) {
-                if (tacticAI->unknown_130_ >= 2) scores[6] *= 0.66f;
+                if (tacticAI->nearDeathMemberCount_130_ >= 2) scores[6] *= 0.66f;
                 else scores[6] *= 0.55f;
-                if (tacticAI->unknown_139_ == 0) scores[6] = 0.0f;
+                if (tacticAI->hasMultipleLowHPMembers_139_ == 0) scores[6] = 0.0f;
             } else if (tacticAI->pCandidate_648_->actionId_0_ == 0x21) {
                 scores[6] *= 0.9f;
             }
@@ -298,8 +298,8 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
 
         isOptionEnabled = 1;
         if (effect->unknown_9_.unknown_0_7_) {
-            optionWeight = 0.01f * tacticAI->optionWeights_54_[tacticAI->unknown_3c_];
-            isOptionEnabled = tacticAI->unknown_40_;
+            optionWeight = 0.01f * tacticAI->optionWeights_54_[tacticAI->addedEffectOption_3c_];
+            isOptionEnabled = tacticAI->isAddedEffectOptionEnabled_40_;
         } else {
             optionWeight = 0.01f * tacticAI->optionWeights_54_[tacticAI->option_38_];
         }
@@ -320,9 +320,9 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             if (effect->isEnemyTarget_5_ != 0) continue;
             memberIndex = effect->targetIndex_6_;
             if (effect->statusEffect_4_ == 0xd) {
-                categoryWeights[1] = tacticAI->unknown_16c_ * 13 / 100;
+                categoryWeights[1] = tacticAI->highestSusceptibility_16c_ * 13 / 100;
                 if (effect->statusEffect_4_ == 0x11 && tacticAI->pAction_64c_->targetScope_17_4_ == 2) {
-                    if (memberIndex >= 0 && memberIndex < 4) categoryWeights[1] *= tacticAI->unknown_44_[memberIndex];
+                    if (memberIndex >= 0 && memberIndex < 4) categoryWeights[1] *= tacticAI->relativeAttack_44_[memberIndex];
                 }
             } else {
                 int j;
@@ -334,7 +334,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
                         categoryWeights[category] = weight;
                         if (isOptionEnabled == 0) categoryWeights[category] = 0.0f;
                         if (effect->statusEffect_4_ == 0x11 && tacticAI->pAction_64c_->targetScope_17_4_ == 2) {
-                            if (memberIndex >= 0 && memberIndex < 4) categoryWeights[category] *= tacticAI->unknown_44_[memberIndex];
+                            if (memberIndex >= 0 && memberIndex < 4) categoryWeights[category] *= tacticAI->relativeAttack_44_[memberIndex];
                         }
                         if (effect->amount_0_ < 0.0f) {
                             categoryWeights[category] = -3.0f * weight;
@@ -416,7 +416,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     if (scoredCategories.unknown_2_ != 0) {
         damageScore = scores[2];
         if (tacticAI->unknown_2c_ != 0) damageScore += scores[11];
-        if (var17 != 0) damageScore *= tacticAI->unknown_30_;
+        if (var17 != 0) damageScore *= tacticAI->randomWeight_30_;
         rankEntry.score_4_ = damageScore - 0.01f * scores[13];
         func_ov024_021f6830(tacticAI->damageRanking_408_, &rankEntry);
         if (0.0f == scores[13]) {
@@ -487,6 +487,6 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     func_ov024_021f6830(tacticAI->totalRanking_3a8_, &rankEntry);
 
     if (!(damageScore > 0.0f) || tacticAI->mpCost_650_ <= 0) {
-        func_ov024_021f6830(tacticAI->unknown_3d8_, &rankEntry);
+        func_ov024_021f6830(tacticAI->noCostlyDamageRanking_3d8_, &rankEntry);
     }
 }

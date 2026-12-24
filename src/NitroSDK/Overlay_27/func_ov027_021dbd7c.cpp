@@ -3,7 +3,7 @@
 struct Struct_ov027_021e33e0_4 {
     unsigned int unknown_0_;
     unsigned int unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pWirelessWork_8_;
 };
 
 extern Struct_ov027_021e33e0_4 gMultibootWireless_ov027_021e33e0;
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov027_021dbd7c(Struct_ov027_021dbd7c* arg0) {
     case 0x1a:
         break;
     case 0x15: {
-        Type_ov027_021dbd7c var0 = *(Type_ov027_021dbd7c*)(gMultibootWireless_ov027_021e33e0.unknown_8_ + 0x51c);
+        Type_ov027_021dbd7c var0 = *(Type_ov027_021dbd7c*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
         var0(9, arg0);
         break;
     }

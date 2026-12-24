@@ -9,7 +9,7 @@
 
 struct Struct_ov017_021d8438_3 {
     unsigned char unknown_0_, unknown_1_, unknown_2_, unknown_3_;
-    int unknown_4_, unknown_8_, unknown_c_, unknown_10_;
+    int unknown_4_, unknown_8_, unknown_c_, pOverrideText_10_;
     void* unknown_14_;
     int unknown_18_, unknown_1c_, unknown_20_;
 };
@@ -31,7 +31,7 @@ static inline int inline_ov017_021b9e30(FlagManager_0205faf4_3* arg0, int arg1, 
 
 // USA: func_ov017_021b9e30
 extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
-    if (gTalkScriptState_ov017_021d8438.unknown_10_) return 1;
+    if (gTalkScriptState_ov017_021d8438.pOverrideText_10_) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_1_) return 1;
     if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
     FlagManager_0205faf4_3* var0 = func_0205ec34(GameState::GetInstance());

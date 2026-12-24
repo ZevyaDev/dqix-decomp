@@ -4,7 +4,7 @@ struct Struct_0200eca0_2 {
     const char* unknown_0_;
     void* unknown_4_;
     unsigned int unknown_8_;
-    void* unknown_c_;
+    void* pCatchRecord_c_;
     unsigned int unknown_10_;
     void* unknown_14_;
     void* unknown_18_;
@@ -45,10 +45,10 @@ extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
     FindUnwindInfo_0200dad4(arg0->unknown_10_, &var0);
     if (!var0.pUnwindData_4_) CallExceptionFailureHandler_0200efb8();
     func_0200f1fc(arg0, &var0);
-    if (arg0->unknown_0_) arg0->unknown_c_ = 0;
+    if (arg0->unknown_0_) arg0->pCatchRecord_c_ = 0;
     else {
-        arg0->unknown_c_ = func_0200e830(arg0, &var0);
-        if (!arg0->unknown_c_) CallExceptionFailureHandler_0200efb8();
+        arg0->pCatchRecord_c_ = func_0200e830(arg0, &var0);
+        if (!arg0->pCatchRecord_c_) CallExceptionFailureHandler_0200efb8();
     }
     unsigned char* var2 = func_0200ea68(arg0, &var0, &var1);
     var1.unknown_4_ = (const char*)(var2[1] | var2[2] << 8 | var2[3] << 16 | var2[4] << 24);

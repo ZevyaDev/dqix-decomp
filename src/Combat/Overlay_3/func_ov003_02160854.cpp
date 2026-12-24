@@ -21,14 +21,14 @@ struct Struct_ov003_02160854 {
 
 struct Struct_ov003_02160854_2 {
     char unknown_0_[0x324 - FIRST_SHIFT];
-    Struct_ov003_02160854* unknown_324_;
+    Struct_ov003_02160854* pMenuLayout_324_;
     char unknown_328_[0x390 - 0x328];
-    YesNoWindow_020e28dc* unknown_390_;
+    YesNoWindow_020e28dc* pYesNoWindow_390_;
     char unknown_394_[0x470 - SECOND_SHIFT - (0x394 - FIRST_SHIFT)];
-    short* unknown_470_;
-    short unknown_474_;
+    short* pCursorTextId_470_;
+    short currentTextId_474_;
     char unknown_476_[0x488 - 0x476];
-    short unknown_488_;
+    short activeWindowId_488_;
 };
 
 extern "C" int GetResources_0200fb8c(int* gameState);
@@ -55,18 +55,18 @@ extern "C" ARM unsigned char func_ov003_02160854(Struct_ov003_02160854_2* arg0) 
         }
     }
 
-    if (IsYesNoWindowOpen_020e28dc(arg0->unknown_390_)) {
-        int var2 = GetYesNoWindowChoice_020e2918((signed char*)arg0->unknown_390_);
+    if (IsYesNoWindowOpen_020e28dc(arg0->pYesNoWindow_390_)) {
+        int var2 = GetYesNoWindowChoice_020e2918((signed char*)arg0->pYesNoWindow_390_);
         if (var2 >= 0) {
             var0 = 1;
-            *arg0->unknown_470_ = var2 + 0x2c;
+            *arg0->pCursorTextId_470_ = var2 + 0x2c;
         }
-    } else if (g_touchInput.pressed_ && arg0->unknown_470_ != 0) {
+    } else if (g_touchInput.pressed_ && arg0->pCursorTextId_470_ != 0) {
         int var3;
         int var4;
-        Struct_ov003_02160854* var5 = arg0->unknown_324_;
+        Struct_ov003_02160854* var5 = arg0->pMenuLayout_324_;
         g_touchInput.GetTouchPoint(&var3, &var4);
-        int var6 = HighlightTouchedMenuLayoutText_02080dd4(var5, arg0->unknown_488_, (short)var3, (short)var4, &var0, 0);
+        int var6 = HighlightTouchedMenuLayoutText_02080dd4(var5, arg0->activeWindowId_488_, (short)var3, (short)var4, &var0, 0);
         if (var6 < 0)
             return 0;
 
@@ -90,21 +90,21 @@ extern "C" ARM unsigned char func_ov003_02160854(Struct_ov003_02160854_2* arg0) 
 #endif
             if (var8 > var6 || var6 > data_ov003_0217f484[var7++])
                 continue;
-            HighlightMenuLayoutText_02080558(var5, arg0->unknown_488_, (short)(var6 + 4), 0, 0);
-            HighlightMenuLayoutText_02080558(var5, arg0->unknown_488_, (short)(var6 + 8), 0, 0);
+            HighlightMenuLayoutText_02080558(var5, arg0->activeWindowId_488_, (short)(var6 + 4), 0, 0);
+            HighlightMenuLayoutText_02080558(var5, arg0->activeWindowId_488_, (short)(var6 + 8), 0, 0);
 #if !defined(jpn)
             short var9 = gLevelLabelTextFirstIds_ov003_0217f426[(var7 >> 1) - 1];
             if (var9 < 0)
                 continue;
-            HighlightMenuLayoutText_02080558(var5, arg0->unknown_488_, (short)(var9 + (var6 - var8)), 0, 0);
+            HighlightMenuLayoutText_02080558(var5, arg0->activeWindowId_488_, (short)(var9 + (var6 - var8)), 0, 0);
 #endif
         }
 
-        *arg0->unknown_470_ = var6;
-        short var10 = *arg0->unknown_470_;
-        if (arg0->unknown_474_ != var10)
+        *arg0->pCursorTextId_470_ = var6;
+        short var10 = *arg0->pCursorTextId_470_;
+        if (arg0->currentTextId_474_ != var10)
             var5->unknown_36_ = var10;
-        OpenMenuLayoutWindow_020813ec(var5, arg0->unknown_488_);
+        OpenMenuLayoutWindow_020813ec(var5, arg0->activeWindowId_488_);
         SetNameTextSizes_ov003_02160794(arg0);
     }
     return var0;

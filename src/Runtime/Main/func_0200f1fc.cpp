@@ -9,7 +9,7 @@ struct Struct_0200f1fc_2 {
 
 struct Struct_0200f1fc {
     char unknown_0_[0x14];
-    int unknown_14_;
+    int pStackPointer_14_;
     int pFrame_18_;
     char unknown_1c_[0x38 - 0x1c];
     int unknown_38_;
@@ -48,6 +48,6 @@ extern "C" ARM void func_0200f1fc(Struct_0200f1fc* arg0, Struct_0200f1fc_2* arg1
             arg0->pFrame_18_ = arg0->unknown_48_;
         }
     } else {
-        arg0->pFrame_18_ = arg0->unknown_14_;
+        arg0->pFrame_18_ = arg0->pStackPointer_14_;
     }
 }

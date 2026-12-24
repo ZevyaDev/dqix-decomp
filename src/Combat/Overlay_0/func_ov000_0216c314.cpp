@@ -16,7 +16,7 @@ struct Struct_ov000_0216c314 {
     int opcode_0_;
     int pNext_4_;
     unsigned short targetBrightness_8_;
-    unsigned short unknown_a_;
+    unsigned short fadeLength_a_;
 };
 
 extern "C" void AppendBACTCommand_ov000_02169b78(struct Struct_ov000_0216c314*);
@@ -28,7 +28,7 @@ extern "C" ARM int AppendBACTBeginLightingFadeCommand_ov000_0216c314(struct Stru
     command->pNext_4_ = 0;
     command->opcode_0_ = 0x60;
     command->targetBrightness_8_ = (unsigned short)(int)(((Script::Parameter*)params)->ToFloat() * 4096.0f);
-    command->unknown_a_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+    command->fadeLength_a_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
     AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }
