@@ -12,34 +12,34 @@ extern "C" void func_ov023_021f7aac(void* arg0, void* arg1, char* arg2, unsigned
 
 struct Struct_ov023_021f745c {
     char unknown_0_[0x10];
-    char* unknown_10_;
+    char* pFileName_10_;
 };
 
-// USA: func_ov023_021f7a08
-extern "C" ARM void func_ov023_021f7a08(struct Struct_ov023_021f745c* arg0, void* arg1) {
-    void* var0 = (void*)(int)BackgroundLoader::GetInstance();
-    int var1 = GetMenuArchiveLoadTaskId_ov011_021849d8(arg1);
-    if (var1 < 0) {
+// USA: LoadBackgroundMenuObjectFile_ov023_021f7a08
+extern "C" ARM void LoadBackgroundMenuObjectFile_ov023_021f7a08(struct Struct_ov023_021f745c* object, void* menu) {
+    void* loader = (void*)(int)BackgroundLoader::GetInstance();
+    int loadTaskId = GetMenuArchiveLoadTaskId_ov011_021849d8(menu);
+    if (loadTaskId < 0) {
         return;
     }
-    if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(var1))) {
+    if (!((BackgroundLoader*)(loader))->GetTaskStatus((int)(loadTaskId))) {
         return;
     }
-    if (((BackgroundLoader*)((struct Struct_020534ac_2*)var0))->GetDetailedTaskStatus((int)(var1)) != 2) {
-        return;
-    }
-
-    int var2, var3;
-    ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(var1), (void**)(&var2), (unsigned int*)(&var3));
-    if (var2 == 0 || var3 == 0) {
+    if (((BackgroundLoader*)((struct Struct_020534ac_2*)loader))->GetDetailedTaskStatus((int)(loadTaskId)) != 2) {
         return;
     }
 
-    unsigned int var4;
-    char* var5 = (char*)(GetFileInPAC((void*)((void*)var2), (const char*)(arg0->unknown_10_), (unsigned int*)(&var4)));
-    if (var5 == NULL) {
+    int archive, archiveSize;
+    ((BackgroundLoader*)((struct Struct_020534ac*)loader))->GetLoadedFileByID((int)(loadTaskId), (void**)(&archive), (unsigned int*)(&archiveSize));
+    if (archive == 0 || archiveSize == 0) {
         return;
     }
 
-    func_ov023_021f7aac(arg0, arg1, var5, var4);
+    unsigned int fileSize;
+    char* file = (char*)(GetFileInPAC((void*)((void*)archive), (const char*)(object->pFileName_10_), (unsigned int*)(&fileSize)));
+    if (file == NULL) {
+        return;
+    }
+
+    func_ov023_021f7aac(object, menu, file, fileSize);
 }

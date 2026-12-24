@@ -115,7 +115,7 @@ struct Struct_ov024_021f736c {
 };
 
 extern "C" int func_02053c6c(unsigned char*);
-extern "C" struct Struct_ov024_021fa7ec_10* func_ov000_02153758(void*, int);
+extern "C" struct Struct_ov024_021fa7ec_10* GetEnemyMonsterData_ov000_02153758(void*, int);
 extern "C" int func_ov024_021f736c(struct Struct_ov024_021f736c* arg0);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
     struct Struct_ov024_021f736c var11;
     var11.unknown_0_ = var9;
     var11.unknown_4_ = arg8;
-    var11.unknown_8_ = func_ov000_02153758(arg0->unknown_0_, arg8->unknown_4_);
+    var11.unknown_8_ = GetEnemyMonsterData_ov000_02153758(arg0->unknown_0_, arg8->unknown_4_);
     var11.unknown_c_ = var1;
     var11.unknown_10_ = var0;
     var11.unknown_14_ = var2;
@@ -408,7 +408,7 @@ extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, fl
         }
     }
 
-    struct Struct_ov024_021fa7ec_10* var32 = func_ov000_02153758(arg0->unknown_0_, arg8->unknown_4_);
+    struct Struct_ov024_021fa7ec_10* var32 = GetEnemyMonsterData_ov000_02153758(arg0->unknown_0_, arg8->unknown_4_);
     if (var32 && var32->unknown_b_4_ && !var12) {
         if (var0->unknown_4_0_ != 0x40 && var0->unknown_4_0_ != 0x7e && var0->unknown_4_0_ != 0x82) {
             var4 = 1.0f;

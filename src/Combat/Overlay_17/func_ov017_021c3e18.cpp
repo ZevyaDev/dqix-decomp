@@ -39,7 +39,7 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameSt
 extern "C" void func_ov017_021c3f68(struct Struct_ov017_021c3e18* arg0, int arg1, int arg2, int arg3);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void* func_ov000_021677d8(void* arg0, int arg1);
-extern "C" void func_ov017_021d2ad0(short, int, int, int, unsigned char);
+extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, unsigned char);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 
 // USA: func_ov017_021c3e18
@@ -70,11 +70,11 @@ extern "C" ARM void func_ov017_021c3e18(unsigned char arg0) {
                 var10 = *(Vector3i*)func_ov000_021677d8(var11, var8);
             }
         }
-        func_ov017_021d2ad0(var9->obj3D_.unknown_4_, var10.x, var10.y, var10.z, arg0);
+        SendPartyMemberPosition_ov017_021d2ad0(var9->obj3D_.unknown_4_, var10.x, var10.y, var10.z, arg0);
     }
     if (IsNotLocalWirelessGuest_0202c508(var5)) {
         Vector3i var12 = *(Vector3i*)((char*)var1 + Enum_ov017_021c3e18_32608);
-        func_ov017_021d2ad0(0xce, var12.x, var12.y, var12.z, arg0);
+        SendPartyMemberPosition_ov017_021d2ad0(0xce, var12.x, var12.y, var12.z, arg0);
     }
 }
 

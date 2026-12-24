@@ -18,11 +18,11 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bd
 struct Struct_ov017_0219bfb4;
 extern "C" void func_ov017_021ba90c(Struct_ov017_0219bfb4* arg0);
 
-// USA: func_ov017_021ba8e0
-extern "C" ARM void func_ov017_021ba8e0(unsigned char* arg0) {
+// USA: QueueChurchTask_ov017_021ba8e0
+extern "C" ARM void QueueChurchTask_ov017_021ba8e0(unsigned char* gameResources) {
     GetMessageWindow_020421a0();
-    func_ov017_021ba90c(*(Struct_ov017_0219bfb4**)(arg0 + 0x3000 + REGION_FIELD_0));
-    Queue_0201bdac_2* var0 = *(Queue_0201bdac_2**)(arg0 + 0x3000 + REGION_FIELD_1);
-    QueueNode_0201bdac* var1 = *(QueueNode_0201bdac**)(arg0 + 0x3000 + REGION_FIELD_0);
-    AppendToQueue_020469b4(var0, var1);
+    func_ov017_021ba90c(*(Struct_ov017_0219bfb4**)(gameResources + 0x3000 + REGION_FIELD_0));
+    Queue_0201bdac_2* queue = *(Queue_0201bdac_2**)(gameResources + 0x3000 + REGION_FIELD_1);
+    QueueNode_0201bdac* churchTask = *(QueueNode_0201bdac**)(gameResources + 0x3000 + REGION_FIELD_0);
+    AppendToQueue_020469b4(queue, churchTask);
 }

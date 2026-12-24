@@ -14,7 +14,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov003_0216d77c(void* arg0);
+extern "C" void DestroyInnReceptionGraphics_ov003_0216d77c(void* reception);
 extern "C" void func_020a1e54(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 struct BGControlSave_02074bd0;
@@ -27,7 +27,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 // USA: func_ov003_0217f118
 extern "C" ARM void func_ov003_0217f118(char* arg0) {
     if (*(void**)(arg0 + 0xc) != 0) {
-        func_ov003_0216d77c(*(void**)(arg0 + 0xc));
+        DestroyInnReceptionGraphics_ov003_0216d77c(*(void**)(arg0 + 0xc));
         *(void**)(arg0 + 0xc) = 0;
         func_020a1e54(1);
     }

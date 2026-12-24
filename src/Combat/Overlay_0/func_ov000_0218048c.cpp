@@ -18,9 +18,9 @@ extern "C" void PositionPartyMemberPanels_ov000_02174b14(void* battleUI);
 
 struct Struct_ov000_0218048c {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[0x4c - 0x25];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -28,23 +28,23 @@ struct Struct_ov000_0218048c {
 #endif
 };
 
-// USA: func_ov000_0218048c
-extern "C" ARM void func_ov000_0218048c(char* arg0) {
-    int var0;
-    ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)(arg0 + 0x188));
-    FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)(arg0 + 0x188));
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)(arg0 + 0x188));
-    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(arg0 + 0x188), 1);
-    for (var0 = 0; var0 < 4; var0++) {
-        signed char var1 = *(signed char*)(arg0 + var0 + 0x6c);
-        struct Struct_ov000_0218048c* var2 = (struct Struct_ov000_0218048c*)(arg0 + 0x958) + var1;
-        if (var2->unknown_24_ & 0x2) {
-            var2->unknown_24_ |= 0x4;
-            *(int*)(arg0 + 0x17c) = var2->unknown_4c_;
+// USA: ResetBattleCommandWindows_ov000_0218048c
+extern "C" ARM void ResetBattleCommandWindows_ov000_0218048c(char* battleUI) {
+    int i;
+    ClearTextWindowManagerBGScreenData_0205d1e0((struct TextWindowManager_0205d1e0*)(battleUI + 0x188));
+    FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)(battleUI + 0x188));
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((struct TextWindowManager_0205d2bc*)(battleUI + 0x188));
+    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(battleUI + 0x188), 1);
+    for (i = 0; i < 4; i++) {
+        signed char panelIndex = *(signed char*)(battleUI + i + 0x6c);
+        struct Struct_ov000_0218048c* panel = (struct Struct_ov000_0218048c*)(battleUI + 0x958) + panelIndex;
+        if (panel->flags_24_ & 0x2) {
+            panel->flags_24_ |= 0x4;
+            *(int*)(battleUI + 0x17c) = panel->memberIndex_4c_;
         }
     }
-    *(unsigned short*)(arg0 + Enum_ov000_0218048c_7538) &= ~0x8;
-    *(int*)(arg0 + 0x914) = 0;
-    *(int*)(arg0 + 0x910) = 0;
-    PositionPartyMemberPanels_ov000_02174b14(arg0);
+    *(unsigned short*)(battleUI + Enum_ov000_0218048c_7538) &= ~0x8;
+    *(int*)(battleUI + 0x914) = 0;
+    *(int*)(battleUI + 0x910) = 0;
+    PositionPartyMemberPanels_ov000_02174b14(battleUI);
 }

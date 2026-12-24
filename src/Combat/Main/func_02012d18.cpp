@@ -17,7 +17,7 @@ extern "C" int GetFreeMemoryStart_020c8534(int regionIndex);
 extern "C" int GetFreeMemoryEnd_020c8520(int regionIndex);
 
 extern "C" {
-    void* func_020c86fc(int, unsigned int, int);
+    void* AllocateFromFreeMemoryStart_020c86fc(int, unsigned int, int);
     void func_020c9be0(void);
 }
 
@@ -29,7 +29,7 @@ extern "C" ARM void func_02012d18(AllocatorUnion* arg0) {
     unsigned int var3 = var1 & ~0xf;
     unsigned int var4 = var3 - var2;
 
-    void* var5 = func_020c86fc(0, var4, 0x10);
+    void* var5 = AllocateFromFreeMemoryStart_020c86fc(0, var4, 0x10);
     HPXEAllocator* var6 = HPXEAllocator::CreateAtLocation(var5, var4, 0);
     arg0->InitializeTypeB(var6, 4);
 

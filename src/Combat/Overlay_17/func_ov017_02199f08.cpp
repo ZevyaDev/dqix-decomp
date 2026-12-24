@@ -23,7 +23,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021a5bac(unsigned char* arg0);
-extern "C" void func_ov017_021996fc(unsigned char* arg0);
+extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* resourcesBase);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021999fc(unsigned char* arg0);
 
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov017_02199f08(unsigned char* arg0) {
                     *(volatile unsigned short*)(*(Struct_ov017_02199780**)(arg0 + 0x3000 + Enum_ov017_02199f08_3244)) = var8;
                     var6;
                 }
-                func_ov017_021996fc(arg0);
+                ResetGestureMenu_ov017_021996fc(arg0);
                 *(int*)(arg0 + Enum_ov017_02199f08_16512) = 1;
             }
             return;

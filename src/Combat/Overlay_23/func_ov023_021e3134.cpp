@@ -18,7 +18,7 @@ struct Struct_ov023_021e3134 {
 extern "C" void func_ov023_021e3fc0(void* arg0);
 extern "C" void func_ov023_021e4264(void* arg0);
 extern "C" void func_ov023_021e4358(void* arg0);
-extern "C" void func_ov023_021e43f0(void* arg0);
+extern "C" void DrawEquipMenuBackButton_ov023_021e43f0(void* equipMenu);
 extern "C" void func_ov005_02154ef0(Struct_ov005_02153954* arg0);
 
 // USA: func_ov023_021e3134
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov023_021e3134(Struct_ov023_021e3134* arg0) {
     func_ov023_021e3fc0(arg0);
     func_ov023_021e4264(arg0);
     func_ov023_021e4358(arg0);
-    func_ov023_021e43f0(arg0);
+    DrawEquipMenuBackButton_ov023_021e43f0(arg0);
     Struct_ov005_02153954* var0 = arg0->unknown_0_;
     if (var0 == NULL) return;
     func_ov005_02154ef0(var0);

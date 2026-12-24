@@ -13,15 +13,15 @@ extern "C" void OpenTextWindow_0205d304(void*, void*, int, int, int, int, int, i
 extern "C" void SetNextTextWindow_ov012_021893b4(void*, int, int, int);
 extern "C" void func_ov012_02189934(void*, void*, int);
 
-// USA: func_ov012_021898bc
-extern "C" ARM void func_ov012_021898bc(char* arg0) {
-    SetNextTextWindow_ov012_021893b4(arg0, *(unsigned char*)(arg0 + Enum_ov012_021898bc_4977), 20, 1);
-    void* var0 = *(void**)(arg0 + Enum_ov012_021898bc_4980);
-    memset(var0, 0, Enum_ov012_021898bc_2400);
-    func_ov012_02189934(arg0, *(void**)(arg0 + Enum_ov012_021898bc_4980), 0);
+// USA: OpenProfileLocationCategoryWindow_ov012_021898bc
+extern "C" ARM void OpenProfileLocationCategoryWindow_ov012_021898bc(char* profileMenu) {
+    SetNextTextWindow_ov012_021893b4(profileMenu, *(unsigned char*)(profileMenu + Enum_ov012_021898bc_4977), 20, 1);
+    void* text = *(void**)(profileMenu + Enum_ov012_021898bc_4980);
+    memset(text, 0, Enum_ov012_021898bc_2400);
+    func_ov012_02189934(profileMenu, *(void**)(profileMenu + Enum_ov012_021898bc_4980), 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_021898bc_144, *(void**)(arg0 + Enum_ov012_021898bc_4980), 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_021898bc_144, *(void**)(profileMenu + Enum_ov012_021898bc_4980), 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov012_021898bc_172, *(void**)(arg0 + Enum_ov012_021898bc_4980), 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(profileMenu + Enum_ov012_021898bc_172, *(void**)(profileMenu + Enum_ov012_021898bc_4980), 0, 1, 0, 1, 0, 0);
 #endif
 }

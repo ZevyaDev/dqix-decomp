@@ -21,27 +21,27 @@ extern "C" int FindNodeGraphNodeIndex_020283fc(struct NodeGraph_020283fc* graph,
 struct Struct_02076df4 {
     char unknown_0_[0x44];
     char unknown_44_[0xb8 - 0x44];
-    unsigned short unknown_b8_;
+    unsigned short nodeIndex_b8_;
 };
 
-// USA: func_02079040
-extern "C" ARM unsigned short func_02079040(struct Struct_02076df4* arg0, unsigned char* arg1) {
-    struct ActiveZone_020fdd44* var0;
-    struct ActiveZone_020fdd44* var1;
-    unsigned short var2;
-    int var3;
-    int var4;
-    *arg1 = 0;
-    var0 = GetActiveZones_02027ca4();
-    var2 = ((Object3D*)((struct Struct_02039df4*)arg0))->GetField06();
-    var1 = FindActiveZone_02028bd0(var0, var2);
-    if (var1 == NULL) {
+// USA: FindFieldMonsterNearestNodeId_02079040
+extern "C" ARM unsigned short FindFieldMonsterNearestNodeId_02079040(struct Struct_02076df4* monster, unsigned char* isNodeOccupied) {
+    struct ActiveZone_020fdd44* zones;
+    struct ActiveZone_020fdd44* activeZone;
+    unsigned short zoneId;
+    int nodeId;
+    int nodeIndex;
+    *isNodeOccupied = 0;
+    zones = GetActiveZones_02027ca4();
+    zoneId = ((Object3D*)((struct Struct_02039df4*)monster))->GetField06();
+    activeZone = FindActiveZone_02028bd0(zones, zoneId);
+    if (activeZone == NULL) {
         return 0;
     }
-    var3 = func_02028638((char*)var1 + Enum_02079040_24, (char*)arg0 + 0x44);
-    var4 = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)var1 + Enum_02079040_24), var3);
-    if (var4 != -1) {
-        arg0->unknown_b8_ = var4;
+    nodeId = func_02028638((char*)activeZone + Enum_02079040_24, (char*)monster + 0x44);
+    nodeIndex = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)activeZone + Enum_02079040_24), nodeId);
+    if (nodeIndex != -1) {
+        monster->nodeIndex_b8_ = nodeIndex;
     }
-    return (unsigned short)var3;
+    return (unsigned short)nodeId;
 }

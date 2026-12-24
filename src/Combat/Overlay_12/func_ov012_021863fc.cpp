@@ -133,8 +133,8 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" Struct_ov012_021863fc_3* GetMessageWindow_020421a0();
 extern "C" void SuspendMapDisplay_020dc2bc();
 extern "C" void func_ov012_02185e18(Struct_ov012_021863fc_2* arg0);
-extern "C" void func_ov012_02185ea8(char* arg0);
-extern "C" void func_ov012_02185f04(char* arg0);
+extern "C" void CopyProfileSentenceFile_ov012_02185ea8(char* profileMenu);
+extern "C" void LoadProfileTitleNames_ov012_02185f04(char* profileMenu);
 extern "C" void func_ov012_02185f74(Struct_ov012_021863fc_2* arg0);
 extern "C" void func_ov012_021861e0(Struct_ov012_021863fc_2* arg0);
 extern "C" void func_ov012_021862fc(Struct_ov012_021863fc_2* arg0);
@@ -303,7 +303,7 @@ extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_10* arg0)
                         func_ov012_02185e18((Struct_ov012_021863fc_2*)arg0);
                         break;
                     case 1:
-                        func_ov012_02185f04((char*)arg0);
+                        LoadProfileTitleNames_ov012_02185f04((char*)arg0);
                         break;
                     case 2:
                         func_ov012_02185f74((Struct_ov012_021863fc_2*)arg0);
@@ -460,10 +460,10 @@ extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_2* arg0)
                         func_ov012_02185e18(arg0);
                         break;
                     case 1:
-                        func_ov012_02185ea8((char*)arg0);
+                        CopyProfileSentenceFile_ov012_02185ea8((char*)arg0);
                         break;
                     case 2:
-                        func_ov012_02185f04((char*)arg0);
+                        LoadProfileTitleNames_ov012_02185f04((char*)arg0);
                         break;
                     case 3:
                         func_ov012_02185f74(arg0);

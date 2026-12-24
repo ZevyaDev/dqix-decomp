@@ -5,7 +5,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
 
-extern "C" void func_ov017_021919c8(int arg0, int arg1, short arg2);
+extern "C" void SetCombatantAlpha_ov017_021919c8(int gameResources, int combatantIndex, short alphaScale);
 extern "C" void func_ov017_0218fd34(int arg0, int arg1, unsigned short arg2);
 extern "C" void func_ov017_0218f968(int arg0, int arg1, unsigned short arg2);
 
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov017_02191e5c(int arg0, int arg1, short arg2, unsigned
 	}
 	GameObject* var2 = var0->GetCombatantByIndex(arg1);
 	if (!var2) return;
-	func_ov017_021919c8(arg0, arg1, arg2);
+	SetCombatantAlpha_ov017_021919c8(arg0, arg1, arg2);
 	var2->obj3D_.unknown_9c_ = arg4;
 	((Object3D*)((unsigned char*)var2))->SetField9e(arg3);
 	int var3 = (arg1 >= 0 && arg1 <= 3);

@@ -38,7 +38,7 @@ extern "C" void func_020dc034();
 extern "C" Struct_02000c9c_18* func_020daf90();
 extern "C" void func_020dafd4();
 extern "C" void func_020db0f0(Struct_02000c9c_18* arg0);
-extern "C" void func_020db228(void* arg0);
+extern "C" void StartLoadingIndicatorAlarm_020db228(void* loadingIndicator);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void InitSoundEffectManager_0205e88c(SoundEffectManager_02000c9c_17* manager);
@@ -83,7 +83,7 @@ extern "C" void RunErrorScreen_ov019_0218b5a8(void* gameResources);
 extern "C" void func_ov019_0218b5a4(void* arg0);
 extern "C" void func_ov020_0218b5a0(void* arg0);
 extern "C" void RunBootScene_ov020_0218b710(void* scene);
-extern "C" void func_ov020_0218b700(void* arg0);
+extern "C" void DestroyBootSceneMessageWindow_ov020_0218b700(void* arg0);
 extern "C" void InitMovieScene_ov016_0218b5a0(void* scene);
 extern "C" void RunMovieScene_ov016_0218b5c4(void* allocator);
 extern "C" void func_ov016_0218b5c0(void* arg0);
@@ -150,7 +150,7 @@ extern "C" void func_020d8614();
         func_ov020_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunBootScene_ov020_0218b710(scene); \
-        func_ov020_0218b700(scene); \
+        DestroyBootSceneMessageWindow_ov020_0218b700(scene); \
         func_02012dbc(&gMainHeap_02114e20, scene, WORLD_SCENE_SIZE); \
         UnloadOverlay_020a1bb4(&OVERLAY_20_ID); \
     } while (0)
@@ -245,7 +245,7 @@ extern "C" ARM void main() {
     Struct_02000c9c_18* var2 = func_020daf90();
     func_020dafd4();
     func_020db0f0(var2);
-    func_020db228(var2);
+    StartLoadingIndicatorAlarm_020db228(var2);
     InitMusicManager_0209c174((MusicManager_02000c9c_16*)gMusicManager_02109bf4);
     OpenMusicArchive_0209c290(gMusicManager_02109bf4);
     InitSoundEffectManager_0205e88c((SoundEffectManager_02000c9c_17*)gSoundEffectManager_02108760);

@@ -3,7 +3,7 @@
 #include "Combat/Main/BattleList.h"
 
 struct Struct_ov000_02170fd0;
-extern "C" void func_ov000_02175754(void* arg0);
+extern "C" void SyncPartyMemberPanelStatusFlags_ov000_02175754(void* battleUI);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void func_ov000_02170fd0(struct Struct_ov000_02170fd0* arg0, int arg1);
 
@@ -48,7 +48,7 @@ static inline int inline_ov000_0217fa60(int arg0) {
 
 // USA: func_ov000_0217fa60
 extern "C" ARM void func_ov000_0217fa60(struct Struct_ov000_0217fa60_3* arg0) {
-    func_ov000_02175754(arg0);
+    SyncPartyMemberPanelStatusFlags_ov000_02175754(arg0);
     for (unsigned char var0 = 0; var0 < 4; var0++) {
         inline_ov000_0217fa60_2(arg0, arg0->unknown_6c_[var0])->unknown_87_ = 0;
     }

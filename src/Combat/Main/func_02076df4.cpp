@@ -17,7 +17,7 @@ struct LocalWireless_0202c508 { int state_0_; };
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c508* wireless);
 
 struct Struct_02076df4;
-extern "C" unsigned short func_02079040(struct Struct_02076df4* arg0, unsigned char* arg1);
+extern "C" unsigned short FindFieldMonsterNearestNodeId_02079040(struct Struct_02076df4* monster, unsigned char* isNodeOccupied);
 
 extern "C" unsigned short func_02078e60(void* arg0, char* arg1);
 
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateFieldMonsterIdleState_02076df4(struct Struct_02076df4_
     case 4:
     case 5:
         if (monster->previousState_134_ == 4 || monster->previousState_134_ == 5 || monster->previousState_134_ == 6) {
-            monster->targetNodeId_164_ = func_02079040((struct Struct_02076df4*)monster, &isNodeOccupied);
+            monster->targetNodeId_164_ = FindFieldMonsterNearestNodeId_02079040((struct Struct_02076df4*)monster, &isNodeOccupied);
         } else {
             monster->targetNodeId_164_ = func_02078e60((void*)monster, (char*)&isNodeOccupied);
         }

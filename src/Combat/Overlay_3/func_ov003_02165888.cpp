@@ -21,7 +21,7 @@ extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menu
 extern "C" int GetPartyMemberHPColor_020dcc98(int partyMemberIndex);
 extern "C" int* func_02053c6c(unsigned char* arg0);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
-extern "C" void func_02080fe0(void*, int, int);
+extern "C" void SetMenuLayoutTextStringById_02080fe0(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8*, int, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov003_02165888(Struct_ov003_02165888* arg0) {
             if (var17->unknown_8b8_ != 0) {
                 var4 = (short)(var17->unknown_8b8_ + 0x11);
             }
-            func_02080fe0(var0, (short)(var1 + 4), var4);
+            SetMenuLayoutTextStringById_02080fe0(var0, (short)(var1 + 4), var4);
             SetMenuLayoutTextValue_02080fa8(
                 (struct MenuLayout_02080fa8*)var0, (short)(var1 + 8),
                 *(unsigned short*)((char*)var17 + var17->unknown_8b8_ * 2 + 0x16c));
@@ -253,7 +253,7 @@ extern "C" ARM void func_ov003_02165888(Struct_ov003_02165888* arg0) {
             if (var39->unknown_950_ != 0) {
                 var25 = (short)(var39->unknown_950_ + 0x11);
             }
-            func_02080fe0(var21, (short)(var22 + 4), var25);
+            SetMenuLayoutTextStringById_02080fe0(var21, (short)(var22 + 4), var25);
             SetMenuLayoutTextValue_02080fa8(
                 (struct MenuLayout_02080fa8*)var21, (short)(var22 + 8),
                 *(unsigned short*)((char*)var39 + var39->unknown_950_ * 2 + 0x16c));

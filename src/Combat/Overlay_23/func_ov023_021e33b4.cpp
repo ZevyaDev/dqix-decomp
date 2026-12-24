@@ -163,7 +163,7 @@ extern "C" void LoadItemTableByCategory_020dea40(void* itemTable, void* allocato
 extern "C" int GetItemTableSlotCount_020deb08(ItemTable_020deb08* itemTable);
 extern "C" void GetItemTableEntry_020deb24(Struct_0205faf4_9* itemTable, int index);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
-extern "C" void func_ov023_021e4f64(void* arg0, SafeAllocator* arg1);
+extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* model, SafeAllocator* allocator);
 extern "C" void func_ov023_021e4fd8(void* arg0);
 extern "C" void func_ov023_021e6198(void* arg0, int arg1);
 extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
@@ -183,7 +183,7 @@ extern "C" void func_ov023_021e20c0(void* arg0);
 extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void func_020c555c(int arg0);
 extern "C" void SetEquipMenuState_ov023_021e33a0(char* equipMenu, signed char state);
-extern "C" void func_ov005_02159c24(Struct_ov005_02159c24*, void*, void*);
+extern "C" void InitEquipMenuYesNoWindow_ov005_02159c24(Struct_ov005_02159c24*, void*, void*);
 
 extern "C" {
 void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
@@ -285,21 +285,21 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             equipMenu->pMetatiles_cc_ = (char*)equipMenu->pZoneAllocator_4_->Allocate(SPRITE_COUNT_021e33b4 * 0x28);
             equipMenu->pSpriteList_d0_ = equipMenu->pZoneAllocator_4_->Allocate(8);
             if (equipMenu->pEquipMenuUI_0_ != NULL && equipMenu->pSpriteList_d0_ != NULL && equipMenu->pSpriteSet_c8_ != NULL)
-                func_ov005_02159c24((Struct_ov005_02159c24*)equipMenu->pEquipMenuUI_0_, equipMenu->pSpriteList_d0_, equipMenu->pSpriteSet_c8_);
+                InitEquipMenuYesNoWindow_ov005_02159c24((Struct_ov005_02159c24*)equipMenu->pEquipMenuUI_0_, equipMenu->pSpriteList_d0_, equipMenu->pSpriteSet_c8_);
 
             equipMenu->layoutAllocator_7c_.CreateTypeA(equipMenu->pZoneAllocator_4_->Allocate(0x300), 0x300);
             equipMenu->itemFileNamesAllocator_90_.CreateTypeA(equipMenu->pZoneAllocator_4_->Allocate(0x200), 0x200);
 
             equipMenu->pCharacterModels_120_[0] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
             InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[0]);
-            func_ov023_021e4f64(equipMenu->pCharacterModels_120_[0], equipMenu->pZoneAllocator_4_);
+            CreateCharacterModelAllocators_ov023_021e4f64(equipMenu->pCharacterModels_120_[0], equipMenu->pZoneAllocator_4_);
             func_ov023_021e4fd8(equipMenu->pCharacterModels_120_[0]);
             func_ov023_021e6198(equipMenu->pCharacterModels_120_[0], (int)equipMenu->itemTable_a4_);
             func_ov023_021e6150(equipMenu->pCharacterModels_120_[0], 1);
 
             equipMenu->pCharacterModels_120_[1] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
             InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[1]);
-            func_ov023_021e4f64(equipMenu->pCharacterModels_120_[1], equipMenu->pZoneAllocator_4_);
+            CreateCharacterModelAllocators_ov023_021e4f64(equipMenu->pCharacterModels_120_[1], equipMenu->pZoneAllocator_4_);
             func_ov023_021e4fd8(equipMenu->pCharacterModels_120_[1]);
             func_ov023_021e6198(equipMenu->pCharacterModels_120_[1], (int)equipMenu->itemTable_a4_);
             func_ov023_021e6150(equipMenu->pCharacterModels_120_[1], 1);

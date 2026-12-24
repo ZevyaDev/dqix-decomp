@@ -36,7 +36,7 @@ extern "C" {
     void UpdateMenuTask_ov017_021b228c(void*, void*);
     void func_ov017_021c1404(void*, void*);
     void func_ov017_021c17fc(void*, void*);
-    void func_ov017_021c16cc(void*, void*);
+    void UpdateFieldObjectReloadTask_ov017_021c16cc(void*, void*);
     void func_ov017_021bdc34(void*, void*);
     void func_ov017_021be0c4(void*, void*);
     void func_ov017_021bec00(void*, void*);
@@ -201,7 +201,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021c17fc(task, queue);
         break;
     case 48:
-        func_ov017_021c16cc(task, queue);
+        UpdateFieldObjectReloadTask_ov017_021c16cc(task, queue);
         break;
     case 50:
         func_ov017_021bdc34(task, queue);

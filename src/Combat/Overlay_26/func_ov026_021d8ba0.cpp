@@ -173,14 +173,14 @@ extern "C" void func_ov000_02181364(void*);
 extern "C" void func_ov000_021816e8(void*, int);
 extern "C" void func_ov000_02181694(void*, int);
 extern "C" void func_ov000_0217f5d0(void*);
-extern "C" void func_ov017_021ca174(unsigned short);
+extern "C" void SendBattleCommandsRequest_ov017_021ca174(unsigned short);
 extern "C" EventSyncEntry_020e385c* GetEventSyncTable_020e3808();
 extern "C" int func_020e3ad0(EventSyncEntry_020e385c*, int, int);
 extern "C" unsigned char* FindEventSyncEntry_020e385c(EventSyncEntry_020e385c*, int, int);
 extern "C" void RemoveEventSyncEntry_020e3994(EventSyncEntry_020e385c*, int, int);
 void SetBrightness(GameResources*, int, int);
 extern "C" int IsQueueEmpty_02046b08(void**);
-extern "C" void func_ov000_02174514(void*);
+extern "C" void RefreshChangedPartyMemberPanels_ov000_02174514(void*);
 extern "C" void ClearRage_02088e64(unsigned char*);
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
@@ -189,7 +189,7 @@ extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int)
 extern "C" int func_020e37e8(unsigned char*);
 extern "C" void func_020e3798(unsigned char*);
 extern "C" void func_020e36f0(unsigned char*);
-extern "C" int func_ov000_0217fb98(void*);
+extern "C" int IsAnyPartyMemberCommandPending_ov000_0217fb98(void*);
 extern "C" void func_ov000_02162c90(char*, int, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
 extern "C" int func_ov000_02168720(char*);
@@ -206,7 +206,7 @@ extern "C" {
 int* func_0202ae18();
 void func_ov026_021d8aac( BattleScene_ov000_02160da0*, int arg1, int arg2);
 void func_ov000_02181608(void*);
-void func_ov000_0218048c(void*);
+void ResetBattleCommandWindows_ov000_0218048c(void*);
 void func_ov000_02162cbc( BattleScene_ov000_02160da0*);
 void SetObjectsVisibleBySelector_ov000_021626a0( BattleScene_ov000_02160da0*, int, int);
 void func_ov000_021629ec( BattleScene_ov000_02160da0*);
@@ -225,7 +225,7 @@ void GetPartyMemberCommand_ov000_02162c14( BattleScene_ov000_02160da0*, int, voi
 void func_ov000_0217fa60(void*);
 void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_02174c14(void*);
-void func_ov000_021814bc(void*);
+void ShowIncapacitatedPanelStatusText_ov000_021814bc(void*);
 void func_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
 void* memset(void*, int, unsigned int);
 void func_ov000_0217fcc4(void*, int);
@@ -608,7 +608,7 @@ state1:
         battleScene->unknown_eb4_ = 0;
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x80000);
         ClearFlags00(gameResources, 0x10);
-        func_ov000_0218048c(battleScene->unknown_3760_);
+        ResetBattleCommandWindows_ov000_0218048c(battleScene->unknown_3760_);
         func_ov000_02180b3c(battleScene->unknown_3760_);
         battleScene->isCommandInputDone_54e0_ = 0;
         battleScene->unknown_54e1_ = 0;
@@ -803,7 +803,7 @@ state1:
         func_ov000_02176054(battleScene->unknown_3760_);
         ExpandSelectedMemberPanel_ov000_02175258(battleScene->unknown_3760_);
         func_ov000_02174c14(battleScene->unknown_3760_);
-        func_ov000_021814bc(battleScene->unknown_3760_);
+        ShowIncapacitatedPanelStatusText_ov000_021814bc(battleScene->unknown_3760_);
         battleScene->unknown_54d2_ &= ~0x600;
         if (func_ov000_0215fc60((char*)battle) != 0) {
             battleScene->unknown_54d8_ = 1;
@@ -892,7 +892,7 @@ state1:
                 }
                 battleScene->unknown_774a_ = 0;
             }
-            func_ov017_021ca174(battleScene->unknown_2a0_->fieldMonsterId_8_);
+            SendBattleCommandsRequest_ov017_021ca174(battleScene->unknown_2a0_->fieldMonsterId_8_);
             battleScene->step_eac_ = 0x11;
             SendPartyTacticsAndPositions_ov017_021c847c();
         }
@@ -959,7 +959,7 @@ state1:
             func_ov000_0217fbf4(battleScene->unknown_3760_, -1);
             battleScene->unknown_772f_ = 0;
         }
-        func_ov000_02174514(battleScene->unknown_3760_);
+        RefreshChangedPartyMemberPanels_ov000_02174514(battleScene->unknown_3760_);
         if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
             return;
         }
@@ -1038,10 +1038,10 @@ state1:
                 }
             }
             if (var109 == 0) {
-                if (battleScene->isMemberInputDone_54f4_[protagonistIndex] != (func_ov000_0217fb98(battleScene->unknown_3760_) == 0)) {
+                if (battleScene->isMemberInputDone_54f4_[protagonistIndex] != (IsAnyPartyMemberCommandPending_ov000_0217fb98(battleScene->unknown_3760_) == 0)) {
                     hasInputDoneChanged = 1;
                 }
-                func_ov000_02162c90((char*)battleScene, protagonistIndex, func_ov000_0217fb98(battleScene->unknown_3760_) == 0);
+                func_ov000_02162c90((char*)battleScene, protagonistIndex, IsAnyPartyMemberCommandPending_ov000_0217fb98(battleScene->unknown_3760_) == 0);
             }
             func_ov026_021db3d8(battleScene);
             if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {

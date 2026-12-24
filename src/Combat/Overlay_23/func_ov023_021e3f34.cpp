@@ -14,20 +14,20 @@ extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern int gMusicManager_02109bf4;
 
-struct Struct_ov023_021e3f34 { char unknown_0_[Enum_ov023_021e3f34_312]; int unknown_138_; char unknown_13c_[Enum_ov023_021e3f34_1252 - Enum_ov023_021e3f34_312 - 4]; unsigned char unknown_4e4_; };
+struct Struct_ov023_021e3f34 { char unknown_0_[Enum_ov023_021e3f34_312]; int pPreviousCamera_138_; char unknown_13c_[Enum_ov023_021e3f34_1252 - Enum_ov023_021e3f34_312 - 4]; unsigned char step_4e4_; };
 
-// USA: func_ov023_021e3f34
-extern "C" ARM void func_ov023_021e3f34(struct Struct_ov023_021e3f34* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = GetResources_0200fb8c((int*)var0);
-    if (arg0->unknown_4e4_ == 0) {
-        SetBrightness((GameResources*)var1, -16, 15);
-        arg0->unknown_4e4_++;
+// USA: CloseEquipMenu_ov023_021e3f34
+extern "C" ARM void CloseEquipMenu_ov023_021e3f34(struct Struct_ov023_021e3f34* equipMenu) {
+    GameState* gameState = GameState::GetInstance();
+    int gameResources = GetResources_0200fb8c((int*)gameState);
+    if (equipMenu->step_4e4_ == 0) {
+        SetBrightness((GameResources*)gameResources, -16, 15);
+        equipMenu->step_4e4_++;
     }
-    if (IsBrightnessTransitionActive((GameResources*)var1)) return;
+    if (IsBrightnessTransitionActive((GameResources*)gameResources)) return;
     if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4)) return;
-    SetCamera_020100c4(var0, arg0->unknown_138_);
-    arg0->unknown_4e4_ = 0;
-    *(signed char*)((char*)arg0 + Enum_ov023_021e3f34_1255) = *(signed char*)((char*)arg0 + 0x400 + Enum_ov023_021e3f34_230);
-    *(signed char*)((char*)arg0 + Enum_ov023_021e3f34_1254) = -1;
+    SetCamera_020100c4(gameState, equipMenu->pPreviousCamera_138_);
+    equipMenu->step_4e4_ = 0;
+    *(signed char*)((char*)equipMenu + Enum_ov023_021e3f34_1255) = *(signed char*)((char*)equipMenu + 0x400 + Enum_ov023_021e3f34_230);
+    *(signed char*)((char*)equipMenu + Enum_ov023_021e3f34_1254) = -1;
 }

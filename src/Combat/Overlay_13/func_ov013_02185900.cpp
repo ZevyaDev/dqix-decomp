@@ -1,9 +1,6 @@
 #include <globaldefs.h>
 #include "Resource/StringList.h"
 
-#if defined(jpn)
-#define func_ov013_02185900 func_ov013_02186aec
-#endif
 
 struct Struct_ov013_021846a0_2 {
 #if defined(jpn)
@@ -25,16 +22,16 @@ extern "C" int AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 struct Struct_0201099c_3;
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-// USA: func_ov013_02185900
-extern "C" ARM void func_ov013_02185900(Struct_ov013_021846a0_2* arg0, char* arg1) {
-    AppendFontSizeTag_02041d9c(arg1, 12);
+// USA: BuildSkillPointAllocationMessageWindowText_ov013_02185900
+extern "C" ARM void BuildSkillPointAllocationMessageWindowText_ov013_02185900(Struct_ov013_021846a0_2* allocationWindows, char* text) {
+    AppendFontSizeTag_02041d9c(text, 12);
 
-    unsigned char var0 = arg0->unknown_63c_;
-    if (var0 == 4) {
-        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(Enum_ov013_02185900_1000)));
-    } else if (var0 == 3) {
-        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(Enum_ov013_02185900_1001)));
-    } else if (var0 == 2) {
-        AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(Enum_ov013_02185900_1002)));
+    unsigned char state = allocationWindows->unknown_63c_;
+    if (state == 4) {
+        AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(Enum_ov013_02185900_1000)));
+    } else if (state == 3) {
+        AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(Enum_ov013_02185900_1001)));
+    } else if (state == 2) {
+        AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(Enum_ov013_02185900_1002)));
     }
 }

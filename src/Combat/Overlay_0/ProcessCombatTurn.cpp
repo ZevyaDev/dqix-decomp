@@ -154,7 +154,7 @@ extern "C" Struct_ov000_0215767c_9* GetActionTarget_ov000_021600f8(BattleAction_
 struct BattleAction_ov000_0215440c_2;
 extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void func_ov000_0215767c(void* arg0, Struct_ov000_0215767c_10* arg1, Struct_ov000_0215767c_10* arg2);
-extern "C" void func_ov024_021eb510(void*);
+extern "C" void InitActionRunner_ov024_021eb510(void*);
 extern "C" void func_ov024_021eb5d0(Struct_ov000_0215d63c_3* arg0, void* arg1, Struct_ov000_0215767c_10* arg2, Struct_ov000_0215767c_10* arg3, int arg4);
 extern "C" void func_ov000_02157d3c(void* arg0, Struct_ov000_0215767c_10* arg1, int arg2);
 extern "C" void func_ov000_0215bf5c(void* arg0, Struct_ov000_0215767c_10* arg1);
@@ -494,8 +494,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         InitBattleAction_ov000_02160030(var67);
         func_ov000_0215767c(arg0, var61, var67);
         Struct_ov000_0215d63c_3 var68;
-        func_ov024_021eb510(&var68);
-        func_ov024_021eb510(&var68);
+        InitActionRunner_ov024_021eb510(&var68);
+        InitActionRunner_ov024_021eb510(&var68);
         func_ov024_021eb5d0(&var68, arg0, var67, var61, 0);
         if (IsCombatantIncapacitated_ov000_02155f9c(arg0, var3.unknown_0_[var0], 1) != 0) {
             var66 = 0;
@@ -589,8 +589,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var71->unknown_9_ != 0 && var67->unknown_8_ == var72->unknown_8_) {
                     var70 = 0;
                     Struct_ov000_0215d63c_3 var83;
-                    func_ov024_021eb510(&var83);
-                    func_ov024_021eb510(&var83);
+                    InitActionRunner_ov024_021eb510(&var83);
+                    InitActionRunner_ov024_021eb510(&var83);
                     func_ov024_021eb5d0(&var83, arg0, var72, var71, 1);
                     func_ov000_02157d3c(arg0, var72, 0);
                     arg0->unknown_8e24_++;

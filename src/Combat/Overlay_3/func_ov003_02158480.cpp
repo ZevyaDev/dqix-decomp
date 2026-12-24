@@ -36,7 +36,7 @@ extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8*, int, int);
 extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
 extern "C" void func_020808c8(void*, int, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
-extern "C" void func_02080fe0(void*, int, int);
+extern "C" void SetMenuLayoutTextStringById_02080fe0(void*, int, int);
 struct MenuLayout_02080cc0;
 extern "C" void SetMenuLayoutTextColor_02080cc0(MenuLayout_02080cc0*, int, int);
 extern "C" void func_020807c4(void*, int, short*, short*);
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov003_02158480(Struct_ov003_02158334_3* arg0) {
                     SetMenuLayoutTextOffset_02080854(var0, var4, (short)(var16 + var18 + 1), var17);
 #endif
                     ShowMenuLayoutText_02080b40(var0, var4);
-                    func_02080fe0(var0, var4, var14);
+                    SetMenuLayoutTextStringById_02080fe0(var0, var4, var14);
                     SetMenuLayoutTextColor_02080cc0((MenuLayout_02080cc0*)var0, var4, var15);
                 }
             }

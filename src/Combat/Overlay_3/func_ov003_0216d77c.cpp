@@ -14,18 +14,18 @@ enum { Enum_ov003_0216d77c_4716 = 0x126c };
 
 
 
-// USA: func_ov003_0216d77c
-extern "C" ARM void func_ov003_0216d77c(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: DestroyInnReceptionGraphics_ov003_0216d77c
+extern "C" ARM void DestroyInnReceptionGraphics_ov003_0216d77c(void* reception) {
+    unsigned char* receptionBytes = (unsigned char*)reception;
 
-    if (((SafeAllocator*)(var0 + Enum_ov003_0216d77c_4860))->GetSignedAllocator() != NULL) {
-        ((SafeAllocator*)(var0 + Enum_ov003_0216d77c_4860))->Destroy();
+    if (((SafeAllocator*)(receptionBytes + Enum_ov003_0216d77c_4860))->GetSignedAllocator() != NULL) {
+        ((SafeAllocator*)(receptionBytes + Enum_ov003_0216d77c_4860))->Destroy();
     }
-    if (((SafeAllocator*)(var0 + Enum_ov003_0216d77c_4880))->GetSignedAllocator() != NULL) {
-        ((SafeAllocator*)(var0 + Enum_ov003_0216d77c_4880))->Destroy();
+    if (((SafeAllocator*)(receptionBytes + Enum_ov003_0216d77c_4880))->GetSignedAllocator() != NULL) {
+        ((SafeAllocator*)(receptionBytes + Enum_ov003_0216d77c_4880))->Destroy();
     }
-    ((OBJSpriteSet*)(var0 + Enum_ov003_0216d77c_4716))->Destroy();
+    ((OBJSpriteSet*)(receptionBytes + Enum_ov003_0216d77c_4716))->Destroy();
 
-    volatile unsigned int* var1 = (volatile unsigned int*)0x4000000;
-    *var1 = (*var1 & ~0x1f00) | ((unsigned int)*(int*)var0 << 8);
+    volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
+    *displayControl = (*displayControl & ~0x1f00) | ((unsigned int)*(int*)receptionBytes << 8);
 }

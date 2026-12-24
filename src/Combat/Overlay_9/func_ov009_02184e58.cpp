@@ -690,7 +690,7 @@ extern "C" char* GetMessageWindow_020421a0();
 extern "C" void func_020de848(void* arg0);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
-extern "C" void func_ov023_021e4f64(void* arg0, SafeAllocator* arg1);
+extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* model, SafeAllocator* allocator);
 extern "C" void func_ov023_021e4fd8(void* arg0);
 extern "C" void func_ov023_021e6198(void* arg0, int arg1);
 extern "C" void InitFollowCamera_020a2010(void* storage);
@@ -816,7 +816,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         void* shownModel = menu->pModels_7f0_[0];
 #endif
         InitCharacterModel_ov023_021e4e8c(MODEL0);
-        func_ov023_021e4f64(MODEL0, &menu->allocators_0_[3]);
+        CreateCharacterModelAllocators_ov023_021e4f64(MODEL0, &menu->allocators_0_[3]);
         func_ov023_021e4fd8(MODEL0);
         func_ov023_021e6198(MODEL0, (int)menu->itemTable_c8_);
         menu->pModels_7f0_[1] = menu->allocators_0_[3].Allocate(0xc20);
@@ -824,7 +824,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         void* nextModel = menu->pModels_7f0_[1];
 #endif
         InitCharacterModel_ov023_021e4e8c(MODEL1);
-        func_ov023_021e4f64(MODEL1, &menu->allocators_0_[3]);
+        CreateCharacterModelAllocators_ov023_021e4f64(MODEL1, &menu->allocators_0_[3]);
         func_ov023_021e4fd8(MODEL1);
         func_ov023_021e6198(MODEL1, (int)menu->itemTable_c8_);
 
@@ -1253,7 +1253,7 @@ extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
 extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void func_ov023_021e6158(Struct_ov009_021863d0* arg0, int arg1);
+extern "C" void InvalidateCharacterModelPart_ov023_021e6158(Struct_ov009_021863d0* model, int part);
 #if defined(jpn)
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
@@ -1302,15 +1302,15 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
             if (var3->unknown_c12_ == 0)
             {
 #if defined(jpn)
-                func_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 0);
-                func_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 2);
-                func_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 3);
-                func_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 4);
+                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 0);
+                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 2);
+                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 3);
+                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 4);
 #else
-                func_ov023_021e6158(var3, 0);
-                func_ov023_021e6158(var3, 2);
-                func_ov023_021e6158(var3, 3);
-                func_ov023_021e6158(var3, 4);
+                InvalidateCharacterModelPart_ov023_021e6158(var3, 0);
+                InvalidateCharacterModelPart_ov023_021e6158(var3, 2);
+                InvalidateCharacterModelPart_ov023_021e6158(var3, 3);
+                InvalidateCharacterModelPart_ov023_021e6158(var3, 4);
 #endif
             }
         }

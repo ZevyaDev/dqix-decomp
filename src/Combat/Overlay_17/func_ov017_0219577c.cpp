@@ -3,7 +3,7 @@
 #include "Resource/GameResources.h"
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_ov017_021acd7c(void* arg0);
+extern "C" void ResetTeleportTask_ov017_021acd7c(void* task);
 extern "C" void func_ov017_021adb50(char* arg0);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_0219577c(unsigned char arg0, int arg1, int arg2) 
     Struct_ov017_0219577c* var3 = *(Struct_ov017_0219577c**)(var1 + 0x3000 + Enum_ov017_0219577c_2848);
     if (var3->unknown_2_) return;
 
-    func_ov017_021acd7c(var3);
+    ResetTeleportTask_ov017_021acd7c(var3);
     var3->unknown_280_ = 1;
     var3->unknown_27f_ = arg0;
     var3->unknown_281_ = arg1 == 0;

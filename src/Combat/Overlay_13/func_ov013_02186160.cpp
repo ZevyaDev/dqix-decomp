@@ -59,8 +59,8 @@ extern "C" int func_ov013_021842a0(void* arg0, int arg1);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern int gSoundEffectManager_02108760;
-extern "C" void func_ov013_02185774(void* arg0);
-extern "C" void func_ov013_02185828(unsigned char* arg0);
+extern "C" void StartSkillPointAllocationMessage_ov013_02185774(void* allocationWindows);
+extern "C" void OpenSkillPointAllocationMessageWindow_ov013_02185828(unsigned char* allocationWindows);
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void SetSkillPointAllocationWindowCursorMark_ov013_02186c64(void* allocationWindows, int windowId, int hasCursorMark);
@@ -121,8 +121,8 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
                     allocationWindows->unknown_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_2;
                     var3 = true;
                     var2 = true;
-                    if (allocationWindows->unknown_640_) func_ov013_02185828((unsigned char*)allocationWindows);
-                    else func_ov013_02185774(allocationWindows);
+                    if (allocationWindows->unknown_640_) OpenSkillPointAllocationMessageWindow_ov013_02185828((unsigned char*)allocationWindows);
+                    else StartSkillPointAllocationMessage_ov013_02185774(allocationWindows);
                     if (!allocationWindows->unknown_640_) {
                         allocationWindows->inline_ov013_02186160();
                     }
@@ -145,8 +145,8 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
                         allocationWindows->unknown_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_2;
                         var3 = true;
                         var2 = true;
-                        if (allocationWindows->unknown_640_) func_ov013_02185828((unsigned char*)allocationWindows);
-                        else func_ov013_02185774(allocationWindows);
+                        if (allocationWindows->unknown_640_) OpenSkillPointAllocationMessageWindow_ov013_02185828((unsigned char*)allocationWindows);
+                        else StartSkillPointAllocationMessage_ov013_02185774(allocationWindows);
                         if (!allocationWindows->unknown_640_) {
                             allocationWindows->inline_ov013_02186160();
                         }
@@ -198,8 +198,8 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
         } else {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
         }
-        if (allocationWindows->unknown_640_) func_ov013_02185828((unsigned char*)allocationWindows);
-                        else func_ov013_02185774(allocationWindows);
+        if (allocationWindows->unknown_640_) OpenSkillPointAllocationMessageWindow_ov013_02185828((unsigned char*)allocationWindows);
+                        else StartSkillPointAllocationMessage_ov013_02185774(allocationWindows);
     } else {
         if (allocationWindows->unknown_65c_ == 5 && g_touchInput.released_ && var4)
             allocationWindows->unknown_665_ = 1;
@@ -317,9 +317,9 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
         }
         if (allocationWindows->unknown_640_ != 0) {
-            func_ov013_02185828((unsigned char*)allocationWindows);
+            OpenSkillPointAllocationMessageWindow_ov013_02185828((unsigned char*)allocationWindows);
         } else {
-            func_ov013_02185774(allocationWindows);
+            StartSkillPointAllocationMessage_ov013_02185774(allocationWindows);
         }
     }
 

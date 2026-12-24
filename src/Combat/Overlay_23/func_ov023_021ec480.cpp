@@ -117,7 +117,7 @@ void StartAccoladeBanner_ov023_021ecbbc(Struct_ov023_021ec480* display);
 void func_ov023_021ed194(Struct_ov023_021ec480* arg0);
 void OpenAccoladeDescriptionWindow_ov023_021ed354(Struct_ov023_021ec480* display);
 void OpenAccoladeAwardWindow_ov023_021ed4b8(Struct_ov023_021ec480* display);
-void func_ov023_021ed600(Struct_ov023_021ec480* arg0);
+void OpenAccoladesUnlockedWindow_ov023_021ed600(Struct_ov023_021ec480* display);
 void* func_0205ec34();
 #if defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021ec480_4* window, const char* text, int arg2);
@@ -269,7 +269,7 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
         }
         else
         {
-            func_ov023_021ed600(arg0);
+            OpenAccoladesUnlockedWindow_ov023_021ed600(arg0);
             unsigned char windowIds[2];
             *(Struct_ov023_021ec480_2*)windowIds = *(Struct_ov023_021ec480_2*)&data_ov023_021fd844[4];
             for (int i = 0; i < 2; i++)

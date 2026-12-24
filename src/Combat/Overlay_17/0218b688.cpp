@@ -193,7 +193,7 @@ extern "C" void* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
 extern "C" char* func_02053c6c(unsigned char*);
 extern "C" int func_020aaf84(void* arg0, int arg1, int arg2, int arg3);
-extern "C" int func_020ac864(int arg0);
+extern "C" int LoadWifiSaveBlock_020ac864(int isSecondCopy);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
 extern "C" int func_020abca8();
 struct Struct_02011544;
@@ -645,7 +645,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 if (GetTitleState_0201201c(gameState) == 6) {
                     isLoadSucceeded = 0;
                     if (func_020aaf84(var2, 0, isQuickSave, 0) != 0) {
-                        if (func_020ac864(isStartingInPartyZone == 0) != 0) {
+                        if (LoadWifiSaveBlock_020ac864(isStartingInPartyZone == 0) != 0) {
                             isLoadSucceeded = 1;
                             if (isQuickSave != 0 && GetSaveHeaderStatus_020ab9c0(0) == 0 &&
                                 func_020abca8() == 0) {

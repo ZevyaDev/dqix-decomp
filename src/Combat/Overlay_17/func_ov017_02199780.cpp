@@ -19,7 +19,7 @@ struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWindowManager_0205d2bc*);
 extern "C" void ResetTextWindowManager_0205d048(void* windowManager);
 
-extern "C" void func_ov017_021996fc(unsigned char* arg0);
+extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* resourcesBase);
 
 extern "C" int LoadToMainBG1CharacterData(int arg0, int arg1, unsigned int arg2);
 
@@ -131,5 +131,5 @@ extern "C" ARM void func_ov017_02199780(unsigned char* arg0) {
 		*(volatile unsigned int*)0x4000000 = (*(volatile unsigned int*)0x4000000 & ~0x1f00) | 0x1300;
 	}
 
-	func_ov017_021996fc(arg0);
+	ResetGestureMenu_ov017_021996fc(arg0);
 }

@@ -3,7 +3,7 @@
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void func_ov017_021bac24(int arg0);
-extern "C" void func_ov017_021ba8e0(int arg0);
+extern "C" void QueueChurchTask_ov017_021ba8e0(int gameResources);
 extern "C" void func_ov003_0217e300(int arg0);
 extern "C" void func_ov017_021b2c24(int arg0);
 extern "C" void func_ov017_021b65e0(int arg0, int arg1);
@@ -22,7 +22,7 @@ extern "C" ARM int func_0206f6cc(unsigned char* arg0, int arg1) {
     unsigned char var1 = arg0[arg1];
     switch (var1) {
         case 1: func_ov017_021bac24(var0); break;
-        case 2: func_ov017_021ba8e0(var0); break;
+        case 2: QueueChurchTask_ov017_021ba8e0(var0); break;
         case 3: func_ov003_0217e300(var0); break;
         case 4: func_ov017_021b2c24(var0); break;
         case 5: func_ov017_021b65e0(var0, 0); break;

@@ -7,9 +7,6 @@
 #define LOW_REGION(j, u) (u)
 #endif
 
-#if defined(jpn)
-#define func_ov005_0215a720 func_ov005_0215bc6c
-#endif
 
 struct Struct_ov005_02153954 {
     char unknown_0_[LOW_REGION(0xea0, 0xea4)];
@@ -23,12 +20,12 @@ struct BGLayer_0204b010;
 struct BGLayer_0204b8d0;
 
 
-// USA: func_ov005_0215a720
-extern "C" ARM void func_ov005_0215a720(Struct_ov005_02153954* arg0) {
-    if (!(arg0->unknown_3dcc_ & 0x100))
+// USA: DrawEquipMenuCategoryTabs_ov005_0215a720
+extern "C" ARM void DrawEquipMenuCategoryTabs_ov005_0215a720(Struct_ov005_02153954* equipMenuUI) {
+    if (!(equipMenuUI->unknown_3dcc_ & 0x100))
         return;
-    ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_ea4_))->PrepareIndexBuffer((void*)(0));
-    ((BGLayer*)((BGLayer_0204b8d0*)arg0->unknown_ea4_))->BlitSpriteByIndex(0, 0, 0, 0x10, 0, 0x10, 0x16, 0xffff);
-    ((BGLayer*)((BGLayer_0204b8d0*)arg0->unknown_ea4_))->BlitSpriteByIndex((unsigned char)(arg0->unknown_3dbc_ + 1), 0, 0, (short)(arg0->unknown_3dbc_ * 2 + 0xf), 0, 4, 3, 0xffff);
-    ((BGLayer*)(arg0->unknown_ea4_))->CleanIndexBufferCache((const void*)(0));
+    ((BGLayer*)((BGLayer_0204b010*)equipMenuUI->unknown_ea4_))->PrepareIndexBuffer((void*)(0));
+    ((BGLayer*)((BGLayer_0204b8d0*)equipMenuUI->unknown_ea4_))->BlitSpriteByIndex(0, 0, 0, 0x10, 0, 0x10, 0x16, 0xffff);
+    ((BGLayer*)((BGLayer_0204b8d0*)equipMenuUI->unknown_ea4_))->BlitSpriteByIndex((unsigned char)(equipMenuUI->unknown_3dbc_ + 1), 0, 0, (short)(equipMenuUI->unknown_3dbc_ * 2 + 0xf), 0, 4, 3, 0xffff);
+    ((BGLayer*)(equipMenuUI->unknown_ea4_))->CleanIndexBufferCache((const void*)(0));
 }

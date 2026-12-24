@@ -72,7 +72,7 @@ extern "C" void func_ov000_02163778(void* arg0);
 extern "C" void GetLeaderGroupOfMember_020dc548(signed char memberIndex, signed char* outMembers, signed char* outCount);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" Struct_ov017_021c9954* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
-extern "C" void func_ov017_021c98f4(int arg0, int arg1);
+extern "C" void ClearPartyBattleId_ov017_021c98f4(int battleId, int isForced);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" Struct_ov017_021c9954_4* func_ov017_021a7c8c(void* arg0);
 extern "C" void func_ov017_021a7c1c(unsigned char* arg0);
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov017_021c9954(int arg0, int arg1, int arg2, int arg3) 
         InitFieldMonster_02076a8c(var1);
         var1->unknown_0_.MakeHidden();
     }
-    func_ov017_021c98f4(arg0, 0);
+    ClearPartyBattleId_ov017_021c98f4(arg0, 0);
 
     if (arg1 != 0) {
         Struct_ov017_021c9954_3* var3 = func_ov017_021b8478(var2);

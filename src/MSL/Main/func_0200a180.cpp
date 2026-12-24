@@ -15,14 +15,14 @@ extern "C" int func_0200aa60(double arg0);
 extern "C" int func_0200aa74(double arg0);
 extern "C" double func_0200911c(double arg0, int* arg1);
 extern "C" double func_020091d8(double arg0, int arg1);
-extern "C" unsigned char func_0200a9cc(unsigned long long arg0);
+extern "C" unsigned char CountSetBits64_0200a9cc(unsigned long long value);
 extern "C" void func_02009998(Struct_020026b4* arg0, long arg1);
 extern "C" void func_020096ac(Struct_020026b4* arg0, unsigned long long arg1);
 extern "C" void func_02009778(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2);
 
 static inline int inline_0200a180(double arg0) {
     unsigned long long var0 = *(unsigned long long*)&arg0 | 0x0010000000000000ULL;
-    return func_0200a9cc((var0 & -var0) - 1);
+    return CountSetBits64_0200a9cc((var0 & -var0) - 1);
 }
 
 // USA: func_0200a180

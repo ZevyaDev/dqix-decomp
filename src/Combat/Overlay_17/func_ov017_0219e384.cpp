@@ -378,7 +378,7 @@ extern "C" void func_ov017_02196c08(unsigned char*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(struct Struct_ov017_0219e384_7* request, int monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, struct Struct_ov017_0219e384_7* request);
-extern "C" int func_020649f4(void* arg0, void* arg1);
+extern "C" int RunZoneEnterTrigger_020649f4(void* flagManager, void* triggerResult);
 struct Struct_02013fb4;
 extern "C" int func_0208dc00(Struct_02013fb4*, int, int);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
@@ -389,7 +389,7 @@ extern "C" void SetFollowCameraHomeAngle_020a2788(void* camera, short homeAngle)
 struct Struct_020a27cc;
 extern "C" void func_020a27cc(Struct_020a27cc*);
 struct Struct_020a2800;
-extern "C" void func_020a2800(Struct_020a2800*);
+extern "C" void SetDefaultFollowCameraView_020a2800(Struct_020a2800*);
 extern "C" void func_020a2830(void* arg0);
 struct Struct_020a2868;
 extern "C" void func_020a2868(Struct_020a2868*);
@@ -408,7 +408,7 @@ extern "C" void func_ov017_021a3338(void* arg0);
 extern "C" void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021d2ad0(short, int, int, int, unsigned char);
+extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, unsigned char);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void func_ov017_021a7a74(void* arg0, struct Struct_ov017_0219e384_7* arg1);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
@@ -902,7 +902,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			void* flagManager = func_0205ec34();
 			int isEventTaskQueued;
 			var17.enterTriggerResult_38_.zoneId_c_ = currentZoneId;
-			if (zoneEntry->isSetupSkipped_a_ == 0 && func_020649f4(flagManager, &var17.enterTriggerResult_38_) != 0) {
+			if (zoneEntry->isSetupSkipped_a_ == 0 && RunZoneEnterTrigger_020649f4(flagManager, &var17.enterTriggerResult_38_) != 0) {
 				RunDeferredTriggerActions_0206f81c(&var17.enterTriggerResult_38_);
 			}
 			isEventTaskQueued = IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 4);
@@ -938,7 +938,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				func_020a27cc((Struct_020a27cc*)camera);
 				break;
 			case 1:
-				func_020a2800((Struct_020a2800*)camera);
+				SetDefaultFollowCameraView_020a2800((Struct_020a2800*)camera);
 				break;
 			case 2:
 				func_020a2830(camera);
@@ -947,7 +947,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				func_020a2868((Struct_020a2868*)camera);
 				break;
 			default:
-				func_020a2800((Struct_020a2800*)camera);
+				SetDefaultFollowCameraView_020a2800((Struct_020a2800*)camera);
 				break;
 			}
 			if (GetKeyControlledCameraMode_020a3570((Struct_0204a170*)camera) != 0) {
@@ -1038,7 +1038,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 					var18.followerPosition_48_.unknown_0_[1] = 0;
 					var18.followerPosition_48_.unknown_0_[2] = 0xff000;
 				}
-				func_ov017_021d2ad0(member->inline_ov017_0219e384_2(), var18.followerPosition_48_.unknown_0_[0], var18.followerPosition_48_.unknown_0_[1], var18.followerPosition_48_.unknown_0_[2], 0);
+				SendPartyMemberPosition_ov017_021d2ad0(member->inline_ov017_0219e384_2(), var18.followerPosition_48_.unknown_0_[0], var18.followerPosition_48_.unknown_0_[1], var18.followerPosition_48_.unknown_0_[2], 0);
 			}
 		}
 		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && zoneEntry != 0 && zoneEntry->isSetupSkipped_a_ == 0) {
@@ -1057,7 +1057,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		}
 		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
 			int* position = (int*)((char*)gameState + Enum_ov017_0219e384_32608);
-			func_ov017_021d2ad0(0xce, *(int*)((char*)gameState + Enum_ov017_0219e384_32608), position[1], position[2], 0);
+			SendPartyMemberPosition_ov017_021d2ad0(0xce, *(int*)((char*)gameState + Enum_ov017_0219e384_32608), position[1], position[2], 0);
 		}
 		if (zoneEntry != 0 && (zoneEntry->loadFlags_6e_ & 0x20) != 0) {
 			func_ov017_0219c598(0, 0, 1);

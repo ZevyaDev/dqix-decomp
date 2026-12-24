@@ -25,7 +25,7 @@ extern "C" int IsMemberDead_ov002_0216364c(void *member);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void func_ov002_021575d4(char *arg0);
 extern "C" int func_ov002_02157500(char *arg0, int, int);
-extern "C" int func_ov002_0215b7d0(char* arg0);
+extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215b814(char *arg0);
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
@@ -146,7 +146,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)), 4, 1);
         }
     } else if (var0 == 2) {
-        int var11 = func_ov002_0215b7d0(arg0);
+        int var11 = PollWirelessLock_ov002_0215b7d0(arg0);
         if (var11 > 0) {
             *(short *) (arg0 + RG(0x1c00 + 0x28, 0x1af0))          = 0x232a;
             *(short *) (arg0 + RG(0x1c00 + 0x2a, 0x1af2))          = 0x232b;

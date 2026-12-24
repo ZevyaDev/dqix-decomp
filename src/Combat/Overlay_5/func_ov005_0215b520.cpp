@@ -77,7 +77,7 @@ struct Struct_ov005_02153ba4 {
     int unknown_c_, unknown_10_, unknown_14_;
     short unknown_18_;
 };
-extern "C" void func_ov023_021dcba4(void*, short);
+extern "C" void RequestItemInfoPanelItem_ov023_021dcba4(void*, short);
 
 struct Struct_ov005_0215b520_2 {
     char unknown_0_[REGION(0xea0,0xea4)];
@@ -295,7 +295,7 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
     GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
     short var25 = arg0->unknown_2d90_[arg0->unknown_3dbb_].itemId_0_;
     arg0->unknown_1244_.flags_774_ |= 0x80;
-    func_ov023_021dcba4(&arg0->unknown_1244_, var25);
+    RequestItemInfoPanelItem_ov023_021dcba4(&arg0->unknown_1244_, var25);
 #endif
 
 }

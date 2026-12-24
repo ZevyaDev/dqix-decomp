@@ -73,7 +73,7 @@ extern "C" void func_02054464(Struct_020545b8*, SafeAllocator*, Struct_ov017_021
 extern "C" void InitPartyMember_02037d10(Struct_ov017_0218f064_5*);
 extern "C" void func_02048104(Struct_02048104*);
 extern "C" void func_02054664(Struct_02054664*);
-extern "C" int func_ov017_02192548();
+extern "C" int GetNextCompanionOrder_ov017_02192548();
 extern "C" void func_020415d8(Struct_020415d8*);
 extern "C" void func_020c9be0();
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
@@ -155,14 +155,14 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     } else if (kind == 0x1000) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_724);
         func_02054664((Struct_02054664*)partyMember);
-        if (partyMember) partyMember->unknown_2d2_ = func_ov017_02192548();
+        if (partyMember) partyMember->unknown_2d2_ = GetNextCompanionOrder_ov017_02192548();
     } else if (kind == 0x4000) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_760);
         func_020415d8((Struct_020415d8*)partyMember);
     } else if (kind == 4) {
         partyMember = (Struct_ov017_0218f064_5*)allocator->Allocate(Enum_ov017_0218f064_724);
         func_02054664((Struct_02054664*)partyMember);
-        if (partyMember) partyMember->unknown_2d2_ = func_ov017_02192548();
+        if (partyMember) partyMember->unknown_2d2_ = GetNextCompanionOrder_ov017_02192548();
         hasPartObjects = 0;
     }
     if (!partyMember) func_020c9be0();

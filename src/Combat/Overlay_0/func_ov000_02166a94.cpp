@@ -54,7 +54,7 @@ extern "C" void func_ov000_02182114(char*);
 extern "C" void func_ov000_0218214c(void*, SafeAllocator*, const void*);
 extern "C" char* GetBattleNumberPopups_02039e70();
 extern "C" void ResetBattleNumberPopups_02039e7c(void*);
-extern "C" void func_02039f04(char*, int, const void*);
+extern "C" void LoadBattleNumberPopupSprites_02039f04(char*, int, const void*);
 extern "C" void func_020d6d18(Struct_020d6d18_2*);
 extern "C" void func_020d6d90(Struct_020d6d90_3*, const void*, SafeAllocator*, char*);
 extern "C" void func_020d76fc(Struct_020d76fc*);
@@ -153,7 +153,7 @@ extern "C" ARM void func_ov000_02166a94(Struct_ov000_02166a94_3* arg0) {
     func_ov000_0218214c(var23, var3, g_fileScratchSpace);
     char* var24 = GetBattleNumberPopups_02039e70();
     ResetBattleNumberPopups_02039e7c(var24);
-    func_02039f04(var24, (int)var3, g_fileScratchSpace);
+    LoadBattleNumberPopupSprites_02039f04(var24, (int)var3, g_fileScratchSpace);
     ((TextureArena*)(var1->unknown_230_))->Save();
     arg0->unknown_ea4_ = var3->Allocate(0xa48);
     func_020d6d18((Struct_020d6d18_2*)arg0->unknown_ea4_);

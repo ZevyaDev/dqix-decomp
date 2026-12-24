@@ -22,7 +22,7 @@ extern "C" void func_ov003_0216dcf0(void* arg0);
 #else
 extern "C" void func_ov004_0216dcf0(void* arg0);
 #endif
-extern "C" void func_ov003_0216ddfc(void* arg0);
+extern "C" void DrawInnReceptionSaveIcon_ov003_0216ddfc(void* reception);
 extern "C" void func_ov003_0217019c(void* arg0);
 extern "C" void DrawInnWindows_ov003_0215ca1c(void* inn);
 extern "C" void func_ov003_02173ea8(unsigned char* arg0);
@@ -45,7 +45,7 @@ extern "C" ARM void DrawInnReception2D_ov003_0216d468(void* reception) {
 #else
     func_ov004_0216dcf0(receptionBytes);
 #endif
-    func_ov003_0216ddfc(receptionBytes);
+    DrawInnReceptionSaveIcon_ov003_0216ddfc(receptionBytes);
 
     short state = *(short*)(receptionBytes + 4);
     if (state == 4) {

@@ -27,7 +27,7 @@ extern "C" int func_020dcc20(int arg0, int arg1);
 extern "C" int func_020dcbbc(unsigned char *arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
-extern "C" int func_ov002_0215b7d0(char* arg0);
+extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
 extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov002_0215b814(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
             *(short *) (arg0 + 0x1ab4) = -1;
         }
     } else if (var0 == 2) {
-        int var14 = func_ov002_0215b7d0(arg0);
+        int var14 = PollWirelessLock_ov002_0215b7d0(arg0);
         if (var14 > 0) {
             *(unsigned char *) (arg0 + 0xed8) = *(int *) (arg0 + 0x1a80);
             if (*(short *) (arg0 + 0x1aee) != -1) {
@@ -269,7 +269,7 @@ extern "C" ARM void func_ov002_02163664(char *arg0) {
             *(short *) (arg0 + 0x1b00 + 0xec) = -1;
         }
     } else if (var17 == 2) {
-        int var34 = func_ov002_0215b7d0(arg0);
+        int var34 = PollWirelessLock_ov002_0215b7d0(arg0);
         if (var34 > 0) {
             *(unsigned char *) (arg0 + 0xf80) = *(int *) (arg0 + 0x1000 + 0xbb8);
             if (*(short *) (arg0 + 0x1c00 + 0x26) != -1) {

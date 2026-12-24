@@ -6,7 +6,7 @@
 
 extern "C" void func_020c5354(void);
 extern "C" void ResetMatrixStacksToIdentity_020c537c(void);
-extern "C" void func_020c55b0(void);
+extern "C" void Clear3DEngineTables_020c55b0(void);
 
 // USA: func_020c51dc
 extern "C" ARM void func_020c51dc(void) {
@@ -37,7 +37,7 @@ extern "C" ARM void func_020c51dc(void) {
     *(volatile unsigned short*)0x400035c = 0;
     *(volatile unsigned short*)0x4000008 &= ~0x3;
 
-    func_020c55b0();
+    Clear3DEngineTables_020c55b0();
 
     *(volatile unsigned int*)0x40004a4 = 0x1f0080;
     *(volatile unsigned int*)0x40004a8 = 0;

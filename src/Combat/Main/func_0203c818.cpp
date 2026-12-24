@@ -5,7 +5,7 @@ struct Struct_0203c818_3;
 extern "C" void AdvanceNPCSpriteAnimation_0203f20c(Struct_0203c818_3*);
 extern "C" void func_0203ca24(void* arg0, void* arg1);
 struct Struct_0203c818;
-extern "C" void func_0203c960(Struct_0203c818*);
+extern "C" void MoveNPCSpriteTowardTarget_0203c960(Struct_0203c818*);
 int fix32ReduceAngle0To2Pi(int angle);
 
 struct Struct_0203c818_2 {
@@ -33,7 +33,7 @@ extern "C" ARM void func_0203c818(Struct_0203c818_2* arg0, void* arg1, int arg2,
         int var2;
 
         if (arg0->unknown_5c_ & 1) {
-            func_0203c960((Struct_0203c818*)arg0);
+            MoveNPCSpriteTowardTarget_0203c960((Struct_0203c818*)arg0);
         }
 
         var0 = 0;

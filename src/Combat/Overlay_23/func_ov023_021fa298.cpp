@@ -14,7 +14,7 @@ struct Struct_ov011_0218563c_3 {
 };
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void*);
-extern "C" int func_ov023_021fa5a0(void*, int);
+extern "C" int LoadStringListMenuObjectFile_ov023_021fa5a0(void*, int);
 
 // USA: func_ov023_021fa298
 #if defined(jpn)
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov023_021f9724(struct Struct_ov023_021f9724* arg0, int a
     arg0->unknown_a_ = 0;
     arg0->unknown_10_ = arg4;
     arg0->unknown_28_ = arg5;
-    func_ov023_021fa5a0(arg0, arg1);
+    LoadStringListMenuObjectFile_ov023_021fa5a0(arg0, arg1);
     return 1;
 }
 #else
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov023_021fa298(struct Struct_ov011_0218563c_3* arg0, int
     arg0->unknown_28_ = arg4;
     arg0->unknown_10_ = arg5;
     arg0->unknown_2c_ = arg6;
-    func_ov023_021fa5a0(arg0, arg1);
+    LoadStringListMenuObjectFile_ov023_021fa5a0(arg0, arg1);
     return 1;
 }
 #endif

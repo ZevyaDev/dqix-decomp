@@ -1,58 +1,58 @@
 #include <globaldefs.h>
 
-#define cpd ((unsigned char*)arg0)
-#define lpd ((unsigned int*)arg0)
+#define cpd ((unsigned char*)dst)
+#define lpd ((unsigned int*)dst)
 
 #define deref_auto_inc(p) *(p)++
 
-// USA: func_02001b2c
-extern "C" ARM void func_02001b2c(void* arg0, int arg1, unsigned int arg2) {
-    unsigned int var0 = (unsigned char)arg1;
-    unsigned int var1;
+// USA: FillMemory_02001b2c
+extern "C" ARM void FillMemory_02001b2c(void* dst, int value, unsigned int length) {
+    unsigned int fillWord = (unsigned char)value;
+    unsigned int count;
 
-    if (arg2 >= 32) {
-        var1 = (-(unsigned int)arg0) & 3;
+    if (length >= 32) {
+        count = (-(unsigned int)dst) & 3;
 
-        if (var1) {
-            arg2 -= var1;
+        if (count) {
+            length -= count;
             do {
-                deref_auto_inc(cpd) = var0;
-            } while (--var1);
+                deref_auto_inc(cpd) = fillWord;
+            } while (--count);
         }
 
-        if (var0) {
-            var0 |= var0 << 24 | var0 << 16 | var0 << 8;
+        if (fillWord) {
+            fillWord |= fillWord << 24 | fillWord << 16 | fillWord << 8;
         }
 
-        var1 = arg2 >> 5;
+        count = length >> 5;
 
-        if (var1) {
+        if (count) {
             do {
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-                deref_auto_inc(lpd) = var0;
-            } while (--var1);
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+                deref_auto_inc(lpd) = fillWord;
+            } while (--count);
         }
 
-        var1 = (arg2 & 31) >> 2;
+        count = (length & 31) >> 2;
 
-        if (var1) {
+        if (count) {
             do {
-                deref_auto_inc(lpd) = var0;
-            } while (--var1);
+                deref_auto_inc(lpd) = fillWord;
+            } while (--count);
         }
 
-        arg2 &= 3;
+        length &= 3;
     }
 
-    if (arg2) {
+    if (length) {
         do {
-            deref_auto_inc(cpd) = var0;
-        } while (--arg2);
+            deref_auto_inc(cpd) = fillWord;
+        } while (--length);
     }
 }

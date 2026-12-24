@@ -16,11 +16,11 @@ extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, cha
 
 struct Struct_ov000_021814bc {
     char unknown_0_[0x28];
-    int unknown_28_;
+    int statusFlags_28_;
     char unknown_2c_[0x3c - 0x2c];
-    int unknown_3c_;
+    int savedStatusFlags_3c_;
     char unknown_40_[0x4c - 0x40];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -28,27 +28,27 @@ struct Struct_ov000_021814bc {
 #endif
 };
 
-// USA: func_ov000_021814bc
-extern "C" ARM void func_ov000_021814bc(char* arg0) {
+// USA: ShowIncapacitatedPanelStatusText_ov000_021814bc
+extern "C" ARM void ShowIncapacitatedPanelStatusText_ov000_021814bc(char* battleUI) {
 #if !defined(jpn)
-    char var0[0x80];
+    char text[0x80];
 #endif
-    struct Struct_ov000_021814bc* var1;
-    int var2;
+    struct Struct_ov000_021814bc* panel;
+    int i;
     (void)GameState::GetInstance();
-    for (var2 = 0; var2 < 4; var2++) {
-        var1 = (struct Struct_ov000_021814bc*)(arg0 + 0x958) + *(signed char*)(arg0 + var2 + 0x6c);
-        if (var1->unknown_4c_ < 0) continue;
-        var1->unknown_3c_ = var1->unknown_28_;
-        if (!IsPanelMemberIncapacitated_ov000_021719f8((int*)var1)) continue;
+    for (i = 0; i < 4; i++) {
+        panel = (struct Struct_ov000_021814bc*)(battleUI + 0x958) + *(signed char*)(battleUI + i + 0x6c);
+        if (panel->memberIndex_4c_ < 0) continue;
+        panel->savedStatusFlags_3c_ = panel->statusFlags_28_;
+        if (!IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
 #if defined(jpn)
-        int var3 = func_ov000_02171a74(var1);
-        if (var3 < 0) continue;
-        char* var0 = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString(var3));
+        int stringId = func_ov000_02171a74(panel);
+        if (stringId < 0) continue;
+        char* text = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(stringId));
 #else
-        __clear(var0, 0x80);
-        if (func_ov000_02171a74(var1, var0) < 0) continue;
+        __clear(text, 0x80);
+        if (func_ov000_02171a74(panel, text) < 0) continue;
 #endif
-        SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)var1 + 0x50), var0);
+        SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)panel + 0x50), text);
     }
 }

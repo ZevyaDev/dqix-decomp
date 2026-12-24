@@ -5,7 +5,7 @@ extern "C" int func_ov027_021d8b40(int arg0, int arg1);
 #if defined(jpn)
 extern "C" void func_ov027_021dcd5c(void* arg0);
 #else
-extern "C" void func_ov025_021dcd5c(void* arg0);
+extern "C" void ResetBattleSceneDeferredCalls_ov025_021dcd5c(void* battleScene);
 #endif
 extern unsigned short* data_ov031_02290d14;
 
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_022389b0(int arg0) {
 #if defined(jpn)
 		func_ov027_021dcd5c((void*)arg0);
 #else
-		func_ov025_021dcd5c((void*)arg0);
+		ResetBattleSceneDeferredCalls_ov025_021dcd5c((void*)arg0);
 #endif
 	} else {
 		int var2 = DisableIRQInterrupts();

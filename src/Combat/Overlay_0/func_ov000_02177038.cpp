@@ -9,7 +9,7 @@ extern "C" int func_ov000_02177f28(void* arg0);
 extern "C" int func_ov000_0217819c(void* arg0);
 extern "C" int func_ov000_021785fc(void* arg0);
 extern "C" int func_ov000_0217542c(void* arg0);
-extern "C" void func_ov000_02176498(void* arg0, int arg1);
+extern "C" void RefreshPanelCommandMenuText_ov000_02176498(void* panel, int hasFrame);
 extern "C" void func_ov000_021788d8(void* arg0, int arg1, int arg2);
 extern "C" int func_ov000_02178cbc(void* arg0, int arg1, int arg2);
 extern "C" int func_ov000_02179128(void* arg0, int arg1, int arg2);
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov000_02177038(void* arg0, int arg1, int arg2, int arg3
         break;
     case 13:
         if (arg1 != 0) {
-            func_ov000_02176498((void*)arg1, func_ov000_0217542c(arg0));
+            RefreshPanelCommandMenuText_ov000_02176498((void*)arg1, func_ov000_0217542c(arg0));
         }
         break;
     case 14:

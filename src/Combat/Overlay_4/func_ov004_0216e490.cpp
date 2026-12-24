@@ -9,7 +9,7 @@ extern "C" unsigned char GetSoundEffectVolumeLevel_0205ea18(unsigned char* manag
 extern "C" void SetMusicVolumeLevel_0209ca70(void* manager, int volumeLevel);
 struct SoundEffectManager_02108760_2;
 extern "C" void SetSoundEffectVolumeLevel_0205e9f4(struct SoundEffectManager_02108760_2* manager, int volumeLevel);
-extern "C" int func_020ac864(int arg0);
+extern "C" int LoadWifiSaveBlock_020ac864(int isSecondCopy);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int ClearSaveHeader_020aba5c(int isSecondCopy);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov004_0216e490(void* arg0) {
 #endif
         SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, 3);
         SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, 3);
-        if (func_020ac864(1) == 0) {
+        if (LoadWifiSaveBlock_020ac864(1) == 0) {
 #if defined(jpn)
             data_ov004_02171034[3] = 1;
 #else

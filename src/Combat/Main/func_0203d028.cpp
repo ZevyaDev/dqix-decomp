@@ -62,7 +62,7 @@ struct NPCSpriteCache_0203d028_6 {
 };
 extern "C" void InitNPCSpriteCache_020401fc(struct NPCSpriteCache_0203d028_6* spriteCache, unsigned int slotCount, SafeAllocator* allocator);
 
-extern "C" int func_020652c8(int* arg0);
+extern "C" int GetFirstNPCData_020652c8(int* npcDataList);
 
 struct Struct_0203d028_7 {
     char unknown_0_[0xb5c];
@@ -163,7 +163,7 @@ struct QueueNode_02015438 { signed char type_0_; };
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
 extern "C" void func_0203c794(void* arg0);
-extern "C" void func_0203db24(unsigned char* arg0, int arg1);
+extern "C" void SetNPCSpriteCache_0203db24(unsigned char* npc, int spriteCache);
 
 struct Struct_0203d028_14;
 extern "C" void func_0203f02c(struct Struct_0203d028_14* arg0, int arg1, int arg2, char* arg3, int arg4, int arg5);
@@ -227,11 +227,11 @@ extern "C" void func_020408c8(struct Struct_0203d028_19* arg0, short arg1, short
 
 struct Struct_0203d028_20 {
     char unknown_0_[0xc4];
-    char unknown_c4_;
+    char animationIndex_c4_;
     char unknown_c5_[0xb];
-    int unknown_d0_;
+    int animationFlags_d0_;
 };
-extern "C" int func_02041598(struct Struct_0203d028_20* arg0, int arg1, int arg2);
+extern "C" int SetNPCModelAnimationByIndex_02041598(struct Struct_0203d028_20* model, int animationIndex, int arg2);
 
 extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y, int z);
 
@@ -336,7 +336,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
 
     struct Struct_0203d028_2* gameState = (Struct_0203d028_2*)GameState::GetInstance();
     GameResources* gameResources = GetGameResources();
-    struct Struct_0203d028_23* npcData = (struct Struct_0203d028_23*)func_020652c8(&npcManager->npcDataList_90_);
+    struct Struct_0203d028_23* npcData = (struct Struct_0203d028_23*)GetFirstNPCData_020652c8(&npcManager->npcDataList_90_);
     struct Struct_0203d028_8* zone = GetZone3D_02012fe4();
 #if defined(jpn)
     char* var4 = (char*)zone + 0x860;
@@ -456,7 +456,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                     npc->pSprite_14_ = allocator->Allocate(0x9c);
                     if (npc->pSprite_14_ == 0) goto abort_unlock;
                     func_0203c794(npc->pSprite_14_);
-                    func_0203db24((unsigned char*)npc, (int)npcManager);
+                    SetNPCSpriteCache_0203db24((unsigned char*)npc, (int)npcManager);
 
                     const char* spriteFileName = &data_020efdda;
                     if (npc->pSprite_14_ != 0) {
@@ -467,7 +467,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                     }
                     inline_0203d028_3(npc->pSprite_14_, 0x3d);
                     inline_0203d028_4(npc->pSprite_14_, 1);
-                    func_0203db24((unsigned char*)npc, (int)npcManager);
+                    SetNPCSpriteCache_0203db24((unsigned char*)npc, (int)npcManager);
 
                     SafeAllocator* renderAllocator = &inline_02021578(gameResources, 8);
                     renderAllocator->Reset();
@@ -546,7 +546,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             npc->pSprite_14_ = allocator->Allocate(0x9c);
             if (npc->pSprite_14_ == 0) goto abort_unlock;
             func_0203c794(npc->pSprite_14_);
-            func_0203db24((unsigned char*)npc, (int)npcManager);
+            SetNPCSpriteCache_0203db24((unsigned char*)npc, (int)npcManager);
 
             if (npcData->resourceName_4_[0] != 0 && npcData->npcType_2_ == 0) {
                 int var44 = 0;
@@ -647,7 +647,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             }
             else if (npc->pModelObject_18_ != 0) {
                 ((Object3D*)((struct Struct_0203d028_18*)npc->pModelObject_18_))->SetScale(0x10a, 0x10a, 0x10a);
-                func_02041598((struct Struct_0203d028_20*)npc->pModelObject_18_, placement->animationIndex_1e_, 0);
+                SetNPCModelAnimationByIndex_02041598((struct Struct_0203d028_20*)npc->pModelObject_18_, placement->animationIndex_1e_, 0);
                 if (npc->flags_0_ & 0x800) {
                     ((Object3D*)((unsigned char*)npc->pModelObject_18_))->SetFlag16();
                     ((Object3D*)((unsigned char*)npc->pModelObject_18_))->EnableFlag(0x2000000);

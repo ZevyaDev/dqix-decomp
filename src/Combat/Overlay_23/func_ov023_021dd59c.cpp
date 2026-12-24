@@ -23,7 +23,7 @@ struct Struct_020534ac;
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
-extern "C" void func_ov023_021dcc58(void* arg0);
+extern "C" void SetupItemInfoPanelSubScreenBGs_ov023_021dcc58(void* panel);
 extern "C" ARM void RemoveLoadTask_ov023_021db2e4(volatile int* loadTaskId);
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
@@ -174,7 +174,7 @@ extern "C" ARM void func_ov023_021dd59c(void* arg0) {
         }
         *(int*)(var0 + Enum_ov023_021dd59c_1840) = (var12 & 0x1f00) >> 8;
         if (*(signed char*)(var0 + Enum_ov023_021dd59c_1915) != 1) {
-            func_ov023_021dcc58(var0);
+            SetupItemInfoPanelSubScreenBGs_ov023_021dcc58(var0);
         }
         *(unsigned char*)(var0 + Enum_ov023_021dd59c_1910) = 1;
         *(unsigned char*)(var0 + Enum_ov023_021dd59c_1911) = 0;

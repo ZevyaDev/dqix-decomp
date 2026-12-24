@@ -5,15 +5,15 @@ extern "C" void SetCameraOrbitFromArray_0202e694(void*, int*);
 
 struct Struct_020a2800 {
     char unknown_0_[0x220];
-    int unknown_220_;
-    int unknown_224_;
-    int unknown_228_;
+    int orbitAngle_220_;
+    int orbitHeight_224_;
+    int orbitDistance_228_;
 };
 
-// USA: func_020a2800
-extern "C" ARM void func_020a2800(struct Struct_020a2800* arg0) {
-    arg0->unknown_224_ = 0x6000;
-    arg0->unknown_228_ = 0xb000;
-    SetCameraOrbitFromArray_0202e694(arg0, &arg0->unknown_220_);
-    SetCameraFieldOfView_0202e9a4((struct Struct_0202df68*)(arg0), (int)(0xf000));
+// USA: SetDefaultFollowCameraView_020a2800
+extern "C" ARM void SetDefaultFollowCameraView_020a2800(struct Struct_020a2800* camera) {
+    camera->orbitHeight_224_ = 0x6000;
+    camera->orbitDistance_228_ = 0xb000;
+    SetCameraOrbitFromArray_0202e694(camera, &camera->orbitAngle_220_);
+    SetCameraFieldOfView_0202e9a4((struct Struct_0202df68*)(camera), (int)(0xf000));
 }

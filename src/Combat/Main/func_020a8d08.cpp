@@ -13,7 +13,7 @@ struct Struct_02018300_3;
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021d2ad0(short arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short objectIndex, int x, int y, int z, unsigned char arg4);
 extern "C" void func_ov017_021d2c34(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -65,7 +65,7 @@ extern "C" ARM void func_020a8d08(struct Struct_020a8d08_2* arg0, unsigned char 
             var1->unknown_0_.position_ = var2->position_;
         }
         Vector3i var4 = var1->unknown_0_.position_;
-        func_ov017_021d2ad0(arg1, var4.x, var4.y, var4.z, 0);
+        SendPartyMemberPosition_ov017_021d2ad0(arg1, var4.x, var4.y, var4.z, 0);
         func_ov017_021d2c34(arg1, 0x1f, 0);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x402);
     } else {

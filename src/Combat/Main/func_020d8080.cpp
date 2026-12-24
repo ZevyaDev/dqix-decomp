@@ -16,18 +16,18 @@ extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 extern "C" void ResetStringList_020727d8(struct StringList_020727d8* stringList);
 
 struct Struct_020d8080 {
-    struct QueueNode_0204693c unknown_0_;   // 0x0
+    struct QueueNode_0204693c queueNode_0_;   // 0x0
     int unknown_4_;                          // 0x4
-    int unknown_8_;                          // 0x8
-    struct StringList_020727d8 unknown_c_;            // 0xc
-    SafeAllocator unknown_14_;             // 0x14
+    int step_8_;                          // 0x8
+    struct StringList_020727d8 stringList_c_;            // 0xc
+    SafeAllocator allocator_14_;             // 0x14
 };
 
-// USA: func_020d8080
-extern "C" ARM void func_020d8080(struct Struct_020d8080* arg0) {
-    ResetQueueNode_0204693c(&arg0->unknown_0_);
-    arg0->unknown_0_.type_0_ = 0x43;
-    arg0->unknown_8_ = 0;
-    ResetStringList_020727d8(&arg0->unknown_c_);
-    arg0->unknown_14_.ResetAllocatorPointer();
+// USA: ResetTreasureMapTask_020d8080
+extern "C" ARM void ResetTreasureMapTask_020d8080(struct Struct_020d8080* task) {
+    ResetQueueNode_0204693c(&task->queueNode_0_);
+    task->queueNode_0_.type_0_ = 0x43;
+    task->step_8_ = 0;
+    ResetStringList_020727d8(&task->stringList_c_);
+    task->allocator_14_.ResetAllocatorPointer();
 }

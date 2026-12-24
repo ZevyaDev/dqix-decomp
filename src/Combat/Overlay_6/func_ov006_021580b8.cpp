@@ -75,7 +75,7 @@ extern "C" void FillBGUnderMenuLayoutWindows_0207fe80(void*, int, int, int);
 extern "C" void FlushMenuLayoutBGScreenData_0207fd44(MenuLayout_0207fd44_2*);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc*);
 extern "C" void DrawYesNoWindow_020e2794(YesNoWindow_020e2794_2*, void*);
-extern "C" void func_ov006_021585c4(KrakPotMenu_ov006_02157a60*);
+extern "C" void DrawKrakPotMenuCursorSprite_ov006_021585c4(KrakPotMenu_ov006_02157a60*);
 extern "C" void func_ov006_0215868c(KrakPotMenu_ov006_02157a60*);
 extern "C" void func_ov006_021587d0(KrakPotMenu_ov006_02157a60*);
 extern "C" void func_ov006_02158914(KrakPotMenu_ov006_02157a60*);
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
             if (arg0->unknown_18_ != 0 && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)arg0->unknown_18_))
                 DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)arg0->unknown_18_, arg0->spriteSet_ac_);
             else
-                func_ov006_021585c4(arg0);
+                DrawKrakPotMenuCursorSprite_ov006_021585c4(arg0);
         }
         func_ov006_0215868c(arg0);
         func_ov006_021587d0(arg0);

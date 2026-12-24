@@ -24,7 +24,7 @@ struct PartyMemberData_02083738 {
 
 struct ItemData_02083508_2;
 extern "C" void InitItemData_020de1d4(struct ItemData_02083508_2*);
-extern "C" unsigned char* func_0208349c(unsigned char* arg0, int arg1);
+extern "C" unsigned char* GetEquipmentNameBuffer_0208349c(unsigned char* memberData, int recordIndex);
 
 // USA: UnequipCategory_02083738
 extern "C" ARM void UnequipCategory_02083738(struct PartyMemberData_02083738* memberData, int category) {
@@ -56,7 +56,7 @@ extern "C" ARM void UnequipCategory_02083738(struct PartyMemberData_02083738* me
 #if defined(jpn)
         equippedItem->pName_4_ = (unsigned char*)memberData + 0x56f + recordIndex * 0x15;
 #else
-        equippedItem->pName_4_ = func_0208349c((unsigned char*)memberData, recordIndex);
+        equippedItem->pName_4_ = GetEquipmentNameBuffer_0208349c((unsigned char*)memberData, recordIndex);
 #endif
     }
 }

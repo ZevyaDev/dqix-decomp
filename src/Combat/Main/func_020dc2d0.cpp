@@ -27,7 +27,7 @@ struct Struct_020dc2d0 {
     unsigned char unknown_c_4_ : 4;
 };
 
-extern "C" void func_020dc214(int arg0);
+extern "C" void StartRequestedMapDisplay_020dc214(int requestedMap);
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void func_020941b0(struct Struct_02093b90_2* arg0);
 extern "C" void* func_020d6c00(void);
@@ -77,11 +77,11 @@ extern "C" ARM void RestartMapDisplay_020dc2d0(int modeOverride) {
     }
 
     if (isTreasureMapMode) {
-        func_020dc214(1);
+        StartRequestedMapDisplay_020dc214(1);
     } else if (isWorldMapMode) {
-        func_020dc214(2);
+        StartRequestedMapDisplay_020dc214(2);
     } else {
-        func_020dc214(0);
+        StartRequestedMapDisplay_020dc214(0);
     }
 
     func_020941b0((Struct_02093b90_2*)GetNoticeQueue_020936f8());

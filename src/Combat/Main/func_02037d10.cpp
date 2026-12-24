@@ -6,12 +6,12 @@
 #define COMBAT_FIELD(x) (x)
 #endif
 
-extern "C" void func_02052a4c(void*);
+extern "C" void InitPartyMemberBase_02052a4c(void*);
 
 // USA: InitPartyMember_02037d10
 extern "C" ARM void InitPartyMember_02037d10(void* partyMember) {
     signed char* partyMemberBytes = (signed char*)partyMember;
-    func_02052a4c(partyMember);
+    InitPartyMemberBase_02052a4c(partyMember);
     *(unsigned short*)(partyMemberBytes + 0x0) |= 0x800;
     partyMemberBytes[COMBAT_FIELD(0x1cb)] = -1;
     partyMemberBytes[COMBAT_FIELD(0x1cc)] = 0;

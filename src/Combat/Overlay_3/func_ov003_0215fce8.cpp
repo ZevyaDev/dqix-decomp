@@ -66,7 +66,7 @@ struct Struct_ov003_0215fce8_2;
 extern "C" void func_ov003_02160b2c(struct Struct_ov003_0215fce8_2 *arg0);
 extern "C" int func_ov003_02160cc0(char *arg0);
 extern "C" void func_ov003_02167494(void *arg0, int arg1);
-extern "C" void func_ov003_02160ec4(void *arg0);
+extern "C" void UpdatePartyPlanningFontLoad_ov003_02160ec4(void *partyPlanning);
 extern "C" void func_ov003_02160f4c(void *arg0);
 extern "C" void func_ov003_02160794(void *arg0);
 extern "C" int UpdateKeyRepeat_02081f20(void *keyRepeat, int elapsedFrames);
@@ -137,7 +137,7 @@ extern "C" ARM int func_ov003_0215fce8(unsigned char *arg0, int arg1) {
         func_ov003_02167494(var8, arg1);
     }
     func_ov003_021604d0((struct Struct_ov003_0215fce8 *) arg0);
-    func_ov003_02160ec4(arg0);
+    UpdatePartyPlanningFontLoad_ov003_02160ec4(arg0);
     if (*(short *) (arg0 + SO(0x484)) >= 0) {
         *(unsigned int *) (arg0 + SO(0x464)) &= ~1u;
         func_ov003_02160f4c(arg0);

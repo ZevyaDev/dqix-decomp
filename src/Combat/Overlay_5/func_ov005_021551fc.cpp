@@ -5,15 +5,13 @@
 #define data_ov013_02187d94 data_ov013_02188cd0
 #define func_ov008_02187b20 func_ov008_021888fc
 #define func_ov012_0218432c func_ov012_021853a0
-#define func_ov012_0218930c func_ov012_02189be8
 #define func_ov012_0218adac func_ov012_0218bba0
-#define func_ov013_02185900 func_ov013_02186aec
 #else
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
 
-extern "C" void func_ov023_021dcba4(void* arg0, int arg1);
+extern "C" void RequestItemInfoPanelItem_ov023_021dcba4(void* panel, int itemId);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(void* panel, int itemId);
 
 // USA: ShowSelectedEquipItemInfo_ov005_021551fc
@@ -24,7 +22,7 @@ extern "C" ARM void ShowSelectedEquipItemInfo_ov005_021551fc(char* equipMenuUI, 
 	unsigned short* panelFlags = (unsigned short*)(equipMenuUI + 0x1900 + R(0x30,0xb8));
 	*panelFlags = *panelFlags | 0x80;
 	if (isRestart != 0) {
-		func_ov023_021dcba4(equipMenuUI + R(0x1240,0x1244), itemId);
+		RequestItemInfoPanelItem_ov023_021dcba4(equipMenuUI + R(0x1240,0x1244), itemId);
 	} else {
 		SetItemInfoPanelItem_ov023_021dcae0(equipMenuUI + R(0x1240,0x1244), itemId);
 	}

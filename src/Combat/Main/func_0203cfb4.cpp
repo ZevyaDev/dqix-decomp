@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 extern "C" void ClearNPCPlacementList_0206da74(int*);
-extern "C" void func_02064e20(int*);
+extern "C" void ClearNPCDataList_02064e20(int*);
 #include "std_library_functions.h"
 
 struct Struct_020401e4;
@@ -17,7 +17,7 @@ struct NPCManager_0203cfb4 {
 // USA: ResetNPCManager_0203cfb4
 extern "C" ARM void ResetNPCManager_0203cfb4(struct NPCManager_0203cfb4* npcManager) {
     func_020401e4((struct Struct_020401e4*)npcManager);
-    func_02064e20((int*)((char*)npcManager + 0x90));
+    ClearNPCDataList_02064e20((int*)((char*)npcManager + 0x90));
     ClearNPCPlacementList_0206da74((int*)((char*)npcManager + 0x94));
     memset((char*)npcManager + 0xc, 0, 0x80);
     npcManager->unknown_98_ = 0;

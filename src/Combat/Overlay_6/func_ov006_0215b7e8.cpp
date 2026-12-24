@@ -122,7 +122,7 @@ struct KrakPotMenu_ov006_02157a60 {
 extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
-extern "C" void func_ov006_0215f348(Struct_ov006_0215b7e8_2* arg0);
+extern "C" void ShowKrakPotMainMenuDescription_ov006_0215f348(Struct_ov006_0215b7e8_2* menu);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2* menuLayout, int windowId);
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov006_0215b7e8(KrakPotMenu_ov006_02157a60* arg0) {
             arg0->mainMenuTextId_360_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->activeWindowId_36e_);
         var0->cursorTextId_36_ = arg0->mainMenuTextId_360_;
         OpenMenuLayoutWindow_020813ec(var0, arg0->activeWindowId_36e_);
-        func_ov006_0215f348((Struct_ov006_0215b7e8_2*)arg0);
+        ShowKrakPotMainMenuDescription_ov006_0215f348((Struct_ov006_0215b7e8_2*)arg0);
         SetMenuLayoutWindowCursorMark_02081ea4((MenuLayout_0207fdcc_2*)var0, arg0->activeWindowId_36e_, 0);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
         arg0->pCursorTextId_44_ = 0;
@@ -168,7 +168,7 @@ extern "C" ARM void func_ov006_0215b7e8(KrakPotMenu_ov006_02157a60* arg0) {
                 HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)var0, 3);
             else
                 ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)var0, 3);
-            func_ov006_0215f348((Struct_ov006_0215b7e8_2*)arg0);
+            ShowKrakPotMainMenuDescription_ov006_0215f348((Struct_ov006_0215b7e8_2*)arg0);
         }
         arg0->unknown_42c_ = 0;
         if (IsKrakPotConfirmPressed_ov006_02158a28(arg0))

@@ -38,7 +38,7 @@ extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6*, unsigned
 extern "C" void* GetNPCPlacementList_0203cffc(void*);
 extern "C" void* func_0203cff4(void*);
 extern "C" void ClearNPCPlacementList_0206da74(int*);
-extern "C" void func_02064e20(int*);
+extern "C" void ClearNPCDataList_02064e20(int*);
 extern "C" void ParseNPCPlacementFile_0206da80(void*, int, int, int, int, SafeAllocator*, const void*, int);
 extern "C" void func_02064e2c(int, int, int, Struct_02013fb4*, int);
 extern "C" void func_02064e88(void*, void*, SafeAllocator*);
@@ -106,7 +106,7 @@ extern "C" ARM int func_ov017_021a2c14(GameResources* arg0, Zone3D_StructPtr_8* 
         ++var16;
     }
     void* var21 = func_0203cff4(var2);
-    func_02064e20((int*)var21);
+    ClearNPCDataList_02064e20((int*)var21);
     var17 = 0;
     while (PrepareReadFileInNARCByID(&var11, &var10, var17)) {
         NitroVM_WriteOutFilePath(&var11, var13, 0x50);

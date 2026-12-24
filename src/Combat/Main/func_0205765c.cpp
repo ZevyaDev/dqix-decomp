@@ -83,7 +83,7 @@ extern "C" ARM void DrawBeffParticles_0205765c(int emitterAddress) {
             count++;
         }
         if (count > 0) {
-            func_02056c3c(emitter, distanceEntries, 0, count - 1);
+            SortParticlesByDistance_02056c3c(emitter, distanceEntries, 0, count - 1);
             for (int i = 0; i < count; i++) {
                 DrawBeffParticle_02059a54(distanceEntries[i].pParticle_0_);
             }

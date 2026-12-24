@@ -4,7 +4,6 @@
 #define func_ov005_0215a2c8 func_ov005_0215b81c
 #define func_ov005_0215a418 func_ov005_0215b96c
 #define func_ov005_0215a620 func_ov005_0215bb74
-#define func_ov005_0215a720 func_ov005_0215bc6c
 #define func_ov005_0215aa44 func_ov005_0215bf64
 #define func_ov005_0215ae7c func_ov005_0215c33c
 #define func_ov005_0215b0a0 func_ov005_0215c4b4
@@ -45,7 +44,7 @@ struct Struct_ov005_02153954 {
 
 extern "C" void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKind, int tint);
 extern "C" void func_ov005_0215a37c(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215a720(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuCategoryTabs_ov005_0215a720(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215a2c8(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215a3bc(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215aa44(Struct_ov005_02153954* arg0);
@@ -97,7 +96,7 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
             DrawSelectionFrame_ov005_021537bc(arg0->unknown_1a34_, 0, 0x7fff);
         if (!(arg0->unknown_3dcc_ & 0x2000))
             func_ov005_0215a37c(arg0);
-        func_ov005_0215a720(arg0);
+        DrawEquipMenuCategoryTabs_ov005_0215a720(arg0);
         func_ov005_0215a2c8(arg0);
         func_ov005_0215a3bc(arg0);
         func_ov005_0215aa44(arg0);
