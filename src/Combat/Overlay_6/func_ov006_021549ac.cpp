@@ -102,7 +102,7 @@ extern Type_02000c9c_7 gNullMemberFunctionPointer_020e6d5c;
 
 extern "C" void LoadKrakPotMainScreenBG_ov006_02156bd8(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c* menuLayout, int ticks);
-extern "C" void func_ov006_02156fdc(Struct_ov006_02154614* arg0);
+extern "C" void FinishItemIconLoads_ov006_02156fdc(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void func_ov006_02156d70(Struct_ov006_02154614* arg0);
 extern "C" void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614* krakPotMainScreen);
 
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov006_021549ac(Struct_ov006_02154614* arg0, int arg1) {
     MenuLayout_0207fc6c* var0 = (MenuLayout_0207fc6c*)arg0->unknown_1d4_;
     if (var0 != 0)
         UpdateMenuLayoutWindows_0207fc6c(var0, arg1);
-    func_ov006_02156fdc(arg0);
+    FinishItemIconLoads_ov006_02156fdc(arg0);
     func_ov006_02156d70(arg0);
     struct Struct_ov006_0215ff94 var1;
     var1 = gInitialKrakPotMainScreenStateMethods_ov006_0215ff94;

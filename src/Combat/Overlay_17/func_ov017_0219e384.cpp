@@ -298,7 +298,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-extern "C" void func_ov017_021c4664(int arg0, struct Struct_ov009_0218aa28 arg1, int arg2);
+extern "C" void SendZoneEntryPosition_ov017_021c4664(int zoneId, struct Struct_ov009_0218aa28 position, int rotationY);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" void func_ov017_021d035c(unsigned char arg0, unsigned char arg1, unsigned char arg2);
@@ -517,7 +517,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			var26 = (unsigned short*)((char*)var26 + Enum_ov017_0219e384_17408);
 			*(unsigned short*)(gameResources + Enum_ov017_0219e384_17582) = 0;
 			var26[1] = 0;
-			func_ov017_021c4664(zoneEntry->zoneId_0_, *(struct Struct_ov009_0218aa28*)zoneEntry->position_10_, zoneEntry->rotationY_1c_);
+			SendZoneEntryPosition_ov017_021c4664(zoneEntry->zoneId_0_, *(struct Struct_ov009_0218aa28*)zoneEntry->position_10_, zoneEntry->rotationY_1c_);
 			if (IsLocalWirelessGuest_0202c540(wireless) != 0 && zoneEntry->unknown_67_ != 0 && *(unsigned short*)(gameResources + Enum_ov017_0219e384_17580) != 0) {
 				*(unsigned short*)(gameResources + Enum_ov017_0219e384_17580) = 0;
 			}

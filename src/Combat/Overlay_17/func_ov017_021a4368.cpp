@@ -22,7 +22,7 @@ extern "C" void func_ov017_021aaec8(char*);
 extern "C" void func_ov017_021acd00(void*);
 extern "C" void func_ov017_021afabc(struct Struct_ov017_021a4368_4*);
 extern "C" void func_ov017_021c0550(void*);
-extern "C" void func_ov017_021c1220(void*);
+extern "C" void CopyBattleRecordsTaskToVRAM_ov017_021c1220(void*);
 extern "C" void CopyInnReceptionTaskToVRAM_ov003_0217f248(struct Struct_ov003_0217f248*);
 extern "C" void CopyKrakPotTaskToVRAM_ov017_021b1d04(void*);
 extern "C" void func_ov017_021b1f9c(void*);
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov017_021a4368(void* arg0, Struct_ov017_021a4368_2* arg
     case 31: func_ov017_021acd00(arg1); return;
     case 38: func_ov017_021afabc((Struct_ov017_021a4368_4*)arg1); return;
     case 40: func_ov017_021c0550(arg1); return;
-    case 41: func_ov017_021c1220(arg1); return;
+    case 41: CopyBattleRecordsTaskToVRAM_ov017_021c1220(arg1); return;
     case 42: CopyInnReceptionTaskToVRAM_ov003_0217f248((Struct_ov003_0217f248*)arg1); return;
     case 43: CopyKrakPotTaskToVRAM_ov017_021b1d04(arg1); return;
     case 44: func_ov017_021b1f9c(arg1); return;

@@ -22,7 +22,7 @@ struct Struct_ov005_02153954 {
 
 struct Struct_ov005_02159850 {
     char unknown_0_[LOW_REGION(0x34f8, 0x3708)];
-    int* unknown_3708_;
+    int* pEquipMenuTask_3708_;
 };
 
 extern "C" void* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
@@ -46,5 +46,5 @@ extern "C" ARM void func_ov005_0215a2c8(Struct_ov005_02153954* arg0) {
         var3++;
         arg0->flags_3dcc_ &= ~0x40000;
     }
-    func_ov023_021e31e4(GetEquipMenu_ov017_021a193c(((Struct_ov005_02159850*)GetGameResources())->unknown_3708_), var0, var1, var2, var3);
+    func_ov023_021e31e4(GetEquipMenu_ov017_021a193c(((Struct_ov005_02159850*)GetGameResources())->pEquipMenuTask_3708_), var0, var1, var2, var3);
 }

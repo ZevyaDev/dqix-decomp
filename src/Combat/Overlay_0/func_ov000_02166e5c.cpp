@@ -110,7 +110,7 @@ struct Struct_ov000_02166e5c_8 {
 };
 struct Struct_ov000_02183014 { unsigned char unknown_0_[4]; };
 
-extern "C" void func_020545b8(Struct_020545b8*);
+extern "C" void DestroyPartyMemberSlotAllocators_020545b8(Struct_020545b8*);
 struct TextureVRAMArea_0203d028;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
 struct Struct_02054664;
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov000_02166e5c(Struct_ov000_02166e5c* arg0) {
 #else
 #define blocks_3 var0[3]
 #endif
-    func_020545b8((Struct_020545b8*)func_ov017_021a11f4(var2, 2));
+    DestroyPartyMemberSlotAllocators_020545b8((Struct_020545b8*)func_ov017_021a11f4(var2, 2));
     var3->Reset();
     ((TextureArena*)((TextureVRAMArea_0203d028*)&blocks_3))->Reset();
     ((TextureArena*)(blocks_3.unknown_0_))->Restore();

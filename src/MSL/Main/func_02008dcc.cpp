@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" double func_020085cc(double arg0, double arg1, int arg2);
+extern "C" double ComputeReducedAngleSine_020085cc(double angle, double angleTail, int hasAngleTail);
 extern "C" int func_02007028(double arg0, double* arg1);
 extern "C" double func_020076f0(double arg0, double arg1);
 
@@ -24,11 +24,11 @@ extern "C" ARM double func_02008dcc(double arg0) {
         case 0:
             return func_020076f0(var0[0], var0[1]);
         case 1:
-            return -func_020085cc(var0[0], var0[1], 1);
+            return -ComputeReducedAngleSine_020085cc(var0[0], var0[1], 1);
         case 2:
             return -func_020076f0(var0[0], var0[1]);
         default:
-            return func_020085cc(var0[0], var0[1], 1);
+            return ComputeReducedAngleSine_020085cc(var0[0], var0[1], 1);
         }
     }
 }

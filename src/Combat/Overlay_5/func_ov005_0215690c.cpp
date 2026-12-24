@@ -37,7 +37,7 @@ struct Struct_ov005_02153ba4_2 {
 #else
     char unknown_500_[0x634 - 0x500];
 #endif
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_02153ba4 {
@@ -244,8 +244,8 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     arg0->unknown_3dc0_ = 1;
     arg0->flags_3dcc_ |= 0x80;
     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
-    var3->unknown_634_ &= ~1;
-    var3->unknown_634_ &= ~0x80;
+    var3->flags_634_ &= ~1;
+    var3->flags_634_ &= ~0x80;
     arg0->flags_3dcc_ &= ~4;
     arg0->flags_3dcc_ &= ~8;
 }

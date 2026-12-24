@@ -6,7 +6,7 @@
 #include "Graphics/OBJSpriteSet.h"
 #include "Resource/PAC.h"
 
-struct Struct_0208baec_2 { unsigned char unknown_0_[0xc]; int unknown_c_, unknown_10_, unknown_14_, unknown_18_; unsigned short unknown_1c_; unsigned short unknown_1e_; unsigned short unknown_20_; unsigned char unknown_22_; unsigned char unknown_23_[5]; };
+struct Struct_0208baec_2 { unsigned char unknown_0_[0xc]; int scaleX_c_, scaleY_10_, positionX_14_, positionY_18_; unsigned short normalizedAngle_1c_; unsigned short unknown_1e_; unsigned short rotScaleDataIndex_20_; unsigned char destinationObjIndex_22_; unsigned char unknown_23_[5]; };
 
 struct Struct_0208cfcc { char unknown_0_[0x3c]; SafeAllocator spriteAllocator_3c_; };
 struct Struct_0208cfcc_2 { char unknown_0_[0x40]; Struct_0208baec_2* pMetatiles_40_; char unknown_44_[8]; unsigned short metatileCount_4c_; char unknown_4e_[2]; unsigned char isSubScreen_50_; char unknown_51_[3]; };

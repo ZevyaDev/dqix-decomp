@@ -46,7 +46,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" Struct_020130b0* func_0201e844(void*, int, int);
 extern "C" void func_020de848(void*);
 extern "C" int LoadItemTableByIds_020de9a4(void*, SafeAllocator*, void*, unsigned int, short*, unsigned short);
-extern "C" void func_02013b70(Zone3D*, SafeAllocator*);
+extern "C" void CreatePotsAndBarrels_02013b70(Zone3D*, SafeAllocator*);
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 
@@ -144,7 +144,7 @@ extern "C" ARM void SetUpZoneLootContainers_0201647c(Zone3D* zone) {
         BackgroundLoader::RemoveLockGlobal();
 #endif
     }
-    func_02013b70(zone, zone->pAllocator_68_);
+    CreatePotsAndBarrels_02013b70(zone, zone->pAllocator_68_);
     if ((*(unsigned short*)(zone->unk_276c + 0x6e))) {
         func_02013cb0(zone, (*(unsigned short*)(zone->unk_276c + 0x6e)));
         (*(unsigned short*)(zone->unk_276c + 0x6e)) = 0;

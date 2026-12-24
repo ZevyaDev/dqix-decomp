@@ -136,7 +136,7 @@ extern "C" void func_ov012_02185e18(Struct_ov012_021863fc_2* arg0);
 extern "C" void CopyProfileScript_ov012_02185ea8(char* profileMenu);
 extern "C" void LoadProfileTitleNames_ov012_02185f04(char* profileMenu);
 extern "C" void LoadProfileMenuWindows_ov012_02185f74(Struct_ov012_021863fc_2* profileMenu);
-extern "C" void func_ov012_021861e0(Struct_ov012_021863fc_2* arg0);
+extern "C" void LoadProfileMenuSprites_ov012_021861e0(Struct_ov012_021863fc_2* profileMenu);
 extern "C" void func_ov012_021862fc(Struct_ov012_021863fc_2* arg0);
 extern "C" void func_ov012_02184654(Struct_ov012_021863fc_2* arg0);
 void SetSubBrightness(GameResources* resources, int brightness, int frames);
@@ -309,7 +309,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
                         LoadProfileMenuWindows_ov012_02185f74((Struct_ov012_021863fc_2*)profileMenu);
                         break;
                     case 3:
-                        func_ov012_021861e0((Struct_ov012_021863fc_2*)profileMenu);
+                        LoadProfileMenuSprites_ov012_021861e0((Struct_ov012_021863fc_2*)profileMenu);
                         break;
                 }
                 break;
@@ -469,7 +469,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_2
                         LoadProfileMenuWindows_ov012_02185f74(profileMenu);
                         break;
                     case 4:
-                        func_ov012_021861e0(profileMenu);
+                        LoadProfileMenuSprites_ov012_021861e0(profileMenu);
                         break;
                     case 5:
                         func_ov012_021862fc(profileMenu);

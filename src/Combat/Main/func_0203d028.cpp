@@ -215,14 +215,14 @@ struct ObjectArchiveLoadInfo;
 
 struct Struct_0203d028_18 { char unknown_0_[0x5c]; short unknown_5c_; short unknown_5e_; short unknown_60_; };
 
-struct Struct_020408c8 { char unknown_0_[0x1c]; int unknown_1c_; int unknown_20_; int unknown_24_; };
+struct Struct_020408c8 { char unknown_0_[0x1c]; int scaleX_1c_; int scaleY_20_; int scaleZ_24_; };
 struct Struct_0203d028_19 {
     char unknown_0_[0x14];
-    struct Struct_020408c8* unknown_14_;
-    void* unknown_18_;
-    void* unknown_1c_;
+    struct Struct_020408c8* pSprite_14_;
+    void* pModelObject_18_;
+    void* pGameObject_1c_;
 };
-extern "C" void func_020408c8(struct Struct_0203d028_19* arg0, short arg1, short arg2, short arg3);
+extern "C" void SetNPCScale_020408c8(struct Struct_0203d028_19* npc, short x, short y, short z);
 
 struct Struct_0203d028_20 {
     char unknown_0_[0xc4];
@@ -642,7 +642,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             }
 
             if (npc->pSprite_14_ != 0) {
-                func_020408c8((struct Struct_0203d028_19*)npc, 0x8f, 0x8f, 0x8f);
+                SetNPCScale_020408c8((struct Struct_0203d028_19*)npc, 0x8f, 0x8f, 0x8f);
             }
             else if (npc->pModelObject_18_ != 0) {
                 ((Object3D*)((struct Struct_0203d028_18*)npc->pModelObject_18_))->SetScale(0x10a, 0x10a, 0x10a);

@@ -101,7 +101,7 @@ struct Struct_ov006_02154614 {
 };
 #endif
 
-extern "C" void func_ov006_02155508(Struct_ov006_02154614* arg0);
+extern "C" void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
 
 // USA: func_ov006_021555b0
@@ -109,11 +109,11 @@ extern "C" ARM void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov00
     if (arg1 == 0 || arg2 == 0) {
         if (arg0->pRecipeState_1c0_ == arg2)
             return;
-        func_ov006_02155508(arg0);
+        CancelItemInfoLoads_ov006_02155508(arg0);
         return;
     }
     if (arg2 != 0 && !arg2->isKnown_2_1_) {
-        func_ov006_02155508(arg0);
+        CancelItemInfoLoads_ov006_02155508(arg0);
         return;
     }
     if (arg0->pShownRecipe_1b4_ != 0 && arg0->pShownRecipe_1b4_->recipeId_0_ == arg1->recipeId_0_)

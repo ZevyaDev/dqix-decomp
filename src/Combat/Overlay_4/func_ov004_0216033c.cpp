@@ -27,7 +27,7 @@ extern "C" int GetSkillMaxMPBonus_02086314(unsigned char* memberData);
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" extern int func_ov023_021f6f10(void* arg0);
 extern "C" int func_ov004_0215e460(void);
-extern "C" int func_ov004_0215e4e8(void* arg0, int arg1);
+extern "C" int GetMenuTextLabelWidth_ov004_0215e4e8(void* menu, int id);
 extern "C" int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 
 typedef Vector3i Type_02000c9c_18;
@@ -332,7 +332,7 @@ stats_done:
     if (func_ov004_0215e460() != 0) vocationStringId = 4;
     SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xf, vocationStringId);
 
-    int vocationTextWidth = func_ov004_0215e4e8(menu, 0xf);
+    int vocationTextWidth = GetMenuTextLabelWidth_ov004_0215e4e8(menu, 0xf);
     Struct_ov004_0215fdfc_4* vocationLabel = FindMenuObject_ov004_0215e47c(menu, 0xf);
     if (vocationLabel) {
         const Vector3i& vocationPosition = vocationLabel->inline_ov004_0216033c_2();

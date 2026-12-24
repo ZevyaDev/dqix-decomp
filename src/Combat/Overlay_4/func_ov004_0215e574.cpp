@@ -9,12 +9,12 @@ public:
     virtual Vector3i inline_ov004_0215e574_9();
 };
 
-extern "C" int func_ov004_0215e4e8(void* arg0, int arg1);
+extern "C" int GetMenuTextLabelWidth_ov004_0215e4e8(void* menu, int id);
 extern "C" Struct_ov004_0215e574* FindMenuObject_ov004_0215e47c(void* menu, int id);
 
 // USA: CenterMenuTextLabel_ov004_0215e574
 extern "C" ARM void CenterMenuTextLabel_ov004_0215e574(void* menu, int id, int width, int x) {
-    int textWidth = func_ov004_0215e4e8(menu, (short)id);
+    int textWidth = GetMenuTextLabelWidth_ov004_0215e4e8(menu, (short)id);
     Struct_ov004_0215e574* label = FindMenuObject_ov004_0215e47c(menu, id);
     if (!label) return;
     Vector3i position;

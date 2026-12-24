@@ -151,7 +151,7 @@ extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void*, int);
 extern "C" void func_ov000_02167e6c(unsigned char*);
 extern "C" Struct_020d6ec8* func_ov000_02163524(void*);
 extern "C" void func_020d6f44(Struct_020d6ec8*);
-extern "C" void func_020d738c(void*);
+extern "C" void ShowCombatantStatusEffects_020d738c(void*);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
@@ -255,7 +255,7 @@ unsigned char ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30*, Struct_o
 void* GetBattleCamera_ov000_02160f14( BattleScene_ov000_02160da0*);
 void SendCombatantCells_ov017_021c894c(unsigned short);
 void SendCombatantCellPositions_ov017_021c8758(unsigned short);
-void func_ov017_021c8654();
+void SendPartyGold_ov017_021c8654();
 void* GetEffectManager_02057924();
 void RemoveEffectResource_02057f00(void*, int);
 void func_ov000_02168144( BattleScene_ov000_02160da0*);
@@ -638,7 +638,7 @@ state1:
         {
             Struct_020d6ec8* combatantSlots = func_ov000_02163524(battleScene);
             func_020d6f44(combatantSlots);
-            func_020d738c(combatantSlots);
+            ShowCombatantStatusEffects_020d738c(combatantSlots);
         }
         if (battle->turnCount_8e20_ > 0) {
             func_ov000_02162cbc(battleScene);
@@ -1179,7 +1179,7 @@ state1:
                     battleScene->step_eac_ = 0x12;
                     SendCombatantCells_ov017_021c894c(battleScene->unknown_2a0_->fieldMonsterId_8_);
                     SendCombatantCellPositions_ov017_021c8758(battleScene->unknown_2a0_->fieldMonsterId_8_);
-                    func_ov017_021c8654();
+                    SendPartyGold_ov017_021c8654();
                     SendPartyTacticsAndPositions_ov017_021c847c();
                     isPartyDead = 1;
                     for (i = 0; i < 4; i++) {

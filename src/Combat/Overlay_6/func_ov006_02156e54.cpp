@@ -49,22 +49,22 @@ struct Struct_ov006_02154614 {
     Struct_ov006_02156e54 unknown_894_[4];
 };
 
-// USA: func_ov006_02156e54
-extern "C" ARM void func_ov006_02156e54(Struct_ov006_02154614* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    Struct_ov006_02156e54* var1 = arg0->unknown_894_;
-    for (unsigned char var2 = 0; var2 < 4; var2++) {
-        if (var1->unknown_70_ > 0)
-            var0->RemoveTask(var1->unknown_70_);
-        var1->unknown_70_ = -1;
-        func_ov006_0215479c(var1);
-        var1->unknown_0_.unknown_5e_ = 0;
-        var1->unknown_0_.unknown_14_ = func_0203be40(func_0203bd08()) + (var2 << 6) + 0x100;
-        var1->unknown_0_.unknown_38_ = var2 * 0x120 + 0x240;
-        var1->unknown_0_.unknown_3c_ = (var2 + LOW_REGION(8, 10)) & 0xf;
-        var1->unknown_0_.unknown_40_ = 0;
-        var1->unknown_76_ = (var2 << 5) + 0x20;
-        var1->unknown_78_ = 0x80;
-        var1++;
+// USA: ResetItemIconSlots_ov006_02156e54
+extern "C" ARM void ResetItemIconSlots_ov006_02156e54(Struct_ov006_02154614* krakPotMainScreen) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    Struct_ov006_02156e54* slot = krakPotMainScreen->unknown_894_;
+    for (unsigned char i = 0; i < 4; i++) {
+        if (slot->unknown_70_ > 0)
+            loader->RemoveTask(slot->unknown_70_);
+        slot->unknown_70_ = -1;
+        func_ov006_0215479c(slot);
+        slot->unknown_0_.unknown_5e_ = 0;
+        slot->unknown_0_.unknown_14_ = func_0203be40(func_0203bd08()) + (i << 6) + 0x100;
+        slot->unknown_0_.unknown_38_ = i * 0x120 + 0x240;
+        slot->unknown_0_.unknown_3c_ = (i + LOW_REGION(8, 10)) & 0xf;
+        slot->unknown_0_.unknown_40_ = 0;
+        slot->unknown_76_ = (i << 5) + 0x20;
+        slot->unknown_78_ = 0x80;
+        slot++;
     }
 }

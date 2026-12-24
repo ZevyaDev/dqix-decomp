@@ -81,7 +81,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
             arg0->unknown_14_->unknown_2a_ = var5->spriteDiffuseColor_;
         }
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)GetGameResources()->unknown_ptr_array_36fc[0]) != 4) {
-            if (!(arg0->unknown_0_ & 1) && !(arg0->unknown_0_ & 0x20000)) {
+            if (!(arg0->flags_0_ & 1) && !(arg0->flags_0_ & 0x20000)) {
                 if (arg0->unknown_c_ != 0 && arg0->unknown_c_->unknown_1f_ != 0) {
                     Struct_02040c2c_2* var6 = arg0->unknown_14_;
                     if (!(var6->unknown_5c_ & 1) && arg0->unknown_4_ < arg0->unknown_14_->inline_02040c2c()) {
@@ -96,7 +96,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
                             func_0204117c((struct Struct_02040c2c_5*)arg0, (struct Position_02028460_3*)&var0);
                             break;
                         }
-                        if (arg0->unknown_0_ & 8) {
+                        if (arg0->flags_0_ & 8) {
                             arg0->unknown_4_ = 0;
                         } else {
                             arg0->unknown_4_ = rand() % 2000 + 2000;
@@ -113,7 +113,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
             }
         }
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)GetGameResources()->unknown_ptr_array_36fc[0]) != 4) {
-            if (!(arg0->unknown_0_ & 1) && !(arg0->unknown_0_ & 0x20000)) {
+            if (!(arg0->flags_0_ & 1) && !(arg0->flags_0_ & 0x20000)) {
                 if (arg0->unknown_c_ != 0 && arg0->unknown_c_->unknown_1f_ != 0) {
                     Struct_02040c2c_3* var7 = arg0->unknown_18_;
                     if (!(var7->unknown_ac_ & 1)) {
@@ -128,7 +128,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
                                 func_0204117c((struct Struct_02040c2c_5*)arg0, (struct Position_02028460_3*)&var7->unknown_0_.position_);
                                 break;
                             }
-                            if (arg0->unknown_0_ & 8) {
+                            if (arg0->flags_0_ & 8) {
                                 arg0->unknown_4_ = 0;
                             } else {
                                 arg0->unknown_4_ = rand() % 2000 + 2000;
@@ -161,5 +161,5 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
         arg0->unknown_10_->rotation_ = *var8;
         arg0->unknown_10_->AdvanceEffects();
     }
-    arg0->unknown_0_ &= ~0x20000u;
+    arg0->flags_0_ &= ~0x20000u;
 }

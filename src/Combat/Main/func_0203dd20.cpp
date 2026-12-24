@@ -9,24 +9,24 @@
 
 struct Struct_0203dd20_2 {
     char unknown_0_[0xc];
-    Struct_0203dd20* unknown_c_[0x20];
+    Struct_0203dd20* npcs_c_[0x20];
 };
 
-// USA: func_0203dd20
-extern "C" ARM void func_0203dd20(struct Struct_0203dd20_2* arg0) {
-    GameState* var0;
-    void* var1;
-    int var2;
-    unsigned int var3;
-    int var4;
-    var0 = GameState::GetInstance();
-    var1 = func_020100bc(var0);
-    var2 = var0->GetEffectiveDeltaTime();
-    var3 = var0->GetTickCount();
-    for (var4 = 0; var4 < 0x20; var4++) {
-        Struct_0203dd20* var5 = arg0->unknown_c_[var4];
-        if (var5 != NULL && !(var5->unknown_0_ & 0x8000)) {
-            func_02040c2c(var5, var1, var2, var3);
+// USA: UpdateNPCs_0203dd20
+extern "C" ARM void UpdateNPCs_0203dd20(struct Struct_0203dd20_2* npcManager) {
+    GameState* gameState;
+    void* camera;
+    int deltaTime;
+    unsigned int tickCount;
+    int i;
+    gameState = GameState::GetInstance();
+    camera = func_020100bc(gameState);
+    deltaTime = gameState->GetEffectiveDeltaTime();
+    tickCount = gameState->GetTickCount();
+    for (i = 0; i < 0x20; i++) {
+        Struct_0203dd20* npc = npcManager->npcs_c_[i];
+        if (npc != NULL && !(npc->flags_0_ & 0x8000)) {
+            func_02040c2c(npc, camera, deltaTime, tickCount);
         }
     }
 }

@@ -12,7 +12,7 @@ enum { Enum_ov025_021dc694_680 = 0x2a8, Enum_ov025_021dc694_332 = 0x14c, Enum_ov
 
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" void func_ov025_021e88d8(void* arg0);
+extern "C" void ResetBACTResources_ov025_021e88d8(void* bactResources);
 extern "C" void func_ov025_021e8a40(char* arg0, int arg1, int arg2);
 extern "C" void func_ov025_021e8a4c(char* arg0, int arg1);
 extern "C" void StartBACTEntry_ov025_021e8d20(void* bactResources, int entry);
@@ -61,7 +61,7 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
             int bactEntry = 0;
             func_ov000_0216d1c4((int)(sceneBytes + 0x30), (struct Struct_02013fb4*)scriptData, scriptSize, &bactEntry);
             if (bactEntry != 0) {
-                func_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
+                ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
                 func_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));
                 func_ov025_021e8a4c(sceneBytes + Enum_ov025_021dc694_680, *(int*)(sceneBytes + Enum_ov025_021dc694_668));
                 StartBACTEntry_ov025_021e8d20(sceneBytes + Enum_ov025_021dc694_680, bactEntry);
@@ -80,7 +80,7 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
         char* firstBACTEntry = *(char**)(sceneBytes + Enum_ov025_021dc694_22308);
         int fallbackEntry = (int)func_ov000_02169a58(firstBACTEntry, entryId);
         if (fallbackEntry != 0) {
-            func_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
+            ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
             func_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));
             func_ov025_021e8a4c(sceneBytes + Enum_ov025_021dc694_680, *(int*)(sceneBytes + Enum_ov025_021dc694_668));
             StartBACTEntry_ov025_021e8d20(sceneBytes + Enum_ov025_021dc694_680, fallbackEntry);

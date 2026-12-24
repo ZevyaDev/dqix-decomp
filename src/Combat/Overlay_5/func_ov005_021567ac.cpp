@@ -17,7 +17,7 @@ struct Struct_ov005_02153ba4_2 {
     char unknown_0_[Enum_ov005_021567ac_1276];
     int unknown_4fc_;
     char unknown_500_[Enum_ov005_021567ac_1588 - Enum_ov005_021567ac_1276 - 4];
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_02153ba4 {
@@ -85,8 +85,8 @@ extern "C" ARM void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, i
         arg0->unknown_3dc0_ = 0;
         arg0->flags_3dcc_ |= 0x80;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
-        var0->unknown_634_ &= ~1;
-        var0->unknown_634_ &= ~0x80;
+        var0->flags_634_ &= ~1;
+        var0->flags_634_ &= ~0x80;
         arg0->flags_3dcc_ &= ~4;
         arg0->flags_3dcc_ &= ~8;
         return;

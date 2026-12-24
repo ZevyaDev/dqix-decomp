@@ -12,7 +12,7 @@ void SetBrightness(GameResources*, int, int);
 int IsBrightnessTransitionActive(GameResources*);
 
 extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* characterModel);
-extern "C" void func_ov023_021e4c18(void* arg0);
+extern "C" void SwitchEquipMenuMember_ov023_021e4c18(void* equipMenu);
 extern "C" void RotateEquipMenuModel_ov023_021e463c(void* equipMenu, int tickCount);
 extern "C" void SwapInNextEquipMenuModel_ov023_021e447c(void* equipMenu);
 extern "C" void func_ov023_021e456c(void* arg0);
@@ -50,7 +50,7 @@ extern "C" ARM void UpdateOpenEquipMenu_ov023_021e3db0(struct Struct_ov023_021e3
             equipMenu->step_4e4_++;
         }
     } else if (equipMenu->step_4e4_ == 2) {
-        func_ov023_021e4c18(equipMenu);
+        SwitchEquipMenuMember_ov023_021e4c18(equipMenu);
         int tickCount = GameState::GetInstance()->GetTickCount();
         RotateEquipMenuModel_ov023_021e463c(equipMenu, tickCount);
         SwapInNextEquipMenuModel_ov023_021e447c(equipMenu);

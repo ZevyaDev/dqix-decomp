@@ -3,57 +3,57 @@
 
 struct Struct_020d738c {
     unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 4;
+    unsigned short inactiveCause_0_2_ : 4;
     unsigned short unknown_0_6_ : 10;
 };
 
 extern "C" void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int combatantIndex, int effectId);
 
-// USA: func_020d738c
-extern "C" ARM void func_020d738c(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < 0xc; var1++) {
-        int var2 = var1;
-        if (var1 > 3) {
-            var2 = var1 + 0xbc;
+// USA: ShowCombatantStatusEffects_020d738c
+extern "C" ARM void ShowCombatantStatusEffects_020d738c(void* combatantSlots) {
+    GameState* gameState = GameState::GetInstance();
+    int i;
+    for (i = 0; i < 0xc; i++) {
+        int combatantIndex = i;
+        if (i > 3) {
+            combatantIndex = i + 0xbc;
         }
-        GameObject* var3 = var0->GetCombatantByIndex(var2);
-        struct ModifiableCombatStats* var4;
-        unsigned short var5;
-        int var6;
-        unsigned short var7;
-        if (var3 == NULL) {
+        GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
+        struct ModifiableCombatStats* currentStats;
+        unsigned short statusFlags;
+        int inactiveCause;
+        unsigned short currHP;
+        if (combatant == NULL) {
             continue;
         }
-        var4 = var3->currentStats_;
-        var5 = *(unsigned int*)var4->unk1;
-        var6 = ((struct Struct_020d738c*)(var4->unk1 + 0xE))->unknown_0_2_;
-        var7 = var4->primaryStats.currHP;
-        if (var5 & 1) {
+        currentStats = combatant->currentStats_;
+        statusFlags = *(unsigned int*)currentStats->unk1;
+        inactiveCause = ((struct Struct_020d738c*)(currentStats->unk1 + 0xE))->inactiveCause_0_2_;
+        currHP = currentStats->primaryStats.currHP;
+        if (statusFlags & 1) {
             continue;
         }
-        if (var7 == 0) {
+        if (currHP == 0) {
             continue;
         }
-        if (var5 & 2) {
-            SetCombatantStatusEffect_020d6f9c(arg0, var2, 0);
+        if (statusFlags & 2) {
+            SetCombatantStatusEffect_020d6f9c(combatantSlots, combatantIndex, 0);
             continue;
         }
-        if (var5 & 0x10) {
-            SetCombatantStatusEffect_020d6f9c(arg0, var2, 1);
+        if (statusFlags & 0x10) {
+            SetCombatantStatusEffect_020d6f9c(combatantSlots, combatantIndex, 1);
             continue;
         }
-        if (var5 & 8) {
-            SetCombatantStatusEffect_020d6f9c(arg0, var2, 3);
+        if (statusFlags & 8) {
+            SetCombatantStatusEffect_020d6f9c(combatantSlots, combatantIndex, 3);
             continue;
         }
-        if (var5 & 0x20) {
-            SetCombatantStatusEffect_020d6f9c(arg0, var2, 4);
+        if (statusFlags & 0x20) {
+            SetCombatantStatusEffect_020d6f9c(combatantSlots, combatantIndex, 4);
             continue;
         }
-        if ((var5 & 0x80000) && var6 == 6) {
-            SetCombatantStatusEffect_020d6f9c(arg0, var2, 2);
+        if ((statusFlags & 0x80000) && inactiveCause == 6) {
+            SetCombatantStatusEffect_020d6f9c(combatantSlots, combatantIndex, 2);
         }
     }
 }

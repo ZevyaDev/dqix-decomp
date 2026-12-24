@@ -15,7 +15,7 @@ extern "C" char* func_020108d8(char*, int);
 extern "C" void InitPartyMemberData_02082828(char*);
 extern "C" int ClearSaveHeader_020aba5c(int);
 extern "C" int func_020abae8(int);
-extern "C" void func_0208660c(char*);
+extern "C" void InitParty_0208660c(char*);
 // USA: ClearSaveData_020abb64
 extern "C" ARM int ClearSaveData_020abb64() {
     GameState* gameState = GameState::GetInstance();
@@ -42,7 +42,7 @@ extern "C" ARM int ClearSaveData_020abb64() {
     profile->unknown_4_.locationId_1_1_ = 300;
     profile->unknown_4_.titleId_2_3_ = 706;
     profile->messageText_8_ = 0;
-    func_0208660c((char*)GetParty_02010828(gameState));
+    InitParty_0208660c((char*)GetParty_02010828(gameState));
     VectorizedMemset(gameStateView->wifiSaveBlock_6380_, 0, 0x54);
     return 1;
 }

@@ -9,56 +9,56 @@
 extern "C" void func_020133cc(Struct_020133cc* arg0);
 extern "C" void func_02013d24(Zone3D* arg0);
 
-// USA: func_02013b70
-extern "C" ARM void func_02013b70(Zone3D* arg0, SafeAllocator* arg1)
+// USA: CreatePotsAndBarrels_02013b70
+extern "C" ARM void CreatePotsAndBarrels_02013b70(Zone3D* zone, SafeAllocator* allocator)
 {
-    LootableContainerManager* var0 = LootableContainerManager::GetMainInstance();
-    const unsigned short var1 = LightingManager::GetInstance()->maybePotBarrelDiffuseColor_;
-    LootableContainerManager::Container* var2 = var0->pContainerList_;
-    unsigned int var3 = 0;
+    LootableContainerManager* containerManager = LootableContainerManager::GetMainInstance();
+    const unsigned short diffuseColor = LightingManager::GetInstance()->maybePotBarrelDiffuseColor_;
+    LootableContainerManager::Container* container = containerManager->pContainerList_;
+    unsigned int potOrBarrelCount = 0;
 
-    for (; var2 != NULL; var2 = var2->pNext)
+    for (; container != NULL; container = container->pNext)
     {
-        if (var2->containerType == 1 || var2->containerType == 2)
-            var3++;
+        if (container->containerType == 1 || container->containerType == 2)
+            potOrBarrelCount++;
     }
 
-    arg0->unknown_478_ = (int)static_cast<Struct_020133cc*>(
-        arg1->Allocate(var3 * sizeof(Struct_020133cc)));
-    if (arg0->unknown_478_ == NULL)
+    zone->unknown_478_ = (int)static_cast<Struct_020133cc*>(
+        allocator->Allocate(potOrBarrelCount * sizeof(Struct_020133cc)));
+    if (zone->unknown_478_ == NULL)
         return;
 
-    for (var2 = var0->pContainerList_; var2 != NULL; var2 = var2->pNext)
+    for (container = containerManager->pContainerList_; container != NULL; container = container->pNext)
     {
-        if (var2->containerType != 1 && var2->containerType != 2)
+        if (container->containerType != 1 && container->containerType != 2)
             continue;
 
-        Struct_020133cc* var4 = &((Struct_020133cc*)arg0->unknown_478_)[(unsigned char)arg0->unknown_476_];
+        Struct_020133cc* potOrBarrel = &((Struct_020133cc*)zone->unknown_478_)[(unsigned char)zone->unknown_476_];
 
-        func_020133cc((Struct_020133cc*)((int)(var4)));
-        ((SPRSprite*)(&var4->unknown_8_[0]))->Reset();
-        var4->unknown_8_[0].unknown_80_ = var1;
-        ((SPRSprite*)(&var4->unknown_8_[1]))->Reset();
-        var4->unknown_8_[1].unknown_80_ = var1;
+        func_020133cc((Struct_020133cc*)((int)(potOrBarrel)));
+        ((SPRSprite*)(&potOrBarrel->sprites_8_[0]))->Reset();
+        potOrBarrel->sprites_8_[0].tint_80_ = diffuseColor;
+        ((SPRSprite*)(&potOrBarrel->sprites_8_[1]))->Reset();
+        potOrBarrel->sprites_8_[1].tint_80_ = diffuseColor;
 
-        for (int var5 = 0; var5 < 4; ++var5)
+        for (int i = 0; i < 4; ++i)
         {
-            ((SPRSprite*)(&var4->unknown_118_[var5]))->Reset();
-            var4->unknown_118_[var5].unknown_80_ = var1;
+            ((SPRSprite*)(&potOrBarrel->pieces_118_[i]))->Reset();
+            potOrBarrel->pieces_118_[i].tint_80_ = diffuseColor;
         }
 
-        Vector3fix* var6 = reinterpret_cast<Vector3fix*>(&var4->unknown_8_[0].unknown_1c_[0]);
-        *var6 = var2->position;
+        Vector3fix* position = reinterpret_cast<Vector3fix*>(&potOrBarrel->sprites_8_[0].unknown_1c_[0]);
+        *position = container->position;
 
-        var4->unknown_8_[0].unknown_1c_[6] = 0x80;
-        var4->unknown_8_[0].unknown_1c_[7] = 0x80;
-        var4->unknown_8_[0].unknown_1c_[8] = 0x80;
-        var4->unknown_0_ = var2->uniqueID;
-        var4->unknown_2_ = 0;
-        arg0->unknown_476_ = (char)((unsigned char)arg0->unknown_476_ + 1);
+        potOrBarrel->sprites_8_[0].unknown_1c_[6] = 0x80;
+        potOrBarrel->sprites_8_[0].unknown_1c_[7] = 0x80;
+        potOrBarrel->sprites_8_[0].unknown_1c_[8] = 0x80;
+        potOrBarrel->containerId_0_ = container->uniqueID;
+        potOrBarrel->state_2_ = 0;
+        zone->unknown_476_ = (char)((unsigned char)zone->unknown_476_ + 1);
     }
 
-    func_02013d24(arg0);
+    func_02013d24(zone);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

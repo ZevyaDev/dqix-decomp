@@ -38,7 +38,7 @@ struct Struct_ov005_02153954
 };
 
 extern "C" void func_ov005_021562b8(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215730c(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_02153954* equipMenuUI);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, ItemData_0201099c_9* item);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov005_0215bf58(Struct_ov005_02153954* arg0)
         var0 = 1;
     }
     if (!var0)
-        func_ov005_0215730c(arg0);
+        UpdateEquipMenuItemSelection_ov005_0215730c(arg0);
     int var1 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->unknown_4fc_;
     ItemData_0201099c_9* var2 = FindItemData_020dedd0(arg0->unknown_df4_, arg0->unknown_2d90_[arg0->unknown_3dbb_].itemId_0_);
     if (var2 != NULL)

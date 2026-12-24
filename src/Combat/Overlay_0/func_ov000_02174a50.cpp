@@ -3,7 +3,7 @@
 struct Struct_0203c0cc;
 extern "C" void ResetSpriteText_0203c0f0(struct Struct_0203c0cc* spriteText);
 extern "C" void ResetPanelCommandState_ov000_0216fe9c(void* commandState);
-extern "C" void func_ov000_021710ac(void* arg0, int arg1, int arg2);
+extern "C" void SetPartyMemberPanelMember_ov000_021710ac(void* panel, int memberIndex, int isProtagonist);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(void* battleUI);
 extern int data_ov000_02183ff0;
 
@@ -36,7 +36,7 @@ extern "C" ARM void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int me
 #endif
             ResetSpriteText_0203c0f0((struct Struct_0203c0cc*)((char*)panel + Enum_ov000_02174a50_104));
             ResetPanelCommandState_ov000_0216fe9c((char*)panel + 0x8);
-            func_ov000_021710ac(panel, -1, 0);
+            SetPartyMemberPanelMember_ov000_021710ac(panel, -1, 0);
             data_ov000_02183ff0 -= 1;
             PositionPartyMemberPanels_ov000_02174b14(battleUI);
             if (data_ov000_02183ff0 <= 0) {

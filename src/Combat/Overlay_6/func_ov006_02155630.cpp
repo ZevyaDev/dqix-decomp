@@ -99,17 +99,17 @@ struct Struct_ov006_02154614 {
     unsigned char unknown_12bd_;
 };
 
-extern "C" void func_ov006_02155508(Struct_ov006_02154614* arg0);
+extern "C" void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void func_ov023_021dd4cc(Struct_ov006_02154614_2* arg0, signed char arg1);
 
 // USA: func_ov006_02155630
 extern "C" ARM void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3) {
     if (arg1 == 0 || arg2 == 0) {
-        func_ov006_02155508(arg0);
+        CancelItemInfoLoads_ov006_02155508(arg0);
         return;
     }
     if (arg2 != 0 && !arg2->isKnown_2_1_) {
-        func_ov006_02155508(arg0);
+        CancelItemInfoLoads_ov006_02155508(arg0);
         return;
     }
     func_ov023_021dd4cc(&arg0->itemInfoPanel_ae4_, 1);

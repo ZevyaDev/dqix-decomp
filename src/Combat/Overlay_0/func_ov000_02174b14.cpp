@@ -5,7 +5,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-extern "C" void func_ov000_0217228c(void* arg0);
+extern "C" void RefreshPartyMemberPanelOrder_ov000_0217228c(void* battleUI);
 extern "C" void* func_0202ae18(GameState* arg0);
 
 struct PartyMemberPanel_ov000_02174b14 {
@@ -31,7 +31,7 @@ struct BattleUI_ov000_02174b14_2 {
 
 // USA: PositionPartyMemberPanels_ov000_02174b14
 extern "C" ARM void PositionPartyMemberPanels_ov000_02174b14(struct BattleUI_ov000_02174b14_2* battleUI) {
-    func_ov000_0217228c(battleUI);
+    RefreshPartyMemberPanelOrder_ov000_0217228c(battleUI);
     func_0202ae18(GameState::GetInstance());
     int hasExpandedPanel = 0;
     for (int i = 0; i < 4; i++) {

@@ -38,7 +38,7 @@ extern "C" unsigned char GetBoneIndexForSlot_02053eb4(void* object, int slot);
 extern "C" void func_02031234(int arg0);
 extern "C" Object3D* GetHaloObject_ov017_021bdbcc(void* gameResources);
 extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
-extern "C" void func_ov017_0218dba0(int arg0);
+extern "C" void DrawPartyMemberShadow_ov017_0218dba0(int memberIndex);
 
 // USA: DrawPartyMember_ov017_0218eafc
 extern "C" ARM void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218eafc* gameResources, int memberIndex) {
@@ -162,7 +162,7 @@ extern "C" ARM void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218eafc* gameRe
                 firstPartObject->Draw(false);
             }
         }
-        func_ov017_0218dba0(memberIndex);
+        DrawPartyMemberShadow_ov017_0218dba0(memberIndex);
         if (!isEffectDrawnFirst) DrawAttachedEffects_02057ab8(effectManager, memberIndex);
     }
 

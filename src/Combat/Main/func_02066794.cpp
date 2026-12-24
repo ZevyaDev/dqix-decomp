@@ -625,7 +625,7 @@ extern "C" unsigned short* func_0206c730(void* arg0, unsigned short arg1, unsign
 extern "C" void func_0206c794(void* arg0);
 extern "C" void func_0206cb14(void* arg0, int arg1, unsigned short arg2);
 extern "C" int func_020694a0(void* arg0, unsigned int arg1);
-extern "C" void func_0206b198(struct Struct_0204500c_4* arg0, unsigned short arg1);
+extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4* window, unsigned short code);
 
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 extern "C" void func_02041bbc(Struct_0204166c*);

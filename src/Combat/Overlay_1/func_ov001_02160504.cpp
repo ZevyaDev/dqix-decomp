@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_ov001_021601f8(void* arg0, void* arg1);
+extern "C" void ApplyLightingToModelTree_ov001_021601f8(void* entry, void* arg1);
 
 struct Struct_ov001_02165880_42 {
     int unknown_0_;
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov001_02160504(void) {
         Struct_ov001_02160504* var4 = var1->unknown_41c_;
         while (var4 != NULL) {
             if (var4->unknown_44_ != 0) {
-                func_ov001_021601f8((void*)var4->unknown_44_, (char*)var4 + 4);
+                ApplyLightingToModelTree_ov001_021601f8((void*)var4->unknown_44_, (char*)var4 + 4);
             }
             var4 = var4->unknown_54_;
         }

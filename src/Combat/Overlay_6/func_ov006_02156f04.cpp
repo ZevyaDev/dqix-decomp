@@ -49,11 +49,11 @@ struct Struct_ov006_02154614 {
     unsigned char unknown_12bb_;
 };
 
-extern "C" void func_ov006_02156e54(Struct_ov006_02154614* arg0);
+extern "C" void ResetItemIconSlots_ov006_02156e54(Struct_ov006_02154614* krakPotMainScreen);
 
 // USA: func_ov006_02156f04
 extern "C" ARM void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1) {
-    func_ov006_02156e54(arg0);
+    ResetItemIconSlots_ov006_02156e54(arg0);
     Struct_ov006_02156e54* var0 = arg0->unknown_894_;
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
     arg0->unknown_12bb_ = 0;

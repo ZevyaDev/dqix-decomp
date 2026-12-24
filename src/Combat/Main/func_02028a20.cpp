@@ -18,7 +18,7 @@ extern "C" void __clear(void* arg0, int arg1);
 
 // JPN: func_02028a20
 extern "C" ARM void func_02028a20(int arg0, int arg1, const unsigned char* arg2) {
-    unsigned char* var0 = (unsigned char*)glyphBitmapContext.unknown_0_;
+    unsigned char* var0 = (unsigned char*)glyphBitmapContext.pBitmap_0_;
     int var4;
     int var2;
     int var6;

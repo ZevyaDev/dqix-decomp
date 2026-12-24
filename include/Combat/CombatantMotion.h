@@ -10,7 +10,7 @@ struct Struct_02040c2c_2;
 struct Struct_02040c2c_3;
 
 struct Struct_0203dd20 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     unsigned int unknown_4_;
     char unknown_8_[0x4];
     Struct_02040c2c* unknown_c_;

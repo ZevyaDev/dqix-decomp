@@ -11,7 +11,7 @@ extern "C" bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 
 struct Struct_0204500c_4;
-extern "C" void func_0206b198(struct Struct_0204500c_4* arg0, unsigned short arg1);
+extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4* window, unsigned short code);
 
 struct Struct_02065990 {
     #if defined(jpn)
@@ -58,7 +58,7 @@ extern "C" ARM void func_0206b61c(struct Struct_02065990* arg0) {
             func_0206cb14(arg0, 12, *var3);
             func_0206cb14(arg0, 6, *var3);
 #else
-            func_0206b198((struct Struct_0204500c_4*)arg0, *var3);
+            ReleaseMessageTextGlyph_0206b198((struct Struct_0204500c_4*)arg0, *var3);
 #endif
         }
         var3 += 1;

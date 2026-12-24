@@ -12,8 +12,8 @@ extern "C" void func_ov025_021e8d14(void* arg0);
 extern "C" void func_ov025_021df9b0(void* arg0);
 extern "C" void InitCombatantMotionQueue_ov025_021eed58(char* queue);
 
-extern "C" ARM void func_ov025_021e88d8(void* arg0);
-extern "C" ARM void func_ov025_021dfbfc(void* arg0);
+extern "C" ARM void ResetBACTResources_ov025_021e88d8(void* bactResources);
+extern "C" ARM void SetActionActorTargets_ov025_021dfbfc(void* battleScene);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(void* battle, short* indices, int maxCount, int arg3);
 
 #if defined(jpn)
@@ -29,7 +29,7 @@ extern "C" ARM void ResetBattleActionPlayback_ov025_021db6dc(void* battleScene) 
     int messageWindow = GetMessageWindow_020421a0();
     int gameResources = ((int)GetGameResources());
 
-    func_ov025_021e88d8(sceneBytes + Enum_ov025_021db6dc_680);
+    ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021db6dc_680);
     func_ov025_021e8a4c(sceneBytes + Enum_ov025_021db6dc_680, *(int*)(sceneBytes + Enum_ov025_021db6dc_668));
     func_ov025_021e8d14(sceneBytes + Enum_ov025_021db6dc_680);
     func_ov025_021df9b0(sceneBytes + Enum_ov025_021db6dc_23216);
@@ -39,7 +39,7 @@ extern "C" ARM void ResetBattleActionPlayback_ov025_021db6dc(void* battleScene) 
     *(unsigned char*)((char*)messageWindow + Enum_ov025_021db6dc_6590) = 1;
     *(unsigned char*)(*(char**)(sceneBytes + Enum_ov025_021db6dc_668) + 0x8e49) = 0;
     *(unsigned char*)(*(char**)(sceneBytes + Enum_ov025_021db6dc_672) + 0x35) = 0;
-    func_ov025_021dfbfc(sceneBytes);
+    SetActionActorTargets_ov025_021dfbfc(sceneBytes);
 
     short enemyIndices[16];
     int enemyCount = 0;

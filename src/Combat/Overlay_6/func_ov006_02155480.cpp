@@ -8,7 +8,7 @@
 #endif
 
 extern "C" void SetItemInfoPanelShown_ov023_021dcd90(void* panel, int isShown);
-extern "C" void func_ov006_02155508(void* arg0);
+extern "C" void CancelItemInfoLoads_ov006_02155508(void* krakPotMainScreen);
 
 struct Struct_ov006_02155480 {
 	char unknown_0_[0xe2];
@@ -36,5 +36,5 @@ extern "C" ARM void func_ov006_02155480(Struct_ov006_02155480_2* arg0) {
 	arg0->unknown_a00_.unknown_e2_ &= ~0x40;
 
 	SetItemInfoPanelShown_ov023_021dcd90((char*)arg0 + LOW_REGION(0x164, 0x2e4) + 0x800, 0);
-	func_ov006_02155508(arg0);
+	CancelItemInfoLoads_ov006_02155508(arg0);
 }

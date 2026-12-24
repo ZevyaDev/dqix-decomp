@@ -15,9 +15,9 @@ extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char* equipMenuUI, int 
 typedef void (*Type_ov023_021e4c18)(char*, int, int);
 
 struct Struct_ov023_021e4c18 {
-    void* unknown_0_;
+    void* pEquipMenuUI_0_;
     char unknown_4_[0xc8 - 0x4];
-    void* unknown_c8_;
+    void* pSpriteSet_c8_;
     char unknown_cc_[0xd4 - 0xcc];
     char unknown_d4_[1];
 #if defined(jpn)
@@ -28,71 +28,71 @@ struct Struct_ov023_021e4c18 {
 
     int unknown_134_;
     char unknown_138_[0x4e5 - 0x138];
-    signed char unknown_4e5_;
+    signed char mode_4e5_;
     char unknown_4e6_[0x4e8 - 0x4e6];
-    int unknown_4e8_;
-    int unknown_4ec_[4];
-    int unknown_4fc_;
+    int selectableCount_4e8_;
+    int selectableMembers_4ec_[4];
+    int memberIndex_4fc_;
 #if defined(jpn)
     char unknown1_4fc_[0x56c - 0x4fc];
 #else
     char unknown_500_[0x634 - 0x500];
 #endif
 
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
-// USA: func_ov023_021e4c18
-extern "C" ARM void func_ov023_021e4c18(struct Struct_ov023_021e4c18* arg0) {
+// USA: SwitchEquipMenuMember_ov023_021e4c18
+extern "C" ARM void SwitchEquipMenuMember_ov023_021e4c18(struct Struct_ov023_021e4c18* equipMenu) {
 #if defined(jpn)
  enum {Enum_ov023_021e4c18_3716=0xe80, Enum_ov023_021e4c18_15820=0x3d44};
 #else
  enum {Enum_ov023_021e4c18_3716=0xe84, Enum_ov023_021e4c18_15820=0x3dcc};
 #endif
-    unsigned short var0 = arg0->unknown_634_;
-    if (var0 & 0x40) return;
-    if (!(var0 & 0x80)) return;
+    unsigned short menuFlags = equipMenu->flags_634_;
+    if (menuFlags & 0x40) return;
+    if (!(menuFlags & 0x80)) return;
 
-    GameState* var1 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
 
-    int var2 = -1;
-    int var3;
-    for (var3 = 0; var3 < 4; var3++) {
-        if (arg0->unknown_4fc_ == arg0->unknown_4ec_[var3]) {
-            var2 = var3;
+    int memberSlot = -1;
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (equipMenu->memberIndex_4fc_ == equipMenu->selectableMembers_4ec_[i]) {
+            memberSlot = i;
             break;
         }
     }
 
-    int var4 = 0;
+    int isSwitchRequested = 0;
     if (g_touchInput.pressed_ != 0) {
-        if (FindTouchedLayoutGroup_ov023_021e29d0((char*)arg0 + 0xd4) == 0x21) var4 = 1;
+        if (FindTouchedLayoutGroup_ov023_021e29d0((char*)equipMenu + 0xd4) == 0x21) isSwitchRequested = 1;
     }
-    if (!var4) {
-        if (g_keyManager.TestKeysPressed(0x800) != 0) var4 = 1;
+    if (!isSwitchRequested) {
+        if (g_keyManager.TestKeysPressed(0x800) != 0) isSwitchRequested = 1;
     }
-    if (!var4) return;
+    if (!isSwitchRequested) return;
 
-    GameObject* var5;
+    GameObject* member;
     for (;;) {
-        var2 = var2 + var4;
-        if (var2 < 0) var2 = arg0->unknown_4e8_ - 1;
-        if (var2 > arg0->unknown_4e8_ - 1) var2 = 0;
-        var5 = var1->GetGameObjectByIndex(arg0->unknown_4ec_[var2]);
-        if (var5 != 0) break;
+        memberSlot = memberSlot + isSwitchRequested;
+        if (memberSlot < 0) memberSlot = equipMenu->selectableCount_4e8_ - 1;
+        if (memberSlot > equipMenu->selectableCount_4e8_ - 1) memberSlot = 0;
+        member = gameState->GetGameObjectByIndex(equipMenu->selectableMembers_4ec_[memberSlot]);
+        if (member != 0) break;
     }
 
-    if (arg0->unknown_4fc_ == arg0->unknown_4ec_[var2]) return;
+    if (equipMenu->memberIndex_4fc_ == equipMenu->selectableMembers_4ec_[memberSlot]) return;
 
-    arg0->unknown_634_ |= 0x400;
+    equipMenu->flags_634_ |= 0x400;
 
-    if (arg0->unknown_0_ != 0) {
-        int var6 = arg0->unknown_4ec_[var2];
-        signed char var7 = (signed char)var6;
-        struct BGLayer_0204af14* var8 = (struct BGLayer_0204af14*)((char*)arg0->unknown_0_ + Enum_ov023_021e4c18_3716);
-        if (var8 != 0) {
-            if (((void*)((BGLayer*)(var8))->GetSprite(1)) != 0) {
-                LoadPartyMemberColors_020dc7e8(5, var7);
+    if (equipMenu->pEquipMenuUI_0_ != 0) {
+        int memberIndex = equipMenu->selectableMembers_4ec_[memberSlot];
+        signed char partyMemberIndex = (signed char)memberIndex;
+        struct BGLayer_0204af14* bgLayer = (struct BGLayer_0204af14*)((char*)equipMenu->pEquipMenuUI_0_ + Enum_ov023_021e4c18_3716);
+        if (bgLayer != 0) {
+            if (((void*)((BGLayer*)(bgLayer))->GetSprite(1)) != 0) {
+                LoadPartyMemberColors_020dc7e8(5, partyMemberIndex);
             }
         }
     }
@@ -100,24 +100,24 @@ extern "C" ARM void func_ov023_021e4c18(struct Struct_ov023_021e4c18* arg0) {
 #if defined(jpn)
 
 #else
-    func_ov023_021e2ce8(arg0->unknown_4ec_[var2], arg0->unknown_c8_);
+    func_ov023_021e2ce8(equipMenu->selectableMembers_4ec_[memberSlot], equipMenu->pSpriteSet_c8_);
 #endif
 
-    var5 = var1->GetGameObjectByIndex(arg0->unknown_4ec_[var2]);
-    unsigned short var9 = var5->obj3D_.unknown_0_;
-    if ((var9 & 0x1000) || (var9 & 0x800) || (var9 & 0x200)) {
-        if (arg0->unknown_134_ > 0) return;
+    member = gameState->GetGameObjectByIndex(equipMenu->selectableMembers_4ec_[memberSlot]);
+    unsigned short objectFlags = member->obj3D_.unknown_0_;
+    if ((objectFlags & 0x1000) || (objectFlags & 0x800) || (objectFlags & 0x200)) {
+        if (equipMenu->unknown_134_ > 0) return;
 
-        arg0->unknown_4fc_ = arg0->unknown_4ec_[var2];
-        arg0->unknown_634_ = arg0->unknown_634_ | 0x54;
+        equipMenu->memberIndex_4fc_ = equipMenu->selectableMembers_4ec_[memberSlot];
+        equipMenu->flags_634_ = equipMenu->flags_634_ | 0x54;
 
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 
-        if (arg0->unknown_4e5_ != 3) return;
-        if (arg0->unknown_0_ == 0) return;
+        if (equipMenu->mode_4e5_ != 3) return;
+        if (equipMenu->pEquipMenuUI_0_ == 0) return;
 
-        ReloadEquipMenuEquippedItems_ov005_021551d4(arg0->unknown_0_);
-        *(int*)((char*)arg0->unknown_0_ + Enum_ov023_021e4c18_15820) |= 0x200;
-        ((Type_ov023_021e4c18)(void*)&ShowSelectedEquipItemInfo_ov005_021551fc)((char*)arg0->unknown_0_, arg0->unknown_4fc_, 1);
+        ReloadEquipMenuEquippedItems_ov005_021551d4(equipMenu->pEquipMenuUI_0_);
+        *(int*)((char*)equipMenu->pEquipMenuUI_0_ + Enum_ov023_021e4c18_15820) |= 0x200;
+        ((Type_ov023_021e4c18)(void*)&ShowSelectedEquipItemInfo_ov005_021551fc)((char*)equipMenu->pEquipMenuUI_0_, equipMenu->memberIndex_4fc_, 1);
     }
 }

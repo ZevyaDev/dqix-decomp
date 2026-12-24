@@ -15,7 +15,7 @@ extern "C" void func_0206cb14(void*, int, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void*, int);
 extern "C" void func_02041bbc(Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(void*, int, int, int, int);
-extern "C" void func_02044d0c(void);
+extern "C" void InitMessageBGLayers_02044d0c(void);
 extern "C" void func_02044104(Struct_0204394c*);
 extern "C" void func_020698d8(void*, int, const char*, char*);
 extern "C" void func_02069ecc(Struct_0204500c_5*, const char*, char*);
@@ -38,13 +38,13 @@ extern "C" void* InitNoun_020e46c4(void*);
 extern "C" void func_020dcf7c(int, void*);
 extern "C" int func_020d2ff0(const char*);
 extern "C" void func_02044f3c(struct MessageWindow_02021b84* arg0, const char* arg1, int arg2);
-extern "C" void func_0206b198(struct Struct_0204500c_4*, unsigned short);
+extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4*, unsigned short);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 extern "C" void func_020416c0(struct Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(struct MessageWindow_02021b84* window, int x, int y, int width, int height);
 extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68*);
 extern "C" void func_02045824(struct Struct_02042c68_2*, int, int);
-extern "C" void func_02044d0c(void);
+extern "C" void InitMessageBGLayers_02044d0c(void);
 extern "C" void func_0204394c(struct Struct_0204394c*);
 extern "C" void func_0206831c(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2);
 extern "C" void func_02068418(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2, unsigned char arg3);
@@ -153,7 +153,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         if (window->isDrawnOnBG_19cc_ != 0) {
             window->isCharacterDataClearPending_19cd_ = 1;
             window->unknown_40_ = 0;
-            func_02044d0c();
+            InitMessageBGLayers_02044d0c();
         }
         if (window->unknown_17ff_.unknown_0_0_ != 0) {
             window->unknown_44_ = 0;
@@ -251,7 +251,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
     } else {
         unsigned short var18 = window->unknown_1942_;
         for (unsigned short var19 = 0; var19 < var18; var19++) {
-            func_0206b198((struct Struct_0204500c_4*)window, window->unknown_1882_[var19]);
+            ReleaseMessageTextGlyph_0206b198((struct Struct_0204500c_4*)window, window->unknown_1882_[var19]);
         }
         memset(window->unknown_1882_, 0xff01, sizeof(window->unknown_1882_));
         memset(window->unknown_1902_, 0, sizeof(window->unknown_1902_));
@@ -318,7 +318,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         if (window->isDrawnOnBG_19cc_ != 0) {
             window->isCharacterDataClearPending_19cd_ = 1;
             window->unknown_40_ = 0;
-            func_02044d0c();
+            InitMessageBGLayers_02044d0c();
         }
         if (window->unknown_19ce_ != 0) {
             window->unknown_44_ = 0;

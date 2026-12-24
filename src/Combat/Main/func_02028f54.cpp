@@ -9,14 +9,14 @@
 
 // USA: func_02028f54
 extern "C" ARM void func_02028f54(void) {
-    if (glyphBitmapContext.unknown_0_ == 0) {
+    if (glyphBitmapContext.pBitmap_0_ == 0) {
         return;
     }
 
-    if (glyphBitmapContext.unknown_0_ != 0) {
-        memset(glyphBitmapContext.unknown_0_, 0, 256 * 192 / 2);
+    if (glyphBitmapContext.pBitmap_0_ != 0) {
+        memset(glyphBitmapContext.pBitmap_0_, 0, 256 * 192 / 2);
     }
-    unsigned short* var0 = static_cast<unsigned short*>(glyphBitmapContext.unknown_0_);
+    unsigned short* var0 = static_cast<unsigned short*>(glyphBitmapContext.pBitmap_0_);
     unsigned short var1 = 0;
     int var2;
     int var3;
@@ -28,21 +28,21 @@ extern "C" ARM void func_02028f54(void) {
         }
     }
     int var4 = data_020ef74c.mode_c_;
-    CleanInvalidateCacheRange((const void*)(glyphBitmapContext.unknown_0_), 32 * 24 * sizeof(unsigned short));
+    CleanInvalidateCacheRange((const void*)(glyphBitmapContext.pBitmap_0_), 32 * 24 * sizeof(unsigned short));
     if (var4 == 3) {
-        LoadToMainBG1ScreenData(glyphBitmapContext.unknown_0_, 0, 32 * 24 * sizeof(unsigned short));
+        LoadToMainBG1ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
     if (var4 == 4) {
-        LoadToSubBG0ScreenData(glyphBitmapContext.unknown_0_, 0, 32 * 24 * sizeof(unsigned short));
+        LoadToSubBG0ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
     if (var4 == 5) {
-        LoadToMainBG1ScreenData(glyphBitmapContext.unknown_0_, 0, 32 * 24 * sizeof(unsigned short));
+        LoadToMainBG1ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
     if (var4 == 6) {
-        LoadToSubBG0ScreenData(glyphBitmapContext.unknown_0_, 0, 32 * 24 * sizeof(unsigned short));
+        LoadToSubBG0ScreenData(glyphBitmapContext.pBitmap_0_, 0, 32 * 24 * sizeof(unsigned short));
         return;
     }
 }

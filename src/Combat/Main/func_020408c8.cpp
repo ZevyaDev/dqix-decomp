@@ -5,31 +5,31 @@ struct Struct_0203d028_18;
 
 struct Struct_020408c8 {
     char unknown_0_[0x1c];
-    int unknown_1c_;
-    int unknown_20_;
-    int unknown_24_;
+    int scaleX_1c_;
+    int scaleY_20_;
+    int scaleZ_24_;
 };
 struct Struct_0203d028_19 {
     char unknown_0_[0x14];
-    struct Struct_020408c8* unknown_14_;
-    void* unknown_18_;
-    void* unknown_1c_;
+    struct Struct_020408c8* pSprite_14_;
+    void* pModelObject_18_;
+    void* pGameObject_1c_;
 };
 
-// USA: func_020408c8
-extern "C" ARM void func_020408c8(struct Struct_0203d028_19* arg0, short arg1, short arg2, short arg3) {
-    struct Struct_020408c8* var0 = arg0->unknown_14_;
-    if (var0 != NULL) {
-        var0->unknown_1c_ = arg1;
-        var0->unknown_20_ = arg2;
-        var0->unknown_24_ = arg3;
+// USA: SetNPCScale_020408c8
+extern "C" ARM void SetNPCScale_020408c8(struct Struct_0203d028_19* npc, short x, short y, short z) {
+    struct Struct_020408c8* sprite = npc->pSprite_14_;
+    if (sprite != NULL) {
+        sprite->scaleX_1c_ = x;
+        sprite->scaleY_20_ = y;
+        sprite->scaleZ_24_ = z;
         return;
     }
-    if (arg0->unknown_18_ != NULL) {
-        ((Object3D*)((struct Struct_0203d028_18*)arg0->unknown_18_))->SetScale(arg1, arg2, arg3);
+    if (npc->pModelObject_18_ != NULL) {
+        ((Object3D*)((struct Struct_0203d028_18*)npc->pModelObject_18_))->SetScale(x, y, z);
         return;
     }
-    if (arg0->unknown_1c_ != NULL) {
-        ((Object3D*)((struct Struct_0203d028_18*)arg0->unknown_1c_))->SetScale(arg1, arg2, arg3);
+    if (npc->pGameObject_1c_ != NULL) {
+        ((Object3D*)((struct Struct_0203d028_18*)npc->pGameObject_1c_))->SetScale(x, y, z);
     }
 }

@@ -19,7 +19,7 @@ extern "C" struct EventSyncEntry_020e385c* FindEventSyncEntry_020e385c(struct Ev
 extern "C" struct EventSyncEntry_020e3814* FindFreeEventSyncEntry_020e38a0(struct EventSyncEntry_020e3814* entry);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
-extern "C" void func_ov017_021cebcc(int, int, int);
+extern "C" void SendEventSync_ov017_021cebcc(int, int, int);
 
 // USA: AddEventSyncEntry_020e392c
 extern "C" ARM void AddEventSyncEntry_020e392c(struct EventSyncEntry_020e385c* entry, int type, int eventId) {
@@ -30,5 +30,5 @@ extern "C" ARM void AddEventSyncEntry_020e392c(struct EventSyncEntry_020e385c* e
     GameState::GetInstance();
     freeEntry->type_4_ = type & 0xff;
     freeEntry->eventId_0_ = eventId;
-    func_ov017_021cebcc(3, type & 0xff, eventId);
+    SendEventSync_ov017_021cebcc(3, type & 0xff, eventId);
 }

@@ -26,7 +26,7 @@ extern "C" void SetMenuLayoutTextStringById_02080fe0(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8*, int, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
-extern "C" void func_020808c8(void*, int, short*, short*);
+extern "C" void GetMenuLayoutTextSize_020808c8(void*, int, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void ShowPartyPlanningPageNumber_ov003_0215f5e8(void* menuLayout, int pageIndex, int itemCount);
 extern "C" void GetPattyMemberLimit_ov003_02160c58(void* pattyMenu, short* outPattyMemberLimit, short* outFreeSlotCount);
@@ -209,7 +209,7 @@ extern "C" ARM void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov
                 SetMenuLayoutTextColor_02080cc0(menuLayout, revocationTextId, color);
                 vocationTextId = i + 0x19;
                 GetMenuLayoutTextOffset_02080828(menuLayout, (short)vocationTextId, &vocationTextX, &vocationTextY);
-                func_020808c8(menuLayout, (short)(unsigned int)vocationTextId, &vocationTextWidth, &vocationTextHeight);
+                GetMenuLayoutTextSize_020808c8(menuLayout, (short)(unsigned int)vocationTextId, &vocationTextWidth, &vocationTextHeight);
 #if defined(jpn)
                 SetMenuLayoutTextOffset_02080854(menuLayout, revocationTextId, (short)(vocationTextX + vocationTextWidth + 1), (short)(vocationTextY + 2));
 #else

@@ -10,7 +10,7 @@
 #endif
 
 extern "C" void GetUserSettings_020c99c8(void* buffer);
-extern "C" void func_0208660c(char* arg0);
+extern "C" void InitParty_0208660c(char* party);
 struct Struct_0200f3a4_7;
 extern "C" void InitPartyMemberData_02082828(Struct_0200f3a4_7* memberData);
 extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
@@ -121,7 +121,7 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
 
     memset(var0->objects_, 0, sizeof(var0->objects_));
 
-    func_0208660c(var1 + J(0x2a04));
+    InitParty_0208660c(var1 + J(0x2a04));
 
     var0->pCamera_3b0_ = 0;
     var0->protagonistObjectIndex_ = 0;

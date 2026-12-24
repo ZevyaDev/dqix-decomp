@@ -67,7 +67,7 @@ extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc* cursor, int index);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void func_ov005_02159a30(Struct_ov005_02153954* arg0, char* arg1, int arg2);
+extern "C" void BuildEquipMenuItemCommandText_ov005_02159a30(Struct_ov005_02153954* equipMenuUI, char* buffer, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -139,7 +139,7 @@ extern "C" ARM void func_ov005_02159904(Struct_ov005_02153954* arg0) {
     var0->unknown_b6_ = 0;
 #endif
     memset(arg0->unknown_e10_, 0, LOW_REGION(0x800, 0x960));
-    func_ov005_02159a30(arg0, arg0->unknown_e10_, 0);
+    BuildEquipMenuItemCommandText_ov005_02159a30(arg0, arg0->unknown_e10_, 0);
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0->inline_ov005_02158e04(), arg0->unknown_e10_, 0, 1, 0, 0, 0);
 #else

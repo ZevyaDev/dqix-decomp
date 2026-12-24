@@ -16,7 +16,7 @@ extern "C" void StartMenuCallback_ov011_02184a40(void* menu, int callbackIndex);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(void* grid);
 extern "C" unsigned short func_ov023_021f6f10(void* arg0);
-extern "C" struct Struct_ov009_0218aa28 func_ov023_021f8b78(void* arg0, void* arg1);
+extern "C" struct Struct_ov009_0218aa28 GetMenuTextPosition_ov023_021f8b78(void* textObject, void* menu);
 
 class Struct_ov023_021f98e0_2 {
 public:
@@ -45,41 +45,41 @@ public:
     virtual void inline_ov023_021f98e0_44(struct Struct_ov009_0218aa28* arg0);
 };
 
-// USA: func_ov023_021f98e0
-extern "C" ARM void func_ov023_021f98e0(void* arg0, void* arg1) {
-    unsigned short var0 = GetMenuCursorObjectId_ov011_02184a18((struct Menu_ov011_02184a18*)arg1);
-    void* var1 = GetMenuObjectList_ov011_021849c8(arg1);
-    Struct_ov023_021f98e0* var2 = (Struct_ov023_021f98e0*)FindMenuObjectById_ov023_021f6880(var1, var0);
+// USA: MoveMenuCursorToSelection_ov023_021f98e0
+extern "C" ARM void MoveMenuCursorToSelection_ov023_021f98e0(void* grid, void* menu) {
+    unsigned short cursorObjectId = GetMenuCursorObjectId_ov011_02184a18((struct Menu_ov011_02184a18*)menu);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    Struct_ov023_021f98e0* cursorObject = (Struct_ov023_021f98e0*)FindMenuObjectById_ov023_021f6880(objectList, cursorObjectId);
 
-    unsigned short var3 = (*(unsigned short**)((char*)arg0 + 0x20))[GetMenuGridCursorIndex_ov023_021f9bc8(arg0)];
-    Struct_ov023_021f98e0_2* var4 = (Struct_ov023_021f98e0_2*)FindMenuObjectById_ov023_021f6880(var1, var3);
+    unsigned short selectedObjectId = (*(unsigned short**)((char*)grid + 0x20))[GetMenuGridCursorIndex_ov023_021f9bc8(grid)];
+    Struct_ov023_021f98e0_2* selectedObject = (Struct_ov023_021f98e0_2*)FindMenuObjectById_ov023_021f6880(objectList, selectedObjectId);
 
-    if (var2 != 0 && var4 != 0) {
-        if (func_ov023_021f6f10(var4) == 0) {
-            struct Struct_ov009_0218aa28 var5 = var4->inline_ov023_021f98e0_53();
-            struct Struct_ov009_0218aa28 var6 = var4->inline_ov023_021f98e0_36();
-            Vector3fix_Add(&var5, (struct Struct_ov009_0218aa28*)((char*)arg0 + 0x2c), &var5);
-            Vector3fix_Add(&var5, &var6, &var5);
-            var2->inline_ov023_021f98e0_44(&var5);
-        } else if (func_ov023_021f6f10(var4) == 8) {
-            struct Struct_ov009_0218aa28 var7 = func_ov023_021f8b78(var4, arg1);
-            struct Struct_ov009_0218aa28 var8 = var4->inline_ov023_021f98e0_36();
-            Vector3fix_Add(&var7, (struct Struct_ov009_0218aa28*)((char*)arg0 + 0x2c), &var7);
-            Vector3fix_Add(&var7, &var8, &var7);
-            var2->inline_ov023_021f98e0_44(&var7);
-        } else if (func_ov023_021f6f10(var4) == 1) {
-            struct Struct_ov009_0218aa28 var9 = var4->inline_ov023_021f98e0_53();
-            struct Struct_ov009_0218aa28 var10 = var4->inline_ov023_021f98e0_36();
-            Vector3fix_Add(&var9, (struct Struct_ov009_0218aa28*)((char*)arg0 + 0x2c), &var9);
-            Vector3fix_Add(&var9, &var10, &var9);
-            var2->inline_ov023_021f98e0_44(&var9);
+    if (cursorObject != 0 && selectedObject != 0) {
+        if (func_ov023_021f6f10(selectedObject) == 0) {
+            struct Struct_ov009_0218aa28 spritePosition = selectedObject->inline_ov023_021f98e0_53();
+            struct Struct_ov009_0218aa28 spriteOffset = selectedObject->inline_ov023_021f98e0_36();
+            Vector3fix_Add(&spritePosition, (struct Struct_ov009_0218aa28*)((char*)grid + 0x2c), &spritePosition);
+            Vector3fix_Add(&spritePosition, &spriteOffset, &spritePosition);
+            cursorObject->inline_ov023_021f98e0_44(&spritePosition);
+        } else if (func_ov023_021f6f10(selectedObject) == 8) {
+            struct Struct_ov009_0218aa28 textPosition = GetMenuTextPosition_ov023_021f8b78(selectedObject, menu);
+            struct Struct_ov009_0218aa28 textOffset = selectedObject->inline_ov023_021f98e0_36();
+            Vector3fix_Add(&textPosition, (struct Struct_ov009_0218aa28*)((char*)grid + 0x2c), &textPosition);
+            Vector3fix_Add(&textPosition, &textOffset, &textPosition);
+            cursorObject->inline_ov023_021f98e0_44(&textPosition);
+        } else if (func_ov023_021f6f10(selectedObject) == 1) {
+            struct Struct_ov009_0218aa28 objectPosition = selectedObject->inline_ov023_021f98e0_53();
+            struct Struct_ov009_0218aa28 objectOffset = selectedObject->inline_ov023_021f98e0_36();
+            Vector3fix_Add(&objectPosition, (struct Struct_ov009_0218aa28*)((char*)grid + 0x2c), &objectPosition);
+            Vector3fix_Add(&objectPosition, &objectOffset, &objectPosition);
+            cursorObject->inline_ov023_021f98e0_44(&objectPosition);
         }
 
-        int var11 = var4->inline_ov023_021f98e0_5();
-        if (var11 > 0) {
-            StartMenuCallback_ov011_02184a40(arg1, var11);
+        int callbackIndex = selectedObject->inline_ov023_021f98e0_5();
+        if (callbackIndex > 0) {
+            StartMenuCallback_ov011_02184a40(menu, callbackIndex);
         }
     }
 
-    *(int*)((char*)arg0 + 0x38) = 0;
+    *(int*)((char*)grid + 0x38) = 0;
 }

@@ -106,7 +106,7 @@ extern "C" void AllocateQuestDisplay_0208b8c4(QuestDisplay_0208b8c4* display, Sa
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* GetNPCSpriteCache_0203d004(void* npcManager);
 extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6* spriteCache, unsigned int slotCount, SafeAllocator* allocator);
-extern "C" void func_ov001_0215a850(SafeAllocator* arg0);
+extern "C" void InitEventBuffers_ov001_0215a850(SafeAllocator* allocator);
 extern "C" void func_ov001_0215a8dc(void);
 extern "C" void InitEventScriptVM_ov001_021538d4(int scriptData, void* arg1, SafeAllocator* allocator);
 extern "C" void ResetScriptAllocators_ov001_0215aa14(SafeAllocator* allocator);
@@ -244,11 +244,11 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
         eventTask->isFinished_1_ = 1;
         return eventTask->state_a_;
     }
-    func_ov001_0215a850(&eventTask->eventAllocator_7c_);
+    InitEventBuffers_ov001_0215a850(&eventTask->eventAllocator_7c_);
     func_ov001_0215a8dc();
     InitEventScriptVM_ov001_021538d4((int)eventSubFile, 0, &eventTask->eventAllocator_7c_);
 #else
-    func_ov001_0215a850(&eventTask->eventAllocator_7c_);
+    InitEventBuffers_ov001_0215a850(&eventTask->eventAllocator_7c_);
     func_ov001_0215a8dc();
     InitEventScriptVM_ov001_021538d4((int)eventFile, 0, &eventTask->eventAllocator_7c_);
 #endif

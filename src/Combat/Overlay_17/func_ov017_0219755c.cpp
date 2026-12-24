@@ -13,7 +13,7 @@ extern "C" void func_ov017_021984f4(void* arg0);
 extern "C" void func_ov017_02198618(void* arg0);
 extern "C" void func_ov017_021986fc(void* arg0);
 extern "C" void UpdateGrottoSpotInteraction_ov017_02198aa0(void* gameResources);
-extern "C" void func_ov017_02198e30(void* arg0);
+extern "C" void UpdateCurrentTriggerArea_ov017_02198e30(void* gameResources);
 
 #if defined(jpn)
 struct Struct_ov017_0219755c { unsigned char unknown_0_[0x444]; int isLoadPending_424_; };
@@ -42,5 +42,5 @@ extern "C" ARM void UpdateZoneFeatureInteractions_ov017_0219755c(unsigned char* 
 	func_ov017_02198618(gameResources);
 	func_ov017_021986fc(gameResources);
 	UpdateGrottoSpotInteraction_ov017_02198aa0(gameResources);
-	func_ov017_02198e30(gameResources);
+	UpdateCurrentTriggerArea_ov017_02198e30(gameResources);
 }

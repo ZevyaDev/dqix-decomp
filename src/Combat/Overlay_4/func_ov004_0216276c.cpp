@@ -58,7 +58,7 @@ extern "C" Struct_ov004_0216276c_2* FindMenuObjectById_ov023_021f6880(void*, int
 extern "C" int func_ov004_0215eb20(void*, int);
 extern "C" int func_ov004_0215e460();
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
-extern "C" int func_ov004_0215e4e8(void*, short);
+extern "C" int GetMenuTextLabelWidth_ov004_0215e4e8(void*, short);
 extern "C" Struct_ov004_0216276c_2* FindMenuObject_ov004_0215e47c(void*, int);
 
 // USA: ShowVocationLevels_ov004_0216276c
@@ -122,7 +122,7 @@ extern "C" ARM int ShowVocationLevels_ov004_0216276c(void* menu) {
             rowObject->flags_c_ &= ~8;
             int nameObjectId = 13;
             nameObjectId += shownRow;
-            int nameWidth = func_ov004_0215e4e8(menu, static_cast<short>(nameObjectId));
+            int nameWidth = GetMenuTextLabelWidth_ov004_0215e4e8(menu, static_cast<short>(nameObjectId));
             rowObject = FindMenuObject_ov004_0215e47c(menu, nameObjectId);
             if (rowObject) {
                 Vector3i revocationPosition;

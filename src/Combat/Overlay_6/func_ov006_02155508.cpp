@@ -9,46 +9,46 @@
 
 struct Struct_ov006_02155508 {
     unsigned char unknown_0_[LOW_REGION(0x34, 0x1b4)];
-    unsigned int unknown_1b4_;
-    unsigned int unknown_1b8_;
+    unsigned int loadedRecipe_1b4_;
+    unsigned int requestedRecipe_1b8_;
     unsigned char unknown_1bc_[0x1c0 - 0x1bc];
-    unsigned int unknown_1c0_;
+    unsigned int recipeState_1c0_;
     unsigned char unknown_1c4_[0xad4 - 0x1c4];
-    int unknown_ad4_;
-    int unknown_ad8_;
+    int loadTaskId_ad4_;
+    int backgroundLoadTaskId_ad8_;
     unsigned char unknown_adc_[0xade - 0xadc];
-    unsigned char unknown_ade_;
-    unsigned char unknown_adf_;
+    unsigned char itemLoadStep_ade_;
+    unsigned char backgroundLoadStep_adf_;
     unsigned char unknown_ae0_[0xae2 - 0xae0];
-    unsigned short unknown_ae2_;
+    unsigned short flags_ae2_;
 };
 
-// USA: func_ov006_02155508
-extern "C" ARM void func_ov006_02155508(Struct_ov006_02155508* arg0) {
-    if (arg0->unknown_ae2_ & 1)
+// USA: CancelItemInfoLoads_ov006_02155508
+extern "C" ARM void CancelItemInfoLoads_ov006_02155508(Struct_ov006_02155508* krakPotMainScreen) {
+    if (krakPotMainScreen->flags_ae2_ & 1)
         return;
 
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
 
-    if (arg0->unknown_ad4_ >= 0) {
-        var0->RemoveTask(arg0->unknown_ad4_);
-        arg0->unknown_ad4_ = -1;
+    if (krakPotMainScreen->loadTaskId_ad4_ >= 0) {
+        loader->RemoveTask(krakPotMainScreen->loadTaskId_ad4_);
+        krakPotMainScreen->loadTaskId_ad4_ = -1;
     }
-    arg0->unknown_ad4_ = -1;
+    krakPotMainScreen->loadTaskId_ad4_ = -1;
 
-    arg0->unknown_ade_ = 0;
-    arg0->unknown_ae2_ &= ~2;
+    krakPotMainScreen->itemLoadStep_ade_ = 0;
+    krakPotMainScreen->flags_ae2_ &= ~2;
 
-    if (arg0->unknown_ad8_ >= 0) {
-        var0->RemoveTask(arg0->unknown_ad8_);
-        arg0->unknown_ad8_ = -1;
+    if (krakPotMainScreen->backgroundLoadTaskId_ad8_ >= 0) {
+        loader->RemoveTask(krakPotMainScreen->backgroundLoadTaskId_ad8_);
+        krakPotMainScreen->backgroundLoadTaskId_ad8_ = -1;
     }
-    arg0->unknown_ad8_ = -1;
+    krakPotMainScreen->backgroundLoadTaskId_ad8_ = -1;
 
-    arg0->unknown_adf_ = 0;
-    arg0->unknown_1b4_ = 0;
-    arg0->unknown_1b8_ = 0;
-    arg0->unknown_1c0_ = 0;
+    krakPotMainScreen->backgroundLoadStep_adf_ = 0;
+    krakPotMainScreen->loadedRecipe_1b4_ = 0;
+    krakPotMainScreen->requestedRecipe_1b8_ = 0;
+    krakPotMainScreen->recipeState_1c0_ = 0;
 
-    arg0->unknown_ae2_ = (arg0->unknown_ae2_ | 1) & ~4;
+    krakPotMainScreen->flags_ae2_ = (krakPotMainScreen->flags_ae2_ | 1) & ~4;
 }

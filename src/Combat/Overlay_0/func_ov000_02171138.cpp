@@ -35,51 +35,51 @@ extern "C" void ResetPanelCommandState_ov000_0216fe9c(void* commandState);
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
-// USA: func_ov000_02171138
-extern "C" ARM void func_ov000_02171138(void* arg0) {
-    char* var0 = (char*)arg0;
-    int var1 = *(int*)(var0 + 0x4c);
-    if (var1 < 0) {
+// USA: RefreshPartyMemberPanel_ov000_02171138
+extern "C" ARM void RefreshPartyMemberPanel_ov000_02171138(void* panel) {
+    char* panelBytes = (char*)panel;
+    int memberIndex = *(int*)(panelBytes + 0x4c);
+    if (memberIndex < 0) {
         return;
     }
-    GameState* var2 = GameState::GetInstance();
-    var1 = *(int*)(var0 + 0x4c);
-    GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var2, var1);
-    if (!var3) {
+    GameState* gameState = GameState::GetInstance();
+    memberIndex = *(int*)(panelBytes + 0x4c);
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!member) {
         return;
     }
-    char* var4 = (char*)(int)func_02053c6c((unsigned char*)var3);
-    if (!var4) {
+    char* memberData = (char*)(int)func_02053c6c((unsigned char*)member);
+    if (!memberData) {
         return;
     }
-    int var5 = *(int*)((char*)var3 + 0x134);
-    SetSpriteText_0203c108((struct Struct_0203c108_3*)(var0 + REGION_OFFSET_0), (char*)var5);
-    *(int*)(var0 + REGION_OFFSET_1) = 2;
-    int var6 = *(int*)(var4 + REGION_OFFSET_2);
-    *(unsigned char*)(var0 + REGION_OFFSET_3) = (unsigned char)var6;
-    var6 = *(int*)(var4 + REGION_OFFSET_2);
-    char* var7 = var4 + var6 * 2 + 0x100;
-    unsigned short var8 = *(unsigned short*)(var7 + 0x6c);
-    *(unsigned char*)(var0 + REGION_OFFSET_4) = (unsigned char)var8;
+    int name = *(int*)((char*)member + 0x134);
+    SetSpriteText_0203c108((struct Struct_0203c108_3*)(panelBytes + REGION_OFFSET_0), (char*)name);
+    *(int*)(panelBytes + REGION_OFFSET_1) = 2;
+    int vocation = *(int*)(memberData + REGION_OFFSET_2);
+    *(unsigned char*)(panelBytes + REGION_OFFSET_3) = (unsigned char)vocation;
+    vocation = *(int*)(memberData + REGION_OFFSET_2);
+    char* levelBase = memberData + vocation * 2 + 0x100;
+    unsigned short level = *(unsigned short*)(levelBase + 0x6c);
+    *(unsigned char*)(panelBytes + REGION_OFFSET_4) = (unsigned char)level;
 
-    short var9 = *(short*)(var0 + 0xc);
-    short var10 = *(short*)(var0 + 0x8);
-    short var11 = *(short*)(var0 + 0xe);
-    short var12 = *(short*)(var0 + 0xa);
-    ResetPanelCommandState_ov000_0216fe9c(var0 + 8);
-    *(short*)(var0 + 0xc) = var9;
-    *(short*)(var0 + 0x8) = var10;
-    *(short*)(var0 + 0xe) = var11;
-    *(short*)(var0 + 0xa) = var12;
+    short currHP = *(short*)(panelBytes + 0xc);
+    short maxHP = *(short*)(panelBytes + 0x8);
+    short currMP = *(short*)(panelBytes + 0xe);
+    short maxMP = *(short*)(panelBytes + 0xa);
+    ResetPanelCommandState_ov000_0216fe9c(panelBytes + 8);
+    *(short*)(panelBytes + 0xc) = currHP;
+    *(short*)(panelBytes + 0x8) = maxHP;
+    *(short*)(panelBytes + 0xe) = currMP;
+    *(short*)(panelBytes + 0xa) = maxMP;
 
-    *(int*)(var0 + 0x28) = *(int*)(var4 + 0xa8);
-    *(unsigned char*)(var0 + 0x1c) = 0;
-    *(unsigned short*)(var0 + REGION_OFFSET_5) = 0;
-    *(unsigned short*)(var0 + REGION_OFFSET_6) = 0;
-    *(unsigned char*)(var0 + REGION_OFFSET_7) = 0;
-    int var13 = GetProtagonistObjectIndex_020100a8(var2);
-    if (*(int*)(var0 + 0x4c) == var13) {
-        *(unsigned char*)(var0 + 0x24) |= 2;
+    *(int*)(panelBytes + 0x28) = *(int*)(memberData + 0xa8);
+    *(unsigned char*)(panelBytes + 0x1c) = 0;
+    *(unsigned short*)(panelBytes + REGION_OFFSET_5) = 0;
+    *(unsigned short*)(panelBytes + REGION_OFFSET_6) = 0;
+    *(unsigned char*)(panelBytes + REGION_OFFSET_7) = 0;
+    int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
+    if (*(int*)(panelBytes + 0x4c) == protagonistIndex) {
+        *(unsigned char*)(panelBytes + 0x24) |= 2;
     }
-    *(unsigned char*)(var0 + 0x24) &= ~1;
+    *(unsigned char*)(panelBytes + 0x24) &= ~1;
 }

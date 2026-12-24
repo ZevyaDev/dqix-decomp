@@ -115,7 +115,7 @@ struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov025_021dcf14_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct Struct_ov025_021d8bfc;
 extern "C" void func_ov025_021d8bfc(void*, Struct_ov025_021d8bfc*);
-extern "C" int func_ov025_021ed444(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void ShakeCamera_0202ea10(unsigned char*, int, int);
 extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -419,7 +419,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 if (isOriginalTargetPartyMember) {
                     messageId = 0x7e;
                 }
-                func_ov025_021ed444(battleScene + Enum_ov025_021dcf14_2192, messageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0);
+                InsertBattleMessage_ov025_021ed444(battleScene + Enum_ov025_021dcf14_2192, messageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0);
                 battleScene[Enum_ov025_021dcf14_30533] = target->combatantIndices_e_[1];
                 battleScene[Enum_ov025_021dcf14_30534] = target->combatantIndices_e_[0];
             }
@@ -690,7 +690,7 @@ extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(void* camera, int* objec
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
-extern "C" int func_ov025_021ed444(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" int func_ov025_021ed564(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
 extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -843,7 +843,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                 }
                 unsigned short queuedMessageId = messageId;
                 if (func_ov025_021ed564(battleScene + Enum_ov025_021dcf14_2192, queuedMessageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0) < 0) {
-                    func_ov025_021ed444(battleScene + Enum_ov025_021dcf14_2192, queuedMessageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0);
+                    InsertBattleMessage_ov025_021ed444(battleScene + Enum_ov025_021dcf14_2192, queuedMessageId, target->combatantIndices_e_[0], 0, 0, target->combatantIndices_e_[1], 0);
                 }
             }
             battleScene[Enum_ov025_021dcf14_28415]++;

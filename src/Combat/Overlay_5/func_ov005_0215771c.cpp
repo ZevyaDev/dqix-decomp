@@ -15,7 +15,7 @@ struct Struct_ov005_02153ba4_2 {
     char unknown_0_[R(0x4f8, 0x4fc)];
     int unknown_4fc_;
     char unknown_500_[R(0x56c - 0x4fc, 0x634 - 0x500)];
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_02153ba4 {
@@ -108,6 +108,6 @@ extern "C" ARM void func_ov005_0215771c(Struct_ov005_02153954* arg0) {
         return;
     SetEquipMenuMode_ov005_0215792c(arg0, 5);
     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-    var5->unknown_634_ &= ~1;
-    var5->unknown_634_ &= ~0x80;
+    var5->flags_634_ &= ~1;
+    var5->flags_634_ &= ~0x80;
 }

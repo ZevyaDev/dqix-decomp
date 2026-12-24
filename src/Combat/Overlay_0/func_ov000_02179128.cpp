@@ -16,7 +16,7 @@ struct Struct_ov000_021735d0_3;
 struct Struct_ov000_021735d0_2;
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(struct Struct_ov000_021735d0_3* battleUI);
 extern "C" void ShowPanelAbilityDescription_ov000_02179194(void* battleUI, void* panel);
-extern "C" void func_ov000_0217936c(void* arg0, void* arg1, void* arg2);
+extern "C" void BuildPanelAbilityListText_ov000_0217936c(void* battleUI, void* panel, void* buffer);
 
 struct TextWindowManager_0205d5d0;
 // USA: func_ov000_02179128
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov000_02179128(void* arg0, int, int) {
 	ShowPanelAbilityDescription_ov000_02179194(arg0, var0);
 	void* var1 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
 	memset(var1, 0, REGION_OFFSET_1);
-	func_ov000_0217936c(arg0, var0, var1);
+	BuildPanelAbilityListText_ov000_0217936c(arg0, var0, var1);
 #if defined(jpn)
 	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 0x10, (int)var1, 1);
 #else

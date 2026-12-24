@@ -40,7 +40,7 @@ extern "C" void func_ov017_021c164c(void* arg0);
 extern "C" void func_ov017_021b65d8(void* arg0);
 extern "C" void func_0208f820(Struct_0208f820* arg0);
 extern "C" Struct_0208f410_3* GetFieldItemSpotMarkers_0208e9e8();
-extern "C" void func_0208f410(Struct_0208f410_3* arg0);
+extern "C" void DrawFieldItemSpotMarkers_0208f410(Struct_0208f410_3* markers);
 
 struct Struct_ov017_02195bbc {
     unsigned int unknown_0_[2];
@@ -167,5 +167,5 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
         func_0208f820((Struct_0208f820*)zone->unk_2664);
     }
     LightingManager::GetInstance()->MaybeComputeHorizonPosition();
-    func_0208f410(GetFieldItemSpotMarkers_0208e9e8());
+    DrawFieldItemSpotMarkers_0208f410(GetFieldItemSpotMarkers_0208e9e8());
 }

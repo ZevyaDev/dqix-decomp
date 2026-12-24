@@ -87,7 +87,7 @@ struct Struct_ov016_0218b5c4_5;
 extern "C" Struct_ov016_0218b5c4_2* GetMovieEntryByIndex_ov016_0218e14c(Struct_ov016_0218b5c4_5**, int);
 struct Struct_0202a944_2;
 struct Struct_0202a944;
-extern "C" void func_0202a944(Struct_0202a944_2*, Struct_0202a944*);
+extern "C" void AddTextMenuEntry_0202a944(Struct_0202a944_2*, Struct_0202a944*);
 extern "C" void func_0202a6c4(Struct_ov016_0218b5c4_8* arg0);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" void WaitForVBlank_020c9820();
@@ -98,7 +98,7 @@ extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void func_02029060();
 extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
-extern "C" void func_02029088();
+extern "C" void FlushScreenBitmap_02029088();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void func_020bbcb4();
 extern "C" void func_020290ac(int arg0);
@@ -192,7 +192,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             if (rowEntry != 0) {
                 sprintf(entryText, data_ov016_0219cfc6, rowEntry->id_0_, rowEntry->pName_4_);
                 func_020294cc(&menuEntries[i], entryText);
-                func_0202a944((Struct_0202a944_2*)&allocator->movieMenu_14_, (Struct_0202a944*)&menuEntries[i]);
+                AddTextMenuEntry_0202a944((Struct_0202a944_2*)&allocator->movieMenu_14_, (Struct_0202a944*)&menuEntries[i]);
             }
         }
     }
@@ -235,7 +235,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
         }
         func_02029060();
         UpdateTextMenu_02029988(&allocator->movieMenu_14_, 1);
-        func_02029088();
+        FlushScreenBitmap_02029088();
         Swap3DBuffers_020d86d0(0, 1);
         WaitForVBlank_020c9820();
         func_020bbcb4();
@@ -266,7 +266,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
     }
 #endif
     func_02029060();
-    func_02029088();
+    FlushScreenBitmap_02029088();
     Swap3DBuffers_020d86d0(0, 1);
 
     int skipMode = 2;
