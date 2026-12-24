@@ -106,7 +106,7 @@ struct Struct_ov024_021ff002 {
     unsigned char unknown_1_;
     unsigned char unknown_2_;
 };
-extern const Struct_ov024_021ff002 gActionHitPatterns_ov024_021ff002[];
+extern const Struct_ov024_021ff002 gActionPickModes_ov024_021ff002[];
 
 // USA: func_ov024_021fb490
 extern "C" ARM void func_ov024_021fb490(Struct_ov024_021fb490_5* arg0) {
@@ -169,10 +169,10 @@ extern "C" ARM void func_ov024_021fb490(Struct_ov024_021fb490_5* arg0) {
     unsigned char var24;
     int var25;
     if (var21 <= 11) {
-        var22 = gActionHitPatterns_ov024_021ff002[var21].unknown_0_;
-        var23 = gActionHitPatterns_ov024_021ff002[var21].unknown_1_;
+        var22 = gActionPickModes_ov024_021ff002[var21].unknown_0_;
+        var23 = gActionPickModes_ov024_021ff002[var21].unknown_1_;
         var25 = var22 * var23;
-        var24 = gActionHitPatterns_ov024_021ff002[var21].unknown_2_;
+        var24 = gActionPickModes_ov024_021ff002[var21].unknown_2_;
     } else {
         return;
     }

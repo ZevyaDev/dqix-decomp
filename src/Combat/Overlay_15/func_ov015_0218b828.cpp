@@ -30,13 +30,13 @@ struct Struct_ov015_0218b828_2
 
 struct Struct_ov015_0218b810
 {
-    Struct_ov015_0218b828_3* pEntries_0_;
+    Struct_ov015_0218b828_3* unknown_0_;
     Struct_ov015_0218b828_2* unknown_4_;
     int entryCount_8_;
     int unknown_c_;
 };
 
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void func_ov015_0218b810(Struct_ov015_0218b810* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -46,15 +46,15 @@ extern "C" ARM void func_ov015_0218b828(Struct_ov015_0218b810* arg0)
 {
     for (int var0 = 0; var0 < arg0->entryCount_8_; var0++)
     {
-        if (arg0->pEntries_0_[var0].unknown_0_ != NULL)
+        if (arg0->unknown_0_[var0].unknown_0_ != NULL)
         {
-            func_02012da4(&gMainHeap_02114e20, arg0->pEntries_0_[var0].unknown_0_);
-            arg0->pEntries_0_[var0].unknown_0_ = NULL;
+            func_02012da4(&gMainHeap_02114e20, arg0->unknown_0_[var0].unknown_0_);
+            arg0->unknown_0_[var0].unknown_0_ = NULL;
         }
-        if (arg0->pEntries_0_[var0].unknown_4_ != NULL)
+        if (arg0->unknown_0_[var0].unknown_4_ != NULL)
         {
-            func_02012da4(&gMainHeap_02114e20, arg0->pEntries_0_[var0].unknown_4_);
-            arg0->pEntries_0_[var0].unknown_4_ = NULL;
+            func_02012da4(&gMainHeap_02114e20, arg0->unknown_0_[var0].unknown_4_);
+            arg0->unknown_0_[var0].unknown_4_ = NULL;
         }
     }
     for (int var1 = 0; var1 < arg0->unknown_c_; var1++)
@@ -77,10 +77,10 @@ extern "C" ARM void func_ov015_0218b828(Struct_ov015_0218b810* arg0)
             var2 = var3;
         }
     }
-    if (arg0->pEntries_0_ != NULL)
+    if (arg0->unknown_0_ != NULL)
     {
-        func_02012da4(&gMainHeap_02114e20, arg0->pEntries_0_);
-        arg0->pEntries_0_ = NULL;
+        func_02012da4(&gMainHeap_02114e20, arg0->unknown_0_);
+        arg0->unknown_0_ = NULL;
     }
     if (arg0->unknown_4_ != NULL)
     {

@@ -3,7 +3,7 @@
 extern "C" ARM double func_0200aae4(double arg0, int arg1);
 extern "C" ARM double func_02008f5c(double arg0);
 
-extern const int gAngleReductionTermCounts_020e6c74[];
+extern const int gAngleReductionLastTermIndices_020e6c74[];
 extern const double gHalfPiParts_020e6c84[];
 
 static const double
@@ -17,7 +17,7 @@ extern "C" ARM int func_02007a10(double* arg0, double* arg1, int arg2, int arg3,
     int var0, var1, var2, var3, var4, var5, var6, var7[20], var8, var9, var10, var11, var12, var13;
     double var14, var15, var16[20], var17[20], var18[20];
 
-    var4 = gAngleReductionTermCounts_020e6c74[arg4];
+    var4 = gAngleReductionLastTermIndices_020e6c74[arg4];
     var3 = var4;
 
     var1 = arg3 - 1;

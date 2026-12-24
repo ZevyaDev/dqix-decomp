@@ -17,7 +17,7 @@ struct Struct_ov008_02186964 {
 struct Struct_ov008_02186964_2 {
     char unknown_0_[0x744];
     unsigned char unknown_744_[8];
-    unsigned char itemCount_74c_;
+    unsigned char entryCount_74c_;
     char unknown_74d_[0x750 - 0x74d];
     Struct_ov008_02186964 unknown_750_;
     char unknown_758_[0xb10 - 0x758];
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov008_02186964(Struct_ov008_02186964_2* arg0) {
     var2 = 0;
     if (arg0->state_b10_ == 3) {
         var1 = 1;
-        var3 = arg0->itemCount_74c_;
+        var3 = arg0->entryCount_74c_;
         var0 = var3;
         for (int var4 = 0; var4 < var3; var4++) {
             if (arg0->unknown_b28_ == arg0->unknown_744_[var4]) {

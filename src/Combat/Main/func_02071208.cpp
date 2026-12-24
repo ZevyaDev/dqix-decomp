@@ -6,8 +6,8 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-extern "C" float _fmul(float arg0, float arg1);
-extern "C" int _ffix(float arg0);
+extern "C" float _fmul(float a, float b);
+extern "C" int _ffix(float value);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 

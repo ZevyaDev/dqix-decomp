@@ -7,7 +7,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-struct Struct_ov017_021c32b0 { unsigned char unknown_0_, newObjectIndex_1_; };
+struct Struct_ov017_021c32b0 { unsigned char unknown_0_, toObjectIndex_1_; };
 struct Struct_ov017_021c32b0_2 { signed char unknown_0_[11]; };
 struct Struct_ov017_021c32b0_3 {
 #if defined(jpn)
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_021c32b0(Struct_ov017_021c32b0* arg0, int arg1) {
     }
     int var6 = 0;
     while (var6 < arg1) {
-        int var7 = arg0[var6].newObjectIndex_1_;
+        int var7 = arg0[var6].toObjectIndex_1_;
         SetGameObjectByIndex_0200fd38(var3, var7, var0[var6].unknown_0_);
         SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x13, var0[var6].unknown_4_[0]);
         SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x14, var0[var6].unknown_4_[1]);

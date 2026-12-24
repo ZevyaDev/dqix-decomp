@@ -11,7 +11,7 @@
 #endif
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 
 struct Struct_ov002_0215707c {
     char unknown_0_[0xc];

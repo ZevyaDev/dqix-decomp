@@ -118,7 +118,4 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
 
 #if defined(jpn)
 #undef data_ov002_0216cfac
-#undef gMenuTextBuilderInitFlags_ov002_0216d3b0
-#undef gLinkedRedrawActiveWindowIds_ov002_0216cae8
-#undef gLinkedRedrawWindowIds_ov002_0216caec
 #endif

@@ -64,7 +64,7 @@ extern "C" unsigned int func_020d1540(int arg0, Struct_020d135c_3* arg1);
 extern "C" {
     void func_020d14e4(unsigned short arg0, Struct_020d135c_3* arg1);
     int func_020d135c();
-    void func_020ca408(const void* arg0, void* arg1, unsigned int arg2);
+    void func_020ca408(const void* src, void* dst, unsigned int length);
     void WaitByLoop(int arg0);
 }
 

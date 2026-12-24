@@ -859,11 +859,11 @@ gTextureArenaPaletteSizes_ov023_021fd6fc kind:data(any) addr:0x021fd6fc
 data_ov023_021fd72c kind:data(any) addr:0x021fd72c
 data_ov023_021fd75c kind:data(any) addr:0x021fd75c
 data_ov023_021fd760 kind:data(any) addr:0x021fd760
-gPlayerPageOpenMethods_ov023_021fd79c kind:data(any) addr:0x021fd79c
-gPlayerPageRefreshMethods_ov023_021fd7b4 kind:data(any) addr:0x021fd7b4
+gPlayerInfoPanelPageOpenMethods_ov023_021fd79c kind:data(any) addr:0x021fd79c
+gPlayerInfoPanelPageRefreshMethods_ov023_021fd7b4 kind:data(any) addr:0x021fd7b4
 data_ov023_021fd7cc kind:data(any) addr:0x021fd7cc
 data_ov023_021fd7e4 kind:data(any) addr:0x021fd7e4
-gPlayerPageTextWindowLayouts_ov023_021fd7fc kind:data(any) addr:0x021fd7fc
+gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc kind:data(any) addr:0x021fd7fc
 data_ov023_021fd844 kind:data(any) addr:0x021fd844
 gAccoladeDisplayBufferSizes_ov023_021fd850 kind:data(any) addr:0x021fd850
 data_ov023_021fd862 kind:data(any) addr:0x021fd862

@@ -5,7 +5,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 
 struct Struct_02048448 {
@@ -17,7 +17,7 @@ struct Struct_02048448_2 {
     char unknown_0_[0x4];
     short unknown_4_;
     char unknown_6_[0x130 - 0x6];
-    struct Struct_02048448* currentStats_130_;
+    struct Struct_02048448* pStatus_130_;
 };
 
 // USA: func_02048448
@@ -35,5 +35,5 @@ extern "C" ARM int func_02048448(struct Struct_02048448_2* arg0, int arg1) {
             }
         }
     }
-    return arg1 <= arg0->currentStats_130_->unknown_6_ ? 1 : 0;
+    return arg1 <= arg0->pStatus_130_->unknown_6_ ? 1 : 0;
 }

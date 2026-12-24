@@ -11,7 +11,7 @@
 #endif
 
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
+extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void func_020a367c(unsigned char* arg0, int arg1);

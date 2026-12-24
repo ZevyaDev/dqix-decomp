@@ -38,7 +38,7 @@ struct Struct_ov000_0217c908 {
     char unknown_11c_[0x188 - 0x11c];
     char unknown_188_[KINDS_OFFSET - 0x188];
     signed char unknown_1d60_[8];
-    signed char menuStackIndex_1d68_;
+    signed char windowStackTop_1d68_;
 #if defined(jpn)
     char unknown_1fa1_[0x1faa - 0x1fa1];
     unsigned short unknown_1faa_;
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov000_0217c908(struct Struct_ov000_0217c908* arg0, int 
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 1);
         return;
     }
-    switch (arg0->unknown_1d60_[arg0->menuStackIndex_1d68_]) {
+    switch (arg0->unknown_1d60_[arg0->windowStackTop_1d68_]) {
     case 1:
         func_ov000_0217cb5c(arg0, arg1, arg2);
         break;
@@ -105,12 +105,12 @@ extern "C" ARM void func_ov000_0217c908(struct Struct_ov000_0217c908* arg0, int 
     if (func_ov000_0217f3e4(arg0) != 0) {
         arg0->unknown_118_ = 1;
     }
-    func_ov000_02177038(arg0, 0, arg0->unknown_1d60_[arg0->menuStackIndex_1d68_], arg1, arg2);
+    func_ov000_02177038(arg0, 0, arg0->unknown_1d60_[arg0->windowStackTop_1d68_], arg1, arg2);
 #if defined(jpn)
-    if (g_keyManager.TestKeysPressed(0x2000) && arg0->unknown_1d60_[arg0->menuStackIndex_1d68_] != 1) {
+    if (g_keyManager.TestKeysPressed(0x2000) && arg0->unknown_1d60_[arg0->windowStackTop_1d68_] != 1) {
         memset(arg0->unknown_1d60_, 0, 8);
-        arg0->menuStackIndex_1d68_ = 0;
-        arg0->unknown_1d60_[arg0->menuStackIndex_1d68_] = 1;
+        arg0->windowStackTop_1d68_ = 0;
+        arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 1;
         ClearTextWindowManagerBGScreenData_0205d1e0(arg0->unknown_188_);
         FlushTextWindowManagerBGScreenData_0205d274(arg0->unknown_188_);
         CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(arg0->unknown_188_);

@@ -137,7 +137,7 @@ public:
 };
 
 extern struct Struct_ov004_02169b4c_4* gBattleRecordsMenu_ov004_02171030;
-extern char gLineBreakText_ov004_02170704[];
+extern char gNewlineText_ov004_02170704[];
 
 // JPN: func_ov004_02169b4c (0216a044)
 // USA: func_ov004_02169b4c
@@ -276,7 +276,7 @@ extern "C" ARM int func_ov004_02169b4c(void* arg0) {
 #if !defined(jpn)
     struct Struct_ov004_02169b4c_6 var20 = var17->inline_ov004_02169b4c_9();
     var20.unknown_4_ = 0x7000;
-    if (func_020d2f88(var16, gLineBreakText_ov004_02170704)) var20.unknown_4_ = 0x2000;
+    if (func_020d2f88(var16, gNewlineText_ov004_02170704)) var20.unknown_4_ = 0x2000;
     var17->inline_ov004_02169b4c_8(&var20);
 #endif
     var16 += strlen(var16) + 1;

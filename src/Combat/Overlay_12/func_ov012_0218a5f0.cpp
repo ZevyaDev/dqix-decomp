@@ -114,13 +114,13 @@ struct Struct_ov012_0218a5f0_3
 struct Struct_ov012_0218a5f0_4
 {
     char unknown_0_[0xac];
-    Struct_01ff91ac_16 textWindowManager_ac_;
+    Struct_01ff91ac_16 windowManager_ac_;
     char unknown_133c_[0x1378 - 0x133c];
     const char* pNewline_1378_;
     char unknown_137c_[0x13d8 - 0x137c];
     int cursorIndices_13d8_[6];
 
-    Struct_01ff91ac_16* inline_ov012_0218a5f0_2() { return &textWindowManager_ac_; }
+    Struct_01ff91ac_16* inline_ov012_0218a5f0_2() { return &windowManager_ac_; }
 };
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);

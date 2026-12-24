@@ -7,7 +7,7 @@ extern "C" void *func_ov031_022373b4(int);
 extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern unsigned char data_ov031_02290c50;
-extern short gTopMenuCursorPositions_ov031_02248d9e;
+extern short gWifiSetupMenuCursorPositions_ov031_02248d9e;
 extern short data_ov031_02248da0;
 extern short data_ov031_02248da2;
 extern short data_ov031_02248da4;
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_02228024(void) {
     func_ov031_022373b4(4);
 
     int var0 = data_ov031_02290c50 * 8;
-    unsigned short var1 = *(unsigned short*)((char*)&gTopMenuCursorPositions_ov031_02248d9e + var0);
+    unsigned short var1 = *(unsigned short*)((char*)&gWifiSetupMenuCursorPositions_ov031_02248d9e + var0);
     unsigned short var2 = *(unsigned short*)((char*)&data_ov031_02248da2 + var0);
     unsigned short var3 = *(unsigned short*)((char*)&data_ov031_02248da0 + var0);
     unsigned short var4 = *(unsigned short*)((char*)&data_ov031_02248da4 + var0);

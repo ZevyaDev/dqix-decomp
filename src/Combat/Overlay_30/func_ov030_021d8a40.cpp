@@ -79,7 +79,7 @@ struct Struct_ov030_021d8a40_2 {
     unsigned char unknown_432c_[Enum_ov030_021d8a40_240];
     void* unknown_441c_;
     unsigned char unknown_4420_[0x44c4 - 0x4420];
-    void* pNpcTalkCounts_44c4_;
+    void* pTalkCounts_44c4_;
 };
 
 // USA: func_ov030_021d8a40
@@ -385,7 +385,7 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         var0->pSpriteSet_41c4_ = var79;
         var0->pArrowSprites_4328_ = var80;
         var0->unknown_441c_ = var81;
-        var0->pNpcTalkCounts_44c4_ = var82;
+        var0->pTalkCounts_44c4_ = var82;
     }
 
     InitializeGameResources_ov030_021d9340((GameResources*)var0);

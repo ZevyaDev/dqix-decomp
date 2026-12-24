@@ -11,7 +11,7 @@ extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
 extern "C" void func_ov000_0216d234(void* arg0, void* arg1, void* arg2);
 
-extern Vector3i gBattleCameraTargetOffset_ov000_0218328c;
+extern Vector3i gBattleCameraTarget_ov000_0218328c;
 
 struct Struct_ov000_0216de00 {
     char unknown_0_[0x10];
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov000_0216de00(struct Struct_ov000_0216de00* arg0, int 
     struct Struct_0202ecc8 var6;
     func_ov000_0216d234(&var5, &var4, &var6);
     SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)arg0, &var6);
-    Vector3i var7 = gBattleCameraTargetOffset_ov000_0218328c;
+    Vector3i var7 = gBattleCameraTarget_ov000_0218328c;
     int var8[3];
     var8[0] = 0x3244;
     var8[1] = 0;

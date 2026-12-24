@@ -28,7 +28,7 @@ struct Struct_ov000_02179194_3 {
     short unknown_a4_;
     short unknown_a6_;
     short unknown_a8_;
-    short textY_aa_;
+    short nextTextY_aa_;
     short unknown_ac_;
     short unknown_ae_;
     unsigned char unknown_b0_;
@@ -145,9 +145,9 @@ extern "C" ARM void func_ov000_02179194(Struct_ov000_02179194_4* arg0, Struct_ov
         var11->unknown_a6_ = var13 >> 3;
         var11->unknown_a8_ = 7;
 #if defined(jpn)
-        var11->textY_aa_ = 8;
+        var11->nextTextY_aa_ = 8;
 #else
-        var11->textY_aa_ = 6;
+        var11->nextTextY_aa_ = 6;
 #endif
         var11->unknown_ac_ = 10;
         var11->unknown_ae_ = 14;

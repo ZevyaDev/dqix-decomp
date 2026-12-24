@@ -593,7 +593,7 @@ gAccoladeTableFileName_ov004_021703af kind:data(any) addr:0x021703af
 gAttributesMenuCallbacks_ov004_02170444 kind:data(any) addr:0x02170444
 data_ov004_021704a4 kind:data(any) addr:0x021704a4
 data_ov004_02170524 kind:data(any) addr:0x02170524
-gLineBreakText_ov004_02170525 kind:data(any) addr:0x02170525
+gNewlineText_ov004_02170525 kind:data(any) addr:0x02170525
 data_ov004_02170527 kind:data(any) addr:0x02170527
 gVocationLevelDataPathFormat_ov004_0217052d kind:data(any) addr:0x0217052d
 gAttributesMenuBGPath_ov004_02170542 kind:data(any) addr:0x02170542
@@ -611,7 +611,7 @@ data_ov004_021706f4 kind:data(any) addr:0x021706f4
 gStandAnimationName_ov004_021706f7 kind:data(any) addr:0x021706f7
 data_ov004_021706fd kind:data(any) addr:0x021706fd
 data_ov004_02170700 kind:data(any) addr:0x02170700
-gLineBreakText_ov004_02170704 kind:data(any) addr:0x02170704
+gNewlineText_ov004_02170704 kind:data(any) addr:0x02170704
 data_ov004_02170708 kind:data(any) addr:0x02170708
 gTitleLowerSunsetBGPath_ov004_02170720 kind:data(any) addr:0x02170720
 gTitleLowerNightBGPath_ov004_02170739 kind:data(any) addr:0x02170739

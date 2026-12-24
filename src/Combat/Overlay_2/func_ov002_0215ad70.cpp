@@ -80,6 +80,3 @@ extern "C" ARM void DrawColorWindowSprites_ov002_0215ad70(unsigned char *menuByt
     DrawSpriteSetMetatileAt_ov002_02154bcc(previewX, previewY, menu->pSpriteSet_1a68_, Enum_ov002_0215ad70_20, 0x54, 8);
 }
 
-#if defined(jpn)
-#undef gColorSwatchOffsets_ov002_0216c98a
-#endif

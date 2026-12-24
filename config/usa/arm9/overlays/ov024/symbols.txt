@@ -735,7 +735,7 @@ data_ov024_021fefc2 kind:data(any) addr:0x021fefc2
 gInitialStatBuffWeights_ov024_021fefd6 kind:data(any) addr:0x021fefd6
 data_ov024_021fefea kind:data(any) addr:0x021fefea
 data_ov024_021fefeb kind:data(any) addr:0x021fefeb
-gActionHitPatterns_ov024_021ff002 kind:data(any) addr:0x021ff002
+gActionPickModes_ov024_021ff002 kind:data(any) addr:0x021ff002
 data_ov024_021ff003 kind:data(any) addr:0x021ff003
 data_ov024_021ff004 kind:data(any) addr:0x021ff004
 gInitialStatusEffectWeights_ov024_021ff026 kind:data(any) addr:0x021ff026

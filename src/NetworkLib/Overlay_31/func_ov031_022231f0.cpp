@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_022231f0 {
-	void* sprites_0_[2];
+	void* buttonSprites_0_[2];
 	void* pBackgroundSprite_8_;
 	unsigned int unknown_c_;
 	void* unknown_10_;
@@ -30,8 +30,8 @@ extern "C" ARM void func_ov031_022231f0(int arg0) {
 
 	int var0 = 0;
 	do {
-		if (gButtonBar_ov031_02250ba8->sprites_0_[var0]) {
-			FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->sprites_0_[var0]);
+		if (gButtonBar_ov031_02250ba8->buttonSprites_0_[var0]) {
+			FreeSprite_ov031_0223ba20(gButtonBar_ov031_02250ba8->buttonSprites_0_[var0]);
 		}
 		var0++;
 	} while (var0 < 2);

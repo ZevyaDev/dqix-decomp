@@ -6081,7 +6081,7 @@ gPowerReductionCenters_020e6acc kind:data(any) addr:0x020e7374
 gPowerCenterLog2LowParts_020e6adc kind:data(any) addr:0x020e7384
 gHalfPiMultipleHighWords_020e6aec kind:data(any) addr:0x020e7394
 gTwoOverPiDigits_020e6b6c kind:data(any) addr:0x020e7414
-gAngleReductionTermCounts_020e6c74 kind:data(any) addr:0x020e751c
+gAngleReductionLastTermIndices_020e6c74 kind:data(any) addr:0x020e751c
 gHalfPiParts_020e6c84 kind:data(any) addr:0x020e752c
 gArctanBreakpointAngleLowParts_020e6cc4 kind:data(any) addr:0x020e756c local
 gArctanBreakpointAngleHighParts_020e6ce4 kind:data(any) addr:0x020e758c local
@@ -6321,7 +6321,7 @@ gMusicIndicesByBaseIndex_020e8ed8 kind:data(any) addr:0x020e8fec
 data_020e8f08 kind:data(any) addr:0x020e901c
 gOverlaySlotTable_020e8f20 kind:data(any) addr:0x020e9034
 treasureMapItemIDs$951 kind:data(any) addr:0x020e914c local
-gSlimeBackgroundStateMethods_020e907c kind:data(any) addr:0x020e9188
+gSlimeBGStateMethods_020e907c kind:data(any) addr:0x020e9188
 data_020e91a8 kind:data(any) addr:0x020e91a8
 gDPadHeadingTable_020e90a8 kind:data(any) addr:0x020e91b4
 gStoryBossMonsterIds_020e90d4 kind:data(any) addr:0x020e91e0
@@ -7118,7 +7118,7 @@ data_020f0cff kind:data(any) addr:0x020f0df7
 gCharacterTextureExtension_020f0d04 kind:data(any) addr:0x020f0dfc
 gCharacterPartFileNameFormat_020f0d0a kind:data(any) addr:0x020f0e02
 data_020f0d1c kind:data(any) addr:0x020f0e14
-gRequestedEventBattleId_020f0d2c kind:data(any) addr:0x020f0e24
+gRequestedScriptedBattleId_020f0d2c kind:data(any) addr:0x020f0e24
 data_020f0e28 kind:data(any) addr:0x020f0e28
 gEventBattleDataPath_020f0d40 kind:data(any) addr:0x020f0e38
 data_020f0e54 kind:data(any) addr:0x020f0e54

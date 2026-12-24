@@ -33,7 +33,7 @@ struct Struct_020730e0_2;
 struct ItemData_0201099c_9 { void* unknown_0_; };
 
 struct Struct_ov023_021e540c_5 {
-    Object3D partModels_0_[10];
+    Object3D partObjects_0_[10];
     SafeAllocator unknown_6b8_[10];
     SafeAllocator unknown_780_;
     Struct_ov023_021e540c_4 unknown_794_[10];
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov023_021e540c(Struct_ov023_021e540c_5* arg0) {
                 int var13 = func_020de2a4((Struct_020730e0_2*)var12, 0, var10);
                 if (var13 != 0) {
                     var13 *= 2;
-                    Model3D* var14 = arg0->partModels_0_[var7].pModel_;
+                    Model3D* var14 = arg0->partObjects_0_[var7].pModel_;
                     if (var14 != NULL) {
                         Nitro3DTextureSet* var15 = var14->GetTEX0();
                         if (var15 != NULL) {

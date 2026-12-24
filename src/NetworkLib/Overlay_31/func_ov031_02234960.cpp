@@ -11,7 +11,7 @@ extern "C" ARM void func_ov031_02234960(void);
 extern "C" void ShowPageTitle_ov031_02223998(int titleIndex);
 extern "C" int ShowStepIndicator_ov031_02223518(void* step);
 extern "C" void GetUserSettings_020c99c8(void* buffer);
-extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
+extern "C" void func_020ca390(int a, void* buf, unsigned int size);
 extern "C" int Memcpy16Bit_020ca3b8(int dst, int src, int size);
 extern "C" void func_ov031_02223614(void* arg0, int arg1);
 extern "C" void ShowWaitIndicator_ov031_02222b0c(int);

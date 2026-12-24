@@ -10,7 +10,7 @@ struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 struct Struct_02000c9c_54;
 extern "C" Struct_02000c9c_54* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedMemset(void* dst, int value, unsigned int length);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);

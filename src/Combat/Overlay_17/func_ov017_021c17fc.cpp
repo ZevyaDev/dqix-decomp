@@ -27,7 +27,7 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
-extern "C" void func_020a1df8(int arg0);
+extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void func_ov012_021843d4(void* arg0);
 extern "C" void func_ov012_02184884(void* arg0, SafeAllocator* arg1);

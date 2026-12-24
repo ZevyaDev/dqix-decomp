@@ -35,7 +35,7 @@ extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, in
 
 struct Struct_02039df4;
 
-extern "C" int _s32_div_f(int arg0, int arg1);
+extern "C" int _s32_div_f(int a, int b);
 
 extern "C" void func_ov017_021c927c(int arg0, int arg1, int arg2, struct Struct_ov009_0218aa28 arg3, int arg4, int arg5, int arg6);
 

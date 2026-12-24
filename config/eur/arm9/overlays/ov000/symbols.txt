@@ -905,7 +905,7 @@ gBattleCameraRollTable_ov000_0218325c kind:data(any) addr:0x0218325c
 gBattleCameraDistanceTable_ov000_02183268 kind:data(any) addr:0x02183268
 gBattleCameraTargetOffset_ov000_02183274 kind:data(any) addr:0x02183274
 gInitialBattleCameraTarget_ov000_02183280 kind:data(any) addr:0x02183280
-gBattleCameraTargetOffset_ov000_0218328c kind:data(any) addr:0x0218328c
+gBattleCameraTarget_ov000_0218328c kind:data(any) addr:0x0218328c
 gBattleCameraHeightTable_ov000_02183298 kind:data(any) addr:0x02183298
 gBattleCameraYawTable_ov000_021832a4 kind:data(any) addr:0x021832a4
 gInitialBattleCameraOrbits_ov000_021832c4 kind:data(any) addr:0x021832c4

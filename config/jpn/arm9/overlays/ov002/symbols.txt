@@ -238,7 +238,7 @@ gFieldAddedEffectHandlers_ov002_0216ccc0 kind:data(any) addr:0x0216d2e0
 data_ov002_0216d2e4 kind:data(any) addr:0x0216d2e4
 gFieldEffectHandlers_ov002_0216cce4 kind:data(any) addr:0x0216d304
 data_ov002_0216cce8 kind:data(any) addr:0x0216d308
-gMainMenuWindowUpdateMethods_ov002_0216cd74 kind:data(any) addr:0x0216d394
+gFieldMenuWindowUpdateMethods_ov002_0216cd74 kind:data(any) addr:0x0216d394
 data_ov002_0216d50c kind:data(any) addr:0x0216d50c
 data_ov002_0216d520 kind:data(any) addr:0x0216d520
 data_ov002_0216d539 kind:data(any) addr:0x0216d539

@@ -575,7 +575,7 @@ gEquipmentEntryIndicesByCategory_ov003_0217faac kind:data(any) addr:0x0217faac
 data_ov003_0217fab4 kind:data(any) addr:0x0217fab4
 gEquipmentCategoryIconMetatiles_ov003_0217fabd kind:data(any) addr:0x0217fabd
 gEquipStatComparisonIndices_ov003_0217fac8 kind:data(any) addr:0x0217fac8
-gIncreaseDecreaseButtonSpansByLanguage_ov003_0217fad4 kind:data(any) addr:0x0217fad4
+gConfirmCancelButtonSpansByLanguage_ov003_0217fad4 kind:data(any) addr:0x0217fad4
 gItemCategoryEquipmentSlots_ov003_0217faf4 kind:data(any) addr:0x0217faf4
 gItemCategoryEquipmentSlots_ov003_0217fb18 kind:data(any) addr:0x0217fb18
 gItemCategoryEquipmentSlots_ov003_0217fb3c kind:data(any) addr:0x0217fb3c
@@ -921,7 +921,7 @@ data_ov003_0218059b kind:data(any) addr:0x0218059b
 data_ov003_021805a6 kind:data(any) addr:0x021805a6
 data_ov003_021805b1 kind:data(any) addr:0x021805b1
 gJapaneseGuestGreetings_ov003_021805bc kind:data(any) addr:0x021805bc
-gGuestMessagesInJapanese_ov003_021805d0 kind:data(any) addr:0x021805d0
+gGuestGreetingsInJapanese_ov003_021805d0 kind:data(any) addr:0x021805d0
 gLanguageNamesInJapanese_ov003_021805e4 kind:data(any) addr:0x021805e4
 data_ov003_021805f8 kind:data(any) addr:0x021805f8
 data_ov003_02180624 kind:data(any) addr:0x02180624

@@ -29,7 +29,7 @@ struct Struct_ov002_021665b0_7 {
 
 struct Struct_ov002_021665b0_8 {
     char unknown_0_[0x130];
-    Struct_ov002_021665b0_3* currentStats_130_;
+    Struct_ov002_021665b0_3* pStatus_130_;
     Struct_ov002_021665b0_5* unknown_134_;
 #if defined(jpn)
     char unknown_138_[0x144 - 0x138];
@@ -219,17 +219,17 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
                 continue;
             }
             var6[var13] = var11->unknown_134_->unknown_30_;
-            var7[var13] = var11->currentStats_130_->unknown_4_;
+            var7[var13] = var11->pStatus_130_->unknown_4_;
             var12[var13] = var6[var13] - var7[var13];
-            if (var3->currentStats_130_->unknown_0_ & 2) {
+            if (var3->pStatus_130_->unknown_0_ & 2) {
                 var9[var13] = 1;
             }
-            if (var3->currentStats_130_->unknown_0_ & 1) {
+            if (var3->pStatus_130_->unknown_0_ & 1) {
                 continue;
             }
             for (int var17 = 0x1a; var17 < 0x1f; var17++) {
                 if (func_02083bc0((unsigned char*)var2, var17) && IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var11, var17)) {
-                    if (var11->currentStats_130_->unknown_6_ >= 2) {
+                    if (var11->pStatus_130_->unknown_6_ >= 2) {
                         var8[var13]++;
                     }
                 }
@@ -245,7 +245,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             if (var3 == NULL) {
                 continue;
             }
-            if (var3->currentStats_130_->unknown_0_ & 1) {
+            if (var3->pStatus_130_->unknown_0_ & 1) {
                 continue;
             }
             if (var12[var13] != 0) {
@@ -316,7 +316,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
                 continue;
             }
             unsigned char var33 = var11->unknown_150_->unknown_950_;
-            if (var32->currentStats_130_->unknown_0_ & 1) {
+            if (var32->pStatus_130_->unknown_0_ & 1) {
                 continue;
             }
             int var34 = 0;
@@ -403,7 +403,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             return;
         }
         Struct_ov002_021665b0_8* var44 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var1.unknown_2_);
-        if (var44->currentStats_130_->unknown_0_ & 1) {
+        if (var44->pStatus_130_->unknown_0_ & 1) {
             arg0->unknown_1cae_ = 2;
             arg0->unknown_1cac_ = arg0->unknown_1cac_ + 1;
             if (var5 <= arg0->unknown_1cac_) {
@@ -427,7 +427,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             if (!IsSpellAvailableInVocation_0209ac28((char*)arg0 + SPELLS_021665b0, var44, var46)) {
                 continue;
             }
-            if (var44->currentStats_130_->unknown_6_ < 2) {
+            if (var44->pStatus_130_->unknown_6_ < 2) {
                 continue;
             }
             var1.unknown_0_ = var47 + 0x1e;
@@ -452,7 +452,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             signed char var57 = arg0->unknown_1c54_[var56];
             Struct_ov002_021665b0_8* var58 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var57);
             if (var58 != NULL) {
-                var7[var57] = var58->currentStats_130_->unknown_4_;
+                var7[var57] = var58->pStatus_130_->unknown_4_;
             }
         }
         var54 = (unsigned short)(var6[var55] - var7[var55]);
@@ -470,7 +470,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
                     var60++;
                     continue;
                 }
-                if (GetGameObjectByIndex_0200ff94(var0, arg0->unknown_1cb2_[var60].unknown_0_)->currentStats_130_->unknown_0_ & 1) {
+                if (GetGameObjectByIndex_0200ff94(var0, arg0->unknown_1cb2_[var60].unknown_0_)->pStatus_130_->unknown_0_ & 1) {
                     var60++;
                     continue;
                 }
@@ -499,8 +499,8 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[var60].unknown_0_, var55);
             Struct_ov002_021665b0_8* var65 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var55);
             Struct_ov002_021665b0_8* var66 = GetGameObjectByIndex_0200ff94(var0, var55);
-            var7[var55] = var65->currentStats_130_->unknown_4_;
-            if (!(var66->currentStats_130_->unknown_0_ & 2)) {
+            var7[var55] = var65->pStatus_130_->unknown_4_;
+            if (!(var66->pStatus_130_->unknown_0_ & 2)) {
                 var9[var55] = 0;
             }
             arg0->unknown_1cae_ = 6;
@@ -521,7 +521,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             }
             return;
         }
-        if (var68->currentStats_130_->unknown_0_ & 1) {
+        if (var68->pStatus_130_->unknown_0_ & 1) {
             arg0->unknown_1cae_ = 2;
             arg0->unknown_1cb0_ = arg0->unknown_1cb0_ + 1;
             if (var5 <= arg0->unknown_1cb0_) {
@@ -622,7 +622,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
                 unsigned char var85 = arg0->unknown_1c54_[var84];
                 Struct_ov002_021665b0_8* var86 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var85);
                 if (var86 != NULL) {
-                    var7[var85] = var86->currentStats_130_->unknown_4_;
+                    var7[var85] = var86->pStatus_130_->unknown_4_;
                 }
             }
             arg0->unknown_1cae_ = 6;
@@ -694,8 +694,8 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
         CastHealAllSpell_ov002_021594e8(arg0, arg0->unknown_1caa_, arg0->unknown_1cb2_[arg0->unknown_1cac_].unknown_0_, var90);
         Struct_ov002_021665b0_8* var91 = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(var0, var90);
         Struct_ov002_021665b0_8* var92 = GetGameObjectByIndex_0200ff94(var0, var90);
-        var7[var90] = var91->currentStats_130_->unknown_4_;
-        if (!(var92->currentStats_130_->unknown_0_ & 2)) {
+        var7[var90] = var91->pStatus_130_->unknown_4_;
+        if (!(var92->pStatus_130_->unknown_0_ & 2)) {
             var9[var90] = 0;
         }
         arg0->unknown_1cb1_ = 1;

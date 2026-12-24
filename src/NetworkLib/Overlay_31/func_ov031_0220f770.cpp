@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
+extern "C" void* VectorizedInvertedMemcpy(void* dst, void* src, int n);
 extern void* gDataTransferWorker_ov031_0224e580;
 
 // USA: func_ov031_0220f770

@@ -28,7 +28,7 @@ struct Struct_02001878_3 {
     unsigned char* unknown_18_;
     unsigned int unknown_1c_;
     unsigned char* unknown_20_;
-    unsigned int pBufferPosition_24_;
+    unsigned int unknown_24_;
     unsigned int unknown_28_;
     unsigned int unknown_2c_;
     unsigned int unknown_30_;
@@ -61,7 +61,7 @@ extern "C" ARM int func_02001878(Struct_02001878_3* arg0) {
     }
 
     if (arg0->unknown_8_.unknown_0_0_ == 2) {
-        arg0->pBufferPosition_24_ = 0;
+        arg0->unknown_24_ = 0;
     }
 
     if (arg0->unknown_8_.unknown_0_0_ != 1) {
@@ -71,12 +71,12 @@ extern "C" ARM int func_02001878(Struct_02001878_3* arg0) {
 
     if (func_020017f0(arg0, 0) != 0) {
         arg0->unknown_8_.unknown_2_ = 1;
-        arg0->pBufferPosition_24_ = 0;
+        arg0->unknown_24_ = 0;
         return -1;
     }
 
     arg0->unknown_8_.unknown_0_0_ = 0;
     arg0->unknown_14_ = 0;
-    arg0->pBufferPosition_24_ = 0;
+    arg0->unknown_24_ = 0;
     return 0;
 }

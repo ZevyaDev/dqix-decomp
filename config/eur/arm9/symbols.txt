@@ -6258,7 +6258,7 @@ gPowerReductionCenters_020e6acc kind:data(any) addr:0x020e6adc
 gPowerCenterLog2LowParts_020e6adc kind:data(any) addr:0x020e6aec
 gHalfPiMultipleHighWords_020e6aec kind:data(any) addr:0x020e6afc
 gTwoOverPiDigits_020e6b6c kind:data(any) addr:0x020e6b7c
-gAngleReductionTermCounts_020e6c74 kind:data(any) addr:0x020e6c84
+gAngleReductionLastTermIndices_020e6c74 kind:data(any) addr:0x020e6c84
 gHalfPiParts_020e6c84 kind:data(any) addr:0x020e6c94
 gArctanBreakpointAngleLowParts_020e6cc4 kind:data(any) addr:0x020e6cd4 local
 gArctanBreakpointAngleHighParts_020e6ce4 kind:data(any) addr:0x020e6cf4 local
@@ -6499,7 +6499,7 @@ gOverlaySlotTable_020e8f20 kind:data(any) addr:0x020e8f30
 treasureMapItemIDs$992 kind:data(any) addr:0x020e9048 local
 ptrListIndexLookup$1456 kind:data(byte[0x3]) addr:0x020e9084 local
 ptrListIndexLookup$1581 kind:data(byte[0x3]) addr:0x020e9087 local
-gSlimeBackgroundStateMethods_020e907c kind:data(any) addr:0x020e908c
+gSlimeBGStateMethods_020e907c kind:data(any) addr:0x020e908c
 data_020e909c kind:data(any) addr:0x020e90ac
 gDPadHeadingTable_020e90a8 kind:data(any) addr:0x020e90b8
 gStoryBossMonsterIds_020e90d4 kind:data(any) addr:0x020e90e4
@@ -7244,7 +7244,7 @@ data_020f0cff kind:data(any) addr:0x020f0cff
 gCharacterTextureExtension_020f0d04 kind:data(any) addr:0x020f0d04
 gCharacterPartFileNameFormat_020f0d0a kind:data(any) addr:0x020f0d0a
 data_020f0d1c kind:data(any) addr:0x020f0d1c
-gRequestedEventBattleId_020f0d2c kind:data(any) addr:0x020f0d2c
+gRequestedScriptedBattleId_020f0d2c kind:data(any) addr:0x020f0d2c
 data_020f0d30 kind:data(any) addr:0x020f0d30
 gEventBattleDataPath_020f0d40 kind:data(any) addr:0x020f0d40
 data_020f0d5c kind:data(any) addr:0x020f0d5c
@@ -7541,17 +7541,17 @@ data_020f29dc kind:data(any) addr:0x020f29dc
 gWeaponSkillUnlockEntryIds_020f29f4 kind:data(any) addr:0x020f29f4
 data_020f2a0c kind:data(any) addr:0x020f2a0c
 gAreaNamesFileName_020f2a10 kind:data(any) addr:0x020f2a10
-gItemExplanationFileName_020f2a14 kind:data(any) addr:0x020f2a14
+gItemDescriptionFileName_020f2a14 kind:data(any) addr:0x020f2a14
 data_020f2a18 kind:data(any) addr:0x020f2a18
 data_020f2a1c kind:data(any) addr:0x020f2a1c
 data_020f2a20 kind:data(any) addr:0x020f2a20
-gItemExplanationFileName_020f2a24 kind:data(any) addr:0x020f2a24
+gItemDescriptionFileName_020f2a24 kind:data(any) addr:0x020f2a24
 gItemDropFileName_020f2a28 kind:data(any) addr:0x020f2a28
 data_020f2a2c kind:data(any) addr:0x020f2a2c
 data_020f2a30 kind:data(any) addr:0x020f2a30
 data_020f2a34 kind:data(any) addr:0x020f2a34
 gItemDataPath_020f2a38 kind:data(any) addr:0x020f2a38
-gItemExplanationDataPath_020f2a3c kind:data(any) addr:0x020f2a3c
+gItemDescriptionPath_020f2a3c kind:data(any) addr:0x020f2a3c
 data_020f2a40 kind:data(any) addr:0x020f2a40
 data_020f2a44 kind:data(any) addr:0x020f2a44
 data_020f2a52 kind:data(any) addr:0x020f2a52

@@ -41,7 +41,7 @@ extern "C" void LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" int func_ov031_0221b158(void* arg0);
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void func_ov031_02236094(int arg0);
-extern "C" void* VectorizedMemset(void* arg0, int arg1, int arg2);
+extern "C" void* VectorizedMemset(void* dst, int val, int n);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);

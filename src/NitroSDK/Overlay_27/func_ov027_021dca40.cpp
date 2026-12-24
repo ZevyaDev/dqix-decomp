@@ -56,11 +56,11 @@ extern "C" void func_ov027_021d8a40(void* arg0);
 extern "C" void func_ov027_021dd5a4(int arg0);
 extern "C" void func_ov027_021dd5d4(void* arg0);
 extern "C" void func_ov027_021dadf0(void);
-extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
+extern "C" void func_020ca390(int val, void* dst, unsigned int size);
 extern "C" int func_ov027_021dc96c(void);
 extern "C" void func_ov027_021d8c94(void);
 extern "C" void func_ov027_021db524(void);
-extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
+extern "C" void VectorizedMemset(void* dst, int val, int size);
 
 // USA: func_ov027_021dca40
 extern "C" ARM int func_ov027_021dca40(int arg0) {

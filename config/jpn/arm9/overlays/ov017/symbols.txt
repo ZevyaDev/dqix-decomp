@@ -1287,7 +1287,7 @@ gGameResourcesAllocatorSizes_ov017_021d6984 kind:data(any) addr:0x021d6dc8
 data_ov017_021d6988 kind:data(any) addr:0x021d6dcc
 gInputCooldownTaskTypes_ov017_021d6a34 kind:data(any) addr:0x021d6e58
 data_ov017_021d6a8c kind:data(any) addr:0x021d6ea0
-gLeaderAppearEffectTimings_ov017_021d6aa8 kind:data(any) addr:0x021d6ea8
+gArrivalEffectTimings_ov017_021d6aa8 kind:data(any) addr:0x021d6ea8
 data_ov017_021d6aa9 kind:data(any) addr:0x021d6ea9
 data_ov017_021d6aaa kind:data(any) addr:0x021d6eaa
 data_ov017_021d6ab4 kind:data(any) addr:0x021d6eb4
@@ -1398,11 +1398,11 @@ gStorySoFarMenuFileName_ov017_021d76dc kind:data(any) addr:0x021d7b1c
 gTopMenuBGPath_ov017_021d76e8 kind:data(any) addr:0x021d7b28
 gTreasureMapFieldSpritePath_ov017_jpn_021d7b3b kind:data(any) addr:0x021d7b3b
 data_ov017_021d7b54 kind:data(any) addr:0x021d7b54
-gLeaderAppearEffectPaths_ov017_021d771c kind:data(any) addr:0x021d7b58
+gArrivalEffectPaths_ov017_021d771c kind:data(any) addr:0x021d7b58
 data_ov017_021d7b64 kind:data(any) addr:0x021d7b64
 data_ov017_021d7b7b kind:data(any) addr:0x021d7b7b
 data_ov017_021d7b97 kind:data(any) addr:0x021d7b97
-gLeaderAppearEffectAnimationName_ov017_021d7778 kind:data(any) addr:0x021d7bb4
+gArrivalEffectAnimationName_ov017_021d7778 kind:data(any) addr:0x021d7bb4
 data_ov017_021d777a kind:data(any) addr:0x021d7bb6
 gPartyWarpEffectPath_ov017_021d777c kind:data(any) addr:0x021d7bb8
 data_ov017_021d7bd4 kind:data(any) addr:0x021d7bd4

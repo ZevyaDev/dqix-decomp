@@ -5,7 +5,7 @@
 #endif
 
 
-extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
+extern "C" void func_020ca390(int a, void* buf, unsigned int size);
 extern "C" int StartWirelessDriver_020d4f7c(int wirelessDriver, int callback, int dmaChannel);
 extern "C" void func_ov031_022359e0(void* arg0);
 extern "C" int func_020d4848(void* arg0);

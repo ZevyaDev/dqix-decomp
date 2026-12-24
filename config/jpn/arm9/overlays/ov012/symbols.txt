@@ -71,7 +71,7 @@ data_ov012_0218bd00 kind:data(any) addr:0x0218bd00
 data_ov012_0218af9e kind:data(any) addr:0x0218bd0a
 data_ov012_0218bd16 kind:data(any) addr:0x0218bd16
 data_ov012_0218bd18 kind:data(any) addr:0x0218bd18
-gProfileMenuTextWindowTable_ov012_0218b008 kind:data(any) addr:0x0218bd28
+gProfileMenuTextWindowEntries_ov012_0218b008 kind:data(any) addr:0x0218bd28
 data_ov012_0218b088 kind:data(any) addr:0x0218bda8
 data_ov012_0218b108 kind:data(any) addr:0x0218be28
 data_ov012_0218bea8 kind:data(any) addr:0x0218bea8

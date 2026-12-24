@@ -11,7 +11,7 @@ struct Struct_ov000_0215bf5c_2 {
 };
 struct Struct_ov000_0215bf5c_3 { unsigned long long unknown_0_; };
 struct Struct_ov000_0215bf5c_4 { unsigned short unknown_0_; char unknown_2_[9]; unsigned char unknown_b_; };
-struct Struct_ov000_0215bf5c_5 { char unknown_0_[0xe]; unsigned short combatantIndex_e_; char unknown_10_[7]; unsigned char combatantCount_17_; };
+struct Struct_ov000_0215bf5c_5 { char unknown_0_[0xe]; unsigned short combatantIndex_e_; char unknown_10_[7]; unsigned char indexCount_17_; };
 struct Struct_ov000_0215bf5c_6 { char unknown_0_[0x20]; int unknown_20_; };
 extern "C" Struct_ov000_0215bf5c_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*,int);
 extern "C" Struct_ov000_0215bf5c_3* GetActorResult_ov000_0215feb4(char*,int,int);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov000_0215bf5c(Struct_ov000_0215bf5c* arg0,BattleAction
         int var14=var10->inline_ov000_0215bf5c_2();
         int var15=var10->inline_ov000_0215bf5c();
         SetActionResult_ov000_0215ccbc(arg0,var7,var10,0,var15,var14,0,0);
-        var6->combatantIndex_e_=var1->unknown_20_;var6->combatantCount_17_=1;
+        var6->combatantIndex_e_=var1->unknown_20_;var6->indexCount_17_=1;
         AppendTargetResult_ov000_0215ffc4(var6,var7,0);
         var5->unknown_b_|=4;
         AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var5,(ActionActor_ov000_0215767c_6*)var12);

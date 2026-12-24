@@ -40,7 +40,7 @@ struct Struct_ov000_0217d438_3 {
     char unknown_1a78_[0x1d60 - 0x1a78];
 #endif
     unsigned char unknown_1d60_[8];
-    signed char menuStackIndex_1d68_;
+    signed char windowStackTop_1d68_;
     char unknown_1d69_[0x1d6b - 0x1d69];
     signed char unknown_1d6b_;
     signed char unknown_1d6c_;
@@ -56,7 +56,7 @@ extern "C" int func_ov000_0217c5f4(void* arg0);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* arg0);
+extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* gameObject);
 extern "C" void func_ov000_02170ffc(void* arg0);
 extern "C" int func_ov000_02177798(void* arg0);
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
@@ -117,14 +117,14 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
             return;
         }
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
-        arg0->unknown_1d60_[arg0->menuStackIndex_1d68_] = 0;
-        arg0->menuStackIndex_1d68_ = arg0->menuStackIndex_1d68_ - 1;
+        arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0;
+        arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;
         func_ov000_0217c638(arg0, arg1, arg2);
         SendPartyTacticsAndPositions_ov017_021c847c();
     } else if (func_ov000_0217c5f4(arg0) != 0) {
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
-        arg0->unknown_1d60_[arg0->menuStackIndex_1d68_] = 0;
-        arg0->menuStackIndex_1d68_ = arg0->menuStackIndex_1d68_ - 1;
+        arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0;
+        arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;
         func_ov000_0217c638(arg0, arg1, arg2);
     }
 }

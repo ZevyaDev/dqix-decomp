@@ -20,7 +20,7 @@ struct Struct_02108db0_3 {
     unsigned short idFilterCount_2_;
     void* pDestination_4_;
     void* pIdFilter_8_;
-    int allocator_c_;
+    int pAllocator_c_;
     void* pStringList_10_;
 };
 extern struct Struct_02108db0_3 data_02108db0;
@@ -35,7 +35,7 @@ extern "C" ARM void func_020727f8(void* arg0, const char* arg1, int arg2, void* 
     struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(arg1, g_fileScratchSpace, &var0);
     if (var2 != 0) {
         data_02108db0.pStringList_10_ = arg0;
-        data_02108db0.allocator_c_ = 0;
+        data_02108db0.pAllocator_c_ = 0;
         data_02108db0.pIdFilter_8_ = &arg2;
         data_02108db0.idFilterCount_2_ = 1;
         data_02108db0.pDestination_4_ = arg3;

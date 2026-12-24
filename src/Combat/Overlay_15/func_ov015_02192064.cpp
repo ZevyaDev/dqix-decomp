@@ -14,7 +14,7 @@ struct Struct_ov015_02190d7c;
 extern "C" void func_ov015_021931b4(struct Struct_ov015_02190d7c* arg0, int arg1);
 extern "C" void func_ov015_02192700(void* arg0, int arg1);
 extern "C" void func_ov015_0218f0c4(void* arg0);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
 struct Struct_ov015_02190d7c_2;
 extern "C" int func_ov015_021931cc(struct Struct_ov015_02190d7c_2* arg0);

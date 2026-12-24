@@ -9,7 +9,7 @@ struct Struct_02070ee0_2 {
 };
 
 struct Struct_02070b6c_5 {
-    unsigned short monsterId_0_;
+    unsigned short header_0_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     unsigned short unknown_4_;
@@ -28,7 +28,7 @@ struct Struct_02070b6c_5 {
 
 // USA: func_02070ee0
 extern "C" ARM struct Struct_02070b6c_5 *func_02070ee0(struct Struct_02070b6c_5 *arg0, struct Struct_02070b6c_5 *arg1) {
-    arg0->monsterId_0_ = arg1->monsterId_0_;
+    arg0->header_0_ = arg1->header_0_;
     arg0->unknown_2_ = arg1->unknown_2_;
     arg0->unknown_3_ = arg1->unknown_3_;
     arg0->unknown_4_ = arg1->unknown_4_;

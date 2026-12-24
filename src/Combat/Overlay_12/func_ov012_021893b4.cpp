@@ -15,7 +15,7 @@ struct TextWindowEntry_ov012_0218b008 {
     unsigned char unknown_5_;
     unsigned char unknown_6_;
 };
-extern struct TextWindowEntry_ov012_0218b008 gProfileMenuTextWindowTable_ov012_0218b008[];
+extern struct TextWindowEntry_ov012_0218b008 gProfileMenuTextWindowEntries_ov012_0218b008[];
 
 struct Struct_ov012_021893b4 {
     char unknown_0_[LOW_REGION(0x130, 0xa0)];
@@ -37,8 +37,8 @@ struct Struct_ov012_021893b4 {
 extern "C" ARM void SetNextTextWindow_ov012_021893b4(void* profileMenu, int windowId, int x, int y) {
     struct Struct_ov012_021893b4* var0 = (struct Struct_ov012_021893b4*)((char*)profileMenu + LOW_REGION(0, 0xac));
     int i;
-    for (i = 0; gProfileMenuTextWindowTable_ov012_0218b008[i].windowId_0_ != 0xff; i++) {
-        struct TextWindowEntry_ov012_0218b008* windowEntry = &gProfileMenuTextWindowTable_ov012_0218b008[i];
+    for (i = 0; gProfileMenuTextWindowEntries_ov012_0218b008[i].windowId_0_ != 0xff; i++) {
+        struct TextWindowEntry_ov012_0218b008* windowEntry = &gProfileMenuTextWindowEntries_ov012_0218b008[i];
         if (windowEntry->windowId_0_ == windowId) {
             unsigned char var3, var4;
             signed char height, width;

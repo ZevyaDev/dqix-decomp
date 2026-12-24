@@ -30,7 +30,7 @@ struct Struct_ov017_021b688c {
 #endif
     short selectedMemberId_480_;
     char unknown_482_[0x4a1 - 0x482];
-    unsigned char entryMode_4a1_;
+    unsigned char entryKind_4a1_;
     char unknown_4a2_[0x22];
 };
 struct Struct_ov017_021b688c_2 {
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
         }
         func_020a1df8(3);
         func_ov003_0215f9c0(arg0->unknown_24_, arg0->unknown_1c_);
-        arg0->unknown_24_->entryMode_4a1_ = arg0->unknown_1f_;
+        arg0->unknown_24_->entryKind_4a1_ = arg0->unknown_1f_;
         arg0->unknown_24_->selectedMemberId_480_ = arg0->unknown_20_;
         func_ov003_0215f8cc(arg0->unknown_24_, &arg0->allocator_8_);
         DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)var0));

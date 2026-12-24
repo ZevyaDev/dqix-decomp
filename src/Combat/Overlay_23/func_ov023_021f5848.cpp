@@ -34,7 +34,7 @@ struct Struct_ov023_021fff08_6 {
     char unknown_2_[2];
     struct ItemTable_0201099c_10* unknown_4_;
     char unknown_8_[4];
-    struct Struct_ov023_021f5848_2* pScriptRecord_c_;
+    struct Struct_ov023_021f5848_2* pDqvcBlock_c_;
 };
 extern struct Struct_ov023_021fff08_6 data_ov023_021fff08;
 
@@ -44,7 +44,7 @@ struct Struct_ov023_021f5848_3 { char unknown_0_[0x1a]; unsigned short unknown_1
 extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
     if (data_ov023_021fff08.unknown_1_ != 0) return 1;
     int var0 = ((Script::Parameter*)arg0)->ToInt();
-    struct Struct_ov023_021f5848_2* var1 = data_ov023_021fff08.pScriptRecord_c_;
+    struct Struct_ov023_021f5848_2* var1 = data_ov023_021fff08.pDqvcBlock_c_;
     if (var0 == var1->unknown_f8_) {
         if (data_ov023_021fff08.unknown_4_ == 0) {
             data_ov023_021fff08.unknown_1_ = 1;
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
         struct Struct_ov023_021f5848_3* var2 = (struct Struct_ov023_021f5848_3*)FindItemData_020dedd0(data_ov023_021fff08.unknown_4_, (short)var0);
         if (var2 == 0) {
             data_ov023_021fff08.unknown_1_ = 1;
-            data_ov023_021fff08.pScriptRecord_c_->unknown_10c_.unknown_0_0_ |= 2;
+            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;
             return 0;
         }
         GetParty_02010828(GameState::GetInstance());
@@ -64,10 +64,10 @@ extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
         unsigned short var6 = var2->unknown_1a_;
         float var7 = NextRandomFloatBetween(var5, var3, var4);
         int var8 = (int)((float)var6 * var7);
-        if (var8 >= data_ov023_021fff08.pScriptRecord_c_->unknown_fc_ || (data_ov023_021fff08.pScriptRecord_c_->unknown_10c_.unknown_0_0_ & 4) != 0) {
-            data_ov023_021fff08.pScriptRecord_c_->unknown_10c_.unknown_0_0_ |= 1;
+        if (var8 >= data_ov023_021fff08.pDqvcBlock_c_->unknown_fc_ || (data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ & 4) != 0) {
+            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 1;
         } else {
-            data_ov023_021fff08.pScriptRecord_c_->unknown_10c_.unknown_0_0_ |= 2;
+            data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;
         }
         data_ov023_021fff08.unknown_1_ = 1;
     }

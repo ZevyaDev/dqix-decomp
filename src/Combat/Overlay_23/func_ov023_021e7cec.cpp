@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov023_021fd7fc { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; signed char unknown_3_; signed char unknown_4_; unsigned char unknown_5_; unsigned char unknown_6_; };
-extern Struct_ov023_021fd7fc gPlayerPageTextWindowLayouts_ov023_021fd7fc[];
+extern Struct_ov023_021fd7fc gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[];
 
 struct Struct_ov023_021e7cec {
     char unknown_0_[0x118];
@@ -24,8 +24,8 @@ struct Struct_ov023_021e7cec {
 extern "C" ARM void func_ov023_021e7cec(struct Struct_ov023_021e7cec* arg0, unsigned char arg1, unsigned short arg2, unsigned short arg3) {
     int var0 = 0;
     struct Struct_ov023_021fd7fc* var1;
-    while (gPlayerPageTextWindowLayouts_ov023_021fd7fc[var0].unknown_0_ != 0xff) {
-        var1 = &gPlayerPageTextWindowLayouts_ov023_021fd7fc[var0];
+    while (gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[var0].unknown_0_ != 0xff) {
+        var1 = &gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[var0];
         if (var1->unknown_0_ == arg1) {
             arg0->unknown_129_ = var1->unknown_0_;
             arg0->unknown_11c_ = arg2;

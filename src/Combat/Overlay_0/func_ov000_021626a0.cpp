@@ -12,7 +12,7 @@ struct Struct_ov000_021626a0_2 {
 
 struct Struct_ov000_021626a0 {
     char unknown_0_[0x148];
-    struct Struct_ov000_021626a0_2* pEnemyRecord_148_;
+    struct Struct_ov000_021626a0_2* pMonsterBattleData_148_;
 };
 
 struct BattleScene_ov000_02160da0 {
@@ -68,7 +68,7 @@ extern "C" ARM void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000
         if (object->obj3D_.unknown_0_ & 0x400) {
             enemy = GetEnemyByIndex_0200fea4(gameState, indices[i]);
             if (enemy != NULL) {
-                enemyRecord = enemy->pEnemyRecord_148_;
+                enemyRecord = enemy->pMonsterBattleData_148_;
                 if (IsCombatantOnBattlefield_02049ee8((unsigned char*)enemy) == 0 && enemyRecord->unknown_13_3_) {
                     isShown = 0;
                 }

@@ -16,7 +16,7 @@ struct Struct_0205e854;
 
 struct Struct_ov017_021b0288 {
     unsigned char unknown_0_;
-    unsigned char newObjectIndex_1_;
+    unsigned char toObjectIndex_1_;
 };
 
 struct Struct_ov017_021b0288_2 {
@@ -62,7 +62,7 @@ extern "C" ARM int func_ov017_021b0288(Struct_ov017_021b0288_2* arg0) {
             var4 = GetGameResources();
             var3 = 0;
             var8[var3].unknown_0_ = 0;
-            var8[var3].newObjectIndex_1_ = GetOwnProtagonistObjectIndex_0202c1a4(var5);
+            var8[var3].toObjectIndex_1_ = GetOwnProtagonistObjectIndex_0202c1a4(var5);
             var3++;
             memcpy(var7, arg0->unknown_1b_, 4);
             for (var2 = 3; var2 >= 1; var2--) {
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov017_021b0288(Struct_ov017_021b0288_2* arg0) {
                 for (var1 = 3; var1 >= 1; var1--) {
                     if (var7[var1] == 3) {
                         var8[var3].unknown_0_ = var2;
-                        var8[var3].newObjectIndex_1_ = var1;
+                        var8[var3].toObjectIndex_1_ = var1;
                         SetLeaderObjectIndex_020546a0(var0, GetOwnProtagonistObjectIndex_0202c1a4(var5));
                         var7[var1] = 0;
                         var3++;
@@ -82,7 +82,7 @@ extern "C" ARM int func_ov017_021b0288(Struct_ov017_021b0288_2* arg0) {
             func_ov017_021c32b0(var8, var3);
             arg0->unknown_47_ = var3;
             for (int var9 = 0; var9 < var3; var9++) {
-                arg0->unknown_43_[var9] = var8[var9].newObjectIndex_1_;
+                arg0->unknown_43_[var9] = var8[var9].toObjectIndex_1_;
             }
             SetProtagonistObjectIndex_020100a0(var6, GetOwnProtagonistObjectIndex_0202c1a4(var5));
             int var10 = 1;

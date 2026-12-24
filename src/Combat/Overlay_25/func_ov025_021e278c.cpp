@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" int _s32_div_f(int arg0, int arg1);
+extern "C" int _s32_div_f(int a, int b);
 extern const char* gEffectPathFormats_ov025_021ef520[];
 
 // USA: FormatEffectFileName_ov025_021e278c

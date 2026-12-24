@@ -2045,7 +2045,7 @@ gNumericKeypadDigitCharacters_ov031_02248d74 kind:data(any) addr:0x02249968
 gAOSSDeviceName_ov031_02248d80 kind:data(any) addr:0x02249974
 gWifiSetupMenuChosenButtonPaletteNumbers_ov031_02248d8c kind:data(any) addr:0x02249980
 data_ov031_02248d8e kind:data(any) addr:0x02249982
-gTopMenuCursorPositions_ov031_02248d9e kind:data(any) addr:0x02249992
+gWifiSetupMenuCursorPositions_ov031_02248d9e kind:data(any) addr:0x02249992
 data_ov031_02248da0 kind:data(any) addr:0x02249994
 data_ov031_02248da2 kind:data(any) addr:0x02249996
 data_ov031_02248da4 kind:data(any) addr:0x02249998
@@ -2459,7 +2459,7 @@ gAccountServerURL_ov031_0224b608 kind:data(any) addr:0x0224c208
 data_ov031_0224c228 kind:data(any) addr:0x0224c228
 data_ov031_0224c23c kind:data(any) addr:0x0224c23c
 data_ov031_0224c254 kind:data(any) addr:0x0224c254
-gInitialConfigurationTransferSettings_ov031_0224b66c kind:data(any) addr:0x0224c26c
+gInitialSettingsTransferSettings_ov031_0224b66c kind:data(any) addr:0x0224c26c
 data_ov031_0224c288 kind:data(any) addr:0x0224c288
 data_ov031_0224c298 kind:data(any) addr:0x0224c298
 data_ov031_0224c2a8 kind:data(any) addr:0x0224c2a8
@@ -2835,11 +2835,11 @@ gWifiSetupMessages_ov031_02290c4c kind:bss addr:0x0229184c
 data_ov031_02290c50 kind:bss addr:0x02291850
 gIsEraseConfirmed_ov031_02290c58 kind:bss addr:0x02291858
 gOptionsPage_ov031_02290c5c kind:bss addr:0x0229185c
-gConfigurationTransferResult_ov031_02290c68 kind:bss addr:0x02291868
+gSettingsTransferResult_ov031_02290c68 kind:bss addr:0x02291868
 gIsTransferConfirmed_ov031_02290c6c kind:bss addr:0x0229186c
 gTransferCancelledFrameCount_ov031_02290c70 kind:bss addr:0x02291870
 gTransferRetryPage_ov031_02290c74 kind:bss addr:0x02291874
-gTransferPromptPage_ov031_02290c78 kind:bss addr:0x02291878
+gSettingsTransferConfirmationPage_ov031_02290c78 kind:bss addr:0x02291878
 gTransferWaitResult_ov031_02290c7c kind:bss addr:0x0229187c
 gAOSSPage_ov031_02290c80 kind:bss addr:0x02291880
 gAOSSCompleteFrameCount_ov031_02290c88 kind:bss addr:0x02291888
@@ -2874,7 +2874,7 @@ gUSBConnectorSearch_ov031_02290d0c kind:bss addr:0x0229190c
 gDialog_ov031_02290d10 kind:bss addr:0x02291910
 gDownloadPlayState_ov031_02290d14 kind:bss addr:0x02291914
 data_ov031_02290d18 kind:bss addr:0x02291918
-gConfigurationTransfer_ov031_02290d20 kind:bss addr:0x02291920
+gSettingsTransfer_ov031_02290d20 kind:bss addr:0x02291920
 data_ov031_02290d24 kind:bss addr:0x02291924
 gOAMRangeAllocators_ov031_02290d28 kind:bss addr:0x02291928
 gSpriteDefinitions_ov031_02290d2c kind:bss addr:0x0229192c

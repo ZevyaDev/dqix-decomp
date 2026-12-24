@@ -541,7 +541,7 @@ data_ov001_02164d10 kind:data(any) addr:0x02164d10
 gTimeOfDayDurations_ov001_02164d14 kind:data(any) addr:0x02164d14
 gTimeOfDayStartTimes_ov001_02164d24 kind:data(any) addr:0x02164d24
 gTimeOfDayStartTimes_ov001_02164d34 kind:data(any) addr:0x02164d34
-gEquipmentObjectIndices_ov001_02164d44 kind:data(any) addr:0x02164d44
+gPartyMemberPartObjectIndices_ov001_02164d44 kind:data(any) addr:0x02164d44
 data_ov001_02164d6c kind:data(any) addr:0x02164d6c
 gPCModelPathPrefix_ov001_021656f4 kind:data(any) addr:0x021656f4
 data_ov001_021656fd kind:data(any) addr:0x021656fd

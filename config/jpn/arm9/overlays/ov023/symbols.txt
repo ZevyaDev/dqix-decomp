@@ -847,9 +847,9 @@ data_ov023_021fd72c kind:data(any) addr:0x021fca04
 data_ov023_021fd760 kind:data(any) addr:0x021fca34
 data_ov023_021fca50 kind:data(any) addr:0x021fca50
 data_ov023_021fca68 kind:data(any) addr:0x021fca68
-gPlayerPageRefreshMethods_ov023_021fd7b4 kind:data(any) addr:0x021fca80
-gPlayerPageOpenMethods_ov023_021fd79c kind:data(any) addr:0x021fca98
-gPlayerPageTextWindowLayouts_ov023_021fd7fc kind:data(any) addr:0x021fcab0
+gPlayerInfoPanelPageRefreshMethods_ov023_021fd7b4 kind:data(any) addr:0x021fca80
+gPlayerInfoPanelPageOpenMethods_ov023_021fd79c kind:data(any) addr:0x021fca98
+gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc kind:data(any) addr:0x021fcab0
 data_ov023_021fd844 kind:data(any) addr:0x021fcaf8
 gAccoladeDisplayBufferSizes_ov023_021fd850 kind:data(any) addr:0x021fcb04
 data_ov023_021fd862 kind:data(any) addr:0x021fcb16

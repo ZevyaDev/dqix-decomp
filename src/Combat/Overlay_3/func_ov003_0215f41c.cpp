@@ -5,7 +5,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_ov003_0215f41c {
     void* unknown_0_;

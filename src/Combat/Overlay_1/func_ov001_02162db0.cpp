@@ -55,7 +55,7 @@ extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources* gameReso
 extern Struct_ov001_02165880_51 data_ov001_02165880;
 extern Struct_ov001_02164d14_3 gTimeOfDayDurations_ov001_02164d14;
 extern int data_ov001_02164a30[];
-extern int gEquipmentObjectIndices_ov001_02164d44[];
+extern int gPartyMemberPartObjectIndices_ov001_02164d44[];
 
 // USA: func_ov001_02162db0
 extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
@@ -105,7 +105,7 @@ extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
     var3 = GetGameResources();
     var4 = (Struct_ov001_02162db0_3*)var3->unknown_ptr_array_371c[6];
     GetParty_02010828(var0);
-    var0->GetGameObjectByIndex(gEquipmentObjectIndices_ov001_02164d44[var6]);
+    var0->GetGameObjectByIndex(gPartyMemberPartObjectIndices_ov001_02164d44[var6]);
 
     if (var2 == 0) {
         var4->unknown_182_ = -1;

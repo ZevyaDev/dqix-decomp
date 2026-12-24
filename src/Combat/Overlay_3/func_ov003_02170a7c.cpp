@@ -8,7 +8,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int StringStartsWith_020d857c(signed char* string, signed char* prefix);
 extern "C" char* strcpy(char* arg0, const char* arg1);
 extern "C" void* memcpy(void* arg0, void* arg1, unsigned int arg2);
-extern "C" int func_020d2ff0(const char* arg0);
+extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_ov003_0217f600 {
     signed char* unknown_0_;

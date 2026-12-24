@@ -33,7 +33,7 @@ struct Struct_ov003_0216b968_2 {
     char unknown_8_[0x8];
     int unknown_10_;
     char unknown_14_[REGION_LAYOUT(0x113c, 0x12ac)];
-    void* pTextWindowManager_12c0_;
+    void* pWindowManager_12c0_;
     char unknown_12c4_[0x126];
     unsigned char unknown_13ea_;
     char unknown_13eb_;
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov003_0216b968(Struct_ov003_0216b968_2* arg0) {
         if (arg0->unknown_13ec_ & 1) {
             return;
         }
-        SetCursorIndex_0205d7a0(arg0->pTextWindowManager_12c0_, 0);
+        SetCursorIndex_0205d7a0(arg0->pWindowManager_12c0_, 0);
         func_ov003_0216da90(arg0);
         ColorEffect_ConfigureAlphaBlend(0x04000050, 4, 1, 10, 6);
         arg0->unknown_6_ = 2;
@@ -77,17 +77,17 @@ extern "C" ARM void func_ov003_0216b968(Struct_ov003_0216b968_2* arg0) {
         ((OBJSpriteSet::List*)(var2))->UpdateAll(var1->GetTickCount());
         var0->unknown_19ae_ = 0;
         arg0->unknown_13ee_ = 0;
-        GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pTextWindowManager_12c0_);
+        GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pWindowManager_12c0_);
         if (arg0->unknown_10_ != 0) {
             func_ov003_0216dc58(arg0);
         }
 
         int var3 = -1;
-        if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->pTextWindowManager_12c0_, 0x14) != 0) {
-            var3 = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pTextWindowManager_12c0_);
+        if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->pWindowManager_12c0_, 0x14) != 0) {
+            var3 = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pWindowManager_12c0_);
         } else if (g_keyManager.TestKeysPressed(0x401) != 0) {
-            var3 = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pTextWindowManager_12c0_);
-        } else if (g_keyManager.TestKeysPressed(2) != 0 || HitTestCursorWindowTouch_0205d97c(arg0->pTextWindowManager_12c0_) == 2) {
+            var3 = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pWindowManager_12c0_);
+        } else if (g_keyManager.TestKeysPressed(2) != 0 || HitTestCursorWindowTouch_0205d97c(arg0->pWindowManager_12c0_) == 2) {
             var3 = -2;
         }
 
@@ -97,30 +97,30 @@ extern "C" ARM void func_ov003_0216b968(Struct_ov003_0216b968_2* arg0) {
             arg0->unknown_4_ = 3;
             arg0->unknown_6_ = 0;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pTextWindowManager_12c0_, 0);
+            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pWindowManager_12c0_, 0);
             break;
         case 1:
             arg0->unknown_4_ = 5;
             arg0->unknown_6_ = 0;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pTextWindowManager_12c0_, 0);
+            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pWindowManager_12c0_, 0);
             break;
         case 2:
             arg0->unknown_4_ = 4;
             arg0->unknown_6_ = 0;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pTextWindowManager_12c0_, 0);
+            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pWindowManager_12c0_, 0);
             break;
         case 3:
             arg0->unknown_4_ = 6;
             arg0->unknown_6_ = 0;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pTextWindowManager_12c0_, 0);
+            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pWindowManager_12c0_, 0);
             break;
         case -2:
             arg0->unknown_4_ = 6;
             arg0->unknown_6_ = 0;
-            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pTextWindowManager_12c0_, 0);
+            CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pWindowManager_12c0_, 0);
             break;
         default:
             break;
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov003_0216b968(Struct_ov003_0216b968_2* arg0) {
         if (var5) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         }
-        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pTextWindowManager_12c0_, 0);
+        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->pWindowManager_12c0_, 0);
 #endif
     }
 }

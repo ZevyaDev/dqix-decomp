@@ -125,7 +125,7 @@ extern short data_ov004_02170818[];
 extern unsigned char data_ov004_02170814[];
 extern short data_ov004_02170888[][4];
 extern char data_ov004_02170524[];
-extern char gLineBreakText_ov004_02170525[];
+extern char gNewlineText_ov004_02170525[];
 
 #if defined(jpn)
 extern int data_ov004_021705a4[];
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov004_0215e5fc(void* arg0, int arg1) {
             char* var40 = data_ov004_021704a4[var36][arg1];
             struct Struct_ov004_0215e5fc var41 = var37->inline_ov004_0215e5fc_9();
             int var42 = (var36 * 20) << 12;
-            if (func_020d2f88(var40, gLineBreakText_ov004_02170525)) {
+            if (func_020d2f88(var40, gNewlineText_ov004_02170525)) {
                 var42 -= 0x5000;
             }
             var41.unknown_4_ = var42 + 0x15000;

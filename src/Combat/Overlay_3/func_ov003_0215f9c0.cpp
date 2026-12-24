@@ -96,7 +96,7 @@ struct Struct_ov003_0215f9c0 {
     char unknown_49e_;
     unsigned char unknown_49f_;
     unsigned char unknown_4a0_;
-    unsigned char entryMode_4a1_;
+    unsigned char entryKind_4a1_;
     signed char unknown_4a2_;
     unsigned char unknown_4a3_;
     unsigned char unknown_4a4_;
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov003_0215f9c0(struct Struct_ov003_0215f9c0* arg0, int 
     arg0->unknown_488_ = -1;
     arg0->unknown_49f_ = 0;
     arg0->unknown_4a0_ = 0;
-    arg0->entryMode_4a1_ = 0;
+    arg0->entryKind_4a1_ = 0;
     arg0->unknown_4a2_ = -1;
     arg0->unknown_4a3_ = 0;
     arg0->unknown_4a4_ = 0;

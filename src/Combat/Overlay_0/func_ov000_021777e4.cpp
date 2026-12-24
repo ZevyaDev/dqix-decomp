@@ -55,7 +55,7 @@ struct Struct_ov000_021777e4_3 {
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" Struct_ov000_021777e4_2* func_02053c6c(unsigned char* arg0);
+extern "C" Struct_ov000_021777e4_2* func_02053c6c(unsigned char* gameObject);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetHPLevel_ov000_02170c7c(Struct_ov000_021777e4* panel);
 extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);

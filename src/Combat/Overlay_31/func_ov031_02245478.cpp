@@ -8,7 +8,7 @@ extern "C" void func_ov031_02245528(Struct_02245528* arg0, int arg1);
 
 struct Struct_02245478 {
 	unsigned char unknown_0_[0x37c];
-	void* pScratchSpace_37c_;
+	void* pBuffer_37c_;
 	int unknown_380_;
 	unsigned char unknown_384_[0x394 - 0x384];
 	int unknown_394_;
@@ -20,7 +20,7 @@ extern "C" ARM void func_ov031_02245478(struct Struct_02245478* arg0) {
 	int var0;
 	int var1;
 	int var2 = func_ov031_022119d0(&var0, &var1);
-	memset(arg0->pScratchSpace_37c_, 0, arg0->unknown_380_);
+	memset(arg0->pBuffer_37c_, 0, arg0->unknown_380_);
 	arg0->unknown_394_ = -var0;
 	switch (var1) {
 	case 0:

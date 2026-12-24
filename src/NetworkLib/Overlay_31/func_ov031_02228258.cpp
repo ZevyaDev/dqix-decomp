@@ -2,7 +2,7 @@
 
 struct TouchRect_ov031_02248d8e { unsigned short left_0_, top_2_, right_4_, bottom_6_; };
 extern TouchRect_ov031_02248d8e data_ov031_02248d8e[2];
-extern unsigned short gTopMenuCursorPositions_ov031_02248d9e[];
+extern unsigned short gWifiSetupMenuCursorPositions_ov031_02248d9e[];
 extern unsigned short data_ov031_02248da2[];
 extern unsigned short data_ov031_02248da0[];
 extern unsigned short data_ov031_02248da4[];
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_02228258() {
         if (IsTouchPressInRect_ov031_0223d49c(var1)) {
             SetButtonBarChoice_ov031_02222e20(1);
             int var2 = (unsigned char)var0 * 4;
-            unsigned short var3 = gTopMenuCursorPositions_ov031_02248d9e[var2];
+            unsigned short var3 = gWifiSetupMenuCursorPositions_ov031_02248d9e[var2];
             unsigned short var4 = data_ov031_02248da2[var2];
             unsigned short var5 = data_ov031_02248da0[var2];
             unsigned short var6 = data_ov031_02248da4[var2];

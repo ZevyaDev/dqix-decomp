@@ -54,7 +54,7 @@ extern "C" void func_ov003_021612c0(struct Struct_ov003_0216512c* arg0);
 extern "C" int func_ov003_02161344(struct Struct_ov003_0216512c* arg0);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void func_ov017_021cea8c(void);
-extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
+extern "C" void VectorizedMemset(void* dst, int val, int size);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void func_ov003_02166f80(void* arg0, int arg1, int arg2);
 

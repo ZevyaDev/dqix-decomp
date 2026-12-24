@@ -11,7 +11,7 @@ extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_0222a35c(void);
 extern "C" ARM void func_ov031_0222a174(void);
 extern "C" ARM void func_ov031_022299ec(void);
-extern unsigned char gConfigurationTransferResult_ov031_02290c68;
+extern unsigned char gSettingsTransferResult_ov031_02290c68;
 
 // USA: func_ov031_022298d0
 extern "C" ARM void func_ov031_022298d0(void) {
@@ -23,9 +23,9 @@ extern "C" ARM void func_ov031_022298d0(void) {
     HideScreenLayers_ov031_0223cbbc(0, 0x15);
     SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
 
-    if (gConfigurationTransferResult_ov031_02290c68 == 0) {
+    if (gSettingsTransferResult_ov031_02290c68 == 0) {
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222a35c);
-    } else if (gConfigurationTransferResult_ov031_02290c68 == 2) {
+    } else if (gSettingsTransferResult_ov031_02290c68 == 2) {
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222a174);
     } else {
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_022299ec);

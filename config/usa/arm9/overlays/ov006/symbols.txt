@@ -135,7 +135,7 @@ data_ov006_0215ff5c kind:data(any) addr:0x0215ff5c
 data_ov006_0215ff64 kind:data(any) addr:0x0215ff64
 data_ov006_0215ff6c kind:data(any) addr:0x0215ff6c
 data_ov006_0215ff7c kind:data(any) addr:0x0215ff7c
-gInitialAlchemyPotStateMethods_ov006_0215ff94 kind:data(any) addr:0x0215ff94
+gInitialKrakPotMainScreenStateMethods_ov006_0215ff94 kind:data(any) addr:0x0215ff94
 data_ov006_0215ffb4 kind:data(any) addr:0x0215ffb4
 data_ov006_0215ffc0 kind:data(any) addr:0x0215ffc0
 data_ov006_0215ffc4 kind:data(any) addr:0x0215ffc4

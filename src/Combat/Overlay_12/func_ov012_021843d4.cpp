@@ -29,7 +29,7 @@ struct Struct_ov012_021843d4
 {
 #if !defined(jpn)
     void* pKeyboard_0_;
-    void* pKeyboardLayout_4_;
+    void* pKeyList_4_;
 #endif
     char unknown_8_[0x10];
     unsigned char unknown_18_;
@@ -55,14 +55,14 @@ struct Struct_ov012_021843d4
     void* pAnimationList_1360_;
     void* pMetatiles_1364_;
 #if !defined(jpn)
-    void* pSpriteSet_1368_;
-    void* pMetatiles_136c_;
+    void* pSubScreenSpriteSet_1368_;
+    void* pSubScreenMetatiles_136c_;
 #endif
     unsigned char unknown_1370_;
     unsigned char activeWindowId_1371_;
     char unknown_1372_[2];
     char* pTextBuffer_1374_;
-    const char* pSeparatorText_1378_;
+    const char* pNewline_1378_;
     void* pCharacterData_137c_;
 #if defined(jpn)
     int loadTaskIds_1380_[4];
@@ -88,14 +88,14 @@ struct Struct_ov012_021843d4
 #endif
     void* unknown_13ac_;
     char* pName_13b0_;
-    void* pSentenceScript_13b4_;
-    unsigned int sentenceScriptSize_13b8_;
-    char* pSentenceText_13bc_;
-    signed char* pLocationIds_13c0_;
-    unsigned short locationCount_13c4_0_ : 5;
+    void* pProfileScript_13b4_;
+    unsigned int profileScriptSize_13b8_;
+    char* pProfileText_13bc_;
+    signed char* pDQLocationIds_13c0_;
+    unsigned short dqLocationCount_13c4_0_ : 5;
     unsigned short accoladeCount_13c4_5_ : 11;
     char unknown_13c6_[2];
-    unsigned short* pEarnedAccoladeIds_13c8_;
+    unsigned short* pAccoladeIds_13c8_;
     unsigned int* pEarnedAccoladeBits_13cc_;
     char* pInputText_13d0_;
     unsigned int cursorIndex_13d4_;
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
 {
 #if !defined(jpn)
     arg0->pKeyboard_0_ = 0;
-    arg0->pKeyboardLayout_4_ = 0;
+    arg0->pKeyList_4_ = 0;
 #endif
     arg0->unknown_18_ = 0;
     arg0->unknown_19_ = 0;
@@ -149,8 +149,8 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
     arg0->pMetatiles_1364_ = 0;
     arg0->pAnimationList_1360_ = 0;
 #if !defined(jpn)
-    arg0->pSpriteSet_1368_ = 0;
-    arg0->pMetatiles_136c_ = 0;
+    arg0->pSubScreenSpriteSet_1368_ = 0;
+    arg0->pSubScreenMetatiles_136c_ = 0;
 #endif
     InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)arg0->unknown_ac_);
     for (int var0 = 0; var0 < 3; var0++)
@@ -161,7 +161,7 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
     arg0->activeWindowId_1371_ = 0;
     arg0->pTextBuffer_1374_ = 0;
     arg0->pCharacterData_137c_ = 0;
-    arg0->pSeparatorText_1378_ = 0;
+    arg0->pNewline_1378_ = 0;
     arg0->unknown_139c_ = 0;
     arg0->unknown_13a0_ = 0;
     arg0->cursorChange_1398_ = 0;
@@ -180,13 +180,13 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
 #endif
     arg0->unknown_13ac_ = 0;
     arg0->pName_13b0_ = 0;
-    arg0->pSentenceScript_13b4_ = 0;
-    arg0->sentenceScriptSize_13b8_ = 0;
-    arg0->pSentenceText_13bc_ = 0;
-    arg0->pLocationIds_13c0_ = 0;
-    arg0->locationCount_13c4_0_ = 0;
+    arg0->pProfileScript_13b4_ = 0;
+    arg0->profileScriptSize_13b8_ = 0;
+    arg0->pProfileText_13bc_ = 0;
+    arg0->pDQLocationIds_13c0_ = 0;
+    arg0->dqLocationCount_13c4_0_ = 0;
     arg0->accoladeCount_13c4_5_ = 0;
-    arg0->pEarnedAccoladeIds_13c8_ = 0;
+    arg0->pAccoladeIds_13c8_ = 0;
     arg0->pEarnedAccoladeBits_13cc_ = 0;
     arg0->pInputText_13d0_ = 0;
     arg0->cursorIndex_13d4_ = 0;

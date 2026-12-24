@@ -44,7 +44,7 @@ extern "C" float func_020709ac(unsigned char* arg0);
 extern "C" void StartColorFadeToClear_020708c8(Struct_020708c8* colorFade, unsigned int frames);
 extern "C" int abs(int arg0);
 void SetMainBrightness(GameResources* res, int level, int b);
-extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
+extern "C" int func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);

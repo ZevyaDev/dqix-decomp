@@ -6,10 +6,10 @@ struct BeffResource_02054f80 {
     int beffFile_4_;
     SignedAllocatorList sizeScaleKeyLists_8_[3];
     SignedAllocatorList directionAngleKeyLists_2c_[3];
-    SignedAllocatorList spawnOffsetKeyLists_50_[3];
-    SignedAllocatorList spawnCountKeyList_74_;
+    SignedAllocatorList offsetKeyLists_50_[3];
+    SignedAllocatorList spawnRateKeyList_74_;
     SignedAllocatorList unknown_80_[3];
-    SignedAllocatorList directionKeyList_a4_;
+    SignedAllocatorList baseDirectionKeyList_a4_;
     SignedAllocatorList colorKeyList_b0_;
     SignedAllocatorList alphaKeyList_bc_;
     SignedAllocatorList spawnScaleKeyList_c8_;
@@ -30,12 +30,12 @@ extern "C" ARM void InitBeffResource_02054f80(BeffResource_02054f80* beffResourc
     for (int i = 0; i < 3; i++) {
         beffResource->sizeScaleKeyLists_8_[i].Initialize(4);
         beffResource->directionAngleKeyLists_2c_[i].Initialize(4);
-        beffResource->spawnOffsetKeyLists_50_[i].Initialize(4);
+        beffResource->offsetKeyLists_50_[i].Initialize(4);
         beffResource->unknown_80_[i].Initialize(4);
     }
 
-    beffResource->spawnCountKeyList_74_.Initialize(4);
-    beffResource->directionKeyList_a4_.Initialize(4);
+    beffResource->spawnRateKeyList_74_.Initialize(4);
+    beffResource->baseDirectionKeyList_a4_.Initialize(4);
     beffResource->colorKeyList_b0_.Initialize(4);
     beffResource->alphaKeyList_bc_.Initialize(4);
     beffResource->spawnScaleKeyList_c8_.Initialize(4);

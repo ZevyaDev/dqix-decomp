@@ -66,8 +66,8 @@ struct Struct_ov003_02174114_3 {
     short page_1014_;
     short pageCount_1016_;
     int unknown_1018_;
-    int partyMemberIndices_101c_[5];
-    int partyMemberCount_1030_;
+    int memberIndices_101c_[5];
+    int memberCount_1030_;
     short unknown_1034_[4];
     unsigned char quantity_103c_;
     unsigned char unknown_103d_;
@@ -76,8 +76,8 @@ struct Struct_ov003_02174114_3 {
     unsigned char messageStep_1040_;
     unsigned char fontLoadStep_1041_;
     unsigned char unknown_1042_;
-    signed char partyMemberIndex_1043_;
-    signed char previousPartyMemberIndex_1044_;
+    signed char memberIndex_1043_;
+    signed char previousMemberIndex_1044_;
     char unknown_1045_;
     short flags_1046_;
     short equippedItemId_1048_;
@@ -170,8 +170,8 @@ extern "C" ARM void func_ov003_02174114(Struct_ov003_02174114_3 *arg0) {
     arg0->pageCount_1016_    = 0;
     arg0->unknown_1018_    = 0;
     for (int var6 = 0; var6 < 5; var6++)
-        arg0->partyMemberIndices_101c_[var6] = -1;
-    arg0->partyMemberCount_1030_    = 0;
+        arg0->memberIndices_101c_[var6] = -1;
+    arg0->memberCount_1030_    = 0;
     arg0->unknown_1034_[0] = -1;
     arg0->unknown_1034_[1] = -1;
     arg0->unknown_1034_[2] = -1;
@@ -183,8 +183,8 @@ extern "C" ARM void func_ov003_02174114(Struct_ov003_02174114_3 *arg0) {
     arg0->messageStep_1040_    = 0;
     arg0->fontLoadStep_1041_    = 0;
     arg0->unknown_1042_    = 0;
-    arg0->partyMemberIndex_1043_    = -1;
-    arg0->previousPartyMemberIndex_1044_    = -1;
+    arg0->memberIndex_1043_    = -1;
+    arg0->previousMemberIndex_1044_    = -1;
     arg0->flags_1046_    = 0;
     arg0->equippedItemId_1048_    = -1;
     arg0->isQuantityLowered_104c_    = 0;
@@ -196,23 +196,23 @@ extern "C" ARM void func_ov003_02174114(Struct_ov003_02174114_3 *arg0) {
     unsigned char var8[8];
     int var9 = GetOwnPartyOrder_02011494((char *) var7, var8);
     for (int var10 = 0; var10 < var9; var10++)
-        arg0->partyMemberIndices_101c_[var10] = var8[var10];
-    arg0->partyMemberCount_1030_ = var9;
+        arg0->memberIndices_101c_[var10] = var8[var10];
+    arg0->memberCount_1030_ = var9;
 
     int var11 = 0;
-    while (var11 < arg0->partyMemberCount_1030_) {
-        GameObject *var12 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg0->partyMemberIndices_101c_[var11]);
+    while (var11 < arg0->memberCount_1030_) {
+        GameObject *var12 = GetPartyMemberBaseByIndex_0200ff1c(var7, arg0->memberIndices_101c_[var11]);
         if (var12) {
             Struct_ov003_02174114_2 *var13 = *(Struct_ov003_02174114_2 **) ((char *) var12 + FIGHTER_OFF_02174114);
             bool var14         = var13 ? (var13->unknown_56b_0_ != 0) : false;
             if (var14) {
                 int var15 = var11;
-                while (var15 < arg0->partyMemberCount_1030_) {
-                    arg0->partyMemberIndices_101c_[var15] = arg0->partyMemberIndices_101c_[var15 + 1];
+                while (var15 < arg0->memberCount_1030_) {
+                    arg0->memberIndices_101c_[var15] = arg0->memberIndices_101c_[var15 + 1];
                     var15++;
-                    arg0->partyMemberIndices_101c_[var15] = -1;
+                    arg0->memberIndices_101c_[var15] = -1;
                 }
-                arg0->partyMemberCount_1030_--;
+                arg0->memberCount_1030_--;
             }
         }
         var11++;

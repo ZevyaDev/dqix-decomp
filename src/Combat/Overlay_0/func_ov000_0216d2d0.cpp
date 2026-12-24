@@ -12,7 +12,7 @@ struct Struct_ov000_0216d2d0 {
     int partyLineupHeight_22c_;
     int enemyLineupWidth_230_;
     int enemyLineupHeight_234_;
-    int yawPerUpdate_238_;
+    int yawSpeed_238_;
     int distancePerUpdate_23c_;
     int lineupEyeX_240_;
     int lineupEyeY_244_;
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov000_0216d2d0(struct Struct_ov000_0216d2d0* arg0) {
     arg0->partyLineupHeight_22c_ = 0x1000;
     arg0->enemyLineupWidth_230_ = 0x1000;
     arg0->enemyLineupHeight_234_ = 0x1000;
-    arg0->yawPerUpdate_238_ = 0;
+    arg0->yawSpeed_238_ = 0;
     arg0->distancePerUpdate_23c_ = 0;
     arg0->lineupEyeX_240_ = 0;
     arg0->lineupEyeY_244_ = 0;
