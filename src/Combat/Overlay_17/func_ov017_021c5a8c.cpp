@@ -16,7 +16,7 @@ extern "C" void* GetBattleJoinTable_0207d78c(void);
 struct BattleJoinRecord_0207d7f4;
 extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void SetBattleJoinDecision_0207d7f4(void* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining, int ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide);
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void func_ov017_021b88d0(void* arg0, int arg1, unsigned short arg2);
 
 // USA: func_ov017_021c5a8c

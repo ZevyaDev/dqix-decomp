@@ -18,7 +18,7 @@ enum { Enum_02096824_2456 = 0x998 };
 struct GlobalFlags_02012de8;
 
 extern "C" void* func_020d6c00(void);
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void DrawTouchDragArrow_02096c38(void* arrowSprites, int startX, int startY, int endX, int endY);
 

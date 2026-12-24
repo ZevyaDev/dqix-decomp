@@ -15,7 +15,7 @@ enum { Enum_ov017_021cc4f8_2384 = 0x950 };
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 extern "C" void func_ov017_021c41fc(int arg0, signed char arg1);
 extern "C" ARM void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex, signed char recipientIndex);

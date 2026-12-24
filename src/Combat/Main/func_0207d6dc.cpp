@@ -9,7 +9,7 @@
 #endif
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 
 extern "C" void* LoadItemTableByIds_020de9a4(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, int itemIds, unsigned int itemIdCount);
 

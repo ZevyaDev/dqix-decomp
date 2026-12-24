@@ -49,7 +49,7 @@ struct Struct_02021410;
 struct Struct_020213fc;
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int GetStoryProgress_0201081c(char* gameState);
 extern "C" struct Struct_ov004_0216aaec_2* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);

@@ -11,7 +11,7 @@ struct Struct_02092cd0;
 
 extern "C" void func_02092d60(void* arg0, int arg1);
 extern "C" int GetMessageChoice_020457e0(char* window);
-extern "C" unsigned char* func_ov017_021b8478(void* battleManager);
+extern "C" unsigned char* func_ov017_021b8478(void* arg0);
 extern "C" void QueueNotice_02094030(int* noticeQueue, short noticeId, short arg2, int memberIndex);
 extern "C" char* GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);

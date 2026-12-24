@@ -20,7 +20,7 @@
 
 struct GlobalFlags_02012de8;
 extern "C" void* func_020d6c00(void);
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
 struct Struct_020534ac_2;
 

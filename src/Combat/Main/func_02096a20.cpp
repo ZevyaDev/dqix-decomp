@@ -8,7 +8,7 @@ struct Struct_ov009_0218aa28 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" float _ffltu(unsigned int v);
+extern "C" float _ffltu(unsigned int arg0);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int angle);
 short fix32sin(int x);

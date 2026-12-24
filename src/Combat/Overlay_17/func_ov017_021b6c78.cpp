@@ -14,7 +14,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 extern "C" void __clear(void* arg0, int arg1);
 
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 
 extern "C" signed char func_ov017_021b6c2c(int arg0, int arg1);
 

@@ -23,7 +23,7 @@ extern "C" int HasVisitedZone_0201bb78(struct Zone3D_0201bb78* zone, unsigned in
 extern "C" void DrawMetatileAt_0202756c(void* subScreenDisplay, int positionX, int positionY, int metatileIndex,
         unsigned char destinationObjIndex, unsigned char priority, unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_0202630c(void* arg0, int* arg1, int arg2);
 
 extern "C" int abs(int arg0);
