@@ -19,7 +19,7 @@
 
 #define REG_IME (*(volatile unsigned short*)0x04000208)
 struct Struct_02018300_3;
-extern SafeAllocator data_ov031_02291e3c;
+extern SafeAllocator gWirelessSessionAllocator_ov031_02291e3c;
 extern char gAccessPointInfoPath_ov031_0224c90c[];
 extern char data_ov031_0224c920[];
 extern "C" void* func_0202ae18();
@@ -58,7 +58,7 @@ extern "C" ARM int OpenWirelessSession_ov031_02243850(void* wirelessSession) {
     blockSize = Enum_ov031_02243850_179200;
     void* networkBlock = sessionAllocator->Allocate(blockSize);
     if (!networkBlock) return -1;
-    data_ov031_02291e3c.CreateTypeB(networkBlock, blockSize, 0x20);
+    gWirelessSessionAllocator_ov031_02291e3c.CreateTypeB(networkBlock, blockSize, 0x20);
     if (*(unsigned char*)((char*)wirelessSession + 0x374) & 0x20) {
         BackgroundLoader::AddLockGlobal();
         *(void**)((char*)wirelessSession + 0x388) = &g_fileScratchSpace;

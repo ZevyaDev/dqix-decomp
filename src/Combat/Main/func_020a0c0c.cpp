@@ -14,7 +14,7 @@ unsigned int LoadROMFilesystemFileTables(void* where, unsigned int capacity);
 void CacheMainFileAccessors();
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern void* data_02109d90;
+extern void* gROMFileTables_02109d90;
 
 // USA: LoadFileTables_020a0c0c
 extern "C" ARM void LoadFileTables_020a0c0c() {
@@ -23,7 +23,7 @@ extern "C" ARM void LoadFileTables_020a0c0c() {
     BackgroundLoader* backgroundLoader;
     unsigned int tablesSize;
 
-    if (data_02109d90 != NULL)
+    if (gROMFileTables_02109d90 != NULL)
         return;
 
     tablesSize = LoadROMFilesystemFileTables(NULL, 0);
@@ -36,11 +36,11 @@ extern "C" ARM void LoadFileTables_020a0c0c() {
         backgroundLoader->AddLock();
 
     padding = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, maxAllocation - (tablesSize + 0x10));
-    data_02109d90 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, tablesSize);
+    gROMFileTables_02109d90 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, tablesSize);
     func_02012da4(&gMainHeap_02114e20, padding);
 
-    if (data_02109d90 != NULL)
-        LoadROMFilesystemFileTables(data_02109d90, tablesSize);
+    if (gROMFileTables_02109d90 != NULL)
+        LoadROMFilesystemFileTables(gROMFileTables_02109d90, tablesSize);
 
     if (backgroundLoader != NULL)
         backgroundLoader->RemoveLock();

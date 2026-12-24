@@ -21,12 +21,12 @@ struct Struct_ov016_0218de60 {
     unsigned int entryCount_4_;
     SafeAllocator* pAllocator_8_;
 };
-extern Struct_ov016_0218de60* data_ov016_0219d1bc;
+extern Struct_ov016_0218de60* gLoadingMovieList_ov016_0219d1bc;
 extern "C" void AppendMovieEntry_ov016_0218e020(Struct_ov016_0218de60*, void*);
 
 // USA: RunAddMovieEntryCommand_ov016_0218de60
 extern "C" ARM int RunAddMovieEntryCommand_ov016_0218de60(Script::Parameter* params, int numParams) {
-    SafeAllocator* allocator = data_ov016_0219d1bc->pAllocator_8_;
+    SafeAllocator* allocator = gLoadingMovieList_ov016_0219d1bc->pAllocator_8_;
     Struct_ov016_0218de60_2 entry;
     memset(&entry, 0, sizeof(entry));
     entry.id_0_ = params[0].ToInt();
@@ -60,6 +60,6 @@ extern "C" ARM int RunAddMovieEntryCommand_ov016_0218de60(Script::Parameter* par
     if (numParams > 0) entry.isSoundReloaded_11_ = params->ToInt() != 0;
     else entry.isSoundReloaded_11_ = false;
 #endif
-    AppendMovieEntry_ov016_0218e020(data_ov016_0219d1bc, &entry);
+    AppendMovieEntry_ov016_0218e020(gLoadingMovieList_ov016_0219d1bc, &entry);
     return 1;
 }

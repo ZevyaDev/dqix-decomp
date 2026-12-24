@@ -43,7 +43,7 @@ struct Struct_02053634 {
 extern char gEffectCHRPathFormat_ov015_0219413f[];
 extern char gArchiveMountName_ov015_02194152[];
 extern char gBeffExtension_ov015_02194156[];
-extern Vector3i data_ov015_02193d08;
+extern Vector3i gViewerEffectModelScale_ov015_02193d08;
 
 // USA: LoadViewerEffectModel_ov015_0218e02c
 extern "C" ARM int LoadViewerEffectModel_ov015_0218e02c(void* model, int* menuEntry) {
@@ -122,7 +122,7 @@ extern "C" ARM int LoadViewerEffectModel_ov015_0218e02c(void* model, int* menuEn
         func_02055718(*(struct Struct_02055718**)((char*)model + 0x28),
                                     *(int*)((char*)model + 0x24), *(int*)((char*)model + 8));
 
-        Vector3i scale = data_ov015_02193d08;
+        Vector3i scale = gViewerEffectModelScale_ov015_02193d08;
         (*(Object3D**)((char*)model + 0x24))->SetScale(&scale);
         (*(Object3D**)((char*)model + 0x24))->MaybeSetBCFGAnimation(0, *(int*)((char*)model + 0x44));
     } else {

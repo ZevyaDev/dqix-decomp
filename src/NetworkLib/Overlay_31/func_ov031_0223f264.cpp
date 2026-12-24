@@ -5,7 +5,7 @@ extern Type_ov031_02212c3c data_ov031_02290dac;
 extern void (*data_ov031_02290dc0)(void*);
 extern int data_ov031_02290dbc;
 extern int gListActionValue_ov031_02249424;
-extern int data_ov031_0224c748;
+extern int gOffsetKey_ov031_0224c748;
 extern int gEntryCountKey_ov031_0224c750;
 
 extern "C" {
@@ -74,7 +74,7 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 		return 0;
 	}
 
-	if (!AddHTTPFormField_ov031_02240074(var10, &data_ov031_0224c748, (int)var4)) {
+	if (!AddHTTPFormField_ov031_02240074(var10, &gOffsetKey_ov031_0224c748, (int)var4)) {
 		goto fail;
 	}
 	if (!AddHTTPFormField_ov031_02240074(var10, &gEntryCountKey_ov031_0224c750, (int)var7)) {

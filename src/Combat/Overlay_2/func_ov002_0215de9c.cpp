@@ -27,7 +27,7 @@ extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int 
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
-extern "C" char data_ov002_0216d288[];
+extern "C" char gBlankMenuEntryText_ov002_0216d288[];
 extern "C" char gRightAlignedItemCountFormat_ov002_0216d270[];
 
 struct Struct_ov002_0215de9c {
@@ -86,7 +86,7 @@ extern "C" ARM void BuildTargetItemListWindowText_ov002_0215de9c(char *menu, cha
                     AppendText_02042058(buffer, *(const char **) (menu + 0x1000 + 0xbdc));
                 }
             } else if (i == heldItemCount) {
-                AppendMenuEntry_02041b70(buffer, i, data_ov002_0216d288);
+                AppendMenuEntry_02041b70(buffer, i, gBlankMenuEntryText_ov002_0216d288);
             }
         }
     } else {

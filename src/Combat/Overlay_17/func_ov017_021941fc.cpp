@@ -237,10 +237,10 @@ extern "C" void func_ov017_021bd4d0(void* arg0, unsigned char arg1, int arg2, in
 extern "C" void func_ov017_021d48f0(void);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" void func_0207dba8(void* arg0);
-extern int data_ov017_021d63f0;
-extern int data_ov017_021d63d8;
-extern int data_ov017_021d63e4;
-extern int data_ov017_021d63fc;
+extern int gShipZoneSentPosition_ov017_021d63f0;
+extern int gShipZoneSentRotation_ov017_021d63d8;
+extern int gSkyZoneSentPosition_ov017_021d63e4;
+extern int gSkyZoneSentRotation_ov017_021d63fc;
 // USA: UpdateLocalWirelessPlayers_ov017_021941fc
 extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gameResources, unsigned char* eventTask, void** queue) {
     struct Struct_02061c04_10 eventRequest;
@@ -468,13 +468,13 @@ dispatched:
         unsigned char isLeaderPosition = 0;
         if (((Object3D*)((struct Struct_02039df4*)currentLeader))->GetField06() == 10000 ||
             *(int*)((char*)currentLeader + Enum_ov017_021941fc_348) == 10000) {
-            *(Vector3i*)position = *(Vector3i const*)&data_ov017_021d63f0;
-            *(Vector3i*)rotation = *(Vector3i const*)&data_ov017_021d63d8;
+            *(Vector3i*)position = *(Vector3i const*)&gShipZoneSentPosition_ov017_021d63f0;
+            *(Vector3i*)rotation = *(Vector3i const*)&gShipZoneSentRotation_ov017_021d63d8;
             motion = 0;
         } else if (((Object3D*)((struct Struct_02039df4*)currentLeader))->GetField06() == 10100 ||
                    *(int*)((char*)currentLeader + Enum_ov017_021941fc_348) == 10100) {
-            *(Vector3i*)position = *(Vector3i const*)&data_ov017_021d63e4;
-            *(Vector3i*)rotation = *(Vector3i const*)&data_ov017_021d63fc;
+            *(Vector3i*)position = *(Vector3i const*)&gSkyZoneSentPosition_ov017_021d63e4;
+            *(Vector3i*)rotation = *(Vector3i const*)&gSkyZoneSentRotation_ov017_021d63fc;
             motion = 0;
         } else if (func_02053ed0(currentLeader) == 0) {
             *(Vector3i*)position = *(Vector3i const*)(&currentLeader->obj3D_.position_.x);

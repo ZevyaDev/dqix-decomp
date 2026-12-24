@@ -18,10 +18,10 @@ struct TextureVRAMArea_0203d028;
 struct Vector3i;
 
 extern char gCCHRExtension_ov003_02180c1d;
-extern char data_ov003_02180c23;
+extern char gStandAnimationName_ov003_02180c23;
 
 struct Struct_ov003_0217fb8c { unsigned int unknown_0_[3]; };
-extern struct Struct_ov003_0217fb8c data_ov003_0217fb8c;
+extern struct Struct_ov003_0217fb8c gEnemyAppearanceModelScale_ov003_0217fb8c;
 
 // USA: LoadEnemyAppearanceModel_ov003_0217c974
 extern "C" ARM void LoadEnemyAppearanceModel_ov003_0217c974(char* legacyBossMapGift) {
@@ -58,11 +58,11 @@ extern "C" ARM void LoadEnemyAppearanceModel_ov003_0217c974(char* legacyBossMapG
 
     ((TextureArena*)((char*)gameResources + Enum_ov003_0217c974_716))->Save();
 
-    struct Struct_ov003_0217fb8c scale = data_ov003_0217fb8c;
+    struct Struct_ov003_0217fb8c scale = gEnemyAppearanceModelScale_ov003_0217fb8c;
     *(int*)(legacyBossMapGift + 0xc4) = 0;
     *(int*)(legacyBossMapGift + 0xc8) = 0xfae;
     *(int*)(legacyBossMapGift + 0xcc) = 0;
     ((Object3D*)((unsigned char*)(legacyBossMapGift + 0x80)))->SetScale((Vector3i const*)&scale);
 
-    ((Object3D*)(legacyBossMapGift + 0x80))->MaybeSetRegularAnimation((char const*)&data_ov003_02180c23, 0);
+    ((Object3D*)(legacyBossMapGift + 0x80))->MaybeSetRegularAnimation((char const*)&gStandAnimationName_ov003_02180c23, 0);
 }

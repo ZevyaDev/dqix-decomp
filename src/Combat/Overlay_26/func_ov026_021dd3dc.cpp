@@ -41,7 +41,7 @@ struct Struct_ov000_021643d4_3 {
 };
 
 extern "C" const Struct_ov026_021de6cc gInitialPartyCombatantIndices_ov026_021de6cc;
-extern "C" const Struct_ov026_021de6cc data_ov026_021de6d4;
+extern "C" const Struct_ov026_021de6cc gInitialAbleMemberIndices_ov026_021de6d4;
 
 extern "C" LocalWireless_0202b2f0* func_0202ae18();
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
@@ -154,7 +154,7 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
                     joinedMemberCount++;
                 }
             }
-            ableMemberIndices = data_ov026_021de6d4;
+            ableMemberIndices = gInitialAbleMemberIndices_ov026_021de6d4;
             int j;
             int ableMemberCount = 0;
             for (j = 0; j < joinedMemberCount; j++) {

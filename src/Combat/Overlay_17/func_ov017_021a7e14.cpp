@@ -147,8 +147,8 @@ extern "C" void __clear(void*, int);
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 #else
-extern const char data_ov017_021d77c4[];
-extern const char data_ov017_021d77de[];
+extern const char gItemTransferStringPath_ov017_021d77c4[];
+extern const char gItemTransferStringFileName_ov017_021d77de[];
 extern const char* data_020f2a18;
 extern const char* data_020f2a0c;
 #endif
@@ -188,7 +188,7 @@ extern "C" ARM void UpdateItemTransferReceiveTask_ov017_021a7e14(Struct_ov017_02
 #if defined(jpn)
         task->loadTaskId_28_ = backgroundLoader->QueueLoadFile(data_ov017_021d7bf0, NULL);
 #else
-        task->loadTaskId_28_ = backgroundLoader->QueueLoadFileInGP2(data_ov017_021d77c4, data_ov017_021d77de, NULL);
+        task->loadTaskId_28_ = backgroundLoader->QueueLoadFileInGP2(gItemTransferStringPath_ov017_021d77c4, gItemTransferStringFileName_ov017_021d77de, NULL);
 #endif
         task->state_24_ = 1;
     } else if (task->state_24_ == 1) {

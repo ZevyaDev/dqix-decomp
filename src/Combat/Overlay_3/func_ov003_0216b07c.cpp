@@ -128,8 +128,8 @@ extern "C" void *GetMessageWindow_020421a0();
 struct Struct_ov003_0217f56c {
     const char *filenames_0_[3];
 };
-extern Struct_ov003_0217f56c data_ov003_0217f56c;
-extern char data_ov003_02180198[];
+extern Struct_ov003_0217f56c gInnReceptionFilePaths_ov003_0217f56c;
+extern char gInnReceptionStringPath_ov003_02180198[];
 
 struct Struct_ov003_0216b07c_4 {
     volatile unsigned short priority_0_0_ : 2;
@@ -177,7 +177,7 @@ extern "C" ARM void UpdateInnReceptionLoad_ov003_0216b07c(Struct_ov003_0216b07c 
         reception->pMetatiles_12ac_      = reception->pMetatiles_1264_;
         reception->metatileCount_12b8_      = 0xf;
         reception->pSpriteList_12a8_      = reception->pSpriteList_1268_;
-        Struct_ov003_0217f56c filenameTable = data_ov003_0217f56c;
+        Struct_ov003_0217f56c filenameTable = gInnReceptionFilePaths_ov003_0217f56c;
         int alloc            = 0;
         for (; i < 3; i++) {
             int loadTaskId;
@@ -185,7 +185,7 @@ extern "C" ARM void UpdateInnReceptionLoad_ov003_0216b07c(Struct_ov003_0216b07c 
             loadTaskId = backgroundLoader->QueueLoadFile(filenameTable.filenames_0_[i], (SafeAllocator *) alloc);
 #else
             if (i == 0)
-                loadTaskId = backgroundLoader->QueueLoadFileInGP2(data_ov003_02180198, filenameTable.filenames_0_[i], (SafeAllocator *) alloc);
+                loadTaskId = backgroundLoader->QueueLoadFileInGP2(gInnReceptionStringPath_ov003_02180198, filenameTable.filenames_0_[i], (SafeAllocator *) alloc);
             else
                 loadTaskId = backgroundLoader->QueueLoadFile(filenameTable.filenames_0_[i], (SafeAllocator *) alloc);
 #endif

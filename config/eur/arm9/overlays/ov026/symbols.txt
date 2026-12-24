@@ -26,10 +26,10 @@ data_ov026_021de6a0 kind:data(any) addr:0x021de6a0
 data_ov026_021de6a2 kind:data(any) addr:0x021de6a2
 data_ov026_021de6a6 kind:data(any) addr:0x021de6a6
 data_ov026_021de6a8 kind:data(any) addr:0x021de6a8
-data_ov026_021de6bc kind:data(any) addr:0x021de6bc
+gInitialFleeingCombatantIndices_ov026_021de6bc kind:data(any) addr:0x021de6bc
 @947 kind:data(any) addr:0x021de6c4 local
 gInitialPartyCombatantIndices_ov026_021de6cc kind:data(any) addr:0x021de6cc
-data_ov026_021de6d4 kind:data(any) addr:0x021de6d4
+gInitialAbleMemberIndices_ov026_021de6d4 kind:data(any) addr:0x021de6d4
 data_ov026_021de6dc kind:data(any) addr:0x021de6dc
 data_ov026_021de6e8 kind:data(any) addr:0x021de6e8
 data_ov026_021de6f8 kind:data(any) addr:0x021de6f8

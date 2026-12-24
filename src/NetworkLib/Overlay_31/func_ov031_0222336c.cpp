@@ -9,13 +9,13 @@ extern "C" ARM int func_ov031_022236d0(void);
 extern "C" void DrawTextInBox_ov031_0223c980(int textLayer, int x, int y, int width, int height, int color, int drawFlags, int text);
 extern "C" ARM void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 
-extern unsigned char data_ov031_02250bac;
+extern unsigned char gIsSubScreenMessageShown_ov031_02250bac;
 extern int gSubScreenMessageBGScreenDataFileName_ov031_0224b1dc;
 extern void* gWifiSetupMessages_ov031_02290c4c;
 
 // USA: ShowSubScreenMessage_ov031_0222336c
 extern "C" ARM int ShowSubScreenMessage_ov031_0222336c(int messageIndex, int digitPosition, int digit) {
-	if (data_ov031_02250bac != 0) {
+	if (gIsSubScreenMessageShown_ov031_02250bac != 0) {
 		return 0;
 	}
 	LoadFileToVRAM_ov031_022234d8((int)&gSubScreenMessageBGScreenDataFileName_ov031_0224b1dc, (void*)LoadToSubBG0ScreenData);
@@ -25,6 +25,6 @@ extern "C" ARM int ShowSubScreenMessage_ov031_0222336c(int messageIndex, int dig
 	int drawFlags = func_ov031_022236d0();
 	DrawTextInBox_ov031_0223c980(textLayer, 0x14, 0, 0xd8, 0x40, 2, drawFlags, text);
 	MarkTextLayerForUpload_ov031_0223caec((void*)textLayer);
-	data_ov031_02250bac = 1;
+	gIsSubScreenMessageShown_ov031_02250bac = 1;
 	return 1;
 }

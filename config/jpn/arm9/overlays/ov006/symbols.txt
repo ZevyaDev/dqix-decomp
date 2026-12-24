@@ -147,14 +147,14 @@ gKrakPotItemListCapacities_ov006_0215fffe kind:data(any) addr:0x02161350
 data_ov006_02161364 kind:data(any) addr:0x02161364
 data_ov006_02161384 kind:data(any) addr:0x02161384
 data_ov006_02160054 kind:data(any) addr:0x021613a8
-data_ov006_02160080 kind:data(any) addr:0x021613e0
-data_ov006_02160087 kind:data(any) addr:0x021613e7
+gAlchemyInAnimationName_ov006_02160080 kind:data(any) addr:0x021613e0
+gKrakPotEffectInAnimationName_ov006_02160087 kind:data(any) addr:0x021613e7
 data_ov006_02160089 kind:data(any) addr:0x021613e9
 gAlchemyAnimationName_ov006_0216008b kind:data(any) addr:0x021613eb
 data_ov006_02160092 kind:data(any) addr:0x021613f2
 data_ov006_02160094 kind:data(any) addr:0x021613f4
 gAlchemyOutAnimationName_ov006_02160096 kind:data(any) addr:0x021613f6
-data_ov006_0216009e kind:data(any) addr:0x021613fe
+gAlchemyOutEffectAnimationName_ov006_0216009e kind:data(any) addr:0x021613fe
 gJoyAnimationName_ov006_021600a0 kind:data(any) addr:0x02161400
 gStandAnimationName_ov006_021600a9 kind:data(any) addr:0x02161409
 data_ov006_0216140f kind:data(any) addr:0x0216140f
@@ -184,7 +184,7 @@ data_ov006_0216162c kind:data(any) addr:0x0216162c
 data_ov006_02161641 kind:data(any) addr:0x02161641
 data_ov006_02161657 kind:data(any) addr:0x02161657
 gItemSpritePathFormat_ov006_02160360 kind:data(any) addr:0x02161674
-data_ov006_02160380 kind:bss addr:0x021616a0
+gKrakPotBoneIndices_ov006_02160380 kind:bss addr:0x021616a0
 gBoneMatrixOutputs_ov006_0216038c kind:bss addr:0x021616ac
 data_ov006_02160398 kind:bss addr:0x021616b8
 data_ov006_02160380_dup kind:bss addr:0x021616a0

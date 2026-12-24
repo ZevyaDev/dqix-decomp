@@ -12,7 +12,7 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skil
 
 struct Struct_020ee710 { unsigned short unknown_0_; unsigned short unknown_2_; };
 extern Struct_020ee710 gSkillEntryEquipmentTypes_020ee712[];
-extern Struct_020ee710 data_020ee710[];
+extern Struct_020ee710 gEquipmentTypeSkillEntryIds_020ee710[];
 
 // USA: HasPartyMemberLearnedEquipmentTypeSkill_020dd200
 extern "C" ARM int HasPartyMemberLearnedEquipmentTypeSkill_020dd200(int memberIndex, int equipmentType) {
@@ -23,10 +23,10 @@ extern "C" ARM int HasPartyMemberLearnedEquipmentTypeSkill_020dd200(int memberIn
         return var0;
     }
     unsigned char var3 = 0;
-    while (data_020ee710[var3].unknown_0_ != 0xffff) {
+    while (gEquipmentTypeSkillEntryIds_020ee710[var3].unknown_0_ != 0xffff) {
         unsigned int var4 = gSkillEntryEquipmentTypes_020ee712[var3].unknown_0_ & 0xff;
         if (var4 == equipmentType) {
-            if (HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)var2 + Enum_020dd200_336), data_020ee710[var3].unknown_0_) != 0) {
+            if (HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)var2 + Enum_020dd200_336), gEquipmentTypeSkillEntryIds_020ee710[var3].unknown_0_) != 0) {
                 var0 = 1;
             }
             break;

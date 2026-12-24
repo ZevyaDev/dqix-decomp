@@ -6,7 +6,7 @@
 
 extern char gPresetTablePath_020f1088;
 extern char gPresetTableFileName_020f109e;
-extern Script::OpcodeLookupEntry data_020f1048[];
+extern Script::OpcodeLookupEntry gPresetScriptOpcodes_020f1048[];
 
 struct PresetScriptContext_02108efc_4 {
     void* pPresetTable_0_;
@@ -39,7 +39,7 @@ extern "C" ARM void LoadPresetTable_02089de8(void* table, void* allocator, const
         gPresetScriptContext_02108efc.unknown_8_ = 0;
         gPresetScriptContext_02108efc.unknown_4_ = 0;
         runner.Initialize();
-        runner.SetOpcodeLookup(data_020f1048);
+        runner.SetOpcodeLookup(gPresetScriptOpcodes_020f1048);
         runner.Load(scriptData, scriptSize);
         runner.Execute();
     }

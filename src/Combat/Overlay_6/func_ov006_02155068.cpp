@@ -100,14 +100,14 @@ extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectInde
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 
 extern char gSoundEffectManager_02108760[];
-extern char data_ov006_02160080[];
-extern char data_ov006_02160087[];
+extern char gAlchemyInAnimationName_ov006_02160080[];
+extern char gKrakPotEffectInAnimationName_ov006_02160087[];
 extern char data_ov006_02160089[];
 extern char gAlchemyAnimationName_ov006_0216008b[];
 extern char data_ov006_02160092[];
 extern char data_ov006_02160094[];
 extern char gAlchemyOutAnimationName_ov006_02160096[];
-extern char data_ov006_0216009e[];
+extern char gAlchemyOutEffectAnimationName_ov006_0216009e[];
 extern char gJoyAnimationName_ov006_021600a0[];
 extern char gStandAnimationName_ov006_021600a9[];
 
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614
     unsigned short flags = krakPotMainScreen->flags_ae2_;
     if (flags & 0x2000) {
         SetFlags04((GameResources*)gameResources, 0x2000);
-        krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
+        krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(gAlchemyInAnimationName_ov006_02160080, 9);
         krakPotMainScreen->itemPositionObject_4e8_.EnableFlag(0x1000);
         return;
     }
@@ -125,9 +125,9 @@ extern "C" ARM void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614
         if (krakPotMainScreen->animationStep_ae1_ == 0) {
             LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760, 0x7a, 0x7a);
             PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 0, 0);
-            krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(data_ov006_02160080, 1);
-            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_02160087, 1);
-            krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
+            krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gAlchemyInAnimationName_ov006_02160080, 1);
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(gKrakPotEffectInAnimationName_ov006_02160087, 1);
+            krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(gAlchemyInAnimationName_ov006_02160080, 9);
             krakPotMainScreen->itemPositionObject_4e8_.DisableFlag(0x1000);
         } else if (krakPotMainScreen->animationStep_ae1_ >= 1 && krakPotMainScreen->potObject_2e4_.HasAnimationStopped()) {
             krakPotMainScreen->animationStep_ae1_ = 0;
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614
             krakPotMainScreen->animationStep_ae1_ = 0;
             krakPotMainScreen->potObject_2e4_.StopCurrentAnimation();
             krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
-            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_0216009e, 0);
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(gAlchemyOutEffectAnimationName_ov006_0216009e, 0);
             krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
             krakPotMainScreen->flags_ae2_ &= ~0x100;
             return;

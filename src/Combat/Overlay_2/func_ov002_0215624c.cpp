@@ -99,10 +99,10 @@ extern struct Struct_ov002_0216c96c data_ov002_0216c96c;
 extern char data_ov002_0216d50c[];
 extern char data_ov002_0216d520[];
 #endif
-extern char data_ov002_0216ced4[];
-extern char data_ov002_0216cee8[];
-extern char data_ov002_0216cef8[];
-extern char data_ov002_0216cf11[];
+extern char gTopMenuSpritePath_ov002_0216ced4[];
+extern char gTopMenuSpriteFileName_ov002_0216cee8[];
+extern char gFieldMenuStringPath_ov002_0216cef8[];
+extern char gFieldMenuStringFileName_ov002_0216cf11[];
 
 #define S16(off) (*(short *) (menuBytes + (off)))
 #define S32(off) (*(int *) (menuBytes + (off)))
@@ -268,8 +268,8 @@ extern "C" ARM void UpdateFieldMenuLoad_ov002_0215624c(char *menuBytes) {
         S32(REGIONAL_OFFSET(0x1a6c, 0x1ba4)) = loader->QueueLoadFile(data_ov002_0216d50c, 0);
         S32(REGIONAL_OFFSET(0x1a70, 0x1ba8)) = loader->QueueLoadFile(data_ov002_0216d520, 0);
 #else
-        S32(REGIONAL_OFFSET(0x1a6c, 0x1ba4)) = loader->QueueLoadFileInGP2(data_ov002_0216ced4, data_ov002_0216cee8, 0);
-        S32(REGIONAL_OFFSET(0x1a70, 0x1ba8)) = loader->QueueLoadFileInGP2(data_ov002_0216cef8, data_ov002_0216cf11, 0);
+        S32(REGIONAL_OFFSET(0x1a6c, 0x1ba4)) = loader->QueueLoadFileInGP2(gTopMenuSpritePath_ov002_0216ced4, gTopMenuSpriteFileName_ov002_0216cee8, 0);
+        S32(REGIONAL_OFFSET(0x1a70, 0x1ba8)) = loader->QueueLoadFileInGP2(gFieldMenuStringPath_ov002_0216cef8, gFieldMenuStringFileName_ov002_0216cf11, 0);
 #endif
         S32(REGIONAL_OFFSET(0x1a88, 0x1bc0))++;
     } else if (S32(REGIONAL_OFFSET(0x1a88, 0x1bc0)) == 1) {

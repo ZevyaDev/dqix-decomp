@@ -13,14 +13,14 @@ union Struct_020e7844 {
     struct Struct_02039f04 entries_0_[10];
 };
 
-extern const union Struct_020e7844 data_020e7844;
+extern const union Struct_020e7844 gBattleNumberPopupSpriteTable_020e7844;
 
 // USA: LoadBattleNumberPopupSprites_02039f04
 extern "C" ARM void LoadBattleNumberPopupSprites_02039f04(char* popups, int allocator, const void* narcBuffer) {
     union Struct_020e7844 spriteTable;
     int i;
 
-    spriteTable = data_020e7844;
+    spriteTable = gBattleNumberPopupSpriteTable_020e7844;
 
     spriteTable.entries_0_[0].pSprite_4_ = popups + 0x000;
     spriteTable.entries_0_[1].pSprite_4_ = popups + 0x088;

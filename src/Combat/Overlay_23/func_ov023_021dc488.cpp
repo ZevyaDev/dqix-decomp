@@ -22,14 +22,14 @@ extern struct Struct_ov023_021ff9e0_5 data_ov023_021ff9e0;
 struct Struct_ov023_021fda60 { unsigned char unknown_0_[0x40]; Type_ov002_02156178 unknown_40_; };
 extern struct Struct_ov023_021fda60 data_ov023_021fda60;
 
-extern unsigned char data_ov023_021ffa0c;
+extern unsigned char gItemInfoPanelSparkles_ov023_021ffa0c;
 
 struct Struct_ov023_021fda88 { unsigned int unknown_0_; unsigned int unknown_4_; };
 extern struct Struct_ov023_021fda88 gItemInfoPanelStateMethods_ov023_021fda88[];
 
 // USA: UpdateItemInfoPanel_ov023_021dc488
 extern "C" ARM int UpdateItemInfoPanel_ov023_021dc488(void* panel) {
-    func_ov023_021db110(&data_ov023_021ffa0c);
+    func_ov023_021db110(&gItemInfoPanelSparkles_ov023_021ffa0c);
     if (!(data_ov023_021ff9e0.unknown_1c_ & 1)) {
         data_ov023_021fda60.unknown_40_ = gNullMemberFunctionPointer_020e6d5c;
         data_ov023_021ff9e0.unknown_1c_ |= 1;

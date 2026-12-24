@@ -16,7 +16,7 @@ struct Struct_02108d04 {
     void* pFieldMonsterList_c_;
 };
 extern struct Struct_02108d04 gFieldMonsterDataScriptContext_02108d04;
-extern int data_020f0a3c;
+extern int gFieldMonsterDataScriptOpcodes_020f0a3c;
 
 // USA: RunFieldMonsterDataScript_0206ee80
 extern "C" ARM void RunFieldMonsterDataScript_0206ee80(void* fieldMonsterList, void* monsterAllocator, struct Struct_02013fb4* fileData, int fileSize, void* monsterIds, short monsterIdCount) {
@@ -26,7 +26,7 @@ extern "C" ARM void RunFieldMonsterDataScript_0206ee80(void* fieldMonsterList, v
     gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_ = monsterIdCount;
     gFieldMonsterDataScriptContext_02108d04.pMonsterAllocator_4_ = monsterAllocator;
     ((Script*)((struct Struct_0201f040*)runner))->Initialize();
-    ((Script*)((struct Struct_0201f040*)runner))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0a3c);
+    ((Script*)((struct Struct_0201f040*)runner))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gFieldMonsterDataScriptOpcodes_020f0a3c);
     ((Script*)((struct Struct_0201f040_2*)runner))->Load(fileData, fileSize);
     ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 }

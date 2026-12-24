@@ -8,7 +8,7 @@ struct ItemTable_0201099c_10;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 
 extern "C" void func_ov023_021db0d4(void* arg0, int arg1);
-extern int data_ov023_021ffa0c;
+extern int gItemInfoPanelSparkles_ov023_021ffa0c;
 
 struct Struct_ov023_021dcb70;
 extern "C" unsigned char func_ov023_021dcb70(struct Struct_ov023_021dcb70* arg0);
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov023_021dfc90(void* arg0) {
         if (var4 == 5) var2 = 1;
     }
 
-    func_ov023_021db0d4(&data_ov023_021ffa0c, var2);
+    func_ov023_021db0d4(&gItemInfoPanelSparkles_ov023_021ffa0c, var2);
 
     unsigned char var5 = func_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)((char*)arg0 + 0x50));
     signed char var6 = *(signed char*)((char*)arg0 + Enum_ov023_021dfc90_1792 + Enum_ov023_021dfc90_121);

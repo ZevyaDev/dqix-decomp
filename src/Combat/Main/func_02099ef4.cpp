@@ -19,7 +19,7 @@ struct Struct_02109a54 {
     short unknown_16_[3];
 };
 
-extern struct Struct_02109a54 data_02109a54[];
+extern struct Struct_02109a54 gWeaponPlacements_02109a54[];
 
 // USA: func_02099ef4
 extern "C" ARM int func_02099ef4(struct Struct_02099ef4* arg0) {
@@ -28,7 +28,7 @@ extern "C" ARM int func_02099ef4(struct Struct_02099ef4* arg0) {
     struct Struct_02099ef4* var2;
 
     var0 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var1 = &data_02109a54[var0];
+    var1 = &gWeaponPlacements_02109a54[var0];
     var1->unknown_0_ = (unsigned char)var0;
 
     var1->unknown_1_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 1)))->ToInt();

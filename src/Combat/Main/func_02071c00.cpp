@@ -28,7 +28,7 @@ struct Struct_02108d98_2 {
 };
 extern struct Struct_02108d98_2 gAlchemyRecipeScriptContext_02108d98;
 
-extern int data_020f0c78;
+extern int gAlchemyRecipeScriptOpcodes_020f0c78;
 
 // USA: LoadAlchemyRecipeList_02071c00
 extern "C" ARM int LoadAlchemyRecipeList_02071c00(int recipeList, int allocator, struct Struct_02013fb4* fileData, int fileSize) {
@@ -40,7 +40,7 @@ extern "C" ARM int LoadAlchemyRecipeList_02071c00(int recipeList, int allocator,
     gAlchemyRecipeScriptContext_02108d98.idFilterCount_0_ = 0;
 
     ((Script*)&runner)->Initialize();
-    ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0c78);
+    ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gAlchemyRecipeScriptOpcodes_020f0c78);
     ((Script*)&runner)->Load(fileData, fileSize);
     ((Script*)&runner)->Execute();
 }

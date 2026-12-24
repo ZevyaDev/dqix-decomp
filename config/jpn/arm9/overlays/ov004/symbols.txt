@@ -516,7 +516,7 @@ UpdateGrottoBossIntroTask_ov004_0216fa3c kind:function(arm,size=0xc) addr:0x0217
 EndGrottoBossIntroTask_ov004_0216fa48 kind:function(arm,size=0x2c) addr:0x021701d8
 func_ov004_0216fa74 kind:function(arm,size=0x8) addr:0x02170204
 gWardrobeSortLabelStringIds_ov004_0216fa7c kind:data(any) addr:0x0217020c
-data_ov004_0216fa80 kind:data(any) addr:0x02170210
+gWardrobeRedrawWindowIds_ov004_0216fa80 kind:data(any) addr:0x02170210
 gWardrobeMenuCallbacks_ov004_0216fa8c kind:data(any) addr:0x0217021c
 data_ov004_0216fadc kind:data(any) addr:0x02170268
 data_ov004_0217026c kind:data(any) addr:0x0217026c

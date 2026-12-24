@@ -32,10 +32,10 @@ struct Struct_ov000_02182cb4 {
 
 #define TIMERS(combatant) ((struct Struct_ov000_02157e1c*)(combatant)->currentStats_)
 
-extern Struct_ov000_02182cb4 data_ov000_02182cb4;
-extern Struct_ov000_02182cb4 data_ov000_02182cd4;
-extern float data_ov000_02182ad4[];
-extern float data_ov000_02182bd4[];
+extern Struct_ov000_02182cb4 gInitialWornOffCombatantIndices_ov000_02182cb4;
+extern Struct_ov000_02182cb4 gInitialCombatantIndices_ov000_02182cd4;
+extern float gHighEffectWearOffChances_ov000_02182ad4[];
+extern float gLowEffectWearOffChances_ov000_02182bd4[];
 
 extern "C" int CollectCombatantIndices_ov000_02153e40(struct Random* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void AddCombatantMessagesAction_ov000_0215cac8(struct Random* battle, short* combatantIndices, int combatantCount, short actionId,
@@ -57,10 +57,10 @@ static inline short inline_ov000_0215440c(short* arg0, int arg1) { return arg0[a
 
 // USA: UpdateRoundEndEffectWearOff_ov000_02157e1c
 extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* battle) {
-    Struct_ov000_02182cb4 wornOffTable = data_ov000_02182cb4;
+    Struct_ov000_02182cb4 wornOffTable = gInitialWornOffCombatantIndices_ov000_02182cb4;
     short* wornOffIndices = wornOffTable.combatantIndices_0_;
     short wornOffCount = 0;
-    Struct_ov000_02182cb4 combatantTable = data_ov000_02182cd4;
+    Struct_ov000_02182cb4 combatantTable = gInitialCombatantIndices_ov000_02182cd4;
     short* combatantIndices = combatantTable.combatantIndices_0_;
     int combatantCount = CollectCombatantIndices_ov000_02153e40(battle, combatantIndices, 16, 1);
     struct Struct_ov000_02157e1c* stats;
@@ -93,7 +93,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
             float focusPocusRoll = (float)NextRandomMax(battle, 100) / 100.0f;
             if (stats->focusPocusWearOffCount_8b_ != 0) {
                 stats->focusPocusWearOffCount_8b_--;
-                if (data_ov000_02182ad4[stats->focusPocusWearOffCount_8b_] > focusPocusRoll) {
+                if (gHighEffectWearOffChances_ov000_02182ad4[stats->focusPocusWearOffCount_8b_] > focusPocusRoll) {
                     stats->focusPocusWearOffCount_8b_ = 0;
                     ClearFocusPocus_02088b84((unsigned char*)combatant->currentStats_);
                     messageIdList[messageTotal] = 0x1c8;
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
             float rainstormRoll = (float)NextRandomMax(battle, 100) / 100.0f;
             if (stats->restorativeRainstormWearOffCount_8c_ != 0) {
                 stats->restorativeRainstormWearOffCount_8c_--;
-                if (data_ov000_02182ad4[stats->restorativeRainstormWearOffCount_8c_] > rainstormRoll) {
+                if (gHighEffectWearOffChances_ov000_02182ad4[stats->restorativeRainstormWearOffCount_8c_] > rainstormRoll) {
                     stats->restorativeRainstormWearOffCount_8c_ = 0;
                     ClearRestorativeRainstorm_02088bd4((unsigned char*)combatant->currentStats_);
                     messageIdList[messageTotal] = 0x24c;
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
             float knightWatchRoll = (float)NextRandomMax(battle, 100) / 100.0f;
             if (stats->knightWatchWearOffCount_9f_ != 0) {
                 stats->knightWatchWearOffCount_9f_--;
-                if (data_ov000_02182ad4[stats->knightWatchWearOffCount_9f_] > knightWatchRoll) {
+                if (gHighEffectWearOffChances_ov000_02182ad4[stats->knightWatchWearOffCount_9f_] > knightWatchRoll) {
                     stats->knightWatchWearOffCount_9f_ = 0;
                     func_02089194((unsigned char*)combatant->currentStats_);
                     messageIdList[messageTotal] = 0x249;
@@ -155,7 +155,7 @@ extern "C" ARM void UpdateRoundEndEffectWearOff_ov000_02157e1c(struct Random* ba
         if (func_ov000_02156b08(combatant)) {
             if (stats->soulAsylumWearOffCount_9d_ != 0) {
                 stats->soulAsylumWearOffCount_9d_--;
-                if (data_ov000_02182bd4[stats->soulAsylumWearOffCount_9d_] > soulAsylumRoll) {
+                if (gLowEffectWearOffChances_ov000_02182bd4[stats->soulAsylumWearOffCount_9d_] > soulAsylumRoll) {
                     stats->soulAsylumWearOffCount_9d_ = 0;
                     ClearSoulAsylum_020890a4((unsigned char*)combatant->currentStats_);
                     messageIdList[messageTotal] = 0x1c6;

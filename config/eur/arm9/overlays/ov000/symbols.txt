@@ -832,7 +832,7 @@ gInitialCharmEffectTable_ov000_02182aa0 kind:data(any) addr:0x02182aa0
 gEarlyTurnOrderClasses_ov000_02182aac kind:data(any) addr:0x02182aac
 gCounterAttackOddsByVocation_ov000_02182ab8 kind:data(any) addr:0x02182ab8
 gExtraAttackOddsByVocation_ov000_02182ac5 kind:data(any) addr:0x02182ac5
-data_ov000_02182ad4 kind:data(any) addr:0x02182ad4
+gHighEffectWearOffChances_ov000_02182ad4 kind:data(any) addr:0x02182ad4
 data_ov000_02182ae4 kind:data(any) addr:0x02182ae4
 gInitialPickedTargetIndices_ov000_02182af4 kind:data(any) addr:0x02182af4
 data_ov000_02182b04 kind:data(any) addr:0x02182b04
@@ -848,7 +848,7 @@ gInitialSideCombatantIndices_ov000_02182b94 kind:data(any) addr:0x02182b94
 data_ov000_02182ba4 kind:data(any) addr:0x02182ba4
 gInitialSideCombatantIndices_ov000_02182bb4 kind:data(any) addr:0x02182bb4
 data_ov000_02182bc4 kind:data(any) addr:0x02182bc4
-data_ov000_02182bd4 kind:data(any) addr:0x02182bd4
+gLowEffectWearOffChances_ov000_02182bd4 kind:data(any) addr:0x02182bd4
 @892 kind:data(any) addr:0x02182be4 local
 sSleepChance$893 kind:data(any) addr:0x02182bf4 local
 gFleeChanceTable_ov000_02182c04 kind:data(any) addr:0x02182c04
@@ -862,8 +862,8 @@ gInitialPartyCombatantIndices_ov000_02182c74 kind:data(any) addr:0x02182c74
 data_ov000_02182c84 kind:data(any) addr:0x02182c84
 gInitialCandidateCombatantIndices_ov000_02182c94 kind:data(any) addr:0x02182c94
 gInitialTargetWeights_ov000_02182ca4 kind:data(any) addr:0x02182ca4
-data_ov000_02182cb4 kind:data(any) addr:0x02182cb4
-data_ov000_02182cd4 kind:data(any) addr:0x02182cd4
+gInitialWornOffCombatantIndices_ov000_02182cb4 kind:data(any) addr:0x02182cb4
+gInitialCombatantIndices_ov000_02182cd4 kind:data(any) addr:0x02182cd4
 data_ov000_02182cf4 kind:data(any) addr:0x02182cf4
 gInitialCombatantIndices_ov000_02182d14 kind:data(any) addr:0x02182d14
 data_ov000_02182d34 kind:data(any) addr:0x02182d34
@@ -880,7 +880,7 @@ data_ov000_02182ff8 kind:data(any) addr:0x02182ff8
 data_ov000_02183010 kind:data(any) addr:0x02183010
 data_ov000_02183014 kind:data(any) addr:0x02183014
 data_ov000_02183018 kind:data(any) addr:0x02183018
-data_ov000_02183028 kind:data(any) addr:0x02183028
+gTargetArrowModelFileNumbers_ov000_02183028 kind:data(any) addr:0x02183028
 data_ov000_02183034 kind:data(any) addr:0x02183034
 data_ov000_02183070 kind:data(any) addr:0x02183070
 data_ov000_021830b4 kind:data(any) addr:0x021830b4
@@ -895,7 +895,7 @@ data_ov000_02183118 kind:data(any) addr:0x02183118
 gPartyLineupFacingTable_ov000_02183158 kind:data(any) addr:0x02183158
 data_ov000_02183198 kind:data(any) addr:0x02183198
 data_ov000_021831d8 kind:data(any) addr:0x021831d8
-data_ov000_02183218 kind:data(any) addr:0x02183218
+gDefaultPartyOrder_ov000_02183218 kind:data(any) addr:0x02183218
 gBattleEffectResourceIds_ov000_0218321c kind:data(any) addr:0x0218321c
 gBattleCameraYawSpeedTable_ov000_0218323c kind:data(any) addr:0x0218323c
 data_ov000_02183244 kind:data(any) addr:0x02183244
@@ -967,7 +967,7 @@ data_ov000_021838c8 kind:data(any) addr:0x021838c8
 gDamageAnimationName_ov000_021838d8 kind:data(any) addr:0x021838d8
 gStartAnimationName_ov000_021838df kind:data(any) addr:0x021838df
 data_ov000_021838e8 kind:data(any) addr:0x021838e8
-data_ov000_021838fc kind:data(any) addr:0x021838fc
+gBattleHitEffectIds_ov000_021838fc kind:data(any) addr:0x021838fc
 gBattleHitEffectFileNameTable_ov000_02183910 kind:data(any) addr:0x02183910
 data_ov000_02183960 kind:data(any) addr:0x02183960
 data_ov000_02183976 kind:data(any) addr:0x02183976
@@ -1020,8 +1020,8 @@ gEnemyStatusMessagePath_ov000_02184070 kind:data(any) addr:0x02184070
 gEnemyStatusMessageFileName_ov000_0218408a kind:data(any) addr:0x0218408a
 gObjectIndexCollectors_ov000_0218409c kind:data(any) addr:0x0218409c
 data_ov000_02184184 kind:data(any) addr:0x02184184
-data_ov000_02184186 kind:data(any) addr:0x02184186
-data_ov000_02184188 kind:data(any) addr:0x02184188
+gComboChainLevelTwoSpriteSuffix_ov000_02184186 kind:data(any) addr:0x02184186
+gComboChainLevelThreeSpriteSuffix_ov000_02184188 kind:data(any) addr:0x02184188
 gComboLineSpriteSuffix_ov000_0218418a kind:data(any) addr:0x0218418a
 gComboTimesSignSpriteSuffix_ov000_02184190 kind:data(any) addr:0x02184190
 gComboMultiplierOnePointTwoSpriteSuffix_ov000_02184193 kind:data(any) addr:0x02184193

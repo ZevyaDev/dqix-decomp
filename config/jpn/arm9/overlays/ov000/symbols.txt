@@ -839,7 +839,7 @@ gInitialCharmEffectTable_ov000_02182aa0 kind:data(any) addr:0x02183b58
 gEarlyTurnOrderClasses_ov000_02182aac kind:data(any) addr:0x02183b64
 gCounterAttackOddsByVocation_ov000_02182ab8 kind:data(any) addr:0x02183b70
 gExtraAttackOddsByVocation_ov000_02182ac5 kind:data(any) addr:0x02183b7d
-data_ov000_02182ad4 kind:data(any) addr:0x02183b8c
+gHighEffectWearOffChances_ov000_02182ad4 kind:data(any) addr:0x02183b8c
 data_ov000_02182ae4 kind:data(any) addr:0x02183b9c
 gInitialPickedTargetIndices_ov000_02182af4 kind:data(any) addr:0x02183bac
 data_ov000_02182b04 kind:data(any) addr:0x02183bbc
@@ -855,7 +855,7 @@ gInitialSideCombatantIndices_ov000_02182b94 kind:data(any) addr:0x02183c4c
 data_ov000_02182ba4 kind:data(any) addr:0x02183c5c
 gInitialSideCombatantIndices_ov000_02182bb4 kind:data(any) addr:0x02183c6c
 data_ov000_02182bc4 kind:data(any) addr:0x02183c7c
-data_ov000_02182bd4 kind:data(any) addr:0x02183c8c
+gLowEffectWearOffChances_ov000_02182bd4 kind:data(any) addr:0x02183c8c
 @892 kind:data(any) addr:0x02183c9c local
 sSleepChance$893 kind:data(any) addr:0x02183cac local
 gFleeChanceTable_ov000_02182c04 kind:data(any) addr:0x02183cbc
@@ -869,8 +869,8 @@ gInitialPartyCombatantIndices_ov000_02182c74 kind:data(any) addr:0x02183d2c
 data_ov000_02182c84 kind:data(any) addr:0x02183d3c
 gInitialCandidateCombatantIndices_ov000_02182c94 kind:data(any) addr:0x02183d4c
 gInitialTargetWeights_ov000_02182ca4 kind:data(any) addr:0x02183d5c
-data_ov000_02182cb4 kind:data(any) addr:0x02183d6c
-data_ov000_02182cd4 kind:data(any) addr:0x02183d8c
+gInitialWornOffCombatantIndices_ov000_02182cb4 kind:data(any) addr:0x02183d6c
+gInitialCombatantIndices_ov000_02182cd4 kind:data(any) addr:0x02183d8c
 data_ov000_02182cf4 kind:data(any) addr:0x02183dac
 gInitialCombatantIndices_ov000_02182d14 kind:data(any) addr:0x02183dcc
 data_ov000_02182d34 kind:data(any) addr:0x02183dec
@@ -887,7 +887,7 @@ data_ov000_021840b0 kind:data(any) addr:0x021840b0
 data_ov000_021840c8 kind:data(any) addr:0x021840c8
 data_ov000_021840cc kind:data(any) addr:0x021840cc
 data_ov000_02183018 kind:data(any) addr:0x021840d0
-data_ov000_02183028 kind:data(any) addr:0x021840e0
+gTargetArrowModelFileNumbers_ov000_02183028 kind:data(any) addr:0x021840e0
 data_ov000_02183034 kind:data(any) addr:0x021840ec
 data_ov000_0218411c kind:data(any) addr:0x0218411c
 data_ov000_021830b4 kind:data(any) addr:0x02184160
@@ -902,7 +902,7 @@ data_ov000_02183118 kind:data(any) addr:0x021841c4
 gPartyLineupFacingTable_ov000_02183158 kind:data(any) addr:0x02184204
 data_ov000_02184244 kind:data(any) addr:0x02184244
 data_ov000_02184284 kind:data(any) addr:0x02184284
-data_ov000_02183218 kind:data(any) addr:0x021842c4
+gDefaultPartyOrder_ov000_02183218 kind:data(any) addr:0x021842c4
 gBattleEffectResourceIds_ov000_0218321c kind:data(any) addr:0x021842c8
 gBattleCameraYawSpeedTable_ov000_0218323c kind:data(any) addr:0x021842e8
 data_ov000_02183244 kind:data(any) addr:0x021842f0
@@ -974,7 +974,7 @@ data_ov000_021838c8 kind:data(any) addr:0x02184a08
 gDamageAnimationName_ov000_021838d8 kind:data(any) addr:0x02184a18
 gStartAnimationName_ov000_021838df kind:data(any) addr:0x02184a1f
 data_ov000_021838e8 kind:data(any) addr:0x02184a28
-data_ov000_021838fc kind:data(any) addr:0x02184a3c
+gBattleHitEffectIds_ov000_021838fc kind:data(any) addr:0x02184a3c
 gBattleHitEffectFileNameTable_ov000_02183910 kind:data(any) addr:0x02184a50
 data_ov000_02183960 kind:data(any) addr:0x02184aa0
 data_ov000_02183976 kind:data(any) addr:0x02184ab6

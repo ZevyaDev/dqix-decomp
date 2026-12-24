@@ -11,10 +11,10 @@ extern "C" void AllocateQuestMessages_0208d8ec(struct Struct_0208d550_2* questMe
 // USA: RunAllocateQuestMessagesCommand_0208d550
 extern "C" ARM int RunAllocateQuestMessagesCommand_0208d550(struct Struct_0201c1c8* params) {
     short messageCount = (short)((Script::Parameter*)params)->ToInt();
-    if (data_02108fc0.pQuestMessages_4_->questNumberCount_c_ != 0) {
-        AllocateQuestMessages_0208d8ec((struct Struct_0208d550_2*)data_02108fc0.pQuestMessages_4_, data_02108fc0.pAllocator_0_, data_02108fc0.pQuestMessages_4_->questNumberCount_c_);
+    if (gQuestMessageScriptContext_02108fc0.pQuestMessages_4_->questNumberCount_c_ != 0) {
+        AllocateQuestMessages_0208d8ec((struct Struct_0208d550_2*)gQuestMessageScriptContext_02108fc0.pQuestMessages_4_, gQuestMessageScriptContext_02108fc0.pAllocator_0_, gQuestMessageScriptContext_02108fc0.pQuestMessages_4_->questNumberCount_c_);
     } else {
-        AllocateQuestMessages_0208d8ec((struct Struct_0208d550_2*)data_02108fc0.pQuestMessages_4_, data_02108fc0.pAllocator_0_, messageCount);
+        AllocateQuestMessages_0208d8ec((struct Struct_0208d550_2*)gQuestMessageScriptContext_02108fc0.pQuestMessages_4_, gQuestMessageScriptContext_02108fc0.pAllocator_0_, messageCount);
     }
     return 1;
 }

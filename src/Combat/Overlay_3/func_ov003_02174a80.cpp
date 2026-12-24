@@ -137,17 +137,17 @@ extern "C" void func_ov003_02176798(void*);
 
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern char data_ov003_0217fab4[];
-extern char data_ov003_02180af4[];
-extern char data_ov003_02180b10[];
-extern char data_ov003_02180b2c[];
+extern char gShopItemCategories_ov003_0217fab4[];
+extern char gShopTablePath_ov003_02180af4[];
+extern char gShopStringPathFormat_ov003_02180b10[];
+extern char gShopStringFileNameFormat_ov003_02180b2c[];
 extern const unsigned char data_ov003_0217fa94[];
-extern const unsigned char data_ov003_0217fa90[];
-extern char data_ov003_02180b3f[];
-extern char data_ov003_02180b55[];
-extern char data_ov003_02180b6f[];
-extern char data_ov003_02180b77[];
-extern char data_ov003_02180b8d[];
+extern const unsigned char gShopBGPriorities_ov003_0217fa90[];
+extern char gShopBGPath_ov003_02180b3f[];
+extern char gShopMenuLayoutPath_ov003_02180b55[];
+extern char gShopMenuLayoutFileNamePrefix_ov003_02180b6f[];
+extern char gShopSpritePath_ov003_02180b77[];
+extern char gShopSpriteFileName_ov003_02180b8d[];
 
 // USA: LoadShop_ov003_02174a80
 extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
@@ -173,7 +173,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             SafeAllocator* allocator = &shop->pAllocators_4_->allocators_0_[0];
             allocator->Reset();
             func_020de848((char*)shop + Enum_ov003_02174a80_2164);
-            LoadItemTableByCategories_020dea64((char*)shop + Enum_ov003_02174a80_2164, allocator, fileData, fileSize, data_ov003_0217fab4, 9);
+            LoadItemTableByCategories_020dea64((char*)shop + Enum_ov003_02174a80_2164, allocator, fileData, fileSize, gShopItemCategories_ov003_0217fab4, 9);
             backgroundLoader->RemoveTask(shop->loadTaskId_fec_);
             shop->loadTaskId_fec_ = -1;
             shop->step_103f_++;
@@ -181,7 +181,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
     }
 
     if (shop->step_103f_ == 2) {
-        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFile(data_ov003_02180af4, 0);
+        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFile(gShopTablePath_ov003_02180af4, 0);
         shop->step_103f_++;
     } else if (shop->step_103f_ == 3) {
         if (backgroundLoader->GetTaskStatus(shop->loadTaskId_fec_)) {
@@ -232,8 +232,8 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
 #if defined(jpn)
             ((StringList*)((char*)shop + 0xc))->LoadFromFileEXT((SafeAllocator*)(&allocatorsForShopData->allocators_0_[1]), (const char*)(data_ov003_0217ed74), (const char*)(0), (short)(shop->stringFileNumber_86e_ - 1), -1);
 #else
-            sprintf(filename, data_ov003_02180b10, shop->stringFileNumber_86e_ - 1);
-            sprintf(innerFilename, data_ov003_02180b2c, shop->stringFileNumber_86e_ - 1);
+            sprintf(filename, gShopStringPathFormat_ov003_02180b10, shop->stringFileNumber_86e_ - 1);
+            sprintf(innerFilename, gShopStringFileNameFormat_ov003_02180b2c, shop->stringFileNumber_86e_ - 1);
             ((StringList*)((char*)shop + 0xc))->LoadFromFileEXT((SafeAllocator*)(&allocatorsForShopData->allocators_0_[1]), (const char*)(filename), (const char*)(innerFilename), 0, -1);
 #endif
         }
@@ -251,7 +251,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
             bgLayer->isSubScreen_1c_0_ = 0;
             bgLayer->bgIndex_1c_4_ = data_ov003_0217fa94[i];
-            ((BGLayer*)(bgLayer))->SetPriority(data_ov003_0217fa90[i]);
+            ((BGLayer*)(bgLayer))->SetPriority(gShopBGPriorities_ov003_0217fa90[i]);
             ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&allocators->allocators_0_[4]));
             ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
         }
@@ -260,7 +260,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
         BG2CNT = (BG2CNT & 0x43) | 0x1e00;
         BG3CNT = (BG3CNT & 0x43) | 0x308 | 0x1c00;
         ColorEffect_ConfigureAlphaBlend(0x4000050, 2, 1, 10, 6);
-        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFile(data_ov003_02180b3f, 0);
+        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFile(gShopBGPath_ov003_02180b3f, 0);
         shop->step_103f_++;
     } else if (shop->step_103f_ == 6) {
         if (backgroundLoader->GetTaskStatus(shop->loadTaskId_fec_)) {
@@ -305,7 +305,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
 #if defined(jpn)
         func_02080654(shop->pMenuLayout_89c_, &allocatorsForMenuLayout->allocators_0_[5], data_ov003_0217eda8);
 #else
-        func_0207f914((Struct_0207f914*)shop->pMenuLayout_89c_, (int)&allocatorsForMenuLayout->allocators_0_[5], (int)data_ov003_02180b55, (int)data_ov003_02180b6f);
+        func_0207f914((Struct_0207f914*)shop->pMenuLayout_89c_, (int)&allocatorsForMenuLayout->allocators_0_[5], (int)gShopMenuLayoutPath_ov003_02180b55, (int)gShopMenuLayoutFileNamePrefix_ov003_02180b6f);
 #endif
         shop->step_103f_++;
     } else if (shop->step_103f_ == 8) {
@@ -345,7 +345,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
 #if defined(jpn)
         shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFile(data_ov003_0217edc6, 0);
 #else
-        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFileInGP2(data_ov003_02180b77, data_ov003_02180b8d, 0);
+        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFileInGP2(gShopSpritePath_ov003_02180b77, gShopSpriteFileName_ov003_02180b8d, 0);
 #endif
         shop->step_103f_++;
     } else if (shop->step_103f_ == 10) {

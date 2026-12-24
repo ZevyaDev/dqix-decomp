@@ -4,7 +4,7 @@
 struct Struct_02013fb4;
 
 extern int gMapListZoneId_020ef2bc;
-extern Script::OpcodeLookupEntry data_020ef2c0[];
+extern Script::OpcodeLookupEntry gMapListScriptOpcodes_020ef2c0[];
 
 struct Struct_020fdc14_5 {
     int unknown_0_;
@@ -19,7 +19,7 @@ extern "C" ARM void RunMapListScript_0201c724(int zoneId, void* mapListRecord, s
     gMapListScriptContext_020fdc14.pMapListRecord_4_ = mapListRecord;
     gMapListZoneId_020ef2bc = zoneId;
     runner.Initialize();
-    runner.SetOpcodeLookup(data_020ef2c0);
+    runner.SetOpcodeLookup(gMapListScriptOpcodes_020ef2c0);
     runner.Load(fileData, fileSize);
     runner.Execute();
     gMapListScriptContext_020fdc14.pMapListRecord_4_ = 0;

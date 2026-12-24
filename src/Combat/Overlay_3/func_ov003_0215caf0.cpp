@@ -50,12 +50,12 @@ struct Struct_ov003_0215caf0_2 {
     unsigned char bgIndex_1c_4_ : 4;
 };
 
-extern char data_ov003_0217febc[];
-extern char data_ov003_0217fed6[];
-extern char data_ov003_0217fee7[];
-extern char data_ov003_0217ff02[];
-extern char data_ov003_0217ff14[];
-extern char data_ov003_0217ff27[];
+extern char gQuestersRestInnStringPath_ov003_0217febc[];
+extern char gQuestersRestInnStringFileName_ov003_0217fed6[];
+extern char gInnStringPathFormat_ov003_0217fee7[];
+extern char gInnStringFileNameFormat_ov003_0217ff02[];
+extern char gTopMenuBGPath_ov003_0217ff14[];
+extern char gInnSpritePath_ov003_0217ff27[];
 extern struct Struct_ov003_0217e0a8 gInnBGLayerSettings_ov003_0217f3a8;
 
 #if defined(jpn)
@@ -115,15 +115,15 @@ extern "C" ARM void UpdateInnLoad_ov003_0215caf0(char *inn) {
         __clear(gp2, 0x40);
         __clear(innerFile, 0x18);
         if (U8(0x3f0) != 0) {
-            strcpy(gp2, data_ov003_0217febc);
-            strcpy(innerFile, data_ov003_0217fed6);
+            strcpy(gp2, gQuestersRestInnStringPath_ov003_0217febc);
+            strcpy(innerFile, gQuestersRestInnStringFileName_ov003_0217fed6);
         } else {
-            sprintf(gp2, data_ov003_0217fee7, innIndex);
-            sprintf(innerFile, data_ov003_0217ff02, innIndex);
+            sprintf(gp2, gInnStringPathFormat_ov003_0217fee7, innIndex);
+            sprintf(innerFile, gInnStringFileNameFormat_ov003_0217ff02, innIndex);
         }
         ((int *) S32(0x3b4))[0] = backgroundLoader->QueueLoadFileInGP2(gp2, innerFile, 0);
-        ((int *) S32(0x3b4))[1] = backgroundLoader->QueueLoadFile(data_ov003_0217ff14, 0);
-        ((int *) S32(0x3b4))[2] = backgroundLoader->QueueLoadFile(data_ov003_0217ff27, 0);
+        ((int *) S32(0x3b4))[1] = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov003_0217ff14, 0);
+        ((int *) S32(0x3b4))[2] = backgroundLoader->QueueLoadFile(gInnSpritePath_ov003_0217ff27, 0);
 #endif
         U8(0x3b8)               = U8(0x3b8) + 1;
     }

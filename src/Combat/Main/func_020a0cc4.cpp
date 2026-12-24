@@ -20,7 +20,7 @@ extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 struct Struct_020a0cc4;
 
 extern struct AllocatorTypeB_02114e20 gMainHeap_02114e20;
-extern void* data_02109d90;
+extern void* gROMFileTables_02109d90;
 extern const char gROMSignature_020f18e8[];
 
 // USA: ReleaseFileTablesForSpace_020a0cc4
@@ -29,7 +29,7 @@ extern "C" ARM int ReleaseFileTablesForSpace_020a0cc4(int neededSize) {
         unsigned int maxAllocation = GetMaxPossibleAllocation_02012dd0(&gMainHeap_02114e20);
         if (maxAllocation >= neededSize) goto fail;
     }
-    if (data_02109d90 == NULL) goto fail;
+    if (gROMFileTables_02109d90 == NULL) goto fail;
 
     {
         int backgroundLoader = (int)BackgroundLoader::GetInstance();
@@ -38,8 +38,8 @@ extern "C" ARM int ReleaseFileTablesForSpace_020a0cc4(int neededSize) {
         }
 
         NitroHandle_ReleaseFileTables(NitroHandle_FindBySignature(gROMSignature_020f18e8, 3));
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, data_02109d90);
-        data_02109d90 = NULL;
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, gROMFileTables_02109d90);
+        gROMFileTables_02109d90 = NULL;
 
         if (backgroundLoader != 0) {
             ((BackgroundLoader*)((struct Struct_020a0cc4*)backgroundLoader))->RemoveLock();

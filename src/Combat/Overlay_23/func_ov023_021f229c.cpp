@@ -7,7 +7,7 @@
 extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void* memset(void* arg0, int arg1, int arg2);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern char data_ov023_021fe144;
+extern char gStringFormat_ov023_021fe144;
 
 struct Struct_ov023_021f229c { int unknown_0_; int pText_4_; int pNext_8_; };
 
@@ -37,5 +37,5 @@ extern "C" ARM void CopyAccoladeEntry_ov023_021f229c(Struct_ov023_021f229c_2* en
 #else
     memset(entry->textBuffer_44_, 0, 0x200);
 #endif
-    sprintf(entry->textBuffer_44_ + func_020d2ff0(entry->textBuffer_44_), &data_ov023_021fe144, text);
+    sprintf(entry->textBuffer_44_ + func_020d2ff0(entry->textBuffer_44_), &gStringFormat_ov023_021fe144, text);
 }

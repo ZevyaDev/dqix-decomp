@@ -123,8 +123,8 @@ extern "C" void func_ov017_021bbbf8(void*, unsigned short);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_ov017_021a92a0(Struct_ov017_021a86d0* arg0);
 
-extern char data_ov017_021d77f0[];
-extern char data_ov017_021d780a[];
+extern char gStarflightStringPath_ov017_021d77f0[];
+extern char gStarflightStringFileName_ov017_021d780a[];
 extern char gMainHeap_02114e20[];
 extern char gSoundEffectManager_02108760[];
 
@@ -176,7 +176,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
 #if defined(jpn)
             task->loadTaskId_28_ = ((BackgroundLoader*)BackgroundLoader::GetInstance())->QueueLoadFile(data_ov017_021d7c0c, (SafeAllocator*)NULL);
 #else
-            task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d77f0, data_ov017_021d780a, NULL);
+            task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gStarflightStringPath_ov017_021d77f0, gStarflightStringFileName_ov017_021d780a, NULL);
 #endif
             ((SafeAllocator*)task->allocator_264_)->CreateTypeA(AllocateRoundedSize_02012d88((AllocatorUnion*)gMainHeap_02114e20, Enum_ov017_021a86d0_5120), Enum_ov017_021a86d0_5120);
             task->step_8_ = 1;

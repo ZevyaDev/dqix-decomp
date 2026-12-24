@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 extern "C" int FreeAndClearPointer_ov031_0223cf70(void*);
-extern void* data_ov031_02250bf4;
+extern void* gPageTitleScreenData_ov031_02250bf4;
 
 // USA: func_ov031_02223984
 extern "C" ARM int func_ov031_02223984(void) {
-    return FreeAndClearPointer_ov031_0223cf70(&data_ov031_02250bf4);
+    return FreeAndClearPointer_ov031_0223cf70(&gPageTitleScreenData_ov031_02250bf4);
 }

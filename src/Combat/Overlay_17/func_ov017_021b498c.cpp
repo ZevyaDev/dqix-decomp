@@ -17,7 +17,7 @@ struct Struct_02028104;
 extern "C" void LoadNodeGraph_02028104(struct Struct_02028104* graph, int allocator, int code, int length);
 extern "C" void func_02028214(void* arg0, int arg1);
 
-extern char data_ov017_021d7b4f;
+extern char gNodeGraphExtension_ov017_021d7b4f;
 extern char gZoneMonsterIdsScriptPath_ov017_021d7b3a;
 
 struct Struct_ov017_021b498c {
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov017_021b498c(struct Struct_ov017_021b498c* arg0) {
         if (var2 != 0) {
             unsigned int var3;
             const void* var4;
-            FindFilesInNarcBySubstring((const void*)var2, &data_ov017_021d7b4f, &var4, &var3, 1);
+            FindFilesInNarcBySubstring((const void*)var2, &gNodeGraphExtension_ov017_021d7b4f, &var4, &var3, 1);
             if (var4 != 0) {
                 char* var5 = (char*)arg0->unknown_8_;
                 ResetNodeGraph_020280b0((struct Struct_0201a300_5*)(var5 + Enum_ov017_021b498c_24));

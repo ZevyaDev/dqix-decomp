@@ -103,7 +103,7 @@ extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" void SetTextWindowVisible_0205def8(Struct_ov002_02155960_3*, int, int);
 extern "C" void SetTextWindowPalette_0205deb4(Struct_ov002_02155960_2*, int, int);
 extern "C" void func_ov002_0215bba8(Struct_ov002_02155960_7*);
-extern unsigned int data_ov002_0216d3a8;
+extern unsigned int gIsFieldMenuWindowUpdateMethodsInitialized_ov002_0216d3a8;
 extern Type_ov002_02155960 gNullMemberFunctionPointer_020e6d5c;
 extern Type_ov002_02155960 gFieldMenuWindowUpdateMethods_ov002_0216cd74[RG(44, 47)];
 
@@ -158,7 +158,7 @@ extern "C" ARM int UpdateFieldMenu_ov002_02155960(Struct_ov002_02155960_7* menu,
     menu->isLinkedRedrawPending_1bcc_ = 0;
     if (menu->activeWindowId_1bb8_ == RG(0x26, 0x29) && messageWindow->isOpen_998_ != 0 && messageWindow->messageState_9a0_ == 5)
         return 0;
-    if ((data_ov002_0216d3a8 & 1) == 0) {
+    if ((gIsFieldMenuWindowUpdateMethodsInitialized_ov002_0216d3a8 & 1) == 0) {
         Type_ov002_02155960 nullHandler = gNullMemberFunctionPointer_020e6d5c;
 #if defined(jpn)
         gFieldMenuWindowUpdateMethods_ov002_0216cd74[6] = nullHandler;
@@ -188,7 +188,7 @@ extern "C" ARM int UpdateFieldMenu_ov002_02155960(Struct_ov002_02155960_7* menu,
         gFieldMenuWindowUpdateMethods_ov002_0216cd74[41] = nullHandler;
         gFieldMenuWindowUpdateMethods_ov002_0216cd74[43] = nullHandler;
 #endif
-        data_ov002_0216d3a8 |= 1;
+        gIsFieldMenuWindowUpdateMethodsInitialized_ov002_0216d3a8 |= 1;
     }
     if (gFieldMenuWindowUpdateMethods_ov002_0216cd74[menu->activeWindowId_1bb8_] == 0)
         return (menu->flags_247c_ & 1) == 0;

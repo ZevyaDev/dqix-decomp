@@ -181,11 +181,11 @@ extern "C" int func_ov004_0216aa70(SafeAllocator* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern int gMusicManager_02109bf4;
-extern char data_ov017_021d7f00[];
-extern char data_ov017_021d7f07[];
-extern char data_ov017_021d7f12[];
-extern char data_ov017_021d7f19[];
-extern char data_ov017_021d7f22[];
+extern char gWardrobeMenuFileName_ov017_021d7f00[];
+extern char gItemListMenuFileName_ov017_021d7f07[];
+extern char gAccoladesMenuFileName_ov017_021d7f12[];
+extern char gQuestListMenuFileName_ov017_021d7f19[];
+extern char gPalsPastAndPresentMenuFileName_ov017_021d7f22[];
 
 #define POWCNT1 (*(volatile unsigned short*)0x04000304)
 
@@ -404,10 +404,10 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
             PrependToQueue_020469f8(queue, node);
             return;
         case 2:
-            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 1, data_ov017_021d7f00, (void*)SetupWardrobeMenu_ov004_0215502c);
+            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 1, gWardrobeMenuFileName_ov017_021d7f00, (void*)SetupWardrobeMenu_ov004_0215502c);
             return;
         case 3:
-            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 2, data_ov017_021d7f07, (void*)SetupItemListMenu_ov004_021560b0);
+            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 2, gItemListMenuFileName_ov017_021d7f07, (void*)SetupItemListMenu_ov004_021560b0);
             return;
         case 4:
             ResetBattleRecordsTask_ov017_021c0820((Struct_ov017_021c0580*)recordsMenu);
@@ -418,13 +418,13 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
             PrependToQueue_020469f8(queue, node);
             return;
         case 5:
-            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 4, data_ov017_021d7f12, (void*)SetupAccoladesMenu_ov004_02156dc8);
+            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 4, gAccoladesMenuFileName_ov017_021d7f12, (void*)SetupAccoladesMenu_ov004_02156dc8);
             return;
         case 6:
-            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 5, data_ov017_021d7f19, (void*)SetupQuestListMenu_ov004_021677b4);
+            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 5, gQuestListMenuFileName_ov017_021d7f19, (void*)SetupQuestListMenu_ov004_021677b4);
             return;
         case 7:
-            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 6, data_ov017_021d7f22, (void*)func_ov004_0216aa70);
+            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 6, gPalsPastAndPresentMenuFileName_ov017_021d7f22, (void*)func_ov004_0216aa70);
             return;
         case 0: {
             SetMainBrightness(gameResources, 0, 0xf);

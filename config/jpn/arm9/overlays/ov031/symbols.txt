@@ -2068,15 +2068,15 @@ data_ov031_02248e88 kind:data(any) addr:0x02249a7c
 gAccessPointSecurityIconSpriteIds_ov031_02248eac kind:data(any) addr:0x02249aa0
 data_ov031_02248eb0 kind:data(any) addr:0x02249aa4
 gTextEntryMessageIds_ov031_02248eb4 kind:data(any) addr:0x02249aa8
-data_ov031_02248ecc kind:data(any) addr:0x02249ac0
+gTextEntryCursorRowYPositions_ov031_02248ecc kind:data(any) addr:0x02249ac0
 data_ov031_02248ed0 kind:data(any) addr:0x02249ac4
 gAddressEntryPageParameters_ov031_02248ee0 kind:data(any) addr:0x02249ad4
 data_ov031_02248ef8 kind:data(any) addr:0x02249aec
 gEnteredAddressStoreProcs_ov031_02248f0c kind:data(any) addr:0x02249b00
 data_ov031_02248f20 kind:data(any) addr:0x02249b14
 data_ov031_02248f2c kind:data(any) addr:0x02249b20
-data_ov031_02248f3c kind:data(any) addr:0x02249b30
-data_ov031_02248f3e kind:data(any) addr:0x02249b32
+gConnectionErrorCodeXPositions_ov031_02248f3c kind:data(any) addr:0x02249b30
+gConnectionErrorCodeYPositions_ov031_02248f3e kind:data(any) addr:0x02249b32
 gConnectionSettingsChosenButtonPaletteNumbers_ov031_02248f58 kind:data(any) addr:0x02249b4c
 data_ov031_02248f5c kind:data(any) addr:0x02249b50
 data_ov031_02248f60 kind:data(any) addr:0x02249b54
@@ -2092,7 +2092,7 @@ data_ov031_02248fea kind:data(any) addr:0x02249bde
 gConnectionSettingsCursorPositions_ov031_02249002 kind:data(any) addr:0x02249bf6
 data_ov031_02249004 kind:data(any) addr:0x02249bf8
 data_ov031_02249006 kind:data(any) addr:0x02249bfa
-data_ov031_02249034 kind:data(any) addr:0x02249c28
+gConnectionNumberDigitPositions_ov031_02249034 kind:data(any) addr:0x02249c28
 gConnectionSettingsRowItems_ov031_0224903c kind:data(any) addr:0x02249c30
 data_ov031_02249048 kind:data(any) addr:0x02249c3c
 gConnectionSettingsItemRows_ov031_02249054 kind:data(any) addr:0x02249c48
@@ -2136,7 +2136,7 @@ data_ov031_022492ea kind:data(any) addr:0x02249ede
 data_ov031_022492f4 kind:data(any) addr:0x02249ee8
 data_ov031_022492f5 kind:data(any) addr:0x02249ee9
 gDialogButtonSpriteIds_ov031_022492fe kind:data(any) addr:0x02249ef2
-data_ov031_02249308 kind:data(any) addr:0x02249efc
+gDialogChoiceSizes_ov031_02249308 kind:data(any) addr:0x02249efc
 gDialogTextBoxSizes_ov031_0224931c kind:data(any) addr:0x02249f10
 data_ov031_0224931e kind:data(any) addr:0x02249f12
 gDialogWindowPositions_ov031_02249334 kind:data(any) addr:0x02249f28
@@ -2148,9 +2148,9 @@ data_ov031_02249366 kind:data(any) addr:0x02249f5a
 gDialogBackgroundSpriteIds_ov031_0224938c kind:data(any) addr:0x02249f80
 data_ov031_02249394 kind:data(any) addr:0x02249f88
 gUtilityArchiveName_ov031_0224939c kind:data(any) addr:0x02249f90
-data_ov031_022493a0 kind:data(any) addr:0x02249f94
+gBrightnessFadeModeTable_ov031_022493a0 kind:data(any) addr:0x02249f94
 gScreenTextLayerFirstCharacters_ov031_022493ac kind:data(any) addr:0x02249fa0
-data_ov031_022493b0 kind:data(any) addr:0x02249fa4
+gScreenTextLayerWidths_ov031_022493b0 kind:data(any) addr:0x02249fa4
 gScreenTextLayerHeights_ov031_022493b2 kind:data(any) addr:0x02249fa6
 gFullScreenTouchRect_ov031_022493b8 kind:data(any) addr:0x02249fac
 data_ov031_022493c0 kind:data(any) addr:0x02249fb4
@@ -2160,7 +2160,7 @@ data_ov031_02249418 kind:data(any) addr:0x0224a00c
 gListActionValue_ov031_02249424 kind:data(any) addr:0x0224a018
 gContentsActionValue_ov031_02249430 kind:data(any) addr:0x0224a024
 gDecimalPlaceValues64_ov031_02249440 kind:data(any) addr:0x0224a034
-data_ov031_022494c0 kind:data(any) addr:0x0224a0b4
+gMultipartBoundary_ov031_022494c0 kind:data(any) addr:0x0224a0b4
 data_ov031_022494d3 kind:data(any) addr:0x0224a0c7
 gFormDataDispositionHeaderPrefix_ov031_022494d8 kind:data(any) addr:0x0224a0cc
 gBinaryContentHeader_ov031_02249500 kind:data(any) addr:0x0224a0f4
@@ -2189,7 +2189,7 @@ data_ov031_0224a31c kind:data(any) addr:0x0224a31c
 data_ov031_0224a324 kind:data(any) addr:0x0224a324
 data_ov031_0224a330 kind:data(any) addr:0x0224a330
 data_ov031_0224a33c kind:data(any) addr:0x0224a33c
-data_ov031_02249748 kind:data(any) addr:0x0224a348
+gKeyDerivationFirstBlockSalt_ov031_02249748 kind:data(any) addr:0x0224a348
 gKeyDerivationMiddleBlockSalt_ov031_0224974c kind:data(any) addr:0x0224a34c
 gKeyDerivationLastBlockSalt_ov031_02249750 kind:data(any) addr:0x0224a350
 gServerHandshakeHashSalt_ov031_02249754 kind:data(any) addr:0x0224a354
@@ -2244,7 +2244,7 @@ gAccountCreateActionValue_ov031_02249c48 kind:data(any) addr:0x0224a848
 gActionKey_ov031_02249c54 kind:data(any) addr:0x0224a854
 gLoginActionValue_ov031_02249c5c kind:data(any) addr:0x0224a85c
 data_ov031_02249c64 kind:data(any) addr:0x0224a864
-data_ov031_02249c6c kind:data(any) addr:0x0224a86c
+gYesValue_ov031_02249c6c kind:data(any) addr:0x0224a86c
 data_ov031_02249c70 kind:data(any) addr:0x0224a870
 data_ov031_02249c78 kind:data(any) addr:0x0224a878
 gUserIdFormat_ov031_02249c84 kind:data(any) addr:0x0224a884
@@ -2271,7 +2271,7 @@ gSSIDKey_ov031_02249d48 kind:data(any) addr:0x0224a948
 gUserAgentFormat_ov031_02249d50 kind:data(any) addr:0x0224a950
 gUserAgentHeader_ov031_02249d68 kind:data(any) addr:0x0224a968
 gGameCodeHeader_ov031_02249d74 kind:data(any) addr:0x0224a974
-data_ov031_02249d84 kind:data(any) addr:0x0224a984
+gCertificateAuthorities_ov031_02249d84 kind:data(any) addr:0x0224a984
 gHTTPReceiveBufferAllocDebugLabel_ov031_02249db4 kind:data(any) addr:0x0224a9b4
 data_ov031_02249dcc kind:data(any) addr:0x0224a9cc
 gConnectionHeader_ov031_02249de4 kind:data(any) addr:0x0224a9e4
@@ -2294,8 +2294,8 @@ gBufferFreeDebugLabel_ov031_02249f00 kind:data(any) addr:0x0224ab00
 gGrownBufferAllocDebugLabel_ov031_02249f14 kind:data(any) addr:0x0224ab14
 gHTTPURLPrefix_ov031_02249f24 kind:data(any) addr:0x0224ab24
 gHTTPSURLPrefix_ov031_02249f2c kind:data(any) addr:0x0224ab2c
-data_ov031_02249f38 kind:data(any) addr:0x0224ab38
-data_ov031_02249f3c kind:data(any) addr:0x0224ab3c
+gURLPortSeparator_ov031_02249f38 kind:data(any) addr:0x0224ab38
+gURLPathSeparator_ov031_02249f3c kind:data(any) addr:0x0224ab3c
 gEntryLabelAllocDebugLabel_ov031_02249f40 kind:data(any) addr:0x0224ab40
 gEntryValueAllocDebugLabel_ov031_02249f60 kind:data(any) addr:0x0224ab60
 gEntryLabelFreeDebugLabel_ov031_02249f80 kind:data(any) addr:0x0224ab80
@@ -2308,7 +2308,7 @@ data_ov031_02249fd0 kind:data(any) addr:0x0224abd0
 data_ov031_02249fd4 kind:data(any) addr:0x0224abd4
 gArrayEntryLabelFreeDebugLabel_ov031_02249fd8 kind:data(any) addr:0x0224abd8
 gArrayEntryValueFreeDebugLabel_ov031_02249ff4 kind:data(any) addr:0x0224abf4
-data_ov031_0224a010 kind:data(any) addr:0x0224ac10
+gConnectionTestURL_ov031_0224a010 kind:data(any) addr:0x0224ac10
 data_ov031_0224ac14 kind:data(any) addr:0x0224ac14
 gConnectionTestAllocDebugLabel_ov031_0224a038 kind:data(any) addr:0x0224ac38
 data_ov031_0224a04c kind:data(any) addr:0x0224ac4c
@@ -2444,7 +2444,7 @@ data_ov031_0224b360 kind:data(any) addr:0x0224bf60
 data_ov031_0224bf78 kind:data(any) addr:0x0224bf78
 data_ov031_0224bf90 kind:data(any) addr:0x0224bf90
 data_ov031_0224bfa8 kind:data(any) addr:0x0224bfa8
-data_ov031_0224b3c0 kind:data(any) addr:0x0224bfc0
+gPageTitleMainBG1ScreenDataFileNames_ov031_0224b3c0 kind:data(any) addr:0x0224bfc0
 gPageTitleMainBG1CharacterDataFileName_ov031_0224b410 kind:data(any) addr:0x0224c010
 data_ov031_0224b424 kind:data(any) addr:0x0224c024
 data_ov031_0224b430 kind:data(any) addr:0x0224c030
@@ -2515,7 +2515,7 @@ gConnectionSetupMainBGPaletteFileName_ov031_0224baac kind:data(any) addr:0x0224c
 gAddressEntryMainBGScreenDataFileName_ov031_0224bac4 kind:data(any) addr:0x0224c6c4
 gWifiSetupMainObjPaletteFileName_ov031_0224badc kind:data(any) addr:0x0224c6dc
 gConnectionTestErrorMainBGScreenDataFileName_ov031_0224baf4 kind:data(any) addr:0x0224c6f4
-data_ov031_0224bb08 kind:data(any) addr:0x0224c708
+gDecimalFormat_ov031_0224bb08 kind:data(any) addr:0x0224c708
 gSettingsEntryMainObjPaletteFileName_ov031_0224bb0c kind:data(any) addr:0x0224c70c
 gSetupMethodAndConnectionSettingsMainBGCharacterDataFileName_ov031_0224bb20 kind:data(any) addr:0x0224c720
 gConnectionSettingsMainBG2CharacterDataFileName_ov031_0224bb38 kind:data(any) addr:0x0224c738
@@ -2533,7 +2533,7 @@ gConnectionSetupMainBGPaletteFileName_ov031_0224bc24 kind:data(any) addr:0x0224c
 gConnectionSetupMessageMainBGScreenDataFileName_ov031_0224bc3c kind:data(any) addr:0x0224c83c
 gConnectionSetupMainBGCharacterDataFileName_ov031_0224bc50 kind:data(any) addr:0x0224c850
 gConnectionSetupMainBGPaletteFileName_ov031_0224bc68 kind:data(any) addr:0x0224c868
-data_ov031_0224bc80 kind:data(any) addr:0x0224c880
+gConnectionSetupMessageMainBGScreenDataFileName_ov031_0224bc80 kind:data(any) addr:0x0224c880
 gConnectionListMainObjPaletteFileName_ov031_0224bc94 kind:data(any) addr:0x0224c894
 gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224bca8 kind:data(any) addr:0x0224c8a8
 gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224bcc0 kind:data(any) addr:0x0224c8c0
@@ -2542,7 +2542,7 @@ gWifiSetupMainObjPaletteFileName_ov031_0224bcec kind:data(any) addr:0x0224c8ec
 gSetupMethodAndConnectionSettingsMainBGCharacterDataFileName_ov031_0224bd04 kind:data(any) addr:0x0224c904
 gSetupMethodAndConnectionSettingsMainBGPaletteFileName_ov031_0224bd1c kind:data(any) addr:0x0224c91c
 gSetupMethodMainBGScreenDataFileName_ov031_0224bd34 kind:data(any) addr:0x0224c934
-data_ov031_0224bd48 kind:data(any) addr:0x0224c948
+gConnectionSetupMainBGCharacterDataFileName_ov031_0224bd48 kind:data(any) addr:0x0224c948
 gConnectionSetupMainBGPaletteFileName_ov031_0224bd60 kind:data(any) addr:0x0224c960
 gConnectionSetupMessageMainBGScreenDataFileName_ov031_0224bd78 kind:data(any) addr:0x0224c978
 gConnectionSetupMessageMainBGScreenDataFileName_ov031_0224bd8c kind:data(any) addr:0x0224c98c
@@ -2644,7 +2644,7 @@ data_ov031_0224c720 kind:data(any) addr:0x0224d320
 data_ov031_0224c728 kind:data(any) addr:0x0224d328
 gAccessPointInfoKey_ov031_0224c730 kind:data(any) addr:0x0224d330
 gOptionalLogDataKey_ov031_0224c738 kind:data(any) addr:0x0224d338
-data_ov031_0224c748 kind:data(any) addr:0x0224d348
+gOffsetKey_ov031_0224c748 kind:data(any) addr:0x0224d348
 gEntryCountKey_ov031_0224c750 kind:data(any) addr:0x0224d350
 gContentsKey_ov031_0224c754 kind:data(any) addr:0x0224d354
 gContentLengthHeader_ov031_0224c760 kind:data(any) addr:0x0224d360
@@ -2680,7 +2680,7 @@ gAccessPointInfoPath_ov031_0224c90c kind:data(any) addr:0x0224d50c
 data_ov031_0224d520 kind:data(any) addr:0x0224d520
 gGameCode_ov031_0224c938 kind:data(any) addr:0x0224d538
 gGamePassword_ov031_0224c93d kind:data(any) addr:0x0224d53d
-data_ov031_0224c94e kind:data(any) addr:0x0224d54e
+gDQ9Signature_ov031_0224c94e kind:data(any) addr:0x0224d54e
 gWirelessConnectParameters_ov031_0224c954 kind:data(any) addr:0x0224d554
 gIPStack_ov031_0224c980 kind:bss addr:0x0224d580
 data_ov031_0224c981 kind:bss addr:0x0224d581 local
@@ -2750,7 +2750,7 @@ data_ov031_0224e608 kind:bss addr:0x0224f208
 gConnectionTest_ov031_0224e60c kind:bss addr:0x0224f20c
 data_ov031_0224e610 kind:bss addr:0x0224f210
 data_ov031_0224e624 kind:bss addr:0x0224f224
-data_ov031_0224e640 kind:bss addr:0x0224f240
+gConnectionTestAccountParameters_ov031_0224e640 kind:bss addr:0x0224f240
 data_ov031_0224e688 kind:bss addr:0x0224f288
 data_ov031_0224e68c kind:bss addr:0x0224f28c
 data_ov031_0224e694 kind:bss addr:0x0224f294
@@ -2814,10 +2814,10 @@ data_ov031_022507ac kind:bss addr:0x022507ac
 data_ov031_022503a4 kind:bss addr:0x02250fa4
 gWaitIndicator_ov031_02250ba4 kind:bss addr:0x022517a4
 gButtonBar_ov031_02250ba8 kind:bss addr:0x022517a8
-data_ov031_02250bac kind:bss addr:0x022517ac
-data_ov031_02250bb0 kind:bss addr:0x022517b0
+gIsSubScreenMessageShown_ov031_02250bac kind:bss addr:0x022517ac
+gLocalizedPathBuffer_ov031_02250bb0 kind:bss addr:0x022517b0
 gCursorSprites_ov031_02250bf0 kind:bss addr:0x022517f0
-data_ov031_02250bf4 kind:bss addr:0x022517f4
+gPageTitleScreenData_ov031_02250bf4 kind:bss addr:0x022517f4
 gSignalStrengthIcon_ov031_02250bf8 kind:bss addr:0x022517f8
 gKeyboard_ov031_02250bfc kind:bss addr:0x022517fc
 gNumericKeypad_ov031_02250c00 kind:bss addr:0x02251800
@@ -2867,7 +2867,7 @@ gMainBG2ScreenBuffer_ov031_02290ce8 kind:bss addr:0x022918e8
 gScrollBar_ov031_02290cf4 kind:bss addr:0x022918f4
 gAccessPointSearch_ov031_02290cf8 kind:bss addr:0x022918f8
 gConnectionSettings_ov031_02290cfc kind:bss addr:0x022918fc
-data_ov031_02290d00 kind:bss addr:0x02291900
+gWifiSetupSoundWork_ov031_02290d00 kind:bss addr:0x02291900
 gSubBG1ScreenData_ov031_02290d04 kind:bss addr:0x02291904
 data_ov031_02290d08 kind:bss addr:0x02291908
 gUSBConnectorSearch_ov031_02290d0c kind:bss addr:0x0229190c
@@ -2932,7 +2932,7 @@ data_ov031_022919c8 kind:bss addr:0x022925c8
 data_ov031_02291a04 kind:bss addr:0x02292604
 data_ov031_02291a0d kind:bss addr:0x0229260d
 data_ov031_02291e04 kind:bss addr:0x02292a04
-data_ov031_02291e3c kind:bss addr:0x02292a3c
+gWirelessSessionAllocator_ov031_02291e3c kind:bss addr:0x02292a3c
 data_ov031_02291e50 kind:bss addr:0x02292a50
 gWifiAccountRecord_ov031_02291e68 kind:bss addr:0x02292a68
 data_ov031_02292aa8 kind:bss addr:0x02292aa8

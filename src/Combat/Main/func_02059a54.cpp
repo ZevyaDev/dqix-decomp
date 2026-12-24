@@ -43,7 +43,7 @@ extern "C" Struct_02059a54* GetBeffParticleSettings_02055108(Struct_020546c8*);
 extern "C" void* func_020100bc(GameState*);
 extern "C" void* func_0202ed74(void*);
 extern "C" void func_020ca528(void*, const void*);
-extern Vector3fix data_020e7da4;
+extern Vector3fix gInitialParticleScale_020e7da4;
 static inline Nitro3DModel* inline_02059a54(Struct_02059a54_2* arg0) { return arg0->object_7c_.pModel_->rawInternalModel_; }
 
 // USA: DrawBeffParticle_02059a54
@@ -74,7 +74,7 @@ extern "C" ARM void DrawBeffParticle_02059a54(Struct_02059a54_2* particle) {
                 func_020ca528(func_0202ed74(camera), &g_nitro3DRenderConfig.objectRotationPosition);
                 g_nitro3DRenderConfig.flags &= ~0xa4;
             }
-            Vector3fix scale = data_020e7da4;
+            Vector3fix scale = gInitialParticleScale_020e7da4;
             scale.x = (int)((float)(int)(4096.0f * particle->scaleX_13c_) * particle->spawnScaleX_50_);
             scale.y = (int)((float)(int)(4096.0f * particle->scaleY_140_) * particle->spawnScaleY_54_);
             Nitro3DRenderConfig::SetObjectScale(&scale);
