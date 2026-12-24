@@ -40,24 +40,24 @@ struct Struct_ov017_021afe00_4 {
 
 struct Struct_ov017_021afe00_5 {
     char unknown_0_[4];
-    signed char* unknown_4_;
+    signed char* pNext_4_;
     char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
-    unsigned char unknown_c_;
+    unsigned char joinRole_9_;
+    unsigned char step_a_;
+    unsigned char isJoining_b_;
+    unsigned char joiningPlayerIndex_c_;
     char unknown_d_[0x1b - 0xd];
     unsigned char unknown_1b_[0x38 - 0x1b];
-    unsigned int unknown_38_;
-    int unknown_3c_;
-    unsigned short unknown_40_;
+    unsigned int savedDisplayFlags_38_;
+    int savedBrightness_3c_;
+    unsigned short savedClearColor_40_;
     unsigned char unknown_42_;
 #if defined(jpn)
     char unknown_43_[0x218 - 0x43];
 #else
     char unknown_43_[0x288 - 0x43];
 #endif
-    Struct_ov017_021afe00_4* unknown_288_;
+    Struct_ov017_021afe00_4* pWorldState_288_;
 };
 
 struct Struct_ov017_021afe00 {
@@ -112,10 +112,10 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
             continue;
         }
         if (var3->unknown_2_0_ == 0) {
-            return arg0->unknown_a_;
+            return arg0->step_a_;
         }
     }
-    arg0->unknown_b_ = 1;
+    arg0->isJoining_b_ = 1;
     char* var4 = (char*)GetZone3D_02012fe4();
     GameResources* var6;
 #if defined(jpn)
@@ -123,12 +123,12 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
 #else
     Struct_ov017_021afe00* var5 = (Struct_ov017_021afe00*)(var4 + 0x840);
 #endif
-    if (arg0->unknown_9_ != 2) {
+    if (arg0->joinRole_9_ != 2) {
         var6 = GetGameResources();
         if (IsBrightnessTransitionActive(var6) != 0) {
             return 1;
         }
-        arg0->unknown_3c_ = GetBrightness((GameResources*)var6, false);
+        arg0->savedBrightness_3c_ = GetBrightness((GameResources*)var6, false);
         if (IsBrightnessOutsideValidRange((GameResources*)var6, false) != 0) {
             arg0->unknown_42_ = 1;
             DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
@@ -140,15 +140,15 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
                 ZoneFeatures_0201e830* var8 = (ZoneFeatures_0201e830*)(var7 + 0x6c);
 #endif
                 if (var8 != 0) {
-                    arg0->unknown_40_ = GetZoneClearColor_0201e830(var8);
+                    arg0->savedClearColor_40_ = GetZoneClearColor_0201e830(var8);
                 }
             }
             int var9 = 0;
-            if (arg0->unknown_3c_ == 0x10) {
+            if (arg0->savedBrightness_3c_ == 0x10) {
                 var9 = 0x7fff;
             }
             Set3DClearColorAndDepth_020c5588(var9, 0x1f, 0x7fff, 0, 0);
-            arg0->unknown_38_ = GetFlags04(var6);
+            arg0->savedDisplayFlags_38_ = GetFlags04(var6);
             ClearFlags04(var6, 0xffffffff);
             SetFlags04(var6, 0x8de);
             SetMainBrightness(var6, 0, 2);
@@ -161,8 +161,8 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
                 }
             }
         }
-        if (arg0->unknown_4_ != 0) {
-            if (*arg0->unknown_4_ == 2) {
+        if (arg0->pNext_4_ != 0) {
+            if (*arg0->pNext_4_ == 2) {
 #if defined(jpn)
                 if (GetEquipMenu_ov017_021a193c(*(int**)((char*)GetGameResources() + 0x34f8)) != 0) {
 #else
@@ -177,15 +177,15 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
             DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
         }
     }
-    if (arg0->unknown_9_ == 1) {
+    if (arg0->joinRole_9_ == 1) {
         SendPartyMemberHeldItems_ov017_021cff8c(GetProtagonistObjectIndex_020100a8(var0), 0);
     }
-    if (arg0->unknown_9_ == 2 || arg0->unknown_9_ == 0) {
-        arg0->unknown_288_ = (Struct_ov017_021afe00_4*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x2e0);
+    if (arg0->joinRole_9_ == 2 || arg0->joinRole_9_ == 0) {
+        arg0->pWorldState_288_ = (Struct_ov017_021afe00_4*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x2e0);
     }
-    if (arg0->unknown_9_ == 0) {
-        Struct_ov017_021afe00_4* var12 = arg0->unknown_288_;
-        if (arg0->unknown_288_ != 0) {
+    if (arg0->joinRole_9_ == 0) {
+        Struct_ov017_021afe00_4* var12 = arg0->pWorldState_288_;
+        if (arg0->pWorldState_288_ != 0) {
 #if defined(jpn)
             var12->unknown_0_ = *(unsigned char*)((char*)var0 + 0x5a7a);
             memcpy(var12->unknown_4_, (char*)var0 + 0x5a7c, 0x190);
@@ -218,7 +218,7 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
             }
         }
     }
-    if (arg0->unknown_9_ == 0) {
+    if (arg0->joinRole_9_ == 0) {
         memset(&arg0->unknown_1b_[0], 0, 4);
         for (int var15 = 0; var15 < 4; var15++) {
             GameObject* var16 = var0->GetGameObjectByIndex(var15);
@@ -230,14 +230,14 @@ extern "C" ARM int func_ov017_021afe00(Struct_ov017_021afe00_5* arg0) {
                 }
             }
         }
-        arg0->unknown_1b_[arg0->unknown_c_] = 1;
+        arg0->unknown_1b_[arg0->joiningPlayerIndex_c_] = 1;
         return 2;
     }
-    if (arg0->unknown_9_ == 2) {
+    if (arg0->joinRole_9_ == 2) {
         var5->unknown_1b62_ = 0;
     }
     Struct_ov017_021afe00_2* var17 = (Struct_ov017_021afe00_2*)var0->GetGrottoStruct();
-    if (var17->unknown_0_ != 0 && arg0->unknown_9_ == 2) {
+    if (var17->unknown_0_ != 0 && arg0->joinRole_9_ == 2) {
         StopFollowingTreasureMap_020116c8(var0);
         RestartMapDisplay_020dc2d0(0);
     }

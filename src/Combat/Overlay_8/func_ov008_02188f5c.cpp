@@ -28,17 +28,17 @@ struct Struct_ov005_0215840c_2
 
 struct Struct_ov008_02188f5c
 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 4;
-    unsigned int unknown_3_1_ : 1;
-    unsigned int unknown_3_2_ : 1;
-    unsigned int unknown_3_3_ : 1;
-    unsigned int unknown_3_4_ : 1;
-    unsigned int unknown_3_5_ : 1;
-    unsigned int unknown_3_6_ : 1;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int birthYear_0_0_ : 12;
+    unsigned int birthMonth_1_4_ : 4;
+    unsigned int birthDay_2_0_ : 5;
+    unsigned int speechStyle_2_5_ : 4;
+    unsigned int gender_3_1_ : 1;
+    unsigned int isProfileSet_3_2_ : 1;
+    unsigned int isSpeechStyleSet_3_3_ : 1;
+    unsigned int isBirthDateSet_3_4_ : 1;
+    unsigned int isTitleSet_3_5_ : 1;
+    unsigned int isVocationTitle_3_6_ : 1;
+    unsigned int isAgeShown_3_7_ : 1;
     unsigned int unknown_4_0_ : 9;
     int unknown_5_1_ : 10;
     int unknown_6_3_ : 11;
@@ -167,17 +167,17 @@ extern "C" ARM void func_ov008_02188f5c(Struct_ov008_02188f5c_3* arg0, signed ch
     arg0->pCharacterData_2a4_ = NULL;
     func_ov008_021843f8(&arg0->unknown_2a8_);
     func_ov008_02189228(&arg0->unknown_df0_);
-    arg0->unknown_e1c_.unknown_0_0_ = 2000;
-    arg0->unknown_e1c_.unknown_1_4_ = 1;
-    arg0->unknown_e1c_.unknown_2_0_ = 1;
-    arg0->unknown_e1c_.unknown_3_4_ = 0;
-    arg0->unknown_e1c_.unknown_2_5_ = 0;
-    arg0->unknown_e1c_.unknown_3_3_ = 0;
-    arg0->unknown_e1c_.unknown_3_1_ = 0;
-    arg0->unknown_e1c_.unknown_3_2_ = 0;
-    arg0->unknown_e1c_.unknown_3_5_ = 0;
-    arg0->unknown_e1c_.unknown_3_6_ = 1;
-    arg0->unknown_e1c_.unknown_3_7_ = 0;
+    arg0->unknown_e1c_.birthYear_0_0_ = 2000;
+    arg0->unknown_e1c_.birthMonth_1_4_ = 1;
+    arg0->unknown_e1c_.birthDay_2_0_ = 1;
+    arg0->unknown_e1c_.isBirthDateSet_3_4_ = 0;
+    arg0->unknown_e1c_.speechStyle_2_5_ = 0;
+    arg0->unknown_e1c_.isSpeechStyleSet_3_3_ = 0;
+    arg0->unknown_e1c_.gender_3_1_ = 0;
+    arg0->unknown_e1c_.isProfileSet_3_2_ = 0;
+    arg0->unknown_e1c_.isTitleSet_3_5_ = 0;
+    arg0->unknown_e1c_.isVocationTitle_3_6_ = 1;
+    arg0->unknown_e1c_.isAgeShown_3_7_ = 0;
     arg0->unknown_e1c_.unknown_4_0_ = 0x1ff;
     arg0->unknown_e1c_.unknown_7_6_ = 0;
     arg0->unknown_e1c_.unknown_5_1_ = 300;

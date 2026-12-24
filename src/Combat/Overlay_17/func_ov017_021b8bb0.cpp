@@ -12,17 +12,17 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 
 struct Struct_ov017_021b8bb0 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned char protagonistObjectIndex_1_;
+    unsigned short monsterIndex_2_;
+    unsigned short battleId_4_;
     unsigned short unknown_6_;
-    int unknown_8_;
+    int scriptedBattleId_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_;
     unsigned char unknown_e_;
-    unsigned char unknown_f_;
-    short unknown_10_;
-    unsigned char unknown_12_;
+    unsigned char surpriseSide_f_;
+    short encounterGroupId_10_;
+    unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
     int unknown_14_;
 };
@@ -42,23 +42,23 @@ extern "C" ARM void func_ov017_021b8bb0(int arg0) {
 
     struct Struct_ov017_021b8bb0 var4;
     var4.unknown_0_ = 1;
-    var4.unknown_12_ = 2;
-    var4.unknown_1_ = 0;
-    var4.unknown_2_ = 0;
-    var4.unknown_4_ = 0;
-    var4.unknown_8_ = -1;
+    var4.timeOfDayIndex_12_ = 2;
+    var4.protagonistObjectIndex_1_ = 0;
+    var4.monsterIndex_2_ = 0;
+    var4.battleId_4_ = 0;
+    var4.scriptedBattleId_8_ = -1;
     var4.unknown_c_ = 0;
     var4.unknown_d_ = 0;
     var4.unknown_e_ = 0;
-    var4.unknown_10_ = -1;
-    var4.unknown_f_ = 0;
+    var4.encounterGroupId_10_ = -1;
+    var4.surpriseSide_f_ = 0;
     var4.unknown_14_ = 0;
 
-    var4.unknown_1_ = GetProtagonistObjectIndex_020100a8(var0);
-    var4.unknown_2_ = 0xffff;
-    var4.unknown_4_ = (unsigned short)(arg0 + 0x8005);
-    var4.unknown_8_ = arg0;
-    SetTreasureMapBossFlags_ov017_021b6e70(&var4, var4.unknown_2_);
+    var4.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(var0);
+    var4.monsterIndex_2_ = 0xffff;
+    var4.battleId_4_ = (unsigned short)(arg0 + 0x8005);
+    var4.scriptedBattleId_8_ = arg0;
+    SetTreasureMapBossFlags_ov017_021b6e70(&var4, var4.monsterIndex_2_);
     ApplyBattleRequest_ov017_021b7104(var3, &var4);
     AppendToQueue_020469b4(var2, var3);
 }

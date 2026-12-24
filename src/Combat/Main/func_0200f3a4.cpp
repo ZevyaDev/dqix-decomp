@@ -36,17 +36,17 @@ struct Struct_020f33b4 {
 extern Struct_020f33b4 data_020f33b4;
 
 struct Struct_0200f3a4_12 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 4;
-    unsigned int unknown_3_1_ : 1;
-    unsigned int unknown_3_2_ : 1;
-    unsigned int unknown_3_3_ : 1;
-    unsigned int unknown_3_4_ : 1;
-    unsigned int unknown_3_5_ : 1;
-    unsigned int unknown_3_6_ : 1;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int birthYear_0_0_ : 12;
+    unsigned int birthMonth_1_4_ : 4;
+    unsigned int birthDay_2_0_ : 5;
+    unsigned int speechStyle_2_5_ : 4;
+    unsigned int gender_3_1_ : 1;
+    unsigned int isProfileSet_3_2_ : 1;
+    unsigned int isSpeechStyleSet_3_3_ : 1;
+    unsigned int isBirthDateSet_3_4_ : 1;
+    unsigned int isTitleSet_3_5_ : 1;
+    unsigned int isVocationTitle_3_6_ : 1;
+    unsigned int isAgeShown_3_7_ : 1;
 };
 
 struct Struct_0200f3a4 {
@@ -181,17 +181,17 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     *(int*)(var1 + J(0x7f68)) = 0;
     func_0200fb40(var1);
 
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_0_0_ = 0x7d0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_1_4_ = 1;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_2_0_ = 1;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_4_ = 0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_2_5_ = 0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_3_ = 0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_1_ = 0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_2_ = 0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_5_ = 0;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_6_ = 1;
-    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->unknown_3_7_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->birthYear_0_0_ = 0x7d0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->birthMonth_1_4_ = 1;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->birthDay_2_0_ = 1;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isBirthDateSet_3_4_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->speechStyle_2_5_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isSpeechStyleSet_3_3_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->gender_3_1_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isProfileSet_3_2_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isTitleSet_3_5_ = 0;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isVocationTitle_3_6_ = 1;
+    ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isAgeShown_3_7_ = 0;
     ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_0_0_ = 0x1ff;
     ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_3_6_ = 0;
     ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_1_1_ = 300;

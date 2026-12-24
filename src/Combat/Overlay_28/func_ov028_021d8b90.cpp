@@ -13,24 +13,24 @@ struct VRAMBankSwitch_020979c0 {
 };
 
 struct Struct_ov028_021d8b90 {
-    Struct_ov028_021d98b8 unknown_0_;
+    Struct_ov028_021d98b8 lineList_0_;
     unsigned char unknown_c_[0x10];
     unsigned char unknown_1c_;
     unsigned char unknown_1d_;
-    VRAMBankSwitch_020979c0 unknown_20_;
-    unsigned int unknown_40_;
-    SafeAllocator unknown_44_;
-    unsigned int unknown_58_;
-    unsigned int unknown_5c_;
-    unsigned int unknown_60_;
-    unsigned int unknown_64_;
-    unsigned int unknown_68_;
-    unsigned short unknown_6c_;
+    VRAMBankSwitch_020979c0 bankSwitch_20_;
+    unsigned int pCharacterData_40_;
+    SafeAllocator allocator_44_;
+    unsigned int savedMainScreenLayers_58_;
+    unsigned int savedSubScreenLayers_5c_;
+    unsigned int scrollY_60_;
+    unsigned int lineY_64_;
+    unsigned int unclearedScrollY_68_;
+    unsigned short nextLineIndex_6c_;
     unsigned char unknown_6e_;
-    int unknown_70_;
-    unsigned int unknown_74_;
-    unsigned int unknown_78_;
-    unsigned int unknown_7c_;
+    int loadTaskId_70_;
+    unsigned int savedFlags_74_;
+    unsigned int savedFlags_78_;
+    unsigned int savedFlags_7c_;
     unsigned char unknown_80_;
     unsigned char unknown_81_;
 };
@@ -48,23 +48,23 @@ static inline unsigned int inline_ov028_021d8b90(void) {
 
 // USA: func_ov028_021d8b90
 extern "C" ARM void func_ov028_021d8b90(Struct_ov028_021d8b90* arg0) {
-    func_ov028_021d98b8(&arg0->unknown_0_);
+    func_ov028_021d98b8(&arg0->lineList_0_);
     arg0->unknown_1c_ = 0;
     arg0->unknown_1d_ = 0;
-    InitVRAMBankSwitch_020979c0(&arg0->unknown_20_, 0);
-    arg0->unknown_40_ = 0;
-    arg0->unknown_44_.ResetAllocatorPointer();
-    arg0->unknown_58_ = inline_ov017_021a86d0();
-    arg0->unknown_5c_ = inline_ov028_021d8b90();
-    arg0->unknown_60_ = 0;
-    arg0->unknown_64_ = 0;
-    arg0->unknown_6c_ = 0;
-    arg0->unknown_68_ = 0;
+    InitVRAMBankSwitch_020979c0(&arg0->bankSwitch_20_, 0);
+    arg0->pCharacterData_40_ = 0;
+    arg0->allocator_44_.ResetAllocatorPointer();
+    arg0->savedMainScreenLayers_58_ = inline_ov017_021a86d0();
+    arg0->savedSubScreenLayers_5c_ = inline_ov028_021d8b90();
+    arg0->scrollY_60_ = 0;
+    arg0->lineY_64_ = 0;
+    arg0->nextLineIndex_6c_ = 0;
+    arg0->unclearedScrollY_68_ = 0;
     arg0->unknown_6e_ = 0;
-    arg0->unknown_70_ = -1;
-    arg0->unknown_74_ = 0;
-    arg0->unknown_78_ = 0;
-    arg0->unknown_7c_ = 0;
+    arg0->loadTaskId_70_ = -1;
+    arg0->savedFlags_74_ = 0;
+    arg0->savedFlags_78_ = 0;
+    arg0->savedFlags_7c_ = 0;
     arg0->unknown_80_ = 0;
     arg0->unknown_81_ = 0;
 }

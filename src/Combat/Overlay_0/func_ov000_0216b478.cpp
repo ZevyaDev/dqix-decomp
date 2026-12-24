@@ -21,16 +21,16 @@ struct Vector3s;
 void Vector3fix16Copy(Vector3s*, Vector3s const*);
 
 struct Struct_ov000_0216b478 {
-    int unknown_0_;
-    int unknown_4_;
-    void* unknown_8_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
-    unsigned short unknown_e_;
-    unsigned char unknown_10_;
+    int opcode_0_;
+    int pNext_4_;
+    void* pAnimationName_8_;
+    unsigned char animationFlags_c_;
+    unsigned char slotIndex_d_;
+    unsigned short effectId_e_;
+    unsigned char placementFlags_10_;
     unsigned char unknown_11_;
-    struct Struct_020341e0 unknown_12_;
-    unsigned short unknown_18_;
+    struct Struct_020341e0 offset_12_;
+    unsigned short progressThreshold_18_;
     unsigned char unknown_1a_;
 };
 
@@ -57,16 +57,16 @@ extern "C" ARM int func_ov000_0216b478(struct Struct_0201c1c8* arg0, int arg1) {
         var4 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
     }
 
-    var0->unknown_0_ = 0;
-    var0->unknown_4_ = 0;
-    var0->unknown_0_ = 0x15;
-    var0->unknown_e_ = (unsigned short)var5;
-    var0->unknown_d_ = (unsigned char)var2;
-    var0->unknown_8_ = var3;
-    var0->unknown_c_ = (unsigned char)var4;
-    var0->unknown_18_ = 0;
-    var0->unknown_10_ = 0;
-    Vector3fix16Copy((Vector3s*)&var0->unknown_12_, (Vector3s const*)&var1);
+    var0->opcode_0_ = 0;
+    var0->pNext_4_ = 0;
+    var0->opcode_0_ = 0x15;
+    var0->effectId_e_ = (unsigned short)var5;
+    var0->slotIndex_d_ = (unsigned char)var2;
+    var0->pAnimationName_8_ = var3;
+    var0->animationFlags_c_ = (unsigned char)var4;
+    var0->progressThreshold_18_ = 0;
+    var0->placementFlags_10_ = 0;
+    Vector3fix16Copy((Vector3s*)&var0->offset_12_, (Vector3s const*)&var1);
     var0->unknown_1a_ = 1;
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;

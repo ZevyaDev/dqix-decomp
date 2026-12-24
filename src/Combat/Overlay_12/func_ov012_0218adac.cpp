@@ -13,17 +13,17 @@
 #include "std_library_functions.h"
 
 struct Struct_ov008_02188f5c {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 4;
-    unsigned int unknown_3_1_ : 1;
-    unsigned int unknown_3_2_ : 1;
-    unsigned int unknown_3_3_ : 1;
-    unsigned int unknown_3_4_ : 1;
-    unsigned int unknown_3_5_ : 1;
-    unsigned int unknown_3_6_ : 1;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int birthYear_0_0_ : 12;
+    unsigned int birthMonth_1_4_ : 4;
+    unsigned int birthDay_2_0_ : 5;
+    unsigned int speechStyle_2_5_ : 4;
+    unsigned int gender_3_1_ : 1;
+    unsigned int isProfileSet_3_2_ : 1;
+    unsigned int isSpeechStyleSet_3_3_ : 1;
+    unsigned int isBirthDateSet_3_4_ : 1;
+    unsigned int isTitleSet_3_5_ : 1;
+    unsigned int isVocationTitle_3_6_ : 1;
+    unsigned int isAgeShown_3_7_ : 1;
     char unknown_4_[0x78];
 };
 
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, i
         var2 = &((Struct_ov012_0218adac_2*)var0)->unknown_569c_;
     } else {
         memcpy(&var1, &((Struct_ov012_0218adac_2*)var0)->unknown_569c_, sizeof(var1));
-        var1.unknown_2_5_ = arg2;
+        var1.speechStyle_2_5_ = arg2;
         var2 = &var1;
     }
 
