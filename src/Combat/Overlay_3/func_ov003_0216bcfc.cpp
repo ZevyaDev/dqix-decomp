@@ -70,7 +70,7 @@ struct PacEntry_02020aec;
 
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void *AllocateRoundedSize_02012d88(AllocatorUnion *allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion *allocator, void *block);
+extern "C" void func_02012da4(AllocatorUnion *arg0, void *arg1);
 extern "C" void func_ov003_021700bc(Struct_ov003_0216bcfc *arg0);
 extern "C" void *func_0202ae18();
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288();

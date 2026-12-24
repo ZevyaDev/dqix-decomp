@@ -21,7 +21,7 @@ extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 
 // USA: func_ov003_021786bc

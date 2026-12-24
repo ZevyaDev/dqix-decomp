@@ -51,7 +51,7 @@ extern "C" unsigned char* func_0205ec34(void);
 extern "C" PotOrBarrel_0201777c* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void EndPotOrBarrelLoot_ov017_021b5a30(Struct_ov017_021b5aec_2* task);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" void func_0207d538(Struct_ov017_021b5aec* arg0, int arg1, int arg2, int arg3, int arg4);

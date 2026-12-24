@@ -19,7 +19,7 @@ enum { Enum_ov003_02155e38_336 = 0x150 };
 enum { Enum_ov003_02155e38_2384 = 0x950 };
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void SetLevelStats_02083cbc(void* memberData, void* levelEntry, void* arg2);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void* func_0202ae18(void);

@@ -9,7 +9,7 @@
 #endif
 
 extern "C" void func_ov017_0218d5c8(unsigned char* arg0);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraFollow_020a2794(void* camera);

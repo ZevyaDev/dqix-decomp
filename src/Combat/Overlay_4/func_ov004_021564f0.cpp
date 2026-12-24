@@ -37,7 +37,7 @@ extern "C" int func_02046608(void* arg0, int arg1, unsigned int arg2, void* arg3
 struct Struct_ov004_021707c8 { char unknown_0_[4]; short* pAccoladeIds_8_; struct AccoladeTable_020a15bc* unknown_8_; };
 extern "C" void func_02041f50(void* arg0, char* arg1);
 extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
 #else
 struct Struct_ov004_021707c8 { char unknown_0_[8]; short* pAccoladeIds_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };

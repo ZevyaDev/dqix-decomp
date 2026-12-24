@@ -36,7 +36,7 @@ public:
 struct Struct_ov023_021fbf4c_3;
 
 extern "C" double _dadd(double arg0, double arg1);
-extern "C" unsigned int func_0200af90(double value);
+extern "C" unsigned int func_0200af90(double arg0);
 extern "C" Struct_ov023_021fbf4c_3* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(Struct_ov023_021fbf4c_3* objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(Struct_ov023_021fbf4c_3* objectList, int taskId);
